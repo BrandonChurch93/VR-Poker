@@ -3660,3 +3660,59 @@ FORECAST on 0743e0b4 (film call, rough ante, rough call):
 (g) the wrist's longest step on the ticks read: 53.0 mm (ante) and 52.4 mm (call), within 0.5 mm; none over 60.0.
 These reads move no bar; a read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src
 or test of record changed.
+
+### 45.40 (B7156 (1), (2), (4)): READING of the seven starts; with the first, the eight in one table
+STARTS (MEASURED): seven, one at a time, each read before the next, in the lead's order; each exit 0, 1 passed,
+inside its bound; the probe taken out after each and status 0 lines; / 1,951 MB before and after each.
+Seconds: beff21c1 film ante 101.0 (bound 135), film call 134.1 (182), rough ante 91.49 (122), rough call 125.9
+(165); 0743e0b4 film call 134.4 (182), rough ante 93.04 (122), rough call 124.7 (165). The first, 96.93 (135).
+In all eight the top up is drawn on ticks 68,312 to 68,335 (ante) or 93,680 to 93,703 (call), steps 0 to 5, four
+ticks a step; the idle read is the 7 ticks before it. "top" is points under the table's FLAT top inside the
+600 mm edge; "face" is points under the rail's DRAWN face; each with its deepest in mm; of 450 points a tick on
+film and 229 on rough; the same on each of a step's 4 ticks.
+
+commit   | tier  | top up | idle top / face       | step 0 top / face | step 1 top / face     | step 2 top / face       | step 3 top / face     | steps 4, 5 | longest step
+0743e0b4 | film  | ante   | 2 (1.7) / 2 (0.3)     | 1 (0.6) / 0       | 91 (11.5) / 7 (4.9)   | 165 (20.2) / 162 (20.1) | 59 (17.3) / 28 (11.1) | 0 / 0      | 53.0 mm
+0743e0b4 | film  | call   | 2 (1.4) / 0           | 0 / 0             | 72 (13.5) / 22 (6.5)  | 155 (19.1) / 148 (19.0) | 62 (16.0) / 22 (9.8)  | 0 / 0      | 52.4 mm
+0743e0b4 | rough | ante   | 2 (0.1) / 0           | 0 / 0             | 61 (9.1) / 2 (3.7)    | 97 (20.0) / 91 (19.6)   | 32 (16.8) / 9 (11.3)  | 0 / 0      | 53.0 mm
+0743e0b4 | rough | call   | 0 / 0                 | 0 / 0             | 46 (13.3) / 13 (5.0)  | 91 (18.9) / 82 (18.6)   | 32 (15.5) / 9 (10.5)  | 0 / 0      | 52.4 mm
+beff21c1 | film  | ante   | 2 (1.7) / 2 (0.3)     | 0 / 0             | 0 / 0                 | 0 / 0                   | 0 / 0                 | 0 / 0      | 55.8 mm
+beff21c1 | film  | call   | 2 (1.4) / 0           | 0 / 0             | 0 / 0                 | 0 / 0                   | 0 / 0                 | 0 / 0      | 56.6 mm
+beff21c1 | rough | ante   | 2 (0.1) / 0           | 0 / 0             | 0 / 0                 | 0 / 0                   | 0 / 0                 | 0 / 0      | 55.9 mm
+beff21c1 | rough | call   | 0 / 0                 | 0 / 0             | 0 / 0                 | 0 / 0                   | 0 / 0                 | 0 / 0      | 56.9 mm
+
+Beside the table (MEASURED): on 0743e0b4 on step 1 another 60, 25, 33 and 12 points are under the felt's or
+another skin (2.6, 1.4, 2.0, 1.0 mm), in the table's order. The idle before his call reads 1.2 to 1.4 mm over
+its 7 ticks on film. No tick has a wrist's step over 60.0 mm in any of the eight.
+hand_R over 740.0 on steps 0 / 1 / 2 / 3: 0743e0b4 ante +67.2 / +80.0 / +94.4 / +109.9 and call +67.9 / +80.9 /
++95.5 / +111.2, film and rough alike; beff21c1 film ante +68.8 / +92.5 / +115.6 / +128.2, film call +68.8 /
++95.4 / +115.6 / +128.2, rough ante +67.2 / +90.1 / +115.4 / +127.7, rough call +67.9 / +95.2 / +115.4 / +127.7.
+THE ONE LINE (B7156 (4)): on the four beff21c1 reads no point is under by either count on any of the 24 ticks of
+either top up, film or rough; the points under on that commit are in the IDLE before the top up, where by file
+the rise is not called: film ante 2 points (1.7 mm under the flat top, 0.3 mm under the rail's drawn face), film
+call 2 points (1.4 mm under the flat top, 0 under the face), rough ante 2 points (0.1 mm, 0 under the face),
+rough call none.
+SECOND ROAD (the table's file read straight, the rail's mesh alone), ticks with a point under of 36: beff21c1
+film ante 7 (0.3 mm, the idle), the other three 0; 0743e0b4 film ante 19 (20.1 mm), film call 12 (19.0 mm),
+rough ante 12 (19.6 mm), rough call 12 (18.6 mm); step by step the same counts as "face" but on 0743e0b4 film
+step 1 (6 and 3.6 mm ante, 21 and 6.4 mm call; my count has the tape) and rough call step 1 (13 and 4.8 mm).
+FORECAST LINES of 45.39, said as they fell (B7156 (2): written down, the next start went on):
+- beff21c1: (h), (i), (j), (j2), (l) HELD on all four. (k) HELD on film ante and rough ante; FELL on step 1 of
+  both calls: +95.4 on film and +95.2 on rough against my 91.9 and 90.1 within 2.5 (3.5 and 5.1 mm off); steps
+  2 and 3 are to the tenth where seed 3's are. No cause named.
+- 0743e0b4: (a), (b), (c), (e), (f), (g) HELD on all three. (d) FELL on step 1 of each: film call's deepest 13.5
+  against 9.0 to 12.5; rough ante's 61 points against 30 to 60 and 9.1 mm against 9.5 to 11.5; rough call's
+  13.3 mm against 8.0 to 12.5. Steps 2 and 3 HELD on each.
+NOT READ: the idle before tick 68,305 and before tick 93,673; any other night or man on beff21c1; Donnie.
+These reads move no bar; a read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src
+or test of record changed.
+
+### 45.41 (B7156 (3)): MY HOLDING on the idle, two lines
+1. A hand lying on the rail, not a fault to pass on as a mend: it is 2 points of 450, 0.3 mm under the rail's
+   drawn face on film before his ante alone, 0 on rough and 0 before his call; what I would pass on is a number
+   and STATED: his idle wrist stands +66.0 and +66.4 mm on seed 1987 against +72.2 mm on seed 3, and the top up
+   after it runs 3.3 to 5.4 mm lower.
+2. One read says how long: BY FILE the print gives his idle "since 68104" (201 ticks before 68,305) and "since
+   92840" (833 ticks before 93,673); the probe on 0743e0b4, film, seed 1987, ticks 68,104 to 68,311, one start
+   of about 100 s (bound 125), a print of about 0.4 MB on /dev/shm and nothing on /, gives the ticks with a
+   point under and the deepest; the call's idle would be a second start of about 136 s (bound 170).

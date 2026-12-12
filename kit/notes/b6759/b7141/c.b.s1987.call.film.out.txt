@@ -1,0 +1,370 @@
+commit beff21c1c6895f294c3d42f2dff8f68832440f41 changes 1 (?? tests/zz_padpts4.test.ts ); / free 1951 MB; START 12:39:09 PM; available 7437 MB
+COMMAND ZZ_TIER=film ZZ_SEED=1987 ZZ_MAN=Vince ZZ_FROM=93673 ZZ_TO=93708 NO_COLOR=1 timeout 182 npx vitest run tests/zz_padpts4.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_padpts4.test.ts > zz wrist read > prints the span
+ZZW LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+stdout | tests/zz_padpts4.test.ts > zz wrist read > prints the span
+ZZP PADS 450 points: index 90, little 90, middle 90, ring 90, thumb 90; felt top 740.0
+ZZW SEATED after 2.4 s
+ZZV 93673 points under 753 and inside 602: 60 of 450 | middle -470.31 751.75 131.01; middle -467.56 751.76 136.94; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; ring -469.08 752.18 162.28; ring -469.55 750.40 168.24; ring -467.33 750.39 174.06; ring -463.01 752.15 178.19; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -456.36 752.13 166.53; little -472.21 752.99 211.00; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -463.34 752.96 208.33; little -463.34 752.96 208.33; little -463.34 752.96 208.33; thumb -580.91 752.86 44.81; thumb -575.02 750.65 49.10; thumb -567.80 751.54 51.35
+ZZU 93673 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93673 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZV 93674 points under 753 and inside 602: 60 of 450 | middle -470.31 751.75 131.01; middle -467.56 751.76 136.94; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; ring -469.08 752.18 162.28; ring -469.55 750.40 168.24; ring -467.33 750.39 174.06; ring -463.01 752.15 178.19; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -456.36 752.13 166.53; little -472.21 752.99 211.00; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -463.34 752.96 208.33; little -463.34 752.96 208.33; little -463.34 752.96 208.33; thumb -580.91 752.86 44.81; thumb -575.02 750.65 49.10; thumb -567.80 751.54 51.35
+ZZU 93674 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93674 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZV 93675 points under 753 and inside 602: 60 of 450 | middle -470.31 751.75 131.01; middle -467.56 751.76 136.94; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.52 751.85 126.43; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -460.53 751.15 128.75; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -459.51 751.15 130.95; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; middle -457.73 751.85 132.43; ring -469.08 752.18 162.28; ring -469.55 750.40 168.24; ring -467.33 750.39 174.06; ring -463.01 752.15 178.19; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -457.01 752.80 162.17; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -458.78 751.48 162.85; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -459.91 750.35 164.51; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -460.08 749.69 166.72; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -459.26 749.68 168.87; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -457.66 750.34 170.40; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -455.71 751.47 170.90; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -453.93 752.78 170.22; ring -456.36 752.13 166.53; little -472.21 752.99 211.00; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.01 752.97 202.88; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -465.31 752.39 204.86; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -464.70 752.38 206.85; little -463.34 752.96 208.33; little -463.34 752.96 208.33; little -463.34 752.96 208.33; thumb -580.91 752.86 44.81; thumb -575.02 750.65 49.10; thumb -567.80 751.54 51.35
+ZZU 93675 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93675 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZV 93676 points under 753 and inside 602: 52 of 450 | middle -470.31 751.93 131.01; middle -467.56 751.93 136.94; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; ring -469.08 752.35 162.28; ring -469.55 750.57 168.24; ring -467.33 750.56 174.06; ring -463.01 752.33 178.19; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -456.36 752.31 166.53; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -464.70 752.55 206.85; little -464.70 752.55 206.85; little -464.70 752.55 206.85; thumb -575.02 750.82 49.10; thumb -567.80 751.71 51.35
+ZZU 93676 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93676 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.2 parts -0.0 0.2 0.0 | waits none
+ZZV 93677 points under 753 and inside 602: 52 of 450 | middle -470.31 751.93 131.01; middle -467.56 751.93 136.94; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; ring -469.08 752.35 162.28; ring -469.55 750.57 168.24; ring -467.33 750.56 174.06; ring -463.01 752.33 178.19; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -456.36 752.31 166.53; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -464.70 752.55 206.85; little -464.70 752.55 206.85; little -464.70 752.55 206.85; thumb -575.02 750.82 49.10; thumb -567.80 751.71 51.35
+ZZU 93677 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93677 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZV 93678 points under 753 and inside 602: 52 of 450 | middle -470.31 751.93 131.01; middle -467.56 751.93 136.94; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; ring -469.08 752.35 162.28; ring -469.55 750.57 168.24; ring -467.33 750.56 174.06; ring -463.01 752.33 178.19; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -456.36 752.31 166.53; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -464.70 752.55 206.85; little -464.70 752.55 206.85; little -464.70 752.55 206.85; thumb -575.02 750.82 49.10; thumb -567.80 751.71 51.35
+ZZU 93678 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93678 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZV 93679 points under 753 and inside 602: 52 of 450 | middle -470.31 751.93 131.01; middle -467.56 751.93 136.94; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.52 752.02 126.43; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -460.53 751.33 128.75; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -459.51 751.33 130.95; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; middle -457.73 752.03 132.43; ring -469.08 752.35 162.28; ring -469.55 750.57 168.24; ring -467.33 750.56 174.06; ring -463.01 752.33 178.19; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -457.01 752.97 162.17; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -458.78 751.66 162.85; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -459.91 750.52 164.51; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -460.08 749.86 166.72; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -459.26 749.86 168.87; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -457.66 750.51 170.40; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -455.71 751.64 170.90; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -453.93 752.96 170.22; ring -456.36 752.31 166.53; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -465.31 752.56 204.86; little -464.70 752.55 206.85; little -464.70 752.55 206.85; little -464.70 752.55 206.85; thumb -575.02 750.82 49.10; thumb -567.80 751.71 51.35
+ZZU 93679 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93679 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93679   stack.Vince.40 call nth 0 of 2 first 93679 since undefined known undefined by undefined cut undefined | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 267.9 | p -499.0 940.0 0.0 way true
+ZZD 93679 stack.Vince.40 drawn stands hidden true | dp -499.0 940.0 0.0 | step ? | wrist 267.9 | off-world 0.0 | off-from 0.0
+ZZH 93679 stack.Vince.40 part stands steps none | hold not asked (tick outside touch to letGo)
+ZZP 93679 stack.Vince.40 part stands | pad-to-drawn 173.5 thumb flat 87.1 up -150.1 | pad-to-hold - | lowest pad ring over felt 9.9 | under felt inside the rail 0 deepest -
+ZZW 93679   stack.Vince.41 call nth 1 of 2 first 93679 since undefined known undefined by undefined cut undefined | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 267.9 | p -499.0 940.0 0.0 way true
+ZZD 93679 stack.Vince.41 drawn stands hidden true | dp -499.0 940.0 0.0 | step ? | wrist 267.9 | off-world 0.0 | off-from 0.0
+ZZH 93679 stack.Vince.41 part stands steps none | hold not asked (tick outside touch to letGo)
+ZZP 93679 stack.Vince.41 part stands | pad-to-drawn 173.5 thumb flat 87.1 up -150.1 | pad-to-hold - | lowest pad ring over felt 9.9 | under felt inside the rail 0 deepest -
+ZZV 93680 points under 753 and inside 602: 56 of 450 | middle -473.45 752.80 124.75; middle -470.63 752.72 130.64; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; ring -472.44 752.57 155.98; ring -472.89 750.78 161.93; ring -470.58 750.67 167.72; ring -466.14 752.27 171.79; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -459.66 752.05 160.04; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -466.10 752.86 201.86; little -466.10 752.86 201.86; little -466.10 752.86 201.86
+ZZU 93680 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93680 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 808.8 184.4 | step 5.1 parts -1.5 2.3 -4.3 | waits none
+ZZW 93680   stack.Vince.40 call nth 0 of 2 first 93679 since undefined known undefined by undefined cut undefined | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -499.0 940.0 0.0 way true
+ZZD 93680 stack.Vince.40 drawn stands hidden true | dp -499.0 940.0 0.0 | step 0.0 | wrist 264.5 | off-world 0.0 | off-from 0.0
+ZZH 93680 stack.Vince.40 part stands steps none | hold not asked (tick outside touch to letGo)
+ZZP 93680 stack.Vince.40 part stands | pad-to-drawn 170.3 index flat 83.0 up -148.8 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZW 93680   stack.Vince.41 call nth 1 of 2 first 93679 since undefined known undefined by undefined cut undefined | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -499.0 940.0 0.0 way true
+ZZD 93680 stack.Vince.41 drawn stands hidden true | dp -499.0 940.0 0.0 | step 0.0 | wrist 264.5 | off-world 0.0 | off-from 0.0
+ZZH 93680 stack.Vince.41 part stands steps none | hold not asked (tick outside touch to letGo)
+ZZP 93680 stack.Vince.41 part stands | pad-to-drawn 170.3 index flat 83.0 up -148.8 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZV 93681 points under 753 and inside 602: 56 of 450 | middle -473.45 752.80 124.75; middle -470.63 752.72 130.64; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; ring -472.44 752.57 155.98; ring -472.89 750.78 161.93; ring -470.58 750.67 167.72; ring -466.14 752.27 171.79; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -459.66 752.05 160.04; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -466.10 752.86 201.86; little -466.10 752.86 201.86; little -466.10 752.86 201.86
+ZZU 93681 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93681 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 808.8 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93681   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -469.3 949.6 1.1 way true
+ZZD 93681 stack.Vince.40 drawn goes hidden false | dp -452.6 925.8 1.8 | step 48.6 | wrist 284.0 | off-world 29.1 | off-from 48.6
+ZZH 93681 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93681 stack.Vince.40 part goes | pad-to-drawn 158.7 index flat 88.2 up -131.9 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZW 93681   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -499.0 940.0 0.0 way true
+ZZD 93681 stack.Vince.41 drawn goes hidden false | dp -453.4 923.5 -0.2 | step 48.5 | wrist 283.8 | off-world 48.5 | off-from 48.5
+ZZH 93681 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93681 stack.Vince.41 part goes | pad-to-drawn 157.7 index flat 89.9 up -129.6 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZV 93682 points under 753 and inside 602: 56 of 450 | middle -473.45 752.80 124.75; middle -470.63 752.72 130.64; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; ring -472.44 752.57 155.98; ring -472.89 750.78 161.93; ring -470.58 750.67 167.72; ring -466.14 752.27 171.79; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -459.66 752.05 160.04; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -466.10 752.86 201.86; little -466.10 752.86 201.86; little -466.10 752.86 201.86
+ZZU 93682 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93682 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 808.8 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93682   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -439.6 956.5 2.3 way true
+ZZD 93682 stack.Vince.40 drawn goes hidden false | dp -408.2 912.2 3.4 | step 46.4 | wrist 308.7 | off-world 54.3 | off-from 95.0
+ZZH 93682 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93682 stack.Vince.40 part goes | pad-to-drawn 160.4 index flat 108.4 up -118.3 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZW 93682   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -499.0 940.0 0.0 way true
+ZZD 93682 stack.Vince.41 drawn goes hidden false | dp -410.2 907.9 -0.3 | step 45.9 | wrist 308.0 | off-world 94.4 | off-from 94.4
+ZZH 93682 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93682 stack.Vince.41 part goes | pad-to-drawn 158.4 index flat 110.0 up -114.0 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZV 93683 points under 753 and inside 602: 56 of 450 | middle -473.45 752.80 124.75; middle -470.63 752.72 130.64; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.71 120.04; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -463.71 752.00 122.36; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -462.67 751.97 124.54; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; middle -460.86 752.62 126.01; ring -472.44 752.57 155.98; ring -472.89 750.78 161.93; ring -470.58 750.67 167.72; ring -466.14 752.27 171.79; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -460.35 752.75 155.69; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -462.16 751.50 156.39; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.30 750.40 158.07; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -463.47 749.74 160.27; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -462.62 749.70 162.42; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -460.97 750.29 163.93; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -458.97 751.35 164.39; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -457.16 752.60 163.70; ring -459.66 752.05 160.04; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -467.83 752.97 196.44; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -468.12 752.38 198.42; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -467.49 752.34 200.40; little -466.10 752.86 201.86; little -466.10 752.86 201.86; little -466.10 752.86 201.86
+ZZU 93683 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93683 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 808.8 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93683   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -409.8 960.8 3.4 way true
+ZZD 93683 stack.Vince.40 drawn goes hidden false | dp -366.0 899.3 5.0 | step 44.2 | wrist 336.5 | off-world 75.6 | off-from 139.2
+ZZH 93683 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93683 stack.Vince.40 part goes | pad-to-drawn 174.0 index flat 138.5 up -105.4 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZW 93683   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 264.5 | p -499.0 940.0 0.0 way true
+ZZD 93683 stack.Vince.41 drawn goes hidden false | dp -369.6 893.2 -0.5 | step 43.3 | wrist 335.0 | off-world 137.7 | off-from 137.7
+ZZH 93683 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93683 stack.Vince.41 part goes | pad-to-drawn 170.8 index flat 139.0 up -99.3 | pad-to-hold - | lowest pad ring over felt 9.7 | under felt inside the rail 0 deepest -
+ZZV 93684 points under 753 and inside 602: 12 of 450 | ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; little -501.65 753.00 129.36; little -501.65 753.00 129.36; little -501.65 753.00 129.36
+ZZU 93684 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93684 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 835.4 137.0 | step 56.6 parts -15.7 26.6 -47.4 | waits none
+ZZW 93684   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -380.1 962.4 4.5 way true
+ZZD 93684 stack.Vince.40 drawn goes hidden false | dp -325.7 887.0 6.6 | step 42.1 | wrist 354.8 | off-world 93.0 | off-from 181.3
+ZZH 93684 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93684 stack.Vince.40 part goes | pad-to-drawn 195.4 middle flat 171.6 up -93.5 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZW 93684   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -470.2 948.5 -0.1 way true
+ZZD 93684 stack.Vince.41 drawn goes hidden false | dp -331.3 879.3 -0.6 | step 40.6 | wrist 351.4 | off-world 155.1 | off-from 178.3
+ZZH 93684 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93684 stack.Vince.41 part goes | pad-to-drawn 189.2 middle flat 168.6 up -85.8 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZV 93685 points under 753 and inside 602: 12 of 450 | ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; little -501.65 753.00 129.36; little -501.65 753.00 129.36; little -501.65 753.00 129.36
+ZZU 93685 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93685 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 835.4 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93685   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -350.4 961.3 5.6 way true
+ZZD 93685 stack.Vince.40 drawn goes hidden false | dp -287.6 875.3 8.0 | step 39.9 | wrist 388.3 | off-world 106.5 | off-from 221.2
+ZZH 93685 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93685 stack.Vince.40 part goes | pad-to-drawn 223.5 middle flat 208.1 up -81.8 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZW 93685   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -441.3 953.5 -0.2 way true
+ZZD 93685 stack.Vince.41 drawn goes hidden false | dp -295.6 866.4 -0.8 | step 38.0 | wrist 383.0 | off-world 169.7 | off-from 216.3
+ZZH 93685 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93685 stack.Vince.41 part goes | pad-to-drawn 215.3 middle flat 202.6 up -72.9 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZV 93686 points under 753 and inside 602: 12 of 450 | ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; little -501.65 753.00 129.36; little -501.65 753.00 129.36; little -501.65 753.00 129.36
+ZZU 93686 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93686 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 835.4 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93686   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -320.7 957.5 6.8 way true
+ZZD 93686 stack.Vince.40 drawn goes hidden false | dp -251.5 864.2 9.4 | step 37.8 | wrist 421.0 | off-world 116.2 | off-from 259.0
+ZZH 93686 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93686 stack.Vince.40 part goes | pad-to-drawn 253.1 middle flat 243.0 up -70.7 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZW 93686   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -412.5 955.0 -0.3 way true
+ZZD 93686 stack.Vince.41 drawn goes hidden false | dp -262.3 854.4 -0.9 | step 35.4 | wrist 413.5 | off-world 180.7 | off-from 251.7
+ZZH 93686 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93686 stack.Vince.41 part goes | pad-to-drawn 242.5 middle flat 234.7 up -60.9 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZV 93687 points under 753 and inside 602: 12 of 450 | ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -504.83 752.57 90.71; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -502.86 752.35 91.91; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; ring -500.56 752.52 92.02; little -501.65 753.00 129.36; little -501.65 753.00 129.36; little -501.65 753.00 129.36
+ZZU 93687 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93687 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 835.4 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93687   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -290.9 951.1 7.9 way true
+ZZD 93687 stack.Vince.40 drawn goes hidden false | dp -217.5 853.8 10.7 | step 35.6 | wrist 452.6 | off-world 121.9 | off-from 294.6
+ZZH 93687 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93687 stack.Vince.40 part goes | pad-to-drawn 282.8 middle flat 276.3 up -60.3 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZW 93687   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 230.2 | p -383.6 953.0 -0.4 way true
+ZZD 93687 stack.Vince.41 drawn goes hidden false | dp -231.5 843.2 -1.0 | step 32.8 | wrist 442.3 | off-world 187.6 | off-from 284.5
+ZZH 93687 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93687 stack.Vince.41 part goes | pad-to-drawn 269.1 middle flat 261.6 up -63.1 | pad-to-hold - | lowest pad ring over felt 12.4 | under felt inside the rail 0 deepest -
+ZZV 93688 points under 753 and inside 602: 0 of 450 |
+ZZU 93688 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93688 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 855.6 90.5 | step 53.4 parts -16.8 20.2 -46.4 | waits none
+ZZW 93688   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -261.2 942.0 9.0 way true
+ZZD 93688 stack.Vince.40 drawn goes hidden false | dp -185.5 844.0 11.9 | step 33.5 | wrist 489.5 | off-world 123.9 | off-from 328.1
+ZZH 93688 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93688 stack.Vince.40 part goes | pad-to-drawn 345.4 middle flat 341.9 up -49.1 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93688   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -354.8 947.6 -0.5 way true
+ZZD 93688 stack.Vince.41 drawn goes hidden false | dp -203.1 833.0 -1.1 | step 30.2 | wrist 474.8 | off-world 190.1 | off-from 314.6
+ZZH 93688 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93688 stack.Vince.41 part goes | pad-to-drawn 326.0 middle flat 323.8 up -38.0 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93689 points under 753 and inside 602: 0 of 450 |
+ZZU 93689 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93689 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 855.6 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93689   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -231.5 930.2 10.1 way true
+ZZD 93689 stack.Vince.40 drawn goes hidden false | dp -155.6 834.9 13.0 | step 31.3 | wrist 519.1 | off-world 121.9 | off-from 359.4
+ZZH 93689 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93689 stack.Vince.40 part goes | pad-to-drawn 374.0 middle flat 371.8 up -39.9 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93689   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -325.9 938.7 -0.7 way true
+ZZD 93689 stack.Vince.41 drawn goes hidden false | dp -177.2 823.6 -1.2 | step 27.5 | wrist 500.8 | off-world 188.0 | off-from 342.2
+ZZH 93689 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93689 stack.Vince.41 part goes | pad-to-drawn 350.9 middle flat 349.7 up -28.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93690 points under 753 and inside 602: 0 of 450 |
+ZZU 93690 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93690 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 855.6 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93690   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -201.8 915.8 11.3 way true
+ZZD 93690 stack.Vince.40 drawn goes hidden false | dp -127.7 826.4 14.1 | step 29.1 | wrist 546.9 | off-world 116.1 | off-from 388.5
+ZZH 93690 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93690 stack.Vince.40 part goes | pad-to-drawn 400.9 middle flat 399.7 up -31.4 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93690   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -297.1 926.3 -0.8 way true
+ZZD 93690 stack.Vince.41 drawn goes hidden false | dp -153.8 815.1 -1.3 | step 24.9 | wrist 524.4 | off-world 181.3 | off-from 367.1
+ZZH 93690 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93690 stack.Vince.41 part goes | pad-to-drawn 373.7 middle flat 373.1 up -20.2 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93691 points under 753 and inside 602: 0 of 450 |
+ZZU 93691 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93691 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 855.6 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93691   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -172.0 898.7 12.4 way true
+ZZD 93691 stack.Vince.40 drawn goes hidden false | dp -102.0 818.5 15.0 | step 27.0 | wrist 572.7 | off-world 106.5 | off-from 415.5
+ZZH 93691 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93691 stack.Vince.40 part goes | pad-to-drawn 426.1 middle flat 425.5 up -23.5 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93691   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 209.9 | p -268.2 910.4 -0.9 way true
+ZZD 93691 stack.Vince.41 drawn goes hidden false | dp -132.9 807.5 -1.4 | step 22.3 | wrist 545.6 | off-world 170.0 | off-from 389.4
+ZZH 93691 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93691 stack.Vince.41 part goes | pad-to-drawn 394.3 middle flat 394.1 up -12.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93692 points under 753 and inside 602: 0 of 450 |
+ZZU 93692 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93692 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 868.2 45.2 | step 50.3 parts -17.9 12.6 -45.3 | waits none
+ZZW 93692   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -142.3 878.9 13.5 way true
+ZZD 93692 stack.Vince.40 drawn goes hidden false | dp -78.2 811.2 15.9 | step 24.8 | wrist 611.5 | off-world 93.2 | off-from 440.3
+ZZH 93692 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93692 stack.Vince.40 part goes | pad-to-drawn 497.1 little flat 494.7 up -48.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93692   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -239.4 891.1 -1.0 way true
+ZZD 93692 stack.Vince.41 drawn goes hidden false | dp -114.4 800.9 -1.5 | step 19.7 | wrist 577.9 | off-world 154.2 | off-from 409.0
+ZZH 93692 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93692 stack.Vince.41 part goes | pad-to-drawn 459.7 little flat 458.1 up -38.3 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93693 points under 753 and inside 602: 0 of 450 |
+ZZU 93693 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93693 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 868.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93693   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -112.6 856.4 14.6 way true
+ZZD 93693 stack.Vince.40 drawn goes hidden false | dp -56.6 804.6 16.7 | step 22.7 | wrist 633.7 | off-world 76.3 | off-from 463.0
+ZZH 93693 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93693 stack.Vince.40 part goes | pad-to-drawn 518.1 little flat 516.4 up -42.0 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93693   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -210.5 868.3 -1.1 way true
+ZZD 93693 stack.Vince.41 drawn goes hidden false | dp -98.4 795.1 -1.5 | step 17.0 | wrist 594.4 | off-world 133.9 | off-from 426.1
+ZZH 93693 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93693 stack.Vince.41 part goes | pad-to-drawn 475.3 little flat 474.2 up -32.5 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93694 points under 753 and inside 602: 0 of 450 |
+ZZU 93694 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93694 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 868.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93694   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -82.9 831.3 15.8 way true
+ZZD 93694 stack.Vince.40 drawn goes hidden false | dp -37.0 798.6 17.5 | step 20.5 | wrist 653.7 | off-world 56.4 | off-from 483.5
+ZZH 93694 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93694 stack.Vince.40 part goes | pad-to-drawn 537.2 little flat 536.0 up -36.0 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93694   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -181.7 842.0 -1.2 way true
+ZZD 93694 stack.Vince.41 drawn goes hidden false | dp -84.8 790.1 -1.6 | step 14.4 | wrist 608.5 | off-world 109.9 | off-from 440.5
+ZZH 93694 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93694 stack.Vince.41 part goes | pad-to-drawn 488.5 little flat 487.7 up -27.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93695 points under 753 and inside 602: 0 of 450 |
+ZZU 93695 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93695 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 868.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93695   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -53.1 803.5 16.9 way true
+ZZD 93695 stack.Vince.40 drawn goes hidden false | dp -19.5 793.2 18.2 | step 18.3 | wrist 671.7 | off-world 35.2 | off-from 501.8
+ZZH 93695 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93695 stack.Vince.40 part goes | pad-to-drawn 554.4 little flat 553.5 up -30.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93695   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 205.7 | p -152.8 812.2 -1.3 way true
+ZZD 93695 stack.Vince.41 drawn goes hidden false | dp -73.7 786.1 -1.6 | step 11.8 | wrist 620.0 | off-world 83.3 | off-from 452.3
+ZZH 93695 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93695 stack.Vince.41 part goes | pad-to-drawn 499.4 little flat 498.8 up -23.5 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZV 93696 points under 753 and inside 602: 0 of 450 |
+ZZU 93696 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93696 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 48.0 parts -18.9 -0.4 -44.2 | waits none
+ZZW 93696   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -23.4 773.0 18.0 way true
+ZZD 93696 stack.Vince.40 drawn goes hidden false | dp -4.0 788.5 18.7 | step 16.2 | wrist 706.0 | off-world 24.8 | off-from 518.0
+ZZH 93696 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93696 stack.Vince.40 part goes | pad-to-drawn 628.8 little flat 627.7 up -36.7 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZW 93696   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -124.0 779.0 -1.4 way true
+ZZD 93696 stack.Vince.41 drawn goes hidden false | dp -65.1 783.0 -1.6 | step 9.2 | wrist 645.8 | off-world 59.0 | off-from 461.5
+ZZH 93696 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93696 stack.Vince.41 part goes | pad-to-drawn 565.4 little flat 564.5 up -31.2 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZV 93697 points under 753 and inside 602: 0 of 450 |
+ZZU 93697 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93697 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93697   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -15.4 773.0 18.3 way true
+ZZD 93697 stack.Vince.40 drawn goes hidden false | dp 9.4 784.4 19.2 | step 14.0 | wrist 719.8 | off-world 27.3 | off-from 532.0
+ZZH 93697 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93697 stack.Vince.40 part goes | pad-to-drawn 641.9 little flat 641.0 up -32.5 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZW 93697   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -116.0 779.0 -1.5 way true
+ZZD 93697 stack.Vince.41 drawn goes hidden false | dp -58.9 780.8 -1.7 | step 6.6 | wrist 652.2 | off-world 57.1 | off-from 468.0
+ZZH 93697 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93697 stack.Vince.41 part goes | pad-to-drawn 571.4 little flat 570.6 up -29.0 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZV 93698 points under 753 and inside 602: 0 of 450 |
+ZZU 93698 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93698 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93698   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -7.9 773.0 18.6 way true
+ZZD 93698 stack.Vince.40 drawn goes hidden false | dp 20.8 780.9 19.7 | step 11.9 | wrist 731.5 | off-world 29.8 | off-from 543.9
+ZZH 93698 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93698 stack.Vince.40 part goes | pad-to-drawn 653.0 little flat 652.3 up -29.1 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZW 93698   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -108.5 779.0 -1.5 way true
+ZZD 93698 stack.Vince.41 drawn goes hidden false | dp -55.2 779.4 -1.7 | step 3.9 | wrist 656.1 | off-world 53.3 | off-from 471.9
+ZZH 93698 stack.Vince.41 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93698 stack.Vince.41 part goes | pad-to-drawn 575.0 little flat 574.3 up -27.6 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZV 93699 points under 753 and inside 602: 0 of 450 |
+ZZU 93699 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93699 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93699   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -0.9 773.0 18.9 way true
+ZZD 93699 stack.Vince.40 drawn goes hidden false | dp 30.0 778.1 20.0 | step 9.7 | wrist 741.0 | off-world 31.4 | off-from 553.6
+ZZH 93699 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93699 stack.Vince.40 part goes | pad-to-drawn 662.1 little flat 661.6 up -26.2 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZW 93699   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 218.6 | p -101.4 779.0 -1.5 way true
+ZZD 93699 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 1.3 | wrist 657.4 | off-world 47.5 | off-from 473.3
+ZZH 93699 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93699 stack.Vince.41 part landed | pad-to-drawn 576.2 little flat 575.5 up -27.2 | pad-to-hold - | lowest pad little over felt 8.7 | under felt inside the rail 0 deepest -
+ZZV 93700 points under 753 and inside 602: 0 of 450 |
+ZZU 93700 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93700 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 46.6 parts -15.7 13.7 -41.7 | waits none
+ZZW 93700   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p 5.6 773.0 19.1 way true
+ZZD 93700 stack.Vince.40 drawn goes hidden false | dp 37.3 775.8 20.3 | step 7.6 | wrist 768.1 | off-world 31.8 | off-from 561.2
+ZZH 93700 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93700 stack.Vince.40 part goes | pad-to-drawn 721.8 little flat 721.8 up -5.2 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZW 93700   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p -94.9 779.0 -1.5 way true
+ZZD 93700 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 676.0 | off-world 40.9 | off-from 473.3
+ZZH 93700 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93700 stack.Vince.41 part landed | pad-to-drawn 628.2 little flat 628.2 up -8.4 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZV 93701 points under 753 and inside 602: 0 of 450 |
+ZZU 93701 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93701 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93701   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p 11.7 773.0 19.3 way true
+ZZD 93701 stack.Vince.40 drawn goes hidden false | dp 42.4 774.3 20.5 | step 5.4 | wrist 773.4 | off-world 30.8 | off-from 566.6
+ZZH 93701 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93701 stack.Vince.40 part goes | pad-to-drawn 726.9 little flat 726.9 up -3.6 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZW 93701   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p -88.9 779.0 -1.6 way true
+ZZD 93701 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 676.0 | off-world 34.9 | off-from 473.3
+ZZH 93701 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93701 stack.Vince.41 part landed | pad-to-drawn 628.2 little flat 628.2 up -8.4 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZV 93702 points under 753 and inside 602: 0 of 450 |
+ZZU 93702 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93702 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93702   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p 17.2 773.0 19.5 way true
+ZZD 93702 stack.Vince.40 drawn goes hidden false | dp 45.5 773.3 20.6 | step 3.2 | wrist 776.6 | off-world 28.3 | off-from 569.8
+ZZH 93702 stack.Vince.40 part goes steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93702 stack.Vince.40 part goes | pad-to-drawn 730.0 little flat 730.0 up -2.7 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZW 93702   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p -83.3 779.0 -1.6 way true
+ZZD 93702 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 676.0 | off-world 29.3 | off-from 473.3
+ZZH 93702 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93702 stack.Vince.41 part landed | pad-to-drawn 628.2 little flat 628.2 up -8.4 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZV 93703 points under 753 and inside 602: 0 of 450 |
+ZZU 93703 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93703 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93703   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p 22.3 773.0 19.7 way true
+ZZD 93703 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 1.1 | wrist 777.6 | off-world 24.2 | off-from 570.9
+ZZH 93703 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93703 stack.Vince.40 part landed | pad-to-drawn 731.0 little flat 731.0 up -2.4 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZW 93703   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 233.2 | p -78.2 779.0 -1.6 way true
+ZZD 93703 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 676.0 | off-world 24.2 | off-from 473.3
+ZZH 93703 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93703 stack.Vince.41 part landed | pad-to-drawn 628.2 little flat 628.2 up -8.4 | pad-to-hold - | lowest pad little over felt 22.2 | under felt inside the rail 0 deepest -
+ZZV 93704 points under 753 and inside 602: 0 of 450 |
+ZZU 93704 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93704 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 52.4 parts 48.2 -5.6 20.0 | waits none
+ZZW 93704   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p 26.9 773.0 19.9 way true
+ZZD 93704 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 0.0 | wrist 727.9 | off-world 19.6 | off-from 570.9
+ZZH 93704 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93704 stack.Vince.40 part landed | pad-to-drawn 653.8 little flat 653.5 up -21.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZW 93704   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut null | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p -73.6 779.0 -1.6 way true
+ZZD 93704 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 626.7 | off-world 19.6 | off-from 473.3
+ZZH 93704 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93704 stack.Vince.41 part landed | pad-to-drawn 551.5 little flat 550.8 up -27.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZV 93705 points under 753 and inside 602: 0 of 450 |
+ZZU 93705 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93705 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93705   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p 31.0 773.0 20.1 way true
+ZZD 93705 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 0.0 | wrist 727.9 | off-world 15.5 | off-from 570.9
+ZZH 93705 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93705 stack.Vince.40 part landed | pad-to-drawn 653.8 little flat 653.5 up -21.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZW 93705   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p -69.5 779.0 -1.6 way true
+ZZD 93705 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 626.7 | off-world 15.5 | off-from 473.3
+ZZH 93705 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93705 stack.Vince.41 part landed | pad-to-drawn 551.5 little flat 550.8 up -27.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZV 93706 points under 753 and inside 602: 0 of 450 |
+ZZU 93706 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93706 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93706   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p 34.7 773.0 20.2 way true
+ZZD 93706 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 0.0 | wrist 727.9 | off-world 11.9 | off-from 570.9
+ZZH 93706 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93706 stack.Vince.40 part landed | pad-to-drawn 653.8 little flat 653.5 up -21.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZW 93706   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p -65.8 779.0 -1.6 way true
+ZZD 93706 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 626.7 | off-world 11.9 | off-from 473.3
+ZZH 93706 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93706 stack.Vince.41 part landed | pad-to-drawn 551.5 little flat 550.8 up -27.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZV 93707 points under 753 and inside 602: 0 of 450 |
+ZZU 93707 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93707 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93707   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p 37.8 773.0 20.3 way true
+ZZD 93707 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 0.0 | wrist 727.9 | off-world 8.7 | off-from 570.9
+ZZH 93707 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93707 stack.Vince.40 part landed | pad-to-drawn 653.8 little flat 653.5 up -21.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZW 93707   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 186.5 | p -62.7 779.0 -1.7 way true
+ZZD 93707 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 626.7 | off-world 8.7 | off-from 473.3
+ZZH 93707 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93707 stack.Vince.41 part landed | pad-to-drawn 551.5 little flat 550.8 up -27.0 | pad-to-hold - | lowest pad little over felt 9.8 | under felt inside the rail 0 deepest -
+ZZV 93708 points under 753 and inside 602: 1 of 450 | little -551.82 753.00 -36.81
+ZZU 93708 below 0 of 450 | least-flat - most-flat - | in517 0 in529 0 in-edge-600.0 0 | deepest - deepest-in-edge - | fingers-in-edge -
+ZZW 93708 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 1 | hand_R -624.7 876.7 -0.7 | step 52.2 parts 48.2 0.8 20.0 | waits none
+ZZW 93708   stack.Vince.40 call nth 0 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 140.7 | p 40.5 773.0 20.4 way true
+ZZD 93708 stack.Vince.40 drawn landed hidden false | dp 46.5 773.0 20.6 | step 0.0 | wrist 679.5 | off-world 6.1 | off-from 570.9
+ZZH 93708 stack.Vince.40 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93708 stack.Vince.40 part landed | pad-to-drawn 587.4 middle flat 587.4 up 6.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW 93708   stack.Vince.41 call nth 1 of 2 first 93679 since 93680 known 93680 by top up cut 93704 | from -499.0 940.0 0.0 | top -499.0 940.0 0.0 wrist to top 140.7 | p -60.0 779.0 -1.7 way true
+ZZD 93708 stack.Vince.41 drawn landed hidden false | dp -54.0 779.0 -1.7 | step 0.0 | wrist 579.0 | off-world 6.1 | off-from 473.3
+ZZH 93708 stack.Vince.41 part landed steps touch 9007199254740991 letGo 9007199254740991 alone true | hold not asked (tick outside touch to letGo)
+ZZP 93708 stack.Vince.41 part landed | pad-to-drawn 484.4 middle flat 484.4 up 0.6 | pad-to-hold - | lowest pad little over felt 13.0 | under felt inside the rail 0 deepest -
+ZZW END tick 93708 after 129.8 s
+
+ ✓ |unit| tests/zz_padpts4.test.ts (1 test) 129794ms
+     ✓ prints the span  129792ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  19:39:11
+   Duration  132.74s (transform 2.23s, setup 0ms, import 2.77s, tests 129.79s, environment 0ms)
+
+exit 0 seconds 134.1; / free 1951 MB; END 12:41:24 PM; available 7461 MB
