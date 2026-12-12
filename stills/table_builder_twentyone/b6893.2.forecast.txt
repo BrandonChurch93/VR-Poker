@@ -1,0 +1,63 @@
+B6893 (2): THE FORECAST OF THE LIKE READ OF VINCE'S AND DONNIE'S
+HANDS ON A WAY, pushed before the start.
+The table's second builder, 2:20 AM MT, Dec 12, 2026.
+
+WHAT: ONE process, one start, on the top 0743e0b4, rough tier, the
+night of seed 2 with the list read. The probe zz_tipmen (beside
+this as b6893.zz_tipmen.test.ts.txt, 442 lines, sha256
+378c53d43bf715c9177c632e1146521440b28809ca4e96e416d06a459cb6975a)
+is zz_tipcard of B6877 turned to the two men: its first 77 lines
+are the same but one import (heldBy), and READ 1 and READ 2 are the
+same lines with the man's left hold and the man's finger names
+(Donnie's fifth read as pinky, by b6893.1.result.txt).
+ PASS A, nothing drawn: the night stepped until, for each of the
+  two men, the first tick S is found on which the world's share
+  (fanUpOf) of a card of his changes to a value between 0 and 1:
+  falling, his first WAY DOWN; rising, his first WAY UP. Four ways
+  at the most. It ends when all four are found or the night is over.
+ PASS B, a second night of the same seed in the same process (as
+  the standing row at line 469 of tests/table.fansteps.test.ts
+  does): for each way the whole scene is drawn on every tick from
+  S - 70 to S + 13 and read on the 21 ticks S - 7 to S + 13.
+  B6877 read 31050 to 31070 and Sal's S was 31057: the same form.
+ It writes one print for each way and one of the ways found.
+ One thing differs from B6877's print: the C lines name every card
+ of the man's on a read tick, not only those within 300 mm.
+
+THE COMMAND, whole: bash /tmp/b6893.sh (beside this as
+b6893.sh.txt). It checks out 0743e0b4, copies the probe to
+tests/zz_tipmen.test.ts, starts once
+ ZZ_SEED=2 ZZ_MEN=Vince,Donnie
+ ZZ_OUT=/home/user/prints/b6893.tipmen.seed2.0743e0b4
+ NO_COLOR=1 npx vitest run --project unit tests/zz_tipmen.test.ts
+takes the probe out again and goes home to 7a5b884d.
+
+FORECAST: 60 s in all, both men (so not over 300 s: both in one
+process, B6893 (2)). From B6877: 14 s and 13 s by the wall for one
+night stepped 31,006 ticks undrawn and 84 drawn. Here two nights
+are stepped, each no farther than its end (71,492 ticks: MEASURED
+on the whole-night probe of this night), and 336 ticks at the most
+are drawn. Where the four ways lie in the night: UNKNOWN.
+BOUND: 75 s (1.25 times the forecast), ended from outside by the
+runner; a run cut there is NOT REPORTED and not started again.
+MEMORY: B6877 took 521 MB at the most (7,174 MB available before,
+6,653 MB at the least). Forecast here: 700 MB at the most.
+FLOORS, mine: no start under 1,640 MB of memory available (the
+available column), stopped under 1,600 MB; no start under 2,000 MB
+free on /. Nothing beside it: no read, no grep, no git.
+
+HOW THE PRINTS WILL BE READ (set before the start)
+ For each way of each man, over its 21 ticks:
+ FAULT 1, first rule: skin of the last joint of his middle finger
+  on both sides of a card's solid, feet inside: YES or NO, ticks.
+ FAULT 1, second rule (b6877.1.result.txt, dated 1:46 AM): the
+  joint to one side by more than 0.5 mm and skin of that joint past
+  the solid on the other, any finger, the card nearest the joint:
+  YES or NO, lines. Read by the script of B6883 over the prints.
+ FAULT 2: a card's rim through a card: pairs and deepest by tick.
+ A way not found in the night is said as NOT FOUND, not as NO.
+WHAT IT WILL NOT READ
+ A way the man makes by a step of his own while the world's share
+ stands at 1 (draw.ts 1858: what he plays); any later way of the
+ night; any other seed; the film tier; ab14c7dc; any picture.
+No src line changed; nothing placed, offered or laid; no bar set.
