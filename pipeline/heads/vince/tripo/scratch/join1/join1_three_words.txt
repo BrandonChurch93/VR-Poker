@@ -1,0 +1,30 @@
+join1_three_words.txt -- ONE SUM BY FILE on the lead's B6851 (6): the seat's three px that differ between the standing list and the
+made list (612,374 at tick 60; 605,368 at tick 18; 603,369 at tick 70), each read at the px's middle and at the 16 places, on both
+lists. Clock read 12:25:20 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. No tool of this sum is written yet. No
+make, no draw, no page run. Nothing is offered, placed or laid.
+THE TOOL (join1_three.py; one start; it ends itself at 120 s; it writes its print alone). The lead's word is "the same tool":
+join1_box.py holds its px in a list written in it, so other px need a file of their own. join1_three.py is join1_box.py's own lines
+down to the reading of one px (the files, the controls, the poses by their sources, the cameras, the top light at (-0.76, 2.51, 0)),
+with the list of px changed to the three above on the seat's camera, and a 17th place added to each px: its middle (x + 0.5,
+y + 0.5), read first and named apart. The box of join1_box.py is not read again.
+AT EACH PLACE, ON EACH LIST: (i) the triangle nearest the eye among the faces toward the eye; (ii) the top light's ray to that point:
+whether the point's face is toward the light, how many faces with their back to the light lie before it, and whether a joining
+triangle (the 87 of join1_make.py's rule) is met before it, with how far before.
+"The standing list" is the film file 4bcaaff2; "the made list" the seven-left file 44e38c72 in /dev/shm/join1/pair.
+FORECAST (written before the tool; not to be reworded):
+ T1 the controls hold (files as before; fit leftover no more than 0.05 px at ticks 60, 18, 70).
+ T2 px 612,374, tick 60: the 16 places read as join1_light.print.txt has them (skin nearest, one triangle on both lists at 16; the
+    light's ray meets a joining triangle before the skin point at 6 of 16 on the standing list, 0 on the made). The middle: one skin
+    triangle on both lists, and the light's ray meets no joining triangle on either list.
+ T3 px 605,368, tick 18: (i) the standing list has 37954 nearest at 1 of 16 places and skin at 15; the made list skin at 16; at the
+    middle one skin triangle on both lists. (ii) the light's ray meets a joining triangle before the skin point at 2 to 12 of 16
+    on the standing list and at 0 on the made. For the middle's ray I make no forecast: I hold no row beside it to rest one on.
+ T4 px 603,369, tick 70: (i) one triangle on both lists at all 16 places and at the middle, skin. (ii) the light's ray meets a
+    joining triangle before the skin point at 1 to 12 of 16 on the standing list and at 0 on the made. The middle's ray: no forecast.
+ T5 at each of the three px, on both lists, 12 or more of the 16 places are shaded by this sum (the face away from the light or a
+    back before it).
+ T6 one process, under 30 s, peak under 600 MB, root 0 MB.
+WHAT IT CANNOT SAY: what the drawer's own shadow does (a map of 512 px, filtered, with a bias; the normals smoothed over the rows):
+this sum knows a ray and flat faces only. The stick and the eyeballs are not in the light's ray (the head's mesh alone, as in the
+two sums before). Places other than the 17; ticks other than 18, 60, 70; cameras other than the seat's. If (i) and (ii) read the
+same on both lists at ticks 60 and 70, their cause stays UNKNOWN.
