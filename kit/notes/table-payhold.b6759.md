@@ -4070,3 +4070,31 @@ These greens are on scratch: no bar is called MET by them. Nothing named, offere
 SECOND ROAD on the group's files (MEASURED): fe5aba7b's tree holds 87 files tests/table.*.test.ts; the group's print
 has a pass mark on 85; the 2 not in the group are tests/table.far.browser.test.ts and
 tests/table.wholehand.browser.test.ts, which the two projects named do not take. NOT RUN: those two browser files.
+
+### 45.52 (after B7207): THE NEXT, on paper, no start: the same fault where the page reaches it (the list read)
+WHY: today's seat read is of a state that arises with the list NOT read. The page reads the list. BY FILE (my
+dumps of Dec 11, /dev/shm/b6484/dump.night.list.on0743e0b4.jsonl and .onfe5aba7b.jsonl, 42,074 stamp rows each,
+night.first, seeds 1 to 24, the list read; read again today, no start): on 0743e0b4 the stamp takes an action
+begun on first less one on 12 things, all Sal's, in 4 moves:
+| seed | first tick | things | kind | stamped on 0743e0b4 | stamped on fe5aba7b |
+| 4 | 51,641 | card.4, card.35, card.14 | deal | "puff his cigar" since 51,640, cut 51,644 | "deal the draw" since 51,644, cut 51,724 |
+| 10 | 10,745 | stack.Sal.9 | ante | "puff his cigar" since 10,744, cut 10,748 | "ante" since 10,748, cut 10,800 |
+| 10 | 23,637 | card.38, card.46, card.7, card.8, card.49 | fold | "idle" since 23,636, cut 23,640 | "fold" since 23,640, cut 23,688 |
+| 16 | 132,245 | card.34, card.24, card.20 | deal | "puff his cigar" since 132,244, cut 132,248 | "deal the draw" since 132,248, cut 132,328 |
+The other three counts, read again from the dumps: hand.whole with the list read 0 of 1,342 rows; night.first
+silent 46; hand.whole silent 3 (seed 21's three).
+SEAT MEASURE: NOT READ for any of the four. The dumps hold the stamps, not where a thing is drawn or where his
+hold is; so I cannot say from them which is the worst from the seat, nor that any is seen.
+WHAT IT WOULD TAKE, in starts (none taken):
+1. A print first, rough, no picture: the things' drawn places and Sal's two holds tick by tick over the move, on
+   0743e0b4 and on fe5aba7b: my probe zz_s21men with its night begun as night.first with the list read (one line
+   of the probe; the probe is outside the tree). By the take's seconds today (38,876 ticks in 12.6 s with the
+   list read, without a drawn man) and the probe's of Dec 11, about 60 s for seed 10 to tick 23,700 and about
+   130 s for seed 4 to tick 51,750, each tree. Two starts a move.
+2. Then the seat pair as today: a take and a film draw on each tree at the tick the print names: four starts,
+   about 15 s and 125 s each.
+MY PICK, if the lead wants one: seed 10's fold at 23,637 first (five cards, a kind the seat has not seen, the
+shortest way to its tick), with seed 10's ante at 10,745 read in the same print (the same night, no start more);
+then seed 4's deal. 6 starts for the first, by the list above.
+NOT A PICK OF MINE: anything on fe5aba7b's standing. It is scratch; bar 9 by its letter and the ruling on it are
+the lead's.
