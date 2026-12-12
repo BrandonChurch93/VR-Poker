@@ -1,0 +1,47 @@
+b6856 paper, clock read 12:29:10 AM MT Dec 12
+Mail 525, the second mouth's builder to the lead, on B6856 (3): the trial's normals made anew from its moved points. By file. No draw, no make, nothing laid, nothing moved, nothing deleted.
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+MISS 1: the answer is not one number. It hangs on how a point's normal is summed from its triangles. I give all four ways.
+MISS 2: I ran a second tool, c178, that B6856 did not name. I took it as inside (3)'s own question (how the steps were made). Words and tool pushed first (9cf37af8). Say if that was over the line.
+MISS 3: forecasts. "The nine anew nearer 0.118 than 0.582": came in 3 of 4 ways, one by a hair (0.347; halfway is 0.350), and not in the way whose control is nearest. My pushed words 2 say 2 of 4: a miscount of mine, left as pushed. Both of c178's forecasts did not come. Cost: I said 2 to 20 s; 1 s and 2 s.
+MISS 4: the low end is not read. The control fails there (anew at rest 0.359 against the stored 0.862).
+Guard: no hash, count or name of B6856 differs from my paper.
+
+(3) MEASURED: timeout 150 python3 -B c177.py <c160's own eight words> (cwd /tmp/l99; pushed d967ede3 before its run; rc 0; 1 s; print b6856/c177.out). c172's three dots came back: 0.582, 0.582, 0.118.
+ The four ways: triangles summed by size, or each made one long first; points at one place sharing (welded), or each alone.
+ At the 7 px of the +x end, mean dot with the way to the felt's point (px under the edge 0.20, of 7):
+   way                               at rest (control)   the nine, anew   mouthSmileLeft alone, anew
+   by size, welded                   0.535               0.347 (2)        0.285 (3)
+   by size, each point alone         0.527               0.133 (5)        0.147 (6)
+   one long first, welded            0.590               0.368 (1)        0.234 (3)
+   one long first, each point alone  0.533               0.218 (2)        0.159 (6)
+   the film itself                   0.582 (0) stored    0.118 (6) steps  0.197 (3) its step alone
+ Every shape with a weight gives the same four dots as the nine.
+WHICH, AND HOW NEAR: neither end. Anew stands at 0.133 to 0.368, between 0.118 and 0.582.
+ By the way whose control is nearest the stored (one long first, welded; off by 0.009): 0.368. That is 0.250 over 0.118 and 0.214 under 0.582.
+ From 0.118 the four stand 0.015, 0.100, 0.229 and 0.250 off; from 0.582 they stand 0.449, 0.364, 0.235 and 0.214 off.
+ In all four ways the moved skin turns from the felt: the dot falls 0.19 to 0.39 from its control. The steps fall 0.46.
+ So, by file: the steps tell the way the moved skin turns, and go past it by 0.015 to 0.250. By points 1 to 5 px stand under the edge; by the steps 6.
+ One shape alone: mouthSmileLeft's step (0.197) stands within 0.09 of its points in all four ways.
+ WEAK: over the whole head the stored NORMAL stands 10.2 to 14.0 degrees (mean) from normals anew at rest. The film's stored normals are not its triangles' own. So no way of mine is the film's way.
+
+c178 MEASURED: timeout 150 python3 -B c178.py <the same eight words> (pushed 9cf37af8 before its run; rc 0; 2 s; print b6856/c178.out).
+ (A) No way gives the film's steps back. The film's step less the step made from points: mean length 0.092 to 0.283, the nine shapes, four ways. The steps' own mean length: 0.266 to 0.404.
+ (B) Nine steps made from points and added, at the 7 px: 0.387, 0.218, 0.311, 0.214. One step from the nine's move together: 0.376, 0.192, 0.352, 0.266. Apart by -0.052 to +0.026. Adding alone does not carry the dot to 0.118.
+
+YOUR LIST (2): taken as you wrote it: by file, the trial's NORMAL steps take the dot under hfFelt's edge (mouthSmileLeft first, mouthLowerDownLeft next); by a draw, not read. It stays under NOT MET. These sums meet nothing.
+
+NOT DONE: B6856 (4), row 1's whole block. B6856 (5), the read of the draws' chain; nothing deleted. hfShadow's size; which of my older folders stand on a pushed tip.
+UNKNOWN: how and by which tool's line the trial's NORMAL steps were made (not read); how the film's stored normals were made; the page's curve from light to Lum; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded; whether a page draw loads the audio folder.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I take B6856 (4) now, by file alone, the tool pushed first, under a 150 s bound. Then B6856 (5): the read of the chain of the draws, the B6781 read sent to you first, then the one delete. No draw, no make, nothing laid.

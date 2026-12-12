@@ -1,0 +1,24 @@
+CONTROL: HELD
+SHAPES: with a NORMAL step not 0 and a weight: 9 (jawOpen, mouthSmileLeft, mouthSmileRight, mouthLowerDownLeft, mouthLowerDownRight, mouthUpperUpLeft, mouthUpperUpRight, cheekSquintLeft, cheekSquintRight). With a POSITION step and a weight: 18. Points 12499, rest places after welding 10671, triangles 22333
++x END, 7 px, the dot as c172 had it: base stored 0.582, trial stored 0.582, trial own (its steps) 0.118; under the edge 0.20: 0, 0, 6
+the points: moved by the nine against moved by every shape with a weight: apart at most 10.1440 mm over the head
+WAY by size, welded. CONTROL at rest: anew against the stored NORMAL over the head: mean 10.22 degrees, most 179.5; at the 7 px the dot 0.535 against the stored 0.582
+WAY by size, welded. ANEW FROM THE MOVED POINTS, the dot at the 7 px: the nine 0.347 (under the edge 2 of 7); mouthSmileLeft alone 0.285 (3); every weighted shape 0.347. The stored turned by (anew moved - anew rest): the nine 0.376 (2), mouthSmileLeft alone 0.309 (3)
+WAY by size, each point alone. CONTROL at rest: anew against the stored NORMAL over the head: mean 12.40 degrees, most 179.3; at the 7 px the dot 0.527 against the stored 0.582
+WAY by size, each point alone. ANEW FROM THE MOVED POINTS, the dot at the 7 px: the nine 0.133 (under the edge 5 of 7); mouthSmileLeft alone 0.147 (6); every weighted shape 0.133. The stored turned by (anew moved - anew rest): the nine 0.192 (3), mouthSmileLeft alone 0.212 (3)
+WAY one long first, welded. CONTROL at rest: anew against the stored NORMAL over the head: mean 11.90 degrees, most 179.5; at the 7 px the dot 0.590 against the stored 0.582
+WAY one long first, welded. ANEW FROM THE MOVED POINTS, the dot at the 7 px: the nine 0.368 (under the edge 1 of 7); mouthSmileLeft alone 0.234 (3); every weighted shape 0.368. The stored turned by (anew moved - anew rest): the nine 0.352 (0), mouthSmileLeft alone 0.225 (3)
+WAY one long first, each point alone. CONTROL at rest: anew against the stored NORMAL over the head: mean 13.98 degrees, most 179.5; at the 7 px the dot 0.533 against the stored 0.582
+WAY one long first, each point alone. ANEW FROM THE MOVED POINTS, the dot at the 7 px: the nine 0.218 (under the edge 2 of 7); mouthSmileLeft alone 0.159 (6); every weighted shape 0.218. The stored turned by (anew moved - anew rest): the nine 0.266 (0), mouthSmileLeft alone 0.217 (3)
+THE WAY WHOSE CONTROL STANDS NEAREST THE STORED (one long first, welded; off by 0.009 at the 7 px): the nine anew 0.368: from the trial's own 0.118 by +0.250, from the base's 0.582 by -0.214. mouthSmileLeft alone anew 0.234: from its step's alone 0.197 by +0.037, from 0.582 by -0.348. The stored turned: the nine 0.352
+LOW END, 19 px (by size, welded): the dot anew at rest 0.359, anew from the nine's moved points 0.341 (under the edge 8 of 19); c172 had base 0.862, trial own 0.856
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+px 256,533 (one long first, welded): base stored 0.554; trial own 0.081; anew at rest 0.508; anew, the nine 0.279; anew, mouthSmileLeft alone 0.142; stored turned, the nine 0.305
+px 257,533 (one long first, welded): base stored 0.638; trial own 0.109; anew at rest 0.678; anew, the nine 0.435; anew, mouthSmileLeft alone 0.293; stored turned, the nine 0.417
+px 258,533 (one long first, welded): base stored 0.642; trial own 0.100; anew at rest 0.695; anew, the nine 0.498; anew, mouthSmileLeft alone 0.354; stored turned, the nine 0.441
+px 258,532 (one long first, welded): base stored 0.494; trial own 0.083; anew at rest 0.450; anew, the nine 0.178; anew, mouthSmileLeft alone 0.099; stored turned, the nine 0.215
+px 260,533 (one long first, welded): base stored 0.638; trial own 0.067; anew at rest 0.706; anew, the nine 0.572; anew, mouthSmileLeft alone 0.385; stored turned, the nine 0.460
+px 260,532 (one long first, welded): base stored 0.627; trial own 0.144; anew at rest 0.659; anew, the nine 0.406; anew, mouthSmileLeft alone 0.283; stored turned, the nine 0.385
+px 260,531 (one long first, welded): base stored 0.479; trial own 0.239; anew at rest 0.437; anew, the nine 0.204; anew, mouthSmileLeft alone 0.082; stored turned, the nine 0.238
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 23; limit 60)
