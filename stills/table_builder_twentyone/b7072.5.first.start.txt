@@ -1,0 +1,24 @@
+B7072 (5): AFTER THE FIRST START, BEFORE THE SECOND
+The table's second builder, 10:08 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me; NOT CAST by the first table. Headset: UNKNOWN.
+
+bash /tmp/b7072.5.sh 2: 10:06:32 to 10:07:20 AM, 48 s, exit 0,
+1 passed, on scratch (a3) 0aee6cdf. Available column 7,167 MB
+before, 6,649 at the least, 7,184 after; / 9,502 > 9,499 MB.
+45 ways, the same as (a2)'s (diff of the ZZM WAY lines: 0).
+
+FELL (forecast b7072.5.forecast.txt), seed 2:
+ Two not his: 33; I wrote 25 (as (a2)). FELL: the given-up cards
+  now cross one another more than they did.
+ A kind I wrote no forecast for and should have: crossings the
+  reader calls "other": 17, deepest 6.500 mm; 0 on (a2).
+HELD on seed 2: the time; the least MB; the ways; joints and
+ palm on its way 0; two of his fan 0; a part of his hand through
+ a card not his 34 (0 to 120; (a2) 252); his on its way with a
+ card not his 131 (30 to 260; (a2) 47, the top 245), deepest
+ 30.181 mm (10 to 35); ways deeper than (a2) 8 (3 to 9); the most
+ turn 25.339.
+NEW FORECAST for seed 3 where the first fell: two not his 39 to
+ 60; "other" 10 to 50. The rest stands as written.
+(python3 b7072.6.table.py.txt <a2 stem> <a3 stem> "<name>"
+"<name>"; python3 b7005.3.count.py.txt "a3=<glob>")
