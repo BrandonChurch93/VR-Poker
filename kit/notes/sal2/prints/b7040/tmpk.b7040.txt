@@ -1,0 +1,5 @@
+B7040 (3): the four largest folders of /tmp/k against the clone's objects (8:43 AM MT, Dec 12). MEASURED: git hash-object of each file; GIT_NO_LAZY_FETCH=1 git cat-file --batch-check. 'in' = the same bytes as a blob in the clone; whether that blob is on a branch of the remote: NOT READ.
+slab: files in 23, not in 726
+thirteen: files in 384, not in 2100
+collar: files in 4, not in 864
+gap: files in 56, not in 643

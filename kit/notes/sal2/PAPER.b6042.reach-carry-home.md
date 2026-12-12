@@ -6186,6 +6186,57 @@ Whether the 5,629 and 11,190 px are explained. Said first (d82041d0), then read 
 - The clone's .git, 5,189 MB (1,877 packs, 4.88 GiB; loose 166.5 MiB): 731 loose objects already lie in packs, 11.9 MB (git prune-packed -n). A repack would need room for its new pack: not safe at 1,671 MB; not named for now.
 - Not mine alone, named for the count only: ~/.npm/_cacache 172 MB; ~/.cache/ms-playwright 419 MB (the pages need it); /tmp/tsx-2000 25 MB.
 
+## 79. B7040: THE COLLAR'S WEIGHT HELD AT FIVE VALUES (the one unit read); THE FOUR LARGEST FOLDERS OF /tmp/k (written 8:43 AM MT, Dec 12; root 1670 MB)
+
+### 79.1 (1) The read (MEASURED: bash /dev/shm/b7040/w.sh; one vitest run of the scratch file zz.b7040.w on the tree at rest ff16c96a, both tiers; exit 0; 32 s; root 1,670 before, lowest 1,666, 1,670 after; the reader taken out of tests/, status 0; print prints/b7040/collar-held.b7040.txt, 46 lines)
+Said first (97f2aeba): which outcome sends where, the forecast, the bound of 300 s.
+P: 27 poses of 54 a tier stand at 29.5 deg and over to the room (look at his cards 24 of 26, laugh 3 of 28); the rule's own weight at all of them 1.00.
+
+C, the least over the poses, mm (jaw and chin to the collar's wings / jaw and chin to the tie):
+| weight | rough, look | rough, laugh | film, look | film, laugh |
+|---|---|---|---|---|
+| 0 | -10.34 / 1.16 | -9.00 / -4.93 | -6.34 / -9.09 | -11.30 / -7.86 |
+| 0.25 | -6.89 / 9.56 | -7.82 / 0.65 | -7.20 / -0.57 | -6.91 / -5.51 |
+| 0.5 | 0.81 / 18.26 | -0.94 / 9.29 | -2.65 / 7.65 | -5.22 / 1.76 |
+| 0.75 | 6.77 / 27.25 | 4.60 / 17.98 | 3.95 / 15.40 | 0.28 / 10.13 |
+| 1 | 10.62 / 36.15 | 8.62 / 26.57 | 6.94 / 23.51 | 4.44 / 17.57 |
+Of the weights under 1, 0.75 alone holds every clearance at 0 mm or more on both tiers; its least is 0.28 mm (film, laugh 1, step 0).
+
+U, the wings against the vest from the seat's eye, at one pose (step 0 of look-at-his-cards 1; step 0 of laugh 1 printed the same numbers to 0.01 mm, so it is one body pose, not two):
+| weight | rough: corners under the vest, of 1,685 | rough: tip -x / tip +x under the vest, mm | film: corners under, of 4,381 | film: tip +x / tip -x |
+|---|---|---|---|---|
+| 0 | 60 | not / not | 158 | not / not |
+| 0.25 | 111 | not / not | 421 | not / not |
+| 0.5 | 335 | 15.06 / 6.73 | 661 | 8.68 / 7.59 |
+| 0.75 | 381 | 32.42 / 14.62 | 391 | not / not |
+| 1 | 299 | 49.37 / 23.17 | 134 | not / not |
+Under the jacket's lapel: rough 0, 1, 1, 1, 0 corners (the -x tip, 1.04, 18.12 and 35.61 mm at 0.25, 0.5 and 0.75); film 0 at every weight.
+The tips' move at weight 1: rough +x 67.18 mm, -x 96.87 mm; film 67.88 mm both.
+
+THE OUTCOME BY WHAT I SAID FIRST: TO THE SHAPE. No weight under 1 does both: 0.75 alone holds the clearances, and at 0.75 more corners stand under the vest than at weight 0 on both tiers (rough 381 against 60, film 391 against 158). Not NEITHER: at weight 1 rough has 299 against 60.
+WHAT THE READ DOES NOT CARRY, said beside it:
+- The count is a weak measure. At weight 0 it is not 0 (60 and 158), and the deepest corner counted lies 97.92 mm (rough) and 26.96 mm (film) from the vest's nearest face: corners far behind the vest's front are counted because the line to the eye crosses the cloth. The count does not rise with the weight (film 661 at 0.5, 134 at 1). I would lean on the tips, not the count.
+- The tiers part. On rough both tips stand under the vest from 0.5 up, 49.37 and 23.17 mm at weight 1. On film neither tip stands under the vest at 0.75 or 1 (at 0.5 alone: 8.68 and 7.59 mm), and at weight 1 fewer corners are under than at weight 0. The pages of my strips were rough; no film page of the yielded collar has been drawn (not granted). So what the stills showed is carried by this read for rough alone; for film: UNKNOWN.
+- Rough's two sides differ: the corner the yield moves most goes 96.87 mm on -x and 67.18 mm on +x. Whether that is the bake's own lopsidedness on rough or my pick of the corner: UNKNOWN.
+- One body pose for U; the rough vest is the row's own dark-cloth pick (202 triangles), what else falls in it UNKNOWN.
+- The rule's most at 0.75 would leave 0.28 mm on film and the rough tips still under the vest by 32.42 and 14.62 mm: the rule alone does not bring the rough wings out.
+I stop here. Lines 2 and 3 of 78.3 wait on the lead's word; nothing built, baked or changed.
+
+Forecast against result:
+- Seconds 60 to 150: MISS, 32. Root's low 10 to 16 MB under: MISS, 4 MB.
+- Poses 30 to 45 a tier: MISS, 27. The rule's own weight 1.00: hit.
+- Weight 1, jaw to collar 10.62, 8.62, 6.94, 4.44: hit, all four. Jaw to tie at or over 30.91, 20.84, 17.45, and 17.57: hit (36.15, 26.57, 23.51, 17.57).
+- Weight 0, jaw to collar between -2 and -15 on all four: hit. At 0.5 under 0 on film: hit. At 0.75 between -2 and +4: film hit (3.95, 0.28), rough MISS (6.77, 4.60).
+- U at weight 0, no corner under: MISS (60, 158). At weight 1 over 0 on both: hit by count, yet film has fewer than at 0. Deepest 3 to 15 mm: MISS (112.41, 35.95). Both tips under at 1: rough hit, film MISS. Rising with the weight: MISS.
+- Outcome THE SHAPE: so by the letter, with the split above.
+
+### 79.2 (3) The four largest folders of /tmp/k, by file (MEASURED: git hash-object of every file, then GIT_NO_LAZY_FETCH=1 git cat-file --batch-check; "in" = the same bytes as a blob in my clone; whether that blob is on a branch of the remote: NOT READ, my habit pushes every commit: STATED). Nothing deleted.
+- slab, 659 MB, 749 files (Dec 7): in 23 files, 115.5 MB. Not in 726 files, 541.7 MB: 47 trial bakes of the body and head files 243.4 MB; raw arrays the folder's scripts wrote 227.6 MB (.i32, .f32, .i16, .u8, .i8); 147 pictures 30.8; .rgb 22.0. All 47 of its scripts and notes are on no branch (bake.sh, lab.sh, sides.mts, layers.mts, the .py). Not to be had again from a pushed commit: those scripts, under 1 MB; with them kept, the bakes and arrays come again from the committed body files, seconds UNKNOWN.
+- thirteen, 590 MB, 2,484 files (Dec 8 to 10): in 384 files, 22.5 MB. Not in 2,100 files, 560.9 MB: 1,282 pictures 424.3 (stills and sheets of trials: form 110.4, sheet 55.6, bench 45.8, ctrial 41.5); .json reads 47.0; .kind 33.4; .rgba 27.7. Of its 247 scripts and notes, 34 are on no branch (alias.scratch.patch, arm4.dbg.patch, notes_add/NOTES.add.md, row/*.ts among them). Not to be had again: those 34, under 1 MB; and any still drawn from a trial's tree that was never committed: which stills, NOT READ.
+- collar, 332 MB, 868 files (Dec 7): in 4 files, 21.0 MB. Not in 864 files, 308.4 MB: 30 trial bakes of the collar's yield 158.1 (t1 to t14, 10.5 MB a trial); 779 pictures 142.9 (frames of clips: clipL 42.5, clipE 39.8, clip 34.6); 4 clips 7.2. All 9 scripts are on no branch (bake.sh, trial.mts, lab.mts, pose.mts, cells.mjs, bars.py, sheet.py, run14.sh, try.sh), and bylot_key.json. Not to be had again: the 9 scripts and the wing's numbers of each trial (where those numbers are written: NOT READ). This folder is the collar's shape's own bench (bake.sh: "the trial's two glbs ... into /tmp only"); if line 3 of 78.3 is ever granted I would want those 9 scripts and the numbers kept.
+- gap, 246 MB, 699 files (Dec 9): in 56 files, 17.8 MB, all 45 of its scripts and notes among them. Not in 643 files, 226.2 MB: 461 pictures 174.1 (d/ 180.6: stills and gap reads of 106 entries); 9 trial bakes 39.9 (out/, half/); .json 9.7. Not to be had again from a pushed commit: nothing by kind; whether each trial's numbers are on paper: NOT READ.
+- Sum not in the clone, the four: 1,637.2 MB; of it scripts, notes and the key that cannot be had again: 0.8 MB (du -ch).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6459,3 +6510,5 @@ ADDED Dec 12 (section 76, B7004): the collar's weight read off the body's mesh, 
 ADDED Dec 12 (section 77, B7015): the tree at rest ff16c96a yields the collar at weight 1.000 at age -1 and on 25 of 25 whole steps +4 to +100 on nights 26, 13 and 7 (night 7 at +92 to +100: 0.75, 0.93, 0.95); it does not lean at the keys. The yield there does not come with a trial. One strip of the third on night 26 above the tree at rest, six ages, with each cell's weight read on the page; no word on how it reads. By the lead's B7015 (4) the collar's rule and its shape are mine to try on scratch on the lead's word; nothing tried.
 
 ADDED Dec 12 (section 78, B7027): of the 23 files that differ between the tree at rest and the third, man.ts, wrist.ts, the faces' five files, keys.ts with handsteps.ts and the men's reach.ts can move the man or his things before or at +4; by a python read of the stills the 5,629 px at -1 are the table's money (3,650), the cigar (1,279) and the smoke (700), none on the hands, collar, tie or vest; the 11,190 at +4 add his right arm (5,371). One start named, not granted: a page of 0743e0b4, under which the third is the keys' part alone. The collar's first trial on paper. /tmp/k holds 2,960 MB of my scratch on root; nothing deleted.
+
+ADDED Dec 12 (section 79, B7040): the collar's weight held at 0, 0.25, 0.5, 0.75, 1 at the row of record's poses of 29.5 deg and over (one unit read, 32 s): of the weights under 1 only 0.75 holds jaw to collar and jaw to tie at 0 mm or more (least 0.28 mm, film); on rough both wing tips stand under the vest from 0.5 up (49.37 and 23.17 mm at 1), on film neither at 0.75 or 1; by what was said first the outcome is TO THE SHAPE, with the tiers' split and the count's weakness said beside it; nothing built. The four largest folders of /tmp/k: 1,637.2 MB not in the clone's objects, of it 0.8 MB of scripts and notes that cannot be had again.
