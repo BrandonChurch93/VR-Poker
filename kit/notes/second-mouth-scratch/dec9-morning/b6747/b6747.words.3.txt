@@ -1,0 +1,20 @@
+B6747 WORDS 3, the second mouth's builder, written before the read of B6747 (4). Clock last read 9:08:05 PM MT Dec 11 (TZ=America/Boise date).
+
+(2) and (3) are in (c145.2.out; c127.b6747.*.out). So (4), by sum first, then by file if time is left before 9:40 PM. bk1 stays on no road.
+No draw, no make. Writes nothing. One process.
+
+BY SUM
+ python3 -B c146.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/bk1.film.glb > c146.out
+ Control first, as c144.py (eb1 against the base: 6 rows, 1.000 mm). It runs c144.py's own reading lines (as pushed) and adds the part numbers.
+ It says: the part numbers of bk1's 18 rows and of its 28 small rows; all 26 shapes by name; the rows with a step off in any shape, and how
+ many of them are among the 18, among the 28, or stand at the base's rest place; and the worst shape's rows with both steps.
+ FORECAST G1: the control holds. Nineteen in twenty.
+ FORECAST G2: the 18 rows are all of one part number, the piece's first ring; the 28 are of the piece too (part not 0). Three in four.
+ FORECAST G3: the rows with a step off in any shape are all among the 46. One in two. I have no cause in hand.
+ FORECAST G4: no loop row has a step off. Three in four.
+
+BY FILE, if time is left: c118.py on bcbbbe7c:pipeline/mouth/fit_mouth.py (the tool copy's blob, by b6650.make.out), the lines after 936 where
+ the first ring's rows get their steps. No forecast. If not reached: NOT DONE by name.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
