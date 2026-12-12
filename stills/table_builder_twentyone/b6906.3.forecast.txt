@@ -1,0 +1,62 @@
+B6906 (3): FORECAST, PUSHED BEFORE THE START
+The table's second builder, 2:33 AM MT, Dec 12, 2026.
+Headset: UNKNOWN.
+
+WHAT IS READ
+ The same four ways of B6893 (2) on 0743e0b4, rough, seed 2, the
+ list read: Donnie up S 4699, Vince up S 5009, Donnie down S 5965,
+ Vince down S 6458; 21 ticks each (S - 7 to S + 13).
+ Parts of each man's LEFT hand, 11 in all:
+  the first and second joint of each finger (bones <finger>_1_L
+  and <finger>_2_L; named thumb1, thumb2, index1 ... in the lines;
+  Donnie's fifth is pinky, Vince's little);
+  the ball of the thumb: I take the thumb's first joint, thumb_1_L,
+  for it (STATED by me: the files have no other bone there, by
+  b6893.bones.out.txt, 15 joints under hand_L and no more);
+  the palm: the bone hand_L, every skin point it holds by half or
+  more, the back of the hand and the palm alike.
+ The rule is the one of B6877 and B6893 (2), unchanged: a part
+ stands THROUGH a card when skin points of it, with the foot
+ inside the card's outline, lie on both sides of the card's solid.
+ The second rule is read after, over the print, by b6893.rule2.
+
+THE CHANGE TO THE PROBE: SMALL (29 lines differ by diff)
+ /home/user/probes/zz_tipparts.test.ts, made from zz_tipmen: the
+ list of parts and the bone's name for each (BONE_OF), two tests
+ of a bone's name, the words of four lines. Ways, ticks, cards,
+ the measure and the lines are as they were. sha256 dc960a6f...
+ (whole in the runner's print). Syntax read by esbuild, exit 0.
+
+WHAT A "YES" WOULD AND WOULD NOT SAY (written before the start)
+ a. For a first or second joint: skin of one phalanx on both
+    sides of a card inside its outline. A card through a finger.
+ b. For the palm it is weaker. hand_L holds skin on both faces of
+    the hand and, it may be, the fork of thumb and palm. A card
+    standing IN the fork, touching no skin, can have such points
+    before it and behind it. So a YES for the palm is a thing to
+    look at, not a fault found; a NO for the palm is a NO.
+ c. The joint's own point for hand_L is the wrist; "the joint's
+    nearest card" on palm lines says where the wrist is.
+ d. Between two ticks nothing is read, as before.
+
+SECONDS, BOUND, MEMORY
+ Forecast 15 s by the wall: the like start of B6893 (2) took 12 s
+ (MEASURED, 2:21 AM); the parts are 11 for 5 and the palm has
+ more skin points, how many UNKNOWN until read.
+ Bound 75 s, the lead's (B6906 (3)); the runner ends it there from
+ outside. By B6906 (5) a start ended by its bound alone, with no
+ reading, may go once more at 112 s; I would say so.
+ Memory: 700 MB taken at the most (B6893 (2) took 525 MB).
+ Floors, mine: no start under 1,640 MB available (the available
+ column) or 2,000 MB free on /; stopped under 1,600 MB available.
+ One process, one start, nothing beside it.
+
+THE COMMAND
+ bash /tmp/b6906.sh
+ inside: ZZ_SEED=2 ZZ_MEN=Vince,Donnie
+  ZZ_OUT=/home/user/prints/b6906.tipparts.seed2.0743e0b4
+  NO_COLOR=1 npx vitest run --project unit tests/zz_tipparts.test.ts
+ (one line), on 0743e0b4 detached, then home to 7a5b884d.
+ Prints: b6906.tipparts.seed2.0743e0b4.{vince,donnie}.{down,up}
+ .out.txt, .ways.out.txt, .raw.txt.
+No src line changed; the probe is untracked and taken out again.
