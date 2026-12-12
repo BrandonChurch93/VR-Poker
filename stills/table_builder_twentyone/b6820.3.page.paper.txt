@@ -1,0 +1,193 @@
+B6820 AND B6829: THE ONE PAGE. WHAT THE TRIAL CHANGES ON THE TOP BY
+MEASURE, AND WHETHER A ROW OF RECORD COULD GO RED WITHOUT lookBefore.
+Written 11:28:27 PM MT, Dec 11 2026, by the table's second builder. Every
+number MINE, NOT CAST by the first table. Headset: UNKNOWN against
+every second and every mm here. MEASURED = I ran it (the command is
+given); STATED = someone's word; UNKNOWN.
+Nothing is offered or laid. No bar, pin, limit or test of record is
+changed. The row for src/core/CONTRACT.md stays words on paper.
+
+1. THE FOUR RUNS (MEASURED; one process at a time, nothing beside one)
+   /tmp/b6820.sh cc4f98b737d8996b080ffc5bff54e4b0f813a65c zz_waysw2 1
+   /tmp/b6820.sh 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 zz_waysw2top 3
+ each of which runs, for seed 2 and then seed 1987,
+   ZZ_SEED=<n> ZZ_OUT=<out> NO_COLOR=1 npx vitest run --project unit
+     tests/<probe>.test.ts
+ run tree      seed  probe       vitest s  wall s  forecast bound least MB
+  1  cc4f98b7  2     as named    208.56    210     210      262   6,646
+  2  cc4f98b7  1987  as named    362.53    364     370      462   6,650
+  3  0743e0b4  2     top form    205.52    207     210      262   6,654
+  4  0743e0b4  1987  top form    357.42    359     364      462   6,653
+ All EXIT 0; none cut; both probes untracked and taken out after each
+ run (changes 0, zz 0 after each, by the raw prints). Least MB is the
+ available column of free -m, read each second. Probe as named: sha256
+ 1b2cdf16...; top form: 8e3525be... (the one import out, the top's
+ own lines of holdLThen in). Prints: 0ea1ee7f (runs 1, 2), 36b96703
+ (runs 3, 4 and b6820.2.cmp.txt) on stills/table_builder_twentyone.
+
+2. RUNS 3 AND 4 BESIDE THE LINE OF RUNS 1 AND 2
+ MEASURED by python3 /tmp/b6820cmp.py <out of run 1 or 2> <out of run
+ 3 or 4> (print b6820.2.cmp.txt, script b6820cmp.py.txt).
+                              seed 2            seed 1987
+  ticks of the night          71,492 / 71,492   122,309 / 122,309
+  holds asked, Sal            55 / 55           85 / 85
+  holds asked, Vince          19 / 19           38 / 38
+  holds asked, Donnie         24 / 24           43 / 43
+  ticks asked, Sal            734 / 734         1,136 / 1,136
+  ticks asked, Vince          300 / 300         615 / 615
+  ticks asked, Donnie         369 / 369         699 / 699
+  holds listed in the print   61 / 61           98 / 98
+  holds that differ           0 of 61           0 of 98
+ (cc4f98b7 / 0743e0b4.) "Differ": the LINE farthest of the run on
+ cc4f98b7 against the top's own pose's farthest, to 0.001 mm, or the
+ last tick asked, or the ticks asked. Each man's LINE line is the
+ same in both prints to the byte, 3 of 3 on each seed.
+ TICKS WHERE THEY DIFFER BY MORE THAN 0.01 mm: NONE FOUND. The forecast
+ held: the top's own pose is the LINE of runs 1 and 2.
+ THE LIMIT: the probe prints by hold and by man, not by tick. A tick
+ that differed inside a hold without moving that hold's farthest or
+ the man's count over 0.01 mm would not show. Not measured by tick.
+
+3. WHAT W GAINS OVER THE TOP'S OWN POSE, BY MEASURE
+ What is measured: Sal's left hold as POSED for a tick gone by (the
+ pose a card's place is taken from when it left his hand), against
+ his left hold AS DRAWN on that tick, in mm.
+ Seed 2 (734 ticks asked of Sal's hold):
+   the top's own pose: over 0.01 mm on 12 ticks, farthest 4.936 mm
+   with the trial (W): over 0.01 mm on  1 tick,  farthest 0.576 mm
+   hold of 53836: top 4.936 mm on 1 tick (tick 53848, a turn of
+     0.679 deg); W 0.000 mm.                          GAINED, 1 tick
+   hold of 57225: top 3.088 mm on 10 ticks (farthest at tick 57228,
+     0.426 deg); W 0.000 mm.                          GAINED, 10 ticks
+   hold of 28399: top 0.576 mm on 1 tick (tick 28412); W 0.576 mm.
+                                                      NOT GAINED
+ Seed 1987 (1,136 ticks asked of Sal's hold):
+   the top's own pose: over 0.01 mm on 24 ticks, farthest 16.780 mm
+   with the trial (W): over 0.01 mm on  2 ticks, farthest 0.151 mm
+   hold of 50045: top 3.088 mm on 10 ticks (farthest at tick 50048,
+     0.426 deg); W 0.000 mm.                          GAINED, 10 ticks
+   hold of 56479: top 16.780 mm on 12 ticks (farthest at tick 56481,
+     2.199 deg); W 0.000 mm.                          GAINED, 12 ticks
+   hold of 116008: top 0.151 mm on 2 ticks (tick 116024); W 0.151 mm.
+                                                      NOT GAINED
+ So: 11 of 12 ticks on seed 2 and 22 of 24 on seed 1987 go to
+ 0.000 mm, at two holds a night, each a hold with one look of his
+ begun inside. The two holds not gained: 28399 has one look and a
+ line of his begun inside; 116008 has no look begun inside and a line
+ of his begun inside (the print's class BEGUN). The trial lays back
+ a look and not a line; it does not touch them.
+ Vince and Donnie: 0.000 mm on every tick asked, in all four runs.
+ The trial changes nothing for them on these two nights.
+ The third pose (WL, the line laid back) is not part of the trial;
+ its numbers are in the prints and are not used here.
+ WHAT THIS IS NOT. It is not a card's step and not a thing seen. No
+ row of record reads it. The cards' largest step with and without the
+ trial on the top is not measured by these runs: table.loosesteps
+ and table.fansteps are green both ways (58.6 mm, 55.8 mm with the
+ trial, MEASURED by me in b6760.3; green without it, STATED by the
+ lead from the joiner's print). Two nights, one tier (rough).
+
+4. THE SPAN KEY IN THE BEFORES: NOTHING SHOWS
+ The out prints of runs 1 and 2 (cc4f98b7, whose befores carry span)
+ are the out prints of my base e3fcb0cf (no span key) to the byte:
+ 0 lines differ of 118 and of 175 (MEASURED: diff of the two files,
+ b6653 against b6820). And runs 3 and 4 equal their LINE (part 2).
+ So in this measure the key moves neither W nor the top's own pose
+ by 0.001 mm at any hold listed. My forecast named it as the reason
+ the readings might fall; they did not fall.
+
+5. COULD A ROW OF RECORD BE WRITTEN THAT GOES RED WITHOUT lookBefore?
+ BY FILE: YES, one form; a second form is UNKNOWN. NOT WRITTEN, NOT
+ RUN: no word is given for it, and the trial is not offered.
+ MEASURED by git: git grep -l lookBefore cc4f98b7 -- tests gives 0
+ files; git grep -l -E 'holdLThen|sliceThen' cc4f98b7 -- tests gives
+ 1 file (tests/table.fansteps.test.ts), green with the trial
+ (MEASURED, b6760.3) and without it (STATED by the lead from the
+ joiner's print). So today no row goes red without the field.
+ FORM A, through the reader's own slice.
+  Where: a table's test file. The trial's own new file,
+  tests/table.cutalone.test.ts, has what is needed already: the three
+  built men and the table built as the page builds them, and the
+  night of seed 2 stepped with nothing drawn to 64 ticks before a
+  tick and then drawn at every tick (its three cuts: 27 s the file).
+  What it reads: at Sal's holds of 53836 and 57225 of seed 2, on
+  each tick a card asks for the hold: Sal posed by
+  sliceThen(world.men.Sal, <the hold's tick>) (src/scenes/table/
+  draw.ts, exported by the trial) through his built body's drawAt
+  (src/scenes/sal/built, read only, as table.fansteps reads it), his
+  left hold against his left hold as drawn on the hold's tick.
+  The bar: 0.01 mm, the probe's. MEASURED by runs 1 and 3 at these
+  two holds: 0.000 mm with the field; 4.936 mm and 3.088 mm without.
+  It goes red by number if the writer stops writing the field (look()
+  of src/scenes/sal/puppet/system.ts) or if the reader's two lines
+  for it are taken out of sliceThen: either way sliceThen gives the
+  action set back alone, which is the pose of run 3.
+  SEEN RED BEFORE ITS MEND: as a probe, yes (run 3, on the top). As a
+  row, no: it is not written.
+  What it does NOT guard: holdLThen ceasing to call sliceThen. The
+  row calls sliceThen itself; holdLThen is inside buildTable and is
+  not exported.
+  What it must not be: a bar of 0.01 mm on every hold of the night.
+  That is red WITH the trial (28399, 0.576 mm). A whole-night row
+  would need a bar between 0.576 mm and 3.088 mm (seed 2) and about
+  210 s; I name no such bar: it is the lead's to give.
+  Seconds: UNKNOWN (not run). table.cutalone's 27 s for three cuts in
+  the same manner is all I have.
+ FORM B, through the drawer whole: the cards' drawn places on the
+  ticks of the two holds, read from the cards' mesh as table.cutalone
+  reads them. It would guard holdLThen too. Whether 4.936 mm at the
+  hold moves a card by enough to part red from green is UNKNOWN: not
+  measured, and it would take a probe first.
+ Whose it is: a row in a table's test file is the table's. The row
+ owed in src/core/CONTRACT.md is not mine to write (B6589/B6621).
+
+6. THE JOINER'S 33, BY THE LINES OF HIS PRINT
+ Read by the lead's leave of B6820 and nothing else of the branch:
+ kit/notes/whole_game_join_tools/red_rows.0743e0b4.print.txt on
+ agent/whole-game at 82d8506ec4a92006d1543d137094f9e2e9740bbc (292
+ lines, 60,951 bytes, sha256 66ca0daf...; MEASURED: git fetch origin
+ agent/whole-game; git show FETCH_HEAD:<path>). Its numbers are the
+ joiner's and his readers': STATED to me, none run by me.
+ The 33 are ROWS red by value on 0743e0b4, not files: "33 against 36
+ by value", 24 unit rows and 9 browser rows, in 15 files:
+  1-9    Sal's head, 9 rows: scene.sal.lip-rim (1); scene.sal.rough-
+         lid-dots-and-crease (2); head.sal-b4038-laugh-lower-row (2);
+         scene.sal.lid-rim.browser (1); scene.sal.lower-lip-step.
+         browser (1); scene.sal.b2701-iris-lower-arc.browser (2).
+  10-12  the first mouth, 3 rows: pipeline.mouth.bytes (2);
+         faces.sal-laugh-eye-arch (1).
+  13     the second mouth, 1 row: scene.donnie.mouth-inside, film,
+         lower row 12 px against 19, 0.6316 against 0.58.
+  14-23  Vince's head, 10 rows: faces.head.vince.
+  24-25  the men, 2 rows: men.pacestep.
+  26-28  the light, 3 rows: world.donnie.eyewhite (2);
+         shop.flareglow.browser (1).
+  29     the page, 1 row: page.b3635-reload.
+  30-33  Sal's scene, 4 rows: scene.sal.idle-sipcut (row 1 in its
+         four parts).
+ The two table rows are not in it: the print says the 35 of 3d532969
+ became 33 by tests/table.loosesteps and tests/table.fansteps.
+ MY ONE RED BESIDE IT: tests/scene.donnie.mouth-inside.test.ts, 1 row
+ of 10, 12 px against 19, 0.631578947368421 against 0.58 (MEASURED on
+ cc4f98b7, b6760.3): it is his item 13, the same two numbers.
+ Of his 15 files, 1 is among my 34 (that one); the other 14, with 32
+ of the 33 rows, were NOT RUN by me on cc4f98b7 or on any tree
+ tonight. So of the trial I can say: it does not turn item 13. Of
+ the other 32 rows I can say nothing by measure.
+ THE GUARD: B6807 set "your one red by file" beside "the joiner's
+ 33". By his print the 33 are rows in 15 files, not 33 files. And
+ B6791's eight red unit files are the 8 unit files of his list (24
+ rows). Nothing else in a ruling since 10:19 PM differs from my
+ paper.
+
+7. WHAT STANDS AFTER TONIGHT, IN SHORT
+ MEASURED on the top: the trial lays with 0 conflicts; the typecheck
+ and 33 of 34 files are green with it and the 1 red is the top's own;
+ it brings Sal's posed hold to his drawn hold on 11 of 12 and 22 of
+ 24 ticks where the top's pose is off, by up to 4.936 mm and
+ 16.780 mm; it changes nothing for Vince or Donnie; 3 ticks on two
+ nights stay off (0.576 mm, 0.151 mm).
+ NOT MEASURED: what a card does for it; 806 of 840 test files under
+ tests/ and 2 under pipeline/; any ms bar; the film tier; any night
+ but seeds 2 and 1987; the row of form A as a row.
+ UNKNOWN: Headset.
