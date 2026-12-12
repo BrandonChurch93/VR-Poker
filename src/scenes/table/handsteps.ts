@@ -397,7 +397,7 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
  * A new stamp gets the man's action. The game says a move on one tick; the table shows it on the next
  * (`first`); the man's own action for it begins on his next puppet step, which is `first` itself or up to
  * `waitTicks` after it (MEASURED Dec 5, 2026, hand.whole seed 2: 0 to 3 ticks after). So: an action that
- * began on `first - 1` or later is the move's and is written at once; otherwise the stamp waits, at most
+ * began on `first` or later is the move's and is written at once; otherwise the stamp waits, at most
  * `waitTicks`, for him to begin one, and takes the action he is doing then if he begins none.
  * A gather and a pot are written by the move's own name and not by what he is doing (`NAMED`).
  * An older stamp gets the tick on which he first did another action (`mvCut`); one older than
@@ -429,7 +429,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
         if (!doing) t.data.mvAlone = true;
         continue;
       }
-      if (man.actionSince < first - 1 && tick - first < waitTicks) continue;
+      if (man.actionSince < first && tick - first < waitTicks) continue;
       t.data.mvAction = man.action;
       t.data.mvVariant = man.variant;
       t.data.mvSince = man.actionSince;
