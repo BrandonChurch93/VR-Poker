@@ -1,0 +1,18 @@
+b6954.words4.txt -- the second mouth's builder, words and forecast for the third read after the one draw. Pushed first.
+WHY: two things Mail 543 left NOT DONE. c210.py paired a line by the words before the film's path, so the copy's three
+ lines of the still found no pair. And c210's print gave no names to the numbers that differ in the line on the inside.
+THE TOOL: c211.sh <print limit> <most numbers shown per line> with c211.py.
+ One start: timeout 90 bash c211.sh 70 8 > c211.out (cwd /tmp/l99).
+ Read only: my three draw logs (base c165b, trial c165t, copy c208c). No draw, no npx. Nothing deleted. It meets nothing.
+ Prints: c211.out, c211.full.txt. If the print cuts a line I need, I read c211.full.txt by grep; said here beforehand.
+
+FORECAST
+ The three lines of the still pair in their order with the same words after the path on all three heads: 4 in 5.
+ At least one of the three is the same on all three heads: 1 in 2.
+ The three numbers of the line on the inside that differ are counts of px: 2 in 3.
+ Cost: under 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 135 s; I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
