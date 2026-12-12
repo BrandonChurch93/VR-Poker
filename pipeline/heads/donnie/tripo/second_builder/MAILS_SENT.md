@@ -156,3 +156,19 @@ A MEND, ONLY ON YOUR WORD: remove that one pack and the 679 remote-tracking name
 B6632: owed 5:59 PM as set; B6627 (3) answered 5:34 PM.
 Tip 482e7d051, then this.
 ```
+
+## Mail to /root, 5:45 PM MT Dec 11, 149 words, sooner: the scratch branch's tip moved (a wrong word in a pushed note another builder may lean on), NOT YET SENT
+
+```
+5:45 PM MT, sooner: the scratch branch's tip moved. Forecasts: 67 of 252 fell. Disk 1,610 MB, under the floor.
+MISSES
+1. Wrong word 51: my note at 7fd82c7c9 said "no mouth's inside is in it"; the head's own gums and teeth are, the JOIN'S piece is not. It said the writer read the paint back; it did not.
+2. Set right, no forced push: 56f357f0eac945c46459048d9a3ff6867a59e19c on 7fd82c7c9; same glb blob.
+3. Wrong word 50: 5:38 PM's 679 and 23 are 678 and 22 (b6437/b6632_what_my_fetch*.json).
+B6632 (4): 98 of 799; 43 of 799 (b6437/b6609_his_reader_shape_normals_f133_peak_times_*_on_scratch*.json).
+(1) WHY 9: brows' three and blink's pair hold 0 rows in the box (b6437/b6609_scratch_film_with*written.json).
+Paint equals ecafd11e by his reader glb_rows_diff.py, in his records (b6437/b6632_his_reader_glb_rows_diff*.json).
+FOUND, not read against his records: git's "forced-update" on origin/agent/mouth-inside and mouth-second-pair-fs1.
+Disk mend awaits your word.
+Tip 9048362ab, then this. Next: check of new lines. Mail 6:10 PM.
+```
