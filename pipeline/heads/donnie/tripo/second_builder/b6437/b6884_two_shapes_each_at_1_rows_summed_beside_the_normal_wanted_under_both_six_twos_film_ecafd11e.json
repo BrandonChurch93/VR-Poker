@@ -1,0 +1,117 @@
+{
+ "tool": "two_shapes_each_at_1_rows_summed_beside_the_normal_wanted_under_both_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; no frame read; both shapes at weight 1; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "rowsNamed": 67,
+ "twos": [
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_aa"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 661,
+   "meanAngleBetweenTheTwoRows": 45.91,
+   "meanTurnByTheFirstRowAlone": 21.04,
+   "meanTurnByTheSecondRowAlone": 27.87,
+   "meanTurnByTheTwoRowsSummed": 41.61,
+   "meanTurnWantedUnderBoth": 39.57,
+   "meanOffOfTheSummedRows": 15.79,
+   "meanOffWithNoRows": 39.57,
+   "pointsFurtherOffThanNoRowsByOver10": 17,
+   "pointsNearerThanNoRowsByOver10": 524,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 98
+  },
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "noseSneerRight"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 272,
+   "meanAngleBetweenTheTwoRows": 121.34,
+   "meanTurnByTheFirstRowAlone": 31.39,
+   "meanTurnByTheSecondRowAlone": 36.19,
+   "meanTurnByTheTwoRowsSummed": 45.29,
+   "meanTurnWantedUnderBoth": 26.88,
+   "meanOffOfTheSummedRows": 32.54,
+   "meanOffWithNoRows": 26.88,
+   "pointsFurtherOffThanNoRowsByOver10": 66,
+   "pointsNearerThanNoRowsByOver10": 90,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 98
+  },
+  {
+   "shapes": [
+    "mouthPressRight",
+    "noseSneerRight"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 179,
+   "meanAngleBetweenTheTwoRows": 65.91,
+   "meanTurnByTheFirstRowAlone": 22.14,
+   "meanTurnByTheSecondRowAlone": 43.27,
+   "meanTurnByTheTwoRowsSummed": 51.0,
+   "meanTurnWantedUnderBoth": 46.96,
+   "meanOffOfTheSummedRows": 12.49,
+   "meanOffWithNoRows": 46.96,
+   "pointsFurtherOffThanNoRowsByOver10": 0,
+   "pointsNearerThanNoRowsByOver10": 153,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 44
+  },
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "mouthPressRight"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 196,
+   "meanAngleBetweenTheTwoRows": 87.78,
+   "meanTurnByTheFirstRowAlone": 36.28,
+   "meanTurnByTheSecondRowAlone": 20.81,
+   "meanTurnByTheTwoRowsSummed": 45.42,
+   "meanTurnWantedUnderBoth": 38.59,
+   "meanOffOfTheSummedRows": 16.3,
+   "meanOffWithNoRows": 38.59,
+   "pointsFurtherOffThanNoRowsByOver10": 8,
+   "pointsNearerThanNoRowsByOver10": 136,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 47
+  },
+  {
+   "shapes": [
+    "mouthFrownLeft",
+    "noseSneerLeft"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 244,
+   "meanAngleBetweenTheTwoRows": 117.45,
+   "meanTurnByTheFirstRowAlone": 25.89,
+   "meanTurnByTheSecondRowAlone": 38.49,
+   "meanTurnByTheTwoRowsSummed": 43.26,
+   "meanTurnWantedUnderBoth": 31.58,
+   "meanOffOfTheSummedRows": 25.27,
+   "meanOffWithNoRows": 31.58,
+   "pointsFurtherOffThanNoRowsByOver10": 49,
+   "pointsNearerThanNoRowsByOver10": 104,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 75
+  },
+  {
+   "shapes": [
+    "mouthPressLeft",
+    "noseSneerLeft"
+   ],
+   "pointsInTheBoxWhereBothHoldARow": 154,
+   "meanAngleBetweenTheTwoRows": 74.23,
+   "meanTurnByTheFirstRowAlone": 19.1,
+   "meanTurnByTheSecondRowAlone": 44.51,
+   "meanTurnByTheTwoRowsSummed": 50.32,
+   "meanTurnWantedUnderBoth": 46.9,
+   "meanOffOfTheSummedRows": 11.57,
+   "meanOffWithNoRows": 46.9,
+   "pointsFurtherOffThanNoRowsByOver10": 0,
+   "pointsNearerThanNoRowsByOver10": 128,
+   "pointsWhereTheSumTurnsOver10FurtherThanWanted": 30
+  }
+ ]
+}

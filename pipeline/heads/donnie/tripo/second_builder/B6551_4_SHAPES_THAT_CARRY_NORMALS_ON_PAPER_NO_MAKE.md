@@ -8836,3 +8836,62 @@ shape, at the points in the lips' box where both hold a row.
   summed is over the mean turn wanted under both by more than 10
   degrees.
 No cause supposed.
+
+### Read MV, written 1:57 AM MT Dec 12 (run 1:56 AM by its log)
+
+By sum, NO head file made, NO frame read (reader two_shapes_each_
+at_1_rows_summed_beside_the_normal_wanted_under_both_by_sum_no_
+file_made.py, 817b287ef; record b6437/b6884_two_shapes_each_at_
+1_rows_summed_beside_the_normal_wanted_under_both_six_twos_film_
+ecafd11e.json). Heads read back: ecafd11e 0ede6f9a 13409779.
+
+Film ecafd11e NOT FITTED; NO frame read; both shapes of a two
+at weight 1 (a weight no line file is said to hold; jawOpen
+not scaled); rows in memory; at the points in the lips' box
+where both hold a row. Per two: points / mean angle between
+the two rows / mean turn by the first row alone, by the second
+alone / by the two summed / mean turn wanted under both (the
+off with no rows) / mean off of the summed rows / points
+further off than no rows by over 10 degrees, nearer by over 10
+/ points where the sum turns over 10 further than wanted.
+jawOpen + viseme_aa: 661 / 45.91 / 21.04, 27.87 / 41.61 /
+39.57 / 15.79 / 17, 524 / 98.
+mouthFrownRight + noseSneerRight: 272 / 121.34 / 31.39, 36.19
+/ 45.29 / 26.88 / 32.54 / 66, 90 / 98.
+mouthPressRight + noseSneerRight: 179 / 65.91 / 22.14, 43.27 /
+51.00 / 46.96 / 12.49 / 0, 153 / 44.
+mouthFrownRight + mouthPressRight: 196 / 87.78 / 36.28, 20.81
+/ 45.42 / 38.59 / 16.30 / 8, 136 / 47.
+mouthFrownLeft + noseSneerLeft: 244 / 117.45 / 25.89, 38.49 /
+43.26 / 31.58 / 25.27 / 49, 104 / 75.
+mouthPressLeft + noseSneerLeft: 154 / 74.23 / 19.10, 44.51 /
+50.32 / 46.90 / 11.57 / 0, 128 / 30.
+MV1 HELD (661, 272, 179, 196, 244, 154, each equal to MU's).
+MV2 FELL (121.34 degrees between the two rows, not under 45).
+MV3 HELD (45.29 by the sum where 26.88 is wanted). Read
+against his records: none holds these. Why: NOT READ. No cause
+supposed. Nothing MET; no set picked or offered.
+- Tally: 563 cells, 129 not held, 5 not judged.
+
+### Forecast MW, written 1:58 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, further_off_point_frames_where_named_groups_of_
+shapes_all_stand_with_rows_and_the_bytes_they_stand_at_by_sum_
+over_every_frame.py, committed with this forecast before it
+runs; run script /dev/shm/s1/mw.sh. NO head file made, no draw.
+Set: a row on every shape. Five groups: mouthFrownRight +
+noseSneerRight + mouthPressRight; the same three of the Left;
+mouthFrownRight + noseSneerRight; jawOpen with the Right three;
+jawOpen + viseme_aa.
+
+- MW1 (a CHECK against read MU's record): moved point-frames
+  where all stand / further off: mouthFrownRight + noseSneerRight
+  424,048 / 79,049; jawOpen + viseme_aa 4,054,415 / 100,590.
+- MW2 (a GUESS): the Right three hold over 60,000 further-off
+  point-frames.
+- MW3 (a GUESS): at the Right three's further off the mean byte
+  of mouthFrownRight is over its mean byte where all three
+  stand.
+No cause supposed.
