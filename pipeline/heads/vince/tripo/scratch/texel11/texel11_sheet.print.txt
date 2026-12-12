@@ -1,0 +1,6 @@
+capped: root 2193 MB, /dev/shm 3759 MB, memory 6980 MB free, 5:45:32 PM
+texel11_sheet.py | before /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | trial /dev/shm/texel11/T_film/vince_film_seat_rest.png sha256 635aca87c3d7e5d598cabc600cd196aba9afa25eaa7a3815cf4ef16d758f3918
+   INSIDE the box x 618..654, y 350..366 (629 px): px that differ by any amount 200; by more than 3 levels 133; the greatest difference 23 levels | they lie in x 621..652, y 357..366
+   OUTSIDE the box: px that differ by any amount 1486; by more than 3 levels 5; the greatest difference 8 levels | they lie in x 585..694, y 239..399
+the sheet /dev/shm/texel11/texel11_sheet.png: 977 x 488 px, 206791 B, sha256 3bebca278fcaccbca912b7f932022489c27664284751dc99f3ab5a0ca5c40d4b | the copy of F2 /dev/shm/texel11/appr_copy_F2.png: 2400 x 1792 as read, drawn 321 x 240
+capped: exit 0
