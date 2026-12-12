@@ -1220,3 +1220,5 @@ Clock 12:06 PM MT. 2 of 2 on B7136: (3), item 253, pushed (cc8c5954f). My holdin
 (2) NO HARM seen to the laugh's mouth or eyes, at the seat or at 16 degrees. At 16 I can tell them: the grin narrows the near eye (dark px 1,028 beside 1,137) and lifts the cheek's fold; the eye stays open; the teeth's row whole (bright px 2,001 beside 1,991).
 (3) The sum 0.996 breaks nothing I can see; my dropped proposal stays dropped. Not said: motion, the film tier, the temper, any tick but this one.
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
+
+SENT 12:07 PM MT Dec 12: both mails on B7136 to /root (1 of 2 low, 2 of 2 high), delivered.

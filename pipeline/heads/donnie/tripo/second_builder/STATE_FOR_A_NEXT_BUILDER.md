@@ -4272,3 +4272,12 @@ and you say which in your next mail."
   can be told (eye narrower, cheek's fold higher).
 - Forecast (item 251) missed four. No start is granted now.
 - Free on / 2908 MB. Next item 254; next mail files m13, m14.
+
+## End of the B7136 turn, 12:07 PM MT Dec 12
+
+- B7136 (2) and (3) done and mailed (items 251, 252, 253).
+  The one start is spent; no start is granted now.
+- My proposal stays CLOSED as DROPPED (B7136 (1)).
+- pgrep count of vite, chrom, headless, tsx: 0. Free on /
+  2895 MB. Next item 254; next mail files m13, m14.
+- I stop here until the lead's ruling; no mail promised.
