@@ -1,0 +1,20 @@
+c216: the test of the three kept lays, sha256: c213clay ff1c142afa0f, 1 file; c213blay ff1c142afa0f, 1 file; c213tlay ff1c142afa0f, 1 file; 
+WHAT THE DRAWS KEPT: files in the three lays that are a picture (png, jpg, webp, raw, bin): 0; lines of the three logs that begin [mouthhold]: 9; of them lines that give px by column (the words 'by column' or 'column x'): 0
+LINES 1119 TO 1130 of the test, each folded at 180 letters:
+1119:         const lum = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return 0.2126 * lit[i]! + 0.7152 * lit[i + 1]! + 0.0722 * lit[i + 2]!; };
+1120:         const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 12
+7 ? 1 : 0); };
+1121:         const piece = (k: number): boolean => k === 1 || k === 2 || k === 3 || k === 4 || k === 6;
+1122:         const pits: Pit[] = corners.map((c, n) => {
+1123:           const cx = Math.round(c.x), cy = Math.round(c.y), x0 = cx + (n === 0 ? -6 : -3), x1 = cx + (n === 0 ? 3 : 6), y0 = cy - 1, y1 = cy + 4;
+1124:           const by = new Array<number>(8).fill(0), darkBy = new Array<number>(8).fill(0); let least = 255, sum = 0, darkPiece = 0;
+1125:           for (let y = y0; y <= y1; y++) for (let x = x0; x <= x1; x++) {
+1126:             const k = partAt(x, y), L = lum(x, y); by[k]!++; least = Math.min(least, L);
+1127:             if (L < a.dark) { darkBy[k]!++; if (piece(k)) { darkPiece++; sum += L; } }
+1128:           }
+1129:           return { side: n === 0 ? "the picture's right" : "the picture's left", point: c.point, at: [+c.x.toFixed(1), +c.y.toFixed(1)], box: [x0, y0, x1, y1], by, darkBy, da
+rkPiece, leastLum: +least.toFixed(1), lumOfDarkPiece: darkPiece ? +(sum / darkPiece).toFixed(1) : 0 };
+1130:         });
+Read only. No line changed. Nothing started. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

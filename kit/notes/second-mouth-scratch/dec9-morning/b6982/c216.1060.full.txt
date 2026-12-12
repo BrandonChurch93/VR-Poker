@@ -1,0 +1,47 @@
+c216: the test of the three kept lays, sha256: c213clay ff1c142afa0f, 1 file; c213blay ff1c142afa0f, 1 file; c213tlay ff1c142afa0f, 1 file; 
+WHAT THE DRAWS KEPT: files in the three lays that are a picture (png, jpg, webp, raw, bin): 0; lines of the three logs that begin [mouthhold]: 9; of them lines that give px by column (the words 'by column' or 'column x'): 0
+LINES 1060 TO 1098 of the test, each folded at 180 letters:
+1060:         let lit: Uint8ClampedArray, parts: Uint8ClampedArray;
+1061:         let corners: { point: number; x: number; y: number }[] = []; let loopPoints = 0;
+1062:         const swapped: [any, any][] = [];
+1063:         try {
+1064:           lit = await pixels(api.still("eyes"));
+1065:           // the corners: the loop's two end points where this still stands them
+1066:           const hd = mount.getObjectByName("head");
+1067:           if (!hd || !hd.geometry?.attributes?._part) throw new Error("no head draw with _PART under donnie_head_mount");
+1068:           hd.updateWorldMatrix(true, false);
+1069:           const pos = hd.geometry.attributes.position, prt = hd.geometry.attributes._part, mp: any[] = hd.geometry.morphAttributes?.position ?? [], rel = !!hd.geometry.morphT
+argetsRelative;
+1070:           const infl: number[] = real[meshes.indexOf(hd)] ?? [];
+1071:           const key = (i: number): string => `${Math.round(pos.getX(i) * 1e5)},${Math.round(pos.getY(i) * 1e5)},${Math.round(pos.getZ(i) * 1e5)}`;
+1072:           const pieceAt = new Set<string>();
+1073:           for (let i = 0; i < pos.count; i++) if (Math.round(prt.getX(i)) > 0) pieceAt.add(key(i));
+1074:           let ia = -1, ib = -1;
+1075:           for (let i = 0; i < pos.count; i++) {
+1076:             if (Math.round(prt.getX(i)) !== 0 || !pieceAt.has(key(i))) continue;
+1077:             loopPoints++;
+1078:             if (ia < 0 || pos.getX(i) < pos.getX(ia)) ia = i;
+1079:             if (ib < 0 || pos.getX(i) > pos.getX(ib)) ib = i;
+1080:           }
+1081:           if (loopPoints < 8) throw new Error(`the loop where the lips' skin ends holds ${loopPoints} points`);
+1082:           const sub = (p: number[], q: number[]): number[] => [p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!];
+1083:           const dot = (p: number[], q: number[]): number => p[0]! * q[0]! + p[1]! * q[1]! + p[2]! * q[2]!;
+1084:           const cross = (p: number[], q: number[]): number[] => [p[1]! * q[2]! - p[2]! * q[1]!, p[2]! * q[0]! - p[0]! * q[2]!, p[0]! * q[1]! - p[1]! * q[0]!];
+1085:           const unit = (p: number[]): number[] => { const l = Math.hypot(p[0]!, p[1]!, p[2]!); return [p[0]! / l, p[1]! / l, p[2]! / l]; };
+1086:           const f = unit(sub(a.aim, a.eye)), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), t = Math.tan((a.fov * Math.PI) / 360);
+1087:           const put = (i: number): { point: number; x: number; y: number } => {
+1088:             let x = pos.getX(i), y = pos.getY(i), z = pos.getZ(i);
+1089:             for (let k = 0; k < mp.length; k++) {
+1090:               const wk = infl[k] ?? 0; if (!wk) continue;
+1091:               const q = mp[k];
+1092:               x += wk * (rel ? q.getX(i) : q.getX(i) - pos.getX(i)); y += wk * (rel ? q.getY(i) : q.getY(i) - pos.getY(i)); z += wk * (rel ? q.getZ(i) : q.getZ(i) - pos.getZ(
+i));
+1093:             }
+1094:             const v = new T.Vector3(x, y, z).applyMatrix4(hd.matrixWorld);
+1095:             const d = sub([v.x, v.y, v.z], a.eye), zz = dot(d, f);
+1096:             return { point: i, x: ((dot(d, r) / zz / (t * a.W / a.H) + 1) / 2) * a.W, y: ((1 - dot(d, u) / zz / t) / 2) * a.H };
+1097:           };
+1098:           corners = [put(ib), put(ia)];
+Read only. No line changed. Nothing started. Nothing deleted. It meets nothing. SECONDS: 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

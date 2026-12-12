@@ -1,0 +1,32 @@
+b6982.c217r.words.txt -- the second mouth's builder, words, forecast and wall of the one draw of B6982 (4). Pushed first.
+THE WORD: B6982 (4), 6:21 AM: the rough tier's two rows of the hold, ONE draw of the base by my chain, the one word of
+ line 24 changed for it. The 800 s wall stands. No gate moved, no test changed.
+CAN MY CHAIN DRAW IT BY THAT ONE WORD: yes, by file. The rows are named "rough, the hold: ..." (test lines 1169, 1170,
+ 1177: one loop over rough and film). vitest picks them by -t "rough, the hold".
+GUARD, my paper against the word "the base": for the rough tier my chain hands the page no head. readHold takes a rough
+ head from the env name DONNIE_MOUTHPAGE_ROUGH alone (test line 1020), and my chain sets only DONNIE_MOUTHPAGE_FILM. So
+ the page draws the rough file of the draw tree bcbbbe7c itself, 695d329a6621 by line 1 of each of my logs. That file is
+ the base of this draw. The chain's film word is carried as before (base.film.glb, 1b847a62) and no rough row reads it.
+THE CHANGE: one word in line 24 of my chain: -t "rough, the hold" where -t "film, the hold" stands. The chain as it
+ stands is kept beside it as c165_chain.before_b6982.sh; the diff is c165_chain.b6982.diff.
+THE TOOL: c217.sh, which is c213.sh with one check changed: line 24 must carry -t "rough, the hold".
+ The start: detached, nothing beside it:
+  bash c217.sh 60 c217r /tmp/s113/base.film.glb 1b847a62 /tmp/l99/c213t.npmlogs.after.txt none
+ The lay: /tmp/lay made, my kept test ff1c142afa0f copied in (1 file), moved after the draw to c217rlay/laid.after.
+ The run tree: checked out at bcbbbe7c by my under-tool for the draw and put back at 4afd7ee6 by it.
+THE WALL AND THE GATES, none moved: start at memory 1,640 MB or over and disk 3,250 MB or over; stops at disk under
+ 3,050 MB, memory under 1,600 MB and the wall of 800 s; the cap of 1,200 s in cap.sh.
+THE STOPS: if a name of npm's logs is gone, or the run tree does not come back to 4afd7ee6 with 0 status lines: I stop
+ and mail at once. However it ends, it does not go a second time without the lead's word.
+
+FORECAST
+ It ends by itself: 4 in 5. Between 60 and 300 s: 2 in 3. I have no rough draw of the page to lean on.
+ 2 rows with a mark, 29 skipped. The film's path in 0 lines of the log.
+ Row 15's rough row has a cross, dark px of the mouth's piece in a corner box: 1 in 2.
+ Row 16's rough row has a tick: 2 in 3.
+ npm's logs: 22 before, 24 after, none gone.
+ Lowest memory between 4,250 and 4,600 MB. Lowest disk about 3,466 MB. Highest /dev/shm 1 MB.
+While it runs I read by hand its own files alone: c217r.prog, page_c217r.film.log (its size), c217.c217r.rc.
+After it: c217.c217r.out and c217.c217r.full.txt by hand.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
