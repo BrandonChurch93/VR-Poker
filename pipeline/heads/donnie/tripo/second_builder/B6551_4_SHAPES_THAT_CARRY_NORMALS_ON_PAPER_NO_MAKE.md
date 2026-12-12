@@ -3364,3 +3364,27 @@ Forecast:
 - VK18: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 3078 to 3354: the read (6:04 PM MT). VK17 FELL; VK18 held, with a miss of mine found by it
+
+Tool of 700532846, not changed; forecast at 4779c71af before the
+run; record b6437/b6635_check_of_the_4_papers_lines_3078_to_
+3354_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK17 FELL: 217 numbers read, 186 found in a record (85.7 in
+  100), 31 in none; I forecast 60 to 85 in 100.
+- VK18 held: the 31, listed by the tool by line and read by
+  eye: 7 said again from the check before; 6 of the forecasts'
+  tally (267, 268, 271, 272, 277, 281); 8 of the points with a
+  normal of length 0 (1,109 four times; 7,856; 205; 228; 676:
+  each a sum or a subtraction of cells my Dec 10 record holds);
+  9 of git's walk (900 twice; 3,088; 14,562; 140,945;
+  50,000,000; 210 three times), by lines of my own; 1 a share
+  (61.4) by a tool. None stands as a count where a record
+  holds another number.
+- A MISS found by it: 205, 228 and 676 at line 3156 were added
+  by head (191 and 14; 224 and 4; 674 and 2); only their sum
+  1,109 was by a tool. Added by a tool now: 205, 228, 676. No
+  number wrong; the rule (add with a tool, never by hand) was
+  not kept.
+Forecasts in all: 283 cells, 70 not held, 2 not judged.
