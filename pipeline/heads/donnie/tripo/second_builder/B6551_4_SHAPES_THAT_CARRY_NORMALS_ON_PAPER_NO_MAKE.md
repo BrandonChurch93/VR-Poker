@@ -3673,3 +3673,13 @@ bar (B6609 (2)) leaves the scratch 42,780 B, by the scratch's
 9,957,220 B. Whether any shape beyond the scratch's 9 gets
 rows is the lead's to rule; nothing made.
 Forecasts in all: 297 cells, 71 not held, 3 not judged.
+
+## A miss of order, a third time (6:14 PM MT)
+
+42,780 in the section above was written in the same command as
+the line that printed it (10,000,000 less 9,957,220; printed
+42780 after). With 289 and 176 at 6:08 PM and 231, 86 and 42
+at 6:03 PM that is six sums written before their print. Each
+read the same after; no number wrong; the rule was not kept.
+From here a sum is printed by one command and written by the
+next.

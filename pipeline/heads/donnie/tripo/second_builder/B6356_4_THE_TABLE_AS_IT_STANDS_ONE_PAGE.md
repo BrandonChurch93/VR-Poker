@@ -609,6 +609,21 @@ points to a block at its foot. Nothing is built.
     stand as run; VK19 not judged). No number wrong. Forecasts
     291 cells, 71 not held, 3 not judged.
 
+90. Added 6:14 PM MT: (a) a sum in memory on film ecafd11e at the
+    widest speech face, no file made, my reader of 45b5fd76c,
+    records b6437/b6635_shaded_normal_by_sum_at_the_widest_
+    speech_face_film_ecafd11e_rows_*.json; read against his
+    record shape_normals_at_the_laugh_and_the_blink.json (the
+    first row equals his): over 10 degrees off in the lips' box
+    of 799: 690 with no rows, 514 with jawOpen's rows alone, 227
+    with viseme_aa's too; all of the head 2,554, 1,315, 605 of
+    7,009. Calls nothing MET. (b) The two older lines' checks
+    run again with the checks' own records left out: 51.7 and
+    50.9 in 100 (68.5 and 71.4 as run); lines 3078 to 3354,
+    A READ WITH NO FORECAST: 76.5 (85.7 as run). (c) A miss of
+    order a third time: six sums written before their print;
+    none wrong. Forecasts 297 cells, 71 not held, 3 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
