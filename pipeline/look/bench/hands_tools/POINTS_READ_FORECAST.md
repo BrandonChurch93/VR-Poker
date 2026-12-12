@@ -46,3 +46,24 @@ P3. For any start that is read: held, and the thing within 3 mm of the point.
 P4. K1 found in every plant; K2 parts on 0 thing-ticks; K3 as counted.
 
 A forecast that falls is said first in the mail. No bar is called MET or NOT MET on this read.
+
+## Addendum, 5:57 PM MT, before the second run: a fault of my copy, found by file after its first run
+
+THE FIRST RUN IS VOID (MEASURED: 120 starts, 120 counted out, the game tried 2 places at each; print kept as
+`pointscloth.ad2d9f1e.room0.txt`, the copy as it ran as `pointscloth.room0.print.mts`). My copy gave each point
+`room: 0`. `firstClear` begins its gap at the place's own room (landing.ts 1039, `let gap = place.room`) and
+passes a place over when the gap is 2 mm or less: with room 0 every point is passed over at once, whatever lies
+on the table. I had written that the room is not used; that was wrong, read from the function's comment and not
+from its lines. So P1 was met for a cause of my own making and says nothing on the cards.
+
+THE CHANGE, one value: each point has room 1 m in memory, so the game measures the things on the table and the
+arc alone. The felt's edge, the fixed places and the hands at rest are then NOT measured for these points (a
+list place carries them in its own room). Typecheck: tsc 0 lines for the file, esbuild 0 errors. Same six
+points, same 120 starts.
+
+THE FORECAST FOR THE SECOND RUN
+Q1. COUNTED OUT 120 of 120, now by the things on the table (the player's cards by file), if the cards lie as
+    filed on the tick of the buy. Whether they do is NOT READ; I hold this less firmly than a forecast by record.
+Q2. For any start that IS read: P2 and P3 as above (the cloth inside no standing thing at or after the hold;
+    the least way to glass.You and the bottle 14 mm or more; held; the thing within 3 mm of the point).
+Q3. K1 found in every plant; K2 parts on 0 thing-ticks.
