@@ -8971,3 +8971,22 @@ MX1, MX2, MX3 HELD. Read against his records: none holds
 these. Why: NOT READ. No cause supposed. Nothing MET; no set
 picked or offered.
 - Tally: 569 cells, 129 not held, 5 not judged.
+
+### Forecast MY, written 2:07 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), rough 0ede6f9a, TIER rough, NOT FITTED; my
+reader shapes_whose_rows_stand_together_at_the_further_off_
+point_frames_by_sum_over_every_frame.py (a89c3747e, unchanged);
+run script /dev/shm/s1/my.sh. NO head file made, no draw. Set: a
+row on every shape of rough (57 names, /dev/shm/s1/rough_shape_
+names.txt). My papers hold no count of further-off point-frames
+on rough (ls b6437, rough with further_off: none).
+
+- MY1 (a GUESS): rough's further-off point-frames are fewer than
+  film's 351,693 (read MP).
+- MY2 (a GUESS): jawOpen stands with a row at the most
+  further-off point-frames, as on film (read MS).
+- MY3 (a GUESS): mouthFrownRight + noseSneerRight is among the
+  five twos with the most further off.
+No cause supposed.
