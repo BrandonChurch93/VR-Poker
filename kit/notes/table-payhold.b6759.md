@@ -2003,3 +2003,36 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   top up; any other night or top up of Donnie's; 37c5b713 (the same ticks are one in the two prints up to
   38,903 by 38.6, so I lean the same; NOT READ). By the files none of these 12 ticks is in the men's row
   (no stack in the hand). Nothing is called MET.
+
+### 39.3 (2): two more casts on the second table's trial (a) 3bb48983, RULE IN WORDS and FORECAST, pushed before the first start
+- The probe in its second form (kit/notes/b6759/zz_castjoint.2.test.ts.txt, sha256
+  b4b7490a15d2af3508a857f518511aa90bfdd5e205d15d3f906ae5fdcdb454bf; 31 lines differ from the first form): the
+  man by ZZ_MAN (Vince's fifth finger is "little"), and THE SECOND RULE of fault 1 added. Runner k.2.sh.txt.
+- The second rule in words, as I take it from his reader b6893.rule2.py.txt and his probe: for a part on a
+  tick, of the near cards (middle within 300 mm of his left hold) on which the part's JOINT (its bone's place)
+  has its foot inside the outline, the one whose middle plane the joint is nearest. A line by the rule: the
+  joint is more than 0.5 mm to one side of that plane and one or more of the part's skin points (foot inside)
+  stand past the card's solid on the other side. Counted over all 21 ticks, in his hand and on the way alike.
+- His numbers (STATED by him; b6929.1.parts.out.txt, b6929.1.rule2.out.txt and his two prints of Vince):
+  Vince's ways up S 5,009 and down S 6,458 (card.12); joints through a card 0 and 0; the palm on the way 16
+  down (41.415 mm at the deepest) and 10 up (41.495 mm), in his hand 7 and 4 (41.425 mm); any part 23 and 14;
+  ticks in hand 7 and 4; largest step of a card of his 41.313 mm (6,459, card.17) and 41.275 mm (5,019,
+  card.17); second rule Vince 8 down, 5 up; Donnie 17 down, 6 up.
+- START A, Vince: ZZ_SEED=2 ZZ_MAN=Vince on 3bb48983e99a15f6be28fe35f3eae66bbf65a757, the one untracked
+  probe; forecast exit 0, 1 passed, 22 s, bound 27 s (8 in 10). Forecast of the reading:
+  (a) ways up S 5,009 (card.12, 0.000 to 0.111), down S 6,458 (card.12, 1.000 to 0.889) (9 in 10);
+  (b) joints through a card: on the way 0 down, 0 up; in his hand 0 and 0 (8 in 10);
+  (c) the palm on the way 16 down, deepest 41.415; 10 up, deepest 41.495; in his hand 7 and 4, deepest 41.425
+      (7 in 10);
+  (d) any part 23 down, 14 up; ticks in hand 7 down, 4 up (7 in 10);
+  (e) largest step of a card of his 41.313 mm at 6,459 card.17 down, 41.275 mm at 5,019 card.17 up; 0 over
+      60 mm (7 in 10);
+  (f) lines by the second rule 8 down, 5 up (7 in 10: the rule's code is new in my probe).
+- START B, Donnie, after A and only if A reads as forecast: ZZ_SEED=2 ZZ_MAN=Donnie on the same commit;
+  forecast exit 0, 1 passed, 20 s, bound 25 s (9 in 10). Forecast of the reading:
+  (g) lines by the second rule 17 down, 6 up (7 in 10);
+  (h) every sum of 38.4 again: 4 and 0; 0 and 0; 59.720 and 58.593 mm; 47 and 18 (9 in 10).
+- CAST is said of a line only where my number is his. A line that reads otherwise is said first with both
+  numbers; the line of work stops and I mail. A start that ends by its bound alone goes once more at 1.5 times
+  the bound (40 s, 37 s) and I say so. An error of mine in the probe is said as that. Root 0 MB. Nothing is
+  called MET; nothing is named, offered or laid.
