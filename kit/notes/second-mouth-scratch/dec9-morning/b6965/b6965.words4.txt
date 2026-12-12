@@ -1,0 +1,15 @@
+b6965.words4.txt -- the second mouth's builder, words for B6965 (4), by file, no start. Pushed first.
+THE THIRD DRAW (c213t, the trial 6a754a5a), MEASURED by c213.sh (words pushed first, 83612f3f): start 5:58:31 AM, ended
+ by itself at 6:02:09 AM, rc 0, 218 s. Row 15 a cross after 208,901 ms: 31 and 27 dark px of the mouth's piece in the
+ corner boxes. Row 16 a tick: 21 px in the line, all skin. 2 rows with a mark, 29 skipped. npm's logs 20 before, 22
+ after, none gone. The run tree at 4afd7ee6 with 0 status lines. Processes left 0. No stop arose.
+A FORECAST THAT FELL: "38 and 27 px again" on the trial, which I gave 2 in 3; the trial's right corner gave 31.
+ The others came: 218 s; a cross; row 16 a tick; 22 logs; lowest memory 4,359 MB; lowest disk 3,467 MB; 1 MB.
+THE TOOL: c215.sh <print limit> with c215.py. One start: timeout 60 bash c215.sh 40 > c215.out (cwd /tmp/l99).
+ Read only: my draw logs page_c213b, page_c213t, page_c213c and page_c208c .film.log and the three prints of c213.sh.
+ No draw, no npx. Nothing deleted. It meets nothing. Prints: c215.out (each line cut at 260 letters), c215.full.txt.
+FORECAST: none of worth; I have seen the three prints. The tool sets their numbers side by side and adds the copy's
+ hold after rows 1 to 14 (c208c), which must give the control's own numbers but for the Lum's last figure: 3 in 4.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s; I say so in the mail.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
