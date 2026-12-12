@@ -1,0 +1,13 @@
+b7153 words, before the two reads by file of B7153 (2). No start in them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+THE TOOLS:
+ c246.sh <limit>: the page's lines at tree bcbbbe7c by git grep on the commit: castShadow, and the lines of the shadow's map. No checkout.
+ c247.py <limit>: the kept standing film /tmp/s113/base.film.glb by file: the hold's shapes set, rays from the 12 hollow points nearest each corner toward the light (straight up in the file's frame, and cones of 6 and 12 degrees), which draw blocks them, which alone.
+  The light stands 1.22 over the mount and 0.09 to its side, so near straight up. How his head is turned and tipped at the hold: NOT READ; the cones stand for it.
+FORECAST of the rank:
+ 1. the draw "head": its own skin (the upper lip and the cheek over the corner) and the hollow's own faces over the corner. Most rays blocked by it, many by it alone.
+ 2. teeth_upper: some rays, few alone.
+ 3. hair: every ray that leaves the head upward crosses it or none; alone none.
+ The eyeballs and teeth_lower: none.
+ castShadow: set for whole draws at the loader, not by part. If so, the hollow cannot be told from the skin by a draw's switch.
+It is a read and calls nothing MET.
