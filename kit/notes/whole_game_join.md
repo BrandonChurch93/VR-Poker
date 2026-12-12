@@ -6893,3 +6893,6 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   and 8,506). E1, E3, E4, E5 met; E2 missed in its second half. The tip back, status 0, 3,913 files; root 1,791 MB after. Not laid, not joined.
   Print: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt; records b6301/q25/q25.record.json, b6301/q26/q26.record.json.
   Tip held at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; nothing laid; T2 stays scratch.
+- Mail (1854) sent to the lead 5:41 PM MT on B6619 and B6629 (free MB first, (7) first, misses M1 to M5). No answer yet.
+- MEASURED 5:57:21 PM: root 1,789 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. Tip held; nothing laid; nothing joined; T2 stays scratch; the trial e705dfa1 cast once and not laid.
