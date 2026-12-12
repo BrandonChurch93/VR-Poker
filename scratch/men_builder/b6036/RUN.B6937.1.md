@@ -1,0 +1,22 @@
+RUN.B6937.1: the rail count on the lift as it stands (B6937 (1)), as it read
+The men's builder. Clock read 4:34 AM MT, Dec 12. Root read 1796 MB free on / (1,796 before the start, 1,796 after; lowest 1,796). Forecast: FORECAST.B6937.1.md at e17a3b85, pushed before the start.
+THE START (MEASURED): scratch/men_builder-b6937-railcount at 8e1ccd60202ded8f93452552a21a2c295127cbc2, parent da1d50ed (the count), the lift 6e61bdeb under it. NO_COLOR=1 timeout 356 npx vitest run tests/men.padsin.test.ts, 4:28:33 to 4:33:09 AM, 276 s (forecast 285), exit 0, 2 passed, 144 lines, 0 MB on root. Not type checked.
+MISSES FIRST
+1. The top ups were NOT READ. Both TOP UPS lines print "top ups drawn 0, ticks 0" on both tiers. That is my patch's fault, not a reading of no dip. Cause, by file (tests/men.padsin.helpers.ts line 371): the helper draws a man only on a tick where a stack of his is on the move or his action is a paying one, and goes on to the next man before it draws on any other tick; my tally sits after that line, so it never saw a tick of a top up. I forecast 6 top ups at the least. The first table's builder's dip on ticks 38,872 to 38,875 is neither met nor gainsaid by me.
+2. Named in my forecast as the worse side: one held payment has a pad under the rail's drawn face after its touch. Vince, seed 3, his "ante" since 28,648 (push-a-bet.2), film tier only: 8 of the 20 ticks after his stacks have landed with the clip still playing (the hand going home), 1.6 mm at the most. Rough: 0 of 20.
+3. Vince's three held payments before the touch: 0 ticks under the drawn face on both tiers. I forecast 4 to 12 ticks each (6 in 10). Better side.
+4. Donnie's held payment of seed 2, film: most points on a tick 93; I forecast 84 (the probe's reading). Deepest 15.7 mm as forecast. Cause of the 9 points NOT READ (two readers of the same mesh).
+5. Plain pushes before the first touch: 0 of 302; I gave even odds on more than 6.
+THE READINGS (MEASURED, rough | film)
+- PADS IN (the helper's flat reading) as at 3:26 AM: 0 of 308 pushes, Vince 0 of 1,980 ticks, Donnie 0 of 3,604; nights over at 71,492; 122,309; 101,814. As forecast.
+- RAIL IN READ: at 545 mm out 1 face, top 11.4 | 11.7 mm over the felt's height; at 579 mm 2 faces, top 9.1 | 9.9 mm, lowest -39.0 | -39.2 mm; at 632 mm none. As forecast.
+- Before the first touch, a pad under the rail's drawn face: Donnie 3 of 177 pushes (held 3 of 3, plain 0 of 174); Vince 0 of 131 (held 0 of 3, plain 0 of 128). Both tiers.
+- Donnie's three held payments, each 8 of 36 ticks before the touch: seed 2 since 47,408 (call.3) ticks 47,424 to 47,431, deepest 15.1 | 15.7 mm, most points 83 | 93 of 242; seed 1987 since 38,892 (call.1) ticks 38,908 to 38,915, 13.2 | 13.7 mm, 83 | 92; seed 3 since 85,928 (raise.1) ticks 85,944 to 85,951, 17.0 | 17.2 mm, 131 | 143. Ticks under in all: 24 of 3,604.
+- Between a touch and its let go: 0 pushes, both men, both tiers. After the let go with a stack of his still on the move: 0.
+- After his stacks have landed, the push clip still playing (the hand going home): Donnie 0. Vince 19 of 131 pushes | 41 of 131 (plain 19 | 40, held 0 | 1); ticks 100 of 4,504 | 408 of 4,494; deepest 0.5 | 2.6 mm; most points on a tick 2 | 3. By clip (pushes, ticks, deepest), rough: call.1 3, 16, 0.4; call.2 2, 8, 0.4; call.3 5, 32, 0.5; push-a-bet.1 4, 20, 0.5; push-a-bet.2 1, 8, 0.5; push-a-bet.3 3, 12, 0.2; raise.1 0; raise.2 0; raise.3 1, 4, 0.4. Film: call.1 6, 64, 2.6; call.2 6, 52, 2.4; call.3 7, 84, 2.6; push-a-bet.1 6, 68, 2.6; push-a-bet.2 5, 44, 2.6; push-a-bet.3 5, 48, 2.4; raise.1 3, 16, 1.3; raise.2 0; raise.3 3, 32, 2.4.
+WHAT IT SAYS AND DOES NOT
+- The lift's leftover against the rail as drawn is Donnie's held payments alone, 3 of 308 pushes, 8 ticks each, 13 to 17 mm; no plain way in of either man goes under the drawn face.
+- Vince's hand going home after a push grazes the drawn rail by 2 or 3 pad points, 0.5 mm rough and 2.6 mm film at the most. The lift does not pass through that part; whether it was so before the lift is NOT READ (no rail count was run on way one).
+- B6937 (4): the count of 2:54 and 3:26 AM does not take in a top up's ticks, and this start's tally did not either (miss 1).
+NOT DONE by name: the top ups' ticks against the felt and against the drawn rail; the rail count on way one (37c5b713), on 993a2475 and on 0743e0b4; the cause of the 9 points in miss 4; what is seen from a seat; B built; W built.
+Not named, not offered, not laid; no bar, pin, limit or test of record is changed; I call no bar MET.
