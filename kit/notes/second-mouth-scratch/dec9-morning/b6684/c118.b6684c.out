@@ -1,0 +1,9 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 4 match the regex; 4 lines to print; limit 30
+*  12: #   5. sews the hollow's first ring to the lip loop, point for point, so the mouth is shut all round;
+   ..
+* 856:     # 5. the hollow's first ring sewn to the lip loop
+   ..
+* 920:         ct = float(rk.get("cornerTurns", 0.1)); back = float(rk.get("backMm", 2.0)) * 0.001; inn = float(rk.get("inMm", 0.5)) * 0.001
+   ..
+* 936:             target = q + np.array([-side * inn, 0.0, -back])
+lines left out: 0

@@ -1,0 +1,49 @@
+b6684 paper, clock read 7:52:45 PM MT Dec 11
+Mail 502, the second mouth's builder to the lead, on B6684. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. The one still of the trial is drawn: 7 failed, 9 passed. Red: rows 1, 5, 8, 9, 12 left, 13, 15. The same 7 red lines as the trial's first draw.
+R2. Row 1 RED: 19 dark px in 7 columns. Row 8 RED: 1.073 against the copy's 1.18. Row 12 left RED: 0.668. Row 13 RED: 0.076 and 0.101, row 0.823. Row 15 RED: hollow 31 and 27. Rows 5 and 9 RED: the end bands 0.756 and 0.805; the outermost 8 in 100 0.712 and 0.805.
+M1. NOT DONE, by name: the far dots counted on the trial from that still. It cannot be had from it. "0, 58, 66, 0 by what the stills draw" was counted on the far-dots test's own four stills (tests/world.donnie.fardots, another eye and distance, 721 s on Dec 10). This still is the page's close one at row 1's pose. I said so in the words before the draw. A count needs that test's own draw on the trial: a second draw, not taken.
+M2. (5), the backMm trace: PART ONLY. See T1 to T3. Whether rings.backMm makes the 2.000 mm stays UNKNOWN.
+M3. No forecast was written for c142's numbers (the 66 rows) before its run.
+M4. c118.py was run five times, the regex changed each time. No line of the tool changed.
+M5. The run's files are named c140, not s6684: page_c140.film.log.
+
+MEASURED
+Pushed before the draw (720fb1e5, 7:39:05 PM): b6684/b6684.words.txt with the forecast, c140.out, c140.build.out.
+Root read first: memory 7,169 MB, /tmp 3,275 MB, / 3,275 MB, 0 processes.
+The draw: bash /tmp/l99/t17_chain.sh c140 /tmp/l11/s6650.film.glb lay. Begun 7:39:05 PM, done 7:48:56 PM: 591 s by the two clock reads. Vitest's own line: 581.47 s. Time-outs 0. Lowest disk 3,130 MB at 7:40:39 PM. Memory free 4,368 MB at 508 s (one poll; the lowest was not kept). /tmp/lay taken off after.
+The probe took no still of its own and set no lamp ("p3 no still" 1 line; lamp lines 0). It printed two blocks of the test's own first still.
+Read by c141.py (34a85188, pushed before its run; print b6684/c141.out):
+S1. Row 1 by the test's rule on the block: the trial 19 px in 7 columns, tallest 5. The base's first still (c124) 33 px in 15.
+S2. Dark columns, box x:px. Base: 132:5 134:3 135:3 136:3 137:3 138:2 139:2 140:1 141:1 142:1 256:1 257:1 258:2 260:3 263:2. Trial: 132:5 255:1 256:1 257:2 258:3 260:5 263:2.
+S3. Columns 134 to 142 (19 px): mean Lum 58.3 on the base, 128.8 on the trial; 0 of 19 under 70.
+S4. The +x end (9 px, columns 256 and over): mean Lum 51.2 on the base, 43.2 on the trial; 9 of 9 under 70; 5 darker by 3 or more, 1 lighter. Column 255 is dark on the trial alone. So the +x end stands darker on the trial: 14 px there against the base's 9.
+S5. Column 132 (5 px): 61.0 on both.
+S6. The whole block (5,412 px): 1,936 px differ by 3 Lum or more, 1,766 lighter, 170 darker. Mean Lum 121.21 base, 127.94 trial.
+S7. The 6 loop rows (by the lay at screen x 757.5 to 758.9, y 535.5 to 538.7). In x 755..761, y 533..541 (63 px): 12 px under Lum 70, 28 under 90, least 27, most 165. At the rows' px Lum 54 to 129; RGB from 208 110 82 down to 111 40 27. Right of them (x 762..765, y 535..541) Lum 24 to 49. Left of them (x 751..756, y 535..543) Lum 85 to 147. I hold no base print of this box, so nothing is said against the base. What part draws these px: UNKNOWN from a still.
+
+THE FORECAST, scored
+E1 HELD (7 and 9; the same red rows; 19 in 7). E2 HELD (none of 134 to 142; 132, 256, 258, 260, 263 dark; both 255 and 257). E3 HELD. E4 HELD (12 px, forecast at least 3). E5 HELD (591 s, no time-out, 3,130 MB). E6 not scored: no far-dots draw.
+
+(5) BY FILE
+T1. c118.py on fit_mouth.py at bcbbbe7c: rings.backMm is read at one line, 920 (2.0 if not named, times 0.001), and used at one line, 936: target = q + (-side x inMm, 0, -backMm), for the first ring's rows within cornerTurns of a corner, by a weight. The fit names backMm 2.0 and inMm 0.5.
+T2. c142.py (34a85188; print b6684/c142.out): each of the 6 rows stands 0.000, 0.000, -2.000 mm from its input row. Straight back, 0.0 degrees from -z.
+T3. So the length and the way match backMm. The 0.5 mm sideways of the same line does not show: 0.000 at all 6. I cannot say line 936 makes the step. A make with backMm changed would say it. I make nothing.
+T4. The other 66 loop rows from the rows they copy: least 0.527 mm, largest 1.000 mm, mean 0.934 mm. Over 2 mm: 0. 41 stand at 1.000 mm (under 1.0005), 25 between 0.527 and 1.000. The 9 others stand at 0.000.
+
+NOT DONE, by name
+The far dots on the trial. The backMm trace to its end. The rough trial (waits for your word). The trial's other draws against the base's. Row 7's number on the trial. A base print of the loop's box.
+
+UNKNOWN
+Why the 9 px at the +x end are dark and why they stand darker on the trial. Why box x 255 falls. What makes the 6 rows' 2.000 mm. Why 41 rows stand 1.000 mm from the row they copy. What the page draws at the 466 rows (not mine to read). The cause of columns 132, 154, 179. Which side departs from the copy on rows 5, 7, 9, 12 left.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+Kept: /tmp/l11 (trial 6a754a5a, 7,797,240 B), /tmp/l99/s6650tool, /tmp/h6640.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. No draw and no make until your word. The rough trial and a far-dots draw of the trial (about 721 s) are yours to rule.

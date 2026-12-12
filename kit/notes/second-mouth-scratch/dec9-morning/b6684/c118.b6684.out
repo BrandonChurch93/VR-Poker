@@ -1,0 +1,42 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 33 match the regex; 196 lines to print; limit 40
+  905:             lipd = (1 - w) * shapes[i][ra] + w * shapes[i][rb]
+  906:             dX[i][r] += follow * (lipd - dX[i][r])
+  907:     # 5a. `rings` (off unless a fit names it; a fit without it is left byte for byte as it was). The piece is authored
+  908:     # once and a man's mouth may be wider than its first ring: the band from his lip's corner to the ring then lies
+* 909:     # as a flat panel that faces the front inside the corner, and in a face that draws the corner out and back the
+  910:     # second ring stands in front of the first and the wall folds over (pipeline/mouth/folds.py counts the edges).
+* 911:     #   cornerTurns, backMm, inMm: within `cornerTurns` of a corner (the place round the mouth, 0 and 0.5) the first
+* 912:     #     ring stands on the lip's own edge at the same place, `backMm` behind it and `inMm` toward the middle, and
+  913:     #     takes the lip's whole step in every shape; the weight falls to nothing at `cornerTurns`.
+  914:     #   widen: the deeper rings are drawn out sideways by the same ratio on each side (whole down to the authored
+  915:     #     z -37, to nothing at z -66), so that no ring's corner stands inside the first ring's.
+* 916:     #   gapMm: the order from front to back, made after the head's own passes (see order_rings below).
+  917:     rk = fit.get("rings")
+  918:     if rk:
+  919:         rk = rk.get(a.tier, rk) if isinstance(rk.get(a.tier), dict) else rk
+* 920:         ct = float(rk.get("cornerTurns", 0.1)); back = float(rk.get("backMm", 2.0)) * 0.001; inn = float(rk.get("inMm", 0.5)) * 0.001
+  921:         half0 = {+1: float(X[ring1, 0].max() - O[0]), -1: float(O[0] - X[ring1, 0].min())}
+  922:         hugged = 0; far = 0.0
+  923:         for k, r in enumerate(ring1):
+  924:             u = pturn[r]
+  925:             dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+  926:             h = float(np.clip(1.0 - dcorner / ct, 0, 1)) if ct > 0 else 0.0
+  927:             h = h * h * (3 - 2 * h)
+  928:             if h <= 0:
+  929:                 continue
+  930:             j = np.searchsorted(t_sorted, u) % L; j0 = (j - 1) % L
+  931:             ua, ub = t_sorted[j0], t_sorted[j]
+  932:             span = (ub - ua) % 1.0; w = ((u - ua) % 1.0) / span if span > 1e-9 else 0.0
+  933:             ka_, kb_ = order[j0], order[j]
+  934:             q = (1 - w) * Qc[ka_] + w * Qc[kb_]
+  935:             side = 1.0 if q[0] >= O[0] else -1.0
+* 936:             target = q + np.array([-side * inn, 0.0, -back])
+  937:             far = max(far, float(np.linalg.norm(target - X[r])) * h)
+  938:             X[r] = X[r] + h * (target - X[r])
+  939:             for i in range(len(names)):
+  940:                 lipd = (1 - w) * Dc[i][ka_] + w * Dc[i][kb_]
+  941:                 dX[i][r] += h * (lipd - dX[i][r])
+  942:             hugged += 1
+* 943:         # the deeper rings go with the first ring's corner sideways and up or down (never forward or back: that is
+  944:         # the order's), a share that falls with depth (whole at the authored z -24, nothing at -66) and with the
+lines left out: 156

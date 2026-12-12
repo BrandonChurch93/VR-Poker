@@ -1,0 +1,48 @@
+bcbbbe7c:pipeline/mouth/fit_mouth.py: 1659 lines; 14 match the regex; 715 lines to print; limit 46
+  945:         # place round the mouth (whole at a corner, nothing at `1.5 * cornerTurns`), so that where a face draws the
+  946:         # lip's corner out, no wall is left behind as a ledge that faces the front
+  947:         if rk.get("deeperFollow", True):
+  948:             za = piece["v"].astype(float)[:, 2]
+  949:             for rr in range(2, int(ring.max())):
+  950:                 rows_r = np.nonzero(ring == rr)[0]
+  951:                 f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(rk.get("deeperFollowShare", 1.0))
+  952:                 for k, r in enumerate(rows_r):
+  953:                     u = pturn[r]
+  954:                     dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+  955:                     c = float(np.clip(1.0 - dcorner / (1.5 * ct), 0, 1)) if ct > 0 else 0.0
+  956:                     c = c * c * (3 - 2 * c) * f_r
+  957:                     if c <= 0:
+  958:                         continue
+  959:                     r1 = ring1[k]
+  960:                     for i in range(len(names)):
+  961:                         dX[i][r, :2] += c * (dX[i][r1, :2] - dX[i][r, :2])
+* 962:         # `cornerLining` (off unless the fit names it): the lining this fit takes out stood behind each corner and went
+  963:         # farther than the lip's corner in the faces that draw the corner (the smile, the frown). The hollow stands where
+  964:         # it stood, so the deeper rings at a corner take the motion of the corner's lining, sideways and up or down, by
+  965:         # the same share as above: the lining's motion is the mean of the `points` points taken out on that side that
+  966:         # rise most in the side's own smile.
+* 967:         cl = rk.get("cornerLining")
+  968:         if cl:
+  969:             gone = np.setdiff1d(np.unique(np.asarray(removed).reshape(-1)), np.unique(np.asarray(kept).reshape(-1)))
+  970:             said = {}
+  971:             Lc = {}
+  972:             for side, nm in ((+1, "mouthSmileLeft"), (-1, "mouthSmileRight")):
+  973:                 t = shapes[names.index(nm)][gone, 1]
+  974:                 cand = gone[(side * (P[gone, 0] - O[0]) > 0.015)]
+  975:                 top = cand[np.argsort(-shapes[names.index(nm)][cand, 1])[:int(cl.get("points", 8))]]
+  976:                 Lc[side] = [np.asarray(shapes[i][top], float).mean(0) for i in range(len(names))]
+  977:                 said["hisLeft" if side > 0 else "hisRight"] = {"points": [int(x) for x in top], "riseMm": round(float(shapes[names.index(nm)][top, 1].mean()) * 1000, 2)}
+  978:             za = piece["v"].astype(float)[:, 2]; moved = 0
+  979:             for rr in range(2, int(ring.max())):
+  980:                 rows_r = np.nonzero(ring == rr)[0]
+  981:                 f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(cl.get("share", 1.0))
+  982:                 for k, r in enumerate(rows_r):
+  983:                     u = pturn[r]
+  984:                     dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+  985:                     c = float(np.clip(1.0 - dcorner / (float(cl.get("turns", 1.5)) * ct), 0, 1)) if ct > 0 else 0.0
+  986:                     c = c * c * (3 - 2 * c) * f_r
+  987:                     if c <= 0:
+  988:                         continue
+  989:                     side = +1 if X[r, 0] >= O[0] else -1
+  990:                     for i in range(len(names)):
+lines left out: 669
