@@ -2829,3 +2829,17 @@ The mend: one more commit on top of 7fd82c7c9 on that branch
 (no forced push; 7fd82c7c9 stays), changing the note alone; the
 glb is the same blob.
 Forecasts in all: 248 cells, 67 not held, 2 not judged.
+
+## The note on the scratch branch set right by one more commit: FORECAST (5:43 PM MT)
+
+On my own scratch branch, tip 7fd82c7c9 at the origin (read by
+ls-remote of that one name; no fetch). The new note is 2037 B.
+Made as the first: a second index, commit-tree, parent
+7fd82c7c9; my working branch is not touched; no forced push.
+- NC1: the push is taken as a plain forward step (no "forced").
+- NC2: at the new commit the glb is blob 7908133ea, the same as
+  at 7fd82c7c9; the one path that differs is WHAT_THIS_IS.md.
+- NC3: .git grows by under 100,000 B; disk / stays 1,610 MB or
+  within 1 MB of it.
+- NC4: 7fd82c7c9 is the new commit's one parent and still
+  reads.
