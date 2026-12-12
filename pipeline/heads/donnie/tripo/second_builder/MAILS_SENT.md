@@ -521,3 +521,13 @@ Why: NOT READ. Nothing MET. Items 160 to 162.
 Next, running: the 13 less the frown pair. Mail 1:05 AM.
 
 SENT 12:39 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 1:03 AM MT Dec 12 (148 words; NOT YET SENT)
+
+Clock 1:03 AM MT. Disk / 3016 MB. Tip ed8ed7892. By sum, read against his records (none holds these); no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 124 of 541 forecasts fallen, 5 not judged. New: MO3.
+ML3: I guessed the 13 would hold fewer further-off point-frames than every shape's 351,693; they hold 385,130.
+Guard: counts agree; NOT FITTED names the file's state, not the sets.
+Film ecafd11e NOT FITTED, point-frames over 10 degrees / further off than with no rows by over 10 (b6437/b6776_further_off_point_frames_on_low_triangles_*): the 13 less the frown pair 4,344,355 / 233,671; the 13 4,312,604 / 385,130; every shape less the frown pair 2,224,316 / 295,289; every shape 1,998,153 / 351,693.
+The read for why: further-off point-frames split by how many shapes with a row move that point in that frame.
+Next, running: that. Why: NOT READ. Nothing MET. Items 163-165. Mail 1:30 AM.
