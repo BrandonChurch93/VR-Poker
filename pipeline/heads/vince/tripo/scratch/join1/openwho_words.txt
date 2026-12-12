@@ -1,0 +1,11 @@
+openwho_words.txt -- RULE, FORECAST AND BOUND of one read-only run ASKED of the lead in my Report 439's second leaf and NOT GRANTED YET; written before any tool's file exists; no tool is written and nothing is run before the lead's word. Dec 12, by Vince's head's second builder. It would open, for reading only, my own four stills of the placed pair (/dev/shm/join1/lining_stills/rough_placed and film_placed: close and seat; the game's own face code, action laugh, line C6.21, tick 60, 1280 x 720) with their .geo.json point places, and the two placed head files; it writes no file, makes nothing, draws nothing. The film file, 9,989,532 B (spare 10,468 B), is read only.
+
+RULE, fixed here before its numbers are read:
+ W1. The map is lining_px.py's own (commit 76f057b0), unchanged: at each px the nearest triangle of the meshes under vince_head, from the page's own point places; THE OPENING is every px whose winning head triangle holds a point of parts 1 to 5; the sum of a px is 0.2126 R + 0.7152 G + 0.0722 B of the still's own bytes. What that map does not hold (the sampler's samples and lens; things not under vince_head) it does not hold here.
+ W2. Each px of the opening goes under ONE kind by its winning triangle's points' parts: "1", "2", "3", "4", "5" where all three are of that part, otherwise the set (for instance "0+5", "3+4").
+ W3. For each of the four stills and each kind: px; px under 16, from 16 to under 32, from 32 to under 48, 48 and over; the mean of the sum. The kinds' px add to the opening's px, and the opening's counts under 16, 32 and 48 are printed beside lining_px.print.txt's own (373a0eda) as a control: equal or NOT EQUAL.
+ W4. Beside it, not of the opening: the px won by an all-skin triangle that holds a point the file names in extras.skinBehindTheLips: the same counts.
+ W5. HELD or NOT HELD for each forecast line; nothing on how anything reads to the eye. No list is cut.
+
+FORECAST, one line: the control is equal in all four stills; and of the film seat still's px from 16 to under 32 (195 by a SUM of lining_px's counts) over half lie on the kinds "3", "4" and "3+4" together and under a quarter on "1" and "2" together.
+BOUND: 20 s; a start that ends by its bound alone goes once more at 30 s and is said in my next mail. Through the guard only. No start under 1,640 MB free on root; stop at 1,600 MB.
