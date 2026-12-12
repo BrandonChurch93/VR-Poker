@@ -1,0 +1,12 @@
+B6774 WORDS, the second mouth's builder, written before any run. Clock read 9:56:54 PM MT Dec 11. Root 3261 MB, memory 7116 MB (df -m /, free -m).
+ORDER as ruled: 2 (the read; a push only if a file's bytes do not stand), then the paper of 3 and 4 from my own prints. No draw, no make,
+ no watcher, nothing deleted, /tmp/tsc9 not rebuilt.
+RULING 2, the read: bash c155.sh 12 /tmp/wt26 <clone> pipeline/mouth/piece_before_skin.py tests/world.donnie.fardots.test.ts
+ git with --no-optional-locks and stat. The tool writes no file and pushes nothing. Its stdout goes to one small print under /tmp/l99.
+ If a file's bytes do not stand on origin's scratch tip: I push those bytes with the push tool, straight from the work tree's path
+ (no copy laid anywhere), to b6774/ under a dated name, as a new commit, no force, and name the commit. Then c155.sh once more as the check.
+ FORECAST U1: piece_before_skin.py's changed bytes stand on the tip (a tool copy of an earlier trial). One in two.
+ FORECAST U2: the changed test's bytes stand on the tip. One in two. I do not know either.
+RULINGS 3 and 4, the paper: from prints I already hold and by reads of files with tools already pushed (c118.py for lights.ts). No run.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
