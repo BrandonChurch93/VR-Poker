@@ -1,0 +1,8 @@
+lining_draw_words_note1.txt -- A DATED NOTE beside lining_draw_words.txt (537d4437), which stands as pushed and is not written again. Dec 12, after the clock read 12:55:02 PM MT, by Vince's head's second builder. Written before the drawer's file is pushed, before the wrapper's file and the px tool's file exist, and before any draw.
+
+1. MY MISS. The words say my one-line ask went "at 12:48 PM". I had not read the clock at that mail. The lead's B7172 names it 12:47 PM (STATED by the lead).
+2. THE FILM START IS THREE RUNS, NOT TWO. The lead's B7172 (1) grants the starts as I asked them: one run of the drawer per head file, placed, rung 29, rung 57. So the placed film file IS drawn again in the film start, first of its three runs, and its stills are not taken from my most24 start. The film start gives six stills. Where the words say otherwise, this note stands.
+3. THE FORECAST LINES THAT CHANGE WITH IT:
+ D1. Film: three runs exit 0, about 265 s each, six stills. (Rough as worded.)
+ D2. Both starts: the placed run's two stills are byte for byte my most24 start's (rough_placed and film_placed, close and seat, laugh t60, as most24.run.print.txt names their bytes and sha256): the drawer's added read changes no still.
+ D3, D4, D5 and the px read's rules and bars B1 and B2 stand as worded.
