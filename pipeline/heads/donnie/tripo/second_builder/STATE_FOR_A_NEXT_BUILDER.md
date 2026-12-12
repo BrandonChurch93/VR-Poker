@@ -3834,3 +3834,19 @@ my own words of the mails; not copied here.)
   Mail promised 10:15 AM.
 - A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
   none is running.
+
+## Item 236 written, 9:42 AM MT Dec 12 (by file, no start)
+
+- Item 236 is in both papers: by the files NO LAUGH SHUTS OFF
+  the tick's adds: addsAt (live.ts lines 1084 to 1225) sums
+  the temper's scowl, each tell, the listening, the puff and
+  the brow with the laugh; only the smile is shut off. They
+  are 0 only where the night has them 0 (NOT READ by file).
+  For Donnie they would add mouthFrown, mouthPress, browDown,
+  eyeSquint, noseSneer, mouthPucker (none among the 12 names
+  of the join's face as my reads lay it) and raise
+  cheekSquint and the brows. None of my reads lays a laugh
+  with a scowl or a tell on it.
+- A reading of WHERE, not of why. No start run; none granted
+  (B7063 (1)). Free on / 2951 MB. Next item 237; next read OS.
+  Mail due 10:15 AM.

@@ -5338,6 +5338,51 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     join's test reads way (a)'s whole face, positions only.
   Nothing here is asked for: no start, no make, no pick.
 - Tally: 816 cells, 185 not held, 5 not judged.
+236. Added 9:42 AM MT Dec 12: by file, no start: whether the
+  tick's adds are 0 in his laugh.
+  Whether the tick's adds (item 232) are 0 in his laugh. BY
+  FILE, NO START, NO FORECAST; no cell is counted. The join's
+  tree /tmp/w/j3 (0743e0b4e) read only: src/faces/live.ts lines
+  770 to 790, 827 to 830, 1064 to 1075, 1084 to 1225;
+  config/showcase.json (faces.live); src/game/game.ts lines
+  1241, 1242.
+  - (1) NO LAUGH SHUTS THEM OFF. addsAt lays into ONE sum
+    (`add`, lines 827 to 830: out[name] += mix[name] * amount;
+    no cap there): the temper's scowl (line 1100), each tell
+    at 1 (line 1101), the listening mix (lines 1103, 1104),
+    the puff (line 1170) and the brow (lines 1221, 1222). None
+    of the five is under `laughSoundActive` or `body.laugh`.
+    Only the SMILE is shut off in a laugh (lines 1171, 1218,
+    1219).
+  - (2) SO THEY ARE 0 ONLY WHERE THE NIGHT HAS THEM 0: temper 0
+    (of 3 steps), no tell, body.puff 0, body.brow 0, and no
+    listening (listenAt gives nothing when he has a line of
+    his own or no other man speaks, lines 772, 773). Whether
+    they are 0 on his 11 rows of item 231 is the night's
+    state: NOT READ by file.
+  - (3) WHAT THEY WOULD ADD FOR DONNIE, by the files: the tell
+    donnie_grins (game.ts line 1241, on a strong hand):
+    mouthSmile L, R 0.35 and cheekSquint L, R 0.25, both names
+    of the join's face (1.0 and 0.75 there). The tell
+    donnie_goes_quiet (line 1242): mouthPress L, R 0.3,
+    browInnerUp 0.2. His scowl at temper 3 of 3 (lines 1064 to
+    1075; its scale is 0.6 over 0.6): browDown 0.85, eyeSquint
+    0.28, noseSneer 0.04, mouthFrown 0.82, mouthPress 0.25.
+    The puff: mouthPucker 0.5, cheekSquint 0.2. The brow: up
+    0.6 on the three brow names; down browDown 0.7. Listening:
+    one of 5 mixes (one empty), the greatest value 0.3.
+  - (4) OF THESE, mouthFrown, mouthPress, browDown, eyeSquint,
+    noseSneer and mouthPucker are NOT among the 12 names of
+    the join's face as my reads lay it; cheekSquint,
+    browInnerUp and browOuterUp are, and would stand higher
+    (inside 0 to 1.0, item 232).
+  So, by the files: the join's face of my reads (12 names) is
+  the page's face at the laugh only on a tick where the temper
+  is 0 and no tell, puff, brow or listening stands. None of my
+  reads lays a laugh with a scowl or a tell on it. This is a
+  reading of WHERE, not of why. No cause supposed. Nothing MET;
+  no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
