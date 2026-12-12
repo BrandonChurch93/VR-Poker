@@ -5,6 +5,7 @@
 // tests/men.reach.test.ts and by the proof's tool (pipeline/look/bench/men_pace/proofs/b795_giver/giver.ts).
 // A night here is THE PAGE'S night: the sound's list is read before it starts (`readTheList`), as the lead's
 // B810 (2) rules; without it a night runs on silent lengths and is another night from tick 4,780 on (seed 2).
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { startNight } from "../src/capture/worldtake";
 import { config } from "../src/core/config";
@@ -138,9 +139,111 @@ export interface PadsWay {
   mostM: Record<PadsPart, number>;
   inFirst: number;
   inLast: number;
+  /** (B6937 (1)) Ticks with a pad's point under the rail's DRAWN face (mesh table.rail of the tier's own table file), by part; the deepest; the most points on one tick; the first and last such tick before the first touch. */
+  rail: Record<PadsPart, number>;
+  railMostM: Record<PadsPart, number>;
+  railPts: Record<PadsPart, number>;
+  railFirst: number;
+  railLast: number;
 }
+/** (B6937 (4)) One top up of a man's: the drawn ticks of its clip, those with a pad's point under the felt's top inside the rail (the helper's reading), and those with one under the rail's drawn face. */
+export interface TopUpWay {
+  seed: number;
+  man: Man;
+  since: number;
+  clip: string;
+  ticks: number;
+  under: number;
+  underMostM: number;
+  underPts: number;
+  underFirst: number;
+  underLast: number;
+  rail: number;
+  railMostM: number;
+  railPts: number;
+  railFirst: number;
+  railLast: number;
+}
+/** THE RAIL AS DRAWN (the probe's reader of B6933 (1), with its faces kept by direction so that a whole night can be read): mesh table.rail of public/models/table/table.<tier>.glb, an unmoved child of the scene, one primitive, float points, 16-bit indices; thrown by name if not. */
+interface Rail { tris: Float64Array; n: number; by: number[][] }
+const RAIL_SECTORS = 180;
+const sectorOf = (x: number, z: number): number => Math.min(RAIL_SECTORS - 1, Math.max(0, Math.floor(((Math.atan2(z, x) + Math.PI) / (2 * Math.PI)) * RAIL_SECTORS)));
+const railsRead = new Map<Tier, Rail>();
+const railOf = (set: Tier): Rail => {
+  const have = railsRead.get(set);
+  if (have) return have;
+  const b = readFileSync(repoPath("public", "models", "table", `table.${set}.glb`));
+  const jlen = b.readUInt32LE(12);
+  const json = JSON.parse(b.subarray(20, 20 + jlen).toString("utf8")) as { nodes: Record<string, unknown>[]; scenes: { nodes: number[] }[]; meshes: { primitives: { attributes: { POSITION: number }; indices: number }[] }[]; accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+  const bin = b.subarray(20 + jlen + 8);
+  const at = json.nodes.findIndex((n) => n.name === "table.rail");
+  const node = json.nodes[at];
+  if (!node || !json.scenes[0]!.nodes.includes(at) || node.matrix || node.translation || node.rotation || node.scale) throw new Error(`table.${set}.glb: table.rail is not an unmoved child of the scene`);
+  const prims = json.meshes[node.mesh as number]!.primitives;
+  if (prims.length !== 1) throw new Error(`table.${set}.glb: table.rail has ${prims.length} primitives`);
+  const pa = json.accessors[prims[0]!.attributes.POSITION]!, ia = json.accessors[prims[0]!.indices]!;
+  const pv = json.bufferViews[pa.bufferView]!, iv = json.bufferViews[ia.bufferView]!;
+  if (pa.componentType !== 5126 || pa.type !== "VEC3" || pv.byteStride || ia.componentType !== 5123) throw new Error(`table.${set}.glb: table.rail is not float points with 16-bit indices`);
+  const p0 = (pv.byteOffset ?? 0) + (pa.byteOffset ?? 0), i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+  const tris = new Float64Array(ia.count * 3);
+  for (let k = 0; k < ia.count; k++) {
+    const v = bin.readUInt16LE(i0 + 2 * k);
+    for (let c = 0; c < 3; c++) tris[3 * k + c] = bin.readFloatLE(p0 + 12 * v + 4 * c);
+  }
+  const n = ia.count / 3;
+  const by: number[][] = Array.from({ length: RAIL_SECTORS }, () => []);
+  for (let k = 0; k < n; k++) {
+    // The sectors a face lies over: from its corners' directions, the short way round, and one more on each side.
+    const a = [0, 1, 2].map((c) => Math.atan2(tris[9 * k + 3 * c + 2]!, tris[9 * k + 3 * c]!));
+    let lo = Math.min(...a), hi = Math.max(...a);
+    if (hi - lo > Math.PI) {
+      const up = a.map((x) => (x < 0 ? x + 2 * Math.PI : x));
+      lo = Math.min(...up);
+      hi = Math.max(...up);
+    }
+    const step = (2 * Math.PI) / RAIL_SECTORS;
+    const from = Math.floor((lo + Math.PI) / step) - 1, to = Math.floor((hi + Math.PI) / step) + 1;
+    for (let q = from; q <= to; q++) by[((q % RAIL_SECTORS) + RAIL_SECTORS) % RAIL_SECTORS]!.push(k);
+  }
+  const rail = { tris, n, by };
+  railsRead.set(set, rail);
+  return rail;
+};
+/** The rail's faces on the upright line through a place: how many, the highest and the lowest, metres. */
+export const railFacesAt = (set: Tier, x: number, z: number): { n: number; top: number; low: number } => {
+  const rail = railOf(set);
+  let n = 0, top = -Infinity, low = Infinity;
+  const t = rail.tris;
+  for (const k of rail.by[sectorOf(x, z)]!) {
+    const o = 9 * k;
+    const ax = t[o]!, ay = t[o + 1]!, az = t[o + 2]!, bx = t[o + 3]!, by = t[o + 4]!, bz = t[o + 5]!, cx = t[o + 6]!, cy = t[o + 7]!, cz = t[o + 8]!;
+    const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(d) < 1e-14) continue;
+    const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, w = 1 - u - v;
+    if (u < 0 || v < 0 || w < 0) continue;
+    const y = u * ay + v * by + w * cy;
+    n++;
+    if (y > top) top = y;
+    if (y < low) low = y;
+  }
+  return { n, top, low };
+};
+/** How many of these points are under the rail's drawn face (and over its under face where it has one), and the deepest, metres. */
+const underRail = (set: Tier, pts: readonly number[][]): { n: number; deep: number } => {
+  let n = 0, deep = 0;
+  for (const q of pts) {
+    const r = Math.hypot(q[0]!, q[2]!);
+    if (r <= 0.515 || r >= 0.601) continue;
+    const f = railFacesAt(set, q[0]!, q[2]!);
+    if (f.n < 1 || q[1]! >= f.top || (f.n > 1 && q[1]! <= f.low)) continue;
+    n++;
+    deep = Math.max(deep, f.top - q[1]!);
+  }
+  return { n, deep };
+};
 export interface NightMeasure {
   padsWays?: PadsWay[];
+  topUps?: TopUpWay[];
   seed: number;
   preset: string;
   over: boolean;
@@ -249,6 +352,8 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
   const firstWas: Record<Man, { since: number; action: string; stamped: boolean; share: number } | null> = { Vince: null, Donnie: null };
   const padsWays = new Map<string, PadsWay>();
   out.padsWays = [];
+  const topUps = new Map<string, TopUpWay>();
+  out.topUps = [];
   const open = new Map<string, StackRow & { prev: number[] | null; prevPart: string; landed: boolean }>();
   const wristWas: Record<Man, number[] | null> = { Vince: null, Donnie: null };
   const sliceWas: Record<Man, unknown> = { Vince: null, Donnie: null };
@@ -325,7 +430,7 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
         let pw = padsWays.get(key);
         if (!pw) {
           const z = (): Record<PadsPart, number> => ({ in: 0, held: 0, after: 0, gone: 0, other: 0 });
-          pw = { seed, man: who, since: sl.actionSince, action: sl.action, clip: now.name, heldPay: false, touchAt: Infinity, letGoAt: -Infinity, ticks: z(), under: z(), mostM: z(), inFirst: -1, inLast: -1 };
+          pw = { seed, man: who, since: sl.actionSince, action: sl.action, clip: now.name, heldPay: false, touchAt: Infinity, letGoAt: -Infinity, ticks: z(), under: z(), mostM: z(), inFirst: -1, inLast: -1, rail: z(), railMostM: z(), railPts: z(), railFirst: -1, railLast: -1 };
           padsWays.set(key, pw);
           out.padsWays!.push(pw);
         }
@@ -348,6 +453,45 @@ export const measureNight = async (seated: Seated, preset: string, seed: number,
             if (pw.inFirst < 0) pw.inFirst = w.tick;
             pw.inLast = w.tick;
           }
+        }
+        // (B6937 (1)) The same tick against the rail as drawn.
+        const rr = underRail(seated.tier, pts);
+        if (rr.n > 0) {
+          pw.rail[part]++;
+          pw.railMostM[part] = Math.max(pw.railMostM[part], rr.deep);
+          pw.railPts[part] = Math.max(pw.railPts[part], rr.n);
+          if (part === "in") {
+            if (pw.railFirst < 0) pw.railFirst = w.tick;
+            pw.railLast = w.tick;
+          }
+        }
+      } else if (now.as === "PLAYS" && /top-up/.test(now.name)) {
+        // (B6937 (4)) The ticks of a top up's clip: the pads against the felt as the helper reads them, and against the rail as drawn.
+        const sl = (w.men as unknown as Record<string, { action: string; actionSince: number }>)[who]!;
+        const key = `${who}|${sl.actionSince}|${now.name}`;
+        let tu = topUps.get(key);
+        if (!tu) {
+          tu = { seed, man: who, since: sl.actionSince, clip: now.name, ticks: 0, under: 0, underMostM: 0, underPts: 0, underFirst: -1, underLast: -1, rail: 0, railMostM: 0, railPts: 0, railFirst: -1, railLast: -1 };
+          topUps.set(key, tu);
+          out.topUps!.push(tu);
+        }
+        tu.ticks++;
+        let n = 0, lowY = Infinity;
+        for (const q of pts) if (q[1]! < feltY && Math.hypot(q[0]!, q[2]!) < railR) { n++; if (q[1]! < lowY) lowY = q[1]!; }
+        if (n > 0) {
+          tu.under++;
+          tu.underMostM = Math.max(tu.underMostM, feltY - lowY);
+          tu.underPts = Math.max(tu.underPts, n);
+          if (tu.underFirst < 0) tu.underFirst = w.tick;
+          tu.underLast = w.tick;
+        }
+        const rr = underRail(seated.tier, pts);
+        if (rr.n > 0) {
+          tu.rail++;
+          tu.railMostM = Math.max(tu.railMostM, rr.deep);
+          tu.railPts = Math.max(tu.railPts, rr.n);
+          if (tu.railFirst < 0) tu.railFirst = w.tick;
+          tu.railLast = w.tick;
         }
       }
       if (live.length > 0 && now.as === "PLAYS" && PUSH_STEPS[now.name]) {
