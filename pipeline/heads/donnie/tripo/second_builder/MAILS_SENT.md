@@ -739,3 +739,15 @@ Why: NOT READ. Nothing MET. Item 203.
 Next: forecast, one start: rows fitted at half, at twice the mean. Mail 7:00 AM.
 
 SENT 6:34 AM MT Dec 12 (the words above, 146 by wc -w).
+
+## Mail of 6:46 AM MT Dec 12 (149 words)
+
+Clock 6:46 AM MT. Disk / 2985 MB. Tip 2dc1edcb7. By sum; no head file made; nothing fitted, drawn, offered. NW inside bound.
+MISSES FIRST: 151 of 682 forecasts fallen, 5 not judged. New: NW3, NW4, NW5, NW7: I guessed the mean would give the least mean off; twice it gave less.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_under_rows_fitted_at_0.25_*.
+Rows fitted at 0.25 / 0.5 / 1 / 2 times each shape's mean weight:
+Film ecafd11e: further off 181,838 / 197,175 / 217,985 / 271,756 (scaled 351,693); mean off 4.893 / 4.627 / 4.112 / 3.808 (4.723).
+Rough 0ede6f9a: 97,445 / 110,682 / 174,884 / 277,909 (318,406); 5.727 / 5.365 / 4.918 / 4.739 (5.665).
+The two counts run against each other. Sums in memory; none picked.
+Why: NOT READ. Nothing MET. Item 204.
+Next: forecast, one start: the four by point-frames over 10 degrees. Mail 7:12 AM.
