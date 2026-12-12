@@ -6991,3 +6991,21 @@ frames (rows 2 and 3 from read LX, row 4 from this read):
   of them than the nine. Why: NOT READ. No cause supposed. It says
   nothing of a px.
 - Tally: 465 cells, 109 not held, 4 not judged.
+
+### Forecast LQ, written 10:59 PM MT before one run by sum
+
+A NEW reader of mine, further_off_point_frames_on_low_triangles_by_
+sum_for_two_sets_of_rows_over_every_frame.py: the LX reader with
+the further-off point-frames told by point and by whether the point
+lies on a triangle under 0.05 mm high at rest. Film ecafd11e, TIER
+film, NOT FITTED, join 0743e0b4e's line files; first set the nine,
+second set every shape (67). NO head file made. Out: b6437/b6776_
+further_off_point_frames_on_low_triangles_by_sum_the_nine_against_
+a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.json.
+
+- LQ1 (a CHECK against my record b6437/b6704_further_off_point_
+  frames_by_the_least_height...json, where the scratch stood for
+  the nine): 46 low points; with the nine 94,814 of the 147,399
+  further-off point-frames fall on them.
+- LQ2 (a GUESS): with a row on every shape over half of the 351,693
+  fall on the 46 low points.
