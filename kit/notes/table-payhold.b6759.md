@@ -2744,3 +2744,26 @@ wrist's own line out from the table's middle that puts every such point at 600 m
    three steps; for Donnie no change of the wrist alone fits his five steps, and the least is in his clip's file
    (one or two poses keyed on the way, then the body files and arms.json made again). These are sums and
    readings: no line is written, nothing is named as a mend of mine, and no bar is called MET.
+
+### 45.7 (B7029 (1)): FORECAST, pushed before the start. ONE start, the same cast, on the men's builder's scratch 8e8ca908
+THE BRANCH (MEASURED, ls-remote and one fetch of that branch by name): scratch/men_builder-b7025-seed2 is at
+8e8ca908036448ffc1877808f837329d4234992b, its one parent 8ccf944880a52ed43d1a8f332b662c24c89c3256, as ruled. By
+git diff --stat it changes src/scenes/men/reach.ts (12 lines in, 1 out) and also tests/men.heldpush.test.ts (6 in,
+7 out; his scratch row); B7029 names the first alone, the branch stands. BY FILE, the 12 lines: a held payment
+whose wrist at the action's start is 700 mm or more out and under the gate's height takes a gate from where it
+stands. On seed 2 his wrist at the call's start is 729.4 mm out and 93.4 mm under the felt's top (my print).
+WHAT: Donnie's held call of seed 2, ticks 47,380 to 47,500, the same one untracked probe
+(tests/zz_padpts3.test.ts, sha256 d1e579b7617fb9fa..., unchanged), the same reader, the runner b7029.c2.sh.txt (c.sh
+with the commit given).
+COMMAND: ZZ_SEED=2 ZZ_MAN=Donnie ZZ_FROM=47380 ZZ_TO=47500 NO_COLOR=1 timeout 82 npx vitest run tests/zz_padpts3.test.ts
+FORECAST:
+(a) exit 0, 1 test passed, about 66 s (bound 82, 1.25 times); / at or over 1,640 MB before and after (1,846 now).
+(b) "top up" since 47,384, "call" since 47,408 (cut), clip donnie.action.call.3; his two stacks' touch at 47,444
+    and let go at 47,468, as on 8ccf9448.
+(c) on 47,408 to 47,444 the wrist's longest step is at or under 60.0 mm.
+(d) the wrist's place differs from 8ccf9448's on some of the call's steps 0 to 5 by more than 1.0 mm.
+(e) on 47,408 to 47,444: 0 pad points under the table's top, 0 under the rail's drawn face, 0 under the felt's or
+    another skin, 0 between the skins, on every tick.
+(f) beside: in his top up, steps 1, 2, 3 (47,388 to 47,399), under the table's top 99, 192, 127 and between the
+    skins 71, 192, 4, as on 8ccf9448.
+A line that falls is a stop and a mail; no second start. A read on scratch calls no bar MET.
