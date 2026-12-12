@@ -22,6 +22,7 @@ calls no bar MET or NOT MET. Scripted hands alone; what a tracked hand does is U
 1. K1 and K2 of batch 1 (18 units, 180 starts) are not on print: I stopped that batch by hand at 4:35 PM when
    B6582 struck places from the list. K3 is on print (180 of 180). By a scan of the start lines the two methods
    part in 0 of 360 thing-starts of batch 1 by start or by first tick; that is a scan, not the tool's count.
+   By B6606 (2 b) (5:11 PM) K1 and K2 of batch 1 are not run again: they stand as a limit of the read.
 2. K2 of batch 2: I forecast 0; the tool counts 2 thing-ticks where its two methods part. By `k2scan.py` both
    are at glass.You, right hand, one tick before the samples first find the cloth inside: darts 5 seed 9 (the
    least way 0.00 mm at tick 29, inside from tick 30, held on 48); quarters 2 seed 3 (0.00 mm at tick 24, inside
@@ -138,9 +139,72 @@ the cloth is drawn inside things that stood still.
 | bottle rocket 4 | the left hand alone | not read (the shop's list has no such place for the right hand) | nothing |
 | flare 2 | the left hand alone | not read (the shop's list has no such place for the right hand) | nothing |
 
+## The stricter count-out as a second column (B6606 (2 c); added 5:12 PM MT; from today's prints, no run)
+
+The read's words stand on the rule the forecast was pushed under: a start is counted out where the game tried
+any place but k, or where the thing does not lie at k. The stricter rule (the thing within 3 mm of place k's
+own landing, the place's middle and `memberStep`) is a second column and not the rule.
+
+- BY PRINT (`sleeve_line/strict_col.py`, the 44 SUM lines): the tool counted a start out where EITHER held, and
+  it counted out 0 of 10 at each of the 44 units. So the stricter rule alone would count out 0 of 10 at each
+  unit, 0 of 440.
+- BY PRINT (`sleeve_line/starts.py`, the 440 start lines): one place tried on the tick of the buy in 440 of 440;
+  LAID in 440 of 440; the thing 0.00 to 0.00 mm from the landing in all.
+- NOT ON PRINT: for a start that was read, the way in mm from place k's own landing. The way printed on each
+  start line is to the nearest landing of the order as the game reckoned it on the tick before the buy; the
+  tool printed the way to place k's own landing only for a start it counted out, and there is none. So the
+  second column is a count (0 by the tool's own test), and its mm are NOT READ.
+
+| place | hand | batch | starts read | counted out by the tool (the game tried another place, OR the thing over 3 mm from place k's own landing) | the stricter rule alone would count out | laid within 3 mm of the order's nearest landing (the way off, mm) |
+|---|---|---|---|---|---|---|
+| dice 2 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 2 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 3 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 3 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 5 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 5 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 6 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 6 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 7 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 7 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 8 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 8 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 9 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 9 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 10 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 10 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 12 | right | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 12 | left | 1 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 13 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| dice 13 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 5 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 5 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 6 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 6 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 7 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 7 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 8 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| darts 8 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 2 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 2 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 6 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 6 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 7 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 7 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 8 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 8 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 13 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 13 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 17 | right | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| quarters 17 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| bottle_rocket 2 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| bottle_rocket 3 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| bottle_rocket 4 | left | 2 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+| flare 2 | left | 3 | 10 | 0 | 0 of 10 | 10 of 10 (0.00 to 0.00) |
+
 ## Files
 
 `sleeve_line/placescloth.ad2d9f1e.b1.txt`, `.b2.txt`, `.b3.txt` (the prints); `placescloth.control.ad2d9f1e.txt`
 (the control); `sleeve_line/compare.b3.txt` (against the forecast, all three batches); `PLACES_READ_FORECAST.md`
 and `sleeve_line/unit_forecast.txt` (the forecast); `sleeve_line/read_table.py`, `read_sets.py`, `allfacts.py`,
-`read_ranges.py`, `k2scan.py`, `b2moved.py`, `by_place.py` (the scripts every count above comes from).
+`read_ranges.py`, `k2scan.py`, `b2moved.py`, `by_place.py`, `strict_col.py`, `starts.py` (the scripts every count above comes from).
