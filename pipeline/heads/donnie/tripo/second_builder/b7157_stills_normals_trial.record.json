@@ -1,0 +1,243 @@
+{
+ "what": "B7157 (3): stills at the seat's own view, the standing pair beside a scratch pair whose laugh shapes carry normals",
+ "tree": "/tmp/w/j3",
+ "scratch": {
+  "rough": {
+   "file": "/tmp/b7157/donnie-head.rough.scratch.glb",
+   "sha256": "01dfdc85"
+  },
+  "film": {
+   "file": "/tmp/b7157/donnie-head.film.scratch.glb",
+   "sha256": "d287a11a"
+  }
+ },
+ "width": 1920,
+ "height": 1080,
+ "wallSeconds": 330,
+ "pairs": [
+  {
+   "tier": "rough",
+   "seed": 2,
+   "begun": 0.828,
+   "pages": {
+    "standing": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.rough.glb",
+       "status": 200,
+       "bytes": 3489212,
+       "sha256": "6d6ee6fb"
+      }
+     ],
+     "readySeconds": 10.202
+    },
+    "scratch": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.rough.glb",
+       "status": 200,
+       "bytes": 3595192,
+       "sha256": "01dfdc85"
+      }
+     ],
+     "readySeconds": 10.775
+    }
+   },
+   "stills": [
+    {
+     "tick": 21644,
+     "steppedSeconds": 13.707,
+     "night": {
+      "tick": 21644,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {
+      "scratch": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s2.t21644.scratch.png",
+       "bytes": 3334884,
+       "sha256": "21b4e036",
+       "tickAfter": 21644
+      },
+      "standing": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s2.t21644.standing.png",
+       "bytes": 3332114,
+       "sha256": "7e34a9ec",
+       "tickAfter": 21644
+      }
+     },
+     "drawnSeconds": 38.428
+    },
+    {
+     "tick": 21659,
+     "steppedSeconds": 38.483,
+     "night": {
+      "tick": 21659,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {
+      "standing": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s2.t21659.standing.png",
+       "bytes": 3336368,
+       "sha256": "cfb21186",
+       "tickAfter": 21659
+      },
+      "scratch": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s2.t21659.scratch.png",
+       "bytes": 3338839,
+       "sha256": "2109bc65",
+       "tickAfter": 21659
+      }
+     },
+     "drawnSeconds": 52.434
+    }
+   ],
+   "ended": 52.83
+  },
+  {
+   "tier": "rough",
+   "seed": 5,
+   "begun": 52.83,
+   "pages": {
+    "standing": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.rough.glb",
+       "status": 200,
+       "bytes": 3489212,
+       "sha256": "6d6ee6fb"
+      }
+     ],
+     "readySeconds": 60.82
+    },
+    "scratch": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.rough.glb",
+       "status": 200,
+       "bytes": 3595192,
+       "sha256": "01dfdc85"
+      }
+     ],
+     "readySeconds": 61.654
+    }
+   },
+   "stills": [
+    {
+     "tick": 58348,
+     "steppedSeconds": 69.34,
+     "night": {
+      "tick": 58348,
+      "seed": 5,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 58327,
+      "tells": [
+       "donnie_goes_quiet"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 58348
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {
+      "scratch": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s5.t58348.scratch.png",
+       "bytes": 3353198,
+       "sha256": "11686f57",
+       "tickAfter": 58348
+      },
+      "standing": {
+       "file": "/tmp/b7157/stills_normals_trial.rough.s5.t58348.standing.png",
+       "bytes": 3350466,
+       "sha256": "799f4a09",
+       "tickAfter": 58348
+      }
+     },
+     "drawnSeconds": 96.225
+    }
+   ],
+   "ended": 96.552
+  },
+  {
+   "tier": "film",
+   "seed": 2,
+   "begun": 96.553,
+   "pages": {
+    "standing": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.film.glb",
+       "status": 200,
+       "bytes": 7731296,
+       "sha256": "db9ba1f1"
+      }
+     ],
+     "readySeconds": 107.25
+    },
+    "scratch": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.film.glb",
+       "status": 200,
+       "bytes": 7950164,
+       "sha256": "d287a11a"
+      }
+     ],
+     "readySeconds": 108.062
+    }
+   },
+   "stills": [
+    {
+     "tick": 21644,
+     "steppedSeconds": 111.734,
+     "night": {
+      "tick": 21644,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {}
+    }
+   ]
+  }
+ ],
+ "notDrawn": [],
+ "failed": "page.evaluate: Target crashed \n    at /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_normals_trial.tool.mjs:114:22\n    at /home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_normals_trial.tool.mjs:111:17",
+ "seconds": 115
+}

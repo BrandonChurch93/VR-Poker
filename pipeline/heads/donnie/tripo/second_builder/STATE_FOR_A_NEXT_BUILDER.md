@@ -4372,3 +4372,11 @@ tool stills_normals_trial.tool.mjs (35ed9da5). Neither run yet.
 Next: ONE make (two runs, rough and film, onto scratch copies of
 the join's fitted pair) under /tmp/b7157; then ONE start, wall
 330 s under timeout 360; then px sums, items, mail by 1:05 PM.
+
+## The ONE make and the ONE start of B7157 (3) run; a red: no film still, 12:45 PM MT Dec 12 (B7157 (3); item 259)
+
+Item 259 (both papers). Make 12:41:55 PM, exit 0 twice: scratch rough 01dfdc85, film d287a11a under /tmp/b7157. Start 12:42:08 to 12:44:03 PM, EXIT 1 at 115.2 s: three rough pairs drawn (six stills, under /tmp, not committed), then the film page crashed; dmesg: out-of-memory kill of chrome. The start is SPENT; no film still. Rough px over 8 Lum: 17,255 (s2 t21644), 19,463 (s2 t21659, whole face), 16,323 (s5 t58348); greatest 134.6, 145.0, 121.9; 0 outside his face's box widened by 20. Records: b7157_stills_normals_trial.record.json, b7157_make.{rough,film}.report.json, b7157_stills_normals_trial.rough.*.lum_differ.{json,map.png}; tool stills_lum_differ.tool.py. Forecast: three missed (NM3, NM5, NM9), NM6 not decided, NM7 not read. A next start needs a ruling that names it. Nothing MET.
+
+## My holding on B7157 (4), on paper, 12:45 PM MT Dec 12 (B7157 (4); item 260)
+
+Item 260 (both papers). (i) Seen at the seat's size on the rough by sum and by my eye; film NOT READ. (ii) I would NOT offer the make as it stands: blotchier by my eye, rows of length 3.424 and 5.271 fitted to one face, the rest not read. (iii) Checks to read again: his shapes.test.mjs line 242 (would turn red) and lines 1480 to 1492 with shape_normals_at_the_laugh_and_the_blink.json; the bytes rows; px rows and stills. Nothing MET.

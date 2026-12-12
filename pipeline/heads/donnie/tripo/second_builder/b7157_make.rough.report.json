@@ -1,0 +1,182 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/normals_into_shapes.py",
+ "in": "in.rough.glb",
+ "inSha256": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+ "out": "donnie-head.rough.scratch.glb",
+ "outSha256": "01dfdc85d1ae426f94e9978215c0b2cbb2c04e12199dce293b1d4f3653cff887",
+ "bytesIn": 3489212,
+ "bytesOut": 3595192,
+ "overDeg": 5.0,
+ "partOfTheTurn": 1.0,
+ "shapes": 57,
+ "rowsInAll": 7279,
+ "rowsAShape": {
+  "eyeBlinkLeft": 0,
+  "eyeLookDownLeft": 0,
+  "eyeLookInLeft": 0,
+  "eyeLookOutLeft": 0,
+  "eyeLookUpLeft": 0,
+  "eyeSquintLeft": 0,
+  "eyeWideLeft": 0,
+  "eyeBlinkRight": 0,
+  "eyeLookDownRight": 0,
+  "eyeLookInRight": 0,
+  "eyeLookOutRight": 0,
+  "eyeLookUpRight": 0,
+  "eyeSquintRight": 0,
+  "eyeWideRight": 0,
+  "jawOpen": 1486,
+  "mouthFunnel": 0,
+  "mouthPucker": 0,
+  "mouthLeft": 0,
+  "mouthSmileLeft": 907,
+  "mouthSmileRight": 963,
+  "mouthFrownLeft": 0,
+  "mouthFrownRight": 0,
+  "mouthStretchLeft": 0,
+  "mouthStretchRight": 0,
+  "mouthRollLower": 0,
+  "mouthRollUpper": 0,
+  "mouthShrugLower": 0,
+  "mouthShrugUpper": 0,
+  "mouthPressLeft": 0,
+  "mouthPressRight": 0,
+  "mouthLowerDownLeft": 156,
+  "mouthLowerDownRight": 174,
+  "mouthUpperUpLeft": 625,
+  "mouthUpperUpRight": 728,
+  "browDownLeft": 0,
+  "browDownRight": 0,
+  "browInnerUp": 364,
+  "browOuterUpLeft": 217,
+  "browOuterUpRight": 218,
+  "cheekSquintLeft": 697,
+  "cheekSquintRight": 744,
+  "noseSneerLeft": 0,
+  "noseSneerRight": 0,
+  "viseme_PP": 0,
+  "viseme_FF": 0,
+  "viseme_TH": 0,
+  "viseme_DD": 0,
+  "viseme_kk": 0,
+  "viseme_CH": 0,
+  "viseme_SS": 0,
+  "viseme_nn": 0,
+  "viseme_RR": 0,
+  "viseme_aa": 0,
+  "viseme_E": 0,
+  "viseme_I": 0,
+  "viseme_O": 0,
+  "viseme_U": 0
+ },
+ "shapesGivenRows": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp"
+ ],
+ "shapesWithRows": 12,
+ "partsMm": null,
+ "mostAShapePartsTheLipsMm": null,
+ "atTheNamedFaceBySum": {
+  "face": {
+   "jawOpen": 0.6,
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.75,
+   "cheekSquintRight": 0.75,
+   "mouthLowerDownLeft": 1.0,
+   "mouthLowerDownRight": 1.0,
+   "mouthUpperUpLeft": 0.25,
+   "mouthUpperUpRight": 0.25,
+   "browOuterUpLeft": 0.34,
+   "browOuterUpRight": 0.38,
+   "browInnerUp": 0.36
+  },
+  "skinPointsTheFaceMoves": 4053,
+  "pointsWhereTheRemainderIsShared": 2683,
+  "noRows": {
+   "points": 4053,
+   "meanOffDeg": 15.31,
+   "over5": 2332,
+   "over20": 1055,
+   "largest": 165.8
+  },
+  "hisRowsAlone": {
+   "points": 4053,
+   "meanOffDeg": 5.87,
+   "over5": 1092,
+   "over20": 250,
+   "largest": 158.5
+  },
+  "withTheRemainderShared": {
+   "points": 4053,
+   "meanOffDeg": 0.43,
+   "over5": 34,
+   "over20": 0,
+   "largest": 10.2
+  },
+  "greatestLengthOfARow": {
+   "jawOpen": [
+    1.947,
+    2.136
+   ],
+   "mouthSmileLeft": [
+    1.998,
+    1.459
+   ],
+   "mouthSmileRight": [
+    1.996,
+    1.32
+   ],
+   "cheekSquintLeft": [
+    1.931,
+    2.373
+   ],
+   "cheekSquintRight": [
+    1.996,
+    2.119
+   ],
+   "mouthLowerDownLeft": [
+    0.921,
+    0.681
+   ],
+   "mouthLowerDownRight": [
+    1.08,
+    0.822
+   ],
+   "mouthUpperUpLeft": [
+    1.986,
+    2.038
+   ],
+   "mouthUpperUpRight": [
+    1.965,
+    3.424
+   ],
+   "browOuterUpLeft": [
+    1.98,
+    1.245
+   ],
+   "browOuterUpRight": [
+    1.99,
+    1.313
+   ],
+   "browInnerUp": [
+    1.998,
+    1.402
+   ]
+  }
+ },
+ "skinBy": "the file's own _PART, mark 0",
+ "bytesAdded": 105980,
+ "pointsOfTheDraw": 6785,
+ "skinPoints": 4707
+}

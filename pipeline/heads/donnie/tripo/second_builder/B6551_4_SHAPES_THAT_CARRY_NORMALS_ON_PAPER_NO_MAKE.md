@@ -14862,3 +14862,131 @@ differ; px over 8 lie outside his head.
 Nothing placed, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### The make and the start, a red on the film, written 12:45 PM MT Dec 12: item 259, XX
+B7157 (3): THE ONE MAKE AND THE ONE START, RUN. A RED STANDS:
+THE FILM TIER IS NOT DRAWN. I stopped there. Scratch alone;
+nothing placed; no head file of record, src line or limit
+changed; the join's tree: git status 0 lines after.
+THE MAKE, 12:41:55 to 12:41:56 PM, 1.1 s, exit 0 twice,
+nothing in its error files; two files under /tmp/b7157:
+- rough 01dfdc85 (first 8), 3,595,192 bytes (105,980
+  added to 6d6ee6fb), 7,279 rows on the 12 shapes;
+- film d287a11a, 7,950,164 bytes (218,868 added to
+  db9ba1f1), 15,331 rows.
+By the maker's own sum at the join's face, over the skin the
+face moves (rough 4,053 points; film 10,010), the mean
+off: under no rows 15.31 and 15.21; under his rows alone
+5.87 and 4.87; with the remainder shared 0.43 and 0.5;
+over 20 degrees: 1,055 and 2,439; 250 and 383; 0 and 0.
+By file (read after the start; no start): a NORMAL entry
+stands on 0 of 75 shape entries of the standing rough and 0
+of 88 of the standing film (and 0 of 72 and 0 of 103 of the
+pair of record); on 57 of 75 of the scratch rough and 67 of
+88 of the scratch film: every shape of the skin's draw, 12
+with rows, the rest with an entry of no rows. So "his rows
+alone" above is his maker's rule summed, not a file that
+stands: the standing page shades by the rest normals.
+FOUND IN THE MAKE, a risk: the longest row after the share
+is 3.424 on rough (mouthUpperUpRight) and 5.271 on film
+(mouthUpperUpRight); a rest normal has length 1. What such a
+row does at a weight other than the join's face's: NOT READ.
+THE START, 12:42:08 to 12:44:03 PM, 115.2 s, EXIT 1. (My
+bound was a wall of 330 s under timeout 360, item 258; the
+ruling's "under a minute" is not my paper's word for it.)
+Free on / 2,869 MB before, 2,844 after. By pgrep nothing
+runs.
+- ROUGH: three pairs of stills drawn at the seat's own view
+  (fov 70 upright), 1920x1080, six stills, under /tmp/b7157,
+  not committed. By the page's OWN answers the standing pages
+  drew 6d6ee6fb and the scratch pages 01dfdc85: item 257 (1)
+  is now MEASURED for the rough. Each pair's nights are the
+  same; each moment is the named one (F1.33). The standing
+  still of seed 2, tick 21644 is 7e34a9ec again, byte for
+  byte my seat.on still of item 252.
+- FILM, THE RED: the film pair of seed 2 was answered with
+  db9ba1f1 and d287a11a and stepped to tick 21644; at the
+  first still the browser's page crashed ("Target crashed").
+  By dmesg the kernel's out-of-memory killer killed a chrome
+  of 1,052,084 kB. Two film pages side by side do not fit
+  this machine's memory: my reading of the kill, not a
+  measure. No film still stands. The start is
+  SPENT.
+THE PX, rough, by sum (stills_lum_differ.tool.py; Lum of the
+png's 8-bit values), scratch against standing:
+  seed 2, tick 21644 (jaw 0.9839): px that differ at all
+    35,888; Lum over 8:
+    17,255; over 24: 5,098; greatest 134.6 at x 1602,
+    y 360 (scratch brighter); box x 1546 to 1772, y 276
+    to 501; scratch brighter 11,018, darker 6,237;
+    outside his face's box widened by 20 px: 0.
+  seed 2, tick 21659 (the whole face): px that differ at all
+    38,401; Lum over 8:
+    19,463; over 24: 5,849; greatest 145.0 at x 1652,
+    y 363 (scratch brighter); box x 1591 to 1830, y 278
+    to 504; scratch brighter 12,287, darker 7,176;
+    outside his face's box widened by 20 px: 0.
+  seed 5, tick 58348 (jaw 0.9221): px that differ at all
+    33,968; Lum over 8:
+    16,323; over 24: 5,907; greatest 121.9 at x 1613,
+    y 393 (scratch brighter); box x 1550 to 1825, y 290
+    to 509; scratch brighter 11,059, darker 5,264;
+    outside his face's box widened by 20 px: 0.
+WHERE THEY LIE (I looked at each scratch still whole at
+1430x804, two standing ones, and one map; no crop): from
+about the brow line down to the chin and jaw, on the side of
+his face that is toward the seat: the
+cheek under the eye, the fold from the nose to the mouth's
+corner, the lips' rim, the chin. On the standing stills the
+cheek is one smooth lit round; on the scratch stills it
+breaks into brighter and darker patches with harder edges,
+a crease beside the nose and mouth, light streaks under the
+eye. That is as I saw it; no measure says which is the
+better. By my eye the scratch cheek looks blotchier, not
+plainly better.
+THE FORECAST: NM1 HELD (1.1 s; 105,980 and 218,868). NM2
+HELD (15.31, 15.21; 0.43, 0.5). NM3 MISSED: exit 1, six
+stills, 115.2 s; the answers held. NM4 HELD on the pairs
+drawn. NM5 MISSED twice: the counts are 16,323 to 19,463,
+over my 12,000, and the greatest 121.9 to 145.0, over
+my 110; it held on the box (0 outside). NM6 NOT DECIDED: I
+hold no row of where his brows stand in px; the top fifth of
+his face's box holds 0; the highest px over 8 stand at y
+276, 278 and 290. NM7 NOT READ (no film). NM8 HELD (12.8 in
+100 more). NM9 MISSED (25 MB, not 45 to 70). Three missed,
+one not decided, one not read.
+Nothing placed, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
+
+### My holding on B7157 (4), written 12:45 PM MT Dec 12: item 260, XX
+B7157 (4): ON PAPER, MY HOLDING ONLY, three statements (each
+wrapped to this paper's columns). No start. Nothing MET.
+(i) IS IT SEEN AT THE SEAT'S SIZE: on the rough, yes by sum
+(16,323 to 19,463 px of his face over 8 in Lum, the greatest
+121.9 to 145.0, none outside his face) and yes by my eye
+when the two stills are set one after the other. On the
+film: NOT READ (not drawn).
+(ii) WOULD I OFFER THE MAKE: NO, not as it stands. By my eye
+the scratch cheek is blotchier, not plainly better; no
+measure says better. Rows of length 3.424 and 5.271 stand in
+it, fitted to ONE face; speech, the blink, other faces,
+other weights and motion are NOT READ; the film is not
+drawn; the first builder holds the normals road closed
+(B4600, B4605, B5546). It is a measuring trial, no more.
+(iii) THE CHECKS OF RECORD THAT READ THE NORMALS and would
+be read again (his, by text, no start): shapes.test.mjs line
+242, "carry positions alone: no shape of any draw has a
+normal entry" (rough), which a file with rows would turn
+RED; lines 1480 to 1492 with
+shape_normals_at_the_laugh_and_the_blink.json by his
+shape_normals.py (4 rows: film and rough, the lips' band at
+the laugh's peak and the whole head at the blink; mean 5
+degrees or less, 5 in 100 or fewer over 20; the head's
+sha256); the bytes rows (film under 10,000,000); and every
+px row and still of record of a face on either tier. The
+join's tests that name normals (12 files by rg, first 12
+shown): NOT READ one by one.
+Nothing placed, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

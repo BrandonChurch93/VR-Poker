@@ -1,0 +1,63 @@
+{
+ "tool": "stills_lum_differ.tool.py",
+ "standing": "stills_normals_trial.rough.s2.t21644.standing.png",
+ "scratch": "stills_normals_trial.rough.s2.t21644.scratch.png",
+ "sha256": [
+  "7e34a9ec",
+  "21b4e036"
+ ],
+ "size": [
+  1920,
+  1080
+ ],
+ "pxThatDifferAtAll": 35888,
+ "lumOver1": 31604,
+ "lumOver8": 17255,
+ "lumOver24": 5098,
+ "greatestLum": 134.6,
+ "greatestAt": [
+  1602,
+  360
+ ],
+ "greatestIsScratchBrighter": true,
+ "boxOfAllThatDiffer": [
+  1544,
+  235,
+  1788,
+  511
+ ],
+ "boxOver8": [
+  1546,
+  276,
+  1772,
+  501
+ ],
+ "over8ScratchBrighter": 11018,
+ "over8ScratchDarker": 6237,
+ "over8ByFiveBandsTopToFoot": [
+  2138,
+  4694,
+  3331,
+  4306,
+  2786
+ ],
+ "over8ByThreeBandsLeftToRight": [
+  5965,
+  8444,
+  2846
+ ],
+ "faceBox": [
+  1544,
+  200,
+  1869,
+  492
+ ],
+ "over8OutsideTheFaceBoxWidenedBy20": 0,
+ "over8ByFiveBandsOfTheFaceBoxTopToFoot": [
+  0,
+  1898,
+  5637,
+  4875,
+  4845
+ ]
+}
