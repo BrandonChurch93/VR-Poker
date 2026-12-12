@@ -1,0 +1,19 @@
+b6954.words3.txt -- the second mouth's builder, words and forecast for the second read after the one draw. Pushed first.
+WHY: two misses of Mail 542. c209.py's part C took the film's path out of a line only where it stands in brackets, so
+ its count was false. And c209's print did not show why row 15 (the hold, the corners' box) has its cross on the copy.
+THE TOOL: c210.sh <print limit> with c210.py. One start: timeout 90 bash c210.sh 60 > c210.out (cwd /tmp/l99).
+ Read only: my three draw logs (base c165b, trial c165t, copy c208c). No draw, no npx. Nothing deleted. It meets nothing.
+ Prints: c210.out, c210.full.txt.
+
+FORECAST
+ Row 15's reason is a count of px that the row says must be 0, not a timeout: 3 in 4.
+ The 8 FAIL blocks are rows 1, 5, 7, 8, 9, 12, 13 and 15: 9 in 10.
+ Of the copy's 19 lines that name the film, 3 have no line to pair with on the base or the trial (the hold's): 3 in 4.
+ Of the 16 that pair, most differ from the base's in a few numbers, and more stand with the base's than with the
+ trial's: 1 in 2. No sum of mine reaches them.
+ Cost: under 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 135 s; I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
