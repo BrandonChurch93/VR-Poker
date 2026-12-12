@@ -8532,3 +8532,22 @@ stand and no shape moves the point without a row.
   read of where, by count. What in the summed rows sends them
   further off: NOT READ; no cause supposed. Nothing MET.
 - Tally: 545 cells, 124 not held, 5 not judged.
+
+### Forecast MQ, written 1:09 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, turn_by_sum_beside_turn_wanted_at_the_further_
+off_point_frames_by_sum_over_every_frame.py, committed with this
+forecast before it runs; run script /dev/shm/s1/mq.sh. NO head
+file made, no draw. Sets: the scratch's nine, read MK's 13, a row
+on every shape. At each further-off point-frame: the angle the
+summed rows turn the stored normal, beside the angle wanted.
+
+- MQ1 (a CHECK against read MP's record): the further-off
+  point-frames sum to 147,399 / 385,130 / 351,693.
+- MQ2 (a GUESS): under every shape's rows, in more than half of
+  the further-off point-frames the sum turns the stored normal
+  over 10 degrees more than wanted.
+- MQ3 (a GUESS): the same under the nine.
+No cause supposed.
