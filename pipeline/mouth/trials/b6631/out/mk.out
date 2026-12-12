@@ -1,0 +1,9 @@
+lines not of the header that still hold 'skinA': 0
+lines not of the header that still hold 'skinB': 0
+lines not of the header that still hold 'k.over': 0
+lines not of the header that still hold 'k.box': 0
+lines not of the header that still hold '__b6537.over': 0
+lines not of the header that still hold '__b6537.box': 0
+lines not of the header that still hold 'Basic': 0
+written /dev/shm/mi/b6631/tracedraw_b6631.mjs: 28724 B, 209 lines, sha256 2f2813e9ead14a4b; from /dev/shm/mi/b6596/tracedraw_b6596.mjs sha256 4f66cced53633253
+exit 0
