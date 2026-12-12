@@ -4840,3 +4840,30 @@ move it, A = rows none, B = a row on every shape:
   20 to 60 in 100 of the frames.
 - ES5: the counts over 10 degrees off summed over the frames:
   B's is under half of A's.
+
+### The ES read, run 6:57 to 7:04 PM MT Dec 11 (7 min 14 s, one process)
+
+A SUM IN MEMORY; no head file made; it calls nothing MET. TIER film,
+NOT FITTED. Reader as committed at daa173229, not changed, run once.
+Record: `b6437/b6635_off_by_point_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json`.
+Head read back ecafd11e after the run. A = rows none (the file as it
+stands); B = a row on every shape (66 shapes, 84,392 rows, in memory).
+170 line files, 29,607 frames, 29,126 that move the lips' box.
+Not read against his records: no record of his holds a sum or a frame.
+
+- ES1 HELD: E1.10 frame 32: 595, 195, 68, 86.5, 145.0; G3.07 frame
+  187: 560, 157, 74, 91.7, 143.0 (the tenth: 91.7 for my 91.6).
+- ES2 HELD: B reads fewer over 10 degrees than A in 27,077 frames
+  (93.0 in 100); more in 281 (1.0 in 100); equal in 1,768.
+- ES3 HELD: 15 or more points further off on B by over 10 degrees
+  in 6,241 frames (21.4 in 100); 50 or more in 1,671 (5.7); 80 or
+  more in 1,017 (3.5); most 165, at C6.23 frame 139 (over 10: A 512,
+  B 258; largest A 155.5, B 168.8; over 90: A 6, B 42).
+- ES4 FELL: more points over 90 degrees on B than on A in 1,795
+  frames (6.2 in 100; forecast 20 to 60 in 100). More on A than on B
+  in 21,659 (74.4 in 100). A point over 90 on A in 25,143 frames
+  (86.3), on B in 18,948 (65.1).
+- ES5 HELD: summed over the frames, over 10 degrees: A 7,959,024,
+  B 1,998,153; B over A 0.251.
+
+Forecast tally after ES: 354 cells, 81 not held, 4 not judged.
