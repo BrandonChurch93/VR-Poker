@@ -5826,3 +5826,11 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   degrees off on film ecafd11e (his reader); the scratch
   carries no row on a viseme. Wrong words 53, 54, 55 set
   right. Forecasts: 302 cells, 72 not held, 3 not judged.
+- 6:28 PM MT, Dec 11 (a read; nothing MET, nothing mended): as the
+  rough 0ede6f9a stands each speaking viseme alone at 1 leaves
+  104 to 398 of the 444 points of its lips' box over 10
+  degrees off (his reader; no record of his holds a viseme
+  alone). With jawOpen 0.749 the scratch film reads fewer over
+  10 than ecafd11e at all 14 speaking visemes and 4 to 46
+  points further off by over 10. Wrong word 56 set right.
+  Forecasts: 310 cells, 72 not held, 4 not judged.

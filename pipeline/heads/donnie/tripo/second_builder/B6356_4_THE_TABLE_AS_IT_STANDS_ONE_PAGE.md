@@ -646,6 +646,27 @@ points to a block at its foot. Nothing is built.
     holds them by file). Forecasts 302 cells, 72 not held, 3
     not judged.
 
+92. Added 6:28 PM MT: (a) each speaking viseme with jawOpen 0.749
+    (the weight is MY CHOICE for 13 of the 14; his record holds
+    viseme_aa's face alone), film ecafd11e against the scratch
+    13409779, his reader not changed: the scratch reads fewer
+    points of the lips' box over 10 degrees off at all 14 and
+    4 to 46 points further off by over 10 (records b6437/b6635_
+    off_by_point_film_ecafd11e_against_scratch_13409779_at_
+    viseme_*_with_jawopen_0_749.json). (b) each viseme alone at
+    1 on the rough 0ede6f9a, his reader: 104 (viseme_nn) to 398
+    (viseme_O) of its box's 444 over 10 degrees off; by sum with
+    its own rows each 0, ON PAPER, no file made, no row touched
+    (B6580 (3)) (records b6437/b6635_*_alone_at_1_*rough_
+    0ede6f9a*.json). No record of his holds a viseme alone on
+    either tier. The rough holds 14 visemes and no viseme_sil
+    (wrong word 56). (c) the lines' check of the (4) paper,
+    lines 3521 to 3711: VK24 fell (42.3 in 100; forecast 55 to
+    80); lines 3712 to 3958: VK26, VK27 held. (d) misses of
+    order a fourth and a fifth time. Forecasts 310 cells, 72
+    not held, 4 not judged. Nothing here calls a row MET, moves
+    a row, or changes a head file of record.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

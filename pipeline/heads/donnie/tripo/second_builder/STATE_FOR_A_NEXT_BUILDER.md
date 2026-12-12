@@ -2234,3 +2234,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   records by content, and read shape_normals_at_the_laugh_and_
   the_blink.json. Wrong words now through 55. Forecasts 302
   cells, 72 not held, 3 not judged. Next mail 6:44 PM.
+- 6:28 PM MT, Dec 11: read (the (4) paper's last two parts): each
+  speaking viseme with jawOpen 0.749 on film ecafd11e against
+  the scratch (my choice of weight for 13 of 14); each viseme
+  alone at 1 on the rough 0ede6f9a (104 to 398 of 444 over 10
+  degrees off; the rough has 14 visemes, no viseme_sil). Misses
+  of order now five: print a count by ONE command, write it by
+  the NEXT, and never write "see the note below". Wrong words
+  through 56. Forecasts 310 cells, 72 not held, 4 not judged.
+  One page items through 92. Next mail 6:44 PM.

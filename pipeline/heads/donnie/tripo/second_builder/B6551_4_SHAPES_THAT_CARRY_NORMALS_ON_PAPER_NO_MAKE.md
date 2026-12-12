@@ -4015,3 +4015,56 @@ row touched (B6580 (3)). TIER rough; no draw. Forecast:
   viseme (film: its count over 10 in 100 of its points moved).
 - VR3: by sum with the viseme's own rows, each: under 10 points
   of the box over 10 degrees off.
+
+## Each viseme alone on the rough: the read (6:27 PM MT). VR1 NOT JUDGED (wrong word 56); VR2, VR3 held
+
+His reader not changed; my sum of 45b5fd76c not changed;
+forecast at 27a109df7 before the runs; 0ede6f9a read back
+after (no file made, no row touched). Records, 14 of each:
+b6437/b6635_his_reader_shape_normals_at_viseme_*_alone_at_1_
+on_rough_0ede6f9a.json and b6437/b6635_shaded_normal_by_sum_
+at_viseme_*_alone_at_1_rough_0ede6f9a_rows_in_that_viseme.
+json. Read against his records: the reader is his; no record
+of his holds a viseme alone on the rough. The table is laid
+from the records by a line of my own, NOT a committed reader.
+TIER rough; NOT FITTED; not a draw; no px read.
+WRONG WORD 56: the forecast named viseme_sil and "the rough's
+visemes" as the film's 15. The rough of record holds 57 shapes
+and 14 visemes, and no viseme_sil (read from the file by a
+line whose print stood in the same command as the forecast: I
+wrote before I read it). VR1 is NOT JUDGED: there is no such
+shape to read.
+| viseme alone at 1 | points of the lips' box it moves | over 10 deg off as the file stands (his reader) | in 100 of the points moved | the film's, in 100 | largest in the box, deg | rows given in memory, all of the skin | over 10 deg off in the box with them (by sum) | largest in the box with them |
+|---|---|---|---|---|---|---|---|---|
+| viseme_PP | 444 | 133 | 30.0 | 31.4 | 134.0 | 555 | 0 | 5.0 |
+| viseme_FF | 444 | 134 | 30.2 | 29.7 | 145.7 | 589 | 0 | 4.9 |
+| viseme_TH | 444 | 287 | 64.6 | 45.6 | 138.0 | 695 | 0 | 5.0 |
+| viseme_DD | 444 | 185 | 41.7 | 25.3 | 114.5 | 507 | 0 | 4.9 |
+| viseme_kk | 444 | 238 | 53.6 | 41.4 | 131.4 | 524 | 0 | 5.0 |
+| viseme_CH | 444 | 383 | 86.3 | 78.7 | 94.6 | 1,008 | 0 | 5.0 |
+| viseme_SS | 444 | 215 | 48.4 | 54.6 | 158.7 | 869 | 0 | 5.0 |
+| viseme_nn | 444 | 104 | 23.4 | 12.6 | 108.4 | 272 | 0 | 5.0 |
+| viseme_RR | 444 | 331 | 74.5 | 67.8 | 125.4 | 893 | 0 | 5.0 |
+| viseme_aa | 443 | 357 | 80.6 | 67.2 | 152.9 | 1,037 | 0 | 5.0 |
+| viseme_E | 444 | 314 | 70.7 | 60.6 | 129.3 | 954 | 0 | 4.9 |
+| viseme_I | 444 | 295 | 66.4 | 65.3 | 152.7 | 985 | 0 | 4.9 |
+| viseme_O | 444 | 398 | 89.6 | 81.0 | 158.5 | 1,120 | 0 | 4.6 |
+| viseme_U | 444 | 374 | 84.2 | 81.0 | 137.0 | 1,145 | 0 | 4.6 |
+- VR2 held: at 12 of the 14 the rough's share is within 15 in
+  100 of the film's; not at viseme_TH (64.6 against 45.6) and
+  viseme_DD (41.7 against 25.3). At 12 of the 14 the rough's
+  share is the higher; not at viseme_PP (30.0 against 31.4) and
+  viseme_SS (48.4 against 54.6).
+  MISS OF ORDER, a fifth time (6:28 PM MT): I wrote "At 12 of the
+  14 the rough's share is the higher (not at viseme_FF... see
+  the note below)" in the command that counted it, before its
+  print was read. The 12 held; "viseme_FF" was wrong (FF is one
+  of the 12: 30.2 against 29.7) and the line was a placeholder.
+  Set right here before any commit; it was never pushed.
+- VR3 held: with its own rows each reads 0 points of the box
+  over 10 degrees off.
+So as the rough stands each speaking viseme alone leaves 104
+(viseme_nn) to 398 (viseme_O) of the 444 points of its lips'
+box over 10 degrees off. This calls nothing MET; nothing said
+of how it looks; nothing made; no row touched.
+Forecasts in all: 310 cells, 72 not held, 4 not judged.
