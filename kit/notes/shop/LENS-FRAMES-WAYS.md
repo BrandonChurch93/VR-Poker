@@ -7922,3 +7922,28 @@ B. FROM THE FILE'S OLDER PART, UNKNOWN there.
 20. Whether the redraw closed the Dec 4 flare pictures' line: stays UNKNOWN by the lead's B6405 (3).
 
 No mend; no place named; nothing offered; neither owner mailed; no file of the hands' opened.
+
+## 182. The three glasses line searched by word; the takes never held by record, words before the script (5:34 PM MT)
+
+The lead's B6620 (4) and (5), 5:28 PM MT. Nothing of the game is run for either. No fetch of main.
+
+A. THE LINE "Three glasses in one line share 11 against 10": WHERE ITS ROW IS. AS FOUND: ORIGIN STILL UNKNOWN.
+What was searched, each by word (MEASURED, the commands as given):
+- The 113 branch tips this machine holds (`git for-each-ref refs/heads refs/remotes`), `git grep -l -i "three glasses"` over tests, src, kit and scratch: the words stand in kit/PROGRESS.md and in my two notes files and in no file of tests/ or src/. `git grep -h -i -E "(three|3) (of the )?glasses"` over tests and src/shop on the same tips: no line.
+- The branches' names: none holds glass, share, oneline or drawline.
+- `git log --all -i --grep` for "three glasses", "11 against 10", "glasses in one line": no commit message.
+- `git log -S"Three glasses in one line"` on my notes branch: the words first stand in f9a298cf6 (Dec 9, 9:33 AM MT, "the shop's NOT MET list by name"), as line 30 of NOT-MET.md, in a run of eight lines with no source beside them (the lower round; the variant's band; things near the flare; the bright end; the glow's look; the hand-launch row; this line; a wrist at a man's head).
+- kit/PROGRESS.md as at 962190e2 (read by `git show`, main not fetched): "three glasses" stands at lines 3839 and 4020 (the hands' pictures; Sal's right arm), neither of a share. "11 against 10" stands at line 71 (Status 390: the shop's draws "with a flare burning and nothing else 11 against 10", my own section 16, written a day AFTER the line stood in my notes) and at line 246 (the hair: "SP at 11 against 10"). Neither names three glasses. Of the run's other words ("hand-launch row", "band above the old cut", "no hot core") that file holds none.
+STATED: the line was carried into my list on Dec 9 from somewhere this search does not reach (a mail; the lead's notes); it names no row I can find, and I do not guess what it measured. It stays in the list with ORIGIN UNKNOWN.
+A LIMIT, said: a second search (`git log --all -i -S"three glasses in one line"`, every commit of every branch) was stopped by me after about 8 minutes without an end; it printed nothing by then. The search over the tips ended.
+
+B. THE STARTS NEVER HELD BY 3 s, THE BOTTLE ROCKET'S AND THE FLARE'S, BOTH HANDS: WORDS AND FORECASTS BEFORE THE SCRIPT IS RUN.
+The tool: `/tmp/fg/lv/cfg/nh183.cjs` (scratch, by record, 66 lines, sha256 243f4f50dc0fe3e3e4dbbf4c1490dc1db129ed0ab21fe45fc0e91a970c9f2a6b; parsed, not run). It reads four prints made on 1c6baf8b: place66.control.txt (C lines, place 1 as bought), place66.read.txt (R lines, places 2 on, set by my tool), move165.base.txt and move167.base.txt (M lines: the thing asked for before the hold tick), and table179.txt.
+WORDS. One row for each start of the bottle rocket or the flare, at a place of the table of section 180, that the C or R line calls NEVER HELD by 3 s; place 1 first. In the row: the hold tick the source names; whether the thing was over 1 mm from where it lay before that tick, and the first tick; the wrist's distance from the thing on that first tick; what the hand then holds; how far the thing lies from where it lay on the tick before the hold tick, with the bottle's and glass.You's words; where the thing then is. Two columns for 3 s itself: how far the hand stood from the thing, and where the thing lay. A cell no print holds says NOT ON PRINT.
+A LIMIT OF THE WORDS: "before the hand came" is read as "before the hold tick the source names". The wrist's distance is of the wrist's middle, on the first tick the thing is over 1 mm, not at 3 s. What moved the thing is not in these prints.
+THE CONTROL: the count of never held lines, cell by cell, equals the table's "never held" cells for the two things.
+FORECASTS, each with its ground:
+- K1. In every row the thing is over 1 mm from where it lay before the hold tick. Ground: sum165's line "never held 21: flat 61.3 to 105.5 mm" and sum167's "flare: … never held 5: flat 61.9 to 78 mm".
+- K2. The hand then holds nothing in every row that has an M line. Ground: sum165's "the hand then holds nothing in 86 of 86", sum167's "in 79 of 79".
+- K3. One row has no M line: the bottle rocket's place 1, the left hand. Ground: move165 read the right hand; move167's left hand read the flare alone.
+- K4. Both columns for 3 s say NOT ON PRINT in every row. Ground: my read of the line kinds of place66, move165, move167, takemoves, reachend and hold9 at 5:33 PM MT: none prints the hand's or the thing's place at 3 s for these starts.
