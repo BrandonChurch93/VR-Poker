@@ -1,0 +1,45 @@
+b7094a paper, clock read 10:43:49 AM MT Dec 12
+Mail 560, the second mouth's builder to the lead, on B7094 (1) and (2): the one read by file, and four lines on paper. No make, no start, no fetch. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET. This read changes no list.
+FORECAST THAT FELL: "the standing film's record has no word of the one light." It has, the very words of the trial's.
+GUARD: I find no hash, count or name in B7094 that differs from my paper.
+
+MEASURED, words and tool pushed first (f12e692f), 10:41 AM: python3 -B c234.py 44 sf, rc 0. Both head files opened for reading only, each with its kept sha after the read (1b847a62, 6a754a5a). Part C is from my kept prints alone.
+
+(1) THE STANDING FILM, by file:
+ It holds NO stored NORMAL on any of its 67 shapes; mouthSmileLeft has none, on the skin or on the hollow. The trial holds one on all 67.
+ The two draws are point for point alike at rest: 12,499 points, 22,333 faces, the same counts by _PART; every point of the trial stands at a rest place the standing film has.
+ THE RECORDS: the trial's has one key more, shapesNormalsKept (shapes 67, points with a step 798). Four keys differ in their words, all of the head that came in (after, in, inFromCommit, inSha256). The one light is in both, word for word (565 points turned). Neither has a key cornerBand.
+ SO, to my question of Mail 559: the 7 px come of the rows alone. The standing film has no rows and reads 38; the trial reads 31.
+ FROM MY KEPT PRINTS (the standing film as my page drew it at 6:44 AM), the box's hollow px:
+  right: standing film 38, all dark, Lum 7.5 to 28.0, mean 21.0. Second copy Lum 10.2 to 33.5. Trial 31 dark, Lum up to 70.8.
+  left: standing film 27, all dark, Lum 15.6 to 26.7, mean 25.5. Trial and second copy alike: Lum 18.8 to 29.3.
+  No px of the box is gums, teeth or tongue on any of them.
+  The steps of all 67 shapes together, the 65 of the one shape left out, move the box's hollow px by 24.4 at most at the right (13 px) and 7.5 at most at the left (6 px), none over Lum 40.
+
+(2) ON PAPER, NOT STARTED, four lines:
+ 1. For the check to fall, the 38 and 27 hollow px must rise over Lum 40, by 12 to 33 at the right and 13 to 25 at the left, or not be drawn in the box. Not drawing them is the head's shape and not mine.
+ 2. The one thing my papers show lifting any of them is the normal of the hollow's rim points, the copies that stand on the lip's skin points: a step there took 7 px from Lum 10 to 34 up to 51 to 71. The one light's turn stands in both films and leaves all 38 and 27 dark. By my tool's line 1299 the rim's copies keep the skin's own normal; whether the one light turns them: NOT READ (565 points turned; hollow and gums have 646 points; 75 of the piece's points are rim copies).
+ 3. So the one thing my papers point at is the base normal of the hollow's rim copies at the two corners. They do not show it is the cause. Tone and shadow are not read against the box.
+ 4. THE ONE STEP I WOULD TRY FIRST: a third copy by file under /tmp, made from the standing film, in which each rim copy takes the base normal of the nearest hollow point that is no rim copy, and ONE page start on it. No number of mine is in it. The make prints first how many rim copies stand unturned. COST: under 1 s and 8 MB, then about 212 s. FORECAST: if the rim's normals are the cause, right 38 to under 10 and left 27 to under 10; if both stay, normals are ruled out and the dark is shadow or tone. Which of the two: UNKNOWN.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My page tool did not start. The second copy stays under /tmp, placed nowhere. No src line; nothing named, offered, laid or deleted; no test changed; no limit moved; no line of lights.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Whether the one light turns the rim's copies. Why a px beside the skin moves with it. Whether a step as long as 1.76 is meant. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+No wording chosen. The third copy: on paper alone. The maker's line. hfShadow's size. No far-dot count of the trial's or of either copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7094 is at its end; the third copy is on paper alone and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.

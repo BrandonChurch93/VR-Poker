@@ -1,0 +1,33 @@
+c234.py: label sf. The standing film /tmp/s113/base.film.glb and the trial /tmp/l11/s6650.film.glb, both read only. Shape mouthSmileLeft.
+A. THE STANDING FILM /tmp/s113/base.film.glb: 7732964 B, sha256 1b847a62 (as kept). 
+   the head's draw: 12499 points, 22333 faces, 67 shapes, of them with a stored NORMAL 0; points by _PART: _PART 0: 11731, _PART 3: 122, _PART 4: 324, _PART 5: 322
+   mouthSmileLeft is shape 23: it holds NO stored NORMAL at all
+A. THE TRIAL /tmp/l11/s6650.film.glb: 7797240 B, sha256 6a754a5a (as kept). 
+   the head's draw: 12499 points, 22333 faces, 67 shapes, of them with a stored NORMAL 67; points by _PART: _PART 0: 11731, _PART 3: 122, _PART 4: 324, _PART 5: 322
+   mouthSmileLeft is shape 23: stored NORMAL sparse, 445 rows; rows not nought 445
+   _PART 0: 380 rows not nought; his left (x over 0) 293, his right 87; rest x from -30.1 to 44.6 mm; the step's length 0.088 to 1.761, mean 0.299
+   _PART 5: 65 rows not nought; his left (x over 0) 40, his right 25; rest x from -29.5 to 37.4 mm; the step's length 0.090 to 1.761, mean 0.321
+   rows on the piece: 65; standing at a skin point's rest place 65; that skin point has a row 65; with the same step 65
+   after the read: sha256 6a754a5a
+   the standing film holds no row of the shape to set beside the trial's. Points of the trial's draw at a rest place the standing film has too: 12499 of 12499
+B. THE RECORDS: the standing film's /tmp/s113/base.film.json (51 keys), the trial's /tmp/l11/s6650.film.json (52 keys).
+   keys in the trial's alone (1): shapesNormalsKept
+   keys in the standing film's alone (0): 
+   keys in both whose words differ (4): after in inFromCommit inSha256
+   shapesNormalsKept: the standing film's: NOT THERE || the trial's: {"pointsWithAStep": 798, "shapes": 67}
+   oneLight: the standing film's: {"parts": {"4": 0.5, "5": 1.0}, "pointsTurned": 565, "toward": [0.0, 0.447, 0.894]} || the trial's: {"parts": {"4": 0.5, "5": 1.0}, "pointsTurned": 565, "toward": [0.0, 0.447, 0.894]}
+   cornerBand: the standing film's: NOT THERE || the trial's: NOT THERE
+C. MY KEPT PRINTS: the standing film as the page drew it at 6:44 AM (the tree's own head), the trial at 8:39 AM, the second copy at 10:08 AM.
+   the picture's right, film: the box's hollow px 38, dark 38; Lum 7.5 to 28.0, mean 21.0; at Lum 30 or over 0; at 20 or over 28; other px of the piece in the box 0
+   the picture's right, trial: the box's hollow px 38, dark 31; Lum 19.9 to 70.8, mean 32.1; at Lum 30 or over 9; at 20 or over 37; other px of the piece in the box 0
+   the picture's right, second: the box's hollow px 38, dark 38; Lum 10.2 to 33.5, mean 23.2; at Lum 30 or over 1; at 20 or over 33; other px of the piece in the box 0
+   the picture's right: px of the patch that differ, the standing film against the trial: 1939 of 5551 (part differs 0); by part: hollow 30, skin 1909; of the box's hollow px 15 differ, by 60.5 at most
+   the picture's right: px of the patch that differ, the standing film against the second copy: 1937 of 5551 (part differs 0); by part: hollow 28, skin 1909; of the box's hollow px 13 differ, by 24.4 at most
+   the picture's left, film: the box's hollow px 27, dark 27; Lum 15.6 to 26.7, mean 25.5; at Lum 30 or over 0; at 20 or over 26; other px of the piece in the box 0
+   the picture's left, trial: the box's hollow px 27, dark 27; Lum 18.8 to 29.3, mean 26.4; at Lum 30 or over 0; at 20 or over 26; other px of the piece in the box 0
+   the picture's left, second: the box's hollow px 27, dark 27; Lum 18.8 to 29.3, mean 26.4; at Lum 30 or over 0; at 20 or over 26; other px of the piece in the box 0
+   the picture's left: px of the patch that differ, the standing film against the trial: 2089 of 5551 (part differs 0); by part: hollow 27, upper teeth 1, skin 2061; of the box's hollow px 6 differ, by 7.5 at most
+   the picture's left: px of the patch that differ, the standing film against the second copy: 2089 of 5551 (part differs 0); by part: hollow 27, upper teeth 1, skin 2061; of the box's hollow px 6 differ, by 7.5 at most
+Read only. No fetch. Nothing started. Nothing made. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
