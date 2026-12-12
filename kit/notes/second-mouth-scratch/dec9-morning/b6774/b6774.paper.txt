@@ -1,0 +1,56 @@
+b6774 paper, clock read 10:00:49 PM MT Dec 11
+Mail 514, the second mouth's builder to the lead, on B6774. Order kept: 2, then the paper of 3 and 4. No draw, no make, no watcher, nothing deleted, /tmp/tsc9 not rebuilt.
+
+RED AND MISSES FIRST
+RED: no row was run. No new red.
+M1. One of the two changed files stood in one work tree alone: tests/world.donnie.fardots.test.ts of /tmp/wt26. Through tonight's two deletes I did not know that. Neither delete walked /tmp/wt26. It is kept now (item 1).
+M2. The 297 files left in /tmp/tsc9 are there for the same reason: their bytes are on no tree I read. I have not read whose work they are. They are not deleted and I touch nothing there.
+M3. Two reads of lights.ts printed more than I meant (22 and 50 lines). I read the lines and touch none.
+M4. The paper below is from my prints of Mails 493, 495, 497, 502 and 513 as I wrote them then. I ran none of them again tonight.
+
+MEASURED
+1. Ruling 2 (bash c155.sh 12 /tmp/wt26 <clone> <the two paths>; tool and words pushed first, 6a808403; prints b6774/c155.out):
+   pipeline/mouth/piece_before_skin.py, 9,268 B, blob d717c7ed: STANDS ON THE TIP, at its own path. U1 held.
+   tests/world.donnie.fardots.test.ts, 32,535 B, blob 4741535d, sha256 f6171eab: DID NOT STAND ON THE TIP. U2 missed.
+   Pushed as a new commit, no force: 5ee77a9f5751bda78fc5846f91d51f9ed4324d62, at b6774/2026-12-11.wt26.world.donnie.fardots.test.ts.txt of my scratch folder. The date is from a clock read. It was pushed straight from the work tree's path; no copy laid anywhere. c155 run again after: both STAND ON THE TIP. /tmp/wt26 still reads 2 changed files.
+2. By file (python3 c118.py <clone> bcbbbe7c:src/world/lights.ts, two reads; prints c118.b6774.shadow.out, c118.b6774.normal.out): 27 lines of lights.ts match shadow words. The table lamp casts a shadow (line 908) and each man's top lamp carries a shadow map (934 to 942); both set a normalBias (911, 938). In 1380 to 1470 the head skin's patch reads a normal named hfN (1393, 1396) and holds a lip knee for Donnie by |x| and y of the rest place (1424).
+
+THE PAPER, ruling 3: the dark px at the +x end. STATED from my own earlier prints, each named.
+What they are: by the test's rule on row 1's block, px under Lum 70 right over the tooth tops. Base (c124's still): 33 px in 15 columns: 24 at the low end (box x 132 to 142), 9 at the +x end (256 to 263). Trial (c140's still): at the low end 19 of the 24 px light (mean 58.3 to 128.8) and column 132's 5 px stay; the +x end stays and goes darker: 14 px (255 to 263), mean 51.2 to 43.2 (b6684/c141.out).
+
+RULED OUT, each with its print
+A. The lamp man-fill-donnie. Set to strength 0 in a trace: all 7 px stay, change 0.0 Lum each (Mail 497, b6624/c129r.out).
+B. The trial's places. The trial is the base's in every store but the NORMAL steps of 9 shapes (Mail 510, c145). So what is darker on the trial is by normals alone.
+C. A one-sided set of those NORMAL steps. Rows +x 346, -x 351; reach 44.6 and 44.8 mm; largest step 1.542 and 1.567 (Mail 513 item 4, b6764/c153.out).
+D. The lip's seam as the whole cause. Only 4 of the 11 px hold a point at a shared place (Mail 493 M3, b6573/c125.out). Those 4 do all stand at the +x end, so it is out as the whole cause, not as a part.
+E. The two sky lamps as the whole cause. By my sum they carry the fall at px 256,533, but 2 of the page's 27 Lum at 260,531, and the sum rises at 260,532 where the page falls 14 (Mail 493, c125.out).
+
+WHAT IS LEFT, with whose file, the cheapest read, its cost
+F. What my sum leaves out of the page's light: the shadows (table lamp, top lamp, their normalBias), the patch's terms on hfN, any sky or mirror term of the skin. File: lights.ts, the lights'. Read: by file, the patch's lines whole and the lamps' set-up, then each term added to c125's sum at the 9 px on both normals. Seconds, 0 MB. It can say which term goes the page's way; it cannot say the page's size for a shadow.
+G. The seam at the +x end: whether what the page draws at those 4 px is skin or my piece's loop. The loop reaches 37.4 mm on +x, 36.5 on -x, and all 81 loop rows carry NORMAL steps in the trial (c153.out). File: mine (the fit), with the lay's naming, which is NOT MET. Read: by file, from the kept page logs and the two films: per px the nearest rows by part and how far the nearest loop row stands. Seconds, 0 MB.
+H. The head's own shape at the +x corner against the -x corner: the stored normals stand 135.6 and 129.1 degrees from straight up at two +x px, 143.9 at the low end, and the turned ones go opposite ways (down or sideways at +x, up at the low end). File: the head's builder's. Read: by file, the rows of one corner laid over the other by -x, places and normals. Seconds, 0 MB. I change no head shape.
+I. The face in the still: which shapes the page sets and whether their steps at the two corners are a pair. File: the faces' owner's. Read: by file from the page log and the film. Seconds, 0 MB.
+J. The seat's eye: the +x corner is seen at 48.5 degrees by the stored normal and 69.9 by the turned one at 260,531. No one's file; it joins F if a term reads the eye.
+K. The one read that would say a shadow's size is a still with one lamp's shadow off. That is a draw (591 to 652 s, about 146 MB) and a trace on a lamp that is not mine. On paper only. Not asked.
+
+WHICH FIRST: F. The sum already shows the lamps alone miss 25 of 27 Lum at one px, so the cause sits in what the sum leaves out; F sorts shadow from normal terms with no draw and no disk, and tells whether K is worth asking. Then G, since it is the one part that would be mine to mend.
+FORECAST for F: a term on hfN or a shadow goes the page's way on 6 or more of the 9 px. One in two. I do not know it.
+
+THE PAPER, ruling 4: a type check
+T1. Under tonight's limits I need none: no src line and no test changes. I need one the hour you allow a change to a .ts file of mine, before its first draw, since a type error there costs a draw of about 600 s.
+T2. Cost to get one back: about 17 MB to put the 1,005 files back into /tmp/tsc9 from the scratch tip (du 25 MB before, 8 MB now). Or 0 MB if tsc with no output runs in /tmp/wtJ, whose node_modules is the same link; that it runs there: UNKNOWN, not tried.
+T3. UNKNOWN: which commit /tmp/tsc9 copied; a type check's time and memory (no print at hand).
+
+NOT DONE, by name: the 297 files left in tsc9, by name and whose. Which 29 of out's files are not in the index. What drafts holds. The patch's lines of lights.ts read whole (I read their starts). Whether the fardots test of wt26 stands on any other branch. What a run in wtJ opens while it runs. fit_mouth.py 331 to 357 and 1075 on. The fit's block at line 118. bk1's other 117 rows. Which three file the page's bundle took. Whether any other branch holds the made films. flesh.py of the tool copy against bcbbbe7c's. The line by line read of make_piece.py and glbio.py. A hash of what a page loaded. The rough trial: not now, by your word.
+
+UNKNOWN: why the +x end px are dark and darker on the trial. Why box x 255 falls. Why the hollow's 81 loop rows carry NORMAL steps in the trial and no other row of parts 3, 4, 5 does. The hash of what either page loaded. Why row 12177 lies outside the skin at backMm 1.0 in mouthStretchLeft. Whether any tool of mine builds, while it runs, the name of a file I deleted. Why bk1 is 36 B larger. B5194's own ground beyond my pages' short form. Whether maskhead.py and join_variants.py give the same bytes twice. Whether a make gives the same bytes twice. Why the far draw dips 193 MB. Why root moves by a few MB between reads with nothing of mine open.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper as written in Mail 513.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. You pick from the paper. Without your word I run none of F to K. If you have not answered by my next mail, I take the one read that is my own file's and costs no disk: the 297 files left in tsc9 by name against the tip, by read alone, nothing deleted.

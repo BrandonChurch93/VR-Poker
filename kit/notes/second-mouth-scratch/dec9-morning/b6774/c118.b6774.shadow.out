@@ -1,0 +1,30 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 27 match the regex; 27 lines to print; limit 22
+* 908:   lamp.castShadow = true;
+* 909:   lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+* 910:   lamp.shadow.bias = g.lamp.shadowBias;
+* 911:   lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+* 912:   lamp.shadow.focus = cone.shadowFocus;
+* 913:   lamp.shadow.radius = g.lamp.shadowRadius;
+* 914:   lamp.shadow.camera.near = 0.05;
+* 915:   lamp.shadow.camera.far = g.lamp.reachM;
+   ..
+* 918:   wide.castShadow = false;
+   ..
+* 934:     s.castShadow = false;
+   ..
+* 936:       s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+* 937:       s.shadow.bias = topShadowCfg.bias;
+* 938:       s.shadow.normalBias = topShadowCfg.normalBias;
+* 939:       s.shadow.radius = topShadowCfg.radius;
+* 940:       s.shadow.intensity = topShadowCfg.intensity;
+* 941:       s.shadow.camera.near = topShadowCfg.nearM;
+* 942:       s.shadow.camera.far = topShadowCfg.farM;
+   ..
+*1002:   const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+   ..
+*1009:       if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+   ..
+*1052:     lamp.castShadow = live.lamp > 0;
+*1053:     const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+*1054:     if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+lines left out: 5
