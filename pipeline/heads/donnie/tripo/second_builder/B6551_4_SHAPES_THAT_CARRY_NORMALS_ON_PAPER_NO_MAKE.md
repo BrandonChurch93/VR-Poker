@@ -10892,3 +10892,52 @@ mail; none differs from my paper.
   No pick is made.
 Why: NOT READ. No cause supposed. Nothing MET; no set picked or
 offered.
+
+### Forecast NZ, written 7:14 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at ONE face, his laugh's peak (the face of the
+row B2266 (5); its weights copied from my record b6437/b6635_his_
+reader_shape_normals_at_his_laughs_peak_on_film_ecafd11e.json:
+jawOpen 0.5, mouthSmileLeft and Right 1, cheekSquintLeft and
+Right 0.75, mouthLowerDownLeft and Right 1, browOuterUpLeft 0.34,
+browOuterUpRight 0.38, browInnerUp 0.36), NOT FITTED; a new
+reader of mine, the_off_at_one_named_face_under_rows_scaled_rows_
+made_one_row_fitted_at_named_times_each_shape_s_mean_standing_
+weight_and_two_rows_a_shape_by_sum_no_file_made.py, committed
+with this forecast before it runs; it was parsed, never run; no
+head file and no frame was read. Run script /dev/shm/s1/nz.sh.
+NO head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape, --times 0.25,0.5,1,2 --knots 0.5,2:
+film ecafd11e (67), rough 0ede6f9a (57). Its bound: 10 minutes
+for the whole start (one face; the join's 170 line files, tip
+0743e0b4e, are read for the mean standing weights alone); by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+Read: at that face, in the lips' box, the mean off and the counts
+over 10 and over 20 degrees (the two parts of the row's bar: mean
+5 or less, 5 in 100 or fewer over 20) under no rows, SCALED,
+MADE at the face's weights, one row FITTED AT 0.25, 0.5, 1, 2
+times each shape's mean standing weight, and TWO ROWS (knots 0.5
+and 2). mouthLowerDownLeft and Right stand in no line frame
+(read NY's records name no mean for them): in the fitted sums
+they carry SCALED's row. The bar is his reader's on the HEAD's
+file; this is a sum of no file and turns no part of that row.
+Sums in memory; no plan of a mend; no weight, row or set is
+picked or offered.
+
+- NZ1 (a CHECK against his reader's record b6635, film, no
+  rows): 799 points; mean 27.62; 717 over 10; 451 over 20.
+- NZ2 (a GUESS): film, SCALED with a row on every shape reads as
+  my record b6437/b6776_by_sum_his_laughs_peak_film_ecafd11e_
+  rows_on_the_scratchs_nine.json: mean 11.52; 294 over 10; 110
+  over 20.
+- NZ3 (a GUESS): film: one row at each of 0.25, 0.5, 1 and 2
+  reads a mean off over SCALED's.
+- NZ4 (a GUESS): film: of those four the mean off is least at 2.
+- NZ5 (a GUESS): film: TWO ROWS read a mean off over SCALED's.
+- NZ6 (a GUESS): film: MADE reads a mean off under SCALED's.
+- NZ7 (a GUESS): film: no sum here reads both mean 5 or less
+  and 5 in 100 or fewer over 20.
+- NZ8 (a GUESS): rough: one row at 2 reads a mean off over
+  SCALED's.
+No cause supposed.

@@ -1,0 +1,113 @@
+"""the_off_at_one_named_face_under_rows_scaled_rows_made_one_row_fitted_at_named_times_each_shape_s_mean_standing_weight_and_two_rows_a_shape_by_sum_no_file_made.py (second builder; Dec 12, after B6945 and
+B7011): a READER BY SUM at ONE NAMED FACE. NO head file is made, no trial; the only file written is its own record (--out). Run from
+pipeline/heads/donnie/tripo:
+    PYTHONPATH=. python3 -B second_builder/the_off_at_one_named_face_under_rows_scaled_rows_made_one_row_fitted_at_named_times_each_shape_s_mean_standing_weight_and_two_rows_a_shape_by_sum_no_file_made.py \\
+        --root <a tree of the join> --head donnie-head.film.glb --json donnie-head.film.json --rows a,b,c --times 0.25,0.5,1,2 --knots 0.5,2 \\
+        --face '{"jawOpen": 0.5, ...}' --name his_laughs_peak --out record.json
+The same box, rows and sums (no rows, SCALED, one row FITTED AT t times each shape's mean standing weight over the join's line
+files, TWO ROWS a shape) as my the_off_under_two_rows_a_shape_knotted_at_named_times_its_mean_standing_weight_beside_one_row_fitted_
+at_named_times_and_rows_scaled_by_sum_over_every_frame.py (6081c8a95, unchanged; this is a new file), and MADE (each shape's row made
+at the face's own weight, as my reader of read NS). The line files are read for the mean standing weights alone; the off is read at
+the ONE face of --face, its weights taken as they are written (as his shape_normals.py takes a face; the jaw's scale of the page
+is NOT applied to the face). A shape of the face that stands in no line frame has no mean standing weight: in the fitted sums and
+in TWO ROWS it carries SCALED's row (the record names them). Said for each sum, over the skin points of the box that the face
+moves by 0.05 mm or more: how many, the mean off, the counts over 10 and over 20 degrees, the share over 20 in 100, the largest,
+and how many are further off than under no rows by over 10 degrees. The sums are in memory; no file holds them; no plan.
+It is a sum, not a draw: it says nothing of a px, supposes no cause, judges nothing and calls nothing MET."""
+import argparse, base64, glob, hashlib, json, os, re, numpy as np, glbio, glbedit
+ap = argparse.ArgumentParser(); ap.add_argument('--root', required=True); ap.add_argument('--head', required=True); ap.add_argument('--json', required=True)
+ap.add_argument('--rows', required=True); ap.add_argument('--box', default='-45,-110,45,-70'); ap.add_argument('--out', required=True); ap.add_argument('--times', required=True); ap.add_argument('--knots', default='0.5,2'); ap.add_argument('--face', required=True); ap.add_argument('--name', required=True); g = ap.parse_args(); TIMES = [float(v) for v in g.times.split(',')]; LO, HI = [float(v) for v in g.knots.split(',')]; NK = len(TIMES) + 1
+m = re.search(r'const DONNIE_SPEECH_JAW_SCALE = ([0-9.]+);', open(os.path.join(g.root, 'src/faces/face.ts')).read())
+if not m: raise SystemExit('DONNIE_SPEECH_JAW_SCALE not found in src/faces/face.ts')
+scale = float(m.group(1))
+J, B = glbio.load(g.head); mi, pr = glbio.mesh(J, B, 'head'); names = (J['meshes'][mi].get('extras') or {}).get('targetNames') or []
+assert not any('NORMAL' in t for t in pr.get('targets', [])), 'this sum is for a file whose shapes carry POSITION alone'
+P0 = glbio.acc(J, B, pr['attributes']['POSITION']).astype(float); N0 = glbio.acc(J, B, pr['attributes']['NORMAL']).astype(float); T = glbio.acc(J, B, pr['indices']).reshape(-1, 3).astype(int)
+own = json.load(open(g.json))['fit']['linings']['trianglesThatOwnTexels']; TS = T[:own]
+skin = np.zeros(len(P0), bool); skin[TS.ravel()] = True; skin &= np.linalg.norm(N0, axis=1) > 1e-6
+N0 /= np.maximum(np.linalg.norm(N0, axis=1, keepdims=True), 1e-12); n0 = glbedit.normals(P0, TS); x0, y0, x1, y1 = [float(v) for v in g.box.split(',')]; mm = P0 * 1000
+inbox = (mm[:, 0] >= x0) & (mm[:, 0] <= x1) & (mm[:, 1] >= y0) & (mm[:, 1] <= y1)
+ang = lambda u, v: np.degrees(np.arccos(np.clip((u * v).sum(1), -1, 1)))
+def wanted_under(P1):
+    n1 = glbedit.normals(P1, TS); ax = np.cross(n0, n1); s_ = np.linalg.norm(ax, axis=1, keepdims=True); c_ = (n0 * n1).sum(1, keepdims=True); kx = ax / np.maximum(s_, 1e-12)
+    w = N0 * c_ + np.cross(kx, N0) * s_ + kx * (kx * N0).sum(1, keepdims=True) * (1 - c_)
+    return np.where(s_ < 1e-9, N0, w), n1
+dP = {s: glbio.acc(J, B, pr['targets'][i]['POSITION']).astype(float) for i, s in enumerate(names)}
+SETS = [[s for s in g.rows.split(',') if s]]
+for F in SETS:
+    for s in F: assert s in dP, 'no shape of the file: ' + s
+MV = {s: np.linalg.norm(dP[s], axis=1) > 1e-9 for s in dP}; ROW = {}; KEEP = {}
+for s in sorted(set(sum(SETS, []))):
+    ws, ns = wanted_under(P0 + dP[s]); KEEP[s] = skin & MV[s] & (ang(n0, ns) > 5); ROW[s] = np.where(KEEP[s][:, None], ws - N0, 0.0)
+F = set(SETS[0]); BX = np.nonzero(skin & inbox)[0]; N0B = N0[BX]; MADE = {}
+def unit(v): return v / np.maximum(np.linalg.norm(v, axis=1, keepdims=True), 1e-12)
+ROWB = {s: ROW[s][BX] for s in F}; KEEPB = {s: KEEP[s][BX] for s in F}; AX = {}; TH = {}; OK = {}
+for s in F:
+    wb = unit(N0B + ROWB[s]); ax = np.cross(N0B, wb); ln = np.linalg.norm(ax, axis=1); OK[s] = KEEPB[s] & (ln > 1e-9); AX[s] = np.cross(ax / np.maximum(ln, 1e-12)[:, None], N0B)
+    TH[s] = np.where(OK[s], np.arccos(np.clip((N0B * wb).sum(1), -1, 1)), 0.0)
+def arc(s, w):
+    t = (w * TH[s])[:, None]; return np.where(OK[s][:, None], N0B * (np.cos(t) - 1) + AX[s] * np.sin(t), w * ROWB[s])
+def made(s, b, w):
+    r = MADE.get((s, b))
+    if r is None:
+        ws, _ = wanted_under(P0 + w * dP[s]); r = np.where(KEEPB[s][:, None], ws[BX] - N0B, 0.0).astype(np.float32); MADE[(s, b)] = r
+    return r
+keys = {}; files = 0; frames = 0; unknown = set()
+for f_ in sorted(glob.glob(os.path.join(g.root, 'public/faces/*.json'))):
+    if os.path.basename(f_) == 'index.json': continue
+    d_ = json.load(open(f_))
+    if d_.get('man') != 'Donnie' or d_.get('kind') != 'line': continue
+    files += 1; n = d_['frames']; cu = {}
+    for k, c in d_['curves'].items():
+        if k.startswith('eyeLook'): continue
+        if k not in dP: unknown.add(k); continue
+        cu[k] = [int(c)] * n if isinstance(c, (int, float)) else list(base64.b64decode(c))
+    for i in range(n):
+        frames += 1; key = tuple((k, v[i]) for k, v in cu.items() if v[i]); keys[key] = keys.get(key, 0) + 1
+SB = {s: 0 for s in F}; SN = {s: 0 for s in F}
+for key, n in keys.items():
+    for s, b in key:
+        if s in F: SB[s] += n * b; SN[s] += n
+MEANWT = {}; ROWK = [dict() for _ in TIMES]; HELD = [[] for _ in range(NK)]; R1 = {}; R2 = {}; KA = {}; KB = {}
+for s in F:
+    if not SN[s]:
+        for k in range(len(TIMES)): ROWK[k][s] = ROWB[s]
+        continue
+    m = SB[s] / SN[s] / 255 * (scale if s == 'jawOpen' else 1.0); MEANWT[s] = m
+    for k, t in enumerate(TIMES):
+        v = t * m
+        if v > 1: v = 1.0; HELD[k].append(s)
+        ws, _ = wanted_under(P0 + v * dP[s]); ROWK[k][s] = np.where(KEEPB[s][:, None], (ws[BX] - N0B) / v, 0.0)
+    a_ = LO * m; b_ = HI * m
+    if b_ > 1: b_ = 1.0; HELD[NK - 1].append(s)
+    assert 0 < a_ < b_, (s, a_, b_)
+    wa, _ = wanted_under(P0 + a_ * dP[s]); wb_, _ = wanted_under(P0 + b_ * dP[s]); Da = np.where(KEEPB[s][:, None], wa[BX] - N0B, 0.0); Db = np.where(KEEPB[s][:, None], wb_[BX] - N0B, 0.0)
+    KA[s] = a_; KB[s] = b_; R1[s] = Da / a_; R2[s] = (Db - Da) / (b_ - a_)
+given = json.loads(g.face); face = {s: float(w) for s, w in given.items() if s in dP and w}
+P1 = P0.copy(); d = np.zeros_like(N0B); dm = np.zeros_like(N0B); dk = [np.zeros_like(N0B) for _ in range(NK)]
+for s, w in face.items():
+    P1 += w * dP[s]
+    if s not in F: continue
+    d += w * ROWB[s]; wsm, _ = wanted_under(P0 + w * dP[s]); dm += np.where(KEEPB[s][:, None], wsm[BX] - N0B, 0.0)
+    for k in range(len(TIMES)): dk[k] += w * ROWK[k][s]
+    dk[NK - 1] += (min(w, KA[s]) * R1[s] + max(w - KA[s], 0.0) * R2[s]) if s in R1 else w * ROWB[s]
+selB = (skin & (np.linalg.norm(P1 - P0, axis=1) * 1000 >= 0.05) & inbox)[BX]; assert selB.any(), 'the face moves no skin point of the box'
+wanted, _ = wanted_under(P1); wn = wanted[BX][selB]; n = N0B[selB]; o0 = ang(n, wn)
+def said(x):
+    o = o0 if x is None else ang(unit(n + x[selB]), wn)
+    return dict(pointsTheFaceMoves=int(len(o)), meanOffDeg=round(float(o.mean()), 2), offOver10Deg=int((o > 10).sum()), offOver20Deg=int((o > 20).sum()), offOver20In100=round(float(100.0 * (o > 20).sum() / len(o)), 1),
+                largestOffDeg=round(float(o.max()), 1), furtherOffThanUnderNoRowsByOver10Deg=int((o > o0 + 10).sum()))
+tn = [('%g' % t_) for t_ in TIMES]
+out = dict(tool=os.path.basename(__file__), firstLine='A SUM IN MEMORY; no head file made; it calls nothing MET', root=g.root, head=os.path.basename(g.head),
+           headSha256=hashlib.sha256(open(g.head, 'rb').read()).hexdigest(), boxMm=[x0, y0, x1, y1], lineFilesReadForTheMeanStandingWeights=files, framesRead=frames,
+           face=g.name, shapesOfTheFace=face, shapesNamedThatAreNoShapeOfTheFile=sorted(s for s in given if s not in dP), jawScaleAppliedToTheFace=False,
+           rowsNamed=len(SETS[0]), shapesOfTheFaceWithARow=[s for s in face if s in F], shapesOfTheFaceThatStandInNoLineFrameAndCarryScaledsRow=[s for s in face if s in F and s not in MEANWT],
+           meanStandingWeightOfTheFacesShapes={s: round(MEANWT[s], 4) for s in face if s in MEANWT}, times=TIMES, knotsTimesTheMean=[LO, HI],
+           knotsOfTheFacesShapes={s: [round(KA[s], 4), round(KB[s], 4)] for s in face if s in KA}, shapesOfTheFaceWhoseWeightWasHeldTo1AtTimes={(tn + ['twoRows'])[k]: sorted(s for s in HELD[k] if s in face) for k in range(NK)},
+           inTheBox=dict(noRows=said(None), scaled=said(d), made=said(dm), oneRowFittedAtTimes={tn[k]: said(dk[k]) for k in range(len(TIMES))}, twoRows=said(dk[NK - 1])))
+json.dump(out, open(g.out, 'w'), indent=1)
+b = out['inTheBox']; line = lambda v: '%d pts mean %s over10 %d over20 %d (%s in 100) further %d' % (v['pointsTheFaceMoves'], v['meanOffDeg'], v['offOver10Deg'], v['offOver20Deg'], v['offOver20In100'], v['furtherOffThanUnderNoRowsByOver10Deg'])
+print(out['headSha256'][:8], g.name, 'face', len(face), 'with a row', len(out['shapesOfTheFaceWithARow']), 'no mean', out['shapesOfTheFaceThatStandInNoLineFrameAndCarryScaledsRow'], 'not of the file', out['shapesNamedThatAreNoShapeOfTheFile'])
+print('no rows:', line(b['noRows'])); print('scaled:', line(b['scaled'])); print('made:', line(b['made']))
+for k in tn: print('one row at', k + ':', line(b['oneRowFittedAtTimes'][k]))
+print('two rows:', line(b['twoRows']))
