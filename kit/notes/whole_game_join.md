@@ -7272,3 +7272,21 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Papers: kit/notes/whole_game_join_tools/b6986/ (6 files beside forecast.md and seq31.sh): rows.07307998.print.txt (43 lines), rows.07307998.record.json (commit 07307998…, changes ""), seq31.07307998.log.txt (15 lines), hostcheck.07307998.log.txt (16 lines), made_h.07307998.log.txt (151 lines).
 - NOT READ by me on Z133: tests/engine.headset.test.ts (the owner's by B6986), the nights, the unit whole, the browser whole. Headset UNKNOWN.
 - No red off the list on Z133 in these starts. Not laid, not joined; both tops 0743e0b4; agent/whole-game-local-not-offered-3 = 07307998.
+
+### B7010: Z133 07307998 put on the unread line (not laid); (1864) (clock read 7:09:44 AM MT Dec 12; root free 1,747 MB)
+- Third reader (STATED, low LINE, 6:56 AM): turns 95, 96 on 0743e0b4: headset 8 of 8 twice; reload 4 of 5 twice (rough green 4.82, 4.75; film red 64.41, 62.29); his counts: rough 102 readings = 95 green, 7 red; headset A, B, B4478, B4561 102 of 102 green. No red off the list; nothing asked.
+- MEASURED watch reads 6:58:20, 7:01:41, 7:05:02, 7:08:23 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): both 0743e0b4; root 1,747 MB; chain alive; 0 vitest.
+- B7010 (lead, 7:06 AM), his words in short: (1863) taken as MEASURED by me. "(1) By git, no start: print the tree of Z133 and the tree of a5da067f6. If they are the same tree, the owner's prints on a5da067f6, his headset file among them, 8 of 8 green on the emulator by his mail to the lead, were read on Z133's own files; say so in one line. If they differ, stop and mail the difference.
+  (2) If they are the same: put Z133 on the unread line by your own gates, fast-forward, no force. That is the lead's word for the unread line and for nothing more: it is not laid, and nothing is laid without the third reader's whole read and the lead's word.
+  (3) Then six lines at most, by file: what your gates ask before a laying of Z133 that is not yet read, and what each would cost in starts and seconds by your own forecast. (4) A fetch names its one branch; no start under 1,640 MB on /, stop at 1,600 MB." Next mail by 7:35 AM.
+- (1) MEASURED (`git rev-parse <hash>^{tree}`, 2 commands; `git diff --name-only`, 0 files): Z133's tree 8a30ecca03149c1a5d13f8ce0495049f1109502e; a5da067f6's tree 8a30ecca03149c1a5d13f8ce0495049f1109502e. The same tree.
+- (2) MEASURED: before it 0743e0b4 an ancestor of Z133, 2 commits between (`git rev-list --count`), approved 0 lines, 15 OK, 0 files under references/approved differ, records named 15 differ 0, root 1,747 MB.
+  `git push origin 07307998cb2eca1b0b812caa47e09c7a6c1c002a:refs/heads/agent/whole-game-upper-unread-2` printed `0743e0b4e..07307998c`, fast-forward, no force, 7:09 AM.
+  ls-remote after (4 lines): agent/whole-game-upper-unread-2 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a; agent/whole-game-upper = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (unmoved); agent/whole-game-local-not-offered-3 = 07307998…; main 3f87549dd5ec7a2daa88c59f57e172b7841302e9 (the lead's; not read further).
+  NOT LAID, not joined. The new top named by me to no reader (B5838/B5839).
+- The line of Z133 (B4437 (a)): the engine's owner's a5da067f6 on a merge of its own, put on the unread line with tsc, the three, the build, hostcheck, the reload file whole, the context-loss file whole and the made files MEASURED by me on that merge;
+  the owner's other files STATED by him on the same tree; tests/engine.headset, the nights, the unit whole, the browser whole NOT READ by me on it. No made file moved; no head file in the link.
+- (3) in (1864), after a clock read of 7:09:44 AM: before a laying, not yet read on Z133: tests/engine.headset alone (1 start, about 395 s); tests/ui.placer-budget alone (1, about 13 s); the nights 30 files (5 starts, about 3,890 s: 13, 234, 2,080, 628, 931);
+  the unit whole 728 files (1 start, about 14,850 s); the browser whole 83 files (the third reader's, about 11,080 s on his machine, STATED; no forecast of mine); the draws on rough (1 start, about 61 s). The count on Z133 UNKNOWN until read.
+- Guard: B7010 differs from my paper nowhere; the owner's headset reading (8 of 8 on the emulator) is STATED by the lead, not on my paper.
+- I hold; no start without the lead's word.
