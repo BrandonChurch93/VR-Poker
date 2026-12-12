@@ -1,0 +1,72 @@
+==== c1_seat | the seat's eye (0, 1.20, 0.90), 70 degrees | the opening 941 px, x 497..579, y 529..553 | px of [0, 0, 0] in its box grown 4 px: 2; in the whole still: 10694
+   the lining's px by the paint: 144; under luma 12: 128; by greatest channel 0 to 8: [2, 8, 31, 21, 37, 8, 5, 9, 5]; the lining's luma: least 0.0, middle 1.2, greatest 90.1
+   (498, 531) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [115, 208, 57]] | in the opening: True; from the box's left end 1 px, right end 81, top 2, foot 22
+      the eight about it (place, colour, part, luma): (497, 530) [128, 68, 57] lining 84.7; (498, 530) [10, 2, 1] lining 4.3; (499, 530) [3, 0, 0] lining 0.9; (497, 531) [185, 125, 109] no part 141.1; (499, 531) [5, 1, 0] lining 2.1; (497, 532) [178, 108, 93] no part 127.2; (498, 532) [179, 117, 101] no part 133.7; (499, 532) [4, 0, 0] lining 1.2 | of them the lining's under luma 12: 4; of [0, 0, 0]: 0
+   (579, 532) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [123, 210, 62]] | in the opening: True; from the box's left end 82 px, right end 0, top 3, foot 21
+      the eight about it (place, colour, part, luma): (578, 531) [7, 1, 1] lining 2.8; (579, 531) [8, 2, 1] lining 3.7; (580, 531) [69, 46, 37] no part 51.9; (578, 532) [7, 2, 1] lining 3.4; (580, 532) [193, 143, 125] no part 155.9; (578, 533) [9, 2, 1] lining 4.0; (579, 533) [132, 89, 74] no part 100.1; (580, 533) [215, 165, 147] no part 177.9 | of them the lining's under luma 12: 4; of [0, 0, 0]: 0
+   px of parts 1 to 5 apart from the opening: 0
+   if apart meant farther than d px from the opening, d 1 to 8: px counted (of the rule's edge, of the 5): [(0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0), (0, 0)]
+==== c2_seat_r20 | the seat's eye 0.20 m to the right, 70 degrees | the opening 908 px, x 498..581, y 529..548 | px of [0, 0, 0] in its box grown 4 px: 10; in the whole still: 8161
+   the lining's px by the paint: 152; under luma 12: 127; by greatest channel 0 to 8: [10, 18, 13, 19, 2, 8, 24, 4, 10]; the lining's luma: least 0.0, middle 2.4, greatest 85.6
+   (498, 530) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 116, 0]] | in the opening: True; from the box's left end 0 px, right end 83, top 1, foot 18
+      the eight about it (place, colour, part, luma): (497, 529) [81, 39, 33] no part 50.9; (498, 529) [70, 33, 28] no part 43.5; (499, 529) [68, 32, 27] no part 42.2; (497, 530) [127, 73, 61] no part 87.8; (499, 530) [33, 13, 9] lining 18.5; (497, 531) [175, 114, 97] no part 130.3; (498, 531) [129, 69, 57] lining 85.6; (499, 531) [10, 2, 1] lining 4.3 | of them the lining's under luma 12: 1; of [0, 0, 0]: 0
+   (499, 532) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [57, 186, 26]] | in the opening: True; from the box's left end 1 px, right end 82, top 3, foot 16
+      the eight about it (place, colour, part, luma): (498, 531) [129, 69, 57] lining 85.6; (499, 531) [10, 2, 1] lining 4.3; (500, 531) [11, 2, 1] lining 4.6; (498, 532) [181, 110, 94] no part 129.4; (500, 532) [11, 2, 1] lining 4.6; (498, 533) [183, 116, 101] no part 134.3; (499, 533) [138, 74, 63] no part 91.9; (500, 533) [11, 2, 1] lining 4.6 | of them the lining's under luma 12: 4; of [0, 0, 0]: 0
+   (571, 536) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 73 px, right end 10, top 7, foot 12
+      the eight about it (place, colour, part, luma): (570, 535) [232, 199, 167] upper teeth 205.2; (571, 535) [143, 108, 72] upper teeth 114.4; (572, 535) [99, 72, 45] upper teeth 77.0; (570, 536) [222, 186, 151] upper teeth 192.8; (572, 536) [0, 0, 0] lining 0.0; (570, 537) [142, 108, 72] upper teeth 114.1; (571, 537) [0, 0, 0] lining 0.0; (572, 537) [0, 0, 0] lining 0.0 | of them the lining's under luma 12: 3; of [0, 0, 0]: 3
+   (572, 536) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 74 px, right end 9, top 7, foot 12
+      the eight about it (place, colour, part, luma): (571, 535) [143, 108, 72] upper teeth 114.4; (572, 535) [99, 72, 45] upper teeth 77.0; (573, 535) [1, 0, 0] lining 0.3; (571, 536) [0, 0, 0] lining 0.0; (573, 536) [1, 0, 0] lining 0.3; (571, 537) [0, 0, 0] lining 0.0; (572, 537) [0, 0, 0] lining 0.0; (573, 537) [1, 0, 0] lining 0.3 | of them the lining's under luma 12: 6; of [0, 0, 0]: 3
+   (571, 537) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 73 px, right end 10, top 8, foot 11
+      the eight about it (place, colour, part, luma): (570, 536) [222, 186, 151] upper teeth 192.8; (571, 536) [0, 0, 0] lining 0.0; (572, 536) [0, 0, 0] lining 0.0; (570, 537) [142, 108, 72] upper teeth 114.1; (572, 537) [0, 0, 0] lining 0.0; (570, 538) [1, 0, 0] lining 0.3; (571, 538) [0, 0, 0] lining 0.0; (572, 538) [0, 0, 0] lining 0.0 | of them the lining's under luma 12: 6; of [0, 0, 0]: 5
+   (572, 537) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 74 px, right end 9, top 8, foot 11
+      the eight about it (place, colour, part, luma): (571, 536) [0, 0, 0] lining 0.0; (572, 536) [0, 0, 0] lining 0.0; (573, 536) [1, 0, 0] lining 0.3; (571, 537) [0, 0, 0] lining 0.0; (573, 537) [1, 0, 0] lining 0.3; (571, 538) [0, 0, 0] lining 0.0; (572, 538) [0, 0, 0] lining 0.0; (573, 538) [1, 0, 0] lining 0.3 | of them the lining's under luma 12: 8; of [0, 0, 0]: 5
+   (571, 538) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 73 px, right end 10, top 9, foot 10
+      the eight about it (place, colour, part, luma): (570, 537) [142, 108, 72] upper teeth 114.1; (571, 537) [0, 0, 0] lining 0.0; (572, 537) [0, 0, 0] lining 0.0; (570, 538) [1, 0, 0] lining 0.3; (572, 538) [0, 0, 0] lining 0.0; (570, 539) [1, 0, 0] lining 0.3; (571, 539) [1, 0, 0] lining 0.3; (572, 539) [0, 0, 0] lining 0.0 | of them the lining's under luma 12: 7; of [0, 0, 0]: 4
+   (572, 538) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 74 px, right end 9, top 9, foot 10
+      the eight about it (place, colour, part, luma): (571, 537) [0, 0, 0] lining 0.0; (572, 537) [0, 0, 0] lining 0.0; (573, 537) [1, 0, 0] lining 0.3; (571, 538) [0, 0, 0] lining 0.0; (573, 538) [1, 0, 0] lining 0.3; (571, 539) [1, 0, 0] lining 0.3; (572, 539) [0, 0, 0] lining 0.0; (573, 539) [1, 0, 0] lining 0.3 | of them the lining's under luma 12: 8; of [0, 0, 0]: 4
+   (572, 539) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 74 px, right end 9, top 10, foot 9
+      the eight about it (place, colour, part, luma): (571, 538) [0, 0, 0] lining 0.0; (572, 538) [0, 0, 0] lining 0.0; (573, 538) [1, 0, 0] lining 0.3; (571, 539) [1, 0, 0] lining 0.3; (573, 539) [1, 0, 0] lining 0.3; (571, 540) [1, 0, 0] lining 0.3; (572, 540) [0, 0, 0] lining 0.0; (573, 540) [166, 107, 92] no part 122.9 | of them the lining's under luma 12: 7; of [0, 0, 0]: 3
+   (572, 540) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [156, 221, 86]] | in the opening: True; from the box's left end 74 px, right end 9, top 11, foot 8
+      the eight about it (place, colour, part, luma): (571, 539) [1, 0, 0] lining 0.3; (572, 539) [0, 0, 0] lining 0.0; (573, 539) [1, 0, 0] lining 0.3; (571, 540) [1, 0, 0] lining 0.3; (573, 540) [166, 107, 92] no part 122.9; (571, 541) [1, 0, 0] lining 0.3; (572, 541) [162, 102, 88] no part 118.3; (573, 541) [208, 154, 138] no part 168.3 | of them the lining's under luma 12: 5; of [0, 0, 0]: 1
+   px of parts 1 to 5 apart from the opening: 9
+      (504, 545) lining, plain [103, 70, 57]: 4 px from the opening | one of the 5 behind skin by the lay (b6428)
+      (559, 549) tongue, plain [74, 41, 25]: 3 px from the opening
+      (557, 550) tongue, plain [78, 21, 15]: 4 px from the opening
+      (550, 552) tongue, plain [107, 33, 24]: 5 px from the opening
+      (551, 552) tongue, plain [106, 33, 24]: 5 px from the opening
+      (544, 553) tongue, plain [109, 34, 25]: 6 px from the opening
+      (545, 553) tongue, plain [109, 34, 25]: 6 px from the opening
+      (546, 553) tongue, plain [108, 34, 24]: 6 px from the opening
+      (547, 553) tongue, plain [106, 33, 24]: 6 px from the opening
+   if apart meant farther than d px from the opening, d 1 to 8: px counted (of the rule's edge, of the 5): [(8, 1), (8, 1), (7, 1), (6, 0), (4, 0), (0, 0), (0, 0), (0, 0)]
+==== c3_seat_l20 | the seat's eye 0.20 m to the left, 70 degrees | the opening 880 px, x 499..575, y 529..552 | px of [0, 0, 0] in its box grown 4 px: 1; in the whole still: 11690
+   the lining's px by the paint: 148; under luma 12: 140; by greatest channel 0 to 8: [1, 4, 33, 32, 22, 21, 6, 6, 5]; the lining's luma: least 0.0, middle 1.2, greatest 88.4
+   (573, 541) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [123, 210, 62]] | in the opening: True; from the box's left end 74 px, right end 2, top 12, foot 11
+      the eight about it (place, colour, part, luma): (572, 540) [8, 2, 1] lining 3.7; (573, 540) [9, 2, 1] lining 4.0; (574, 540) [207, 159, 141] no part 171.3; (572, 541) [9, 2, 1] lining 4.0; (574, 541) [209, 150, 133] no part 165.7; (572, 542) [9, 2, 1] lining 4.0; (573, 542) [109, 60, 50] lining 73.5; (574, 542) [210, 150, 134] no part 166.1 | of them the lining's under luma 12: 4; of [0, 0, 0]: 0
+   px of parts 1 to 5 apart from the opening: 12
+      (497, 527) lining, plain [70, 41, 33]: 2 px from the opening | one of the 5 behind skin by the lay (b6428)
+      (554, 551) tongue, plain [103, 32, 23]: 2 px from the opening
+      (552, 552) tongue, plain [106, 33, 24]: 3 px from the opening
+      (553, 552) tongue, plain [105, 33, 24]: 3 px from the opening
+      (554, 552) tongue, plain [103, 32, 23]: 3 px from the opening
+      (555, 552) tongue, plain [75, 19, 13]: 3 px from the opening
+      (552, 553) tongue, plain [145, 78, 63]: 4 px from the opening
+      (553, 553) tongue, plain [149, 87, 71]: 4 px from the opening
+      (554, 553) tongue, plain [93, 28, 20]: 4 px from the opening
+      (555, 553) tongue, plain [98, 30, 21]: 4 px from the opening
+      (528, 556) lower teeth, plain [177, 135, 104]: 10 px from the opening | one of the 5 behind skin by the lay (b6428)
+      (502, 562) lining, plain [113, 80, 67]: 19 px from the opening | one of the 5 behind skin by the lay (b6428)
+   if apart meant farther than d px from the opening, d 1 to 8: px counted (of the rule's edge, of the 5): [(9, 3), (8, 2), (4, 2), (0, 2), (0, 2), (0, 2), (0, 2), (0, 2)]
+==== c4_draws_seat | the draws' eye (0, 1.25, 0.898), 70 degrees | the opening 851 px, x 497..579, y 529..555 | px of [0, 0, 0] in its box grown 4 px: 1; in the whole still: 8724
+   the lining's px by the paint: 128; under luma 12: 118; by greatest channel 0 to 8: [1, 2, 19, 27, 39, 5, 8, 6, 6]; the lining's luma: least 0.0, middle 1.2, greatest 77.0
+   (497, 530) plain [0, 0, 0] | passes the rule in the stills of: ['lining'] | in the five painted stills: [[0, 0, 0], [0, 0, 0], [0, 0, 0], [0, 0, 0], [53, 185, 24]] | in the opening: True; from the box's left end 0 px, right end 82, top 1, foot 25
+      the eight about it (place, colour, part, luma): (496, 529) [88, 42, 36] no part 55.1; (497, 529) [83, 42, 35] no part 53.5; (498, 529) [69, 33, 28] no part 43.2; (496, 530) [163, 103, 87] no part 119.1; (498, 530) [10, 2, 1] lining 4.3; (496, 531) [175, 113, 96] no part 129.6; (497, 531) [199, 141, 123] no part 156.3; (498, 531) [10, 2, 1] lining 4.3 | of them the lining's under luma 12: 2; of [0, 0, 0]: 0
+   px of parts 1 to 5 apart from the opening: 3
+      (561, 551) gums, plain [98, 27, 21]: 3 px from the opening
+      (562, 551) gums, plain [90, 24, 18]: 3 px from the opening
+      (540, 566) lower teeth, plain [157, 119, 90]: 11 px from the opening | one of the 5 behind skin by the lay (b6428)
+   if apart meant farther than d px from the opening, d 1 to 8: px counted (of the rule's edge, of the 5): [(2, 1), (2, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1), (0, 1)]
+(R1) HELD | forecast: [0, 0, 0] c1 2, c2 10, c3 1, c4 1; apart c1 0, c2 9, c3 12, c4 3 | came: [0, 0, 0] [2, 10, 1, 1]; apart [0, 9, 12, 3]
+(R2) HELD | forecast: each of the 14 px passes the rule in the lining's still alone: 14 of 14 | came: 14 of 14
+(R3) HELD | forecast: each of the 14 has a px of the lining under luma 12 among its eight; in each cell half or more of the lining's px lie under luma 12 | came: 14 of 14; the lining's px under luma 12 by cell: [('c1_seat', 128, 144), ('c2_seat_r20', 127, 152), ('c3_seat_l20', 140, 148), ('c4_draws_seat', 118, 128)]
+(R4) HELD | forecast: each of the 19 lies 2 to 6 px from the opening; no d from 1 to 8 leaves out the 19 and keeps all 5 | came: the 19's distances [2, 3, 3, 3, 3, 3, 3, 3, 4, 4, 4, 4, 4, 5, 5, 6, 6, 6, 6] (19 px); the 5's [2, 4, 10, 11, 19] (5 px); counted at d 1 to 8 (edge, the 5): [(19, 5), (18, 4), (11, 4), (6, 3), (4, 3), (0, 3), (0, 3), (0, 3)]; d that leave out the 19 and keep the 5: []
