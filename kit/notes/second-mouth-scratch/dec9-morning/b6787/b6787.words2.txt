@@ -1,0 +1,18 @@
+B6787 words 2, written before the run of c162.sh. The second mouth's builder. Dec 11.
+The clock of this file's push is the push line's own; none is written here.
+
+WHY: Mail 516's M5. c161 named the first holder for 9 of the 71 names only (it read 60 of 422 remote tips, my own cap).
+B6787 (2) asked the first ref or commit that holds each. No answer has come since Mail 516, so I take this part of (2), which
+is on the list, and say so.
+
+WHAT RUNS: c162.sh alone. By git in my clone: for-each-ref, ls-tree -r of each remote tip, and git log --find-object for at
+most 10 blobs on no tip. No fetch, no file written by the tool, nothing deleted, no src line, no draw, no make.
+
+FORECAST, one in two:
+ K1. 71 names hashed; the sum of the two groups is 71.
+ K2. Of the 71, 60 or more have a first holder among the remote tips; 11 or fewer stand on no remote tip.
+ K3. The first holders are mostly agent/ names that are not mine; under 10 names stand first on a scratch name of mine.
+ K4. The run takes under 4 minutes.
+What it cannot say: who made the bytes (the first name by name order is not the first by time); what origin holds now.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
