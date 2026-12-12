@@ -3,6 +3,14 @@ Written 11:50:45 PM MT, Dec 11 2026, by the table's second builder. Every
 number MINE, NOT CAST by the first table. Headset: UNKNOWN against
 every second and mm. Labels: MEASURED (the command is given or the
 print named), STATED (whose word), NOT READ.
+MENDED 12:30:40 AM MT, Dec 12 (the lead's B6853 (1), (3), (4)): the words on
+what Form A's mm is, in sections 2 and 3; the count of section 4 (17
+ticks at 53836, not 18); section 6, the close. No other number moved.
+WHAT THE mm OF A POSE IS, HERE AND IN MY PAGE b6820.3.page.paper.txt:
+it lies between two places of the SAME HAND (Sal's left hold as posed
+for a tick gone by, and as he was drawn on that tick). It is NO GAP OF
+A HAND TO A CARD, and the posed hold is never drawn (draw.ts 1854-1856
+on cc4f98b7).
 
 1 THE THING ITSELF
  Branch twentyone/scratch-w-b6760-on-0743, tip fb4b3b9c, two commits on
@@ -34,6 +42,7 @@ print named), STATED (whose word), NOT READ.
   734 and 1,136 ticks asked. The top: over 0.01 mm on 12 and 24 ticks,
   farthest 4.936 and 16.780 mm. The trial: over on 1 and 2 ticks,
   farthest 0.576 and 0.151 mm. Vince and Donnie 0.000 mm both ways.
+  These mm lie between two places of the same hand; no gap to a card.
  On cc4f98b7 with the row laid in (b6840.1b): npm run typecheck exit 0.
 
 3 FORM A, ITS WORDS (tests/table.thenhold.test.ts, one row)
@@ -42,14 +51,20 @@ print named), STATED (whose word), NOT READ.
  drawn". Posed by sliceThen through his built body's drawAt.
  RED on the top form on 0743e0b4 (b6840.1a): exit 1; 4.936 mm at
   53836, over on 1 of 12 ticks; 3.088 mm at 57225, over on 10 of 12.
+  Both mm lie between two places of the same hand: his hold as posed
+  and his hold as drawn. They are no gap of a hand to a card.
   It fell on the first bar; the second hold's expect was not reached.
  GREEN on fb4b3b9c (b6840.1c): 1 of 1; 0.000 mm at both, 0 ticks over.
  WHAT THE ROW IS NOT: it reads Sal's hand. It reads no card.
 
 4 WHAT (2) READ (b6840.2.cmp.txt and the eight prints beside it)
  The probe zz_cardthen, the same file on both trees, the whole scene
- drawn: the drawn place of each of the 5 cards that ask, on 18 ticks
- through the hold, to 0.001 mm.
+ drawn: the drawn place of each of the 5 cards that ask, to 0.001 mm,
+ on 18 ticks through the hold of 56479 (18 tick lines, 90 card lines)
+ and on 17 ticks through the hold of 53836 (17 and 85; ticks 53834 to
+ 53850). 60 card lines of each are on a tick the card asks. I had
+ written 18 for both; the first table's count set it right. These
+ lines hold a place and a distance and no turn.
   the hold of 56479 of seed 1987: trial against top, 0 of 114 lines
    differ; the two prints are the same to the byte.
   the hold of 53836 of seed 2: 0 of 108 lines differ; the same.
@@ -84,3 +99,25 @@ print named), STATED (whose word), NOT READ.
  Any ms bar; the film tier but for the one red row; the headset.
  The cast of the first table: none of this is cast by him by run
   (the lead's B6746 (5)).
+
+6 THE CLOSE (the lead's B6853 (4)), after B6846 (b)
+ MEASURED (b6846.b.1.seed2.cmp.txt, b6846.b.2.seed1987.cmp.txt): the
+ probe zz_nightcards, the same file on fb4b3b9c and on 0743e0b4, the
+ whole scene drawn on every tick of the whole night, the drawn place
+ (0.001 mm) and turn (5 places) of every card on every tick it asks
+ for a hold gone by, three men.
+  seed 2: 71,492 ticks, 98 holds, 6,539 lines of a card, 0 differ.
+  seed 1987: 122,309 ticks, 166 holds, 11,459 lines, 0 differ.
+  The two trees' raws are the same to the byte in both seeds. At the
+  four holds the trial mends (53836, 57225; 50045, 56479): 60 lines
+  each, 0 differ; Sal's hand as drawn to his card as drawn the same.
+ IN THE LEAD'S WORDS: on two whole nights the trial changes nothing a
+ card is drawn by; kept on scratch, not offered.
+ Nothing but a card reads the posed hold: holdLThen is called at
+ draw.ts 1879 and 1913 alone (git grep on fb4b3b9c, src).
+ Why no card moves stays STATED from my reading of the code.
+ NOT READ still: the rest of Sal as drawn (head, eyes) after the pose
+ for the tick gone by and the pose back; any night but these two.
+ Section 5's first two lines are answered for these two nights by
+ this section: a card's turn and a card's place at every hold.
+
