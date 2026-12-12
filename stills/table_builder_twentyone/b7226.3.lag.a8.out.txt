@@ -1,0 +1,27 @@
+== (a8), seeds 2, 5, 1987: 3 print(s), ways down read 49 with such a pair; pairs (tick, kept card on its way, given-up card) 2474; with a rim through 4
+ THE WAY FROM 12138, tick by tick. up = the kept cards' share; K = the kept cards' thin axis from the hand's (tick S-1), G = the given-up cards' (least to most), LAG = between a kept and a given-up card (least to most), degrees; off = the given-up card's middle off the kept card's plane, mm (least to most); far = middle to middle; X = pairs with a rim through / pairs; deep mm
+  12138 S+0  up 0.889 | K  25.1 to  25.1 | G  25.1 to  25.1 | LAG   1.4 to   1.4 | off   1.7 to  17.8 | far  14.4 to  52.4 | X  0/6  deep  0.000
+  12139 S+1  up 0.778 | K  50.3 to  50.3 | G  50.3 to  50.3 | LAG   0.0 to   0.0 | off   1.0 to  23.6 | far  32.6 to  65.1 | X  0/6  deep  0.000
+  12140 S+2  up 0.778 | K  50.3 to  50.3 | G  50.3 to  50.3 | LAG   0.0 to   0.0 | off   0.2 to  19.9 | far  13.4 to  43.9 | X  0/6  deep  0.000
+  12141 S+3  up 0.667 | K  75.4 to  75.4 | G  75.4 to  75.4 | LAG   1.1 to   1.1 | off   4.3 to  22.3 | far  18.0 to  34.2 | X  0/6  deep  0.000
+  12142 S+4  up 0.556 | K 100.6 to 100.6 | G 100.6 to 100.6 | LAG   0.0 to   0.0 | off   7.9 to  31.4 | far  25.2 to  35.8 | X  0/6  deep  0.000
+  12143 S+5  up 0.444 | K 100.6 to 100.6 | G 100.6 to 100.6 | LAG   0.0 to   0.0 | off  17.4 to  36.9 | far  29.9 to  43.7 | X  0/6  deep  0.000
+  12144 S+6  up 0.444 | K 100.6 to 100.6 | G 100.6 to 100.6 | LAG   0.0 to   0.0 | off  10.6 to  27.9 | far  25.5 to  52.7 | X  0/6  deep  0.000
+  12145 S+7  up 0.333 | K 100.6 to 100.6 | G 100.6 to 100.6 | LAG   0.0 to   0.0 | off  20.3 to  33.6 | far  31.1 to  55.7 | X  0/6  deep  0.000
+  12146 S+8  up 0.222 | K 100.6 to 100.6 | G 100.6 to 100.6 | LAG   0.0 to   0.0 | off  29.9 to  39.3 | far  37.0 to  58.5 | X  0/6  deep  0.000
+ BY LAG, all ways down: lag degrees: pairs, with a rim through, the deepest mm
+     0 to 0.5 :  1726 pairs, through    0, deepest  0.000
+   0.5 to 3   :   748 pairs, through    4, deepest  0.661
+ BY TICK AFTER S, all ways down: S+k: pairs, with a rim through, deepest mm, LAG least to most; of the pairs through, the least LAG
+  S+0 :  274 pairs, through    0, deepest  0.000, LAG   0.8 to   1.4
+  S+1 :  274 pairs, through    4, deepest  0.661, LAG   0.0 to   1.4; through at LAG   0.8 and over; not through at LAG up to   1.4
+  S+2 :  274 pairs, through    0, deepest  0.000, LAG   0.0 to   1.1
+  S+3 :  274 pairs, through    0, deepest  0.000, LAG   1.1 to   1.1
+  S+4 :  274 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+5 :  274 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+6 :  266 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+7 :  243 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+8 :  186 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+9 :  123 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+  S+10:   12 pairs, through    0, deepest  0.000, LAG   0.0 to   0.0
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

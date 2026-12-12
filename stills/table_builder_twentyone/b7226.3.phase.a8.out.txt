@@ -1,0 +1,22 @@
+== (a8), seeds 2, 3, 5, 1987: G lines of the ways down 6068; W the most 29.181
+ S+0 to S+4 (the kept cards' fold: their share 1 to 0.556): 846 lines; W the most 25.936 (seed 3, tick 14121, card.17, S+4); over 26: 0; over 25.75: 7; over 20: 621
+ S+5 and after: 5222 lines; W the most 29.181 (seed 2, tick 12149, card.15, S+11); over 26: 40; over 25.75: 45; over 20: 173
+ lines with W over 25.75: 52, on S+4 to S+11; with X read 19: X the most 25.18
+ by S+k: lines, W the most, W the middle, X the most (where read)
+  S+-1:   31 lines, W most 13.319, middle 12.592; X most   nan of 0
+  S+0 :  163 lines, W most 25.210, middle 25.158; X most  13.3 of 31
+  S+1 :  163 lines, W most 25.444, middle 25.158; X most  25.1 of 163
+  S+2 :  163 lines, W most 25.651, middle 25.158; X most  25.1 of 163
+  S+3 :  163 lines, W most 25.558, middle 25.168; X most  25.1 of 163
+  S+4 :  163 lines, W most 25.936, middle 25.338; X most  25.2 of 163
+  S+5 :  163 lines, W most 22.679, middle  7.995; X most   0.0 of 163
+  S+6 :  163 lines, W most 25.334, middle  5.793; X most   0.0 of 160
+  S+7 :  163 lines, W most 24.406, middle  6.761; X most   0.0 of 148
+  S+8 :  163 lines, W most 27.321, middle 14.964; X most   0.0 of 110
+  S+9 :  163 lines, W most 28.257, middle 13.866; X most   0.0 of 68
+  S+10:  163 lines, W most 28.676, middle 12.616; X most   0.0 of 53
+  S+11:  163 lines, W most 29.181, middle 10.474; X most   0.0 of 47
+  S+12:  163 lines, W most  8.846, middle  2.535; X most   0.0 of 36
+  S+13:  163 lines, W most 10.692, middle  2.041; X most   0.0 of 27
+  S+14:  163 lines, W most 10.170, middle  0.507; X most   nan of 0
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

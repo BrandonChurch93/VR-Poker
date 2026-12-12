@@ -1,0 +1,34 @@
+#!/usr/bin/env python3
+# B7226 (3): COUNTED from prints already made, no start, no make. The probe's G lines (the whole turn W of a
+# given-up card as drawn from the tick before, degrees) of every way DOWN, by the tick after the way's first (S+k),
+# with the turn X of the card's thin axis from the tick before (its O lines) where both ticks have one.
+#   python3 b7226.3.phase.py.txt "<name>=<stem>[,<stem>...]"
+import glob, math, re, sys
+name, stems = sys.argv[1].split("=", 1)
+ang = lambda a, b: math.degrees(math.acos(max(-1.0, min(1.0, sum(x * y for x, y in zip(a, b))))))
+rows = []
+for stem in stems.split(","):
+    for f in sorted(glob.glob(stem + ".donnie.down.S*.out.txt")):
+        S = int(re.search(r"\.S(\d+)\.out", f)[1]); O = {}; G = []
+        for l in open(f):
+            m = re.match(r"ZZP O (\d+) (\S+) seat .*? axis (\S+) (\S+) (\S+) ", l)
+            if m: O[(int(m[1]), m[2])] = tuple(map(float, m.group(3, 4, 5))); continue
+            m = re.match(r"ZZP G (\d+) (\S+) .* turn (\S+) degrees", l)
+            if m: G.append((int(m[1]), m[2], float(m[3])))
+        for t, c, w in G:
+            x = ang(O[(t, c)], O[(t - 1, c)]) if (t, c) in O and (t - 1, c) in O else None
+            rows.append((t - S, w, x, t, c, stem.split(".seed")[1].split(".")[0]))
+print(f"== {name}: G lines of the ways down {len(rows)}; W the most {max(r[1] for r in rows):.3f}")
+for lab, sel in (("S+0 to S+4 (the kept cards' fold: their share 1 to 0.556)", lambda k: k <= 4), ("S+5 and after", lambda k: k >= 5)):
+    v = [r for r in rows if sel(r[0])]; m = max(v, key=lambda r: r[1])
+    print(f" {lab}: {len(v)} lines; W the most {m[1]:.3f} (seed {m[5]}, tick {m[3]}, {m[4]}, S+{m[0]}); over 26: {sum(1 for r in v if r[1] > 26)}; over 25.75: {sum(1 for r in v if r[1] > 25.75)}; over 20: {sum(1 for r in v if r[1] > 20)}")
+big = [r for r in rows if r[1] > 25.75]
+if big:
+    xs = [r[2] for r in big if r[2] is not None]
+    print(f" lines with W over 25.75: {len(big)}, on S+{min(r[0] for r in big)} to S+{max(r[0] for r in big)}; with X read {len(xs)}: X the most {max(xs) if xs else 0:.2f}")
+print(" by S+k: lines, W the most, W the middle, X the most (where read)")
+for k in sorted({r[0] for r in rows}):
+    if k > 14: break
+    v = sorted(r[1] for r in rows if r[0] == k); xs = [r[2] for r in rows if r[0] == k and r[2] is not None]
+    print(f"  S+{k:<2}: {len(v):>4} lines, W most {v[-1]:6.3f}, middle {v[len(v) // 2]:6.3f}; X most {max(xs) if xs else float('nan'):5.1f} of {len(xs)}")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")

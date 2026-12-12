@@ -1,0 +1,130 @@
+B7226 (3): WHAT THE TRIAL (a8) TRADES, AND WHETHER A SMALLER TURN
+A STEP WOULD KEEP THE CROSSINGS. On paper: no make, no start.
+The table's second builder, 3:13 PM MT, Dec 12, 2026 (clock read).
+Every number is MEASURED by me from prints of the probe zz_tipnot
+(sha256 b6f0a9ad) unless marked FORECAST, which is my guess by a
+model and no measure of a tree. NOT CAST by the first table.
+Headset: UNKNOWN against every number. Nothing is called MET or
+NOT MET. (a8) is 72216020, scratch; the top is 0743e0b4.
+
+1. WHAT IS TRADED (seeds 2 | 3 | 5 | 1987; Donnie, every way)
+ a kept card's rim through a card he gave up, or the other way
+ (ordered pairs on a tick):
+   the top  245 | 452 | 388 | 514    on 38 | 75 | 66 | 89 ticks
+   (a8)       2 |   2 |   2 |   4    on  1 |  1 |  1 |  2 ticks
+   deepest, the top 30.622 | 28.502 | 30.461 | 30.103 mm
+            (a8)     0.642 |  0.652 |  0.661 |  0.650 mm
+ the largest whole turn of a given-up card in one step, degrees:
+   the top  18.544 | not read | 18.544 | 17.072
+   (a8)     29.181 | 28.676   | 29.181 | 28.676    none over 30
+ (seed 2 on the top is new by B7226 (1): 18.544 at tick 50982,
+ card.47, S+17, on its path; the top's seed 3 print is of the
+ probe's older form, with no such line.)
+ Under the limit of 30: the top 11.456 and over; (a8) 0.819.
+
+2. WHERE (a8)'S TURN IS (b7226.3.phase.a8.out.txt; ways down of
+ the four nights, 6,068 lines; S = the way's first tick)
+ The kept cards fold from his hand in 4 steps that go, over by
+ S+4 at the latest (on a tick his body steps the way stands):
+ their thin axis turns 19.76 to 25.18 degrees a step that goes
+ (360 steps; the top's prints of seeds 2, 5, 1987). That is the
+ row's own rule in src/scenes/table/cards.ts (WAY_TURN_DEGREES
+ 26; the way takes 9 steps that go), not (a8)'s.
+ (a8) gives a given-up card the lesser of its own share of its
+ way and the kept cards' share of theirs, so:
+  S+0 to S+4, THE FOLD: 846 lines; the whole turn at the most
+   25.936 (seed 3, tick 14121, card.17, S+4); over 26: 0. The
+   thin axis turns 25.1 to 25.2 with the kept cards'.
+  S+5 and after: 5,222 lines; over 26: 40; the most 29.181 (S+11).
+   On every one of them read, the thin axis turns 0.0: the card
+   lies as the kept cards lie and SPINS about its own thin axis
+   with them, and its path's own turn is beside that (the whole
+   turn where the spin stands, card.15 of the way from 12138:
+   4.5 at S+6 and 6.0 at S+10, ticks his body steps; 4.0 at
+   S+12, the kept cards' way over).
+ So the 29.181 | 28.676 is not in the fold. It is the spin after
+ it. The top on the same step (12149, card.15): 13.681.
+
+3. WHERE THE TOP'S CROSSINGS ARE (b7226.3.lag.top.out.txt; seeds
+ 2, 5, 1987; 2,474 pairs of a kept card on its way and a given-up
+ card on a tick; LAG = the angle between their thin axes)
+ pairs with a rim through, by tick: S+0 110, S+1 111, S+2 128,
+ S+3 142, S+4 108, S+5 29, S+6 7, S+7 and after 0 (of 564).
+ On the top the given-up card folds 12.6 to 13.4 a step, every
+ tick, so it lags the kept cards: LAG at the most 13.3, 26.4,
+ 39.7, 27.8, 41.1, 29.1, 17.3, 5.1 on S+0 to S+7, then 0.0.
+ On (a8) the LAG is 0.0 to 1.4 on every pair (the print's three
+ places give about 1.5 degrees near 0) and 4 pairs are through,
+ all on S+1, 0.661 mm at the deepest (seeds 2, 5, 1987: 8 as
+ ordered pairs); the top has those too.
+ The given-up card's middle off the kept card's plane, the same
+ on both trees (its place is not changed by (a8)): least 0.0 to
+ 0.8 mm on S+0 to S+5; 9.0 mm and over from S+6; middle 10.4 mm
+ at S+0, 26.5 at S+5, 39.1 at S+8.
+
+4. FORECAST: A SMALLER TURN A STEP IN THE FOLD (S+0 to S+4)
+ does NOT keep the crossings, by my model. The kept cards fold
+ 25.2 a step; a given-up card held to C degrees a step falls
+ behind them, and behind is where the top's crossings are.
+ Model (b7226.3.cap.py.txt, its head says it whole): the card
+ follows the kept cards' fold but no more than C a step; a
+ crossing the top has stands if the lag left is over the lag at
+ which that crossing closes, by a lever of 54.7 mm (LOW), of the
+ shortest that crossing allows (HIGH), or half way (MID).
+ FORECAST crossings, seeds 2 | 5 | 1987 (seed 3 not read):
+   C a step   LOW              MID              HIGH        lag
+   25.2+        2 |   2 |   4    2 |   2 |   4    2 |   2 |   4   0.0
+   24           2 |   2 |   4    4 |   2 |   7  202 | 307 | 403   3.5
+   22          16 |   9 |  13   35 |  29 |  46  202 | 307 | 403   9.5
+   20          36 |  32 |  48   78 |  97 | 135  202 | 307 | 403  15.5
+   18          75 |  87 | 133  111 | 154 | 222  237 | 353 | 456  21.5
+   16.8       101 | 131 | 180  148 | 208 | 293  237 | 353 | 456  25.1
+   15         171 | 241 | 328  210 | 282 | 374  245 | 388 | 502  30.5
+   13         240 | 365 | 466  241 | 374 | 481  245 | 388 | 514  36.5
+ (lag = the most the card falls behind, degrees.) The model's own
+ check: at C 13, about the top's own pace, it gives 240 to 245 |
+ 365 to 388 | 466 to 514 where the top has 245 | 388 | 514.
+ My guess is the MID column. And such a cap buys nothing against
+ the limit of 30 while the spin stays: the 29.181 is not here.
+ What the model leaves out: a crossing the top does not have;
+ his hand; the path's own turn.
+
+5. FORECAST: A SMALLER TURN A STEP AFTER THE FOLD (from S+5)
+ DOES keep the crossings, by my reckoning: 2 | 2 | 2 | 4 as now.
+ Why: from S+5 the given-up card's plane lies as the kept cards'
+ (LAG 0.0) and a spin about its own thin axis leaves its plane
+ where it is. Two planes that lie alike do not cross, whatever
+ the spin of either. From S+6 they are 9.0 mm and more apart
+ (at S+5 the least is 0.8 mm: alike, but near).
+ The top bears it out one way: there the given-up card still
+ lags by up to 17.3 degrees at S+6 and 5.1 at S+7, and 7 pairs
+ are through at S+6, none of 564 from S+7.
+ What it would buy, FORECAST: the top spins a given-up card at
+ the pace of the card's own way on its path, and its whole turn
+ there is 13.720 at the most to S+13 on seed 2 and 18.544 |
+ 18.544 | 17.072 over a night (seeds 2 | 5 | 1987). With the
+ spin at that pace after the fold, the night's largest whole
+ turn would be the fold's: 25.9 to 26.0 (25.936 now, over the
+ four nights), 4.0 to 4.1 under the limit of 30 where (a8) has
+ 0.819 | 1.324. Under about 25.2 it cannot go while the given-up
+ cards fold with the kept ones: that is the kept cards' own turn
+ a step, by the row's rule.
+ How I guess it would be made (NOT MADE): the given-up card's
+ share follows the kept cards' down to the fold's end (5 of 9 of
+ the way) and no lower; it stands there until its own share has
+ come down to it (its own way is longer: 18 ticks for the way
+ from 12138, reckoned from the top's fold of 8 ticks, 4 of 9 of
+ it) and goes on by its own. No step of a share is then larger
+ than either rule's.
+ NOT KNOWN, and not forecast: how the slower spin sits beside
+ the kept cards' spin to an eye (the two would spin apart for
+ some ticks); whether the path's own turn tilts the plane on
+ some way of a night I have not read; the hand.
+
+6. IN ONE LINE
+ (a8) trades 243 | 450 | 386 | 510 crossings away for a largest
+ one-step turn 0.819 | 1.324 under the limit. FORECAST: a cap in
+ the fold gives the crossings back (MID: 78 | 97 | 135 at 20 a
+ step); a cap on the spin after the fold keeps them at 2 | 2 |
+ 2 | 4 and brings the largest turn to about 25.9. Neither is
+ made. Nothing here is offered, joined or laid.

@@ -1,0 +1,61 @@
+#!/usr/bin/env python3
+# B7226 (2): ONE sheet by lot for the blind readers, from pictures already made (no start, no draw).
+# NO LABEL, NO WORD AND NO MARK IS DRAWN IN THE PICTURE: a grey ground and the cells alone. THIS TOOL HOLDS NO
+# KEY and prints none: every lot is drawn when it runs, from the system's own chance (secrets.SystemRandom), and
+# is written to the key paper alone (its path is the second word of the command). It is run ONCE.
+#   python3 lot7226.py <out png> <key paper>
+# The pictures: the one game run (seed 2, the list read), the 14 steps 12138 to 12151, from the player's seat,
+# rough tier, 2,720 x 1,530 px, of two trees (in the key paper: which).
+# The sheet: three bands one under the other, a wider grey strip between bands; the order of the bands by lot.
+#   one band: steps 12138 to 12144, seven cells a row, the two trees one over the other, which is over by lot;
+#   one band: steps 12145 to 12151, the same, by a lot of its own;
+#   one band: ONE row shown TWICE (the same pictures): which seven steps and which tree, each by lot.
+# A cell: ONE box, the same for every picture, cut at drawn size: no pixel scaled, none changed. The box is
+# reckoned, not chosen by eye: the bounds of every pixel that differs between the two trees on the 14 steps
+# (x 1496..2105, y 619..797: the bounds 1496, 619, 2106, 798 of b7204.3.differ.out.txt, right and bottom one
+# past the last) with 100 px more on each side.
+import sys, hashlib, secrets, subprocess
+from PIL import Image
+R = secrets.SystemRandom()
+GAP = 12; BAND = 72; GREY = (96, 96, 96)
+BOX = (1496 - 100, 619 - 100, 2106 + 100, 798 + 100)   # left, top, one past the right, one past the bottom
+TREES = {"the top 0743e0b4": lambda t: f"/home/user/stills/{'b7031' if t <= 12144 else 'b7204'}/strip.t{t}.w12138.0743e0b4.rough.png",
+         "(a8) 72216020": lambda t: f"/home/user/stills/b7204/strip.t{t}.w12138.72216020.rough.png"}
+NAMES = list(TREES); SPANS = {"12138 to 12144": range(12138, 12145), "12145 to 12151": range(12145, 12152)}
+def cell(name, t):
+    im = Image.open(TREES[name](t)).convert("RGB")
+    if im.size != (2720, 1530): sys.exit(f"a picture is not 2,720 x 1,530 px: step {t}")
+    return im.crop(BOX)
+cw, ch = BOX[2] - BOX[0], BOX[3] - BOX[1]
+bands = []
+for span in SPANS:
+    o = NAMES[:]; R.shuffle(o); bands.append((span, o, "the two trees"))
+cs = R.choice(list(SPANS)); ct = R.choice(NAMES); bands.append((cs, [ct, ct], "THE SAME ROW TWICE"))
+R.shuffle(bands)
+W = 7 * cw + 8 * GAP; BH = 2 * ch + 3 * GAP; H = 3 * BH + 2 * BAND
+out = Image.new("RGB", (W, H), GREY); laid = []; key = []
+for b, (span, order, kind) in enumerate(bands):
+    y0 = b * (BH + BAND)
+    key.append(f" band {b + 1} from the top (y {y0} to {y0 + BH - 1}): steps {span}, left to right; {kind}")
+    for r, name in enumerate(order):
+        y = y0 + GAP + r * (ch + GAP)
+        key.append(f"   row {r + 1} of the band (y {y} to {y + ch - 1}): {name}")
+        for i, t in enumerate(SPANS[span]):
+            x = GAP + i * (cw + GAP); c = cell(name, t); out.paste(c, (x, y)); laid.append((x, y, name, t))
+out.save(sys.argv[1], optimize=True)
+back = Image.open(sys.argv[1]).convert("RGB")
+same = sum(1 for x, y, name, t in laid if back.crop((x, y, x + cw, y + ch)).tobytes() == cell(name, t).tobytes())
+sha = hashlib.sha256(open(sys.argv[1], "rb").read()).hexdigest()
+me = hashlib.sha256(open(sys.argv[0], "rb").read()).hexdigest()
+now = subprocess.run("TZ=America/Boise date '+%-I:%M:%S %p'", shell=True, capture_output=True, text=True).stdout.strip()
+with open(sys.argv[2], "w") as k:
+    k.write("B7226 (2): THE KEY of the sheet by lot. NOT FOR A READER.\n")
+    k.write(f"Written by the tool lot7226.py when it drew the lots, {now} MT,\nDec 12, 2026 (the tool read the clock). The tool ran once.\n")
+    k.write(f"sheet: {sys.argv[1].split('/')[-1]}\n {W} x {H} px\n sha256 {sha}\n")
+    k.write(f"tool: lot7226.py sha256\n {me}\n")
+    k.write(f"cell: the box x {BOX[0]}..{BOX[2] - 1}, y {BOX[1]}..{BOX[3] - 1} of each picture, {cw} x {ch} px,\n drawn size; seven cells a row; grey between, {GAP} px; {BAND} px between bands\n")
+    k.write("\n".join(key) + "\n")
+    k.write(f"cells read back from the sheet equal to their picture's box: {same} of {len(laid)}\n")
+print(f"OUT {sys.argv[1]} {W}x{H} px sha256 {sha}")
+print(f"BOX x {BOX[0]}..{BOX[2] - 1}, y {BOX[1]}..{BOX[3] - 1}: a cell {cw} x {ch} px; cells laid {len(laid)}; read back equal to their picture's box: {same} of {len(laid)}")
+print(f"KEY written to {sys.argv[2]} (not printed here); tool sha256 {me}")

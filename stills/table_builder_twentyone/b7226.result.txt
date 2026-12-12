@@ -1,0 +1,103 @@
+B7226: RESULT. The table's second builder, 3:14 PM MT, Dec 12, 2026
+(clock read). Every number is MEASURED by me (the command is
+beside it) unless marked. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+MISSES
+ None of mine known by this paper. No forecast fell.
+
+GUARD
+ g1. B7226 says "your 2:36 PM mail": my paper has it at 2:35 PM.
+ g2. "the joined top 0743e0b4" is my paper's "the top". The same.
+
+(1) THE ONE START: made once, not stopped, no second.
+ bash /tmp/b7226.sh top2   (b7226.sh.txt; pushed before, 8d826312)
+ The probe zz_tipnot as it is (sha256 b6f0a9ad), ZZ_SEED=2
+ ZZ_MEN=Donnie, on the top 0743e0b4, bound 135 s.
+ START 3:02:58 PM, END 3:03:50 PM: 52 s by the wall; EXIT 0;
+ Tests 1 passed (1). Available column 7,167 MB at the start, the
+ least 6,646 MB, 7,165 MB at the end. Free on / 9,037 MB at the
+ start, 9,033 MB at the end. After it: home tree, 0 changes, no
+ probe left in tests, nothing running.
+ Forecast f1 to f8 (b7226.forecast.txt): all eight held.
+  f2 40 to 62 s: 52. f3 least 6,500 to 6,750 MB: 6,646.
+  f4 disk less by 3 to 12 MB: 4. f5 45 way files, 1 ways file.
+  f6 the top's crossings as my 9:13 AM print: 245 on 38 ticks,
+     deepest 30.622 mm; two given-up cards 25. The same.
+  f7 the largest whole turn of a given-up card in a step, the
+     night: 16.5 to 19.5 forecast; 18.544 (tick 50982, card.47,
+     S+17, on its path); over 30: 0 of 1,077 lines.
+     python3 b7161.1.given.py.txt b7226.1.tipnot.seed2.0743e0b4
+  f8 steps 12139 to 12144: card.11 12.583 to 12.727, card.15
+     11.942 to 12.470, card.16 13.319 to 13.439; no step before
+     12146 with all three under 1.
+ The 14 steps side by side, whole turn of card.11 / .15 / .16
+ (b7226.1.bycard.out.txt):
+   step   the top                  (a8)
+   12138  12.583 11.942 13.319     25.166 25.210 25.158
+   12139  12.583 11.942 13.319     25.166 25.210 25.158
+   12140  12.583 11.942 13.319      0.015  0.000  0.005
+   12141  12.631 12.126 13.343     25.227 25.464 25.180
+   12142  12.664 12.245 13.372     25.286 25.691 25.224
+   12143  12.697 12.363 13.406      8.470 17.506  5.442
+   12144  12.727 12.470 13.439      2.370  4.542  2.745
+   12145  12.752 12.557  8.044     11.447 23.214  8.960
+   12146   6.040  9.823  5.357     12.971 26.134 10.827
+   12147   6.662 12.470  6.167     14.079 28.257 12.263
+   12148   7.077 13.264  6.749      3.126  5.992  3.961
+   12149   7.283 13.681  7.103     14.561 29.181 13.194
+   12150   7.282 13.720  7.228      2.083  3.993  3.024
+   12151   7.072 13.382  7.125      1.250  2.396  2.160
+   the sum 142.6  173.9  141.3     171.2  242.8  163.3
+ Way for way, the two trees on seed 2:
+ b7226.1.table.seed2.top.a8.out.txt (the same counts as my 1:1x
+ PM table had from the older print).
+
+(2) THE SHEET BY LOT, by file, no start. Made once.
+ python3 lot7226.py <out png> <key paper>   (lot7226.py.txt,
+ sha256 13efa290f9b4a06b68cd7c2c5bd6d0a485316f6279905ab64fa4af80
+ 806c77fd)
+ b7226.2.sheet.bylot.1x.png, 5,766 x 2,526 px, 4,643,478 bytes
+ sha256 67cf8536fddd6325dfc9f7de8bcdad91fd1cf10f5dac2e823e444ab4
+ 779a7a10
+ Three bands, the order of the bands by lot. Each band two rows
+ of seven cells, the seven steps left to right. In two bands the
+ two trees one over the other, which is over by a lot of each
+ band's own; in one band the same row twice (which steps and
+ which tree by lot). A cell is one box of the picture, the same
+ for all, at drawn size, no pixel scaled: x 1396..2205, y
+ 519..897 (810 x 379 px), reckoned: the bounds of every pixel
+ that differs between the trees on the 14 steps, and 100 px more
+ on each side. Cells read back from the sheet equal to their
+ picture's box: 42 of 42. No label, word or mark is drawn; the
+ file holds no text chunk; its name tells no tree.
+ STATED from my own look: it opens; three bands, 42 cells, a
+ grey ground. I write nothing on how it reads.
+ The lots are from the system's own chance. The tool prints no
+ key. THE KEY IS NOT IN THIS PAPER, not on this branch and not
+ in any mail: it is in a paper of its own, on a branch of its
+ own (said in the mail). I have not read the key and I send the
+ sheet to no reader.
+ CAUTION: the open sheet b7204.3 and the pictures, named by
+ tree, lie on this branch beside it.
+
+(3) THE PAPER: b7226.3.paper.txt (no make, no start). In short:
+ (a8) trades 243 | 450 | 386 | 510 crossings away (seeds 2 | 3 |
+ 5 | 1987) for a largest one-step turn 0.819 | 1.324 under the
+ limit of 30. The 29.181 | 28.676 is not in the fold (S+0 to
+ S+4: 25.936 at the most, 0 over 26) but in the spin after it
+ (40 lines over 26, the thin axis still on every one).
+ FORECAST, my model, no measure: a cap in the fold gives the
+ crossings back (at 20 a step 36 to 202 | 32 to 307 | 48 to 403,
+ my guess 78 | 97 | 135; seeds 2 | 5 | 1987); a cap on the spin
+ after the fold keeps them at 2 | 2 | 2 | 4 and brings the
+ largest turn to about 25.9. Neither is made.
+ Tools and prints: b7226.3.lag.py.txt, .phase.py.txt, .cap.py.txt,
+ .off.py.txt and their .out.txt files.
+
+STANDING
+ (a8) 72216020 and all built on it stay scratch: not offered,
+ not joined, nothing laid. 0ec9a052 as it was. No test, record,
+ pin or limit touched; no src line; no second start; nothing
+ sent to an owner, the joiner, a reader or the men's builder.
+ Heartbeats inside the turn: 3:02:07 PM and 3:12:10 PM.

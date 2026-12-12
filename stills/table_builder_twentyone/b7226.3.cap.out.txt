@@ -1,0 +1,13 @@
+cap C a step | seed    2: LOW MID HIGH | seed    5: LOW MID HIGH | seed 1987: LOW MID HIGH | most LAG
+          26 |               2   2    2 |               2   2    2 |               4   4    4 |   0.0
+        25.2 |               2   2    2 |               2   2    2 |               4   4    4 |   0.0
+          24 |               2   4  202 |               2   2  307 |               4   7  403 |   3.5
+          22 |              16  35  202 |               9  29  307 |              13  46  403 |   9.5
+          20 |              36  78  202 |              32  97  307 |              48 135  403 |  15.5
+          18 |              75 111  237 |              87 154  353 |             133 222  456 |  21.5
+        16.8 |             101 148  237 |             131 208  353 |             180 293  456 |  25.1
+          15 |             171 210  245 |             241 282  388 |             328 374  502 |  30.5
+          13 |             240 241  245 |             365 374  388 |             466 481  514 |  36.5
+the top's own crossings of this kind read: seed 2 245, seed 5 388, seed 1987 514
+the kept cards' fold a step that goes, over all ways down read: 19.76 to 25.18 degrees (360 steps)
+A FORECAST BY THE SECOND TABLE'S BUILDER'S MODEL, not a measure of a tree. NOT CAST by the first table. Headset: UNKNOWN.
