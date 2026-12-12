@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7152/mk_b7152.py", line 10, in <module>
+    for w in ("s4of", "ask7", "allFive", "base4", "halving", "d7"): assert w not in src, w
+                                                                           ^^^^^^^^^^^^
+AssertionError: halving

@@ -2,12 +2,15 @@
 # mk_b7152.py (B7152 (4); WORDS_b7152.md pushed first): a maker. BY CONTENT it writes beside itself ldraw_b7152.mjs from b7138/kdraw_b7138.mjs
 # (its lines 697 and 716 changed, three head lines set in) and chain_b7152.sh from b7138/chain_b7138.sh (names, folders, head words).
 # It starts no page and reads no number.
+# Its first run (out/mk_1.out) ended at its own assert, exit 1, nothing written: it asked that the word "halving" not stand in the old drawer, and
+# it stands there (in other reads' words; not as a key under `outs`). The word is taken out of the assert. Nothing else changed.
+# Its second run (out/mk_2.out) ended the same way at "d7": the old drawer's name dd7 holds it. That word is taken out too. Nothing else changed.
 import hashlib, os
 here = os.path.dirname(os.path.abspath(__file__)); sha = lambda s: hashlib.sha256(s.encode("utf-8")).hexdigest()[:16]; OLD = os.path.join(here, "..", "b7138")
 def rep(s, a, b, k):
     assert s.count(a) == k, (a, s.count(a), k); return s.replace(a, b)
 src = open(os.path.join(OLD, "kdraw_b7138.mjs"), encoding="utf-8").read(); L = src.split("\n")
-for w in ("s4of", "ask7", "allFive", "base4", "halving", "d7"): assert w not in src, w
+for w in ("s4of", "ask7", "allFive", "base4"): assert w not in src, w
 BIS = ('{ const s4of = (o) => (o && o.depth && o.depth.bySample ? o.depth.bySample[3].metresBeforeTheEye[4] : null), base4 = s4of(dr.out), rounds = []; '
     'const five = await page.evaluate(() => { const g = window.__b6374.head.geometry, ix = g.index, key = Object.keys(g.attributes).find((n) => /^_?part$/i.test(n)), pa = g.attributes[key], got = []; if (!ix || !pa) return null; '
     'for (let t = 0; 3 * t + 2 < ix.count; t++) if (Math.round(pa.getX(ix.getX(3 * t))) === 5 && Math.round(pa.getX(ix.getX(3 * t + 1))) === 5 && Math.round(pa.getX(ix.getX(3 * t + 2))) === 5) got.push(t); return got; }); '
