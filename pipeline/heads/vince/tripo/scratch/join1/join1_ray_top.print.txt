@@ -1,0 +1,20 @@
+capped: root 2196 MB, /dev/shm 3735 MB, memory 6947 MB free, 7:59:41 PM
+join1_ray.py | root free at the start: 2195 MB (no run under 1,640 MB), /dev/shm 3734 MB
+the standing film head public/assets/men/vince-head.film.glb: rows 28273, triangles 50600 | the joining triangles by the rule of join1_make.py: 87 (the words: 87): YES | materials of the file that say doubleSided: 0 of 3
+######## (a) THE POSE: /tmp/vh/pw/laugh.film.json, tick None | the head's world: determinant of its turning part 0.999999 | the fourth draw's own line of weights at seat tick 60 (tick 1260): the greatest difference of a weight from the laugh still's: 0.0001 over 22 names
+   CONTROL: the seat px of four rows by this pose against the page's own read in the fourth draw: row 1689 here 617.79, 285.76, the page 617.79, 285.76, apart 0.00 px; row 1767 here 582.75, 325.05, the page 582.75, 325.05, apart 0.00 px; row 1776 here 586.21, 345.89, the page 586.21, 345.89, apart 0.00 px; row 1870 here 585.51, 294.99, the page 585.51, 294.99, apart 0.01 px | the greatest distance 0.01 px (forecast: within 1.5 px)
+   the px that differ between draw 3 and draw 4 at seat tick 60 outside the mouth's box: 25, in x 604..613, y 440..445 (the block, 60 px)
+   triangles of the list with an area over 0: 50596 of 50600; joining triangles with an area over 0: 87 of 87 | points on a joining triangle: 66
+   for scale: the rows of "head" lie 1.044 to 1.382 m from the eye and at a world height of 1.125 to 1.510 m; its rows drawn at the seat in x 584..633 below y 400: 90 rows, to y 408.7, 1.108 to 1.238 m from the eye
+######## (c) THE LIGHT VINCE'S TOP LIGHT (its place by file) at -0.760, 2.510, 0.000 | rays 5742 (87 triangles by 66 points less those of no area) | the points lie 1.272 to 1.326 m from the light | the angle of a ray from the light's aim: 4.58 to 7.21 degrees (the cone's half angle by config/look.json: 16)
+   BACKS ALONE: rays whose own joining triangle casts: 3168 of 5742 | of all rays, a joining triangle is the NEAREST caster of "head": 128 = 2.2 of 100 | NO OTHER caster of "head" on the ray: 90 = 1.6 of 100, on 4 of the 87 triangles
+   ANY FACING: rays whose own joining triangle casts: 5742 of 5742 | of all rays, a joining triangle is the NEAREST caster of "head": 0 = 0.0 of 100 | NO OTHER caster of "head" on the ray: 0 = 0.0 of 100, on 0 of the 87 triangles
+   (d) VINCE'S TOP LIGHT (its place by file), BACKS ALONE: rays with no other caster of "head": 90, carried on to 1.65 m from the light; the steps of all these rays lie in the seat's picture in x 595..617, y 362..532
+      of the 25 px that differ outside the box, px that hold a step of such a ray: 12 | rays that cross at least one of those px: 48 | the steps inside those px: world height 1.051 to 1.062 m, distance from the eye 1.105 to 1.118 m
+      for a like count: px that hold a step in the block x 604..613, y 440..445: 33 of 60 | in the same block 12 px to the left: 0 | 12 px to the right: 0
+      the px that hold a step, with the count of rays: 604, 440: 6; 604, 441: 6; 605, 440: 6; 605, 441: 10; 605, 442: 11; 606, 440: 30; 606, 441: 30; 606, 442: 26; 606, 443: 24; 606, 444: 21; 610, 441: 6; 610, 442: 1
+   (d) VINCE'S TOP LIGHT (its place by file), ANY FACING: rays with no other caster of "head": 0, carried on to 1.65 m from the light; no step in the picture
+      of the 25 px that differ outside the box, px that hold a step of such a ray: 0 | rays that cross at least one of those px: 0 | the steps inside those px: world height none m, distance from the eye none m
+      for a like count: px that hold a step in the block x 604..613, y 440..445: 0 of 60 | in the same block 12 px to the left: 0 | 12 px to the right: 0
+ended in 3.2 s | root free 2195 MB, /dev/shm 3734 MB
+capped: exit 0
