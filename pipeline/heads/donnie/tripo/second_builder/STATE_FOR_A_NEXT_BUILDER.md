@@ -4363,3 +4363,12 @@ head.rough.glb of /tmp/w/j3), not the rough of record 0ede6f9a.
 Copies of the seat's two stills go to the lead by mail. I hold no
 still of ticks 71 and 100 of E3.04. Next: B7157 (3): the change in
 words and the forecast, pushed before the ONE make under /tmp.
+
+## The change in words and the forecast pushed, 12:41 PM MT Dec 12 (B7157 (3); item 258)
+
+Item 258 (both papers). Scratch maker /tmp/b7157/normals_into_shapes.
+scratch_copy.py (09d5b2e8; a text copy in my folder); the stills'
+tool stills_normals_trial.tool.mjs (35ed9da5). Neither run yet.
+Next: ONE make (two runs, rough and film, onto scratch copies of
+the join's fitted pair) under /tmp/b7157; then ONE start, wall
+330 s under timeout 360; then px sums, items, mail by 1:05 PM.

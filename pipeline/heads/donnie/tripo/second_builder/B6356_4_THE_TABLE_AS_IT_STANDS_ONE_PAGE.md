@@ -6261,6 +6261,75 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing fitted, offered or laid; no set picked.
   Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+258. Added 12:41 PM MT Dec 12: B7157 (3), the change in words and the forecast,
+  pushed before the ONE make; scratch alone.
+  B7157 (3): THE CHANGE IN WORDS AND THE FORECAST, pushed before
+  the ONE make. Scratch alone; nothing placed; no head file of
+  record, src line or limit changed. Free on / 2,891 MB.
+  MISSES FIRST. (a) The ruling's "ONE start under a minute" is
+  my paper's word for HIS READER's start (items 254 (1), 235
+  (b)), not for a page's stills: 12 stills of the page cannot
+  be drawn in a minute (item 252: four stills, 63.2 s). MY
+  BOUND for this start is a wall of 330 s under timeout 360;
+  said in the mail under the Guard. (b) My sums (reads OK to
+  OR) read the lips' box on the heads of record; this make is
+  on the join's fitted pair over the whole skin: not summed
+  before.
+  THE ONE CHANGE, in words. In the first builder's maker
+  normals_into_shapes.py a shape's row at a skin point is the
+  rest normal turned as that shape alone turns the surface,
+  less the rest normal, kept where the turn is over 5 degrees.
+  THE CHANGE: rows stand on the 12 shapes of the join's laugh
+  alone (his own --shapes), and at every skin point the join's
+  laugh (hold 1, jaw 1) moves and where a row stands, the
+  REMAINDER (what that face's surface wants, less the rest
+  normal, less the face's weights times his rows) is added to
+  the rows standing there, each taking its share by the size of
+  its part (its weight in the face times its length) over its
+  weight: so the page's sum at the join's face is the surface's
+  own normal. At rest no normal changes.
+  THE INPUT: scratch copies of the join's fitted pair, the
+  files the page draws (item 257: rough 6d6ee6fb, film
+  db9ba1f1), so the px that differ are the normals' alone.
+  Needed by that input, not proposed: the skin is read by the
+  file's own _PART, mark 0 (a fitted file holds no TIER.json).
+  THE MAKER: /tmp/b7157/normals_into_shapes.scratch_copy.py
+  (09d5b2e8; 31 lines differ from his by diff; a text copy is
+  in my folder; py_compile exit 0; not run). His file as
+  committed is not changed. ONE make of the pair is two runs of
+  it, rough and film, written under /tmp/b7157.
+  THE START: stills_normals_trial.tool.mjs (35ed9da5; node
+  --check exit 0; not run). Two pages side by side, STANDING
+  and SCRATCH (the browser's own request for the head file is
+  answered with the scratch file; the tree is not changed);
+  the seat's own view; seed 2 ticks 21644 and 21659 (F1.33's
+  tick 176, the whole face by item 256), seed 5 tick 58348;
+  rough, then film: 12 stills, kept under /tmp, not committed.
+  FORECAST (by head; none by command):
+  - NM1: the make: exit 0 twice, under 30 s in all; bytes added
+    under 150,000 rough and under 300,000 film.
+  - NM2: by the maker's own sum at the join's face over the
+    skin the face moves: mean off under no rows 10 to 20
+    degrees on both; with the remainder shared under 3.
+  - NM3: the start: exit 0, 12 stills, 200 to 330 s; the
+    standing pages are answered with 6d6ee6fb and db9ba1f1, the
+    scratch pages with the scratch files.
+  - NM4: each pair's two nights are the same at every tick.
+  - NM5: rough, px over 8 of 255 in Lum: 1,000 to 12,000 in
+    each still, all within 20 px of item 252's box of his face
+    (x 1544 to 1869, y 200 to 492); greatest 25 to 110.
+  - NM6: they lie about the mouth and on the cheeks under the
+    eyes; none over 8 above the brows.
+  - NM7: film: each count within twice or half the rough's.
+  - NM8: at tick 21659 more px over 8 than at 21644, by under
+    20 in 100.
+  - NM9: free on / falls by 45 to 70 MB.
+  A RED, at which I stop and mail: the make fails; a scratch
+  page is not answered with the scratch file; a pair's nights
+  differ; px over 8 lie outside his head.
+  Nothing placed, offered or laid; no set picked.
+  Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
