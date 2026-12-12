@@ -4168,3 +4168,25 @@ before): rows summed by weight do not make the turned face's
 normal where two shapes move one point. This calls nothing
 MET; nothing said of how it looks; nothing made.
 Forecasts in all: 315 cells, 72 not held, 4 not judged.
+
+## WRONG WORD 57, and a read to part two causes: FORECAST (6:31 PM MT)
+
+WRONG WORD 57: in the part just above I wrote "rows summed by
+weight do not make the turned face's normal where two shapes
+move one point". That is a cause, and it was not read: the
+jaw stood at 0.749, not 1, and a row summed at a part weight
+is a second cause the read did not part from the first.
+MEASURED there are the counts alone. The cause is UNKNOWN
+until the read below. Pushed at a303b2dba; set right here.
+Sought first by content: no record of mine or his holds
+jawOpen alone at 0.749, nor a viseme with jawOpen at 1 (my
+record holds jawOpen alone at 0.6: 372 over 10 on ecafd11e,
+24 on the scratch). The read, my sum of 45b5fd76c, not
+changed, film ecafd11e, ON PAPER, no file made: (a) jawOpen
+alone at 0.749, rows jawOpen; (b) viseme_U at 1 with jawOpen
+at 1, rows both; (c) viseme_nn at 1 with jawOpen at 1, rows
+both. The faces of (b) and (c) are MY CHOICE and no face the
+page is known to play. Forecast:
+- JW1: (a) under 60 of the box's 799 over 10 degrees off.
+- JW2: (b) over 150 (with the jaw at 0.749: 295).
+- JW3: (c) over 20 (with the jaw at 0.749: 44).
