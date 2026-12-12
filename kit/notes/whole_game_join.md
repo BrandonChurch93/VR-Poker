@@ -7443,3 +7443,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 11:47:50, 11:51:06, 11:54:22, 11:57:38 AM, 12:00:53 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Not yet printed (a grep of the printed list, 1 file, 0 lines): tests/faces.head.vince (10 rows on the list), tests/men.pacestep (2), tests/men.headdrawn, the two body-wholestep files. No mail in since 11:35 AM.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 12:17:50 PM MT Dec 12; root free 1,696 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 212 files of 728 printed (begun 9:16:00 AM); files with failed rows 7; failed rows 13. Last three printed: tests/room.tier-and-rebuild.test.ts (6 tests) 6069ms;tests/table.far.test.ts (5 tests) 6294ms;tests/table.stackband.test.ts (7 tests) 5734ms;
+- The script's own last line: 12:17:07 PM MT root 1697 MB files printed 207 load 1.52 1.71 1.59
+- MEASURED watch reads 12:04:35, 12:07:51, 12:11:07, 12:14:23, 12:17:38 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Third reader (STATED, low 12:04 PM; high 12:14 PM): his nights on 07307998 ENDED: 30 files each alone, 11:08:55 AM to 12:13:51 PM; 30 of 30 exit 0; 215 rows, 215 passed, 0 failed; against his each-alone read of 0743e0b4 all 215 rows by name carry the same state; none called MET. (The placer's two rows are among his 215 green; on my machine the same file read 2 green, 1 red on 07307998.) His unit group (728 files each alone) began 12:13:51 PM; end about 4:55 PM; whole ended about 5:05 PM. No red to answer. Nothing asked.
+- This push is beside the unit whole.
