@@ -1,0 +1,39 @@
+B7150 (1): FORECAST, PUSHED BEFORE ANY START
+The table's second builder, 12:22 PM MT, Dec 12, 2026 (clock read).
+Every number is a forecast, mine. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+WHAT. tests/table.carryfan.test.ts alone, one start at a time,
+bound 68 s, no retry of any (runner b7150.sh.txt):
+ bash /tmp/b7150.sh top   on the top 0743e0b4e5e8990add0835022de
+                          9bcdd1b7c9ec5
+ bash /tmp/b7150.sh a2    on (a2) at 90 mm 0e336246904e881fc7d75
+                          d46e3565d44185d94cc
+ bash /tmp/b7150.sh a     on (a) 3bb48983e99a15f6be28fe35f3eae66
+                          bbf65a757, ONLY if the top is green
+                          and (a2) is red
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+ tests/table.carryfan.test.ts
+
+FORECAST, the top 0743e0b4
+ EXIT 0, 2 passed (2), 7 to 11 s by the wall. Least available
+ 6,650 to 6,800 MB. Basis: the bowed way is not in the top (the
+ top to (a4) is draw.ts alone, 92 lines in, 2 out, all of the
+ trials). LESS SURE than the next: my last green is on another
+ tree (b504a118, Dec 11), and src/scenes/table changed between.
+
+FORECAST, (a2) at 90 mm 0e336246
+ EXIT 1, 2 failed (2), 7 to 11 s. The check: its line 117. The
+ first step, in both rows: "Donnie fold.0@8: card.5 is 0.250 of
+ its way from row to hand, mm: expected 28.424070361340434 to
+ be less than 0.01", the same number as on (a4) to the last
+ place: (a4) adds no line that touches a place.
+
+FORECAST, (a) 3bb48983, if it is started
+ EXIT 1, 2 failed (2), 7 to 11 s. Line 117; Donnie fold.0@8,
+ card.5 at 0.250 of its way; 20 to 45 mm (another number: (a)
+ bows each card by itself round a ball of 100 mm).
+
+A fallen forecast is written before any further start. No bar
+set; nothing called MET or NOT MET by me; no test of record
+written, changed or reworded; no limit moved.
