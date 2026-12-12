@@ -1,0 +1,53 @@
+// The chin, the vest and the wings at his cards, all in the chest's own rest space (where the morph is written).
+import * as THREE from "three";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { joinFromDisk } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+const man = await joinFromDisk("film", config as never);
+seatSal(man, config);
+const mesh = (n: string) => { let f: THREE.Mesh | null = null; man.root.traverse((o) => { if ((o as THREE.Mesh).isMesh && o.name === n) f = o as THREE.Mesh; }); return f! as THREE.SkinnedMesh; };
+const head = mesh("head"), shirt = mesh("sal_shirt"), vest = mesh("sal_waistcoat"), jacket = mesh("sal_jacket"), tie = mesh("sal_tie");
+const pose = (name: string, step: number) => {
+  const world = emptyWorld(config, config.seed); world.tick = 6000; const s = world.men.Sal;
+  s.lookPoint = [0, 0.74, -0.30]; s.lookFromPoint = [0, 0.74, -0.30]; s.lookSince = 0;
+  man.drawAt(world, 6000, { play: { name, step } }); man.root.updateMatrixWorld(true);
+};
+const chestInv = () => { const sk = shirt.skeleton; const i = sk.bones.findIndex((b) => b.name === "chest"); return new THREE.Matrix4().multiplyMatrices(sk.bones[i]!.matrixWorld, sk.boneInverses[i]!).multiply(shirt.bindMatrix).invert(); };
+const skinned = (m: THREE.SkinnedMesh, inv: THREE.Matrix4, keep?: (i: number) => boolean) => {
+  const pos = m.geometry.getAttribute("position"); const out: number[] = []; const v = new THREE.Vector3();
+  const mp = m.geometry.morphAttributes.position; const infl = m.morphTargetInfluences;
+  for (let i = 0; i < pos.count; i++) { if (keep && !keep(i)) continue; v.fromBufferAttribute(pos, i);
+    if (mp && infl) for (let k = 0; k < mp.length; k++) if (infl[k]) v.addScaledVector(new THREE.Vector3().fromBufferAttribute(mp[k]!, i), infl[k]!);
+    if (m.isSkinnedMesh) { m.applyBoneTransform(i, v); } v.applyMatrix4(m.matrixWorld).applyMatrix4(inv); out.push(v.x, v.y, v.z); }
+  return out;
+};
+const grid = (pts: number[], a: 0 | 1 | 2, b: 0 | 1 | 2, c: 0 | 1 | 2, ar: number[], br: number[], pick: "min" | "max", title: string) => {
+  console.log(title); const names = "xyz";
+  console.log(`  ${names[b]}\\${names[a]} ` + ar.map((v) => v.toFixed(2).padStart(6)).join(""));
+  for (const bv of br) { let line = `  ${bv.toFixed(2).padStart(5)} `; for (const av of ar) { let best = pick === "min" ? Infinity : -Infinity;
+      for (let k = 0; k < pts.length; k += 3) { if (Math.abs(pts[k + a]! - av) <= 0.01 && Math.abs(pts[k + b]! - bv) <= 0.01) best = pick === "min" ? Math.min(best, pts[k + c]!) : Math.max(best, pts[k + c]!); }
+      line += (Number.isFinite(best) ? best.toFixed(3) : "  .  ").padStart(6); } console.log(line); }
+};
+const name = process.argv[2] ?? "sal.action.look-at-his-cards.2"; const step = Number(process.argv[3] ?? 20);
+pose(name, step);
+const inv = chestInv();
+console.log(name, step, "collarYield", shirt.morphTargetInfluences![shirt.morphTargetDictionary!.collarYield!]);
+const hp = head.geometry.getAttribute("position");
+const H = skinned(head, inv, (i) => hp.getY(i) < 0.0);
+const xs = [0, 0.02, 0.04, 0.06, 0.08, 0.10, 0.12, 0.14, 0.16], zs = [0.30, 0.28, 0.26, 0.24, 0.22, 0.20, 0.18, 0.16, 0.14, 0.12, 0.10], ys = [1.08, 1.06, 1.04, 1.02, 1.00, 0.98, 0.96, 0.94, 0.92, 0.90, 0.88, 0.86];
+grid(H, 0, 2, 1, xs, zs, "min", "HEAD lowest y over (x, z)");
+grid(H, 0, 1, 2, xs, ys, "max", "HEAD frontmost z over (x, y)");
+grid(skinned(vest, inv), 0, 1, 2, xs, ys, "max", "VEST frontmost z over (x, y)");
+grid(skinned(jacket, inv), 0, 1, 2, xs, ys, "max", "JACKET frontmost z over (x, y)");
+grid(skinned(tie, inv), 0, 1, 2, xs, ys, "max", "TIE frontmost z over (x, y), as yielded");
+const sp = shirt.geometry.getAttribute("position");
+const d = shirt.geometry.morphAttributes.position![shirt.morphTargetDictionary!.collarYield!]!;
+const wing: number[] = [], yoke: number[] = [], wingRest: number[] = [];
+const all = skinned(shirt, inv);
+for (let i = 0; i < sp.count; i++) { const moved = Math.hypot(d.getX(i), d.getY(i), d.getZ(i)) > 1e-6; if (!moved) continue; const isYoke = Math.abs(d.getX(i)) < 1e-6 && sp.getY(i) < 1.06 ; (isYoke ? yoke : wing).push(all[i * 3]!, all[i * 3 + 1]!, all[i * 3 + 2]!); if (!isYoke) wingRest.push(sp.getX(i), sp.getY(i), sp.getZ(i)); }
+grid(wingRest, 0, 1, 2, xs, ys, "max", "WING at rest, frontmost z over (x, y)");
+grid(wingRest, 0, 1, 2, xs, ys, "min", "WING at rest, rearmost z over (x, y)");
+grid(wing, 0, 1, 2, xs, ys, "max", "WING as yielded (aa), frontmost z over (x, y)");
+grid(yoke, 0, 1, 2, xs, ys, "max", "YOKE as yielded (aa), frontmost z over (x, y)");
+process.exit(0);

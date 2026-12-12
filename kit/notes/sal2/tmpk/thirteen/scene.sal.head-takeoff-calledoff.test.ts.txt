@@ -1,0 +1,153 @@
+// B3208 (3) (the lead, Dec 7, 2026, 9:42 PM MT): A TAKE-OFF CALLED OFF BEFORE THE TOUCH. A row red by name; no mend yet.
+//
+// When world.shop.takeOff goes back to null before Sal's hand has touched the thing (the take-off's first 48
+// ticks), the drawer runs his reach backward from where the hand is to its rest, and his trunk's lean with it
+// (src/scenes/sal/built/takeoff.ts, the tracker's `rewind`). The drawer keeps that from draw to draw; the world
+// does not say it, so the sum (./headdrawn.ts, `takeOffLeanAt`) does not carry it: from the tick the take-off is
+// called off the sum has him upright while he is drawn leaning.
+//
+// THE ROW, the bar of tests/scene.sal.head-takeoff.test.ts: night.later seed 1987, the clippers bought on tick 30,
+// the bought thing named for the take-off after 600 ticks and the take-off called off at its age CALLED_OFF_AGE
+// (before the touch at 48); on every tick from there until the reach has run back (CALLED_OFF_AGE ticks), both
+// tiers, drawn as the game draws, world.men.Sal.headDrawn.p stands within 10 mm of the middle of the box of the
+// drawn head's skin. The ticks before the call and the 60 ticks after the run back are read beside it, no bar.
+import { describe, expect, it } from "vitest";
+import * as THREE from "three";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { Inputs, InputSource, World } from "../src/core/world";
+import { scriptedHands } from "../src/hands/sources/scripted";
+import { tablePort } from "../src/hands/table-port";
+import { readTheList } from "../src/sound/testing/listread";
+import { headBoxOf } from "../src/scenes/sal/built/headsteps.tool";
+import { seatSal, type BuiltSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const WITHIN_M = 0.01;
+const BUY_ON_TICK = 30;
+const NAMED_AFTER_TICKS = 600;
+const CALLED_OFF_AGE = 40;
+const AFTER_TICKS = 60;
+const mm = (m: number): string => (m * 1000).toFixed(1);
+
+/** The middle of the box of this man's head's skin (the skirt left out) in the head root's own axes; the man on his seat. */
+const boxMiddleOf = (man: BuiltSal): THREE.Vector3 => {
+  const box = headBoxOf(man);
+  man.root.updateMatrixWorld(true);
+  const room = new THREE.Vector3(
+    box.middleOwn[0],
+    box.middleOwn[1],
+    box.middleOwn[2],
+  ).applyMatrix4(man.body.head.matrixWorld);
+  const own = man.head.root.worldToLocal(room);
+  seatSal(man, config);
+  return own;
+};
+interface Part {
+  ticks: number;
+  far: number;
+  farTick: number;
+  over: number;
+  sum: number;
+  unread: number;
+}
+const part = (): Part => ({
+  ticks: 0,
+  far: 0,
+  farTick: 0,
+  over: 0,
+  sum: 0,
+  unread: 0,
+});
+const said = (p: Part): string =>
+  `${p.ticks} ticks, most ${mm(p.far)} mm (tick ${p.farTick}), mean ${mm(p.ticks ? p.sum / p.ticks : 0)} mm, over ${WITHIN_M * 1000} mm on ${p.over}`;
+
+describe.skipIf(!builtOnDisk("rough") || !builtOnDisk("film"))(
+  "B3208 (3): Sal's head as drawn while a take-off called off before the touch runs back (night.later, seed 1987, the clippers bought on tick 30, named for the take-off after 600 ticks, called off at age 40)",
+  () => {
+    for (const tier of ["rough", "film"] as const) {
+      it(`${tier}: within 10 mm of the drawn skin's middle on every tick of the reach run back`, async () => {
+        await readTheList();
+        const man = await joinFromDisk(tier);
+        try {
+          // The game's draw.
+          man.stepped = false;
+          const own = boxMiddleOf(man);
+          const night = startNight({ preset: "night.later", seed: 1987 });
+          const world = night.engine.world as World;
+          const hands = scriptedHands(
+            config,
+            tablePort,
+            night.engine.ctx.random,
+            [],
+          ) as unknown as { at(tick: number, w: Readonly<World>): Inputs };
+          let n = 0;
+          night.setSource({
+            name: "scripted",
+            gripBlend: 1,
+            at(tick: number, w: Readonly<World>): Inputs {
+              const inputs = hands.at(tick, w);
+              if (n === BUY_ON_TICK) inputs.presses.push("shop.buy:clippers");
+              n++;
+              return inputs;
+            },
+          } as unknown as InputSource);
+          for (let i = 0; i < NAMED_AFTER_TICKS; i++) night.engine.step(1);
+          const thing = world.things.list.find(
+            (t) => typeof t.data?.bought === "string" && t.where === "table",
+          );
+          expect(thing, "the bought thing lies on the table").toBeDefined();
+          const since = world.tick + 1;
+          const named = { thing: thing!.id, since };
+          const before = part();
+          const back = part();
+          const after = part();
+          const drawn = new THREE.Vector3();
+          for (let i = 0; i < 2 * CALLED_OFF_AGE + AFTER_TICKS; i++) {
+            night.engine.step(1);
+            const age = world.tick - since;
+            (world.shop as { takeOff: unknown }).takeOff =
+              age < CALLED_OFF_AGE ? { ...named } : null;
+            man.drawAt(world as never, world.tick);
+            man.root.updateMatrixWorld(true);
+            drawn.copy(own).applyMatrix4(man.head.root.matrixWorld);
+            const into =
+              age < CALLED_OFF_AGE
+                ? before
+                : age < 2 * CALLED_OFF_AGE
+                  ? back
+                  : after;
+            into.ticks++;
+            const p = world.men.Sal.headDrawn?.p;
+            if (!p) into.unread++;
+            else {
+              const d = Math.hypot(
+                p[0] - drawn.x,
+                p[1] - drawn.y,
+                p[2] - drawn.z,
+              );
+              into.sum += d;
+              if (d > into.far) [into.far, into.farTick] = [d, age];
+              if (d > WITHIN_M) into.over++;
+            }
+          }
+          console.log(
+            `B3208 (3) ${tier}: world.men.Sal.headDrawn.p from the drawn skin's middle (ticks said by their age, the thing named on tick ${since}, the take-off called off at age ${CALLED_OFF_AGE}, the thing ${thing!.where === "table" ? "still on the table" : `"${thing!.where}"`}): BEFORE THE CALL ${said(before)}; WHILE THE REACH RUNS BACK ${said(back)}; on the ${AFTER_TICKS} ticks after it: ${said(after)}`,
+          );
+          expect(thing!.where, "the thing was not taken").toBe("table");
+          expect(back.ticks, "ticks of the run back").toBe(CALLED_OFF_AGE);
+          expect(
+            before.unread + back.unread + after.unread,
+            "ticks the head was not read",
+          ).toBe(0);
+          expect(
+            back.over,
+            `${tier}: ticks of the reach run back the read is over ${WITHIN_M * 1000} mm from the drawn skin's middle (most ${mm(back.far)} mm at age ${back.farTick})`,
+          ).toBe(0);
+        } finally {
+          man.dispose();
+        }
+      }, 300_000);
+    }
+  },
+);

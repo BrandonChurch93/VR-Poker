@@ -1,0 +1,25 @@
+  it("B4129 & B4153 (1): at rest the collar's wings stand beside his jaw with the jaw before them, close and from the seat on both tiers (collar px over face skin at most 0.02; upright run at least 0.30 W left, 0.24 W right)", async () => {
+    const got: Partial<Record<"rough" | "film", JawSide>> = {};
+    for (const tier of ["rough", "film"] as const) {
+      const read = await jawSideOf(tier);
+      got[tier] = read;
+      for (const view of ["close", "seat"] as const) {
+        const r = read.views[view];
+        console.log(
+          `MEASURED B4129 ${tier} ${view}: ${read.wings} wings, ${r.collarPx} collar px, W ${r.widthPx} px; over face px (head at or over height ${FACE_FROM[tier]}, collar not drawn) ${r.overFacePx} = ${(r.overFacePx / Math.max(1, r.collarPx)).toFixed(3)}; over head px at any height ${r.overHeadPx} = ${(r.overHeadPx / Math.max(1, r.collarPx)).toFixed(3)} (a print); upright run beside the jaw ${r.runLeft.toFixed(3)} W left, ${r.runRight.toFixed(3)} W right`,
+        );
+      }
+    }
+    for (const tier of ["rough", "film"] as const) {
+      const read = got[tier]!;
+      expect(read.wings, `${tier}: wings found among the cloth's islands`).toBe(COLLAR_WINGS_ASKED);
+      for (const view of ["close", "seat"] as const) {
+        const r = read.views[view];
+        expect(r.collarPx, `${tier} ${view}: collar px in view`).toBeGreaterThan(0);
+        expect(r.overFacePx / r.collarPx, `${tier} ${view}: collar px over face skin, share of ${r.collarPx}`).toBeLessThanOrEqual(COLLAR_OVER_FACE_MOST);
+        expect(r.runLeft, `${tier} ${view}: upright run beside the jaw, left, in W`).toBeGreaterThanOrEqual(JAW_RUN_LEFT_LEAST);
+        expect(r.runRight, `${tier} ${view}: upright run beside the jaw, right, in W`).toBeGreaterThanOrEqual(JAW_RUN_RIGHT_LEAST);
+      }
+    }
+  }, 240_000);
+

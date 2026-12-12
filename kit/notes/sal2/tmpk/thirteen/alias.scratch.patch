@@ -1,0 +1,27 @@
+diff --git a/src/scenes/sal/built/serve.ts b/src/scenes/sal/built/serve.ts
+index f3fa80c5a..984b4d942 100644
+--- a/src/scenes/sal/built/serve.ts
++++ b/src/scenes/sal/built/serve.ts
+@@ -1729,7 +1729,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
+         if (gw < 1 - 1e-4) {
+           for (let j = 0; j < 3; j++) {
+             const b = chain.bones[j];
+-            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion, gw);
++            if (b) b.quaternion.slerpQuaternions(chain.savedQ[j]!, b.quaternion.clone(), gw); // SCRATCH
+           }
+         }
+       }
+@@ -2532,9 +2532,10 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
+     refreshFrom = root;
+     if (w < 0.15) {
+       const qBlend = clamp(w / 0.15, 0, 1);
+-      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion, qBlend);
+-      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion, qBlend);
+-      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion, qBlend);
++      // SCRATCH: slerpQuaternions(a, this, t) copies a into this first, so the solved turn was lost; keep it.
++      arm.upper.quaternion.slerpQuaternions(_savedUpper, arm.upper.quaternion.clone(), qBlend);
++      arm.fore.quaternion.slerpQuaternions(_savedFore, arm.fore.quaternion.clone(), qBlend);
++      arm.hand.quaternion.slerpQuaternions(_savedHand, arm.hand.quaternion.clone(), qBlend);
+       if (afterWristGuard) afterWristGuard();
+       root.updateMatrixWorld(true);
+     }

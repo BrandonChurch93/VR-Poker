@@ -1,0 +1,32 @@
+// B4129, B4138 & B4153 (1): THE COLLAR BESIDE HIS JAW. The copy of V1 shows the collar's wings standing beside the jaw
+// with the jaw before them. The two readers of sheet m291 (the lead's B4129): the copy's upright run beside the jaw is
+// 0.42 W left and 0.32 W right (W the collar's whole width), as it stood 0.14 to 0.19; a first trial of the form
+// reached the run, and its upper edge lay over the jaw's side (0.12 to 0.21 of its px were face skin).
+// The row is read in Node from the built files of the tree: the man alone as drawn at tick 0, by a depth raster of his
+// meshes (each px's first surface, the materials' sides kept) from two eyes, the close camera of the readers' sheet
+// (768 x 768) and the seat's eye as the page sets it at tick 0 (1280 x 960, 70 degrees).
+//   The collar is the two wings: the islands of the cloth mesh (rough sal_body, film sal_shirt; islands by a shared
+//   place of the file) that are cream, whose lowest point lies at 0.92 to 0.96 m of the file, whose highest lies at or
+//   over 1.05 m and that are under 0.2 m wide. The row asks 2 of them on each tier.
+//   THE COUNT (the lead's B4153 (1)): of the collar's px in view, the share that are face px with the collar not
+//   drawn, at most 0.02. A face px is a px of the mesh "head" at or over the head-file height FACE_FROM (0 at the
+//   file's lowest point, 1 at its highest). The height's source: the neck under the standing collar is the head's own
+//   mesh, so head px at any height cannot be the count (MEASURED on 7a376865, rough, close: 0.391 of the collar's px
+//   as it stands); the neck's px under the standing collar lie at heights 0.388 to 0.435 on rough (0.388 to 0.439 on
+//   film, 8 px at or over 0.436), so the face begins just over them. The share at any height is printed beside it.
+//   THE RUN (the readers' rule): the collar's upper edge is its top px in view of each column; of the columns whose
+//   edge lies within 0.03 W of a head px in view, (lowest - highest edge row + 1) / W, left and right of the middle of
+//   the collar's box in the picture; at least 0.30 W left and 0.24 W right.
+const JAW_VIEWS = {
+  close: { eye: [0, 1.25, 0.9], aim: [0.03, 1.16, -0.58], fov: 30, w: 768, h: 768 },
+  seat: { eye: [0, 1.2, 0.9], aim: [0, 1.0246, -0.0845], fov: 70, w: 1280, h: 960 },
+} as const;
+const FACE_FROM: Record<"rough" | "film", number> = { rough: 0.436, film: 0.436 };
+const COLLAR_OVER_FACE_MOST = 0.02;
+const JAW_RUN_LEFT_LEAST = 0.30;
+const JAW_RUN_RIGHT_LEAST = 0.24;
+const RUN_NEAR_W = 0.03;
+const WING_LOW_M = [0.92, 0.96] as const;
+const WING_HIGH_FROM_M = 1.05;
+const WING_WIDE_UNDER_M = 0.2;
+const COLLAR_WINGS_ASKED = 2;

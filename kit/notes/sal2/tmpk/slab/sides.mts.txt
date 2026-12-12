@@ -1,0 +1,14 @@
+import * as THREE from "three";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { seenMeshes } from "/home/user/workspace/vr/tests/scene.sal.seen";
+import { wearWorld } from "/home/user/workspace/vr/src/scenes/sal/built/wear";
+for (const tier of ["film", "rough"] as const) {
+  const paths = builtPaths(tier);
+  const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: () => null } } as any);
+  seatSal(man, config); wearWorld(man.root, tier);
+  console.log(tier, seenMeshes(man, tier).map((m) => `${m.mesh.name}:${m.frontOnly ? "front" : "two"}:${((Array.isArray(m.mesh.material) ? m.mesh.material[0] : m.mesh.material) as any).name}`).join(" "));
+}

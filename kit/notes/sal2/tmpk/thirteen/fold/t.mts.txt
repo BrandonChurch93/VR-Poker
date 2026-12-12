@@ -1,0 +1,3 @@
+import { joinFromDisk } from "/home/user/workspace/vr/src/scenes/sal/built/testing.ts";
+const man: any = await joinFromDisk("film"); const c = man.clips.get("sal.action.fold.1");
+console.log(c.steps, Object.keys(c.tracks[0]), c.tracks.slice(0,4).map((t: any) => JSON.stringify(t, (k, v) => (ArrayBuffer.isView(v) ? `[${(v as any).length}]` : v)).slice(0, 200)));

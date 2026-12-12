@@ -1,0 +1,49 @@
+// lab: the row's eight views as kind maps. FACES_BODY_DIR=<dir> FACES_HEAD_DIR=public/assets/men npx tsx views.mts <out> [tiers]
+import * as THREE from "three";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+import { wearWorld } from "/home/user/workspace/vr/src/scenes/sal/built/wear";
+import { seeSal, seenMeshes } from "/home/user/workspace/vr/tests/scene.sal.seen";
+const out = process.argv[2]!; mkdirSync(out, { recursive: true });
+const tiers = (process.argv[3] ?? "film,rough").split(",") as ("film" | "rough")[];
+const W = 640, H = 480, NEAR_FOV = 26.3;
+const besideNeckLeft = (x: number, y: number, z: number): boolean => x >= 0.03 && x <= 0.21 && y >= 0.99 && y <= 1.15 && z >= -0.03 && z <= 0.25;
+for (const tier of tiers) {
+  const laughPerf: any = { v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600, timing: { from: "test", checked: true }, curves: { jawOpen: Math.round(0.55 * 255) }, marks: [], accents: [], mood: [], words: [], looks: [], steps: { hz: 15, per: 4, picks: [] } };
+  const paths = builtPaths(tier);
+  const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: (id: string) => (id === "TEST.LAUGH" ? laughPerf : null) } } as any);
+  seatSal(man, config); wearWorld(man.root, tier);
+  const meshes = seenMeshes(man, tier);
+  const eye = VIEW_FROM_SEAT.from;
+  const cam = new THREE.PerspectiveCamera(NEAR_FOV, W / H, 0.05, 20);
+  const neck = new THREE.Vector3();
+  const info: any = { meshes: meshes.map((m) => m.mesh.name) };
+  for (const name of ["rest", "turn", "cards", "laugh"] as const) {
+    const world = emptyWorld(config, config.seed); world.tick = 6000; const s: any = world.men.Sal;
+    const look = (p: readonly [number, number, number]): void => { s.lookPoint = [p[0], p[1], p[2]]; s.lookFromPoint = [p[0], p[1], p[2]]; s.lookSince = 0; };
+    look(eye); let play: any;
+    if (name === "turn") look([-1.35, 1.25, 0.9]);
+    if (name === "cards") { play = { name: "sal.action.look-at-his-cards.2", step: 20 }; look([0, 0.74, -0.30]); }
+    if (name === "laugh") { play = { name: "sal.action.laugh.1", step: 5 }; s.lineId = "TEST.LAUGH"; s.lastLineId = "TEST.LAUGH"; s.lineSince = 5990; s.lineUntil = 6600; }
+    man.drawAt(world, world.tick, { play }); man.root.updateMatrixWorld(true);
+    man.root.getObjectByName("neck")!.getWorldPosition(neck);
+    for (const view of ["near", "seat"] as const) {
+      cam.position.set(eye[0], eye[1], eye[2]); cam.fov = view === "near" ? NEAR_FOV : VIEW_FROM_SEAT.fieldOfViewDegrees; cam.lookAt(neck);
+      const zero = seeSal(meshes, cam, W, H, true, besideNeckLeft); const posed = seeSal(meshes, cam, W, H, false);
+      const k = `${tier}.${name}.${view}`;
+      writeFileSync(`${out}/${k}.kind.u8`, posed.seen.kind); writeFileSync(`${out}/${k}.zero.u8`, zero.seen.kind);
+      writeFileSync(`${out}/${k}.face.i8`, new Uint8Array(posed.seen.face.buffer)); writeFileSync(`${out}/${k}.cov.u8`, posed.seen.covered);
+      writeFileSync(`${out}/${k}.mesh.i16`, new Uint8Array(posed.seen.mesh.buffer)); writeFileSync(`${out}/${k}.tri.i32`, new Uint8Array(posed.seen.tri.buffer));
+      info[k] = zero.box;
+    }
+  }
+  for (const m of meshes) if (m.mesh.name === "head") { const g = m.mesh.geometry, ix = g.index!, p = g.getAttribute("position"); const o = new Float32Array(ix.count); for (let t = 0; t < ix.count / 3; t++) { let x = 0, y = 0, z = 0; for (let k = 0; k < 3; k++) { const i = ix.getX(t * 3 + k); x += p.getX(i) / 3; y += p.getY(i) / 3; z += p.getZ(i) / 3; } o[t * 3] = x; o[t * 3 + 1] = y; o[t * 3 + 2] = z; } writeFileSync(`${out}/${tier}.headtri.f32`, new Uint8Array(o.buffer)); }
+  writeFileSync(`${out}/${tier}.json`, JSON.stringify(info));
+  man.dispose();
+}

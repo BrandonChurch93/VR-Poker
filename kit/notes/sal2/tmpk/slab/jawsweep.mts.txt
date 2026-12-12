@@ -1,0 +1,52 @@
+// The jaw's triangles (the clearance row's own choice of points) at every step of look-at-his-cards 1..3 (jaw 0) and
+// laugh 1..3 (jaw 0.55), put into the chest bone's rest frame.  FACES_BODY_DIR=.. FACES_HEAD_DIR=.. npx tsx jawsweep.mts <out>
+import * as THREE from "three";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { posedPoints } from "/home/user/workspace/vr/tests/scene.sal.seen";
+const out = process.argv[2]!; mkdirSync(out, { recursive: true });
+const LOOK: [number, number, number] = [0, 0.74, -0.30];
+for (const tier of ["film", "rough"] as const) {
+  const laughPerf: any = { v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600, timing: { from: "test", checked: true }, curves: { jawOpen: Math.round(0.55 * 255) }, marks: [], accents: [], mood: [], words: [], looks: [], steps: { hz: 15, per: 4, picks: [] } };
+  const paths = builtPaths(tier);
+  const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: (id: string) => (id === "TEST.LAUGH" ? laughPerf : null) } } as any);
+  seatSal(man, config);
+  let head: THREE.Mesh | null = null; let sk: THREE.SkinnedMesh | null = null;
+  man.root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; let under = false; for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name === "sal_head_mount") under = true; if (under && m.name === "head") head = m; if (!under && (m as THREE.SkinnedMesh).isSkinnedMesh && (m.name === "sal_shirt" || m.name === "sal_body")) sk = m as THREE.SkinnedMesh; });
+  const bi = sk!.skeleton.bones.findIndex((b) => b.name === "chest");
+  const hPos = head!.geometry.getAttribute("position"); const jawIdx = head!.morphTargetDictionary!["jawOpen"]!; const jawAttr = head!.geometry.morphAttributes.position![jawIdx]!;
+  const isJaw = new Uint8Array(hPos.count);
+  for (let i = 0; i < hPos.count; i++) { const y = hPos.getY(i), z = hPos.getZ(i); const d = Math.hypot(jawAttr.getX(i), jawAttr.getY(i), jawAttr.getZ(i)); if (d > 0.008 && y >= -0.145 && y <= -0.055 && z >= -0.035) isJaw[i] = 1; }
+  const idx = head!.geometry.index!; const tris: number[] = [];
+  for (let t = 0; t < idx.count; t += 3) { const a = idx.getX(t), b = idx.getX(t + 1), c = idx.getX(t + 2); if (isJaw[a] && isJaw[b] && isJaw[c]) tris.push(a, b, c); }
+  const chunks: Float32Array[] = []; const names: string[] = [];
+  for (const group of [{ kind: "cards", action: "look at his cards", names: [1, 2, 3].map((n) => `sal.action.look-at-his-cards.${n}`), jaw: 0 }, { kind: "laugh", action: "laugh", names: [1, 2, 3].map((n) => `sal.action.laugh.${n}`), jaw: 0.55 }]) {
+    for (let v = 0; v < 3; v++) {
+      const clipName = group.names[v]!; const clip = man.clips.get(clipName)!;
+      const world = emptyWorld(config, 1988) as any; const s = world.men.Sal;
+      s.action = group.action; s.variant = v; s.actionSince = 0; s.actionUntil = clip.steps * 4 + 10;
+      for (const k of ["lookPoint", "lookFromPoint", "lookFromEyes", "lookFromShoulders", "lookFromStand"]) s[k] = LOOK; s.lookSince = -120;
+      if (group.jaw > 0) { s.lineId = "TEST.LAUGH"; s.lineSince = 0; s.lineUntil = clip.steps * 4 + 10; }
+      for (let st = 0; st < clip.steps; st++) {
+        man.drawAt(world, st * 4, { play: { name: clipName, step: st } });
+        if (group.jaw > 0 && head!.morphTargetInfluences) head!.morphTargetInfluences[jawIdx] = Math.max(head!.morphTargetInfluences[jawIdx] ?? 0, group.jaw);
+        man.root.updateMatrixWorld(true); sk!.skeleton.update();
+        const M = new THREE.Matrix4().multiplyMatrices(sk!.skeleton.bones[bi]!.matrixWorld, sk!.skeleton.boneInverses[bi]!);
+        const S = new THREE.Matrix4().copy(sk!.bindMatrixInverse).multiply(M).multiply(sk!.bindMatrix);
+        const toRest = new THREE.Matrix4().copy(sk!.matrixWorld).multiply(S).invert();
+        const p = posedPoints(head!, false); const o = new Float32Array(tris.length * 3); const t = new THREE.Vector3();
+        for (let k = 0; k < tris.length; k++) { const i = tris[k]! * 3; t.set(p[i]!, p[i + 1]!, p[i + 2]!).applyMatrix4(toRest); o[k * 3] = t.x; o[k * 3 + 1] = t.y; o[k * 3 + 2] = t.z; }
+        chunks.push(o); names.push(`${clipName}@${st}`);
+      }
+    }
+  }
+  const all = new Float32Array(chunks.length * tris.length * 3); chunks.forEach((c, i) => all.set(c, i * tris.length * 3));
+  writeFileSync(`${out}/${tier}.jaw.f32`, Buffer.from(all.buffer)); writeFileSync(`${out}/${tier}.jaw.json`, JSON.stringify({ tris: tris.length / 3, poses: names }));
+  console.log(tier, "jaw tris", tris.length / 3, "poses", names.length);
+  man.dispose();
+}

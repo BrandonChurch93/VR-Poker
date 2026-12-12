@@ -1,0 +1,52 @@
+// layers.mts <tier> <x0,x1,y0,y1>: at rest, near: everything on each px's ray, nearest first
+import * as THREE from "three";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+import { wearWorld } from "/home/user/workspace/vr/src/scenes/sal/built/wear";
+import { seenMeshes, posedPoints, KIND_NAMES } from "/home/user/workspace/vr/tests/scene.sal.seen";
+const tier = process.argv[2] as "film" | "rough"; const [X0, X1, Y0, Y1] = process.argv[3]!.split(",").map(Number) as [number, number, number, number];
+const view = process.argv[4] ?? "near";
+const W = 640, H = 480;
+const paths = builtPaths(tier);
+const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: () => null } } as any);
+seatSal(man, config); wearWorld(man.root, tier);
+const meshes = seenMeshes(man, tier);
+const eye = VIEW_FROM_SEAT.from; console.log('eye', eye);
+const world = emptyWorld(config, config.seed); world.tick = 6000; const s: any = world.men.Sal;
+s.lookPoint = [...eye]; s.lookFromPoint = [...eye]; s.lookSince = 0;
+man.drawAt(world, world.tick, {}); man.root.updateMatrixWorld(true);
+const neck = new THREE.Vector3(); man.root.getObjectByName("neck")!.getWorldPosition(neck);
+const cam = new THREE.PerspectiveCamera(view === "near" ? 26.3 : VIEW_FROM_SEAT.fieldOfViewDegrees, W / H, 0.05, 20); cam.position.set(eye[0], eye[1], eye[2]); cam.lookAt(neck);
+cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+const e = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse).elements;
+const hits: Record<string, { z: number; s: string }[]> = {};
+meshes.forEach((x) => {
+  const v = posedPoints(x.mesh, false); const n = v.length / 3; const rest = x.mesh.geometry.getAttribute("position");
+  const sx = new Float32Array(n), sy = new Float32Array(n), sz = new Float32Array(n);
+  for (let i = 0; i < n; i++) { const X = v[i * 3]!, Y = v[i * 3 + 1]!, Z = v[i * 3 + 2]!; const ww = e[3]! * X + e[7]! * Y + e[11]! * Z + e[15]!;
+    sx[i] = ((e[0]! * X + e[4]! * Y + e[8]! * Z + e[12]!) / ww + 1) / 2 * W; sy[i] = (1 - (e[1]! * X + e[5]! * Y + e[9]! * Z + e[13]!) / ww) / 2 * H; sz[i] = (e[2]! * X + e[6]! * Y + e[10]! * Z + e[14]!) / ww; }
+  const idx = x.mesh.geometry.index!; const nT = idx.count / 3;
+  for (let t = 0; t < nT; t++) {
+    const a = idx.getX(t * 3), b = idx.getX(t * 3 + 1), c = idx.getX(t * 3 + 2);
+    const ax = sx[a]!, ay = sy[a]!, bx = sx[b]!, by = sy[b]!, cx = sx[c]!, cy = sy[c]!;
+    if (Math.max(ax, bx, cx) < X0 || Math.min(ax, bx, cx) > X1 + 1 || Math.max(ay, by, cy) < Y0 || Math.min(ay, by, cy) > Y1 + 1) continue;
+    const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (area === 0) continue; const inv = 1 / area;
+    for (let py = Y0; py <= Y1; py++) for (let px = X0; px <= X1; px++) {
+      const qx = px + 0.5, qy = py + 0.5;
+      const w0 = ((bx - qx) * (cy - qy) - (by - qy) * (cx - qx)) * inv, w1 = ((cx - qx) * (ay - qy) - (cy - qy) * (ax - qx)) * inv, w2 = 1 - w0 - w1;
+      if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+      const z = w0 * sz[a]! + w1 * sz[b]! + w2 * sz[c]!;
+      const wx = w0 * v[a*3]! + w1 * v[b*3]! + w2 * v[c*3]!, wy = w0 * v[a*3+1]! + w1 * v[b*3+1]! + w2 * v[c*3+1]!, wz = w0 * v[a*3+2]! + w1 * v[b*3+2]! + w2 * v[c*3+2]!;
+      const rx = w0 * rest.getX(a) + w1 * rest.getX(b) + w2 * rest.getX(c), ry = w0 * rest.getY(a) + w1 * rest.getY(b) + w2 * rest.getY(c), rz = w0 * rest.getZ(a) + w1 * rest.getZ(b) + w2 * rest.getZ(c);
+      const th = Math.atan2(rx, rz + 0.025) * 180 / Math.PI, rho = Math.hypot(rx, rz + 0.025);
+      (hits[`${px},${py}`] ??= []).push({ z, s: `d${(2*0.05*20/((20.05)-z*(19.95))).toFixed(4)} ${x.mesh.name}:${KIND_NAMES[x.kinds[t]!]}${area < 0 ? "" : "(back" + (x.frontOnly ? ",culled" : "") + ")"} t${t} w(${wx.toFixed(3)},${wy.toFixed(3)},${wz.toFixed(3)}) rest(${rx.toFixed(3)},${ry.toFixed(3)},${rz.toFixed(3)}) th${th.toFixed(0)} rho${rho.toFixed(3)}` });
+    }
+  }
+});
+for (let py = Y0; py <= Y1; py++) for (let px = X0; px <= X1; px++) { const h = (hits[`${px},${py}`] ?? []).sort((a, b) => a.z - b.z); console.log(`px ${px},${py}: ` + h.slice(0, 6).map((q) => q.s).join(" | ")); }
+man.dispose();

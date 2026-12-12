@@ -1,0 +1,127 @@
+// What the eye at the seat sees first, px by px, of Sal built in Node: a depth pass over his meshes as posed (no light).
+//   FACES_BODY_DIR=<dir> FACES_HEAD_DIR=public/assets/men npx tsx /tmp/k/slab/rays.mts <out dir> [tiers]
+import * as THREE from "three";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+
+const out = process.argv[2]!; mkdirSync(out, { recursive: true });
+const tiers = (process.argv[3] ?? "film,rough").split(",") as ("rough" | "film")[];
+const W = 640, H = 480;
+const EY = VIEW_FROM_SEAT.from;
+const TURN: [number, number, number] = JSON.parse(process.env.TURN ?? "[-1.35,1.25,0.9]");
+const FRONT_ONLY: Record<string, string[]> = { film: ["sal_jacket", "sal_trousers", "head"], rough: ["sal_jacket", "sal_body", "head"] };
+
+function bake(m: THREE.Mesh, zeroShapes: boolean): Float32Array {
+  const pos = m.geometry.getAttribute("position"); const n = pos.count; const o = new Float32Array(n * 3);
+  const sk = (m as THREE.SkinnedMesh).isSkinnedMesh ? (m as THREE.SkinnedMesh) : null;
+  if (sk) sk.skeleton.update();
+  const mp = m.geometry.morphAttributes.position; const infl = m.morphTargetInfluences; const act: { a: THREE.BufferAttribute; w: number }[] = [];
+  if (mp && infl && !(zeroShapes && m.name.startsWith("sal_"))) for (let k = 0; k < mp.length; k++) if (Math.abs(infl[k] ?? 0) > 1e-6) act.push({ a: mp[k] as THREE.BufferAttribute, w: infl[k]! });
+  const v = new THREE.Vector3();
+  for (let i = 0; i < n; i++) {
+    v.fromBufferAttribute(pos, i);
+    for (const am of act) { v.x += am.a.getX(i) * am.w; v.y += am.a.getY(i) * am.w; v.z += am.a.getZ(i) * am.w; }
+    if (sk) sk.applyBoneTransform(i, v);
+    v.applyMatrix4(m.matrixWorld);
+    o[i * 3] = v.x; o[i * 3 + 1] = v.y; o[i * 3 + 2] = v.z;
+  }
+  return o;
+}
+/** Islands of a mesh: triangles joined through points at one place (welded at 0.01 mm). */
+function islandsOf(g: THREE.BufferGeometry): Int32Array {
+  const pos = g.getAttribute("position"); const idx = g.index; const nT = idx ? idx.count / 3 : pos.count / 3;
+  const key = new Map<string, number>(); const of = new Int32Array(pos.count);
+  for (let i = 0; i < pos.count; i++) { const k = `${Math.round(pos.getX(i) * 1e5)},${Math.round(pos.getY(i) * 1e5)},${Math.round(pos.getZ(i) * 1e5)}`; let w = key.get(k); if (w === undefined) { w = key.size; key.set(k, w); } of[i] = w; }
+  const par = new Int32Array(key.size); for (let i = 0; i < par.length; i++) par[i] = i;
+  const find = (a: number): number => { while (par[a] !== a) { par[a] = par[par[a]!]!; a = par[a]!; } return a; };
+  for (let t = 0; t < nT; t++) { const a = find(of[idx ? idx.getX(t * 3) : t * 3]!), b = find(of[idx ? idx.getX(t * 3 + 1) : t * 3 + 1]!), c = find(of[idx ? idx.getX(t * 3 + 2) : t * 3 + 2]!); par[b] = a; par[c] = a; }
+  const lab = new Int32Array(nT); const names = new Map<number, number>();
+  for (let t = 0; t < nT; t++) { const r = find(of[idx ? idx.getX(t * 3) : t * 3]!); let l = names.get(r); if (l === undefined) { l = names.size; names.set(r, l); } lab[t] = l; }
+  return lab;
+}
+
+for (const tier of tiers) {
+  const laughPerf: any = { v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600, timing: { from: "test", checked: true }, curves: { jawOpen: Math.round(0.55 * 255) }, marks: [], accents: [], mood: [], words: [], looks: [], steps: { hz: 15, per: 4, picks: [] } };
+  const paths = builtPaths(tier);
+  const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: (id: string) => (id === "TEST.LAUGH" ? laughPerf : null) } } as any);
+  seatSal(man, config);
+  const meshes: { m: THREE.Mesh; kind: string; front: boolean; isl: Int32Array | null }[] = [];
+  man.root.traverse((o) => {
+    const m = o as THREE.Mesh; if (!m.isMesh || !m.geometry) return;
+    let under = false; for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name === "sal_head_mount") under = true;
+    const kind = m.name === "head" && under ? "head" : under ? "onhead" : m.name;
+    meshes.push({ m, kind, front: FRONT_ONLY[tier]!.includes(m.name) && (kind === "head" || !under), isl: m.name === "sal_shirt" || m.name === "sal_body" || m.name === "sal_jacket" ? islandsOf(m.geometry) : null });
+  });
+  const meta = meshes.map((x, i) => ({ i, name: x.m.name, kind: x.kind, front: x.front, tris: (x.m.geometry.index ? x.m.geometry.index.count : x.m.geometry.getAttribute("position").count) / 3 }));
+  const cam = new THREE.PerspectiveCamera(26.3, W / H, 0.05, 20);
+  const eyes = (): THREE.Vector3 => { const h = (man as any).head; return h.eyes.left && h.eyes.right ? h.eyes.left.getWorldPosition(new THREE.Vector3()).add(h.eyes.right.getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5) : h.root.getWorldPosition(new THREE.Vector3()); };
+  const pose = (name: string): void => {
+    const world = emptyWorld(config, config.seed) as any; world.tick = 6000; const s = world.men.Sal;
+    const look = (p: number[]): void => { for (const k of ["lookPoint", "lookFromPoint"]) s[k] = [p[0], p[1], p[2]]; s.lookSince = 0; };
+    look(EY);
+    let play: { name: string; step: number } | undefined;
+    if (name === "turn") look(TURN);
+    if (name === "cards") { play = { name: "sal.action.look-at-his-cards.2", step: 20 }; look([0, 0.74, -0.30]); }
+    if (name === "laugh") { play = { name: "sal.action.laugh.1", step: 5 }; s.lineId = "TEST.LAUGH"; s.lastLineId = "TEST.LAUGH"; s.lineSince = 5990; s.lineUntil = 6600; }
+    man.drawAt(world, world.tick, { play });
+    man.root.updateMatrixWorld(true);
+  };
+  const draw = (fov: number, zeroShapes: boolean): { mesh: Int16Array; tri: Int32Array; face: Int8Array } => {
+    cam.fov = fov; cam.position.set(EY[0], EY[1], EY[2]); cam.lookAt(eyes()); cam.updateProjectionMatrix(); cam.updateMatrixWorld(true);
+    const vp = new THREE.Matrix4().multiplyMatrices(cam.projectionMatrix, cam.matrixWorldInverse); const e = vp.elements;
+    const depth = new Float32Array(W * H).fill(Infinity); const mesh = new Int16Array(W * H).fill(-1); const tri = new Int32Array(W * H).fill(-1); const face = new Int8Array(W * H);
+    meshes.forEach((x, mi) => {
+      const v = bake(x.m, zeroShapes); const n = v.length / 3; const sx = new Float32Array(n), sy = new Float32Array(n), sz = new Float32Array(n), ok = new Uint8Array(n);
+      for (let i = 0; i < n; i++) { const X = v[i * 3]!, Y = v[i * 3 + 1]!, Z = v[i * 3 + 2]!; const w = e[3]! * X + e[7]! * Y + e[11]! * Z + e[15]!; if (w <= 1e-6) continue; ok[i] = 1; sx[i] = ((e[0]! * X + e[4]! * Y + e[8]! * Z + e[12]!) / w + 1) / 2 * W; sy[i] = (1 - (e[1]! * X + e[5]! * Y + e[9]! * Z + e[13]!) / w) / 2 * H; sz[i] = (e[2]! * X + e[6]! * Y + e[10]! * Z + e[14]!) / w; }
+      const idx = x.m.geometry.index; const nT = idx ? idx.count / 3 : n / 3;
+      for (let t = 0; t < nT; t++) {
+        const a = idx ? idx.getX(t * 3) : t * 3, b = idx ? idx.getX(t * 3 + 1) : t * 3 + 1, c = idx ? idx.getX(t * 3 + 2) : t * 3 + 2;
+        if (!ok[a] || !ok[b] || !ok[c]) continue;
+        const ax = sx[a]!, ay = sy[a]!, bx = sx[b]!, by = sy[b]!, cx = sx[c]!, cy = sy[c]!;
+        const area = (bx - ax) * (cy - ay) - (by - ay) * (cx - ax); if (area === 0) continue;
+        const frontFacing = area < 0; // screen y runs down: a triangle wound counter-clockwise as seen has a negative area here
+        if (x.front && !frontFacing) continue;
+        const x0 = Math.max(0, Math.floor(Math.min(ax, bx, cx))), x1 = Math.min(W - 1, Math.ceil(Math.max(ax, bx, cx))), y0 = Math.max(0, Math.floor(Math.min(ay, by, cy))), y1 = Math.min(H - 1, Math.ceil(Math.max(ay, by, cy)));
+        if (x0 > x1 || y0 > y1) continue;
+        const inv = 1 / area;
+        for (let py = y0; py <= y1; py++) for (let px = x0; px <= x1; px++) {
+          const qx = px + 0.5, qy = py + 0.5;
+          const w0 = ((bx - qx) * (cy - qy) - (by - qy) * (cx - qx)) * inv, w1 = ((cx - qx) * (ay - qy) - (cy - qy) * (ax - qx)) * inv, w2 = 1 - w0 - w1;
+          if (w0 < 0 || w1 < 0 || w2 < 0) continue;
+          const z = w0 * sz[a]! + w1 * sz[b]! + w2 * sz[c]!; if (z < -1 || z > 1) continue;
+          const p = py * W + px; if (z < depth[p]!) { depth[p] = z; mesh[p] = mi; tri[p] = t; face[p] = frontFacing ? 1 : -1; }
+        }
+      }
+    });
+    return { mesh, tri, face };
+  };
+  // each mesh: per triangle its island and, on the rough tier, the mean of the file's colour (which cloth it is)
+  const triInfo = meshes.map((x) => {
+    const g = x.m.geometry; const idx = g.index; const pos = g.getAttribute("position"); const col = g.getAttribute("color"); const nT = (idx ? idx.count : pos.count) / 3;
+    const rest = new Float32Array(nT * 3); const c = col ? new Float32Array(nT * 3) : null;
+    for (let t = 0; t < nT; t++) for (let k = 0; k < 3; k++) { const i = idx ? idx.getX(t * 3 + k) : t * 3 + k; rest[t * 3] += pos.getX(i) / 3; rest[t * 3 + 1] += pos.getY(i) / 3; rest[t * 3 + 2] += pos.getZ(i) / 3; if (c) { c[t * 3] += col.getX(i) / 3; c[t * 3 + 1] += col.getY(i) / 3; c[t * 3 + 2] += col.getZ(i) / 3; } }
+    return { isl: x.isl ? Array.from(x.isl) : null, rest: Array.from(rest).map((r) => +r.toFixed(4)), col: c ? Array.from(c).map((r) => +r.toFixed(3)) : null };
+  });
+  writeFileSync(`${out}/${tier}.meta.json`, JSON.stringify({ W, H, meta, triInfo }));
+  for (const p of (process.env.POSES ?? "rest,turn,cards,laugh").split(",")) for (const [view, fov] of [["close", 26.3], ["seat", 70]] as const) {
+    pose(p);
+    const shapes: Record<string, Record<string, number>> = {};
+    for (const x of meshes) if (x.m.name.startsWith("sal_") && x.m.morphTargetDictionary) shapes[x.m.name] = Object.fromEntries(Object.entries(x.m.morphTargetDictionary).map(([k, i]) => [k, +(x.m.morphTargetInfluences![i] ?? 0).toFixed(3)]));
+    for (const zero of [false, true]) {
+      const d = draw(fov, zero); const name = `${out}/${tier}.${p}.${view}${zero ? ".zero" : ""}`;
+      writeFileSync(`${name}.mesh.i16`, Buffer.from(d.mesh.buffer)); writeFileSync(`${name}.tri.i32`, Buffer.from(d.tri.buffer)); writeFileSync(`${name}.face.i8`, Buffer.from(d.face.buffer));
+    }
+    const q = new THREE.Quaternion(); const eu = new THREE.Euler(); man.root.getObjectByName("sal_head_mount")!.getWorldQuaternion(q); eu.setFromQuaternion(q, "YXZ");
+    // landmarks for the box: the neck bone and the chest bone in the picture
+    const land: Record<string, number[]> = {};
+    for (const n of ["neck", "chest", "head"]) { const o = man.root.getObjectByName(n); if (o) { const v3 = o.getWorldPosition(new THREE.Vector3()); const pr = v3.clone().project(cam); land[n] = [+v3.x.toFixed(4), +v3.y.toFixed(4), +v3.z.toFixed(4), +(((pr.x + 1) / 2) * W).toFixed(1), +(((1 - pr.y) / 2) * H).toFixed(1)]; } }
+    writeFileSync(`${out}/${tier}.${p}.${view}.json`, JSON.stringify({ shapes, headYawPitch: [+(eu.y * 180 / Math.PI).toFixed(1), +(eu.x * 180 / Math.PI).toFixed(1)], land }));
+    console.log(`${tier} ${p} ${view}: head yaw ${(eu.y * 180 / Math.PI).toFixed(1)} pitch ${(eu.x * 180 / Math.PI).toFixed(1)}; shapes ${JSON.stringify(shapes)}`);
+  }
+}

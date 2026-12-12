@@ -1,0 +1,44 @@
+import * as THREE from "three";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { joinFromDisk } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+const tier = (process.argv[2] ?? "film") as "film" | "rough";
+const man = await joinFromDisk(tier, config as never);
+seatSal(man, config);
+const meshes: THREE.Mesh[] = [];
+man.root.traverse((o) => { const m = o as THREE.Mesh; if (m.isMesh && m.geometry) meshes.push(m); });
+console.log("EYE", VIEW_FROM_SEAT.from);
+for (const m of meshes) {
+  const g = m.geometry; g.computeBoundingBox(); const b = g.boundingBox!;
+  console.log(m.name, "verts", g.getAttribute("position").count, "skinned", !!(m as THREE.SkinnedMesh).isSkinnedMesh, "morphs", Object.keys(m.morphTargetDictionary ?? {}).length, "bbox", b.min.toArray().map((v) => v.toFixed(3)).join(","), b.max.toArray().map((v) => v.toFixed(3)).join(","), "parent", m.parent?.name);
+}
+const fmt = (v: number[]) => v.map((x) => x.toFixed(3)).join(", ");
+const comps = (geom: THREE.BufferGeometry, weld: boolean) => {
+  const pos = geom.getAttribute("position"); const idx = geom.getIndex()!; const n = pos.count; const parent = new Int32Array(n); for (let i = 0; i < n; i++) parent[i] = i;
+  const find = (a: number): number => { while (parent[a] !== a) { parent[a] = parent[parent[a]!]!; a = parent[a]!; } return a; };
+  const union = (a: number, b: number) => { const ra = find(a), rb = find(b); if (ra !== rb) parent[ra] = rb; };
+  if (weld) { const km = new Map<string, number>(); for (let i = 0; i < n; i++) { const k = `${Math.round(pos.getX(i) * 1e4)},${Math.round(pos.getY(i) * 1e4)},${Math.round(pos.getZ(i) * 1e4)}`; const p = km.get(k); if (p !== undefined) union(p, i); else km.set(k, i); } }
+  for (let t = 0; t < idx.count; t += 3) { union(idx.getX(t), idx.getX(t + 1)); union(idx.getX(t), idx.getX(t + 2)); }
+  const by = new Map<number, number[]>(); for (let i = 0; i < n; i++) { const r = find(i); (by.get(r) ?? by.set(r, []).get(r)!).push(i); }
+  return [...by.values()];
+};
+if (tier === "film") {
+  const shirt = meshes.find((m) => m.name === "sal_shirt")! as THREE.SkinnedMesh;
+  const pos = shirt.geometry.getAttribute("position"); const si = shirt.geometry.getAttribute("skinIndex"); const sw = shirt.geometry.getAttribute("skinWeight");
+  for (const c of comps(shirt.geometry, true)) {
+    const lo = [9, 9, 9], hi = [-9, -9, -9]; const bones = new Map<string, number>();
+    for (const i of c) { const p = [pos.getX(i), pos.getY(i), pos.getZ(i)]; for (let k = 0; k < 3; k++) { lo[k] = Math.min(lo[k]!, p[k]!); hi[k] = Math.max(hi[k]!, p[k]!); }
+      for (let k = 0; k < 4; k++) { const w = sw.getComponent(i, k); if (w > 0) { const nm = shirt.skeleton.bones[si.getComponent(i, k)]!.name; bones.set(nm, (bones.get(nm) ?? 0) + w / c.length); } } }
+    console.log("shirt comp", c.length, "lo", fmt(lo), "hi", fmt(hi), "bones", [...bones].sort((a, b) => b[1] - a[1]).slice(0, 5).map(([n, w]) => `${n} ${w.toFixed(2)}`).join("; "));
+  }
+}
+if (tier === "rough") {
+  const body = meshes.find((m) => m.name === "sal_body")!; const col = body.geometry.getAttribute("color"); const pos = body.geometry.getAttribute("position");
+  const pal = new Map<string, { n: number; lo: number[]; hi: number[] }>();
+  for (let i = 0; i < col.count; i++) { const k = [col.getX(i), col.getY(i), col.getZ(i)].map((v) => v.toFixed(2)).join(","); const g = pal.get(k) ?? { n: 0, lo: [9, 9, 9], hi: [-9, -9, -9] }; g.n++; const p = [pos.getX(i), pos.getY(i), pos.getZ(i)]; for (let j = 0; j < 3; j++) { g.lo[j] = Math.min(g.lo[j]!, p[j]!); g.hi[j] = Math.max(g.hi[j]!, p[j]!); } pal.set(k, g); }
+  for (const [k, g] of [...pal].sort((a, b) => b[1].n - a[1].n).slice(0, 40)) console.log(g.n, k, "lo", fmt(g.lo), "hi", fmt(g.hi));
+  console.log("kinds of colour", pal.size, "itemSize", col.itemSize, "normalized", col.normalized);
+}
+process.exit(0);

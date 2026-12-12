@@ -1,0 +1,13 @@
+import { describe, it } from "vitest";
+import { readTheList } from "../src/sound/testing/listread";
+import { capReader } from "../src/scenes/sal/built/zz.capcount";
+describe("zz count", () => {
+  it("counts", async () => {
+    await readTheList();
+    for (const tier of ["rough", "film"] as const) {
+      const r = (await capReader(tier)) as unknown as { count(): string[]; dispose(): void };
+      for (const l of (r as any).poseWords()) console.log("POSE " + l);
+      r.dispose();
+    }
+  }, 300_000);
+});

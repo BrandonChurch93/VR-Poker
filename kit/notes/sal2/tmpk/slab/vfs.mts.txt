@@ -1,0 +1,2 @@
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+console.log(JSON.stringify(VIEW_FROM_SEAT));

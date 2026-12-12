@@ -1,0 +1,41 @@
+diff --git a/src/scenes/sal/built/serve.ts b/src/scenes/sal/built/serve.ts
+index 87f91f56b..a1e9daf34 100644
+--- a/src/scenes/sal/built/serve.ts
++++ b/src/scenes/sal/built/serve.ts
+@@ -1796,10 +1796,11 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
+             if (opp < needF) hitOk = false;
+           }
+         }
+-        if (hitOk) return;
++        if (hitOk) { (globalThis as any).__memoHit = ((globalThis as any).__memoHit ?? 0) + 1; return; }
+       }
+     }
+     const memoEntry: Record<string, [number, number, number, number, number]> = {};
++    (globalThis as any).__memoMiss = ((globalThis as any).__memoMiss ?? 0) + 1;
+ 
+     // Refresh parent skeleton boneMatrices (hand_L/R) once so `syncChainBones` + `applyBoneTransform` is exact.
+     refresh();
+@@ -2470,6 +2471,7 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
+       return { ok, score };
+     };
+ 
++    const D: any = {};
+     const baseTx = _tgt.x;
+     const baseTy = _tgt.y;
+     const baseTz = _tgt.z;
+@@ -2573,8 +2575,14 @@ export const makeServeRig = (root: THREE.Object3D, body: Body): ServeRig => {
+         if (!bestEval.ok) {
+           solveAtTarget(bestX, bestY, bestZ);
+         }
+-      }
++        D.shift = [Math.round((bestX - baseTx) * 1e4) / 10, Math.round((bestY - baseTy) * 1e4) / 10, Math.round((bestZ - baseTz) * 1e4) / 10];
++        D.okEnd = bestEval.ok;
++        D.score = Math.round(bestEval.score);
++      } else { D.ok0 = true; D.okEnd = true; }
+     }
++    D.carry = plan.carrying; D.ut = plan.underTable; D.gw = gw; D.push = [Math.round((_tgt.x - plan.target[0]) * 1e4) / 10, Math.round((_tgt.y - plan.target[1]) * 1e4) / 10, Math.round((_tgt.z - plan.target[2]) * 1e4) / 10];
++    ((globalThis as any).__armDbg ??= []).push({ ...D, memoHit: (globalThis as any).__memoHit ?? 0, memoMiss: (globalThis as any).__memoMiss ?? 0 });
++    (globalThis as any).__memoHit = 0; (globalThis as any).__memoMiss = 0;
+ 
+     refreshFrom = root;
+     if (w < 0.15) {

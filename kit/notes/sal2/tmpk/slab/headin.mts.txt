@@ -1,0 +1,49 @@
+// The head's triangles as posed, put back into the chest bone's rest frame (the frame the shirt's file is written in).
+//   FACES_BODY_DIR=<dir> FACES_HEAD_DIR=public/assets/men npx tsx /tmp/k/slab/headin.mts <out dir>
+import * as THREE from "three";
+import { mkdirSync, writeFileSync } from "node:fs";
+import { VIEW_FROM_SEAT } from "/home/user/workspace/vr/src/scenes/table/layout";
+import { config } from "/home/user/workspace/vr/src/core/config";
+import { emptyWorld } from "/home/user/workspace/vr/src/core/world";
+import { headOf } from "/home/user/workspace/vr/src/faces/head";
+import { joinSal, seatSal } from "/home/user/workspace/vr/src/scenes/sal/built/man";
+import { builtPaths, parseGlb } from "/home/user/workspace/vr/src/scenes/sal/built/testing";
+import { posedPoints } from "/home/user/workspace/vr/tests/scene.sal.seen";
+const out = process.argv[2]!; mkdirSync(out, { recursive: true });
+const EY = VIEW_FROM_SEAT.from;
+for (const tier of ["film", "rough"] as const) {
+  const laughPerf: any = { v: 1, id: "TEST.LAUGH", man: "Sal", kind: "laugh", silent: true, seconds: 10, hz: 60, frames: 600, timing: { from: "test", checked: true }, curves: { jawOpen: Math.round(0.55 * 255) }, marks: [], accents: [], mood: [], words: [], looks: [], steps: { hz: 15, per: 4, picks: [] } };
+  const paths = builtPaths(tier);
+  const [bodyGlb, headGlb] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const man = joinSal({ config, body: bodyGlb.scene, animations: bodyGlb.animations, head: headOf("Sal", tier, headGlb.scene), lines: { get: (id: string) => (id === "TEST.LAUGH" ? laughPerf : null) } } as any);
+  seatSal(man, config);
+  let head: THREE.Mesh | null = null; let sk: THREE.SkinnedMesh | null = null;
+  man.root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; let under = false; for (let p: THREE.Object3D | null = m; p; p = p.parent) if (p.name === "sal_head_mount") under = true; if (under && m.name === "head") head = m; if (!under && (m as THREE.SkinnedMesh).isSkinnedMesh && (m.name === "sal_shirt" || m.name === "sal_body")) sk = m as THREE.SkinnedMesh; });
+  const bi = sk!.skeleton.bones.findIndex((b) => b.name === "chest");
+  const idx = head!.geometry.index!;
+  writeFileSync(`${out}/${tier}.head.idx.u32`, Buffer.from(new Uint32Array(idx.array as ArrayLike<number>).buffer));
+  const poses: [string, () => { play?: { name: string; step: number }; look: number[]; laugh?: number }][] = [
+    ["rest", () => ({ look: EY })], ["turn", () => ({ look: [-1.35, 1.25, 0.9] })], ["turnL", () => ({ look: [1.35, 1.25, 0.9] })],
+    ...[8, 14, 20, 26].map((st) => [`cards${st}`, () => ({ play: { name: "sal.action.look-at-his-cards.2", step: st }, look: [0, 0.74, -0.30] })] as [string, () => any]),
+    ...[2, 5, 9, 14].flatMap((st) => [0, 0.55].map((j) => [`laugh${st}j${j}`, () => ({ play: { name: "sal.action.laugh.1", step: st }, look: EY, laugh: j })] as [string, () => any])),
+  ];
+  const info: Record<string, unknown> = {};
+  for (const [name, f] of poses) {
+    const p = f(); const world = emptyWorld(config, config.seed) as any; world.tick = 6000; const s = world.men.Sal;
+    for (const k of ["lookPoint", "lookFromPoint"]) s[k] = [p.look[0], p.look[1], p.look[2]]; s.lookSince = 0;
+    if (p.laugh !== undefined) { laughPerf.curves = p.laugh > 0 ? { jawOpen: Math.round(p.laugh * 255) } : {}; s.lineId = "TEST.LAUGH"; s.lastLineId = "TEST.LAUGH"; s.lineSince = 5990; s.lineUntil = 6600; }
+    man.drawAt(world, world.tick, { play: p.play }); man.root.updateMatrixWorld(true); sk!.skeleton.update();
+    // chest's skin matrix: bindMatrixInverse * boneWorld * boneInverse * bindMatrix, then the mesh's world
+    const M = new THREE.Matrix4().multiplyMatrices(sk!.skeleton.bones[bi]!.matrixWorld, sk!.skeleton.boneInverses[bi]!);
+    const S = new THREE.Matrix4().copy(sk!.bindMatrixInverse).multiply(M).multiply(sk!.bindMatrix); // local rest -> local posed
+    const toRest = new THREE.Matrix4().copy(sk!.matrixWorld).multiply(S).invert();
+    const v = posedPoints(head!, false); const o = new Float32Array(v.length); const t = new THREE.Vector3();
+    for (let i = 0; i < v.length; i += 3) { t.set(v[i]!, v[i + 1]!, v[i + 2]!).applyMatrix4(toRest); o[i] = t.x; o[i + 1] = t.y; o[i + 2] = t.z; }
+    writeFileSync(`${out}/${tier}.head.${name}.f32`, Buffer.from(o.buffer));
+    const eye = new THREE.Vector3(EY[0], EY[1], EY[2]).applyMatrix4(toRest);
+    const shapes: Record<string, number> = {}; if (sk!.morphTargetDictionary) for (const [k, i] of Object.entries(sk!.morphTargetDictionary)) shapes[k] = +(sk!.morphTargetInfluences![i] ?? 0).toFixed(3);
+    info[name] = { eye: eye.toArray().map((x) => +x.toFixed(4)), shapes };
+    console.log(tier, name, JSON.stringify(info[name]));
+  }
+  writeFileSync(`${out}/${tier}.info.json`, JSON.stringify(info));
+}
