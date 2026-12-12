@@ -11170,3 +11170,30 @@ plan of a mend; no weight, row or set is picked or offered.
 - OB8 (a GUESS): the face, film: TWO ROWS knotted at 1 read a
   mean over 5 and over 5 in 100 over 20 degrees.
 No cause supposed.
+
+### A set-up miss of mine in forecast OB's start, written 7:40 AM MT Dec 12, before a second start
+
+The start of /dev/shm/s1/ob.sh ran 7:30 to 7:40 AM by its log,
+inside its bound, and ended "exit 1". Its two runs over every
+frame (reader c83db6036) each ended at the writing of the record
+with "OSError: [Errno 36] File name too long": the record's name
+as I wrote it in the script was 259 and 260 bytes (the limit is
+255). Neither run printed or wrote a number: the reader prints
+after it writes. So of forecast OB the cells over every frame
+(OB2, OB3, OB6, OB7 and the every-frame part of OB1) are NOT
+READ, and I have seen no number of theirs. The two runs at the
+face (reader a5232df93; names 248 and 249 bytes) ended whole and
+wrote their records; they are read below after the second start.
+No head file was made; heads read back ecafd11e 0ede6f9a
+13409779.
+Forecast OB stands as written above (75358afa1), no cell
+changed. A second start, under B6945 (2), not under B6945 (4)
+(the first did not end by its bound): /dev/shm/s1/ob2.sh, the
+two runs over every frame alone, the same reader unchanged, the
+same arguments, the record's name shortened to b6437/b6945_the_
+off_parted_by_the_greatest_weight_of_a_row_standing_two_rows_
+knotted_at_0.5_times_the_mean_and_at_weight_1_a_row_on_every_
+shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json; the
+script stops before any run if a name is over 255 bytes. Its
+bound: 25 minutes. Disk / at the start is printed first.
+No cause supposed.
