@@ -5,6 +5,8 @@
 # (a) each named row's step from its named input row, three numbers in mm and the length; and the nearest input row to it, with its distance.
 # (b) of the last L rows (the loop's copies): how many stand off the base film's same row by more than 0.0005 mm, which, and by what.
 # (c) of all rows: the same count against the base film, and the largest.
+# B6733 (3): beside every row print stand the path and the hash of the file the row was read from; and a control: the base film
+# read through this tool must give 0.000, 0.000, -2.000 mm on every named row (the three earlier prints); if not, it prints and stops.
 import sys, json, struct, hashlib
 import numpy as np
 LIM = int(sys.argv[1]); HEAD = sys.argv[2]; PAIRS = [tuple(int(v) for v in p.split(':')) for p in sys.argv[3].split(',')]; L = int(sys.argv[4]); BASE = sys.argv[5]; FILMS = sys.argv[6:]
@@ -30,11 +32,17 @@ out('BASE FILM %s: sha256 %s, %d B; mesh %s, %d points; loop rows %d to %d' % (B
 def one(path, P, s, l, nm):
     n = len(P)
     out('FILM %s: sha256 %s, %d B; mesh %s, %d points' % (path, s, l, nm, n))
-    said = []
+    said = []; steps = []
     for r, j in PAIRS:
         v = (P[r] - PI[j]) * 1000; d = np.linalg.norm(PI - P[r], axis=1) * 1000; k = int(d.argmin())
-        said.append('%d from input row %d: %.3f %.3f %.3f mm, length %.3f; nearest input row %d at %.3f mm' % (r, j, v[0], v[1], v[2], float(np.linalg.norm(v)), k, float(d[k])))
+        said.append('[%s %s] %d from input row %d: %.3f %.3f %.3f mm, length %.3f; nearest input row %d at %.3f mm' % (path, s, r, j, v[0], v[1], v[2], float(np.linalg.norm(v)), k, float(d[k]))); steps.append(v)
     out(' (a) ' + ' | '.join(said))
+    if path == BASE:
+        bad = [k for k, v in enumerate(steps) if abs(v[0]) > 0.001 or abs(v[1]) > 0.001 or abs(v[2] + 2.0) > 0.001]
+        out(' CONTROL (B6733 (3)): the base film read through this tool gives 0.000, 0.000, -2.000 mm on %d of %d named rows: %s' % (len(steps) - len(bad), len(steps), 'HELD' if not bad else 'FAILED; stopped here'))
+        if bad:
+            for q in lines[:LIM]: print(q[:1500])
+            print('(%d lines left out of %d; limit %d)' % (max(0, len(lines) - LIM), len(lines), LIM)); sys.exit(2)
     if n != len(PB): out(' (b), (c) NOT READ: %d points against the base film\'s %d' % (n, len(PB))); return
     dv = (P - PB) * 1000; dl = np.linalg.norm(dv, axis=1); lo = n - L; w = np.where(dl[lo:] > 0.0005)[0] + lo
     out(' (b) loop rows off the base film\'s same row by more than 0.0005 mm: %d of %d: %s' % (len(w), L, '; '.join('%d: %.3f %.3f %.3f' % (k, dv[k][0], dv[k][1], dv[k][2]) for k in w[:12]) + (' (%d more)' % (len(w) - 12) if len(w) > 12 else '')))

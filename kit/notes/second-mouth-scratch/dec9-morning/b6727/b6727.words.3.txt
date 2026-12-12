@@ -1,0 +1,18 @@
+B6733 WORDS, the second mouth's builder, written before the rerun of c143.py. Clock last read 8:48:13 PM MT Dec 11 (TZ=America/Boise date).
+
+B6733 (3) came after c143.py's first run (8:41:39 PM, print b6727/c143.out, Mail 507). That run printed each file's path and hash on the line
+above its rows, not beside each row, and it had no stop on the control.
+So c143.py is changed in two things alone and run again, the same arguments:
+ 1. beside every row print stand the path and the hash of the file the row was read from;
+ 2. the control: the base film read through c143 must give 0.000, 0.000, -2.000 mm on each of the six named rows; if not, it prints and stops.
+ python3 -B c143.py 30 /tmp/h6640/head.scratch.glb 12493:1846,12494:7688,12495:7689,12496:2158,12497:2111,12498:2227 81 /tmp/s113/base.film.glb
+   /tmp/l11/s6650.film.glb /tmp/l11/bk1.film.glb /tmp/l11/eb1.film.glb > c143.2.out
+A read by file. No draw, no make. Writes nothing. One process.
+
+FORECAST: the control HELD; every number of the first print again (Q1 to Q4 as scored in Mail 507); only the row prints' fronts differ. Nineteen in twenty.
+
+B6733 (4), (5): by my own files and prints, with c127.py and c118.py (as pushed) on the two tests for the lines that hand the film file to the page.
+ No draw, no make.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ No draw is run; no count is counted anew.
