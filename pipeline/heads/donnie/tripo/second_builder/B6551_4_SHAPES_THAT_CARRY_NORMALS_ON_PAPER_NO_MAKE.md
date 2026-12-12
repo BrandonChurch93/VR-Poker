@@ -5685,3 +5685,44 @@ every_weight_the_line_files_hold_film_ecafd11e_against_scratch_
   triangles, summed over the frames.
 - SX2 (a GUESS): the five and the visemes give over half of it
   (over 7,732).
+
+### The SX read (8:28 PM MT)
+
+MEASURED, records `b6437/b6704_the_five_row_shapes_alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+and `b6437/b6704_the_five_row_shapes_and_the_visemes_alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.gz`
+(reader e2b2a050f, not changed, each run once, 30 s and 6 m 19 s;
+film ecafd11e = A against scratch 13409779 = B, both NOT FITTED,
+TIER film; 170 line files, 29,607 frames; 1,758 and 22,915
+different sets of bytes). The second record as the reader wrote it
+is 31,986,533 B (sha256 7b13cc201707d4a2...); it stands in the
+repo as gzip -9 of that file, 1,108,630 B, read back. Read against
+his records: none names the scratch.
+
+Summed over the frames, the named shapes ALONE (every other shape
+of the frame at 0), beside the whole frames (the HB and OW
+records):
+
+| laid | further off on scratch, all box points | the trial's own, all | further off on scratch, full triangles | the trial's own, full |
+|---|---|---|---|---|
+| the smile pair | 12,798 | 414 | 0 | 0 |
+| smile and cheekSquint pairs | 33 | 0 | 0 | 0 |
+| the five row shapes (with jawOpen) | 125 | 19 | 23 | 19 |
+| the five and the 14 visemes | 141,452 | 25,762 | 28,617 | 15,301 |
+| the whole frames | 147,399 | 26,854 | 28,928 | 15,464 |
+
+- SX1 HELD: the five row shapes alone give 19 as the trial's own on
+  full triangles (I guessed under 1,546).
+- SX2 HELD: the five and the visemes give 15,301 of 15,464 (98.9 in
+  100); over all the box's points 141,452 of 147,399 further off
+  (96.0) and 25,762 of 26,854 the trial's own (95.9).
+- With the five row shapes alone, over all the box's points: over
+  10 off on ecafd11e 1,674,547 point-frames, on the scratch 418,899;
+  further off on ecafd11e 873,214, on the scratch 125.
+- By file, then: laid with no viseme, the scratch's rows put almost
+  no point further off (125 point-frames in the box, 23 on full
+  triangles). The further-off places come when a viseme stands in
+  the frame beside them; no viseme carries a row on the scratch
+  (B6616 (2): rows inside the lips' box on nine shapes). Which
+  visemes, and whether a viseme alone with ONE row shape is enough,
+  is NOT READ. I suppose no cause and offer nothing.
+- Tally: 403 cells, 100 not held, 4 not judged.

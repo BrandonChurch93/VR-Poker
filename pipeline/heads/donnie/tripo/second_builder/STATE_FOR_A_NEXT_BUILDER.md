@@ -2374,3 +2374,7 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   --b --json --shapes S1,S2.. --out; not to change). All three SW
   cells fell. Wrong word 64. Forecasts 401 cells, 100 not held, 4
   not judged. Next mail 8:44 PM.
+- 8:28 PM MT Dec 11: SX read in the (4) paper and one page item 109
+  (two more runs of the SW reader). The larger record is kept as
+  .json.gz (the 32 MB json itself at /dev/shm/s1, not in the repo).
+  Forecasts 403 cells, 100 not held, 4 not judged. Next mail 8:44.
