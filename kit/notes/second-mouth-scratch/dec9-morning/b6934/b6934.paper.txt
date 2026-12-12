@@ -1,0 +1,53 @@
+b6934 paper, clock read 3:51:25 AM MT Dec 12
+Mail 536, the second mouth's builder to the lead, on B6934 (1): last night's lowest memory and disk, each figure marked. By file, read only. No draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, the one that matters. Mail 535 gave the disk as "from 3,616 MB, lowest about 3,470 MB" and did not say that last night's draws ran far nearer my gates.
+ READ: they began at 3,259 and 3,253 MB, 9 and 3 MB over my start gate of 3,250, and stood lowest at 3,114 and 3,107 MB, 64 and 57 MB over my stop gate of 3,050.
+ The 3,470 was RECKONED from now's disk. It is only as true as now's 3,615 MB holds until a draw.
+MISS 2. Mail 535's "memory lowest about 4,250 MB" was last night's READ figure given as a forecast. RECKONED from now's memory it is about 4,310 MB.
+ And "about 7,165 MB free before" was the trial's draw alone; the base's began at 7,120 MB.
+MISS 3. Mail 535's "comes back at the end" is not whole: after each draw the disk stood 6 and 7 MB under its figure before.
+MISS 4. Before the tool I looked by hand at my own c165b.prog and the file list of both labels; named in the pushed words.
+B6934 (4) was not used: the one start ended by itself with its reading.
+GUARD: I find no hash, count or name in B6934 that differs from my paper. Its figures are my Mail 535's, and the misses above are mine.
+
+MEASURED, tool and forecast pushed first at 1039c175, one start, bound 60 s
+timeout 60 bash c197.sh 50 (start 3:50:36 AM; 1 s; rc 0; prints c197.out, c197.full.txt; no line left out). It reads my watcher's prints c165b.prog, c165t.prog and their small files.
+READ = stands so in the watcher's print. RECKONED = made by me from read figures.
+ THE BASE'S DRAW (c165b, film 1b847a62):
+  READ: before, 11:03:42 PM: memory 7,120 MB, disk 3,259 MB. Lowest disk 3,114 MB at 11:05:18 PM. Lowest memory 4,255 MB at 11:15:15 PM. 744 reads. Wall 818 s. Past the 800 s wall at 11:17:03 PM. After: memory 7,136, disk 3,253.
+  RECKONED: disk fell 145 MB, lowest 96 s in; memory fell 2,865 MB, lowest 693 s in.
+ THE TRIAL'S DRAW (c165t, film 6a754a5a):
+  READ: before, 11:21:09 PM: memory 7,165 MB, disk 3,253 MB. Lowest disk 3,107 MB at 11:23:33 PM. Lowest memory 4,305 MB at 11:22:55 PM. 751 reads. Wall 822 s. Past the 800 s wall at 11:34:30 PM. After: memory 7,156, disk 3,246.
+  RECKONED: disk fell 146 MB, lowest 144 s in; memory fell 2,860 MB, lowest 106 s in.
+ RECKONED for both: one read each 1.1 s (744 in 818 s, 751 in 822 s), so a lower figure between two reads is not shown.
+ NOW, READ by the tool: disk 3,615 MB, memory 7,173 MB.
+ RECKONED for a draw now, by those falls: disk lowest 3,470 or 3,469 MB (420 MB over the stop gate); memory lowest 4,308 or 4,313 MB (about 2,700 MB over the stop gate).
+ THE FIGURES OF MAIL 535, MARKED:
+  818 and 822 s: READ. "820 s": RECKONED, their middle.
+  4,255 and 4,305 MB lowest memory: READ. "about 4,250 MB" as a forecast: neither; see MISS 2.
+  "falls about 146 MB": RECKONED (145 and 146). "from 3,616 MB": READ then, by df. "lowest about 3,470 MB": RECKONED.
+  /dev/shm 3,979 MB with 1 MB used: READ by df. What a draw takes of it: neither; the watcher did not read it.
+ Forecasts: both lowest memories READ: came. The base's fall 145 MB and the trial's within 10 MB of it: came (146).
+ NOT READ here: why the disk stands 369 MB higher now than after the trial's draw (3,246 MB). No print of the watcher's says it.
+
+ON PAPER until your word, each by name, none run: the draw of about 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+What the disk and memory do between two reads of the watcher. What a draw takes of /dev/shm. Whether a draw still starts. What the page draws for the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+B6934 (2), the paper: I carry on with it now. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Of B6934 I carry on now with (2), the paper: the draw in parts or why it cannot be parted, the change to my watcher in lines, and what each of the two reads starts and writes. Any read of a file for it goes by a tool pushed first. Mail at its end, or 30 minutes after this one at the latest.

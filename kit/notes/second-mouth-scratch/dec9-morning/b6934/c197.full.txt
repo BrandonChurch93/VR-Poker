@@ -1,0 +1,49 @@
+MARKS: READ = the figure stands so in the watcher's print named; RECKONED = made here from read figures, sum shown.
+DRAW c165b (3 lines in c165b.prog; the files of that label: 9)
+   READ (c165b.prog line 1): before the draw, at 11:03:42 PM: free memory 7120 MB, free disk 3259 MB; film 1b847a62
+   READ (c165b.prog, the watcher's line): lowest free disk 3114 MB at 11:05:18 PM; lowest free memory 4255 MB at 11:15:15 PM; 744 reads; wall 818 s
+   READ (c165b.prog, the watcher's line): after the draw: free memory 7136 MB, free disk 3253 MB. READ (the cap's line): ended after 818 s
+   PAST THE WALL BOUND of 800 s at 11:17:03 PM  (READ, the cap's line)
+   RECKONED: the fall of free disk 3259 - 3114 = 145 MB; the fall of free memory 7120 - 4255 = 2865 MB
+   RECKONED: the disk stood 64 MB over my stop gate of 3,050 and 114 MB over the floor of 3,000 at its lowest; before the draw it stood 9 MB over the start gate of 3,250
+   RECKONED: after the draw the disk stood 6 MB under its figure before; memory 16 MB over its figure before
+   RECKONED from the clock prints: the disk stood lowest 96 s after the 'before' line; memory 693 s after it
+   RECKONED: 744 reads in 818 s is one read each 1.10 s, so a lower figure between two reads is not shown
+   the watcher's file c165b.before (54 bytes): before draw 1: 11:03:42 PM root 3259 mem 7121 procs 0|
+   the watcher's file c165b.lowest (23 bytes): 3114 MB at 11:05:18 PM|
+   the watcher's file c165b.lowmem (23 bytes): 4255 MB at 11:15:15 PM|
+   the watcher's file c165b.reads (4 bytes): 744|
+   the watcher's file c165b.wall (44 bytes): PAST THE WALL BOUND of 800 s at 11:17:03 PM|
+   the watcher's file c165b.done (16 bytes): ALL 11:17:20 PM|
+   the watcher's file c165b.rc (2 bytes): 0|
+DRAW c165t (3 lines in c165t.prog; the files of that label: 9)
+   READ (c165t.prog line 1): before the draw, at 11:21:09 PM: free memory 7165 MB, free disk 3253 MB; film 6a754a5a
+   READ (c165t.prog, the watcher's line): lowest free disk 3107 MB at 11:23:33 PM; lowest free memory 4305 MB at 11:22:55 PM; 751 reads; wall 822 s
+   READ (c165t.prog, the watcher's line): after the draw: free memory 7156 MB, free disk 3246 MB. READ (the cap's line): ended after 822 s
+   PAST THE WALL BOUND of 800 s at 11:34:30 PM  (READ, the cap's line)
+   RECKONED: the fall of free disk 3253 - 3107 = 146 MB; the fall of free memory 7165 - 4305 = 2860 MB
+   RECKONED: the disk stood 57 MB over my stop gate of 3,050 and 107 MB over the floor of 3,000 at its lowest; before the draw it stood 3 MB over the start gate of 3,250
+   RECKONED: after the draw the disk stood 7 MB under its figure before; memory -9 MB over its figure before
+   RECKONED from the clock prints: the disk stood lowest 144 s after the 'before' line; memory 106 s after it
+   RECKONED: 751 reads in 822 s is one read each 1.09 s, so a lower figure between two reads is not shown
+   the watcher's file c165t.before (71 bytes): before draw 2: 11:21:09 PM root 3253 mem 7167 procs 0 lay ff1c142afa0f|
+   the watcher's file c165t.lowest (23 bytes): 3107 MB at 11:23:33 PM|
+   the watcher's file c165t.lowmem (23 bytes): 4305 MB at 11:22:55 PM|
+   the watcher's file c165t.reads (4 bytes): 751|
+   the watcher's file c165t.wall (44 bytes): PAST THE WALL BOUND of 800 s at 11:34:30 PM|
+   the watcher's file c165t.done (16 bytes): ALL 11:34:51 PM|
+   the watcher's file c165t.rc (2 bytes): 0|
+NOW: READ by this tool: free disk on root 3615 MB (df -m), free memory 7173 MB (free -m)
+   RECKONED for a draw now, by c165b's falls: disk lowest 3615 - 145 = 3470 MB; memory lowest 7173 - 2865 = 4308 MB
+   RECKONED for a draw now, by c165t's falls: disk lowest 3615 - 146 = 3469 MB; memory lowest 7173 - 2860 = 4313 MB
+MY PAPER OF MAIL 535 SAID: memory lowest about 4,250 MB; root falling about 146 MB from 3,616 MB to about 3,470 MB; 820 s.
+Read only. Nothing run of the game's. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+THE LINES OF THE TWO .prog FILES AS THEY STAND:
+   c165b.prog: before the film page draw, film 1b847a62, lay ff1c142afa0f 11:03:42 PM memory 7120 disk 3259
+   c165b.prog: page film: CAP ended after 818 s; wtJ 4afd7ee6e stray 0 11:17:20 PM  PAST THE WALL BOUND of 800 s at 11:17:03 PM 11:17:20 PM memory 7136 disk 3253
+   c165b.prog: the watcher: lowest free disk 3114 MB at 11:05:18 PM, lowest free memory 4255 MB at 11:15:15 PM, 744 reads, wall 818 s 11:17:20 PM memory 7136 disk 3253
+   c165t.prog: before the film page draw, film 6a754a5a, lay ff1c142afa0f 11:21:09 PM memory 7165 disk 3253
+   c165t.prog: page film: CAP ended after 822 s; wtJ 4afd7ee6e stray 0 11:34:51 PM  PAST THE WALL BOUND of 800 s at 11:34:30 PM 11:34:51 PM memory 7157 disk 3246
+   c165t.prog: the watcher: lowest free disk 3107 MB at 11:23:33 PM, lowest free memory 4305 MB at 11:22:55 PM, 751 reads, wall 822 s 11:34:51 PM memory 7156 disk 3246
