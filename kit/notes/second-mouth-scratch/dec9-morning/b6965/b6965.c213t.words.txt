@@ -1,0 +1,28 @@
+b6965.c213t.words.txt -- the second mouth's builder, words, forecast and wall of the third draw of Road H. Pushed first.
+THE SECOND DRAW (c213b, the base 1b847a62, the standing film), MEASURED by c213.sh (words pushed first, b4b2b401):
+ start 5:53:28 AM, ended by itself at 5:57:07 AM, rc 0, 218 s. Row 15 a cross after 207,173 ms: 38 and 27 dark px of the
+ mouth's piece in the corner boxes, all the hollow's, the copy's two counts. Row 16 a tick: 7 px in the line, all skin.
+ 2 rows with a mark, 29 skipped. npm's logs 18 before, 20 after, none gone. The run tree at 4afd7ee6 with 0 status
+ lines. Processes left 0. No stop arose. Mailed at once as Mail 547 (5:57:58 AM): a red row on none of my lists.
+A FORECAST THAT FELL, written before this draw: the base's lowest memory "about 4,365 MB"; it was 4,288 MB at 5:53:54 AM.
+ The others came: near 225 s (218); row 15 a cross (I gave it 1 in 2); row 16 a tick; 20 logs; disk 3,467 MB; 1 MB.
+THIS DRAW: the trial. Label c213t. Film: /tmp/l11/s6650.film.glb, 6a754a5a.
+ The start: detached, nothing beside it:
+  bash c213.sh 60 c213t /tmp/l11/s6650.film.glb 6a754a5a /tmp/l99/c213b.npmlogs.after.txt none
+ The lay and the run tree as in the first two draws; the lay moved after the draw to c213tlay/laid.after.
+THE WALL AND THE GATES, none moved: start at memory 1,640 MB or over and disk 3,250 MB or over; stops at disk under
+ 3,050 MB, memory under 1,600 MB and the wall of 800 s; the cap of 1,200 s in cap.sh.
+THE STOPS: if a name of npm's logs is gone, or the run tree does not come back to 4afd7ee6 with 0 status lines: I stop
+ and mail.
+
+FORECAST
+ It ends by itself between 200 and 240 s: 3 in 4.
+ 2 rows with a mark, 29 skipped.
+ Row 15 has a cross on the trial with 38 and 27 px again: 2 in 3. With a cross of any count: 4 in 5.
+ Row 16 has a tick on the trial: 3 in 4.
+ npm's logs: 20 before, 22 after, none gone.
+ Lowest memory between 4,250 and 4,400 MB. Lowest disk about 3,466 MB. Highest /dev/shm 1 MB.
+While it runs I read by hand its own files alone: c213t.prog, page_c213t.film.log (its size), c213.c213t.rc.
+After it: c213.c213t.out and c213.c213t.full.txt by hand.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
