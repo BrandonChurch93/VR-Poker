@@ -1,0 +1,18 @@
+steps12_words.txt -- THE RULE, THE FORECAST AND THE BOUND of ONE read-only reader (the lead's B7151 (1), on B7147 (1)). Written Dec 12
+after the clock read 12:25:03 PM MT by Vince's head's second builder, and pushed before the tool's file (steps12.py) is written.
+The placed film file public/assets/men/vince-head.film.glb, 9,989,532 B (spare 10,468 B), is opened for reading only; no byte of
+it is touched. No draw, no make; no file written but the print.
+
+THE RULE. The film's upper teeth are split into pieces by shared points as where_sum.py does it (the same lines), so piece 12 is
+the piece where_sum.print.txt and piece_sum.print.txt name so (the control: 86 triangles, 45 points, box least
+(9.194, -110.937, 36.505) mm). For each of the film's 68 shapes: how many of the piece's 45 points it steps by more than
+0.001 mm, the greatest step in mm, and the mean of the steps. A shape "steps the piece" if it steps one point or more. Beside
+each such shape, what the rough's piece 12 read in piece_sum.print.txt, copied from that print.
+
+THE FORECAST, one line, written before the tool; I say first that I have read the rough's piece 12 (3 shapes: mouthRollUpper,
+mouthRollLower, mouthRight) and the film's whole upper teeth (6 shapes, the greatest 9.3085 mm), so it is not a blind one:
+F1: 3 shapes step the film's piece 12 (mouthRollUpper, mouthRollLower, mouthRight), and the greatest step is 7.0 to 9.4 mm.
+F2: the bound 20 s is kept; under 3 s expected.
+
+THE SIZE AND THE BOUND: one file of 10.0 MB read once; memory far under the cap of 3,000,000 kB; root 0 MB; the print under
+1 MB in /dev/shm; bound 20 s by the tool's own alarm. No start under 1,640 MB free on root; stop at 1,600 MB.
