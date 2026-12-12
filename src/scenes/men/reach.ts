@@ -64,8 +64,8 @@ export const PUSH_KINDS: ReadonlySet<HandMoveKind> = new Set<HandMoveKind>(["ant
  * bet_grab), Donnie's keys of pipeline/blender/donnie/actions.json (pocket_reach, money_reach).
  */
 export const TOP_UP_STEPS: Readonly<Record<string, readonly [touch: number, letGo: number]>> = {
-  "vince.action.top-up-his-money": [6, 16],
-  "donnie.action.top-up-his-money": [6, 14],
+  "vince.action.top-up-his-money.1": [6, 16],
+  "donnie.action.top-up-his-money.1": [6, 14],
 };
 
 /** TUNING. */
