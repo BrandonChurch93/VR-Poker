@@ -1,0 +1,56 @@
+swap4_words.txt -- the rule, the size against the cap, the dated forecast and the bound of the ONE run the lead's B7080 (2) grants:
+"ONE run that reads apart the two things your report leaves NOT READ (each tier carrying its own toothpick ... or the film's finer
+lips). The same sums as the run of Report 426 on four pairings: each tier's head files with their own toothpick, as now, and with
+the other tier's toothpick (its rest place and its rideM names as its own file holds them; where a name is missing its ride is
+nought, and the print says which). Rule and forecast pushed first ... Bound 30 s".
+Written Dec 12 after the clock read 10:25:16 AM MT by Vince's head's second builder. Pushed before the tool's file is written.
+The film file is 9,989,532 B (spare 10,468 B); it is opened for reading only and no byte is added to it.
+
+WHAT IS MADE: swap4_sum.py on the scratch branch (path pipeline/heads/vince/tripo/scratch/join1/). By sums only: no draw, no make,
+no file written, no head file changed; it prints. One run through the guard, cwd the clone. The four files, read only: the placed
+rough and the placed film (public/assets/men/), the made rough and the made film (/dev/shm/join1/most/).
+ The four pairings, on the placed files and on the made files alike (so 8 sets of 11 poses, each at the file's ring and at 1.05 mm,
+ the row's eye, the row's angles):
+   RR  the rough head with the rough's toothpick      (as now; the control)
+   FF  the film head with the film's toothpick        (as now; the control)
+   RF  the rough head with the film's toothpick       (swapped)
+   FR  the film head with the rough's toothpick       (swapped)
+ "The toothpick" of a file is all its own file holds of it: its 60 points, its rest place and its rideM. A name of the laugh's 16
+ that a toothpick's rideM lacks rides nought; the print names each such name, and names what one rideM has and the other has not.
+ The sums are film2_sum.py's lines; one change of form and none of arithmetic: the triangles' corner and two edges are laid out once
+ for a posed head and used for all its lines to the eye, where film2_sum.py laid them out again for each line. The control says
+ whether that changed a count.
+
+THE SIZE AGAINST THE CAP (a SUM; the guard's cap is 3,000,000 kB): the four files read whole, 27 MB together; one head's targets
+laid out at a time, the film's 46 MB, the rough's 68 x 7,439 x 3 x 8 B = 12 MB; a posed head's three triangle arrays 3.6 MB on the
+film; each line's working arrays about 8 MB. Under 150 MB of data beside the interpreter and numpy: it fits.
+THE COST (a SUM): 2 sides x 2 heads x 2 toothpicks x 2 rings x 11 poses x 13 lines to the eye = 2,288 lines, 1,144 on the film
+heads and 1,144 on the rough heads. film2_sum.py took 5.0 s for 572 lines on the film heads and eye2_sum.py 2.7 s for 1,144 lines on
+the rough heads: at those rates 10 s and 2.7 s, 13 s together; with the triangles laid out once I expect 7 to 13 s. Bound 30 s by
+the tool's own alarm. If the alarm ends it, what is printed is all that was read and I say so; the placed files come first.
+
+THE RULE, written before any number of the swapped pairings exists. For each swapped pairing, side, ring and pose there is the
+count c, the count T of the toothpick's own tier (RR for the rough's toothpick, FF for the film's) and the count H of the head's
+own tier, same side, ring and pose. A cell is a PARTING cell where T and H differ. In a parting cell c FOLLOWS THE TOOTHPICK when
+|c - T| < |c - H|, FOLLOWS THE HEAD when |c - H| < |c - T|, and is BETWEEN when the two are equal. From the pushed prints
+(eye2_sum.print.txt 062a6289, film2_sum.print.txt 7a203b58) the parting cells are 12 for each swapped pairing, 24 in all: placed
+own03 to own07 at each ring (10) and made own00 at each ring (2).
+ If the toothpick parts the tiers: RF reads as FF and FR reads as RR; all 24 parting cells follow the toothpick.
+   RF placed 0,0,0,0,0,3,6,9,13,13,13 at the file's ring and 0,0,0,0,0,0,5,12,13,13,13 at 1.05 mm; RF made 6 then 13 ten times at both.
+   FR placed 0,0,0,5,9,13,13,13,13,13,13 and 0,0,0,3,10,13,13,13,13,13,13; FR made 10 then 13 ten times, and 13 eleven times.
+ If the lips part the tiers: RF reads as RR and FR reads as FF (the two lines above changed about); all 24 follow the head.
+
+THE FORECAST, dated Dec 12, 10:25:16 AM MT clock read before it was written. A line that falls is said as fallen; one run.
+ S1  The control: RR and FF give the counts of the pushed prints in 88 of 88 cells (2 pairings x 2 sides x 2 rings x 11 poses).
+ S2  The toothpick does the most of it: of the 24 parting cells 18 or more follow the toothpick; my one number 22. My reason, a SUM
+     from the prints: at own00 the film's inner end stands 1.42 mm (placed) and 0.96 mm (made) lower in z than the rough's, which
+     is the size of the ring itself. My least sure line: I have no number for how the film's lips differ from the rough's.
+ S3  Of the 24 parting cells, c equals T exactly in 10 or more.
+ S4  The 64 cells that are not parting cells (T equals H): c equals that count in 58 or more of 64.
+ S5  No name of the laugh's 16 is missing from any of the four rideM (the film's lack eyeWideLeft, which the laugh does not weigh):
+     rides taken as nought 0. The toothpick's 60 points: I do not know whether the tiers' points are the same; the print says the
+     largest difference and this line makes no forecast of it.
+ S6  The bound 30 s by the tool's own alarm; 7 to 13 s expected; root's dip 0 to 1 MB. No run under 1,640 MB free on /.
+
+WHAT STAYS: no file of record changes; nothing placed, offered or laid; the made pair not committed; no row reworded; rows 665 and
+719 NOT MET as worded; the toothpick's lay and length parked; the film px read not made.
