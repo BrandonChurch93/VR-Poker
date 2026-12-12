@@ -1,0 +1,66 @@
+B6940 (1): RESULT OF THE ONE START OF tests/table.fansteps.test.ts
+The table's second builder, 4:35 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, NOT CAST by the first table.
+Headset: UNKNOWN. A read: no test of record written or changed, no
+bar set, nothing offered, joined or laid. Nothing is called MET.
+
+THE START (bash /tmp/b6940.1.sh, pushed first in c7ed6234)
+ Tree: scratch trial (a), 3bb48983e99a15f6be28fe35f3eae66bbf65a757,
+ 0 changes, 0 zz. Command:
+  NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+   tests/table.fansteps.test.ts
+ 4:30:11 to 4:35:12 AM, 301 s by the wall, EXIT 0; the file's own
+ Duration 290.91 s; Tests 6 passed (6). Bound 362 s, not reached;
+ B6940 (5) NOT used. Available column 7,193 MB at the start, 6,553
+ MB at the least, 7,206 MB at the end; 10,318 MB free on /. Print:
+ b6940.1.fansteps.3bb48983.raw.txt (48 lines).
+
+MY MISS, FIRST
+ I forecast RED at the file's line 433 (the table's steps over 60
+ mm), Donnie 1 to 400 over, the largest 60 to 66 mm. READ: 0 over
+ 60 mm (Sal 0, Vince 0, Donnie 0); 6 passed. The forecast was
+ wrong. The largest step of the night is now Donnie's, 59.8 mm at
+ tick 17142, card.0, "idle" (the print gives one decimal): about
+ 0.2 mm under the file's 60 mm. On a97378a6 the largest was Sal's,
+ 55.7 mm (4.3 mm under); on the top 0743e0b4 itself: UNKNOWN.
+
+READ AGAINST FORECAST (the whole night of seed 2, 71,492 ticks,
+622,900 steps of the men's cards, 10,091 of them drawn on a way)
+ steps over 60 mm       forecast 1 to 400, READ 0          MISS
+ largest step           forecast 60 to 66, READ 59.8 mm    MISS
+ none of 80 mm or more  forecast holds,    READ holds
+ seconds                forecast 290,      READ 290.91 (wall 301)
+ The lines I forecast only "if line 433 holds":
+ standing card on its way, Donnie: forecast 125 to 160 mm, READ
+  126.0 mm (tick 40980, card.13, "idle"); the file's 250 mm.
+  On a97378a6 it was 85.2 mm: 40.8 mm farther from his hold.
+ at an end, Donnie: READ 70.8 mm (the file's 150 mm), as before.
+ Donnie's least face angle, not face up: forecast 90 to 101
+  degrees on a way, READ 97.6 on a way (1,848 steps), 97.0 at an
+  end (tick 59140, card.31); under 90 at 0 steps. Before: 101.0
+  on a way: 3.4 degrees less.
+ turn over 30 degrees: forecast 0, READ 0 (Donnie 0 of 2,599
+  steps); the most 26.0 degrees, Vince's, tick 15026, as before.
+ the drawer keeps nothing: forecast 0, READ 0 at ticks 4702
+  (Donnie), 4731, 5011, and 0 at ticks 5972, 6604, 17920.
+ a card that has left a hand: READ 0.000 mm, passes, as forecast.
+ the show's turn (three tests): pass, as forecast; most 25.7
+  degrees, seed 5.
+
+NOT (a)'S, AS FAR AS I CAN SAY
+ Against my print on a97378a6 (an ancestor of the top, 353 commits
+ under it) two numbers of other men differ: Sal at an end 81.1 mm
+ (then 92.5); Vince on his way 99.6 mm (then 100.7, another tick).
+ (a) is Donnie only by its code; I hold no print of this file on
+ the top 0743e0b4 itself, so whether these two came with the top
+ is UNKNOWN. A start of the same file on 0743e0b4 would say; it is
+ unnamed, so it is asked and not run (B6666 (1)).
+
+WHAT THIS DOES NOT SAY
+ One seed (2), rough tier. Other seeds: UNKNOWN. 0.2 mm of room is
+ thin: a hand placed a little farther from a row on another night
+ would step over 60 mm. The form's ball (100 mm) and its arc set
+ the way's length; a slower way (more ticks) would give room but
+ is a change to the top's timing and is not tried.
+ Through-a-card readings over the whole night under (a): UNKNOWN;
+ the two ways of b6929.1 are all I have read.
