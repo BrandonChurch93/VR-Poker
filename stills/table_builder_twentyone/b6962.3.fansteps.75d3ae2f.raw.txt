@@ -1,0 +1,53 @@
+HEAD 75d3ae2fbd09d3872a5270083d1dd8e5855afd73 changes 0 zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit --reporter=verbose tests/table.fansteps.test.ts
+BOUNDS stopped after 362 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 5:18:44 AM available 7189 MB (the available column), disk 10020 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+MEASURED rough, seed 2, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 52 (Sal 0, Vince 0, Donnie 52), the largest 60.9 mm at tick 61701, card.30, Donnie doing "show his cards"; with the hold's own step over 60 mm 0 (Sal 0, Vince 0, Donnie 0); the largest of all 60.9 mm at tick 61701, card.30, Donnie doing "show his cards"; by action: Donnie: show his cards 22; Donnie: idle 16; Donnie: ask for cards 14; standing cards over 0.15 m from the hold 0; the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none
+MEASURED rough, seed 2, tick 4702 (Donnie has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 4731 (Sal has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 5011 (Vince has a card in the middle of a way): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+ × |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way 193452ms
+   → the table's steps over 60 mm: expected 52 to be less than or equal to 0
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the drawer keeps nothing: cards in the middle of a way are drawn at the same places at a tick whether every tick before it was drawn or none 10810ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none
+MEASURED rough, seed 2, the first 20000 ticks drawn at every tick: 25 cards that left a fan on a path (Donnie, Sal, Vince), 318 ticks of them read: the drawn hand's offset changed 0.000 mm in a tick at the most (card.20 at tick 17927, out of Vince's fan since tick 17913); the man's left hold itself went 78.8 mm in a tick at the most meanwhile (Sal's left hold at tick 12868, card.4 out of his fan since tick 12859)
+MEASURED rough, seed 2, tick 5972 (card.8, out of the fan of Donnie): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 6604 (card.10, out of the fan of Sal): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+MEASURED rough, seed 2, tick 17920 (card.1, out of the fan of Vince): the 52 cards drawn after no draw before, against drawn at every tick: the largest difference of a matrix's number 0
+
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > a card that has left a hand takes none of the hand's later steps, and is drawn at the same place whether every tick before was drawn or none 51224ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt
+MEASURED rough, seed 5, the list read: at tick 52364 5 cards of Donnie's (card.22, card.31, card.34, card.42, card.45) are turned face up where they lay in his row; drawn at every tick from tick 52363 to 52378: the most a card turned in one tick 25.7 degrees (card.22 at tick 52365); each turned on 7 to 7 ticks; its middle off its slot's place on the felt 0.00 mm at the most; its lowest corner -0.00 mm from the felt at the lowest; its middle 31.1 mm over the felt at the highest; from the turn's second tick on, the back and not the face to the player's eyes at 0 card-ticks, the face's side 66.7 degrees off the line to the eyes at the most
+
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn: a man's cards turned face up where they lie in his row turn 30 degrees a tick at the most, over 6 ticks or more, each over its place with its lower edge on the felt 20879ms
+stdout | tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth
+MEASURED, the show's turn in closed form, every slot of the row: the faces are to the player's eyes from the turn's tick Sal 4, Vince 1, Donnie 1 on (of 7)
+
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn in closed form: from face down to face up about the card's long side in equal steps, the lower edge on the felt 3ms
+ ✓ |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > the show's turn is to the seat: from its second tick the face, not the back, of every card of Vince's and Donnie's rows is to the player's eyes; Sal's from the fourth 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.fansteps.test.ts > a card of a man goes between his row and his hand over ticks (B528, B785 4) > rough, the whole night of seed 2: by the table no card of a man steps 80 mm or more in a tick, its steps over 60 mm are 0, a standing card is in the hand, no face is shown, and no card of Sal's or Vince's or Donnie's turns over 30 degrees in a tick on its way
+AssertionError: the table's steps over 60 mm: expected 52 to be less than or equal to 0
+ ❯ tests/table.fansteps.test.ts:433:53
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 passed (6)
+   Start at  12:18:45
+   Duration  279.27s (transform 2.30s, setup 0ms, import 2.72s, tests 276.37s, environment 0ms)
+
+EXIT 1
+END 5:23:25 AM, 281 s by the wall; available at the least 6553 MB, now 7193 MB (the available column), read each second; disk 10020 MB free on /
+Headset: UNKNOWN

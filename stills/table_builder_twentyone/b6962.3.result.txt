@@ -1,0 +1,93 @@
+B6962 (3): TRIAL (a2), ONE START OF THE FAN STEPS FILE: STOP S1 READ
+The table's second builder, 5:24 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me where said so, with the command. NOT CAST by the
+first table. Headset: UNKNOWN against every mm, degree and second
+here. A scratch trial: not named, not offered, not laid; no test of
+record written or changed; no bar, pin or limit moved; the fault is
+FOUND, NOT MENDED. Nothing is called MET.
+
+THE TRIAL IS PUT ASIDE. Stop S1 of my paper b6962.2.forecast.txt
+(commit 23b3bd70) read: steps over the file's 60 mm.
+
+THE TREE
+ branch twentyone/scratch-a2-b6962-on-0743, pushed, no force
+ commit 75d3ae2fbd09d3872a5270083d1dd8e5855afd73
+ parent 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (the top)
+ src/scenes/table/draw.ts alone, 79 lines in and 1 out (MEASURED:
+ git diff --stat 0743e0b4 75d3ae2f); the diff is beside this
+ paper, b6962.3.a2.diff.txt.
+ A type check of (a2): NOT RUN, UNKNOWN (unnamed; asked 5:17 AM).
+
+THE ONE START (MEASURED; bash /tmp/b6962.3.sh 75d3ae2f..., which is
+b6962.3.sh.txt of commit 23b3bd70)
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.fansteps.test.ts
+ start 5:18:44 AM, end 5:23:25 AM, 281 s by the wall (forecast
+ 290 s, bound 362 s, not met); the file's own Duration 279.27 s.
+ EXIT 1. Tests 1 failed, 5 passed (6).
+ Available column: before 7,200 MB, at the least 6,553 MB, after
+ 7,189 MB. Free on /: before 10,033 MB, after 10,033 MB. One
+ process; nothing beside it but the wait. Home tree after: 7a5b884d
+ on twentyone/local-fan-fourth, 0 changes, 0 probes, 0 running.
+ No second start was made (the start ended with a reading).
+
+THE RED ROW (the file's first test, 193,452 ms)
+ "rough, the whole night of seed 2: by the table no card of a man
+ steps 80 mm or more in a tick, its steps over 60 mm are 0, ..."
+ AssertionError: the table's steps over 60 mm: expected 52 to be
+ less than or equal to 0, at tests/table.fansteps.test.ts:433:53
+
+LINE 1 OF THE FILE, THE THREE TREES (MEASURED, each from its print)
+                          top 0743e0b4  (a) 3bb48983  (a2) 75d3ae2f
+ steps over 60 mm, table        0             0            52
+   Sal / Vince / Donnie      0 / 0 / 0     0 / 0 / 0    0 / 0 / 52
+ the largest step, mm          55.8          59.8          60.9
+   whose, tick, card         Sal 57091     Donnie 17142  Donnie 61701
+                             card.8 sip    card.0        card.30
+                                                         show cards
+ of 80 mm or more               0             0             0
+ hold's own step over 60 mm     0             0             0
+ least face angle, not up    92.0 Vince    92.0 Vince    92.0 Vince
+                             tick 50488    tick 50488    tick 50488
+ ticks / steps / on a way    71,492 / 622,900 / 10,091 on all three
+ (a2)'s 52 by action: Donnie "show his cards" 22, "idle" 16, "ask
+ for cards" 14.
+
+THE REST OF THE FILE ON (a2)
+ Lines 2 to 7 of the first test (standing card on its way and at an
+ end, the ways' ticks, the world's own place, the face angle by
+ man, the turn in a tick, the show's turn in the night) are NOT
+ PRINTED: the test ended at its line 433. So for (a2) these are
+ UNKNOWN: Donnie's standing card on its way (top 84.5 mm, (a)
+ 126.0 mm), his face angle on a way (top 101.0, (a) 97.6), the
+ turn in a tick. Stops S2 and S4 are therefore NOT READ, neither
+ way. Stop S3 (the parting) is NOT READ: it was to come from the
+ stills after a start that holds.
+ The other five tests passed. Their 9 MEASURED lines are letter
+ for letter the top's (MEASURED: each of the 9 lines of
+ grep '^MEASURED' on (a2)'s print is a line of the top's print).
+ In all: (a2)'s print has 10 MEASURED lines of the file's 16; 9
+ the same as the top's, 1 moved (line 1, above), 6 not printed.
+
+MY FORECAST AGAINST THE READING
+ forecast: STOP S1; Donnie 1 to 300 steps over 60 mm, Sal 0, Vince
+  0; the largest 60.0 to 61.2 mm, Donnie's; none of 80 mm; the
+  first test red at line 433; 1 failed, 5 passed; exit 1; lines 2
+  to 7 not printed; about 290 s.
+ read: all of these as forecast (52; 60.9 mm; 281 s).
+ NOT READ by this print: my sum's 61.055 mm for card.31 at tick
+  4699 (the print names only the night's largest, at tick 61701).
+  It stays RECKONED.
+
+WHAT THIS IS AND IS NOT
+ (a2) keeps the fan together by its build (each card keeps its
+ place about the middle); whether it does so to the eye is
+ UNKNOWN, no still of it was drawn. By the table it steps 60.9 mm
+ where the file allows 60: over by 0.9 mm, on 52 steps of 10,091.
+ RECKONED only, not built, not run, first ways only (c618ece1): at
+ a ball of 90 mm the sum's largest step is 58.351 mm, at 80 mm
+ 55.678 mm. I start neither without the lead's word.
+
+B6962 (4) (the three side by side by file in full, and two sheets)
+ is NOT DONE: it was ruled for a start that holds, and this one
+ did not. No still of (a2) was drawn.
