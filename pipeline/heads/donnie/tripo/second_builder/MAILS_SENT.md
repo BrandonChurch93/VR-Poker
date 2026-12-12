@@ -821,3 +821,5 @@ Every frame, film: mean off 3.791 (3.54; 4.723); further off 262,273 (234,386; 3
 None picked.
 Why: NOT READ. Nothing MET. Item 210.
 Next: forecast, one start: his laugh's peak by rows standing. Mail 8:18 AM.
+
+SENT 7:52 AM MT Dec 12 (the words above, 148 by wc -w).
