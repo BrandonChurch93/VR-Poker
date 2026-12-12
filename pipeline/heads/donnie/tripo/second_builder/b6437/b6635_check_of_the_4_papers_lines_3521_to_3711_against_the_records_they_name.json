@@ -1,0 +1,614 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "pipeline/heads/donnie/tripo/second_builder/B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 3521,
+ "toLine": 3711,
+ "records": 57,
+ "leaves": 995,
+ "least": 100.0,
+ "numbersRead": 208,
+ "foundInARecord": 88,
+ "foundInNone": 120,
+ "notFound": [
+  {
+   "line": 3521,
+   "number": "3355",
+   "text": "## The check of this paper's lines 3355 on: FORECAST (6:08 PM MT)"
+  },
+  {
+   "line": 3523,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on the lines from 3355 to"
+  },
+  {
+   "line": 3523,
+   "number": "3355",
+   "text": "The tool of 700532846, not changed, on the lines from 3355 to"
+  },
+  {
+   "line": 3532,
+   "number": "3355",
+   "text": "## The check of lines 3355 to 3520: the read (6:10 PM MT). VK19 NOT JUDGED, by a miss of m"
+  },
+  {
+   "line": 3534,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at ccdc19075 before the"
+  },
+  {
+   "line": 3539,
+   "number": "178",
+   "text": "178 of 194 found (91.8 in 100). File overwritten."
+  },
+  {
+   "line": 3539,
+   "number": "194",
+   "text": "178 of 194 found (91.8 in 100). File overwritten."
+  },
+  {
+   "line": 3539,
+   "number": "91.8",
+   "text": "178 of 194 found (91.8 in 100). File overwritten."
+  },
+  {
+   "line": 3541,
+   "number": "194",
+   "text": "the file run 1 had just written: 187 of 194. Spoiled; file"
+  },
+  {
+   "line": 3544,
+   "number": "194",
+   "text": "52 records: 148 of 194 found (76.3 in 100), 46 in none."
+  },
+  {
+   "line": 3544,
+   "number": "76.3",
+   "text": "52 records: 148 of 194 found (76.3 in 100), 46 in none."
+  },
+  {
+   "line": 3550,
+   "number": "3078",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3550,
+   "number": "3354",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3550,
+   "number": "217",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3550,
+   "number": "186",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3550,
+   "number": "85.7",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3550,
+   "number": "700532846",
+   "text": "before said again (3078, 3354, 217, 186, 85.7, 700532846, the"
+  },
+  {
+   "line": 3551,
+   "number": "267",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "281",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "1,109",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "7,856",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "205",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "228",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "676",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "191",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3551,
+   "number": "674",
+   "text": "tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,"
+  },
+  {
+   "line": 3552,
+   "number": "900",
+   "text": "git's walk's 900 to 210, 61.4), line and commit names (3156,"
+  },
+  {
+   "line": 3552,
+   "number": "210",
+   "text": "git's walk's 900 to 210, 61.4), line and commit names (3156,"
+  },
+  {
+   "line": 3552,
+   "number": "61.4",
+   "text": "git's walk's 900 to 210, 61.4), line and commit names (3156,"
+  },
+  {
+   "line": 3552,
+   "number": "3156",
+   "text": "git's walk's 900 to 210, 61.4), line and commit names (3156,"
+  },
+  {
+   "line": 3553,
+   "number": "486",
+   "text": "486, 308599574) and forecasts' bounds (500, 300, 650, 730,"
+  },
+  {
+   "line": 3553,
+   "number": "308599574",
+   "text": "486, 308599574) and forecasts' bounds (500, 300, 650, 730,"
+  },
+  {
+   "line": 3553,
+   "number": "500",
+   "text": "486, 308599574) and forecasts' bounds (500, 300, 650, 730,"
+  },
+  {
+   "line": 3553,
+   "number": "650",
+   "text": "486, 308599574) and forecasts' bounds (500, 300, 650, 730,"
+  },
+  {
+   "line": 3553,
+   "number": "730",
+   "text": "486, 308599574) and forecasts' bounds (500, 300, 650, 730,"
+  },
+  {
+   "line": 3554,
+   "number": "450",
+   "text": "450, 680). None stands as a count where a record holds"
+  },
+  {
+   "line": 3554,
+   "number": "680",
+   "text": "450, 680). None stands as a count where a record holds"
+  },
+  {
+   "line": 3560,
+   "number": "68.5",
+   "text": "shares of VK13 (68.5), VK15 (71.4) and VK17 (85.7) each stand"
+  },
+  {
+   "line": 3560,
+   "number": "71.4",
+   "text": "shares of VK13 (68.5), VK15 (71.4) and VK17 (85.7) each stand"
+  },
+  {
+   "line": 3560,
+   "number": "85.7",
+   "text": "shares of VK13 (68.5), VK15 (71.4) and VK17 (85.7) each stand"
+  },
+  {
+   "line": 3562,
+   "number": "3078",
+   "text": "records. Run again on lines 3078 to 3354 with those left out,"
+  },
+  {
+   "line": 3562,
+   "number": "3354",
+   "text": "records. Run again on lines 3078 to 3354 with those left out,"
+  },
+  {
+   "line": 3563,
+   "number": "217",
+   "text": "A READ WITH NO FORECAST: 166 of 217 found (76.5 in 100), 51 in"
+  },
+  {
+   "line": 3563,
+   "number": "76.5",
+   "text": "A READ WITH NO FORECAST: 166 of 217 found (76.5 in 100), 51 in"
+  },
+  {
+   "line": 3567,
+   "number": "208.8",
+   "text": "again from the check before, but for four of the areas (208.8;"
+  },
+  {
+   "line": 3568,
+   "number": "4,202.2",
+   "text": "4,202.2; 246.9 mm2; 222 triangles), which no record holds as"
+  },
+  {
+   "line": 3568,
+   "number": "246.9",
+   "text": "4,202.2; 246.9 mm2; 222 triangles), which no record holds as"
+  },
+  {
+   "line": 3568,
+   "number": "222",
+   "text": "4,202.2; 246.9 mm2; 222 triangles), which no record holds as"
+  },
+  {
+   "line": 3571,
+   "number": "208.8",
+   "text": "committed reader: 208.8, 4,202.2, 246.9 and 222, the same. No"
+  },
+  {
+   "line": 3571,
+   "number": "4,202.2",
+   "text": "committed reader: 208.8, 4,202.2, 246.9 and 222, the same. No"
+  },
+  {
+   "line": 3571,
+   "number": "246.9",
+   "text": "committed reader: 208.8, 4,202.2, 246.9 and 222, the same. No"
+  },
+  {
+   "line": 3571,
+   "number": "222",
+   "text": "committed reader: 208.8, 4,202.2, 246.9 and 222, the same. No"
+  },
+  {
+   "line": 3572,
+   "number": "2644",
+   "text": "number wrong. Lines 2644 to 2868 and 2869 to 3077 are not run"
+  },
+  {
+   "line": 3572,
+   "number": "2868",
+   "text": "number wrong. Lines 2644 to 2868 and 2869 to 3077 are not run"
+  },
+  {
+   "line": 3572,
+   "number": "2869",
+   "text": "number wrong. Lines 2644 to 2868 and 2869 to 3077 are not run"
+  },
+  {
+   "line": 3572,
+   "number": "3077",
+   "text": "number wrong. Lines 2644 to 2868 and 2869 to 3077 are not run"
+  },
+  {
+   "line": 3580,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed. Lines 2644 to 2868 against"
+  },
+  {
+   "line": 3580,
+   "number": "2644",
+   "text": "The tool of 700532846, not changed. Lines 2644 to 2868 against"
+  },
+  {
+   "line": 3580,
+   "number": "2868",
+   "text": "The tool of 700532846, not changed. Lines 2644 to 2868 against"
+  },
+  {
+   "line": 3581,
+   "number": "2869",
+   "text": "the b6632 and b6609 json records; lines 2869 to 3077 against"
+  },
+  {
+   "line": 3581,
+   "number": "3077",
+   "text": "the b6632 and b6609 json records; lines 2869 to 3077 against"
+  },
+  {
+   "line": 3586,
+   "number": "2644",
+   "text": "- VK21: lines 2644 to 2868: 45 to 68 in 100 found (68.5 as"
+  },
+  {
+   "line": 3586,
+   "number": "68.5",
+   "text": "- VK21: lines 2644 to 2868: 45 to 68 in 100 found (68.5 as"
+  },
+  {
+   "line": 3588,
+   "number": "2869",
+   "text": "- VK22: lines 2869 to 3077: 50 to 71 in 100 found (71.4 as"
+  },
+  {
+   "line": 3588,
+   "number": "71.4",
+   "text": "- VK22: lines 2869 to 3077: 50 to 71 in 100 found (71.4 as"
+  },
+  {
+   "line": 3596,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at fb19990db before the"
+  },
+  {
+   "line": 3601,
+   "number": "2644",
+   "text": "- VK21 held: lines 2644 to 2868, 40 records: 46 of 89 found"
+  },
+  {
+   "line": 3601,
+   "number": "2868",
+   "text": "- VK21 held: lines 2644 to 2868, 40 records: 46 of 89 found"
+  },
+  {
+   "line": 3602,
+   "number": "51.7",
+   "text": "(51.7 in 100), 43 in none; as run at 5:46 PM 61 (68.5)."
+  },
+  {
+   "line": 3602,
+   "number": "68.5",
+   "text": "(51.7 in 100), 43 in none; as run at 5:46 PM 61 (68.5)."
+  },
+  {
+   "line": 3603,
+   "number": "2869",
+   "text": "- VK22 held: lines 2869 to 3077, 52 records: 57 of 112 found"
+  },
+  {
+   "line": 3603,
+   "number": "3077",
+   "text": "- VK22 held: lines 2869 to 3077, 52 records: 57 of 112 found"
+  },
+  {
+   "line": 3604,
+   "number": "50.9",
+   "text": "(50.9 in 100), 55 in none; as run at 5:55 PM 80 (71.4)."
+  },
+  {
+   "line": 3604,
+   "number": "71.4",
+   "text": "(50.9 in 100), 55 in none; as run at 5:55 PM 80 (71.4)."
+  },
+  {
+   "line": 3607,
+   "number": "2362",
+   "text": "names (2362, 2643, 2644, 2868), names of a commit and of the"
+  },
+  {
+   "line": 3607,
+   "number": "2643",
+   "text": "names (2362, 2643, 2644, 2868), names of a commit and of the"
+  },
+  {
+   "line": 3607,
+   "number": "2644",
+   "text": "names (2362, 2643, 2644, 2868), names of a commit and of the"
+  },
+  {
+   "line": 3607,
+   "number": "2868",
+   "text": "names (2362, 2643, 2644, 2868), names of a commit and of the"
+  },
+  {
+   "line": 3608,
+   "number": "700532846",
+   "text": "scratch's sha256 (700532846; 13409779), a note's bytes"
+  },
+  {
+   "line": 3608,
+   "number": "13409779",
+   "text": "scratch's sha256 (700532846; 13409779), a note's bytes"
+  },
+  {
+   "line": 3609,
+   "number": "2037",
+   "text": "(2037), the tallies (243, 245, 252), the disk (1612; 2,094),"
+  },
+  {
+   "line": 3609,
+   "number": "243",
+   "text": "(2037), the tallies (243, 245, 252), the disk (1612; 2,094),"
+  },
+  {
+   "line": 3609,
+   "number": "252",
+   "text": "(2037), the tallies (243, 245, 252), the disk (1612; 2,094),"
+  },
+  {
+   "line": 3609,
+   "number": "1612",
+   "text": "(2037), the tallies (243, 245, 252), the disk (1612; 2,094),"
+  },
+  {
+   "line": 3609,
+   "number": "2,094",
+   "text": "(2037), the tallies (243, 245, 252), the disk (1612; 2,094),"
+  },
+  {
+   "line": 3610,
+   "number": "679",
+   "text": "the lead's 679 (my wrong word 50; the record holds 678), a"
+  },
+  {
+   "line": 3611,
+   "number": "77.6",
+   "text": "share said again (77.6), and of the areas 812, 25.8, 373"
+  },
+  {
+   "line": 3611,
+   "number": "812",
+   "text": "share said again (77.6), and of the areas 812, 25.8, 373"
+  },
+  {
+   "line": 3611,
+   "number": "373",
+   "text": "share said again (77.6), and of the areas 812, 25.8, 373"
+  },
+  {
+   "line": 3612,
+   "number": "246.9",
+   "text": "twice and 246.9 seven times, each a subtraction or share of"
+  },
+  {
+   "line": 3613,
+   "number": "373",
+   "text": "cells that records hold (25.8, 373 and 246.9 made again now"
+  },
+  {
+   "line": 3613,
+   "number": "246.9",
+   "text": "cells that records hold (25.8, 373 and 246.9 made again now"
+  },
+  {
+   "line": 3616,
+   "number": "68.5",
+   "text": "So the three shares I wrote for VK13, VK15 and VK17 (68.5,"
+  },
+  {
+   "line": 3617,
+   "number": "71.4",
+   "text": "71.4, 85.7) are of runs that counted the checks' own records;"
+  },
+  {
+   "line": 3617,
+   "number": "85.7",
+   "text": "71.4, 85.7) are of runs that counted the checks' own records;"
+  },
+  {
+   "line": 3618,
+   "number": "51.7",
+   "text": "with those left out they read 51.7, 50.9 and 76.5. By the"
+  },
+  {
+   "line": 3618,
+   "number": "50.9",
+   "text": "with those left out they read 51.7, 50.9 and 76.5. By the"
+  },
+  {
+   "line": 3618,
+   "number": "76.5",
+   "text": "with those left out they read 51.7, 50.9 and 76.5. By the"
+  },
+  {
+   "line": 3639,
+   "number": "500",
+   "text": "- SW2: rows in jawOpen alone, in the box: 500 to 530 (the"
+  },
+  {
+   "line": 3639,
+   "number": "530",
+   "text": "- SW2: rows in jawOpen alone, in the box: 500 to 530 (the"
+  },
+  {
+   "line": 3641,
+   "number": "400",
+   "text": "- SW3: rows in both, in the box: 100 to 400 over 10 degrees."
+  },
+  {
+   "line": 3642,
+   "number": "1,500",
+   "text": "- SW4: rows in both, all of the head: under 1,500 of 7,009"
+  },
+  {
+   "line": 3665,
+   "number": "463",
+   "text": "- SW3 held: 227 of 799 with rows in both (463 fewer than with"
+  },
+  {
+   "line": 3666,
+   "number": "287",
+   "text": "none; 287 fewer than with jawOpen's alone)."
+  },
+  {
+   "line": 3667,
+   "number": "1,949",
+   "text": "- SW4 held: 605 of 7,009 on all the head (1,949 fewer than"
+  },
+  {
+   "line": 3671,
+   "number": "10,000,000",
+   "text": "shape that carries rows costs bytes; the film's 10,000,000 B"
+  },
+  {
+   "line": 3675,
+   "number": "297",
+   "text": "Forecasts in all: 297 cells, 71 not held, 3 not judged."
+  },
+  {
+   "line": 3680,
+   "number": "10,000,000",
+   "text": "the line that printed it (10,000,000 less 9,957,220; printed"
+  },
+  {
+   "line": 3681,
+   "number": "231",
+   "text": "42780 after). With 289 and 176 at 6:08 PM and 231, 86 and 42"
+  },
+  {
+   "line": 3700,
+   "number": "9,604",
+   "text": "| viseme_aa alone | 686 | 9,604 B | 3,430 B |"
+  },
+  {
+   "line": 3700,
+   "number": "3,430",
+   "text": "| viseme_aa alone | 686 | 9,604 B | 3,430 B |"
+  },
+  {
+   "line": 3701,
+   "number": "8,433",
+   "text": "| the 14 visemes among speech's 41 | 8,433 | 118,062 B | 42,165 B |"
+  },
+  {
+   "line": 3701,
+   "number": "118,062",
+   "text": "| the 14 visemes among speech's 41 | 8,433 | 118,062 B | 42,165 B |"
+  },
+  {
+   "line": 3701,
+   "number": "42,165",
+   "text": "| the 14 visemes among speech's 41 | 8,433 | 118,062 B | 42,165 B |"
+  },
+  {
+   "line": 3703,
+   "number": "10,000,000",
+   "text": "The scratch stands 42,780 B under the 10,000,000 B bar (B6609"
+  },
+  {
+   "line": 3705,
+   "number": "33,176",
+   "text": "floats would leave 33,176 B; the 14 visemes' as floats are"
+  },
+  {
+   "line": 3706,
+   "number": "75,282",
+   "text": "75,282 B over; as signed bytes they would leave 615 B, with"
+  },
+  {
+   "line": 3706,
+   "number": "615",
+   "text": "75,282 B over; as signed bytes they would leave 615 B, with"
+  },
+  {
+   "line": 3709,
+   "number": "165,638",
+   "text": "way (165,638 B; 31,655 B). The file holds 15 visemes; 14 are"
+  },
+  {
+   "line": 3709,
+   "number": "31,655",
+   "text": "way (165,638 B; 31,655 B). The file holds 15 visemes; 14 are"
+  }
+ ]
+}

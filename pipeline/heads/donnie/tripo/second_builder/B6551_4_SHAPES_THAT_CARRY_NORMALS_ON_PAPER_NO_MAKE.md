@@ -3723,3 +3723,34 @@ blink.json. Forecast:
 - VK25: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 3521 to 3711: the read (6:17 PM MT). VK24 FELL; VK25 held
+
+Tool of 700532846, not changed, run once; forecast at 1223308f0
+before the run; record b6437/b6635_check_of_the_4_papers_
+lines_3521_to_3711_against_the_records_they_name.json, 57
+records. A check of my own paper; his record was among the
+records, and no number of these lines stands against it.
+- VK24 FELL: 208 numbers read, 88 found in a record (42.3 in
+  100), 120 in none; I forecast 55 to 80. These lines are for
+  the most part about the checks themselves, and the checks'
+  own records were left out.
+- VK25 held: the 120 (75 different), listed by the tool by line
+  and read by eye: the checks' own counts and shares said
+  again (178, 194, 91.8, 76.3, 217, 186, 85.7, 68.5, 71.4,
+  76.5, 51.7, 50.9, 77.6); line, commit and file names (3355,
+  3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,
+  700532846, 308599574, 13409779); tallies and the disk (267,
+  281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds
+  (500, 650, 730, 450, 680, 530, 400, 1,500); the points with
+  a normal of length 0 and git's walk said again; the lead's
+  679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,
+  373, 231); the bar (10,000,000); and sums and subtractions
+  printed by lines of my own before they were written (463,
+  287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,
+  75,282, 615, 165,638, 31,655). None stands as a count where
+  a record holds another number.
+- Run 1's 178 of 194 (91.8) and run 2's 187 at 6:10 PM have no
+  file: one overwritten, one removed. They are named so here
+  and are quoted nowhere else.
+Forecasts in all: 299 cells, 72 not held, 3 not judged.
