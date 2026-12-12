@@ -58,3 +58,10 @@ what. Rows and forecast first. Forecast 270 s, bound 360 s.
 UNKNOWN. N2, N3, C6 NOT READ. Owed, mine: c1 144 against 155 px. Stills and arrays stay under /dev/shm, unpushed.
 
 Guard: no hash, count or name in B7086 differs from my papers.
+
+## Put right at 10:27 AM, by a look at file names alone
+
+There is no folder b6837. The plan of B6837 (frame 46, c3, px (497, 527), (502, 562), (528, 556); parts 5 and 2 and
+faces 8765, 8772, 11358 named to be left out) stands in the drawers (b7019/fdraw_b7019.mjs line 689). The pushed
+prints that name face 8765 are b6803/out/d/print.json and b6889/out/print.json. C12 as proposed reads those two; I
+have not read their numbers.
