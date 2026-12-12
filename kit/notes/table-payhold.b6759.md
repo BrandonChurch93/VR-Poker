@@ -2615,3 +2615,32 @@ FORECAST
     I have no pad print here, and on 37c5b713 the wrist rises beside the rim with the hand reaching in.
 If a line falls or the start is ended from outside, I stop there and mail the numbers. One more go at 1.5 times
 the bound (228 s) only if the start ends by its bound alone with no reading (B6892).
+
+### 45.3 (B7008 (3)): READING of the one start, a cast on the men's builder's scratch 8ccf9448
+THE START (MEASURED): 7:11:06 AM to 7:13:05 AM on 8ccf944880a52ed43d1a8f332b662c24c89c3256 with the one untracked
+probe, exit 0, 119.3 s (forecast about 122, bound 152), 1 test passed, / 1,853 MB before and after; ticks 85,920 to
+85,975 of seed 3 printed (56); the probe taken out, the tree clean after. Print: b7008.c.8ccf9448.s3.Donnie.txt;
+reader's output b7008.padrow2.c.s3.Donnie.out.txt.
+FORECAST: (a) HELD. (b) HELD: "raise" since 85,928 (cut), drawn clip donnie.action.raise.1, steps 1 to 9 on 85,932
+to 85,964. (c) HELD. (d) HELD: at step 1 the wrist is 729.4 mm out and 12.0 mm under the felt's top, where 37c5b713
+has it 742.3 mm out and 9.2 mm under. (e) HELD.
+ON TICKS 85,932 TO 85,964 (33 ticks), MEASURED:
+- THE WRIST'S LONGEST STEP: 54.4 mm (ticks 85,932, 85,936 and 85,940); no step over 60.0 mm. Step by step: 54.4,
+  54.4, 54.4, 44.1, 54.3, 54.2, 54.1, 54.0, 53.9 mm on the first tick of steps 1 to 9, 0.0 on the three after each.
+  (Before the asked ticks: 54.9 mm on 85,928, the raise's step 0.)
+- UNDER THE TABLE'S TOP (ROW 1): 0 pad points of 242 on every tick.
+- UNDER THE RAIL'S DRAWN FACE (FACE rail): 0 on every tick. Under the felt's or any other skin of the table's file:
+  0 on every tick. Between the skins (ROW 2): 0 on every tick.
+- THE WAY, tick by tick as the print has it, hand_R flat / against the felt's top: 729.4 / -12.0 (85,932 to 85,935);
+  716.5 / +40.8; 703.6 / +93.5; 680.2 / +130.3; 628.6 / +123.8; 577.5 / +117.3; 527.0 / +110.8; 477.4 / +104.3;
+  428.8 / +97.9 (85,964).
+- PAD POINTS LOWER THAN THE FELT'S TOP (740.0 mm), all outside the 600 mm edge: 242 of 242 on 85,932 to 85,935 (the
+  nearest 644.1 mm out) and on 85,936 to 85,939 (627.7 mm out); 117 on 85,940 to 85,943 (the nearest 609.2 mm out,
+  16.6 mm under at the deepest); 0 from 85,944 on. The table's file is 601.5 mm out at its widest (the rail's
+  tape), so the print's list (inside 602 mm) holds every point that could be under a skin of it.
+- PAD POINTS LISTED BUT UNDER NO SKIN: 3 on 85,956 to 85,959 (752.8 mm high), 26 on 85,960 to 85,963 (750.0 mm at
+  the lowest), 64 on 85,964 (747.3 mm at the lowest), all over the felt, 328.3 to 430.9 mm out.
+- THE STACKS: stack.Donnie.17 to 20 have touch 85,964 and let go 85,992 by the table's steps; they stand on 85,932
+  to 85,963 and ride from 85,964. So the asked ticks are the hand's way to the touch and the touch's own tick.
+WHAT THIS IS: a read on scratch. It calls no bar MET, names nothing and offers nothing. NOT READ on 8ccf9448: any
+other tick, night, seed or man; any row of his or of record; his top ups; the ticks after 85,975.
