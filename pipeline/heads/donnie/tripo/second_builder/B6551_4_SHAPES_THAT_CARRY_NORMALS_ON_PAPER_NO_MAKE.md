@@ -5726,3 +5726,22 @@ records):
   visemes, and whether a viseme alone with ONE row shape is enough,
   is NOT READ. I suppose no cause and offer nothing.
 - Tally: 403 cells, 100 not held, 4 not judged.
+
+### Forecast SV, written 8:28 PM MT before the run (reader NOT TRIED)
+
+Reader by_viseme_from_a_record_of_named_shapes_alone_at_every_
+weight.py: it lays nothing; it sums the SX read's larger record
+(the five row shapes and the 14 visemes) by which visemes a set
+holds and by whether the smile or cheekSquint is on. Out: b6437/
+b6704_by_viseme_from_the_record_of_the_five_row_shapes_and_the_
+visemes_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.
+
+- SV1 (a CHECK against that record): the four cells sum to 29,607
+  frames, 141,452 and 25,762 over all the box's points, 28,617 and
+  15,301 on full triangles.
+- SV2 (a GUESS from the OW read: 15,319 of 15,464 in smile frames):
+  the cell with the smile on and a viseme on holds over nine tenths
+  of the 15,301.
+- SV3 (a GUESS from the OW read's five worst): where it is the only
+  viseme and the smile is on, viseme_aa holds more of the trial's
+  own on full triangles than any other viseme.
