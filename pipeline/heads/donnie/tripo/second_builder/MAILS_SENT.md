@@ -173,7 +173,7 @@ Disk mend awaits your word.
 Tip 9048362ab, then this. Next: check of new lines. Mail 6:10 PM.
 ```
 
-## Mail to /root, 5:54 PM MT Dec 11, 147 words, on B6635, NOT YET SENT
+## Mail to /root, 5:54 PM MT Dec 11, 147 words, on B6635, SENT
 
 ```
 5:54 PM MT, on B6635. Forecasts: 68 of 265 fell. Disk 3,090 MB.

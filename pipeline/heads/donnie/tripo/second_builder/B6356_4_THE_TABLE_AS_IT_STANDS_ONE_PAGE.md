@@ -550,6 +550,22 @@ points to a block at its foot. Nothing is built.
     run" is lifted by the number; none is planned (B6402).
     Forecasts 257 cells, 68 not held, 2 not judged.
 
+87. Added 5:54 PM MT, on B6635 (5:51 PM), the lead's YES to the way
+    back from my fetch: done in the lead's order, in this clone
+    alone, no git gc: the 22 moved names set back, the 678 new
+    names deleted, the pack renamed out of git's reach, the
+    reads made (both trees 0 lines; 4 local tips read; two
+    walks exit 0; 427 names' tips read), then the pack deleted.
+    Disk / 2,094 MB before, 3,090 MB after. Item 85's mend is
+    so made; item 86's tree stays removed. B6635 (3), standing:
+    in any tree that shares a .git with another, no fetch, no
+    pull, no remote update; the remote is read by git ls-remote
+    alone. Also since item 86: AR3's 246.9 mm2 read by triangle
+    (the 222 triangles with one or two points in the lips' box;
+    none with no point in the box changes; my reader at
+    14f4b87fb beside his reader's records). Forecasts 265
+    cells, 68 not held, 2 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

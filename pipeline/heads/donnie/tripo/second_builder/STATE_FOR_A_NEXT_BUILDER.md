@@ -2139,3 +2139,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   lead's to rule. The check of the (4) paper's lines 2644 to 2868:
   VK13 fell, VK14 held. Forecasts 257 cells, 68 not held, 2 not
   judged. NEVER fetch in any tree here.
+- 5:54 PM MT Dec 11: B6635 came 5:51 PM: YES to the way back, in an
+  order (a) to (e). DONE 5:53 PM: 22 names set back, 678 deleted,
+  the pack renamed, reads made, the pack deleted. Disk / 3,090 MB.
+  Lists: b6437/b6635_*.txt and /dev/shm/s1/b6635/. Left as they
+  are: the 22 names' logs hold the fetch's line (a value that no
+  longer reads), and .git/worktrees/j3/FETCH_HEAD (157,327 B)
+  lists hashes that no longer read. B6635 (3), STANDING: in any
+  tree that shares a .git with another: no fetch, no pull, no
+  remote update; read the remote by git ls-remote alone. B6635
+  (1): the lead names the scratch branch to the second mouth's
+  builder for one read by file; its tip is 56f357f0e (told 5:45
+  and 5:54 PM). AR3's 246.9 mm2 by triangle: AT1 to AT4 held (my
+  reader area_over_10_off_by_points_of_each_triangle_in_the_
+  box.py). Mailed 5:54 PM; next mail 6:24 PM. Forecasts 265
+  cells, 68 not held, 2 not judged.
