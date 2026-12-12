@@ -1,0 +1,36 @@
+B6951 (1): FORECAST, PUSHED BEFORE THE ONE START
+The table's second builder, 4:54 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. Headset: UNKNOWN. A READ: no test of
+record written or changed, no bar set, nothing called MET.
+
+THE START: tests/table.fansteps.test.ts, unchanged, on the top
+0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, one start, after the
+stills of B6940 (2) (all drawn; nothing is open). bash /tmp/
+b6951.1.sh (b6951.1.sh.txt):
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.fansteps.test.ts
+ SECONDS: 290 s by the file's Duration (on 3bb48983 it was 290.91
+ s, 301 s by the wall). BOUND: 362 s, 1.25 times the forecast; once
+ more at 543 s if it ends by its bound alone with no reading. Not
+ started under 1,640 MB on the available column or 2,000 MB free on
+ /; stopped under 1,600 MB available.
+
+FORECAST: 6 passed, exit 0. For the three men, against my print
+on trial (a) 3bb48983 (b6940.1) and on a97378a6 (b6398.4d):
+ SAL AND VINCE: every number as on 3bb48983, since (a) is Donnie
+  only by its code. So: standing card on its way Sal 197.5 mm,
+  Vince 99.6 mm; at an end Sal 81.1 mm, Vince 87.7 mm; least face
+  angle Sal 96.2, Vince 92.0 degrees; the two that differ from
+  a97378a6 (Sal 81.1 at an end, Vince 99.6 on his way) came with
+  the top.
+ DONNIE: as on a97378a6: standing card on its way 85.2 mm (126.0
+  under (a)); at an end 70.8 mm; least face angle 97.0 at an end,
+  101.0 on a way (97.6 under (a)); 0 steps over 60 mm.
+ THE LARGEST STEP of the night: Sal's 55.7 mm at tick 26361,
+  card.17, "idle" (Donnie's 59.8 mm under (a)).
+ THE MOST TURN in a tick: 26.0 degrees, Vince's, tick 15026; over
+  30 degrees 0 for each man; a card that left a hand 17.1.
+ The drawer keeps nothing: 0 at the six ticks. Show's turn: as on
+  3bb48983 (25.7 degrees, seed 5).
+ Where I may be wrong: Donnie's numbers on the top are UNKNOWN
+  until read; 353 commits lie between a97378a6 and the top.
