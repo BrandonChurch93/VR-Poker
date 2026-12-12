@@ -1,0 +1,36 @@
+B7020 (1): THE FIRST START (THE TOP), A FALLEN FORECAST, WRITTEN
+BEFORE THE SECOND START
+The table's second builder, 7:35 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me, with the command; NOT CAST by the first table.
+Headset: UNKNOWN against every number. No count is in this paper:
+the counts come by file after the second start.
+
+THE START: bash /tmp/b7005.3.sh top, the probe zz_tipways as
+pushed at 784392cc (sha256 15414d6a2fe8a3db3dfc688afc91a9ea7daae8
+e92453132e2c8e3112dd6b92c5; MEASURED the same as the pushed file),
+on the top 0743e0b4, ZZ_SEED=2 ZZ_MEN=Donnie.
+ 7:33:58 to 7:34:46 AM, 48 s by the wall, bound 125 s, exit 0,
+ 1 passed, vitest's Duration 46.14 s (tests 43.33 s; the probe's
+ own limit 120 s). Available column 7,179 MB before, 6,601 MB at
+ the least, 7,180 MB after; 9,772 MB free on / before, 9,768 MB
+ after. The probe was taken out again; home 7a5b884d, 0 changes.
+
+FALLEN FORECAST: I wrote 75 to 100 s; it took 48 s. On the better
+side. My sum took a drawn tick at under 10 ms from the first-ways
+read, whose 6.35 s held the scene's making; a drawn tick is
+nearer 2.5 ms.
+NEW FORECAST FOR THE SECOND START ((a2) at 90 mm): 44 to 56 s,
+exit 0, 1 passed. The bound stays 125 s, as granted.
+
+INSIDE THE FORECAST: ways found 45; 45 files, 24 up and 21 down;
+ticks drawn 3,780; pass A went to tick 71492, the night over.
+
+THE CHECK THAT THE READING IS NOT CHANGED, ON THE TOP (diff of
+b6906.tipparts.seed2.0743e0b4.donnie.<way>.out.txt, the print of
+3:01 AM, with the new file of the same way)
+ way up, S 4699: 107 lines differ: the head line (1 out, 1 in)
+  and the 105 turn lines the old print does not have; other 0.
+ way down, S 5965: 107 lines differ: the same; other 0.
+ THE CHECK HOLDS ON THE TOP. The like check on (a2) at 90 mm
+ (against the prints of 6:42 AM, head line alone) comes after the
+ second start and before any count.
