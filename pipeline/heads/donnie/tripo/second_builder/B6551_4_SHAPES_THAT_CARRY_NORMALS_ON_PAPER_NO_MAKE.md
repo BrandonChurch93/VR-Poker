@@ -7090,3 +7090,22 @@ over the shapes:
   or at other weights. Which of the two: NOT READ. No cause
   supposed.
 - Tally: 469 cells, 111 not held, 4 not judged.
+
+### WRONG WORD 66 (pushed at 11:09 PM, not mailed), written 11:10 PM MT
+
+The LA block above says "Which of the two: NOT READ". That is
+wrong: my own record holds the read. b6437/b6704_the_five_row_
+shapes_alone_at_every_weight_the_line_files_hold_film_ecafd11e_
+against_scratch_13409779_join_0743e0b4e.json (one page, the SX
+read): the five row shapes that stand in the line files (jawOpen,
+the smile pair, the cheekSquint pair) laid ALONE at every weight
+the line files hold for them (1,758 sets), summed over the frames:
+125 further-off point-frames on the scratch, 23 of them on full
+triangles, against 147,399 with every shape of the frame laid. And
+the five with the visemes: 141,452 of the 147,399.
+
+So it IS read, by file: at the line files' own weights the
+scratch's rows alone hold 125; the rest come where other shapes
+stand with them. Why: NOT READ. I looked in my records for a shape
+alone at a part weight and not for the five alone; the miss is
+mine.

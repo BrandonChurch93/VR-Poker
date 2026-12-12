@@ -1522,6 +1522,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   nine, each alone: 0 at 0.5, 3 at 0.25. Why: NOT READ. Nothing MET.
 - Tally: 469 cells, 111 not held, 4 not judged.
 
+139. Added 11:10 PM MT: WRONG WORD 66 (pushed, not mailed): the LA block
+  of the B6551 paper says of "with other shapes or at other
+  weights" that it is NOT READ. My own record holds it (the SX
+  read, b6437/b6704_the_five_row_shapes_alone_at_every_weight...
+  json): the five row shapes alone at the line files' own weights
+  hold 125 further-off point-frames on the scratch against 147,399
+  with every shape laid. Corrected in the paper below the block.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
