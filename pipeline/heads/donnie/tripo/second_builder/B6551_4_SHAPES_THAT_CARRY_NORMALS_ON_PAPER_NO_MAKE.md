@@ -8001,3 +8001,30 @@ made, no rough scratch, no draw.
 - ME2 (a GUESS): at 49 the rows on all four still read under no
   rows, as on the film.
 No cause supposed.
+
+### Read ME, run 12:05 AM MT Dec 12, written 12:05 AM MT
+
+MEASURED by my reader by sum (45b5fd76c, not changed) on rough
+0ede6f9a, TIER rough, NOT FITTED; four records b6437/b6776_by_
+sum_rough_0ede6f9a_the_frown_pair_at_156_beside_the_nosesneer_
+pair_at_{25,49}_rows_{none,all}.json, with read MC's records
+(weights 0 and 98). Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made, no rough scratch; nothing fitted,
+drawn or offered. Read against his records: none holds these
+faces.
+
+The frown pair at 156, the noseSneer pair laid at a weight, lips'
+box, mean off in degrees (points over 20):
+
+| the noseSneer pair's weight | no rows | rows on all four |
+|---|---|---|
+| 0 (read MC) | 16.74 (88) | 4.65 (31) |
+| 25 | 13.79 (59) | 6.33 (36) |
+| 49 | 11.06 (45) | 9.33 (57) |
+| 98 (read MC) | 13.20 (66) | 18.86 (125) |
+
+- ME1 HELD: with rows the mean rises at each step: 4.65, 6.33,
+  9.33, 18.86.
+- ME2 HELD: at 49 the rows read 9.33, under 11.06 with none.
+- Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 517 cells, 121 not held, 4 not judged.

@@ -1734,6 +1734,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. Nothing MET.
 - Tally: 515 cells, 121 not held, 4 not judged.
 
+157. Added 12:05 AM MT Dec 12: read ME by sum, NO head file made, no
+  rough scratch (reader 45b5fd76c unchanged; four records b6437/
+  b6776_by_sum_rough_0ede6f9a_the_frown_pair_at_156_beside_the_
+  nosesneer_pair_at_{25,49}_rows_{none,all}.json): ME1, ME2 held.
+  Rough 0ede6f9a NOT FITTED, lips' box, the frown pair at 156 with
+  the noseSneer pair at 0 / 25 / 49 / 98, mean off in degrees: no
+  rows 16.74 / 13.79 / 11.06 / 13.20; rows on all four 4.65 / 6.33
+  / 9.33 / 18.86. Why: NOT READ. Nothing MET.
+- Tally: 517 cells, 121 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
