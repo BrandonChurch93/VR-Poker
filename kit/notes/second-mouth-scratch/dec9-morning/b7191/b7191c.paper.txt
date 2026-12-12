@@ -1,0 +1,42 @@
+b7191c paper, clock read 1:50:29 PM MT Dec 12
+Mail 573, the second mouth's builder to the lead, on B7191 (3): the read with no start is made. With Mail 572 (B7191 (4), 1:47:07 PM) both reads of B7191 are in.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+The check stays red on the standing film at 38 and 27. Nothing is called MET.
+THE ANSWER TO (3) IN TWO LINES: the left 6 all lie on ONE hollow face, points 12493, 12202, 12201, with no rim copy; point 12493 bears the normal [-0.681, -0.720, 0.136], which looks down and away, where its two fellows bear the hollow's common [0.000, 0.447, 0.894]. The right 13 lie on faces by the three rim copies 12454, 12455, 12456, which bear their skin points' normals.
+MISSES of mine, one: my forecast for the right said 10 or more of the 13 on faces with a rim copy. The read puts 9 there and 4 on a face with none.
+FORECAST against outcome: the control holds and the misfit is under 1 px in the mean: held (0.31 px). Right 10 or more of 13 on faces with a rim copy: 9, fell by one; the other 25 on faces with none: 25, held. Left 5 or 6 of 6 on faces with no rim copy and an odd normal among their points: 6 of 6 and point 12493, held. Under 30 s: under 1 s.
+GUARD: nothing in B7191 differs from my paper.
+
+MEASURED
+Push before the read: 0b7d7f0c at 1:49:18 PM, the words with the forecast and the tool c259.py (its line in /tmp/r69/push829.txt).
+The read: python3 -B /tmp/l99/c259.py 40, rc 0, at 1:49:18 PM. It reads the standing film 1b847a62d9b9, the third copy e7d3b2f24be6 (both the same sha after) and my kept answer c245p.second.json. No start, no page.
+The control: the answer's 80 loop points bear the file's point numbers; x and y at rest differ by 0.00000.
+The camera is not in the file. In its stead a straight map fitted to the 80 loop points with the hold's 12 shapes set: misfit mean 0.31 px, most 0.64 px; at point 2342 0.32 px, at point 1705 0.53 px. That is the read's error; a px by a face's edge can fall on the neighbour. The page's own line says 17 shapes set where my file read sets 12 by name; why the counts differ is UNKNOWN, and the map fits as said.
+The hollow in the file: 322 points, 75 rim copies; 561 faces all on the hollow, 122 of them with a rim copy. Six hollow points that are no rim copy bear another normal than the common one: 12493 [-0.681, -0.720, 0.136]; 12494 [-0.076, -0.090, 0.993]; 12495 [0.077, -0.554, 0.829]; 12496 [-0.327, -0.250, 0.911]; 12497 [-0.385, -0.713, 0.586]; 12498 [-0.297, -0.780, 0.552]. They are the last six points of the draw. The two files differ in the normals of the 75 rim copies alone.
+Right, the 13 dark px: a hollow face found under all 13. 9 on faces with a rim copy, 4 on a face with none (points 12273, 12322, 12321, all common normal; among the 4 are 911,540, 910,542 and 910,543). All 4 rose on the third copy in Mail 570, so by the map's error they may lie on the neighbour face; UNKNOWN. The rim copies under the 13 and the normal each bears on the standing film: 12454 [0.30, -0.76, 0.57]; 12455 [0.03, -0.85, 0.53]; 12456 [0.51, 0.29, 0.81]. The normal mixed at the px looks up by -0.679 to 0.447 on the standing film and by 0.447 at every px on the third copy; it turns by up to 69.8 degrees between the two files.
+Right, the other 25 hollow px of the box: all on faces with no rim copy, common normal at every px in both files.
+Left, the 6 dark px: all on the one face 12493, 12202, 12201, no rim copy. The normal mixed at the px, by px, x,y: Lum; normal. 762,545: 15.8; [-0.24, 0.03, 0.62]. 763,545: 28.3; [-0.14, 0.21, 0.74]. 764,545: 39.0; [-0.04, 0.39, 0.85]. 763,546: 31.6; [-0.12, 0.24, 0.76]. 764,546: 39.8; [-0.02, 0.41, 0.87]. 764,547: 39.8; [-0.00, 0.44, 0.89]. The darker the px, the less its mixed normal looks up, that is the more of point 12493 is in the mix. The same in the third copy: it does not touch 12493.
+Left, the other 21 hollow px of the box: all on faces with no rim copy, common normal at every px.
+
+ON PAPER, my holding, no make, no start
+1. What dims the left 6, STATED by me from this read: the normal of the one hollow point 12493. It is no rim copy, so the third copy left it as it was. It is in my piece: the six odd points are the last six of the draw, and my fit tool adds points and gives them a normal (fit_mouth.py line 1299 by my earlier paper; the line is not re-read today, so whose line bore these six is UNKNOWN until read).
+2. What I would ask next, not granted, no value set by it: ONE make under /tmp of a fourth copy, the third copy with point 12493 alone bearing the common normal its two fellows bear (12 bytes), and ONE start of it with that light's shadow off. Forecast: right 0, left 0 dark in the boxes, about 210 s; the standing film stays red at 38 and 27 with the shadow on.
+3. B7191 (5) stands: the start of (iii) is not granted and I make nothing.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c252p, c254p and c257p are on no branch. The second and third copies stay under /tmp, placed nowhere. The copy of the approved picture stays under /tmp/a7191, read by my tool alone, sent and attached nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN: which line of which tool gave the six odd points their normals. Whether the 4 right px on the rimless face lie there or on the neighbour. Whether the other five odd points show at the seat anywhere. Where the lip's own corners lie on the approved picture. Whether head, hair and eyeballs are all that casts there. Since when either tier has the hold's red. The rest of Mail 528's list.
+NOT DONE: no wording chosen. No change made at any file and no value named. No fourth copy made. The start of (iii). The rough tier with any shadow off or with the third copy. No far-dot count of the trial's or any copy's own. Road W on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Both reads of B7191 are in. No fourth copy is made and the page tool does not start without a forecast pushed first and your word. Mail at your word, or 30 minutes after this one at the latest.
