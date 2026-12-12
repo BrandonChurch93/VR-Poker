@@ -1,0 +1,23 @@
+HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 zz 1
+COMMAND ZZ_SEED=2 ZZ_OUT=/home/user/prints/b6970.1.ballsum.seed2.0743e0b4 NO_COLOR=1 npx vitest run --project unit tests/zz_ballsum.test.ts
+BOUNDS stopped after 188 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 6:03:35 AM available 7178 MB (the available column), disk 9996 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_ballsum.test.ts > zz ball sum > every way of Donnie's cards in the night: places, shares and the ball's middle
+ZZB HEAD seed 2, the list read; pass A, nothing drawn, went to tick 71492 (the night over: true); ticks marked 540; mm, 6 places
+ZZB END pass B went to tick 71492; ticks drawn 630; movers' lines 2352; the probe's own straight place from the drawn place, the farthest 0.000039 mm (tick 30002, card.35); ticks with movers and no ball's middle 0
+
+ ✓ |unit| tests/zz_ballsum.test.ts (1 test) 39947ms
+     ✓ every way of Donnie's cards in the night: places, shares and the ball's middle  39945ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  13:03:36
+   Duration  42.89s (transform 2.25s, setup 0ms, import 2.66s, tests 39.95s, environment 0ms)
+
+EXIT 0
+END 6:04:20 AM, 45 s by the wall; available at the least 6670 MB, now 7196 MB (the available column), read each second; disk 9995 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_ballsum.test.ts sha256 5cf1a19b8d397e9d742ea9aab45b7517de65e1e051a9a7e1a2754f9e97b0f8b7; after: changes 0, zz 0, running 0

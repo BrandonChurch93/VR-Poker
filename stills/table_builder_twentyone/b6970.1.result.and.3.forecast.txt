@@ -1,0 +1,114 @@
+B6970 (1) AND B6974 (1), (2): THE PROBE'S START AND THE SUM OVER
+EVERY WAY; THEN THE FORECAST AND BOUNDS FOR B6970 (3)
+The table's second builder, 6:06 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me where said so, with the command; RECKONED where it
+is the reader's arithmetic. NOT CAST by the first table. Headset:
+UNKNOWN against every mm, degree and second. No test of record
+written or changed; no bar, pin or limit moved; nothing offered,
+joined or laid. Nothing is called MET.
+
+1. THE ONE PROBE START (MEASURED; bash /tmp/b6970.1.sh, which is
+   b6970.1.sh.txt of commit 686345ce, pushed before the start)
+ ZZ_SEED=2 ZZ_OUT=<print> NO_COLOR=1 npx vitest run --project unit
+  tests/zz_ballsum.test.ts      on the top 0743e0b4
+ start 6:03:35 AM, end 6:04:20 AM, 45 s by the wall (bound 188 s
+ not met); Duration 42.89 s; EXIT 0; 1 passed.
+ Available column: before 7,178 MB, at the least 6,670 MB, after
+ 7,184 MB. Free on /: before 10,008 MB, after 10,008 MB.
+ The probe was taken out again: home tree 7a5b884d, 0 changes, 0
+ probes, 0 running after.
+ Its lines: the night went to tick 71,492 and was over; 540 ticks
+ marked; 630 ticks drawn; 2,352 lines of a card on a way; the
+ probe's own straight place from the drawn place 0.000039 mm at
+ the farthest (tick 30002, card.35); ticks with a card on a way
+ and no ball's middle 0.
+ FALLEN FORECAST, on the better side: I wrote 70 to 150 s; it took
+ 45 s.
+
+2. THE READER'S OWN CHECK AT 100 mm (RECKONED: python3
+   b6970.1.sum.py.txt b6970.1.ballsum.seed2.0743e0b4.out.txt 100
+   90 80; its whole print is b6970.1.sum.out.txt)
+                          the file on 75d3ae2f     the reader
+ steps over 60 mm              52                      52
+  "show his cards"             22                      22
+  "idle"                       16                      16
+  "ask for cards"              14                      14
+ the largest                 60.9 mm                60.867 mm
+  card                       card.30                card.30
+  tick                        61701          61701, 61702, 61703
+ THE ONE DIFFERENCE, said as ruled: the reader's three steps of
+ card.30 are 60.867207 mm (tick 61701), 60.867215 mm (61702) and
+ 60.867204 mm (61703); its own largest is tick 61702 by
+ 0.000008 mm, where the file names tick 61701. The drawn places
+ are 32-bit numbers (one step of such a number at half a metre is
+ 0.00006 mm), and the reader adds the bow after that rounding
+ where the build adds it before; so 0.000008 mm is under what
+ either can tell apart. The 52 and the 60.9 mm are given again. I
+ take the check as holding and say so here for the lead to rule
+ otherwise.
+ The top itself by the same reader: 2,548 steps read, 0 over
+ 60 mm, the largest 49.228 mm (tick 14729, card.38).
+
+3. THE SUMS OVER EVERY WAY OF HIS IN THE NIGHT (RECKONED, the same
+   print; 2,548 steps, 540 fans on a tick, the form held for all
+   540 at each ball)
+ ball     over 60   over 59.0   largest      at
+ 100 mm     52        287       60.867 mm   tick 61701-3 card.30
+                                            "show his cards"
+  90 mm      0          0       57.938 mm   tick 61701-3 card.30
+                                            "show his cards"
+  80 mm      0          0       55.064 mm   tick 66666 card.23
+                                            "ask for cards"
+ by action, the largest step, mm:      100      90      80
+  "show his cards"   (550 steps)     60.867  57.938  55.042
+  "ask for cards"    (394 steps)     60.546  57.687  55.064
+  "idle"           (1,474 steps)     60.268  57.577  54.899
+  "play with his chain" (65)         59.981  57.272  54.612
+  "drum the rail"       (65)         59.438  56.708  54.075
+ My forecasts: 90 mm 57.6 to 58.6 (read 57.938, inside); 80 mm
+ 54.9 to 56.0 (55.064, inside); the top's 45.0 to 55.8 (49.228,
+ inside); ticks marked 500 to 2,500 (540, inside). The risk I
+ named (the form not holding on some tick at a smaller ball) did
+ not show: it held for every fan at 90 and 80 mm.
+ NOT SUMMED: the parting of the fan, a card through a hand, the
+ face angle, how far a standing card is from his hold.
+
+4. THE BALL OF B6970 (2): 90 mm, the larger of the two whose sum
+   keeps every step at or under 59.0 mm.
+ BUILT: branch twentyone/scratch-a2r90-b6970-on-0743, pushed, no
+ force; commit 0e336246904e881fc7d75d46e3565d44185d94cc; parent
+ the top 0743e0b4; src/scenes/table/draw.ts alone, 80 lines in and
+ 1 out against the top; against 75d3ae2f the ball's number (0.1 to
+ 0.09) and the comment's head, nothing else (MEASURED: git diff
+ 75d3ae2f 0e336246, 3 lines in and 2 out). Its diff against the
+ top is beside this paper, b6970.2.a2r90.diff.txt.
+
+5. FORECAST AND BOUNDS FOR B6970 (3), WRITTEN BEFORE EITHER START
+ ONE type check: bash /tmp/b6970.3.sh typecheck   (the package
+  file's own script: NO_COLOR=1 npm run typecheck, tsc --noEmit)
+  forecast 5 to 60 s (5 s on 3bb48983), bound 75 s as then; exit
+  0. If it ends otherwise: stop, mail, no start of the file.
+ ONE start: bash /tmp/b6970.3.sh fansteps
+  NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+   tests/table.fansteps.test.ts     on 0e336246
+  forecast 285 s, bound 362 s; once more at 543 s only if it ends
+  by its bound alone with no reading. Gates as before: no start
+  under 1,640 MB in the available column or 2,000 MB free on /;
+  stopped under 1,600 MB.
+ I FORECAST THAT IT HOLDS: exit 0, 6 passed, 16 MEASURED lines.
+  line 1: 0 steps over 60 mm (Sal 0, Vince 0, Donnie 0); the
+   largest 57.9 mm at tick 61701, card.30, Donnie doing "show his
+   cards" (the reader's 57.938; 57.8 to 58.1); counts 71,492
+   ticks, 622,900 steps, 10,091 on a way; least face angle 92.0,
+   Vince, tick 50488.
+  line 2: standing card on its way Sal 197.5, Vince 99.6 as the
+   top; Donnie 90 to 126 mm (the top 84.5, (a) 126.0; not summed);
+   at an end 81.1 / 87.7 / 70.8 as the top.
+  line 5: Donnie's face on a way 96.0 to 101.0 degrees (the top
+   101.0, (a) 97.6; not summed); in the night 97.0.
+  the other 13 lines letter for letter the top's.
+ THE STOPS, as in b6962.2.forecast.txt: S1 a step over 60 mm (or
+  of 80 mm); S2 a face angle under 90 degrees; S4 any other row
+  red. S3 (the parting wider than the top's on the same tick by
+  more than 1.0 mm) is read from the stills of B6962 (4), after a
+  start that holds. A stop that reads ends the trial.

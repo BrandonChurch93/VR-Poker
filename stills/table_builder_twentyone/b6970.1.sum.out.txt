@@ -1,0 +1,38 @@
+ZZB HEAD seed 2, the list read; pass A, nothing drawn, went to tick 71492 (the night over: true); ticks marked 540; mm, 6 places
+ZZB END pass B went to tick 71492; ticks drawn 630; movers' lines 2352; the probe's own straight place from the drawn place, the farthest 0.000039 mm (tick 30002, card.35); ticks with movers and no ball's middle 0
+READ: 630 ticks, 2764 card lines, 2352 of them movers; ticks with movers 540
+
+THE TOP ITSELF (no ball): steps read 2548; over 60 mm by the table 0 (none); with the hold's own step over 60 mm 0; over 59.0 mm 0; over 55.0 mm 0
+  the largest: 49.228 mm tick 14729 card.38 "show his cards"; 49.228 mm tick 14731 card.38 "show his cards"; 49.228 mm tick 14730 card.38 "show his cards"; 49.228 mm tick 14727 card.38 "idle"; 49.227 mm tick 42095 card.13 "ask for cards"; 49.227 mm tick 42094 card.13 "ask for cards"
+  "show his cards":  largest 49.228 mm (tick 14729, card.38); steps 550; over 59.0 mm 0
+  "idle":            largest 49.228 mm (tick 14727, card.38); steps 1474; over 59.0 mm 0
+  "ask for cards":   largest 49.227 mm (tick 42095, card.13); steps 394; over 59.0 mm 0
+  "play with his chain": largest 49.026 mm (tick 55771, card.37); steps 65; over 59.0 mm 0
+  "drum the rail":   largest 48.584 mm (tick 46751, card.29); steps 65; over 59.0 mm 0
+
+BALL 100 mm: steps read 2548; over 60 mm by the table 52 (show his cards 22; idle 16; ask for cards 14); with the hold's own step over 60 mm 0; over 59.0 mm 287; over 55.0 mm 779
+  fans on a tick the form held for 540, did not hold for 0 (those stand on the straight way)
+  the largest: 60.867 mm tick 61702 card.30 "show his cards"; 60.867 mm tick 61701 card.30 "show his cards"; 60.867 mm tick 61703 card.30 "show his cards"; 60.606 mm tick 21318 card.0 "show his cards"; 60.606 mm tick 21317 card.0 "show his cards"; 60.606 mm tick 21319 card.0 "show his cards"
+  "show his cards":  largest 60.867 mm (tick 61702, card.30); steps 550; over 59.0 mm 69
+  "ask for cards":   largest 60.546 mm (tick 66667, card.23); steps 394; over 59.0 mm 23
+  "idle":            largest 60.268 mm (tick 17150, card.0); steps 1474; over 59.0 mm 179
+  "play with his chain": largest 59.981 mm (tick 55779, card.37); steps 65; over 59.0 mm 8
+  "drum the rail":   largest 59.438 mm (tick 46759, card.29); steps 65; over 59.0 mm 8
+
+BALL 90 mm: steps read 2548; over 60 mm by the table 0 (none); with the hold's own step over 60 mm 0; over 59.0 mm 0; over 55.0 mm 377
+  fans on a tick the form held for 540, did not hold for 0 (those stand on the straight way)
+  the largest: 57.938 mm tick 61702 card.30 "show his cards"; 57.938 mm tick 61701 card.30 "show his cards"; 57.938 mm tick 61703 card.30 "show his cards"; 57.690 mm tick 21318 card.0 "show his cards"; 57.689 mm tick 21317 card.0 "show his cards"; 57.689 mm tick 21319 card.0 "show his cards"
+  "show his cards":  largest 57.938 mm (tick 61702, card.30); steps 550; over 59.0 mm 0
+  "ask for cards":   largest 57.687 mm (tick 66666, card.23); steps 394; over 59.0 mm 0
+  "idle":            largest 57.577 mm (tick 17151, card.0); steps 1474; over 59.0 mm 0
+  "play with his chain": largest 57.272 mm (tick 55781, card.37); steps 65; over 59.0 mm 0
+  "drum the rail":   largest 56.708 mm (tick 46761, card.29); steps 65; over 59.0 mm 0
+
+BALL 80 mm: steps read 2548; over 60 mm by the table 0 (none); with the hold's own step over 60 mm 0; over 59.0 mm 0; over 55.0 mm 4
+  fans on a tick the form held for 540, did not hold for 0 (those stand on the straight way)
+  the largest: 55.064 mm tick 66666 card.23 "ask for cards"; 55.042 mm tick 61702 card.30 "show his cards"; 55.042 mm tick 61701 card.30 "show his cards"; 55.042 mm tick 61703 card.30 "show his cards"; 54.959 mm tick 66667 card.23 "ask for cards"; 54.932 mm tick 14729 card.38 "show his cards"
+  "ask for cards":   largest 55.064 mm (tick 66666, card.23); steps 394; over 59.0 mm 0
+  "show his cards":  largest 55.042 mm (tick 61702, card.30); steps 550; over 59.0 mm 0
+  "idle":            largest 54.899 mm (tick 17151, card.0); steps 1474; over 59.0 mm 0
+  "play with his chain": largest 54.612 mm (tick 55781, card.37); steps 65; over 59.0 mm 0
+  "drum the rail":   largest 54.075 mm (tick 46761, card.29); steps 65; over 59.0 mm 0
