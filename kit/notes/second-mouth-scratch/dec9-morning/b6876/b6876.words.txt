@@ -1,0 +1,24 @@
+B6876 words, for point (1) (B6871 (6)), written before any run of c181.sh. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+GUARD ON B6876: nothing in it differs from my paper.
+
+WHAT c181.sh READS, by file, one start, bound 60 s (c181.py is its part (a)):
+ (a) the headers of the trial film (/tmp/l11/s6650.film.glb) and the base film (/tmp/s113/base.film.glb): the asset line,
+     the extras' keys, how the NORMAL steps are stored.
+ (b) the kept folder /tmp/l99/s6650tool: each file's size, sha256, blob id and whether that blob stands on the tools tip;
+     every line with the word NORMAL in its text files; and in the scripts those files name, found under /tmp/l99 or under
+     pipeline/ of the two work trees.
+ (c) the base film's make: the text files of /tmp/s113; under pipeline/ of the two work trees, the .py files with the word
+     NORMAL and the lines that name both a target and NORMAL; package.json's script lines that name film.
+ It keeps its whole print in /tmp/l99/c181.full.txt (my own print) beside the cut print.
+WHAT IT CANNOT SAY: what ran when the film was made; only what the files read today. Not searched: src/, tools/, tests/.
+FORECAST, before the run:
+ - (a) the asset line names a library or nothing, not a tool of mine: 2 in 3.
+ - (b) a line that writes a NORMAL into a shape's targets is found in the kept folder or a script it names: 3 in 4.
+   That line stands in a file of mine, not in teeth_nodes.py or make_piece.py: 1 in 2.
+ - (c) the trial's NORMAL steps are kept in the film; the base's make has a line that leaves them out or never makes them: 1 in 2.
+ - cost under 15 s: 9 in 10. Bound 60 s.
+It meets nothing. It names no value. No make, no draw.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
