@@ -6896,3 +6896,7 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Mail (1854) sent to the lead 5:41 PM MT on B6619 and B6629 (free MB first, (7) first, misses M1 to M5). No answer yet.
 - MEASURED 5:57:21 PM: root 1,789 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. Tip held; nothing laid; nothing joined; T2 stays scratch; the trial e705dfa1 cast once and not laid.
+- Third reader (low, 5:58 PM): turns 43, 44 on the tip: headset 8 of 8 green each, B4478, B4561 and rough reload green, film reload red by name; rough
+  reload whole-file readings 50 = 44 green, 6 red (turns 1, 6, 9, 10, 24, 25); no red off the list. Nothing asked; no answer owed.
+- MEASURED 6:14:19 PM: root 1,789 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
+  0 test runs of mine. No answer yet to mail (1854). Tip held; nothing laid; nothing joined; T2 stays scratch.
