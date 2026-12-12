@@ -1,0 +1,26 @@
+eye2_words.txt -- the words, the dated forecast and the bound of the ONE run the lead's B7065 (2) grants: "ONE run of your sums of
+row 665, no draw, with the page's eye and its up in place of the row's, ring at 1.80 and at 1.05 mm, python through the guard, about
+2 s, forecast pushed first; it reads whether any of the 22 counts or any place's flag moves with the eye."
+Written Dec 12 after the clock read 9:37:26 AM MT by Vince's head's second builder. Pushed before the tool's file is written.
+
+WHAT IS MADE: eye2_sum.py on the scratch branch (path pipeline/heads/vince/tripo/scratch/join1/). It is ring105_sum.py's lines for
+the posed points, the stick, the 13 places at the row's angles and the lines to the eye; the count is taken four times in each of
+the 22 cells (two rough files, own00 to own10): the file's ring and 1.05 mm, each with the row's eye (-0.033391, -0.098559, 1.145566)
+and with the page's eye (-0.042103, -0.068287, 1.124147), the place mostm_table.print.txt (41652510) reads in all 4 stills. No draw,
+no make, no file written; it prints. One run through the guard, cwd the clone.
+THE UP: read by file at 9:37 AM, row 665 (tests/faces.head.vince.test.ts l.676-712) takes of the eye only seatPicture(...).toEye,
+and toEye (l.334) takes the eye's place alone; the up enters l.324 (across), which this row does not call. So the page's up
+(-0.002545, 0.999965, -0.007998) in place of the row's changes nothing in this sum; the tool prints it and says so.
+
+THE FORECAST, dated Dec 12, 9:37:26 AM MT clock read before it was written. A line that falls is said as fallen; there is one run.
+ E1  The control, the row's eye: at the file's ring placed 0,0,0,5,9,13,13,13,13,13,13 | scratch 10 then 13 ten times; at 1.05 mm
+     placed 0,0,0,3,10,13,13,13,13,13,13 | scratch 13 eleven times: 44 of 44 as ring105_sum.print.txt (5dbeccd5).
+ E2  The page's eye at 1.05 mm: the 19 cells that read 0 or 13 read the same, 19 of 19; the three cells (placed own03, placed own04,
+     scratch own00) each within 1 of 3, 10, 13; my one numbers 3, 10, 13 (so: all 22 as the page's read).
+ E3  The page's eye at the file's ring: the 19 cells the same, 19 of 19; the three cells each within 1 of 5, 9, 10; my one numbers
+     5, 9, 10.
+ E4  Flags: of the 572 flags (2 rings x 22 cells x 13 places), those that differ between the two eyes: 6 or fewer; my one number 2.
+     My least sure line: the eyes are 1.517 degrees apart, and I have no number for how near a lip's edge the lines pass.
+ E5  The bound 60 s by the tool's own alarm; under 20 s expected (about 3 s); root's dip 0 to 1 MB. No run under 1,640 MB on /.
+
+WHAT STAYS: no file of record changes; nothing placed, offered or laid; no row reworded; rows 665 and 719 NOT MET as worded.
