@@ -1897,6 +1897,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       // discard, a gather: cards.ts, wayLeftOf): drawn from his built hand as it was on the tick they left it,
       // not from the world's fixed hold.
       const riders = list.filter((t) => t && t.kind === "card" && t.where !== "away" && wayFromOf(t)?.seat === name);
+      // SCRATCH TRIAL (a4) (the lead's B7082 (2), Dec 12, 2026): NOT OFFERED, NOT LAID. A card Donnie gave up is
+      // never drawn more upright than the cards he keeps of the fan it left: its turn is its own rule's at the
+      // lesser of its own share and the share of his kept cards that are on their way down (0 once they lie in
+      // his row; its own alone where he keeps none or holds them in his hand). Its place is not touched.
+      const keptOnWay = name === "Donnie" ? fan.filter((t) => !inFan(t)).map(fanUpOf) : [];
+      const keptLie = name === "Donnie" && !fan.some(inFan) && list.some((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "row" && !t.data.path);
+      const keptShare = keptOnWay.length > 0 ? Math.max(...keptOnWay) : keptLie ? 0 : 1;
       if (riders.length > 0) {
         nowOf(man);
         const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
@@ -1906,7 +1913,11 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
           const open = t.data.toFaceUp === true;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open));
+          const rideBase = onMove ?? { p: t.p, q: t.q };
+          const rideHand = fanCardPose(fanAt(then), from.i, from.n);
+          const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
+          const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
+          salPropPoses.set(t.id, keptShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, keptShare, rowCardPose(name, 0, open).q, open).q } : ride);
         }
       }
       if (fan.length === 0) return;
