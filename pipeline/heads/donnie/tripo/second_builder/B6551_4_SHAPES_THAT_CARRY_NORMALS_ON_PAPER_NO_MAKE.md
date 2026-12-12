@@ -7528,3 +7528,20 @@ records: none holds a mean off frame by frame.
   of the 170 files and over 5 in 46; the least is D1.124, 1.97.
 - Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 491 cells, 116 not held, 4 not judged.
+
+### Forecast LM, written 11:47 PM MT, before the run
+
+A read of my LK record alone (no head file opened, none made): the
+listed frames over 10 degrees under every-shape rows, by line file
+and by the shapes they hold. New reader of mine shapes_that_stand_
+in_the_listed_frames_over_a_mean_off_by_record.py, committed with
+this forecast before the run; it puts LK's counts by my own line
+on a committed reader.
+
+- LM1 (a CHECK against my line of read LK): 1,259 listed frames
+  over 10; 1,036 in the seven line files; 1,027 hold both pairs;
+  124 neither.
+- LM2 (a GUESS): of the 124 that hold neither pair, over 100 hold
+  a viseme.
+- LM3 (a GUESS): over half of the 124 hold a mouthSmile shape.
+No cause supposed.
