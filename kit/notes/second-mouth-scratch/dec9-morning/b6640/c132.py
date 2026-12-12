@@ -18,7 +18,7 @@ import numpy as np
 from scipy.spatial import cKDTree
 SCR = sys.argv[7]
 SRC5 = open('/tmp/l99/c125.py').read().split('\n')
-a5 = [k for k, s in enumerate(SRC5) if s.startswith('import sys, re')][0]; b5 = [k for k, s in enumerate(SRC5) if s.startswith('# (2) the sum')][0]
+a5 = [k for k, s in enumerate(SRC5) if s.startswith('import sys, re')][0]; b5 = [k for k, s in enumerate(SRC5) if s.strip() == "# (2) the sum's score against the page"][0]
 exec('\n'.join(SRC5[a5:b5]))
 a6 = [k for k, s in enumerate(SRC5) if s.startswith('run = {}')][0]; b6 = [k for k, s in enumerate(SRC5) if s.startswith("out('G4")][0]
 exec('\n'.join(SRC5[a6:b6]))
