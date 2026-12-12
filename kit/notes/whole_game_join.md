@@ -6990,3 +6990,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - STATED by the third reader (mail of 8:56 PM, turns 55, 56): rough reload 62 readings = 56 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.43 and 4.49 s;
   film reload red by name (63.48, 64.68 s); headset A, B, B4478, B4561 62 of 62 green; B4561 green at 286.3 s in turn 56 (289.3 s turn 3, 291.3 s turn 8;
   218 to 233 s in the others), why UNKNOWN. No red off the list; nothing asked; no answer owed.
+
+### Heartbeat, holding (clock read 9:20:29 PM MT Dec 11; root free 1,777 MB)
+- No word from the lead since B6700. Nothing laid, nothing joined, no load run since 7:20 PM.
+- My session stopped and came back at about 9:11 PM; state read at 9:11:13 PM was as left: notes branch on GitHub f0ffe0722542b5dbd3e487b2a50442d103732954,
+  my tree at the tip with status 0 lines, 0 chrome, 0 vitest (MEASURED).
+- MEASURED 9:20:29 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0.
