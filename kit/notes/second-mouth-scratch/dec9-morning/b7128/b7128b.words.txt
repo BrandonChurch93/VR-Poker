@@ -1,0 +1,19 @@
+b7128b words: the one-light form of my page read. MADE, NOT STARTED. It starts on the lead's word alone.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+WHY: the one start of B7128 (1), c241, ran to its wall of 420 s (11:47:10 AM to 11:54:08 AM, rc 1) and kept no answer. It took 4 more pictures in one call of the page. What one more picture costs: UNKNOWN.
+THE TOOLS:
+ c243.sh is c239.sh through c243.sed (wall 300 s, as c239.sh has it). Its page tool c243.gen.mjs (f6f3011bbc74, 313 lines) is c229.gen.mjs through c243.gen.sed: three places change.
+  After line 78, before the pictures: it lists every light with a shadow (type, name, parent, castShadow, shadow.intensity, strength, place), picks the casting spot light nearest above donnie_head_mount, and sets that one light's shadow.intensity to 0. The rest stay as the page sets them.
+  After line 115, after the picture: it reads all lights back. Line 260: the list, the pick and the read-back go into the answer under hold.c243.
+  It takes no more pictures than c239.gen.mjs took (that start: 212 s, the read in 208,266 ms).
+  No src line. No draw's receiveShadow is touched. It was not loaded dry and not checked by node.
+ c244.py <print limit> <label> is c240.py through c244.sed: the read by file of that answer beside the standing film's kept answer of 6:44 AM.
+THE COMMAND, if granted: bash /tmp/l99/c243.sh 40 c243p /tmp/l99/c241p.npmlogs.after.txt ; then python3 -B /tmp/l99/c244.py 44 c243p
+FORECAST:
+ The pick: Donnie's own top light, a SpotLight above his head's mount. 4 lights cast before the switch.
+ If castShadow of the men's top lights is not yet set when the tool picks (it is set per frame, lights.ts lines 1052 and 1074), the pick is the lamp. The print tells which.
+ If the pick is the light that casts on the hollow: right 38 to 13, left 27 to 6. If it is not: 38 and 27, each px at its very Lum.
+ If two lights share it: counts between. The check does not turn either way; its limit is 0.
+ The start: about 215 s against the wall of 300 s, rc 0. Lowest free disk about 3,445 MB (stop 3,050). Lowest free memory about 4,300 MB (stop 1,600). npm's logs 32 to 33, none gone.
+ Which draw casts: this read does not tell it.
+It is a read and calls nothing MET.
