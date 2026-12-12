@@ -1,0 +1,253 @@
+import { writeFileSync } from "node:fs";
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Pose, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { readTheList } from "../src/sound/testing/listread";
+import { fanCardPose, fanUpOf, fanWayShare, rowCardPose, spotOf } from "../src/scenes/table/cards";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+import { heldBy } from "../src/scenes/men/holds";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    scene3: stage.scene as THREE.Scene,
+    root,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+// PROBE, never committed (taken out again): THE PLACES AND JOINTS OF EVERY WAY OF DONNIE'S CARDS IN THE NIGHT, for
+// the sum of form (a2) at more than one ball (the lead's B6970 (1), Dec 12, 2026). On the top; no src line. One
+// process.
+//  PASS A, nothing drawn: the night of ZZ_SEED stepped to its end; a tick is MARKED when a card of Donnie's would
+//   be drawn with a share between 0 and 1 (draw.ts, carryFan: the card's own fanUpOf, or what he plays, whose
+//   share is fanWayShare(fanFlipTicks) or 1 less it; either is between 0 and 1 only when that number is).
+//  PASS B, a second night of the same seed: the whole scene drawn on every marked tick, the tick before and the
+//   tick after it. On each: his action, his left hold, the middle of his eight first and second finger joints
+//   (draw.ts of 75d3ae2f, ballMiddleOf, copied), and for each card of his in fan or row that no path moves
+//   (the fan steps file's own set) its drawn place (the matrix's last column, as that file reads it) and, where
+//   carryFan's own arithmetic (copied) gives it a share between 0 and 1, that share, its row place, its hand
+//   place and its place on the straight way.
+// The reader (b6970.1.sum.py) makes the sum; this probe adds nothing up but the check of its own copy: how far
+// its straight place is from the drawn one.
+const BALL_JOINTS = ["index_1_L", "index_2_L", "middle_1_L", "middle_2_L", "ring_1_L", "ring_2_L", "pinky_1_L", "pinky_2_L"];
+type V3 = [number, number, number];
+
+describe("zz ball sum", () => {
+  it("every way of Donnie's cards in the night: places, shares and the ball's middle", async () => {
+    const lines: string[] = [];
+    const out = process.env.ZZ_OUT ?? "/tmp/zz_ballsum";
+    const SEEDN = Number(process.env.ZZ_SEED ?? 2);
+    const read = await readTheList();
+    const scene = await sceneOf();
+    try {
+      const f6 = (n: number) => (n * 1000).toFixed(6);
+      const p3 = (p: ArrayLike<number>) => `${f6(p[0]!)} ${f6(p[1]!)} ${f6(p[2]!)}`;
+      const held = heldBy("Donnie");
+      if (!held) throw new Error("Donnie is not built");
+      const man = held.man as any;
+      const holdNode = man.body.holds.L as THREE.Object3D;
+      const inFan = (t: any): boolean => spotOf(t) === "fan";
+      const fanOf = (world: World): any[] =>
+        (world.things.list as any[])
+          .filter((t) => t && t.kind === "card" && t.data?.seat === "Donnie" && (inFan(t) || (spotOf(t) === "row" && !t.data.path && t.where !== "away" && t.heldBy === null && fanUpOf(t) > 0)))
+          .sort((a, b) => Number(a.data.slot) - Number(b.data.slot));
+      const between = (s: number): boolean => s > 0 && s < 1;
+      // PASS A
+      const marked = new Set<number>();
+      let lastTick = 0;
+      {
+        const nightA = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+        const worldA = nightA.engine.world as World;
+        while (!(worldA as any).game.over && worldA.tick < 400000) {
+          nightA.engine.step(1);
+          const fan = fanOf(worldA);
+          if (fan.length === 0) continue;
+          const gone = fan.some(inFan) ? fanWayShare(held.fanFlipTicks((worldA.men as any).Donnie, worldA.tick)) : 1;
+          if (between(gone) || fan.some((t) => between(fanUpOf(t)))) marked.add(worldA.tick);
+        }
+        lastTick = worldA.tick;
+        lines.push(`ZZB HEAD seed ${SEEDN}, ${read.timed}; pass A, nothing drawn, went to tick ${worldA.tick} (the night over: ${String((worldA as any).game.over)}); ticks marked ${marked.size}; mm, 6 places`);
+      }
+      const drawAt = new Set<number>();
+      for (const t of marked) for (const k of [t - 1, t, t + 1]) drawAt.add(k);
+      // PASS B
+      const cm = scene.cards;
+      const m = new THREE.Matrix4();
+      const _v = new THREE.Vector3();
+      const _q = new THREE.Quaternion();
+      const _rq = new THREE.Quaternion();
+      const root = scene.root;
+      const readHoldLPose = (): Pose => {
+        root.updateMatrixWorld(true);
+        holdNode.getWorldPosition(_v);
+        root.worldToLocal(_v);
+        holdNode.getWorldQuaternion(_q);
+        root.getWorldQuaternion(_rq).invert();
+        _q.premultiply(_rq);
+        return { p: [_v.x, _v.y, _v.z], q: [_q.x, _q.y, _q.z, _q.w] };
+      };
+      let joints: THREE.Object3D[] | null = null;
+      const ballMiddle = (): V3 | null => {
+        if (!joints) {
+          joints = [];
+          for (let up = holdNode.parent; up && joints.length < BALL_JOINTS.length; up = up.parent) {
+            const at = up;
+            joints = BALL_JOINTS.map((n) => at.getObjectByName(n)).filter((o): o is THREE.Object3D => !!o);
+          }
+        }
+        if (joints.length < BALL_JOINTS.length) return null;
+        const c: V3 = [0, 0, 0];
+        for (const j of joints) {
+          j.getWorldPosition(_v);
+          root.worldToLocal(_v);
+          c[0] += _v.x / joints.length;
+          c[1] += _v.y / joints.length;
+          c[2] += _v.z / joints.length;
+        }
+        return c;
+      };
+      const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      let drawn = 0;
+      let movers = 0;
+      let off = 0;
+      let offAt = "none";
+      let noBall = 0;
+      while (!(world as any).game.over && world.tick < lastTick) {
+        night.engine.step(1);
+        const T = world.tick;
+        if (!drawAt.has(T)) continue;
+        scene.draw(world, SEEDN);
+        drawn += 1;
+        const s = (world.men as any).Donnie;
+        holdNode.updateWorldMatrix(true, false);
+        const holdW = holdNode.getWorldPosition(new THREE.Vector3());
+        // carryFan's own arithmetic for Donnie, copied from draw.ts of the top.
+        const mine = new Map<string, { share: number; row: V3; hand: V3; way: V3 }>();
+        const fan = fanOf(world);
+        let ball: V3 | null = null;
+        if (fan.length > 0) {
+          const now = man.drawAt(world as never, T).now;
+          const gone = fanWayShare(held.fanFlipTicks((world.men as any).Donnie, T));
+          const played = fan.some(inFan) ? (held.fanDown(now) ? 1 - gone : gone) : 1;
+          const shares = fan.map((t) => (inFan(t) ? Math.min(played, fanUpOf(t)) : fanUpOf(t)));
+          const lying = (t: any): V3 => (inFan(t) ? rowCardPose("Donnie", Number(t.data.slot), false).p : rowCardPose("Donnie", Number(t.data.slot), t.data.faceUp === true).p) as V3;
+          if (!shares.every((x) => x <= 0)) {
+            const hold = held.fanHold(readHoldLPose());
+            fan.forEach((t, i) => {
+              const sh = shares[i]!;
+              if (!between(sh)) return;
+              const was = !inFan(t) && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1;
+              const inHand = (was ? fanCardPose(hold, Number(t.data.fanI), Number(t.data.fanN)) : fanCardPose(hold, i, fan.length)).p as V3;
+              const lie = lying(t);
+              const sc = Math.min(1, Math.max(0, sh));
+              mine.set(String(t.id), { share: sh, row: lie, hand: inHand, way: [lie[0] + (inHand[0] - lie[0]) * sc, lie[1] + (inHand[1] - lie[1]) * sc, lie[2] + (inHand[2] - lie[2]) * sc] });
+            });
+          }
+          if (mine.size > 0) {
+            ball = ballMiddle();
+            if (!ball) noBall += 1;
+          }
+        }
+        lines.push(`ZZB T ${T} action ${String(s?.action).replace(/ /g, "_")} hold ${p3(holdW.toArray())} ball ${ball ? p3(ball) : "none"} movers ${mine.size}`);
+        const his = new Set<string>();
+        for (const t of world.things.list as any[]) {
+          if (!t || t.kind !== "card" || (t.data.spot !== "fan" && t.data.spot !== "row") || t.data.path || t.where === "away" || String(t.data.seat) !== "Donnie") continue;
+          his.add(String(t.id));
+        }
+        cm.updateWorldMatrix(true, false);
+        const rows = cm.userData.rows as string[];
+        for (let r = 0; r < cm.count; r++) {
+          const id = String(rows[r] ?? "");
+          if (!his.has(id)) continue;
+          cm.getMatrixAt(r, m);
+          m.premultiply(cm.matrixWorld);
+          const e = m.elements;
+          if (!(Math.hypot(e[4]!, e[5]!, e[6]!) > 0)) continue;
+          const at: V3 = [e[12]!, e[13]!, e[14]!];
+          const mv = mine.get(id);
+          if (mv) {
+            movers += 1;
+            const d = Math.hypot(at[0] - mv.way[0], at[1] - mv.way[1], at[2] - mv.way[2]);
+            if (d > off) {
+              off = d;
+              offAt = `tick ${T}, ${id}`;
+            }
+          }
+          lines.push(`ZZB C ${T} ${id} at ${p3(at)}${mv ? ` share ${mv.share.toFixed(9)} row ${p3(mv.row)} hand ${p3(mv.hand)} way ${p3(mv.way)}` : ""}`);
+        }
+      }
+      lines.push(`ZZB END pass B went to tick ${world.tick}; ticks drawn ${drawn}; movers' lines ${movers}; the probe's own straight place from the drawn place, the farthest ${f6(off)} mm (${offAt}); ticks with movers and no ball's middle ${noBall}`);
+      console.log(lines[0]);
+      console.log(lines[lines.length - 1]);
+    } catch (e) {
+      lines.push(`ZZB FAILED: ${String((e as Error)?.stack ?? e)}`);
+      console.log(lines[lines.length - 1]);
+      throw e;
+    } finally {
+      writeFileSync(`${out}.out.txt`, lines.join("\n") + "\n");
+      scene.dispose();
+    }
+  }, 180000);
+});

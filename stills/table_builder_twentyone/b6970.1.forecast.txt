@@ -1,0 +1,83 @@
+B6970 (1): THE SUM AT BALLS OF 90 AND 80 mm OVER ALL THE WAYS:
+WHAT IT NEEDS, THE FORECAST AND THE STOPS. NOTHING IS STARTED.
+The table's second builder, 5:54 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. NOT CAST. Headset: UNKNOWN. No src line;
+no test of record written or changed; no bar set; nothing offered,
+joined or laid.
+
+WHY THE SUM CANNOT BE MADE FROM THE PAPER IN HAND (mailed 5:50 AM)
+ The sum is arithmetic on the top's probe prints. They hold two
+ ways of Donnie's only: his first way up (ticks 4692 to 4712, he
+ is in "idle") and his first way down (ticks 5958 to 5978, "ask
+ for cards"). The 52 red steps of (a2) are on other ways; the
+ largest (60.9 mm, tick 61701) is in "show his cards", of which I
+ hold no way. A way's sum needs his eight finger joints and his
+ cards' places on that way's ticks, and only a draw gives them.
+
+ASKED, NOT STARTED: ONE START OF A PROBE ON THE TOP 0743e0b4
+ probe  zz_ballsum (beside this paper as zz_ballsum.test.ts.txt),
+        untracked in tests/ for the start and taken out again
+ runner bash /tmp/b6970.1.sh  (beside this paper, b6970.1.sh.txt):
+        ZZ_SEED=2 ZZ_OUT=<print> NO_COLOR=1 npx vitest run
+         --project unit tests/zz_ballsum.test.ts
+ Pass A, nothing drawn: the night of seed 2 to its end; a tick is
+  marked when a card of his would be drawn with a share between 0
+  and 1. Pass B: the scene drawn on each marked tick, the tick
+  before and the tick after; printed: his action, his left hold,
+  the ball's middle, each card's drawn place, and for a mover its
+  share, row place, hand place and straight place (the top's own
+  arithmetic of carryFan, copied).
+ Forecast 70 to 150 s, bound 188 s (as mailed: forecast 150 s);
+  exit 0; 1 passed. Once more at 282 s only if it ends by its
+  bound alone with no reading. Gates: no start under 1,640 MB in
+  the available column or 2,000 MB free on /; stopped under
+  1,600 MB.
+ The probe's syntax was read by esbuild's transform of the one
+ file (exit 0; no test, no type check, nothing drawn). Whether it
+ runs is UNKNOWN until it is started.
+
+THE READER (b6970.1.sum.py.txt, beside this paper; no start)
+ python3 b6970.1.sum.py.txt <the probe's print> 100 90 80
+ bowedPlace of 75d3ae2f line for line; a step counted as the fan
+ steps file counts it. It was run once on a made-up file of two
+ ticks to see that it runs; that is no reading.
+
+FORECAST OF THE PROBE'S OWN LINES
+ ticks marked 500 to 2,500; the probe's straight place from the
+ drawn place 0.000 mm (under 0.001); ticks with movers and no
+ ball's middle 0.
+
+FORECAST OF THE SUM
+ the top itself (no ball): 0 steps over 60 mm; Donnie's largest
+  45.0 to 55.8 mm.
+ ball 100 mm, THE CHECK OF THE READER against the file's reading
+  on 75d3ae2f: 52 steps over 60 mm ("show his cards" 22, "idle"
+  16, "ask for cards" 14); the largest 60.9 mm at tick 61701,
+  card.30. (My first ways' sum said 61.055 mm at tick 4699.)
+ ball 90 mm: the largest 57.6 to 58.6 mm; 0 steps over 59.0 mm.
+  (first ways' sum: 58.351 mm)
+ ball 80 mm: the largest 54.9 to 56.0 mm; 0 steps over 59.0 mm.
+  (first ways' sum: 55.678 mm)
+ So I forecast the ball of B6970 (2) to be 90 mm.
+ A RISK I CANNOT RECKON FROM THE PAPER IN HAND: the form holds
+ only while the fan's hand place is inside the ball. At a smaller
+ ball it may hold on one tick of a way and not on the next; the
+ cards then go from the bowed way to the straight one in a tick,
+ and that step may be LARGER than at 100 mm, not smaller. Whether
+ that happens at 90 or 80 mm on any way is UNKNOWN; the reader
+ prints how many fans the form held for and did not.
+
+THE STOPS
+ A the check at 100 mm does not give 52 steps and 60.9 mm at tick
+   61701: the reader is not the build's arithmetic. Stop, mail,
+   build nothing.
+ B the probe's straight place is 0.001 mm or more from the drawn
+   place, or a tick with movers has no ball's middle: the same.
+ C neither 90 nor 80 mm keeps every step at or under 59.0 mm:
+   stop and mail the sum (B6970 (2)).
+ D the probe ends without a reading otherwise than by its bound.
+
+THE OTHER WAY, IF THE LEAD RULES IT INSTEAD: build the 90 mm ball
+on the first ways' sum alone and let the one start of B6970 (3) be
+the reading over all ways. Not taken by me: (1) says "not the
+first ways only".

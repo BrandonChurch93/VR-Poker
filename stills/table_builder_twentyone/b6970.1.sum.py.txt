@@ -1,0 +1,93 @@
+# B6970 (1): THE SUM OF FORM (a2) AT MORE THAN ONE BALL, OVER EVERY WAY OF DONNIE'S CARDS IN THE NIGHT.
+# Arithmetic on the print of the probe zz_ballsum (the top's drawn places, shares, rows, hand places and the
+# ball's middle on every tick a card of his stands on a way, the tick before and the tick after). No start.
+# python3 b6970.1.sum.py.txt <zz_ballsum out> [ball mm ...]      (default 100 90 80; "0" is the top itself)
+# The form, as draw.ts of 75d3ae2f has it: on a tick his cards with one share are one fan; the fan's middle (the
+# mean of their rows, of their hand places, of their straight places) goes the bowed way; each card is its drawn
+# place moved by (bowed middle - straight middle). bowed() below is bowedPlace of that file, line for line; None
+# is "the form does not hold": the cards stay on the straight way.
+# A step is counted as tests/table.fansteps.test.ts counts it: a card of his in fan or row that no path moves,
+# drawn on this tick and the tick before; "by the table" when his hold's own step is not over 60 mm.
+import sys, re, math
+from collections import defaultdict
+BALLS = [float(x) for x in sys.argv[2:]] or [100.0, 90.0, 80.0]
+def sub(a, b): return [a[i] - b[i] for i in range(3)]
+def add(a, b, k): return [a[i] + b[i] * k for i in range(3)]
+def dot(a, b): return sum(a[i] * b[i] for i in range(3))
+def bowed(row, hand, c, r, share):   # mm
+    h = sub(hand, c); e = sub(row, c)
+    hd = math.sqrt(dot(h, h)); d = math.sqrt(dot(e, e))
+    if hd < 1e-3 or hd >= r or d <= r: return None
+    u = [x / hd for x in h]
+    cosT = min(1, max(-1, dot(e, u) / d))
+    sinT = math.sqrt(1 - cosT * cosT)
+    arc = math.acos(cosT) - math.acos(r / d)
+    if sinT < 1e-6 or arc <= 0: return None
+    w = add(add([0, 0, 0], e, 1 / d / sinT), u, -cosT / sinT)
+    radial = r - hd
+    tangent = math.sqrt(d * d - r * r)
+    x = (1 - share) * (radial + r * arc + tangent)
+    if x <= radial: return add(hand, u, x)
+    on = lambda a: add(add(c, u, r * math.cos(a)), w, r * math.sin(a))
+    if x <= radial + r * arc: return on((x - radial) / r)
+    return add(on(arc), sub(row, on(arc)), (x - radial - r * arc) / tangent)
+T, C = {}, defaultdict(dict)
+head = end = ""
+num = r"(-?[\d.]+) (-?[\d.]+) (-?[\d.]+)"
+for l in open(sys.argv[1]):
+    if l.startswith("ZZB HEAD"): head = l.strip()
+    if l.startswith("ZZB END"): end = l.strip()
+    m = re.match(r"ZZB T (\d+) action (\S+) hold " + num + r" ball (none|" + num + r") movers (\d+)", l)
+    if m:
+        T[int(m[1])] = dict(action=m[2].replace("_", " "), hold=[float(m[3]), float(m[4]), float(m[5])], ball=None if m[6] == "none" else [float(m[7]), float(m[8]), float(m[9])], n=int(m[10]))
+        continue
+    m = re.match(r"ZZB C (\d+) (\S+) at " + num + r"(?: share (\S+) row " + num + " hand " + num + " way " + num + ")?", l)
+    if m:
+        g = m.groups()
+        C[int(g[0])][g[1]] = dict(at=[float(x) for x in g[2:5]], share=g[5], row=[float(x) for x in g[6:9]] if g[5] else None, hand=[float(x) for x in g[9:12]] if g[5] else None, way=[float(x) for x in g[12:15]] if g[5] else None)
+print(head); print(end)
+ticks = sorted(T)
+print("READ: %d ticks, %d card lines, %d of them movers; ticks with movers %d" % (len(ticks), sum(len(v) for v in C.values()), sum(1 for v in C.values() for c in v.values() if c["share"]), sum(1 for v in C.values() if any(c["share"] for c in v.values()))))
+def mean(vs): return [sum(v[i] for v in vs) / len(vs) for i in range(3)]
+for R in [0.0] + BALLS:
+    place = {}
+    held = notheld = 0
+    for t in ticks:
+        place[t] = {}
+        groups = defaultdict(list)
+        for cid, c in C[t].items():
+            place[t][cid] = c["at"]
+            if c["share"]: groups[c["share"]].append(cid)
+        if R <= 0 or not T[t]["ball"]: continue
+        for sh, ids in groups.items():
+            straight = mean([C[t][i]["way"] for i in ids])
+            b = bowed(mean([C[t][i]["row"] for i in ids]), mean([C[t][i]["hand"] for i in ids]), T[t]["ball"], R, float(sh))
+            if b is None: notheld += 1; continue
+            held += 1
+            for i in ids: place[t][i] = add(C[t][i]["at"], sub(b, straight), 1)
+    steps = []
+    hands = 0
+    for t in ticks:
+        if t - 1 not in T: continue
+        own = math.dist(T[t]["hold"], T[t - 1]["hold"]) > 60.0
+        for cid, p in place[t].items():
+            q = place[t - 1].get(cid)
+            if q is None: continue
+            d = math.dist(p, q)
+            if own:
+                if d > 60.0: hands += 1
+                continue
+            steps.append((d, t, cid, T[t]["action"]))
+    steps.sort(reverse=True)
+    over = [s for s in steps if s[0] > 60.0]
+    by = defaultdict(int)
+    for s in over: by[s[3]] += 1
+    name = "THE TOP ITSELF (no ball)" if R <= 0 else "BALL %.0f mm" % R
+    print()
+    print("%s: steps read %d; over 60 mm by the table %d (%s); with the hold's own step over 60 mm %d; over 59.0 mm %d; over 55.0 mm %d" % (name, len(steps), len(over), "; ".join("%s %d" % kv for kv in sorted(by.items(), key=lambda kv: -kv[1])) or "none", hands, sum(1 for s in steps if s[0] > 59.0), sum(1 for s in steps if s[0] > 55.0)))
+    if R > 0: print("  fans on a tick the form held for %d, did not hold for %d (those stand on the straight way)" % (held, notheld))
+    print("  the largest: " + "; ".join("%.3f mm tick %d %s \"%s\"" % s for s in steps[:6]))
+    acts = defaultdict(list)
+    for s in steps: acts[s[3]].append(s)
+    for a in sorted(acts, key=lambda a: -acts[a][0][0]):
+        print("  %-18s largest %.3f mm (tick %d, %s); steps %d; over 59.0 mm %d" % ('"' + a + '":', acts[a][0][0], acts[a][0][1], acts[a][0][2], len(acts[a]), sum(1 for s in acts[a] if s[0] > 59.0)))
