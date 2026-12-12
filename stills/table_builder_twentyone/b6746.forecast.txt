@@ -1,0 +1,48 @@
+B6746 (3), (4): FIVE RUNS, FORECAST
+Written 9:06:37 PM MT, Dec 11 2026, by the table's second builder, BEFORE the
+first starts. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Runner: b6746.five.sh.txt (beside this). One process at a time, each
+file once. While a file runs the runner reads each second the clock,
+the available column of free -m and the count of lines the file has
+written (so the second a line appears is on record), and nothing
+else; I read nothing, grep nothing and call no git until it has ended.
+Between two files the runner changes the tree and, when 15 minutes
+have gone since the last, makes one heartbeat. df -m / before each.
+
+1. tests/men.lookstand.test.ts alone on ab14c7dc, bound 1,300 s.
+   FORECAST: GREEN, 3 tests reported and passed; no dead worker.
+   Time: its seed 2 line came inside 32 s at 8:56 PM (MEASURED); the
+   three nights whole I put at 60 to 150 s, by the nights' lengths
+   (67,059 ticks in under 32 s; the other two are longer). Not
+   measured whole.
+
+2. tests/men.lookstand.test.ts alone on e3fcb0cf, bound 1,300 s.
+   FORECAST: GREEN, 3 tests reported and passed; the worker does not
+   end. Held weakly. By file I find nothing in the trial that ends a
+   process: the writer makes one small record where a look begins and
+   keeps one only; the test reads the nine fields and not the tenth;
+   the pinned counts read the drawn head, which the trial does not
+   write. That is a reading, not a measure.
+   If the worker does end: at 14 s by the wall, give or take 2, as at
+   8:45 PM (the one second I have). Then the dead worker is the
+   trial's and I say so.
+
+3. tests/scene.sal.idle-start.test.ts on e3fcb0cf, bound 600 s.
+   FORECAST: GREEN. Time: over 120 s (it was alive at 120 s when the
+   whole was stopped); how far over: UNKNOWN.
+
+4. tests/table.serve.promises.test.ts on e3fcb0cf, bound 300 s.
+   FORECAST: GREEN. Time: UNKNOWN.
+
+5. tests/scene.sal.collar.browser.test.ts on e3fcb0cf, the project
+   "browser", bound 300 s. FORECAST: GREEN, held weakly: it opens a
+   page and reads a take of the world; a man's slice in a take now
+   carries the trial's field and the take's version stands at 1 (a
+   leftover I named). Time: UNKNOWN.
+
+What each of 3, 4 and 5 reads on the line today: UNKNOWN, not run there
+by me. A red among them is a red not forecast whether or not the line
+has it; a file cut by its bound is NOT REPORTED and is not run again.
+
+Bounds: no start under 1,640 MB on the available column of free -m or
+under 2,000 MB free on /; a file is stopped under 1,600 MB available.

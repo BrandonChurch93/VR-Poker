@@ -1,0 +1,84 @@
+#!/bin/bash
+# /tmp/five.sh <out txt>: the lead's B6746 (3) and (4). One process at a time, nothing beside it. While a file runs
+# the runner reads, each second and nothing else: the clock, the available column of free -m, and the count of
+# lines the file itself has written so far (so that the second a line appears is on record). git is used only
+# between two runs: to change the tree, and for one heartbeat when 15 minutes have gone since the last.
+#  1. tests/men.lookstand.test.ts alone on ab14c7dc, bound 1,300 s.
+#  2. tests/men.lookstand.test.ts alone on e3fcb0cf, bound 1,300 s.
+#  3. tests/scene.sal.idle-start.test.ts on e3fcb0cf, bound 600 s.
+#  4. tests/table.serve.promises.test.ts on e3fcb0cf, bound 300 s.
+#  5. tests/scene.sal.collar.browser.test.ts on e3fcb0cf (project browser), bound 300 s.
+# No start under 1,640 MB available or under 2,000 MB free on /; a file is stopped under 1,600 MB available.
+# Each file once; a file cut by its bound is NOT REPORTED and is not run again.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=$1
+export GIT_AUTHOR_NAME="Brandon Church" GIT_COMMITTER_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+BEAT0=${BEAT0:-$(date +%s)}; SUM=/tmp/five.sum; : > $SUM
+beat() {
+  [ $(( $(date +%s) - BEAT0 )) -ge 900 ] || return 0
+  local TIP NOW C
+  TIP=$(git ls-remote origin refs/heads/agent/blender-table-beat | cut -f1)
+  git cat-file -e $TIP 2>/dev/null || git fetch -q origin agent/blender-table-beat
+  NOW=$(now)
+  C=$(printf 'Table: heartbeat of the second builder, %s MT\n\nAn empty commit: the tree is that of 3ae6afa1, nothing is changed.\nBetween two files of a run; nothing was open when it was made.\n\nCo-authored-by: Perplexity <noreply@perplexity.ai>\n' "$NOW" | git commit-tree 2c889cc536882b7c408c62bd856d043dd1d8be32 -p $TIP)
+  git push -q origin $C:refs/heads/agent/blender-table-beat && { echo; echo "HEARTBEAT $C at $NOW on $TIP (between two files)"; } >> $OUT
+  BEAT0=$(date +%s)
+}
+one() { # <n> <tree> <project> <file> <limit s>
+  local N=$1 TREE=$2 PROJ=$3 F=$4 LIMIT=$5 A0 D0 F0 LEAST WHY="" PID X A E S LN LN0=0 SEEN=""
+  beat
+  git checkout -q $TREE || { echo "CHECKOUT OF $TREE FAILED" >> $OUT; echo "$N NOT STARTED (checkout) $F" >> $SUM; return 8; }
+  A0=$(av); D0=$(dk)
+  {
+  echo
+  echo "=== RUN $N $F on $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_')"
+  echo "COMMAND NO_COLOR=1 npx vitest run --project $PROJ $F"
+  echo "BOUND stopped at $LIMIT s"
+  echo "df -m /: $(df -m / | tail -1)"
+  echo "START $(now); available $A0 MB (the available column of free -m), disk $D0 MB (the available column of df -m /)"
+  } >> $OUT
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under the floor" >> $OUT; echo "$N NOT STARTED (floor) $F" >> $SUM; return 3; fi
+  F0=$(date +%s); LEAST=$A0
+  setsid env NO_COLOR=1 npx vitest run --project $PROJ $F > /tmp/five.$N.out 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - F0 ))
+    LN=$(wc -l < /tmp/five.$N.out); if [ "$LN" != "$LN0" ]; then SEEN="$SEEN ${E}s:$LN"; LN0=$LN; fi
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  S=$(( $(date +%s) - F0 ))
+  {
+  cat /tmp/five.$N.out
+  [ -n "$WHY" ] && echo "$WHY"
+  echo "EXIT $X of $F"
+  echo "LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second):$SEEN"
+  echo "END $(now), $S s by the wall; available at the least $LEAST MB, now $(av) MB (the available column of free -m), read each second; disk $(dk) MB"
+  } >> $OUT
+  if [ -n "$WHY" ]; then echo "$N NOT REPORTED ($WHY) after $S s, least available $LEAST MB: $F on $TREE" >> $SUM
+  elif grep -q 'Worker exited unexpectedly' /tmp/five.$N.out; then echo "$N DEAD WORKER exit $X, ended at $S s by the wall, least available $LEAST MB: $F on $TREE" >> $SUM
+  elif [ "$X" = 0 ]; then echo "$N GREEN exit 0 in $S s, least available $LEAST MB: $F on $TREE" >> $SUM
+  else echo "$N RED exit $X in $S s, least available $LEAST MB: $F on $TREE" >> $SUM; fi
+}
+: > $OUT
+one 1 ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 unit tests/men.lookstand.test.ts 1300
+one 2 scratch/w-lookbefore-b6589 unit tests/men.lookstand.test.ts 1300
+one 3 scratch/w-lookbefore-b6589 unit tests/scene.sal.idle-start.test.ts 600
+one 4 scratch/w-lookbefore-b6589 unit tests/table.serve.promises.test.ts 300
+one 5 scratch/w-lookbefore-b6589 browser tests/scene.sal.collar.browser.test.ts 300
+git checkout -q twentyone/local-fan-fourth
+{
+echo
+echo "SUMMARY (one line a run, in the order run)"
+cat $SUM
+echo "Headset: UNKNOWN"
+echo "after: HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|chrom')"
+echo FIVE DONE
+} >> $OUT
