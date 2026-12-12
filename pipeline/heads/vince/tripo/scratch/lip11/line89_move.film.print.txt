@@ -1,0 +1,13 @@
+capped: root 2192 MB, /dev/shm 3764 MB, memory 6980 MB free, 6:32:05 PM
+line89_move.py film | root free at the start: 2191 MB (no run under 1,640 MB), /dev/shm 3763 MB
+the files: the head public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B, rows 28273, triangles 50600 | the carried tool /tmp/vh/excess/line8_by_shape.py blob 1a061b3cba01512db40f7d5c5d19113422f3d150 | the kept seat rest /tmp/vh/joinrest/L_C_film/restb.film.json blob 94f065dc657c2d00650d3c5e9629014ceb29c5b1 | the laugh still /tmp/vh/pw/laugh.film.json blob 18b0ea1c21e54e2501fba5889d5bf20a709dd084
+CONTROL of line 8: the band 81 points, over 20 degrees 25, greatest 66.4 (the table: 81 and 25): YES
+######## LINE 8 (film), ROW 27960 (HIDDEN skin, at the parked picture place): the 3 triangles that hold it
+   at REST: triangle 37954 rows [28006, 27959, 27960] | its corners: 28006 mouth_interior (parked), 27959 skin (hidden), 27960 skin (hidden) | BACK toward the eye | FIRST places 0 of 7 | px2 at the seat 0.159, at the close camera 5.74 | its middle's px at the seat 628.7, 369.5
+   at REST: triangle 37955 rows [28006, 27960, 8527] | its corners: 28006 mouth_interior (parked), 27960 skin (hidden), 8527 mouth_interior (parked) | BACK toward the eye | FIRST places 0 of 7 | px2 at the seat 0.462, at the close camera 16.75 | its middle's px at the seat 629.4, 369.6
+   at REST: triangle 37970 rows [8527, 27960, 27970] | its corners: 8527 mouth_interior (parked), 27960 skin (hidden), 27970 skin (hidden) | BACK toward the eye | FIRST places 0 of 7 | px2 at the seat 0.442, at the close camera 15.99 | its middle's px at the seat 630.9, 369.4
+   at LAUGH: triangle 37954 rows [28006, 27959, 27960] | its corners: 28006 mouth_interior (parked), 27959 skin (hidden), 27960 skin (hidden) | FRONT toward the eye | FIRST places 1 of 7 | px2 at the seat 0.367, at the close camera 13.31 | its middle's px at the seat 612.8, 374.6
+   at LAUGH: triangle 37955 rows [28006, 27960, 8527] | its corners: 28006 mouth_interior (parked), 27960 skin (hidden), 8527 mouth_interior (parked) | BACK toward the eye | FIRST places 0 of 7 | px2 at the seat 0.166, at the close camera 6.02 | its middle's px at the seat 613.7, 375.2
+   at LAUGH: triangle 37970 rows [8527, 27960, 27970] | its corners: 8527 mouth_interior (parked), 27960 skin (hidden), 27970 skin (hidden) | BACK toward the eye | FIRST places 0 of 7 | px2 at the seat 0.098, at the close camera 3.54 | its middle's px at the seat 615.6, 376.3
+ended | 1.3 s | the greatest memory held 127 MB | root free 2191 MB, /dev/shm 3763 MB
+capped: exit 0
