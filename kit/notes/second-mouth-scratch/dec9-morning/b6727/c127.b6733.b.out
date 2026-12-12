@@ -1,0 +1,11 @@
+/tmp/l17/b5995/fardots.keep.test.ts: 406 lines; 6 match the regex; 6 lines to print; limit 20
+* 140:   const HEAD = headOf(tier);
+   ..
+* 162:         let served = 0;
+* 163:         await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body }); });
+   ..
+* 167:         if (served < 1) throw new Error(`the page did not ask for his ${tier} head`);
+   ..
+* 308:           // SCRATCH READ (B5995 (4a)): the record of this tick is kept where DONNIE_FARDOTS_KEEP names a folder; nothing else of the test is changed
+* 309:           if (process.env.DONNIE_FARDOTS_KEEP) { fs.copyFileSync(poseFile, path.join(process.env.DONNIE_FARDOTS_KEEP, `${tier}.${path.basename(poseFile)}`)); fs.writeFileSync(path.join(process.env.DONNIE_FARDOTS_KEEP, `${tier}.bef
+lines left out: 0

@@ -1,0 +1,31 @@
+/tmp/l17/b5995/fardots.keep.test.ts: 406 lines; 16 match the regex; 16 lines to print; limit 40
+*  66: // tree's own head of the tier, or the file named by DONNIE_FARDOTS_ROUGH or DONNIE_FARDOTS_FILM (a trial, by hand).
+   ..
+*  71: import { createHash } from "node:crypto";
+   ..
+*  98:   const file = path.resolve((tier === "rough" ? process.env.DONNIE_FARDOTS_ROUGH : process.env.DONNIE_FARDOTS_FILM) ?? path.join(ROOT, `public/assets/men/donnie-head.${tier}.glb`));
+   ..
+* 124: interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
+   ..
+* 134:   py("maskhead.py", HEAD, f("m0.glb")); py("join_variants.py", f("m0.glb"), f("mask.glb"), "teethflat");
+* 135:   py("join_variants.py", HEAD, f("np.glb"), "nopiece"); py("maskhead.py", f("np.glb"), f("n0.glb")); py("join_variants.py", f("n0.glb"), f("nomask.glb"), "teethflat");
+* 136:   return { mask: fs.readFileSync(f("mask.glb")), nomask: fs.readFileSync(f("nomask.glb")), dir };
+   ..
+* 148:       try { await fetch(`http://127.0.0.1:${port}/`); break; } catch { await new Promise((r) => setTimeout(r, 300)); }
+   ..
+* 163:         await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => { served++; return route.fulfill({ status: 200, contentType: "model/gltf-binary", body }); });
+   ..
+* 178:             const url = w.vrPoker.still("eyes") as string;
+   ..
+* 218:             return { url, asked: Array.from(new Set(w.__rbs as number[])), rim, meshes };
+   ..
+* 222:           out.push({ ...at, url: got.url, asked: got.asked, rim: segs, aim, meshes: got.meshes });
+   ..
+* 227:     const read: Read = { head: `${path.relative(ROOT, HEAD)} sha256 ${createHash("sha256").update(fs.readFileSync(HEAD)).digest("hex").slice(0, 8)}`, way: { on: [], off: [] } };
+   ..
+* 240:             const pixels = async (url: string): Promise<Uint8ClampedArray> => {
+   ..
+* 242:               await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
+   ..
+* 301:           }, { a: a.url, b: b.url, W, H, rim: a.rim, linePx: LINE_PX });
+lines left out: 0
