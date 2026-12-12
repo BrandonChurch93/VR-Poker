@@ -1202,3 +1202,21 @@ By sums the tell lifts the near brow's inner end 6.8 px of 1080 rows in my still
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
 
 SENT 11:53 AM MT Dec 12: both mails on B7127 to /root (1 of 2 low, 2 of 2 high), delivered.
+
+## Words of two mails on B7136, committed 12:07 PM MT Dec 12 before sending
+
+### Mail 1 of 2 (149 words by wc -w)
+
+Clock 12:06 PM MT. Disk / 2895 MB. Tip cc8c5954f. 1 of 2 on B7136. No head file made; no src line changed.
+MISSES FIRST: the forecast (69cb1cf8a, pushed first) missed four: seconds 95, took 63.2; the seat's px over 8 were 5,726, forecast 4,000 at most; the seat's box 326 by 293, forecast 260; the 16 box begins at x 174, forecast 450.
+(2) ONE start, 12:03 PM, exit 0: two pages side by side; the grin's mix emptied in one page's memory by my tool alone; read back. Moment: seed 2, tick 21644, F1.33, grin, in the laugh; the same night in both. FOUR stills (item 252).
+Px over 8 of 255: SEAT 5,726, box x 1544 to 1869, y 200 to 492; outside it none differs. AT 16: 59,924, box x 174 to 1004, y 17 to 1046.
+Guard: none differs. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (144 words by wc -w)
+
+Clock 12:06 PM MT. 2 of 2 on B7136: (3), item 253, pushed (cc8c5954f). My holding only.
+(1) NO: at the seat's size I cannot tell the grin on the laugh from the plain laugh, one still after the other. By sums there his moustache moves 0.3 px.
+(2) NO HARM seen to the laugh's mouth or eyes, at the seat or at 16 degrees. At 16 I can tell them: the grin narrows the near eye (dark px 1,028 beside 1,137) and lifts the cheek's fold; the eye stays open; the teeth's row whole (bright px 2,001 beside 1,991).
+(3) The sum 0.996 breaks nothing I can see; my dropped proposal stays dropped. Not said: motion, the film tier, the temper, any tick but this one.
+By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
