@@ -2630,6 +2630,44 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   set picked or offered.
 - Tally: 631 cells, 135 not held, 5 not judged.
 
+194. Added 4:13 AM MT Dec 12: read NO (run 4:01 to 4:12 AM by its
+  log).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader 38d0fc4cc, a new file of mine; two records b6437/b6898_how
+  _many_points_hold_the_further_off_point_frames_that_stay_and_those
+  _that_do_not_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_j
+  oin_0743e0b4e.json). Heads read back: ecafd11e 0ede6f9a 13409779.
+  Film ecafd11e, TIER film, a row on every shape (67): skin points
+  of the lips' box 849. Further off: 351,693 at 253 points, 53
+  points hold half, 132 hold nine tenths. Those that stay: 139,854
+  at 183 points, 42 points hold half, 97 hold nine tenths. Those
+  that do not: 211,839 at 252 points, 41 points hold half, 121 hold
+  nine tenths. The points with the most (point; place at rest mm;
+  stay / not): 2032 (39.1, -91.4, 14.9) 229 / 5,958; 2156 (38.6,
+  -91.0, 15.8) 1,978 / 4,068; 8593 (35.5, -89.6, 15.8) 585 / 4,760;
+  1986 (-38.2, -89.9, 17.3) 799 / 4,011; 2157 (36.0, -91.3, 16.7)
+  1,995 / 2,489; 2089 (39.4, -91.0, 15.3) 481 / 3,973.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): skin points
+  of the lips' box 468. Further off: 318,406 at 218 points, 42
+  points hold half, 114 hold nine tenths. Those that stay: 121,668
+  at 159 points, 30 points hold half, 80 hold nine tenths. Those
+  that do not: 196,738 at 218 points, 39 points hold half, 117 hold
+  nine tenths. The points with the most (point; place at rest mm;
+  stay / not): 6528 (29.7, -90.2, 21.4) 5,474 / 1,737; 6529 (29.7,
+  -90.2, 21.4) 5,474 / 1,737; 6621 (35.6, -90.7, 18.1) 2,106 /
+  3,131; 555 (24.9, -89.4, 24.5) 975 / 4,128; 2779 (24.9, -89.4,
+  24.5) 975 / 4,128; 2863 (24.9, -89.4, 24.5) 975 / 4,128.
+  NO1 HELD (351,693, 139,854; 318,406, 121,668). NO2 FELL (the point
+  with the most on film is 2032, none of the seven; 2156, 1986 and
+  2089 are among the six with the most). NO3 HELD (53 points). NO4
+  HELD (42 points). NO5 HELD (42 points).
+  Points of the rough that share a place are counted each on its own
+  (6528 and 6529; 555, 2779 and 2863). Read against his records:
+  none holds these (rg by content at read NG, 0 files). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 636 cells, 136 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

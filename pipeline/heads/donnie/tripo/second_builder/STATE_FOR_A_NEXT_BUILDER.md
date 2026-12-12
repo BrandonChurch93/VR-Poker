@@ -2822,3 +2822,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   211,812 of 211,839 that do not lie outside the middle three
   columns (x under -15 or over 15). Rough: 121,264 of 121,668.
   NN1 to NN5 held. Tally 631 cells, 135 not held, 5 not judged.
+
+## Note of 4:13 AM MT Dec 12
+
+- Read NO (item 194; /dev/shm/s1/no.sh; 11 minutes; reader
+  38d0fc4cc): how many points hold the further-off
+  point-frames. Film: 253 of 849 skin points of the box hold
+  any; 53 hold half. Rough: 218 of 468; 42 hold half. NO2 fell.
+  Tally 636 cells, 136 not held, 5 not judged. Mail due 4:22.
