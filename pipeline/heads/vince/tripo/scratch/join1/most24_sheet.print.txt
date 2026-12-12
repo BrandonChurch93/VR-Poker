@@ -1,0 +1,52 @@
+capped: root 2188 MB, /dev/shm 3663 MB, memory 6864 MB free, 6:36:51 AM
+most24_sheet.py | root free at the start: 2187 MB (no run under 1,640 MB), /dev/shm 3662 MB
+the font of the pictures' words: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+######## (0) THE STILLS READ (/dev/shm/join1/most24)
+   film_placed/vince_film_close_rest.png | 1026970 B | sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | 1280 x 720 px, mode RGBA
+   film_placed/vince_film_close_smile_t60.png | 1015223 B | sha256 3a92098d37aa361f873b173212b3b24696e721ebe3347bcb2e2ed5ad1d36127c | 1280 x 720 px, mode RGBA
+   film_placed/vince_film_close_laugh_t60.png | 997773 B | sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | 1280 x 720 px, mode RGBA
+   film_placed/vince_film_seat_rest.png | 1246685 B | sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | 1280 x 720 px, mode RGBA
+   film_placed/vince_film_seat_smile_t60.png | 1248543 B | sha256 1e94761e906c2cfe1477753af84b2b859f04eba5b42f80f9c5ece33ee0cab950 | 1280 x 720 px, mode RGBA
+   film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_close_rest.png | 1025398 B | sha256 e0768707a936a239b045032aaf8c01183d3bd54acb5f74dce6a59bdaad212eb5 | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_close_smile_t60.png | 1013791 B | sha256 2c0c782e8583b3c2cc0f4068f695dc983670492953e6dc9985d66939711e566a | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_close_laugh_t60.png | 996005 B | sha256 2f1f41965497693ce9831ae38022e544a76e19efda81ccbeb95de44219b476ab | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_seat_rest.png | 1246555 B | sha256 25ca228d80a40f1f4a02f6a25e7eee6c2e6e199ea60dc75921cdb7299a6e047f | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_seat_smile_t60.png | 1248551 B | sha256 53ec98e8702787e5f8f346e12036324ebbf6e38e11fd188131a11dbbcd9ca4a4 | 1280 x 720 px, mode RGBA
+   film_scratch/vince_film_seat_laugh_t60.png | 1248667 B | sha256 c783acd0b3198bc84f25ad4e4e520f3424e553eb6564e93da6fbe194579fae4c | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_close_rest.png | 981869 B | sha256 1a11fbe763cdf5f7bd5f20e915e0bffa4417318eab77bac10cd16e461a4afc5b | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_close_smile_t60.png | 966746 B | sha256 c7b13dd7f6ab421fce0e51367d80261928b96ffbfb5411d2e33459b4c2fdc676 | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_close_laugh_t60.png | 968583 B | sha256 9d17824b5f42d369b6c5b1fe97bd9d9e904d2bfef2c57c36409058167e390d2b | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_seat_rest.png | 1296585 B | sha256 eccc71cf5d305415115694f23c095c4817e0eab0beb7d06738bc38ad7d6fd5a2 | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_seat_smile_t60.png | 1297559 B | sha256 27191e3af0dbc9178ec566cc0f2e924538a4124c770f642772c09d7d27641757 | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_close_rest.png | 980707 B | sha256 56648ee978982dd34810ed40d7c8aae69aa9f46e7452d63d216a115b99f6aecc | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_close_smile_t60.png | 965485 B | sha256 971978fc9712dbf2dd40ec8c4c98140b38efef85e3598c19b287ed6bb89884f8 | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_close_laugh_t60.png | 967044 B | sha256 3fc7b0ac14eccfe8750dc563a39cf647efe63226df11672fdac340e02a9e1cd2 | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_seat_rest.png | 1296532 B | sha256 42a85ffe5cce19b8816415f8560e9bf478b6a5f72f3fb63b9f6a31f4749f89c9 | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_seat_smile_t60.png | 1297580 B | sha256 12cf4a1e106aa7d5c41a7d75a27d832ec186355d864775001295311d9db68bff | 1280 x 720 px, mode RGBA
+   rough_scratch/vince_rough_seat_laugh_t60.png | 1297906 B | sha256 39835b23d23f901161c8f3c14aa9586ad403dd51d3290659ab8b62147f7d79d3 | 1280 x 720 px, mode RGBA
+S1 (24 stills read, each 1280 x 720): 24 read : HELD
+######## (1) THE COUNTS, pair by pair: px that differ between the placed and the scratch still (any channel, any amount). The cut: close x 240..879, y 320..719; seat x 531..730, y 230..429. The mouth's box (seat stills alone): x 599..663, y 355..382, the box of the film's seat laugh still, used for both tiers and all three faces (a limit).
+   film  close rest     : differ in the whole still   3967 of 921600 px; in the cut   3967 of 256000 px (outside the cut 0); the greatest difference 203 levels; they lie in x 658..786, y 459..546
+   film  close smile_t60: differ in the whole still   3891 of 921600 px; in the cut   3891 of 256000 px (outside the cut 0); the greatest difference 207 levels; they lie in x 590..721, y 441..522
+   film  close laugh_t60: differ in the whole still   4091 of 921600 px; in the cut   4091 of 256000 px (outside the cut 0); the greatest difference 207 levels; they lie in x 609..755, y 500..588
+   film  seat  rest     : differ in the whole still    125 of 921600 px; in the cut    125 of 40000 px (outside the cut 0); the greatest difference 175 levels; they lie in x 652..673, y 364..378 | INSIDE the mouth's box (1820 px): 67 differ, of them 40 lighter on the scratch still, 26 darker, 1 the same sum; the greatest difference inside 175 levels
+   film  seat  smile_t60: differ in the whole still    124 of 921600 px; in the cut    124 of 40000 px (outside the cut 0); the greatest difference 163 levels; they lie in x 641..663, y 361..374 | INSIDE the mouth's box (1820 px): 124 differ, of them 74 lighter on the scratch still, 50 darker, 0 the same sum; the greatest difference inside 163 levels
+   film  seat  laugh_t60: differ in the whole still    133 of 921600 px; in the cut    133 of 40000 px (outside the cut 0); the greatest difference 176 levels; they lie in x 644..668, y 371..385 | INSIDE the mouth's box (1820 px): 107 differ, of them 61 lighter on the scratch still, 46 darker, 0 the same sum; the greatest difference inside 176 levels
+   rough close rest     : differ in the whole still   4077 of 921600 px; in the cut   4077 of 256000 px (outside the cut 0); the greatest difference 217 levels; they lie in x 654..784, y 460..548
+   rough close smile_t60: differ in the whole still   4003 of 921600 px; in the cut   4003 of 256000 px (outside the cut 0); the greatest difference 220 levels; they lie in x 586..720, y 442..525
+   rough close laugh_t60: differ in the whole still   4140 of 921600 px; in the cut   4140 of 256000 px (outside the cut 0); the greatest difference 219 levels; they lie in x 605..751, y 506..594
+   rough seat  rest     : differ in the whole still    135 of 921600 px; in the cut    135 of 40000 px (outside the cut 0); the greatest difference 164 levels; they lie in x 652..673, y 364..378 | INSIDE the mouth's box (1820 px): 73 differ, of them 42 lighter on the scratch still, 31 darker, 0 the same sum; the greatest difference inside 164 levels
+   rough seat  smile_t60: differ in the whole still    130 of 921600 px; in the cut    130 of 40000 px (outside the cut 0); the greatest difference 168 levels; they lie in x 640..662, y 361..374 | INSIDE the mouth's box (1820 px): 130 differ, of them 76 lighter on the scratch still, 54 darker, 0 the same sum; the greatest difference inside 168 levels
+   rough seat  laugh_t60: differ in the whole still    133 of 921600 px; in the cut    133 of 40000 px (outside the cut 0); the greatest difference 171 levels; they lie in x 644..668, y 372..386 | INSIDE the mouth's box (1820 px): 108 differ, of them 61 lighter on the scratch still, 47 darker, 0 the same sum; the greatest difference inside 171 levels
+S3 (every one of the twelve pairs differs in 1 px or more inside its cut): pairs with 0 px that differ in the cut: 0 : HELD
+######## (2) THE TWO PICTURES
+   /dev/shm/join1/most24_strip.png | 2918752 B | sha256 1bf8621dd009c63eab82ee64f63327b2f24054982e44845a921d673a7fcc4008 | 2584 x 1806 px
+   /dev/shm/join1/most24_sheet.png | 2010662 B | sha256 e834bf67e39693cdf8853f22b0defa31c70b0d4759adbe5ff52a337a54a08d91 | 1340 x 4820 px
+   the sheet: 13 bands; bands whose two cuts read the same px for px on the sheet as written: 1; the same-picture band is one of them: YES
+S2 (strip and sheet written; 13 bands; the same-picture band's two cuts the same px for px): HELD
+S4 (the print holds no line of the lot): the key is written to /dev/shm/join1/most24_sheet.KEY.txt (17 lines), which is never pushed; no band's number stands in this print beside a pair's name : HELD by the tool's text (every print line of this file is in sections (0), (1), (2))
+S5 (inside 60 s, peak under 1,000 MB, root's free MB after as before): 3.3 s, peak 273 MB, root 2187 to 2187 MB : HELD
+S6 (sizes, no bar: each under 8,000,000 B): the sheet 2010662 B, the strip 2918752 B : HELD
+capped: exit 0
