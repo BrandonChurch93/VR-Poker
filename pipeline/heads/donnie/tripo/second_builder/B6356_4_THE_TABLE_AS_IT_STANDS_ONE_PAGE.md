@@ -3156,6 +3156,72 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 675 cells, 147 not held, 5 not judged.
 
+204. Added 6:46 AM MT Dec 12: read NW (run 6:35 to 6:45 AM by its
+  log; forecast e653efc26 pushed first).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader e653efc26, a new file of mine; two records b6437/b6945_
+  the_off_under_rows_fitted_at_0.25_0.5_1_and_2_times_each_shape_s_
+  mean_standing_weight_beside_rows_of_weight_1_scaled_a_row_on_
+  every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+  ONE start, inside its bound of 25 minutes (10 by its log); disk /
+  at its start 2,986 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779.
+  FITTED AT t: each shape's row made at t times its mean standing
+  weight, divided by that weight, taken times the frame's weight.
+  At t = 2 the weight was held to 1 for browDownLeft, viseme_FF and
+  viseme_PP (both tiers); at the other three for none.
+  Film ecafd11e, TIER film, a row on every shape (67): moved
+  point-frames 22,957,527. Further off: SCALED 351,693; at 0.25
+  181,838; at 0.5 197,175; at 1 217,985; at 2 271,756. Mean off: no
+  rows 12.33; SCALED 4.723; at 0.25 4.893; at 0.5 4.627; at 1
+  4.112; at 2 3.808.
+  By rows standing 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 or more, further
+  off: at 0.25 0 / 1,193 / 7,375 / 37,745 / 32,130 / 61,443 /
+  25,574 / 16,378; at 0.5 0 / 346 / 6,154 / 36,344 / 35,973 /
+  67,814 / 32,240 / 18,304; at 2 0 / 293 / 8,554 / 38,762 / 53,304
+  / 92,379 / 52,536 / 25,928. Mean off: at 0.25 1.61 / 1.564 /
+  2.674 / 4.902 / 5.738 / 9.963 / 8.542 / 12.749; at 0.5 1.61 /
+  1.454 / 2.399 / 4.481 / 5.448 / 9.68 / 8.782 / 12.331; at 2 1.61
+  / 1.106 / 1.981 / 3.142 / 4.43 / 8.491 / 9.094 / 10.774.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): moved
+  point-frames 12,775,721. Further off: SCALED 318,406; at 0.25
+  97,445; at 0.5 110,682; at 1 174,884; at 2 277,909. Mean off: no
+  rows 14.258; SCALED 5.665; at 0.25 5.727; at 0.5 5.365; at 1
+  4.918; at 2 4.739.
+  By rows standing, further off: at 0.25 0 / 527 / 5,543 / 24,085
+  / 17,327 / 26,046 / 15,256 / 8,661; at 0.5 0 / 315 / 3,865 /
+  22,538 / 20,589 / 30,174 / 22,485 / 10,716; at 2 0 / 366 / 8,192
+  / 36,927 / 52,184 / 85,067 / 55,975 / 39,198. Mean off: at 0.25
+  1.79 / 1.485 / 3.008 / 5.824 / 6.242 / 9.458 / 9.874 / 11.792; at
+  0.5 1.79 / 1.361 / 2.685 / 5.298 / 5.889 / 8.978 / 9.965 /
+  11.161; at 2 1.79 / 0.892 / 2.041 / 3.718 / 5.275 / 8.873 /
+  10.828 / 12.295.
+  (At 1 the parts are read NU's MEANW, the same to the last
+  place.)
+  NW1 HELD (351,693, 217,985, 12.33, 4.723, 4.112; 318,406,
+  174,884, 14.258, 5.665, 4.918). NW2 HELD (271,756 lies between
+  217,985 and 351,693). NW3 FELL (3.808 is not over 4.112). NW4
+  FELL (the least mean off is at 2, 3.808). NW5 FELL (181,838 at
+  0.25 is not over 197,175 at 0.5). NW6 HELD (277,909 lies between
+  174,884 and 318,406). NW7 FELL (the least mean off is at 2,
+  4.739).
+  So on both tiers the two counts run against each other over the
+  four: the lower the weight a row is fitted at, the fewer
+  point-frames further off (film 271,756 at 2 down to 181,838 at
+  0.25; rough 277,909 down to 97,445) and the greater the mean off
+  (film 3.808 up to 4.893; rough 4.739 up to 5.727). At 0.25 the
+  mean off is over SCALED's on both tiers (4.893 over 4.723; 5.727
+  over 5.665). None of the four is least by both counts. I had
+  guessed the mean weight would give the least mean off; twice the
+  mean gave less on both tiers.
+  Sums in memory; no file holds them; nothing here is a fit, a
+  draw or a px; no plan of a mend; no weight is picked or offered.
+  Read against his records: none holds these (rg at read NS for the
+  keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 682 cells, 151 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

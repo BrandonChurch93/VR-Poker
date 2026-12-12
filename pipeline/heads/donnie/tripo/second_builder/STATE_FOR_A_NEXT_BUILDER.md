@@ -3011,3 +3011,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   disk / 2,986 MB): rows fitted at 0.25, 0.5, 1 and 2 times each
   shape's mean standing weight, beside SCALED. Record stem
   b6437/b6945_the_off_under_rows_fitted_at_0.25_0.5_1_and_2_*.
+
+## Note of 6:46 AM MT Dec 12
+
+- Read NW (item 204; /dev/shm/s1/nw.sh; 10 minutes inside a
+  bound of 25; reader e653efc26): rows fitted at 0.25, 0.5, 1, 2
+  times each shape's mean standing weight. Further off: film
+  181,838 / 197,175 / 217,985 / 271,756 (SCALED 351,693); rough
+  97,445 / 110,682 / 174,884 / 277,909 (318,406). Mean off: film
+  4.893 / 4.627 / 4.112 / 3.808 (SCALED 4.723); rough 5.727 /
+  5.365 / 4.918 / 4.739 (5.665). The two counts run against each
+  other. NW3, NW4, NW5, NW7 fell. Tally 682 cells, 151 not held,
+  5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 7:00 AM.
