@@ -4288,3 +4288,26 @@ over 0.4039 of the file (0.2504 after the scale). My reads
 hold beside any viseme; they stay named MY CHOICE. What the
 page draws at such a frame is UNKNOWN to this read.
 Forecasts in all: 322 cells, 72 not held, 4 not judged.
+
+## Each viseme at the files' own weights, ecafd11e against the scratch: FORECAST (6:35 PM MT)
+
+Sought first by content: no record of mine or his holds these
+faces. The face, for each of the 14 speaking visemes: the
+viseme at its greatest weight in Donnie's line files (1, or
+0.851 for six) with jawOpen at the greatest the files hold
+beside it at half or over, times 0.62 (0.0973 to 0.2504), both
+from my record b6635_viseme_and_jaw_weights_in_donnies_line_
+files_join_0743e0b4e.json. TWO GREATESTS, NOT ONE FRAME of a
+file; the frame's other shapes left out; not what the page
+draws. His reader, not changed, on film ecafd11e and on the
+scratch 13409779; then my reader of 942c80bc8, not changed.
+TIER film; NOT FITTED; no draw; nothing made. Forecast, the
+lips' box of 799:
+- YF1: on ecafd11e, at 10 or more of the 14, the count over 10
+  degrees off is over the viseme's alone at 1 and under its
+  count with jawOpen 0.749.
+- YF2: the scratch reads fewer over 10 than ecafd11e at all 14.
+- YF3: at 12 or more of the 14, under 15 points read further
+  off on the scratch by over 10 degrees.
+- YF4: at 10 or more of the 14 the scratch's count is under
+  150 below ecafd11e's.
