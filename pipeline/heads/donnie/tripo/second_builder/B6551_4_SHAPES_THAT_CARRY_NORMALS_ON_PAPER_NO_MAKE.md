@@ -15071,3 +15071,57 @@ on the join's pair; motion; another moment.
 Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Start 1 run and my forecast of start 2, written 1:04 PM MT Dec 12: item 262, XX
+B7171 (3): START 1 RUN, MISSES FIRST; then the words and the
+forecast of START 2, pushed before it. Nothing placed.
+START 1 (film alone, the page as it stands, the seat's own
+view): 12:59:37 to 1:03:00 PM, EXIT 1 at 203.2 s: MY WALL of
+200 s cut it during the second still. ONE film still stands:
+seed 2, tick 21644 (885ea62c, 1920x1080, under /tmp/b7171,
+not committed); the page was answered with db9ba1f1
+(7,731,296 bytes); the moment is the named one. Ticks 21659
+and 58348 on film: NOT DRAWN.
+- No chrome was killed (dmesg holds no new line). Memory
+  available: 3,508 MB just before; in the start 3,513 at the
+  start, 1,817 at the page's ready (9.1 s), 852 after the
+  still (138.9 s), 805 at the wall: the least read is 805.
+- The film's ONE still took 127.1 s (11.9 to 138.9 s by the
+  record); a PAIR of rough stills took 14 to 25 s.
+- THE FORECAST of item 261: LE1 MISSED (exit 1; 1 still, not
+  3; 203.2 s, not 40 to 150). LE2 MISSED (805, not 1,200 or
+  more). LE3 HELD on the one drawn. LE4, LE5: NOT READ (no
+  film still of tick 21659). LE6 HELD (3 MB). Two missed.
+- Not a red of item 261's (answered with db9ba1f1; the moment
+  named; no kill; 805 is over 500). Not a fall with nothing
+  drawn. It is MY BOUND, forecast from the rough's pace.
+- Free on / 2,830 MB before, 2,827 after. By pgrep nothing
+  runs. The join's tree: git status 0 lines after.
+START 2, the second of the TWO of B7171 (3): the FILM tier
+alone, ONE page, ONE still: seed 2, tick 21659 (the whole
+face; my boxes of item 261 are set there). The same tool
+with one argument added ("2:21659" draws that moment alone;
+11 lines differ by diff; sha256 a9eb664e), parsed once by node
+--check (exit 0), and started once with a moment that is not
+there to read its exit 2 (no page, no server). My bound: a
+wall of 200 s under timeout 230.
+THE FORECAST (by head):
+- LF1: exit 0; ONE still; 110 to 190 s; answered with
+  db9ba1f1.
+- LF2: memory available just before: 3534 MB (read again at
+  the start); the least read 700 to 1,100 MB.
+- LF3: the moment is the named one.
+- LF4 (LE4 as it stood): px under 70 in Lum on film: the
+  left box 10 to 40; the right box 40 to 130.
+- LF5 (LE5 as it stood): looking whole at 1430x804 I will
+  NOT be able to tell rough's eyes from film's.
+A RED: as item 261's.
+ALSO, BY FILE, after this start: the same rule at tick 21644
+on the two stills I now hold (rough 7e34a9ec, film 885ea62c),
+the boxes moved 45 px to the picture's left (the dark px of
+the left eye stand at x 1611 to 1619 at tick 21659 and 1567
+to 1572 at tick 21644 on rough). The tool takes DX for that.
+Free on / 2824 MB.
+Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

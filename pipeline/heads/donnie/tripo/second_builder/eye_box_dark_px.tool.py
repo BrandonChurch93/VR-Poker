@@ -8,14 +8,17 @@
 import sys, json, hashlib
 from PIL import Image
 import numpy as np
-BOXES = {"leftOfThePicture": (1602, 312, 1628, 332), "rightOfThePicture": (1660, 302, 1705, 328)}
+# DX (added after start 1 of B7171 (3), item 262): the boxes moved in x by this many px for another tick; set by env DX.
+import os
+DX = int(os.environ.get("DX", "0"))
+BOXES = {"leftOfThePicture": (1602 + DX, 312, 1628 + DX, 332), "rightOfThePicture": (1660 + DX, 302, 1705 + DX, 328)}
 def lum(p):
     a = np.asarray(Image.open(p).convert("RGB")).astype(float)
     return 0.2126 * a[..., 0] + 0.7152 * a[..., 1] + 0.0722 * a[..., 2]
 sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()[:8]
 L = lum(sys.argv[1])
 O = lum(sys.argv[3]) if len(sys.argv) > 3 else None
-out = {"tool": "eye_box_dark_px.tool.py", "still": sys.argv[1].split("/")[-1], "sha256": sha(sys.argv[1]), "size": [L.shape[1], L.shape[0]], "eyes": {}}
+out = {"tool": "eye_box_dark_px.tool.py", "dx": DX, "still": sys.argv[1].split("/")[-1], "sha256": sha(sys.argv[1]), "size": [L.shape[1], L.shape[0]], "eyes": {}}
 if O is not None:
     out["other"] = {"still": sys.argv[3].split("/")[-1], "sha256": sha(sys.argv[3])}
 for name, (x0, y0, x1, y1) in BOXES.items():

@@ -1,5 +1,5 @@
 // B7171 (3): STILLS OF ONE TIER AT THE SEAT'S OWN VIEW (Donnie's head's second builder, Dec 12, 2026).
-//   node <this file> <the join's tree> <out prefix under /tmp> <tier: rough or film> [wall seconds 200]
+//   node <this file> <the join's tree> <out prefix under /tmp> <tier: rough or film> [wall seconds 200] [only seed:tick]
 // ONE start draws ONE tier (B7171 (2)). The page as it stands: nothing is answered with another file. In-process
 // page server of the join's tree (read only) and the workspace's browser, ONE page at a time, night by night
 // (seed 2, then seed 5), stepped to the tick, then a still at the seat's own view (setCamera(null),
@@ -21,10 +21,17 @@ if (!tree || !prefix || !["rough", "film"].includes(TIER)) {
 const W = 1920;
 const H = 1080;
 const ROW = "F1.33";
-const NIGHTS = [
+const ALL_NIGHTS = [
   { seed: 2, since: 21483, ticks: [21644, 21659] },
   { seed: 5, since: 58327, ticks: [58348] },
 ];
+// [only]: "<seed>:<tick>" draws that one moment alone (added for the second start of B7171 (3), item 262).
+const ONLY = process.argv[6] ? process.argv[6].split(":").map(Number) : null;
+const NIGHTS = ONLY ? ALL_NIGHTS.filter((n) => n.seed === ONLY[0]).map((n) => ({ ...n, ticks: n.ticks.filter((t) => t === ONLY[1]) })).filter((n) => n.ticks.length) : ALL_NIGHTS;
+if (!NIGHTS.length) {
+  console.error("no such moment");
+  process.exit(2);
+}
 const TIERS = [TIER];
 const memAvailMB = () => Math.round(Number(/MemAvailable:\s+(\d+)/.exec(readFileSync("/proc/meminfo", "utf8"))[1]) / 1024);
 const sha8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 8);

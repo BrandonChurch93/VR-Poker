@@ -1,0 +1,126 @@
+{
+ "what": "B7171 (3): stills of ONE tier at the seat's own view, the page as it stands",
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "row": "F1.33",
+ "nights": [
+  {
+   "seed": 2,
+   "since": 21483,
+   "ticks": [
+    21644,
+    21659
+   ]
+  },
+  {
+   "seed": 5,
+   "since": 58327,
+   "ticks": [
+    58348
+   ]
+  }
+ ],
+ "wall": 200,
+ "memAvailableMB": [
+  {
+   "at": "start",
+   "s": 0,
+   "mb": 3513
+  },
+  {
+   "at": "film.s2 ready",
+   "s": 9.1,
+   "mb": 1817
+  },
+  {
+   "at": "film.s2 tick 21644 drawn",
+   "s": 138.9,
+   "mb": 852
+  },
+  {
+   "at": "failed",
+   "s": 200,
+   "mb": 805
+  }
+ ],
+ "pairs": [
+  {
+   "tier": "film",
+   "seed": 2,
+   "begun": 0.769,
+   "pages": {
+    "standing": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.film.glb",
+       "status": 200,
+       "bytes": 7731296,
+       "sha256": "db9ba1f1"
+      }
+     ],
+     "readySeconds": 9.117
+    }
+   },
+   "stills": [
+    {
+     "tick": 21644,
+     "steppedSeconds": 11.892,
+     "night": {
+      "tick": 21644,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {
+      "standing": {
+       "file": "/tmp/b7171/stills_one_tier.film.s2.t21644.standing.png",
+       "bytes": 3330981,
+       "sha256": "885ea62c",
+       "tickAfter": 21644
+      }
+     },
+     "drawnSeconds": 138.95
+    },
+    {
+     "tick": 21659,
+     "steppedSeconds": 138.96,
+     "night": {
+      "tick": 21659,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {}
+    }
+   ]
+  }
+ ],
+ "notDrawn": [],
+ "failed": "Error: film.s2 tick 21659 standing: the wall during a still\n    at Timeout._onTimeout (file:///home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/stills_one_tier.tool.mjs:113:69)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+ "seconds": 203.245,
+ "leastMemAvailableMB": 805
+}
