@@ -59,6 +59,13 @@ export interface HandMove {
   action: string;
   variant: number;
   actionSince: number;
+  /**
+   * What he was doing before `action`, as world.men had it (`before`) on the tick `action` was written on the
+   * stamp: its name, its variant and the tick it began. On a push of chips alone (ante, bet, call, raise);
+   * absent on every other move, and where he had done nothing before. For a giver that paces a push from the
+   * pose he came from, so that it counts as the drawn reach does (the lead's B6885, WAY S; a scratch trial).
+   */
+  came?: { action: string; variant: number; since: number };
   /** The first tick on which he was doing another action than that one, or null: his action was cut there. Written by the table. */
   cutAt: number | null;
 }
@@ -202,7 +209,7 @@ const asked = new Map<string, HandSteps | null>();
 // Everything of a move a giver may read but `cutAt` (it must answer the same after a cut): two moves of two
 // nights played in one process that share a thing, a tick and an action's start are still two moves when
 // his action, its variant or the places differ (the lead's B844, 1).
-const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}`;
+const keyOf = (m: Readonly<HandMove>) => `${m.seat}|${m.kind}|${m.thing}|${m.first}|${m.nth}|${m.of}|${m.action}|${m.variant}|${m.actionSince}|${m.from.join(",")}|${m.to.join(",")}|${(m.top ?? m.from).join(",")}|${m.ride ?? 0}|${m.came ? `${m.came.action},${m.came.variant},${m.came.since}` : ""}`;
 /** A new night begins (the table's `init`): no answer of the night before is kept. The givers stay. */
 export const forgetSteps = () => {
   asked.clear();
@@ -322,6 +329,7 @@ export const landingTickOf = (move: Readonly<HandMove>, steps: HandSteps, tickHz
 //   mvFx, mvFy, mvFz, mvFace                where the thing lay, and (a card) whether its face was up
 //   mvAction, mvVariant, mvSince, mvKnown   his action for the move, and the tick it was written (stampMen)
 //   mvCut                                   the first tick he was doing another, or null (stampMen)
+//   mvCameAction, mvCameVariant, mvCameSince  a push of chips: what he was doing before that action (stampCame)
 // The landing place is the way's own (toX, toZ of the path).
 
 /** Who moves a thing and how: given by the table's own code where it starts the thing's way. */
@@ -335,7 +343,7 @@ export interface MoveBy {
 /** TUNING. A stamp older than this is taken off the thing: no hand's move lasts so long. In seconds. */
 export const STAMP_KEPT_SECONDS = 20;
 
-const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut", "mvAlone", "mvRide"] as const;
+const STAMP_KEYS = ["mvSeat", "mvKind", "mvFirst", "mvNth", "mvOf", "mvFx", "mvFy", "mvFz", "mvTx", "mvTy", "mvTz", "mvFace", "mvFromHand", "mvAction", "mvVariant", "mvSince", "mvKnown", "mvCut", "mvAlone", "mvRide", "mvCameAction", "mvCameVariant", "mvCameSince"] as const;
 
 /** Takes the stamp off a thing: its next way is nobody's hand's. */
 export const unstampMove = (t: Thing) => {
@@ -391,6 +399,16 @@ const NAMED: Partial<Record<HandMoveKind, { name: string; his: readonly string[]
   pot: { name: "pull in the pot", his: ["pull in the pot", "gather the cards"] },
 };
 
+const CAME_KINDS: ReadonlySet<string> = new Set(["ante", "bet", "call", "raise"]);
+/** On a push's stamp, with his action just written on it: what he was doing before that action (`HandMove.came`; the lead's B6885, WAY S). */
+const stampCame = (t: Thing, man: Readonly<ManState>) => {
+  const b = man.before;
+  if (!b || !CAME_KINDS.has(String(t.data.mvKind))) return;
+  t.data.mvCameAction = b.action;
+  t.data.mvCameVariant = b.variant;
+  t.data.mvCameSince = b.since;
+};
+
 /**
  * Each tick, after the table has started the tick's ways.
  *
@@ -435,6 +453,7 @@ export const stampMen = (list: readonly Thing[], men: Readonly<Partial<Record<Ma
       t.data.mvSince = man.actionSince;
       t.data.mvKnown = tick;
       t.data.mvCut = null;
+      stampCame(t, man);
     } else if (t.data.mvCut === null && t.data.mvAlone !== true && man.actionSince !== t.data.mvSince) t.data.mvCut = tick;
   }
 };
@@ -450,6 +469,7 @@ export const stampActionNow = (t: Thing, man: Readonly<ManState>, tick: number) 
   t.data.mvSince = man.actionSince;
   t.data.mvKnown = tick;
   t.data.mvCut = null;
+  stampCame(t, man);
 };
 
 /** A stamped thing whose man's action is not written yet (`stampMen` waits for him to begin it): where it lay, or null. */
@@ -491,5 +511,6 @@ export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
     actionSince: d.mvSince,
     cutAt: typeof d.mvCut === "number" ? d.mvCut : null,
     ...(typeof d.mvRide === "number" && d.mvRide > 0 ? { ride: d.mvRide } : {}),
+    ...(typeof d.mvCameSince === "number" ? { came: { action: String(d.mvCameAction), variant: Number(d.mvCameVariant), since: d.mvCameSince } } : {}),
   };
 };
