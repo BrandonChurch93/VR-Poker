@@ -6417,6 +6417,38 @@ THE ONE WEIGHT I WOULD PROPOSE: none. On film the weight of record (1) holds eve
 - (1) none of the 22 in a triangle: hit. Film none: hit.
 - (3) the python carry gives the trial's numbers: MISS on the first run (158, 105), hit on the second (150, 99; the edges on both). The four worst across the middle line: MISS, they lie on one side with two weights. (A) fewer than 17: MISS, 17. (B) and (C) 0 over, 1.070x: hit. (B) 150 to 300 points: hit, 237. (C) fewer than 150: hit, 121.
 
+## 84. B7095: wing corners under the vest over drawn points; change C against the vest; a change of shape on paper (Dec 12, written 10:45 AM MT)
+
+Root 2179 MB free (MEASURED: df -m /). Three reads by python alone, each said first (c5d423ed, 0f995581); no page, no build, no test run, no bake. Prints: kit/notes/sal2/prints/b7095/.
+
+Slips and misses first.
+- SLIP: read 2 stopped (exit 1) after its seven lines, at a read of the film's waistcoat my reader of files cannot make. Those lines (for (3)) are NOT READ; not mended.
+- MISS: I awaited that change C moves the nearest vest face by under 1 mm; at weight 1 it comes 8.71 and 7.41 mm nearer (14.52 and 16.00 against 23.23 and 23.41 mm). At 0.5 and 0.75 the same to 0.00 mm.
+- MISS: I awaited "under" with change C at 0.75 on +x; python reads "not" there.
+- Read 1 took 64 s (forecast 10 to 90; bound 120). Root's low 2,179 MB in all three (start 2,179).
+
+(1) MEASURED (bash /dev/shm/b7095/q.sh 1):
+- drawn wing corners in the reader's set: 364 of 1,685 (+x 175 of 821, -x 189 of 842, the 22 cap points 0 of 22). As forecast.
+- python alone CANNOT make the reader's count. The test is made in the posed world; no file holds the pose. Of 225 eyes tried in the file's own space (x 0, y 1.10 to 1.80, z 0.5 to 2.0) none gives the reader's 60, 111, 335, 381, 299. Nearest, eye (0, 1.40, 1.50): 57, 108, 335, 383, 300 (misses 9 in sum). Vest faces by my gate in the file's own space 180; the reader's in the posed world 202.
+- RECKONED by that nearest eye, over drawn points alone: 11, 14, 86, 79, 47 of 364 at weights 0, 0.25, 0.5, 0.75, 1. These are NOT the reader's counts.
+- distance to the nearest vest face in the file's own space, weights 0, 0.25, 0.5, 0.75, 1: point 6,204: 16.67, 4.91, 6.84, 14.80, 23.23 mm; point 7,255: 17.83, 6.16, 5.61, 13.57, 23.41 mm (the reader, posed, at 0.5, 0.75, 1: 6.73, 14.62, 23.17 and 5.50, 13.37, 23.35: within 0.20 mm). The stray corner 1,599: 23.13, 5.66, 11.42, 28.30, 45.12 (the reader 15.06, 32.42, 49.37: off by up to 4.25 mm).
+- the count the lead asked for, by the reader itself: UNKNOWN. It would take ONE unit read (the B7071 reader with one filter line "a corner of a triangle", 32 s). Not started; it waits on the lead's word.
+
+(2) MEASURED (bash /dev/shm/b7095/q.sh 2 and q.sh 4), python, no bake:
+- change C: 121 points carried (as before), 16 of them a corner of a triangle; 8 triangles, all three corners carried, all 8 vest faces, longest side 48.82 to 54.58 mm.
+- nearest vest face to the wing's point, without the carry / with C: 6,204 at 0.5: 6.84 / 6.84; at 0.75: 14.80 / 14.80; at 1: 23.23 / 14.52 mm. 7,255 at 0.5: 5.61 / 5.61; at 0.75: 13.57 / 13.57; at 1: 23.41 / 16.00 mm.
+- by the nearest eye (it gives the reader's own not, not, under, under, under for both points without the carry): with C, 6,204: not, not, under, not, under; 7,255: not, not, under, under, under. The face before the point is in no case a carried one.
+- So python reads the wing's point UNDER with change C (RECKONED eye; 5 of 6 readings at 0.5 to 1). By the rule said first: NO bake. None was made. Edges, drawn points after a bake, jaw: NOT READ.
+
+(3) On paper, not started (RECKONED from the distances above; how it reads drawn UNKNOWN):
+- Part: the vest's neck opening on rough's sal_body: the dark faces beside each wing that stand before points 6,204 and 7,255 (not carried ones).
+- How far: set back and down by about 25 mm (the point is 23.23 and 23.41 mm from the nearest face at weight 1; about 16 mm would do at 0.75; no weight is named).
+- File: a scratch copy of public/assets/men/sal-body.rough.glb under /tmp, made by a script of the kind of the cap's (rest points of named faces moved); the committed file and the body's build untouched.
+- Cost to be read if ever started: those faces are 40 to 62 mm triangles, so whole faces move; the edges' 1.5x and the two rows of record would need a read.
+
+NOT DONE by name: the count of (1) by the reader; the bake of change C; the read of the film's waistcoat; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
+Guard: no hash, count or name in B7095 differs from my paper. B7081 was addressed to "Sal's scene's builder" (the lead's word since: its miss); I am the second builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6700,3 +6732,5 @@ ADDED Dec 12 (section 81, B7062): two reads by file. (i) Today's script does not
 ADDED Dec 12 (section 82, B7071): (c) the 22 points are cap points the yield's bake of Dec 7 turned with the left wing at 1,045 mm; the cap's making took their rest 36 mm down and left the move (their moves are the rule's turn from 36 mm higher to 0.00 mm). (b) The wing's own point at -x on rough (7,255) goes under the vest 5.50, 13.37, 23.35 mm at weights 0.5, 0.75, 1, as +x (6.73, 14.62, 23.17). (a) All 17 edges over 1.5x on the trial's copy are the carry's (11 between two carried points, 6 between a carried and a still one); none touches the 22; the script of record alone would read 0 over, 1.070x. The copies removed by name; root 2,180 MB.
 
 ADDED Dec 12 (section 83, B7081): (1) the 22 points are not drawn on rough (corners of no triangle) and not there on film; 4,194 of rough sal_body's 7,601 points are in no triangle, so my counts of wing corners under the vest on rough count drawn and undrawn alike. (2) not started. (3) The 17 edges come of each point's own weight in the run-out: 6 slivers of 3.00 mm with weights 0.08 to 0.13 apart, 11 faces of 41 to 62 mm spanning the whole run-out. RECKONED BY PYTHON, no bake: turning each joined piece whole at its farthest point's weight leaves 0 over (1.070x) but moves 20 edges where the trial moved 99. (4) No weight proposed: on rough the jaw asks 0.75 or more and the wing's point 0.25 or less.
+
+ADDED Dec 12 (section 84, B7095): python alone cannot make the reader's count of wing corners under the vest (no eye in the file's own space gives its five counts; nearest misses 9 in sum); drawn wing corners 364 of 1,685; with change C python reads the wing's point under the vest (RECKONED eye), so no bake was made; a change of shape (the vest's neck opening set back about 25 mm on a scratch copy of rough) is on paper only. Lists as they stand: unchanged.

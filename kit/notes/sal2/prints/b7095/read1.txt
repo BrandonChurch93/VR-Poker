@@ -1,0 +1,8 @@
+K7095 1 SET the reader's set of wing corners on rough: 1685; of them a corner of a triangle (drawn) 364: +x wing 175 of 821, -x wing 189 of 842, the 22 cap points 0 of 22
+K7095 1 VEST faces by my gate in the file's own space (dark by the face's mean colour, y 750 to 1,050 mm, |x| 300 mm or less, z 0 or more): 180 (the reader, in the posed world: 202)
+K7095 1 RIGID? +x point 6204: distance to the nearest vest face in the file's own space at weights 0, 0.25, 0.5, 0.75, 1: 16.67, 4.91, 6.84, 14.80, 23.23 mm (the reader, posed, at 0.5, 0.75, 1: 6.73, 14.62, 23.17 mm)
+K7095 1 RIGID? -x point 7255: distance to the nearest vest face in the file's own space at weights 0, 0.25, 0.5, 0.75, 1: 17.83, 6.16, 5.61, 13.57, 23.41 mm (the reader, posed, at 0.5, 0.75, 1: 5.50, 13.37, 23.35 mm)
+K7095 1 RIGID? the stray corner 1599: distance to the nearest vest face in the file's own space at weights 0, 0.25, 0.5, 0.75, 1: 23.13, 5.66, 11.42, 28.30, 45.12 mm (the reader, posed, at 0.5, 0.75, 1: 15.06, 32.42, 49.37 mm)
+K7095 1 FIT eyes tried in the file's own space: x 0, y 1.10 to 1.80 by 0.05, z 0.5 to 2.0 by 0.1; eyes giving the reader's five full counts (60, 111, 335, 381, 299): 0
+K7095 1 FIT nearest eye (0, 1.40, 1.50): full counts 57, 108, 335, 383, 300 (sum of misses 9); over drawn points alone 11, 14, 86, 79, 47 of 364
+K7095 1 SECONDS 64.2

@@ -1,0 +1,6 @@
+Traceback (most recent call last):
+  File "/dev/shm/b7095/t/p.b7095.py", line 130, in <module>
+    fw = mesh(COM + 'sal-body.film.glb', 'sal_waistcoat') if any(True for _ in [0]) else None
+         ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<string>", line 50, in mesh
+ValueError: list.index(x): x not in list

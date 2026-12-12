@@ -1,0 +1,146 @@
+# B7095 (1), (2): python alone on the committed files. Reads only; no body file written; no bake.
+import sys, time, numpy as np
+_M = sys.argv[1]
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7095 '))
+T0 = time.time()
+a = mesh(COM + 'sal-body.rough.glb', 'sal_body')
+P = a['pos']; n = len(P); D = a['d']; col = a['col']; tri = a['idx'].reshape(-1, 3)
+refs = np.bincount(a['idx'], minlength=n)
+mvd = np.abs(D).max(axis=1) >= 1e-6
+LW = mvd & (np.linalg.norm(turn(P, 1) - P - D, axis=1) <= 1e-5) & (np.abs(D[:, 0]) >= 1e-6)
+RW = mvd & (np.linalg.norm(turn(P, -1) - P - D, axis=1) <= 1e-5) & (np.abs(D[:, 0]) >= 1e-6)
+ws, mv = wingset(a)
+cap = ws & ~LW & ~RW
+tc = col[tri].mean(axis=1); ctr = P[tri].mean(axis=1)
+vest = (tc[:, 0] < 0.30) & (tc[:, 1] < 0.22) & (ctr[:, 1] >= 0.75) & (ctr[:, 1] <= 1.05) & (np.abs(ctr[:, 0]) <= 0.30) & (ctr[:, 2] >= 0.0)
+def pdist(p, A, B, C):
+    # distance from one point to many triangles (closest point on each)
+    ab = B - A; ac = C - A; ap = p - A
+    d1 = (ab * ap).sum(1); d2 = (ac * ap).sum(1)
+    bp = p - B; d3 = (ab * bp).sum(1); d4 = (ac * bp).sum(1)
+    cp = p - C; d5 = (ab * cp).sum(1); d6 = (ac * cp).sum(1)
+    vc = d1 * d4 - d3 * d2; vb = d5 * d2 - d1 * d6; va = d3 * d6 - d5 * d4
+    den = va + vb + vc; den = np.where(np.abs(den) < 1e-30, 1e-30, den)
+    v = vb / den; w = vc / den
+    Q = A + ab * v[:, None] + ac * w[:, None]
+    def setq(mask, val):
+        Q[mask] = val[mask]
+    m1 = (d1 <= 0) & (d2 <= 0)
+    m2 = (d3 >= 0) & (d4 <= d3)
+    m3 = (vc <= 0) & (d1 >= 0) & (d3 <= 0)
+    m4 = (d6 >= 0) & (d5 <= d6)
+    m5 = (vb <= 0) & (d2 >= 0) & (d6 <= 0)
+    m6 = (va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0)
+    t3 = d1 / np.where(np.abs(d1 - d3) < 1e-30, 1e-30, d1 - d3); t5 = d2 / np.where(np.abs(d2 - d6) < 1e-30, 1e-30, d2 - d6)
+    t6 = (d4 - d3) / np.where(np.abs((d4 - d3) + (d5 - d6)) < 1e-30, 1e-30, (d4 - d3) + (d5 - d6))
+    # the order of the cases as in the reader's closestPointOnTri (first that holds wins)
+    done = np.zeros(len(A), bool)
+    for m, val in ((m1, A), (m2, B), (m3, A + ab * t3[:, None]), (m4, C), (m5, A + ac * t5[:, None]), (m6, B + (C - B) * t6[:, None])):
+        k = m & ~done; Q[k] = val[k]; done |= m
+    return np.linalg.norm(p - Q, axis=1)
+if _M == '1':
+    out('1 SET the reader\'s set of wing corners on rough: %d; of them a corner of a triangle (drawn) %d: +x wing %d of %d, -x wing %d of %d, the 22 cap points %d of %d' % (int(ws.sum()), int((ws & (refs > 0)).sum()), int((LW & ws & (refs > 0)).sum()), int((LW & ws).sum()), int((RW & ws & (refs > 0)).sum()), int((RW & ws).sum()), int((cap & (refs > 0)).sum()), int(cap.sum())))
+    V = tri[vest]
+    out('1 VEST faces by my gate in the file\'s own space (dark by the face\'s mean colour, y 750 to 1,050 mm, |x| 300 mm or less, z 0 or more): %d (the reader, in the posed world: 202)' % int(vest.sum()))
+    for nm, pt, want in (('+x point 6204', 6204, '6.73, 14.62, 23.17'), ('-x point 7255', 7255, '5.50, 13.37, 23.35'), ('the stray corner 1599', 1599, '15.06, 32.42, 49.37')):
+        ds = []
+        for w in (0.0, 0.25, 0.5, 0.75, 1.0):
+            X = P + w * D
+            ds.append(f2(1000 * pdist(X[pt], X[V[:, 0]], X[V[:, 1]], X[V[:, 2]]).min()))
+        out('1 RIGID? %s: distance to the nearest vest face in the file\'s own space at weights 0, 0.25, 0.5, 0.75, 1: %s mm (the reader, posed, at 0.5, 0.75, 1: %s mm)' % (nm, ', '.join(ds), want))
+    # the reader's test is made in the posed world from an eye at (0, 1.2, 0.9) m; no file holds the pose as numbers.
+    # FIT: an eye placed in the file's own space at (0, y, z); taken as the reader's ONLY if all five full counts come out the reader's own.
+    def hidden(X, E, Vt, idx):
+        O = X[idx]; u = E - O; u = u / np.linalg.norm(u, axis=1)[:, None]
+        O = O + 0.0003 * u; L = 0.25 - 0.0003
+        A = X[Vt[:, 0]]; e1 = X[Vt[:, 1]] - A; e2 = X[Vt[:, 2]] - A
+        pv = np.cross(u[:, None, :], e2[None, :, :]); det = (e1[None] * pv).sum(2)
+        det = np.where(np.abs(det) < 1e-12, np.nan, det)
+        tv = O[:, None, :] - A[None]; uu = (tv * pv).sum(2) / det
+        qv = np.cross(tv, e1[None]); vv = (u[:, None, :] * qv).sum(2) / det; tt = (e2[None] * qv).sum(2) / det
+        with np.errstate(invalid='ignore'):
+            h = (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt >= 0) & (tt <= L)
+        return h.any(axis=1)
+    WANT = (60, 111, 335, 381, 299); WS = (0.0, 0.25, 0.5, 0.75, 1.0)
+    iw = np.flatnonzero(ws); drawn = refs[iw] > 0
+    best = None; hits = []
+    for ey in np.arange(1.10, 1.85, 0.05):
+        for ez in np.arange(0.5, 2.05, 0.1):
+            if time.time() - T0 > 75: break
+            E = np.array([0.0, ey, ez]); got = []; gd = []
+            for w in WS:
+                X = P + w * D; h = hidden(X, E, V, iw); got.append(int(h.sum())); gd.append(int((h & drawn).sum()))
+            miss = sum(abs(g - t) for g, t in zip(got, WANT))
+            if best is None or miss < best[0]: best = (miss, ey, ez, got, gd)
+            if miss == 0: hits.append((ey, ez, got, gd))
+    out('1 FIT eyes tried in the file\'s own space: x 0, y 1.10 to 1.80 by 0.05, z 0.5 to 2.0 by 0.1; eyes giving the reader\'s five full counts (60, 111, 335, 381, 299): %d' % len(hits))
+    out('1 FIT nearest eye (0, %.2f, %.2f): full counts %s (sum of misses %d); over drawn points alone %s of %d' % (best[1], best[2], ', '.join(map(str, best[3])), best[0], ', '.join(map(str, best[4])), int(drawn.sum())))
+    for h in hits[:3]:
+        out('1 FIT hit at eye (0, %.2f, %.2f): over drawn points alone %s of %d' % (h[0], h[1], ', '.join(map(str, h[3])), int(drawn.sum())))
+else:
+    cap22 = cap
+    D0 = D.copy(); D0[cap22] = 0
+    still = np.abs(D0).max(axis=1) == 0
+    R1, R2 = 0.020, 0.050
+    tdark = (col[:, 0] < 0.30) & (col[:, 1] < 0.22)
+    gate = still & tdark & (P[:, 1] >= 0.80) & (P[:, 2] >= 0.06) & (np.abs(P[:, 0]) <= 0.34)
+    sideOf = np.where(P[:, 0] >= 0, 1, -1)
+    cl = {1: P[LW] + D0[LW], -1: P[RW] + D0[RW]}
+    def dcl(k, s):
+        return np.sqrt(((P[k][:, None, :] - cl[s][None, :, :]) ** 2).sum(axis=2).min(axis=1))
+    def wOf(d):
+        t = np.clip((d - R1) / (R2 - R1), 0, 1); return 1 - t * t * (3 - 2 * t)
+    dist = np.full(n, np.inf)
+    for s in (1, -1):
+        k = np.flatnonzero(gate & (sideOf == s)); dist[k] = dcl(k, s)
+    w_ = np.where(dist < R2, wOf(dist), 0.0); car = gate & (dist < R2)
+    par = np.arange(n)
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    for t in tri:
+        for u_, v_ in ((t[0], t[1]), (t[1], t[2])):
+            ra, rb = find(u_), find(v_)
+            if ra != rb: par[ra] = rb
+    root = np.array([find(i) for i in range(n)])
+    DC = D0.copy(); cc = np.zeros(n, bool)
+    for r in np.unique(root[car]):
+        m = np.flatnonzero(root == r); mc = m[car[m]]
+        if not still[m].all(): continue
+        s = sideOf[mc[np.argmax(w_[mc])]]
+        dd = dcl(m, s); ww = float(wOf(dd).min()) if (dd < R2).all() and gate[m].all() else 0.0
+        if ww <= 0: continue
+        for i in m:
+            DC[i] = turn(P[i:i + 1], s, 26.0 * ww)[0] - P[i]
+        cc[m] = True
+    tcar = cc[tri].any(axis=1)
+    E3 = np.linalg.norm(P[tri[:, [1, 2, 0]]] - P[tri], axis=2)
+    out('2 CHANGE C again: carried %d points (121 awaited), of them a corner of a triangle %d; triangles with a carried corner %d (all three corners carried: %d), of them vest faces by my gate %d; their longest side at rest from %s to %s mm' % (int(cc.sum()), int((cc & (refs > 0)).sum()), int(tcar.sum()), int(cc[tri].all(axis=1).sum()), int((tcar & vest).sum()), f2(1000 * E3[tcar].max(axis=1).min()) if tcar.any() else '0', f2(1000 * E3[tcar].max(axis=1).max()) if tcar.any() else '0'))
+    V = tri[vest]
+    for nm, pt, want in (('+x point 6204', 6204, '23.17'), ('-x point 7255', 7255, '23.35')):
+        for w in (0.5, 0.75, 1.0):
+            X0 = P + w * D0; XC = P + w * DC
+            d0 = pdist(X0[pt], X0[V[:, 0]], X0[V[:, 1]], X0[V[:, 2]]); dC = pdist(XC[pt], XC[V[:, 0]], XC[V[:, 1]], XC[V[:, 2]])
+            k0 = int(np.argmin(d0)); kC = int(np.argmin(dC))
+            near = d0 <= 0.060
+            out('2 %s at weight %.2f: nearest vest face without the carry %s mm (face %d, a corner carried under C: %s); with change C %s mm (face %d); vest faces within 60 mm of the point %d, of them with a corner carried under C %d; any vest face nearer under C than without: %s' % (nm, w, f2(1000 * d0[k0]), k0, bool(cc[V[k0]].any()), f2(1000 * dC[kC]), kC, int(near.sum()), int(cc[V[near]].any(axis=1).sum()), bool((dC < d0 - 1e-6).any())))
+    if _M == '4':
+        def hid1(X, pt, E, Vt):
+            o = X[pt]; u = E - o; u = u / np.linalg.norm(u); o = o + 0.0003 * u; L = 0.25 - 0.0003
+            A = X[Vt[:, 0]]; e1 = X[Vt[:, 1]] - A; e2 = X[Vt[:, 2]] - A
+            pv = np.cross(u[None, :], e2); det = (e1 * pv).sum(1); det = np.where(np.abs(det) < 1e-12, np.nan, det)
+            tv = o[None, :] - A; uu = (tv * pv).sum(1) / det; qv = np.cross(tv, e1); vv = (qv * u[None, :]).sum(1) / det; tt = (e2 * qv).sum(1) / det
+            with np.errstate(invalid='ignore'):
+                h = (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt >= 0) & (tt <= L)
+            k = np.flatnonzero(h)
+            return (len(k), [bool(cc[Vt[q]].any()) for q in k])
+        E = np.array([0.0, 1.40, 1.50])
+        for nm, pt in (('+x point 6204', 6204), ('-x point 7255', 7255)):
+            r0 = []; rC = []
+            for w in (0.0, 0.25, 0.5, 0.75, 1.0):
+                a0 = hid1(P + w * D0, pt, E, V); aC = hid1(P + w * DC, pt, E, V)
+                r0.append('under (%d faces)' % a0[0] if a0[0] else 'not'); rC.append('under (%d faces, carried ones among them %d)' % (aC[0], sum(aC[1])) if aC[0] else 'not')
+            out('4 %s by the nearest eye (0, 1.40, 1.50), weights 0, 0.25, 0.5, 0.75, 1: without the carry: %s; with change C: %s (the reader without the carry: not, not, under, under, under)' % (nm, ', '.join(r0), ', '.join(rC)))
+out('%s SECONDS %.1f' % (_M, time.time() - T0))
