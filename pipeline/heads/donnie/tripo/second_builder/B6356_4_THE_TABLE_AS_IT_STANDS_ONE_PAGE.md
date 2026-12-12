@@ -7211,6 +7211,65 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   1430x804 I cannot tell the tiers' brows apart.
   No head file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+273. Added 3:02 PM MT Dec 12: B7232: the rough brows not seen at the seat's size; the sum; /tmp/w/fs.
+  By file, no start. Nothing MET.
+  B7232, BY FILE, NO START, no browser, no build.
+  (2) THE ROUGH BROWS AT THE SEAT'S SIZE, read 3:00 PM by
+  brow_edge_px.tool.py 76194eff, exit 0 twice, 1.1 s and 0.5 s;
+  records b7232_brow_edge.s2.t21659.json 15505521 and
+  ...t21644.json eef8bf5a. The film's edge row less the
+  rough's, both edges of both bands pooled:
+  - tick 21659: 202 edge rows (101 columns); mean of size 1.18
+    px; of size over 4 px 5 (2.5 in 100); greatest -7; the
+    same row in 58.
+  - tick 21644: 182 edge rows (91 columns); mean of size 1.21
+    px; over 4 px 7 (3.8 in 100); greatest 5; the same in 57.
+  By band: the whole brow, tick 21659: 87 columns, upper edge
+  mean of size 1.26, lower 0.87; tick 21644: 81 columns, 1.64
+  and 0.67. The brow at the face's outline: tick 21659 14
+  columns, 2.21 and 1.57 (over 4 px 3 of 28); tick 21644 10
+  columns, 1.8 and 1.5 (over 4 px 0).
+  By eye, whole, at 1430x804, both ticks, rough beside film: I
+  cannot tell Donnie's brows apart.
+  FORECAST: R1 HELD (1.1 s, 0.5 s); R2 HELD (root 1,677 MB
+  before and after); R3 HELD (1.18, 1.21 under 3); R4 HELD
+  (2.5, 3.8 under 30); R5 HELD.
+  MY HOLDING: the rough brows' row (3,913 points over 3 mm) is
+  NOT SEEN at the seat's size at these two moments; the row
+  stands as worded; no mend asked. Two moments of one line
+  (F1.33), one seed: no other moment is read.
+  (1) THE LEAD'S SUM (about 2 px, 16 times fewer). By file it
+  is LOW. The same rule, same tool, on db9ba1f1 from the
+  seat's eye as src/core/world.ts line 1034 gives it (0, 1.2,
+  0.9; level; fov 70; 1920x1080), records
+  b7232_film_db9ba1f1_by_the_marks_rule_seat_eye_by_file_
+  level.left_end.json 4b872f83 and ...right_end.json 0ebc58f9:
+  at the later moment left 2 triangles of 5.1 px, right 4 of
+  0.1 px in all; at the earlier left 0, right 3 of 0.0 px.
+  His mouth's ends stand 122.7 px apart there
+  against 257.3 in the far frame: 2.1 times smaller across,
+  not 4, for Donnie sits far to the side of the seat's line,
+  where the flat picture draws wider. About 7 times fewer px,
+  not 16. THIS CAMERA IS NOT THE STILLS' (my miss (a) of item
+  271: 137 rows off, level against the page's own eye, NOT
+  READ); the sum is by file, not a measure of a still.
+  (4) DISK. Read once more before: c72fe573a is an ancestor of
+  c0fc7cda, the tip of agent/men-glass-holds-lips-695d329a on
+  origin by ls-remote; status 0 lines (ignored: node_modules,
+  a link); no process with it by pgrep or by cwd; no start of
+  mine is granted or asked that needs it. Removed 3:01 PM by
+  git worktree remove, exit 0. df: free 1,677 MB before, 2,221
+  after. Nothing else removed.
+  NOTE: tool trial_h2_loop_rows_put_back.py (closed trial)
+  names /tmp/w/fs as its tree; it comes back by git worktree
+  add at c72fe573a.
+  MY MISS: my first pgrep for /tmp/w/fs read 1 line; it was my
+  own shell's text. Read again by a pattern that cannot match
+  itself: 0.
+  (3) noted: none of my list is called MET.
+  No head file, src line, test, record or limit changed;
+  nothing placed, offered or laid. Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

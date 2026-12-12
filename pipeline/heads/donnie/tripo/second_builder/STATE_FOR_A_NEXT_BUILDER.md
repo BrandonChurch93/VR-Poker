@@ -4530,3 +4530,7 @@ Plan: (1) one line on the sum, by file, no start; (2) the read of the brow edges
 ## B7232 (2): the brow edges' rule, bands and forecast pushed before the read, 2:59 PM MT Dec 12 (B7232; item 272)
 
 Item 272 (both papers). Tool brow_edge_px.tool.py 76194eff (parsed once by py_compile). Stills held: rough 7e34a9ec, cfb21186; film 885ea62c, a4428364 (seed 2, ticks 21644, 21659). Bands set by looking at cuts of 4 times: tick 21659 1640,1735,255,310 and 1600,1622,275,310; tick 21644 1596,1682,250,310 and 1560,1576,270,310. Forecast R1 to R5 as item 271; R3, R4 read on both edges of both bands pooled, at each tick. No start. Nothing MET.
+
+## B7232 (1), (2), (4): the brows read (not seen), the sum low by file, /tmp/w/fs removed, 3:02 PM MT Dec 12 (B7232; item 273)
+
+Item 273 (both papers). (2) brow_edge_px.tool.py 76194eff on the four held stills, 3:00 PM, exit 0 twice (1.1 s, 0.5 s): pooled mean of size 1.18 px (tick 21659) and 1.21 (tick 21644); over 4 px 5 of 202 and 7 of 182; by eye whole at 1430x804 no difference told; R1 to R5 HELD. Holding: the rough brows' row is NOT SEEN at the seat's size at these two moments; it stands as worded; no mend asked. (1) The lead's sum is low by file: from the seat's eye of world.ts line 1034 (level; NOT the stills' camera) the rule reads 2 triangles of 5.1 px at the later moment, about 7 times fewer than the far frame's 35.6, not 16; his mouth's ends 122.7 px apart against 257.3. (4) /tmp/w/fs removed by git worktree remove after the checks; root free 1,677 to 2,221 MB; nothing else removed. Nothing MET.
