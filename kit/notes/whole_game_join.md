@@ -6938,3 +6938,11 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Root free 1,785 MB before and after; lowest 1,783 MB; 0 profiles to root; traces (43.3, 44.0 MB) in /dev/shm, not committed.
 - Tip held; nothing laid; nothing joined; T2 stays scratch.
 - Paper: the print's two B6665 sections; b6301/q30/ (q30.record.json and readings).
+
+### B6679 read, on paper, no run (clock read 7:31:04 PM MT Dec 11)
+- STATED by the lead (B6679, 7:21 PM): what stands is in my words; no further load now; (3) on paper and by file: the two reload rows red on 0743e0b4,
+  what each asks, where its limit comes from, how my swap numbers read against it.
+- Mail (1856) went at 7:20 PM. Third reader's mail of 7:26 PM: turns 49, 50; rough 56 = 50 green, 6 red; no red off the list; nothing asked.
+- Paper: kit/notes/whole_game_join_tools/reload_rows_b6679.paper.txt; p29.py and b6301/q31/p29.out.txt.
+- NOT DONE by name: the reader's prints were not read (not on GitHub, not on my machine); its mailed numbers used as STATED.
+- Tip held; nothing laid; nothing joined; no load run.

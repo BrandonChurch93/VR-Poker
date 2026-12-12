@@ -1,0 +1,64 @@
+B6679 (3): THE TWO RELOAD ROWS ON 0743e0b4, ON PAPER AND BY FILE. NO RUN. Clock read 7:31:04 PM MT Dec 11. The joiner.
+The file: tests/page.b3635-reload.test.ts on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (629 lines; last commit to it 6a1c325aa). Read only.
+
+1. WHAT EACH ROW ASKS, IN NUMBERS (STATED by file)
+   Both rows run the same steps (lines 340 to 369), film with ?tier=film, rough with ?tier=rough, both seed=7, sw=0, window 1,280 by 720:
+     open the address; wait until Sit down is offered (asked every 100 ms; limit 180,000 ms); click it; wait until the page says it is seated
+     (limit 60,000 ms); wait 2,000 ms (SEATED_FOR_MS, line 281); ask the page for the drawer's name (line 358); ask for the reload (limit 300,000 ms).
+     The number judged: seconds from just before the reload is asked to the new document being taken (the commit).
+   film row (lines 378 to 380):  that number is 5 s or less (BAR_S = 5, line 280). The case's own limit 600,000 ms.
+   rough row (lines 620 to 628): the same, 5 s or less. The case's own limit 600,000 ms.
+
+2. WHERE THE 5 s COMES FROM (STATED by the file's head)
+   Lines 4 to 6: "THE BAR. Written Dec 8, 2026, 6:37 AM MT, before any mend; it does not move afterwards."
+   Lines 267 to 270: "WHOSE BAR THE 5 s IS. It was written on the builder's machine before any mend ... A search for "reload" in kit/ and config/ at
+   45a9c125 finds no budget for it ..., so it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
+   on film in any read above. A headset: UNKNOWN. The bar does not move."
+   On a Tesla T4 card the head lists film 0.08 to 0.45 s and rough 0.03 to 0.37 s in twelve runs of this file (STATED by the head).
+
+3. WHAT THE HEAD ALREADY SAYS OF THE WAIT (STATED by the head, the page builder's readings of Dec 8, software drawing)
+   "the wait is the frame in work at the time of the ask, seated or not" (B4478 (1)(c)).
+   The row's ask for the drawer's name "is an ask of the drawer and is answered only when the frame in work is drawn" (film: it stood 65.84 s).
+   "One film frame costs the software drawer 62 to 66 s here ...: 4,641 draw calls before the seat (16 samples of 290, and 1) ...; rough 80 calls".
+   Film in this file 60.94 to 68.92 s in thirteen reads; rough 3.57 to 5.95 s in seventeen, on both sides of 5 s.
+   With no ask of the drawer between the press and the reload (the B4478 row): rough committed after 5.13 and 5.68 s, 0 frames given between the
+   press and the reload.
+
+4. THE READER'S PRINTS
+   NOT DONE by name: the whole-game reader's prints are not on GitHub (its mails say "no commit, no push") and its paper
+   /home/user/workspace/read/R/0743e0b4_4/readings_red_by_turns.txt is not on my machine. What I have of them is what its mails gave me, STATED:
+   on 0743e0b4 the rough row green in 50 whole-file readings and red in 6 of 56 (turns 1, 6, 9, 10, 24, 25), its prints 3.99 to 5.38 s; the film row red
+   in every reading, its prints 61.37 to 63.01 s in the four turns mailed today (47 to 50).
+
+5. MY SWAP NUMBERS AGAINST THE ROUGH ROW (my numbers MEASURED today on my machine, rough, software drawing; the setting against the row is ON PAPER)
+   My numbers: every drawn lobby picture stops the redraw callbacks 3,836.7 to 3,840.9 ms (redraw 2, two loads); the first picture 6,803.6 to 8,230.2 ms.
+   (a) Could a swap of 3.84 s a picture ALONE turn the rough row red? NO, by arithmetic: whatever is left of a 3.84 s swap when the reload is asked is
+       under 3.84 s, under the 5 s. It could only with something else beside it.
+   (b) Could about 7 s at a first picture ALONE turn it red? ON PAPER, YES, AND IT CAN ALSO LEAVE IT GREEN, if the reload is asked inside that swap:
+       WHERE THE ROW'S STEPS FALL, by my loads: Sit down is read as offered 8,506 to 10,781 ms after the address; the page reads as seated 6 to 85 ms
+       after that (10 press loads of mine, the same click and the same wait as the row's); the callbacks come again 15,372.6 to 18,468.8 ms after the
+       address. So the press and the 2,000 ms both fall INSIDE the first picture's swap, in every load of mine.
+       THE ARITHMETIC (p29.py, b6301/q31/p29.out.txt): callbacks again, less (seated + 2,000 ms): 4.36 to 6.73 s in 16 loads, median 5.26 s, over
+       5 s in 11 of 16. In the five loads with my reader alone (no profiler, no trace): 4.64, 4.84, 5.12, 5.47, 5.61 s. My loads carry my readers' own
+       hooks, which the row does not; the reader's machine is not mine.
+       This is the same order as the row's prints (3.99 to 5.38 s by the reader's mails; 3.57 to 5.95 s in the head) and as the head's rough reads with
+       no ask of the drawer (5.13, 5.68 s). A wait that ends when a swap of 6.8 to 8.2 s ends, asked about 2 s into what is left of it after Sit down
+       is offered, lands on both sides of 5 s by a few hundred ms of the swap's own spread. That would make the row red by turns with no other cause.
+   (c) WHAT I CANNOT TELL ON PAPER: whether the row's ask for the drawer's name (line 358) is answered at once on rough or stands until the swap ends.
+       If at once: (b) as written. If it stands (the head says it does on film): the reload is asked when the callbacks come again, the first swap is
+       NOT in the row's number, and the number is what the seated page does next. MEASURED in four press loads of mine on the tip: a callback of
+       4,816 to 5,694 ms begins 98 to 218 ms after the callbacks come again (the waits on the drawer I mailed before: N1 4,990.2 ms), and 3.5 to 3.8 s
+       with no callback follow it. That also sits at about 5 s. Which of the two it is: UNKNOWN. No reload was read by me today, and none was allowed.
+       The record that would tell: the time the name ask returns, beside the row's own two prints. The row does not print it.
+   (d) NOT SHOWN by anything here: that the reload's commit waits for the drawer's main thread. It is the head's finding (3 above) and fits my times.
+
+6. MY SWAP NUMBERS AGAINST THE FILM ROW
+   I read nothing on film today: every number of mine is rough. So neither 3.84 s nor 7 s speaks for film directly.
+   By the head (STATED): one film frame costs the software drawer 62 to 66 s and the reload waits for the frame in work; the row reads 60.94 to 68.92 s.
+   ARITHMETIC ONLY: config/showcase.json gives film 16 samples and rough 4x in one pass; the head says a film frame is drawn "16 samples of 290, and 1";
+   16 times 3.84 s is 61.4 s, inside the head's 62 to 66 s within 1 s and inside the reader's prints (61.37 to 63.01 s). If a film sample costs what a
+   rough picture costs, the film row is red at twelve times its bar with no other cause, at every reading. Not measured on film by me.
+   A first-picture share (3.0 to 3.3 s once) would be 5% of that number; it does not decide the film row either way.
+
+7. WHAT I DO NOT SAY
+   No bar is moved, no row is touched, no mend is proposed. Nothing here speaks for a graphics card or a headset.
