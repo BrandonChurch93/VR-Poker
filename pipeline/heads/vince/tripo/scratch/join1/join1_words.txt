@@ -1,0 +1,50 @@
+join1_words.txt -- by /root/vince_head_second; written after the clock read 7:11:31 PM MT, Friday December 11 (root free 2,192 MB,
+/dev/shm 3,764 MB, read in the same command). THE TRIAL "join 1": WAY 1 of joining_mend_paper.txt (5dce4456), allowed as a TRIAL by
+the lead's B6663 (5), on my scratch alone (scratch/vince_head_second-join1), both tiers. PUSHED BEFORE ITS TOOL EXISTS.
+A TRIAL: not offered, not placed, not laid; no blind sheet; no pin, bar or test edited; the standing head files untouched
+(public/assets/men/vince-head.film.glb and .rough.glb are read, never written). It names no bar: every line below is a COUNT.
+
+WHAT IS MADE (b): for each tier one trial file in /dev/shm/join1/pair/, named <its sha256>.vince-head.<tier>.glb, in no commit.
+ It is the standing file byte for byte, but for the index entries of the JOINING TRIANGLES (a triangle that holds a hidden skin row,
+ that is skin at the parked picture place, and a row of mouth_interior; lining_weld.py's rule, a0b0270f: film 87, rough 64; if the
+ count reads otherwise the tool STOPS). Each of them keeps its place in the list and is written as a triangle of no area: one of
+ its three rows is named twice, the row dropped being the corner that the most other triangles hold (ties: the last in the
+ triangle's order), the row named twice being the first of the two kept. No point, normal, move, picture or word of the file is
+ touched. Bytes added 0: the film trial file is 9,989,532 B as the standing one (the limit 10,000,000 B, spare 10,468 B as before).
+ CONTROLS, else STOP and no file: the index is one plain list of whole numbers; every byte that differs from the standing file
+ lies inside the index's own bytes; the trial file read again by the loader gives the same points, parts, picture places and
+ every shape's moves, and the same triangles but for those rewritten.
+WHAT IS SUMMED (c), on both trial files, one process, from the one eye point of the seat's camera (0,1.25,0.898 looking at
+ -0.859,1.23,0, 70 degrees, 1280x720), 16 sample rays a px (4 x 4), 1/16 px2 each, at every sample that falls on a joining
+ triangle's own drawing at the seat. THE SIX CELLS, each named by its source: (1) tripo.json's openingShape.poses.laugh in the
+ world of the page's laugh still (L); (2) the same in the kept rest's world turned to the eye (T); (3) the first mouth's
+ tick92.pose.json in L; (4) the same in T; (5) the page's laugh still's own weights (/tmp/vh/pw/laugh.<tier>.json) in its own
+ world; (6) REST: the kept seat rest's own weights and world (/tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json).
+ On the STANDING file, a sample is NEAREST when the nearest triangle of the head on its ray is a joining triangle, and FIRST BY THE
+ WORD when a joining triangle is on its ray and no triangle lies more than 0.5 mm nearer (lining_weld.py's word). On the TRIAL
+ file, at those same samples: the triangle nearest the eye, by part (skin in the pictures, hidden skin, mouth_interior, teeth,
+ gums, tongue, another part, a triangle of more than one part), or NOTHING OF THE HEAD; and how far behind the standing nearest it
+ stands, in mm. Printed a cell: px2 NEAREST and FIRST BY THE WORD before; whole px touched; on the trial: samples where a joining
+ triangle is nearest (0 by construction, said by count), px2 by part, px2 and whole px with NOTHING OF THE HEAD. Also: rows on no
+ triangle before and after; the mouth's box at the seat in cells (5) and (6) (the least box of whole px that holds the seat px of
+ every row of extras.skinBehindTheLips at that pose, widened by 2 px), for the draws' counts.
+ The eyeballs, the stick, the body and the room are in no sum: NOTHING OF THE HEAD says nothing of what the page draws there.
+THE DRAWS (d): none before the sums' prints are pushed and read. Then at most two in all, one a tier, rough first, each stopped at
+ 900 s, at the still my draw scripts give (REST or the page's laugh still) where the sum says the most px2; cells (1) to (4) are no
+ stills of those scripts. Their own words (the still, the standing still it is told against, the mouth's box) are pushed before
+ the first draw.
+THE TESTS (e): none run, none edited. Named in the mail: which rows read the two files' bytes or blobs.
+
+FORECAST (before the tool exists)
+ (J1) the trial files: 9,989,532 B and 3,539,896 B; index entries that differ: film 87, rough 64; no byte differs elsewhere.
+ (J2) on the trial files: joining triangles with an area over 0: 0; samples where a joining triangle is nearest: 0 in all 12 cells.
+ (J3) px2 NEAREST before, at the seat. Film: (1) and (2) 0 to 0.3; (3) and (4) 0.05 to 0.6; (5) 0.02 to 0.4; (6) REST 0 to 0.3.
+      Rough: (1) to (4) 1.5 to 7.0 each; (5) 1.0 to 8.0; (6) REST 0 to 3.0.
+ (J4) what stands nearest on the trial at those samples: on rough more than half of the px2 is mouth_interior, teeth or gums; skin
+      in the pictures under a third. NOTHING OF THE HEAD: 0 samples in all 12 cells.
+ (J5) rows on no triangle: the trial has 0 to 30 more than the standing on film, 0 to 20 more on rough.
+ (J6) of cells (5) and (6) the page's laugh still reads the more px2 on both tiers.
+ (J7) cost: rough under 60 s and 700 MB; film under 240 s and 1,500 MB; root 0 MB; /dev/shm about 14 MB for the two files.
+      No run is begun under 1,640 MB on root.
+WHAT IT DOES NOT READ: the light, the colour of what shows instead, any px of a still (before the draws); any pose but the six;
+the close camera. 16 rays a px is a sum, not the page's own drawing.
