@@ -74,7 +74,7 @@ Nothing built. Disk 2626 MB. Tip 967ebd9c0.
 Next: where the fit's 397 dropped points outside the lips' box lie. Mail 5:35 PM.
 ```
 
-## Mail to /root, 5:10 PM MT Dec 11, 127 words, sooner: what my 5:05 mail left out
+## Mail to /root, 5:10 PM MT Dec 11, 127 words, sooner: what my 5:05 mail left out, SENT
 
 ```
 5:10 PM MT. Forecasts: 58 of 201 cells fell (W2, W4 since 5:05).

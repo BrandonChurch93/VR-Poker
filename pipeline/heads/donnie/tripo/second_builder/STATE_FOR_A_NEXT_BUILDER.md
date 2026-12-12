@@ -2052,3 +2052,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   held, 2 not judged. Nothing built. Next mail 5:35 PM. Owed by
   the lead: a ruling on the size bar and on the film's shape
   normals (B6600 (3)); B6580 (3).
+- 5:11 PM MT Dec 11: a second mail went 5:10 PM (127 words, in
+  MAILS_SENT.md): what the 5:05 mail left out (z2's px against
+  B4605 (4)'s bar; teeth_nodes.py line 40). One page item 79.
+  Forecasts 201 cells, 58 not held, 2 not judged. Nothing
+  built. Next mail 5:35 PM. The lead rules on the size bar and
+  the film's shape normals from the 5:05 mail; until its word
+  nothing is made.

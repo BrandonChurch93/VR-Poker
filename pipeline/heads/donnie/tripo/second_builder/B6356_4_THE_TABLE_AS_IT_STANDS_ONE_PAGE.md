@@ -450,6 +450,16 @@ points to a block at its foot. Nothing is built.
     triangles. His records hold the words, not where the film's
     points rest. W2, W4 fell. Forecasts 201 cells, 58 not held,
     2 not judged. B6600 answered by the 5:05 PM mail.
+79. Added 5:11 PM MT: a miss of mine. The 5:05 PM mail, which the
+    lead rules from (B6600 (3)), left out that a trial of the
+    kind was made and not landed: my z2 (the smile's pair as
+    floats, Dec 9): at the hold 22,188 px film and 22,577 rough
+    differed outside the corner's box against B4605 (4)'s bar
+    of 0 (STATED from trial_z2_px_differing_outside_the_corners_
+    box_gl.json). Mailed 5:10 PM, sooner. Also set down: rows
+    kept to the lips' box change no shaded normal outside it
+    (by the sum's reader's code); the accessors' words bounded
+    by sum from two records (a line of my own).
 
 ## The 169 rows red by value on the standing folder
 
