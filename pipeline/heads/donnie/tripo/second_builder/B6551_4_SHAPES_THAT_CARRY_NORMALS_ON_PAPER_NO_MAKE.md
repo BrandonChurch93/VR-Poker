@@ -3446,3 +3446,43 @@ shapes stand at once, 19 and 43 by over 10. This calls nothing
 MET; nothing said of how it looks; speech's own faces (the
 visemes) are NOT READ here: UNKNOWN.
 Forecasts in all: 286 cells, 71 not held, 2 not judged.
+
+## WRONG WORD 52, set right (6:08 PM MT): his record held one of the three, and it holds speech's widest face
+
+Two lines of mine above (6:05 and 6:06 PM) were written before
+I sought his records by content. Sought now:
+- "on ecafd11e those three have no record of his reader yet" is
+  WRONG for his laugh's peak. His record shape_normals_at_the_
+  laugh_and_the_blink.json (first committed 04cc18d17, Dec 7,
+  before 2c1ff4ebe: his record) holds it on ecafd11e: 717 of
+  799 over 10 degrees in the box. My own line 486 of this paper
+  holds the 717 too. So JF1's part on his laugh's peak (650 to
+  730) was NO FORECAST; JF1 is a forecast on its two other
+  parts alone (372 and 591, both held). Read against his
+  record now, by a line of my own, NOT a committed reader: my
+  new record at his laugh's peak equals his on all 16 cells of
+  the box and of all the head, and on the largest turn (173.1).
+- "speech's own faces (the visemes) are NOT READ here: UNKNOWN"
+  left out that the same record of his holds the widest speech
+  face (viseme_aa 1, jawOpen 0.749) on ecafd11e: 690 of 799
+  over 10 degrees in the box, 2,554 of 7,009 on all the head.
+  On the scratch it is not read: that half stays UNKNOWN until
+  the read below.
+The miss is of the same kind as the 466: records sought after
+writing. No number wrong; two sentences wrong.
+
+## The widest speech face on the scratch: FORECAST (6:08 PM MT)
+
+The scratch carries rows on jawOpen and on none of the visemes
+(9 of the laugh's 14 shapes, inside the lips' box). His reader
+shape_normals.py, not changed, on both files at viseme_aa 1
+with jawOpen 0.749 (his record's shapes), --report into
+b6437/; then my reader of 942c80bc8, not changed. Read-only;
+no draw; TIER film; both NOT FITTED. Forecast:
+- WS1 (a read again, NO FORECAST: his record holds it): on
+  ecafd11e 690 of 799 in the box and 2,554 of 7,009.
+- WS2: on the scratch, over 10 degrees in the box: 450 to 680.
+- WS3: points of the box further off on the scratch by over 10
+  degrees: 0 to 40.
+- WS4: outside the box none differs by over a hundredth of a
+  degree.
