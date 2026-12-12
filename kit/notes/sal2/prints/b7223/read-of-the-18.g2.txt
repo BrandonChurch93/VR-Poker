@@ -1,0 +1,23 @@
+K7223 drawn points already voted to a wing: 364
+K7223 the 42: 188 points; from the nearest drawn wing point at rest: 0.00 to 9.13 mm, median 2.61; within 0.1 mm 76, within 5 mm 173
+K7223 the 18: 68 points; from the nearest drawn wing point at rest: 0.00 to 5.20 mm, median 0.00; within 0.1 mm 37, within 5 mm 65
+K7223 FAR piece 3622: from the 42's nearest point 11.49 mm (points of it within 0.1 mm of one of the 42's: 0 of 3); from the drawn wing 0.00 to 2.89 mm
+K7223 FAR piece 3661: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 1 of 4); from the drawn wing 0.00 to 3.70 mm
+K7223 FAR piece 3662: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 2 of 4); from the drawn wing 0.00 to 5.20 mm
+K7223 FAR piece 3663: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 2 of 4); from the drawn wing 0.00 to 5.20 mm
+K7223 FAR piece 3664: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 3 of 4); from the drawn wing 0.00 to 4.60 mm
+K7223 FAR piece 3691: from the 42's nearest point 29.22 mm (points of it within 0.1 mm of one of the 42's: 0 of 4); from the drawn wing 0.00 to 1.80 mm
+K7223 FAR piece 3692: from the 42's nearest point 29.22 mm (points of it within 0.1 mm of one of the 42's: 0 of 3); from the drawn wing 0.00 to 0.00 mm
+K7223 FAR piece 3697: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 1 of 4); from the drawn wing 0.00 to 2.60 mm
+K7223 FAR piece 3698: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 1 of 4); from the drawn wing 0.00 to 3.70 mm
+K7223 FAR piece 4502: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 2 of 4); from the drawn wing 0.00 to 3.70 mm
+K7223 FAR piece 4503: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 2 of 4); from the drawn wing 0.00 to 5.20 mm
+K7223 FAR piece 4504: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 1 of 3); from the drawn wing 0.00 to 4.45 mm
+K7223 FAR piece 4505: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 3 of 4); from the drawn wing 0.00 to 4.60 mm
+K7223 FAR piece 4533: from the 42's nearest point 30.45 mm (points of it within 0.1 mm of one of the 42's: 0 of 4); from the drawn wing 0.00 to 0.00 mm
+K7223 FAR piece 4534: from the 42's nearest point 30.45 mm (points of it within 0.1 mm of one of the 42's: 0 of 4); from the drawn wing 0.00 to 0.00 mm
+K7223 FAR piece 4535: from the 42's nearest point 4.78 mm (points of it within 0.1 mm of one of the 42's: 0 of 3); from the drawn wing 0.00 to 2.79 mm
+K7223 FAR piece 4536: from the 42's nearest point 2.69 mm (points of it within 0.1 mm of one of the 42's: 0 of 4); from the drawn wing 0.00 to 2.60 mm
+K7223 FAR piece 4537: from the 42's nearest point 0.00 mm (points of it within 0.1 mm of one of the 42's: 1 of 4); from the drawn wing 0.00 to 3.70 mm
+K7223 the 42: move today 10.90 to 61.73 mm; with the wing's turn of 26 deg 9.91 to 68.17 mm; the two apart 27.55 to 60.68 mm
+K7223 the 18: move today 32.71 to 69.20 mm; with the wing's turn of 26 deg 8.68 to 46.24 mm; the two apart 27.37 to 58.61 mm

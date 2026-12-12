@@ -1,0 +1,31 @@
+K7223 tan pieces with a triangle: 160, 667 triangles; by gate: {"tie-coloured by the gate of lines 428 to 441: goes with the knot, no vote": 60, "voted chest": 2, "voted left wing": 22, "voted right wing": 21, "voted static": 55}
+K7223 sent with the knot by the gate: 60 pieces, 135 triangles; within 45 mm of a wing point 42 (103 triangles, 188 points); farther 18 (32 triangles, 68 points)
+K7223 NEAR all: x -88.2 to 88.2 (|x| 3.0 to 88.2), y 939.5 to 1042.8, z 215.2 to 248.4 mm; points moving in the file 188 of 188; vote summed [92, 96, 0, 0]
+K7223 FAR all: x -52.6 to 52.6 (|x| 3.0 to 52.6), y 981.2 to 1057.0, z 203.7 to 235.8 mm; points moving in the file 68 of 68; vote summed [34, 34, 0, 0]
+K7223 FAR piece 3622: 1 t, 3 p; x 7.9 to 32.2, y 1044.6 to 1054.3, z 203.7 to 205.0; from the nearer wing point 127.5 mm; travel knot; vote (left, right, chest, static) [3, 0, 0, 0]; moves 63.85 to 68.15 mm
+K7223 FAR piece 3661: 2 t, 4 p; x 3.0 to 15.0, y 1018.4 to 1043.0, z 217.8 to 226.5; from the nearer wing point 100.7 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 49.88 to 61.56 mm
+K7223 FAR piece 3662: 2 t, 4 p; x 12.4 to 33.9, y 1003.2 to 1020.3, z 226.3 to 230.1; from the nearer wing point 75.7 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 42.92 to 50.70 mm
+K7223 FAR piece 3663: 2 t, 4 p; x 30.3 to 44.0, y 991.3 to 1006.9, z 229.4 to 233.1; from the nearer wing point 60.0 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 37.42 to 44.45 mm
+K7223 FAR piece 3664: 2 t, 4 p; x 42.8 to 52.6, y 981.2 to 995.5, z 232.2 to 235.8; from the nearer wing point 46.6 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 32.71 to 39.17 mm
+K7223 FAR piece 3691: 2 t, 4 p; x 28.1 to 40.3, y 1053.8 to 1057.0, z 204.5 to 205.9; from the nearer wing point 126.6 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 67.77 to 69.20 mm
+K7223 FAR piece 3692: 1 t, 3 p; x 28.1 to 38.1, y 1053.8 to 1056.2, z 203.7 to 205.9; from the nearer wing point 126.6 mm; travel knot; vote (left, right, chest, static) [3, 0, 0, 0]; moves 67.77 to 68.69 mm
+K7223 FAR piece 3697: 2 t, 4 p; x 3.0 to 5.4, y 1042.8 to 1044.4, z 213.2 to 215.2; from the nearer wing point 127.5 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 61.73 to 62.68 mm
+K7223 FAR piece 3698: 2 t, 4 p; x 3.0 to 5.0, y 1042.1 to 1043.7, z 215.2 to 217.9; from the nearer wing point 126.3 mm; travel knot; vote (left, right, chest, static) [4, 0, 0, 0]; moves 61.16 to 62.14 mm
+K7223 FAR piece 4502: 2 t, 4 p; x -15.0 to -3.0, y 1018.4 to 1043.0, z 217.8 to 226.5; from the nearer wing point 100.7 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 49.88 to 61.56 mm
+K7223 FAR piece 4503: 2 t, 4 p; x -33.9 to -12.4, y 1003.2 to 1020.3, z 226.3 to 230.1; from the nearer wing point 75.7 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 42.92 to 50.70 mm
+K7223 FAR piece 4504: 1 t, 3 p; x -44.0 to -30.3, y 991.3 to 1006.9, z 230.1 to 233.1; from the nearer wing point 60.0 mm; travel knot; vote (left, right, chest, static) [0, 3, 0, 0]; moves 37.42 to 44.45 mm
+K7223 FAR piece 4505: 2 t, 4 p; x -52.6 to -42.8, y 981.2 to 995.5, z 232.2 to 235.8; from the nearer wing point 46.6 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 32.71 to 39.17 mm
+K7223 FAR piece 4533: 2 t, 4 p; x -40.3 to -28.1, y 1053.8 to 1057.0, z 204.5 to 205.9; from the nearer wing point 126.6 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 67.77 to 69.20 mm
+K7223 FAR piece 4534: 2 t, 4 p; x -38.1 to -28.1, y 1053.8 to 1056.2, z 203.7 to 206.4; from the nearer wing point 126.4 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 67.77 to 68.69 mm
+K7223 FAR piece 4535: 1 t, 3 p; x -7.0 to -3.0, y 1043.4 to 1045.1, z 210.1 to 213.2; from the nearer wing point 128.3 mm; travel knot; vote (left, right, chest, static) [0, 3, 0, 0]; moves 62.23 to 63.03 mm
+K7223 FAR piece 4536: 2 t, 4 p; x -5.4 to -3.0, y 1042.8 to 1044.4, z 213.2 to 215.2; from the nearer wing point 127.5 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 61.73 to 62.68 mm
+K7223 FAR piece 4537: 2 t, 4 p; x -5.0 to -3.0, y 1042.1 to 1043.7, z 215.2 to 217.9; from the nearer wing point 126.3 mm; travel knot; vote (left, right, chest, static) [0, 4, 0, 0]; moves 61.16 to 62.14 mm
+K7223 gate-taken pieces of mean colour other (r 0.30 g 0.10 b 0.20): 54 pieces, 171 triangles, 248 points
+K7223 gate-taken pieces of mean colour other (r 0.40 g 0.10 b 0.20): 2 pieces, 0 triangles, 2 points
+K7223 gate-taken pieces of mean colour other (r 0.40 g 0.30 b 0.20): 12 pieces, 0 triangles, 12 points
+K7223 gate-taken pieces of mean colour other (r 0.60 g 0.50 b 0.30): 1 pieces, 0 triangles, 1 points
+K7223 gate-taken pieces of mean colour tan: 1408 pieces, 135 triangles, 1604 points
+K7223 the tan pieces' points: 256; colour r 0.7000 to 0.7000, g 0.4520 to 0.4520, b 0.3100 to 0.3100; r less g 0.2480 to 0.2480
+K7223 the other gate-taken points: 1611; with red 0.65 or over: 1348; red 0.1831 to 0.7000
+K7223 tan points in no triangle the gate takes: 1348
+K7223 seconds 0.1
