@@ -28,15 +28,19 @@ refs)
   n=$(wc -l < $S/refs_undo.tsv); new=$(awk -F'\t' '$2 ~ /^0+$/' $S/refs_undo.tsv | wc -l); mov=$((n-new))
   dup=$(cut -f1 $S/refs_undo.tsv | sort | uniq -d | wc -l)
   echo "listed $n, made new $new, moved $mov, a ref listed twice $dup, refs under refs/remotes/origin now $($G for-each-ref refs/remotes/origin | wc -l)"
-  bad=0; while IFS=$'\t' read -r r o nw; do c=$($G rev-parse -q --verify "$r" 2>/dev/null); [ "$c" = "$nw" ] || { bad=$((bad+1)); echo "  now differs: $r"; }; done < $S/refs_undo.tsv
+  # one for-each-ref for all (the first run, with one rev-parse a ref, was too slow and was stopped by hand before any change)
+  $G for-each-ref --format='%(refname)%09%(objectname)' refs/remotes/origin | sort > $S/refs_now.tsv
+  bad=$(awk -F'\t' 'NR==FNR{v[$1]=$2; next} v[$1]!=$3{c++} END{print c+0}' $S/refs_now.tsv $S/refs_undo.tsv)
   echo "refs whose value now is not the fetch's: $bad"
   if [ "$n" != 966 ] || [ "$new" != 939 ] || [ "$dup" != 0 ] || [ "$bad" != 0 ]; then echo "STOP: the counts are not as forecast; nothing changed"; root; exit 3; fi
   { echo "start"; awk -F'\t' '{ if ($2 ~ /^0+$/) print "delete " $1 " " $3; else print "update " $1 " " $2 " " $3 }' $S/refs_undo.tsv; echo "prepare"; echo "commit"; } > $S/refs_undo.stdin
   $G update-ref -m "b7002: set back, the fetch of 6:36 AM undone" --stdin < $S/refs_undo.stdin; e=$?
   echo "update-ref exit $e"
   echo "refs under refs/remotes/origin after: $($G for-each-ref refs/remotes/origin | wc -l)"
-  left=0; wrong=0; while IFS=$'\t' read -r r o nw; do c=$($G rev-parse -q --verify "$r" 2>/dev/null)
-    if [[ "$o" =~ ^0+$ ]]; then [ -z "$c" ] || left=$((left+1)); else [ "$c" = "$o" ] || wrong=$((wrong+1)); fi; done < $S/refs_undo.tsv
+  $G for-each-ref --format='%(refname)%09%(objectname)' refs/remotes/origin | sort > $S/refs_after.tsv
+  left=$(awk -F'\t' 'NR==FNR{v[$1]=$2; next} $2 ~ /^0+$/ && ($1 in v){c++} END{print c+0}' $S/refs_after.tsv $S/refs_undo.tsv)
+  wrong=$(awk -F'\t' 'NR==FNR{v[$1]=$2; next} $2 !~ /^0+$/ && v[$1]!=$2{c++} END{print c+0}' $S/refs_after.tsv $S/refs_undo.tsv)
+  echo "refs not in the list whose value changed: $(awk -F'\t' 'NR==FNR{l[$1]=1; next} FNR==1{f++} f==1{b[$1]=$2; next} !($1 in l) && b[$1]!=$2{c++} END{print c+0}' $S/refs_undo.tsv $S/refs_now.tsv $S/refs_after.tsv)"
   echo "new refs still there: $left; moved refs not at their old value: $wrong"
   echo "own branch here $($G rev-parse --short HEAD), its tracking ref $($G rev-parse --short refs/remotes/origin/agent/mouth-inside-trials)"
   ;;
