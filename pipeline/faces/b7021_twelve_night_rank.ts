@@ -4,6 +4,7 @@ import type { World } from "../../src/core/world";
 import { startNight } from "../../src/capture/worldtake";
 import { turnAt } from "../../src/faces";
 import {
+  HEAD_NUMBERS_STATED,
   LAUGH_PITCH_CAP_EASE_OUT_TICKS,
   LAUGH_PITCH_CAP_EASE_TICKS,
   MAX_DOWN_HEAD_PITCH_DEG,
@@ -250,7 +251,7 @@ for (const { preset, seed } of NIGHTS) {
       let baseDeg = trialDeg;
       let rawDeg = trialDeg;
       if (Math.abs(bCapDeg - tCapDeg) > 1e-6 && trialDeg >= tCapDeg - 1e-4) {
-        const look = lookAtTick("Sal", w, tick, config, SAL_SEAT);
+        const look = lookAtTick(w, "Sal", tick, config, SAL_SEAT, HEAD_NUMBERS_STATED);
         const trRaw = turnAt({
           man: "Sal",
           world: w,
