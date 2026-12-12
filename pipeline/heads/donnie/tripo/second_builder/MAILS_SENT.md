@@ -837,3 +837,15 @@ Why: NOT READ. Nothing MET. Items 211, 212.
 Next: forecast, one start: that face, each shape's row left out in turn. Mail 8:22 AM.
 
 SENT 7:56 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 8:02 AM MT Dec 12 (146 words)
+
+Clock 8:02 AM MT. Disk / 2975 MB. Tip f4b4abc36. By sum; no head file made; nothing fitted, drawn, offered. OE inside bound.
+MISSES FIRST: forecasts OD, OF said wrong byte counts for record names (set right before OF's start; nothing lost). 166 of 736 forecasts fallen, 5 not judged. New: OE3, OE6.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_at_his_laughs_peak_with_each_shapes_row_left_out_*.
+His laugh's peak, mean off scaled, made, with every row: film ecafd11e 11.52, 11.39; rough 0ede6f9a 16.5, 16.36.
+Film, rows left out: both mouthSmiles 22.31, 22.0; both mouthLowerDowns 13.85, 13.59; both cheekSquints 12.59, 12.59; jawOpen 12.98, 12.89. Every row left out reads worse.
+Rough: both cheekSquints 15.94, 16.02; both mouthLowerDowns 15.97, 14.73: less than with them.
+None picked.
+Why: NOT READ. Nothing MET. Item 213.
+Next: OF running since 8:01 AM (bound 25 minutes): every frame under rows carrying that face's remainder. Mail 8:27 AM.
