@@ -1,0 +1,54 @@
+texel11_bars.txt -- the NAME, the BARS, the ONE STRENGTH and the FORECAST of the trial "texel 11", written BEFORE any tool of it
+exists. By /root/vince_head_second; written after the clock read 5:38:19 PM MT, Friday December 11 (root free 2,193 MB, /dev/shm
+3,777 MB, read in the same command). On the lead's B6630 (4): the texel road's first trial of line 11, on a branch of its own
+(agent/head-vince-texel11). A TRIAL: not offered, not placed, not laid. The trial's head file lies in /dev/shm alone, in no commit
+and not in public/assets/men. agent/head-vince stays at 85a2bb58. The film tier alone; rough is not made.
+
+THE NAME: LINE 11 of the standing NOT MET table, the row of the upper lip's red at rest (upper_lip_red_row.py), NOT MET under my
+name. Line 12 (lips_line_rest.py) is read beside it on the same still and is no bar of this trial.
+
+THE BARS, which stand as they are worded and are not mine to word (lip11_bars.txt, from upper_lip_red_row.asis.json):
+ U1  of the 28 columns free of the stick (x 624..651) the columns with no upper lip read are no more than 4.
+ U2  the middle value of the upper lip's px high over those 28 columns is no less than 2.0 and no more than 4.0.
+ U3  of the 11 middle columns (x 637..647) the columns with no upper lip read are no more than 2 and their middle value is no
+     less than 1.0.
+ U4  the lower lip's middle value over the 28 columns is 1.0 and its greatest no more than 9.
+ They are read by the reader of record alone (upper_lip_red_row.py, which runs lips_rest_outline.py), on the trial's seat still at
+ rest, film; the rough still it is handed is the placed pair's kept one, carried, and rough's lines are no read of this trial.
+
+THE ONE STRENGTH: q + 6.0, the factor f = 0.7080 (lip11_paper's and lip11_next's own, found again by the tool and held against
+0.7080 to 4 places; if it reads otherwise the tool STOPS). WHAT IS PAINTED: set A's texels of the film head's one base colour
+picture (the px 2, 3 and 4 over the lips' line in the 28 columns of the kept seat rest, 84 px, 3,500 distinct texels by
+lip11_cost's lines, which the tool copies; if the count reads otherwise the tool STOPS). On each of those texels and on no other:
+red kept; green and blue each taken to linear by seat_kinds_read.py's own lin(), times f, back by its enc(), rounded to a byte.
+The picture is then written again whole by PIL as JPEG with the picture's own quantisation tables and sampling, with optimize
+(lip11_cost's "w2"). No point colour, no point, no normal, no shape, no other picture and no word of the file is changed.
+
+THE BYTES, said before any make: the film file is 9,989,532 B against the limit 10,000,000 B, spare 10,468 B (rule (j)). The
+picture now is 365,762 B; written again unpainted with optimize it read 357,625 B (lip11_cost.film.print). The trial's file adds
+NO byte: the new picture is laid in the old picture's own place in the file (its 365,762 B), the bytes left over there are
+written as zeros, and the one number of the file's words that gives the picture's length is written again with the same count of
+digits. So the trial's file is 9,989,532 B, as the placed one. If the new picture is longer than 365,762 B, or its length has not
+six digits, the tool STOPS and writes no file. A file written tight would be shorter by the zeros' count: that number is printed.
+ CONTROL of the writing: the unpainted picture written by the tool's own lines reads 357,625 B; otherwise STOP.
+
+FORECAST (before any tool exists; the reckoning beside is lip11_next's "lit" one at q + 6.0, which took the light as one
+multiplier a px and took no account of the picture's filter or of the JPEG's writing):
+ (F1) the painted picture: 356,000 to 364,000 B; zeros left in its place: 1,762 to 9,762 B.
+ (F2) after the writing, set A's texels as decoded: the middle of green 100 to 135 (now 149), of blue 90 to 125 (now 137), of red
+      221 to 233 (now 227). Texels outside set A that differ from the picture now by more than 2 levels: 60,000 to 110,000 of
+      4,194,304 (the writing alone read 75,944).
+ (F3) U1: 6 to 16 columns with none (the reckoning: 8; now 25). NOT MET forecast.
+ (F4) U2: 0.0 to 5.0 (now 0.0). Whether inside 2.0 to 4.0: no forecast.
+ (F5) U3: 5 to 11 of the 11 middle with none (the reckoning: 8; now 11). NOT MET forecast.
+ (F6) U4: the lower lip's middle 1.0 or 1.5 and its greatest 9 (now 1.5 and 9).
+ (F7) line 12's share on film: 0.395 to 0.435 (the reckoning 0.4092; now 0.4344; its bar no less than 0.51): farther from its bar.
+ (F8) the trial's seat still against the placed pair's kept seat still (/tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png): px that differ by any amount inside
+      the box x 618..654, y 350..366: 80 to 400; outside that box: 0 to 3,000, the greatest difference there no more than 12
+      levels (the JPEG's second writing reaches the whole head).
+ (F9) cost: the make under 30 s and under 1,200 MB of memory; root 0 MB (every file in /dev/shm); one draw of about 2 minutes;
+      no run begun under 1,640 MB on root.
+ORDER: this file pushed; then the tool, pushed before its run; then the make's print, pushed before any draw; then ONE draw
+(scratch emptied, memory and disk written first); then the reader of record and line 12's beside; then one sheet (a copy of F2
+from /dev/shm at the left, then before, then the trial), which goes to the lead by mail alone and into no commit.
+A bar NOT MET is mailed as numbers, with no mend and no second make (B6111 (6)).
