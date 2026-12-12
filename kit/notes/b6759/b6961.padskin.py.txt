@@ -1,0 +1,52 @@
+# padskin.py <print>: B6961 (1). By python over the print's ZZV lines (each pad point under 752 mm and inside 602 mm) and the
+# built table's files (table.rough.glb.npz, table.film.glb.npz of glbread.py): the plumb line through each point, the heights
+# of the skins it meets (felt, rail, rail's tape, table), and where the point stands among them.
+import sys, re, numpy as np
+from collections import Counter, defaultdict
+ALL = ['table.felt', 'table.rail', 'table.rail.tape', 'table.table']
+def plumb(T, x, z):
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d
+        l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d
+        l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    return np.sort(l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1])[::-1] * 1000
+Ts = {}
+for f in ('rough', 'film'):
+    D = np.load('/dev/shm/b6950/table.%s.glb.npz' % f); T = D['T'][np.isin(D['names'], ALL)]
+    # only triangles near his side, for speed
+    Ts[f] = T[(T[:, :, 0].max(1) > 0.3)]
+rows = []
+for l in open(sys.argv[1]):
+    m = re.match(r'ZZV (\d+) points under 752 and inside 602: (\d+) of (\d+) \|(.*)', l)
+    if not m: continue
+    t = int(m.group(1)); pts = [p.split() for p in m.group(4).split(';') if p.strip()]
+    assert len(pts) == int(m.group(2)), (t, len(pts), m.group(2))
+    rows.append((t, int(m.group(3)), [(p[0], float(p[1]), float(p[2]), float(p[3])) for p in pts]))
+print('ticks with a ZZV line %d; ticks with one or more near point %d: %s' % (len(rows), sum(1 for r in rows if r[2]), ' '.join(str(r[0]) for r in rows if r[2])))
+for f in ('rough', 'film'):
+    print('== table.%s.glb' % f)
+    tot = Counter(); tb = []; tp = []
+    for t, n, pts in rows:
+        if not pts: continue
+        c = Counter(); deep_top = 0.0; deep_plain = 0.0; fing = defaultdict(int); gaps = 0
+        for fg, x, y, z in pts:
+            r = np.hypot(x, z); c['near'] += 1
+            if y < 740 and r < 600: c['under740in600'] += 1
+            top_plain = 740.0 if r < 517 else 752.0 if r <= 600 else None
+            if top_plain is not None and y < top_plain: c['underPlainTop'] += 1; deep_plain = max(deep_plain, top_plain - y)
+            h = plumb(Ts[f], x / 1000, z / 1000)
+            if len(h) == 0: c['noSkinOnLine'] += 1; continue
+            if y >= h[0]: c['overTopmost'] += 1; continue
+            c['underTopmost'] += 1; deep_top = max(deep_top, h[0] - y)
+            if y <= h[-1]: c['underLowest'] += 1; continue
+            c['between'] += 1; fing[fg] += 1
+            above = int((h > y).sum())
+            if above % 2 == 0: c['betweenEvenAbove'] += 1   # an even count of skins over it: in a gap between two skins (as the rail's under side and the table's top)
+            if y < 740 and r < 600: c['between_and_under740in600'] += 1
+        tot.update(c)
+        if c['between']: tb.append(str(t))
+        if c['underPlainTop']: tp.append(str(t))
+        print('ZZX %d near %3d of %d | under 740 inside 600: %3d | under the plain shapes\' top: %3d (deepest %5.1f) | no skin on its line %3d | over the topmost skin %3d | under the topmost %3d (deepest %5.1f) | BETWEEN topmost and lowest %3d (of them with an even count of skins over them %3d; under 740 inside 600 %3d) | under the lowest %3d | fingers between: %s' % (t, c['near'], n, c['under740in600'], c['underPlainTop'], deep_plain, c['noSkinOnLine'], c['overTopmost'], c['underTopmost'], deep_top, c['between'], c['betweenEvenAbove'], c['between_and_under740in600'], c['underLowest'], ','.join('%s %d' % kv for kv in sorted(fing.items())) or '-'))
+    print('SUM %s over the %d ticks: %s; ticks with a point between the skins: %s; ticks with a point under the plain shapes\' top: %s' % (f, len(rows), dict(sorted(tot.items())), ' '.join(tb) or 'none', ' '.join(tp) or 'none'))

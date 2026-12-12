@@ -2201,3 +2201,50 @@ one by file.
 - A start that ends by its bound alone goes once more at 1.5 times the bound (107 s) and I say so. A line that
   reads otherwise than forecast is said first with both numbers. Nothing is called MET; nothing is mended,
   named, offered or laid.
+
+### 40.2 (B6961 (1)) READ: each near pad point against the built table's skins
+- The start (MEASURED): 5:13:12 AM on 0743e0b4, the one untracked probe, exit 0, 1 passed, 55.5 s (forecast
+  57, bound 71; the 1.5 times bound not used). Root 1,855 MB before and 1,855 MB after. Print
+  kit/notes/b6759/n.0743e0b4.s1987.Donnie.txt.
+- FORECAST LINES THAT FELL, first:
+  (c) step 3: I forecast 40 to 127 of the 127 points between the topmost and lowest skin; the reading is 0.
+      All 127 are under the lowest skin on their plumb line (under the table's lip).
+  (d) second half: I forecast (5 in 10) a point under the plain shapes' top on some tick outside 38,872 to
+      38,883; there is none on the 109 other ticks.
+  HELD: (a) 0 of 121 ZZU lines differ from the 4:47 AM print (of all other lines, 1: the seconds in the end
+  line); (b) 76, 192, 127; (c) step 1 76 of 76, step 2 177 of 192 (film 181); (d) first half, 144 on step 1;
+  (e) root the same.
+- By python over the print's points and the two table files (b6961.padskin.py.txt by heights alone,
+  b6961.padskin2.py.txt by part; prints b6961.padskin.out.txt, b6961.padskin2.out.txt). Each step stands 4
+  ticks with the same numbers. Rough file first, film in brackets where it differs. Of his 242 pad points:
+  STEP 1 (ticks 38,872 to 38,875; line 1202 of the clip): 144 under 752 mm and inside 602 mm. 138 (140) are
+    BETWEEN the topmost and the lowest skin: 133 (135) under the rail's top skin and over the table's own top
+    skin, that is in the rail, to 20.1 (20.7) mm under the rail's top; 3 under the rail's and the felt's skin;
+    2 under the felt's skin by 1.0 (1.1) mm. 6 (4) are over every skin. None is under the table's own top
+    skin. The 76 under 740 mm and inside 600 mm are all among the 138.
+  STEP 2 (38,876 to 38,879; line 1203): 192, all under 740 mm and inside 600 mm. 177 (181) are BETWEEN: 139
+    under the table's own top skin and over its under side, to 73.9 (74.0) mm under the rail's top skin; the
+    other 38 (42) in the rail or between the rail's under side and the table's top. 15 (11) are under the
+    lowest skin.
+  STEP 3 (38,880 to 38,883; line 1204): 134 near, 127 under 740 mm and inside 600 mm. 0 BETWEEN. All 127 are
+    under the lowest skin on their line, to 118.3 (118.7) mm under the rail's top skin; 7 have no skin on
+    their line.
+  No other tick of the 121 has a point between the skins or under the plain shapes' top.
+- THE PADS AGAINST THE RAIL'S TOP, by the plain shapes' rule (the men's `topUnder`: 740.0 mm inside 517 mm,
+  752.0 mm from 517 to 600 mm): under it 144, 192 and 127 points on steps 1, 2 and 3, to 23.4, 74.1 and
+  124.8 mm, on the same 12 ticks 38,872 to 38,883 and on no other. On ticks 38,916 to 38,951 (the call's
+  push) 45 to 179 points are under 752 mm and inside 602 mm, all over the topmost skin and none under that
+  top: they are over the felt inside 517 mm.
+- SECOND ROAD: the points under 740 mm and inside 600 mm counted by awk over the ZZV lines are 76, 192 and 127,
+  the probe's own ZZU sums. The count between the skins by heights alone (138, 177, 0; film 140, 181, 0) is
+  the count by part (133 + 3 + 2; 192 - 15; 0; film 135 + 3 + 2; 192 - 11; 0).
+- What I do not say: the meshes are not closed, so "between" is by the skins on a plumb line, as in 39.5.
+  This calls no bar MET. Nothing is mended, named, offered or laid.
+
+### 40.3 (B6961 (4)) FOR THE LEAD TO PASS ON: the clip's steps, six lines
+1. The clip: src/scenes/donnie/built/arms.json, "donnie.action.top-up-his-money.1", lines 1201 to 1221, a line a step (step k on line 1201 + k), made by src/scenes/men/clipsteps.tool.ts from the body's file. The table as built (public/models/table/table.rough.glb, table.film.glb): felt's top 740.0 mm; rail 516 to 600 mm out, to 752.0 mm high; the table's own body to 593 mm out, its under side 616.0 to 686.1 mm high.
+2. Steps 1 to 6 (lines 1202 to 1207) take the wrist out and down from 613.3 mm out and 67.2 mm over the felt's top to 742.4 mm out and 119.8 mm under it, outside 600 mm the whole way; forearm_R turns 29.4 degrees (numbers 41 to 44 of a line), upper_arm_R 18.6 (37 to 40). Drawn as the file poses it (0.38 mm at the worst of steps 0 to 5; seed 1987 on 0743e0b4, ticks 38,868 to 38,891).
+3. The pads hang inward of the wrist. As drawn, of 242 pad points: step 1 (line 1202) 138 between the built skins, all in the rail, to 20.1 mm under its top; step 2 (line 1203) 177 between, 139 of them under the table's own top skin, to 73.9 mm under the rail's top; step 3 (line 1204) none between, 127 under the table's lip; steps 4 and 5 (lines 1205, 1206) none inside 600 mm.
+4. Steps 6 to 9 (lines 1207 to 1210): the wrist 742.4, 717.3, 667.2 and 617.5 mm out, 119.8 to 65.1 mm under the felt's top, outside 600 mm; the pads there are NOT READ (not drawn on the night read).
+5. BY SUM, with no drawn case: steps 10 and 11 (lines 1211, 1212) put the wrist itself between the built skins, 568.1 mm out and 43.3 mm under the felt's top, then 519.3 mm out and 21.4 mm under; step 12 (line 1213) 471.1 mm out, 0.4 mm over; the grab's step 14 (line 1215) 435.7 mm out, 51.8 mm over.
+6. Why 10 and 11 are not drawn: his top up is ordered only with the payment that needed it (src/game/game.ts lines 1201 to 1209) and the run is squeezed (src/scenes/sal/puppet/system.ts lines 734 to 739), so it is 24 ticks, steps 0 to 5, before the payment cuts it. Nothing is mended; no cause is named beyond these files.

@@ -1,0 +1,31 @@
+# padskin2.py <print>: B6961 (1), second reader. For each near pad point of the ZZV lines, the skins on its plumb line BY PART:
+# which parts' skins are over it and which are under it (R the rail, T the table's own, F the felt, P the rail's tape), written
+# "over|under" from the point outward, e.g. "R|TT" = one skin of the rail over it, two of the table's under it.
+import sys, re, numpy as np
+from collections import Counter
+NM = {'table.felt': 'F', 'table.rail': 'R', 'table.rail.tape': 'P', 'table.table': 'T'}
+def plumb(T, K, x, z):
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]
+    d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d
+        l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d
+        l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    y = (l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1]) * 1000; o = np.argsort(-y); return y[o], K[ok][o]
+Ts = {}
+for f in ('rough', 'film'):
+    D = np.load('/dev/shm/b6950/table.%s.glb.npz' % f); k = np.isin(D['names'], list(NM)); T = D['T'][k]; K = np.array([NM[n] for n in D['names'][k]]); s = T[:, :, 0].max(1) > 0.3; Ts[f] = (T[s], K[s])
+print('the skins by part on the plumb line at his hand\'s angle (-14.3 deg), rough: ' + '; '.join('r %.0f: %s' % (r * 1000, ' '.join('%s %.1f' % (k, y) for y, k in zip(*plumb(*Ts['rough'], r * np.cos(np.radians(-14.3)), r * np.sin(np.radians(-14.3)))))) for r in (0.519, 0.529, 0.565, 0.585, 0.590, 0.594)))
+for f in ('rough', 'film'):
+    print('== table.%s.glb' % f)
+    for l in open(sys.argv[1]):
+        m = re.match(r'ZZV (\d+) points under 752 and inside 602: (\d+) of (\d+) \|(.*)', l)
+        if not m or int(m.group(1)) not in (38872, 38876, 38880): continue
+        t = int(m.group(1)); c = Counter(); c740 = Counter(); deep = {}
+        for p in m.group(4).split(';'):
+            if not p.strip(): continue
+            fg, x, y, z = p.split(); x, y, z = float(x), float(y), float(z); h, k = plumb(*Ts[f], x / 1000, z / 1000)
+            sig = ''.join(k[h > y]) + '|' + ''.join(k[h <= y]); c[sig] += 1
+            if y < 740 and np.hypot(x, z) < 600: c740[sig] += 1
+            if (h > y).any(): deep[sig] = max(deep.get(sig, 0), h[0] - y)
+        print('ZZY %d near %s | by what is over|under each point: %s | of them under 740 and inside 600: %s | deepest under the topmost skin by kind: %s' % (t, m.group(2), ', '.join('%s %d' % kv for kv in sorted(c.items(), key=lambda q: -q[1])), ', '.join('%s %d' % kv for kv in sorted(c740.items(), key=lambda q: -q[1])), ', '.join('%s %.1f' % kv for kv in sorted(deep.items()))))
