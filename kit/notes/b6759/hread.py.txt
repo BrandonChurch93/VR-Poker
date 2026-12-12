@@ -1,0 +1,25 @@
+# Reader of the ZZP lines of zz_padread: per stack, the drawn pads against the drawn stack, the hold and the felt.
+import sys
+for f in sys.argv[1:]:
+    st={}; head=''
+    for l in open(f):
+        w=l.split()
+        if l.startswith('ZZP PADS'): head=l.strip(); continue
+        if len(w)<8 or w[0]!='ZZP': continue
+        i=w.index('pad-to-drawn'); r=dict(t=int(w[1]),part=w[4],d=float(w[i+1]),f=w[i+2],flat=float(w[w.index('flat')+1]),up=float(w[w.index('up')+1]))
+        j=w.index('pad-to-hold'); r['h']=None if w[j+1]=='-' else float(w[j+1]); r['hf']=None if w[j+1]=='-' else w[j+2]
+        j=w.index('lowest'); r['lowf']=w[j+2]; r['low']=float(w[w.index('felt')+1])
+        j=w.index('rail'); r['under']=int(w[j+1]); r['deep']=None if w[j+3]=='-' else float(w[j+3])
+        st.setdefault(w[2],[]).append(r)
+    print('==',f.split('/')[-1]); print('  ',head); print('   ZZP lines',sum(len(v) for v in st.values()),'stacks',len(st))
+    for k in sorted(st):
+        r=st[k]
+        for name in ['stands','rides','goes','as-the-world']:
+            x=[y for y in r if y['part']==name]
+            if not x: continue
+            lo=min(x,key=lambda y:y['d']); hi=max(x,key=lambda y:y['d']); u=[y for y in x if y['under']>0]
+            s='  %s %s %d-%d (%d ticks): nearest pad to drawn stack %.1f (%d, %s) to %.1f mm (%d, %s); fingers %s; lowest pad over felt %.1f to %.1f; ticks with a pad point under the felt inside the rail %d'%(k,name,x[0]['t'],x[-1]['t'],len(x),lo['d'],lo['t'],lo['f'],hi['d'],hi['t'],hi['f'],','.join(sorted(set(y['f'] for y in x))),min(y['low'] for y in x),max(y['low'] for y in x),len(u))
+            if u: s+=' (%d to %d, deepest %.1f mm, most points %d)'%(u[0]['t'],u[-1]['t'],max(y['deep'] for y in u),max(y['under'] for y in u))
+            hh=[y for y in x if y['h'] is not None]
+            if hh: s+='; nearest pad to hold %.1f to %.1f mm (%s)'%(min(y['h'] for y in hh),max(y['h'] for y in hh),','.join(sorted(set(y['hf'] for y in hh))))
+            print(s)

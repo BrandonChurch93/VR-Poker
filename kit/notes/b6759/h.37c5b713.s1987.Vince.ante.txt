@@ -1,0 +1,468 @@
+commit 37c5b7135897a51398f4d6672874de3ca6be3b16 changes 1 (?? tests/zz_padread.test.ts ); / free 1857 MB; START 3:54:49 AM; available 7442 MB
+COMMAND ZZ_SEED=1987 ZZ_MAN=Vince ZZ_FROM=68305 ZZ_TO=68425 NO_COLOR=1 timeout 135 npx vitest run tests/zz_padread.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_padread.test.ts > zz wrist read > prints the span
+ZZW LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+stdout | tests/zz_padread.test.ts > zz wrist read > prints the span
+ZZP PADS 229 points: index 46, little 45, middle 46, ring 46, thumb 46; felt top 740.0
+ZZW SEATED after 0.8 s
+ZZW 68305 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68306 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68307 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68308 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 -0.0 -0.0 | waits none
+ZZW 68309 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68310 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68311 Vince idle.0 since 68104 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 806.0 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68312 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 4.7 parts -1.5 1.2 -4.3 | waits ante 1 since 68312
+ZZW 68313 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68314 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68315 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -632.4 807.2 180.0 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68316 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 52.1 parts -16.2 12.8 -47.8 | waits ante 1 since 68312
+ZZW 68317 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68318 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68319 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -648.6 820.0 132.2 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68320 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 51.9 parts -17.6 14.4 -46.7 | waits ante 1 since 68312
+ZZW 68321 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68322 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68323 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -666.2 834.4 85.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68324 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 51.6 parts -18.9 15.6 -45.4 | waits ante 1 since 68312
+ZZW 68325 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68326 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68327 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -685.1 849.9 40.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68328 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 51.1 parts -20.2 16.4 -44.0 | waits ante 1 since 68312
+ZZW 68329 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68330 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68331 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 866.4 -3.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68332 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 46.8 parts -17.2 13.5 -41.4 | waits ante 1 since 68312
+ZZW 68333 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68334 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68335 Vince top up.0 since 68312 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -722.5 879.9 -45.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68336 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 0 | hand_R -674.1 874.5 -24.5 | step 53.0 parts 48.5 -5.4 20.8 | waits ante 1 since 68312
+ZZW 68337 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 0 | hand_R -674.1 874.5 -24.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68338 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 0 | hand_R -674.1 874.5 -24.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68339 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 0 | hand_R -674.1 874.5 -24.5 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68340 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 1 | hand_R -625.6 877.4 -3.6 | step 52.9 parts 48.5 2.9 20.9 | waits ante 1 since 68312
+ZZW 68341 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 1 | hand_R -625.6 877.4 -3.6 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68342 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 1 | hand_R -625.6 877.4 -3.6 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68343 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 1 | hand_R -625.6 877.4 -3.6 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 68312
+ZZW 68344 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 2 | hand_R -577.1 863.5 17.3 | step 54.6 parts 48.5 -13.9 20.9 | waits ante 1 since 68312
+ZZW 68345 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 2 | hand_R -577.1 863.5 17.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68345   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 216.5 | p -397.3 743.0 23.5 way true
+HELD MORE Vince stack.Vince.20 since 68336: more 0 (the slice's late 2, the giver's 2)
+ZZD 68345 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step ? | wrist 216.5 | off-world 0.0 | off-from 0.0
+ZZH 68345 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68345 stack.Vince.20 part stands | pad-to-drawn 103.6 little flat 102.0 up 18.0 | pad-to-hold - | lowest pad middle over felt 8.5 | under felt inside the rail 0 deepest -
+ZZW 68346 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 2 | hand_R -577.1 863.5 17.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68346   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 216.5 | p -376.9 743.0 22.8 way true
+ZZD 68346 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 216.5 | off-world 20.4 | off-from 0.0
+ZZH 68346 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68346 stack.Vince.20 part stands | pad-to-drawn 103.6 little flat 102.0 up 18.0 | pad-to-hold - | lowest pad middle over felt 8.5 | under felt inside the rail 0 deepest -
+ZZW 68347 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 2 | hand_R -577.1 863.5 17.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68347   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 216.5 | p -357.1 743.0 22.1 way true
+ZZD 68347 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 216.5 | off-world 40.2 | off-from 0.0
+ZZH 68347 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68347 stack.Vince.20 part stands | pad-to-drawn 103.6 little flat 102.0 up 18.0 | pad-to-hold - | lowest pad middle over felt 8.5 | under felt inside the rail 0 deepest -
+ZZW 68348 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 3 | hand_R -543.1 859.8 48.6 | step 46.4 parts 34.0 -3.7 31.3 | waits none
+ZZW 68348   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 188.5 | p -337.9 743.0 21.4 way true
+ZZD 68348 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 188.5 | off-world 59.5 | off-from 0.0
+ZZH 68348 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68348 stack.Vince.20 part stands | pad-to-drawn 35.8 middle flat 35.0 up 7.6 | pad-to-hold - | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68349 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 3 | hand_R -543.1 859.8 48.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68349   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 188.5 | p -319.2 743.0 20.7 way true
+ZZD 68349 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 188.5 | off-world 78.2 | off-from 0.0
+ZZH 68349 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68349 stack.Vince.20 part stands | pad-to-drawn 35.8 middle flat 35.0 up 7.6 | pad-to-hold - | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68350 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 3 | hand_R -543.1 859.8 48.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68350   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 188.5 | p -301.0 743.0 20.0 way true
+ZZD 68350 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 188.5 | off-world 96.3 | off-from 0.0
+ZZH 68350 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68350 stack.Vince.20 part stands | pad-to-drawn 35.8 middle flat 35.0 up 7.6 | pad-to-hold - | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68351 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 3 | hand_R -543.1 859.8 48.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68351   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 188.5 | p -283.5 743.0 19.4 way true
+ZZD 68351 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 188.5 | off-world 113.9 | off-from 0.0
+ZZH 68351 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68351 stack.Vince.20 part stands | pad-to-drawn 35.8 middle flat 35.0 up 7.6 | pad-to-hold - | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68352 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 4 | hand_R -509.1 856.1 79.9 | step 46.4 parts 34.0 -3.7 31.3 | waits none
+ZZW 68352   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 168.7 | p -266.4 743.0 18.7 way true
+ZZD 68352 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 168.7 | off-world 131.0 | off-from 0.0
+ZZH 68352 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68352 stack.Vince.20 part stands | pad-to-drawn 13.2 index flat 5.7 up 11.9 | pad-to-hold - | lowest pad middle over felt -0.8 | under felt inside the rail 4 deepest 0.8
+ZZW 68353 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 4 | hand_R -509.1 856.1 79.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68353   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 168.7 | p -250.0 743.0 18.1 way true
+ZZD 68353 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 168.7 | off-world 147.4 | off-from 0.0
+ZZH 68353 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68353 stack.Vince.20 part stands | pad-to-drawn 13.2 index flat 5.7 up 11.9 | pad-to-hold - | lowest pad middle over felt -0.8 | under felt inside the rail 4 deepest 0.8
+ZZW 68354 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 4 | hand_R -509.1 856.1 79.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68354   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 168.7 | p -234.1 743.0 17.5 way true
+ZZD 68354 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 168.7 | off-world 163.4 | off-from 0.0
+ZZH 68354 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68354 stack.Vince.20 part stands | pad-to-drawn 13.2 index flat 5.7 up 11.9 | pad-to-hold - | lowest pad middle over felt -0.8 | under felt inside the rail 4 deepest 0.8
+ZZW 68355 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 4 | hand_R -509.1 856.1 79.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68355   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 168.7 | p -218.7 743.0 17.0 way true
+ZZD 68355 stack.Vince.20 drawn stands hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 168.7 | off-world 178.7 | off-from 0.0
+ZZH 68355 stack.Vince.20 part stands steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68355 stack.Vince.20 part stands | pad-to-drawn 13.2 index flat 5.7 up 11.9 | pad-to-hold - | lowest pad middle over felt -0.8 | under felt inside the rail 4 deepest 0.8
+ZZW 68356 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 5 | hand_R -475.1 852.3 111.2 | step 46.4 parts 34.0 -3.8 31.3 | waits none
+ZZW 68356   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -203.9 743.1 16.4 way true
+ZZD 68356 stack.Vince.20 drawn rides hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 160.3 | off-world 193.5 | off-from 0.0
+ZZH 68356 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -402.8 743.9 26.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 6.1
+ZZP 68356 stack.Vince.20 part rides | pad-to-drawn 4.6 thumb flat 2.6 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.1 | under felt inside the rail 0 deepest -
+ZZW 68357 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68357   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -189.7 743.5 15.9 way true
+ZZD 68357 stack.Vince.20 drawn rides hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 160.3 | off-world 207.8 | off-from 0.0
+ZZH 68357 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -402.8 743.9 26.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 6.1
+ZZP 68357 stack.Vince.20 part rides | pad-to-drawn 4.6 thumb flat 2.6 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.1 | under felt inside the rail 0 deepest -
+ZZW 68358 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68358   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -176.0 744.0 15.4 way true
+ZZD 68358 stack.Vince.20 drawn rides hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 160.3 | off-world 221.4 | off-from 0.0
+ZZH 68358 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -402.8 743.9 26.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 6.1
+ZZP 68358 stack.Vince.20 part rides | pad-to-drawn 4.6 thumb flat 2.6 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.1 | under felt inside the rail 0 deepest -
+ZZW 68359 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68359   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -162.9 744.4 14.9 way true
+ZZD 68359 stack.Vince.20 drawn rides hidden false | dp -397.3 743.0 23.5 | step 0.0 | wrist 160.3 | off-world 234.6 | off-from 0.0
+ZZH 68359 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -402.8 743.9 26.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 6.1
+ZZP 68359 stack.Vince.20 part rides | pad-to-drawn 4.6 thumb flat 2.6 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.1 | under felt inside the rail 0 deepest -
+ZZW 68360 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 6 | hand_R -480.3 852.7 106.2 | step 7.2 parts -5.2 0.4 -5.0 | waits none
+ZZW 68360   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -150.3 744.8 14.5 way true
+ZZD 68360 stack.Vince.20 drawn rides hidden false | dp -408.9 743.4 13.5 | step 15.3 | wrist 160.1 | off-world 258.5 | off-from 15.3
+ZZH 68360 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -414.4 744.3 16.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 18.7
+ZZP 68360 stack.Vince.20 part rides | pad-to-drawn 4.7 thumb flat 2.7 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68361 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 6 | hand_R -480.3 852.7 106.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68361   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -138.4 745.1 14.0 way true
+ZZD 68361 stack.Vince.20 drawn rides hidden false | dp -408.9 743.4 13.5 | step 0.0 | wrist 160.1 | off-world 270.5 | off-from 15.3
+ZZH 68361 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -414.4 744.3 16.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 18.7
+ZZP 68361 stack.Vince.20 part rides | pad-to-drawn 4.7 thumb flat 2.7 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68362 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 6 | hand_R -480.3 852.7 106.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68362   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -126.9 745.5 13.6 way true
+ZZD 68362 stack.Vince.20 drawn rides hidden false | dp -408.9 743.4 13.5 | step 0.0 | wrist 160.1 | off-world 282.0 | off-from 15.3
+ZZH 68362 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -414.4 744.3 16.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 18.7
+ZZP 68362 stack.Vince.20 part rides | pad-to-drawn 4.7 thumb flat 2.7 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68363 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 6 | hand_R -480.3 852.7 106.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68363   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -116.0 745.8 13.2 way true
+ZZD 68363 stack.Vince.20 drawn rides hidden false | dp -408.9 743.4 13.5 | step 0.0 | wrist 160.1 | off-world 292.8 | off-from 15.3
+ZZH 68363 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -414.4 744.3 16.0 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 18.7
+ZZP 68363 stack.Vince.20 part rides | pad-to-drawn 4.7 thumb flat 2.7 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.5 | under felt inside the rail 0 deepest -
+ZZW 68364 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 7 | hand_R -484.9 853.1 100.9 | step 7.1 parts -4.6 0.4 -5.3 | waits none
+ZZW 68364   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -105.7 746.2 12.8 way true
+ZZD 68364 stack.Vince.20 drawn rides hidden false | dp -420.2 743.8 3.6 | step 15.1 | wrist 160.0 | off-world 314.7 | off-from 30.4
+ZZH 68364 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -425.8 744.7 6.1 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 33.4
+ZZP 68364 stack.Vince.20 part rides | pad-to-drawn 4.8 thumb flat 2.9 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.9 | under felt inside the rail 0 deepest -
+ZZW 68365 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 7 | hand_R -484.9 853.1 100.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68365   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -95.9 746.5 12.5 way true
+ZZD 68365 stack.Vince.20 drawn rides hidden false | dp -420.2 743.8 3.6 | step 0.0 | wrist 160.0 | off-world 324.4 | off-from 30.4
+ZZH 68365 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -425.8 744.7 6.1 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 33.4
+ZZP 68365 stack.Vince.20 part rides | pad-to-drawn 4.8 thumb flat 2.9 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.9 | under felt inside the rail 0 deepest -
+ZZW 68366 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 7 | hand_R -484.9 853.1 100.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68366   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -86.7 746.8 12.1 way true
+ZZD 68366 stack.Vince.20 drawn rides hidden false | dp -420.2 743.8 3.6 | step 0.0 | wrist 160.0 | off-world 333.6 | off-from 30.4
+ZZH 68366 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -425.8 744.7 6.1 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 33.4
+ZZP 68366 stack.Vince.20 part rides | pad-to-drawn 4.8 thumb flat 2.9 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.9 | under felt inside the rail 0 deepest -
+ZZW 68367 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 7 | hand_R -484.9 853.1 100.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68367   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -78.1 747.0 11.8 way true
+ZZD 68367 stack.Vince.20 drawn rides hidden false | dp -420.2 743.8 3.6 | step 0.0 | wrist 160.0 | off-world 342.3 | off-from 30.4
+ZZH 68367 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -425.8 744.7 6.1 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 155.6 | hold-to-from 33.4
+ZZP 68367 stack.Vince.20 part rides | pad-to-drawn 4.8 thumb flat 2.9 up 3.8 | pad-to-hold 3.5 thumb | lowest pad middle over felt 1.9 | under felt inside the rail 0 deepest -
+ZZW 68368 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 8 | hand_R -490.9 852.4 94.3 | step 9.0 parts -6.0 -0.6 -6.6 | waits none
+ZZW 68368   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.4 | p -70.0 747.3 11.5 way true
+ZZD 68368 stack.Vince.20 drawn rides hidden false | dp -424.1 747.2 -13.0 | step 17.4 | wrist 164.4 | off-world 354.9 | off-from 45.4
+ZZH 68368 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -429.6 748.2 -10.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 160.0 | hold-to-from 47.2
+ZZP 68368 stack.Vince.20 part rides | pad-to-drawn 5.1 thumb flat 2.4 up 4.5 | pad-to-hold 3.6 thumb | lowest pad middle over felt 4.7 | under felt inside the rail 0 deepest -
+ZZW 68369 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 8 | hand_R -490.9 852.4 94.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68369   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.4 | p -62.4 747.5 11.2 way true
+ZZD 68369 stack.Vince.20 drawn rides hidden false | dp -424.1 747.2 -13.0 | step 0.0 | wrist 164.4 | off-world 362.4 | off-from 45.4
+ZZH 68369 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -429.6 748.2 -10.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 160.0 | hold-to-from 47.2
+ZZP 68369 stack.Vince.20 part rides | pad-to-drawn 5.1 thumb flat 2.4 up 4.5 | pad-to-hold 3.6 thumb | lowest pad middle over felt 4.7 | under felt inside the rail 0 deepest -
+ZZW 68370 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 8 | hand_R -490.9 852.4 94.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68370   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.4 | p -55.5 747.7 11.0 way true
+ZZD 68370 stack.Vince.20 drawn rides hidden false | dp -424.1 747.2 -13.0 | step 0.0 | wrist 164.4 | off-world 369.4 | off-from 45.4
+ZZH 68370 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -429.6 748.2 -10.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 160.0 | hold-to-from 47.2
+ZZP 68370 stack.Vince.20 part rides | pad-to-drawn 5.1 thumb flat 2.4 up 4.5 | pad-to-hold 3.6 thumb | lowest pad middle over felt 4.7 | under felt inside the rail 0 deepest -
+ZZW 68371 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 8 | hand_R -490.9 852.4 94.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68371   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.4 | p -49.1 747.9 10.7 way true
+ZZD 68371 stack.Vince.20 drawn rides hidden false | dp -424.1 747.2 -13.0 | step 0.0 | wrist 164.4 | off-world 375.8 | off-from 45.4
+ZZH 68371 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -429.6 748.2 -10.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 160.0 | hold-to-from 47.2
+ZZP 68371 stack.Vince.20 part rides | pad-to-drawn 5.1 thumb flat 2.4 up 4.5 | pad-to-hold 3.6 thumb | lowest pad middle over felt 4.7 | under felt inside the rail 0 deepest -
+ZZW 68372 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 9 | hand_R -498.9 850.4 86.6 | step 11.2 parts -7.9 -2.0 -7.7 | waits none
+ZZW 68372   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.7 | p -43.2 748.1 10.5 way true
+ZZD 68372 stack.Vince.20 drawn rides hidden false | dp -420.8 759.0 -37.1 | step 27.0 | wrist 172.4 | off-world 380.8 | off-from 66.9
+ZZH 68372 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.3 760.0 -34.6 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 167.7 | hold-to-from 67.2
+ZZP 68372 stack.Vince.20 part rides | pad-to-drawn 4.9 thumb flat 2.5 up 4.3 | pad-to-hold 2.1 thumb | lowest pad ring over felt 10.0 | under felt inside the rail 0 deepest -
+ZZW 68373 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 9 | hand_R -498.9 850.4 86.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68373   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.7 | p -37.9 748.3 10.3 way true
+ZZD 68373 stack.Vince.20 drawn rides hidden false | dp -420.8 759.0 -37.1 | step 0.0 | wrist 172.4 | off-world 386.0 | off-from 66.9
+ZZH 68373 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.3 760.0 -34.6 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 167.7 | hold-to-from 67.2
+ZZP 68373 stack.Vince.20 part rides | pad-to-drawn 4.9 thumb flat 2.5 up 4.3 | pad-to-hold 2.1 thumb | lowest pad ring over felt 10.0 | under felt inside the rail 0 deepest -
+ZZW 68374 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 9 | hand_R -498.9 850.4 86.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68374   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.7 | p -33.1 748.4 10.2 way true
+ZZD 68374 stack.Vince.20 drawn rides hidden false | dp -420.8 759.0 -37.1 | step 0.0 | wrist 172.4 | off-world 390.7 | off-from 66.9
+ZZH 68374 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.3 760.0 -34.6 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 167.7 | hold-to-from 67.2
+ZZP 68374 stack.Vince.20 part rides | pad-to-drawn 4.9 thumb flat 2.5 up 4.3 | pad-to-hold 2.1 thumb | lowest pad ring over felt 10.0 | under felt inside the rail 0 deepest -
+ZZW 68375 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 9 | hand_R -498.9 850.4 86.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68375   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.7 | p -29.0 748.6 10.0 way true
+ZZD 68375 stack.Vince.20 drawn rides hidden false | dp -420.8 759.0 -37.1 | step 0.0 | wrist 172.4 | off-world 394.8 | off-from 66.9
+ZZH 68375 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.3 760.0 -34.6 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 167.7 | hold-to-from 67.2
+ZZP 68375 stack.Vince.20 part rides | pad-to-drawn 4.9 thumb flat 2.5 up 4.3 | pad-to-hold 2.1 thumb | lowest pad ring over felt 10.0 | under felt inside the rail 0 deepest -
+ZZW 68376 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 10 | hand_R -506.5 848.2 79.1 | step 10.9 parts -7.6 -2.2 -7.5 | waits none
+ZZW 68376   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -25.3 748.7 9.9 way true
+ZZD 68376 stack.Vince.20 drawn rides hidden false | dp -421.2 776.6 -58.9 | step 28.0 | wrist 177.4 | off-world 402.7 | off-from 92.2
+ZZH 68376 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.7 777.5 -56.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 172.5 | hold-to-from 92.0
+ZZP 68376 stack.Vince.20 part rides | pad-to-drawn 5.3 thumb flat 4.2 up 3.1 | pad-to-hold 3.0 thumb | lowest pad ring over felt 33.4 | under felt inside the rail 0 deepest -
+ZZW 68377 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 10 | hand_R -506.5 848.2 79.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68377   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -22.3 748.8 9.8 way true
+ZZD 68377 stack.Vince.20 drawn rides hidden false | dp -421.2 776.6 -58.9 | step 0.0 | wrist 177.4 | off-world 405.7 | off-from 92.2
+ZZH 68377 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.7 777.5 -56.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 172.5 | hold-to-from 92.0
+ZZP 68377 stack.Vince.20 part rides | pad-to-drawn 5.3 thumb flat 4.2 up 3.1 | pad-to-hold 3.0 thumb | lowest pad ring over felt 33.4 | under felt inside the rail 0 deepest -
+ZZW 68378 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 10 | hand_R -506.5 848.2 79.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68378   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -19.8 748.9 9.7 way true
+ZZD 68378 stack.Vince.20 drawn rides hidden false | dp -421.2 776.6 -58.9 | step 0.0 | wrist 177.4 | off-world 408.2 | off-from 92.2
+ZZH 68378 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.7 777.5 -56.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 172.5 | hold-to-from 92.0
+ZZP 68378 stack.Vince.20 part rides | pad-to-drawn 5.3 thumb flat 4.2 up 3.1 | pad-to-hold 3.0 thumb | lowest pad ring over felt 33.4 | under felt inside the rail 0 deepest -
+ZZW 68379 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 10 | hand_R -506.5 848.2 79.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68379   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -17.8 748.9 9.6 way true
+ZZD 68379 stack.Vince.20 drawn rides hidden false | dp -421.2 776.6 -58.9 | step 0.0 | wrist 177.4 | off-world 410.1 | off-from 92.2
+ZZH 68379 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -426.7 777.5 -56.5 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 172.5 | hold-to-from 92.0
+ZZP 68379 stack.Vince.20 part rides | pad-to-drawn 5.3 thumb flat 4.2 up 3.1 | pad-to-hold 3.0 thumb | lowest pad ring over felt 33.4 | under felt inside the rail 0 deepest -
+ZZW 68380 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 11 | hand_R -451.1 847.0 85.2 | step 55.7 parts 55.4 -1.2 6.1 | waits none
+ZZW 68380   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -16.4 749.0 9.5 way true
+ZZD 68380 stack.Vince.20 drawn rides hidden false | dp -369.7 785.9 -61.3 | step 52.4 | wrist 178.4 | off-world 362.2 | off-from 99.0
+ZZH 68380 stack.Vince.20 part rides steps touch 68356 letGo 68380 alone false | hold -375.2 786.8 -58.9 | hold-to-drawn 6.1 flat 6.1 up -0.9 | hold-to-wrist 173.6 | hold-to-from 95.9
+ZZP 68380 stack.Vince.20 part rides | pad-to-drawn 5.0 thumb flat 3.5 up 3.6 | pad-to-hold 4.3 thumb | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW 68381 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 11 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68381   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.6 749.0 9.5 way true
+ZZD 68381 stack.Vince.20 drawn goes hidden false | dp -324.0 781.1 -52.2 | step 46.8 | wrist 198.4 | off-world 316.2 | off-from 112.1
+ZZH 68381 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68381 stack.Vince.20 part goes | pad-to-drawn 42.8 thumb flat 40.1 up 14.9 | pad-to-hold - | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW 68382 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 11 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68382   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZD 68382 stack.Vince.20 drawn goes hidden false | dp -281.5 776.7 -43.7 | step 43.6 | wrist 224.4 | off-world 272.9 | off-from 138.1
+ZZH 68382 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68382 stack.Vince.20 part goes | pad-to-drawn 50.4 index flat 45.9 up 20.8 | pad-to-hold - | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW 68383 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 11 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68383   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZD 68383 stack.Vince.20 drawn goes hidden false | dp -242.1 772.6 -35.8 | step 40.4 | wrist 252.7 | off-world 232.5 | off-from 168.8
+ZZH 68383 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68383 stack.Vince.20 part goes | pad-to-drawn 56.1 index flat 46.9 up 30.8 | pad-to-hold - | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW 68384 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 12 | hand_R -455.2 842.5 81.5 | step 7.2 parts -4.1 -4.5 -3.8 | waits none
+ZZW 68384   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68384 stack.Vince.20 drawn goes hidden false | dp -205.9 768.8 -28.6 | step 37.1 | wrist 282.3 | off-world 195.4 | off-from 200.1
+ZZH 68384 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68384 stack.Vince.20 part goes | pad-to-drawn 78.6 index flat 72.6 up 30.0 | pad-to-hold - | lowest pad thumb over felt 40.9 | under felt inside the rail 0 deepest -
+ZZW 68385 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 12 | hand_R -455.2 842.5 81.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68385   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68385 stack.Vince.20 drawn goes hidden false | dp -172.8 765.4 -22.0 | step 33.9 | wrist 310.5 | off-world 161.5 | off-from 230.2
+ZZH 68385 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68385 stack.Vince.20 part goes | pad-to-drawn 107.0 index flat 100.6 up 36.6 | pad-to-hold - | lowest pad thumb over felt 40.9 | under felt inside the rail 0 deepest -
+ZZW 68386 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 12 | hand_R -455.2 842.5 81.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68386   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68386 stack.Vince.20 drawn goes hidden false | dp -142.9 762.3 -16.0 | step 30.7 | wrist 336.9 | off-world 130.8 | off-from 258.2
+ZZH 68386 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68386 stack.Vince.20 part goes | pad-to-drawn 131.7 middle flat 127.5 up 32.8 | pad-to-hold - | lowest pad thumb over felt 40.9 | under felt inside the rail 0 deepest -
+ZZW 68387 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 12 | hand_R -455.2 842.5 81.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68387   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68387 stack.Vince.20 drawn goes hidden false | dp -116.1 759.5 -10.6 | step 27.4 | wrist 361.1 | off-world 103.3 | off-from 283.8
+ZZH 68387 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68387 stack.Vince.20 part goes | pad-to-drawn 154.5 middle flat 150.4 up 35.6 | pad-to-hold - | lowest pad thumb over felt 40.9 | under felt inside the rail 0 deepest -
+ZZW 68388 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 13 | hand_R -460.5 841.6 76.7 | step 7.2 parts -5.3 -0.9 -4.8 | waits none
+ZZW 68388   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68388 stack.Vince.20 drawn goes hidden false | dp -92.5 757.0 -5.9 | step 24.2 | wrist 386.5 | off-world 79.1 | off-from 306.6
+ZZH 68388 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68388 stack.Vince.20 part goes | pad-to-drawn 179.5 middle flat 175.6 up 37.1 | pad-to-hold - | lowest pad thumb over felt 40.0 | under felt inside the rail 0 deepest -
+ZZW 68389 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 13 | hand_R -460.5 841.6 76.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68389   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68389 stack.Vince.20 drawn goes hidden false | dp -72.0 754.9 -1.8 | step 21.0 | wrist 405.7 | off-world 58.1 | off-from 326.5
+ZZH 68389 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68389 stack.Vince.20 part goes | pad-to-drawn 198.8 middle flat 194.9 up 39.3 | pad-to-hold - | lowest pad thumb over felt 40.0 | under felt inside the rail 0 deepest -
+ZZW 68390 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 13 | hand_R -460.5 841.6 76.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68390   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68390 stack.Vince.20 drawn goes hidden false | dp -54.7 753.1 1.6 | step 17.8 | wrist 422.1 | off-world 40.4 | off-from 343.5
+ZZH 68390 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68390 stack.Vince.20 part goes | pad-to-drawn 215.3 middle flat 211.4 up 41.1 | pad-to-hold - | lowest pad thumb over felt 40.0 | under felt inside the rail 0 deepest -
+ZZW 68391 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 13 | hand_R -460.5 841.6 76.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68391   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68391 stack.Vince.20 drawn goes hidden false | dp -40.5 751.6 4.5 | step 14.5 | wrist 435.5 | off-world 25.8 | off-from 357.4
+ZZH 68391 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68391 stack.Vince.20 part goes | pad-to-drawn 229.0 middle flat 225.1 up 42.1 | pad-to-hold - | lowest pad thumb over felt 40.0 | under felt inside the rail 0 deepest -
+ZZW 68392 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 14 | hand_R -465.8 842.0 71.9 | step 7.2 parts -5.3 0.5 -4.8 | waits none
+ZZW 68392   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 129.7 | p -15.3 749.0 9.5 way false
+ZZD 68392 stack.Vince.20 drawn goes hidden false | dp -29.5 750.5 6.7 | step 11.3 | wrist 450.6 | off-world 14.5 | off-from 368.3
+ZZH 68392 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68392 stack.Vince.20 part goes | pad-to-drawn 249.3 middle flat 247.6 up 28.4 | pad-to-hold - | lowest pad ring over felt 27.2 | under felt inside the rail 0 deepest -
+ZZW 68393 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 14 | hand_R -465.8 842.0 71.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68393   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 129.7 | p -15.3 749.0 9.5 way false
+ZZD 68393 stack.Vince.20 drawn goes hidden false | dp -21.6 749.7 8.2 | step 8.1 | wrist 458.1 | off-world 6.5 | off-from 376.1
+ZZH 68393 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68393 stack.Vince.20 part goes | pad-to-drawn 257.0 middle flat 255.3 up 29.2 | pad-to-hold - | lowest pad ring over felt 27.2 | under felt inside the rail 0 deepest -
+ZZW 68394 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 14 | hand_R -465.8 842.0 71.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68394   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 129.7 | p -15.3 749.0 9.5 way false
+ZZD 68394 stack.Vince.20 drawn goes hidden false | dp -16.9 749.2 9.2 | step 4.8 | wrist 462.7 | off-world 1.6 | off-from 380.8
+ZZH 68394 stack.Vince.20 part goes steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68394 stack.Vince.20 part goes | pad-to-drawn 261.6 middle flat 260.0 up 29.7 | pad-to-hold - | lowest pad ring over felt 27.2 | under felt inside the rail 0 deepest -
+ZZW 68395 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 14 | hand_R -465.8 842.0 71.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68395   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 129.7 | p -15.3 749.0 9.5 way false
+ZZD 68395 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 1.6 | wrist 464.2 | off-world 0.0 | off-from 382.3
+ZZH 68395 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68395 stack.Vince.20 part as-the-world | pad-to-drawn 263.2 middle flat 261.5 up 29.8 | pad-to-hold - | lowest pad ring over felt 27.2 | under felt inside the rail 0 deepest -
+ZZW 68396 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 15 | hand_R -470.5 845.3 67.6 | step 7.2 parts -4.8 3.3 -4.2 | waits none
+ZZW 68396   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 133.3 | p -15.3 749.0 9.5 way false
+ZZD 68396 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 468.9 | off-world 0.0 | off-from 382.3
+ZZH 68396 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68396 stack.Vince.20 part as-the-world | pad-to-drawn 284.5 middle flat 284.1 up 15.6 | pad-to-hold - | lowest pad ring over felt 4.9 | under felt inside the rail 0 deepest -
+ZZW 68397 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 15 | hand_R -470.5 845.3 67.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68397   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 133.3 | p -15.3 749.0 9.5 way false
+ZZD 68397 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 468.9 | off-world 0.0 | off-from 382.3
+ZZH 68397 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68397 stack.Vince.20 part as-the-world | pad-to-drawn 284.5 middle flat 284.1 up 15.6 | pad-to-hold - | lowest pad ring over felt 4.9 | under felt inside the rail 0 deepest -
+ZZW 68398 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 15 | hand_R -470.5 845.3 67.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68398   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 133.3 | p -15.3 749.0 9.5 way false
+ZZD 68398 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 468.9 | off-world 0.0 | off-from 382.3
+ZZH 68398 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68398 stack.Vince.20 part as-the-world | pad-to-drawn 284.5 middle flat 284.1 up 15.6 | pad-to-hold - | lowest pad ring over felt 4.9 | under felt inside the rail 0 deepest -
+ZZW 68399 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 15 | hand_R -470.5 845.3 67.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68399   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 133.3 | p -15.3 749.0 9.5 way false
+ZZD 68399 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 468.9 | off-world 0.0 | off-from 382.3
+ZZH 68399 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68399 stack.Vince.20 part as-the-world | pad-to-drawn 284.5 middle flat 284.1 up 15.6 | pad-to-hold - | lowest pad ring over felt 4.9 | under felt inside the rail 0 deepest -
+ZZW 68400 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 16 | hand_R -475.3 848.5 63.4 | step 7.2 parts -4.8 3.3 -4.2 | waits none
+ZZW 68400   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 137.1 | p -15.3 749.0 9.5 way false
+ZZD 68400 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.7 | off-world 0.0 | off-from 382.3
+ZZH 68400 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68400 stack.Vince.20 part as-the-world | pad-to-drawn 312.2 middle flat 312.2 up 6.6 | pad-to-hold - | lowest pad middle over felt 0.8 | under felt inside the rail 0 deepest -
+ZZW 68401 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 16 | hand_R -475.3 848.5 63.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68401   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 137.1 | p -15.3 749.0 9.5 way false
+ZZD 68401 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.7 | off-world 0.0 | off-from 382.3
+ZZH 68401 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68401 stack.Vince.20 part as-the-world | pad-to-drawn 312.2 middle flat 312.2 up 6.6 | pad-to-hold - | lowest pad middle over felt 0.8 | under felt inside the rail 0 deepest -
+ZZW 68402 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 16 | hand_R -475.3 848.5 63.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68402   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 137.1 | p -15.3 749.0 9.5 way false
+ZZD 68402 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.7 | off-world 0.0 | off-from 382.3
+ZZH 68402 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68402 stack.Vince.20 part as-the-world | pad-to-drawn 312.2 middle flat 312.2 up 6.6 | pad-to-hold - | lowest pad middle over felt 0.8 | under felt inside the rail 0 deepest -
+ZZW 68403 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 16 | hand_R -475.3 848.5 63.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68403   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 137.1 | p -15.3 749.0 9.5 way false
+ZZD 68403 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.7 | off-world 0.0 | off-from 382.3
+ZZH 68403 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68403 stack.Vince.20 part as-the-world | pad-to-drawn 312.2 middle flat 312.2 up 6.6 | pad-to-hold - | lowest pad middle over felt 0.8 | under felt inside the rail 0 deepest -
+ZZW 68404 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 17 | hand_R -480.2 851.6 59.1 | step 7.2 parts -4.9 3.1 -4.3 | waits none
+ZZW 68404   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68404 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68404 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68404 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68405 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 17 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68405   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68405 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68405 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68405 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68406 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 17 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68406   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68406 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68406 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68406 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68407 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 17 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68407   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68407 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68407 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68407 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68408 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 18 | hand_R -480.2 851.6 59.1 | step 0.0 parts -0.0 0.0 -0.0 | waits none
+ZZW 68408   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68408 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68408 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68408 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68409 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 18 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68409   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68409 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68409 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68409 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68410 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 18 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68410   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68410 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68410 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68410 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68411 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 18 | hand_R -480.2 851.6 59.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68411   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 141.2 | p -15.3 749.0 9.5 way false
+ZZD 68411 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 478.7 | off-world 0.0 | off-from 382.3
+ZZH 68411 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68411 stack.Vince.20 part as-the-world | pad-to-drawn 328.5 middle flat 328.5 up 2.9 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68412 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 19 | hand_R -474.8 848.2 63.8 | step 7.9 parts 5.4 -3.4 4.7 | waits none
+ZZW 68412   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 136.7 | p -15.3 749.0 9.5 way false
+ZZD 68412 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.2 | off-world 0.0 | off-from 382.3
+ZZH 68412 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68412 stack.Vince.20 part as-the-world | pad-to-drawn 311.7 middle flat 311.7 up 6.2 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68413 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 19 | hand_R -474.8 848.2 63.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68413   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 136.7 | p -15.3 749.0 9.5 way false
+ZZD 68413 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.2 | off-world 0.0 | off-from 382.3
+ZZH 68413 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68413 stack.Vince.20 part as-the-world | pad-to-drawn 311.7 middle flat 311.7 up 6.2 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68414 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 19 | hand_R -474.8 848.2 63.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68414   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 136.7 | p -15.3 749.0 9.5 way false
+ZZD 68414 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.2 | off-world 0.0 | off-from 382.3
+ZZH 68414 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68414 stack.Vince.20 part as-the-world | pad-to-drawn 311.7 middle flat 311.7 up 6.2 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68415 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 19 | hand_R -474.8 848.2 63.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68415   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 136.7 | p -15.3 749.0 9.5 way false
+ZZD 68415 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 473.2 | off-world 0.0 | off-from 382.3
+ZZH 68415 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68415 stack.Vince.20 part as-the-world | pad-to-drawn 311.7 middle flat 311.7 up 6.2 | pad-to-hold - | lowest pad middle over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68416 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 20 | hand_R -464.2 840.9 73.3 | step 16.0 parts 10.6 -7.3 9.5 | waits none
+ZZW 68416   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68416 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 462.6 | off-world 0.0 | off-from 382.3
+ZZH 68416 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68416 stack.Vince.20 part as-the-world | pad-to-drawn 278.4 middle flat 278.2 up 11.2 | pad-to-hold - | lowest pad ring over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68417 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 20 | hand_R -464.2 840.9 73.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68417   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68417 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 462.6 | off-world 0.0 | off-from 382.3
+ZZH 68417 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68417 stack.Vince.20 part as-the-world | pad-to-drawn 278.4 middle flat 278.2 up 11.2 | pad-to-hold - | lowest pad ring over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68418 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 20 | hand_R -464.2 840.9 73.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68418   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68418 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 462.6 | off-world 0.0 | off-from 382.3
+ZZH 68418 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68418 stack.Vince.20 part as-the-world | pad-to-drawn 278.4 middle flat 278.2 up 11.2 | pad-to-hold - | lowest pad ring over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68419 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 20 | hand_R -464.2 840.9 73.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68419   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.6 | p -15.3 749.0 9.5 way false
+ZZD 68419 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 462.6 | off-world 0.0 | off-from 382.3
+ZZH 68419 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68419 stack.Vince.20 part as-the-world | pad-to-drawn 278.4 middle flat 278.2 up 11.2 | pad-to-hold - | lowest pad ring over felt 0.5 | under felt inside the rail 0 deepest -
+ZZW 68420 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 21 | hand_R -454.9 842.5 81.7 | step 12.6 parts 9.2 1.6 8.4 | waits none
+ZZW 68420   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68420 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 455.3 | off-world 0.0 | off-from 382.3
+ZZH 68420 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68420 stack.Vince.20 part as-the-world | pad-to-drawn 253.5 middle flat 251.7 up 30.3 | pad-to-hold - | lowest pad ring over felt 27.7 | under felt inside the rail 0 deepest -
+ZZW 68421 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 21 | hand_R -454.9 842.5 81.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68421   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68421 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 455.3 | off-world 0.0 | off-from 382.3
+ZZH 68421 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68421 stack.Vince.20 part as-the-world | pad-to-drawn 253.5 middle flat 251.7 up 30.3 | pad-to-hold - | lowest pad ring over felt 27.7 | under felt inside the rail 0 deepest -
+ZZW 68422 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 21 | hand_R -454.9 842.5 81.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68422   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68422 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 455.3 | off-world 0.0 | off-from 382.3
+ZZH 68422 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68422 stack.Vince.20 part as-the-world | pad-to-drawn 253.5 middle flat 251.7 up 30.3 | pad-to-hold - | lowest pad ring over felt 27.7 | under felt inside the rail 0 deepest -
+ZZW 68423 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 21 | hand_R -454.9 842.5 81.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68423   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 128.9 | p -15.3 749.0 9.5 way false
+ZZD 68423 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 455.3 | off-world 0.0 | off-from 382.3
+ZZH 68423 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68423 stack.Vince.20 part as-the-world | pad-to-drawn 253.5 middle flat 251.7 up 30.3 | pad-to-hold - | lowest pad ring over felt 27.7 | under felt inside the rail 0 deepest -
+ZZW 68424 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 22 | hand_R -451.1 847.0 85.2 | step 6.8 parts 3.8 4.5 3.5 | waits none
+ZZW 68424   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZD 68424 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 453.1 | off-world 0.0 | off-from 382.3
+ZZH 68424 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68424 stack.Vince.20 part as-the-world | pad-to-drawn 246.5 middle flat 241.2 up 50.6 | pad-to-hold - | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW 68425 Vince ante.2 since 68336 cut | drawn vince.action.push-a-bet.3 step 22 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 68425   stack.Vince.20 ante nth 0 of 1 first 68344 since 68336 known 68344 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZD 68425 stack.Vince.20 drawn as-the-world hidden false | dp -15.3 749.0 9.5 | step 0.0 | wrist 453.1 | off-world 0.0 | off-from 382.3
+ZZH 68425 stack.Vince.20 part as-the-world steps touch 68356 letGo 68380 alone false | hold not asked (tick outside touch to letGo)
+ZZP 68425 stack.Vince.20 part as-the-world | pad-to-drawn 246.5 middle flat 241.2 up 50.6 | pad-to-hold - | lowest pad thumb over felt 45.4 | under felt inside the rail 0 deepest -
+ZZW END tick 68425 after 91.9 s
+
+ ✓ |unit| tests/zz_padread.test.ts (1 test) 91915ms
+     ✓ prints the span  91914ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:54:50
+   Duration  94.71s (transform 2.06s, setup 0ms, import 2.61s, tests 91.92s, environment 0ms)
+
+exit 0 seconds 95.76; / free 1857 MB; END 3:56:25 AM; available 7445 MB
