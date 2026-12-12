@@ -1541,6 +1541,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   14,311. Why: NOT READ. Nothing MET.
 - Tally: 472 cells, 112 not held, 4 not judged.
 
+141. Added 11:21 PM MT: LC read by sum over every frame, NO head file
+  made (new reader 1ed75c8f9; record b6437/b6776_mean_off_and_
+  point_frames_over_20_and_over_5_by_sum_every_frame_the_nine_
+  against_a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.json):
+  LC1, LC2 held; LC3 FELL. Over 22,957,527 moved point-frames of
+  the lips' box: mean off in degrees / over 20 / over 5: no rows
+  12.330 / 3,343,811 / 13,757,141; the nine 10.879 / 2,851,935 /
+  11,614,222; a row on every shape 4.723 / 1,123,518 / 3,715,539.
+  Not his reader; no row of the gate read; file NOT FITTED. Why:
+  NOT READ. Nothing MET.
+- Tally: 475 cells, 113 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

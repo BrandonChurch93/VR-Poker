@@ -7183,3 +7183,38 @@ frame.
 - LC3 (a GUESS): with a row on every shape the mean off is over 5
   degrees.
 No cause supposed.
+
+### Read LC, run 11:14 to 11:21 PM MT, written 11:21 PM MT
+
+MEASURED by my new reader by sum (1ed75c8f9, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, join 0743e0b4e;
+record b6437/b6776_mean_off_and_point_frames_over_20_and_over_5_
+by_sum_every_frame_the_nine_against_a_row_on_every_shape_film_
+ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. It is NOT his reader
+shape_normals.py; no row of the gate is read by it. Read against
+his records: none holds a mean off over every frame.
+
+170 line files, 29,607 frames, 29,126 move the box, 24,373
+different faces; 22,957,527 moved point-frames (skin points of the
+lips' box). Over those:
+
+| rows | mean off, degrees | point-frames over 20 | over 5 |
+|---|---|---|---|
+| none (ecafd11e as it stands) | 12.330 | 3,343,811 | 13,757,141 |
+| the scratch's nine | 10.879 | 2,851,935 | 11,614,222 |
+| a row on every shape (67) | 4.723 | 1,123,518 | 3,715,539 |
+
+- LC1 HELD: 29,126 frames; 24,373 faces.
+- LC2 HELD: the mean off falls in the order no rows, the nine,
+  every shape.
+- LC3 FELL: with a row on every shape the mean off by sum is
+  4.723, not over 5.
+- This is a mean by sum over every frame, in memory, on a file
+  NOT FITTED. Row B2266 (5) reads the HEAD's file by his reader at
+  his laugh's peak; this sum is not that read. It calls nothing
+  MET and places nothing. Why: NOT READ; no cause supposed.
+- Beside it stands what LZ and LQ read: with a row on every shape
+  351,693 point-frames are further off than with no rows (the nine:
+  147,399).
+- Tally: 475 cells, 113 not held, 4 not judged.
