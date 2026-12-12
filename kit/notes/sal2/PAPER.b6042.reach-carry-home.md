@@ -6861,6 +6861,50 @@ KEPT under /dev/shm (not root): b7210/men (the throwaway copy), R, M, f. Under /
 NOT DONE: a px count of the patches; whether the collar or the skin is nearer the eye at the patches; the 18 tan pieces farther from the points; where 1,974 came from.
 Lists as they stand: unchanged by me but for found, not mended: (a) the thin marks on rough's vest: by file the 42 tan pieces the tie-colour gate sent with the knot; (b) the pale spikes at the collar's upper edge at tick 1090 on film, READ BY EYE.
 
+## 96. B7223: THE GATE'S MEND ON SCRATCH: ONE COMMIT, e28135b1; STOPPED AT (4) BY A FORECAST RED (written 2:52 PM MT, Dec 12; root 2132 MB)
+
+Said first at e648c8b2 (the read of the 18) and fb283677 (the forecast by number). Scratch branch agent/sal2-collar-gate-trial, one commit over 0743e0b4: e28135b103bda35f9a4053ed5b7d98d55a7bbd36, pushed and read back the same. Not offered, named to no one.
+
+### 96.1 (1) By git before anything (MEASURED: git cat-file -p 0743e0b4:<path> | sha256sum against sha256sum of the tree's file)
+The rough body 0b7ed72f..., the script 12129e16..., the film body e173dd0d...: each the same at 0743e0b4 and on the tree (ff16c96a). No stop.
+
+### 96.2 The read of the 18 (MEASURED: python3 /dev/shm/b7223/g.py, g2.py; prints/b7223/read-of-the-18.g.txt, .g2.txt)
+- 60 pieces of the wings' colour that hold a triangle went with the knot by the gate: 135 triangles, 256 points; 42 by the wing points (103 triangles, 188 points), 18 farther (32 triangles, 68 points).
+- The 18: the vote gives every one to a wing (34 to 0, 34 to 0); 11 share a rest place with a point of the 42; all 68 points within 5.20 mm of a drawn wing point; with the knot they part from the 42 by 27 to 59 mm at weight 1. So they are taken with the 42: my word for "why not", as B7223 (2) allows.
+- 1,348 single points of that colour (in no triangle) stay with the knot.
+
+### 96.3 (3) The one scratch commit
+- scripts/add-sal-collar-yield.mts: the gate's function alone: 8 lines in, 1 out (3 of code, 5 of comment): a count of the wings' colour (red 0.65 or over and 0.2 over green) and "if (c.verts.length >= 3 && wingCount >= c.verts.length * 0.5) return false;" before the gate's return. SLIP: the forecast named the lines 429, 438 and 440; by the file they are 427, 436 and 438.
+- public/assets/men/sal-body.rough.glb: made by "npx tsx scripts/add-sal-collar-yield.mts" on the scratch tree (MEASURED: exit 0, 9 s of 180; root 2,133 before and after). The script's own line: LW 947, RW 972, chest 317, knot 1590; 4,391,100 -> 4,445,092 bytes. All five as forecast.
+- Read back from disk against the committed file (MEASURED: python3 /dev/shm/b7223/c.py; prints/b7223/back.txt): sha256 bac379b3a2f42ca95a73e92bd6caa9926620dd456dc3bff2bed3fa24a1cc389e. The binary part's first 3,015,336 bytes the same, 53,564 more at its end (views of 7,652 and 45,912 bytes); the JSON part 428 bytes longer: one accessor and two views more, the target's accessor 6282 -> 6283, the buffer's length; every other word the same. sal_jacket: 0 values differ. sal_body: rest places, normals, colours, uv, joints, weights, index: 0 differ. Travel: 3,848 -> 3,826 points moving; 3,570 the same to 0.001 mm; 256 new, every one a point of the 60 pieces and the wing's turn of 26 deg to 0.0000 mm (126 on +x, 130 on -x, moves 8.68 to 68.17 mm); 22 go still, none of them in a triangle (the cap points of section 82).
+- The film body the script also wrote (6,702,452 -> 6,798,440 bytes) was put back from git before the commit: e173dd0d..., byte-same. rough.cloth.json and rough.cap.json untouched.
+
+### 96.4 (4) On the scratch commit's tree (MEASURED: bash /dev/shm/b7223/w.sh ...; prints/b7223/w.txt), one process at a time
+| file | exit | s of bound | count |
+|---|---|---|---|
+| npx tsc --noEmit | 0 | 6 of 300 | |
+| scene.sal.collar-yield-edges | 0 | 3 of 120 | 2 passed (2); rough worst 1.004x |
+| scene.sal.pitch30-clearance | 0 | 40 of 150 | 2 passed (2); rough jaw to collar 10.62 and 8.62 mm, as the committed file's |
+| men.collarband | 0 | 3 of 120 | 5 passed (5) |
+| men.collargap | 0 | 3 of 120 | 2 passed (2) |
+| men.neckseen | 0 | 8 of 120 | 2 passed (2) |
+| men.rowact | 0 | 5 of 120 | 2 passed (2) |
+| scene.sal.head-seat | 0 | 36 of 120 | 2 passed (2) |
+| world.body.skin | 0 | 2 of 120 | 2 passed (2) |
+| blender.sal | 0 | 1 of 120 | 3 passed, 14 skipped (17) |
+| scene.sal.collar | 1 | 1 of 120 | 1 failed, 2 passed (3) |
+| scene.sal.collar-cap | NOT RUN | | stopped at the first red |
+- The red row: "rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2))": the file's sha256 bac379b3... against rough.cloth.json's 0b7ed72f.... FORECAST. Its two other rows green (rough gap 6.00 mm, wing points y 0.9395, tie triangles 171 against 171).
+- Root 2,132 before, low 2,119; memory low 5,710 MB.
+- By (4), "Red: stop and mail": stopped. (5) and (6) NOT REACHED. The tree put back at rest on ff16c96a, status 0, the three files' sha as before.
+
+### 96.5 The two marks I read by eye on the throwaway copy, by file
+- The short mark higher on each wing: RECKONED, not read: the 18, which on the copy stayed with the knot beside the 42 they touch (11 shared places, 27 to 59 mm apart at weight 1). On the mended file they turn with the wing.
+- The thin line by the tie near each wing's tip: NOT READ by file. The wings' pieces and the 60 are of one colour, so no colour of the file names it. The page of (5) is written to print where each of the 62 pieces draws (/dev/shm/b7223/mend.mjs, not started).
+
+### 96.6 Forecast against result
+Hits: the 32 triangles; 18 of 18 to a wing; LW 947, RW 972, chest 317, knot 1,590; 4,445,092 bytes inside 4,445,060 to 4,445,140; 53,564 bytes; 3,826 moving, 256 new, 3,570 the same, 22 still; the film file byte-same; tsc 0; edges, pitch30 and the seven other files hold; the cloth row falls. MISS: "the 18 lie over 985 mm": two start at 981.2 mm. NOT READ: the cap row (not run). SLIPS: the lines' numbers; the read in two runs; two small reads by file before a word was pushed; "the rows that pin rough's travel" in my 2:28 PM mail (they hold the file's sha256 through two made files).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7168,3 +7212,5 @@ ADDED Dec 12 (section 93, B7180): one rough page of night 26 with the page's own
 ADDED Dec 12 (section 94, B7190): one film page at ticks 1010 and 1090 of night 26 (193 s): the weight as rough's (0.7724, 0.7399); the film wing points 5522 and 7719 within 1 px of rough's; as the vest 1 of 4, pale 0 of 4, under the vest by the way to the eye 1 of 4; no tan mark on the vest on film (READ BY EYE). SET RIGHT: section 93's line that point 7255's px lies on a thin mark is wrong; the marks on rough stand about 12 to 16 px out from the wing's own points.
 
 ADDED Dec 12 (section 95, B7210): by file the marks on rough's vest are 21 tan pieces a side (50 and 53 triangles) by the wing's own points that the script's tie-colour gate (lines 428 to 441) sent with the knot; the vote never saw them and would have given them to the wing 92 to 0 and 96 to 0. On a throwaway copy under /dev/shm with their 188 points given the wing's turn (one rough page, 34 s) the mark px on the vest go from 27 and 36 to 0 and 0 at ticks 1010 and 1090; 206 and 219 px differ, all inside the cut. sal_waistcoat is 3,256 triangles (section 92's 1,974 is wrong). The pale spikes at the collar's upper edge at tick 1090 on film: what they are NOT READ; new on the found list.
+
+ADDED Dec 12 (section 96, B7223): the gate's mend on scratch: ONE commit e28135b1 on agent/sal2-collar-gate-trial over 0743e0b4 (the gate's function in scripts/add-sal-collar-yield.mts; the rough body baked by the script: 60 pieces, 256 points, turn with their wing; 22 undrawn cap points go still; film byte-same). tsc 0; nine unit files that name the collar green; tests/scene.sal.collar.test.ts red in its sha row as forecast (rough.cloth.json not made again); tests/scene.sal.collar-cap.test.ts NOT RUN. Stopped at (4); (5) and (6) not reached. Not offered, nothing named; found, not mended, stands as it stood on the record's file.

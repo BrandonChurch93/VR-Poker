@@ -1,0 +1,24 @@
+K7223 BACK committed 4391100 bytes sha256 0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55; baked 4445092 bytes sha256 bac379b3a2f42ca95a73e92bd6caa9926620dd456dc3bff2bed3fa24a1cc389e
+K7223 BACK JSON part 1375736 -> 1376164 bytes; binary part 3015336 -> 3068900 bytes (53564 more); the first 3015336 bytes of the binary part the same: True
+K7223 BACK accessors 6283 -> 6284; views 6285 -> 6287; the first 6283 accessors the same: True; the first 6285 views the same: True
+K7223 BACK new views: [{"buffer": 0, "byteOffset": 3015336, "byteLength": 7652}, {"buffer": 0, "byteOffset": 3022988, "byteLength": 45912}]
+K7223 BACK every other word of the JSON part (nodes, skins, materials, scenes and the rest: animations,asset,images,materials,nodes,samplers,scene,scenes,skins,textures) the same: True; buffers [{'byteLength': 3015336}] -> [{'byteLength': 3068900}]
+K7223 BACK mesh sal_jacket: attributes, index and material the same: True; targets None -> None; names None -> None; weights None -> None
+K7223 BACK mesh sal_jacket JOINTS_0: 12036 values, differing 0
+K7223 BACK mesh sal_jacket NORMAL: 9027 values, differing 0
+K7223 BACK mesh sal_jacket POSITION: 9027 values, differing 0
+K7223 BACK mesh sal_jacket TEXCOORD_0: 6018 values, differing 0
+K7223 BACK mesh sal_jacket WEIGHTS_0: 12036 values, differing 0
+K7223 BACK mesh sal_jacket index: 9213, differing 0
+K7223 BACK mesh sal_body: attributes, index and material the same: True; targets [{'POSITION': 6282}] -> [{'POSITION': 6283}]; names {'targetNames': ['collarYield']} -> {'targetNames': ['collarYield']}; weights [0] -> [0]
+K7223 BACK mesh sal_body COLOR_0: 22803 values, differing 0
+K7223 BACK mesh sal_body JOINTS_0: 30404 values, differing 0
+K7223 BACK mesh sal_body NORMAL: 22803 values, differing 0
+K7223 BACK mesh sal_body POSITION: 22803 values, differing 0
+K7223 BACK mesh sal_body TEXCOORD_0: 15202 values, differing 0
+K7223 BACK mesh sal_body WEIGHTS_0: 30404 values, differing 0
+K7223 BACK mesh sal_body index: 7938, differing 0
+K7223 BACK mesh sal_body travel: points moving 3848 -> 3826 (sparse counts 3848 -> 3826); moving in both 3826, of them the same to 0.001 mm 3570, differing 256 (by 20.88 to 54.32 mm); moving in the committed alone 22; in the baked alone 0
+K7223 BACK the 256 points with a new travel: 256 of them are the 256 points of the 60 pieces (the 256 all among them: True)
+K7223 BACK their new travel against the wing's turn of 26 deg about its fold line: apart 0.0000 mm at the most; +x 126 points, -x 130 points; moves 8.68 to 68.17 mm
+K7223 BACK the 22 points that move in the committed file alone: in a triangle 0; y 1009.0 to 1009.0 mm, x 116.4 to 125.0 mm; their committed moves 16.78 to 22.50 mm

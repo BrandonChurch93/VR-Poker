@@ -1,0 +1,11 @@
+tsc exit 0, 6 s of 300, root before 2132 low 2132, lines 0
+scene.sal.collar-yield-edges exit 0, 3 s of 120, root before 2132 low 2132: Tests  2 passed (2)
+scene.sal.pitch30-clearance exit 0, 40 s of 150, root before 2132 low 2128: Tests  2 passed (2)
+men.collarband exit 0, 3 s of 120, root before 2132 low 2127: Tests  5 passed (5)
+men.collargap exit 0, 3 s of 120, root before 2132 low 2127: Tests  2 passed (2)
+men.neckseen exit 0, 8 s of 120, root before 2132 low 2127: Tests  2 passed (2)
+men.rowact exit 0, 5 s of 120, root before 2132 low 2119: Tests  2 passed (2)
+scene.sal.head-seat exit 0, 36 s of 120, root before 2132 low 2119: Tests  2 passed (2)
+world.body.skin exit 0, 2 s of 120, root before 2132 low 2119: Tests  2 passed (2)
+blender.sal exit 0, 1 s of 120, root before 2132 low 2119: Tests  3 passed | 14 skipped (17)
+scene.sal.collar exit 1, 1 s of 120, root before 2132 low 2119: Tests  1 failed | 2 passed (3)

@@ -1,0 +1,2 @@
+[film] wingDeg=26 knot=(26deg,-18mm,-17mm) chest=(-16mm,-16mm) | verts={LW:2202,RW:2197,chest:848,knot:1344} | 6702452 -> 6798440 B
+[rough] wingDeg=26 knot=(26deg,-18mm,-17mm) chest=(-16mm,-16mm) | verts={LW:947,RW:972,chest:317,knot:1590} | 4391100 -> 4445092 B

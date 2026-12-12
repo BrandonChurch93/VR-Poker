@@ -1,0 +1,41 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > film sal_shirt collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact
+MEASURED B1656 film collar: innerGap=6.00 mm (<=10 mm), leftPointY=0.9387, rightPointY=0.9387 (<=0.9407), coveredCenterTris=827, knotTris=578, knotMaxY=1.0101
+
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > rough sal_body collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact
+MEASURED B1656 rough collar: innerGap=6.00 mm (<=10 mm), leftPointY=0.9395, rightPointY=0.9395 (<=0.9407), coveredCenterTris=73, knotTris=108, knotMaxY=1.0108, tieColourTris=171 (rough.cloth.json: 171; red 0.2464..0.4067, g/r 0.3237..0.3374, b/r 0.5963..0.6716)
+
+stdout | tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2))
+MEASURED B2026 rough.cloth.json: from public/assets/men/sal-body.rough.glb sha256=0b7ed72fffc0; on the disk sha256=bac379b3a2f4
+
+ ❯  unit  tests/scene.sal.collar.test.ts (3 tests | 1 failed) 79ms
+     ✓ film sal_shirt collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact 41ms
+     ✓ rough sal_body collar wings inner gap <= 10 mm, wing points y <= 0.9407, and tie knot intact 20ms
+     × rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2)) 16ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL   unit  tests/scene.sal.collar.test.ts > B1626 (3) & B1656 (3): Sal collar wings meet over knot (<=10 mm) and point down beside knot (y <= 0.9407) > rough.cloth.json is made from the rough sal-body file on the disk (B2026 (2))
+AssertionError: public/assets/men/sal-body.rough.glb is not the file src/scenes/sal/built/rough.cloth.json was made from: run `npm run sal:roughcloth` and commit rough.cloth.json with the .glb: expected 'bac379b3a2f42ca95a73e92bd6caa9926620d…' to be '0b7ed72fffc0728cd92891320435d749d93b7…' // Object.is equality
+
+Expected: "0b7ed72fffc0728cd92891320435d749d93b72670f752c3facb3ee686acd3a55"
+Received: "bac379b3a2f42ca95a73e92bd6caa9926620dd456dc3bff2bed3fa24a1cc389e"
+
+ ❯ tests/scene.sal.collar.test.ts:210:7
+    208|       onDisk,
+    209|       "public/assets/men/sal-body.rough.glb is not the file src/scenes…
+    210|     ).toBe(cloth.from.sha256);
+       |       ^
+    211|   });
+    212| });
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 2 passed (3)
+   Start at  21:51:13
+   Duration  296ms (transform 33ms, setup 0ms, import 46ms, tests 79ms, environment 0ms)
+
