@@ -1,0 +1,71 @@
+join1_turn_paper.txt -- A PAPER, NO START (the lead's B6919 (3), carried on by B6924 (3)). Clock read 3:30:12 AM MT, Dec 12, 2026,
+before writing. By /root/vince_head_second. No make, no draw, no run for this paper; no toothpick made, no head file changed,
+nothing placed, offered or laid. Every figure is from a pushed print of mine on this branch and is MEASURED by file unless it is
+marked ARITHMETIC (worked from those figures, no sum) or STATED (with who) or UNKNOWN.
+The prints: rows_turn_lay.print.txt, rows_turn_ride.print.txt (sums A and B), lay_why.print.txt (the read of B6919 (1)),
+rows_pair.print.txt (lay 0 to 2 mm with the ride), rows_pair2.print.txt (lay 2 to 5 mm with the ride; under B6924 (1) a reading of
+what a lay would do, called no cure). The files read: the standing film and rough head files of agent/head-vince.
+
+THE QUESTION: can any move of the toothpick as it is made turn row 719, or would something other than its lay and ride have to
+change, and whose files would that be.
+
+1. WHAT HOLDS ROW 719 RED AS THE STICK STANDS. In 168 of 168 reads the skin that carries the least past the lips is the lower
+   lip's showing skin, and the place of the least is the first place the row reads (4 mm past the place nearest a lip). At s = 0
+   the row reads there (the distance from the line less the radius) -0.69 to -1.30 mm on film and -0.54 to -0.76 mm on rough over
+   its four faces (rest, scowl, sideEye, smile); the row asks 0 or more.
+
+2. THE RIDE CANNOT TURN ROW 719. Row 719's four faces carry jawOpen 0.00 on both files, so a ride for jawOpen moves nothing in
+   that row. This is by file and holds for every g.
+
+3. THE LAY, 0 TO 2 mm ALONG THE UNIT OF SUM A (from the nearest skin past the lips to the middle line; film (0.461, 0.311, 0.831),
+   rough (0.588, 0.354, 0.727); x his left, y up, z front): row 719 is red at all 21 steps on both files. No.
+
+4. THE LAY PAST 2 mm, A READING AND NO CURE. Along the same unit row 719 holds on both files at s 4.0 and 4.5 mm (on film also at
+   5.0, on rough also at 3.5). At s 3.5 film lacks 0.27 mm (rest). At s 5.0 rough is red on the other side: the line stands 3.27 mm
+   (scowl) and 3.14 mm (smile) from the lower lip, over the radius of 3.00; film there stands at 2.97 mm (scowl and smile). So by
+   this grid of 0.5 mm the lay that turns row 719 on both files begins somewhere over 3.5 and at or under 4.0 mm, and ends
+   somewhere at or over 4.5 and under 5.0 mm. Margins at s 4.0: film +0.07 mm (smile), +0.15 mm (rest); rough +0.27 mm (rest).
+   ARITHMETIC: 4.0 mm along the unit is (1.84, 1.24, 3.32) mm on film and (2.35, 1.42, 2.91) mm on rough.
+   Places between 3.5 and 4.0 mm: NOT SUMMED, UNKNOWN.
+
+5. WHAT THAT LAY COSTS, by the same print, at s 4.0 and 4.5:
+   - Row 585 (its window -0.3 to +0.5 mm) is red on film at every g of 0 to 2: +0.84 at (4.0, 0.0) and +1.20 at (4.5, 0.0), the
+     stick too far off the lower jaw. On rough it holds at (4.0, 0.0), (4.0, 0.5), (4.5, 0.0). Rows 719 and 585 turn together on
+     both files at NO pair of either pair sum (30 pairs and 35 pairs; the pair (2.0, 2.0) is in both); in the second sum on rough alone
+     at 6 pairs and on film alone at none.
+   - Row 665 is red at every step and pair of the four sums on both files. Row 596 is red on film at every step and pair of them.
+   - Row 540: the laugh's and rest's lengths outside the lips are outside their give at s = 0 and at every pair; the lay adds to
+     them (the laugh's on film 0.3770 at s 0, 0.3981 at s 4.0; ARITHMETIC: F2's 56.4/185 with its give of 0.06 ends at 0.3649).
+     Film sideEye's length is outside at every s from 2.0 to 5.0, rough scowl's from s 3.5.
+   - P2 holds on both files at no pair with s 4.0 or 4.5.
+
+6. THE ANSWER.
+   (a) Within the lay and ride first granted (lay 0 to 2 mm, ride 0 to 6 mm): no move of the toothpick as it is made turns row 719.
+   (b) In the reading past 2 mm a lay of 4.0 to 4.5 mm along the same unit turns row 719 on both files, with the margins of 4, and
+       leaves film's row 585 red at every ride of 0 to 2 mm, and rows 665, 596 (film) and 540 red as before or further.
+   (c) Whether a ride LOWERED (g under 0) brings film's row 585 back into its window at such a lay without taking rough's out is
+       NOT SUMMED, UNKNOWN. ARITHMETIC from the print's steps at s 4.0: film's would enter from about g -0.7 down, rough's would
+       leave under about g -0.9. Asked of the lead in Report 402 in one line; not run.
+   (d) ARITHMETIC, no sum: a thinner stick does not part rows 719 and 585, since both read a distance less the same radius; only
+       the ride moves row 585 and leaves row 719. A thinner stick also meets row 540's thickness, which is the radius times a
+       share over the mouth's width (read in the tool's text): on film the scowl's thickness leaves its give under about 2.46 mm
+       of radius, the laugh's under about 2.45 mm.
+   (e) For rows 665, 596 on film and row 540's lengths no lay and no ride summed turns them. For those something other than the
+       lay and the ride would have to change. Which change would do it is NOT SUMMED, UNKNOWN; the read that names what hides the
+       inner end for row 665 stays on paper under B6911 (3).
+
+7. WHAT OTHER THAN THE LAY AND THE RIDE COULD CHANGE, AND WHOSE FILES.
+   - The stick's own make (its length, its radius, its turn about its place) and the lower lip's skin and shapes: in the two head
+     files, public/assets/men/vince-head.film.glb and vince-head.rough.glb, made by the tools under pipeline/heads/vince/. The make
+     is the head's builder's work (STATED by the lead's brief to me); the placed pair is the game's until the lead places another
+     (STATED, B5779 (4)). A turn of the stick and a shorter stick: NOT SUMMED, UNKNOWN.
+   - The faces' weights (what the lower lip does in rest, scowl, sideEye, smile and the laugh): pipeline/heads/vince/presets.json,
+     the faces' owner's (STATED, B5946 (4)); I change none of it.
+   - OWN_POSE.Vince and the laugh's mix: src/faces, the faces' owner's (STATED by the lead's rulings); untouched by me.
+   - The mouth's inside: the mouth's inside builder's (STATED by the brief's rule (i)); which files of his bear on row 665 is
+     UNKNOWN to me.
+   - The rows' own text (4 mm past the lips, the greatest ring's radius, row 585's window, F2's numbers and gives): bars in
+     tests/faces.head.vince.test.ts, the lead's; no bar is reworded and I propose none.
+
+8. WHAT STANDS. Row 540 NOT MET. K7 NOT RUN. The NOT MET list as the lead holds it, unchanged. No toothpick is made; a make or a
+   draw needs the lead's word.
