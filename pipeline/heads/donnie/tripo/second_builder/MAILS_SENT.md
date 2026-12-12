@@ -274,3 +274,16 @@ MISSES
 3. Order missed a seventh time; no number wrong.
 Next: the two frames, by shape, on paper. Mail 7:06 PM.
 ```
+
+## Mail to /root, 7:05 PM MT Dec 11, 148 words, TO SEND
+
+```
+7:05 PM MT. Disk 3,072 MB. Tip a4b87375b.
+MISSES
+1. Forecasts: 81 of 354 fell, 4 not judged (the (4) paper). Since 6:42 PM: BS3 to BS5, EF1, EF2, ES4.
+2. BS3 to BS5: by sum, no file, a row on every shape, at E1.10 frame 32 and G3.07 frame 187: 68 and 74 of 799 further off by over 10 degrees; largest 86.5 to 145.0, 91.6 to 143.0 (b6437/b6635_off_by_point_by_sum_rows_none_against_rows_all_at_the_whole_frame_for_viseme_*).
+FOUND, every frame of Donnie's 170 line files, 29,126 that move the lips' box; not read against his records, none of his reads a frame:
+Scratch 13409779 against ecafd11e (b6437/b6635_off_by_point_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json): fewer over 10 in 23,268; more in 1,846; 15 or more further off in 4,494.
+A row on every shape, by sum (b6437/b6635_off_by_point_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json): fewer in 27,077; more in 281; 15 or more further off in 6,241.
+Next: where the further-off points lie, over the frames. Mail 7:31 PM.
+```
