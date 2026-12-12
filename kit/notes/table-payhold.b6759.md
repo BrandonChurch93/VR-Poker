@@ -3623,3 +3623,40 @@ NOT MADE, by the stop: film call on 0743e0b4; rough ante and call on 0743e0b4; a
 seed 1987: his call's top up, rough, and what beff21c1 draws there are NOT READ.
 The joined line's bars are not moved by this read. No picture. Nothing named, offered or laid; no src or test of
 record changed.
+
+### 45.39 (B7156 (1), (2)): FORECAST, written again, for the seven starts not made; pushed before the first
+ORDER (the lead's): on scratch beff21c1c6895f294c3d42f2dff8f68832440f41 film ante, film call, rough ante, rough
+call; then on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 film call, rough ante, rough call. One at a time, each
+read before the next; c6.sh with the untracked probe tests/zz_padpts4.test.ts (unchanged, taken out after), seed
+1987, Vince, ticks 68,305 to 68,340 (ante) and 93,673 to 93,708 (call); read by rd.sh (padrow3.py, and road2.py
+or road2r.py as the second road). Bounds as they stand: film ante 135 s (forecast 97 to 108), film call 182 s
+(146), rough ante 122 s (98), rough call 165 s (132).
+By B7156 (2), for these seven alone: a line that falls is written as fallen and the next start goes on. I stop
+and mail only if a start does not exit 0, runs past its bound, leaves a status line after the probe is taken
+out, or / is under 1,640 MB before a start (1,600 at any time).
+FORECAST on scratch beff21c1 (the idle is ticks 68,305 to 68,311 and 93,673 to 93,679):
+(h) each: exit 0, 1 passed, inside its bound.
+(i) the top ups are drawn on ticks 68,312 to 68,335 and 93,680 to 93,703, steps 0 to 5. 8 in 10.
+(j) steps 0 to 5 of each top up, both tiers: 0 points under the table's FLAT top inside the 600 mm edge and 0
+    under the rail's DRAWN face. 7 in 10.
+(j2) the idle is NOT risen there by file (the rise is called in his top up and on a push's way home): before his
+    ante on film 2 points under the FLAT top (1.7 mm) and 2 under the DRAWN face (0.3 mm), as on 0743e0b4; on
+    rough 0 to 2 by each count; before his call 0 to 4 by each count on either tier (not known to me).
+(k) hand_R on the first tick of steps 1, 2, 3 stands within 2.5 mm of where it stands on seed 3 on this commit:
+    film +91.9, +115.6, +128.2 mm over 740.0; rough +90.1, +115.4, +127.7 mm.
+(l) the wrist's longest step on the ticks read is 60.0 mm or under; by sum about 56 mm before his ante. 8 in 10.
+FORECAST on 0743e0b4 (film call, rough ante, rough call):
+(a) each: exit 0, 1 passed, inside its bound.
+(b) the same ticks and steps as (i).
+(c) hand_R on steps 1, 2, 3: +80.0, +94.4, +109.9 mm (ante) and +80.9, +95.5, +111.2 mm (call), within 0.5 mm.
+(d) under the FLAT top inside 600 mm on steps 1 / 2 / 3, on all 12 ticks: film call 50 to 120 / 130 to 190 /
+    35 to 75 of 450, deepest 9.0 to 12.5 / 17.5 to 21.0 / 14.5 to 18.0 mm; rough ante 30 to 60 / 60 to 110 /
+    20 to 45 of 229, deepest 9.5 to 11.5 / 18.5 to 20.2 / 15.5 to 17.3 mm; rough call 20 to 60 / 55 to 110 /
+    15 to 45 of 229, deepest 8.0 to 12.5 / 16.5 to 21.0 / 13.5 to 18.0 mm.
+(e) under the rail's DRAWN face: more than 0 points on 12 of 12 ticks of steps 1 to 3 on film, on 8 to 12 on rough.
+(f) step 0: 0 to 2 points under the FLAT top, 1.5 mm at the deepest, 0 under the DRAWN face; steps 4 and 5: 0 by
+    both counts. The idle: before his ante on rough 0 to 2 points by each count (film: 2 and 2); before his call
+    0 to 4 by each count (not known to me).
+(g) the wrist's longest step on the ticks read: 53.0 mm (ante) and 52.4 mm (call), within 0.5 mm; none over 60.0.
+These reads move no bar; a read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src
+or test of record changed.
