@@ -1,0 +1,20 @@
+T3 seed 1987: PUSH lines 244 in the trial's print, 244 in P's; byte for byte the same: True; differing lines 0
+T3 seed 2: PUSH lines 132 in the trial's print, 132 in P's; byte for byte the same: True; differing lines 0
+T3 seed 1: PUSH lines 194 in the trial's print, 194 in P's; byte for byte the same: True; differing lines 0
+B6614T seed 1987: the game says a top up on 5 ticks (Donnie 38867, Sal 63131, Vince 68311, Sal 81752, Vince 93678); stacks of a top up at Vince's or Donnie's seat 53
+B6614T seed 2: the game says a top up on 1 ticks (Donnie 47383); stacks of a top up at Vince's or Donnie's seat 18
+B6614T seed 1: the game says a top up on 2 ticks (Vince 28097, Donnie 33399); stacks of a top up at Vince's or Donnie's seat 32
+TOPUP seed 1 Donnie first 33400: 16 stacks (nth 4 to 19 of 20); the giver's steps on 0; alone on 0; no answer on every tick read on 16; rides over 0 ticks on 0; action(s): "" since -1 until -1 written -1; longest drawn step 0.0 mm
+TOPUP seed 1 Vince first 28098: 16 stacks (nth 4 to 19 of 20); the giver's steps on 0; alone on 16; no answer on every tick read on 0; rides over 0 ticks on 0; action(s): "top up" since 28100 until 28204 written 28100; longest drawn step 38.5 mm
+TOPUP seed 2 Donnie first 47384: 18 stacks (nth 2 to 19 of 20); the giver's steps on 0; alone on 0; no answer on every tick read on 18; rides over 0 ticks on 0; action(s): "" since -1 until -1 written -1; longest drawn step 0.0 mm
+TOPUP seed 1987 Donnie first 38868: 16 stacks (nth 4 to 19 of 20); the giver's steps on 0; alone on 0; no answer on every tick read on 16; rides over 0 ticks on 0; action(s): "" since -1 until -1 written -1; longest drawn step 0.0 mm
+TOPUP seed 1987 Vince first 68312: 19 stacks (nth 1 to 19 of 20); the giver's steps on 0; alone on 0; no answer on every tick read on 19; rides over 0 ticks on 0; action(s): "" since -1 until -1 written -1; longest drawn step 0.0 mm
+TOPUP seed 1987 Vince first 93679: 18 stacks (nth 2 to 19 of 20); the giver's steps on 0; alone on 18; no answer on every tick read on 0; rides over 0 ticks on 0; action(s): "top up" since 93680 until 93784 written 93680; longest drawn step 38.6 mm
+T4: top-up stacks read 103; given the trial's steps 0
+✓ |unit| tests/zz_b6614_t.test.ts (3 tests) 429827ms
+✓ seed 1987, the whole night  180996ms
+✓ seed 2, the whole night  102817ms
+✓ seed 1, the whole night  146012ms
+Test Files  1 passed (1)
+Tests  3 passed (3)
+Duration  433.37s (transform 2.54s, setup 0ms, import 3.25s, tests 429.83s, environment 0ms)
