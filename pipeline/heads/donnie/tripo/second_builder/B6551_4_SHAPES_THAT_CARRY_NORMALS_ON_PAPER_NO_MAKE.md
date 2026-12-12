@@ -4311,3 +4311,55 @@ lips' box of 799:
   off on the scratch by over 10 degrees.
 - YF4: at 10 or more of the 14 the scratch's count is under
   150 below ecafd11e's.
+
+## Each viseme at the files' own weights: the read (6:36 PM MT). YF2 FELL; YF1, YF3, YF4 held
+
+His reader not changed, my reader of 942c80bc8 not changed;
+forecast at ed1ce88da before the runs; both files read back
+after (ecafd11e, 13409779). Records, 14 of each: b6437/b6635_
+his_reader_shape_normals_at_viseme_*_at_the_files_weights_on_
+{film_ecafd11e,scratch_film_13409779}.json and b6437/b6635_
+off_by_point_film_ecafd11e_against_scratch_13409779_at_
+viseme_*_at_the_files_weights.json. Read against his records:
+the reader is his; no record of his holds these faces. The
+table is laid from the records by a line of my own, NOT a
+committed reader. TWO GREATESTS, NOT ONE FRAME; not what the
+page draws; TIER film; NOT FITTED; a read on the scratch film
+calls nothing MET and places nothing. Lips' box of 799:
+| viseme | its weight | jawOpen | over 10 deg off, ecafd11e | over 10 deg off, scratch | further off on the scratch by over 10 deg | largest, ecafd11e | largest, scratch | the viseme alone at 1, ecafd11e | with jawOpen 0.749, ecafd11e |
+|---|---|---|---|---|---|---|---|---|---|
+| viseme_PP | 1.0 | 0.1945 | 292 | 254 | 7 | 152.0 | 151.1 | 251 | 589 |
+| viseme_FF | 1.0 | 0.158 | 226 | 247 | 0 | 98.4 | 101.1 | 237 | 507 |
+| viseme_TH | 0.851 | 0.2115 | 395 | 326 | 2 | 138.9 | 138.9 | 364 | 630 |
+| viseme_DD | 0.851 | 0.2115 | 228 | 169 | 0 | 128.1 | 117.1 | 202 | 538 |
+| viseme_kk | 0.851 | 0.2115 | 356 | 299 | 0 | 126.0 | 126.8 | 330 | 625 |
+| viseme_CH | 0.851 | 0.2504 | 602 | 586 | 1 | 148.4 | 154.8 | 629 | 693 |
+| viseme_SS | 0.851 | 0.2115 | 423 | 357 | 2 | 167.8 | 163.9 | 436 | 643 |
+| viseme_nn | 0.851 | 0.2115 | 185 | 95 | 0 | 132.9 | 124.8 | 101 | 537 |
+| viseme_RR | 1.0 | 0.2115 | 562 | 534 | 0 | 156.2 | 158.4 | 542 | 664 |
+| viseme_aa | 1.0 | 0.1045 | 563 | 533 | 0 | 170.3 | 175.1 | 535 | 690 |
+| viseme_E | 1.0 | 0.1507 | 515 | 488 | 1 | 160.9 | 154.2 | 484 | 668 |
+| viseme_I | 1.0 | 0.1848 | 536 | 513 | 1 | 145.1 | 143.7 | 522 | 673 |
+| viseme_O | 1.0 | 0.0973 | 651 | 639 | 0 | 159.5 | 161.3 | 647 | 718 |
+| viseme_U | 1.0 | 0.1726 | 642 | 639 | 0 | 167.8 | 168.9 | 647 | 683 |
+- YF1 held: at 10 of the 14 ecafd11e's count stands over the
+  viseme's alone at 1 and under its count with jawOpen 0.749;
+  not at viseme_FF, CH, SS and U (under the alone count).
+- YF2 FELL, A RED I DID NOT FORECAST: at viseme_FF the scratch
+  reads MORE points over 10 degrees off than ecafd11e: 247
+  against 226. At the other 13 it reads fewer.
+- YF3 held: at all 14 under 15 points read further off on the
+  scratch by over 10 degrees (0 to 7).
+- YF4 held: at all 14 the scratch's count is under 150 below
+  ecafd11e's (21 over at viseme_FF; 3 to 90 under at the
+  rest).
+Outside the box the two files read the same count at each.
+So at the weights the files hold, the scratch's rows (on 9 of
+the laugh's shapes, none on a viseme) change the box's count
+by 3 to 90 points, and at viseme_FF raise it by 21. With
+jawOpen 0.749, MY CHOICE, they lowered it by 32 to 437.
+Forecasts in all: 326 cells, 73 not held, 4 not judged.
+A miss of order, a sixth time (6:36 PM MT): "by 32 to 437" just
+above was subtracted by hand from an older print and written;
+a tool counted it after, in the same command: 32 and 437, the
+same. Not pushed before this note.

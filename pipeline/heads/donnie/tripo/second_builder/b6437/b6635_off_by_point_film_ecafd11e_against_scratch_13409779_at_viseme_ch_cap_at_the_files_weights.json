@@ -1,0 +1,292 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/off_by_point_on_two_files_with_his_arithmetic.py",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "hisRecord": "b6635_his_reader_shape_normals_at_viseme_ch_cap_at_the_files_weights_on_film_ecafd11e.json"
+ },
+ "b": {
+  "file": "donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6",
+  "hisRecord": "b6635_his_reader_shape_normals_at_viseme_ch_cap_at_the_files_weights_on_scratch_film_13409779.json"
+ },
+ "face": "viseme_CH 0.851 with jawOpen 0.2504",
+ "shapes": {
+  "viseme_CH": 0.851,
+  "jawOpen": 0.2504
+ },
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "selfCheck": {
+  "hisOver10InTheBoxOnA": 602,
+  "hisOver10InTheBoxOnB": 586,
+  "hisLargestInTheBoxOnA": 148.4,
+  "hisLargestInTheBoxOnB": 154.8,
+  "hisOver10AllOnA": 1518,
+  "hisOver10AllOnB": 1502
+ },
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 6550,
+  "over10OnA": 1518,
+  "over10OnB": 1502,
+  "over10OnBAndNotOnA": 26,
+  "over10OnAAndNotOnB": 42,
+  "over10OnBoth": 1476,
+  "furtherOffOnBByOver0.01Deg": 200,
+  "furtherOffOnBByOver1Deg": 139,
+  "furtherOffOnBByOver5Deg": 24,
+  "furtherOffOnBByOver10Deg": 1,
+  "furtherOffOnBByOver20Deg": 0,
+  "nearerOnBByOver0.01Deg": 531,
+  "nearerOnBByOver1Deg": 464,
+  "nearerOnBByOver5Deg": 120,
+  "nearerOnBByOver10Deg": 19,
+  "nearerOnBByOver20Deg": 0,
+  "withinAHundredthOfADeg": 5819,
+  "largestOffOnA": 171.2,
+  "largestOffOnB": 171.2,
+  "greatestGainOnBDeg": 12.2,
+  "greatestLossOnBDeg": -19.0,
+  "pointOfLargestOffOnB": {
+   "point": 4268,
+   "restMm": [
+    -0.6,
+    -60.59,
+    38.77
+   ],
+   "offOnA": 171.2,
+   "offOnB": 171.2
+  },
+  "pointOfGreatestGainOnB": {
+   "point": 1838,
+   "restMm": [
+    -26.54,
+    -90.13,
+    23.24
+   ],
+   "offOnA": 21.1,
+   "offOnB": 33.3
+  }
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 799,
+  "over10OnA": 602,
+  "over10OnB": 586,
+  "over10OnBAndNotOnA": 26,
+  "over10OnAAndNotOnB": 42,
+  "over10OnBoth": 560,
+  "furtherOffOnBByOver0.01Deg": 200,
+  "furtherOffOnBByOver1Deg": 139,
+  "furtherOffOnBByOver5Deg": 24,
+  "furtherOffOnBByOver10Deg": 1,
+  "furtherOffOnBByOver20Deg": 0,
+  "nearerOnBByOver0.01Deg": 531,
+  "nearerOnBByOver1Deg": 464,
+  "nearerOnBByOver5Deg": 120,
+  "nearerOnBByOver10Deg": 19,
+  "nearerOnBByOver20Deg": 0,
+  "withinAHundredthOfADeg": 68,
+  "largestOffOnA": 148.4,
+  "largestOffOnB": 154.8,
+  "greatestGainOnBDeg": 12.2,
+  "greatestLossOnBDeg": -19.0,
+  "pointOfLargestOffOnB": {
+   "point": 8549,
+   "restMm": [
+    -28.56,
+    -90.1,
+    20.65
+   ],
+   "offOnA": 147.3,
+   "offOnB": 154.8
+  },
+  "pointOfGreatestGainOnB": {
+   "point": 1838,
+   "restMm": [
+    -26.54,
+    -90.13,
+    23.24
+   ],
+   "offOnA": 21.1,
+   "offOnB": 33.3
+  }
+ },
+ "outsideTheBox": {
+  "pointsTheFaceMoves": 5751,
+  "over10OnA": 916,
+  "over10OnB": 916,
+  "over10OnBAndNotOnA": 0,
+  "over10OnAAndNotOnB": 0,
+  "over10OnBoth": 916,
+  "furtherOffOnBByOver0.01Deg": 0,
+  "furtherOffOnBByOver1Deg": 0,
+  "furtherOffOnBByOver5Deg": 0,
+  "furtherOffOnBByOver10Deg": 0,
+  "furtherOffOnBByOver20Deg": 0,
+  "nearerOnBByOver0.01Deg": 0,
+  "nearerOnBByOver1Deg": 0,
+  "nearerOnBByOver5Deg": 0,
+  "nearerOnBByOver10Deg": 0,
+  "nearerOnBByOver20Deg": 0,
+  "withinAHundredthOfADeg": 5751,
+  "largestOffOnA": 171.2,
+  "largestOffOnB": 171.2,
+  "greatestGainOnBDeg": 0.0,
+  "greatestLossOnBDeg": 0.0,
+  "pointOfLargestOffOnB": {
+   "point": 4268,
+   "restMm": [
+    -0.6,
+    -60.59,
+    38.77
+   ],
+   "offOnA": 171.2,
+   "offOnB": 171.2
+  },
+  "pointOfGreatestGainOnB": {
+   "point": 0,
+   "restMm": [
+    -7.43,
+    -147.23,
+    23.64
+   ],
+   "offOnA": 19.8,
+   "offOnB": 19.8
+  }
+ },
+ "ends": {
+  "-40,-100,-20,-78": {
+   "pointsTheFaceMoves": 182,
+   "over10OnA": 134,
+   "over10OnB": 146,
+   "over10OnBAndNotOnA": 15,
+   "over10OnAAndNotOnB": 3,
+   "over10OnBoth": 131,
+   "furtherOffOnBByOver0.01Deg": 57,
+   "furtherOffOnBByOver1Deg": 42,
+   "furtherOffOnBByOver5Deg": 12,
+   "furtherOffOnBByOver10Deg": 1,
+   "furtherOffOnBByOver20Deg": 0,
+   "nearerOnBByOver0.01Deg": 110,
+   "nearerOnBByOver1Deg": 97,
+   "nearerOnBByOver5Deg": 21,
+   "nearerOnBByOver10Deg": 9,
+   "nearerOnBByOver20Deg": 0,
+   "withinAHundredthOfADeg": 15,
+   "largestOffOnA": 148.4,
+   "largestOffOnB": 154.8,
+   "greatestGainOnBDeg": 12.2,
+   "greatestLossOnBDeg": -17.6,
+   "pointOfLargestOffOnB": {
+    "point": 8549,
+    "restMm": [
+     -28.56,
+     -90.1,
+     20.65
+    ],
+    "offOnA": 147.3,
+    "offOnB": 154.8
+   },
+   "pointOfGreatestGainOnB": {
+    "point": 1838,
+    "restMm": [
+     -26.54,
+     -90.13,
+     23.24
+    ],
+    "offOnA": 21.1,
+    "offOnB": 33.3
+   }
+  },
+  "20,-100,40,-78": {
+   "pointsTheFaceMoves": 165,
+   "over10OnA": 114,
+   "over10OnB": 108,
+   "over10OnBAndNotOnA": 0,
+   "over10OnAAndNotOnB": 6,
+   "over10OnBoth": 108,
+   "furtherOffOnBByOver0.01Deg": 40,
+   "furtherOffOnBByOver1Deg": 23,
+   "furtherOffOnBByOver5Deg": 9,
+   "furtherOffOnBByOver10Deg": 0,
+   "furtherOffOnBByOver20Deg": 0,
+   "nearerOnBByOver0.01Deg": 119,
+   "nearerOnBByOver1Deg": 105,
+   "nearerOnBByOver5Deg": 42,
+   "nearerOnBByOver10Deg": 9,
+   "nearerOnBByOver20Deg": 0,
+   "withinAHundredthOfADeg": 6,
+   "largestOffOnA": 104.9,
+   "largestOffOnB": 103.3,
+   "greatestGainOnBDeg": 9.8,
+   "greatestLossOnBDeg": -19.0,
+   "pointOfLargestOffOnB": {
+    "point": 1978,
+    "restMm": [
+     36.45,
+     -91.43,
+     16.3
+    ],
+    "offOnA": 104.9,
+    "offOnB": 103.3
+   },
+   "pointOfGreatestGainOnB": {
+    "point": 3383,
+    "restMm": [
+     25.54,
+     -88.81,
+     25.85
+    ],
+    "offOnA": 28.5,
+    "offOnB": 38.3
+   }
+  }
+ },
+ "inTheBoxAndInNoEnd": {
+  "pointsTheFaceMoves": 452,
+  "over10OnA": 354,
+  "over10OnB": 332,
+  "over10OnBAndNotOnA": 11,
+  "over10OnAAndNotOnB": 33,
+  "over10OnBoth": 321,
+  "furtherOffOnBByOver0.01Deg": 103,
+  "furtherOffOnBByOver1Deg": 74,
+  "furtherOffOnBByOver5Deg": 3,
+  "furtherOffOnBByOver10Deg": 0,
+  "furtherOffOnBByOver20Deg": 0,
+  "nearerOnBByOver0.01Deg": 302,
+  "nearerOnBByOver1Deg": 262,
+  "nearerOnBByOver5Deg": 57,
+  "nearerOnBByOver10Deg": 1,
+  "nearerOnBByOver20Deg": 0,
+  "withinAHundredthOfADeg": 47,
+  "largestOffOnA": 62.5,
+  "largestOffOnB": 61.3,
+  "greatestGainOnBDeg": 8.3,
+  "greatestLossOnBDeg": -11.0,
+  "pointOfLargestOffOnB": {
+   "point": 1471,
+   "restMm": [
+    -40.89,
+    -91.92,
+    12.81
+   ],
+   "offOnA": 62.5,
+   "offOnB": 61.3
+  },
+  "pointOfGreatestGainOnB": {
+   "point": 3835,
+   "restMm": [
+    18.48,
+    -87.66,
+    29.45
+   ],
+   "offOnA": 27.3,
+   "offOnB": 35.5
+  }
+ }
+}
