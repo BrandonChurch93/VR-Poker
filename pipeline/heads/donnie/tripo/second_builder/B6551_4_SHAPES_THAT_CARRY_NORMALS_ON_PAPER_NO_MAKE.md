@@ -6293,3 +6293,18 @@ visemes_weight_film_ecafd11e_against_scratch_13409779_join_0743e0b4e
   under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
   files): none names the scratch. Why: NOT READ; no cause supposed.
 - Tally: 432 cells, 105 not held, 4 not judged.
+
+### Forecast NV, written 9:53 PM MT before the run (reader NOT TRIED)
+
+Reader shapes_that_stand_in_the_frames_with_the_smile_on_and_no_
+viseme_over_every_frame.py, film ecafd11e against scratch 13409779,
+no row left out, join 0743e0b4e. Out: b6437/b6729_shapes_in_the_
+frames_with_the_smile_on_and_no_viseme_film_ecafd11e_against_
+scratch_13409779_join_0743e0b4e.json.
+
+- NV1 (a CHECK against the WB record b6437/b6729_frames_by_the_
+  smiles_weight_and_the_visemes_weight...json): 2,768 such frames;
+  230 with 15 or more further off; 6,038 further-off point-frames.
+- NV2 (a GUESS): one shape that carries no row on the scratch
+  stands in over 90 in 100 of the 230 and in under half of the such
+  frames with none further off.

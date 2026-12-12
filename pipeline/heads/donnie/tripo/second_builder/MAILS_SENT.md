@@ -387,3 +387,4 @@ Same file: smile byte 0: 0 of 14,475 frames hold 15+ further off; smile 65-128 w
 b6437/b6729_one_table...nine_rows...md, arithmetic, no file made: smile rows alone 7,044,284 points over 10, 2,472 frames 15+; cheekSquint rows alone 7,889,698, 345.
 Why: NOT READ. Nothing MET.
 Next: which shapes stand in those 2,768 frames, by file. Mail 10:18 PM.
+SENT 9:53 PM MT Dec 11 (the words above, 143 by wc -w).
