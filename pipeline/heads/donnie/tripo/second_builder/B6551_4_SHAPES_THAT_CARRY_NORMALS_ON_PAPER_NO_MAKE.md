@@ -3781,3 +3781,48 @@ TIER film; NOT FITTED; no draw. Forecast:
   the box by that record (viseme_aa: 686 rows).
 - VA3: by sum with the viseme's own rows, each of the 15:
   under 10 points of the box over 10 degrees off.
+
+## Each viseme alone at weight 1: the read (6:21 PM MT). VA1, VA2, VA3 held
+
+His reader not changed; my reader by sum of 45b5fd76c not
+changed; forecast at 31c815af9 before the runs; ecafd11e read
+back after (no file made). Records, 15 of each: b6437/b6635_
+his_reader_shape_normals_at_viseme_*_alone_at_1_on_film_
+ecafd11e.json and b6437/b6635_shaded_normal_by_sum_at_viseme_
+*_alone_at_1_film_ecafd11e_rows_in_that_viseme.json (a name
+with capitals is written in small letters with _cap). Read
+against his records: the reader is his; no record of his holds
+a viseme alone on the film. The table is laid from the records
+by a line of my own, NOT a committed reader. TIER film; NOT
+FITTED; not a draw; no px read.
+| viseme alone at 1 | points of the lips' box it moves | over 10 deg off as the file stands (his reader) | largest in the box, deg | its rows in the box by my b6551 record; the over-10 count in 100 of them | rows given in memory, all of the skin | over 10 deg off in the box with them (by sum) | largest in the box with them |
+|---|---|---|---|---|---|---|---|
+| viseme_sil | 0 | 0 | None | not in that record | 0 | 0 | None |
+| viseme_PP | 799 | 251 | 158.5 | 511; 49.1 | 1,171 | 0 | 5.0 |
+| viseme_FF | 799 | 237 | 99.1 | 461; 51.4 | 1,281 | 0 | 5.0 |
+| viseme_TH | 799 | 364 | 152.4 | 570; 63.9 | 1,619 | 0 | 5.0 |
+| viseme_DD | 799 | 202 | 133.9 | 418; 48.3 | 1,180 | 0 | 5.0 |
+| viseme_kk | 797 | 330 | 131.9 | 484; 68.2 | 1,205 | 0 | 5.0 |
+| viseme_CH | 799 | 629 | 158.8 | 735; 85.6 | 2,338 | 0 | 5.0 |
+| viseme_SS | 799 | 436 | 145.4 | 692; 63.0 | 1,880 | 0 | 5.0 |
+| viseme_nn | 799 | 101 | 133.4 | 270; 37.4 | 579 | 0 | 5.0 |
+| viseme_RR | 799 | 542 | 150.9 | 697; 77.8 | 2,102 | 0 | 5.0 |
+| viseme_aa | 796 | 535 | 174.2 | 686; 78.0 | 2,465 | 0 | 5.0 |
+| viseme_E | 799 | 484 | 162.1 | 687; 70.5 | 2,218 | 0 | 5.0 |
+| viseme_I | 799 | 522 | 145.4 | 726; 71.9 | 2,224 | 0 | 4.9 |
+| viseme_O | 799 | 647 | 160.3 | 750; 86.3 | 2,656 | 0 | 4.9 |
+| viseme_U | 799 | 647 | 168.1 | 746; 86.7 | 2,694 | 0 | 5.0 |
+- VA1 held: viseme_sil moves no point of the box.
+- VA2 held: the 14 read 37.4 to 86.7 in 100 of their rows in
+  the box (viseme_nn the least, viseme_U the most).
+- VA3 held: with its own rows each of the 15 reads 0 points of
+  the box over 10 degrees off; the largest left is 5.0, the
+  rule's own threshold (a point turned 5 degrees or less gets
+  no row).
+So as the file stands each speaking viseme alone leaves 101
+(viseme_nn) to 647 (viseme_O, viseme_U) of the box's points
+over 10 degrees off, and on paper its own rows take each to 0.
+What the page lays under a viseme beside it (the jaw) is not
+read but for viseme_aa. This calls nothing MET; nothing said
+of how it looks; nothing made.
+Forecasts in all: 302 cells, 72 not held, 3 not judged.
