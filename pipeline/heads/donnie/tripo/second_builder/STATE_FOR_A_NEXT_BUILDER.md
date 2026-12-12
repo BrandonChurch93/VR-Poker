@@ -3106,3 +3106,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   mail. No pick is made.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Next mail by 7:30 AM (B7011).
+
+## Note of 7:18 AM MT Dec 12
+
+- Mail of 7:16 AM (149 words; read NZ beside the 7:12 line) sent.
+- Forecast OA and its reader pushed first (c83db6036). ONE start
+  is RUNNING since 7:17 AM: /dev/shm/s1/oa.sh, log
+  /dev/shm/s1/oa.log, bound 25 minutes (ends by 7:42 AM at the
+  latest); disk / at its start 2,981 MB. Its last log line
+  "bound-or-end N" says how it ended; its two records go to
+  b6437/b6945_the_off_parted_by_the_greatest_weight_*.
+- Next: read OA in the B6551 paper, item 209 in the table, mail
+  by 7:40 AM.
