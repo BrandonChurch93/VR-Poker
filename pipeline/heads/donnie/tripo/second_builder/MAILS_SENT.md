@@ -723,3 +723,5 @@ Rough 0ede6f9a: 318,406, 5.665; 178,685, 4.036; 174,884, 4.918.
 Not better everywhere: film at 7 rows or more, mean off 11.593 against scaled's 11.205. Mean weights came from the same line files. A sum in memory; no plan.
 Why: NOT READ. Nothing MET. Item 202.
 Next: forecast, one start. Mail 6:55 AM.
+
+SENT 6:17 AM MT Dec 12 (the words above, 149 by wc -w).
