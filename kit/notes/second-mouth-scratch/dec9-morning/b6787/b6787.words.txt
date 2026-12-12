@@ -1,0 +1,31 @@
+B6787 words, written before either run. The second mouth's builder. Dec 11.
+The clock of this file's push is the push line's own (a clock read by the push tool); none is written here.
+
+WHAT RUNS, one at a time, by file, no draw, no make, no trace, no delete, no fetch, no src line:
+(1) c160.py: c156's sum again with the trial film's OWN normals (stored NORMAL + NORMAL steps times the still's weights).
+(2) c161.sh: the 71 names of c159's print by git hash-object and git cat-file -e in my clone's store.
+
+READ BEFORE THE WORDS (my own tools' files and the kept logs, by grep): c140's log holds 0 lines that carry weights; c124's
+log holds 6. So c140's log does not say which face its still sets. c160 TAKES c124's weights (the same row's still, "laugh's
+peak" by the row's title) and says so. That is a taking, not a read.
+
+FORECAST for (1), one in two, small ground:
+ J1. The control G1 holds (as in c156).
+ J2. The trial's head has the base's points, triangles and places at the still (c145 said its places are the base's).
+ J3. At the +x end's 7 skin px, of the px where the page moves 3 Lum or more between the base and the trial:
+     the sum alone goes the page's way on at least half; with FELT at its most on at least 5; mean miss with FELT at its
+     most under 12 Lum and less than the sum alone's.
+ J4. The trial's own normal stands within 10 degrees of c125's turned at 4 or more of the 7 px.
+WHAT WOULD SPEAK AGAINST FELT AS THE WAY (said before the run):
+ - with FELT at its most FEWER px go the page's way than by the sum alone; or
+ - the felt share by itself goes the other way from the page at more than half of the px that move; or
+ - with FELT at its most 3 or fewer of the px that move go the page's way; or
+ - the 7 px hold no point with a step (then the trial's normals there are the base's and the sum can say nothing of the page's fall).
+What it cannot say whatever it prints: size (hfShadow and the lamp's level are at their most); the face of c140's still.
+
+FORECAST for (2), one in two: of the 71, on a pushed history 40 or more; in the store on no pushed history under 10; in no
+store 20 or more. Ground: 49 of the 71 hold a path the tip holds with other bytes, so many are likely older or newer versions
+that some branch of the 416 remote names of my clone holds; my clone is sparse and may be shallow, so a blob on origin can
+still be "in no store" here. "In no store" is of MY clone only; it does not say the bytes are on no branch at origin.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
