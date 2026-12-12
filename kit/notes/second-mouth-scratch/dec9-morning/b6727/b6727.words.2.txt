@@ -1,0 +1,22 @@
+B6727 WORDS 2, the second mouth's builder, written before the read. Clock last read 8:40:51 PM MT Dec 11 (Mail 506's clock read).
+
+WHY: c142.py read the loop rows' places from its first argument, the base film, on all three runs (Mail 506, M1 to M3). The six rows of the trial, of bk1
+ and of eb1 have not been read from their own files.
+
+WHAT RUNS (a read by file; no draw, no make; writes nothing; one process)
+ python3 -B c143.py 30 /tmp/h6640/head.scratch.glb 12493:1846,12494:7688,12495:7689,12496:2158,12497:2111,12498:2227 81 /tmp/s113/base.film.glb
+   /tmp/l11/s6650.film.glb /tmp/l11/bk1.film.glb /tmp/l11/eb1.film.glb > c143.out
+ The pairs are the six rows and the input rows c142.py named for them (on the base film). 81 is the report's lipLoop points.
+ The input head is the scratch head; the base film was made from the base head. If the two heads' places differ, line (a) on the base says so.
+
+FORECAST
+ Q1. Base film: the six rows stand 0.000, 0.000, -2.000 mm from the named input rows (c142's print again, by another tool). Nine in ten.
+ Q2. The trial (s6650): the same six steps, -2.000 mm in z; 0 loop rows off the base film's same row. Four in five.
+ Q3. bk1 (rings.backMm 1.0): the six rows at -2.000 mm still; 0 loop rows off the base's; some rows that are not loop rows off the base's (the first ring, 18 points by the report). Three in four.
+ Q4. eb1 (edgeBack.film mm 1.0): the six rows at 0.000, 0.000, -1.000 mm; 6 loop rows off the base's same row, each by 0.000, 0.000, 1.000 mm; no other row off. This is N2's main line. Three in four.
+ If Q4 holds, N1 is scored as held by sum. If not, what makes the 2.000 mm stays UNKNOWN and I say so.
+
+THEN B6727 (7), as in b6727.words.txt: c127.py on /tmp/l99/s6650tool/make_piece.py and glbio.py. Forecast unchanged.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ No draw is run; no count is counted anew.
