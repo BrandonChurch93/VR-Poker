@@ -1,0 +1,13 @@
+c220: my main clone's refs that name head-donnie: origin/agent/head-donnie cceda017;origin/agent/head-donnie-hair 406c6caa;origin/agent/head-donnie-hair-vince-trial 9ed89a8e;origin/agent/head-donnie-j
+the ref origin/agent/head-donnie-second: a362668c12d6c45d407d9564b5942f98d8c13dd4
+its commit: a362668c1 Dec 9 5:35 AM Donnie head: the left corner's pale px at the hold do not lie on strips
+files of pipeline/heads/donnie/tripo/second_builder at it (246): FINDS_ON_THE_PAIR.md README.md band_edges band_edges_by_column.py cards_look_and_shut_eye_draws.sh chin_front_laugh_stills.sh chin_roug
+corner_pit.py: blob 663ac73d48d7447021797c5d7a8c0ef6c886d50b
+the blob is held; 69 lines, sha256 6d929b0aa967; kept to read at c220.corner_pit.py.txt
+LINES 1 TO 80, each folded at 190:
+1: #!/usr/bin/env python3
+2: """corner_pit.py: a READER (B4220 (5), B4217). The px beside each of the mouth's two corners on one still, named by the triangle the
+3: page draws there, and how many of them are dark and drawn by the fitted mouth's piece (its hollow, gums, teeth, tongue seen between
+4: the lips at the corner). It changes nothing and judges nothing.
+5: 
+(78 lines left out of 90; limit 12)
