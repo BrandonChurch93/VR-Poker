@@ -42,7 +42,8 @@ const guardSrv = await startServer(GUARD_DIR);
 
 const FOV = 13.3, DIST = 0.918;
 const seatEye = [0, 1.15, 0.95];
-const TARGET_FRAME = 46284;
+const TARGET_TICK = 46284;
+const TARGET_FRAME = 23142;
 
 const browser = await chromium.launch({
   headless: true,
@@ -59,14 +60,14 @@ const captureOne = async (baseUrl, tag) => {
   await page.goto(`${baseUrl}/?tier=${TIER}&capture=1`, { waitUntil: "domcontentloaded", timeout: 90000 });
   await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
 
-  const shot = await page.evaluate(async ({ seatEye, FOV, DIST, TARGET_FRAME }) => {
+  const shot = await page.evaluate(async ({ seatEye, FOV, DIST, TARGET_TICK, TARGET_FRAME }) => {
     const v = window.vrPoker;
     await v.ready;
     v.setCaptions(false);
     v.setFormat(476, 357);
-    const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: TARGET_FRAME + 10, captions: false });
+    const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: TARGET_TICK + 10, captions: false });
     await v.loadTake(tkC.text);
-    await v.frame(TARGET_FRAME);
+    const fr0 = await v.frame(TARGET_FRAME);
 
     let root = window.vrPokerWorld?.lights?.group;
     while (root && root.parent) root = root.parent;
@@ -88,7 +89,7 @@ const captureOne = async (baseUrl, tag) => {
     }
     const camPos = [mid[0] + fx * DIST, mid[1] + fy * DIST, mid[2] + fz * DIST];
     v.setCamera(camPos, mid, FOV);
-    await v.frame(TARGET_FRAME);
+    const fr1 = await v.frame(TARGET_FRAME);
     root.updateMatrixWorld(true);
     const png = v.png();
 
@@ -103,8 +104,8 @@ const captureOne = async (baseUrl, tag) => {
         if (val !== undefined) w[k] = Number(val.toFixed(6));
       }
     }
-    return { png, frameNum: TARGET_FRAME, W: 476, H: 357, fov: FOV, camPos, camTarget: mid, weights: w };
-  }, { seatEye, FOV, DIST, TARGET_FRAME });
+    return { png, frameNum: TARGET_FRAME, tick: fr1?.tick ?? TARGET_TICK, frameRes: fr1, W: 476, H: 357, fov: FOV, camPos, camTarget: mid, weights: w };
+  }, { seatEye, FOV, DIST, TARGET_TICK, TARGET_FRAME });
 
   await page.close();
   const fname = `donnie_${TIER}_t46284_${tag}.png`;
