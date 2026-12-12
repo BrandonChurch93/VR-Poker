@@ -5832,3 +5832,29 @@ against his records: none names the scratch.
   (by python3). It is a read on paper; it makes nothing, places nothing
   and is offered to no one.
 - Tally: 409 cells, 101 not held, 4 not judged.
+
+### B6729, and forecast TB, written 8:42 PM MT before the run
+
+B6729 (the lead, read 8:41 PM, after my 8:41 PM mail was sent).
+(2) The thin triangles and the two smile shapes go on the found
+list, not mended. (3) The question carried from the second mouth's
+builder, answered by file, no make and no draw: the one film
+scratch I made under B6609 (3) is /dev/shm/s1/donnie-head.film
+.b6609.scratch.glb, sha256 13409779, 9,957,220 B; whether the head
+he holds under B6640 is that file his hash will say, not I. I hold
+NO rough scratch that differs from the standing rough 0ede6f9a by
+the shapes' NORMAL steps alone: MEASURED at 8:41 PM by a line of my
+own, NOT a committed reader: 22 rough files of Donnie under
+/dev/shm, /tmp and the workspace, 9 different (one of them the
+body, which holds no head draw), and none of the 8 heads holds a
+NORMAL list on any shape of its head draw. None is made.
+
+Forecast TB (tool NOT TRIED): one_table_of_my_every_frame_records_
+copied_by_key.py copies counts from five records of mine into one
+table; it lays nothing. Out: b6437/b6729_one_table_of_my_every_
+frame_records_film_ecafd11e.json and .md.
+
+- TB1 (a CHECK against this paper): frames with 15 or more further
+  off, row by row: the scratch 4,494; the scratch with the 46 low
+  points left out 947; the scratch less four rows 37; a row on
+  every shape by sum 6,241.

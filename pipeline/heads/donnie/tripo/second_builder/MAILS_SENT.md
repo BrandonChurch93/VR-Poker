@@ -348,3 +348,5 @@ b6704_the_five_row_shapes_alone...json: the five row shapes alone: 125 further-o
 b6704_by_viseme...json: smile on with a viseme on holds 140,910. No viseme carries a row.
 b6704_off_by_point_with_the_smile...json, arithmetic alone: those four rows left out, frames with 15+ further off 37, from 4,494; the scratch's gain over 10 falls from 1,416,013 to 414,308.
 Next: one table of these reads from my records. Mail 9:07 PM.
+
+SENT 8:41 PM MT Dec 11 (the words above, 149 by wc -w; the 151-word draft before it was not sent).
