@@ -2458,3 +2458,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   it could bear on). Both written in the B6551 paper and one page
   item 122. SF read done, SF2 fell. Forecasts 437 cells, 106 not
   held, 4 not judged. No fit run; none to be run without his word.
+
+- 10:06 PM MT Dec 11: WRONG WORD 65 (one page item 123): the row B2266
+  (5) at his laugh's peak IS read on the scratch NOT FITTED by his
+  reader: 11.52 mean, 13.8 in 100 over 20 (ecafd11e 27.62, 56.4;
+  bar 5, 5). Lesson again: rg my OWN records by content before
+  "NOT READ". Also: a ls of b6437 printed too much a third time;
+  pipe every ls of it through wc or head.

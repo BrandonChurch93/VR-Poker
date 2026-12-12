@@ -1368,6 +1368,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   the scratch. Nothing MET; nothing offered.
 - Tally: 437 cells, 106 not held, 4 not judged.
 
+123. Added 10:06 PM MT: WRONG WORD 65 (pushed, not mailed): item 122
+  (c) says of the row B2266 (5) "NOT READ on the scratch" and gives
+  16.55. Wrong; I had not searched my records by content first. It
+  IS read, by his reader shape_normals.py, record b6437/b6609_
+  scratch_film_13409779_his_reader_shape_normals_at_his_laughs_peak
+  .json: scratch NOT FITTED, the lips' box at his laugh's peak, mean
+  11.52 deg, 110 of 799 over 20 (13.8 in 100); film ecafd11e 27.62
+  and 451 (56.4 in 100) by b6437/b6635_his_reader_shape_normals_at_
+  his_laughs_peak_on_film_ecafd11e.json; bar mean 5, 5 in 100.
+  Lower, still over both parts of its bar. On a FITTED scratch: NOT
+  READ. Nothing MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

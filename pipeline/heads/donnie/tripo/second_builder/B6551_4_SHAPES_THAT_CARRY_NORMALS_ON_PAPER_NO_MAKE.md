@@ -6423,3 +6423,27 @@ own, NOT a committed reader). MISS of mine: the 9:53 PM mail said
   re-read tonight: whether that row reads the fitted file or the
   head's file (NOT_MET.md says its reading lies in the head's
   folder).
+
+### WRONG WORD 65, corrected 10:06 PM MT (pushed at 1215e2e7f, not mailed)
+
+In "B6776: two lines on paper" above I wrote of the row B2266 (5)
+"NOT READ on the scratch itself" and gave a GUESS of 16.55 from my
+by-sum table. WRONG: I had not searched my own records by content
+before writing it. The row's face IS read on the scratch, by HIS
+reader shape_normals.py (not changed), in this paper (the table of
+"his laugh's peak" above, forecast HP) and in my records:
+
+- b6437/b6609_scratch_film_13409779_his_reader_shape_normals_at_
+  his_laughs_peak.json: scratch 13409779, NOT FITTED, the lips' box
+  at his laugh's peak, 799 points moved: mean 11.52 deg; over 20
+  deg 110 (13.8 in 100, by a line of my own); over 10 deg 294.
+- b6437/b6635_his_reader_shape_normals_at_his_laughs_peak_on_film_
+  ecafd11e.json: film ecafd11e: mean 27.62; over 20 deg 451 (56.4
+  in 100); over 10 deg 717.
+- The row's bar: mean 5 deg or less, 5 in 100 or fewer over 20.
+
+So the LINE stands corrected: MEASURED on the scratch NOT FITTED by
+his reader, that row's face reads 11.52 and 13.8 in 100 against
+27.62 and 56.4 in 100: lower, and still over both parts of its bar.
+On a FITTED scratch: NOT READ (none exists). The 16.55 was the
+smile's pair alone by sum, of no file; it is not the scratch.
