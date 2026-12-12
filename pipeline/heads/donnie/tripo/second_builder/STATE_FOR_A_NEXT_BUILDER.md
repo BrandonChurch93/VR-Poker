@@ -3875,3 +3875,16 @@ my own words of the mails; not copied here.)
 - A reading of WHERE, not of why. No start run; none granted
   (B7063 (1)). Free on / 2950 MB. Next item 238; next read OS.
   Mail due 10:15 AM.
+
+## Note after the mail of 9:46 AM MT Dec 12 (written 9:46 AM)
+
+- Mail of 9:46 AM sent (148 words): item 237. Named next: BY
+  FILE, NO START: on which of his 11 rows (item 231) he can
+  be held by the game, so that the laugh stands under an
+  action other than `laugh` (system.ts lines 840 to 858; the
+  rows' places in the script). To be item 238. Mail promised
+  10:15 AM.
+- Mails of this turn, all answering B7063: 9:40 AM (items 234,
+  235), 9:42 AM (item 236), 9:46 AM (item 237).
+- A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
+  none is running. Free on / 2949 MB.

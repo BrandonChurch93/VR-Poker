@@ -1086,3 +1086,5 @@ NOT READ: which of the 8 are his; on which of his 11 rows he is held.
 Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: on which of his 11 rows he can be held. Mail 10:15 AM.
+
+SENT 9:46 AM MT Dec 12 (the words above, 148 by wc -w; written 9:46 AM).
