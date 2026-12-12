@@ -3792,3 +3792,43 @@ table's file read straight, the rail's mesh alone): ticks with a point under 12 
 FORECAST 45.42: (a), (b), (c), (d), (e), (f), (g), (h) HELD. None fell.
 NOT READ: Donnie on film on 0743e0b4; any other top up, night or seed of his on beff21c1; ticks outside 38,861 to
 38,920; the arm, palm and the hand's other parts; any test of record. A read on scratch calls no bar MET.
+
+### 45.44 (B7188 (2)): FORECAST before six starts, pushed first. Vince's top ups on scratch 186b70d5 (the rise alone on 0743e0b4)
+THE COMMIT (MEASURED by git): 186b70d59711653aaa7c75f26e4bfb86af76179a, remote branch scratch/men_builder-b7162-top,
+parent 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, one file, src/scenes/men/reach.ts, 29 lines in and 1 out. It agrees
+with B7188. BY FILE: `RISES = seat === "Vince"`; `risenInTopUp` where the action has no track; the way into the next
+action begins from the risen wrist; no piece for the way home (beff21c1 has `risenHome`, this has not).
+WHAT: the same one untracked probe and readers, the commit detached, ONE start at a time, each read before the next:
+1. seed 1987, ante, film, ticks 68,305 to 68,340: about 108 s, bound 135.
+2. seed 1987, call, film, ticks 93,673 to 93,708: about 146 s, bound 182.
+3. seed 1987, ante, rough: about 98 s, bound 122.
+4. seed 1987, call, rough: about 132 s, bound 165.
+5. seed 3, film, ticks 28,615 to 28,800: about 50 s, bound 62.
+6. seed 3, rough, the same ticks: about 50 s, bound 62.
+The forecasts and bounds are those of 45.35 and 45.39 as they stand (today's starts ran 91 to 134 s and 43 to 48 s).
+DISK: / 1,940 MB now; no start under 1,640; prints about 0.4 MB each on /dev/shm, nothing on /.
+LINES
+(a) each start: exit 0, 1 passed, inside its bound, status 0 lines after the probe is taken out. 9 in 10.
+SEED 1987 (beside beff21c1's four reads of 45.40)
+(b) the top up on ticks 68,312 to 68,335 and 93,680 to 93,703, steps 0 to 5, four ticks a step. 9 in 10.
+(c) 0 points by both counts on all 24 ticks of each top up, film and rough. 8 in 10.
+(d) hand_R over 740 on steps 0 / 1 / 2 / 3 within 1.0 mm of beff21c1's: film ante +68.8 / +92.5 / +115.6 / +128.2;
+    film call +68.8 / +95.4 / +115.6 / +128.2; rough ante +67.2 / +90.1 / +115.4 / +127.7; rough call +67.9 / +95.2 /
+    +115.4 / +127.7. 7 in 10.
+(e) the wrist's longest step within 1.0 mm of beff21c1's 55.8, 56.6, 55.9 and 56.9 mm; 0 ticks over 60.0 mm. 7 in 10
+    (the two commits stand on different parents, 48 commits apart).
+(f) the idle, the 7 ticks before, as on 0743e0b4 and beff21c1 (the rise is not called there): film ante 2 points
+    (1.7 mm) top and 2 (0.3 mm) face; film call 2 (1.4 mm) and 0; rough ante 2 (0.1 mm) and 0; rough call 0 and 0. 8 in 10.
+SEED 3 (beside beff21c1's two reads of 45.36)
+(g) the top up on ticks 28,624 to 28,647: 0 points by both counts on all 24, film and rough; hand_R on steps 1, 2, 3
+    within 1.0 mm of +91.9, +115.6, +128.2 (film) and +90.1, +115.4, +127.7 (rough). 8 in 10.
+(h) the way home, ticks 28,732 to 28,751, FILM: NOT 0, since this commit has no rise there: as scratch 6f4e741c read
+    (the rise in the top up alone), points under the rail's drawn face on 8 ticks, 28,740 to 28,747 (2 of 450, 1.6 mm at
+    the deepest), and under the table's flat top on 12 ticks, 28,740 to 28,751 (4, 2, 1 points; 3.1 mm). 7 in 10.
+    beff21c1 read 0 there.
+(i) the way home, ROUGH: not forecast by count (rough on 6f4e741c is NOT READ); if any point is under, 3.5 mm at the
+    most and on ticks 28,740 to 28,751 alone. 6 in 10.
+(j) outside the top up and the way home: 0 by both counts on the other 142 ticks, both tiers. 8 in 10.
+(k) the wrist's longest step of the 186 ticks at or under 58.5 mm; 0 ticks over 60.0 mm, both tiers. 7 in 10.
+A line that falls is written down as fallen and the next start goes on (B7188 (2)); a start that does not exit 0
+stops me and is mailed at once. A read on scratch calls no bar MET.
