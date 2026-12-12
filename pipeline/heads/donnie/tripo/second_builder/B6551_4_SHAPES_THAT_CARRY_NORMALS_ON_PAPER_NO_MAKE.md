@@ -2682,8 +2682,9 @@ shares this repo's .git. No one asked for it and no read needed
 it. MEASURED:
 - the fetch wrote one pack, .git/objects/pack/pack-4511f3de...
   .pack, 1,043,375,429 B, with its .idx of 1,435,176 B, at
-  5:36 PM MT; it made 679 new remote-tracking names and moved
-  23 (counted from .git/logs by a line of my own, NOT a
+  5:36 PM MT; it made 678 new remote-tracking names and moved
+  22 (first written 679 and 23, wrong word 50; counted from
+  .git/logs by a line of my own, NOT a
   committed reader).
 - / free fell from 2,612 MB to 1612 MB: 388 MB UNDER the floor of
   2,000 MB for a gate or a browser run.
@@ -2695,8 +2696,8 @@ What I do: no gate and no browser run while / is under 2,000
 MB (none was planned; nothing is built). Reads by file go on;
 they write records of a few thousand bytes.
 A mend I do NOT make without the lead's word, since it removes
-things under .git: set the 23 moved names back from their
-logs, remove the 679 new remote-tracking names (names in this
+things under .git: set the 22 moved names back from their
+logs, remove the 678 new remote-tracking names (names in this
 clone alone; no branch on GitHub is touched) and remove that
 one pack; all of it comes back by a fetch. It would give back
 about 1,000 MB. No git gc.
@@ -2745,3 +2746,34 @@ command). Window: 5:34:30 to 5:36:30 PM MT. Forecast:
 - FT2: pack files in the window: 2 or 3 (a .pack, an .idx,
   maybe a .rev) of one pack, pack-4511f3de; their bytes in all
   1,044,810,605 or a little over (a .rev).
+
+## What my fetch brought: the read (5:40 PM MT). FT1 FELL; FT2 held. Wrong word 50, mine, in a mail
+
+Tool at 30b6cb7d6, forecast there before the run; record b6437/
+b6632_what_my_fetch_of_535pm_brought_names_new_and_moved_and_
+its_pack.json. Read-only; nothing removed or set. Not in his
+records.
+- FT1 FELL: 678 new names and 22 moved. I forecast 679 and 23,
+  the numbers of my line of 5:37 PM. That line counted every
+  name whose log's last line was under 10 minutes old; two of
+  those were moved by my own PUSHES, not by the fetch (agent/
+  head-donnie-second, and the new scratch branch; their logs
+  say "update by push"). The tool takes only lines that begin
+  "fetch".
+- FT2 held: 3 files of one pack, pack-4511f3de: .pack
+  1,043,375,429 B, .idx 1,435,176 B, .rev 204,924 B; in all
+  1,045,015,529 B.
+WRONG WORD 50, mine: "679" and "23" stood in this paper's red
+block (set right above, named there) AND IN MY 5:38 PM MAIL to
+the lead. Right: 678 and 22. To be said first in the next mail.
+A thing met in the record, not mine and not chased: of the 22
+moved, git's own word on 2 is "forced-update": origin/agent/
+mouth-inside (my clone held 3b8ee27fc, a commit dated Dec 8;
+GitHub now holds 9fb3d6fd1) and origin/agent/mouth-second-pair-
+fs1 (my clone held c72fe573a, fetched Dec 9; now d7e813f84). By
+git merge-base (a line of my own): in neither does the new tip
+descend from the one my clone held. When and by whom is
+UNKNOWN; they are other builders' branches. ca0c64e49, whose
+files the join's 3022cca13 names, is an ancestor of the old
+3b8ee27fc and not of 9fb3d6fd1.
+Forecasts in all: 245 cells, 67 not held, 2 not judged.
