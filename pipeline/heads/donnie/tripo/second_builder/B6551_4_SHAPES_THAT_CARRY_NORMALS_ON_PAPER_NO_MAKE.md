@@ -4068,3 +4068,17 @@ So as the rough stands each speaking viseme alone leaves 104
 box over 10 degrees off. This calls nothing MET; nothing said
 of how it looks; nothing made; no row touched.
 Forecasts in all: 310 cells, 72 not held, 4 not judged.
+
+## The check of this paper's lines 3959 to 4070: FORECAST (6:29 PM MT)
+
+The tool of 700532846, not changed, run ONCE, on lines 3959 to
+4070 against: the b6635, b6632 and b6609 json records of b6437
+with every file named "_check_of_" left out; my record b6437/
+b6551_shape_normal_rows_in_the_lips_box_and_its_ends_the_
+speechs_41_film.json; and his record shape_normals_at_the_
+laugh_and_the_blink.json. Forecast:
+- VK28: 45 to 75 in 100 of the numbers read are found in a
+  record.
+- VK29: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
