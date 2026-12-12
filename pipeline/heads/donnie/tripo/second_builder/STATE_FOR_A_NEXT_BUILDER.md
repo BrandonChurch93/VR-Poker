@@ -2771,3 +2771,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the six pairs' shapes; 88,754 of 239,337 stay further off
   under rows made at the frame's weights. NI1 to NI3 held.
   Tally 607 cells, 134 not held, 5 not judged. Mail next.
+
+## Note of 3:07 AM MT Dec 12
+
+- Mail sent (145 words). A slip of mine first: a block of 153
+  words was committed before its count was read; it was never
+  sent, and stays in MAILS_SENT.md so named. Lesson: read wc -w
+  by one command, write the block by the next.
+- Next mail due 3:32 AM. Next read: which shapes stand at the
+  13's 242,573 point-frames that stay further off (film); a new
+  reader of mine, forecast committed first.
