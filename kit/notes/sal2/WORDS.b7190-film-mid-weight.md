@@ -1,0 +1,10 @@
+# B7190 (4): forecast before ONE film page start at ticks 1010 and 1090 of night 26 (written 1:44 PM MT, Dec 12). Root 2135 MB free.
+
+GUARD: the ruling names points 6204 and 7255 on film. Those are the rough mesh's numbers (sal_body, 7,601 points). On film the wing's own points are 5522 (+x) and 7719 (-x) of sal_shirt (8,557 points), by my paper (section 92). My paper stands: the film page reads 5522 and 7719.
+
+- The tool: /dev/shm/b7190/midf.mjs (B7180's mid.mjs with tier film; the same one line more in the page's copy of api.ts, in the browser alone, in no commit; no first still; one still at tick 1010 and one at tick 1090, each printed and written when made). Runner: /dev/shm/b7190/mf.sh, bound 300 s, the tree at rest at ff16c96a, the committed files, nothing served in their place.
+- What decides: at each tick, per point: (a) by the way to the eye: under a triangle of the mesh sal_waistcoat or not; (b) by the px (python over the still, /dev/shm/b7190/pxf.py, the same rule as B7180's px.py): the point's own px AS THE VEST (within 12 in every channel of the 5x5 mean 30 px out from the point at its own height), pale (r 200, g 150, b 110 or more: as the collar), or neither; and the 15x15 px about it by kind.
+- I await: the weight at tick 1010 within 0.05 of rough's 0.7724 and at 1090 within 0.05 of 0.7399 (if either lies outside 0.4 to 0.8 the still is kept and said so); by the way to the eye under on 2 to 4 of 4 (the film unit read had both under at 0.75 on 4 of 9 poses); own px as the vest on 2 to 4 of 4, pale on 0 to 2. READ BY EYE I await no tan mark out on the vest; my trust in that is low.
+- Seconds: 190 to 270 (ready 9, stepping 30 to 60, a film still 79 each). Bound 300 s. If the bound ends it after the first still, the first still's reading stands and is said. Root's low: within 20 MB of the start.
+- After it, by python on the two stills (no start): the px read above; the two collar cuts x 574 to 706, y 434 to 557 at three times, each px thrice, 396x369.
+- No mend. Nothing baked, named, offered, laid; no file of the men's, the table's or the keys' touched.
