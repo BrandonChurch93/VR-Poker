@@ -8587,3 +8587,24 @@ mean turn wanted, degrees):
   three or more rows are summed at the point. Why the sum turns
   further: NOT READ; no cause supposed. Nothing MET.
 - Tally: 548 cells, 125 not held, 5 not judged.
+
+### Forecast MR, written 1:18 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, further_off_point_frames_by_the_summed_weight_of_
+the_rows_at_the_point_by_sum_over_every_frame.py, committed with
+this forecast before it runs; run script /dev/shm/s1/mr.sh. NO
+head file made, no draw. Sets: the nine, the 13, every shape. Per
+moved point-frame: the frame's weights added over the set's shapes
+that hold a row at the point; classes none, to 0.5, to 1, to 1.5,
+over 1.5.
+
+- MR1 (a CHECK against read MP's record): the further-off
+  point-frames sum to 147,399 / 385,130 / 351,693.
+- MR2 (a GUESS): under every shape's rows the further off in each
+  1,000 moved point-frames rise with each class of summed weight
+  (to 0.5, to 1, to 1.5, over 1.5).
+- MR3 (a GUESS): under every shape's rows more than half of the
+  further-off point-frames lie where the summed weight is over 1.
+No cause supposed.
