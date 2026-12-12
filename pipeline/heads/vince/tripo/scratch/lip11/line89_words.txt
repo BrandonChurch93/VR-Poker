@@ -1,0 +1,37 @@
+line89_words.txt -- by /root/vince_head_second; written after the clock read 5:49:04 PM MT, Friday December 11, on the lead's B6630 (5):
+lines 8 and 9 of the standing NOT MET list, BY FILE AND NO MAKE, as I worded their one step in Report 366. PUSHED BEFORE ITS TOOL EXISTS.
+Read only: no head file, no paint, no test, no pin changed; no draw; nothing placed, offered or laid. It names no bar and moves none.
+
+THE TOOL: line89_seat.py <rough|film>, pushed before its run, one run a tier through the guard, on the placed pair.
+ The loader, the parked picture place, the cameras (seat 0,1.25,0.898,-0.859,1.23,0,70; close 0,1.25,0.898,-0.827,1.26,0,13.3; one eye
+ point), the ray from the eye and the word FIRST are lining_weld.py's (a0b0270f), copied: a place on a triangle is FIRST when no other
+ triangle of the head lies more than 0.5 mm nearer the eye on its ray; seven places a triangle. The eyeballs, the stick, the body and
+ the room are in no sum. THE POSES: REST = the kept seat rest's own weights and world (/tmp/vh/joinrest/L_C_<tier>/restb.<tier>.json); LAUGH = the page's laugh
+ still's own weights and world (/tmp/vh/pw/laugh.<tier>.json); and for line 9 SPOKEN = the weights laid at the spoken still of the kept draw of
+ the rough fold point (its weights.jsonl, tick 1214), set in the laugh still's world because I hold no world of that still: said so.
+LINE 8 (both tiers): the band and each point's degrees are the row's own code as line8_by_shape.py carries it (run inside the tool as
+ under_lip_normals_make.py ran it); CONTROL: the points over 20 degrees are that tool's own count as the table not_met_table.print.txt has it (film 25 of 81, rough 2 of 26),
+ else STOP. For each point over 20: its degrees; hidden (at the parked picture place) or in the pictures; the triangles that hold it;
+ of them front toward the eye, and with a FIRST place, at REST and at LAUGH; the point's px at the seat and at the close camera at
+ each pose. A point SHOWS at a pose when a triangle that holds it has a FIRST place there. The sum: points that show; the box of
+ their px; the px2 of the whole triangles with a FIRST place that hold them (each triangle once).
+LINE 9 (rough alone): triangles 4022 and 4023 as the file has them; the rows of the side they share; the angle between their two
+ faces at the test's still (dark_line.onf4a01da7.json; CONTROL 167.0 to 0.1, said either way), at REST, LAUGH and SPOKEN; at each
+ pose: each triangle front or back toward the eye, its FIRST places of 7, the side's two ends' px and its length in px at the seat
+ and at the close camera. Then, on paper, for the row 1776 (the one point the make "rough fold point" gave a second row): the
+ triangles that hold it, and the px2 of them at the seat and at the close camera at REST. What that make cost on its bar A9 (c) is
+ quoted from its own print (rough_fold_point.px.print.txt), not read again.
+
+FORECAST (before the tool exists)
+ (E1) film: of the 25 points over 20, hidden skin: 7 to 9 (the nine rows numbered over 27,000). Rough: 0 of 2.
+ (E2) film: points that SHOW: at REST 10 to 18 of 25; at LAUGH 10 to 20. Of the hidden ones: at REST 0 to 2, at LAUGH 0 to 4.
+ (E3) film: the px at the seat of the points that show: at REST inside x 600..680, y 362..385; at LAUGH inside x 600..680, y 362..392.
+ (E4) rough: both points SHOW at REST and at LAUGH.
+ (E5) line 9: the shared side's rows are 1689 and 1767. The angle: at the test's still 167.0; at LAUGH 120 to 175; at REST under 60;
+      at SPOKEN under 90.
+ (E6) line 9: at LAUGH one of the two triangles is back toward the eye; at REST both are front.
+ (E7) line 9: the side's length at the seat is 1.0 to 6.0 px at each pose; its middle inside x 610..670, y 362..392.
+ (E8) line 9: at each of the three poses at least one of the two triangles has a FIRST place.
+ COST: under 60 s and under 700 MB a tier; root 0 MB (prints in /dev/shm). No run is begun under 1,640 MB on root.
+WHAT IT DOES NOT READ: the page's light and shade; the stills; any pose but those named; whether a px differs. Seven places a
+triangle is no full raster. The px2 are of whole triangles.
