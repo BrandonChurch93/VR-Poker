@@ -5018,3 +5018,12 @@ Forecast tally after WL: 359 cells, 81 not held, 4 not judged.
   UNKNOWN to me; I have not read his file. The join's rough
   (6d6ee6fb) reads 6,785 rows, 11,840 triangles, 248 of length 0.
 - What the page draws at those rows: UNKNOWN (no draw of mine).
+
+Added 7:20 PM MT, from my own records (sought after the line above was
+pushed, not before): b6437/b6503_two_fitted_films_the_joins_own_
+db9ba1f1_and_2da45963.json reads 12,499 head points on the join's
+film db9ba1f1 AND on 2da45963, the fit of ecafd11e. So 12,499 is the
+count of a FITTED film head; "his base is the join's own film head"
+above says more than the files do: his three numbers fit either. The
+scratch 13409779 as I made it is NOT FITTED and reads 15,756. Whether
+he fitted it, and by what step, is UNKNOWN to me.
