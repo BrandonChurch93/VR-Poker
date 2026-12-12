@@ -1,0 +1,34 @@
+gt3_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of the ONE film start the lead's B7242 grants once this file is pushed (my Report 445 (3)). By Vince's head's second builder. Clock read 3:14:40 PM MT, Dec 12, before writing. Written and pushed before any tool of it exists. A TRIAL on my scratch; nothing placed, offered or laid. The film file is 9,989,532 B (spare 10,468 B); it is read only; no byte of any head file is changed and no copy of a head file is made.
+
+WHY: by file (gt2_paper_note1.txt, 4d357152) the page's shadows differ by tier: on rough the head casts nothing in the lamp's pass and the man's own top light casts no shadow; on film the head casts in both. Which of them carries film's 242 px under 32 against rough's 79 is NOT READ.
+
+WHAT IS DRAWN: one film start, the placed film file (sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843), two runs one after the other, never two together. The pose by its source: the game's own face code, action laugh, line C6.21, tick 60, preset hand.before-draw, 1280 x 720, close and seat; the call of my gt2 start, word for word.
+ Run 1: as it stands (the control).
+ Run 2: the same file and call; after the page is ready and before any still, in the page's scene alone (in memory): every mesh under the node vince_head whose name is "head" or an eyeball's (the names src/faces/headcast.ts l.59 marks on rough) is given castShadow = false, as headcast.ts l.71 does on rough. Nothing else is set: no light, no material, no point, no file of the export, no word in the page's address.
+ After every still of both runs the drawer reads back, and changes nothing: castShadow of every mesh under vince_head, and the name of every light of the scene that casts.
+
+THE DRAWER is lining_draw.mjs (9d8fecf1) letter for letter but for a flag --headNoCast and the two blocks above, marked. THE WRAPPER is gt2_draw.sh (6926b954) with run 2 changed to the flag for the copy. THE COUNT is gt2_px.py's rule (f0ef5682; openwho.py's, unchanged) on this start's stills.
+
+THE BOUND: each run is stopped from outside at 300 s (my last two film runs: 112 s and 112 s); the start 620 s. The count 30 s.
+STOPS (the lead's B7242 and the standing ones): run 1's two stills not byte for byte my held stills (seat 1,248,767 B, close 997,773 B, of gt2_stills/film_placed): the start ends after run 1, run 2 is not begun, I mail. A run ended by its bound: stop and mail. No start with root's free or memory's available column under 1,640 MB; a run is ended under 1,600 MB. No second start.
+
+CONTROLS, written before:
+ K1  two runs exit 0, two stills each.
+ K2  run 1's two stills are byte for byte my held stills.
+ K3  the readback: at run 1's stills the mesh "head" casts (true); at run 2's stills it casts not (false).
+ K4  run 2 has run 1's ticks, action, line and weights, still for still; the count's map of kinds is the same px for px in both runs.
+ K5  outside the room's shadows nothing of the page is touched: the export's lights.ts, the drawers, the clone's HEAD and status, the placed file's sha256 are after as before; browsers left 0.
+
+THE FORECAST, dated 3:14 PM, before any tool exists:
+ F1  run 1 from the seat reads again: opening 480 px, under 16: 47, under 32: 242 (gums 116, tongue and gums 72, lining 42, tongue 12).
+ F2  run 2 from the seat: the opening's px under 32 fall from 242 to 130 or fewer. By part: gums 62 or fewer, tongue and gums 40 or fewer, tongue 8 or fewer, lining 42 or fewer.
+ F3  the readback names the lamp and Vince's own top light among the lights that cast, in both runs.
+ F4  each run 150 s or less; memory's low 3,000 MB or more; root after not more than 20 MB under before.
+
+THE LINE FOR THE CAUSE, written before the number:
+ 130 or fewer under 32: the head's own shadow carries the larger part of film's 242 against rough's 79 at this pose from the seat (MEASURED there and no further).
+ 131 to 199: a part; the rest NOT READ.
+ 200 or more: the head's own shadow is NOT the cause at this pose; the cause NOT READ.
+ In every case NOT READ by this start: which of the two passes (the lamp's or the top light's) carries it, since the head leaves both; depth's share; the two surfaces' shapes; how any of it reads to the eye. A count that falls is no word that film is at fault or that rough is right: which tier stands nearer the approved picture is the lead's other read (B7242) and is not this one.
+
+NOT DONE BY THIS: no placing, no mend, no change to the maker, its settings, the light's file or any head file; no sheet to the clerk or a reader.
