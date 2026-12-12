@@ -1,0 +1,12 @@
+eread_b6973.py | the still /dev/shm/mi/b6956/draw/f20_c1_seat.plain.png: 1516513 bytes, sha256 begins 956c76b810ee62ef, the print's 956c76b810ee62ef: True; size (1080, 1080), mode RGBA
+eread_b6973.py | the lay: sread_b6921.py (sha256 begins 052f91efdd8fff6d) on b6956's print; its lines said 29, word for word in b6956's out/cread.out: 29
+eread_b6973.py | the lay's grid: 384 by 384 places over px 424 to 519 across, 487 to 582 down; places by kind: skin 112427, upper teeth 3816, gums 882, lining 176, hair 1090, mixed 1137, no face of the head 27928
+eread_b6973.py | the inner 80 by 80 px (432 to 511 across, 495 to 574 down): px with a lay's edge over 0: 435 of 6400; the still's edge, mean 10.46, greatest 268 (brightness 0 to 255); the still's brightness there 0 to 208
+(E2) HELD | forecast: an edge to read: r at no move 0.20 or more; r at the best move at least 0.05 over the median of all moves | came: r at no move 0.6955; at the best move 0.6955; the median of the 1089 moves 0.2157, the least 0.0942
+(E3) HELD | forecast: the move with the greatest r is 0.5 px long or less | came: the best move (+0.00, +0.00) px, length 0.000; the six greatest r [dx, dy, r]: [+0.00, +0.00, 0.6955]; [+0.00, -0.25, 0.6845]; [-0.25, -0.25, 0.6813]; [-0.25, +0.00, 0.6800]; [+0.25, +0.00, 0.6763]; [+0.00, +0.25, 0.6516]
+eread_b6973.py |   r along dx at dy 0, dx from -4 to +4 by 1/2 px: 0.334, 0.349, 0.370, 0.393, 0.424, 0.466, 0.540, 0.637, 0.695, 0.647, 0.566, 0.486, 0.440, 0.403, 0.374, 0.348, 0.330
+eread_b6973.py |   r along dy at dx 0, dy from -4 to +4 by 1/2 px: 0.161, 0.164, 0.176, 0.207, 0.274, 0.368, 0.485, 0.623, 0.695, 0.576, 0.411, 0.294, 0.248, 0.227, 0.235, 0.225, 0.202
+eread_b6973.py |   moves whose r is within 0.01 of the greatest: 1; the longest of them 0.000 px; the greatest r among moves 1 px long or more: 0.5721; among moves 2 px or more: 0.4696
+eread_b6973.py |   beside, the inner 40 by 40 px alone: r at no move 0.7062; the best move (+0.00, +0.00) px, length 0.000, r 0.7062; the median 0.2768
+eread_b6973.py |   beside, of C2, by sum on the page's table of sample places: (1 - x, 1 - y up) of sample k is (x, y up) of sample 5 - k for 4 of 4 samples. The table: [(0.375, 0.125), (0.875, 0.375), (0.125, 0.625), (0.625, 0.875)]
+(E1) HELD | forecast: exit 0 in under 60 s; no page; root the same before and after | came: 14.3 s by this reader's clock to this line; root 1975 MB before, 1975 MB after (rounded down); the exit is in out/eread.exit
