@@ -15,7 +15,11 @@ c = im[y0:y1, x0:x1]; Rr, G, B = c[..., 0], c[..., 1], c[..., 2]; lum = 0.2126 *
 dark0 = (lum < 60) & (sat > 0.6) & ((G - B) < 0.18 * Rr + 3); dark0[:, cig - x0:] = False
 lab, n = ni.label(dark0); seed = lab[sy - y0, sx - x0]; assert seed > 0, f"the seed ({sx}, {sy}) is not dark: lum {lum[sy - y0, sx - x0]:.1f}, sat {sat[sy - y0, sx - x0]:.2f}"; dark = lab == seed
 rowy = np.arange(c.shape[0])[:, None]; teeth0 = ((sat < 0.40) & (lum > 80) & (rowy < 545 - y0)) | ((sat < 0.30) & (lum > 110))
+tz4 = os.environ.get('RB_RULE') == 'tz4'   # WORDS_b7194_2.md: reader tz4's tooth rule (README, B4002), pieces of 20 px or more
+if tz4: teeth0 = (G > 0.78 * Rr) & (B > 0.5 * Rr) & (lum > 70)
 lab2, n2 = ni.label(teeth0); near = ni.binary_dilation(dark, iterations=4); keep = [k for k in range(1, n2 + 1) if (near & (lab2 == k)).sum() > 0 and (lab2 == k).sum() < 6000]
+if tz4: keep = [k for k in keep if (lab2 == k).sum() >= 20]
+print('tooth rule: ' + ('tz4 (G over 0.78 R, B over 0.5 R, Lum over 70; pieces of 20 px or more)' if tz4 else "f1mouth.py's pale rule"))
 ys = np.nonzero(dark)[0]; mid = (ys.min() + ys.max()) / 2; up = np.zeros_like(dark); lo = np.zeros_like(dark)
 for k in keep:
     m = lab2 == k; (up if np.nonzero(m)[0].mean() < mid else lo)[m] = True

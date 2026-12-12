@@ -1,0 +1,11 @@
+the copy /dev/shm/mi/b7194/F1.png: 5224505 B, sha256 bb137d2b8b30864b; the MANIFEST's bb137d2b8b30864b: the same
+the copy is 2400 by 1792 px
+rules: box x 1640 to 1899, y 470 to 589; seed (1760, 530); the cigar from x 1850; dark pieces 2, pale pieces 81, kept 14; the dark's middle y 529.5
+the opening (dark and both rows): 5221 px; box x 1698 to 1873, y 499 to 552 (176 by 54 px); columns with px 176; greatest column 52 px (at x 1846); median column 35.0 px; mean Lum 62.8
+the dark behind: 3284 px; box x 1698 to 1849, y 510 to 549 (152 by 40 px); columns with px 152; greatest column 32 px (at x 1848); median column 25.0 px; mean Lum 9.5
+the upper row: 1671 px; box x 1727 to 1873, y 499 to 529 (147 by 31 px); columns with px 130; greatest column 18 px (at x 1861); median column 14.0 px; mean Lum 144.4
+the lower row: 266 px; box x 1731 to 1852, y 531 to 552 (122 by 22 px); columns with px 100; greatest column 5 px (at x 1831); median column 2.0 px; mean Lum 208.3
+OVER THE OPENING, by boxes: the lower row's height 22 of 54 px = 0.407 (beside 0.25); its width 122 of 176 px = 0.693 (beside 0.50)
+OVER THE OPENING, by columns: the lower row's greatest column 5 of the opening's greatest 52 px = 0.096 (beside 0.25); its columns 100 of 176 = 0.568 (beside 0.50); px 266 of 5221 = 0.051
+THE RECORD'S WAY (over the upper row): greatest column 5 of 18 px = 0.278 (bar 0.25 to 0.40); columns 100 of 130 = 0.769 (bar 0.50 to 0.70); median column 2.0 of 14.0 = 0.143; box height 22 of 31 = 0.710
+class picture 1300 by 1200 px (plain over classes, 5 times; boxes: white the opening, blue the upper row, pink the lower row), unpushed; 0.4 s
