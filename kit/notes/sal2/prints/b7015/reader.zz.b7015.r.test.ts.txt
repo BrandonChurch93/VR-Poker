@@ -1,0 +1,54 @@
+import * as THREE from "three";
+import { it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { registerSalHandSteps } from "../src/scenes/sal/built/handsteps";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { builtOnDisk, joinFromDisk } from "../src/scenes/sal/built/testing";
+import { readTheList } from "../src/sound/testing/listread";
+// B7015 (1), scratch, read only, on the tree at rest: the collarYield weight read off the body's meshes as the man laid it, at age -1 and on the whole
+// steps +0 to +100 of "take the keys". No src line changed, nothing mocked, turns no row. The same C and CSUM lines as zz.b7004.c.
+const seed = Number(process.env.PL_SEED ?? 26);
+const tier = "rough" as const;
+const D = 180 / Math.PI;
+it.skipIf(!builtOnDisk(tier))(`the collar's weight at the keys, the tree at rest, ${tier}, seed ${seed}`, async () => {
+  await readTheList();
+  const man = await joinFromDisk(tier, { stepped: true });
+  seatSal(man, config);
+  const off = registerSalHandSteps(man, config);
+  const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
+  const world = night.engine.world as World;
+  const hs = () => world.game.happenings as unknown as { kind: string }[];
+  for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (hs().some((h) => h.kind === "keys_lost")) break; }
+  const T = `K ${tier} seed ${seed}`;
+  const body = man.body as unknown as { root: THREE.Object3D; neck: THREE.Object3D; head: THREE.Object3D };
+  const cy: { m: THREE.Mesh; i: number }[] = [];
+  man.root.traverse((o) => { const m = o as THREE.Mesh; if (!m.isMesh) return; const d = m.morphTargetDictionary; if (d && typeof d.collarYield === "number" && m.morphTargetInfluences) cy.push({ m, i: d.collarYield }); });
+  const chestB = man.root.getObjectByName("chest")!;
+  const pitchFwd = (q: THREE.Quaternion) => { const v = new THREE.Vector3(0, 0, 1).applyQuaternion(q); return Math.atan2(-v.y, Math.hypot(v.x, v.z)) * D; };
+  const inMan = (o: THREE.Object3D) => body.root.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(o.getWorldQuaternion(new THREE.Quaternion()));
+  const pitchOf = (a: THREE.Quaternion, b: THREE.Quaternion) => { const r = b.clone().multiply(a.clone().invert()); if (r.w < 0) r.set(-r.x, -r.y, -r.z, -r.w); const s = Math.hypot(r.x, r.y, r.z); return s < 1e-12 ? 0 : r.x * ((2 * Math.atan2(s, r.w)) / s) * D; };
+  type Row = { tick: number; cw: number[]; rel: number; wp: number; jaw: number; fp: number; qT: THREE.Quaternion };
+  const rows: Row[] = []; let since = -1;
+  for (let i = 0; i < 700 && !world.game.over; i++) {
+    const sal = world.men.Sal! as unknown as Record<string, unknown>;
+    if (since < 0 && sal.action === "take the keys") since = sal.actionSince as number;
+    if (since >= 0 && world.tick > since + 100) break;
+    const shown = man.drawAt(world, world.tick) as unknown as { face: { head: { pitch: number }; shapes?: Record<string, number> } | null };
+    man.root.updateMatrixWorld(true);
+    rows.push({ tick: world.tick, cw: cy.map((e) => e.m.morphTargetInfluences![e.i]!), rel: pitchFwd(chestB.getWorldQuaternion(new THREE.Quaternion()).invert().multiply(body.head.getWorldQuaternion(new THREE.Quaternion()))), wp: pitchFwd(body.head.getWorldQuaternion(new THREE.Quaternion())), jaw: shown.face?.shapes?.jawOpen ?? NaN, fp: shown.face ? shown.face.head.pitch : NaN, qT: inMan(body.neck.parent!) });
+    night.engine.step(1);
+  }
+  off();
+  const at = (tk: number) => rows.find((r) => r.tick === tk);
+  const base = at(since - 1)!;
+  console.log(`${T}: "take the keys" since ${since}; rows ${rows[0]?.tick} to ${rows[rows.length - 1]?.tick}; the tree at rest, nothing mocked`);
+  const ss = (t: number) => t * t * (3 - 2 * t); const cl = (x: number) => Math.max(0, Math.min(1, x));
+  const line = (age: number, b: Row) => { const pw = ss(Math.min(cl(b.rel / 4.5), cl((b.wp - 12) / 12))); const jw = Math.min(1, Math.max(0, b.jaw) / 0.55) * ss(cl((b.wp - 8) / 8));
+    console.log(`${T}: C age ${age} tick ${b.tick}: the collar's weight ${b.cw.length ? Math.max(...b.cw).toFixed(4) : "none"} (meshes ${b.cw.length}, least ${b.cw.length ? Math.min(...b.cw).toFixed(4) : "none"}) | the head's pitch from the chest ${b.rel.toFixed(3)} | to the room ${b.wp.toFixed(3)} | jawOpen ${Number.isNaN(b.jaw) ? "none" : b.jaw.toFixed(3)} | by the rule's lines: pitch part ${pw.toFixed(4)}, jaw part ${jw.toFixed(4)} | the face's pitch ${(b.fp * D).toFixed(2)} | the trunk under the neck from before the part ${pitchOf(base.qT, b.qT).toFixed(2)}`); };
+  line(-1, base);
+  for (let k = 0; k <= 25; k++) { const b = at(since + 4 * k); if (!b) { console.log(`${T}: C age ${4 * k}: not drawn`); continue; } line(4 * k, b); }
+  const all = rows.filter((r) => r.tick >= since && r.tick <= since + 100); const over = all.filter((r) => r.cw.length && Math.max(...r.cw) > 0.5);
+  console.log(`${T}: CSUM every tick +0 to +100: drawn ${all.length}, the collar's weight over 0.5 on ${over.length}${over.length ? `, first +${over[0]!.tick - since}, last +${over[over.length - 1]!.tick - since}` : ""}; its most ${all.length ? Math.max(...all.map((r) => (r.cw.length ? Math.max(...r.cw) : 0))).toFixed(4) : "none"}; at age -1 ${base.cw.length ? Math.max(...base.cw).toFixed(4) : "none"}`);
+}, 300_000);
