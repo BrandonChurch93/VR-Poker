@@ -1,0 +1,70 @@
+mostpx_cause_paper.txt -- BY FILE AND ON PAPER, no start, no python, no make. The lead's B7044 (2). Dec 12, after the clock read
+8:39:58 AM MT. By Vince's head's second builder. Every line below was read from a file in an earlier command, or is called a SUM.
+
+A. WHAT ELSE UNDER src/faces DIFFERS, the export /tmp/vh/tip against my clone (agent/head-vince at 85a2bb58) -- four lines:
+ 1. Files: the clone has 19, the export 25. The same blob in both, 8: HANDOVER.md, body.ts, glb.ts, performance.ts, step.ts,
+    viewer.html, viewer.ts, views.ts. (glb.ts the same: both read a head's file alike.)
+ 2. Differ, 11: CONTRACT.md, face.ts (108 lines in the clone, 473 in the export), head.ts (112, 247), index.ts (11, 12), line.ts
+    (69, 67), live.ts (572, 1225), names.ts (94, 173), rest.ts (23, 45), store.ts (53, 320), types.ts (139, 183), viewer.page.ts
+    (137, 140).
+ 3. Only in the export, 6: headcast.ts, heads.own.json, laugh-sound.ts, lids.ts, strand-tile.json, strand-tile.ts.
+ 4. For the toothpick: no file under the clone's src/faces holds OWN_POSE, taperInner or seatEyeInHead; the export's head.ts,
+    names.ts and index.ts hold them. So on the clone alone the test's FACES_OWN_POSE and FACES_SEAT_EYE read null (the test's own
+    lines 537 and 304 to 307 fall back to null): row 665 then says "the row is not read" (line 679), and row 719's stickOf() takes
+    no pose (line 207: "if (pose)"), which I have not run. The rows as I hold their numbers need a tree with the export's kind of
+    faces.
+
+B. WHICH TREE ROWS 665 AND 719 WERE RUN AGAINST, as far as I hold it by file. Neither the clone nor the export. The only run of
+   the rows I hold is the kept log /tmp/vh/rest0/rest0.85a2bb58.log (Dec 10; its head line: RUN v4.1.12 /tmp/vh/game). /tmp/vh/game
+   is a third tree: a scratch join at a47f466e2f4d11cdef65c575f29c4b79b0c02634 ("the joiner's link c697548f (in 704ab234) with
+   agent/head-vince b79ccfcb"), into which the placed pair was copied for that run and taken out after (rest0_copy.print.txt). Its
+   src/faces/names.ts is blob 5463d1aa227f5a75342713e4ac06d4e5bba50c76, 158 lines; against the export's names.ts the diff's lines
+   that name an offset, a turn, a taper or a seat's eye are Sal's alone; Vince's OWN_POSE (offset (-0.007636, -0.000299, -0.004902),
+   turn 9.5 degrees, taperInner axis (0.6061, -0.5150, 0.6061), tipScale 1.05/1.80, ring1SlideM 0.0085) and the four seat's eyes
+   (-0.033391, -0.098559, 1.145566) stand in it as in the export. The test's file is blob 6a8fed3cd4e821f85358f39bba0658ef9abe1a68 in
+   all three trees. What the joiner's own line runs the rows against is not in any file of mine: UNKNOWN to me.
+
+C. THE CAUSE OF THE THREE CELLS (placed own03 3 against my sum 5; placed own04 10 against 9; scratch own00 13 against 10), as far
+   as files give it. Four things differ between the page's read and the row (my sums do as the row does); all else is the same by
+   file (each place's own line to the eye; the head's own triangles; the threshold 1e-6; the stick's place: R3 and R4 of the start).
+ (a) THE RING. The row never tapers: the test's file holds no word "taper" (grep 0); its stickOf() takes of the pose offsetM and
+     turnZRad alone (lines 208 to 216), and the kept log says "its inner end's radius 1.80 mm". The page tapers (the export's
+     head.ts lines 107 to 150): the stick's points within 0.5 mm of its low end along the axis are drawn in about their middle by
+     1.05/1.80, and the points from 0.5 to 5 mm are slid 8.5 mm along the axis. MEASURED on the page: ring 1.050 mm, 12 points, in
+     all 64 reads, at the inner end, both files. So the row's 12 ring places stand 1.80 mm from the end's middle and the page's 1.05.
+ (b) THE 12 PLACES' ANGLES. The row builds the circle's two cross lines from the middle line in the head's own frame (u = (-dz, 0,
+     dx)); my page read builds them the same way but in the world's frame. The circle is the same; the 12 stand at other angles on
+     it. In a cell where some of the 13 are hid and some not, that alone can move the count.
+ (c) THE EYE'S PLACE IN THE HEAD'S FRAME. By file the row's eye IS the seat's camera of my stills: names.ts lines 147 to 150 say
+     the seat camera (0, 1.25, 0.898) was carried into Vince's head's frame "on the live capture page at C6.21 frame 40 (laugh,
+     pitch -0.584 deg, yaw 45.963 deg)". My stills are the preset hand.before-draw, seed 1987, at the game's idle; the head's turn
+     there is NOT READ. If it is the capture's turn, the eye is the same place and (c) is no cause; if not, each line to the eye
+     turns by the difference. The export's live.ts line 368 lets the seat's head yaw go to 55.0 degrees.
+ (d) THE MIDDLE LINE. On the page it is found from the tapered and slid points, so its middle and its direction can differ a
+     little from the file's; the page's length reads 67.00 and 50.00 mm as the files', so the ends did not move along it.
+ What files give: (a) and (b) are certain differences, MEASURED or by file; (c) is open; (d) I expect small and have not read.
+ The three cells are exactly the three of the 22 tenths' cells where my sum is neither 0 nor 13; in the 19 others the page's read
+ is my sum. WHICH of (a) to (d) moves each of the three is NOT READ; files alone do not give it.
+
+D. ON PAPER: THE LEAST READ THAT GIVES THE HEAD'S MATRIX IN THE STILLS.
+ What: three lines more in block A of the drawer (a new file beside, mostpx_draw.mjs is not written again): into each line of
+   px.jsonl the head mesh's matrixWorld (16 numbers), the camera's place and its up carried into the head's own frame (the
+   inverse of that matrix), and the toothpick's matrixWorld. Read after the still, as now; no draw reads it.
+ The least start: rough, the placed file alone, the seat alone, three poses (gameRest, own00, own10): 4 stills with the control.
+   The head's node is not laid by the bench (the bench lays weights and the stick's place alone), so I expect one matrix for all.
+ Cost, by the last start's print: the page ready at 8 to 11 s, the first still about 22 s into a cell, 2.4 s a seat still: about
+   35 s; bound 240 s by KILL. Root dips about 5 MB (2,183 to 2,178 in the last start); /dev/shm about 5 MB of stills.
+ Forecast, a SUM from files, to be dated and pushed before any such start:
+   M1 the 4 stills the same bytes as the second start's stills of the same names (cmp);
+   M2 one head matrix for all 4 reads, to 1e-6;
+   M3 the camera stands 1.150 m (within 0.005) from the head's own origin (|placeM| = 1.1503 m by names.ts; the page's own floor
+      of 0.41 to 0.44 px a mm at the seat puts the stick's depth at no more than 1.17 to 1.25 m; 1.150 m would give 0.447);
+   M4 the camera's place in the head's frame within 0.010 m of the row's (-0.033391, -0.098559, 1.145566): this is the line that
+      says whether (c) is a cause. I hold no file that says the idle head's turn at that tick, so M4 is my least sure line: if it
+      falls, (c) is a cause and its size is then read.
+ A SECOND READ ON PAPER, no draw at all: my sums of row 665 once more on the two rough files with the ring set to 1.05 mm, all
+   else as the row (a python read through the guard, seconds, words and forecast pushed first). It would say what (a) alone does
+   to the three cells. It needs the lead's word; it is not made.
+
+WHAT STAYS: no start, no make; nothing placed, offered or laid; the made pair not committed; no row reworded; no head file
+changed; rows 665 and 719 NOT MET as worded.
