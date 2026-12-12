@@ -2934,3 +2934,30 @@ name /tmp/w/jq (trials closed) need the tree brought back
 first: git worktree add --detach /tmp/w/jq 0c9c5c51d, then
 ln -s the repo's node_modules into it.
 Forecasts in all: 257 cells, 68 not held, 2 not judged.
+
+## The 246.9 mm2 of AR3, by triangle: FORECAST (5:50 PM MT). A guess of mine read by file first
+
+At AR3 I wrote that his reader "counts a triangle by the mean of
+its points" and that I read the 246.9 mm2 as triangles "with a
+point inside and their middle outside", NOT READ by triangle.
+By file now (his reader shape_normals.py, 2138a2829, lines 36 to
+39): the off of a triangle is the mean of its three points'
+off; a triangle is "in the box" when ALL THREE of its points are
+in the box (sel[TS].all(1)). No "middle" is in it. So my words
+"their middle outside" were a guess that his file does not bear
+out; set right here: the triangles in question are those with
+one or two points in the box.
+A new reader of my own, read-only, area_over_10_off_by_points_
+of_each_triangle_in_the_box.py: his reader's arithmetic (copied,
+his file being a script) split by how many of a triangle's
+points are in the box (0, 1, 2, 3), on ecafd11e and on the
+scratch 13409779, face and box taken from his reader's own
+records at F1.33's peak. Not a draw; no make. Forecast:
+- AT1: on each file the four classes' sum is his allOfTheHead
+  (44,944.4; 40,495.3) within 0.1, and class 3 is his inTheBox
+  (5,663.2; 1,461.0) within 0.1.
+- AT2: class 0 reads the same mm2 and the same count of
+  triangles over 10 degrees on both files.
+- AT3: classes 1 and 2 together read 246.9 mm2 less on the
+  scratch than on ecafd11e, within 0.2.
+- AT4: class 1 alone loses less than class 2 alone.
