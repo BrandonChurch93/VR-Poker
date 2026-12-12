@@ -4471,3 +4471,7 @@ Steps in order. No mail between them unless a stop rule ends one.
 Nothing here is called MET. Headset: UNKNOWN."
 
 B7203 (3) done at 2:08 PM MT: git config gc.auto 0 set in this clone (.git/config) BEFORE any further commit. No gc, no repack, no prune. Fetch by named branch only.
+
+## B7203 (1) to (4) done; the walk's bound and forecast pushed before the start, 2:11 PM MT Dec 12 (B7203; item 267)
+
+(1) 15,794 files, 793.2 MB, each on origin by blob sha (paper b7203_dev_shm_files_on_origin_each_path_with_its_blob_sha.tsv, pushed first at dce861344; each comes back by git cat-file -p <sha>), removed from my ten folders; /dev/shm 3,621 to 2,797 MB. (2) none removed. (3) gc.auto 0; the 1,107 MB pack STAYS (it holds those blobs): NO gc, repack or prune in this clone, ever, without the lead's word. (4) limits: memory available and root each at or over 1,640 MB before a start, stop under 1,600; film: 3,300 MB. (5) walk tool walk_donnies_lines.tool.mjs (62e0cad6), forecast W1 to W3 in item 267.

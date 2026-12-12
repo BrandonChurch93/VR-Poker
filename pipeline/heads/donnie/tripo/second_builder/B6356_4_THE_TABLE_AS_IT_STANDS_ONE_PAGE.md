@@ -6851,6 +6851,75 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   for neither.
   Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+267. Added 2:11 PM MT Dec 12: B7203 (1) to (4): 793.2 MB of files on origin removed from
+  /dev/shm; (2) none; gc.auto 0; the walk's bound and forecast.
+  B7203 (1) to (4): THE FILES ON ORIGIN REMOVED FROM /dev/shm,
+  (2) NONE, gc.auto 0, AND THE WALK'S BOUND AND FORECAST, pushed
+  before the start. Nothing placed; no head file changed.
+  Free on / 1683 MB; memory's available column 4379 MB;
+  /dev/shm 2797 MB used of 3,979. By pgrep (0 lines)
+  nothing runs.
+  (3) DONE FIRST: git config gc.auto 0 in this clone, before
+  any further commit. No gc, no repack, no prune; the pack
+  stays. Fetch by named branch only from here.
+  (1) DONE. The paper, pushed first at dce861344:
+  b7203_dev_shm_files_on_origin_each_path_with_its_blob_sha
+  .tsv (15,794 paths, each with its blob sha and bytes; each
+  blob read as a blob of the same size in my own clone by git
+  cat-file --batch-check: 0 fell short). Each file was hashed
+  again just before it was removed: 0 had changed.
+  REMOVED, files and MB by the files' bytes:
+  - x: 12,824 files, 313.4 MB; left 747 MB (du).
+  - rr3: 139 files, 44.5 MB; left 835 MB (du).
+  - f: 15 files, 62.1 MB; left 549 MB (du).
+  - t: 57 files, 179.5 MB; left 330 MB (du).
+  - g: 1,624 files, 47.1 MB; left 121 MB (du).
+  - m: 51 files, 109.6 MB; left 6 MB (du).
+  - o: 17 files, 13.6 MB; left 77 MB (du).
+  - sh: 31 files, 0.3 MB; left 31 MB (du).
+  - k: 114 files, 22.7 MB; left 8 MB (du).
+  - q: 922 files, 0.4 MB; left 3 MB (du).
+  - Sum: 15,794 files, 793.2 MB.
+  - /dev/shm 3,621 MB used before, 2,797 after; memory's
+    available column 3,521 MB before, 4,401 after; root
+    1,685 MB before, 1,683 after (the paper's commit).
+  - LEFT HALF-EMPTY: all ten folders (each holds its files
+    not on origin; empty dirs left: x 117, g 33, rr3 4, t 2,
+    m 2, k 2, q 1). A TREE LEFT DIRTY: none of git's (git
+    worktree list names no tree under my ten folders).
+  - F, N and the loose files: untouched.
+  (2) NONE REMOVED. For no folder can I name from paper, with
+  no run, ONE pushed script at ONE pushed commit that gave
+  all its files not on origin: each holds the outputs of many
+  trials (f: 28 fitted pairs; t: 56 glb; x, rr3, g: stills
+  and records of queue jobs), and my papers cite many of
+  these bytes by sha256 as a reading's own film (t/u1 c19df4c3,
+  t/b3 0517acc0, f/n1 44514368). The ten folders STAY.
+  (4) TAKEN. My stricter gate stands for film: no film start
+  under 3,300 MB of memory available. The walk's and the film
+  start's own files are written under /dev/shm/s1/b7203.
+  (5) THE WALK, ONE rough start, seeds 2 and 5: tool
+  walk_donnies_lines.tool.mjs (62e0cad6; parsed once by node
+  --check; not run). One rough page at a time; autoplay on;
+  the night stepped 20 ticks at a look; each line of
+  Donnie's written with its first tick. No still.
+  MY BOUND: 240 s by the tool's wall, timeout 270 s; a night
+  ends at game.over or at 400,000 ticks; it stops itself if
+  memory available or root falls under 1,600 MB.
+  BY FILE (script/lines.json of the join's tree): E3.04 is
+  Donnie's "Pal! Saved your seat.", block E3 "Welcome back",
+  when "You sit down again".
+  THE FORECAST (by head):
+  - W1: exit 0 inside 240 s; both nights walked to game.over.
+  - W2: least memory available over 3,000 MB; root not under
+    1,640 MB.
+  - W3: E3.04 is found in at least one of the two nights. I
+    hold this weakly: whether the made-up player ever sits
+    down again in a night is NOT READ.
+  WHAT THE WALK CANNOT SAY: a line shorter than 20 ticks that
+  ends between two looks is not seen.
+  Why: NOT READ. Nothing MET. Headset: UNKNOWN.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
