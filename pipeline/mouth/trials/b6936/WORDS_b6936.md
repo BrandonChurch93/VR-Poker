@@ -66,7 +66,7 @@ By B6889 (3) a start that reads otherwise than its forecast stops this line of w
 its bound alone, with no reading, may go once more at 483 s (1.5 times the bound), said in the next mail. No start under
 1,640 MB free on root.
 
-Carried by B6948 (1), written 4:45 AM MT: the words of step 2 above stood on the tree, not pushed, when the turn ended at
+Carried by B6948 (1), written 4:43 AM MT: the words of step 2 above stood on the tree, not pushed, when the turn ended at
 4:31 AM; they are pushed as they stood. No tool of step 2 was written and no start ran. By B6948 (4): stop at 1,600 MB free.
 
 ## Limits
