@@ -835,3 +835,5 @@ Rough 0ede6f9a: 126 of 444: 28.99, 29.51; others 11.55, 11.16.
 None picked.
 Why: NOT READ. Nothing MET. Items 211, 212.
 Next: forecast, one start: that face, each shape's row left out in turn. Mail 8:22 AM.
+
+SENT 7:56 AM MT Dec 12 (the words above, 149 by wc -w).
