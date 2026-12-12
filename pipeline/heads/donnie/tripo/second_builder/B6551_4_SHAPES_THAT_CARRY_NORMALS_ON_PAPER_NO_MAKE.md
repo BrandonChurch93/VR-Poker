@@ -12132,3 +12132,42 @@ face or set is picked or offered.
 Read against his records: none holds these. Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 760 cells, 175 not held, 5 not judged.
+
+### Forecast OJ, written 8:23 AM MT Dec 12, before the run (B6945 (2))
+
+By HIS READER (the first builder's shape_normals.py, the reader
+the row B2266 (5) names; last changed at 2138a2829; not changed
+by me; it changes nothing and writes a report) on the HEADS'
+files of record, NOT FITTED, with --shapes, as my record b6635
+was made. No new reader of mine. Run script /dev/shm/s1/oj.sh
+(shell-parsed, never run; it stops before any run if a record's
+name is over 255 bytes; the names are 84, 78 and 85 by wc -c,
+taken before this was written). NO head file made, no draw. ONE
+start: three runs, one after the other: film ecafd11e at the
+join's laugh at hold 1, jaw 1 (jawOpen 0.6, mouthSmile 1,
+cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, the three
+brows; forecast OI says where I read it); rough 0ede6f9a at the
+face of my reads (jawOpen 0.5, no mouthUpperUp); rough at the
+join's laugh. Its bound: 10 minutes for the whole start; by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+Why this read: read OI's numbers at the join's face are sums of
+my reader; the bar's own reader has not been run at that face,
+nor on rough at either. This puts his reader's numbers beside
+mine. It turns no part of the row B2266 (5); which face that row
+means is not mine to say. No plan of a mend; no weight, row,
+way, face or set is picked or offered.
+
+- OJ1 (a CHECK against read OI's record): film, the join's face,
+  in the box: 799 points, mean off 28.0, 501 over 20 degrees.
+- OJ2 (a CHECK against read OF's record): rough, the face of my
+  reads, in the box: 444 points, mean off 28.45.
+- OJ3 (a CHECK against read OI's record): rough, the join's
+  face, in the box: 444 points, mean off 32.77, 309 over 20.
+- OJ4 (a CHECK): no shape of either face carries a NORMAL in
+  either file (every one False in the three reports).
+- OJ5 (a GUESS): film, the join's face, all of the head: mean
+  off over 13.31 (record b6635's at the face of my reads).
+- OJ6 (a GUESS): film, the join's face, in the box: more points
+  off over 30 degrees than 239 (record b6635's).
+No cause supposed.
