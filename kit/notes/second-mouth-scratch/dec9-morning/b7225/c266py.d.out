@@ -1,0 +1,53 @@
+c266.py: what @857-892,1174-1184, context 0; files named fit_mouth.py found under /home/user/workspace/vr-poker/pipeline/mouth/fit_mouth.py: 1
+FILE /home/user/workspace/vr-poker/pipeline/mouth/fit_mouth.py: 1659 lines, sha256 208ef277b4a2
+     857:     L = len(loop_rows)
+     858:     # The piece's own copies of the loop's points. Where the skin's edge runs out into a closed crack (a loop point
+     859:     # whose two neighbours stand within `crackUnderMm` of each other: both sides of the crack are skin and nothing
+     860:     # opens there), the copy of the crack's tip is drawn in to the middle of its neighbours, at rest and in every
+     861:     # shape, so that no band triangle runs out along the crack under the skin's edge. The skin is not touched.
+     862:     Qc = np.array(Q, dtype=float); Dc = [np.array(shapes[i][loop_rows], dtype=float) for i in range(len(names))]
+     863:     crack = fit.get("crackUnderMm", 0.5) * 0.001; tips = []
+     864:     for k in range(L):
+     865:         a_, b_ = (k - 1) % L, (k + 1) % L
+     866:         gap = np.linalg.norm(Q[a_].astype(float) - Q[b_].astype(float))
+     867:         if gap < crack and min(np.linalg.norm(Q[k].astype(float) - Q[a_]), np.linalg.norm(Q[k].astype(float) - Q[b_])) > 2 * gap:
+     868:             tips.append(k); Qc[k] = 0.5 * (Q[a_].astype(float) + Q[b_].astype(float))
+     869:             for i in range(len(names)):
+     870:                 Dc[i][k] = 0.5 * (np.asarray(shapes[i][loop_rows[a_]], float) + np.asarray(shapes[i][loop_rows[b_]], float))
+     871:     # zigsShut (off unless a fit names it; a fit without it is left byte for byte as it was): {"turns": [[from, to]]}.
+     872:     # Where the lip's edge steps back in depth between two neighbouring points, the band's triangle on that edge is
+     873:     # seen on edge from the seat (Sal's 17e026e3, row 11669: 88.9 to 89.8 degrees from flat-on, 70 px long, 0.07 px
+     874:     # wide, and the rough tier's 4 samples a px take it in single samples through the skin: 3 px). The copies of the
+     875:     # loop's points that stand between `from` and `to` round the mouth are drawn together at their middle, at rest
+     876:     # and in every shape, and the band's triangle between them (no area left) is not written. The skin is not touched.
+     877:     zs = fit.get("zigsShut")
+     878:     zs = zs.get(a.tier, zs) if isinstance(zs, dict) and isinstance(zs.get(a.tier), dict) else zs
+     879:     shut_groups = []
+     880:     if zs:
+     881:         for u, w_ in zs.get("turns", []):
+     882:             grp = [k for k in range(L) if float(u) - 1e-6 <= turn[k] <= float(w_) + 1e-6]
+     883:             if len(grp) >= 2:
+     884:                 apart = round(float(max(np.linalg.norm(Qc[i_] - Qc[j_]) for i_ in grp for j_ in grp)) * 1000, 2)
+     885:                 Qc[grp] = Qc[grp].mean(0)
+     886:                 for i in range(len(names)):
+     887:                     Dc[i][grp] = Dc[i][grp].mean(0)
+     888:                 shut_groups.append(grp)
+     889:                 report.setdefault("zigsShut", []).append({"turns": [float(u), float(w_)], "loopPoints": [int(k) for k in grp], "headRows": [int(loop_rows[k]) for k in grp], "stoodApartMm": apart})
+     890:     report["lipLoop"]["closedCracks"] = {"tips": tips, "headRows": [int(loop_rows[k]) for k in tips],
+     891:                                          "lengthMm": [round(float(np.linalg.norm(Q[k].astype(float) - Qc[k])) * 1000, 2) for k in tips]}
+     892:     loop_new = np.arange(n_new, n_new + L)                      # copies of the loop's points, in the hollow's colour
+   ...
+    1174:     # head's own points are not touched. The band then begins that far behind the lip's edge.
+    1175:     eb = fit.get("edgeBack")
+    1176:     eb = (eb.get(a.tier, []) if isinstance(eb, dict) else eb) if eb else None
+    1177:     if eb:
+    1178:         said = []
+    1179:         for w_ in eb:
+    1180:             sel = np.nonzero((np.asarray(turn) >= float(w_["turnFrom"]) - 1e-6) & (np.asarray(turn) <= float(w_["turnTo"]) + 1e-6))[0]
+    1181:             newP[n_old + n_new + sel, 2] -= float(w_["mm"]) * 0.001
+    1182:             Qc[sel, 2] -= float(w_["mm"]) * 0.001
+    1183:             said.append({"turnFrom": w_["turnFrom"], "turnTo": w_["turnTo"], "mm": w_["mm"], "points": [int(n_old + n_new + r) for r in sel]})
+    1184:         report["edgeBack"] = said
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 52; limit 60; the whole print in /tmp/l99/c266py.5f68d1.full.txt)

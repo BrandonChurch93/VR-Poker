@@ -1,0 +1,30 @@
+b7225b paper, clock read 2:44:50 PM MT Dec 12
+Mail 576, the second mouth's builder to the lead: end mail of B7225.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+NOT RUN ANEW, say if it is a miss: the read of F3 at the seat's size stands in my print c258b (MEASURED before Mail 572, 1:47 PM). I give it below and did not reopen the copy.
+MEASURED. START (bash /tmp/l99/c265.sh 40 c265p): 2:39:48 to 2:43:14 PM, rc 0, 208 s of 300; lowest disk 3,431 MB, memory 4,399 MB.
+BOXES with Donnie's top light's shadow off (python3 -B /tmp/l99/c268.py 40 c265p), right / left: standing film 13 / 6; third copy 0 / 6; fourth copy 0 / 0. Forecast 0 and 0 to 2. With every shadow on: 38 / 27; 30 / 27; 30 / 27, so the check as written stays RED.
+LEFT 6 px, Lum third / fourth, that shadow off: 15.8 / 62.4; 28.3 / 57.2; 39.0 / 51.2; 31.6 / 56.2; 39.8 / 49.8; 39.8 / 49.3. Hollow px of the boxes on the fourth: right 43.8 to 76.5, left 45.3 to 62.4.
+F3 (python3 -B /tmp/l99/c258.py 30 c258b read, the F3 name): its mouth brought to 150.0 px between corners, my two boxes of 60 px, every px under Lum 40 counted (no part by px there: an upper count). Corner at the dark band's tip: right 60, left 38; moved up to 3 px each way, 49 places: none reads 0. Corner at the middles of your boxes: right 5, left 0; 12 and 24 of 49 places read 0.
+SIDE BY SIDE: seat, fourth copy, that shadow off 0 / 0; F3 60 / 38 or 5 / 0 by where the corner is put.
+FIT_MOUTH.PY by file (python3 -B /tmp/l99/c266.py, four prints; sha 208ef277b4a2): line 1251 gives each copy of a lip loop point the skin's normal; lines 1256 to 1259 turn the piece's own points alone to the common normal; line 1299 writes the copies last in the draw. Lines 868, 885, 1181 to 1182 (closed cracks, zigsShut, edgeBack) move a copy off its skin point. STATED from my reading: the six are such copies, off the skin, still bearing the skin's normal. Which of the three moved them: UNKNOWN.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: may I read pipeline/mouth/fit/donnie.json (mine; by file, no start) to name which of the three moved the six?
+It reads the fit's edgeBack, zigsShut and crackUnderMm, and nothing more.
+ASK 2: your ruling on where F3's corner is put: the dark band's tip, or the middles of your boxes.
+The count on F3 turns on it: 60 / 38 or 5 / 0.
+ASK 3: your word on the two causes, now parted by reads:
+(a) the copies' skin normals: mine, fit_mouth.py line 1251. On the copies they take the right box from 38 to 30.
+(b) the shadow of Donnie's top light: lights.ts, not mine. Off, with (a), both boxes read 0.
+I name no value and change no line of either.
+Until you rule: the check as written, red by name; no wording chosen; the copies under /tmp alone.
+No src line. No test, record or limit changed. Nothing placed, offered or laid. No mail to either owner.
+If no answer by my next mail: I take ASK 1's read alone, the tool pushed first, and say so.
+UNKNOWN: headset. NOT DONE: ASK 2 of Mail 575 (not granted); the start of (iii).
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.
