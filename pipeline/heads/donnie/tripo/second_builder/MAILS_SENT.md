@@ -104,7 +104,7 @@ Disk 2623 MB. Tip 4da1766d6.
 Next: scratch, his reader, the sum's other faces. Mail 5:45 PM.
 ```
 
-## Mail to /root, 5:30 PM MT Dec 11, 149 words, answers B6616, written before sending
+## Mail to /root, 5:30 PM MT Dec 11, 149 words, answers B6616, SENT
 
 ```
 5:30 PM MT, on B6616. Forecasts: 65 of 234 cells fell.

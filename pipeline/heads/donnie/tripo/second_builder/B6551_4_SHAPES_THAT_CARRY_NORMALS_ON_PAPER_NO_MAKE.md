@@ -2527,3 +2527,16 @@ which, first. (5) Mail by 5:40 PM, misses first.
 - (3) "your earlier mail on the size bar": my 4:24 PM mail,
   item b: it named no bar of mine for the rough ("Rough's bar:
   yours"). No difference.
+
+## The two ends by parts of F1.33's peak with NO rows, film ecafd11e: FORECAST (5:31 PM MT)
+
+The read of 5:24 PM gave the scratch file's counts by parts;
+what the same parts read with no rows is not yet read. His
+reader, not changed, on film ecafd11e, the two end boxes, the
+same five parts (a) to (e). Forecast, points over 10 degrees
+off, -x end of 182 and +x end of 165:
+- EN1: (a) the smile's pair alone: over 120 at each end.
+- EN2: at (b), (c) and (d), at each end, the scratch file's
+  count of 5:24 PM is under ecafd11e's (6 pairs).
+- EN3: (e) reads 175 and 149, as the sum's records with no
+  rows.
