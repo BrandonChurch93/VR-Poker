@@ -2417,3 +2417,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   more_with_the_..._rows_left_out...json). All four cells held.
   Forecasts 423 cells, 104 not held, 4 not judged. One page item
   116.
+
+- 9:28 PM MT Dec 11: where the lips'-box reads on the scratch stand
+  (all by file, no draw, no make; scratch 13409779 NOT FITTED, of
+  no record, offered to no one). One table of seven rows: b6437/
+  b6729_one_table_of_my_every_frame_records_with_rows_left_out_film_
+  ecafd11e.md. Points over 10 off summed over every frame, then
+  frames with 15 or more further off: ecafd11e 7,959,024; all nine
+  rows 6,543,011 / 4,494; jawOpen's row out 6,992,104 / 4,774;
+  cheekSquint rows out 6,601,230 / 2,389; smile rows out 7,468,361
+  / 277; smile and cheekSquint rows out 7,544,716 / 37. Why: NOT
+  READ. Forecasts 424 cells, 104 not held, 4 not judged. One page
+  item 117. Mails sent 9:02 PM, 9:27 PM; next 9:53 PM. Nothing is
+  MET; nothing is built on the head (B6402 (2)); the lead owes the
+  words listed in this paper's earlier lines.

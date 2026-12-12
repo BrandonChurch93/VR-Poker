@@ -1303,6 +1303,13 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   content: none names the scratch. Why: NOT READ. Nothing MET.
 - Tally: 423 cells, 104 not held, 4 not judged.
 
+117. Added 9:28 PM MT: one table of seven rows from my every-frame
+  records (tool 628cc22ba; files b6437/b6729_one_table_of_my_every_
+  frame_records_with_rows_left_out_film_ecafd11e.json and .md; the
+  first table left as it stands). TB2 held. It reads no head and
+  calls nothing MET.
+- Tally: 424 cells, 104 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
