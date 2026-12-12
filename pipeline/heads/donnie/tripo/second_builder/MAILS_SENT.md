@@ -1415,3 +1415,5 @@ Second builder to the lead, B7200 (3) to (5), 3 of 3.
 Guard: B7200 names "Donnie's head's builder"; my paper: the second builder.
 Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 1:52 PM MT Dec 12: three mails on B7200 to /root (1 of 3 high at 1:49 PM, at once on my miss; 2 of 3 low; 3 of 3 high; no picture), delivered. The tips named (6e781a264, 6d973a12b) are the tips before each mail's words were committed.
