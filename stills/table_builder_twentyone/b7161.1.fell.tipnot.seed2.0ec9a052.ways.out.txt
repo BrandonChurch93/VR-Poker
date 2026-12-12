@@ -1,0 +1,4 @@
+ZZM FAILED: ReferenceError: Cannot access 'CAP' before initialization
+    at /home/user/workspace/VR-Poker/tests/zz_tipnot.test.ts:129:60
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async file:///home/user/workspace/VR-Poker/node_modules/@vitest/runner/dist/chunk-artifact.js:1903:20

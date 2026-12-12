@@ -1,0 +1,20 @@
+B7161 (1), SEED 2 READ: ONE LINE OF THE FORECAST FELL. WRITTEN
+BEFORE THE START OF SEED 3
+The table's second builder, 12:51 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the print's own lines; NOT CAST by the
+first table. Headset: UNKNOWN.
+
+bash /tmp/b7161.sh 2 (granted again by B7170 (1); the probe as
+set right, sha256 b6f0a9ad...8ec4da08, on (a4) 0ec9a052):
+ EXIT 0, 1 passed. 12:49:44 PM to 12:50:33 PM, 49 s by the wall.
+
+WHAT FELL: the seconds. Forecast 50 to 80 s; it took 49 s, one
+under. The longer window drew 4,087 ticks and cost no more
+time than the short one did (49 s on B7150). My guess of the
+cost of a drawn tick was too high.
+So for seed 3, set right here before its start: 62 to 75 s
+(it took 67 s on B7150), not 68 to 110. Its bound stays 165 s.
+
+Every other line of the forecast for seed 2 HELD (the reader's
+whole output: b7161.1.given.seed2.out.txt). The forecast for
+seed 3 stands as pushed but for the seconds.
