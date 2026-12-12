@@ -1,0 +1,28 @@
+== (a2) 0e336246: 252 (tick, part, card) pairs of a part of his hand through a card not his; with no O line 0
+   by way: down 252; on 12 ways; (way, card) pairs 29; cards 23
+   by part: index2 3; middle1 51; middle2 24; palm 50; pinky1 23; pinky2 19; ring1 50; ring2 32
+   by tick of the way (tick less S): +00 77; +01 99; +02 32; +03 3; +05 5; +06 3; +07 10; +08 2; -01 21
+   by where the card is: air 82; table 170
+   a card that was his, given up before the tick: 252 of 252; ticks since he gave it up: 00 66; 01 132; 02 32; 03 3; 05 5; 06 3; 07 9; 08 2
+   the card's middle 805.9 to 879.9 mm high; 45.6 to 122.8 mm from his left hold; lying flatter than 45 degrees 20, more upright 232
+   depth 0.070 to 40.592 mm; by part the deepest: index2 11.3; middle1 14.2; middle2 14.4; palm 40.6; pinky1 12.5; pinky2 13.9; ring1 18.4; ring2 16.9
+   a way: least 5, most 42 (way S 50965); ways down with none: not counted here
+== (a4) 0ec9a052: 246 (tick, part, card) pairs of a part of his hand through a card not his; with no O line 0
+   by way: down 246; on 12 ways; (way, card) pairs 29; cards 23
+   by part: index1 9; index2 11; middle1 55; middle2 30; palm 45; pinky1 22; pinky2 11; ring1 47; ring2 16
+   by tick of the way (tick less S): +00 98; +01 46; +02 12; +03 6; +04 26; +05 18; +06 4; +07 10; +08 2; +11 3; -01 21
+   by where the card is: air 76; table 170
+   a card that was his, given up before the tick: 246 of 246; ticks since he gave it up: 00 87; 01 79; 02 12; 03 6; 04 26; 05 18; 06 4; 07 9; 08 2; 11 3
+   the card's middle 781.0 to 879.9 mm high; 45.6 to 127.9 mm from his left hold; lying flatter than 45 degrees 72, more upright 174
+   depth 0.132 to 40.588 mm; by part the deepest: index1 8.7; index2 11.3; middle1 14.2; middle2 16.8; palm 40.6; pinky1 11.8; pinky2 10.5; ring1 18.7; ring2 12.1
+   a way: least 5, most 47 (way S 50965); ways down with none: not counted here
+== (a5) 20934d6d: 249 (tick, part, card) pairs of a part of his hand through a card not his; with no O line 0
+   by way: down 249; on 12 ways; (way, card) pairs 29; cards 23
+   by part: index1 16; index2 11; middle1 66; middle2 31; palm 50; pinky1 24; pinky2 3; ring1 43; ring2 5
+   by tick of the way (tick less S): +00 78; +01 27; +02 17; +03 32; +04 26; +05 18; +06 4; +07 10; +08 2; +11 3; -01 32
+   by where the card is: air 93; table 156
+   a card that was his, given up before the tick: 249 of 249; ticks since he gave it up: 00 105; 01 31; 02 17; 03 34; 04 26; 05 18; 06 4; 07 9; 08 2; 11 3
+   the card's middle 781.0 to 879.9 mm high; 45.6 to 127.9 mm from his left hold; lying flatter than 45 degrees 145, more upright 104
+   depth 0.107 to 28.417 mm; by part the deepest: index1 8.7; index2 11.3; middle1 18.0; middle2 16.8; palm 28.4; pinky1 11.9; pinky2 6.7; ring1 14.0; ring2 11.7
+   a way: least 3, most 49 (way S 50965); ways down with none: not counted here
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

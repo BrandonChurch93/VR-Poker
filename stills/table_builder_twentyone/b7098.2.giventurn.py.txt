@@ -10,10 +10,17 @@
 import sys, glob, re, math
 O = re.compile(r"^ZZP O (\d+) (\S+) seat (\S*) +where (\S+) heldBy (\S+) at \S+ \S+ \S+ axis (\S+) (\S+) (\S+) toHold \S+; changes: (.*)$")
 A = re.compile(r"^ZZP A (\d+) (\S+) axis (\S+) (\S+) (\S+)")
-for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
+# "<name>=<stem>=<stem with A lines>": the A lines (his cards in his hand the tick before) are taken from another
+# tree's prints of the same night, way for way. That is right only if the two trees draw a card IN HIS HAND alike;
+# the trials (a4), (a5) and (a2) change no line of that by file, but it is my reading, NOT MEASURED.
+for name, stem, *more in (a.split("=", 2) for a in sys.argv[1:]):
     rows = []; leave = []
     for f in sorted(glob.glob(stem + ".donnie.*.S*.out.txt")):
         S = int(re.search(r"\.S(\d+)\.out", f).group(1)); ax = {}; mine = {}
+        if more:
+            for l in open(f.replace(stem, more[0])):
+                a2 = A.match(l)
+                if a2: mine[(int(a2.group(1)), a2.group(2))] = tuple(float(a2.group(i)) for i in (3, 4, 5))
         for l in open(f):
             m = O.match(l)
             a2 = A.match(l)
@@ -31,6 +38,7 @@ for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
     for lab, g in (("a card that was his", his), ("a card never his", oth)):
         if not g: print(f"   {lab}: none"); continue
         m = max(g); print(f"   {lab}: the most thin-axis turn in a tick {m[0]:.1f} degrees (way S {m[1]}, tick {m[2]}, {m[3]}); over 12 degrees {sum(1 for r in g if r[0] > 12)}, over 20 degrees {sum(1 for r in g if r[0] > 20)}, over 26.5 degrees {sum(1 for r in g if r[0] > 26.5)}; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted")
+    if more: print(f"   (the A lines of the tick before are borrowed from {more[0]})")
     lv = sorted({(r[2], r[3]): r for r in leave}.values())
     if not lv: print("   on the tick a card leaves his fan: none (no A line in these prints, or no such tick in a way's window)")
     else:

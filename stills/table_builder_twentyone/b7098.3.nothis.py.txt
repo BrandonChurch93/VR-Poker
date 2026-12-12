@@ -1,0 +1,41 @@
+# B7098 (2): what the "part of his hand through a card not his" pairs are, from the probe's prints.
+# python3 b7098.3.nothis.py.txt "<name>=<stem>" ...
+# A pair is (tick, part, card, mm) of the line "ZZP SUM 1 any part through a card" where the card has no C line
+# on that tick (it is not his then); the same rule as b7072.6.table.py.txt. Each is joined to the card's O line of
+# that tick (where it is, how high, how flat, when he gave it up).
+import sys, glob, re, collections
+O = re.compile(r"^ZZP O (\d+) (\S+) seat (\S*) +where (\S+) heldBy (\S+) at (\S+) (\S+) (\S+) axis (\S+) (\S+) (\S+) toHold (\S+); changes: (.*)$")
+for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
+    R = []
+    for f in sorted(glob.glob(stem + ".donnie.*.S*.out.txt")):
+        L = open(f).read().split("\n"); C = set(); Ol = {}
+        m = re.search(r"way (down|up) of the night.*? on tick (\d+);", next(l for l in L if l.startswith("ZZP HEAD"))); d, S = m[1], int(m[2])
+        for l in L:
+            m = re.match(r"ZZP C (\d+) (\S+) ", l)
+            if m: C.add((int(m[1]), m[2])); continue
+            m = O.match(l)
+            if m: Ol[(int(m[1]), m[2])] = m
+        anyl = next(l for l in L if l.startswith("ZZP SUM 1 any part through a card"))
+        for t, p, c, mm in re.findall(r"(\d+) (\w+) (card\.\d+) ([\d.]+)", anyl.split(":", 2)[2]):
+            t = int(t)
+            if (t, c) in C: continue
+            o = Ol.get((t, c)); ago = None; where = "NO O LINE"; y = flat = hold = None
+            if o:
+                where = o.group(4); y = float(o.group(7)); flat = abs(float(o.group(10))); hold = float(o.group(12))
+                g = [int(k) for k, v in re.findall(r"(\d+) ([^>]*?)(?: >|$)", o.group(13)) if not v.startswith("Donnie|")]
+                was = "Donnie|" in o.group(13); ago = (t - max(x for x in g if x <= t)) if was and any(x <= t for x in g) else None
+            R.append(dict(S=S, d=d, off=t - S, p=p, c=c, mm=float(mm), where=where, y=y, flat=flat, hold=hold, ago=ago))
+    print(f"== {name}: {len(R)} (tick, part, card) pairs of a part of his hand through a card not his; with no O line {sum(1 for r in R if r['where'] == 'NO O LINE')}")
+    if not R: continue
+    cnt = lambda key: "; ".join(f"{k} {v}" for k, v in sorted(collections.Counter(key(r) for r in R).items(), key=lambda kv: str(kv[0])))
+    print(f"   by way: {cnt(lambda r: r['d'])}; on {len({r['S'] for r in R})} ways; (way, card) pairs {len({(r['S'], r['c']) for r in R})}; cards {len({r['c'] for r in R})}")
+    print(f"   by part: {cnt(lambda r: r['p'])}")
+    print(f"   by tick of the way (tick less S): {cnt(lambda r: '%+03d' % r['off'])}")
+    print(f"   by where the card is: {cnt(lambda r: r['where'])}")
+    G = [r for r in R if r['ago'] is not None]
+    print(f"   a card that was his, given up before the tick: {len(G)} of {len(R)}; ticks since he gave it up: {cnt(lambda r: 'never his or no line' if r['ago'] is None else '%02d' % r['ago'])}")
+    H = [r for r in R if r['y'] is not None]
+    if H: print(f"   the card's middle {min(r['y'] for r in H):.1f} to {max(r['y'] for r in H):.1f} mm high; {min(r['hold'] for r in H):.1f} to {max(r['hold'] for r in H):.1f} mm from his left hold; lying flatter than 45 degrees {sum(1 for r in H if r['flat'] > 0.7071)}, more upright {sum(1 for r in H if r['flat'] <= 0.7071)}")
+    print(f"   depth {min(r['mm'] for r in R):.3f} to {max(r['mm'] for r in R):.3f} mm; by part the deepest: " + "; ".join(f"{p} {max(r['mm'] for r in R if r['p'] == p):.1f}" for p in sorted({r['p'] for r in R})))
+    w = collections.Counter(r['S'] for r in R); print(f"   a way: least {min(w.values())}, most {max(w.values())} (way S {max(w, key=w.get)}); ways down with none: not counted here")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")

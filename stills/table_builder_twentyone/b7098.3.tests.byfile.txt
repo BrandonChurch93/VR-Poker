@@ -1,0 +1,42 @@
+B7098 (3): tests on tree 0ec9a052 by names in the files
+(git grep -l -E on tests/); NOT RUN.
+The table's drawer with a built man (25):
+ join.oneglass.walk.ts
+ scene.sal.actions-props.test.ts
+ scene.sal.all-clips.test.ts
+ scene.sal.audio-and-perf.test.ts
+ scene.sal.b707-sip-look.test.ts
+ scene.sal.ended-pace.test.ts
+ scene.sal.idle-sipcut.test.ts
+ scene.sal.idle-start.test.ts
+ scene.sal.lifecycle.test.ts
+ scene.sal.plainchange.test.ts
+ scene.sal.serve.test.ts
+ scene.sal.sip-glass.test.ts
+ scene.sal.smoke-stress.test.ts
+ scene.sal.smoke-track.test.ts
+ scene.sal.transitions.test.ts
+ scene.sal.walkhome-cutters.test.ts
+ scene.sal.walkhome-seeds.test.ts
+ scene.sal.walkhome-table.test.ts
+ table.carryfan.test.ts
+ table.carryglass.test.ts
+ table.fansteps.test.ts
+ table.heldcards.test.ts
+ table.homeglass.test.ts
+ table.levelwhiskey.test.ts
+ table.loosesteps.test.ts
+Of those, a played night (startNight):
+ join.oneglass.walk.ts
+ scene.sal.b707-sip-look.test.ts
+ scene.sal.idle-start.test.ts
+ table.fansteps.test.ts
+ table.loosesteps.test.ts
+Of those, naming a discard, a swap, wayFromOf or rideWayPose:
+ join.oneglass.walk.ts
+ table.carryfan.test.ts
+ table.fansteps.test.ts
+ table.loosesteps.test.ts
+Patterns: (1) tableSystem|from "../src/scenes/table"|scenes/table/draw"
+ (2) builtDonnie|joinDonnie|builtVince|joinVince|builtSal\b|joinHeld|seatSal
+ (3) startNight  (4) wayFromOf|rideWayPose|discard|cards_swapped

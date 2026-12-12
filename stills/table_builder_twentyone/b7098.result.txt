@@ -1,0 +1,147 @@
+B7098: THE TRIAL (a5), TWO STARTS; THE 246 | 294; TESTS BY FILE
+The table's second builder, 10:51 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me (commands below) unless marked. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Donnie alone;
+the other two men stay UNKNOWN by name.
+
+MISSES AND WHAT FELL, FIRST
+ a. MY MISS IN THE TRIAL: my even line counts "+ 1" from the
+    tick the card left his hand, and the first tick a given-up
+    card is drawn off his fan is already one tick after that. So
+    on (a5) it turns TWO parts on its first tick: 37.7 degrees
+    on every one of 29 | 42 (tick, card) pairs (2 x 18.9). With
+    the leaving tick counted, the most turn of a given-up card
+    in any tick is 13.3 | 13.4 on the top and (a2), 25.2 | 25.2
+    on (a4), 37.7 | 37.7 on (a5): (a5) is the worst of the four
+    on the very count it was for.
+ b. THE 0 | 0 IS NOT KEPT on (a5): kept with given up 24 | 33,
+    and the kind of the closed a3 (one his and not on its way)
+    is back: 36 | 23, deepest 24.650 | 24.630 mm. All 24 | 33
+    are 0 to 1 ticks after the card was given up.
+ c. SIX forecasts of mine fell (b7098.1.forecast.txt, pushed
+    before any start; the first three written and pushed before
+    the second start): kept with given up, seed 2: 0 to 20,
+    MEASURED 24. One his and not on its way: 0 to 6 | 0 to 6,
+    MEASURED 36 | 23. Leaving tick: 15 to 32 degrees, MEASURED
+    37.7 | 37.7. Hand through a card not his, seed 3: 290 to
+    380, MEASURED 276 (low).
+ d. MY 10:36 MAIL IS SET RIGHT BY THIS: I wrote the turn on the
+    leaving tick UNKNOWN. It is now counted for (a4) too (the
+    line of the tick before borrowed from (a5)'s prints of the
+    same night): 25.1 | 25.1 at the most, over 20 degrees on 20
+    of 29 | 36 of 42. The borrowing is right only if a card IN
+    HIS HAND is drawn alike on the trees: by file no trial
+    changes that; NOT MEASURED.
+ e. GUARD: no hash, count or name of B7098 differs from my paper.
+
+(1) THE TRIAL (a5), draw.ts ONLY, 9 lines in, 4 out, on (a4)
+"The turn of a card Donnie gave up goes evenly: its own rule's
+turn at a share that falls by one part of FAN_WAY_TICKS (12) a
+tick from the tick it left his hand, or at its own share where
+that is less; wherever he keeps a card of that fan. Its place is
+not touched." Said before the start: it gives up (a4)'s "never
+more upright than the kept" by about one kept step.
+Scratch 20934d6dbaf819b3aec9b4beb11525efb79944b8, branch
+twentyone/scratch-a5-b7098-on-a4. NOT OFFERED. Type check first:
+timeout 280 node_modules/.bin/tsc --noEmit, exit 0. Probe with
+one line more (ZZP A), sha256 81733c8f..., copy pushed.
+bash /tmp/b7098.1.sh 2: exit 0, 1 passed, 48 s; available 7,168
+MB before, least 6,589; 9,472 MB free on /.
+bash /tmp/b7098.1.sh 3: exit 0, 1 passed, 70 s; available 7,159
+MB before, least 6,533; 9,468 MB free on /.
+Two starts of two used. No red by exit.
+
+                           seed 2, 45 ways   | seed 3, 63 ways
+                           (a2)  (a4)  (a5)  | (a2)  (a4)  (a5)
+joints, palm, fan on way      0     0     0  |    0     0     0
+two of his fan on their way   0     0     0  |    0     0     0
+KEPT WITH GIVEN UP           47     0    24  |  104     0    33
+ their deepest, mm         13.2   0.0   9.6  | 24.2   0.0   7.6
+two not his                  25     0     0  |   39     0     0
+one his, not on its way       0     0    36  |    0     0    23
+hand through card not his   252   246   249  |  378   294   276
+most turn, card of his    25.339 on all      | 25.212 on all
+GIVEN-UP CARD, thin axis, degrees in a tick:
+ on the leaving tick       13.3  25.1  37.7  | 13.3  25.1  37.7
+  pairs over 20 degrees       0    20    29  |    0    36    42
+  of pairs                   29    29    29  |   42    42    42
+ after the leaving tick    13.3  25.2  18.9  | 13.4  25.2  18.9
+  pairs over 20 degrees       0    87     0  |    0   126     0
+  of pairs                  290   290   290  |  358   358   358
+(The top's given-up turns are (a2)'s on both nights.)
+
+(2) BY FILE, NO START: THE 246 | 294 ON (a4), ONE PARAGRAPH
+Every one is on a way DOWN (12 | 16 ways; 29 | 42 (way, card)
+pairs) and every one is with a card that WAS HIS, given up 0 to
+11 | 0 to 6 ticks before: 166 of 246 | 251 of 294 on the tick it
+was given up or the one after, and 98 + 46 | 146 + 93 on ticks
+S and S+1 of the way (21 | 11 on S-1). So it is the given-up
+card in its first two ticks off his fan, 45.6 to 127.9 | 45.6
+to 122.6 mm from his left hold, still more upright than 45
+degrees in 174 | 274, 781.0 to 879.9 | 822.7 to 879.9 mm high,
+inside the hand that held it: the palm 45 | 72 (deepest 40.6 mm
+both nights), the first joints of the middle and ring fingers
+55 + 47 | 61 + 72 (deepest 14.2 and 18.7 | 14.2 and 16.0), the
+pinky's first 22 | 36, the index's first 9 | 2, the second joints
+of the four 68 | 51; thumb none. The world calls the card "table" in 170 | 165 and
+"air" in 76 | 129. (a2)'s 252 | 378 are on the same count of
+ways and of (way, card) pairs (12 | 16; 29 | 42), all with a
+card that was his; (a4) touches the card's turn, not its place.
+Reader b7098.3.nothis.py.txt, outputs b7098.3.nothis.seed<2|3>.
+
+(3) TESTS OF RECORD THAT READ THE RIDERS' LOOP, BY FILE, NONE RUN
+Read on tree 0ec9a052 by names in the files; my reading, NOT RUN.
+ READS IT, by its own words: tests/table.fansteps.test.ts. Line
+  185, the whole night's rough count: cards that have left a
+  hand (wayFromOf, its lines 35 and 265) are read as drawn and
+  held at 0 turns over 30 degrees (its line 125) for every man. Line 469, "the
+  drawer keeps nothing". Line 523, "a card that has left a hand
+  takes none of the hand's later steps, and is drawn at the same
+  place whether every tick before was drawn or none".
+  FORECAST, not run: line 185 goes red on (a5) if it reads
+  Donnie's leaving tick (37.7); (a4)'s 25.2 is thin axis only.
+ LIKELY READS IT (a played night, built Donnie and Sal, the
+  table's drawer; names wayLeftOf; its test names NOT READ):
+  tests/table.loosesteps.test.ts.
+ MAY READ IT (built Donnie and Vince, made-up world, cards set
+  to "discards" at its line 151; whether they ride: NOT READ):
+  tests/table.carryfan.test.ts.
+ NAMES carryFan, no discard found in it: tests/table.heldcards.
+  test.ts. NOT READ further.
+ CALL onmove.ts, which the loop calls, but no trial changes a
+  line of onmove.ts: men.moneyhand, scene.sal.b931-gather,
+  scene.sal.body-wholestep, scene.sal.handsteps, table.handsteps,
+  table.touchlate, table.touchtick, table.turnshort,
+  table.twonights (all tests/<name>.test.ts).
+ 20 more tests build the table's drawer with a built man and no
+  discard, swap, wayFromOf or rideWayPose by name (the list is
+  in b7098.3.tests.byfile.txt). A walker, tests/join.oneglass.
+  walk.ts, plays a night and is not a test file.
+
+WHAT I PROPOSE, none of it started (an unnamed run is asked
+first). (i) (a5) is CLOSED or not by the lead's word; my own
+reading is that it fell by my miss in a. (ii) ONE trial (a6) on
+(a4): the same even line WITHOUT the "+ 1" (counted from the
+first tick the card is drawn off his fan), draw.ts only, 1 line
+changed; by arithmetic the leaving tick would be one part (18.9)
+and the line one tick more upright than (a5)'s, so the crossings
+are UNKNOWN and I would forecast them before any start. (iii) Or
+(a4) stands as the one with 0 | 0 and its 25-degree steps.
+DEFAULT with no word: I stand; (a2), (a4) and (a5) stay on
+scratch as they are; heartbeats go on.
+
+Nothing is named, offered, joined or laid. Nothing called MET or
+NOT MET. No bar set; no limit, pin or test of record changed. The
+faults stand FOUND, NOT MENDED. Nothing sent to an owner, the
+joiner, the third reader or the men's builder.
+
+COMMANDS (in /home/user/prints; outputs pushed beside this)
+python3 b7072.6.table.py.txt <stem a4> <stem a5> "<T>" "<A>"
+ -> b7098.2.table.seed<2|3>.a4.a5.out.txt
+python3 b7098.2.giventurn.py.txt "<name>=<stem>[=<stem of A>]"
+ -> b7098.2.giventurn.seed<2|3>.out.txt
+python3 b7082.3.split.py.txt, b7005.3.count.py.txt
+ -> b7098.2.split.seed<2|3>.out.txt, b7098.2.count.seed<2|3>
+python3 b7098.3.nothis.py.txt "<name>=<stem>" ...
+ -> b7098.3.nothis.seed<2|3>.out.txt
+(a5) stems: b7098.1.tipnot.seed<2|3>.20934d6d.
