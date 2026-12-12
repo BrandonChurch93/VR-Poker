@@ -2943,3 +2943,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - No start is running. Next, by B6968 (2), by file, no start: the
   six lines, then what in my two head files sets the upper lid's
   place and the eye's place at rest. Mail due 6:14 AM.
+
+## Note of 6:01 AM MT Dec 12
+
+- B6968 (2) done by file, no start, no forecast (item 201): the
+  eye's place at rest is the nodes eyeball_L, eyeball_R (a
+  translation alone); the upper lid's place at rest is the
+  POSITION row of the draw `head`; the node `head` has no extras,
+  so by the join's code the page's head.numbers are the STATED
+  ones. Guard: B6968 names public/assets/heads/donnie_{rough,
+  film}.glb; my paper and trees hold public/assets/men/donnie-
+  head.{film,rough}.glb (join: db9ba1f1, 6d6ee6fb; mine ecafd11e,
+  0ede6f9a). No head file changed. Mail due 6:14 AM.

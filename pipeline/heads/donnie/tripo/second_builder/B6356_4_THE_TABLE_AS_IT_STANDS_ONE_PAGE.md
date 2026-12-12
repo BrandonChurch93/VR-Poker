@@ -2980,6 +2980,62 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   offered.
 - Tally: 662 cells, 147 not held, 5 not judged.
 
+201. Added 6:01 AM MT Dec 12: B6968 (2), what in my two head files
+  sets the upper lid's place and the eye's place at rest.
+  By file, NO start, NO head file made or changed, NO draw; a read
+  that ran with NO forecast (B6968 (2) asked a saying, not a guess).
+  Read: the six lines of B6968 (the faces' owner's, MEASURED by him,
+  not read against his paper cbf098325, which I may not fetch); the
+  JSON part of my two head files donnie-head.film.glb ecafd11e and
+  donnie-head.rough.glb 0ede6f9a, NOT FITTED; their papers donnie-
+  head.{film,rough}.json; and, in the join's tree /tmp/w/j3 (tip
+  0743e0b4e), src/faces/head.ts, names.ts, live.ts, heads.own.json
+  and public/assets/men/donnie-head.{film,rough}.glb.
+  1. The eye's place at rest (MEASURED, the glb's JSON): the nodes
+     eyeball_L and eyeball_R, a translation alone, no turn, no
+     scale: [42.79, 1.57, -19.08] and [-44.09, 0.09, -19.32] mm,
+     under the node donnie_head (z +72 mm). The same in film and
+     rough to 0.001 mm, and the same in the join's placed pair
+     (film db9ba1f1, rough 6d6ee6fb).
+  2. The eye's own turn (STATED by the papers' eyesFromHis, not
+     measured again): no node turn; it lies in each ball's own
+     rows: left ball 6.07 degrees to his left, up -0.23; right
+     ball -4.23, up 1.31 (rough 6.09, -0.23; -4.25, 1.32). Ball's
+     radius 23.5 mm (fit.lids). The balls carry no shapes (0
+     targets, MEASURED), so nothing in the file moves an eye.
+  3. The upper lid's place at rest: the POSITION row of the draw
+     `head` alone, every shape at 0; no node of its own, no skin,
+     no rig (MEASURED: skins 0, animations 0). STATED by the papers
+     (fit.lids, lidsClose): the rim was laid on his file's lid
+     line by fit.py (98 rim points film, 40 rough; off its goal
+     0.002 mm at most), held 0.35 mm clear of the ball (lidClearMm);
+     the opening at rest 13.3 mm film, 13.0 mm rough, both eyes.
+  4. Away from rest the lid moves by the shapes of `head` alone:
+     eyeBlink, eyeLookDown, eyeWide, eyeSquint, each Left and
+     Right, are named in both files (MEASURED, 8 of 67 and 8 of
+     57), POSITION alone, no normal rows. Whether a step after
+     fit.py moved the upper rim at rest: NOT READ.
+  5. Neither file carries a number of its eye turns or of its
+     blink: the node `head` has no extras in film, rough, or the
+     join's placed pair (MEASURED). By the join's src/faces/head.ts
+     :163-164 and names.ts:90-99 the page's head.numbers are then
+     the STATED ones of live.ts:106-109 (eye turn in 30, out 32, up
+     22, down 26; blink shut at 1), and heads.own.json has no entry
+     for Donnie. STATED from reading the code; no page was run.
+  6. Guard: B6968's line 5 names public/assets/heads/donnie_rough.
+     glb and donnie_film.glb. No folder public/assets/heads stands
+     in my tree, /tmp/w/j2 or /tmp/w/j3; my paper and those trees
+     hold public/assets/men/donnie-head.{film,rough}.glb. The
+     join's are film db9ba1f1, rough 6d6ee6fb, not my heads of
+     record ecafd11e, 0ede6f9a (my tree's public/assets/men holds
+     ecafd11e, 0ede6f9a). Which pair he read: UNKNOWN to me.
+  Read against the first builder's records: the papers donnie-head.
+  {film,rough}.json are the heads' own (his steps and mine); no
+  other record of his was opened. Why the lid reads flat at his
+  cells: NOT READ. No cause supposed. Nothing MET; nothing changed,
+  picked or offered.
+- Tally: 662 cells, 147 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
