@@ -719,7 +719,9 @@ taken out of the tree (0 changes after).
 - THE JUMP BY ITS PARTS: 116.4 mm = 88.1 mm across x toward the table, 17.3 mm down, 74.0 mm across z, on the
   first draw with the stamp in the world; the clip goes from step 1 to step 2 on that draw (on seed 2 the
   clip's step stood).
-- The wrist's way to the stamped top: 265.1 mm on 28,655 (my sum), 198.3 mm on 28,656, 159.2 mm on 28,660.
+- The wrist's way to the stamped top: 265.1 mm on 28,655 (my sum), 188.4 mm on 28,656, 160.3 mm on 28,660.
+  MISS: commit 5e424ad3 has 198.3 and 159.2 mm on this line, written before I had read the print's two
+  numbers; set right here from the print (my sum from the two places gives 188.5 and 160.3).
 - The steps before the stamp (54.2, 52.1 mm) and the two after it (116.4, 72.7 mm) go the same way across
   the felt (x and z both up); the two after are 2.2 and 1.4 times as long.
 
