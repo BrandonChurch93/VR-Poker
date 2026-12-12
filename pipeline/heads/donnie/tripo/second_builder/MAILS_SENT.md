@@ -779,3 +779,5 @@ The bar's own face NOT READ under the four. No pick made.
 NY, NOT FITTED, his records hold none, b6437/b6945_the_off_under_two_rows_*: film further off 234,386, mean off 3.54; rough 188,061, 4.132.
 Why: NOT READ. Nothing MET. Items 206, 207.
 Next: forecast, one start: the bar's own face, by sum. Mail 7:38 AM.
+
+SENT 7:12 AM MT Dec 12 (the words above, 147 by wc -w).
