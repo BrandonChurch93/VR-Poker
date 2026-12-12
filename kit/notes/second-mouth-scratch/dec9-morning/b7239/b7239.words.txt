@@ -1,0 +1,12 @@
+b7239.words.txt: the words and forecast for the reads of B7239, pushed before any of them.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+ASK 1, F3 WITH THE SEARCH WIDENED: python3 -B /tmp/l99/c271.py 30 c271a. No start. It reads the /tmp copy of F3 (sha 0fdc9fa0c9c6) alone; references/approved is not opened. I take B7239 (ASK 1), "by file on the picture copy alone", as lifting B6982 (3) for this read of that copy and no further.
+ The search is not bound by your corner boxes: from the dark band's column found at Lum 25 it walks outward, column by column, while the column holds 2 or more px under T that touch the last column's rows. The tip is where the walk ends. It prints how far it ran and how tall the band stood, so a band that runs on into a shade of the face is seen.
+ FORECAST: at Lum 25 the tips as before (x 1725 and 1869), F3 reads 56 / 38. At Lum 40 the tips lie 5 to 40 px further out on each side and F3 reads right 0 to 20, left 0 to 20. At Lum 60 the band runs on into the shade beside the mouth on one side at least (over 60 columns, or a band over 30 px tall): no tip of the opening found there.
+ASK 2: python3 -B /tmp/l99/c272.py 40 c272a 1b847a62 '*' <my clone> /tmp/wtJ. By file, nothing run. FORECAST: 1 to 6 files hold it: a record of the men's files and one or two tests.
+ASK 3: the same tool for the fit's report: needle edgeBack, ends .json, roots /tmp/s113 and my clone's pipeline. And c266.py as pushed, on fit_mouth.py, for where it writes its report. FORECAST: UNKNOWN whether a report stands; if none, I say so and make none.
+THE ONE WORDING: on paper in the end mail, with what the standing film, the third copy and the fourth copy read under it from the stills I hold. No new still. No limit, test or record changes.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET. The limit is the lead's to rule on.
