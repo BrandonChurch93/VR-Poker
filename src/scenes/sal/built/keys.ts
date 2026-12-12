@@ -48,6 +48,13 @@ export const KEYS_KNUCKLE_M = 0.055;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
 export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
 
+/** B6647 (1), scratch trial, the pace: the most the keys' lean changes in a tick, 2.0 degrees in a whole step of four ticks. */
+export const KEYS_LEAN_PACE_RAD = (0.5 * Math.PI) / 180;
+/** B6647 (1), scratch trial, the share: the head's most fall to the room (the faces' cap, src/faces/live.ts MAX_DOWN_HEAD_PITCH_DEG). */
+export const KEYS_HEAD_DOWN_MOST_RAD = (30 * Math.PI) / 180;
+/** B6647 (1), scratch trial, the share: the most the neck and head are lifted for it (faces.live.headMaxDegrees.up of the config). */
+export const KEYS_HEAD_LIFT_MOST_RAD = (20 * Math.PI) / 180;
+
 /** The keys' move as the part reads it: the action's first tick, where the keys lay, and where they land (null: not known yet). */
 export interface KeysMove {
   readonly since: number;
@@ -109,12 +116,21 @@ export const keysPlanAt = (move: Readonly<KeysMove>, tick: number, restShoulder:
   if (!(age > 0) || age >= KEYS_TICKS.rest) return null;
   const target = keysHoldAt(move.from, move.to ?? move.from, restHold, age);
   const sh = restShoulder.R;
-  const d = Math.hypot(target[0] - sh[0], target[1] - sh[1], target[2] - sh[2]);
+  const weightAt = (a: number): number => Math.min(smooth(a / KEYS_BLEND_TICKS), smooth((KEYS_TICKS.rest - a) / KEYS_BLEND_TICKS));
   // The take-off's own sum (./takeoff.ts, `leanForTarget`): none while the place is 140 mm inside his palm's reach, the most at the reach.
   // The place is the hold's; the knuckle the arm's rig reaches with stands KEYS_KNUCKLE_M further out (./man.ts).
-  const need = target[2] <= sh[2] ? 0 : Math.max(0, Math.min(1, (d + KEYS_KNUCKLE_M - (palmReachM - 0.14)) / 0.14)) * KEYS_LEAN_MOST_RAD;
-  const armWeight = Math.min(smooth(age / KEYS_BLEND_TICKS), smooth((KEYS_TICKS.rest - age) / KEYS_BLEND_TICKS));
-  return { phase: "sliding", side: "R", target, armWeight, leanRad: need * armWeight, carrying: false, underTable: false };
+  const leanAt = (a: number): number => {
+    if (!(a > 0) || a >= KEYS_TICKS.rest) return 0;
+    const t = a === age ? target : keysHoldAt(move.from, move.to ?? move.from, restHold, a);
+    const d = Math.hypot(t[0] - sh[0], t[1] - sh[1], t[2] - sh[2]);
+    return (t[2] <= sh[2] ? 0 : Math.max(0, Math.min(1, (d + KEYS_KNUCKLE_M - (palmReachM - 0.14)) / 0.14)) * KEYS_LEAN_MOST_RAD) * weightAt(a);
+  };
+  // B6647 (1), scratch trial, the pace: the least, over every tick of the part, of that tick's own lean and KEYS_LEAN_PACE_RAD for each tick
+  // between (none at the part's two ends). So the lean changes by no more than 2.0 degrees in a whole step, in and out, and a tick drawn
+  // alone equals the tick in a run.
+  let leanRad = Infinity;
+  for (let a = 0; a <= KEYS_TICKS.rest; a++) leanRad = Math.min(leanRad, leanAt(a) + KEYS_LEAN_PACE_RAD * Math.abs(age - a));
+  return { phase: "sliding", side: "R", target, armWeight: weightAt(age), leanRad, carrying: false, underTable: false };
 };
 
 const _hB = new THREE.Vector3();
