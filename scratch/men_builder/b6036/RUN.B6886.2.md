@@ -1,0 +1,20 @@
+RUN.B6886.2: way one's men's side committed; starts (1b), (2), (3) read; (3) read otherwise than my forecast (all 10 green); I stopped that line
+The men's builder. Clock read 2:19 AM MT, Dec 12 (TZ=America/Boise date). Root read 1796 MB free on /; the lowest any start read: 1,796 MB (every start read 1,796 before and after).
+MISSES FIRST
+1. START (3) READ OTHERWISE THAN MY FORECAST: tests/men.reach.test.ts, 10 passed, 0 failed. I forecast 2 failed, 8 passed (the two rows of line 183 red by their own bar). They are green. The miss is my forecast's, toward the better side; by B6891 (2) that line of work stops and I mail. Starts (4) to (7) are NOT DONE.
+2. START (2), one word otherwise: my forecast said the giver's touch 47,444 and let go 47,468 "= the namer's". The print reads "the giver's touch 47444, let go 47468; the namer's none": with more 0 the namer names nothing and the giver's two ticks stand. Every number is as forecast; the word "= the namer's" was loose. I decided it reads as forecast and went on; said here.
+3. The first type check (1:51 AM) ended by its bound, said in RUN.B6886.1. By B6891 (1) it went once more: 8 s, exit 0, 0 lines.
+COMMIT (MEASURED): 37c5b7135897a51398f4d6672874de3ca6be3b16, branch scratch/men_builder-b6886-came, parent 6416aa4694c4d0ee4a007d6cf2189c22ec07f8cc (his) <- 058b0574 <- e9a41626 <- 993a2475. src/scenes/men/reach.ts alone, 27 added, 4 removed. Pushed 2:11 AM, read back by ls-remote. One trailer line. The same three (commit, branch, parent) and no more went to the first table's builder in one mail at 2:11 AM by B6891 (3).
+STARTS (all MEASURED on 37c5b713; each its own start, one process)
+(1b) 2:10:58 AM. timeout 20 npx tsc --noEmit -p . : exit 0, 0 lines, 8 s. As forecast (8 s).
+(2) 2:11:30 AM. tests/men.heldpush.test.ts: 1 passed, 68 s (forecast 67). HELD MORE Donnie stack.Donnie.20 and .21 since 47408: more 0 (the slice's late 3, the giver's 3). The giver's touch 47,444, let go 47,468. Donnie R longest 52.1 mm (tick 47,444); Donnie L 10.4; Vince 0.4 and 0.4. No OVER line. The wrist's way tick by tick is the same as on 058b0574 to 0.1 mm.
+(3) 2:13:11 AM. tests/men.reach.test.ts: 10 passed, 324 s (forecast 325).
+   HOW OFTEN MORE IS NOT 0: 0 of 28 lines (14 held stacks, each once on rough and once on film). Donnie since 38,892: 4 stacks, late 4 and 4; since 47,408: 2 stacks, 3 and 3; since 85,928: 4 stacks, 4 and 4. Vince since 28,648: 1 stack, 2 and 2; since 68,336: 1 stack, 2 and 2; since 93,704: 2 stacks, 1 and 1.
+   Three whole nights, rough / film (last ticks 71,492; 122,309; 101,814):
+   Vince, 205 stacks: nearest pad at the touch most 28.0 / 27.7 mm (over 30: 0); the giver's hold 20.4 / 20.0 mm; touch to let go 28.0 / 27.7; the stack's longest step 59.0 mm; drawn at the touch: no stack off its step by the list (call.3@4 x35, push-a-bet.2@3 x21; push-a-bet.3@15 x2 and raise.1@17 x7 are in the trial's list too: NOT COMPARED line by line).
+   Donnie, 268 stacks: 18.9 / 19.0 mm; hold 17.6 / 17.6; touch to let go 20.0 / 20.0; longest step 54.5 mm.
+   Pierces while the hand has a stack 0 of 9,619; pads under the felt while the hand has a stack: Vince 0, Donnie 0 (rough and film).
+   Ways in: Vince 131 ways, 619 wrist steps, over 60 mm 0, longest 53.9 / 53.7 mm; Donnie 177 ways, 1,070 steps, over 60 mm 0, longest 55.5 mm (seed 3 tick 85,931 raise.1). The furthest a step is over its way's even step: Vince 1.3 mm, Donnie 3.5 mm (rough).
+   Against the two trees before: on 993a2475 without R2 the wrist went over 60 mm on 5 of 615 (116.4) and 10 of 1,062 (195.2) with the pads as now; on 058b0574 with R2 the wrist was 0 over but the pad was 36.5 / 196.5 mm off and 12 / 24 pads were under. On 37c5b713 both sets read clean in this one file.
+NOT DONE, by name: tests/men.wrists60 on seeds 2, 3 and 1987 on 37c5b713; tests/men.rowswhole on 37c5b713; the print of B6891 (4) (next, its forecast first); and what RUN.B6886.1 and PAPER.B6886 carry.
+I call nothing MET. Way one is a scratch trial on both sides; nothing is offered, joined or laid.
