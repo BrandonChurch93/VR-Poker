@@ -2866,3 +2866,14 @@ rows (3,143 in all), 5 hold 0 rows inside the lips' box:
 browOuterUpLeft, browOuterUpRight, browInnerUp, eyeBlinkLeft,
 eyeBlinkRight.
 Forecasts in all: 252 cells, 67 not held, 2 not judged.
+
+## The check of this paper's lines 2644 to 2868: FORECAST (5:46 PM MT)
+
+The tool of 700532846, not changed, on lines 2644 to 2868 against
+the b6632 records and the b6609 records. Forecast:
+- VK13: 25 to 55 in 100 of the numbers read are found in a
+  record (these blocks hold the disk, .git's bytes, bounds and
+  the mails' counts, which no record holds).
+- VK14: of those found in none, sorted by a tool by line and
+  read by eye, none is a count that a record holds as another
+  number.
