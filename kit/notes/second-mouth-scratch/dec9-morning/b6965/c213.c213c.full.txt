@@ -1,0 +1,36 @@
+c213, one draw of Road H (B6965), label c213c, film 561730da. BEFORE at 5:49:01 AM: memory 7168 MB free; /tmp 3613 MB free; root 3613 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, kept test ff1c142afa0f, film 561730da, no lay standing, run tree 4afd7ee6 with 0 status lines, line 24, 1 line differs, the wall 800, npm's 16 logs as named, the two start gates: ALL STAND
+THE LAY at 5:49:01 AM: /tmp/lay holds 1 file, sha256 ff1c142afa0f
+THE CHAIN STARTS at 5:49:01 AM: bash /tmp/l99/c165_chain.sh c213c /tmp/t6881/s6650.noSmileLeft.film.glb lay
+THE CHAIN ENDED at 5:52:46 AM: rc 0, 225 s
+THE LAY AFTER: /tmp/lay does not stand; moved to c213clay/laid.after: 1 file, sha256 ff1c142afa0f
+NPM'S LOGS: 16 names before, 18 after. NAMES GONE: 0 
+   new 2: 12_49_04 vitest run --project browser tests, logs-max 1000; 12_49_06 vite --port 43507 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0; my test in its tests: not there; pipeline/mouth there: no
+PROCESSES LEFT of the draw's kind: 0
+THE CHAIN'S OWN PRINT (c213c.prog):
+   before the film page draw, film 561730da, lay ff1c142afa0f 5:49:01 AM memory 7152 disk 3613
+   page film: CAP ended after 224 s; wtJ 4afd7ee6e stray 0 5:52:45 AM   5:52:45 AM memory 7153 disk 3613
+   the watcher: lowest free disk 3467 MB at 5:50:36 AM, lowest free memory 4365 MB at 5:49:34 AM, highest use of /dev/shm 1 MB used at 5:49:01 AM, 208 reads, wall 225 s 5:52:46 AM memory 7164 d
+THE WATCHER: lowest free disk 3467 MB at 5:50:36 AM; lowest free memory 4365 MB at 5:49:34 AM; highest use of /dev/shm 1 MB used at 5:49:01 AM; reads 208; ended by: 
+THE DRAW'S LOG: 70 lines, 20639 bytes; last written 5:52:37 AM (the file's own time); line 1: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b5
+   rows with a mark: 2; skipped rows: 29; lines with 'the trial head /tmp/t6881/s6650.noSmileLeft.film.glb': 3; vitest's own end: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯| Test Files 1 failed (1)| Tests 1 failed | 1 passed | 29 skipped (31)| Duration 212.40s (transform 175ms, setup 0ms, import 704ms, tests 211|
+   marks and ms by row, this draw: ×211427 ✓1 
+   the rows by name:
+      film, the hold: no px under Lum 40 of the mouth's piece stands in the box at ... 211427 ms
+      film, the hold: the line above the tops of his upper teeth holds no px of th ... 1 ms
+   THE HOLD'S LINES, the film's path written HEAD:
+      [mouthhold] film, HEAD, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 
+      22; under Lum 40: hollow 38, skin 4; dark px of the mouth's piece 38 (mean Lum 23.2); the box's least Lum 10.2
+      [mouthhold] film, HEAD, the hold, the corner at the picture's left: loop point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; px by the parts' picture: hollow 27, skin 
+      33; under Lum 40: hollow 27; dark px of the mouth's piece 27 (mean Lum 26.4); the box's least Lum 18.8
+      [mouthhold] film, HEAD, the hold, the line above the tooth tops: box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 13 with a line, 13 px; by the parts' picture: skin 
+      13; of the mouth's piece 0
+   the reason lines of the log (AssertionError or Error):
+      AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (hollow 38; hollow 27): expected [ 38, 27 ] to deeply equal [ +0, +0 ]
+   THE HOLD'S COUNTS: dark px of the mouth's piece at the picture's right 38, at its left 27; px of the line above the tooth tops 13
+   THE CONTROL (must give 38 27 13 again): HELD
+AFTER at 5:52:46 AM: memory 7161 MB free; /tmp 3613 MB free; root 3613 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
