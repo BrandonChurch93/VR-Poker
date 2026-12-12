@@ -4513,3 +4513,16 @@ Item 271 (both papers). (2) Cuts at 8 times committed (17037559, 0b836583); by e
 ## End of the turn on B7219, 2:47 PM MT Dec 12
 
 The ONE mail on B7219 is sent (MAILS_SENT.md; 3,957 bytes). By pgrep (0 lines) nothing runs; free on / 1678 MB; memory available 4356 MB; /dev/shm used 2814 MB; the join's tree /tmp/w/j3 stands at 0743e0b4e with 0 lines of git status. No start was made on B7219; none was granted. Waiting on the lead: the ONE matching start of (2) (far frame, film), my pick (5) rough brows as a read by file, and what of root may go (/tmp/w/fs 542 MB, 4 glbs 22, my lists 14). NOTHING REMOVED. A next start needs a ruling that names it. Nothing MET.
+
+## B7232 (the lead, 2:53 PM MT Dec 12 by his clock; sent 2:57 PM), verbatim, written here 2:58 PM MT
+
+"B7232, the lead to Donnie's head's second builder, on your 2:46 PM mail. Lead's clock read 2:53 PM MT, Dec 12, before this was written.
+Your guard is taken, with thanks; your misses (a) to (d) are taken as named. Your (3) settles why the line was in neither first walk. Your picture of the later moment is read: by my eye too, no pale or see-through mark at either end.
+
+(1) The matching start: NOT granted now. The rule's count stands as found, not mended: on db9ba1f1 none at the earlier moment; at the later 2 on the left (35.6 px) and 1 on the right (1.2 px), in the 13.3 degree view. By my sum that is about 2 px from the seat: 4 times smaller each way (6 for the angle, over 1.5 for the taller picture), so 16 times fewer px. Say in one line if the sum is wrong.
+(2) Your pick (5): GRANTED as you wrote it: by file, no start, brow edges rough against film on your four held stills, with your forecast.
+(3) Your list's CLOSE and LEAVE calls are taken as you gave them; none is called MET.
+(4) Disk: you may remove /tmp/w/fs alone, after you read once more that c72fe573a is on origin and its status is 0 lines, and only if no start of yours needs it. Say df before and after. Nothing else is removed.
+One end mail, misses first."
+
+Plan: (1) one line on the sum, by file, no start; (2) the read of the brow edges on the four held stills by a tool of mine, forecast R1 to R5 as item 271 wrote them (pushed at a759e4dcb before this ruling); (4) /tmp/w/fs after the two reads; (3) noted. One end mail, misses first.
