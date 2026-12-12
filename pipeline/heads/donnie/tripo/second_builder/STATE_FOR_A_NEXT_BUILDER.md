@@ -2037,3 +2037,8 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   join's 6d6ee6fb: lips' box 444 of 444 kept; over 10 degrees
   off 404 / 237 / 296. RS1 to RS5 held. One page item 76.
   Forecasts 189 cells, 56 not held, 2 not judged. Nothing built.
+- 5:01 PM MT Dec 11: the same sum at the mouth's two ends, film:
+  kept 142 of 182 and 134 of 165; over 10 degrees off of the
+  kept 140 / 89 / 95 and 130 / 93 / 108. EK1 to EK5 held. One
+  page item 77. Forecasts 194 cells, 56 not held, 2 not judged.
+  Nothing built. Mail due 5:10 PM.

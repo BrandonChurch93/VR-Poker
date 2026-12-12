@@ -1,0 +1,103 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shaded_normal_by_sum_with_rows_only_on_points_the_fitted_file_keeps.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. A SUM IN MEMORY; no head file made, no fit run",
+ "fitted": "/dev/shm/f/w7.j3.n.film.glb",
+ "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+ "withhold": "none",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "F1.33's peak",
+ "shapes": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.067,
+  "eyeBlinkRight": 0.067
+ },
+ "shapesGivenARowInMemory": {
+  "jawOpen": 2756,
+  "mouthSmileLeft": 1496,
+  "mouthSmileRight": 1358,
+  "cheekSquintLeft": 1463,
+  "cheekSquintRight": 1510,
+  "mouthLowerDownLeft": 297,
+  "mouthLowerDownRight": 297,
+  "mouthUpperUpLeft": 1018,
+  "mouthUpperUpRight": 1003,
+  "browOuterUpLeft": 679,
+  "browOuterUpRight": 748,
+  "browInnerUp": 1246,
+  "eyeBlinkLeft": 395,
+  "eyeBlinkRight": 458
+ },
+ "rowsGiven": 14724,
+ "boxMm": [
+  20.0,
+  -100.0,
+  40.0,
+  -78.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 9650,
+  "offOver5Deg": 2557,
+  "offOver10Deg": 1149,
+  "offOver20Deg": 465,
+  "offOver30Deg": 257,
+  "largestOffDeg": 169.6,
+  "meanOffDeg": 5.38
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 165,
+  "offOver5Deg": 144,
+  "offOver10Deg": 112,
+  "offOver20Deg": 40,
+  "offOver30Deg": 23,
+  "largestOffDeg": 103.9,
+  "meanOffDeg": 18.19
+ },
+ "allOfTheHeadOnKeptPoints": {
+  "pointsTheFaceMoves": 9088,
+  "offOver5Deg": 2088,
+  "offOver10Deg": 789,
+  "offOver20Deg": 274,
+  "offOver30Deg": 146,
+  "largestOffDeg": 169.6,
+  "meanOffDeg": 4.49
+ },
+ "inTheBoxOnKeptPoints": {
+  "pointsTheFaceMoves": 134,
+  "offOver5Deg": 120,
+  "offOver10Deg": 93,
+  "offOver20Deg": 35,
+  "offOver30Deg": 20,
+  "largestOffDeg": 103.9,
+  "meanOffDeg": 18.64
+ },
+ "inTheBoxOnKeptPointsNotMovedAtRest": {
+  "pointsTheFaceMoves": 78,
+  "offOver5Deg": 66,
+  "offOver10Deg": 52,
+  "offOver20Deg": 27,
+  "offOver30Deg": 18,
+  "largestOffDeg": 103.9,
+  "meanOffDeg": 21.47
+ },
+ "inTheBoxOnKeptPointsMovedAtRest": {
+  "pointsTheFaceMoves": 56,
+  "offOver5Deg": 54,
+  "offOver10Deg": 41,
+  "offOver20Deg": 8,
+  "offOver30Deg": 2,
+  "largestOffDeg": 45.7,
+  "meanOffDeg": 14.68
+ }
+}

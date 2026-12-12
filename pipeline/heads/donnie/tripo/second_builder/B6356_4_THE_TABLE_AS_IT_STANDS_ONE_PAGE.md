@@ -429,6 +429,16 @@ points to a block at its foot. Nothing is built.
     rows withheld on the 176 the fit moved at rest. Not read
     against his records: none of his sums it. RS1 to RS5 held.
     Forecasts 189 cells, 56 not held, 2 not judged.
+77. Added 5:01 PM MT, A READ THAT TAKES IN A FITTED FILE, calls nothing
+    MET; BY SUM, no file made, no fit run, no draw (reader
+    698bc0bd2): film ecafd11e NOT FITTED beside scratch fitted
+    2da45963, F1.33's peak, the mouth's two ends: the fit keeps
+    142 of 182 (-x) and 134 of 165 (+x) points the face moves;
+    of the kept, over 10 degrees off 140 and 130 with no rows,
+    89 and 93 with rows of the laugh's 14, 95 and 108 with rows
+    withheld where the fit moved the rest. Not read against his
+    records: none of his sums it. EK1 to EK5 held. Forecasts 194
+    cells, 56 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 

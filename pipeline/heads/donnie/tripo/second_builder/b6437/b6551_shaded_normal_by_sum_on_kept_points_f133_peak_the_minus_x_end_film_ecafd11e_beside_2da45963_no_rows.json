@@ -1,0 +1,88 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/shaded_normal_by_sum_with_rows_only_on_points_the_fitted_file_keeps.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. A SUM IN MEMORY; no head file made, no fit run",
+ "fitted": "/dev/shm/f/w7.j3.n.film.glb",
+ "fittedSha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de",
+ "withhold": "none",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "F1.33's peak",
+ "shapes": {
+  "jawOpen": 0.6,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "mouthUpperUpLeft": 0.25,
+  "mouthUpperUpRight": 0.25,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36,
+  "eyeBlinkLeft": 0.067,
+  "eyeBlinkRight": 0.067
+ },
+ "shapesGivenARowInMemory": {},
+ "rowsGiven": 0,
+ "boxMm": [
+  -40.0,
+  -100.0,
+  -20.0,
+  -78.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 9650,
+  "offOver5Deg": 5569,
+  "offOver10Deg": 4144,
+  "offOver20Deg": 2386,
+  "offOver30Deg": 1348,
+  "largestOffDeg": 168.1,
+  "meanOffDeg": 14.53
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 182,
+  "offOver5Deg": 181,
+  "offOver10Deg": 175,
+  "offOver20Deg": 154,
+  "offOver30Deg": 100,
+  "largestOffDeg": 103.4,
+  "meanOffDeg": 40.13
+ },
+ "allOfTheHeadOnKeptPoints": {
+  "pointsTheFaceMoves": 9088,
+  "offOver5Deg": 5100,
+  "offOver10Deg": 3784,
+  "offOver20Deg": 2195,
+  "offOver30Deg": 1237,
+  "largestOffDeg": 168.1,
+  "meanOffDeg": 14.2
+ },
+ "inTheBoxOnKeptPoints": {
+  "pointsTheFaceMoves": 142,
+  "offOver5Deg": 142,
+  "offOver10Deg": 140,
+  "offOver20Deg": 125,
+  "offOver30Deg": 75,
+  "largestOffDeg": 103.4,
+  "meanOffDeg": 40.67
+ },
+ "inTheBoxOnKeptPointsNotMovedAtRest": {
+  "pointsTheFaceMoves": 97,
+  "offOver5Deg": 97,
+  "offOver10Deg": 96,
+  "offOver20Deg": 82,
+  "offOver30Deg": 48,
+  "largestOffDeg": 103.4,
+  "meanOffDeg": 41.77
+ },
+ "inTheBoxOnKeptPointsMovedAtRest": {
+  "pointsTheFaceMoves": 45,
+  "offOver5Deg": 45,
+  "offOver10Deg": 44,
+  "offOver20Deg": 43,
+  "offOver30Deg": 27,
+  "largestOffDeg": 79.8,
+  "meanOffDeg": 38.29
+ }
+}

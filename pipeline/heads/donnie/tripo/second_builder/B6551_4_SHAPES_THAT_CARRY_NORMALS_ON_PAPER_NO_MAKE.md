@@ -1698,3 +1698,39 @@ TAKES IN A FITTED FILE: it calls nothing MET. Forecast:
 - EK4: +x end, the same: 60 to 78 in 100.
 - EK5: at each end 20 to 60 in 100 of the kept are moved at
   rest by the fit.
+
+## The sum at the mouth's two ends on kept points: the read (5:01 PM MT). EK1 to EK5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. A SUM
+IN MEMORY: no head file made, no fit run, no draw. Reader
+698bc0bd2 not changed; forecast at ea4a7b8ec before the run;
+six records b6437/b6551_shaded_normal_by_sum_on_kept_points_
+f133_peak_the_{minus,plus}_x_end_film_ecafd11e_beside_2da45963_
+{no_rows, rows_on_every_kept_point, rows_withheld_on_points_
+moved_at_rest}.json. Film ecafd11e NOT FITTED beside scratch
+fitted 2da45963; F1.33's peak. Not read against his records:
+none of his sums it. Points over 10 degrees off (mean off,
+degrees):
+
+| points of the box | count | no rows | rows on every kept point | rows withheld on points moved at rest |
+|---|---|---|---|---|
+| -x end, all the face moves | 182 | 175 (40.13) | 124 (24.44) | 130 (29.3) |
+| -x end, those the fit keeps | 142 | 140 (40.67) | 89 (20.56) | 95 (26.79) |
+| -x end, kept, not moved at rest | 97 | 96 (41.77) | 51 (21.46) | 51 (21.46) |
+| -x end, kept, moved at rest | 45 | 44 (38.29) | 38 (18.63) | 44 (38.29) |
+| +x end, all the face moves | 165 | 149 (31.49) | 112 (18.19) | 127 (24.12) |
+| +x end, those the fit keeps | 134 | 130 (35.01) | 93 (18.64) | 108 (25.94) |
+| +x end, kept, not moved at rest | 78 | 74 (37.06) | 52 (21.47) | 52 (21.47) |
+| +x end, kept, moved at rest | 56 | 56 (32.15) | 41 (14.68) | 56 (32.15) |
+
+- EK1 held (142 of 182). EK2 held (134 of 165). EK3 held (89 of
+  142, 62.7 in 100). EK4 held (93 of 134, 69.4 in 100). EK5
+  held (45 of 142, 31.7 in 100; 56 of 134, 41.8 in 100).
+By sum only: at the two ends, on the points the fit keeps, rows
+in the laugh's 14 leave 89 of 142 and 93 of 134 points over 10
+degrees off; more than half at each end stay over 10 degrees
+with rows.
+Limits as before: the sum is made on the file NOT FITTED; a sum
+is not a draw; nothing is said of a px. Nothing made, fitted,
+named, offered or laid.
+Forecasts in all: 194 cells, 56 not held, 2 not judged.
