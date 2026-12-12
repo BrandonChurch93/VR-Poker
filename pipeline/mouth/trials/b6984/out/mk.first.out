@@ -1,0 +1,4 @@
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6984/mk_edraw_b6984.py", line 47
+    //        and the reader's own colour buffer alone: (a) a rect over the whole px at depth 0.9562, counted with no test (the cover) and with
+                            ^
+SyntaxError: unterminated string literal (detected at line 47)

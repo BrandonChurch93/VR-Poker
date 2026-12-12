@@ -43,7 +43,7 @@ C5 = r'''        // ---- B6984 (1), C5: the stored depth at the nine px a second
           } catch (e) { c5.copy = Object.assign(c5.copy || {}, { error: String(e && e.stack ? e.stack : e).slice(0, 400), glErrorAtTheCatch: G.getError() }); }
         } catch (e) { out.c5 = Object.assign(out.c5 || {}, { error: String(e && e.stack ? e.stack : e).slice(0, 400) }); }'''
 HEAD = '''// edraw_b6984.mjs (B6984 (1); WORDS_C5_b6984.md pushed first): cdraw_b6956.mjs, its lines as they stood, written by mk_edraw_b6984.py, with this alone:
-//   1'''.  ONE block more in the depth read's hook (`depthread`), after the halving has ended, at the head's draw: C5. With the depth mask false
+//   1e.  ONE block more in the depth read's hook (`depthread`), after the halving has ended, at the head's draw: C5. With the depth mask false
 //        and the reader's own colour buffer alone: (a) a rect over the whole px at depth 0.9562, counted with no test (the cover) and with
 //        the test LESS (the samples shown), at window px (472, 544) and the eight about it; (b) the same over each half and each quarter;
 //        (c) each quarter at each halved sample's lo and hi; (d) the depth copied (blitFramebuffer, DEPTH, NEAREST, 5 by 5 px) to a one-sample
