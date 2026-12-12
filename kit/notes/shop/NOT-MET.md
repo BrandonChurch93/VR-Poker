@@ -886,3 +886,16 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   lead's "NO for now"); why glass.You stands on the quarters' turn 195; what tips Donnie's things in the left
   hand's 8; anything after 3 s.
 - FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
+
+## Brought up to mail 468 (written 5:19 PM MT, Dec 11, 2026, by the clock)
+
+- MY TWO MISSES IN MAIL 467, corrected in Mail 468: roll.Donnie.0 at the asking on 1c6baf8b's 93 was listed as
+  open and is CLOSED (section 145: not tipped in 93 of 93); "what tips Donnie's things in the left hand's 8" was
+  called a read of takes as bought and is a read of a set thing (the bottle on turn 195). The read named for the
+  two is withdrawn, not started.
+- CLOSED BY FILE, STATED: which line of the table's step lays a thing that is not flat on a pile (movePiece,
+  things.ts 1213 and 1383, at 1c6baf8b).
+- THE LIST OF WHAT IS STILL NOT READ OR UNKNOWN, with what would close each: section 181. Of today's stretch
+  each line waits on the hands' builder's read or word, on a read of set things (ended by the lead's B6598 (3)),
+  or on a longer read no one has asked.
+- FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
