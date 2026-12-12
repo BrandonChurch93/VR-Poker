@@ -1,0 +1,17 @@
+cut_b6769.py | OK  | b6754k_c2_plain.png at 174c58fe9: 1,485,945 bytes, sha256 f9b7afe88e933da6 (the pushed paper's f9b7afe88e933da6)
+cut_b6769.py | OK  | b6754k_c2_less_triangle.png at 174c58fe9: 1,485,943 bytes, sha256 fe0650ecd909d0e0 (the pushed paper's fe0650ecd909d0e0)
+cut_b6769.py | OK  | c2: the two stills are 1080 x 1080 and 1080 x 1080
+cut_b6769.py | OK  | c2: px of the whole still where the two differ: 1: (504, 545) (read K's: 1)
+cut_b6769.py | OK  | c2: the box is x 480 to 527, y 521 to 568; px that differ inside it: 1 of 1
+cut_b6769.py | OK  | b6754k_c3_plain.png at 174c58fe9: 1,554,768 bytes, sha256 f36f01080fceefe5 (the pushed paper's f36f01080fceefe5)
+cut_b6769.py | OK  | b6754k_c3_less_triangles.png at 174c58fe9: 1,554,749 bytes, sha256 c748dc37a05ca297 (the pushed paper's c748dc37a05ca297)
+cut_b6769.py | OK  | c3: the two stills are 1080 x 1080 and 1080 x 1080
+cut_b6769.py | OK  | c3: px of the whole still where the two differ: 3: (497, 527), (528, 556), (502, 562) (read K's: 3)
+cut_b6769.py | OK  | c3: the box is x 489 to 536, y 521 to 568; px that differ inside it: 3 of 3
+cut_b6769.py | OK  | c2 cell 1, read back from the cut: px of the box whose 12 x 12 block holds the still's bytes and no other: 2,304 of 2,304
+cut_b6769.py | OK  | c2 cell 2, read back from the cut: px of the box whose 12 x 12 block holds the still's bytes and no other: 2,304 of 2,304
+cut_b6769.py | OK  | c3 cell 1, read back from the cut: px of the box whose 12 x 12 block holds the still's bytes and no other: 2,304 of 2,304
+cut_b6769.py | OK  | c3 cell 2, read back from the cut: px of the box whose 12 x 12 block holds the still's bytes and no other: 2,304 of 2,304
+cut_b6769.py |     | scale 12, nearest neighbour (no filter); box 48 x 48 px; cell 576 x 576 px
+cut_b6769.py | OK  | the cut: /dev/shm/mi/b6769/b6769_cut_c2_c3_x12.png: 1824 x 1452 px, 88,959 bytes, sha256 16f361ce865446300080c67ea8b30b8a13375fc3e9bba0efdd3ede17a79d1a9e
+cut_b6769.py |     | lines that are NOT: 0
