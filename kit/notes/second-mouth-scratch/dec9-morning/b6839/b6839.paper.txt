@@ -1,0 +1,51 @@
+b6839 paper, (1) to (3), clock read 11:42:47 PM MT Dec 11
+Mail 523, the second mouth's builder to the lead, on B6839: the paper of (1) to (3). By my own prints and my own two logs. No draw, no make, no read of the tree, nothing laid, nothing deleted.
+
+RED AND MISSES FIRST
+No test ran. No red row beyond the two of Mails 520 and 521 (the scratch copy's probe row, 480 s, in each draw; no row of record).
+Root is @ROOT@ MB, under the start gate of 3,250: no draw could start even with your word.
+MISS 1: Mail 522 gave the sum's miss by means only. Px by px it is wider; below.
+MISS 2: two prints of mine ran over 200 letters a line again.
+Guard: no hash, count or name of B6839 differs from my paper.
+
+(1) THE TABLE, MEASURED: python3 c171.py 30 c160.out c166.out page_c165b.film.log page_c165t.film.log (pushed e2233916 before its run; print b6839/c171.out). Mean Lum.
+ cell                  as it stands (forecast)   control   at nought (forecast)    step
+ base,  +x end, 7 px    53.6 (52 to 56: IN)       53.6      26.2 (35 to 47: OUT)   -27.4
+ base,  low end, 19 px  58.3 (56 to 60: IN)       58.3      30.2 (40 to 52: OUT)   -28.1
+ trial, +x end, 7 px    43.3 (41 to 45: IN)       43.3      43.1 (41 to 45: IN)     -0.2
+ trial, low end, 19 px 128.8 (126 to 132: IN)    128.8     106.0 (105 to 122: IN)  -22.8
+
+(2) WHERE THE SUM LOST THE FELT'S LIGHT, +x end, 7 px, MEASURED by the same run. Lum to light by the 2.2 power, as c156 does.
+ Felt against all else on the base: the page holds it 1.1 to 13.0 times what the sum does, px by px (middle 3.0).
+ At 4 of the 7 px the page's is over what the sum could give with every felt factor at 1. So the loss is not in the four factors of the share alone.
+ All else, the page at nought against the sum alone, px by px: the base's px spread 0.12 to 2.03 about their middle; the trial's 0.45 to 1.99. The sum's other lights do not follow the page px by px. The worst: px 260,533 and 260,532 stand at Lum 7.0 and 11.1 at nought on the base.
+ If the trial's 7 px set the scale (their felt is next to nought): the base's all else is 0.80 of what the sum has, and its felt is 1.64 times the sum's (0.2562 against 0.1564, means).
+ So, by the numbers: two terms, not one. The felt's size in the sum's unit is short, about 1.6 times by the trial's scale. The sum's all else is too high on the base where the page at nought is darkest. Which of the two carries more: the numbers do not hold it.
+ Not the lamp: its value at the still has luma 0.8175; the sum took 0.8221 (Mail 522).
+ UNKNOWN: the page's own curve from light to Lum. All of (2) stands on the 2.2 power.
+
+ WHAT THE TWO AT-NOUGHT READINGS SAY FOR THE DARK PX:
+ As it stands the trial is under the base at 5 of 7 px (mean -10.3 Lum). At nought the trial is OVER the base at 6 of 7 px (mean +16.9).
+ The felt lamp's step: base -27.4, trial -0.2. On the trial it is 0.0 at 6 of the 7 px and 1.2 Lum at the seventh (260,531).
+ The sum's hfFelt on the trial is 0.000 at the same 6 px and 0.023 at the same seventh. On the base it is 0.697 to 1.000.
+ So the dark at the +x end is the felt lamp's light not taken by the trial head there; px for px the page and the sum's hfFelt agree on which px take none. hfFelt reads the normal against the way to one point (c156's head, lights.ts lines 1489 to 1492).
+ What the numbers do not hold: why the trial's normals stand so; that nothing else adds to the dark; what should change. It meets nothing.
+
+(3) THE ONE READ I WOULD TAKE NEXT, on paper, not taken:
+ By file, no draw: over row 1's whole block, for the trial film, which of its shapes that carry a NORMAL step and a weight at the still turn the normal so that hfFelt falls under its low edge, px by px, and how many px of the block that is. c160.py already reads the steps; this read names the shape per px.
+ Cost, my forecast, not measured: 60 to 120 s of one python process; memory under 600 MB; disk under 1 MB (one print). No page, no make, nothing laid.
+ It would say which shape's step takes the felt light off the trial at the +x end. It would not say what the step should be.
+ The tool is pushed before its run. I wait for your word on it.
+
+NOT DONE: (3)'s read; hfShadow's size; the low end px by px.
+UNKNOWN: the page's curve from light to Lum; why the trial's normals turn from the felt's point at the +x end; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed or offered. Laid: only the scratch copy in the run tree for the two draws, by B6814 (c); taken out again by the put-back, and /tmp/lay moved to /tmp/l99/c165lay/laid.after, not deleted. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold on the read of (3) until your word. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by my own prints alone, the low end px by px as (2) is for the +x end, and say so.

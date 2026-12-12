@@ -1,0 +1,20 @@
+TABLE (c166.out), mean Lum: cell | as it stands (forecast) | the control | at nought (forecast) | step
+ base, +x end, 7 px | 53.6 (52 to 56: IN) | 53.6 | 26.2 (35 to 47: OUT) | -27.4
+ base, low end, 19 px | 58.3 (56 to 60: IN) | 58.3 | 30.2 (40 to 52: OUT) | -28.1
+ trial, +x end, 7 px | 43.3 (41 to 45: IN) | 43.3 | 43.1 (41 to 45: IN) | -0.2
+ trial, low end, 19 px | 128.8 (126 to 132: IN) | 128.8 | 106.0 (105 to 122: IN) | -22.8
+CHECK: my px map against c160.out's page Lum (first stills, base and trial, to the whole Lum): 7 of 7 px agree. Means first > nought: base 53.6 > 26.2, trial 43.3 > 43.1
+px 256,533: base 65.8 > 42.6, trial 47.4 > 47.4. Felt:else on the base: the page 1.60, the sum 0.98 (1.6 times short), the sum with share at 1: 2.22. Share 0.441 > 0.000; hfFelt 0.901 > 0.000. Trial's felt:else by the page 0.000
+px 257,533: base 53.8 > 28.7, trial 42.1 > 42.1. Felt:else on the base: the page 2.99, the sum 2.76 (1.1 times short), the sum with share at 1: 6.14. Share 0.450 > 0.000; hfFelt 1.000 > 0.000. Trial's felt:else by the page 0.000
+px 258,533: base 47.2 > 19.5, trial 47.2 > 47.2. Felt:else on the base: the page 5.96, the sum 3.15 (1.9 times short), the sum with share at 1: 6.99. Share 0.450 > 0.000; hfFelt 1.000 > 0.000. Trial's felt:else by the page 0.000
+px 258,532: base 62.7 > 37.4, trial 38.8 > 38.8. Felt:else on the base: the page 2.12, the sum 0.69 (3.1 times short), the sum with share at 1: 1.69. Share 0.408 > 0.000; hfFelt 0.742 > 0.000. Trial's felt:else by the page 0.000
+px 260,533: base 40.5 > 7.0, trial 59.8 > 59.8. Felt:else on the base: the page 46.97, the sum 3.62 (13.0 times short), the sum with share at 1: 8.04. Share 0.450 > 0.000; hfFelt 1.000 > 0.000. Trial's felt:else by the page 0.000
+px 260,532: base 44.0 > 11.1, trial 40.5 > 40.5. Felt:else on the base: the page 19.74, the sum 2.70 (7.3 times short), the sum with share at 1: 6.01. Share 0.449 > 0.000; hfFelt 0.997 > 0.000. Trial's felt:else by the page 0.000
+px 260,531: base 61.5 > 37.4, trial 27.4 > 26.2. Felt:else on the base: the page 1.99, the sum 0.65 (3.0 times short), the sum with share at 1: 1.72. Share 0.380 > 0.011; hfFelt 0.697 > 0.023. Trial's felt:else by the page 0.105
+(2a) THE FELT AGAINST ALL ELSE, base, 7 px: the page holds it 1.1 to 13.0 times what the sum does (middle 3.0). At 4 of 7 px the page's is over what the sum could give with every felt factor at 1
+(2b) ALL ELSE, the page at nought against the sum alone (Lum^2.2 over the sum, each set over its own middle): base 0.12 to 2.03, trial 0.45 to 1.99. The trial's middle is 1.42 times the base's
+(2c) IF the trial's 7 px set the scale (their felt is next to nought): the base's all else is 0.80 of what the sum has (mean), and the base's felt is 1.64 times the sum's K * share (mean 0.2562 against 0.1564)
+(2d) THE DARK PX at the +x end: as it stands the trial is under the base at 5 of 7 px (mean -10.3 Lum); at nought the trial is OVER the base at 6 of 7 px (mean +16.9). The felt lamp's step: base -27.4, trial -0.2
+(2e) the sum's hfFelt at these px: base mean 0.905, trial mean 0.003; trial px with hfFelt at 0.000: 6 of 7
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 19)
