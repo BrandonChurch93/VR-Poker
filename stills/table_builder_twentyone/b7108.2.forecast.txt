@@ -1,0 +1,45 @@
+B7108 (2): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 11:11 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+THE TRIAL (a6): (a5)'s even line less its "+ 1": the given-up
+card's turn share is 1 less (tick less the tick it left his
+hand) parts of 12, so it turns ONE part on the first tick it is
+drawn off his fan. One line of draw.ts changed against (a5)
+20934d6d, on which it sits (B7108 words it "on (a4)": against
+(a4) 0ec9a052 it is 9 lines in, 4 out). Scratch
+13a0411fb5459ec671144e3c084f3474714f1136, branch
+twentyone/scratch-a6-b7108-on-a5. NOT OFFERED. Type check first:
+timeout 280 node_modules/.bin/tsc --noEmit, exit 0. The probe is
+(a5)'s (sha256 81733c8f...), with the line of a card of his.
+
+WHAT: TWO starts granted, one at a time: bash /tmp/b7108.2.sh 2
+then bash /tmp/b7108.2.sh 3. Bound 75 s each. STOP AND MAIL
+after the first if kept with given up is not 0 on it (B7108).
+
+FORECAST, seed 2 | seed 3
+ Wall 44 to 56 s | 64 to 74 s; exit 0, 1 passed; least on the
+  available column 6,400 to 6,750 MB; ways 45 | 63.
+ KEPT WITH GIVEN UP: NOT 0. 6 to 45 | 10 to 70. WHY: by file the
+  line is now a tick BEHIND (a5)'s; against the kept cards'
+  stair it stands up to one kept step more upright on one tick
+  in four where the kept start on the card's own first tick,
+  and is flatter than they are where they start a tick later.
+  (a5), a tick ahead, had 24 | 33 with a turn apart of that
+  size. So I expect the STOP after the first start.
+ One his and not on its way ((a5) 36 | 23; (a4) 0 | 0): 0 to 14
+  | 0 to 10. The first tick's turn is 18.9 where the top's 13.3
+  has 0 of this kind and (a5)'s 37.7 has 36 | 23.
+ Two not his: 0 to 5 | 0 to 5.
+ A part of his hand through a card not his ((a4) 246 | 294; (a5)
+  249 | 276): 235 to 300 | 265 to 380.
+ Joints, palm through a card of his fan on its way, two of his
+  fan on their way: 0 | 0.
+ GIVEN-UP CARD, thin axis: on the LEAVING TICK 18.5 to 19.3
+  degrees at the most on both nights (one part), 0 pairs over
+  20; after it 18.5 to 19.3 at the most, 0 pairs over 20.
+ Most turn of a card of his 25.339 | 25.212.
+A fallen forecast on the first start is written and pushed
+before any further start. No bar is set; nothing is called MET
+or NOT MET by me; no test of record is run, written or changed.
