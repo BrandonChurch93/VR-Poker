@@ -1,0 +1,47 @@
+ZZY KEPT Sal on 28399: 51 keys; action "idle".0 since 28040; lookSince 28152 lookUntil 28398; lookBefore {"lookAt":"Vince","lookPoint":[-0.8591,1.341,-0.0018],"lookFromPoint":[0,1.2,0.9],"lookFromEyes":[0,1.2,0.9],"lookFromShoulders":[0,1.2,0.9],"lookFromStand":[0,1.2,0.9],"lookSince":28100,"lookUntil":28172,"lookVariant":0}
+ZZY TICK 28400 (1 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:1.000 card.15:1.000 card.22:1.000 card.42:1.000 card.48:1.000
+ZZY TICK 28401 (2 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.889 card.15:0.889 card.22:0.889 card.42:0.889 card.48:0.889
+ZZY TICK 28402 (3 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.778 card.15:0.778 card.22:0.778 card.42:0.778 card.48:0.778
+ZZY TICK 28403 (4 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.667 card.15:0.667 card.22:0.667 card.42:0.667 card.48:0.667
+ZZY TICK 28404 (5 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.667 card.15:0.667 card.22:0.667 card.42:0.667 card.48:0.667
+ZZY TICK 28405 (6 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.556 card.15:0.556 card.22:0.556 card.42:0.556 card.48:0.556
+ZZY TICK 28406 (7 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.444 card.15:0.444 card.22:0.444 card.42:0.444 card.48:0.444
+ZZY TICK 28407 (8 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.333 card.15:0.333 card.22:0.333 card.42:0.333 card.48:0.333
+ZZY TICK 28408 (9 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.333 card.15:0.333 card.22:0.333 card.42:0.333 card.48:0.333
+ZZY TICK 28409 (10 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.222 card.15:0.222 card.22:0.222 card.42:0.222 card.48:0.222
+ZZY TICK 28410 (11 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.111 card.15:0.111 card.22:0.111 card.42:0.111 card.48:0.111
+ZZY TICK 28411 (12 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.000 card.15:0.000 card.22:0.000 card.42:0.000 card.48:0.000
+ZZY TICK 28412 (13 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.576 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 21: busyUntil lineId lineSince actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lineUntil lastVariant inbox lastLineId faceLineId faceLineSince faceLineUntil homing head mouth handL; cards laid from 28399, fan up: card.14:0.000 card.15:0.000 card.22:0.000 card.42:0.000 card.48:0.000
+ZZY   BUT busyUntil at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lineId at 28412: 0.576 mm (all 21 laid back but this one)
+ZZY   BUT lineSince at 28412: 0.576 mm (all 21 laid back but this one)
+ZZY   BUT actionUntil at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lineAtStart at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lineSinceAtStart at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT before at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT befores at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT beforesLong at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT cards at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lineUntil at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lastVariant at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT inbox at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT lastLineId at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT faceLineId at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT faceLineSince at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT faceLineUntil at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT homing at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT head at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT mouth at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   BUT handL at 28412: 0.000 mm (all 21 laid back but this one)
+ZZY   GROUP line (lineId lineSince lineUntil lastLineId) at 28412: 0.000 mm (4 of the 21 laid back)
+ZZY   GROUP lineId lineSince at 28412: 0.000 mm (2 of the 21 laid back)
+ZZY   GROUP lineId lineSince lineUntil at 28412: 0.000 mm (3 of the 21 laid back)
+ZZY   GROUP faceLine (faceLineId faceLineSince faceLineUntil) at 28412: 0.576 mm (3 of the 21 laid back)
+ZZY   GROUP line and faceLine (7) at 28412: 0.000 mm (7 of the 21 laid back)
+ZZY   GROUP places (head mouth handL) at 28412: 0.576 mm (3 of the 21 laid back)
+ZZY   GROUP the action's (busyUntil actionUntil lineAtStart lineSinceAtStart before befores beforesLong homing cards lastVariant inbox) at 28412: 0.576 mm (11 of the 21 laid back)
+ZZY   BACK all 21 at 28412: 0.000 mm
+ZZY SELF seed 2 Sal: his drawn hold's turn against itself over 28412 ticks: largest 0.078 deg (tick 4372), least 0.000 deg, over 0 on 26324 ticks; its quaternion's length from 1 at the most 1.14e-7
+ZZY SELF seed 2 Vince: his drawn hold's turn against itself over 28412 ticks: largest 0.055 deg (tick 16260), least 0.000 deg, over 0 on 620 ticks; its quaternion's length from 1 at the most 2.05e-7
+ZZY SELF seed 2 Donnie: his drawn hold's turn against itself over 28412 ticks: largest 0.050 deg (tick 4596), least 0.000 deg, over 0 on 2388 ticks; its quaternion's length from 1 at the most 5.53e-8
+ZZY ALL seed 2, to tick 28412, Sal's hold of 28399
