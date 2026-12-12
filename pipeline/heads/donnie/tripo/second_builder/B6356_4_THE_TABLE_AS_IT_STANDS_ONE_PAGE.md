@@ -2861,7 +2861,7 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET; no set picked or offered.
 - Tally: 651 cells, 141 not held, 5 not judged.
 
-199. Added 5:44 AM MT Dec 12: read NS (run 5:30 to 5:42 AM by its
+199. Added 5:43 AM MT Dec 12: read NS (run 5:30 to 5:42 AM by its
   log; forecast 5a894e4b5 pushed first).
   By sum over every frame of the join's 170 line files (tip
   0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw

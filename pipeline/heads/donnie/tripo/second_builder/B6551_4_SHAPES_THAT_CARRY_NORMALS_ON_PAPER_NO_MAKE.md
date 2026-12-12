@@ -10204,7 +10204,7 @@ plan of a mend; no set is picked or offered.
   scaled rows' 318,406.
 No cause supposed.
 
-### Read NS, written 5:44 AM MT Dec 12 (run 5:30 to 5:42 AM by its log)
+### Read NS, written 5:43 AM MT Dec 12 (run 5:30 to 5:42 AM by its log)
 
 By sum over every frame of the join's 170 line files (tip
 0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw

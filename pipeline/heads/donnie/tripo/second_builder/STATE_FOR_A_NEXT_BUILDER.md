@@ -2896,7 +2896,7 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - A sum on paper only: no file holds a row left out at some
   points; no set is picked, fitted or offered.
 
-## Note of 5:44 AM MT Dec 12
+## Note of 5:43 AM MT Dec 12
 
 - Mail last sent 5:26 AM; next due 5:53 AM (reads NR and NS).
 - Read NS (item 199; /dev/shm/s1/ns.sh; 12 minutes inside a
