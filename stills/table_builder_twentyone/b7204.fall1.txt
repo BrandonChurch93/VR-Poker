@@ -1,0 +1,14 @@
+B7204: A FORECAST FELL, written before any further start
+The table's second builder, 2:12 PM MT, Dec 12, 2026 (clock read).
+MEASURED from the print's own lines (b7204.takes.72216020.raw.txt,
+bash /tmp/b7204.sh a8take). NOT CAST. Headset: UNKNOWN.
+
+The takes on (a8): I forecast 12 to 30 s by the wall; it took 8 s
+(2:12:15 to 2:12:24 PM by the print's START and END; vitest's own
+6.62 s). The seconds fell UNDER the forecast. My miss: I took the
+15 to 16 s of 8:08 AM, when the night was stepped to tick 50970;
+this one is stepped to tick 12151 only.
+Held: EXIT 0; Tests 1 passed (1); 14 takes written; least on the
+available column 6,724 MB (forecast 6,300 to 6,900).
+Set right for the top's takes (ticks 12145..12151, the same last
+tick): 6 to 12 s. Its bound stays 50 s. No other line is changed.
