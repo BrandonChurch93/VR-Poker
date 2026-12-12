@@ -1,0 +1,105 @@
+B6970 (3): THE TYPE CHECK AND THE ONE START ON (a2) AT 90 mm: THE
+START HOLDS. THEN THE FORECAST AND BOUNDS FOR THE STILLS OF (4)
+The table's second builder, 6:12 AM MT, Dec 12, 2026 (clock read).
+MEASURED by me where said so, with the command. NOT CAST by the
+first table. Headset: UNKNOWN against every mm, degree and second.
+A scratch trial: not named, not offered, not laid; no test of
+record written or changed; no bar, pin or limit moved. Nothing is
+called MET.
+
+THE TREE: twentyone/scratch-a2r90-b6970-on-0743 =
+ 0e336246904e881fc7d75d46e3565d44185d94cc, parent the top
+ 0743e0b4, src/scenes/table/draw.ts alone.
+
+1. THE ONE TYPE CHECK (MEASURED: bash /tmp/b6970.3.sh typecheck,
+   which runs NO_COLOR=1 npm run typecheck, "tsc --noEmit")
+ start 6:06:34 AM, end 6:06:41 AM, 7 s by the wall (bound 75 s);
+ EXIT 0, no line of fault printed. Available column: before
+ 7,184 MB, at the least 5,732 MB, after 7,166 MB.
+
+2. THE ONE START (MEASURED: bash /tmp/b6970.3.sh fansteps)
+ NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+  tests/table.fansteps.test.ts     on 0e336246
+ start 6:06:49 AM, end 6:11:42 AM, 293 s by the wall (forecast
+ 285 s, bound 362 s not met); Duration 291.38 s; EXIT 0; Tests 6
+ passed (6); 16 MEASURED lines. No second start.
+ Available column: before 7,189 MB, at the least 6,657 MB, after
+ 7,178 MB. Free on /: before 10,007 MB, after 10,007 MB. Home
+ tree after: 7a5b884d, 0 changes, 0 probes, 0 running.
+
+3. THE THREE SIDE BY SIDE BY FILE (MEASURED: python3
+   b6970.4.side.py.txt <top's print> <(a)'s print> <this print>;
+   its whole print is b6970.4.side.out.txt)
+ 16 lines each. Letter for letter the same as the top's: (a) 13 of
+ 16, (a2) at 90 mm 13 of 16. The three that moved are the same
+ three lines on both, and all three are Donnie's:
+                          top         (a)        (a2) 90 mm
+                        0743e0b4    3bb48983     0e336246
+ steps over 60 mm          0           0            0
+ the night's largest     55.8 mm     59.8 mm      57.9 mm
+                         Sal 57091   Donnie       Donnie 61703
+                         card.8      17142        card.30 "show
+                         "sip"       card.0       his cards"
+ Donnie's standing card
+  on its way, from his   84.5 mm     126.0 mm     124.7 mm
+  hold (the bar 250)     tick 5966   tick 40980   tick 42094
+                         card.40     card.13      card.19
+ Donnie's least face
+  angle on a way         101.0       97.6         98.1
+  (the file's 90)
+ The other 13 lines (Sal's and Vince's numbers, the turn in a
+ tick 26.0 degrees, the drawer keeping nothing, the show's turn)
+ are the top's on all three.
+
+4. MY FORECAST AGAINST THE READING (written 6:06 AM, 663d5b64)
+ forecast: holds; exit 0; 6 passed; 0 over 60 mm; the largest
+  57.9 mm (57.8 to 58.1), card.30, Donnie, "show his cards", at
+  tick 61701; Donnie's standing card on its way 90 to 126 mm; his
+  face on a way 96.0 to 101.0; 13 lines the top's; 285 s.
+ read: 0; 57.9 mm, card.30, Donnie, "show his cards"; 124.7 mm;
+  98.1; 13 lines the top's; 293 s.
+ FALLEN, in one detail: the tick. I wrote 61701; the file names
+  61703. The reader has the three steps of card.30 at 57.938070,
+  57.938079 and 57.938067 mm (ticks 61701, 61702, 61703): alike to
+  0.00001 mm, under what the drawn 32-bit places can tell apart.
+ The reader's sum of 57.938 mm reads as 57.9 mm in the file.
+ Stops: S1 not read (0 steps over 60 mm, none of 80); S2 not read
+ (the least face angle 92.0, Vince's; Donnie's 97.0 in the night,
+ 98.1 on a way); S4 not read (6 passed).
+
+5. THE PARTING, BEFORE THE STILLS (RECKONED from the probe's print
+   b6970.1.ballsum.seed2.0743e0b4.out.txt)
+ On each of the 540 ticks of the night on which a card of
+ Donnie's stands on a way, all his cards on a way have one share
+ (MEASURED on that print: 540 ticks with 1 share, 0 with more).
+ Form (a2) moves all cards of one share by one and the same
+ amount. So among his MOVING cards every pair is as far apart as
+ on the top, on every tick of every way: stop S3 cannot read
+ among them. What changes is how far the moving cards stand from
+ his cards that do not move on that tick (in his hand, or lying
+ in his row). The stills show that; no number of mine sums it.
+
+6. FORECAST AND BOUNDS FOR THE STILLS OF B6962 (4), WRITTEN BEFORE
+   ANY OF THE THREE STARTS (one at a time; rough tier; the seat)
+ bash /tmp/b6970.4.sh a290 take   probe zz_donnietake on 0e336246,
+   ticks 4701 to 4710 and 5965 to 5974; forecast 6 s, bound 13 s;
+   the 20 takes byte for byte those of the top (the world is not
+   touched by the trial).
+ bash /tmp/b6970.4.sh a290 down   ten stills of the way down;
+   forecast 136 s, bound 168 s; exit 0.
+ bash /tmp/b6970.4.sh a290 up     ten stills of the way up;
+   forecast 136 s, bound 168 s; exit 0.
+ (b6970.4.sh.txt beside this paper: the runner of B6940 (2) with
+ the one tree more.) Gates as before. Once more at 1.5 times a
+ bound only if a start ends by its bound alone with no reading.
+ From the draws' prints: the largest step of a card of his on the
+ 20 ticks 55.0 to 57.9 mm (the reader: way up 57.365, way down
+ 57.403); the widest pair of his moving cards on each tick the
+ top's own to 0.1 mm (S3: not over the top's by more than 1.0).
+ THE SHEETS: two, one a way, in the form of the sheets of 4:54 AM
+ with one row more: the top above, (a) in the middle, (a2) at
+ 90 mm below; ten cells a row, the way's ten ticks left to right;
+ one box for all thirty cells of a way, reckoned from the moving
+ cards' drawn middles on the three trees and 150 px more on every
+ side. The box is therefore NOT the box of the 4:54 AM sheets. No
+ label, word or mark in a picture.

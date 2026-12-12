@@ -1,0 +1,23 @@
+#!/usr/bin/env python3
+# B6962 (4) by B6970 (4): the MEASURED lines of three prints of tests/table.fansteps.test.ts side by side: the
+# top, trial (a), trial (a2) at a ball of 90 mm. A line is cut at "; " and only the parts that differ are shown.
+#   python3 b6970.4.side.py.txt <print of the top> <print of (a)> <print of (a2) at 90 mm>
+import sys
+def lines(f): return [l.rstrip("\n") for l in open(f) if l.startswith("MEASURED")]
+P = [lines(f) for f in sys.argv[1:4]]
+names = ["top 0743e0b4", "(a) 3bb48983", "(a2) 90 mm 0e336246"]
+print("MEASURED lines: " + ", ".join("%s %d" % (n, len(p)) for n, p in zip(names, P)))
+for j in (1, 2):
+    print("lines the same letter for letter, the top against %s: %d of %d" % (names[j], sum(1 for a, b in zip(P[0], P[j]) if a == b), len(P[0])))
+print("lines the same, (a) against (a2): %d of %d" % (sum(1 for a, b in zip(P[1], P[2]) if a == b), len(P[1])))
+for i in range(len(P[0])):
+    row = [p[i] if i < len(p) else "" for p in P]
+    if row[0] == row[1] == row[2]: continue
+    parts = [r.replace(", at an end", "; at an end").split("; ") for r in row]
+    print("LINE %d differs (%s parts):" % (i + 1, " / ".join(str(len(p)) for p in parts)))
+    n = max(len(p) for p in parts)
+    for k in range(n):
+        cell = [p[k] if k < len(p) else "(none)" for p in parts]
+        if cell[0] == cell[1] == cell[2]: continue
+        for nm, c in zip(names, cell): print("   %-20s %s" % (nm + ":", c))
+        print()

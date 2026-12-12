@@ -1,0 +1,23 @@
+MEASURED lines: top 0743e0b4 16, (a) 3bb48983 16, (a2) 90 mm 0e336246 16
+lines the same letter for letter, the top against (a) 3bb48983: 13 of 16
+lines the same letter for letter, the top against (a2) 90 mm 0e336246: 13 of 16
+lines the same, (a) against (a2): 13 of 16
+LINE 1 differs (7 / 7 / 7 parts):
+   top 0743e0b4:        word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.8 mm at tick 57091, card.8, Sal doing "sip"
+   (a) 3bb48983:        word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 59.8 mm at tick 17142, card.0, Donnie doing "idle"
+   (a2) 90 mm 0e336246: word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 57.9 mm at tick 61703, card.30, Donnie doing "show his cards"
+
+   top 0743e0b4:        the largest of all 55.8 mm at tick 57091, card.8, Sal doing "sip"
+   (a) 3bb48983:        the largest of all 59.8 mm at tick 17142, card.0, Donnie doing "idle"
+   (a2) 90 mm 0e336246: the largest of all 57.9 mm at tick 61703, card.30, Donnie doing "show his cards"
+
+LINE 2 differs (5 / 5 / 5 parts):
+   top 0743e0b4:        Donnie 84.5 mm (tick 5966, card.40, "ask for cards", on its way)
+   (a) 3bb48983:        Donnie 126.0 mm (tick 40980, card.13, "idle", on its way)
+   (a2) 90 mm 0e336246: Donnie 124.7 mm (tick 42094, card.19, "ask for cards", on its way)
+
+LINE 5 differs (8 / 8 / 8 parts):
+   top 0743e0b4:        on a way between row and hand 1848 steps, the least there 101.0
+   (a) 3bb48983:        on a way between row and hand 1848 steps, the least there 97.6
+   (a2) 90 mm 0e336246: on a way between row and hand 1848 steps, the least there 98.1
+

@@ -1,0 +1,11 @@
+HEAD 0e336246904e881fc7d75d46e3565d44185d94cc changes 0 zz 0
+COMMAND NO_COLOR=1 npm run typecheck
+BOUNDS stopped after 75 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 6:06:34 AM available 7188 MB (the available column), disk 9994 MB free on /
+
+> vr-poker@0.0.0 typecheck
+> tsc --noEmit
+
+EXIT 0
+END 6:06:41 AM, 7 s by the wall; available at the least 5732 MB, now 7197 MB (the available column), read each second; disk 9994 MB free on /
+Headset: UNKNOWN
