@@ -1,0 +1,56 @@
+B7226 (1): FORECAST AND BOUND, written and pushed before the start
+The table's second builder, 3:02 PM MT, Dec 12, 2026 (clock read).
+Forecasts are my guesses from my own earlier prints. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+
+GUARD
+ g1. B7226 says "your 2:36 PM mail". My paper has that mail at
+     2:35 PM. My paper stands; it is the same mail.
+ g2. B7226 says "the joined top 0743e0b4". My paper's name for
+     0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 is "the top". The
+     same tree; I go by my paper's name.
+
+THE START: ONE, no second, no retry.
+ Runner: bash /tmp/b7226.sh top2   (b7226.sh.txt beside this)
+ What: the probe zz_tipnot as it is now (sha256 b6f0a9ad), not
+ changed; ZZ_SEED=2 ZZ_MEN=Donnie; on the top 0743e0b4; every
+ way of Donnie's fan in the night, so the 14 steps 12138 to
+ 12151 of the sheet are in it (the way that starts at 12138).
+ Bound 135 s: stopped there and said first, NOT REPORTED.
+ Gates as my paper has them: no start under 1,640 MB on the
+ available column of memory or under 2,000 MB free on /; stopped
+ under 1,600 MB available. Nothing beside it.
+
+WHAT I FORECAST
+ f1. EXIT 0; Tests 1 passed (1), 0 failed.
+ f2. 40 to 62 s by the wall. From: 48 s for the older form of
+     this probe on this tree and seed at 9:13 AM; 49 s for this
+     form on (a8) and seed 2 at 1:12 PM.
+ f3. Least on the available column 6,500 to 6,750 MB (6,663 and
+     6,656 MB in those two).
+ f4. Free on / less by 3 to 12 MB.
+ f5. 45 way files and one ways file (45 ways in both prints).
+ f6. The crossings of the top on seed 2 are those my 9:13 AM
+     print has, to the last figure, the night being the same:
+     kept card through a given-up card 245 on 38 ticks, deepest
+     30.622 mm; two given-up cards through each other 25.
+ f7. NEW by this start (the older form had no G lines): the
+     largest whole turn of a given-up card in one step, over
+     the night, 16.5 to 19.5 degrees; none over 30.
+     From: 18.544 (seed 5) and 17.072 (seed 1987) on the top.
+ f8. On the way from 12138: card.11, card.15 and card.16 each
+     turn 11.5 to 16 degrees a step on steps 12139 to 12144
+     (their thin axes turn 12.6, 11.9 to 12.0 and 13.3 there in
+     my 8:08 AM takes); no step before 12146 on which all three
+     turn under 1 degree ((a8) has one: 12140).
+ A forecast that falls is written and pushed before anything
+ further is started. By B7226 nothing further is to be started.
+
+AFTER IT, by file, no start
+ python3 b7204.6.bycard.py.txt on the two prints of seed 2;
+ python3 b7161.1.given.py.txt on the top's; b7072.6.table.py.txt
+ for the two trees side by side.
+ (2) the blind sheet and (3) the paper: by file, no start.
+
+(a8) 72216020 and all built on it stay scratch: not offered,
+nothing laid. No test, record or limit is touched.
