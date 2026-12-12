@@ -1,0 +1,29 @@
+B6727 WORDS, the second mouth's builder, written before the make. Clock last read 8:36:04 PM MT Dec 11 (TZ=America/Boise date).
+
+THE GROUND OF B5194, as my pages hold it (STATED by my own pages; the bar's own mail is not before me)
+ lines18.page.txt line 36: "BARS: B5194 (no trial on edgeBack.film)".
+ mail193.txt line 12: "the knob of B2179 (2), the one of B5115 and B5194 (clause (b) NOT MET by name; no trial on edgeBack.film)".
+ mail193.txt line 17: "B5194 holds edgeBack.film closed to trials".
+ No page of mine names a harm with it. None names a harm that a make with no draw could do. Whether the bar's own mail named one: UNKNOWN.
+ So by B6727 (3) the make runs, once.
+
+WHAT RUNS (one process; no draw; nothing placed, offered or laid; the file is named to the lead only)
+ bash b6727_make.sh 30
+ It copies /tmp/l99/s6650tool to /tmp/l99/s6727tool, changes line 345 of the fit's copy alone (edgeBack.film "mm" 2.0 -> 1.0), stops if lines 340, 341, 345 are not as said
+ or if more than that one line differs, and makes /tmp/l11/eb1.film.glb by /tmp/l11/l11_make.sh from /tmp/h6640/head.scratch.glb (13409779, commit 7fd82c7c).
+ Then c142.py on the make, the same nine arguments as on the trial and on bk1, to c142.eb1.out.
+ Floors to start: 3,250 MB free on / and on /tmp; memory 1,640 MB. It stops if eb1 or s6727tool is there already: the YES was for once.
+
+FORECAST: N1 and N2 stand as pushed in b6722/b6722.words.txt (tip 87a7a47b). Not changed here.
+ N1. The one line is the fit's line 345, edgeBack.film's "mm", laid on by fit_mouth.py line 1181.
+ N2. The six rows 12,493 to 12,498 stand 0.000, 0.000, -1.000 mm from their input rows; the 75 others as before; the report's edgeBack says mm 1.0 and
+ the same six points; the file's bytes differ from the trial's; its size is the trial's, 7,797,240 B; 40 to 70 s; 8 to 10 MB.
+ If N2 misses, the miss goes first in the mail.
+
+AFTER THE MAKE, B6727 (7), by file only (P5): c127.py on /tmp/l99/s6650tool/make_piece.py and on /tmp/l99/s6650tool/glbio.py, for lines that write a place
+ (POSITION, a place array's rows set in place, a z column changed). One read at a time, after the make has ended.
+ Forecast: neither file writes a place for the six rows. make_piece.py writes the piece's own points into piece.film.npz before the fit; glbio.py reads and
+ writes whole arrays. I hold this at four in five.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ No draw is run; no count is counted anew.
