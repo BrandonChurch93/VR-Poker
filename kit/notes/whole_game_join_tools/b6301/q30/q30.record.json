@@ -1,0 +1,18 @@
+{
+  "ruling": "B6665 (4)",
+  "tip_commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "tip_changes": "",
+  "lines_commit": "9dc5da70beae7a8a18cc87622635d1f9d5dd84ac",
+  "lines_changes": "",
+  "lines": "a16.mjs, r2b.py, seq30.sh.txt (reading scripts p27.py, p28.py written after the loads)",
+  "machine": "4 cores, software drawing (SwiftShader), headless Chrome/159.0.8154.6, no headset",
+  "loads": [
+    {"tag": "S1", "begun": "7:15:53 PM MT", "ended": "7:16:43 PM MT", "exit": 0, "root_free_mb_before": 1785, "root_free_mb_after": 1785, "trace": "/dev/shm/b6547/a15_S1.trace.json, 43275518 bytes, sha256 4359cbc9db0fb56ba044b7bae860f0837e0b33afc4e4f9b825ffc40c9a71fa40, not committed"},
+    {"tag": "S2", "begun": "7:17:47 PM MT", "ended": "7:18:44 PM MT", "exit": 0, "root_free_mb_before": 1785, "root_free_mb_after": 1785, "trace": "/dev/shm/b6547/a15_S2.trace.json, 43995595 bytes, sha256 34f78cd43c485b311f0b4fb5c0919f195ca9d39608d2561a337db564dc53b610, not committed"}
+  ],
+  "root_free_mb_lowest_seen": 1783,
+  "profiles_written_to_root": 0,
+  "each_load_stopped_at_s": 300,
+  "tip_back": "head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index 2ae10cca45f9e000, 3913 of 3913 files, 0 chrome",
+  "laid": "nothing", "pushed_to_the_line": "nothing"
+}

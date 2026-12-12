@@ -1,0 +1,33 @@
+S2: canvases [w, h, shown w, shown h] [[1280, 720, 1051, 591]]; window inside [1280, 720] at the read; visibility visible; Sit offered 9,028 ms; read 46,036 ms; callback turns kept 1386; asks 2735; draw calls in all 240
+   long turn 2,916.8 to 8,419.1 ms (5,502.3); resizes at 19,999.8, 33,017.4 ms (page clock)
+trace: 167,321 events; spans to 38,899 ms after the address
+== the FIRST picture: 8,419 to 20,000 ms; draw calls 80
+   longest spells with no callback: 6,803.6 ms (8,623.4 to 15,427.0); 158.9 ms (8,464.5 to 8,623.4); longest callback 0.2 ms at 16,530.2
+   gpu-process CPU 14,228 ms in the span; by thread: chrome 3,898; Thread<02> 2,567; Thread<00> 2,554; Thread<03> 2,468; Thread<01> 2,461
+   gpu main: ContextVk::finishImpl 6,935.0 ms, 8,493.2 to 15,428.2; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 11.5 ms, 15,452.5 to 15,463.9; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 8.0 ms, 15,433.8 to 15,441.8; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main task 6,938.9 ms at 8,492.2: Scheduler::RunTask 6,939; SkiaOutputSurfaceImplOnGpu::SwapBuffers 6,939; Graphics.Pipeline 6,939; FramebufferVk::readPixelsImpl 6,938; ImageHelper::readPixels 6,938
+   gpu main task 18.9 ms at 8,450.6: Scheduler::RunTask 19; GpuChannel::ExecuteDeferredRequest 19; WebGL 19; CommandBuffer::Flush 19; CommandBufferStub::OnAsyncFlush 19
+   gpu main task 17.6 ms at 8,474.6: Scheduler::RunTask 18; GpuChannel::ExecuteDeferredRequest 18; WebGL 18; CommandBuffer::Flush 18; CommandBufferStub::OnAsyncFlush 18
+   gpu main thread under tasks 7,039 ms of the span
+== REDRAW 1 (height to 719): 20,000 to 33,017 ms; draw calls 80
+   longest spells with no callback: 4,398.5 ms (20,080.0 to 24,478.5); 58.2 ms (20,013.4 to 20,071.6); longest callback 57.2 ms at 20,013.4
+   gpu-process CPU 14,458 ms in the span; by thread: Thread<01> 3,300; Thread<02> 3,296; Thread<03> 3,261; Thread<00> 3,215; chrome 1,125
+   gpu main: ContextVk::finishImpl 4,210.4 ms, 20,271.3 to 24,481.8; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 30.7 ms, 20,018.4 to 20,049.1; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 4.6 ms, 24,483.8 to 24,488.3; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main task 4,211.6 ms at 20,270.8: Scheduler::RunTask 4,212; SkiaOutputSurfaceImplOnGpu::SwapBuffers 4,211; Graphics.Pipeline 4,211; FramebufferVk::readPixelsImpl 4,211; ImageHelper::readPixels 4,211
+   gpu main task 179.7 ms at 20,073.8: Scheduler::RunTask 180; GpuChannel::ExecuteDeferredRequest 180; RendererMainThread 180; CommandBuffer::Flush 180; CommandBufferStub::OnAsyncFlush 180
+   gpu main task 33.3 ms at 20,017.9: Scheduler::RunTask 33; SkiaOutputSurfaceImplOnGpu::SwapBuffers 33; Graphics.Pipeline 33; FramebufferVk::readPixelsImpl 33; ImageHelper::readPixels 33
+   gpu main thread under tasks 4,465 ms of the span
+== REDRAW 2 (height to 720): 33,017 to 46,017 ms; draw calls 80
+   longest spells with no callback: 3,836.7 ms (33,056.7 to 36,893.4); 27.2 ms (33,029.5 to 33,056.7); longest callback 15.1 ms at 33,029.5
+   gpu-process CPU 13,690 ms in the span; by thread: Thread<00> 3,234; Thread<02> 3,225; Thread<01> 3,216; Thread<03> 3,195; chrome 685
+   gpu main: ContextVk::finishImpl 3,762.6 ms, 33,133.6 to 36,896.2; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 30.6 ms, 33,028.9 to 33,059.5; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main: ContextVk::finishImpl 5.1 ms, 36,899.2 to 36,904.4; under: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> Graphics.Pipeline -> FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> ImageHelper::readPixelsImpl
+   gpu main task 3,764.5 ms at 33,133.0: Scheduler::RunTask 3,764; SkiaOutputSurfaceImplOnGpu::SwapBuffers 3,764; Graphics.Pipeline 3,764; FramebufferVk::readPixelsImpl 3,764; ImageHelper::readPixels 3,764
+   gpu main task 33.1 ms at 33,028.3: Scheduler::RunTask 33; SkiaOutputSurfaceImplOnGpu::SwapBuffers 33; Graphics.Pipeline 33; FramebufferVk::readPixelsImpl 33; ImageHelper::readPixels 33
+   gpu main task 18.0 ms at 33,099.6: Scheduler::RunTask 18; GpuChannel::ExecuteDeferredRequest 18; WebGL 18; CommandBuffer::Flush 18; CommandBufferStub::OnAsyncFlush 18
+   gpu main thread under tasks 3,880 ms of the span

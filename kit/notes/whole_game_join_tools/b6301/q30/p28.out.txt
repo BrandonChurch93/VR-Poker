@@ -1,0 +1,6 @@
+S1 before the first resize: links 67
+S1 redraw 1: links 2: MeshDepthMaterial USE_SHADOWMAP OPAQUE DOUBLE_SIDED key 14827.ba703d73/12582.758a4164 at 20,061.9; MeshDepthMaterial USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED key 14865.263c45d6/12580.d729897e at 20,064.1
+S1 redraw 2: links 0
+S2 before the first resize: links 67
+S2 redraw 1: links 2: MeshDepthMaterial USE_SHADOWMAP OPAQUE DOUBLE_SIDED key 14827.ba703d73/12582.758a4164 at 20,056.5; MeshDepthMaterial USE_SKINNING USE_SHADOWMAP OPAQUE FLIP_SIDED key 14865.263c45d6/12580.d729897e at 20,059.2
+S2 redraw 2: links 0

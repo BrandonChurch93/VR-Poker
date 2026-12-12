@@ -1,0 +1,3 @@
+dist stamp: commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes "", lobbyStill true
+R3 trace 43275518 bytes to /dev/shm
+L-PRINT rough: nobody pressed; Sit down offered 9.35 s after the address; read 46.03 s after it; turns 1341; press mark -1

@@ -6923,3 +6923,18 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Third reader's mail of 6:57 PM: turns 47, 48; rough reload whole-file readings 54 = 48 green, 6 red; no red off the list; nothing asked. No answer owed.
 - Tip held; nothing laid; nothing joined; T2 stays scratch; the trial e705dfa1 not laid.
 - Paper: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt (four B6654 sections); b6301/q27/ (q27.record.json and readings).
+
+### B6665 read (clock read 7:19:04 PM MT Dec 11)
+- STATED by the lead (B6665, 7:06 PM): my words stand at all four places; R1 to R3 taken as found; my reading stays a reading; (4) at most two loads
+  allowed to tell my reading from one other cause I name, forecast first with the number under each.
+- Mail (1855) went at 7:02 PM.
+- The two causes: A the swap waits for the drawing of the picture (every picture costs it); B it waits for work done once at first use.
+  The load: the lobby's picture drawn again twice by a one-line resize of the window (the page's own listener), traced to /dev/shm. Two loads, S1 and S2.
+- MISS, mine: I did not forecast that the first redraw links two programs again (my own K1 said it would). Redraw 2 is the clean one.
+- MEASURED: no callback for 7,130.5 / 6,803.6 ms at the first picture; 4,785.5 / 4,398.5 ms at redraw 1 (2 links); 3,840.9 / 3,836.7 ms at redraw 2
+  (0 links); 80 draw calls each; each wait is one swap -> readPixels -> finish on the gpu-process's main thread.
+  By the numbers set before: both causes. About 3.84 s comes back at every drawn picture; 2,966.9 to 3,289.6 ms is paid only at the first.
+- UNKNOWN: what the first-only share is; anything on a headset.
+- Root free 1,785 MB before and after; lowest 1,783 MB; 0 profiles to root; traces (43.3, 44.0 MB) in /dev/shm, not committed.
+- Tip held; nothing laid; nothing joined; T2 stays scratch.
+- Paper: the print's two B6665 sections; b6301/q30/ (q30.record.json and readings).

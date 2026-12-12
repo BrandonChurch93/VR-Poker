@@ -1910,3 +1910,36 @@ MY OWN FORECAST:
 IF J1 FAILS (no draw call on a resize) the load tells nothing; I will say so and not run the second.
 THE SECOND LOAD, if the first tells: the same lines once more (tag S2), for a second reading. Same forecast.
 THE LIMIT: a resize also makes the browser lay the page out again and swap at a new size; software drawing; 4 cores; no headset.
+
+==== B6665 (4) READ: THE LOBBY'S PICTURE DRAWN AGAIN, TWO LOADS. Clock read 7:19:04 PM MT Dec 11 ====
+THE LOADS S1 and S2: from the lines' commit 9dc5da70beae7a8a18cc87622635d1f9d5dd84ac, on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain
+  (exit 0 twice), status 0. S1 begun 7:15:53 PM, ended 7:16:43 PM; S2 begun 7:17:47 PM, ended 7:18:44 PM MT; exit 0 both; each under the 300 s stop.
+  Root free 1,785 MB before S1, 1,785 MB before S2, 1,785 MB after; 1,783 MB while a build stood. The tip's dist back each time (index
+  2ae10cca45f9e000, 3,913 of 3,913 files, status 0). Traces 43,275,518 and 43,995,595 bytes, in /dev/shm, NOT committed. 0 profiles to root.
+MISS, mine, in the design: I did not forecast that the first redraw would link two programs again, though my own reading K1 said the second drawing of
+  a scene does. It did (the two MeshDepthMaterial programs, keys 14827.ba703d73/12582.758a4164 and 14865.263c45d6/12580.d729897e, in both loads).
+  So redraw 1 is not a drawing free of first use; redraw 2 (0 links, both loads) is.
+MEASURED (p27.py, p28.py; b6301/q30/), the picture 1,280 by 720 each time (shown at 1,051 by 591), 80 draw calls each time:
+                                 longest spell with    the "finish" on the gpu-process's    programs   CPU of the gpu-process in the span:
+                                 no callback, ms       main thread, under the same swap, ms  linked     main thread | its four "Thread<..>" together, ms
+  S1  the first picture               7,130.5                 7,193.0                        (67 before)     4,129   |  10,592
+  S1  redraw 1                        4,785.5                 4,608.4                           2            1,368   |  13,487
+  S1  redraw 2                        3,840.9                 3,772.9                           0              585   |  13,276
+  S2  the first picture               6,803.6                 6,935.0                        (67 before)     3,898   |  10,050
+  S2  redraw 1                        4,398.5                 4,210.4                           2            1,125   |  13,072
+  S2  redraw 2                        3,836.7                 3,762.6                           0              685   |  12,870
+  (The first picture's span begins at the long turn's end; CPU spent on it inside the long turn is not in its row.)
+  Each of the six waits is one task on the gpu-process's main thread with the same chain: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> readPixels
+  (CPU readback) -> ContextVk::finishImpl.
+BY THE NUMBERS SET BEFORE THE RUN: all four redraws lie between 1,500 and 5,000 ms: BOTH causes.
+  The drawing's share (A), by the redraw with no link: 3,840.9 and 3,836.7 ms. It comes back at every drawn picture.
+  The share paid only at the first picture (B): the first gap less that: 3,289.6 and 2,966.9 ms.
+  Redraw 1, with two programs linked again, stands between: 4,785.5 and 4,398.5 ms.
+  What the first-only share IS (the building of the drawer's routines is my reading): not named by any record. MEASURED beside it only: the
+  gpu-process's main thread uses 4,129 and 3,898 ms of CPU in the first picture's span against 585 and 685 ms in redraw 2's.
+FORECASTS: J1 MET (80 and 80 draw calls, both loads). J2 MET for three of the four redraws; MISSED for S1's redraw 1 (4,785.5 against 2,500 to 4,500).
+  J3 MISSED in S1 (redraw 2 is 19.7% under redraw 1), MET in S2 (12.8%). J4 MISSED twice (43.3 and 44.0 MB against 50 to 150).
+BESIDE IT, MEASURED earlier: on the trial e705dfa1 the drawn turns after the press stood 3,352 to 3,486 ms apart; here a drawn lobby picture costs 3,837
+  to 3,841 ms. Whether they are the same cost: not read.
+THE LIMIT: two loads; a resize also makes the browser lay the page out and swap again; the trace was on; software drawing on 4 cores; no headset. Whether
+  the three pictures are the same to the pixel was not compared. Nothing here says what a headset's own drawer pays.
