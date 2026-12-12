@@ -22,9 +22,11 @@ same file MEASURED before the first start; ZZ_SEED=2 ZZ_MEN=Donnie)
  probe taken out again each time; home 7a5b884d, 0 changes.
 
 THE CHECK THAT THE READING IS NOT CHANGED (diff, before any count)
- the top, ways S 4699 and S 5965 against the print of 3:01 AM: the
-  head line and the 105 turn lines a way the old print has not;
-  other lines 0.
+ the top, ways S 4699 and S 5965 against the b6906.tipparts
+  print: the head line and the 105 turn lines a way the old print
+  has not; other lines 0. (That print's file time is 2:34:14 AM,
+  date -r; my forecast called it "of 3:01 AM": I cannot bear that
+  hour out from the file. The file is the one named.)
  (a2) at 90 mm, the same two ways against the print of 6:42 AM:
   the head line alone (2 lines of diff a way); other lines 0.
  THE CHECK HOLDS ON BOTH TREES.
