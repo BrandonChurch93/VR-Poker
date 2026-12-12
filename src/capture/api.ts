@@ -35,6 +35,14 @@ import { parseTake, sha256Hex, takeText, type HandMove, type Take, type TakeInpu
 import { isWorldTake, makeWorldTake, parseWorldTake, startNight, worldAt, worldTakeText, wristsBeforeAt, type StartedNight, type TakeOptions, type WorldTake } from "./worldtake";
 import { captionsForView } from "../ui/system";
 import type { SeatView } from "../ui/placer";
+import { shopFacesIn, whenShopFacesIn } from "../shop/typeface";
+
+export type LobbyWarmReason = "signalled" | "timeout" | "no-fence" | "context-lost" | "not-live";
+export interface LobbyWarmResult {
+  readonly signalled: boolean;
+  readonly reason: LobbyWarmReason;
+}
+const LOBBY_FENCE_BOUND_MS = 15_000;
 
 const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
   camera.updateMatrixWorld(true);
@@ -213,6 +221,61 @@ export const createStage = (o: StageOptions) => {
   /** True once the frozen tick-0 view has been drawn on a live night; cleared on resize or any picture-changing update (B2353 (2)). */
   let idleDrawn = false;
   let restLinkedFor: GameScene | null = null;
+  let shopFaceWarmed = false;
+  let shopFaceListening = false;
+  let lobbyWarmArmed = false;
+  let lobbyWarmResult: LobbyWarmResult | null = null;
+  let resolveLobbyWarm: ((r: LobbyWarmResult) => void) | null = null;
+  const lobbyWarmPromise: Promise<LobbyWarmResult> =
+    o.mode === "live" && !o.continuousIdle
+      ? new Promise<LobbyWarmResult>((res) => {
+          resolveLobbyWarm = (r) => {
+            if (!lobbyWarmResult) {
+              lobbyWarmResult = r;
+              res(r);
+            }
+          };
+        })
+      : Promise.resolve((lobbyWarmResult = { signalled: true, reason: "not-live" }));
+  const armLobbyFence = () => {
+    if (lobbyWarmArmed) return;
+    lobbyWarmArmed = true;
+    if (!resolveLobbyWarm) return;
+    if (contextHold.lost()) {
+      resolveLobbyWarm({ signalled: false, reason: "context-lost" });
+      return;
+    }
+    const fence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
+    if (!fence) {
+      resolveLobbyWarm({ signalled: false, reason: "no-fence" });
+      return;
+    }
+    gl.flush();
+    const startMs = performance.now();
+    const poll = () => {
+      if (lobbyWarmResult) {
+        gl.deleteSync(fence);
+        return;
+      }
+      if (contextHold.lost()) {
+        gl.deleteSync(fence);
+        resolveLobbyWarm?.({ signalled: false, reason: "context-lost" });
+        return;
+      }
+      if (gl.getSyncParameter(fence, gl.SYNC_STATUS) === gl.SIGNALED) {
+        gl.deleteSync(fence);
+        resolveLobbyWarm?.({ signalled: true, reason: "signalled" });
+        return;
+      }
+      if (performance.now() - startMs >= LOBBY_FENCE_BOUND_MS) {
+        gl.deleteSync(fence);
+        resolveLobbyWarm?.({ signalled: false, reason: "timeout" });
+        return;
+      }
+      setTimeout(poll, 16);
+    };
+    setTimeout(poll, 16);
+  };
   /** True once after a headset session ends so the single post-session idle frame drains before teardown (B2931). */
   let drainNextIdle = false;
   /** True while async shader pre-compilation is running so the live loop does not draw concurrently (B2523 (2)). */
@@ -556,6 +619,7 @@ export const createStage = (o: StageOptions) => {
               firstDrawn = true;
             } catch (err) {
               firstDrawFailed = true;
+              resolveLobbyWarm?.({ signalled: false, reason: "context-lost" });
               renderer.setAnimationLoop(null);
               console.error(err);
               o.onFirstDrawFailed?.(err);
@@ -571,7 +635,7 @@ export const createStage = (o: StageOptions) => {
             }
             idleDrawn = true;
             lastLiveDrawEnd = null;
-            // B4561 (2), a trial: the lobby's frame is drawn; what the scene holds hidden is linked now, once a scene.
+            // B4561 (2), B6592 (2): the lobby's frame is drawn; link hidden meshes, hidden shadow casters, and warm unlit words batch once a scene.
             if (gameScene && restLinkedFor !== gameScene && (o.compileAhead ?? o.mode === "live")) {
               restLinkedFor = gameScene;
               const unpaintRest = gameScene.paint(diagnostic);
@@ -580,6 +644,26 @@ export const createStage = (o: StageOptions) => {
               } finally {
                 unpaintRest();
               }
+            }
+            // B6592 (2)(b)-(c): ensure shop house card face is drawn & uploaded in the lobby, then lay a non-blocking fence.
+            if (!shopFaceWarmed) {
+              if (shopFacesIn()) {
+                shopFaceWarmed = true;
+                armLobbyFence();
+              } else if (!shopFaceListening) {
+                shopFaceListening = true;
+                void whenShopFacesIn().then(() => {
+                  if (shopFaceWarmed) return;
+                  shopFaceWarmed = true;
+                  if (!seated && !contextHold.lost()) {
+                    markIdleDirty();
+                  } else {
+                    armLobbyFence();
+                  }
+                });
+              }
+            } else {
+              armLobbyFence();
             }
           } else if (!o.continuousIdle && !o.syncLiveFrames) {
             const drawEnd = performance.now();
@@ -944,6 +1028,10 @@ export const createStage = (o: StageOptions) => {
     },
     /** Has "Sit down" been pressed (always true outside live play). */
     seated: () => seated,
+    /** B6592 (2)(c): resolves once the lobby warm fence is signalled (non-blocking poll) or the bound/fallback fires. */
+    lobbyWarmReady: () => lobbyWarmPromise,
+    /** B6592 (2)(c): current lobby warm fence status (null while still polling). */
+    lobbyWarmStatus: () => lobbyWarmResult,
     /** True: the made-up player plays the player's moves from the next tick. */
     setAutoplay: (on: boolean) => {
       if (night) night.engine.world.hands.autoplay = !!on;

@@ -401,7 +401,7 @@ const page: Page = {
           }, 100);
           return started.then(async (api) => {
             try {
-              await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
+              await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady(), api.lobbyWarmReady()]);
               const w = api.state() as World | null;
               if (w) await waitForButtonLines(w, sound);
               noteDecodeProgress(1);
@@ -410,7 +410,11 @@ const page: Page = {
             }
           });
         })()
-      : undefined,
+      : mode === "live"
+        ? started.then(async (api) => {
+            await api.lobbyWarmReady();
+          })
+        : undefined,
   // navigator.xr.isSessionSupported("immersive-vr") (src/core/headset.ts). Never run on a headset: proven in the emulator only.
   canHeadset: async () => {
     if (mode !== "live") return false;

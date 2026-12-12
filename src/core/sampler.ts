@@ -273,17 +273,101 @@ export class Sampler {
    */
   compileRest(scene: THREE.Scene, camera: THREE.PerspectiveCamera, msaaSamples = 0): void {
     const { renderer } = this;
-    if (renderer.extensions.has("KHR_parallel_shader_compile")) return;
     const sampleTarget = this.sampleTarget(msaaSamples);
     const keepTarget = renderer.getRenderTarget();
     const keepTone = renderer.toneMapping;
     renderer.toneMapping = THREE.NoToneMapping;
     try {
-      renderer.setRenderTarget(sampleTarget);
-      renderer.compile(scene, camera);
+      if (!renderer.extensions.has("KHR_parallel_shader_compile")) {
+        renderer.setRenderTarget(sampleTarget);
+        renderer.compile(scene, camera);
+      }
+      this.warmShadowDepths(scene, camera);
+      this.warmHidden(scene, camera);
     } finally {
       renderer.setRenderTarget(keepTarget);
       renderer.toneMapping = keepTone;
+    }
+  }
+
+  /** B6592 (2)(a): link shadow-depth MeshDepthMaterial programs for hidden/culled castShadow meshes in the lobby. */
+  private warmShadowDepths(scene: THREE.Scene, camera: THREE.PerspectiveCamera): void {
+    const { renderer } = this;
+    if (!renderer.shadowMap.enabled) return;
+    const shadowLights: THREE.Light[] = [];
+    const restoreVisible: THREE.Object3D[] = [];
+    const restoreCulled: THREE.Object3D[] = [];
+    scene.traverse((obj) => {
+      if ((obj as THREE.Light).isLight && obj.castShadow && (obj as THREE.SpotLight | THREE.DirectionalLight | THREE.PointLight).shadow) {
+        shadowLights.push(obj as THREE.Light);
+      }
+      if ((obj as THREE.Mesh).isMesh && obj.castShadow) {
+        if (obj.frustumCulled) {
+          restoreCulled.push(obj);
+          obj.frustumCulled = false;
+        }
+        let cur: THREE.Object3D | null = obj;
+        while (cur) {
+          if (!cur.visible) {
+            restoreVisible.push(cur);
+            cur.visible = true;
+          }
+          cur = cur.parent;
+        }
+      }
+    });
+    if (shadowLights.length === 0) return;
+    const keepAutoUpdate = renderer.shadowMap.autoUpdate;
+    const keepNeedsUpdate = renderer.shadowMap.needsUpdate;
+    try {
+      renderer.shadowMap.autoUpdate = false;
+      renderer.shadowMap.needsUpdate = true;
+      (renderer.shadowMap as unknown as { render(lights: THREE.Light[], s: THREE.Scene, c: THREE.Camera): void }).render(shadowLights, scene, camera);
+    } finally {
+      for (const obj of restoreVisible) obj.visible = false;
+      for (const obj of restoreCulled) obj.frustumCulled = true;
+      renderer.shadowMap.autoUpdate = keepAutoUpdate;
+      renderer.shadowMap.needsUpdate = keepNeedsUpdate;
+    }
+  }
+
+  /** B6592 (2)(b): draw deferred rough UI batches once to a 1x1 offscreen target to upload atlas/buffers and warm program uniforms. */
+  private warmHidden(scene: THREE.Scene, camera: THREE.PerspectiveCamera): void {
+    const { renderer } = this;
+    const warmMeshes: { mesh: THREE.Object3D; warm: (on: boolean) => void; mask: number }[] = [];
+    const lights: { obj: THREE.Object3D; mask: number }[] = [];
+    scene.traverse((obj) => {
+      if ((obj as THREE.Light).isLight) {
+        lights.push({ obj, mask: obj.layers.mask });
+      }
+      const warm = obj.userData?.warmBatch;
+      if (typeof warm === "function") {
+        warmMeshes.push({ mesh: obj, warm: warm as (on: boolean) => void, mask: obj.layers.mask });
+      }
+    });
+    if (warmMeshes.length === 0) return;
+    const tiny = new THREE.WebGLRenderTarget(1, 1, { depthBuffer: false, stencilBuffer: false });
+    const keepCamMask = camera.layers.mask;
+    const keepAutoUpdate = renderer.shadowMap.autoUpdate;
+    try {
+      for (const l of lights) l.obj.layers.enable(31);
+      for (const w of warmMeshes) {
+        w.warm(true);
+        w.mesh.layers.enable(31);
+      }
+      camera.layers.set(31);
+      renderer.shadowMap.autoUpdate = false;
+      renderer.setRenderTarget(tiny);
+      renderer.render(scene, camera);
+    } finally {
+      camera.layers.mask = keepCamMask;
+      renderer.shadowMap.autoUpdate = keepAutoUpdate;
+      for (const l of lights) l.obj.layers.mask = l.mask;
+      for (const w of warmMeshes) {
+        w.mesh.layers.mask = w.mask;
+        w.warm(false);
+      }
+      tiny.dispose();
     }
   }
 

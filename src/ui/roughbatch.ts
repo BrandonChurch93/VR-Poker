@@ -274,6 +274,23 @@ export class RoughUnlitWordsBatch {
     mesh.castShadow = false;
     mesh.receiveShadow = false;
     mesh.userData.roughBatch = true;
+    mesh.userData.warmBatch = (on: boolean) => {
+      if (on) {
+        if (this.activeQuads > 0) return;
+        for (let i = 0; i < 12; i++) this.positions[i] = 0;
+        for (let i = 0; i < 8; i++) this.uvs[i] = 0;
+        for (let i = 0; i < 12; i++) this.colors[i] = 1;
+        this.posAttr.needsUpdate = true;
+        this.uvAttr.needsUpdate = true;
+        this.colorAttr.needsUpdate = true;
+        this.geometry.setDrawRange(0, 6);
+        this.atlas.flush();
+        this.mesh.visible = true;
+      } else {
+        this.geometry.setDrawRange(0, this.activeQuads * 6);
+        this.mesh.visible = this.activeQuads > 0;
+      }
+    };
     this.mesh = mesh;
   }
 
