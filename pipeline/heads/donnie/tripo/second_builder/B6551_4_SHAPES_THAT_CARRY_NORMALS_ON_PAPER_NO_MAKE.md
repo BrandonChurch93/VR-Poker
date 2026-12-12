@@ -2417,3 +2417,20 @@ bears on that mend, for the lead:
   place of the 7,780,508 of the block of 5:21 PM, which carried
   the scratch file's 47,444 B whole.
 Not in his records, but for his add_shape, which is his.
+
+## The fit before the teeth step, from my record of z2 (5:27 PM MT); nothing run
+
+STATED from my record trial_z2_normals_after_the_fit_film.json
+(Dec 9; z2 was a trial, not landed; its tool shape_normals_
+after_the_fit.py is mine): through the join's fit_mouth.py and
+then the teeth step with NORMAL carried in memory, the smile's
+left shape went from 1,733 float rows to 1,557; 1,492 rows
+kept with no part differing; 241 raw points with a row the
+fitted file does not hold; 65 rows not 0 at the fit's own new
+points. So the fit itself read float rows as written and wrote
+floats. The join's fit_mouth.py, teeth_nodes.py and glbio.py
+are the files of that day: each one's last commit in the join's
+tree at 0743e0b4e is 3022cca13, Dec 7 (git log, a line of my
+own). Whether the scratch file 13409779 passes the fit today is
+NOT RUN and so UNKNOWN; this is what the record of z2 says of a
+file of its kind. Not in his records.
