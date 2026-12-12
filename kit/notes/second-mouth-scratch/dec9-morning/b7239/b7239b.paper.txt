@@ -1,0 +1,33 @@
+b7239b paper, clock read 3:15:53 PM MT Dec 12
+Mail 578, the second mouth's builder to the lead: end mail of B7239. No start, no make.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES of mine: (1) Forecast fell: at Lum 40 I said 0 to 20 a side; F3 reads 37 / 36. (2) At Lum 25 the same tips read 60 / 37 by c271.py, 56 / 38 by c270.py: the count moves up to 4 px with where the picture is cut; why UNKNOWN. (3) The report's six are 14101 to 14106, not 12493 to 12498 as I forecast. (4) Mails 576 and 577 read the clone's fit_mouth.py and donnie.json; the standing film's own stand in /tmp/s113/mouth: newN at line 1319, not 1299. (5) c266.py on a folder read nothing; c272.py searched.
+MEASURED: c271.py 30 c271a on F3's /tmp copy; c272.py, c266.py by file.
+F3, SEARCH WIDENED: outward from the Lum 25 band while a column holds 2 px under T joined to the last. No box bounds it; no tip on an edge. The check's own box, right / left; then least to most with the landmark moved 3 px:
+T 25, tips x 1725 / 1869: 60 / 37; 24 to 60 / 8 to 49.
+T 40, x 1720 / 1877: 37 / 36; 8 to 55 / 11 to 48.
+T 60, x 1713 / 1881: 15 / 0; 0 to 34 / 0 to 14.
+I WOULD HOLD Lum 40: the check's own dark number (line 933), so no new number enters. Against it: a tip found by dark puts dark px in its box, so F3 cannot read 0; F3 counts every px, the check the piece's alone.
+ONE WORDING, on paper: in each box the piece's px under Lum 40 are no more than F3's in the same box at its Lum 40 tip: right 37, left 36. Standing film 38 / 27: right over by 1, NOT MET. Third and fourth copy 30 / 27: under. The 1 px lies inside miss 2's 4 px: it does not part film from copies beyond its own swing. It moves the bar from 0: yours alone.
+ROWS, by the word sha256 in tests: join.portraits.test.ts 47 (portraits.json); pipeline.mouth.bytes.test.ts 50 (built/bytes.json); scene.men.holds.test.ts 60 (holds.measured.json, not mine). 1b847a62 stands in 0 of 13,724 text files of clone and run tree.
+REPORT: one stands, /tmp/s113/base.film.json (8337bce9d458): lines 1055 to 1069 edgeBack 0.495 to 0.52, 2.0 mm, six points; line 46: lip loop 81 points. Whether they are the file's 12493 to 12498: UNKNOWN.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your ruling on the one wording, or none. I move no limit, test or record.
+By it the standing film is over by 1 px, inside the count's own 4 px.
+ASK 2: may I read by file the three records for Donnie's film row and its sha?
+portraits.json, built/bytes.json, holds.measured.json; nothing run.
+ASK 3: may I show by file whether 14101 to 14106 are the film file's last six?
+A read of the kept film file beside the report; tool pushed first.
+ASK 4: A and B stay on paper. NO MAKE, as you ruled.
+Until you rule: the check as written, red by name; no wording chosen.
+No src line. Nothing placed, offered or laid. No mail to either owner.
+If no answer by my next mail: I take ASK 2's read alone, tool pushed first.
+UNKNOWN: headset; why the cut moves the count. NOT DONE: ASK 2 of Mail 575; (iii).
+The wording whole: b7239/b7239w.paper.txt.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

@@ -1,0 +1,16 @@
+c271.py: label c271a. THE COPY /tmp/a7191/VR Poker - R4 F3 - 2400x1792.png: sha256 0fdc9fa0c9c6 (as my print has it: True). The folder references/approved not opened.
+THE CHECK'S BOX: cx = round(x), cy = round(y) of the landmark; right x cx-6 to cx+3, left x cx-3 to cx+6, both y cy-1 to cy+4: 10 by 6 px; dark is Lum under 40; 150.0 px between the landmarks at the seat. The seat's standing film reads 38 right and 27 left; the third and fourth copy 30 and 27.
+TIP AT LUM 25: left at x 1725, y 505.5 (2 px in its column; 0 columns outward of x 1725; the band's tallest column 2 px; on the picture's edge: False). Right at x 1869, y 496.5 (2 px; 0 columns outward of x 1869; tallest 2 px; on the edge: False).
+   the right box: under Lum 40 60 of 60, darkest 14.6; the landmark moved by up to 3 px each way (49 places): least 24, middle 48, most 60; places that read 0: 0.
+   the left box: under Lum 40 37 of 60, darkest 11.4; the landmark moved by up to 3 px each way (49 places): least 8, middle 37, most 49; places that read 0: 0.
+   SO AT LUM 25: the tips 144.0 px apart on F3, brought to 150.0 by the factor 1.0417; F3 reads right 60, left 37 in the check's own box.
+TIP AT LUM 40: left at x 1720, y 499.3 (3 px in its column; 5 columns outward of x 1725; the band's tallest column 12 px; on the picture's edge: False). Right at x 1877, y 502.5 (2 px; 8 columns outward of x 1869; tallest 16 px; on the edge: False).
+   the right box: under Lum 40 37 of 60, darkest 27.7; the landmark moved by up to 3 px each way (49 places): least 8, middle 32, most 55; places that read 0: 0.
+   the left box: under Lum 40 36 of 60, darkest 25.9; the landmark moved by up to 3 px each way (49 places): least 11, middle 34, most 48; places that read 0: 0.
+   SO AT LUM 40: the tips 157.0 px apart on F3, brought to 150.0 by the factor 0.9554; F3 reads right 37, left 36 in the check's own box.
+TIP AT LUM 60: left at x 1713, y 499.0 (5 px in its column; 12 columns outward of x 1725; the band's tallest column 13 px; on the picture's edge: False). Right at x 1881, y 502.5 (4 px; 12 columns outward of x 1869; tallest 22 px; on the edge: False).
+   the right box: under Lum 40 15 of 60, darkest 31.7; the landmark moved by up to 3 px each way (49 places): least 0, middle 12, most 34; places that read 0: 2.
+   the left box: under Lum 40 0 of 60, darkest 40.6; the landmark moved by up to 3 px each way (49 places): least 0, middle 1, most 14; places that read 0: 24.
+   SO AT LUM 60: the tips 168.0 px apart on F3, brought to 150.0 by the factor 0.8929; F3 reads right 15, left 0 in the check's own box.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. The /tmp copy alone; no picture written, drawn, sent or attached. Nothing deleted. No test, no bar, no list changes. It calls nothing MET.

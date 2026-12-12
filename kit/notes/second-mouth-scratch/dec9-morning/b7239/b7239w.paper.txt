@@ -1,0 +1,65 @@
+b7239w paper: ONE proposed wording of the hold's limit, ON PAPER ONLY. The second mouth's builder, for the lead's ruling under B7239 ASK 1.
+No limit, no test, no record and no src line is changed by this paper. Nothing is called MET. The limit stands as written (0), red by name, until the lead rules.
+
+1. WHAT WAS READ (MEASURED: python3 -B /tmp/l99/c271.py 30 c271a; print c271py.c271a.full.txt)
+The /tmp copy of F3 alone (/tmp/a7191, sha 0fdc9fa0c9c6). The folder references/approved was not opened. No picture written, sent or attached.
+The search, widened: it begins at the Lum 25 band's columns (left x 1725, right x 1869) and walks outward column by column while the column
+holds 2 or more px under the threshold T that touch the last column's rows within 2 px. No box bounds it. The tip is the last such column.
+No tip lies on an edge of the picture or of a search box (there is no search box).
+The count is in the check's own box (tests/world.donnie.mouthpage.test.ts line 1065: cx, cy rounded; right x cx-6 to cx+3, left x cx-3 to cx+6,
+y cy-1 to cy+4; 10 by 6 px; dark is Lum under 40, line 933), the picture brought so that the two tips stand 150.0 px apart.
+  T 25: tips left x 1725, y 505.5; right x 1869, y 496.5; 0 columns outward. Right 60, left 37.
+        landmark moved by up to 3 px each way (49 places): right 24 to 60, left 8 to 49; places that read 0: 0 and 0.
+  T 40: tips left x 1720, y 499.3; right x 1877, y 502.5; 5 and 8 columns outward. Right 37, left 36.
+        49 places: right 8 to 55, left 11 to 48; places that read 0: 0 and 0.
+  T 60: tips left x 1713, y 499.0; right x 1881, y 502.5; 12 and 12 columns outward. Right 15, left 0.
+        49 places: right 0 to 34, left 0 to 14; places that read 0: 2 and 24.
+MISS: at T 25 the same tips read 56 / 38 by c270.py (Mail 577) and 60 / 37 by c271.py. The two tools cut the picture at different places before
+bringing it to 150 px. The count moves by up to 4 px with the cut. Why beyond that: UNKNOWN.
+MISS: my forecast for T 40 was right 0 to 20, left 0 to 20; it reads 37 / 36.
+Mail 577's tips at T 40 and 60 (x 1701 / 1889; 1700 / 1899) were the outermost dark columns inside the lead's boxes, not joined to the opening by
+this walk. Which of the two is the opening's tip is STATED from my own reading of the two rules, not shown.
+
+2. WHICH THRESHOLD I WOULD HOLD, AND WHY
+Lum 40. It is the check's own dark number (HOLD_DARK = 40, line 933), so the wording takes in no new number.
+Against it, said plainly:
+  (a) A tip found by dark puts dark px inside its own box (the box reaches 6 px inward of the tip). F3 cannot read 0 under it by construction.
+  (b) F3's count is of every px (skin in shadow, lip, opening together). The check's count is of the piece's px alone. The two are not the same thing.
+  (c) The count moves 8 to 55 on the right with 3 px of landmark, and up to 4 px with the cut.
+  (d) The check's landmark is a point of the lips' loop, not a dark tip. On a picture there is no point; the tip stands in for it.
+Lum 25 keeps the tip inside the band (60 / 37). Lum 60 reads 15 / 0, is not the check's number, and reads 0 in 2 and 24 of 49 places.
+
+3. THE ONE WORDING
+"In each of the check's two boxes the piece's px under Lum 40 are no more than the px under Lum 40 that F3 holds in the same box, the box set at
+F3's tip found at Lum 40 (the last column joined to the opening that holds 2 px under Lum 40), F3 brought to 150 px between its tips:
+right no more than 37, left no more than 36."
+
+4. WHAT THE KEPT STILLS READ UNDER IT (no new still; right / left, every shadow on)
+  the standing film (c218p.film.json):      38 / 27   right over by 1: NOT MET under the wording. Left under.
+  the third copy (c236p.second.json):       30 / 27   under on both.
+  the fourth copy (c262p.second.json):      30 / 27   under on both.
+  with Donnie's top light's shadow off (not mine; shown only): standing 13 / 6, third 0 / 6, fourth 0 / 0: under on both.
+The 1 px by which the standing film is over lies inside the 4 px the cut moves the count. So the wording does not part the standing film from the
+copies by more than its own swing.
+The wording moves the bar from 0. That is the lead's alone to rule. I move nothing.
+
+5. ASK 2 AND ASK 3 BY FILE (MEASURED: c272.py labels c272a, c272c, c272d; c266.py prints k, n, q)
+ROWS that hold a film head's sha256, found by the word sha256 in tests (58 files hold the word):
+  tests/join.portraits.test.ts line 47: a portrait's sha256 is that of the film head file under public/assets/men/ (public/assets/ui/portraits.json).
+  tests/pipeline.mouth.bytes.test.ts line 50: built again, the sha256 is the record's and the landed file's (pipeline/mouth/built/bytes.json).
+  tests/scene.men.holds.test.ts line 60: the head's sha256 (src/scenes/men/holds.measured.json; not mine).
+  tests/world.donnie.fardots.test.ts line 226 prints the head's sha and holds it to nothing.
+The three records were not read. What each holds for Donnie's film row: UNKNOWN. A row that holds a sha without the word sha256: not searched.
+1b847a62 stands in 0 of 13,724 text files of the clone (f0e620d0) and the run tree (4afd7ee6).
+THE REPORT: one stands: /tmp/s113/base.film.json (sha 8337bce9d458, 1,321 lines; /tmp/s113/mouth/built/donnie.film.json has the very bytes).
+  lines 1055 to 1069: edgeBack turnFrom 0.495, turnTo 0.52, mm 2.0, points 14101, 14102, 14103, 14104, 14105, 14106.
+  line 46: lipLoop points 81. line 35: before, points 15756. cornerFill: 0 lines in the report and in both fits.
+  Whether 14101 to 14106 are the film file's 12493 to 12498: UNKNOWN. I forecast 12493 to 12498 in the report: a miss.
+MISS: Mails 576 and 577 read the clone's fit_mouth.py (208ef277b4a2, 1,659 lines) and donnie.json (517a07102dd1, 347 lines). Beside the standing
+film stand /tmp/s113/mouth/fit_mouth.py (12ad8410270c, 1,689 lines) and /tmp/s113/mouth/fit/donnie.json (6f35b0bf07df, 358 lines; edgeBack at
+lines 340 to 345). In that tool: edgeBack's move at line 1182, loopN at 1251, oneLight at 1259, cornerBand at 1297, cornerFill at 1303 to 1317,
+newN at 1319 (not 1299). That these two made the standing film: STATED by my own paper /tmp/s113/ps1.bars.txt line 16.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.

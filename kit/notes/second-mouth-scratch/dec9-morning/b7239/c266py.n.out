@@ -1,0 +1,25 @@
+c266.py: what @1300-1319, context 0; files named fit_mouth.py found under /tmp/s113/mouth/fit_mouth.py: 1
+FILE /tmp/s113/mouth/fit_mouth.py: 1689 lines, sha256 12ad8410270c
+    1300:     # unless a fit names it for the tier, and a fit without it is left byte for byte as it was). Within `turns` of a corner (falling to nothing over
+    1301:     # `fade` more) the lip loop's copies and every point of the hollow (part 5) on `rings` (1 to 4 unless named) take the one colour `linear` (as hollowFloor's is written:
+    1302:     # linear, before the texel), and the copies' normals are turned by `normalShare` toward oneLight's direction, as the hollow's are. Positions are not touched.
+    1303:     cf = (fit.get("cornerFill") or {}).get(a.tier)
+    1304:     if cf:
+    1305:         cf_w = float(cf["turns"]); cf_f = float(cf.get("fade", 0.0))
+    1306:         def cf_weight(u):
+    1307:             u = np.asarray(u, float) % 1.0; d = np.full(u.shape, 9.0)
+    1308:             for c0 in cf.get("at", [0.0, 0.5]):   # the corners the knob reaches, by turn (0 and 0.5 are the two corners); both unless named
+    1309:                 e = np.abs(u - float(c0) % 1.0); d = np.minimum(d, np.minimum(e, 1.0 - e))
+    1310:             return np.clip(1.0 - (d - cf_w) / cf_f, 0.0, 1.0) if cf_f > 0 else (d <= cf_w + 1e-9).astype(float)
+    1311:         cf_wl = cf_weight(turn)
+    1312:         if not cf.get("copies", True): cf_wl = cf_wl * 0.0   # "copies": false leaves the lip loop's copies as they are (colour and normal); true unless named
+    1313:         cf_ol = fit.get("oneLight") or {}; cf_ol = cf_ol.get(a.tier, cf_ol) if isinstance(cf_ol.get(a.tier), dict) else cf_ol
+    1314:         cf_to = np.array(cf_ol.get("toward", [0.0, 0.5, 1.0]), float); cf_to /= np.linalg.norm(cf_to)
+    1315:         s_ = float(cf.get("normalShare", 0.0)) * cf_wl
+    1316:         v = (1 - s_)[:, None] * loopN + s_[:, None] * cf_to
+    1317:         loopN = v / np.maximum(np.linalg.norm(v, axis=1), 1e-12)[:, None]
+    1318:         report["cornerFill"] = {"turns": cf_w, "fade": cf_f, "at": [float(x) for x in cf.get("at", [0.0, 0.5])], "copies": bool(cf.get("copies", True)), "normalShare": float(cf.get("normalShare", 0.0)), "loopCopiesTurned": int((s_
+    1319:     newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 24; limit 40; the whole print in /tmp/l99/c266py.05e5cd.full.txt)

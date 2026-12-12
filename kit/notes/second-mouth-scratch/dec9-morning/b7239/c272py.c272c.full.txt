@@ -1,0 +1,253 @@
+FILE /home/user/workspace/vr-poker/tests/blender.sal.test.ts: 451 lines, sha256 477bfb552664; lines that hold it: 3
+     435:   // (the build's own wall time, 270.5 and 254.7). The scene pins the record's sha256, so the key is out of the file;
+     436:   // the build prints its time and keeps it nowhere. `make_body.sh` writes both builds' record sha256 into same.json.
+     437: ...ync(RECORD))("neither record has the top-level key `seconds`; same.json, when it names the records, names one sha256", () => {
+FILE /home/user/workspace/vr-poker/tests/engine.reviewhand.test.ts: 150 lines, sha256 8464573b8c91; lines that hold it: 2
+     106:     const hashOf = (take: WorldTake) => createHash("sha256").update(worldTakeText(take)).digest("hex");
+     128:     console.log(`review.hand: the take twice, sha256 ${first} both times (Node, lines at their silent lengths).`);
+FILE /home/user/workspace/vr-poker/tests/faces.blind-sheet-tool.test.ts: 106 lines, sha256 31fb5492d44a; lines that hold it: 4
+       2: // Two tiers of one sheet must differ in pixels, and every cell's record must carry the sha256
+      13: describe("B1846 (2): blind-sheet tool tier-difference and head-sha256 guards", () => {
+      14:   it("records the real sha256 and byte length of Sal's rough and film head files and they differ", () => {
+      40:     expect(rec.pngSha256).toBe(createHash("sha256").update(png).digest("hex"));
+FILE /home/user/workspace/vr-poker/tests/faces.config.test.ts: 223 lines, sha256 a1db013364c6; lines that hold it: 5
+     139: const sha = (text: string) => createHash("sha256").update(text).digest("hex");
+     142: // Previous pin (0a88e01cc, Vince in = 21 deg): { faces: 32400, bytes: 62460189, sha256: "2e5419369e0e71a1bbb057353bbe15ed08f5cff00e32f5163e8fd57fc0cdacc5" }.
+     143: const BEFORE = { faces: 32400, bytes: 62698277, sha256: "696bd975a12c4d095ec399c5e3ec8f46d614b6de52ad2da9659c3dc12045622f" };
+     152:       console.log(`FACES_LIVE_DUMP ${faces.length} faces, ${text.length} bytes, sha256 ${sha(text)}`);
+     154:     expect({ faces: faces.length, bytes: text.length, sha256: sha(text) }).toEqual(BEFORE);
+FILE /home/user/workspace/vr-poker/tests/faces.shapes-left-out.test.ts: 171 lines, sha256 2b238d480904; lines that hold it: 3
+      43:   sha256: "2d973be45836056c",
+     160:       const sha = createHash("sha256").update(readFileSync(path)).digest("hex");
+     161:       if (file === KNOWN_FAULT.file && sha.startsWith(KNOWN_FAULT.sha256)) {
+FILE /home/user/workspace/vr-poker/tests/faces.strand-tile.test.ts: 95 lines, sha256 80a3340fffbc; lines that hold it: 1
+      13:     const sha = createHash("sha256").update(raw).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/game.night.test.ts: 469 lines, sha256 204fdb287037; lines that hold it: 9
+      97: ...umber; hands: number; happenings: number; playerDollars: number; refereeProblems: number; sameTwice: boolean; sha256: string }[];
+     105:       expect(createHash("sha256").update(text).digest("hex")).toBe(kept.sha256);
+     130:     // runNight({ seed }) with no hook, JSON.stringify of the list of happenings, its count, length and sha256.
+     131:     const at5139c1b: Record<number, { happenings: number; chars: number; sha256: string }> = {
+     132:       1987: { happenings: 1074, chars: 182114, sha256: "d8ca45265a541951468bf7b9d42c7da33bdf35bf1f69dd822f9aa744f70f93ae" },
+     133:       2: { happenings: 611, chars: 104127, sha256: "bc08559271c7e418c19e0ee3c5e76935dd0a59900806f30d066ea7ef1e848b92" },
+     134:       3: { happenings: 860, chars: 142276, sha256: "901263130b4bcddc5037481a097223b436ae76bc02c01b20fbdc26f4ed93ce36" },
+     140:       // sha256s below are the old ones, unchanged.
+     161:       expect({ happenings: stripped.length, chars: text.length, sha256: createHash("sha256").update(text).digest("hex") }, `seed ${seed}`).toEqual(at5139c1b[seed]);
+FILE /home/user/workspace/vr-poker/tests/hands.sentto.test.ts: 128 lines, sha256 d924038ba6c9; lines that hold it: 2
+      40:       const h = createHash("sha256");
+      50:         `[sentto] (a) seed ${SEED}, hand.whole, ${TICKS} ticks: world hash ${h.digest("hex")} (sha256 over the hands' slice of every tick, then the whole world at the end); ticks whose hands carry a sentTo or a count: ${carried}`,
+FILE /home/user/workspace/vr-poker/tests/hands.sheets.test.ts: 108 lines, sha256 86e1a4c62371; lines that hold it: 2
+      13: /** The pictures inside a GLB: name, bytes' sha256, and the size the PNG's own header gives. */
+      23:     out.set(im.name ?? "", { sha: createHash("sha256").update(bytes).digest("hex"), bytes: bytes.length, width: bytes.readUInt32BE(16), height: bytes.readUInt32BE(20) });
+FILE /home/user/workspace/vr-poker/tests/join.portraits.test.ts: 62 lines, sha256 b065746a2c08; lines that hold it: 12
+       3: // `public/assets/ui/portraits.json`, for each man, the sha256 of the film head file his portrait was drawn
+       6: //   - a man whose film head is under `public/assets/men/` has in his row the sha256 of exactly that file;
+       9: //     this test fails until his name leaves the list, and from then his portrait's sha256 is held like Sal's.
+      19: const sha256Of = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+      21: interface Row { file: string; sha256: string; commit?: string; renderedAt?: string }
+      31:     else if (have !== null && row.sha256 !== have) out.push(`${man}: portraits.json says ${row.sha256.slice(0, 12)}, ${headFile(man)} is ${have.slice(0, 12)}`);
+      36: const shaOnTheJoin = (man: string): string | null => (existsSync(headFile(man)) ? sha256Of(headFile(man)) : null);
+      39:   it("every man has a row with a sha256 of 64 hex letters, and his portrait's picture is there", () => {
+      42:       expect(rows[man].sha256, man).toMatch(/^[0-9a-f]{64}$/);
+      47:   it("a portrait's sha256 is that of the film head file under public/assets/men/", () => {
+      56:     const other = { ...rows, sal: { ...rows.sal, sha256: "0".repeat(64) } };
+      57: ...fTheJoinsHeads(other, shaOnTheJoin)).toEqual([`sal: portraits.json says 000000000000, ${headFile("sal")} is ${sha256Of(headFile("sal")).slice(0, 12)}`]);
+FILE /home/user/workspace/vr-poker/tests/livesound.room.test.ts: 269 lines, sha256 c285de6939eb; lines that hold it: 1
+      29: const sha = (ears: RoomEars) => createHash("sha256").update(Buffer.from(ears.left.buffer, ears.left.byteOffset, ears.left.byteLength)).update(Buffer.from(ears.right.buffer, ears.right.byteOffset, ears.right.byteLength)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/men.collarband.test.ts: 350 lines, sha256 91655ed3eb08; lines that hold it: 1
+      13: //   2. FROM THE SIDE, against a copy of P3 (2400 by 1792, sha256 c88eacf0...2074772; the head 342 px high; the jacket's
+FILE /home/user/workspace/vr-poker/tests/men.cuts.test.ts: 318 lines, sha256 7ee3a6a21f74; lines that hold it: 3
+      63:   let chain = createHash("sha256").update(String(seed)).digest("hex");
+      68:     chain = createHash("sha256").update(chain).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+     243:       console.log(`MEASURED seed ${seed}: last tick ${after.lastTick}; the chained sha256 of world.game and world.talk over every tick ${after.game.slice(0, 16)}… both ways`);
+FILE /home/user/workspace/vr-poker/tests/men.rowswhole.test.ts: 198 lines, sha256 cf6a3b5a8ed8; lines that hold it: 5
+      21: /** The standing readings: the chained sha256 of world.game and world.talk (tests/men.cuts.test.ts prints them). */
+      82:   const out: Read = { lastTick: 0, hands: 0, handSeconds: [], chain: createHash("sha256").update(String(seed)).digest("hex"), rows: [], waited: [], dropped: [], gate: { rows: {}, bySeat: {} }, engineUntilSeen: 0 };
+      88:     out.chain = createHash("sha256").update(out.chain).update(JSON.stringify(w.game)).update(JSON.stringify(w.talk)).digest("hex");
+     151:       expect(n.chain.slice(0, 16), `seed ${seed}, the chained sha256 of world.game and world.talk`).toBe(STANDING[seed].chain);
+     154:       console.log(`MEASURED key false, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; ${n.hands} hands, ${r1(mean(n.handSeconds))} s a hand between starts (mean); steps held at the gate 0`);
+FILE /home/user/workspace/vr-poker/tests/men.sipaim.test.ts: 167 lines, sha256 cb00d718e498; lines that hold it: 4
+      21: //          the lips' file it read, that file's sha256 and where the copy came from, and each body file's sha256,
+      73: interface Record_ { lipsFile: { path: string; sha256: string; from: string }; levels: Record<Tier, { bodySha256: string; headOfTheLipsFile: string; poses: Record<string, { lipsM: Aim; tiltDeg: number }> }> }
+     157: ...nearest ${least.toFixed(1)} mm from ${record && level ? `the lips' point the build's record names (lips' file sha256 ${record.lipsFile.sha256.slice(0, 12)}, of the head ${level.headOfTheLipsFile.slice(0, 12)}` : "the lips' point of this tree's lips.measured.js...
+     163:       expect(createHash("sha256").update(readFileSync(repoPath("public", "assets", "men", `${MEN[who].folder}-body.${tier}.glb`))).digest("hex"), "the record is of this body file").toBe(level!.bodySha256);
+FILE /home/user/workspace/vr-poker/tests/men.test.ts: 769 lines, sha256 13f0455f006d; lines that hold it: 1
+     109:   const hash = createHash("sha256");
+FILE /home/user/workspace/vr-poker/tests/page.firstframe.test.ts: 644 lines, sha256 541249a1af6a; lines that hold it: 3
+      94: const sha256 = (data: string) => crypto.createHash("sha256").update(data).digest("hex");
+     222:       console.log(`B2523 still ${tier} MEASURED: with=${sha256(withTrial)} without=${sha256(withoutTrial)} bytes=${withTrial.length}`);
+     223:       expect(sha256(withTrial)).toBe(sha256(withoutTrial));
+FILE /home/user/workspace/vr-poker/tests/page.opaquesort.test.ts: 382 lines, sha256 1d2410328308; lines that hold it: 1
+      23: const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/page.settier.test.ts: 89 lines, sha256 3c6170726e48; lines that hold it: 2
+      22: const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+      82: ...(${x}) on a page opened at ${other(x)} (hand.ante, seed 2, 320 by 180, view room.v1, software drawing): still sha256 ${after!.still.slice(0, 16)} = the page opened at ${x} (${openedAtX!.still.slice(0, 16)}); before setTier ${before!.still.slice(0, 16)} (${befo...
+FILE /home/user/workspace/vr-poker/tests/page.test.ts: 679 lines, sha256 5ce14b4d4a8a; lines that hold it: 2
+     465:       sha256: "abc",
+     473:       sha256: "abc",
+FILE /home/user/workspace/vr-poker/tests/pipeline.mouth.bytes.test.ts: 89 lines, sha256 bc327868d273; lines that hold it: 3
+       7: // folder of the machine's own, and the sha256 of what is written is held to pipeline/mouth/built/bytes.json.
+      42: const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
+      50:       it(`${man} ${tier}: built again from the head pair of ${rec.from.slice(0, 8)}, the sha256 is the record's${rec.landed ? " and the landed file's" : ""}`, (ctx) => {
+FILE /home/user/workspace/vr-poker/tests/pipeline.mouth.shapenormals.test.ts: 97 lines, sha256 50eb52757574; lines that hold it: 1
+      37: const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/scene.donnie.mouth-speech.test.ts: 436 lines, sha256 3e9bbe22f885; lines that hold it: 1
+     407:         const sha = (b: Buffer): string => createHash("sha256").update(b).digest("hex").slice(0, 12);
+FILE /home/user/workspace/vr-poker/tests/scene.men.holds.test.ts: 283 lines, sha256 b40d7a9b1771; lines that hold it: 3
+       4: //      (the rows, the hand, the files' sha256), and src/scenes/men/holds.measured.json is what it measures on
+      22:     it(`${who}: glass.json is what his two body files give (rows, hand, sha256)`, async () => {
+      60:         expect(now.head, `${who} ${set}: the head's sha256`).toBe(JSON.parse(readFileSync(MEASURED_FILE, "utf8")).files[`${who.toLowerCase()}-head.${set}.glb`]);
+FILE /home/user/workspace/vr-poker/tests/scene.sal.collar.test.ts: 213 lines, sha256 48ffd5f28264; lines that hold it: 4
+      13:   from: { file: string; sha256: string };
+     205:     const onDisk = createHash("sha256").update(readFileSync(ROUGH_PATH)).digest("hex");
+     206:     console.log(`MEASURED B2026 rough.cloth.json: from ${cloth.from.file} sha256=${cloth.from.sha256.slice(0, 12)}; on the disk sha256=${onDisk.slice(0, 12)}`);
+     210:     ).toBe(cloth.from.sha256);
+FILE /home/user/workspace/vr-poker/tests/scene.sal.concurrency.test.ts: 520 lines, sha256 61819a215e3b; lines that hold it: 2
+     192:   const hash = createHash("sha256").update(`${tier}:${seed}`);
+     384:         expect(run1.digest, `${tier} two-run sha256 determinism`).toBe(run2.digest);
+FILE /home/user/workspace/vr-poker/tests/scene.sal.engine-integration.test.ts: 626 lines, sha256 d0def0c1541d; lines that hold it: 1
+     501:         const digest = createHash("sha256")
+FILE /home/user/workspace/vr-poker/tests/scene.sal.joined.test.ts: 463 lines, sha256 5da77f39d56f; lines that hold it: 6
+      33:   /** sha256 of every bone's numbers, one for each tick drawn. */
+      36:   /** sha256 over all of them. */
+      69:   const all = createHash("sha256");
+      80:       night.frames.push(createHash("sha256").update(bytes).digest("hex"));
+     156:   built("the same seed and the same ticks give the same bone numbers: one sha256 over every bone of every tick, twice", () => {
+     157:     console.log(`MEASURED sha256 over ${a.man.bones.length} bones x 7 numbers x ${a.frames.length} ticks, seed ${config.seed}: ${a.sha} and ${b.sha}`);
+FILE /home/user/workspace/vr-poker/tests/sheet.test.ts: 349 lines, sha256 2256dfa987a1; lines that hold it: 8
+      17: const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+      92:     expect(sha256(outB)).toBe(sha256(outA));
+     100:     expect(record.inputs.map((i: { sha256: string }) => i.sha256)).toEqual(inputs.map(sha256));
+     107:     expect(record.output).toEqual({ path: outA, ...sizeOf(outA), bytes: statSync(outA).size, sha256: sha256(outA) });
+     177:     const before = { sha: sha256(original), stat: statSync(original) };
+     187:       expect(record.inputs[0].sha256).toBe(before.sha);
+     188:       expect(sha256(copy)).toBe(before.sha);
+     189:       expect(sha256(original)).toBe(before.sha);
+FILE /home/user/workspace/vr-poker/tests/shop.type.test.ts: 199 lines, sha256 31f7a25de35b; lines that hold it: 2
+     184:     const sha = (file: string): string => createHash("sha256").update(readFileSync(resolve(TYPE_DIR, file))).digest("hex");
+     192:       expect(readme.includes(sha(file)), `${file}: its sha256 in the README`).toBe(true);
+FILE /home/user/workspace/vr-poker/tests/sound.buypath.test.ts: 189 lines, sha256 61c5a527b091; lines that hold it: 2
+       8: // audio/records/words-heard.json (same sha256, same model), so the tool is not needed on the machine that tests.
+      25: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.gate.test.ts: 238 lines, sha256 35f4cd8a6b9e; lines that hold it: 1
+      16: const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.headtrim.test.ts: 183 lines, sha256 a93fa2c3ee5e; lines that hold it: 1
+      18: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.laugh.test.ts: 350 lines, sha256 f251fa9ce850; lines that hold it: 2
+     274:       const r = JSON.parse(readFileSync(rec, "utf8")) as { cut: { sha256: string }; model: { byTheHistoryItem: boolean }; what: string };
+     277:       expect(createHash("sha256").update(readFileSync(join(root, "audio/voice/cuts/C6.21.wav"))).digest("hex")).not.toBe(r.cut.sha256);
+FILE /home/user/workspace/vr-poker/tests/sound.music.test.ts: 184 lines, sha256 e8d961e9e09b; lines that hold it: 4
+      17: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+      56:     for (const p of pieces) expect([p.id, sha(join(root, config.music.sourceDir, p.file))]).toEqual([p.id, p.sha256]);
+      57: ... (const e of list.record.music) expect(e.sourceSha256).toBe(pieces.find((p: { id: string }) => p.id === e.id).sha256);
+     113:     const piece = { ...musicPieces(config)[0], sha256: "0".repeat(64) };
+FILE /home/user/workspace/vr-poker/tests/sound.notebuy.test.ts: 321 lines, sha256 84846ab1e89a; lines that hold it: 1
+      19: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.onesound.test.ts: 92 lines, sha256 7c76831795c6; lines that hold it: 3
+      64:       const sha = (f: string) => createHash("sha256").update(readFileSync(f)).digest("hex").slice(0, 16);
+      65:       expect(sha(`audio/voice/cuts/${id}.wav`)).toBe(cut.oneSound.sha256);
+      66:       expect(sha(cut.oneSound.keptFile)).toBe(cut.oneSound.sha256);
+FILE /home/user/workspace/vr-poker/tests/sound.recheck.test.ts: 137 lines, sha256 d416066a8fd8; lines that hold it: 1
+      23: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.rest.test.ts: 835 lines, sha256 ae76316f6eea; lines that hold it: 1
+     701:     expect(now.table.sources["script/lines.json"]).toBe(createHash("sha256").update(before).digest("hex"));
+FILE /home/user/workspace/vr-poker/tests/sound.restloop.test.ts: 308 lines, sha256 bf4b513fc70d; lines that hold it: 1
+      21: const sha = (f: string) => (existsSync(f) ? createHash("sha256").update(readFileSync(f)).digest("hex") : "none");
+FILE /home/user/workspace/vr-poker/tests/sound.roads.test.ts: 364 lines, sha256 66dd1d3e228b; lines that hold it: 1
+      33: const sha = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/sound.tailsounds.test.ts: 84 lines, sha256 efa621040e8b; lines that hold it: 1
+      79:     // files' sha256 and this check stands aside; make the report again with `--write` and a new MEASURED_AT.
+FILE /home/user/workspace/vr-poker/tests/sound.wordcuts.test.ts: 347 lines, sha256 bd9ee54b5edf; lines that hold it: 3
+      18: const sha16 = (p: string) => createHash("sha256").update(readFileSync(join(root, p))).digest("hex").slice(0, 16);
+     118:   it("names seven pieces of three rows, by take, stretch and the take's sha256", () => {
+     278:       const want = createHash("sha256").update(wordCutWav(m.chans, 48000, wavHeader) as Buffer).digest("hex").slice(0, 16);
+FILE /home/user/workspace/vr-poker/tests/sound.words.test.ts: 161 lines, sha256 0f784ca197ea; lines that hold it: 1
+     142:   it("the hearing is kept by the file's sha256, the model and the language, with the model's name and the language beside it, and its words are the row's", () => {
+FILE /home/user/workspace/vr-poker/tests/talk.siren.test.ts: 229 lines, sha256 ef8be7f39faf; lines that hold it: 5
+      28: /** The standing readings: the chained sha256 of world.game and world.talk of a night with no siren (tests/men.cuts.test.ts prints them). */
+     100:   test("a night in which no siren is due is the night as it stands: the chained sha256 of world.game and world.talk of seeds 2, 3 and 1987", { timeout: LONG }, () => {
+     107:       console.log(`MEASURED no siren due, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading; D1.m15's lines said 0 times`);
+     118: ...    console.log(`MEASURED the room has no street in this tree, seed ${seed}: last tick ${n.lastTick}, chained sha256 ${n.chain.slice(0, 16)}…, the standing reading, no siren`);
+     125: ...ole.log(`MEASURED the street on, seed ${seed}: last tick ${STANDING[seed].lastTick} -> ${n.lastTick}, chained sha256 ${STANDING[seed].chain}… -> ${n.chain.slice(0, 16)}…, ${n.lines.length} lines`);
+FILE /home/user/workspace/vr-poker/tests/tools.checks.test.ts: 350 lines, sha256 a9e412e0e73c; lines that hold it: 11
+      24: const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+     114:     const before = sha256(approved);
+     120: ...what: "measure.patches", view: "room.v1", passLine: null, sameShape: true, trend: { word: "first" }, frame: { sha256: sha256(frame) }, picture: { sha256: before } });
+     128:     expect(sha256(approved)).toBe(before);
+     146:   const NOTHING = createHash("sha256").digest("hex");
+     156:     const want = createHash("sha256").update("a.bin\n").update("A").update("b.bin\n").update("B").digest("hex");
+     186: ...xpect(faults.join("\n")).toMatch(/twice[\s\S]*not a key[\s\S]*not one of[\s\S]*last history entry[\s\S]*not a sha256[\s\S]*last history entry/);
+     301:     const before = sha256(approved);
+     330:       expect(sha256(approved)).toBe(before);
+     332:       const hashes = files.map((f) => sha256(join(packDir, f)));
+     334:       expect(readdirSync(packDir).sort().map((f) => sha256(join(packDir, f)))).toEqual(hashes);
+FILE /home/user/workspace/vr-poker/tests/tools.files.test.ts: 398 lines, sha256 e461efb0f697; lines that hold it: 14
+      26: const sha256 = (file: string) => createHash("sha256").update(readFileSync(file)).digest("hex");
+      65:     const before = sha256(approved);
+      70:     expect(sha256(input.readFrom)).toBe(before);
+      71:     expect(sha256(approved)).toBe(before);
+     259: ...atchObject({ what: "crop", scale: 1, box: { name: "mid", x: 200, y: 100, width: 240, height: 160 }, source: { sha256: sha256(frame), width: 640, height: 360 } });
+     260:     expect(rec.output.sha256).toBe(sha256(file));
+     268:     const before = sha256(approved);
+     276:     expect(sha256(approved)).toBe(before);
+     291:     const before = sha256(approved);
+     297: ...toMatchObject({ what: "compare", view: "room.v1", sameSizeOnTheSheet: true, frame: { width: 640, height: 360, sha256: sha256(frame) }, picture: { path: approved, width: 600, height: 448, fitted: true, sha256: before } });
+     305:     expect(sha256(approved)).toBe(before);
+     364:     expect(sha256(first.target)).toBe(sha256(a));
+   (2 more lines of this file not printed)
+FILE /home/user/workspace/vr-poker/tests/tools.gate.test.ts: 468 lines, sha256 744470e59169; lines that hold it: 2
+     102:       { name: "a take made twice on two fresh loads", pass: true, detail: "5400 ticks, sha256 5337 and 5337" },
+     112:     expect(r.detail).toContain("sha256 5337 and 5337");
+FILE /home/user/workspace/vr-poker/tests/tools.media.test.ts: 853 lines, sha256 2caaeb6773cb; lines that hold it: 12
+      28: const sha256 = (data: Buffer | string) => createHash("sha256").update(data).digest("hex");
+     116:     expect(sha256(wavBytes(a.left, a.right))).toBe(sha256(wavBytes(b.left, b.right)));
+     635:     expect(sha256(wavBytes(again.left, again.right))).toBe(sha256(wavBytes(m.left, m.right)));
+     714:     expect(rec.output.sha256).toBe(sha256(readFileSync(out)));
+     719:     expect(sha256(readFileSync(join(dir, "b.wav")))).toBe(rec.output.sha256);
+     804:     const expected = createHash("sha256").update("assets/a.js\n").update("a").update("assets/b.js\n").update("b").update("index.html\n").update("<p>hello</p>").digest("hex");
+     805:     expect(siteHash(site)).toEqual({ sha256: expected, files: 3, bytes: 14 });
+     807:     expect(siteHash(site).sha256).not.toBe(expected);
+     819:     expect(begun.site.sha256).toBe(siteHash(join(clips, name, "site")).sha256);
+     837:     expect(rec.site.sha256).toBe(begun.site.sha256); // drawn from the built copy the clip began with
+     838:     expect(rec.output.sha256).toBe(sha256(readFileSync(out)));
+     839:     expect(rec.code && rec.configSha256 && rec.machine && rec.browser && rec.take.sha256).toBeTruthy();
+FILE /home/user/workspace/vr-poker/tests/tools.page.test.ts: 138 lines, sha256 f7fdfae68065; lines that hold it: 3
+      18: const sha = (b: Buffer) => createHash("sha256").update(b).digest("hex");
+      64:     return { frames, ...after, site: opened.site.sha256 as string, dir: opened.site.dir as string };
+     129:         expect(opened.site.sha256).toMatch(/^[0-9a-f]{64}$/);
+FILE /home/user/workspace/vr-poker/tests/tools.talkreview.test.ts: 641 lines, sha256 4884eb9ce251; lines that hold it: 6
+     466: .../trials/laugh/${key}/opus/voice/C6.21.ogg`, seconds: key === "short" ? 0.5 : 5.25, lufs: -18.5, peakDb: -1.5, sha256: "b".repeat(16), sha256Whole: sha("b") } },
+     478:   it("reads the file, its sha256, its seconds and its listed numbers from the cut's record, never from the list", () => {
+     480: ...6.21", record: "audio/trials/laugh/short/record.json", file: "audio/trials/laugh/short/opus/voice/C6.21.ogg", sha256: sha("b"), seconds: 0.5, lufs: -18.5, peakDb: -1.5, cutSeconds: 0.5, marksPass: true, missed: [] });
+     500:     expect(bad({ files: { opus: { ...rec("short").files.opus, sha256Whole: "b".repeat(16) } } })).toThrow(/`files.opus.sha256Whole` is not a sha256/);
+     583: ...: { file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", seconds: 4.13, lufs: -17.4, peakDb: -1.1, sha256Whole: sha("c") } },
+     610: ...l 3's take whole", id: "C6.21", record: file, file: "audio/trials/laugh9/b-take3-whole/opus/voice/C6.21.ogg", sha256: sha("c"), seconds: 4.13, cutSeconds: 4.13, marksPass: false });
+FILE /home/user/workspace/vr-poker/tests/ui.lettering.test.ts: 303 lines, sha256 e85c8305f0fd; lines that hold it: 1
+      18: const sha = (bytes: Uint8ClampedArray) => createHash("sha256").update(bytes).digest("hex");
+FILE /home/user/workspace/vr-poker/tests/ui.portraits.test.ts: 188 lines, sha256 6ad589c612a7; lines that hold it: 5
+       8: const sha256Of = (file: string): string => createHash("sha256").update(readFileSync(file)).digest("hex");
+      84:   sha256: string;
+      88:   sha256: string;
+      93:   it("lists every source file drawn from (head and body) with matching sha256 in portraits.json", () => {
+     107:         expect(s.sha256, s.file).toBe(sha256Of(s.file));
+FILE /home/user/workspace/vr-poker/tests/world.donnie.fardots.test.ts: 403 lines, sha256 582ce2164fbe; lines that hold it: 1
+     226:     const read: Read = { head: `${path.relative(ROOT, HEAD)} sha256 ${createHash("sha256").update(fs.readFileSync(HEAD)).digest("hex").slice(0, 8)}`, way: { on: [], off: [] } };
+FILE /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: 1128 lines, sha256 c030376fbaa1; lines that hold it: 1
+     223:  *  copy of fs1hb whose teeth_upper COLOR_0 is times 0.85 on all 804 points (sha256 0e97216a, in no commit, never a kind) reads 0.884 (157.4 over
+FILE /home/user/workspace/vr-poker/tests/world.hand.skin.seat.test.ts: 209 lines, sha256 a87dbab9e5cb; lines that hold it: 6
+      36:   sha256: Record<string, string>;
+      42: const sha256File = (relPath: string): string =>
+      43:   createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+     163:       const actual = sha256File(relPath);
+     164:       const recorded = rec.sha256?.[relPath];
+     167:         `Film hand-skin record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+FILE /home/user/workspace/vr-poker/tests/world.sal.bodymask.helpers.ts: 315 lines, sha256 2dcbd81a9ad8; lines that hold it: 1
+      21:   sha256: Record<string, string>;
+FILE /home/user/workspace/vr-poker/tests/world.sal.bodymask.test.ts: 98 lines, sha256 15c5531f3b2a; lines that hold it: 5
+      37: const sha256File = (relPath: string): string =>
+      38:   createHash("sha256").update(readFileSync(resolve(process.cwd(), relPath))).digest("hex");
+      85:       const actual = sha256File(relPath);
+      86:       const recorded = rec.sha256?.[relPath];
+      89:         `Film Lab record sha256 mismatch for ${relPath} (recorded=${recorded ?? "missing"}, tree=${actual}); run: ${RECORD_SCRIPT}`,
+c272.py: label c272c; needle sha256; ends .ts; roots /home/user/workspace/vr-poker/tests. Text files opened 712; files that hold it 58 (and 0 more with the very bytes of one of them); lines printed 191.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.

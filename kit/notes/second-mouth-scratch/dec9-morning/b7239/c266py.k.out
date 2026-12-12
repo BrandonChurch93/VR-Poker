@@ -1,0 +1,29 @@
+c266.py: what @1053-1076, context 0; files named fit_mouth.py found under /tmp/s113/base.film.json: 1
+FILE /tmp/s113/base.film.json: 1321 lines, sha256 8337bce9d458
+    1053:   }
+    1054:  },
+    1055:  "edgeBack": [
+    1056:   {
+    1057:    "turnFrom": 0.495,
+    1058:    "turnTo": 0.52,
+    1059:    "mm": 2.0,
+    1060:    "points": [
+    1061:     14101,
+    1062:     14102,
+    1063:     14103,
+    1064:     14104,
+    1065:     14105,
+    1066:     14106
+    1067:    ]
+    1068:   }
+    1069:  ],
+    1070:  "oneLight": {
+    1071:   "toward": [
+    1072:    0.0,
+    1073:    0.447,
+    1074:    0.894
+    1075:   ],
+    1076:   "parts": {
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 28; limit 40; the whole print in /tmp/l99/c266py.b5891e.full.txt)
