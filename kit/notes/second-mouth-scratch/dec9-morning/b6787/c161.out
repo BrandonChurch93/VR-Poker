@@ -1,0 +1,77 @@
+NAMES from c159's print: 71 (71 said)
+OBJECTS my clone lists: under remote names 137659; under all names and the work trees' HEADs 137659; remote names 422; shallow: true
+THREE COUNTS: on a pushed history 71; in the store on no pushed history 0 (on a local name or a work tree's HEAD alone 0; on no ref 0); in no store 0. Not under the folder now: 0. Sum 71.
+ON A PUSHED HISTORY: tests/faces.downward-head-cap.test.ts (blob 3dd46479) first remote name by name order: origin/agent/b3284-handfillv2-tests at 7be3be62
+ON A PUSHED HISTORY: tests/faces.laugh-squeeze.test.ts (blob d00541be) first remote name by name order: origin/agent/b3284-handfillv2-tests at 7be3be62
+ON A PUSHED HISTORY: tests/faces.sal-laugh-pitch-ease.test.ts (blob 7b8845d5) first remote name by name order: origin/agent/b3284-handfillv2-tests at 7be3be62
+ON A PUSHED HISTORY: tests/world.vince.mouth-switch.test.ts (blob 01bcddf5) first remote name by name order: origin/agent/b3284-vince-mouth-switch at 785f9064
+ON A PUSHED HISTORY: src/faces/store.ts (blob 037b2d39) first remote name by name order: origin/agent/b3340-sal-cheek-trial at 5008c169
+ON A PUSHED HISTORY: tests/page.b3153-facespack.test.ts (blob b4d90b79) first remote name by name order: origin/agent/b3340-sal-cheek-trial at 5008c169
+ON A PUSHED HISTORY: src/scenes/sal/built/cap.ts (blob 36f41ff4) first remote name by name order: origin/agent/blender-hands-read-sal at 3caf7450
+ON A PUSHED HISTORY: src/scenes/sal/built/rough.cloth.json (blob dc45ab8c) first remote name by name order: origin/agent/blender-hands-read-sal at 3caf7450
+ON A PUSHED HISTORY: tests/scene.sal.collar-cap.test.ts (blob ff0c77cb) first remote name by name order: origin/agent/blender-hands-read-sal at 3caf7450
+ON A PUSHED HISTORY: src/faces/face.ts (blob d4aabb47) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/faces/live.ts (blob ca8b55d2) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/hands/system.ts (blob 707aaa4a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/donnie/built/head.json (blob 4a90f6bc) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/donnie/built/man.ts (blob b4dc1951) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/drawn.ts (blob 2c972625) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/headsum.ts (blob 5619520f) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/holds.measured.json (blob bca0910d) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/laughbeats.tool.ts (blob 8334a5fd) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/lips.measured.json (blob 62f1d4b1) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/sip.ts (blob 8ac04e57) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/men/siplooks.rows.json (blob cae8fbad) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/built/headsteps.json (blob 0f58b742) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/built/man.ts (blob 932404c8) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/built/places.json (blob 35f1908c) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/built/rough.cap.json (blob 37227032) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/built/sip.ts (blob 13203ad5) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/sal/puppet/system.ts (blob 9fbe09d0) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/table/cards.ts (blob 53468328) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/table/queries.ts (blob f28ad22a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/table/things.ts (blob 71eb33e3) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/vince/built/head.json (blob b4b98819) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/vince/built/man.ts (blob 509e109e) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/scenes/vince/built/played.ts (blob 755ddf9c) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/shop/flare3d.ts (blob 0a3f7dfb) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/shop/hears.ts (blob d2c11119) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/shop/pieces3d.ts (blob 90ae3d68) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/sound/loader.ts (blob 3cb204ed) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/sound/ranked.json (blob 06c2ea28) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/ui/words3d.ts (blob 004d8b72) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: src/world/lights.ts (blob dfa7c67a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/faces.head.vince.test.ts (blob 79eb38e9) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/faces.laugh-floor.test.ts (blob 47f20939) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/faces.laugh.test.ts (blob 21978b1a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/faces.vince-pick-teeth-slit.browser.test.ts (blob a3cb6c8f) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/hands.fan-pinch.test.ts (blob 880e00fb) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/livesound.loader.test.ts (blob 5b4f1da7) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/livesound.played.test.ts (blob 69eacc50) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/livesound.ranked.test.ts (blob 02ef8a92) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.headcost.test.ts (blob fbd89f09) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.headturn.test.ts (blob 65514bae) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.laughsaid.test.ts (blob 96bd1296) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.pacebefore.test.ts (blob 55c04ecd) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.sip.test.ts (blob 5a658448) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/men.siprelease.test.ts (blob 16f45a7f) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b2821.test.ts (blob a9314f7d) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b3131-idlewire.test.ts (blob 28627ab7) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b3198-portraits.test.ts (blob f9d84317) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b3531-worker.test.ts (blob f46eca4d) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b3635-reload.test.ts (blob f46dec6e) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/page.b4045-reloadparts.test.ts (blob 7df5f6df) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/scene.donnie.body-wholestep.test.ts (blob 39ce6898) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/scene.sal.body-wholestep.test.ts (blob c2523682) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/scene.vince.body-wholestep.test.ts (blob d9cfbb01) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/shop.drawnhead-asks.test.ts (blob 036d768d) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/shop.flareglow.browser.test.ts (blob 9c02bc5a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/sound.slivers.test.ts (blob 82915a4a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/world.donnie.mouthpage.test.ts (blob 924c391a) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tests/world.vince.eyewhite.test.ts (blob 1e5ba334) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tools/clip.mjs (blob eace2bd7) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: tools/talkreview.mjs (blob 2d3db24b) on none of the first 60 remote tips by name order
+ON A PUSHED HISTORY: vite.config.ts (blob a0980f9c) on none of the first 60 remote tips by name order
+This read meets nothing. Nothing deleted, nothing fetched, no file written.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 76; limit 400)

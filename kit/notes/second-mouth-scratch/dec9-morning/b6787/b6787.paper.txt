@@ -1,0 +1,50 @@
+b6787 paper, clock read 10:32:12 PM MT Dec 11
+Mail 516, the second mouth's builder to the lead, on B6787. Order kept: (1) then (2). All by file, no draw, no make, no trace, no delete, no fetch. Tools and words pushed before each run (b5e3f59f, then 729f5774).
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+M1. c140's log does not say which face the trial's still sets: 0 lines with weights. I TOOK c124's weights (the same row's still, base film). The sum of (1) stands on that taking.
+M2. c160's first run stopped at its line 15 (no import line); nothing was read. Line added, pushed again, then run.
+M3. Forecast J4 missed: I said the trial's own normal stands within 10 degrees of c125's turned at 4 or more of the 7 px. It does at 2 (3.1 and 7.4); the other 5 stand 18.5 to 35.6 off.
+M4. Forecast of (2) missed in one part: I said 20 or more in no store. 0 are.
+M5. (2) names the first holder for 9 of the 71 only. c161 reads the first 60 of 422 remote tips by name order (my own cap, for time). For 62 the first ref or commit is NOT DONE.
+M6. At Mail 515 I gave a last text change and the send in one go, not one at a time.
+M7. Three prints of mine came back larger than I mean them.
+
+MEASURED
+(1) python3 c160.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 60 /tmp/l11/s6650.film.glb page_c140.film.log (run in /tmp/l99). Control G1 HELD.
+The trial film's head: 12,499 points, 22,333 triangles, triangles the same as the base's; places at rest and at the still apart 0.0000 mm at most.
+67 of 67 shapes carry a NORMAL. With a weight at the still and rows with a step: jawOpen 656, mouthSmile 445 and 444, mouthLowerDown 294 and 292, mouthUpperUp 324 and 320, cheekSquint 117 and 123.
+The trial's own normal at the still differs from the base's stored at 1,177 points.
++x end, 7 skin px. The page, base > trial: mean 53.6 > 43.3 Lum; darker at 5, lighter at 1, within 3 Lum at 1. All 7 px: 3 of 3 points carry a step. Mean turn 35.6 degrees.
+- The sum alone: 4 of 6 the page's way, mean miss 33.6 Lum.
+- With WRAP: the same.
+- With FELT at its most: 5 of 6 the page's way, mean miss 7.3 Lum.
+- The felt share by itself: the page's way at 5 of 6, the other way at 1. Mean share 0.4326 > 0.0015. hfFelt on the trial's own normal is 0.000 at 6 px and 0.023 at 1.
+- The px FELT misses: 260,532 (page 44 > 40; FELT says 45). Px 260,533 goes lighter on the page (40 > 60); FELT says 50.
+Low end, 19 skin px. The page 58.3 > 128.8. The sum alone 19 of 19, mean miss 16.3. FELT at its most 19 of 19, mean miss 30.6. Share 0.4701 > 0.9415.
+The counts I pushed as speaking against FELT: none met. (5 is not fewer than the sum's 4; the share goes the other way at 1 of 6; 5 is over 3; all 7 px hold steps.) J1, J2, J3 held.
+Limits: a sum, not a draw. FELT is at its most, so size is a bound; at the low end the miss grows with FELT. The lay is the base's. Nothing is called a cause. It meets nothing.
+
+(2) bash c161.sh 400 /tmp/tsc9 /home/user/workspace/vr-poker /tmp/l99/c159.out (100 s, no file written, GIT_NO_LAZY_FETCH=1).
+Names 71. THREE COUNTS: on a pushed history 71; in the store on no pushed history 0; in no store 0.
+"Pushed history" is what my clone's 422 remote names list (137,659 objects; shallow), not read from origin now.
+First remote tip named for 9: origin/agent/blender-hands-read-sal 3, origin/agent/b3284-handfillv2-tests 3, origin/agent/b3340-sal-cheek-trial 2, origin/agent/b3284-vince-mouth-switch 1.
+So no name of the 71 goes to an owner as lost. Nothing deleted.
+
+(3) H and I after (1), one line each:
+I (the faces) STILL STANDS: which weights c140's still set is not in its log; the faces' owner can say if the row's still sets the same face for any film.
+H (the head's shape) stands less: the trial's places are the base's to 0.0000 mm, so shape is not what differs between the two pages. For the base's own dark px H is not read.
+
+NOT DONE: the first holder of 62 names; hfShadow's size; the lamp's level; any draw.
+UNKNOWN: why the trial's own normal stands 18 to 36 degrees off c125's turned at 5 px; why hfFelt falls to 0 at the +x end and rises at the low end when c153 found the steps alike by side (the head's turn in the world is not read for that); what else differs between c124's page and c140's page besides the film; the rest as in Mail 515.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold on every draw, make and delete. If you have not answered by my next mail I take, by file alone, the part of (2) left: c161 over all 422 remote tips for the 62 names with no holder named (the tool changed and pushed first; about 3 minutes; no file written, no fetch).
