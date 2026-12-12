@@ -1,0 +1,24 @@
+capped: root 2180 MB, /dev/shm 3454 MB, memory 6666 MB free, 12:50:06 PM
+lining_make.py | the bound 20 s | root free at the start: 2179 MB (no run under 1,640 MB), /dev/shm 3453 MB
+the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | part 5: 419 points | COLOR_0 at 8 bits, 4 channels, a point after a point: YES | its first byte in the file: 299596
+   lining29 : 29, 7, 7 | /dev/shm/join1/lining/vince-head.rough.lining29.glb | 3539896 B | sha256 6f13f54e371d3bd4346ebea788afbcae0d5defd16daf6955048afbc6ad1e888e
+      M1 (the placed file's length, 3539896 B): MET
+      M2 (bytes that differ: 1257; wanted 3 x 419 = 1257; inside part 5's three channels of COLOR_0: 1257; anywhere else: 0): MET
+      M3 (by the files' own reader: every point of part 5 holds the rung and its fourth channel as placed: YES; every other point's COLOR_0 as placed: YES; points, triangles, parts and shapes' names as placed: YES): MET
+   lining57 : 57, 14, 14 | /dev/shm/join1/lining/vince-head.rough.lining57.glb | 3539896 B | sha256 f4c38b300b1f39cc1e5200c7e7282928ac9e67c34fbd57945725ce91bfc114c7
+      M1 (the placed file's length, 3539896 B): MET
+      M2 (bytes that differ: 1257; wanted 3 x 419 = 1257; inside part 5's three channels of COLOR_0: 1257; anywhere else: 0): MET
+      M3 (by the files' own reader: every point of part 5 holds the rung and its fourth channel as placed: YES; every other point's COLOR_0 as placed: YES; points, triangles, parts and shapes' names as placed: YES): MET
+the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | part 5: 2105 points | COLOR_0 at 8 bits, 4 channels, a point after a point: YES | its first byte in the file: 985664
+   lining29 : 29, 7, 7 | /dev/shm/join1/lining/vince-head.film.lining29.glb | 9989532 B | sha256 08c2684a1ea5f087e021beb62d87fb282ff434019576e9f096d1602654407ca3
+      M1 (the placed file's length, 9989532 B): MET
+      M2 (bytes that differ: 6315; wanted 3 x 2105 = 6315; inside part 5's three channels of COLOR_0: 6315; anywhere else: 0): MET
+      M3 (by the files' own reader: every point of part 5 holds the rung and its fourth channel as placed: YES; every other point's COLOR_0 as placed: YES; points, triangles, parts and shapes' names as placed: YES): MET
+   lining57 : 57, 14, 14 | /dev/shm/join1/lining/vince-head.film.lining57.glb | 9989532 B | sha256 fc1709e7e1885eb6f417fb2eacca852073f3734dad222c60576b930b15230606
+      M1 (the placed file's length, 9989532 B): MET
+      M2 (bytes that differ: 6315; wanted 3 x 2105 = 6315; inside part 5's three channels of COLOR_0: 6315; anywhere else: 0): MET
+      M3 (by the files' own reader: every point of part 5 holds the rung and its fourth channel as placed: YES; every other point's COLOR_0 as placed: YES; points, triangles, parts and shapes' names as placed: YES): MET
+M4 (after: the placed files' sha256 as before: rough YES, film YES; the clone's status lines: 0): MET
+ALL BARS ON ALL FOUR COPIES: MET | /dev/shm/join1/lining holds 4 files, 27058856 B together
+ended in 0.8 s. The copies are not committed; nothing is placed.
+capped: exit 0
