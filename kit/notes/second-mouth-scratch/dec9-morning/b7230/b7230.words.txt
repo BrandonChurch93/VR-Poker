@@ -1,0 +1,13 @@
+b7230.words.txt: the words for the reads by file of B7230, pushed before any of them.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE TOOL: /tmp/l99/c266.py as pushed at 447e91e2 (b7225/c266.py), unchanged. A file given to it by path is read as it is: its text opened for reading, its lines printed. Nothing loaded, nothing run, no start.
+ASK 1: python3 -B /tmp/l99/c266.py <limit> 'edgeBack|zigsShut|crackUnderMm' <context> /home/user/workspace/vr-poker/pipeline/mouth/fit/donnie.json. To name which of the three movers of fit_mouth.py (lines 868, 885, 1181 to 1182) the fit names for the film tier. It prints the fit's own words; I name no value for any file.
+ASK 2, the part by file: the same tool on the check's own text, my test tests/world.donnie.mouthpage.test.ts (in my clone, and the copy kept at /tmp/l99/c165lay/laid.after), for how the hold's first check places its two boxes: which landmark, what offset, what size. No test is changed; no browser test file is run or read.
+The same tool goes again with other words to print (unchanged, so not pushed again).
+ASK 3 (a): on paper only. No make.
+FORECAST: the fit names edgeBack for the film tier over a short run of turns at one corner, and the six are that run. The check takes the lip loop's outermost point on each side of the picture and sets a box of 10 by 6 px by it. Guesses; the reads say.
+No start, no make, no draw. The approved picture's copy is not reopened by these reads.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
