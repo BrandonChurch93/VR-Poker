@@ -364,3 +364,15 @@ b6729_shapes_that_stand...json: of 1,846 frames where the scratch reads more, 2 
 Nothing MET.
 Next: the same read, jawOpen's row left out. Mail 9:32 PM.
 SENT 9:02 PM MT Dec 11 (the words above, 149 by wc -w; the 167 and 155 word drafts before it were not sent).
+
+## Mail of 9:27 PM MT Dec 11 (122 words; NOT YET SENT)
+
+Clock 9:27 PM MT. Disk / 3050 MB. Tip d059222ef. No head file changed; nothing made, drawn or offered.
+MISSES: forecasts fallen 104 of 423; 4 not judged. None new since 9:02 PM.
+Found, read against his records by content (none names the scratch). Scratch 13409779, NOT FITTED; rows left out of its sum by arithmetic alone, no file made. Points over 10 off summed over every frame (ecafd11e 7,959,024), then frames with 15+ further off:
+All nine rows in (b6437/b6635_off_by_point_film...json): 6,543,011; 4,494.
+jawOpen's row out (b6437/b6729_shapes_that_stand_in_the_frames_of_more_with_jawopens...json): 6,992,104; 4,774.
+cheekSquint rows out (b6437/b6729_shapes_in_the_frames_of_more_with_the_cheeksquint...json): 6,601,230; 2,389.
+Smile rows out (b6437/b6729_shapes_in_the_frames_of_more_with_the_smile...json): 7,468,361; 277.
+Why: NOT READ. Nothing MET.
+Next: these rows in one table from my records, then the papers' state. Mail 9:53 PM.
