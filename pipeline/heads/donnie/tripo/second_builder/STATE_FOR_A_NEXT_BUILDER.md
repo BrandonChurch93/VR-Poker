@@ -3663,3 +3663,17 @@ covers 226; not a miss).
   227 against spoken lines, face.ts lines 207 to 218). To be
   item 231. Mail promised 9:45 AM.
 - NO START IS GRANTED (B7052 (3)); none is running.
+
+## Item 231 written, 9:18 AM MT Dec 12 (by file, no start)
+
+- Item 231 is in both papers: by the files, the WHOLE join's
+  face (the face the limit of 5 is read at, B7045 (1)) can
+  stand on 11 of his 189 rows: 9 sound and cue rows (way (a))
+  at the record's own peak level, and 2 line rows (C4.05,
+  C6.04; way (b)) at the crests of a wordless start. On a
+  spoken row with a file and no record, face.ts gives the
+  mouth shapes the file's value alone: a laugh lays the squint
+  and the brows only. A fourth road (laugh beats in the file,
+  43 files; 23 with the floor) takes the file's own frames.
+- A reading of WHERE, not of why. No start run; none granted
+  (B7052 (3)). Next item 232; next read OS. Mail due 9:45 AM.

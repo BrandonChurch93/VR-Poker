@@ -13577,3 +13577,60 @@ there is way (a) of item 227 (read OK's faces). Reads of the
 170 line files (OF, OQ) are not touched by this.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 9:18 AM MT Dec 12: on which rows the whole join's face can stand
+
+On which rows of his the WHOLE join's face (hold 1 with pulse
+1: jawOpen 0.60, mouthUpperUp 0.25, and the rest) can stand
+on the page. BY FILE, NO START, NO FORECAST; no cell is
+counted. Files of /tmp/w/j3 (join tip 0743e0b4e, read only,
+tree clean); not read against the first builder's records.
+His rows: script/lines.json holds 189 lines whose speaker is
+Donnie; index.json of public/faces holds a file for each of
+the 189 (so line.ts's state "no-file" has no row of his).
+- (1) WAY (a), the sound laugh (item 230): 9 rows. Hold is 1
+  through the bursts and through silences under 0.5 s; the
+  jaw is attack times release times (0.55 + 0.45 x level),
+  laugh-sound.ts lines 95 to 108; the level (lines 71 to 84)
+  is 1 only at the record's own peak. So the whole face
+  stands there at the sound's loudest alone. On how many
+  ticks: NOT READ (no sum made).
+- (2) WAY (b), the wordless start: manifest.json holds
+  `timing.wordlessStart` for 3 of his rows. wordlessLaughAt
+  (laugh-sound.ts lines 198 to 210) answers only where the
+  words heard are a laugh's: C4.05 ("Ah, ah", 0.03 to 2.14 s)
+  and C6.04 ("Hahaha", 0.03 to 2.02 s) are; E5.08 (heard
+  empty) is not. In the span, hold is 1 less an edge of 0.12 s
+  at each end, and the jaw swings 0.45 to 1 at 4.5 a second:
+  the whole face stands at each crest. The file's frame is not
+  laid in the span (live.ts line 1163, face.ts line 203).
+- (3) WAY (c), the body's laugh (man.ts line 338: his action
+  is "laugh") on a spoken row with no record and outside a
+  wordless span: the laugh sound is NOT active, the row has a
+  file, so face.ts lines 207 to 218 give every mouth shape
+  (names.ts lines 67 to 73: jaw*, mouth*, viseme_*, tongueOut,
+  cheekPuff) the FILE's value alone. Of the join's face only
+  cheekSquint and the brows are laid, on top of the file's.
+  The whole face cannot stand there.
+- (4) The body's laugh with no row spoken (live.ts lines 1207
+  to 1216): a smile with the mouth shut; not the join's face.
+- (5) BESIDE: a fourth road, the laugh BEATS a file carries
+  (face.ts lines 99 to 167; accents of kind "beat" before the
+  first word): floors taken from the file's own frame at the
+  nearest beat, not from the join's mix. 43 of his 189 files
+  hold 1 such beat or more, 23 hold 2 or more (the floor);
+  8 of the 23 are record rows of way (a), where no frame of
+  the file is laid; C4.05 and C6.04 are 2 more, and all their
+  beats (frames 13 to 94; 9 to 113, at 60 a second) fall
+  inside the wordless span.
+- (6) NOT READ: what man.ts does to the face after faceAt
+  (`eased`, line 347 on); the page as served; the packed road.
+So, by the files, the face the limit of 5 is read at (B7045
+(1)) can stand whole on 11 of his 189 rows: 9 sound and cue
+rows at the sound's loudest, and 2 line rows at the crests of
+a wordless start. On the other 178, and on those 2 outside
+the span, a laugh on a spoken row lays the squint and the
+brows alone, over the file's own mouth.
+This is a reading of WHERE, not of why (B7052).
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
