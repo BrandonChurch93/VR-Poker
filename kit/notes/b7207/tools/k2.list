@@ -1,0 +1,2 @@
+men.reach 398 npx vitest run tests/men.reach.test.ts
+men.moneyhand 581 npx vitest run tests/men.moneyhand.test.ts

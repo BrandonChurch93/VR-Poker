@@ -1,0 +1,1 @@
+group 887 npx vitest run --project unit --project nights tests/table.

@@ -1,0 +1,12 @@
+typecheck 8 npx tsc --noEmit
+men.followhand 10 npx vitest run tests/men.followhand.test.ts
+men.reachlook 20 npx vitest run tests/men.reachlook.test.ts
+table.turnshort 46 npx vitest run tests/table.turnshort.test.ts
+scene.sal.b931-gather 51 npx vitest run tests/scene.sal.b931-gather.test.ts
+table.handsteps 52 npx vitest run tests/table.handsteps.test.ts
+table.touchtick 57 npx vitest run tests/table.touchtick.test.ts
+scene.sal.b720-hand-rule 60 npx vitest run tests/scene.sal.b720-hand-rule.test.ts
+scene.sal.handsteps 97 npx vitest run tests/scene.sal.handsteps.test.ts
+table.touchlate 130 npx vitest run tests/table.touchlate.test.ts
+table.twonights 251 npx vitest run tests/table.twonights.test.ts
+men.sip 295 npx vitest run tests/men.sip.test.ts
