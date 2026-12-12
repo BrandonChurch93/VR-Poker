@@ -3496,3 +3496,42 @@ there than on seed 3. The counts 6 / 77 / 26 and the rise 3.7 / 15.0 / 12.3 mm o
 NOT carried to seed 1987; with the wrist 3.3 to 5.4 mm lower there, a rise read from seed 3 is not shown to be
 enough on seed 1987. A read of them wants a start, which I have not got and do not take.
 STOPPED: a forecast line fell; this line of work stops here and I mail. A read on scratch calls no bar MET.
+
+### 45.35 (B7141 (3)): FORECAST for my probe on scratch beff21c1, film then rough, pushed before either start
+THE COMMIT (MEASURED, one hash fetched): beff21c1c6895f294c3d42f2dff8f68832440f41 (remote branch
+scratch/men_builder-b7104-hand), parent 47016648d340fbd4333409e8fef1294207bc02a2, one file changed,
+src/scenes/men/reach.ts, +38 and -3. BY FILE: Vince alone; his rise in the top up (risenInTopUp), on a push
+clip's steps after its last let go (risenHome, two call places), and the way after a top up begun from the risen
+wrist. GUARD, said before the start: 47016648 is an ancestor of the joined line 0743e0b4, 48 commits before it,
+and is NOT on f7018a58 or 6f4e741c; against f7018a58 18 files of src differ (reach.ts by 487 lines, and
+table/cards.ts, handsteps.ts, index.ts, money.ts). The table's two files and Vince's body files are the same
+blobs as on 0743e0b4; Vince's film head file is another blob. So the ticks of his top up and of his way home on
+this commit are FORECAST, not known.
+TWO STARTS, one at a time, the second only if the first shows no red: c6.sh (c5.sh of B7085 with its prints
+under /dev/shm/b7141), the untracked probe tests/zz_padpts4.test.ts (unchanged, taken out after), seed 3, Vince,
+ticks 28,615 to 28,800, on beff21c1 detached; ZZ_TIER=film, then ZZ_TIER=rough. Seconds: film about 50 (46.37
+and 50.38 s today), rough about 46 to 50 (46.17 s today). Bound 62 s each (under 1.25 times 50). No second start
+of a tier on any red. Read by padrow3.py and, as the second road, road2.py (film) and road2r.py (rough).
+FORECAST, film (450 pad points a tick):
+(a) exit 0, 1 passed, inside 62 s.
+(b) his top up is drawn on ticks 28,624 to 28,647 (steps 0 to 5) and the way home after his ante on ticks 28,732
+    to 28,751 (steps 21 to 25), as on 0743e0b4. 8 in 10, for the GUARD's reason.
+(c) the top up's 24 ticks: 0 points under the rail's DRAWN face and 0 under the table's FLAT top inside the
+    600 mm edge, on 24 of 24.
+(d) the way home's 20 ticks: 0 by both counts on 20 of 20.
+(e) all 186 ticks: 0 by both counts. (c) to (e) at 7 in 10.
+(f) hand_R's height on the first tick of steps 1, 2, 3 of the top up: 831.9, 855.6 and 868.2 mm, each within
+    1.5 mm (my own 825.4, 839.4, 854.5 on 0743e0b4 with the men's builder's STATED 6.5, 16.2, 13.7; my still of
+    6f4e741c read 855.6 at tick 28,632).
+(g) the wrist's longest step on the ticks read is 60.0 mm or under. 7 in 10: I hold no read of this base.
+FORECAST, rough (229 pad points a tick):
+(h) exit 0, 1 passed, inside 62 s.
+(i) the same ticks as (b).
+(j) the top up's 24 ticks, the way home's 20 ticks and all 186: 0 by both counts. 7 in 10.
+(k) hand_R on the first tick of steps 1, 2, 3 stands higher than on 0743e0b4 by 3.7 to 8.0, 15.0 to 18.0 and
+    12.3 to 15.5 mm (my rough depths 3.7, 15.0, 12.3 mm at the least; the rise on rough is not STATED to me).
+(l) the wrist's longest step on the ticks read is 60.0 mm or under. 7 in 10.
+A line that falls is a stop and a mail. A read on scratch calls no bar MET. No picture. Nothing built on it
+beyond the probe; nothing named, offered or laid; no src or test of record changed.
+ALSO (GUARD on B7141 (4)): the default named there, Vince's two top ups of seed 1987 by file, was read at
+12:01 PM before B7141 came (45.33, 45.34): forecast (a) fell, mailed 12:02:17 PM, that line stopped.
