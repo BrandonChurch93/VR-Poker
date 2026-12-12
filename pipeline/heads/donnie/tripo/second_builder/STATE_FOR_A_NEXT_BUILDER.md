@@ -2732,3 +2732,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Read ND (item 183; the 13's rows that stand together;
   /dev/shm/s1/nd.sh, about 7 minutes): ND2 and ND3 fell. Tally
   590 cells, 132 not held, 5 not judged. Next mail due 2:40 AM.
+
+## Note of 2:31 AM MT Dec 12
+
+- Read NE (item 184; /dev/shm/s1/ne.sh; seconds): for jawOpen
+  with viseme_aa the off left under rows stands with the scaling
+  of viseme_aa's row, not with the adding (read NC: for
+  mouthFrownRight with noseSneerRight, with the adding). Tally
+  593 cells, 132 not held, 5 not judged.

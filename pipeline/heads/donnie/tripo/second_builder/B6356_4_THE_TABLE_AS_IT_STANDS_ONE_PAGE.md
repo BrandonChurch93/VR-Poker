@@ -2309,6 +2309,34 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 590 cells, 132 not held, 5 not judged.
 
+184. Added 2:31 AM MT Dec 12: read NE by sum, NO head file made, NO
+  frame read (reader f69f56ec1 unchanged; three records b6437/
+  b6898_one_face_rows_of_weight_1_scaled_beside_rows_made_at_
+  the_bytes_film_{jawopen_16.12_viseme_aa_103,jawopen_16.12_
+  alone,viseme_aa_103_alone}.json).
+  Film ecafd11e NOT FITTED, NO frame read, faces of my own
+  making; mean off degrees in the lips' box (points off over 30
+  degrees): no rows / rows of weight 1 scaled by the weight /
+  rows made at the face's own weights and added, at the same
+  points / the same at every point.
+  jawOpen at 16.12 with viseme_aa at 103 (799 points): 11.66
+  (31) / 5.22 (23) / 0.79 (0) / 0.61 (0).
+  jawOpen alone: 1.63 (5) / 0.81 (5) / 0.02 (0) / 0.00 (0).
+  viseme_aa alone (794 points): 11.12 (29) / 5.33 (27) / 0.19
+  (0) / 0.00 (0).
+  So for this two the adding of rows made at the bytes reads
+  under 1 degree, and the off left under the rows of weight 1
+  (5.22) stands near viseme_aa's alone (5.33): by this read it
+  stands with the scaling of viseme_aa's row of weight 1 down to
+  103 of 255, not with the adding. Beside read NC: for
+  mouthFrownRight with noseSneerRight it stands with the adding.
+  Why a row of weight 1 scaled does not give the normal wanted
+  at a lesser weight: NOT READ. No plan of a mend.
+  NE1, NE2, NE3 HELD. Read against his records: none holds
+  these. No cause supposed. Nothing MET; no set picked or
+  offered.
+- Tally: 593 cells, 132 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
