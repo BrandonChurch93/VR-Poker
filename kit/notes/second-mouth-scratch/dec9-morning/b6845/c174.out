@@ -1,0 +1,47 @@
+df: /dev/root size 25189 MB, used 21673, free 3245
+== /tmp, the 9 largest, MB:
+ 1213 MB /tmp/wtJ
+ 815 MB /tmp/wt26
+ 130 MB /tmp/t2d
+ 123 MB /tmp/l11
+ 121 MB /tmp/far
+ 119 MB /tmp/don
+ 117 MB /tmp/hd
+ 95 MB /tmp/l31
+ 88 MB /tmp/s113
+== /home/user, the 9 largest, MB:
+ 10081 MB /home/user/workspace
+ 476 MB /home/user/.npm
+ 474 MB /home/user/.cache
+ 195 MB /home/user/node_modules
+ 103 MB /home/user/.perplexity
+ 2 MB /home/user/.local
+ 2 MB /home/user/.config
+ 1 MB /home/user/package.json
+ 1 MB /home/user/package-lock.json
+== /home/user/workspace, the 9 largest, MB:
+ 10081 MB /home/user/workspace/vr-poker
+ 0 MB /home/user/workspace/VR-Poker
+== /home/user/workspace/vr-poker, the 9 largest, MB:
+ 8761 MB /home/user/workspace/vr-poker/.git
+ 630 MB /home/user/workspace/vr-poker/audio
+ 309 MB /home/user/workspace/vr-poker/references
+ 230 MB /home/user/workspace/vr-poker/public
+ 59 MB /home/user/workspace/vr-poker/pipeline
+ 46 MB /home/user/workspace/vr-poker/kit
+ 25 MB /home/user/workspace/vr-poker/out
+ 12 MB /home/user/workspace/vr-poker/tests
+ 9 MB /home/user/workspace/vr-poker/src
+== /tmp/l99, the 9 largest, MB:
+ 11 MB /tmp/l99/keep_s6709
+ 10 MB /tmp/l99/headdbb.film.glb
+ 10 MB /tmp/l99/head708.film.glb
+ 4 MB /tmp/l99/headdbb.rough.glb
+ 4 MB /tmp/l99/head708.rough.glb
+ 4 MB /tmp/l99/base.rough.glb
+ 2 MB /tmp/l99/wr07tool
+ 2 MB /tmp/l99/s6727tool
+ 2 MB /tmp/l99/s6709tool
+== /root, the 9 largest, MB:
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Roug
+(0 lines left out of 46)
