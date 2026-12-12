@@ -412,3 +412,15 @@ Cost: 48 s by my record of u1's film fit, not the scratch's; 25.5 MB by my own l
 Line (his test and reader read): none shown to turn. Row B2266 (5) reads the HEAD's file; his reader on the scratch NOT FITTED (b6437/b6609_scratch...json): 11.52, bar 5.
 Next: that sum on a frame of the 230. Mail 10:43 PM.
 SENT 10:17 PM MT Dec 11 (the words above, 148 by wc -w).
+
+## Mail of 10:41 PM MT Dec 11 (144 words; NOT YET SENT)
+
+Clock 10:41 PM MT. Disk / 3039 MB. Tip a3deafb13. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 109 of 461; 4 not judged. New: FR3, LT3, LX2.
+B6809: no ruling written after 10:19 PM has reached me; B6776 is my last; my papers stand.
+Found by sum on paper, read against his records (none names these frames); film ecafd11e NOT FITTED; rows given in memory; further-off point-frames:
+Smile on, no viseme, 2,768 frames (b6437/b6776_by_sum_frames_with_the_smile_on...json): the scratch's nine 6,038; frown pair too 3,935.
+Every frame, 29,126 (b6437/b6776_by_sum_every_frame...json): the nine 147,399; frown pair too 334,404. Frames of 15+: 4,494; 6,706.
+E1.08 frame 19 (b6437/b6776_e1_08_frame_19...json): 40 points further off, 24 on triangles under 0.05 mm.
+Why: NOT READ. Nothing MET. One page items 128 to 133.
+Next: by file, which shapes stand where the frown pair's rows read more. Mail 11:08 PM.
