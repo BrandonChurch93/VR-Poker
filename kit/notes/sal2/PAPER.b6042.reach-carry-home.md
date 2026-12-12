@@ -5453,6 +5453,127 @@ changes over 2.0 deg, trial 3:  4: +11.41 at +12, +6.80 at +16, +3.02 at +24, -3
 S1 (where the trial's fall is under 30.00 the standing fall is the same to 0.01): HELD on every such step
 
 
+## 65. B6765: THE FOURTH TRIAL (A: THE FALL'S CHANGE HELD TO 2.0 DEG A WHOLE STEP ON THE FACE'S PITCH) AND C ON TOP OF IT (THE HOLD CARRIED PAST THE PART'S END UNTIL PAID); TWELVE NIGHTS BY UNIT READ; TWO STRIPS (written 10:21 PM MT, Dec 11)
+
+Ruled by the lead (B6765): A and C yes, on scratch, not offered, named for no join; B no; D not mine. No bar, pin, limit or test of record changed;
+no file outside src/scenes/sal/built/man.ts and keys.ts. The lead calls nothing MET.
+
+### 65.0 Misses first
+
+1. The strips' cost forecast FELL: the first strip's rows took 272 s and 277 s (I wrote 150 s), root's low 1,705 MB (I wrote 1,670).
+   The second strip's rows: 393 s and 389 s (I wrote about 400 s), root's low 1,692 MB (I wrote about 1,700).
+2. Forecast A7 FELL in one word: the head bone's step differs from the third trial's by up to 0.60 mm (night 21, +12: 142.50 for 141.90); I wrote
+   "the head bone's place the same". The neck takes part of the pitch, and the head bone stands on the neck.
+3. Forecast A3 held a wrong aside ("28.94 (night 3)": that is the +24 read; at +28 the third trial reads 30.00 on all five nights).
+4. Paper 64.4 C said night 16 needs two steps more; by sum three (said in C's forecast before the build). The reader ends at +88: 2.09 deg is still
+   owed on night 14 and 1.75 on night 16 there; where each is paid: NOT READ.
+5. A property of A and C, said before the build: one kept number (the whole step last drawn inside the plan and the fall laid at its first draw),
+   so a tick drawn alone is not the tick in a run: alone, the fall is the look's own, unheld.
+6. tests/scene.sal.* and tests/world.sal.*: NOT RUN on A or on C; tsc alone (exit 0 on each).
+
+### 65.1 The two builds
+
+| build | branch | commit | on | change (MEASURED: git diff --shortstat) | tsc |
+|---|---|---|---|---|---|
+| A, the fourth trial | agent/sal2-fall-held-trial | 55460d3f70028e48b43822c4565420f9e06a2f6e | ff957454 | man.ts and keys.ts: 2 files changed, 28 insertions(+), 1 deletion(-) | exit 0 |
+| C on A | agent/sal2-fall-carried-trial | 33cc73f1a9c0d7918f735df1f2befe63fb8d3c5b | 55460d3f | man.ts alone: 1 file changed, 13 insertions(+), 3 deletions(-) | exit 0 |
+
+A in words: in the keys' block before applyBody, after the share, the fall the face's pitch gives is solved by the share's own sum turned round
+(sin fall = H sin(pitch + ph) - off); where it is more than KEYS_HEAD_FALL_STEP_RAD (2.0 deg, keys.ts) from the fall laid at the whole step before, it
+is brought to 2.0 from it and the pitch that gives it is laid, never under the lift's most 20.00. The first draw of a whole step keeps its fall.
+C in words: where no keys' plan stands on a whole step but a fall was laid at the step before, the same hold runs without the share's 30.00; on
+the first such step where the look's own fall is within 2.0 of the fall laid before, nothing is laid and the kept number is let go.
+
+### 65.2 A on twelve nights beside the third trial (MEASURED: BUILD=55460d3f... TAG=trial4 NIGHTS="21 14 16 27 11 26 28 13 29 12 7 3" bash /dev/shm/b6262/b6647.l.sh, 9:46 to 9:49:52 PM, exit 0 twelve times, root 1,711 before, low 1,697; python3 /dev/shm/b6765/cmpA.py trial4 ...; forecast 1162ce3d pushed first)
+
+| night | steps over 2.0: third / trial4 | trial4: which | the fall at +28: third / trial4 | at +56: third / trial4 | at +80: third / trial4 | the most lift: third / trial4 | the fall's most | the lean, trunk, head bone, hold: differ anywhere? |
+|---|---|---|---|---|---|---|---|---|
+| 14 | 4 / 1 | -6.41 at +84 | 30.00 / 30.00 | 15.27 / 24.83 | 6.42 / 12.83 | 12.90 / 12.90 | 30.00 | +52, +56, +60, +64, +80, +84 |
+| 27 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 12.77 / 12.77 | 30.00 | no |
+| 11 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 12.90 / 12.90 | 30.00 | no |
+| 16 | 6 / 1 | -4.91 at +84 | 30.00 / 30.00 | 11.41 / 23.68 | 8.89 / 11.68 | 12.77 / 12.77 | 30.00 | +48, +52, +56, +68, +84 |
+| 26 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 21 | 4 / 2 | +5.78 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 9.49 / 20.00 | 30.00 | +12, +28, +32, +48 |
+| 28 | 3 / 1 | +6.95 at +16 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +28, +32, +36, +48 |
+| 13 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 29 | 4 / 2 | +6.83 at +16, -3.64 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +20, +24, +32, +36, +40 |
+| 12 | 5 / 2 | +5.99 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 20.00 / 20.00 | 30.00 | +12, +16, +20, +24, +36, +40 |
+| 7 | 1 / 1 | -3.58 at +88 | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 3 | 4 / 2 | +6.86 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +28, +40, +48 |
+| all | 31 / 12 | | | | | | | |
+
+The last column names the whole steps where any of those four fields differs. By a field-by-field compare of the two prints on all 276 whole steps
+(twelve nights, ages 0 to +88; MEASURED 10:21 PM: a python read of the l files, each line split on its bars): the lean, spine_1's turn, the chest's
+turn, the trunk under the neck, the hold's step, the hold from the plan's place and the place from the rest shoulder differ on 0 steps; the head's
+fall and the face's pitch differ on 69; the head bone's step differs on 36, by 0.60 mm at most. So every step that column names is the head bone's.
+
+Forecast lines A1 to A6 held to the digit; A7 held but for the head bone (65.0, 2); A8's worry (the look's own numbers moving) did not show.
+The count's rule: a step of A or C is counted over 2.0 only above 2.005 (the print rounds to 0.01); the third trial's above 2.0. Whether a held step
+is 2.000 and a hair in the float: NOT READ. All counts are by the fall column's difference; the reader's own "(step ...)" column is another
+measure (night 14, +52: -8.24 for the third where the fall's difference is -8.59; -1.92 for A and C where it is -2.00); what it measures: UNKNOWN tonight.
+
+### 65.3 C on twelve nights (MEASURED: BUILD=33cc73f1... TAG=trial5, the same reader, 10:00:40 to 10:04:36 PM, exit 0 twelve times, root 1,711 before, low 1,697; forecast 26de4fdc pushed first)
+
+| night | steps over 2.0: third / trial5 | trial5: which | the fall at +28: third / trial5 | at +56: third / trial5 | at +80: third / trial5 | the most lift: third / trial5 | the fall's most | the lean, trunk, head bone, hold: differ anywhere? |
+|---|---|---|---|---|---|---|---|---|
+| 14 | 4 / 0 | none | 30.00 / 30.00 | 15.27 / 24.83 | 6.42 / 12.83 | 12.90 / 12.90 | 30.00 | +52, +56, +60, +64, +80, +88 |
+| 27 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 12.77 / 12.77 | 30.00 | no |
+| 11 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 12.90 / 12.90 | 30.00 | no |
+| 16 | 6 / 0 | none | 30.00 / 30.00 | 11.41 / 23.68 | 8.89 / 11.68 | 12.77 / 12.77 | 30.00 | +48, +52, +56, +68 |
+| 26 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 21 | 4 / 2 | +5.78 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 9.49 / 20.00 | 30.00 | +12, +28, +32, +48 |
+| 28 | 3 / 1 | +6.95 at +16 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +28, +32, +36, +48 |
+| 13 | 0 / 0 | none | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 29 | 4 / 2 | +6.83 at +16, -3.64 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +20, +24, +32, +36, +40 |
+| 12 | 5 / 2 | +5.99 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 20.00 / 20.00 | 30.00 | +12, +16, +20, +24, +36, +40 |
+| 7 | 1 / 1 | -3.58 at +88 | 30.00 / 30.00 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 / 5.00 | 30.00 | no |
+| 3 | 4 / 2 | +6.86 at +16, -3.58 at +88 | 30.00 / 21.00 | 30.00 / 30.00 | 30.00 / 30.00 | 10.65 / 20.00 | 30.00 | +12, +28, +40, +48 |
+| all | 31 / 10 | | | | | | | |
+
+- Ages 0 to +80: C's print is A's on every night, to 0.01 deg and 0.1 mm.
+- Night 14: -2.00 at +84 and at +88; the fall 10.83, 8.83 where the look's own is 6.42, 6.74; 2.09 deg still owed at +88; where it is paid: NOT READ.
+- Night 16: -2.00 at +84 and at +88; the fall 9.68, 7.68 where the look's own is 6.77, 5.93; 1.75 deg still owed at +88; where it is paid: NOT READ.
+- Left, 10: +16 on nights 21, 28, 29, 12, 3 (the lift's most 20.00 runs out: the faces', B says no); +88 on nights 21, 29, 12, 7, 3 (the look's
+  own step past the part with no fall laid before it: D, found, not mended, the lead carries it to the faces' owner).
+- Forecast lines C1 to C6 held to the digit; C7's worry did not happen.
+
+### 65.4 The two strips (rough, the seat's eye; each cell a plain cut of the seat's still; over each cell the fall, the pitch and the lean by the unit print, not read in the page)
+
+| strip | night | cells | upper row | lower row | cost a row (MEASURED: the state lines) | root before / low | file under kit/notes/sal2/prints/b6765/ |
+|---|---|---|---|---|---|---|---|
+| 1 (step 3) | 21, the touch at +28 | +12 to +44, nine | third trial ff957454 | A 55460d3f | 272 s, 277 s | 1,711 / 1,705 | strip.b6765-3.n21.touch.third-above.fourth-below.png |
+| 2 (step 4) | 14, the let-go at +56 | +40 to +72, nine | third trial ff957454 | C 33cc73f1 | 393 s, 389 s | 1,709 / 1,692 | strip.b6765-4.n14.letgo.third-above.C-below.png |
+
+In both strips every tick from 13 before the keys' first tick (41012 on night 21, 29472 on night 14) to the last cell was drawn in order (MEASURED: the draw logs' line "back 13"), so the kept number stands.
+Strip 1, the fall over each cell: third 18.58, 25.51, 27.22, 30.00 and 30.00 from +24; A 9.22, 15.00, 17.00, 19.00, 21.00, 23.00, 25.00, 27.00, 29.00.
+Strip 2, the fall over each cell: third 30.00, 30.00, 28.83, 20.24, 15.27, 11.79, 7.41, 6.42, 6.42; C 30.00, 30.00, 28.83, 26.83, 24.83, 22.83, 20.83, 18.83, 16.83.
+Strip 2, the two builds' whole stills by count (MEASURED: PIL ImageChops.difference, 1280 x 960): +40, +44, +48: 0 pixels differ; +52 to +72: 22,050,
+25,344, 25,839, 27,390, 26,144, 24,356 pixels differ by more than 8 of 255, all inside x 570 to 918, y 69 to 538 (strip2.b6765.txt).
+Strip 2 does not show C's own change: over +40 to +72 C's numbers are A's; C differs from A at +84 and +88 alone. A strip of the part's end: NOT DRAWN.
+BY EYE, no more than this. Strip 1: in the lower row his face is turned further up toward the seat in the cells +16 to +36 than in the upper row;
+at +44 the two cells are near alike; the paler head shows in both rows from +32. Strip 2: the first three cells are the same in both rows; from +52
+the upper row's head comes up toward the seat step by step and stands level from +64; the lower row's head stays tipped further down in every cell
+through +72. How either reads is the lead's to say.
+
+### 65.5 B6779: the men's builder's scratch trial d4656fd4 and lines 739 to 757 of src/scenes/sal/puppet/system.ts (no run, no checkout)
+
+- MEASURED (git rev-parse <commit>:src/scenes/sal/puppet/system.ts; sed -n 739,757p | sha256sum): on d13ae142, 072b96df, a2d474ec, ff957454, 55460d3f,
+  33cc73f1 and ff16c96a the file is one blob (9c842bd3) and lines 739 to 757 equal his base acab0d54's (1fc27fdef889). None of my trials changes them.
+  c2ad106d holds an older file (blob 317c9712) and stays on its branch. His base acab0d54 is not an ancestor of my top.
+- By file (his diff read by the GitHub API): with the key false the new clause of line 746 is the only way in for Sal: while his action is "top up",
+  something waits in his queue and the tick is before orderedUntil, a new order of the game no longer cuts the top-up nor drops what waits; it goes
+  behind. Line 749 changes Sal only when the top-up's ordered time is over with something still waiting. So what follows his top-up can start later.
+  Whether Sal ever has a queue during a top-up on any night: UNKNOWN.
+
+### 65.6 NOT DONE, by name, and what stands
+
+- tests/scene.sal.* and tests/world.sal.* on 55460d3f and on 33cc73f1: NOT RUN. Where the carry is paid past +88: NOT READ. A strip of the part's end:
+  NOT DRAWN. The first trial on other nights; the standing build on nights 11, 26, 13: NOT READ.
+- Root read 1,697 MB at 10:19 PM where it read 1,711 before the first strip, with nothing of mine running; what holds the 14 MB: UNKNOWN, not chased.
+- Trials ff957454, 55460d3f, 33cc73f1: on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. Row E MET by print on
+  rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the +16 steps (the lift's most), D (the look's own at +88),
+  the paler head. The lead calls nothing MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -5698,3 +5819,5 @@ ADDED Dec 11 (section 62, B6681, B6695, B6723, B6726, B6748): the third trial ff
 ADDED Dec 11 (section 63, B6695 (5)): the standing build d13ae142 read by unit on nights 16, 21, 28, 29. Every step of B6695 (3)'s found list reads the same on it to 0.01 deg, so those steps stood before the third trial. Steps over 2.0 deg: 9, 6, 5, 6 standing against 6, 4, 3, 4 on the trial; the fall's most 42.64, 35.00, 35.00, 35.00 against 30.00. Nothing mended; the third trial stays a trial, not offered, not joined, not laid.
 
 ADDED Dec 11 (section 64, B6758): nights 12, 7, 3 read by unit on the third trial ff957454 and on the standing build d13ae142: every forecast line held but one (the most lift on night 12 is 20.00 deg, the look's own, on both builds). The trial keeps 31 whole steps over 2.0 deg on the twelve nights: 20 where the lean moves the trunk under the neck, 11 where the face's pitch moves alone, none made by the share. A proposal on paper (the fall's change held to 2.0 a step on the face's pitch, man.ts alone) is RECKONED to leave 12 and to cost 0.0 mm at the hold and 9.00 deg of the look at the touch on five nights; nothing built. 14326588 and f2b398c5 are ancestors of 0743e0b4 and not of main's top edb18c7e nor of e3fcb0cf. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 11 (section 65, B6765): the fourth trial A (55460d3f, the fall's change held to 2.0 deg a whole step on the face's pitch; man.ts and keys.ts alone) keeps 12 whole steps over 2.0 deg on the twelve nights where the third trial keeps 31, the same 12 as forecast; C on top of it (33cc73f1, the hold carried past the part's end) keeps 10 by the reader, which ends at +88 with 2.09 and 1.75 deg still owed on nights 14 and 16. The hold, the lean and the trunk read the same as the third trial on all 276 whole steps; the head bone's step differs by 0.60 mm at most. The fall at the touch reads 21.00 for 30.00 on five nights. Two strips on rough are pushed; how they read is the lead's to say. tests/scene.sal.* and tests/world.sal.* NOT RUN on either. Both on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
