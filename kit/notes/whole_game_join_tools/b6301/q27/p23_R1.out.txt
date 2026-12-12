@@ -1,0 +1,13 @@
+R1: long turn 2,746.6 to 8,106.4 ms (5,359.8 ms); callbacks on 1 turn(s) after it; NO CALLBACK for 7,227.1 ms, from 8,145.5 (callback of 0.0 ms) to 15,372.6; Sit down read as offered 8,693 ms after the address; read at 38,700; visibility at the read: visible
+R1 asks kept: 2846; callbacks' turns kept: 1441
+   asks inside the long turn: 2 (at 2,746.6, 8,106.4); the LAST ask before the gap: at 8,145.5 ms (+0.0 ms from the start of the last callback before the gap); asks made INSIDE the gap (after that callback's end, before 15,372.6): 0
+   so the ask that the first callback after the gap answers stood 7,227.1 ms (the one ask, made before the gap)
+   after the gap: 2800 asks; from an ask to the next callback's start: median 16.7 ms, most 37.5 ms
+R2 samples 422, -1,354 to 40,829 ms after the address (r2's clock less the reader's stamp at the address); apart median 100.1 ms; processes: browser (pid 16590), browser (pid 16594), browser (pid 16597), browser (pid 16599), browser (pid 16600), browser (pid 16630), browser (pid 16634), browser (pid 16675), browser (pid 16684), browser (pid 16685), browser (pid 16710), browser (pid 16719), browser (pid 16721), browser (pid 16748)
+   mean cores at work by span (CPU ms per ms of clock):
+   before the long turn                                    0 to     2,747 ms: browser 0.10; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.48; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 1.57; browser 0.02
+   the long turn                                       2,747 to     8,106 ms: browser 0.01; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 2.08; browser 0.00; browser 0.00; browser 0.00; browser 0.11; browser 0.00
+   THE GAP (long turn end to the callbacks again)      8,106 to    15,373 ms: browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 2.09; browser 0.00; browser 0.00; browser 0.00; browser 0.55; browser 0.00
+   the 1 s after the callbacks come again             15,373 to    16,373 ms: browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.07; browser 0.00; browser 0.00; browser 0.00; browser 0.02; browser 0.00
+   from then to the read                              16,373 to    38,700 ms: browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.00; browser 0.01; browser 0.00; browser 0.00; browser 0.00; browser 0.02; browser 0.00
+   NO process of kind gpu-process was seen

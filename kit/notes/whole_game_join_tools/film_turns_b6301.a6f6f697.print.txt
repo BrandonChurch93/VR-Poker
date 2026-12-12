@@ -1765,3 +1765,33 @@ FORECAST:
   F4  The gap itself: no callback for 6,500 to 9,000 ms, as Z2. Trust 7 in 10.
 WHAT R2 CANNOT SAY: what the drawer is busy with. That is R3 (the browser's own trace to /dev/shm), run only if F2 holds; its own words come first.
 THE LIMIT: one load; software drawing; 4 cores. r2 itself takes some CPU beside the browser (one small process, 10 reads a second).
+
+==== B6654: THE FIRST LOAD (R1) READ, A MISS OF MINE IN R2, AND THE WORDS BEFORE A SECOND LOAD. Clock read 6:54:50 PM MT Dec 11 ====
+THE LOAD R1: from the lines' commit 4fa5180c7db46a68ff95808f0baac0493b23ec60, on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain (exit 0),
+  status 0; begun 6:53:23 PM, ended 6:54:05 PM MT, exit 0; the tip's dist back at 6:54:06 PM (index 2ae10cca45f9e000, 3,913 of 3,913 files, status 0).
+  Root free 1,787 MB before, 1,785 MB while the build stood, 1,787 MB after. Nothing written to root but logs; 0 profiles.
+MISS, MINE: r2.py named every one of the 14 Chrome processes "browser". The cause, read in my own line: Chrome rewrites its command line as one string
+  with spaces; r2.py split it on the NUL byte and kept the first reading. So the load does NOT say which process is the drawer's. My test of r2.py before
+  the run was made with no Chrome standing and could not have caught it. What the load does say is below, with the processes by number only.
+R1, MEASURED (p23.py, one load):
+  long turn 2,746.6 to 8,106.4 ms (5,359.8 ms); one callback after it at 8,145.5 ms (0.0 ms long); then NO CALLBACK for 7,227.1 ms, to 15,372.6 ms.
+  F4 MET (6,500 to 9,000 ms).
+  The page's last ask before the gap was made at 8,145.5 ms, inside that last callback (+0.0 ms from its start). Asks made inside the gap: 0.
+  That one ask stood 7,227.1 ms before its callback ran. F1 MET.
+  After the gap: 2,800 asks over 1,4xx turns (two asks a turn); from an ask to the next callback's start: median 16.7 ms, most 37.5 ms.
+  The page read itself as "visible" at the read. Sit down was offered 8,693 ms after the address, inside the gap.
+R2, MEASURED, processes by number only (kind UNKNOWN by this record), mean cores at work:
+  process 16630: 0.48 before the long turn; 2.08 through the long turn; 2.09 through the gap; 0.07 in the 1 s after the callbacks came again; 0.01 after.
+  one other process: 1.57 before the long turn; 0.11 through the long turn; 0.55 through the gap; 0.02; 0.02.
+  every other process under 0.11 in every span.
+  So ONE process worked at 2 cores through the long turn AND through the whole gap, and stopped inside 1 s of the callbacks' return. Which process it is:
+  UNKNOWN by this record. (My reading, not measured: the page's own process cannot use 2 cores for one script turn; the drawer's can.)
+THE SECOND LOAD, WORDS BEFORE IT (R2 again, the same read the lead allowed; r2b.py, seq28.sh.txt):
+  r2b.py finds the kind anywhere in the raw command line, reads it again on each of a process's first 50 samples, and keeps every thread's name and CPU time
+  for every Chrome process. a14.mjs runs unchanged beside it (tag R2). One browser, nobody pressing, my floors kept.
+FORECAST for the second load:
+  G1  The process at about 2 cores through the long turn and the gap is of kind gpu-process. Trust 8 in 10.
+  G2  F2 and F3 as written, now for the named gpu-process: over 0.8 of a core through the gap; under 0.3 within 1 s after the callbacks come again. Trust 8 in 10.
+  G3  Inside that process the work through the gap lies on threads that are not its main thread (worker threads of the software drawer). Trust 6 in 10.
+  G4  The page's process (renderer) is under 0.7 of a core through the gap. Trust 7 in 10.
+  G5  R1 again: 0 asks inside the gap; the gap 6,500 to 9,000 ms. Trust 8 in 10.
