@@ -9272,3 +9272,38 @@ under the 90,224 B room; not picked, not offered).
 - ND3 (a GUESS): the two with the most further off is jawOpen
   with a mouthFrown shape.
 No cause supposed.
+
+### Read ND, written 2:30 AM MT Dec 12 (run 2:23 to 2:30 AM by its log)
+
+By sum, NO head file made (reader a89c3747e unchanged; record
+b6437/b6898_shapes_whose_rows_stand_together_at_the_further_off_
+point_frames_rows_on_the_13_shapes_first_in_the_order_of_frames_
+film_ecafd11e_join_0743e0b4e.json). Heads read back: ecafd11e
+0ede6f9a 13409779.
+
+Film ecafd11e NOT FITTED, rows on the 13 shapes first in the
+order of frames; 22,957,527 moved point-frames, 385,130
+further off (as read MP); 77 twos of shapes stand together
+with rows. Per shape or two: moved point-frames where it
+stands with a row / further off of those / in each 1,000.
+Shapes: jawOpen 18,660,776 / 329,989 / 17.7; viseme_aa
+4,285,181 / 121,892 / 28.4; mouthFrownRight 2,866,877 /
+120,875 / 42.2; mouthFrownLeft 2,704,620 / 114,117 / 42.2;
+viseme_I 4,491,253 / 86,805 / 19.3; mouthSmileLeft 6,827,048 /
+82,628 / 12.1; mouthSmileRight 7,105,394 / 80,772 / 11.4;
+cheekSquintRight 1,699,487 / 71,162 / 41.9; cheekSquintLeft
+1,435,784 / 68,516 / 47.7; viseme_PP 1,608,784 / 56,268 /
+35.0.
+Twos: jawOpen + viseme_aa 4,054,415 / 110,713 / 27.3; jawOpen
++ mouthFrownLeft 2,303,748 / 101,087 / 43.9; jawOpen +
+mouthFrownRight 2,407,008 / 96,627 / 40.1; jawOpen + viseme_I
+4,040,838 / 76,515 / 18.9; jawOpen + mouthSmileLeft 5,467,000
+/ 75,850 / 13.9; cheekSquintRight + mouthSmileRight 1,655,534
+/ 71,000 / 42.9; cheekSquintLeft + mouthSmileLeft 1,347,878 /
+68,516 / 50.8.
+ND1 HELD. ND2 FELL (viseme_aa, 121,892, stands next after
+jawOpen; mouthFrownRight 120,875). ND3 FELL (the two with the
+most is jawOpen + viseme_aa). Read against his records: none
+holds a count of further-off point-frames. Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 590 cells, 132 not held, 5 not judged.

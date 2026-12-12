@@ -1,0 +1,301 @@
+{
+ "tool": "shapes_whose_rows_stand_together_at_the_further_off_point_frames_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "jawOpen",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "viseme_aa",
+  "viseme_I",
+  "viseme_DD",
+  "mouthLeft",
+  "viseme_nn",
+  "viseme_PP"
+ ],
+ "rowsNamed": 13,
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "movedPointFrames": 22957527,
+ "furtherOffPointFrames": 385130,
+ "shapesByFurtherOff": [
+  {
+   "shape": "jawOpen",
+   "movedPointFramesWhereItStandsWithARow": 18660776,
+   "furtherOffOfThose": 329989,
+   "furtherOffInEach1000": 17.7
+  },
+  {
+   "shape": "viseme_aa",
+   "movedPointFramesWhereItStandsWithARow": 4285181,
+   "furtherOffOfThose": 121892,
+   "furtherOffInEach1000": 28.4
+  },
+  {
+   "shape": "mouthFrownRight",
+   "movedPointFramesWhereItStandsWithARow": 2866877,
+   "furtherOffOfThose": 120875,
+   "furtherOffInEach1000": 42.2
+  },
+  {
+   "shape": "mouthFrownLeft",
+   "movedPointFramesWhereItStandsWithARow": 2704620,
+   "furtherOffOfThose": 114117,
+   "furtherOffInEach1000": 42.2
+  },
+  {
+   "shape": "viseme_I",
+   "movedPointFramesWhereItStandsWithARow": 4491253,
+   "furtherOffOfThose": 86805,
+   "furtherOffInEach1000": 19.3
+  },
+  {
+   "shape": "mouthSmileLeft",
+   "movedPointFramesWhereItStandsWithARow": 6827048,
+   "furtherOffOfThose": 82628,
+   "furtherOffInEach1000": 12.1
+  },
+  {
+   "shape": "mouthSmileRight",
+   "movedPointFramesWhereItStandsWithARow": 7105394,
+   "furtherOffOfThose": 80772,
+   "furtherOffInEach1000": 11.4
+  },
+  {
+   "shape": "cheekSquintRight",
+   "movedPointFramesWhereItStandsWithARow": 1699487,
+   "furtherOffOfThose": 71162,
+   "furtherOffInEach1000": 41.9
+  },
+  {
+   "shape": "cheekSquintLeft",
+   "movedPointFramesWhereItStandsWithARow": 1435784,
+   "furtherOffOfThose": 68516,
+   "furtherOffInEach1000": 47.7
+  },
+  {
+   "shape": "viseme_PP",
+   "movedPointFramesWhereItStandsWithARow": 1608784,
+   "furtherOffOfThose": 56268,
+   "furtherOffInEach1000": 35.0
+  },
+  {
+   "shape": "viseme_DD",
+   "movedPointFramesWhereItStandsWithARow": 1778582,
+   "furtherOffOfThose": 41821,
+   "furtherOffInEach1000": 23.5
+  },
+  {
+   "shape": "viseme_nn",
+   "movedPointFramesWhereItStandsWithARow": 1124912,
+   "furtherOffOfThose": 35845,
+   "furtherOffInEach1000": 31.9
+  },
+  {
+   "shape": "mouthLeft",
+   "movedPointFramesWhereItStandsWithARow": 3047394,
+   "furtherOffOfThose": 35357,
+   "furtherOffInEach1000": 11.6
+  }
+ ],
+ "twosOfShapesRead": 77,
+ "theTwosWithTheMostFurtherOff": [
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_aa"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 4054415,
+   "furtherOffOfThose": 110713,
+   "furtherOffInEach1000": 27.3
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthFrownLeft"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 2303748,
+   "furtherOffOfThose": 101087,
+   "furtherOffInEach1000": 43.9
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthFrownRight"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 2407008,
+   "furtherOffOfThose": 96627,
+   "furtherOffInEach1000": 40.1
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_I"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 4040838,
+   "furtherOffOfThose": 76515,
+   "furtherOffInEach1000": 18.9
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthSmileLeft"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 5467000,
+   "furtherOffOfThose": 75850,
+   "furtherOffInEach1000": 13.9
+  },
+  {
+   "shapes": [
+    "cheekSquintRight",
+    "mouthSmileRight"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1655534,
+   "furtherOffOfThose": 71000,
+   "furtherOffInEach1000": 42.9
+  },
+  {
+   "shapes": [
+    "cheekSquintLeft",
+    "mouthSmileLeft"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1347878,
+   "furtherOffOfThose": 68516,
+   "furtherOffInEach1000": 50.8
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthSmileRight"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 5618158,
+   "furtherOffOfThose": 68223,
+   "furtherOffInEach1000": 12.1
+  },
+  {
+   "shapes": [
+    "cheekSquintLeft",
+    "jawOpen"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1171511,
+   "furtherOffOfThose": 62226,
+   "furtherOffInEach1000": 53.1
+  },
+  {
+   "shapes": [
+    "cheekSquintRight",
+    "jawOpen"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1284870,
+   "furtherOffOfThose": 59068,
+   "furtherOffInEach1000": 46.0
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_PP"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 990610,
+   "furtherOffOfThose": 41765,
+   "furtherOffInEach1000": 42.2
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_DD"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1576500,
+   "furtherOffOfThose": 37412,
+   "furtherOffInEach1000": 23.7
+  },
+  {
+   "shapes": [
+    "mouthSmileLeft",
+    "viseme_aa"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1295802,
+   "furtherOffOfThose": 35616,
+   "furtherOffInEach1000": 27.5
+  },
+  {
+   "shapes": [
+    "mouthFrownLeft",
+    "viseme_aa"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 512652,
+   "furtherOffOfThose": 35166,
+   "furtherOffInEach1000": 68.6
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "viseme_nn"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 1034722,
+   "furtherOffOfThose": 31472,
+   "furtherOffInEach1000": 30.4
+  },
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "viseme_I"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 595641,
+   "furtherOffOfThose": 31324,
+   "furtherOffInEach1000": 52.6
+  },
+  {
+   "shapes": [
+    "cheekSquintLeft",
+    "viseme_aa"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 287232,
+   "furtherOffOfThose": 31309,
+   "furtherOffInEach1000": 109.0
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthLeft"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 2424717,
+   "furtherOffOfThose": 29939,
+   "furtherOffInEach1000": 12.3
+  },
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "viseme_aa"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 553814,
+   "furtherOffOfThose": 29805,
+   "furtherOffInEach1000": 53.8
+  },
+  {
+   "shapes": [
+    "mouthFrownLeft",
+    "viseme_I"
+   ],
+   "movedPointFramesWhereBothStandWithARow": 556748,
+   "furtherOffOfThose": 25187,
+   "furtherOffInEach1000": 45.2
+  }
+ ],
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

@@ -2726,3 +2726,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   off stands with the adding of the two rows, not with the
   scaling of a row. Why past that: NOT READ. Tally 587 cells,
   130 not held, 5 not judged.
+
+## Note of 2:30 AM MT Dec 12
+
+- Read ND (item 183; the 13's rows that stand together;
+  /dev/shm/s1/nd.sh, about 7 minutes): ND2 and ND3 fell. Tally
+  590 cells, 132 not held, 5 not judged. Next mail due 2:40 AM.
