@@ -1,0 +1,9 @@
+# B7174 (1)–(2) Forecast — Depth Re-Link Use Count (`#90–#101`) & Rough Teardown Attribution
+
+- Date: 2026-12-12 (MT)
+- Build tested: already-built local scratch `91d57806f` (read-only getter over `40f717131`, zero material/shader/draw changes); probe `/tmp/b7174_probe.mjs` adds read-only WebGL `useProgram` / `draw*` counters and `linkProgram` stack/order capture, plus post-`gl.finish()` `gl.deleteProgram` timing on `rough` to test whether per-program teardown is measurable outside `WEBGL_lose_context`.
+- By-file pre-check: `node_modules/three/build/three.module.js:17855–17900` shows `renderer.compile()` does not invoke `WebGLShadowMap`, and in `/tmp/b7164_census.json` `#90–#101` linked between `#89` (`Sampler.sum`) and `#102` (`Sampler.grade`) — i.e., during sample 2+ of the lobby frame rather than inside `compileRest`.
+- Start 1 (`film`, `120 s` bound, no still): records `useProgram` + `draw*` counts for `#1–#15` and `#90–#101` before and after `compileRest`, plus `linkProgram` call stacks for `#1` and `#90`.
+  - Forecast: `links: 110`; either `#90–#101` are bound on shadow passes after sample 1 (while `#1–#15` served sample 1) or only one set serves subsequent shadow draws; the stack will show the exact caller in `src/core/sampler.ts` / `three.module.js`.
+- Start 2 (`rough`, `120 s` bound, no still): same `useProgram` / `draw*` count on `rough`, plus times `gl.deleteProgram(p)` grouped by owner after `gl.finish()` and before `ext.loseContext()`.
+  - Forecast: `links: 67`; if Chromium/SwiftShader defers shader freeing to `ext.loseContext()`, `gl.deleteProgram` will read `< 0.05 s` and `loseContextJsS` will stay `~5 s` (leaving per-program teardown `NOT READ`); if `gl.deleteProgram` frees synchronously, its grouped seconds will sum to `~4–5 s` and `loseContextJsS` will drop accordingly.
