@@ -6783,6 +6783,74 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing fitted, offered or laid; no set picked.
   Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+266. Added 1:51 PM MT Dec 12: B7200: /dev/shm by file; 41 MB and two folders removed; A NEW
+  MISS (a fetch took 1,107 MB of root); item (8) NOT started.
+  B7200 (1) to (5): /dev/shm BY FILE, WHAT WAS REMOVED, A NEW
+  MISS OF MINE (a fetch took 1,107 MB of root), AND ITEM (8)
+  NOT STARTED. Nothing placed; no head file changed.
+  Free on / 1686 MB; memory available 3540 MB; /dev/shm
+  3621 MB used of 3,979. By pgrep (0 lines) nothing runs.
+  MISSES FIRST:
+  - NEW, mine: to read "pushed by sha" I ran git fetch origin
+    (1,173 branches) at 1:44 PM. It wrote one pack of 1,107 MB
+    into the shared .git (pack-79be70c4, 1:46 PM). Root fell
+    from 2,812 MB to 1,687 MB. No ruling named a fetch; I did
+    not forecast its size. NOT undone: the lead's word.
+  - So (2)(d) moved NOTHING: root cannot stay over 1,900 MB.
+  - B7200 (5), taken: my scratch on /dev/shm held the memory
+    at the kill of a browser on the shared machine.
+  (1) TAKEN: the rough hairline: no build of it. (4) of my
+  list is CLOSED.
+  (2)(a) DONE: s1's record b6704 (31 MB; sha256 7b13cc20...
+  at both ends, the other end gunzip of origin's .gz) and
+  s1's film b6609 (10 MB; 13409779... at both ends, the
+  other end the scratch branch's blob) REMOVED.
+  (2)(b) READ, table b7200_dev_shm_my_folders_by_file.md:
+  every file's git blob sha against the 217,497 objects of
+  origin's branches.
+  - An open item reads from it: none of the 12. The two open
+    papers name no /dev/shm folder; the film hashes that (8)
+    and (9) name and that lie in f, m, x, t are on origin.
+  - Wholly on origin: pl1 (86 files), fs1 (87 files).
+  - Not wholly on origin (files / MB not there): x 1,670 /
+    742.1; rr3 1,463 / 830.3; f 429 / 547.3; t 125 / 329.7;
+    g 1,702 / 116.0; m 41 / 5.9; o 56 / 76.4; sh 33 / 30.1;
+    k 429 / 6.0; q 703 / 0.4.
+  - A pushed script makes it again: NOT READ for those ten;
+    it takes a run of the makers, and no start was granted.
+  (2)(c) DONE: pl1 (2 MB) and fs1 (2 MB) REMOVED. No other
+  folder meets (c) as worded.
+  (2)(d) LEFT AND LISTED, not moved: x 1,086 MB, rr3 879,
+  f 611, t 510, g 171, m 116, o 91, sh 31, k 31, q 4.
+  - Of their 3,477.3 MB, 793.1 MB are files on origin by
+    blob sha; removing those files alone is not (c) as
+    worded (a folder), and is not done.
+  (2)(e) The folders F and N and the loose files: untouched.
+  /dev/shm: 3,663 MB used before, 3621 after; memory
+  available 3,509 MB before, 3540 after.
+  (3) ITEM (8), THE LIP'S RIM: NOT STARTED; the start stays
+  unspent. Memory would allow it (3540 MB); my reasons:
+  - The moment is on no paper of mine: no record names a
+    night's seed and tick at which Donnie says E3.04 (my
+    records hold F1.33 alone). The start would be spent
+    seeking; a forecast of it I cannot honestly write.
+  - Root stands 46 MB over the start bound after my miss.
+  - MY ARITHMETIC, not a measure: the far frame (fov 13.3
+    degrees, 1280x720) holds 2.96 px a mm at its aim; the
+    seat's view (fov 70, 1080 high) 0.74 px a mm at the same
+    reach: a quarter the size, 0.0624 the area. Where the
+    seat's eye stands from his mouth then: NOT READ.
+  - WHAT IT WOULD TAKE: ONE rough start that walks seeds 2 and
+    5 and writes down each of Donnie's lines with its first
+    tick (finds E3.04 or says it is not there); then the film
+    start at that tick plus 71 and plus 100.
+  (4) ITEM (9), one line: film brows ask for the lead's word,
+  if he gives one, on ONE scratch build of rule N (B5784: no
+  film byte changes); film ears ask whether a4ed93f6, on
+  scratch and unplaced, is laid (seen at 1x: UNKNOWN). I ask
+  for neither.
+  Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

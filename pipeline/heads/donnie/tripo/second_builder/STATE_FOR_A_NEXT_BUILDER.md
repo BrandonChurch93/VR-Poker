@@ -4447,3 +4447,7 @@ Taken as you wrote it, not re-read by the lead, MEASURED by you: /dev/shm holds 
 (6) Nothing placed, offered or laid; no head file changed. No start under 1,640 MB free on root; stop at 1,600 MB.
 Mail by 2:10 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7200: /dev/shm by file; my new miss (a fetch, 1,107 MB of root); (8) not started, 1:51 PM MT Dec 12 (B7200; item 266)
+
+MISS: git fetch origin of mine at 1:44 PM wrote a 1,107 MB pack into the shared .git; root 2,812 to 1,687 MB; NOT undone (the lead's word). (a) b6704 and b6609 removed after sha256 matched; (c) pl1, fs1 removed (every file on origin by blob sha); (d) nothing moved (root under 1,900 MB); ten folders left and listed in b7200_dev_shm_my_folders_by_file.md. Item (8): NOT started: the moment of E3.04 in a night is on no paper of mine; it would take ONE rough start to find it first. Item (4) closed (no build). Lists of this read under /tmp (shm_*.tsv, pushed_objs.txt).
