@@ -12398,3 +12398,50 @@ Read against his records: none holds rows that share a remainder
 outside my folder, 2 files of his, neither). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 772 cells, 178 not held, 5 not judged.
+
+### Forecast OL, written 8:29 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over EVERY FRAME of Donnie's 16 sound and 3 cue
+files of the join's public/faces (2,551 frames as written; the
+live laugh is not laid), NOT FITTED, with read OH's reader
+UNCHANGED (8a8cc43aa; git diff of it against that commit: 0
+lines), --kinds sound,cue --jawscale 1 as there, given another
+--face: the rows that share a remainder are fitted to THE JOIN'S
+LAUGH AT HOLD 1, JAW 1 (jawOpen 0.6, mouthSmile 1, cheekSquint
+0.75, mouthLowerDown 1, mouthUpperUp 0.25, the three brows), as
+in read OK. Run script /dev/shm/s1/ol.sh (read OH's with that
+face, that --name and other records' names; shell-parsed, never
+run; it stops before any run if a record's name is over 255
+bytes; the names are 215 and 216 by wc -c, taken before this was
+written). NO head file made, no draw. ONE start: two runs, one
+after the other, a row on every shape: film ecafd11e (67), rough
+0ede6f9a (57). Its bound: 10 minutes for the whole start (read
+OH took under 1); by B6945 (4), if it ends by the bound alone it
+may go once more at 15 minutes. Disk / at the start is printed
+first.
+Sought before this was written: his 2 json records by
+shape_normals.py (named in forecast OK) hold no rows that share
+a remainder and no frame of these files; my own paper holds read
+OH (the same frames, rows fitted to the jawOpen 0.5 face).
+Why this read: read OK read 8 faces of the two mixes and no
+frame; read OH read these frames with rows fitted to the older
+face and read them over SCALED. This reads the same frames with
+the rows of read OK. It turns no part of the row B2266 (5). Sums
+in memory; no file holds them; no plan of a mend; no weight,
+row, way, face or set is picked or offered.
+
+- OL1 (a CHECK against read OH's records): film: 19 files, 2,551
+  frames, 2,062 taken, 1,588,931 moved; mean off no rows 12.531,
+  SCALED 3.431. Rough: 2,005 taken, 883,213 moved; 13.327; 4.257.
+- OL2 (a CHECK against read OK's records): at the face the rows
+  are fitted to: film 28.0; 13.73; 0.01. Rough 32.77; 19.98;
+  0.02.
+- OL3 (a GUESS): film: the rows shared by size read a mean off
+  over SCALED's 3.431.
+- OL4 (a GUESS): film: the rows shared by size read a mean off
+  over read OH's 4.241.
+- OL5 (a GUESS): film: the rows shared by size leave more
+  point-frames off over 20 degrees than SCALED's 29,506.
+- OL6 (a GUESS): rough: the rows shared by size read a mean off
+  over SCALED's 4.257.
+No cause supposed.
