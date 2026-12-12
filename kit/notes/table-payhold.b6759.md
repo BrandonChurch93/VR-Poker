@@ -2475,3 +2475,31 @@ Tools: kit/notes/b6759/b6977.over.py.txt, b6977.over.out.txt. Nothing is called 
   (`face.shoulders.yaw`); that needs a start, and I ask for none.
 - With the going-over, the breath and that turn, the drawn hand of all 18 steps read is the files' sum
   within 0.1 mm.
+
+### 44.1 (B6996 (1)): the pads sum for Donnie's top up, and for Vince on the film body's file. By sum, no start
+The tool: b6996.pads2.py.txt, the sum of 43.1 made to take the man and the body's file. Run for Vince's rough file it
+gives the lines of b6988.pads.out.txt again, letter for letter (MEASURED, diff).
+DONNIE, public/assets/men/donnie-body.rough.glb, his top up before his call of seed 1987, steps 0 to 5 (ticks 38,868
+to 38,891), beside my print on 0743e0b4 as rows 1 and 2 read it (listed; row 1 with the deepest; row 2 rough):
+- THE PRINT (MEASURED): steps 1, 2, 3: 144, 192, 134 listed; row 1 144 (23.4 mm), 192 (74.1), 127 (124.8); row 2
+  138, 177, 0. Steps 0, 4, 5: 0.
+- (A) THE CLIP'S POSE ALONE and (B) WITH THE GOING-OVER give the same numbers on every step: his idle step 0 and his
+  top up's step 0 are one pose (0.0 mm at the wrist, paper 42.3).
+- With the breath's lift set from the print's hand_R (one number a step: -5.0, -5.0, -4.9, -4.8, -4.6, -4.4 mm): 144,
+  192, 134 listed; row 1 144 (23.4), 192 (74.1), 127 (124.8); row 2 138, 177, 0; the lowest pad 728.6, 677.9, 627.2 mm
+  at 522.6, 555.8, 591.7 mm out, the pinky. All equal to the print.
+- With a plain sine for his breath (5 mm, 3 s; not his by the files): row 1 125 (19.8), 192 (69.9), 127 (120.0); row
+  2 115, 181, 2. His breath is the face's (src/faces/live.ts lines 805 to 811, a start from the night's seed; his
+  man.ts line 594); by file I did not sum it. NOT READ: his breath by the files alone.
+- The clip donnie.action.top-up-his-money.1 has tracks for hand_R and all 15 finger bones of the right hand; 242 pad
+  points (index 47, middle 50, pinky 47, ring 48, thumb 50), as the print counts them.
+- So for Donnie the clip's file alone gives the whole of what the print reads on steps 0 to 5; the going-over adds
+  nothing there.
+VINCE, public/assets/men/vince-body.film.glb, steps 0 to 5 of seed 3's top up (ticks 28,624 to 28,647). No print of
+the film body exists; the rough body's sum of 43.1 stands beside it. 450 pad points (90 a finger) against 229.
+- (A) THE CLIP'S POSE ALONE, steps 1, 2, 3: row 1 79 (7.4 mm), 106 (11.1), 17 (9.6) of 450; row 2 against the film
+  table's file 48, 102, 2. (Rough: 55, 65, 8 of 229; 22, 65, 1.)
+- (B) WITH THE GOING-OVER: row 1 28 (9.0 mm), 122 (15.2), 53 (12.8); row 2 9, 120, 14. (Rough: 15, 77, 31; 5, 75, 6.)
+- Steps 0, 4, 5: row 1 and row 2 read 0 in both. hand_R is the same in both files on all six steps (within 0.1 mm);
+  the lowest pad with the going-over 742.4, 736.8, 739.2 mm (rough 742.6, 737.0, 739.7).
+- The look's turn of the chest is not in either sum.
