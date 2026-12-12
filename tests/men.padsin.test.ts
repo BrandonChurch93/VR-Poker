@@ -5,7 +5,7 @@
 // The pads, the rail and the felt are the helper's own (tests/men.padsin.helpers.ts is its copy with the count added).
 // Nothing is offered.
 import { describe, expect, it } from "vitest";
-import { MEN, measureNight, railFacesAt, seatMen, type PadsPart, type PadsWay, type Tier, type TopUpWay } from "./men.padsin.helpers";
+import { MEN, measureNight, railFacesAt, seatMen, type PadsPart, type PadsWay, type Tier, type TopUpWay, type WayIn } from "./men.padsin.helpers";
 
 const PARTS: readonly PadsPart[] = ["in", "held", "after", "gone", "other"];
 const mm = (x: number): string => (x * 1000).toFixed(1);
@@ -18,11 +18,20 @@ describe("a scratch count (B6914 (1)): the pads against the felt on the ways in 
         const ways: PadsWay[] = [];
         const tops: TopUpWay[] = [];
         const ends: string[] = [];
+        // (B6957 (3)) The wrist's steps, as the helper gathers them: print lines only, nothing counted anew.
+        const stepLines: string[] = [];
+        const wayIns: { seed: number; man: string; tick: number; way: WayIn }[] = [];
         for (const seed of [2, 1987, 3]) {
           const night = await measureNight(seated, "night.first", seed);
           ends.push(`seed ${seed} ${night.over ? "over" : "not over"} at tick ${night.endTick}`);
           ways.push(...(night.padsWays ?? []));
           tops.push(...(night.topUps ?? []));
+          for (const who of MEN) {
+            const list = night.wayIn[who].ways;
+            for (const way of list) wayIns.push({ seed, man: who, tick: Number(/ tick (\d+) /.exec(way.at)?.[1] ?? -1), way });
+            stepLines.push(`STEP ${tier} ${who} seed ${seed}: the wrist's longest step in a tick through push clips, a stack of his on the move, ${mm(night.wristStepMostM[who])} mm (${night.wristStepMostAt[who]}); ways in ${list.length} (first steps unseen ${night.wayIn[who].unseen}), with a step over 57 mm ${list.filter((x) => x.mostM > 0.057).length}, over 60 mm ${list.filter((x) => x.over60 > 0).length}`);
+            for (const x of [...list].sort((p, q) => q.mostM - p.mostM).slice(0, 3)) stepLines.push(`STEP ${tier} ${who} WAY IN, one of the 3 with the longest step: ${x.at}, late ${x.late}: steps in mm ${x.each.map(mm).join(" ")}, on the clip's steps ${x.on.join(" ")}`);
+          }
         }
         console.log(`PADS IN, ${tier}, three whole nights: ${ends.join("; ")}`);
         for (const who of MEN) {
@@ -82,6 +91,11 @@ describe("a scratch count (B6914 (1)): the pads against the felt on the ways in 
           const tu = tops.filter((x) => x.man === who);
           console.log(`TOP UPS ${tier} ${who}: top ups drawn ${tu.length}, ticks ${tu.reduce((a, x) => a + x.ticks, 0)}; with a pad under the felt's top inside the rail: ${tu.filter((x) => x.under > 0).length}, ticks ${tu.reduce((a, x) => a + x.under, 0)}, deepest ${mm(tu.reduce((a, x) => Math.max(a, x.underMostM), 0))} mm, most points ${tu.reduce((a, x) => Math.max(a, x.underPts), 0)}; with a pad under the rail's drawn face: ${tu.filter((x) => x.rail > 0).length}, ticks ${tu.reduce((a, x) => a + x.rail, 0)}, deepest ${mm(tu.reduce((a, x) => Math.max(a, x.railMostM), 0))} mm, most points ${tu.reduce((a, x) => Math.max(a, x.railPts), 0)}`);
           for (const x of tu.filter((y) => y.under > 0 || y.rail > 0).slice(0, 24)) console.log(`TOP UPS ${tier} ${who} ONE: seed ${x.seed} since ${x.since} ${x.clip.replace(/^.*\.action\./, "")}, ${x.ticks} ticks: under the felt ${x.under} ticks${x.under > 0 ? ` (${x.underFirst} to ${x.underLast}), deepest ${mm(x.underMostM)} mm, most points ${x.underPts}` : ""}; under the rail's drawn face ${x.rail} ticks${x.rail > 0 ? ` (${x.railFirst} to ${x.railLast}), deepest ${mm(x.railMostM)} mm, most points ${x.railPts}` : ""}`);
+        }
+        for (const line of stepLines) console.log(line);
+        for (const x of ways.filter((y) => y.heldPay)) {
+          const mine = wayIns.filter((y) => y.seed === x.seed && y.man === x.man && y.tick >= x.since && y.tick <= x.touchAt);
+          console.log(`STEP ${tier} ${x.man} HELD PAYMENT seed ${x.seed} since ${x.since}, touch ${x.touchAt}: ways in found ${mine.length}${mine.map((y) => `; from tick ${y.tick}, late ${y.way.late}, longest ${mm(y.way.mostM)} mm, steps in mm ${y.way.each.map(mm).join(" ")}, on the clip's steps ${y.way.on.join(" ")}`).join("")}`);
         }
         expect(ways.length, "pushes counted").toBeGreaterThan(0);
       } finally {
