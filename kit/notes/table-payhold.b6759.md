@@ -2586,3 +2586,32 @@ hand_R of the sum equals those prints' within 0.1 mm on all 12 steps.
 - More points and deeper than on seed 3 (6, 77, 26; 15.0 mm): his breath stands 3.0 to 4.0 mm lower on these ticks
   (+0.8 to +1.5 mm on seed 3's).
 These are sums, not prints: they call no bar MET and name no red of a row of record.
+
+### 45.2 (B7008 (3)): FORECAST, pushed before the start. ONE start, a cast on the men's builder's scratch trial
+THE BRANCH (MEASURED, ls-remote and one fetch of that branch by name): scratch/men_builder-b7000-corner is at
+8ccf944880a52ed43d1a8f332b662c24c89c3256, as the ruling says. It holds 0743e0b4 and 37c5b713 in its line. I read
+none of his papers or numbers on it; I send him nothing.
+WHAT IS STARTED: one process, `ZZ_SEED=3 ZZ_MAN=Donnie ZZ_FROM=85920 ZZ_TO=85975 timeout 152 npx vitest run
+tests/zz_padpts3.test.ts`, on 8ccf9448 detached and clean with the one untracked probe (b7008.zz_padpts3.test.ts.txt,
+sha256 d1e579b7617fb9fa...: my pad probe with its list taken from 752 to 753 mm, nothing else changed; runner
+b7008.c.sh.txt). Reader b7008.padrow2.py.txt, checked on my print of Donnie's top up of seed 1987 (row 2 138, 177,
+0 as before). No src and no test of his or of record is changed; the probe is taken out after.
+HOW I READ THE TWO PHRASES: "under the table's top" is my ROW 1 (pad points inside the 600 mm edge and under the
+top there: 740.0 mm inside 517 mm, 752.0 mm from 517 to 600 mm). "Under the rail's drawn face" is FACE rail: pad
+points on whose plumb line the built table's rough file has its rail or the rail's tape as the topmost skin, and
+which are under it. Both tick by tick, with ROW 2 (between the skins) beside them and the wrist's step.
+SECONDS: about 122 s (119 s for seed 3 to tick 86,010 by my wrist probe on 37c5b713, twice). BOUND 152 s (1.25
+times). / is at 1,848 MB; no start under 1,640, stop at 1,600.
+WHAT I HAVE OF THESE TICKS: on 37c5b713 (my print of 2:24 AM, the wrist only, no pads) Donnie's "raise" begins at
+85,928 (cut); the wrist stands 742 mm out and goes straight up 55.5 mm a step to 840 mm, then in at 55.0 to 55.4 mm
+a step to tick 85,964; the longest step on 85,932 to 85,964 is 55.5 mm. No pad print of these ticks is in my hand
+on any commit.
+FORECAST
+(a) The start ends of itself, exit 0, inside the bound; / stays over 1,640 MB.
+(b) On 8ccf9448 Donnie's "raise" begins at tick 85,928 and the drawn clip on 85,932 to 85,964 is donnie.action.raise.1.
+(c) The wrist's longest step on ticks 85,932 to 85,964 is at or under 60.0 mm.
+(d) The wrist's places differ from those of 37c5b713 on some tick of 85,932 to 85,964 (a corner moved).
+(e) ROW 1 reads 0 pad points and FACE rail reads 0 on every tick of 85,932 to 85,964. This line stands on the least:
+    I have no pad print here, and on 37c5b713 the wrist rises beside the rim with the hand reaching in.
+If a line falls or the start is ended from outside, I stop there and mail the numbers. One more go at 1.5 times
+the bound (228 s) only if the start ends by its bound alone with no reading (B6892).

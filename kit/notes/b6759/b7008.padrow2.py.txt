@@ -1,0 +1,39 @@
+# padrow2.py <print> <man> <from> <to>: B7008 (3). Reads a zz_padpts3 print tick by tick, on ticks from..to:
+# the wrist's step (hand_R from the tick before, as the print gives it);
+# ROW 1 "under the table's top": pad points inside the 600 mm edge and under the top there (740.0 mm inside 517 mm, 752.0 mm
+#   from 517 to 600 mm), with the deepest;
+# FACE "under the drawn face": pad points on whose plumb line the built table's file (table.rough.glb: felt, rail, tape, table)
+#   has a skin over them, counted apart where the topmost skin there is the rail's or its tape's ("rail") and where it is the
+#   felt's or another ("felt/other"), with the deepest under that topmost skin;
+# ROW 2: of those, the points that are also over the lowest skin on their plumb line (between the skins).
+# The print lists points under 753 mm and inside 602 mm only; a point over 753 mm is under no skin of the table (its highest is
+# the tape, 752.8 mm).
+import sys, re, numpy as np
+NM = ['table.felt', 'table.rail', 'table.rail.tape', 'table.table']; D = np.load('/dev/shm/b6950/table.rough.glb.npz'); k = np.isin(D['names'], NM); T = D['T'][k]; TN = D['names'][k]
+def plumb(x, z):
+    A, B, C = T[:, 0], T[:, 1], T[:, 2]; d = (B[:, 2] - C[:, 2]) * (A[:, 0] - C[:, 0]) + (C[:, 0] - B[:, 0]) * (A[:, 2] - C[:, 2])
+    with np.errstate(divide='ignore', invalid='ignore'):
+        l1 = ((B[:, 2] - C[:, 2]) * (x - C[:, 0]) + (C[:, 0] - B[:, 0]) * (z - C[:, 2])) / d; l2 = ((C[:, 2] - A[:, 2]) * (x - C[:, 0]) + (A[:, 0] - C[:, 0]) * (z - C[:, 2])) / d; l3 = 1 - l1 - l2; ok = (np.abs(d) > 1e-14) & (l1 >= 0) & (l2 >= 0) & (l3 >= 0)
+    return (l1[ok] * A[ok, 1] + l2[ok] * B[ok, 1] + l3[ok] * C[ok, 1]) * 1000, TN[ok]
+man, F, TO = sys.argv[2], int(sys.argv[3]), int(sys.argv[4]); act = {}; rows = []
+for l in open(sys.argv[1]):
+    m = re.match(r'ZZW (\d+) %s (.*?) since (\d+)( cut)? \| drawn (\S+) step (\S+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+) \| step ([-\d.]+)' % man, l)
+    if m: act[int(m.group(1))] = (m.group(2) + (m.group(4) or ''), m.group(5).split('.')[2] if m.group(5).count('.') > 1 else m.group(5), m.group(6), float(m.group(7)), float(m.group(8)), float(m.group(9)), float(m.group(10)))
+    m = re.match(r'ZZV (\d+) points under 753 and inside 602: (\d+) of (\d+) \|(.*)', l)
+    if not m or not F <= int(m.group(1)) <= TO: continue
+    r1 = 0; d1 = 0.0; fr = 0; dr = 0.0; ff = 0; df = 0.0; r2 = 0
+    for p in m.group(4).split(';'):
+        if not p.strip(): continue
+        fg, x, y, z = p.split(); x, y, z = float(x), float(y), float(z); r = np.hypot(x, z); top = 740.0 if r < 517 else 752.0
+        if r < 600 and y < top: r1 += 1; d1 = max(d1, top - y)
+        h, nm = plumb(x / 1000, z / 1000)
+        if len(h) and y < h.max():
+            if 'rail' in nm[int(np.argmax(h))]: fr += 1; dr = max(dr, h.max() - y)
+            else: ff += 1; df = max(df, h.max() - y)
+            if y > h.min(): r2 += 1
+    rows.append((int(m.group(1)), int(m.group(2)), int(m.group(3)), r1, d1, fr, dr, ff, df, r2))
+print('tick | his action | drawn clip step | hand_R flat / over 740 | the wrist\'s step mm | listed (under 753, inside 602) of all | ROW 1 count, deepest | FACE rail count, deepest | FACE felt/other count, deepest | ROW 2')
+for t, n, N, r1, d1, fr, dr, ff, df, r2 in rows:
+    A = act.get(t, ('?', '?', '?', 0, 0, 0, 0)); print('%d | %s | %s %s | %.1f / %+.1f | %.1f | %d of %d | %d, %.1f | %d, %.1f | %d, %.1f | %d' % (t, A[0], A[1], A[2], np.hypot(A[3], A[5]), A[4] - 740, A[6], n, N, r1, d1, fr, dr, ff, df, r2))
+st = [(act[t][6], t) for t, *_ in rows if t in act]
+print('ticks read %d (%d to %d); the wrist\'s longest step %.1f mm on tick %d; ticks with a step over 60.0 mm: %d; ROW 1 over 0 on %d ticks (the most %d, deepest %.1f mm); FACE rail over 0 on %d ticks (the most %d, deepest %.1f mm); FACE felt/other over 0 on %d ticks (the most %d); ROW 2 over 0 on %d ticks (the most %d)' % (len(rows), rows[0][0], rows[-1][0], max(st)[0], max(st)[1], sum(1 for s, _ in st if s > 60.0), sum(1 for x in rows if x[3]), max(x[3] for x in rows), max(x[4] for x in rows), sum(1 for x in rows if x[5]), max(x[5] for x in rows), max(x[6] for x in rows), sum(1 for x in rows if x[7]), max(x[7] for x in rows), sum(1 for x in rows if x[9]), max(x[9] for x in rows)))
