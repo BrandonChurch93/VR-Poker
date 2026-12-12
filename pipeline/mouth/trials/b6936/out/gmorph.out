@@ -1,0 +1,12 @@
+gmorph_b6936.py | the text: sha256 begins 7b7c68caffd05141 (the print's 7b7c68caffd05141): True; the #if lines by vtext_b6931.py's lines (sha 5f19af6c69214874), its characters 1461 to 3645: worked out 118, not 0; lines kept 171
+gmorph_b6936.py |   line 329 (kept): vec4 getMorph( const in int vertexIndex, const in int morphTargetIndex, const in int offset ) {   <-- as the rule's line 1
+gmorph_b6936.py |   line 330 (kept): int texelIndex = vertexIndex * MORPHTARGETS_TEXTURE_STRIDE + offset;   <-- as the rule's line 2
+gmorph_b6936.py |   line 331 (kept): int y = texelIndex / morphTargetsTextureSize.x;   <-- as the rule's line 3
+gmorph_b6936.py |   line 332 (kept): int x = texelIndex - y * morphTargetsTextureSize.x;   <-- as the rule's line 4
+gmorph_b6936.py |   line 333 (kept): ivec3 morphUV = ivec3( x, y, morphTargetIndex );   <-- as the rule's line 5
+gmorph_b6936.py |   line 334 (kept): return texelFetch( morphTargetsTexture, morphUV, 0 );   <-- as the rule's line 6
+gmorph_b6936.py |   line 335 (kept): }   <-- as the rule's line 7
+gmorph_b6936.py | (G2) lines 329 to 335 as the seven of the rule: 7 of 7; all seven kept by the #if lines: True; forecast 7 of 7: HELD
+gmorph_b6936.py | other kept lines that name getMorph, the texture, its size, the stride or the count: 5: 325: uniform float morphTargetInfluences[ MORPHTARGETS_COUNT ]; | 327: uniform sampler2DArray morphTargetsTexture; | 328: uniform ivec2 morphTargetsTextureSize; | 580: for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) { | 581: if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ];
+gmorph_b6936.py | (G3) the text's MORPHTARGETS_TEXTURE_STRIDE: 1; MORPHTARGETS_COUNT: 68; the print's morphTargetsTextureSize: [7439, 1]; the head's points drawn: 7439; shape weights in the print: 68; shape lists of the geometry: {'position': 68}: HELD
+gmorph_b6936.py | (G4) for every point v and offset 0, the texel fetched: (v, 0) of layer morphTargetIndex at 7439 of 7439; outside the texture 0; the first other: None; differences named between getMorph and the lay's sum: 0; forecast 7439 of 7439 and 0: HELD
