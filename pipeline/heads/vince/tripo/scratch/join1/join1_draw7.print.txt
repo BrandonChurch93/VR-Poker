@@ -1,0 +1,26 @@
+join1_draw7.sh the laugh, the made file | BEFORE 10:52:52 PM MT | root free 2192 MB (no draw under 1,640); shm free 3649 MB; mem avail 6874 MB
+head given: /dev/shm/join1/pair/578e6037997cba5d145247d93102f5b1e9e637d2765417de5fd7631f5744eb76.vince-head.film.seven.glb | 9989532 B | blob 44e38c721d687be691453671d3bbab118797135d | the standing head in the clone: blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the export: lights.ts 100e9233f64047534d45888269ca2980d3b27735, the drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3
+   the fourth draw's print (/dev/shm/join1/join1_draw.film_standing.print.txt, blob a8652746dc314796809291e147e2f7a255fe9fbb) names the clone's standing head, the export's light and the drawer as they read now: YES
+   the standing still /dev/shm/join1/S_film/vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4: as the fourth draw's print names it: YES
+   the drawer's command of the fourth draw (join1_draw2.sh, blob 5a344c0c7475e946a86c9b0a506b6fe79aad8b76), 269 letters, and this draw's are the same letter for letter: YES
+   the command: node pipeline/mouth/proofb29f.mjs --man Vince --tiers film --cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70' --views close,seat --faces laugh --line C6.21 --ticks 18,60,70 --head "$HEADF" --preset hand.before-draw --w 1280 --h 720 --out
+draw exit 0 in 268 s (124 would be the stop at 900 s); memory's low while it ran: 4444 MB; the log's lines without WARN: 7 (all of them follow, each cut at 220 letters)
+fatal: not a git repository (or any of the parent directories): .git
+/dev/shm/join1/M_laugh/vince_film_close_laugh_t18.png
+/dev/shm/join1/M_laugh/vince_film_close_laugh_t60.png
+/dev/shm/join1/M_laugh/vince_film_close_laugh_t70.png
+/dev/shm/join1/M_laugh/vince_film_seat_laugh_t18.png
+/dev/shm/join1/M_laugh/vince_film_seat_laugh_t60.png
+/dev/shm/join1/M_laugh/vince_film_seat_laugh_t70.png
+   stills in /dev/shm/join1/M_laugh: 6
+   vince_film_close_laugh_t18.png 999290 B | LEFT UNREAD (the order reads one still): not compared
+   vince_film_close_laugh_t60.png 997698 B | LEFT UNREAD (the order reads one still): not compared
+   vince_film_close_laugh_t70.png 994072 B | LEFT UNREAD (the order reads one still): not compared
+   vince_film_seat_laugh_t18.png 1254831 B | LEFT UNREAD (the order reads one still): not compared
+   vince_film_seat_laugh_t60.png 1248765 B sha256 3ec09d15e8856e4e89625a5929a0ed6da5fd0128d46870a76c16a4050b6c8ba7 | the fourth draw's still 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | THE SAME BYTES: NO
+   vince_film_seat_laugh_t70.png 1252442 B | LEFT UNREAD (the order reads one still): not compared
+   weights.jsonl: the ticks, the action, the line and the weights laid are the fourth draw's own, every line (24 words read): YES
+   ticks.jsonl: the ticks, the action, the line and the weights laid are the fourth draw's own, every line (18 words read): YES
+   the made draw's line of vince_film_seat_laugh_t60.png: "tick":1260 "lineId":"C6.21" "action":"laugh" "shapes":{"eyeBlinkLeft":0.0572,"eyeLookDownLeft":0.0958,"eyeLookInLeft":0.1389,"eyeSquintLeft":0.57,"eyeBlinkRight":0.0572,"eyeLookDownRight":0.0958,"eyeLookInRight":0.0302,"eyeSquintRight":0.57,"jawOpen":0.36,"mouthSmileLeft":1,"mouthSmileRight":1,"mouthStretchLeft":0.45,"mouthStretchRight":0.45,"mouthLowerDownLeft":0.2,"mouthLowerDownRight":0.2,"mouthUpperUpLeft":0.14,"mouthUpperUpRight":0.14,"browInnerUp":0.9,"cheekSquintLeft":0.5,"cheekSquintRight":0.5,"noseSneerLeft":0.11,"noseSneerRight":0.11} 
+after: the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | the standing head in the clone 4bcaaff2541e780a61e9c549424e8c0e0a355568 | the made file 44e38c721d687be691453671d3bbab118797135d | browsers left: 0
+AFTER 10:57:21 PM MT: root free 2192 MB; shm free 3643 MB; mem avail 6841 MB
