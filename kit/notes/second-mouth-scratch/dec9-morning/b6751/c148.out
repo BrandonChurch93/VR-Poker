@@ -1,0 +1,5 @@
+/tmp/wtJ: HEAD 4afd7ee6e6d6d15bd2852c9ee32ed0d05734e402 (HEAD); hangs on /home/user/workspace/vr-poker/.git; status lines 0; remote branches of the main clone that hold HEAD: 114; node_modules: a link to /tmp/wt26/node_modules
+/tmp/wtJ largest top entries, MB: audio 579; references 309; public 209; kit 40; pipeline 32; out 25; 
+/tmp/wt26: HEAD fafa093e6c8acfe7cecd7d5a81097c37b58fb138 (HEAD); hangs on /home/user/workspace/vr-poker/.git; status lines 8353; remote branches of the main clone that hold HEAD: 14; node_modules: a folder
+/tmp/wt26 largest top entries, MB: node_modules 358; references 309; pipeline 64; kit 33; out 28; tests 12; 
+(0 lines left out of 4; limit 8)

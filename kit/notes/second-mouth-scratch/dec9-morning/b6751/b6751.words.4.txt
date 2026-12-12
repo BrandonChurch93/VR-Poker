@@ -1,0 +1,16 @@
+B6751 WORDS 4, the second mouth's builder, written before one more read. Clock read 9:23:40 PM MT Dec 11 (TZ=America/Boise date).
+
+WHAT CAME OF WORDS 3 (c149.out, c149.2.out, c148.out)
+ K1 held as to the face and not as to the size: bk1's report has mouthStretchLeft in keep_in_head's first record (1 point, 2.0 mm); the
+ base's has no such face. But row 12177's step is off by 7.605 mm, not 2.0. K2 held (eb1's two records are the base's, 0 faces off).
+ J4 held: wtJ hangs on the main clone, HEAD 4afd7ee6, status lines 0; its node_modules is a link to /tmp/wt26/node_modules.
+
+READ: c118.py on bcbbbe7c:pipeline/mouth/flesh.py lines 68 to 86 (sweep_faces): the weight each face is swept at.
+ flesh.py 295 lays move / lead_w into the leading shape. 2.0 / 7.605 = 0.263.
+ FORECAST K3: a single shape's face is swept at a weight under 1, so that 2.0 mm at the swept weight is 7.6 mm at weight 1. One in three.
+ If not: the rest of the 7.605 mm is UNKNOWN by name; fit_mouth.py 1075 on is not read.
+
+By file only. No run. One process at a time.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
