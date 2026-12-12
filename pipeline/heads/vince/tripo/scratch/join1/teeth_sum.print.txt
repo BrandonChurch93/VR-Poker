@@ -1,0 +1,49 @@
+capped: root 2181 MB, /dev/shm 3454 MB, memory 6680 MB free, 11:14:31 AM
+teeth_sum.py | the bound 30 s | root free at the start: 2180 MB (no run under 1,640 MB), /dev/shm 3453 MB
+   the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the upper teeth (teeth_upper = 1): 818 triangles, 441 points
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the upper teeth (teeth_upper = 1): 2462 triangles, 1263 points
+######## (a) THE BOXES of the upper teeth's points, mm, the file's own frame (x, y, z)
+   rest, rough: least (-51.293, -110.813, -43.084) | greatest (49.158, -75.227, 51.613) | middle (-1.067, -93.020, 4.265) | size (100.451, 35.586, 94.696)
+   rest, film: least (-51.621, -111.291, -43.978) | greatest (49.189, -75.236, 53.175) | middle (-1.216, -93.263, 4.599) | size (100.810, 36.054, 97.153)
+   rest, rough minus film: least (0.329, 0.477, 0.894) | greatest (-0.031, 0.009, -1.563) | middle (0.149, 0.243, -0.334) | size (-0.360, -0.468, -2.457)
+   own10, rough: least (-51.293, -110.813, -43.084) | greatest (49.158, -75.227, 51.613) | middle (-1.067, -93.020, 4.265) | size (100.451, 35.586, 94.696)
+   own10, film: least (-51.621, -111.291, -43.978) | greatest (49.189, -75.236, 53.175) | middle (-1.216, -93.263, 4.599) | size (100.810, 36.054, 97.153)
+   own10, rough minus film: least (0.329, 0.477, 0.894) | greatest (-0.031, 0.009, -1.563) | middle (0.149, 0.243, -0.334) | size (-0.360, -0.468, -2.457)
+   the largest move of a point of the rough's upper teeth over the 11 tenths against rest: 2.2216 mm
+   the largest move of a point of the film's upper teeth over the 11 tenths against rest: 0.0000 mm
+######## (b) THE SURFACES at rest: from each point of one tier's upper teeth to the nearest place on the other tier's upper teeth
+   as the files hold them: from the rough's 441 points to the film's surface: mean 0.452, median 0.315, the 95th of 100 1.404, the greatest 2.679 mm | the mean of the lines to the nearest places (-0.015, 0.065, 0.018) mm
+   as the files hold them: from the film's 1263 points to the rough's surface: mean 0.549, median 0.364, the 95th of 100 1.605, the greatest 5.186 mm | the mean of the lines to the nearest places (0.021, -0.028, -0.079) mm
+   THE BEST MOVE of the rough's upper teeth onto the film's (a move only, 10 rounds): (-0.033, 0.214, 0.029) mm, 0.218 mm long | the last round's own step would be 0.0012 mm
+   after the best move: from the rough's points to the film's surface: mean 0.453, median 0.346, the 95th of 100 1.340, the greatest 2.735 mm
+   after the best move: from the film's points to the rough's surface: mean 0.539, median 0.354, the 95th of 100 1.645, the greatest 5.280 mm
+   8.9 s
+######## (c) THE LINES: the row's lines against each tier's upper teeth as the face poses them; 143 lines a set (11 poses, 13 places)
+   the rough's toothpick, at the file's ring: lines 143 | meet the rough's upper teeth 32, the film's 53 | both 28, the film's alone 25, the rough's alone 4, neither 86
+      both: the first meeting's distance from the place, film minus rough: mean 2.041, least -0.156, greatest 3.045 mm
+      the film's alone: how far the rough's upper teeth lie from the line: mean 2.445, least 0.305, greatest 8.297 mm | which way from the line, mean (-1.453, 0.213, -0.069) mm
+      the rough's alone: how far the film's upper teeth lie from the line: mean 0.555, least 0.069, greatest 0.795 mm | which way from the line, mean (0.420, 0.348, 0.015) mm
+      neither: how far the rough's lie from the line: mean 5.749, least 1.175, greatest 10.143 mm | the film's: mean 3.365, least 0.165, greatest 7.362 mm | which way, mean: the rough's (-1.309, 4.445, -0.126) mm, the film's (-0.110, 2.569, -0.045) mm
+   the rough's toothpick, at 1.05 mm: lines 143 | meet the rough's upper teeth 34, the film's 53 | both 32, the film's alone 21, the rough's alone 2, neither 88
+      both: the first meeting's distance from the place, film minus rough: mean 2.116, least 0.018, greatest 3.061 mm
+      the film's alone: how far the rough's upper teeth lie from the line: mean 2.780, least 0.404, greatest 7.514 mm | which way from the line, mean (-1.266, -0.007, -0.058) mm
+      the rough's alone: how far the film's upper teeth lie from the line: mean 0.443, least 0.288, greatest 0.598 mm | which way from the line, mean (0.382, -0.224, 0.018) mm
+      neither: how far the rough's lie from the line: mean 5.610, least 1.882, greatest 9.199 mm | the film's: mean 3.246, least 0.162, greatest 6.667 mm | which way, mean: the rough's (-1.435, 4.127, -0.129) mm, the film's (0.023, 2.445, -0.037) mm
+   the film's toothpick, at the file's ring: lines 143 | meet the rough's upper teeth 56, the film's 80 | both 53, the film's alone 27, the rough's alone 3, neither 60
+      both: the first meeting's distance from the place, film minus rough: mean 1.927, least -1.281, greatest 3.222 mm
+      the film's alone: how far the rough's upper teeth lie from the line: mean 2.212, least 0.701, greatest 8.632 mm | which way from the line, mean (-0.323, 0.771, -0.023) mm
+      the rough's alone: how far the film's upper teeth lie from the line: mean 0.508, least 0.357, greatest 0.663 mm | which way from the line, mean (0.094, -0.034, 0.004) mm
+      neither: how far the rough's lie from the line: mean 4.965, least 1.909, greatest 8.009 mm | the film's: mean 2.500, least 0.368, greatest 5.366 mm | which way, mean: the rough's (-1.019, 4.209, -0.108) mm, the film's (-0.128, 2.173, -0.037) mm
+   the film's toothpick, at 1.05 mm: lines 143 | meet the rough's upper teeth 54, the film's 83 | both 54, the film's alone 29, the rough's alone 0, neither 60
+      both: the first meeting's distance from the place, film minus rough: mean 1.882, least -0.984, greatest 3.201 mm
+      the film's alone: how far the rough's upper teeth lie from the line: mean 1.773, least 0.234, greatest 7.643 mm | which way from the line, mean (-0.620, 0.687, -0.038) mm
+      the rough's alone: how far the film's upper teeth lie from the line: none | which way from the line, mean none mm
+      neither: how far the rough's lie from the line: mean 4.869, least 1.855, greatest 7.328 mm | the film's: mean 2.320, least 0.449, greatest 4.724 mm | which way, mean: the rough's (-0.749, 4.092, -0.093) mm, the film's (-0.159, 2.079, -0.037) mm
+   by pose, the rough's toothpick at 1.05 mm, lines of 13 that meet the upper teeth, own00 to own10: the rough's 0,8,13,10,3,0,0,0,0,0,0 | the film's 3,9,13,13,10,5,0,0,0,0,0
+   by pose, the film's toothpick at 1.05 mm, lines of 13 that meet the upper teeth, own00 to own10: the rough's 5,13,13,13,8,2,0,0,0,0,0 | the film's 9,13,13,13,13,13,8,1,0,0,0
+T1 (the control, a tier's own toothpick and its own upper teeth, as kinds_sum.print.txt: rough 32 and 34, film 80 and 83): rough 32 and 34, film 80 and 83 : HELD
+T2 (the upper teeth do not move with the laugh: under 0.01 mm on both tiers): rough 2.2216 mm, film 0.0000 mm : FELL
+T3 (the film's box's least y lies 1.0 mm or more under the rough's at rest): the rough's least y minus the film's 0.477 mm : FELL
+T4 (after the best move the mean from the rough's points falls under half of the mean before): before 0.452 mm, after 0.453 mm, the share 1.00 : FELL
+T5 (the bound 30 s; 3 to 12 s expected): 9.7 s : HELD | root free at the end: 2180 MB
+capped: exit 0
