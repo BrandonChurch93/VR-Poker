@@ -30,3 +30,13 @@ ante, bet, call or raise:
    stamped by "top up", drawn alone or as the world has it, the world's end 32 to 43 ticks after the
    stamp's first tick. If these four read so, that is a second road for his "in the pot" numbers on them.
 7. If a giver reads false, or the night ends early, the print says so and the read is not taken.
+
+## Set right before the run (the tool changed after the first push; this is the one that runs)
+
+- The sound's list is read first (`readTheList`), as the page reads it and as tests/table.loosesteps does.
+- Seed 1987 is read first, then seed 2 (three of the four payments are on 1987; the tool stops at 240 s).
+- The first tick a stack is drawn riding and the first tick it is drawn going are read from the table's own
+  `drawnOnMove`, beside the touch and the let go of the steps; the gap is given for those drawn by steps
+  and for those drawn alone apart.
+- The forecasts above stand as written; "before the touch" in 5 is read as "at or before the first tick
+  drawn riding".

@@ -85,18 +85,19 @@ const sceneOf = async () => {
 };
 
 const PUSH = new Set(["ante", "bet", "call", "raise"]);
-const NIGHTS = String(process.env.ZZ_NIGHTS ?? "2:200000,1987:200000").split(",").filter(Boolean).map((s) => ({ seed: Number(s.split(":")[0]), to: Number(s.split(":")[1]) }));
+const NIGHTS = String(process.env.ZZ_NIGHTS ?? "1987:200000,2:200000").split(",").filter(Boolean).map((s) => ({ seed: Number(s.split(":")[0]), to: Number(s.split(":")[1]) }));
 /** The tool stops itself after this many seconds on the clock and says so. */
 const STOP_S = Number(process.env.ZZ_STOP_S ?? 240);
-interface Rec { seed: number; id: string; seat: string; kind: string; first: number; nth: number; of: number; fromHand: boolean; action: string; since: number; known: number; touch: number; letGo: number; alone: boolean; how: string; worldEnd: number; drawnEnd: number; rode: number; hidden: number; }
+interface Rec { seed: number; id: string; seat: string; kind: string; first: number; nth: number; of: number; fromHand: boolean; action: string; since: number; known: number; touch: number; letGo: number; alone: boolean; how: string; worldEnd: number; drawnEnd: number; rode: number; hidden: number; rides0: number; goes0: number; }
 
 describe("zz gap", () => {
   it("the world's end and the drawn end of every stack a man's hand pushes, whole nights", async () => {
     const began = Date.now();
+    const read = await readTheList(); // the sound's list read first, as the page reads it and as tests/table.loosesteps does
     const scene = await sceneOf();
     try {
       const out: string[] = [];
-      out.push(`ZZG givers: ${MEN.map((m) => `${m} ${hasGiver(m)}`).join(", ")}`);
+      out.push(`ZZG givers: ${MEN.map((m) => `${m} ${hasGiver(m)}`).join(", ")}; the list: ${read.timed} (${read.said})`);
       const all: Rec[] = [];
       let stopped = "";
       for (const night of NIGHTS) {
@@ -113,7 +114,7 @@ describe("zz gap", () => {
             let r = open.get(key);
             if (!r) {
               if (Number(t.data.mvFirst) < tick - 1) continue; // a stamp already seen and closed
-              r = { seed: night.seed, id: t.id, seat: String(t.data.mvSeat), kind: String(t.data.mvKind), first: Number(t.data.mvFirst), nth: Number(t.data.mvNth), of: Number(t.data.mvOf), fromHand: t.data.mvFromHand === true, action: "", since: -1, known: -1, touch: -1, letGo: -1, alone: false, how: "", worldEnd: -1, drawnEnd: -1, rode: 0, hidden: 0 };
+              r = { seed: night.seed, id: t.id, seat: String(t.data.mvSeat), kind: String(t.data.mvKind), first: Number(t.data.mvFirst), nth: Number(t.data.mvNth), of: Number(t.data.mvOf), fromHand: t.data.mvFromHand === true, action: "", since: -1, known: -1, touch: -1, letGo: -1, alone: false, how: "", worldEnd: -1, drawnEnd: -1, rode: 0, hidden: 0, rides0: -1, goes0: -1 };
               open.set(key, r);
               all.push(r);
             }
@@ -129,7 +130,8 @@ describe("zz gap", () => {
             }
             const d = drawnOnMove(world, t, tick);
             if (d === null || d.part === "landed") { r.drawnEnd = tick; continue; }
-            if (d.part === "rides") r.rode++;
+            if (d.part === "rides") { r.rode++; if (r.rides0 < 0) r.rides0 = tick; }
+            if (d.part === "goes" && r.goes0 < 0) r.goes0 = tick;
             if (d.hidden) r.hidden++;
           }
           if (open.size > 400) for (const [k, r] of open) if (r.worldEnd >= 0 && r.drawnEnd >= 0) open.delete(k);
@@ -137,15 +139,18 @@ describe("zz gap", () => {
         out.push(`ZZG END seed ${night.seed} tick ${world.tick}; over ${world.game.over}; ${((Date.now() - began) / 1000).toFixed(0)} s on the clock`);
         if (stopped) { out.push(`ZZG ${stopped}`); break; }
       }
-      for (const r of all) out.push(`ZZM seed ${r.seed} ${r.id} ${r.seat} ${r.kind} ${r.nth + 1}/${r.of} first ${r.first} by "${r.action}" since ${r.since} known ${r.known} ${r.how}${r.fromHand ? " fromHand" : ""} touch ${r.touch < 0 ? "-" : r.touch - r.first} letGo ${r.letGo < 0 ? "-" : r.letGo - r.first} worldEnd ${r.worldEnd < 0 ? "-" : r.worldEnd - r.first} drawnEnd ${r.drawnEnd < 0 ? "-" : r.drawnEnd - r.first} gap ${r.worldEnd < 0 || r.drawnEnd < 0 ? "-" : r.drawnEnd - r.worldEnd} rode ${r.rode} hidden ${r.hidden}`);
+      for (const r of all) out.push(`ZZM seed ${r.seed} ${r.id} ${r.seat} ${r.kind} ${r.nth + 1}/${r.of} first ${r.first} by "${r.action}" since ${r.since} known ${r.known} ${r.how}${r.fromHand ? " fromHand" : ""} touch ${r.touch < 0 ? "-" : r.touch - r.first} letGo ${r.letGo < 0 ? "-" : r.letGo - r.first} drawn rides from ${r.rides0 < 0 ? "-" : r.rides0 - r.first} goes from ${r.goes0 < 0 ? "-" : r.goes0 - r.first} worldEnd ${r.worldEnd < 0 ? "-" : r.worldEnd - r.first} drawnEnd ${r.drawnEnd < 0 ? "-" : r.drawnEnd - r.first} gap ${r.worldEnd < 0 || r.drawnEnd < 0 ? "-" : r.drawnEnd - r.worldEnd} rode ${r.rode} hidden ${r.hidden}`);
       const med = (a: number[]) => (a.length ? [...a].sort((x, y) => x - y)[Math.floor(a.length / 2)]! : NaN);
       const line = (name: string, rs: Rec[]) => {
         const whole = rs.filter((r) => r.worldEnd >= 0 && r.drawnEnd >= 0);
-        const gaps = whole.map((r) => r.drawnEnd - r.worldEnd);
         const steps = whole.filter((r) => r.how === "steps");
-        const before = steps.filter((r) => r.worldEnd < r.touch);
-        const by = before.map((r) => r.touch - r.worldEnd);
-        out.push(`ZZS ${name}: stacks ${rs.length}, both ends read ${whole.length}; drawn by steps ${rs.filter((r) => r.how === "steps").length}, alone ${rs.filter((r) => r.how === "alone").length}, as the world has it ${rs.filter((r) => r.how === "world").length}, action never written ${rs.filter((r) => r.how === "").length}; made at his hand ${rs.filter((r) => r.fromHand).length}; gap (drawn end less world's end, ticks) least ${gaps.length ? Math.min(...gaps) : "-"} middle ${med(gaps)} most ${gaps.length ? Math.max(...gaps) : "-"}; of those by steps the world's end is before the touch on ${before.length} of ${steps.length}${by.length ? `, by ${Math.min(...by)} to ${Math.max(...by)} ticks (middle ${med(by)})` : ""}`);
+        const gaps = steps.map((r) => r.drawnEnd - r.worldEnd);
+        const lone = whole.filter((r) => r.how === "alone").map((r) => r.drawnEnd - r.worldEnd);
+        const rodeAt = steps.filter((r) => r.rides0 >= 0);
+        const before = rodeAt.filter((r) => r.worldEnd <= r.rides0);
+        const by = before.map((r) => r.rides0 - r.worldEnd);
+        const span = (a: number[]) => (a.length ? `least ${Math.min(...a)} middle ${med(a)} most ${Math.max(...a)}` : "none");
+        out.push(`ZZS ${name}: stacks ${rs.length}, both ends read ${whole.length}; drawn by steps ${rs.filter((r) => r.how === "steps").length}, alone ${rs.filter((r) => r.how === "alone").length}, as the world has it ${rs.filter((r) => r.how === "world").length}, action never written ${rs.filter((r) => r.how === "").length}; made at his hand ${rs.filter((r) => r.fromHand).length}; gap (drawn end less world's end, ticks) of those by steps: ${span(gaps)}; of those alone: ${span(lone)}; world's end after the stamp's first tick: ${span(whole.map((r) => r.worldEnd - r.first))}; of those by steps that rode, the world's end is at or before the first tick drawn riding on ${before.length} of ${rodeAt.length}${by.length ? `, by ${span(by)} ticks` : ""}`);
       };
       for (const seed of [...new Set(all.map((r) => r.seed))]) {
         for (const seat of MEN) line(`seed ${seed} ${seat}`, all.filter((r) => r.seed === seed && r.seat === seat));
@@ -156,6 +161,7 @@ describe("zz gap", () => {
       for (const l of out.filter((l) => !l.startsWith("ZZM"))) console.log(l);
     } finally {
       scene.dispose();
+      (read as { restore?: () => void }).restore?.();
     }
   }, 290000);
 });
