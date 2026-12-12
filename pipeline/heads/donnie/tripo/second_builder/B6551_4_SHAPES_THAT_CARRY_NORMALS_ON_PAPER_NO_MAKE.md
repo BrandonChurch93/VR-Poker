@@ -8926,3 +8926,24 @@ row too. MW1, MW2, MW3 HELD. Read against his records: none
 holds a count of further-off point-frames. Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 566 cells, 129 not held, 5 not judged.
+
+### Forecast MX, written 2:06 AM MT Dec 12, before the run
+
+By sum on paper, film ecafd11e, TIER film, NOT FITTED; NO frame
+read; my reader shaded_normal_under_a_face_if_named_shapes_
+carried_rows_by_sum_no_file_made.py (45b5fd76c, unchanged); run
+script /dev/shm/s1/mx.sh. NO head file made, no draw. ONE face:
+mouthFrownRight at byte 136, noseSneerRight at 84,
+mouthPressRight at 17 (read MW's mean bytes at the Right three's
+further off, to the whole byte; a face of my own making, held by
+no line file that I have read). Rows in memory on: none; all
+three; each one alone; mouthFrownRight with noseSneerRight. Mean
+off in the lips' box.
+
+- MX1 (a GUESS): with rows on all three the mean off is over the
+  mean off with no rows.
+- MX2 (a GUESS): rows on mouthFrownRight alone read a mean off
+  over rows on noseSneerRight alone.
+- MX3 (a GUESS): rows on mouthFrownRight with noseSneerRight
+  read within 0.5 degrees of rows on all three.
+No cause supposed.
