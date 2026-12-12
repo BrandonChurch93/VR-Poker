@@ -3291,3 +3291,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   new reader; run script /dev/shm/s1/oh.sh, log
   /dev/shm/s1/oh.log; bound 10 minutes. If this note is the
   last, read oh.log for "bound-or-end".
+
+## Note of 8:17 AM MT Dec 12
+
+- Read OH (item 216; /dev/shm/s1/oh.sh; under 1 minute inside a
+  bound of 10; reader 8a8cc43aa): every frame of Donnie's 16
+  sound and 3 cue files (2,551 frames, as written) under read
+  OF's rows. IT QUALIFIES OF AND OG: mean off SCALED / by size /
+  evenly: film 3.431 / 4.241 / 4.136; rough 4.257 / 5.909 /
+  5.519; over 20 degrees film 29,506 / 42,974 / 35,594. OH2 to
+  OH6 fell. Tally 754 cells, 174 not held, 5 not judged.
+- Sums in memory; no weight, row, way or set is picked or
+  offered. No start is running. This read is not yet mailed.

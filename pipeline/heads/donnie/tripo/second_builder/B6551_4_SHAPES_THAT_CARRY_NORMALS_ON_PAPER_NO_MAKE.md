@@ -11927,3 +11927,66 @@ way or set is picked or offered.
 - OH6 (a GUESS): rough: the mean off under the rows shared by
   size is under SCALED's.
 No cause supposed.
+
+### Read OH, written 8:17 AM MT Dec 12 (run 8:16 AM by its log)
+
+By sum over EVERY frame of Donnie's face files of kind sound and
+kind cue, NOT FITTED, NO head file made, NO draw (reader
+8a8cc43aa, a new file of mine; two records b6437/b6945_the_off_
+over_every_frame_of_his_sound_and_cue_files_under_rows_that_
+share_out_his_laughs_peaks_remainder_two_ways_beside_rows_
+scaled_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_
+0743e0b4e.json).
+ONE start, inside its bound of 10 minutes (under 1 by its log);
+disk / at its start 2,972 MB. Heads read back: ecafd11e 0ede6f9a
+13409779. 19 files read (16 sound, 3 cue), 2,551 frames; each
+frame's weights as the file writes them, jawOpen as written; the
+live laugh of src/faces/live.ts, adds of rest and eases NOT
+laid: the files' frames, not the faces the page shows.
+THIS QUALIFIES READS OF AND OG AND MY MAIL OF 8:14 AM: over
+these frames the rows that carry his laugh's peak's remainder
+read WORSE than SCALED on every count but none.
+Film ecafd11e, TIER film, the lips' box, 2,062 frames that move
+it, 1,588,931 moved point-frames; SCALED / shared by size /
+shared evenly:
+- mean off 3.431 / 4.241 / 4.136 (no rows 12.531);
+- off over 10 degrees 89,182 / 120,043 / 130,029 (no rows
+  655,658);
+- off over 20 degrees 29,506 / 42,974 / 35,594 (no rows
+  223,803);
+- further off than under no rows by over 10 degrees 4,221 /
+  5,383 / 4,498;
+- nearer by over 10 degrees 465,410 / 404,878 / 401,444.
+Rough 0ede6f9a, TIER rough, the lips' box, 2,005 frames that
+move it, 883,213 moved point-frames:
+- mean off 4.257 / 5.909 / 5.519 (no rows 13.327);
+- off over 10 degrees 74,435 / 100,259 / 105,955 (no rows
+  432,167);
+- off over 20 degrees 27,971 / 46,340 / 43,192 (no rows
+  130,546);
+- further off by over 10 degrees 7,011 / 9,546 / 10,717;
+- nearer by over 10 degrees 285,739 / 250,074 / 251,574.
+At the face itself, as read OF: film 799 points, SCALED 11.52,
+both ways 0.05; rough 444, 16.5, 0.02. mouthLowerDownLeft and
+mouthLowerDownRight stand in no frame read here.
+OH1 HELD (19; 16; 3; 2,551; 799; 11.52; 0.05; 444; 16.5; 0.02).
+OH2 FELL (4.241 over 3.431). OH3 FELL (42,974 over 29,506). OH4
+FELL (5,383 over 4,221). OH5 FELL (4.241 less 4.136 is 0.105).
+OH6 FELL (5.909 over 4.257).
+So by sum alone the rows fitted to his laugh's peak read: at the
+peak 0.05 by their make; at the peak's weights times 0.25, 0.5,
+0.75 under 5 (read OG); over the lines' frames beside SCALED
+within 0.05 on film and less on rough (read OF); and over the
+sound and cue files' frames MORE than SCALED by 0.7 to 0.8
+degrees on film and 1.3 to 1.7 on rough, with more point-frames
+over 10 and over 20 degrees. In these files the laugh's shapes
+stand in other ratios than at the peak (by a look of mine by
+file: greatest weights jawOpen 115, mouthSmile 204, cheekSquint
+255 of 255 in C10.r01 and F1.32, and no mouthLowerDown in any).
+Sums in memory; no file holds them; nothing here is a fit of a
+head, a draw or a px; no plan of a mend; no weight, row, way or
+set is picked or offered.
+Read against his records: none holds these (rg at read NS for
+the keys furtherOff outside my folder: 0 files). Why: NOT READ.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 754 cells, 174 not held, 5 not judged.
