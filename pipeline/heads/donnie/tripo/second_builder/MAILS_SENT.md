@@ -86,7 +86,7 @@ Nothing built. Disk 2625 MB. Tip cbc02ab15, then this record.
 Next mail 5:35 PM.
 ```
 
-## Mail to /root, 5:19 PM MT Dec 11, 148 words, answers B6609, written before sending
+## Mail to /root, 5:19 PM MT Dec 11, 148 words, answers B6609, SENT
 
 ```
 5:19 PM MT. Forecasts: 59 of 213 cells fell.

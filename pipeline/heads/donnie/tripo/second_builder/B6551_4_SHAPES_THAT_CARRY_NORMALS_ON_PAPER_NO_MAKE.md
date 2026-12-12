@@ -2160,3 +2160,24 @@ paper; nothing in his records bears on it.
   a record holds as another number; 3,144 is the forecast that
   fell, named so.
 Forecasts in all: 213 cells, 59 not held, 2 not judged.
+
+## The scratch file at other faces, by his reader: FORECAST (5:20 PM MT)
+
+His reader shape_normals.py, not changed, on the scratch file
+13409779 (NOT FITTED; not made again; no draw), the lips' box,
+at five faces. The numbers with no rows are the sum's records
+b6437/b6551_shaded_normal_by_sum_his_peak_no_rows.json (717 of
+799 in the box; 3,898 of 9,637) and ..._blink_no_rows.json (720
+of 1,408; none in the box). Forecast:
+- HP1: his laugh's peak (its 10 shapes at that record's
+  weights): the lips' box 300 to 400 of 799 over 10 degrees off.
+- HP2: there, all of the head = 3,898 less (717 less HP1's
+  count), to the point: rows by the box change nothing outside.
+- BL1: the blink's pair at 1: 720 of 1,408 over 10 degrees; the
+  box 0 of 0. The scratch holds no row for the pair.
+- JO1: jawOpen alone at 1: the box 0 points over 5 degrees off
+  (one shape at 1 is the face its rows were read at).
+- JO2: jawOpen alone at 0.6: the box 1 to 150 points over 10
+  degrees off (a normal does not turn by a straight line).
+- SP1: the smile's pair alone at 1: the box under 40 points
+  over 10 degrees off.
