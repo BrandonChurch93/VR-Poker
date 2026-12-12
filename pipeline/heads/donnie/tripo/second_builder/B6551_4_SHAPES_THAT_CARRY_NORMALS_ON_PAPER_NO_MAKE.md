@@ -6837,3 +6837,22 @@ faces), lips' box, summed over the frames:
   frames with a viseme (140,870 further-off point-frames) are NOT
   READ with the frown pair given rows. Why: NOT READ.
 - Tally: 458 cells, 108 not held, 4 not judged.
+
+### Forecast LX, written 10:32 PM MT before one run by sum
+
+A NEW reader of mine, every_frame_that_moves_the_box_by_sum_for_two_
+sets_of_rows_point_beside_point.py: the LW reader with its one line
+that kept the smile-and-no-viseme frames taken out. Film ecafd11e,
+TIER film, NOT FITTED, join 0743e0b4e's line files; first set the
+nine, second the nine and the frown pair. NO head file made. Out:
+b6437/b6776_by_sum_every_frame_the_nine_against_the_nine_and_the_
+frown_pair_film_ecafd11e_join_0743e0b4e.json.
+
+- LX1 (a CHECK against my record b6437/b6729_frames_by_the_smiles_
+  weight...json, where the scratch stood for the nine): 29,126
+  frames move the box; points over 10 summed 7,959,024 with no rows
+  and 6,543,011 with the nine; 4,494 frames of 15 or more.
+- LX2 (a GUESS): with the frown pair given rows too the frames of
+  15 or more are under 4,494.
+- LX3 (a GUESS): with the frown pair given rows too the sum over 10
+  is under 6,543,011.
