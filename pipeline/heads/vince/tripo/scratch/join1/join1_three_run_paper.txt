@@ -1,0 +1,35 @@
+join1_three_run_paper.txt -- ON PAPER ONLY (the lead's B6851 (6)): what ONE page run would settle for the seat's three px that differ,
+and its cost. Clock read 12:29:03 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Nothing here is started; a draw
+needs the lead's word.
+WHAT THE SUM LEFT (join1_three.print.txt, commit 88be0118): at px 612,374 (tick 60) and 603,369 (tick 70) the triangle nearest the
+eye is one skin triangle on both lists at all 16 places and at the middle; at px 605,368 (tick 18) the standing list has the joining
+triangle 37954 nearest at 1 of 16 places and skin at the middle. The top light's ray meets a joining triangle before the skin point
+at 6, 6 and 3 of 16 places on the standing list, at 0 on the made, and at the middle of none of the three px on either list. By the
+sum's flat faces every place is shaded on both lists. So the cause at ticks 60 and 70 is UNKNOWN.
+READ BY FILE for this paper, on the export /tmp/vh/tip (config/look.json blob 15a5ac94, src/world/lights.ts blob 100e9233), no run:
+ - Two lights cast a shadow on the film tier. The lamp (lights.ts lines 908 to 910 and 1052): map 2048 px, bias -0.0002, radius 1.5
+   (look.json lines 18, 23, 24). The seat's top light of the men's rig (lights.ts lines 1068 and 1074, when the lamp is on): map
+   512 px, bias -0.0008, normalBias 0.024, radius 2.0, intensity 0.55 (look.json lines 54 to 60).
+ - The light of my sums at (-0.76, 2.51, 0) is the seat's top light (look.json lines 45, 46: dy 0.9, dr 0.76). The lamp's own ray is
+   in no sum of mine.
+ - The drawer has a word --noshadow (pipeline/mouth/proofb29f.mjs lines 43 to 46), but the page of this export does not know it: by
+   the drawer's own note it is read only by a tree whose src/capture/api.ts is changed by one line, and it turns off every map.
+THE RUN, as it would be: a copy of the export outside the tree with ONE change, the key lightGroups.lamp.men.top.shadow taken out of
+the copy's config/look.json (lights.ts line 919 reads it; without it line 1068 gives no shadow from the top light; the lamp's stays).
+Then the drawer as in join1_draw7.sh (the laugh C6.21, ticks 18, 60, 70), once on the standing film file and once on the made file,
+one after the other. The stills with the shadow on are held already (S_film and M_laugh in /dev/shm/join1).
+WHAT IT SETTLES: if the three px draw the same on both files with the top light's shadow off, the top light's shadow is the cause.
+If they still differ, it is not: what is left is the lamp's shadow or the drawer's own sample places, and a second pair with every
+map off (the one line in src/capture/api.ts) would part those two. At tick 18 the px may differ in both cases, since the standing
+list has 37954 in sight at 1 of 16 places there.
+THE COST, from join1_page_cost_paper.txt (commit 6c42480c), MEASURED on runs of Dec 11 with the shadow on:
+ - time: 268 to 294 s a draw of six stills, so 536 to 588 s for the two, one at a time (the drawer's stop of 900 s each unchanged).
+   The seat's three stills alone were never drawn apart: their time is UNKNOWN, not more than the six.
+ - memory: 2,430 MB taken at the most (low 4,444 MB free from 6,874 MB).
+ - root: 0 MB by the draws. /dev/shm: 6 MB a draw, and the copy of the export: /tmp/vh/tip reads 407 MB by du (its node_modules is a
+   link and is not copied), so about 420 MB of /dev/shm (3,715 MB free now) and 0 MB of root if the copy lies in /dev/shm.
+NOT KNOWN BEFORE THE RUN: whether the drawer runs from a copy in /dev/shm as it does from /tmp/vh/tip (never tried); whether a
+changed look.json alters anything else the page reads (the key is read at lights.ts line 919; a grep of the export's src for men.top,
+topShadow and "shadow" outside lights.ts printed nothing; pipeline and tests not searched).
+ASKED OF THE LEAD BY THIS PAPER: nothing is started. The standing word "no edit of config/look.json" is kept: the change above would
+be in a copy outside the tree and needs the lead's word of its own.
