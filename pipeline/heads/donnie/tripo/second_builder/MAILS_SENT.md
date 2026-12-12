@@ -879,3 +879,15 @@ Why: NOT READ. Nothing MET. Item 216.
 Next: forecast, one start. Mail 8:43 AM.
 
 SENT 8:17 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 8:21 AM MT Dec 12 (148 words)
+
+Clock 8:21 AM MT. Disk / 2970 MB. Tip ba250c84f. By sum; no head file made; nothing fitted, drawn, offered. OI inside bound.
+MISSES FIRST: 175 of 760 forecasts fallen, 5 not judged. New: OI4.
+BY FILE: the join's live.ts (0743e0b4e, lines 892 to 931, 1120 to 1138) makes Donnie's laugh, hold and jaw both 1: jawOpen 0.60, mouthUpperUp 0.25. My reads NZ to OH and record b6635 (first builder's tools' peak) took jawOpen 0.5, no mouthUpperUp. Which the bar means: not mine to say.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_at_8_faces_*.
+At the join's face, mean off, no rows, scaled, rows fitted to the 0.5 face: film ecafd11e 28.0, 13.73, 5.35; rough 0ede6f9a 32.77, 19.98, 5.71.
+Over 8 hold-and-pulse faces those rows read under scaled at 5, over at 3.
+None picked.
+Why: NOT READ. Nothing MET. Item 217.
+Next: forecast, one start. Mail 8:47 AM.
