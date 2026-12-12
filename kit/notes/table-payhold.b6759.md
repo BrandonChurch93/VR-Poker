@@ -184,3 +184,39 @@ Cost by the logs of my earlier rough strips (33 stills in 393 s; a still 6.5 MB 
 - disk: 35 stills of 6.5 MB and 35 takes: about 230 MB on /; / from 2,106 to about 1,875 MB, over 1,640.
   The strip itself as JPEG q90: under 2 MB, on stills/table_builder_twenty alone.
 How it looks: UNKNOWN. Sal's two are not drawn.
+
+## 12. B6785 (4): the strip (MEASURED; on stills/table_builder_twenty alone, commit 38177ca4170b9e41fe61a156536c84f0a22bbd23)
+
+Path: stills/table_builder_twenty/b6785.strip/donnie.call.seed1987.tick38892-38956.jpg and its .record.json;
+the 34 takes, the 34 stills' records, the two take prints, the three draw logs under b6785.strip.facts/; the
+tools under b6785.strip.tools/. 17,340 x 744 px, 3,783,758 bytes, JPEG q90, sha256 54a726f6b5c17e3a...
+The seat's still of each take, rough tier 2,720 x 1,530, cut to one box (x 1,160 to 2,180, y 520 to 880) at
+drawn size, no px resampled; left to right ticks 38,892 to 38,956 by 4; the upper row from fac582d7 (the
+joined line 0743e0b4 and the take tool, changes 0), the lower row from dbe7ea21 (the trial 993a2475 and the
+tools, changes 0). The only marks added: the tick over each column. The box holds no head (the whole stills
+do; they are not pushed).
+
+Cost against the forecast of section 11:
+- takes 12 s and 12 s (forecast 12 to 20 s each: HELD);
+- scout 28 s (forecast about 60 s), rows 217 s and 217 s (forecast about 230 s each: HELD);
+- / 2,106 MB before, 1,886 MB after the draws, 1,877 MB after the strip and its push (forecast about 1,875:
+  HELD; never under 1,640);
+- the strip's size 3.8 MB (forecast under 2 MB: FELL; the box at drawn size, not halved).
+
+What the takes say of the world at the 17 ticks (in the record, stack by stack):
+- upper row: the call's four stacks are stack.Donnie.20, 21, 22, 23, the top-up's first four, in the pot's
+  spot with kind "call" first on tick 38,868 (his "top up"); on a way at 38,892 and 38,896; at rest by
+  38,900 (20), 38,904 (21), 38,908 (23), 38,912 (22); all four at rest from 38,912 to 38,956. Donnie.16, 17
+  and 19 stay on his pile throughout.
+- lower row: Donnie.20, 21, 22, 23 are top-up stacks on his pile, at rest by 38,900, 38,904, 38,908, 38,912;
+  the call's four are Donnie.16, 17, 19, 20, on his pile at 38,892 to 38,900, in the pot's spot with kind
+  "call" first on tick 38,900 and on a way from the take of 38,904; at rest by 38,932 (19), 38,936 (17, 20)
+  and 38,956 (16).
+- second road for the ends of section 5: the tool's world ends there (stamp 38,900 and 31, 34, 54, 35 ticks
+  = 38,931, 38,934, 38,954, 38,935) fall each inside the take step where the takes first show the stack at
+  rest (38,932, 38,936, 38,956, 38,936).
+Px of the box that differ between the rows by more than 8 of 255: 7.5, 5.5, 6.4 percent at 38,892 to 38,900;
+12.4 to 22.1 percent at 38,904 to 38,948; 2.5 and 3.2 percent at 38,952 and 38,956 (of 367,200 px).
+Looked at by me, 8 of the 17 columns (38,892, 38,904, 38,912, 38,924, 38,932, 38,940, 38,948, 38,956): from
+the seat the bottle is drawn between the camera and part of his piles in each. How it looks: UNKNOWN.
+Not drawn: Sal's two. Not read: the drawn (as against the world's) place of a stack in px.
