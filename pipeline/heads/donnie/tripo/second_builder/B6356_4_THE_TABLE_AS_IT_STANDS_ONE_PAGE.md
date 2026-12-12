@@ -3981,7 +3981,7 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   laid: the files' frames, not the faces the page shows.
   THIS QUALIFIES READS OF AND OG AND MY MAIL OF 8:14 AM: over
   these frames the rows that carry his laugh's peak's remainder
-  read WORSE than SCALED on every count but none.
+  read WORSE than SCALED on every count read.
   Film ecafd11e, TIER film, the lips' box, 2,062 frames that move
   it, 1,588,931 moved point-frames; SCALED / shared by size /
   shared evenly:

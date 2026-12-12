@@ -865,3 +865,15 @@ Why: NOT READ. Nothing MET. Items 214, 215.
 Next: forecast, one start: Donnie's sound, cue frames. Mail 8:40 AM.
 
 SENT 8:14 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 8:17 AM MT Dec 12 (148 words)
+
+Clock 8:17 AM MT. Disk / 2972 MB. Tip 90f06e0d7. By sum; no head file made; nothing fitted, drawn, offered. OH inside bound.
+MISSES FIRST: THIS QUALIFIES MY 8:14 AM MAIL. 174 of 754 forecasts fallen, 5 not judged. New: OH2, OH3, OH4, OH5, OH6: I guessed those rows would read under scaled here; they read over.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_over_every_frame_of_his_sound_and_cue_files_*.
+Donnie's 16 sound, 3 cue files (join's public/faces; 2,551 frames as written; live laugh not laid), rows carrying his laugh's peak's remainder beside scaled:
+Film ecafd11e: mean off 4.241 (by size), 4.136 (evenly); scaled 3.431. Over 20 degrees 42,974, 35,594; scaled 29,506.
+Rough 0ede6f9a: 5.909, 5.519; scaled 4.257. Over 20: 46,340, 43,192; scaled 27,971.
+So: better at the peak and its parts, alike on lines, worse here. None picked.
+Why: NOT READ. Nothing MET. Item 216.
+Next: forecast, one start. Mail 8:43 AM.
