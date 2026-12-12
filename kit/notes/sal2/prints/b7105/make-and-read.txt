@@ -1,0 +1,10 @@
+K7105 MAKE +x: the face before point 6204 at weight 1 is vest face 56 (24.70 mm along the line to the eye; faces before it 1); its inward way (x, y, z) = (-0.022, 0.014, -1.000): back True, down False; points moved 37 (the full 28 mm: 6; a corner of a triangle: 28)
+K7105 MAKE -x: the face before point 7255 at weight 1 is vest face 54 (24.81 mm along the line to the eye; faces before it 1); its inward way (x, y, z) = (0.045, -0.005, -0.999): back True, down True; points moved 38 (the full 28 mm: 6; a corner of a triangle: 29)
+K7105 MAKE wrote /tmp/b7105/sal-body.rough.glb: 4391260 bytes (committed 4391100), sha256 98f2148a45710ff7637231a5a24c4d45db55f69b454ae70a533a13c75c308c8a; meshes using that POSITION: 1; committed file sha256 0b7ed72fffc0728c
+K7105 READ copy against committed: points 7601 and 7601; triangles the same True; yield the same True; colour the same True; rest points moved 75, farthest 28.00 mm; vest faces by the gate on the copy 180 (committed 180)
+K7105 READ +x point 6204 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the copy 31.28, 22.99, 14.69, 6.39, 1.91 mm (committed 16.67, 4.91, 6.84, 14.80, 23.23); by the nearest eye on the copy: not, not, not, not, under (1) (committed: not, not, under, under, under)
+K7105 READ -x point 7255 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the copy 33.65, 27.10, 17.38, 8.84, 1.56 mm (committed 17.83, 6.16, 5.61, 13.57, 23.41); by the nearest eye on the copy: not, not, not, not, under (1) (committed: not, not, under, under, under)
+K7105 READ drawn wing corners under the vest by the nearest eye, weights 0, 0.25, 0.5, 0.75, 1: on the copy 11, 12, 16, 30, 81 of 364; committed 11, 14, 86, 79, 47
+K7105 READ edges, weight 1 against rest ON THE COPY (longer over shorter): 5731 edges, with a yielding end 1520, over 1.5 times 0, most 1.449x; on the committed file by the same measure: over 0, most 1.449x
+K7105 READ edges, the copy's rest against the committed rest: changed 112, over 1.5 times 0, most 1.327x (an edge of 5.76 mm now 7.64 mm)
+K7105 SECONDS 0.5

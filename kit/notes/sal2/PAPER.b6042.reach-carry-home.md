@@ -6449,6 +6449,41 @@ Slips and misses first.
 NOT DONE by name: the count of (1) by the reader; the bake of change C; the read of the film's waistcoat; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
 Guard: no hash, count or name in B7095 differs from my paper. B7081 was addressed to "Sal's scene's builder" (the lead's word since: its miss); I am the second builder.
 
+## 85. B7105: the reader's own count over drawn points; the scratch copy of rough with the vest's neck set back 28 mm (Dec 12, written 10:57 AM MT)
+
+Root 2174 MB free (MEASURED: df -m /). Forecast pushed first (e039237f). One unit read, then one make by python and its read. No page, no build, no bake of the yield. Prints: kit/notes/sal2/prints/b7105/.
+
+Misses first.
+- (3) at weight 1 the wing's point is STILL UNDER on both sides on the copy (I awaited not under, at 6 in 10; and 4 mm or more, it is 1.91 and 1.56 mm).
+- (3) drawn wing corners under the vest at weight 1 go UP on the copy: 81 of 364 against 47 (nearest eye). Not forecast. Why: NOT READ.
+- (3) the way of the move is back but not down: +x (-0.022, 0.014, -1.000), -x (0.045, -0.005, -0.999). I awaited back and down.
+- (3) edges of the copy's rest against the committed rest: most 1.327x (I awaited under 1.30x). 0 over 1.5 times.
+- (3) my forecast "most 1.070x" named the reader's measure; my python measure here is wider (all 5,731 edges, shortening counted too) and reads 1.449x on BOTH files. The reader's own 1.070x was not re-read on the copy.
+- Root's low in the make printed 2,179; root after is 2,174 (the copy, 4.4 MB): the low is 2,174.
+
+(2) MEASURED (bash /dev/shm/b7105/w.sh: 32 s, exit 0, 48 lines, root before 2,179, low 2,174; tree at ff16c96a, status 0 after, no scratch file left in tests/):
+- rough, the reader's own count over drawn points alone, under the vest at weights 0, 0.25, 0.5, 0.75, 1: 12, 15, 87, 79, 47 of 364; deepest 24.85, 28.82, 34.93, 32.42, 49.37 mm. Forecast 11, 14, 86, 79, 47: each within 1.
+- full counts as before: 60, 111, 335, 381, 299 of 1,685. Both pose groups the same numbers.
+- film (all its wing corners are corners of a triangle): 158, 421, 661, 391, 134 of 4,381; deepest 26.96, 30.89, 35.69, 40.26, 35.95 mm.
+
+(3) MEASURED (bash /dev/shm/b7105/m.sh: 1 s, exit 0, 10 lines):
+- made /tmp/b7105/sal-body.rough.glb, 4,391,260 bytes, sha256 98f2148a45710ff7637231a5a24c4d45db55f69b454ae70a533a13c75c308c8a. Against the committed file: 7,601 points, triangles, yield and colour the same; 75 rest points moved (37 on +x, 38 on -x; 57 of them a corner of a triangle; 12 the full 28.00 mm). KEPT, in no commit.
+- the face before each point at weight 1: vest face 56 (+x), 24.70 mm along the line to the eye; vest face 54 (-x), 24.81 mm.
+- nearest vest face on the copy, weights 0, 0.25, 0.5, 0.75, 1: point 6,204: 31.28, 22.99, 14.69, 6.39, 1.91 mm (committed 16.67, 4.91, 6.84, 14.80, 23.23); point 7,255: 33.65, 27.10, 17.38, 8.84, 1.56 mm (committed 17.83, 6.16, 5.61, 13.57, 23.41).
+- under or not by the nearest eye (RECKONED, not the reader's): both points: not, not, not, not, under (committed: not, not, under, under, under).
+- drawn wing corners under the vest by the nearest eye: copy 11, 12, 16, 30, 81 of 364; committed 11, 14, 86, 79, 47.
+- edges over 1.5 times, weight 1 against rest on the copy: 0 (of 5,731; 1,520 with a yielding end; most 1.449x; the committed file the same). The copy's rest against the committed rest: 112 changed, 0 over, most 1.327x (5.76 mm now 7.64 mm).
+- So at the one distance: the wing's point reads clear at 0.5 and 0.75 and under at 1. No second make.
+
+(4) On paper, NOT GRANTED, not started. ONE drawn read of the copy would take:
+- the two rows of record on the collar, unit, with FACES_BODY_DIR at a /tmp folder holding the copy as rough: tests/scene.sal.pitch30-clearance.test.ts (jaw and chin to the wings and the tie, 0 mm or more) and tests/scene.sal.collar-yield-edges.test.ts (1.5x or less); about 60 s, about 5 MB.
+- one page, rough tier, from the seat's eye, the collar's weight held at 0.75 and at 1: two stills, cropped to the collar.
+- beside a copy under /tmp of the approved "VR Poker - R4 V1 - 2720x1530.png" (the picture the collar's colour row is held to), cropped the same; references/approved not opened for writing.
+- seconds and disk: my last rough page took 514 and 517 s, root's low 6 MB under its start (B7015); two stills RECKONED under that; bound 780 s; floors 1,640 / 1,600.
+
+NOT DONE by name: any drawn read of the copy; a second distance; the bake of change C; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
+Guard: no hash, count or name in B7105 differs from my paper.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6734,3 +6769,5 @@ ADDED Dec 12 (section 82, B7071): (c) the 22 points are cap points the yield's b
 ADDED Dec 12 (section 83, B7081): (1) the 22 points are not drawn on rough (corners of no triangle) and not there on film; 4,194 of rough sal_body's 7,601 points are in no triangle, so my counts of wing corners under the vest on rough count drawn and undrawn alike. (2) not started. (3) The 17 edges come of each point's own weight in the run-out: 6 slivers of 3.00 mm with weights 0.08 to 0.13 apart, 11 faces of 41 to 62 mm spanning the whole run-out. RECKONED BY PYTHON, no bake: turning each joined piece whole at its farthest point's weight leaves 0 over (1.070x) but moves 20 edges where the trial moved 99. (4) No weight proposed: on rough the jaw asks 0.75 or more and the wing's point 0.25 or less.
 
 ADDED Dec 12 (section 84, B7095): python alone cannot make the reader's count of wing corners under the vest (no eye in the file's own space gives its five counts; nearest misses 9 in sum); drawn wing corners 364 of 1,685; with change C python reads the wing's point under the vest (RECKONED eye), so no bake was made; a change of shape (the vest's neck opening set back about 25 mm on a scratch copy of rough) is on paper only. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 85, B7105): the reader's own count of rough's wing corners under the vest over drawn points alone: 12, 15, 87, 79, 47 of 364 at weights 0, 0.25, 0.5, 0.75, 1 (one unit read, 32 s). A scratch copy of rough with the vest's neck faces set back 28 mm (python, /tmp/b7105, kept, in no commit): the wing's point reads clear at 0.5 and 0.75 and under at 1 by the nearest eye (RECKONED); 0 edges over 1.5 times; drawn corners under at weight 1 go up, 81 against 47. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.

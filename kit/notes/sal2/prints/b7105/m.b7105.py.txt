@@ -1,0 +1,90 @@
+# B7105 (3): the scratch copy of rough with the vest's neck faces set back, by python; then its read. The committed file is read only.
+import sys, os, hashlib, time, json, struct, numpy as np
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7105 '))
+T0 = time.time(); DIST = 0.028; RIN = 0.040; ROUT = 0.100; E = np.array([0.0, 1.40, 1.50]); WS = (0.0, 0.25, 0.5, 0.75, 1.0)
+SRC = COM + 'sal-body.rough.glb'; DST = '/tmp/b7105/sal-body.rough.glb'
+def tris_of(a):
+    return a['idx'].reshape(-1, 3)
+def vestgate(a):
+    P = a['pos']; col = a['col']; tri = tris_of(a); tc = col[tri].mean(axis=1); ctr = P[tri].mean(axis=1)
+    return (tc[:, 0] < 0.30) & (tc[:, 1] < 0.22) & (ctr[:, 1] >= 0.75) & (ctr[:, 1] <= 1.05) & (np.abs(ctr[:, 0]) <= 0.30) & (ctr[:, 2] >= 0.0)
+def pdist(p, A, B, C):
+    ab = B - A; ac = C - A; ap = p - A
+    d1 = (ab * ap).sum(1); d2 = (ac * ap).sum(1); bp = p - B; d3 = (ab * bp).sum(1); d4 = (ac * bp).sum(1); cp = p - C; d5 = (ab * cp).sum(1); d6 = (ac * cp).sum(1)
+    vc = d1 * d4 - d3 * d2; vb = d5 * d2 - d1 * d6; va = d3 * d6 - d5 * d4
+    den = va + vb + vc; den = np.where(np.abs(den) < 1e-30, 1e-30, den); v = vb / den; w = vc / den
+    Q = A + ab * v[:, None] + ac * w[:, None]
+    sd = lambda x: np.where(np.abs(x) < 1e-30, 1e-30, x)
+    t3 = d1 / sd(d1 - d3); t5 = d2 / sd(d2 - d6); t6 = (d4 - d3) / sd((d4 - d3) + (d5 - d6))
+    done = np.zeros(len(A), bool)
+    for m, val in (((d1 <= 0) & (d2 <= 0), A), ((d3 >= 0) & (d4 <= d3), B), ((vc <= 0) & (d1 >= 0) & (d3 <= 0), A + ab * t3[:, None]), ((d6 >= 0) & (d5 <= d6), C), ((vb <= 0) & (d2 >= 0) & (d6 <= 0), A + ac * t5[:, None]), ((va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0), B + (C - B) * t6[:, None])):
+        k = m & ~done; Q[k] = val[k]; done |= m
+    return np.linalg.norm(p - Q, axis=1)
+def before(X, pt, Vt):
+    o = X[pt]; u = E - o; u = u / np.linalg.norm(u); o = o + 0.0003 * u; L = 0.25 - 0.0003
+    A = X[Vt[:, 0]]; e1 = X[Vt[:, 1]] - A; e2 = X[Vt[:, 2]] - A
+    pv = np.cross(u[None, :], e2); det = (e1 * pv).sum(1); det = np.where(np.abs(det) < 1e-12, np.nan, det)
+    tv = o[None, :] - A; uu = (tv * pv).sum(1) / det; qv = np.cross(tv, e1); vv = (qv * u[None, :]).sum(1) / det; tt = (e2 * qv).sum(1) / det
+    with np.errstate(invalid='ignore'):
+        h = (uu >= 0) & (vv >= 0) & (uu + vv <= 1) & (tt >= 0) & (tt <= L)
+    return np.flatnonzero(h), tt
+a = mesh(SRC, 'sal_body'); P = a['pos']; D = a['d']; col = a['col']; tri = tris_of(a); n = len(P)
+refs = np.bincount(a['idx'], minlength=n); vg = vestgate(a); V = tri[vg]
+still = np.abs(D).max(axis=1) == 0
+vpts = still & (col[:, 0] < 0.30) & (col[:, 1] < 0.22) & (P[:, 1] >= 0.75) & (P[:, 1] <= 1.05) & (np.abs(P[:, 0]) <= 0.30) & (P[:, 2] >= 0.0)
+X1 = P + D; NP = P.copy(); moved = np.zeros(n, bool)
+for nm, pt, s in (('+x', 6204, 1), ('-x', 7255, -1)):
+    k, tt = before(X1, pt, V)
+    assert len(k) >= 1, 'no face before the point'
+    f = k[np.argmin(tt[k])]; A, B, C = X1[V[f, 0]], X1[V[f, 1]], X1[V[f, 2]]
+    nrm = np.cross(B - A, C - A); nrm = nrm / np.linalg.norm(nrm)
+    if nrm @ (E - X1[pt]) > 0: nrm = -nrm   # inward: away from the eye
+    r = np.linalg.norm(P - X1[pt], axis=1); t = np.clip((r - RIN) / (ROUT - RIN), 0, 1); wg = 1 - t * t * (3 - 2 * t)
+    m = vpts & (np.where(P[:, 0] >= 0, 1, -1) == s) & (wg > 0)
+    NP[m] = P[m] + DIST * wg[m, None] * nrm; moved |= m
+    out('MAKE %s: the face before point %d at weight 1 is vest face %d (%.2f mm along the line to the eye; faces before it %d); its inward way (x, y, z) = (%.3f, %.3f, %.3f): back %s, down %s; points moved %d (the full 28 mm: %d; a corner of a triangle: %d)' % (nm, pt, f, 1000 * tt[f] + 0.3, len(k), nrm[0], nrm[1], nrm[2], nrm[2] < 0, nrm[1] < 0, int(m.sum()), int((m & (r <= RIN)).sum()), int((m & (refs > 0)).sum())))
+# write the copy: the POSITION accessor of sal_body's first primitive, bytes in place; its min and max set
+b = bytearray(open(SRC, 'rb').read()); jl = struct.unpack_from('<I', b, 12)[0]; j = json.loads(bytes(b[20:20 + jl])); bo = 20 + jl + 8
+ms = [m_ for m_ in j['meshes'] if m_.get('name') == 'sal_body'][0]; ai = ms['primitives'][0]['attributes']['POSITION']; ac_ = j['accessors'][ai]
+assert ac_['componentType'] == 5126 and 'sparse' not in ac_ and ac_['count'] == n
+bv = j['bufferViews'][ac_['bufferView']]; st = bv.get('byteStride', 0) or 12; base = bo + bv.get('byteOffset', 0) + ac_.get('byteOffset', 0)
+users = sum(1 for m_ in j['meshes'] for pr in m_['primitives'] if pr['attributes'].get('POSITION') == ai)
+for i in np.flatnonzero(moved):
+    struct.pack_into('<3f', b, base + int(i) * st, *[float(x) for x in NP[i]])
+NP32 = NP.astype(np.float32); P32 = P.astype(np.float32)
+bin_ = bytes(b[bo:bo + struct.unpack_from('<I', b, 20 + jl)[0]])
+ac_['min'] = [float(x) for x in np.where(moved[:, None], NP32, P32).min(axis=0)]; ac_['max'] = [float(x) for x in np.where(moved[:, None], NP32, P32).max(axis=0)]
+js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4)
+os.makedirs('/tmp/b7105', exist_ok=True)
+with open(DST, 'wb') as fh:
+    fh.write(b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(bin_)) + b'BIN\x00' + bin_)
+out('MAKE wrote %s: %d bytes (committed %d), sha256 %s; meshes using that POSITION: %d; committed file sha256 %s' % (DST, os.path.getsize(DST), os.path.getsize(SRC), hashlib.sha256(open(DST, 'rb').read()).hexdigest(), users, hashlib.sha256(open(SRC, 'rb').read()).hexdigest()[:16]))
+# the read, on the copy as written
+c = mesh(DST, 'sal_body'); CP = c['pos']; CD = c['d']; ctri = tris_of(c); CV = ctri[vestgate(c)]
+dm = np.linalg.norm(CP - P, axis=1)
+out('READ copy against committed: points %d and %d; triangles the same %s; yield the same %s; colour the same %s; rest points moved %d, farthest %s mm; vest faces by the gate on the copy %d (committed %d)' % (len(CP), n, bool((ctri == tri).all()), bool((CD == D).all()), bool((c['col'] == col).all()), int((dm > 1e-7).sum()), f2(1000 * dm.max()), len(CV), len(V)))
+for nm, pt in (('+x point 6204', 6204), ('-x point 7255', 7255)):
+    ds = []; un = []; d0 = []; u0 = []
+    for w in WS:
+        X = CP + w * CD; ds.append(f2(1000 * pdist(X[pt], X[CV[:, 0]], X[CV[:, 1]], X[CV[:, 2]]).min())); k, _ = before(X, pt, CV); un.append('under (%d)' % len(k) if len(k) else 'not')
+        X = P + w * D; d0.append(f2(1000 * pdist(X[pt], X[V[:, 0]], X[V[:, 1]], X[V[:, 2]]).min())); k, _ = before(X, pt, V); u0.append('under' if len(k) else 'not')
+    out('READ %s at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the copy %s mm (committed %s); by the nearest eye on the copy: %s (committed: %s)' % (nm, ', '.join(ds), ', '.join(d0), ', '.join(un), ', '.join(u0)))
+# all drawn wing corners by the nearest eye, copy against committed
+ws, mv = wingset(a); iw = np.flatnonzero(ws & (refs > 0)); cc = []; c0 = []
+for w in WS:
+    X = CP + w * CD; cc.append(sum(1 for i in iw if len(before(X, i, CV)[0])))
+    X = P + w * D; c0.append(sum(1 for i in iw if len(before(X, i, V)[0])))
+out('READ drawn wing corners under the vest by the nearest eye, weights 0, 0.25, 0.5, 0.75, 1: on the copy %s of %d; committed %s' % (', '.join(map(str, cc)), len(iw), ', '.join(map(str, c0))))
+def edges(Pa, Pb, tr):
+    e = np.unique(np.sort(np.concatenate([tr[:, [0, 1]], tr[:, [1, 2]], tr[:, [2, 0]]]), axis=1), axis=0)
+    la = np.linalg.norm(Pa[e[:, 0]] - Pa[e[:, 1]], axis=1); lb = np.linalg.norm(Pb[e[:, 0]] - Pb[e[:, 1]], axis=1)
+    ok = la > 1e-9; r = np.where(ok, lb / np.where(ok, la, 1), 1.0); r = np.maximum(r, np.where(lb > 1e-9, la / np.where(lb > 1e-9, lb, 1), 1.0))
+    return e, r
+e, r = edges(CP, CP + CD, ctri); act = (np.abs(CD[e[:, 0]]).max(axis=1) > 0) | (np.abs(CD[e[:, 1]]).max(axis=1) > 0)
+e0, r0 = edges(P, P + D, tri)
+out('READ edges, weight 1 against rest ON THE COPY (longer over shorter): %d edges, with a yielding end %d, over 1.5 times %d, most %.3fx; on the committed file by the same measure: over %d, most %.3fx' % (len(e), int(act.sum()), int((r > 1.5).sum()), r.max(), int((r0 > 1.5).sum()), r0.max()))
+e2, r2 = edges(P, CP, tri); ch = r2 > 1.000001
+out('READ edges, the copy\'s rest against the committed rest: changed %d, over 1.5 times %d, most %.3fx (an edge of %s mm now %s mm)' % (int(ch.sum()), int((r2 > 1.5).sum()), r2.max(), f2(1000 * np.linalg.norm(P[e2[np.argmax(r2), 0]] - P[e2[np.argmax(r2), 1]])), f2(1000 * np.linalg.norm(CP[e2[np.argmax(r2), 0]] - CP[e2[np.argmax(r2), 1]]))))
+# what else stands in the way of the moved cloth: light drawn points (the shirt) now before the vest within 100 mm of each point
+out('SECONDS %.1f' % (time.time() - T0))
