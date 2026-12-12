@@ -1,0 +1,21 @@
+#!/bin/bash
+# B7015 (2): ONE rough page (draw7.mjs: draw6 with the collar's weight read on the page) on night 26, every tick from 13 before the keys' first tick to +100.
+# env LAY=1: the build named by HASHFILE + keysend.ts of 7ed25e2f laid in the working tree alone, put back after (as b6765.d.sh). env LAY=0: the tree at rest as it stands, nothing laid, no checkout.
+# One Chromium page at a time. No start under 1,640 MB; a draw is stopped under 1,600 MB; a page stops at 900 s.
+cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=$OUT; mkdir -p $O
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+H=7ed25e2f6b31c9922c2bebc44bd0feb8e4982fbb; F=src/scenes/table/keysend.ts
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = ff16c96a485b0334fda4c5d30cebbd7f64983f07 ] || { st "B7015-d TREE NOT AT REST, no start"; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7015-d ANOTHER PROCESS RUNS, stopped"; exit 1; }
+[ "$(disk)" -lt 1640 ] && { st "B7015-d $TAG NOT DRAWN: disk under 1640"; exit 1; }
+if [ "$LAY" = 1 ]; then C=$(cat $HASHFILE); git checkout -q --detach $C; git show $H:$F > $F; fi
+st "B7015-d $TAG START on $(git rev-parse HEAD) lay $LAY"
+b=$(disk); L=$O/low; echo $b > $L; t0=$(date +%s)
+( while :; do d=$(disk); [ "$d" -lt "$(cat $L)" ] && echo $d > $L; [ "$d" -lt 1600 ] && pkill -f draw7.mjs; sleep 2; done ) & W=$!
+SEED=26 FIRST=26124 LAST=100 KEEP=-1,4,12,52,76,100 timeout 900 node /dev/shm/b7015/draw7.mjs $O rough > $O/draw.log 2>&1; e=$?; kill $W 2>/dev/null
+st "B7015-d $TAG rough night 26 EXIT $e, $(( $(date +%s) - t0 )) s, disk before $b low $(cat $L)"
+if [ "$LAY" = 1 ]; then git checkout -q -- $F; git checkout -q agent/sal2-wrist-trial; fi
+st "B7015-d $TAG DONE tree $(git rev-parse --short=8 HEAD) $(git rev-parse --abbrev-ref HEAD)"
