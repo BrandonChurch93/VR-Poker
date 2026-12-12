@@ -11382,3 +11382,44 @@ reader's (record b6635, film); for the rest none holds these.
 Why: NOT READ. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 724 cells, 162 not held, 5 not judged.
+
+### Forecast OD, written 7:55 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at ONE face, his laugh's peak (the face of the
+row B2266 (5); weights as forecast NZ names them), NOT FITTED; a
+new reader of mine, the_off_at_one_named_face_parted_by_which_
+shapes_rows_stand_at_the_point_under_rows_scaled_and_rows_made_
+by_sum_no_file_made.py, committed with this forecast before it
+runs; it was parsed, never run; no head file and no frame was
+read. Run script /dev/shm/s1/od.sh (it stops before any run if a
+record's name is over 255 bytes; the names are 165 and 166). NO
+head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape, --times 1 --knots 0.5,2: film
+ecafd11e (67), rough 0ede6f9a (57). Its bound: 10 minutes for
+the whole start (read OC took under 1); by B6945 (4), if it ends
+by the bound alone it may go once more at 15 minutes. Disk / at
+the start is printed first.
+Read: the skin points of the lips' box that the face moves, put
+by WHICH shapes' rows stand at the point: each set's points,
+mean off under no rows, SCALED and MADE, points over 20 degrees;
+and for each shape of the face at how many points its row
+stands, in all and where 4 or more rows stand. Sums in memory;
+no file holds them; no plan of a mend; no weight, row or set is
+picked or offered.
+
+- OD1 (a CHECK against read OC's records): film: 799 points, 267
+  where 4 or more rows stand; mean off SCALED 11.52, MADE 11.39.
+  Rough: 444, 197; 16.5, 16.36.
+- OD2 (a GUESS): film: jawOpen's row stands at every one of the
+  267 points where 4 or more rows stand.
+- OD3 (a GUESS): film: the rows of browOuterUpLeft,
+  browOuterUpRight and browInnerUp stand at none of the 799
+  points.
+- OD4 (a GUESS): film: the set with the most points among the
+  sets of 4 or more rows holds jawOpen, one mouthSmile, one
+  cheekSquint and one mouthLowerDown, all of one side.
+- OD5 (a GUESS): film: under 100 of the 799 points lie in sets
+  that hold both mouthSmileLeft and mouthSmileRight.
+- OD6 (a GUESS): rough: jawOpen's row stands at every one of the
+  197 points where 4 or more rows stand.
+No cause supposed.
