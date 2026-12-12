@@ -7378,3 +7378,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Root: 1,742 MB before; 1,737 at 9:16; 1,734 at 9:19; 1,724 at 9:23, 9:26, 9:29 AM. Forecast low about 1,668 MB.
 - MEASURED watch reads 9:19:45, 9:23:17, 9:26:33, 9:29:48 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs; (1874) sent (clock read 9:46:56 AM MT Dec 12; root free 1,724 MB)
+- A correction to the entry of 9:29 AM: I wrote "Then tests/men.headdrawn, tests/men.moneyhand green". tests/men.headdrawn was not printed. The two files printed without a failed row then were tests/blender.sal (17 tests, 14 skipped) and tests/men.moneyhand (15 tests, 474.0 s).
+- (1874) to the lead after a clock read of 9:30:29 AM: where the whole stands (9 of 728 files; 7 with failed rows, 13 rows, each as on my 0743e0b4 paper).
+- MEASURED at 9:46:50 AM (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 11 files of 728 printed; 7 with failed rows; 13 failed rows; none new since 9:23 AM. Printed since: tests/men.joinread (3 tests, 441.3 s), tests/men.wrists60 (6 tests, 396.1 s). The script's own line at 9:46:12 AM: root 1,724 MB, 11 files printed, load 1.07 1.08 0.99.
+- Root 1,724 MB at each read from 9:23 to 9:46 AM.
+- Third reader (STATED, low, 9:32 AM): browser whole on 07307998: 17 of 83 files ended (10 green whole, 7 with red rows), failed rows 9, the same 9; no red since 8:34 AM. Nothing asked.
+- MEASURED watch reads 9:34:04, 9:37:19, 9:40:35, 9:43:51, 9:46:50 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- This push is beside the unit whole.
