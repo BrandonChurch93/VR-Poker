@@ -3930,3 +3930,48 @@ costs no build: a ruling on bar 9's letter and the checks of record. Second, if 
 sight: the paper of the table's half of 1, no start. I hold no number that says 3 is worse at the seat than 1 or 2;
 by mm and by how often 1 and 2 are worse, and neither is the table's alone or free of a ruling that stands.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.48 (B7207 (2)): FORECAST for the seat read of Sal's deal, pushed before any start
+WHAT: one moment, from the seat's eye, on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (before) and on
+fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9 (after; my pick of the two scratch commits, said 2:23:04 PM: neither
+stands on the other, and fe5aba7b is the one that stands on 0743e0b4). FOUR STARTS, one at a time, nothing beside a
+draw: on each tree the take of one tick (t3.sh), then one film draw at 1,280 x 720 from the seat (d3.sh).
+THE MOMENT: hand.whole, seed 21, the sound's list NOT read (as the row tests/table.handsteps.moreseeds has it),
+tick 7,392, card.6. WHY: card.6 is the first of the three to leave (tick 7,385 on both trees), and at 7,392 it is
+near the top of its way in the air on 0743e0b4, the farthest it gets from the deck before it starts down, with
+card.17 one tick off the deck and card.47 still on it; so one still has all three states.
+CAVEAT, said before the start: this state arises with silent lengths (the list not read). The page reads the list.
+My counts of Dec 11 of stamps with an action begun on first less one, seeds 1 to 24: 3 (hand.whole, silent), 0
+(hand.whole, list read), 46 (night.first, silent), 12 (night.first, list read). None of the 12 has a seat read,
+and this read is not one of them. The page is opened at night.first and draws this one state from the take.
+TOOLS (changed from this morning's; kit/notes/b7207/tools, commit before this one): zz_dealtake.test.ts sha256
+37eab50a754a00ead7a8e51eabcac6d37f7962c1a51124fe77d1de1d6d54eeea (zz_paytake with ZZ_PRESET=hand.whole, the list
+not read, the three cards' rows printed, stepping ended at the tick); still-file.deal.mjs sha256
+f0f46eec3191429bffcd6ede4d24bc75b530ffca7882726ecc8c2a3dcab77667 (still-file.hand.mjs, the page opened at the
+take's pagePreset); t3.sh, d3.sh (gates: / free and memory available each at or over 1,640 MB, no run alive; the
+draw stops under 1,600 MB).
+BY FILE (my rough-tier prints of Dec 11, /dev/shm/b6484/zz_s21men.men.on0743e0b4.log and .onfe5aba7b.log), tick 7,392:
+- 0743e0b4: card.6 drawn at (-144.0, 802.6, -215.8) mm, in the air, Sal's R hold 345.2 mm and L hold 384.7 mm
+  from it, stamped "puff his cigar", no giver's steps; card.17 at (-55.9, 775.6, -332.3); card.47 on the deck at
+  (-27.0, 747.7, -367.0).
+- fe5aba7b: card.6 at (41.6, 805.6, -552.2) mm, L hold 25.9 mm from it, stamped "deal the draw", touch 7,376,
+  let-go 7,416; card.17 at (41.6, 807.7, -552.2); card.47 at (41.6, 812.5, -552.2).
+PX BY SUM (this morning's camera file, seat eye (0, 1,200, 898) mm; check: Donnie's hand_R falls at (920, 321) as
+read this morning): 0743e0b4 card.6 at px (576, 292), card.17 (617, 287), the deck (629, 295); fe5aba7b the three
+cards at about (654, 251). 63 mm across at card.6 is 27.6 px.
+THE BOX: x 500 to 700, y 220 to 340 (200 x 120 px); at three times 600 x 360.
+SECONDS: each take about 15 s, bound 19 s. Each film draw about 125 s, bound 156 s (this morning: page open 10 to
+42 s, draw 79 to 90 s, 116.35 s whole; 156 = 1.25 x 125 to the second below).
+FORECAST:
+(a) each take: exit 0, 1 passed, inside 19 s; the probe taken out after, status 0 lines.
+(b) each film draw: exit 0, inside 156 s, one picture and its record, the record naming the full commit, changes 0.
+(c) the hook's SEEN line for card.6: drawn within 1.0 mm of (-144.0, 802.6, -215.8) on 0743e0b4 and of
+    (41.6, 805.6, -552.2) on fe5aba7b. 7 in 10: the page draws one state from a take; my prints drew tick by tick.
+(d) on 0743e0b4 the still has a card about px (576, 292) with no hand at it; on fe5aba7b the still has felt there
+    and the cards at Sal's left hand about (654, 251). What a px "is" is my reading of the picture, STATED.
+(e) in the box, px whose value differs by over 30 on a channel between the two stills: at least 200 in the
+    60 x 60 px around (576, 292); and outside the box, over the whole frame, fewer than in the box. 6 in 10 for
+    the second half: Sal's arms move too, and the film tier's samples differ from draw to draw.
+(f) disk: / free at the least 1,930 MB or over through each draw.
+A start ended by its bound, or a film draw that does not exit 0, stops me and is mailed at once; no second try.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
