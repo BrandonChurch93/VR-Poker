@@ -1,0 +1,19 @@
+b6709 words, before the far-dots draw. B6709 (the lead, clock 7:57 PM MT Dec 11) (3): YES to one far-dots draw of the trial on film.
+
+THE DRAW: bash t19_far.sh s6709 /tmp/l11/s6650.film.glb. The trial (6a754a5a), the far-dots test's film rows (-t "film"), on bcbbbe7c, one process.
+It is the way of Dec 10 that gave the base's records (/tmp/l31/draw.sh, way s), with the film file handed by DONNIE_FARDOTS_FILM.
+SAID BEFORE: the three count names do not come from the test's own lines alone. They come from box38.py on the records of the four stills
+(ticks 40, 71, 100, 125). The test deletes its records. So the copy laid for the draw is my keep copy of the test (8eae833e): my far-dots file
+with one line added that keeps each tick's record in a folder. It is laid in the run tree by /tmp/lay and taken off after. No test of the branch changes.
+The base's own draw this way (Dec 10, /tmp/l31/film.log): 5 failed, 6 passed, 1 expected fail, 680 s; by box38.py 0, 71, 78, 0 on the list; 0, 78, 93, 0 with the box; 0, 58, 66, 0 by what the stills draw.
+AFTER THE DRAW, a read, no draw: python3 -B /tmp/l38/box38.py "trial film 6a754a5a" /tmp/l99/keep_s6709 film (box38.py as it lies, no line changed; it is pushed here beside these words).
+Stops: memory under 1,600 MB or 900 s (my poll stops it); disk under 3,050 MB (the watcher). Nothing starts under 1,640 MB memory, 1,640 MB on /, 3,250 MB on /tmp.
+
+FORECAST, each scored after
+D1. By what the stills draw, ticks 40, 71, 100, 125: 0, 58, 66, 0. The base's four, to the px. Why: by file the trial's rows stand at the base's places row for row, and its POSITION steps are the base's so far as my file reads went (c134, c136); the far stills are flat colour, so the NORMAL steps should move no px. If one number differs by one px, D1 is MISSED.
+D2. The old rule on the list: 0, 71, 78, 0. With the box: 0, 78, 93, 0.
+D3. The test's rows: 5 failed, 6 passed, 1 expected fail, as the base. The same five lines: the slit 22 px; clause (b) 9 px; clause (b) 1, 1 px; the piece before the skin 71 px; 78 px.
+D4. The test's own dots at the four ticks: 0, 0, 0, 0. The piece shows at 1902, 7131, 8236, 341 px, as the base.
+D5. 670 to 745 s, no time-out, no stall. Lowest disk 3,120 MB or over. 16 records kept, about 11 MB.
+
+B6709 (4), THE MAKE AFTER IT: its words and forecast are pushed apart, after the draw and before the make.
