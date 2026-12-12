@@ -3881,3 +3881,52 @@ beff21c1's to 0.0 mm on the 20 ticks.
    0743e0b4's top ups step 53.0 mm at the most, so 3 to 4.5 mm longer and under the bar's number), the idle as found
    (2 points, 0.3 mm), the way home after seed 3's ante 0; NOT READ: any other night, man or tick, and any test of
    record by me (his are STATED). A read on scratch calls no bar MET.
+
+### 45.47 (B7197 (4)): WHAT IS OPEN IN MY OWN PIECE, on paper, no start. Worst first as the seat sees it; and my pick
+WHERE THE NUMBERS COME FROM: my NOT MET list as mailed 1:33:18 PM. Each number was MEASURED when first read and is
+NOT RE-READ for this paper. THE SEAT MEASURE: for none of the seven do I hold a read from the seat's eye (px in a seat
+picture or an angle); what I hold is mm in the world and on how many nights or things. The seat's px is NOT READ for
+each, and I say what one seat read would take. The order is mine, by the mm and by how often it is drawn; it is a
+holding, not a measure. The men's hands under the top (Vince's, Donnie's top ups) are the men's piece and not in it.
+1. THE TOP-UP STACKS AND THE PAYMENT'S MONEY GO WITH NO HAND. In the world: no hand is stated at Vince's or Donnie's
+   top-ups (69 stacks on seeds 4, 10, 20 of 0743e0b4); 130 of 130 stacks that came into the world on the spans read
+   were first at the stand-in point; Sal's top-up stacks go 8 ticks before their stated touch, his hold 62.1 mm at
+   the least from their middles; Sal's ante beside a top-up goes with no hold within 143 mm; the payment's money
+   leaves on the game's tick and not with his hand. How often: every top up read. Seat: NOT READ.
+   WHAT IT WOULD TAKE: it is not the table's alone. By sum a stack begun at the wrist lands 15 to 19 ticks after the
+   given ends, and Donnie's crosses the edge 55.7 to 69.6 mm under the felt's top; so it wants the men's clip or
+   reach as well, which I may not touch. From me: a paper of the table's half (where a top-up stack is first drawn
+   and on which tick it leaves, src/scenes/table alone), then one scratch trial with its forecast; the men's half
+   through the lead. Cost of my half: UNKNOWN till that paper.
+2. THE KEYS DRAWN APART FROM THE WORLD ON A LOST NIGHT. 36 of 36 lost nights of seeds 1 to 96 on scratch e6404835:
+   92.1 mm riding on 29; 287.9 mm standing on 7 (seeds 11, 14, 16, 27, 36, 82, 96), where they then go with his hold
+   up to 263.8 mm from them. Row 8 / P8 red by name on scratch (8.57 mm against 60). Seat: NOT READ.
+   WHAT IT WOULD TAKE: the lead ruled it found, not mended; line 299 stays; way (iii) is closed on paper; way C is on
+   paper. A new way wants the lead's word first; then one scratch trial in src/scenes/table/keysend.ts, forecast
+   first, and the 7 standing nights read again (seven whole-night starts) with the keys' three row files.
+3. THREE CARDS OF SAL'S DEAL LEAVE WITH NO HAND AT THEM (FOUND FAULT by name, B6121 (4)): seed 21, card.6, card.17,
+   card.47, ticks 7,385, 7,391, 7,397; 316.8 mm at the touch on 0743e0b4. One night of those read. Seat: NOT READ.
+   WHAT IT WOULD TAKE: no new build. Scratch 3370f4c6 and fe5aba7b stand on 0743e0b4 (MEASURED by git today) and
+   read bars 1 to 8 MET; bar 9 is NOT MET by its letter (2 names against 1). It wants the lead's ruling on bar 9's
+   letter and his word to offer; then the checks of record on it, one start at a time.
+4. STEPS OVER 60 MM ON THE JOINED LINE. Fan down: 2, 3 and 7 steps on seeds 4, 10, 16 of 0743e0b4 (0 on the fan
+   trial, scratch only); 61.7 mm on seed 17 in Sal's "gather the cards" (mended on scratch 94f55891 only); 62.2,
+   62.2, 64.1, 61.4 mm on seeds 10, 11, 15 and 62.2 mm on seed 21; 60.5 mm on seed 22; 66.2 mm on seed 18; 65.2 mm
+   on seed 10. Each is 0.5 to 6.2 mm over the bar's number, on one tick. Seat: NOT READ.
+   WHAT IT WOULD TAKE: 94f55891 stands on 0743e0b4 and holds two of the mends; its own reds (35 steps over 60 mm on
+   9 of 24 nights, tests/table.fandown red by name) stand against offering it as it is. A paper first: which of the
+   mends can be carried one by one, each a scratch commit with its row.
+5. THE KEYS END ON A PILE OR A CARD at the kept place (6.00 mm on a made-up pile; 0.30 mm on a single card); a
+   thing at the kept place on 0 of 36 lost nights read. Seat: NOT READ; a made-up case, not drawn on a night read.
+6. THE CAMERA BY THE FLOOR on 1 of 60 kept tables (seed 4, tick 3,600): a take of my still tool, not the seat's eye.
+7. NOT DRAWN TODAY: the six-falls flag stays OFF, the let-go tick and T's three rolls NOT MET by name; the tracked
+   hand and the headset UNKNOWN. Nothing of them is seen from the seat while the flag is OFF.
+ONE SEAT READ, what it would take, for any one of 1 to 4: the two starts of 45.23 to 45.27 (the take of one tick,
+about 15 s, bound 19; one film draw from the seat, 1,280 x 720, whose first try ended by its bound and whose second
+was made), a picture of about 0.1 MB on my stills branch, no head in it by the crop or the line on heads says so.
+MY PICK: 3, Sal's deal. It is the one FOUND FAULT by name in my piece, it is the table's alone
+(src/scenes/table), its mend already stands on the joined line's top with bars 1 to 8 read MET on scratch, and it
+costs no build: a ruling on bar 9's letter and the checks of record. Second, if the lead would rather the commonest
+sight: the paper of the table's half of 1, no start. I hold no number that says 3 is worse at the seat than 1 or 2;
+by mm and by how often 1 and 2 are worse, and neither is the table's alone or free of a ruling that stands.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
