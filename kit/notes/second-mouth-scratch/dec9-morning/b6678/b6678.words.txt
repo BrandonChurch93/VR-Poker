@@ -1,0 +1,12 @@
+b6678 words, before c139's run. B6678 (the lead, clock 7:21 PM MT Dec 11) (1): by file, what step the 6 loop rows that stand at no skin row's place carry, against the rows they copy, in every shape.
+"By file, no run": I take it as no draw and no make. A read by file is one run of a pushed read tool that writes nothing.
+
+c138, SCORED (print c138.out): L1 MISSED in part (75 of 81 stand at a skin row's rest place), L2 HELD, L3 HELD, L4 HELD (461), L5 MISSED (every one of the 466 is moved by a shape).
+
+THE WAY: the trial does not name the rows the loop copies. c139 finds, in the fit's input, the rows whose NORMAL step is the loop row's in every shape.
+A weakness said first: two input rows can carry the same step; then the tool takes the nearest and says how many there were.
+
+FORECAST
+G1. Each of the 81 loop rows has an input row with the same NORMAL step in every shape.
+G2. For the 75: that input row stands at the loop row's own rest place.
+G3. For the 6: that input row stands off the loop row's rest place by under 2 mm (my fit moved the point at rest), its POSITION steps are the loop row's, and the trial keeps no skin row at the input row's place.
