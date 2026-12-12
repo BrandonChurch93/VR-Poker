@@ -2644,3 +2644,25 @@ ON TICKS 85,932 TO 85,964 (33 ticks), MEASURED:
   to 85,963 and ride from 85,964. So the asked ticks are the hand's way to the touch and the touch's own tick.
 WHAT THIS IS: a read on scratch. It calls no bar MET, names nothing and offers nothing. NOT READ on 8ccf9448: any
 other tick, night, seed or man; any row of his or of record; his top ups; the ticks after 85,975.
+
+### 45.4 (B7024 (1)): FORECAST, pushed before the start. ONE more start, a cast on the men's builder's scratch 8ccf9448
+WHAT: Donnie's held call of seed 2, its whole way in to the touch, on 8ccf944880a52ed43d1a8f332b662c24c89c3256 with
+the same one untracked probe (tests/zz_padpts3.test.ts, sha256 d1e579b7617fb9fa..., unchanged) and the same runner
+and reader. THE TICKS, found by me from my own print of 2:22 AM on 37c5b713 (d.s2.Donnie, seed 2, 47,380 to 47,500):
+"top up" since 47,384, "call" since 47,408 (cut), clip donnie.action.call.3, his two call stacks first at 47,420,
+idle from 47,500. No number of the men's builder's is in my hand. I print 47,380 to 47,500 (121 ticks) and read the
+way in from 47,408 to the touch tick the table's steps give.
+COMMAND: ZZ_SEED=2 ZZ_MAN=Donnie ZZ_FROM=47380 ZZ_TO=47500 NO_COLOR=1 timeout 82 npx vitest run tests/zz_padpts3.test.ts
+FORECAST:
+(a) exit 0, 1 test passed, about 66 s (bound 82, 1.25 times; the 2:22 AM read of the same span took 65 s); / at or
+    over 1,640 MB before and after (1,847 MB now).
+(b) his action reads "top up" since 47,384 and "call" since 47,408 (cut), drawn clip donnie.action.call.3, as on
+    37c5b713; his call's stacks have one touch tick, between 47,408 and 47,470.
+(c) from 47,408 to the touch the wrist's longest step is at or under 60.0 mm.
+(d) the wrist's place differs from 37c5b713's on some of the call's steps 0 to 3 (there 729.4 mm out on steps 0 to
+    2, straight up 50.4 to 50.5 mm a step).
+(e) from 47,408 to the touch: 0 pad points under the table's top, 0 under the rail's drawn face, 0 under the felt's
+    or another skin, 0 between the skins, on every tick.
+(f) beside, before the call and not asked: in his top up, pad points under the table's top on each of steps 1 to 3
+    (47,388 to 47,399), more than 0 on each, as found on 0743e0b4 for seed 1987.
+If any line falls, or the start ends from outside, I stop there and mail. A read on scratch calls no bar MET.
