@@ -7041,3 +7041,18 @@ records in this: none names these points.
   most sit on other points, at the ends of the lips' box. Why: NOT
   READ. No cause supposed. Nothing mended.
 - Tally: 467 cells, 110 not held, 4 not judged.
+
+### Forecast LA, written 11:08 PM MT before one run by sum
+
+A NEW reader of mine, each_shape_alone_at_named_weights_with_its_
+own_row_by_sum_no_file_made.py: each of the file's 67 shapes ALONE
+at weights 1, 0.5 and 0.25, with no rows and with its own row. Film
+ecafd11e, TIER film, NOT FITTED. NO head file made. Out: b6437/
+b6776_each_shape_alone_at_weights_1_0_5_0_25_with_its_own_row_by_
+sum_film_ecafd11e.json.
+
+- LA1 (a CHECK by the row's own words: at weight 1 the row takes
+  the stored normal onto the wanted one): at weight 1 no shape
+  alone holds a point further off in the box.
+- LA2 (a GUESS): at weight 0.5 the 67 shapes alone hold under 50
+  further-off points together.
