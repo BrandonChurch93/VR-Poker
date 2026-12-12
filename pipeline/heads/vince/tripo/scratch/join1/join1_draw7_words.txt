@@ -1,0 +1,37 @@
+join1_draw7_words.txt -- THE WORDS of ONE DRAW of the second trial film file of "join 1" (the seven left), by the lead's B6805
+(10:38 PM MT, Dec 11): "the laugh C6.21 at tick 60 from the seat, the seven-left film file, once". By /root/vince_head_second; written
+after the clock read 10:42:55 PM MT, Dec 11 (root free 2,193 MB, /dev/shm 3,723 MB, memory 6,939 MB free, read in that command).
+Written before any tool of this draw exists. No bar is set; nothing is called MET; nothing is placed, offered or laid.
+
+1. THE DRAW. As join1_draw5_paper.txt (5f926e19) words it, not reworded: the fourth draw's own command word for word (join1_draw2.sh:
+ the export /tmp/vh/tip, the drawer pipeline/mouth/proofb29f.mjs, the laugh C6.21 at ticks 18, 60, 70, close and seat, 1280 x 720, the
+ drawer stopped at 900 s) with ONE change: --head is the made file
+ /dev/shm/join1/pair/578e6037997cba5d145247d93102f5b1e9e637d2765417de5fd7631f5744eb76.vince-head.film.seven.glb
+ (9989532 B, blob 44e38c721d687be691453671d3bbab118797135d; its sha256 read from its bytes must be its name, or nothing is drawn).
+ ONE process. It writes six stills; that is the fourth draw's command and I change no word of it, so that the seat's still at tick 60
+ is drawn fifth of six as the fourth draw's was. ONE still is READ: vince_film_seat_laugh_t60.png. The other five are named with
+ their bytes and left unread: not compared, no px counted. Stills to /dev/shm/join1/M_laugh (nothing on root). The copies' link is
+ laid before and lifted after (texel11_appr.sh begin, end). The scratch is emptied first. Nothing runs beside it.
+
+2. THE STANDING SIDE is NOT drawn again: /dev/shm/join1/S_film/vince_film_seat_laugh_t60.png, the fourth draw's still
+ (1248767 B, sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4), as its print
+ join1_draw.film_standing.print.txt names it. The tool stops before drawing if that still does not read so, if the export's lights.ts
+ or drawer are not the blobs that print names, or if the clone's standing film head is not the blob that print names.
+
+3. COST, taken from the fourth draw's own seconds (its print): 269 s; memory's low 3,607 MB; root 2,196 MB before and after (0 MB);
+ /dev/shm 7 MB. The lead's condition: start if that cost is under 300 s (269 is) and root stays over 1,640 MB (root is read by the
+ tool before the start; under 1,640 MB it does not start). The stop at 900 s is the fourth draw's own and is not lengthened.
+
+4. THE READ AFTER, by file, by a tool pushed before it runs, through the guard, under 60 s: on the seat's still at tick 60, the made
+ file against the fourth draw's still: every px that differs (any channel, any amount), INSIDE and OUTSIDE the mouth's box
+ (x 599..663, y 355..382, both ends in: join1_px2.py's box of tick 60), each px with its place and its two colours; the list is
+ whole up to 300 px and says so in its own text if it is cut. Whether the tick, the action, the line and the weights laid are the
+ fourth draw's own is read from weights.jsonl and ticks.jsonl (all six lines; those are words of the drawer, not px).
+
+5. THE FORECAST, as it stands in 5f926e19, not reworded, for this still: (D2) OUTSIDE the box 0 to 5 px differ, the greatest
+ difference there under 10 levels; (D3) INSIDE the box 0 to 2 px; (D5) the still is not byte for byte the fourth draw's; if it is
+ the same bytes, D2 and D3 hold with 0. (D1) the tick, the action, the line and the weights laid are the fourth draw's own: YES.
+ (D4) is of the close stills, which this order does not read: NOT READ.
+
+6. WHAT IT DOES NOT SHOW: ticks 18 and 70; the close camera; any other seat; the rough tier; the tests; the gate; a blind sheet.
+ No word is said on how the still reads to the eye.
