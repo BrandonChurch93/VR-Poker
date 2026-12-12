@@ -4017,3 +4017,17 @@ and you say which in your next mail."
   promised beyond it; the turn is not ended while it is owed.
 - By pgrep nothing is running. A start needs a ruling that
   names it; none does.
+
+## Item 240 written, 10:47 AM MT Dec 12 (by file, no start)
+
+- Item 240 is in both papers: the dealer is Sal, and 4 of the
+  8 brow-key actions are the dealer's alone. Donnie's are
+  three MUSTS of kind "game" (look at his cards 0.3; ask for
+  cards 0.4; show his cards 0.4) and the react `lean in`
+  (0.5), which is no hold. A laugh row of his laid over one
+  of the three stands with the brows up to 0.18 or 0.24
+  higher near the action's end. Whether any of his 11 rows
+  falls there: the night's, NOT READ.
+- A reading of WHERE, not of why. No start run; none granted.
+  By pgrep nothing is running. Free on / 2948 MB. Next item
+  241; next read OS.

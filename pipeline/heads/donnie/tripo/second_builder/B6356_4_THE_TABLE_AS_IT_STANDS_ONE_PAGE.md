@@ -5508,6 +5508,38 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   join's face.
   No start is asked for here; the lead rules.
 - Tally: 816 cells, 185 not held, 5 not judged.
+240. Added 10:47 AM MT Dec 12: by file, no start: which of the 8
+  actions with a brow key are Donnie's.
+  Which of the 8 actions with a brow key (item 237 (3)) are
+  Donnie's. BY FILE, NO START, NO FORECAST; no cell is counted.
+  The join's tree /tmp/w/j3 (0743e0b4e) read only:
+  src/scenes/sal/puppet/respond.ts lines 28, 42, 49 to 52, 70,
+  75 to 81, 99, 107; config/showcase.json line 557;
+  src/scenes/sal/puppet/actions.ts lines 422 to 425, 495 to
+  498, 521 to 524.
+  - (1) THE DEALER IS SAL (config game.dealer, line 557;
+    respond.ts line 28). The dealer's alone: call for the
+    cards (line 80), read a hand (line 81), nudge (line 42),
+    offer the keys hand (line 99). Not Donnie's.
+  - (2) DONNIE'S, of kind "game", each a MUST: look at his
+    cards when he is dealt (line 51; brow 0.3 at 0.85 of the
+    action); ask for cards when his seat swaps (line 76; brow
+    0.4 at 0.85); show his cards when his hand is shown (line
+    81; brow 0.4 at 0.8). Each holds its brow key on ONE line;
+    which variant that line is of: NOT READ.
+  - (3) DONNIE'S, of kind "react": lean in, on the player's
+    all in (line 70, Donnie alone) and on cards seen by him
+    (line 107); brow 0.5 at 0.3. It is not of the holds of
+    system.ts line 849: a laugh begun over it takes its place.
+  So, by the files: a laugh row of his that falls while he
+  looks at his cards, asks for cards or shows them is laid
+  over that action, and near the action's end the brows stand
+  up to 0.18 or 0.24 higher (browInnerUp 0.36 to at most 0.60;
+  browOuterUp 0.34 and 0.38 to at most 0.58 and 0.62). Whether
+  any of his 11 rows falls there is the night's: NOT READ.
+  This is a reading of WHERE, not of why. No cause supposed.
+  Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
