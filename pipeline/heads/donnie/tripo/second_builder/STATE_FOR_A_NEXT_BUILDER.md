@@ -2812,3 +2812,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Read NM (item 192; /dev/shm/s1/nm.sh; 3 minutes): rough, the
   same count of twos. NM1 to NM5 held. Tally 626 cells, 135 not
   held, 5 not judged. Next mail due 3:57 AM.
+
+## Note of 4:00 AM MT Dec 12
+
+- Mail sent 3:57 AM (148 words); next due 4:22 AM.
+- Read NN (item 193; /dev/shm/s1/nn.sh; 12 minutes; reader
+  e4717ab47): where in the lips' box the further-off
+  point-frames lie. Film: 139,853 of 139,854 that stay and
+  211,812 of 211,839 that do not lie outside the middle three
+  columns (x under -15 or over 15). Rough: 121,264 of 121,668.
+  NN1 to NN5 held. Tally 631 cells, 135 not held, 5 not judged.

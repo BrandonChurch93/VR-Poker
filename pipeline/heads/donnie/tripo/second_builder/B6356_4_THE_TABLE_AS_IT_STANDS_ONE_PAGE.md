@@ -2584,6 +2584,52 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET; no set picked or offered.
 - Tally: 626 cells, 135 not held, 5 not judged.
 
+193. Added 4:00 AM MT Dec 12: read NN (run 3:47 to 3:59 AM by its
+  log).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader e4717ab47, a new file of mine; two records b6437/b6898_whe
+  re_in_the_lips_box_the_further_off_point_frames_that_stay_lie_and_
+  those_that_do_not_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f
+  9a}_join_0743e0b4e.json). Heads read back: ecafd11e 0ede6f9a
+  13409779. Cells of 10 mm by 10 mm of the lips' box (x -45 to 45, y
+  -110 to -70 mm), by the point's place at rest.
+  Film ecafd11e, TIER film, a row on every shape (67): by column of
+  x (mm), moved point-frames / further off that stay / further off
+  that do not: -45 to -35: 3,629,441 / 71,432 / 70,123; -35 to -25:
+  2,508,128 / 6,571 / 20,125; -25 to -15: 2,471,132 / 211 / 2,798;
+  -15 to -5: 2,113,939 / 0 / 5; -5 to 5: 1,600,212 / 1 / 21; 5 to
+  15: 2,114,511 / 0 / 1; 15 to 25: 2,436,388 / 3,717 / 11,108; 25 to
+  35: 2,421,356 / 5,303 / 7,774; 35 to 45: 3,662,420 / 52,619 /
+  99,884. Outside the middle three columns (x under -15 or over 15):
+  139,853 of the 139,854 that stay (100.0 in 100); 211,812 of the
+  211,839 that do not (100.0 in 100). By row of y: -110 to -100: 0 /
+  7; -100 to -90: 108,144 / 149,194; -90 to -80: 31,710 / 62,637;
+  -80 to -70: 0 / 1 (stay / not). The cell with the most that stay:
+  x -45 to -35, y -100 to -90: 52,153.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): by column
+  of x (mm), moved point-frames / further off that stay / further
+  off that do not: -45 to -35: 1,269,844 / 29,527 / 31,792; -35 to
+  -25: 2,075,546 / 32,702 / 51,760; -25 to -15: 1,782,661 / 5,911 /
+  13,260; -15 to -5: 943,714 / 158 / 3,011; -5 to 5: 715,580 / 0 /
+  0; 5 to 15: 888,151 / 246 / 1,541; 15 to 25: 2,042,511 / 9,674 /
+  48,351; 25 to 35: 1,700,478 / 29,354 / 24,854; 35 to 45: 1,357,236
+  / 14,096 / 22,169. Outside the middle three columns (x under -15
+  or over 15): 121,264 of the 121,668 that stay (99.7 in 100);
+  192,186 of the 196,738 that do not (97.7 in 100). By row of y:
+  -110 to -100: 0 / 0; -100 to -90: 94,516 / 104,895; -90 to -80:
+  27,152 / 91,843; -80 to -70: 0 / 0 (stay / not). The cell with the
+  most that stay: x -45 to -35, y -100 to -90: 29,135.
+  NN1 HELD (351,693, 139,854; 318,406, 121,668). NN2 HELD (139,853
+  of 139,854). NN3 HELD (x -45 to -35). NN4 HELD (100.0 in 100 of
+  those that do not stay against 100.0 of those that stay; the two
+  shares differ by 1 and 27 point-frames in the middle three
+  columns). NN5 HELD (121,264 of 121,668).
+  Read against his records: none holds these (rg by content at read
+  NG, 0 files). Why: NOT READ. No cause supposed. Nothing MET; no
+  set picked or offered.
+- Tally: 631 cells, 135 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
