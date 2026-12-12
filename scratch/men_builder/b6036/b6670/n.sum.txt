@@ -1,0 +1,192 @@
+B6670N MAN_HOLD fromSeatM 0.36 aboveFeltM 0.2; TABLE feltY 0.74 railRise 0.012 feltRadius 0.517 radius 0.6
+
+Vince: the table's point (-0.499, 0.94, 0.0); clip steps 26; pocket pose step 6, grab pose step 16
+Vince A. each step against the point, mm (whole / level / height of the part less the point's); the nearest pad's middle; the five pads' mean; the pads' lowest point's height over the felt (0.74)
+  step  0: wrist  252.8 /  220.7 /  -123.3; nearest pad index   179.9 /   65.5 /  -167.6; pads' mean  201.9 /   97.6 /  -176.7; pads' lowest    +8.8
+  step  1: wrist  230.9 /  203.0 /  -110.0; nearest pad index   165.5 /   30.5 /  -162.7; pads' mean  183.9 /   55.6 /  -175.3; pads' lowest    +3.1
+  step  2: wrist  216.9 /  194.1 /   -96.7; nearest pad index   177.4 /   89.2 /  -153.4; pads' mean  189.2 /   85.2 /  -169.0; pads' lowest    -0.0
+  step  3: wrist  212.3 /  195.3 /   -83.3; nearest pad index   210.2 /  157.4 /  -139.2; pads' mean  215.0 /  147.2 /  -156.7; pads' lowest    +2.0
+  step  4: wrist  217.9 /  206.3 /   -70.0; nearest pad little  241.6 /  162.5 /  -178.8; pads' mean  252.1 /  210.2 /  -139.2; pads' lowest   +10.3
+  step  5: wrist  232.7 /  225.7 /   -56.7; nearest pad little  274.7 /  222.3 /  -161.4; pads' mean  292.8 /  267.9 /  -118.2; pads' lowest   +25.6
+  step  6: wrist  243.2 /  238.0 /   -50.0; nearest pad little  292.0 /  249.7 /  -151.3; pads' mean  313.2 /  294.4 /  -107.0; pads' lowest   +34.6 <pocket>
+  step  7: wrist  243.2 /  238.0 /   -50.0; nearest pad little  292.0 /  249.7 /  -151.3; pads' mean  313.2 /  294.4 /  -107.0; pads' lowest   +34.6
+  step  8: wrist  243.2 /  238.0 /   -50.0; nearest pad little  292.0 /  249.7 /  -151.3; pads' mean  313.2 /  294.4 /  -107.0; pads' lowest   +34.6
+  step  9: wrist  243.2 /  238.0 /   -50.0; nearest pad little  292.0 /  249.7 /  -151.3; pads' mean  313.2 /  294.4 /  -107.0; pads' lowest   +34.6
+  step 10: wrist  203.3 /  193.1 /   -63.3; nearest pad little  230.9 /  158.6 /  -167.7; pads' mean  254.1 /  211.6 /  -140.7; pads' lowest   +19.0
+  step 11: wrist  168.7 /  150.3 /   -76.7; nearest pad little  188.1 /   72.9 /  -173.4; pads' mean  206.3 /  120.3 /  -167.7; pads' lowest   +12.1
+  step 12: wrist  143.4 /  111.7 /   -90.0; nearest pad little  179.9 /   50.5 /  -172.7; pads' mean  186.9 /   32.9 /  -184.0; pads' lowest    -1.1
+  step 13: wrist  126.1 /   72.3 /  -103.2; nearest pad little  194.4 /   56.8 /  -185.9; pads' mean  198.7 /   24.6 /  -197.2; pads' lowest   -14.4
+  step 14: wrist  123.3 /   40.5 /  -116.5; nearest pad ring    216.4 /   63.2 /  -207.0; pads' mean  219.2 /   61.4 /  -210.5; pads' lowest   -27.6
+  step 15: wrist  134.8 /   41.4 /  -128.3; nearest pad thumb   241.0 /   80.9 /  -227.0; pads' mean  243.6 /   99.6 /  -222.3; pads' lowest   -39.5
+  step 16: wrist  140.6 /   62.1 /  -126.1; nearest pad thumb   235.0 /   68.6 /  -224.8; pads' mean  244.5 /  106.5 /  -220.1; pads' lowest   -37.3 <grab>
+  step 17: wrist  140.6 /   62.1 /  -126.1; nearest pad thumb   235.0 /   68.6 /  -224.8; pads' mean  244.5 /  106.5 /  -220.1; pads' lowest   -37.3
+  step 18: wrist  140.6 /   62.1 /  -126.1; nearest pad thumb   235.0 /   68.6 /  -224.8; pads' mean  244.5 /  106.5 /  -220.1; pads' lowest   -37.3
+  step 19: wrist  140.6 /   62.1 /  -126.1; nearest pad thumb   235.0 /   68.6 /  -224.8; pads' mean  244.5 /  106.5 /  -220.1; pads' lowest   -37.3
+  step 20: wrist  150.0 /   68.5 /  -133.4; nearest pad thumb   240.0 /   72.3 /  -228.8; pads' mean  253.9 /  115.4 /  -226.1; pads' lowest   -41.1
+  step 21: wrist  164.3 /   87.5 /  -139.1; nearest pad thumb   233.0 /   55.5 /  -226.3; pads' mean  253.9 /  113.7 /  -227.0; pads' lowest   -38.6
+  step 22: wrist  183.4 /  122.5 /  -136.5; nearest pad thumb   214.5 /   19.0 /  -213.6; pads' mean  239.8 /  103.5 /  -216.4; pads' lowest   -30.7
+  step 23: wrist  212.1 /  164.5 /  -133.9; nearest pad thumb   200.3 /   20.7 /  -199.2; pads' mean  227.9 /  104.6 /  -202.5; pads' lowest   -16.4
+  step 24: wrist  247.1 /  209.3 /  -131.3; nearest pad thumb   193.0 /   60.4 /  -183.3; pads' mean  219.7 /  117.7 /  -185.5; pads' lowest    +2.0
+  step 25: wrist  266.2 /  232.3 /  -130.0; nearest pad thumb   192.8 /   81.1 /  -174.9; pads' mean  217.7 /  128.1 /  -175.9; pads' lowest   +13.3
+Vince B. nearest pass, pocket to grab (steps 6 to 16), wrist: step 14, 123.3 mm (level 40.5, height -116.5)
+Vince B. nearest pass, pocket to grab (steps 6 to 16), pads: step 12, 186.9 mm (level 32.9, height -184.0)
+Vince B. nearest pass, pocket to grab, any one pad: step 12, little, 179.9 mm
+Vince B. nearest pass, start to grab (steps 0 to 16), wrist: step 14, 123.3 mm (level 40.5, height -116.5)
+Vince B. nearest pass, start to grab (steps 0 to 16), pads: step 1, 183.9 mm (level 55.6, height -175.3)
+Vince B. nearest pass, start to grab, any one pad: step 1, index, 165.5 mm
+Vince B. nearest pass, the whole clip (steps 0 to 25), wrist: step 14, 123.3 mm (level 40.5, height -116.5)
+Vince B. nearest pass, the whole clip (steps 0 to 25), pads: step 1, 183.9 mm (level 55.6, height -175.3)
+Vince B. nearest pass, the whole clip, any one pad: step 1, index, 165.5 mm
+Vince C. travel from one clip step to the next, mm: wrist; pads' mean; the most of any one pad
+   0> 1:   46.5;   70.4;   75.2
+   1> 2:   46.5;   71.8;   77.0
+   2> 3:   46.5;   70.9;   75.8
+   3> 4:   46.5;   67.5;   72.0
+   4> 5:   46.5;   62.3;   67.4
+   5> 6:   23.3;   29.0;   31.7
+   6> 7:    0.0;    0.0;    0.0
+   7> 8:    0.0;    0.0;    0.0
+   8> 9:    0.0;    0.0;    0.0
+   9>10:   49.9;   90.3;   98.3
+  10>11:   49.9;   95.5;  103.7
+  11>12:   49.9;   88.8;   96.2
+  12>13:   44.7;   44.7;   44.7
+  13>14:   44.7;   44.7;   44.7
+  14>15:   41.5;   41.5;   41.5
+  15>16:   20.8;   20.8;   20.8
+  16>17:    0.0;    0.0;    0.0
+  17>18:    0.0;    0.0;    0.0
+  18>19:    0.0;    0.0;    0.0
+  19>20:    9.8;   11.0;   14.4
+  20>21:   30.4;   18.6;   20.6
+  21>22:   48.5;   36.7;   40.0
+  22>23:   48.5;   38.6;   41.5
+  23>24:   48.5;   41.3;   43.3
+  24>25:   24.3;   21.8;   22.4
+Vince C. longest one-step travel, pocket to grab, wrist: 49.9 mm into step 10
+Vince C. longest one-step travel, pocket to grab, pads: 95.5 mm into step 11
+Vince C. longest one-step travel, start to grab, wrist: 49.9 mm into step 10
+Vince C. longest one-step travel, start to grab, pads: 95.5 mm into step 11
+Vince D. given 24 ticks, pace S: 1.375 ticks a clip step; steps drawn inside the given ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] (17 poses, last 16); grab step 16 first drawn on tick 22 of 24; pocket step 6 first drawn on tick 9; closed form: touch tick 8, let go tick 22
+   wrist: touch on the pocket step (step 6) on tick 9: the hold 243.2 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 13 ticks; the hold's longest drawn step from touch to let go 49.9 mm on tick 17 (T6 60); over all 24 ticks 49.9 mm on tick 17
+   wrist: touch on the nearest pass of all steps to the grab (step 14) on tick 20: the hold 123.3 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 2 ticks; the hold's longest drawn step from touch to let go 41.5 mm on tick 21 (T6 60); over all 24 ticks 49.9 mm on tick 17
+   wrist: touch on the nearest pass of the steps drawn (step 14) on tick 20: the hold 123.3 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 2 ticks; the hold's longest drawn step from touch to let go 41.5 mm on tick 21 (T6 60); over all 24 ticks 49.9 mm on tick 17
+   pads: touch on the pocket step (step 6) on tick 9: the hold 313.2 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 13 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 16 (T6 60); over all 24 ticks 95.5 mm on tick 16
+   pads: touch on the nearest pass of all steps to the grab (step 1) on tick 2: the hold 183.9 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 20 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 16 (T6 60); over all 24 ticks 95.5 mm on tick 16
+   pads: touch on the nearest pass of the steps drawn (step 1) on tick 2: the hold 183.9 mm from the point (T5 30); let go (step 16) on tick 22 of 24 given, 2 ticks before the end (T7); rides 20 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 16 (T6 60); over all 24 ticks 95.5 mm on tick 16
+Vince D. given 24 ticks, pace W: 1.375 ticks a clip step; steps drawn inside the given ticks: [0, 2, 5, 8, 11, 14] (6 poses, last 14); grab step 16 first drawn on tick NEVER inside of 24; pocket step 6 first drawn on tick NEVER (passed between two poses); closed form: touch tick 8, let go tick 22
+   wrist: touch on the pocket step (step 6): that step is not drawn at this pace
+   wrist: touch on the nearest pass of all steps to the grab (step 14) tick 20: the grab step is not drawn inside 24
+   wrist: touch on the nearest pass of the steps drawn (step 14) tick 20: the grab step is not drawn inside 24
+   pads: touch on the pocket step (step 6): that step is not drawn at this pace
+   pads: touch on the nearest pass of all steps to the grab (step 1): that step is not drawn at this pace
+   pads: touch on the nearest pass of the steps drawn (step 2) tick 4: the grab step is not drawn inside 24
+Vince D. given 28 ticks, pace S: 1.625 ticks a clip step; steps drawn inside the given ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16] (17 poses, last 16); grab step 16 first drawn on tick 26 of 28; pocket step 6 first drawn on tick 10; closed form: touch tick 9, let go tick 26
+   wrist: touch on the pocket step (step 6) on tick 10: the hold 243.2 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 16 ticks; the hold's longest drawn step from touch to let go 49.9 mm on tick 20 (T6 60); over all 28 ticks 49.9 mm on tick 20
+   wrist: touch on the nearest pass of all steps to the grab (step 14) on tick 23: the hold 123.3 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 3 ticks; the hold's longest drawn step from touch to let go 41.5 mm on tick 25 (T6 60); over all 28 ticks 49.9 mm on tick 20
+   wrist: touch on the nearest pass of the steps drawn (step 14) on tick 23: the hold 123.3 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 3 ticks; the hold's longest drawn step from touch to let go 41.5 mm on tick 25 (T6 60); over all 28 ticks 49.9 mm on tick 20
+   pads: touch on the pocket step (step 6) on tick 10: the hold 313.2 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 16 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 18 (T6 60); over all 28 ticks 95.5 mm on tick 18
+   pads: touch on the nearest pass of all steps to the grab (step 1) on tick 2: the hold 183.9 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 24 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 18 (T6 60); over all 28 ticks 95.5 mm on tick 18
+   pads: touch on the nearest pass of the steps drawn (step 1) on tick 2: the hold 183.9 mm from the point (T5 30); let go (step 16) on tick 26 of 28 given, 2 ticks before the end (T7); rides 24 ticks; the hold's longest drawn step from touch to let go 95.5 mm on tick 18 (T6 60); over all 28 ticks 95.5 mm on tick 18
+Vince D. given 28 ticks, pace W: 1.625 ticks a clip step; steps drawn inside the given ticks: [0, 2, 4, 7, 9, 12, 14] (7 poses, last 14); grab step 16 first drawn on tick NEVER inside of 28; pocket step 6 first drawn on tick NEVER (passed between two poses); closed form: touch tick 9, let go tick 26
+   wrist: touch on the pocket step (step 6): that step is not drawn at this pace
+   wrist: touch on the nearest pass of all steps to the grab (step 14) tick 24: the grab step is not drawn inside 28
+   wrist: touch on the nearest pass of the steps drawn (step 14) tick 24: the grab step is not drawn inside 28
+   pads: touch on the pocket step (step 6): that step is not drawn at this pace
+   pads: touch on the nearest pass of all steps to the grab (step 1): that step is not drawn at this pace
+   pads: touch on the nearest pass of the steps drawn (step 12) tick 20: the grab step is not drawn inside 28
+
+Donnie: the table's point (0.497, 0.94, 0.0); clip steps 21; pocket pose step 6, grab pose step 14
+Donnie A. each step against the point, mm (whole / level / height of the part less the point's); the nearest pad's middle; the five pads' mean; the pads' lowest point's height over the felt (0.74)
+  step  0: wrist  219.1 /  177.8 /  -128.0; nearest pad index   161.1 /   44.9 /  -154.7; pads' mean  172.5 /   50.1 /  -165.0; pads' lowest   +18.6
+  step  1: wrist  240.0 /  189.9 /  -146.7; nearest pad index   188.1 /   60.9 /  -177.9; pads' mean  199.5 /   65.4 /  -188.4; pads' lowest    -6.4
+  step  2: wrist  282.8 /  214.6 /  -184.1; nearest pad index   244.1 /   95.2 /  -224.7; pads' mean  255.6 /   97.8 /  -236.1; pads' lowest   -57.2
+  step  3: wrist  326.4 /  239.7 /  -221.5; nearest pad index   301.2 /  131.4 /  -271.0; pads' mean  313.6 /  132.3 /  -284.3; pads' lowest  -108.0
+  step  4: wrist  370.6 /  265.2 /  -258.9; nearest pad index   358.3 /  168.9 /  -315.9; pads' mean  372.4 /  168.7 /  -332.1; pads' lowest  -158.0
+  step  5: wrist  415.2 /  290.8 /  -296.3; nearest pad index   414.5 /  206.8 /  -359.3; pads' mean  431.6 /  206.7 /  -378.9; pads' lowest  -206.9
+  step  6: wrist  437.6 /  303.7 /  -315.0; nearest pad index   442.2 /  225.5 /  -380.4; pads' mean  461.1 /  226.1 /  -401.9; pads' lowest  -231.6 <pocket>
+  step  7: wrist  412.4 /  278.6 /  -304.1; nearest pad index   415.4 /  195.4 /  -366.5; pads' mean  433.3 /  194.0 /  -387.4; pads' lowest  -215.4
+  step  8: wrist  363.3 /  228.8 /  -282.2; nearest pad index   366.2 /  136.6 /  -339.7; pads' mean  382.4 /  132.0 /  -358.8; pads' lowest  -184.1
+  step  9: wrist  316.7 /  180.3 /  -260.4; nearest pad index   325.0 /   80.1 /  -315.0; pads' mean  339.9 /   72.9 /  -332.0; pads' lowest  -154.3
+  step 10: wrist  273.8 /  134.4 /  -238.5; nearest pad index   294.7 /   28.6 /  -293.3; pads' mean  308.5 /   20.1 /  -307.9; pads' lowest  -126.7
+  step 11: wrist  236.5 /   95.0 /  -216.6; nearest pad index   278.3 /   39.0 /  -275.5; pads' mean  291.0 /   44.8 /  -287.5; pads' lowest  -102.3
+  step 12: wrist  208.1 /   73.2 /  -194.8; nearest pad thumb   273.9 /   52.5 /  -268.8; pads' mean  289.6 /   97.3 /  -272.8; pads' lowest   -85.2
+  step 13: wrist  178.8 /   73.6 /  -162.9; nearest pad thumb   259.6 /   87.7 /  -244.4; pads' mean  279.4 /  131.5 /  -246.5; pads' lowest   -57.1
+  step 14: wrist  161.2 /   73.5 /  -143.5; nearest pad thumb   245.2 /   96.9 /  -225.2; pads' mean  265.1 /  140.3 /  -224.9; pads' lowest   -34.0 <grab>
+  step 15: wrist  167.9 /   75.6 /  -149.9; nearest pad thumb   249.1 /   95.1 /  -230.3; pads' mean  269.8 /  137.9 /  -231.9; pads' lowest   -41.7
+  step 16: wrist  168.6 /   73.3 /  -151.8; nearest pad thumb   230.3 /   70.8 /  -219.1; pads' mean  248.0 /  112.9 /  -220.8; pads' lowest   -30.6
+  step 17: wrist  169.1 /   87.0 /  -145.0; nearest pad thumb   200.9 /   32.3 /  -198.3; pads' mean  211.8 /   68.8 /  -200.3; pads' lowest   -11.0
+  step 18: wrist  182.0 /  118.4 /  -138.2; nearest pad index   178.6 /   31.5 /  -175.8; pads' mean  185.7 /   24.3 /  -184.1; pads' lowest    +2.9
+  step 19: wrist  204.8 /  157.1 /  -131.4; nearest pad index   163.4 /   27.4 /  -161.0; pads' mean  172.9 /   27.6 /  -170.7; pads' lowest   +14.0
+  step 20: wrist  219.1 /  177.8 /  -128.0; nearest pad index   161.1 /   44.9 /  -154.7; pads' mean  172.5 /   50.1 /  -165.0; pads' lowest   +18.6
+Donnie B. nearest pass, pocket to grab (steps 6 to 14), wrist: step 14, 161.2 mm (level 73.5, height -143.5)
+Donnie B. nearest pass, pocket to grab (steps 6 to 14), pads: step 14, 265.1 mm (level 140.3, height -224.9)
+Donnie B. nearest pass, pocket to grab, any one pad: step 14, thumb, 245.2 mm
+Donnie B. nearest pass, start to grab (steps 0 to 14), wrist: step 14, 161.2 mm (level 73.5, height -143.5)
+Donnie B. nearest pass, start to grab (steps 0 to 14), pads: step 0, 172.5 mm (level 50.1, height -165.0)
+Donnie B. nearest pass, start to grab, any one pad: step 0, index, 161.1 mm
+Donnie B. nearest pass, the whole clip (steps 0 to 20), wrist: step 14, 161.2 mm (level 73.5, height -143.5)
+Donnie B. nearest pass, the whole clip (steps 0 to 20), pads: step 0, 172.5 mm (level 50.1, height -165.0)
+Donnie B. nearest pass, the whole clip, any one pad: step 0, index, 161.1 mm
+Donnie C. travel from one clip step to the next, mm: wrist; pads' mean; the most of any one pad
+   0> 1:   23.0;   28.1;   29.2
+   1> 2:   46.0;   57.8;   59.9
+   2> 3:   46.0;   59.3;   61.5
+   3> 4:   46.0;   60.1;   62.7
+   4> 5:   46.0;   60.3;   63.3
+   5> 6:   23.0;   30.1;   31.8
+   6> 7:   28.2;   35.3;   37.3
+   7> 8:   56.4;   68.4;   71.9
+   8> 9:   56.4;   65.4;   67.9
+   9>10:   56.4;   62.3;   63.9
+  10>11:   56.4;   59.3;   59.8
+  11>12:   56.3;   55.3;   56.7
+  12>13:   47.0;   43.3;   44.2
+  13>14:   21.2;   23.8;   25.2
+  14>15:    8.2;    8.5;    9.7
+  15>16:   30.0;   27.4;   31.0
+  16>17:   46.5;   48.7;   52.0
+  17>18:   46.5;   48.7;   51.1
+  18>19:   46.5;   48.5;   51.1
+  19>20:   23.2;   24.1;   25.4
+Donnie C. longest one-step travel, pocket to grab, wrist: 56.4 mm into step 11
+Donnie C. longest one-step travel, pocket to grab, pads: 68.4 mm into step 8
+Donnie C. longest one-step travel, start to grab, wrist: 56.4 mm into step 11
+Donnie C. longest one-step travel, start to grab, pads: 68.4 mm into step 8
+Donnie D. given 24 ticks, pace S: 1.571 ticks a clip step; steps drawn inside the given ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (15 poses, last 14); grab step 14 first drawn on tick 22 of 24; pocket step 6 first drawn on tick 10; closed form: touch tick 9, let go tick 22
+   wrist: touch on the pocket step (step 6) on tick 10: the hold 437.6 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 12 ticks; the hold's longest drawn step from touch to let go 56.4 mm on tick 18 (T6 60); over all 24 ticks 56.4 mm on tick 18
+   wrist: touch on the nearest pass of all steps to the grab (step 14) on tick 22: the hold 161.2 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 0 ticks; the hold's longest drawn step from touch to let go 0.0 mm on tick 22 (T6 60); over all 24 ticks 56.4 mm on tick 18
+   wrist: touch on the nearest pass of the steps drawn (step 14) on tick 22: the hold 161.2 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 0 ticks; the hold's longest drawn step from touch to let go 0.0 mm on tick 22 (T6 60); over all 24 ticks 56.4 mm on tick 18
+   pads: touch on the pocket step (step 6) on tick 10: the hold 461.1 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 12 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 13 (T6 60); over all 24 ticks 68.4 mm on tick 13
+   pads: touch on the nearest pass of all steps to the grab (step 0) on tick 0: the hold 172.5 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 22 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 13 (T6 60); over all 24 ticks 68.4 mm on tick 13
+   pads: touch on the nearest pass of the steps drawn (step 0) on tick 0: the hold 172.5 mm from the point (T5 30); let go (step 14) on tick 22 of 24 given, 2 ticks before the end (T7); rides 22 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 13 (T6 60); over all 24 ticks 68.4 mm on tick 13
+Donnie D. given 24 ticks, pace W: 1.571 ticks a clip step; steps drawn inside the given ticks: [0, 2, 5, 7, 10, 12] (6 poses, last 12); grab step 14 first drawn on tick NEVER inside of 24; pocket step 6 first drawn on tick NEVER (passed between two poses); closed form: touch tick 9, let go tick 22
+   wrist: touch on the pocket step (step 6): that step is not drawn at this pace
+   wrist: touch on the nearest pass of all steps to the grab (step 14): that step is not drawn at this pace
+   wrist: touch on the nearest pass of the steps drawn (step 12) tick 20: the grab step is not drawn inside 24
+   pads: touch on the pocket step (step 6): that step is not drawn at this pace
+   pads: touch on the nearest pass of all steps to the grab (step 0) tick 0: the grab step is not drawn inside 24
+   pads: touch on the nearest pass of the steps drawn (step 0) tick 0: the grab step is not drawn inside 24
+Donnie D. given 28 ticks, pace S: 1.857 ticks a clip step; steps drawn inside the given ticks: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14] (15 poses, last 14); grab step 14 first drawn on tick 26 of 28; pocket step 6 first drawn on tick 12; closed form: touch tick 11, let go tick 26
+   wrist: touch on the pocket step (step 6) on tick 12: the hold 437.6 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 14 ticks; the hold's longest drawn step from touch to let go 56.4 mm on tick 21 (T6 60); over all 28 ticks 56.4 mm on tick 21
+   wrist: touch on the nearest pass of all steps to the grab (step 14) on tick 26: the hold 161.2 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 0 ticks; the hold's longest drawn step from touch to let go 0.0 mm on tick 26 (T6 60); over all 28 ticks 56.4 mm on tick 21
+   wrist: touch on the nearest pass of the steps drawn (step 14) on tick 26: the hold 161.2 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 0 ticks; the hold's longest drawn step from touch to let go 0.0 mm on tick 26 (T6 60); over all 28 ticks 56.4 mm on tick 21
+   pads: touch on the pocket step (step 6) on tick 12: the hold 461.1 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 14 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 15 (T6 60); over all 28 ticks 68.4 mm on tick 15
+   pads: touch on the nearest pass of all steps to the grab (step 0) on tick 0: the hold 172.5 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 26 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 15 (T6 60); over all 28 ticks 68.4 mm on tick 15
+   pads: touch on the nearest pass of the steps drawn (step 0) on tick 0: the hold 172.5 mm from the point (T5 30); let go (step 14) on tick 26 of 28 given, 2 ticks before the end (T7); rides 26 ticks; the hold's longest drawn step from touch to let go 68.4 mm on tick 15 (T6 60); over all 28 ticks 68.4 mm on tick 15
+Donnie D. given 28 ticks, pace W: 1.857 ticks a clip step; steps drawn inside the given ticks: [0, 2, 4, 6, 8, 10, 12] (7 poses, last 12); grab step 14 first drawn on tick NEVER inside of 28; pocket step 6 first drawn on tick 12; closed form: touch tick 11, let go tick 26
+   wrist: touch on the pocket step (step 6) tick 12: the grab step is not drawn inside 28
+   wrist: touch on the nearest pass of all steps to the grab (step 14): that step is not drawn at this pace
+   wrist: touch on the nearest pass of the steps drawn (step 12) tick 24: the grab step is not drawn inside 28
+   pads: touch on the pocket step (step 6) tick 12: the grab step is not drawn inside 28
+   pads: touch on the nearest pass of all steps to the grab (step 0) tick 0: the grab step is not drawn inside 28
+   pads: touch on the nearest pass of the steps drawn (step 0) tick 0: the grab step is not drawn inside 28
+
+Vince E. given 24 ticks, pace W2, wrist: poses drawn [0, 3, 6, 10, 13, 16] on ticks [0, 4, 8, 12, 16, 20]; the pocket step 6 drawn on tick 8; grab step 16 drawn on tick 20 of 24, 4 before the end; travel in one drawn step 139.6, 116.3, 49.9, 141.7, 95.9 mm (longest 141.7; T6 60); nearest drawn pose to the point: step 13 on tick 16, 126.1 mm (T5 30); from there to the grab the longest 95.9 mm, rides 4 ticks
+Vince E. given 24 ticks, pace W2, pads: poses drawn [0, 3, 6, 10, 13, 16] on ticks [0, 4, 8, 12, 16, 20]; the pocket step 6 drawn on tick 8; grab step 16 drawn on tick 20 of 24, 4 before the end; travel in one drawn step 212.4, 158.6, 90.3, 223.3, 95.9 mm (longest 223.3; T6 60); nearest drawn pose to the point: step 13 on tick 16, 198.7 mm (T5 30); from there to the grab the longest 95.9 mm, rides 4 ticks
+Vince E. given 28 ticks, pace W2, wrist: poses drawn [0, 3, 5, 8, 11, 13, 16] on ticks [0, 4, 8, 12, 16, 20, 24]; the pocket step 6 not drawn; grab step 16 drawn on tick 24 of 28, 4 before the end; travel in one drawn step 139.6, 93.0, 23.3, 99.8, 92.5, 95.9 mm (longest 139.6; T6 60); nearest drawn pose to the point: step 13 on tick 20, 126.1 mm (T5 30); from there to the grab the longest 95.9 mm, rides 4 ticks
+Vince E. given 28 ticks, pace W2, pads: poses drawn [0, 3, 5, 8, 11, 13, 16] on ticks [0, 4, 8, 12, 16, 20, 24]; the pocket step 6 not drawn; grab step 16 drawn on tick 24 of 28, 4 before the end; travel in one drawn step 212.4, 129.7, 29.0, 185.3, 128.1, 95.9 mm (longest 212.4; T6 60); nearest drawn pose to the point: step 13 on tick 20, 198.7 mm (T5 30); from there to the grab the longest 95.9 mm, rides 4 ticks
+Donnie E. given 24 ticks, pace W2, wrist: poses drawn [0, 3, 6, 8, 11, 14] on ticks [0, 4, 8, 12, 16, 20]; the pocket step 6 drawn on tick 8; grab step 14 drawn on tick 20 of 24, 4 before the end; travel in one drawn step 114.9, 114.9, 84.5, 169.1, 119.3 mm (longest 169.1; T6 60); nearest drawn pose to the point: step 14 on tick 20, 161.2 mm (T5 30); from there to the grab the longest 0.0 mm, rides 0 ticks
+Donnie E. given 24 ticks, pace W2, pads: poses drawn [0, 3, 6, 8, 11, 14] on ticks [0, 4, 8, 12, 16, 20]; the pocket step 6 drawn on tick 8; grab step 14 drawn on tick 20 of 24, 4 before the end; travel in one drawn step 145.2, 150.5, 103.7, 186.8, 115.3 mm (longest 186.8; T6 60); nearest drawn pose to the point: step 0 on tick 0, 172.5 mm (T5 30); from there to the grab the longest 186.8 mm, rides 20 ticks
+Donnie E. given 28 ticks, pace W2, wrist: poses drawn [0, 2, 5, 7, 9, 12, 14] on ticks [0, 4, 8, 12, 16, 20, 24]; the pocket step 6 not drawn; grab step 14 drawn on tick 24 of 28, 4 before the end; travel in one drawn step 68.9, 137.9, 14.8, 112.7, 169.1, 66.7 mm (longest 169.1; T6 60); nearest drawn pose to the point: step 14 on tick 24, 161.2 mm (T5 30); from there to the grab the longest 0.0 mm, rides 0 ticks
+Donnie E. given 28 ticks, pace W2, pads: poses drawn [0, 2, 5, 7, 9, 12, 14] on ticks [0, 4, 8, 12, 16, 20, 24]; the pocket step 6 not drawn; grab step 14 drawn on tick 24 of 28, 4 before the end; travel in one drawn step 85.9, 179.6, 15.3, 133.8, 176.4, 64.8 mm (longest 179.6; T6 60); nearest drawn pose to the point: step 0 on tick 0, 172.5 mm (T5 30); from there to the grab the longest 179.6 mm, rides 24 ticks
