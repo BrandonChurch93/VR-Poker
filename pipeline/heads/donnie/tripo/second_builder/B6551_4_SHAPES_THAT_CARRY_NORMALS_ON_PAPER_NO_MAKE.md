@@ -2452,3 +2452,32 @@ yet looked at. Forecast:
 - AR3: all of the head's area on the scratch file is 44,944.4
   less what the box lost, within 1 mm2 (rows by the box change
   nothing outside it).
+
+## By area: the read (5:28 PM MT). AR3 FELL; AR1, AR2 held
+
+His reader not changed; forecast at f725bb4c8 before the read;
+film ecafd11e read again after by hash: unchanged. No draw.
+Read against his records in this: the reader is his. Records
+b6437/b6609_his_reader_shape_normals_at_f133_peak_on_film_
+ecafd11e.json and b6437/b6609_scratch_film_13409779_his_reader_
+shape_normals_at_f133_peak.json. F1.33's peak:
+| file | where | points over 10 | mm2 of triangles over 10 |
+|---|---|---|---|
+| ecafd11e, no rows | the lips' box | 715 of 799 | 5,663.2 |
+| the scratch file | the lips' box | 342 of 799 | 1,461.0 |
+| ecafd11e, no rows | all of the head | 4,144 of 9,650 | 44,944.4 |
+| the scratch file | all of the head | 3,771 of 9,650 | 40,495.3 |
+- AR1 held: his reader on ecafd11e reads 715 of 799, as the
+  sum's record.
+- AR2 held: the box's area 1,461.0 against 5,663.2 mm2 (25.8 in
+  100; half would be 2,831.6).
+- AR3 FELL: the box lost 4,202.2 mm2; all of the head lost
+  4,449.1; 246.9 mm2 more than the box, not within 1. His
+  reader counts a triangle by the mean of its points; I read
+  the 246.9 as triangles that reach across the box's edge, with
+  a point inside and their middle outside. NOT READ by
+  triangle. By POINTS the rows change nothing outside the box
+  (3,771 = 4,144 less 373); by his reader's AREA they do, by
+  246.9 mm2.
+A SCRATCH FILE, NOT FITTED; this calls nothing MET; not a draw.
+Forecasts in all: 234 cells, 65 not held, 2 not judged.
