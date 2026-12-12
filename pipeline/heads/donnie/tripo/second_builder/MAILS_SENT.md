@@ -55,7 +55,7 @@ Nothing built, touched, offered. Disk 2,629 MB. Tip 74055c12c.
 Next: the (4) paper's 202 numbers found in no record, by eye. Mail 5:10 PM.
 ```
 
-## Mail to /root, 5:05 PM MT Dec 11, 148 words, answers B6600
+## Mail to /root, 5:05 PM MT Dec 11, 148 words, answers B6600, SENT
 
 ```
 5:05 PM MT. Forecasts: 56 of 196 cells fell.

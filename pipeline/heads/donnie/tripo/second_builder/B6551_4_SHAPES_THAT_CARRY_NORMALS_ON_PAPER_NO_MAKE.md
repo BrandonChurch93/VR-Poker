@@ -1800,3 +1800,30 @@ Also set down, not mailed as found: of the 566 skin points the
 fitted film does not keep, 169 rest in the lips' box and 566 -
 169 = 397 outside it (the rows-kept record's own counts, the
 subtraction by a tool). Where the 397 lie: NOT READ; next.
+
+## Where the skin points the fitted film does not keep rest: FORECAST (5:07 PM MT)
+
+By file, no make, no fit run. A new reader (skin_points_the_
+fitted_file_does_not_keep_by_where_they_rest.py), committed with
+this forecast before its run. Film ecafd11e (NOT FITTED) beside
+scratch fitted 2da45963 and its fit's report (/dev/shm/f/w7.j3.
+fit.film.json, in no commit). A READ THAT TAKES IN A FITTED
+FILE: it calls nothing MET.
+Sought first, by name and by rg: none of mine reads where they
+rest. The fit's own reports, read by key by a line of my own,
+NOT a committed reader: lipLoop.shellsOfSkinThatHungOnTheOld
+Inside is a list of 28 shells, the largest 2,833 triangles,
+2,937 in all, in my scratch report and in the join's built/
+donnie.film.json for his film 657a61c8; for rough 0ede6f9a 1
+shell of 248. STATED by the fit's report; so the fit's own
+record says what goes beside the lining: shells of skin that
+hung on the old inside.
+Forecast:
+- W1: 566 not kept; 169 in the lips' box, 397 outside it.
+- W2: over half of the 397 rest behind z = -5 mm (behind the
+  fit's mouth box).
+- W3: fewer than 40 of the 397 rest above y = -40 mm.
+- W4: of the 566 that have a kept skin point within 3 mm in x
+  and y, over 90 in 100 stand over 5 mm behind the foremost one.
+- W5: the skin triangles with all three points not kept number
+  under 2,937.
