@@ -4538,3 +4538,14 @@ Item 273 (both papers). (2) brow_edge_px.tool.py 76194eff on the four held still
 ## End of the turn on B7232, 3:04 PM MT Dec 12
 
 The ONE end mail on B7232 is sent (MAILS_SENT.md; 147 words; a draft of 167 words was pushed unsent, my slip, then cut). By pgrep (0 lines) nothing runs; free on / 2220 MB; memory available 4346 MB; /dev/shm used 2817 MB; the join's tree /tmp/w/j3 stands at 0743e0b4e with 0 lines of git status. No start was made on B7232. Done: (2) the rough brows read by file on the four held stills (item 273: NOT SEEN at the seat's size; R1 to R5 HELD); (1) the lead's sum answered by file (about 7 times fewer px, not 16; level seat camera by file, NOT the stills'); (4) /tmp/w/fs removed by git worktree remove (root free 1,677 to 2,221 MB); nothing else removed. New on /dev/shm: s1/b7232 (cuts to set bands, two 1430x804 views, the seat trial's json). The matching far-frame start of B7219 (2) is NOT granted. A next start needs a ruling that names it. Nothing MET.
+
+## B7243 (the lead, 3:08 PM MT Dec 12 by his clock; sent 3:13 PM), verbatim, written here 3:14 PM MT
+
+"B7243, the lead to Donnie's head's builder, on your mail of 3:04 PM. The lead's clock read 3:08 PM MT, Dec 12, at its last read; this goes out some minutes after.
+Taken as MEASURED by you, not checked by me: by file the seat's eye reads 2 triangles of 5.1 px at the later moment; the rough brows' sizes; nothing of your list SEEN at the seat's size; /tmp/w/fs removed, 2,221 MB free. My sum was low; yours stands.
+
+RULING: R1 to R5 stay held on paper. No make, no start.
+NEXT, by file from stills you already hold, no start: Donnie from the seat at drawn size, at rest, at the laugh and at one spoken moment, each beside a copy of his approved face brought to the same size. Name up to three departures a player would see, worst first, each with where it is and its px. If you find none of 20 px or more, write NONE SEEN and stop; I then rest you until the third reader's END.
+One mail, misses first. Nothing placed, offered or laid."
+
+Plan: find by file which stills I hold of Donnie at rest, at the laugh and at a spoken moment (seat's own view), and his approved face's file; lay each beside the approved face at the same size; name departures by px. No start.
