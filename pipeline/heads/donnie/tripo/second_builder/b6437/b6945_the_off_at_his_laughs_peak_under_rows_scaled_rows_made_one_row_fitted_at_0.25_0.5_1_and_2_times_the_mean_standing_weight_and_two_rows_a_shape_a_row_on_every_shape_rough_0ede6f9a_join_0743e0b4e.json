@@ -1,0 +1,184 @@
+{
+ "tool": "the_off_at_one_named_face_under_rows_scaled_rows_made_one_row_fitted_at_named_times_each_shape_s_mean_standing_weight_and_two_rows_a_shape_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "lineFilesReadForTheMeanStandingWeights": 170,
+ "framesRead": 29607,
+ "face": "his_laughs_peak",
+ "shapesOfTheFace": {
+  "jawOpen": 0.5,
+  "mouthSmileLeft": 1.0,
+  "mouthSmileRight": 1.0,
+  "cheekSquintLeft": 0.75,
+  "cheekSquintRight": 0.75,
+  "mouthLowerDownLeft": 1.0,
+  "mouthLowerDownRight": 1.0,
+  "browOuterUpLeft": 0.34,
+  "browOuterUpRight": 0.38,
+  "browInnerUp": 0.36
+ },
+ "shapesNamedThatAreNoShapeOfTheFile": [],
+ "jawScaleAppliedToTheFace": false,
+ "rowsNamed": 57,
+ "shapesOfTheFaceWithARow": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "browInnerUp"
+ ],
+ "shapesOfTheFaceThatStandInNoLineFrameAndCarryScaledsRow": [
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight"
+ ],
+ "meanStandingWeightOfTheFacesShapes": {
+  "jawOpen": 0.0712,
+  "mouthSmileLeft": 0.2054,
+  "mouthSmileRight": 0.205,
+  "cheekSquintLeft": 0.1802,
+  "cheekSquintRight": 0.1802,
+  "browOuterUpLeft": 0.3018,
+  "browOuterUpRight": 0.2613,
+  "browInnerUp": 0.3382
+ },
+ "times": [
+  0.25,
+  0.5,
+  1.0,
+  2.0
+ ],
+ "knotsTimesTheMean": [
+  0.5,
+  2.0
+ ],
+ "knotsOfTheFacesShapes": {
+  "jawOpen": [
+   0.0356,
+   0.1424
+  ],
+  "mouthSmileLeft": [
+   0.1027,
+   0.4108
+  ],
+  "mouthSmileRight": [
+   0.1025,
+   0.41
+  ],
+  "cheekSquintLeft": [
+   0.0901,
+   0.3605
+  ],
+  "cheekSquintRight": [
+   0.0901,
+   0.3605
+  ],
+  "browOuterUpLeft": [
+   0.1509,
+   0.6037
+  ],
+  "browOuterUpRight": [
+   0.1306,
+   0.5226
+  ],
+  "browInnerUp": [
+   0.1691,
+   0.6764
+  ]
+ },
+ "shapesOfTheFaceWhoseWeightWasHeldTo1AtTimes": {
+  "0.25": [],
+  "0.5": [],
+  "1": [],
+  "2": [],
+  "twoRows": []
+ },
+ "inTheBox": {
+  "noRows": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 28.45,
+   "offOver10Deg": 396,
+   "offOver20Deg": 276,
+   "offOver20In100": 62.2,
+   "largestOffDeg": 116.9,
+   "furtherOffThanUnderNoRowsByOver10Deg": 0
+  },
+  "scaled": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 16.5,
+   "offOver10Deg": 205,
+   "offOver20Deg": 107,
+   "offOver20In100": 24.1,
+   "largestOffDeg": 126.8,
+   "furtherOffThanUnderNoRowsByOver10Deg": 34
+  },
+  "made": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 16.36,
+   "offOver10Deg": 216,
+   "offOver20Deg": 96,
+   "offOver20In100": 21.6,
+   "largestOffDeg": 122.4,
+   "furtherOffThanUnderNoRowsByOver10Deg": 27
+  },
+  "oneRowFittedAtTimes": {
+   "0.25": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 15.17,
+    "offOver10Deg": 229,
+    "offOver20Deg": 96,
+    "offOver20In100": 21.6,
+    "largestOffDeg": 111.6,
+    "furtherOffThanUnderNoRowsByOver10Deg": 6
+   },
+   "0.5": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 15.09,
+    "offOver10Deg": 225,
+    "offOver20Deg": 95,
+    "offOver20In100": 21.4,
+    "largestOffDeg": 110.2,
+    "furtherOffThanUnderNoRowsByOver10Deg": 6
+   },
+   "1": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 15.28,
+    "offOver10Deg": 222,
+    "offOver20Deg": 97,
+    "offOver20In100": 21.8,
+    "largestOffDeg": 106.8,
+    "furtherOffThanUnderNoRowsByOver10Deg": 9
+   },
+   "2": {
+    "pointsTheFaceMoves": 444,
+    "meanOffDeg": 15.58,
+    "offOver10Deg": 216,
+    "offOver20Deg": 94,
+    "offOver20In100": 21.2,
+    "largestOffDeg": 108.3,
+    "furtherOffThanUnderNoRowsByOver10Deg": 19
+   }
+  },
+  "twoRows": {
+   "pointsTheFaceMoves": 444,
+   "meanOffDeg": 15.73,
+   "offOver10Deg": 213,
+   "offOver20Deg": 95,
+   "offOver20In100": 21.4,
+   "largestOffDeg": 108.8,
+   "furtherOffThanUnderNoRowsByOver10Deg": 20
+  }
+ }
+}

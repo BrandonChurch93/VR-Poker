@@ -10941,3 +10941,68 @@ picked or offered.
 - NZ8 (a GUESS): rough: one row at 2 reads a mean off over
   SCALED's.
 No cause supposed.
+
+### Read NZ, written 7:15 AM MT Dec 12 (run 7:14 AM by its log)
+
+By sum at ONE face, his laugh's peak (the face of the row B2266
+(5); weights as forecast NZ names them, the jaw's scale of the
+page not applied), NOT FITTED, NO head file made, NO draw (reader
+a5232df93, a new file of mine; two records b6437/b6945_the_off_
+at_his_laughs_peak_under_rows_scaled_rows_made_one_row_fitted_at_
+0.25_0.5_1_and_2_times_the_mean_standing_weight_and_two_rows_a_
+shape_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_
+0743e0b4e.json). The join's 170 line files (tip 0743e0b4e) were
+read for the mean standing weights alone.
+ONE start, inside its bound of 10 minutes (under 1 by its log);
+disk / at its start 2,982 MB. Heads read back: ecafd11e 0ede6f9a
+13409779.
+All 10 shapes of the face are shapes of both files and carry a
+row. mouthLowerDownLeft and Right stand in no line frame: in the
+fitted sums and in TWO ROWS they carry SCALED's row.
+Film ecafd11e, TIER film, the lips' box, 799 points the face
+moves. Mean off / over 10 degrees / over 20 (in 100) / further
+off than under no rows by over 10:
+- no rows 27.62 / 717 / 451 (56.4) / 0
+- SCALED 11.52 / 294 / 110 (13.8) / 19
+- MADE at the face's weights 11.39 / 304 / 103 (12.9) / 14
+- one row at 0.25: 13.77 / 379 / 177 (22.2) / 9
+- one row at 0.5: 13.53 / 374 / 172 (21.5) / 9
+- one row at 1: 13.02 / 360 / 149 (18.6) / 11
+- one row at 2: 12.26 / 336 / 132 (16.5) / 11
+- TWO ROWS 12.23 / 329 / 129 (16.1) / 11
+Rough 0ede6f9a, TIER rough, the lips' box, 444 points the face
+moves (his reader's record on the rough at this face: none in my
+folder; the bar names the film alone):
+- no rows 28.45 / 396 / 276 (62.2) / 0
+- SCALED 16.5 / 205 / 107 (24.1) / 34
+- MADE at the face's weights 16.36 / 216 / 96 (21.6) / 27
+- one row at 0.25: 15.17 / 229 / 96 (21.6) / 6
+- one row at 0.5: 15.09 / 225 / 95 (21.4) / 6
+- one row at 1: 15.28 / 222 / 97 (21.8) / 9
+- one row at 2: 15.58 / 216 / 94 (21.2) / 19
+- TWO ROWS 15.73 / 213 / 95 (21.4) / 20
+NZ1 HELD (799; 27.62; 717; 451). NZ2 HELD (11.52; 294; 110). NZ3
+HELD (13.77, 13.53, 13.02 and 12.26 are over 11.52). NZ4 HELD
+(12.26 at 2). NZ5 HELD (12.23 is over 11.52). NZ6 HELD (11.39 is
+under 11.52). NZ7 HELD (the least mean is 11.39 against 5; the
+least share over 20 is 12.9 in 100 against 5). NZ8 FELL (rough,
+15.58 at 2 is not over SCALED's 16.5).
+So at the bar's own face, on film, by the bar's two parts alone:
+SCALED (11.52; 13.8 in 100) and MADE (11.39; 12.9) read under
+every one of the four fitted rows and under TWO ROWS; of the
+four the one at 2 reads least (12.26; 16.5 in 100); no sum here
+comes under the bar (mean 5 or less; 5 in 100 or fewer). This
+sets beside item 207's second line, which was over every frame:
+there the four read under SCALED by the mean off; at the bar's
+own face on film they read over it. On the rough the four and
+TWO ROWS read a lower mean than SCALED (15.09 to 15.73 against
+16.5).
+The bar's row is his reader's on the HEAD's file; these are sums
+of no file and turn no part of that row.
+Sums in memory; no file holds them; nothing here is a fit, a
+draw or a px; no plan of a mend; no weight, row or set is picked
+or offered.
+Read against his records: NZ1's four cells are his reader's
+(record b6635, film); for the rest none holds these. Why: NOT
+READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 702 cells, 155 not held, 5 not judged.

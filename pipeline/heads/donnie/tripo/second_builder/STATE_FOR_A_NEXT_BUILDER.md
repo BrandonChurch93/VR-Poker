@@ -3087,3 +3087,22 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   word.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running.
+
+## Note of 7:15 AM MT Dec 12
+
+- Mail of 7:12 AM (147 words; read NY and B7011 (2)) sent.
+- Read NZ (item 208; /dev/shm/s1/nz.sh; under 1 minute inside a
+  bound of 10; reader a5232df93): the bar's own face (his laugh's
+  peak, row B2266 (5)) by sum. Film, 799 points, mean off / in
+  100 over 20: no rows 27.62 / 56.4; SCALED 11.52 / 13.8; MADE
+  11.39 / 12.9; one row at 0.25, 0.5, 1, 2: 13.77 / 22.2, 13.53 /
+  21.5, 13.02 / 18.6, 12.26 / 16.5; TWO ROWS 12.23 / 16.1. So on
+  film at the bar's own face every fitted row reads over SCALED;
+  none comes under the bar (5; 5 in 100). Rough, 444 points:
+  SCALED 16.5; the four 15.17, 15.09, 15.28, 15.58; TWO ROWS
+  15.73. NZ8 fell. Tally 702 cells, 155 not held, 5 not judged.
+- This sets beside item 207's second line (over every frame the
+  four read under SCALED by the mean off): to be said in the next
+  mail. No pick is made.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Next mail by 7:30 AM (B7011).
