@@ -1074,3 +1074,5 @@ Item 236, by file (live.ts addsAt): NO laugh shuts off the tick's adds. The temp
 Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: what hands Donnie's puff and brow to the face. Mail 10:15 AM.
+
+SENT 9:43 AM MT Dec 12 (the words above, 147 by wc -w; written 9:42 AM).

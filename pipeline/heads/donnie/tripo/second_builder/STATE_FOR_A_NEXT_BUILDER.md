@@ -3850,3 +3850,12 @@ my own words of the mails; not copied here.)
 - A reading of WHERE, not of why. No start run; none granted
   (B7063 (1)). Free on / 2951 MB. Next item 237; next read OS.
   Mail due 10:15 AM.
+
+## Note after the mail of 9:42 AM MT Dec 12 (written 9:43 AM)
+
+- Mail of 9:42 AM sent (147 words): item 236. Named next: BY
+  FILE, NO START: what hands Donnie's puff and brow
+  (body.puff, body.brow) to the face (the join's man.ts and
+  what calls faceAt). To be item 237. Mail promised 10:15 AM.
+- A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does;
+  none is running.
