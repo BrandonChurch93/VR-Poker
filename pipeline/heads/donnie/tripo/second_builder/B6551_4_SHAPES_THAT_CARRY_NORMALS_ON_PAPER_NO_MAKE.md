@@ -3352,3 +3352,15 @@ into a paper before the line that reads it has printed), and
 in the same step after the writing, printed 231, 86, 42 (115
 and 116; 48 and 38; 34 and 8, the "scratch" cells of the ends'
 rows). The numbers stand; the order was wrong.
+
+## The check of this paper's lines 3078 to 3354: FORECAST (6:04 PM MT)
+
+The tool of 700532846, not changed, on lines 3078 to 3354 against
+the b6635, b6632 and b6609 json records and my Dec 10 record
+points_with_a_normal_of_length_0_by_files_standing_film.json.
+Forecast:
+- VK17: 60 to 85 in 100 of the numbers read are found in a
+  record.
+- VK18: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
