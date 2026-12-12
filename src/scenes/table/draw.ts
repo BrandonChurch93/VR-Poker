@@ -9,7 +9,7 @@ import { loadGlb } from "../../core/prefetch";
 import type { Ctx, FrameInfo, Pose, Stage, Thing, World } from "../../core/world";
 import { CRATE, LINE, REACH_LINE, ROOM, SEATS, SEAT_HEIGHT_M, SEAT_NAMES, SIDE_TABLE, TABLE, VIEW_FROM_ABOVE, VIEW_FROM_SEAT } from "./layout";
 import { KINDS, hasKind, kindOf, qTurn } from "./kinds";
-import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
+import { fanCardPose, fanUpOf, fanWayPose, fanWayShare, qWayTurn, rideWayPose, rowCardPose, salFanHoldAt, salFanUp, showTurnOf, spotOf, wayFromOf, wayShareOf } from "./cards";
 import { drawnOnMove } from "./onmove";
 import { drawsLiquid, liquidOf, salHoldsGlassAt, salSipGlassPose, salSipGlassRow, tiltOf } from "./glass";
 import { setDrawer } from "./index";
@@ -1883,7 +1883,14 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         // the five cards on their way down from it).
         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
+        // SCRATCH TRIAL (b) (the lead's B6922 (2), Dec 12, 2026): NOT OFFERED, NOT LAID. Donnie's card is drawn at
+        // 9/8 of the world's share, 1 at the most: in his hand at 8/9, then eight equal steps of the same line,
+        // turned by the way's own rule over eight steps.
+        const spread = name === "Donnie" ? shares[i]! * (9 / 8) : shares[i]!;
+        const drawnShare = spread >= 1 - 1e-4 ? 1 : spread;
+        const lie = lying(t);
+        const way = drawnShare >= 1 ? inHand : fanWayPose(lie, { p: inHand.p, q: turnedAs }, drawnShare, holdL.p, t.data.faceUp === true);
+        salPropPoses.set(t.id, drawnShare >= 1 || name !== "Donnie" ? way : { p: way.p, q: qWayTurn(lie.q, turnedAs, drawnShare, 8, t.data.faceUp === true) });
       });
     };
     carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));
