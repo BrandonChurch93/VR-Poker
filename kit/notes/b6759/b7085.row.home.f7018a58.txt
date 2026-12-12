@@ -1,0 +1,22 @@
+tick | his action | drawn clip step | hand_R flat / over 740 | the wrist's step mm | listed (under 753, inside 602) of all | ROW 1 count, deepest | FACE rail count, deepest | FACE felt/other count, deepest | ROW 2
+28732 | ante.1 cut | push-a-bet 21 | 510.9 / +61.1 | 47.9 | 194 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28733 | ante.1 cut | push-a-bet 21 | 510.9 / +61.1 | 0.0 | 194 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28734 | ante.1 cut | push-a-bet 21 | 510.9 / +61.1 | 0.0 | 194 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28735 | ante.1 cut | push-a-bet 21 | 510.9 / +61.1 | 0.0 | 194 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28736 | ante.1 cut | push-a-bet 22 | 568.0 / +63.4 | 57.8 | 142 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28737 | ante.1 cut | push-a-bet 22 | 568.0 / +63.4 | 0.0 | 142 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28738 | ante.1 cut | push-a-bet 22 | 568.0 / +63.4 | 0.0 | 142 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28739 | ante.1 cut | push-a-bet 22 | 568.0 / +63.4 | 0.0 | 142 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28740 | ante.1 cut | push-a-bet 23 | 616.2 / +69.4 | 49.1 | 8 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28741 | ante.1 cut | push-a-bet 23 | 616.2 / +69.4 | 0.0 | 8 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28742 | ante.1 cut | push-a-bet 23 | 616.2 / +69.4 | 0.0 | 8 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28743 | ante.1 cut | push-a-bet 23 | 616.2 / +69.4 | 0.0 | 8 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28744 | ante.1 cut | push-a-bet 24 | 649.5 / +68.9 | 33.7 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28745 | ante.1 cut | push-a-bet 24 | 649.5 / +68.9 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28746 | ante.1 cut | push-a-bet 24 | 649.5 / +68.9 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28747 | ante.1 cut | push-a-bet 24 | 649.5 / +68.9 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28748 | ante.1 cut | push-a-bet 25 | 661.9 / +68.7 | 12.6 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28749 | ante.1 cut | push-a-bet 25 | 661.9 / +68.7 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28750 | ante.1 cut | push-a-bet 25 | 661.9 / +68.7 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+28751 | ante.1 cut | push-a-bet 25 | 661.9 / +68.7 | 0.0 | 14 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+ticks read 20 (28732 to 28751); the wrist's longest step 57.8 mm on tick 28736; ticks with a step over 60.0 mm: 0; ROW 1 over 0 on 0 ticks (the most 0, deepest 0.0 mm); FACE rail over 0 on 0 ticks (the most 0, deepest 0.0 mm); FACE felt/other over 0 on 0 ticks (the most 0); ROW 2 over 0 on 0 ticks (the most 0)

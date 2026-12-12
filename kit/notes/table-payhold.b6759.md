@@ -3135,3 +3135,24 @@ FORECAST, the way home being the 20 ticks 28,732 to 28,751 (steps 21 to 25):
     least, and only upward: about +4.1, +2.1 and +1.2 mm on steps 23, 24, 25, each within 1.5 mm.
 (f) the wrist's longest step on the ticks read is 60.0 mm or under (57.8 mm at tick 28,736 on 6f4e741c).
 A read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.20 (B7085 (2)): READING. The way home on f7018a58, film
+STARTS (MEASURED): two, one at a time, on f7018a58be2ca9d6548c5baf4c1cb15bb38b03db with the one untracked probe.
+The first ended by its bound alone, exit 124 at 58.12 s, with no reading (its print stops after the list's
+line); forecast line (a) FELL on it. By B6950 it went once more at 87 s: exit 0, 1 passed, 50.38 s. / 1,975 MB
+before the first, 1,961 MB after each. No cause named for the first.
+READ (padrow3.py on the second start's print; 6f4e741c's print of 45.14 read again beside it), the way home,
+20 ticks 28,732 to 28,751, 450 pad points a tick:
+- under the rail's DRAWN face: 0 on 20 of 20 ticks (6f4e741c: 2 points on 8 ticks, 1.6 mm). Forecast (b) HELD.
+- under the table's FLAT top inside the 600 mm edge: 0 on 20 of 20 ticks (6f4e741c: 4, 2 and 1 points on 12
+  ticks, 3.1 mm). Forecast (c) HELD.
+- on all 186 ticks 28,615 to 28,800: 0 by both counts on 186 of 186. Forecast (d) HELD.
+- his drawn wrist differs from 6f4e741c's on 12 ticks, 28,740 to 28,751, and on no other of the 186: +4.1, +2.1
+  and +1.2 mm in height on steps 23, 24, 25 (65.3 to 69.4, 66.8 to 68.9, 67.5 to 68.7 mm over 740). Forecast
+  (e) HELD. Beside: tick 28,752's step, the first after the clip, reads 0.9 mm against 0.3 mm; its place is the same.
+- the wrist's longest step 57.8 mm at tick 28,736, as on 6f4e741c; 0 ticks over 60.0 mm. Forecast (f) HELD.
+  The steps into 28,740, 28,744 and 28,748 read 49.1, 33.7 and 12.6 mm (48.8, 33.7, 12.6 on 6f4e741c).
+SECOND ROAD (road2.py, the film table's file read straight, mesh table.rail alone): 0 ticks with a point under
+on f7018a58 of 186; 8 ticks, 1.6 mm, on 6f4e741c.
+NOT READ: rough; any other seed, night or man; any test of record on f7018a58; Donnie (the change names Vince alone).
+A read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.

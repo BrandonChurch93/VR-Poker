@@ -1,0 +1,16 @@
+commit f7018a58be2ca9d6548c5baf4c1cb15bb38b03db changes 1 (?? tests/zz_padpts4.test.ts ); / free 1961 MB; START 10:33:34 AM; available 7446 MB
+COMMAND ZZ_TIER=film ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28615 ZZ_TO=28800 NO_COLOR=1 timeout 87 npx vitest run tests/zz_padpts4.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_padpts4.test.ts > zz wrist read > prints the span
+ZZW LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+     ✓ prints the span  45494ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  17:33:36
+   Duration  48.70s (transform 2.41s, setup 0ms, import 2.99s, tests 45.50s, environment 0ms)
+
+exit 0 seconds 50.38; / free 1961 MB; END 10:34:25 AM; available 7440 MB
