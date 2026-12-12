@@ -535,3 +535,18 @@ top-up's stacks and winnings alike): 20 landings on seed 2 and 100 on seed 1987.
   5, winnings on tall piles).
 - After the landing no line of the 120 gives the stack another place while it rests on the pile (0 lines).
 What this does not say: that the place is the said end (not in these prints), or anything of the trial.
+
+## 22. B6826: tests/men.wrists60 on the trial 993a2475, one run. FORECAST, written before the start
+
+Command: `NO_COLOR=1 timeout 220 npx vitest run tests/men.wrists60.test.ts` on 993a2475, changes 0, one
+process, root read first, no start under 1,640 MB. No file laid but its print (kit/notes/b6759/wrists60.out.txt).
+- The three whole-night rows (seeds 2, 1987, 3): RED, 3 of 3. The three rows of the first describe: GREEN.
+  So 3 failed, 3 passed of 6.
+- Seed 2: an OVER line of Donnie R at tick 47,421, within 1 mm of 195.2 mm; no OVER line of Vince (weak).
+- Seed 3: an OVER line of Vince R at tick 28,656, within 1 mm of 116.4 mm.
+- Seed 1987: an OVER line of Vince R at tick 68,345, 70 to 76 mm (weak: the men's row reads that step as a
+  step of the way in); an OVER line of Donnie R within 40 ticks after 38,892 (weak).
+- OVER lines in all three nights: 10 to 40 (weak; the men's row counts 5 and 10 way-in steps over 60 mm).
+- Every OVER line within 130 ticks after a top-up of that man (weak; seed 3's top-ups are from an older print).
+- Seconds: 140 (bound 220). Least available: 6,500 MB or more. Root: 1,867 MB before and after, within 5.
+If it is ended from outside at 220 s, or a forecast line falls, I stop and mail.
