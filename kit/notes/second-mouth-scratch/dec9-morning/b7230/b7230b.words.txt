@@ -1,0 +1,11 @@
+b7230b.words.txt: the words and forecast for the count on F3 again (B7230, ASK 2), pushed before it runs.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE READ: python3 -B /tmp/l99/c270.py 30 c270a. No start. It reads the /tmp copy of F3 that c258.py wrote (/tmp/a7191, sha 0fdc9fa0c9c6) and nothing else; references/approved is not opened. I take B7230 (ASK 2), "give the count again", as lifting B6982 (3) for this one read of that copy and no further.
+THE CHECK'S RULE, read by file (tests/world.donnie.mouthpage.test.ts in my clone, sha c030376fbaa1): lines 1015 to 1022 take the lip loop's skin points and of them the one furthest out to each side at rest; lines 1029 to 1040 set it to the seat's px; line 1065 sets the box: cx = round(x), cy = round(y); right x cx-6 to cx+3, left x cx-3 to cx+6, both y cy-1 to cy+4; line 1069 counts px under Lum 40 that are of the mouth's piece.
+A MISS OF MINE FOUND BY THIS READ: c258.py set the box's rows from the whole part of y (y to y+5), not round(y)-1 to round(y)+4. c270.py sets them as line 1065 does.
+ON F3 the landmark is found from px: the tip of the mouth's opening on each side, the outermost column with 2 or more px under a Lum T in the lead's corner box. T is my way to find the opening and not the check's: given for T = 25, 40 and 60.
+FORECAST: by the tip at T 25: right 55 to 60, left 30 to 45. At T 40 and 60 the tip moves outward by 0 to 6 px and the counts fall: right 20 to 60, left 5 to 40. By the middles of the lead's boxes: right 0 to 10, left 0 to 5. No way by a tip reads 0 / 0.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET. The limit is the lead's to rule on.
