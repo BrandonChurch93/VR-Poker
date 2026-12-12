@@ -7569,3 +7569,21 @@ records: none holds these frames.
   over the frame's mean with no rows.
 - Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 494 cells, 116 not held, 4 not judged.
+
+### Forecast LN, written 11:48 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw; film ecafd11e,
+NOT FITTED; my point-beside-point reader (168672869, not changed).
+Two faces at the mean bytes read LM gave for the 124 frames:
+- face D: the smile pair at 103 with viseme_U at 130; first set of
+  rows the smile pair alone, second set all three shapes.
+- face E: face D with jawOpen at 44 (times the jaw's scale 0.62)
+  and the cheekSquint pair at 90; first set the scratch's shapes
+  in it (jawOpen, the smile pair, the cheekSquint pair), second
+  set all six.
+
+- LN1 (a GUESS): face D with rows on all three: mean off over 10.
+- LN2 (a GUESS): face D with rows on the smile pair alone reads a
+  greater mean off than with no rows.
+- LN3 (a GUESS): face E with rows on all six: mean off over 10.
+No cause supposed.
