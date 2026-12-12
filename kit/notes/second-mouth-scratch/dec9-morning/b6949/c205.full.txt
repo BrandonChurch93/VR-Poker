@@ -1,0 +1,37 @@
+A. /tmp/don/cap.sh: 14 lines, sha256 6729a7cd884c. Lines with npx or npm: 0; with /tmp/lay: 0; with git checkout: 0; with rm, git clean, git stash or git reset: 1; with timeout or sleep: 2
+      C=$1; L=$2; rm -f $L.stall $L.capdone; T0=$(date +%s)
+      bash /tmp/don/onec.sh "$@" & W=$!
+      until [ -e $L.done ] || [ $(( $(date +%s) - T0 )) -ge 1200 ]; do sleep 3; done
+      if [ ! -e $L.done ]; then
+        { echo "STALL at $(TZ=America/Boise date '+%-I:%M:%S %p'), $(( $(date +%s) - T0 )) s after the start"; echo "log's last line: $(tail -n 1 $L | cut -c1-600)"; echo "log: $(wc -l < $L) 
+          echo "ps (pid stat etime cputime rss-kB %cpu cmd):"; for p in $(pgrep -f "wt26/node_modules/vitest|type=gpu-process|type=renderer --crashpad"); do ps -o pid=,stat=,etime=,cputime=,r
+          echo "free memory $(free -m | awk 'NR==2{print $7}') MB, free disk $(df -m /tmp | awk 'NR==2{print $4}') MB"; } > $L.stall
+        pkill -TERM -f "wt26/node_modules/vitest"; pkill -TERM -f "node /tmp/wtJ/node_modules/.bin/vitest"; sleep 4; pkill -f "ms-playwright/chromium"; pkill -f "vite --port"; sleep 3; pkill 
+      fi
+      wait $W 2>/dev/null
+      echo "CAP $( [ -e $L.stall ] && echo STALLED || echo ended ) after $(( $(date +%s) - T0 )) s; wtJ $(git -C /tmp/wtJ rev-parse --short HEAD) stray $(git -C /tmp/wtJ status --short | wc -
+      (0 more lines of it not shown here)
+A. /tmp/don/onec.sh: 9 lines, sha256 3e9c4a039c94. Lines with npx or npm: 1; with /tmp/lay: 2; with git checkout: 2; with rm, git clean, git stash or git reset: 2; with timeout or sleep: 0
+      C=$1; L=$2; shift 2; cd /tmp/wtJ; rm -f $L $L.done; git checkout -q --detach $C || { echo NOCHECKOUT > $L.done; exit 1; }
+      git -C /home/user/workspace/vr-poker archive $C pipeline/look/bench/hands_tools 2>/dev/null | tar -x -C /tmp/wtJ 2>/dev/null
+      LAID=""; if [ -d /tmp/lay ]; then for f in $(cd /tmp/lay && find . -type f | sed 's|^\./||'); do [ -e "$f" ] || LAID="$LAID $f"; cp /tmp/lay/$f $f; done; fi
+      echo "tree $(git rev-parse HEAD) donnie film $(sha256sum public/assets/men/donnie-head.film.glb | cut -c1-12) rough $(sha256sum public/assets/men/donnie-head.rough.glb | cut -c1-12) sal
+      env $ENVV npx vitest run --project browser "$@" --reporter=verbose 2>&1 | sed -u -E 's/\x1b\[[0-9;]*m//g' >> $L
+      for f in $LAID; do rm -f $f; done; rm -rf pipeline/mouth/__pycache__; git checkout -q -- . ; git checkout -q --detach 4afd7ee6e; rm -rf pipeline/mouth pipeline/look/bench/hands_tools 2>
+      echo "DONE wtJ $(git rev-parse --short=9 HEAD) stray $(git status --short | wc -l) $(TZ=America/Boise date '+%-I:%M:%S %p')" > $L.done
+      (0 more lines of it not shown here)
+B. MY LAID TEST AS KEPT (sha256 ff1c142afa0f): lines with spawn(: 2; with npx: 2; with npm as a word: 0
+      320: const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+      1002: const srv = spawn("npx", ["vite", "--port", String(port), "--strictPort", "--bypass-lock"], { cwd: ROOT, stdio: "ignore", detached: true });
+C. WHAT STANDS NOW at 4:45:26 AM: memory 7166 MB free; root 3614 MB free; /tmp 3614 MB free; /dev/shm 1 MB in use
+   /tmp/lay: does not stand
+   the kept lay c165lay/laid.after: 1 files: ./tests/world.donnie.mouthpage.test.ts 
+   films (read only): base /tmp/s113/base.film.glb 1b847a62; trial /tmp/l11/s6650.film.glb 6a754a5a; copy /tmp/t6881/s6650.noSmileLeft.film.glb 561730da
+   the run tree /tmp/wtJ: HEAD 4afd7ee6, status lines 0; the draw's commit bcbbbe7c stands in its store: yes; my test in the run tree's tests now: not there
+   npm's logs: 13. Their names' clocks (UTC; MT is 7 hours less): 02:39:07 02:39:09 02:45:24 03:09:57 03:09:59 06:03:45 06:03:47 06:14:06 06:21:47 06:21:57 06:31:57 11:43:12 11:43:21 
+   RECKONED by npm's rule (log-file.js line 235): the first npx start of a draw as the chain stands (logs-max 10) takes away 3 old logs; each npx start after it 1; with npm_config_logs_max=1000 in the draw's environment each takes away 0.
+D. MY CHAIN, line 24 now: ENVV="DONNIE_MOUTHPAGE_FILM=$GF" bash /tmp/don/cap.sh $C $D/page_$N.film.log tests/world.donnie.mouthpage -t "film"
+   environment names with npm_config or NPM_CONFIG in my shell now: 0
+Read only. No line changed. Nothing started of the game's. No npx. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

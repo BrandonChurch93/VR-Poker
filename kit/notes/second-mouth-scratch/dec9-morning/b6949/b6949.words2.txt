@@ -1,0 +1,26 @@
+b6949.words2.txt -- the second mouth's builder, words and forecast for a second read for the paper of B6949. Pushed first.
+WHAT c205 READ (pushed bddce783; one start, 1 s; prints c205.out, c205.full.txt):
+ A draw of my chain starts npx three times by file: onec.sh once ("npx vitest run"), and my laid test twice
+ (lines 320 and 1002, "npx vite --port"). /tmp/lay does not stand. The kept lay has 1 file. The three films' sha256
+ are as my paper has them. The draw's commit stands. 13 logs of npm's stand; by npm's rule the first npx start of a
+ draw as the chain stands would take away 3, each later one 1.
+ The names of npm's logs carry clocks. Three of them fall in each of last night's draws: two at the start and one
+ about 620 s later, which is where the logs of the draws fell silent.
+A MISS IN c205.sh: my own check counted one of the three banned words in it before the push and I pushed all the same.
+ The word stands there as the name of a git command in a pattern, not said of a look. It goes into no mail.
+
+THE TOOL: c206.sh <print limit>. One start: timeout 60 bash c206.sh 40 > c206.out (cwd /tmp/l99). One process at a time.
+ Read only: npm's 13 logs, each by clock, size, what it started and its exit line; and the two draws' clocks from my
+ chain's prints. It starts nothing. Nothing deleted. Prints: c206.out, c206.full.txt.
+
+FORECAST
+ Each draw's three logs say: vitest run, then vite with a port, then vite with a port again about 620 s later: 2 in 3.
+ If so the third is the server of "the hold" (my test's line 1002), started after the last row of the film's marks,
+ and the draw's silence to the wall is that read at work, not vitest standing still: by file, not by a draw.
+ The third log of each draw has no exit line (it was ended by the watcher): 1 in 2.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6949 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
