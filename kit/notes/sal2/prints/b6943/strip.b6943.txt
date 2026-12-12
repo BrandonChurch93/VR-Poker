@@ -1,0 +1,37 @@
+B6943 (3), the strip: night 14, rough, the seat's eye, first tick 29472, every tick drawn in order to +92; whole steps +48..+68 and +84..+92 kept.
+Rows 1 and 3: third trial ff957454 (dir T). Rows 2 and 4: hair trial 443fbe65 (dir H). One page at a time. strip.b6943.n14.third-above.hair-below.seat-and-close.png (3153, 1506)
+MEASURED (PIL ImageChops.difference of whole stills, 1280 x 960; px over 8 = pixels whose grey difference is over 8 of 255; box = the bounds of any difference):
+The hair trial beside the third trial:
+  age +48: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +52: mean abs diff 0.789 of 255, px over 8: 22062, box (572, 84, 918, 538)
+  age +56: mean abs diff 0.963 of 255, px over 8: 25357, box (571, 76, 910, 536)
+  age +60: mean abs diff 1.008 of 255, px over 8: 25835, box (571, 73, 904, 532)
+  age +64: mean abs diff 1.066 of 255, px over 8: 27386, box (570, 73, 888, 522)
+  age +68: mean abs diff 1.018 of 255, px over 8: 26158, box (571, 71, 883, 518)
+  age +84: mean abs diff 0.540 of 255, px over 8: 16732, box (575, 80, 875, 459)
+  age +88: mean abs diff 0.335 of 255, px over 8: 11385, box (576, 82, 872, 525)
+  age +92: mean abs diff 0.000 of 255, px over 8: 0, box None
+The third trial's page of now beside its page of 10:05 PM (dir b6765/s3b), ages it kept:
+  age +48: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +52: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +56: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +60: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +64: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +68: mean abs diff 0.000 of 255, px over 8: 0, box None
+The hair trial beside C's page of 10:12 PM (dir b6765/s5), ages it kept:
+  age +48: mean abs diff 0.000 of 255, px over 8: 0, box None
+  age +52: mean abs diff 0.001 of 255, px over 8: 10, box (586, 228, 853, 515)
+  age +56: mean abs diff 0.002 of 255, px over 8: 41, box (576, 186, 848, 518)
+  age +60: mean abs diff 0.003 of 255, px over 8: 68, box (580, 140, 845, 510)
+  age +64: mean abs diff 0.003 of 255, px over 8: 71, box (580, 128, 851, 497)
+  age +68: mean abs diff 0.004 of 255, px over 8: 91, box (580, 122, 852, 490)
+Unit print over each cell (fall, its step from the whole step before, the face's pitch, the lean), third | hair trial:
+  age +48: fall 28.8321 (step -1.1679) pitch 0.14 lean 17.87 | fall 28.8321 (step -1.1679) pitch 0.14 lean 17.87
+  age +52: fall 20.2359 (step -8.5961) pitch -0.84 lean 10.60 | fall 26.8336 (step -1.9985) pitch 5.76 lean 10.60
+  age +56: fall 15.2741 (step -4.9618) pitch -2.96 lean 8.02 | fall 24.8351 (step -1.9985) pitch 6.60 lean 8.02
+  age +60: fall 11.7860 (step -3.4881) pitch -4.28 lean 6.02 | fall 22.8366 (step -1.9985) pitch 6.77 lean 6.02
+  age +64: fall 7.4106 (step -4.3754) pitch -3.64 lean 1.05 | fall 20.8381 (step -1.9985) pitch 9.79 lean 1.05
+  age +68: fall 6.4236 (step -0.9869) pitch -3.58 lean 0.00 | fall 18.8396 (step -1.9985) pitch 8.84 lean 0.00
+  age +84: fall 6.4236 (step -0.0000) pitch -3.58 lean 0.00 | fall 10.8456 (step -1.9985) pitch 0.85 lean 0.00
+  age +88: fall 6.7356 (step +0.3120) pitch -3.26 lean 0.00 | fall 8.8471 (step -1.9985) pitch -1.15 lean 0.00
+  age +92: fall 9.4236 (step +2.6880) pitch -0.58 lean 0.00 | fall 9.4236 (step +0.5765) pitch -0.58 lean 0.00
