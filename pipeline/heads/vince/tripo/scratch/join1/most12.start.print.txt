@@ -1,0 +1,80 @@
+copies of approved pictures under /dev/shm/vh_appr_t11 (deleted at end): 14 for 14 names of the export's config (14 copied); the link /tmp/vh/tip/references/approved -> /dev/shm/vh_appr_t11/references/approved
+most12.sh the rough tier alone, close and seat, the placed file and the scratch file | the 12 poses of B7006 (2) | BEFORE 7:10:08 AM MT | root free 2183 MB (no draw under 1,640); shm free 3584 MB; mem avail 6805 MB
+the export: lights.ts blob 100e9233f64047534d45888269ca2980d3b27735 | the drawer /dev/shm/join1/most12_draw.mjs blob 4e45862163b6b35b819bf5bced9bf9408b041860 | this wrapper blob d47912a5c95093161e8150f7d094469dda30991c | rows_cut12.py blob d661195e28d2343d75165de3070c90e1e1af1616 | presets.json blob 743de1d9656cd1f633bac61201ce3d2aa567c49f | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7
+   rough placed:  /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f
+   rough scratch: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | sha256 3bbebfc7b6198c36aa54b3927cda41b946f6edcadfb6d3eaf4c084a81606ed28
+   the scratch is emptied (/tmp/vh/w, /tmp/playwright*, /tmp/.org.chromium*, /dev/shm/vh_w, /dev/shm/join1/most12_stills); entries under /tmp/vh/tip/out/work/site before: 0; the start: 7:10:08 AM MT
+draw exit 0 in 149 s (124 or 137 would be the stop at 720 s; 3 is the drawer's own word for an error logged) | memory's low while it ran: 5359 MB | root's low (read each 20 s): 2179 MB | stopped for the disk: NO
+the log's lines without WARN: 67 (all of them follow, each cut at 400 letters); lines with WARN: 1
+most12_draw.mjs: stills wanted 52 | 12 poses: own00 own01 own02 own03 own04 own05 own06 own07 own08 own09 scowl sideEye | views close,seat | cells rough/placed rough/scratch | out /dev/shm/join1/most12_stills
+CELL rough_placed at 0 s: /home/user/workspace/VR-Poker/public/assets/men/vince-head.rough.glb | 3539896 B | the file's toothpick at (0.021017, -0.104945, 0.054216) | rideM names 63
+fatal: not a git repository (or any of the parent directories): .git
+   rough_placed: the page is ready at 11 s; the given file was served 1 time(s)
+   rough_placed_seat_gameRest.png 1296585 B in 11.2 s (at 22 s) | bench laid 0 time(s) | weight off - | stick off - m
+   R3 rough_placed: at gameRest the game's stick stands at (0.013994, -0.103445, 0.048401); by the sum with the weights read (11 not 0) at (0.013994, -0.103445, 0.048401); apart 0.000000 mm | shape meshes 1, the largest head 7439 points, the stick 60 points
+   rough_placed_seat_benchOfGameRest.png 1296585 B in 3.9 s (at 26 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   R2 rough_placed: benchOfGameRest 1296585 B against gameRest 1296585 B: the same bytes YES
+   rough_placed_close_own00.png 983178 B in 1.8 s (at 27 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own01.png 985622 B in 1.6 s (at 29 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own02.png 987264 B in 1.7 s (at 31 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own03.png 987244 B in 1.7 s (at 33 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own04.png 987424 B in 1.7 s (at 34 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own05.png 987575 B in 1.7 s (at 36 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own06.png 986840 B in 1.7 s (at 38 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own07.png 987459 B in 1.7 s (at 39 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own08.png 986397 B in 1.7 s (at 41 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_own09.png 983573 B in 1.7 s (at 43 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_scowl.png 985738 B in 1.7 s (at 44 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_close_sideEye.png 979245 B in 1.7 s (at 46 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own00.png 1296809 B in 2.4 s (at 49 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own01.png 1296571 B in 2.3 s (at 51 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own02.png 1296825 B in 2.3 s (at 53 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own03.png 1297128 B in 2.4 s (at 56 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own04.png 1296920 B in 2.3 s (at 58 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own05.png 1297109 B in 2.4 s (at 60 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own06.png 1297121 B in 2.4 s (at 63 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own07.png 1297401 B in 2.3 s (at 65 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own08.png 1297061 B in 2.3 s (at 67 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_own09.png 1296855 B in 2.3 s (at 70 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_scowl.png 1296653 B in 2.4 s (at 72 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_placed_seat_sideEye.png 1296715 B in 2.3 s (at 74 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+CELL rough_scratch at 75 s: /dev/shm/join1/most/vince-head.rough.most.glb | 3539896 B | the file's toothpick at (0.026663, -0.102602, 0.057488) | rideM names 63
+   rough_scratch: the page is ready at 83 s; the given file was served 1 time(s)
+   rough_scratch_seat_gameRest.png 1296532 B in 11.3 s (at 94 s) | bench laid 0 time(s) | weight off - | stick off - m
+   R3 rough_scratch: at gameRest the game's stick stands at (0.019640, -0.101102, 0.051673); by the sum with the weights read (11 not 0) at (0.019640, -0.101102, 0.051673); apart 0.000000 mm | shape meshes 1, the largest head 7439 points, the stick 60 points
+   rough_scratch_seat_benchOfGameRest.png 1296532 B in 3.8 s (at 98 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   R2 rough_scratch: benchOfGameRest 1296532 B against gameRest 1296532 B: the same bytes YES
+   rough_scratch_close_own00.png 981979 B in 1.7 s (at 100 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own01.png 984248 B in 1.7 s (at 101 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own02.png 985957 B in 1.7 s (at 103 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own03.png 986017 B in 1.7 s (at 105 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own04.png 986002 B in 1.7 s (at 107 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own05.png 986105 B in 1.7 s (at 108 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own06.png 985422 B in 1.7 s (at 110 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own07.png 986099 B in 1.7 s (at 112 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own08.png 984871 B in 1.7 s (at 113 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_own09.png 982193 B in 1.7 s (at 115 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_scowl.png 983216 B in 1.7 s (at 117 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_close_sideEye.png 978018 B in 1.7 s (at 119 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own00.png 1296625 B in 2.4 s (at 121 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own01.png 1296502 B in 2.4 s (at 123 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own02.png 1296819 B in 2.4 s (at 126 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own03.png 1297051 B in 2.4 s (at 128 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own04.png 1296850 B in 2.3 s (at 130 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own05.png 1297045 B in 2.4 s (at 133 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own06.png 1296954 B in 2.4 s (at 135 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own07.png 1297298 B in 2.3 s (at 138 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own08.png 1297188 B in 2.5 s (at 140 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_own09.png 1296696 B in 2.4 s (at 142 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_scowl.png 1296582 B in 2.4 s (at 145 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+   rough_scratch_seat_sideEye.png 1296633 B in 2.4 s (at 147 s) | bench laid 1 time(s) | weight off 0.0e+0 | stick off 0.0e+0 m
+END at 147 s: stills written 52 of 52 | errors 0 | posed stills 50
+R1 (52 stills, no error): HELD
+R2 (benchOfGameRest the same bytes as gameRest, each cell): rough_placed YES (1296585 B against 1296585 B); rough_scratch YES (1296532 B against 1296532 B) : HELD
+R3 (the sum within 0.001 mm of the game's stick at gameRest, each cell): rough_placed 0.000000 mm; rough_scratch 0.000000 mm : HELD
+R4 (read back after every posed still: weights within 0.000001, the stick within 0.000001 m): the largest weight off 0.00e+0, the largest stick off 0.00e+0 m over 50 posed stills; the fewest times the bench laid a pose in one still: 1 : HELD
+stills in /dev/shm/join1/most12_stills: 52 | their bytes together: 59949331 | lines of weights.jsonl: 52
+R6 (after): the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735: the same blob as before | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7 (as before), status lines 0 | the two given files' sha256 as before: YES | the drawer's blob as before: YES | browsers left: 0 | entries under /tmp/vh/tip/out/work/site: 0 (before: 0) | the copies and their link go by texel11_appr.sh end, after this wrapper
+R5 (memory's low 3,000 MB or more; root after not more than 20 MB under before; /dev/shm takes under 150 MB): low 5359 MB; root 2183 to 2183 MB; /dev/shm 3584 to 3527 MB (the copies of the approved pictures still lie there until texel11_appr.sh end) : HELD
+AFTER 7:12:37 AM MT: root free 2183 MB; shm free 3527 MB; mem avail 6735 MB
+the link there: NO | files left under /dev/shm/vh_appr_t11: 0 | copies of F2 under /dev/shm/texel11: 0
