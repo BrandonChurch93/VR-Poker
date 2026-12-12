@@ -6484,6 +6484,34 @@ Misses first.
 NOT DONE by name: any drawn read of the copy; a second distance; the bake of change C; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
 Guard: no hash, count or name in B7105 differs from my paper.
 
+## 86. B7110: the two rows of record on the copy; the weight in play; why 81 against 47 (Dec 12, written 11:12 AM MT)
+
+Root 2163 MB free (MEASURED: df -m /; 2,174 before; 11 MB is the folder /tmp/b7110/men). Forecast pushed first (cdac461b). One unit start, then one python read. No page, no build, no make, no bake. Prints: kit/notes/sal2/prints/b7110/.
+
+Misses first.
+- (3) how deep: I awaited 1 to 35 mm; the corners under on the copy alone stand 0.33 to 4.56 mm from the nearest vest face.
+- (1) I wrote "the rows' own numbers as on the committed file": the rows were not run on the committed file in this start, so that is NOT READ beside it, but for rough's edges 1.070x and laugh's jaw to collar 8.62 mm, which are the committed file's by my earlier prints.
+- (1) root's low 15 MB under its start (I said about 16).
+
+(1) MEASURED (bash /dev/shm/b7110/u.sh; ONE start; 42 s, bound 180; exit 0; root before 2,174, low 2,159, after 2,163; tree at ff16c96a, status 0 after; FACES_BODY_DIR=/tmp/b7110/men: rough sha256 98f2148a..., film e173dd0d... the committed one):
+- tests/scene.sal.collar-yield-edges.test.ts: 2 of 2 green. rough: 1,520 edges with a yielding end, most 1.070x; film 1.011x.
+- tests/scene.sal.pitch30-clearance.test.ts: 2 of 2 green. rough [look-cards]: jaw to collar 10.62 mm, jaw to tie 30.91 mm, cigar to lapel 66.64 mm; rough [laugh]: jaw to collar 8.62 mm, jaw to tie 20.84 mm, cigar to lapel 89.14 mm, cigar to chest 89.11 mm. film as the committed file is.
+- Neither row turned red on the copy. Neither row looks at the vest's neck against the wing.
+
+(2) By file, no start (STATED by the code, src/scenes/sal/built/man.ts lines 2747 to 2770, B1815 (2)): on both tiers the page lays no one weight; each frame the weight is the larger of two, held to 0..1: by pitch, a smooth step of the lesser of (head's pitch against the chest / 4.5 deg) and ((head's pitch down to the room - 12) / 12 deg), so 0 at 12 deg and under, 0.5 at 18 deg, 1 at 24 deg and over; by the jaw, (jawOpen / 0.55, 1 at most) times a smooth step of ((pitch - 8) / 8 deg). So a player meets 0 at rest and in level speech, every weight between on the way down, and 1 through the look at his cards (30 deg) and the laugh's start. "Under at 1" is what the look at his cards shows; 0.5 and 0.75 are passed through on the way.
+
+(3) MEASURED (bash /dev/shm/b7110/y.sh; python, no make; 1 s, exit 0), at weight 1, by the nearest eye (RECKONED, not the reader's):
+- under on both files 47; under on the copy alone 34; under on the committed file alone 0. 47 + 34 = 81.
+- the 34: +x 16, -x 18; 0.33 to 4.56 mm from the nearest vest face (middle 1.72); 4.13 to 41.73 mm from the wing's own point; by number 6185, 6206 to 6211, 6215 to 6217, 6482 to 6486, 6489 on +x and 7257 to 7268, 7533 to 7537, 7540 on -x.
+- before every one of the 34 stands a face with a moved corner: 6 faces in all, 17 of their 18 corners moved, none of the 6 moved whole by the full 28 mm, all 6 tilted (corners moved unequally, by 0.00 to 28.00 mm).
+- 33 of the 34 stood, on the committed file, behind the plane of the face that now stands before them.
+- the 34 that are themselves on a triangle with one of the 75 moved points: 0.
+- So the rise is the run-out's: the six half-moved faces tilt and slide over wing corners that lay just beside them near each wing's point, 5 mm deep at most. The 47 are the same corners on both files (40 of them have a moved face before them on the copy).
+
+NOT DONE by name: the page on the copy (not granted); a second distance or a second make; the bake of change C; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
+KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb (4.4 MB) and /tmp/b7110/men/ (its copy as rough and a copy of the committed film file, 11 MB).
+Guard: no hash, count or name in B7110 differs from my paper.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6771,3 +6799,5 @@ ADDED Dec 12 (section 83, B7081): (1) the 22 points are not drawn on rough (corn
 ADDED Dec 12 (section 84, B7095): python alone cannot make the reader's count of wing corners under the vest (no eye in the file's own space gives its five counts; nearest misses 9 in sum); drawn wing corners 364 of 1,685; with change C python reads the wing's point under the vest (RECKONED eye), so no bake was made; a change of shape (the vest's neck opening set back about 25 mm on a scratch copy of rough) is on paper only. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 85, B7105): the reader's own count of rough's wing corners under the vest over drawn points alone: 12, 15, 87, 79, 47 of 364 at weights 0, 0.25, 0.5, 0.75, 1 (one unit read, 32 s). A scratch copy of rough with the vest's neck faces set back 28 mm (python, /tmp/b7105, kept, in no commit): the wing's point reads clear at 0.5 and 0.75 and under at 1 by the nearest eye (RECKONED); 0 edges over 1.5 times; drawn corners under at weight 1 go up, 81 against 47. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 86, B7110): the two rows of record on the collar run on the scratch copy of rough (28 mm): both green, 4 of 4, 42 s; neither looks at the vest's neck against the wing. In play the collar's weight is 0 at rest and 1 through the look at his cards (man.ts 2747 to 2770). The rise of drawn corners under at weight 1 on the copy (81 against 47) is 34 corners near the wings' points, under by 4.56 mm at most, before each a half-moved, tilted face of the run-out (python, nearest eye, RECKONED). How it reads drawn: UNKNOWN. Lists as they stand: unchanged.

@@ -1,0 +1,19 @@
+#!/bin/bash
+# B7110 (1): ONE unit start: the two rows of record on the collar, as they stand, with FACES_BODY_DIR at /tmp/b7110/men (the copy of B7105 as rough, the committed film beside it).
+# Nothing in the tree is written. No start under 1,640 MB; stopped under 1,600 MB. Bound 180 s.
+cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=/dev/shm/b7110/f; mkdir -p $O
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = ff16c96a485b0334fda4c5d30cebbd7f64983f07 ] || { st "B7110-u TREE NOT AT REST, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7110-u ANOTHER PROCESS RUNS, stopped"; echo NOSTART > $O/done; exit 1; }
+d=$(disk); [ "$d" -lt 1640 ] && { st "B7110-u NO START: root $d under 1,640"; echo NOSTART > $O/done; exit 1; }
+L=$O/low; echo $d > $L; ( while :; do x=$(disk); [ "$x" -lt "$(cat $L)" ] && echo $x > $L; [ "$x" -lt 1600 ] && pkill -f vitest; sleep 1; done ) & W=$!
+mkdir -p /tmp/b7110/men; cp /tmp/b7105/sal-body.rough.glb /tmp/b7110/men/sal-body.rough.glb; cp public/assets/men/sal-body.film.glb /tmp/b7110/men/sal-body.film.glb
+sha256sum /tmp/b7110/men/*.glb public/assets/men/sal-body.rough.glb public/assets/men/sal-body.film.glb | cut -c1-16,65- > $O/sums.txt
+t0=$(date +%s)
+FACES_BODY_DIR=/tmp/b7110/men FACES_HEAD_DIR=public/assets/men timeout 180 npx vitest run tests/scene.sal.pitch30-clearance.test.ts tests/scene.sal.collar-yield-edges.test.ts --project unit > $O/t.log 2>&1; e=$?
+sed 's/\x1b\[[0-9;]*m//g' $O/t.log > $O/t.txt
+kill $W 2>/dev/null
+st "B7110-u the two rows of record on the copy (FACES_BODY_DIR=/tmp/b7110/men) on $(git rev-parse --short=8 HEAD) EXIT $e, $(( $(date +%s) - t0 )) s, disk before $d low $(cat $L)"
+echo "DONE exit $e" > $O/done

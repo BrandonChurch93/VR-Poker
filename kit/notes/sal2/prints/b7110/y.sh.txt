@@ -1,0 +1,10 @@
+#!/bin/bash
+# B7110 (3): ONE read by python, no make; bound 120 s; root's low.
+F=/dev/shm/b7110/f; cd /dev/shm/b7110
+free() { df -m / | awk 'NR==2{print $4}'; }
+B=$(free); [ "$B" -ge 1640 ] || { echo "NO START root $B"; exit 9; }
+echo "$B" > $F/y.low; S=$(date +%s); rm -f $F/y.done
+( while [ ! -e $F/y.done ]; do x=$(free); [ "$x" -lt "$(cat $F/y.low)" ] && echo "$x" > $F/y.low; [ "$x" -lt 1600 ] && pkill -f y.b7110.py; sleep 1; done ) &
+timeout 120 python3 t/y.b7110.py > $F/y.txt 2> $F/y.err; X=$?
+touch $F/y.done; wait
+echo "read exit $X seconds $(( $(date +%s) - S )) root before $B low $(cat $F/y.low) after $(free) lines $(grep -c '^K7110' $F/y.txt) $(TZ=America/Boise date '+%-I:%M %p')"

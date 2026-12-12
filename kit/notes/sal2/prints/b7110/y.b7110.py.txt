@@ -1,0 +1,48 @@
+# B7110 (3): why the drawn wing corners under the vest at weight 1 go up on the copy (81 against 47). Reads only; no make.
+import sys, time, numpy as np
+sys.argv = [sys.argv[0], 'lib']
+src = open('/dev/shm/b7105/t/m.b7105.py').read()
+head = src.split("a = mesh(SRC, 'sal_body')")[0].replace("K7105 ", "K7110 ").replace("'/dev/shm/b7062/t/r.b7062.py').read().split(\"\\nif MODE == 'i':\")[0].replace('K7062 ', 'K7105 ')", "'/dev/shm/b7062/t/r.b7062.py').read().split(\"\\nif MODE == 'i':\")[0].replace('K7062 ', 'K7110 ')")
+exec(head)
+T0 = time.time()
+a = mesh(SRC, 'sal_body'); c = mesh(DST, 'sal_body'); P = a['pos']; D = a['d']; CP = c['pos']; tri = tris_of(a); n = len(P)
+refs = np.bincount(a['idx'], minlength=n); V = tri[vestgate(a)]; CV = tri[vestgate(c)]
+moved = np.linalg.norm(CP - P, axis=1) > 1e-7
+ws, mv = wingset(a); iw = np.flatnonzero(ws & (refs > 0))
+X0 = P + D; XC = CP + D
+with_moved = np.zeros(n, bool)
+for t in tri[moved[tri].any(axis=1)]: with_moved[t] = True
+def under(X, Vt):
+    r = {}
+    for i in iw:
+        k, tt = before(X, i, Vt)
+        if len(k): r[int(i)] = k
+    return r
+U0 = under(X0, V); UC = under(XC, CV)
+A = set(UC); B = set(U0); add = sorted(A - B); lost = sorted(B - A); both = sorted(A & B)
+out('WHY at weight 1, drawn wing corners under the vest by the nearest eye: copy %d, committed %d; under on both %d; under on the copy alone %d; under on the committed file alone %d; the vest faces by the gate the same on both: %s' % (len(A), len(B), len(both), len(add), len(lost), bool(len(V) == len(CV) and (V == CV).all())))
+def dep(X, Vt, i):
+    return 1000 * pdist(X[i], X[Vt[:, 0]], X[Vt[:, 1]], X[Vt[:, 2]]).min()
+def line(nm, L, X, Vt, U):
+    if not L:
+        out('WHY %s: none' % nm); return
+    L = np.array(L); xs = X0[L]; dd = np.array([dep(X, Vt, i) for i in L])
+    hm = [bool(moved[Vt[U[int(i)]]].any()) for i in L]; hall = [bool(moved[Vt[U[int(i)]]].any(axis=1).all()) for i in L]
+    tp = np.array([np.linalg.norm(X0[i] - X0[6204 if X0[i, 0] >= 0 else 7255]) for i in L])
+    out('WHY %s: %d corners; +x %d, -x %d; nearest vest face from %s to %s mm (middle %s); a face before the corner has a moved corner: %d of %d (every face before it: %d); corners that are themselves on a triangle with a moved point: %d; from the wing\'s own point %s to %s mm; x %s to %s, y %s to %s, z %s to %s mm at weight 1' % (nm, len(L), int((xs[:, 0] >= 0).sum()), int((xs[:, 0] < 0).sum()), f2(dd.min()), f2(dd.max()), f2(float(np.median(dd))), sum(hm), len(L), sum(hall), int(with_moved[L].sum()), f2(1000 * tp.min()), f2(1000 * tp.max()), '%.1f' % (1000 * xs[:, 0].min()), '%.1f' % (1000 * xs[:, 0].max()), '%.1f' % (1000 * xs[:, 1].min()), '%.1f' % (1000 * xs[:, 1].max()), '%.1f' % (1000 * xs[:, 2].min()), '%.1f' % (1000 * xs[:, 2].max())))
+    out('WHY %s, the corners by number: %s' % (nm, ' '.join(str(int(i)) for i in L)))
+line('under on the copy alone', add, XC, CV, UC)
+line('under on the committed file alone', lost, X0, V, U0)
+line('under on both (read on the copy)', both, XC, CV, UC)
+# the faces that newly stand before a corner: how far they moved and where they stood on the committed file against the corner's line to the eye
+if add:
+    fs = sorted({int(f) for i in add for f in UC[i]}); mvf = np.array([1000 * np.linalg.norm(CP[CV[f]] - P[CV[f]], axis=1) for f in fs])
+    out('WHY the faces that stand before the %d corners on the copy alone: %d faces; corners of them moved: %d of %d; their corners moved from %s to %s mm; faces with all three corners the full 28 mm: %d; faces with corners moved unequally (a tilt, over 1 mm apart): %d' % (len(add), len(fs), int((mvf > 1e-4).sum()), mvf.size, f2(mvf.min()), f2(mvf.max()), int((mvf.min(axis=1) > 27.99).sum()), int(((mvf.max(axis=1) - mvf.min(axis=1)) > 1).sum())))
+    # was the corner behind that face's plane on the committed file (so in the body's side of it) and beside it in the eye's view?
+    beh = 0
+    for i in add:
+        f = UC[i][0]; A_, B_, C_ = X0[V[f, 0]], X0[V[f, 1]], X0[V[f, 2]]; nr = np.cross(B_ - A_, C_ - A_)
+        if nr @ (E - A_) < 0: nr = -nr
+        if (X0[i] - A_) @ nr < 0: beh += 1
+    out('WHY of the %d corners on the copy alone, on the committed file the corner stood behind the plane of the face that now stands before it (on the body\'s side, beside it in the eye\'s view): %d' % (len(add), beh))
+out('SECONDS %.1f' % (time.time() - T0))

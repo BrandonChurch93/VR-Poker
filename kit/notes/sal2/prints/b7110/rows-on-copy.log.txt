@@ -1,0 +1,27 @@
+
+ RUN  v4.1.12 /home/user/workspace/vr
+
+stdout | tests/scene.sal.collar-yield-edges.test.ts > B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full weight on both tiers > rough: no collar/tie-top edge exceeds 1.5x rest length at collarYield = 1.0
+MEASURED B1911(3) rough collarYield edges: targets=1 activeEdges=1520 worst=sal_body[6429-6430] rest=4.11mm full=4.40mm ratio=1.070x (disp=14.14/16.43mm)
+
+stdout | tests/scene.sal.collar-yield-edges.test.ts > B1911 (3): Sal collarYield edge-length ratio stays <= 1.5x at full weight on both tiers > film: no collar/tie-top edge exceeds 1.5x rest length at collarYield = 1.0
+MEASURED B1911(3) film collarYield edges: targets=2 activeEdges=14175 worst=sal_tie[521-577] rest=9.03mm full=9.13mm ratio=1.011x (disp=22.02/17.18mm)
+
+ ✓  unit  tests/scene.sal.collar-yield-edges.test.ts (2 tests) 354ms
+stdout | tests/scene.sal.pitch30-clearance.test.ts > B1810 (4): Sal 30.0 deg downward head pitch clearance (jaw/chin vs collar/tie, cigar vs lapel/chest >= 0 mm) > rough: jaw/chin to collar wings & tie and cigar to lapel & chest stay >= 0 mm through look-at-cards and laugh at 30.0 deg pitch
+MEASURED B1810 rough [look-cards]: jaw->collar=10.62mm (sal.action.look-at-his-cards.3@s24(p=30.0°) hits=0), jaw->tie=30.91mm (sal.action.look-at-his-cards.3@s12(p=24.0°) hits=0), cigar->lapel=66.64mm (sal.action.look-at-his-cards.3@s36(p=30.0°) hits=0), cigar->chest=62.69mm (sal.action.look-at-his-cards.3@s36(p=30.0°) hits=0)
+MEASURED B1810 rough [laugh]: jaw->collar=8.62mm (sal.action.laugh.1@s0(p=30.0°) hits=0), jaw->tie=20.84mm (sal.action.laugh.1@s15(p=-2.0°) hits=0), cigar->lapel=89.14mm (sal.action.laugh.1@s0(p=30.0°) hits=0), cigar->chest=89.11mm (sal.action.laugh.1@s0(p=30.0°) hits=0)
+
+stdout | tests/scene.sal.pitch30-clearance.test.ts > B1810 (4): Sal 30.0 deg downward head pitch clearance (jaw/chin vs collar/tie, cigar vs lapel/chest >= 0 mm) > film: jaw/chin to collar wings & tie and cigar to lapel & chest stay >= 0 mm through look-at-cards and laugh at 30.0 deg pitch
+MEASURED B1810 film [look-cards]: jaw->collar=6.94mm (sal.action.look-at-his-cards.1@s30(p=30.0°) hits=0), jaw->tie=17.45mm (sal.action.look-at-his-cards.3@s12(p=24.0°) hits=0), cigar->lapel=66.64mm (sal.action.look-at-his-cards.3@s36(p=30.0°) hits=0), cigar->chest=76.74mm (sal.action.look-at-his-cards.3@s18(p=24.0°) hits=0)
+MEASURED B1810 film [laugh]: jaw->collar=4.44mm (sal.action.laugh.1@s0(p=30.0°) hits=0), jaw->tie=17.57mm (sal.action.laugh.1@s0(p=30.0°) hits=0), cigar->lapel=89.88mm (sal.action.laugh.1@s0(p=30.0°) hits=0), cigar->chest=89.25mm (sal.action.laugh.1@s0(p=30.0°) hits=0)
+
+ ✓  unit  tests/scene.sal.pitch30-clearance.test.ts (2 tests) 40504ms
+     ✓ rough: jaw/chin to collar wings & tie and cigar to lapel & chest stay >= 0 mm through look-at-cards and laugh at 30.0 deg pitch  5303ms
+     ✓ film: jaw/chin to collar wings & tie and cigar to lapel & chest stay >= 0 mm through look-at-cards and laugh at 30.0 deg pitch  35199ms
+
+ Test Files  2 passed (2)
+      Tests  4 passed (4)
+   Start at  18:11:14
+   Duration  41.63s (transform 1.45s, setup 0ms, import 1.88s, tests 40.86s, environment 0ms)
+
