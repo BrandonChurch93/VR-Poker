@@ -2151,6 +2151,44 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   later moment's face. "No make and no draw without a forecast
   pushed first." Guard: B6898 differs from my paper in nothing.
 
+179. Added 2:12 AM MT Dec 12: read MZ by sum, NO head file made, NO
+  frame read (readers 817b287ef and 45b5fd76c unchanged; records
+  b6437/b6884_two_shapes_each_at_1_rows_summed_beside_the_
+  normal_wanted_under_both_six_twos_rough_0ede6f9a.json and six
+  b6437/b6884_by_sum_frownright_136_nosesneerright_84_
+  pressright_17_rough_0ede6f9a_rows_*.json).
+  Rough 0ede6f9a NOT FITTED; NO frame read. Two shapes each at
+  weight 1, rows in memory, points in the lips' box where both
+  hold a row. Per two: points / mean angle between the two rows
+  / mean turn by the first row alone, by the second alone / by
+  the two summed / mean turn wanted under both / mean off of the
+  summed rows / points further off than no rows by over 10
+  degrees, nearer by over 10 / points where the sum turns over
+  10 further than wanted.
+  jawOpen + viseme_aa: 407 / 46.01 / 29.35, 39.41 / 55.94 /
+  51.37 / 20.97 / 19, 347 / 100.
+  mouthFrownRight + noseSneerRight: 177 / 112.77 / 31.34, 44.71
+  / 57.16 / 36.14 / 34.38 / 46, 68 / 71.
+  mouthPressRight + noseSneerRight: 116 / 65.45 / 17.23, 57.12 /
+  60.71 / 59.55 / 11.76 / 1, 110 / 9.
+  mouthFrownRight + mouthPressRight: 125 / 106.52 / 38.44, 16.49
+  / 42.84 / 34.54 / 16.72 / 14, 78 / 36.
+  mouthFrownLeft + noseSneerLeft: 172 / 112.92 / 26.18, 41.88 /
+  50.28 / 33.12 / 28.46 / 43, 49 / 69.
+  mouthPressLeft + noseSneerLeft: 103 / 70.34 / 17.21, 55.34 /
+  59.39 / 58.30 / 9.68 / 0, 96 / 15.
+  One face (mouthFrownRight 136, noseSneerRight 84,
+  mouthPressRight 17; film's bytes), 363 points of the box
+  moved; rows on / mean off / points off over 10, over 30:
+  none / 7.81 / 62, 17. all three / 10.76 / 80, 47.
+  mouthFrownRight alone / 12.48 / 95, 44. noseSneerRight alone /
+  8.20 / 95, 16. mouthPressRight alone / 7.69 / 66, 17.
+  mouthFrownRight with noseSneerRight / 10.92 / 80, 47.
+  MZ1, MZ2, MZ3 HELD. Read against his records: none holds
+  these. Why: NOT READ. No cause supposed. Nothing MET; no set
+  picked or offered.
+- Tally: 575 cells, 130 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

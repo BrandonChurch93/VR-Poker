@@ -2690,3 +2690,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   45b5fd76c) and MY (item 177; rough 0ede6f9a by reader
   a89c3747e, about 3 minutes; /dev/shm/s1/my.sh). Tally 572
   cells, 130 not held, 5 not judged. Next mail due 2:17 AM.
+
+## Note of 2:12 AM MT Dec 12
+
+- B6898 (2:11 AM) noted in item 178: the faces' owner's four
+  lines, nothing to mend; my one line on which items a read by
+  file could give a why for goes in the 2:16 AM mail. "No make
+  and no draw without a forecast pushed first."
+- Read MZ (item 179; rough, readers 817b287ef and 45b5fd76c;
+  /dev/shm/s1/mz.sh; seconds). Tally 575 cells, 130 not held, 5
+  not judged. Wrong words through 68.
