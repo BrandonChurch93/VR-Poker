@@ -9195,3 +9195,28 @@ NB1 to NB5 HELD. Read against his records: none holds these.
 Why the two rows together read further off: NOT READ. No cause
 supposed. Nothing MET; no set picked or offered.
 - Tally: 583 cells, 130 not held, 5 not judged.
+
+### Forecast NC, written 2:22 AM MT Dec 12, before the run
+
+By sum on paper, NO frame read, film ecafd11e and rough 0ede6f9a,
+NOT FITTED; a new reader of mine, one_face_rows_of_weight_1_
+scaled_beside_rows_made_at_the_face_s_bytes_by_sum_no_file_
+made.py, committed with this forecast before it runs; run script
+/dev/shm/s1/nc.sh. NO head file made, no draw. Faces of my own
+making: mouthFrownRight at byte 136 with noseSneerRight at 84;
+each alone. Four shaded normals against the normal wanted under
+the face: no rows; rows of weight 1 scaled by the weight; rows
+made at the face's own weights, added, at the same points; the
+same at every point. The last two are sums that no file format
+carries, read to part the scaling of a row from the adding of
+rows; no plan of a mend.
+
+- NC1 (a CHECK against read NB's records): film, the two
+  together: no rows 6.42, rows of weight 1 scaled 8.73; each
+  alone: 10.46 / 3.67 and 8.83 / 4.30.
+- NC2 (a GUESS): film, the two together: rows made at the bytes,
+  added, read a mean off over the no-rows 6.42.
+- NC3 (a GUESS): film, the two together: at every point reads
+  within 1 degree of at the same points.
+- NC4 (a GUESS): rough reads NC2's way.
+No cause supposed.
