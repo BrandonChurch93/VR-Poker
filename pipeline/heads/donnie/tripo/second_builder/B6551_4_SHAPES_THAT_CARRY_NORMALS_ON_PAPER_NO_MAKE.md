@@ -4712,3 +4712,28 @@ Whether it shows in a draw is UNKNOWN: no draw was run and
 none is mine to run without the lead's word. Nothing is made,
 fitted or offered; nothing MET.
 Forecasts in all: 344 cells, 78 not held, 4 not judged.
+
+## Every frame of Donnie's line files, ecafd11e against the scratch: FORECAST (6:47 PM MT)
+
+The 14 frames above were chosen for the jaw, not for the
+worst. Sought first by content: no record of mine or his reads
+every frame on a head. A new reader of mine, committed with
+this forecast, not yet run and not tried: off_by_point_on_two_
+files_over_every_frame_of_donnies_line_files.py (his
+arithmetic copied as in my reader of 942c80bc8; each whole
+frame taken as my frames' reader takes it), on the join's tree
+0743e0b4e (/tmp/w/j3, read only), A = film ecafd11e, B = the
+scratch 13409779. The files' frames, not what the page draws.
+TIER film; NOT FITTED; no draw; nothing made. One process.
+Forecast, the lips' box, over the frames that move it:
+- EF1: its cells at E1.10 frame 32 and G3.07 frame 187 equal
+  my records of his reader there (595, 426, 83, 86.5, 132.0;
+  560, 473, 80, 91.6, 141.5).
+- EF2: the scratch reads more points over 10 degrees off than
+  ecafd11e in under 5 in 100 of the frames.
+- EF3: 15 or more points read further off on the scratch by
+  over 10 degrees in 5 to 30 in 100 of the frames.
+- EF4: the scratch's largest off is over ecafd11e's by more
+  than 10 degrees in 5 to 30 in 100 of the frames.
+- EF5: the most points further off by over 10 degrees in one
+  frame is over 83.
