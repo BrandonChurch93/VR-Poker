@@ -1,0 +1,7 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7194/read_b7194.py", line 9, in <module>
+    want = next(l.split()[0] for l in open(os.path.join(R, 'MANIFEST.sha256')) if 'R4 F1' in l); C = os.path.join(O, 'F1.png'); shutil.copyfile(S, C)
+                                      ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/.local/lib/python3.14/site-packages/usercustomize.py", line 13, in _guarded
+    raise PermissionError(f"approvedguard: {os.fsdecode(file)} resolves under references/approved ({p}); copy it to /tmp with cp and use the copy")
+PermissionError: approvedguard: /home/user/workspace/VR-Poker/references/approved/MANIFEST.sha256 resolves under references/approved (/home/user/workspace/VR-Poker/references/approved/MANIFEST.sha256); copy it to /tmp with cp and use the copy
