@@ -1,0 +1,14 @@
+BEFORE 5:42:15 PM: mem avail 6963 MB; root free 2193M; shm free 3767M
+draw T_film: tier film | head given 725bcf21d060eb88d12e2cb908d240f8bd9e313d 9989532 B (/dev/shm/texel11/pair/vince-head.film.glb) | the export's lights.ts 100e9233f64047534d45888269ca2980d3b27735, rest.ts c98f6b21a75c77253d082d7d0df2b1b3750975e0, face.ts 13a74e0c1aa51d2d18f88e30df719d3789116eaf | drawer 69a3582efd3c94b9b932d7c455bc31551d200eb3 | presets.json 743de1d9656cd1f633bac61201ce3d2aa567c49f
+   the export's light, rest, face and drawer are those of the draw of the placed pair's kept stills (D4.out): YES
+draw exit 1 in 4 s; the log's last 8 lines that are not WARN, each cut at 220 letters (the whole log: /dev/shm/texel11/T_film/draw.log):
+- config: the approved picture H3 is missing (references/approved/VR Poker - R5 H3 - 2752x1536.png)
+- config: the approved picture H4 is missing (references/approved/VR Poker - R5 H4 - 2752x1536.png)
+- config: the approved picture H5 is missing (references/approved/VR Poker - R5 H5 - 2720x1530.png)
+    at openSite (file:///tmp/vh/tip/tools/lib/frozen.mjs:145:11)
+    at process.processTicksAndRejections (node:internal/process/task_queues:95:5)
+    at async openPage (file:///tmp/vh/tip/tools/lib/page.mjs:47:18)
+    at async file:///tmp/vh/tip/pipeline/mouth/proofb29f.mjs:115:27
+Node.js v20.20.2
+game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634 | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status [] | the placed film in the clone 4bcaaff2541e780a61e9c549424e8c0e0a355568
+AFTER 5:42:20 PM: mem avail 6952 MB; root free 2193M; shm free 3767M
