@@ -840,6 +840,26 @@ points to a block at its foot. Nothing is built.
     points. Forecasts 364 cells, 83 not held, 4 not judged.
     Not a draw; nothing made, fitted, offered or called MET.
 
+102. Added 7:35 PM MT: the lips' corners, four reads on film ecafd11e
+    (a sum in memory or rest alone; no head file made; records
+    b6437/b6672_turn_of_the_surface_..., b6672_the_place_
+    shared_at_rest_..., b6672_area_and_least_height_...; his
+    records: two opened for the first, his tools' first lines
+    for the second, one of 32 for the third; not in them). The
+    38 named points (the 20 with the most further-off frames
+    on the scratch and the 20 by sum, together): 47 of the 67
+    shapes move one; ALL 47 turn the surface's own normal at
+    one over 45 degrees at weight 1, 39 over 90; a hundredth
+    of a shape turns one over 45 degrees under 22 shapes. No
+    place parts under any shape (my supposed cause fell at all
+    five cells, FW1 to FW5). At rest the least height of a
+    skin triangle round the place is under 0.05 mm at 25 of
+    the 38 (median 0.0091 mm; the box's 849 points 1.4369 mm).
+    A LIMIT of the arithmetic: at those points "off" leans on
+    slivers' normals. What the page draws there: UNKNOWN.
+    Forecasts 379 cells, 92 not held, 4 not judged. Nothing
+    made, fitted, offered or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

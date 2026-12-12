@@ -2327,3 +2327,18 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   One page items through 101. Mail sent 7:28 PM (B6672
   answered in it); next mail 7:54 PM. Next step: the lips'
   corners, shape by shape.
+- 7:35 PM MT Dec 11: the lips' corners, reads TS, FW, AR (the (4)
+  paper's end; one page item 102). The points where a row
+  leaves the reads further off (38 named) stand on skin
+  triangles a few thousandths of a mm high; the surface's own
+  normal there (glbedit.normals, his) turns over 45 degrees
+  under a hundredth of 22 shapes; no place parts (FW1 to FW5
+  all fell). A LIMIT of his arithmetic and of mine at those
+  points; what the page draws there UNKNOWN. Readers:
+  turn_of_the_surface_at_named_points_shape_by_shape_and_the_
+  half_weight_sum.py, the_place_shared_at_rest_and_its_
+  parting_at_named_points_shape_by_shape.py, area_and_least_
+  height_of_the_triangles_round_the_place_at_named_points_at_
+  rest.py (each: --head --json --points-from RECORD ..
+  --out). Forecasts 379 cells, 92 not held, 4 not judged.
+  Next mail 7:54 PM.

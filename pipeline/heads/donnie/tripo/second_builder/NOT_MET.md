@@ -5889,3 +5889,10 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   file as it stands, 331,605 of them in the two ends; 122,574
   point-frames read over 90 degrees off (my reader; not a
   draw). Forecasts: 364 cells, 83 not held, 4 not judged.
+- 7:35 PM MT Dec 11: at the lips' corners of film ecafd11e 46 skin
+  points of the lips' box stand at a place with a skin triangle
+  under 0.05 mm high at rest; under a hundredth of 22 shapes
+  the surface's own normal at such a point turns over 45
+  degrees (my readers; rest alone and sums in memory; not a
+  draw). Not mended; what the page draws there UNKNOWN.
+  Forecasts: 379 cells, 92 not held, 4 not judged.

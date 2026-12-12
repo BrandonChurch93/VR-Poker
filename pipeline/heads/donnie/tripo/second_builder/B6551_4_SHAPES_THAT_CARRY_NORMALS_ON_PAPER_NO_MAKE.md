@@ -5245,3 +5245,42 @@ corner of normal 0 on the film; where they lie is not in it.
   round the place.
 - AR4: at 10 or more of the 38 the least height is under the move a
   hundredth of some one shape gives the point.
+
+### The AR read, run 7:34 PM MT Dec 11 (seconds, one process); written 7:35 PM MT
+
+REST ALONE; no shape laid; no head file made; it calls nothing MET.
+TIER film, NOT FITTED. Reader as committed at 995be2cfe, not changed,
+run once. Record:
+`b6437/b6672_area_and_least_height_of_the_triangles_round_the_place_at_the_named_points_of_the_lips_corners_at_rest_film_ecafd11e.json`.
+Head read back ecafd11e after. His records: as the AR forecast says
+(one of 32 opened; not in it).
+
+- AR1 HELD: at 25 of the 38 the least height of a skin triangle
+  round the place is under 0.05 mm; under 0.2 mm at 28. The least
+  0.0018 mm.
+- AR2 HELD: the median least height at the 38 is 0.0091 mm; over the
+  box's 849 skin points 1.4369 mm (the one over the other 0.006).
+- AR3 HELD: 15 of the 38 have a skin triangle under 0.001 mm2 round
+  the place; 24 one under 0.01 mm2. Median least area 0.0039 mm2
+  (the box 2.5661).
+- AR4 HELD: at 30 of the 38 the least height is under the move a
+  hundredth of some one shape gives the point (those moves: 0.2507
+  to 0.3851 mm).
+
+Beside the forecast, same record: over the box's 849 skin points 46
+have a least height under 0.05 mm (25 of them among the 38) and 18 a
+triangle under 0.001 mm2 (15 of them among the 38).
+
+What the four reads (WL, WS, TS, AR) say together, as a LIMIT of the
+arithmetic and not as a finding on what is seen: the points where a
+row leaves the reads further off stand on skin triangles a few
+thousandths of a mm high at the lips' corners. The surface's own
+normal there, which his arithmetic and mine take as the wanted one,
+turns over 45 degrees under a hundredth of 22 shapes. So at those
+points "off" does not say how the skin there is lit, with a row or
+with none; and a row made from that normal at weight 1 carries the
+sliver's turn. What the page draws there is UNKNOWN (no draw of
+mine; his corner_black_on_the_page_26_3.json reads black px at three
+corner triangles of the ROUGH at the widest speech, a draw of his).
+
+Forecast tally after AR: 379 cells, 92 not held, 4 not judged.
