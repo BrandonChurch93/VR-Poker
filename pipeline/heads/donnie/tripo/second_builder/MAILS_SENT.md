@@ -1318,3 +1318,5 @@ My holding: the lids rows' difference is NOT seen at the seat's size; his rows s
 Attached: rough, film, tick 21659. Items 261 to 263.
 Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 1:10 PM MT Dec 12: both mails on B7171 (2), (3) to /root (1 of 2 low, 2 of 2 high with two pictures: the rough and film stills of seed 2 tick 21659 at the seat's own view, copies at 1430x804), delivered. The tip named in mail 1 (90990967d) is the tip before the mails' words were committed.
