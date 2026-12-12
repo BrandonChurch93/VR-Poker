@@ -57,6 +57,17 @@ export { PUSH_STEPS } from "./pushsteps";
 /** The kinds of move this reach is for: a man's stacks to the pot. */
 export const PUSH_KINDS: ReadonlySet<HandMoveKind> = new Set<HandMoveKind>(["ante", "bet", "call", "raise"]);
 
+/**
+ * TRIAL (the lead's B6614 (4), Dec 11, 2026; scratch only, not offered, not laid). The steps of each man's
+ * top-up clip on which the hand is at his pocket (the touch) and at the clip's grab pose over his money (the
+ * let go), from the builders' own keys: Vince's beats of pipeline/blender/vince/actions.json (top_up_pocket,
+ * bet_grab), Donnie's keys of pipeline/blender/donnie/actions.json (pocket_reach, money_reach).
+ */
+export const TOP_UP_STEPS: Readonly<Record<string, readonly [touch: number, letGo: number]>> = {
+  "vince.action.top-up-his-money": [6, 16],
+  "donnie.action.top-up-his-money": [6, 14],
+};
+
 /** TUNING. */
 export const REACH = {
   /** A stack's height, metres (src/scenes/table/money.ts lays one every 6 mm). */
@@ -1051,6 +1062,25 @@ export const makeReach = (
   };
 
   const giver: StepsGiver = (move: Readonly<HandMove>): HandSteps | null => {
+    // TRIAL (B6614 (4)): a stack of his top up, written with his top up's own action: the touch on the clip's
+    // pocket step, the let go on its grab step, the hold the wrist as the file poses the drawn step. A stack of
+    // a top up written with any other action is answered as before (null).
+    if (move.seat === seat && move.kind === "top_up") {
+      const up = clipOf(move.action, move.variant);
+      const pair = up ? TOP_UP_STEPS[up] : undefined;
+      const clip = up ? man.clips.get(up) : undefined;
+      if (!up || !pair || !clip) return null;
+      const touch = Math.max(move.first, move.actionSince + pair[0] * k);
+      const letGo = Math.max(touch, move.actionSince + pair[1] * k);
+      return {
+        touch,
+        letGo,
+        holdAt: (tick: number): Vec3 => {
+          const w = wristOfFile(up, Math.min(clip.steps - 1, Math.max(0, Math.floor((tick - move.actionSince) / k))));
+          return [w.x, w.y, w.z];
+        },
+      };
+    }
     if (move.seat !== seat || !PUSH_KINDS.has(move.kind)) return null;
     const name = clipOf(move.action, move.variant);
     const track = name ? tracks.get(name) : undefined;
