@@ -1,0 +1,40 @@
+capped: root 2178 MB, /dev/shm 3365 MB, memory 6577 MB free, 3:26:11 PM
+f2_px.py | the bound 30 s | at the start root free 2177 MB, memory available 6575 MB (no run with either under 1,640 MB), /dev/shm 3364 MB
+the copy: /dev/shm/join1/f2copy/F2.png | 5576583 B | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 | 2400 by 1792 px | K1 (2400 by 1792): HELD
+the file of record names the sheet VR Poker - R4 F2 - 2400x1792.png | the box [1660, 470, 1960, 684] | K2 ([1660, 470, 1960, 684]): HELD
+THE MAIN RULE, DARK under 48, TOOTH chroma at or under 0.30:
+    at the sheet's size: DARK 3750 px, TOOTH 14665 px of the box's 64200 | pieces of the two together 141 | the seed 13851 px (DARK 3336, TOOTH 10515) | the opening 25826 px, columns 48 to 299, rows 19 to 213 of the box | touches the box's edge: YES
+    the opening at the sheet's size: 25826 px | under 16: 1138 | 16 to under 32: 1394 | 32 to under 48: 819 | 48 and over: 22475 | mean of the sum 138.23 | under 32 in all: 2532 (9.8 of 100)
+    DARK px of the box outside the opening: 399 | px under 32 of the box outside the opening: 135
+    brought to 480 px (s = 0.1363; the box 41 by 29 px): the opening 471 px | under 16: 14 | 16 to under 32: 19 | 32 to under 48: 18 | 48 and over: 420 | mean of the sum 137.89 | under 32 in all: 33 (7.0 of 100)
+    brought to 495 px (s = 0.1384; the box 42 by 30 px): the opening 503 px | under 16: 15 | 16 to under 32: 21 | 32 to under 48: 19 | 48 and over: 448 | mean of the sum 137.90 | under 32 in all: 36 (7.2 of 100)
+  sensitivity, DARK under 32, TOOTH chroma at or under 0.30:
+    at the sheet's size: DARK 2667 px, TOOTH 14665 px of the box's 64200 | pieces of the two together 137 | the seed 9110 px (DARK 0, TOOTH 9110) | the opening 10968 px, columns 64 to 299, rows 19 to 213 of the box | touches the box's edge: YES
+    the opening at the sheet's size: 10968 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 10968 | mean of the sum 181.67 | under 32 in all: 0 (0.0 of 100)
+    DARK px of the box outside the opening: 2667 | px under 32 of the box outside the opening: 2667
+    brought to 480 px (s = 0.2092; the box 63 by 45 px): the opening 482 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 482 | mean of the sum 181.47 | under 32 in all: 0 (0.0 of 100)
+    brought to 495 px (s = 0.2124; the box 64 by 45 px): the opening 497 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 497 | mean of the sum 180.88 | under 32 in all: 0 (0.0 of 100)
+  sensitivity, DARK under 64, TOOTH chroma at or under 0.30:
+    at the sheet's size: DARK 5184 px, TOOTH 14665 px of the box's 64200 | pieces of the two together 130 | the seed 14480 px (DARK 3964, TOOTH 10516) | the opening 26459 px, columns 46 to 299, rows 19 to 213 of the box | touches the box's edge: YES
+    the opening at the sheet's size: 26459 px | under 16: 1138 | 16 to under 32: 1394 | 32 to under 48: 819 | 48 and over: 23108 | mean of the sum 137.69 | under 32 in all: 2532 (9.6 of 100)
+    DARK px of the box outside the opening: 1186 | px under 32 of the box outside the opening: 135
+    brought to 480 px (s = 0.1347; the box 40 by 29 px): the opening 485 px | under 16: 11 | 16 to under 32: 22 | 32 to under 48: 16 | 48 and over: 436 | mean of the sum 137.20 | under 32 in all: 33 (6.8 of 100)
+    brought to 495 px (s = 0.1368; the box 41 by 29 px): the opening 484 px | under 16: 14 | 16 to under 32: 19 | 32 to under 48: 18 | 48 and over: 433 | mean of the sum 137.50 | under 32 in all: 33 (6.8 of 100)
+  sensitivity, DARK under 48, TOOTH chroma at or under 0.25:
+    at the sheet's size: DARK 3750 px, TOOTH 6454 px of the box's 64200 | pieces of the two together 55 | the seed 4189 px (DARK 2929, TOOTH 1260) | the opening 4337 px, columns 48 to 227, rows 60 to 116 of the box | touches the box's edge: NO
+    the opening at the sheet's size: 4337 px | under 16: 1135 | 16 to under 32: 1228 | 32 to under 48: 566 | 48 and over: 1408 | mean of the sum 65.51 | under 32 in all: 2363 (54.5 of 100)
+    DARK px of the box outside the opening: 821 | px under 32 of the box outside the opening: 304
+    brought to 480 px (s = 0.3327; the box 100 by 71 px): the opening 471 px | under 16: 115 | 16 to under 32: 123 | 32 to under 48: 65 | 48 and over: 168 | mean of the sum 66.67 | under 32 in all: 238 (50.5 of 100)
+    brought to 495 px (s = 0.3378; the box 101 by 72 px): the opening 486 px | under 16: 111 | 16 to under 32: 126 | 32 to under 48: 76 | 48 and over: 173 | mean of the sum 66.70 | under 32 in all: 237 (48.8 of 100)
+  sensitivity, DARK under 48, TOOTH chroma at or under 0.35:
+    at the sheet's size: DARK 3750 px, TOOTH 28202 px of the box's 64200 | pieces of the two together 101 | the seed 29366 px (DARK 3337, TOOTH 26029) | the opening 41640 px, columns 0 to 299, rows 0 to 213 of the box | touches the box's edge: YES
+    the opening at the sheet's size: 41640 px | under 16: 1138 | 16 to under 32: 1396 | 32 to under 48: 834 | 48 and over: 38272 | mean of the sum 143.71 | under 32 in all: 2534 (6.1 of 100)
+    DARK px of the box outside the opening: 382 | px under 32 of the box outside the opening: 133
+    brought to 480 px (s = 0.1074; the box 32 by 23 px): the opening 484 px | under 16: 4 | 16 to under 32: 14 | 32 to under 48: 13 | 48 and over: 453 | mean of the sum 142.80 | under 32 in all: 18 (3.7 of 100)
+    brought to 495 px (s = 0.1090; the box 33 by 23 px): the opening 494 px | under 16: 5 | 16 to under 32: 13 | 32 to under 48: 12 | 48 and over: 464 | mean of the sum 142.99 | under 32 in all: 18 (3.6 of 100)
+BESIDE (MEASURED before, gt3_px.print.txt): rough as placed 79 of 495 px (16.0 of 100) | film as placed 242 of 480 px (50.4 of 100) | film with the head casting nothing 64 of 480 px (13.3 of 100)
+F2's mouth by the main rule: under 32 at 480 px: 33 of 471 px | at 495 px: 36 of 503 px | the four sensitivity rows at 480 px: [0, 33, 238, 18]
+THE LINE FOR WHICH TIER STANDS NEARER, as written before: N = 33 by the main rule (rough's side of 160), but a sensitivity row falls on the other side or is not read: NOT TOLD by this rule
+THE FORECAST, line by line: G1 (the opening 6,000 to 30,000 px): HELD (25826) | G2 (N 160 or fewer): HELD (33) | G3 (DARK outside the opening under 2,000): HELD (399)
+ended in 0.8 s (G4: inside 30 s). No file was written; nothing was made or drawn; no px of the copy is printed.
+capped: exit 0
