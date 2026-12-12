@@ -6044,3 +6044,23 @@ ecafd11e, 0ede6f9a, scratch 13409779. No draw; nothing made.
   under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
   files): none names the scratch. Why: NOT READ; no cause supposed.
 - Tally: 419 cells, 104 not held, 4 not judged.
+
+### Forecasts FC and FS, written 9:12 PM MT before the two runs
+
+Reader 72cf6a1fd (unchanged), film ecafd11e against scratch
+13409779, arithmetic alone, no file made. FC: --leave-rows-out
+cheekSquintLeft,cheekSquintRight. FS: --leave-rows-out
+mouthSmileLeft,mouthSmileRight. Outs: b6437/b6729_shapes_in_the_
+frames_of_more_with_the_cheeksquint_rows_left_out...json and
+b6437/b6729_shapes_in_the_frames_of_more_with_the_smile_rows_left_
+out...json.
+
+- FC1 (a CHECK against my record b6635_off_by_point_film_ecafd11e_
+  against_scratch_13409779...json): sum over 10 on ecafd11e
+  7,959,024 in both runs.
+- FC2 (a GUESS from the SH read): cheekSquint rows out: frames with
+  15 or more further off stand from 2,247 to 4,494.
+- FS1 (a GUESS from the SH read): smile rows out: frames with 15 or
+  more further off stand under 1,000.
+- FS2 (a GUESS): the sum over 10 on the scratch's side with the
+  smile rows out stands above that with the cheekSquint rows out.
