@@ -508,3 +508,14 @@ Why: NOT READ. Nothing MET. Items 150 to 159.
 Next: per shape, rows in the lips' box beside frames it stands in. Mail 12:40 AM.
 
 SENT 12:16 AM MT Dec 12 (the words above, 147 by wc -w).
+
+## Mail of 12:39 AM MT Dec 12 (149 words; NOT YET SENT)
+
+Clock 12:39 AM MT. Disk / 3017 MB. Tip a323fb758. By sum or count, read against his records (none holds these); no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 123 of 532 forecasts fallen, 5 not judged. New: ML3.
+Guard: B6857 differs in nothing.
+Count (b6437/b6776_frames_each_shape_stands_in_*film*): of the film's 47 shapes with a row in the lips' box, 18 stand in no frame of the 170 line files; four are of the scratch's nine.
+Room under the bar 90,224 B. By frames' order 13 shapes go under it (81,970 B as floats). No set picked or offered.
+Film ecafd11e NOT FITTED, frames with mean over 10 of 28,933 / further-off point-frames (b6437/b6776_*the_13_shapes_first*): the nine 15,413 / 147,399; the 13 8,067 / 385,130; every shape 1,260 / 351,693.
+Why: NOT READ. Nothing MET. Items 160 to 162.
+Next, running: the 13 less the frown pair. Mail 1:05 AM.
