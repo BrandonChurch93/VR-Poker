@@ -1,0 +1,46 @@
+join1_close_page.txt -- ONE PAGE THAT CLOSES THE TRIAL "join 1" (the second trial film file, the seven left), on the lead's B6825.
+By /root/vince_head_second after the clock read 11:11:08 PM MT, Dec 11. Every number is copied from a pushed print of this branch,
+named by its commit. The trial has no bars: nothing here is MET or NOT MET. Nothing is placed, offered or laid. No word is said on
+how a still reads to the eye.
+
+1. WHAT THE MAKE CHANGES AS SEEN, by still and px (1280 x 720; the made file against the standing film head, same command, same
+   export, same light and drawer by blob; px that differ in any channel by any amount)
+   REST, seat            0 px (the same bytes)                                                        print 739b946d
+   REST, close           0 px (the same bytes)                                                        print 739b946d
+   laugh tick 18, seat   1 px, inside the mouth's box: 605,368  132,90,75 -> 128,86,72 (4 levels); outside 0     print c6238972
+   laugh tick 60, seat   1 px, inside the mouth's box: 612,374  131,89,74 -> 128,86,72 (3 levels); outside 0     print 302ab384
+   laugh tick 70, seat   1 px, inside the mouth's box: 603,369  126,86,71 -> 124,84,70 (2 levels); outside 0     print c6238972
+   laugh tick 18, close  3 px, greatest 18 levels, x 371..373, y 485..486, all darker on the made file           print c6238972
+   laugh tick 60, close  9 px, greatest 22 levels, x 395..673, y 497..522, 8 darker and 1 lighter                print c6238972
+   laugh tick 70, close  7 px, greatest 13 levels, x 364..382, y 492..507, all darker                            print c6238972
+   The mouth's box at the seat: x 599..663, y 355..382. No box was written for the close camera; each px is in the print.
+   The first trial file (all 87 written), same stills (print 0c84c8d9): seat inside 1, 1, 1 px and OUTSIDE 39, 25, 48 px (the jacket,
+   lighter); close 5, 10, 7 px. The seven-left file: outside the box 0 px on the three seat stills.
+   THE TRACE of px 612,374 at tick 60 (print 8827b984; pose /tmp/vh/pw/laugh.film.json; the tool's four skin points fall within 0.005
+   px of the drawer's own): at 16 places inside the px the nearest face toward the eye is skin, triangles 16561 (10 places), 16559
+   (3), 16562 (3), the same on both lists, none changed by the make. Joining triangle 37954 (hidden skin + mouth_interior, one the
+   make changes) faces the eye at 2 of the 16 places, 0.30 mm and 1.26 mm behind the nearest skin. Why the drawer's px differs when
+   the nearest triangle is the same on both lists is UNKNOWN; I say no cause.
+
+2. WHAT IT CHANGES IN THE FILE (print be61e97f): 9,989,532 B, the standing film head's length, 0 bytes added (the spare stays
+   10,468 B). 80 index entries differ, in 80 of the 87 joining triangles (a hidden skin row with a mouth_interior row), each written
+   with a row named twice so it has no area; 7 left as they stand (37994, 37995, 37998, 37999, 38004, 38006, 38007); 132 bytes differ,
+   all inside the index. No point, no picture, no shape, no weight is changed. Blob 44e38c72 against the standing 4bcaaff2.
+   The rough tier: this make wrote no rough file. The first trial rough changed 64 triangles; triangles 9462, 8765, 8772, 11358 of the
+   first mouth's builder are none of them (print 71e0a97d). Those four are numbers of the rough list; the film list has other numbers.
+   The top light (print be61e97f): rays over the 87 with no back face of "head" left: 0 in nine poses. Its nearest back face moves on
+   0 rays at eight poses and on 21 rays at REST (print 090a3eea), where skin stands 8.85 to 9.04 mm before the points (efa054fa).
+
+3. WHAT IT WOULD BE OFFERED FOR, AND WHICH LINES IT WOULD ANSWER: it was made for one thing, that no joining triangle is drawn on the
+   film head while the top light's shadow of the head stays. By measure it does that at the poses read: the aim 0.00 px2 in six cells
+   (the standing file: FIRST BY THE WORD 0.25, 0.06, 0.19 px2 in cells (3), (4), (5); NEAREST 0.00), and 0 px outside the box.
+   LINES OF THE STANDING NOT MET LIST IT WOULD ANSWER: NONE BY ANYTHING READ. No line of that list was read again on this file
+   (join1_bars_paper.txt b209fda6, part 3); the list stands unchanged. The gate: NOT RUN. A blind sheet: NOT RUN. The pins of the
+   blob: NOT RUN (the file bears another blob than the pinned one). K7: NOT RUN. So I name no line it answers and I offer nothing.
+
+4. WHAT STAYS UNKNOWN, by name: why px 612,374 and the other px differ; cameras other than the seat's two; seats other than seat 1;
+   ticks of the laugh other than 18, 60, 70; poses other than the nine; the lamp's rays; body, collar, jacket beyond the px counted;
+   the game's own place of the toothpick; the rows of tests/faces.head.vince.test.ts that read the index; any reading by an eye.
+
+CLOSED BY ME AS: a file that changes 80 index entries and, at the stills drawn, 0 px at REST, 1 px on each seat still of the laugh
+and 3, 9, 7 px on the close stills. Whether that is wanted is the lead's to rule. The file stays in /dev/shm/join1/pair/, in no commit.
