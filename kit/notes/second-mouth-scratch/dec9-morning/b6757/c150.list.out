@@ -1,0 +1,14 @@
+(a) mode list. git ls-remote: origin's scratch/mouth_builder_second-tools is at 78fe25769d36146e16fd26b62f5a628ae345fe2c. The tip named: 28996065e450f8ee38d68e0c7cbd1525702f45c5. It is that commit or an ancestor of it: YES
+(b) blob ids that stand in both trees: 21611 (the named tip's tree 23020 files; origin's tip's tree 23022 files)
+(c) the tools, words and papers of mine read for names: 44151260 bytes; names found 54436; folders /tmp/X/Y found 483
+(c) files walked in the folders given: 8105
+(c) SKIPPED: a glb: 12 files, 56.5 MB
+(c) SKIPPED: a picture: 4 files, 10.9 MB
+(c) SKIPPED: a tool by its ending: 2460 files, 21.8 MB
+(c) SKIPPED: its bytes are not on the tip (not on the list): 3343 files, 586.1 MB
+(c) SKIPPED: its name stands in a tool, words or paper of mine: 402 files, 12.2 MB
+(c) SKIPPED: under a folder never touched: 235 files, 2.7 MB
+(c) SKIPPED: under a folder that a tool, words or paper of mine names: 108 files, 1.4 MB
+(c) SKIPPED: under the least bytes: 904 files, 0.1 MB
+(b) ON THE LIST TO DELETE: 637 files, 5.5 MB. By folder: l18 3 files 0.0 MB; l13 48 files 0.6 MB; s110 16 files 0.2 MB; l8 18 files 0.2 MB; don 161 files 1.4 MB; s111 15 files 0.0 MB; l99 190 files 0.8 MB; l27 5 files 0.0 MB; t2d 69 files 0.6 MB; l16 5 files 0.0 MB; s112 13 files 0.6 MB; tsc9 2 files 0.0 MB; pit 36 files 0.4 MB; t1d 33 files 0.3 MB; s108 11 files 0.1 MB; chk 12 files 0.1 MB;
+(d) mode list: nothing deleted. df -m /: 3188 MB free. The list: /tmp/r69/c150w/class

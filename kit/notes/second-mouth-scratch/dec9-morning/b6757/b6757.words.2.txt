@@ -1,0 +1,21 @@
+B6757 WORDS 2, the second mouth's builder, written after RUN 1 (list) and before RUN 2 (delete). Clock read 9:35:51 PM MT Dec 11 (TZ=America/Boise date).
+
+WHAT CAME OF RUN 1 (c150.list.out; nothing deleted)
+ P1 held: (a) YES. Origin's tip 78fe2576 holds the named tip 28996065 as an ancestor.
+ P2 FAILED: on the list 637 files, 5.5 MB, not 15 to 60. Of the bytes on the tip in the folders walked: 12 glb 56.5 MB (yours to skip), 4
+ pictures 10.9 MB, tool endings 21.8 MB (12.9 of it /tmp/tsc9, a copy of the repo's source), names in my tools 12.2 MB.
+ The list by ending: json 319, out 161, txt 123, log 20, diff 9, three others 5. Paths on it under a folder never touched: 0. glb: 0.
+
+A MISS, MINE, NAMED BEFORE RUN 2: the tool's own work files stand in /tmp/r69/c150w and take 51 MB (du): the text it reads for names is
+ 42.1 MB. Root read 3,239 MB before RUN 1 and 3,188 MB after (df -m). The tool's head did not say it. So the tool cost root 51 MB and the
+ list would give back 5.5. I delete none of the work files: your word covers the listed files alone. RUN 2 writes the same work files
+ over the same names and adds no more.
+
+RUN 2, once: bash c150.sh delete 30 /home/user/workspace/vr-poker 28996065e450f8ee38d68e0c7cbd1525702f45c5 /tmp/r69/c150w 1024 /tmp/l99/c150.delete.out <the same 17 folders>
+ The tool is as pushed (78fe2576), no line changed.
+ FORECAST Q1: it deletes 637 files or a few fewer (these words add names), 5.5 MB by size. Nine in ten.
+ FORECAST Q2: root after reads 3,192 to 3,196 MB. Three in four. It does NOT come over the 3,250 MB floor: by sum, certain.
+ FORECAST Q3: listed and not deleted: 0. Nine in ten.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
