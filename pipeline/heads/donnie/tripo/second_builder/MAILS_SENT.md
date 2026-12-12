@@ -588,12 +588,24 @@ Next, running: every frame's further off parted so. Mail 3:07 AM.
 
 SENT 2:42 AM MT Dec 12 (the words above, 146 by wc -w); marked at 2:42 AM.
 
-## Mail of 3:07 AM MT Dec 12 (153 words; NOT YET SENT)
+## Words of 3:07 AM MT Dec 12 (153 words; NEVER SENT: 153 is not under 150; a slip of mine, the count was not read before the commit; the words sent are in the next block)
 
 Clock 3:07 AM MT. Disk / 3001 MB. Tip 334472c3d. By sum; no head file made; nothing fitted, drawn, offered.
 MISSES FIRST: 134 of 607 forecasts fallen, 5 not judged. New: NG2, NG4.
 NOT FITTED, every frame of the join's 170 line files, read against his records (none holds these); files b6437/b6898_further_off_point_frames_that_stay_*.
 Counted: point-frames in the lips' box further off under rows of weight 1 scaled than under no rows; then how many of those stay further off when each row is made at the frame's own weight (a sum no file carries; no mend planned).
+Film ecafd11e, every shape: 139,854 of 351,693 stay. The 13: 242,573 of 385,130.
+Film less the six pairs' shapes: 88,754 of 239,337.
+Rough 0ede6f9a, every shape: 121,668 of 318,406. Less the six: 86,125 of 240,414.
+Why: NOT READ. Nothing MET. Items 186-188.
+Next: which shapes stand at the 13's 242,573 that stay; forecast first. Mail 3:32 AM.
+
+## Mail of 3:07 AM MT Dec 12 (145 words; NOT YET SENT)
+
+Clock 3:07 AM MT. Disk / 3000 MB. Tip 334472c3d. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 134 of 607 forecasts fallen, 5 not judged. New: NG2, NG4.
+NOT FITTED, every frame of the join's 170 line files, read against his records (none holds these); files b6437/b6898_further_off_point_frames_that_stay_*.
+Counted: point-frames in the lips' box further off under rows of weight 1 scaled than under no rows; then how many of those stay further off when each row is made at the frame's own weight.
 Film ecafd11e, every shape: 139,854 of 351,693 stay. The 13: 242,573 of 385,130.
 Film less the six pairs' shapes: 88,754 of 239,337.
 Rough 0ede6f9a, every shape: 121,668 of 318,406. Less the six: 86,125 of 240,414.
