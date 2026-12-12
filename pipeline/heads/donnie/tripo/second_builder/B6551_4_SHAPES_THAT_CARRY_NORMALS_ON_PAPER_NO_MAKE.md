@@ -4101,3 +4101,26 @@ records, and no number of these lines stands against it.
   from two records' cells each). None stands as a count where
   a record holds another number.
 Forecasts in all: 312 cells, 72 not held, 4 not judged.
+
+## By sum, each speaking viseme with jawOpen 0.749, film ecafd11e: FORECAST (6:30 PM MT)
+
+Sought first by content: my by-sum records hold this for
+viseme_aa alone (the widest speech face: rows none 690, rows
+jawOpen 514, rows viseme_aa and jawOpen 227 of the box's 799
+over 10 degrees off); none holds it for the other 13; no
+record of his holds a sum. The same read for the other 13
+speaking visemes: my sum of 45b5fd76c, not changed, on the
+film of record ecafd11e, the viseme at 1 with jawOpen 0.749
+(the weight is MY CHOICE for these 13), three times each: rows
+none; rows jawOpen; rows that viseme and jawOpen. ON PAPER: no
+file made, no row touched, nothing fitted. TIER film; NOT
+FITTED; no draw. Forecast:
+- VS1: rows none: at each of the 13 the box's count over 10
+  degrees off equals his reader's count on ecafd11e in my
+  record of that face (b6635_off_by_point_..._with_jawopen_
+  0_749.json).
+- VS2: rows jawOpen: at 10 or more of the 13 the count is
+  within 5 points of the scratch's count in that same record.
+- VS3: rows the viseme and jawOpen: fewer than with jawOpen
+  alone at all 13; and over 50 points still over 10 degrees
+  off at 9 or more of the 13.
