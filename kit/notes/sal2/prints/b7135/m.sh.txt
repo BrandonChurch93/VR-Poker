@@ -1,0 +1,10 @@
+#!/bin/bash
+# B7120: ONE python step (find | make); bound 120 s; root's low.
+M=$1; F=/dev/shm/b7135/f; cd /dev/shm/b7135
+free() { df -m / | awk 'NR==2{print $4}'; }
+B=$(free); [ "$B" -ge 1640 ] || { echo "NO START root $B"; exit 9; }
+echo "$B" > $F/$M.low; S=$(date +%s); rm -f $F/$M.done
+( while [ ! -e $F/$M.done ]; do x=$(free); [ "$x" -lt "$(cat $F/$M.low)" ] && echo "$x" > $F/$M.low; [ "$x" -lt 1600 ] && pkill -f m.b7135.py; sleep 1; done ) &
+timeout 62 python3 t/m.b7135.py $M > $F/$M.txt 2> $F/$M.err; X=$?
+touch $F/$M.done; wait
+echo "$M exit $X seconds $(( $(date +%s) - S )) root before $B low $(cat $F/$M.low) after $(free) lines $(grep -c '^K7135' $F/$M.txt) $(TZ=America/Boise date '+%-I:%M %p')"

@@ -1,0 +1,105 @@
+# B7135 (1): ONE make: the copy of B7120 with the one place of point 5001 held to 10 mm (the rest of the 22 at 34 mm), then the same read of the made file. Writes /tmp/b7135/men/sal-body.rough.glb alone.
+# B7120 (2), (3): mode find: by file, in memory, the smallest move of the six half-moved faces' rest places that brings the 34 corners out; writes only /dev/shm/b7120/f/move.json.
+# mode make: ONE make of /tmp/b7120/men/sal-body.rough.glb with that move, and the same read as B7105's. The committed file is read only.
+import sys, os, hashlib, time, json, struct, numpy as np
+_M = sys.argv[1]; sys.argv = [sys.argv[0], 'lib']
+src = open('/dev/shm/b7105/t/m.b7105.py').read()
+exec(src.split("a = mesh(SRC, 'sal_body')")[0].replace("K7105 ", "K7135 "))
+T0 = time.time(); OLD = '/tmp/b7105/sal-body.rough.glb'; NEW = '/tmp/b7135/men/sal-body.rough.glb'; C34 = '/tmp/b7120/men/sal-body.rough.glb'; HOLD = (4870, 4996, 5001); HOLD_M = 0.010; MJ = '/dev/shm/b7120/f/move.json'
+a = mesh(SRC, 'sal_body'); c = mesh(OLD, 'sal_body'); P = a['pos']; D = a['d']; col = a['col']; CP = c['pos']; tri = tris_of(a); n = len(P)
+refs = np.bincount(a['idx'], minlength=n); VG = vestgate(a); V = tri[VG]
+assert (tri[vestgate(c)] == V).all()
+still = np.abs(D).max(axis=1) == 0
+vpts = still & (col[:, 0] < 0.30) & (col[:, 1] < 0.22) & (P[:, 1] >= 0.75) & (P[:, 1] <= 1.05) & (np.abs(P[:, 0]) <= 0.30) & (P[:, 2] >= 0.0)
+mvv = CP - P; m0 = np.linalg.norm(mvv, axis=1); side = np.where(P[:, 0] >= 0, 1, -1)
+nrm = {}
+for s in (1, -1):
+    k = (side == s) & (m0 > 0.0279); nrm[s] = mvv[k].mean(axis=0); nrm[s] = nrm[s] / np.linalg.norm(nrm[s])
+ws, mv = wingset(a); iw = np.flatnonzero(ws & (refs > 0))
+def under(Xr, w=1.0):
+    X = Xr + w * D; r = {}
+    for i in iw:
+        k, tt = before(X, i, V)
+        if len(k): r[int(i)] = k
+    return r
+U0 = under(P); UC = under(CP); B47 = set(U0); A34 = sorted(set(UC) - B47)
+def places_of(faces):
+    pts = np.unique(V[sorted(faces)].ravel()); S = set(int(i) for i in pts)
+    for i in pts:   # points of the vest lying on the same rest place move with it
+        S |= set(int(j) for j in np.flatnonzero(vpts & (np.linalg.norm(P - P[i], axis=1) <= 1e-5)))
+    return S
+def moved_to(S, floor):
+    NP = CP.copy()
+    for i in S:
+        NP[i] = P[i] + nrm[side[i]] * max(m0[i], floor)
+    for i in HOLD:
+        assert i in S and np.linalg.norm(P[i] - P[HOLD[0]]) <= 1e-5
+        NP[i] = P[i] + nrm[side[i]] * max(m0[i], HOLD_M)
+    return NP
+def edge_stats(Pa, Pb):
+    e = np.unique(np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1), axis=0)
+    la = np.linalg.norm(Pa[e[:, 0]] - Pa[e[:, 1]], axis=1); lb = np.linalg.norm(Pb[e[:, 0]] - Pb[e[:, 1]], axis=1)
+    ok = (la > 1e-9) & (lb > 1e-9); r = np.ones(len(e)); r[ok] = np.maximum(lb[ok] / la[ok], la[ok] / lb[ok])
+    return int((r > 1.5).sum()), float(r.max())
+if _M == 'find':
+    F6 = sorted({int(f) for i in A34 for f in UC[i]}); S = places_of(F6)
+    out('FIND start: the 34 corners on the old copy alone: %d; the faces before them: %d (vest faces %s); their rest places: %d points on %d places; of them moved the full 28 mm now: %d; ways (x, y, z): +x (%.3f, %.3f, %.3f), -x (%.3f, %.3f, %.3f)' % (len(A34), len(F6), ' '.join(map(str, F6)), len(S), len(np.unique(np.round(P[sorted(S)], 5), axis=0)), int((m0[sorted(S)] > 0.0279).sum()), *nrm[1], *nrm[-1]))
+    # per floor: the places held to at least the floor; faces that then newly stand before a drawn corner are taken in, until none is left, no place is added, or 6 rounds
+    FLO, FHI, FST = int(os.environ.get('FLO', '0')), int(os.environ.get('FHI', '28')), int(os.environ.get('FST', '1'))
+    S0 = set(S); res = []
+    for mmf in range(FLO, FHI + 1, FST):
+        Sf = set(S0); rn = 0
+        for rn in range(6):
+            U = under(moved_to(Sf, mmf / 1000.0)); nw = set(U) - B47
+            if not nw: break
+            add = places_of({int(f) for i in nw for f in U[i]}) - Sf
+            if not add: break
+            Sf |= add
+        res.append((mmf, len(U), len(nw), len(set(nw) & set(A34)), len(Sf), rn, Sf))
+    out('FIND floors %d to %d by %d mm (floor: count under at weight 1 / not of the 47 / of the 34 / points held / rounds): %s' % (FLO, FHI, FST, ' '.join('%d:%d/%d/%d/%d/%d' % r[:6] for r in res)))
+    ok = [r for r in res if r[2] == 0]
+    if ok: pick = ok[0]
+    else:
+        pick = min(res, key=lambda r: (r[2], r[0])); out('FIND no floor brings every corner out; fewest not of the 47 at floor %d mm' % pick[0])
+    best = pick[0]; S = pick[6]
+    NP = moved_to(S, best / 1000.0); chg = np.flatnonzero(np.linalg.norm(NP - CP, axis=1) > 1e-7); ext = 1000 * np.linalg.norm(NP - CP, axis=1)[chg]
+    cnt = [len(under(NP, w)) for w in WS]; pt = []
+    for p_ in (6204, 7255):
+        pt.append(', '.join('under' if len(before(NP + w * D, p_, V)[0]) else 'not' for w in WS))
+    eo, em = edge_stats(P, NP); yo, ym = edge_stats(NP, NP + D)
+    out('FIND THE MOVE: floor %d mm on %d points (%d rest places): %d of them move further than on the old copy, by %s to %s mm (sum %s mm); all rest points moved against the committed file: %d' % (best, len(S), len(np.unique(np.round(P[sorted(S)], 5), axis=0)), len(chg), f2(ext.min()) if len(chg) else '0', f2(ext.max()) if len(chg) else '0', f2(ext.sum()) if len(chg) else '0', int((np.linalg.norm(NP - P, axis=1) > 1e-7).sum())))
+    out('FIND with the move, in memory: drawn corners under at weights 0, 0.25, 0.5, 0.75, 1: %s of %d (old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47); point 6204: %s; point 7255: %s; edges of the rest against the committed rest over 1.5 times: %d, most %.3fx; edges weight 1 against rest over 1.5 times: %d, most %.3fx' % (', '.join(map(str, cnt)), len(iw), pt[0], pt[1], eo, em, yo, ym))
+    json.dump({'floor_mm': best, 'points': sorted(S), 'count_w1': cnt[4], 'counts': cnt}, open(MJ, 'w'))
+    out('FIND the points by number: %s' % ' '.join(map(str, sorted(S))))
+else:
+    mvj = json.load(open(MJ)); S = set(mvj['points']); NP = moved_to(S, mvj['floor_mm'] / 1000.0); ch = np.linalg.norm(NP - P, axis=1) > 1e-7
+    b = bytearray(open(SRC, 'rb').read()); jl = struct.unpack_from('<I', b, 12)[0]; j = json.loads(bytes(b[20:20 + jl])); bo = 20 + jl + 8
+    ms = [m_ for m_ in j['meshes'] if m_.get('name') == 'sal_body'][0]; ai = ms['primitives'][0]['attributes']['POSITION']; ac_ = j['accessors'][ai]
+    assert ac_['componentType'] == 5126 and 'sparse' not in ac_ and ac_['count'] == n
+    bv = j['bufferViews'][ac_['bufferView']]; st = bv.get('byteStride', 0) or 12; base = bo + bv.get('byteOffset', 0) + ac_.get('byteOffset', 0)
+    for i in np.flatnonzero(ch):
+        struct.pack_into('<3f', b, base + int(i) * st, *[float(x) for x in NP[i]])
+    bin_ = bytes(b[bo:bo + struct.unpack_from('<I', b, 20 + jl)[0]]); N32 = np.where(ch[:, None], NP.astype(np.float32), P.astype(np.float32))
+    ac_['min'] = [float(x) for x in N32.min(axis=0)]; ac_['max'] = [float(x) for x in N32.max(axis=0)]
+    js = json.dumps(j, separators=(',', ':')).encode(); js += b' ' * ((4 - len(js) % 4) % 4)
+    os.makedirs(os.path.dirname(NEW), exist_ok=True)
+    with open(NEW, 'wb') as fh:
+        fh.write(b'glTF' + struct.pack('<II', 2, 12 + 8 + len(js) + 8 + len(bin_)) + struct.pack('<I', len(js)) + b'JSON' + js + struct.pack('<I', len(bin_)) + b'BIN\x00' + bin_)
+    out('MAKE wrote %s: %d bytes, sha256 %s; floor %d mm on %d points; the old copy untouched: sha256 %s' % (NEW, os.path.getsize(NEW), hashlib.sha256(open(NEW, 'rb').read()).hexdigest(), mvj['floor_mm'], len(S), hashlib.sha256(open(OLD, 'rb').read()).hexdigest()[:16]))
+    q = mesh(NEW, 'sal_body'); QP = q['pos']; dm = np.linalg.norm(QP - P, axis=1); Q34 = mesh(C34, 'sal_body')['pos']; d34 = np.flatnonzero(np.linalg.norm(QP - Q34, axis=1) > 1e-7)
+    out('MAKE the one place (points %s) held to %d mm, the rest of the 22 at 34 mm; against the 34 mm copy %d points differ (%s), each set back now %s mm; the 34 mm copy untouched: sha256 %s' % (' '.join(map(str, HOLD)), round(1000 * HOLD_M), len(d34), ' '.join(map(str, d34)), ', '.join(f2(1000 * dm[i]) for i in d34), hashlib.sha256(open(C34, 'rb').read()).hexdigest()[:16]))
+    out('READ 10 mm copy against committed: points %d; triangles the same %s; yield the same %s; colour the same %s; rest points moved %d (old copy 75), farthest %s mm; against the old copy: %d points differ' % (len(QP), bool((tris_of(q) == tri).all()), bool((q['d'] == D).all()), bool((q['col'] == col).all()), int((dm > 1e-7).sum()), f2(1000 * dm.max()), int((np.linalg.norm(QP - CP, axis=1) > 1e-7).sum())))
+    json.dump({'points': [{'i': int(i), 'p': [float(v) for v in QP[i]]} for i in (4681, 4997, 6204)]}, open('/dev/shm/b7135/f/check.json', 'w'))
+    for nm, pt in (('+x point 6204', 6204), ('-x point 7255', 7255)):
+        ds = []; un = []
+        for w in WS:
+            X = QP + w * D; ds.append(f2(1000 * pdist(X[pt], X[V[:, 0]], X[V[:, 1]], X[V[:, 2]]).min())); k, _ = before(X, pt, V); un.append('under (%d)' % len(k) if len(k) else 'not')
+        out('READ %s at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the 10 mm copy %s mm; by the nearest eye: %s (old copy: not, not, not, not, under)' % (nm, ', '.join(ds), ', '.join(un)))
+    cnt = []; UQ = None
+    for w in WS:
+        U = under(QP, w); cnt.append(len(U)); UQ = U
+    new = sorted(set(UQ) - B47)
+    out('READ drawn wing corners under the vest by the nearest eye, weights 0, 0.25, 0.5, 0.75, 1: 10 mm copy %s of %d (forecast at weight 1: %d; old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47); at weight 1: of the 47 still under %d; of the 34 still under %d; others %d' % (', '.join(map(str, cnt)), len(iw), mvj['count_w1'], len(set(UQ) & B47), len(set(new) & set(A34)), len(set(new) - set(A34))))
+    eo, em = edge_stats(P, QP); yo, ym = edge_stats(QP, QP + D)
+    out('READ edges on the 10 mm copy: weight 1 against rest over 1.5 times %d, most %.3fx; its rest against the committed rest over 1.5 times %d, most %.3fx' % (yo, ym, eo, em))
+out('SECONDS %.1f' % (time.time() - T0))

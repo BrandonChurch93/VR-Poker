@@ -6582,6 +6582,34 @@ KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /
 NOT DONE: a second page; a make of the 10 mm set-back; a crop (no still kept).
 Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x.
 
+## 89. B7135: the copy with the one place held to 10 mm: its make, its read, the two rows of record on it; my holding on the seat's view (Dec 12, written 12:03 PM MT)
+
+Root 2137 MB free (MEASURED: df -m /). Forecast pushed first: 63070efb (WORDS.b7135-ten-mm-make-rows.md). Nothing baked, built, named, offered, laid, joined or mended; no page, no still; the committed file and the body's build untouched; the files kept under /tmp before this ruling untouched (sums read before and after: 98f2148a..., aad58c49...; committed rough 0b7ed72f...).
+
+MISSES AND SLIPS FIRST
+- (1) the counts at weights 0.5 and 0.75 read 16 and 14 on the made file; I awaited 15 and 13 (at 6 in 10). One more corner under at each than on the 34 mm copy.
+- (1) the bound's base: my last make's runner seconds were not kept on paper; I took 2 s (its own print said 0.5 s) and bound 62 s. Said in the forecast.
+- No red. No stop.
+
+(1) ONE make, 1 s of bound 62, exit 0, root before 2,147 low 2,147 after 2,143 (MEASURED: bash /dev/shm/b7135/m.sh make; print make.txt)
+- Wrote /tmp/b7135/men/sal-body.rough.glb: 4,391,260 bytes, sha256 5e65a66857354c15ca4dad874936b8cbd5099e1783c211fe48558a3fba9b8adc. Against the 34 mm copy 3 points differ (4870, 4996, 5001), each now 10.00 mm set back; the other 19 of the 22 at 34 mm. Against the committed file: 7,601 points, triangles, yield and colour the same; 76 rest points moved, farthest 34.00 mm.
+- Read of the made file (nearest eye, RECKONED): drawn wing corners under the vest at weights 0, 0.25, 0.5, 0.75, 1: 11, 12, 16, 14, 19 of 364 (34 mm copy 11, 12, 15, 13, 19; 28 mm copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47). At weight 1: of the 47: 19; of the 34: 0; others 0.
+- Rest edges over 1.5 times against the committed rest: 0, most 1.335x (34 mm copy: 1, 9.278x). Weight 1 against its own rest: 0 over, most 1.449x.
+- The wing's own points: 6,204 nearest vest face 48.17, 33.34, 20.14, 14.80, 2.39 mm; 7,255 45.72, 30.65, 17.38, 13.57, 2.20 mm; each not under at 0 to 0.75, under at 1. As on the 34 mm copy.
+
+(2) The two rows of record on the made file, as they stand, one start each, FACES_BODY_DIR=/tmp/b7135/men (rough 5e65a668..., film e173dd0d... the committed one), FACES_HEAD_DIR=public/assets/men (MEASURED: bash /dev/shm/b7135/u.sh <file> <bound> <tag>; prints r1.txt, r2.txt)
+- tests/scene.sal.collar-yield-edges.test.ts: 2 of 2 green, 3 s (bound 61), root before 2,143 low 2,133. Rough 1,520 active edges, worst 1.070x; film 1.011x.
+- tests/scene.sal.pitch30-clearance.test.ts: 2 of 2 green, 43 s (bound 101), root before 2,137 low 2,132. Rough look-cards jaw to collar 10.62, jaw to tie 30.91 mm; laugh 8.62, 20.84 mm.
+
+(3) MY HOLDING, three lines, nothing of it measured beyond what is named
+- Seen from the seat at all: UNKNOWN, and I hold it unlikely at full weight: the weight is full only while the head is pitched down by the collar (man.ts 2747-2770), and at each of the four full-weight ticks tried a skin colour stood at both wing px from the seat; the 19 corners' own px were NOT READ, and what the skin is (hand, chin) was NOT READ.
+- Where the copy changes the count is the part weights (0.5 and 0.75: 86, 79 to 16, 14), ticks the play passes in a few ticks (375 read 0.22); none of those was drawn, so whether those corners show from the seat is UNKNOWN too.
+- Next with the 10 mm copy, if the lead grants it: keep it on scratch, not offered; ONE unit read, no page: in the reader's posed world from the seat's eye (0, 1.20, 0.90), at weights 0.5, 0.75 and 1 on the poses of record, count the wing corners under the vest that have no head or hand triangle before them; if that count is 0 at weight 1 the 19 do not show from the seat and only the part weights are left to weigh. A bake as a rule in the body's build comes after that and on the lead's word alone.
+
+KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /tmp/b7120/men/sal-body.rough.glb; /tmp/b7126/men/; NEW /tmp/b7135/men/ (11 MB: the 10 mm copy as rough, a copy of the committed film).
+NOT DONE: a page; a still; the unit read of (3); a film copy; a bake.
+Lists as they stand: unchanged. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x (both stand on the committed file and the earlier copies as found; the 10 mm copy is scratch).
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6875,3 +6903,5 @@ ADDED Dec 12 (section 86, B7110): the two rows of record on the collar run on th
 ADDED Dec 12 (section 87, B7120): for the six half-moved faces no floor of 28 mm or under brings the 34 corners out; 22 points held to at least 34 mm do (python, nearest eye, RECKONED): drawn corners under at weight 1: 19 of 364 on the new scratch copy (/tmp/b7120/men, in no commit); the wing's own points stay under at weight 1 (2.39 and 2.20 mm); one rest edge 9.278x against the committed rest. ONE still drawn of that copy from the seat at the page's own weight 1 (tick 350, a sip): a hand stands before both wing points, so the drawn look of the wing's point against the vest stays UNKNOWN. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 88, B7126): a second still of the new copy was sought at the page's own weight 1 with no skin colour at the two wing px: none found within the cap of 150 s (weight 1 at ticks 355 to 370 alone of 31 tried to tick 505; skin colour at both px at each), nothing kept, not started again; the drawn look of the wing's point against the vest stays UNKNOWN. The two rows of record on the new copy: 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). The rest edge at 9.278x is 4998-5001 (3.00 to 27.83 mm), beside the place of point 5001 set back 34 mm; that one place held to 10 mm reads 1.34x with the count at 19 (python, RECKONED), no make. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 89, B7135): ONE make of a scratch copy with the place of point 5001 held to 10 mm and the other 19 of the 22 at 34 mm (/tmp/b7135/men, sha256 5e65a668..., in no commit): drawn corners under at weights 0 to 1: 11, 12, 16, 14, 19 of 364 (python, nearest eye, RECKONED); rest edges over 1.5 times against the committed rest 0 (most 1.335x); the two rows of record on it 4 of 4 green (rough edges 1.070x; jaw to collar 10.62 and 8.62 mm). Whether the wing's corners under the vest show from the seat: UNKNOWN. Lists as they stand: unchanged.

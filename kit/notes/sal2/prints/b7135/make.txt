@@ -1,0 +1,8 @@
+K7135 MAKE wrote /tmp/b7135/men/sal-body.rough.glb: 4391260 bytes, sha256 5e65a66857354c15ca4dad874936b8cbd5099e1783c211fe48558a3fba9b8adc; floor 34 mm on 22 points; the old copy untouched: sha256 98f2148a45710ff7
+K7135 MAKE the one place (points 4870 4996 5001) held to 10 mm, the rest of the 22 at 34 mm; against the 34 mm copy 3 points differ (4870 4996 5001), each set back now 10.00, 10.00, 10.00 mm; the 34 mm copy untouched: sha256 aad58c493c6abe41
+K7135 READ 10 mm copy against committed: points 7601; triangles the same True; yield the same True; colour the same True; rest points moved 76 (old copy 75), farthest 34.00 mm; against the old copy: 22 points differ
+K7135 READ +x point 6204 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the 10 mm copy 48.17, 33.34, 20.14, 14.80, 2.39 mm; by the nearest eye: not, not, not, not, under (1) (old copy: not, not, not, not, under)
+K7135 READ -x point 7255 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the 10 mm copy 45.72, 30.65, 17.38, 13.57, 2.20 mm; by the nearest eye: not, not, not, not, under (1) (old copy: not, not, not, not, under)
+K7135 READ drawn wing corners under the vest by the nearest eye, weights 0, 0.25, 0.5, 0.75, 1: 10 mm copy 11, 12, 16, 14, 19 of 364 (forecast at weight 1: 19; old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47); at weight 1: of the 47 still under 19; of the 34 still under 0; others 0
+K7135 READ edges on the 10 mm copy: weight 1 against rest over 1.5 times 0, most 1.449x; its rest against the committed rest over 1.5 times 0, most 1.335x
+K7135 SECONDS 0.5

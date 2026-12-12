@@ -1,0 +1,2 @@
+e173dd0daae5b451  /tmp/b7135/men/sal-body.film.glb
+5e65a66857354c15  /tmp/b7135/men/sal-body.rough.glb
