@@ -1,0 +1,55 @@
+B7114 (1) AND (2): FORECAST, WRITTEN AND PUSHED BEFORE ANY START
+The table's second builder, 11:36 AM MT, Dec 12, 2026 (clock read).
+Every number here is a FORECAST, mine, unless marked. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+
+MY 11:13 MAIL SET RIGHT FIRST (its (3)): I wrote that the last
+run of tests/table.fansteps.test.ts by a print I hold was on
+75d3ae2f (EXIT 1) and that I had never run it on (a2) at 90 mm.
+BOTH ARE WRONG. I hold b6970.3.fansteps.0e336246.raw.txt: on
+(a2) at 90 mm 0e336246, Dec 12, 6:06:49 to 6:11:42 AM MT, 293 s
+by the wall (vitest 291.38 s), EXIT 0, 6 passed (6), least
+available 6,657 MB, disk 9,994 MB free on / at the start. I
+read a list of names cut at 30 and took the wrong one. The
+seconds I gave (281 to 301 on three prints) stand with this
+fourth inside them; the bound 362 s is not touched by it.
+
+WHAT, one at a time, nothing beside it, on (a4) 0ec9a052:
+ (1) bash /tmp/b7114.sh fansteps     bound 362 s
+     NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+     tests/table.fansteps.test.ts
+ (2) only if (1) ends green: bash /tmp/b7114.sh loosesteps
+     bound 300 s; the same command on tests/table.loosesteps.
+     test.ts
+On a red: no retry; the check and the first step that fails by
+file, pushed, mailed.
+
+FORECAST (1), the fan steps file on (a4)
+ EXIT 0, 6 passed (6). 280 to 310 s by the wall. Least on the
+ available column 6,450 to 6,750 MB.
+ The whole-night row (its first): steps over 60 mm 0 (Sal 0,
+  Vince 0, Donnie 0), the largest 57.9 mm at tick 61703, card.30,
+  as on (a2) at 90 mm: (a4) touches no place.
+  "A card that left a hand on a path with its way still on it,
+  its turn in one tick": over 30 degrees Sal 0 of 873, Vince 0
+  of 818, Donnie 0 of 738; THE MOST 25.0 to 29.5 degrees, a card
+  of Donnie's ((a2) at 90 mm: 17.1). This is the line (a4)
+  changes, and the row's one check I am NOT sure of: the file
+  reads the whole turn where my probe read the thin axis (25.2),
+  and the whole night where my probe read 21 ticks a way. If
+  the file is red it is here, with a count over 30 for Donnie.
+  A card's turn on a way to or from a hand: the most 26.0, as
+  before.
+ The other five rows as on (a2) at 90 mm: the largest difference
+  of a matrix's number 0 on each tick it prints.
+
+FORECAST (2), the loose steps file on (a4)
+ EXIT 0, 1 passed (1). 196 to 220 s by the wall. Least on the
+ available column 6,300 to 6,750 MB. The table's steps over 60
+ mm 0. LESS SURE than (1): this file has not been run by me on
+ any tree from (a) on (last on b504a118, Dec 11), so a red here
+ need not be (a4)'s.
+
+A fallen forecast is written before any further start. No bar
+is set; nothing is called MET or NOT MET by me; no test of
+record is written or changed; no limit is lengthened.
