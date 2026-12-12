@@ -1,0 +1,21 @@
+B6994 (1), STEP B: words, forecast, bound, lowest disk and lowest memory before THE ONE START. Clock read 6:42:34 AM MT Dec 12 at the end of step A3.
+WHAT STARTS: bash /tmp/l99/c218.sh 60 c218p /tmp/l99/c217r.npmlogs.after.txt, detached, nothing beside it. One start. It does not go a second time without the lead's word, but for the standing word on a start that ends by its bound alone with no reading.
+THE TOOL: /tmp/l99/c218.gen.mjs, sha256 dbdfa08c5e4b, made by c218gen.mjs from my kept test (ff1c142afa0f): readHold as it stands and its constants, with four counted changes (the folder, the helper's path, the loop's points kept, two patches of px kept). No vitest. No test laid. No line added to the test, no test of record changed. No row, no bar, no expect.
+WHAT IT READS: the page at the hold, as the test reads it (vite from the run tree at bcbbbe7c, chromium, the capture page, the seat's eye, the hold's shapes), first the rough tier, then the film tier. No head is handed in: the film is the tree's own file 1b847a62d9b9, the standing film; the rough is the tree's own file 695d329a6621.
+WHAT IT KEEPS: c218p.rough.json and c218p.film.json in my tool folder: all the test's own answer, the loop's points on the screen, and for each corner the part and the Lum of each px in a patch of 91 columns by 61 rows about the corner point. Numbers, no picture file. They stay in my tool folder and go on no branch.
+THEN, by file, no start: c218.py 70 c218p prints the columns asked: for each box and six columns on either side, hollow, skin and the piece's dark px, the point's column, where the opening's dark ends on the box's rows, and the sums of (2).
+NOTE: the test, and so the tool, hands the page its lights file with two words added on the way (the hook to the scene); no file of the tree is written. This is the test's own way, unchanged.
+GATES, my paper's, unmoved: start only at 1,640 MB memory free or over and 3,250 MB disk free or over; the watcher ends the read from outside under 3,050 MB disk, under 1,600 MB memory, or past the wall.
+BOUND: the wall of 800 s.
+FORECAST:
+ - it ends by itself, rc 0: 2 in 3. A fall I think most likely: the tool, outside vitest, fails at its first page (1 in 4).
+ - seconds from start to end: between 200 and 400: 2 in 3 (my rough draw 43 s, my film draws 218 to 225 s).
+ - lowest disk: between 3,440 and 3,500 MB (floor 3,050). Lowest memory: between 4,200 and 5,000 MB (stop 1,600).
+ - npm's logs: 24 before, 26 after (two vite starts, no vitest), each logs-max 1000; names gone 0.
+ - the run tree back at 4afd7ee6 with 0 status lines; processes left 0.
+ - control inside the read: the film's boxes hold hollow 38 and skin 22 at the right, hollow 27 and skin 33 at the left, dark px of the piece 38 and 27; the rough's hold skin 60 at the right, hollow 18 and skin 42 at the left, dark 0 and 18. If one differs the columns are not taken as the test's and I say so first.
+ - what the columns show: the hollow fills the box's columns inward of the point and stops at or 1 column short of the point: 1 in 2. The loop's outermost point at the hold is the picked one on the film: 1 in 2.
+STOP AND MAIL AT ONCE: a name of npm's logs gone; the run tree not back at 4afd7ee6 with 0 status lines; a process left.
+It meets nothing. Nothing placed, offered, laid or deleted. Line 24 of my chain stays as it stands (-t "rough, the hold", chain 584c93763383).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
