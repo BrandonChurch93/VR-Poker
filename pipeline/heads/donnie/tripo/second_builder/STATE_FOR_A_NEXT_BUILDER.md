@@ -3281,3 +3281,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   live.ts, whose faces I have not read).
 - Sums in memory; no weight, row, way or set is picked or
   offered. No start is running. Mail due 8:27 AM.
+
+## Note of 8:16 AM MT Dec 12 (forecast OH)
+
+- Mail of 8:14 AM sent (reads OF, OG; items 214, 215). Next mail
+  8:40 AM.
+- Forecast OH pushed before its run: every frame of Donnie's 16
+  sound and 3 cue files under read OF's rows, beside SCALED; a
+  new reader; run script /dev/shm/s1/oh.sh, log
+  /dev/shm/s1/oh.log; bound 10 minutes. If this note is the
+  last, read oh.log for "bound-or-end".

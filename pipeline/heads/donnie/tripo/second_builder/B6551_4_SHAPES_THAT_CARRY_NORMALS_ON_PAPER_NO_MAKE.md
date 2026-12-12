@@ -11879,3 +11879,51 @@ Read against his records: none holds these (the whole's no-rows
 cells at part 1 are his reader's, record b6635, film). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 748 cells, 169 not held, 5 not judged.
+
+### Forecast OH, written 8:16 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over EVERY frame of Donnie's face files of kind
+sound and kind cue in the join's public/faces (by a count of
+mine by file just now: 16 sound files, 2,264 frames; 3 cue
+files, 287 frames; the 170 line files are not read here), NOT
+FITTED; a new reader of mine, the_off_over_every_frame_of_named_
+kinds_of_files_under_rows_that_share_out_the_remainder_at_one_
+named_face_two_ways_beside_rows_scaled_by_sum_no_file_made.py,
+committed with this forecast before it runs; it was parsed, never
+run; no head file was read. Run script /dev/shm/s1/oh.sh (it
+stops before any run if a record's name is over 255 bytes; the
+names are 193 and 194 by wc -c, taken before this was written).
+NO head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape, --kinds sound,cue --jawscale 1:
+film ecafd11e (67), rough 0ede6f9a (57). Its bound: 10 minutes
+for the whole start (2,551 frames against read OF's 29,607 in 10
+minutes); by B6945 (4), if it ends by the bound alone it may go
+once more at 15 minutes. Disk / at the start is printed first.
+Read: the same rows as read OF (SCALED's, with his laugh's
+peak's remainder shared two ways among the rows of the peak's
+shapes), over frames that are no frame of a line. Each frame's
+weights as the file writes them; jawOpen as written (the speech
+jaw scale of src/faces/face.ts is NOT applied; whether the page
+scales the jaw of these kinds I have not read). NOT laid: the
+live laugh of src/faces/live.ts, adds of rest, eases; so these
+are the files' frames, not the faces the page shows. Beside
+SCALED: moved point-frames, mean off, over 10 and 20 degrees,
+further off than under no rows by over 10 degrees. Sums in
+memory; no file holds them; no plan of a mend; no weight, row,
+way or set is picked or offered.
+
+- OH1 (a CHECK against my count by file and read OF's records):
+  19 files read (16 sound, 3 cue), 2,551 frames; at the face
+  itself film 799 points, SCALED 11.52, both ways 0.05; rough
+  444, 16.5, 0.02.
+- OH2 (a GUESS): film: over these frames the mean off under the
+  rows shared by size is under SCALED's.
+- OH3 (a GUESS): film: the point-frames over 20 degrees under
+  the rows shared by size are fewer than SCALED's.
+- OH4 (a GUESS): film: the point-frames further off under the
+  rows shared by size are fewer than SCALED's.
+- OH5 (a GUESS): film: the mean off shared by size and shared
+  evenly differ by under 0.1 degrees.
+- OH6 (a GUESS): rough: the mean off under the rows shared by
+  size is under SCALED's.
+No cause supposed.
