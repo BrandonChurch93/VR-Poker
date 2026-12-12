@@ -1,0 +1,24 @@
+B6856 words 3, for item (4) as B6866 words it, written before any run of c179.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT: c172's read over every px of row 1's block (screen x 774..905, y 518..558; 5,412 px), by file alone, bound 150 s.
+ c172 took each px' point from the page's own ray list (26 px). c179 makes the point from the hit triangle's world
+ points. Controls at the 26 px: the same triangle as c160's front(); the made point against the page's; the dots against
+ c172's (0.582, 0.582, 0.118 at the 7; 0.862, 0.856 at the 19).
+ My own front2() does c123's front() sum over only the triangles whose box on the screen meets the block.
+NOT READ BY IT: whether the page draws another thing in front of the head at a px; which px the page counts as skin.
+ If the made point stands off the page's by over 1 thousandth of the world's unit, or the dots do not come back to
+ within 0.01, I say the read is weak and how.
+
+FORECAST, before the run:
+ - controls hold (same triangle at 26 of 26; the dots back within 0.01): 4 in 5.
+ - the head in front at 4,300 px or more of 5,412: 2 in 3. A teeth piece in front at 1 px or more: 1 in 2.
+ - under the edge by the trial's own at more px than by the base: 4 in 5.
+ - px under by the trial's own and not by the base: 200 or more: 1 in 2.
+ - of the nine, mouthSmileLeft's step taken out brings the most px back over: 2 in 3.
+ - cost 5 to 60 s; inside the 150 s bound: 9 in 10.
+A sum on files, not a draw. It meets nothing. It names no value.
+
+GUARD ON B6866: nothing in it differs from my paper. Mail 524's read was my (3), as B6856 had it.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
