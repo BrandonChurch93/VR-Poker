@@ -3229,3 +3229,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 8:22 AM.
+
+## Note of 8:01 AM MT Dec 12 (forecast OF)
+
+- Forecast OF pushed before its run: every frame of the lines
+  under rows that share out his laugh's peak's remainder, two
+  ways, beside SCALED; a new reader; run script
+  /dev/shm/s1/of.sh, log /dev/shm/s1/of.log; bound 25 minutes.
+  If this note is the last, read of.log for "bound-or-end".
+- Read OE (item 213) is not yet mailed; mail due 8:22 AM.

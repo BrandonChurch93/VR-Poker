@@ -11627,3 +11627,54 @@ Read against his records: none holds these (the whole's no-rows
 cells are his reader's, record b6635, film). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 736 cells, 166 not held, 5 not judged.
+
+### Forecast OF, written 8:01 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over EVERY frame of the lines, NOT FITTED; a new
+reader of mine, the_off_over_every_frame_under_rows_that_share_
+out_the_remainder_at_one_named_face_two_ways_beside_rows_scaled_
+by_sum_no_file_made.py, committed with this forecast before it
+runs; it was parsed, never run; no head file and no frame was
+read. Run script /dev/shm/s1/of.sh (it stops before any run if a
+record's name is over 255 bytes; the names are 164 and 165 by
+wc -c). NO head file made, no draw. ONE start: two runs, one
+after the other, a row on every shape: film ecafd11e (67), rough
+0ede6f9a (57). Its bound: 25 minutes for the whole start (read
+NX, four sets of rows, took 9); by B6945 (4), if it ends by the
+bound alone it may go once more at 37.5 minutes. Disk / at the
+start is printed first.
+Read: reads OC, OD and OE say that at the bar's own face the sum
+of SCALED's rows leaves a remainder (film 11.52 degrees mean
+off). This read asks by sum alone what rows that carry that
+remainder would read over the frames of the lines. At each skin
+point of the lips' box that his laugh's peak moves and where a
+row of the face's shapes stands, the remainder (what the face
+wants, less the base normal, less the face's weights times
+SCALED's rows) is added to the rows standing there, each row its
+share over its weight in the face, so that the sum at the face
+is what the face wants. Two ways of sharing: by the size of each
+row's part (weight times the row's length), and evenly. Every
+other row is SCALED's. mouthLowerDownLeft and mouthLowerDownRight
+stand in no line frame, so what they carry of the remainder
+turns no line frame. Beside SCALED: moved point-frames, mean
+off, over 10 and 20 degrees, further off than under no rows by
+over 10 degrees; and the off at the face itself. Sums in memory;
+no file holds them; no plan of a mend; no weight, row, way or
+set is picked or offered.
+
+- OF1 (a CHECK against read NX's and OE's records): film:
+  22,957,527 moved point-frames, mean off no rows 12.33, SCALED
+  4.723; at the face 799 points, no rows 27.62, SCALED 11.52.
+  Rough: 12,775,721; 14.258, 5.665; 444; 28.45, 16.5.
+- OF2 (a CHECK of the reader by the make of its sum): at the
+  face under each of the two ways, film and rough: mean off
+  under 0.1 degrees, 0 points over 20 degrees.
+- OF3 (a GUESS): film: over every frame the mean off under the
+  rows shared by size is over SCALED's 4.723.
+- OF4 (a GUESS): film: the rows shared evenly read more
+  point-frames further off than the rows shared by size.
+- OF5 (a GUESS): film: under the rows shared by size the
+  point-frames over 20 degrees are more than SCALED's 1,123,518.
+- OF6 (a GUESS): rough: the mean off under the rows shared by
+  size is over SCALED's 5.665.
+No cause supposed.
