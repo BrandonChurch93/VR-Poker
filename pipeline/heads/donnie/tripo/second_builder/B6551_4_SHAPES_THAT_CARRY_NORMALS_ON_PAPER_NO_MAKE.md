@@ -5382,3 +5382,24 @@ none names the scratch or points 1903, 2401; one of his names E1.10
   from any one row alone. Why the rows together read further off is
   NOT READ; I suppose no cause.
 - Tally: 384 cells, 94 not held, 4 not judged.
+
+### Forecast LO, written 7:48 PM MT before the run (reader NOT TRIED)
+
+Reader off_by_point_on_two_files_over_every_frame_with_the_points_
+on_low_triangles_left_out.py (a NEW file; my every-frame reader
+294905121 is not changed), --leave-out-under 0.05, film ecafd11e
+against scratch 13409779, join 0743e0b4e. Out: b6437/b6685_off_by_
+point_with_the_points_on_triangles_under_0_05_mm_left_out_film_
+ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_
+line_files_join_0743e0b4e.json.
+
+- LO1 (a CHECK against the AR record and the WL record): 46 points
+  left out of 849 skin points of the box.
+- LO2 (a GUESS; I suppose no cause): frames that move the box stay
+  29,126.
+- LO3 (a GUESS): frames with 15 or more points further off on the
+  scratch fall from 4,494 to under 2,000.
+- LO4 (a GUESS): frames with a point over 90 off on ecafd11e fall
+  from 25,143 to under 12,000.
+- LO5 (a GUESS): frames where the scratch reads more over 10 than
+  ecafd11e fall from 1,846 to under 1,000.
