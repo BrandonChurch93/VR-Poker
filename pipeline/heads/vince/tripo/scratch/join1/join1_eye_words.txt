@@ -1,0 +1,27 @@
+join1_eye_words.txt -- THE WORDS AND THE FORECAST of one read by file, pushed before its tool exists. By /root/vince_head_second,
+written after the clock read 10:04:15 PM MT, Friday December 11. The lead's B6782: say, by file only, what stands nearest the eye on
+the px of the seat's picture where the sum's 19 points fall (x 639.2 to 639.7, y 369.1 to 369.3), which part, so it is known whether
+the seat's eye can get those points at all. No bar is set here; nothing is called MET. No make, no draw, no test. Nothing placed.
+
+THE TOOL (join1_eye.py, pushed and checked before it runs; one process through the guard; ends itself at 60 s): join1_rest.py's own
+reading of the files and its rays (copied), at ONE pose: REST, the kept seat rest's own weights in its own world.
+ CONTROL, first, else it stops: the files as before (one made file, its sha256 its name, 80 triangles with a row named twice, 87
+ joining triangles); at REST 21 rays step and 19 points lie between the two back faces, and their box in the seat's picture reads
+ x 639.2 to 639.7, y 369.1 to 369.3 (the sum's print 5bcec79e).
+ THEN, from the seat's eye (0, 1.25, 0.898), on the standing list and on the made list:
+ (a) to each of the 19 points: the faces of "head" that are toward the eye (the faces the page draws; the head's material in the file
+     is not two-sided) and stand nearer the eye than the point by more than 0.001 mm: how many points have one; the nearest by
+     triangle and part (its three rows); how far before the point it stands, mm; whether the point's own face is toward the eye;
+ (b) through the px (639, 369) of the seat's picture, at its middle and at four places inside it: the face toward the eye that
+     stands nearest: triangle, part, distance from the eye; and the same for eyeball_L, eyeball_R and the toothpick at the FILE's
+     own place (the game lays the toothpick elsewhere at REST: its place in the game is NOT READ);
+ (c) the standing still's own colour at that px (r, g, b of /dev/shm/fold2c/draw_rest_base/vince_film_seat_rest.png).
+ Not read: the body, the collar, the lamp's chain, anything of the room between the eye and the head.
+
+FORECAST, before the tool exists:
+ E1. The control holds.
+ E2. All 19 points have a face of "head" toward the eye standing nearer, on both lists; the nearest is skin by its rows (the lips),
+     2 to 40 mm before the point. So the seat's eye gets none of the 19.
+ E3. At the px's five places the nearest face toward the eye is skin by its rows, the same triangle or neighbours on both lists.
+ E4. One process, under 30 s, peak under 600 MB, root 0 MB.
+ A line that falls is said as fallen and is not reworded.
