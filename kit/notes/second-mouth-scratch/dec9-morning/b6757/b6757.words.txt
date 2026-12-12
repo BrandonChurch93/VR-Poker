@@ -1,0 +1,28 @@
+B6757 WORDS, the second mouth's builder, written before any run of (1). Clock read 9:34:10 PM MT Dec 11 (TZ=America/Boise date). Root 3,239 MB, memory 7,168 MB.
+
+(1) THE TOOL: c150.sh, pushed with these words before its first run. Its head says what it does; in short:
+ (a) first: git ls-remote must show origin's scratch/mouth_builder_second-tools; the tip you named, 28996065e450f8ee38d68e0c7cbd1525702f45c5,
+     must be that commit or an ancestor of it (my pushes of these words and prints move the tip on; the tool takes a file only if its
+     bytes stand in BOTH trees, the named tip's and origin's tip's). Else it stops.
+ (b) just before each rm the file's blob id is read again; deleted only if it is the id it was listed with and that id is in both trees.
+ (c) never touched: your nine folders; and more, by my own caution, which deletes less than you allowed and no more:
+     /tmp/g1 and /tmp/r69 (my working tools), /tmp/s113, /tmp/l38, /tmp/l31, /tmp/l17, /tmp/l33 (inputs of my tools); every glb; every
+     picture; every file with a tool's ending; every file under 1,024 bytes (markers: the name is what they carry; an empty file's
+     "bytes" are on every tree); every file whose name stands in a tool, words or paper of mine; every file under a folder /tmp/X/Y
+     that one of them names. A name a tool builds while it runs is not caught: that is the weak place, said now.
+ (d) the full print holds every path, size and the tip's path of the same bytes; it is pushed.
+ Only these folders are walked: don hd pit tsc9 s111 s112 l8 l13 s108 s110 t2d t1d l99 l18 chk l27 l16. No other folder under /tmp.
+ No folder is removed. Nothing in either work tree. No made film.
+
+TWO RUNS, the second only if the first is as said:
+ RUN 1, mode list (deletes nothing): bash c150.sh list 30 /home/user/workspace/vr-poker 28996065e450f8ee38d68e0c7cbd1525702f45c5 /tmp/r69/c150w 1024 /tmp/l99/c150.list.out /tmp/don ... /tmp/l16
+   FORECAST P1: (a) says YES. Nineteen in twenty.
+   FORECAST P2: on the list to delete: between 15 and 60 MB. One in two. Mail 511 said 160 MB by single files over all folders; the
+   folders walked hold about 105 MB of that, and the skips of (c) take much of it (tsc9 is tools by ending; l99's tool copies are yours).
+ Then words 2 with the MB forecast for the delete, pushed with the list's print.
+ RUN 2, mode delete, once: the same line with "delete" and /tmp/l99/c150.delete.out.
+
+Stop marks: if RUN 1's (a) is not YES, or the list holds a path under a folder never touched, or a glb: no RUN 2, and I say so.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
