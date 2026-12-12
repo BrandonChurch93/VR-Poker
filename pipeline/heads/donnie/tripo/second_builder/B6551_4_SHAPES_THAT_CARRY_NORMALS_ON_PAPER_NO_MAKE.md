@@ -9999,3 +9999,37 @@ Read against his records: none holds these (rg by content for the
 record's words: my own three files of this read alone). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 641 cells, 137 not held, 5 not judged.
+
+### Forecast NQ, written 5:05 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, which_shapes_
+row_holds_the_greatest_turn_at_weight_1_where_it_is_90_or_more_
+at_the_further_off_point_frames_and_at_what_byte_by_sum_over_
+every_frame.py, committed with this forecast before it runs; it
+was parsed, never run. Run script /dev/shm/s1/nq.sh. NO head
+file made, no draw. ONE start: two runs, one after the other, a
+row on every shape: film ecafd11e (67), rough 0ede6f9a (57). Its
+bound: 20 minutes for the whole start (read NP took 12); by
+B6945 (4), if it ends by the bound alone it may go once more at
+30 minutes. Disk / at the start is printed first.
+Where the greatest turn at weight 1 among the rows standing at a
+point in a frame is 90 degrees or more (read NP's last part):
+which shape's row holds that turn, and at what byte that shape
+stands in the frame (1 to 64, 65 to 128, 129 to 192, 193 to 255);
+moved point-frames, further off that stay, further off that do
+not. No plan of a mend.
+
+- NQ1 (a CHECK against read NP's records): at 90 and over, moved
+  / stay / not: film 1,544,713 / 94,655 / 126,473; rough
+  1,434,112 / 84,318 / 111,154.
+- NQ2 (a GUESS): film: jawOpen's row holds the greatest turn at
+  more of the 221,128 further off than any other shape's.
+- NQ3 (a GUESS): film: under 10 shapes hold nine tenths of the
+  221,128.
+- NQ4 (a GUESS): film: over half of the 221,128 lie where the
+  shape holding the greatest turn stands at a byte of 128 or
+  under.
+- NQ5 (a GUESS): rough: the shape that holds the most of the
+  rough's 195,472 is the shape that holds the most on film.
+No cause supposed.
