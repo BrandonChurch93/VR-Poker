@@ -7337,3 +7337,9 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - seq35.sh and its forecast: kit/notes/whole_game_join_tools/b6986/seq35.sh, forecast.md (13 s the start, bound 60; about 150 s the script; 125 s of quiet before the reading).
 - MEASURED watch reads 8:06:32, 8:13:02 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. Root 1,728 MB at 8:06, 8:09, 8:13 AM.
 - This push is beside start 5 (begun 8:02:38 AM).
+
+### Heartbeat: start 5 of the nights on Z133 running (clock read 8:30:07 AM MT Dec 12; root free 1,727 MB)
+- seq34.log: 3 START lines (starts 2, 3, 4); start 5 (faces, hands, join; 9 files; forecast 2,080 s, bound 3,120) running since 8:02:38 AM; forecast end about 8:37 AM.
+- Root at 8:17, 8:20, 8:23, 8:27, 8:30 AM: 1,727 MB each.
+- MEASURED watch reads 8:20:37, 8:27:08 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- No mail in since 8:04 AM. This push is beside start 5.
