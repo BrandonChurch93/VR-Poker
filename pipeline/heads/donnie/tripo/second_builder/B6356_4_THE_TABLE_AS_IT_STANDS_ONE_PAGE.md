@@ -5539,6 +5539,9 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   any of his 11 rows falls there is the night's: NOT READ.
   This is a reading of WHERE, not of why. No cause supposed.
   Nothing MET; no set picked or offered.
+  - Added 10:48 AM MT: item 240 (3) rests on actions.ts line 616
+    too (lean in: kind react, 1 second, brow 0.5 at 0.3), read
+    after the item was written; the item's words stand.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder

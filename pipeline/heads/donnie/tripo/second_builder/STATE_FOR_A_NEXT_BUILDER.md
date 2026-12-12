@@ -4031,3 +4031,13 @@ and you say which in your next mail."
 - A reading of WHERE, not of why. No start run; none granted.
   By pgrep nothing is running. Free on / 2948 MB. Next item
   241; next read OS.
+
+## Slip said, 10:49 AM MT Dec 12
+
+- Item 240 (3) gave `lean in` its brow 0.5 at 0.3 BEFORE
+  actions.ts line 616 was read. Read after, the line says so
+  and the item's words stand; a line is added to both papers.
+  Rule kept from here: no number goes into an item before
+  its line is read in the same step.
+- Two drafts of the item 240 mail read 152 and 150 words by
+  wc; neither was committed; the mail committed reads 148.

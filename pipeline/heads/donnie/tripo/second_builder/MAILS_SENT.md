@@ -1119,3 +1119,16 @@ THIRD, items 233, 234, 218: the one bar reads the older face; at the page's face
 Next, this turn, by file: which brow actions are a player's.
 
 SENT 10:47 AM MT Dec 12 (the three blocks above, 140, 131 and 148 words by wc -w; 1 and 2 low priority, 3 high).
+
+## Mail of 10:49 AM MT Dec 12, item 240 (148 words)
+
+Clock 10:48 AM MT. Disk / 2947 MB. Tip 8ce98387f. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: item 240 (3) was written before actions.ts line 616 was read; read after, it holds. 185 of 816 fallen, 5 not judged.
+Item 240: which brow-key actions are Donnie's.
+(1) The dealer is Sal. The dealer's alone, 4 of 8: call for the cards, read a hand, nudge, offer the keys hand.
+(2) Donnie's, each a MUST of the game: look at his cards (brow 0.3), ask for cards (0.4), show his cards (0.4). A laugh over one: brows up to 0.24 higher (browInnerUp at most 0.60).
+(3) Donnie's react: lean in (0.5); no hold.
+Whether his 11 rows fall there: NOT READ.
+Guard: none differs.
+Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.

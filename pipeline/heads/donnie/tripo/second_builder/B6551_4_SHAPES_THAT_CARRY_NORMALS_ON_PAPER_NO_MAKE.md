@@ -14056,3 +14056,6 @@ any of his 11 rows falls there is the night's: NOT READ.
 This is a reading of WHERE, not of why. No cause supposed.
 Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+- Added 10:48 AM MT: item 240 (3) rests on actions.ts line 616
+  too (lean in: kind react, 1 second, brow 0.5 at 0.3), read
+  after the item was written; the item's words stand.
