@@ -7767,3 +7767,24 @@ At his laugh's peak, lips' box, 799 skin points moved:
   rows and with none. It is one face; the sums over every frame
   are still sums, of files NOT FITTED, and call nothing MET.
 - Tally: 505 cells, 120 not held, 4 not judged.
+
+### Forecast MA, written 12:00 AM MT Dec 12, before the run
+
+A read by sum on paper, NO head file made: the rows and the bytes
+of a row on every shape, on the whole head and in the lips' box,
+film ecafd11e and rough 0ede6f9a, NOT FITTED, against the room
+under 10,000,000 B. New reader of mine rows_and_bytes_of_a_row_on_
+every_shape_in_a_box_by_sum_no_file_made.py, committed with this
+forecast before the run. Read by content first: my own papers hold
+all 67 shapes on the whole film as floats, 1,181,488 B against a
+room of 90,224 B (shape_normal_rows_and_bytes_by_my_sum.py), and
+the 14 speaking visemes in the lips' box, 118,062 B (one page item
+91); none holds a row on every shape in the lips' box. His records:
+none.
+
+- MA1 (a CHECK against my own papers): film, whole head, all
+  shapes 1,181,488 B as floats; the visemes in the box 118,062 B.
+- MA2 (a GUESS): film, a row on every shape in the lips' box is
+  over the room of 90,224 B as floats.
+- MA3 (a GUESS): and over it as signed bytes at 5 B a row.
+No cause supposed.
