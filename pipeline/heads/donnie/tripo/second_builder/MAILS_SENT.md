@@ -655,3 +655,5 @@ Left by the ended turn: the 4:22 AM mail, a draft, never committed or sent.
 No start was running: no.log ends 4:12 AM, exit 0.
 Nothing placed, offered, laid. Nothing MET. Item 195.
 Next: forecast NP pushed, then one start. Mail 5:12 AM.
+
+SENT 4:46 AM MT Dec 12 (the words above, 145 by wc -w).
