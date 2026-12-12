@@ -1945,3 +1945,26 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   inside the 529 mm ring, so outside it) and over from step 7 on; his touch is step 9 there (38,928), 7.3 mm
   over. By the files his row counts from the touch on.
 - NOT READ: where flat the pad points under the top are on any of these steps (see the read asked in 38.5).
+
+## 39. B6950 (4:46 AM, Dec 12)
+- Guard: my paper stands at e44aff4b (38.6, pushed 4:39 AM, after my 4:38 AM mail); B6950 names 6eec0ce0, the
+  tip of that mail. 38.6 is the "same sums on the 37c5b713 print" of B6950 (3), done before the ruling came.
+### 39.1 (1): the pad read with the flat line, Donnie's span on the joined line 0743e0b4, FORECAST pushed before the start
+- The probe: zz_padread of 37.3 with ONE line a tick more, "ZZU" (kit/notes/b6759/zz_padflat.test.ts.txt,
+  sha256 e254e9d0fc18c1c75d9c3d62284c357204a4d548e32bfafdacfb3269ef24d100): of the pad points under the felt's top (740.0 mm): the count; the least and the most flat
+  distance from the table's middle; the count inside the felt (517 mm), inside the count's ring (529 mm) and
+  inside the table's outer edge (TABLE.radius, 600 mm); the deepest of all and of those inside the edge; the
+  fingers of those inside the edge. Runner kit/notes/b6759/m.sh.txt (j.sh with the probe's name changed).
+  Untracked in tests/ for the start, taken out after. No line of src, no test of record.
+- ONE start on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, seed 1987, Donnie, ticks 38,860 to 38,980: forecast
+  exit 0, 1 passed, 57 s, bound 71 s (9 in 10). Root 0 MB.
+- Forecast of the reading (each a replay of the 4:26 AM start by another line; 9 in 10 each):
+  (a) on ticks 38,872 to 38,875 the count inside 529 mm is 44 and the deepest of those 11.4 mm;
+  (b) on every other tick of the span the count inside 529 mm is 0;
+  (c) on ticks 38,876 to 38,903 (his top up's steps 2 to 5 and his call's steps 0 to 2) the count under the
+      felt's top is over 0 with the deepest 53.3 to 211.3 mm by the whole steps.
+- NOT forecast (I lean, and say what is read): on the 4 ticks of step 1 the least flat distance lies between
+  500 and 529 mm (6 in 10) and more than 44 points are under the top (6 in 10); on step 2 (38,876 to 38,879)
+  one or more pad points under the top are inside 600 mm (6 in 10); on steps 3 to 5 the same (5 in 10).
+- If (a), (b) or (c) reads otherwise: said first with its number; the line stops; I mail. A start that ends
+  by its bound alone goes once more at 106 s and I say so. Nothing is called MET.
