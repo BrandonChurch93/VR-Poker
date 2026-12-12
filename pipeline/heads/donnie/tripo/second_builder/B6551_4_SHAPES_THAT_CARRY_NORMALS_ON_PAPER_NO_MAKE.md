@@ -9417,3 +9417,33 @@ plan of a mend.
   weight 1 scaled.
 - NG4 (a GUESS): the 13: fewer than half of the 385,130 stay.
 No cause supposed.
+
+### Read NG, written 2:50 AM MT Dec 12 (run 2:34 to 2:49 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames, 29,126 move the lips' box,
+22,957,527 moved point-frames), NO head file made, NO draw
+(reader 350f0ecc5 unchanged; two records b6437/b6898_further_
+off_point_frames_that_stay_further_off_when_rows_are_made_at_
+the_frame_s_weights_{a_row_on_every_shape,rows_on_the_13_
+shapes_first_in_the_order_of_frames}_film_ecafd11e_join_
+0743e0b4e.json). Heads read back: ecafd11e 0ede6f9a 13409779.
+Film ecafd11e, TIER film, NOT FITTED.
+A row on every shape (67): further off under rows of weight 1
+scaled 351,693; of those, 139,854 (39.8 in 100) stay further
+off when each row is made at the frame's own weight and the
+rows are added; 211,839 do not. Further off under rows made at
+the frame's weights, all told: 231,370. Mean off degrees: no
+rows 12.33; rows scaled 4.723; rows made at the weights 3.445.
+Rows on the 13: further off under rows scaled 385,130; 242,573
+(63.0 in 100) stay; 142,557 do not. Further off under rows
+made at the weights, all told: 386,152. Mean off: 12.33;
+7.593; 6.612.
+NG1 HELD (351,693; 385,130). NG2 FELL (139,854 is under half
+of 351,693). NG3 HELD (3.445 under 4.723). NG4 FELL (242,573
+is over half of 385,130).
+Rows made at a frame's weights are a sum no file format
+carries; this is no plan of a mend. Read against his records:
+none holds these (rg by content, 0 files). Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 600 cells, 134 not held, 5 not judged.

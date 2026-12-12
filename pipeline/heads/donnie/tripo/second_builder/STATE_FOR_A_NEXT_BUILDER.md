@@ -2746,3 +2746,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Read NF (item 185; /dev/shm/s1/nf.sh; seconds): viseme_aa
   alone at six bytes. Tally 596 cells, 132 not held, 5 not
   judged. Next mail due 2:40 AM; next read named in it.
+
+## Note of 2:50 AM MT Dec 12
+
+- Mail sent 2:42 AM (146 words); next due 3:07 AM.
+- Read NG (item 186; /dev/shm/s1/ng.sh; 15 minutes): film, over
+  every frame; of the further-off point-frames under rows
+  scaled, 139,854 of 351,693 (every shape) and 242,573 of
+  385,130 (the 13) stay further off under rows made at the
+  frame's weights. NG2 and NG4 fell. Tally 600 cells, 134 not
+  held, 5 not judged.
