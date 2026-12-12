@@ -1,0 +1,25 @@
+c208, the one draw of B6954, label c208c. BEFORE at 5:01:52 AM: memory 7177 MB free; /tmp 3614 MB free; root 3614 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, kept test ff1c142afa0f, film 561730da, no lay standing, run tree 4afd7ee6 with 0 status lines, line 24, 1 line differs, npm's 13 logs as pushed, the two start gates: ALL STAND
+THE LAY at 5:01:52 AM: /tmp/lay holds 1 file, sha256 ff1c142afa0f
+THE CHAIN STARTS at 5:01:52 AM: bash /tmp/l99/c165_chain.sh c208c /tmp/t6881/s6650.noSmileLeft.film.glb lay
+THE CHAIN ENDED at 5:15:01 AM: rc 0, 789 s
+THE LAY AFTER: /tmp/lay does not stand; moved to c208lay/laid.after: 1 file, sha256 ff1c142afa0f
+NPM'S LOGS: 13 names before, 16 after. NAMES GONE: 0 
+   new 3: 12_01_55 vitest run --project browser tests, logs-max 1000; 12_01_57 vite --port 40325 --strictPort --b, logs-max 1000; 12_11_26 vite --port 45337 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0; my test in its tests: not there; pipeline/mouth there: no
+PROCESSES LEFT of the draw's kind: 0
+THE CHAIN'S OWN PRINT (c208c.prog):
+   before the film page draw, film 561730da, lay ff1c142afa0f 5:01:52 AM memory 7173 disk 3614
+   page film: CAP ended after 788 s; wtJ 4afd7ee6e stray 0 5:15:00 AM   5:15:01 AM memory 7157 disk 3614
+   the watcher: lowest free disk 3468 MB at 5:03:27 AM, lowest free memory 4245 MB at 5:11:48 AM, highest use of /dev/shm 1 MB used at 5:01:52 AM, 731 reads, wall 789 s 5:15:01 AM memory 7155 d
+THE WATCHER: lowest free disk 3468 MB at 5:03:27 AM; lowest free memory 4245 MB at 5:11:48 AM; highest use of /dev/shm 1 MB used at 5:01:52 AM; reads 731; ended by: 
+THE DRAW'S LOG: 233 lines, 151461 bytes; last written 5:14:54 AM (the file's own time); line 1: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b5
+   rows with a mark: 16; skipped rows: 15; lines with 'the trial head /tmp/t6881/s6650.noSmileLeft.film.glb': 19, the first at line 38; lines with Test Files or Duration: 2; lines with 'the hold' and a mark: 2
+   marks and ms by row, this draw (the copy): ×480186 ✓88965 ✓10 ✓3 ×8 ✓1 ×2 ×2 ×2 ✓1 ✓1 ×2 ×2 ✓1 ×208213 ✓2 
+   marks and ms by row, last night's base:    ×480454 ✓135415 ✓14 ✓24 ×23 ✓1 ×5 ×1 ×1 ✓1 ✓1 ×6 ×2 ✓1 
+   marks and ms by row, last night's trial:   ×480343 ✓118274 ✓5 ✓8 ×41 ✓1 ✓6 ×1 ×1 ✓1 ✓1 ×2 ×1 ✓6 
+   the last 2 lines:    Duration  778.34s (transform 210ms, setup 0ms, import 725ms, tests 777.41s, e||
+AFTER at 5:15:01 AM: memory 7161 MB free; /tmp 3614 MB free; root 3614 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET. The film's two rows of the hold: NOT READ by name unless a line above shows them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

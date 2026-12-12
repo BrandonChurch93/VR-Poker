@@ -1,0 +1,26 @@
+b6954.words2.txt -- the second mouth's builder, words and forecast for the read AFTER the one draw, B6954 (4). Pushed first.
+Written while the draw c208c runs; no figure of the draw's rows is known to me at this writing.
+THE TOOL: c209.sh <print limit> (with c209.py, and c183.py as pushed for B6881, no line changed). One start, after the
+ chain's end and with no process of the draw's open: timeout 200 bash c209.sh 70 > c209.out (cwd /tmp/l99).
+ Read only: my three draw logs; and c183 reads the base and trial films for the px set, as it always did.
+ c183 gets the COPY's log where it had the trial's; where its print says "trial" for the page's Lum, that is the copy.
+ Prints: c209.out, c209.full.txt, c209.c183.out. No draw, no npx. Nothing deleted. It meets nothing.
+
+FORECAST (Mail 535's, by my sums of Mail 532: base 0.3452, copy 0.3839, trial 0.4805 at the 412 px)
+ c183's control on the base's 7 px gives 53.6 and 26.2 again: 9 in 10.
+ A whole block of 132 x 41 px stands in the copy's log: 9 in 10.
+ At the 412 px the copy's mean Lum stands between the base's 81.5 and the trial's 86.3, nearer the base: 2 in 3.
+ At the other head px of the block: no forecast; I have no sum there.
+ Row 1's mark on the copy as on the base and the trial: 2 in 3. The other 13 marks: UNKNOWN.
+ The lines that name the film: most differ from both the base's and the trial's in their figures: 1 in 2.
+ The log speaks of no far dots, so this draw gives no far-dot count of the copy's: 2 in 3. If so, my papers of Mails
+ 535 and 541 were wrong to list that count under this draw, and I say so as a miss.
+ ADDED AFTER THE DRAW'S END, before the push, with c208's print read (the draw ended by itself in 789 s; 16 rows have
+ a mark, two of them of the hold): c209.sh gained its part E, the end of the copy's log and the two rows of the hold.
+ No forecast for part E: I had forecast that the hold's rows would not be read. That forecast did not come.
+ Cost: 5 to 20 s; memory under 1,000 MB.
+ If the start ends by its bound alone with no reading, it may go once more at 300 s; I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
