@@ -1875,3 +1875,38 @@ WHAT STANDS AFTER B6654, by label:
   MEASURED (2 loads by name, 1 by shape): the gpu-process works at 2.08 to 2.09 cores through the gap and stops within 200 ms of the callbacks' return.
   MEASURED (1 traced load): the gpu-process's main thread spends the gap in one swap of the browser's, in "ContextVk::finishImpl".
   UNKNOWN: what the finish waits for; whether the trial e705dfa1's two stands are the same thing; anything on a headset.
+
+==== B6665 (4): A LOAD TO TELL MY READING FROM ONE OTHER CAUSE; WORDS AND FORECAST BEFORE THE RUN. Clock read 7:14:44 PM MT Dec 11 ====
+B6665 (the lead's clock last read 7:06 PM), STATED by the lead: (1) my words stand at all four places and his are struck; (2) R1 to R3 taken as found,
+  my reading stays a reading, no cause named in the status, nothing in the page changed on it; (3) the third load taken; (4) ALLOWED, at most two loads,
+  to tell my reading from one other cause I name: forecast pushed first with the number expected under each cause; the tip's tree untouched, no file on
+  the line changed, traces to /dev/shm and not committed, root read before each load (no load under 1,640 MB), each load stopped at 300 s; if no load
+  can tell them apart, say so on paper and run none; (5) tip held, nothing laid or joined, T2 stays scratch. Mail when read or by 7:40 PM.
+THE TWO CAUSES:
+  A (my reading)  The swap waits for the software drawer to DRAW the picture. Then every drawn lobby picture costs about the same, the first or not.
+  B (the other)   The swap waits for work the software drawer does ONCE, at the first use of each program (the building of its own routines for it), and
+                  not for the drawing. Then a second drawing of the same picture costs little.
+WHY NOT THE HALF-SIZE LOAD the lead gave as an example: (1) STATED by file, the page draws at a size its own options fix (src/capture/api.ts line 177,
+  renderer.setSize(o.width, o.height)), so a smaller window may not make a smaller picture without a change to the page; (2) a smaller picture cuts only
+  the work that grows with the picture's size; work of A that does not (the shadow pass at its own size, the work per corner of the models) would stay
+  and be read as B. A second drawing of the SAME picture tells A from B with nothing else changed.
+THE LOAD (a16.mjs = a15.mjs and four changes, diff b6301/q30/a16_against_a15.diff.txt; seq30.sh.txt):
+  nobody presses; 20 s after the address (the first gap is over by 15.4 to 16.8 s in every load so far) the window's height is set from 720 to 719, and
+  13 s later back to 720. STATED by file: the page's own listener (src/capture/api.ts lines 220 to 223) marks its idle picture as not drawn on a resize,
+  and the loop draws it again (line 518). The reader's own count of draw calls says whether it did. The browser's trace (toplevel, gpu, gpu.angle, viz)
+  goes to /dev/shm and is not committed; r2b.py beside it; the load is stopped at 300 s; my floors kept (no load under 1,720 MB; killed at 1,600).
+  Read for each of the two redraws: the draw calls made; the longest spell with no callback; the longest "finish" on the gpu-process's main thread;
+  the gpu-process's CPU time in the 13 s.
+THE NUMBERS FORECAST, for each redraw's longest spell with no callback:
+  under A alone: 5,000 ms or more (the first picture's gap was 7,227 to 8,230 ms in five readings).
+  under B alone: 1,500 ms or less.
+  between 1,500 and 5,000 ms: both; the redraw's number is the drawing's share, and the first gap less it is the share of the first use.
+MY OWN FORECAST:
+  J1  each redraw makes draw calls (75 to 85; the lobby's first picture made 80). Trust 7 in 10.
+  J2  each redraw's spell with no callback lies between 2,500 and 4,500 ms: both causes. Trust 6 in 10. (Ground: on the trial e705dfa1 the drawn turns
+      after the press stood 3,352 to 3,486 ms apart; whether the lobby's picture costs the same is not known.) 5,000 or more: 2 in 10. 1,500 or less: 2 in 10.
+  J3  the second redraw's number is within 15% of the first redraw's. Trust 7 in 10.
+  J4  the trace is 50 to 150 MB. Trust 5 in 10.
+IF J1 FAILS (no draw call on a resize) the load tells nothing; I will say so and not run the second.
+THE SECOND LOAD, if the first tells: the same lines once more (tag S2), for a second reading. Same forecast.
+THE LIMIT: a resize also makes the browser lay the page out again and swap at a new size; software drawing; 4 cores; no headset.
