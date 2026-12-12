@@ -1,0 +1,14 @@
+10,11c10,11
+< N=$1; GF=$2; D=/tmp/l99; C=bcbbbe7cec31e2bd19432646fd0917d77837c39b; rm -f $D/$N.done $D/$N.wstop $D/$N.floor $D/$N.wall $D/$N.memfloor $D/$N.lowest $D/$N.lowmem; : > $D/$N.prog
+< CK(){ TZ=America/Boise date '+%-I:%M:%S %p'; }; DF(){ df -m /tmp | awk 'NR==2{print $4}'; }; MF(){ free -m | awk 'NR==2{print $7}'; }
+---
+> N=$1; GF=$2; D=/tmp/l99; C=bcbbbe7cec31e2bd19432646fd0917d77837c39b; rm -f $D/$N.done $D/$N.wstop $D/$N.floor $D/$N.wall $D/$N.memfloor $D/$N.lowest $D/$N.lowmem $D/$N.shmhigh; : > $D/$N.prog
+> CK(){ TZ=America/Boise date '+%-I:%M:%S %p'; }; DF(){ df -m /tmp | awk 'NR==2{print $4}'; }; MF(){ free -m | awk 'NR==2{print $7}'; }; SH(){ df -m /dev/shm | awk 'NR==2{print $3}'; }
+18c18
+< ( m=999999; mm=999999; n=0; while [ ! -e $D/$N.wstop ]; do d=$(DF); f=$(MF); n=$((n+1)); [ "$d" -lt "$m" ] && { m=$d; echo "$m MB at $(CK)" > $D/$N.lowest; }; [ "$f" -lt "$mm" ] && { mm=$f; echo "$mm MB at $(CK)" > $D/$N.lowmem; }; echo $n > $D/$N.reads
+---
+> ( m=999999; mm=999999; n=0; hs=-1; while [ ! -e $D/$N.wstop ]; do d=$(DF); f=$(MF); n=$((n+1)); [ "$d" -lt "$m" ] && { m=$d; echo "$m MB at $(CK)" > $D/$N.lowest; }; [ "$f" -lt "$mm" ] && { mm=$f; echo "$mm MB at $(CK)" > $D/$N.lowmem; }; s=$(SH); [ -n "$s" ] && [ "$s" -gt "$hs" ] && { hs=$s; echo "$hs MB used at $(CK)" > $D/$N.shmhigh; }; echo $n > $D/$N.reads
+27c27
+< P "the watcher: lowest free disk $(cat $D/$N.lowest), lowest free memory $(cat $D/$N.lowmem), $(cat $D/$N.reads) reads, wall $(( $(date +%s) - T0 )) s"
+---
+> P "the watcher: lowest free disk $(cat $D/$N.lowest), lowest free memory $(cat $D/$N.lowmem), highest use of /dev/shm $(cat $D/$N.shmhigh 2>/dev/null), $(cat $D/$N.reads) reads, wall $(( $(date +%s) - T0 )) s"

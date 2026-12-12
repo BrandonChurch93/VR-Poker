@@ -1,0 +1,25 @@
+b6938.words3.txt -- the second mouth's builder, words and forecast for B6938 (2). Pushed with the change and its reader first.
+THE CHANGE, in my own chain tool /tmp/l99/c165_chain.sh (28 lines before and after; the copy before stands as
+ c165_chain.before_b6938.sh, sha256 b152ec7e7d92). Four lines:
+ line 10: the file <label>.shmhigh joins the list of the label's old files taken away at a chain's start.
+ line 11: one more small reader, SH: megabytes in use on /dev/shm, by df -m.
+ line 18: in the watcher's loop, hs=-1 at the start; each pass reads SH and, when it stands higher than before, writes
+          "<n> MB used at <clock>" to <label>.shmhigh. An empty reading is passed over.
+ line 27: the watcher's last line says "highest use of /dev/shm <that file>".
+ No gate (1640 and 3250 at the start), no stop (3050 disk, 1600 memory), no wall (800 s), no sleep changed.
+ Cost in a draw: one more df each pass of about 1.1 s. The chain is NOT started by me. It starts no draw.
+
+THE READER: c203.sh <print limit>. One start: timeout 60 bash c203.sh 40 > c203.out (cwd /tmp/l99). One process at a time.
+ It prints which lines differ, counts each gate, wall and stop before and now, and runs the readers of line 11 and the
+ one new statement of line 18 three times here. It writes /tmp/l99/c203try.shmhigh and leaves it standing.
+ Prints: c203.out, c203.full.txt. The chain itself is not started. No draw, no browser, no vitest.
+
+FORECAST
+ 4 lines differ; every gate, wall and stop counts the same before and now: 9 in 10.
+ /dev/shm in use reads 1 MB; pass 1 writes the file, passes 2 and 3 leave it: 9 in 10.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6938 (5)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
