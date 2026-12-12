@@ -1660,3 +1660,24 @@ FORECAST: K1 MET (67, all living). K2 MET (two more, keys differ, the earlier tw
   and of lights that cast shadows) and MISSED IN ITS SECOND: the walk shows the SAME lights at the press and on turn 1. So the line src/world/lights.ts
   1052 that I named at 5:12 PM is not shown as the cause; the scene's lights did not change between the two draws. That pointer of mine was wrong.
 THE LIMIT: one press. The times of this press are not for comparing (the hooks ride every Map.set). The reader does not read the drawer's process.
+
+==== B6629 (2): THE ENGINE OWNER'S TRIAL CAST BY MY READER; THE BUILD'S COST, WORDS AND FORECAST BEFORE THE RUN. Written 5:35:23 PM MT Dec 11 ====
+B6629 (5:31 PM), STATED by the lead: the trial scratch/engine-lobby-warm, tip e705dfa18, is named for a cast and nothing else; after the reading of B6619 (4):
+  one load with nobody pressing and one press on its tip, by my reader; forecast first, one process, root before and after, stop under 1,500 MB, no profile
+  to root; say first what a build of that tip costs on root. Not laid, not joined, T2 stays scratch, no mail to its owner.
+THE TRIAL, MEASURED: git fetch origin scratch/engine-lobby-warm gave e705dfa18c6938ace47528d333440b91c3fb3764 (root 1,791 MB before the fetch, 1,791 after);
+  2 commits over 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; git diff --stat: 5 files changed, 241 insertions, 6 deletions (the five the lead names).
+THE BUILD'S COST ON ROOT: the standing dist (175 MB, du) is set aside in /dev/shm (3,979 MB free there) and the trial's dist is built in its place; the
+  three builds of the tip today moved root by 1 MB or less each (1,777 -> 1,776; 1,791 -> 1,790). FORECAST of the cost: under 20 MB while it stands, 0 after
+  (the trial's dist is removed and the tip's put back). Root stands at 1,791 MB; it fits over my floor of 1,720 and the lead's 1,500.
+THE LINES: seq26.sh.txt: the main tree switched to the trial (detached), built plain; a12.mjs tag E_L1 (nobody presses, 30 s after Sit down is offered;
+  reading to /dev/shm); 10 s; a11.mjs tag E_P1 (one press, 12 turns, no profiler); the tree switched back to the tip and the tip's dist put back.
+  No press and no load under 1,720 MB free; killed at 1,600. One browser at a time. No profile anywhere.
+FORECAST (the owner's counts are STATED by the lead from the owner's own wrap, one start each, on his machine; mine is software drawing, 4 cores):
+  E1  The press: 0 linkProgram on turns 1 to 6 (no program linked again); 0 texStorage2D; trust 7 in 10.
+  E2  The press: turn 1 comes under 1.0 s after the press (the tip: 6.79 to 9.36 s); the longest wait between turns 1 and 3 is under 1,000 ms (the tip:
+      4,656 to 5,700 ms). Trust 6 in 10.
+  E3  Sit down is read as offered later than on the tip (L1: 9,125 ms after the address): between 14 and 28 s. Trust 6 in 10.
+  E4  Nobody pressing: after Sit down is offered no wait between callbacks over 1,000 ms in the 30 s. Trust 6 in 10.
+  E5  The press: the later waits between drawn frames (the tip: 3.4 to 4.1 s each) are still there, over 2 s each. Trust 6 in 10.
+THE LIMIT: one load and one press, one machine. Not a headset. Nothing here says the look is unchanged; no picture is read.
