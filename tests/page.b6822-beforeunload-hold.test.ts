@@ -199,10 +199,12 @@ describe("B6822 (3) / B6854 scratch: Beforeunload Draw Hold (desktop only; activ
         // Poll up to 1,200 ms for the first draw entry after the leave was called off.
         let resumedAt: number | null = null;
         let tickAtResume: number | null = null;
+        let polledTick: number | null = null;
         while (Date.now() - tLeave <= 1250) {
           if (w.__b6822r2.drawEntries.length > countBefore) {
             resumedAt = w.__b6822r2.drawEntries[countBefore];
-            tickAtResume = w.vrPoker.info().game?.tick ?? 0;
+            tickAtResume = w.__b6822r2.lastDrawTick ?? 0;
+            polledTick = w.vrPoker.info().game?.tick ?? 0;
             break;
           }
           await new Promise((r) => setTimeout(r, 20));
@@ -210,12 +212,14 @@ describe("B6822 (3) / B6854 scratch: Beforeunload Draw Hold (desktop only; activ
         return {
           tickBefore,
           tickAtResume,
+          polledTick,
           resumedMs: resumedAt !== null ? resumedAt - tLeave : null,
           deltaTicks: tickAtResume !== null ? tickAtResume - tickBefore : null,
+          polledDelta: polledTick !== null ? polledTick - tickBefore : null,
         };
       });
 
-      console.info(`B6822 (3) Row 2: resumedMs=${result.resumedMs} ms, tickBefore=${result.tickBefore}, tickAtResume=${result.tickAtResume}, deltaTicks=${result.deltaTicks}`);
+      console.info(`B6822 (3) Row 2: resumedMs=${result.resumedMs} ms, tickBefore=${result.tickBefore}, tickAtResume=${result.tickAtResume}, deltaTicks=${result.deltaTicks}, polledTick=${result.polledTick}, polledDelta=${result.polledDelta}`);
       expect(result.resumedMs).not.toBeNull();
       expect(result.resumedMs!).toBeLessThanOrEqual(1200);
       // No catch-up jump of the world's clock: before = null resets follow() delta on the first resumed frame (0 ticks jumped).
