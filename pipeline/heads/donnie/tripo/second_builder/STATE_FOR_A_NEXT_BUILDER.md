@@ -2382,3 +2382,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   reader by_viseme_from_a_record_of_named_shapes_alone_at_every_
   weight.py (d5bf618e5; --record R.json[.gz] --out; not to change).
   Forecasts 406 cells, 101 not held, 4 not judged.
+- 8:38 PM MT Dec 11: RO read in the (4) paper and one page item 111;
+  reader off_by_point_on_two_files_over_every_frame_with_named_
+  rows_of_the_second_file_left_out.py (1c613c298; args as the
+  every-frame reader plus --leave-rows-out S1,S2..; not to change).
+  NO FILE MADE. Forecasts 409 cells, 101 not held, 4 not judged.
+  Next mail 8:44 PM.

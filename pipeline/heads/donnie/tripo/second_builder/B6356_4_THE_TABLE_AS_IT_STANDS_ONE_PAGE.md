@@ -1182,6 +1182,40 @@ alone). SMILE ON = the smile or the cheekSquint holds a byte over
   READ; I suppose no cause and offer nothing.
 - Tally: 406 cells, 101 not held, 4 not judged.
 
+111. Added 8:38 PM MT: every frame with the smile and cheekSquint rows
+left out of the scratch's sum, by arithmetic alone (the RO read).
+
+MEASURED, record `b6437/b6704_off_by_point_with_the_smile_and_cheeksquint_rows_left_out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`
+(reader 1c613c298, run once, 7 m 5 s; film ecafd11e = A; B = the
+scratch 13409779 with the rows of the smile pair and the
+cheekSquint pair LEFT OUT of its sum, by arithmetic alone; NO FILE
+MADE, no such head stands; TIER film; 170 line files, 29,126 frames
+move the box). Beside each count, the scratch's own, from my record
+b6437/b6635_off_by_point_film_ecafd11e_against_scratch_13409779_
+over_every_frame_of_donnies_line_files_join_0743e0b4e.json. Read
+against his records: none names the scratch.
+
+- RO1 HELD: 29,126 frames move the box; over 10 on ecafd11e sums to
+  7,959,024.
+- RO2 HELD: frames with 15 or more points further off: 37, from
+  4,494 (in 6 files, from 78); with 50 or more 0, from 392; with
+  one or more 702, from 8,519; the most in a frame 41 (D2.78 frame
+  21), from 108.
+- RO3 HELD: over 10 on B sums to 7,544,716; the scratch's own
+  6,543,011. So against ecafd11e the scratch reads 1,416,013 fewer
+  point-frames over 10; without those four rows 414,308 fewer.
+- Frames where B reads fewer over 10 than ecafd11e: 19,967 (68.6 in
+  100), from 23,268; the same 7,255, from 4,012; MORE 1,904, from
+  1,846.
+- Frames with a point over 90 off on B: 25,096, from 23,885
+  (ecafd11e 25,143).
+- What this says: by arithmetic, leaving the four rows out takes
+  away nearly all the frames with 15 or more further-off points and
+  with them 70.7 in 100 of what the scratch gains in points over 10
+  (by python3). It is a read on paper; it makes nothing, places nothing
+  and is offered to no one.
+- Tally: 409 cells, 101 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

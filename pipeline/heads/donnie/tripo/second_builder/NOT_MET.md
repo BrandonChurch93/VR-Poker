@@ -5924,3 +5924,7 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   further-off point-frames of the scratch 13409779; either alone
   nearly none. Meets nothing. Forecasts: 406 cells, 101 not held,
   4 not judged.
+- 8:38 PM MT Dec 11: by arithmetic alone (no file made), the scratch
+  without the smile and cheekSquint rows still reads more over 10
+  than ecafd11e in 1,904 frames. Meets nothing. Forecasts: 409
+  cells, 101 not held, 4 not judged.
