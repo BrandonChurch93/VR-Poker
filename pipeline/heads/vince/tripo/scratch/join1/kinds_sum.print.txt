@@ -1,0 +1,36 @@
+capped: root 2181 MB, /dev/shm 3454 MB, memory 6676 MB free, 10:57:33 AM
+kinds_sum.py | the bound 30 s | root free at the start: 2180 MB (no run under 1,640 MB), /dev/shm 3453 MB
+   the rough file's own names (extras.partNumbers): brow = 7, gums = 4, hair = 6, mouth_interior = 5, skin = 0, teeth_lower = 2, teeth_upper = 1, tongue = 3
+   the film file's own names (extras.partNumbers): brow = 7, gums = 4, hair = 6, mouth_interior = 5, skin = 0, teeth_lower = 2, teeth_upper = 1, tongue = 3
+   the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head 7439 points, 12646 triangles | triangles by part and kind: U 6014, L 455, X 110, B 216, brow 59, gums 525, hair 2314, mouth_interior 804, teeth_lower 818, teeth_upper 818, tongue 62, mixed 451, no name 0 | all of C's kinds together 5851 | its toothpick's rest place (21.017, -104.945, 54.216) mm
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head 28273 points, 50600 triangles | triangles by part and kind: U 24590, L 1199, X 151, B 1455, brow 273, gums 1995, hair 10779, mouth_interior 4016, teeth_lower 2462, teeth_upper 2462, tongue 333, mixed 885, no name 0 | all of C's kinds together 23205 | its toothpick's rest place (21.401, -104.399, 52.791) mm
+   placed own00 read | 0.8 s
+   placed own01 read | 1.1 s
+   placed own02 read | 1.5 s
+   placed own03 read | 1.9 s
+   placed own04 read | 2.3 s
+   placed own05 read | 2.6 s
+   placed own06 read | 3.0 s
+   placed own07 read | 3.4 s
+   placed own08 read | 3.7 s
+   placed own09 read | 4.1 s
+   placed own10 read | 4.4 s
+######## the counts of OPEN of 13, own00 to own10, the placed pair; each tier's head with its own toothpick; "K alone" is that head with its triangles of kind K taken out and the other tier's put in
+   the rough head and toothpick, at the file's ring: own 0,0,0,5,9,13,13,13,13,13,13 | brow alone 0,0,0,5,9,13,13,13,13,13,13 | gums alone 0,0,0,5,9,13,13,13,13,13,13 | hair alone 0,0,0,5,9,13,13,13,13,13,13 | mouth_interior alone 0,0,0,5,9,13,13,13,13,13,13 | teeth_lower alone 0,0,0,5,9,13,13,13,13,13,13 | teeth_upper alone 0,0,3,0,4,8,10,13,13,13,13 | tongue alone 0,0,0,5,9,13,13,13,13,13,13 | mixed alone 0,0,0,5,9,13,13,13,13,13,13 | no name alone 0,0,0,5,9,13,13,13,13,13,13 | all of C 0,0,3,0,4,8,10,13,13,13,13 | whole 0,0,2,0,4,8,10,13,13,13,13
+   the rough head and toothpick, at 1.05 mm: own 0,0,0,3,10,13,13,13,13,13,13 | brow alone 0,0,0,3,10,13,13,13,13,13,13 | gums alone 0,0,0,3,10,13,13,13,13,13,13 | hair alone 0,0,0,3,10,13,13,13,13,13,13 | mouth_interior alone 0,0,0,3,10,13,13,13,13,13,13 | teeth_lower alone 0,0,0,3,10,13,13,13,13,13,13 | teeth_upper alone 0,0,0,0,3,8,13,13,13,13,13 | tongue alone 0,0,0,3,10,13,13,13,13,13,13 | mixed alone 0,0,0,3,10,13,13,13,13,13,13 | no name alone 0,0,0,3,10,13,13,13,13,13,13 | all of C 0,0,0,0,3,8,13,13,13,13,13 | whole 0,0,0,0,3,8,13,13,13,13,13
+   the film head and toothpick, at the file's ring: own 0,0,0,0,0,3,6,9,13,13,13 | brow alone 0,0,0,0,0,3,6,9,13,13,13 | gums alone 0,0,0,0,0,3,6,9,13,13,13 | hair alone 0,0,0,0,0,3,6,9,13,13,13 | mouth_interior alone 0,0,0,0,0,3,6,9,13,13,13 | teeth_lower alone 0,0,0,0,0,3,6,9,13,13,13 | teeth_upper alone 0,0,0,1,5,9,13,13,13,13,13 | tongue alone 0,0,0,0,0,3,6,9,13,13,13 | mixed alone 0,0,0,0,0,3,6,9,13,13,13 | no name alone 0,0,0,0,0,3,6,9,13,13,13 | all of C 0,0,0,1,5,9,13,13,13,13,13 | whole 0,0,0,1,5,9,13,13,13,13,13
+   the film head and toothpick, at 1.05 mm: own 0,0,0,0,0,0,5,12,13,13,13 | brow alone 0,0,0,0,0,0,5,12,13,13,13 | gums alone 0,0,0,0,0,0,5,12,13,13,13 | hair alone 0,0,0,0,0,0,5,12,13,13,13 | mouth_interior alone 0,0,0,0,0,0,5,12,13,13,13 | teeth_lower alone 0,0,0,0,0,0,5,12,13,13,13 | teeth_upper alone 0,0,0,0,5,11,13,13,13,13,13 | tongue alone 0,0,0,0,0,0,5,12,13,13,13 | mixed alone 0,0,0,0,0,0,5,12,13,13,13 | no name alone 0,0,0,0,0,0,5,12,13,13,13 | all of C 0,0,0,0,5,11,13,13,13,13,13 | whole 0,0,0,0,5,11,13,13,13,13,13
+######## which parts and kinds the hid lines meet, the head as it is (a line may meet more than one); lines over the 11 poses and 13 places
+   the rough head and toothpick, at the file's ring: lines 143, hid 51 | hid lines that meet U 3, L 0, X 0, B 29, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 32, tongue 0, mixed 1, no name 0 | hid by one alone: U 1, L 0, X 0, B 16, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 20, tongue 0, mixed 0, no name 0
+   the rough head and toothpick, at 1.05 mm: lines 143, hid 52 | hid lines that meet U 0, L 0, X 0, B 31, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 34, tongue 0, mixed 0, no name 0 | hid by one alone: U 0, L 0, X 0, B 18, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 21, tongue 0, mixed 0, no name 0
+   the film head and toothpick, at the file's ring: lines 143, hid 86 | hid lines that meet U 7, L 0, X 0, B 36, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 80, tongue 0, mixed 3, no name 0 | hid by one alone: U 0, L 0, X 0, B 3, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 47, tongue 0, mixed 0, no name 0
+   the film head and toothpick, at 1.05 mm: lines 143, hid 87 | hid lines that meet U 5, L 0, X 0, B 39, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 83, tongue 0, mixed 0, no name 0 | hid by one alone: U 0, L 0, X 0, B 3, brow 0, gums 0, hair 0, mouth_interior 0, teeth_lower 0, teeth_upper 48, tongue 0, mixed 0, no name 0
+K1 (the controls on the 44 placed cells, as part5_sum.print.txt): own 44 of 44 | all of C's kinds together 44 of 44 | whole 44 of 44 : HELD
+K2 (the kinds add up to part5's C: rough 5,851, film 23,205; "no name" 0 on both): rough 5851, film 23205; no name rough 0, film 0 : HELD
+the measure over the 44 placed cells: M(brow) 0, cells moved 0 | M(gums) 0, cells moved 0 | M(hair) 0, cells moved 0 | M(mouth_interior) 0, cells moved 0 | M(teeth_lower) 0, cells moved 0 | M(teeth_upper) 84, cells moved 17 | M(tongue) 0, cells moved 0 | M(mixed) 0, cells moved 0 | M(no name) 0, cells moved 0 | all of C's kinds together 84
+   on the rough head and toothpick alone: M(brow) 0 | M(gums) 0 | M(hair) 0 | M(mouth_interior) 0 | M(teeth_lower) 0 | M(teeth_upper) 36 | M(tongue) 0 | M(mixed) 0 | M(no name) 0
+   on the film head and toothpick alone: M(brow) 0 | M(gums) 0 | M(hair) 0 | M(mouth_interior) 0 | M(teeth_lower) 0 | M(teeth_upper) 48 | M(tongue) 0 | M(mixed) 0 | M(no name) 0
+K3 (the largest M among C's kinds is a kind of teeth; my one pick teeth_upper): the largest is M(teeth_upper) = 84 : HELD | as my one pick: YES
+K4 (the kinds of hair and of the brows read M 0 and no hid line meets them): brow M 0, hid lines that meet it 0 | hair M 0, hid lines that meet it 0 : HELD
+K5 (the bound 30 s; 4 to 10 s expected): 4.5 s : HELD | root free at the end: 2180 MB
+capped: exit 0
