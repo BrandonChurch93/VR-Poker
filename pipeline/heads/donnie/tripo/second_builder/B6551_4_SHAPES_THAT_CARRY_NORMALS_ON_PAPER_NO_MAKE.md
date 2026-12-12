@@ -4240,3 +4240,51 @@ frames, not what the page draws. Forecast:
   or under.
 - YL4: of the frames that carry any viseme, over 5 in 100
   carry two or more visemes each at byte 51 or over.
+
+## The visemes' and the jaw's weights in Donnie's line files: the read (6:34 PM MT). YL1 to YL4 held
+
+Reader viseme_and_jaw_weights_in_donnies_line_files.py,
+committed at bb6c77225 with the forecast before its first run;
+run once on the join's tree 0743e0b4e (/tmp/w/j3, read only).
+Record b6437/b6635_viseme_and_jaw_weights_in_donnies_line_
+files_join_0743e0b4e.json. Read against his records: none of
+his holds these; his widestSpeech names viseme_aa 1 with
+jawOpen 0.749. These are the files' frames; the page's other
+rules on a spoken frame are NOT applied; not a draw.
+MEASURED: 170 line files, 29,607 frames; 23,875 carry a
+viseme; the files name 14 visemes and no viseme_sil. The jaw's
+scale on speech 0.62.
+| viseme | files | greatest byte | as weight | frames at 255 | frames at 128 or over | greatest jawOpen byte while it stands at 128 or over | of the file | times 0.62 | at |
+|---|---|---|---|---|---|---|---|---|---|
+| viseme_CH | 34 | 217 | 0.851 | 0 | 198 | 103 | 0.4039 | 0.2504 | E1.10 frame 32 |
+| viseme_DD | 146 | 217 | 0.851 | 0 | 1,239 | 87 | 0.3412 | 0.2115 | A10.41 frame 170 |
+| viseme_E | 101 | 255 | 1.0 | 19 | 664 | 62 | 0.2431 | 0.1507 | A6.23 frame 14 |
+| viseme_FF | 70 | 255 | 1.0 | 326 | 603 | 65 | 0.2549 | 0.158 | A11.04 frame 109 |
+| viseme_I | 155 | 255 | 1.0 | 16 | 1,321 | 76 | 0.298 | 0.1848 | A5.15 frame 16 |
+| viseme_O | 76 | 255 | 1.0 | 12 | 457 | 40 | 0.1569 | 0.0973 | G3.07 frame 187 |
+| viseme_PP | 123 | 255 | 1.0 | 986 | 1,774 | 80 | 0.3137 | 0.1945 | A9.36 frame 35 |
+| viseme_RR | 95 | 255 | 1.0 | 8 | 690 | 87 | 0.3412 | 0.2115 | A11.04 frame 145 |
+| viseme_SS | 120 | 217 | 0.851 | 0 | 1,072 | 87 | 0.3412 | 0.2115 | A13.08 frame 13 |
+| viseme_TH | 86 | 217 | 0.851 | 0 | 373 | 87 | 0.3412 | 0.2115 | C6.19 frame 17 |
+| viseme_U | 122 | 255 | 1.0 | 6 | 619 | 71 | 0.2784 | 0.1726 | A5.13 frame 9 |
+| viseme_aa | 157 | 255 | 1.0 | 22 | 1,807 | 43 | 0.1686 | 0.1045 | A10.22 frame 63 |
+| viseme_kk | 108 | 217 | 0.851 | 0 | 531 | 87 | 0.3412 | 0.2115 | A9.05 frame 24 |
+| viseme_nn | 148 | 217 | 0.851 | 0 | 1,619 | 87 | 0.3412 | 0.2115 | A11.04 frame 77 |
+- YL1 held: the greatest jawOpen byte is 173 (0.6784 of the
+  file; 0.4206 after the scale), at D2.78 frame 21.
+- YL2 held: 8 of the 14 reach byte 255 (viseme_E, FF, I, O,
+  PP, RR, U, aa); the other 6 reach 217 (0.851).
+- YL3 held: at all 14 the greatest jawOpen byte beside the
+  viseme at 128 or over is 128 or under: 40 (viseme_O) to 103
+  (viseme_CH), 0.1569 to 0.4039 of the file, 0.0973 to 0.2504
+  after the scale. Beside viseme_aa: 43 (0.1686; 0.1045).
+- YL4 held: 4,503 of the 23,875 frames with a viseme (18.9 in
+  100) carry two or more visemes each at byte 51 or over;
+  none carries two at 128 or over; the greatest sum of the
+  visemes' bytes in one frame is 258.
+So in the files no viseme at half or over stands beside a jaw
+over 0.4039 of the file (0.2504 after the scale). My reads
+"with jawOpen 0.749" above stand on a weight the files do not
+hold beside any viseme; they stay named MY CHOICE. What the
+page draws at such a frame is UNKNOWN to this read.
+Forecasts in all: 322 cells, 72 not held, 4 not judged.

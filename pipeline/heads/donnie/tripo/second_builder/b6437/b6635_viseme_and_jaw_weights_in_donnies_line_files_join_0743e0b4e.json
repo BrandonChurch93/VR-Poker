@@ -1,0 +1,222 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/viseme_and_jaw_weights_in_donnies_line_files.py",
+ "root": "/tmp/w/j3",
+ "lineFilesRead": 170,
+ "frames": 29607,
+ "jawScale": 0.62,
+ "framesWithAnyViseme": 23875,
+ "framesWithTwoOrMoreVisemesAtByte51OrOver": 4503,
+ "framesWithTwoOrMoreVisemesAtByte128OrOver": 0,
+ "greatestJawByte": 173,
+ "greatestJawOfTheFile": 0.6784,
+ "greatestJawTimesTheScale": 0.4206,
+ "greatestJawAt": [
+  "D2.78",
+  21
+ ],
+ "greatestSumOfVisemeBytesInAFrame": 258,
+ "greatestSumAsWeight": 1.0118,
+ "greatestSumAt": [
+  "E9.04",
+  153
+ ],
+ "visemes": {
+  "viseme_CH": {
+   "files": 34,
+   "greatestByte": 217,
+   "framesAt128OrOver": 198,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 103,
+   "at": [
+    "E1.10",
+    32
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.4039,
+   "thatJawTimesTheScale": 0.2504
+  },
+  "viseme_DD": {
+   "files": 146,
+   "greatestByte": 217,
+   "framesAt128OrOver": 1239,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "A10.41",
+    170
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  },
+  "viseme_E": {
+   "files": 101,
+   "greatestByte": 255,
+   "framesAt128OrOver": 664,
+   "framesAt255": 19,
+   "greatestJawByteWhileAt128OrOver": 62,
+   "at": [
+    "A6.23",
+    14
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.2431,
+   "thatJawTimesTheScale": 0.1507
+  },
+  "viseme_FF": {
+   "files": 70,
+   "greatestByte": 255,
+   "framesAt128OrOver": 603,
+   "framesAt255": 326,
+   "greatestJawByteWhileAt128OrOver": 65,
+   "at": [
+    "A11.04",
+    109
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.2549,
+   "thatJawTimesTheScale": 0.158
+  },
+  "viseme_I": {
+   "files": 155,
+   "greatestByte": 255,
+   "framesAt128OrOver": 1321,
+   "framesAt255": 16,
+   "greatestJawByteWhileAt128OrOver": 76,
+   "at": [
+    "A5.15",
+    16
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.298,
+   "thatJawTimesTheScale": 0.1848
+  },
+  "viseme_O": {
+   "files": 76,
+   "greatestByte": 255,
+   "framesAt128OrOver": 457,
+   "framesAt255": 12,
+   "greatestJawByteWhileAt128OrOver": 40,
+   "at": [
+    "G3.07",
+    187
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.1569,
+   "thatJawTimesTheScale": 0.0973
+  },
+  "viseme_PP": {
+   "files": 123,
+   "greatestByte": 255,
+   "framesAt128OrOver": 1774,
+   "framesAt255": 986,
+   "greatestJawByteWhileAt128OrOver": 80,
+   "at": [
+    "A9.36",
+    35
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3137,
+   "thatJawTimesTheScale": 0.1945
+  },
+  "viseme_RR": {
+   "files": 95,
+   "greatestByte": 255,
+   "framesAt128OrOver": 690,
+   "framesAt255": 8,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "A11.04",
+    145
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  },
+  "viseme_SS": {
+   "files": 120,
+   "greatestByte": 217,
+   "framesAt128OrOver": 1072,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "A13.08",
+    13
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  },
+  "viseme_TH": {
+   "files": 86,
+   "greatestByte": 217,
+   "framesAt128OrOver": 373,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "C6.19",
+    17
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  },
+  "viseme_U": {
+   "files": 122,
+   "greatestByte": 255,
+   "framesAt128OrOver": 619,
+   "framesAt255": 6,
+   "greatestJawByteWhileAt128OrOver": 71,
+   "at": [
+    "A5.13",
+    9
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.2784,
+   "thatJawTimesTheScale": 0.1726
+  },
+  "viseme_aa": {
+   "files": 157,
+   "greatestByte": 255,
+   "framesAt128OrOver": 1807,
+   "framesAt255": 22,
+   "greatestJawByteWhileAt128OrOver": 43,
+   "at": [
+    "A10.22",
+    63
+   ],
+   "greatest": 1.0,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.1686,
+   "thatJawTimesTheScale": 0.1045
+  },
+  "viseme_kk": {
+   "files": 108,
+   "greatestByte": 217,
+   "framesAt128OrOver": 531,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "A9.05",
+    24
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  },
+  "viseme_nn": {
+   "files": 148,
+   "greatestByte": 217,
+   "framesAt128OrOver": 1619,
+   "framesAt255": 0,
+   "greatestJawByteWhileAt128OrOver": 87,
+   "at": [
+    "A11.04",
+    77
+   ],
+   "greatest": 0.851,
+   "greatestJawOfTheFileWhileAt128OrOver": 0.3412,
+   "thatJawTimesTheScale": 0.2115
+  }
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}
