@@ -1,0 +1,21 @@
+b6996.y.0743e0b4.s3.s1987.txt: 2 ticks, steps {5: 2}; top ups 2: 3 to 3 highest step 5; 1987 to 1987 highest step 5
+b7041.c.s3.Vince.film.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 28624 to 28647 highest step 5
+b7051.c.s3.Vince.film.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 28624 to 28647 highest step 5
+b7107/steps.vince.py: 0 ticks, steps {}; top ups 0: 
+d.37c5b713.s1987.Vince.ante.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+d.37c5b713.s1987.Vince.call.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+d.37c5b713.s3.Vince.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 28624 to 28647 highest step 5
+f.37c5b713.s1987.Vince.ante.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+f.37c5b713.s1987.Vince.call.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+g.37c5b713.s1987.Vince.ante.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+g.37c5b713.s1987.Vince.call.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+h.37c5b713.s1987.Vince.ante.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+h.37c5b713.s1987.Vince.call.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+h.37c5b713.s1987.VinceAnte.topup.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+h.37c5b713.s1987.VinceCall.topup.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+n.0743e0b4.s3.Vince.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 28624 to 28647 highest step 5
+r2.058b0574.s1987.Vince.ante.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 68312 to 68335 highest step 5
+r2.058b0574.s1987.Vince.call.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 93680 to 93703 highest step 5
+r2.058b0574.s3.Vince.out.txt: 24 ticks, steps {0: 4, 1: 4, 2: 4, 3: 4, 4: 4, 5: 4}; top ups 1: 28624 to 28647 highest step 5
+wristread.3.out.txt: 8 ticks, steps {4: 4, 5: 4}; top ups 1: 28640 to 28647 highest step 5
+files 20; ticks by step over all (a tick counted once a file): {0: 68, 1: 68, 2: 68, 3: 68, 4: 72, 5: 74}; at step 10: 0, at step 11: 0

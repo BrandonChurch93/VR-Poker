@@ -3420,3 +3420,40 @@ FORECAST, written before any of it:
     eye looks down on them. NOT in that sum, said here this time: Vince's own hands, arms and body, the other
     men, the chairs, the things on the table.
 IF a line falls I stop there and mail. A read by file calls no bar MET; nothing is taken off the list.
+
+### 45.31 (B7133 (1)): READING BY FILE, no start: Vince's top up of seed 3 on 0743e0b4. The four forecast lines HELD
+1. the prints (MEASURED, steps.vince.py): 19 files hold the words (forecast 5 to 25: HELD). Three top ups of Vince's
+   are in them, each 24 ticks, steps 0 to 5 of his clip, four ticks a step: seed 3, ticks 28,624 to 28,647 (on
+   0743e0b4, 37c5b713, 058b0574 and the two film prints); seed 1987, ticks 68,312 to 68,335 and 93,680 to 93,703
+   (on 37c5b713 and 058b0574). No step over 5 is drawn.
+2. on 0743e0b4 seed 3 (BY FILE, n.0743e0b4.s3.Vince.txt and its row print): the 12 ticks 28,628 to 28,639 are his
+   clip's steps 1, 2 and 3 whole (HELD). On them: wrist 661.0 / 670.9 / 685.9 mm from the middle and +85.4 /
+   +99.4 / +114.5 mm against the felt's top (740.0); points inside 600 mm and under the top there 6 / 77 / 26 of
+   229, deepest 3.7 / 15.0 / 12.3 mm; between the built skins 0 / 75 / 6 (deepest 14.6 and 6.6 mm rough, 14.8 and
+   7.4 film).
+3. the rise (BY SUM, riseV.py): with the hand higher by more than 3.7 / 15.0 / 12.3 mm on steps 1 / 2 / 3 no
+   point is under the top there, nor between the built skins (their depths are the smaller). The wrist's steps
+   then: 53.4, 56.0, 50.8 and 47.4 mm into ticks 28,628, 28,632, 28,636 and 28,640 (as drawn 52.4, 51.9, 51.6,
+   49.9); the most 56.0 against 60. Second road, from the printed places and not the printed parts: 53.4, 56.1,
+   50.8, 47.4. HELD. That is a sum on a hand moved as one piece; no pose was made and no clip changed.
+4. the eyes (BY SUM, tick 28,632; the same skins and the same lean box as 45.25; 29 places for the 77 listed
+   points, r 529.9 to 558.4 mm, y 737.0 to 751.7 mm): the seat's own eye sees 3 of 29 on rough and 2 of 29 on
+   film (forecast 0 to 6: HELD). Every eye of the box sees the same: 2 to 3 on rough (2,805 eyes at 50 mm; 432
+   at 100 mm), 2 on film (432 eyes). The places seen are the ones that lie OVER the built rail's skin on their
+   plumb line: (-533.9, 751.4, 14.7) and (-530.6, 751.7, 39.7) mm, 0.7 to 1.7 mm over it and 0.6 and 0.3 mm
+   under 752.0; and on rough one more that touches it, (-542.2, 751.2, 25.9), 0.0 mm under. The 26 (rough) or
+   27 (film) places under the built skin are seen from no eye of the box. Second road (signed volumes): seat
+   3 and 2; two far corners of the box 3 and 2. NOT in the sum: Vince's own hands, arms and body, the other
+   men, the chairs, the things on the table.
+SO for Vince: what a seated eye can meet is 2 or 3 pad places within 1.7 mm of the rail's top, in the open; the
+rest is under the rail's skin. The list's line stays as it is: found, not mended. A read by file calls no bar MET.
+
+### 45.32 (B7133 (2)): MY HOLDING on Donnie's line of the list, three lines
+1. KEEP AS FOUND, and pass the note of 45.25 (3) to the men's builder as STATED for the day he next opens that
+   clip; ask no mend now and make no further read.
+2. WHY: by sum no eye of a seated lean meets the places (0 of 2,805 and 0 of 432), the nearest that does is
+   559.2 mm off and inside the table, the seat's still hides the place behind his card hand, and no row of
+   record counts it; a mend is his clip's steps 1 to 3 by 20.7 to 84.4 mm out or 23.4 to 124.8 mm up, with the
+   steps before and after to redo against the 60 mm, in files that are his.
+3. WHAT WOULD CHANGE IT: a player's head outside my box. My box is STATED by me and the headset is UNKNOWN; a
+   head-reach box from whoever holds the headset is the one read I would ask for, and it is not mine to make.

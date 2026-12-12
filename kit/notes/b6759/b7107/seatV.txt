@@ -1,0 +1,7 @@
+  rough SEEN: ring (-542.2, 751.2, 25.9) mm, r 542.9, listed 1 times; topmost skin on its plumb line 751.2 mm: the place is 0.0 mm under it; 0.8 mm under 752
+  rough SEEN: ring (-533.9, 751.4, 14.7) mm, r 534.1, listed 1 times; topmost skin on its plumb line 750.5 mm: the place is 0.9 mm over it; 0.6 mm under 752
+  rough SEEN: little (-530.6, 751.7, 39.7) mm, r 532.1, listed 1 times; topmost skin on its plumb line 750.0 mm: the place is 1.7 mm over it; 0.3 mm under 752
+rough: the seat's eye sees 3 of 29 places (3 of 77 listed points)
+  film SEEN: ring (-533.9, 751.4, 14.7) mm, r 534.1, listed 1 times; topmost skin on its plumb line 750.7 mm: the place is 0.7 mm over it; 0.6 mm under 752
+  film SEEN: little (-530.6, 751.7, 39.7) mm, r 532.1, listed 1 times; topmost skin on its plumb line 750.5 mm: the place is 1.2 mm over it; 0.3 mm under 752
+film: the seat's eye sees 2 of 29 places (2 of 77 listed points)

@@ -1,0 +1,3 @@
+film: 432 eyes; one eye sees 2 to 2 of 29 places; seen from any eye: 2 places
+   (-533.9, 751.4, 14.7) mm, r 534.1: 0.7 mm over the topmost skin on its plumb line (750.7)
+   (-530.6, 751.7, 39.7) mm, r 532.1: 1.2 mm over the topmost skin on its plumb line (750.5)

@@ -1,0 +1,7 @@
+into 28624: as drawn 5.0 mm; with the rise (0.0 then 0.0): 5.0 mm by the parts, 5.1 mm by the places; wrist 656.9 from the middle, +73.0 against 740
+into 28628: as drawn 52.4 mm; with the rise (0.0 then 3.7): 53.4 mm by the parts, 53.4 mm by the places; wrist 661.0 from the middle, +85.4 against 740
+into 28632: as drawn 51.9 mm; with the rise (3.7 then 15.0): 56.0 mm by the parts, 56.1 mm by the places; wrist 670.9 from the middle, +99.4 against 740
+into 28636: as drawn 51.6 mm; with the rise (15.0 then 12.3): 50.8 mm by the parts, 50.8 mm by the places; wrist 685.9 from the middle, +114.5 against 740
+into 28640: as drawn 49.9 mm; with the rise (12.3 then 0.0): 47.4 mm by the parts, 47.4 mm by the places; wrist 705.3 from the middle, +130.4 against 740
+into 28644: as drawn 44.5 mm; with the rise (0.0 then 0.0): 44.6 mm by the parts, 44.6 mm by the places; wrist 723.1 from the middle, +143.3 against 740
+into 28648: as drawn 54.2 mm; with the rise (0.0 then 0.0): 54.1 mm by the parts, 54.2 mm by the places; wrist 673.2 from the middle, +136.8 against 740

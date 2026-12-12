@@ -1,0 +1,4 @@
+rough: 432 eyes; one eye sees 2 to 3 of 29 places; seen from any eye: 3 places
+   (-542.2, 751.2, 25.9) mm, r 542.9: 0.0 mm under the topmost skin on its plumb line (751.2)
+   (-533.9, 751.4, 14.7) mm, r 534.1: 0.9 mm over the topmost skin on its plumb line (750.5)
+   (-530.6, 751.7, 39.7) mm, r 532.1: 1.7 mm over the topmost skin on its plumb line (750.0)
