@@ -5247,6 +5247,89 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     landed.json, whose laughPeak is the older face too (jawOpen
     0.5, mouthUpperUp 0.0). None is at the join's face.
 - Tally: 816 cells, 185 not held, 5 not judged.
+234. Added 9:37 AM MT Dec 12: by file, no start: what the join's
+  tests/faces.laugh-shapes.test.ts asks of the laugh's face.
+  What the join's tests/faces.laugh-shapes.test.ts asks of the
+  laugh's face, and whether any bar on the shaded normal stands
+  in the join's tests. BY FILE, NO START, NO FORECAST; no cell
+  is counted. The join's tree /tmp/w/j3 (0743e0b4e) read only;
+  the file is 249 lines, last changed at 8f02ff39a (`git log`).
+  - (1) IT LAYS A FACE, by faceAt, way (a) of item 227 (the
+    sound laugh): lines 23 to 49 push a row F1.03 of what
+    "sound" from tick 100 and hand faceAt a MADE record
+    (seconds 4.0; one burst 0.2 to 1.5; level30 120 values of
+    -8) at tick 124. tickHz is 60 (config/showcase.json line
+    640), so tick 124 is 0.4 s into the row. By laugh-sound.ts
+    lines 87 to 120 (attack 0.035 s; the hold's way in 0.08 s;
+    the level at its own peak) the jaw is 1 and the hold is 1
+    there: the WHOLE join's face of way (a). No frame of any
+    file and no spoken line is laid.
+  - (2) WHAT IT ASKS OF DONNIE, film and rough, all `it` (none
+    `it.fails`): both eyes' ratio 0.495 to 0.695, lower rise at
+    least 0.17, upper drop at most 0.27, lower at least upper;
+    the mouth's opening at least 0.295 IOD and the lip gap at
+    least 0.326 IOD (lines 149 to 167); the opening's shape at
+    most 1.15 in the laugh and the smile (lines 192 to 209);
+    the brows R 0.0653 to 0.1053 and L 0.0456 to 0.0856 IOD
+    (lines 213 to 222).
+  - (3) IT READS POSITIONS ONLY: deformMesh
+    (tests/faces.sheet-reader.ts lines 232 to 242) adds each
+    shape's position row times its weight to the base. The
+    word "normal" stands in no line of faces.sheet-reader.ts
+    (702 lines; `rg -n -i normal`, 0 lines) and in no line of
+    this test. The heads it reads are
+    public/assets/men/donnie-head.film.glb and .rough.glb.
+  - (4) A BAR ON THE SHADED NORMAL, SOUGHT in the join's
+    tests/ by `rg -l -i` for "morphnormal",
+    "morphAttributes.normal", "targets.*NORMAL", "laughPeak",
+    "shaded normal": 2 files, both Sal's:
+    head.sal-b3384-undereye-ridges.test.ts (his film's smile
+    and cheekSquint pairs carry NORMAL targets) and
+    page.b4045-reloadparts.test.ts (a comment). None names
+    Donnie. NOT READ one by one: the 110 files of tests/ that
+    hold the word "normal" in any sense.
+  So, by the files: the join's own laugh test lays the whole
+  join's face (way (a)) and would read any head whose POINTS
+  moved, on both tiers; it reads nothing of a shape's normal
+  rows. By this search no bar on Donnie's shaded normal stands
+  in the join's tests; the bar is his folder's shapes.test.mjs
+  alone, at the older face (item 233). This is a reading of
+  WHERE, not of why. No cause supposed. Nothing MET; no set
+  picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
+235. Added 9:37 AM MT Dec 12: B7063 (4), on paper, not granted.
+  B7063 (4), ON PAPER, NOT GRANTED, four lines. BY FILE and by
+  my own records; no start; no cell is counted.
+  - (a) A record at the join's face on the HEADS OF RECORD
+    stands already in my folder: item 218's two (film ecafd11e
+    28.0; rough 0ede6f9a 32.77), made by ONE start of his
+    reader shape_normals.py (read OJ, 8:23 to 8:23 AM, 3 calls,
+    3 files under 2 kB each). 0 new starts. To stand as HIS
+    record (the 2 laugh rows of the 4 in
+    shape_normals_at_the_laugh_and_the_blink.json; the blink's
+    2 are not turned by the join's face) is his file and the
+    lead's word, not mine.
+  - (b) A record at the join's face on a head HOLDING ROWS
+    wants a head file, and none is made. It would take a make
+    first (NOT GRANTED; the heads of record are 9.9 MB film and
+    3.6 MB rough; /dev/shm has 324 MB free) and then ONE start
+    of his reader, film and rough, 2 rows, under a minute by
+    read OJ's clock, 2 records under 2 kB; forecast first.
+  - (c) Items 230, 231 for the rows: a read at the WHOLE join's
+    face speaks for 11 of his 189 rows (9 sound and cue rows at
+    the record's peak level; C4.05 and C6.04 at a wordless
+    start's crests). On those 9 the page lays way (a), not the
+    files' frames (1,821 of 2,551), so reads OL and OP (the
+    files) speak for the 10 silent files' 730 frames only; read
+    OK (8 faces of way (a)) is the nearer one for the 9.
+  - (d) Items 231 to 234: on a spoken row with no record the
+    laugh lays squint and brows only and the mouth is the
+    file's, so a read of the laugh there is a read of the
+    line's own frames (43 files hold laugh beats). The bar's
+    test reads none of these (one older face, four rows); the
+    join's test reads way (a)'s whole face, positions only.
+  Nothing here is asked for: no start, no make, no pick.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

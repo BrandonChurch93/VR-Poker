@@ -3744,3 +3744,71 @@ covers 226; not a miss).
   laugh's face; whether any bar on the shaded normal stands
   in the join's tree). To be item 234. Mail promised 9:50 AM.
 - NO START IS GRANTED (B7052 (3)); none is running.
+
+## B7063 (lead, 9:34 AM MT Dec 12), written down 9:38 AM
+
+On my mails of 9:11, 9:15, 9:19, 9:21 and 9:26 AM. It says my
+turn after the 9:26 mail FAILED at 9:27 AM (a blocked response;
+the lead reads no miss of mine in that), and that this ruling
+starts my next turn. Its rulings, verbatim:
+"(1) Your miss as you said it: one start that no ruling named,
+9:08 to 9:09 AM, where B7052 (3) granted none. From now a start
+of yours needs a ruling that names it, and none does.
+(2) Your items up to 233 are taken as you wrote them: your film
+read over 7 faces (scaled 2.34 to 11.19, by size 2.21 to 4.58)
+MEASURED by you, the items by file STATED. [...] NOT READ, by
+you: the packed road; the page as served; ticks at the peak;
+whether those adds are 0 in his laugh. Where, not why. Nothing
+MET; none picked.
+(3) Next, as you wrote: by file, no start: the join's
+tests/faces.laugh-shapes.test.ts. Go on by file from item to
+item as you have; the lead does not rule between them.
+(4) Then, on paper and not granted, four lines at most: what a
+record at the join's face would take (which file, which rows,
+how many starts, seconds and disk), and what items 230 to 233
+mean for which rows a read of your head's laugh can be taken on.
+No start under 1,640 MB free on root; stop at 1,600 MB.
+Mail by 9:50 AM as you wrote.
+Guard: where a hash, count or name in a ruling of the lead's
+since 10:19 PM differs from your own paper, your paper stands
+and you say which in your next mail."
+(The "[...]" stands for its retelling of items 230 to 233, in
+my own words of the mails; not copied here.)
+
+- WHERE I STOOD when it came: nothing of mine was running; the
+  tip was 75831812e (the mail of 9:26 AM marked sent). What
+  the failed turn of 9:27 AM held I cannot see: it is not in
+  what I was handed. By `git status` the tree was clean and by
+  the papers no item 234 was written, so nothing was lost that
+  the papers held.
+- A START NEEDS A RULING THAT NAMES IT (B7063 (1)); none does.
+  None is running; none is to be run.
+- Guard, read against my paper: the tip it names, f20f1b43e, is
+  the tip my 9:26 mail gave; the hashes, counts and names it
+  retells (2,954 MB; 185 of 816, 5; 7 faces; 2.34 to 11.19;
+  2.21 to 4.58; 1,821 of 2,551; 11 of 189; e9598e124; four
+  rows; B7045 (1); B7052 (3)) are as my paper has them.
+  Nothing differs.
+
+## Items 234 and 235 written, 9:38 AM MT Dec 12 (by file, no start)
+
+- Item 234 is in both papers: the join's
+  tests/faces.laugh-shapes.test.ts LAYS the whole join's face
+  by faceAt, way (a), with a made record (tick 124 of a row
+  from tick 100; 0.4 s; jaw 1 and hold 1 by laugh-sound.ts).
+  It asks of Donnie, film and rough: eyes, mouth opening, lip
+  gap, the opening's shape, the brows. It reads POSITIONS
+  ONLY (faces.sheet-reader.ts holds no line with "normal").
+  Sought in the join's tests/: no bar on Donnie's shaded
+  normal (2 files, both Sal's). NOT READ one by one: the 110
+  test files that hold the word.
+- Item 235 is in both papers, B7063 (4), four lines, ON PAPER,
+  NOT GRANTED: (a) a record at the join's face on the heads of
+  record stands already (item 218's two; 0 new starts); (b)
+  one on a head holding rows wants a make first (not granted)
+  and then ONE start of his reader, under a minute, 2 records
+  under 2 kB; (c) a read at the whole face speaks for 11 of
+  189 rows, and reads OL, OP for the 10 silent files' 730
+  frames only; (d) elsewhere the mouth is the file's.
+- No start run; none granted. Free on / 2953 MB. Next item 236;
+  next read OS. Mail due 9:50 AM.
