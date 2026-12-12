@@ -3366,3 +3366,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - LESSON: before a forecast says "his records hold none", seek
   his records (rg for the reader's name in json outside my
   folder) AND my own older paper (rg the face's weights).
+
+## Note of 8:27 AM MT Dec 12
+
+- Mail of 8:26 AM sent (read OJ, item 218, the two misses, the
+  faces by file). Next mail 8:52 AM. No start is running. Last
+  item 218; next 219; next read OK. Tally 766 cells, 175 not
+  held, 5 not judged.

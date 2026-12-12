@@ -904,3 +904,5 @@ His reader, NOT FITTED, files b6437/b6945_his_reader_shape_normals_*: the join's
 Which face the bar means: yours.
 Why: NOT READ. Nothing MET. Item 218.
 Next: forecast, one start. Mail 8:52 AM.
+
+SENT 8:26 AM MT Dec 12 (the words above, 149 by wc -w).
