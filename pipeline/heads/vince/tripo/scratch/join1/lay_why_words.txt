@@ -1,0 +1,24 @@
+lay_why_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE READ BY FILE granted by the lead's B6919 (1). Clock read 3:10:02 AM
+MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool (lay_why.py) exists. No make, no
+draw, no test run; one process; nothing is written but the print.
+WHAT IS READ: the standing film and rough files; the stick laid as rows_turn.py lays it and moved by s along the same unit a file
+as its sum A (found again by the tool at s = 0 and printed), s = 0.0 to 2.0 mm by 0.1 mm (21 steps); row 719's four faces by their
+source (FACES.rest, scowl, sideEye, smile of presets.json): 168 reads. For each read: the places along the stick nearest the upper
+and the lower lip's showing skin; the first place the row reads past the lips (8 places past the farther of the two); the place
+where the middle line comes nearest any skin from there on, and whether that place is the first place read; the triangle that
+carries that least, by its three rows, and its kind (the lower lip's showing skin; the upper lip's showing skin; skin with 1, 2 or 3
+corners behind the lips; other skin); how many places on from the first place read lie under one radius from skin, and the place
+from which the line stays one radius clear to the outer end.
+CONTROLS, bars written here before any number: at s = 0 row 719 (scowl, sideEye, smile) within 0.01 mm of the kept log and at the
+same places, FACES.rest past the lips within 0.01 mm of my table (film -0.69, rough -0.71); at every step and face the clearance
+past the lips within 0.006 mm of the pushed rows_turn_lay.print.txt (commit 8cf128e1) and at the same place. If a control falls the
+tool prints NOT NAMED for that file.
+BOUND: forecast 45 s, bound 65 s; the tool ends itself at its bound. (B6919 (4): a start that ends by its bound alone may go once
+more at 1.5 times the bound: 97 s.)
+THE FORECAST (by text; not reworded after):
+ Y1 the controls hold on both files.
+ Y2 in at least 150 of the 168 reads the triangle that carries the least is of the lower lip's showing skin.
+ Y3 in at least 150 of the 168 reads the place of the least is the first place read.
+ Y4 in every read the line stays one radius clear to the outer end from a place no more than 3.0 mm past the first place read.
+ Y5 the read ends under 45 s, peak under 800 MB, 0 MB of root.
+No stick is made; no row is called MET by a read; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
