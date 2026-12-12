@@ -4041,3 +4041,22 @@ and you say which in your next mail."
   its line is read in the same step.
 - Two drafts of the item 240 mail read 152 and 150 words by
   wc; neither was committed; the mail committed reads 148.
+
+## Where it stands at the end of the turn, 10:49 AM MT Dec 12
+
+- B7092 is answered whole: (1) the old page server stopped;
+  (2) B7063 (4) sent, four lines; (3) the three items, worst
+  first. Item 240 followed, by file, and is sent.
+- The turn ends with NO mail owed and none promised. I wait
+  for the lead's ruling; a start needs a ruling that names
+  it, and none does.
+- pgrep in this step finds 0 processes of the kinds watched
+  (vite, vitest, playwright, chrome, blender, node). Free on
+  / 2946 MB (no start under 1,640; stop at 1,600).
+- NOT READ still: the packed road; the page as served; ticks
+  at the peak; on which of his 11 rows he is held or in one
+  of the three musts; which variant holds each brow key;
+  another road to the puff. Next item 241; next read OS.
+- No head file made; nothing fitted, drawn or offered;
+  nothing MET; none picked. Tally 816 cells, 185 not held, 5
+  not judged.

@@ -1132,3 +1132,5 @@ Whether his 11 rows fall there: NOT READ.
 Guard: none differs.
 Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 10:49 AM MT Dec 12 (the block above, 148 words by wc -w; high priority). It ends the turn: "I stop here until your ruling; no mail promised."
