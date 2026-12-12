@@ -7945,3 +7945,16 @@ Both pairs laid, by whose rows:
   add 0.51, the two together add 5.66. Why: NOT READ; no cause
   supposed. Nothing MET.
 - Tally: 513 cells, 121 not held, 4 not judged.
+
+### Forecast MD, written 12:04 AM MT Dec 12, before the run
+
+By sum on paper, film ecafd11e NOT FITTED, reader 45b5fd76c not
+changed: the frown pair at 156 with the noseSneer pair laid at 25
+and at 49 (98 stands in read LH, 0 in read LF), with no rows and
+with rows on all four. NO head file made, no draw.
+
+- MD1 (a GUESS): with rows on all four the mean off rises at each
+  step of the noseSneer pair's weight: 0, 25, 49, 98.
+- MD2 (a GUESS): at 25 the rows on all four still read under no
+  rows.
+No cause supposed.
