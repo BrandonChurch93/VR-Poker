@@ -3850,3 +3850,15 @@ not fit under 10,000,000 B beside the scratch's rows at any of
 the three thresholds. A sum on paper; nothing made; it calls
 nothing MET; the bar is not mine to move and I ask nothing of
 it.
+
+## WRONG WORD 54, set right (6:22 PM MT): the 3,442 B are not all words
+
+Above I wrote that the scratch's new accessors' own words "came
+to 3,442 B". I had only subtracted (47,444 less 44,002); I had
+not read the two files' chunks. Read now, by a line of my own,
+NOT a committed reader, on ecafd11e and the scratch 13409779:
+the JSON chunk grew 3,416 B (52,424 to 55,840); the binary
+chunk grew 44,028 B (9,857,324 to 9,901,352), which is the
+44,002 B of rows and 26 B more (padding, by its size; not read
+byte by byte). 3,416 and 44,028 make the 47,444. So the words
+are 3,416 B, not 3,442. The table's cells do not change.
