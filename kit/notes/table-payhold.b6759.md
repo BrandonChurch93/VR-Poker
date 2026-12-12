@@ -1810,3 +1810,48 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
     37c5b713 they are Donnie.16, .17, .19, .20 and ride his hold from 38,928.
   - The lines "ZZW" of the two prints are not one (815 against 683 lines).
 - Nothing is called MET. The lead passes the 11.4 mm to the men's builder; I send him nothing.
+
+### 38.3 (2): the cast of the second table's trial (a) by my own tool, RULE IN WORDS and FORECAST, pushed before the start
+- What is cast: his result b6929.1.result.txt (his stills commit 9cd42513), on his scratch commit
+  3bb48983e99a15f6be28fe35f3eae66bbf65a757 (one commit on 0743e0b4; src/scenes/table/draw.ts alone), seed 2,
+  rough tier, Donnie's first way down and first way up. His numbers (STATED by him): joints through a card on
+  the way 4 down and 0 up; the palm on the way 0 and 0; the largest step of a card 59.720 mm (card.31, tick
+  4,699, the way up), 58.593 mm on the way down.
+- My tool: the probe kit/notes/b6759/zz_castjoint.test.ts.txt, written by me for this cast; runner
+  kit/notes/b6759/k.sh.txt. I read his probe and reader for the RULE only; no line of his is run. The rule in
+  words, as I take it from his files:
+  1. A way: the first tick S of the night on which the world's share (fanUpOf) of a card of Donnie's changes to
+     a value over 0 and under 1; falling is his first way down, rising his first way up. Read: the 21 ticks
+     S - 7 to S + 13.
+  2. A part: the first and the second joint of each of the five fingers of his left hand (bones <finger>_1_L,
+     <finger>_2_L) and the palm (hand_L). A part's skin: every vertex its bone holds by half or more.
+  3. THROUGH a card: of the part's skin points whose foot on the card's plane is inside the card's outline, one
+     or more stand before the card's solid and one or more behind. Against every card drawn with its middle
+     within 300 mm of his left hold. Depth: the lesser of the two sides' farthest.
+  4. IN HIS HAND: a tick on which one or more cards of his are within 400 mm of his hold and each has the share
+     1.000. ON THE WAY: every other tick of the 21.
+  5. A card's step: its drawn middle against the tick before.
+- Where my road is another than his (so that a like number is a cast and not a copy):
+  (i) I draw EVERY tick from 1 to the later S + 13 (as the page and tests/table.fansteps do); he draws from
+      S - 70. (ii) A skin point's place by three's own SkinnedMesh.getVertexPosition; he sums the bones by hand.
+  (iii) The skin from the meshes under Donnie's own root; he picks the skeleton nearest the hold in the whole
+      scene. (iv) The card's box from the mesh's vertices, and the point against the card in the room (the card's
+      middle and three unit axes); he goes through the inverse of the card's matrix. (v) The scene is built as my
+      tests/table.fansteps builds it. The sums are made in the probe; the second road is a count of the raw
+      lines by awk.
+- ONE start on 3bb48983e99a15f6be28fe35f3eae66bbf65a757, the one untracked probe: forecast exit 0, 1 passed,
+  32 s, bound 40 s (6 in 10 inside the bound: the probe has never run, and 5,978 ticks are drawn). No type
+  check is started (not asked). Root 0 MB.
+- Forecast of the reading:
+  (a) the ways: up S 4,699 (card.8, 0.000 to 0.111), down S 5,965 (card.31, 1.000 to 0.889) (9 in 10);
+  (b) joints through a card on the way: down 4, all on tick 5,965 with card.8: ring1, ring2, pinky1, pinky2
+      (7 in 10); up 0 (8 in 10);
+  (c) the depths 7.347 mm (ring) and 4.089 mm (pinky) to the third place (6 in 10; within 0.01 mm 8 in 10);
+  (d) the palm through a card on the way: 0 down, 0 up (8 in 10);
+  (e) the largest step of a card of his in the 42 ticks: 59.720 mm at 4,699, card.31 (7 in 10); on the way
+      down 58.593 mm (6 in 10: mine is the largest of ALL his cards, card.8 on its path among them if it still
+      has his seat); 0 steps over 60 mm (8 in 10).
+- CAST is said of a line only where my number is his. A line that reads otherwise is said first with both
+  numbers; the line of work stops and I mail. If the start ends by its bound alone it goes once more at 60 s and
+  I say so. A probe that fails by its own fault (an error of mine in it) is said as that, not as a reading.
+  Nothing is called MET; nothing is named, offered or laid.

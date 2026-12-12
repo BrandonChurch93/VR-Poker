@@ -1,0 +1,253 @@
+// zz_castjoint: a reading tool of table_builder_twenty's (the lead's B6941 (2)): the cast of the second table's
+// trial (a) by my own code. Untracked; copied in for one start and taken out after. No bar is read.
+// The scene is built as my tests/table.fansteps.test.ts builds it (the three built men and the table, rough tier).
+// PASS A, nothing drawn: the night (night.first, seed ZZ_SEED, the list read) is stepped until Donnie's first WAY
+//  DOWN and first WAY UP are found: the first tick S on which the world's share (fanUpOf) of a card of his changes
+//  to a value over 0 and under 1, falling (down) or rising (up).
+// PASS B, a second night of the same seed: EVERY tick from 1 to the later S + 13 is drawn (the page's road; the
+//  second table's probe draws from S - 70). On the 21 ticks S - 7 to S + 13 of each way:
+//  - the cards as drawn: each row of the one mesh "every card"; a card's middle is the middle of the mesh's box
+//    (from its vertices) carried by the row's matrix; its step is the middle's distance from the tick before;
+//  - the parts of his left hand: for each finger its first and second joint (<finger>_1_L, <finger>_2_L) and the
+//    palm (hand_L); a part's skin is every vertex that bone holds by half or more of its weight; a skin point's
+//    place is three's own (SkinnedMesh.getVertexPosition after skeleton.update, then the mesh's world matrix);
+//  - THROUGH: of a part's skin points whose foot on the card's plane is inside the card's outline, one or more
+//    stand before the card's solid and one or more behind it. Read against every card drawn with its middle
+//    within 300 mm of his left hold. The depth is the lesser of the two sides' farthest;
+//  - a tick is IN HIS HAND where one or more cards of his are within 400 mm of his hold and each of them has the
+//    share 1.000 (to three places); every other tick is ON THE WAY.
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { fanUpOf } from "../src/scenes/table/cards";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const SEED = Number(process.env.ZZ_SEED ?? 2);
+const MAN = "Donnie";
+const NEAR_M = 0.3;
+const HIS_M = 0.4;
+const FINGERS = ["thumb", "index", "middle", "ring", "pinky"];
+const PARTS: [string, string][] = [...FINGERS.flatMap((f) => [[`${f}1`, `${f}_1_L`], [`${f}2`, `${f}_2_L`]] as [string, string][]), ["palm", "hand_L"]];
+
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  return {
+    cards: every! as THREE.InstancedMesh,
+    scene3: stage.scene as THREE.Scene,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+describe("zz cast joint", () => {
+  it("prints Donnie's two first ways", async () => {
+    const t0 = Date.now();
+    const secs = () => ((Date.now() - t0) / 1000).toFixed(1);
+    const f3 = (n: number) => n.toFixed(3);
+    const read = await readTheList();
+    console.log(`ZZK LIST ${String(read.said).slice(0, 60)}`);
+    const scene = await sceneOf();
+    try {
+      console.log(`ZZK BUILT after ${secs()} s`);
+      // PASS A
+      const ways: { dir: "down" | "up"; S: number; card: string; from: number; to: number }[] = [];
+      {
+        const a = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+        const w = a.engine.world as World;
+        const was = new Map<string, number>();
+        while (!w.game.over && w.tick < 60000 && ways.length < 2) {
+          a.engine.step(1);
+          for (const t of w.things.list) {
+            if (!t || t.kind !== "card") continue;
+            if (t.data?.seat !== MAN) {
+              was.delete(t.id);
+              continue;
+            }
+            const up = fanUpOf(t), b = was.get(t.id);
+            was.set(t.id, up);
+            if (b === undefined || up === b || !(up > 0 && up < 1)) continue;
+            const dir = up < b ? "down" : "up";
+            if (!ways.some((x) => x.dir === dir)) ways.push({ dir, S: w.tick, card: t.id, from: b, to: up });
+          }
+        }
+        console.log(`ZZK PASS A went to tick ${w.tick}, over ${String(w.game.over)}, after ${secs()} s`);
+        for (const x of ways) console.log(`ZZK WAY ${MAN} ${x.dir} S ${x.S} ${x.card} share ${f3(x.from)} to ${f3(x.to)}; read ${x.S - 7} to ${x.S + 13}`);
+      }
+      if (ways.length !== 2) throw new Error("two ways were not found");
+      // The card's box from the mesh's own vertices.
+      const cm = scene.cards;
+      const pos = cm.geometry.getAttribute("position");
+      const lo = [Infinity, Infinity, Infinity], hi = [-Infinity, -Infinity, -Infinity];
+      for (let i = 0; i < pos.count; i++) for (let k = 0; k < 3; k++) { const x = pos.getComponent(i, k); if (x < lo[k]!) lo[k] = x; if (x > hi[k]!) hi[k] = x; }
+      const size = [0, 1, 2].map((k) => hi[k]! - lo[k]!), midL = new THREE.Vector3(...[0, 1, 2].map((k) => (hi[k]! + lo[k]!) / 2));
+      const thin = size.indexOf(Math.min(...size));
+      const flat = [0, 1, 2].filter((k) => k !== thin);
+      console.log(`ZZK CARD box mm ${size.map((x) => f3(x * 1000)).join(" ")}; middle mm ${midL.toArray().map((x) => f3(x * 1000)).join(" ")}; thin axis ${thin}; rows ${cm.count}`);
+      // Donnie's left hold and his parts' skin.
+      const man = builtDonnieState().man! as unknown as { root: THREE.Object3D; body: { holds: { L: THREE.Object3D } } };
+      const holdO = man.body.holds.L;
+      const skins = new Map<string, { s: THREE.SkinnedMesh; i: number }[]>();
+      const meshes: THREE.SkinnedMesh[] = [];
+      man.root.traverse((o) => { if ((o as THREE.SkinnedMesh).isSkinnedMesh) meshes.push(o as THREE.SkinnedMesh); });
+      for (const [part, boneName] of PARTS) {
+        const list: { s: THREE.SkinnedMesh; i: number }[] = [];
+        for (const s of meshes) {
+          const bi = s.skeleton.bones.findIndex((b) => b.name === boneName);
+          if (bi < 0) continue;
+          const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight");
+          for (let i = 0; i < si.count; i++) {
+            let on = 0, all = 0;
+            for (let k = 0; k < 4; k++) { const x = sw.getComponent(i, k); all += x; if (si.getComponent(i, k) === bi) on += x; }
+            if (all > 0 && on / all >= 0.5) list.push({ s, i });
+          }
+        }
+        skins.set(part, list);
+      }
+      console.log(`ZZK SKIN ${meshes.length} skinned meshes under his root; points: ${PARTS.map(([p]) => `${p} ${skins.get(p)!.length}`).join(", ")}`);
+      // PASS B
+      const last = Math.max(...ways.map((x) => x.S)) + 13;
+      const n = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+      const world = n.engine.world as World;
+      const before = new Map<string, THREE.Vector3>();
+      const M = new THREE.Matrix4(), col = [new THREE.Vector3(), new THREE.Vector3(), new THREE.Vector3()];
+      const hold = new THREE.Vector3(), rel = new THREE.Vector3();
+      const sum = new Map<string, { jw: string[]; jh: string[]; pw: string[]; ph: string[]; step: { mm: number; at: number; card: string }; over: number; way: number; hand: number; shear: number }>();
+      for (const x of ways) sum.set(x.dir, { jw: [], jh: [], pw: [], ph: [], step: { mm: 0, at: 0, card: "none" }, over: 0, way: 0, hand: 0, shear: 0 });
+      let drawn = 0;
+      while (world.tick < last && !world.game.over) {
+        n.engine.step(1);
+        const T = world.tick;
+        scene.draw(world, SEED);
+        drawn += 1;
+        const open = ways.filter((x) => T >= x.S - 8 && T <= x.S + 13);
+        if (!open.length) continue;
+        scene.scene3.updateMatrixWorld(true);
+        const rows = cm.userData.rows as string[];
+        type C = { id: string; p: THREE.Vector3; u: THREE.Vector3[]; h: number[]; seat: string; up: number };
+        const all: C[] = [];
+        for (let r = 0; r < cm.count; r++) {
+          cm.getMatrixAt(r, M);
+          M.premultiply(cm.matrixWorld);
+          if (!(Math.abs(M.determinant()) > 1e-12)) continue;
+          const u = [0, 1, 2].map((k) => col[k]!.setFromMatrixColumn(M, k).clone());
+          const len = u.map((x) => x.length());
+          u.forEach((x, k) => x.multiplyScalar(1 / len[k]!));
+          const t = world.things.list.find((q) => q && q.id === rows[r]);
+          all.push({ id: String(rows[r]), p: midL.clone().applyMatrix4(M), u, h: [0, 1, 2].map((k) => (size[k]! / 2) * len[k]!), seat: String(t?.data?.seat ?? "-"), up: t ? fanUpOf(t) : NaN });
+        }
+        holdO.getWorldPosition(hold);
+        for (const x of open) {
+          const s = sum.get(x.dir)!;
+          if (T >= x.S - 7) {
+            const his = all.filter((c) => c.seat === MAN);
+            const within = his.filter((c) => c.p.distanceTo(hold) < HIS_M);
+            const inHand = within.length > 0 && within.every((c) => f3(c.up) === "1.000");
+            if (inHand) s.hand += 1; else s.way += 1;
+            const st = world.men[MAN];
+            const near = all.filter((c) => c.p.distanceTo(hold) <= NEAR_M);
+            console.log(`ZZT ${x.dir} ${T} ${inHand ? "in-hand" : "on-the-way"} | ${st.action}.${st.variant} since ${st.actionSince} | hold mm ${hold.toArray().map((q) => (q * 1000).toFixed(1)).join(" ")} | cards drawn ${all.length} near ${near.length} his ${his.length} his-within-400 ${within.length}`);
+            for (const c of his) {
+              const b = before.get(c.id), step = b ? c.p.distanceTo(b) * 1000 : NaN;
+              console.log(`ZZC ${x.dir} ${T} ${c.id} up ${f3(c.up)} step ${f3(step)} toHold ${(c.p.distanceTo(hold) * 1000).toFixed(1)}`);
+              if (step > s.step.mm) s.step = { mm: step, at: T, card: c.id };
+              if (step > 60) s.over += 1;
+            }
+            const seen = new Set<THREE.Skeleton>();
+            for (const [part] of PARTS) {
+              const pts = skins.get(part)!.map((q) => { if (!seen.has(q.s.skeleton)) { q.s.skeleton.update(); seen.add(q.s.skeleton); } return q.s.getVertexPosition(q.i, new THREE.Vector3()).applyMatrix4(q.s.matrixWorld); });
+              for (const c of near) {
+                s.shear = Math.max(s.shear, Math.abs(c.u[0]!.dot(c.u[1]!)), Math.abs(c.u[0]!.dot(c.u[2]!)), Math.abs(c.u[1]!.dot(c.u[2]!)));
+                let nIn = 0, front = 0, back = 0, mF = 0, mB = 0;
+                for (const p of pts) {
+                  rel.copy(p).sub(c.p);
+                  if (Math.abs(rel.dot(c.u[flat[0]!]!)) > c.h[flat[0]!]! || Math.abs(rel.dot(c.u[flat[1]!]!)) > c.h[flat[1]!]!) continue;
+                  nIn += 1;
+                  const d = rel.dot(c.u[thin]!), hm = c.h[thin]!;
+                  if (d > hm) { front += 1; mF = Math.max(mF, d - hm); }
+                  if (d < -hm) { back += 1; mB = Math.max(mB, -d - hm); }
+                }
+                if (!(front > 0 && back > 0)) continue;
+                const depth = Math.min(mF, mB) * 1000;
+                console.log(`ZZJ ${x.dir} ${T} ${inHand ? "in-hand" : "on-the-way"} ${part} ${c.id} seat ${c.seat} in ${nIn} one-side ${front} (${f3(mF * 1000)}) other-side ${back} (${f3(mB * 1000)}) THROUGH depth ${f3(depth)}`);
+                const line = `${T} ${part} ${c.id} ${f3(depth)}`;
+                (part === "palm" ? (inHand ? s.ph : s.pw) : inHand ? s.jh : s.jw).push(line);
+              }
+            }
+          }
+        }
+        for (const c of all) before.set(c.id, c.p.clone());
+      }
+      console.log(`ZZK PASS B went to tick ${world.tick}; ticks drawn ${drawn}; after ${secs()} s`);
+      for (const x of ways) {
+        const s = sum.get(x.dir)!;
+        const deep = (l: string[]) => (l.length ? l.map((q) => Number(q.split(" ")[3])).reduce((a, b) => Math.max(a, b)).toFixed(3) : "none");
+        console.log(`ZZS ${x.dir} S ${x.S}: ticks in hand ${s.hand}, on the way ${s.way}`);
+        console.log(`ZZS ${x.dir} joints through a card ON THE WAY: ${s.jw.length} pairs, deepest ${deep(s.jw)}: ${s.jw.join("; ") || "none"}`);
+        console.log(`ZZS ${x.dir} palm through a card ON THE WAY: ${s.pw.length} pairs, deepest ${deep(s.pw)}: ${s.pw.join("; ") || "none"}`);
+        console.log(`ZZS ${x.dir} joints through a card IN HIS HAND: ${s.jh.length} pairs, deepest ${deep(s.jh)}`);
+        console.log(`ZZS ${x.dir} palm through a card IN HIS HAND: ${s.ph.length} pairs, deepest ${deep(s.ph)}`);
+        console.log(`ZZS ${x.dir} any part through a card: ${s.jw.length + s.pw.length + s.jh.length + s.ph.length}`);
+        console.log(`ZZS ${x.dir} largest step of a card of his: ${f3(s.step.mm)} mm at ${s.step.at} ${s.step.card}; steps over 60 mm ${s.over}; largest dot of two axes of a near card ${s.shear.toExponential(1)}`);
+      }
+    } finally {
+      scene.dispose();
+    }
+    console.log(`ZZK END after ${secs()} s`);
+  }, 120_000);
+});
