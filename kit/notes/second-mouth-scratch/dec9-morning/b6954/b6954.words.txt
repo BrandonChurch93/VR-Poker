@@ -1,0 +1,43 @@
+b6954.words.txt -- the second mouth's builder: B6954 (2) WRITTEN INTO the paper of Mail 541, with the forecast, BEFORE the one draw.
+The paper of Mail 541 stands above this in b6954.draw.paper.txt. What B6954 (2) names, by its letters:
+ (a) THE LAY: the folder /tmp/lay is made and my kept test (sha256 ff1c142afa0f, 1 file) copied in, for this draw alone.
+     By file the chain's under-tool copies it into the run tree's tests and takes it out of the run tree at the end.
+     WHERE B6954 AND MY PAPER DIFFER: B6954 says the lay is "taken away by the tool at the draw's end". By file the tool
+     takes away the copy in the run tree only; the folder /tmp/lay it leaves. So that the lay stands for this draw alone
+     and nothing is deleted, my tool MOVES /tmp/lay whole to my tool folder as c208lay/laid.after after the chain's end,
+     as last night's stands as c165lay/laid.after. A move, no delete.
+ (b) THE RUN TREE /tmp/wtJ: checked out at bcbbbe7c for the draw and put back at 4afd7ee6 by the tool.
+ (c) MY CHAIN, line 24, changed now: ENVV="npm_config_logs_max=1000 DONNIE_MOUTHPAGE_FILM=$GF". 1 line differs from
+     the copy before (c165_chain.before_b6954.sh, sha256 084a6741464b). No gate, wall or stop changed.
+ (d) THE FILM: the copy /tmp/t6881/s6650.noSmileLeft.film.glb, sha256 561730da.
+ (e) THE LABEL: c208c, not used before.
+NPM'S LOGS AS THEY STAND: 13 names, in b6954.npmlogs.before.txt, pushed with this.
+
+THE TOOL: c208.sh <print limit>, once, detached, nothing beside it:
+ (set -m; nohup bash -c 'bash /tmp/l99/c208.sh 60 > /tmp/l99/c208.out 2>&1; echo $? > /tmp/l99/c208.rc' > /dev/null 2>&1 &)
+ It checks first and starts nothing if one check fails. Then the lay, then the chain
+ (bash /tmp/l99/c165_chain.sh c208c <the film> lay), then the reads after. While it runs I read its small prints only.
+ Prints: c208.out, c208.full.txt, c208c.prog, c208c.lowest, c208c.lowmem, c208c.shmhigh, c208c.reads, c208c.wall,
+ page_c208c.film.log, c208c.npmlogs.start.txt, c208c.npmlogs.after.txt.
+
+GATES, the chain's own, none moved: start at memory 1,640 MB or over and disk 3,250 MB or over; stops at disk under
+ 3,050 MB, memory under 1,600 MB and the wall of 800 s. The cap 1,200 s. Floor on root 3,000 MB.
+THE STOPS OF B6954 (5): if a name of npm's logs is gone, or the run tree does not come back to 4afd7ee6 with 0 status
+ lines, I stop and mail at once. However it ends, it does not go a second time without the lead's word.
+
+FORECAST, RECKONED from last night's two draws
+ It starts: 9 in 10.
+ Seconds: it ends at the 800 s wall, about 820 s in all: 9 in 10. Row 1 runs to its 480 s timeout; row 2 takes 118 to
+ 135 s; 12 rows under 1 s; 14 rows with a mark by about 620 to 650 s; then the hold's first row, cut by the wall.
+ Memory: lowest about 4,300 MB free. Disk: lowest about 3,468 MB, about 3,607 MB after.
+ /dev/shm: highest 1 MB in use, as now (about 0 MB more).
+ npm's logs: 0 names gone, 3 new (vitest run, vite, vite), each saying logs-max 1000: 3 in 4. That the two servers of
+ my test get the name was RECKONED; this draw reads it.
+ The run tree: back at 4afd7ee6 with 0 status lines: 9 in 10. Processes left: 0.
+ The film's name: 16 lines with the copy's path, the first after row 1's line.
+ The marks: row 1 as on the base and the trial (my sums of Mail 532 put the copy with the base): 2 in 3. The other 13
+ marks: UNKNOWN; no sum of mine reaches them.
+ The film's two rows of the hold: NOT READ.
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
