@@ -1,0 +1,20 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 143 match the regex; 18 lines to print; limit 34
+  155:     mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+  156:   },
+* 157:   donnie: {
+  158:     grade: [1.92, 2.48, 2.28],
+  159:     roughMin: 0.91,
+  160:     feltStrength: 0.14,
+  161:     feltLo: 0.20,
+  162:     feltHi: 0.64,
+  163:     shadowHi: 0.24,
+  164:     shadowLo: 0.015,
+  165:     downCap: 0.55,
+  166:     pitchFade: 0.85,
+  167:     crownSoftCap: 0,
+  168:     mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+  169:   },
+  170: };
+  171: 
+  172: export interface MenBodySkinGradeSpec {
+lines left out: 0

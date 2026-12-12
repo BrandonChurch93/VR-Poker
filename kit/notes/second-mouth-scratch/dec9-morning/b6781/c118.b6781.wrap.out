@@ -1,0 +1,30 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 41 match the regex; 41 lines to print; limit 16
+*  37:   readonly feltStrength: number;
+*  38:   /** Optional film-tier feltStrength override (B2802: Vince film 0.205 clears +12 over-disc floor). */
+*  39:   readonly feltStrengthFilm?: number;
+   ..
+* 131:     feltStrength: 0.19,
+   ..
+* 145:     feltStrength: 0.419,
+* 146:     feltStrengthFilm: 0.533,
+   ..
+* 160:     feltStrength: 0.14,
+   ..
+* 889:   const HEAD_WRAP_BY_MAT: Record<string, number> = {
+   ..
+*1192:               let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+   ..
+*1198:               fs = injectBlockOnce(
+   ..
+*1210:               fs = injectBlockOnce(
+   ..
+*1241:               let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+   ..
+*1246:               fs = injectBlockOnce(
+   ..
+*1254:               fs = injectBlockOnce(
+   ..
+*1346:           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+   ..
+*1358:             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+lines left out: 25

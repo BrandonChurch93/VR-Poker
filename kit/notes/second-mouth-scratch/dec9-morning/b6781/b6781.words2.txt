@@ -1,0 +1,23 @@
+B6781 WORDS 2, before F's sum. Clock read 10:07:02 PM MT Dec 11. Root 3261 MB, memory 7114 MB (df -m /, free -m).
+READ so far, by file (c118.py and c157.py on bcbbbe7c:src/world/lights.ts; prints pushed with these words). No line of it touched.
+ The head skin's patch reads the normal in two places that my sum of c125 holds none of:
+ WRAP (890, 1511): for Donnie's face each lamp's n.l is taken as clamp((n.l + hw) / (1 + hw)^2), hw = 0.05 times the lamp's level.
+ FELT (157 to 169, 1489 to 1492, 1504, 1527): a light added from the table: skin colour * lamp colour * level * 0.140 * hfShadow * hfFelt
+  * hfDownCap * hfPitchCap * hfMouthOut. hfFelt and hfDownCap read the world normal (which takes the shapes' NORMAL steps, line 1388).
+  hfMouthOut takes the light off inside a box round the mouth: centre x 0, half widths 36, 12, 18 mm, off inside 0.75, whole past 1.15.
+  The mouth's corners stand near that box's edge by x. hfShadow reads the direct light after the skin colour.
+ The lip knee (1424) acts only where the light's peak is over 0.550. Shadows: the table lamp casts one (908); each man's top lamp
+  holds a shadow map (934 to 942). A sum by file holds no shadow map.
+THE RUN, once: python3 c156.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 30
+ It takes c125's sum to the letter (control: c125's own check G1 HELD, else it stops) and adds WRAP, then FELT, at row 1's skin px.
+ "Both normals" here are the stored one and c125's turned one, since the page's two blocks first and turned stand in c124's log for them.
+ The trial's own still (c140) is not summed: I hold no print of which face it sets.
+ The px: the 7 at the +x end that the page's own ray names skin (c112), not all 9 dark px of c141; the other 2 have no name in my prints.
+ So the forecast of Mail 514 (6 or more of 9) is read on 7 px as 5 or more of 7. I change it before the run and say so.
+ FORECAST F1: WRAP or FELT goes the page's way on 5 or more of the 7 px. One in two. I do not know it.
+ FORECAST F2: at the +x end the sum with both terms misses the page by fewer Lum in the mean than the sum alone. One in two.
+ FORECAST F3: control HELD. Nine in ten.
+ WHAT IT CANNOT SAY: hfShadow's size (needs the skin colour after the grade; taken at 1, its most); the lamp's level in the still
+  (taken at 1); any shadow map's size; the skin's mirror light; what the page loaded. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.

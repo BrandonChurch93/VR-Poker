@@ -1,0 +1,49 @@
+bcbbbe7c:src/world/lights.ts: 1817 lines; 32 match the regex; 32 lines to print; limit 26
+*  40:   readonly feltLo: number;
+   ..
+*  42:   readonly shadowHi: number;
+   ..
+*  44:   readonly downCap: number;
+*  45:   readonly pitchFade: number;
+   ..
+* 132:     feltLo: -0.24,
+   ..
+* 134:     shadowHi: 0.30,
+   ..
+* 136:     downCap: 0.42,
+* 137:     pitchFade: 0.85,
+   ..
+* 147:     feltLo: -0.24,
+   ..
+* 149:     shadowHi: 0.36,
+   ..
+* 151:     downCap: 0.42,
+* 152:     pitchFade: 0.85,
+   ..
+* 161:     feltLo: 0.20,
+   ..
+* 163:     shadowHi: 0.24,
+   ..
+* 165:     downCap: 0.55,
+* 166:     pitchFade: 0.85,
+   ..
+* 180:   readonly shadowHi: number;
+   ..
+* 199:     shadowHi: 0.16,
+   ..
+* 209:     shadowHi: 0.36,
+   ..
+* 219:     shadowHi: 0.28,
+   ..
+* 857:   const DONNIE_WRAP_OFF = trialQuery?.get("donniewrap") === "0";
+   ..
+*1344:           const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+   ..
+*1346:           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+   ..
+*1364:             `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}
+   ..
+*1371:             if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
+   ..
+*1434:               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
+lines left out: 6

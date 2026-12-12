@@ -1,0 +1,45 @@
+  889:   const HEAD_WRAP_BY_MAT: Record<string, number> = {
+  890:     donnie_clay_face: 0.05,
+  891:   };
+  892:   const uHeadWrapScale = { value: 0 };
+  893:   const uDonnieHairGain = { value: 0 };
+ 1354:           // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+ 1355:           const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+ 1356:           const skinGradeOn = !MEN_GRADE_OFF;
+ 1357:           const headFeltStrength =
+ 1358:             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+ 1359:               ? skinSpec.feltStrengthFilm
+ 1360:               : skinSpec.feltStrength;
+ 1361:           const prevCompile = mat.onBeforeCompile;
+ 1516:           };
+ 1517:           mat.needsUpdate = true;
+ 1518:         }
+ 1519:       });
+ 1520:       if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+ 1521:         group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+ 1522:       }
+ 1523:     }
+ 1524:     headFeltScanCalls++;
+ 1525:     if (now.lamp > 0) {
+ 1526:       const fs = Math.min(1, now.lamp);
+ 1527:       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+ 1528:       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+ 1529:       uDonnieLowerLidGain.value = fs;
+ 1530:     } else {
+ 1531:       uHeadFeltLamp.value.set(0, 0, 0);
+* 892:   const uHeadWrapScale = { value: 0 };
+   ..
+*1371:             if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
+   ..
+*1434:               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
+   ..
+*1489:             const headFeltExpr =
+   ..
+*1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFl
+   ..
+*1511:                   "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n
+   ..
+*1528:       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+   ..
+*1532:       uHeadWrapScale.value = 0;
+lines left out: 0

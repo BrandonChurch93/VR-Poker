@@ -1,0 +1,175 @@
+1481.0:               );
+1482.0:               fs = injectBlockOnce(
+1483.0:                 fs,
+1484.0:                 "#include <roughnessmap_fragment>",
+1485.0:                 "world.lights:headSkinRough",
+1486.0:                 `roughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
+1487.0:               );
+1488.0:             }
+1489.0:             const headFeltExpr =
+1490.0:               manKey === "vince"
+1491.0:                 ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+1492.0:                 : headFeltStrength.toFixed(3);
+1493.0:             const vinceMouthSnippet = vinceMouthOn
+1494.0:               ? `
+1494.1:   {
+1494.2:     float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));
+1494.3:     reflectedLight.directDiffuse *= vmScale;
+1494.4:     reflectedLight.indirectDiffuse *= vmScale;
+1494.5:     reflectedLight.directSpecular *= vmScale;
+1494.6:     reflectedLight.indirectSpecular *= vmScale;
+1494.7:   }`
+1495.0:               : "";
+1496.0:             const salUpperLipSnippet =
+1497.0:               manKey === "sal"
+1498.0:                 ? `
+1498.1:   {
+1498.2:     float ulAx = abs(vHeadRestPos.x);
+1498.3:     float ulCorner = smoothstep(0.024, 0.038, ulAx);
+1498.4:     float ulX = smoothstep(0.068, 0.042, ulAx);
+1498.5:     float ulYLo = mix(-0.092, -0.105, ulCorner);
+1498.6:     float ulYLoIn = mix(-0.080, -0.085, ulCorner);
+1498.7:     float ulY = smoothstep(ulYLo, ulYLoIn, vHeadRestPos.y) * smoothstep(-0.060, -0.068, vHeadRestPos.y);
+1498.8:     float ulZ = smoothstep(0.020, 0.048, vHeadRestPos.z);
+1498.9:     float ulDown = smoothstep(-0.15, -0.58, hfN.y);
+1498.10:     float ulGain = mix(0.340, 1.0, ulCorner);
+1498.11:     float ulMask = ulX * ulY * ulZ * ulDown * hfShadow * ulGain;
+1498.12:     reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3(0.45, 0.39, 0.35) * uHeadFeltLamp * ulMask;
+1498.13:   }`
+1499.0:                 : "";
+1500.0:             fs = injectBlockOnce(
+1501.0:               fs,
+1502.0:               "#include <lights_fragment_end>",
+1503.0:               "world.lights:headSkinLight",
+1504.0:               `{
+1504.1:   vec3 hfN = normalize(vHeadFeltWorldNormal);
+1504.2:   vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);
+1504.3:   float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt)))` : `smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skinSpec.feltHi.toFixed(3)}, dot(hfN, hfToFelt))`};
+1504.4:   float hfDownCap = 1.0 - ${skinSpec.downCap.toFixed(3)} * ${manKey === "donnie" ? "smoothstep(-0.02, -0.85, hfN.y)" : "smoothstep(-0.10, -0.70, hfN.y)"};
+1504.5:   float hfPitchCap = 1.0 - ${skinSpec.pitchFade.toFixed(3)} * vHeadFeltBackPitch * smoothstep(-0.02, -0.42, vHeadFeltObjNormalY);
+1504.6:   float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+1504.7:   float hfShadow = smoothstep(${skinSpec.shadowHi.toFixed(3)}, ${skinSpec.shadowLo.toFixed(3)}, hfDirectY);
+1504.8:   vec3 hfMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});
+1504.9:   float hfMouthOut = smoothstep(0.75, 1.15, length(hfMouthD));
+1504.10:   reflectedLight.indirectDiffuse += diffuseColor.rgb * (uHeadFeltLamp * ${headFeltExpr}) * (hfShadow * hfFelt * hfDownCap * hfPitchCap * hfMouthOut);${crownSnippet}${rimSnippet}${salBrowSnippet}${vinceBrowSnippet}${donnieBrowSnippet}${donnieLowerLidSnippet}${donnieForeheadKneeSnippet}${donnieLipKneeSnippet}${donnieHairSnippet}${vinceMouthSnippet}${salUpperLipSnippet}
+1504.11: }`,
+1505.0:             );
+1506.0:             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+1507.0:               fs = fs.replace(
+1508.0:                 "#include <lights_physical_pars_fragment>",
+1509.0:                 THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+1510.0:                   "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );",
+1511.0:                   "/* world.lights:headSkinWrap */
+1511.1: \tfloat hw = HEAD_WRAP_W * uHeadWrapScale;
+1511.2: \tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );
+1511.3: \treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLight.color ) : irradiance ) * BRDF_Lambert( material.diffuseContribution );",
+1512.0:                 ),
+1513.0:               );
+1514.0:             }
+1515.0:             shader.fragmentShader = fs;
+1516.0:           };
+1517.0:           mat.needsUpdate = true;
+1518.0:         }
+1519.0:       });
+1520.0:       if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+1521.0:         group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+1522.0:       }
+1523.0:     }
+1524.0:     headFeltScanCalls++;
+1525.0:     if (now.lamp > 0) {
+1526.0:       const fs = Math.min(1, now.lamp);
+1527.0:       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+1528.0:       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+1529.0:       uDonnieLowerLidGain.value = fs;
+1530.0:     } else {
+1531.0:       uHeadFeltLamp.value.set(0, 0, 0);
+1532.0:       uHeadWrapScale.value = 0;
+1533.0:       uDonnieLowerLidGain.value = 0;
+1534.0:     }
+1535.0:     if (frame.tier === "rough" && now.neon > 0) {
+1536.0:       const ns = Math.min(1, now.neon);
+1537.0:       uSalRimColor.value.set(0.24 * ns, 0.05 * ns, 1.0 * ns);
+1538.0:     } else {
+1539.0:       uSalRimColor.value.set(0, 0, 0);
+1540.0:     }
+1541.0:     // B4101 / m289 (2/2 readers: tz4, ty8): shadow-gated felt-bounce on Sal's jacket (j048), independent of skin-grade toggle.
+1542.0:     if (!salJacketTagged && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+1543.0:       let rootObj: THREE.Object3D = parent;
+1544.0:       while (rootObj.parent) rootObj = rootObj.parent;
+1545.0:       rootObj.traverse((o) => {
+1546.0:         if (!(o as THREE.Mesh).isMesh || o.name !== "sal_jacket") return;
+1547.0:         const m = o as THREE.Mesh;
+1548.0:         const mats = Array.isArray(m.material) ? m.material : [m.material];
+1549.0:         for (const mat of mats) {
+1550.0:           if (!mat || salJacketSeen.has(mat)) continue;
+1551.0:           salJacketSeen.add(mat);
+1552.0:           salJacketTagged = true;
+1553.0:           const prevC = mat.onBeforeCompile;
+1554.0:           const prevK = mat.customProgramCacheKey?.bind(mat);
+1555.0:           mat.customProgramCacheKey = () => `${prevK ? prevK() : ""}|salJacketBounceV1:0.48`;
+1556.0:           mat.onBeforeCompile = (shader, renderer) => {
+1557.0:             prevC?.(shader, renderer);
+1558.0:             shader.uniforms.uSalJacketLamp = uHeadFeltLamp;
+1559.0:             let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+1560.0:               "varying vec3 vSalJWorldPos;",
+1561.0:               "varying vec3 vSalJWorldNormal;",
+1562.0:             ]);
+1563.0:             vs = injectBlockOnce(
+1564.0:               vs,
+1565.0:               "#include <worldpos_vertex>",
+1566.0:               "world.lights:salJacketV",
+1567.0:               "vSalJWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;
+1567.1: vSalJWorldNormal = normalize(mat3(modelMatrix) * objectNormal);",
+1568.0:             );
+1569.0:             shader.vertexShader = vs;
+1570.0:             let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", [
+1571.0:               "uniform vec3 uSalJacketLamp;",
+1572.0:               "varying vec3 vSalJWorldPos;",
+1573.0:               "varying vec3 vSalJWorldNormal;",
+1574.0:             ]);
+1575.0:             fs = injectBlockOnce(
+1576.0:               fs,
+1577.0:               "#include <lights_fragment_end>",
+1578.0:               "world.lights:salJacketLight",
+1579.0:               `{
+1580.0:   vec3 sjN = normalize(vSalJWorldNormal);
+1581.0:   vec3 sjToFelt = normalize(vec3(0.0, 0.72, 0.0) - vSalJWorldPos);
+1582.0:   float sjFelt = smoothstep(-0.35, 0.45, dot(sjN, sjToFelt));
+1583.0:   float sjDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));
+1584.0:   float sjShadow = smoothstep(0.08, 0.01, sjDirectY);
+1585.0:   reflectedLight.indirectDiffuse += diffuseColor.rgb * (uSalJacketLamp * vec3(1.05, 0.88, 1.02) * 0.4800) * (sjShadow * (0.25 + 0.75 * sjFelt));
+1586.0: }`,
+1587.0:             );
+1588.0:             shader.fragmentShader = fs;
+1589.0:           };
+1590.0:           mat.needsUpdate = true;
+1591.0:         }
+1592.0:       });
+1593.0:     }
+1594.0:     if (!MEN_GRADE_OFF && salHandTaggedCount < 6 && (salHandScanCalls < 4 || salHandScanCalls % 30 === 0)) {
+1595.0:       let rootObj: THREE.Object3D = parent;
+1596.0:       while (rootObj.parent) rootObj = rootObj.parent;
+1597.0:       rootObj.traverse((o) => {
+1598.0:         if (!(o as THREE.Mesh).isMesh) return;
+1599.0:         const m = o as THREE.Mesh;
+1600.0:         const mats = Array.isArray(m.material) ? m.material : [m.material];
+1601.0:         for (const mat of mats) {
+1602.0:           if (!mat || salHandSeen.has(mat)) continue;
+1603.0:           const entry = MEN_BODY_SKIN_MATS[mat.name];
+1604.0:           if (!entry) continue;
+1605.0:           salHandSeen.add(mat);
+1606.0:           salHandTaggedCount++;
+1607.0:           const spec = MEN_BODY_SKIN_GRADE[entry.man];
+1608.0:           const isRoughTier = frame.tier === "rough";
+1609.0:           const isDonniePainted = entry.man === "donnie" && entry.painted;
+1610.0:           const gr = spec.grade[0] * (isRoughTier && !isDonniePainted ? spec.roughComp[0] : 1);
+1611.0:           const gg = spec.grade[1] * (isRoughTier && !isDonniePainted ? spec.roughComp[1] : 1);
+1612.0:           const gb = spec.grade[2] * (isRoughTier && !isDonniePainted ? spec.roughComp[2] : 1);
+1613.0:           const [sbr, sbg, sbb] = spec.shadowBounce;
+1614.0:           const prevCompile = mat.onBeforeCompile;
+1615.0:           const prevKey = mat.customProgramCacheKey?.bind(mat);
+1616.0:           mat.customProgramCacheKey = () =>
+1617.0:             `${prevKey ? prevKey() : ""}|menBodySkinV3:${entry.man}:${entry.painted ? "p" : "c"}:${isRoughTier ? "r" : "f"}`;
+1618.0:           mat.onBeforeCompile = (shader, renderer) => {
+1619.0:             prevCompile?.(shader, renderer);
+1620.0:             shader.uniforms.uBodySkinLamp = uHeadFeltLamp;
