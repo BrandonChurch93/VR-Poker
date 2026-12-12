@@ -8301,3 +8301,19 @@ Of the 13's 385,130 further-off point-frames, 133,327 fall on the
   NOT READ; no cause supposed. Nothing MET; no fit, no file, no
   offer.
 - Tally: 532 cells, 123 not held, 5 not judged.
+
+### Forecast MM, written 12:34 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+c1d64f84b, not changed; run script /dev/shm/s1/mm.sh. NO head file
+made, no draw. First set: read MK's 13. Second set: the 13 less
+the frown pair (11 shapes). It offers no set.
+
+- MM1 (a CHECK against read MK's record): under the 13, 8,067
+  frames with mean off over 10.
+- MM2 (a GUESS): under the 11 more frames than 8,067 hold a mean
+  over 10.
+- MM3 (a GUESS): line file B12.13's mean under the 11 is under
+  its 18.37 under the 13.
+No cause supposed.
