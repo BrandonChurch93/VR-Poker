@@ -3595,3 +3595,31 @@ FORECAST on scratch beff21c1:
     over 6 mm on step 1 would bring the step between them to about 59.5 mm.
 A line that falls is a stop and a mail. A read on 0743e0b4 by file and probe moves no bar; a read on scratch
 calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.38 (B7149 (2)): READING of the FIRST of the eight starts; forecast (f) FELL. Stopped: 1 start made, 7 not made
+RED FIRST: (f) FELL. I forecast 0 points by both counts on steps 0, 4 and 5 of the top up. On 0743e0b4, film,
+seed 1987, before Vince's ante, step 0 (ticks 68,312 to 68,315) has 1 of 450 pad points under the table's FLAT
+top inside the 600 mm edge, 0.6 mm at the deepest, on 4 of 4 ticks (0 under the rail's DRAWN face). Steps 4
+and 5 read 0. No cause named. My miss: I took step 0 from seed 3, where it reads 0.
+AND, not forecast, MEASURED on the same print: in his idle before the top up, ticks 68,305 to 68,311 (all 7
+read), 2 of 450 pad points are under the FLAT top inside the 600 mm edge, 1.7 mm at the deepest, and the same
+2 under the rail's DRAWN face, 0.3 mm (second road, the rail's mesh alone: 2 points, 0.3 mm). His wrist there
+is 657.3 mm from the middle and +66.0 mm over 740.0 (on seed 3's idle before its top up: 657.3 mm and +72.2 mm,
+0 points). How long before tick 68,305 that stands is NOT READ.
+THE START (MEASURED): 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 detached, the one untracked probe, ZZ_TIER=film,
+seed 1987, Vince, ticks 68,305 to 68,340: exit 0, 1 passed, 96.93 s (forecast 108, bound 135). / 1,951 MB
+before and after. The probe taken out after; status 0 lines.
+THE OTHER LINES on this start:
+- (a) HELD. (b) HELD: the top up is drawn on ticks 68,312 to 68,335, steps 0 to 5, four ticks a step.
+- (c) HELD: hand_R on steps 1, 2, 3 stands +80.0, +94.4, +109.9 mm over 740.0 (661.9, 671.7, 686.3 mm from the
+  middle), as on scratch 37c5b713.
+- (d) HELD: under the FLAT top inside 600 mm, steps 1 / 2 / 3: 91 / 165 / 59 of 450 points, 11.5 / 20.2 /
+  17.3 mm at the deepest, on all 12 ticks (seed 3 on film, on scratch 8e8ca908: 7 / 122 / 48, 15.2 mm).
+- (e) HELD: under the rail's DRAWN face 7 / 162 / 28 points on 12 of 12 ticks, 4.9 / 20.1 / 11.1 mm; on step 1
+  another 60 points are under the felt's or another skin (2.6 mm). Second road, the rail's mesh alone: 6 points
+  and 3.6 mm at tick 68,316; 19 ticks with a point under of 36, 20.1 mm at the deepest.
+- (g) HELD: the wrist's longest step 53.0 mm, on tick 68,336; 0 ticks over 60.0 mm.
+NOT MADE, by the stop: film call on 0743e0b4; rough ante and call on 0743e0b4; all four on beff21c1. So on
+seed 1987: his call's top up, rough, and what beff21c1 draws there are NOT READ.
+The joined line's bars are not moved by this read. No picture. Nothing named, offered or laid; no src or test of
+record changed.

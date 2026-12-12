@@ -1,0 +1,38 @@
+tick | his action | drawn clip step | hand_R flat / over 740 | the wrist's step mm | listed (under 753, inside 602) of all | ROW 1 count, deepest | FACE rail count, deepest | FACE felt/other count, deepest | ROW 2
+68305 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68306 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68307 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68308 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68309 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68310 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68311 | idle.0 | idle-at-the-table 0 | 657.3 / +66.0 | 0.0 | 67 of 450 | 2, 1.7 | 2, 0.3 | 0, 0.0 | 2
+68312 | top up.0 | top-up-his-money 0 | 657.5 / +67.2 | 4.7 | 87 of 450 | 1, 0.6 | 0, 0.0 | 0, 0.0 | 0
+68313 | top up.0 | top-up-his-money 0 | 657.5 / +67.2 | 0.0 | 87 of 450 | 1, 0.6 | 0, 0.0 | 0, 0.0 | 0
+68314 | top up.0 | top-up-his-money 0 | 657.5 / +67.2 | 0.0 | 87 of 450 | 1, 0.6 | 0, 0.0 | 0, 0.0 | 0
+68315 | top up.0 | top-up-his-money 0 | 657.5 / +67.2 | 0.0 | 87 of 450 | 1, 0.6 | 0, 0.0 | 0, 0.0 | 0
+68316 | top up.0 | top-up-his-money 1 | 661.9 / +80.0 | 52.1 | 176 of 450 | 91, 11.5 | 7, 4.9 | 60, 2.6 | 67
+68317 | top up.0 | top-up-his-money 1 | 661.9 / +80.0 | 0.0 | 176 of 450 | 91, 11.5 | 7, 4.9 | 60, 2.6 | 67
+68318 | top up.0 | top-up-his-money 1 | 661.9 / +80.0 | 0.0 | 176 of 450 | 91, 11.5 | 7, 4.9 | 60, 2.6 | 67
+68319 | top up.0 | top-up-his-money 1 | 661.9 / +80.0 | 0.0 | 176 of 450 | 91, 11.5 | 7, 4.9 | 60, 2.6 | 67
+68320 | top up.0 | top-up-his-money 2 | 671.7 / +94.4 | 51.9 | 179 of 450 | 165, 20.2 | 162, 20.1 | 0, 0.0 | 162
+68321 | top up.0 | top-up-his-money 2 | 671.7 / +94.4 | 0.0 | 179 of 450 | 165, 20.2 | 162, 20.1 | 0, 0.0 | 162
+68322 | top up.0 | top-up-his-money 2 | 671.7 / +94.4 | 0.0 | 179 of 450 | 165, 20.2 | 162, 20.1 | 0, 0.0 | 162
+68323 | top up.0 | top-up-his-money 2 | 671.7 / +94.4 | 0.0 | 179 of 450 | 165, 20.2 | 162, 20.1 | 0, 0.0 | 162
+68324 | top up.0 | top-up-his-money 3 | 686.3 / +109.9 | 51.6 | 84 of 450 | 59, 17.3 | 28, 11.1 | 0, 0.0 | 28
+68325 | top up.0 | top-up-his-money 3 | 686.3 / +109.9 | 0.0 | 84 of 450 | 59, 17.3 | 28, 11.1 | 0, 0.0 | 28
+68326 | top up.0 | top-up-his-money 3 | 686.3 / +109.9 | 0.0 | 84 of 450 | 59, 17.3 | 28, 11.1 | 0, 0.0 | 28
+68327 | top up.0 | top-up-his-money 3 | 686.3 / +109.9 | 0.0 | 84 of 450 | 59, 17.3 | 28, 11.1 | 0, 0.0 | 28
+68328 | top up.0 | top-up-his-money 4 | 705.3 / +126.4 | 51.1 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68329 | top up.0 | top-up-his-money 4 | 705.3 / +126.4 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68330 | top up.0 | top-up-his-money 4 | 705.3 / +126.4 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68331 | top up.0 | top-up-his-money 4 | 705.3 / +126.4 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68332 | top up.0 | top-up-his-money 5 | 723.9 / +139.9 | 46.8 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68333 | top up.0 | top-up-his-money 5 | 723.9 / +139.9 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68334 | top up.0 | top-up-his-money 5 | 723.9 / +139.9 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68335 | top up.0 | top-up-his-money 5 | 723.9 / +139.9 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68336 | ante.2 cut | push-a-bet 0 | 674.5 / +134.5 | 53.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68337 | ante.2 cut | push-a-bet 0 | 674.5 / +134.5 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68338 | ante.2 cut | push-a-bet 0 | 674.5 / +134.5 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68339 | ante.2 cut | push-a-bet 0 | 674.5 / +134.5 | 0.0 | 0 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+68340 | ante.2 cut | push-a-bet 1 | 625.6 / +137.0 | 52.8 | 1 of 450 | 0, 0.0 | 0, 0.0 | 0, 0.0 | 0
+ticks read 36 (68305 to 68340); the wrist's longest step 53.0 mm on tick 68336; ticks with a step over 60.0 mm: 0; ROW 1 over 0 on 23 ticks (the most 165, deepest 20.2 mm); FACE rail over 0 on 19 ticks (the most 162, deepest 20.1 mm); FACE felt/other over 0 on 4 ticks (the most 60); ROW 2 over 0 on 19 ticks (the most 162)
