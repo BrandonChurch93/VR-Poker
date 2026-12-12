@@ -3104,6 +3104,58 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 669 cells, 147 not held, 5 not judged.
 
+203. Added 6:33 AM MT Dec 12: read NV (run 6:19 to 6:32 AM by its
+  log; forecast 8e8d8f012 pushed first).
+  By sum over the join's 170 line files (tip 0743e0b4e; 29,607
+  frames), NOT FITTED, NO head file made, NO draw (reader
+  8e8d8f012, a new file of mine; four records b6437/b6945_the_off_
+  over_one_half_of_the_line_files_under_rows_fitted_at_each_shape_
+  s_mean_standing_weight_in_the_other_half_a_row_on_every_shape_
+  half_{0,1}_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+  ONE start of four runs, inside its bound of 25 minutes (13 by its
+  log); disk / at its start 2,987 MB. Heads read back: ecafd11e
+  0ede6f9a 13409779.
+  The sum runs over one half of the line files (half 0: the 85 of
+  even place in the sorted list, 14,846 frames; half 1: the 85 of
+  odd place, 14,761 frames); each shape's mean standing weight is
+  taken from the OTHER half alone. Read over half 0, mouthStretch
+  Left and Right stand there and in no frame of half 1, so they
+  have no MEANW row in that run.
+  Film ecafd11e, TIER film, a row on every shape (67):
+  half 0: moved point-frames 11,446,188; further off SCALED
+  164,351, MADE 106,916, MEANW 98,049; mean off no rows 12.497,
+  SCALED 4.743, MADE 3.417, MEANW 4.086.
+  half 1: moved 11,511,339; further off SCALED 187,342, MADE
+  124,454, MEANW 120,745; mean off 12.165, 4.704, 3.473, 4.148.
+  Together: moved 22,957,527; SCALED 351,693; MADE 231,370; MEANW
+  218,794 (read NU, weights from all the files: 217,985).
+  Rough 0ede6f9a, TIER rough, a row on every shape (57):
+  half 0: moved 6,370,464; further off SCALED 156,724, MADE 85,820,
+  MEANW 75,985; mean off 14.403, 5.691, 4.076, 4.907.
+  half 1: moved 6,405,257; further off SCALED 161,682, MADE 92,865,
+  MEANW 99,292; mean off 14.113, 5.638, 3.996, 4.96.
+  Together: moved 12,775,721; SCALED 318,406; MADE 178,685; MEANW
+  175,277 (read NU: 174,884).
+  NV1 HELD (22,957,527, 351,693, 231,370; 12,775,721, 318,406,
+  178,685). NV2 HELD (98,049 under 164,351; 120,745 under 187,342).
+  NV3 HELD (4.086 under 4.743; 4.148 under 4.704). NV4 HELD (218,794
+  lies in 207,086 to 228,884). NV5 HELD (75,985 under 156,724;
+  99,292 under 161,682). NV6 HELD (175,277 lies in 166,140 to
+  183,628).
+  So with the mean weights taken from frames the sum does not run
+  over, MEANW still leaves fewer further off than SCALED and a
+  smaller mean off in each half on both tiers, by nearly the counts
+  of read NU. MEANW's further off is under MADE's in three of the
+  four runs; on rough's half 1 it is over (99,292 against 92,865).
+  The halves are of one man's line files of one join tip; this
+  says nothing of lines not in the 170. Nothing here is a file, a
+  fit, a draw or a px; MADE and MEANW are sums in memory; no plan
+  of a mend; whether such a row is to be made is the lead's to rule.
+  Read against his records: none holds these (rg at read NS for the
+  keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 675 cells, 147 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

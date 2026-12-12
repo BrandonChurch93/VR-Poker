@@ -2988,3 +2988,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   disk / 2,987 MB): read NU's caveat put to the sum: the sum over
   one half of the line files, the mean standing weights from the
   other half. Record stem b6437/b6945_the_off_over_one_half_of_*.
+
+## Note of 6:33 AM MT Dec 12
+
+- Read NV (item 203; /dev/shm/s1/nv.sh; four runs, 13 minutes
+  inside a bound of 25; reader 8e8d8f012): the sum over one half
+  of the line files, mean standing weights from the other half.
+  Further off SCALED / MADE / MEANW: film half 0 164,351 / 106,916
+  / 98,049; half 1 187,342 / 124,454 / 120,745; rough half 0
+  156,724 / 85,820 / 75,985; half 1 161,682 / 92,865 / 99,292.
+  All six cells held. Tally 675 cells, 147 not held, 5 not judged.
+- A sum in memory; no file, fit, draw or px; no set picked or
+  offered; whether such a row is to be made is the lead's to rule.
+- No start is running. Mail due 6:55 AM.
+- B6945 (4) not used: every start so far ended inside its bound.
