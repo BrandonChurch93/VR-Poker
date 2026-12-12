@@ -1,0 +1,18 @@
+b6954.words7.txt -- the second mouth's builder, words and forecast for the next item by file after Mail 545. Pushed first.
+WHY: row 15 of the hold has its cross on the copy for 38 and 27 dark px. Mail 545 said I read next what readHold sets
+ and counts, so the two counts can be told by their rule. No road of Mail 545's paper is started; they wait on the lead.
+THE TOOL: c214.sh <print limit>. One start: timeout 60 bash c214.sh 45 > c214.out (cwd /tmp/l99).
+ Read only: my kept copy of my laid test (c165lay, ff1c142afa0f). No draw, no npx. Nothing deleted. It meets nothing.
+ Prints: c214.out (the first 45 lines), c214.full.txt (all). After it I read c214.full.txt by hand in pieces of 40 lines
+ or fewer, by sed -n and grep, each line cut at 200 letters; said here beforehand.
+
+FORECAST
+ A corner's box is 10 x 6 px set from the outermost point of the lip loop on that side: 3 in 4.
+ A px counts as dark when its Lum stands under 40 and the parts' picture says it is of the mouth's piece: 4 in 5.
+ The parts' picture is a second draw of the same view with each part in one flat paint: 2 in 3.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s; I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
