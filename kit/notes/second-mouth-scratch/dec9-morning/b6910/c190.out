@@ -1,0 +1,35 @@
+CONTROLS, the 7 px at the +x end by c179's chain: with the trial 7 px: base 0.582, own 0.118 (c179: 0.582, 0.118);
+   with the copy 7 px: base 0.582, own 0.541 (c179 on the copy: 0.582, 0.541)
+   the two runs hold the same base normals, points, triangles and felt's point: YES; lamps 10 and 10
+CONTROL: head px of the block 3124 (c179: 3124); the px picked by the trial 412 (412); box x 242..263 353 (353); box x 220..241 59 (59)
+THE 412 PX (412 px): the 10 lights summed: base 0.3452, trial 0.4805, copy 0.3839
+   copy - base +0.0387; copy - trial -0.0967; the copy over the base at 322 px, under at 90, the same at 0
+   hfFelt: base 0.556, trial 0.000, copy 0.375. The normal's up part: base -0.391, trial -0.151, copy -0.322
+   the dot with the way to the felt's point: base 0.438, trial 0.061, copy 0.382; px under the edge 0.20: base 0, trial 412, copy 0
+   L8 fill (Hemisphere): base 0.0509, trial 0.0700, copy 0.0563 (copy - base +0.0055)
+   L9 lamp-bounce (Hemisphere): base 0.2943, trial 0.4105, copy 0.3275 (copy - base +0.0332)
+   lamps that give 0 at every one of these px, all three ways: 8 of 10
+OF THEM box x 242..263 (353 px): the 10 lights summed: base 0.3382, trial 0.4716, copy 0.3730
+   copy - base +0.0348; copy - trial -0.0986; the copy over the base at 263 px, under at 90, the same at 0
+   hfFelt: base 0.553, trial 0.000, copy 0.377. The normal's up part: base -0.404, trial -0.167, copy -0.342
+   the dot with the way to the felt's point: base 0.438, trial 0.047, copy 0.382; px under the edge 0.20: base 0, trial 353, copy 0
+   L8 fill (Hemisphere): base 0.0499, trial 0.0688, copy 0.0548 (copy - base +0.0049)
+   L9 lamp-bounce (Hemisphere): base 0.2883, trial 0.4029, copy 0.3182 (copy - base +0.0299)
+   lamps that give 0 at every one of these px, all three ways: 8 of 10
+THE OTHER HEAD PX OF THE BLOCK (2712 px): the 10 lights summed: base 1.0399, trial 1.1975, copy 1.1409
+   copy - base +0.1010; copy - trial -0.0566; the copy over the base at 1925 px, under at 138, the same at 649
+   hfFelt: base 0.751, trial 0.624, copy 0.717. The normal's up part: base -0.173, trial 0.000, copy -0.030
+   the dot with the way to the felt's point: base 0.625, trial 0.562, copy 0.598; px under the edge 0.20: base 0, trial 0, copy 0
+   L4 man-top-donnie (Spot): base 0.5382, trial 0.5974, copy 0.5581 (copy - base +0.0199)
+   L5 man-fill-donnie (Spot): base 0.0338, trial 0.0343, copy 0.0344 (copy - base +0.0005)
+   L8 fill (Hemisphere): base 0.0682, trial 0.0821, copy 0.0797 (copy - base +0.0114)
+   L9 lamp-bounce (Hemisphere): base 0.3996, trial 0.4836, copy 0.4688 (copy - base +0.0692)
+   lamps that give 0 at every one of these px, all three ways: 6 of 10
+READ WITH IT (c183.out, the page's stills of the base and the trial): at the 412 px mean Lum as drawn 81.5 and 86.3.
+   The copy has no still: no draw of it has been run.
+NOT IN THE SUM: shadows, the page's WRAP and FELT terms, shine, the curve from light to Lum, any other thing in front.
+   A sum on files, not a draw. It meets nothing.
+SECONDS by the tool's own count: 3.8
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 34; limit 60; lines longer than 200 letters: 0)

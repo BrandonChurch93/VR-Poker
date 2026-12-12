@@ -1,0 +1,61 @@
+b6910 paper, clock read 2:44:43 AM MT Dec 12
+Mail 532, the second mouth's builder to the lead, on B6910: (1) the sum of the 10 lights with the copy, (2) on paper what only a draw can read. No draw, no make, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. Two forecasts did not come: "the copy within 0.02 of the base's sum" (it stands 0.0387 over); "hfFelt with the copy over 0.4" (0.375).
+MISS 2. After c190 I read by hand, with no pushed tool, my own logs and prints for a word on /dev/shm (three greps at the top of /tmp/l99 and /tmp/don). No file of the game's tree.
+B6910 (4) was not used: the one start ended by itself with its reading.
+GUARD: nothing in B6910 differs from my paper.
+
+MEASURED (1): timeout 60 python3 -B c190.py <c160's eight words, the trial seventh> /tmp/t6881/s6650.noSmileLeft.film.glb
+ Tool and forecast pushed first (20967fa2). One start 2:43:15 AM, 4 s, rc 0. Print c190.out, no line cut. The copy's sha256 561730da.
+ Controls came back: 3,124 head px; the 412 px picked by the trial (353 and 59); the 7 px own 0.118 with the trial, 0.541 with the copy.
+ AT THE 412 PX, the 10 lights summed: base 0.3452, trial 0.4805, copy 0.3839.
+  The copy stands 0.0387 over the base and 0.0967 under the trial. It is over the base at 322 px, under at 90, the same at none.
+  lamp-bounce: base 0.2943, trial 0.4105, copy 0.3275. fill: 0.0509, 0.0700, 0.0563. The other eight give 0 all three ways.
+  hfFelt: base 0.556, trial 0.000, copy 0.375. Px under the edge 0.20: base 0, trial 412, copy 0.
+  The dot with the way to the felt's point: base 0.438, trial 0.061, copy 0.382.
+  The normal's up part: base -0.391, trial -0.151, copy -0.322. (The trial's -0.151 is now a print; in Mail 531 it was a hand sum.)
+ OF THEM box x 242..263 (353 px): sums 0.3382, 0.4716, 0.3730; hfFelt 0.553, 0.000, 0.377.
+ THE OTHER 2,712 HEAD PX: sums base 1.0399, trial 1.1975, copy 1.1409. hfFelt 0.751, 0.624, 0.717. Up part -0.173, 0.000, -0.030.
+  There the copy is the same as the base at 649 px, over at 1,925, under at 138. man-top-donnie: 0.5382, 0.5974, 0.5581. lamp-bounce: 0.3996, 0.4836, 0.4688.
+ WHAT IT SAYS, by sums alone: with mouthSmileLeft's step at nought the 412 px go most of the way back to the base (about 7 parts in 10 of the lights' rise, and the felt term back to 0.375 of 0.556).
+  The other eight steps still turn the normals up a little there. At the other 2,712 px the copy stays nearer the trial than the base (0.057 under the trial, 0.101 over the base).
+ Not in the sum: shadows, the page's WRAP and FELT terms, shine, the curve from light to Lum, any other thing in front. It meets nothing.
+
+(2) ON PAPER: WHAT ONLY A DRAW CAN READ, in the order I would want it. No draw.
+ 1. Whether a draw still starts, and that the page was served the copy (the row's own line names the file).
+ 2. Row 1's mark on the copy.
+ 3. The page's Lum on the copy at the 412 px and at the 6,160 px out of the block that carry the step.
+ 4. The other 13 marks on the copy.
+ 5. The copy's own far-dot counts, by the three names.
+ 6. What a draw takes of /dev/shm.
+ THE SMALLEST DRAW FOR THE FIRST: with no file changed there is one size only. The chain's first lines read 1, and the same one read of the page then gives 2 to 5.
+  Its seconds by my forecast: 820, against the wall bound of 800 (818 and 822 last night; both logs held every line).
+  A draw stopped early to read 1 alone needs the change to my watcher; its seconds are UNKNOWN, since no line of last night's logs carries a clock.
+  Without a draw, 1 is read in part by the two npx reads in /tmp/wtJ, which are on paper.
+ /dev/shm, AS FAR AS A FILE CAN SAY: 3,979 MB, 1 MB used (df, read by hand for Mail 530). My watcher did not read it, so no file of mine holds a draw's use of it.
+  No log or print of mine names the browser's flag for it (disable-dev-shm-usage: 0 files). Whether the run tree's config sets it: NOT READ; that is a file of the game's tree.
+  A bound from the .prog files of last night's two draws: free memory stood at about 7,165 MB before and 4,255 and 4,305 MB at its lowest, and what is written to /dev/shm counts in that fall.
+  So a draw takes at most about 2,900 MB of it, by that reckoning; my forecast is under 500 MB.
+  Item 6 itself is read only by a draw with the change to my watcher (one more df each second).
+
+ON PAPER until your word, each by name, none run: the draw of 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+What the page draws for the copy. What a draw takes of /dev/shm. Whether a draw still starts. The page's curve from light to Lum.
+Which tool and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The lines with NORMAL in the head's fit.py. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. If you have not answered by my next mail I take, by file alone and with the tool pushed first, the read of whether the run tree names the flag that keeps the browser off the shared-memory disk, and say so.
