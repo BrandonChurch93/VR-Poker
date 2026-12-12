@@ -7415,3 +7415,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 10:40:48, 10:44:04, 10:47:20, 10:50:35, 10:53:51 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - No mail in since 10:30 AM.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 11:10:43 AM MT Dec 12; root free 1,716 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 39 files of 728 printed (begun 9:16:00 AM); files with failed rows 7; failed rows 13. Last three printed: tests/hands.knock-or-take.test.ts (51 tests) 92085ms;tests/men.laughcount.test.ts (25 tests) 88408ms;tests/table.keptoutlines.test.ts (9 tests) 87261ms;
+- The script's own last line: 11:06:40 AM MT root 1717 MB files printed 37 load 1.14 1.16 1.14
+- MEASURED watch reads 10:57:31, 11:00:47, 11:04:03, 11:07:19, 11:10:35 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Third reader (STATED, low 11:00 AM; high 11:09 AM): his browser group whole on 07307998 ENDED: 8:04:46 to 11:08:42 AM, vitest Duration 11,035.15 s; 83 files, 7 failed, 76 passed; 347 rows, 9 failed, 323 passed, 15 expected failures; against his third whole of 0743e0b4 all 347 rows by name carry the same state; the 9 red are the same 9 by full name in the same 7 files (film row print 63.531); rough reload, headset A and B, B4478, B4561 green in it; none called MET. His nights (30 files each alone) began 11:08:55 AM; end about 12:15 PM; units to about 4:55 PM; whole ended about 5:05 PM. Answered low: the 9 are ON THE LIST (rows 6, 7, 8, 9, 12, 26, 27, 28, 29), none off it. Nothing asked.
+- This push is beside the unit whole.
