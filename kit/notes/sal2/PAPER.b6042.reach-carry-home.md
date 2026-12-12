@@ -6669,7 +6669,7 @@ MISSES AND SLIPS FIRST
 (3) BY FILE, no start (MEASURED: rg and sed over the tree at ff16c96a)
 - tests/scene.sal.collar.test.ts 200-210: PINS rough's sum: sha256 of public/assets/men/sal-body.rough.glb must equal from.sha256 of src/scenes/sal/built/rough.cloth.json; the mend it names is npm run sal:roughcloth.
 - tests/scene.sal.collar-cap.test.ts 64-79: PINS the rough body, the cap's depth aside: body.sha256CapAsItStood of src/scenes/sal/built/rough.cap.json against the body at builtPaths("rough"); the mend it names is npm run sal:cap.
-- tests/world.sal.bodymask.test.ts 22-36, 84-89: does not pin rough; it pins 12 film inputs to the Film Lab record, among them public/assets/men/sal-body.film.glb and src/scenes/sal/built/man.ts.
+- tests/world.sal.bodymask.test.ts 22-36, 84-89: does not pin rough; it pins 11 film inputs to the Film Lab record (written 12 at first: my miscount, mended on paper 12:42 PM), among them public/assets/men/sal-body.film.glb and src/scenes/sal/built/man.ts.
 - tests/scene.sal.joined.test.ts 69-80, 156 and tests/scene.sal.engine-integration.test.ts 501: sums over bone numbers, no file's sum.
 - The reader for film: the tier's branch as in B7105's reader: wings' corners from sal_shirt (no UV filter), the vest from sal_waistcoat (its own mesh, y 0.75 and over), the film head; hands and head mount as now (every skinned mesh outside the head mount by heaviest bone; every mesh under it). About 15 lines. The committed film file can be read so at once (bound 120 s; B7105's film read took about 25 s). A film copy cannot: no rule says which points of sal_waistcoat are set back; NOT DONE.
 
