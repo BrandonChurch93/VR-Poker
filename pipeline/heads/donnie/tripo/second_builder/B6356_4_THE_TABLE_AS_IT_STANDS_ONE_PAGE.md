@@ -2189,6 +2189,33 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   picked or offered.
 - Tally: 575 cells, 130 not held, 5 not judged.
 
+180. Added 2:17 AM MT Dec 12: read NA by sum over every frame, NO head
+  file made (reader d42cf58ed unchanged; record b6437/b6884_
+  further_off_point_frames_where_five_groups_of_shapes_all_
+  stand_with_rows_and_their_bytes_a_row_on_every_shape_rough_
+  0ede6f9a_join_0743e0b4e.json).
+  Rough 0ede6f9a NOT FITTED, a row on every shape of rough. Per
+  group: moved point-frames where all stand with a row / further
+  off of those / different points that hold any further off /
+  mean byte (0 to 255) of each shape where all stand; at the
+  further off.
+  mouthFrownRight + noseSneerRight + mouthPressRight: 175,715 /
+  47,296 / 88 / 130.3, 79.8, 15.4; 136.5, 83.6, 17.6.
+  mouthFrownLeft + noseSneerLeft + mouthPressLeft: 153,945 /
+  35,530 / 75 / 130.3, 79.8, 15.4; 139.2, 85.2, 18.1.
+  mouthFrownRight + noseSneerRight: 275,941 / 53,005 / 106 /
+  130.0, 79.6; 136.9, 84.0.
+  jawOpen with the Right three: 166,223 / 44,166 / 88 / 31.4,
+  130.4, 79.9, 13.9; 29.6, 136.8, 83.9, 15.6.
+  jawOpen + mouthSmileRight: 3,753,868 / 115,202 / 145 / 30.3,
+  52.8; 36.2, 60.7.
+  Mean place of the Right three's further off: x -32.7, y -90.6,
+  z 18.7 mm; of the Left three's: 32.0, -90.0, 19.7.
+  NA1, NA2, NA3 HELD. Read against his records: none holds a
+  count of further-off point-frames. Why: NOT READ. No cause
+  supposed. Nothing MET; no set picked or offered.
+- Tally: 578 cells, 130 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

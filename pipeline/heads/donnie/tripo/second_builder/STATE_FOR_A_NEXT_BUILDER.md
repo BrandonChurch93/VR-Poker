@@ -2700,3 +2700,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - Read MZ (item 179; rough, readers 817b287ef and 45b5fd76c;
   /dev/shm/s1/mz.sh; seconds). Tally 575 cells, 130 not held, 5
   not judged. Wrong words through 68.
+
+## Note of 2:17 AM MT Dec 12
+
+- Mail of 2:16 AM sent (B6898's line in it). Read NA (item 180;
+  rough's groups and bytes; /dev/shm/s1/na.sh, about 3 minutes).
+  Tally 578 cells, 130 not held, 5 not judged. Next mail due
+  2:40 AM. Owed by the lead: his word on the reads by file for
+  B6898's (a) and (b); none is run before it.

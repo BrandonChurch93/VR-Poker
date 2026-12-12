@@ -1,0 +1,696 @@
+{
+ "tool": "further_off_point_frames_where_named_groups_of_shapes_all_stand_with_rows_and_the_bytes_they_stand_at_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rows": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawOpen",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "rowsNamed": 57,
+ "framesThatMoveTheBox": 28996,
+ "differentFacesRead": 24373,
+ "movedPointFrames": 12775721,
+ "furtherOffPointFrames": 318406,
+ "groups": [
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "noseSneerRight",
+    "mouthPressRight"
+   ],
+   "movedPointFramesWhereAllStandWithARow": 175715,
+   "furtherOffOfThose": 47296,
+   "pointsWhereAllStandWithARow": 113,
+   "pointsThatHoldAnyFurtherOff": 88,
+   "meanByteOfEachShapeWhereAllStandWithARow": {
+    "mouthFrownRight": 130.3,
+    "noseSneerRight": 79.8,
+    "mouthPressRight": 15.4
+   },
+   "meanByteOfEachShapeAtTheFurtherOff": {
+    "mouthFrownRight": 136.5,
+    "noseSneerRight": 83.6,
+    "mouthPressRight": 17.6
+   },
+   "boxMmOfThosePoints": {
+    "min": [
+     -38.6,
+     -93.8,
+     13.9
+    ],
+    "max": [
+     -14.2,
+     -87.5,
+     28.8
+    ]
+   },
+   "meanPlaceMmWeightedByFurtherOff": [
+    -32.7,
+    -90.6,
+    18.7
+   ],
+   "furtherOffAtXUnder0": 47296,
+   "furtherOffAtX0OrOver": 0,
+   "shareOnThe10PointsWithTheMost": 0.276,
+   "thePointsWithTheMost": [
+    {
+     "point": 2809,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1521,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 3104,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1521,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 6506,
+     "placeMm": [
+      -33.2,
+      -87.5,
+      22.3
+     ],
+     "furtherOff": 1463,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 6594,
+     "placeMm": [
+      -35.5,
+      -90.8,
+      14.4
+     ],
+     "furtherOff": 1462,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 2808,
+     "placeMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "furtherOff": 1418,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 6646,
+     "placeMm": [
+      -37.4,
+      -89.8,
+      17.9
+     ],
+     "furtherOff": 1286,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 2807,
+     "placeMm": [
+      -35.6,
+      -90.0,
+      15.2
+     ],
+     "furtherOff": 1160,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 2806,
+     "placeMm": [
+      -34.8,
+      -90.7,
+      16.2
+     ],
+     "furtherOff": 1075,
+     "movedPointFramesWhereAllStand": 1555
+    }
+   ]
+  },
+  {
+   "shapes": [
+    "mouthFrownLeft",
+    "noseSneerLeft",
+    "mouthPressLeft"
+   ],
+   "movedPointFramesWhereAllStandWithARow": 153945,
+   "furtherOffOfThose": 35530,
+   "pointsWhereAllStandWithARow": 99,
+   "pointsThatHoldAnyFurtherOff": 75,
+   "meanByteOfEachShapeWhereAllStandWithARow": {
+    "mouthFrownLeft": 130.3,
+    "noseSneerLeft": 79.8,
+    "mouthPressLeft": 15.4
+   },
+   "meanByteOfEachShapeAtTheFurtherOff": {
+    "mouthFrownLeft": 139.2,
+    "noseSneerLeft": 85.2,
+    "mouthPressLeft": 18.1
+   },
+   "boxMmOfThosePoints": {
+    "min": [
+     14.9,
+     -95.9,
+     11.3
+    ],
+    "max": [
+     42.7,
+     -88.1,
+     29.4
+    ]
+   },
+   "meanPlaceMmWeightedByFurtherOff": [
+    32.0,
+    -90.0,
+    19.7
+   ],
+   "furtherOffAtXUnder0": 0,
+   "furtherOffAtX0OrOver": 35530,
+   "shareOnThe10PointsWithTheMost": 0.336,
+   "thePointsWithTheMost": [
+    {
+     "point": 2865,
+     "placeMm": [
+      34.2,
+      -89.9,
+      16.8
+     ],
+     "furtherOff": 1284,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 2782,
+     "placeMm": [
+      34.2,
+      -89.9,
+      16.8
+     ],
+     "furtherOff": 1284,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 3068,
+     "placeMm": [
+      34.2,
+      -89.9,
+      16.8
+     ],
+     "furtherOff": 1284,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 3033,
+     "placeMm": [
+      40.9,
+      -89.5,
+      15.7
+     ],
+     "furtherOff": 1283,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 597,
+     "placeMm": [
+      40.9,
+      -89.5,
+      15.7
+     ],
+     "furtherOff": 1283,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 554,
+     "placeMm": [
+      38.2,
+      -90.1,
+      17.1
+     ],
+     "furtherOff": 1126,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 6633,
+     "placeMm": [
+      24.0,
+      -88.6,
+      26.6
+     ],
+     "furtherOff": 1114,
+     "movedPointFramesWhereAllStand": 1555
+    },
+    {
+     "point": 6528,
+     "placeMm": [
+      29.7,
+      -90.2,
+      21.4
+     ],
+     "furtherOff": 1105,
+     "movedPointFramesWhereAllStand": 1555
+    }
+   ]
+  },
+  {
+   "shapes": [
+    "mouthFrownRight",
+    "noseSneerRight"
+   ],
+   "movedPointFramesWhereAllStandWithARow": 275941,
+   "furtherOffOfThose": 53005,
+   "pointsWhereAllStandWithARow": 177,
+   "pointsThatHoldAnyFurtherOff": 106,
+   "meanByteOfEachShapeWhereAllStandWithARow": {
+    "mouthFrownRight": 130.0,
+    "noseSneerRight": 79.6
+   },
+   "meanByteOfEachShapeAtTheFurtherOff": {
+    "mouthFrownRight": 136.9,
+    "noseSneerRight": 84.0
+   },
+   "boxMmOfThosePoints": {
+    "min": [
+     -42.3,
+     -93.8,
+     12.1
+    ],
+    "max": [
+     29.7,
+     -87.5,
+     28.8
+    ]
+   },
+   "meanPlaceMmWeightedByFurtherOff": [
+    -28.2,
+    -90.5,
+    19.1
+   ],
+   "furtherOffAtXUnder0": 49241,
+   "furtherOffAtX0OrOver": 3764,
+   "shareOnThe10PointsWithTheMost": 0.248,
+   "thePointsWithTheMost": [
+    {
+     "point": 3104,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1521,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 2809,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1521,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 6506,
+     "placeMm": [
+      -33.2,
+      -87.5,
+      22.3
+     ],
+     "furtherOff": 1463,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 6594,
+     "placeMm": [
+      -35.5,
+      -90.8,
+      14.4
+     ],
+     "furtherOff": 1462,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 2808,
+     "placeMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "furtherOff": 1418,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 6646,
+     "placeMm": [
+      -37.4,
+      -89.8,
+      17.9
+     ],
+     "furtherOff": 1286,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 2807,
+     "placeMm": [
+      -35.6,
+      -90.0,
+      15.2
+     ],
+     "furtherOff": 1160,
+     "movedPointFramesWhereAllStand": 1559
+    },
+    {
+     "point": 6528,
+     "placeMm": [
+      29.7,
+      -90.2,
+      21.4
+     ],
+     "furtherOff": 1107,
+     "movedPointFramesWhereAllStand": 1559
+    }
+   ]
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthFrownRight",
+    "noseSneerRight",
+    "mouthPressRight"
+   ],
+   "movedPointFramesWhereAllStandWithARow": 166223,
+   "furtherOffOfThose": 44166,
+   "pointsWhereAllStandWithARow": 113,
+   "pointsThatHoldAnyFurtherOff": 88,
+   "meanByteOfEachShapeWhereAllStandWithARow": {
+    "jawOpen": 31.4,
+    "mouthFrownRight": 130.4,
+    "noseSneerRight": 79.9,
+    "mouthPressRight": 13.9
+   },
+   "meanByteOfEachShapeAtTheFurtherOff": {
+    "jawOpen": 29.6,
+    "mouthFrownRight": 136.8,
+    "noseSneerRight": 83.9,
+    "mouthPressRight": 15.6
+   },
+   "boxMmOfThosePoints": {
+    "min": [
+     -38.6,
+     -93.8,
+     13.9
+    ],
+    "max": [
+     -14.2,
+     -87.5,
+     28.8
+    ]
+   },
+   "meanPlaceMmWeightedByFurtherOff": [
+    -32.7,
+    -90.6,
+    18.7
+   ],
+   "furtherOffAtXUnder0": 44166,
+   "furtherOffAtX0OrOver": 0,
+   "shareOnThe10PointsWithTheMost": 0.277,
+   "thePointsWithTheMost": [
+    {
+     "point": 2809,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1439,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 3104,
+     "placeMm": [
+      -35.1,
+      -90.5,
+      16.3
+     ],
+     "furtherOff": 1439,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 6506,
+     "placeMm": [
+      -33.2,
+      -87.5,
+      22.3
+     ],
+     "furtherOff": 1381,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 6594,
+     "placeMm": [
+      -35.5,
+      -90.8,
+      14.4
+     ],
+     "furtherOff": 1380,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 2808,
+     "placeMm": [
+      -36.3,
+      -90.3,
+      13.9
+     ],
+     "furtherOff": 1336,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 6646,
+     "placeMm": [
+      -37.4,
+      -89.8,
+      17.9
+     ],
+     "furtherOff": 1206,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 2807,
+     "placeMm": [
+      -35.6,
+      -90.0,
+      15.2
+     ],
+     "furtherOff": 1085,
+     "movedPointFramesWhereAllStand": 1471
+    },
+    {
+     "point": 2806,
+     "placeMm": [
+      -34.8,
+      -90.7,
+      16.2
+     ],
+     "furtherOff": 995,
+     "movedPointFramesWhereAllStand": 1471
+    }
+   ]
+  },
+  {
+   "shapes": [
+    "jawOpen",
+    "mouthSmileRight"
+   ],
+   "movedPointFramesWhereAllStandWithARow": 3753868,
+   "furtherOffOfThose": 115202,
+   "pointsWhereAllStandWithARow": 298,
+   "pointsThatHoldAnyFurtherOff": 145,
+   "meanByteOfEachShapeWhereAllStandWithARow": {
+    "jawOpen": 30.3,
+    "mouthSmileRight": 52.8
+   },
+   "meanByteOfEachShapeAtTheFurtherOff": {
+    "jawOpen": 36.2,
+    "mouthSmileRight": 60.7
+   },
+   "boxMmOfThosePoints": {
+    "min": [
+     -38.6,
+     -93.8,
+     14.4
+    ],
+    "max": [
+     31.8,
+     -83.5,
+     30.2
+    ]
+   },
+   "meanPlaceMmWeightedByFurtherOff": [
+    -8.6,
+    -90.3,
+    21.1
+   ],
+   "furtherOffAtXUnder0": 68318,
+   "furtherOffAtX0OrOver": 46884,
+   "shareOnThe10PointsWithTheMost": 0.27,
+   "thePointsWithTheMost": [
+    {
+     "point": 6528,
+     "placeMm": [
+      29.7,
+      -90.2,
+      21.4
+     ],
+     "furtherOff": 5465,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 6529,
+     "placeMm": [
+      29.7,
+      -90.2,
+      21.4
+     ],
+     "furtherOff": 5465,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 2863,
+     "placeMm": [
+      24.9,
+      -89.4,
+      24.5
+     ],
+     "furtherOff": 2901,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 2867,
+     "placeMm": [
+      24.9,
+      -89.4,
+      24.5
+     ],
+     "furtherOff": 2901,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 2779,
+     "placeMm": [
+      24.9,
+      -89.4,
+      24.5
+     ],
+     "furtherOff": 2901,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 555,
+     "placeMm": [
+      24.9,
+      -89.4,
+      24.5
+     ],
+     "furtherOff": 2901,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 6638,
+     "placeMm": [
+      -35.9,
+      -91.6,
+      17.0
+     ],
+     "furtherOff": 2178,
+     "movedPointFramesWhereAllStand": 12597
+    },
+    {
+     "point": 6637,
+     "placeMm": [
+      -35.9,
+      -91.6,
+      17.0
+     ],
+     "furtherOff": 2178,
+     "movedPointFramesWhereAllStand": 12597
+    }
+   ]
+  }
+ ],
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}
