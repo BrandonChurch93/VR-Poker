@@ -13,6 +13,7 @@
 // The window's ticks are the trial's own of this seed; if the night's ticks move, bar 1 says so before bar 2 is read.
 // It prints Donnie's right wrist tick by tick through the way, what the giver and the namer say of the touch, and
 // the longest step of each wrist in the window.
+import { readFileSync } from "node:fs";
 import * as THREE from "three";
 import { describe, expect, it } from "vitest";
 import { startNight } from "../src/capture/worldtake";
@@ -42,6 +43,52 @@ const PADS_FROM = 47_408;
 const PADS_TO = 47_470;
 const RAIL_R = TABLE.feltRadius + TABLE.railRise;
 const FELT_Y = TABLE.feltY;
+// THE PROBE OF B6933 (1) (a scratch print, no bar): every pad point of Donnie's against the rail AS DRAWN, read from
+// the table's own files (mesh table.rail of public/models/table/table.rough.glb and table.film.glb; the node is the
+// scene's own child with no move, one primitive, float points, 16-bit indices: thrown by name if not). A point is
+// under the rail's drawn face when it is under the highest face over its place and, where the rail has an under face
+// there (two faces or more), over the lowest.
+interface Rail { tris: Float64Array; n: number }
+const railOf = (set: "rough" | "film"): Rail => {
+  const b = readFileSync(repoPath("public", "models", "table", `table.${set}.glb`));
+  const jlen = b.readUInt32LE(12);
+  const json = JSON.parse(b.subarray(20, 20 + jlen).toString("utf8")) as { nodes: Record<string, unknown>[]; scenes: { nodes: number[] }[]; meshes: { primitives: { attributes: { POSITION: number }; indices: number }[] }[]; accessors: { bufferView: number; byteOffset?: number; componentType: number; count: number; type: string }[]; bufferViews: { byteOffset?: number; byteStride?: number }[] };
+  const bin = b.subarray(20 + jlen + 8);
+  const at = json.nodes.findIndex((n) => n.name === "table.rail");
+  const node = json.nodes[at];
+  if (!node || !json.scenes[0]!.nodes.includes(at) || node.matrix || node.translation || node.rotation || node.scale) throw new Error(`table.${set}.glb: table.rail is not an unmoved child of the scene`);
+  const prims = json.meshes[node.mesh as number]!.primitives;
+  if (prims.length !== 1) throw new Error(`table.${set}.glb: table.rail has ${prims.length} primitives`);
+  const pa = json.accessors[prims[0]!.attributes.POSITION]!, ia = json.accessors[prims[0]!.indices]!;
+  const pv = json.bufferViews[pa.bufferView]!, iv = json.bufferViews[ia.bufferView]!;
+  if (pa.componentType !== 5126 || pa.type !== "VEC3" || pv.byteStride || ia.componentType !== 5123) throw new Error(`table.${set}.glb: table.rail is not float points with 16-bit indices`);
+  const p0 = (pv.byteOffset ?? 0) + (pa.byteOffset ?? 0), i0 = (iv.byteOffset ?? 0) + (ia.byteOffset ?? 0);
+  const tris = new Float64Array(ia.count * 3);
+  for (let k = 0; k < ia.count; k++) {
+    const v = bin.readUInt16LE(i0 + 2 * k);
+    for (let c = 0; c < 3; c++) tris[3 * k + c] = bin.readFloatLE(p0 + 12 * v + 4 * c);
+  }
+  return { tris, n: ia.count / 3 };
+};
+/** The rail's faces on the upright line through a place: how many, the highest and the lowest, metres. */
+const facesAt = (rail: Rail, x: number, z: number): { n: number; top: number; low: number } => {
+  let n = 0, top = -Infinity, low = Infinity;
+  const t = rail.tris;
+  for (let k = 0; k < rail.n; k++) {
+    const o = 9 * k;
+    const ax = t[o]!, ay = t[o + 1]!, az = t[o + 2]!, bx = t[o + 3]!, by = t[o + 4]!, bz = t[o + 5]!, cx = t[o + 6]!, cy = t[o + 7]!, cz = t[o + 8]!;
+    const d = (bz - cz) * (ax - cx) + (cx - bx) * (az - cz);
+    if (Math.abs(d) < 1e-14) continue;
+    const u = ((bz - cz) * (x - cx) + (cx - bx) * (z - cz)) / d, v = ((cz - az) * (x - cx) + (ax - cx) * (z - cz)) / d, w = 1 - u - v;
+    if (u < 0 || v < 0 || w < 0) continue;
+    const y = u * ay + v * by + w * cy;
+    n++;
+    if (y > top) top = y;
+    if (y < low) low = y;
+  }
+  return { n, top, low };
+};
+const SETS = ["rough", "film"] as const;
 const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
 
 interface Shown { now?: { name?: string; step?: number }; drawn?: { name?: string; step?: number }; reached?: { share: number; late: number } | null }
@@ -97,6 +144,8 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
         }
       });
       const padRows: { tick: number; text: string; under: number }[] = [];
+      const rails = { rough: railOf("rough"), film: railOf("film") };
+      const railRows: { tick: number; text: string; inside: Record<"rough" | "film", number>; deep: Record<"rough" | "film", number> }[] = [];
       const windows = { g: [0, -1] as [number, number], n: [0, -1] as [number, number] };
       const q = new THREE.Vector3();
       while (!world.game.over && world.tick < TO) {
@@ -124,13 +173,27 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
           if (m === "Donnie" && world.tick >= PADS_FROM && world.tick <= PADS_TO) {
             const seen = new Set<THREE.Skeleton>();
             let lowY = Infinity, lowR = 0, under = 0;
+            let inR = Infinity, outR = 0, ring = 0;
+            const ins = { rough: 0, film: 0 }, deep = { rough: 0, film: 0 }, deepAt = { rough: "", film: "" };
             for (const pad of padsOf) {
               if (!seen.has(pad.s.skeleton)) { pad.s.skeleton.update(); seen.add(pad.s.skeleton); }
               pad.s.getVertexPosition(pad.i, q).applyMatrix4(pad.s.matrixWorld);
               const r = Math.hypot(q.x, q.z);
               if (q.y < FELT_Y && r < RAIL_R) under++;
               if (q.y < lowY) { lowY = q.y; lowR = r; }
+              if (r < inR) inR = r;
+              if (r > outR) outR = r;
+              if (r > 0.515 && r < 0.601) {
+                ring++;
+                for (const set of SETS) {
+                  const f = facesAt(rails[set], q.x, q.z);
+                  if (f.n < 1 || q.y >= f.top || (f.n > 1 && q.y <= f.low)) continue;
+                  ins[set]++;
+                  if (f.top - q.y > deep[set]) { deep[set] = f.top - q.y; deepAt[set] = `${(r * 1000).toFixed(0)} mm out, the point ${((q.y - FELT_Y) * 1000).toFixed(1)} mm and the rail's face ${((f.top - FELT_Y) * 1000).toFixed(1)} mm over the felt's height`; }
+                }
+              }
             }
+            railRows.push({ tick: world.tick, inside: { ...ins }, deep: { ...deep }, text: `pad points from ${(inR * 1000).toFixed(0)} to ${(outR * 1000).toFixed(0)} mm out, ${ring} of ${padsOf.length} over the rail's ring (516 to 600 mm); under the rail's drawn face: ${SETS.map((set) => `${set} ${ins[set]} of ${padsOf.length}${ins[set] ? `, deepest ${(deep[set] * 1000).toFixed(1)} mm (${deepAt[set]})` : ""}`).join("; ")}` });
             seated.bones.Donnie.R.getWorldPosition(q);
             padRows.push({ tick: world.tick, under, text: `${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}` : ""}; wrist ${((q.y - FELT_Y) * 1000).toFixed(1)} mm over the felt, ${(Math.hypot(q.x, q.z) * 1000).toFixed(0)} mm out; lowest pad point ${((lowY - FELT_Y) * 1000).toFixed(1)} mm, ${(lowR * 1000).toFixed(0)} mm out of ${(RAIL_R * 1000).toFixed(0)}; pad points under the felt inside the rail ${under} of ${padsOf.length}` });
           }
@@ -164,6 +227,16 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       for (const r of padRows) console.log(`PADS ${r.tick} ${inG(r.tick) ? "G" : "-"}${inN(r.tick) ? "N" : "-"} ${r.text}`);
       const count = (f: (t: number) => boolean) => `${padRows.filter((r) => f(r.tick) && r.under > 0).length} of ${padRows.filter((r) => f(r.tick)).length}`;
       console.log(`PADS SUM ticks with a pad point under the felt inside the rail: G and not N ${count((t) => inG(t) && !inN(t))}; G and N ${count((t) => inG(t) && inN(t))}; N and not G ${count((t) => !inG(t) && inN(t))}; neither ${count((t) => !inG(t) && !inN(t))}`);
+      for (const set of SETS) {
+        const a = facesAt(rails[set], 0.545, 0), b = facesAt(rails[set], 0.579, 0), c = facesAt(rails[set], 0.632, 0);
+        console.log(`RAIL READ ${set}: ${rails[set].n} faces; at 545 mm out ${a.n} face, top ${((a.top - FELT_Y) * 1000).toFixed(1)} mm over the felt's height; at 579 mm ${b.n} faces, top ${((b.top - FELT_Y) * 1000).toFixed(1)} mm, lowest ${((b.low - FELT_Y) * 1000).toFixed(1)} mm; at 632 mm ${c.n} faces`);
+      }
+      for (const r of railRows) console.log(`RAIL ${r.tick} ${inG(r.tick) ? "G" : "-"} ${r.text}`);
+      for (const set of SETS) {
+        const hit = railRows.filter((r) => r.inside[set] > 0);
+        const deepest = hit.reduce((m, r) => (r.deep[set] > m.d ? { d: r.deep[set], t: r.tick } : m), { d: 0, t: -1 });
+        console.log(`RAIL SUM ${set}: ticks with a pad point under the rail's drawn face ${hit.length} of ${railRows.length}${hit.length ? ` (${hit[0]!.tick} to ${hit[hit.length - 1]!.tick}; before the giver's touch ${hit.filter((r) => r.tick < windows.g[0]).length}, from it on ${hit.filter((r) => r.tick >= windows.g[0]).length}); deepest ${(deepest.d * 1000).toFixed(1)} mm on tick ${deepest.t}; most points on one tick ${Math.max(...hit.map((r) => r.inside[set]))}` : ""}`);
+      }
       expect([...heldSeen.keys()].some((key) => key.startsWith("Donnie ")), "a held push of Donnie's in the window").toBe(true);
       expect(over, `ticks of the window with a wrist over ${BAR_MM} mm`).toEqual([]);
     } finally {
