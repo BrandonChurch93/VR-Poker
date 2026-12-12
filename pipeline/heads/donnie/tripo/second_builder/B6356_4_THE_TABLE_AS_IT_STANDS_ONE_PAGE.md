@@ -5239,6 +5239,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   of why any point is off.
   No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+  Added to item 233 at 9:26 AM MT Dec 12, what was sought:
+  - (7) SOUGHT, for "no file of the folder is such a record":
+    by `rg -l meanOffDeg` over the .json files of his folder
+    (mine left out) 2 files hold such a reading: his record,
+    and normals_in_shapes_trial_rough_sha256_9bc81f9f_not_
+    landed.json, whose laughPeak is the older face too (jawOpen
+    0.5, mouthUpperUp 0.0). None is at the join's face.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
