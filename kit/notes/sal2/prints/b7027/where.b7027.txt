@@ -1,0 +1,11 @@
+B7027 (1): px over 8 of 255 (grey difference), the third ff957454 against the tree at rest ff16c96a, night 26, rough; close cut (480, 340, 800, 660); the box on collar, tie and vest (590, 440, 700, 560) (of the still)
+age -1: in the close cut 5629; in the collar's box 210; grid 4 x 4 of 80 px squares, rows top to bottom, columns left to right:
+       0      0     81    690
+       0      0   1198     10
+       0      0      0      0
+     477   1804   1229    140
+age +4: in the close cut 11190; in the collar's box 267; grid 4 x 4 of 80 px squares, rows top to bottom, columns left to right:
+       7      0     64    690
+    1231    531   1216     10
+    3030    579      0      0
+       0     35   1630   2167
