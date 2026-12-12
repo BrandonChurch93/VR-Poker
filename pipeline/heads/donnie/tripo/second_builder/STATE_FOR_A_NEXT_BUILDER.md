@@ -2756,3 +2756,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   385,130 (the 13) stay further off under rows made at the
   frame's weights. NG2 and NG4 fell. Tally 600 cells, 134 not
   held, 5 not judged.
+
+## Note of 2:57 AM MT Dec 12
+
+- Read NH (item 187; /dev/shm/s1/nh.sh; 7 minutes): rough, over
+  every frame; 121,668 of 318,406 (every shape) and 86,125 of
+  240,414 (the 51) stay further off under rows made at the
+  frame's weights. NH1 to NH4 held. Tally 604 cells, 134 not
+  held, 5 not judged. Next mail due 3:07 AM.

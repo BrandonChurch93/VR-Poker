@@ -9469,3 +9469,35 @@ mend.
   weight 1 scaled.
 - NH4 (a GUESS): the 51: under half of the 240,414 stay.
 No cause supposed.
+
+### Read NH, written 2:57 AM MT Dec 12 (run 2:50 to 2:57 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames, 28,996 move the lips' box,
+12,775,721 moved point-frames), NO head file made, NO draw
+(reader 350f0ecc5 unchanged; two records b6437/b6898_further_
+off_point_frames_that_stay_further_off_when_rows_are_made_at_
+the_frame_s_weights_{a_row_on_every_shape,less_the_frown_
+nosesneer_and_press_pairs}_rough_0ede6f9a_join_0743e0b4e.
+json). Heads read back: ecafd11e 0ede6f9a 13409779.
+Rough 0ede6f9a, TIER rough, NOT FITTED.
+A row on every shape (57): further off under rows of weight 1
+scaled 318,406; of those, 121,668 (38.2 in 100) stay further
+off when each row is made at the frame's own weight and the
+rows are added; 196,738 do not. Further off under rows made at
+the frame's weights, all told: 178,685. Mean off degrees: no
+rows 14.258; rows scaled 5.665; rows made at the weights
+4.036.
+Rows on the 51: further off under rows scaled 240,414; 86,125
+(35.8 in 100) stay; 154,289 do not. Further off under rows made
+at the weights, all told: 131,403. Mean off: 14.258; 5.862;
+4.457.
+NH1 HELD (318,406; 240,414). NH2 HELD (121,668 is under half
+of 318,406). NH3 HELD (4.036 under 5.665). NH4 HELD (86,125
+is under half of 240,414).
+Rows made at a frame's weights are a sum no file format
+carries; this is no plan of a mend. Read against his records:
+none holds these (rg by content at read NG, 0 files). Why: NOT
+READ. No cause supposed. Nothing MET; no set picked or
+offered.
+- Tally: 604 cells, 134 not held, 5 not judged.
