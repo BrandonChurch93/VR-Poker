@@ -1,0 +1,53 @@
+rows_through_words.txt -- THE WORDS, FORECAST AND BOUND OF A SUM BY FILE: WHETHER THE INNER END PASSES THROUGH TEETH, TONGUE OR THE
+MOUTH'S INSIDE (the lead's B6972 (2), on my miss (m1) of Report 409). Clock read 5:51:07 AM MT, Dec 12, 2026, before writing.
+By /root/vince_head_second. Written and pushed BEFORE the tool (rows_through.py) exists. ONE start. No make, no draw, no test run,
+no head file changed; one process; nothing is written but the print. It is called no cure; no row is called MET by a sum; no
+bar is written here, because this is a reading. How any of it reads at the seat: UNKNOWN.
+
+WHAT IS SUMMED: the same two files (film, rough), units, two pairs (s 4.00, g -0.75) and (s 4.50, g -1.50) and the same laying on
+of changes as rows_end.py (rows_cut12_words_amend1.txt), the outer end cut 12 mm at every read. THREE READS a pair, 6 a file,
+12 in all, with their names as rows_end.py has them:
+  1   the outer end cut 12 mm alone (the base)
+  13  lengthened by 4 and lay up +3, front -3
+  15  lengthened by 4 and ring 0.60 and lay up +3, front -3
+THE POSES, each named by its source, 15 at each read:
+  the 11 tenths of the laugh's rise, 0.0 to 1.0 (row 665's own poses: the tool's table OWN, the faces' own laugh, times k/10),
+  moved by the pair's s and g as row 665 is read;
+  the four faces of row 719 (rest, scowl, sideEye, smile, from pipeline/heads/vince/presets.json), moved by the pair's s as row
+  719 is read.
+THE PARTS, by the head's own part numbers in each file (partNumbers): teeth_upper, teeth_lower, tongue, gums, mouth_interior.
+The skin is rows 719's and 585's matter and is not read here, save in R below.
+THE MEASURES, at each file, pair, read and pose, for each of the five parts:
+  X  how many of the part's triangles the stick's axis crosses between its inner end and its outer end, and how far from the inner
+     end each lies, in mm (every one printed; nothing cut).
+  X4 how many of those lie within 4.00 mm of the inner end (at reads 13 and 15 that is the added length; at the base, the
+     innermost 4 mm as the files stand).
+  E  the least distance from the inner end's centre to the part, in mm ("none" if no triangle of the part has its first corner
+     within 30 mm an axis). The ring's radius is printed beside it; E under the ring's radius says the end's ring reaches the part.
+  B  over the axis's places from the inner end to 16.0 mm along (steps of 0.5 mm): the least of the distance to the part less the
+     stick's radius, in mm, and where along. Under 0: the stick's round stands that deep in the part's surface.
+And once at each file, pair, read and pose:
+  R  the room past the end: from the inner end inward along the stick's own line, how far to the first triangle of the head (any
+     part), in mm, and that part's name ("none" if none within 60 mm).
+WHAT THIS DOES NOT SAY: whether a crossing can be seen from the seat (row 596 reads the teeth's crossings that show; it is not
+read again here beyond the control); how any of it reads at the seat. The parts are surfaces: X counts surfaces crossed by the
+axis, B says how deep the round stands past a surface; neither names a look.
+
+CONTROLS (written before any number): the tool's own controls at s = 0, g = 0 as rows_end.py has them, and read 1 of each pair
+against rows_pair3.print.txt (0.006 mm) and rows_more.print.txt (0.0002) as before; and, new: the line each of the three reads
+prints for rows 719, 585, P2, 596, 665 and 540 is the same, character for character, as rows_end.print.txt's line for that read
+(12 of 12 lines). If a control falls the tool prints NOT SUMMED and the forecast is not read.
+
+BOUND: forecast 45 s, bound 110 s; the tool ends itself at its bound. (Sized from rows_end.py: 40 reads and the controls in
+87.1 s; here 12 reads and the controls, and for each read 15 poses of the five parts' distances.) Once more at 1.5 times the
+bound, 165 s, if a start ends by its bound alone with no reading; said in the next mail if used. No start under 1,640 MB free on
+root; stop at 1,600 MB.
+
+THE FORECAST, written before the tool exists (each line prints HELD or FELL; none is reworded after):
+ Z1 the controls hold.
+ Z2 at the base, on both files at both pairs, the axis crosses the mouth's inside (mouth_interior) at none of the 15 poses.
+ Z3 at read 13, on film at both pairs, the axis crosses the tongue, the gums or the mouth's inside at one pose at least of the 15.
+ Z4 reads 13 and 15 print the same X, X4, E, B and R at every pose on both files at both pairs (the ring's radius enters none
+    of them).
+ Z5 the sum ends under 60 s, peak under 800 MB, 0 MB of root.
+ (The teeth, and rough at read 13: no forecast.)
