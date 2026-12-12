@@ -3164,3 +3164,16 @@ own lesson is to seek first. Sought now:
 What is new today is one line only: none of the 466 is used by
 a skin triangle (18,675, those that own texels), so his
 reader's counts and mm2 do not lean on them.
+
+## After the way back, one read more than B6635 (2)(d) asked: git's own walk of all that the names hold: FORECAST (5:58 PM MT)
+
+B6635 (2)(d)'s reads were made and held. They walk what my
+tips added since the fetch; they do not walk what the 427 names
+and the trees' HEADs hold from before. One read more, read-only,
+no gc: git fsck --connectivity-only --no-reflogs --no-dangling,
+under timeout 900, its words kept in /dev/shm/s1/fsck.log. The
+logs are left out by --no-reflogs because the 22 names' logs
+hold, as said, the fetch's line whose value no longer reads.
+- FS1: it ends within 900 s with exit 0.
+- FS2: its words hold no line with "missing" or "broken".
+- FS3: my tree clean after; disk / within 2 MB of before.
