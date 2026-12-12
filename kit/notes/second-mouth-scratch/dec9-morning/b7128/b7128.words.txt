@@ -1,0 +1,29 @@
+B7128 (the lead, clock read 11:45:25 AM MT Dec 12 by the lead; mine at the taking 11:45:33 AM): words, forecast and bound, pushed before the start.
+
+CAN MY TOOL TAKE MORE THAN ONE PICTURE IN A START: by its own lines, yes. The picture is taken by the page's api.still inside one page call, and the tool already takes two (the lit one and the one by part). More pictures in the same page call need no second start. Not tried before this start.
+
+THE ONE PAGE START: bash /tmp/l99/c241.sh 40 c241p /tmp/l99/c239p.npmlogs.after.txt
+ c241.sh is c239.sh through c241.sed (the wall 420 s, as granted). Its page tool c241.gen.mjs is c229.gen.mjs through c241.gen.sed: two places change.
+  After line 115 (the picture as the page sets it): every light with a shadow is listed (kind, name, parent, casting or not, shadow.intensity, strength, place) and the place of donnie_head_mount.
+   Then for each light that casts at that moment: its shadow.intensity alone is set 0, one picture is taken, every light is read back, and its shadow.intensity is put back as it was.
+   At the end every light is read back once more.
+  Line 260: the answer carries, for each of those pictures, the Lum of the two patches (the same px as the standing answer's patches).
+ The film tier, the standing film alone (1b847a62d9b9, handed to the page). No src line. No line of lights.ts or materials.ts touched. receiveShadow is left as the page sets it.
+ The made tool is not loaded dry and not checked by node before the start. If it does not parse, the start ends at once with no page; I say so.
+ BOUND: 420 s by the tool's own watcher. Gates of my paper: start 1,640 MB memory and 3,250 MB disk; stop 1,600 and 3,050. npm_config_logs_max=1000.
+ The run tree goes to bcbbbe7c and back to 4afd7ee6 by checkout alone. It does not go a second time.
+ Then the read by file; its tool is pushed before it runs.
+
+FORECAST:
+ Lights that cast: 4, all SpotLight (the lamp and the three men's top lights, by lights.ts lines 908 and 1074 as the read of 11:35 AM printed them). Pictures: 4.
+ WHICH LIGHT I AWAIT: Donnie's own top light, the casting light nearest above donnie_head_mount.
+ THE COUNTS with that light's shadow alone at 0: right 38 to 13, left 27 to 6 (as with all shadows off at 11:42 AM).
+ With each of the other three alone at 0: right 38 and left 27, the box's px at their very Lum.
+ If it is the lamp and not his top light, the same counts stand under the lamp's picture; I say so. If two lights share it, the counts lie between; I say which.
+ The picture as the page sets it: the check's number 38 and 27, px for px the standing answer of 6:44 AM.
+ Whether the check turns: it does not; its limit is 0.
+ Which draw casts the shadow: this read does not tell it.
+ The start: about 225 s (212 s and four pictures more); rc 0; lowest disk about 3,445 MB; npm's logs 31 to 32; the run tree back at 4afd7ee6 with 0 status lines.
+
+STANDING: the hold's first check RED on both tiers by name, found, not mended; rows 7 and 8; nothing MET; no src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no limit moved; no test changed; the trial stays where it is.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
