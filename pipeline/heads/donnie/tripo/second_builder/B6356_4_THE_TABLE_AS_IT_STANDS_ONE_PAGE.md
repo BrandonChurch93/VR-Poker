@@ -566,6 +566,25 @@ points to a block at its foot. Nothing is built.
     14f4b87fb beside his reader's records). Forecasts 265
     cells, 68 not held, 2 not judged.
 
+88. Added 6:04 PM MT: reads since item 87, each forecast first, on
+    the scratch film 13409779 (NOT FITTED; calls nothing MET;
+    no draw): (a) point by point beside ecafd11e by my reader
+    off_by_point_on_two_files_with_his_arithmetic.py (942c80bc8;
+    his arithmetic, its self-check beside his records): in the
+    lips' box at F1.33's peak 701 of 799 points read nearer by
+    over 1 degree with the rows and 83 FURTHER; 43 further by
+    over 10 degrees (11 at half the peak, 0 at a quarter);
+    15 points enter "over 10" and 388 leave it; outside the
+    box no point changes. (b) git's own walk after the way
+    back (fsck, connectivity only): no word with the logs left
+    out; with the logs, 210 lines, all of the logs' entries of
+    15 of the 22 names (FS4 fell on its count). (c) his reader
+    prints numpy's warning too; it falls on 466 points no skin
+    triangle uses (my record of Dec 10 holds the 466). A miss
+    of order: three sums written before the tool printed them
+    (no number wrong). Forecasts 281 cells, 69 not held, 2 not
+    judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

@@ -3342,3 +3342,13 @@ at the peak, 86 of 98 at half, 42 of 43 at a quarter (sums by
 a tool, below). This calls nothing MET; nothing said of how it
 looks.
 Forecasts in all: 281 cells, 69 not held, 2 not judged.
+
+## A miss of order in the block above (6:04 PM MT); no number wrong
+
+The three sums 231, 86 and 42 were written into the block
+before the tool's line had printed them (my own rule: no number
+into a paper before the line that reads it has printed), and
+"below" points at nothing in this paper. The tool's line, run
+in the same step after the writing, printed 231, 86, 42 (115
+and 116; 48 and 38; 34 and 8, the "scratch" cells of the ends'
+rows). The numbers stand; the order was wrong.
