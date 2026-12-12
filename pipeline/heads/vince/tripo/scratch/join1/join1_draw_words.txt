@@ -1,0 +1,36 @@
+join1_draw_words.txt -- by /root/vince_head_second; written after the clock read 7:17:37 PM MT, Friday December 11 (root free 2,192 MB,
+/dev/shm 3,750 MB, read in the same command). THE TWO DRAWS (d) of the trial "join 1" (join1_words.txt 1a9dbc18; the lead's B6663 (5) (d)).
+PUSHED BEFORE THE DRAW TOOL EXISTS AND BEFORE ANY DRAW. A TRIAL: not offered, not placed, not laid; no blind sheet; it names no bar.
+
+WHICH STILL. The sums (prints 5d9f9084 rough, 22be3e16 film) say, of the two stills my draw scripts give: the page's laugh still (cell (5):
+rough 2.00 px2 with a joining triangle NEAREST, film 0.00 NEAREST and 0.19 FIRST BY THE WORD) against REST (cell (6): 0.00 on both tiers).
+So both draws are the laugh, line C6.21, 60 ticks after its start, from the seat, 1280 x 720.
+
+DRAW 1, ROUGH FIRST. The trial file 9930dc33...rough.glb (named whole in the rough print) handed by --head to draw6.sh's own command
+ (the game tree /tmp/vh/game at a47f466e, drawer pipeline/mouth/proofb29.mjs, --views cam --faces laugh --line C6.21, the seat's camera):
+ ONE still. Told against the standing still /tmp/vh/sheetD/placed/laughseat/vince_rough_cam_laugh.png, drawn Dec 9 by that command with the
+ clone's rough head (its print: head b8de1b3f), 1,298,013 B; the same sha256 (424652ff...) was read at 7:16 PM on the seat laugh stills of
+ four later draws of the standing rough head (normals/draw1_rough_placed, foldnormal, foldswap, sheetT placed_rough). The light of that
+ tree is its own lights.ts (blob f4ad4501), which is NOT the export's (100e9233): the rough draw says nothing of the joined tip's light.
+DRAW 2, FILM. The trial file 9eba580b...film.glb (named whole in the film print) handed by --head to fold2_sheet_draw2.sh's own command
+ word for word (the export /tmp/vh/tip, drawer pipeline/mouth/proofb29f.mjs, --faces laugh --line C6.21 --ticks 18,60,70, close and seat):
+ six stills in one run. Told against the standing stills /dev/shm/fold2_sheet/tip/ (drawn 2:53 AM today with the clone's film head, its
+ print: blob 4bcaaff2; lights.ts 100e9233, drawer 69a3582e; the tool says whether these two blobs still read the same). The export needs
+ the copies of the approved pictures linked for the run (texel11_appr.sh begin, end after; copies under /dev/shm alone, deleted at end).
+ Whether two draws of ONE film file by this command give the same bytes is UNKNOWN (no such pair is on disk); it is not drawn to find out.
+EACH DRAW: one process, nothing beside it; scratch emptied first; memory, root and /dev/shm written before and after; refused under
+ 1,640 MB on root; stopped at 900 s (timeout 900); the browser's scratch in /dev/shm. Two draws in all and no third.
+
+WHAT IS COUNTED, by one small tool through the guard after each draw (no draw beside it): for each still and the standing still of the
+ same name: px that differ (any channel, any amount), the greatest difference in levels; for the seat's laugh still at tick 60: the px
+ that differ INSIDE and OUTSIDE the mouth's box of cell (5) of the sums' prints (rough x 600..662, y 356..381; film x 599..663,
+ y 355..382, both ends in). MARKED: one PNG a tier, the mouth's box and 12 px around it cut from the trial's seat still, 8 times as
+ large, each px that differs ringed; a second panel the same cut of the standing still. No approved picture is in it.
+
+FORECAST (before the draw tool exists)
+ (D1) rough, seat laugh: px that differ 3 to 40, every one inside the mouth's box; outside 0; the greatest difference over 20 levels.
+ (D2) film, seat laugh at tick 60: px that differ 0 to 6, inside the box; outside 0. Seat at ticks 18 and 70 and the three close
+      stills: 0 to 30 px each (the close camera and those ticks are in no sum).
+ (D3) cost: rough under 60 s; film under 330 s; memory's low over 3,500 MB; root 0 MB kept; /dev/shm about 9 MB of stills.
+WHAT THE DRAWS DO NOT SAY: how the px look to an eye (no word of that is written); any pose but the laugh; rough under the export's
+ light; whether a px differs by the head or by the draw where no second draw of one file exists.
