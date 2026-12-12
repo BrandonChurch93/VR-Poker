@@ -1,0 +1,8 @@
+#!/bin/bash
+# B6943 (3): the strip's two pages, night 14, rough, the seat's eye, every tick drawn in order from 13 before the keys' first tick to +92; the whole
+# steps +48..+68 and +84..+92 kept. One page at a time: the third trial, then the hair trial. The runner is b6765.d.sh as on strips 1 and 2.
+export LAST=92 KEEP=48,52,56,60,64,68,84,88,92
+HASHFILE=/dev/shm/b6765/T3.hash OUT=/dev/shm/b6943/T RUNS="rough.14.29472" bash /dev/shm/b6262/b6765.d.sh > /dev/shm/b6943/T/runner.log 2>&1
+grep -q "B6765-d rough night 14 EXIT 0" <(sed -n '/B6943 strip START/,$p' /tmp/k/b6013/state) || { echo "B6943 strip: the third's page did not end with exit 0; the hair's page NOT STARTED $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b6013/state; exit 1; }
+HASHFILE=/dev/shm/b6792/H.hash OUT=/dev/shm/b6943/H RUNS="rough.14.29472" bash /dev/shm/b6262/b6765.d.sh > /dev/shm/b6943/H/runner.log 2>&1
+echo "B6943 strip pages DONE $(TZ=America/Boise date '+%-I:%M:%S %p')" >> /tmp/k/b6013/state
