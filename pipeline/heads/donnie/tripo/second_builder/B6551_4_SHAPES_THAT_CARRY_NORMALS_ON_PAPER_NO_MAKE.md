@@ -2359,3 +2359,13 @@ way up: a quarter 43, half 98, the peak 342 on the scratch
 file; 179, 517, 715 with no rows. Not a draw; no px read;
 nothing said of how it looks; nothing proposed.
 Forecasts in all: 229 cells, 64 not held, 2 not judged.
+
+## The check of this paper's lines 2236 to 2361: FORECAST (5:25 PM MT)
+
+The tool of 700532846, not changed, on lines 2236 to 2361 against
+the b6609 records and the sums' records. Forecast:
+- VK9: 55 to 85 in 100 of the numbers read are found in a
+  record.
+- VK10: of those found in none, sorted by a tool by line and
+  read by eye, none is a count that a record holds as another
+  number.
