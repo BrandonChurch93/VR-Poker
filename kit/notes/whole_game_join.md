@@ -7241,3 +7241,19 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - (1861) to the lead after a clock read of 6:24:29 AM: the guard's three differences; the six lines (form asks nothing more; the three not carried, read by me; headset and reload whole not carried, on the list as red by turns or by name; his context-loss red on the top is OFF MY LIST, no reading of mine of the file on 0743e0b4; hostcheck on 0743e0b4 UNKNOWN on my paper;
   cost 9 starts about 1,900 s, 10 and about 2,300 s with the headset file; the build overwrites the tip's standing dist, 1 start more to put it back); next by (2): the merge on a not-offered branch of mine, not the unread line.
 - Nothing laid, nothing joined, no start yet.
+
+### B6986 (2): Z133 07307998 made; its gates begun; six starts ended (clock read 6:39:03 AM MT Dec 12; root free 1,750 MB)
+- Third reader (STATED, low LINE, 6:26 AM): turn 94 on 0743e0b4: headset 8 of 8 (A 141.9 s, B 128.7 s); reload 4 of 5 (B4478 104.4 s, B4561 295.4 s, rough green 4.91, film red 65.84); all slower than in the night's turns, cause UNKNOWN; his counts: rough 100 readings = 93 green, 7 red; headset A, B, B4478, B4561 100 of 100 green. No red off the list; nothing asked.
+- MEASURED by git (6:26 to 6:27 AM): `git fetch origin a5da067f6…` (the one hash; root 1,758 MB before and after); `bash /tmp/realmerge.sh a5da067f6… "Z133: …"` in /tmp/wt/m3 made
+  Z133 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a, parents 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 and a5da067f6ffddb0e0ae8cff9c52a38772e6d29ad, tree 8a30ecca03149c1a5d13f8ce0495049f1109502e (a5da067f6's own tree),
+  1 file against 0743e0b4 (src/main.ts +2 -0), author Brandon Church, the trailer once and last, approved 0 lines, 15 OK. Pushed at once: agent/whole-game-local-not-offered-3, `0743e0b4e..07307998c`, fast-forward, no force.
+  `bash /tmp/reccheck.sh 07307998…`: named 15, differ 0. NOT on the unread line; both tops 0743e0b4 (ls-remote, 2 lines, 6:27, 6:32, 6:35, 6:39 AM).
+- Forecast and bounds pushed BEFORE the first start: kit/notes/whole_game_join_tools/b6986/forecast.md and seq31.sh at 3e6ac3034f9196a885b2b804dac3465c3cb10898 (6:29 AM).
+- MEASURED on Z133 in the standing tree (seq31.sh begun 6:29:19 AM; the tip's dist moved to /dev/shm; one start at a time; log /dev/shm/b6986/seq31.log):
+  - tsc (`npx tsc --noEmit`): exit 0, 8.16 s (forecast 15).
+  - the three, each alone (`npx vitest run --project unit <file>`, 1 file each): tests/table.dealjoin 5 of 5, exit 0, 84.57 s (forecast 85); tests/shop.economy-stress 12 of 12, exit 0, 90.48 s (90); tests/hands.playthrough 6 of 6, exit 0, 74.37 s (75).
+  - build (`npm run build`): exit 0, 34.29 s (forecast 27; bound 60); dist 3,915 files, 278 MB; stamp commit 07307998…, changes "", index 20930ce12761110f, lobbyStill true.
+  - hostcheck (`node tools/hostcheck.mjs --skip-build --strict`): exit 0, 18.21 s (forecast 17), "Hostcheck: PASS, 13 of 13 lines"; the first load 4 files, 4.74 MB of 25 MB (0.8 s); until ready 52 files, 64.83 MB, 8.9 s; the whole site 283.06 MB of 400.
+  - Root at each start: 2,034 MB (starts 1 to 5), 1,756 MB (start 6). Status 0 and 0 chrome after each.
+- The reload file whole began about 6:34:51 AM (start 7); after it the context-loss file (8) and the made files (9). This commit is pushed between two starts, or beside a start if none ends in time (said then as a slip).
+- Nothing laid, nothing joined.
