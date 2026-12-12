@@ -1,0 +1,143 @@
+B7175 (3): ON PAPER, NO START. WHAT THE BOW WAS TO MEND, WHAT I
+WOULD TRY NEXT THAT KEEPS LINE 117 GREEN, AND WHAT ELSE IS OPEN
+The table's second builder, 1:08 PM MT, Dec 12, 2026 (clock read).
+No start was made for this paper. Every number is from a print
+already pushed: MEASURED by me then (the print is named), NOT
+CAST by the first table unless said. Headset: UNKNOWN against
+every number. STATED by a reader = his word on a sheet. Nothing
+here is a bar, a pin or a limit; no test of record is written,
+changed, reworded or copied; nothing named, offered, joined or
+laid; faults FOUND, NOT MENDED. No word here on how a picture
+reads: a picture is named with the ticks of its cells and what
+my probe counts on those ticks.
+
+(i) WHAT THE SEAT SEES THAT THE BOWED WAY WAS TO MEND, ONE LINE
+ On the top, while Donnie lays his fan down to his row or takes
+ it up, cards of that fan stand through the first and second
+ joints of the fingers of his left hand and through its palm,
+ on the four ticks of the way next to his hand.
+ THE PRINT on the top 0743e0b4 (Donnie, every way of the night,
+ seed 2 | seed 3; pairs of a part and a card on a tick):
+  joints through a card of his fan on its way   1,789 | 2,495
+  palm through a card of his fan on its way       303 |   421
+  on 45 of 45 | 63 of 63 ways: 10 to 60 | 9 to 60 joint pairs
+  and 1 to 12 | 1 to 12 palm pairs a way (COUNTED now from the
+  two tables named below, no start). Prints b7043.2.tipnot.seed2.0743e0b4.* and
+  b7066.1.tipnot.seed3.0743e0b4.*; way for way in
+  b7082.3.table.seed2.top.a4.out.txt and .seed3. of the same.
+  His first way down (S 5965) and first way up (S 4699), seed 2
+  (b6929.2.paper.txt): 38 and 39 pairs, on ticks 5965 to 5968
+  (22, 6, 5, 5) and 4706 to 4709 (5, 6, 6, 22); the deepest
+  16.229 and 16.093 mm. CAST by the first table (STATED, his
+  mail of 4:01:55 AM): the any-part counts 85 and 65 alone.
+ THE PICTURE on the top: b6940.2.sheet.top-above.a-below.
+  down.1x.png and .up.1x.png (stills/table_builder_twentyone;
+  the ROW ABOVE is the top, ten cells: ticks 5965 to 5974, and
+  4701 to 4710). By the probe the top's pairs lie on the ticks
+  of cells 1 to 4 of the row above (down) and cells 6 to 9 (up).
+  What stood between the seat's eye and his hand in those
+  cells I wrote then: b6940.2.result.txt lines 77 and 78
+  (STATED from my own look). No reader has read these sheets
+  for this that I hold a row of.
+ OF THE SAME KIND, not Donnie's: Sal's second joints through
+  his cards on the first ticks of three ways of his, 7.293 to
+  8.254 mm (middle), 1.172 to 6.036 (index); and on tick 31057
+  card.39 between the last joint of his second finger and the
+  skin beyond it (b6912.1.result.txt, b6877.1.result.txt; the
+  top). Both readers of sheet m449 named card px at that
+  finger's tip on that tick (STATED by them: 202; 159 and 192
+  px; read on ab14c7dc; from 31057 on the top reads the same
+  by b6877). Vince: his first two ways alone are read; the
+  rest of his night UNKNOWN. No trial of mine bows Sal or Vince.
+
+(ii) THE SMALLEST CHANGE I WOULD TRY NEXT THAT KEEPS LINE 117
+GREEN: NONE. I hold there is none in the table's files.
+ Why, by file (tests/table.carryfan.test.ts on the top, lines
+ 103 to 117; b7150.2.byfile.txt): line 117 holds the drawn
+ place of each card of Vince's and Donnie's on its way within
+ 0.01 mm of ONE point, the straight line from its place in his
+ row to its place in his hand at the share gone. The fingers
+ stand on that line: on the top every way has the pairs. So
+ any way that takes a card clear of them moves its place off
+ the line; my bowed ways move it 11.9 to 85.9 mm
+ (b7161.3.words.txt), 1,190 times the 0.01 mm at the least.
+ What line 117 leaves free, and why I would try none of it:
+  a. The card's TURN on the way (line 117 reads no turn). The
+     card's middle still goes through where the joints are. I
+     hold no count that any turn takes one pair away; my prints
+     hold no place of a joint to count it from. Forecast:
+     UNKNOWN; I will not write a range I cannot ground. It
+     would cost a new probe line and a start before any trial.
+  b. The two ENDS. The file takes them from the drawer's own
+     code (rowCardPose, fanCardPose, fanHoldOf of his left
+     hold), so its line moves with them. But the hand's end is
+     where the fan stands in his hand on every tick he holds
+     it, and fanHoldOf is in src/scenes/men/holds.ts (line 109
+     on the top, git grep): not my file.
+  c. His FINGERS' pose on those four ticks (open, then close):
+     the men's builder's. On the top's straight way the joints
+     are 16.229 mm deep at the most on his first two ways
+     (b6929.2.paper.txt 1), and the palm beside. Not mine;
+     nothing is sent (B6940 (4)).
+  d. A bow drawn only where the file does not look (the file
+     plays his clips by hand; a night's way goes by the
+     world's share: by file, not tried) might keep it green by
+     its letter and would go against its words. I do not
+     propose it and will not build it.
+ So for (i) what is left is not mine to try: the lead's word on
+ B785 (4) and B818 (3) (the straight line, or the 12 ticks
+ alone), or the men's fingers. (a4) 0ec9a052 stays a trial.
+
+(iii) WHAT ELSE OF MY LIST IS OPEN AT THE TABLE, WORST FIRST
+ The order is STATED, my own judgement, by: how deep in mm, on
+ how many ticks of a night, and whether a reader named it. No
+ look of mine is in it. Read on the top 0743e0b4 today unless
+ said; Donnie's numbers are seed 2 | seed 3.
+ 1. A CARD DONNIE KEEPS STANDS THROUGH THE CARD HE GIVES UP,
+    on his way down after a draw: 245 | 452 rim crossings on
+    38 | 75 ticks, the deepest 30.6 | 28.5 mm
+    (b7082.result.txt, the top's column). By file
+    (b7082.result.txt (1)): the given-up card comes down at
+    its own pace, 20 to 30 mm over the kept ones, and stays
+    upright about 3 ticks longer. Picture on the top:
+    b7031.1.sheet.top.a2r90.w12138.1x.png, row above, cell 5
+    (tick 12142, 30.622 mm by the probe). No reader's row.
+    (a4)'s 12 lines (draw.ts alone, the TURN of the given-up
+    card, no place touched) took it to 0 | 0, but on the bow.
+    On the top without the bow: NOT RUN.
+    Vince: 3 ticks of his first way down, 0.925 mm at the most
+    (b6893.2.result.txt); the rest of his night UNKNOWN.
+ 2. A RIM OF ONE OF SAL'S CARDS THROUGH ANOTHER, his five on
+    their way down in "deal the draw": 6 of 21 ticks (31057 to
+    31062), 8 to 12 pairs, 11.471 mm (b6877.1.result.txt, seed
+    2, one way read). Both readers of m449 named a pale strip
+    in those cells (STATED by them: 61 and 95 px). By file
+    (b6883.way.paper.txt): each of the five has its own line
+    and its own turn, and going down the face swings first, at
+    the hand. Other ways of Sal's, other seeds: UNKNOWN.
+ 3. A PART OF DONNIE'S HAND THROUGH A CARD NOT HIS: 252 | 378
+    pairs; and TWO CARDS NOT HIS through one another by his
+    hand: 25 | 39 (b7082.result.txt). Where the card not his
+    is (flying, lying): the probe prints no place for it.
+ 4. THE FAN AS IT STANDS IN DONNIE'S HAND, every tick he holds
+    it, every tree: the hand's mesh through all five cards,
+    the lesser side 45.5 to 57.8 mm; index1 through card.40 by
+    2.818 mm; middle1 through card.8 by 12.843 mm on tick 5964
+    (b6929.2.paper.txt 3c; first ways of seed 2 alone). The
+    fan's place in his hand is the men's file (ii b).
+ 5. NOT READ ON THE TOP SINCE DEC 9 (table.NOTMET.table_
+    builder_twentyone.txt, trees of Dec 9; on the top each is
+    UNKNOWN, so I do not rank them among 1 to 4): the pot's
+    stacks in one another and 12 deep at the night's fullest;
+    three darts' tails as one shape from the seat (the shop's
+    answer); the player's fan coming down in a jump past
+    Donnie's hair (the hands' owner's file). If the pot is
+    still as on Dec 9 it would stand before 1 in my judgement:
+    it lies in the middle through a whole hand, where 1 to 4
+    last 1 to 7 ticks of a way. A read of it is an unnamed
+    run and is asked first (B6666 (1)).
+
+WHAT I TAKE UNDER B7175 (4), my default: item 1. Words and
+forecast pushed first, by file first: (a4)'s 12 lines on the
+top alone, with no bow, as a scratch trial; then at the most
+two starts, one at a time. Not started by this paper.
