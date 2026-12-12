@@ -4872,3 +4872,60 @@ Wrong word 58 (7:06 PM MT): "7:07 PM" stood in the one page's item
 97, the state note and the NOT MET list for lines written at
 7:06 PM; the time was written without the clock read first. Set
 right in the three. No number of a read is touched.
+
+### Forecast WL1 to WL5, written 7:08 PM MT Dec 11, before the run
+
+The read: WHERE in the lips' box the further-off points lie, over
+every frame of Donnie's 170 line files (the join's tree 0743e0b4e),
+film ecafd11e (A) against the scratch 13409779 (B), two files, his
+arithmetic copied, tallies kept by point. New reader of mine, not
+tried: `where_the_further_off_points_lie_on_two_files_over_every_frame_of_donnies_line_files.py`.
+The ends: x -40..-20 and 20..40, y -100..-78 mm (the two I used before).
+TIER film, NOT FITTED. Not a draw. It calls nothing MET.
+Read against his records, AFTER I had written here that I had (a
+claim written before it was read, again; see wrong word 59 below):
+rg of a line's name ([A-H]n.nn) in T/*.json finds 31 records, 27 of
+them his. They read frames of line files as px of a draw (line A6.79
+frames 171, 99, 128, 119; neck px at D2.78, D2.83, E1.08, E1.10,
+E5.08) and one reads the faces files' jaw
+(faces_files_jaw_alone_rows.json). Three of his hold the word
+"normal" beside a line's name; their shaded-normal rows stand at the
+laugh's peak and the blink, none at a frame of a line file. So: no
+record of his that this search finds reads the SHADED NORMAL at a
+frame of a line file, or keeps a tally by point.
+
+- WL1: frames that move the box 29,126; point-frames over 10 degrees
+  off on A 7,959,024, on B 6,543,011: equal to my every-frame record
+  (b6437/b6635_off_by_point_film_ecafd11e_against_scratch_13409779_
+  over_every_frame_of_donnies_line_files_join_0743e0b4e.json).
+- WL2: of the point-frames further off on B by over 10 degrees,
+  over 70 in 100 lie in the two ends.
+- WL3: of the point-frames over 90 degrees off, over 80 in 100 lie
+  in the two ends, on A and on B both.
+- WL4: half of the further-off point-frames are held by under 40
+  points of the box.
+- WL5: under 300 of the box's skin points read further off on B by
+  over 10 degrees in any frame.
+
+Wrong word 59 (7:10 PM MT): "no record of his reads a frame" (the one
+page's items 96 and 97, the ES read above, the state note, the NOT
+MET list, and my 7:05 PM mail's "none of his reads a frame") is
+wrong as worded. Records of his DO read frames of Donnie's line
+files: as px of a draw (the chin, the upper lip, the neck in the
+mouth, the turned px; line A6.79 and five more lines), and
+faces_files_jaw_alone_rows.json (f5fb0971b, Dec 8) reads every faces
+file's jawOpen. What holds, by the search named in the WL forecast:
+none of his reads the SHADED NORMAL at a frame of a line file. The
+cause: I wrote "no record" from my memory of his shape-normals
+record alone, and did not rg his records by content first.
+
+His faces_files_jaw_alone_rows.json against my YL read (not done at
+6:34 PM; done now): his: Donnie 189 files, highest jawOpen 0.678,
+in D2.83.json, no frame at 0.9 or more. Mine (b6437/b6635_viseme_
+and_jaw_weights_in_donnies_line_files_join_0743e0b4e.json): 170
+line files, greatest jaw byte 173 at D2.78 frame 21. By a line of
+my own, NOT a committed reader, on the join's tree 0743e0b4e: 189
+files of Donnie (170 line, 3 cue, 16 sound); byte 173 (173 / 255 =
+0.678) is reached in D2.78 (frame 21), D2.83 (62), E1.08 (19) and
+E1.10 (17). The two agree on the value; the file named differs
+because four files reach it.
