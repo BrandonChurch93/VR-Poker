@@ -1,0 +1,32 @@
+Vince: wrist joint at the clip's first step -0.64232 0.81667 +0.16784, pocket step 6, grab step 16, last step 25
+  first step to the pocket pose: straight 255.9 mm, at 60 mm a step 5 steps of 51.2 mm; along the clip's own steps 255.9 mm in 6 steps
+  first step to the grab pose: straight 195.2 mm, at 60 mm a step 4 steps of 48.8 mm; along the clip's own steps 557.3 mm in 16 steps
+  pocket pose to the grab pose: straight 286.8 mm, at 60 mm a step 5 steps of 57.4 mm; along the clip's own steps 301.4 mm in 10 steps
+  grab pose to the last step: straight 201.5 mm, at 60 mm a step 4 steps of 50.4 mm; along the clip's own steps 210.0 mm in 9 steps
+  last step to the first step (the hand home against where it began): straight 23.3 mm, at 60 mm a step 1 steps of 23.3 mm; along the clip's own steps nan mm in 25 steps
+  first step to the pocket and on to the grab, each leg straight at 60 mm a step: 10 steps, the grab pose drawn on tick 40
+  the straight way pocket to grab: wrist under the rail's top inside the table's edge on 0 of 101 points
+  the clip as it is, 24 ticks given: steps 0 to 5 are drawn (ticks 0 to 20), the wrist's way 232.6 mm, longest step 46.5 mm; the pocket pose (step 6) is not drawn
+  the clip as it is, 28 ticks given: steps 0 to 6 are drawn (ticks 0 to 24), the wrist's way 255.9 mm, longest step 46.5 mm; the pocket pose (step 6) is drawn on tick 24
+  the clip's tail read backward (step 25 down to the grab pose): 9 steps, 6 of them moving, 210.0 mm, longest 48.5 mm; from the clip's first step to its last step 23.3 mm, to step 24 29.2 mm
+  the step from the pocket on that is nearest the first step: step 25, 23.3 mm
+Donnie: wrist joint at the clip's first step +0.59518 0.81200 -0.14824, pocket step 6, grab step 14, last step 20
+  first step to the pocket pose: straight 229.8 mm, at 60 mm a step 4 steps of 57.5 mm; along the clip's own steps 229.8 mm in 6 steps
+  first step to the grab pose: straight 194.9 mm, at 60 mm a step 4 steps of 48.7 mm; along the clip's own steps 607.9 mm in 14 steps
+  pocket pose to the grab pose: straight 369.9 mm, at 60 mm a step 7 steps of 52.8 mm; along the clip's own steps 378.1 mm in 8 steps
+  grab pose to the last step: straight 194.9 mm, at 60 mm a step 4 steps of 48.7 mm; along the clip's own steps 201.0 mm in 6 steps
+  last step to the first step (the hand home against where it began): straight 0.0 mm, at 60 mm a step 0 steps of 0.0 mm; along the clip's own steps nan mm in 20 steps
+  first step to the pocket and on to the grab, each leg straight at 60 mm a step: 11 steps, the grab pose drawn on tick 44
+  the straight way pocket to grab: wrist under the rail's top inside the table's edge on 29 of 101 points, most 48.1 mm, from 0.46 to 0.74 of the way
+  the clip as it is, 24 ticks given: steps 0 to 5 are drawn (ticks 0 to 20), the wrist's way 206.8 mm, longest step 46.0 mm; the pocket pose (step 6) is not drawn
+  the clip as it is, 28 ticks given: steps 0 to 6 are drawn (ticks 0 to 24), the wrist's way 229.8 mm, longest step 46.0 mm; the pocket pose (step 6) is drawn on tick 24
+  the clip's tail read backward (step 20 down to the grab pose): 6 steps, 6 of them moving, 201.0 mm, longest 46.5 mm; from the clip's first step to its last step 0.0 mm, to step 19 23.2 mm
+  the step from the pocket on that is nearest the first step: step 20, 0.0 mm
+
+(b) the six top-ups of the three nights (b6614/t2.topups.txt), ticks: today's run = the top-up's given + the payment's share; if the payment waited for the let go (64 Vince, 56 Donnie) or for the hand home (104, 84); A = the payment keeps today's share, B = the payment takes its own seconds on whole steps (52 a call or an ante, 56 a raise)
+  seed 1987 Donnie top up since 38868, then call: today 24 + 24 = 48; to the let go A 80 (+32), B 108 (+60); to the hand home A 108 (+60), B 136 (+88)
+  seed 1987 Vince top up since 68312, then ante: today 24 + 24 = 48; to the let go A 88 (+40), B 116 (+68); to the hand home A 128 (+80), B 156 (+108)
+  seed 1987 Vince top up since 93680, then call: today 24 + 24 = 48; to the let go A 88 (+40), B 116 (+68); to the hand home A 128 (+80), B 156 (+108)
+  seed 2 Donnie top up since 47384, then call: today 24 + 24 = 48; to the let go A 80 (+32), B 108 (+60); to the hand home A 108 (+60), B 136 (+88)
+  seed 1 Vince top up since 28100, then raise: today 28 + 28 = 56; to the let go A 92 (+36), B 120 (+64); to the hand home A 132 (+76), B 160 (+104)
+  seed 1 Donnie top up since 33400, then raise: today 28 + 28 = 56; to the let go A 84 (+28), B 112 (+56); to the hand home A 112 (+56), B 140 (+84)
