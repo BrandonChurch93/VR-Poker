@@ -608,3 +608,27 @@ So "with no hand at it" of section 4 holds BY FILE, by this road (no steps given
 other half stays as section 23 has it: from stacks at rest only where enough rest.
 If his action then is a push clip's own (he began "push a bet" within the 4 ticks) the giver gives steps as
 for any payment. Not run.
+
+## 24. B6834: four starts, one after the other. FORECASTS, each written and pushed before its start
+
+Pace BY SUM from section 22.1, set right: seed 2's row of tests/men.wrists60 ended between 88 and 113 s after
+the start (its line was not in the print at 88 s; my next read came 25 s later), so 1.1 to 1.5 ms a tick with
+the two men drawn each tick, and about 10 s before the first tick.
+
+### 24.1 Start (1): the wrist read of seed 2. FORECAST
+Command: `ZZ_SEED=2 ZZ_MAN=Donnie ZZ_FROM=47404 ZZ_TO=47424 NO_COLOR=1 timeout 94 npx vitest run
+tests/zz_wristread.test.ts` on the tool branch dbe7ea21 (the trial 993a2475 and three tool commits), with the
+one untracked probe tests/zz_wristread.test.ts (taken out after start (2)); one process; rough files; root
+read first. The probe draws Vince and Donnie on every tick as tests/men.wrists60 does and prints, on each tick
+of the span: Donnie's action, variant and start tick; the clip and step drawn; hand_R in the room; its step
+from the tick before by x, y, z; the payments that wait; each stack of his with a push stamp (kind, nth, first
+tick, since, known, action, where it lay, the stamped top, the wrist's way to the top, where the world has it).
+- Seconds: 75 (bound 94, 1.25 times). Exit 0. Least available 6,500 MB or more. Root within 5 MB.
+- The step of hand_R on tick 47,421: within 1 mm of 195.2 mm. Every other step of the span under 60 mm.
+- Donnie's action on tick 47,420: "call", variant 3, since 47,408.
+- Two stacks with a "call" stamp, nth 0 and 1 of 2, since 47,408 and known 47,420 on tick 47,420; none with
+  a since on ticks 47,404 to 47,419.
+- Their first tick: 47,420 (weak, 5 in 10; 47,416, pushed by the 120 ticks' end, is the other reading: by an
+  older print of older code his top-up is on tick 47,296).
+- A payment waits ("call 2") on tick 47,404; none waits on tick 47,420.
+- On tick 47,421 the wrist is nearer the stamped top than on tick 47,420 (weak).
