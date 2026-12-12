@@ -1,0 +1,13 @@
+B6647-l trial4 night 21 (rough) on 55460d3f EXIT 0, 15 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:46:26 PM
+B6647-l trial4 night 14 (rough) on 55460d3f EXIT 0, 13 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:46:39 PM
+B6647-l trial4 night 16 (rough) on 55460d3f EXIT 0, 36 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:47:15 PM
+B6647-l trial4 night 27 (rough) on 55460d3f EXIT 0, 13 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:47:28 PM
+B6647-l trial4 night 11 (rough) on 55460d3f EXIT 0, 14 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:47:42 PM
+B6647-l trial4 night 26 (rough) on 55460d3f EXIT 0, 10 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:47:54 PM
+B6647-l trial4 night 28 (rough) on 55460d3f EXIT 0, 13 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:48:07 PM
+B6647-l trial4 night 13 (rough) on 55460d3f EXIT 0, 18 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:48:25 PM
+B6647-l trial4 night 29 (rough) on 55460d3f EXIT 0, 15 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:48:40 PM
+B6647-l trial4 night 12 (rough) on 55460d3f EXIT 0, 21 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:49:01 PM
+B6647-l trial4 night 7 (rough) on 55460d3f EXIT 0, 21 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:49:23 PM
+B6647-l trial4 night 3 (rough) on 55460d3f EXIT 0, 28 s, lines 28, disk before 1711 low 1697 | status 0 disk 1711 9:49:51 PM
+B6647-l trial4 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1711 9:49:51 PM
