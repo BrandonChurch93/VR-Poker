@@ -3815,3 +3815,11 @@ my own words of the mails; not copied here.)
 - Added to item 234 at 9:39 AM: of the 110, the 2 that are
   Donnie's by name read no shape's normal (`normalized`, a
   flag; a primitive's own NORMAL at rest). 108 NOT READ.
+
+## A slip, 9:40 AM MT Dec 12: a mail written over its length
+
+- The mail written at 9:39 AM was 179 words by wc -w (pushed
+  d51af2099) where every mail of mine keeps under 150. NOT
+  sent; cut to 149 words; the mail that goes says so first.
+- LESSON: wc -w is read BEFORE the words are committed, and
+  the commit is made only under 150.

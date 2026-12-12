@@ -1041,7 +1041,11 @@ Next: by file, no start: the join's tests/faces.laugh-shapes.test.ts. Mail 9:50 
 
 SENT 9:26 AM MT Dec 12 (the words above, 148 by wc -w; the paper's time was mended in the commit that holds these words, cf17f284c).
 
-## Mail of 9:39 AM MT Dec 12 (179 words)
+## Mail of 9:39 AM MT Dec 12 (179 words): NOT SENT
+
+These words were written and pushed (d51af2099) and NOT sent:
+179 words, where every mail of mine keeps under 150. The mail
+below stands for it and says so first.
 
 Clock 9:39 AM MT. Disk / 2952 MB. Tip ec2d9a09a. By file; no start; no head file made; nothing fitted, drawn, offered.
 MISSES FIRST: none new. 185 of 816 fallen, 5 not judged. What the failed 9:27 turn held I cannot see; the tree was clean.
@@ -1049,4 +1053,13 @@ Item 234, by file: the join's laugh-shapes test LAYS the whole join's face by fa
 Item 235, B7063 (4), not granted: (a) on the heads of record it stands (item 218): 0 starts. (b) On a head holding rows: a make first, then ONE start, under a minute, 2 records under 2 kB. (c) A whole-face read speaks for 11 of 189 rows. (d) Elsewhere the mouth is the file's.
 Guard: nothing differs.
 Why: NOT READ. Nothing MET.
+Next: by file, no start: whether the tick's adds are 0 in his laugh. Mail 10:15 AM.
+
+## Mail of 9:40 AM MT Dec 12 (149 words)
+
+Clock 9:40 AM MT. Disk / 2952 MB. Tip d51af2099. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: a mail of 179 words, cut before sending. 185 of 816 fallen, 5 not judged.
+Item 234, by file: the join's laugh-shapes test LAYS the whole join's face (faceAt, sound way; jaw 1, hold 1) and reads POSITIONS only: Donnie's eyes, mouth, lip gap, brows. No bar on his shaded normal in the join's tests.
+Item 235, B7063 (4), not granted: (a) on the heads of record it stands (item 218): 0 starts. (b) On a head holding rows: a make, then ONE start, under a minute, under 4 kB. (c) A whole-face read speaks for 11 of 189 rows.
+Guard: nothing differs. Why: NOT READ. Nothing MET.
 Next: by file, no start: whether the tick's adds are 0 in his laugh. Mail 10:15 AM.
