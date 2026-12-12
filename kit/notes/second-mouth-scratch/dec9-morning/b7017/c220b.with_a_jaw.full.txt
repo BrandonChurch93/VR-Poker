@@ -1,0 +1,21 @@
+c220b json corner_pit_at_the_hold_with_a_jaw_fitted.json : the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+corner_pit_at_the_hold_with_a_jaw_fitted.json: blob 2fc3d8972a, 39893 bytes
+tool pipeline/heads/donnie/tripo/second_builder/corner_pit.py; says: B4327 (4): the pit's row read on jaw lots of the next sheet (jaw 0.30 lift 0.18 on both tiers; 0.45 lift 0.20 on film), the pair as it stands; the stills of 0.45 rough and of 0.60 are not read: the corner's box leaves the traced box; a reader's print; dark is Lum under 40.0
+STILL k30_film_hold_gl: head file w7.n.film.glb 2da45963; face shapes: {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "browOuterUpLeft": 0.34, "browOuterUpRight": 0.38, "browInnerUp": 0.36, "jawOpen": 0.3, "mouthUpperUpLeft"
+   pictureRight: corner point 2342 at px [873.3, 530.8]; box [867, 530, 877, 536]; px by kind {"the head's skin": 24, "the mouth's piece 5": 36}; dark px 33 by kind {"the head's skin": 1, "the mouth's piece 5": 32}; of the mouths piece 32; of the heads skin 1; the loops widest opening 0.7 px
+      the loops opening by column of the box (column:px): 867:-7.5 868:-7.5 869:None 870:None 871:None 872:0.7 873:0.7 874:0.7 875:None 876:None
+   pictureLeft: corner point 2111 at px [725.1, 532.0]; box [722, 531, 732, 537]; px by kind {"the head's skin": 24, "the mouth's piece 5": 36}; dark px 28 by kind {"the mouth's piece 5": 28}; of the mouths piece 28; of the heads skin 0; the loops widest opening 0.6 px
+      the loops opening by column of the box (column:px): 722:None 723:None 724:0.5 725:-0.1 726:-0.1 727:0.6 728:-1.2 729:None 730:None 731:None
+STILL k30_rough_hold_gl: head file w7.n.rough.glb 6d6ee6fb; face shapes: {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "browOuterUpLeft": 0.34, "browOuterUpRight": 0.38, "browInnerUp": 0.36, "jawOpen": 0.3, "mouthUpperUpLeft"
+   pictureRight: corner point 2850 at px [872.1, 520.8]; box [866, 520, 876, 526]; px by kind {"the head's skin": 60}; dark px 27 by kind {"the head's skin": 27}; of the mouths piece 0; of the heads skin 27; the loops widest opening 7.4 px
+      the loops opening by column of the box (column:px): 866:None 867:None 868:None 869:None 870:None 871:7.4 872:3.9 873:3.9 874:None 875:None
+   pictureLeft: corner point 2808 at px [727.1, 533.9]; box [724, 533, 734, 539]; px by kind {"the head's skin": 30, "the mouth's piece 5": 30}; dark px 19 by kind {"the mouth's piece 5": 19}; of the mouths piece 19; of the heads skin 0; the loops widest opening 23.8 px
+      the loops opening by column of the box (column:px): 724:None 725:None 726:None 727:1.3 728:1.3 729:7.6 730:None 731:None 732:23.8 733:23.8
+STILL k45_film_hold_gl: head file w7.n.film.glb 2da45963; face shapes: {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "browOuterUpLeft": 0.34, "browOuterUpRight": 0.38, "browInnerUp": 0.36, "jawOpen": 0.45, "mouthUpperUpLeft
+   pictureRight: corner point 2342 at px [873.6, 534.4]; box [868, 533, 878, 539]; px by kind {"the mouth's piece 5": 33, "the head's skin": 27}; dark px 29 by kind {"the mouth's piece 5": 29}; of the mouths piece 29; of the heads skin 0; the loops widest opening 1.9 px
+      the loops opening by column of the box (column:px): 868:-9.7 869:-9.7 870:None 871:None 872:1.5 873:0.8 874:0.8 875:1.9 876:None 877:None
+   pictureLeft: corner point 2111 at px [726.7, 535.4]; box [724, 534, 734, 540]; px by kind {"the head's skin": 21, "the mouth's piece 5": 39}; dark px 38 by kind {"the mouth's piece 5": 38}; of the mouths piece 38; of the heads skin 0; the loops widest opening 1.0 px
+      the loops opening by column of the box (column:px): 724:None 725:1.0 726:0.6 727:-0.9 728:-0.9 729:-5.7 730:None 731:None 732:None 733:None
+Read only. No fetch. Nothing started. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

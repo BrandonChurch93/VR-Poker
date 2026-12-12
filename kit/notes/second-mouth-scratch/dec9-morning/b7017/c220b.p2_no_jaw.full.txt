@@ -1,0 +1,16 @@
+c220b json corner_pit_at_the_hold_second_mouths_p2_film_e170f7a5.json : the ref origin/agent/head-donnie-second at a362668c as my clone holds it
+corner_pit_at_the_hold_second_mouths_p2_film_e170f7a5.json: blob 925bd69173, 14307 bytes
+tool pipeline/heads/donnie/tripo/second_builder/corner_pit.py; says: B4245: the second mouth's fitted film file p2 (sha256 e170f7a5, mailed 5:37 PM MT Dec 8; built by him on film ecafd11e with his piece's corner drawn back with the smile, edgeBackIn), the px beside the mouth's two corners at the laugh's hold, 26.3 handed to setCamera, from the seat, gl and ss; a tria; dark is Lum under 40.0
+STILL film_hold_gl: head file p2.n.film.glb e170f7a5; face shapes: {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "browOuterUpLeft": 0.34, "browOuterUpRight": 0.38, "browInnerUp": 0.36}
+   pictureRight: corner point 2342 at px [873.1, 525.4]; box [867, 524, 877, 530]; px by kind {"the head's skin": 48, "the mouth's piece 5": 8, "the mouth's piece 4": 4}; dark px 8 by kind {"the head's skin": 1, "the mouth's piece 5": 5, "the mouth's piece 4": 2}; of the mouths piece 7; of the heads skin 1; the loops widest opening 2.5 px
+      the loops opening by column of the box (column:px): 867:-1.2 868:-1.2 869:None 870:None 871:2.5 872:0.1 873:0.1 874:0.1 875:None 876:None
+   pictureLeft: corner point 1705 at px [723.6, 528.1]; box [721, 527, 731, 533]; px by kind {"the head's skin": 59, "the mouth's piece 5": 1}; dark px 0 by kind {}; of the mouths piece 0; of the heads skin 0; the loops widest opening None px
+      the loops opening by column of the box (column:px): 721:None 722:None 723:None 724:None 725:None 726:None 727:None 728:None 729:None 730:None
+STILL film_hold_ss: head file p2.n.film.glb e170f7a5; face shapes: {"mouthSmileLeft": 0.75, "mouthSmileRight": 0.75, "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "mouthLowerDownLeft": 0.4, "mouthLowerDownRight": 0.4, "browOuterUpLeft": 0.34, "browOuterUpRight": 0.38, "browInnerUp": 0.36}
+   pictureRight: corner point 2342 at px [873.1, 525.4]; box [867, 524, 877, 530]; px by kind {"the head's skin": 48, "the mouth's piece 5": 8, "the mouth's piece 4": 4}; dark px 8 by kind {"the head's skin": 1, "the mouth's piece 5": 5, "the mouth's piece 4": 2}; of the mouths piece 7; of the heads skin 1; the loops widest opening 2.5 px
+      the loops opening by column of the box (column:px): 867:-1.2 868:-1.2 869:None 870:None 871:2.5 872:0.1 873:0.1 874:0.1 875:None 876:None
+   pictureLeft: corner point 1705 at px [723.6, 528.1]; box [721, 527, 731, 533]; px by kind {"the head's skin": 59, "the mouth's piece 5": 1}; dark px 0 by kind {}; of the mouths piece 0; of the heads skin 0; the loops widest opening None px
+      the loops opening by column of the box (column:px): 721:None 722:None 723:None 724:None 725:None 726:None 727:None 728:None 729:None 730:None
+Read only. No fetch. Nothing started. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

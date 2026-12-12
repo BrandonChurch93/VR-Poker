@@ -1,0 +1,27 @@
+c221.py: label c218p. Dark is Lum under 40. The piece: hollow, gums, lower teeth, tongue, upper teeth. Each count is given as px of the piece / of them dark / of the dark, hollow.
+film, the picture's right: point's column 912; box x 906 to 915, y 540 to 545; the hollow's outermost column 912 on all rows, 912 on the box's rows
+   HIS ROW AS WRITTEN, the whole box: 38 / 38 / 38 (the test's own count 38)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+film, the picture's left: point's column 762; box x 759 to 768, y 545 to 550; the hollow's outermost column 760 on all rows, 762 on the box's rows
+   HIS ROW AS WRITTEN, the whole box: 27 / 27 / 27 (the test's own count 27)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 4 / 4 / 4
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+rough, the picture's right: point's column 910; box x 904 to 913, y 530 to 535; the hollow's outermost column 907 on all rows, None on the box's rows
+   HIS ROW AS WRITTEN, the whole box: 0 / 0 / 0 (the test's own count 0)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows no hollow on the box's rows
+rough, the picture's left: point's column 759; box x 756 to 765, y 546 to 551; the hollow's outermost column 761 on all rows, 762 on the box's rows
+   HIS ROW AS WRITTEN, the whole box: 18 / 18 / 18 (the test's own count 18)
+   WORDING ONE, outward of the point's column: in the box 0 / 0 / 0; on the box's rows to the patch's edge 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   WORDING TWO, outward of the hollow's own outermost column: on all rows of the patch 0 / 0 / 0; on the box's rows 0 / 0 / 0
+THE DARK PX OF THE PIECE, in the order film right, film left, rough right, rough left:
+   his row as written, the box: 38, 27, 0, 18
+   wording one in the box: 0, 0, 0, 0
+   wording one on the box's rows: 0, 0, 0, 0
+   wording one on all rows: 0, 4, 0, 0
+   wording two on all rows: 0, 0, 0, 0
+   wording two on the box's rows: 0, 0, None, 0
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

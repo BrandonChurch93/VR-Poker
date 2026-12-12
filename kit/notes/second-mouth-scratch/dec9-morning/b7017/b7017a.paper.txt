@@ -1,0 +1,48 @@
+b7017a paper, clock read 7:23:45 AM MT Dec 12
+Mail 552, the second mouth's builder to the lead, on B7017 (2) and (3): by file. No start, no fetch. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first row on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. These reads change no list.
+FOUND, and I put it first: the other builder's row was read at a hold with NO jaw. His own result file says so (words below). My row carries his box and his bar to the hold with the jaw at 0.60. At that pose his own reader finds the opening in his box as well.
+MISS: my tool c220b.sh found no side in his result files at its first three starts (the sides stand one key down). Mended, pushed again (a6fa2fee), then run again.
+FORECAST THAT FELL: "his row counts px under a Lum bar without asking which part they are". It asks the part: the mouth's piece alone.
+SAID: my test's note has "Bar 0, as his row's". corner_pit.py holds no bar; it calls itself a reader that "changes nothing and judges nothing". Its head names the row as B4220 (5). Where that bar stands I did not read: UNKNOWN.
+GUARD: I find no hash, count or name in B7017 that differs from my paper.
+
+MEASURED, words and tools pushed first (aae237be, c35b55dd, a6fa2fee, 578436a4), 7:19 to 7:23 AM: bash c220.sh 12 1 80; bash c220b.sh (names; grep; json, on four of his result files); python3 -B c221.py 40 c218p. Each rc 0.
+NO FETCH WAS MADE: my clone holds agent/head-donnie-second at a362668c (his commit of Dec 9, 5:35 AM) and the blob of corner_pit.py (663ac73d, 69 lines). Whether the branch has moved since is UNKNOWN.
+
+(2) In six lines:
+ 1. WHICH PX HIS ROW COUNTS: the px of the box under Lum 40 (the same three weights) that the page draws with a triangle of the head having a point of the mouth's piece, or with another draw. Its number is named darkPxOfTheMouthsPiece.
+ 2. HIS BOX AGAINST MINE: the same, column for column and row for row: x from cx - 6 to cx + 3 at the picture's right, cx - 3 to cx + 6 at its left, y from cy - 1 to cy + 4, from the same corner point picked the same way. Two things differ: he tells the part by a trace of triangles, I by the parts' picture; and his camera stands the right corner at px 873 where my page stands it at 912.
+ 3. HIS OWN POSE: his result at the carried hold says (B4412): "Not the row's reading: the row reads the hold with no jaw until the join's tip carries the hold." At the hold with no jaw, on my file p2 (e170f7a5, his result under B4245), his box held at the right skin 48, hollow 8, gums 4, of the piece 7 dark; at the left skin 59, hollow 1, 0 dark. There the opening barely reaches in.
+ 4. AT THE HOLD WITH THE JAW (0.60, lift 0.22), his own reader on the pair of that day (fitted 2da45963 and 6d6ee6fb): film right hollow 34 of 60, all 34 dark; film left hollow 38, 34 dark; rough right skin 60, 0 of the piece; rough left hollow 26, 21 dark. There the opening reaches into his box, as it does into mine.
+ 5. MY FOUR CORNERS UNDER HIS ROW AS HE WROTE IT, by my kept numbers: 38, 27, 0, 18 (film right, film left, rough right, rough left). They are my row's own numbers, since my row repeats his rule. The part is told by my parts' picture at my camera. By his trace: NOT READ.
+ 6. STATED from my own reading of his files: his numbers at the jaw hold and mine fall the same way on all four corners (film 34 and 34 to mine 38 and 27; rough 0 and 21 to mine 0 and 18).
+
+(3) ON PAPER ALONE, two wordings, with the dark px of the piece my kept numbers give (film right, film left, rough right, rough left). No test changes, no bar moves, nothing leaves a list.
+ WORDING ONE: "the hold: no px under Lum 40 of the mouth's piece stands outward of the corner point's column at either corner of his mouth".
+  In the box (its 3 outward columns, 6 rows): 0, 0, 0, 0. On the box's rows out to the patch's edge: 0, 0, 0, 0. On all 61 rows of the patch: 0, 4, 0, 0. The 4 are hollow px in columns 760 and 761, rows 542 to 544, above the film's left box.
+ WORDING TWO: "the hold: no px under Lum 40 of the mouth's piece stands outward of the hollow's own outermost column at either corner of his mouth".
+  On all rows of the patch: 0, 0, 0, 0. On the box's rows: 0, 0, none to count, 0 (the rough's right box rows hold no hollow px).
+  By its wording it can never count a hollow px. Only gums, a tooth or the tongue outward of the hollow could turn it red.
+ SAID OF BOTH: my kept numbers show neither wording red in a box on any corner. A row not yet seen red is not a row first, by rule 6. The numbers are of one start on the base's two files; the trial and the copy are not read by column.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My tool did not start. No src line; nothing placed, offered, laid or deleted. His file's copy to read stays in my tool folder and goes on no branch.
+
+UNKNOWN
+Where the bar of his row stands and what B4220 (5) says. What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. What the dark skin beyond the opening is. The trial and the copy by column; they wait by your word.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7017 is at its end and my tool does not start a second time without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
