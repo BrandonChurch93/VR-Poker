@@ -1,0 +1,4 @@
+chrome-headless-shell processes: 0
+node processes:
+18990  441074 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+load 0.15 0.06 0.12; memory free 5051 MB
