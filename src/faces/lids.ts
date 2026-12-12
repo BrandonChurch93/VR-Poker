@@ -81,6 +81,10 @@ export const applyLidRule = (shapes: Record<string, number>, input: LidRuleInput
         shapes[bk] = Math.max(fileBlink, Math.max(netPitch, sideBal, blinkEff) * shut);
       }
     }
-    if (wk in shapes) shapes[wk] = shapes[wk]! * (1 - blink);
+    if (wk in shapes) {
+      const up = shapes[`eyeLookUp${side}`] ?? 0;
+      const upWide = !squintActive && up > 0.15 ? 0.35 * (up - 0.15) : 0;
+      shapes[wk] = Math.max(shapes[wk]!, upWide) * (1 - blink);
+    }
   }
 };
