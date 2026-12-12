@@ -1904,6 +1904,10 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
       const keptOnWay = name === "Donnie" ? fan.filter((t) => !inFan(t)).map(fanUpOf) : [];
       const keptLie = name === "Donnie" && !fan.some(inFan) && list.some((t) => t && t.kind === "card" && t.data?.seat === name && spotOf(t) === "row" && !t.data.path);
       const keptShare = keptOnWay.length > 0 ? Math.max(...keptOnWay) : keptLie ? 0 : 1;
+      // SCRATCH TRIAL (a7) (the lead's B7132 (1), Dec 12, 2026): NOT OFFERED, NOT LAID. The most a card of Donnie's
+      // turns in a tick on a way by the way's own rule, degrees, his kept cards and a card he gave up alike (cards.ts,
+      // `qWayTurn`: 26 for Sal and Vince, untouched).
+      const wayMost = name === "Donnie" ? 13 : undefined;
       if (riders.length > 0) {
         nowOf(man);
         const holdL = readHoldLPose(man.body.holds.L as THREE.Object3D);
@@ -1916,8 +1920,8 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           const rideBase = onMove ?? { p: t.p, q: t.q };
           const rideHand = fanCardPose(fanAt(then), from.i, from.n);
           const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
-          const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
-          salPropPoses.set(t.id, keptShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, keptShare, rowCardPose(name, 0, open).q, open).q } : ride);
+          const ride = rideWayPose(rideBase, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open, wayMost);
+          salPropPoses.set(t.id, keptShare < rideShare ? { p: ride.p, q: rideWayPose(rideBase, rideHand, from.hand, keptShare, rowCardPose(name, 0, open).q, open, wayMost).q } : ride);
         }
       }
       if (fan.length === 0) return;
@@ -1953,7 +1957,7 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
         const lie = lying(t);
-        const way = shares[i]! >= 1 ? inHand : fanWayPose(lie, { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true);
+        const way = shares[i]! >= 1 ? inHand : fanWayPose(lie, { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true, wayMost);
         salPropPoses.set(t.id, way);
         if (name === "Donnie" && shares[i]! > 0 && shares[i]! < 1) movers.push({ id: t.id, share: shares[i]!, row: lie.p as V3, hand: inHand.p as V3, way });
       });

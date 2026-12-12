@@ -1023,13 +1023,13 @@ const WAY_TURN_STEPS = (FAN_WAY_TICKS * 3) / 4;
  * 938 of 6,385 steps over 30 degrees in a tick, Vince 117 of 1,873, Donnie 385 of 2,590, the most 178.0.
  * A card that leaves the hand on a path is turned by the same rule (`rideWayPose`).
  */
-export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open = false): Pose => {
+export const fanWayPose = (row: Pose, inHand: Pose, share: number, holdL: Readonly<Vec3>, open = false, mostDegrees = WAY_TURN_DEGREES): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s >= 1) return inHand;
   if (s <= 0) return row;
   const p: Vec3 = [row.p[0] + (inHand.p[0] - row.p[0]) * s, row.p[1] + (inHand.p[1] - row.p[1]) * s, row.p[2] + (inHand.p[2] - row.p[2]) * s];
   void holdL; // kept in the call's form; the way's turn does not read it
-  return { p, q: qWayTurn(row.q, inHand.q, s, WAY_TURN_STEPS, open) };
+  return { p, q: qWayTurn(row.q, inHand.q, s, WAY_TURN_STEPS, open, mostDegrees) };
 };
 
 /**
@@ -1142,12 +1142,12 @@ export const wayFromOf = (t: Readonly<Thing>): { seat: SeatName; i: number; n: n
  * 164 of 887 and 316 of 1,717, Donnie 47 of 738, 54 of 753 and 88 of 1,092, Vince 0, 0 and 1 of 1,530; the
  * most 95.5, 113.7 and 130.4.
  */
-export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, lying: Quat, open = false): Pose => {
+export const rideWayPose = (base: Pose, inHand: Pose, worldHand: Readonly<Vec3>, share: number, lying: Quat, open = false, mostDegrees = WAY_TURN_DEGREES): Pose => {
   const s = Math.min(1, Math.max(0, share));
   if (s <= 0) return base;
   const p: Vec3 = [base.p[0] + (inHand.p[0] - worldHand[0]) * s, base.p[1] + (inHand.p[1] - worldHand[1]) * s, base.p[2] + (inHand.p[2] - worldHand[2]) * s];
   const round = faceTurnOf(lying, inHand.q, open)?.twist;
-  return { p, q: qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, WAY_TURN_DEGREES, round) };
+  return { p, q: qWayTurn(base.q, inHand.q, s, WAY_TURN_STEPS, open, mostDegrees, round) };
 };
 /**
  * A card with a way left has just been put on a path: the way is stretched so that it gives up RIDE_STEP_M a
