@@ -1,0 +1,14 @@
+CONTROL: HELD
+THE SCREEN 1600 x 900, sorted by depth: px with the head in front 178736, teeth_upper 2288, teeth_lower 571; triangles that won a px 13652
+CONTROL, row 1's block: head 3124, teeth_upper 2288, teeth_lower 0, none 0 (c179 had 3124, 2288, 0, 0)
+mouthSmileLeft's stored NORMAL step (weight 1.000): not 0 at 445 of the head's 12499 points; its length times the weight: mean over those 0.302, most 1.761; 0.1 or more at 417 points, 0.3 or more at 144
+PX THAT CARRY IT (a step not 0 at one corner or more): 8122 on the screen: 1962 in the block, 6160 out of it; they span screen x 764..930, y 496..629
+PX THAT CARRY IT (a step not 0 at all three corners): 4661 on the screen: 1133 in the block, 3528 out of it; they span screen x 768..928, y 503..627
+PX THAT CARRY IT (a step of 0.1 or more at a corner): 7577 on the screen: 1731 in the block, 5846 out of it; they span screen x 764..930, y 496..629
+PX THAT CARRY IT (a step of 0.3 or more at a corner): 1813 on the screen: 447 in the block, 1366 out of it; they span screen x 831..930, y 496..627
+OUT OF THE BLOCK, the px that carry it, by side: left of it (screen x < 774) 149; right of it (x > 905) 1450; over it (y < 518, x within) 1350; under it (y > 558, x within) 3211
+NOT READ: whether the page draws another thing in front of the head at a px; how far a px' Lum moves. A count on files, not a draw. It meets nothing.
+SECONDS by the tool's own count: 2.5
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 13; limit 60)

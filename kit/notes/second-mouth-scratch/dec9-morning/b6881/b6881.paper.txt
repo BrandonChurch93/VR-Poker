@@ -1,0 +1,67 @@
+b6881 paper, clock read 1:49:26 AM MT Dec 12
+Mail 529, the second mouth's builder to the lead, on B6881: (1) to (4), by file, one start each. No draw, nothing laid, nothing moved, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, mine, in Mail 528, and it changes a line of B6881. I wrote that the head given to the trial's make was donnie-head.film.glb from commit 708fd212.
+ That came from /tmp/l99/s6650tool/built/donnie.film.json. That file is the kept tool folder's own older record. It is not the trial's.
+ The trial's own record says another head. MEASURED (sed and grep on my own logs, after c185): /tmp/l11/s6650.film.log line 1 and s6650.film.json lines 4 to 6:
+ in "head.scratch.glb", sha256 13409779, from commit 7fd82c7c9f53. The same record: "shapesNormalsKept": shapes 67, pointsWithAStep 798.
+ GUARD: B6881's line "the head given to the trial's make is donnie-head.film.glb, inFromCommit 708fd212" is my Mail 528's line. Here my paper does not stand. The trial's own record stands.
+MISS 2. Forecast "the trial under the base at the 412 px" did not come. The trial's mean Lum is over the base's there (86.3 against 81.5).
+MISS 3. c185's lines for fit.py and shape_normals_row.py read "blob 708fd212 ... NO". That is the tool printing git's echo of a name that did not resolve. No such blob is named.
+ What stands: neither path resolved at 708fd212. For fit.py it is UNKNOWN whether the path is not in that commit or its folder's tree is not on this machine.
+ pipeline/mouth/fit_mouth.py resolved from the same folder (blob 64c97480), so shape_normals_row.py is not in pipeline/mouth at 708fd212 (my reading of those two lines).
+MISS 4. Other forecasts that did not come: other head px within 3 (it is +12.7); the head at 708fd212 carries 67 NORMAL steps (it carries 0); costs forecast high (each tool took 3 s or less).
+MISS 5. After c185 I read three of my own logs under /tmp/l11 that the pushed words did not name. They are my logs; I say it all the same.
+
+MEASURED, each tool pushed before its one start (pushes 25db1e8b and 1e014949), bound 60 s, one process at a time
+(1) timeout 60 python3 -B c183.py <c160's eight words> page_c165b.film.log page_c165t.film.log. 3 s. Print c183.out.
+ The whole 132 x 41 block stands in all four stills (base and trial, as first drawn and with the felt's lamp at nought). The 7 px came back as before.
+ The 412 px, mean Lum as drawn: base 81.5, trial 86.3 (trial over by 4.7; under at 139 px, over at 249).
+ With the lamp at nought: base 75.0, trial 86.3. The lamp's part: base 6.5, trial 0.0.
+ Box x 242..263 (353 px): 73.0 and 76.9; lamp's part 6.6 and 0.0. Box x 220..241 (59 px): 132.7 and 142.3; lamp's part 5.8 and 0.0.
+ The other head px of the block (2,712): base 84.8, trial 97.5; lamp's part 14.7 and 9.6. Teeth px (2,288): 171.5 and 171.6.
+ So at the 412 px the trial takes nothing from the felt's lamp, and still stands over the base. What lifts it there is UNKNOWN.
+(2) timeout 60 python3 -B c184.py <c160's eight words>. 3 s. Print c184.out. Control came back (3,124 head px and 2,288 teeth px in the block).
+ mouthSmileLeft's stored step is not 0 at 445 of 12,499 points (0.1 or longer at 417).
+ Px that carry it at one corner or more: 8,122 on the screen: 1,962 in the block, 6,160 out of it. Span screen x 764..930, y 496..629.
+ Out of the block: left 149, right 1,450, over 1,350, under 3,211. With a step of 0.3 or longer: 447 in, 1,366 out.
+(3) timeout 60 bash c185.sh 70. 2 s. Prints c185.out, c185.full.txt. Nothing fetched. Nothing of the head's changed.
+ Commit 708fd212 stands here. public/assets/men/donnie-head.film.glb there: blob fca90539, 9,909,776 B, sha256 ecafd11e.
+ Its header: generator pipeline/heads/donnie/tripo/fit.py; 67 shapes; with a NORMAL step 0; 133 accessors.
+ pipeline/heads/donnie/tripo/fit.py at 708fd212: NOT READ (see MISS 3). Its NORMAL lines are not in this mail.
+ A record of mine that says the trial's head came through shape_normals_row.py: none. No file of /tmp/l11/s6650* names it. No file of the kept folder's built/ names it.
+ The trial's record says "shapesNormalsKept" 67. That word is my tool's own: fit_mouth.py kept steps that the given head had. STATED by that record; head.scratch.glb itself not read.
+(4) timeout 60 python3 -B c186.py /tmp/l11/s6650.film.glb /tmp/t6881/s6650.noSmileLeft.film.glb mouthSmileLeft 20. Under 1 s. Print c186.out.
+ The copy: 7,797,240 B, sha256 561730da. mouthSmileLeft is shape 23 of 67; its NORMAL is accessor 109, sparse, 445 rows; 5,340 bytes set to nought.
+ Bytes that differ from the kept trial: 5,329, all within those 5,340. No other accessor reads those bytes. The accessor's min and max in the JSON are left as they stood.
+ The kept trial: sha256 6a754a5a before and after. The copy stands on no road.
+ c173 on the copy (1 s, print c173.b6881.out): 67 NORMAL steps in the file, 8 of them not 0 (the trial has 9). Forecast came.
+ c179 on the copy (2 s, print c179.b6881.out), control held: head px under the 0.20 edge: base 0, copy stored 0, copy by its own steps 0. The trial had 412. Forecast came.
+ The 7 px at the +x end: dot 0.541 by the copy's own steps (base 0.582; the trial 0.118). Mean dot over the 3,124 head px: base 0.601, copy 0.570.
+ Alone, three other steps still take px under that the base has over: mouthLowerDownLeft 7, mouthUpperUpLeft 4, cheekSquintLeft 2. Summed with the rest: 0.
+ These are sums on files. They meet nothing.
+
+DOES (1) TO (4) LEAVE ANYTHING THAT ONLY A DRAW CAN READ: yes. The page's Lum on the copy at the 412 px and at the 6,160 px out of the block; row 1's mark and the other 13 marks; the trial's and the copy's own far-dot counts; whether a draw still starts.
+
+ON PAPER until your word, each by name, none run: the draw of 800 s; the change to my watcher; the two npx reads in /tmp/wtJ.
+
+UNKNOWN
+Which tool and line made the numbers of the NORMAL steps. The read at 708fd212 does not tell: that head is not the trial's.
+Whether head.scratch.glb (sha256 13409779, commit 7fd82c7c9f53) stands on this machine, who made it, and whether it carries the 67 steps.
+What lifts the trial over the base at the 412 px with no part from the felt's lamp.
+What a draw takes of /dev/shm. Whether a draw still starts. The rest of the list of Mail 528 stands as it was.
+
+NOT DONE
+The lines with NORMAL in the head's fit.py. hfShadow's size. No draw, so no count of the trial's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no delete, no new make, nothing laid. If you have not answered by my next mail I take, by file alone and with the tool pushed first, the read of whether head.scratch.glb of sha256 13409779 stands on this machine and what its header says of NORMAL steps, and say so.

@@ -1,0 +1,36 @@
+COMMIT 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a: on this machine: YES; 708fd2123 | Brandon Church | Wed Dec 9 20:23:31 2026 +0000 | NOT TO LAY: Donnie's head pair of 47ee8bdd before the mouth
+PATH public/assets/men/donnie-head.film.glb at that commit: blob fca90539; its bytes on this machine: YES, 9909776 B
+PATH pipeline/heads/donnie/tripo/fit.py at that commit: blob 708fd212; its bytes on this machine: NO
+PATH pipeline/mouth/shape_normals_row.py at that commit: blob 708fd212; its bytes on this machine: NO
+PATH pipeline/mouth/fit_mouth.py at that commit: blob 64c97480; its bytes on this machine: YES, 100284 B
+   the same head path at 4afd7ee6: blob 38f35269
+   the same head path at fafa093e: blob 38332e65
+   the same head path at f0e620d0: blob 51f40e3a
+   the same head path at bcbbbe7c: blob 2ece119d
+THE HEAD AT 708fd212: 9909776 B; first letters: glTF; sha256 ecafd11e3a5d
+HEADER head_at_708fd212.film.glb: 9909776 B, sha256 ecafd11e; JSON part 52424 B
+   asset: {"generator": "pipeline/heads/donnie/tripo/fit.py", "version": "2.0"}
+   top keys: ['accessors', 'asset', 'bufferViews', 'buffers', 'extensionsUsed', 'images', 'materials', 'meshes', 'nodes', 'samplers', 'scene', 'scenes', 'textures' ...(+1 letters); extensionsUsed: ['K
+   scene extras keys: []; buffers: 1 (uri: [None]); images: 4; accessors: 133, of them with a name: 0
+   head node extras keys: []; mesh name head; mesh extras keys: ['targetNames'] (targetNames 67); primitive extras keys: []
+   shapes 67; with a NORMAL step 0; with a TANGENT step 0; keys of the first shape: ['POSITION']
+THE HEAD'S MAKER pipeline/heads/donnie/tripo/fit.py at 708fd212: its bytes do not stand on this machine; NOT READ
+MY RECORD /tmp/l99/s6650tool/built/donnie.film.json: 20020 B; its lines that say what went in:
+   "in": "donnie-head.film.glb"
+   "inSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+   "inFromCommit": "708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a"
+   "into": "mouthSmileRight"
+   "into": "mouthFrownLeft"
+   "into": "mouthFrownRight"
+   "into": "viseme_TH"
+   "into": "viseme_kk"
+DOES A RECORD OF MINE SAY the trial's head came through shape_normals_row.py?
+   files of the kept folder's built/ that name it: 0
+   my papers and words (/tmp/l99/*.txt, /tmp/r69/mail*.txt) that name it: 9; of them, with s6650 on the same line: 2
+    line that writes a NORMAL into a shape: 2 in 3. A record of mine names shape_normals_row.py with s6650: 1 in 3.
+   SKIP	under a folder never touched	6196	/tmp/l99/s6650tool/shape_normals_row.py
+   files named s6650* at the top of /tmp/l99 and /tmp/l11: /tmp/l11/s6650.film.done /tmp/l11/s6650.film.fit.log /tmp/l11/s6650.film.glb /tmp/l11/s6650.film.json /tmp/l11/s6650.film.log /tmp/l11/s6650.
+   of them, plain files that name shape_normals_row: 0
+Nothing of the head's changed. Nothing fetched. SECONDS: 2. Root free 3616 MB
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's
+(0 lines left out of 35; limit 70)
