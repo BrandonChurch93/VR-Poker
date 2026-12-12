@@ -1,0 +1,19 @@
+faces_six_words.txt -- THE RULE AND THE BOUND of ONE read by file (the lead's B7125 (3)): whether a face of the game weights the
+shapes that step points of the upper teeth. Written Dec 12 after the clock read 11:50:08 AM MT by Vince's head's second builder,
+and pushed before the tool's file (faces_six.mjs) is written. No page, no make, no draw; the tool opens files for reading only
+and writes nothing but its print. Nothing of the film file is read; it is 9,989,532 B (spare 10,468 B) and is not touched.
+
+THE RULE. The faces of the game, by file: (i) the performance files public/faces/<row id>.json (format 1, pipeline/faces/FORMAT.md
+l.61-68: a curve is a held whole number 0 to 255 or base64 of one byte a frame; the shape's value is the byte / 255), those whose
+"man" is "Vince"; (ii) the named faces of src/faces (read by rg, said in the mail; no tool). Read in two trees and each said by
+name: the clone at agent/head-vince (85a2bb58) and the export of the joined top lying in /tmp/vh/tip.
+For each of the 6 shapes that step upper teeth on BOTH tiers (mouthRollUpper, mouthRollLower, viseme_U, mouthLeft, mouthRight,
+viseme_FF) and each of the 12 that step them on the rough alone (jawLeft, mouthFunnel, mouthPucker, viseme_CH, jawOpen,
+mouthDimpleRight, mouthDimpleLeft, mouthSmileLeft, mouthSmileRight, cheekSquintLeft, cheekSquintRight, vince_toothpickBite), one
+line: in how many of Vince's files the shape has a curve, in how many it rises above 0, the greatest value, and the file and
+frame of the greatest. Also how many files there are and how many are Vince's.
+A limit said before: the greatest value of a curve is read, not what the live layer adds or scales at play (NOT READ).
+
+NO FORECAST, and why: while finding the format I saw one of Vince's files (D2.08: viseme_U as a curve, mouthLeft held at 7,
+vince_toothpickBite held at 255), so a forecast on these weights would be no forecast.
+THE BOUND: 20 s (timeout 20); under 1 s expected. Root 0 MB; the print under 1 MB in /dev/shm.
