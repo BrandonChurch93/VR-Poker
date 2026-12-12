@@ -2993,3 +2993,38 @@ DISK: the pictures and takes would lie under /dev/shm/b7059 (a seat still is abo
 3,900 MB); the site's copy under out/work/site lies on / for the length of a start; its size is UNKNOWN to me.
 Beside (MEASURED, du): my old draws lie on / under /home/user/see (4,191 MB, of it 2,824 MB under hand/),
 /home/user/pay (225 MB) and /home/user/strip (362 MB). I take nothing out without a word.
+
+### 45.16 (B7069 (3), (4), (5)): FORECAST, bound and cost pushed before the first start. The top up from the seat, film, 1,280 x 720
+THREE STARTS, one at a time (tools b7069.t.sh.txt, b7069.d.sh.txt, b7069.still-file.hand.mjs.txt, b7069.zz_paytake.test.ts.txt):
+1. the take, on 8e8ca908036448ffc1877808f837329d4234992b: tests/zz_paytake.test.ts (untracked, the tool of my strip
+   of B6785, sha256 7f4a6245a50a3c88..., unchanged; taken out after) writes the state of seed 3 at tick 28,632
+   (Vince's top up, step 2) as a take of one state, the head at the seat's eye (0, 1,200, 898 mm) turned to the
+   felt's middle. About 20 s, bound 25.
+2. the draw on 8e8ca908, tree clean: still-file.hand.mjs (outside the tree; my still-file.see.mjs with two lines
+   added, B7069 (4)) opens one page, film, 1,280 x 720, and draws that take. About 91 s, bound 114.
+3. the draw on 6f4e741c83df2d6e27dd3dccda3d0767a63099f7, tree clean: the same take's bytes under a second name
+   (the take is not written again: the two commits differ in reach.ts inside makeReach and in one test file, and
+   the take's probe joins no man). About 91 s, bound 114.
+About 200 s in all. Pictures, takes and prints under /dev/shm/b7059.
+DISK, BY FILE (B7069 (5)): the draw tool's page is tools/lib/frozen.mjs frozenSite: vite builds the tree into
+out/work/site/p<pid>.* with publicToo false, so public/ (230 MB) is NOT copied; it is served beside from the
+repo. The copy is the page's html and script alone; src/ is 11 MB of source. Its size is not written in any old
+record of mine; forecast at most 20 MB, taken out when the tool ends. The browser's own files: place and size
+UNKNOWN to me, forecast at most 60 MB while it runs. / is 1,842 MB now: lowest forecast 1,760 MB or over, over
+1,640 and 1,600. The runner reads / and the copy's size each second and prints the least and the most, and stops
+the tool under 1,600 MB.
+FORECAST:
+(a) start 1: exit 0, 1 passed, inside 25 s; one take, tick 28,632, Vince "top up" since 28,624.
+(b) starts 2 and 3: exit 0, inside 114 s each; one still each, 1,280 x 720, film, 16 samples; the record names the
+    full commit with 0 changes.
+(c) / at 1,760 MB or over at the least on each start, and within 2 MB of 1,842 after each; the copy 20 MB or under.
+(d) (B7069 (4)) the bone hand_R of Vince as the page draws it: (-665.6, 839.4, 84.3) mm on 8e8ca908 and (-665.6,
+    855.6, 84.3) mm on 6f4e741c, each within 1.0 mm of my probe's. I give this 7 in 10: a take holds one state and
+    I have not read how the page poses him on one state. By the lead's word both draws are made either way; if (d)
+    falls the difference goes on paper and no further start is made.
+(e) the two stills differ: more than 0 px differ in the hand's box.
+THE CUT, set before the draws by sum (the camera of my old seat still, fov 70, 16:9; my probe's wrist and listed
+pad points of 45.12): the wrist at px (255, 331) and (252, 322), the listed pad points at x 341 to 364, y 347 to
+374. Box x 180 to 420, y 260 to 420 (240 x 160 px), each px made 3 x 3 with no filter: 720 x 480 px. The same
+box on both. If the hand is not whole in the box I say so and cut again; that takes no start.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
