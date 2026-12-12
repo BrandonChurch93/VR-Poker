@@ -1,0 +1,10 @@
+capped: root 2197 MB, /dev/shm 3748 MB, memory 6953 MB free, 7:22:02 PM
+join1_px.py rough | root free at the start: 2196 MB (no run under 1,640 MB), /dev/shm 3747 MB
+the trial's still in /dev/shm/join1/R_rough: 1 stills | told against the standing head's still of the draw before in /dev/shm/join1/S_rough
+   vince_rough_cam_laugh.png (1280 x 720, sha256 2ddaf4a7c916e954c207283cafae10f7989510e03959f37f958cb2097cb27d6d) against sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112: px that differ 11 of 921600; the greatest difference 47 levels; they lie in x 608..659, y 358..368
+   THE SEAT'S LAUGH STILL vince_rough_cam_laugh.png: px that differ INSIDE the mouth's box (x 600..662, y 356..381, 1638 px): 11 | OUTSIDE the box: 0 | the greatest difference inside 47 levels, outside 0 levels
+      each px that differs: x, y, levels (the greatest of its three channels), in or out of the box; all 11, the greatest first
+      608, 368, 47, in; 631, 365, 42, in; 633, 365, 40, in; 630, 365, 39, in; 634, 365, 36, in; 658, 362, 34, in; 632, 365, 27, in; 659, 360, 26, in; 657, 363, 26, in; 634, 366, 20, in; 659, 358, 18, in
+   THE MARKED PNG: /dev/shm/join1/join1_px.rough.png | 18708 B | sha256 d3e8b62382e80dcf6d4b1035bb8588bb14ac4677d7409f799d0cf165b046d9ed | 1408 x 400 px | left: the trial's still, the cut x 588..674, y 344..393, 8 times as large, the mouth's box lined in cyan, px that differ ringed in magenta: 11 ringed (px that differ outside the cut, not on the PNG: 0) | right: the same cut of the standing head's still of the draw before, nothing ringed
+ended | root free 2196 MB, /dev/shm 3747 MB
+capped: exit 0
