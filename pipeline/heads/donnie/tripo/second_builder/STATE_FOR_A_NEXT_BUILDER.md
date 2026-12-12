@@ -3054,3 +3054,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 7:12 AM.
+
+## Note of 7:01 AM MT Dec 12
+
+- Mail of 7:01 AM (149 words; read NX) sent.
+- Forecast NY and its reader pushed first (6081c8a95). ONE start
+  is RUNNING since 7:00 AM: /dev/shm/s1/ny.sh, log
+  /dev/shm/s1/ny.log, bound 25 minutes (ends by 7:25 AM at the
+  latest); disk / at its start 2,984 MB. Its last log line
+  "bound-or-end N" says how it ended; its two records go to
+  b6437/b6945_the_off_under_two_rows_a_shape_knotted_*.
+- Next: read NY in the B6551 paper, item 206 in the table, mail
+  by 7:26 AM.
