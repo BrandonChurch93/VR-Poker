@@ -1,0 +1,39 @@
+join1_turn_paper_note1.txt -- A DATED NOTE BESIDE join1_turn_paper.txt (the paper is not reworded after its push; the lead's
+B6935 (2): "add its result to that paper"). Clock read 3:56:53 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+It adds the result of the sum the lead granted in B6935 (1), THE RIDE LOWERED (rows_pair3.print.txt on this branch; words and
+forecast pushed before the tool existed, the tool before its run). By file; no make, no draw, no head file changed. B6935 (1): it
+is called no cure. Every figure below is MEASURED from that print.
+
+WHAT WAS SUMMED: the 45 pairs of lay s = 3.50, 3.75, 4.00, 4.25, 4.50 mm with ride g = 0.00 to -2.00 mm by 0.25 mm a whole weight
+of jawOpen (under 0: against row 585's unit), and s = 0, g = 0 for the controls. Controls hold on both files. 74.9 s against a
+bound of 90 s; peak 153 MB; root 2,189 MB before and after. The seven forecast lines HELD.
+
+THIS REPLACES THE PAPER'S 6 (c), which stood as NOT SUMMED:
+ (c) A ride LOWERED turns rows 719 and 585 together on both files at 2 of the 45 pairs:
+     (s 4.00, g -0.75): row 585 film +0.474, rough -0.232 (window -0.3 to +0.5 mm); the nearest end of the window stands
+        0.026 mm off (film's upper end). Row 719's least of its four faces: film +0.069, rough +0.272.
+     (s 4.50, g -1.50): row 585 film +0.454, rough -0.274; the nearest end stands 0.026 mm off (rough's lower end). Row 719's
+        least: film +0.215, rough +0.271.
+     These are margins and are said as margins. At s 4.25 no g of the nine turns row 585 on both files (film holds from -1.25
+     down, rough to -1.00). Row 719 holds on both files at s 4.00, 4.25, 4.50; at 3.75 film is red by 0.04 mm (rest); rough holds
+     at all five s.
+     Row 585 holds on both files at four pairs in all: the two above and (3.50, 0.00), (3.75, -0.50), where film's row 719 is red.
+
+WHAT THE TWO PAIRS COST THE OTHER ROWS (film | rough):
+     (4.00, -0.75): P2 -0.01 holds | -0.78 red. Row 596: 3 show, red | 0 show. Row 665 red: open 0,0,0,0,0,0,3,6,10,13,13 |
+        0,0,3,11,13,13,13,13,13,13,13.
+     (4.50, -1.50): P2 +0.10 holds | -0.71 red. Row 596: 5 show, red | 0 show. Row 665 red: open 0,0,0,0,0,0,3,6,11,13,13 |
+        0,0,3,11,13,13,13,13,13,13,13.
+     Row 540 at both: film sideEye's and rough scowl's lengths outside the lips are outside their give (inside at s = 0); the
+        laugh's and rest's lengths stay outside as at s = 0 on both files, rough sideEye's too; no thickness and no slope changes
+        side.
+     Over all 45 pairs: row 665 red at every pair on both files; row 596 red on film at every pair; P2 holds on both files at
+     NO pair (rough's holds only at (4.50, 0.00) and (4.50, -0.25), where film's is red).
+
+THE PAPER'S ANSWER, AS IT NOW STANDS:
+     A lay of 4.00 or 4.50 mm along sum A's unit with the ride lowered by 0.75 or 1.50 mm a whole weight turns rows 719 and 585
+     together on both files in this sum, row 585 within 0.026 mm of an end of its window on one file each time. It turns none of
+     rows 665, 596 (film), 540 or P2 (rough). For those the paper's 6 (e) and 7 stand unchanged. Nothing here is called MET and
+     nothing is called a cure. NOT SUMMED, UNKNOWN: any g between the steps of 0.25 mm, any s between the steps of 0.25 mm,
+     another unit of lay, a turn of the stick, a shorter stick.
+No toothpick is made; no head file is changed; nothing is placed, offered or laid. Row 540 NOT MET. K7 NOT RUN.
