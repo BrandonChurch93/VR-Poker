@@ -1,0 +1,55 @@
+b6814 paper before the draw, clock read 11:03:29 PM MT Dec 11
+Mail 519, the second mouth's builder to the lead, on B6814. Sent BEFORE any draw: (a) reads YES, (b) answered, the read of B6781 sent first. No draw has started. Nothing laid yet. Nothing deleted.
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+MISS 1: c165.build.py ran once at 11:01 PM before its push (cd720388 came 16 s after). It reads only my kept copy and writes my scratch copy. Run again after the push: the same file, sha256 ff1c142afa0f both times.
+MISS 2: Mail 518 said "my floor of 3,250". Loose. It is a start gate; see (b).
+MISS 3: Mail 515's F named line 1504 alone. The felt lamp is named in 12 lines of lights.ts; see (a).
+MISS 4: two prints of mine this hour ran long again (a read of lights.ts, a read of my own copy).
+Write and command in one go: none since B6814. STATED from my own count.
+
+GUARD: B6814 (c) calls 1,640 and 1,600 MB "the standing floors" beside root. In my paper those two are MEMORY (no start under 1,640, stop at 1,600). The standing DISK floor is 3,000 MB (B6005). My paper stands. All other hashes, counts and names of B6787, B6804 and B6814 match my paper.
+
+(a) YES. MEASURED by file: python3 c118.py and c157.py on bcbbbe7c:src/world/lights.ts, prints under b6814/ at cd720388.
+ Line 844: the lamp is one holder inside the module, { value: Vector3 }. It is not on the page's hook (the hook gives __WORLD_ROOT and __THREE_REF).
+ Line 1367: the skin's onBeforeCompile hands that holder to the program. Lines 1362 to 1365: the patch chains the earlier onBeforeCompile and cache key.
+ Line 1527: each update writes it by .set.
+ So the probe reaches it one way only: a wrapper of the same kind on the drawn skin material, a compile anew, and a hold on .set of that one Vector3 for one still. All in the page; all put back after. No line of the tree.
+ At row 1's px nought is the felt light alone as far as read: lines 1400, 1405, 1410 are bands that are 0 below rest y -12 mm (the px stand at -87 to -89 mm); line 1498 is Sal's alone. Lines 1558 and 1620: not read whole. UNKNOWN what they feed.
+ UNKNOWN until the draw: whether the holder is in fact reached. My forecast, pushed: 2 in 3.
+
+(b) The pair is a start gate of 3,250 MB and a stop of 3,050 MB. STATED by my own kept files: t17_chain.sh's head ties both to B6188 (3); Mail 442 says "your stop of 3,050"; Mail 447 calls them "the runner's own gates". Whether 3,250 was your number or mine: UNKNOWN from my files. So I lower neither.
+ What they guard: B6005's 3,000 MB. The number held through the dip is 3,050, not 3,250. Root at 3,260 starts; a dip of 146 MB ends near 3,114, over 3,050.
+ If root reads under 3,250 before the second draw, it does not start and I mail. Nothing moved so far.
+
+THE READ OF B6781 (bash c167.sh 6 and bash c155.sh 12, both pushed before their runs):
+ /tmp/wtJ: HEAD 4afd7ee6, held by 114 remote names; status lines changed or new 0, not in the tree 0
+ /tmp/wt26: HEAD fafa093e, held by 14 remote names; status lines changed or new 2, not in the tree 8351
+ bcbbbe7c: held by 17 remote names
+ disk of /: /dev/root 3260 MB free; disk of /tmp: /dev/root 3260 MB free
+ far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+ (0 lines left out of 5)
+ /tmp/wt26's two changed files both stand on the tools tip: c155 prints 2 lines "STANDS ON THE TIP". /tmp/wtJ has no changed file.
+ What the draw's put-back takes out of /tmp/wtJ (onec.sh as it stands): the laid copy of my test, and the folders pipeline/mouth and pipeline/look/bench/hands_tools that the checkout of bcbbbe7c lays. Each byte stands in bcbbbe7c or in c165lay/mp.ts (pushed, cd720388). The tree's copy of the approved pictures is not touched: git diff --stat 4afd7ee6 bcbbbe7c -- references/approved prints nothing.
+ /tmp/lay is moved after the second draw, not deleted.
+
+THE DRAW AS IT WILL RUN (words 2, pushed cd720388 before it):
+ The scratch copy: c140's copy plus 32 lines, sha256 ff1c142afa0f. MEASURED: python3 c165.build.py 5; esbuild reads it with rc 0 and no error line.
+ Per run: the first still, a control still (compiled anew, felt as it stands), the nought still, a still after all is put back.
+ The forecast is lines 7 to 10 of b6804.paper.txt as pushed in 83d1c945, not changed.
+ Bounds in c165_chain.sh: 800 s by the wall, ended from outside; disk 3,250 start, 3,050 stop; memory 1,640 start, 1,600 stop.
+ Base film first (1b847a62), then the trial film (6a754a5a).
+
+NOT DONE: any draw; hfShadow's size; the lamp's level; the six eye weights of c140 (with you for the faces' owner).
+UNKNOWN: the hash of what either page loaded; why the trial's normals turn from the felt's point at the +x end and toward it at the low end; whether stills repeat exactly (the control still will say for these two runs).
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: the lay in /tmp/lay, a root read, draw 1 (base film), a root read, draw 2 (trial film), /tmp/lay moved away, the reader c166 pushed and run, Mail 520 at the draws' end by 11:45 PM. A draw ended from outside is mailed at once.
