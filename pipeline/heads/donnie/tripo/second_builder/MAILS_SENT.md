@@ -998,3 +998,13 @@ Why: NOT READ. Nothing MET.
 Next: by file, no start: on which rows the whole join's face can stand. Mail 9:45 AM.
 
 SENT 9:15 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 9:19 AM MT Dec 12 (146 words)
+
+Clock 9:19 AM MT. Disk / 2956 MB. Tip 57a323c69. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: none new. 185 of 816 fallen, 5 not judged.
+Item 231, by file (join 0743e0b4e): his 189 rows each have a face file. The whole join's face can stand on 11: 9 sound, cue rows, only at the record's peak level; 2 line rows (C4.05, C6.04) at the crests of a wordless start. On a spoken row with no record the mouth shapes take the file's value alone: a laugh lays squint and brows only. Laugh beats in 43 files take the file's own frames.
+NOT READ: ticks at the peak; man.ts after faceAt.
+Where, not why. Guard: nothing new differs.
+Why: NOT READ. Nothing MET.
+Next: by file, no start: what stands between faceAt and the head's shapes. Mail 9:45 AM.
