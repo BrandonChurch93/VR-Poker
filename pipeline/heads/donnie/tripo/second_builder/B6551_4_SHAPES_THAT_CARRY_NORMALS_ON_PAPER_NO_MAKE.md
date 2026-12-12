@@ -15507,3 +15507,54 @@ THE FORECAST (by head):
   first 600 ticks, and in neither night.first night.
 Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7203 (5): E3.04 found; the film start's forecast, written 2:16 PM MT Dec 12: item 269, XX
+B7203 (5): THE SECOND WALK: E3.04 FOUND (night.later, seeds 3
+and 1987, begun at tick 12), and THE FILM START'S BOUND AND
+FORECAST, pushed before the start.
+Free on / 1681 MB; memory's available column 4380 MB.
+By pgrep (0 lines) nothing runs.
+MEASURED (walk_donnies_lines.tool.mjs c73e5bea; ONE start,
+2:14:41 PM to 2:16:05 PM; exit 0; 84.1 s; record
+b7203_walk_donnies_lines.s3_s1987.record.json; each page
+drew the join's rough 6d6ee6fb):
+- night.later seed 3: 127 lines; ends at tick
+  98,100 (game.over); E3.04: begun at tick 12, first
+  seen at tick 20; his first line of the night.
+- night.later seed 1987: 154 lines; ends at tick
+  118,360 (game.over); E3.04: begun at tick 12, first
+  seen at tick 20; his first line of the night.
+- night.first seed 3: 135 lines; ends at tick
+  101,820 (game.over); E3.04: NOT in it.
+- night.first seed 1987: 159 lines; ends at tick
+  122,320 (game.over); E3.04: NOT in it.
+- V1 HELD (exit 0, 84.1 s, four nights to game.over). V2 HELD
+  (least memory available 3,086 MB; least root 1,679 MB).
+  V3 HELD (tick 12 in both later nights; in neither first).
+BY FILE (src/faces/face.ts line 229 of the join's tree): the
+line's own tick is the night's tick less lineSince. So the
+line's ticks 71 and 100 are the night's ticks 83 and 112.
+THE FILM START (B7200 (3), B7203 (5)), ONCE, at that place:
+preset night.later, seed 3, the seat's own view, 1920x1080,
+film, stills at ticks 83 and 112. Tool
+stills_at_a_line.tool.mjs (2779a0f3; parsed once by node
+--check; not run): ONE page, ONE browser; no still unless
+the page names E3.04 since 12 at tick 83; memory available
+and root read every second; it stops itself under 1,600 MB
+of either. Its files go under /dev/shm/s1/b7203.
+MY BOUND: 330 s by the tool's wall, timeout 360 s.
+THE FORECAST (by head):
+- X1: exit 0 inside 330 s; two stills; the page names E3.04
+  since 12 at tick 83.
+- X2: the page draws the join's film db9ba1f1.
+- X3: least memory available 1,600 MB or over (no stop). I
+  hold this WEAKLY: one film still took about 2,690 MB by
+  three reads; from 4380 MB that leaves little room.
+- X4: looking whole at 1430x804 I see NO mark at the two
+  ends of his mouth.
+WHAT THIS CANNOT SAY: the rows of item 12 were found on
+film 1b847a62 at the far frame; the page draws db9ba1f1.
+Whether the rim's triangles turn on db9ba1f1: NOT READ. No
+rough still of this moment is held or asked. No mend.
+Why: NOT READ. Nothing MET. Headset: UNKNOWN.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -4479,3 +4479,7 @@ B7203 (3) done at 2:08 PM MT: git config gc.auto 0 set in this clone (.git/confi
 ## B7203 (5): first walk done (E3.04 in neither of seeds 2, 5); second walk's forecast pushed, 2:14 PM MT Dec 12 (B7203 (5); item 268)
 
 Walk 1 (2:12 PM, exit 0, 44.6 s, record b7203_walk_donnies_lines.s2_s5.record.json): seed 2 102 lines to game.over at 71,500; seed 5 133 lines to 97,600; no E3.04; W3 MISSED. By file: E3.04 is of moment E3.m01 (You sit down again), a later night's; preset night.later (presets.ts line 71). Walk 2: seeds 3 and 1987, presets night.later then night.first (the preset is MY choice; the ruling names seeds alone); tool c73e5bea; forecast V1 to V3 in item 268.
+
+## B7203 (5): E3.04 found by the second walk; the film start's forecast pushed, 2:16 PM MT Dec 12 (B7203 (5); item 269)
+
+Walk 2 (2:14 PM, exit 0, 84.1 s, record b7203_walk_donnies_lines.s3_s1987.record.json): E3.04 begins at tick 12 of preset night.later on seeds 3 and 1987 (his first line); not in night.first of either. The line's ticks 71 and 100 are the night's ticks 83 and 112 (face.ts line 229). Film start: stills_at_a_line.tool.mjs (2779a0f3), night.later seed 3, ticks 83 and 112; forecast X1 to X4 in item 269.
