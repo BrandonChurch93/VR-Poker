@@ -1,0 +1,74 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 1557,
+ "toLine": 1736,
+ "records": 22,
+ "leaves": 402,
+ "least": 100.0,
+ "numbersRead": 211,
+ "foundInARecord": 199,
+ "foundInNone": 12,
+ "notFound": [
+  {
+   "line": 1569,
+   "number": "600",
+   "text": "file keeps 600 to 700."
+  },
+  {
+   "line": 1569,
+   "number": "700",
+   "text": "file keeps 600 to 700."
+  },
+  {
+   "line": 1599,
+   "number": "91.7",
+   "text": "630, 91.7 in 100). FK3 held (268 of 630, 42.5 in 100). FK4"
+  },
+  {
+   "line": 1599,
+   "number": "42.5",
+   "text": "630, 91.7 in 100). FK3 held (268 of 630, 42.5 in 100). FK4"
+  },
+  {
+   "line": 1600,
+   "number": "49.5",
+   "text": "FELL by half a point: 312 of 630 is 49.5 in 100; I forecast"
+  },
+  {
+   "line": 1629,
+   "number": "137",
+   "text": "715 - 578 = 137 stand over 10 degrees off with no rows; 405 -"
+  },
+  {
+   "line": 1630,
+   "number": "137",
+   "text": "268 = 137 still do in this read, where none of them is given a"
+  },
+  {
+   "line": 1649,
+   "number": "280",
+   "text": "- RS4: with rows withheld on those: 280 to 340 of 444."
+  },
+  {
+   "line": 1649,
+   "number": "340",
+   "text": "- RS4: with rows withheld on those: 280 to 340 of 444."
+  },
+  {
+   "line": 1727,
+   "number": "62.7",
+   "text": "142, 62.7 in 100). EK4 held (93 of 134, 69.4 in 100). EK5"
+  },
+  {
+   "line": 1727,
+   "number": "69.4",
+   "text": "142, 62.7 in 100). EK4 held (93 of 134, 69.4 in 100). EK5"
+  },
+  {
+   "line": 1728,
+   "number": "31.7",
+   "text": "held (45 of 142, 31.7 in 100; 56 of 134, 41.8 in 100)."
+  }
+ ]
+}

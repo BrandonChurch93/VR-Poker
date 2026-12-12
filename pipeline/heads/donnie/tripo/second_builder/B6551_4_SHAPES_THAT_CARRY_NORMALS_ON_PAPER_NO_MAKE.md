@@ -1744,3 +1744,22 @@ six older sums they name (--least 100, the tool's own). Forecast:
 - VK1: over 70 in 100 of the numbers read are found in a record.
 - VK2: of those found in none, read by eye, none is a count
   that a record holds as another number.
+
+## The check of lines 1557 to 1736: the read (5:01 PM MT). VK1, VK2 held
+
+Tool 700532846 not changed; forecast at 9a4a174c7 before the
+run; record b6437/b6551_check_of_the_4_papers_lines_1557_to_
+1736_against_the_records_of_the_sums_on_kept_points.json.
+- numbers read 211, found in a record 199 (94.3 in 100), found
+  in none 12. VK1 held.
+- the 12, read by eye: 4 are forecasts' bounds (600, 700, 280,
+  340); 6 are shares in 100 (91.7, 42.5, 49.5, 62.7, 69.4,
+  31.7), each printed by a tool's line at the read, not written
+  by hand; 2 are the 137 of wrong word 47's block, a tool's
+  subtraction. None is a count a record holds as another
+  number. VK2 held.
+Limits: the tool reads numbers of 100 or more and those with a
+decimal part; the counts under 100 of the ends' table (89, 93,
+45, 56 and the like) it does not read. It cannot say a number
+stands by the right words.
+Forecasts in all: 196 cells, 56 not held, 2 not judged.
