@@ -1,0 +1,79 @@
+diff --git a/src/scenes/table/draw.ts b/src/scenes/table/draw.ts
+index a547bfae2390..1f58bead266d 100644
+--- a/src/scenes/table/draw.ts
++++ b/src/scenes/table/draw.ts
+@@ -1759,6 +1759,59 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+     _holdLQ.premultiply(_rootQ);
+     return { p: [_holdL.x, _holdL.y, _holdL.z], q: [_holdLQ.x, _holdLQ.y, _holdLQ.z, _holdLQ.w] };
+   };
++  // SCRATCH TRIAL (a) (the lead's B6929 (1), Dec 12, 2026): NOT OFFERED, NOT LAID. Donnie's card goes between
++  // his row and his fan on a bowed way round a ball of BALL_M about the middle of the eight first and second
++  // joints of his left hand's four fingers: out of the ball by the shortest, round it, the tangent to the row;
++  // a share of the way is that share of its length. The turn is the straight way's own (`fanWayPose`).
++  const BALL_M = 0.1;
++  const BALL_JOINTS = ["index_1_L", "index_2_L", "middle_1_L", "middle_2_L", "ring_1_L", "ring_2_L", "pinky_1_L", "pinky_2_L"];
++  type V3 = [number, number, number];
++  const ballJoints = new Map<THREE.Object3D, THREE.Object3D[]>();
++  const _ball = new THREE.Vector3();
++  const ballMiddleOf = (holdNode: THREE.Object3D): V3 | null => {
++    let joints = ballJoints.get(holdNode);
++    if (!joints) {
++      joints = [];
++      for (let up = holdNode.parent; up && joints.length < BALL_JOINTS.length; up = up.parent) {
++        const at = up;
++        joints = BALL_JOINTS.map((n) => at.getObjectByName(n)).filter((o): o is THREE.Object3D => !!o);
++      }
++      ballJoints.set(holdNode, joints);
++    }
++    if (joints.length < BALL_JOINTS.length) return null;
++    const c: V3 = [0, 0, 0];
++    for (const j of joints) {
++      j.getWorldPosition(_ball);
++      root.worldToLocal(_ball);
++      c[0] += _ball.x / joints.length;
++      c[1] += _ball.y / joints.length;
++      c[2] += _ball.z / joints.length;
++    }
++    return c;
++  };
++  const bowedPlace = (row: Readonly<V3>, hand: Readonly<V3>, c: Readonly<V3>, r: number, share: number): V3 | null => {
++    const sub = (a: Readonly<V3>, b: Readonly<V3>): V3 => [a[0] - b[0], a[1] - b[1], a[2] - b[2]];
++    const add = (a: Readonly<V3>, b: Readonly<V3>, k: number): V3 => [a[0] + b[0] * k, a[1] + b[1] * k, a[2] + b[2] * k];
++    const dot = (a: Readonly<V3>, b: Readonly<V3>): number => a[0] * b[0] + a[1] * b[1] + a[2] * b[2];
++    const h = sub(hand, c);
++    const e = sub(row, c);
++    const hd = Math.sqrt(dot(h, h));
++    const d = Math.sqrt(dot(e, e));
++    if (hd < 1e-6 || hd >= r || d <= r) return null;
++    const u: V3 = [h[0] / hd, h[1] / hd, h[2] / hd];
++    const cosT = Math.min(1, Math.max(-1, dot(e, u) / d));
++    const sinT = Math.sqrt(1 - cosT * cosT);
++    const arc = Math.acos(cosT) - Math.acos(r / d);
++    if (sinT < 1e-6 || arc <= 0) return null;
++    const w = add(add([0, 0, 0], e, 1 / d / sinT), u, -cosT / sinT);
++    const radial = r - hd;
++    const tangent = Math.sqrt(d * d - r * r);
++    const x = (1 - share) * (radial + r * arc + tangent);
++    if (x <= radial) return add(hand, u, x);
++    const on = (a: number): V3 => add(add(c, u, r * Math.cos(a)), w, r * Math.sin(a));
++    if (x <= radial + r * arc) return on((x - radial) / r);
++    return add(on(arc), sub(row, on(arc)), (x - radial - r * arc) / tangent);
++  };
+   setDrawer((world: Readonly<World>, frame: FrameInfo) => {
+     if (disposed) return;
+     guides.visible = (frame?.diagnostic ?? "none") !== "none";
+@@ -1883,7 +1936,13 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
+         // the five cards on their way down from it).
+         const laid = was && typeof t.data.fanAt === "number" && Number.isFinite(t.data.fanAt) && t.data.fanAt < frame.tick ? t.data.fanAt : null;
+         const turnedAs = laid === null ? inHand.q : fanCardPose(fanAt(holdLThen(name, man, laid)), Number(t.data.fanI), Number(t.data.fanN)).q;
+-        salPropPoses.set(t.id, shares[i]! >= 1 ? inHand : fanWayPose(lying(t), { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true));
++        const lie = lying(t);
++        const way = shares[i]! >= 1 ? inHand : fanWayPose(lie, { p: inHand.p, q: turnedAs }, shares[i]!, holdL.p, t.data.faceUp === true);
++        // SCRATCH TRIAL (a): Donnie's card on its way stands on the bowed way; where the form does not hold
++        // (no joint found, his fan's place outside the ball, the row inside it) it stands on the straight one.
++        const ball = name === "Donnie" && shares[i]! > 0 && shares[i]! < 1 ? ballMiddleOf(man.body.holds.L as THREE.Object3D) : null;
++        const bowed = ball ? bowedPlace(lie.p as V3, inHand.p as V3, ball, BALL_M, shares[i]!) : null;
++        salPropPoses.set(t.id, bowed ? { p: bowed, q: way.q } : way);
+       });
+     };
+     carryFan("Sal", builtSal as HeldBody | null, () => salFanUp(world.men.Sal, frame.tick), (holdL) => salFanHoldAt(holdL.p));

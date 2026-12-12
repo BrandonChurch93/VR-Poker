@@ -1,0 +1,26 @@
+# B6929 (1): how often a first or second joint stood through a card, by how far the joint was from the
+# card's middle, in my three readings (top 0743e0b4, H b6f774e2, (b) 225b1c44; seed 2, Donnie, both ways).
+# python3 b6929.1.rate.py.txt <prints...>
+import sys, re, math
+J8 = [f + n for f in ("index", "middle", "ring", "pinky") for n in "12"]
+band = lambda d: min(int(d // 10), 15)
+seen, thr = {}, {}
+rows = []
+for path in sys.argv[1:]:
+    cards = {}
+    for l in open(path):
+        m = re.match(r"ZZP C (\d+) (\S+) spot \S+ up (\S+) at (\S+) (\S+) (\S+)", l)
+        if m: cards.setdefault(int(m[1]), {})[m[2]] = (float(m[3]), [float(m[4]), float(m[5]), float(m[6])])
+    for l in open(path):
+        m = re.match(r"ZZP F (\d+) (\S+) joint (\S+) (\S+) (\S+);", l)
+        if not m or m[2] not in J8: continue
+        t = int(m[1]); j = [float(m[3]), float(m[4]), float(m[5])]
+        through = set(re.findall(r"(card\.\d+):in \d+ front \d+ \(\+[\d.]+\) back \d+ \(-[\d.]+\) THROUGH", l))
+        for c, (up, p) in cards.get(t, {}).items():
+            if not (0 < up < 1): continue
+            d = math.dist(j, p); b = band(d)
+            seen[b] = seen.get(b, 0) + 1
+            if c in through: thr[b] = thr.get(b, 0) + 1
+            rows.append((d, c in through))
+for b in sorted(seen): print("BAND %3d to %3d mm: pairs seen %4d, through %3d, rate %.3f" % (b * 10, b * 10 + 10, seen[b], thr.get(b, 0), thr.get(b, 0) / seen[b]))
+print("FARTHEST THROUGH %.1f mm; NEAREST NOT THROUGH %.1f mm" % (max(d for d, x in rows if x), min(d for d, x in rows if not x)))

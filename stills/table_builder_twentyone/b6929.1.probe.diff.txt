@@ -1,0 +1,15 @@
+107c107
+< describe("zz tip parts", () => {
+---
+> describe("zz tip turn", () => {
+317a318,319
+>       const turnBefore = new Map<string, THREE.Quaternion>();
+>       const turnOf = (c: Card): THREE.Quaternion => new THREE.Quaternion().setFromRotationMatrix(new THREE.Matrix4().extractRotation(c.M));
+340a343
+>             for (const c of all) turnBefore.set(`${w.man} ${w.dir}|${c.id}`, turnOf(c));
+366a370,372
+>             // B6929 (1): the card's turn in this tick, a line of its own (degrees between its drawn turn on the tick before and now).
+>             const qb = turnBefore.get(`${w.man} ${w.dir}|${c.id}`);
+>             L.push(`ZZP Q ${T} ${c.id} up ${f3(fanUpOf(t))} turn ${qb ? f3((qb.angleTo(turnOf(c)) * 180) / Math.PI) : "none"} degrees`);
+425a432
+>           for (const c of all) turnBefore.set(`${w.man} ${w.dir}|${c.id}`, turnOf(c));

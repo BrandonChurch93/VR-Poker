@@ -1,0 +1,17 @@
+BAND   0 to  10 mm: pairs seen    2, through   2, rate 1.000
+BAND  10 to  20 mm: pairs seen   17, through  17, rate 1.000
+BAND  20 to  30 mm: pairs seen   53, through  30, rate 0.566
+BAND  30 to  40 mm: pairs seen   50, through  25, rate 0.500
+BAND  40 to  50 mm: pairs seen  148, through  64, rate 0.432
+BAND  50 to  60 mm: pairs seen  183, through  24, rate 0.131
+BAND  60 to  70 mm: pairs seen  130, through   2, rate 0.015
+BAND  70 to  80 mm: pairs seen   83, through   1, rate 0.012
+BAND  80 to  90 mm: pairs seen  162, through   5, rate 0.031
+BAND  90 to 100 mm: pairs seen   88, through   0, rate 0.000
+BAND 100 to 110 mm: pairs seen   67, through   0, rate 0.000
+BAND 110 to 120 mm: pairs seen   67, through   0, rate 0.000
+BAND 120 to 130 mm: pairs seen   79, through   0, rate 0.000
+BAND 130 to 140 mm: pairs seen   81, through   0, rate 0.000
+BAND 140 to 150 mm: pairs seen   78, through   0, rate 0.000
+BAND 150 to 160 mm: pairs seen  992, through   0, rate 0.000
+FARTHEST THROUGH 86.9 mm; NEAREST NOT THROUGH 20.4 mm

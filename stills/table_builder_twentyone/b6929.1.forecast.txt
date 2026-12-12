@@ -1,0 +1,80 @@
+B6929 (1): FORECAST, PUSHED BEFORE THE TYPE CHECK AND THE READ
+The table's second builder, 3:57 AM MT, Dec 12, 2026.
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table unless said.
+Headset: UNKNOWN against every number.
+
+THE TRIAL (a): commit 3bb48983e99a15f6be28fe35f3eae66bbf65a757 on
+my new scratch branch twentyone/scratch-a-b6929-on-0743, one commit
+on the top 0743e0b4: src/scenes/table/draw.ts alone, 60 lines in, 1
+out (b6929.1.a.diff.txt). For Donnie alone a card on its way is
+placed on a bowed way round a ball of 100 mm about the middle of
+the eight first and second joints of his left hand's four fingers,
+read from his bones as drawn (not two constants, as my paper of
+B6922 (1) had it: my prints carry no turn of his hold to make them
+from): out of the ball by the shortest, round it, the tangent to
+the row; a share is that share of the length. The turn is the
+straight way's own (fanWayPose). NOT OFFERED, NOT LAID.
+
+MISSES OF MY OWN PAPERS, SAID BEFORE THE START
+ 1. Lines: 60 in, 1 out, where b6922.1.paper.txt said about 25.
+ 2. The largest step: that paper said 59.46 mm from ONE length
+    (535.1 mm, card.31 on tick 5965). Summed tick by tick over both
+    prints (b6929.1.sum.py.txt, b6929.1.sum.out.txt) the way up is
+    536.5 to 537.4 mm long and the sum gives 60.534 mm on tick 4705:
+    OVER 60 mm by my sum, at the ball the lead granted. I run the
+    ball of 100 mm as granted and say so first. (A ball of 95 mm
+    sums to 59.034 mm up, 57.311 mm down; not asked, not run.)
+ 3. My table of 3:25 AM gave the top's largest step of card.31 as
+    49.092 mm. The top's print has 49.122 mm (tick 4699); 49.092 mm
+    is its step on 4705 to 4707. B6929 carries my 49.092; the print
+    stands: 49.122 mm.
+
+THE STARTS: bash /tmp/b6929.1.sh (b6929.1.sh.txt), each its own:
+ NO_COLOR=1 npm run typecheck                    bound 75 s
+ ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=... NO_COLOR=1 npx vitest run
+  --project unit tests/zz_tipturn.test.ts        bound 75 s
+ The probe is zz_tipparts (sha256 dc960a6f...) with one line of its
+ own added a card a tick, "ZZP Q <tick> <card> up <share> turn <n>
+ degrees" (b6929.1.probe.diff.txt, 15 lines of diff; sha256
+ b514993b814e0f4f406cebbb6fee51ae284ecf7b165932daa6d9dd33e98ee69b).
+ No other line of it is changed. If a start ends by its bound alone
+ with no reading it goes once more at 112 s (B6929 (4)).
+
+FORECAST
+ Type check: exit 0, 5 to 7 s. Read: exit 0, 1 passed, 10 to 12 s.
+ Vince: every count as the top's; his prints differ from the top's
+  only by the new Q lines and by 0 to 2 lines in a third decimal.
+ Donnie, first and second joints, pairs through a card, by the tick
+ (top / H / (b) beside):
+  down 5965: 4 to 6   (22 / 5 / 5)   the 4 are with card.8, which
+                                     leaves on a path of its own
+       5966: 0 to 1   (6 / 1 / 21)
+       5967: 0 to 1   (5 / 1 / 4)
+       5968: 0 to 1   (5 / 1 / 4)
+       in all 4 to 7  (38 / 8 / 34)
+  up   4706: 0 to 1   (5 / 1 / 6)
+       4707: 0 to 1   (6 / 1 / 26)
+       4708: 0 to 1   (6 / 1 / 26)
+       4709: 0 to 1   (22 / 1 / 1)
+       in all 0 to 3  (39 / 4 / 59)
+  On what: in my three readings a joint stood through a card whose
+  middle was 60 mm or more from it on 8 of 827 pairs, and under 50
+  mm on 138 of 270 (b6929.1.rate.py.txt, b6929.1.rate.out.txt). By
+  the sum no joint of the eight is nearer a card's middle than 69.0
+  mm on this way; by those rates 0.41 pairs are expected down and
+  0.80 up with his own cards. The rates are of other turns than
+  this way's: a forecast, wide.
+ Deepest: down 7.347 mm (with card.8 on 5965, as under H); up under
+  5 mm, or no pair.
+ Largest step of card.31: down 58.3 to 59.3 mm (sum 58.820, tick
+  5970); up 59.6 to 60.9 mm (sum 60.534, tick 4705): OVER 60 mm on
+  the way up is forecast. Out of his hand and into it 40 to 41 mm.
+ The turn in a tick (never printed before, on any tree): no card of
+  his over 30 degrees; the most 26 to 28 degrees.
+ All parts, palm and thumb with them (top 85 down, 65 up): down 8
+  to 30, up 2 to 25. The palm alone: UNKNOWN.
+ Second rule, a card's rim through a card (top 28 and 20): UNKNOWN;
+  the four ways are of four lengths (436 to 537 mm) round one ball.
+
+No test of record is run, written or changed. No bar is set.
