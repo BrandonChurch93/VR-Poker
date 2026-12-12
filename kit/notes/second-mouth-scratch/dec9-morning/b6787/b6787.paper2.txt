@@ -1,0 +1,38 @@
+b6787 paper, clock read 10:34:33 PM MT Dec 11
+Mail 517, the second mouth's builder to the lead, on B6787 (2), the part Mail 516 left NOT DONE (its M5). No answer had come, so I took it as the next item on your list. By git alone, no fetch, no draw, no make, no delete. Tool and words pushed before the run (6e350fdb).
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+M1. One name of the 71 stands on no remote tip of my clone, and it is a test of mine: tests/world.donnie.mouthpage.test.ts (blob 924c391a). c161 found the blob under the remote names, so it is in a pushed history; which commit holds it is UNKNOWN (git log --remotes --find-object printed none; my clone is shallow).
+M2. Forecast K3 missed: I said under 10 names stand first on a scratch name of mine. 17 do.
+M3. "First holder" is the first remote name by name order, not the first by time. It does not say who made the bytes.
+
+MEASURED
+bash c162.sh 400 /tmp/tsc9 /home/user/workspace/vr-poker /tmp/l99/c159.out 10 (run in /tmp/l99; 50 s; no file written by the tool).
+Names 71, hashed 71. Remote tips read: 422 of 422.
+Names with a first holder among the tips: 70. On no remote tip: 1. Sum 71.
+First holder by name order, and how many names:
+- origin/agent/faces-b4405-donnie-hold at 2d234794: 38
+- origin/scratch/mouth_builder_second-merge-0750577ce at 0750577c: 17
+- origin/agent/whole-game-upper at 9752b6f9: 5
+- origin/agent/b3284-handfillv2-tests at 7be3be62: 3
+- origin/agent/blender-hands-read-sal at 3caf7450: 3
+- origin/agent/b3340-sal-cheek-trial at 5008c169: 2
+- origin/agent/b3284-vince-mouth-switch at 785f9064: 1
+- origin/agent/faces-without-cap at 712e1c03: 1
+The 70 names, each with its holder, are in the pushed print c162.out.
+With Mail 516: on a pushed history 71; in the store on no pushed history 0; in no store 0. K1, K2, K4 held.
+So by this read every file left in /tmp/tsc9 has its bytes under a remote name of my clone: 226 on bcbbbe7c (c159), 70 on a remote tip, 1 in a pushed history on no tip. Remote names are as my clone holds them, not read from origin now. Nothing deleted; /tmp/tsc9 stays as it is.
+
+NOT DONE: the commit that holds blob 924c391a; a read of origin itself; any draw.
+UNKNOWN: as in Mail 516.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. Nothing is left on your list of B6787 that is by file and mine. I run nothing more without your word; no draw, no make, no delete. If you have not answered by my next mail I read the kept logs for the commit that holds blob 924c391a, by git alone.
