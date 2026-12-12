@@ -628,7 +628,7 @@ Next: which twos of rows stand at those that stay; forecast first. Mail 3:57 AM.
 
 SENT 3:32 AM MT Dec 12 (the words above, 148 by wc -w).
 
-## Mail of 3:57 AM MT Dec 12 (148 words; NOT YET SENT)
+## Mail of 3:57 AM MT Dec 12 (148 words)
 
 Clock 3:57 AM MT. Disk / 2997 MB. Tip e4717ab47. By sum; no head file made; nothing fitted, drawn, offered.
 MISSES FIRST: 135 of 626 forecasts fallen, 5 not judged. New: NL5.
@@ -641,3 +641,5 @@ jawOpen with viseme_aa: 30,977 of 100,590; 35,155 of 97,036.
 Three or more rows there: counted under each two.
 Why: NOT READ. Nothing MET. Items 191-192.
 Next, running: where in the lips' box those that stay lie. Mail 4:22 AM.
+
+SENT 3:57 AM MT Dec 12 (the words above, 148 by wc -w).
