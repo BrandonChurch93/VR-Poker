@@ -122,3 +122,65 @@ FORECAST of the answer (BY FILE, src/scenes/sal/puppet/system.ts 734 to 752 and 
   `actionSince` changes there, and the stamp is cut on 63,180 or 63,181.
 - Where it is said: in the queue of src/scenes/sal/puppet/system.ts (the squeeze), which serves the three
   men; not in Sal's built files and not in a line of the table's.
+
+## 8. B6785 (1): the read (MEASURED; kit/notes/b6759/sal.out.txt; commit 95da0562 = the trial's code and the tool, changes 0; 19 s; / 2,106 MB before and after)
+
+| tick | Sal |
+|---|---|
+| 63,132 | the game: man_tops_up, then ante_paid (1 stack). "top up" begins, to end 63,156; in his queue: "ante", 27 ticks |
+| 63,156 | "ante", variant 1, begins from his queue; its end written 63,180; queue empty |
+| 63,172 | stack.Sal.22 at rest on his pile; stamped "ante" (the trial's release) |
+| 63,180 | "idle" begins (to 63,196; no order of the game). The stamp is cut on 63,180 |
+| 63,203 | the world's stack at rest in the pot |
+
+The one happening of the game between 63,132 and 63,262 beside those two is a line said on 63,144.
+The forecast held: no order of the game replaces his "ante". It runs out after 24 ticks, squeezed into the
+run of two, and "idle" begins. Said in the queue of src/scenes/sal/puppet/system.ts (the squeeze, line 738,
+with `runMostSeconds` of actions.ts: the run of two gets the seconds of the last alone). The hold's touch is
+20 ticks into "ante" by his giver; the squeezed "ante" lasts 24.
+His call (81,796): NOT READ; BY SUM the same 16, 9 and 25.
+
+## 9. B6785 (2): the men's builder's diff d4656fd4, BY FILE (one read through the GitHub API; kit/notes/b6759/d4656fd4.diff.txt; nothing fetched into the tree, no run)
+
+Two lines of src/scenes/sal/puppet/system.ts, 746 and 749. Both act only when a NEW order of the game comes
+while his action is "top up": the new order then waits behind his queue and does not cut the top-up, and what
+waited goes first. Neither line changes the squeeze (738) or the ticks an action from the queue is given.
+On the span read (section 8) no new order comes inside Sal's top-up or his ante: the ante starts from the
+queue on its own and runs out. So BY FILE his diff would NOT TOUCH the replacing of Sal's ante.
+For Sal's call: UNKNOWN (its span is not read); if it goes as the ante does, not touched either.
+
+## 10. B6785 (3): who reads the world's pot between the stamp and the let go, BY FILE (rg over src; no run)
+
+The world's pot is the money things with spot "pot" (`potOf`, src/scenes/table/money.ts 30).
+- The words on the page (src/capture/pagewords.ts 41): `view.potStacks`, the game's count, not the world's.
+  They say the pot's full sum on the game's tick. Whether the headset shows those words: UNKNOWN.
+- The player's own prompt and help (src/ui/system.ts 1140): the game's view, not the world's pot.
+- The captions' place (src/ui/system.ts 131): keeps captions clear of pot money at rest on the table: a
+  place, no count.
+- The men's looks (src/scenes/sal/puppet/respond.ts 62 to 102, pose.ts 159): "pot" is a place they look at
+  and reach to; they read no count and no thing of the pot.
+- The talk (src/talk/triggers.ts 131, `h.pot`): a fact of the hand from the game, not the world's things.
+- The shop and src/hands: no line names the pot (rg "pot" in quotes: 0 lines in either).
+- The table's own: `toPot` (the heap place, by how many pieces the pot has), `potTo` and the share at
+  pot_pushed and stacks_returned (the trial pushes a waiting payment first), the home of a pot thing
+  (queries.ts 892), the money's landing sound (`soundMoneyLanded`, on the world's landing).
+- Checks of record: 16 files under tests name the pot's things. None was run on the trial. The hold acts
+  only for a puppet with a top-up on the payment's tick; which of the 16 step one: NOT READ file by file
+  (a count of names alone: 7 of the 16 name a night, an engine or a top-up).
+What would show the player the 71 to 87 ticks, BY FILE: nothing that reads a number. What is drawn and heard
+shows it: the stacks stand on his pile until his hand takes them and rest in the middle 71 to 87 ticks in
+(32 to 43 today); the landing's sound comes with them; a line he says and the page's words come on the
+game's tick. Whether the next seat is asked to move before the stacks rest: NOT READ (on the one span read,
+no happening of the game falls inside it).
+
+## 11. B6785 (4): the strip, the forecast of its cost, written before any start
+
+One strip, Donnie's call of seed 1987 (four stacks), rough tier, from the seat: the standing top above, the
+trial below, one still each puppet step from tick 38,892 (his "call" begins) to 38,956 (the last stack at
+rest on the trial is 38,954): 17 stills a row, 34 stills. One scout still first, to set the crop.
+Cost by the logs of my earlier rough strips (33 stills in 393 s; a still 6.5 MB as PNG; a take 65 KB):
+- two reads to write the takes, one process each, 12 to 20 s each;
+- three draws (scout, standing, trial), one page at a time: about 60 s, 230 s and 230 s;
+- disk: 35 stills of 6.5 MB and 35 takes: about 230 MB on /; / from 2,106 to about 1,875 MB, over 1,640.
+  The strip itself as JPEG q90: under 2 MB, on stills/table_builder_twenty alone.
+How it looks: UNKNOWN. Sal's two are not drawn.

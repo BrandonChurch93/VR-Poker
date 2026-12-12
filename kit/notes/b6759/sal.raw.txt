@@ -1,0 +1,13 @@
+commit 95da0562e5354e13580ab3bf1571e89e22ba8595 changes 0; / free 2106 MB; START 10:12:18 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |unit| tests/zz_sal.test.ts (1 test) 15581ms
+     ✓ Sal's actions over a span, tick by tick  15579ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  05:12:19
+   Duration  18.26s (transform 2.08s, setup 0ms, import 2.50s, tests 15.58s, environment 0ms)
+
+exit 0 seconds 19; / free 2106 MB; END 10:12:37 PM; status 0

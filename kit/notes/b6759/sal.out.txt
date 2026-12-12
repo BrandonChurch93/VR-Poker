@@ -1,0 +1,29 @@
+ZZA givers: Sal true, Vince true, Donnie true; the list: the list read; seed 1987, ticks 63120 to 63262, stack stack.Sal.22
+ZZA tick 63120 Sal "idle" variant 0 since 63016 until 63032 busyUntil null args [] queue []
+ZZT tick 63120 stack.Sal.22 no such thing
+ZZE tick 63132 game man_tops_up man Sal
+ZZE tick 63132 game ante_paid seat Sal stacks 1
+ZZA tick 63132 Sal "top up" variant 0 since 63132 until 63156 busyUntil 63156 args [] queue [{"action":"ante","args":[],"ticks":27}]
+ZZT tick 63132 stack.Sal.22 where man path true spot pile mvKind top_up first 63132 action undefined since undefined known undefined cut undefined alone undefined
+ZZW tick 63132 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZT tick 63133 stack.Sal.22 where man path true spot pile mvKind top_up first 63132 action top up since 63132 known 63132 cut null alone undefined
+ZZW tick 63136 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZW tick 63140 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZT tick 63143 stack.Sal.22 where air path true spot pile mvKind top_up first 63132 action top up since 63132 known 63132 cut null alone undefined
+ZZE tick 63144 game line_said
+ZZW tick 63144 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZW tick 63148 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZW tick 63152 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZA tick 63156 Sal "ante" variant 1 since 63156 until 63180 busyUntil 63180 args [] queue []
+ZZW tick 63156 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZT tick 63157 stack.Sal.22 where air path true spot pile mvKind top_up first 63132 action top up since 63132 known 63132 cut 63156 alone undefined
+ZZW tick 63160 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZW tick 63164 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZW tick 63168 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZT tick 63172 stack.Sal.22 where table path false spot pile mvKind top_up first 63132 action top up since 63132 known 63132 cut 63156 alone undefined
+ZZW tick 63172 waiting [{"seat":"Sal","stacks":1,"kind":"ante","since":63132}]
+ZZT tick 63173 stack.Sal.22 where air path true spot pot mvKind ante first 63172 action ante since 63156 known 63172 cut null alone undefined
+ZZA tick 63180 Sal "idle" variant 0 since 63180 until 63196 busyUntil null args [] queue []
+ZZT tick 63181 stack.Sal.22 where air path true spot pot mvKind ante first 63172 action ante since 63156 known 63172 cut 63180 alone undefined
+ZZT tick 63203 stack.Sal.22 where table path false spot pot mvKind ante first 63172 action ante since 63156 known 63172 cut 63180 alone undefined
+ZZA END tick 63262; 16 s on the clock
