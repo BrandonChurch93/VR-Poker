@@ -1498,3 +1498,18 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - NOT READ: the same on 058b0574 (stays on paper by B6917 (3)); a finger or pad point at the stack; seeds 2 and
   3; the men's builder's lift trial (his file; nothing of his fetched but 37c5b713).
 - Nothing is called MET by this paper. Nothing is named, offered or laid. No cause is named.
+
+### 35.7 ON PAPER ONLY (no start; it waits for the lead's word): a read of the hold against the stack
+- BY FILE on 37c5b713, src/scenes/table/handsteps.ts lines 291 and 307: while a stack rides it is drawn at
+  `holdAt(tick)` plus `inHold`, and `inHold` is where it lay less `holdAt(touch)`. So by file the stack keeps
+  one distance to the hold for the whole ride: the distance from the hold at the touch to where the stack lay.
+  That number is NOT READ. The 130.4 to 197.0 mm of 35.6 is from the wrist bone, not from the hold.
+- What the read would take: two lines more in the same probe (`stepsOnMove(world.things.list, t)`, exported at
+  onmove.ts line 38, its `steps.holdAt(world.tick)` and `steps.touch`, `steps.letGo`): per stack per tick the
+  hold's place, hold to drawn stack, hold to wrist. No line of src, no test of record.
+- What it would not say: `onMoveOf` takes its steps through `withNamedTouch` (not exported), so where the namer
+  names a hold of its own the drawn hold is not the giver's; the read would print the drawn place less the
+  giver's hold and show by that whether the two are one (a constant) or not.
+- Cost by today's seconds: 59, 101 and 133 s, three starts on 37c5b713, one at a time, root 0 MB. Over ten
+  seconds each, so not mine to start without the lead's word (B6219 (1)).
+- Nothing is asked of the men's builder for it; nothing of his is fetched.
