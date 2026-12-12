@@ -1,0 +1,46 @@
+THE LIBRARY: playwright-core 1.65.2 at /tmp/wt26/node_modules/playwright-core; the run tree's link: /tmp/wt26/node_modules
+   coreBundle.js: 78764 lines, sha256 874451b4. Files under lib/server/chromium: 1. Files of lib with the flag: 2
+      /tmp/wt26/node_modules/playwright-core/lib/coreBundle.js
+      /tmp/wt26/node_modules/playwright-core/lib/server/electron/loader.js
+THE FLAG IN coreBundle.js: on 1 line(s):
+   line 36591:       "--disable-dev-shm-usage",
+   the declaration it stands in begins at line 36533: var init_chromiumSwitches = __esm({
+   lines of that list from its start to the flag: 58; an 'if' or '?' between them: 1
+      COND 36572:       process.env.PLAYWRIGHT_LEGACY_SCREENSHOT ? "" : "CDPScreenshotNewSurface",
+   THE NAME: init_chromiumSwitches. Lines of coreBundle.js that name it: 4
+      line 36533: var init_chromiumSwitches = __esm({
+         stands in: 36533: var init_chromiumSwitches = __esm({
+      line 40640: init_chromiumSwitches();
+         stands in: 40624: var init_android = __esm({
+      line 44885: init_chromiumSwitches();
+         stands in: 44869: var init_chromium = __esm({
+      line 45314: init_chromiumSwitches();
+         stands in: 45307: var init_bidiChromium = __esm({
+HOW THE LIBRARY TAKES THE CALLER'S OWN ARGS: lines of coreBundle.js with ignoreDefaultArgs: 16; with ignoreAllDefaultArgs: 11
+      line 17914: ignoreAllDefaultArgs: tOptional(tBoolean),
+         stands in: 16937: var init_validator = __esm({
+      line 17915: ignoreDefaultArgs: tOptional(tArray(tString)),
+         stands in: 16937: var init_validator = __esm({
+      line 17942: ignoreAllDefaultArgs: tOptional(tBoolean),
+         stands in: 16937: var init_validator = __esm({
+      line 17943: ignoreDefaultArgs: tOptional(tArray(tString)),
+         stands in: 16937: var init_validator = __esm({
+      line 35602: ignoreDefaultArgs: ["--enable-automation"],
+         stands in: 35585: async function launchApp(browserType, options) {
+      line 41553: if (persistent && !options.ignoreAllDefaultArgs)
+         stands in: 41445: var init_browserType = __esm({
+      line 41564: ignoreDefaultArgs,
+         stands in: 41445: var init_browserType = __esm({
+      line 41565: ignoreAllDefaultArgs,
+         stands in: 41445: var init_browserType = __esm({
+THE OTHER FILE WITH THE FLAG, lib/server/electron/loader.js (the Electron loader, not the browser's launch):
+      60:   "--no-default-browser-check",
+      61:   "--disable-default-apps",
+      62:   "--disable-dev-shm-usage",
+      63:   "--disable-edgeupdater",
+sha256sum: /tmp/wtJ/tests/world.donnie.mouthpage.test.ts: No such file or directory
+c195.sh: line 39: /tmp/wtJ/tests/world.donnie.mouthpage.test.ts: No such file or directory
+MY LAID TEST (sha256 ,  lines): how it launches
+grep: /tmp/wtJ/tests/world.donnie.mouthpage.test.ts: No such file or directory
+grep: /tmp/wtJ/tests/world.donnie.mouthpage.test.ts: No such file or directory
+(178 lines left out of 223; limit 45)

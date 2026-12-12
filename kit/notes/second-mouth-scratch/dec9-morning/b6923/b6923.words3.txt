@@ -1,0 +1,27 @@
+b6923.words3.txt -- the second mouth's builder, words and forecast BEFORE the SECOND start of B6923 (2). Pushed with its tool first.
+WHY A SECOND START: c195 (pushed 584fbd7a, one start, under 1 s) had two faults of mine in the tool.
+ (a) It took the bundle's wrapper (init_chromiumSwitches) for the list, so it did not say who calls the list.
+ (b) It looked for my laid test in /tmp/wtJ/tests. It does not stand there now; the draw's chain lays it at a draw.
+     It is kept at /tmp/l99/c165lay/laid.after/tests/world.donnie.mouthpage.test.ts (sha256 ff1c142afa0f).
+ What c195 did read: the flag stands on one line of coreBundle.js, 36591, inside the part named chromiumSwitches.ts.
+ After c195 I read by hand my own print c195.ctx.txt: the flag's list begins "chromiumSwitches = (options) => [" at line 36577.
+
+THE TOOL: c196.sh <print limit>. One start: timeout 60 bash c196.sh 50 > c196.out (cwd /tmp/l99). One process at a time.
+ It reads coreBundle.js of playwright-core 1.65.2 under /tmp/wt26/node_modules and my kept laid test. It finds the list the
+ flag stands in, any line between the list's start and the flag that is not a plain switch, who calls the list, the function
+ and class of each call, the 'if' lines before the call, who calls that function, the lines on ignoreAllDefaultArgs, and how my
+ test launches. It starts no browser and runs nothing of the library's. No line changed. Nothing deleted.
+ Prints: c196.out, c196.full.txt, c196.ctx.txt. AFTER the start I read by hand my own print c196.ctx.txt. Named here.
+
+FORECAST
+ No condition stands between the list's start and the flag: 9 in 10 (my hand read of c195.ctx.txt saw none).
+ The list is called by the function that builds the default args of a Chromium launch: 3 in 4.
+ That function is used for every launch unless the caller sets ignoreAllDefaultArgs: 3 in 4. My test sets none: 9 in 10.
+ So by file the browser gets the flag and keeps off /dev/shm: 2 in 3. If so, a draw's shared memory goes to files under /tmp,
+ which is root's disk here; that bears on the paper of (3).
+ Cost: 1 to 10 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6923 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
