@@ -438,3 +438,4 @@ A row on every shape: 1,998,153; 351,693; 6,241.
 Where the frown pair's rows add 15+ further off (2,311 frames, b6437/b6776_shapes_that_stand_where...json) the smile pair stands in 0.4 in 100.
 So found line (b) does not say more rows would take them away. Why: NOT READ. Nothing MET. One page items 134 to 136.
 Next, running: how many fall on the 46 low-triangle points. Mail 11:31 PM.
+SENT 11:06 PM MT Dec 11 (the words above, 144 by wc -w).
