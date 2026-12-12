@@ -5,7 +5,7 @@
 import { clockNumbers, shapeNames } from "../core/config";
 import { faceStep } from "../core/tick";
 import { lineAt, lineMood } from "./line";
-import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
+import { HEAD_NUMBERS_STATED, LAUGH_BEAT_SQUINT_BY_MAN, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_SHAKE_PITCH_LID_BY_MAN, LOOK_PITCH_LID_BY_MAN, MAX_DOWN_HEAD_PITCH_DEG, accentAt, addsAt, blinkAt, breathAt, downHeadPitchCapDeg, eyeShapes, laughEnvelope, lookAtTick, seatHeadYawBounds } from "./live";
 import { isBlink, isEyeLook, isMouthShape } from "./names";
 import { applyLidRule } from "./lids";
 import { lookMarkedAt, valuesAt } from "./performance";
@@ -262,9 +262,9 @@ export const faceAt = (input: FaceInput): Face => {
       if (pitch > clampedMax) pitch = clampedMax;
     }
   }
-  // B1151 (3) / B6720 (3) trial (a): pitchLid acts on dynamic downward head dips (nod accents and,
-  // where LAUGH_SHAKE_PITCH_LID_BY_MAN[man] is true, laugh head-shake), never on steady look.head.pitch.
-  const dynamicPitch = Math.max(0, pitch - look.head.pitch);
+  // B1151 (3) / B6720 (3) / B6749 (2): per-man guard — Sal keeps steady look.head.pitch in pitchLid;
+  // Vince and Donnie take pitchLid from dynamic downward head dips only (nod accents and laugh head-shake).
+  const dynamicPitch = LOOK_PITCH_LID_BY_MAN[man] ? pitch : Math.max(0, pitch - look.head.pitch);
   const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? dynamicPitch - headPitch : dynamicPitch;
   const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
 

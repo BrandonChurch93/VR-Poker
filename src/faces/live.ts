@@ -979,6 +979,9 @@ export const LAUGH_SHAKE_PITCH_LID_BY_MAN: Record<ManName, boolean> = {
   Donnie: true,
 };
 
+/** B6749 (2): Per-man flag for whether steady look.head.pitch carries into pitchLid (Sal kept as he stands; Vince & Donnie dynamic-only). */
+export const LOOK_PITCH_LID_BY_MAN: Record<ManName, boolean> = { Sal: true, Vince: false, Donnie: false };
+
 /** B1580 (1): Per-man lower-lid lift (`eyeSquint`) at performance laugh beats (`kind === "beat"`). */
 export const LAUGH_BEAT_SQUINT_BY_MAN: Record<ManName, { left: number; right: number }> = {
   Sal: { left: 0.425, right: 0.350 },
