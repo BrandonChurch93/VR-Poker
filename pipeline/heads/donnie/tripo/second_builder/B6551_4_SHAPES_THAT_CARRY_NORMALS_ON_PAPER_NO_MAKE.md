@@ -13361,3 +13361,55 @@ Nothing here is a sum, a fit of a head, a draw or a px; no plan
 of a mend; no weight, row, way, face or set is picked or
 offered. Nothing MET.
 - Tally: 810 cells, 184 not held, 5 not judged.
+
+### Forecast OR, written 9:08 AM MT Dec 12, before the run (B6945 (2); B7045 (3))
+
+By sum on paper at 8 FACES NAMED ON THE COMMAND LINE, NOT
+FITTED; read OO's reader (7fda84765), unchanged (git diff
+against its commit: 0 lines), given other faces. Run script
+/dev/shm/s1/or.sh (read OO's script with the faces and the
+records' names changed; shell-parsed, never run; it stops before
+any run if a record's name is over 255 bytes; the names first
+written were 283 and 284 by wc -c and were cut before this was
+written to 243 and 244 by wc -c). NO head file made, no draw.
+ONE start: two runs, one after the other, a row on every shape:
+film ecafd11e (67), rough 0ede6f9a (57). Its bound: 10 minutes
+for the whole start; by B6945 (4), if it ends by the bound alone
+it may go once more at 15 minutes. Disk / at the start is
+printed first. No frame of any file is read.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1. The 8 faces read are those item 227 (by file)
+says are among none of my reads: the join's hold mix WHOLE
+(jawOpen 0.6 with it) times h plus its pulse mix times p, for h
+and p of 0, 0.5 and 1 (not both nought), as live.ts lines 1159
+to 1160 and 1202 to 1203 lay them on a wordless laugh start and
+on a body laugh. The mixes are those of live.ts lines 896 to
+931 at the join, written into the script by hand; the reader
+does not read live.ts. At h 1 and p 1 it is the face the rows
+are fitted to. It lays no rest, no file's frame and no other
+add.
+Sought before this was written: his records hold none of these
+faces under any rows (his shape_normals_at_the_laugh_and_the_
+blink.json holds laughPeak, the older face, and widestSpeech).
+My own paper: read OK (item 219) holds the 8 faces of the
+sound-laugh way (jawOpen with the jaw); read ON the face at
+parts; read OO its parts alone.
+Why this read: item 227. A reading, not a cause. Sums in memory;
+no file holds them; no plan of a mend; no weight, row, way, face
+or set is picked or offered.
+
+- OR1 (a CHECK against read OK's records): at the face the rows
+  are fitted to: film 799 points, mean off no rows 28.0, SCALED
+  13.73, shared 0.01; rough 444; 32.77; 19.98; 0.02; and the
+  face of h 1, p 1 reads the same.
+- OR2 (a GUESS): film: at h 1, p 0 the rows shared by size read
+  a mean off under SCALED's and under 5.
+- OR3 (a GUESS): film: at h 0.5, p 0 the rows shared by size
+  read a mean off under 5.
+- OR4 (a GUESS): film: at h 0, p 1 (the pulse mix alone) the
+  rows shared by size read a mean off over SCALED's.
+- OR5 (a GUESS): film: at all 7 faces but the fitted one the
+  rows shared by size read a mean off under 6.
+- OR6 (a GUESS): rough: at h 1, p 0 the rows shared by size read
+  a mean off under SCALED's.
+No cause supposed.
