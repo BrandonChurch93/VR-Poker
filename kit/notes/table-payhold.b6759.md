@@ -3218,3 +3218,30 @@ up, his hand's turn and flat place as posed, so the points inside the 600 mm edg
   NOT in these sums: the palm, the fingers' other parts, the arm; on step 3 all 127 points are under the lowest
   skin (the hand is under the table), and a rise of 118 to 125 mm takes them up through it.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.23 (B7107 (1)): FORECAST, bound and disk pushed before the first start. Donnie's top up from the seat, film, 1,280 x 720
+TWO STARTS, one at a time (tools b7107.t2.sh.txt and b7107.d2.sh.txt: t.sh and d.sh of B7069 with seed 1987,
+Donnie, tick 38,876 and their prints under /dev/shm/b7107; the probe and the draw tool unchanged, sha256
+7f4a6245a50a3c88... and 756487f9eca7df77...):
+1. the take on the joined line 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, detached: the untracked
+   tests/zz_paytake.test.ts (taken out after) writes the state of seed 1987 at tick 38,876 as a take of one
+   state, the head at the seat's eye (0, 1,200, 898 mm). About 15 s, bound 19. If it ends over its bound I stop
+   and mail; no second start.
+2. the film draw of that take on 0743e0b4, tree clean, one page, 1,280 x 720. About 91 to 104 s, bound 114.
+DISK: / 1,952 MB now. By today's two draws the least reading is 11 MB under the start's and it comes back;
+the site copy 4,824 kB. Lowest forecast 1,930 MB or over; over 1,640 and 1,600.
+FORECAST:
+(a) start 1: exit 0, 1 passed, inside 19 s; one take, tick 38,876, Donnie "top up" since 38,868.
+(b) start 2: exit 0, inside 114 s; one still, film, 16 samples; the record names the full commit, changes 0.
+(c) / at 1,930 MB or over at the least, the same after each start as before it within 2 MB.
+(d) the hook: Donnie's hand_R drawn at (629.6, 751.0, -168.7) mm, within 1.0 mm of my probe's (line 318 of
+    n.0743e0b4.s1987.Donnie.txt). 8 in 10 (it held on both of today's draws).
+(e) WHAT IS SEEN (BY SUM, 8 in 10): the 192 pad points under the top are HIDDEN from the seat, not seen through
+    the rail: the eye is over the top and each line of sight to them meets the top's skin first. Seen: his
+    wrist and the hand's upper part ending at the rail's face. I report what I see in the cut in plain words
+    and call no look.
+THE CUT, set before the draw by sum (the camera file of today's stills, the same eye): hand_R at px (920, 321);
+the 192 listed points at px x 889 to 934, y 358 to 372. Box x 800 to 1,040, y 250 to 410 (240 x 160 px), each
+px made 3 x 3 with no filter: 720 x 480. If the hand is not whole in the box I say so and cut again; no start.
+The whole still holds heads; it and the cut go on stills/table_builder_twenty only.
+A read on the joined line calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
