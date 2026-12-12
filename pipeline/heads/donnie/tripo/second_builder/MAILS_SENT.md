@@ -399,3 +399,15 @@ Two lines, one page items 122 to 124:
 Cost: film fit 48 s by my Dec 9 record of trial u1; about 25.5 MB on /dev/shm.
 Line: row B2266 (5), film, laugh's peak. His test reads the HEAD's file: a fit alone turns none. His reader on the scratch NOT FITTED (b6437/b6609_scratch_film_13409779_his_reader...laughs_peak.json): mean 11.52; 110 of 799 over 20; bar 5, 5 in 100.
 Next: where those 110 lie. Mail 10:43.
+(The 10:08 PM draft above was NOT sent: held to the 25 minutes; the mail below replaces it.)
+
+## Mail of 10:16 PM MT Dec 11 (148 words; NOT YET SENT)
+
+Clock 10:16 PM MT. Disk / 3043 MB. Tip eb5e7ced3. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 106 of 444; 4 not judged. New: SF2. Wrong word 65, corrected unmailed.
+Question: 2,768 = frames with the smile's byte over 0 and no viseme (b6437/b6729_frames_by_the_smiles_weight...json).
+Shapes, read against his records, b6437/b6729_shapes_in_the_frames_with_the_smile_on_and_no_viseme...json: 230 hold 15+ further off; mouthFrown pair in 97.8 in 100 of those, 20.1 of the 2,486 with none.
+By sum (b6437/b6776_by_sum...json), one smile-and-frown face, over 10: smile rows 111; frown rows too 91.
+Cost: 48 s by my record of u1's film fit, not the scratch's; 25.5 MB by my own line.
+Line (his test and reader read): none shown to turn. Row B2266 (5) reads the HEAD's file; his reader on the scratch NOT FITTED (b6437/b6609_scratch...json): 11.52, bar 5.
+Next: that sum on a frame of the 230. Mail 10:43 PM.
