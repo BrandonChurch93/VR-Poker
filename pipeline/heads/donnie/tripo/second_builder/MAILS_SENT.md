@@ -863,3 +863,5 @@ Peak at 0.25, 0.5, 0.75 of its weights (my faces): film 3.46, 4.25, 2.9; scaled 
 No file; bar's row untouched; sound, cue, live-laugh faces unread.
 Why: NOT READ. Nothing MET. Items 214, 215.
 Next: forecast, one start: Donnie's sound, cue frames. Mail 8:40 AM.
+
+SENT 8:14 AM MT Dec 12 (the words above, 148 by wc -w).
