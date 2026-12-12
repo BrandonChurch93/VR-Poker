@@ -1,0 +1,14 @@
+faces4_words.txt -- RULE, FORECAST AND BOUND of one read-only run, granted by the lead's B7185 (3), written before the reader's file exists. Dec 12, by Vince's head's second builder. It opens the placed rough head file and my own weights file of the rough placed still for reading only, writes no file, makes nothing, draws nothing; it prints. The film file, 9,989,532 B (spare 10,468 B), is not opened.
+
+WHAT IS ASKED: four faces named by the first mouth's builder (STATED by him, passed by the lead in B7185 (2)): 9462, 8765, 8772 (he says part 5) and 11358 (he says part 2).
+
+RULE, fixed here before its numbers are read:
+ F1. A face's number is taken as the row, counted from 0, of the head's triangle list in the placed rough file (public/assets/men/vince-head.rough.glb, the head's first primitive's indices, as tripo/mouth_read.py load gives them). Whether his lay numbers faces that way is not known to me. Check: his STATED part against the parts of the row's three points, HELD or NOT HELD a face.
+ F2. A face: its three points, their parts, their COLOR_0, its area in mm2 at rest, its middle at rest; across each of its three edges (by point numbers, and by place where no face shares the two numbers) the face it meets and that face's parts.
+ F3. THE SKIN is every triangle whose three points are all of part 0. For the face's three points and its middle, at rest and then at the pose of my own still (the shapes of the first line of /dev/shm/join1/lining_stills/rough_placed/weights.jsonl: the game's own face code, action laugh, line C6.21, tick 60; his frame 46 is his and is not read here):
+   (a) the nearest place on the skin: mm to it, and the side: BEFORE when the point lies on the side that skin triangle's winding faces, BEHIND when on the other;
+   (b) from the face's middle, a line along each of the file's six axis directions: the first skin triangle it meets, mm to it, and whether it meets that triangle from behind (the middle is under it) or from before; "none" where it meets none. The skin's box and the box of part 5 are printed so the head's front can be told from the numbers; this tool names no front.
+ F4. Nothing on how anything reads to the eye. No list is cut.
+
+FORECAST, one line: F1 HELD for all four (three faces all of part 5, one all of part 2); at rest the middle of each of the four lies BEHIND its nearest skin; at the still's pose at least one of the three faces of part 5 has a point or its middle BEFORE its nearest skin.
+BOUND: 20 s; a start that ends by its bound alone goes once more at 30 s and is said in my next mail. Through the guard only. No start under 1,640 MB free on root; stop at 1,600 MB.
