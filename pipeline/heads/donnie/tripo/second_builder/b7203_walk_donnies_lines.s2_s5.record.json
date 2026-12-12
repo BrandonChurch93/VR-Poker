@@ -1,0 +1,2110 @@
+{
+ "what": "B7203 (5): a walk of whole nights for Donnie's lines, rough page as it stands, no still",
+ "tree": "/tmp/w/j3",
+ "tier": "rough",
+ "size": [
+  1920,
+  1080
+ ],
+ "seeds": [
+  2,
+  5
+ ],
+ "wall": 240,
+ "stepTicks": 20,
+ "mostTicks": 400000,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 4370,
+   "rootFreeMB": 1682
+  },
+  {
+   "at": "s2 ready",
+   "s": 14.2,
+   "memAvailableMB": 3279,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 4000",
+   "s": 14.7,
+   "memAvailableMB": 3269,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 8000",
+   "s": 15.4,
+   "memAvailableMB": 3255,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 12000",
+   "s": 15.8,
+   "memAvailableMB": 3253,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 16000",
+   "s": 16.3,
+   "memAvailableMB": 3250,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 20000",
+   "s": 16.8,
+   "memAvailableMB": 3252,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 24000",
+   "s": 17.1,
+   "memAvailableMB": 3247,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 28000",
+   "s": 17.6,
+   "memAvailableMB": 3248,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 32000",
+   "s": 18,
+   "memAvailableMB": 3250,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 36000",
+   "s": 18.4,
+   "memAvailableMB": 3250,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 40000",
+   "s": 18.9,
+   "memAvailableMB": 3246,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 44000",
+   "s": 19.5,
+   "memAvailableMB": 3252,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 48000",
+   "s": 19.9,
+   "memAvailableMB": 3252,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 52000",
+   "s": 20.4,
+   "memAvailableMB": 3251,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 56000",
+   "s": 20.9,
+   "memAvailableMB": 3249,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 60000",
+   "s": 21.4,
+   "memAvailableMB": 3249,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 64000",
+   "s": 21.8,
+   "memAvailableMB": 3249,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 68000",
+   "s": 22.2,
+   "memAvailableMB": 3249,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s2 tick 71500",
+   "s": 22.5,
+   "memAvailableMB": 3248,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 ready",
+   "s": 32,
+   "memAvailableMB": 3257,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 4000",
+   "s": 32.6,
+   "memAvailableMB": 3250,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 8000",
+   "s": 33.2,
+   "memAvailableMB": 3238,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 12000",
+   "s": 33.6,
+   "memAvailableMB": 3234,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 16000",
+   "s": 34.2,
+   "memAvailableMB": 3236,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 20000",
+   "s": 34.6,
+   "memAvailableMB": 3234,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 24000",
+   "s": 35.1,
+   "memAvailableMB": 3229,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 28000",
+   "s": 35.6,
+   "memAvailableMB": 3225,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 32000",
+   "s": 36,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 36000",
+   "s": 36.4,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 40000",
+   "s": 37,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 44000",
+   "s": 37.4,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 48000",
+   "s": 37.9,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 52000",
+   "s": 38.4,
+   "memAvailableMB": 3226,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 56000",
+   "s": 38.8,
+   "memAvailableMB": 3223,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 60000",
+   "s": 39.3,
+   "memAvailableMB": 3224,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 64000",
+   "s": 39.7,
+   "memAvailableMB": 3224,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 68000",
+   "s": 40.2,
+   "memAvailableMB": 3223,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 72000",
+   "s": 40.6,
+   "memAvailableMB": 3223,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 76000",
+   "s": 41.1,
+   "memAvailableMB": 3226,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 80000",
+   "s": 41.6,
+   "memAvailableMB": 3227,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 84000",
+   "s": 42.1,
+   "memAvailableMB": 3226,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 88000",
+   "s": 42.6,
+   "memAvailableMB": 3224,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 92000",
+   "s": 43,
+   "memAvailableMB": 3224,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 96000",
+   "s": 43.6,
+   "memAvailableMB": 3226,
+   "rootFreeMB": 1680
+  },
+  {
+   "at": "s5 tick 97600",
+   "s": 43.7,
+   "memAvailableMB": 3226,
+   "rootFreeMB": 1680
+  }
+ ],
+ "nights": [
+  {
+   "seed": 2,
+   "begun": 1,
+   "headAnswers": [
+    {
+     "url": "/assets/men/donnie-head.rough.glb",
+     "status": 200,
+     "bytes": 3489212,
+     "sha256": "6d6ee6fb"
+    }
+   ],
+   "lines": [
+    {
+     "lineId": "E1.01",
+     "lineSince": 0,
+     "seenAtTick": 20,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.03",
+     "lineSince": 360,
+     "seenAtTick": 380,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.08",
+     "lineSince": 1228,
+     "seenAtTick": 1240,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.10",
+     "lineSince": 1542,
+     "seenAtTick": 1560,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.12",
+     "lineSince": 1872,
+     "seenAtTick": 1880,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.20",
+     "lineSince": 2522,
+     "seenAtTick": 2540,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D4.05",
+     "lineSince": 3520,
+     "seenAtTick": 3540,
+     "action": "ante",
+     "tells": []
+    },
+    {
+     "lineId": "D1.r02",
+     "lineSince": 4307,
+     "seenAtTick": 4320,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.11",
+     "lineSince": 4834,
+     "seenAtTick": 4840,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 5974,
+     "seenAtTick": 5980,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 7077,
+     "seenAtTick": 7080,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A9.05",
+     "lineSince": 7932,
+     "seenAtTick": 7940,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "B3.01",
+     "lineSince": 8533,
+     "seenAtTick": 8540,
+     "action": "fix his hair",
+     "tells": []
+    },
+    {
+     "lineId": "D1.11",
+     "lineSince": 9211,
+     "seenAtTick": 9220,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.13",
+     "lineSince": 9721,
+     "seenAtTick": 9740,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 10525,
+     "seenAtTick": 10540,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 11194,
+     "seenAtTick": 11200,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 12148,
+     "seenAtTick": 12160,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 13112,
+     "seenAtTick": 13120,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.54",
+     "lineSince": 13806,
+     "seenAtTick": 13820,
+     "action": "raise",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A11.11",
+     "lineSince": 14770,
+     "seenAtTick": 14780,
+     "action": "show his cards",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A10.41",
+     "lineSince": 15307,
+     "seenAtTick": 15320,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "B2.02",
+     "lineSince": 15651,
+     "seenAtTick": 15660,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "D1.15",
+     "lineSince": 16344,
+     "seenAtTick": 16360,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.17",
+     "lineSince": 16617,
+     "seenAtTick": 16620,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.27",
+     "lineSince": 17325,
+     "seenAtTick": 17340,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.43",
+     "lineSince": 18164,
+     "seenAtTick": 18180,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.16",
+     "lineSince": 18727,
+     "seenAtTick": 18740,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 20712,
+     "seenAtTick": 20720,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.17",
+     "lineSince": 21319,
+     "seenAtTick": 21340,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "F1.33",
+     "lineSince": 21483,
+     "seenAtTick": 21500,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A10.22",
+     "lineSince": 22022,
+     "seenAtTick": 22040,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 24720,
+     "seenAtTick": 24740,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "D2.109",
+     "lineSince": 24900,
+     "seenAtTick": 24920,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 25535,
+     "seenAtTick": 25540,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D2.111",
+     "lineSince": 26093,
+     "seenAtTick": 26100,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.14",
+     "lineSince": 26341,
+     "seenAtTick": 26360,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "D2.113",
+     "lineSince": 27004,
+     "seenAtTick": 27020,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 27186,
+     "seenAtTick": 27200,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.76",
+     "lineSince": 27763,
+     "seenAtTick": 27780,
+     "action": "fold",
+     "tells": []
+    },
+    {
+     "lineId": "B13.06",
+     "lineSince": 28735,
+     "seenAtTick": 28740,
+     "action": "play with his chain",
+     "tells": []
+    },
+    {
+     "lineId": "E4.06",
+     "lineSince": 29599,
+     "seenAtTick": 29620,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 30137,
+     "seenAtTick": 30140,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 31065,
+     "seenAtTick": 31080,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 31858,
+     "seenAtTick": 31860,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 32421,
+     "seenAtTick": 32440,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 32938,
+     "seenAtTick": 32940,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "B3.09",
+     "lineSince": 33631,
+     "seenAtTick": 33640,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.99",
+     "lineSince": 34293,
+     "seenAtTick": 34300,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 35020,
+     "seenAtTick": 35040,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.54",
+     "lineSince": 35878,
+     "seenAtTick": 35880,
+     "action": "raise",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 36896,
+     "seenAtTick": 36900,
+     "action": "call",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 37290,
+     "seenAtTick": 37300,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 37872,
+     "seenAtTick": 37880,
+     "action": "knock",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.79",
+     "lineSince": 38321,
+     "seenAtTick": 38340,
+     "action": "fold",
+     "tells": []
+    },
+    {
+     "lineId": "A13.08",
+     "lineSince": 39255,
+     "seenAtTick": 39260,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.124",
+     "lineSince": 40061,
+     "seenAtTick": 40080,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.126",
+     "lineSince": 40483,
+     "seenAtTick": 40500,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 41076,
+     "seenAtTick": 41080,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 41717,
+     "seenAtTick": 41720,
+     "action": "call",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 42102,
+     "seenAtTick": 42120,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 42667,
+     "seenAtTick": 42680,
+     "action": "knock",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.82",
+     "lineSince": 43105,
+     "seenAtTick": 43120,
+     "action": "fold",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 45284,
+     "seenAtTick": 45300,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 46131,
+     "seenAtTick": 46140,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 46901,
+     "seenAtTick": 46920,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A12.09",
+     "lineSince": 47395,
+     "seenAtTick": 47400,
+     "action": "top up",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 47658,
+     "seenAtTick": 47660,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.17",
+     "lineSince": 47888,
+     "seenAtTick": 47900,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "F1.34",
+     "lineSince": 48067,
+     "seenAtTick": 48080,
+     "action": "laugh",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A10.20",
+     "lineSince": 48380,
+     "seenAtTick": 48400,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "D2.98",
+     "lineSince": 49255,
+     "seenAtTick": 49260,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.100",
+     "lineSince": 49456,
+     "seenAtTick": 49460,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.104",
+     "lineSince": 49835,
+     "seenAtTick": 49840,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 50093,
+     "seenAtTick": 50100,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "D2.107",
+     "lineSince": 50531,
+     "seenAtTick": 50540,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 51005,
+     "seenAtTick": 51020,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 51618,
+     "seenAtTick": 51620,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 52092,
+     "seenAtTick": 52100,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 53859,
+     "seenAtTick": 53880,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 54659,
+     "seenAtTick": 54680,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D1.149",
+     "lineSince": 54839,
+     "seenAtTick": 54860,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 55163,
+     "seenAtTick": 55180,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 55921,
+     "seenAtTick": 55940,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 56436,
+     "seenAtTick": 56440,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 56994,
+     "seenAtTick": 57000,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 59616,
+     "seenAtTick": 59620,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.54",
+     "lineSince": 60344,
+     "seenAtTick": 60360,
+     "action": "raise",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 60834,
+     "seenAtTick": 60840,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 61306,
+     "seenAtTick": 61320,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 61703,
+     "seenAtTick": 61720,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "F1.31",
+     "lineSince": 61907,
+     "seenAtTick": 61920,
+     "action": "laugh",
+     "tells": []
+    },
+    {
+     "lineId": "D1.154",
+     "lineSince": 62894,
+     "seenAtTick": 62900,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.156",
+     "lineSince": 63357,
+     "seenAtTick": 63360,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 64475,
+     "seenAtTick": 64480,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 66674,
+     "seenAtTick": 66680,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 67690,
+     "seenAtTick": 67700,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.63",
+     "lineSince": 68209,
+     "seenAtTick": 68220,
+     "action": "raise",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "B5.07",
+     "lineSince": 68697,
+     "seenAtTick": 68700,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.24",
+     "lineSince": 69170,
+     "seenAtTick": 69180,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "B12.06",
+     "lineSince": 70501,
+     "seenAtTick": 70520,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "B12.08",
+     "lineSince": 70881,
+     "seenAtTick": 70900,
+     "action": "idle",
+     "tells": []
+    }
+   ],
+   "ended": {
+    "why": "game.over",
+    "tick": 71500
+   },
+   "readySeconds": 14.2,
+   "endedSeconds": 22.5
+  },
+  {
+   "seed": 5,
+   "begun": 23.5,
+   "headAnswers": [
+    {
+     "url": "/assets/men/donnie-head.rough.glb",
+     "status": 200,
+     "bytes": 3489212,
+     "sha256": "6d6ee6fb"
+    }
+   ],
+   "lines": [
+    {
+     "lineId": "E1.01",
+     "lineSince": 0,
+     "seenAtTick": 20,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.03",
+     "lineSince": 360,
+     "seenAtTick": 380,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.08",
+     "lineSince": 1228,
+     "seenAtTick": 1240,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.10",
+     "lineSince": 1542,
+     "seenAtTick": 1560,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.12",
+     "lineSince": 1872,
+     "seenAtTick": 1880,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E1.20",
+     "lineSince": 2522,
+     "seenAtTick": 2540,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D4.05",
+     "lineSince": 3520,
+     "seenAtTick": 3540,
+     "action": "ante",
+     "tells": []
+    },
+    {
+     "lineId": "A6.27",
+     "lineSince": 4627,
+     "seenAtTick": 4640,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 5534,
+     "seenAtTick": 5540,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D1.19",
+     "lineSince": 5714,
+     "seenAtTick": 5720,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 6165,
+     "seenAtTick": 6180,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 7121,
+     "seenAtTick": 7140,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.63",
+     "lineSince": 7884,
+     "seenAtTick": 7900,
+     "action": "raise",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.24",
+     "lineSince": 8720,
+     "seenAtTick": 8740,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "F1.31",
+     "lineSince": 9087,
+     "seenAtTick": 9100,
+     "action": "laugh",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A10.22",
+     "lineSince": 9393,
+     "seenAtTick": 9400,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 11626,
+     "seenAtTick": 11640,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.43",
+     "lineSince": 13349,
+     "seenAtTick": 13360,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D1.149",
+     "lineSince": 13573,
+     "seenAtTick": 13580,
+     "action": "drum the rail",
+     "tells": []
+    },
+    {
+     "lineId": "A5.16",
+     "lineSince": 14041,
+     "seenAtTick": 14060,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 14867,
+     "seenAtTick": 14880,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 15784,
+     "seenAtTick": 15800,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "D1.01",
+     "lineSince": 17436,
+     "seenAtTick": 17440,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D1.03",
+     "lineSince": 17672,
+     "seenAtTick": 17680,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 18643,
+     "seenAtTick": 18660,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 19458,
+     "seenAtTick": 19460,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 20083,
+     "seenAtTick": 20100,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 20645,
+     "seenAtTick": 20660,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A11.11",
+     "lineSince": 21186,
+     "seenAtTick": 21200,
+     "action": "show his cards",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A13.08",
+     "lineSince": 21973,
+     "seenAtTick": 21980,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A10.41",
+     "lineSince": 22163,
+     "seenAtTick": 22180,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "B3.09",
+     "lineSince": 22356,
+     "seenAtTick": 22360,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 23919,
+     "seenAtTick": 23940,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 24775,
+     "seenAtTick": 24780,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 25307,
+     "seenAtTick": 25320,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 25815,
+     "seenAtTick": 25820,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "F1.34",
+     "lineSince": 26135,
+     "seenAtTick": 26140,
+     "action": "laugh",
+     "tells": []
+    },
+    {
+     "lineId": "A10.20",
+     "lineSince": 26329,
+     "seenAtTick": 26340,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 28252,
+     "seenAtTick": 28260,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 29005,
+     "seenAtTick": 29020,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D2.109",
+     "lineSince": 29185,
+     "seenAtTick": 29200,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.111",
+     "lineSince": 29402,
+     "seenAtTick": 29420,
+     "action": "play with his chain",
+     "tells": []
+    },
+    {
+     "lineId": "D2.113",
+     "lineSince": 29943,
+     "seenAtTick": 29960,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 30424,
+     "seenAtTick": 30440,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 31465,
+     "seenAtTick": 31480,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "B5.07",
+     "lineSince": 31826,
+     "seenAtTick": 31840,
+     "action": "play with his chain",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 32274,
+     "seenAtTick": 32280,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "B2.02",
+     "lineSince": 32908,
+     "seenAtTick": 32920,
+     "action": "lean back",
+     "tells": []
+    },
+    {
+     "lineId": "E4.06",
+     "lineSince": 33888,
+     "seenAtTick": 33900,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 34461,
+     "seenAtTick": 34480,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.54",
+     "lineSince": 35274,
+     "seenAtTick": 35280,
+     "action": "raise",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 36310,
+     "seenAtTick": 36320,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 37162,
+     "seenAtTick": 37180,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.17",
+     "lineSince": 38037,
+     "seenAtTick": 38040,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "F1.32",
+     "lineSince": 38315,
+     "seenAtTick": 38320,
+     "action": "idle",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.11",
+     "lineSince": 40415,
+     "seenAtTick": 40420,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 41073,
+     "seenAtTick": 41080,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 41318,
+     "seenAtTick": 41320,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 42238,
+     "seenAtTick": 42240,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 42829,
+     "seenAtTick": 42840,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D1.154",
+     "lineSince": 43009,
+     "seenAtTick": 43020,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 43568,
+     "seenAtTick": 43580,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "D1.46",
+     "lineSince": 45394,
+     "seenAtTick": 45400,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 46061,
+     "seenAtTick": 46080,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 46779,
+     "seenAtTick": 46800,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 47740,
+     "seenAtTick": 47760,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 48623,
+     "seenAtTick": 48640,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "B12.08",
+     "lineSince": 50140,
+     "seenAtTick": 50160,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 51578,
+     "seenAtTick": 51580,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A9.05",
+     "lineSince": 52374,
+     "seenAtTick": 52380,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "B12.13",
+     "lineSince": 53783,
+     "seenAtTick": 53800,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.98",
+     "lineSince": 54658,
+     "seenAtTick": 54660,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.100",
+     "lineSince": 54859,
+     "seenAtTick": 54880,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.104",
+     "lineSince": 55238,
+     "seenAtTick": 55240,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 55496,
+     "seenAtTick": 55500,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "D2.107",
+     "lineSince": 56298,
+     "seenAtTick": 56300,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.14",
+     "lineSince": 56583,
+     "seenAtTick": 56600,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 57284,
+     "seenAtTick": 57300,
+     "action": "knock",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "F1.33",
+     "lineSince": 58327,
+     "seenAtTick": 58340,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "B3.01",
+     "lineSince": 59010,
+     "seenAtTick": 59020,
+     "action": "pull in the pot",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 60391,
+     "seenAtTick": 60400,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 61112,
+     "seenAtTick": 61120,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 61368,
+     "seenAtTick": 61380,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 62054,
+     "seenAtTick": 62060,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 62789,
+     "seenAtTick": 62800,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 63019,
+     "seenAtTick": 63040,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 64747,
+     "seenAtTick": 64760,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A5.14",
+     "lineSince": 65884,
+     "seenAtTick": 65900,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 66678,
+     "seenAtTick": 66680,
+     "action": "knock",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "D1.99",
+     "lineSince": 66919,
+     "seenAtTick": 66940,
+     "action": "idle",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.76",
+     "lineSince": 67514,
+     "seenAtTick": 67520,
+     "action": "fold",
+     "tells": []
+    },
+    {
+     "lineId": "E4.09",
+     "lineSince": 69741,
+     "seenAtTick": 69760,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 70471,
+     "seenAtTick": 70480,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 71270,
+     "seenAtTick": 71280,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 71802,
+     "seenAtTick": 71820,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 72359,
+     "seenAtTick": 72380,
+     "action": "push a bet",
+     "tells": [
+      "donnie_goes_quiet"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 74783,
+     "seenAtTick": 74800,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 75731,
+     "seenAtTick": 75740,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 76134,
+     "seenAtTick": 76140,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 76554,
+     "seenAtTick": 76560,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 78444,
+     "seenAtTick": 78460,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 79073,
+     "seenAtTick": 79080,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.15",
+     "lineSince": 79648,
+     "seenAtTick": 79660,
+     "action": "ask for cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 80504,
+     "seenAtTick": 80520,
+     "action": "push a bet",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A6.54",
+     "lineSince": 81289,
+     "seenAtTick": 81300,
+     "action": "raise",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "A9.24",
+     "lineSince": 81872,
+     "seenAtTick": 81880,
+     "action": "show his cards",
+     "tells": [
+      "donnie_grins"
+     ]
+    },
+    {
+     "lineId": "D2.29",
+     "lineSince": 83176,
+     "seenAtTick": 83180,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.31",
+     "lineSince": 83612,
+     "seenAtTick": 83620,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 83967,
+     "seenAtTick": 83980,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "D3.01",
+     "lineSince": 84298,
+     "seenAtTick": 84300,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 84578,
+     "seenAtTick": 84580,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "D2.33",
+     "lineSince": 84952,
+     "seenAtTick": 84960,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A5.14",
+     "lineSince": 85428,
+     "seenAtTick": 85440,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.35",
+     "lineSince": 85608,
+     "seenAtTick": 85620,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.37",
+     "lineSince": 86035,
+     "seenAtTick": 86040,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 86487,
+     "seenAtTick": 86500,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D2.39",
+     "lineSince": 86765,
+     "seenAtTick": 86780,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 87118,
+     "seenAtTick": 87120,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 87348,
+     "seenAtTick": 87360,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "D3.14",
+     "lineSince": 87867,
+     "seenAtTick": 87880,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "D3.27",
+     "lineSince": 89070,
+     "seenAtTick": 89080,
+     "action": "look at his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 89270,
+     "seenAtTick": 89280,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 89861,
+     "seenAtTick": 89880,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 90510,
+     "seenAtTick": 90520,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.23",
+     "lineSince": 90934,
+     "seenAtTick": 90940,
+     "action": "push a bet",
+     "tells": []
+    },
+    {
+     "lineId": "A6.39",
+     "lineSince": 91221,
+     "seenAtTick": 91240,
+     "action": "call",
+     "tells": []
+    },
+    {
+     "lineId": "A9.11",
+     "lineSince": 91431,
+     "seenAtTick": 91440,
+     "action": "show his cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 93335,
+     "seenAtTick": 93340,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A5.13",
+     "lineSince": 94436,
+     "seenAtTick": 94440,
+     "action": "ask for cards",
+     "tells": []
+    },
+    {
+     "lineId": "A6.08",
+     "lineSince": 95226,
+     "seenAtTick": 95240,
+     "action": "knock",
+     "tells": []
+    },
+    {
+     "lineId": "A10.30",
+     "lineSince": 96630,
+     "seenAtTick": 96640,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "B2.04",
+     "lineSince": 96724,
+     "seenAtTick": 96740,
+     "action": "idle",
+     "tells": []
+    },
+    {
+     "lineId": "E9.04",
+     "lineSince": 97234,
+     "seenAtTick": 97240,
+     "action": "idle",
+     "tells": []
+    }
+   ],
+   "ended": {
+    "why": "game.over",
+    "tick": 97600
+   },
+   "readySeconds": 32,
+   "endedSeconds": 43.7
+  }
+ ],
+ "seconds": 44.6,
+ "leastMemAvailableMB": 3223,
+ "leastRootFreeMB": 1680
+}

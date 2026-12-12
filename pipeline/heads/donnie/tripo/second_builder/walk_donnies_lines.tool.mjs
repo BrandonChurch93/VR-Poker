@@ -11,7 +11,10 @@ import { join } from "node:path";
 
 const tree = process.argv[2];
 const outFile = process.argv[3];
-const seeds = String(process.argv[4] ?? "").split(",").filter(Boolean).map(Number);
+// <seeds>: each entry a seed (preset night.first) or <preset>:<seed>, e.g. night.later:3 (added for the second
+// walk of B7203 (5), item 268: by file E3.04 is of the moment "You sit down again", a later night's).
+const entries = String(process.argv[4] ?? "").split(",").filter(Boolean).map((e) => (e.includes(":") ? { preset: e.split(":")[0], seed: Number(e.split(":")[1]) } : { preset: "night.first", seed: Number(e) }));
+const seeds = entries.map((e) => e.seed);
 const wall = Number(process.argv[5] ?? 240);
 const STEP = Number(process.argv[6] ?? 20);
 const MOST = Number(process.argv[7] ?? 400000);
@@ -30,7 +33,7 @@ const rootFreeMB = () => {
 const sha8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 8);
 const t0 = Date.now();
 const secs = () => Number(((Date.now() - t0) / 1000).toFixed(1));
-const record = { what: "B7203 (5): a walk of whole nights for Donnie's lines, rough page as it stands, no still", tree, tier: TIER, size: [W, H], seeds, wall, stepTicks: STEP, mostTicks: MOST, gauges: [{ at: "start", s: 0, memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() }], nights: [] };
+const record = { what: "B7203 (5): a walk of whole nights for Donnie's lines, rough page as it stands, no still", tree, tier: TIER, size: [W, H], seeds, entries, wall, stepTicks: STEP, mostTicks: MOST, gauges: [{ at: "start", s: 0, memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() }], nights: [] };
 const gauge = (at) => {
   const g = { at, s: secs(), memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() };
   record.gauges.push(g);
@@ -48,14 +51,14 @@ try {
   server = await createServer({ root: tree, server: { port: 0, host: "127.0.0.1", watch: null }, logLevel: "silent" });
   await server.listen();
   const port = server.httpServer.address().port;
-  for (const seed of seeds) {
-    const night = { seed, begun: secs(), headAnswers: [], lines: [], ended: null };
+  for (const { preset, seed } of entries) {
+    const night = { preset, seed, begun: secs(), headAnswers: [], lines: [], ended: null };
     record.nights.push(night);
     if (secs() > wall - 20) {
       night.ended = { why: `not begun: the wall (${secs()} s of ${wall})` };
       continue;
     }
-    const q = new URLSearchParams({ mode: "capture", tier: TIER, w: String(W), h: String(H), preset: "night.first", seed: String(seed) });
+    const q = new URLSearchParams({ mode: "capture", tier: TIER, w: String(W), h: String(H), preset, seed: String(seed) });
     const opened = await launch({ width: W, height: H });
     closers.push(opened.close);
     const { page } = opened;
@@ -140,5 +143,5 @@ try {
   record.leastRootFreeMB = Math.min(...record.gauges.map((m) => m.rootFreeMB));
   writeRecord();
 }
-console.log(JSON.stringify({ exit: code, seconds: record.seconds, leastMemAvailableMB: record.leastMemAvailableMB, leastRootFreeMB: record.leastRootFreeMB, nights: record.nights.map((n) => ({ seed: n.seed, lines: n.lines.length, ended: n.ended, E304: n.lines.filter((l) => l.lineId === "E3.04") })), failed: record.failed ?? null }));
+console.log(JSON.stringify({ exit: code, seconds: record.seconds, leastMemAvailableMB: record.leastMemAvailableMB, leastRootFreeMB: record.leastRootFreeMB, nights: record.nights.map((n) => ({ preset: n.preset, seed: n.seed, lines: n.lines.length, ended: n.ended, E304: n.lines.filter((l) => l.lineId === "E3.04") })), failed: record.failed ?? null }));
 process.exit(code);

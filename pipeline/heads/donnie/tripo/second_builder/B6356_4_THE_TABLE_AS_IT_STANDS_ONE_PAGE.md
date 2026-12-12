@@ -6920,6 +6920,61 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   ends between two looks is not seen.
   Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
+268. Added 2:14 PM MT Dec 12: B7203 (5): the first walk (seeds 2, 5): E3.04 in neither; why,
+  by file; the second walk's bound and forecast.
+  B7203 (5): THE FIRST WALK (seeds 2 and 5): E3.04 IN NEITHER.
+  WHY, BY FILE, and the second walk's bound and forecast,
+  pushed before the start.
+  Free on / 1682 MB; memory's available column 4372 MB.
+  By pgrep (0 lines) nothing runs.
+  MISS OF FORECAST FIRST: W3 MISSED: E3.04 is in neither night.
+  I had not read script/moments.json or the presets before
+  I wrote W3; had I, I would not have forecast it.
+  MEASURED (walk_donnies_lines.tool.mjs 62e0cad6; ONE start,
+  2:12:03 PM to 2:12:48 PM; exit 0; 44.6 s; record
+  b7203_walk_donnies_lines.s2_s5.record.json):
+  - Seed 2: 102 lines of Donnie's; the night ends (game.over)
+    at tick 71,500. Seed 5: 133 lines; ends at tick 97,600.
+  - Both pages drew the join's rough 6d6ee6fb.
+  - Lines of part E, with the tick each began. Seed 2:
+    E1.01 at 0, E1.03 at 360, E1.08 at 1,228, E1.10 at 1,542,
+    E1.12 at 1,872, E1.20 at 2,522, E4.06 at 29,599.
+    Seed 5:
+    E1.01 at 0, E1.03 at 360, E1.08 at 1,228, E1.10 at 1,542,
+    E1.12 at 1,872, E1.20 at 2,522, E4.06 at 33,888, E4.09 at
+    69,741, E9.04 at 97,234.
+  - F1.33 began at 21,483 (seed 2) and 58,327 (seed 5), as my
+    paper holds.
+  - W1 HELD (exit 0, 44.6 s, both to game.over). W2 HELD (least
+    memory available 3,223 MB; least root 1,680 MB).
+  FOUND BY FILE after the walk (the join's tree, read only):
+  - script/moments.json: moment E3.m01, "Welcome back", when
+    "You sit down again": Sal E3.02, Donnie E3.04 (chance
+    1.0), Vince E3.07, a sequence.
+  - src/capture/presets.ts lines 70 to 75: my walk's preset,
+    night.first, is "The first night, from sitting down" (it
+    speaks block E1); night.later is "A later night, from
+    sitting down: the men know you" (nightsPlayed 3).
+  - So by file E3.04 is of a LATER night's sitting down, not
+    of any seed's first night. On the page: NOT READ.
+  THE SECOND WALK, ONE rough start on seeds 3 and 1987, as
+  B7203 (5) words it. THE PRESET IS MY CHOICE, said plainly:
+  the ruling names the seeds, not the preset. In the one
+  start, one page at a time, four nights in this order:
+  night.later seed 3, night.later seed 1987, night.first
+  seed 3, night.first seed 1987. The tool takes the preset
+  by an added argument (now c73e5bea; parsed once more by
+  node --check; nothing else changed).
+  MY BOUND: 240 s by the tool's wall, timeout 270 s; the
+  same ends and stop rule as the first walk.
+  THE FORECAST (by head):
+  - V1: exit 0 inside 240 s; four nights to game.over.
+  - V2: least memory available over 3,000 MB; root not under
+    1,640 MB.
+  - V3: E3.04 begins in both night.later nights inside their
+    first 600 ticks, and in neither night.first night.
+  Why: NOT READ. Nothing MET. Headset: UNKNOWN.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
