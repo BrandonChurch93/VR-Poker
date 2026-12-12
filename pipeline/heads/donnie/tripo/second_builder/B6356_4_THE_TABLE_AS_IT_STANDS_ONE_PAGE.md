@@ -3813,6 +3813,85 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 736 cells, 166 not held, 5 not judged.
 
+214. Added 8:11 AM MT Dec 12: read OF (run 8:01 to 8:11 AM by its
+  log; forecast 33b53df28 pushed first; a wrong count of bytes in
+  it set right at f4b4abc36 before the start).
+  By sum over EVERY frame of the lines, NOT FITTED, NO head file
+  made, NO draw (reader 33b53df28, a new file of mine; two records
+  b6437/b6945_the_off_over_every_frame_under_rows_that_share_out_
+  his_laughs_peaks_remainder_two_ways_beside_rows_scaled_a_row_on_
+  every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json;
+  their names are 166 and 167 bytes, set right before the start).
+  ONE start, 8:01 to 8:11 AM by its log, inside its bound of 25
+  minutes; disk / at its start 2,975 MB. Heads read back: ecafd11e
+  0ede6f9a 13409779. 170 line files, 29,607 frames.
+  The rows read: SCALED's, but the rows of the shapes of his
+  laugh's peak carry that face's remainder at the points of the
+  lips' box where they stand, shared two ways (by the size of each
+  row's part; evenly). mouthLowerDownLeft and mouthLowerDownRight
+  stand in no line frame.
+  Film ecafd11e, TIER film, the lips' box (849 skin points; the
+  remainder is shared at 790; its mean length 0.2257, greatest
+  2.3534), 22,957,527 moved point-frames:
+  - At the face itself, 799 points: mean off no rows 27.62; SCALED
+    11.52 (110 over 20 degrees); shared by size 0.05 (0 over 10,
+    greatest 8.1); shared evenly 0.05 (0, 8.1). (By the make of
+    the sum; the 9 points where no row stands keep their off.)
+  - Over every frame of the lines, SCALED / by size / evenly:
+    mean off 4.723 / 4.744 / 4.768 (no rows 12.33);
+    off over 10 degrees 1,998,153 / 1,975,664 / 1,992,514;
+    off over 20 degrees 1,123,518 / 1,105,362 / 1,108,435;
+    further off than under no rows by over 10 degrees 351,693 /
+    338,930 / 338,319;
+    nearer by over 10 degrees 5,686,954 / 5,633,049 / 5,617,333.
+  - By rows standing at the point in the frame, mean off SCALED /
+    by size: 1: 1.525 / 1.563; 2: 3.079 / 3.172; 3: 4.315 / 4.424;
+    4: 5.399 / 5.394; 5: 9.312 / 9.102; 6: 9.894 / 9.755; 7 or
+    more: 11.205 / 11.015.
+  - The greatest length of a row, SCALED / by size / evenly:
+    jawOpen 1.567 / 1.932 / 1.729; mouthSmileLeft 1.761 / 1.301 /
+    1.509; mouthSmileRight 1.713 / 1.292 / 1.336; cheekSquintLeft
+    1.696 / 1.322 / 1.412; cheekSquintRight 1.617 / 1.465 / 1.472;
+    mouthLowerDownLeft 1.139 / 1.23 / 1.147; mouthLowerDownRight
+    1.307 / 1.114 / 1.072.
+  Rough 0ede6f9a, TIER rough, the lips' box (468 skin points;
+  shared at 442; mean length 0.3151, greatest 2.1025), 12,775,721
+  moved point-frames:
+  - At the face itself, 444 points: no rows 28.45; SCALED 16.5
+    (107 over 20 degrees); by size 0.02 (0 over 10, greatest 5.3);
+    evenly 0.02 (0, 5.3).
+  - Over every frame of the lines, SCALED / by size / evenly:
+    mean off 5.665 / 5.533 / 5.517 (no rows 14.258);
+    off over 10 degrees 1,659,502 / 1,583,655 / 1,586,992;
+    off over 20 degrees 833,112 / 796,780 / 794,452;
+    further off by over 10 degrees 318,406 / 282,424 / 282,291;
+    nearer by over 10 degrees 3,571,292 / 3,609,528 / 3,602,358.
+  OF1 HELD (22,957,527; 12.33; 4.723; 799; 27.62; 11.52;
+  12,775,721; 14.258; 5.665; 444; 28.45; 16.5). OF2 HELD (0.05,
+  0.05, 0.02, 0.02; 0 over 20). OF3 HELD (4.744). OF4 FELL (evenly
+  338,319; by size 338,930). OF5 FELL (1,105,362). OF6 FELL
+  (5.533).
+  So by sum alone: rows that carry his laugh's peak's remainder
+  read 0.05 degrees mean off at that face on film (0.02 on rough),
+  which is under the 5 of the row B2266 (5) and 0 in 100 over 20;
+  and over the frames of the lines they read within 0.05 degrees
+  of SCALED on film (more by 0.021 and 0.045; fewer over 10, over
+  20 and further off) and less than SCALED on rough. What this is
+  NOT: the bar's row is his reader shape_normals.py on the HEAD's
+  file, and these are sums of no file, so they turn no part of
+  that row; the rows are fitted to ONE face and nothing was read
+  of any other face that is no frame of a line (Donnie's 16 sound
+  files and 3 cue files by the join's public/faces were not read);
+  0.05 at the face is the make of the sum, no finding.
+  Sums in memory; no file holds them; nothing here is a fit of a
+  head, a draw or a px; no plan of a mend; no weight, row, way or
+  set is picked or offered.
+  Read against his records: none holds these (rg at read NS for
+  the keys furtherOff outside my folder: 0 files; the face's
+  no-rows cells are his reader's, record b6635, film). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 742 cells, 169 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

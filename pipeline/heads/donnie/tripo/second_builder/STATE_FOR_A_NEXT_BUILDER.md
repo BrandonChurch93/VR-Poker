@@ -3238,3 +3238,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   /dev/shm/s1/of.sh, log /dev/shm/s1/of.log; bound 25 minutes.
   If this note is the last, read of.log for "bound-or-end".
 - Read OE (item 213) is not yet mailed; mail due 8:22 AM.
+
+## Note of 8:11 AM MT Dec 12
+
+- Mail of 8:02 AM sent (read OE, item 213). Next mail 8:27 AM.
+- Read OF (item 214; /dev/shm/s1/of.sh; 8:01 to 8:11 AM inside a
+  bound of 25; reader 33b53df28): every frame of the lines under
+  rows that carry his laugh's peak's remainder, two ways. At the
+  face 0.05 (film), 0.02 (rough) by the make of the sum; over
+  the lines' frames mean off SCALED / by size / evenly: film
+  4.723 / 4.744 / 4.768; rough 5.665 / 5.533 / 5.517; over 20
+  degrees film 1,123,518 / 1,105,362 / 1,108,435. OF4, OF5, OF6
+  fell. Tally 742 cells, 169 not held, 5 not judged.
+- Not read: any face that is no frame of a line (Donnie's 16
+  sound files and 3 cue files in the join's public/faces).
+- Sums in memory; no weight, row, way or set is picked or
+  offered. No start is running.
