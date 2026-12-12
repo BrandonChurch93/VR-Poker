@@ -5812,6 +5812,48 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     row's seconds; line 1204 is the envelope's weight.
   Still a forecast by file; NOT RUN.
 - Tally: 816 cells, 185 not held, 5 not judged.
+248. Added 11:49 AM MT Dec 12: B7127 (2), the twin: the forecast,
+  pushed before the ONE start; the two tools.
+  B7127 (2): THE FORECAST, pushed BEFORE the ONE start. No
+  start yet. Free on / 2927 MB (floor 1,640).
+  - CAN MY TOOL HOLD THE ADDS AT 0 WITHOUT A SRC LINE? By file:
+    YES. The tells' adds are laid at ONE place (live.ts line
+    1101) from the page's numbers, faces.live.tellMixes (read
+    nowhere else in src). The page holds those numbers as ONE
+    object in memory (src/main.ts line 12 and src/core/
+    config.ts lines 3 and 10 take one module; not frozen). My
+    tool, in the page at tick 0, takes that module by the
+    address the page took it by and sets every tell's mix
+    empty in memory. No file is changed; nothing served is
+    patched. It reads the mixes back; where not held, it
+    stops and draws NO still.
+  - NOT TOUCHED: he still holds donnie_goes_quiet in the
+    game's state; what else a tell does (live.ts line 593,
+    stillTells, which names donnie_goes_quiet: no darting
+    of his eyes) stands in both stills.
+  - The tools: still_twin_no_tells.tool.mjs (1fbd9440) and
+    stills_px_differ.tool.py (3a2e3f2c). Each parsed once (node
+    --check; py_compile); nothing run.
+  - FORECAST: (a) seconds 36 (item 245 took 35.6); bound 120
+    (timeout 120; the tool's wall 110).
+    (b) the hold HOLDS: one address, one object, the 4 mixes
+    read back empty.
+    (c) the night is item 245's, value for value: tick 58348,
+    F1.33 since 58327, quiet, laugh 58348 to 58456, his head
+    at 0.8704, 1.2897, -0.028. Where not, NO still.
+    (d) read after the still from live.ts's addsAt: held,
+    mouthPress 0; as it stood, 0.30; browInnerUp 0.20 apart.
+    (e) THE PX THAT DIFFER, of 2,073,600: by any amount,
+    20,000 to 150,000; by more than 8 of 255, 2,000 to
+    40,000; the largest 30 to 120. THE BOX inside his head
+    (x 500 to 1420, y 100 to 1000), from brow to chin. No px
+    differing outside his head.
+  - WHAT WOULD MISS IT: if the page does not draw the same px
+    start to start (smoke, grain), px differ all over and the
+    twin tells less: I have ONE start and cannot measure that
+    floor apart.
+  Nothing MET; no set picked or offered. No head file made.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
