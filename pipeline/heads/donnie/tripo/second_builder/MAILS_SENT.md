@@ -547,3 +547,17 @@ Why: NOT READ. Nothing MET. Items 166-168.
 Next: which shapes' rows stand together there. Mail 1:55 AM.
 
 SENT 1:27 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 1:46 AM MT Dec 12 (149 words; NOT YET SENT)
+
+Clock 1:46 AM MT. Disk / 3012 MB. Tip d40bea1f1. By sum; no head file made; nothing fitted, drawn, offered. B6884: nothing differs.
+MISSES FIRST: 127 of 557 forecasts fallen, 5 not judged. New: MT2, MT3.
+Film ecafd11e NOT FITTED, every shape's rows, read against his records (none holds these); b6437/b6879_shapes_whose_*: further-off point-frames where both stand with a row; in each 1,000: jawOpen+viseme_aa 100,590; 24.8. mouthFrownRight+noseSneerRight 79,049; 186.4. mouthPressRight+noseSneerRight 68,328; 241.6.
+Less frown, noseSneer, mouthPress pairs (b6879_*press_pairs*): further off 239,337; over 10 degrees 2,199,851.
+(a) to (d), by rg of my papers and his records, no draw:
+(a) rough irises' stepped rims listed; streak not.
+(b) not listed at eyes; his dark_part_of_each_eye.py names rough's "pupil in dark specks".
+(c) not listed.
+(d) lid-edge steps, item 71's disc through skin listed; orange not.
+Why: NOT READ. Nothing MET. Items 169-172.
+Next: where those twos' further-off points lie. Mail 2:15 AM.

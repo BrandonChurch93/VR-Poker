@@ -1967,6 +1967,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   px come. Guard: B6884 differs from my paper in nothing; the
   name 1345832c is not in my papers.
 
+172. Added 1:46 AM MT Dec 12, a wrong word of mine set right (No. 68):
+  item 171 says "his records not read for these". Read since,
+  by rg under pipeline/heads/donnie outside second_builder, json
+  left out (10 files hold streak, orange, ragged or the like; 2
+  lines of them at an eye): his dark_part_of_each_eye.py names,
+  of rough's eyes, "ragged dark blobs" and "pale grey irises
+  with the pupil in dark specks"; his shapes.test.mjs line 596
+  quotes "ragged dark blobs" at the row of rough's lower lid
+  covering the ball. None names a streak, a light ridge, a dent
+  or orange at an eye. No draw read.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
