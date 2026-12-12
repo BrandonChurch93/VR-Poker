@@ -1855,3 +1855,38 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   numbers; the line of work stops and I mail. If the start ends by its bound alone it goes once more at 60 s and
   I say so. A probe that fails by its own fault (an error of mine in it) is said as that, not as a reading.
   Nothing is called MET; nothing is named, offered or laid.
+
+### 38.4 (2): the reading, MEASURED on the second table's scratch commit 3bb48983 (print kit/notes/b6759/k.3bb48983.s2.Donnie.txt)
+- Start 4:33:42 AM, exit 0, 1 passed of 1, 19.8 s against 32 forecast and the bound 40 (my seconds were 12 too
+  many); ended by itself; the 1.5 times bound not used. Commit 3bb48983e99a15f6be28fe35f3eae66bbf65a757,
+  changes the one untracked probe (sha256 c6f96815...63c0277b), status 0 after. Root 1,856 MB before and after.
+  5,978 ticks drawn, every one.
+- Every forecast line HELD:
+  (a) the ways: up S 4,699 (card.8, 0.000 to 0.111), down S 5,965 (card.31, 1.000 to 0.889). His: the same.
+  (b) joints through a card on the way: DOWN 4, all on tick 5,965 with card.8 (ring1, ring2, pinky1, pinky2);
+      UP 0. His: 4 and 0. CAST.
+  (c) the depths: ring1 and ring2 7.347 mm, pinky1 and pinky2 4.089 mm. His: the same to the third place. CAST.
+  (d) the palm through a card on the way: 0 down, 0 up. His: 0 and 0. CAST.
+  (e) the largest step of a card of his in the 42 ticks: 59.720 mm at tick 4,699, card.31 (way up); on the way
+      down 58.593 mm at 5,966, card.31; 0 steps over 60 mm. His: 59.720 and 58.593. CAST.
+- NOT forecast, read, and the same as his (STATED by him in b6929.1.result.txt): any part through a card 47
+  down and 18 up; of them in his hand 43 (joints 8, palm 35) and 18 (joints 3, palm 15); ticks on the way 14
+  of 21 down and 18 of 21 up; the skin points of the eleven parts (43, 22, 49, 24, 49, 24, 49, 24, 45, 20, 82).
+- NOT forecast, read: the card of the four pairs, card.8, has no seat on tick 5,965 (the world's seat of it is
+  empty from 5,964 on; his on 5,958 to 5,963; card.14 has his seat from 5,964): it is the card he gives up, on
+  a path of its own. With a card that has his seat on the way: 0 joints
+  and 0 palm, down and up. In his hand the deepest pair is the palm's 57.782 mm (down and up alike) and a
+  joint's 12.843 mm (down), 2.818 mm (up): the hand's pose in the fan, the same ticks on every tree by his
+  word; NOT READ by me on any other tree.
+- Second road (awk on the raw lines ZZJ, ZZC, ZZT): on the way 4 joints (all 5,965) and 0 palm down, 0 and 0 up;
+  in hand 8 and 35, 3 and 15; all 47 and 18; largest step 58.593 (5,966 card.31) and 59.720 (4,699 card.31);
+  over 60: 0 and 0. The same as the probe's own sums.
+- Third: my 105 lines a way of his cards' share and step (tick, card, share, step to the third place) against
+  the 105 "ZZP C" lines of each of his two prints: 0 lines differ down, 0 up. So drawing every tick from 1 and
+  drawing from S - 70 give the same places on these 42 ticks.
+- What this does NOT say: nothing of Vince's two ways on (a); nothing of his second rule's 17 and 6, of the
+  most turn 25.210 degrees, of a card's rim through a card, or of the type check (none cast by me); nothing
+  past the 21 ticks of each way, past seed 2, or of the film tier; no test of record was run by me on 3bb48983
+  (his tests/table.fansteps start under B6940 is his). The rule's words are his; I took them from his files
+  and wrote the code myself: a fault in the RULE would be in both. Nothing is called MET; nothing is named,
+  offered or laid.
