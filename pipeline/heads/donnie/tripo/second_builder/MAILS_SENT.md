@@ -893,3 +893,14 @@ Why: NOT READ. Nothing MET. Item 217.
 Next: forecast, one start. Mail 8:47 AM.
 
 SENT 8:21 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 8:26 AM MT Dec 12 (149 words)
+
+Clock 8:26 AM MT. Disk / 2970 MB. Tip 1cf0f73a0. No head file made; nothing fitted, drawn, offered. OJ inside bound.
+MISSES FIRST, two of mine. (1) Forecast OJ said his reader was never run on rough: wrong; his record shape_normals_at_the_laugh_and_the_blink.json holds it. (2) The 8:21 mail's two faces were not new: my Dec 9 paper holds both.
+175 of 766 forecasts fallen, 5 not judged. New: none.
+BY FILE: his record says its laughPeak (jawOpen 0.5) is live.ts at fcd7ef3a6; the join's live.ts went to jawOpen 0.60, mouthUpperUp 0.25 at a62fce9cb (2:20 AM Dec 7, B2312 (5b)). The bar's 27.62 stands at the older face.
+His reader, NOT FITTED, files b6437/b6945_his_reader_shape_normals_*: the join's face: film ecafd11e 28.0, 501 of 799 over 20; rough 0ede6f9a 32.77, 309 of 444.
+Which face the bar means: yours.
+Why: NOT READ. Nothing MET. Item 218.
+Next: forecast, one start. Mail 8:52 AM.
