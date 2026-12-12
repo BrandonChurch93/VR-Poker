@@ -10165,3 +10165,41 @@ Read against his records: none holds these (rg by content at read
 NP: my own files alone). Why: NOT READ. No cause supposed. Nothing
 MET; no set picked or offered.
 - Tally: 651 cells, 141 not held, 5 not judged.
+
+### Forecast NS, written 5:30 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, further_off_
+point_frames_with_each_row_of_weight_1_turned_along_its_arc_by_
+the_weight_beside_the_row_scaled_and_the_row_made_at_the_weight_
+by_sum_over_every_frame.py, committed with this forecast before
+it runs; it was parsed, and its arc's sum was tried on three
+made-up vectors only (120 degrees at weights 1, 0.5, 0.25 gave
+120, 60, 30); no head file and no frame was read. Run script
+/dev/shm/s1/ns.sh. NO head file made, no draw. ONE start: two
+runs, one after the other, a row on every shape: film ecafd11e
+(67), rough 0ede6f9a (57). Its bound: 25 minutes for the whole
+start (read NP, with rows made, took 12); by B6945 (4), if it
+ends by the bound alone it may go once more at 37.5 minutes.
+Disk / at the start is printed first.
+Read: the off four ways: no rows; SCALED (the row of weight 1
+times the weight: what a file's row gives); MADE (each row made
+at the frame's own weight); ARC (the stored normal turned toward
+the row of weight 1's normal by the weight times the angle
+between them). MADE and ARC are sums no file format carries; no
+plan of a mend; no set is picked or offered.
+
+- NS1 (a CHECK against read NG's and read NH's records): film:
+  further off scaled 351,693, made 231,370, both 139,854; mean
+  off 12.33 / 4.723 / 3.445. Rough: 318,406, 178,685, 121,668;
+  14.258 / 5.665 / 4.036.
+- NS2 (a GUESS): film: further off under ARC is under the
+  scaled rows' 351,693.
+- NS3 (a GUESS): film: the mean off under ARC is under the
+  scaled rows' 4.723.
+- NS4 (a GUESS): film: of the 211,839 further off under SCALED
+  that are not further off under MADE, over half (over 105,919)
+  are not further off under ARC either.
+- NS5 (a GUESS): rough: further off under ARC is under the
+  scaled rows' 318,406.
+No cause supposed.
