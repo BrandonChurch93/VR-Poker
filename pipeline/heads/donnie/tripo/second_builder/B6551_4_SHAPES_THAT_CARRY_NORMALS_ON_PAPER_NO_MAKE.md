@@ -13413,3 +13413,91 @@ or set is picked or offered.
 - OR6 (a GUESS): rough: at h 1, p 0 the rows shared by size read
   a mean off under SCALED's.
 No cause supposed.
+
+### Read OR, written 9:09 AM MT Dec 12 (run 9:08 to 9:09 AM by its log)
+
+By sum at 8 FACES NAMED ON THE COMMAND LINE, NOT FITTED, NO head
+file made, NO draw (read OO's reader 7fda84765, unchanged, git
+diff against its commit: 0 lines; two records b6437/b6945_the_
+off_at_8_faces_of_the_joins_laugh_with_the_whole_hold_mix_and_
+the_pulse_mix_at_0_0.5_and_1_under_rows_scaled_rows_made_and_
+rows_that_share_out_the_joins_laughs_remainder_two_ways_a_row_
+on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e
+.json). ONE start, inside its bound of 10 minutes (9:08 to 9:09
+AM by its log); disk / at its start 2,959 MB. Heads read back:
+ecafd11e 0ede6f9a 13409779. Its log of errors is empty. No frame
+of any file was read.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1. The faces: the join's hold mix WHOLE (jawOpen
+0.6 with it) times h plus its pulse mix times p, the way item
+227 reads live.ts to lay the laugh on a wordless laugh start and
+on a body laugh; no rest, no file's frame, no other add.
+Film ecafd11e, TIER film, the lips' box; points the face moves;
+mean off (in 100 over 20 degrees): no rows; SCALED; MADE; shared
+by size; shared evenly:
+- h 0, p 0.5: 799; 4.89 (1.8); 2.34 (2.0); 1.76 (1.9); 2.47
+  (1.4); 2.47 (1.9).
+- h 0, p 1: 799; 9.43 (9.1); 4.47 (3.3); 3.08 (2.1); 4.38 (3.1);
+  4.37 (2.8).
+- h 0.5, p 0: 799; 12.06 (11.6); 3.97 (2.3); 3.41 (1.9); 4.58
+  (3.8); 4.63 (3.9).
+- h 0.5, p 0.5: 799; 15.28 (18.9); 6.02 (5.4); 4.91 (2.5); 4.41
+  (2.9); 4.41 (2.9).
+- h 0.5, p 1: 799; 18.77 (32.5); 7.94 (6.8); 6.82 (5.0); 4.12
+  (3.0); 4.06 (3.0).
+- h 1, p 0: 799; 21.39 (37.8); 9.13 (9.8); 8.45 (6.9); 3.91
+  (1.8); 4.08 (2.5).
+- h 1, p 0.5: 799; 24.51 (49.2); 11.19 (13.1); 10.59 (12.3);
+  2.21 (0.6); 2.3 (0.6).
+- h 1, p 1: 799; 28.0 (62.7); 13.73 (17.5); 13.42 (17.4); 0.01
+  (0.0); 0.01 (0.0).
+Rough 0ede6f9a, TIER rough, the lips' box:
+- h 0, p 0.5: 444; 4.7 (2.5); 2.21 (0.5); 1.09 (0.0); 2.57
+  (0.5); 2.65 (0.0).
+- h 0, p 1: 444; 9.19 (5.4); 4.39 (5.9); 3.03 (1.8); 4.82 (3.4);
+  4.97 (3.6).
+- h 0.5, p 0: 444; 14.41 (15.5); 6.62 (7.9); 5.56 (5.4); 6.52
+  (7.2); 6.49 (7.9).
+- h 0.5, p 0.5: 444; 17.34 (28.6); 8.38 (10.4); 7.47 (8.1); 6.56
+  (6.1); 6.56 (6.1).
+- h 0.5, p 1: 444; 20.36 (41.0); 10.57 (14.2); 9.91 (13.5); 6.54
+  (4.5); 6.61 (5.0).
+- h 1, p 0: 444; 25.95 (54.1); 14.44 (23.9); 14.03 (18.2); 6.16
+  (4.3); 6.21 (4.3).
+- h 1, p 0.5: 444; 29.3 (61.0); 17.19 (25.2); 17.13 (22.3); 3.25
+  (2.9); 3.28 (2.9).
+- h 1, p 1: 444; 32.77 (69.6); 19.98 (28.6); 20.55 (25.9); 0.02
+  (0.0); 0.02 (0.0).
+At the face the rows are fitted to: film 799; 28.0; 13.73; 0.01.
+Rough 444; 32.77; 19.98; 0.02.
+OR1 HELD (799; 28.0; 13.73; 0.01; 444; 32.77; 19.98; 0.02; h 1,
+p 1 the same). OR2 HELD (3.91 under 9.13 and under 5). OR3 HELD
+(4.58). OR4 FELL (at the pulse mix alone the rows shared by size
+read 4.38, UNDER SCALED's 4.47, not over). OR5 HELD (2.47; 4.38;
+4.58; 4.41; 4.12; 3.91; 2.21). OR6 HELD (6.16 under 14.44).
+The face of h 0.5, p 0.5 is read ON's half part and reads the
+same (15.28; 6.02; 4.91; 4.41; rough 17.34; 8.38; 7.47; 6.56).
+Read against his records: none of his holds these faces under
+any rows; nothing here was read against them.
+So by sum alone, at the 7 faces of this way other than the
+fitted one: (1) FILM: the rows fitted to the join's face read a
+mean off under 5 at all 7, both ways (2.21 to 4.58 by size; 2.3
+to 4.63 evenly), and 3.9 in 100 or fewer over 20 degrees; SCALED
+reads 2.34 to 11.19 and over 5 at 4 of the 7. With read OK (the
+sound-laugh way: 3.24 to 5.17 by size, over 5 at 2 of 7) that is
+both ways the text lays the laugh, at corners and middles. (2)
+ROUGH: they read over 5 at 4 of the 7 (6.52; 6.56; 6.54; 6.16)
+and under SCALED at 5 of the 7. (3) Where they read over SCALED
+on film: h 0, p 0.5 (2.47 against 2.34) and h 0.5, p 0 (4.58
+against 3.97), the two faces nearest rest. (4) MADE is no set a
+file can hold and reads over 5 at 4 of the 7 on film.
+The limit of 5 is read at the join's face (B7045 (1)); these are
+other faces, read beside. They lay no rest and no other add, and
+are not the hold and pulse any row gives tick by tick. Sums of
+no file: no head holds these rows; the limit of 5 is MET by
+nothing here; nothing here is a fit of a head, a draw or a px;
+no plan of a mend; no weight, row, way, face or set is picked or
+offered.
+Why: NOT READ as a cause. No cause supposed. Nothing MET; no set
+picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.

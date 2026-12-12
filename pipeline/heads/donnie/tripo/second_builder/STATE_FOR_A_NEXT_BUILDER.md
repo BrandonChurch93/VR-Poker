@@ -3574,3 +3574,20 @@ and you say which in your next mail."
   are among none of my reads. NOT YET MAILED at this note; mail
   promised 9:30 AM. No start is running. Next item 228; next
   read OR.
+
+## Note of 9:09 AM MT Dec 12
+
+- Read OR written (item 228; forecast 9e4a0fb76; read OO's reader
+  unchanged; run script /dev/shm/s1/or.sh, 9:08 to 9:09 AM): 8
+  faces of the way live.ts lays the laugh on a wordless start or
+  a body laugh (the WHOLE hold mix times h, pulse times p). Film:
+  rows fitted to the join's face read under 5 at all 7 faces but
+  the fitted (2.21 to 4.58 by size); SCALED 2.34 to 11.19. Rough:
+  over 5 at 4 of 7. OR4 fell. Tally 816 cells, 185 not held, 5
+  not judged. Items 227, 228 NOT YET MAILED at this note; mail
+  promised 9:30 AM. No start is running. Next item 229; next
+  read OS.
+- A near slip, caught before the push: forecast OR's record
+  names were first 283 and 284 bytes (cut to 243 and 244), and I
+  first wrote 242 and 243 from my head; wc -c said 243 and 244
+  and the forecast was mended before it was committed.
