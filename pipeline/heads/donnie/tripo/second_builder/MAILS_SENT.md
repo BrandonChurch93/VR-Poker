@@ -955,3 +955,5 @@ Of the sum over scaled by size, 66 in 100 lies in the 844; rough 70.
 Guard: none differs. None picked.
 Why: NOT READ as a cause; a reading of where. Nothing MET.
 Next: forecast, one start: lines' frames by the same classes. Mail 9:25 AM.
+
+SENT 8:52 AM MT Dec 12 (the words above, 146 by wc -w).

@@ -3507,3 +3507,12 @@ and you say which in your next mail."
   Tally 803 cells, 184 not held, 5 not judged. Item 225 NOT YET
   MAILED at this note; mail promised 9:14 AM. No start is
   running. Next item 226; next read OQ.
+
+## Note after the mail of 8:52 AM MT Dec 12
+
+- Mail of 8:52 AM sent (146 words): item 225 (read OP); 184 of
+  803 fallen, 5 not judged; new misses OP4, OP6. Named next:
+  forecast, one start: the lines' frames (170 files, 29,607
+  frames) by the same classes; it needs a NEW reader made from
+  read OF's (33b53df28) as OP's was made from OL's; bound 25
+  minutes. Next mail promised 9:25 AM. No start is running.
