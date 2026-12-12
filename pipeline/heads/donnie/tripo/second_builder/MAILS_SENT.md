@@ -301,3 +301,14 @@ The 466: known since Dec 10 (points_with_a_normal_of_length_0_by_files_standing_
 FOUND (b6437/b6635_where_the_further_off_points_lie_*, b6437/b6672_where_*; his records searched): the further-off point-frames lie in the two end boxes, 96.3 in 100 on the scratch, 94.3 by sum.
 Next: the lips' corners, shape by shape. Mail 7:54 PM.
 ```
+
+## Mail of 7:47 PM MT Dec 11 (148 words; NOT YET SENT)
+
+Clock 7:47 PM MT. Disk / 3,066 MB. Tip 0f583914b. No head file changed.
+MISSES: forecasts fallen 94 of 384; 4 not judged. Since 7:28: TS1, TS2, TS3, TS6; FW1-FW5 (my supposed cause is not in the file); SH3, SH4.
+B6685 (4), file b6437/b6685_further_off_places_in_each_end_box_by_shape...json; read against his records: none names the scratch.
+His right: mouthSmileRight's row carries 78,974 of 86,577; cheekSquintRight's 35,425; jawOpen's takes 3,280 away. Worst five: point 1903, E1.10 frames 16-20; ecafd11e 17.0-25.8 degrees, scratch 127.5-134.9.
+His left: mouthSmileLeft's 46,333 of 54,948; cheekSquintLeft's 23,125; jawOpen's takes 4,228 away. Worst five: point 2401; ecafd11e 7.9-39.5, scratch 127.3-159.1.
+ecafd11e reads the same shapes off there: 80.6 and 86.7 in 100 over 10 already. Trial's own: 24,163 point-frames.
+(5) Bounds on counts not yet read fall most: 28 of 39 paired, my own line, no committed reader.
+Next: corners with sliver triangles left out, by file. Mail 8:19 PM.
