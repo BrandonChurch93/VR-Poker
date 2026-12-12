@@ -1968,3 +1968,38 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   one or more pad points under the top are inside 600 mm (6 in 10); on steps 3 to 5 the same (5 in 10).
 - If (a), (b) or (c) reads otherwise: said first with its number; the line stops; I mail. A start that ends
   by its bound alone goes once more at 106 s and I say so. Nothing is called MET.
+
+### 39.2 (1): the reading, MEASURED on the joined line 0743e0b4 (print kit/notes/b6759/m.0743e0b4.s1987.Donnie.txt)
+- Start 4:47:04 AM, exit 0, 1 passed of 1, 55.4 s against 57 forecast and the bound 71; ended by itself; the
+  1.5 times bound not used. Commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes the one untracked probe,
+  status 0 after. Root 1,856 MB before and after. 121 "ZZU" lines, one a tick.
+- (a) HOLDS: on ticks 38,872 to 38,875 the count inside 529 mm is 44, the deepest 11.4 mm.
+- (b) HOLDS: on the other 117 ticks of the span the count inside 529 mm is 0.
+- (c) HOLDS: pad points under the felt's top on 36 ticks, 38,872 to 38,907; by the whole steps from 38,876 to
+  38,900 the deepest is 62.1, 112.8, 162.6, 211.3, 158.8, 106.2, 53.3 mm.
+- NOT forecast, read. Pad points under the felt's top by the whole steps (each value stands 4 ticks), flat
+  distance from the table's middle in mm:
+    tick    his step      under    least   most    in 517  in 529  in 600  deepest  deepest in 600
+    38,872  top up 1      76/242   515.6   536.7   2       44      76      11.4     11.4
+    38,876  top up 2      242/242  546.2   650.7   0       0       192     62.1     62.1
+    38,880  top up 3      242/242  579.3   679.2   0       0       127     112.8    112.8
+    38,884  top up 4      242/242  611.7   709.2   0       0       0       162.6    none
+    38,888  top up 5      242/242  646.2   740.2   0       0       0       211.3    none
+    38,892  call 0        242/242  642.7   735.2   0       0       0       158.8    none
+    38,896  call 1        242/242  638.2   731.2   0       0       0       106.2    none
+    38,900  call 2        234/242  633.4   726.0   0       0       0       53.3     none
+    38,904  call 3        41/242   626.3   653.8   0       0       0       6.6      none
+  So: INSIDE THE TABLE'S OUTER EDGE (600 mm) AND UNDER THE FELT'S TOP on 12 ticks, 38,872 to 38,883: 76, 192
+  and 127 of his 242 pad points, 11.4, 62.1 and 112.8 mm under at the deepest (fingers middle, pinky, ring;
+  the index too on step 2). The count's 529 mm ring sees the first 4 of those ticks and 44 of the points. On
+  the way back up (his call's steps 0 to 3) no pad point under the top is inside 600 mm: the least is 626.3 mm.
+  My leanings: the least flat distance of step 1 is 515.6 (I leaned 500 to 529: so); more than 44 under on
+  step 1 (76: so); step 2 inside 600 (192: so); steps 3 to 5 inside 600 (step 3 so, 127; steps 4 and 5 not, 0).
+- Second road: the count inside 529 of the 121 "ZZU" lines against the count of the 4:26 AM print's "ZZP"
+  lines, tick by tick: 0 of 121 differ. The other lines of the two prints (2,901) are one but for the two
+  lines of seconds.
+- What this does NOT say: only the PADS are read (the last joint of each finger, 242 points): the palm, the
+  other joints and the wrist are not; whether the table as DRAWN has a solid there (39.3, by file); Vince's
+  top up; any other night or top up of Donnie's; 37c5b713 (the same ticks are one in the two prints up to
+  38,903 by 38.6, so I lean the same; NOT READ). By the files none of these 12 ticks is in the men's row
+  (no stack in the hand). Nothing is called MET.
