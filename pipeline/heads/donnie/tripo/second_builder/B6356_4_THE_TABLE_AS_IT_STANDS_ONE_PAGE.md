@@ -1579,6 +1579,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   reader; file NOT FITTED. Why: NOT READ. Nothing MET.
 - Tally: 480 cells, 114 not held, 4 not judged.
 
+144. Added 11:36 PM MT: LF read by sum, NO head file made (older reader
+  45b5fd76c unchanged; six records b6437/b6776_by_sum_b12_13_
+  frame_100_face_{a,b,c}_rows_{none,all}.json): LF1, LF2 held; LF3
+  FELL. Film ecafd11e NOT FITTED, lips' box, mean off in degrees
+  with no rows / with a row on each shape of the face: the frown
+  pair alone at 156: 15.41 / 4.72; B12.13 frame 100 less jawOpen
+  and its visemes: 10.94 / 14.00; the whole frame: 19.89 / 21.60.
+  Why: NOT READ. Nothing MET.
+- Tally: 483 cells, 115 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

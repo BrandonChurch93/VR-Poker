@@ -7348,3 +7348,33 @@ frame's bytes over 255, jawOpen times the jaw's scale 0.62.
 - LF2 (a GUESS): face A with rows: mean off under 10 degrees.
 - LF3 (a GUESS): face B with rows: mean off under 10 degrees.
 No cause supposed.
+
+### Read LF, run 11:36 PM MT, written 11:36 PM MT
+
+MEASURED by my older reader by sum (45b5fd76c, not changed) on
+film ecafd11e, TIER film, NOT FITTED; six records b6437/b6776_by_
+sum_b12_13_frame_100_face_{a,b,c}_rows_{none,all}.json. Heads read
+back: ecafd11e, 0ede6f9a, scratch 13409779. NO head file made; no
+draw. Read against his records: none names this frame.
+
+Lips' box, skin points the face moves, off in degrees:
+
+| face | rows | points | mean off | over 10 | over 20 | over 30 |
+|---|---|---|---|---|---|---|
+| A, the frown pair at 156 | none | 798 | 15.41 | 269 | 153 | 107 |
+| A | on both | 798 | 4.72 | 92 | 61 | 30 |
+| B, the frame less jaw and visemes | none | 799 | 10.94 | 266 | 87 | 34 |
+| B | on all ten | 799 | 14.00 | 220 | 149 | 116 |
+| C, the whole frame | none | 799 | 19.89 | 645 | 289 | 95 |
+| C | on all thirteen | 799 | 21.60 | 293 | 180 | 152 |
+
+- LF1 HELD: face C reads 19.89 and 21.60, as the LE record.
+- LF2 HELD: face A with rows 4.72, under 10.
+- LF3 FELL: face B with rows reads 14.00, not under 10, and over
+  its own 10.94 with no rows.
+- So by file: the frown pair alone at 156 with its rows reads a
+  mean of 4.72; with the frame's eyeSquint, mouthPress, browDown
+  and noseSneer pairs laid beside it, each with its row, 14.00.
+  Which of the four pairs: NOT READ yet (next read). No cause
+  supposed. Nothing MET.
+- Tally: 483 cells, 115 not held, 4 not judged.

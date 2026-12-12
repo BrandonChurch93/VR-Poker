@@ -1,0 +1,62 @@
+{
+ "tool": "shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "b12_13_frame_100_face_c",
+ "shapes": {
+  "eyeSquintLeft": 0.39215686274509803,
+  "eyeSquintRight": 0.39215686274509803,
+  "mouthFrownLeft": 0.611764705882353,
+  "mouthFrownRight": 0.611764705882353,
+  "mouthPressLeft": 0.047058823529411764,
+  "mouthPressRight": 0.047058823529411764,
+  "browDownLeft": 0.9058823529411765,
+  "browDownRight": 0.9058823529411765,
+  "noseSneerLeft": 0.3843137254901961,
+  "noseSneerRight": 0.3843137254901961,
+  "jawOpen": 0.14831372549019609,
+  "viseme_I": 0.34901960784313724,
+  "viseme_U": 0.5882352941176471
+ },
+ "shapesGivenARowInMemory": {
+  "eyeSquintLeft": 540,
+  "eyeSquintRight": 547,
+  "mouthFrownLeft": 879,
+  "mouthFrownRight": 930,
+  "mouthPressLeft": 859,
+  "mouthPressRight": 782,
+  "browDownLeft": 707,
+  "browDownRight": 809,
+  "noseSneerLeft": 2146,
+  "noseSneerRight": 2157,
+  "jawOpen": 3211,
+  "viseme_I": 2224,
+  "viseme_U": 2694
+ },
+ "rowsGiven": 18485,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 9466,
+  "offOver5Deg": 1758,
+  "offOver10Deg": 876,
+  "offOver20Deg": 432,
+  "offOver30Deg": 317,
+  "largestOffDeg": 177.6,
+  "meanOffDeg": 5.44
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 799,
+  "offOver5Deg": 506,
+  "offOver10Deg": 293,
+  "offOver20Deg": 180,
+  "offOver30Deg": 152,
+  "largestOffDeg": 171.0,
+  "meanOffDeg": 21.6
+ }
+}
