@@ -1,0 +1,25 @@
+b6949.words3.txt -- the second mouth's builder, words and forecast for a third read for the paper of B6949. Pushed first.
+WHAT c206 READ (pushed 6a3f46bb; one start, 1 s; prints c206.out, c206.full.txt):
+ npm's 13 logs by what each started. In each of last night's two draws: "vitest run ... mouthpage" (exit 143, ended
+ from outside), "vite --port" 2 s and 10 s after it, and a second "vite --port" at UTC 06:14:06 and 06:31:57.
+ RECKONED from the names' clocks less 7 hours: 11:14:06 PM and 11:31:57 PM, which is 624 s and 648 s after the draws'
+ "before" lines; the draws' logs were last written at 622 s and 646 s. So a second page server started just when the
+ logs fell silent. The forecast came.
+A FAULT IN c206.sh: its column "the same in MT" printed the UTC clock again with "MT" behind it. Those MT clocks are
+ false and go into no mail; I reckon by hand, UTC less 7 hours, and say RECKONED.
+
+THE TOOL: c207.sh <print limit>. One start: timeout 60 bash c207.sh 50 > c207.out (cwd /tmp/l99). One process at a time.
+ Read only, my laid test as kept: who calls readHold (which starts that second server at line 1002), under which row
+ or block, the rows after line 1000 and readHold's own waits. Nothing started. Nothing deleted.
+ Prints: c207.out, c207.full.txt.
+
+FORECAST
+ readHold is called from a row or a block of "the hold" that a start with -t "film" still takes: 3 in 4.
+ That row's name carries "film", and it has a 480 s timeout like the rest: 1 in 2. If so, uncut it would end near
+ 1,100 s after the draw's start, past my 800 s wall and under the 1,200 s cap: RECKONED, not run.
+ Cost: under 2 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6949 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

@@ -1,0 +1,23 @@
+NPM'S LOGS: 13 files. Each: name's clock UTC, the same in MT, bytes, lines, what it started, its exit line.
+   2026-12-12 02:39:07 = Dec 12 2:39:07 AM MT; 956 B; 19 lines; started: npm exec vitest run --project browser tests/world.donnie.mouthpage -t ; verbose exit 1
+   2026-12-12 02:39:09 = Dec 12 2:39:09 AM MT; 733 B; 13 lines; started: npm exec vite --port 41693 --strictPort --bypass-lock; no exit line
+   2026-12-12 02:45:24 = Dec 12 2:45:24 AM MT; 733 B; 13 lines; started: npm exec vite --port 38195 --strictPort --bypass-lock; no exit line
+   2026-12-12 03:09:57 = Dec 12 3:09:57 AM MT; 952 B; 19 lines; started: npm exec vitest run --project browser tests/world.donnie.fardots -t fi; verbose exit 1
+   2026-12-12 03:09:59 = Dec 12 3:09:59 AM MT; 731 B; 13 lines; started: npm exec vite --port 5529 --strictPort --bypass-lock; no exit line
+   2026-12-12 06:03:45 = Dec 12 6:03:45 AM MT; 960 B; 19 lines; started: npm exec vitest run --project browser tests/world.donnie.mouthpage -t ; verbose exit 143
+   2026-12-12 06:03:47 = Dec 12 6:03:47 AM MT; 733 B; 13 lines; started: npm exec vite --port 42691 --strictPort --bypass-lock; no exit line
+   2026-12-12 06:14:06 = Dec 12 6:14:06 AM MT; 733 B; 13 lines; started: npm exec vite --port 37291 --strictPort --bypass-lock; no exit line
+   2026-12-12 06:21:47 = Dec 12 6:21:47 AM MT; 960 B; 19 lines; started: npm exec vitest run --project browser tests/world.donnie.mouthpage -t ; verbose exit 143
+   2026-12-12 06:21:57 = Dec 12 6:21:57 AM MT; 733 B; 13 lines; started: npm exec vite --port 34751 --strictPort --bypass-lock; no exit line
+   2026-12-12 06:31:57 = Dec 12 6:31:57 AM MT; 733 B; 13 lines; started: npm exec vite --port 40057 --strictPort --bypass-lock; no exit line
+   2026-12-12 11:43:12 = Dec 12 11:43:12 AM MT; 748 B; 18 lines; started: npm exec vitest --version; verbose exit 0
+   2026-12-12 11:43:21 = Dec 12 11:43:21 AM MT; 744 B; 18 lines; started: npm exec vite --version; verbose exit 0
+   lines with 'cache' in the newest log: 0; lines with 'logs-max': 1: 9 verbose logfile logs-max:1000 dir:/home/user/.npm/_logs/2026-12-12T11_43_21_350Z-
+THE TWO DRAWS' OWN CLOCKS, from my chain's prints:
+   c165b: before the film page draw, film 1b847a62, lay ff1c142afa0f 11:03:42 PM memory 7120 disk 3259
+   c165b: page film: CAP ended after 818 s; wtJ 4afd7ee6e stray 0 11:17:20 PM  PAST THE WALL BOUND of 800 s at 11:17:03 PM 11:17:20 PM memory 7136 disk 3253
+   c165t: before the film page draw, film 6a754a5a, lay ff1c142afa0f 11:21:09 PM memory 7165 disk 3253
+   c165t: page film: CAP ended after 822 s; wtJ 4afd7ee6e stray 0 11:34:51 PM  PAST THE WALL BOUND of 800 s at 11:34:30 PM 11:34:51 PM memory 7157 disk 3246
+Read only. Nothing started. Nothing deleted. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
