@@ -6334,3 +6334,24 @@ Heads read back after the run: ecafd11e, 0ede6f9a, scratch
   under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
   files): none names the scratch. Why: NOT READ; no cause supposed.
 - Tally: 434 cells, 105 not held, 4 not judged.
+
+### Forecast SF, written 10:02 PM MT before the run
+
+Reader named_shapes_alone_at_every_weight_donnies_line_files_hold_
+for_them_off_by_point_on_two_files.py (e2b2a050f, unchanged), film
+ecafd11e against scratch 13409779, --shapes mouthSmileLeft,
+mouthSmileRight,mouthFrownLeft,mouthFrownRight: those four alone at
+every set of weights the line files hold for them, every other
+shape at 0. Out: b6437/b6729_the_smile_pair_and_the_mouthfrown_pair_
+alone_at_every_weight_the_line_files_hold_film_ecafd11e_against_
+scratch_13409779_join_0743e0b4e.json.
+
+- SF1 (a CHECK against my record b6437/b6704_the_smile_pair_alone_
+  at_every_weight...json): 29,607 frames read; 849 skin points of
+  the box; 744 on full triangles.
+- SF2 (a GUESS from the NV read): over all skin points of the box
+  the further-off point-frames stand over 20,000 (the smile pair
+  alone: 12,798).
+- SF3 (a GUESS from the NV read): on the points of full triangles
+  the further-off point-frames stand over 0 (the smile pair alone:
+  0).
