@@ -1,0 +1,25 @@
+touched pushes read: 655 {'Donnie': 371, 'Vince': 284}
+pushes whose touch fits no clip of their kind (0 to 3 steps late): 0 ; that fit none of the man's: 0
+action's tick to touch, ticks: {'Vince': {12: 136, 16: 116, 20: 21, 36: 11}, 'Donnie': {16: 112, 20: 141, 24: 118}}
+== Vince, 284 touched pushes
+  the loudest moment today, ticks after the touch: by the earliest piece 0.7 to 27.7 (middle 23.7) ; by the latest piece 4.1 to 31.1 (middle 27.1)
+  before the touch by every piece: 0 ; after the touch by every piece: 284 ; either by the piece: 0
+  let go after the touch: one length fits on 11 pushes {28: 11} ; more than one on 273 {(24, 28, 48): 125, (28, 32, 48): 72, (28, 48): 56, (28, 52): 20}
+  the loudest moment today, ticks after the let go (under 0: before it): the least it can be -35.3 to -20.3 (middle -24.3) ; the most it can be -23.9 to 7.1 (middle 1.1)
+  before the let go whatever the piece and the clip: 107 ; after it whatever: 0 ; either: 177
+  under S1 as worded (the piece begun on the touch), the loudest moment, ticks after the let go: the least -11.3 to 12.7 (middle -7.3) ; the most 16.1 to 20.1 (middle 16.1) ; before the let go whatever: 0 ; after it whatever: 11 ; either: 273
+  ante 112: touch after the happening 13 to 24; let go after the touch 24 to 48; loudest today after the let go -31.3 to 7.1
+  bet 13: touch after the happening 13 to 20; let go after the touch 24 to 48; loudest today after the let go -27.3 to 7.1
+  call 128: touch after the happening 13 to 24; let go after the touch 28 to 48; loudest today after the let go -31.3 to 3.1
+  raise 31: touch after the happening 13 to 40; let go after the touch 28 to 52; loudest today after the let go -35.3 to 3.1
+== Donnie, 371 touched pushes
+  the loudest moment today, ticks after the touch: by the earliest piece 12.7 to 23.7 (middle 17.7) ; by the latest piece 16.1 to 27.1 (middle 21.1)
+  before the touch by every piece: 0 ; after the touch by every piece: 371 ; either by the piece: 0
+  let go after the touch: one length fits on 177 pushes {24: 177} ; more than one on 194 {(24, 28): 194}
+  the loudest moment today, ticks after the let go (under 0: before it): the least it can be -15.3 to -0.3 (middle -9.3) ; the most it can be -7.9 to 3.1 (middle -2.9)
+  before the let go whatever the piece and the clip: 259 ; after it whatever: 0 ; either: 112
+  under S1 as worded (the piece begun on the touch), the loudest moment, ticks after the let go: the least 12.7 to 16.7 (middle 12.7) ; the most 20.1 to 20.1 (middle 20.1) ; before the let go whatever: 0 ; after it whatever: 371 ; either: 0
+  ante 114: touch after the happening 17 to 28; let go after the touch 24 to 28; loudest today after the let go -15.3 to 3.1
+  bet 148: touch after the happening 17 to 28; let go after the touch 24 to 28; loudest today after the let go -15.3 to 3.1
+  call 90: touch after the happening 17 to 28; let go after the touch 24 to 24; loudest today after the let go -11.3 to 3.1
+  raise 19: touch after the happening 17 to 24; let go after the touch 24 to 28; loudest today after the let go -11.3 to 3.1
