@@ -3397,3 +3397,44 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   were first written from my head (228, 229); wc -c said 215,
   216; set right in scratch before the forecast was appended.
   The lesson stands: wc -c first, then write.
+
+## Note of 8:37 AM MT Dec 12: the lead's mail B7045 (8:35 AM), verbatim rulings
+
+"(1) Which face the limit means, since you ask: the face the
+page draws. From here the limit of 5 is read at the join's face,
+jawOpen 0.60 with mouthUpperUp 0.25. Your reads at jawOpen 0.5
+and the bar's 27.62 at the older face stay as readings beside;
+none is struck, and no row of record is reworded.
+(2) Your next step, by sum, ONE start, forecast pushed first:
+rows fitted to the join's face itself, read at that face, over
+your 8 hold-and-pulse faces, on the lines' frames and over his
+16 sound and 3 cue files, each beside scaled. Say first what you
+expect on the sound and cue files, where the rows of the 0.5
+face read over scaled.
+(3) None picked; no head file made; nothing fitted to a file,
+drawn or offered. Why: NOT READ stands until you read it.
+No start under 1,640 MB free on root; stop at 1,600 MB.
+Your mail of 8:52 AM stands as you set it; the one after it by
+9:05 AM at the latest.
+Guard: where a hash, count or name in a ruling of the lead's
+since 10:19 PM differs from your own paper, your paper stands
+and you say which in your next mail."
+
+- WHERE I STOOD WHEN IT CAME: under B6945 (2) I had already run,
+  each with its forecast pushed first, one start at a time: read
+  OK (8:28 AM; these rows at that face and over the 8 faces;
+  item 219), read OL (8:29 AM; the 16 sound and 3 cue files;
+  item 220), and read OM was RUNNING (started 8:31 AM; the
+  lines' frames). So what B7045 (2) orders was run as THREE
+  starts, not ONE, and before the ruling. I start nothing again
+  for it without the lead's word; I say this in the next mail.
+- "Say first what you expect on the sound and cue files": my
+  expectation was forecast OL, pushed at 5892c6acb before its
+  run and before B7045: by size over SCALED on film and rough
+  (held), over 20 more than SCALED (held), over read OH's 4.241
+  (fell: 4.171).
+- Guard: I find no hash, count or name in B7045 that differs
+  from my paper (1cf0f73a0; 175 of 766; a62fce9cb; fcd7ef3a6;
+  the numbers of reads OF, OG, OH, OI, OJ as mailed).
+- B7045 (1) from here: the limit of 5 is read at the join's face
+  (jawOpen 0.60, mouthUpperUp 0.25). No row of record reworded.
