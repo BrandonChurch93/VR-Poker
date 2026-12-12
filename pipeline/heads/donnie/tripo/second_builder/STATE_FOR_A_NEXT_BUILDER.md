@@ -2652,3 +2652,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   change. Mail of 1:27 AM sent.
 - Tally 554 cells, 125 not held, 5 not judged. Wrong words through
   67. Why the further-off point-frames rise: NOT READ.
+
+## Note of 1:45 AM MT Dec 12
+
+- Read MT (one page item 170): every shape less the mouthFrown,
+  noseSneer and mouthPress pairs, by sum; MT2 and MT3 fell.
+  Tally 557 cells, 127 not held, 5 not judged.
+- B6884 (1:43 AM): a note of four eye faults STATED by the faces'
+  owner; no task, nothing to mend; item 171 says which are on
+  my list as far as the digest tells. His lines with px are to
+  be passed whole by the lead.

@@ -1927,6 +1927,46 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET; no set picked or offered.
 - Tally: 554 cells, 125 not held, 5 not judged.
 
+170. Added 1:45 AM MT Dec 12: read MT by sum over every frame, NO head
+  file made (reader a17b06345 unchanged; record b6437/b6879_
+  further_off_point_frames_on_low_triangles_by_sum_a_row_on_
+  every_shape_against_every_shape_less_the_frown_nosesneer_and_
+  press_pairs_film_ecafd11e_join_0743e0b4e.json).
+  Film ecafd11e NOT FITTED. A row on every shape (67) / every
+  shape less the mouthFrown, noseSneer and mouthPress pairs (61):
+  point-frames over 10 degrees 1,998,153 / 2,199,851 (no rows
+  7,959,024); further off than with no rows by over 10 degrees
+  351,693 / 239,337 (211,521 under both); frames with 15 or more
+  further-off points 6,241 / 5,349. Beside read MO's set less the
+  frown pair alone: 2,224,316 over 10, 295,289 further off.
+  MT1 HELD. MT2 FELL (239,337 is not under 200,000). MT3 FELL
+  (2,199,851 is not over 2,224,316). Read against his records:
+  none holds a count of further-off point-frames. Why: NOT READ.
+  No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 557 cells, 127 not held, 5 not judged.
+
+171. Added 1:45 AM MT Dec 12: B6884 (1:43 AM), a note, no task: four
+  faults STATED by the faces' owner in the lead's digest, seen
+  on Donnie's eyes on the standing top 0743e0b4 and on the same
+  with his trial lid guard 1345832c; which group, tier or eye is
+  not held by the lead. Not read by me on any draw. Against my
+  list, by rg of my papers (his records not read for these):
+  (a) a hard stair at the iris edge, a pale streak: "stepped
+  rims" on rough's irises is listed (NOT_MET.md, finds of sheet
+  m440, STATED by the faces' owner Dec 9); no pale streak is.
+  (b) a dark dent mark, specks: neither is listed at the eyes
+  (the specks I list are at the mouth; pure-black corner spikes
+  on rough are listed in the m440 finds).
+  (c) a hard light ridge across a lid: not listed.
+  (d) a ragged lid edge with orange bits: lid-edge steps are
+  listed as rows (B5910 paper; rough's near eye upper edge 2.0
+  px) and item 71 lists the disc showing through the skin under
+  the ball at eyeball_R, 32 and 58 places; orange bits by that
+  name are not listed. Whether any of these is the same thing:
+  UNKNOWN until the owner's lines with file, tier, face, eye and
+  px come. Guard: B6884 differs from my paper in nothing; the
+  name 1345832c is not in my papers.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

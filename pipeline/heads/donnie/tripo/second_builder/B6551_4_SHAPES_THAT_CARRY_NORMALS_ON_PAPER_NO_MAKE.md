@@ -8730,3 +8730,24 @@ frown_nosesneer_press.txt, made by a line of my own).
 - MT3 (a GUESS): second set, point-frames over 10 degrees over
   2,224,316 (read MO's count with the frown pair alone left out).
 No cause supposed. No set is picked or offered by this read.
+
+### Read MT, written 1:45 AM MT Dec 12 (run 1:37 to 1:44 AM by its log)
+
+By sum, NO head file made (reader a17b06345 unchanged; record
+b6437/b6879_further_off_point_frames_on_low_triangles_by_sum_a_
+row_on_every_shape_against_every_shape_less_the_frown_nosesneer_
+and_press_pairs_film_ecafd11e_join_0743e0b4e.json). Heads read
+back after the run: ecafd11e 0ede6f9a 13409779.
+
+Film ecafd11e NOT FITTED. A row on every shape (67) / every
+shape less the mouthFrown, noseSneer and mouthPress pairs (61):
+point-frames over 10 degrees 1,998,153 / 2,199,851 (no rows
+7,959,024); further off than with no rows by over 10 degrees
+351,693 / 239,337 (211,521 under both); frames with 15 or more
+further-off points 6,241 / 5,349. Beside read MO's set less the
+frown pair alone: 2,224,316 over 10, 295,289 further off.
+MT1 HELD. MT2 FELL (239,337 is not under 200,000). MT3 FELL
+(2,199,851 is not over 2,224,316). Read against his records:
+none holds a count of further-off point-frames. Why: NOT READ.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 557 cells, 127 not held, 5 not judged.
