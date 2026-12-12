@@ -1038,3 +1038,5 @@ So the limit at the join's face (B7045 (1)) is read by no record of his.
 Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: the join's tests/faces.laugh-shapes.test.ts. Mail 9:50 AM.
+
+SENT 9:26 AM MT Dec 12 (the words above, 148 by wc -w; the paper's time was mended in the commit that holds these words, cf17f284c).

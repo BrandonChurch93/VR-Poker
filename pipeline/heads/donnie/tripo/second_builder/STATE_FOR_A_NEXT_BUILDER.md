@@ -3735,3 +3735,12 @@ covers 226; not a miss).
   NOT sent; the mail that goes says the slip first.
 - LESSON: a paper's time is taken from the clock by a
   command, in the same step that writes it; never typed.
+
+## Note after the mail of 9:26 AM MT Dec 12 (written 9:26 AM)
+
+- Mail of 9:26 AM sent (148 words): the slip said first; item
+  233. Named next: BY FILE, NO START: the join's
+  tests/faces.laugh-shapes.test.ts (what it asks of the
+  laugh's face; whether any bar on the shaded normal stands
+  in the join's tree). To be item 234. Mail promised 9:50 AM.
+- NO START IS GRANTED (B7052 (3)); none is running.
