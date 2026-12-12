@@ -3253,3 +3253,41 @@ Not a draw; no make; TIER film; both NOT FITTED. Forecast:
   differs by over a hundredth of a degree.
 - PW5: of the points further off by over 1 degree, more than
   half lie in the two ends' boxes.
+
+## Which points the rows leave further off: the read (6:02 PM MT). PW1 to PW5 held
+
+My reader at 942c80bc8, forecast in the same commit before the
+run; record b6437/b6635_off_by_point_film_ecafd11e_against_
+scratch_13409779_at_f133_peak.json. Read against his records:
+its self-check is beside his reader's two records. TIER film;
+ecafd11e NOT FITTED; the scratch 13409779 NOT FITTED, a scratch
+file. F1.33's peak. Not a draw; no px read.
+| where | points the face moves | over 10 deg, ecafd11e | scratch | leave "over 10" | enter it | further off by over 1 / 5 / 10 / 20 deg | nearer by over 1 / 5 / 10 / 20 deg |
+|---|---|---|---|---|---|---|---|
+| the lips' box | 799 | 715 | 342 | 388 | 15 | 83 / 58 / 43 / 21 | 701 / 638 / 538 / 204 |
+| the minus-x end | 182 | 175 | 115 | 63 | 3 | 19 / 15 / 11 / 6 | 161 / 151 / 131 / 63 |
+| the plus-x end | 165 | 149 | 116 | 41 | 8 | 32 / 25 / 22 / 8 | 130 / 113 / 98 / 50 |
+| the box, in no end | 452 | 391 | 111 | 284 | 4 | 32 / 18 / 10 / 7 | 410 / 374 / 309 / 91 |
+| outside the box | 8,851 | 3,429 | 3,429 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 |
+- PW1 held: in the box 715 and 342 of 799, largest 110.6 and
+  119.2; all of the head 4,144 and 3,771 of 9,650: his.
+- PW2 held: 83 of 799 further off by over 1 degree.
+- PW3 held: 15 over 10 degrees on the scratch and not on
+  ecafd11e.
+- PW4 held: outside the box all 8,851 within a hundredth of a
+  degree.
+- PW5 held: 51 of the 83 lie in the two ends' boxes (61.4 in
+  100), 32 in neither.
+So with the rows, of the box's 799 points 701 read nearer by
+over 1 degree and 83 further; 43 read further off by over 10
+degrees and 21 by over 20. The greatest gain: point 8599 (rest
+20.16, -88.13, 27.58 mm; the plus-x end), 18.6 degrees on
+ecafd11e, 68.3 on the scratch. The largest off on the scratch:
+point 2158 (rest -35.86, -91.28, 17.57 mm; the minus-x end),
+86.5 on ecafd11e, 119.2 on the scratch.
+What this does not say: why (which shape's row; the sum of
+several shapes' rows is not the turn of the summed shape, as
+the reads by parts showed), nor how any px looks. It calls
+nothing MET and mends nothing; the scratch file is as it was
+made.
+Forecasts in all: 277 cells, 69 not held, 2 not judged.
