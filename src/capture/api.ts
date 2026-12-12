@@ -539,6 +539,38 @@ export const createStage = (o: StageOptions) => {
     if (night || worldTake) await useGame();
     else await useSet(setOf(tier));
   };
+  type LiveFenceLogEntry = {
+    armedAtMs: number;
+    firstUnsignaledAtMs: number | null;
+    signalledAtMs: number;
+    polls: number;
+    mode: "on" | "off";
+    drew: boolean;
+    byRaf: boolean;
+    timedOut?: boolean;
+  };
+  const liveFenceTimerOn =
+    typeof window !== "undefined" && new URLSearchParams(window.location?.search ?? "").get("liveFenceTimer") === "1";
+  let liveFence: WebGLSync | null = null;
+  let liveFenceArmedAt: number | null = null;
+  let liveFenceFirstUnsignaledAt: number | null = null;
+  let liveFencePolls = 0;
+  let liveFenceTimer: ReturnType<typeof setTimeout> | null = null;
+  const liveFenceLog: LiveFenceLogEntry[] = [];
+  const clearLiveFenceTimer = (dropFence = false) => {
+    if (liveFenceTimer !== null) {
+      clearTimeout(liveFenceTimer);
+      liveFenceTimer = null;
+    }
+    if (dropFence && liveFence) {
+      if (!renderer.getContext().isContextLost()) gl.deleteSync(liveFence);
+      liveFence = null;
+      liveFenceArmedAt = null;
+      liveFenceFirstUnsignaledAt = null;
+      liveFencePolls = 0;
+    }
+  };
+
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
@@ -546,7 +578,6 @@ export const createStage = (o: StageOptions) => {
       // gated by drawn frame time (on above 50 ms mean over last 8 drawn frames, off below 33 ms) so
       // a player whose frames come on time makes 0 fenceSync calls, while slow/unthrottled software
       // loops stay bounded to 1 frame in flight.
-      let liveFence: WebGLSync | null = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
@@ -556,8 +587,12 @@ export const createStage = (o: StageOptions) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
+          clearLiveFenceTimer(false);
           if (contextHold.lost()) {
             liveFence = null;
+            liveFenceArmedAt = null;
+            liveFenceFirstUnsignaledAt = null;
+            liveFencePolls = 0;
             fenceGate.reset();
             lastLiveDrawEnd = null;
           }
@@ -565,8 +600,12 @@ export const createStage = (o: StageOptions) => {
           return;
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
-        if (headset && !session) return;
+        if (headset && !session) {
+          clearLiveFenceTimer(true);
+          return;
+        }
         if (session) {
+          clearLiveFenceTimer(true);
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
           const world = night?.engine.world;
           const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
@@ -607,10 +646,78 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
-          if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
-            if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
+          if (!frozenIdle && !stepped && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
+            if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) {
+              if (liveFenceFirstUnsignaledAt === null) liveFenceFirstUnsignaledAt = performance.now();
+              if (liveFenceTimer === null) {
+                const mode: "on" | "off" = liveFenceTimerOn ? "on" : "off";
+                const startedAt = performance.now();
+                const pollFence = () => {
+                  liveFenceTimer = null;
+                  if (!liveFence || contextHold.lost() || compiling || firstDrawFailed || headset || stepped || frozenIdle) {
+                    clearLiveFenceTimer(contextHold.lost() || Boolean(headset));
+                    return;
+                  }
+                  liveFencePolls++;
+                  const status = gl.getSyncParameter(liveFence, gl.SYNC_STATUS);
+                  const now = performance.now();
+                  if (status === gl.SIGNALED) {
+                    liveFenceLog.push({
+                      armedAtMs: liveFenceArmedAt ?? startedAt,
+                      firstUnsignaledAtMs: liveFenceFirstUnsignaledAt,
+                      signalledAtMs: now,
+                      polls: liveFencePolls,
+                      mode,
+                      drew: mode === "on",
+                      byRaf: false,
+                    });
+                    if (mode === "on") {
+                      gl.deleteSync(liveFence);
+                      liveFence = null;
+                      liveFenceArmedAt = null;
+                      liveFenceFirstUnsignaledAt = null;
+                      liveFencePolls = 0;
+                      loop(now);
+                    }
+                    return;
+                  }
+                  if (now - startedAt >= 15000) {
+                    liveFenceLog.push({
+                      armedAtMs: liveFenceArmedAt ?? startedAt,
+                      firstUnsignaledAtMs: liveFenceFirstUnsignaledAt,
+                      signalledAtMs: now,
+                      polls: liveFencePolls,
+                      mode,
+                      drew: false,
+                      byRaf: false,
+                      timedOut: true,
+                    });
+                    clearLiveFenceTimer(mode === "on");
+                    return;
+                  }
+                  liveFenceTimer = setTimeout(pollFence, 16);
+                };
+                liveFenceTimer = setTimeout(pollFence, 16);
+              }
+              return;
+            }
+            clearLiveFenceTimer(false);
+            if (liveFenceFirstUnsignaledAt !== null) {
+              liveFenceLog.push({
+                armedAtMs: liveFenceArmedAt ?? performance.now(),
+                firstUnsignaledAtMs: liveFenceFirstUnsignaledAt,
+                signalledAtMs: performance.now(),
+                polls: liveFencePolls,
+                mode: liveFenceTimerOn ? "on" : "off",
+                drew: false,
+                byRaf: true,
+              });
+            }
             gl.deleteSync(liveFence);
             liveFence = null;
+            liveFenceArmedAt = null;
+            liveFenceFirstUnsignaledAt = null;
+            liveFencePolls = 0;
           }
           const drawStart = performance.now();
           if (!firstDrawn) {
@@ -670,9 +777,14 @@ export const createStage = (o: StageOptions) => {
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
             lastLiveDrawEnd = drawEnd;
-            if (fenceGate.record(frameMs)) {
+            if (!stepped && fenceGate.record(frameMs)) {
               liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
-              if (liveFence) gl.flush();
+              if (liveFence) {
+                liveFenceArmedAt = performance.now();
+                liveFenceFirstUnsignaledAt = null;
+                liveFencePolls = 0;
+                gl.flush();
+              }
             }
           }
           if (firstTick) before = Math.max(ms, performance.now());
@@ -714,6 +826,8 @@ export const createStage = (o: StageOptions) => {
   o.canvas.addEventListener("webglcontextlost", (e) => {
     // Without this the browser never gives the context back.
     e.preventDefault();
+    clearLiveFenceTimer(false);
+    liveFence = null;
     contextHold.lose();
   });
   o.canvas.addEventListener("webglcontextrestored", () => {
@@ -867,6 +981,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** Draws a fixed view at the current tick and returns it as a PNG data address. */
     still: (viewName: string, index?: number) => {
+      clearLiveFenceTimer(false);
       const s = night || worldTake ? gameScene : stage;
       const loaded = worldTake ?? take;
       if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
@@ -900,6 +1015,7 @@ export const createStage = (o: StageOptions) => {
     /** For tests: the clock stops following real time and is stepped that many ticks. */
     step: (ticks = 1) => {
       stepped = true;
+      clearLiveFenceTimer(true);
       take = null;
       worldTake = null;
       const n = Math.max(0, Math.floor(ticks));
@@ -991,6 +1107,7 @@ export const createStage = (o: StageOptions) => {
         useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
         // B767 (2): release flat-screen sampler targets at headset session start (drawHeadset renders straight to XR);
         // they are reallocated on demand when flat-screen drawing resumes after the session ends.
+        clearLiveFenceTimer(true);
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
@@ -1022,6 +1139,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
+      clearLiveFenceTimer(true);
       seated = o.mode !== "live";
       if (o.mode === "live") stepped = false;
       markIdleDirty();
@@ -1032,6 +1150,9 @@ export const createStage = (o: StageOptions) => {
     lobbyWarmReady: () => lobbyWarmPromise,
     /** B6592 (2)(c): current lobby warm fence status (null while still polling). */
     lobbyWarmStatus: () => lobbyWarmResult,
+    /** B6677 (3): non-blocking liveFence poll log and switch state. */
+    liveFenceLog: () => liveFenceLog.slice(),
+    liveFenceTimerOn: () => liveFenceTimerOn,
     /** True: the made-up player plays the player's moves from the next tick. */
     setAutoplay: (on: boolean) => {
       if (night) night.engine.world.hands.autoplay = !!on;
