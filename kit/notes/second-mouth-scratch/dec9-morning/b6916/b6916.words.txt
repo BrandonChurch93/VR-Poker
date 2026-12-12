@@ -1,0 +1,19 @@
+B6916 words, for points (1) and (2), written before any run of c191.sh or c192.sh. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+GUARD, said before the runs: B6916 (5) reads "No start under 1,640 MB free on root; stop at 1,600 MB". On my paper 1,640 and
+ 1,600 MB are the gates of free MEMORY; the floor of the disk is 3,000 MB. My paper stands; both are kept.
+
+(1) c191.sh, by file alone, one start, bound 60 s: whether the run tree /tmp/wtJ, my laid test, or the browser's own
+ library under its node_modules names disable-dev-shm-usage. references/approved, public, .git, dist left out of every search.
+ FORECAST: the run tree's own files name it: 1 in 4. My laid test names it: 1 in 10. The browser's library names it as
+ one of its own default args: 1 in 2. Cost 5 to 30 s.
+(2) c192.sh, by file alone, READ ONLY, one start, bound 60 s: the lines with NORMAL in the head's fit.py. The blob that
+ commit 7fd82c7c9f53 lists is looked for in every git folder I know; the copies that stand as files are read too.
+ FORECAST: the bytes of that commit's fit.py stand in some folder here (the same blob as at an older commit): 1 in 2.
+ Some fit.py here has a line that writes a NORMAL into a shape: 1 in 2. A .py with normal in its name stands in that
+ commit's tree under the head's folder: 2 in 3; its bytes here: 1 in 10. Cost under 10 s.
+ If no file here holds the line that makes the numbers, the mail says which file is wanting.
+(3) comes after, with its own words and forecast pushed first.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
