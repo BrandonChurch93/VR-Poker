@@ -4505,3 +4505,7 @@ STOP and mail if a hash, count or name differs from your paper.
 ONE mail at the end, under 4,000 characters, misses first; you name its time in its first line. No head file, test, record or limit changed; nothing placed, offered or laid."
 
 For this ruling the mail's bound is the lead's (ONE mail, under 4,000 characters), not my 149 words.
+
+## B7219 (2) to (5) by file, no start: the rim's rule on the stills' own film, W3, the list, root, 2:44 PM MT Dec 12 (B7219; item 271)
+
+Item 271 (both papers). (2) Cuts at 8 times committed (17037559, 0b836583); by eye no mark. The first report's rule reads a head file, not a picture; run on the stills' own film db9ba1f1 at the far frame (record b7219_film_db9ba1f1_by_the_marks_rule_far_frame.json 1bab32c0): tick 71 left 0, right 0; tick 100 left 2 (35.6 px), right 1 (1.2 px); far-frame px, not seat px; the seat by this rule NOT READ (my try at the seat's camera by file was 137 rows off the still: a miss, no number from it). Forecast of ONE matching start written, NOT started. (3) triggers.ts line 192: E3.m01 only when not firstNight. (4) the list with picks; my pick (5) rough brows as a read by file of held stills, NOT started. (5) root 1,679 MB; could go: /tmp/w/fs 542, 4 glbs 22, my lists 14; NOTHING REMOVED. Nothing MET.

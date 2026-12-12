@@ -7072,6 +7072,114 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   (B7203 (6): neither). Nothing of my list is left to read.
   Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
+271. Added 2:44 PM MT Dec 12: B7219: the lip's rim by file on the stills' own film; W3; my list; root.
+  By file, no start. Nothing MET.
+  B7219, BY FILE, NO START, no browser, no build. Nothing here
+  is a new read of a page; (4) is from my papers alone.
+  MY MISSES: (a) my first try at the seat's camera by file
+  (eye 0, 1.2, 0.9, level, fov 70) put his mouth's ends at row
+  535; the stills show them near row 398. That camera is not
+  the stills'; I give NO number from it. The page's own eye at
+  my stills: NOT READ. (b) the first report's rule reads a head
+  FILE, not a picture: no px by it can be had from a still.
+  (c) my note "the same dots on raw ecafd11e" was loose: his
+  raw reads 4 (23.5 px) at tick 71 and 0 at tick 100.
+  (2) THE LIP'S RIM. Cuts at 8 times (60 by 50 px each end,
+  nearest px): b7219_mouth_ends_x8.film.E3.04.t71.png 17037559,
+  ...t100.png 0b836583. My eye: no pale or see-through mark at
+  either end at either moment; the mouth's dark ends in steps
+  of 1 to 2 px at each end. An eye's read, not a measure.
+  THE RULE (first report, B6056, NOT_MET.md): in the far
+  frame's box 420,330 to 740,420, skin triangles back to the
+  eye AND first on the eye's line through their middle.
+  First report: path b6056/film_1b847a62_fitted_fs1e.json;
+  build 1b847a62; tier film; preset NONE (files, no page);
+  pose the far frame (eye 0, 1.25, 0.898; 13.3 degrees;
+  1280x720; the head's place as the second mouth stated it);
+  moment E3.04 ticks 71, 100 by stated weights. It read: tick
+  71 left 3 (25.6 px), right 0; tick 100 left 3 (32.2 px),
+  right 1 (1.2 px). No draw was made.
+  My stills: path /dev/shm/s1/b7203 (efd0c78c, 0a09f52b);
+  build db9ba1f1; tier film; preset night.later seed 3; pose
+  the seat's own eye, fov 70, 1920x1080; moment E3.04 ticks
+  71, 100 (the night's 83, 112).
+  SAME tier and moment; OTHER build and OTHER pose.
+  The same rule, same tool 6b52662d, same given 567b4520, on
+  the stills' OWN file db9ba1f1, 2:41 PM, exit 0, 4.9 s:
+  b7219_film_db9ba1f1_by_the_marks_rule_far_frame.json
+  1bab32c0: rest left 0, right 1 (1.0 px); tick 71 left 0,
+  right 0; tick 100 left 2 (35.6 px; next facing skin 0.26 to
+  4.81 mm behind), right 1 (1.2 px; 0.5 mm). Far-frame px, NOT
+  seat px. At the seat by this rule: NOT READ.
+  ONE START THAT WOULD MATCH (NOT started; needs a ruling):
+  film, night.later seed 3, ticks 83 and 112, the far frame by
+  setCamera(place, aim, 13.3) (api.ts line 811 takes it),
+  1280x720, two stills under /dev/shm. Forecast: M1 exit 0 in
+  150 to 300 s; M2 memory taken 2,400 to 2,800 MB, least
+  available not under 1,600; M3 root falls by 6 MB at most;
+  M4 the page answers db9ba1f1; M5 tick 100: a mark of 20 to
+  50 px by the picture's left end near px 451, 366; M6 tick
+  71: none; M7 the right end: none seen at either tick. The
+  tool needs one new argument (a camera); src unchanged.
+  (3) WHY W3 FELL. src/talk/triggers.ts line 192: E3.m01 (the
+  moment of E3.04) runs at night.start only if NOT firstNight
+  and NOT lastNightBust; firstNight is nightNumber 1
+  (engine.ts lines 279, 1122: nightsPlayed + 1). presets.ts
+  lines 70 to 75: night.later carries nightsPlayed 3;
+  night.first carries no memory (0).
+  A seed sets the cards and the draws, not the memory: seeds 2
+  and 5 were walked on night.first, where line 191 (E1.m01)
+  runs in its place, on any seed.
+  (4) MY LIST, worst first at the seat by my papers. Nothing
+  of it is SEEN at the seat's size by any paper I hold.
+  - (1) laugh's shaded normal: the trial's make changes 17,255,
+    19,463, 16,323 rough px over 8 Lum (item 259); by eye no
+    harm in six stills; film NOT READ. A make, new head files
+    (first builder's). CLOSE (make not offered).
+  - (3) rough lids: dark px by my eye box, rough to film: 25
+    to 31, 79 to 71, 26 to 34, 57 to 62 (item 263). Film
+    bytes; first builder's. CLOSE.
+  - (4) rough hairline: mean 1.49 and 1.44 px; over 4 px in
+    15 of 161 and 14 of 155 columns (item 265). A build of
+    QH5 or QH6; first builder's. CLOSE.
+  - (8) lip's rim: as (2). New film bytes; first builder's.
+    LEAVE: stands found at 13.3 degrees, not seen at the seat.
+  - (10) area 0 and length 0: 0 px at fov 70. CLOSE.
+  - (5) rough brows, 3,913 points over 3 mm: NO seat measure
+    held (986 and 603 px at 26.3 degrees, not fov 70). A
+    build; first builder's. NEXT, as a read alone.
+  - (6) rough ears, 251 and 59 points: NO seat measure held.
+    LEAVE.
+  - (7) row 1, 0.874, 0.857, 0.831 against 0.9: NO seat
+    measure held. u1 closed. LEAVE.
+  - (9) film brows, film ears: NO seat measure held. The
+    lead's: neither (B7203 (6)). LEAVE.
+  - (2) the record's way: summed (item 256); no fault. CLOSE.
+  MY PICK: (5), a read by file, no start, no browser: the brow
+  edges, rough against film, on the four stills I hold of seed
+  2, ticks 21644 and 21659 (cfb21186, a4428364 and their pair),
+  as the hairline was read. Forecast: R1 under 20 s; R2 root
+  falls by 1 MB at most; R3 mean of size under 3 px at both
+  ticks; R4 over 4 px in under 30 of 100 columns; R5 by eye at
+  1430x804 I cannot tell the tiers' brows apart. NOT started.
+  (5) ROOT, 1,679 MB free at 2:44 PM (yours 1,680). What could
+  go with no loss of record, by my list of 217,497 objects on
+  origin (B7200): /tmp/w/fs 542 MB (my worktree, clean, its
+  commit c72fe573a on origin); 4 glbs under /tmp/b7157 22 MB
+  (the closed make's two; two copies of the join's files);
+  my lists /tmp/pushed_objs.txt, shm_*, mv_* 14 MB. Sum 578.
+  NOT MINE to say, clean and on origin: /tmp/w/mi 504 MB.
+  NOT without loss (files not on origin): /tmp/rr 757 MB,
+  /home/user/keep_h1b 470, /tmp/tripo 375 (Brandon's file),
+  /tmp/rr_u2 79, /tmp/y1rr 33, stills under /tmp/b7157 and
+  /tmp/b7171 46; /tmp/w/j2 471 (its commit 3ee7ed375 is on no
+  branch of origin). The pack of 1,107 MB stays (B7203 (3)).
+  Caches (come back by a download): ~/.npm 169, tsx 16.
+  NOTHING REMOVED. New on /dev/shm: s1/b7219, 8 MB (a copy
+  of 1b847a62 from its blob 2ece119d, the cuts, the trial).
+  No head file, test, record or limit changed; nothing placed,
+  offered or laid. Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
