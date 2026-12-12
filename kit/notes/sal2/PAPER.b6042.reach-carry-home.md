@@ -4906,6 +4906,167 @@ tests/scene.sal.* and tests/world.sal.* (104 files): NOT RUN on a2d474ec and NOT
 head on night 27: NOT PRINTED (UNKNOWN). The split of the step at age 0: NOT DONE (L at -4 is not in the print). The way that paces the look: not
 opened; nothing sent to the faces' owner. No third build, no page, nothing mended.
 
+## 62. B6681: THE THIRD TRIAL (THE SHARE'S PITCH SOLVED WHERE IT WAS SUMMED) BY UNIT READ ON NINE NIGHTS; THE 105 TEST FILES ON IT (written Dec 11, 2026, 7:39 PM MT; 62.4 to 62.8 added 9:20 PM MT as the files ended)
+
+Labels as in section 60. STATED (the lead, B6681): the lead calls nothing MET. (1) The 2.0 deg a whole step is read on the fall itself, the head to the
+room, the look included. By it trial 2 is inside 2.0 on every whole step of night 27 and on all of night 14 but +52 to +64; those four stay NOT MET by
+the letter, read the same on the standing build, are not laid to the trial, and go on the found list as the head's rise on the way back, on both builds,
+not mended; the lean is not slowed or capped for them; the way that paces the look stays unopened. (4) The lead has looked at night 14's strip and sees
+the pale patches in the last cell of the standing row and of trial 2's row and none in trial 1's; night 27's strip not yet looked at. (5) Neither trial
+is named for a join.
+
+### 62.0 Misses first
+
+1. Not forecast: on four of the seven other nights the head's fall changes by more than 2.0 deg a whole step on the third trial (MEASURED, the plain
+   difference of the falls). On the way in, nights 21, 28, 29: +11.36 / +11.37 / +11.41 deg at +12, +6.93 / +6.93 / +6.77 at +16, +2.78 / +3.02 / +3.02
+   at +24: his head is up when the part begins (the fall 6.42 deg at age 0 on night 21), the lean carries it down (0, 1.06, 16.99, 25.00 deg at +4 to
+   +16) and the share is nil because the fall is under 30.0. On the way back, night 16: -8.37, -6.43, -3.47, -2.29, -2.67 deg at +48 to +64, and -2.12
+   at +84 with the lean at 0. Nights 21 and 29: -3.58 / -3.64 at +88, the lean at 0. Whether the standing build and trial 2 read the same there:
+   UNKNOWN by print (no print of them on those nights); RECKONED the same, since the trials differ from the standing build only where the share acts.
+2. The trial's tree holds 105 test files named tests/scene.sal.* and tests/world.sal.*, not 104: tests/scene.sal.keys-part.test.ts is the one more.
+   My 5,800 s of section 61.4 becomes about 6,200 s.
+3. The edit is 8 lines for 3 (6 of code, 2 of comment), where section 61.1 said about five.
+4. "Nine nights at the most" I read as nine in all: 14, 27, 11, 16, 26, 21, 28, 13, 29. Nights 12, 7, 3: NOT READ.
+
+### 62.1 The third trial (MEASURED: git diff --stat a2d474ec ff957454)
+
+agent/sal2-lean-solved-trial, ff957454686567ddbf83111f9e5aa52ea206f56a, cut from a2d474ec; src/scenes/sal/built/man.ts alone: 1 file changed, 8 insertions(+),
+3 deletions(-); keys.ts no line; tsc exit 0 (npx tsc --noEmit). In the share (man.ts 2346 on): b = the head's forward from the body's pose in the
+man's own axes, rolled by face.head.roll; w = the room's up in the man's own axes with face.head.yaw taken off; A = -(w.y b.y + w.z b.z),
+B = w.y b.z - w.z b.y; most = asin((sin 30 deg + w.x b.x) / hypot(A, B)) - atan2(A, B); where face.head.pitch is over it the pitch is set to it,
+held at -20 deg. Bars and forecast pushed before the build (487abdf2). Not offered, not joined, not laid.
+
+### 62.2 Nights 14 and 27 against the bars f1 to f7 (MEASURED; BUILD=ff957454... TAG=trial3 NIGHTS="14 27" bash /dev/shm/b6262/b6647.l.sh; 13 s, 12 s; root 1,714, low 1,700 MB)
+
+| bar | forecast | read |
+|---|---|---|
+| f1. night 27, the fall at +8 to +32 | 29.99 to 30.01 | 30.00 on all seven steps (trial 2: 30.17, 30.13, 30.06, 30.02, 30.01, 30.01, 30.01): held |
+| f2. the most lift | 12.77 (night 27), 12.90 (night 14) | 12.77, 12.90: held |
+| f3. night 27, the fall's largest change | +0.13 at +4, no other over 0.05 | +0.13 at +4, no other over 0.05: held |
+| f4. the head bone's travel against trial 2 | under 0.1 mm | 0.0 mm on every step, both nights: held |
+| f5. night 14, no number moves | the fall and the face's pitch to 0.01 deg | 0.00 on every step: held |
+| f6. the hold's step and distance from the plan's place against trial 2 | to 0.1 mm | the same on every step, both nights (touch 41.1 / 42.8, let-go 33.4 / 32.6 mm): held |
+| f7. the chest's turn and the trunk's pitch against trial 2 | to 0.01 deg | the same on every step, both nights: held |
+
+Night 27's face pitch at +8 to +32: -11.82, -12.77, -10.91, -9.05, -7.38, -7.33, -7.17 deg (forecast -11.83, -12.77, -10.91, -9.05, -7.39, -7.33, -7.17).
+Night 14 at +52 to +64: -8.59, -4.97, -3.48, -4.38 deg, as on both builds before (the found list, B6681 (1)).
+So the reckoned cause of section 61.1 (the pitch laid in the man's own axes on a head turned to a side) is borne out by the read on these two nights;
+the turn itself is still not printed.
+
+### 62.3 Nine nights (MEASURED; prints/b6681/nights.b6681.txt; the seven others: TAG=trial3b NIGHTS="11 16 26 21 28 13 29", 11 to 37 s a night)
+
+| night | the keys' first tick | the fall's most, deg | the most lift, deg (age) | the fall's largest change, deg (age) | changes over 2.0 deg | hold from the plan's place at the touch, mm | at the let-go, mm |
+|---|---|---|---|---|---|---|---|
+| 14 | 29,472 | 30.00 | 12.90 (+12) | -8.59 (+52) | -8.59, -4.97, -3.48, -4.38 at +52 to +64 | 41.1 | 33.4 |
+| 27 | 29,700 | 30.00 | 12.77 (+12) | +0.13 (+4) | none | 42.8 | 32.6 |
+| 11 | 39,824 | 30.00 | 12.90 (+12) | 0.00 | none | 40.9 | 33.1 |
+| 16 | 133,896 | 30.00 | 12.77 (+12) | -8.37 (+48) | -8.37, -6.43, -3.47, -2.29, -2.67 at +48 to +64; -2.12 at +84 | 43.0 | 32.6 |
+| 26 | 26,124 | 30.00 | 5.00 (+16) | 0.00 | none | 30.0 | 31.6 |
+| 21 | 41,012 | 30.00 | 9.49 (+16) | +11.36 (+12) | +11.36 at +12, +6.93 at +16, +2.78 at +24; -3.58 at +88 | 29.5 | 32.3 |
+| 28 | 35,644 | 30.00 | 10.65 (+16) | +11.37 (+12) | +11.37 at +12, +6.93 at +16, +3.02 at +24 | 34.1 | 31.8 |
+| 13 | 52,752 | 30.00 | 5.00 (+16) | 0.00 | none | 29.9 | 32.1 |
+| 29 | 45,664 | 30.00 | 10.65 (+16) | +11.41 (+12) | +11.41 at +12, +6.77 at +16, +3.02 at +24; -3.64 at +88 | 34.7 | 31.5 |
+
+Forecast 5 (a guess) held: the fall's most 30.01 or under and the lift under 20 deg on all seven; the keys' part was found on every night.
+The lean's most is 25.00 deg on all nine. Night 21 by whole step (the way in): the lean 0, 0, 1.06, 16.99, 25.00, 25.00, 25.00 at 0 to +24; the fall
+6.42, 6.42, 7.22, 18.58, 25.51, 27.22, 30.00; the face's pitch -3.58, -3.58, -3.84, -8.41, -9.49, -7.78, -5.00.
+
+### 62.4 B6681 (3), B6723 (5): the 105 files on the third trial (MEASURED: BUILD=ff957454... bash /dev/shm/b6262/b6681.t.sh; 7:37:01 to 9:18:46 PM; one process, a file at a time)
+
+Each file alone: timeout 2400 npx vitest run <file> --reporter=verbose, on ff957454 with keysend.ts of 7ed25e2f laid in the working tree alone and put
+back; 86 unit files, then 19 browser files; the files' seconds sum to 6,099; the longest tests/scene.sal.eye-glint.browser.test.ts, 551 s. Root 1,714
+MB before, low 1,686, 1,702 after (1,712 once the stopped file's temp folder was taken away). Each file's count, by name, in three lists:
+kit/notes/sal2/prints/b6681/lists.b6723.txt (and rows.txt, red.txt).
+
+| list | files | by name |
+|---|---|---|
+| exit 0 | 96 | in the print; 5 of them hold rows marked expected fail by earlier rulings (none added) |
+| red by a row | 8 | scene.sal.idle-sipcut (4 failed, 2 passed), scene.sal.keys-part (22 failed, 6 passed), scene.sal.lip-rim (1 failed, 5 passed), scene.sal.rough-lid-dots-and-crease (2 failed, 1 passed), scene.sal.b2701-iris-lower-arc.browser (2 failed of 2), scene.sal.lid-rim.browser (1 failed of 1), scene.sal.lower-lip-step.browser (1 failed of 1), world.sal.bodymask (1 failed, 3 passed) |
+| not read in the run | 1 | scene.sal.serve: exit 143 after 3 s at 8:21:05 PM, no row read; its second run, alone, the same command, 9:19 PM: 10 passed of 10, 48 s, exit 0 |
+
+The 34 red rows beside last night's prints on c2ad106d (B6075c, 104 files; keys-part: B6070b): every one was red there by the same name; 31 carry
+the same line to the letter; 2 are keys-part's (h) on night 7, which differ in the eighth decimal (0.2185486750765382 m there, 0.21854866124886 m
+here); 1 is world.sal.bodymask's, whose line holds the tree's sha256 of man.ts (another on each build). Rows red now and green there: 0. Rows green
+now and red there: 0. Files whose count differs from last night's: none but serve's first run (not read). Row (i) is green on nights 3 and 7 alone
+(keys-part holds row (i) for no other night).
+MISS: no file was forecast before the run; the four red browser files were forecast late (8:21 PM), after four unit files had shown red.
+WHAT THE RUN SAYS AND DOES NOT SAY: it says the third trial reads these 105 files as c2ad106d read them last night, row for row (serve by its second
+run). It does not say how a2d474ec or the standing build d13ae142 read them: neither was run on these files (UNKNOWN by run); so it does not show that
+the trial turned no row against its own base, only that no row differs from the one whole print I hold. It reads no row of the head's fall, of the
+share or of the 2.0 deg a whole step: no file of the 105 bars them; those stand by the unit read of 62.2 and 62.3 alone.
+
+### 62.5 The stopped file, the root, the two old waits (B6723 (3), B6726)
+
+- scene.sal.serve was stopped by signal 15 from outside my runner (no STOPPED mark; root 1,704 MB then). Who sent it: UNKNOWN. One read at 8:26 PM
+  (ps, dmesg, journalctl): no vitest, Chromium or vite but my own; dmesg holds no line of a killed process or of memory run out and its last line is
+  "random: crng reseeded due to virtual machine fork" at 434,334 s of 440,186 s of uptime (about 6:49 PM); no journal files.
+- A MISS of mine at 8:22 PM, set right at 8:27 PM: the root's fall in those seconds was my own run's: the stopped vitest left its temp folder
+  /tmp/O8_RzNMlV4TTNIM2aUBd6 (11 MB, written 8:21:03 to 8:21:05 PM). Taken away at 9:19 PM, by its whole name, as B6726 (3) rules: root 1,702 before,
+  1,712 after.
+- Two old waits of mine of Dec 9 (pids 19776 and 10984; each a loop that greps a state file of mine every 5 s: "END h_trial_film_seat_t124" in
+  /tmp/k/gap/half/state; "DONE" in /tmp/k/cap36/all.fanrow.state) were read again by pid and stopped at 9:19 PM (B6726 (4)); both gone.
+
+### 62.6 B6748 (1): the head drawn paler in the +8 cell (by file and by numbers held; no new draw)
+
+What the rows are at +8 (MEASURED by unit read, section 60's table, night 14 / night 27 the same to 0.4 deg): standing d13ae142: the lean 22.40 deg,
+the head's fall 42.00 deg, the head bone's travel since age 0 about 193 mm (76.2 + 116.5); second trial a2d474ec: the lean 22.40, the fall 30.00, the
+head bone's travel 76.2 + 117.4 (the same place to 0.9 mm); first trial 072b96df: the lean 4.00, the fall 30.00, the travel 15.8 + 14.5 = 30 mm.
+So the two rows that draw pale share the head bone's place and not the head's fall; the row that does not draw pale shares the fall of the second
+trial (30.00) and not the place.
+Where the head is against the lamp (standing, night 14, tick 29,480, MEASURED in the page in B6622, read5.rough.n14.json): the spot "world.light.lamp"
+4.107 stands at 0, 1610, 0 mm, 887 mm from his head bone; the hemisphere "lamp-bounce" at 0, 1000, 0 is 583 mm from it. RECKONED from those two
+distances: the head bone is 939 mm high and 580 mm out from the lamp's own downward line, 671 mm under the bulb, so 40.8 deg off that line.
+By file (config/look.json, lightGroups.lamp; src/world/look.ts 161 to 172; src/world/lights.ts 905 to 906): the live spot's cone is 38 deg from its
+line, softness 0.22, decay 2, pointing straight down. So the head BONE stands 2.8 deg outside the cone's edge at +8 and whatever of the head is
+nearer the table than the bone is inside the edge: RECKONED, not measured on the skin. For the first trial at +8 and for the cells before +8 I hold no
+distance to the lamp: UNKNOWN by number; RECKONED further out, the head bone having travelled 30 mm and not 193.
+That the pale goes with this one spot is MEASURED (section 59.2, standing, night 14, +8): 41 and 40 grid points over 200 as it stands, 0 and 0 with
+the spot alone out, 41 and 42 with the head's normal map off, 0 and 0 in flat part colours.
+Whether the skin's colour clips (MEASURED tonight on the held stills, no draw: python3 /dev/shm/b6723/clip2.py; the band x 400 to 860, y 300 to 480
+of each cell, the hold standing under it; skin-toned = R > G > B and R - B > 30; the band holds his head and whatever else is skin-toned there):
+
+| row | night | skin-toned px lighter than 200 at -8, -4, 0, +4, +8 | of the skin-toned px, red at 255 at -8, -4, 0, +4, +8 | green's most, blue's most at +8 |
+|---|---|---|---|---|
+| standing d13ae142 | 14 | 156, 30, 15, 123, 8,253 | 56, 3, 1, 285, 3,062 | 227, 211 |
+| first trial 072b96df | 14 | 156, 30, 15, 30, 36 | 56, 3, 1, 1, 4 | 225, 215 |
+| second trial a2d474ec | 14 | 156, 30, 15, 123, 6,665 | 56, 3, 1, 285, 5,523 | 231, 224 |
+| standing d13ae142 | 27 | 6, 5, 14, 145, 9,004 | 0, 0, 7, 321, 2,744 | 227, 211 |
+| first trial 072b96df | 27 | 6, 5, 14, 17, 23 | 0, 0, 7, 7, 7 | 225, 215 |
+| second trial a2d474ec | 27 | 6, 5, 14, 145, 7,157 | 0, 0, 7, 321, 5,677 | 231, 218 |
+
+So: the red channel stands at 255 on 2,744 to 5,677 skin-toned pixels of the band at +8 in the standing row and the second trial's row, on 4 and 7 in
+the first trial's row, and on 0 to 321 in the cells before. Green and blue reach 255 in no cell (the most 231 and 224). The renderer has no tone map
+(tone map 0, exposure 1, sRGB; B6622), so a channel over 1 is cut at 255. So: yes, red clips there; green and blue do not; no pixel of the band is at
+250 or over in all three. The mean of R, G, B on the head's mesh points was at most 229 (B6622).
+UNKNOWN: which of the roughness map, the metalness of 1, the mesh's normals or the spot's shadow shapes the patches; the lamp's distance for the first
+trial's row; the count on the head's mesh alone (the band is a box, not the mesh). Not mine to mend: the lamp (src/world/lights.ts, config/look.json)
+and the head's material; what is Sal's scene's is the place the keys' lean carries the head to.
+
+### 62.7 B6748 (2): tests/scene.sal.b707-sip-look.test.ts on ab14c7dc (STATED: the second table's builder's mail of 8:58 PM, by the lead)
+
+By file (MEASURED: git show, git merge-base, git diff --stat; no run):
+- The file is Sal's scene's, and in part mine (7303b7d8, Dec 7, "Sal's scene's second").
+- ab14c7dc is a commit of Dec 9, 11:18 AM, and my top ff16c96a stands on it (git merge-base ff16c96a ab14c7dc gives ab14c7dc). On ab14c7dc line 380 of the
+  file is the row he reads: "the longest list of befores in the three nights is under the most it may hold (16)".
+- That row is not in the file on my top. By the lead's B5479 (1) of Dec 9 it was replaced (commit 14326588, Dec 9, 11:58 PM, the file alone, 129
+  lines in, 27 out; then f2b398c5, Dec 10, 3:16 AM) by "no start the most (16) lets go moves a built man: three nights, each man drawn with the
+  game's list and with no most, wrists, holds and head the same to 0.1 mm on every puppet step (rough)". The file's own comment at lines 372 to 392
+  names his number: "seed 3: 16 at tick 52120, 19 with no most ... The longest lists are printed, not barred."
+- On my own top the row is not red: the file is the same on ff16c96a and on the third trial ff957454 (git diff --stat: nothing), and it read 16
+  passed of 16 on ff957454 tonight (441 s, 7:45 PM) and on c2ad106d last night (435 s). On ff16c96a itself it was not run tonight.
+- The least change, on paper: no test and no limit changes. His branch takes the file as it stands at f2b398c5 with the src it reads
+  (src/scenes/sal/puppet/system.ts, `spanGiven`: one file, 16 lines more on my top than on ab14c7dc); or his base moves from ab14c7dc to a commit that holds
+  14326588 and f2b398c5. As last fetched into my clone (Dec 10, 1:14 PM) origin/main does not hold those two commits; whether it does now: UNKNOWN
+  (not fetched while the run went). Whose the row's cause is: the count that fills Donnie's list is src/scenes/donnie/character.ts (the men's
+  scenes' builder's), by the file's own comment; not changed by me.
+
+### 62.8 NOT DONE, by name (as section 62 is written)
+
+Nights 12, 7, 3 on the third trial: NOT READ (not asked). The standing build d13ae142 on nights 16, 21, 28, 29: forecast pushed (a6d72c6e), the read
+comes after this section (B6726 (5)). The 105 files on a2d474ec and on d13ae142: NOT RUN (not asked). No page, no draw. The third trial is not
+offered, not joined, not laid; nothing is mended.
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -5145,3 +5306,5 @@ ADDED Dec 11 (section 59, B6637): by file, the chest's 2.13 deg in the first tic
 ADDED Dec 11 (section 60, B6647, B6656, B6659): two scratch trials from d13ae142, not offered, not joined. First (072b96df, the lean paced and the share): the head's fall at most 30.00 deg; its largest step -6.41 deg on night 14 (+52), 0.03 on night 27; the lean's own step 2.32 / 2.50 deg at +28 (bar a NOT MET); the hold 39.0 / 41.2 mm from the plan's place at the touch (41.1 / 42.8 on d13ae142). Second (a2d474ec, the share alone, B6659): the hold the same as d13ae142 to 0.1 mm on every whole step; the head's fall at most 30.00 deg on night 14 and 30.17 on night 27 (NOT MET by 0.17 deg, why UNKNOWN); its step NOT MET on night 14 at +52 to +64 (-8.24, -4.70, -3.27, -4.10 deg; the lean coming off and his look's own lift), MET on night 27 (0.16); the lift 12.90 / 12.64 of 20 deg. The lean was not slowed: the first print says slowing does not hold those steps. In the +8 cell the pale patches on his head show on d13ae142 and on the second trial and not on the first (BY EYE, with a crude count). tests/scene.sal.* and tests/world.sal.* NOT RUN on either trial. Nothing mended, no film page, no third build.
 
 ADDED Dec 11 (section 61, B6673): no build, no run. A miss first: section 60's "steps" of the head's fall were the print's field (the pitch part of the head's turn a step); by the change of the fall itself night 14 reads -8.59, -4.97, -3.48, -4.38 deg at +52 to +64 (not -8.24, -4.70, -3.27, -4.10); no row turns. Night 27's 30.17: the share (man.ts 2346 to 2356 of a2d474ec) adds the body's down pitch and the face's pitch as a plain sum, and applyBody lays the pitch in the man's own axes; with the head's forward turned about 10.6 deg to a side (RECKONED, not printed) a lift takes off less than itself; the same turn gives the faces' own 29.86 at age 0. Least change forecast, not built: the pitch solved instead of summed, about five lines for three in man.ts; night 27 would read 30.00, the lift's most 12.77 deg. The fall split in three: with the look's pitch left out, the trunk's part and the share together change by more than 2.0 deg on five whole steps on each night on trial 2 (+4: +7.99; +52 to +64: -7.61, -2.85, -2.16, -5.02 on night 14) and on seven on the standing build. The pale patches show in the +8 cell of the standing row and of trial 2 on both nights and in no other cell (BY EYE). The 104 files on a2d474ec would take about 5,800 s and root allows the start (NOT RUN).
+
+ADDED Dec 11 (section 62, B6681, B6695, B6723, B6726, B6748): the third trial ff957454 (agent/sal2-lean-solved-trial; man.ts alone, 8 lines for 3; the share's pitch solved where it was summed), scratch, not offered, not joined, not laid. By unit read every forecast line held on nights 14 and 27 (night 27's fall 30.00 on every whole step +8 to +32; the hold, the head bone, the chest and the trunk as on the second trial). Found, not forecast, not mended: on nights 21, 28, 29 the head's fall changes by +11.36 to +11.41 deg in one whole step on the way in and on night 16 by -8.37 to -2.29 on the way back, where the bound is 2.0; whether the standing build reads the same is said in section 63 when it is read. The 105 files on the trial: 96 exit 0, 8 red by a row with the same 34 red rows as c2ad106d's print of last night and none other, 1 stopped from outside (signal's sender UNKNOWN) and 10 of 10 on its second run. Row (i) is green on nights 3 and 7 alone. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
