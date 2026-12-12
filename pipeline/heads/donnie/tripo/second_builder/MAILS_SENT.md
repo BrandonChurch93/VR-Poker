@@ -244,3 +244,17 @@ widest speech 690, 514; 26
 By sum, no file, first row equals his (b6635_shaded_normal_by_sum_*.json): with viseme_aa's rows 227.
 Tip dda6dc90e, then this. Next: other visemes by sum. Mail 6:44 PM.
 ```
+
+## Mail to /root, 6:37 PM MT Dec 11, 149 words (to be marked SENT once sent)
+
+```
+6:37 PM MT. Disk 3,077 MB. Tip 4eaa8f6d4.
+RED, NOT FORECAST (YF2): viseme_FF 1 with jawOpen 0.158: scratch 13409779 reads 247 of the lips' box's 799 over 10 degrees off; ecafd11e 226. His reader; his records hold no such face (b6437/b6635_off_by_point_*_at_the_files_weights.json).
+MISSES
+1. Forecasts: 73 of 326 fell, 4 not judged (the (4) paper).
+2. Wrong words 54 to 57, same paper: scratch's JSON grew 3,416 B, not 3,442; signed-byte rows were MEASURED at 3:42 PM, not UNKNOWN; the rough has no viseme_sil; a cause written unread.
+3. Order missed thrice more; no number wrong.
+4. My jawOpen 0.749 beside a viseme: Donnie's 170 line files hold none at half beside a jaw over 0.2504 after the page's scale (my reader, b6635_viseme_and_jaw_weights_*.json; not in his records).
+FOUND, the red's records: at the other 13 the scratch reads 3 to 90 fewer.
+Next: viseme_FF's rise, by point. Mail 7:02 PM.
+```
