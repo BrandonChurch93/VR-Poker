@@ -1,7 +1,9 @@
-// B6822 (3) scratch row file (not offered, not in any test of record):
-//   1. On a real reload of a seated rough page, no WebGL draw is entered between beforeunload and pagehide.
-//   2. After a leave that is called off (synthetic beforeunload with the page staying visible), the page
-//      draws again within 1.2 s with no catch-up jump of the world's clock.
+// B6822 (3) / B6854 scratch row file (not offered, not in any test of record):
+//   Beforeunload Draw Hold (desktop only):
+//   1. On a real reload of a seated desktop rough page (outside an XR session), 0 WebGL draws are entered
+//      between beforeunload and pagehide.
+//   2. After a called-off leave with the desktop page still visible, drawing resumes within 1.2 s with 0
+//      catch-up ticks of the world's clock; active headset sessions are not held by beforeunload (Headset: UNKNOWN).
 import { existsSync, readFileSync, statSync } from "node:fs";
 import { createServer, type Server } from "node:http";
 import { extname, normalize, resolve } from "node:path";
@@ -25,7 +27,7 @@ const MIME: Record<string, string> = {
   ".bin": "application/octet-stream",
 };
 
-describe("B6822 (3) scratch: Beforeunload Draw Hold", () => {
+describe("B6822 (3) / B6854 scratch: Beforeunload Draw Hold (desktop only; active headset sessions not held; Headset: UNKNOWN)", () => {
   let server: Server;
   let browser: Browser;
   let baseUrl = "";
@@ -55,7 +57,7 @@ describe("B6822 (3) scratch: Beforeunload Draw Hold", () => {
     if (server) await new Promise<void>((r) => server.close(() => r()));
   });
 
-  it("on a real reload, no draw is entered between beforeunload and pagehide", async () => {
+  it("on a real reload of a seated desktop rough page (outside an XR session), 0 WebGL draws are entered between beforeunload and pagehide", async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     try {
       await context.addInitScript(() => {
@@ -131,7 +133,7 @@ describe("B6822 (3) scratch: Beforeunload Draw Hold", () => {
     }
   }, 120_000);
 
-  it("after a leave that is called off, the page draws again within 1.2 s with no catch-up jump of the world's clock", async () => {
+  it("after a called-off leave with the desktop page still visible, drawing resumes within 1.2 s with 0 catch-up ticks of the world's clock", async () => {
     const context = await browser.newContext({ viewport: { width: 1280, height: 720 } });
     try {
       await context.addInitScript(() => {
