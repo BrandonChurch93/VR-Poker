@@ -3449,3 +3449,11 @@ and you say which in your next mail."
   B7045 (2) orders, run as THREE starts before and across the
   ruling's coming. OK, OL, OM NOT YET MAILED at this note. No
   start is running. Next item 222; next read ON.
+
+## Note of 8:43 AM MT Dec 12
+
+- Mail of 8:42 AM sent (reads OK, OL, OM, items 219 to 221; that
+  B7045 (2) was run as three starts before the ruling came; the
+  guard: none differs). Next mail 9:05 AM at the latest. No
+  start is running. Tally 784 cells, 181 not held, 5 not judged.
+  Next item 222; next read ON.

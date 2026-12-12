@@ -921,3 +921,5 @@ Sound, cue: film 3.431, 4.171, 3.804; rough 4.257, 5.796, 5.232.
 Guard: none differs. None picked.
 Why: NOT READ. Nothing MET. Items 219 to 221.
 Next: forecast, one start. Mail 9:05 AM.
+
+SENT 8:42 AM MT Dec 12 (the words above, 149 by wc -w).
