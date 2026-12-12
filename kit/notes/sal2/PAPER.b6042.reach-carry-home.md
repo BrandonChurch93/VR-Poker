@@ -6368,6 +6368,55 @@ The bake (MEASURED: bash /dev/shm/b7071/b.sh): exit 0, 2 s inside 120; root 2,18
 ### 82.6 What stands on paper for the vote (81.5), with these two reads
 Line 1 stands: the one triangle of point 1,599 to "none" takes the stray corner out and nothing else from -x. It changes neither number that matters here: the wing's own point is under the vest by 23.35 mm at the full weight with or without it. Line 2 gains its answer: the 22 are the bake's own of Dec 7, left behind by the cap; the script of record does not make them. Line 3 stands. Nothing granted, no script changed.
 
+## 83. B7081: THE 22 ARE NOT DRAWN; WHAT IN THE CARRY MAKES THE 17 EDGES; THE WEIGHTS AGAINST MY CHECKS (written 10:28 AM MT, Dec 12; root 2179 MB)
+
+Said first at 0aaae4f6; a slip said and the reader mended at 18765fd9 before the second run. Python reads of the committed files alone (MEASURED: bash /dev/shm/b7081/q.sh 1, then q.sh 3): exit 0, 2 s and 1 s inside 120; root 2,179 before, lowest 2,179, after 2,179. No page, no build, no test run, no bake, no body file written.
+SLIP: the first run, asked as mode 1, made mode 3 (the library's head overwrote the mode): (3)'s read ran before (1)'s, against the lead's order. By my own bar its lines were not said (python carried 158 points where the bake printed 150: my gate took red OR green under the line, the trial asks both). Mended in two lines, pushed, then mode 1 and mode 3 again. The 17 edges' lines of the two runs are the same (diff: none). The first print is kept.
+
+### 83.1 (1) The 22 points: drawn or not
+- Rough: NOT DRAWN, by file. None of the 22 is a corner of any triangle of sal_body's index (0 of 22; 0 triangles). No step of their move can bring them before the seat's eye.
+- Film: there are none. sal_shirt has 4,399 points moved sideways, every one the wing's turn from where it rests (0.00 mm apart); sal_tie moves none sideways.
+- Beside it, MEASURED by the same read: of rough sal_body's 7,601 points 4,194 are in no triangle. Of the 821 and 842 turned wing points, 175 and 189 are in a triangle. So my counts of "wings' corners under the vest" on rough (sections 79 to 82: 60, 111, 335, 381, 299 of 1,685) count points drawn and not drawn alike; how many of them are drawn: NOT READ. The wing's own points (6,204 and 7,255) and the stray corner (1,599) are corners of triangles.
+
+### 83.2 (2) Not started
+It was tied to (1) reading the 22 in sight on either tier. They are not drawn on rough and not there on film.
+
+### 83.3 (3) The carry: what in it makes the 17 edges
+By file (prints/b7071/trial.b7071.mts.txt, the trial's block): each dark still point takes its own weight by its own distance to the turned wing: whole within 20 mm, running out to nothing at 50 mm. Nothing holds the two ends of an edge to one weight.
+The carry made again in python from the committed file gives the bake's and the read's own numbers (150 carried, 99 whole, the most 55.47 mm; 1,619 active, 17 over, 3.976x at 4804-4805), so the lines below are the trial's.
+- 6 of the 17 are edges of 3.00 mm at rest between two carried points on one side, whose weights differ by 0.08 to 0.13 (their distances to the wing differ by 2.8 to 3.0 mm, in the run-out's steep part): 2.543x to 3.976x. These are the six worst.
+- 11 are edges of 40.71 to 61.98 mm at rest, longer than the run-out's 30 mm: one end at weight 0.58 to 1.00, the other at 0.00 to 0.03 (5 of them) or still, 50 mm or more from the wing (6 of them): 1.506x to 1.775x.
+- None lies across the middle line. So it is the run-out by each point's own distance, on a vest whose faces are either 3 mm slivers or 40 to 62 mm across.
+ON PAPER, RECKONED BY PYTHON, no bake: three changes.
+| the change | carried points | active edges | over 1.5x | worst | the most a point moves |
+|---|---|---|---|---|---|
+| the trial as it is | 150 | 1,619 | 17 | 3.976x | 55.47 mm |
+| A: one side for each joined piece, each point's own weight | 150 | 1,619 | 17 | 3.976x | 55.47 mm |
+| B: each joined piece whole, at the weight of its point nearest the wing | 237 | 1,778 | 0 | 1.070x | 221.93 mm |
+| C: each joined piece whole, at the weight of its point farthest from the wing; none if a point of it lies outside the carry's 50 mm | 121 | 1,540 | 0 | 1.070x | 55.47 mm |
+- The smallest change that leaves 0 over 1.5x is C: one line in place of the per-point weight. It leaves 0 because a piece turned whole stretches no edge of its own and no edge joins two pieces.
+- What C costs, by the same numbers: it moves 20 edges where the trial moved 99 (1,540 - 1,520 against 1,619 - 1,520). The vest's 40 to 62 mm faces beside the wing do not lie whole within 50 mm, so C leaves them still. Whether the wing's point is then under the vest: NOT READ; I expect it stays under.
+- B also leaves 0 but moves a point 221.93 mm: not put forward.
+- So by these numbers the carry, as a way, does not lift rough's vest off the wing without either tearing or dragging; said as RECKONED, no bake made.
+
+### 83.4 (4) The collar's weights read, against each check of mine (cells by my reader's numbers alone, no page; each cell is the worse of the two pose groups)
+| check | tier | 0 | 0.25 | 0.5 | 0.75 | 1 |
+|---|---|---|---|---|---|---|
+| jaw clear of the collar, 0 mm or more | rough | NOT MET -10.34 | NOT MET -7.82 | NOT MET -0.94 | MET 4.60 | MET 8.62 |
+| jaw clear of the collar | film | NOT MET -11.30 | NOT MET -7.20 | NOT MET -5.22 | MET 0.28 | MET 4.44 |
+| jaw clear of the tie, 0 mm or more | rough | NOT MET -4.93 | MET 0.65 | MET 9.29 | MET 17.98 | MET 26.57 |
+| jaw clear of the tie | film | NOT MET -9.09 | NOT MET -5.51 | MET 1.76 | MET 10.13 | MET 17.57 |
+| the wing's own point not under the vest | rough | MET | MET | NOT MET 6.73, 5.50 | NOT MET 14.62, 13.37 | NOT MET 23.17, 23.35 |
+| the wing's own point not under the vest | film | MET | MET | NOT MET 8.68, 7.59 | MET | MET |
+| edges 1.5x or under | rough | NOT READ | NOT READ | NOT READ | NOT READ | MET 1.070x |
+| edges 1.5x or under | film | NOT READ | NOT READ | NOT READ | NOT READ | MET 1.011x |
+THE ONE WEIGHT I WOULD PROPOSE: none. On film the weight of record (1) holds every check read, and 0.75 holds them with 0.28 mm at the jaw where 1 has 4.44: no gain. On rough no weight holds them all: the jaw asks 0.75 or more, the wing's point asks 0.25 or less. That is the shape's, not the weight's. How any of it is drawn: UNKNOWN, no page.
+
+### 83.5 Forecast against result
+- Seconds 1 to 10: hit (2, 1). Root's low within 2 MB: hit, 0.
+- (1) none of the 22 in a triangle: hit. Film none: hit.
+- (3) the python carry gives the trial's numbers: MISS on the first run (158, 105), hit on the second (150, 99; the edges on both). The four worst across the middle line: MISS, they lie on one side with two weights. (A) fewer than 17: MISS, 17. (B) and (C) 0 over, 1.070x: hit. (B) 150 to 300 points: hit, 237. (C) fewer than 150: hit, 121.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6649,3 +6698,5 @@ ADDED Dec 12 (section 80, B7054): root made (90 scripts and notes pushed, then 3
 ADDED Dec 12 (section 81, B7062): two reads by file. (i) Today's script does not bake the same rough points the committed file carries: 22 light points on +x at y 1,009.0 mm move in the file alone (not the rule's turn; the file was last written by the cap's making, Dec 9); all 3,826 others are the same to 0.001 mm; so the trial's rough copy differed by 22 left still as well as 150 carried, and whether its 17 edges over 1.5x are the carry's or the rebake's is NOT READ. (ii) The corner I named the tip at -x (point 1,599, 96.87 mm) is a corner of one stray triangle, 92.38 mm from the film's wing; the wing's own point at -x (7,255) moves 67.18 mm as +x; every number of mine for the tip at -x under the vest was the stray corner's. The trial's two copies removed by name; root 2,180 MB.
 
 ADDED Dec 12 (section 82, B7071): (c) the 22 points are cap points the yield's bake of Dec 7 turned with the left wing at 1,045 mm; the cap's making took their rest 36 mm down and left the move (their moves are the rule's turn from 36 mm higher to 0.00 mm). (b) The wing's own point at -x on rough (7,255) goes under the vest 5.50, 13.37, 23.35 mm at weights 0.5, 0.75, 1, as +x (6.73, 14.62, 23.17). (a) All 17 edges over 1.5x on the trial's copy are the carry's (11 between two carried points, 6 between a carried and a still one); none touches the 22; the script of record alone would read 0 over, 1.070x. The copies removed by name; root 2,180 MB.
+
+ADDED Dec 12 (section 83, B7081): (1) the 22 points are not drawn on rough (corners of no triangle) and not there on film; 4,194 of rough sal_body's 7,601 points are in no triangle, so my counts of wing corners under the vest on rough count drawn and undrawn alike. (2) not started. (3) The 17 edges come of each point's own weight in the run-out: 6 slivers of 3.00 mm with weights 0.08 to 0.13 apart, 11 faces of 41 to 62 mm spanning the whole run-out. RECKONED BY PYTHON, no bake: turning each joined piece whole at its farthest point's weight leaves 0 over (1.070x) but moves 20 edges where the trial moved 99. (4) No weight proposed: on rough the jaw asks 0.75 or more and the wing's point 0.25 or less.

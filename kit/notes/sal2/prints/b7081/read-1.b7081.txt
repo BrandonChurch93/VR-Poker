@@ -1,0 +1,5 @@
+K7081 1 ROUGH sal_body: 7601 points, 2646 triangles; points in no triangle 4194; the 22 told (moved, not a wing's turn from here, the wing's turn from 36 mm higher): 22; of them in a triangle 0; triangles with a corner among them 0 (their area at rest: 0.00 mm2 in sum; at the full weight 0.00 mm2)
+K7081 1 ROUGH beside them: light points at their level (1,009.0 mm) 184, of them in a triangle 119; turned wing points +x 821 (in a triangle 175), -x 842 (in a triangle 189); moved points in all 3848, in a triangle 951
+K7081 1 FILM sal_shirt: 8557 points, moved 5247, moved sideways 4399; of those not a wing's turn from where they rest 0 (most apart 0.00 mm); points on the level 1,009.0 or 1,045.0 mm 18, of them moved 16
+K7081 1 FILM sal_tie: 1788 points, moved 1551, moved sideways 0; of those not a wing's turn from where they rest 0 (most apart 0 mm); points on the level 1,009.0 or 1,045.0 mm 0, of them moved 0
+K7081 1 SECONDS 0.2
