@@ -9255,3 +9255,20 @@ bytes are sums no file format carries; no plan of a mend.
 NC1 to NC4 HELD. Read against his records: none holds these.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 587 cells, 130 not held, 5 not judged.
+
+### Forecast ND, written 2:23 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+a89c3747e (shapes whose rows stand together), unchanged; run
+script /dev/shm/s1/nd.sh. NO head file made, no draw. Set: rows
+on the 13 shapes first in the order of frames (the set counted
+under the 90,224 B room; not picked, not offered).
+
+- ND1 (a CHECK against read MP's record): the 13's further-off
+  point-frames sum to 385,130.
+- ND2 (a GUESS): after jawOpen, a mouthFrown shape stands with a
+  row at the most further-off point-frames.
+- ND3 (a GUESS): the two with the most further off is jawOpen
+  with a mouthFrown shape.
+No cause supposed.
