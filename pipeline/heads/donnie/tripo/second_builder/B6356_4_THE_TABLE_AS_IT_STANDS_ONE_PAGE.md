@@ -1626,6 +1626,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   reader. Film NOT FITTED. Why: NOT READ. Nothing MET.
 - Tally: 491 cells, 116 not held, 4 not judged.
 
+148. Added 11:48 PM MT: LM, a read of my LK record by a committed reader
+  (8a4c01bd3; out b6437/b6776_shapes_that_stand_in_the_listed_
+  frames_over_10_under_every_shape_rows_film_ecafd11e_join_
+  0743e0b4e.json): LM1, LM2, LM3 held. Item 147's counts by my own
+  line read the same on it (1,259; 1,036; 1,027; 124). Of the 124
+  frames over 10 that hold neither the frown pair nor the noseSneer
+  pair: 124 hold a viseme (viseme_U in 100), 119 the smile pair; in
+  none is the mean with rows over the mean with no rows. Film NOT
+  FITTED. Why: NOT READ. Nothing MET.
+- Tally: 494 cells, 116 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

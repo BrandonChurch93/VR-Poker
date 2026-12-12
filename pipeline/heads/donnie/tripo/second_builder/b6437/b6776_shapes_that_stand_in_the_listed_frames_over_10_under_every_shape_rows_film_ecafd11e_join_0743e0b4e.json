@@ -1,0 +1,207 @@
+{
+ "tool": "shapes_that_stand_in_the_listed_frames_over_a_mean_off_by_record.py",
+ "firstLine": "A READ OF A RECORD; no head file opened or made; it calls nothing MET",
+ "record": "b6776_the_1300_frames_with_the_greatest_mean_off_by_sum_the_nine_against_a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.json",
+ "recordSha256": "c545b74e5b7e790e5c2e4ad5f08ba1c7693b5378e749fea0b3444b29aa87f335",
+ "headSha256OfTheRecord": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "over": 10.0,
+ "framesListed": 1300,
+ "theListReachesBelowOver": true,
+ "theRecordsOwnCountOver10": 1260,
+ "listedFramesOver": 1259,
+ "inTheNamedLineFiles": 1036,
+ "elsewhere": 223,
+ "otherLineFiles": 47,
+ "theOtherLineFilesWithTheMost": [
+  [
+   "C8.01",
+   33
+  ],
+  [
+   "H1.17",
+   26
+  ],
+  [
+   "A9.33",
+   19
+  ],
+  [
+   "E4.06",
+   18
+  ],
+  [
+   "G3.07",
+   15
+  ],
+  [
+   "C5.02",
+   10
+  ],
+  [
+   "B13.02",
+   8
+  ],
+  [
+   "G3.22",
+   7
+  ],
+  [
+   "D2.01",
+   7
+  ],
+  [
+   "E1.10",
+   6
+  ]
+ ],
+ "pairOne": [
+  "mouthFrownLeft",
+  "mouthFrownRight"
+ ],
+ "pairTwo": [
+  "noseSneerLeft",
+  "noseSneerRight"
+ ],
+ "holdBothPairs": 1027,
+ "holdPairOneAlone": 106,
+ "holdPairTwoAlone": 2,
+ "holdNeither": 124,
+ "ofTheFramesThatHoldNeither": {
+  "withAViseme": 124,
+  "withAMouthSmileShape": 119,
+  "meanOffSecondOverMeanOffNoRows": 0,
+  "lineFiles": 28,
+  "shapesByFramesTheyStandIn": [
+   {
+    "shape": "jawOpen",
+    "frames": 124,
+    "meanByteThere": 43.6
+   },
+   {
+    "shape": "browInnerUp",
+    "frames": 122,
+    "meanByteThere": 98.1
+   },
+   {
+    "shape": "browOuterUpLeft",
+    "frames": 122,
+    "meanByteThere": 101.5
+   },
+   {
+    "shape": "browOuterUpRight",
+    "frames": 122,
+    "meanByteThere": 101.5
+   },
+   {
+    "shape": "eyeSquintLeft",
+    "frames": 119,
+    "meanByteThere": 26.0
+   },
+   {
+    "shape": "eyeSquintRight",
+    "frames": 119,
+    "meanByteThere": 26.0
+   },
+   {
+    "shape": "mouthSmileLeft",
+    "frames": 119,
+    "meanByteThere": 103.2
+   },
+   {
+    "shape": "mouthSmileRight",
+    "frames": 119,
+    "meanByteThere": 103.2
+   },
+   {
+    "shape": "cheekSquintLeft",
+    "frames": 119,
+    "meanByteThere": 90.1
+   },
+   {
+    "shape": "cheekSquintRight",
+    "frames": 119,
+    "meanByteThere": 90.1
+   },
+   {
+    "shape": "viseme_U",
+    "frames": 100,
+    "meanByteThere": 130.3
+   },
+   {
+    "shape": "eyeWideLeft",
+    "frames": 52,
+    "meanByteThere": 43.2
+   },
+   {
+    "shape": "eyeWideRight",
+    "frames": 52,
+    "meanByteThere": 43.2
+   },
+   {
+    "shape": "viseme_aa",
+    "frames": 36,
+    "meanByteThere": 93.7
+   },
+   {
+    "shape": "viseme_O",
+    "frames": 28,
+    "meanByteThere": 102.5
+   },
+   {
+    "shape": "viseme_I",
+    "frames": 27,
+    "meanByteThere": 80.0
+   },
+   {
+    "shape": "viseme_PP",
+    "frames": 15,
+    "meanByteThere": 83.0
+   },
+   {
+    "shape": "viseme_kk",
+    "frames": 8,
+    "meanByteThere": 45.9
+   },
+   {
+    "shape": "viseme_nn",
+    "frames": 7,
+    "meanByteThere": 43.9
+   },
+   {
+    "shape": "viseme_SS",
+    "frames": 6,
+    "meanByteThere": 57.2
+   },
+   {
+    "shape": "viseme_RR",
+    "frames": 5,
+    "meanByteThere": 141.4
+   },
+   {
+    "shape": "viseme_E",
+    "frames": 5,
+    "meanByteThere": 68.4
+   },
+   {
+    "shape": "viseme_CH",
+    "frames": 4,
+    "meanByteThere": 174.0
+   },
+   {
+    "shape": "viseme_FF",
+    "frames": 3,
+    "meanByteThere": 45.0
+   },
+   {
+    "shape": "mouthPressLeft",
+    "frames": 1,
+    "meanByteThere": 3.0
+   },
+   {
+    "shape": "mouthPressRight",
+    "frames": 1,
+    "meanByteThere": 2.0
+   }
+  ]
+ }
+}

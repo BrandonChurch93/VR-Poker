@@ -7545,3 +7545,27 @@ on a committed reader.
   a viseme.
 - LM3 (a GUESS): over half of the 124 hold a mouthSmile shape.
 No cause supposed.
+
+### Read LM, run 11:47 PM MT, written 11:48 PM MT
+
+MEASURED by my new reader of a record (8a4c01bd3, committed before
+the run) on my LK record; out b6437/b6776_shapes_that_stand_in_
+the_listed_frames_over_10_under_every_shape_rows_film_ecafd11e_
+join_0743e0b4e.json. No head file opened or made. The record
+under it is of film ecafd11e, NOT FITTED, by sum. Read against his
+records: none holds these frames.
+
+- LM1 HELD: 1,259 listed frames over 10 (the record's own count
+  1,260; the list reaches below 10); 1,036 in the seven line
+  files, 223 in 47 others; 1,027 hold the frown pair and the
+  noseSneer pair, 106 the frown pair alone, 2 the noseSneer pair
+  alone, 124 neither. LK's counts now stand on a committed reader.
+- LM2 HELD: all 124 that hold neither pair hold a viseme.
+- LM3 HELD: 119 of the 124 hold a mouthSmile shape.
+- Of the 124 (in 28 line files): jawOpen stands in 124 (mean byte
+  43.6), the brows' three up shapes in 122, the smile pair in 119
+  (103.2), the cheekSquint pair in 119 (90.1), viseme_U in 100
+  (130.3). In none of the 124 is the mean under every-shape rows
+  over the frame's mean with no rows.
+- Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 494 cells, 116 not held, 4 not judged.
