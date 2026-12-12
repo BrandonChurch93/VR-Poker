@@ -1,0 +1,16 @@
+b7191.words.txt: the words and the forecast for the read of B7191 (4), pushed before the read. No start.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE READ: python3 -B /tmp/l99/c258.py 30 c258a list, then python3 -B /tmp/l99/c258.py 30 c258b read <the name of Donnie's approved face picture>.
+What it does: lists the names of references/approved (opened for reading alone); copies the ONE picture to /tmp/a7191; checks the copy's sha against the MANIFEST's line; repeats the lead's three counts on the copy as a control; finds the two mouth corners two ways (my rule on the dark band's tips; the middles of the lead's two corner boxes); brings a cut round the mouth to my still's mouth width of 150.0 px; counts the px under Lum 40 in my check's two boxes of 10 by 6 px, and again with the corner moved by up to 3 px each way.
+B6982 (3) said the approved picture stays unopened by me; B7191 (4) grants this one read; said to the lead in Mail 571 before the read. No px of the picture goes into a print, a commit or a mail: counts and the darkest Lum alone. No picture is written, drawn, sent or attached.
+
+FORECAST:
+1. The lead's counts repeat on the copy within a few px (3,122, 1,212, 68; 319 and 155; 290 and 121) if my Lum is the lead's.
+2. Both corner boxes read over 0: 5 to 25 dark px of 60 in each. So the approved picture reads red by my check's rule.
+3. Among the 49 places of each corner, fewer than 10 read 0.
+WHAT WOULD MAKE IT FALL: a box that reads 0 at its own place says the dark band ends short of the corner at this width.
+It differs from my check in one thing: my check counts dark px of the mouth's piece alone; here every px of the box counts, an upper count.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
