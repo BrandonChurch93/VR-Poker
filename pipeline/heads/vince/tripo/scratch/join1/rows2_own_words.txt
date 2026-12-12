@@ -1,0 +1,27 @@
+rows2_own_words.txt -- THE WORDS AND THE FORECAST of ONE SUM BY FILE granted by the lead's B6896 (2): rows 596 and 665 of
+tests/faces.head.vince.test.ts on THE FACES' OWN RISE, for a stick whose outer end is drawn back 4.11 to 8.22 mm. Clock read
+2:12:33 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool (rows2_own.py) exists.
+No make, no draw, no test run.
+WHAT WAS READ FOR IT (B6896 (1)): the name LAUGH_MIX_BY_MAN.Vince alone, lines 851 to 890 of /tmp/vh/game/src/faces/live.ts (blob
+7e97ad2ae89ca7805ee50d32c9159ee091f1f27e, read at 2:12:14 AM). It holds: hold: mouthSmileLeft and Right 1.00, mouthStretchLeft and Right 0.45,
+eyeBlinkLeft and Right 0.0, eyeSquintLeft and Right 0.37, cheekSquintLeft and Right 0.32, browOuterUpLeft and Right 0.0, browInnerUp 0.90,
+browDownLeft and Right 0.0, noseSneerLeft and Right 0.11; pulse: jawOpen 0.36, mouthLowerDownLeft and Right 0.20, mouthUpperUpLeft and Right
+0.14, eyeBlinkLeft and Right 0.0, eyeSquintLeft and Right 0.20, cheekSquintLeft and Right 0.18.
+THE RISE: the test's own (its lines 288 to 294): the hold and the pulse summed a shape, times k/10 for k = 0 to 10. The tool carries the
+numbers above copied by hand out of the lines read; it does not open live.ts.
+WHAT IS SUMMED: as rows4_back.py summed the two rows (the standing film and rough files, the stick's lay of row540_rest.py, the outer end
+moved in by d = 0.00 to 8.22 mm by 0.01 mm, the inner end, the lay and both radii kept), with this rise in place of tick 60's.
+CONTROLS, bars written here before any number, both against the kept log (/tmp/vh/rest0/rest0.85a2bb58.log) at d = 0, read FIRST:
+ C2 row 596: at each of the 11 tenths, on film and rough, the count of crossings of the upper and the lower row, each crossing's
+    distance from the inner end within 0.06 mm of the log's figure, and the count that show: the log's own.
+ C3 row 665: at each of the 11 tenths, on film and rough, the count of open places the log's own and the end's place within 0.01 mm
+    of the log's on each axis.
+A row whose control falls on either file prints NOT SUMMED and no word of holding or falling.
+THE FORECAST (by text; not reworded after):
+ Q1 C2 holds and C3 holds, on film and rough.
+ Q2 row 596 falls at every d of 4.11 to 8.22 mm and of 6.20 to 8.22 mm: the crossings that show are film 2 at rise 0.2 and 2 at rise
+    0.3, rough 2 at rise 0.2, the same count at d = 8.22 mm as at d = 0.
+ Q3 row 665 falls at every d of both ranges; d does not enter the row. Film: open 0 of 13 to rise 0.4, 3 at 0.5, 6 at 0.6, 9 at 0.7,
+    13 at 0.8 to 1.0. Rough: 0 to rise 0.2, 5 at 0.3, 9 at 0.4, 13 at 0.5 to 1.0.
+ Q4 the sum ends under 60 s with a peak under 800 MB and takes 0 MB of root.
+No stick is made by this; row 540 is not called MET by it; no bar, pin or row is moved or reworded.
