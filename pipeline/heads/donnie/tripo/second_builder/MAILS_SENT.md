@@ -1065,3 +1065,12 @@ Guard: nothing differs. Why: NOT READ. Nothing MET.
 Next: by file, no start: whether the tick's adds are 0 in his laugh. Mail 10:15 AM.
 
 SENT 9:41 AM MT Dec 12 (the words above, 149 by wc -w; written 9:40 AM).
+
+## Mail of 9:42 AM MT Dec 12 (147 words)
+
+Clock 9:42 AM MT. Disk / 2951 MB. Tip 343c1a62d. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: none new. 185 of 816 fallen, 5 not judged.
+Item 236, by file (live.ts addsAt): NO laugh shuts off the tick's adds. The temper's scowl, each tell, listening, puff and brow are summed with the laugh; only the smile is shut off. They are 0 only where the night has them 0: NOT READ by file. For Donnie they would add mouthFrown, mouthPress, browDown, eyeSquint, noseSneer, mouthPucker (none among the 12 names of my reads' face) and raise cheekSquint and the brows. None of my reads lays a laugh with a scowl or a tell on it.
+Guard: nothing new differs.
+Why: NOT READ. Nothing MET.
+Next: by file, no start: what hands Donnie's puff and brow to the face. Mail 10:15 AM.
