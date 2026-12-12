@@ -1,0 +1,26 @@
+# B6986 (2): forecast and bounds BEFORE the first start (clock read 6:28:45 AM MT, Dec 12; root free 1,758 MB; /dev/shm free 3,851 MB)
+
+Z133 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a: a merge of my own, parents 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 and the engine's owner's a5da067f6ffddb0e0ae8cff9c52a38772e6d29ad,
+tree 8a30ecca03149c1a5d13f8ce0495049f1109502e (a5da067f6's own tree), 1 file against 0743e0b4 (src/main.ts +2 -0), the trailer once and last, approved 0 lines and 15 OK.
+Pushed to agent/whole-game-local-not-offered-3 (fast-forward 0743e0b4e..07307998c, no force). NOT on the unread line. Not laid, not joined.
+Records check without a start (MEASURED): `bash /tmp/reccheck.sh 07307998…`: named 15, differ 0.
+
+The script: kit/notes/whole_game_join_tools/b6986/seq31.sh. One start at a time in the standing tree /home/user/workspace/VR-Poker, checked out at Z133.
+The tip's standing dist (3,913 files, 277 MB) is moved to /dev/shm for the run and put back at the end without a build. Logs in /dev/shm/b6986.
+No start under 1,640 MB of root; a start is killed at 1,600 MB. 10 s before each browser. A start that ends by its bound alone stops the list.
+
+| # | start | command | forecast s | bound s | forecast taken from | outcome forecast |
+| - | - | - | - | - | - | - |
+| 1 | tsc | `npx tsc --noEmit` | 15 | 60 | Z132's chain (about 8 s) | exit 0 |
+| 2 | the three, 1 | `npx vitest run --project unit tests/table.dealjoin.test.ts` | 85 | 128 | 80.66, 83.28 s | 5 of 5 |
+| 3 | the three, 2 | `… tests/shop.economy-stress.test.ts` | 90 | 135 | 87.34, 83.75 s | 12 of 12 |
+| 4 | the three, 3 | `… tests/hands.playthrough.test.ts` | 75 | 113 | 70.93, 69.78 s | 6 of 6 |
+| 5 | build | `npm run build` | 27 | 60 | 25.3 s on the tip (7:17 PM Dec 11) | exit 0 |
+| 6 | hostcheck | `node tools/hostcheck.mjs --skip-build --strict` | 17 | 60 | 17 s on an earlier hash | UNKNOWN on my paper; the owner STATES the first load at 4 files, 4.74 MB of 25 |
+| 7 | reload file whole | `npx vitest run --project browser tests/page.b3635-reload.test.ts` | 560 | 840 | 607, 519, 572, 503 s on 3d532969 | exit 1: the film row red by name; the rough row, B4478, B4561 red or green by turns; B4837 green |
+| 8 | context-loss file whole | `npx vitest run --project browser tests/page.contextlost.test.ts` | 450 | 675 | 443, 450 s on earlier hashes | 3 rows; Part 1 UNKNOWN (the owner STATES it red on 0743e0b4 and green on a5da067f6 on his machine) |
+| 9 | made files | `sh /tmp/made_h.sh` | 494 | 741 | 494 s on Z132 | no tracked file moves but the date line of audio/records/PHASE5-GATE.md |
+
+Sum of forecasts 1,813 s and 40 s of waits before the browsers: about 31 minutes, 9 starts. Sum of bounds 2,812 s.
+Start 9 is one script; inside it siplooks runs beside the other commands, as on every link before (2 processes at most).
+NOT in this list: tests/engine.headset.test.ts (ruled to the owner by the lead, B6986), the nights, the unit whole, the browser whole.
