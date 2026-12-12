@@ -1,0 +1,5 @@
+B6792-t A START on 55460d3f70028e48b43822c4565420f9e06a2f6e + keysend.ts of 7ed25e2f, 105 files | status 1 disk 1696 10:27:25 PM
+B6792-w the 1,650 watcher started (B6795 (2)), root 1681, low so far 1681 10:32:10 PM
+B6792-w the 1,650 watcher ended by me (B6809: the floor is 1,640, stop 1,600, the runner's own); it laid no mark; root 1682, low so far 1681 10:42:19 PM
+B6792-t A DONE: 105 files read, 8 with an exit not 0, 0 whose row names differ from the third trial's, 0 ended from outside, low 1678; tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1696 12:05:22 AM
+B6792-t C START on 33cc73f1a9c0d7918f735df1f2befe63fb8d3c5b + keysend.ts of 7ed25e2f, 105 files | status 1 disk 1696 12:05:24 AM

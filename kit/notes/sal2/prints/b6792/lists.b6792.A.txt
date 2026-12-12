@@ -1,0 +1,123 @@
+A: 105 files read; exit 0: 97; exit not 0: 8; seconds summed 5872 (the third trial's same files 6144); files whose count line differs from the third trial's: none
+rows: passed 473, failed 34, skipped 0, expected fail 12, todo 0
+red rows' own lines: 33 the same to the letter as the third trial's, 1 not
+  ROW tests/world.sal.bodymask.test.ts > B1515 (3) Sal rough body in-shader skin mask > film Lab record matches current film assets and light settings
+    here : AssertionError: Film Lab record sha256 mismatch for src/scenes/sal/built/man.ts (recorded=c8e6dd980766493e9d5e41eb0d9135842e965ca1384edc3307eb6749472684f1, tree=bf91d2fd5bc19e0f9d864357a0f03d299cde9d4e4e3dfc4fd5010873fcec25ef); run: node tools/record-film-lab.mjs: expected 'c8e6dd980766493e9d5e41eb0d9135842e965…' to be 'bf91d2fd
+    third: AssertionError: Film Lab record sha256 mismatch for src/scenes/sal/built/man.ts (recorded=c8e6dd980766493e9d5e41eb0d9135842e965ca1384edc3307eb6749472684f1, tree=0f13785796f9d821bc09ac86d12e41c3ed534b6ff3b7057ea990ec0983cd96be); run: node tools/record-film-lab.mjs: expected 'c8e6dd980766493e9d5e41eb0d9135842e965…' to be '0f137857
+
+EXIT NOT 0, by name:
+  tests/scene.sal.idle-sipcut.test.ts | unit | exit 1 | Tests 4 failed | 2 passed (6) | 61 s
+  tests/scene.sal.keys-part.test.ts | unit | exit 1 | Tests 22 failed | 6 passed (28) | 388 s
+  tests/scene.sal.lip-rim.test.ts | unit | exit 1 | Tests 1 failed | 5 passed (6) | 1 s
+  tests/scene.sal.rough-lid-dots-and-crease.test.ts | unit | exit 1 | Tests 2 failed | 1 passed (3) | 1 s
+  tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | browser | exit 1 | Tests 2 failed (2) | 89 s
+  tests/scene.sal.lid-rim.browser.test.ts | browser | exit 1 | Tests 1 failed (1) | 164 s
+  tests/scene.sal.lower-lip-step.browser.test.ts | browser | exit 1 | Tests 1 failed (1) | 142 s
+  tests/world.sal.bodymask.test.ts | browser | exit 1 | Tests 1 failed | 3 passed (4) | 29 s
+
+EVERY FILE, in the order run (file | project | exit | count | seconds | root before to after | clock | row names beside the third trial's):
+  tests/scene.sal.actions-props.test.ts | unit | exit 0 | Tests 5 passed (5) | 15 s | disk 1696 to 1696 | 10:27:40 PM | row names beside the third trial's: same
+  tests/scene.sal.all-clips.test.ts | unit | exit 0 | Tests 3 passed (3) | 18 s | disk 1696 to 1696 | 10:27:58 PM | row names beside the third trial's: same
+  tests/scene.sal.audio-and-perf.test.ts | unit | exit 0 | Tests 2 passed (2) | 15 s | disk 1696 to 1696 | 10:28:13 PM | row names beside the third trial's: same
+  tests/scene.sal.b1000-cigar-return.test.ts | unit | exit 0 | Tests 1 passed (1) | 4 s | disk 1696 to 1696 | 10:28:17 PM | row names beside the third trial's: same
+  tests/scene.sal.b1000-rest-hand.test.ts | unit | exit 0 | Tests 2 passed (2) | 5 s | disk 1696 to 1696 | 10:28:22 PM | row names beside the third trial's: same
+  tests/scene.sal.b1197-cut-sip.test.ts | unit | exit 0 | Tests 2 passed (2) | 3 s | disk 1696 to 1696 | 10:28:25 PM | row names beside the third trial's: same
+  tests/scene.sal.b1813-sip1-looks.test.ts | unit | exit 0 | Tests 6 passed (6) | 3 s | disk 1696 to 1696 | 10:28:28 PM | row names beside the third trial's: same
+  tests/scene.sal.b2518-brow-fold-nostril.test.ts | unit | exit 0 | Tests 3 passed (3) | 2 s | disk 1696 to 1696 | 10:28:30 PM | row names beside the third trial's: same
+  tests/scene.sal.b2763-eyeball-radial-guard.test.ts | unit | exit 0 | Tests 3 passed (3) | 1 s | disk 1696 to 1696 | 10:28:31 PM | row names beside the third trial's: same
+  tests/scene.sal.b707-sip-look.test.ts | unit | exit 0 | Tests 16 passed (16) | 423 s | disk 1696 to 1696 | 10:35:34 PM | row names beside the third trial's: same
+  tests/scene.sal.b720-hand-rule.test.ts | unit | exit 0 | Tests 5 passed (5) | 45 s | disk 1696 to 1696 | 10:36:19 PM | row names beside the third trial's: same
+  tests/scene.sal.b798-holdsteps.test.ts | unit | exit 0 | Tests 4 passed (4) | 29 s | disk 1696 to 1696 | 10:36:48 PM | row names beside the third trial's: same
+  tests/scene.sal.b931-gather.test.ts | unit | exit 0 | Tests 6 passed (6) | 39 s | disk 1696 to 1696 | 10:37:27 PM | row names beside the third trial's: same
+  tests/scene.sal.befores-keep.test.ts | unit | exit 0 | Tests 2 passed (2) | 2 s | disk 1696 to 1696 | 10:37:29 PM | row names beside the third trial's: same
+  tests/scene.sal.befores-knocks.test.ts | unit | exit 0 | Tests 1 passed (1) | 6 s | disk 1696 to 1696 | 10:37:35 PM | row names beside the third trial's: same
+  tests/scene.sal.body-wholestep.test.ts | unit | exit 0 | Tests 27 passed (27) | 391 s | disk 1696 to 1696 | 10:44:06 PM | row names beside the third trial's: same
+  tests/scene.sal.cigar-drawn.test.ts | unit | exit 0 | Tests 7 passed (7) | 29 s | disk 1696 to 1696 | 10:44:35 PM | row names beside the third trial's: same
+  tests/scene.sal.collar-cap.test.ts | unit | exit 0 | Tests 4 passed (4) | 9 s | disk 1696 to 1696 | 10:44:44 PM | row names beside the third trial's: same
+  tests/scene.sal.collar-yield-edges.test.ts | unit | exit 0 | Tests 2 passed (2) | 2 s | disk 1696 to 1696 | 10:44:46 PM | row names beside the third trial's: same
+  tests/scene.sal.collar.test.ts | unit | exit 0 | Tests 3 passed (3) | 2 s | disk 1696 to 1696 | 10:44:48 PM | row names beside the third trial's: same
+  tests/scene.sal.concurrency.test.ts | unit | exit 0 | Tests 2 passed (2) | 8 s | disk 1696 to 1696 | 10:44:56 PM | row names beside the third trial's: same
+  tests/scene.sal.draw-cost.test.ts | unit | exit 0 | Tests 5 passed (5) | 258 s | disk 1696 to 1696 | 10:49:14 PM | row names beside the third trial's: same
+  tests/scene.sal.ended-pace.test.ts | unit | exit 0 | Tests 5 passed (5) | 3 s | disk 1696 to 1696 | 10:49:17 PM | row names beside the third trial's: same
+  tests/scene.sal.engine-integration.test.ts | unit | exit 0 | Tests 2 passed (2) | 108 s | disk 1696 to 1696 | 10:51:05 PM | row names beside the third trial's: same
+  tests/scene.sal.fold1-one-track.test.ts | unit | exit 0 | Tests 1 passed (1) | 3 s | disk 1696 to 1696 | 10:51:08 PM | row names beside the third trial's: same
+  tests/scene.sal.handsteps.test.ts | unit | exit 0 | Tests 10 passed (10) | 75 s | disk 1696 to 1696 | 10:52:23 PM | row names beside the third trial's: same
+  tests/scene.sal.head-cost.test.ts | unit | exit 0 | Tests 16 passed (16) | 28 s | disk 1696 to 1696 | 10:52:51 PM | row names beside the third trial's: same
+  tests/scene.sal.head-nod.test.ts | unit | exit 0 | Tests 6 passed (6) | 25 s | disk 1696 to 1696 | 10:53:16 PM | row names beside the third trial's: same
+  tests/scene.sal.head-seat.test.ts | unit | exit 0 | Tests 2 passed (2) | 36 s | disk 1696 to 1696 | 10:53:52 PM | row names beside the third trial's: same
+  tests/scene.sal.head-serve.test.ts | unit | exit 0 | Tests 2 passed (2) | 7 s | disk 1696 to 1696 | 10:53:59 PM | row names beside the third trial's: same
+  tests/scene.sal.head-slice.test.ts | unit | exit 0 | Tests 25 passed (25) | 56 s | disk 1696 to 1696 | 10:54:55 PM | row names beside the third trial's: same
+  tests/scene.sal.head-takeoff-calledoff.test.ts | unit | exit 0 | Tests 6 passed (6) | 6 s | disk 1696 to 1696 | 10:55:01 PM | row names beside the third trial's: same
+  tests/scene.sal.head-takeoff.test.ts | unit | exit 0 | Tests 2 passed (2) | 7 s | disk 1696 to 1696 | 10:55:08 PM | row names beside the third trial's: same
+  tests/scene.sal.headsteps.test.ts | unit | exit 0 | Tests 2 passed (2) | 7 s | disk 1696 to 1696 | 10:55:15 PM | row names beside the third trial's: same
+  tests/scene.sal.headsum-once.test.ts | unit | exit 0 | Tests 4 passed (4) | 33 s | disk 1696 to 1696 | 10:55:48 PM | row names beside the third trial's: same
+  tests/scene.sal.idle-sipcut.test.ts | unit | exit 1 | Tests 4 failed | 2 passed (6) | 61 s | disk 1696 to 1696 | 10:56:49 PM | row names beside the third trial's: same
+  tests/scene.sal.idle-start.test.ts | unit | exit 0 | Tests 7 passed (7) | 184 s | disk 1696 to 1696 | 10:59:53 PM | row names beside the third trial's: same
+  tests/scene.sal.jaw-open-parity.test.ts | unit | exit 0 | Tests 3 passed (3) | 2 s | disk 1696 to 1696 | 10:59:55 PM | row names beside the third trial's: same
+  tests/scene.sal.joined.test.ts | unit | exit 0 | Tests 14 passed (14) | 21 s | disk 1696 to 1696 | 11:00:16 PM | row names beside the third trial's: same
+  tests/scene.sal.k4-brow-and-skin.test.ts | unit | exit 0 | Tests 4 passed (4) | 2 s | disk 1696 to 1696 | 11:00:18 PM | row names beside the third trial's: same
+  tests/scene.sal.keys-part.test.ts | unit | exit 1 | Tests 22 failed | 6 passed (28) | 388 s | disk 1696 to 1696 | 11:06:46 PM | row names beside the third trial's: same
+  tests/scene.sal.laugh-line-at-start.test.ts | unit | exit 0 | Tests 3 passed (3) | 11 s | disk 1696 to 1696 | 11:06:57 PM | row names beside the third trial's: same
+  tests/scene.sal.laugh-look.test.ts | unit | exit 0 | Tests 9 passed (9) | 72 s | disk 1696 to 1696 | 11:08:09 PM | row names beside the third trial's: same
+  tests/scene.sal.laugh-stop-headstep.test.ts | unit | exit 0 | Tests 4 passed (4) | 12 s | disk 1696 to 1696 | 11:08:21 PM | row names beside the third trial's: same
+  tests/scene.sal.lid-edge-and-glint.test.ts | unit | exit 0 | Tests 8 passed (8) | 3 s | disk 1696 to 1696 | 11:08:24 PM | row names beside the third trial's: same
+  tests/scene.sal.lifecycle.test.ts | unit | exit 0 | Tests 4 passed (4) | 17 s | disk 1696 to 1696 | 11:08:41 PM | row names beside the third trial's: same
+  tests/scene.sal.lip-rim.test.ts | unit | exit 1 | Tests 1 failed | 5 passed (6) | 1 s | disk 1696 to 1696 | 11:08:42 PM | row names beside the third trial's: same
+  tests/scene.sal.lip-seam-parity.test.ts | unit | exit 0 | Tests 2 passed (2) | 2 s | disk 1696 to 1696 | 11:08:44 PM | row names beside the third trial's: same
+  tests/scene.sal.loading.test.ts | unit | exit 0 | Tests 7 passed (7) | 2 s | disk 1696 to 1696 | 11:08:46 PM | row names beside the third trial's: same
+  tests/scene.sal.money-top-landing.test.ts | unit | exit 0 | Tests 2 passed (2) | 1 s | disk 1696 to 1696 | 11:08:47 PM | row names beside the third trial's: same
+  tests/scene.sal.mouth-drawn.test.ts | unit | exit 0 | Tests 4 passed (4) | 23 s | disk 1696 to 1696 | 11:09:10 PM | row names beside the third trial's: same
+  tests/scene.sal.pbr-and-budget.test.ts | unit | exit 0 | Tests 4 passed (4) | 6 s | disk 1696 to 1696 | 11:09:16 PM | row names beside the third trial's: same
+  tests/scene.sal.pitch30-clearance.test.ts | unit | exit 0 | Tests 2 passed (2) | 40 s | disk 1696 to 1696 | 11:09:56 PM | row names beside the third trial's: same
+  tests/scene.sal.places.test.ts | unit | exit 0 | Tests 3 passed (3) | 3 s | disk 1696 to 1696 | 11:09:59 PM | row names beside the third trial's: same
+  tests/scene.sal.plainchange.test.ts | unit | exit 0 | Tests 4 passed (4) | 4 s | disk 1696 to 1696 | 11:10:03 PM | row names beside the third trial's: same
+  tests/scene.sal.played.test.ts | unit | exit 0 | Tests 7 passed (7) | 2 s | disk 1696 to 1696 | 11:10:05 PM | row names beside the third trial's: same
+  tests/scene.sal.rough-albedo-card.test.ts | unit | exit 0 | Tests 1 passed (1) | 1 s | disk 1696 to 1696 | 11:10:06 PM | row names beside the third trial's: same
+  tests/scene.sal.rough-cull.test.ts | unit | exit 0 | Tests 1 passed (1) | 1 s | disk 1696 to 1696 | 11:10:08 PM | row names beside the third trial's: same
+  tests/scene.sal.rough-lid-dots-and-crease.test.ts | unit | exit 1 | Tests 2 failed | 1 passed (3) | 1 s | disk 1696 to 1696 | 11:10:09 PM | row names beside the third trial's: same
+  tests/scene.sal.rough-shape-parity.test.ts | unit | exit 0 | Tests 2 passed (2) | 2 s | disk 1696 to 1696 | 11:10:11 PM | row names beside the third trial's: same
+  tests/scene.sal.serve-step.test.ts | unit | exit 0 | Tests 2 passed (2) | 18 s | disk 1696 to 1696 | 11:10:29 PM | row names beside the third trial's: same
+  tests/scene.sal.serve.test.ts | unit | exit 0 | Tests 10 passed (10) | 46 s | disk 1696 to 1696 | 11:11:15 PM | row names beside the third trial's: same
+  tests/scene.sal.sip-glass.test.ts | unit | exit 0 | Tests 5 passed (5) | 20 s | disk 1696 to 1696 | 11:11:35 PM | row names beside the third trial's: same
+  tests/scene.sal.slerp-alias.test.ts | unit | exit 0 | Tests 1 passed (1) | 1 s | disk 1696 to 1696 | 11:11:36 PM | row names beside the third trial's: same
+  tests/scene.sal.slice-keys.test.ts | unit | exit 0 | Tests 1 passed (1) | 3 s | disk 1696 to 1696 | 11:11:39 PM | row names beside the third trial's: same
+  tests/scene.sal.smoke-stress.test.ts | unit | exit 0 | Tests 4 passed (4) | 14 s | disk 1696 to 1696 | 11:11:53 PM | row names beside the third trial's: same
+  tests/scene.sal.smoke-track.test.ts | unit | exit 0 | Tests 3 passed (3) | 5 s | disk 1696 to 1696 | 11:11:58 PM | row names beside the third trial's: same
+  tests/scene.sal.smokecaption.test.ts | unit | exit 0 | Tests 8 passed (8) | 4 s | disk 1696 to 1696 | 11:12:02 PM | row names beside the third trial's: same
+  tests/scene.sal.steptalk.test.ts | unit | exit 0 | Tests 6 passed | 3 expected fail (9) | 2 s | disk 1696 to 1696 | 11:12:04 PM | row names beside the third trial's: same
+  tests/scene.sal.sync-fan.test.ts | unit | exit 0 | Tests 2 passed (2) | 16 s | disk 1696 to 1696 | 11:12:20 PM | row names beside the third trial's: same
+  tests/scene.sal.takeoff-fingers.test.ts | unit | exit 0 | Tests 2 passed (2) | 6 s | disk 1696 to 1696 | 11:12:26 PM | row names beside the third trial's: same
+  tests/scene.sal.takeoff-onehold.test.ts | unit | exit 0 | Tests 2 passed (2) | 11 s | disk 1696 to 1696 | 11:12:37 PM | row names beside the third trial's: same
+  tests/scene.sal.takeoff-slide.test.ts | unit | exit 0 | Tests 2 passed (2) | 6 s | disk 1696 to 1696 | 11:12:43 PM | row names beside the third trial's: same
+  tests/scene.sal.takeoff.test.ts | unit | exit 0 | Tests 3 passed (3) | 2 s | disk 1696 to 1696 | 11:12:45 PM | row names beside the third trial's: same
+  tests/scene.sal.tier-switch.test.ts | unit | exit 0 | Tests 2 passed (2) | 8 s | disk 1696 to 1696 | 11:12:53 PM | row names beside the third trial's: same
+  tests/scene.sal.transitions.test.ts | unit | exit 0 | Tests 5 passed (5) | 20 s | disk 1696 to 1696 | 11:13:13 PM | row names beside the third trial's: same
+  tests/scene.sal.vr-and-resilience.test.ts | unit | exit 0 | Tests 3 passed (3) | 6 s | disk 1696 to 1696 | 11:13:19 PM | row names beside the third trial's: same
+  tests/scene.sal.walkhome-cutters.test.ts | unit | exit 0 | Tests 34 passed (34) | 168 s | disk 1696 to 1696 | 11:16:07 PM | row names beside the third trial's: same
+  tests/scene.sal.walkhome-seeds.test.ts | unit | exit 0 | Tests 11 passed (11) | 218 s | disk 1696 to 1696 | 11:19:45 PM | row names beside the third trial's: same
+  tests/scene.sal.walkhome-table.test.ts | unit | exit 0 | Tests 1 passed (1) | 9 s | disk 1696 to 1696 | 11:19:54 PM | row names beside the third trial's: same
+  tests/scene.sal.walkhome.test.ts | unit | exit 0 | Tests 4 passed (4) | 10 s | disk 1696 to 1696 | 11:20:05 PM | row names beside the third trial's: same
+  tests/scene.sal.wrist.test.ts | unit | exit 0 | Tests 3 passed (3) | 5 s | disk 1696 to 1696 | 11:20:10 PM | row names beside the third trial's: same
+  tests/scene.sal.wristjump.test.ts | unit | exit 0 | Tests 5 passed (5) | 26 s | disk 1696 to 1696 | 11:20:36 PM | row names beside the third trial's: same
+  tests/world.sal.bodymask.whole.test.ts | unit | exit 0 | Tests 2 passed (2) | 56 s | disk 1696 to 1696 | 11:21:32 PM | row names beside the third trial's: same
+  tests/world.sal.browband.test.ts | unit | exit 0 | Tests 2 passed (2) | 3 s | disk 1696 to 1696 | 11:21:35 PM | row names beside the third trial's: same
+  tests/world.sal.eyewhite.test.ts | unit | exit 0 | Tests 2 passed (2) | 1 s | disk 1696 to 1696 | 11:21:36 PM | row names beside the third trial's: same
+  tests/scene.sal.b2611-brow-holes.browser.test.ts | browser | exit 0 | Tests 4 passed (4) | 217 s | disk 1696 to 1696 | 11:25:13 PM | row names beside the third trial's: same
+  tests/scene.sal.b2617-laugh-eye-opening.browser.test.ts | browser | exit 0 | Tests 4 passed (4) | 87 s | disk 1696 to 1696 | 11:26:40 PM | row names beside the third trial's: same
+  tests/scene.sal.b2701-iris-lower-arc.browser.test.ts | browser | exit 1 | Tests 2 failed (2) | 89 s | disk 1696 to 1696 | 11:28:09 PM | row names beside the third trial's: same
+  tests/scene.sal.b2712-laugh-pupil-hidden.browser.test.ts | browser | exit 0 | Tests 2 passed (2) | 103 s | disk 1696 to 1696 | 11:29:52 PM | row names beside the third trial's: same
+  tests/scene.sal.blink-slit.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 129 s | disk 1696 to 1696 | 11:32:01 PM | row names beside the third trial's: same
+  tests/scene.sal.closed-lid-colour.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 103 s | disk 1696 to 1696 | 11:33:44 PM | row names beside the third trial's: same
+  tests/scene.sal.closed-lid-spread.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 82 s | disk 1696 to 1696 | 11:35:06 PM | row names beside the third trial's: same
+  tests/scene.sal.collar-fold-dark.browser.test.ts | browser | exit 0 | Tests 1 passed | 1 expected fail (2) | 82 s | disk 1696 to 1696 | 11:36:28 PM | row names beside the third trial's: same
+  tests/scene.sal.collar.browser.test.ts | browser | exit 0 | Tests 8 passed | 1 expected fail (9) | 116 s | disk 1696 to 1696 | 11:38:24 PM | row names beside the third trial's: same
+  tests/scene.sal.eye-glint.browser.test.ts | browser | exit 0 | Tests 6 passed | 2 expected fail (8) | 525 s | disk 1696 to 1696 | 11:47:09 PM | row names beside the third trial's: same
+  tests/scene.sal.eyewhite-film.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 124 s | disk 1696 to 1696 | 11:49:13 PM | row names beside the third trial's: same
+  tests/scene.sal.laugh-flap.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 116 s | disk 1696 to 1696 | 11:51:09 PM | row names beside the third trial's: same
+  tests/scene.sal.lid-rim.browser.test.ts | browser | exit 1 | Tests 1 failed (1) | 164 s | disk 1696 to 1696 | 11:53:54 PM | row names beside the third trial's: same
+  tests/scene.sal.lower-lip-step.browser.test.ts | browser | exit 1 | Tests 1 failed (1) | 142 s | disk 1696 to 1696 | 11:56:16 PM | row names beside the third trial's: same
+  tests/scene.sal.rough-lid-wedge-block.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 80 s | disk 1696 to 1696 | 11:57:36 PM | row names beside the third trial's: same
+  tests/scene.sal.under-eye-color.browser.test.ts | browser | exit 0 | Tests 2 passed (2) | 195 s | disk 1696 to 1696 | 12:00:51 AM | row names beside the third trial's: same
+  tests/scene.sal.whole-blink.browser.test.ts | browser | exit 0 | Tests 1 passed (1) | 150 s | disk 1696 to 1696 | 12:03:21 AM | row names beside the third trial's: same
+  tests/world.sal.bodymask.test.ts | browser | exit 1 | Tests 1 failed | 3 passed (4) | 29 s | disk 1696 to 1696 | 12:03:50 AM | row names beside the third trial's: same
+  tests/world.sal.sockets.test.ts | browser | exit 0 | Tests 8 passed | 5 expected fail (13) | 90 s | disk 1696 to 1696 | 12:05:20 AM | row names beside the third trial's: same
