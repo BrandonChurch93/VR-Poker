@@ -121,3 +121,24 @@ on cc4f98b7).
  Section 5's first two lines are answered for these two nights by
  this section: a card's turn and a card's place at every hold.
 
+
+7 THE CONDITION ON THE TRIAL (the lead's B6870 (5)), added 12:35:15 AM MT
+ NOBODY OFFERS THE TRIAL BEFORE THIS READ IS MADE: whether the rest of
+ Sal as drawn (head, eyes, every bone but the hold) is the same on
+ fb4b3b9c and on 0743e0b4 after he is posed for a tick gone by and
+ posed back (draw.ts lines 1854 to 1856 on fb4b3b9c; 1826 to 1828 on
+ the top). NOT READ. No run for it now.
+ WHAT THE READ WOULD BE: one probe, untracked, the same file on both
+ trees, the whole scene drawn; after each tick's draw one line of the
+ place and turn of every bone of Sal's built body; the two trees'
+ prints set side by side, the count that differ, the first 40.
+ WHAT IT WOULD COST (FORECAST from this night's MEASURED runs;
+ Headset: UNKNOWN):
+  through the four holds the trial mends, 2 runs a seed, 4 runs:
+   20 s a run, bound 25 s, 80 s in all (from 18 to 20 s a run of
+   zz_cardthen and 19 s of the row).
+  over both whole nights, every tick, 4 runs: seed 2 210 s a run,
+   bound 262 s; seed 1987 370 s a run, bound 462 s; 1,160 s in all
+   (MEASURED this night: 201, 202, 356, 355 s). The lines of bones
+   would be more than the lines of cards; how much that adds to the
+   seconds is UNKNOWN.
