@@ -1311,3 +1311,24 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - What follows by sum if it holds: as drawn, the stacks of a held payment leave his pile at the later touch,
   up to 16 ticks after the tick they left on 058b0574 (Donnie's call of seed 1987). Their world place does not
   change (my six reads, 31.6). NOT READ by a run: the payhold print on 37c5b713; a stack's drawn place.
+
+## 34. B6909 (2:42 AM, Dec 12)
+### 34.1 (1) and (2): FORECAST, pushed before the first start
+- Four starts on 37c5b7135897a51398f4d6672874de3ca6be3b16, from the clean commit, each its own, one process at
+  a time (runner kit/notes/b6759/e.sh.txt; the list stops at the first exit that is not 0; no start under
+  1,640 MB on /). A bound is no more than 1.25 times the seconds forecast.
+  | start | forecast | seconds | bound | odds |
+  | tests/table.payhold | 1 of 1 green | 28 | 35 | 9 in 10 |
+  | the type check (`tsc --noEmit`) | exit 0, 0 lines | 6 | 8 | 9 in 10 on the exit; 7 in 10 inside the bound (4, 5 and 6 s read before) |
+  | tests/table.handsteps | 16 of 16 green | 40 | 50 | 8 in 10 |
+  | tests/table.touchtick | 5 of 5 green | 45 | 56 | 8 in 10 |
+  By sum 119 s. Root 0 MB.
+- The payhold print, forecast (section 33's sums): Donnie's call at the game's tick 38,868 "touch +60" on each
+  of his 4 stacks; Vince's ante at 68,312 "touch +44"; Vince's call at 93,679 "touch +45" on each of his 2
+  stacks: 6 in 10 each. Sal's two lines as on 058b0574 ("touch +44", "touch +47"): 9 in 10. The last line
+  "5 payments beside a top-up, 9 stacks read of 9": 9 in 10.
+- If a touch prints otherwise than its sum: said with its number; it is a sum that fell, no red of a row; the
+  list goes on (the row has no bar on "touch"), and the mail says it first.
+- If a row is red or a start ends by its bound: said as a red with its line and number, the list stops, I
+  mail. By B6909 (6) a start ended by its bound alone, with no reading, may go once more at 1.5 times the bound.
+- Scratch: nothing offered, named or laid; no bar called MET; no test, bar, pin or limit changed.
