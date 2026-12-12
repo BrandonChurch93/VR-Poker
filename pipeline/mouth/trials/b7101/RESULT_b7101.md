@@ -48,7 +48,8 @@ No cause named past this. The trace ends here by B7101 (1).
    own frame; edges 22.1, 21.4, 11.1 mm; 116.7 mm2. At frame 46: edges 18.9, 20.6, 6.6 mm; 61.6 mm2. On c3's still
    it is 0.87 px2, about 9 px long and under 1 px across.
 2. Face 8772: part 5. Rows 2783, 2784, 2706. Centre at rest (-33.7, -142.1, -37.1) mm; edges 18.9, 20.1, 18.9 mm;
-   161.3 mm2 (142.1 at frame 46). On c3's still 0.85 px2, about 13 px long.
+   161.3 mm2 (142.1 at frame 46). On c3's still 0.85 px2, about 14 px long
+   (put right after the first push: I had written 13; the corners give 14.1).
 3. Face 11358: part 2. Rows 5476, 5477, 5482. Centre at rest (-22.7, -121.3, +24.6) mm; edges 11.9, 35.4, 25.2 mm;
    90.1 mm2 (88.8 at frame 46). On c3's still 1.50 px2, about 20 px long. Beside these: skin face 1535's first
    corner at rest is (-45.4, -107.3, +31.4) mm. Which way each axis points: NOT READ here.
