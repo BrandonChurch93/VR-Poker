@@ -3535,3 +3535,63 @@ A line that falls is a stop and a mail. A read on scratch calls no bar MET. No p
 beyond the probe; nothing named, offered or laid; no src or test of record changed.
 ALSO (GUARD on B7141 (4)): the default named there, Vince's two top ups of seed 1987 by file, was read at
 12:01 PM before B7141 came (45.33, 45.34): forecast (a) fell, mailed 12:02:17 PM, that line stopped.
+
+### 45.36 (B7141 (3)): READING of my probe on scratch beff21c1, film then rough. All twelve forecast lines HELD
+STARTS (MEASURED): two, one at a time, on beff21c1c6895f294c3d42f2dff8f68832440f41 detached with the one untracked
+probe, seed 3, Vince, ticks 28,615 to 28,800. Film: exit 0, 1 passed, 48.10 s (bound 62). Rough: exit 0, 1 passed,
+43.46 s (bound 62). / 1,951 MB before and after each. The probe taken out after each; status 0 lines.
+FILM (450 pad points a tick; padrow3.py):
+- (b) HELD: the top up is drawn on ticks 28,624 to 28,647, steps 0 to 5, four ticks a step; push-a-bet steps 21
+  to 25 on ticks 28,732 to 28,751.
+- (c), (d), (e) HELD: under the rail's DRAWN face 0 points and under the table's FLAT top inside the 600 mm edge
+  0 points on 186 of 186 ticks (the top up's 24 and the way home's 20 among them).
+- (f) HELD: hand_R on steps 1, 2, 3 of the top up stands +91.9, +115.6 and +128.2 mm over 740.0, that is 831.9,
+  855.6 and 868.2 mm: 6.5, 16.2 and 13.7 mm over my read of 0743e0b4, the men's builder's STATED numbers.
+- (g) HELD: the wrist's longest step 57.8 mm, on tick 28,732; 0 ticks over 60.0 mm. The top up's steps read
+  54.3, 55.3, 50.9, 47.4, 44.5 mm and 54.2 mm into the ante.
+ROUGH (229 pad points a tick):
+- (i) HELD: the same ticks. (j) HELD: 0 by both counts on 186 of 186 ticks.
+- (k) HELD: hand_R on steps 1, 2, 3 stands +90.1, +115.4 and +127.7 mm over 740.0: 4.7, 16.0 and 13.2 mm over
+  0743e0b4 (forecast 3.7 to 8.0, 15.0 to 18.0, 12.3 to 15.5).
+- (l) HELD: the wrist's longest step 57.8 mm, on tick 28,732; 0 over 60.0 mm. The top up's steps 53.7, 56.0,
+  50.8, 47.4, 44.5 mm and 54.2 mm into the ante.
+SECOND ROAD (road2.py and road2r.py, the table's two files read straight, mesh table.rail alone): 0 ticks with a
+point under, of 186, on film and on rough.
+BESIDE, MEASURED, no cause named: on this commit the way home's wrist is not where f7018a58 draws it on the same
+ticks: at tick 28,732 (step 21) 568.0 mm from the middle and +66.6 mm here, 510.9 mm and +61.1 mm on f7018a58;
+steps 22 to 25 read 616.2, 649.5, 661.9, 661.9 mm and +69.9, +69.8, +70.0, +70.0 mm, film and rough alike. The
+longest step is on tick 28,732 here and on tick 28,736 there. Tick 28,752, the first after the clip, steps 2.2 mm
+and stands +67.8 mm.
+NOT READ: any other seed, night or man on beff21c1; any test of record there (four STATED green by the men's
+builder, not run by me); Donnie.
+A read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.37 (B7149 (2)): FORECAST for my probe over Vince's two top ups of seed 1987, pushed before any start
+EIGHT STARTS, one at a time, each read before the next, stopping at the first red: c6.sh with the untracked probe
+tests/zz_padpts4.test.ts (unchanged, taken out after), seed 1987, Vince; first on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+detached, then on beff21c1c6895f294c3d42f2dff8f68832440f41 detached; on each: film ante, film call, rough ante,
+rough call. Ticks 68,305 to 68,340 (before his ante) and 93,673 to 93,708 (before his call).
+SECONDS, by the probe's two reads of today scaled by ticks (film 43.2 s and rough 39.2 s of test for 28,800 ticks,
+4 to 5 s around them): film ante 108 s, bound 135; film call 146 s, bound 182; rough ante 98 s, bound 122; rough
+call 132 s, bound 165. Each bound is at or under 1.25 times its forecast. No second start of any on a red.
+FORECAST on 0743e0b4 (NOT READ before for this night and man; my wrist read is of scratch 37c5b713):
+(a) each start: exit 0, 1 passed, inside its bound.
+(b) the top ups are drawn on ticks 68,312 to 68,335 and 93,680 to 93,703, steps 0 to 5, four ticks a step.
+(c) hand_R on the first tick of steps 1, 2, 3 stands +80.0, +94.4, +109.9 mm over 740.0 before his ante and
+    +80.9, +95.5, +111.2 mm before his call, each within 0.5 mm, on film and on rough.
+(d) under the table's FLAT top inside the 600 mm edge (ROW 1), steps 1 / 2 / 3: on rough at least 6 / 77 / 26
+    of 229 points, on film at least 7 / 122 / 48 of 450 (seed 3's counts; the wrist is lower here), on all 12
+    ticks of those steps; the deepest 5 to 13 / 16 to 24 / 12 to 21 mm.
+(e) under the rail's DRAWN face: more than 0 points on 8 to 12 of the 12 ticks, on both tiers.
+(f) steps 0, 4 and 5: 0 by both counts.
+(g) the wrist's longest step on the ticks read is 60.0 mm or under (53.0 and 52.4 mm on 37c5b713, within 0.5).
+FORECAST on scratch beff21c1:
+(h) each start: exit 0, 1 passed, inside its bound.
+(i) the same ticks and steps as (b). 8 in 10.
+(j) 0 points by both counts on every tick read, on both tiers. 7 in 10.
+(k) hand_R on steps 1, 2, 3 stands higher than on 0743e0b4 on the same tier by that step's deepest of ROW 1
+    there and 0.5 to 2.5 mm more (seed 3 on rough: 4.7, 16.0, 13.2 against 3.7, 15.0, 12.3).
+(l) the wrist's longest step on the ticks read is 60.0 mm or under. 7 in 10: by sum a rise of 24 mm on step 2
+    over 6 mm on step 1 would bring the step between them to about 59.5 mm.
+A line that falls is a stop and a mail. A read on 0743e0b4 by file and probe moves no bar; a read on scratch
+calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
