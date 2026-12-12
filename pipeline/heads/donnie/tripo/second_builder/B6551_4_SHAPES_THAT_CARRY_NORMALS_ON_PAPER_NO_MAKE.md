@@ -10087,3 +10087,36 @@ read does not part them. Read against his records: none holds
 these (rg by content at read NP: my own files alone). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 646 cells, 139 not held, 5 not judged.
+
+### Forecast NR, written 5:19 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, further_off_
+point_frames_with_each_row_left_out_where_it_turns_a_named_angle_
+or_more_at_weight_1_beside_the_rows_whole_by_sum_over_every_
+frame.py, committed with this forecast before it runs; it was
+parsed, never run. Run script /dev/shm/s1/nr.sh. NO head file
+made, no draw. ONE start: two runs, one after the other, a row
+on every shape, --turn 90: film ecafd11e (67), rough 0ede6f9a
+(57). Its bound: 20 minutes for the whole start (read NQ took
+11); by B6945 (4), if it ends by the bound alone it may go once
+more at 30 minutes. Disk / at the start is printed first.
+Read: the off over every moved point-frame of the lips' box
+under no rows, under the rows of weight 1 scaled WHOLE, and
+under the same rows with each shape's row LEFT OUT at the points
+where it turns the stored normal 90 degrees or more at weight 1.
+A row left out at some points is a sum on paper; no file holds
+it; it is no plan of a mend, and no set is picked or offered.
+
+- NR1 (a CHECK against read NG's and read NH's records): rows
+  whole: film moved 22,957,527, further off 351,693, mean off
+  12.33 / 4.723; rough 12,775,721, 318,406, 14.258 / 5.665.
+- NR2 (a GUESS): film: further off with the rows left out is
+  under 175,000.
+- NR3 (a GUESS): film: the mean off with the rows left out is
+  over the whole rows' 4.723.
+- NR4 (a GUESS): film: the leaving out makes more point-frames
+  worse by over 10 degrees than it makes better by over 10.
+- NR5 (a GUESS): rough: further off with the rows left out is
+  under 160,000.
+No cause supposed.
