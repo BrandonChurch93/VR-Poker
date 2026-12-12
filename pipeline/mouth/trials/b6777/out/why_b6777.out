@@ -1,0 +1,85 @@
+why_b6777.py | p.head | meshes named head under the mount 1; material MeshStandardMaterial; skinned false; shapes 68; points 7,439
+why_b6777.py | p.state | depthTest true, depthFunc 515, depthWrite true, blend false, cullFace true, materialSide 0, renderOrder 0; the same at 2 of 2 cameras (c2_seat_r20, c3_seat_l20)
+why_b6777.py | q.state1 | At the head's: depth test True, LEQUAL (515), depth write True, range [0, 1], BLEND False, cull True BACK (1029), front CCW (2305),
+why_b6777.py | q.state1.n | RESULT_b6697.md holds that line 3 time(s)
+why_b6777.py | q.state2 | polygon offset False, alpha to coverage False, sample coverage False, scissor False, stencil False, samples 4, depth bits 24.
+why_b6777.py | q.state2.n | RESULT_b6697.md holds that line 3 time(s)
+why_b6777.py | q.weights | Weights: 68 asked, 68 held by both
+why_b6777.py | q.weights.n | RESULT_b6697.md holds that line 3 time(s)
+why_b6777.py | q.glpos | gl_Position lines: the head's ["gl_Position = projectionMatrix * mvPosition;"]
+why_b6777.py | q.glpos.n | RESULT_b6697.md holds that line 3 time(s)
+why_b6777.py | q.not0 | weights not 0 in the head's program, by RESULT_b6697.md: 22, 22, 22
+why_b6777.py | t.row1 | | 1 | 9462 | 0.312 | 0.0545 | 13.49 | yes | [1.164605, 1.166957, 1.173076] | 33.41 |
+why_b6777.py | t.row2 | | 2 | 8765 | 0.302 | 0.1877 | 9.26 | yes | [1.138374, 1.140358, 1.155698] | 15.56 |
+why_b6777.py | t.row3 | | 3 | 8772 | 0.028 | 0.12 | 14.08 | yes | [1.168004, 1.179937, 1.181334] | 44.54 |
+why_b6777.py | t.row4 | | 4 | 11358 | 0.266 | 0.1518 | 19.77 | yes | [1.116902, 1.126638, 1.133347] | 18.98 |
+why_b6777.py | t.span | from the nearest corner to the farthest, by sum from those rows: 8.47, 17.32, 13.33, 16.45 mm
+why_b6777.py | k.groups | RESULT_K_b6754.md holds '"groups": 0' 1 time(s) and '"indexCount": 37938' 2 time(s)
+why_b6777.py | a.mm | lines of RESULT_A_b6724.md holding 12.25, 15.07, 15.85, 13.19: 1, 1, 1, 1
+why_b6777.py | b.mm | lines of RESULT_B_b6724.md holding 0.75: 1
+why_b6777.py | f.glb | sha256 cf2fda54cd2315dc, 3,539,896 bytes; skins 0; nodes with a skin 0; the mesh head: 1 list of triangles, material clay_head, shapes 68, _PART on its points: yes
+why_b6777.py | f.mat | in that material: doubleSided not set; alphaMode not set; alphaCutoff not set; extensions none
+why_b6777.py | l.probe | b6537's probe at the head: weights printed 22, not 0 22; names of the file's 68 shapes met in it 22; jawOpen 0.355371429; bones 0; relative true; shapes 68
+why_b6777.py | l.same | b6697's print.json holds no list of weights by name: the probe's against the page's at b6697, number for number: NOT READ
+why_b6777.py | l.lines | of these 4 lines of the lay, r2_b6696.py holds 4: w = float(d["weights"].get(names[k], 0.0)) ;; if w != 0: MOVE += acc(tg["POSITION"], 3).astype(float) * w; used += 1 ;; V = (R0 + MOVE) @ M[:3, :3].T + M[:3, 3] ;; M = np.array(d["matrixWorld"], float).reshape(4, 4).T
+why_b6777.py | s.offset | lines of the tip's src/*.ts that name polygonOffset: 3, in 1 file(s): src/shop/draw3d.ts
+why_b6777.py | s.depth | lines of the tip's src/*.ts that name depthWrite|depthTest|depthFunc: 28, in 14 file(s): src/core/sampler.ts, src/scenes/donnie/built/props.ts, src/scenes/phase0/scene.ts, src/scenes/room/build.ts, src/scenes/room/fan.ts, src/scenes/room/surfaces.ts, src/scenes/table/draw.ts, src/scenes/vince/puppet/props.ts, src/shop/flare3d.ts, src/shop/pieces3d.ts, src/shop/roughthing.ts, src/ui/roughbatch.ts and more
+why_b6777.py | s.order | lines of the tip's src/*.ts that name renderOrder: 16, in 8 file(s): src/capture/api.ts, src/scenes/phase0/scene.ts, src/scenes/room/build.ts, src/scenes/table/draw.ts, src/shop/flare3d.ts, src/ui/roughbatch.ts, src/ui/words3d.ts, src/world/smoke.ts
+why_b6777.py | s.blend | lines of the tip's src/*.ts that name transparent|blending|alphaTest|alphaToCoverage: 45, in 21 file(s): src/core/sampler.ts, src/hands/sleeve.ts, src/scenes/donnie/built/props.ts, src/scenes/phase0/scene.ts, src/scenes/room/build.ts, src/scenes/room/fan.ts, src/scenes/room/surfaces.ts, src/scenes/sal/built/man.ts, src/scenes/sal/built/sip.ts, src/scenes/table/draw.ts, src/scenes/table/farcast.ts, src/scenes/vince/puppet/props.ts and more
+why_b6777.py | s.side | lines of the tip's src/*.ts that name DoubleSide|BackSide|FrontSide: 60, in 16 file(s): src/faces/viewer.page.ts, src/scenes/phase0/scene.ts, src/scenes/room/build.ts, src/scenes/room/dartboard.ts, src/scenes/room/fan.ts, src/scenes/room/lamp.ts, src/scenes/room/shapes.ts, src/scenes/room/surfaces.ts, src/scenes/sal/built/cap.ts, src/scenes/table/draw.ts, src/scenes/table/farcast.ts, src/shop/props3d.ts and more
+why_b6777.py | s.part | lines of the tip's src/*.ts that name _PART|\"_part\": 63, in 14 file(s): src/faces/body.ts, src/faces/glb.ts, src/faces/viewer.page.ts, src/hands/clay-pose.ts, src/scenes/men/clipsteps.tool.ts, src/scenes/men/glassnight.tool.ts, src/scenes/men/saidto.ts, src/scenes/room/shapes.ts, src/scenes/sal/built/played.ts, src/scenes/sal/built/table.ts, src/scenes/table/cards.ts, src/scenes/table/draw.ts and more
+why_b6777.py | s.compile | lines of the tip's src/*.ts that name onBeforeCompile: 76, in 14 file(s): src/core/instances.ts, src/faces/strand-tile.ts, src/hands/clay-pose.ts, src/scenes/room/dartboard.ts, src/scenes/room/fan.ts, src/scenes/room/lamp.ts, src/scenes/room/surfaces.ts, src/scenes/table/card-atlas.ts, src/scenes/table/draw.ts, src/shop/draw3d.ts, src/shop/roughthing.ts, src/world/lights.ts and more
+why_b6777.py | s.skin | lines of the tip's src/*.ts that name SkinnedMesh|skeleton: 132, in 40 file(s): src/capture/api.ts, src/core/sendonce.ts, src/hands/bare.ts, src/hands/bench.ts, src/hands/clay-pose.ts, src/hands/draw.ts, src/hands/grips.ts, src/hands/index.ts, src/hands/moves.ts, src/hands/poses.ts, src/hands/sources/mouse.ts, src/hands/sources/scripted.ts and more
+why_b6777.py | s.morph | lines of the tip's src/*.ts that name morphTargetInfluences: 13, in 5 file(s): src/capture/mouths.ts, src/faces/head.ts, src/scenes/phase0/scene.ts, src/scenes/sal/built/man.ts, src/scenes/sal/built/sip.ts
+why_b6777.py | s.three | "three": "npm:super-three@0.185.0"
+why_b6777.py | v.file | headVertex.glsl: 20,788 bytes, sha256 7b7c68caffd05141, 672 lines
+why_b6777.py | v.defs | headVertex.glsl, lines that are '#define NAME' for: USE_SKINNING 0, USE_DISPLACEMENTMAP 0, USE_MORPHTARGETS 1, USE_INSTANCING 0, USE_BATCHING 0, USE_LOGDEPTHBUF 0, USE_LOGARITHMIC_DEPTH_BUFFER 0, USE_ALPHATEST 0, ALPHA_TO_COVERAGE 0, DOUBLE_SIDED 0, FLIP_SIDED 0
+why_b6777.py | v.count | headVertex.glsl: #define MORPHTARGETS_COUNT 68
+why_b6777.py | v.part | headVertex.glsl, lines that name _part: 3: 171: attribute float _part; ;; 638: vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0; ;; 639: vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0;
+why_b6777.py | v.sets | headVertex.glsl, lines that set the point's place (transformed): 5: 574: vec3 transformed = vec3( position ); ;; 579: transformed *= morphTargetBaseInfluence; ;; 581: if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ]; ;; 591: transformed = ( bindMatrixInverse * skinned ).xyz; ;; 594: transformed += normalize( objectNormal ) * ( texture2D( displacementMap, vDisplacementMapUv ).x * displacementScale + displacementBias );
+why_b6777.py | g.file | headFragment.glsl: 85,820 bytes, sha256 6ffe29c5c0381acb, 2,109 lines
+why_b6777.py | g.defs | headFragment.glsl, lines that are '#define NAME' for: USE_SKINNING 0, USE_DISPLACEMENTMAP 0, USE_MORPHTARGETS 0, USE_INSTANCING 0, USE_BATCHING 0, USE_LOGDEPTHBUF 0, USE_LOGARITHMIC_DEPTH_BUFFER 0, USE_ALPHATEST 0, ALPHA_TO_COVERAGE 0, DOUBLE_SIDED 0, FLIP_SIDED 0
+why_b6777.py | g.depth | headFragment.glsl, lines that name gl_FragDepth: 2; lines that name discard: 5
+why_b6777.py | OK  | the paper holds p.head as printed: True
+why_b6777.py | OK  | the paper holds p.state as printed: True
+why_b6777.py | OK  | the paper holds q.state1 as printed: True
+why_b6777.py | OK  | the paper holds q.state1.n as printed: True
+why_b6777.py | OK  | the paper holds q.state2 as printed: True
+why_b6777.py | OK  | the paper holds q.state2.n as printed: True
+why_b6777.py | OK  | the paper holds q.weights as printed: True
+why_b6777.py | OK  | the paper holds q.weights.n as printed: True
+why_b6777.py | OK  | the paper holds q.glpos as printed: True
+why_b6777.py | OK  | the paper holds q.glpos.n as printed: True
+why_b6777.py | OK  | the paper holds q.not0 as printed: True
+why_b6777.py | OK  | the paper holds t.row1 as printed: True
+why_b6777.py | OK  | the paper holds t.row2 as printed: True
+why_b6777.py | OK  | the paper holds t.row3 as printed: True
+why_b6777.py | OK  | the paper holds t.row4 as printed: True
+why_b6777.py | OK  | the paper holds t.span as printed: True
+why_b6777.py | OK  | the paper holds k.groups as printed: True
+why_b6777.py | OK  | the paper holds a.mm as printed: True
+why_b6777.py | OK  | the paper holds b.mm as printed: True
+why_b6777.py | OK  | the paper holds f.glb as printed: True
+why_b6777.py | OK  | the paper holds f.mat as printed: True
+why_b6777.py | OK  | the paper holds l.probe as printed: True
+why_b6777.py | OK  | the paper holds l.same as printed: True
+why_b6777.py | OK  | the paper holds l.lines as printed: True
+why_b6777.py | OK  | the paper holds s.offset as printed: True
+why_b6777.py | OK  | the paper holds s.depth as printed: True
+why_b6777.py | OK  | the paper holds s.order as printed: True
+why_b6777.py | OK  | the paper holds s.blend as printed: True
+why_b6777.py | OK  | the paper holds s.side as printed: True
+why_b6777.py | OK  | the paper holds s.part as printed: True
+why_b6777.py | OK  | the paper holds s.compile as printed: True
+why_b6777.py | OK  | the paper holds s.skin as printed: True
+why_b6777.py | OK  | the paper holds s.morph as printed: True
+why_b6777.py | OK  | the paper holds s.three as printed: True
+why_b6777.py | OK  | the paper holds v.file as printed: True
+why_b6777.py | OK  | the paper holds v.defs as printed: True
+why_b6777.py | OK  | the paper holds v.count as printed: True
+why_b6777.py | OK  | the paper holds v.part as printed: True
+why_b6777.py | OK  | the paper holds v.sets as printed: True
+why_b6777.py | OK  | the paper holds g.file as printed: True
+why_b6777.py | OK  | the paper holds g.defs as printed: True
+why_b6777.py | OK  | the paper holds g.depth as printed: True
+why_b6777.py | strings the paper does not hold as printed: 0 of 42; notes: 0
