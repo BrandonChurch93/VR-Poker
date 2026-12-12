@@ -877,3 +877,5 @@ Rough 0ede6f9a: 5.909, 5.519; scaled 4.257. Over 20: 46,340, 43,192; scaled 27,9
 So: better at the peak and its parts, alike on lines, worse here. None picked.
 Why: NOT READ. Nothing MET. Item 216.
 Next: forecast, one start. Mail 8:43 AM.
+
+SENT 8:17 AM MT Dec 12 (the words above, 148 by wc -w).
