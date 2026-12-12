@@ -1,0 +1,34 @@
+row540_rest_words.txt -- ONE SUM BY FILE on the lead's B6878 (1): row 540's cells with the rest cell read at the shapes of the
+page's rest still, to say whether the window of 7.00 to 9.28 mm (the drawing back of the stick's outer end that leaves all eight
+cells inside the row's limit) holds there. Clock read 1:02:45 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. No
+tool of this sum is written yet. No make, no draw, no page run, no test run. Nothing is offered, placed or laid.
+FOUND WHILE PREPARING, by file (/tmp/vh/rest0/zz_rest0.diff.txt and rest0_copy.print.txt, mine of Dec 10): the kept log's rest cell
+was read with NO SHAPE AT ALL (the copy of the test gave the rest cell the face {}), under the words of that day "the page's rest =
+every shape at 0". The page's rest still as read from the page's own scene on Dec 11 (/tmp/vh/joinrest/L_C_film/restb.film.json,
+tick 1,260) carries shapes that are not 0 (mouthFrownLeft 0.25, mouthFrownRight 0.3, mouthPressLeft and Right 0.3,
+vince_toothpickBite 0.5, and the eyes'). The row as the tree has it reads a third face, FACES.rest of presets.json.
+THE TOOL (row540_rest.py; one start; it ends itself at 120 s; it writes its print alone) reads the row as its text has it (lines 201
+to 261, 265 to 281, 315 to 335, 465 to 505 and 541 to 579 of tests/faces.head.vince.test.ts, the same in the clone and in the log's
+export): the stick where the page lays it (the node's place, the file's ride a shape, OWN_POSE.Vince as read at 0743e0b4: moved by
+(-7.636, -0.299, -4.902) mm and turned 9.5 degrees about z), its middle line, the lips' rim and its two ends, the showing skin of
+each lip, the seat's eye of the faces' file ((-0.033391, -0.098559, 1.145566) m, up (-0.003477, 0.999942, 0.010196)), and from them
+the mouth's width, the stick's thickness, its length outside the lips and its slope. On the standing film and rough files.
+ CONTROLS, against the kept log's own numbers: the rest cell with no shape, the scowl and the sideEye of presets.json, on both
+   files: the width within 0.05 mm, the length outside within 0.002, the thickness within 0.001, the slope within 0.15 degrees.
+   The laugh with the shapes of /tmp/vh/pw/laugh.film.json is printed beside the log's laugh, as no control.
+   The page's own lay of the stick at the rest still (restb.film.json, toothpick.local) against the tool's lay with those shapes.
+ NEW: the rest cell at the shapes of the page's rest still, and at FACES.rest of presets.json, on both files.
+ THE WINDOW: for every cell the least and the greatest drawing back of the outer end along the stick that leaves its length outside
+   within 0.06 of F2's; then for all eight, the two rest cells taken (i) with no shape, as the log, (ii) at the page's rest still,
+   (iii) at FACES.rest. The drawing back is taken as the outer end moved in along the middle line, all else as it lies.
+FORECAST (written before the tool; not to be reworded):
+ F1 the controls hold on both files (six cells).
+ F2 the tool's lay of the stick at the rest still is within 0.01 mm of the page's own.
+ F3 with no shape the window reads 7.00 to 9.28 mm, as line3_stick.print.txt had it from the log (each end within 0.05 mm).
+ F4 at the page's rest still the mouth reads 95.5 to 97.5 mm wide on film and 91.0 to 93.0 mm on rough; the length outside 0.46 to
+    0.51 on film and 0.50 to 0.55 on rough; rough stands outside the limit of 0.475.
+ F5 at the page's rest still the window's low end is set by rough rest and lies between 4.00 and 7.00 mm, under the 7.00 mm of the
+    log; its high end stays 9.28 mm (film scowl). So "7.00 to 9.28 mm" would not hold as written, and a window would still exist.
+ F6 one process, under 30 s, peak under 600 MB, root 0 MB.
+WHAT IT CANNOT SAY: the laugh's cell on the faces' own laugh (its mix is in a file of the faces' owner that this tool does not
+read; the log's own numbers stand for it); what a made stick would read (no stick is made); the page's picture.
