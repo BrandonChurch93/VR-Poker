@@ -1,0 +1,38 @@
+piece_words.txt -- THE RULE, THE SIZE, THE FORECAST AND THE BOUND of ONE run by sums (the lead's B7134 (1)). Written Dec 12 after the
+clock read 12:01:31 PM MT by Vince's head's second builder, and pushed before the tool's file (piece_sum.py) is written. The two
+placed files are opened for reading only: public/assets/men/vince-head.rough.glb and public/assets/men/vince-head.film.glb. The
+film file is 9,989,532 B (spare 10,468 B) and no byte of it is touched. No draw, no make, no file written but the print.
+
+THE RULE.
+(a) WHICH PIECE ANSWERS. The upper teeth of each tier are split into pieces by shared points as where_sum.py does it (the same
+    lines), so the film's piece 12 is the piece where_sum.print.txt names so. At rest, for each of the rough's 16 pieces: its
+    triangles, its box, the distance of its box's middle from the middle of the film's piece 12's box, and the mean and greatest
+    distance from the points of the film's piece 12 to that piece's surface. THE ANSWERER is the rough piece with the least mean
+    distance to its surface; the one with the nearest box middle is said beside it.
+(b) MOVE OR SHAPE. The best move (a move only, no turn, 10 rounds, as teeth_sum.py) of the answerer onto the film's piece 12;
+    the mean distance from the film's piece 12's points to the answerer's surface, and from the answerer's points to the film's
+    piece 12's surface, before and after that move; the same for the film's points in the lowest 8 mm of its piece 12 alone; the
+    two boxes' sizes. I call it A MOVE if after the best move the mean from the film's piece 12's points falls under half of the
+    mean before, and SHAPE if not. A turn is not tried; so SHAPE here means "not a move alone".
+(c) THE COUNTS. The row's counts of OPEN of 13 at own00 to own10 (the sums of kinds_sum.py: the same eye, turn, offset, laugh,
+    places and rings), each tier's head with its own toothpick, as it is and with: (i) all its upper teeth taken out and the
+    other tier's put in (a control); (ii) THE ONE PIECE: on the rough head the answerer taken out and the film's piece 12 put
+    in; on the film head its piece 12 taken out and the rough's answerer put in; (iii) the one piece taken out and nothing put
+    in; (iv) nothing taken out and the other tier's one piece put in beside.
+
+THE SIZE: two files of 3.5 MB and 10.0 MB read once; the rays as kinds_sum.py (4.5 s there); the distances over one piece's points
+against 16 small pieces; memory under the cap of 3,000,000 kB as kinds_sum.py was; root 0 MB; the print under 1 MB in /dev/shm.
+
+THE FORECAST, written before the tool:
+N1 (control): the film's piece 12 has 86 triangles and its box's least corner reads (9.194, -110.937, 36.505) mm; the own counts
+   read as kinds_sum.print.txt in 44 of 44 cells; (i) reads as its "teeth_upper alone" rows in 44 of 44 cells (rough head
+   0,0,3,0,4,8,10,13,13,13,13 and 0,0,0,0,3,8,13,13,13,13,13; film head 0,0,0,1,5,9,13,13,13,13,13 and 0,0,0,0,5,11,13,13,13,13,13).
+N2: the answerer (least mean distance) is also the rough piece with the nearest box middle.
+N3: SHAPE: after the best move the mean from the film's piece 12's points to the answerer's surface does NOT fall under half of
+   the mean before.
+N4: on the rough head, (ii) the one piece alone: OPEN summed over the 11 poses reads 73 to 81 at the file's ring and 72 to 80 at
+   1.05 mm (the whole upper teeth read 77 and 76; the head as it is 92 and 91).
+N5: the bound 30 s is kept; 3 to 12 s expected.
+A fallen line stops anything that builds on it and is mailed as it reads; no second start.
+
+THE BOUND: 30 s (the tool's own alarm). No start under 1,640 MB free on root; stop at 1,600 MB.
