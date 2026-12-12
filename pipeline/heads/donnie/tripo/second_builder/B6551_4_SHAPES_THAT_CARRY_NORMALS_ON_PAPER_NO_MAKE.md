@@ -6237,3 +6237,20 @@ Records, row by row:
 - the scratch less the smile rows, by arithmetic, no file made: `b6437/b6729_shapes_in_the_frames_of_more_with_the_smile_rows_left_out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
 - the scratch's smile rows alone, by arithmetic, no file made: `b6437/b6729_shapes_in_the_frames_of_more_with_the_smile_rows_alone_standing_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
 - the scratch's cheekSquint rows alone, by arithmetic, no file made: `b6437/b6729_shapes_in_the_frames_of_more_with_the_cheeksquint_rows_alone_standing_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json`
+
+### Forecast WB, written 9:44 PM MT before the run (reader NOT TRIED)
+
+Reader frames_by_the_smiles_weight_and_the_visemes_weight_off_by_
+point_on_two_files_over_every_frame.py, film ecafd11e against
+scratch 13409779, no row left out, join 0743e0b4e. Out: b6437/b6729_
+frames_by_the_smiles_weight_and_the_visemes_weight_film_ecafd11e_
+against_scratch_13409779_join_0743e0b4e.json.
+
+- WB1 (a CHECK against my every-frame record b6437/b6635_off_by_
+  point_film_ecafd11e_against_scratch_13409779...json): summed over
+  the cells: 29,126 frames; 4,494 with 15 or more further off.
+- WB2 (a GUESS): no cell of smile byte 0 holds a frame with 15 or
+  more further off.
+- WB3 (a GUESS): in the cells of smile byte 129 or over with viseme
+  byte 129 or over, taken together, over half the frames hold 15 or
+  more further off.
