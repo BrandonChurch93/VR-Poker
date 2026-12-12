@@ -28,7 +28,7 @@ STATED means read from a file's words; MEASURED means my run, named.
      one's tick, card and length are not in the print: UNKNOWN.
   d. 0 by the MEASURED line. The test stops at c, so d is not asked by
      the test on this print.
- THE TRIAL (MEASURED, my run of 4:53 to 5:03 PM on e3fcb0cf, print
+ THE TRIAL (MEASURED, my run of 4:54 to 5:03 PM on e3fcb0cf, print
  b6589.c.fourrows.w.e3fcb0cf.raw.txt): red at c, 2 against 0; its three
  MEASURED lines are the same to the byte as the line's.
 
@@ -85,9 +85,10 @@ STATED means read from a file's words; MEASURED means my run, named.
 
 4. THE LEAST THING STILL NEEDED BEFORE THE TRIAL COULD BE OFFERED
  Not forecast; named only. In the order I would need them:
-  a. The first table's cast. Nothing of the trial is cast: he cast my
-     roads print of 4:12 PM and nothing since. The lead's rule: pushed
-     only what the first table builder has checked.
+  a. The first table's cast. Nothing of the trial is cast: the lead's
+     B6589 (4:39 PM) says he cast my roads print, made before the trial;
+     no cast of his has reached me since. The lead's rule: pushed only
+     what the first table builder has checked.
   b. The lead's word on the two red rows. They are red on the line by the
      same numbers, so by my prints they are not the trial's; but whether
      an offer may go from the table while two of its rows are red by name
