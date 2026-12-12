@@ -3,11 +3,12 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright";
 
-const [BASE_DIR, TRIAL_DIR, OUT_DIR] = process.argv.slice(2);
-if (!BASE_DIR || !TRIAL_DIR || !OUT_DIR) {
-  console.error("Usage: node pipeline/faces/render_b6987_sal_rough.mjs <baseDistDir> <trialDistDir> <outDir>");
+const [DIST_DIR, TAG, OUT_DIR, FORCED_LOWEST_ARG] = process.argv.slice(2);
+if (!DIST_DIR || !TAG || !OUT_DIR) {
+  console.error("Usage: node pipeline/faces/render_b6987_sal_rough.mjs <distDir> <tag> <outDir> [forcedLowestFrame]");
   process.exit(1);
 }
+const FORCED_LOWEST = FORCED_LOWEST_ARG !== undefined ? Number(FORCED_LOWEST_ARG) : null;
 mkdirSync(OUT_DIR, { recursive: true });
 
 const MIME = {
@@ -37,9 +38,6 @@ const startServer = async (distDir) => {
   return { srv, url: `http://127.0.0.1:${srv.address().port}` };
 };
 
-const baseSrv = await startServer(BASE_DIR);
-const trialSrv = await startServer(TRIAL_DIR);
-
 const FOV = 16.0;
 const SEAT_EYE = [0, 1.15, 0.95];
 const W = 320, H = 240;
@@ -51,6 +49,7 @@ const CUT_FRAMES = [
   { key: "cut_p2", label: "cut+8t (t=9300)", frame30: 4650 },
 ];
 
+const { srv, url } = await startServer(DIST_DIR);
 const browser = await chromium.launch({
   headless: true,
   args: [
@@ -59,111 +58,138 @@ const browser = await chromium.launch({
   ],
 });
 
-const captureBuild = async (baseUrl, tag, forcedLowestFrame) => {
-  const page = await browser.newPage({ viewport: { width: W, height: H } });
-  const errors = [];
-  page.on("pageerror", (e) => errors.push(String(e)));
-  await page.goto(`${baseUrl}/?tier=rough&capture=1`, { waitUntil: "domcontentloaded", timeout: 90000 });
-  await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
-
-  const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame }) => {
-    const v = window.vrPoker;
-    await v.ready;
-    v.setCaptions(false);
-    v.setFormat(W, H);
-    const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: 9320, captions: false });
-    await v.loadTake(tkC.text);
-
-    const readHead = () => {
-      let root = window.vrPokerWorld?.lights?.group;
-      while (root && root.parent) root = root.parent;
-      const mount = root.getObjectByName("sal_head_mount");
-      if (!mount) throw new Error("mount not found: sal_head_mount");
-      root.updateMatrixWorld(true);
-      const m = mount.matrixWorld.elements;
-      // Local +Z is forward for head mount; downward pitch = atan2(-fy, hypot(fx, fz))
-      let fx = m[8], fy = m[9], fz = m[10];
-      const fl = Math.hypot(fx, fy, fz) || 1;
-      fx /= fl; fy /= fl; fz /= fl;
-      // Ensure forward points toward player seat (+Z)
-      const toSeat = [SEAT_EYE[0] - m[12], SEAT_EYE[1] - m[13], SEAT_EYE[2] - m[14]];
-      if (fx * toSeat[0] + fy * toSeat[1] + fz * toSeat[2] < 0) {
-        fx = -fx; fy = -fy; fz = -fz;
-      }
-      const downPitchDeg = Math.atan2(-fy, Math.hypot(fx, fz)) * (180 / Math.PI);
-      const pos = [m[12], m[13], m[14]];
-      return { downPitchDeg, pos };
-    };
-
-    let lowestFrame = forcedLowestFrame;
-    if (lowestFrame === null) {
-      let maxDown = -Infinity;
-      lowestFrame = 4626;
-      for (let f = 4626; f <= 4644; f += 2) {
-        await v.frame(f);
-        const h = readHead();
-        if (h.downPitchDeg > maxDown) {
-          maxDown = h.downPitchDeg;
-          lowestFrame = f;
-        }
-      }
-    }
-
-    const cells = [
-      ...CUT_FRAMES,
-      { key: "short_low", label: `short low (t=${lowestFrame * 2})`, frame30: lowestFrame },
-    ];
-
-    // Lock seat aim on Sal's head at cut frame so head pitch changes are directly comparable
-    await v.frame(4646);
-    const refHead = readHead();
-    const aim = [refHead.pos[0], refHead.pos[1] - 0.03, refHead.pos[2]];
-
-    const shots = [];
-    for (const c of cells) {
-      v.setCamera(SEAT_EYE, aim, FOV);
-      const fr = await v.frame(c.frame30);
-      const h = readHead();
-      const png = v.png();
-      shots.push({
-        key: c.key,
-        label: c.label,
-        frame30: fr.index,
-        tick: fr.tick,
-        downPitchDeg: Number(h.downPitchDeg.toFixed(2)),
-        png,
-      });
-    }
-    return { lowestFrame, shots };
-  }, { SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame });
-
-  await page.close();
-  const out = {};
-  for (const s of result.shots) {
-    const fname = `sal_rough_${s.key}_${tag}.png`;
-    const b64 = s.png.replace(/^data:image\/png;base64,/, "");
-    writeFileSync(join(OUT_DIR, fname), Buffer.from(b64, "base64"));
-    const { png: _p, ...meta } = s;
-    out[s.key] = { fname, ...meta };
-  }
-  return { lowestFrame: result.lowestFrame, out, errors };
-};
-
 const t0 = Date.now();
-const rBase = await captureBuild(baseSrv.url, "base", null);
-const rTrial = await captureBuild(trialSrv.url, "trial", rBase.lowestFrame);
-const elapsed = ((Date.now() - t0) / 1000).toFixed(1);
+const page = await browser.newPage({ viewport: { width: W, height: H } });
+const errors = [];
+page.on("pageerror", (e) => errors.push(String(e)));
+await page.goto(`${url}/?tier=rough&capture=1`, { waitUntil: "domcontentloaded", timeout: 90000 });
+await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
 
-const meta = {
-  elapsed_s: Number(elapsed),
-  lowestFrame: rBase.lowestFrame,
-  base: rBase.out,
-  trial: rTrial.out,
-  errors: [...rBase.errors, ...rTrial.errors],
-};
-writeFileSync(join(OUT_DIR, "meta.json"), JSON.stringify(meta, null, 2));
+const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame }) => {
+  const v = window.vrPoker;
+  await v.ready;
+  v.setCaptions(false);
+  v.setFormat(W, H);
+  const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: 9320, autoplay: true, captions: false });
 
+  // B6995 (2) gate: check in-page before any still is kept that Sal's action at t=9284 is laugh
+  const parsed = JSON.parse(tkC.text);
+  const menRows = parsed.slices?.men || [];
+  const actionAt = (t) => {
+    let cur = menRows.length ? menRows[0][1] : null;
+    for (const [tk, val] of menRows) {
+      if (tk <= t) cur = val;
+      else break;
+    }
+    return cur?.Sal?.action ?? cur?.sal?.action ?? null;
+  };
+  const salAction9284 = actionAt(9284);
+  if (salAction9284 !== "laugh") {
+    return {
+      aborted: true,
+      salAction9284,
+      autoplay: parsed.autoplay,
+      startTick: parsed.startTick,
+      actions: {
+        t9252: actionAt(9252),
+        t9284: salAction9284,
+        t9288: actionAt(9288),
+        t9292: actionAt(9292),
+        t9296: actionAt(9296),
+      },
+    };
+  }
+
+  await v.loadTake(tkC.text);
+
+  const readHead = () => {
+    let root = window.vrPokerWorld?.lights?.group;
+    while (root && root.parent) root = root.parent;
+    const mount = root.getObjectByName("sal_head_mount");
+    if (!mount) throw new Error("mount not found: sal_head_mount");
+    root.updateMatrixWorld(true);
+    const m = mount.matrixWorld.elements;
+    let fx = m[8], fy = m[9], fz = m[10];
+    const fl = Math.hypot(fx, fy, fz) || 1;
+    fx /= fl; fy /= fl; fz /= fl;
+    const toSeat = [SEAT_EYE[0] - m[12], SEAT_EYE[1] - m[13], SEAT_EYE[2] - m[14]];
+    if (fx * toSeat[0] + fy * toSeat[1] + fz * toSeat[2] < 0) {
+      fx = -fx; fy = -fy; fz = -fz;
+    }
+    const downPitchDeg = Math.atan2(-fy, Math.hypot(fx, fz)) * (180 / Math.PI);
+    const pos = [m[12], m[13], m[14]];
+    return { downPitchDeg, pos };
+  };
+
+  let lowestFrame = forcedLowestFrame;
+  if (lowestFrame === null) {
+    let maxDown = -Infinity;
+    lowestFrame = 4626;
+    for (let f = 4626; f <= 4644; f += 2) {
+      await v.frame(f);
+      const h = readHead();
+      if (h.downPitchDeg > maxDown) {
+        maxDown = h.downPitchDeg;
+        lowestFrame = f;
+      }
+    }
+  }
+
+  const cells = [
+    ...CUT_FRAMES,
+    { key: "short_low", label: `short low (t=${lowestFrame * 2})`, frame30: lowestFrame },
+  ];
+
+  await v.frame(4646);
+  const refHead = readHead();
+  const aim = [refHead.pos[0], refHead.pos[1] - 0.03, refHead.pos[2]];
+
+  const shots = [];
+  for (const c of cells) {
+    v.setCamera(SEAT_EYE, aim, FOV);
+    const fr = await v.frame(c.frame30);
+    const h = readHead();
+    const png = v.png();
+    shots.push({
+      key: c.key,
+      label: c.label,
+      frame30: fr.index,
+      tick: fr.tick,
+      action: actionAt(fr.tick),
+      downPitchDeg: Number(h.downPitchDeg.toFixed(2)),
+      png,
+    });
+  }
+  return { aborted: false, salAction9284, autoplay: parsed.autoplay, lowestFrame, shots };
+}, { SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame: FORCED_LOWEST });
+
+await page.close();
 await browser.close();
-baseSrv.srv.close();
-trialSrv.srv.close();
-console.log(JSON.stringify(meta, null, 2));
+srv.close();
+
+const elapsed_s = Number(((Date.now() - t0) / 1000).toFixed(1));
+if (result.aborted) {
+  console.log(JSON.stringify({ tag: TAG, elapsed_s, errors, ...result }, null, 2));
+  process.exit(2);
+}
+
+const out = {};
+for (const s of result.shots) {
+  const fname = `sal_rough_${s.key}_${TAG}.png`;
+  const b64 = s.png.replace(/^data:image\/png;base64,/, "");
+  writeFileSync(join(OUT_DIR, fname), Buffer.from(b64, "base64"));
+  const { png: _p, ...meta } = s;
+  out[s.key] = { fname, ...meta };
+}
+
+const summary = {
+  tag: TAG,
+  elapsed_s,
+  salAction9284: result.salAction9284,
+  autoplay: result.autoplay,
+  lowestFrame: result.lowestFrame,
+  shots: out,
+  errors,
+};
+writeFileSync(join(OUT_DIR, `meta_${TAG}.json`), JSON.stringify(summary, null, 2));
+console.log(JSON.stringify(summary, null, 2));
