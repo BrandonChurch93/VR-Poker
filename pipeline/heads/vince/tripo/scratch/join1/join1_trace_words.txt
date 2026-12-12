@@ -1,0 +1,28 @@
+join1_trace_words.txt -- THE WORDS AND THE FORECAST of one read by file: THE TRACE OF PX 612, 374 of the seat's still at tick 60 of the
+laugh C6.21 (the lead's B6825 (2)). By /root/vince_head_second after the clock read 11:09:17 PM MT, Dec 11. Written before the tool
+exists. No draw, no make, no test. No bar is set; nothing is called MET.
+
+THE TOOL (join1_trace.py; one process through the guard; ends itself at 60 s; root 0 MB): join1_eye.py's own reading of the files and
+its crossing from the seat's eye (copied), at ONE pose named by its source: /tmp/vh/pw/laugh.film.json (what the page lays at the
+laugh's still, line C6.21, 60 ticks into the laugh: the make's cell (5)), its shapes in its own world.
+ CONTROLS FIRST, else it stops: (a) the files as before (one made file, its sha256 its name, its points the standing file's, 80
+ triangles with a row named twice, 87 joining triangles by the rule); (b) the pose file's shapes are the weights the one draw laid for
+ this still (M_laugh/weights.jsonl, the line of vince_film_seat_laugh_t60.png), each to 0.0001; (c) the four skin points 1689, 1767,
+ 1776, 1870 fall, by this tool's reading, within 0.05 px of where the drawer's own line says they stood on that still (foldRead.fourPx).
+ THEN through the px (612, 374), at 16 places inside it (x 612.125 to 612.875, y 374.125 to 374.875, steps of 0.25), from the eye
+ (0, 1.25, 0.898): on the standing list and on the made list, the face of "head" toward the eye that stands nearest: triangle, part by
+ its three rows, mm from the eye; whether that triangle is one the make changes (a row named twice on the made file), a joining
+ triangle, one of the seven left; and on the standing list every joining triangle the ray crosses (either facing) with how far behind
+ the nearest it stands. Also eyeball_L, eyeball_R and the toothpick at the FILE's own place.
+ THE FOUR of the first mouth's builder (9462, 8765, 8772, 11358) are numbers of the ROUGH file's list (12,646 triangles); this still is
+ drawn from the FILM file (50,600 triangles). The tool says the film triangle's number and part; it cannot be "one of the four" by
+ number. Whether a rough triangle of those four lies at the same place of the mouth is NOT READ here.
+
+FORECAST, before the tool exists:
+ T1. The controls hold.
+ T2. On the standing list the nearest face toward the eye is skin or hidden skin by its rows at all 16 places, and at 1 to 8 of the 16
+     places a joining triangle is crossed within 0.5 mm of the nearest (the make's "first by the word").
+ T3. Each joining triangle so crossed is one the make changes, and none is one of the seven left.
+ T4. On the made list the nearest face toward the eye is the standing list's own nearest triangle at all 16 places.
+ T5. One process, under 30 s, peak under 600 MB, root 0 MB.
+ A line that falls is said as fallen and is not reworded.
