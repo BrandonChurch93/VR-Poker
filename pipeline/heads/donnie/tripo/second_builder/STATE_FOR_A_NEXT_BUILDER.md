@@ -3025,3 +3025,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 7:00 AM.
+
+## Note of 6:48 AM MT Dec 12
+
+- Mail of 6:46 AM (149 words; read NW) sent, marked sent
+  (cffa487bf).
+- Forecast NX and its reader pushed first (0eb8841dc). ONE start
+  is RUNNING since 6:48 AM: /dev/shm/s1/nx.sh, log
+  /dev/shm/s1/nx.log, bound 25 minutes (ends by 7:13 AM at the
+  latest); disk / at its start 2,985 MB. If this turn ends with
+  it running, its last line "bound-or-end N" in the log says how
+  it ended; its two records go to b6437/b6945_point_frames_off_
+  over_10_and_over_20_degrees_*.
+- Next: read NX in the B6551 paper, item 205 in the table, mail
+  by 7:12 AM.
