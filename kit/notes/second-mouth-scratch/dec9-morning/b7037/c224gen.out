@@ -1,0 +1,31 @@
+c224gen at 8:38:58 AM: c218.gen.mjs dbdfa08c5e4b (as c218gen.sh wrote it: dbdfa08c5e4b); line 281 of it begins: // ---- c218's own end: the hold's read 
+node --check rc 0
+the made tool: 302 lines, sha256 493218852967; its first 280 lines the same as c218.gen.mjs's: yes
+c224.sh: bash -n rc 0; 80 lines (c218.sh 75); sha256 1295d68b71a0
+lines of c224.sh that differ from c218.sh or are new: 17
+> # c224.sh: made from c218.sh by c224.sed (B7037 (3)). THE ONE START: the film tier read twice, the trial 6a754a5a then the copy 561730da, each handed to the page by the tool's own route from where it is kept. Nothing is laid in the run tr
+> #  The tool is /tmp/l99/c224.gen.mjs (made by c218gen.mjs from my kept test: readHold as it stands, the loop's points
+> #  THE READ: in /tmp/wtJ: checkout of bcbbbe7c, node c224.gen.mjs with npm_config_logs_max=1000 and no head named,
+> D=/tmp/l99; O=$D/c224.$N.full.txt; NP=/home/user/.npm/_logs; G=$D/c224.gen.mjs; LG=$D/page_$N.log; C=bcbbbe7cec31e2bd19432646fd0917d77837c39b
+> TR=/tmp/l11/s6650.film.glb; CP=/tmp/t6881/s6650.noSmileLeft.film.glb
+> PL(){ pgrep -f 'npx-cli|node_modules/.bin/vitest|node_modules/.bin/vite|wt26/node_modules/vitest|ms-playwright/chromium|vite --port|c165_chain|/tmp/don/|c224.gen.mjs' | wc -l; }
+> echo "c224, the one start of B7037 (3), my tool that reads the page at the hold on the film tier, the trial then the copy, each handed to the page, label $N. BEFORE at $(CK): memory $(MF) MB free; /tmp $(DF) MB free; root $(df -m / | awk 
+> [ -s $G ] && [ "$(sha256sum $G | cut -c1-12)" = "$(cat $D/c224.gen.sha 2>/dev/null)" ] || F="$F; the made tool is not as c218gen.sh wrote it"
+> [ "$(sha256sum $TR | cut -c1-8)" = 6a754a5a ] || F="$F; the trial is not 6a754a5a"
+> [ "$(sha256sum $CP | cut -c1-8)" = 561730da ] || F="$F; the copy is not 561730da"
+> echo "   the checks: process 0, label unused, the made tool $(cat $D/c224.gen.sha 2>/dev/null), no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's $(wc -l < $D/$N.npmlogs.start.txt) logs as named, the two
+>   env -u DONNIE_MOUTHPAGE_FILM -u DONNIE_MOUTHPAGE_ROUGH npm_config_logs_max=1000 C224_OUT=$D/$N C224_TRIAL=$TR C224_COPY=$CP node $G >> $LG 2>&1; RC=$?
+>  echo "THE FILES KEPT: $(for t in trial copy; do [ -s $D/$N.$t.json ] && echo -n "$N.$t.json $(wc -c < $D/$N.$t.json) bytes; " || echo -n "$N.$t.json NOT THERE; "; done)"
+>  echo "THE TOOL'S LINES ($(grep -c '' $LG 2>/dev/null) lines in the log; those that begin [c224], each cut at 700 letters):"
+>  grep -F '[c224]' $LG | cut -c1-700 | fold -w 190 | sed 's/^/   /'
+>  echo "   other lines of the log, the first 4: $(grep -vF '[c224]' $LG | sed -n '2,5p' | cut -c1-150 | tr '\n' '|')"
+> echo "THE TWO FILES AFTER: trial $(sha256sum $TR | cut -c1-12), copy $(sha256sum $CP | cut -c1-12)"
+c218 left in c224.sh: 5 lines; C224_OUT lines 1; guards of the two files 2
+the run tree: HEAD 4afd7ee6, status lines 0
+[c224] dry: the tool loaded; readHold is a function; no vite, no browser, no page
+the dry load's rc 0 (the run tree stands at 4afd7ee6 for it)
+after: the run tree HEAD 4afd7ee6, status lines 0; processes of the draw's kind 0
+No vite, no browser, no page. Nothing deleted. It meets nothing.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 30; limit 40)
