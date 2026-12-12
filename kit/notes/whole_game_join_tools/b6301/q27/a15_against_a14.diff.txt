@@ -1,0 +1,9 @@
+162a163,164
+>   // B6654 R3: the browser's own trace (all its processes), begun before the address, ended at the read; written to /dev/shm, never to root.
+>   await browser.startTracing(null, { categories: ["toplevel", "gpu", "gpu.angle", "viz", "cc", "benchmark", "disabled-by-default-gpu.decoder", "disabled-by-default-gpu.service"] });
+167c169
+<     T.sit = Date.now(); await new Promise((r) => setTimeout(r, 30000)); T.read = Date.now();
+---
+>     T.sit = Date.now(); await new Promise((r) => setTimeout(r, 12000)); T.read = Date.now(); /* R3: 12 s, not 30 s, to keep the trace small */
+169a172
+>     { const buf = await browser.stopTracing(); writeFileSync(`/dev/shm/b6547/a15_${process.argv[4] || "L"}.trace.json`, buf); out(`R3 trace ${buf.length} bytes to /dev/shm`); }
