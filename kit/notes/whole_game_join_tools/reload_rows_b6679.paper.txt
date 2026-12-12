@@ -47,7 +47,7 @@ The file: tests/page.b3635-reload.test.ts on the tip 0743e0b4e5e8990add0835022de
    (c) WHAT I CANNOT TELL ON PAPER: whether the row's ask for the drawer's name (line 358) is answered at once on rough or stands until the swap ends.
        If at once: (b) as written. If it stands (the head says it does on film): the reload is asked when the callbacks come again, the first swap is
        NOT in the row's number, and the number is what the seated page does next. MEASURED in four press loads of mine on the tip: a callback of
-       4,816 to 5,694 ms begins 98 to 218 ms after the callbacks come again (the waits on the drawer I mailed before: N1 4,990.2 ms), and 3.5 to 3.8 s
+       4,816 to 5,694 ms begins 98 to 218 ms after the callbacks come again (the waits on the drawer I mailed before: N1 4,990.2 ms), and 3,489 to 3,925 ms
        with no callback follow it. That also sits at about 5 s. Which of the two it is: UNKNOWN. No reload was read by me today, and none was allowed.
        The record that would tell: the time the name ask returns, beside the row's own two prints. The row does not print it.
    (d) NOT SHOWN by anything here: that the reload's commit waits for the drawer's main thread. It is the head's finding (3 above) and fits my times.
@@ -56,9 +56,10 @@ The file: tests/page.b3635-reload.test.ts on the tip 0743e0b4e5e8990add0835022de
    I read nothing on film today: every number of mine is rough. So neither 3.84 s nor 7 s speaks for film directly.
    By the head (STATED): one film frame costs the software drawer 62 to 66 s and the reload waits for the frame in work; the row reads 60.94 to 68.92 s.
    ARITHMETIC ONLY: config/showcase.json gives film 16 samples and rough 4x in one pass; the head says a film frame is drawn "16 samples of 290, and 1";
-   16 times 3.84 s is 61.4 s, inside the head's 62 to 66 s within 1 s and inside the reader's prints (61.37 to 63.01 s). If a film sample costs what a
+   16 times 3.84 s is 61.4 s: 0.6 s under the head's 62 to 66 s, and inside the reader's prints (61.37 to 63.01 s). If a film sample costs what a
    rough picture costs, the film row is red at twelve times its bar with no other cause, at every reading. Not measured on film by me.
    A first-picture share (3.0 to 3.3 s once) would be 5% of that number; it does not decide the film row either way.
 
 7. WHAT I DO NOT SAY
    No bar is moved, no row is touched, no mend is proposed. Nothing here speaks for a graphics card or a headset.
+CORRECTED (clock read 7:32:02 PM MT), two slips of mine in the first writing: "3.5 to 3.8 s" in 5 (c) is 3,489 to 3,925 ms; "inside the head's 62 to 66 s within 1 s" in 6 is 0.6 s under it.
