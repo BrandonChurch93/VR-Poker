@@ -5149,3 +5149,36 @@ the surface's normal turns so far there (triangles that fold or are
 near area 0 at the corners?) is UNKNOWN: not read.
 
 Forecast tally after TS: 370 cells, 87 not held, 4 not judged.
+
+### Forecast FW1 to FW5, written 7:33 PM MT Dec 11, before the run
+
+The read: WHY the surface's own normal turns so far at the 38 named
+points. glbedit.normals (his, not changed) takes the area-weighted
+mean of the skin triangles round every point STANDING AT THAT PLACE.
+If two sheets share a place at rest (the two lips where they touch)
+and a shape parts them, the mean jumps. New reader of mine, not
+tried:
+`the_place_shared_at_rest_and_its_parting_at_named_points_shape_by_shape.py`.
+A SUM IN MEMORY, no head file made, film ecafd11e, NOT FITTED. Not a
+draw. Calls nothing MET.
+Read against his records and tools before writing: his
+open_normals.py's own first lines say (his words, MEASURED by him on
+the rough of 86a2d783) that a point in the closed mouth's crease
+holds the crease's normal and that the corner's web stays unlit when
+the mouth opens; his normals_into_shapes.py names "where the two lips
+touch at rest" and "the mouth's corners lie on that line's ends";
+his shape_normal_rows_count.json counts 18 points where the lips
+touch on an older film (e5d84f06). So the crease at rest is HIS
+finding, not mine. No record of his that I opened holds the count of
+points at one place at these 38 or a turn at a small weight.
+
+- FW1: 30 or more of the 38 named points share their place at rest
+  with another skin point.
+- FW2: at 20 or more of the 38 the sum of the area normals round the
+  place is under half the sum of their lengths at rest.
+- FW3: under viseme_aa at weight 0.01 the surface's own normal at a
+  named point turns over 45 degrees.
+- FW4: under 30 or more of the 47 shapes, at weight 0.01, a named
+  point's surface normal turns over 45 degrees.
+- FW5: under viseme_aa at weight 1 the place of 20 or more of the 38
+  has parted.
