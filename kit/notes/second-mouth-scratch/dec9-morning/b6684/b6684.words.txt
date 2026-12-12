@@ -1,0 +1,16 @@
+b6684 words, before the draw. B6684 (the lead, clock 7:32 PM MT Dec 11) (4): YES to one still of the trial.
+
+c139, SCORED (print c139.out): G1 HELD (81 of 81). G2 MISSED (9 of 75). G3 MISSED in two parts (2.000 mm, not under 2; the trial keeps a skin row at the input row's place at all 6); its part on the POSITION steps HELD.
+
+THE DRAW: the trial /tmp/l11/s6650.film.glb (6a754a5a), my page test's 16 film rows, with a probe copy laid in /tmp/lay and taken off after.
+The probe (c140.build.py 40 742 773 524 551): c129's probe with the name of a lamp no light has. It prints the px block of the test's OWN first still (x 774..905, y 518..558) and one block more of the same still (x 742..773, y 524..551, where the 6 loop rows stand by the lay, c140.out). It takes no still more and sets no lamp. So the cost should be nearer the plain draw's 594 s than 650 s.
+
+THE FAR DOTS, said before the draw: they cannot be counted from this still. "0, 58, 66, 0 by what the stills draw" was counted on the far-dots test's own four stills (tests/world.donnie.fardots, another eye and distance, a draw of 721 s on Dec 10). This still is the page's close one at row 1's pose. So "count the far dots on the trial from that still" will be NOT DONE, by name. A count needs the far-dots test's own draw: a second draw, which I do not take.
+
+FORECAST, each scored after
+E1. Red rows: 1, 5, 8, 9, 12 left, 13, 15. 7 failed, 9 passed, as on the trial's first draw. Row 1: 19 dark px in 7 columns again.
+E2. Row 1's dark columns on the still: none of box x 134 to 142. Dark at 132, 256, 258, 260, 263, and one or two of 255, 257, 146.
+E3. Read from the block by the test's rule, row 1 gives the row's own 19 px in 7 columns. If not, my read of the block is at fault and I say so.
+E4. The 6 loop rows: by the lay they stand at screen x 757.5 to 758.9, y 535.5 to 538.7, with a triangle of my piece in front at 3 of the 6. In the box x 755..761, y 533..541 (63 px) at least 3 px read under Lum 70. I hold no base print of that box, so it is read alone, not against the base.
+E5. The probe prints "p3 no still"; no lamp is set. The run ends in 585 to 670 s with no time-out; lowest disk 3,115 MB or over.
+E6. Far dots: not scored by this draw. If the far-dots test were drawn on the trial I would forecast 0, 58, 66, 0 by its stills, each within 8, and the old rule's counts as the base's, since the trial's places are the base's row for row.
