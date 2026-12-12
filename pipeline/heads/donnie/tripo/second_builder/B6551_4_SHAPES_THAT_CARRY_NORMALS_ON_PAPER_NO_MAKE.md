@@ -13172,3 +13172,116 @@ way, face or set is picked or offered.
 - OQ7 (a GUESS): rough: in the class of jawOpen alone the rows
   shared by size read a mean off over SCALED's.
 No cause supposed.
+
+### Read OQ, written 9:04 AM MT Dec 12 (run 8:53 to 9:03 AM by its log)
+
+By sum over EVERY FRAME of his 170 line files (29,607 frames),
+NOT FITTED, NO head file made, NO draw (read OP's reader
+6af40eeea, unchanged, git diff against its commit: 0 lines,
+given --kinds line --jawscale 0.62; two records b6437/b6945_the_
+off_over_his_lines_frames_by_which_shapes_of_the_joins_laugh_
+stand_in_the_frame_under_rows_that_share_out_its_remainder_at_
+hold_1_jaw_1_two_ways_beside_rows_scaled_a_row_on_every_shape_
+{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json). ONE start,
+inside its bound of 25 minutes (8:53 to 9:03 AM by its log);
+disk / at its start 2,961 MB. Heads read back: ecafd11e 0ede6f9a
+13409779. Its log of errors is empty. The frames are read as
+read OM read them (jawOpen times 0.62); the beat floor, caps,
+eases and adds of rest the page lays on a spoken frame are not
+laid.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1. The frames fall in 12 classes by the shapes of
+that face that stand in them. Of 40 shapes that stand in any
+line frame: jawOpen 25,615 frames; browInnerUp 23,549; the outer
+brows 22,260 and 21,452; mouthSmile's pair and cheekSquint's
+pair 14,651 each; mouthLowerDown and mouthUpperUp in none.
+Film ecafd11e, TIER film, the lips' box; frames; moved
+point-frames (in 100 of all); mean off no rows; SCALED; by size;
+evenly; then point-frames over 20 degrees SCALED; by size;
+evenly:
+- three brows, squint, smile AND jawOpen: 12,596; 10,064,003
+  (43.8); 13.364; 4.781; 4.817; 4.755; over 20: 455,852;
+  443,775; 437,262.
+- three brows and jawOpen: 6,126; 4,837,356 (21.1); 12.197;
+  3.856; 3.917; 3.936; over 20: 186,479; 187,692; 189,179.
+- jawOpen alone: 4,373; 3,413,984 (14.9); 11.04; 6.076; 6.091;
+  6.103; over 20: 259,683; 258,157; 258,922.
+- three brows, squint, smile, NO jawOpen: 2,053; 1,640,054
+  (7.1); 9.168; 3.265; 3.447; 3.394; over 20: 36,608; 35,547;
+  34,559.
+- browInnerUp and jawOpen: 1,818; 1,452,556 (6.3); 12.661;
+  5.545; 5.58; 5.597; over 20: 99,673; 99,922; 100,096.
+- browOuterUpLeft and jawOpen: 701; 560,097 (2.4); 13.885;
+  5.829; 5.854; 5.854.
+- no shape of the face: 875 (472 move the box); 363,032 (1.6);
+  10.751; 5.18 under each; over 20: 20,899 each.
+- three brows: 676 (599); 317,598 (1.4); 11.403; 2.021 under
+  each.
+- browInnerUp alone: 280 (279); 221,756; 9.998; 5.679 under
+  each.
+- browOuterUpLeft alone: 107; 85,493; 10.818; 5.376 under each.
+- two classes of 1 frame each (799 moved point-frames each).
+Rough 0ede6f9a, TIER rough, the lips' box:
+- three brows, squint, smile AND jawOpen: 12,596; 5,592,554
+  (43.8); 15.309; 5.967; 5.604; 5.554; over 20: 364,021;
+  325,907; 322,919.
+- three brows and jawOpen: 6,126; 2,694,986 (21.1); 14.815;
+  4.726; 4.808; 4.778; over 20: 139,660; 141,591; 140,379.
+- jawOpen alone: 4,373; 1,907,002 (14.9); 13.593; 7.375; 7.396;
+  7.395; over 20: 198,692; 198,916; 198,815.
+- three brows, squint, smile, NO jawOpen: 2,053; 911,403 (7.1);
+  9.54; 3.191; 3.619; 3.494; over 20: 18,279; 21,016; 20,549.
+- browInnerUp and jawOpen: 1,818; 807,177 (6.3); 13.859; 6.027;
+  6.01; 5.998.
+- browOuterUpLeft and jawOpen: 701; 311,244 (2.4); 16.129;
+  7.072; 7.067; 7.04.
+- no shape of the face: 875 (471); 202,487 (1.6); 10.509; 5.48
+  under each; over 20: 14,327 each.
+- three brows: 676 (470); 177,113; 11.425; 1.748 under each.
+- browInnerUp alone: 280 (279); 123,359; 9.004; 4.681 under
+  each.
+- browOuterUpLeft alone: 107; 47,508; 10.783; 4.806 under each.
+- two classes of 1 frame each (444 moved point-frames each).
+Totals as read OM: film 29,126 frames that move the box,
+22,957,527 moved point-frames; 12.33; 4.723; 4.77; 4.746. Rough
+28,996; 12,775,721; 14.258; 5.665; 5.556; 5.517.
+OQ1 HELD (170; 29,607; 29,126; 22,957,527; 12.33; 4.723; 4.77;
+4.746; 1,123,518; 1,110,148; 1,105,153; 28,996; 12,775,721;
+14.258; 5.665; 5.556; 5.517; 833,112; 798,271; 793,899; the
+classes sum to 29,607 and to those totals). OQ2 HELD (363,032
+and 202,487 moved point-frames; 5.18 and 20,899 under each; 5.48
+and 14,327). OQ3 HELD (none). OQ4 HELD (the class of all eight
+names it; 10,064,003). OQ5 HELD (3,413,984; 6.091 over 6.076).
+OQ6 HELD (one such class, 1,640,054: 3.447 over 3.265; the other
+class that names the smile without jawOpen holds 799). OQ7 HELD
+(7.396 over 7.375).
+Read against his records: none of his holds line frames under
+any rows; nothing here was read against them.
+So by sum alone: (1) ON THE LINES the class where the rows
+fitted to the join's face read most over SCALED on sound and cue
+(the brows, squint and smile WITHOUT jawOpen) holds 7.1 in 100
+of the moved point-frames; on sound and cue it holds 42.4 (read
+OP). There they read over SCALED again: film 3.265 against 3.447
+and 3.394; rough 3.191 against 3.619 and 3.494. (2) In the class
+of all eight (43.8 in 100) film reads near SCALED (4.781 against
+4.817 by size and 4.755 evenly) and rough UNDER it (5.967
+against 5.604 and 5.554); all of the sum by which rough reads
+under SCALED over the lines lies in that class and two small
+ones of a brow and jawOpen. (3) Where jawOpen stands with no
+squint or smile (four classes, 44.7 in 100 together) the sets
+read within 0.09 of each other on both heads. (4) BESIDE, under
+SCALED and under every set alike: the frames of jawOpen alone
+read the highest
+mean off of the large classes (film 6.076, 259,683 point-frames
+over 20 degrees of 3,413,984; rough 7.375); the rows fitted to
+the laugh do not change that (6.091; 7.396). Which shapes not of
+the face stand there (visemes) was not read by class.
+These are frames as the files write them, not the limit's face
+and not what the page lays. Sums of no file: no head holds these
+rows; the limit of 5 is MET by nothing here; nothing here is a
+fit of a head, a draw or a px; no plan of a mend; no weight,
+row, way, face or set is picked or offered.
+Why: NOT READ as a cause; items 222, 224, 225 and 226 are
+readings of where. No cause supposed. Nothing MET; no set picked
+or offered.
+- Tally: 810 cells, 184 not held, 5 not judged.

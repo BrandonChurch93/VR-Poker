@@ -3527,3 +3527,24 @@ and you say which in your next mail."
   needed. If this turn ends first: do not start it again while
   it runs (pgrep -f oq.sh); read the log, write read OQ as item
   226, mail by 9:25 AM.
+
+## Note of 9:04 AM MT Dec 12
+
+- THE START OF 8:53 AM ENDED 9:03 AM inside its bound; no start
+  is running. Read OQ written (item 226): the lines' frames by
+  the same classes (read OP's reader unchanged). All 7 cells
+  held. Tally 810 cells, 184 not held, 5 not judged. The class
+  without jawOpen (brows, squint, smile) holds 7.1 in 100 of the
+  lines' moved point-frames (42.4 of sound and cue); there the
+  rows read over SCALED on both heads. In the class of all eight
+  (43.8 in 100) film reads near SCALED, rough under it.
+  mouthLowerDown and mouthUpperUp stand in NO frame of any file
+  of his (line, sound, cue), as the files write them.
+- A SLIP OF MINE, said here: commit bc2abea71 is named "read OQ
+  by sum, two records, item 226" and holds the two records
+  ALONE; the paper's step stopped on a line over 68 letters
+  before it wrote, and the commit went on. The read and item 226
+  are in the commit after it. Nothing was lost; no number
+  changed.
+- Item 226 NOT YET MAILED at this note; mail promised 9:25 AM.
+  Next item 227; next read OR.
