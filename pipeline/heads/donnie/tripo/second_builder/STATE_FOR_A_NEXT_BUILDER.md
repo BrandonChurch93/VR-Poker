@@ -3254,3 +3254,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   sound files and 3 cue files in the join's public/faces).
 - Sums in memory; no weight, row, way or set is picked or
   offered. No start is running.
+
+## Note of 8:13 AM MT Dec 12 (forecast OG)
+
+- Forecast OG pushed before its run: his laugh's peak at 0.25,
+  0.5, 0.75 and 1 of its weights under SCALED, MADE and read
+  OF's two sets of rows; a new reader; run script
+  /dev/shm/s1/og.sh, log /dev/shm/s1/og.log; bound 10 minutes.
+  If this note is the last, read og.log for "bound-or-end".
+- Read OF (item 214) is not yet mailed; mail due 8:27 AM.

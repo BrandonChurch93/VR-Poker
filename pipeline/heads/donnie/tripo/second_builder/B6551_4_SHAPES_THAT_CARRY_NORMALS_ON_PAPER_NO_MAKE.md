@@ -11762,3 +11762,48 @@ the keys furtherOff outside my folder: 0 files; the face's
 no-rows cells are his reader's, record b6635, film). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 742 cells, 169 not held, 5 not judged.
+
+### Forecast OG, written 8:13 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at PARTS OF ONE face, his laugh's peak (the face
+of the row B2266 (5); weights as forecast NZ names them), NOT
+FITTED; a new reader of mine, the_off_at_named_parts_of_one_
+named_face_under_rows_scaled_rows_made_and_rows_that_share_out_
+the_whole_face_s_remainder_two_ways_by_sum_no_file_made.py,
+committed with this forecast before it runs; it was parsed, never
+run; no head file and no frame was read. Run script
+/dev/shm/s1/og.sh (it stops before any run if a record's name is
+over 255 bytes; the names are 191 and 192 by wc -c, taken before
+this was written). NO head file made, no draw. ONE start: two
+runs, one after the other, a row on every shape, --parts
+0.25,0.5,0.75,1: film ecafd11e (67), rough 0ede6f9a (57). Its
+bound: 10 minutes for the whole start (read OE took under 1); by
+B6945 (4), if it ends by the bound alone it may go once more at
+15 minutes. Disk / at the start is printed first.
+Read: read OF's rows carry the peak's remainder and were read at
+the peak and over the lines' frames alone. This read asks by sum
+what they read on the way to the peak: the face with EVERY
+weight of the peak times 0.25, 0.5, 0.75 and 1 (a face of my own
+making for the sum; I have not read that the page's laugh passes
+through these faces). At each part, at the skin points of the
+lips' box that the face moves: the off under no rows, SCALED,
+MADE (each shape's row made at its own weight in that face), and
+the rows shared by size and evenly. Sums in memory; no file
+holds them; no plan of a mend; no weight, row, way or set is
+picked or offered.
+
+- OG1 (a CHECK against read OF's and OE's records): at part 1:
+  film: 799 points, mean off no rows 27.62, SCALED 11.52, MADE
+  11.39, shared by size 0.05, evenly 0.05. Rough: 444; 28.45,
+  16.5, 16.36, 0.02, 0.02.
+- OG2 (a GUESS): film: at part 0.75 the rows shared by size read
+  a mean off under SCALED's at that part.
+- OG3 (a GUESS): film: at part 0.25 the rows shared by size read
+  a mean off over SCALED's at that part.
+- OG4 (a GUESS): film: at parts 0.25 and 0.5 MADE's mean off is
+  at or under SCALED's.
+- OG5 (a GUESS): film: at none of the four parts do the rows
+  shared by size read a mean off over 5 degrees.
+- OG6 (a GUESS): rough: at part 0.75 the rows shared by size
+  read a mean off under SCALED's at that part.
+No cause supposed.
