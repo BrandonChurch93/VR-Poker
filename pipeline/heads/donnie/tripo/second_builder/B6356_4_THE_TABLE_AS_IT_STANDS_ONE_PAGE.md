@@ -1978,6 +1978,43 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   covering the ball. None names a streak, a light ridge, a dent
   or orange at an eye. No draw read.
 
+173. Added 1:55 AM MT Dec 12: read MU by sum over every frame, NO head
+  file made (new reader where_the_further_off_points_of_named_
+  twos_of_shapes_lie_by_sum_over_every_frame.py, c63d709e3;
+  record b6437/b6884_where_the_further_off_points_of_six_twos_
+  of_shapes_lie_a_row_on_every_shape_film_ecafd11e_join_
+  0743e0b4e.json).
+  Film ecafd11e NOT FITTED, a row on every shape; a place is mm
+  of the file at rest (lips' box x -45 to 45, y -110 to -70); no
+  part of the face is named. Per two: moved point-frames where
+  both stand with a row / further off of those / different
+  points that hold any further off (of the points where both
+  stand) / mean place x, y, z weighted by further off / further
+  off at x under 0, at x 0 or over / share on the 10 points with
+  the most.
+  jawOpen + viseme_aa: 4,054,415 / 100,590 / 205 of 661 / 12.5,
+  -91.0, 16.6 / 33,947, 66,643 / 0.250.
+  mouthFrownRight + noseSneerRight: 424,048 / 79,049 / 126 of
+  272 / -31.9, -90.1, 18.0 / 74,147, 4,902 / 0.178.
+  mouthPressRight + noseSneerRight: 282,820 / 68,328 / 95 of 179
+  / -35.5, -90.1, 17.5 / 68,328, 0 / 0.207.
+  mouthFrownRight + mouthPressRight: 320,852 / 69,776 / 94 of
+  196 / -35.5, -90.2, 17.4 / 69,776, 0 / 0.206.
+  mouthFrownLeft + noseSneerLeft: 380,396 / 59,433 / 109 of 244
+  / 31.0, -90.4, 17.7 / 4,211, 55,222 / 0.221.
+  mouthPressLeft + noseSneerLeft: 243,320 / 49,927 / 80 of 154 /
+  35.6, -90.3, 17.5 / 0, 49,927 / 0.263.
+  The points with the most: Right twos, points 2108 (-37.0,
+  -89.7, 18.5) and 2223 (-36.2, -90.2, 18.7), 1,457 to 1,478
+  each; Left twos, points 2268 (39.1, -89.9, 16.7) and 2389
+  (37.9, -89.2, 18.1), 1,460 to 1,496 each; jawOpen + viseme_aa,
+  point 2089 (39.4, -91.0, 15.3), 3,074.
+  MU1 HELD. MU2 FELL (126 points, not fewer than 100). MU3 HELD
+  (x -31.9 and 31.0). Read against his records: none holds a
+  count of further-off point-frames. Why: NOT READ. No cause
+  supposed. Nothing MET; no set picked or offered.
+- Tally: 560 cells, 128 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

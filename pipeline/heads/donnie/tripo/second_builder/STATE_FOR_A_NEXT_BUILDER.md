@@ -2662,3 +2662,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   owner; no task, nothing to mend; item 171 says which are on
   my list as far as the digest tells. His lines with px are to
   be passed whole by the lead.
+
+## Note of 1:55 AM MT Dec 12
+
+- Mail of 1:52 AM sent (B6884's four lines in it; item 172 sets
+  right item 171's word on his records). Read MU (item 173; new
+  reader where_the_further_off_points_of_named_twos_of_shapes_
+  lie_by_sum_over_every_frame.py, c63d709e3; not to change; run
+  script /dev/shm/s1/mu.sh, about 7 minutes). Tally 560 cells,
+  128 not held, 5 not judged. Wrong words through 68.
