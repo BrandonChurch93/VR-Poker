@@ -539,6 +539,7 @@ export const createStage = (o: StageOptions) => {
     if (night || worldTake) await useGame();
     else await useSet(setOf(tier));
   };
+  let holdOneLiveRaf = false;
   let ready: Promise<boolean> = (o.beforeBuild ? o.beforeBuild() : Promise.resolve()).then(useNeeded).then(() => {
     if (o.mode !== "capture") {
       let before: number | null = null;
@@ -556,6 +557,7 @@ export const createStage = (o: StageOptions) => {
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
+          holdOneLiveRaf = false;
           if (contextHold.lost()) {
             liveFence = null;
             fenceGate.reset();
@@ -565,8 +567,12 @@ export const createStage = (o: StageOptions) => {
           return;
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
-        if (headset && !session) return;
+        if (headset && !session) {
+          holdOneLiveRaf = false;
+          return;
+        }
         if (session) {
+          holdOneLiveRaf = false;
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
           const world = night?.engine.world;
           const again = !!world && world.hands.presses.includes("watch.seat") && seatedAgainAt !== world.tick;
@@ -607,6 +613,10 @@ export const createStage = (o: StageOptions) => {
           // The night is over, or the player left the table: the session ends, and with it the player stands up.
           if (night.engine.world.ui.screen === "over") void session.end();
         } else {
+          if (!frozenIdle && !stepped && !o.continuousIdle && !o.syncLiveFrames && holdOneLiveRaf) {
+            holdOneLiveRaf = false;
+            return;
+          }
           if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && liveFence) {
             if (gl.getSyncParameter(liveFence, gl.SYNC_STATUS) === gl.UNSIGNALED) return;
             gl.deleteSync(liveFence);
@@ -670,7 +680,8 @@ export const createStage = (o: StageOptions) => {
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
             lastLiveDrawEnd = drawEnd;
-            if (fenceGate.record(frameMs)) {
+            if (!stepped && fenceGate.record(frameMs)) {
+              holdOneLiveRaf = true;
               liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
               if (liveFence) gl.flush();
             }
@@ -900,6 +911,7 @@ export const createStage = (o: StageOptions) => {
     /** For tests: the clock stops following real time and is stepped that many ticks. */
     step: (ticks = 1) => {
       stepped = true;
+      holdOneLiveRaf = false;
       take = null;
       worldTake = null;
       const n = Math.max(0, Math.floor(ticks));
@@ -991,6 +1003,7 @@ export const createStage = (o: StageOptions) => {
         useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
         // B767 (2): release flat-screen sampler targets at headset session start (drawHeadset renders straight to XR);
         // they are reallocated on demand when flat-screen drawing resumes after the session ends.
+        holdOneLiveRaf = false;
         sampler.releaseTargets();
         headsetHands = headsetSource(() => started.latest(), night.engine.lastInputs ?? stillInputs(night.engine.world.tick, config));
         headset = started;
@@ -1022,6 +1035,7 @@ export const createStage = (o: StageOptions) => {
     },
     /** The night is over or the player left the table: the ticks stop. */
     stand: () => {
+      holdOneLiveRaf = false;
       seated = o.mode !== "live";
       if (o.mode === "live") stepped = false;
       markIdleDirty();
