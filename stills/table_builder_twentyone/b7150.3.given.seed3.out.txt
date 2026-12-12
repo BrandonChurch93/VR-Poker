@@ -1,0 +1,6 @@
+way files 63; G lines 594 (turn not read: 0); way-and-card pairs 42
+fanSeat Donnie: 594 lines; over 30 degrees 0; over 26 10; over 25.5 27; the most 28.676 at tick 43491, card.39, way down.S43481 (S 43481), where air, 272.5 mm from his hold
+  the five most: 28.676 tick 43491 card.39 S+10 at 272 mm; 27.850 tick 14126 card.17 S+9 at 355 mm; 27.581 tick 14127 card.17 S+10 at 381 mm; 27.321 tick 14125 card.17 S+8 at 328 mm; 27.275 tick 66541 card.47 S+11 at 394 mm
+  of them beyond 300 mm of his hold: 189 lines; the most 27.850 at tick 14126, card.17
+fanSeat other or none: 0 lines
+pairs with a G line on the last tick read (S+13), the path still on there: 42 of 42

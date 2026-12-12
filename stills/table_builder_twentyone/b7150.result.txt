@@ -1,0 +1,106 @@
+B7150: RESULT
+The table's second builder, 12:32 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me unless marked; NOT CAST by the first table.
+Headset: UNKNOWN against every s, MB, mm and degree.
+
+MY MISSES FIRST
+ m1. (3) does NOT read a given-up card to the end of its path.
+     The probe reads ticks S-7 to S+13 of a way. On the last
+     tick read every given-up card is still on a path: 29 of
+     29 on seed 2, 42 of 42 on seed 3. I said the limit in the
+     forecast before the start, but what I described at 12:13
+     PM and the lead granted was the path's end. It is read to
+     S+13 and no further.
+ m2. A line of my forecast was wrong as written ("0 with the
+     palm through a card"; the palm line is over 0 on every
+     way, here and on b7082.2 alike). Written and pushed before
+     seed 3 (b7150.3.fall.txt, 44513ae4).
+ m3. The probe has two lines more, not one: the line of code
+     and its comment line.
+
+GUARD. B7150's hashes and numbers match my paper: the top
+0743e0b4, (a2) at 90 mm 0e336246, (a) 3bb48983, (a4), 28.424
+mm, 29.2 at tick 12149. Nothing differs.
+
+(1) THE CARRY FAN FILE ALONE, three starts, none retried, none
+cut; every forecast held (b7150.1.result.txt):
+ the top 0743e0b4   EXIT 0, 2 passed (2), 9 s
+ (a2) 90 mm 0e336246  EXIT 1, 2 failed (2), 8 s, line 117,
+   "Donnie fold.0@8: card.5 is 0.250 of its way from row to
+   hand, mm: expected 28.424070361340434 to be less than 0.01"
+ (a) 3bb48983       EXIT 1, 2 failed (2), 8 s, line 117, the
+   same step, 31.910169994327212
+ The red comes in with (a) and is not in the top.
+
+(2) BY FILE, NO START (b7150.2.byfile.txt). Line 117 holds a
+card's PLACE, within 0.01 mm, on the straight line from its
+place in the row to its place in the hand at the share gone;
+it does not read turn. Brought in by 15f93118041b (Dec 5),
+"table: a man's card goes between his row and his hand over 12
+ticks, not in one (B785 (4), B818 (3))". The text of B785 (4)
+itself: not found by me in the tree, UNKNOWN to me.
+ My holding only:
+ 1. A way that moves a card's place off that line is opposed
+    to line 117 by its letter; each trial the file was run on
+    does.
+ 2. Only a change of turn alone, or a move of the two ends (not
+    the table's, where it is his hold), could meet it; whether
+    any such way clears the crossings is UNKNOWN, none made.
+ 3. The commit's title ("over 12 ticks, not in one") is not
+    opposed to a bowed way of 12 ticks; the words "on the
+    straight line" and line 117 are.
+
+(3) THE WHOLE TURN OF A GIVEN-UP CARD, (a4) 0ec9a052, the probe
+zz_tipnot with the G line (sha256 0f44b0d4...dd994765; pushed
+before the start, 252fa3b5). Two starts, none retried, none cut.
+ bash /tmp/b7150.3.sh 2   and   bash /tmp/b7150.3.sh 3
+ python3 b7150.3.given.py.txt <stem>
+                               seed 2          seed 3
+ EXIT, tests                   0, 1 passed     0, 1 passed
+ start to end                  12:28:52 PM     12:31:00 PM
+                               12:29:41 PM     12:32:07 PM
+ s by the wall                 49              67
+ available MB before           7,169           7,183
+   at the least                6,591           6,595
+   after                       7,167           7,157
+ / MB free before, after       9,367, 9,364    9,364, 9,359
+ ways of Donnie's fan          45              63
+ given-up cards (way, card)    29              42
+ G lines (a card, a tick)      415             594
+ the most whole turn, degrees  29.181          28.676
+   at tick, card               12149, card.15  43491, card.39
+   way                         down S 12138    down S 43481
+   mm from his hold            372.3           272.5
+ lines over 30 (the file's)    0               0
+ lines over 26                 6               10
+ lines over 25.5               19              27
+ lines beyond 300 mm           96              189
+   the most there              29.181          27.850
+ still on a path at S+13       29 of 29        42 of 42
+ The most by tick after S, seed 2 | seed 3:
+  S to S+4    25.210 to 25.824 | 25.210 to 25.936
+  S+5 to S+7  20.773 to 24.406 | 22.500 to 25.334
+  S+8   26.795 | 27.321      S+9   28.257 | 27.850
+  S+10  28.251 | 28.676      S+11  29.181 | 27.275
+  S+12   8.846 |  8.846      S+13   8.846 |  8.846
+ The probe's 29.181 at tick 12149, card.15 is the file's 29.2
+ (fansteps on (a4), 11:40 AM): the same tick and card.
+ All G lines have fanSeat Donnie. The old lines are the same
+ as on b7082.2 to the letter (diff with the G and A lines left
+ out: 0 of 45 and 0 of 63 files differ); a rim through a card
+ 0 ticks on every way of both seeds.
+ Forecast: one line fell on seed 2 (m2); every other line held
+ on both seeds.
+ WHAT THIS DOES NOT HOLD: the turn after S+13 (m1); any seed
+ but 2 and 3; any man but Donnie. The room under the file's 30
+ is 0.819 degrees on seed 2 and 1.324 on seed 3, by these two
+ nights only.
+
+FOUND, NOT MENDED. (a4) is not passed on. No bar set; nothing
+called MET or NOT MET by me; no test of record written, changed
+or reworded; no limit moved; nothing named, offered, joined or
+laid; nothing sent to an owner, the joiner or the men's builder.
+
+NEXT, MY DEFAULT: no further start. To read to the path's end
+the probe's window must be made longer (more ticks drawn, a
+longer run): an unnamed run, so I ask first (B6666 (1)).

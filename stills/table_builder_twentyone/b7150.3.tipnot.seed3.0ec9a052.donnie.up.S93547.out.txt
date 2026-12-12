@@ -1,0 +1,597 @@
+ZZP HEAD seed 3, the list read; Donnie, a way up of the night (S 93547): the world's share of card.13 goes 0.000 to 0.111 on tick 93547; drawn from tick 93477 to 93560, read from 93540; mm; the seat's eye 0 1.2 0.898 m; a card's box 63.500 x 1.000 x 89.000 mm, thin axis 1; cards within 300 mm of Donnie's left hold are read
+ZZP SKIN 7 skinned meshes, 3 skeletons, 3 of them with a middle_3_L; Donnie's is the one whose middle_3_L is 75.9 mm from his left hold; skin points of each part (bone thumb_1_L thumb_2_L index_1_L index_2_L middle_1_L middle_2_L ring_1_L ring_2_L pinky_1_L pinky_2_L hand_L): thumb1 43, thumb2 22, index1 49, index2 24, middle1 49, middle2 24, ring1 49, ring2 24, pinky1 45, pinky2 20, palm 82; joints found: thumb1 thumb2 index1 index2 middle1 middle2 ring1 ring2 pinky1 pinky2 palm
+ZZP T 93540 Donnie doing idle.0 since 93524; hold L 513.0 818.7 141.9 step 0.514; cards drawn 52, near 0
+ZZP C 93540 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.8 step 0.000 toEye 1123.4
+ZZP A 93540 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93540 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93540 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.3 step 0.000 toEye 1084.4
+ZZP A 93540 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93540 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93540 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.6 step 0.000 toEye 1103.9
+ZZP A 93540 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93540 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93540 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.4 step 0.000 toEye 1162.7
+ZZP A 93540 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93540 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93540 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.8 step 0.000 toEye 1143.0
+ZZP A 93540 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93540 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93540 thumb1 joint 565.0 837.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 thumb2 joint 555.6 827.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 index1 joint 500.7 846.6 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 index2 joint 484.9 836.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 middle1 joint 482.6 841.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 middle2 joint 462.8 828.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 ring1 joint 471.9 832.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 ring2 joint 453.8 819.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 pinky1 joint 468.2 823.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 pinky2 joint 453.9 810.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93540 palm joint 556.9 833.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93540 rims through a card: 0 of 0 ordered pairs
+ZZP T 93541 Donnie doing idle.0 since 93524; hold L 513.0 818.7 141.9 step 0.000; cards drawn 52, near 0
+ZZP C 93541 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.8 step 0.000 toEye 1123.4
+ZZP A 93541 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93541 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93541 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.3 step 0.000 toEye 1084.4
+ZZP A 93541 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93541 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93541 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.6 step 0.000 toEye 1103.9
+ZZP A 93541 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93541 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93541 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.4 step 0.000 toEye 1162.7
+ZZP A 93541 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93541 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93541 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.8 step 0.000 toEye 1143.0
+ZZP A 93541 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93541 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93541 thumb1 joint 565.0 837.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 thumb2 joint 555.6 827.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 index1 joint 500.7 846.6 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 index2 joint 484.9 836.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 middle1 joint 482.6 841.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 middle2 joint 462.8 828.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 ring1 joint 471.9 832.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 ring2 joint 453.8 819.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 pinky1 joint 468.2 823.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 pinky2 joint 453.9 810.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93541 palm joint 556.9 833.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93541 rims through a card: 0 of 0 ordered pairs
+ZZP T 93542 Donnie doing idle.0 since 93524; hold L 513.0 818.7 141.9 step 0.000; cards drawn 52, near 0
+ZZP C 93542 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.8 step 0.000 toEye 1123.4
+ZZP A 93542 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93542 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93542 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.3 step 0.000 toEye 1084.4
+ZZP A 93542 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93542 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93542 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.6 step 0.000 toEye 1103.9
+ZZP A 93542 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93542 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93542 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.4 step 0.000 toEye 1162.7
+ZZP A 93542 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93542 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93542 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.8 step 0.000 toEye 1143.0
+ZZP A 93542 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93542 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93542 thumb1 joint 565.0 837.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 thumb2 joint 555.6 827.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 index1 joint 500.7 846.6 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 index2 joint 484.9 836.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 middle1 joint 482.6 841.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 middle2 joint 462.8 828.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 ring1 joint 471.9 832.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 ring2 joint 453.8 819.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 pinky1 joint 468.2 823.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 pinky2 joint 453.9 810.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93542 palm joint 556.9 833.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93542 rims through a card: 0 of 0 ordered pairs
+ZZP T 93543 Donnie doing idle.0 since 93524; hold L 513.0 818.7 141.9 step 0.000; cards drawn 52, near 0
+ZZP C 93543 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.8 step 0.000 toEye 1123.4
+ZZP A 93543 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93543 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93543 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.3 step 0.000 toEye 1084.4
+ZZP A 93543 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93543 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93543 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.6 step 0.000 toEye 1103.9
+ZZP A 93543 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93543 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93543 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.4 step 0.000 toEye 1162.7
+ZZP A 93543 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93543 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93543 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.8 step 0.000 toEye 1143.0
+ZZP A 93543 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93543 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93543 thumb1 joint 565.0 837.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 thumb2 joint 555.6 827.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 index1 joint 500.7 846.6 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 index2 joint 484.9 836.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 middle1 joint 482.6 841.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 middle2 joint 462.8 828.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 ring1 joint 471.9 832.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 ring2 joint 453.8 819.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 pinky1 joint 468.2 823.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 pinky2 joint 453.9 810.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93543 palm joint 556.9 833.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93543 rims through a card: 0 of 0 ordered pairs
+ZZP T 93544 Donnie doing idle.0 since 93524; hold L 513.0 818.2 141.9 step 0.500; cards drawn 52, near 0
+ZZP C 93544 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.7 step 0.000 toEye 1123.4
+ZZP A 93544 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93544 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93544 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.2 step 0.000 toEye 1084.4
+ZZP A 93544 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93544 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93544 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.5 step 0.000 toEye 1103.9
+ZZP A 93544 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93544 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93544 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.3 step 0.000 toEye 1162.7
+ZZP A 93544 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93544 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93544 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.7 step 0.000 toEye 1143.0
+ZZP A 93544 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93544 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93544 thumb1 joint 565.0 836.6 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 thumb2 joint 555.6 826.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 index1 joint 500.7 846.1 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 index2 joint 484.9 836.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 middle1 joint 482.6 840.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 middle2 joint 462.8 828.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 ring1 joint 471.9 832.2 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 ring2 joint 453.8 818.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 pinky1 joint 468.2 822.6 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 pinky2 joint 453.9 810.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93544 palm joint 556.9 833.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93544 rims through a card: 0 of 0 ordered pairs
+ZZP T 93545 Donnie doing idle.0 since 93524; hold L 513.0 818.2 141.9 step 0.000; cards drawn 52, near 0
+ZZP C 93545 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.7 step 0.000 toEye 1123.4
+ZZP A 93545 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93545 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93545 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.2 step 0.000 toEye 1084.4
+ZZP A 93545 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93545 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93545 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.5 step 0.000 toEye 1103.9
+ZZP A 93545 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93545 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93545 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.3 step 0.000 toEye 1162.7
+ZZP A 93545 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93545 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93545 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.7 step 0.000 toEye 1143.0
+ZZP A 93545 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93545 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93545 thumb1 joint 565.0 836.6 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 thumb2 joint 555.6 826.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 index1 joint 500.7 846.1 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 index2 joint 484.9 836.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 middle1 joint 482.6 840.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 middle2 joint 462.8 828.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 ring1 joint 471.9 832.2 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 ring2 joint 453.8 818.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 pinky1 joint 468.2 822.6 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 pinky2 joint 453.9 810.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93545 palm joint 556.9 833.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93545 rims through a card: 0 of 0 ordered pairs
+ZZP T 93546 Donnie doing idle.0 since 93524; hold L 513.0 818.2 141.9 step 0.000; cards drawn 52, near 0
+ZZP C 93546 card.13 spot row up 0.000 at 255.0 740.8 -95.0 toHold 358.7 step 0.000 toEye 1123.4
+ZZP A 93546 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93546 card.13 up 0.000 turn 0.000 degrees
+ZZP C 93546 card.27 spot row up 0.000 at 255.0 741.3 -51.0 toHold 331.2 step 0.000 toEye 1084.4
+ZZP A 93546 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93546 card.27 up 0.000 turn 0.000 degrees
+ZZP C 93546 card.45 spot row up 0.000 at 255.0 741.1 -73.0 toHold 344.5 step 0.000 toEye 1103.9
+ZZP A 93546 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93546 card.45 up 0.000 turn 0.000 degrees
+ZZP C 93546 card.49 spot row up 0.000 at 255.0 740.1 -139.0 toHold 389.3 step 0.000 toEye 1162.7
+ZZP A 93546 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93546 card.49 up 0.000 turn 0.000 degrees
+ZZP C 93546 card.51 spot row up 0.000 at 255.0 740.5 -117.0 toHold 373.7 step 0.000 toEye 1143.0
+ZZP A 93546 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93546 card.51 up 0.000 turn 0.000 degrees
+ZZP F 93546 thumb1 joint 565.0 836.6 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 thumb2 joint 555.6 826.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 index1 joint 500.7 846.1 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 index2 joint 484.9 836.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 middle1 joint 482.6 840.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 middle2 joint 462.8 828.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 ring1 joint 471.9 832.2 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 ring2 joint 453.8 818.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 pinky1 joint 468.2 822.6 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 pinky2 joint 453.9 810.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93546 palm joint 556.9 833.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93546 rims through a card: 0 of 0 ordered pairs
+ZZP T 93547 Donnie doing idle.0 since 93524; hold L 513.0 818.2 141.9 step 0.000; cards drawn 52, near 2
+ZZP N 93547 near: card.27(Donnie|man|null) card.45(Donnie|man|null)
+ZZP C 93547 card.13 spot fan up 0.111 at 282.9 767.3 -59.8 toHold 310.2 step 52.133 toEye 1088.4
+ZZP A 93547 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93547 card.13 up 0.111 turn 2.771 degrees
+ZZP C 93547 card.27 spot fan up 0.111 at 282.2 768.2 -23.8 toHold 288.5 step 46.918 toEye 1056.3
+ZZP A 93547 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93547 card.27 up 0.111 turn 1.042 degrees
+ZZP C 93547 card.45 spot fan up 0.111 at 282.5 767.9 -41.8 toHold 299.0 step 49.538 toEye 1072.2
+ZZP A 93547 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93547 card.45 up 0.111 turn 0.865 degrees
+ZZP C 93547 card.49 spot fan up 0.111 at 283.6 765.2 -96.5 toHold 335.0 step 57.047 toEye 1121.8
+ZZP A 93547 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93547 card.49 up 0.111 turn 6.584 degrees
+ZZP C 93547 card.51 spot fan up 0.111 at 283.2 766.4 -78.0 toHold 322.3 step 54.651 toEye 1104.9
+ZZP A 93547 card.51 axis 0.000 -1.000 -0.000
+ZZP Q 93547 card.51 up 0.111 turn 4.678 degrees
+ZZP F 93547 thumb1 joint 565.0 836.6 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 thumb2 joint 555.6 826.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 index1 joint 500.7 846.1 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 index2 joint 484.9 836.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 middle1 joint 482.6 840.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 middle2 joint 462.8 828.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 ring1 joint 471.9 832.2 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 ring2 joint 453.8 818.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 pinky1 joint 468.2 822.6 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 pinky2 joint 453.9 810.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93547 palm joint 556.9 833.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93547 rims through a card: 0 of 2 ordered pairs
+ZZP T 93548 Donnie doing idle.0 since 93524; hold L 513.0 817.8 141.9 step 0.482; cards drawn 52, near 2
+ZZP C 93548 card.13 spot fan up 0.111 at 282.9 767.2 -59.8 toHold 310.2 step 0.071 toEye 1088.5
+ZZP A 93548 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93548 card.13 up 0.111 turn 0.000 degrees
+ZZP C 93548 card.27 spot fan up 0.111 at 282.2 768.2 -23.8 toHold 288.4 step 0.071 toEye 1056.3
+ZZP A 93548 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93548 card.27 up 0.111 turn 0.000 degrees
+ZZP C 93548 card.45 spot fan up 0.111 at 282.5 767.8 -41.8 toHold 298.9 step 0.071 toEye 1072.3
+ZZP A 93548 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93548 card.45 up 0.111 turn 0.000 degrees
+ZZP C 93548 card.49 spot fan up 0.111 at 283.6 765.1 -96.5 toHold 335.0 step 0.071 toEye 1121.8
+ZZP A 93548 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93548 card.49 up 0.111 turn 0.000 degrees
+ZZP C 93548 card.51 spot fan up 0.111 at 283.2 766.3 -78.0 toHold 322.2 step 0.071 toEye 1105.0
+ZZP A 93548 card.51 axis 0.000 -1.000 -0.000
+ZZP Q 93548 card.51 up 0.111 turn 0.000 degrees
+ZZP F 93548 thumb1 joint 565.0 836.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 thumb2 joint 555.6 826.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 index1 joint 500.7 845.7 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 index2 joint 484.9 835.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 middle1 joint 482.6 840.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 middle2 joint 462.8 827.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 ring1 joint 471.9 831.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 ring2 joint 453.8 818.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 pinky1 joint 468.2 822.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 pinky2 joint 453.9 809.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93548 palm joint 556.9 832.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93548 rims through a card: 0 of 2 ordered pairs
+ZZP T 93549 Donnie doing idle.0 since 93524; hold L 513.0 817.8 141.9 step 0.000; cards drawn 52, near 5
+ZZP N 93549 near: card.13(Donnie|man|null) card.27(Donnie|man|null) card.45(Donnie|man|null) card.49(Donnie|man|null) card.51(Donnie|man|null)
+ZZP C 93549 card.13 spot fan up 0.222 at 310.7 794.3 -24.6 toHold 263.0 step 52.413 toEye 1054.7
+ZZP A 93549 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93549 card.13 up 0.222 turn 2.771 degrees
+ZZP C 93549 card.27 spot fan up 0.222 at 309.4 796.2 3.4 toHold 247.2 step 47.584 toEye 1029.2
+ZZP A 93549 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93549 card.27 up 0.222 turn 1.042 degrees
+ZZP C 93549 card.45 spot fan up 0.222 at 310.0 795.5 -10.5 toHold 254.8 step 50.002 toEye 1041.7
+ZZP A 93549 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93549 card.45 up 0.222 turn 0.865 degrees
+ZZP C 93549 card.49 spot fan up 0.222 at 312.3 790.1 -53.9 toHold 281.8 step 57.024 toEye 1082.5
+ZZP A 93549 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93549 card.49 up 0.222 turn 6.584 degrees
+ZZP C 93549 card.51 spot fan up 0.222 at 311.5 792.4 -39.1 toHold 272.0 step 54.768 toEye 1068.3
+ZZP A 93549 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93549 card.51 up 0.222 turn 4.678 degrees
+ZZP F 93549 thumb1 joint 565.0 836.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 thumb2 joint 555.6 826.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 index1 joint 500.7 845.7 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 index2 joint 484.9 835.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 middle1 joint 482.6 840.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 middle2 joint 462.8 827.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 ring1 joint 471.9 831.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 ring2 joint 453.8 818.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 pinky1 joint 468.2 822.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 pinky2 joint 453.9 809.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93549 palm joint 556.9 832.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93549 rims through a card: 0 of 20 ordered pairs
+ZZP T 93550 Donnie doing idle.0 since 93524; hold L 513.0 817.8 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93550 card.13 spot fan up 0.333 at 338.6 821.3 10.5 toHold 218.3 step 52.413 toEye 1022.6
+ZZP A 93550 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93550 card.13 up 0.333 turn 2.771 degrees
+ZZP C 93550 card.27 spot fan up 0.333 at 336.6 824.2 30.6 toHold 208.7 step 47.584 toEye 1003.5
+ZZP A 93550 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93550 card.27 up 0.333 turn 1.042 degrees
+ZZP C 93550 card.45 spot fan up 0.333 at 337.6 823.2 20.7 toHold 213.3 step 50.002 toEye 1012.7
+ZZP A 93550 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93550 card.45 up 0.333 turn 0.865 degrees
+ZZP C 93550 card.49 spot fan up 0.333 at 340.9 815.1 -11.4 toHold 230.5 step 57.025 toEye 1044.7
+ZZP A 93550 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93550 card.49 up 0.333 turn 6.584 degrees
+ZZP C 93550 card.51 spot fan up 0.333 at 339.7 818.6 -0.1 toHold 224.0 step 54.768 toEye 1033.2
+ZZP A 93550 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93550 card.51 up 0.333 turn 4.678 degrees
+ZZP F 93550 thumb1 joint 565.0 836.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 thumb2 joint 555.6 826.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 index1 joint 500.7 845.7 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 index2 joint 484.9 835.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 middle1 joint 482.6 840.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 middle2 joint 462.8 827.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 ring1 joint 471.9 831.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 ring2 joint 453.8 818.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 pinky1 joint 468.2 822.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 pinky2 joint 453.9 809.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93550 palm joint 556.9 832.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93550 rims through a card: 0 of 20 ordered pairs
+ZZP T 93551 Donnie doing idle.0 since 93524; hold L 513.0 817.8 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93551 card.13 spot fan up 0.444 at 366.5 848.4 45.7 toHold 177.9 step 52.413 toEye 992.1
+ZZP A 93551 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93551 card.13 up 0.444 turn 2.771 degrees
+ZZP C 93551 card.27 spot fan up 0.444 at 363.8 852.2 57.8 toHold 174.7 step 47.584 toEye 979.5
+ZZP A 93551 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93551 card.27 up 0.444 turn 1.042 degrees
+ZZP C 93551 card.45 spot fan up 0.444 at 365.1 850.9 51.9 toHold 176.3 step 50.002 toEye 985.4
+ZZP A 93551 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93551 card.45 up 0.444 turn 0.865 degrees
+ZZP C 93551 card.49 spot fan up 0.444 at 369.5 840.0 31.1 toHold 182.6 step 57.024 toEye 1008.8
+ZZP A 93551 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93551 card.49 up 0.444 turn 6.584 degrees
+ZZP C 93551 card.51 spot fan up 0.444 at 368.0 844.7 38.9 toHold 179.9 step 54.768 toEye 999.9
+ZZP A 93551 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93551 card.51 up 0.444 turn 4.678 degrees
+ZZP F 93551 thumb1 joint 565.0 836.1 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 thumb2 joint 555.6 826.0 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 index1 joint 500.7 845.7 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 index2 joint 484.9 835.8 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 middle1 joint 482.6 840.1 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 middle2 joint 462.8 827.7 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 ring1 joint 471.9 831.7 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 ring2 joint 453.8 818.4 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 pinky1 joint 468.2 822.1 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 pinky2 joint 453.9 809.8 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93551 palm joint 556.9 832.8 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93551 rims through a card: 0 of 20 ordered pairs
+ZZP T 93552 Donnie doing idle.0 since 93524; hold L 513.0 817.3 141.9 step 0.458; cards drawn 52, near 5
+ZZP C 93552 card.13 spot fan up 0.444 at 366.6 848.1 45.7 toHold 177.9 step 0.270 toEye 992.2
+ZZP A 93552 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93552 card.13 up 0.444 turn 0.000 degrees
+ZZP C 93552 card.27 spot fan up 0.444 at 363.9 851.9 57.8 toHold 174.7 step 0.270 toEye 979.6
+ZZP A 93552 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93552 card.27 up 0.444 turn 0.000 degrees
+ZZP C 93552 card.45 spot fan up 0.444 at 365.2 850.7 51.9 toHold 176.2 step 0.270 toEye 985.5
+ZZP A 93552 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93552 card.45 up 0.444 turn 0.000 degrees
+ZZP C 93552 card.49 spot fan up 0.444 at 369.6 839.8 31.1 toHold 182.6 step 0.270 toEye 1008.9
+ZZP A 93552 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93552 card.49 up 0.444 turn 0.000 degrees
+ZZP C 93552 card.51 spot fan up 0.444 at 368.1 844.5 38.9 toHold 179.9 step 0.270 toEye 1000.0
+ZZP A 93552 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93552 card.51 up 0.444 turn 0.000 degrees
+ZZP F 93552 thumb1 joint 565.0 835.7 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 thumb2 joint 555.6 825.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 index1 joint 500.7 845.2 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 index2 joint 484.9 835.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 middle1 joint 482.6 839.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 middle2 joint 462.8 827.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 ring1 joint 471.9 831.3 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 ring2 joint 453.8 817.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 pinky1 joint 468.2 821.7 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 pinky2 joint 453.9 809.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93552 palm joint 556.9 832.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93552 rims through a card: 0 of 20 ordered pairs
+ZZP T 93553 Donnie doing idle.0 since 93524; hold L 513.0 817.3 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93553 card.13 spot fan up 0.556 at 394.4 875.1 80.9 toHold 145.3 step 52.387 toEye 963.7
+ZZP A 93553 card.13 axis -0.000 -1.000 -0.000
+ZZP Q 93553 card.13 up 0.556 turn 2.771 degrees
+ZZP C 93553 card.27 spot fan up 0.556 at 391.1 879.9 84.9 toHold 148.4 step 47.554 toEye 957.4
+ZZP A 93553 card.27 axis -0.000 -1.000 -0.000
+ZZP Q 93553 card.27 up 0.556 turn 1.042 degrees
+ZZP C 93553 card.45 spot fan up 0.556 at 392.7 878.3 83.2 toHold 147.1 step 49.973 toEye 960.0
+ZZP A 93553 card.45 axis -0.000 -1.000 -0.000
+ZZP Q 93553 card.45 up 0.556 turn 0.865 degrees
+ZZP C 93553 card.49 spot fan up 0.556 at 398.2 864.7 73.6 toHold 141.7 step 57.003 toEye 975.0
+ZZP A 93553 card.49 axis -0.000 -1.000 -0.000
+ZZP Q 93553 card.49 up 0.556 turn 6.584 degrees
+ZZP C 93553 card.51 spot fan up 0.556 at 396.3 870.5 77.8 toHold 143.4 step 54.744 toEye 968.7
+ZZP A 93553 card.51 axis -0.000 -1.000 -0.000
+ZZP Q 93553 card.51 up 0.556 turn 4.678 degrees
+ZZP F 93553 thumb1 joint 565.0 835.7 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 thumb2 joint 555.6 825.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 index1 joint 500.7 845.2 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 index2 joint 484.9 835.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 middle1 joint 482.6 839.6 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 middle2 joint 462.8 827.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 ring1 joint 471.9 831.3 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 ring2 joint 453.8 817.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 pinky1 joint 468.2 821.7 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 pinky2 joint 453.9 809.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93553 palm joint 556.9 832.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP R 93553 rims through a card: 0 of 20 ordered pairs
+ZZP T 93554 Donnie doing idle.0 since 93524; hold L 513.0 817.3 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93554 card.13 spot fan up 0.667 at 422.3 902.1 116.1 toHold 126.8 step 52.387 toEye 937.3
+ZZP A 93554 card.13 axis 0.417 -0.905 -0.083
+ZZP Q 93554 card.13 up 0.667 turn 25.166 degrees
+ZZP C 93554 card.27 spot fan up 0.667 at 418.4 907.8 112.1 toHold 134.3 step 47.554 toEye 937.0
+ZZP A 93554 card.27 axis 0.417 -0.905 -0.083
+ZZP Q 93554 card.27 up 0.667 turn 25.158 degrees
+ZZP C 93554 card.45 spot fan up 0.667 at 420.2 905.9 114.4 toHold 131.2 step 49.973 toEye 936.5
+ZZP A 93554 card.45 axis 0.417 -0.905 -0.083
+ZZP Q 93554 card.45 up 0.667 turn 25.157 degrees
+ZZP C 93554 card.49 spot fan up 0.667 at 426.9 889.6 116.2 toHold 115.3 step 57.003 toEye 943.3
+ZZP A 93554 card.49 axis 0.417 -0.905 -0.083
+ZZP Q 93554 card.49 up 0.667 turn 25.210 degrees
+ZZP C 93554 card.51 spot fan up 0.667 at 424.6 896.6 116.8 toHold 121.4 step 54.744 toEye 939.5
+ZZP A 93554 card.51 axis 0.417 -0.905 -0.083
+ZZP Q 93554 card.51 up 0.667 turn 25.184 degrees
+ZZP F 93554 thumb1 joint 565.0 835.7 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93554 thumb2 joint 555.6 825.5 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93554 index1 joint 500.7 845.2 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 32; card.13:in 25 front 0 (+0.000) back 25 (-102.124) | card.27:in 27 front 0 (+0.000) back 27 (-108.607) | card.45:in 28 front 0 (+0.000) back 28 (-106.291) | card.49:in 25 front 0 (+0.000) back 25 (-88.891) | card.51:in 21 front 0 (+0.000) back 21 (-96.253)
+ZZP F 93554 index2 joint 484.9 835.3 90.2; joint's nearest card with its foot inside: card.51 plane -82.831; skin 24, of them behind a card's solid with the foot inside 20; card.13:in 12 front 0 (+0.000) back 12 (-102.124) | card.27:in 19 front 0 (+0.000) back 19 (-118.046) | card.45:in 17 front 0 (+0.000) back 17 (-115.730) | card.49:in 8 front 0 (+0.000) back 8 (-88.891) | card.51:in 8 front 0 (+0.000) back 8 (-96.253)
+ZZP F 93554 middle1 joint 482.6 839.6 139.7; joint's nearest card with its foot inside: card.49 plane -66.474; skin 49, of them behind a card's solid with the foot inside 49; card.13:in 36 front 0 (+0.000) back 36 (-98.914) | card.27:in 23 front 0 (+0.000) back 23 (-105.397) | card.45:in 28 front 0 (+0.000) back 28 (-103.081) | card.49:in 41 front 0 (+0.000) back 41 (-85.681) | card.51:in 41 front 0 (+0.000) back 41 (-93.043)
+ZZP F 93554 middle2 joint 462.8 827.2 108.4; joint's nearest card with its foot inside: card.49 plane -72.087; skin 24, of them behind a card's solid with the foot inside 24; card.13:in 24 front 0 (+0.000) back 24 (-109.927) | card.27:in 24 front 0 (+0.000) back 24 (-116.411) | card.45:in 24 front 0 (+0.000) back 24 (-114.094) | card.49:in 24 front 0 (+0.000) back 24 (-96.694) | card.51:in 24 front 0 (+0.000) back 24 (-104.056)
+ZZP F 93554 ring1 joint 471.9 831.3 160.9; joint's nearest card with its foot inside: card.49 plane -67.811; skin 49, of them behind a card's solid with the foot inside 28; card.13:in 11 front 0 (+0.000) back 11 (-100.372) | card.27:in 9 front 0 (+0.000) back 9 (-102.864) | card.45:in 9 front 0 (+0.000) back 9 (-100.547) | card.49:in 20 front 0 (+0.000) back 20 (-87.139) | card.51:in 23 front 0 (+0.000) back 23 (-94.501)
+ZZP F 93554 ring2 joint 453.8 817.9 132.8; joint's nearest card with its foot inside: card.49 plane -74.672; skin 24, of them behind a card's solid with the foot inside 20; card.13:in 20 front 0 (+0.000) back 20 (-111.490) | card.27:in 18 front 0 (+0.000) back 18 (-117.973) | card.45:in 18 front 0 (+0.000) back 18 (-115.657) | card.49:in 20 front 0 (+0.000) back 20 (-98.257) | card.51:in 20 front 0 (+0.000) back 20 (-105.619)
+ZZP F 93554 pinky1 joint 468.2 821.7 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93554 pinky2 joint 453.9 809.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 4; card.13:in 3 front 0 (+0.000) back 3 (-104.364) | card.27:in 2 front 0 (+0.000) back 2 (-107.058) | card.45:in 2 front 0 (+0.000) back 2 (-104.741) | card.49:in 4 front 0 (+0.000) back 4 (-96.794) | card.51:in 3 front 0 (+0.000) back 3 (-98.492)
+ZZP F 93554 palm joint 556.9 832.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 17; card.13:in 9 front 0 (+0.000) back 9 (-103.693) | card.27:in 8 front 0 (+0.000) back 8 (-110.176) | card.45:in 8 front 0 (+0.000) back 8 (-107.859) | card.49:in 13 front 0 (+0.000) back 13 (-90.460) | card.51:in 9 front 0 (+0.000) back 9 (-97.821)
+ZZP R 93554 rims through a card: 0 of 20 ordered pairs
+ZZP T 93555 Donnie doing idle.0 since 93524; hold L 513.0 817.3 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93555 card.13 spot fan up 0.778 at 455.7 917.7 152.3 toHold 116.1 step 51.625 toEye 918.3
+ZZP A 93555 card.13 axis 0.755 -0.639 -0.151
+ZZP Q 93555 card.13 up 0.778 turn 25.166 degrees
+ZZP C 93555 card.27 spot fan up 0.778 at 451.0 924.3 140.4 toHold 123.7 step 46.220 toEye 923.8
+ZZP A 93555 card.27 axis 0.755 -0.639 -0.151
+ZZP Q 93555 card.27 up 0.778 turn 25.158 degrees
+ZZP C 93555 card.45 spot fan up 0.778 at 453.2 922.1 146.7 toHold 120.7 step 48.903 toEye 920.3
+ZZP A 93555 card.45 axis 0.755 -0.639 -0.151
+ZZP Q 93555 card.45 up 0.778 turn 25.157 degrees
+ZZP C 93555 card.49 spot fan up 0.778 at 460.9 903.0 159.8 toHold 101.9 step 56.937 toEye 919.6
+ZZP A 93555 card.49 axis 0.755 -0.639 -0.151
+ZZP Q 93555 card.49 up 0.778 turn 25.210 degrees
+ZZP C 93555 card.51 spot fan up 0.778 at 458.3 911.2 156.8 toHold 109.7 step 54.322 toEye 918.0
+ZZP A 93555 card.51 axis 0.755 -0.639 -0.151
+ZZP Q 93555 card.51 up 0.778 turn 25.184 degrees
+ZZP F 93555 thumb1 joint 565.0 835.7 142.1; joint's nearest card with its foot inside: card.49 plane -124.220; skin 43, of them behind a card's solid with the foot inside 43; card.13:in 42 front 0 (+0.000) back 42 (-157.340) | card.27:in 43 front 0 (+0.000) back 43 (-163.285) | card.45:in 43 front 0 (+0.000) back 43 (-161.171) | card.49:in 40 front 0 (+0.000) back 40 (-145.136) | card.51:in 41 front 0 (+0.000) back 41 (-151.929)
+ZZP F 93555 thumb2 joint 555.6 825.5 111.0; joint's nearest card with its foot inside: card.49 plane -128.297; skin 22, of them behind a card's solid with the foot inside 18; card.13:in 12 front 0 (+0.000) back 12 (-159.571) | card.27:in 18 front 0 (+0.000) back 18 (-168.292) | card.45:in 16 front 0 (+0.000) back 16 (-163.401) | card.49:in 9 front 0 (+0.000) back 9 (-150.143) | card.51:in 8 front 0 (+0.000) back 8 (-154.160)
+ZZP F 93555 index1 joint 500.7 845.2 119.9; joint's nearest card with its foot inside: card.49 plane -72.954; skin 49, of them behind a card's solid with the foot inside 34; card.13:in 34 front 0 (+0.000) back 34 (-100.021) | card.27:in 34 front 0 (+0.000) back 34 (-105.965) | card.45:in 34 front 0 (+0.000) back 34 (-103.851) | card.49:in 34 front 0 (+0.000) back 34 (-87.816) | card.51:in 34 front 0 (+0.000) back 34 (-94.610)
+ZZP F 93555 index2 joint 484.9 835.3 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93555 middle1 joint 482.6 839.6 139.7; joint's nearest card with its foot inside: card.49 plane -59.844; skin 49, of them behind a card's solid with the foot inside 34; card.13:in 21 front 0 (+0.000) back 21 (-87.093) | card.27:in 16 front 0 (+0.000) back 16 (-93.038) | card.45:in 17 front 0 (+0.000) back 17 (-90.924) | card.49:in 34 front 0 (+0.000) back 34 (-74.889) | card.51:in 34 front 0 (+0.000) back 34 (-81.682)
+ZZP F 93555 middle2 joint 462.8 827.2 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93555 ring1 joint 471.9 831.3 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 16; card.13:in 16 front 0 (+0.000) back 16 (-80.264) | card.45:in 8 front 0 (+0.000) back 8 (-76.481) | card.49:in 8 front 0 (+0.000) back 8 (-60.446) | card.51:in 12 front 0 (+0.000) back 12 (-74.853)
+ZZP F 93555 ring2 joint 453.8 817.9 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93555 pinky1 joint 468.2 821.7 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93555 pinky2 joint 453.9 809.3 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93555 palm joint 556.9 832.3 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 36; card.13:in 35 front 0 (+0.000) back 35 (-154.824) | card.27:in 24 front 0 (+0.000) back 24 (-131.240) | card.45:in 31 front 0 (+0.000) back 31 (-147.367) | card.49:in 30 front 0 (+0.000) back 30 (-142.620) | card.51:in 30 front 0 (+0.000) back 30 (-149.413)
+ZZP R 93555 rims through a card: 0 of 20 ordered pairs
+ZZP T 93556 Donnie doing idle.0 since 93524; hold L 513.0 816.9 141.9 step 0.429; cards drawn 52, near 5
+ZZP C 93556 card.13 spot fan up 0.778 at 455.7 917.3 152.3 toHold 116.0 step 0.420 toEye 918.5
+ZZP A 93556 card.13 axis 0.755 -0.639 -0.151
+ZZP Q 93556 card.13 up 0.778 turn 0.000 degrees
+ZZP C 93556 card.27 spot fan up 0.778 at 451.1 923.9 140.4 toHold 123.6 step 0.420 toEye 924.0
+ZZP A 93556 card.27 axis 0.755 -0.639 -0.151
+ZZP Q 93556 card.27 up 0.778 turn 0.000 degrees
+ZZP C 93556 card.45 spot fan up 0.778 at 453.3 921.7 146.7 toHold 120.7 step 0.420 toEye 920.5
+ZZP A 93556 card.45 axis 0.755 -0.639 -0.151
+ZZP Q 93556 card.45 up 0.778 turn 0.014 degrees
+ZZP C 93556 card.49 spot fan up 0.778 at 461.0 902.6 159.8 toHold 101.8 step 0.420 toEye 919.8
+ZZP A 93556 card.49 axis 0.755 -0.639 -0.151
+ZZP Q 93556 card.49 up 0.778 turn 0.008 degrees
+ZZP C 93556 card.51 spot fan up 0.778 at 458.3 910.8 156.8 toHold 109.7 step 0.420 toEye 918.2
+ZZP A 93556 card.51 axis 0.755 -0.639 -0.151
+ZZP Q 93556 card.51 up 0.778 turn 0.007 degrees
+ZZP F 93556 thumb1 joint 565.0 835.2 142.1; joint's nearest card with its foot inside: card.49 plane -124.174; skin 43, of them behind a card's solid with the foot inside 43; card.13:in 42 front 0 (+0.000) back 42 (-157.294) | card.27:in 43 front 0 (+0.000) back 43 (-163.239) | card.45:in 43 front 0 (+0.000) back 43 (-161.124) | card.49:in 40 front 0 (+0.000) back 40 (-145.089) | card.51:in 41 front 0 (+0.000) back 41 (-151.883)
+ZZP F 93556 thumb2 joint 555.6 825.1 111.0; joint's nearest card with its foot inside: card.49 plane -128.251; skin 22, of them behind a card's solid with the foot inside 18; card.13:in 12 front 0 (+0.000) back 12 (-159.524) | card.27:in 18 front 0 (+0.000) back 18 (-168.245) | card.45:in 16 front 0 (+0.000) back 16 (-163.355) | card.49:in 9 front 0 (+0.000) back 9 (-150.096) | card.51:in 8 front 0 (+0.000) back 8 (-154.113)
+ZZP F 93556 index1 joint 500.7 844.8 119.9; joint's nearest card with its foot inside: card.49 plane -72.908; skin 49, of them behind a card's solid with the foot inside 34; card.13:in 34 front 0 (+0.000) back 34 (-99.974) | card.27:in 34 front 0 (+0.000) back 34 (-105.919) | card.45:in 34 front 0 (+0.000) back 34 (-103.805) | card.49:in 34 front 0 (+0.000) back 34 (-87.770) | card.51:in 34 front 0 (+0.000) back 34 (-94.563)
+ZZP F 93556 index2 joint 484.9 834.9 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93556 middle1 joint 482.6 839.2 139.7; joint's nearest card with its foot inside: card.49 plane -59.798; skin 49, of them behind a card's solid with the foot inside 34; card.13:in 21 front 0 (+0.000) back 21 (-87.047) | card.27:in 16 front 0 (+0.000) back 16 (-92.992) | card.45:in 17 front 0 (+0.000) back 17 (-90.877) | card.49:in 34 front 0 (+0.000) back 34 (-74.842) | card.51:in 30 front 0 (+0.000) back 30 (-81.636)
+ZZP F 93556 middle2 joint 462.8 826.8 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93556 ring1 joint 471.9 830.9 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 16; card.13:in 16 front 0 (+0.000) back 16 (-80.218) | card.45:in 8 front 0 (+0.000) back 8 (-76.435) | card.49:in 8 front 0 (+0.000) back 8 (-60.400) | card.51:in 8 front 0 (+0.000) back 8 (-67.194)
+ZZP F 93556 ring2 joint 453.8 817.5 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93556 pinky1 joint 468.2 821.3 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93556 pinky2 joint 453.9 808.9 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93556 palm joint 556.9 831.9 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 36; card.13:in 35 front 0 (+0.000) back 35 (-154.778) | card.27:in 24 front 0 (+0.000) back 24 (-131.194) | card.45:in 31 front 0 (+0.000) back 31 (-147.320) | card.49:in 30 front 0 (+0.000) back 30 (-142.573) | card.51:in 30 front 0 (+0.000) back 30 (-149.367)
+ZZP R 93556 rims through a card: 0 of 20 ordered pairs
+ZZP T 93557 Donnie doing idle.0 since 93524; hold L 513.0 816.9 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93557 card.13 spot fan up 0.889 at 494.3 904.4 183.7 toHold 98.8 step 51.403 toEye 917.6
+ZZP A 93557 card.13 axis 0.949 -0.251 -0.190
+ZZP Q 93557 card.13 up 0.889 turn 25.166 degrees
+ZZP C 93557 card.27 spot fan up 0.889 at 489.0 912.0 163.8 toHold 100.5 step 46.152 toEye 928.0
+ZZP A 93557 card.27 axis 0.949 -0.251 -0.190
+ZZP Q 93557 card.27 up 0.889 turn 25.158 degrees
+ZZP C 93557 card.45 spot fan up 0.889 at 491.5 909.4 174.2 toHold 100.3 step 48.655 toEye 921.9
+ZZP A 93557 card.45 axis 0.949 -0.251 -0.190
+ZZP Q 93557 card.45 up 0.889 turn 25.157 degrees
+ZZP C 93557 card.49 spot fan up 0.889 at 500.4 887.7 198.5 toHold 91.5 step 57.222 toEye 915.0
+ZZP A 93557 card.49 axis 0.949 -0.251 -0.190
+ZZP Q 93557 card.49 up 0.889 turn 25.210 degrees
+ZZP C 93557 card.51 spot fan up 0.889 at 497.3 897.0 192.0 toHold 95.8 step 54.290 toEye 915.2
+ZZP A 93557 card.51 axis 0.949 -0.251 -0.190
+ZZP Q 93557 card.51 up 0.889 turn 25.184 degrees
+ZZP F 93557 thumb1 joint 565.0 835.2 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 12; card.13:in 8 front 0 (+0.000) back 8 (-95.245) | card.27:in 12 front 0 (+0.000) back 12 (-110.839) | card.45:in 8 front 0 (+0.000) back 8 (-97.367) | card.51:in 4 front 0 (+0.000) back 4 (-92.125)
+ZZP F 93557 thumb2 joint 555.6 825.1 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 index1 joint 500.7 844.8 119.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 index2 joint 484.9 834.9 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 middle1 joint 482.6 839.2 139.7; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 middle2 joint 462.8 826.8 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 ring1 joint 471.9 830.9 160.9; joint's nearest card with its foot inside: none; skin 49, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 ring2 joint 453.8 817.5 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 pinky1 joint 468.2 821.3 180.5; joint's nearest card with its foot inside: none; skin 45, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 pinky2 joint 453.9 808.9 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93557 palm joint 556.9 831.9 193.8; joint's nearest card with its foot inside: none; skin 82, of them behind a card's solid with the foot inside 13; card.13:in 11 front 0 (+0.000) back 11 (-103.738) | card.27:in 6 front 0 (+0.000) back 6 (-94.755) | card.45:in 7 front 0 (+0.000) back 7 (-105.860) | card.49:in 11 front 0 (+0.000) back 11 (-96.626) | card.51:in 9 front 0 (+0.000) back 9 (-100.619)
+ZZP R 93557 rims through a card: 0 of 20 ordered pairs
+ZZP T 93558 Donnie doing idle.0 since 93524; hold L 513.0 816.9 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93558 card.13 spot fan up 1.000 at 502.9 872.0 180.6 toHold 68.0 step 33.684 toEye 935.5
+ZZP A 93558 card.13 axis 0.964 0.184 -0.193
+ZZP Q 93558 card.13 up 1.000 turn 25.166 degrees
+ZZP C 93558 card.27 spot fan up 1.000 at 497.0 880.5 152.6 toHold 66.5 step 34.308 toEye 951.1
+ZZP A 93558 card.27 axis 0.964 0.184 -0.193
+ZZP Q 93558 card.27 up 1.000 turn 25.158 degrees
+ZZP C 93558 card.45 spot fan up 1.000 at 499.8 877.7 167.1 toHold 67.1 step 33.593 toEye 942.3
+ZZP A 93558 card.45 axis 0.964 0.184 -0.193
+ZZP Q 93558 card.45 up 1.000 turn 25.157 degrees
+ZZP C 93558 card.49 spot fan up 1.000 at 509.7 853.2 202.7 toHold 70.8 step 35.999 toEye 929.3
+ZZP A 93558 card.49 axis 0.964 0.184 -0.193
+ZZP Q 93558 card.49 up 1.000 turn 25.210 degrees
+ZZP C 93558 card.51 spot fan up 1.000 at 506.3 863.7 192.6 toHold 69.3 step 34.528 toEye 931.1
+ZZP A 93558 card.51 axis 0.964 0.184 -0.193
+ZZP Q 93558 card.51 up 1.000 turn 25.184 degrees
+ZZP F 93558 thumb1 joint 565.0 835.2 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 8; card.13:in 4 front 0 (+0.000) back 4 (-55.819) | card.27:in 8 front 0 (+0.000) back 8 (-69.432) | card.45:in 8 front 0 (+0.000) back 8 (-70.032)
+ZZP F 93558 thumb2 joint 555.6 825.1 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93558 index1 joint 500.7 844.8 119.9; joint's nearest card with its foot inside: card.27 plane -3.318; skin 49, of them behind a card's solid with the foot inside 1; card.27:in 10 front 9 (+11.895) back 1 (-2.818) THROUGH
+ZZP F 93558 index2 joint 484.9 834.9 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93558 middle1 joint 482.6 839.2 139.7; joint's nearest card with its foot inside: card.45 plane 18.406; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 4 front 4 (+31.043) back 0 (-0.000) | card.27:in 22 front 22 (+34.009) back 0 (-0.000) | card.45:in 22 front 22 (+33.409) back 0 (-0.000)
+ZZP F 93558 middle2 joint 462.8 826.8 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93558 ring1 joint 471.9 830.9 160.9; joint's nearest card with its foot inside: card.13 plane 33.707; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+47.646) back 0 (-0.000) | card.27:in 17 front 17 (+47.698) back 0 (-0.000) | card.45:in 22 front 22 (+48.246) back 0 (-0.000) | card.49:in 13 front 13 (+46.446) back 0 (-0.000) | card.51:in 17 front 17 (+47.046) back 0 (-0.000)
+ZZP F 93558 ring2 joint 453.8 817.5 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93558 pinky1 joint 468.2 821.3 180.5; joint's nearest card with its foot inside: card.49 plane 41.598; skin 45, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+54.962) back 0 (-0.000) | card.27:in 12 front 12 (+55.647) back 0 (-0.000) | card.45:in 12 front 12 (+55.047) back 0 (-0.000) | card.49:in 30 front 30 (+53.762) back 0 (-0.000) | card.51:in 26 front 26 (+54.362) back 0 (-0.000)
+ZZP F 93558 pinky2 joint 453.9 808.9 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93558 palm joint 556.9 831.9 193.8; joint's nearest card with its foot inside: card.49 plane -43.266; skin 82, of them behind a card's solid with the foot inside 15; card.13:in 24 front 15 (+57.182) back 9 (-73.934) THROUGH | card.27:in 19 front 13 (+51.991) back 6 (-45.452) THROUGH | card.45:in 25 front 19 (+57.782) back 6 (-69.441) THROUGH | card.49:in 29 front 18 (+55.982) back 11 (-75.134) THROUGH | card.51:in 28 front 17 (+56.582) back 11 (-74.534) THROUGH
+ZZP R 93558 rims through a card: 0 of 20 ordered pairs
+ZZP T 93559 Donnie doing idle.0 since 93524; hold L 513.0 816.9 141.9 step 0.000; cards drawn 52, near 5
+ZZP C 93559 card.13 spot fan up 1.000 at 502.9 872.0 180.6 toHold 68.0 step 0.000 toEye 935.5
+ZZP A 93559 card.13 axis 0.964 0.184 -0.193
+ZZP Q 93559 card.13 up 1.000 turn 0.004 degrees
+ZZP C 93559 card.27 spot fan up 1.000 at 497.0 880.5 152.6 toHold 66.5 step 0.000 toEye 951.1
+ZZP A 93559 card.27 axis 0.964 0.184 -0.193
+ZZP Q 93559 card.27 up 1.000 turn 0.000 degrees
+ZZP C 93559 card.45 spot fan up 1.000 at 499.8 877.7 167.1 toHold 67.1 step 0.000 toEye 942.3
+ZZP A 93559 card.45 axis 0.964 0.184 -0.193
+ZZP Q 93559 card.45 up 1.000 turn 0.000 degrees
+ZZP C 93559 card.49 spot fan up 1.000 at 509.7 853.2 202.7 toHold 70.8 step 0.000 toEye 929.3
+ZZP A 93559 card.49 axis 0.964 0.184 -0.193
+ZZP Q 93559 card.49 up 1.000 turn 0.000 degrees
+ZZP C 93559 card.51 spot fan up 1.000 at 506.3 863.7 192.6 toHold 69.3 step 0.000 toEye 931.1
+ZZP A 93559 card.51 axis 0.964 0.184 -0.193
+ZZP Q 93559 card.51 up 1.000 turn 0.000 degrees
+ZZP F 93559 thumb1 joint 565.0 835.2 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 8; card.13:in 4 front 0 (+0.000) back 4 (-55.819) | card.27:in 8 front 0 (+0.000) back 8 (-69.432) | card.45:in 8 front 0 (+0.000) back 8 (-70.032)
+ZZP F 93559 thumb2 joint 555.6 825.1 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93559 index1 joint 500.7 844.8 119.9; joint's nearest card with its foot inside: card.27 plane -3.318; skin 49, of them behind a card's solid with the foot inside 1; card.27:in 10 front 9 (+11.895) back 1 (-2.818) THROUGH
+ZZP F 93559 index2 joint 484.9 834.9 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93559 middle1 joint 482.6 839.2 139.7; joint's nearest card with its foot inside: card.45 plane 18.406; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 4 front 4 (+31.043) back 0 (-0.000) | card.27:in 22 front 22 (+34.009) back 0 (-0.000) | card.45:in 22 front 22 (+33.409) back 0 (-0.000)
+ZZP F 93559 middle2 joint 462.8 826.8 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93559 ring1 joint 471.9 830.9 160.9; joint's nearest card with its foot inside: card.13 plane 33.707; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+47.646) back 0 (-0.000) | card.27:in 17 front 17 (+47.698) back 0 (-0.000) | card.45:in 22 front 22 (+48.246) back 0 (-0.000) | card.49:in 13 front 13 (+46.446) back 0 (-0.000) | card.51:in 17 front 17 (+47.046) back 0 (-0.000)
+ZZP F 93559 ring2 joint 453.8 817.5 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93559 pinky1 joint 468.2 821.3 180.5; joint's nearest card with its foot inside: card.49 plane 41.598; skin 45, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+54.962) back 0 (-0.000) | card.27:in 12 front 12 (+55.647) back 0 (-0.000) | card.45:in 12 front 12 (+55.047) back 0 (-0.000) | card.49:in 30 front 30 (+53.762) back 0 (-0.000) | card.51:in 26 front 26 (+54.362) back 0 (-0.000)
+ZZP F 93559 pinky2 joint 453.9 808.9 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93559 palm joint 556.9 831.9 193.8; joint's nearest card with its foot inside: card.49 plane -43.266; skin 82, of them behind a card's solid with the foot inside 15; card.13:in 24 front 15 (+57.182) back 9 (-73.934) THROUGH | card.27:in 19 front 13 (+51.991) back 6 (-45.452) THROUGH | card.45:in 25 front 19 (+57.782) back 6 (-69.441) THROUGH | card.49:in 29 front 18 (+55.982) back 11 (-75.134) THROUGH | card.51:in 28 front 17 (+56.582) back 11 (-74.535) THROUGH
+ZZP R 93559 rims through a card: 0 of 20 ordered pairs
+ZZP T 93560 Donnie doing idle.0 since 93524; hold L 513.0 816.5 141.9 step 0.395; cards drawn 52, near 5
+ZZP C 93560 card.13 spot fan up 1.000 at 502.9 871.6 180.6 toHold 68.0 step 0.395 toEye 935.7
+ZZP A 93560 card.13 axis 0.964 0.184 -0.193
+ZZP Q 93560 card.13 up 1.000 turn 0.000 degrees
+ZZP C 93560 card.27 spot fan up 1.000 at 497.0 880.1 152.6 toHold 66.5 step 0.395 toEye 951.2
+ZZP A 93560 card.27 axis 0.964 0.184 -0.193
+ZZP Q 93560 card.27 up 1.000 turn 0.005 degrees
+ZZP C 93560 card.45 spot fan up 1.000 at 499.8 877.3 167.1 toHold 67.1 step 0.395 toEye 942.4
+ZZP A 93560 card.45 axis 0.964 0.184 -0.193
+ZZP Q 93560 card.45 up 1.000 turn 0.002 degrees
+ZZP C 93560 card.49 spot fan up 1.000 at 509.7 852.8 202.7 toHold 70.8 step 0.395 toEye 929.4
+ZZP A 93560 card.49 axis 0.964 0.184 -0.193
+ZZP Q 93560 card.49 up 1.000 turn 0.001 degrees
+ZZP C 93560 card.51 spot fan up 1.000 at 506.3 863.3 192.6 toHold 69.3 step 0.395 toEye 931.3
+ZZP A 93560 card.51 axis 0.964 0.184 -0.193
+ZZP Q 93560 card.51 up 1.000 turn 0.008 degrees
+ZZP F 93560 thumb1 joint 565.0 834.8 142.1; joint's nearest card with its foot inside: none; skin 43, of them behind a card's solid with the foot inside 8; card.13:in 4 front 0 (+0.000) back 4 (-55.819) | card.27:in 8 front 0 (+0.000) back 8 (-69.432) | card.45:in 8 front 0 (+0.000) back 8 (-70.032)
+ZZP F 93560 thumb2 joint 555.6 824.7 111.0; joint's nearest card with its foot inside: none; skin 22, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93560 index1 joint 500.7 844.4 119.9; joint's nearest card with its foot inside: card.27 plane -3.318; skin 49, of them behind a card's solid with the foot inside 1; card.27:in 10 front 9 (+11.895) back 1 (-2.818) THROUGH
+ZZP F 93560 index2 joint 484.9 834.5 90.2; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93560 middle1 joint 482.6 838.8 139.7; joint's nearest card with its foot inside: card.45 plane 18.406; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 4 front 4 (+31.043) back 0 (-0.000) | card.27:in 22 front 22 (+34.009) back 0 (-0.000) | card.45:in 22 front 22 (+33.409) back 0 (-0.000)
+ZZP F 93560 middle2 joint 462.8 826.4 108.4; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93560 ring1 joint 471.9 830.5 160.9; joint's nearest card with its foot inside: card.13 plane 33.707; skin 49, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+47.646) back 0 (-0.000) | card.27:in 17 front 17 (+47.698) back 0 (-0.000) | card.45:in 22 front 22 (+48.246) back 0 (-0.000) | card.49:in 13 front 13 (+46.446) back 0 (-0.000) | card.51:in 17 front 17 (+47.046) back 0 (-0.000)
+ZZP F 93560 ring2 joint 453.8 817.1 132.8; joint's nearest card with its foot inside: none; skin 24, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93560 pinky1 joint 468.2 820.9 180.5; joint's nearest card with its foot inside: card.49 plane 41.598; skin 45, of them behind a card's solid with the foot inside 0; card.13:in 22 front 22 (+54.962) back 0 (-0.000) | card.27:in 12 front 12 (+55.647) back 0 (-0.000) | card.45:in 12 front 12 (+55.047) back 0 (-0.000) | card.49:in 30 front 30 (+53.762) back 0 (-0.000) | card.51:in 26 front 26 (+54.362) back 0 (-0.000)
+ZZP F 93560 pinky2 joint 453.9 808.5 158.5; joint's nearest card with its foot inside: none; skin 20, of them behind a card's solid with the foot inside 0; no skin point has its foot inside a near card
+ZZP F 93560 palm joint 556.9 831.5 193.8; joint's nearest card with its foot inside: card.49 plane -43.266; skin 82, of them behind a card's solid with the foot inside 15; card.13:in 24 front 15 (+57.182) back 9 (-73.934) THROUGH | card.27:in 19 front 13 (+51.991) back 6 (-45.452) THROUGH | card.45:in 25 front 19 (+57.782) back 6 (-69.441) THROUGH | card.49:in 29 front 18 (+55.982) back 11 (-75.134) THROUGH | card.51:in 28 front 17 (+56.582) back 11 (-74.535) THROUGH
+ZZP R 93560 rims through a card: 0 of 20 ordered pairs
+ZZP SUM 1 the palm (hand_L) stands through a card on 15 tick-and-card pairs of ticks 93540 to 93560: 93558 card.13 57.182; 93558 card.27 45.452; 93558 card.45 57.782; 93558 card.49 55.982; 93558 card.51 56.582; 93559 card.13 57.182; 93559 card.27 45.452; 93559 card.45 57.782; 93559 card.49 55.982; 93559 card.51 56.582; 93560 card.13 57.182; 93560 card.27 45.452; 93560 card.45 57.782; 93560 card.49 55.982; 93560 card.51 56.582
+ZZP SUM 1 the deepest: 57.782 mm at tick 93558 (card.45: 19 points before it by 57.782 mm at the most, 6 behind it by 69.441 mm)
+ZZP SUM 1 any part through a card: 18: 93558 index1 card.27 2.818; 93558 palm card.13 57.182; 93558 palm card.27 45.452; 93558 palm card.45 57.782; 93558 palm card.49 55.982; 93558 palm card.51 56.582; 93559 index1 card.27 2.818; 93559 palm card.13 57.182; 93559 palm card.27 45.452; 93559 palm card.45 57.782; 93559 palm card.49 55.982; 93559 palm card.51 56.582; 93560 index1 card.27 2.818; 93560 palm card.13 57.182; 93560 palm card.27 45.452; 93560 palm card.45 57.782; 93560 palm card.49 55.982; 93560 palm card.51 56.582
+ZZP SUM 2 a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none
+ZZP SUM 2 the deepest: 0.000 mm at tick 0 (none)
