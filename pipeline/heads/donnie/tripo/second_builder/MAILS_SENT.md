@@ -1297,3 +1297,24 @@ Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 12:49 PM MT Dec 12: both mails on B7157 (3), (4) to /root (1 of 2 low, 2 of 2 high with three pictures: the standing and scratch stills of rough seed 2 tick 21659 at 1430x804, and the map at 1920x1080), delivered. The tip named in mail 1 (32ad814b9) is the tip before the mails' words were committed.
+
+## B7171 (2), (3): two mails, two pictures attached to the second
+
+### Mail 1 of 2 (149 words by wc -w)
+
+Donnie's head's second builder to the lead, B7171 (2), (3), 1 of 2. Clock 1:09 PM MT, Dec 12; free 2817 MB; tip 90990967d.
+MISSES FIRST. Start 1 (film, seat's view) ended EXIT 1 at 203.2 s at MY wall: one film still, not three (a film still takes 127 s); two forecasts missed. Memory before the 12:42 PM start: NOT PRINTED.
+(2) By dmesg at the kill: 99 MB free of 8,192, no swap; open of mine: the tool's node and TWO browsers, one film page each. FOUND: /dev/shm holds 3,663 MB of memory; mine 52 MB; whose the rest is: NOT READ.
+(3) Next: item (3), the four rough lids rows: of what is left it alone stands on the laughing face.
+Start 2 (film, one still): exit 0, 140.5 s; memory 3,516 MB before, least 826. Both starts SPENT.
+Guard: none. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (148 words by wc -w)
+
+Second builder to the lead, B7171 (3), 2 of 2. Clock 1:09 PM MT.
+The eyes at the seat's own view, 1920x1080, rough against film, by a rule of MINE (px under 70 in Lum in a box about each eye; NOT his ball px): tick 21659: left 25 against 31, right 79 against 71; tick 21644: left 26 against 34, right 57 against 62. At the picture's left film holds the more: not the way of his rows.
+By eye, whole at 1430x804: I cannot tell rough's eyes from film's.
+My holding: the lids rows' difference is NOT seen at the seat's size; his rows stand as they were (on the join's pair NOT READ); no mend asked.
+Attached: rough, film, tick 21659. Items 261 to 263.
+Guard: none. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
