@@ -1255,13 +1255,18 @@ export const makeReach = (
       // step after (W's own lift there, the hand as it is posed now) is laid on this step, so a rise or a fall
       // of the wrist goes over two steps and not one. The arm's bones are put back after each.
       let spread = 0;
+      // (The probe of B6981 (2), a scratch print: no number of the solve is changed by it.) What the pads need on the
+      // step before, the step after and, where a probe listens, this step, each seen from this tick's pose.
+      const probe = (globalThis as { __menProbe?: (row: Record<string, number>) => void }).__menProbe;
+      const needs = [0, 0, 0];
       if (held && now.step < first) {
         spreadW.copy(wrist);
         spreadT.copy(t0);
         keptArm[0].copy(upper.quaternion);
         keptArm[1].copy(fore.quaternion);
         keptArm[2].copy(hand.quaternion);
-        for (const k of [now.step - 1, now.step + 1]) {
+        for (const [j, k] of [now.step - 1, now.step + 1, now.step].entries()) {
+          if (j === 2 && !probe) continue;
           if (k < came.step || k >= first) continue;
           const at = (k - came.step + 1) / (first - came.step + 1);
           alongBy(cameWrist, ahead, hEdge, spreadW, at, wrist);
@@ -1269,7 +1274,8 @@ export const makeReach = (
           if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
           const y0 = wrist.y;
           liftedOver(solveArm(upper, fore, hand, wrist, t0));
-          spread = Math.max(spread, (wrist.y - y0) / 2);
+          needs[j] = wrist.y - y0;
+          if (j < 2) spread = Math.max(spread, (wrist.y - y0) / 2);
           upper.quaternion.copy(keptArm[0]);
           fore.quaternion.copy(keptArm[1]);
           hand.quaternion.copy(keptArm[2]);
@@ -1282,10 +1288,13 @@ export const makeReach = (
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
+      const aimY = wrist.y;
       wrist.y += spread;
       // (W) A held payment before its touch: over the rail's ring as well; else the lift L-b as it was.
       const solved = solveArm(upper, fore, hand, wrist, t0);
-      return { share: along, shortM: held && now.step < first ? liftedOver(solved) : liftedIn(solved), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
+      const shortM = held && now.step < first ? liftedOver(solved) : liftedIn(solved);
+      if (probe && held && now.step < first) probe({ step: now.step, cameStep: came.step, first, along, aimY, outM: Math.hypot(wrist.x, wrist.z), needBefore: needs[0]!, needAfter: needs[1]!, needNow: needs[2]!, spread, own: wrist.y - aimY - spread, wristY: wrist.y, solved, shortM });
+      return { share: along, shortM, late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
     wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);

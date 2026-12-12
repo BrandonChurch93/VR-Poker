@@ -30,17 +30,19 @@ import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man"
 import { readTheList } from "../src/sound/testing/listread";
 
 const BAR_MM = WRIST_PACE_M * 1000;
-const SEED = 2;
-const FROM = 47_380;
-const TO = 47_640;
+// THE PROBE OF B6981 (2) (a scratch print): this start reads seed 3, ticks 85,900 to 85,990, Donnie alone drawn. The
+// row's title below keeps its own words of seed 2 and is not this start's.
+const SEED = 3;
+const FROM = 85_900;
+const TO = 85_990;
 type Man = "Vince" | "Donnie";
 type Side = "L" | "R";
-const MEN: readonly Man[] = ["Vince", "Donnie"];
+const MEN: readonly Man[] = ["Donnie"];
 // THE PRINT OF B6891 (4) (a scratch print, no bar): Donnie's pads against the felt, tick by tick, as
 // tests/men.reach.helpers.ts takes them (its PAD, railR, feltY and its lines 280 to 288 and 335 to 338).
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
-const PADS_FROM = 47_408;
-const PADS_TO = 47_470;
+const PADS_FROM = 85_924;
+const PADS_TO = 85_970;
 const RAIL_R = TABLE.feltRadius + TABLE.railRise;
 const FELT_Y = TABLE.feltY;
 // THE PROBE OF B6933 (1) (a scratch print, no bar): every pad point of Donnie's against the rail AS DRAWN, read from
@@ -148,6 +150,11 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       const railRows: { tick: number; text: string; inside: Record<"rough" | "film", number>; deep: Record<"rough" | "film", number> }[] = [];
       const windows = { g: [0, -1] as [number, number], n: [0, -1] as [number, number] };
       const q = new THREE.Vector3();
+      const needRows: string[] = [];
+      const f1 = (m: number): string => (m * 1000).toFixed(1);
+      (globalThis as { __menProbe?: (row: Record<string, number>) => void }).__menProbe = (r) => {
+        if (world.tick >= FROM) needRows.push(`${world.tick} clock step ${r.step} (came ${r.cameStep}, first ${r.first}, along ${r.along!.toFixed(3)}): the aim ${f1(r.aimY! - FELT_Y)} mm over the felt before any lift, ${f1(r.outM!)} mm out; need seen from this tick: on the step before ${f1(r.needBefore!)}, on this step ${f1(r.needNow!)}, on the step after ${f1(r.needAfter!)} mm; the spread laid ${f1(r.spread!)}, W's own lift after it ${f1(r.own!)}, the aim then ${f1(r.wristY! - FELT_Y)} mm over the felt; the arm short ${f1(r.solved!)} before the lift, ${f1(r.shortM!)} after`);
+      };
       while (!world.game.over && world.tick < TO) {
         night.engine.step(1);
         const inWindow = world.tick >= FROM;
@@ -161,13 +168,14 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
             const before = was[m][side];
             if (!before) { was[m][side] = p.clone(); continue; }
             const mm = p.distanceTo(before) * 1000;
+            const upMm = (p.y - before.y) * 1000;
             before.copy(p);
             if (!inWindow) continue;
             const at = `tick ${world.tick}, ${s.action}${s.cut ? ", a cut" : ""}: ${drew[m] ?? "?"} -> ${now}`;
             const row = (most[`${m} ${side}`] ??= { mm: 0, at: "" });
             if (mm > row.mm) { row.mm = mm; row.at = at; }
             if (mm > BAR_MM) over.push(`${m} ${side} ${mm.toFixed(1)} mm, ${at}`);
-            if (m === "Donnie" && side === "R" && mm > 0.05 && way.length < 90) way.push(`${world.tick} ${s.action} since ${s.actionSince}: ${mm.toFixed(1)} mm, ${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}, late ${shown.reached.late}` : ""}`);
+            if (m === "Donnie" && side === "R" && mm > 0.05 && way.length < 90) way.push(`${world.tick} ${s.action} since ${s.actionSince}: ${mm.toFixed(1)} mm, ${now}, clock step ${shown.now?.step ?? "?"}${shown.reached ? `, share ${shown.reached.share.toFixed(3)}, late ${shown.reached.late}` : ""}; of the step ${upMm.toFixed(1)} mm up, the wrist as drawn ${((p.y - FELT_Y) * 1000).toFixed(1)} mm over the felt`);
           }
           drew[m] = now;
           if (m === "Donnie" && world.tick >= PADS_FROM && world.tick <= PADS_TO) {
@@ -220,6 +228,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       console.log(`MEASURED seed ${SEED}, list read (${String(read.said).slice(0, 60)}), stopped on tick ${world.tick}; window ${FROM} to ${TO}`);
       console.log(`HELD ${heldSeen.size}: ${[...heldSeen.values()].join(" | ") || "none"}`);
       for (const row of way) console.log(`WAY ${row}`);
+      for (const row of needRows) console.log(`NEED ${row}`);
       console.log(`LONGEST in the window: ${Object.entries(most).map(([key, r]) => `${key} ${r.mm.toFixed(1)} mm (${r.at})`).join("; ")}`);
       for (const row of over) console.log(`OVER ${row}`);
       const inG = (t: number) => t >= windows.g[0] && t <= windows.g[1], inN = (t: number) => t >= windows.n[0] && t <= windows.n[1];
@@ -240,6 +249,7 @@ describe("a scratch trial's row (B6841): a held payment's way in the night of se
       expect([...heldSeen.keys()].some((key) => key.startsWith("Donnie ")), "a held push of Donnie's in the window").toBe(true);
       expect(over, `ticks of the window with a wrist over ${BAR_MM} mm`).toEqual([]);
     } finally {
+      delete (globalThis as { __menProbe?: unknown }).__menProbe;
       seated.leave();
     }
   }, 300_000);
