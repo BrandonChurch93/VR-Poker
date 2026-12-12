@@ -808,3 +808,23 @@ So BY FILE a push clip come into from a top-up with its stacks on the move has i
 though the hand comes from the top-up's place: where that way is longer than home's, each even step is over
 60 mm. This is the men's builder's second cause, as the file words it. The 62.6, 66.2 to 66.4 and 73.5 mm
 steps of section 24.10 have that shape. Not run; whether each of them is that: NOT READ.
+
+## 25. B6843 (12:01 AM, Dec 12): the granted read, Donnie of seed 3 beside his raise
+
+### 25.1 FORECAST, pushed before the start (mine, NOT MEASURED)
+One read, one process, the same probe (kit/notes/b6759/zz_wristread.test.ts.txt) laid untracked on the tool
+branch dbe7ea21cfc07acbb5ad6d278e250d4b6297c2bb, by /dev/shm/b6759/wristread.sh 3 Donnie 85890 85960 146.
+- Seconds: 117 by the wall (85,960 ticks at 1.33 ms a tick, the pace of start (2), plus 3 s); bound 146 s.
+- Exit 0, "1 passed (1)". Root 1,866 MB before and within 2 MB of it after; no start under 1,640.
+- Print: 71 tick lines (85,890 to 85,960) and stack lines under them.
+- What lies beside the raise (WEAK, a guess from the shape of the five even steps):
+  (a) a hold is on him ("waits raise" with a count) from a tick between 85,896 and 85,910, and he is in
+      "top up" over those ticks;
+  (b) "raise" begins on 85,928, a cut from "top up";
+  (c) the push's stamp is in the world by 85,932 (its stacks on the move as the raise begins), so that no
+      single step is over 100 mm;
+  (d) the five steps of 66.2 to 66.4 mm stand at 85,932, 85,936, 85,940, 85,944 and 85,948, as
+      tests/men.wrists60 printed them.
+  If no hold is printed on any of the 71 ticks, (a) to (c) fall and I say so.
+- After: the probe is taken out of the tree (changes 0); the print goes into kit/notes/b6759/ as
+  wristread.3.Donnie.out.txt. Seed 3 Vince's print in /dev/shm is renamed first so it is not written over.
