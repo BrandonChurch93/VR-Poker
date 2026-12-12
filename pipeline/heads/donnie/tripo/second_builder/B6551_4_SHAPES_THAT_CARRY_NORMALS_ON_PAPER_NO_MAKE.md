@@ -2118,3 +2118,28 @@ scratch file is not made again. Forecast:
 - EB1: -x end: 115 of 182 points over 10 degrees off (the sum's
   number with rows; 175 with none).
 - EB2: +x end: 116 of 165 (149 with none).
+
+## The scratch file at the two ends: the read (5:17 PM MT). EB1, EB2 held
+
+His reader not changed; forecast at 0bc6a18ee before the read;
+records b6437/b6609_scratch_film_13409779_his_reader_shape_
+normals_at_f133_peak_the_{minus,plus}_x_end.json. Read against
+his records in this: the reader is his. The scratch file's
+hash read again after: 13409779.
+- EB1 held: -x end 115 of 182 points over 10 degrees off (161
+  over 5, 55 over 20, 33 over 30; mean 21.38).
+- EB2 held: +x end 116 of 165 (145 over 5, 42 over 20, 26 over
+  30; mean 18.43).
+By file, by his reader's sum: more than half of the points at
+each end stay over 10 degrees off with the rows. No draw.
+Forecasts in all: 211 cells, 59 not held, 2 not judged.
+
+## The check of this paper's lines 1962 to 2135: FORECAST (5:17 PM MT)
+
+The tool of 700532846, not changed, on lines 1962 to 2135 (the
+blocks on B6609) against the b6609 records, the sums' records,
+the rows-kept records and my z2's written record. Forecast:
+- VK5: 65 to 90 in 100 of the numbers read are found in a
+  record.
+- VK6: of those found in none, read by eye, none is a count
+  that a record holds as another number.
