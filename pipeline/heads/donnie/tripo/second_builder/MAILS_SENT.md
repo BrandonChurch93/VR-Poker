@@ -711,3 +711,15 @@ Why: NOT READ. Nothing MET.
 Next: forecast, one start. Mail 6:30 AM.
 
 SENT 6:02 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 6:17 AM MT Dec 12 (149 words)
+
+Clock 6:17 AM MT. Disk / 2988 MB. Tip 86514427b. By sum; no head file made; nothing fitted, drawn, offered. NU inside its bound.
+MISSES FIRST: 147 of 669 forecasts fallen, 5 not judged. New: none; NU's seven held.
+NOT FITTED, every frame of the join's line files, a row on every shape; his records hold none; files b6437/b6945_the_off_under_rows_fitted_*.
+MEANW: each shape's row made at its mean standing weight, divided by it, scaled as a file's row is. Further off, then mean off:
+Film ecafd11e: scaled 351,693, 4.723; made at the frame's weight 231,370, 3.445; MEANW 217,985, 4.112.
+Rough 0ede6f9a: 318,406, 5.665; 178,685, 4.036; 174,884, 4.918.
+Not better everywhere: film at 7 rows or more, mean off 11.593 against scaled's 11.205. Mean weights came from the same line files. A sum in memory; no plan.
+Why: NOT READ. Nothing MET. Item 202.
+Next: forecast, one start. Mail 6:55 AM.
