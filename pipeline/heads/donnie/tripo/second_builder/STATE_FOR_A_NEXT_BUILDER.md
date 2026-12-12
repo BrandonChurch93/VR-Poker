@@ -4354,3 +4354,12 @@ Mail the line of (1) and the stills at once, the rest by 1:05 PM at the latest.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
 
 Plan: (1) by file; (2) copies of the two seat stills mailed (E3.04 stills: look whether I hold any); (3) words of the change and forecast pushed, ONE make under /tmp, ONE start under a minute; (4) three lines.
+
+## The head file of the stills, by file, 12:36 PM MT Dec 12 (B7157 (1), (2); item 257)
+
+Item 257 (both papers): by the text and the tree the six stills
+drew the join's FITTED rough 6d6ee6fb (public/assets/men/donnie-
+head.rough.glb of /tmp/w/j3), not the rough of record 0ede6f9a.
+Copies of the seat's two stills go to the lead by mail. I hold no
+still of ticks 71 and 100 of E3.04. Next: B7157 (3): the change in
+words and the forecast, pushed before the ONE make under /tmp.

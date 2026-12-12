@@ -6229,6 +6229,38 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   sees. Nothing fitted, offered or laid; no set picked.
   Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+257. Added 12:36 PM MT Dec 12: B7157 (1), (2), by file, no start: which head file
+  the page drew in my six stills; the seat's two, copies.
+  B7157 (1) and (2). BY FILE, NO START, NO FORECAST; no cell is
+  counted. The join's tree /tmp/w/j3 (0743e0b4e, git status 0
+  lines) read only; sums by sha256sum in this step.
+  - (1) WHICH HEAD FILE THE PAGE DREW IN THE SIX STILLS, by the
+    text and the tree, the page's own fetch NOT asked: tier
+    rough, so by src/faces/head.ts lines 64 and 65 and
+    names.ts line 139 the file public/assets/men/
+    donnie-head.rough.glb of the join's tree: sha256 6d6ee6fb
+    (first 8), 3,489,212 bytes, git blob f233a81f, the blob
+    src/scenes/donnie/built/head.json names. By my own paper
+    (B6487_2, line 262) that is the join's FITTED rough:
+    0ede6f9a through the join's fit. It is NOT the rough of
+    record 0ede6f9a itself, on which item 218 read 32.77.
+    Beside it, not drawn in any still of mine: the join's film
+    is db9ba1f1, 7,731,296 bytes (the film of record is
+    ecafd11e).
+  - (2) THE TWO STILLS AT THE SEAT'S OWN VIEW, copies mailed,
+    nothing moved:
+    stills_grin_pair.s2.t21644.rough.seat.on.png: the page's own
+    "eyes" view (fov 70 upright), tier rough, 1920x1080;
+    3,332,114 bytes, 7e34a9ec; the grin's add ON.
+    stills_grin_pair.s2.t21644.rough.seat.off.png: the same
+    view, tier and size; 3,332,385 bytes, 7ee849d6; the grin's
+    add OFF by my hold.
+    TICKS 71 AND 100 OF E3.04 (item 254 (8)): I HOLD NO STILL.
+    B6056 was a read by files; my folder holds no picture of
+    those ticks (ls of the head's folder, this step).
+  Nothing fitted, offered or laid; no set picked.
+  Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
