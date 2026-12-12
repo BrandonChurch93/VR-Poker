@@ -1,0 +1,13 @@
+start 8:22:14 PM disk 3264 root 3264 memory 7170
+the fit's copy: lines that differ from the trial's fit 2 (2 says one line); line 170 now: "backMm":1.0,; the other backMm lines of the file: ; sha d9b6c289
+tool fit_mouth.py: SAME-AS-THE-TRIAL
+tool teeth_nodes.py: SAME-AS-THE-TRIAL
+tool make_piece.py: SAME-AS-THE-TRIAL
+tool glbio.py: SAME-AS-THE-TRIAL
+tool flesh.py: SAME-AS-THE-TRIAL
+make: bk1 film 0f86f02b 7797276 B; disk 3248 8:23:03 PM; exits: 3 of 3 at 0: make_piece exit 0; piece.film.npz 85ce97;fit exit 0;nodes exit 0;
+the make's last line if a step stopped: fit: {"man": "donnie", "tier": "film", "in": "head.scratch.glb", "inSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6", "inFromCommit": "7fd82c7c9f538704fb996e2c9c6a83843e952364", 
+the make's files, in B: bk1.film.done 5;bk1.film.fit.log 16594;bk1.film.glb 7797276;bk1.film.json 20926;bk1.film.log 267;bk1.film.nodes.json 521;bk1.film.piece.log 299;
+against the trial: 36 B more; same bytes: NO; the trial still 6a754a5a
+the reports' rings lines: trial "firstRingPointsOnTheLipsEdge":18, "farthestMoveMm":21.3,; the make "firstRingPointsOnTheLipsEdge":18, "farthestMoveMm":22.11,
+end 8:23:03 PM disk 3256 root 3256 memory 7166; the tool's copy stays at /tmp/l99/s6709tool, 2 MB; s6650tool's fit still 6f35b0bf
