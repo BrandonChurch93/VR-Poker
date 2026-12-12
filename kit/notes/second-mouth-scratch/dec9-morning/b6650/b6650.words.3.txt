@@ -1,0 +1,17 @@
+b6650 words, third file: after the draw, before c135's run.
+
+THE DRAW, SCORED (bash t17_chain.sh s6650 /tmp/l11/s6650.film.glb; begun 6:54:58 PM, ended 7:04:53 PM; print page_s6650.film.log, s6650.prog)
+7 failed, 9 passed, no time-out, 586.13 s; the cap ended at 594 s. Red by place: 1, 5, 8, 9, 12, 13, 15. Row 7 is green on this draw; it is red on the base (page_c126.film.log).
+D1 HELD in its number: row 1 reads 19 dark px in 7 columns, the base 33 in 15. Whether the page takes the shapes' normals is NOT shown by that alone: the trial's stored normals also differ at 466 rows.
+D2 HELD: row 1 stays RED, 19 px in 7 columns.
+D3 MISSED: row 7 turned green. No green row turned red.
+D4 MISSED for row 7 (it passes; its ratio is not printed). Row 8: the lip's top band 165 and its box 153.8, 1.073 against the copy's 1.18 (the base: 160.7 and 151, 1.064); it moved by 0.009 and stays RED.
+D5 NOT READ: row 7 is green and prints no number.
+D6 HELD: 586 s; lowest disk 3,130 MB at 6:57:39 PM. Row 1 took 380 s of its 480 s.
+Other rows' own prints, the base beside: row 12 end tenths 0.668 and 0.668 (0.673 and 0.668); row 13 corners 0.076 and 0.101, the row 0.823 (0.076, 0.096, 0.828); row 15 hollow 31 and 27 (38 and 27); rows 5 and 9 as the base's.
+
+WHAT c135 READS: where the 466 rows are, and whether the steps or the stored normals stand under row 1's px.
+FORECAST
+V1. Most of the 466 rows are marked skin inside my fit's box.
+V2. At those rows the trial's stored normal is the input's own; the base's is not.
+V3. No point under row 1's low end is one of the 466; so the sum for the trial's stored normals with no step is the base's there.
