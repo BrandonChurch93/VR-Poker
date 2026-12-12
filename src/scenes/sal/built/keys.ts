@@ -48,6 +48,11 @@ export const KEYS_KNUCKLE_M = 0.055;
 /** The most he leans for it (the take-off's own most for a carry, ./takeoff.ts). */
 export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
 
+/** B6659, scratch trial, the share: the head's most fall to the room (the faces' cap, src/faces/live.ts MAX_DOWN_HEAD_PITCH_DEG). */
+export const KEYS_HEAD_DOWN_MOST_RAD = (30 * Math.PI) / 180;
+/** B6659, scratch trial, the share: the most the neck and head are lifted for it (faces.live.headMaxDegrees.up of the config). */
+export const KEYS_HEAD_LIFT_MOST_RAD = (20 * Math.PI) / 180;
+
 /** The keys' move as the part reads it: the action's first tick, where the keys lay, and where they land (null: not known yet). */
 export interface KeysMove {
   readonly since: number;

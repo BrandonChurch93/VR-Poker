@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
+import { KEYS_HEAD_DOWN_MOST_RAD, KEYS_HEAD_LIFT_MOST_RAD, keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -2342,6 +2342,17 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         handTarget.multiply(_mlDelta);
       }
       handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
+    }
+    if (isKeysPlan) {
+      // B6659, scratch trial, the share: what the head's fall to the room (the body's own down pitch as the face's cap reads it, his
+      // lean in it, and the face's pitch) would pass KEYS_HEAD_DOWN_MOST_RAD by is taken off the face's pitch, so the neck and the head take
+      // it back; the lift is held at KEYS_HEAD_LIFT_MOST_RAD.
+      body.head.getWorldQuaternion(_now);
+      root.getWorldQuaternion(_man);
+      _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
+      const ahead = _a.set(0, 0, 1).applyQuaternion(_want);
+      const over = Math.atan2(-ahead.y, Math.hypot(ahead.x, ahead.z)) + face.head.pitch - KEYS_HEAD_DOWN_MOST_RAD;
+      if (over > 0) face = { ...face, head: { ...face.head, pitch: Math.max(face.head.pitch - over, -KEYS_HEAD_LIFT_MOST_RAD) } };
     }
     applyBody(body, face);
     order.push("applyBody");
