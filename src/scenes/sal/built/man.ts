@@ -2350,9 +2350,14 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       body.head.getWorldQuaternion(_now);
       root.getWorldQuaternion(_man);
       _want.copy(_man).multiply(headRest).invert().premultiply(_now).multiply(_man);
-      const ahead = _a.set(0, 0, 1).applyQuaternion(_want);
-      const over = Math.atan2(-ahead.y, Math.hypot(ahead.x, ahead.z)) + face.head.pitch - KEYS_HEAD_DOWN_MOST_RAD;
-      if (over > 0) face = { ...face, head: { ...face.head, pitch: Math.max(face.head.pitch - over, -KEYS_HEAD_LIFT_MOST_RAD) } };
+      // B6681, scratch trial: the pitch is solved, not summed. applyBody lays yaw, pitch, roll in the man's own axes, so where the head's forward
+      // is turned to a side a pitch moves the fall by less than itself. b: that forward in the man's axes; w: the room's up there, the yaw off.
+      const b = _a.set(0, 0, 1).applyQuaternion(_want).applyQuaternion(_back.copy(_man).invert());
+      const w = _b.copy(UP).applyQuaternion(_back).applyAxisAngle(UP, -face.head.yaw);
+      const bx = b.x * Math.cos(face.head.roll) - b.y * Math.sin(face.head.roll), by = b.x * Math.sin(face.head.roll) + b.y * Math.cos(face.head.roll);
+      const A = -(w.y * by + w.z * b.z), B = w.y * b.z - w.z * by;
+      const most = Math.asin(Math.min(1, (Math.sin(KEYS_HEAD_DOWN_MOST_RAD) + w.x * bx) / Math.hypot(A, B))) - Math.atan2(A, B);
+      if (face.head.pitch > most) face = { ...face, head: { ...face.head, pitch: Math.max(most, -KEYS_HEAD_LIFT_MOST_RAD) } };
     }
     applyBody(body, face);
     order.push("applyBody");
