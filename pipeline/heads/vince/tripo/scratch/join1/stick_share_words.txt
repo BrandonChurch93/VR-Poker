@@ -1,0 +1,29 @@
+stick_share_words.txt -- ONE SUM BY FILE on the lead's B6851 (4): the standing pair's stick, 6.000 mm wide at the middle of its
+length (line3_rings.print.txt, commit 4ca25fec), over the mouth's width on the same file, with the two places the width is taken
+between named; set beside the two readers' 0.053 to 0.058 of the mouth's width on the copy (STATED by the lead in B6851 (3) from
+kit/PROGRESS.md on main; I did not read it). That range is a reading and no bar. Clock read 12:31:31 AM MT, Dec 12, 2026, before
+writing. By /root/vince_head_second. No tool of this sum is written yet. No make, no draw, no page run, no test run.
+THE TWO PLACES: as row 540 of tests/faces.head.vince.test.ts takes them, read as text (lines 497 to 505, 517, 555 to 566): the
+lips' rim is every row of a triangle whose three rows are skin, that is itself not named in the head's extras.skinBehindTheLips
+while a row of the same triangle is; the mouth's corners are the rim's two ends, his left the rim row of greatest x and his right
+the rim row of least x in the head's own space, at the pose read.
+THE TOOL (stick_share.py; one start; it ends itself at 120 s; it writes its print alone), on the standing film file and the
+standing rough file:
+ (1) the rim's rows by that rule; the two ends at three poses: the file as it lies (no shape); the page's rest
+     (/tmp/vh/joinrest/L_C_film/restb.film.json, its shapes); the laugh at tick 60 (/tmp/vh/pw/laugh.film.json, its shapes). Each
+     end by its row number and its place in mm; the straight distance between them and the distance across (x alone).
+ (2) the share: 6.000 mm over each of those widths; and 6.000 mm over the eight widths "as the seat sees it" of the kept log
+     /tmp/vh/rest0/rest0.85a2bb58.log (the row's own run of Dec 10 on this pair), with the row's own thickness shares beside.
+ (3) each share set beside 0.053 to 0.058: inside, under or over, and by how much.
+FORECAST (written before the tool; not to be reworded):
+ W1 both files carry extras.skinBehindTheLips and a rim of 20 rows or more; the two ends are two different rows.
+ W2 at the page's rest my distance across is within 3 mm of the log's rest width (film 94.27 mm, rough 89.81 mm).
+ W3 at the laugh of tick 60 my distance across is within 6 mm of the log's laugh width (film 132.66 mm, rough 131.16 mm). The log's
+    laugh is the faces' own laugh and mine is the page's tick 60 (jawOpen 0.36), so this one may fall.
+ W4 the share by the log's widths: laugh 0.045 to 0.046; rest 0.063 to 0.067; scowl and sideEye 0.060 to 0.063.
+ W5 beside 0.053 to 0.058: every share at rest, scowl and sideEye stands OVER the range; every share at the laugh UNDER it; none
+    inside, on either file.
+ W6 one process, under 10 s, peak under 400 MB, root 0 MB.
+WHAT IT CANNOT SAY: which face of the copy the two readers read, and between which places they took the copy's mouth: UNKNOWN to
+me. A width read on a picture and a width between two rows of a file are not one measure. The stick's width here is the file's
+(two radii of 3.000 mm), not what the page draws after its own taper at the inner end.
