@@ -937,3 +937,5 @@ His widest speech: 10.57, 10.65.
 Guard: none differs. None picked.
 Why: NOT READ as a cause; 222, 224 say where. Nothing MET.
 Next: forecast, one start: sound, cue by shapes standing. Mail 9:14 AM.
+
+SENT 8:48 AM MT Dec 12 (the words above, 148 by wc -w).

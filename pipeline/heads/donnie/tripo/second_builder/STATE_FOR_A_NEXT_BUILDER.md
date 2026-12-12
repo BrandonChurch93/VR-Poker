@@ -3486,3 +3486,10 @@ and you say which in your next mail."
   Tally 796 cells, 182 not held, 5 not judged. Items 222 to 224
   NOT YET MAILED at this note. No start is running. Next item
   225; next read OP.
+
+## Note after the mail of 8:48 AM MT Dec 12
+
+- Mail of 8:48 AM sent (148 words): items 222, 223, 224; 182 of
+  796 fallen, 5 not judged; new miss OO2. Named next: forecast,
+  one start: the sound and cue frames by which shapes stand at
+  the point. Next mail promised 9:14 AM. No start is running.
