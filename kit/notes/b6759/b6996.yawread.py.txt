@@ -1,0 +1,35 @@
+# yawread.py: B6996 (2). Reads the print of the one start (ZZY lines) and sets, step by step, the code's own turn of the chest
+# (face.shoulders.yaw as `drawAt` gave it) beside the size I fitted from the older prints (b6988.yaw.out.txt), beside the size
+# fitted anew on this start's own hand_R, and hand_R of this start beside the print I fitted.
+import re, math, numpy as np
+src = open('/dev/shm/b6966/yaw.py').read().split("for lab, pf in ((")[0]; exec(src)
+OLD = {(3, 'top'): '/dev/shm/b6759/n.s3.Vince.out.txt', (1987, 'ante'): '/dev/shm/b6759/h.s1987.VinceAnte.out.txt', (1987, 'call'): '/dev/shm/b6759/h.s1987.VinceCall.out.txt'}
+FIT = {(3, 28624): [1.25, 1.58, 1.85, 2.09, 1.80, 1.05], (1987, 68312): [1.10, 1.28, 1.49, 1.69, 1.87, 1.99], (1987, 93680): [0.00, -0.02, 0.00, 0.00, 0.01, 0.02]}
+IDLE = {(3, 28600): 1.08, (1987, 68305): 1.08, (1987, 93670): 0.00}
+rows = {}
+for l in open('/dev/shm/b6996/y.one.out.txt'):
+    m = re.match(r'ZZY (\d+) (\d+) Vince (.*?) since (\d+)( cut)? \| drawn (\S+) step (\S+) \| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+) \| yaw (\S+) rad (\S+) deg \| breath (\S+) \| sipOff (\S+) \| order (\S*)', l)
+    if m: rows[(int(m.group(1)), int(m.group(2)))] = dict(act=m.group(3), since=int(m.group(4)), clip=m.group(6), step=m.group(7), hand=np.array([float(m.group(8)), float(m.group(9)), float(m.group(10))]), deg=float(m.group(12)), breath=float(m.group(13)), sip=m.group(14), order=m.group(15))
+print('ticks read %d' % len(rows))
+def oldhand(pf, tick):
+    for l in open(pf):
+        m = re.match(r'ZZW %d \w+ .*\| hand_R ([-\d.]+) ([-\d.]+) ([-\d.]+)' % tick, l)
+        if m: return np.array([float(m.group(1)), float(m.group(2)), float(m.group(3))])
+worst = 0; worsth = 0
+for (seed, t0), fits in FIT.items():
+    pf = OLD[(3, 'top')] if seed == 3 else OLD[(1987, 'ante' if t0 == 68312 else 'call')]
+    it = [k for k in IDLE if k[0] == seed and k[1] < t0 and t0 - k[1] < 30][0]
+    r = rows.get(it)
+    print('seed %d, top up from %d: %s' % (seed, t0, 'action on tick %d: %s since %d' % (t0, rows[(seed, t0)]['act'], rows[(seed, t0)]['since']) if (seed, t0) in rows else 'TICK NOT READ'))
+    print('  step tick | the code\'s turn, deg | my fitted size, deg | apart, deg | fitted anew on this start\'s hand, deg, left mm | the 4 ticks one number | hand_R against the older print, mm at the most on an axis | breath mm, sipOff')
+    if r:
+        oh = oldhand(pf, it[1]); e, y = fit(idle, r['breath'], r['hand']); dh = np.abs(r['hand'] - oh).max() if oh is not None else float('nan')
+        print('  idle %d (%s step %s) | %+.4f | %+.2f | %+.3f | %+.3f, %.2f | - | %.2f | %.3f, %s' % (it[1], r['clip'].split('.')[2], r['step'], r['deg'], IDLE[it], r['deg'] - IDLE[it], math.degrees(y), e, dh, r['breath'], r['sip'])); worst = max(worst, abs(r['deg'] - IDLE[it])); worsth = max(worsth, dh)
+    for k in range(6):
+        tt = [rows.get((seed, t0 + 4 * k + j)) for j in range(4)]
+        if any(x is None for x in tt): print('  %d %d | NOT READ' % (k, t0 + 4 * k)); continue
+        r = tt[0]; one = len(set(x['deg'] for x in tt)) == 1 and len(set(x['step'] for x in tt)) == 1; oh = oldhand(pf, t0 + 4 * k); dh = np.abs(r['hand'] - oh).max()
+        e, y = fit(over(k), r['breath'], r['hand'])
+        print('  %s %d (%s) | %+.4f | %+.2f | %+.3f | %+.3f, %.2f | %s | %.2f | %.3f, %s' % (r['step'], t0 + 4 * k, r['clip'].split('.')[2], r['deg'], fits[k], r['deg'] - fits[k], math.degrees(y), e, 'yes' if one else 'NO: ' + ' '.join('%+.4f' % x['deg'] for x in tt), dh, r['breath'], r['sip'])); worst = max(worst, abs(r['deg'] - fits[k])); worsth = max(worsth, dh)
+print('the most apart, the code\'s turn against my fitted size: %.3f deg; hand_R against the older prints at the most %.2f mm on an axis' % (worst, worsth))
+print('orders seen: ' + ' ; '.join(sorted(set(r['order'] for r in rows.values()))))

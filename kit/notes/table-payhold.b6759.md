@@ -2529,3 +2529,28 @@ FORECAST
 (e) On the 4 ticks of one drawn step the code's turn is one number.
 If a line falls or the start is ended from outside, I stop there and mail. One more go at 1.5 times the bound (318 s)
 only if the start ends by its bound alone with no reading (B6892).
+
+### 44.3 (B6996 (2)): READING of the one start. The code's own turn of the chest beside my fitted sizes
+THE START (MEASURED): 6:42:01 AM to 6:44:41 AM on 0743e0b4 with the one untracked probe, exit 0, 160.5 s (forecast
+about 170, bound 212), 1 test passed, / 1,853 MB before and after; 127 ticks printed; the probe taken out, the tree
+clean after. Print: b6996.y.0743e0b4.s3.s1987.txt; reader b6996.yawread.py.txt, its output b6996.yawread.out.txt.
+FORECAST: (a) HELD. (b) HELD: "top up" since 28,624 (seed 3), 68,312 and 93,680 (seed 1987), steps 0 to 5 on 4 ticks
+each. (c) HELD: hand_R is within 0.05 mm an axis of the prints I fitted on all 18 steps and 3 idle ticks, seed
+1987's on 0743e0b4 against the prints of 37c5b713. (d) HELD: the most apart is 0.021 degrees. (e) HELD: on the 4
+ticks of each of the 18 steps the code's turn is one number.
+STEP BY STEP, the code's turn (face.shoulders.yaw as `drawAt` gave it back) | my fitted size | apart, degrees:
+- Seed 3, idle tick 28,600: +1.0789 | +1.08 | 0.001. Steps 0 to 5: +1.2425 | +1.25 | 0.008; +1.5929 | +1.58 |
+  0.013; +1.8429 | +1.85 | 0.007; +2.0929 | +2.09 | 0.003; +1.8141 | +1.80 | 0.014; +1.0288 | +1.05 | 0.021.
+- Seed 1987's ante, idle tick 68,305: +1.0789 | +1.08 | 0.001. Steps 0 to 5: +1.0957 | +1.10 | 0.004; +1.2862 |
+  +1.28 | 0.006; +1.4870 | +1.49 | 0.003; +1.6936 | +1.69 | 0.004; +1.8724 | +1.87 | 0.002; +2.0008 | +1.99 | 0.011.
+- Seed 1987's call, idle tick 93,670: 0.0000 | 0.00 | 0.000. Steps 0 to 5: 0.0000 on all six | 0.00, -0.02, 0.00,
+  0.00, +0.01, +0.02 | 0.000, 0.020, 0.000, 0.000, 0.010, 0.020.
+SECOND ROAD: the fit made anew on this start's own hand_R (printed to 0.001 mm) is within 0.004 degrees of the
+code's turn on all 21 and leaves 0.00 to 0.01 mm. The older fits stood on prints rounded to 0.1 mm; that is the
+0.02 degrees.
+THE ORDER `drawAt` gave on all 127 ticks: action, faceAt, applyFace, applyBody, shoulders, breath, props; no
+"reach" on any, as 43.1 line 1 has it by file. sipOff 0 on all.
+WHAT THIS SAYS: on the 18 steps and 3 idle ticks read, the drawn hand_R is the files' sum (clip, going-over, breath)
+with the code's own turn of the chest laid on, within 0.01 mm. Whether the 4.8 to 5.7 mm of 42.3 line 5 is thereby
+FOUND is the lead's to rule.
+NOT READ: any other night, seed or man; Donnie's breath by the files alone.
