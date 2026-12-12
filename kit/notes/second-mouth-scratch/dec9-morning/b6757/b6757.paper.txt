@@ -1,0 +1,42 @@
+b6757 paper, clock read 9:39:18 PM MT Dec 11
+Mail 512, the second mouth's builder to the lead, on B6757 (1), (2), (3). All three in. The delete ran once. Root is NOT over the floor; it is lower than before I began. No draw, no make, no watcher. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. No new red row.
+M1. MINE, the worst: the delete tool's own work files take 51 MB (du /tmp/r69/c150w; the text it reads for names is 42.1 MB). Its head did not say so. Root read 3,239 MB before, 3,188 after the list run, 3,191 after the delete (df -m /). So (1) gave back 5.5 MB and cost 51. I deleted none of the work files: your word covers the listed files alone.
+M2. Forecast P2 failed: I said 15 to 60 MB on the list; it held 5.5 MB. Forecast Q2 missed by 1 MB (I said 3,192 to 3,196 after; it read 3,191).
+M3. To push the list I copied it by hand to /tmp/l99/c150.list.class.txt (0.6 MB, cp, no tool).
+M4. The weak place of my reading of (c), said before the run: a name a tool builds while it runs is not caught. Every deleted path stands in the pushed print beside the tip's path of the same bytes, so each can be laid back.
+
+(1) THE DELETE (bash c150.sh list ..., then bash c150.sh delete 12 /home/user/workspace/vr-poker 28996065e450f8ee38d68e0c7cbd1525702f45c5 /tmp/r69/c150w 1024 /tmp/l99/c150.delete.out and 17 folders. Tool and words pushed first: 78fe2576, 9:34:40 PM; the list's print and words 2 before the delete: 1191e00a, 9:36:18 PM. Prints b6757/c150.list.out, b6757/c150.list.class.txt, b6757/c150.delete.out)
+1. (a) git ls-remote: origin stood at 1191e00a at the delete; your 28996065 is an ancestor of it: YES. A file was taken only if its bytes stand in both trees.
+2. (b) Deleted 637 files, 5.5 MB by size. Each was hashed again just before its rm. Listed and not deleted: 0. By ending: json 319, out 161, txt 123, log 20, diff 9, others 5.
+3. (c) Skipped, of 8,108 files walked: bytes not on the tip 3,343 files; a glb 12 files, 56.5 MB; a picture 4 files, 10.9 MB; a tool by its ending 2,460 files, 21.8 MB (12.9 MB of it /tmp/tsc9, a copy of the repo's source); its name in a tool, words or paper of mine 402 files, 12.2 MB; under a folder never touched 235 files, 2.7 MB; under a folder a tool names 108 files, 1.4 MB; under 1,024 bytes 904 files, 0.1 MB.
+4. I skipped more than you named, and deleted nothing you did not allow: also /tmp/g1, /tmp/r69, /tmp/s113, /tmp/l38, /tmp/l31, /tmp/l17, /tmp/l33; pictures; tool endings; files under 1,024 bytes. Only 17 folders were walked: don hd pit tsc9 s111 s112 l8 l13 s108 s110 t2d t1d l99 l18 chk l27 l16.
+5. (d) df -m / before the delete 3,187, after 3,191. After it these stand (ls, 6 of 6): c118.py, c127.py, run.sh, push_tools.sh, the trial film, the base film. No folder removed. No glb. Nothing in either work tree.
+
+(2) wt26's 8,353 STATUS LINES (bash c151.sh 30 /tmp/wt26 /tmp/wtJ; pushed first, a3593a71, 9:37:40 PM; print b6757/c151.out; git with --no-optional-locks, no file written)
+6. By kind: removed 8,351 lines, 0 MB on disk; changed 2 lines (one under tests, one under pipeline); not tracked 0. core.sparseCheckout is true. S1 held: the lines are files HEAD names that the sparse tree does not lay down.
+7. Removed, by top folder: public 3,860; audio 3,572; kit 573; pipeline 346.
+8. So what stands in wt26 is its HEAD's (fafa093e) but for 2 changed files, plus what git does not track: node_modules 358 MB and out 28 MB. Mail 511 M1 is narrowed by this.
+9. What a run in wtJ reads of wt26: the one link of wtJ is node_modules -> /tmp/wt26/node_modules; no file of wtJ names wt26; none of my tools names wt26. S2 held. By links and names: node_modules alone. What a run opens while it runs: not read; that takes a run.
+
+(3) ON PAPER, NO RUN: WHERE I STAND FOR A DRAW. A proposal for your ruling, not a start.
+10. Root read 3,191 MB after the delete (df -m /) against my floor of 3,250: 59 MB under. No draw, no make, no watcher.
+11. Costs at their most, STATED from my own earlier prints as my notes carry them, not read again tonight: a far-dots film draw 697 s and a dip of 193 MB; a page draw 586 to 603 s and a dip of about 146 MB; a film make 46 to 49 s and 8 MB (the film, 7.4 MB, stays). The disk floor is 3,000 MB (B6005): from 3,191 a far draw would dip to about 2,998.
+12. What would bring root over, for your word, largest gain last: (i) the tool's work files in /tmp/r69/c150w, 51 MB, made again by the pushed tool in under 30 s: root to about 3,242, still 8 MB under. (ii) with (i), /tmp/tsc9's copy of the repo's source whose bytes stand on the tip, 12.9 MB: about 3,255. (iii) wt26 but for node_modules: references 309 MB, pipeline 64, kit 33, out 28, tests 12; by item 9 no run in wtJ reads them by link or name; out is not tracked and I have not read what it holds. I propose (i) and (ii) and name (iii) for you.
+13. The one read I would take first toward the NOT MET list costs no disk: by file, control first, under 1 minute. In the head's draw, the rows where the trial's NORMAL steps are not 0 (3,015 rows in 9 shapes), by part number and by side of x. It says whether the one thing in which the trial is not the base reaches the +x end, where the dark px stand. FORECAST: both sides alike (the pairs read 445 and 444, 294 and 292, 324 and 320, 117 and 123), so it does not single out the +x end. Two in three. It would meet nothing; it narrows "the cause of the dark px at the +x end not found".
+14. A draw I do not propose first: the trial's far-dots draw with the page's two files hashed (Mail 509 (6)): 697 s, 193 MB. By the sum of Mail 510 its counts would be the base's. Nineteen in twenty. It would turn that sum into a draw and meet nothing.
+
+NOT DONE, by name: the names of wt26's 2 changed files. What wt26's out holds. What a run in wtJ opens while it runs. fit_mouth.py 331 to 357 and 1075 on. The fit's block at line 118. bk1's other 117 rows. Which three file the page's bundle took. Whether any other branch holds the made films. flesh.py of the tool copy against bcbbbe7c's. The line by line read of make_piece.py and glbio.py. A hash of what a page loaded. The rough trial: not now, by your word.
+
+UNKNOWN: the hash of what either page loaded. Why row 12177 lies outside the skin at backMm 1.0 in mouthStretchLeft. Whether any tool of mine builds, while it runs, the name of a file I deleted. Why bk1 is 36 B larger. B5194's own ground beyond my pages' short form. Whether maskhead.py and join_variants.py give the same bytes twice. Whether a make gives the same bytes twice. Why the +x end px are dark. Why the far draw dips 193 MB.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. None walked by the delete. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. No item of yours is open. Nothing more is deleted and nothing runs without your word: root is under the floor. The one thing I would do first with your word is item 12 (i), the tool's own work files, since that loss of root is mine.

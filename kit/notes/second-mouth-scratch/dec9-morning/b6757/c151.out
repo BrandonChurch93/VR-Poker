@@ -1,0 +1,12 @@
+(i) /tmp/wt26: status lines 8353; core.sparseCheckout: true; HEAD fafa093e
+(i) changed: 2 lines, 0.0 MB on disk
+(i) removed: 8351 lines, 0.0 MB on disk
+(i) changed, top folder tests: 1 lines, 0.0 MB
+(i) changed, top folder pipeline: 1 lines, 0.0 MB
+(i) removed, top folder audio: 3572 lines, 0.0 MB
+(i) removed, top folder kit: 573 lines, 0.0 MB
+(i) removed, top folder pipeline: 346 lines, 0.0 MB
+(i) removed, top folder public: 3860 lines, 0.0 MB
+(ii) links of /tmp/wtJ at depth 2 or less: 1; into /tmp/wt26: /tmp/wtJ/node_modules -> /tmp/wt26/node_modules;
+(ii) files of /tmp/wtJ that name "wt26" (first five): none
+(0 lines left out of 11; limit 30)
