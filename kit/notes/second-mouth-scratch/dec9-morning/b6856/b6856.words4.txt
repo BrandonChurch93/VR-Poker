@@ -1,0 +1,22 @@
+B6856 words 4, for item (5), written before any run of c176.sh. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT c179 GAVE for item (4) (print c179.out; 2 s; controls held at 26 of 26 px, the dots back to 0.582, 0.582, 0.118):
+ block 5,412 px: the head in front at 3,124, teeth_upper at 2,288, by depth among the three pieces.
+ head px with the dot under 0.20: base 0, trial stored 0, trial own 412. With mouthSmileLeft's step out: 412 of 412 over again.
+ FORECASTS: head at 4,300 or more: did not come (3,124). Teeth in front: came. More px under by the trial: came.
+ 200 or more: came (412). mouthSmileLeft the most: came. Cost 5 to 60 s: it took 2 s; low again.
+
+WHAT c176.sh READS, by file, for item (5): the three scripts of the draws' chain (/tmp/l99/c165_chain.sh, /tmp/don/cap.sh,
+ /tmp/don/onec.sh) for a line that installs or fetches; in the run tree /tmp/wtJ: whether vitest stands in
+ node_modules/.bin (then "npx vitest" takes it from there); package.json's scripts and hooks; the vitest configs, their
+ setup files, and the test files for a child process that installs. It runs no npm, no npx, no node and no test.
+WHAT IT CANNOT SAY: what npx does inside itself; whether a package's own code reads npm's cache at run time. By file only.
+FORECAST: no line of the three scripts installs or fetches; "npx" stands in onec.sh alone: 4 in 5.
+ vitest stands in node_modules/.bin: 9 in 10. No setup file starts a child process that installs: 4 in 5.
+THEN, in this order: the B6781 read again (c155.sh and c167.sh, as pushed, unchanged), mailed to the lead first; only
+ after that mail the one delete B6856 names, /home/user/.npm/_cacache, and nothing else; root read before and after.
+ FORECAST for the delete: root rises by 350 to 400 MB (2 in 3).
+If c176 shows a line that installs or fetches in the chain, I delete nothing and say so.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
