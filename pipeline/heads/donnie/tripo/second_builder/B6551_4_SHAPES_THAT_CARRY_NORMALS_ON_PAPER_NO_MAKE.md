@@ -3760,3 +3760,24 @@ Forecasts in all: 299 cells, 72 not held, 3 not judged.
 The line above says run 1 and run 2 were "at 6:10 PM". 6:10 PM
 is when their section was written; the clock printed after the
 runs read 6:08 PM. No number of a head is touched by it.
+
+## Each viseme alone at weight 1, film ecafd11e: FORECAST (6:21 PM MT)
+
+Sought first by content: no record of his reader or of my sum
+holds a viseme alone on the film (his record holds viseme_aa
+with jawOpen 0.749; his normals_in_shapes_trial_rough_sha256_
+9bc81f9f_not_landed.json is the rough's). What jaw weight the
+page lays under each other viseme is UNKNOWN to me, so each is
+read alone at 1. First his reader shape_normals.py, not
+changed, on ecafd11e at each of the file's 15 visemes alone at
+1 (--report into b6437/); then my reader by sum of 45b5fd76c,
+not changed, with --rows that viseme: ON PAPER, no file made.
+TIER film; NOT FITTED; no draw. Forecast:
+- VA1: viseme_sil moves under 50 points of the lips' box.
+- VA2: his reader, each of the 14 visemes that my record b6437/
+  b6551_shape_normal_rows_in_the_lips_box_and_its_ends_the_
+  speechs_41_film.json holds: the points of the box over 10
+  degrees off are 30 to 100 in 100 of that viseme's rows in
+  the box by that record (viseme_aa: 686 rows).
+- VA3: by sum with the viseme's own rows, each of the 15:
+  under 10 points of the box over 10 degrees off.
