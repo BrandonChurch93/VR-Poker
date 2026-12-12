@@ -1442,6 +1442,15 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   NOT READ. Nothing MET.
 - Tally: 453 cells, 108 not held, 4 not judged.
 
+131. Added 10:29 PM MT: LV read (new reader c53092c40; record b6437/
+  b6776_e1_08_frame_19_points_further_off_that_lie_on_triangles_
+  under_0_05_mm.json): LV1, LV2 held. Of the 40 points further off
+  with the nine on E1.08 frame 19, 24 lie on triangles under 0.05
+  mm high at rest (of the box's 46 such points), 16 on full
+  triangles; with the frown pair given rows too 18 and 14. Why: NOT
+  READ. Nothing mended. Nothing MET.
+- Tally: 455 cells, 108 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

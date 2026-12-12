@@ -6764,3 +6764,24 @@ further_off_that_lie_on_triangles_under_0_05_mm.json.
   points in the box, 46 of them on triangles under 0.05 mm.
 - LV2 (a GUESS): of the 40 further off with the nine, 20 or more
   are of those 46.
+
+### Read LV, run 10:29 PM MT, written 10:29 PM MT
+
+MEASURED by my new reader (c53092c40, committed before the run) on
+the LU record and film ecafd11e; record b6437/b6776_e1_08_frame_19_
+points_further_off_that_lie_on_triangles_under_0_05_mm.json. Heads
+read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head file made.
+Read against his records in this: none names these points.
+
+- LV1 HELD (a CHECK): 849 skin points in the box, 46 on triangles
+  under 0.05 mm high at rest.
+- LV2 HELD (a GUESS): of the 40 further off with the nine, 24 are
+  of those 46; 16 lie on full triangles.
+- With the frown pair given rows too: 32 further off, 18 of the 46,
+  14 on full triangles.
+- Further off under both sets: 29, 18 of the 46, 11 on full
+  triangles.
+- One frame, by sum, on paper. Why: NOT READ. Nothing mended: the
+  low triangles are Brandon's file's own and no row is touched
+  (B6580 (3)).
+- Tally: 455 cells, 108 not held, 4 not judged.

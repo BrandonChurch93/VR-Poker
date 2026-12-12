@@ -1,0 +1,41 @@
+{
+ "tool": "points_of_a_point_beside_point_record_that_lie_on_low_triangles.py",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "record": "b6776_by_sum_e1_08_frame_19_points_further_off_the_nine_against_the_nine_and_the_frown_pair.json",
+ "face": "E1.08 frame 19",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "underMm": 0.05,
+ "skinPointsOfTheBox": 849,
+ "lowPointsOfTheBox": 46,
+ "furtherOffUnderTheFirst": {
+  "points": 40,
+  "onLowTriangles": 24,
+  "onFullTriangles": 16
+ },
+ "furtherOffUnderTheSecond": {
+  "points": 32,
+  "onLowTriangles": 18,
+  "onFullTriangles": 14
+ },
+ "furtherOffUnderBoth": {
+  "points": 29,
+  "onLowTriangles": 18,
+  "onFullTriangles": 11
+ },
+ "underTheFirstAlone": {
+  "points": 11,
+  "onLowTriangles": 6,
+  "onFullTriangles": 5
+ },
+ "underTheSecondAlone": {
+  "points": 3,
+  "onLowTriangles": 0,
+  "onFullTriangles": 3
+ }
+}
