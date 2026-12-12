@@ -1,0 +1,118 @@
+// zz_padpts: zz_padflat with one line "ZZV" a tick more (the lead's B6961 (1)): each pad point under 752 mm and inside 602 mm of the
+// world's middle line, by finger, its place in mm. Nothing else is changed.
+// zz_padflat: zz_padread with one line "ZZU" a tick more (the lead's B6950 (1)): of the pad points under the felt's top, the
+// count, the least and most flat distance from the table's middle, the count inside the felt (517 mm), the count's ring
+// (529 mm) and the table's outer edge (TABLE.radius), the deepest of all and of those inside the edge.
+// zz_padread: zz_holdread with the PADS of the drawn right hand added (the lead's B6932 (2)): a line "ZZP" a stack a tick with
+// the nearest pad point to the drawn stack's place (whole, which finger, flat, up), the nearest to the giver's hold, the
+// lowest pad point against the felt's top, and how many pad points are under it inside the rail (as tests/men.reach.helpers.ts
+// line 334 counts them) with the deepest.
+// zz_holdread: zz_drawnread with the GIVER's hold added (the lead's B6925 (1)): a line "ZZH" a stack a tick with the
+// steps the table has for it (stepsOnMove: touch, let go) and, from the touch to the let go, the hold's place, its
+// distance to the drawn stack (whole, flat, up), to the drawn wrist and to where the stack lay.
+// zz_drawnread: zz_wristread with each stamped stack's DRAWN place added (the lead's B6917 (1)): a line "ZZD" a stack a
+// tick with what the table says of it (drawnOnMove): its part of the move, hidden or not, the place, its step from
+// the tick before, its distance to the drawn wrist, to its world place and to where it lay. The rest is
+// zz_wristread: a reading tool of table_builder_twenty's (the lead's B6830). Untracked; taken out after the read.
+// The night (night.first, seed ZZ_SEED, mode capture, the player played by the game, the sound's list read) is
+// stepped tick by tick with Vince and Donnie drawn on every tick as tests/men.wrists60 draws them. On each tick
+// of ZZ_FROM to ZZ_TO: ZZ_MAN's action, the clip and step drawn, his bone hand_R in the room, its step from the
+// tick before by its parts, and his stacks that carry a push stamp. No bar is read.
+import * as THREE from "three";
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { TABLE } from "../src/scenes/table/layout";
+import { drawnOnMove, stepsOnMove } from "../src/scenes/table/onmove";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const SEED = Number(process.env.ZZ_SEED);
+const MAN = String(process.env.ZZ_MAN) as "Vince" | "Donnie";
+const FROM = Number(process.env.ZZ_FROM);
+const TO = Number(process.env.ZZ_TO);
+const PUSH = ["ante", "bet", "call", "raise"];
+const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
+interface Drawer { root: THREE.Object3D; drawAt(world: World, tick: number): { now?: { name?: string; step?: number } } }
+
+describe("zz wrist read", () => {
+  it("prints the span", async () => {
+    const t0 = Date.now();
+    const read = await readTheList();
+    console.log(`ZZW LIST ${String(read.said).slice(0, 60)}`);
+    const held = new Map<string, unknown>();
+    const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+    const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+    const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: "rough", head: headOf("Vince", "rough", vh.scene), lines } as never);
+    seatVince(vince, config);
+    const db = await parseGlb(file("donnie", "body")), dh = await parseGlb(file("donnie", "head"));
+    const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", "rough", dh.scene), lines } as never);
+    seatDonnie(donnie, config);
+    const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+    if (!rv || !rd) throw new Error("a man's reach was not made");
+    const off = [registerReach(rv), registerReach(rd)];
+    const men = { Vince: vince as unknown as Drawer, Donnie: donnie as unknown as Drawer };
+    let bone: THREE.Object3D | undefined;
+    men[MAN].root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") bone = o; });
+    if (!bone) throw new Error("no bone hand_R");
+    // The pads, as the men's file has them (reach.ts line 354 and 383 on): the skin points whose most weight is on the last bone of a finger of the right hand.
+    const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
+    const pads: { s: THREE.SkinnedMesh; i: number; f: string }[] = [];
+    men[MAN].root.traverse((o) => {
+      const s = o as THREE.SkinnedMesh;
+      if (!s.isSkinnedMesh) return;
+      const si = s.geometry.getAttribute("skinIndex"), sw = s.geometry.getAttribute("skinWeight");
+      for (let i = 0; i < si.count; i++) { let b = 0; for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, b)) b = c; const m = PAD.exec(s.skeleton.bones[si.getComponent(i, b)]?.name ?? ""); if (m) pads.push({ s, i, f: m[1]! }); }
+    });
+    console.log(`ZZP PADS ${pads.length} points: ${[...new Set(pads.map((q) => q.f))].sort().map((f) => `${f} ${pads.filter((q) => q.f === f).length}`).join(", ")}; felt top ${(TABLE.feltY * 1000).toFixed(1)}`);
+    const padsNow = (): { f: string; v: THREE.Vector3 }[] => { const seen = new Set<THREE.Skeleton>(); return pads.map((q) => { if (!seen.has(q.s.skeleton)) { q.s.skeleton.update(); seen.add(q.s.skeleton); } return { f: q.f, v: q.s.getVertexPosition(q.i, new THREE.Vector3()).applyMatrix4(q.s.matrixWorld) }; }); };
+    const nearest = (pts: { f: string; v: THREE.Vector3 }[], to: THREE.Vector3) => pts.reduce((a, b) => (b.v.distanceTo(to) < a.v.distanceTo(to) ? b : a));
+    const night = startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true });
+    const world = night.engine.world as World;
+    const p = new THREE.Vector3(), was = new THREE.Vector3();
+    const mm = (v: number) => (v * 1000).toFixed(1);
+    const last = new Map<string, THREE.Vector3>();
+    console.log(`ZZW SEATED after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    while (!world.game.over && world.tick < TO) {
+      night.engine.step(1);
+      let shown: { now?: { name?: string; step?: number } } = {};
+      for (const m of ["Vince", "Donnie"] as const) {
+        const s = men[m].drawAt(world, world.tick);
+        men[m].root.updateMatrixWorld(true);
+        if (m === MAN) shown = s;
+      }
+      bone.getWorldPosition(p);
+      const pts = world.tick >= FROM ? padsNow() : [], low = pts.length ? pts.reduce((a, b) => (b.v.y < a.v.y ? b : a)) : null, under = pts.filter((q) => q.v.y < TABLE.feltY && Math.hypot(q.v.x, q.v.z) < TABLE.feltRadius + TABLE.railRise);
+      if (world.tick >= FROM) {
+        { const near = pts.filter((q) => q.v.y < 0.752 && Math.hypot(q.v.x, q.v.z) < 0.602); console.log(`ZZV ${world.tick} points under 752 and inside 602: ${near.length} of ${pts.length} |${near.map((q) => ` ${q.f} ${(q.v.x * 1000).toFixed(2)} ${(q.v.y * 1000).toFixed(2)} ${(q.v.z * 1000).toFixed(2)}`).join(";")}`); }
+        { const below = pts.filter((q) => q.v.y < TABLE.feltY), r = below.map((q) => Math.hypot(q.v.x, q.v.z)), inEdge = below.filter((q) => Math.hypot(q.v.x, q.v.z) < TABLE.radius); console.log(`ZZU ${world.tick} below ${below.length} of ${pts.length} | least-flat ${r.length ? mm(Math.min(...r)) : "-"} most-flat ${r.length ? mm(Math.max(...r)) : "-"} | in517 ${r.filter((x) => x < TABLE.feltRadius).length} in529 ${r.filter((x) => x < TABLE.feltRadius + TABLE.railRise).length} in-edge-${mm(TABLE.radius)} ${inEdge.length} | deepest ${below.length ? mm(TABLE.feltY - Math.min(...below.map((q) => q.v.y))) : "-"} deepest-in-edge ${inEdge.length ? mm(TABLE.feltY - Math.min(...inEdge.map((q) => q.v.y))) : "-"} | fingers-in-edge ${[...new Set(inEdge.map((q) => q.f))].sort().join(",") || "-"}`); }
+        const s = world.men[MAN];
+        const wait = ((world.things as unknown as { waitingPay?: { seat: string; stacks: number; kind: string; since: number }[] }).waitingPay ?? []).filter((w) => w.seat === MAN).map((w) => `${w.kind} ${w.stacks} since ${w.since}`).join(", ");
+        console.log(`ZZW ${world.tick} ${MAN} ${s.action}.${s.variant} since ${s.actionSince}${s.cut ? " cut" : ""} | drawn ${shown.now?.name ?? "?"} step ${shown.now?.step ?? "?"} | hand_R ${mm(p.x)} ${mm(p.y)} ${mm(p.z)} | step ${mm(p.distanceTo(was))} parts ${mm(p.x - was.x)} ${mm(p.y - was.y)} ${mm(p.z - was.z)} | waits ${wait || "none"}`);
+        for (const t of world.things.list) {
+          const d = t.data;
+          if (!d || d.mvSeat !== MAN || !PUSH.includes(String(d.mvKind))) continue;
+          const top = typeof d.mvTy === "number" ? new THREE.Vector3(Number(d.mvTx), Number(d.mvTy), Number(d.mvTz)) : null;
+          console.log(`ZZW ${world.tick}   ${t.id} ${String(d.mvKind)} nth ${String(d.mvNth)} of ${String(d.mvOf)} first ${String(d.mvFirst)} since ${String(d.mvSince)} known ${String(d.mvKnown)} by ${String(d.mvAction)} cut ${String(d.mvCut)} | from ${mm(Number(d.mvFx))} ${mm(Number(d.mvFy))} ${mm(Number(d.mvFz))} | top ${top ? `${mm(top.x)} ${mm(top.y)} ${mm(top.z)} wrist to top ${mm(p.distanceTo(top))}` : "none"} | p ${mm(t.p[0])} ${mm(t.p[1])} ${mm(t.p[2])} way ${d.path === true}`);
+          const dr = drawnOnMove(world, t, world.tick);
+          const dp = new THREE.Vector3(...(dr ? dr.p : t.p));
+          const lp = last.get(t.id);
+          console.log(`ZZD ${world.tick} ${t.id} drawn ${dr ? dr.part : "as-the-world"} hidden ${dr ? dr.hidden : false} | dp ${mm(dp.x)} ${mm(dp.y)} ${mm(dp.z)} | step ${lp ? mm(dp.distanceTo(lp)) : "?"} | wrist ${mm(p.distanceTo(dp))} | off-world ${mm(dp.distanceTo(new THREE.Vector3(...t.p)))} | off-from ${mm(dp.distanceTo(new THREE.Vector3(Number(d.mvFx), Number(d.mvFy), Number(d.mvFz))))}`);
+          last.set(t.id, dp);
+          const on = stepsOnMove(world.things.list, t), h = on && world.tick >= on.steps.touch && world.tick <= on.steps.letGo ? new THREE.Vector3(...on.steps.holdAt(world.tick)) : null;
+          console.log(`ZZH ${world.tick} ${t.id} part ${dr ? dr.part : "as-the-world"} steps ${on ? `touch ${on.steps.touch} letGo ${on.steps.letGo} alone ${on.alone === true}` : "none"} | ${h ? `hold ${mm(h.x)} ${mm(h.y)} ${mm(h.z)} | hold-to-drawn ${mm(h.distanceTo(dp))} flat ${mm(Math.hypot(h.x - dp.x, h.z - dp.z))} up ${mm(dp.y - h.y)} | hold-to-wrist ${mm(h.distanceTo(p))} | hold-to-from ${mm(h.distanceTo(new THREE.Vector3(Number(d.mvFx), Number(d.mvFy), Number(d.mvFz))))}` : "hold not asked (tick outside touch to letGo)"}`);
+          const nd = nearest(pts, dp), nh = h ? nearest(pts, h) : null;
+          console.log(`ZZP ${world.tick} ${t.id} part ${dr ? dr.part : "as-the-world"} | pad-to-drawn ${mm(nd.v.distanceTo(dp))} ${nd.f} flat ${mm(Math.hypot(nd.v.x - dp.x, nd.v.z - dp.z))} up ${mm(nd.v.y - dp.y)} | pad-to-hold ${nh && h ? `${mm(nh.v.distanceTo(h))} ${nh.f}` : "-"} | lowest pad ${low!.f} over felt ${mm(low!.v.y - TABLE.feltY)} | under felt inside the rail ${under.length} deepest ${under.length ? mm(TABLE.feltY - Math.min(...under.map((q) => q.v.y))) : "-"}`);
+        }
+      }
+      was.copy(p);
+    }
+    off.forEach((f) => f());
+    console.log(`ZZW END tick ${world.tick} after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+  }, 600_000);
+});

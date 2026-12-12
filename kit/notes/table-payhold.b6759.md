@@ -2181,3 +2181,23 @@ one by file.
 - NOT DONE: Vince's top-up clip by the same sum (src/scenes/vince/built/arms.json, 26 steps, its chain begins
   at the hips; to lay his wrist in the world I need his seat's place and turn, which I hold in no print);
   Sal has no arms.json (his puppet is made of keys, not of a body's clip).
+
+### 40.1 (B6961 (1)): one start of the pad probe with each near pad point printed, FORECAST pushed before the start
+- Probe kit/notes/b6759/zz_padpts.test.ts.txt (sha256 1d5019d3573086c863a86333eefa11eabb88014495f7909e434c2fdbe5ef0616): zz_padflat with one line
+  "ZZV" a tick more: each pad point under 752 mm and inside 602 mm, by finger, its place. 3 lines differ from
+  zz_padflat. Runner n.sh.txt. On 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, seed 1987, Donnie, ticks 38,860
+  to 38,980, the one untracked probe; one process; root read before and after.
+- FORECAST: exit 0, 1 passed, 57 s, bound 71 s (9 in 10).
+  (a) the ZZU lines are those of the 4:47 AM print: 0 of 121 ticks differ (9 in 10);
+  (b) of the ZZV points, those under 740.0 mm and inside 600.0 mm number 76, 192 and 127 on the ticks of steps
+      1, 2 and 3 (38,872, 38,876, 38,880), as the ZZU line (9 in 10);
+  (c) then by python (the plumb line of b6950.section.py through each point, table.rough.glb and
+      table.film.glb), points BETWEEN the topmost and the lowest skin: step 1, 70 to 76 of the 76; step 2, 150
+      to 192 of the 192; step 3, 40 to 127 of the 127 (6 in 10; I do not know the points one by one);
+  (d) points under the table's top by the plain shapes' rule (740.0 inside 517 mm, 752.0 from 517 to 600 mm,
+      the men's `topUnder`): more than 76 on step 1 (7 in 10); on some tick outside 38,872 to 38,883 one or
+      more (5 in 10: the hand crosses the rail on the call's way);
+  (e) root's free MB the same before and after within 5 MB (9 in 10).
+- A start that ends by its bound alone goes once more at 1.5 times the bound (107 s) and I say so. A line that
+  reads otherwise than forecast is said first with both numbers. Nothing is called MET; nothing is mended,
+  named, offered or laid.
