@@ -2817,3 +2817,27 @@ FORECAST:
     on every tick (as on his call of seed 1987 on this line, 38,892 to 38,928).
 (f) in his top up, steps 1, 2, 3: under the table's top 99, 192, 127; between the skins 71, 192, 4.
 A line that falls is a stop and a mail. A read calls no bar MET.
+
+### 45.10 (B7029 (2)): READING of the one start on the joined line 0743e0b4. All six forecast lines HELD
+THE START (MEASURED): 8:08:05 AM to 8:09:11 AM on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 with the one untracked
+probe, exit 0, 66.00 s (forecast about 66, bound 82), 1 test passed, / 1,851 MB before and after; ticks 47,380 to
+47,500 of seed 2 printed (121); the probe taken out, the tree clean after. Print: b7029.c.0743e0b4.s2.Donnie.txt;
+reader's output b7029.padrow2.0743e0b4.s2.Donnie.out.txt.
+(a) HELD. (b) HELD: the same action, clip and step as on 8e8ca908 on all 121 ticks ("top up" since 47,384, "call"
+    since 47,408, cut, donnie.action.call.3).
+(c) HELD: stack.Donnie.20 and 21 print "steps none" on all 117 ticks they are in the world (47,384 to 47,500): on
+    this line his call is NOT a held call; it is a push after a top up with no stack on its move.
+(d) HELD: the wrist's longest step on 47,408 to 47,444 is 53.7 mm (tick 47,424); steps 0 to 9: 50.4, 50.5, 50.5,
+    42.7, 53.7, 50.9, 53.0, 51.1, 51.2, 51.3 mm; none over 60.0 mm on the 121 ticks.
+(e) HELD: on 47,408 to 47,444, 0 pad points under the table's top, 0 under the rail's drawn face, 0 under the
+    felt's or another skin, 0 between the skins, on every tick. Listed: 0 on steps 0 to 5; 104, 112, 130, 171 on
+    steps 6 to 9, the lowest 741.0 mm on each (1.0 mm over the felt's top), 476.5 to 333.4 mm out.
+(f) HELD: in his top up, steps 1, 2, 3: under the table's top 99 (14.1 mm), 192 (65.2), 127 (116.3); between the
+    skins 71, 192, 4.
+THE WAY, flat / against the felt's top, steps 4 to 9: 672.6 / +117.6; 624.3 / +115.3; 576.5 / +100.8; 529.0 /
++97.8; 482.2 / +94.8; 436.3 / +91.6. Steps 0 to 3 are the same place as on 8ccf9448 and 8e8ca908.
+SO, on the ticks 47,424 to 47,431 of seed 2, by my probe: 0743e0b4 0 and 0 pad points under the table's top (no
+stack on the move); 8ccf9448 122 and 92 (a held call); 8e8ca908 0 and 0 (a held call). 37c5b713: NOT READ.
+SECOND ROAD: the count under the table's top made again straight from the print's points by another script: 99,
+192, 127 on the top up's steps and 0 on each of the call's steps 0 to 9: equal.
+A read calls no bar MET.
