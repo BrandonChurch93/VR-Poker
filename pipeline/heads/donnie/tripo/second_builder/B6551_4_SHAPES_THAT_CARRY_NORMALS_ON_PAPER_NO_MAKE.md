@@ -2653,3 +2653,23 @@ my z2 records. Forecast:
 - VK12: of those found in none, sorted by a tool by line and
   read by eye, none is a count that a record holds as another
   number.
+
+## The check of lines 2362 to 2643: the read (5:35 PM MT). VK11 FELL; VK12 held
+
+Tool of 700532846, not changed; forecast at aa10f1ca5 before the
+run; record b6437/b6609_check_of_the_4_papers_lines_2362_to_
+2643_against_the_records_they_name.json. A check of my own
+paper; nothing in his records bears on it.
+- VK11 FELL: 134 numbers read, 104 found in a record (77.6 in
+  100), 30 in none; I forecast 40 to 70 in 100.
+- VK12 held: the 30, counted by a tool by line and read by eye:
+  2 of the bytes' sum said again; 1 a commit's name; 7 of the
+  sum of bytes past a fit (35,952; 812; 17,152; 53,916;
+  7,786,980; 2,213,020; 7,780,508), each a product or sum by a
+  tool; 8 of the areas (25.8; 2,831.6; 4,202.2; 4,449.1; 246.9
+  three times; 373), each a subtraction or share by a tool (373
+  read again now: 4,144 less 3,771, and 715 less 342); 1 a
+  year; 4 of the disk (.git's bytes, / free, the floor twice);
+  2 the forecast's bounds; 5 of .git's growth by du. None is a
+  count that a record holds as another number.
+Forecasts in all: 243 cells, 66 not held, 2 not judged.

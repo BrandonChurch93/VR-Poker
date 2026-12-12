@@ -1,0 +1,164 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 2362,
+ "toLine": 2643,
+ "records": 76,
+ "leaves": 1235,
+ "least": 100.0,
+ "numbersRead": 134,
+ "foundInARecord": 104,
+ "foundInNone": 30,
+ "notFound": [
+  {
+   "line": 2383,
+   "number": "7,780,508",
+   "text": "(7,780,508; 2,219,492; 7,733,064 by wc -c); 3 tallies (221;"
+  },
+  {
+   "line": 2383,
+   "number": "2,219,492",
+   "text": "(7,780,508; 2,219,492; 7,733,064 by wc -c); 3 tallies (221;"
+  },
+  {
+   "line": 2394,
+   "number": "613047165",
+   "text": "- My teeth_nodes_carrying_normals.py (613047165, Dec 9; a TRIAL"
+  },
+  {
+   "line": 2413,
+   "number": "35,952",
+   "text": "rows-kept record of 4:53 PM) x 14 B = 35,952; 58 x 14 = 812;"
+  },
+  {
+   "line": 2413,
+   "number": "812",
+   "text": "rows-kept record of 4:53 PM) x 14 B = 35,952; 58 x 14 = 812;"
+  },
+  {
+   "line": 2414,
+   "number": "17,152",
+   "text": "words 67 x (152 + 2 x 52) = 17,152; in all 53,916 B. On the"
+  },
+  {
+   "line": 2414,
+   "number": "53,916",
+   "text": "words 67 x (152 + 2 x 52) = 17,152; in all 53,916 B. On the"
+  },
+  {
+   "line": 2416,
+   "number": "7,786,980",
+   "text": "7,786,980 B, under 10,000,000 by 2,213,020. This stands in"
+  },
+  {
+   "line": 2416,
+   "number": "2,213,020",
+   "text": "7,786,980 B, under 10,000,000 by 2,213,020. This stands in"
+  },
+  {
+   "line": 2417,
+   "number": "7,780,508",
+   "text": "place of the 7,780,508 of the block of 5:21 PM, which carried"
+  },
+  {
+   "line": 2472,
+   "number": "25.8",
+   "text": "- AR2 held: the box's area 1,461.0 against 5,663.2 mm2 (25.8 in"
+  },
+  {
+   "line": 2473,
+   "number": "2,831.6",
+   "text": "100; half would be 2,831.6)."
+  },
+  {
+   "line": 2474,
+   "number": "4,202.2",
+   "text": "- AR3 FELL: the box lost 4,202.2 mm2; all of the head lost"
+  },
+  {
+   "line": 2475,
+   "number": "4,449.1",
+   "text": "4,449.1; 246.9 mm2 more than the box, not within 1. His"
+  },
+  {
+   "line": 2475,
+   "number": "246.9",
+   "text": "4,449.1; 246.9 mm2 more than the box, not within 1. His"
+  },
+  {
+   "line": 2477,
+   "number": "246.9",
+   "text": "the 246.9 as triangles that reach across the box's edge, with"
+  },
+  {
+   "line": 2480,
+   "number": "373",
+   "text": "(3,771 = 4,144 less 373); by his reader's AREA they do, by"
+  },
+  {
+   "line": 2481,
+   "number": "246.9",
+   "text": "246.9 mm2."
+  },
+  {
+   "line": 2510,
+   "number": "2026",
+   "text": "\"B2348 (5), lead, Dec 7, 2026\". STATED by those files."
+  },
+  {
+   "line": 2594,
+   "number": "2,000",
+   "text": "zlib; a note of under 2,000 B beside it."
+  },
+  {
+   "line": 2595,
+   "number": "8564654802",
+   "text": "- .git now: 8564654802 B (du -sb). / free now: 2620 MB; the floor"
+  },
+  {
+   "line": 2595,
+   "number": "2620",
+   "text": "- .git now: 8564654802 B (du -sb). / free now: 2620 MB; the floor"
+  },
+  {
+   "line": 2596,
+   "number": "2,000",
+   "text": "for a gate or a browser run is 2,000 MB (none is run)."
+  },
+  {
+   "line": 2610,
+   "number": "5,000,000",
+   "text": "- PB2: .git grows by 5,000,000 to 10,100,000 B; / free falls by"
+  },
+  {
+   "line": 2610,
+   "number": "10,100,000",
+   "text": "- PB2: .git grows by 5,000,000 to 10,100,000 B; / free falls by"
+  },
+  {
+   "line": 2633,
+   "number": "8,603,358",
+   "text": "- PB2 held: .git grew by 8,603,358 B (du -sb: 8,564,654,802 to"
+  },
+  {
+   "line": 2633,
+   "number": "8,564,654,802",
+   "text": "- PB2 held: .git grew by 8,603,358 B (du -sb: 8,564,654,802 to"
+  },
+  {
+   "line": 2634,
+   "number": "8,573,258,160",
+   "text": "8,573,258,160; the forecast's own commit is in that); / free"
+  },
+  {
+   "line": 2635,
+   "number": "2,620",
+   "text": "fell from 2,620 to 2,612 MB."
+  },
+  {
+   "line": 2635,
+   "number": "2,612",
+   "text": "fell from 2,620 to 2,612 MB."
+  }
+ ]
+}
