@@ -1,0 +1,152 @@
+# B7062 (2): two reads by file of the two rough body files (and film for the wing's own box). Reads only; writes nothing but its print.
+import json, struct, sys, time, numpy as np
+T0 = time.time()
+MODE = sys.argv[1]
+COM = '/home/user/workspace/vr/public/assets/men/'
+SCR = '/tmp/b7054/out/'
+CT = {5120: ('i1', 127.0), 5121: ('u1', 255.0), 5122: ('<i2', 32767.0), 5123: ('<u2', 65535.0), 5125: ('<u4', 1.0), 5126: ('<f4', 1.0)}
+NC = {'SCALAR': 1, 'VEC2': 2, 'VEC3': 3, 'VEC4': 4}
+def glb(p):
+    b = open(p, 'rb').read()
+    assert b[:4] == b'glTF'
+    jl = struct.unpack_from('<I', b, 12)[0]
+    j = json.loads(b[20:20 + jl])
+    o = 20 + jl
+    bl = struct.unpack_from('<I', b, o)[0]
+    return j, b[o + 8:o + 8 + bl], len(b)
+def view(j, bn, bv, off, dt, n, nc):
+    v = j['bufferViews'][bv]
+    st = v.get('byteStride', 0)
+    base = v.get('byteOffset', 0) + off
+    it = np.dtype(dt).itemsize * nc
+    if st and st != it:
+        a = np.empty((n, nc), dtype=dt)
+        for k in range(n):
+            a[k] = np.frombuffer(bn, dtype=dt, count=nc, offset=base + k * st)
+        return a
+    return np.frombuffer(bn, dtype=dt, count=n * nc, offset=base).reshape(n, nc).copy()
+def acc(j, bn, i):
+    a = j['accessors'][i]
+    dt, nrm = CT[a['componentType']]
+    nc = NC[a['type']]
+    n = a['count']
+    out = view(j, bn, a['bufferView'], a.get('byteOffset', 0), dt, n, nc).astype(np.float64) if 'bufferView' in a else np.zeros((n, nc))
+    if a.get('normalized'):
+        out = out / nrm
+    sp = a.get('sparse')
+    if sp:
+        idt = CT[sp['indices']['componentType']][0]
+        ii = view(j, bn, sp['indices']['bufferView'], sp['indices'].get('byteOffset', 0), idt, sp['count'], 1)[:, 0].astype(np.int64)
+        vv = view(j, bn, sp['values']['bufferView'], sp['values'].get('byteOffset', 0), dt, sp['count'], nc).astype(np.float64)
+        out[ii] = vv
+    return out
+def mesh(p, name):
+    j, bn, size = glb(p)
+    ms = [m for m in j['meshes'] if m.get('name') == name]
+    assert len(ms) == 1, (name, len(ms), [m.get('name') for m in j['meshes']])
+    m = ms[0]
+    pr = m['primitives'][0]
+    names = (m.get('extras') or {}).get('targetNames') or []
+    ti = names.index('collarYield')
+    r = {'prims': len(m['primitives']), 'pos': acc(j, bn, pr['attributes']['POSITION']), 'idx': acc(j, bn, pr['indices'])[:, 0].astype(np.int64),
+         'd': acc(j, bn, pr['targets'][ti]['POSITION']), 'size': size, 'ptype': j['accessors'][pr['attributes']['POSITION']]['componentType'],
+         'targets': names, 'views': len(j['bufferViews']), 'accs': len(j['accessors'])}
+    r['col'] = acc(j, bn, pr['attributes']['COLOR_0'])[:, :3] if 'COLOR_0' in pr['attributes'] else None
+    r['uv'] = acc(j, bn, pr['attributes']['TEXCOORD_0']) if 'TEXCOORD_0' in pr['attributes'] else None
+    return r
+def out(s):
+    print('K7062 ' + s, flush=True)
+f2 = lambda x: '%.2f' % x
+mm = lambda v: '(' + ', '.join('%.1f' % (1000 * c) for c in v) + ')'
+SU = json.load(open('/home/user/workspace/vr/src/scenes/sal/built/rough.cloth.json'))['tie']['sharedUv']
+def wingset(r):
+    mv = np.linalg.norm(r['d'], axis=1)
+    k = (mv >= 0.0005) & (np.abs(r['d'][:, 0]) >= 1e-6)
+    if r['uv'] is not None:
+        k &= (np.abs(r['uv'][:, 0] - SU[0]) <= 1e-6) & (np.abs(r['uv'][:, 1] - SU[1]) <= 1e-6)
+    return k, mv
+def fold(side):
+    o = np.array([side * 0.017, 1.064, 0.178]); p1 = np.array([side * 0.109, 1.079, 0.072]); u = (p1 - o) / np.linalg.norm(p1 - o)
+    return o, u
+def arm(p, side):
+    o, u = fold(side); r = p - o
+    return np.linalg.norm(r - np.outer(r @ u, u), axis=1)
+def turn(p, side, deg=26.0):
+    o, u = fold(side); a = side * deg * np.pi / 180; r = p - o; c, s = np.cos(a), np.sin(a)
+    return o + r * c + np.cross(u, r) * s + np.outer(r @ u, u) * (1 - c)
+def dark(col):
+    return (col[:, 0] < 0.30) | (col[:, 1] < 0.22)
+
+if MODE == 'i':
+    a = mesh(COM + 'sal-body.rough.glb', 'sal_body'); b = mesh(SCR + 'sal-body.rough.glb', 'sal_body')
+    out('i FILES rough committed %d bytes, %d views, %d accessors, targets %s; scratch %d bytes, %d views, %d accessors, targets %s; sal_body prims %d / %d; POSITION type %d / %d' % (a['size'], a['views'], a['accs'], a['targets'], b['size'], b['views'], b['accs'], b['targets'], a['prims'], b['prims'], a['ptype'], b['ptype']))
+    n = len(a['pos'])
+    same_n = n == len(b['pos'])
+    out('i BASE points %d / %d; rest positions differing %s (most %s mm); index entries %d / %d, differing %s' % (n, len(b['pos']), int((np.abs(a['pos'] - b['pos']).max(axis=1) > 0).sum()) if same_n else 'n/a', f2(1000 * np.abs(a['pos'] - b['pos']).max()) if same_n else 'n/a', len(a['idx']), len(b['idx']), int((a['idx'] != b['idx']).sum()) if len(a['idx']) == len(b['idx']) else 'n/a'))
+    ma = np.linalg.norm(a['d'], axis=1); mb = np.linalg.norm(b['d'], axis=1)
+    za = np.abs(a['d']).max(axis=1) < 1e-6; zb = np.abs(b['d']).max(axis=1) < 1e-6
+    df = np.abs(a['d'] - b['d']).max(axis=1)
+    both = ~za & ~zb
+    out('i MOVED points with a move in the committed file %d, in the scratch copy %d; in both %d, of which the same to 0.001 mm %d and not the same %d (most apart %s mm); in the committed file alone %d; in the scratch copy alone %d' % (int((~za).sum()), int((~zb).sum()), int(both.sum()), int((both & (df <= 1e-6)).sum()), int((both & (df > 1e-6)).sum()), f2(1000 * df[both].max()) if both.any() else '0', int((~za & zb).sum()), int((za & ~zb).sum())))
+    for tag, k, mvv, src in (('in the committed file alone', ~za & zb, ma, a), ('in the scratch copy alone', za & ~zb, mb, b), ('in both and not the same', both & (df > 1e-6), mb, b)):
+        if k.any():
+            dk = dark(a['col'][k]) if a['col'] is not None else np.zeros(int(k.sum()), bool)
+            out('i WHO %s: %d points; dark (the vest\'s colour gate) %d, light %d; +x %d, -x %d; their move from %s to %s mm; box min %s max %s mm' % (tag, int(k.sum()), int(dk.sum()), int((~dk).sum()), int((a['pos'][k, 0] > 0).sum()), int((a['pos'][k, 0] < 0).sum()), f2(1000 * mvv[k].min()), f2(1000 * mvv[k].max()), mm(a['pos'][k].min(axis=0)), mm(a['pos'][k].max(axis=0))))
+        else:
+            out('i WHO %s: 0 points' % tag)
+    wa, _ = wingset(a); wb, _ = wingset(b)
+    dk = dark(a['col']) if a['col'] is not None else np.zeros(n, bool)
+    out('i SET the reader\'s own set of wing corners (move 0.5 mm or more, sideways move not 0, the shared uv %s): committed %d, scratch %d; in both %d; committed alone %d; scratch alone %d (dark %d, light %d); of the scratch copy\'s set, dark %d' % (SU, int(wa.sum()), int(wb.sum()), int((wa & wb).sum()), int((wa & ~wb).sum()), int((~wa & wb).sum()), int((~wa & wb & dk).sum()), int((~wa & wb & ~dk).sum()), int((wb & dk).sum())))
+    for side, nm in ((1, '+x'), (-1, '-x')):
+        ka = wa & (np.sign(a['pos'][:, 0]) == side); kb = wb & (np.sign(b['pos'][:, 0]) == side)
+        ia = np.flatnonzero(ka)[np.argmax(ma[ka])]; ib = np.flatnonzero(kb)[np.argmax(mb[kb])]
+        out('i TIP %s: committed point %d move %s mm; scratch point %d move %s mm; the set on this side %d / %d' % (nm, ia, f2(1000 * ma[ia]), ib, f2(1000 * mb[ib]), int(ka.sum()), int(kb.sum())))
+    # the film copy: same question in one line
+    fa = mesh(COM + 'sal-body.film.glb', 'sal_shirt'); fb = mesh(SCR + 'sal-body.film.glb', 'sal_shirt')
+    out('i FILM sal_shirt points %d / %d; rest positions differing %d; moves differing over 0.001 mm %d; bytes %d / %d, views %d / %d' % (len(fa['pos']), len(fb['pos']), int((np.abs(fa['pos'] - fb['pos']).max(axis=1) > 0).sum()), int((np.abs(fa['d'] - fb['d']).max(axis=1) > 1e-6).sum()), fa['size'], fb['size'], fa['views'], fb['views']))
+else:
+    a = mesh(COM + 'sal-body.rough.glb', 'sal_body'); fs = mesh(COM + 'sal-body.film.glb', 'sal_shirt')
+    n = len(a['pos']); P = a['pos']; D = a['d']; mv = np.linalg.norm(D, axis=1)
+    par = np.arange(n)
+    def find(x):
+        while par[x] != x:
+            par[x] = par[par[x]]; x = par[x]
+        return x
+    tri = a['idx'].reshape(-1, 3)
+    for t in tri:
+        for u_, v_ in ((t[0], t[1]), (t[1], t[2])):
+            ra, rb = find(u_), find(v_)
+            if ra != rb: par[ra] = rb
+    root = np.array([find(i) for i in range(n)])
+    ws, _ = wingset(a)
+    fmv = np.linalg.norm(fs['d'], axis=1); fw = (fmv >= 0.0005) & (np.abs(fs['d'][:, 0]) >= 1e-6)
+    out('ii SPACE rough sal_body %d points, %d joined pieces by index; film sal_shirt %d points, turned sideways %d; rough box min %s max %s mm; film shirt box min %s max %s mm' % (n, len(np.unique(root)), len(fs['pos']), int(fw.sum()), mm(P.min(axis=0)), mm(P.max(axis=0)), mm(fs['pos'].min(axis=0)), mm(fs['pos'].max(axis=0))))
+    def near(q, cloud):
+        return np.sqrt(((q[:, None, :] - cloud[None, :, :]) ** 2).sum(axis=2).min(axis=1))
+    for side, nm in ((1, '+x'), (-1, '-x')):
+        fk = fw & (np.sign(fs['pos'][:, 0]) == side); FP = fs['pos'][fk]
+        fres = np.abs(turn(FP, side) - FP - fs['d'][fk]).max()
+        farm = arm(FP, side); ft = np.flatnonzero(fk)[np.argmax(fmv[fk])]
+        out('ii %s FILM wing: %d points; box min %s max %s mm; arm from the fold line most %s mm; its most-moved point %d at %s mm moves %s mm; its moves against the rule\'s turn of 26 deg: most apart %s mm' % (nm, int(fk.sum()), mm(FP.min(axis=0)), mm(FP.max(axis=0)), f2(1000 * farm.max()), ft, mm(fs['pos'][ft]), f2(1000 * fmv[ft]), f2(1000 * fres)))
+        k = ws & (np.sign(P[:, 0]) == side)
+        res = np.abs(turn(P[k], side) - P[k] - D[k]).max(axis=1)
+        out('ii %s ROUGH set: %d corners; their moves against the turn of 26 deg about this side\'s fold: %d within 0.01 mm, %d not (most apart %s mm)' % (nm, int(k.sum()), int((res <= 1e-5).sum()), int((res > 1e-5).sum()), f2(1000 * res.max())))
+        tip = np.flatnonzero(k)[np.argmax(mv[k])]
+        dn = near(P[k], FP)
+        tr = root[tip]; ck = root == tr
+        cset = ck & k
+        dc = near(P[ck], FP)
+        col = a['col'][ck] if a['col'] is not None else None
+        out('ii %s TIP (my pick, the corner moved most): point %d at %s mm, move %s mm, arm %s mm; nearest point of the film\'s wing of this side %s mm away; inside the film wing\'s box grown 5 mm: %s' % (nm, tip, mm(P[tip]), f2(1000 * mv[tip]), f2(1000 * arm(P[tip:tip + 1], side)[0]), f2(1000 * near(P[tip:tip + 1], FP)[0]), bool(((P[tip] >= FP.min(axis=0) - 0.005) & (P[tip] <= FP.max(axis=0) + 0.005)).all())))
+        out('ii %s TIP\'S PIECE: %d points joined by index, %d of them in the set; box min %s max %s mm; arm most %s mm; mean colour %s; from the film\'s wing: within 5 mm %d, 5 to 25 mm %d, over 25 mm %d (farthest %s mm)' % (nm, int(ck.sum()), int(cset.sum()), mm(P[ck].min(axis=0)), mm(P[ck].max(axis=0)), f2(1000 * arm(P[ck], side).max()), ('(%.3f, %.3f, %.3f)' % tuple(col.mean(axis=0))) if col is not None else 'none', int((dc <= 0.005).sum()), int(((dc > 0.005) & (dc <= 0.025)).sum()), int((dc > 0.025).sum()), f2(1000 * dc.max())))
+        out('ii %s SET against the film\'s wing: within 5 mm %d, 5 to 25 mm %d, over 25 mm %d (farthest %s mm); arm over the film wing\'s most (%s mm): %d corners' % (nm, int((dn <= 0.005).sum()), int(((dn > 0.005) & (dn <= 0.025)).sum()), int((dn > 0.025).sum()), f2(1000 * dn.max()), f2(1000 * farm.max()), int((arm(P[k], side) > farm.max() + 0.001).sum())))
+        roots, cnt = np.unique(root[k], return_counts=True)
+        order = np.argsort(-cnt)
+        out('ii %s PIECES turned on this side: %d; the six largest follow' % (nm, len(roots)))
+        for o_ in order[:6]:
+            c2 = (root == roots[o_]); d2 = near(P[c2], FP)
+            out('ii %s   piece of %d points (%d in the set)%s: box min %s max %s mm; arm most %s mm; over 25 mm from the film\'s wing %d (farthest %s mm)' % (nm, int(c2.sum()), int(cnt[o_]), ' <- the tip\'s' if roots[o_] == tr else '', mm(P[c2].min(axis=0)), mm(P[c2].max(axis=0)), f2(1000 * arm(P[c2], side).max()), int((d2 > 0.025).sum()), f2(1000 * d2.max())))
+        # the rough corner that answers the film wing's own point
+        dq = np.linalg.norm(P[k] - fs['pos'][ft], axis=1); q = np.flatnonzero(k)[np.argmin(dq)]
+        out('ii %s the rough corner nearest the film wing\'s most-moved point: point %d, %s mm from it, move %s mm, arm %s mm; in the tip\'s piece: %s' % (nm, q, f2(1000 * dq.min()), f2(1000 * mv[q]), f2(1000 * arm(P[q:q + 1], side)[0]), bool(root[q] == tr)))
+out('%s SECONDS %.1f' % (MODE, time.time() - T0))
