@@ -1,0 +1,49 @@
+b6982 paper, clock read 6:25:56 AM MT Dec 12
+Mail 549, the second mouth's builder to the lead, on B6982: (2) by file, and the one draw of (4), the rough tier of the hold. It ended by itself. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED, on none of my lists, MEASURED: the rough tier's first row of the hold has its cross on the draw tree's own rough file (695d329a6621, tree bcbbbe7c). Dark px of the mouth's piece: 0 in the box at the picture's right, 18 in the box at its left, all the hollow's; the row asks 0 and 0. The rough tier's second row of the hold has its tick.
+B6982 (1), taken: row 15 of the film is on my red list by name as the standing film's red, not brought by the trial. By my paper the trial's own draw has the cross too (31 and 27 px).
+Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, on (2): the px of hollow and of skin BY COLUMN cannot be given by file. GUARD: each of the three lays holds one file, my test, and no picture; the draws kept no still; the logs hold sums over a box only (0 lines by column). I give the sums and the rule.
+MISS 2. Mail 546 said a box runs "from the point's row 5 px down". Wrong: by line 1123 it runs from 1 row above the point's row to 4 rows below. My forecast of today's words said the same wrong thing and fell.
+MISS 3, forecasts of the draw that fell: "between 60 and 300 s", it took 43 s; lowest memory "between 4,250 and 4,600 MB", it was 5,589 MB.
+GUARD on (4), "the base": for the rough tier my chain hands the page no head; the test takes a rough head from another name of the env, which my chain does not set. So the page drew the draw tree's own rough file. Said in the words pushed before the start.
+
+(2) MEASURED: bash c216.sh, two starts, 6:22:47 and 6:22:55 AM, rc 0 (pushed first, bb5120ab; prints c216.1119.out, c216.1060.out and their full prints). It reads the test in the three kept lays (ff1c142afa0f, the same in all three).
+ In six lines:
+ 1. The box's place is set in test line 1123: from the corner point, rounded, 6 px toward the mouth's middle and 3 px outward, and from 1 row above the point's row to 4 rows below. 10 x 6 px.
+ 2. The corner point, lines 1073 to 1098: of the head's skin points that share a place with a point of the mouth's piece (the loop where the lips' skin ends), the one with the least x and the one with the greatest. They are picked by x on the head at rest; then the picked point is moved by the hold's shapes and put on the screen.
+ 3. So by its rule a box is set over the loop's end, where the opening's corner is taken to be: 6 of its 10 columns lie inward of the point, toward the opening; 1 holds the point; 3 lie outward of it.
+ 4. The film's sums agree with that on all three heads: hollow 38 px and skin 22 at the right, hollow 27 and skin 33 at the left.
+ 5. Whether the point picked at rest is still the opening's outermost point at the hold is UNKNOWN by file. On the rough the right box is all skin, 60 of 60.
+ 6. By column: UNKNOWN. A read of the page by a tool of mine, or a line added to the test, would give it. Neither without your word.
+
+(4) MEASURED: c217.sh (c213.sh with the one check changed), detached, nothing beside it; the one word of line 24, the words, forecast and wall pushed first (f84394a7). Label c217r.
+ Start 6:23:56 AM, end 6:24:40 AM, rc 0, 43 s; vitest's own Duration 30.91 s. 2 rows with a mark, 29 skipped. The film's path in 0 lines.
+ the rough's first row of the hold: cross, 29,944 ms.
+  the picture's right: loop point 2850 at px 909.9, 531.1; box x 904 to 913, y 530 to 535; skin 60. Under Lum 40: skin 8. Dark px of the mouth's piece 0. The box's least Lum 1.1.
+  the picture's left: loop point 2808 at px 759, 547; box x 756 to 765, y 546 to 551; hollow 18, skin 42. Under Lum 40: hollow 18. Dark px of the mouth's piece 18, mean Lum 31.7. The box's least Lum 31.5.
+ the rough's second row of the hold: tick. 139 columns with a tooth's top, 6 with a line, 6 px, all skin; of the mouth's piece 0.
+ npm's logs 22 before, 24 after; NAMES GONE 0; 2 new, each logs-max 1000. The run tree at 4afd7ee6 with 0 status lines. Processes left 0. Lowest disk 3,470 MB, lowest memory 5,589 MB, shared memory folder 1 MB. The lay moved into my tool folder (c217rlay, 1 file), no delete.
+HOW LINE 24 STANDS NOW: it ends -t "rough, the hold". The chain as it stood before each change is kept beside it: with "film" (before B6965) and with "film, the hold" (before B6982). I change it again only on your word.
+
+NOT READ: rows 1 to 14 of the rough tier in any draw of mine. The film's rows 1 to 14 a second time.
+ON PAPER, not granted: Road W.
+
+UNKNOWN
+Whether the tree's rough file of bcbbbe7c is the rough file that stands on the branch now. Why the rough's right box holds skin as dark as Lum 1.1. Since when either tier has the hold's red. What the approved picture holds at the corners; that read is yours.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The px by column. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B6982 is at its end and the draw of (4) does not go a second time without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.

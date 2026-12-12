@@ -1,0 +1,36 @@
+c217, the one draw of B6982 (4), the rough tier of the hold, label c217r, film 1b847a62. BEFORE at 6:23:56 AM: memory 7179 MB free; /tmp 3612 MB free; root 3612 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, kept test ff1c142afa0f, film 1b847a62, no lay standing, run tree 4afd7ee6 with 0 status lines, line 24, 1 line differs, the wall 800, npm's 22 logs as named, th
+THE LAY at 6:23:57 AM: /tmp/lay holds 1 file, sha256 ff1c142afa0f
+THE CHAIN STARTS at 6:23:57 AM: bash /tmp/l99/c165_chain.sh c217r /tmp/s113/base.film.glb lay
+THE CHAIN ENDED at 6:24:40 AM: rc 0, 43 s
+THE LAY AFTER: /tmp/lay does not stand; moved to c217rlay/laid.after: 1 file, sha256 ff1c142afa0f
+NPM'S LOGS: 22 names before, 24 after. NAMES GONE: 0 
+   new 2: 13_24_01 vitest run --project browser tests, logs-max 1000; 13_24_03 vite --port 39889 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0; my test in its tests: not there; pipeline/mouth there: no
+PROCESSES LEFT of the draw's kind: 0
+THE CHAIN'S OWN PRINT (c217r.prog):
+   before the film page draw, film 1b847a62, lay ff1c142afa0f 6:23:57 AM memory 7168 disk 3612
+   page film: CAP ended after 42 s; wtJ 4afd7ee6e stray 0 6:24:39 AM   6:24:39 AM memory 7146 disk 3611
+   the watcher: lowest free disk 3470 MB at 6:24:30 AM, lowest free memory 5589 MB at 6:24:24 AM, highest use of /dev/shm 1 MB used at 6:23:57 AM, 41 reads, wall 43 s 6:24:40 AM memory 7144 dis
+THE WATCHER: lowest free disk 3470 MB at 6:24:30 AM; lowest free memory 5589 MB at 6:24:24 AM; highest use of /dev/shm 1 MB used at 6:23:57 AM; reads 41; ended by: 
+THE DRAW'S LOG: 69 lines, 20491 bytes; last written 6:24:33 AM (the file's own time); line 1: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f88
+   rows with a mark: 2; skipped rows: 29; lines with 'the trial head /tmp/s113/base.film.glb': 0; vitest's own end: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯| Test Files 1 failed (1)|
+   marks and ms by row, this draw: ×29944 ✓1 
+   the rows by name:
+      rough, the hold: no px under Lum 40 of the mouth's piece stands in the box at ... 29944 ms
+      rough, the hold: the line above the tops of his upper teeth holds no px of th ... 1 ms
+   THE HOLD'S LINES, the film's path written HEAD:
+      [mouthhold] rough, the tree's own head, the hold, the corner at the picture's right: loop point 2850 at px 909.9, 531.1, box x 904 to 913, y 530 to 535; px by the parts' picture: 
+      skin 60; under Lum 40: skin 8; dark px of the mouth's piece 0 (mean Lum 0); the box's least Lum 1.1
+      [mouthhold] rough, the tree's own head, the hold, the corner at the picture's left: loop point 2808 at px 759, 547, box x 756 to 765, y 546 to 551; px by the parts' picture: 
+      hollow 18, skin 42; under Lum 40: hollow 18; dark px of the mouth's piece 18 (mean Lum 31.7); the box's least Lum 31.5
+      [mouthhold] rough, the tree's own head, the hold, the line above the tooth tops: box x 739 to 930, y 506 to 606; 139 columns with a tooth's top, 6 with a line, 6 px; by the parts' 
+      picture: skin 6; of the mouth's piece 0
+   the reason lines of the log (AssertionError or Error):
+      AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (none; hollow 18): expected [ +0, 18 ] to deeply equal [ +0, +0 ]
+   THE HOLD'S COUNTS: dark px of the mouth's piece at the picture's right 0, at its left 18; px of the line above the tooth tops 6
+AFTER at 6:24:40 AM: memory 7139 MB free; /tmp 3611 MB free; root 3611 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 35; limit 60)
