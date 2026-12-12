@@ -1,0 +1,71 @@
+PART (a), THE HEADERS
+HEADER /tmp/l11/s6650.film.glb: 7797240 B, sha256 6a754a5a; JSON part 65064 B
+   asset: {"generator": "pipeline/heads/donnie/tripo/fit.py", "version": "2.0"}
+   top keys: ['accessors', 'asset', 'bufferViews', 'buffers', 'extensionsUsed', 'images', 'materials', 'meshes', 'nodes', 'samplers', 'scene', 'scenes', 'textures' ...(+1 letters); extensionsUsed: ['K
+   scene extras keys: []; buffers: 1 (uri: [None]); images: 4; accessors: 184, of them with a name: 0
+   head node extras keys: []; mesh name head; mesh extras keys: ['mouthInside', 'targetNames'] (targetNames 67); primitive extras keys: []
+   mesh extras mouthInside: {"by": "pipeline/mouth/fit_mouth.py", "triangles": 4241, "points": 2376, "loopPoints": 81, "texelLinear": [0.94730653673 ...(+47 letters)
+   shapes 67; with a NORMAL step 67; with a TANGENT step 0; keys of the first shape: ['NORMAL', 'POSITION']
+   the first NORMAL step's accessor: keys ['componentType', 'count', 'max', 'min', 'sparse', 'type']; type 5126; count 12499; sparse yes. Its POSITION step's: keys ['componentType', 'count', 'max', 'm
+   NORMAL steps kept sparse: 67 of 67; with no bytes of their own: 67
+HEADER /tmp/s113/base.film.glb: 7732964 B, sha256 1b847a62; JSON part 43932 B
+   asset: {"generator": "pipeline/heads/donnie/tripo/fit.py", "version": "2.0"}
+   top keys: ['accessors', 'asset', 'bufferViews', 'buffers', 'extensionsUsed', 'images', 'materials', 'meshes', 'nodes', 'samplers', 'scene', 'scenes', 'textures' ...(+1 letters); extensionsUsed: ['K
+   scene extras keys: []; buffers: 1 (uri: [None]); images: 4; accessors: 117, of them with a name: 0
+   head node extras keys: []; mesh name head; mesh extras keys: ['mouthInside', 'targetNames'] (targetNames 67); primitive extras keys: []
+   mesh extras mouthInside: {"by": "pipeline/mouth/fit_mouth.py", "triangles": 4241, "points": 2376, "loopPoints": 81, "texelLinear": [0.94730653673 ...(+47 letters)
+   shapes 67; with a NORMAL step 0; with a TANGENT step 0; keys of the first shape: ['POSITION']
+PART (b), THE KEPT FOLDER /tmp/l99/s6650tool. Tools tip eac3ed54; paths in its tree: 23154
+   files 92; 2 MB; listed below: the first 30 by name
+   .gitignore: 13 B; sha256 32dae3052f33; blob c18dd8d8; ON THE TIP at pipeline/blender/look/.gitignore
+   README.md: 27019 B; sha256 40a5f654c72e; blob d8312402; ON THE TIP at pipeline/mouth/README.md
+   bake.py: 16264 B; sha256 0821ffd17cd7; blob b51cab06; NOT on the tip
+   body_probe.py: 2225 B; sha256 e38acfaa8af5; blob fb4a5050; ON THE TIP at pipeline/mouth/body_probe.py
+   build.sh: 2494 B; sha256 6a8b12eff675; blob f77fa2ca; ON THE TIP at pipeline/mouth/build.sh
+   built/bytes.json: 1833 B; sha256 3af608bfe015; blob 67b50087; NOT on the tip
+   built/donnie.film.json: 20020 B; sha256 8337bce9d458; blob a8c30ea3; NOT on the tip
+   built/donnie.film.look.json: 14142 B; sha256 aa887bd55eab; blob 30dd24f8; ON THE TIP at pipeline/mouth/built/donnie.film.look.json
+   built/donnie.film.nodes.json: 525 B; sha256 2ede35de49bd; blob 93b06e28; ON THE TIP at pipeline/mouth/built/donnie.film.nodes.json
+   built/donnie.film.sweep.json: 773 B; sha256 3f4f1ae94fe1; blob 654f46cf; ON THE TIP at pipeline/mouth/built/donnie.film.sweep.json
+   built/donnie.rough.json: 12719 B; sha256 08dc8130fcc6; blob 4ffceaf9; NOT on the tip
+   built/donnie.rough.look.json: 13082 B; sha256 a31621168cc0; blob e3f2fe2e; ON THE TIP at pipeline/mouth/built/donnie.rough.look.json
+   built/donnie.rough.nodes.json: 522 B; sha256 9fbecbf01f39; blob f3388cd3; ON THE TIP at pipeline/mouth/built/donnie.rough.nodes.json
+   built/donnie.rough.sweep.json: 488 B; sha256 aca4615c3dc9; blob 00eb16c8; ON THE TIP at pipeline/mouth/built/donnie.rough.sweep.json
+   built/donnie.stills.json: 2017 B; sha256 f98e3e2594f9; blob 0ea91c30; ON THE TIP at pipeline/mouth/built/donnie.stills.json
+   built/piece.film.npz: 282068 B; sha256 85ce9740a96f; blob 5fbaf10b; ON THE TIP at pipeline/mouth/built/piece.film.npz
+   built/piece.json: 1140 B; sha256 2a421a7cc6d0; blob ffc0e770; ON THE TIP at pipeline/mouth/built/piece.json
+   built/piece.rough.npz: 64548 B; sha256 f0c6d5d66c3f; blob 4ca116f5; ON THE TIP at pipeline/mouth/built/piece.rough.npz
+   built/sal.film.json: 19119 B; sha256 0b8522db9712; blob 210d9294; NOT on the tip
+   built/sal.film.look.json: 20323 B; sha256 3adc7556dfbe; blob dc283e0d; ON THE TIP at pipeline/mouth/built/sal.film.look.json
+   built/sal.film.sweep.json: 1194 B; sha256 35dc7dcbdc9d; blob f9cfc30d; ON THE TIP at pipeline/mouth/built/sal.film.sweep.json
+   built/sal.laughstrip.json: 2765 B; sha256 c5739621ad47; blob 176a482f; NOT on the tip
+   built/sal.rough.json: 19042 B; sha256 1742c79cf8bc; blob 6d0d4f9c; NOT on the tip
+   built/sal.rough.look.json: 20285 B; sha256 84d4d90422fa; blob 553349f1; ON THE TIP at pipeline/mouth/built/sal.rough.look.json
+   built/sal.rough.names.json: 68391 B; sha256 205681ee6d8b; blob acd530db; ON THE TIP at pipeline/mouth/built/sal.rough.names.json
+   built/sal.rough.sweep.json: 1186 B; sha256 5df96bbe6024; blob 09e9fdfd; ON THE TIP at pipeline/mouth/built/sal.rough.sweep.json
+   bytes_record.py: 4077 B; sha256 a5557660be65; blob 57afef6e; NOT on the tip
+   cell_read.py: 5337 B; sha256 4771eb4b05cf; blob 58041d3b; ON THE TIP at kit/notes/second-mouth-scratch/hd/cell_read.py
+   count_body.py: 3284 B; sha256 7ab3477273b9; blob 8e0e352d; ON THE TIP at pipeline/mouth/count_body.py
+   fit/donnie.at-his-cards.json: 2047 B; sha256 d003d48b9edc; blob 2ec51adf; ON THE TIP at pipeline/mouth/fit/donnie.at-his-cards.json
+   text files 90; with the word NORMAL: 6
+   LINES with NORMAL in fit_mouth.py: 6; shown: the first 10
+      412:    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+      413:    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+      1251:    loopN = A["NORMAL"][loop_rows].astype(float)
+      1299:    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+      1533:        elif k == "NORMAL":
+      1580:            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   LINES with NORMAL in fit_mouth_first.py: 6; shown: the first 10
+      412:    assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+      413:    shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+      1018:    loopN = A["NORMAL"][loop_rows].astype(float)
+      1093:    newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+      1317:        elif k == "NORMAL":
+      1442:            t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   LINES with NORMAL in glbio.py: 2; shown: the first 10
+      50:    """A shape's NORMAL rows as the numbers the file says: a float is itself; a normalized whole number is c over its
+      76:         "targetNormals": [shape_normal(g, bin_, t["NORMAL"]) if "NORMAL" in t else None for t in prim.get("targets", [])],
+   LINES with NORMAL in names.py: 2; shown: the first 10
+      13:                N=A(pr['attributes']['NORMAL']).astype(float), part=A(pr['attributes']['_PART']).ravel().round().astype(int),
+      63:    for k in ('NORMAL', 'TANGENT'):
+(44 lines left out of 114; limit 70)

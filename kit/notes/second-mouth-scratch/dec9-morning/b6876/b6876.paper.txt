@@ -1,0 +1,63 @@
+b6876 paper, clock read 1:05:03 AM MT Dec 12
+Mail 528, the second mouth's builder to the lead, on B6876: (1) the read of who made the NORMAL steps, (2) the folders' list, then the paper. By file. No make, no draw, nothing laid, nothing moved, nothing deleted.
+
+RED AND MISSES FIRST
+No test ran; no red row new to my lists.
+MISS 1: (1) does not name the tool and line that made the steps' numbers. It names the line that carried them into the film, and shows the numbers were made before it.
+MISS 2: with no tool pushed first I counted the word "shm" in the run tree's vite.config.ts (0) in one grep. A read of the game's tree outside a pushed tool.
+MISS 3: c181's line for /tmp/wtJ/pipeline was cut at 180 letters; whether heads/donnie/tripo/fit.py there holds the word NORMAL is not in the print.
+MISS 4: forecasts. c181 (a) "a library or nothing": did not come. c181 (c): did not come as said. c182 "10 to 25 folders": 26.
+Guard: nothing in B6876 differs from my paper.
+
+(1) MEASURED: timeout 60 bash c181.sh 70 (pushed eac3ed54 before its one start; rc 0; 5 s; prints b6876/c181.out and c181.full.txt).
+ (a) Both films' asset line: generator "pipeline/heads/donnie/tripo/fit.py", the head's maker. The head piece's extras: mouthInside "by pipeline/mouth/fit_mouth.py".
+     Trial: 67 shapes, 67 with a NORMAL step, all 67 stored sparse. Base: 67 shapes, 0 with one. Accessors 184 against 117.
+ (b) /tmp/l99/s6650tool is a copy of pipeline/mouth, 92 files. Six text files hold the word NORMAL.
+     The one line there that writes a NORMAL into a film's shape: fit_mouth.py line 1580 (mine). It carries the GIVEN head's steps: its used rows, noughts for the new points, its loop rows.
+     Lines 412 and 413 take them from the head given, if that head has them. fit_mouth.py makes no step of its own.
+     shape_normals_row.py (a row's tool, mine) has a make that gives a head a NORMAL in every shape (lines 50, 56). UNKNOWN whether the trial's head came through it.
+ (c) Under pipeline/ of the two work trees no line names both a target and NORMAL, but for blender/test/check_glb.py (a count).
+ SO, by file: the numbers were made before fit_mouth.py, in the head file given to the trial's make. The base's make was given a head with none.
+ From my own record in the kept folder (built/donnie.film.json, read outside the tool): in "donnie-head.film.glb", inFromCommit 708fd212.
+ THE ONE READ THAT WOULD NAME THE MAKER, on paper, not run: the header of that head file at 708fd212, and the lines with NORMAL in pipeline/heads/donnie/tripo/fit.py at that commit, if both blobs stand on this machine. Under 10 s. The head's files are the head's builder's: read, nothing mended.
+
+(2) MEASURED: timeout 150 bash c182.sh 70 (pushed 473e020b before its run; rc 0; 13 s; prints b6876/c182.out and c182.full.txt). A list. It deleted nothing.
+ Tips read: tools 473e020b, agent/mouth-inside 9fb3d6fd, wtJ 4afd7ee6, wt26 fafa093e, clone f0e620d0, the draws' bcbbbe7c.
+ /tmp: 302 folders, 4,371 MB. Of 20 MB or more: 26 with 3,454 MB. Under 20 MB: 276 with 917 MB, not read.
+ Two are the work trees (wtJ 1,213 MB, wt26 815 MB), read by c155 and c167. The other 24: by file sizes 174 MB on a tip, 1,223 MB on no tip. No folder stands whole on a tip.
+ Each line: du MB, then MB on a tip / MB on no tip. All "on a tip" MB stand on the tools tip but for a few files on agent/mouth-inside, wt26 or the draws' commit.
+   t2d 130: 2 / 126        l11 123 KEPT: 15 / 107    far 121: 1 / 119       don 119: 11 / 105 (holds the draws' cap.sh and onec.sh)
+   hd 117: 26 / 90         l31 95 KEPT: 0 / 94       s113 88 KEPT: 13 / 74  slit 74: 8 / 65
+   pit 67: 23 / 43         l99 59 KEPT: 25 / 30      hold 51: 0 / 50        dE 41: 0 / 40
+   share 39: 0 / 39        g1 38 KEPT: 2 / 36        l18 35: 8 / 26         sh56 30: 0 / 30
+   chk 29: 1 / 28          t1d 28: 23 / 4            l27 28: 1 / 26         loop 26: 0 / 26
+   l16 24: 1 / 22          st 22: 15 / 7             s75 22: 0 / 20         k 20: 0 / 19
+ The biggest files on no tip are film and rough .glb files (3 to 9 MB each), logs and stills. I name no folder for a delete.
+
+THE PAPER, nothing run: one make of the trial without mouthSmileLeft's step, and one draw of it.
+ THE MAKE, as I would do it: not through the pipeline. One tool, pushed first: copy /tmp/l11/s6650.film.glb to a new name under /tmp, set that one shape's stored NORMAL numbers to nought, change no other byte. The kept trial is not touched.
+   Root: 8 MB. /dev/shm: 0. Seconds: under 5; bound 60. No point of any shape moves. It stands on no road.
+   Controls by file after it, about 2 s each: c173 (8 of the 9 steps not 0), c179 on it (0 of the 412 px under the edge, by c179's own taken-out count).
+   Through the pipeline it would need a head without that step: the head's, not mine. Cost UNKNOWN. Not proposed.
+ THE DRAW, by last night's two (c165b.prog, c165t.prog): wall 818 s and 822 s against the 800 s wall; both ended at the wall, the probe row timed out at 480 s, 14 marks came. Same bound, 800 s; none lengthened.
+   Root: fell by 145 and 146 MB at the lowest, came back to within 7 MB. From 3,626 MB with the 8 MB film: lowest about 3,470 MB: 220 over the start gate 3,250, 420 over the stop gate 3,050, 470 over the floor 3,000.
+   Memory: lowest free 4,255 and 4,305 MB against 1,640 start, 1,600 stop.
+   /dev/shm: 3,979 MB, 1 MB used now (df -m /dev/shm). What a draw takes of it: UNKNOWN. My watcher did not read it; the chain's three scripts do not name it. One more read each second in the watcher would show it: a change to my chain tool, pushed first.
+ WHAT THE DRAW WOULD READ: the block's Lum at the 412 px and at the 7 px of the +x end, as it stands and with the felt's lamp at nought, against the base's.
+   CHEAPER FIRST, by file, about 2 s, not run: by my paper (c166 and c171 read them) last night's two logs hold the box's px for base and trial. If the whole block is in them, the mean Lum at the 412 px, trial against base, can be read with no draw.
+   WHICH PX ELSE MAY MOVE: every px whose triangle has a point where that step is not 0. In the block its step alone takes 329 px under the edge; how many px carry it at all, in and out of the block, is not counted (a by-file count, about 2 s, not run). Row 1's mark and the other 13 marks may move; no forecast.
+ WHETHER A DRAW STILL STARTS, the cheapest way, by a run and not by file: in /tmp/wtJ, "npx vitest --version" and "npx vite --version", one after the other. Forecast 2 to 10 s each; bound 30 s each. Then read whether /home/user/.npm/_cacache came back, and root.
+   It would show npx finds both names with the cache gone. It would not show the browser starts; the browser's files were not touched. Not run without your word.
+
+NOT DONE: hfShadow's size; the read that would name the maker of the head's steps; every read and run named on the paper.
+UNKNOWN: which tool and line made the numbers of the trial's NORMAL steps; whether the head at 708fd212 carries them; how the film's stored normals were made; what a draw takes of /dev/shm; whether a draw still starts with npm's cache gone; the page's curve from light to Lum; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded; whether a page draw loads the audio folder.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No make, no draw, no delete, nothing laid. If you have not answered by my next mail I take, by file alone and with the tool pushed first, the read of the mean Lum at the 412 px from the two logs of last night, and say so.

@@ -1,0 +1,38 @@
+TIP tools: 473e020b; paths in its tree read: 23156
+TIP branch: 9fb3d6fd; paths in its tree read: 18300
+TIP wtJ: 4afd7ee6; paths in its tree read: 16733
+TIP wt26: fafa093e; paths in its tree read: 18222
+TIP clone: f0e620d0; paths in its tree read: 21108
+TIP draw: bcbbbe7c; paths in its tree read: 21430
+FOLDERS of /tmp: 302, 4371 MB in all; of 20 MB or more: 26 with 3454 MB; under 20 MB: 276 with 917 MB (not read)
+1213 MB /tmp/wtJ: a work tree; read by c155 and c167, not here
+815 MB /tmp/wt26: a work tree; read by c155 and c167, not here
+130 MB /tmp/t2d: files 843; ON A TIP 172 files, 2 MB (tools 158, branch 4, draw 10, by the first tip that holds each); ON NO TIP 671 files, 126 MB; the biggest on no tip: pair/one.film.glb (7 MB), pai
+123 MB /tmp/l11: KEPT by name in a ruling; files 324; ON A TIP 119 files, 15 MB (tools 102, draw 17, by the first tip that holds each); ON NO TIP 205 files, 107 MB; the biggest on no tip: bk1.film.glb
+121 MB /tmp/far: files 482; ON A TIP 64 files, 1 MB (tools 64, by the first tip that holds each); ON NO TIP 418 files, 119 MB; the biggest on no tip: my/film16/nomask.samples.json (5 MB), my/film16/ma
+119 MB /tmp/don: files 1671; ON A TIP 598 files, 11 MB (tools 584, branch 9, wt26 5, by the first tip that holds each); ON NO TIP 1073 files, 105 MB; the biggest on no tip: t19/base.rough.fit.glb (3 M
+117 MB /tmp/hd: files 171; ON A TIP 98 files, 26 MB (tools 95, branch 3, by the first tip that holds each); ON NO TIP 73 files, 90 MB; the biggest on no tip: in_line.film.glb (9 MB), c1.film.glb (7 MB
+95 MB /tmp/l31: KEPT by name in a ruling; files 230; ON A TIP 25 files, 0 MB (tools 25, by the first tip that holds each); ON NO TIP 205 files, 94 MB; the biggest on no tip: sw_wr2_flat.log (8 MB), se
+88 MB /tmp/s113: KEPT by name in a ruling; files 297; ON A TIP 204 files, 13 MB (tools 187, branch 1, draw 16, by the first tip that holds each); ON NO TIP 93 files, 74 MB; the biggest on no tip: ps1.
+74 MB /tmp/slit: files 1032; ON A TIP 59 files, 8 MB (tools 58, wt26 1, by the first tip that holds each); ON NO TIP 973 files, 65 MB; the biggest on no tip: pt/mb_rough.glb (3 MB), pt/tree_rough.glb 
+67 MB /tmp/pit: files 603; ON A TIP 304 files, 23 MB (tools 297, branch 5, draw 2, by the first tip that holds each); ON NO TIP 299 files, 43 MB; the biggest on no tip: fs1.film.glb (7 MB), line.film.
+59 MB /tmp/l99: KEPT by name in a ruling; files 1434; ON A TIP 1124 files, 25 MB (tools 1067, draw 57, by the first tip that holds each); ON NO TIP 310 files, 30 MB; the biggest on no tip: headdbb.fil
+51 MB /tmp/hold: files 111; ON A TIP 5 files, 0 MB (tools 4, draw 1, by the first tip that holds each); ON NO TIP 106 files, 50 MB; the biggest on no tip: pk/w5r.peak.png (2 MB), pk/rd2.peak.png (2 MB
+41 MB /tmp/dE: files 105; ON A TIP 2 files, 0 MB (tools 2, by the first tip that holds each); ON NO TIP 103 files, 40 MB; the biggest on no tip: cost/fithd_p3.film.laugh.png (1 MB), cost/fithd_p2.film
+39 MB /tmp/share: files 65; ON A TIP 0 files, 0 MB (by the first tip that holds each); ON NO TIP 65 files, 39 MB; the biggest on no tip: sheet_sal_11b96c55f_film_T3_against_ddf252b93.png (2 MB), Cn/st
+38 MB /tmp/g1: KEPT by name in a ruling; files 202; ON A TIP 61 files, 2 MB (tools 61, by the first tip that holds each); ON NO TIP 141 files, 36 MB; the biggest on no tip: idx_e2 (3 MB), idx_m2 (3 MB
+35 MB /tmp/l18: files 173; ON A TIP 108 files, 8 MB (tools 91, draw 17, by the first tip that holds each); ON NO TIP 65 files, 26 MB; the biggest on no tip: wr2.rough.glb (3 MB), wr2.index (2 MB)
+30 MB /tmp/sh56: files 42; ON A TIP 0 files, 0 MB (by the first tip that holds each); ON NO TIP 42 files, 30 MB; the biggest on no tip: st/uw5_rough_laugh_70.png (2 MB), st/join_rough_laugh_70.png (2 
+29 MB /tmp/chk: files 84; ON A TIP 58 files, 1 MB (tools 56, branch 2, by the first tip that holds each); ON NO TIP 26 files, 28 MB; the biggest on no tip: in/sal-head.film.glb (9 MB), scr_out/sal-hea
+28 MB /tmp/t1d: files 178; ON A TIP 163 files, 23 MB (tools 133, branch 3, draw 27, by the first tip that holds each); ON NO TIP 15 files, 4 MB; the biggest on no tip: tip.ls (2 MB), probe/probe_two_r
+28 MB /tmp/l27: files 169; ON A TIP 113 files, 1 MB (tools 99, draw 14, by the first tip that holds each); ON NO TIP 56 files, 26 MB; the biggest on no tip: wp1.rough.glb (3 MB), wp1.index (2 MB)
+26 MB /tmp/loop: files 8; ON A TIP 0 files, 0 MB (by the first tip that holds each); ON NO TIP 8 files, 26 MB; the biggest on no tip: h86/public_assets_men.film.glb (9 MB), h86/pipeline_heads_donnie_t
+24 MB /tmp/l16: files 148; ON A TIP 98 files, 1 MB (tools 85, draw 13, by the first tip that holds each); ON NO TIP 50 files, 22 MB; the biggest on no tip: wt1.index (2 MB), str/base_film_hold_seat70.
+22 MB /tmp/st: files 44; ON A TIP 32 files, 15 MB (tools 24, branch 6, wt26 2, by the first tip that holds each); ON NO TIP 12 files, 7 MB; the biggest on no tip: m4/donnie-head.rough.glb (3 MB), e2/d
+22 MB /tmp/s75: files 693; ON A TIP 203 files, 0 MB (tools 201, branch 1, wt26 1, by the first tip that holds each); ON NO TIP 490 files, 20 MB; the biggest on no tip: idx9 (3 MB), idxN3 (3 MB)
+20 MB /tmp/k: files 213; ON A TIP 50 files, 0 MB (tools 44, branch 6, by the first tip that holds each); ON NO TIP 163 files, 19 MB; the biggest on no tip: in.film.glb (9 MB), x.film.glb (7 MB)
+SUM over the folders read: on a tip 174 MB; on no tip 1223 MB. MB by file sizes, not by blocks on disk; du's MB stand at each line's head.
+WHAT 'ON A TIP' SAYS: the file's bytes stand in a pushed tree. It does not say the folder is not needed: a kept file, a print or a log a ruling names may stand on a tip and still be kept.
+Nothing deleted, moved or pushed by this tool. SECONDS: 13. Root free 3621 MB; memory free 7152 MB
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's
+(0 lines left out of 37; limit 70)
