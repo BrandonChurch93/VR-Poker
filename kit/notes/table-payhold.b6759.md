@@ -1629,3 +1629,19 @@ D. WHAT A READ OF A FINGER OR PAD POINT AT THE STACK WOULD TAKE (on paper; not s
   the skin read, which I have not timed: I would forecast 65, 108 and 140 s (bounds 81, 135, 175 s). Root 0 MB.
   Each over ten seconds: not mine to start without the lead's word.
 - Nothing is asked of the men's builder for it; nothing of his is fetched but 37c5b713, already here.
+
+## 37. B6932 (3:49 AM, Dec 12)
+### 37.1 (1): Vince's call by the hold read, FORECAST pushed before the start
+- The probe and runner of 36.1 unchanged (zz_holdread.test.ts.txt, sha256 below; g.sh.txt). On
+  37c5b7135897a51398f4d6672874de3ca6be3b16, seed 1987, Vince, ticks 93,670 to 93,790. Forecast exit 0, 133 s,
+  bound 166 s (9 in 10). Root 0 MB.
+- STRUCK, by the lead's B6932 (1): the line of 36.1 "most of it up and not flat". It fell on Vince's ante
+  (flat 6.1 mm, up 0.9 mm). I forecast nothing of flat against up on this start.
+- Forecast of the reading: on each of the 2 stacks (Vince.22, Vince.40) the giver's hold is one distance from
+  the drawn stack while it rides, at or under 30.0 mm (7 in 10), straying 0.1 mm at the most (7 in 10); the
+  steps the table has: touch 93,724, let go 93,756, alone false (8 in 10); 33 riding hold lines a stack
+  (8 in 10); the lines "ZZW" and "ZZD" the same as the print of 35.5 to the letter (9 in 10).
+- NOT forecast: flat against up; the hold's distance to the wrist.
+- If it reads otherwise: said first with its number; the line stops; I mail. A start that ends by its bound
+  alone goes once more at 249 s (1.5 times the bound) and I say so. Nothing is called MET.
+- sha256 of the probe: 7533fd784e90a05d6d72ed3bbb961bd1d182c1621ff39785ecb60dd6e208d35d; the same as kit/notes/b6759/zz_holdread.test.ts.txt: yes
