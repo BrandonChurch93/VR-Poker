@@ -3982,3 +3982,25 @@ and you say which in your next mail."
   server there; none is to be run without a ruling.
 - By `pgrep -af "vite|vitest|playwright|chrom|blender|node "`
   now: NOTHING is running.
+
+## Items 238 and 239 written, 10:45 AM MT Dec 12 (by file, no start)
+
+- Item 238 is in both papers: HELD is a must, a queue, a
+  wait, `serve` or an action of kind "game" (system.ts line
+  849); 5 of the 8 brow-key actions are of that kind. No file
+  says on which of his 11 rows he is held: the night's. The
+  TEMPER is the shop's (the player's hands or things on him);
+  the TELLS are the hand's (strong: donnie_grins; bluffing:
+  donnie_goes_quiet). With a strong hand his laugh's
+  cheekSquint stands at 1.0 where my reads lay 0.75.
+- Item 239 is in both papers, B7092 (3), one paragraph: the
+  three, worst first, the ORDER MY HOLDING: (1) items 236 to
+  238, the night's adds on the laugh (by ONE start: a count
+  over played nights; tool not written); (2) items 227, 230,
+  the record's way on 9 rows (by ONE start: a sum over the 9
+  records' ticks); (3) items 233, 234 with 218, the bar at
+  the older face (known; a still of the page by ONE start).
+  No start is asked for; the lead rules.
+- No start run; none granted (B7063 (1), B7092). By pgrep
+  nothing is running. Free on / 2948 MB. Next item 240; next
+  read OS.

@@ -13942,3 +13942,84 @@ road starts `puff his cigar` for him; on which of his 11
 rows he is held. This is a reading of WHERE, not of why. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 10:45 AM MT Dec 12: item 238, on which of his 11 rows he can be held; whose the temper and the tells are
+
+On which of his 11 rows (item 231) he can be held, and whose
+the temper and the tells are. BY FILE, NO START, NO FORECAST;
+no cell is counted. The join's tree /tmp/w/j3 (0743e0b4e)
+read only: src/scenes/sal/puppet/system.ts lines 633, 634,
+839 to 866; src/scenes/men/laughs.ts lines 64 to 97;
+src/scenes/sal/puppet/actions.ts (the 8 actions of item 237
+(3), each one's `kind`); src/shop/temper.ts lines 1, 2;
+src/game/game.ts lines 1235 to 1242.
+- (1) HELD, by system.ts line 849: a must, a queue, a wait,
+  `serve`, or an action of kind "game" not yet run out. Then
+  the action `laugh` is not begun; by laughs.ts lines 89 to
+  94 the laugh's clip is laid over what he does, and the
+  face's body.brow is that action's (item 237).
+- (2) OF THE 8 ACTIONS WITH A BROW KEY, 5 are of kind "game"
+  (call for the cards 0.6; read a hand 0.3; look at his
+  cards 0.3; ask for cards 0.4; show his cards 0.4) and 3 of
+  kind "react" (offer the keys hand, nudge, lean in). Which
+  of the 5 are a player's and which the dealer's alone: NOT
+  READ. Look at his cards, ask for cards and show his cards
+  give 0.18 to 0.24 on the three brow names.
+- (3) NO FILE SAYS on which of his 11 rows he is held: the
+  rows are the talk's and the hold is the game's at the
+  tick. It is the night's state: NOT READ by file.
+- (4) THE TEMPER IS THE SHOP'S: src/shop/temper.ts (its own
+  first lines: "hands-on-men & item-on-men temper reaction")
+  steps it; system.ts line 634 copies it to the man. In
+  system.ts the word stands on lines 633, 634 only: no line
+  of the laugh's blocks reads it. So a laugh can stand while
+  his temper is over 0, and only after the player's hands
+  or things on him.
+- (5) THE TELLS ARE THE HAND'S (game.ts lines 1236 to 1242):
+  donnie_grins while he holds five cards that score
+  "strong"; donnie_goes_quiet while he holds five and
+  bluffs. Neither is shut off by a laugh (item 236).
+So, by the files: with a strong hand his laugh's cheekSquint
+stands at 1.0 where my reads lay 0.75 (0.75 and 0.25, kept
+inside 1.0; mouthSmile is at 1.0 already); bluffing, at
+mouthPress 0.3 and browInnerUp 0.56 for 0.36. How often a
+laugh row of his falls in such a hand is the night's: NOT
+READ. This is a reading of WHERE, not of why. No cause
+supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
+
+### On paper, written 10:45 AM MT Dec 12: item 239, B7092 (3), the three items, worst first
+
+B7092 (3), one paragraph, ON PAPER. Of my items by file, the
+THREE that would most change what a player sees of Donnie's
+laugh, worst first. The ORDER IS MY HOLDING, not a measure:
+first what changes the face's own shape, then which frames
+are drawn at all, then the shading on a face whose shape is
+as read.
+FIRST, items 236 to 238: the night's adds are summed onto
+the laugh and no laugh shuts them off. With a strong hand
+cheekSquint stands at 1.0 for 0.75; bluffing, mouthPress 0.3
+and browInnerUp 0.56; held by the game, the brows up to 0.24
+more; with a temper (after the player's hands or things on
+him) up to mouthFrown 0.82 and browDown 0.85 under a smile
+of 1.0. No read of mine, the bar's test or the join's test
+lays such a face. To know how often: by file no further (it
+is the night's state); by ONE start, a count over played
+nights of the tells, the temper and the action at the ticks
+of his 11 rows (a tool NOT WRITTEN; whether the join's
+src/talk/paper-night.ts gives the tells is NOT READ).
+SECOND, items 227, 230: on 9 of his 19 sound and cue rows
+(1,821 of 2,551 frames) the page lays the record's way and
+never the files' frames; at which ticks, and for how many,
+the whole face (jaw 1, hold 1) stands there is NOT READ. To
+know: ONE start, a sum over the 9 records' ticks by
+laughSoundAt, in memory, no head file.
+THIRD, items 233, 234 with 218: the one bar on his shaded
+normal reads the OLDER face; at the face the page draws his
+reader reads 28.0 film and 32.77 rough (MEASURED, item 218)
+against the limit of 5, and the join's tests read positions
+only. Known by file and by item 218; what a player sees of
+it is read only by ONE start: a still of the page at the
+join's face.
+No start is asked for here; the lead rules.
+- Tally: 816 cells, 185 not held, 5 not judged.
