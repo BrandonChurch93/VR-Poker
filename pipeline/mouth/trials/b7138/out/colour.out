@@ -1,0 +1,57 @@
+the head's file /dev/shm/mi/b6374/draw/vince_tip.rough.glb: sha256 cf2fda54cd2315dc; asset {'version': '2.0', 'generator': 'pipeline/heads/vince/tripo/fit_head.py'}; meshes ['eyeball_L', 'eyeball_R', 'toothpick', 'head']
+the mesh with a part attribute: head (1 such); attributes ['POSITION', 'NORMAL', 'TEXCOORD_0', 'COLOR_0', '_PART', 'TANGENT', 'TEXCOORD_1']; points 7439, triangles 12646; COLOR_0: componentType 5121, VEC4, normalized True; the mesh's extras [{"targetNames": ["eyeBlinkLeft", "eyeLookDownLeft", "eyeLookInLeft", "eyeLookOutLeft", "eyeLookUpLeft", "eyeSquintLeft", "eyeWideLeft", "eyeBlinkRight", "eyeLookDownRight", "eyeLookInRight", "eyeLookOutRight", "eyeLookUpRight", "eyeSquintRight", "eyeWideRight", "jawForward", "jawLeft", "jawRight", "jawOpen", "mouthClose", "mouthFunnel", "mouthPucker", "mouthLeft", "mouthRight", "mouthSmileLeft", "mouthSmileRight", "mouthFrownLeft", "mouthFrownRight", "mouthDimpleLeft", "mouthDimpleRight", "mout
+   part 0 (skin): points 4203, triangles 6795; colours 3, the most met [([255, 255, 255, 255], 3560), ([157, 52, 44, 255], 598)]; box at rest, mm: x -137.0..137.0, y -195.2..141.7, z -179.4..94.6
+   part 1 (upper teeth): points 441, triangles 818; colours 1, the most met [([223, 201, 151, 255], 441)]; box at rest, mm: x -51.3..49.2, y -110.8..-75.2, z -43.1..51.6
+   part 2 (lower teeth): points 441, triangles 818; colours 1, the most met [([223, 201, 151, 255], 441)]; box at rest, mm: x -47.1..44.6, y -141.4..-107.6, z -41.2..50.2
+   part 3 (tongue): points 57, triangles 62; colours 9, the most met [([144, 41, 37, 255], 42), ([143, 40, 37, 255], 8)]; box at rest, mm: x -36.2..32.9, y -127.1..-109.2, z -23.5..41.5
+   part 4 (gums): points 322, triangles 525; colours 14, the most met [([115, 29, 29, 255], 304), ([122, 32, 31, 255], 3)]; box at rest, mm: x -56.7..53.1, y -143.2..-66.7, z -101.8..52.6
+   part 5 (lining): points 419, triangles 804; colours 1, the most met [([10, 2, 2, 255], 419)]; box at rest, mm: x -55.1..52.0, y -148.1..-65.7, z -104.0..57.6
+   part 6 (hair): points 1496, triangles 2314; colours 1, the most met [([255, 255, 255, 255], 1496)]; box at rest, mm: x -124.4..124.3, y -119.9..183.2, z -242.8..29.7
+   part 7 (brow): points 60, triangles 59; colours 1, the most met [([255, 255, 255, 255], 60)]; box at rest, mm: x -99.9..95.2, y 29.3..62.6, z -7.6..49.2
+(E1) HELD | forecast: part 5 is 419 points, one colour, 10, 2, 2 of 255 | came: 419 points, 1 colour(s), [10, 2, 2, 255] = [10, 2, 2] of 255
+(E3) FELL | forecast: part 5's box reaches farther back (lesser z) than the teeth's and holds the tongue's and the gums' boxes within 1 mm | came: part 5 z -104.0..57.6 mm; the teeth's least z [-43.1, -41.2]; the tongue's and gums' boxes within part 5's: [True, False]; the points of part 5 on triangles shared with skin: 32
+(E2) the tip's .py files read: 614 (pipeline/heads/vince: 565, pipeline/mouth: 49)
+   pipeline/heads/vince/backs.py (148 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: [114]
+      114: for name, d, cen, half, step in [(n, d, c, R, 0.002) for n, d in dirs] + [(n, d, mc, 0.045, 0.0005) for n, d in close]:
+   pipeline/heads/vince/export_head.py (1222 lines): names mouth_interior on 8 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/finish_head.py (2074 lines): names mouth_interior on 2 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/mouth.py (224 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/template_views.py (75 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/lip_off_tooth.py (113 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/opening_form_row.py (117 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [95]; lines with a number of the colour's kind: []
+      95: xs = out.pop("_xs"); w = len(xs); names = [("upperTeeth", red), ("lowerTeeth", green), ("tongue", yel), ("gums", mag), ("lining", white), ("skinBehindTheLine", tint)]; out["byPart"] = {}
+   pipeline/heads/vince/tripo/opening_row.py (77 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [11]; lines with a number of the colour's kind: []
+      11: own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining,
+   pipeline/heads/vince/tripo/outline_px.py (122 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [6, 74]; lines with a number of the colour's kind: []
+      6: (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening
+      74: 'byColour': {k: int((v & ~O).sum()) for k, v in (('upper row', red), ('lower row', green), ('gums', mag), ('tongue', yel), ('lining', white), ('blue', tint)) if (v & ~O).any()}}
+   pipeline/heads/vince/tripo/scratch/cl/new/opening_row.py (57 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [8]; lines with a number of the colour's kind: []
+      8: own parts and of the skin behind the line (the paint's colours for the upper row, the lower row, tongue, gums, lining,
+   pipeline/heads/vince/tripo/scratch/cl/new/outline_px.py (69 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [5]; lines with a number of the colour's kind: []
+      5: (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening
+   pipeline/heads/vince/tripo/scratch/cl/o/outline_px.py (78 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [5]; lines with a number of the colour's kind: []
+      5: (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening
+   pipeline/heads/vince/tripo/scratch/cl/outline_px.py (61 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [5]; lines with a number of the colour's kind: []
+      5: (upper row, lower row, parts 3, 4 and 5 in the paint's colours). Two outlines, both written: the edge of that opening
+   pipeline/heads/vince/tripo/scratch/export_cap_brow.py (933 lines): names mouth_interior on 7 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/faces_thru.py (27 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/finish_next.py (2071 lines): names mouth_interior on 2 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/laugh_corner_out.py (436 lines): names mouth_interior on 2 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/opening_form.py (68 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [59]; lines with a number of the colour's kind: []
+      59: names = [("upper teeth", red), ("lower teeth", green), ("tongue", yel), ("gums", mag), ("lining", white), ("skin behind the line", tint)]
+   pipeline/heads/vince/tripo/scratch/rest_slit_px.py (145 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [64]; lines with a number of the colour's kind: []
+      64: return {'upper row': red, 'lower row': green, 'gums': mag, 'tongue': yel, 'lining': white}, tint
+   pipeline/heads/vince/tripo/scratch/sal_generated_to_game_head.py (1520 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/thr.py (33 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: [30]
+      30: for lo in np.arange(-0.04,0.04,0.008):
+   pipeline/heads/vince/tripo/scratch/thru.py (34 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/thru2.py (26 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/heads/vince/tripo/scratch/tooth_in_flesh.py (56 lines): names mouth_interior on 1 lines; lines that name the part and a colour word: []; lines with a number of the colour's kind: []
+   pipeline/mouth/green.py (68 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [7]; lines with a number of the colour's kind: []
+      7: (paint_parts.py --parts 1,2,3,4,5 --colour 1,0,1, then bake.py without --probe). The opening is the painted
+   pipeline/mouth/paint_parts.py (45 lines): names mouth_interior on 0 lines; lines that name the part and a colour word: [6]; lines with a number of the colour's kind: []
+      6: paint_parts.py --glb public/assets/men/donnie-head.rough.glb --out /tmp/x.glb --parts 1,2,3,4,5 [--colour 1,0,1]
+
+real	1m2.262s
+user	0m10.898s
+sys	0m18.580s

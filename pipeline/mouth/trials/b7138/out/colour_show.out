@@ -1,0 +1,29 @@
+---- pipeline/heads/vince/sculpt.json at the tip, lines 174 to 175 of 178; its last commit: 22324f87 | Brandon Church | Dec 5 18:48 | Vince's head: the upper crowns drawn out to blocks behind their outer faces so neighbours meet (B9
+174:     "skin": [212, 160, 138], "hair": [37, 22, 28], "brow": [63, 51, 56], "teeth": [226, 216, 190], "tongue": [186, 104, 100], "gums": [168, 88, 88],
+175:     "mouth_interior": [52, 20, 20], "eye": [203, 190, 177], "iris": [50, 32, 29], "pupil": [32, 20, 17], "irisNote": "iris is the ring round the pupil, pupil the disc inside eyes.pupilHalfAngleDeg. Set by measure against F2's rest tile under the proof's light 
+---- pipeline/heads/vince/sculpt.json at the tip, lines 130 to 130 of 178; its last commit: 22324f87 | Brandon Church | Dec 5 18:48 | Vince's head: the upper crowns drawn out to blocks behind their outer faces so neighbours meet (B9
+130:       "headroom": 1.15, "headroomNote": "a tint over 1 makes the clay paler than its own colour: the picture holds the colour over this and the points under it are that much brighter (in light), so a tint of 1 is the same clay as without it",
+---- pipeline/heads/vince/finish_head.py at the tip, lines 113 to 118 of 2074; its last commit: 22324f87 | Brandon Church | Dec 5 18:48 | Vince's head: the upper crowns drawn out to blocks behind their outer faces so neighbours meet (B9
+113: def lin(rgb):
+114:     c = np.array(rgb, dtype=float) / 255.0
+115:     return np.where(c <= 0.04045, c / 12.92, ((c + 0.055) / 1.055) ** 2.4)
+116: 
+117: 
+118: COL = {k: lin(v) for k, v in SC["colours"].items() if not isinstance(v, str)}       # the notes are words
+---- pipeline/heads/vince/finish_head.py at the tip, lines 1924 to 1927 of 2074; its last commit: 22324f87 | Brandon Church | Dec 5 18:48 | Vince's head: the upper crowns drawn out to blocks behind their outer faces so neighbours meet (B9
+1924: allpart = np.array(list(part) + ADD_PART, dtype=object)
+1925: allcol = np.vstack([colour] + ADD_COL)
+1926: allcol[allpart != "hair"] *= SC["maps"]["colour"].get("headroom", 1.0)    # the skin's colour picture holds its colour over this (maps.py)
+1927: alluv = np.vstack([maps.uv_skin(UV_XZ, UV_BEHIND, SC["maps"]["box"])] + ADD_UV)
+---- pipeline/heads/vince/export_head.py at the tip, lines 24 to 27 of 1222; its last commit: 8d815493 | Brandon Church | Dec 5 18:57 | Vince's rough head: the teeth's normals turned toward the row's outside (B924 (1)(a), B946 (4))
+24: GEO = json.load(open(os.path.join(WORK, "geometry.json")))
+25: NAMES = GEO["names"]
+26: PART_NUMBER = {"skin": 0, "teeth_upper": 1, "teeth_lower": 2, "tongue": 3, "gums": 4, "mouth_interior": 5, "hair": 6, "brow": 7}
+27: SOFT = ("skin", "mouth_interior")
+---- pipeline/heads/vince/export_head.py at the tip, lines 151 to 151 of 1222; its last commit: 8d815493 | Brandon Church | Dec 5 18:57 | Vince's rough head: the teeth's normals turned toward the row's outside (B924 (1)(a), B946 (4))
+151:     return dict(verts=D["verts"].astype(float), part=D["part"].astype(object), colour=D["colour"].astype(float), uv=D["uv"].astype(float),
+---- pipeline/heads/vince/export_head.py at the tip, lines 379 to 379 of 1222; its last commit: 8d815493 | Brandon Church | Dec 5 18:57 | Vince's rough head: the teeth's normals turned toward the row's outside (B924 (1)(a), B946 (4))
+379:     col.data.foreach_set("color", np.c_[colour, np.ones(len(colour))].astype(np.float32).ravel())
+---- pipeline/heads/vince/tripo/fit_head.py at the tip, lines 203 to 204 of 2914; its last commit: 26ddb72a | Brandon Church | Dec 7 22:42 | film 9,990,032 B: the build calls the step lip_band (lead's B2908 (4) first)
+203:         P.append(pos); N.append(acc(p["attributes"]["NORMAL"]).astype(np.float64)); PART.append(np.round(acc(p["attributes"]["_PART"]).ravel()).astype(int))
+204:         COL.append(acc(p["attributes"]["COLOR_0"])); TRI.append(acc(p["indices"]).reshape(-1, 3).astype(np.int64) + off)
