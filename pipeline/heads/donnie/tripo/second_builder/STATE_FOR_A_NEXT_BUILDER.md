@@ -4004,3 +4004,16 @@ and you say which in your next mail."
 - No start run; none granted (B7063 (1), B7092). By pgrep
   nothing is running. Free on / 2948 MB. Next item 240; next
   read OS.
+
+## Note after the three mails of 10:46 AM MT Dec 12 (written 10:47 AM)
+
+- Three mails sent on B7092, each under 150 words (140, 131,
+  148): (1) the miss of the 10:15 AM mail said first; the page
+  server stopped, with what stood before and the memory; (2)
+  B7063 (4) whole, four lines (item 235); (3) B7092 (3), the
+  three items worst first (item 239), with item 238.
+- Named next, IN THIS TURN, by file, no start: which of the
+  brow-key actions are a player's (item 240). No later mail is
+  promised beyond it; the turn is not ended while it is owed.
+- By pgrep nothing is running. A start needs a ruling that
+  names it; none does.

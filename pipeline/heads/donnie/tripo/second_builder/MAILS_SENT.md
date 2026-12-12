@@ -1117,3 +1117,5 @@ FIRST, items 236 to 238 (238 new): the night's adds are summed onto the laugh. S
 SECOND, items 227, 230: on 9 rows the page lays the record's way, never the files. When the whole face stands: ONE start, a sum over the 9 records' ticks.
 THIRD, items 233, 234, 218: the one bar reads the older face; at the page's face his reader reads 28.0, 32.77 (MEASURED). Seen only by ONE start: a still.
 Next, this turn, by file: which brow actions are a player's.
+
+SENT 10:47 AM MT Dec 12 (the three blocks above, 140, 131 and 148 words by wc -w; 1 and 2 low priority, 3 high).
