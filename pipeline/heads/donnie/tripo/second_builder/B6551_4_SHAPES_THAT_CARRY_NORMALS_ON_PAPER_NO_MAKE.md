@@ -7109,3 +7109,19 @@ scratch's rows alone hold 125; the rest come where other shapes
 stand with them. Why: NOT READ. I looked in my records for a shape
 alone at a part weight and not for the five alone; the miss is
 mine.
+
+### Forecast LB, written 11:11 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw: every two
+different shapes of film ecafd11e (67 shapes) laid TOGETHER at
+weight 1, each with its own row, lips' box. New reader of mine
+two_shapes_together_at_one_weight_each_with_its_own_row_by_sum_
+no_file_made.py, committed with this forecast before the run.
+Read against his records and my own by content: none holds two
+shapes together each with a row at weight 1.
+
+- LB1 (a CHECK against the file's 67 names): 2,211 twos read.
+- LB2 (a GUESS): summed over the twos, over 1,000 points further
+  off.
+- LB3 (a GUESS): the two that hold the most have a viseme in them.
+No cause supposed.
