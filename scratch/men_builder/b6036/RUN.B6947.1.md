@@ -1,0 +1,20 @@
+RUN.B6947.1: the probe of Donnie's top up in the night of seed 1987 (B6947 (2)), as it read
+The men's builder. Clock read 4:49 AM MT, Dec 12. Root read 1795 MB free on / (1,795 before the start and after; lowest 1,795). Forecast: FORECAST.B6947.1.md at e184b5ce, pushed before the start.
+THE START (MEASURED): scratch/men_builder-b6947-topup at a3c3d384165fb83495da46f23c82790ccc793a78 (parent the probe 1f97403f, the lift 6e61bdeb under it). NO_COLOR=1 timeout 75 npx vitest run tests/men.heldpush.test.ts -t "B6947", 4:47:54 to 4:48:49 AM, 54 s (forecast 60), exit 0, 1 passed, 1 skipped, 121 lines, 0 MB on root. Rough men; the rail read from both tiers' table files. Not type checked.
+MISSES FIRST
+1. The check line of my row again counts 2 faces at 545 mm and 4 at 579 mm (the places on the line z = 0); the rail count's check off that line counts 1 and 2. Cause NOT READ. The per-tick lines do not use those places.
+2. My reader's limit, found in this print: "under the rail's drawn face" means under its highest face and, only where the rail has a second face on the same upright line, over its lowest. Between about 530 and 570 mm out the rail has one face on the line (it is open underneath, over the table's body), so a point far under it is still counted. The 73.9 mm below is a distance under the rail's top, not a depth inside a solid.
+3. I forecast the deepest 12 to 25 mm for the four ticks of step 1 (it reads 20.1 | 20.7) and said I did not know the steps beside it; step 2 reads deeper (below).
+THE READINGS (MEASURED)
+- The top up's clip donnie.action.top-up-his-money.1 plays since 38,868, 6 steps, to 38,891; the call since 38,892; the giver's touch 38,928, let go 38,952. No wrist step over 60 mm from 38,860 to 38,960 (Donnie's right 52.3 mm at the most).
+- Under the felt's top inside 529 mm: ticks 38,872 to 38,875 (the clip's step 1), 44 of 242 pad points, the deepest 11.4 mm under at 523 mm out; wrist 48.3 mm over the felt, 626 mm out. Every other tick of 38,860 to 38,892: 0. 4 of 33 ticks. THE DIP OF THE FIRST TABLE'S BUILDER IS MET on my own measure, to the point and the tenth of a mm, on the lift.
+- The rail as drawn IS ENTERED as his hand goes down past the rim, on two steps, 8 of 33 ticks, rough | film:
+  step 1, 38,872 to 38,875: pad points 516 to 624 mm out; 136 | 138 of 242 under the rail's drawn face; deepest 20.1 | 20.7 mm (531 | 529 mm out, the point 10.4 | 10.9 mm under the felt's height, the rail's face 9.7 | 9.8 mm over it).
+  step 2, 38,876 to 38,879: pad points 546 to 651 mm out; 172 | 176 of 242 under the rail's top face; the lowest of them 62.1 mm under the felt's height at 556 mm out, 73.9 | 74.0 mm under the rail's top (see miss 2); wrist 11.0 mm over the felt, 652 mm out.
+  step 3 on, 38,880 to 38,892: 0. On step 3 the points are 579 to 679 mm out and under the rail's under face.
+- Before the top up (idle, 38,860 to 38,871): 0 and 0.
+WHAT IT SAYS AND DOES NOT
+- His hand goes from over the rail down to his pocket in a straight way of 46 mm steps, and on its first two steps the fingers pass through the rail and the table's rim as drawn. That is the clip as posed and the top up's own way, not the lift, way one or B: none of them acts on a top up's ticks (by file), and he reads the same 11.4 mm on 37c5b713 and 0743e0b4 (STATED by you).
+- By file it is no red of a bar of mine: the reach's rows count a pad under the felt only on a push clip's ticks (tests/men.reach.helpers.ts, as the count's helper lines 533 and 553 have it), and my row has no bar on pads.
+- NOT READ: the same on Donnie's other top ups (seed 2's since 47,384 plays the same clip .1); the way up again out of the pocket on the call's first steps against the rim (38,892 on: this print stops its pad lines at 38,892, where the points are 643 to 735 mm out); Vince's top ups; how thick the table's body is under the rail, so whether step 2's points are inside the drawn table or under it; what is seen from a seat.
+Not named, not offered, not laid; no bar, pin, limit, tick, seed or test of record is changed; I call no bar MET.
