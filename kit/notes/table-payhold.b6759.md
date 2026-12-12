@@ -422,3 +422,15 @@ from 38,868). On seed 3 the men's row's print holds a wrist step of 116.4 mm in 
 (F) tests/men.reachjoins.test.ts reads Donnie's right wrist on seed 1987 ticks 51,880 to 51,960 and Vince's on
     seed 3 ticks 52,300 to 52,380: after the first top-ups; whether a held payment lies in either span: NOT READ.
 Not sorted: the other files of the 152.
+
+Section 20, two lines more (BY FILE and by older prints; no run):
+(F) set down: tests/men.reachjoins would NOT see a held payment. A payment is held only from a top-up's tick
+    and for 120 ticks at the most (30 puppet steps). Seed 1987's top-ups are on ticks 38,868, 63,132, 68,312,
+    81,753 and 93,679 (today's): none within 120 ticks before 51,880 to 51,960. Seed 3's, by my older print
+    /tmp/worldall.6df82b66.3.txt alone (not today's ticks): Vince on 28,623 (hand 6) and Donnie on 86,254
+    (hand 15): none within 120 ticks before 52,300 to 52,380. Seed 3's first is 33 ticks before the tick 28,656
+    at which the trial's men's row prints Vince's 116.4 mm in his "ante".
+(C) one line more: while a payment waits the trial makes and moves no stack for it; the hold is one entry of
+    seat, stacks, kind and since in `things.waitingPay` (src/scenes/table/index.ts lines 104 and 105 on
+    993a2475). So nothing new is drawn while it waits; what tests/table.twonights reads when it is pushed is
+    still NOT READ.
