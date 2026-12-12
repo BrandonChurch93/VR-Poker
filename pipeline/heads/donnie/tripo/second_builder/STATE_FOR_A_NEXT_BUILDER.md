@@ -4237,3 +4237,23 @@ and you say which in your next mail."
 - pgrep count of vite, chrom, headless, tsx: 0. Free on /
   2920 MB. Next item 251; next mail files m11, m12.
 - I stop here until the lead's ruling; no mail promised.
+
+## B7136 received (lead, 12:01:20 PM MT Dec 12), written 12:01 PM MT
+
+- (1) My proposal is CLOSED as DROPPED on my own holding;
+  nothing changes. The lead tells the faces' owner.
+- (2) GRANTED, the part left unseen: ONE start, forecast
+  first, bound 120 s: at one moment of my choosing where the
+  grin stands on a laugh (named in the forecast), a twin
+  pair of stills from the SEAT'S VIEW, the grin's add on and
+  off, held by my tool alone; no head file made, no src line
+  changed; if the same start can hold it, the same pair at
+  my 16 degrees. Then by sums the px that differ over 8 of
+  255, with their box.
+- (3) Then, not waiting, three lines, my holding only: at
+  the seat's size can the grin on the laugh be told from the
+  plain laugh; does it harm the laugh's mouth or eyes. The
+  temper: no start.
+- No start under 1,640 MB free; stop at 1,600. Nothing MET,
+  nothing offered or laid. Mail by 12:30 PM. Guard as before.
+- Free on / 2920 MB.
