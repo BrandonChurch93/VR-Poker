@@ -1,0 +1,34 @@
+B6764 WORDS, the second mouth's builder, written before any run. Clock read 9:44:25 PM MT Dec 11 (TZ=America/Boise date). Root 3,194 MB, memory 7,146 MB.
+
+ORDER as ruled: 1, 2, df; then 4; then 3. One process at a time. No draw, no make, no watcher.
+
+THE TOOL for 1 and 2: c152.sh, pushed with these words before its first run. It writes one file, its print. It holds its lists in memory:
+ no work file on disk this time (Mail 512 M1).
+
+RULING 1, the work files of c150.sh under /tmp/r69/c150w (10 files by ls: all, class, corpus, ids, ids2, list, names, subs, tree1, tree2)
+ RUN 1a: bash c152.sh worklist 20 <clone> 28996065e450f8ee38d68e0c7cbd1525702f45c5 - /tmp/l99/c152.worklist.out   (deletes nothing)
+   It prints each file with size and sha256, and for each how many lines of c150.sh write it, and whether c150.sh stands on origin's tip.
+   That is the line you asked for: the pushed tool makes them again, by its own lines. Not shown by a run (a run would write them back).
+ Then the print is pushed.
+ RUN 1b, once: bash c152.sh workdelete 20 <clone> 2899... /tmp/l99/c152.worklist.out /tmp/l99/c152.workdelete.out
+   The tool stops unless the list's bytes stand in origin's tip's tree. A file goes only if the list names it with the size it has now.
+   The folder is left standing.
+ FORECAST T1: 10 files, 51 MB. Root after reads 3,243 to 3,247 MB. Three in four. Still under the floor.
+
+RULING 2, /tmp/tsc9 alone
+ RUN 2a: bash c152.sh tsclist 12 <clone> 2899... - /tmp/l99/c152.tsclist.out   (deletes nothing)
+ Then the print is pushed, with words 2 and the MB forecast from the list.
+ RUN 2b, once: bash c152.sh tscdelete 12 <clone> 2899... /tmp/l99/c152.tsclist.out /tmp/l99/c152.tscdelete.out
+   A file goes only if its bytes stand in both trees (your named tip's and origin's tip's), the pushed list names that path with that
+   blob id, and its blob id read again just before the rm is that id. Left always: a glb, a picture, a file of 0 bytes.
+   Not as in the first delete: files with a tool's ending and files under 1,024 bytes are NOT left; tsc9 is a copy of the repo's source
+   (1,166 ts, 85 mjs, 49 json by find) and you ruled it by name. Its node_modules is a link to /tmp/wt26/node_modules: links are not
+   followed and not removed.
+   If any tool of mine (py sh mjs js cjs, depth 3 or less under /tmp) holds the text tsc9: nothing is deleted and I say so.
+ FORECAST T2: no tool of mine names tsc9. Nine in ten (a hand grep at depth 2 found none, 9:44 PM).
+ FORECAST T3: on the list about 1,000 files, 13 to 16 MB. Two in three.
+ FORECAST T4: root after both reads 3,256 to 3,266 MB: over the 3,250 floor. Two in three.
+ Over the floor changes nothing by itself: no draw, no make, no watcher without your word.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
