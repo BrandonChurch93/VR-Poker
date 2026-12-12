@@ -1766,6 +1766,21 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 522 cells, 122 not held, 5 not judged.
 
+160. Added 12:18 AM MT Dec 12: read MJ, a count (new reader frames_
+  each_shape_stands_in_beside_its_rows_in_a_box_by_record.py,
+  e57bd0746; records b6437/b6776_frames_each_shape_stands_in_
+  beside_its_rows_in_the_lips_box_{film,rough}_join_0743e0b4e.
+  json): MJ1 to MJ3 held. NO head file read or made. Film: of the
+  47 shapes with a row in the lips' box, 18 stand in no frame of
+  the join's 170 line files (four of them of the scratch's nine:
+  the mouthLowerDown and mouthUpperUp pairs); the 29 that stand
+  hold 14,162 rows, 198,268 B as floats; room 90,224 B. In the
+  order of frames the first 21 shapes go under the room (81,970 B;
+  13 hold a row in the box, 5,855 rows). The frown pair stands in
+  9,016 frames, the noseSneer pair in 1,584. It picks no set.
+  Nothing MET.
+- Tally: 525 cells, 122 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

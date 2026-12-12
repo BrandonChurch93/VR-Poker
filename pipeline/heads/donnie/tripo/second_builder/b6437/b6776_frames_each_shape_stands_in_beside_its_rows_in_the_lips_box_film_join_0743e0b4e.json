@@ -1,0 +1,643 @@
+{
+ "tool": "frames_each_shape_stands_in_beside_its_rows_in_a_box_by_record.py",
+ "firstLine": "A COUNT FROM RECORDS AND LINE FILES; no head file read or made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "record": "b6776_rows_and_bytes_of_a_row_on_every_shape_on_the_whole_head_and_in_the_lips_box_by_sum_film.json",
+ "recordSha256": "479679f16d7ed182f6a192beeabde98805f33f27a28cf39a08ec2c5e50b5a4bb",
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheRecord": [],
+ "leftOut": "curves that start with eyeLook",
+ "roomUnderTheBar": 90224,
+ "shapesOfTheRecord": 67,
+ "shapesWithARowInTheBox": 47,
+ "rowsInTheBoxSummed": 22749,
+ "shapesWithARowInTheBoxThatStandInNoFrame": [
+  "cheekPuff",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "mouthClose",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthPucker",
+  "mouthRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "tongueOut"
+ ],
+ "rowsInTheBoxOfTheShapesThatStandInAFrame": 14162,
+ "bytesAsFloatsOfTheShapesThatStandInAFrame": 198268,
+ "shapesFromTheTopOfTheOrderWhoseRunningBytesGoUnderTheRoom": 21,
+ "byShapeInTheOrderOfFrames": [
+  {
+   "shape": "jawOpen",
+   "framesItStandsIn": 25615,
+   "meanByteThere": 29.3,
+   "greatestByte": 173,
+   "rowsInTheBox": 733,
+   "bytesAsFloatsAt14": 10262,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "browInnerUp",
+   "framesItStandsIn": 23549,
+   "meanByteThere": 86.2,
+   "greatestByte": 255,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "browOuterUpLeft",
+   "framesItStandsIn": 22260,
+   "meanByteThere": 77.0,
+   "greatestByte": 240,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "browOuterUpRight",
+   "framesItStandsIn": 21452,
+   "meanByteThere": 66.6,
+   "greatestByte": 240,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "eyeSquintLeft",
+   "framesItStandsIn": 17119,
+   "meanByteThere": 28.0,
+   "greatestByte": 142,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "eyeSquintRight",
+   "framesItStandsIn": 17119,
+   "meanByteThere": 31.3,
+   "greatestByte": 142,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "eyeWideLeft",
+   "framesItStandsIn": 15281,
+   "meanByteThere": 67.7,
+   "greatestByte": 255,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "eyeWideRight",
+   "framesItStandsIn": 15281,
+   "meanByteThere": 67.7,
+   "greatestByte": 255,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 10262
+  },
+  {
+   "shape": "cheekSquintLeft",
+   "framesItStandsIn": 14651,
+   "meanByteThere": 46.0,
+   "greatestByte": 209,
+   "rowsInTheBox": 98,
+   "bytesAsFloatsAt14": 1372,
+   "runningBytesAsFloats": 11634
+  },
+  {
+   "shape": "cheekSquintRight",
+   "framesItStandsIn": 14651,
+   "meanByteThere": 46.0,
+   "greatestByte": 209,
+   "rowsInTheBox": 116,
+   "bytesAsFloatsAt14": 1624,
+   "runningBytesAsFloats": 13258
+  },
+  {
+   "shape": "mouthSmileLeft",
+   "framesItStandsIn": 14651,
+   "meanByteThere": 52.4,
+   "greatestByte": 173,
+   "rowsInTheBox": 466,
+   "bytesAsFloatsAt14": 6524,
+   "runningBytesAsFloats": 19782
+  },
+  {
+   "shape": "mouthSmileRight",
+   "framesItStandsIn": 14651,
+   "meanByteThere": 52.3,
+   "greatestByte": 173,
+   "rowsInTheBox": 485,
+   "bytesAsFloatsAt14": 6790,
+   "runningBytesAsFloats": 26572
+  },
+  {
+   "shape": "mouthFrownLeft",
+   "framesItStandsIn": 9016,
+   "meanByteThere": 61.6,
+   "greatestByte": 156,
+   "rowsInTheBox": 300,
+   "bytesAsFloatsAt14": 4200,
+   "runningBytesAsFloats": 30772
+  },
+  {
+   "shape": "mouthFrownRight",
+   "framesItStandsIn": 9016,
+   "meanByteThere": 61.6,
+   "greatestByte": 156,
+   "rowsInTheBox": 318,
+   "bytesAsFloatsAt14": 4452,
+   "runningBytesAsFloats": 35224
+  },
+  {
+   "shape": "viseme_aa",
+   "framesItStandsIn": 6253,
+   "meanByteThere": 87.7,
+   "greatestByte": 255,
+   "rowsInTheBox": 686,
+   "bytesAsFloatsAt14": 9604,
+   "runningBytesAsFloats": 44828
+  },
+  {
+   "shape": "viseme_I",
+   "framesItStandsIn": 6191,
+   "meanByteThere": 77.8,
+   "greatestByte": 255,
+   "rowsInTheBox": 726,
+   "bytesAsFloatsAt14": 10164,
+   "runningBytesAsFloats": 54992
+  },
+  {
+   "shape": "browDownRight",
+   "framesItStandsIn": 5901,
+   "meanByteThere": 100.9,
+   "greatestByte": 255,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 54992
+  },
+  {
+   "shape": "viseme_DD",
+   "framesItStandsIn": 4274,
+   "meanByteThere": 89.5,
+   "greatestByte": 217,
+   "rowsInTheBox": 418,
+   "bytesAsFloatsAt14": 5852,
+   "runningBytesAsFloats": 60844
+  },
+  {
+   "shape": "mouthLeft",
+   "framesItStandsIn": 4186,
+   "meanByteThere": 20.8,
+   "greatestByte": 37,
+   "rowsInTheBox": 728,
+   "bytesAsFloatsAt14": 10192,
+   "runningBytesAsFloats": 71036
+  },
+  {
+   "shape": "viseme_nn",
+   "framesItStandsIn": 4177,
+   "meanByteThere": 101.4,
+   "greatestByte": 217,
+   "rowsInTheBox": 270,
+   "bytesAsFloatsAt14": 3780,
+   "runningBytesAsFloats": 74816
+  },
+  {
+   "shape": "viseme_PP",
+   "framesItStandsIn": 3151,
+   "meanByteThere": 144.3,
+   "greatestByte": 255,
+   "rowsInTheBox": 511,
+   "bytesAsFloatsAt14": 7154,
+   "runningBytesAsFloats": 81970
+  },
+  {
+   "shape": "viseme_U",
+   "framesItStandsIn": 2971,
+   "meanByteThere": 77.8,
+   "greatestByte": 255,
+   "rowsInTheBox": 746,
+   "bytesAsFloatsAt14": 10444,
+   "runningBytesAsFloats": 92414
+  },
+  {
+   "shape": "viseme_SS",
+   "framesItStandsIn": 2619,
+   "meanByteThere": 104.9,
+   "greatestByte": 217,
+   "rowsInTheBox": 692,
+   "bytesAsFloatsAt14": 9688,
+   "runningBytesAsFloats": 102102
+  },
+  {
+   "shape": "browDownLeft",
+   "framesItStandsIn": 1951,
+   "meanByteThere": 158.6,
+   "greatestByte": 255,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 102102
+  },
+  {
+   "shape": "viseme_RR",
+   "framesItStandsIn": 1907,
+   "meanByteThere": 99.0,
+   "greatestByte": 255,
+   "rowsInTheBox": 697,
+   "bytesAsFloatsAt14": 9758,
+   "runningBytesAsFloats": 111860
+  },
+  {
+   "shape": "viseme_kk",
+   "framesItStandsIn": 1878,
+   "meanByteThere": 88.6,
+   "greatestByte": 217,
+   "rowsInTheBox": 484,
+   "bytesAsFloatsAt14": 6776,
+   "runningBytesAsFloats": 118636
+  },
+  {
+   "shape": "viseme_E",
+   "framesItStandsIn": 1801,
+   "meanByteThere": 102.0,
+   "greatestByte": 255,
+   "rowsInTheBox": 687,
+   "bytesAsFloatsAt14": 9618,
+   "runningBytesAsFloats": 128254
+  },
+  {
+   "shape": "mouthPressLeft",
+   "framesItStandsIn": 1690,
+   "meanByteThere": 16.2,
+   "greatestByte": 78,
+   "rowsInTheBox": 224,
+   "bytesAsFloatsAt14": 3136,
+   "runningBytesAsFloats": 131390
+  },
+  {
+   "shape": "mouthPressRight",
+   "framesItStandsIn": 1689,
+   "meanByteThere": 15.7,
+   "greatestByte": 78,
+   "rowsInTheBox": 242,
+   "bytesAsFloatsAt14": 3388,
+   "runningBytesAsFloats": 134778
+  },
+  {
+   "shape": "noseSneerLeft",
+   "framesItStandsIn": 1584,
+   "meanByteThere": 79.0,
+   "greatestByte": 98,
+   "rowsInTheBox": 378,
+   "bytesAsFloatsAt14": 5292,
+   "runningBytesAsFloats": 140070
+  },
+  {
+   "shape": "noseSneerRight",
+   "framesItStandsIn": 1584,
+   "meanByteThere": 78.8,
+   "greatestByte": 98,
+   "rowsInTheBox": 404,
+   "bytesAsFloatsAt14": 5656,
+   "runningBytesAsFloats": 145726
+  },
+  {
+   "shape": "viseme_TH",
+   "framesItStandsIn": 1282,
+   "meanByteThere": 89.6,
+   "greatestByte": 217,
+   "rowsInTheBox": 570,
+   "bytesAsFloatsAt14": 7980,
+   "runningBytesAsFloats": 153706
+  },
+  {
+   "shape": "viseme_O",
+   "framesItStandsIn": 1276,
+   "meanByteThere": 100.2,
+   "greatestByte": 255,
+   "rowsInTheBox": 750,
+   "bytesAsFloatsAt14": 10500,
+   "runningBytesAsFloats": 164206
+  },
+  {
+   "shape": "viseme_FF",
+   "framesItStandsIn": 1143,
+   "meanByteThere": 137.7,
+   "greatestByte": 255,
+   "rowsInTheBox": 461,
+   "bytesAsFloatsAt14": 6454,
+   "runningBytesAsFloats": 170660
+  },
+  {
+   "shape": "viseme_CH",
+   "framesItStandsIn": 531,
+   "meanByteThere": 97.8,
+   "greatestByte": 217,
+   "rowsInTheBox": 735,
+   "bytesAsFloatsAt14": 10290,
+   "runningBytesAsFloats": 180950
+  },
+  {
+   "shape": "eyeBlinkLeft",
+   "framesItStandsIn": 211,
+   "meanByteThere": 57.7,
+   "greatestByte": 77,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 180950
+  },
+  {
+   "shape": "eyeBlinkRight",
+   "framesItStandsIn": 211,
+   "meanByteThere": 57.7,
+   "greatestByte": 77,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 180950
+  },
+  {
+   "shape": "mouthFunnel",
+   "framesItStandsIn": 63,
+   "meanByteThere": 21.8,
+   "greatestByte": 57,
+   "rowsInTheBox": 755,
+   "bytesAsFloatsAt14": 10570,
+   "runningBytesAsFloats": 191520
+  },
+  {
+   "shape": "mouthStretchLeft",
+   "framesItStandsIn": 27,
+   "meanByteThere": 19.5,
+   "greatestByte": 65,
+   "rowsInTheBox": 245,
+   "bytesAsFloatsAt14": 3430,
+   "runningBytesAsFloats": 194950
+  },
+  {
+   "shape": "mouthStretchRight",
+   "framesItStandsIn": 27,
+   "meanByteThere": 19.5,
+   "greatestByte": 65,
+   "rowsInTheBox": 237,
+   "bytesAsFloatsAt14": 3318,
+   "runningBytesAsFloats": 198268
+  },
+  {
+   "shape": "cheekPuff",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 754,
+   "bytesAsFloatsAt14": 10556,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookDownLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookDownRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookInLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookInRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookOutLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookOutRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookUpLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "eyeLookUpRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 208824
+  },
+  {
+   "shape": "jawForward",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 583,
+   "bytesAsFloatsAt14": 8162,
+   "runningBytesAsFloats": 216986
+  },
+  {
+   "shape": "jawLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 523,
+   "bytesAsFloatsAt14": 7322,
+   "runningBytesAsFloats": 224308
+  },
+  {
+   "shape": "jawRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 516,
+   "bytesAsFloatsAt14": 7224,
+   "runningBytesAsFloats": 231532
+  },
+  {
+   "shape": "mouthClose",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 718,
+   "bytesAsFloatsAt14": 10052,
+   "runningBytesAsFloats": 241584
+  },
+  {
+   "shape": "mouthDimpleLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 332,
+   "bytesAsFloatsAt14": 4648,
+   "runningBytesAsFloats": 246232
+  },
+  {
+   "shape": "mouthDimpleRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 346,
+   "bytesAsFloatsAt14": 4844,
+   "runningBytesAsFloats": 251076
+  },
+  {
+   "shape": "mouthLowerDownLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 270,
+   "bytesAsFloatsAt14": 3780,
+   "runningBytesAsFloats": 254856
+  },
+  {
+   "shape": "mouthLowerDownRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 293,
+   "bytesAsFloatsAt14": 4102,
+   "runningBytesAsFloats": 258958
+  },
+  {
+   "shape": "mouthPucker",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 725,
+   "bytesAsFloatsAt14": 10150,
+   "runningBytesAsFloats": 269108
+  },
+  {
+   "shape": "mouthRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 753,
+   "bytesAsFloatsAt14": 10542,
+   "runningBytesAsFloats": 279650
+  },
+  {
+   "shape": "mouthRollLower",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 246,
+   "bytesAsFloatsAt14": 3444,
+   "runningBytesAsFloats": 283094
+  },
+  {
+   "shape": "mouthRollUpper",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 425,
+   "bytesAsFloatsAt14": 5950,
+   "runningBytesAsFloats": 289044
+  },
+  {
+   "shape": "mouthShrugLower",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 523,
+   "bytesAsFloatsAt14": 7322,
+   "runningBytesAsFloats": 296366
+  },
+  {
+   "shape": "mouthShrugUpper",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 340,
+   "bytesAsFloatsAt14": 4760,
+   "runningBytesAsFloats": 301126
+  },
+  {
+   "shape": "mouthUpperUpLeft",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 337,
+   "bytesAsFloatsAt14": 4718,
+   "runningBytesAsFloats": 305844
+  },
+  {
+   "shape": "mouthUpperUpRight",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 345,
+   "bytesAsFloatsAt14": 4830,
+   "runningBytesAsFloats": 310674
+  },
+  {
+   "shape": "tongueOut",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 558,
+   "bytesAsFloatsAt14": 7812,
+   "runningBytesAsFloats": 318486
+  },
+  {
+   "shape": "viseme_sil",
+   "framesItStandsIn": 0,
+   "meanByteThere": null,
+   "greatestByte": 0,
+   "rowsInTheBox": 0,
+   "bytesAsFloatsAt14": 0,
+   "runningBytesAsFloats": 318486
+  }
+ ]
+}

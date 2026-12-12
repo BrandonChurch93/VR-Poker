@@ -8137,3 +8137,52 @@ its rows in the box. NO head file read or made; it picks no set.
 - MJ3 (a GUESS): of the film's 47 shapes with a row in the box,
   more than 10 stand in no frame of the join.
 No cause supposed.
+
+### Read MJ, run 12:17 AM MT Dec 12, written 12:18 AM MT
+
+MEASURED by my reader frames_each_shape_stands_in_beside_its_rows_
+in_a_box_by_record.py (e57bd0746), a count; records b6437/b6776_
+frames_each_shape_stands_in_beside_its_rows_in_the_lips_box_
+{film,rough}_join_0743e0b4e.json, from read MA's two records and
+the join's 170 line files of Donnie (29,607 frames; curves that
+start with eyeLook left out). NO head file read or made; nothing
+fitted, drawn or offered. Read against his records: none holds
+these counts. It picks no set.
+
+Film (67 shapes; 47 hold a row in the lips' box; 22,749 rows):
+- 18 of the 47 stand in NO frame of the 170 line files: cheekPuff,
+  jawForward, jawLeft, jawRight, mouthClose, the mouthDimple pair,
+  the mouthLowerDown pair, mouthPucker, mouthRight, mouthRollLower,
+  mouthRollUpper, mouthShrugLower, mouthShrugUpper, the
+  mouthUpperUp pair, tongueOut. Four of them are of the scratch's
+  nine (the mouthLowerDown pair, the mouthUpperUp pair). The count
+  is of line files alone; it reads no laugh and no mood file.
+- The 29 that stand in a frame hold 14,162 rows in the box,
+  198,268 B as floats at 14 B a row (the JSON words of new
+  accessors not summed). The room under the film's 10,000,000 B
+  is 90,224 B.
+- In the order of the frames they stand in, the first 21 shapes'
+  running bytes go under the room: 81,970 B. 13 of the 21 hold a
+  row in the box, 5,855 rows: jawOpen (25,615 frames, 733 rows),
+  the cheekSquint pair (14,651; 98 and 116), the smile pair
+  (14,651; 466 and 485), the frown pair (9,016; 300 and 318),
+  viseme_aa (6,253; 686), viseme_I (6,191; 726), viseme_DD (4,274;
+  418), mouthLeft (4,186; 728), viseme_nn (4,177; 270), viseme_PP
+  (3,151; 511). The 22nd, viseme_U (2,971; 746), passes the room:
+  92,414 B.
+- The noseSneer pair stands in 1,584 frames (mean byte 79.0 and
+  78.8); 378 and 404 rows in the box.
+- The scratch's nine hold 3,143 rows in the box by read MA's
+  count (by a line of my own on the record, NOT a committed
+  reader).
+
+Rough (57 shapes; 38 hold a row in the box; 10,531 rows): 9 of the
+38 stand in no frame; the 29 that stand hold 8,496 rows, 118,944 B
+as floats. The record's "room" for the rough (6,449,756) is the
+film's 10,000,000 B less the rough's bytes; my list holds no byte
+bar for the rough, so that line is no bar's room.
+
+- MJ1 HELD: 22,749. MJ2 HELD: jawOpen, 25,615 frames. MJ3 HELD:
+  18 stand in no frame.
+- Nothing MET; no set is picked or offered by this count.
+- Tally: 525 cells, 122 not held, 5 not judged.
