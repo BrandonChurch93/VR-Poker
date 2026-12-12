@@ -3145,3 +3145,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   times_its_mean_and_at_weight_1_*.
 - Next: read OB in the B6551 paper, item 210 in the table, mail
   by 7:55 AM.
+
+## Note of 7:40 AM MT Dec 12
+
+- A SET-UP MISS OF MINE: OB's start (7:30 to 7:40 AM, exit 1,
+  inside its bound): the two runs over every frame ended at the
+  writing of the record, "File name too long" (259 and 260 bytes
+  against 255); no number of theirs printed or written. The two
+  runs at the face wrote their records. Said in the B6551 paper
+  before a second start (3fe5962fc). A LESSON: a record's name
+  with its tail is counted against 255 bytes BEFORE a start
+  (ob2.sh does it and stops).
+- ONE start is RUNNING since 7:40 AM: /dev/shm/s1/ob2.sh (the two
+  runs over every frame alone, reader c83db6036 unchanged,
+  --knots 0.5,99), log /dev/shm/s1/ob2.log, bound 25 minutes;
+  disk / at its start 2,979 MB. Not under B6945 (4).
+- At the face (read, not yet written as a read): TWO ROWS knotted
+  at 1: film 11.49, 293 over 10, 109 over 20 (13.6 in 100);
+  rough 16.37, 205, 106 (23.9).
+- Next: read OB in the B6551 paper, item 210, mail by 7:55 AM
+  with the miss said first.
