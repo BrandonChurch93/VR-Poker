@@ -1874,6 +1874,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. Nothing MET.
 - Tally: 548 cells, 125 not held, 5 not judged.
 
+168. Added 1:27 AM MT Dec 12: read MR by sum over every frame, NO head
+  file made (new reader further_off_point_frames_by_the_summed_
+  weight_of_the_rows_at_the_point_by_sum_over_every_frame.py,
+  3c1e72378; record b6437/b6879_further_off_point_frames_by_the_
+  summed_weight_of_the_rows_at_the_point_the_nine_the_13_and_
+  every_shape_film_ecafd11e_join_0743e0b4e.json): MR1 to MR3 held.
+  Film ecafd11e NOT FITTED, under every shape's rows, further-off
+  point-frames in each 1,000 moved, by the frame's weights added
+  over the shapes that hold a row at the point: to 0.5: 1.9; to 1:
+  14.1; to 1.5: 28.4; over 1.5: 94.3; 227,551 of 351,693 lie where
+  that sum is over 1. Why: NOT READ. Nothing MET.
+- Tally: 551 cells, 125 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

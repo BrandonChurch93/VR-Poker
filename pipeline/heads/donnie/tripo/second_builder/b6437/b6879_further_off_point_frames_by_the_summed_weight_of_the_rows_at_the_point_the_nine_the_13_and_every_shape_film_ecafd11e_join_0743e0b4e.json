@@ -1,0 +1,250 @@
+{
+ "tool": "further_off_point_frames_by_the_summed_weight_of_the_rows_at_the_point_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "first": {
+  "rows": [
+   "jawOpen",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight"
+  ],
+  "rowsNamed": 9,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "furtherOffByOver10": 147399,
+   "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 35296
+  },
+  "byClass": [
+   {
+    "summedWeightOfTheRowsAtThePoint": "none",
+    "movedPointFrames": 2061941,
+    "furtherOffByOver10": 0,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 0,
+    "furtherOffInEach1000Moved": 0.0
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0 to 0.5",
+    "movedPointFrames": 18606892,
+    "furtherOffByOver10": 60831,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 3352,
+    "furtherOffInEach1000Moved": 3.3
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0.5 to 1",
+    "movedPointFrames": 1961736,
+    "furtherOffByOver10": 72971,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 25679,
+    "furtherOffInEach1000Moved": 37.2
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1 to 1.5",
+    "movedPointFrames": 304694,
+    "furtherOffByOver10": 12615,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 5678,
+    "furtherOffInEach1000Moved": 41.4
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1.5",
+    "movedPointFrames": 22264,
+    "furtherOffByOver10": 982,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 587,
+    "furtherOffInEach1000Moved": 44.1
+   }
+  ]
+ },
+ "second": {
+  "rows": [
+   "jawOpen",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "viseme_aa",
+   "viseme_I",
+   "viseme_DD",
+   "mouthLeft",
+   "viseme_nn",
+   "viseme_PP"
+  ],
+  "rowsNamed": 13,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "furtherOffByOver10": 385130,
+   "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 226124
+  },
+  "byClass": [
+   {
+    "summedWeightOfTheRowsAtThePoint": "none",
+    "movedPointFrames": 900570,
+    "furtherOffByOver10": 0,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 0,
+    "furtherOffInEach1000Moved": 0.0
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0 to 0.5",
+    "movedPointFrames": 13039999,
+    "furtherOffByOver10": 72921,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 26217,
+    "furtherOffInEach1000Moved": 5.6
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0.5 to 1",
+    "movedPointFrames": 6134711,
+    "furtherOffByOver10": 188336,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 109617,
+    "furtherOffInEach1000Moved": 30.7
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1 to 1.5",
+    "movedPointFrames": 2501846,
+    "furtherOffByOver10": 97226,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 69597,
+    "furtherOffInEach1000Moved": 38.9
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1.5",
+    "movedPointFrames": 380401,
+    "furtherOffByOver10": 26647,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 20693,
+    "furtherOffInEach1000Moved": 70.0
+   }
+  ]
+ },
+ "third": {
+  "rows": [
+   "eyeBlinkLeft",
+   "eyeLookDownLeft",
+   "eyeLookInLeft",
+   "eyeLookOutLeft",
+   "eyeLookUpLeft",
+   "eyeSquintLeft",
+   "eyeWideLeft",
+   "eyeBlinkRight",
+   "eyeLookDownRight",
+   "eyeLookInRight",
+   "eyeLookOutRight",
+   "eyeLookUpRight",
+   "eyeSquintRight",
+   "eyeWideRight",
+   "jawForward",
+   "jawLeft",
+   "jawRight",
+   "jawOpen",
+   "mouthClose",
+   "mouthFunnel",
+   "mouthPucker",
+   "mouthLeft",
+   "mouthRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthDimpleLeft",
+   "mouthDimpleRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthRollLower",
+   "mouthRollUpper",
+   "mouthShrugLower",
+   "mouthShrugUpper",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekPuff",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "tongueOut",
+   "viseme_sil",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "rowsNamed": 67,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "furtherOffByOver10": 351693,
+   "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 292176
+  },
+  "byClass": [
+   {
+    "summedWeightOfTheRowsAtThePoint": "none",
+    "movedPointFrames": 572868,
+    "furtherOffByOver10": 0,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 0,
+    "furtherOffInEach1000Moved": 0.0
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0 to 0.5",
+    "movedPointFrames": 9073835,
+    "furtherOffByOver10": 17169,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 11072,
+    "furtherOffInEach1000Moved": 1.9
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 0.5 to 1",
+    "movedPointFrames": 7593244,
+    "furtherOffByOver10": 106973,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 83901,
+    "furtherOffInEach1000Moved": 14.1
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1 to 1.5",
+    "movedPointFrames": 4725897,
+    "furtherOffByOver10": 134008,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 112695,
+    "furtherOffInEach1000Moved": 28.4
+   },
+   {
+    "summedWeightOfTheRowsAtThePoint": "over 1.5",
+    "movedPointFrames": 991683,
+    "furtherOffByOver10": 93543,
+    "furtherOffWhereTheSumTurnsOver10DegMoreThanWanted": 84508,
+    "furtherOffInEach1000Moved": 94.3
+   }
+  ]
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

@@ -8608,3 +8608,40 @@ over 1.5.
 - MR3 (a GUESS): under every shape's rows more than half of the
   further-off point-frames lie where the summed weight is over 1.
 No cause supposed.
+
+### Read MR, run 1:18 AM to 1:26 AM MT Dec 12 (the log's own start and end), written 1:27 AM MT
+
+MEASURED by my reader by sum further_off_point_frames_by_the_
+summed_weight_of_the_rows_at_the_point_by_sum_over_every_frame.py
+(3c1e72378) over every frame of the join's 170 line files (tip
+0743e0b4e; 22,957,527 moved point-frames), film ecafd11e, TIER
+film, NOT FITTED; record b6437/b6879_further_off_point_frames_by_
+the_summed_weight_of_the_rows_at_the_point_the_nine_the_13_and_
+every_shape_film_ecafd11e_join_0743e0b4e.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. NO head file made; nothing
+fitted, drawn or offered. Read against his records: none holds
+these.
+
+By the frame's weights added over the set's shapes that hold a
+row at the point (moved point-frames / further off / further off
+where the sum turns over 10 degrees more than wanted; further off
+in each 1,000 moved):
+
+| summed weight | the nine | the 13 | every shape |
+|---|---|---|---|
+| none | 2,061,941 / 0 / 0; 0.0 | 900,570 / 0 / 0; 0.0 | 572,868 / 0 / 0; 0.0 |
+| over 0 to 0.5 | 18,606,892 / 60,831 / 3,352; 3.3 | 13,039,999 / 72,921 / 26,217; 5.6 | 9,073,835 / 17,169 / 11,072; 1.9 |
+| over 0.5 to 1 | 1,961,736 / 72,971 / 25,679; 37.2 | 6,134,711 / 188,336 / 109,617; 30.7 | 7,593,244 / 106,973 / 83,901; 14.1 |
+| over 1 to 1.5 | 304,694 / 12,615 / 5,678; 41.4 | 2,501,846 / 97,226 / 69,597; 38.9 | 4,725,897 / 134,008 / 112,695; 28.4 |
+| over 1.5 | 22,264 / 982 / 587; 44.1 | 380,401 / 26,647 / 20,693; 70.0 | 991,683 / 93,543 / 84,508; 94.3 |
+
+- MR1 HELD: 147,399 / 385,130 / 351,693.
+- MR2 HELD: under every shape's rows 1.9, 14.1, 28.4, 94.3.
+- MR3 HELD: under every shape's rows 227,551 of 351,693 lie where the
+  summed weight is over 1 (by a line of my own on the table, NOT a
+  committed reader).
+- What the read says, by sum: under each set the further-off
+  point-frames in each 1,000 moved rise with the summed weight of
+  the rows at the point. Why: NOT READ; no cause supposed. Nothing
+  MET.
+- Tally: 551 cells, 125 not held, 5 not judged.
