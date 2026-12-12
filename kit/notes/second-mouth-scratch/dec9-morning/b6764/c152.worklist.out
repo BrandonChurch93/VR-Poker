@@ -1,0 +1,13 @@
+(a) mode worklist. git ls-remote: origin's scratch/mouth_builder_second-tools is at cc60833dbb879203176e3864c7f90b2ce43a25ae. The tip named: 28996065e450f8ee38d68e0c7cbd1525702f45c5. It is that commit or an ancestor of it: YES
+WORK 623862 all 58206bc3 lines of c150.sh that write it: 4
+WORK 656077 class c6ee8013 lines of c150.sh that write it: 5
+WORK 44155030 corpus 1e66da5a lines of c150.sh that write it: 4
+WORK 2079319 ids 204fc8e3 lines of c150.sh that write it: 5
+WORK 6273 ids2 cc7eb5d0 lines of c150.sh that write it: 3
+WORK 5461 list 29aee441 lines of c150.sh that write it: 4
+WORK 758226 names c839e6d6 lines of c150.sh that write it: 4
+WORK 9893 subs 2a8b485f lines of c150.sh that write it: 4
+WORK 2483359 tree1 1279042a lines of c150.sh that write it: 4
+WORK 2483944 tree2 29dac123 lines of c150.sh that write it: 4
+(d) /tmp/l99/c150.sh stands in origin's tip's tree (pushed): 1 path(s). Any run of it writes its work files again.
+(d) mode worklist: 10 files, 50.8 MB by size; du -sm /tmp/r69/c150w: 51 MB. Nothing deleted. df -m /: 3194 MB free
