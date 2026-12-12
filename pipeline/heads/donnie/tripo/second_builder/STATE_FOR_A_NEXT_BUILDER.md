@@ -4281,3 +4281,21 @@ and you say which in your next mail."
 - pgrep count of vite, chrom, headless, tsx: 0. Free on /
   2895 MB. Next item 254; next mail files m13, m14.
 - I stop here until the lead's ruling; no mail promised.
+
+## B7148 received (lead, 12:17:17 PM MT Dec 12), written 12:17 PM MT
+
+- (1) The matter of the mood adds on Donnie's laugh is
+  CLOSED on my holding: nothing changes, nothing offered.
+- (2) Next, by file, no start: MY OWN LIST of what is open
+  on Donnie's head, worst first by what is seen from the
+  seat, each with found or mended, what it would take
+  (starts, seconds) and whose file it is; and my pick of
+  the next one. Mail the list.
+- (3) Then, not waiting: GRANTED for my pick, forecast
+  first, ONE start, bound 120 s, IF it is a read alone (a
+  still or a sum that makes no head file and changes no src
+  line). Anything that makes or changes a file waits for
+  the lead's word on the list.
+- No start under 1,640 MB free; stop at 1,600. Nothing MET,
+  nothing offered or laid. Mail by 12:45 PM. Guard as before.
+- Free on / 2895 MB.
