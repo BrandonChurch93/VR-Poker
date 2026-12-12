@@ -1589,6 +1589,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Why: NOT READ. Nothing MET.
 - Tally: 483 cells, 115 not held, 4 not judged.
 
+145. Added 11:37 PM MT: LH read by sum, NO head file made (older reader
+  45b5fd76c unchanged; twelve records b6437/b6776_by_sum_the_frown_
+  pair_at_156_beside_the_..._pair_at_N_rows_{none,all}.json and
+  ..._alone_rows_all.json): LH1, LH2 held. Film ecafd11e NOT
+  FITTED, lips' box, mean off in degrees, no rows / a row on each
+  shape: the frown pair at 156 beside the eyeSquint pair 15.40 /
+  4.72; the mouthPress pair 15.42 / 4.80; the browDown pair 15.41
+  / 4.72; the noseSneer pair at 98: 10.91 / 13.96 (the noseSneer
+  pair alone with its rows 6.12). Why: NOT READ. Nothing MET.
+- Tally: 485 cells, 115 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

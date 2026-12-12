@@ -7393,3 +7393,35 @@ pairs alone with its rows.
 - LH2 (a GUESS): at least one of the four reads a mean off with
   rows over 10 degrees.
 No cause supposed.
+
+### Read LH, run 11:36 PM MT, written 11:37 PM MT
+
+MEASURED by my older reader by sum (45b5fd76c, not changed) on
+film ecafd11e, TIER film, NOT FITTED; twelve records b6437/b6776_
+by_sum_the_frown_pair_at_156_beside_the_{eyesquint,mouthpress,
+browdown,nosesneer}_pair_at_N_rows_{none,all}.json and b6437/
+b6776_by_sum_the_{...}_pair_at_N_alone_rows_all.json. Heads read
+back: ecafd11e, 0ede6f9a, scratch 13409779. NO head file made; no
+draw. Read against his records: none holds these faces.
+
+Lips' box, mean off in degrees over the skin points the face
+moves (points in brackets):
+
+| beside the frown pair at 156 | no rows | a row on each of the four shapes | the pair alone with its rows |
+|---|---|---|---|
+| nothing (read LF, face A) | 15.41 (798) | 4.72 | - |
+| eyeSquint pair at 100 | 15.40 (798) | 4.72 | 0.21 (8) |
+| mouthPress pair at 12 | 15.42 (799) | 4.80 | 0.77 (733) |
+| browDown pair at 231 | 15.41 (798) | 4.72 | moves 0 points |
+| noseSneer pair at 98 | 10.91 (798) | 13.96 | 6.12 (799) |
+
+- LH1 HELD: the noseSneer pair reads the greatest of the four.
+- LH2 HELD: 13.96, over 10.
+- With the noseSneer pair beside the frown pair, points over 30
+  degrees: 32 with no rows, 118 with rows.
+- So by file: of frame B12.13 100's shapes outside the jaw and the
+  visemes, it is the noseSneer pair standing with the frown pair
+  where the rows read a greater mean than no rows (13.96 against
+  10.91; face B 14.00 against 10.94). Why: NOT READ; no cause
+  supposed. Nothing MET.
+- Tally: 485 cells, 115 not held, 4 not judged.
