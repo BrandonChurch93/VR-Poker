@@ -1,0 +1,402 @@
+paths at bcbbbe7c that match: 340; read: the first 400 at most
+src/capture/api.ts: 997 lines, 0 match
+src/capture/emulated.ts: 132 lines, 0 match
+src/capture/fencegate.ts: 54 lines, 0 match
+src/capture/focus.ts: 264 lines, 0 match
+src/capture/gamescene.ts: 186 lines, 0 match
+src/capture/headset.ts: 90 lines, 0 match
+src/capture/meninfo.ts: 74 lines, 0 match
+src/capture/mouths.ts: 44 lines, 0 match
+src/capture/pagewords.ts: 50 lines, 0 match
+src/capture/plates.ts: 119 lines, 0 match
+src/capture/presets.ts: 138 lines, 0 match
+src/capture/reviewhand.ts: 123 lines, 0 match
+src/capture/take.ts: 82 lines, 0 match
+src/capture/testing/cigarscan.ts: 68 lines, 0 match
+src/capture/testing/drawwait.ts: 122 lines, 0 match
+src/capture/testing/handseconds.ts: 58 lines, 0 match
+src/capture/testing/looktick.ts: 95 lines, 0 match
+src/capture/testing/owncuts.ts: 45 lines, 0 match
+src/capture/testing/sirens.ts: 144 lines, 0 match
+src/capture/testing/stepmove.ts: 143 lines, 0 match
+src/capture/tierscenes.ts: 48 lines, 0 match
+src/capture/views.ts: 48 lines, 0 match
+src/capture/wordtimes.ts: 13 lines, 0 match
+src/capture/worldtake.ts: 335 lines, 0 match
+src/copy.ts: 197 lines, 0 match
+src/core/address.ts: 178 lines, 0 match
+src/core/config.ts: 29 lines, 0 match
+src/core/contexthold.ts: 110 lines, 0 match
+src/core/engine.ts: 110 lines, 0 match
+src/core/facts.d.ts: 12 lines, 0 match
+src/core/headset.ts: 172 lines, 0 match
+src/core/headsetgrade.ts: 86 lines, 0 match
+src/core/inputs.ts: 51 lines, 0 match
+src/core/instances.ts: 201 lines, 0 match
+src/core/packs.ts: 393 lines, 0 match
+src/core/parts.ts: 34 lines, 0 match
+src/core/prefetch.ts: 82 lines, 0 match
+src/core/random.ts: 98 lines, 0 match
+src/core/sampler.ts: 396 lines, 0 match
+src/core/sendonce.ts: 100 lines, 0 match
+src/core/standins/moves.ts: 110 lines, 0 match
+src/core/storage.ts: 49 lines, 0 match
+src/core/systems.ts: 86 lines, 0 match
+src/core/tick.ts: 65 lines, 0 match
+src/core/validate.ts: 210 lines, 0 match
+src/core/world.ts: 1137 lines, 0 match
+src/faces/body.ts: 147 lines, 0 match
+src/faces/face.ts: 455 lines, 0 match
+src/faces/glb.ts: 174 lines, 0 match
+src/faces/head.ts: 195 lines, 0 match
+src/faces/headcast.ts: 76 lines, 0 match
+src/faces/index.ts: 12 lines, 0 match
+src/faces/laugh-sound.ts: 235 lines, 0 match
+src/faces/lids.ts: 86 lines, 0 match
+src/faces/line.ts: 67 lines, 0 match
+src/faces/live.ts: 1221 lines, 0 match
+src/faces/names.ts: 158 lines, 0 match
+src/faces/performance.ts: 118 lines, 0 match
+src/faces/rest.ts: 23 lines, 0 match
+src/faces/step.ts: 96 lines, 0 match
+src/faces/store.ts: 320 lines, 0 match
+src/faces/strand-tile.ts: 94 lines, 0 match
+src/faces/types.ts: 181 lines, 0 match
+src/faces/viewer.page.ts: 140 lines, 0 match
+src/faces/viewer.ts: 392 lines, 1 match
+   336:        if (s.name.style.color !== color) s.name.style.color = color;
+src/faces/views.ts: 33 lines, 0 match
+src/game/cards.ts: 163 lines, 0 match
+src/game/events.ts: 653 lines, 0 match
+src/game/game.ts: 1352 lines, 0 match
+src/game/gaps.ts: 86 lines, 0 match
+src/game/men.ts: 233 lines, 0 match
+src/game/night.ts: 431 lines, 0 match
+src/game/numbers.ts: 105 lines, 0 match
+src/game/player.ts: 228 lines, 0 match
+src/game/referee.ts: 449 lines, 0 match
+src/game/system.ts: 137 lines, 0 match
+src/game/transcript.ts: 251 lines, 0 match
+src/hands/bare.ts: 90 lines, 0 match
+src/hands/bench.ts: 85 lines, 0 match
+src/hands/built.ts: 143 lines, 0 match
+src/hands/clay-pose.ts: 842 lines, 0 match
+src/hands/draw.ts: 206 lines, 0 match
+src/hands/fake-table.ts: 308 lines, 0 match
+src/hands/grips.ts: 547 lines, 0 match
+src/hands/index.ts: 27 lines, 0 match
+src/hands/math.ts: 125 lines, 0 match
+src/hands/moves.ts: 212 lines, 0 match
+src/hands/player-script.ts: 345 lines, 0 match
+src/hands/port.ts: 160 lines, 0 match
+src/hands/poses.ts: 290 lines, 0 match
+src/hands/reach.ts: 119 lines, 0 match
+src/hands/skeleton.ts: 392 lines, 0 match
+src/hands/sleeve.ts: 545 lines, 0 match
+src/hands/sources/controllers.ts: 53 lines, 0 match
+src/hands/sources/mouse.ts: 1868 lines, 0 match
+src/hands/sources/scripted.ts: 716 lines, 0 match
+src/hands/sources/tracked.ts: 113 lines, 0 match
+src/hands/state.ts: 218 lines, 0 match
+src/hands/system.ts: 873 lines, 0 match
+src/hands/table-port.ts: 414 lines, 0 match
+src/hands/tuning.ts: 64 lines, 0 match
+src/hands/watch-seat.ts: 90 lines, 0 match
+src/hands/watch.ts: 67 lines, 0 match
+src/main.ts: 486 lines, 0 match
+src/scenes/donnie/built/bench.page.ts: 134 lines, 0 match
+src/scenes/donnie/built/headdrawn.ts: 47 lines, 0 match
+src/scenes/donnie/built/index.ts: 107 lines, 0 match
+src/scenes/donnie/built/load.ts: 78 lines, 0 match
+src/scenes/donnie/built/man.ts: 732 lines, 0 match
+src/scenes/donnie/built/played.ts: 192 lines, 0 match
+src/scenes/donnie/built/props.ts: 535 lines, 1 match
+   337:    for (let i = 0; i < n; i++) rgba.set([mat.color.r, mat.color.g, mat.color.b, alpha], i * 4);
+src/scenes/donnie/built/shipped.ts: 21 lines, 0 match
+src/scenes/donnie/built/wear.ts: 94 lines, 0 match
+src/scenes/donnie/character.ts: 32 lines, 0 match
+src/scenes/donnie/index.ts: 25 lines, 0 match
+src/scenes/donnie/parts.ts: 68 lines, 0 match
+src/scenes/donnie/puppet/index.ts: 16 lines, 0 match
+src/scenes/men/breathact.ts: 156 lines, 0 match
+src/scenes/men/cigarnight.tool.ts: 533 lines, 0 match
+src/scenes/men/clipsteps.tool.ts: 195 lines, 0 match
+src/scenes/men/cutwalk.tool.ts: 130 lines, 0 match
+src/scenes/men/drawn.ts: 873 lines, 0 match
+src/scenes/men/facerow.ts: 39 lines, 0 match
+src/scenes/men/glassnight.tool.ts: 1650 lines, 0 match
+src/scenes/men/headsum.ts: 561 lines, 0 match
+src/scenes/men/headtable.tool.ts: 253 lines, 0 match
+src/scenes/men/headtravel.tool.ts: 269 lines, 0 match
+src/scenes/men/holds.tool.ts: 1070 lines, 0 match
+src/scenes/men/holds.ts: 338 lines, 0 match
+src/scenes/men/known.ts: 161 lines, 0 match
+src/scenes/men/latestep.ts: 154 lines, 0 match
+src/scenes/men/laughbeats.tool.ts: 121 lines, 0 match
+src/scenes/men/laughover.ts: 239 lines, 0 match
+src/scenes/men/laughs.ts: 223 lines, 0 match
+src/scenes/men/lookbound.ts: 57 lines, 0 match
+src/scenes/men/lookhold.ts: 150 lines, 0 match
+src/scenes/men/mix.ts: 95 lines, 0 match
+src/scenes/men/nightwrists.tool.ts: 207 lines, 0 match
+src/scenes/men/pushsteps.ts: 29 lines, 0 match
+src/scenes/men/reach.ts: 1050 lines, 0 match
+src/scenes/men/saidto.ts: 143 lines, 0 match
+src/scenes/men/sip.ts: 460 lines, 0 match
+src/scenes/men/siplooks.tool.ts: 219 lines, 0 match
+src/scenes/men/sipmix.tool.ts: 263 lines, 0 match
+src/scenes/men/sipyaw.tool.ts: 412 lines, 0 match
+src/scenes/phase0/scene.ts: 502 lines, 0 match
+src/scenes/phase0/sim.ts: 243 lines, 0 match
+src/scenes/room/build.ts: 335 lines, 3 match
+   298:        l.material.color.setHex(STAND_IN_COLOUR);
+   302:        l.material.color.copy(l.base).multiplyScalar(l.own(lampLevel, neonLevel));
+   308:      l.material.color.setRGB(tint.r + l.base.r * neonColour.r * pink, tint.g + l.base.g * neonColour.g * pink, tint.b + l.base.b * neonColour.b * pink);
+src/scenes/room/dartboard.ts: 265 lines, 0 match
+src/scenes/room/fan.ts: 955 lines, 9 match
+   9:// Every fan material drops `world.light.neon` (the only PointLight in src/world/lights.ts) so the
+   18: * Drops `world.light.neon` (the only `THREE.PointLight` in `src/world/lights.ts` line 88)
+   24:  "// M167 pt 4: drop world.light.neon (the only PointLight in lights.ts) on fan materials.\n#if 0",
+   577: * Out of the light map, drops `world.light.neon`, and goes strictly dark at `?lamp=0`.
+   582:  material.color.set("#b08977");
+   697: * without stepped ghost edges. Drops `world.light.neon` and goes strictly dark at `?lamp=0`.
+   707:  material.color.set("#9e7262");
+   888: * Drops `world.light.neon` and goes strictly dark at `?lamp=0`.
+   893:  material.color.set("#722b25");
+src/scenes/room/fit.ts: 142 lines, 0 match
+src/scenes/room/index.ts: 71 lines, 0 match
+src/scenes/room/lamp.ts: 365 lines, 1 match
+   187:// Suppress pointLights (eliminates unshadowed world.light.neon pink specular sliver on the right lip tip, M159 2i)
+src/scenes/room/layout.ts: 508 lines, 0 match
+src/scenes/room/room.ts: 574 lines, 0 match
+src/scenes/room/shapes.ts: 810 lines, 4 match
+   461:  // at `fan.hub` (no FAN_RENDER_SHIFT / FAN_ROTOR_SCALE). All three are live-lit, drop `world.light.neon`,
+   730:    bulbGlow.material.color.copy(flagged ? flagColour : bulbGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.lamp.bulbWhenOff, BULB_HDR_GAIN, lampLevel));
+   733:    tubeGlow.material.color.copy(flagged ? flagColour : tubeGlow.base).multiplyScalar(flagged ? 1 : mix(look.lightGroups.neon.tubeWhenOff, 1, neonLevel));
+   800:      if (l.isLight) {
+src/scenes/room/solids.ts: 134 lines, 0 match
+src/scenes/room/surfaces.ts: 3903 lines, 12 match
+   24:  material.color.set("#c8c0b5");
+   1021:  material.color.set("#685d5a");
+   1288:  material.color.set("#cca690");
+   1526:  material.color.set("#95818f");
+   1658:  material.color.set("#826764");
+   2087:  material.color.set("#cac3bc");
+   2312:  material.color.set("#5e6064");
+   2359: * specular wedge (x 820..876, y 151..168) from the live world.light.neon PointLight at ?lamp=0.
+   2389:  material.color.set("#8b5a6d");
+   2482:  material.color.set("#7c4a62");
+   2646:  material.color.set("#2c1824");
+   2766:  material.color.set("#442824");
+src/scenes/room/views.ts: 62 lines, 0 match
+src/scenes/sal/built/bench.page.ts: 236 lines, 0 match
+src/scenes/sal/built/built.tool.ts: 116 lines, 0 match
+src/scenes/sal/built/cap.tool.ts: 100 lines, 0 match
+src/scenes/sal/built/cap.ts: 397 lines, 0 match
+src/scenes/sal/built/handsteps.ts: 317 lines, 0 match
+src/scenes/sal/built/headdrawn.ts: 1109 lines, 0 match
+src/scenes/sal/built/headfit.ts: 370 lines, 0 match
+src/scenes/sal/built/headsteps.tool.ts: 410 lines, 0 match
+src/scenes/sal/built/index.ts: 112 lines, 0 match
+src/scenes/sal/built/load.ts: 61 lines, 0 match
+src/scenes/sal/built/man.ts: 2659 lines, 0 match
+src/scenes/sal/built/measure.ts: 56 lines, 0 match
+src/scenes/sal/built/moneyway.ts: 140 lines, 0 match
+src/scenes/sal/built/places.tool.ts: 203 lines, 0 match
+src/scenes/sal/built/plan.ts: 608 lines, 0 match
+src/scenes/sal/built/played.tool.ts: 261 lines, 0 match
+src/scenes/sal/built/played.ts: 206 lines, 0 match
+src/scenes/sal/built/posedcheck.ts: 38 lines, 0 match
+src/scenes/sal/built/roughcull.ts: 190 lines, 0 match
+src/scenes/sal/built/serve.ts: 2671 lines, 0 match
+src/scenes/sal/built/shipped.ts: 11 lines, 0 match
+src/scenes/sal/built/sip.ts: 1645 lines, 0 match
+src/scenes/sal/built/steptalk.ts: 66 lines, 0 match
+src/scenes/sal/built/table.ts: 254 lines, 0 match
+src/scenes/sal/built/takeoff.ts: 548 lines, 0 match
+src/scenes/sal/built/testing.ts: 79 lines, 0 match
+src/scenes/sal/built/wear.ts: 111 lines, 0 match
+src/scenes/sal/built/wrist.ts: 227 lines, 0 match
+src/scenes/sal/character.ts: 27 lines, 0 match
+src/scenes/sal/index.ts: 51 lines, 0 match
+src/scenes/sal/parts.ts: 62 lines, 0 match
+src/scenes/sal/picture.ts: 4 lines, 0 match
+src/scenes/sal/puppet/actions.ts: 788 lines, 0 match
+src/scenes/sal/puppet/api.ts: 149 lines, 0 match
+src/scenes/sal/puppet/character.ts: 104 lines, 0 match
+src/scenes/sal/puppet/draw.ts: 191 lines, 0 match
+src/scenes/sal/puppet/drawnhead.ts: 251 lines, 0 match
+src/scenes/sal/puppet/limit.ts: 66 lines, 0 match
+src/scenes/sal/puppet/night.ts: 95 lines, 0 match
+src/scenes/sal/puppet/picture.ts: 51 lines, 0 match
+src/scenes/sal/puppet/pose.ts: 694 lines, 0 match
+src/scenes/sal/puppet/respond.ts: 118 lines, 0 match
+src/scenes/sal/puppet/rest.ts: 65 lines, 0 match
+src/scenes/sal/puppet/rowseconds.ts: 157 lines, 0 match
+src/scenes/sal/puppet/system.ts: 1010 lines, 0 match
+src/scenes/sal/puppet/vec.ts: 25 lines, 0 match
+src/scenes/table/ahead.ts: 77 lines, 0 match
+src/scenes/table/bought.ts: 464 lines, 0 match
+src/scenes/table/card-atlas.ts: 293 lines, 0 match
+src/scenes/table/cards.ts: 1396 lines, 0 match
+src/scenes/table/draw.ts: 2169 lines, 0 match
+src/scenes/table/farcast.ts: 313 lines, 0 match
+src/scenes/table/glass.ts: 135 lines, 0 match
+src/scenes/table/handsteps.ts: 482 lines, 0 match
+src/scenes/table/hyp.ts: 97 lines, 0 match
+src/scenes/table/index.ts: 450 lines, 0 match
+src/scenes/table/kinds.ts: 202 lines, 0 match
+src/scenes/table/landing.ts: 1254 lines, 0 match
+src/scenes/table/layout.ts: 454 lines, 0 match
+src/scenes/table/letgo.ts: 2781 lines, 0 match
+src/scenes/table/level.ts: 148 lines, 0 match
+src/scenes/table/money.ts: 316 lines, 0 match
+src/scenes/table/moneydrop.ts: 38 lines, 0 match
+src/scenes/table/onmove.ts: 177 lines, 0 match
+src/scenes/table/peanut.ts: 145 lines, 0 match
+src/scenes/table/queries.ts: 946 lines, 0 match
+src/scenes/table/serve-list.ts: 201 lines, 0 match
+src/scenes/table/setup.ts: 77 lines, 0 match
+src/scenes/table/takeoff.ts: 272 lines, 0 match
+src/scenes/table/things.ts: 2844 lines, 0 match
+src/scenes/table/warm.ts: 134 lines, 0 match
+src/scenes/vince/built/headdrawn.ts: 36 lines, 0 match
+src/scenes/vince/built/index.ts: 100 lines, 0 match
+src/scenes/vince/built/load.ts: 70 lines, 0 match
+src/scenes/vince/built/man.ts: 735 lines, 0 match
+src/scenes/vince/built/played.ts: 207 lines, 0 match
+src/scenes/vince/built/shipped.ts: 15 lines, 0 match
+src/scenes/vince/built/testing.ts: 52 lines, 0 match
+src/scenes/vince/built/wear.ts: 100 lines, 0 match
+src/scenes/vince/character.ts: 30 lines, 0 match
+src/scenes/vince/index.ts: 25 lines, 0 match
+src/scenes/vince/parts.ts: 67 lines, 0 match
+src/scenes/vince/puppet/index.ts: 12 lines, 0 match
+src/scenes/vince/puppet/props.ts: 366 lines, 0 match
+src/shop/buying.ts: 720 lines, 0 match
+src/shop/cap.ts: 167 lines, 0 match
+src/shop/card.ts: 845 lines, 0 match
+src/shop/cardhands.ts: 368 lines, 0 match
+src/shop/catalog.ts: 180 lines, 0 match
+src/shop/comeback.ts: 336 lines, 0 match
+src/shop/dartlay.ts: 46 lines, 0 match
+src/shop/draw3d.ts: 2787 lines, 0 match
+src/shop/engine.ts: 1378 lines, 0 match
+src/shop/flare.ts: 123 lines, 0 match
+src/shop/flare3d.ts: 358 lines, 1 match
+   230:    glareMaterial.color.setRGB(r, g, b);
+src/shop/gags.ts: 298 lines, 0 match
+src/shop/hears.ts: 757 lines, 0 match
+src/shop/index.ts: 12 lines, 0 match
+src/shop/items.ts: 783 lines, 0 match
+src/shop/memory.ts: 307 lines, 0 match
+src/shop/menu.ts: 301 lines, 0 match
+src/shop/pieces3d.ts: 362 lines, 0 match
+src/shop/plate.ts: 61 lines, 0 match
+src/shop/props3d.ts: 1099 lines, 0 match
+src/shop/roughthing.ts: 933 lines, 3 match
+   288:      colour[i * 3] = (mat.color.r * (had ? had.getX(i) : 1)) / div[0];
+   289:      colour[i * 3 + 1] = (mat.color.g * (had ? had.getY(i) : 1)) / div[1];
+   290:      colour[i * 3 + 2] = (mat.color.b * (had ? had.getZ(i) : 1)) / div[2];
+src/shop/system.ts: 755 lines, 0 match
+src/shop/takeoff.ts: 286 lines, 0 match
+src/shop/temper.ts: 388 lines, 0 match
+src/shop/things.ts: 168 lines, 0 match
+src/shop/touch.ts: 374 lines, 0 match
+src/shop/type.ts: 22 lines, 0 match
+src/shop/typeface.ts: 64 lines, 0 match
+src/sound/audio-types.ts: 111 lines, 0 match
+src/sound/book.ts: 114 lines, 0 match
+src/sound/deal.ts: 230 lines, 0 match
+src/sound/index.ts: 285 lines, 0 match
+src/sound/levels.ts: 193 lines, 0 match
+src/sound/limiter.ts: 204 lines, 0 match
+src/sound/loader.ts: 691 lines, 0 match
+src/sound/log.ts: 216 lines, 0 match
+src/sound/manifest.ts: 236 lines, 0 match
+src/sound/peanut.ts: 42 lines, 0 match
+src/sound/places.ts: 59 lines, 0 match
+src/sound/player.ts: 910 lines, 0 match
+src/sound/radio.ts: 66 lines, 0 match
+src/sound/room.ts: 384 lines, 0 match
+src/sound/system.ts: 300 lines, 0 match
+src/sound/testing/fake-audio.ts: 303 lines, 0 match
+src/sound/testing/listread.ts: 124 lines, 0 match
+src/sound/testing/night.ts: 143 lines, 0 match
+src/sound/testing/offline.ts: 778 lines, 0 match
+src/sound/testing/room-measures.ts: 252 lines, 0 match
+src/sound/tuning.ts: 149 lines, 0 match
+src/talk/adapter.ts: 250 lines, 0 match
+src/talk/bench.ts: 107 lines, 0 match
+src/talk/captions.ts: 346 lines, 0 match
+src/talk/check.ts: 136 lines, 0 match
+src/talk/conditions.ts: 65 lines, 0 match
+src/talk/data.ts: 78 lines, 0 match
+src/talk/engine.ts: 1572 lines, 0 match
+src/talk/facts.ts: 236 lines, 0 match
+src/talk/hook.ts: 8 lines, 0 match
+src/talk/ids.ts: 9 lines, 0 match
+src/talk/index.ts: 9 lines, 0 match
+src/talk/list.ts: 121 lines, 0 match
+src/talk/madeplay.ts: 182 lines, 0 match
+src/talk/paper-night.ts: 274 lines, 0 match
+src/talk/repeats.ts: 222 lines, 0 match
+src/talk/system.ts: 275 lines, 0 match
+src/talk/triggers.ts: 557 lines, 0 match
+src/talk/tuning.ts: 52 lines, 0 match
+src/talk/write-list.ts: 13 lines, 0 match
+src/talk/write-repeats.ts: 34 lines, 0 match
+src/ui/boot.ts: 51 lines, 0 match
+src/ui/cards.ts: 1153 lines, 0 match
+src/ui/faceview.ts: 92 lines, 0 match
+src/ui/help.ts: 50 lines, 0 match
+src/ui/index.ts: 35 lines, 0 match
+src/ui/lettering/glyphs.ts: 199 lines, 0 match
+src/ui/lettering/lettering.ts: 468 lines, 0 match
+src/ui/page/button-decode.ts: 78 lines, 0 match
+src/ui/page/meter.ts: 89 lines, 0 match
+src/ui/page/page.ts: 399 lines, 0 match
+src/ui/page/still.ts: 48 lines, 0 match
+src/ui/placer.ts: 1520 lines, 0 match
+src/ui/portraits-defer.ts: 176 lines, 0 match
+src/ui/portraits.ts: 597 lines, 0 match
+src/ui/roughbatch.ts: 851 lines, 0 match
+src/ui/system.ts: 1758 lines, 0 match
+src/ui/tuning.ts: 93 lines, 0 match
+src/ui/watch3d.ts: 219 lines, 0 match
+src/ui/words3d.harness.ts: 218 lines, 0 match
+src/ui/words3d.ts: 676 lines, 1 match
+   420:        if ((o as THREE.SpotLight).isSpotLight || (o as THREE.PointLight).isPointLight) {
+src/world/baked.ts: 271 lines, 0 match
+src/world/bench.ts: 124 lines, 1 match
+   107:          clay.color.set(0xffffff);
+src/world/index.ts: 53 lines, 0 match
+src/world/lights.ts: 1816 lines, 43 match
+   396:  if (fragmentShader.includes("/* world.lights:eyePoint */")) return fragmentShader;
+   523:    "      wEyeLight.color = uEyeBulbColor;",
+   548:  return injectBlockOnce(withPars, EYE_END_ANCHOR, "world.lights:eyePoint", mirror.replace(`${EYE_END_ANCHOR}\n`, ""));
+   904:  group.name = "world.lights";
+   907:  lamp.name = "world.light.lamp";
+   917:  wide.name = "world.light.lamp-wide";
+   950:      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
+   951:      fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
+   954:      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
+   955:      fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
+   958:      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
+   959:      fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
+   963:  neon.name = "world.light.neon";
+   966:  flare.name = "world.light.flare";
+   968:  fill.name = "world.light.fill";
+   970:  bounce.name = "world.light.lamp-bounce";
+   1184:              vs = injectBlockOnce(vs, "#include <begin_vertex>", "world.lights:handFillV", "vHandPart = _part;");
+   1188:                "world.lights:handFillWP",
+   1201:                "world.lights:handFillMap",
+   1213:                "world.lights:handFillLight",
+   1237:                "world.lights:handCuffWP",
+   1249:                "world.lights:handCuffMap",
+   1257:                "world.lights:handCuffLight",
+   1275:                  "world.lights:handSkinWP",
+   1288:                  "world.lights:handSkinMap",
+   1297:                "world.lights:handSkinLight",
+   1387:              "world.lights:headSkinV",
+lines left out: 20 of 420; paths not read: 0

@@ -1,0 +1,25 @@
+c129 words and forecast, the second mouth's builder, on B6624 (3). Pushed before the draw. The clock is in the push's line.
+WHAT: one film page draw on bcbbbe7c with the base film (sha 1b847a62), in a scratch copy of my page test alone (c129.build.py).
+One trace still: the stored normal, the lamp world.light.man-fill-donnie with its colour set to black on the page, put back in a finally.
+The colour way keeps the count and the order of the lamps. One process, one still, inside the row's 480 s. The lamps' file is read only.
+BY FILE, before the draw: lights.ts at bcbbbe7c writes no lamp's colour after its make (c118, 9 lines match, none on a lamp).
+  The rest of src is read by c122.sh; its print is c122b.out, pushed with these words. If a line writes a lamp's colour each sample, I do not run.
+THE GUARD: the colour, the strength and "shown" read right after the still; the px of the whole still that differ. 0 px: no answer, the trace is closed.
+FORECAST, which boxes change and by how many px:
+Q1. The guard: colour 0 0 0 right after the still; strength 1.88; shown true; put back, stands as it was.
+Q2. The whole still: 20,000 px or more differ (the lamp lights his chin, neck and chest by its aim).
+Q3. The mouth's box (320 x 218, 69,760 px): 10,000 px or more differ; its mean Lum falls by 2 or more.
+Q4. Row 1's block (5,412 px): 1,000 px or more differ; its mean Lum falls by 0.5 to 6.
+Q5. The lip's top band and the lip's box (rows 7 and 8): every px differs; the box's mean Lum falls by 5 or more, the band's by 3 or more.
+    Row 8's number (band over box, 1.064 as lit) rises with the lamp off: the box stands nearer the lamp's aim than the band.
+Q6. The +x end's 7 px: K1 stands as I wrote it: WAY B, 5 or more fall by 8 Lum or more. My sum says WAY A (each within 3 Lum).
+    WAY A: the lamp does not reach them; the fall on turned lies in the shader's terms that read the normal, or in shadow.
+    WAY B: the lamp reaches them; my cone read is off; the fall on turned is this lamp's light lost by the turn.
+Q7. The low end's 19 px: the mean falls by 3 Lum or more (K2 as written).
+Q8. Row 1 by the rule on the still: 33 dark px or more in 15 columns or more (K3 as written).
+Q9. The outline of my upper row (rows 5, 9, 13) is not read by this still. The upper teeth's mean Lum over the outline (row 7's
+    other term, 170 as lit) falls by 1 to 6.
+Q10. The run: 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15; no time-out; row 1 takes 420 to 450 s; the draw 630 to 670 s.
+READ: c129r.py <page_c129.film.log> <page_c124.film.log> <page_c115.film.log> <limit>, pushed before its run.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+BY FILE, read at 5:33:27 PM (clock read): c122.sh over all 340 .ts paths of src at bcbbbe7c, 0 not read; the lines that match stand on materials' colours, names, shader text and one dispose; none writes a lamp's colour. 20 lines of lights.ts's 43 were left out of the print by its limit. src/ui/words3d.ts line 420 names spot lights; what it does there I did not read. The guard reads the colour right after the still.
