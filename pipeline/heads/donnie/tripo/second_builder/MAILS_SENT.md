@@ -1295,3 +1295,5 @@ Rough, seat's own view, 1920x1080, scratch against standing, px over 8 in Lum: 1
 Attached, tick 21659: standing, scratch, map. Items 259, 260.
 Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 12:49 PM MT Dec 12: both mails on B7157 (3), (4) to /root (1 of 2 low, 2 of 2 high with three pictures: the standing and scratch stills of rough seed 2 tick 21659 at 1430x804, and the map at 1920x1080), delivered. The tip named in mail 1 (32ad814b9) is the tip before the mails' words were committed.

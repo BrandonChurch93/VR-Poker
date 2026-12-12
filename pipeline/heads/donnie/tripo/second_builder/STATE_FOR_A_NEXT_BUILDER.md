@@ -4380,3 +4380,7 @@ Item 259 (both papers). Make 12:41:55 PM, exit 0 twice: scratch rough 01dfdc85, 
 ## My holding on B7157 (4), on paper, 12:45 PM MT Dec 12 (B7157 (4); item 260)
 
 Item 260 (both papers). (i) Seen at the seat's size on the rough by sum and by my eye; film NOT READ. (ii) I would NOT offer the make as it stands: blotchier by my eye, rows of length 3.424 and 5.271 fitted to one face, the rest not read. (iii) Checks to read again: his shapes.test.mjs line 242 (would turn red) and lines 1480 to 1492 with shape_normals_at_the_laugh_and_the_blink.json; the bytes rows; px rows and stills. Nothing MET.
+
+## End of the turn on B7157, 12:49 PM MT Dec 12
+
+Both mails on B7157 (3), (4) are sent (MAILS_SENT.md). By pgrep (0 lines) nothing runs; free on / 2831 MB; the join's tree /tmp/w/j3 stands at 0743e0b4e with 0 lines of git status. The ONE make and the ONE start of B7157 (3) are SPENT; the film tier is NOT DRAWN (the red of item 259). Items 259 and 260 bear the clock at which their bodies were begun (12:45 PM); they were pushed at 12:47 PM. The scratch pair and the six rough stills stay under /tmp/b7157, not committed. I stop until a ruling; no mail is promised. A next start needs a ruling that names it. Nothing MET.
