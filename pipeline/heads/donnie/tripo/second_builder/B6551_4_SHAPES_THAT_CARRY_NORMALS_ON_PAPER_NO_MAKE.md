@@ -1827,3 +1827,53 @@ Forecast:
   and y, over 90 in 100 stand over 5 mm behind the foremost one.
 - W5: the skin triangles with all three points not kept number
   under 2,937.
+
+## Where the dropped skin points rest: the read (5:08 PM MT). W2, W4 FELL; W1, W3, W5 held
+
+A READ THAT TAKES IN A FITTED FILE: it calls nothing MET. By
+file, no make, no fit run. Reader at dc7e5816a, committed with
+its forecast before the run; record b6437/b6600_skin_points_
+the_fitted_film_2da45963_does_not_keep_by_where_they_rest_film_
+ecafd11e.json. Film ecafd11e NOT FITTED beside scratch fitted
+2da45963. Read against his records in one thing only: the
+words "hung on the old inside" stand in his dark_twin_trial_
+rough_tw1_not_landed.json (first committed dbf9bb72b, before
+2c1ff4ebe); where the film's dropped points rest none of his
+says.
+- W1 held: 566 skin points not kept; 169 in the lips' box (x,
+  y), 397 outside it.
+- W2 FELL: I forecast over half of the 397 behind z = -5 mm.
+  By the bands of z, of the 397: 91 at -20 to 0, 58 at 0 to 20,
+  248 at 20 to 40. At most 91 are behind -5.
+- W3 held: none rests above y = -40 mm; the 566 lie in x -48.3
+  to 43.1, y -124.4 to -40.1, z -17.3 to 33.4 mm.
+- W4 FELL: all 566 have a kept skin point within 3 mm in x and
+  y; 421 (74.4 in 100) stand over 5 mm behind the foremost one;
+  I forecast over 90 in 100. 565 of 566 stand over 1 mm behind
+  it, 1 within 1 mm, none before it; the middle one 7.19 mm
+  behind.
+- W5 held: 462 skin triangles have all three points not kept;
+  462 have any. So no skin triangle loses some of its points
+  and keeps others: they go as whole triangles.
+- by y, of the 397 outside the lips' box: 37 at -140 to -120,
+  106 at -120 to -100, 157 at -80 to -60, 97 at -60 to -40.
+- inside the fit's own mouth box (x, y, z): 238 of 566; outside
+  it 328.
+- the fit's report, by the reader: trianglesTakenOut 5,535, the
+  lining by rows 2,598, shells of skin that hung on the old
+  inside 28, the largest 2,833, 2,937 triangles in all.
+What it says, by file: the 566 are points of triangles that own
+texels and rest BEHIND the kept skin (565 of 566 by over 1 mm),
+from under the chin's height to the nose's height; they go as
+whole triangles. The fit's report names what it takes beside
+the lining "shells of skin that hung on the old inside". That
+these 462 triangles are among those 2,937 is NOT READ: the fit
+writes no list of rows, and I do not run it.
+What it bears on: the 575 shape-normal rows of the lips' box
+that stand on points not kept (read of 4:53 PM) stand on such
+points behind the skin.
+Limits: "behind" is by z against the foremost kept point within
+3 mm in x and y, not by a draw; a point behind the skin may yet
+be seen through an open mouth. Nothing made, fitted, named,
+offered or laid.
+Forecasts in all: 201 cells, 58 not held, 2 not judged.

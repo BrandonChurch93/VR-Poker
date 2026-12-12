@@ -439,6 +439,17 @@ points to a block at its foot. Nothing is built.
     withheld where the fit moved the rest. Not read against his
     records: none of his sums it. EK1 to EK5 held. Forecasts 194
     cells, 56 not held, 2 not judged.
+78. Added 5:08 PM MT, A READ THAT TAKES IN A FITTED FILE, calls nothing
+    MET; by file, no make, no fit run (reader dc7e5816a): the
+    566 skin points of film ecafd11e that scratch fitted
+    2da45963 does not keep rest behind the kept skin (565 of 566
+    by over 1 mm in z; the middle one 7.19 mm), y -124.4 to
+    -40.1 mm; 169 in the lips' box, 397 outside; 462 skin
+    triangles go whole, none in part. The fit's report names 28
+    "shells of skin that hung on the old inside", 2,937
+    triangles. His records hold the words, not where the film's
+    points rest. W2, W4 fell. Forecasts 201 cells, 58 not held,
+    2 not judged. B6600 answered by the 5:05 PM mail.
 
 ## The 169 rows red by value on the standing folder
 

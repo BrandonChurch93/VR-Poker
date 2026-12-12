@@ -2042,3 +2042,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   kept 140 / 89 / 95 and 130 / 93 / 108. EK1 to EK5 held. One
   page item 77. Forecasts 194 cells, 56 not held, 2 not judged.
   Nothing built. Mail due 5:10 PM.
+- 5:08 PM MT Dec 11: B6600 came 5:02 PM (the 202: stop at 5:10; the
+  size bar in three lines; the film's shape normals in two;
+  "the lead rules from that mail alone"). Answered by the 5:05
+  PM mail (148 words, in MAILS_SENT.md). Then reader dc7e5816a:
+  the 566 dropped skin points of the film rest behind the kept
+  skin (565 of 566 by over 1 mm), 462 whole skin triangles.
+  W2, W4 fell. One page item 78. Forecasts 201 cells, 58 not
+  held, 2 not judged. Nothing built. Next mail 5:35 PM. Owed by
+  the lead: a ruling on the size bar and on the film's shape
+  normals (B6600 (3)); B6580 (3).

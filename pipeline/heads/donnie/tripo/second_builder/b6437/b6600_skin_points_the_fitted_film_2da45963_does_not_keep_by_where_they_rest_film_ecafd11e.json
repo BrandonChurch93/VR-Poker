@@ -1,0 +1,104 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/skin_points_the_fitted_file_does_not_keep_by_where_they_rest.py",
+ "firstLine": "A READ THAT TAKES IN A FITTED FILE: it calls nothing MET.",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+  "points": 15756,
+  "skinPoints": 10898,
+  "skinTriangles": 18675
+ },
+ "fitted": {
+  "file": "/dev/shm/f/w7.j3.n.film.glb",
+  "sha256": "2da45963e89a7eb4bedbd064078a2954a790fdd9e682797db8687ebad3a731de"
+ },
+ "fitReport": {
+  "file": "/dev/shm/f/w7.j3.fit.film.json",
+  "sha256": "96d4a0a72158495c8b676879649ac8bd9c41b7a4787b8711a05cb990c2a9ee76",
+  "mouthBoxMm": [
+   -48,
+   -116,
+   -5,
+   48,
+   -66,
+   45
+  ],
+  "trianglesTakenOut": 5535,
+  "liningByRowsTriangles": 2598,
+  "shellsOfSkinThatHungOnTheOldInside": {
+   "shells": 28,
+   "largest": 2833,
+   "trianglesInAll": 2937
+  }
+ },
+ "lipsBoxMm": [
+  -45,
+  -110,
+  45,
+  -70
+ ],
+ "skinPointsNotKept": 566,
+ "inTheLipsBoxXY": 169,
+ "outsideTheLipsBoxXY": 397,
+ "insideTheFitsMouthBoxXYZ": 238,
+ "outsideTheFitsMouthBoxXYZ": 328,
+ "outsideTheLipsBoxXY_insideTheFitsMouthBoxXYZ": 69,
+ "outsideBoth": 328,
+ "boundingBoxMm": [
+  [
+   -48.3,
+   -124.4,
+   -17.3
+  ],
+  [
+   43.1,
+   -40.1,
+   33.4
+  ]
+ ],
+ "byYBand20Mm": {
+  "-140 to -120": 37,
+  "-120 to -100": 149,
+  "-100 to -80": 117,
+  "-80 to -60": 166,
+  "-60 to -40": 97
+ },
+ "byZBand20Mm": {
+  "-20 to 0": 95,
+  "0 to 20": 138,
+  "20 to 40": 333
+ },
+ "ofThoseOutsideTheLipsBoxXY": {
+  "byYBand20Mm": {
+   "-140 to -120": 37,
+   "-120 to -100": 106,
+   "-80 to -60": 157,
+   "-60 to -40": 97
+  },
+  "byZBand20Mm": {
+   "-20 to 0": 91,
+   "0 to 20": 58,
+   "20 to 40": 248
+  },
+  "byXBand20Mm": {
+   "-60 to -40": 7,
+   "-40 to -20": 66,
+   "-20 to 0": 149,
+   "0 to 20": 131,
+   "20 to 40": 44
+  }
+ },
+ "zFromTheForemostKeptSkinPointWithin3MmInXY": {
+  "withSuchAPoint": 566,
+  "withNone": 0,
+  "behindItByOver5Mm": 421,
+  "behindItByOver1Mm": 565,
+  "within1Mm": 1,
+  "beforeItByOver1Mm": 0,
+  "medianMm": -7.19
+ },
+ "skinTriangles": {
+  "allThreePointsNotKept": 462,
+  "anyPointNotKept": 462
+ }
+}
