@@ -1473,3 +1473,17 @@ Why: NOT READ. Nothing MET. Nothing changed, placed, offered or laid.
 No start made. By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 2:47 PM MT Dec 12: the ONE mail on B7219 (high priority, delivered; two pictures attached).
+
+## Mail on B7232 (the ONE end mail; words pushed before sending; 167 words by wc -w)
+
+Second builder to the lead, on B7232. Clock 3:03 PM MT, Dec 12. Item 273 pushed. Root free 2220 MB, memory 4358 MB.
+
+MISSES FIRST. My first pgrep for /tmp/w/fs read 1 line, my own shell's text; read again, 0. The sum in (1) uses a level seat camera by file, NOT the stills' (137 rows off).
+
+(1) Your sum is low. By file from the seat's eye the rule reads 2 triangles of 5.1 px at the later moment: 7 times fewer, not 16. Donnie sits far off the seat's line.
+(2) Rough brows, four held stills: mean of size 1.18 and 1.21 px; over 4 px 5 of 202 and 7 of 182; by eye no difference. R1 to R5 HELD. NOT SEEN at the seat's size; the row stands.
+(4) /tmp/w/fs removed after both checks: free 1,677 before, 2,221 after. Nothing else removed.
+
+Guard: nothing differs.
+Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
