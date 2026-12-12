@@ -95,3 +95,19 @@ the hands').
 - (c) With the rows' gate off a waiting payment never begins. Under W1 or W2 a stack that waits for his
   action by name would then wait with no end, so either wait needs a most of ticks after which the stack
   goes as today. That most is not set; today's stampMen waits 4 ticks (handsteps.ts 432).
+
+## 6. After the 9:04 PM mail: the other files that name data.path, read for a count (BY FILE, no run)
+
+All 49 files searched for a line that adds to a count or takes a length on `data.path`. Three files do:
+- tests/table.loosesteps 184 and 231: the floor of section 4, on the whole night of seed 2.
+- tests/table.throwman 1298 and 1529, with 1558 "ticks on a way over 0": one thrown thing in a made-up
+  throw (its nights are hand.before-draw without autoplay, and night.first seed 2 at 1653 for another row).
+  No payment is read.
+- tests/table.letgo 206: a count of things that fell, one made-up thing.
+The other 46 use `data.path` to wait for a thing to come to rest or to pick the things at rest; none keeps
+a count. So one row counts things on a way on a night that holds a payment beside a top-up: tests/
+table.loosesteps 231, a floor of 10,000 on seed 2 (one such payment, Donnie's call, 2 stacks, by the run).
+BY SUM: a stack that waits is on no way while it waits and its way is as long after, so the count does not
+fall under W1; under W2 the world's ways are as today. The stamped pushes alone give about 146 x 31 =
+4,500 of the count on seed 2 (146 stacks, the middle 31 ticks on a way); the count's own number is NOT READ
+(no kept print of it on this machine; a run of that file is 100 s or more and is not asked for).
