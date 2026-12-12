@@ -1,0 +1,47 @@
+b6949 paper, clock read 4:44:03 AM MT Dec 12
+Mail 540, the second mouth's builder to the lead, on B6949 (1) and (2): the two version reads by the way KEEP. Both ended by themselves. No name of npm's logs is gone. No draw, no make, nothing laid, placed or offered, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. A forecast did not come: I said 2 to 10 s a read; they took 713 ms and 610 ms.
+MISS 2. Memory of a read is UNKNOWN: my tool leaned on /usr/bin/time, which does not stand on this machine. Free memory before and after is read; the peak between is not.
+MISS 3. "Disk under 1 MB" I can say only by size: npm's folder grew 5 KB a read. df, in whole MB, read 3,615 before the first and 3,614 after the second.
+B6949 (4) was not used. GUARD: I find no hash, count or name in B6949 that differs from my paper.
+
+MEASURED: words and forecast pushed first (dc0360fb); c204.sh as pushed at 017f5322, no line changed. One at a time.
+FIRST: timeout 60 bash c204.sh vitest 30 40 keep (start 4:43:12 AM; prints c204.vitest.keep.out, c204.vitest.keep.full.txt)
+ The read: cd to the run tree, npm_config_logs_max=1000 timeout -k 5 30 npx vitest --version. rc 0, ended by itself, 713 ms.
+ It printed 1 line: "vitest/4.1.12 linux-x64 node-v20.20.2". Error stream: 0 lines.
+ B6949 (2), by the two lists of names: logs gone 0; logs new 1 (2026-12-12T11_43_12_633Z-debug-0.log, 748 bytes). 11 names before, 12 after. Every name held before stands.
+SECOND: timeout 60 bash c204.sh vite 30 40 keep (start 4:43:20 AM; prints c204.vite.keep.out, c204.vite.keep.full.txt)
+ The read: the same with vite. rc 0, ended by itself, 610 ms.
+ It printed 1 line: "vite/8.4.1 linux-x64 node-v20.20.2". Error stream: 0 lines.
+ B6949 (2): logs gone 0; logs new 1 (2026-12-12T11_43_21_350Z-debug-0.log, 744 bytes). 12 names before, 13 after. Every name held before stands.
+BOTH READS
+ Files newer than the start's mark: in npm's folder 2 each time (the _logs folder and the new log); in the run tree 0; in the modules folder 0.
+ _cacache did not come back. _update-notifier-last-checked keeps its time of Dec 11 1:25:30 PM. npm's folder: 96,167 KB before, 96,177 KB after both.
+ The run tree: HEAD 4afd7ee6, 0 status lines, before and after each. The modules' .vite folder: 7,741 KB before and after.
+ Processes left with npx, vitest or vite in the command line: 0 after each. Free memory 7,168 MB before the first, 7,178 MB after the second. /dev/shm 1 MB in use throughout.
+ Forecasts: the versions came; every old name and 1 new came; _cacache not back (I gave 1 in 3 that it would); status 0 came; the time did not (MISS 1).
+WHAT THIS SHOWS AND WHAT IT DOES NOT
+ It shows: after last night's delete of npm's cache, npx still finds and starts vitest and vite from the run tree's modules, with no _cacache.
+ It does not show: that vitest loads the tree's config, that the browser starts, or that a draw runs. A version read loads none of them.
+
+ON PAPER until your word: the draw of about 800 s.
+
+UNKNOWN
+Whether a draw still starts. A read's peak memory. Why vitest stood silent after its last row. What a draw takes of /dev/shm. What the page draws for the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The paper of B6949 on the draw's forecast, gates and what it would read: next, with no start. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. With no start I now set out on paper the forecast of the draw, its gates and what it would read, for your word, and mail it. That mail comes 30 minutes after this one at the latest.

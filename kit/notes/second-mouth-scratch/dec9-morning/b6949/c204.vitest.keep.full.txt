@@ -1,0 +1,32 @@
+c204 vitest, way keep, bound 30 s. npm 10.8.2; environment names with npm_config, NPM_CONFIG or NO_UPDATE_NOTIFIER now: 0
+NPM'S OWN RULE ON ITS LOGS, by file /usr/local/lib/node_modules/npm/lib/utils/log-file.js (261 lines, sha256 31f369934a85):
+   72: if (this.#logsMax > 0) {
+   235: const toDelete = logFiles.length - this.#logsMax
+   236: 
+   237: if (toDelete <= 0) {
+   243: for (const file of logFiles.slice(0, toDelete)) {
+   245: await fs.rm(file, { force: true })
+   logs-max by npm's own list (definitions.js): 1251- default: 10,
+   old logs there now: 11. RECKONED by that rule: a start with logs-max 10 (asis) takes away 1 of the oldest and writes 1; with logs-max 1000 (keep) it takes away 0 and writes 1; with logs-max 0 it takes away all 11 and writes none.
+   THE STATE at 4:43:12 AM: root 3615 MB free; memory 7168 MB free; /dev/shm 1 MB in use
+      /home/user/.npm holds: _logs _npx _prebuilds _update-notifier-last-checked ; in all 96167 KB; _cacache not there
+      _logs: 11 files; first by name 2026-12-12T02_39_07_879Z-debug-0.log; last by name 2026-12-12T06_31_57_931Z-debug-0.log
+      _update-notifier-last-checked, the file's own time: Dec 11 1:25:30 PM
+      /tmp/wtJ: HEAD 4afd7ee6; status lines 0; /tmp/wt26/node_modules/.vite 7741 KB
+THE READ: (cd /tmp/wtJ && npm_config_logs_max=1000 timeout -k 5 30 npx vitest --version): rc 0, ended by itself; wall 713 ms
+   it printed (1 lines): vitest/4.1.12 linux-x64 node-v20.20.2|
+   on its error stream (0 lines): 
+   largest memory of one process, by /usr/bin/time: UNKNOWN (no /usr/bin/time here or no print of it)
+   processes left with npx-cli, .bin/vitest or .bin/vite in the command line: 0
+   THE STATE AFTER at 4:43:13 AM: root 3615 MB free; memory 7171 MB free; /dev/shm 1 MB in use
+      /home/user/.npm holds: _logs _npx _prebuilds _update-notifier-last-checked ; in all 96172 KB; _cacache not there
+      _logs: 12 files; first by name 2026-12-12T02_39_07_879Z-debug-0.log; last by name 2026-12-12T11_43_12_633Z-debug-0.log
+      _update-notifier-last-checked, the file's own time: Dec 11 1:25:30 PM
+      /tmp/wtJ: HEAD 4afd7ee6; status lines 0; /tmp/wt26/node_modules/.vite 7741 KB
+WHAT CHANGED: logs gone 0: 
+   logs new 1: 2026-12-12T11_43_12_633Z-debug-0.log (748 bytes) 
+   files newer than the start's mark: under /home/user/.npm 2 (/home/user/.npm/_logs /home/user/.npm/_logs/2026-12-12T11_43_12_633Z-debug-0.log ); under /tmp/wtJ 0; under /tmp/wt26/node_modules 0
+   names at the top of /tmp newer than the mark: /tmp /tmp/.external_execution_events /tmp/l99 
+No draw, no test started, no tsc. The tool deleted nothing itself. SECONDS: 1
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
