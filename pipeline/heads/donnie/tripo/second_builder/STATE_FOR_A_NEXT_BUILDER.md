@@ -2895,3 +2895,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   and NR5 fell. Tally 651 cells, 141 not held, 5 not judged.
 - A sum on paper only: no file holds a row left out at some
   points; no set is picked, fitted or offered.
+
+## Note of 5:44 AM MT Dec 12
+
+- Mail last sent 5:26 AM; next due 5:53 AM (reads NR and NS).
+- Read NS (item 199; /dev/shm/s1/ns.sh; 12 minutes inside a
+  bound of 25; reader 5a894e4b5): the row of weight 1 turned
+  along its arc by the weight (ARC), beside the row scaled and
+  the row made at the frame's weight. Film: further off scaled
+  351,693, made 231,370, ARC 363,745; mean off 4.723, 3.445,
+  4.835. Rough: 318,406, 178,685, 361,115; 5.665, 4.036, 5.796.
+  NS2, NS3, NS4, NS5 fell: I had guessed ARC would do better than
+  the scaled row; it did not. Tally 656 cells, 145 not held, 5
+  not judged.
+- MADE and ARC are sums on paper; no file format carries them;
+  no set is picked, fitted or offered.
+- B6945 (4) not used: every start so far ended inside its bound.

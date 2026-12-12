@@ -10203,3 +10203,57 @@ plan of a mend; no set is picked or offered.
 - NS5 (a GUESS): rough: further off under ARC is under the
   scaled rows' 318,406.
 No cause supposed.
+
+### Read NS, written 5:44 AM MT Dec 12 (run 5:30 to 5:42 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+(reader 5a894e4b5, a new file of mine; two records b6437/b6945_
+further_off_point_frames_with_each_row_of_weight_1_turned_along_
+its_arc_by_the_weight_beside_the_row_scaled_and_the_row_made_at_
+the_weight_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_
+join_0743e0b4e.json). ONE start, inside its bound of 25 minutes
+(12 by its log); disk / at its start 2,991 MB. Heads read back:
+ecafd11e 0ede6f9a 13409779.
+The off four ways: no rows; SCALED (the row of weight 1 times
+the weight: what a file's row gives); MADE (each row made at the
+frame's own weight); ARC (the stored normal turned toward the
+row of weight 1's normal by the weight times the angle between
+them).
+Film ecafd11e, TIER film, a row on every shape (67): moved
+point-frames 22,957,527. Further off: scaled 351,693; made
+231,370; ARC 363,745. Scaled and made 139,854; scaled and ARC
+299,192; all three 119,034; scaled but neither made nor ARC
+31,681; ARC but not scaled 64,553; ARC and made 127,367.
+Point-frames off over 10 degrees: no rows 7,959,024; scaled
+1,998,153; made 1,260,162; ARC 2,102,082. ARC worse than scaled
+by over 10 degrees: 277,244; better by over 10: 209,449. Mean
+off: no rows 12.33; scaled 4.723; made 3.445; ARC 4.835.
+Rough 0ede6f9a, TIER rough, a row on every shape (57): moved
+point-frames 12,775,721. Further off: scaled 318,406; made
+178,685; ARC 361,115. Scaled and made 121,668; scaled and ARC
+277,457; all three 108,460; scaled but neither made nor ARC
+27,741; ARC but not scaled 83,658; ARC and made 122,242.
+Point-frames off over 10 degrees: no rows 5,268,502; scaled
+1,659,502; made 1,038,387; ARC 1,788,569. ARC worse than scaled
+by over 10: 235,015; better by over 10: 176,063. Mean off: no
+rows 14.258; scaled 5.665; made 4.036; ARC 5.796.
+NS1 HELD (351,693, 231,370, 139,854, 12.33, 4.723, 3.445;
+318,406, 178,685, 121,668, 14.258, 5.665, 4.036). NS2 FELL
+(363,745 is not under 351,693). NS3 FELL (4.835 is not under
+4.723). NS4 FELL (of the 211,839, 31,681 are not further off
+under ARC either; that is not over 105,919). NS5 FELL (361,115
+is not under 318,406).
+So on both tiers the row of weight 1 turned along its arc by the
+weight leaves more point-frames further off than the row scaled
+does, more over 10 degrees, and a greater mean off; the row made
+at the frame's own weight stays the least of the three by every
+count read here. Four of my five cells fell: I had guessed the
+arc would do better than the scaled row, and it did not. MADE
+and ARC are sums no file format carries; no plan of a mend.
+Read against his records: none holds these (rg at this read for
+the keys furtherOff and TurnedAlongTheArc outside my folder: 0
+files; four files there hold a key meanOff, not opened here).
+Why: NOT READ. No cause supposed. Nothing MET; no set picked or
+offered.
+- Tally: 656 cells, 145 not held, 5 not judged.
