@@ -1430,3 +1430,5 @@ MISS FIRST: forecast W3 missed: E3.04 in neither seed 2 nor 5.
 Film start: exit 0, 252.4 s; db9ba1f1; least available 1,694 MB. Stills: /dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3.E3.04.t71.png, same ending t100.png. By eye, whole: NO mark at his mouth's ends; no measure. Attached. Items 267 to 270.
 Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 2:23 PM MT Dec 12: the one mail on B7203 to /root (high; two pictures: the film stills of night.later seed 3 at E3.04's ticks 71 and 100, copies at 1430x804), delivered. The tip named (04b6dd29d) is the tip before the mail's words were committed.
