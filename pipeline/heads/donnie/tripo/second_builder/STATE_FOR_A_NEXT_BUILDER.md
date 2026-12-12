@@ -2251,3 +2251,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   counts, name no cause a read has not parted. The (4) paper
   is checked through line 4070. Forecasts 318 cells, 72 not
   held, 4 not judged. One page items through 93.
+- 6:38 PM MT, Dec 11: the faces to read are the files' own: run
+  viseme_and_jaw_weights_in_donnies_line_files.py --root TREE
+  first (no viseme at half stands beside a jaw over 0.2504
+  after the page's scale 0.62); jawOpen 0.749 beside a viseme
+  was my choice and his widestSpeech's, not the files'. At the
+  files' weights the scratch reads MORE over 10 degrees off at
+  viseme_FF (247 against 226): YF2 fell, mailed 6:37 PM. By
+  sum on paper rows on the viseme and jawOpen leave 1 to 51.
+  Misses of order six. Wrong words through 57. Forecasts 329
+  cells, 73 not held, 4 not judged. One page items through 94.
+  Next mail 7:02 PM.

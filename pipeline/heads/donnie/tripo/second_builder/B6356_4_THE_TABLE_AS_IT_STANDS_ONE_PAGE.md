@@ -681,6 +681,29 @@ points to a block at its foot. Nothing is built.
     counts. The lines' check of lines 3959 to 4070: VK28, VK29
     held. Forecasts 318 cells, 72 not held, 4 not judged.
 
+94. Added 6:38 PM MT: (a) Donnie's 170 line files on the join's
+    tree 0743e0b4e (29,607 frames; my reader viseme_and_jaw_
+    weights_in_donnies_line_files.py; record b6437/b6635_
+    viseme_and_jaw_weights_in_donnies_line_files_join_
+    0743e0b4e.json): 8 of the 14 visemes reach byte 255, 6
+    reach 217; no viseme at byte 128 or over stands beside a
+    jawOpen over byte 103 (0.4039 of the file; 0.2504 after
+    the page's scale 0.62). The files' frames, not what the
+    page draws. My reads "with jawOpen 0.749" stand on a
+    weight the files do not hold beside a viseme. (b) at the
+    files' weights (two greatests, not one frame), his reader:
+    the scratch 13409779 against ecafd11e reads 3 to 90 fewer
+    points of the lips' box over 10 degrees off at 13 visemes
+    and 21 MORE at viseme_FF (247 against 226): YF2 FELL, a
+    red not forecast, mailed 6:37 PM. No point there moves by
+    over 10 degrees; 44 cross the line, 23 cross back (a read
+    with no forecast). (c) by sum ON PAPER at those faces,
+    rows the viseme and jawOpen: 1 to 51 over 10 degrees off
+    against ecafd11e's 185 to 651. No record of his holds any
+    of (a) to (c). A sixth miss of order. Forecasts 329 cells,
+    73 not held, 4 not judged. Nothing made, fitted, offered
+    or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

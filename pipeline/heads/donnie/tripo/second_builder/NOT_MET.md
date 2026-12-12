@@ -5840,3 +5840,10 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   over 10 degrees off at the 14 speaking faces with jawOpen
   0.749 (my choice of weight for 13). Wrong word 57 set right.
   Forecasts: 318 cells, 72 not held, 4 not judged.
+- 6:38 PM MT, Dec 11 (a read; nothing MET, nothing mended): at the
+  weights Donnie's line files hold, the scratch film 13409779
+  reads 247 points of the lips' box over 10 degrees off at
+  viseme_FF against ecafd11e's 226 (his reader): more, not
+  fewer; YF2 fell. As ecafd11e stands those 14 faces leave 185
+  to 651 of 799 over 10 degrees off. Forecasts: 329 cells, 73
+  not held, 4 not judged.

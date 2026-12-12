@@ -4396,3 +4396,44 @@ rows jawOpen alone. Forecast, the lips' box of 799:
 - SF2: rows the viseme and jawOpen: under 60 points over 10
   degrees off at 10 or more of the 14.
 - SF3: at viseme_FF, rows both: under ecafd11e's 226.
+
+## By sum at the files' weights: the read (6:38 PM MT). SF1, SF2, SF3 held
+
+My sum of 45b5fd76c, not changed; forecast at b76f67a6f before
+the runs; ecafd11e read back after. Records, 15: b6437/b6635_
+shaded_normal_by_sum_at_viseme_*_at_the_files_weights_film_
+ecafd11e_rows_that_viseme_and_jawopen.json and ..._viseme_ff_
+cap_..._rows_jawopen.json. Not read against his records: none
+holds a sum or these faces. The table is laid from the records
+by a line of my own, NOT a committed reader. Two greatests,
+not one frame; not what the page draws; TIER film; NOT FITTED;
+ON PAPER; no file made; no draw. Lips' box of 799, points over
+10 degrees off:
+| viseme | its weight | jawOpen | ecafd11e as it stands (his reader) | the scratch (his reader) | by sum, rows the viseme and jawOpen | of those, over 20 deg | largest in the box, deg | rows given in memory, all of the skin |
+|---|---|---|---|---|---|---|---|---|
+| viseme_PP | 1.0 | 0.1945 | 292 | 254 | 28 | 7 | 116.5 | 4,382 |
+| viseme_FF | 1.0 | 0.158 | 226 | 247 | 17 | 5 | 29.0 | 4,492 |
+| viseme_TH | 0.851 | 0.2115 | 395 | 326 | 28 | 8 | 26.6 | 4,830 |
+| viseme_DD | 0.851 | 0.2115 | 228 | 169 | 23 | 7 | 75.7 | 4,391 |
+| viseme_kk | 0.851 | 0.2115 | 356 | 299 | 34 | 8 | 49.0 | 4,416 |
+| viseme_CH | 0.851 | 0.2504 | 602 | 586 | 40 | 12 | 173.1 | 5,549 |
+| viseme_SS | 0.851 | 0.2115 | 423 | 357 | 51 | 20 | 58.6 | 5,091 |
+| viseme_nn | 0.851 | 0.2115 | 185 | 95 | 11 | 4 | 60.2 | 3,790 |
+| viseme_RR | 1.0 | 0.2115 | 562 | 534 | 20 | 4 | 29.4 | 5,313 |
+| viseme_aa | 1.0 | 0.1045 | 563 | 533 | 12 | 3 | 45.7 | 5,676 |
+| viseme_E | 1.0 | 0.1507 | 515 | 488 | 5 | 0 | 16.6 | 5,429 |
+| viseme_I | 1.0 | 0.1848 | 536 | 513 | 19 | 1 | 24.6 | 5,435 |
+| viseme_O | 1.0 | 0.0973 | 651 | 639 | 1 | 1 | 80.2 | 5,867 |
+| viseme_U | 1.0 | 0.1726 | 642 | 639 | 29 | 8 | 81.5 | 5,905 |
+- SF1 held: viseme_FF, rows jawOpen: 247, the scratch's count.
+- SF2 held: rows the viseme and jawOpen: under 60 at all 14
+  (1 at viseme_O to 51 at viseme_SS).
+- SF3 held: viseme_FF, rows both: 17, against 226.
+So on paper, at the weights the files hold, a row on the
+viseme and on jawOpen leaves 1 to 51 of the box's 799 over 10
+degrees off where ecafd11e leaves 185 to 651. The rows given
+were 3,790 to 5,905 a face on all of the skin, in memory. On
+bytes see the part "rows by threshold" above: float rows for
+the 14 visemes inside the box alone stand over the scratch's
+spare. Nothing is made, fitted or offered; nothing MET.
+Forecasts in all: 329 cells, 73 not held, 4 not judged.

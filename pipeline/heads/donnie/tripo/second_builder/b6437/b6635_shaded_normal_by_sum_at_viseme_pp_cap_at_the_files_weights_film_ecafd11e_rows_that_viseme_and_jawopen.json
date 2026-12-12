@@ -1,0 +1,40 @@
+{
+ "tool": "shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "viseme_PP 1.0 with jawOpen 0.1945",
+ "shapes": {
+  "viseme_PP": 1.0,
+  "jawOpen": 0.1945
+ },
+ "shapesGivenARowInMemory": {
+  "viseme_PP": 1171,
+  "jawOpen": 3211
+ },
+ "rowsGiven": 4382,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 6492,
+  "offOver5Deg": 288,
+  "offOver10Deg": 63,
+  "offOver20Deg": 16,
+  "offOver30Deg": 7,
+  "largestOffDeg": 116.5,
+  "meanOffDeg": 1.52
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 799,
+  "offOver5Deg": 144,
+  "offOver10Deg": 28,
+  "offOver20Deg": 7,
+  "offOver30Deg": 5,
+  "largestOffDeg": 116.5,
+  "meanOffDeg": 3.57
+ }
+}
