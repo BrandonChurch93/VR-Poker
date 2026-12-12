@@ -1,0 +1,18 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0; / free 1867 MB; START 10:43:31 PM; available 7457 MB
+COMMAND NO_COLOR=1 npx vitest run tests/men.moneyhand.test.ts -t "unlaid, rough, seed 2"
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.moneyhand.test.ts > the reader reads nothing of its own making > unlaid, rough, seed 2: no push of the night cuts a sip, and no stack is drawn away before the hand is at it
+MEASURED Vince, rough, seed 2, list read, night over at tick 71492, UNLAID: 27 pushes, the start before them: "idle" 27; 38 stacks with the hand's steps; away before the hand 0 stacks, 0 ticks
+MEASURED Donnie, rough, seed 2, list read, night over at tick 71492, UNLAID: 40 pushes, the start before them: "idle" 39, "top up" 1; 60 stacks with the hand's steps; away before the hand 0 stacks, 0 ticks
+
+ ✓ |unit| tests/men.moneyhand.test.ts (15 tests | 14 skipped) 30202ms
+     ✓ unlaid, rough, seed 2: no push of the night cuts a sip, and no stack is drawn away before the hand is at it  30200ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 14 skipped (15)
+   Start at  05:43:32
+   Duration  32.81s (transform 1.92s, setup 0ms, import 2.45s, tests 30.20s, environment 0ms)
+
+exit 0 seconds 34; / free 1867 MB; END 10:44:05 PM; least available 6914 MB

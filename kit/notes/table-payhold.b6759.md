@@ -285,3 +285,66 @@ a made-up world, no body; line 828 a night of seed 2); tests/table.handsteps (ra
 16); tests/table.tier-and-engine (seed 1987, three hands, the whole set: it reads the world's pot's worth as
 a finite number not under nought, tick by tick, and the same night twice: BY FILE the hold keeps both).
 Not run on the trial: all but tests/table.handsteps.
+
+## 16. B6797 (3) / B6801 (1): the men's seven on 993a2475 (MEASURED; changes 0; one process at a time; prints kit/notes/b6759/seven.rough.out.txt, seven.film.out.txt, seven.seventh.out.txt; runner seven.sh.txt)
+
+| start | rows | seconds (my bound) | / before, after | least available |
+| rough, tests/men.reach.test.ts | 3 RED of 3 | 134 (200) | 1,867, 1,867 MB | 6,935 MB |
+| film, tests/men.reach.test.ts | 3 RED of 3 | 137 (210) | 1,867, 1,867 MB | 6,911 MB |
+| tests/men.moneyhand.test.ts, unlaid rough seed 2 | 1 GREEN of 1 | 34 (60) | 1,867, 1,867 MB | 6,914 MB |
+
+The reds, each with its line and number, as printed:
+- rough, three whole nights: "Vince: the longest wrist step of the way in at seed 1987 tick 68345
+  vince.action.push-a-bet.3, his action "ante", its even step 70.8 mm: expected 0.07354504388059466 to be less
+  than or equal to 0.07278232798533904" (tests/men.reach.test.ts line 128): 73.5 mm against 72.8 mm.
+- film, the same row: the same way, "its even step 70.1 mm: expected 0.07320803482694549 to be less than or
+  equal to 0.07214831459213489": 73.2 mm against 72.1 mm.
+- the two first tick rows of each tier: "the whole nights' row above is read first: expected undefined to be
+  defined": the row above threw before its read was kept. The two first tick lines are not printed.
+The row stops at its first red: what other bars of it would say is NOT READ beyond the printed lines below.
+
+The lines the men's builder asks, beside his (his: STATED by the lead's B6797 and B6801, today on c080ba3b):
+| line | Vince, his today | Vince, 993a2475 rough / film | Donnie, his today | Donnie, 993a2475 rough / film |
+| stacks on a push | 205 | 205 / 205 | 268 | 268 / 268 |
+| with the hand's steps and seen at the touch | 201 | 205 / 205 | 258 | 268 / 268 |
+| sent alone by the table | 3 | 0 / 0 | 4 | 0 / 0 |
+| no steps | 1 | 0 / 0 | 6 | 0 / 0 |
+| touch not seen | (not given) | 0 / 0 | (not given) | 0 / 0 |
+| the wrist's longest step in a tick through push clips | 57.1 mm | 116.4 / 115.3 mm | 54.5 mm | 195.2 / 195.3 mm |
+| the two first tick lines | (not given) | not printed | (not given) | not printed |
+Where the wrist's longest step lies, as printed: Vince seed 3 tick 28656, vince.action.push-a-bet.2, his action
+"ante"; Donnie seed 2 tick 47421, donnie.action.call.3, his action "call".
+Other printed lines on 993a2475, rough / film:
+- ways in to the first touch: Vince 131, wrist steps 615, over 60 mm 5 / 5; Donnie 177, 1,062, over 60 mm
+  10 / 10; ways whose stacks carry another action than his: 0 and 0; ways too long for the clip's steps to
+  its touch at 60 mm a step: Vince 3 (push-a-bet.3, call.3, push-a-bet.2), Donnie 3 (call.3, call.1, raise.1);
+  the furthest a step is over its way's even step: Vince 21.9 mm, Donnie 106.7 mm (rough).
+- at the touch, nearest pad to the stack at the most: Vince 28.0 / 27.7 mm, Donnie 18.9 / 19.0 mm (over 30: 0);
+  the giver's hold: 20.4 / 20.0 and 17.6 / 17.6 mm; drawn elsewhere before the touch 0 and 0.
+- the stack's longest step in a tick: Vince 59.0 / 58.5 mm, Donnie 54.5 / 54.6 mm (stacks over 60: 0).
+- first step alone longer than the last step in the hand: 0 of 205 and 0 of 268.
+- pierces while the hand has a stack: 0 of 9,619 drawings; at other times of a push clip 0 of 19,528 (rough).
+- no steps, by the table's count, by seed (2, 1987, 3): Donnie top_up 2; Donnie top_up 1, Sal top_up 2,
+  Vince top_up 2; Vince top_up 1, Donnie top_up 1.
+- the seventh: Vince 27 pushes, the start before them "idle" 27, 38 stacks with the hand's steps, away before
+  the hand 0 stacks; Donnie 40 pushes, "idle" 39 and "top up" 1, 60 stacks, away 0 stacks.
+
+My forecast of section 14 against this:
+- rows 1 and 4 RED at the wrist of a held payment's way in: HELD (the way named is Vince's ante of seed 1987);
+  rows 2, 3, 5, 6 red by following: HELD; row 7 GREEN, 0 and 0: HELD;
+- stacks 205 and 268: HELD; no steps Vince 0 or 1, Donnie 0 to 2: HELD (0, 0); alone Vince 0 to 3, Donnie 0
+  to 4: HELD (0, 0); touch not seen 0, 0: HELD; the wrist Donnie over 60.0 mm, Vince 57.1 mm or more: HELD
+  (195.2, 116.4 mm); the seconds and the MB: HELD.
+Nothing here is a cause: the print holds the numbers and the places and no more.
+
+## 17. B6801 (2): the read of Sal's call, the forecast, written before the run
+
+One read, the tool tests/zz_sal.test.ts as it is on dbe7ea21 (changes 0), seed 1987, ticks 81,740 to 81,880,
+stack.Sal.42; about 25 s, 45 s at the most; no file laid (the print goes to /dev/shm); / stays at 1,867 MB.
+By my print of 10:01 PM (gap.differ.txt): on the trial stack.Sal.42 is stamped "call" first 81,796, his "call"
+since 81,780, touch 4 and let go 28 after the stamp, going alone from 9 after it.
+FORECAST: the game says man_tops_up and his call on tick 81,752. His "top up" runs 28 ticks to 81,780 with
+"call" waiting behind it in the queue. His "call" runs 24 ticks, 81,780 to 81,804. "idle" begins 81,804 with
+no order of the game on that tick, and the stamp is cut there. So, as with the ante, it is said in the men's
+queue (the squeeze of src/scenes/sal/puppet/system.ts) and not by a game order. If an order of the game
+falls on 81,804 or the "call" runs another length, this forecast FELL.

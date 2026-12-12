@@ -1,0 +1,76 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0; / free 1867 MB; START 10:38:46 PM; available 7454 MB
+COMMAND NO_COLOR=1 npx vitest run tests/men.reach.test.ts -t "rough: three whole nights|rough: the first tick|rough: on every push"
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: three whole nights of the page (night.first, seeds 2, 1987, 3)
+three whole nights, rough, list read: seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814
+Vince: stacks on a push 205; with the hand's steps and seen at the touch 205; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 28.0 mm (over 30: 0), the giver's hold to it most 20.4 mm
+  from the touch to the let go: nearest pad most 28.0 mm (over 30: 0), the giver's hold most 20.4 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 59.0 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.1 mm; last step in the hand that was not nought most 59.0 mm; first alone longer than the step on the last tick in the hand 0 of 205, longer than the last step in the hand that was not nought 0 of 205
+  alone it goes 188.6 to 466.7 mm, median 324.3 mm, in at most 19 ticks
+  drawn at the touch: call.1@3 x25, call.2@3 x28, call.3@4 x35, push-a-bet.1@3 x27, push-a-bet.2@3 x21, push-a-bet.3@15 x2, push-a-bet.3@3 x16, raise.1@17 x7, raise.1@3 x8, raise.2@3 x14, raise.3@9 x22
+Donnie: stacks on a push 268; with the hand's steps and seen at the touch 268; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 18.9 mm (over 30: 0), the giver's hold to it most 17.6 mm
+  from the touch to the let go: nearest pad most 20.0 mm (over 30: 0), the giver's hold most 17.6 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 268, longer than the last step in the hand that was not nought 0 of 268
+  alone it goes 233.6 to 444.1 mm, median 347.8 mm, in at most 18 ticks
+  drawn at the touch: call.1@5 x24, call.2@4 x18, call.3@6 x23, push-a-bet.1@5 x60, push-a-bet.2@4 x53, push-a-bet.3@6 x54, raise.1@5 x14, raise.2@5 x8, raise.3@4 x14
+pierces while the hand has a stack 0 of 9619 drawings; at other times of a push clip 0 of 19528
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 116.4 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 195.2 mm
+Vince: ways in to the first touch 131, wrist steps 615, over 60 mm 5; longest step 116.4 mm (seed 3 tick 28656 vince.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 3 (vince.action.push-a-bet.3 1, vince.action.call.3 1, vince.action.push-a-bet.2 1; the longest even step 94.5 mm; their stacks stand 3 to 3 mm over the felt), their steps over 60 mm 5; the furthest a step is over its way's even step 21.9 mm; first steps not seen 0
+Donnie: ways in to the first touch 177, wrist steps 1062, over 60 mm 10; longest step 195.2 mm (seed 2 tick 47421 donnie.action.call.3, his action "call"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 3 (donnie.action.call.3 1, donnie.action.call.1 1, donnie.action.raise.1 1; the longest even step 89.3 mm; their stacks stand 3 to 9 mm over the felt), their steps over 60 mm 10; the furthest a step is over its way's even step 106.7 mm; first steps not seen 0
+no steps, by the table's count: [[["Donnie top_up",2]],[["Donnie top_up",1],["Sal top_up",2],["Vince top_up",2]],[["Vince top_up",1],["Donnie top_up",1]]]
+
+ ❯ |unit| tests/men.reach.test.ts (10 tests | 3 failed | 7 skipped) 130910ms
+     ↓ every push clip of both files has its touch and its let go, in order and inside the clip
+     ↓ the shares: nought before the ease, whole from the first touch to the last let go, the way to the money whole at a touch and nought at a let go
+     × rough: three whole nights of the page (night.first, seeds 2, 1987, 3) 130907ms
+     × rough: the first tick's read of the three whole nights is made, and its counts are the ones the row below says (Vince 0, 0, 0; Donnie 0, 0, 0; before the table's ec77ab23: Vince 9, 11, 14; Donnie 8, 17, 13) 1ms
+     × rough: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed) 0ms
+     ↓ rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+     ↓ film: three whole nights of the page (night.first, seeds 2, 1987, 3)
+     ↓ film: the first tick's read of the three whole nights is made, and its counts are the ones the row below says (Vince 0, 0, 0; Donnie 0, 0, 0; before the table's ec77ab23: Vince 9, 11, 14; Donnie 8, 17, 13)
+     ↓ film: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed)
+     ↓ film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: three whole nights of the page (night.first, seeds 2, 1987, 3)
+AssertionError: Vince: the longest wrist step of the way in at seed 1987 tick 68345 vince.action.push-a-bet.3, his action "ante", its even step 70.8 mm: expected 0.07354504388059466 to be less than or equal to 0.07278232798533904
+ ❯ hold tests/men.reach.test.ts:128:139
+    126|     expect(all.length, `${who}: ways in seen`).toBeGreaterThan(0);
+    127|     expect(count((n) => n.wayIn[who].unseen), `${who}: first steps of …
+    128|     for (const w of own) expect(w.mostM, `${who}: the longest wrist st…
+       |                                                                                                                                           ^
+    129|   }
+    130|   // THE ACTION'S FIRST TICK (the lead's B3063 (3) and B3103, Dec 7, 2…
+ ❯ tests/men.reach.test.ts:177:9
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: the first tick's read of the three whole nights is made, and its counts are the ones the row below says (Vince 0, 0, 0; Donnie 0, 0, 0; before the table's ec77ab23: Vince 9, 11, 14; Donnie 8, 17, 13)
+AssertionError: the whole nights' row above is read first: expected undefined to be defined
+ ❯ tests/men.reach.test.ts:185:65
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed)
+AssertionError: the whole nights' row above is read first: expected undefined to be defined
+ ❯ tests/men.reach.test.ts:193:65
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  3 failed | 7 skipped (10)
+   Start at  05:38:47
+   Duration  133.52s (transform 1.92s, setup 0ms, import 2.42s, tests 130.91s, environment 0ms)
+
+exit 1 seconds 134; / free 1867 MB; END 10:41:00 PM; least available 6935 MB

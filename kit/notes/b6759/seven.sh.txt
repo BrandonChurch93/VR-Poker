@@ -1,0 +1,18 @@
+#!/bin/bash
+# /dev/shm/b6759/seven.sh <tag> <file> <-t pattern>: one start of the men's rows (B6797 (3)), one process; on 993a2475 with
+# changes 0 only; df first; no start under 1,640 MB; a run still alive is refused; ended from outside at 295 s (B6759).
+cd /home/user/wt
+tag="$1"; f="$2"; pat="$3"
+free=$(df -m / | tail -1 | awk '{print $4}')
+out=/dev/shm/b6759/seven.$tag.out.txt; rm -f /dev/shm/b6759/seven.$tag.done
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+echo "COMMAND NO_COLOR=1 npx vitest run $f -t \"$pat\"" >> $out
+if [ "$(git rev-parse HEAD)" != 993a2475a6cac9b76fc90ac0adf4c8357927b463 ] || [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED not 993a2475 clean" >> $out; touch /dev/shm/b6759/seven.$tag.done; exit 0; fi
+if [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; touch /dev/shm/b6759/seven.$tag.done; exit 0; fi
+if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; touch /dev/shm/b6759/seven.$tag.done; exit 0; fi
+s=$(date +%s)
+( while sleep 5; do echo "$(free -m | awk '/Mem/{print $7}')" >> /dev/shm/b6759/seven.$tag.avail.txt; done ) & w=$!
+NO_COLOR=1 timeout 295 npx vitest run "$f" -t "$pat" >> $out 2>&1; x=$?
+kill $w 2>/dev/null
+echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); least available $(sort -n /dev/shm/b6759/seven.$tag.avail.txt 2>/dev/null | head -1) MB" >> $out
+touch /dev/shm/b6759/seven.$tag.done
