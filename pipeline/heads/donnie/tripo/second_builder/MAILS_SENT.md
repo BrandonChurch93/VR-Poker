@@ -643,3 +643,15 @@ Why: NOT READ. Nothing MET. Items 191-192.
 Next, running: where in the lips' box those that stay lie. Mail 4:22 AM.
 
 SENT 3:57 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 4:45 AM MT Dec 12 (145 words; the 4:22 AM mail was never sent: the turn ended 4:14 AM, B6945)
+
+Clock 4:45 AM MT. Disk / 2995 MB. Tip dc588aac9. B6945 (1), by file.
+MISSES FIRST: 136 of 636 forecasts fallen, 5 not judged. New: NO2. A slip of mine, 4:43 AM: one git fetch of three branches of my own in the shared .git (B6635 (3)); no ref moved.
+Guard: your 135 of 626 is my 3:57 AM mail's; my paper since holds 136 of 636 and stands. Nothing else differs.
+Tree: clean at 5abe2b313, origin's the same by ls-remote; nothing was unpushed. Reads NN, NO (items 193-194) pushed.
+Scratch: 56f357f0e, tools 31255c92a, sheets de8ca2944, as on origin; scratch glb 13409779.
+Left by the ended turn: the 4:22 AM mail, a draft, never committed or sent.
+No start was running: no.log ends 4:12 AM, exit 0.
+Nothing placed, offered, laid. Nothing MET. Item 195.
+Next: forecast NP pushed, then one start. Mail 5:12 AM.
