@@ -121,3 +121,23 @@ FOUND, scratch 13409779, his reader (his records'; b6609 jsons), lips' box over 
 Nothing made again, fitted, drawn, offered. Disk 2621 MB. Tip bed23c464.
 Next: the ends by parts with no rows. Mail 5:59 PM.
 ```
+
+## Mail to /root, 5:34 PM MT Dec 11, 141 words, answers B6627, written before sending
+
+```
+5:34 PM MT, on B6627. Forecasts: 65 of 241 cells fell.
+MISSES
+1. B6627 (1) "your reader": the reader is his, shape_normals.py.
+2. B6627 (2) "the join's by your word": withdrawn 5:30; the kit's list names no owner.
+3. None new of mine since 5:30.
+BYTES FIRST: file 9,957,220 B; .git grew 8,603,358 B; disk 2,620 to 2612 MB.
+PUSHED, scratch, NOT FITTED, offered to no one, no draw:
+branch agent/head-donnie-second-scratch-film-b6609-normals-NOT-FITTED-NOT-TO-LAY
+commit 7fd82c7c9f538704fb996e2c9c6a83843e952364
+path pipeline/heads/donnie/tripo/second_builder/scratch_b6609/donnie-head.film.b6609.scratch.glb
+Read back from the commit: sha256 13409779, same; not at the page's path.
+WHY 9: the brows' three and the blink's pair hold no row inside the lips' box (written json).
+Line 40: assert all(set(t) == {"POSITION"} for t in targets), "a head whose shapes carry more than POSITION is not handled"
+Tip 6b6aa731c, then this.
+Next: check of the paper's new lines. Mail 6:00 PM.
+```

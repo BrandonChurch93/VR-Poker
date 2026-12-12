@@ -2098,3 +2098,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   judged. Scratch film 13409779 still at /dev/shm/s1/, NOT
   FITTED, not made again, offered to no one. Next mail due
   5:59 PM.
+- 5:34 PM MT Dec 11: B6627 came 5:31 PM. The scratch film 13409779
+  is pushed to MY scratch branch agent/head-donnie-second-
+  scratch-film-b6609-normals-NOT-FITTED-NOT-TO-LAY, commit
+  7fd82c7c9 (made by commit-tree with a second index; the
+  working branch did not move), path second_builder/scratch_
+  b6609/. NOT TO BE MERGED; named to the lead alone; the lead
+  passes it to the second mouth's builder, not I. No draw of
+  mine. PB1 to PB4 held. One page item 84. Forecasts 241 cells,
+  65 not held, 2 not judged. Next mail due 6:00 PM.

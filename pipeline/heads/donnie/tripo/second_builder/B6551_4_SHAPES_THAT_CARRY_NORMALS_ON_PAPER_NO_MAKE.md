@@ -2613,3 +2613,31 @@ nothing. Forecast:
   files, both added; the working branch's tip and tree do not
   change (git status prints nothing).
 - PB4: the remote names the branch at that commit.
+
+## The scratch branch: pushed (5:33 PM MT). PB1 to PB4 held
+
+A SCRATCH BRANCH, NOT TO BE MERGED; the file NOT FITTED; offered
+to no one; named to the lead alone; it calls nothing MET. No
+draw of mine.
+- branch: agent/head-donnie-second-scratch-film-b6609-normals-
+  NOT-FITTED-NOT-TO-LAY
+- commit: 7fd82c7c9f538704fb996e2c9c6a83843e952364; its parent
+  6b6aa731c (the working branch's tip then); author and
+  committer Brandon Church; one trailer; no line over 72.
+- path: pipeline/heads/donnie/tripo/second_builder/scratch_
+  b6609/donnie-head.film.b6609.scratch.glb, with WHAT_THIS_IS.md
+  beside it.
+- PB1 held: the blob read back from the commit: sha256
+  1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26e
+  cbe6, 9,957,220 B.
+- PB2 held: .git grew by 8,603,358 B (du -sb: 8,564,654,802 to
+  8,573,258,160; the forecast's own commit is in that); / free
+  fell from 2,620 to 2,612 MB.
+- PB3 held: the commit differs from its parent by those 2
+  files, both added; git status prints nothing; the working
+  branch's tip did not move; film ecafd11e and rough 0ede6f9a
+  read again by hash: unchanged.
+- PB4 held: git ls-remote names the branch at 7fd82c7c9.
+The copy under /dev/shm/s1/ stays where it lies.
+Not in his records. Forecasts in all: 241 cells, 65 not held, 2
+not judged.

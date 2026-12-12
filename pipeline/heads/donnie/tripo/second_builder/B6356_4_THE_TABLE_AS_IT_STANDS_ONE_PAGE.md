@@ -509,6 +509,17 @@ points to a block at its foot. Nothing is built.
     against 5,663.2; the ends by parts with no rows: the
     smile's pair alone 158 and 144 (6 and 1 with rows). AR3
     fell. Forecasts 237 cells, 65 not held, 2 not judged.
+84. Added 5:34 PM MT, on B6627 (3), the lead's word: the scratch
+    film 13409779 (NOT FITTED, no draw of mine) is pushed to a
+    scratch branch of my own, NOT TO BE MERGED, offered to no
+    one, named to the lead alone: agent/head-donnie-second-
+    scratch-film-b6609-normals-NOT-FITTED-NOT-TO-LAY, commit
+    7fd82c7c9, under second_builder/scratch_b6609/ (not at the
+    page's path). Read back from the commit: the same hash,
+    9,957,220 B. "The second mouth's builder reads his row 1 on
+    it once, by my word, when I pass it" (the lead's to pass; I
+    mail him nothing). Forecasts 241 cells, 65 not held, 2 not
+    judged.
 
 ## The 169 rows red by value on the standing folder
 
