@@ -1,0 +1,39 @@
+most24_sheet_words.txt -- words, forecast and bound of the strip and the sheet of the lead's B6990 (4), written before their tool exists
+and pushed when the draw has ended (nothing of mine is pushed beside a draw). /root/vince_head_second. Clock read before this file was
+written: 6:27:17 AM MT, Dec 12. The draw of most24_words.txt was running then; no still of it had been read.
+
+WHAT THE TOOL DOES (most24_sheet.py, by python through the guard, ONE start, no draw): it reads the 24 stills of
+/dev/shm/join1/most24/<tier>_<side>/ (tier film, rough; side placed, scratch; names vince_<tier>_<view>_<face>.png, view close, seat; face
+rest, smile_t60, laugh_t60) and nothing else: no head file, no approved picture. It writes three files:
+ (a) /dev/shm/join1/most24_strip.png, FOR THE LEAD, the pairs named: a block for film and under it a block for rough; in each block six
+     columns (close rest, close smile, close laugh, seat rest, seat smile, seat laugh), the placed (standing) pair's cuts above and the
+     scratch (made) pair's cuts below, each row named in the picture.
+ (b) /dev/shm/join1/most24_sheet.png, FOR THE BLIND READERS: ONE PNG of 13 bands at drawn size. Twelve bands are the twelve pairs (tier x
+     view x face), the placed cut and the scratch cut side by side, the SIDES SET BY LOT band by band; one band, a pair drawn by lot, shows
+     the same cut twice (which side's cut, by lot). The bands stand in an order drawn by lot. A band carries its number and the letters L
+     and R and nothing else: no tier, no view, no face, no side.
+ (c) /dev/shm/join1/most24_sheet.KEY.txt: the key (for each band its pair, which cut stands left, which band is the same picture twice).
+     It is NEVER pushed and is in no print; it goes to the lead alone, in a mail of its own.
+The lot is the machine's own (random.SystemRandom): no seed stands in the tool, so the pushed tool does not give the key.
+THE CUTS, at drawn size, nothing scaled, fixed here before any still of this draw is read (chosen on the fourth draw's stills of the placed
+film file, /dev/shm/join1/S_film): close: x 240..879, y 320..719 (640 x 400 px); seat: x 531..730, y 230..429 (200 x 200 px).
+THE COUNTS in the print, for each of the twelve pairs: the px that differ between the placed and the scratch still (any channel, any amount)
+in the whole still, in the cut, and for the seat stills inside the mouth's box x 599..663, y 355..382 (the box of the film's seat laugh
+still in join1_px.py, used here for both tiers and all three faces: a box of the laugh, said as a limit); the greatest difference in
+levels; the box the differing px lie in; and, inside the mouth's box, how many of the differing px are lighter on the scratch still and
+how many darker (the sum of the three channels). Counts of px: no word on how anything reads to the eye.
+
+FORECAST, written before the tool exists (each said HELD or NOT HELD from the print; none is a bar of the head):
+  S1  24 stills are read, each 1280 x 720.
+  S2  the strip and the sheet are written; the sheet holds 13 bands; the two cuts of the same-picture band are the same px for px.
+  S3  every one of the twelve pairs differs in 1 px or more inside its cut. Where a pair has 0 px that differ in its cut, its band is a
+      second same-picture band in fact: the print says how many such pairs there are (their names go to the lead with the key, not here).
+  S4  the print holds no line of the lot: no band's number stands in it beside a pair's name.
+  S5  the tool ends inside 60 s with its peak under 1,000 MB; root's free MB after as before.
+  S6  (sizes, no bar) the sheet under 8,000,000 B, the strip under 8,000,000 B.
+BOUND: 60 s by timeout around the guard's start line; the guard's cap of 3,000,000 kB; no start under 1,640 MB on root.
+
+WHERE THEY GO. The print and the strip to my scratch branch (pipeline/heads/vince/tripo/scratch/join1/). The sheet alone in a commit under
+sheets/vince_head_second/ on my branch sheets/vince_head_second, named toothpick_most_sheet_1.png. Said before it is pushed: the strip names
+the pairs and stands on a public branch; read beside the sheet it gives the key. The readers are to be given the sheet alone.
+NO SHEET GOES TO THE CLERK before the lead rules on the mail (B6111 (7)). Nothing is placed, offered or laid; no file of record is changed.
