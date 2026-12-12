@@ -1,0 +1,17 @@
+# B7120 (4): a crop of the kept still about the px of points 6,204 and 7,255, 4 times its size (nearest px); the two px marked by a 1 px ring in a second copy. Reads the still; writes two png under /dev/shm.
+import json, sys
+from PIL import Image, ImageDraw
+D = '/dev/shm/b7120/D/'; j = json.load(open(D + 'draw.json')); im = Image.open(D + 'S.copy34.rough.png').convert('RGB')
+px = [p['px'] for p in j['pts'] if p]
+cx = sum(p[0] for p in px) / len(px); cy = sum(p[1] for p in px) / len(px); hw = max(110, int(abs(px[0][0] - px[-1][0]) / 2 + 70)); hh = 110
+box = (int(cx - hw), int(cy - hh), int(cx + hw), int(cy + hh)); c = im.crop(box); c4 = c.resize((c.width * 4, c.height * 4), Image.NEAREST); c4.save(D + 'crop.collar.x4.png')
+m = c4.copy(); d = ImageDraw.Draw(m)
+for p in px:
+    x = (p[0] - box[0]) * 4; y = (p[1] - box[1]) * 4; d.ellipse((x - 14, y - 14, x + 14, y + 14), outline=(255, 0, 255), width=1)
+m.save(D + 'crop.collar.x4.marked.png')
+# numbers of the crop: px by kind in the box (dark: every channel under 90; light: every channel over 150)
+n = c.width * c.height; dk = lt = 0
+for r, g, b in c.getdata():
+    if r < 90 and g < 90 and b < 90: dk += 1
+    elif r > 150 and g > 150 and b > 150: lt += 1
+print('K7120 CROP box %s of %dx%d; px in the box %d: dark (every channel under 90) %d, light (every channel over 150) %d, other %d' % (box, im.width, im.height, n, dk, lt, n - dk - lt))

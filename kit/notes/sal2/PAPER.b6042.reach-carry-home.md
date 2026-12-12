@@ -6512,6 +6512,45 @@ NOT DONE by name: the page on the copy (not granted); a second distance or a sec
 KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb (4.4 MB) and /tmp/b7110/men/ (its copy as rough and a copy of the committed film file, 11 MB).
 Guard: no hash, count or name in B7110 differs from my paper.
 
+## 87. B7120: the move for the six faces (34 mm), its make and read, and the one drawn still (Dec 12, written 11:41 AM MT)
+
+Root 2159 MB free (MEASURED: df -m /; 2,163 before; 4 MB is the new copy). Each step said first (13bd94fe, 8cf9c257, 9972f9a0). Two finds in memory, ONE make, ONE page. Prints: kit/notes/sal2/prints/b7120/.
+
+Misses first.
+- (4) THE STILL DOES NOT SHOW THE WING'S POINTS. At the first tick where the page's own weight reads 1 (tick 350, action "sip" since 336) a hand stands before the collar: the colour at the px of points 6,204 and 7,255 is 202,115,104 and 205,104,84 (MEASURED on the page); READ BY EYE on the crop, mine, not measured: both px lie on his fingers. I awaited dark at 6 in 10. The drawn look of the wing's point against the vest stays UNKNOWN. The one still is spent.
+- (2) no floor of 28 mm or under brings the 34 out (I awaited 20 to 28 mm). The move is 34 mm, past the one distance of B7105, for these places alone.
+- (2) I awaited 18 points or fewer; they are 22. I made two finds, not one.
+- SLIP: the first find's rounds did not stop when no place was added; mended before the second find (said in 8cf9c257).
+- The wing's own points stay under at weight 1 on the new copy (python, nearest eye): nearest vest face 2.39 and 2.20 mm.
+- One rest edge of the new copy stands 9.278x against the committed rest (a sliver between a place set back and its still neighbour). Not a row of record; found, not mended.
+- (4) root's low 2 MB under its start (I said about 6).
+
+(2) THE MOVE (MEASURED in memory: bash /dev/shm/b7120/s.sh find, then FLO=28 FHI=70 FST=2 bash s.sh find; 2 s each; nearest eye, RECKONED, not the reader's):
+- the six faces: vest faces 89, 92, 120, 133, 134, 136 of my list; their rest places: 22 points on 10 places (numbers in the print).
+- floor: count under at weight 1: 0 to 18 mm: 81; 19: 71; 22: 60; 24 to 27: 54; 28: 41 (17 of the 34, 1 other); 30: 24 (4 of the 34, 1 other); 32: 20 (1 other); 34 and up to 70: 19, none but the 47's.
+- the move: the 22 points held to at least 34 mm from their committed rest places, each along its side's way; 6.00 to 34.00 mm further than on the old copy. Forecast of the count after: 19.
+
+(3) MEASURED (bash /dev/shm/b7120/s.sh make; ONE make; 1 s, bound 120; exit 0; root low 2,159):
+- /tmp/b7120/men/sal-body.rough.glb, 4,391,260 bytes, sha256 aad58c493c6abe41290464a645beea572423787ea1f4735172f052ad8eb7026b; 76 rest points moved against the committed file, farthest 34.00 mm; 22 differ from the old copy; triangles, yield, colour the same. The old copy untouched (98f2148a...).
+- drawn wing corners under by the nearest eye at weights 0, 0.25, 0.5, 0.75, 1: 11, 12, 15, 13, 19 of 364 (forecast 19 at weight 1: met; old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47). At weight 1: of the 34 still under 0; others 0; of the 47, 19.
+- point 6,204: nearest vest face 48.17, 33.34, 20.14, 14.80, 2.39 mm; not, not, not, not, under. Point 7,255: 45.72, 30.65, 17.38, 13.57, 2.20 mm; not, not, not, not, under.
+- edges, weight 1 against rest: 0 over 1.5 times, most 1.449x. Rest against the committed rest: 1 over, 9.278x.
+
+(4) MEASURED (bash /dev/shm/b7120/d.sh; ONE rough page, ONE kept still; 93 s, my bound 300; exit 0; root before 2,159, low 2,157; tree at ff16c96a, status 0 after, no process left):
+- the new copy served to the page 1 time (4,391,260 bytes); the body on the page against the copy's rest places at points 4,681, 4,997, 6,204: 0.000 mm apart each; sal_body 7,601 points; nothing in the tree written.
+- night 26, from the seat (eye 0, 1200, 900 mm, fov 70), 1280x960; the page played from tick 0, 25 ticks at a time; 16 stills drawn, the last kept; played and drawn in 81.4 s.
+- the collar's weight: the page's own; 0.0000 at tick 0; 1.0000 before the kept still and 1.0000 after it; tick 350; action "sip" since 336. Not held by hand.
+- point 6,204 at px 664.5, 504.6: colour 202,115,104 (mean of 5x5 px 200,110,95); point 7,255 at px 637.2, 505.4: colour 205,104,84 (mean of 5x5 px 183,119,107).
+- the crop (box 540,394 to 760,614): 48,400 px: dark (every channel under 90) 13,370; light (every channel over 150) 3,243; other 31,787.
+- READ BY EYE, mine, not measured: a hand stands before the collar from the seat; both marked px lie on its fingers; patches of the collar's light colour show beside the hand under the chin; what they are (wing, band or cap) is NOT READ.
+- Files: /dev/shm/b7120/D/S.copy34.rough.png (the still), crop.collar.x4.png, crop.collar.x4.marked.png (the two px ringed).
+
+On paper, NOT GRANTED, not started: a second still of the same copy at the first tick where the page's own weight reads 1.0000 AND the colour at both px is not the hand's (each px read on the page before the still is kept); the same page, cap 150 s of play, bound 300 s, root's low about 2 MB under. How many ticks that takes: UNKNOWN.
+
+NOT DONE by name: a second still; the rows of record on the new copy; a second make; the bake of change C; line 2 of my six; the vote change; the page on 0743e0b4; the 105 files; the film tier; a page from a nearer eye.
+KEPT under /tmp, in no commit: /tmp/b7105/sal-body.rough.glb (4.4 MB); /tmp/b7110/men/ (11 MB); /tmp/b7120/men/sal-body.rough.glb (4.4 MB).
+Guard: no hash, count or name in B7120 differs from my paper.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6801,3 +6840,5 @@ ADDED Dec 12 (section 84, B7095): python alone cannot make the reader's count of
 ADDED Dec 12 (section 85, B7105): the reader's own count of rough's wing corners under the vest over drawn points alone: 12, 15, 87, 79, 47 of 364 at weights 0, 0.25, 0.5, 0.75, 1 (one unit read, 32 s). A scratch copy of rough with the vest's neck faces set back 28 mm (python, /tmp/b7105, kept, in no commit): the wing's point reads clear at 0.5 and 0.75 and under at 1 by the nearest eye (RECKONED); 0 edges over 1.5 times; drawn corners under at weight 1 go up, 81 against 47. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 86, B7110): the two rows of record on the collar run on the scratch copy of rough (28 mm): both green, 4 of 4, 42 s; neither looks at the vest's neck against the wing. In play the collar's weight is 0 at rest and 1 through the look at his cards (man.ts 2747 to 2770). The rise of drawn corners under at weight 1 on the copy (81 against 47) is 34 corners near the wings' points, under by 4.56 mm at most, before each a half-moved, tilted face of the run-out (python, nearest eye, RECKONED). How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
+
+ADDED Dec 12 (section 87, B7120): for the six half-moved faces no floor of 28 mm or under brings the 34 corners out; 22 points held to at least 34 mm do (python, nearest eye, RECKONED): drawn corners under at weight 1: 19 of 364 on the new scratch copy (/tmp/b7120/men, in no commit); the wing's own points stay under at weight 1 (2.39 and 2.20 mm); one rest edge 9.278x against the committed rest. ONE still drawn of that copy from the seat at the page's own weight 1 (tick 350, a sip): a hand stands before both wing points, so the drawn look of the wing's point against the vest stays UNKNOWN. Lists as they stand: unchanged.

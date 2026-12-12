@@ -1,0 +1,67 @@
+// B7120 (4): ONE rough page, ONE kept still from the seat ("eyes") with the scratch copy of rough served in place of sal-body.rough.glb (by the page's route; no file of the tree is written).
+// The page plays on from tick 0 until its own collar weight reads 1; if it does not within the cap, the weight is held at 1 by hand and that is said.   node draw.mjs <out dir>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2]; const tier = "rough";
+const COPY = process.env.COPY, CHK = JSON.parse(fs.readFileSync(process.env.CHECK, "utf8"));
+const SEED = +(process.env.SEED ?? 26), CAP_MS = +(process.env.CAP_MS ?? 150000), CHUNK = +(process.env.CHUNK ?? 25);
+const W = 1280, H = 960, port = 4196;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+fs.mkdirSync(out, { recursive: true });
+const { browser, page, consoleLines } = await launch({ width: W, height: H });
+let patched = 0, served = 0; const bytes = fs.readFileSync(COPY);
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+await page.route(/sal-body\.rough\.glb/, async (route) => { served++; await route.fulfill({ status: 200, contentType: "model/gltf-binary", body: bytes }); });
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=${SEED}&preset=night.first&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 120000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`K7120 DRAW ${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; patched ${patched}; the copy served ${served} time(s), ${bytes.length} bytes`);
+const got = await page.evaluate(async ({ CAP_MS, CHUNK, CHK }) => {
+  const v = window.vrPoker; const auto = v.setAutoplay(true);
+  const T = window.__THREE, s = window.__gs;
+  const cy = []; s.scene.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && typeof o.morphTargetDictionary.collarYield === "number" && o.morphTargetInfluences) cy.push({ m: o, i: o.morphTargetDictionary.collarYield }); });
+  if (!cy.length) return { error: "no mesh carries collarYield" };
+  const body = cy[0].m; const pos = body.geometry.getAttribute("position");
+  const chk = CHK.points.map((c) => ({ i: c.i, d: Math.hypot(pos.getX(c.i) - c.p[0], pos.getY(c.i) - c.p[1], pos.getZ(c.i) - c.p[2]) * 1000 }));
+  const wOf = () => Math.max(...cy.map((e) => e.m.morphTargetInfluences[e.i]));
+  const t = performance.now(); let url = v.still("eyes"); const w0 = wOf(); let mode = "the page's own weight", stills = 1, most = w0, mostAt = v.state().tick;
+  while (wOf() < 0.9999 && performance.now() - t < CAP_MS) { v.step(CHUNK); url = v.still("eyes"); stills++; const w = wOf(); if (w > most) { most = w; mostAt = v.state().tick; } }
+  let wBefore = wOf();
+  if (wBefore < 0.9999) { mode = "HELD BY HAND at 1 (the page's own weight did not reach 1 within the cap)"; for (const e of cy) e.m.morphTargetInfluences[e.i] = 1; wBefore = wOf(); }
+  url = v.still("eyes"); stills++; const wAfter = wOf();
+  s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+  const img = new Image(); await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = url; });
+  const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0);
+  const rgb = (x, y, k) => { const d = g.getImageData(Math.round(x) - k, Math.round(y) - k, 2 * k + 1, 2 * k + 1).data; const a = [0, 0, 0]; for (let q = 0; q < d.length; q += 4) { a[0] += d[q]; a[1] += d[q + 1]; a[2] += d[q + 2]; } return a.map((z) => Math.round(z / (d.length / 4))); };
+  const pt = (i) => { if (!body.getVertexPosition) return null; const p = new T.Vector3(); body.getVertexPosition(i, p); p.applyMatrix4(body.matrixWorld); const q = p.clone().project(s.camera); const px = [((q.x + 1) / 2) * img.width, ((1 - q.y) / 2) * img.height]; return { i, w: p.toArray(), px, at: rgb(px[0], px[1], 0), mean5: rgb(px[0], px[1], 2) }; };
+  const sal = v.state().men.Sal;
+  return { auto, mode, w0, wBefore, wAfter, most, mostAt, stills, tick: v.state().tick, act: sal.action, since: sal.actionSince, chk, n: pos.count, meshes: cy.length, name: body.name, pts: [pt(6204), pt(7255)], url, W: img.width, H: img.height, ms: performance.now() - t, cam: { at: s.camera.getWorldPosition(new T.Vector3()).toArray(), fov: s.camera.fov } };
+}, { CAP_MS, CHUNK, CHK });
+if (got.error) { console.log("K7120 DRAW STOPPED: " + got.error); await browser.close(); stop(); process.exit(2); }
+fs.writeFileSync(path.join(out, "S.copy34.rough.png"), Buffer.from(got.url.split(",")[1], "base64"));
+const f = (x) => x.toFixed(4);
+console.log(`K7120 DRAW night ${SEED}: autoplay ${got.auto}; ${got.stills} stills drawn on the page, the last kept; played and drawn in ${(got.ms / 1000).toFixed(1)} s; tick ${got.tick}; action "${got.act}" since ${got.since}; eye ${got.cam.at.map((x) => (x * 1000).toFixed(0)).join(",")} fov ${got.cam.fov}; picture ${got.W}x${got.H}`);
+console.log(`K7120 DRAW the collar's weight: ${got.mode}; at tick 0 ${f(got.w0)}; before the kept still ${f(got.wBefore)}, after it ${f(got.wAfter)}; most met on the way ${f(got.most)} at tick ${got.mostAt}; meshes carrying it ${got.meshes} (${got.name}, ${got.n} points)`);
+console.log(`K7120 DRAW the body on the page against the copy's rest places (mm apart): ${got.chk.map((c) => `point ${c.i}: ${c.d.toFixed(3)}`).join("; ")}; the copy served ${served} time(s)`);
+for (const p of got.pts) console.log(p ? `K7120 DRAW point ${p.i}: world ${p.w.map((x) => (x * 1000).toFixed(1)).join(", ")} mm; px ${p.px.map((x) => x.toFixed(1)).join(", ")}; colour at the px ${p.at.join(",")}; mean of 5x5 px ${p.mean5.join(",")}` : "K7120 DRAW point: the page cannot place it (no getVertexPosition)");
+fs.writeFileSync(path.join(out, "draw.json"), JSON.stringify({ ...got, url: undefined }));
+for (const l of consoleLines.filter((l) => /error/i.test(l)).slice(0, 6)) console.log("page: " + l.slice(0, 300));
+await browser.close();
+stop();
+process.exit(0);

@@ -1,0 +1,6 @@
+K7120 DRAW rough ready 6.8 s; patched 1; the copy served 1 time(s), 4391260 bytes
+K7120 DRAW night 26: autoplay true; 16 stills drawn on the page, the last kept; played and drawn in 81.4 s; tick 350; action "sip" since 336; eye 0,1200,900 fov 70; picture 1280x960
+K7120 DRAW the collar's weight: the page's own weight; at tick 0 0.0000; before the kept still 1.0000, after it 1.0000; most met on the way 1.0000 at tick 350; meshes carrying it 1 (sal_body, 7601 points)
+K7120 DRAW the body on the page against the copy's rest places (mm apart): point 4681: 0.000; point 4997: 0.000; point 6204: 0.000; the copy served 1 time(s)
+K7120 DRAW point 6204: world 56.4, 867.6, -643.7 mm; px 664.5, 504.6; colour at the px 202,115,104; mean of 5x5 px 200,110,95
+K7120 DRAW point 7255: world -6.5, 867.6, -635.0 mm; px 637.2, 505.4; colour at the px 205,104,84; mean of 5x5 px 183,119,107

@@ -1,0 +1,13 @@
+K7120 FIND start: the 34 corners on the old copy alone: 34; the faces before them: 6 (vest faces 89 92 120 133 134 136); their rest places: 22 points on 10 places; of them moved the full 28 mm now: 6; ways (x, y, z): +x (-0.022, 0.014, -1.000), -x (0.045, -0.005, -0.999)
+K7120 FIND round 0: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND round 1: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND round 2: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND round 3: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND round 4: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND round 5: 22 points set to 28 mm: drawn corners under at weight 1: 41 (the 47 still under: 23; others: 18; of the 34: 17)
+K7120 FIND with those 22 points held to AT LEAST a floor (mm:count under at weight 1): 0:81 1:81 2:81 3:81 4:81 5:81 6:81 7:81 8:81 9:81 10:81 11:81 12:81 13:81 14:81 15:81 16:81 17:81 18:81 19:71 20:70 21:63 22:60 23:58 24:54 25:54 26:54 27:54 28:41
+K7120 FIND no floor brings every corner out; least count at floor 28 mm
+K7120 FIND THE MOVE: floor 28 mm on 22 points (10 rest places): 16 of them move further than on the old copy, by 0.51 to 28.00 mm (sum 167.61 mm); all rest points moved against the committed file: 76
+K7120 FIND with the move, in memory: drawn corners under at weights 0, 0.25, 0.5, 0.75, 1: 11, 12, 15, 13, 41 of 364 (old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47); point 6204: not, not, not, not, under; point 7255: not, not, not, not, under; edges of the rest against the committed rest over 1.5 times: 1, most 7.280x; edges weight 1 against rest over 1.5 times: 0, most 1.449x
+K7120 FIND the points by number: 4681 4684 4685 4688 4739 4804 4807 4808 4809 4811 4814 4860 4863 4866 4867 4870 4988 4992 4993 4996 4997 5001
+K7120 SECONDS 1.8

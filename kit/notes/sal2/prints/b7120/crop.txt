@@ -1,0 +1,1 @@
+K7120 CROP box (540, 394, 760, 614) of 1280x960; px in the box 48400: dark (every channel under 90) 13370, light (every channel over 150) 3243, other 31787

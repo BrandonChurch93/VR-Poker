@@ -1,0 +1,7 @@
+K7120 MAKE wrote /tmp/b7120/men/sal-body.rough.glb: 4391260 bytes, sha256 aad58c493c6abe41290464a645beea572423787ea1f4735172f052ad8eb7026b; floor 34 mm on 22 points; the old copy untouched: sha256 98f2148a45710ff7
+K7120 READ new copy against committed: points 7601; triangles the same True; yield the same True; colour the same True; rest points moved 76 (old copy 75), farthest 34.00 mm; against the old copy: 22 points differ
+K7120 READ +x point 6204 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the new copy 48.17, 33.34, 20.14, 14.80, 2.39 mm; by the nearest eye: not, not, not, not, under (1) (old copy: not, not, not, not, under)
+K7120 READ -x point 7255 at weights 0, 0.25, 0.5, 0.75, 1: nearest vest face on the new copy 45.72, 30.65, 17.38, 13.57, 2.20 mm; by the nearest eye: not, not, not, not, under (1) (old copy: not, not, not, not, under)
+K7120 READ drawn wing corners under the vest by the nearest eye, weights 0, 0.25, 0.5, 0.75, 1: new copy 11, 12, 15, 13, 19 of 364 (forecast at weight 1: 19; old copy 11, 12, 16, 30, 81; committed 11, 14, 86, 79, 47); at weight 1: of the 47 still under 19; of the 34 still under 0; others 0
+K7120 READ edges on the new copy: weight 1 against rest over 1.5 times 0, most 1.449x; its rest against the committed rest over 1.5 times 1, most 9.278x
+K7120 SECONDS 0.5
