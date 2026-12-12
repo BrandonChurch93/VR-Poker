@@ -1,0 +1,44 @@
+== b6929.1.tipturn.seed2.3bb48983.vince.down.out.txt
+6451 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6452 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6453 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6454 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6455 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6456 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6457 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+6458 palm card.12 joint 3.018 in 36 front 30 81.588 back 6 41.415
+   finger lines 231 on 21 ticks; with a card under the joint 30; with skin over a card 56; lines by the second rule 8
+== b6929.1.tipturn.seed2.3bb48983.vince.up.out.txt
+5018 palm card.12 joint 2.887 in 36 front 30 81.456 back 6 41.495
+5019 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+5020 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+5021 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+5022 palm card.25 joint -17.741 in 15 front 15 42.625 back 0 0.000
+   finger lines 231 on 21 ticks; with a card under the joint 27; with skin over a card 45; lines by the second rule 5
+== b6929.1.tipturn.seed2.3bb48983.donnie.down.out.txt
+5958 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5958 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5959 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5959 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5960 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5960 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5961 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5961 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5962 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5962 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5963 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5963 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5964 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+5964 middle1 card.8 joint 1.981 in 26 front 18 16.804 back 8 12.843
+5964 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+5965 ring1 card.8 joint -15.383 in 36 front 6 7.347 back 26 30.310
+5965 ring2 card.8 joint -6.844 in 15 front 6 7.347 back 9 21.036
+   finger lines 231 on 21 ticks; with a card under the joint 67; with skin over a card 86; lines by the second rule 17
+== b6929.1.tipturn.seed2.3bb48983.donnie.up.out.txt
+4710 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+4710 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+4711 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+4711 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+4712 index1 card.40 joint -3.318 in 10 front 9 11.895 back 1 2.818
+4712 palm card.31 joint -43.266 in 29 front 18 55.982 back 11 75.134
+   finger lines 231 on 21 ticks; with a card under the joint 37; with skin over a card 45; lines by the second rule 6

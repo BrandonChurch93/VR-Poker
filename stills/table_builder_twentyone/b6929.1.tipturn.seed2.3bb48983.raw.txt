@@ -1,0 +1,31 @@
+HEAD 3bb48983e99a15f6be28fe35f3eae66bbf65a757 changes 1 zz 1
+COMMAND ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=/home/user/prints/b6929.1.tipturn.seed2.3bb48983 NO_COLOR=1 npx vitest run --project unit tests/zz_tipturn.test.ts
+BOUNDS stopped after 75 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 3:56:45 AM available 7205 MB (the available column), disk 10335 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_tipturn.test.ts > zz tip turn > Vince's and Donnie's first and second joints and palm against a card, on a way
+ZZM HEAD seed 2, the list read; men Vince Donnie; pass A, nothing drawn, went to tick 6458 (the night over: false; cap 200000); ways found 4 of 4
+ZZM WAY Donnie up S 4699: card.8 share 0.000 to 0.111; read 4692 to 4712, drawn from 4629
+ZZM WAY Vince up S 5009: card.12 share 0.000 to 0.111; read 5002 to 5022, drawn from 4939
+ZZM WAY Donnie down S 5965: card.31 share 1.000 to 0.889; read 5958 to 5978, drawn from 5895
+ZZM WAY Vince down S 6458: card.12 share 1.000 to 0.889; read 6451 to 6471, drawn from 6388
+ZZM PASS B went to tick 6471; ticks drawn 336
+ZZM FILE Donnie up: 492 lines
+ZZM FILE Vince up: 492 lines
+ZZM FILE Donnie down: 496 lines
+ZZM FILE Vince down: 495 lines
+
+ ✓ |unit| tests/zz_tipturn.test.ts (1 test) 5913ms
+     ✓ Vince's and Donnie's first and second joints and palm against a card, on a way  5912ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  10:56:46
+   Duration  8.58s (transform 2.14s, setup 0ms, import 2.51s, tests 5.91s, environment 0ms)
+
+EXIT 0
+END 3:56:55 AM, 10 s by the wall; available at the least 6660 MB, now 7188 MB (the available column), read each second; disk 10335 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_tipturn.test.ts sha256 b514993b814e0f4f406cebbb6fee51ae284ecf7b165932daa6d9dd33e98ee69b; after: changes 0, zz 0, running 0

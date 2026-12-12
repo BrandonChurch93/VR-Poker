@@ -1,0 +1,118 @@
+B6929 (1): RESULT OF SCRATCH TRIAL (a), THE BOWED WAY, BALL 100 mm
+The table's second builder, 3:58 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me in the two starts below or in the named
+earlier prints; NOT CAST by the first table. Headset: UNKNOWN
+against every number. Seed 2, rough tier, the list read. The trial
+is NOT OFFERED, NOT LAID, named for no join. No test of record was
+run, written or changed; no bar is set. Faults are FOUND, NOT
+MENDED, and called nothing more.
+
+THE TRIAL: commit 3bb48983e99a15f6be28fe35f3eae66bbf65a757 on my
+scratch branch twentyone/scratch-a-b6929-on-0743 (one commit on the
+top 0743e0b4; src/scenes/table/draw.ts alone, 60 in, 1 out).
+The forecast was pushed first: stills commit 1e71dadf, at 3:56:22
+AM by the clock (its head says 3:57 AM: that time was not read
+from the clock; a miss of mine).
+
+THE STARTS (bash /tmp/b6929.1.sh, b6929.1.sh.txt; one process)
+ Before, 3:56:39 AM: 7,200 MB on the available column of free -m,
+  10,348 MB free on / (df -m /), nothing running.
+ 1. NO_COLOR=1 npm run typecheck
+    3:56:40 to 3:56:45 AM, exit 0, 5 s by the wall, bound 75 s;
+    available 5,671 MB at the least.
+ 2. ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=/home/user/prints/
+    b6929.1.tipturn.seed2.3bb48983 NO_COLOR=1 npx vitest run
+    --project unit tests/zz_tipturn.test.ts
+    3:56:45 to 3:56:55 AM, exit 0, 10 s by the wall, bound 75 s,
+    1 passed, vitest's Duration 8.58 s; available 6,660 MB at the
+    least. The probe was copied in and taken out again (0 left).
+ After, 3:56:56 AM: 7,181 MB available, 10,347 MB free on /, home
+  7a5b884d, 0 changes, nothing running. B6929 (4) was not used.
+ The probe: zz_tipparts with the one line a card a tick added by
+  B6929 (1) ("ZZP Q ... turn ... degrees"; b6929.1.probe.diff.txt);
+  sha256 b514993b814e0f4f406cebbb6fee51ae284ecf7b165932daa6d9dd33e
+  98ee69b. 105 Q lines in each of the four prints.
+ Readers, unchanged: python3 b6906.parts.py.txt <four prints>
+  (b6929.1.parts.out.txt); python3 b6893.rule2.py.txt <four prints>
+  (b6929.1.rule2.out.txt); the ZZP SUM, C and Q lines by grep.
+
+DONNIE, first and second joints, pairs through a card on the way
+                    top       H         (b)       (a)
+                    0743e0b4  b6f774e2  225b1c44  3bb48983
+ down, in all       38        8         34        4
+  5965              22        5         5         4
+  5966              6         1         21        0
+  5967              5         1         4         0
+  5968              5         1         4         0
+ down, deepest mm   16.229    7.347     14.237    7.347
+ up, in all         39        4         59        0
+  4706              5         1         6         0
+  4707              6         1         26        0
+  4708              6         1         26        0
+  4709              22        1         1         0
+ up, deepest mm     16.093    2.818     18.166    none
+ The 4 left on the way down are all on tick 5965 and all with
+ card.8, the card he gives up, which goes on a path of its own and
+ is not placed by this form: ring1 and ring2 7.347 mm, pinky1 and
+ pinky2 4.089 mm. With a card of his fan on its way: 0 down, 0 up.
+ The palm through a card on the way: top 4 down, 8 up; H 16, 20;
+  (b) 7, 13; (a) 0, 0. The thumb's two joints: 0, 0 under (a).
+ Any part through a card, the 21 ticks, in his hand and on the way:
+  top 85 down, 65 up; H 67, 42; (b) 84, 90; (a) 47, 18. Under (a)
+  all 18 up and 43 of the 47 down are IN HIS HAND, as on every
+  tree (the palm 5 a tick, index1 1 a tick of 2.818 mm, middle1
+  with card.8 on 5964): the hand's pose, not the way.
+ Lines by the second rule of fault 1 (b6893.rule2.py.txt): top 28
+  down, 20 up; H 25, 14; (b) 33, 23; (a) 17, 6.
+ A card's rim through a card (ZZP SUM 2): 0 of 21 ticks both ways,
+  on all four trees.
+
+THE STEP OF card.31 (the longest way of his fan), mm a tick
+ down 5965 40.451; 5966 58.593; 5967 58.593; 5968 13.126 (the way
+  stands, his hand moves); 5969 57.988; 5970 58.044; 5971 58.044;
+  5972 21.762 (stands); 5973 to 5975 54.386.
+ up   4699 59.720; 4700 0.064; 4701 to 4703 59.700; 4704 0.259;
+  4705 59.680; 4706 59.667; 4707 58.798; 4708 0.317; 4709 58.779;
+  4710 40.600.
+ LARGEST: 58.593 mm down, 59.720 mm up (tick 4699). No step of a
+ card of his is over 60 mm in the 42 ticks read; the least room
+ under the bar is 0.280 mm. Largest on the other trees: top 49.122
+ mm (4699; my mails of 3:24 and 3:25 AM said 49.092: wrong by
+ 0.030), H 196.368 mm, (b) 55.262 mm.
+
+THE TURN IN A TICK (the new line; never printed on another tree)
+ Donnie: the most 25.210 degrees (card.31 on 5965 to 5967, 5969,
+  4706, 4707, 4709, 4710); 6.584 degrees on the other going ticks.
+  None over 30 degrees in the 42 ticks read.
+ Vince: the most 14.007 degrees down, 13.997 up. None over 30.
+ On the top, H and (b) the turn stays UNKNOWN: not printed there.
+
+VINCE: his two prints, the Q lines left out, differ from the top's
+ in 0 lines (diff). Every count of his as the top's.
+
+FORECAST AGAINST READING
+ MET: type check and read, exit 0 in 5 and 10 s. Down 4 (forecast
+  4 to 7; by the tick 4, 0, 0, 0 against 4 to 6, 0 to 1 each). Up
+  0 (0 to 3). Deepest down 7.347 mm, up none. Largest step down
+  58.593 mm (58.3 to 59.3). Out of and into his hand 40.451 and
+  40.600 mm (40 to 41). No turn over 30 degrees. Any part 47 down
+  (8 to 30 MISSED, see below), 18 up (2 to 25, met). Vince: 0
+  lines differ from the top's (0 to 2).
+ MISSED:
+  1. Largest step up: 59.720 mm on tick 4699, where I forecast 59.6
+     to 60.9 with 60.534 mm on tick 4705 and wrote "OVER 60 mm on
+     the way up is forecast". It is not over: 4705 read 59.680 mm.
+     My sum rebuilt his hand's place from the top's printed places
+     (0.1 mm) divided by the share; the 0.85 mm was that sum's own.
+  2. Any part, way down: 47, where I forecast 8 to 30. I left out
+     the 43 pairs in his hand on the seven ticks before the way.
+  3. The most turn: 25.210 degrees, where I forecast 26 to 28.
+  4. Lines: 60 in, 1 out, against "about 25" of b6922.1.paper.txt.
+  5. The forecast's head time (3:57 AM) was not read from the clock.
+
+WHAT (a) DOES NOT SAY
+ One seed, his first way down and first way up, 21 ticks each. The
+ room under 60 mm is 0.280 mm on these two ways; another way of his
+ (a hand farther from his row) is UNKNOWN. tests/table.fansteps.
+ test.ts was NOT run (B6929 (3): the lead rules its one start). A
+ look at a picture of the bowed way: none taken; UNKNOWN.
