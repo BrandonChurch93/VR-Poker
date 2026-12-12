@@ -4737,3 +4737,57 @@ Forecast, the lips' box, over the frames that move it:
   than 10 degrees in 5 to 30 in 100 of the frames.
 - EF5: the most points further off by over 10 degrees in one
   frame is over 83.
+
+## Every frame of Donnie's line files: the read (6:55 PM MT). EF1, EF2 FELL; EF3, EF4, EF5 held
+
+Reader off_by_point_on_two_files_over_every_frame_of_donnies_
+line_files.py, committed at 294905121 with the forecast before
+its first run; run once, one process, 7 minutes 12 seconds, on
+the join's tree 0743e0b4e (/tmp/w/j3, read only); both files
+read back after (ecafd11e, 13409779). Record b6437/b6635_off_
+by_point_film_ecafd11e_against_scratch_13409779_over_every_
+frame_of_donnies_line_files_join_0743e0b4e.json. Read against
+his records: the arithmetic is his, copied; no record of his
+reads a frame of a file. The lines below are laid from the
+record by a line of my own, NOT a committed reader. The files'
+frames, not what the page draws; TIER film; NOT FITTED; not a
+draw; a read on the scratch film calls nothing MET and places
+nothing. A = ecafd11e, B = the scratch. The lips' box.
+MEASURED: 170 line files, 29,607 frames, 24,373 different
+faces; 29,126 frames move the box. Of those frames:
+- the scratch reads fewer points over 10 degrees off than
+  ecafd11e in 23,268 (79.9 in 100); the same count in
+  4,012 (13.8 in 100); MORE in 1,846 (6.3 in 100).
+- one or more points read further off on the scratch by over
+  10 degrees in 8,519 (29.2 in 100); 15 or more in
+  4,494 (15.4 in 100); 50 or more in 392 (1.3 in 100); 80 or more in
+  105 (0.4 in 100). 15 or more by over 20 degrees in 1,186 (4.1 in 100).
+  78 of the 170 files hold a frame of 15 or more.
+- the scratch's largest off is over ecafd11e's by more than 10
+  degrees in 2,204 (7.6 in 100); ecafd11e's over the
+  scratch's by more than 10 in 3,695 (12.7 in 100).
+- a point of the box reads over 90 degrees off on ecafd11e in
+  25,143 (86.3 in 100), on the scratch in 23,885 (82.0 in 100);
+  more such points on the scratch than on ecafd11e in
+  4,686 (16.1 in 100), more on ecafd11e in 6,989 (24.0 in 100).
+- the counts over 10 degrees off summed over the frames:
+  7,959,024 on ecafd11e, 6,543,011 on the scratch.
+- the most points further off by over 10 degrees in one frame:
+  108. The first three: E4.06 frame 29 (681 to 646 over 10; largest 127.1 to 145.9; over 90: 8 to 33); G3.07 frame 128 (683 to 648 over 10; largest 127.4 to 145.9; over 90: 8 to 33); G3.08 frame 79 (683 to 648 over 10; largest 127.4 to 145.9; over 90: 8 to 33).
+- where the scratch's count stands most over ecafd11e's:
+  C7.09 frame 105, 226 to 254, no point further off by over 10.
+- EF1 FELL at one cell of the ten: at G3.07 frame 187 this
+  reader says ecafd11e's largest 91.7 where my record of his
+  reader says 91.6; the other nine equal. This reader takes
+  the byte's weight whole; my frames' reader writes it to 4
+  places. Not read further.
+- EF2 FELL: more over 10 on the scratch in 6.3 in 100 of the
+  frames (forecast under 5).
+- EF3 held: 15.4 in 100. EF4 held: 7.6 in 100. EF5 held: 108.
+So over every frame of the files the scratch reads fewer
+points over 10 degrees off in about 80 in 100, and in about
+15 in 100 it turns 15 or more points of the box further off
+by over 10 degrees. As ecafd11e stands, a point of the box
+reads over 90 degrees off in 86.3 in 100 of the frames.
+Whether any of this shows in a draw is UNKNOWN: none was run.
+Forecasts in all: 349 cells, 80 not held, 4 not judged.

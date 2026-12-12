@@ -5855,3 +5855,11 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   every shape of two frames turns 22 and 31 points of the box
   past 90 degrees off. Forecasts: 344 cells, 78 not held, 4
   not judged.
+- 6:55 PM MT, Dec 11 (a read; nothing MET, nothing mended): over
+  every frame of Donnie's line files that moves the lips' box
+  (29,126) the scratch film 13409779 reads MORE points over
+  10 degrees off than ecafd11e in 1,846 and turns 15 or more
+  points further off by over 10 degrees in 4,494. As ecafd11e
+  stands a point of the box reads over 90 degrees off in
+  25,143 of those frames (his arithmetic; not a draw).
+  Forecasts: 349 cells, 80 not held, 4 not judged.

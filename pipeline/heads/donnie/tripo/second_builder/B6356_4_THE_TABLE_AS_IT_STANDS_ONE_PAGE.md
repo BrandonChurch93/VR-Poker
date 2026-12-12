@@ -728,6 +728,28 @@ points to a block at its foot. Nothing is built.
     chance; not leaned on. Forecasts 344 cells, 78 not held, 4
     not judged. Nothing made, fitted, offered or called MET.
 
+96. Added 6:55 PM MT: EVERY frame of Donnie's 170 line files (the
+    join's tree 0743e0b4e; 29,607 frames, 29,126 move the
+    lips' box; the files' frames, not what the page draws),
+    film ecafd11e against the scratch 13409779, his arithmetic
+    copied (my reader off_by_point_on_two_files_over_every_
+    frame_of_donnies_line_files.py; record b6437/b6635_off_by_
+    point_film_ecafd11e_against_scratch_13409779_over_every_
+    frame_of_donnies_line_files_join_0743e0b4e.json; no record
+    of his reads a frame). The scratch reads fewer points of
+    the box over 10 degrees off in 23,268 frames (79.9 in
+    100), the same in 4,012, MORE in 1,846 (6.3 in 100; EF2
+    fell). 15 or more points read further off on the scratch
+    by over 10 degrees in 4,494 frames (15.4 in 100), 50 or
+    more in 392, 80 or more in 105; the most 108 (E4.06 frame
+    29). The scratch's largest off is over ecafd11e's by more
+    than 10 degrees in 2,204 frames; the other way in 3,695.
+    As ecafd11e stands a point of the box reads over 90
+    degrees off in 25,143 frames (86.3 in 100); on the scratch
+    in 23,885. EF1 fell at one cell (91.7 against 91.6).
+    Forecasts 349 cells, 80 not held, 4 not judged. Not a
+    draw; nothing made, fitted, offered or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

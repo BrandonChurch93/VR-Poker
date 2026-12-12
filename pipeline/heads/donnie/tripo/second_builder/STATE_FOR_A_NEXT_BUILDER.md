@@ -2273,3 +2273,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   with 255 records: do not lean on its share. Forecasts 344
   cells, 78 not held, 4 not judged. One page items through
   95. Misses of order seven. Next mail 7:06 PM.
+- 6:55 PM MT, Dec 11: the read to lean on for speech is over every
+  frame: off_by_point_on_two_files_over_every_frame_of_
+  donnies_line_files.py --root TREE --a A.glb --b B.glb --json
+  TIER.json --out O.json (one process, about 7 minutes on the
+  film). On it the scratch reads fewer over 10 degrees off in
+  79.9 in 100 of the frames and turns 15 or more points of
+  the lips' box further off by over 10 degrees in 15.4 in
+  100. Forecasts 349 cells, 80 not held, 4 not judged. One
+  page items through 96. Next mail 7:06 PM.
