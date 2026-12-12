@@ -534,7 +534,7 @@ Next, running: that. Why: NOT READ. Nothing MET. Items 163-165. Mail 1:30 AM.
 
 SENT 1:03 AM MT Dec 12 (the words above, 148 by wc -w).
 
-## Mail of 1:27 AM MT Dec 12 (148 words; NOT YET SENT)
+## Mail of 1:27 AM MT Dec 12 (148 words)
 
 Clock 1:27 AM MT. Disk / 3014 MB. Tip 43436f86d. By sum, read against his records (none holds these); no head file made; nothing fitted, drawn, offered.
 MISSES FIRST: 125 of 551 forecasts fallen, 5 not judged. New: MQ3.
@@ -545,3 +545,5 @@ Further off where the summed rows turn the stored normal over 10 degrees past wa
 Every shape, further off per 1,000 moved, by rows' summed weight at the point: to 0.5: 1.9; over 1.5: 94.3.
 Why: NOT READ. Nothing MET. Items 166-168.
 Next: which shapes' rows stand together there. Mail 1:55 AM.
+
+SENT 1:27 AM MT Dec 12 (the words above, 148 by wc -w).
