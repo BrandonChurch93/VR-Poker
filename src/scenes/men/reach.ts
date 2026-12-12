@@ -1245,7 +1245,18 @@ export const makeReach = (
         const gx = wrist.x - hEdge.x, gz = wrist.z - hEdge.z, gl = Math.hypot(gx, gz);
         if (gl > CORNER_IN_M) corner = hGate.set(hEdge.x + (gx / gl) * CORNER_IN_M, TABLE.feltY + CORNER_OVER_M, hEdge.z + (gz / gl) * CORNER_IN_M);
       }
-      if (held) alongBy(cameWrist, ahead, corner, wrist, along, wrist);
+      // (The gate for a wrist past the corner, a scratch trial, B7025 (1)) A held payment whose wrist is past its
+      // corner, or came in over it, and is still outside the table's edge (`edgeOutM`) and under the gate's height
+      // takes the same gate from where it stands.
+      let byCorner = ahead;
+      if (held && !ahead && Math.hypot(cameWrist.x, cameWrist.z) >= REACH.edgeOutM && cameWrist.y < TABLE.feltY + CORNER_OVER_M) {
+        const gx = wrist.x - cameWrist.x, gz = wrist.z - cameWrist.z, gl = Math.hypot(gx, gz);
+        if (gl > CORNER_IN_M) {
+          corner = hGate.set(cameWrist.x + (gx / gl) * CORNER_IN_M, TABLE.feltY + CORNER_OVER_M, cameWrist.z + (gz / gl) * CORNER_IN_M);
+          byCorner = true;
+        }
+      }
+      if (held) alongBy(cameWrist, byCorner, corner, wrist, along, wrist);
       else wrist.lerpVectors(cameWrist, wrist, along);
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.

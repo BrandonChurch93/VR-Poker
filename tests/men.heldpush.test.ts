@@ -30,19 +30,18 @@ import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man"
 import { readTheList } from "../src/sound/testing/listread";
 
 const BAR_MM = WRIST_PACE_M * 1000;
-// THE PROBE OF B6981 (2) (a scratch print): this start reads seed 3, ticks 85,900 to 85,990, Donnie alone drawn. The
-// row's title below keeps its own words of seed 2 and is not this start's.
-const SEED = 3;
-const FROM = 85_900;
-const TO = 85_990;
+// THE ROW ON SEED 2 AGAIN (B7025 (1), a scratch print): the row's own night and window, Donnie alone drawn.
+const SEED = 2;
+const FROM = 47_380;
+const TO = 47_640;
 type Man = "Vince" | "Donnie";
 type Side = "L" | "R";
 const MEN: readonly Man[] = ["Donnie"];
 // THE PRINT OF B6891 (4) (a scratch print, no bar): Donnie's pads against the felt, tick by tick, as
 // tests/men.reach.helpers.ts takes them (its PAD, railR, feltY and its lines 280 to 288 and 335 to 338).
 const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
-const PADS_FROM = 85_924;
-const PADS_TO = 85_970;
+const PADS_FROM = 47_408;
+const PADS_TO = 47_470;
 const RAIL_R = TABLE.feltRadius + TABLE.railRise;
 const FELT_Y = TABLE.feltY;
 // THE PROBE OF B6933 (1) (a scratch print, no bar): every pad point of Donnie's against the rail AS DRAWN, read from
