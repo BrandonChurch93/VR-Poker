@@ -1,0 +1,11 @@
+b6965.words.txt -- the second mouth's builder, first words on B6965 (Road H granted). Pushed first. NO START YET.
+WHAT I DO NOW, by hand, reads of my own tool files and prints alone, each cut at 200 letters with a head:
+  /tmp/l99/c208.sh (the tool of the one draw of B6954), c208.out, c208.full.txt, c165_chain.sh, /tmp/don/cap.sh,
+  /tmp/don/onec.sh, b6954.draw.paper.txt, b6954.npmlogs.before.txt, c208c.npmlogs.after.txt.
+THEN: the one word of line 24 of my chain (-t "film, the hold" where -t "film" stands), a copy of the chain as it stood
+ kept beside it (c165_chain.before_b6965.sh) and the diff; the draw tool c213.sh made from c208.sh, taking the label
+ and the film as its words; the words and forecast of each draw. All pushed before the first start.
+No gate moved. No test changed. The wall of 800 s stands. Nothing laid but the lay folder of B6954 (2) (a), made for each
+ draw and moved after it into my tool folder. Nothing placed, offered or deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
