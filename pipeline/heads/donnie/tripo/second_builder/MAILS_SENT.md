@@ -1200,3 +1200,5 @@ By sums the tell lifts the near brow's inner end 6.8 px of 1080 rows in my still
 (2) My proposal: DROP. The quiet's add does no harm that can be seen; the change would mend nothing seen.
 (3) Left unseen, no start asked: the grin (22 of 23); the temper.
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
+
+SENT 11:53 AM MT Dec 12: both mails on B7127 to /root (1 of 2 low, 2 of 2 high), delivered.

@@ -4227,3 +4227,13 @@ and you say which in your next mail."
   plain laugh at the seat's size; my proposal: DROP.
 - Forecast (item 248) missed four. No start is granted now.
 - Free on / 2924 MB. Next item 251; next mail files m9, m10.
+
+## End of the B7127 turn, 11:53 AM MT Dec 12
+
+- B7127 (2) and (3) done and mailed (items 248, 249, 250).
+  The one start is spent; no start is granted now.
+- My holding stands on paper only: the bluff cannot be told
+  from the plain laugh at the seat's size; proposal: DROP.
+- pgrep count of vite, chrom, headless, tsx: 0. Free on /
+  2920 MB. Next item 251; next mail files m11, m12.
+- I stop here until the lead's ruling; no mail promised.
