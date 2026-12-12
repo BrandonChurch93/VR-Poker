@@ -1,0 +1,63 @@
+// PROBE, never committed (taken out again): the lead's B6940 (2), the takes for the stills of Donnie's two ways
+// (made from zz_firsttake; Donnie's cards printed in Sal's place, no expect on the cut). The night of
+// tests/table.loosesteps (night.first, seed 2, mode capture, the player played by the game, the sound's list read
+// first as the page reads it) is stepped to each tick of ZZ_TICKS and the state written down as a take of one state
+// for the page to draw. The head is set at the seat's eye turned to the felt's middle, as in my other seat stills.
+// Prints, at each tick: what Sal is doing and since when, salFanUp, and his cards (spot, data.fanUp, the world's place).
+import { createHash } from "node:crypto";
+import { writeFileSync } from "node:fs";
+import { describe, expect, it } from "vitest";
+import { clockNumbers } from "../src/core/config";
+import type { Thing } from "../src/core/world";
+import { TAKE_SLICES, startNight } from "../src/capture/worldtake";
+import { eyesOf as playerEyes, TABLE } from "../src/scenes/table/layout";
+import { readTheList } from "../src/sound/testing/listread";
+
+describe("zz donnie take", () => {
+  it("writes the takes", async () => {
+    const read = await readTheList();
+    console.log(`ZZT LINES TIMED: ${read.said}`);
+    const TICKS = String(process.env.ZZ_TICKS ?? "31055,31056,31057").split(",").map(Number);
+    const CUT = Number(process.env.ZZ_CUT ?? 5965);
+    expect(TICKS.length).toBeGreaterThan(0);
+    const DIR = process.env.ZZ_OUTDIR!;
+    const TAG = process.env.ZZ_TAG!;
+    const n = startNight({ preset: "night.first", seed: 2, mode: "capture", autoplay: true });
+    const w = n.engine.world as unknown as Record<string, unknown> & { things: { list: Thing[] }; hands: { head: unknown }; ui: { captionsOn: boolean }; tick: number; men: Record<string, { action: string; variant: number; actionSince: number }> };
+    const mid = [0, TABLE.feltY, 0];
+    const eye = [...playerEyes("You")] as number[];
+    const norm = (v: number[]) => { const l = Math.hypot(...v); return v.map((x) => x / l); };
+    const cross = (p: number[], q: number[]) => [p[1] * q[2] - p[2] * q[1], p[2] * q[0] - p[0] * q[2], p[0] * q[1] - p[1] * q[0]];
+    const z = norm([eye[0] - mid[0], eye[1] - mid[1], eye[2] - mid[2]]);
+    const x = norm(cross([0, 1, 0], z));
+    const y = cross(z, x);
+    const m = [x[0], y[0], z[0], x[1], y[1], z[1], x[2], y[2], z[2]];
+    const tr = m[0] + m[4] + m[8];
+    let q: number[];
+    if (tr > 0) { const s = 0.5 / Math.sqrt(tr + 1); q = [(m[7] - m[5]) * s, (m[2] - m[6]) * s, (m[3] - m[1]) * s, 0.25 / s]; }
+    else if (m[0] > m[4] && m[0] > m[8]) { const s = 2 * Math.sqrt(1 + m[0] - m[4] - m[8]); q = [0.25 * s, (m[1] + m[3]) / s, (m[2] + m[6]) / s, (m[7] - m[5]) / s]; }
+    else if (m[4] > m[8]) { const s = 2 * Math.sqrt(1 + m[4] - m[0] - m[8]); q = [(m[1] + m[3]) / s, 0.25 * s, (m[5] + m[7]) / s, (m[2] - m[6]) / s]; }
+    else { const s = 2 * Math.sqrt(1 + m[8] - m[0] - m[4]); q = [(m[2] + m[6]) / s, (m[5] + m[7]) / s, 0.25 * s, (m[3] - m[1]) / s]; }
+    const last = Math.max(...TICKS);
+    while (w.tick < last) {
+      n.engine.step(1);
+      if (!TICKS.includes(w.tick)) continue;
+      const don = w.men.Donnie!;
+      const cards = w.things.list.filter((t) => t && t.kind === "card" && t.data?.seat === "Donnie" && t.where !== "away");
+      console.log(`ZZT TICK ${w.tick} (${w.tick - CUT >= 0 ? "+" : ""}${w.tick - CUT}): Donnie doing "${don.action}".${don.variant} since ${don.actionSince}; his cards: ${cards.map((t) => `${t.id} slot ${String(t.data?.slot)} spot ${String(t.data?.spot)} fanUp ${t.data?.fanUp === undefined ? "none" : String(t.data.fanUp)}`).join(" | ")}`);
+      // The take is of a copy with the head set; the night's own head is left as it is, so the later ticks are the night's.
+      const slices = Object.fromEntries(TAKE_SLICES.map((s) => [s, [[0, JSON.parse(JSON.stringify(w[s]))]]])) as Record<string, [number, Record<string, unknown>][]>;
+      slices.hands![0]![1] = { ...slices.hands![0]![1], head: { ...(slices.hands![0]![1].head as object), p: eye, q } };
+      const take = {
+        format: "vr-poker-world-take", version: 1, preset: "night.first", seed: 2, mode: "capture", startTick: w.tick, ticks: 0, clock: clockNumbers(), autoplay: false, cards: null, line: null,
+        captions: w.ui.captionsOn, script: [],
+        slices,
+        sound: [], soundCount: [[0, 0]], disturbances: [], standIns: [`made by hand: night.first, seed 2, mode capture, the player played by the game, the list read, stepped to tick ${w.tick} by the probe zz_donnietake, the head set at the seat's eye turned to the felt's middle`],
+      };
+      const text = JSON.stringify(take) + "\n";
+      const out = `${DIR}/first.t${w.tick}.${TAG}.take.json`;
+      writeFileSync(out, text);
+      console.log(`ZZT TAKE ${out}, ${text.length} bytes, sha256 ${createHash("sha256").update(text).digest("hex")}; head p (${eye.join(", ")}), q (${q.map((v) => v.toFixed(6)).join(", ")})`);
+    }
+  }, 300000);
+});

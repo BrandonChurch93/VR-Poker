@@ -1,0 +1,61 @@
+B6940 (2): FORECAST AND BOUNDS, PUSHED BEFORE THE FIRST START
+The table's second builder, 4:39 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. Headset: UNKNOWN. Nothing is offered,
+joined or laid; no test of record written or changed; no bar set.
+
+WHAT IS MADE
+ Stills from the seat, rough tier, 2720 x 1530, seed 2, the night
+ of night.first played by the game, the list read: Donnie's first
+ way up (ticks 4699 to 4708, S to S+9) and first way down (ticks
+ 5965 to 5974, S to S+9), every tick, on trial (a) 3bb48983 and on
+ the top 0743e0b4: 40 stills. The head is the seat's eye turned to
+ the felt's middle, as in my other seat stills. Then two sheets,
+ one a way: the top above, (a) below, ten cells across, each cell
+ one box of a still, the same box in all twenty cells; the box is
+ reckoned from where Donnie's cards' middles fall, not chosen by
+ eye. NO LABEL, WORD OR MARK IS DRAWN IN A PICTURE; what lies where
+ is in the sheet tool's print.
+
+THE STARTS, ONE AT A TIME (bash /tmp/b6940.2.sh <top|a> <step>;
+b6940.2.sh.txt), nothing beside one:
+ 1 top take   ZZ_TICKS=<the 20 ticks> ZZ_CUT=5965 ZZ_OUTDIR=/home/
+              user/stills/b6940 ZZ_TAG=0743e0b4 NO_COLOR=1 npx
+              vitest run --project unit tests/zz_donnietake.test.ts
+              forecast 10 s, bound 13 s
+ 2 top down   VRPOKER_AGENT=table_builder_twentyone node /home/
+              user/probes/still-strip-donnie.mjs --takes <the ten>
+              --tier rough --format seatStill --outdir /home/user/
+              stills/b6940 --tag down.0743e0b4
+              forecast 135 s, bound 168 s
+ 3 top up     the same with the way up's ten; 135 s, bound 168 s
+ 4 a take     as 1 on 3bb48983; 10 s, bound 13 s
+ 5 a down     as 2 on 3bb48983; 135 s, bound 168 s
+ 6 a up       as 3 on 3bb48983; 135 s, bound 168 s
+ Bounds are 1.25 times the forecast, to the second below. A start
+ that ends by its bound alone goes once more at 1.5 times the bound
+ (19 s; 252 s) and I say so (B6940 (5)). No start under 1,640 MB on
+ the available column or 2,000 MB free on /; stopped under 1,600
+ MB available. The probe zz_donnietake is untracked, beside the
+ tree for its start only and taken out again; the two tools stay
+ outside the tree. Then the sheets: python3 /home/user/probes/
+ strip6940.py (no draw; seconds).
+
+FORECAST
+ Takes: 20 on each tree; each tick's take the same bytes (sha256)
+  on both trees, 20 of 20: (a) changes the drawing alone.
+ Seconds: a page of ten draws 135 s (5 s to load, the first draw
+  20 s, nine of 12 s; my five-draw page of Dec 11 took 73.9 s).
+ Memory: available column not under 5,500 MB. Disk: 40 stills of
+  about 6.6 MB, 265 MB in all, outside the tree.
+ Where his cards fall in the picture: inside it, right of the
+  middle, x 1,650 to 2,150 px, y 450 to 800 px. If a middle falls
+  outside the picture I say so and the box is moved in.
+ Steps printed by the draws (a card's middle from the take before):
+  the top's largest 49.1 mm (way up); (a)'s largest 59.7 mm (way
+  up) and 58.6 mm (way down), as my probe read them.
+ The look (a forecast of a look, not a reading): on the top the
+  card goes in a straight line from row to hand, through where his
+  fingers are; under (a) it goes round them, bowed toward the seat
+  or the room by up to about 100 mm at the middle of the way, 40
+  to 90 px in the picture. Whether that reads as a hand taking a
+  card: UNKNOWN until seen, and then only STATED from my own look.
