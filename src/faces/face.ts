@@ -262,8 +262,10 @@ export const faceAt = (input: FaceInput): Face => {
       if (pitch > clampedMax) pitch = clampedMax;
     }
   }
-  // B1151 (3): Per-man laugh-shake lid floor flag from live.ts (no man's name in face.ts).
-  const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? pitch - headPitch : pitch;
+  // B1151 (3) / B6720 (3) trial (a): pitchLid acts on dynamic downward head dips (nod accents and,
+  // where LAUGH_SHAKE_PITCH_LID_BY_MAN[man] is true, laugh head-shake), never on steady look.head.pitch.
+  const dynamicPitch = Math.max(0, pitch - look.head.pitch);
+  const lidPitch = laughSoundActive && !LAUGH_SHAKE_PITCH_LID_BY_MAN[man] ? dynamicPitch - headPitch : dynamicPitch;
   const pitchLid = lidPitch > 0 ? Math.min(PITCH_LID_MAX, lidPitch * PITCH_LID_PER_RAD) : 0;
 
   // Lids (B1744 (6)): single-place lid rule.
