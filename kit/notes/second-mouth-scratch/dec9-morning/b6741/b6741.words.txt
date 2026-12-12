@@ -1,0 +1,31 @@
+B6741 WORDS, the second mouth's builder, written before any read of B6741 (5). Clock last read 8:52:08 PM MT Dec 11 (Mail 508's clock read).
+No draw, no make. I change no test. One process at a time. Each read below runs only after this file and its tool are pushed.
+
+(a) WHETHER THE FAR DOTS TAKE REST PLACES ALONE OR THE SHAPES' STEPS TOO
+ Reads: c118.py (as pushed) on tests/world.donnie.fardots.test.ts at bcbbbe7c, by line ranges and by regex; and on the python files the test
+ runs to make what it serves (maskhead.py, join_variants.py), wherever the test's own lines say they are.
+ I look for: what the page is served; at which ticks the stills are taken; whether the head is posed by its shapes at those ticks; what the
+ kept record holds; whether the stills' colours depend on normals.
+ FORECAST A1: the far dots take the shapes' steps too. The page plays him and the stills are taken at ticks 40, 71, 100 and on, with his
+  shapes at work; the record holds the posed places. Three in four.
+ FORECAST A2: the stills are of flat colours with no light, so a change of normals alone moves no far-dots count. Two in three.
+ FORECAST A3 (B6741 (6)): the page's own file cannot be hashed with no change to a test. The test makes the two served files in a
+  temp folder and prints no hash of them; whether the folder is kept after the run: UNKNOWN. If it is kept, a sha256sum of the two files
+  after a draw would do it with no change to a test; I say so on paper and run nothing.
+
+(b) THE SHAPES' PLACE STEPS OF THE TRIAL AGAINST THE BASE'S
+ python3 -B c144.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 81 /tmp/l11/s6650.film.glb /tmp/l11/bk1.film.glb /tmp/l11/eb1.film.glb > c144.out
+ CONTROL FIRST: eb1's rest places against the base's must be off in exactly 6 rows, each by 1.000 mm (c143's number). If not, it prints and stops.
+ The NORMAL steps are a second check that the tool reads the trial and not the base twice: they should differ.
+ FORECAST B1: the control holds. Nineteen in twenty.
+ FORECAST B2: the trial against the base: POSITION steps off in 0 shapes; NORMAL steps off in at least one shape (the number not forecast). Four in five.
+ FORECAST B3: eb1 against the base: POSITION steps off in 0 shapes (fit_mouth.py line 1181 keeps the steps). Three in four.
+ FORECAST B4: bk1 against the base: POSITION steps: no forecast. UNKNOWN.
+
+(c) THE 46 ROWS OF bk1 BY NAME (the same run of c144.py)
+ FORECAST C1: 46 rows; none a loop row; each moved in z alone, toward +z, by more than 0 and at most 1.000 mm (the first ring's target stands
+  1 mm less far back, by a weight). Three in four.
+ FORECAST C2: how many places the 46 rows stand at: no forecast. If it is 18 or 23, that would say rows doubled at one place; I say what is read.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. The trial's own: not shown (Mail 508, 4a). No draw is run; no count is counted anew.
