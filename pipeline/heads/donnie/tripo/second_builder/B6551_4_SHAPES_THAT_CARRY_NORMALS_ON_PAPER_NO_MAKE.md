@@ -4849,7 +4849,8 @@ Record: `b6437/b6635_off_by_point_by_sum_rows_none_against_rows_all_over_every_f
 Head read back ecafd11e after the run. A = rows none (the file as it
 stands); B = a row on every shape (66 shapes, 84,392 rows, in memory).
 170 line files, 29,607 frames, 29,126 that move the lips' box.
-Not read against his records: no record of his holds a sum or a frame.
+Not read against his records: no record of his holds a sum, or reads
+the shaded normal at a frame of a line file (wrong word 59, below).
 
 - ES1 HELD: E1.10 frame 32: 595, 195, 68, 86.5, 145.0; G3.07 frame
   187: 560, 157, 74, 91.7, 143.0 (the tenth: 91.7 for my 91.6).
@@ -4908,8 +4909,7 @@ frame of a line file, or keeps a tally by point.
   over 10 degrees in any frame.
 
 Wrong word 59 (7:10 PM MT): "no record of his reads a frame" (the one
-page's items 96 and 97, the ES read above, the state note, the NOT
-MET list, and my 7:05 PM mail's "none of his reads a frame") is
+page's items 96 and 97, the ES read above, the NOT MET list, and my 7:05 PM mail's "none of his reads a frame") is
 wrong as worded. Records of his DO read frames of Donnie's line
 files: as px of a draw (the chin, the upper lip, the neck in the
 mouth, the turned px; nine names of files in all: A6.79, C6.21,
@@ -4936,5 +4936,13 @@ his" and "five more lines", counted by eye from a list. Counted by a
 line of my own, NOT a committed reader (first commit of each record
 set against 2c1ff4ebe): 28 records in T name a line, 24 of them his,
 4 mine; 3 of his hold the word "normal"; his name nine files. Set
-right above by this commit. Stood pushed about three minutes; no mail
-carried it.
+right above by this commit. No mail carried it.
+
+Wrong word 61 (7:11 PM MT): at e6c2f5d73 I wrote that wrong word 60's
+count "stood pushed about three minutes": a span written unread. By
+git log of the two commits it stood 31 seconds (7:10:10 PM to
+7:10:41 PM). And in wrong word 59 I named "the state note" as
+holding the phrase; rg finds it in the one page's items 96 and 97,
+the ES read, the NOT MET list and the 7:05 PM mail, not in the state
+note. Both set right above. Wrong word 59 is set right in place in
+those papers by this commit; the mail's words stand as sent.

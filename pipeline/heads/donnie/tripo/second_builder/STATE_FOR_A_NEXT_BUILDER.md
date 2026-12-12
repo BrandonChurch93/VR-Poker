@@ -2297,3 +2297,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   "7:07 PM" for lines written at 7:06 PM (a time written
   without the clock read first). Set right in the three by
   this commit. No number of a read is touched.
+- 7:11 PM MT Dec 11: wrong words 59 to 61 (the (4) paper's end).
+  59: "no record of his reads a frame" was wrong as worded;
+  records of his read frames of line files as px of a draw
+  and as the faces files' jaw; none found reads the SHADED
+  NORMAL at a frame of a line file. BEFORE writing "no record
+  of his": rg his json records by content (for a frame: rg
+  "[A-H][0-9]\.[0-9][0-9]" -g '*.json' in T). 60: a count by
+  eye (31, 27; by a line of my own 28, 24). 61: a span
+  written unread. One page items through 98. The WL read
+  (where the further-off points lie) is running; forecast WL1
+  to WL5 in the (4) paper.

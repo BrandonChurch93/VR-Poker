@@ -5868,5 +5868,10 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   Donnie's line files that move the lips' box: 15 or more
   points read further off by over 10 degrees in 6,241 frames;
   more points over 10 degrees off than the file as it stands
-  in 281 (my reader; no record of his holds a sum or a frame;
+  in 281 (my reader; no record of his holds a sum or reads
+  the shaded normal at a frame of a line file;
   not a draw). Forecasts: 354 cells, 81 not held, 4 not judged.
+- 7:11 PM MT Dec 11: wrong word 59 set right in the line above:
+  records of his DO read frames of line files (px of a draw;
+  the faces files' jaw); none found reads the shaded normal at
+  a frame of a line file. Wrong words through 61.

@@ -736,7 +736,8 @@ points to a block at its foot. Nothing is built.
     frame_of_donnies_line_files.py; record b6437/b6635_off_by_
     point_film_ecafd11e_against_scratch_13409779_over_every_
     frame_of_donnies_line_files_join_0743e0b4e.json; no record
-    of his reads a frame). The scratch reads fewer points of
+    of his reads the shaded normal at a frame of a line file;
+    see item 98). The scratch reads fewer points of
     the box over 10 degrees off in 23,268 frames (79.9 in
     100), the same in 4,012, MORE in 1,846 (6.3 in 100; EF2
     fell). 15 or more points read further off on the scratch
@@ -759,7 +760,8 @@ points to a block at its foot. Nothing is built.
     frame_of_donnies_line_files.py; record b6437/b6635_off_by_
     point_by_sum_rows_none_against_rows_all_over_every_frame_
     of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json;
-    no record of his holds a sum or a frame). B reads fewer
+    no record of his holds a sum, or reads the shaded normal
+    at a frame of a line file; see item 98). B reads fewer
     points of the box over 10 degrees off in 27,077 frames
     (93.0 in 100), the same in 1,768, more in 281 (1.0 in
     100). 15 or more points read further off on B by over 10
@@ -771,6 +773,20 @@ points to a block at its foot. Nothing is built.
     over 10 degrees: A 7,959,024, B 1,998,153. Forecasts 354
     cells, 81 not held, 4 not judged. Not a draw; nothing
     made, fitted, offered or called MET.
+
+98. Added 7:11 PM MT: WRONG WORD 59, set right in items 96 and 97
+    above: I had written "no record of his reads a frame".
+    Records of his DO read frames of line files, as px of a
+    draw and as the faces files' jaw (28 records in T name a
+    line's file, 24 of them his; by a line of my own, NOT a
+    committed reader). What holds by that search: none of his
+    reads the SHADED NORMAL at a frame of a line file. His
+    faces_files_jaw_alone_rows.json (Donnie: highest jawOpen
+    0.678, D2.83) agrees in value with my byte 173 at D2.78
+    frame 21 (173 / 255 = 0.678); four line files reach it
+    (D2.78, D2.83, E1.08, E1.10; a line of my own). Wherever
+    an older line of mine says no record of his holds or reads
+    a frame, read it so. No number of a read is touched.
 
 ## The 169 rows red by value on the standing folder
 
