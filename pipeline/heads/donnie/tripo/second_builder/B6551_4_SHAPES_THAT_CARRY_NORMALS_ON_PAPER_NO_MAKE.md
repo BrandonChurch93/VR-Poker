@@ -14204,3 +14204,53 @@ run; I say it.)
   mouth, the thing most seen.
 Nothing fitted or offered; nothing MET; no set picked.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Drawn, written 11:40 AM MT Dec 12: item 245, B7119 (2), the one still
+
+B7119 (2): THE ONE START, RUN. ONE STILL DRAWN. Start
+11:38:47 AM, end 11:39:23 AM; exit 0; 35.6 seconds by the
+tool's clock (ready 13.1, stepped by 20.3, the draw 15.3);
+the wall not reached. The picture:
+still_bluffing_laugh.s5.t58348.rough.png (2,321,116 bytes,
+sha256 92c51d0a, first 8; 1920x1080) and its record beside
+it. Free on / 2,939 MB before, 2,937 after. By pgrep no
+page server and no browser is left. No file of the join's
+changed; nothing patched; no head file made.
+- (1) THE NIGHT WAS THE COUNT'S, as forecast: the page at
+  tick 58348 of seed 5 holds row F1.33 begun at tick 58327,
+  the tell donnie_goes_quiet, temper 0, the action laugh
+  (begun at that very tick, 58348, to end at 58456). The
+  page wrote no warning and no error. Tier rough, 4
+  samples, software drawing.
+- (2) THE FORECAST MISSED on two counts: seconds (120
+  forecast, 35.6); and the INNER BROW (I forecast a worried
+  slant, "the thing most seen": it is not seen). It held
+  on the night, the disk, the cheek and the mouth.
+- (3) WHAT IT SHOWS (I looked at it once, whole, at
+  1430x804; no crop made). He is seen from the player's
+  seat in three-quarter view, his left side near.
+  AT THE CHEEK: lifted high and round, flushed, pushed up
+  under the eye; the eye narrowed to a slit. Beside my
+  largest (0.996 over 0.746): this is the row with NO grin,
+  so the laugh's own lift; no figure was read for this
+  tick. AT THE MOUTH: wide open, the upper teeth bared in a
+  whole row, the tongue seen, the corners drawn back and
+  up. Beside mouthPress 0.30 over 0: NO press can be told;
+  the lips do not look thinned. AT THE INNER BROW: the near
+  brow stands in a high arch over the narrowed eye; its
+  inner end is not seen to stand above its arch. Beside
+  0.56 over 0.36: the 0.20 CANNOT BE TOLD from one still
+  with no twin beside it.
+- (4) SO, MY HOLDING from one look: the face reads as a
+  laugh. The bluff is hardly seen in it, if at all. The
+  worst case found by the count is small to the eye at this
+  tick, at this tier, from the seat.
+- (5) WHAT IT DOES NOT SAY: one tick, 21 ticks into the
+  row, at the action's first tick; the jaw's crest is not
+  sought. No twin without the adds is drawn (ONE still), so
+  no difference is measured. Which head file the page drew
+  for him is not in the record (its info names Sal alone).
+  Film is not drawn. The grin's case (22 of 23) is not
+  drawn.
+Nothing fitted or offered; nothing MET; no set picked.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -1,0 +1,136 @@
+{
+ "what": "B7119 (2): one still, bluffing Donnie in his laugh, as the page stands",
+ "tree": "/tmp/w/j3",
+ "seed": 5,
+ "wantTick": 58348,
+ "tier": "rough",
+ "width": 1920,
+ "height": 1080,
+ "fovDegrees": 16,
+ "aimLoweredM": 0.04,
+ "wallSeconds": 270,
+ "drawn": true,
+ "readySeconds": 13.053,
+ "info": {
+  "tier": "rough",
+  "sceneTier": "rough",
+  "samples": 4,
+  "men": {
+   "Sal": {
+    "drawn": "built",
+    "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+    "set": "rough"
+   }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+   "code.made-up-player",
+   "donnie.action.idle-at-the-table",
+   "room.beads",
+   "room.calendar",
+   "room.crates",
+   "room.dartboard",
+   "room.door",
+   "room.fan",
+   "room.floor",
+   "room.kegs",
+   "room.lamp",
+   "room.lamp-chain",
+   "room.light-bake",
+   "room.neon-sign",
+   "room.phone",
+   "room.radio",
+   "room.shelf",
+   "room.smoke-in-the-room",
+   "room.walls",
+   "shop.house-card",
+   "shop.item.camera",
+   "shop.item.firecrackers",
+   "shop.item.quarters",
+   "table.thing.banded-stack",
+   "vince.action.idle-at-the-table"
+  ],
+  "game": {
+   "startTick": 0,
+   "tick": 0,
+   "autoplay": false,
+   "over": false,
+   "standInSystems": [
+    "moves"
+   ]
+  },
+  "views": [
+   "room.v1",
+   "room.v2",
+   "room.v3",
+   "table.top",
+   "table.player"
+  ]
+ },
+ "atStart": {
+  "tick": 0,
+  "seed": 5,
+  "autoplay": false
+ },
+ "autoplaySet": true,
+ "steppedSeconds": 20.27,
+ "atWantedTick": {
+  "tick": 58348,
+  "seed": 5,
+  "autoplay": true,
+  "over": false,
+  "lineId": "F1.33",
+  "lineSince": 58327,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "temper": 0,
+  "action": "laugh",
+  "actionSince": 58348,
+  "actionUntil": 58456
+ },
+ "asForecast": true,
+ "atStill": {
+  "tick": 58348,
+  "seed": 5,
+  "autoplay": true,
+  "over": false,
+  "lineId": "F1.33",
+  "lineSince": 58327,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "temper": 0,
+  "action": "laugh",
+  "actionSince": 58348,
+  "actionUntil": 58456,
+  "head": [
+   0.8704,
+   1.2897,
+   -0.028
+  ],
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.8704,
+   1.2497,
+   -0.028
+  ],
+  "fovDegrees": 16
+ },
+ "drawSeconds": 15.286999999999999,
+ "tickAfterTheStill": 58348,
+ "bytes": 2321116,
+ "pageLines": [],
+ "seconds": 35.591
+}
