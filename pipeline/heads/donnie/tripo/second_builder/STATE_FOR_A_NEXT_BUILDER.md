@@ -2708,3 +2708,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   Tally 578 cells, 130 not held, 5 not judged. Next mail due
   2:40 AM. Owed by the lead: his word on the reads by file for
   B6898's (a) and (b); none is run before it.
+
+## Note of 2:21 AM MT Dec 12
+
+- Read NB (item 181; /dev/shm/s1/nb.sh, about 3 minutes): on
+  both tiers mouthFrownRight alone and noseSneerRight alone each
+  read nearer with its row; together they read further off with
+  rows than with none. Why: NOT READ. Tally 583 cells, 130 not
+  held, 5 not judged.

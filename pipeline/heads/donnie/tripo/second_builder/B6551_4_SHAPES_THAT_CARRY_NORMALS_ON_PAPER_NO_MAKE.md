@@ -9163,3 +9163,35 @@ s1/rough_less_frown_nosesneer_press.txt, by a line of my own).
 - NB5 (a GUESS): rough, the set less the six: further off under
   318,406 and over 200,000.
 No cause supposed.
+
+### Read NB, written 2:21 AM MT Dec 12 (run 2:18 to 2:21 AM by its log)
+
+By sum, NO head file made (readers 45b5fd76c and a17b06345
+unchanged; twelve records b6437/b6898_by_sum_{film,rough}_
+frownright_{136,0}_nosesneerright_{0,84}_rows_{none,all}.json and
+b6437/b6898_further_off_point_frames_on_low_triangles_by_sum_a_
+row_on_every_shape_against_every_shape_less_the_frown_nosesneer_
+and_press_pairs_rough_0ede6f9a_join_0743e0b4e.json). Heads read
+back: ecafd11e 0ede6f9a 13409779.
+
+NOT FITTED, NO frame read, faces of my own making; mean off
+degrees in the lips' box, no rows / rows on the face's shapes
+(points off over 30 degrees, no rows / rows):
+Film ecafd11e: mouthFrownRight alone at byte 136: 10.46 / 3.67
+(53 / 28). noseSneerRight alone at 84: 8.83 / 4.30 (45 / 25).
+The two together: 6.42 / 8.73 (14 / 58).
+Rough 0ede6f9a: mouthFrownRight alone at 136: 10.68 / 3.74 (29
+/ 9). noseSneerRight alone at 84: 13.01 / 7.66 (34 / 23). The
+two together: 7.60 / 10.65 (17 / 45).
+So on both tiers each of the two alone reads nearer with its
+row, the two together read further off with their rows, and
+with no rows the two together read less off than either alone.
+Over every frame, rough, a row on every shape (57) / less the
+mouthFrown, noseSneer and mouthPress pairs (51): point-frames
+over 10 degrees 1,659,502 / 1,759,974 (no rows 5,268,502);
+further off 318,406 / 240,414 (215,746 under both); frames
+with 15 or more further-off points 6,508 / 5,422.
+NB1 to NB5 HELD. Read against his records: none holds these.
+Why the two rows together read further off: NOT READ. No cause
+supposed. Nothing MET; no set picked or offered.
+- Tally: 583 cells, 130 not held, 5 not judged.
