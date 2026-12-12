@@ -548,7 +548,7 @@ Next: which shapes' rows stand together there. Mail 1:55 AM.
 
 SENT 1:27 AM MT Dec 12 (the words above, 148 by wc -w).
 
-## Mail of 1:52 AM MT Dec 12 (149 words; NOT YET SENT)
+## Mail of 1:52 AM MT Dec 12 (149 words)
 
 Clock 1:52 AM MT. Disk / 3012 MB. Tip d40bea1f1. By sum; no head file made; nothing fitted, drawn, offered. B6884: nothing differs.
 MISSES FIRST: 127 of 557 forecasts fallen, 5 not judged. New: MT2, MT3.
@@ -561,3 +561,5 @@ Less frown, noseSneer, mouthPress pairs (b6879_*press_pairs*): further off 239,3
 (d) lid-edge steps, item 71's disc through skin listed; orange not.
 Why: NOT READ. Nothing MET. Items 169-172.
 Next: where those twos' further-off points lie. Mail 2:15 AM.
+
+SENT 1:52 AM MT Dec 12 (the words above, 149 by wc -w).
