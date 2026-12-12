@@ -1,0 +1,55 @@
+join1_seven_words.txt -- the words and the forecast of the make of a SECOND trial film file of "join 1", the seven left, and of the
+readings on it; written before its tool exists. By /root/vince_head_second; written after the clock read 9:26:02 PM MT, Friday
+December 11 (root free 2,193 MB, /dev/shm 3,735 MB, memory 6,951 MB free, read in the same command). Allowed once by the lead's
+B6752: a tool of its own, one process through the guard, stop at 60 s, the file in /dev/shm, in no commit, placed nowhere.
+join1_make.py stays as pushed. No draw, no test, no pin. No bar is set here; nothing is called MET by it. K7 stays NOT RUN.
+
+WHAT THE TOOL join1_seven.py DOES, in this order, in one process (it ends itself at 60 s by its own alarm and prints that)
+ (1) THE MAKE. The standing film head (public/assets/men/vince-head.film.glb, read, never written) byte for byte, but for the index
+     entries of 80 of its 87 joining triangles (the rule of join1_make.py, copied), each of the 80 written as a triangle of no area
+     by join1_make.py's own rule (one entry renamed to another row of the same triangle). THE SEVEN of join1_seven_paper.txt are
+     left as they stand: 37994, 37995, 37998, 37999, 38004, 38006, 38007. The controls of the index and of the writing are the
+     first make's; if one falls no file is written. The file is written to /dev/shm/join1/pair/, named by its sha256 and the word
+     "seven". It goes into no commit.
+ (2) BY BYTES ON THE MADE FILE, read again from the disk: (a) its length; (b) the count of index entries (whole numbers of the
+     index) that differ from the standing film head; (c) that the 21 index entries of the seven are the standing file's. Also
+     printed: the bytes that differ and whether all lie inside the index's own bytes. IF (a) is not 9,989,532 B, or (b) is not 80,
+     or (c) is NO, the tool prints that and STOPS; nothing more is read (the lead's B6752 (2)). The file is then kept, unread.
+     Then the loader's read of it, as the first make printed it (points, parts, picture places, shapes' moves and names, the file's
+     words; triangles with a row named twice; joining triangles with three different rows; rows on no triangle).
+ (3) THE LIGHT, the third sum's reading (join1_ray3.py, copied: Vince's top light at -0.76, 2.51, 0; backs alone; 66 points on each
+     of the 87 joining triangles of the standing list; the nine poses, each by its source; ticks 18 and 70 by the fitted world).
+     CONTROLS FIRST, on the STANDING list: (i) the file's own world at tick 60 gives 90 rays and the triangles 37998, 37999, 38004,
+     38006; (ii) the fit at tick 60 from the moved start: leftover no more than 0.05 px, the same four triangles, 85 to 95 rays (the
+     band of B6739, the count printed beside 90 with exactly 90: YES or NO). If (i) or (ii) does not hold the tool prints that and
+     STOPS. Then for each pose, in ONE pass over the same rays, the standing list and the made file's list side by side: rays whose
+     back faces are joining triangles alone; rays with a back face that is no joining triangle; rays with NO back face of "head".
+     Beside each pose's standing numbers: whether they repeat the third sum's print (8579cd84): YES or NO (a NO is printed in its
+     pose's line and in the last line; it does not stop the tool).
+     One word of the tool: "nostep" (as B6752 has it) or "step" (ONLY by the lead's word, asked at 9:26 PM before any number): with
+     "step" the same pass also prints, a pose, how many rays have their NEAREST back face step back on the made file (one of the 80
+     stood nearest on the standing list) and by how many mm (middle, greatest). The tool prints which word ruled.
+ (4) THE AIM BY CELL at the seat (the make's six cells and its samples: 16 a px over the drawing of all 87 joining triangles of the
+     standing file, so every sample where one of the seven is crossed is among them, and the samples that join1_seven_paper.txt
+     (F7) calls NOT SUMMED are reached). CONTROL, on the standing file: NEAREST 0 samples in all six cells and FIRST BY THE WORD 0,
+     0, 4, 1, 3, 0 samples (the make's print 22be3e16); printed the same or NOT THE SAME; not a stop. Then ON THE MADE FILE, a cell:
+     samples and px2 where a joining triangle (one of the seven; the 80 have no area) is NEAREST the eye, and where one is FIRST BY
+     THE WORD (none more than 0.5 mm nearer), with the triangles by number; and of the samples FIRST BY THE WORD on the made file,
+     how many were so on the standing file.
+ (5) seconds, the tool's own peak of memory, root and /dev/shm free at the end.
+ WHAT IT DOES NOT READ: the lamp's rays; the body, collar, jacket; the eyeballs, teeth, toothpick; any px of a still; any tick but
+ 18, 60, 70; any pose but the nine; the rough file; any test.
+
+FORECAST (written before the tool exists)
+ (S1) by bytes: length 9,989,532 B (bytes added 0, spare 10,468 B); index entries that differ exactly 80; the seven as in the
+      standing file: YES; bytes that differ 80 to 160, all inside the index's bytes.
+ (S2) the loader: the same points, parts, picture places, shapes' moves, names and words: YES; triangles with a row named twice 80;
+      joining triangles with three different rows 7; rows on no triangle 76.
+ (S3) controls (i) and (ii) hold; at the fitted world exactly 90; every pose's standing numbers repeat the third sum's print (rays of
+      joining triangles alone: tick 60 90, tick 18 105, tick 70 165, (1) 113, (2) 39, (3) 84, (4) 0, (5) 90, (6) 0).
+ (S4) on the made file, in each of the nine poses: rays with NO back face of "head": 0; rays of joining triangles alone: the
+      standing list's own count.
+ (S5) only if "step" rules: at tick 60, 0 to 38 rays step back; in any pose 0 to 120 rays; the greatest step under 40 mm.
+ (S6) the aim: the control on the standing file is the same in all six cells. On the made file: NEAREST 0.00 px2 in all six cells;
+      FIRST BY THE WORD 0 to 0.25 px2 in any cell.
+ (S7) cost: under 40 s (it stops itself at 60 s); peak of memory under 600 MB; root 0 MB; /dev/shm 10 MB for the file.
