@@ -2668,6 +2668,54 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 636 cells, 136 not held, 5 not judged.
 
+195. Added 4:46 AM MT Dec 12: B6945 (4:41 AM, the lead) read against my
+  paper. The turn that wrote item 194 ended at 4:14 AM by the
+  platform's notice ("Response blocked by safety filter"); what it
+  held is gone from me, so what follows is read from the files
+  alone, MEASURED 4:43 to 4:46 AM, no start run.
+  (1) By file. Tree: this repo on agent/head-donnie-second, clean
+  (git status --porcelain: 0 lines), tip 5abe2b313 (item 194, read
+  NO, committed 4:13 AM); origin's tip is the same by git
+  ls-remote. Nothing was left unpushed in the tree. Scratch
+  branches as on origin by ls-remote: agent/head-donnie-second-
+  scratch-film-b6609-normals-NOT-FITTED-NOT-TO-LAY 56f357f0e;
+  scratch/donnie_head_second-tools 31255c92a; sheets/donnie_head_
+  second de8ca2944; the pair-on-line tree /tmp/w/pl 010bfedb6,
+  clean. Heads read back 4:44 AM: ecafd11e 0ede6f9a 13409779. The
+  join's tree /tmp/w/j3 at 0743e0b4e, clean. Paper: items to 194,
+  tally 636 cells, 136 not held, 5 not judged; the last mail in
+  MAILS_SENT.md is that of 3:57 AM.
+  Left by the ended turn outside the tree: the words of the mail
+  due 4:22 AM, a draft at /dev/shm/s1/mail.txt (written 4:13 AM,
+  145 words, its clock, disk and tip not filled in); it was never
+  committed and never sent. Its numbers are those of items 193
+  and 194.
+  Was a start running: NO. /dev/shm/s1/no.log ends "end 4:12 AM,
+  exit 0"; no script of /dev/shm/s1 is newer than no.sh; the
+  queue /dev/shm/q holds 0 jobs to do and 0 doing (its last ended
+  11:15 AM Dec 11); the only processes of mine alive are the
+  queue's idle loop and the vite of /tmp/w/j2, both of Dec 8.
+  Disk / 2,995 MB free (the bound to start is 1,640).
+  A SLIP OF MINE at 4:43 AM, in the reading for (1): one git fetch
+  origin of three branches of my own (agent/head-donnie-second,
+  scratch/donnie_head_second-tools, sheets/donnie_head_second) ran
+  in this repo, which shares its .git with /tmp/w/j3 and the other
+  trees; my standing rule (B6635 (3)) is ls-remote alone. What it
+  moved: no ref (the three tips read the same before and after,
+  and by ls-remote); FETCH_HEAD alone was written. No pull, no gc.
+  Lesson: the rule is read from the head of STATE_FOR_A_NEXT_
+  BUILDER.md before the first git command of a turn.
+  Guard: B6945 names "135 of 626 forecasts fallen" as from my last
+  mail; so the 3:57 AM mail says. My paper since holds 136 of 636
+  (reads NN and NO, items 193 and 194; new: NO2). My paper stands.
+  Nothing else in B6945 differs from my paper.
+  (2) The order open is the line of reads by sum on paper (B6849,
+  "go on"; B6898: "no make and no draw without a forecast pushed
+  first"). Its next unread step, by the draft's last line: the
+  further-off point-frames by how far the rows there turn at
+  weight 1; forecast NP pushed first; one start at a time.
+  (3) Nothing placed, offered or laid. (4) Not used so far.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
