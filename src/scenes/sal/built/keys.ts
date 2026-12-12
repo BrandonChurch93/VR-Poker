@@ -52,6 +52,8 @@ export const KEYS_LEAN_MOST_RAD = (25 * Math.PI) / 180;
 export const KEYS_HEAD_DOWN_MOST_RAD = (30 * Math.PI) / 180;
 /** B6659, scratch trial, the share: the most the neck and head are lifted for it (faces.live.headMaxDegrees.up of the config). */
 export const KEYS_HEAD_LIFT_MOST_RAD = (20 * Math.PI) / 180;
+/** B6765, scratch trial, the hold: the most the head's fall to the room changes from one whole step of his body to the next, inside the keys' plan. */
+export const KEYS_HEAD_FALL_STEP_RAD = (2 * Math.PI) / 180;
 
 /** The keys' move as the part reads it: the action's first tick, where the keys lay, and where they land (null: not known yet). */
 export interface KeysMove {

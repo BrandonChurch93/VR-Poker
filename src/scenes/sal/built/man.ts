@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { KEYS_HEAD_DOWN_MOST_RAD, KEYS_HEAD_LIFT_MOST_RAD, keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
+import { KEYS_HEAD_DOWN_MOST_RAD, KEYS_HEAD_FALL_STEP_RAD, KEYS_HEAD_LIFT_MOST_RAD, keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -467,6 +467,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
   const keysCollars = [root.getObjectByName("shoulder_L") ?? null, root.getObjectByName("shoulder_R") ?? null];
   const _kCollarQ = [new THREE.Quaternion(), new THREE.Quaternion()];
   const _kSh = new THREE.Vector3();
+  // B6765, scratch trial, the hold: the whole step last drawn inside the keys' plan with the fall laid at its first draw, and the step before it.
+  const keysFall = { at: NaN, fall: 0, beforeAt: NaN, before: 0 };
   root.updateMatrixWorld(true);
   // How the bone `head` stands at rest, seen from the man's own axes: his look "before any look is added" is read against it.
   root.getWorldQuaternion(_man);
@@ -1953,6 +1955,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     let takeYaw = 0;
     // B5479 (5), a scratch build: his right hand at the keys he takes (./keys.ts).
     let isKeysPlan = false;
+    let keysStep = NaN;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2008,6 +2011,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           if (keysPlan) {
             servePlan = keysPlan;
             isKeysPlan = true;
+            keysStep = keysTick;
             leanRad = Math.max(leanRad, keysPlan.leanRad);
           }
         }
@@ -2358,6 +2362,27 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const A = -(w.y * by + w.z * b.z), B = w.y * b.z - w.z * by;
       const most = Math.asin(Math.min(1, (Math.sin(KEYS_HEAD_DOWN_MOST_RAD) + w.x * bx) / Math.hypot(A, B))) - Math.atan2(A, B);
       if (face.head.pitch > most) face = { ...face, head: { ...face.head, pitch: Math.max(most, -KEYS_HEAD_LIFT_MOST_RAD) } };
+      // B6765, scratch trial, the hold: the fall that pitch gives (the same sum, turned round) is kept within KEYS_HEAD_FALL_STEP_RAD of the fall
+      // laid at the whole step before, inside the lift's most. With no step before kept (the plan's first step, or a tick drawn alone): unheld.
+      const H = Math.hypot(A, B), ph = Math.atan2(A, B), off = w.x * bx;
+      const fallOf = (p: number): number => Math.asin(Math.max(-1, Math.min(1, H * Math.sin(p + ph) - off)));
+      if (keysStep !== keysFall.at) {
+        keysFall.beforeAt = keysStep === keysFall.at + k ? keysFall.at : NaN;
+        keysFall.before = keysFall.fall;
+        keysFall.at = NaN;
+      }
+      if (keysFall.beforeAt === keysStep - k) {
+        const fall = fallOf(face.head.pitch);
+        const held = Math.max(keysFall.before - KEYS_HEAD_FALL_STEP_RAD, Math.min(keysFall.before + KEYS_HEAD_FALL_STEP_RAD, fall));
+        if (held !== fall) {
+          const pitch = Math.asin(Math.max(-1, Math.min(1, (Math.sin(held) + off) / H))) - ph;
+          face = { ...face, head: { ...face.head, pitch: Math.max(pitch, -KEYS_HEAD_LIFT_MOST_RAD) } };
+        }
+      }
+      if (keysStep !== keysFall.at) {
+        keysFall.at = keysStep;
+        keysFall.fall = fallOf(face.head.pitch);
+      }
     }
     applyBody(body, face);
     order.push("applyBody");
