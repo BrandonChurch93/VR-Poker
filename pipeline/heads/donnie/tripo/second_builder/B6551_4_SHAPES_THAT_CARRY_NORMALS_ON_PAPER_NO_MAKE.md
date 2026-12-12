@@ -6619,3 +6619,18 @@ Right 51 of 255, no other shape. Lips' box, 799 points moved.
   nothing of a px and of no frame with a jaw or a viseme. Why: NOT
   READ.
 - Tally: 444 cells, 106 not held, 4 not judged.
+
+### Forecast FR, written 10:18 PM MT before one run over every frame
+
+A NEW reader of mine, the_ten_frames_with_most_further_off_of_those_
+with_the_smile_on_and_no_viseme_and_their_bytes.py: the NV reader's
+lines with one key added. Film ecafd11e against the scratch
+13409779, NOT FITTED, join 0743e0b4e's line files. Out: b6437/
+b6776_the_ten_frames_with_most_further_off_of_those_with_the_smile_
+on_and_no_viseme_film_ecafd11e_against_scratch_13409779_join_
+0743e0b4e.json. No head file made, no draw.
+
+- FR1 (a CHECK against the NV record): 2,768 such frames, 230 with
+  15 or more, 6,038 further-off point-frames.
+- FR2 (a GUESS): the mouthFrown pair stands in each of the ten.
+- FR3 (a GUESS): the first of the ten holds 60 or more further off.
