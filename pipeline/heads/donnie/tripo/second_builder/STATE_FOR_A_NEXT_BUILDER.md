@@ -2683,3 +2683,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   d42cf58ed; about 7 minutes; /dev/shm/s1/mw.sh). Not to change.
 - Tally 566 cells, 129 not held, 5 not judged. Wrong words
   through 68. Next mail due about 2:15 AM.
+
+## Note of 2:10 AM MT Dec 12
+
+- Reads MX (item 176; one face of the Right three by my reader
+  45b5fd76c) and MY (item 177; rough 0ede6f9a by reader
+  a89c3747e, about 3 minutes; /dev/shm/s1/my.sh). Tally 572
+  cells, 130 not held, 5 not judged. Next mail due 2:17 AM.

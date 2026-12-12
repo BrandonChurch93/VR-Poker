@@ -8990,3 +8990,38 @@ on rough (ls b6437, rough with further_off: none).
 - MY3 (a GUESS): mouthFrownRight + noseSneerRight is among the
   five twos with the most further off.
 No cause supposed.
+
+### Read MY, written 2:10 AM MT Dec 12 (run 2:07 to 2:10 AM by its log)
+
+By sum, NO head file made (reader a89c3747e unchanged; record
+b6437/b6879_shapes_whose_rows_stand_together_at_the_further_off_
+point_frames_a_row_on_every_shape_rough_0ede6f9a_join_0743e0b4e.
+json). Heads read back: ecafd11e 0ede6f9a 13409779.
+
+Rough 0ede6f9a NOT FITTED, a row on every shape of rough (57);
+28,996 frames that move the lips' box, 12,775,721 moved
+point-frames, 318,406 further off than with no rows by over 10
+degrees. 29 shapes stand with a row at a moved point; 327
+twos. Counted per shape or two: moved point-frames where it
+stands with a row / further off of those / in each 1,000.
+Shapes: jawOpen 11,110,024 / 297,578 / 26.8; mouthSmileRight
+4,365,873 / 117,839 / 27.0; mouthFrownRight 1,821,087 /
+108,259 / 59.4; viseme_aa 2,586,489 / 99,139 / 38.3;
+mouthSmileLeft 4,014,270 / 87,249 / 21.7; viseme_I 2,499,745 /
+86,851 / 34.7; mouthFrownLeft 1,748,975 / 80,809 / 46.2;
+noseSneerRight 372,238 / 59,139 / 158.9; cheekSquintRight
+1,025,569 / 58,361 / 56.9; mouthPressRight 238,149 / 49,180 /
+206.5.
+Twos: jawOpen + mouthSmileRight 3,753,868 / 115,202 / 30.7;
+jawOpen + mouthFrownRight 1,604,667 / 99,908 / 62.3; jawOpen +
+viseme_aa 2,496,816 / 97,036 / 38.9; jawOpen + viseme_I
+2,421,103 / 85,526 / 35.3; jawOpen + mouthSmileLeft 3,401,168
+/ 82,768 / 24.3; 11th mouthFrownRight + noseSneerRight 275,941
+/ 53,005 / 192.1; 12th mouthFrownRight + mouthPressRight
+204,625 / 49,008 / 239.5; 13th mouthPressRight +
+noseSneerRight 183,280 / 47,404 / 258.6.
+MY1 HELD (318,406 under 351,693). MY2 HELD. MY3 FELL (that two
+is 11th, not among the first five). Read against his records:
+none holds a count of further-off point-frames. Why: NOT READ.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 572 cells, 130 not held, 5 not judged.
