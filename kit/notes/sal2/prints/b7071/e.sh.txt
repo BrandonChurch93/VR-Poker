@@ -1,0 +1,10 @@
+#!/bin/bash
+# B7071 (3)(a): the ONE python read of the fresh scratch bake against the committed rough file; bound 120 s.
+F=/dev/shm/b7071/f; cd /dev/shm/b7071
+free() { df -m / | awk 'NR==2{print $4}'; }
+B=$(free); [ "$B" -ge 1640 ] || { echo "NO START root $B"; exit 9; }
+echo "$B" > $F/e.low; S=$(date +%s); rm -f $F/e.done
+( while [ ! -e $F/e.done ]; do x=$(free); [ "$x" -lt "$(cat $F/e.low)" ] && echo "$x" > $F/e.low; [ "$x" -lt 1600 ] && pkill -f e.b7071.py; sleep 1; done ) &
+timeout 120 python3 t/e.b7071.py > $F/e.txt 2> $F/e.err; X=$?
+touch $F/e.done; wait
+echo "read exit $X seconds $(( $(date +%s) - S )) root before $B low $(cat $F/e.low) after $(free) lines $(grep -c '^K7071' $F/e.txt) $(TZ=America/Boise date '+%-I:%M %p')"

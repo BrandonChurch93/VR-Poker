@@ -1,0 +1,51 @@
+# B7071 (3)(a) and (c): python read of the committed rough file and the fresh scratch bake. Reads only.
+import sys, time, numpy as np
+sys.argv = [sys.argv[0], 'lib']
+exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7071 '))
+T0 = time.time()
+a = mesh(COM + 'sal-body.rough.glb', 'sal_body'); b = mesh('/tmp/b7071/out/sal-body.rough.glb', 'sal_body')
+P = a['pos']; n = len(P)
+assert n == len(b['pos']) and np.abs(P - b['pos']).max() == 0 and (a['idx'] == b['idx']).all()
+za = np.abs(a['d']).max(axis=1) < 1e-6; zb = np.abs(b['d']).max(axis=1) < 1e-6
+cap = ~za & zb            # moved in the committed file alone (22 awaited)
+car = za & ~zb            # moved in the scratch copy alone (150 awaited)
+both = ~za & ~zb
+out('a SAME AS READ (i): committed alone %d, scratch alone %d, in both %d of which not the same to 0.001 mm %d' % (int(cap.sum()), int(car.sum()), int(both.sum()), int((np.abs(a['d'] - b['d']).max(axis=1)[both] > 1e-6).sum())))
+# (c): the 22 against the rule's turn made from 36 mm higher
+if cap.any():
+    Q = P[cap] + np.array([0, 0.036, 0]); r36 = np.linalg.norm(turn(Q, 1) - Q - a['d'][cap], axis=1); r0 = np.linalg.norm(turn(P[cap], 1) - P[cap] - a['d'][cap], axis=1)
+    cream = (np.abs(a['col'][:, 0] - 0.71) < 0.02) & (np.abs(a['col'][:, 1] - 0.60) < 0.02) & (np.abs(a['col'][:, 2] - 0.37) < 0.02)
+    lvl = cream & (np.abs(P[:, 1] - P[cap][0, 1]) < 1e-5)
+    out('c THE 22: their move against the rule\'s turn of 26 deg made from where they rest now: apart %s to %s mm; made from 36 mm higher (y %s mm): apart %s to %s mm; cream points at their level in the file %d, of them moved %d; cream points at 1,045.0 mm %d' % (f2(1000 * r0.min()), f2(1000 * r0.max()), f2(1000 * Q[0, 1]), f2(1000 * r36.min()), f2(1000 * r36.max()), int(lvl.sum()), int((lvl & ~za).sum()), int((cream & (np.abs(P[:, 1] - 1.045) < 1e-5)).sum())))
+tri = a['idx'].reshape(-1, 3)
+E_ = np.unique(np.sort(np.concatenate([tri[:, [0, 1]], tri[:, [1, 2]], tri[:, [2, 0]]]), axis=1), axis=0)
+def edges(D, tag):
+    mv = np.linalg.norm(D, axis=1)
+    i, j = E_[:, 0], E_[:, 1]
+    rest = np.linalg.norm(P[j] - P[i], axis=1)
+    act = ((mv[i] >= 1e-6) | (mv[j] >= 1e-6)) & (rest >= 1e-6)
+    full = np.linalg.norm((P[j] + D[j]) - (P[i] + D[i]), axis=1)
+    ratio = np.where(act, full / np.maximum(rest, 1e-12), 0)
+    ov = act & (ratio > 1.5)
+    w = int(np.argmax(ratio))
+    out('a E %s: active %d, over 1.5x %d, worst %.3fx (sal_body[%d-%d] rest %s mm, full %s mm)' % (tag, int(act.sum()), int(ov.sum()), ratio[w], i[w], j[w], f2(1000 * rest[w]), f2(1000 * full[w])))
+    return ov, ratio
+def who(k):
+    return 'one of the 22' if cap[k] else 'one of the 150' if car[k] else 'turned in both files' if both[k] else 'still'
+ovA, _ = edges(a['d'], 'the committed file')
+ovB, rB = edges(b['d'], 'the scratch copy (the trial: 150 carried, the 22 still)')
+Dc = b['d'].copy(); Dc[car] = 0
+ovC, rC = edges(Dc, 'the scratch copy with the 150 put back to rest (what the script of record alone bakes: the 22 still)')
+Dd = b['d'].copy(); Dd[cap] = a['d'][cap]
+ovD, rD = edges(Dd, 'the scratch copy with the 22 given the committed file\'s move (the carry alone on the file of record)')
+for tag, ov, rr in (('the scratch copy', ovB, rB), ('the 150 put back', ovC, rC), ('the 22 given their move', ovD, rD)):
+    i, j = E_[ov, 0], E_[ov, 1]
+    h22 = cap[i] | cap[j]; h150 = car[i] | car[j]
+    out('a WHO %s: edges over 1.5x %d: with an end among the 22: %d; with an end among the 150: %d; with both kinds: %d; with neither: %d' % (tag, int(ov.sum()), int(h22.sum()), int(h150.sum()), int((h22 & h150).sum()), int((~h22 & ~h150).sum())))
+    kinds = {}
+    for x, y in zip(i, j):
+        kk = ' / '.join(sorted((who(x), who(y)))); kinds[kk] = kinds.get(kk, 0) + 1
+    out('a WHO %s, by the two ends: %s' % (tag, '; '.join('%s: %d' % kv for kv in sorted(kinds.items()))))
+    o5 = np.argsort(-rr)[:5]
+    out('a WHO %s, the five worst: %s' % (tag, '; '.join('%.3fx [%d-%d] %s / %s' % (rr[q], E_[q, 0], E_[q, 1], who(E_[q, 0]), who(E_[q, 1])) for q in o5)))
+out('a SECONDS %.1f' % (time.time() - T0))
