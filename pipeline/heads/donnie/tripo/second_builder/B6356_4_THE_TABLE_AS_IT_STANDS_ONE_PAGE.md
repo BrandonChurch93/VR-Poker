@@ -2130,6 +2130,27 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 572 cells, 130 not held, 5 not judged.
 
+178. Added 2:11 AM MT Dec 12: B6898 (2:11 AM), a note, nothing to mend.
+  The faces' owner's four lines, STATED, by the lead's digest,
+  not read by me on any draw: (a) rough head at rest: a hard
+  stair at the iris's lower edge and a pale streak. (b) film
+  head at rest: a dark dent mark and specks. (c) film head at
+  the later moment: a hard light ridge across the upper lid and
+  a ragged lower edge of the white. (d) rough head at the later
+  moment: a ragged lid edge with orange bits; more streaks with
+  the lid guard. Which face "the later moment" is: not held by
+  me. Asked: one line, which of items 169 to 172 one read by
+  file could give a why for, and its cost. My line: 169 and 170,
+  a read by file ran since (items 174 and 176; seconds; no
+  frame, no draw): two rows at weight 1 summed turn 45.29
+  degrees where 26.88 is wanted; why past that NOT READ. 171 and
+  172: (a) and (b), at rest, could be read by file (the edge
+  lengths of rough's iris rim; film's stored normals at the eye
+  at rest), a GUESS of 15 minutes each, no draw; whether either
+  gives a why is not known before it runs. (c) and (d) need the
+  later moment's face. "No make and no draw without a forecast
+  pushed first." Guard: B6898 differs from my paper in nothing.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

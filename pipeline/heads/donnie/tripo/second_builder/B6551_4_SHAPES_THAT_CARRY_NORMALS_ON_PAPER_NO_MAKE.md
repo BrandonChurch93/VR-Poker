@@ -9025,3 +9025,23 @@ is 11th, not among the first five). Read against his records:
 none holds a count of further-off point-frames. Why: NOT READ.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 572 cells, 130 not held, 5 not judged.
+
+### Forecast MZ, written 2:12 AM MT Dec 12, before the run
+
+By sum on paper, rough 0ede6f9a, TIER rough, NOT FITTED; NO frame
+read; my readers 817b287ef (two shapes each at 1; the six twos of
+read MV; rows on every shape of rough) and 45b5fd76c (one face:
+mouthFrownRight at byte 136, noseSneerRight at 84,
+mouthPressRight at 17, film's bytes of read MW, not read on
+rough's own further off; rows none, all three, each alone, frown
+with noseSneer); both unchanged; run script /dev/shm/s1/mz.sh.
+NO head file made, no draw.
+
+- MZ1 (a GUESS): mouthFrownRight + noseSneerRight on rough: the
+  mean angle between the two rows is over 90 degrees.
+- MZ2 (a GUESS): for that two the mean turn by the two rows
+  summed is over the mean turn wanted under both by more than 10
+  degrees.
+- MZ3 (a GUESS): on the one face, rows on all three read a mean
+  off in the lips' box over the mean off with no rows.
+No cause supposed.
