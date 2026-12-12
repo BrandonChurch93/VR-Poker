@@ -1,0 +1,27 @@
+rows_pair3_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE SUM BY FILE MORE, granted by the lead's B6935 (1): THE RIDE
+LOWERED, 0 to -2.0 mm by 0.25 mm a whole weight of jawOpen, at lays of 3.5 to 4.5 mm by 0.25 mm along the same unit. Clock read
+3:53:08 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool (rows_pair3.py) exists.
+No make, no draw, no test run, no head file changed; one process; nothing is written but the print. B6935 (1): it is called no
+cure.
+WHAT IS SUMMED: as rows_pair_words.txt and rows_pair2_words.txt say it (the same files, units, rows, poses by their source, the
+same meaning of TURNS TOGETHER and of THE COST), at the 45 pairs of s = 3.50, 3.75, 4.00, 4.25, 4.50 mm with g = 0.00, -0.25,
+-0.50, -0.75, -1.00, -1.25, -1.50, -1.75, -2.00 mm (g under 0: the stick's ride for jawOpen moved AGAINST row 585's unit, a pose's
+stick by its jawOpen times g), and at s = 0, g = 0 for the controls. Row 719 and row 540's rest, scowl and sideEye cells once an s.
+CONTROLS, bars written here before any number: at s = 0, g = 0 the controls of rows_turn_words.txt for rows 585, 596, 665, 719, P2
+and row 540's cells; at s = 3.50, 4.00 and 4.50 row 719's clearance past the lips within 0.006 mm of the pushed
+rows_pair2.print.txt; at (s 3.50, g 0), (4.00, 0) and (4.50, 0) rows 585 and P2 within 0.006 mm of the same print and at the same
+places. A row whose control falls prints NOT SUMMED.
+BOUND: forecast 78 s, bound 90 s (sized from the two pair sums: 31 pairs in 51.9 s, 36 pairs in 60.7 s; here 46); the tool ends
+itself at its bound. (B6935 (4): once more at 1.5 times the bound, 135 s, if a start ends by its bound alone, with no reading.)
+THE FORECAST (by text; not reworded after):
+ V1 the controls hold.
+ V2 row 719 holds on both files at s = 4.00, 4.25 and 4.50. (s = 3.75: no forecast.)
+ V3 rows 719 and 585 turn together on both files at (s 4.00, g -0.75) or at (s 4.50, g -1.50) or at both, and at no more than
+    three pairs of the 45.
+ V4 at every pair where they turn together, row 585 stands within 0.10 mm of an end of its window (-0.3 to +0.5 mm) on film or on
+    rough or on both.
+ V5 row 665 is red at every pair on both files; row 596 is red on film at every pair. (P2 and rough's row 596: no forecast.)
+ V6 row 540, lengths outside the lips: the laugh's is outside at every pair; rest's and film sideEye's are outside at every s;
+    rough scowl's is outside at every s. No thickness and no slope changes side.
+ V7 the sum ends under 84 s, peak under 800 MB, 0 MB of root.
+No stick is made; no row is called MET by a sum; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
