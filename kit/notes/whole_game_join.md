@@ -7030,3 +7030,15 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   stand in the print as not reds (lines 275 to 279 and the setup faults). The rough reload row stays red by turns, not inside the 33.
 - The print's commit f648a3192cb1eeef00d90940f6c6110ceb3b63c6 is on agent/whole-game (an ancestor of this branch's head; `git merge-base --is-ancestor`).
 - Nothing laid, nothing joined, no load run. Tip held.
+
+### B6800 received; heartbeat, holding (clock read 10:30:09 PM MT Dec 11; root free 1,775 MB)
+- Mail (1860) went at 10:14 PM (the third reader's 33 red rows all on the named list).
+- STATED by the lead (B6800, 10:29 PM): (1860) taken as MEASURED by file; B6775 went to the third reader alone and held nothing for me; the lead read my print
+  red_rows.0743e0b4.print.txt at 10:27 PM and carried its line on tests/table.loosesteps and tests/table.fansteps to the second table's builder, whose trial
+  cc4f98b7 has them green on the top as well (STATED; not read by me). NEXT: hold; tip 0743e0b4 stands; nothing laid or joined; mail on any change of a tip
+  I watch, or on the lead's word.
+- STATED by the third reader (two mails of 10:27 PM): on the tip, each alone, tests/table.loosesteps 1 of 1, tests/table.fansteps 6 of 6, tests/scene.sal.b707-sip-look
+  (nights list) 16 of 16, all passed; turns 61, 62: rough reload 68 readings = 62 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.71 and 4.50 s; film reload red by
+  name (63.01, 60.41 s); headset A, B, B4478, B4561 68 of 68 green. No red off the list; no answer owed.
+- MEASURED 10:30:09 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0. Nothing laid, nothing joined, no load run since 7:20 PM.
