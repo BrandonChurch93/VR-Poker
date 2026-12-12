@@ -1,0 +1,24 @@
+# The first table's cast of the second table's second rule of fault 1 (B6883), by another road:
+# no regular expression over the whole line; the line is cut at "; " and " | " and read by its words.
+import sys
+for S in ['0743e0b4', 'ab14c7dc']:
+    ticks=set(); yes=[]; lines=0
+    for l in open('b6877.tipcard.seed2.%s.out.txt' % S):
+        w=l.split()
+        if len(w)>2 and w[0]=='ZZP' and w[1]=='T': ticks.add(int(w[2]))
+        if len(w)<4 or w[0]!='ZZP' or w[1]!='F': continue
+        lines+=1
+        parts=l.rstrip('\n').split('; ')
+        if len(parts)<4: continue          # no nearest card with its foot inside
+        near=parts[1].split()               # ... inside: card.N plane D
+        if 'plane' not in near: continue
+        card=near[near.index('plane')-1]; d=float(near[near.index('plane')+1])
+        seg=[s for s in parts[3].split(' | ') if s.startswith(card+':')]
+        if not seg: continue
+        s=seg[0].split()                    # card.N:in A front B (+x) back C (-y) [THROUGH]
+        nin=int(s[1]); fr=int(s[s.index('front')+1]); bk=int(s[s.index('back')+1])
+        mf=float(s[s.index('front')+2].strip('()+')); mb=float(s[s.index('back')+2].strip('()-'))
+        if d>0.5 and bk>0: yes.append((int(w[2]),w[3],card,d,'before',bk,nin,mb))
+        if d<-0.5 and fr>0: yes.append((int(w[2]),w[3],card,d,'behind',fr,nin,mf))
+    print('==',S,'ticks',len(ticks),min(ticks),'to',max(ticks),'finger lines',lines,'| YES lines',len(yes),'on',len(set(y[0] for y in yes)),'ticks')
+    for y in sorted(yes): print('  %d %s %s joint %.3f mm %s, %d of %d on the other side, %.3f mm'%y)

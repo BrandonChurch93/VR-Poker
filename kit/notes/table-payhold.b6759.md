@@ -1271,3 +1271,24 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - NOT READ on 37c5b713: tests/table.payhold (which touch it prints for Vince's ante of seed 1987; one start,
   28 s, bound 35); tests/table.handsteps and tests/table.touchtick; the type check; any row of tests/men.*;
   a stack's drawn place; a whole night of seed 3 or of seed 1987 as drawn.
+
+## 32. B6892 (5): the cast of the second table's second rule of fault 1 (B6883)
+- What was cast: his numbers of the second rule (the last joint of a finger more than 0.5 mm to one side of a
+  card's middle plane, skin of that joint with its foot inside past the card's solid on the other side; of each
+  finger only the card nearest its joint), reckoned by him with b6883.rule2.py.txt over his two prints of B6877.
+- My road: one fetch of his stills hash d3030aa99221e15836b427f8bf49cdb510348411; four files of it read
+  (b6883.rule2.py.txt, b6883.rule2.out.txt, b6877.tipcard.seed2.0743e0b4.out.txt and .ab14c7dc.out.txt); my own
+  reader kit/notes/b6759/cast.b6883.py.txt, which cuts each line at "; " and " | " and reads it by its words,
+  with no regular expression over the line; its print cast.b6883.out.txt. No run of the game.
+- MEASURED by my reader: each print has 21 ticks (31,050 to 31,070) and 105 finger lines.
+  0743e0b4: 3 lines on 2 of 21 ticks: 31,057 index card.38 joint 22.572 mm before, 7 of 26 behind, 1.300 mm;
+  31,057 middle card.39 joint 3.108 mm before, 31 of 31 behind, 21.549 mm; 31,058 index card.40 joint 8.708 mm
+  before, 15 of 17 behind, 12.427 mm.
+  ab14c7dc: 4 lines on 3 of 21 ticks: those three and 31,056 middle card.39 joint 9.455 mm before, 25 of 28
+  behind, 16.372 mm.
+  His numbers, as mailed at 1:48 AM and as in his b6883.rule2.out.txt: the same, line for line.
+- What the cast does not hold: the two prints themselves (his probe, his starts; not run by me); the first
+  rule; fault 2; his B6846, B6877 and B6893 reads; whether the rule's words are the right rule.
+- MISS, mine: I listed his folder with `git ls-tree -l`, which on this partial clone began to fetch every
+  file of the folder for its size. Stopped by hand within a minute; nothing kept in the pack folder's temp
+  names; root 1,858 MB before, 1,856 MB after the four files.

@@ -1,0 +1,9 @@
+== 0743e0b4 ticks 21 31050 to 31070 finger lines 105 | YES lines 3 on 2 ticks
+  31057 index card.38 joint 22.572 mm before, 7 of 26 on the other side, 1.300 mm
+  31057 middle card.39 joint 3.108 mm before, 31 of 31 on the other side, 21.549 mm
+  31058 index card.40 joint 8.708 mm before, 15 of 17 on the other side, 12.427 mm
+== ab14c7dc ticks 21 31050 to 31070 finger lines 105 | YES lines 4 on 3 ticks
+  31056 middle card.39 joint 9.455 mm before, 25 of 28 on the other side, 16.372 mm
+  31057 index card.38 joint 22.572 mm before, 7 of 26 on the other side, 1.300 mm
+  31057 middle card.39 joint 3.108 mm before, 31 of 31 on the other side, 21.549 mm
+  31058 index card.40 joint 8.708 mm before, 15 of 17 on the other side, 12.427 mm
