@@ -1291,6 +1291,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. Nothing MET.
 - Tally: 419 cells, 104 not held, 4 not judged.
 
+116. Added 9:27 PM MT: the cheekSquint rows, then the smile rows,
+  left out of the scratch's sum, arithmetic alone, no file made
+  (reader 72cf6a1fd; records b6437/b6729_shapes_in_the_frames_of_
+  more_with_the_cheeksquint_rows_left_out...json and ..._with_the_
+  smile_rows_left_out...json; scratch NOT FITTED; no draw). FC1,
+  FC2, FS1, FS2 held. Frames with 15 or more further off: all nine
+  rows in 4,494; cheekSquint rows out 2,389; smile rows out 277.
+  Sum over 10 on the scratch's side: 6,543,011; 6,601,230;
+  7,468,361 (ecafd11e 7,959,024). Read against his records by
+  content: none names the scratch. Why: NOT READ. Nothing MET.
+- Tally: 423 cells, 104 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

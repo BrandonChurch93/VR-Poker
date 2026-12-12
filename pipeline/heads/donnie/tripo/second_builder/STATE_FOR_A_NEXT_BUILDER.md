@@ -2411,3 +2411,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   jawopens_row_left_out...json). All three cells held. Forecasts 419
   cells, 104 not held, 4 not judged. One page item 115. 9:02 PM mail
   sent; next mail 9:32 PM.
+
+- 9:27 PM MT Dec 11: FC and FS reads done (cheekSquint rows out; smile
+  rows out; arithmetic; records b6437/b6729_shapes_in_the_frames_of_
+  more_with_the_..._rows_left_out...json). All four cells held.
+  Forecasts 423 cells, 104 not held, 4 not judged. One page item
+  116.

@@ -6064,3 +6064,32 @@ out...json.
   more further off stand under 1,000.
 - FS2 (a GUESS): the sum over 10 on the scratch's side with the
   smile rows out stands above that with the cheekSquint rows out.
+
+### Reads FC and FS, run 9:12 to 9:26 PM MT, written 9:27 PM MT
+
+MEASURED by reader 72cf6a1fd (unchanged), film ecafd11e against
+scratch 13409779, NOT FITTED, rows left out of the scratch's sum by
+arithmetic alone (no file made), join 0743e0b4e. Records b6437/
+b6729_shapes_in_the_frames_of_more_with_the_cheeksquint_rows_left_
+out_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_join_
+0743e0b4e.json (FC) and b6437/b6729_shapes_in_the_frames_of_more_
+with_the_smile_rows_left_out_of_the_scratchs_sum_film_ecafd11e_
+against_scratch_13409779_join_0743e0b4e.json (FS). Heads read back
+after the runs: ecafd11e, 0ede6f9a, scratch 13409779. No draw.
+
+- FC1 HELD (a CHECK): sum over 10 on ecafd11e 7,959,024 in both.
+- FC2 HELD (a GUESS): cheekSquint rows out: frames with 15 or more
+  further off 2,389 (bounds 2,247 to 4,494). 50 or more 186; 80 or
+  more 25; most 89; 1 or more 6,346. Sum on the scratch's side
+  6,601,230 (17.1 in 100 fewer). Fewer in 23,280 frames, the same
+  4,042, more 1,804.
+- FS1 HELD (a GUESS): smile rows out: frames with 15 or more
+  further off 277 (bound under 1,000). 50 or more 0; 80 or more 0;
+  most 35; 1 or more 3,409. Sum on the scratch's side 7,468,361
+  (6.2 in 100 fewer). Fewer in 22,826 frames, the same 4,313, more
+  1,987.
+- FS2 HELD (a GUESS): 7,468,361 stands above 6,601,230.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch. Why: NOT READ; no cause supposed.
+- Tally: 423 cells, 104 not held, 4 not judged.
