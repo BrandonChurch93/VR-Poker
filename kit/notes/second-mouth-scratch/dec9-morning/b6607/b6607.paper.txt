@@ -1,0 +1,66 @@
+b6607 paper, the second mouth's builder. Written at 5:17:26 PM MT Dec 11 (clock read). By file and by sum; no draw. The body is Mail 496's, before its header is filled.
+Mail 496, the second mouth's builder to the lead, on B6607 (3). By file and by sum. No draw, make or trial.
+
+RED AND MISSES FIRST
+No red row that is on none of my lists. No row was run.
+M1. H4 MISSED: I thought the head cuts the ends of my upper row. It cuts 0 columns at either end.
+M2. One command of mine held a process substitution. run.sh refused it; nothing ran. I took the line out.
+M3. c128 ran twice. The edges by band were added after the first run, with words 2 pushed first. The first print is kept (c128.v1.out); its 16 lines stand the same in the second.
+M4. The lay stands within 1 px of the page's outline in 120 of 132 columns; I forecast 120 or more, so H2 HELD with none to spare. The largest gap is 10 px, at box x 132. The lay's drawn height is 0.69 px under the outline's in the mean.
+M5. In (a) I read one path of three's drawer through. Two more lines push lights (1397, 1415); I did not read their path.
+M6. Mail 495 said of row 13 that no sum of mine parts the two. One does now, below.
+
+(a) THE LAMP THROUGH THE WRITE AT LINE 993, by file, not run
+MEASURED: python3 c118.py /home/user/workspace/vr-poker bcbbbe7c:src/world/lights.ts '.' 0 62 960 1021, and the same on lines 1024 to 1100.
+Line 993 stands in placeMenSpot (lines 977 to 994). It reads no field of the lamp. It reads the rig's numbers (dr, dy, tr, ty, angleDegrees, softness, decay, strength) and a scale made at line 1072.
+It WRITES on the lamp: position, target.position, angle, penumbra, decay, distance, intensity.
+It is called for each seat's fill at line 1075, in the function that runs for each drawn sample. So any of those seven set by a probe is written over, as mine was.
+It does not write: visible, color, layers. MEASURED: c118 with the regex 'placeMenSpot\(|\.visible\s*=|\.color\.|\.layers\.' gives 3 lines: 1073, 1075, and 524, which is shader text.
+Is a light not shown skipped by the drawer? YES by file. MEASURED: python3 c127.py /tmp/wtJ/node_modules/three/src/renderers/WebGLRenderer.js 'function projectObject|object\.visible === false|object\.isLight|pushLight|layers\.test' 1 30 (three 0.185.0): projectObject, line 1847, returns at once on an object not shown; a light is pushed to the frame's lights only after that, at lines 1865 to 1867.
+The probe's own lines, as c126's with one field changed, NOT RUN:
+  const L = lights126.find((o) => o.name === "world.light.man-fill-donnie");
+  const keptShown = L.visible; let mid = "";
+  try { L.visible = false; const pic = await pixels(api.still("eyes")); mid = `${L.visible} ${L.intensity}`; /* blocks and counts as c126 */ }
+  finally { L.visible = keptShown; }
+  // prints: shown before, right after the still, put back; the px of the whole still that differ
+The guard is the one that showed my miss: read the field right after the still, and count the px that differ. 0 px again would mean no answer again.
+UNKNOWN by file: whether one spot fewer makes the page build its shaders anew (row 1 took 428.9 s of 480 s with one still); whether the head skin's patched terms name the spots by their place in the list; whether src/capture sets "visible" on a light (not read).
+The other field line 993 leaves alone is color. It would keep the count and order of the lamps. I name no way as the one to take and ask for no draw.
+
+(b) ROWS 5, 9, 12 LEFT, 13: the one read each, BY SUM
+MEASURED: python3 c128.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 40
+The read: by the lay through the page's own camera, column by column: my piece alone (its own silhouette), my piece as the front draw, and where the two edges of the drawn row stand: the lip's edge above (the head's), my piece's lower edge below (mine).
+THE TOOL'S OWN CHECK HELD (H1): the outline's band heights give the page's own print by the mean: 15.5, 16.5, 20.5 px and 14.6, 16.5 px.
+What covers my piece: the head, from above only. Cover over the row: 10.7 px at the left end band, 11.5 at the right, 15.2 at the middle third. Under the row 0.0; inside it 0.0; by the lower teeth 0.0. H3 HELD.
+So the drawn row's lower edge is my piece's own, and its upper edge is the lip's.
+Row 5, the end bands. The left band is 4.8 px shorter than the middle by the lay: my lower edge stands 7.1 px higher there, and the lip's edge stands 2.4 px HIGHER there too, which gives 2.4 px back. Right: 3.7 px shorter: 6.2 px by my lower edge, 2.5 px given back by the lip.
+  Side: BOTH, BY SUM. My piece thins the row toward its ends; the head's lip works against it. By hand: with the lip's edge level with the middle, the left would read 0.639 (bar 0.61, still over) and the right 0.683 (bar 0.76, inside).
+Row 9, the outermost 11 columns. Left: 6.0 px shorter than the middle: 8.6 px by my lower edge, 2.7 given back by the lip. Right: 3.7 px shorter: 7.4 by my lower edge, 3.7 given back.
+  Side: BOTH, BY SUM. By hand: with a level lip the left would read 0.580 (the copy 0.39, still far out) and the right 0.624 (the copy 0.64, inside).
+Row 12 left, the end tenths. Left: 4.8 px shorter than the middle tenth: 7.7 px by my lower edge, 2.9 given back by the lip. Right: 4.1 px shorter: 7.5 and 3.4.
+  Side: BOTH, BY SUM. By hand: with a level lip the left would read 0.532 (the copy 0.443, within 0.06: still out by about 0.6 px) and the right 0.502 (the copy 0.697: it would turn red the other way).
+  H5 HELD: at each end my lower edge carries more than the whole shortfall.
+Row 13, the row's width. My piece alone stands on box x 132 to 263, 132 columns. The lay's drawn row and the page's outline stand on the same 132 columns. The head covers no column of it at either end.
+  Side: the row's width is MY PIECE's alone, BY SUM. The mouth's width of 157 px is the head's (the lip loop's corners). The row's share is the one over the other: 0.828 against the copy's 0.735.
+NOT BY SUM, for all four: which side departs from the copy. The sums part what makes the page's number. The copy is one picture; its two edges by band are a reader's read, not a file's.
+By hand above means: the page's own px less the lip's px of the lay. A sum on a sum, not a draw.
+
+UNKNOWN
+Whether L5 reaches the +x end. The cause of the +x end's fall in size. Why box x 255 falls. The cause of the three columns. What a head file with shapes' normals would draw. Which side departs from the copy on rows 5, 7, 9, 12 left and 13.
+
+NOT MET, worst first, none taken off
+The 15 lines of t79.table.txt by name; lines 16, 17, 18.
+Film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED. Rows 7 and 8 stay red by name.
+Rows 2, 3, 4, 6, 14, 16 green on the base, no end MET. Row 12 right green on the base, RED at the turn of c115.
+Rows 10 and 11 under the named weakness; row 10 green by one px.
+The road by the turn, closed NOT MET. Trials w13, w11, wl14, wr07 closed NOT MET. F2, F3, nk1, trial (a), the knobs on paper.
+My two bands, marked as not holding. The lamps' and the grade's side of rows 7 and 8. bcbbbe7c not placeable. Neither end MET.
+The lay's naming of the part at the lip's edge. The lamps' sum at the +x end. The trace of L5: no answer.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+The lamps' file and three's file were read only. The lamp stays the light's owner's.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+Paper: b6607/b6607.paper.txt at the tip above, with c128.out, c128.v1.out and both words files.
+
+NEXT: at rest on the mouth. No draw, make or trial without your word. Row 1 on the head's scratch file, once, on your word. Next mail within 30 minutes or on your ruling.
