@@ -1,0 +1,232 @@
+commit 058b0574233592fdd9d547264c005c074ea80431 changes 1 (?? tests/zz_wristread.test.ts ); / free 1861 MB; START 1:01:05 AM; available 7461 MB
+COMMAND ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28615 ZZ_TO=28740 NO_COLOR=1 timeout 54 npx vitest run tests/zz_wristread.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_wristread.test.ts > zz wrist read > prints the span
+ZZW LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+stdout | tests/zz_wristread.test.ts > zz wrist read > prints the span
+ZZW SEATED after 0.7 s
+ZZW 28615 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.8 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28616 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.5 184.3 | step 0.3 parts -0.0 -0.3 0.0 | waits none
+ZZW 28617 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.5 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28618 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.5 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28619 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.5 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28620 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.2 184.3 | step 0.3 parts 0.1 -0.3 -0.1 | waits none
+ZZW 28621 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.2 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28622 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.2 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28623 Vince idle.0 since 28392 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -630.9 812.2 184.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28624 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -631.9 813.0 179.4 | step 5.0 parts -1.1 0.9 -4.8 | waits ante 1 since 28623
+ZZW 28625 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -631.9 813.0 179.4 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28626 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -631.9 813.0 179.4 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28627 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -631.9 813.0 179.4 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28628 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -647.9 825.4 131.1 | step 52.4 parts -15.9 12.4 -48.4 | waits ante 1 since 28623
+ZZW 28629 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -647.9 825.4 131.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28630 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -647.9 825.4 131.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28631 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -647.9 825.4 131.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28632 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -665.6 839.4 84.3 | step 51.9 parts -17.7 13.9 -46.8 | waits ante 1 since 28623
+ZZW 28633 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -665.6 839.4 84.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28634 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -665.6 839.4 84.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28635 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -665.6 839.4 84.3 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28636 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -684.8 854.5 38.9 | step 51.6 parts -19.2 15.1 -45.4 | waits ante 1 since 28623
+ZZW 28637 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -684.8 854.5 38.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28638 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -684.8 854.5 38.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28639 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -684.8 854.5 38.9 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28640 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 870.4 -3.7 | step 49.9 parts -20.5 15.9 -42.6 | waits ante 1 since 28623
+ZZW 28641 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 870.4 -3.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28642 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 870.4 -3.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28643 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 870.4 -3.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28644 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.8 883.3 -43.1 | step 44.5 parts -16.5 13.0 -39.3 | waits ante 1 since 28623
+ZZW 28645 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.8 883.3 -43.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28646 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.8 883.3 -43.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28647 Vince top up.0 since 28624 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.8 883.3 -43.1 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28648 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 0 | hand_R -672.9 876.8 -20.7 | step 54.2 parts 48.9 -6.5 22.3 | waits ante 1 since 28623
+ZZW 28649 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 0 | hand_R -672.9 876.8 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28650 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 0 | hand_R -672.9 876.8 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28651 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 0 | hand_R -672.9 876.8 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28652 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 1 | hand_R -624.7 877.1 -0.7 | step 52.1 parts 48.2 0.3 20.0 | waits ante 1 since 28623
+ZZW 28653 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 1 | hand_R -624.7 877.1 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28654 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 1 | hand_R -624.7 877.1 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28655 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 1 | hand_R -624.7 877.1 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits ante 1 since 28623
+ZZW 28656 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 2 | hand_R -587.3 865.7 27.2 | step 48.1 parts 37.4 -11.4 28.0 | waits none
+ZZW 28656   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 226.2 | p -397.3 743.0 23.5 way true
+ZZW 28657 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 2 | hand_R -587.3 865.7 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28657   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 226.2 | p -376.9 743.0 22.8 way true
+ZZW 28658 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 2 | hand_R -587.3 865.7 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28658   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 226.2 | p -357.1 743.0 22.1 way true
+ZZW 28659 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 2 | hand_R -587.3 865.7 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28659   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 226.2 | p -337.9 743.0 21.4 way true
+ZZW 28660 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 3 | hand_R -549.9 863.6 55.2 | step 46.8 parts 37.4 -2.1 28.0 | waits none
+ZZW 28660   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 197.0 | p -319.2 743.0 20.7 way true
+ZZW 28661 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 3 | hand_R -549.9 863.6 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28661   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 197.0 | p -301.0 743.0 20.0 way true
+ZZW 28662 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 3 | hand_R -549.9 863.6 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28662   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 197.0 | p -283.5 743.0 19.4 way true
+ZZW 28663 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 3 | hand_R -549.9 863.6 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28663   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 197.0 | p -266.4 743.0 18.7 way true
+ZZW 28664 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 4 | hand_R -512.5 857.3 83.2 | step 47.1 parts 37.4 -6.3 28.0 | waits none
+ZZW 28664   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 172.9 | p -250.0 743.0 18.1 way true
+ZZW 28665 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28665   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 172.9 | p -234.1 743.0 17.5 way true
+ZZW 28666 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28666   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 172.9 | p -218.7 743.0 17.0 way true
+ZZW 28667 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28667   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 172.9 | p -203.9 743.1 16.4 way true
+ZZW 28668 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 5 | hand_R -475.1 852.3 111.2 | step 47.0 parts 37.4 -5.0 28.0 | waits none
+ZZW 28668   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -189.7 743.5 15.9 way true
+ZZW 28669 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28669   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -176.0 744.0 15.4 way true
+ZZW 28670 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28670   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -162.9 744.4 14.9 way true
+ZZW 28671 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28671   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.3 | p -150.3 744.8 14.5 way true
+ZZW 28672 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 6 | hand_R -477.3 852.5 109.3 | step 2.9 parts -2.2 0.2 -1.9 | waits none
+ZZW 28672   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -138.4 745.1 14.0 way true
+ZZW 28673 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 6 | hand_R -477.3 852.5 109.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28673   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -126.9 745.5 13.6 way true
+ZZW 28674 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 6 | hand_R -477.3 852.5 109.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28674   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -116.0 745.8 13.2 way true
+ZZW 28675 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 6 | hand_R -477.3 852.5 109.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28675   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.5 | p -105.7 746.2 12.8 way true
+ZZW 28676 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 7 | hand_R -479.4 852.6 107.3 | step 2.9 parts -2.1 0.2 -2.0 | waits none
+ZZW 28676   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.6 | p -95.9 746.5 12.5 way true
+ZZW 28677 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 7 | hand_R -479.4 852.6 107.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28677   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.6 | p -86.7 746.8 12.1 way true
+ZZW 28678 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 7 | hand_R -479.4 852.6 107.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28678   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.6 | p -78.1 747.0 11.8 way true
+ZZW 28679 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 7 | hand_R -479.4 852.6 107.3 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28679   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.6 | p -70.0 747.3 11.5 way true
+ZZW 28680 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 8 | hand_R -480.1 853.4 106.4 | step 1.4 parts -0.7 0.8 -0.9 | waits none
+ZZW 28680   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.0 | p -62.4 747.5 11.2 way true
+ZZW 28681 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 8 | hand_R -480.1 853.4 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28681   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.0 | p -55.5 747.7 11.0 way true
+ZZW 28682 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 8 | hand_R -480.1 853.4 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28682   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.0 | p -49.1 747.9 10.7 way true
+ZZW 28683 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 8 | hand_R -480.1 853.4 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28683   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.0 | p -43.2 748.1 10.5 way true
+ZZW 28684 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 9 | hand_R -479.0 857.2 106.6 | step 4.0 parts 1.1 3.8 0.2 | waits none
+ZZW 28684   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.2 | p -37.9 748.3 10.3 way true
+ZZW 28685 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 9 | hand_R -479.0 857.2 106.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28685   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.2 | p -33.1 748.4 10.2 way true
+ZZW 28686 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 9 | hand_R -479.0 857.2 106.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28686   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.2 | p -29.0 748.6 10.0 way true
+ZZW 28687 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 9 | hand_R -479.0 857.2 106.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28687   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.2 | p -25.3 748.7 9.9 way true
+ZZW 28688 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 10 | hand_R -477.7 860.9 106.4 | step 3.9 parts 1.3 3.6 -0.2 | waits none
+ZZW 28688   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.0 | p -22.3 748.8 9.8 way true
+ZZW 28689 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 10 | hand_R -477.7 860.9 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28689   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.0 | p -19.8 748.9 9.7 way true
+ZZW 28690 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 10 | hand_R -477.7 860.9 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28690   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.0 | p -17.8 748.9 9.6 way true
+ZZW 28691 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 10 | hand_R -477.7 860.9 106.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28691   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.0 | p -16.4 749.0 9.5 way true
+ZZW 28692 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 11 | hand_R -477.8 862.4 104.7 | step 2.3 parts -0.1 1.6 -1.7 | waits none
+ZZW 28692   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.3 | p -15.6 749.0 9.5 way true
+ZZW 28693 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 11 | hand_R -477.8 862.4 104.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28693   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.3 | p -15.3 749.0 9.5 way false
+ZZW 28694 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 11 | hand_R -477.8 862.4 104.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28694   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.3 | p -15.3 749.0 9.5 way false
+ZZW 28695 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 11 | hand_R -477.8 862.4 104.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28695   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 165.3 | p -15.3 749.0 9.5 way false
+ZZW 28696 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 12 | hand_R -479.0 862.4 101.9 | step 3.0 parts -1.3 -0.0 -2.8 | waits none
+ZZW 28696   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 164.6 | p -15.3 749.0 9.5 way false
+ZZW 28697 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 12 | hand_R -479.0 862.4 101.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28697   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 164.6 | p -15.3 749.0 9.5 way false
+ZZW 28698 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 12 | hand_R -479.0 862.4 101.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28698   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 164.6 | p -15.3 749.0 9.5 way false
+ZZW 28699 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 12 | hand_R -479.0 862.4 101.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28699   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 164.6 | p -15.3 749.0 9.5 way false
+ZZW 28700 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 13 | hand_R -480.2 862.4 99.1 | step 3.1 parts -1.2 -0.0 -2.9 | waits none
+ZZW 28700   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.8 | p -15.3 749.0 9.5 way false
+ZZW 28701 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 13 | hand_R -480.2 862.4 99.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28701   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.8 | p -15.3 749.0 9.5 way false
+ZZW 28702 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 13 | hand_R -480.2 862.4 99.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28702   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.8 | p -15.3 749.0 9.5 way false
+ZZW 28703 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 13 | hand_R -480.2 862.4 99.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28703   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 163.8 | p -15.3 749.0 9.5 way false
+ZZW 28704 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 14 | hand_R -484.7 858.8 94.6 | step 7.3 parts -4.5 -3.7 -4.4 | waits none
+ZZW 28704   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -15.3 749.0 9.5 way false
+ZZW 28705 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 14 | hand_R -484.7 858.8 94.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28705   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -15.3 749.0 9.5 way false
+ZZW 28706 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 14 | hand_R -484.7 858.8 94.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28706   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -15.3 749.0 9.5 way false
+ZZW 28707 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 14 | hand_R -484.7 858.8 94.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28707   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 161.5 | p -15.3 749.0 9.5 way false
+ZZW 28708 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 15 | hand_R -493.3 852.3 88.6 | step 12.4 parts -8.7 -6.5 -6.0 | waits none
+ZZW 28708   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 159.4 | p -15.3 749.0 9.5 way false
+ZZW 28709 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 15 | hand_R -493.3 852.3 88.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28709   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 159.4 | p -15.3 749.0 9.5 way false
+ZZW 28710 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 15 | hand_R -493.3 852.3 88.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28710   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 159.4 | p -15.3 749.0 9.5 way false
+ZZW 28711 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 15 | hand_R -493.3 852.3 88.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28711   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 159.4 | p -15.3 749.0 9.5 way false
+ZZW 28712 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 16 | hand_R -501.9 848.8 82.9 | step 10.9 parts -8.6 -3.5 -5.7 | waits none
+ZZW 28712   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.2 | p -15.3 749.0 9.5 way false
+ZZW 28713 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 16 | hand_R -501.9 848.8 82.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28713   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.2 | p -15.3 749.0 9.5 way false
+ZZW 28714 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 16 | hand_R -501.9 848.8 82.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28714   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.2 | p -15.3 749.0 9.5 way false
+ZZW 28715 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 16 | hand_R -501.9 848.8 82.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28715   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 160.2 | p -15.3 749.0 9.5 way false
+ZZW 28716 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 17 | hand_R -451.1 847.0 85.2 | step 50.9 parts 50.8 -1.8 2.3 | waits none
+ZZW 28716   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZW 28717 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 17 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28717   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZW 28718 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 17 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28718   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZW 28719 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 17 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28719   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 132.3 | p -15.3 749.0 9.5 way false
+ZZW 28720 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 18 | hand_R -450.8 825.4 95.0 | step 23.7 parts 0.4 -21.6 9.8 | waits none
+ZZW 28720   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 121.4 | p -15.3 749.0 9.5 way false
+ZZW 28721 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 18 | hand_R -450.8 825.4 95.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28721   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 121.4 | p -15.3 749.0 9.5 way false
+ZZW 28722 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 18 | hand_R -450.8 825.4 95.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28722   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 121.4 | p -15.3 749.0 9.5 way false
+ZZW 28723 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 18 | hand_R -450.8 825.4 95.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28723   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 121.4 | p -15.3 749.0 9.5 way false
+ZZW 28724 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 19 | hand_R -451.4 814.8 100.0 | step 11.8 parts -0.7 -10.6 5.0 | waits none
+ZZW 28724   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 118.0 | p -15.3 749.0 9.5 way false
+ZZW 28725 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 19 | hand_R -451.4 814.8 100.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28725   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 118.0 | p -15.3 749.0 9.5 way false
+ZZW 28726 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 19 | hand_R -451.4 814.8 100.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28726   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 118.0 | p -15.3 749.0 9.5 way false
+ZZW 28727 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 19 | hand_R -451.4 814.8 100.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28727   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 118.0 | p -15.3 749.0 9.5 way false
+ZZW 28728 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 20 | hand_R -452.3 804.2 105.0 | step 11.7 parts -0.8 -10.5 5.0 | waits none
+ZZW 28728   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 115.8 | p -15.3 749.0 9.5 way false
+ZZW 28729 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 20 | hand_R -452.3 804.2 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28729   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 115.8 | p -15.3 749.0 9.5 way false
+ZZW 28730 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 20 | hand_R -452.3 804.2 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28730   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 115.8 | p -15.3 749.0 9.5 way false
+ZZW 28731 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 20 | hand_R -452.3 804.2 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28731   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 115.8 | p -15.3 749.0 9.5 way false
+ZZW 28732 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 21 | hand_R -495.0 801.1 126.4 | step 47.9 parts -42.8 -3.1 21.4 | waits none
+ZZW 28732   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 153.3 | p -15.3 749.0 9.5 way false
+ZZW 28733 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 21 | hand_R -495.0 801.1 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28733   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 153.3 | p -15.3 749.0 9.5 way false
+ZZW 28734 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 21 | hand_R -495.0 801.1 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28734   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 153.3 | p -15.3 749.0 9.5 way false
+ZZW 28735 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 21 | hand_R -495.0 801.1 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28735   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 153.3 | p -15.3 749.0 9.5 way false
+ZZW 28736 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 22 | hand_R -547.8 803.4 150.0 | step 57.8 parts -52.7 2.3 23.6 | waits none
+ZZW 28736   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 205.6 | p -15.3 749.0 9.5 way false
+ZZW 28737 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 22 | hand_R -547.8 803.4 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28737   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 205.6 | p -15.3 749.0 9.5 way false
+ZZW 28738 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 22 | hand_R -547.8 803.4 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28738   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 205.6 | p -15.3 749.0 9.5 way false
+ZZW 28739 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 22 | hand_R -547.8 803.4 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 28739   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 205.6 | p -15.3 749.0 9.5 way false
+ZZW 28740 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 23 | hand_R -592.3 805.3 169.8 | step 48.8 parts -44.5 2.0 19.9 | waits none
+ZZW 28740   stack.Vince.20 ante nth 0 of 1 first 28655 since 28648 known 28655 by ante cut null | from -397.3 743.0 23.5 | top -397.3 743.0 23.5 wrist to top 251.6 | p -15.3 749.0 9.5 way false
+ZZW END tick 28740 after 38.6 s
+
+ ✓ |unit| tests/zz_wristread.test.ts (1 test) 38650ms
+     ✓ prints the span  38648ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:01:06
+   Duration  41.34s (transform 1.95s, setup 0ms, import 2.46s, tests 38.65s, environment 0ms)
+
+exit 0 seconds 42; / free 1861 MB; END 1:01:48 AM; least available 6931 MB

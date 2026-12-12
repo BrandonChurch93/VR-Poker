@@ -1,0 +1,300 @@
+commit 058b0574233592fdd9d547264c005c074ea80431 changes 1 (?? tests/zz_wristread.test.ts ); / free 1861 MB; START 1:06:14 AM; available 7453 MB
+COMMAND ZZ_SEED=1987 ZZ_MAN=Vince ZZ_FROM=93670 ZZ_TO=93790 NO_COLOR=1 timeout 164 npx vitest run tests/zz_wristread.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_wristread.test.ts > zz wrist read > prints the span
+ZZW LIST THE LIST READ (772 items, from public/audio/manifest.json on
+
+stdout | tests/zz_wristread.test.ts > zz wrist read > prints the span
+ZZW SEATED after 0.7 s
+ZZW 93670 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.2 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93671 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.2 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93672 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.1 parts -0.0 0.1 0.0 | waits none
+ZZW 93673 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93674 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93675 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.4 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93676 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.2 parts -0.0 0.2 0.0 | waits none
+ZZW 93677 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93678 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93679 Vince idle.0 since 92840 | drawn vince.action.idle-at-the-table.1 step 0 | hand_R -634.4 806.5 188.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93680 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 4.7 parts -1.5 1.4 -4.3 | waits call 2 since 93679
+ZZW 93681 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93682 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93683 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 0 | hand_R -635.9 807.9 184.4 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93684 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 51.7 parts -15.7 13.0 -47.4 | waits call 2 since 93679
+ZZW 93685 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93686 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93687 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 1 | hand_R -651.7 820.9 137.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93688 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 51.5 parts -16.8 14.5 -46.4 | waits call 2 since 93679
+ZZW 93689 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93690 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93691 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 2 | hand_R -668.5 835.5 90.5 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93692 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 51.2 parts -17.9 15.7 -45.3 | waits call 2 since 93679
+ZZW 93693 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93694 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93695 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 3 | hand_R -686.4 851.2 45.2 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93696 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 50.8 parts -18.9 16.6 -44.2 | waits call 2 since 93679
+ZZW 93697 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93698 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93699 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 4 | hand_R -705.3 867.8 1.0 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93700 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 46.6 parts -15.7 13.7 -41.7 | waits call 2 since 93679
+ZZW 93701 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93702 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93703 Vince top up.0 since 93680 | drawn vince.action.top-up-his-money.1 step 5 | hand_R -721.1 881.5 -40.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93704 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 52.4 parts 48.2 -5.6 20.0 | waits call 2 since 93679
+ZZW 93705 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93706 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93707 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 0 | hand_R -672.9 875.9 -20.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93708 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 1 | hand_R -624.7 877.2 -0.7 | step 52.2 parts 48.2 1.3 20.0 | waits call 2 since 93679
+ZZW 93709 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 1 | hand_R -624.7 877.2 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93710 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 1 | hand_R -624.7 877.2 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93711 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 1 | hand_R -624.7 877.2 -0.7 | step 0.0 parts 0.0 0.0 0.0 | waits call 2 since 93679
+ZZW 93712 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 2 | hand_R -587.3 866.8 27.2 | step 47.8 parts 37.4 -10.4 28.0 | waits none
+ZZW 93712   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 229.5 | p -394.0 743.0 25.4 way true
+ZZW 93712   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 229.5 | p -347.9 743.0 90.7 way true
+ZZW 93713 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 2 | hand_R -587.3 866.8 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93713   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 229.5 | p -373.3 743.0 25.1 way true
+ZZW 93713   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 229.5 | p -347.9 743.0 90.7 way true
+ZZW 93714 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 2 | hand_R -587.3 866.8 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93714   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 229.5 | p -353.1 743.0 24.9 way true
+ZZW 93714   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 229.5 | p -347.9 743.0 90.7 way true
+ZZW 93715 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 2 | hand_R -587.3 866.8 27.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93715   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 229.5 | p -333.4 743.0 24.7 way true
+ZZW 93715   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 229.5 | p -347.9 743.0 90.7 way true
+ZZW 93716 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 3 | hand_R -549.9 861.5 55.2 | step 47.0 parts 37.4 -5.4 28.0 | waits none
+ZZW 93716   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 198.0 | p -314.1 743.0 24.5 way true
+ZZW 93716   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 198.0 | p -328.6 743.0 84.6 way true
+ZZW 93717 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 3 | hand_R -549.9 861.5 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93717   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 198.0 | p -295.4 743.0 24.3 way true
+ZZW 93717   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 198.0 | p -310.0 743.0 78.8 way true
+ZZW 93718 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 3 | hand_R -549.9 861.5 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93718   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 198.0 | p -277.2 743.0 24.1 way true
+ZZW 93718   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 198.0 | p -292.0 743.0 73.2 way true
+ZZW 93719 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 3 | hand_R -549.9 861.5 55.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93719   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 198.0 | p -259.4 743.0 23.9 way true
+ZZW 93719   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 198.0 | p -274.7 743.0 67.7 way true
+ZZW 93720 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 4 | hand_R -512.5 857.3 83.2 | step 46.9 parts 37.4 -4.2 28.0 | waits none
+ZZW 93720   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 174.5 | p -242.2 743.0 23.7 way true
+ZZW 93720   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 174.5 | p -258.1 743.0 62.5 way true
+ZZW 93721 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93721   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 174.5 | p -225.5 743.0 23.6 way true
+ZZW 93721   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 174.5 | p -242.1 743.0 57.4 way true
+ZZW 93722 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93722   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 174.5 | p -209.2 743.0 23.4 way true
+ZZW 93722   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 174.5 | p -226.7 743.0 52.6 way true
+ZZW 93723 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 4 | hand_R -512.5 857.3 83.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93723   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 174.5 | p -193.5 743.0 23.2 way true
+ZZW 93723   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 174.5 | p -212.0 743.0 48.0 way true
+ZZW 93724 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 5 | hand_R -475.1 852.3 111.2 | step 47.0 parts 37.4 -5.0 28.0 | waits none
+ZZW 93724   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 160.9 | p -178.2 743.0 23.1 way true
+ZZW 93724   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 160.9 | p -198.0 743.7 43.6 way true
+ZZW 93725 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93725   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 160.9 | p -163.5 744.4 22.9 way true
+ZZW 93725   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 160.9 | p -184.6 747.0 39.4 way true
+ZZW 93726 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93726   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 160.9 | p -149.3 746.3 22.7 way true
+ZZW 93726   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 160.9 | p -171.9 750.1 35.4 way true
+ZZW 93727 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 5 | hand_R -475.1 852.3 111.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93727   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 160.9 | p -135.5 748.2 22.6 way true
+ZZW 93727   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 160.9 | p -159.8 753.1 31.6 way true
+ZZW 93728 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 6 | hand_R -478.7 852.6 107.9 | step 4.9 parts -3.6 0.3 -3.3 | waits none
+ZZW 93728   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.2 | p -122.3 750.0 22.5 way true
+ZZW 93728   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.2 | p -148.3 755.9 28.0 way true
+ZZW 93729 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 6 | hand_R -478.7 852.6 107.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93729   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.2 | p -109.6 751.7 22.3 way true
+ZZW 93729   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.2 | p -137.6 758.5 24.6 way true
+ZZW 93730 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 6 | hand_R -478.7 852.6 107.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93730   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.2 | p -97.3 753.4 22.2 way true
+ZZW 93730   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.2 | p -127.4 761.0 21.4 way true
+ZZW 93731 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 6 | hand_R -478.7 852.6 107.9 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93731   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.2 | p -85.6 755.0 22.1 way true
+ZZW 93731   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.2 | p -118.0 763.3 18.4 way true
+ZZW 93732 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 7 | hand_R -482.0 852.8 104.5 | step 4.8 parts -3.3 0.3 -3.5 | waits none
+ZZW 93732   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.4 | p -74.3 756.5 21.9 way true
+ZZW 93732   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.4 | p -109.2 765.5 15.7 way true
+ZZW 93733 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 7 | hand_R -482.0 852.8 104.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93733   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.4 | p -63.6 758.0 21.8 way true
+ZZW 93733   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.4 | p -101.0 767.5 13.1 way true
+ZZW 93734 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 7 | hand_R -482.0 852.8 104.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93734   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.4 | p -53.4 759.4 21.7 way true
+ZZW 93734   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.4 | p -93.5 769.3 10.7 way true
+ZZW 93735 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 7 | hand_R -482.0 852.8 104.5 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93735   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.4 | p -43.6 760.7 21.6 way true
+ZZW 93735   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.4 | p -86.6 771.0 8.6 way true
+ZZW 93736 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 8 | hand_R -485.0 853.1 100.8 | step 4.7 parts -3.0 0.3 -3.7 | waits none
+ZZW 93736   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p -34.4 762.0 21.5 way true
+ZZW 93736   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -80.4 772.5 6.6 way true
+ZZW 93737 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 8 | hand_R -485.0 853.1 100.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93737   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p -25.6 763.2 21.4 way true
+ZZW 93737   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -74.9 773.9 4.9 way true
+ZZW 93738 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 8 | hand_R -485.0 853.1 100.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93738   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p -17.4 764.3 21.3 way true
+ZZW 93738   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -70.0 775.1 3.3 way true
+ZZW 93739 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 8 | hand_R -485.0 853.1 100.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93739   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p -9.7 765.3 21.3 way true
+ZZW 93739   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -65.7 776.1 2.0 way true
+ZZW 93740 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 9 | hand_R -489.0 852.7 96.4 | step 6.0 parts -4.0 -0.4 -4.5 | waits none
+ZZW 93740   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p -2.4 766.3 21.2 way true
+ZZW 93740   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -62.1 777.0 0.9 way true
+ZZW 93741 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 9 | hand_R -489.0 852.7 96.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93741   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p 4.3 767.3 21.1 way true
+ZZW 93741   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -59.2 777.7 -0.0 way true
+ZZW 93742 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 9 | hand_R -489.0 852.7 96.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93742   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p 10.6 768.1 21.0 way true
+ZZW 93742   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -56.9 778.3 -0.8 way true
+ZZW 93743 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 9 | hand_R -489.0 852.7 96.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93743   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.5 | p 16.3 768.9 21.0 way true
+ZZW 93743   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.5 | p -55.3 778.7 -1.3 way true
+ZZW 93744 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 10 | hand_R -494.5 851.3 91.0 | step 7.8 parts -5.5 -1.4 -5.3 | waits none
+ZZW 93744   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.6 | p 21.6 769.6 20.9 way true
+ZZW 93744   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.6 | p -54.3 778.9 -1.6 way true
+ZZW 93745 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 10 | hand_R -494.5 851.3 91.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93745   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.6 | p 26.3 770.2 20.9 way true
+ZZW 93745   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.6 | p -54.0 779.0 -1.7 way false
+ZZW 93746 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 10 | hand_R -494.5 851.3 91.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93746   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.6 | p 30.6 770.8 20.8 way true
+ZZW 93746   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.6 | p -54.0 779.0 -1.7 way false
+ZZW 93747 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 10 | hand_R -494.5 851.3 91.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93747   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 161.6 | p 34.3 771.3 20.8 way true
+ZZW 93747   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 161.6 | p -54.0 779.0 -1.7 way false
+ZZW 93748 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 11 | hand_R -500.4 849.4 85.6 | step 8.3 parts -5.9 -1.9 -5.5 | waits none
+ZZW 93748   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.1 | p 37.5 771.8 20.7 way true
+ZZW 93748   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.1 | p -54.0 779.0 -1.7 way false
+ZZW 93749 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 11 | hand_R -500.4 849.4 85.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93749   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.1 | p 40.3 772.1 20.7 way true
+ZZW 93749   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.1 | p -54.0 779.0 -1.7 way false
+ZZW 93750 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 11 | hand_R -500.4 849.4 85.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93750   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.1 | p 42.5 772.5 20.7 way true
+ZZW 93750   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.1 | p -54.0 779.0 -1.7 way false
+ZZW 93751 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 11 | hand_R -500.4 849.4 85.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93751   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.1 | p 44.3 772.7 20.7 way true
+ZZW 93751   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.1 | p -54.0 779.0 -1.7 way false
+ZZW 93752 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 12 | hand_R -505.6 847.8 80.4 | step 7.5 parts -5.2 -1.6 -5.1 | waits none
+ZZW 93752   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.7 | p 45.5 772.9 20.7 way true
+ZZW 93752   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.7 | p -54.0 779.0 -1.7 way false
+ZZW 93753 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 12 | hand_R -505.6 847.8 80.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93753   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.7 | p 46.3 773.0 20.7 way true
+ZZW 93753   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.7 | p -54.0 779.0 -1.7 way false
+ZZW 93754 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 12 | hand_R -505.6 847.8 80.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93754   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.7 | p 46.5 773.0 20.6 way false
+ZZW 93754   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.7 | p -54.0 779.0 -1.7 way false
+ZZW 93755 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 12 | hand_R -505.6 847.8 80.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93755   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 162.7 | p 46.5 773.0 20.6 way false
+ZZW 93755   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 162.7 | p -54.0 779.0 -1.7 way false
+ZZW 93756 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 13 | hand_R -451.1 847.0 85.2 | step 54.7 parts 54.5 -0.8 4.8 | waits none
+ZZW 93756   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 132.9 | p 46.5 773.0 20.6 way false
+ZZW 93756   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 132.9 | p -54.0 779.0 -1.7 way false
+ZZW 93757 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 13 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93757   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 132.9 | p 46.5 773.0 20.6 way false
+ZZW 93757   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 132.9 | p -54.0 779.0 -1.7 way false
+ZZW 93758 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 13 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93758   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 132.9 | p 46.5 773.0 20.6 way false
+ZZW 93758   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 132.9 | p -54.0 779.0 -1.7 way false
+ZZW 93759 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 13 | hand_R -451.1 847.0 85.2 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93759   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 132.9 | p 46.5 773.0 20.6 way false
+ZZW 93759   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 132.9 | p -54.0 779.0 -1.7 way false
+ZZW 93760 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 14 | hand_R -450.6 837.6 90.6 | step 10.8 parts 0.5 -9.4 5.4 | waits none
+ZZW 93760   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 128.1 | p 46.5 773.0 20.6 way false
+ZZW 93760   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 128.1 | p -54.0 779.0 -1.7 way false
+ZZW 93761 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 14 | hand_R -450.6 837.6 90.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93761   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 128.1 | p 46.5 773.0 20.6 way false
+ZZW 93761   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 128.1 | p -54.0 779.0 -1.7 way false
+ZZW 93762 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 14 | hand_R -450.6 837.6 90.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93762   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 128.1 | p 46.5 773.0 20.6 way false
+ZZW 93762   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 128.1 | p -54.0 779.0 -1.7 way false
+ZZW 93763 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 14 | hand_R -450.6 837.6 90.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93763   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 128.1 | p 46.5 773.0 20.6 way false
+ZZW 93763   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 128.1 | p -54.0 779.0 -1.7 way false
+ZZW 93764 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 15 | hand_R -450.7 833.1 93.4 | step 5.3 parts -0.1 -4.5 2.8 | waits none
+ZZW 93764   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 126.3 | p 46.5 773.0 20.6 way false
+ZZW 93764   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 126.3 | p -54.0 779.0 -1.7 way false
+ZZW 93765 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 15 | hand_R -450.7 833.1 93.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93765   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 126.3 | p 46.5 773.0 20.6 way false
+ZZW 93765   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 126.3 | p -54.0 779.0 -1.7 way false
+ZZW 93766 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 15 | hand_R -450.7 833.1 93.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93766   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 126.3 | p 46.5 773.0 20.6 way false
+ZZW 93766   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 126.3 | p -54.0 779.0 -1.7 way false
+ZZW 93767 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 15 | hand_R -450.7 833.1 93.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93767   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 126.3 | p 46.5 773.0 20.6 way false
+ZZW 93767   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 126.3 | p -54.0 779.0 -1.7 way false
+ZZW 93768 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 16 | hand_R -450.8 828.6 96.1 | step 5.2 parts -0.1 -4.4 2.8 | waits none
+ZZW 93768   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 124.7 | p 46.5 773.0 20.6 way false
+ZZW 93768   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 124.7 | p -54.0 779.0 -1.7 way false
+ZZW 93769 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 16 | hand_R -450.8 828.6 96.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93769   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 124.7 | p 46.5 773.0 20.6 way false
+ZZW 93769   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 124.7 | p -54.0 779.0 -1.7 way false
+ZZW 93770 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 16 | hand_R -450.8 828.6 96.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93770   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 124.7 | p 46.5 773.0 20.6 way false
+ZZW 93770   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 124.7 | p -54.0 779.0 -1.7 way false
+ZZW 93771 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 16 | hand_R -450.8 828.6 96.1 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93771   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 124.7 | p 46.5 773.0 20.6 way false
+ZZW 93771   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 124.7 | p -54.0 779.0 -1.7 way false
+ZZW 93772 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 17 | hand_R -452.3 811.7 105.0 | step 19.2 parts -1.5 -17.0 8.9 | waits none
+ZZW 93772   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 120.2 | p 46.5 773.0 20.6 way false
+ZZW 93772   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 120.2 | p -54.0 779.0 -1.7 way false
+ZZW 93773 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 17 | hand_R -452.3 811.7 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93773   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 120.2 | p 46.5 773.0 20.6 way false
+ZZW 93773   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 120.2 | p -54.0 779.0 -1.7 way false
+ZZW 93774 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 17 | hand_R -452.3 811.7 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93774   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 120.2 | p 46.5 773.0 20.6 way false
+ZZW 93774   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 120.2 | p -54.0 779.0 -1.7 way false
+ZZW 93775 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 17 | hand_R -452.3 811.7 105.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93775   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 120.2 | p 46.5 773.0 20.6 way false
+ZZW 93775   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 120.2 | p -54.0 779.0 -1.7 way false
+ZZW 93776 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 18 | hand_R -495.0 808.5 126.4 | step 47.9 parts -42.8 -3.2 21.4 | waits none
+ZZW 93776   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 157.2 | p 46.5 773.0 20.6 way false
+ZZW 93776   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 157.2 | p -54.0 779.0 -1.7 way false
+ZZW 93777 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 18 | hand_R -495.0 808.5 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93777   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 157.2 | p 46.5 773.0 20.6 way false
+ZZW 93777   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 157.2 | p -54.0 779.0 -1.7 way false
+ZZW 93778 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 18 | hand_R -495.0 808.5 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93778   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 157.2 | p 46.5 773.0 20.6 way false
+ZZW 93778   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 157.2 | p -54.0 779.0 -1.7 way false
+ZZW 93779 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 18 | hand_R -495.0 808.5 126.4 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93779   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 157.2 | p 46.5 773.0 20.6 way false
+ZZW 93779   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 157.2 | p -54.0 779.0 -1.7 way false
+ZZW 93780 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 19 | hand_R -547.8 810.6 150.0 | step 57.8 parts -52.7 2.1 23.6 | waits none
+ZZW 93780   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 209.1 | p 46.5 773.0 20.6 way false
+ZZW 93780   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 209.1 | p -54.0 779.0 -1.7 way false
+ZZW 93781 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 19 | hand_R -547.8 810.6 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93781   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 209.1 | p 46.5 773.0 20.6 way false
+ZZW 93781   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 209.1 | p -54.0 779.0 -1.7 way false
+ZZW 93782 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 19 | hand_R -547.8 810.6 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93782   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 209.1 | p 46.5 773.0 20.6 way false
+ZZW 93782   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 209.1 | p -54.0 779.0 -1.7 way false
+ZZW 93783 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 19 | hand_R -547.8 810.6 150.0 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93783   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 209.1 | p 46.5 773.0 20.6 way false
+ZZW 93783   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 209.1 | p -54.0 779.0 -1.7 way false
+ZZW 93784 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 20 | hand_R -592.3 812.4 169.8 | step 48.7 parts -44.5 1.8 19.9 | waits none
+ZZW 93784   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 254.9 | p 46.5 773.0 20.6 way false
+ZZW 93784   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 254.9 | p -54.0 779.0 -1.7 way false
+ZZW 93785 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 20 | hand_R -592.3 812.4 169.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93785   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 254.9 | p 46.5 773.0 20.6 way false
+ZZW 93785   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 254.9 | p -54.0 779.0 -1.7 way false
+ZZW 93786 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 20 | hand_R -592.3 812.4 169.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93786   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 254.9 | p 46.5 773.0 20.6 way false
+ZZW 93786   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 254.9 | p -54.0 779.0 -1.7 way false
+ZZW 93787 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 20 | hand_R -592.3 812.4 169.8 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93787   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 254.9 | p 46.5 773.0 20.6 way false
+ZZW 93787   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 254.9 | p -54.0 779.0 -1.7 way false
+ZZW 93788 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 21 | hand_R -623.0 813.5 183.6 | step 33.7 parts -30.7 1.2 13.7 | waits none
+ZZW 93788   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 287.1 | p 46.5 773.0 20.6 way false
+ZZW 93788   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 287.1 | p -54.0 779.0 -1.7 way false
+ZZW 93789 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 21 | hand_R -623.0 813.5 183.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93789   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 287.1 | p 46.5 773.0 20.6 way false
+ZZW 93789   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 287.1 | p -54.0 779.0 -1.7 way false
+ZZW 93790 Vince call.2 since 93704 cut | drawn vince.action.call.3 step 21 | hand_R -623.0 813.5 183.6 | step 0.0 parts 0.0 0.0 0.0 | waits none
+ZZW 93790   stack.Vince.22 call nth 0 of 2 first 93711 since 93704 known 93711 by call cut null | from -394.0 743.0 25.4 | top -394.0 743.0 25.4 wrist to top 287.1 | p 46.5 773.0 20.6 way false
+ZZW 93790   stack.Vince.40 call nth 1 of 2 first 93711 since 93704 known 93711 by call cut null | from -347.9 743.0 90.7 | top -394.0 743.0 25.4 wrist to top 287.1 | p -54.0 779.0 -1.7 way false
+ZZW END tick 93790 after 129.4 s
+
+ ✓ |unit| tests/zz_wristread.test.ts (1 test) 129412ms
+     ✓ prints the span  129410ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  08:06:15
+   Duration  131.95s (transform 1.86s, setup 0ms, import 2.37s, tests 129.41s, environment 0ms)
+
+exit 0 seconds 133; / free 1861 MB; END 1:08:27 AM; least available 6983 MB

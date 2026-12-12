@@ -1031,3 +1031,107 @@ carry "tests/table.twonights on the trial" as not done; which earlier ones do: N
 - A stack's first tick off its place later than on 993a2475 at one case or more (his giver and namer are
   changed): 6 in 10.
 If a line falls it is said as fallen with its number; no cause beyond the print.
+
+### 29.2 What the six reads gave (MEASURED; kit/notes/b6759/r2.058b0574.*.out.txt, six prints; read off them by
+### kit/notes/b6759/r2read.py.txt)
+Commit 058b0574233592fdd9d547264c005c074ea80431 at a detached HEAD, changes 1 (the one untracked probe), one
+process at a time. START 12:59:58 AM, END 1:08:27 AM. Each start exit 0, "1 passed (1)". Seconds 67, 42, 119,
+54, 92, 133 (forecast 68, 43, 121, 57, 97, 131; all 507 against 517). Root 1,861 MB before and after each.
+Least available 6,931 MB. Nothing was written to his branch; the probe is taken out again.
+
+| case | hold; action's first tick; push | first draw with the stamp | step there on 993a2475 | on 058b0574 | largest step of the span, 058b0574 | over 60.0 mm |
+|---|---|---|---|---|---|---|
+| Donnie call, seed 2 (call.3) | 47,384; 47,408; 47,420 | 47,421 | 195.2 mm | 0.0 mm | 52.1 mm at 47,444 | 0 |
+| Vince ante, seed 3 (push-a-bet.2) | 28,623; 28,648; 28,655 | 28,656 | 116.4 mm | 48.1 mm | 57.8 mm at 28,736 | 0 |
+| Donnie raise, seed 3 (raise.1) | 85,898; 85,928; 85,930 | 85,931 | 58.5 mm | 0.0 mm | 55.5 mm at 85,932 | 0 |
+| Donnie call, seed 1987 (call.1) | 38,868; 38,892; 38,900 | 38,901 | 169.2 mm | 0.0 mm | 52.3 mm at 38,908 | 0 |
+| Vince ante, seed 1987 (push-a-bet.3) | 68,312; 68,336; 68,344 | 68,345 | 68.0 mm | 0.0 mm | 55.7 mm at 68,380 | 0 |
+| Vince call, seed 1987 (call.3) | 93,679; 93,704; 93,711 | 93,712 | 73.5 mm | 47.8 mm | 57.8 mm at 93,780 | 0 |
+
+- The ticks of hold, action and push are the same as on 993a2475 at all six.
+- Donnie's five steps of seed 3 after his raise's push (66.2 to 66.4 mm on 993a2475): on 058b0574 nine steps,
+  85,932 to 85,964, of 53.8 to 55.5 mm.
+- Where the way in ends, read off the step lists (the last step over 40 mm before the small ones; my reading,
+  not a printed word), against the clip's touch step by pushsteps.ts (BY SUM): Donnie call seed 2: 47,444
+  against 47,432 (3 steps later); Vince ante seed 3: 28,668 against 28,660 (2); Donnie raise seed 3: 85,964
+  against 85,948 (4); Donnie call 1987: 38,928 against 38,912 (4); Vince ante 1987: 68,356 against 68,348 (2);
+  Vince call 1987: 93,724 against 93,720 (1).
+- The two largest of 57.8 mm (28,736 and 93,780) are at clock steps 22 and 19 of the clip, after the push;
+  whether they are the same on 993a2475 is NOT READ (my prints of 993a2475 end before them).
+- SECOND ROAD: the same reader run on my three kept prints of 993a2475 gives 195.2, 116.4 and 58.5 mm at the
+  first draw and Donnie's five of 66.2 to 66.4 mm, as sections 24 and 25 have them.
+- FORECAST: exit 0 six times HELD; the ticks HELD; all six at or under 60.0 mm HELD; Donnie's five HELD; the
+  largest step of each span at or under 60.0 mm HELD. FELL: "a stack's first tick off its place later than on
+  993a2475 at one case or more": by the WORLD's place it is the same tick on the three cases I hold a print of
+  993a2475 for (47,422; 28,657; 85,932). MY MISS in the forecast: this probe prints the world's place of a
+  stack, not the drawn one; the first tick a stack is DRAWN off its place on 058b0574 is NOT READ.
+- What this read is not: no bar is read, no row of record, three nights' six payments only; Sal is not read;
+  a stack's drawn place is not read.
+
+## 30. B6875 (b), BY FILE on 058b0574, no run, no line written: one touch step for giver and reach
+
+### 30.1 Whether I read the cause as he does: yes, by file, and by the two ticks of my own read
+- tests/men.reach.helpers.ts line 358 takes `stepsOnMove(w.things.list, t)`; line 375 `r.touch = on.steps.touch`;
+  line 382 reads the pad on the tick `w.tick === r.touch`. `stepsOnMove` (src/scenes/table/onmove.ts 38 to 46)
+  gives the GIVER's steps (handStepsOf, asked once a move and kept: handsteps.ts 219 to 230). What is DRAWN is
+  `withNamedTouch` (onmove.ts 80 to 111, called at line 163): a namer's later tick stands in for the giver's.
+- On 058b0574 the giver calls `heldOf(..., null)`: no top up is handed to it. The namer adds `more` steps read
+  off his slice (`cameOfSlice`, `moreOf`). Where he came into the push from a top up and that lengthens the
+  way, the two ticks are `more` x 4 apart, and the helper reads the pad on the earlier one.
+- MEASURED by my read of seed 2 (29.2): the wrist ends its way in on tick 47,444 (call.3, clock step 9). The
+  clip's touch step is 6 (pushsteps.ts), and 47,408 + 6 x 4 = 47,432 (BY SUM). Those are his two ticks.
+  His "13 stacks": NOT CAST by me.
+- One thing more, BY FILE, no case read: in the reach `cameFrom` takes `at` from the step drawn first
+  (`c.step`); in the namer `cameOfSlice` writes `at: 0`. Where an action is joined late the two could part
+  there too.
+
+### 30.2 What it costs in the table's files
+What the giver lacks is the action he came from (its name, variant and first tick). The move does not carry it,
+and a giver "reads the move, not the world of the moment" (handsteps.ts lines 20 to 21).
+- WAY S, the stamp carries it. In src/scenes/table/onmove.ts: 0 lines (`stepsOnMove` hands on the move as
+  `moveOf` makes it). In src/scenes/table/handsteps.ts, about 11 lines in and 2 changed: STAMP_KEYS (line 338,
+  three names more); `stampActionNow` (446 to 453, 3 lines: his `before` on the stamp's tick); `stampMen` (433
+  to 437, the same 3 lines, for a push that was not held); `HandMove` (58 to 63, 2 lines, an optional `came`);
+  `moveOf` (1 line); `keyOf` (line 205, changed). No line of src/core/world.ts (a thing's data is free). The
+  game's ticks, the pot and the amounts are not read or written by it. HIS side, not mine and not written: the
+  giver hands `move.came` to `heldOf` where it hands null; his namer's `more` then comes to 0.
+- WAY W, `stepsOnMove` takes the world: about 6 lines (onmove.ts 38 to 46, handsteps.ts 219 to 236). The
+  giver would read his slice at the asking. The answer is kept once a move and asked again after the kept ones
+  are cleared (line 228) or for a still, when his slice no longer holds that start: against lines 20 to 21 by
+  their letter.
+- WAY T, the least, and not what was asked: 1 exported line in onmove.ts (what `withNamedTouch` gives, by a
+  name) and the helper's line 358 reads it. Giver and reach still name two ticks, and a line of his test of
+  record changes.
+
+### 30.3 Which of my tests WAY S could turn (BY FILE)
+- No file tests/table.* registers a man's reach (grep of registerReach, reachVince, reachDonnie: 6 files, all
+  men.* or scene.*, and my probe). The table's rows play made-up givers or Sal's. A changed count in reach.ts
+  turns none of them by itself.
+- The three new keys: `unstampMove` takes them off with the rest. Rows that compare world.things as text
+  compare one run with another (table.firstcall 82, table.port 106, table.floor-places 152). A kept text of a
+  stamp in a test: none found by grep; NOT READ in full.
+- `keyOf`: tests/table.handsteps "asked once a move" could turn only if a move's `came` differed between two
+  askings; by form it is written once.
+- What changes in the DRAW against 058b0574 as it is: today the late touch comes by the namer's road, where a
+  let go later than the giver's shortens the slide after it (`arriveBy`, onmove.ts 97 to 99; to no less than
+  0.75 of its ticks). With one touch the namer says nothing there and the slide is whole: a held payment's
+  stack lands some ticks later. `landingTickOf` is called in src by onmove.ts alone (grep). Rows that read
+  drawn steps on nights with the men's scene are his (men.reach, men.moneyhand, men.wrists60, men.heldpush).
+
+### 30.4 The reads it needs (after a build on both sides on scratch; none starts without the lead's word)
+Seconds from my kept prints on 993a2475, one process at a time: tests/table.payhold 28; table.handsteps 41;
+table.touchtick 45; table.touchlate 100; table.turnshort 35; table.twonights 196; table.loosesteps 196; my six
+reads as in 29.2; his tests/men.reach rough 134 and film 137; tests/men.moneyhand "unlaid, rough, seed 2" 34;
+tests/men.wrists60 seed 3 139 and seed 1987 161. BY SUM without the six reads: 1,246 s.
+
+### 30.5 What it risks on two whole nights, and my odds
+- A stamp written by `stampMen` (a push not held) is written up to 4 ticks after the action began; his
+  `before` is the same unless a second start came between (his `cameOfSlice` already reads `befores[1]` for
+  that). One more form to read.
+- The slide after the let go (30.3): a new largest step is possible there. tests/table.loosesteps does not see
+  it (no reach in that file); his rows do.
+- The three keys ride on the stack for 20 s (STAMP_KEPT_SECONDS) as the others do.
+- Sal's giver is not the reach's: by file untouched.
+- Two nights in one process: the stamp is made from the world of its tick, so by form the same on both.
+Odds, mine: with WAY S on both sides tests/men.reach line 108 green: 6 in 10. My rows of 30.4 all green: 8 in
+10. Two nights the same (tests/table.twonights): 9 in 10. His six cases still at or under 60 mm: 7 in 10.

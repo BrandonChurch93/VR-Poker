@@ -1,0 +1,34 @@
+import re,sys
+for f in sys.argv[1:]:
+    man=None; rows=[]; stacks={}
+    for l in open(f):
+        m=re.match(r'ZZW (\d+) (\w+) (.+?)\.(\d+) since (\d+)( cut)? \| drawn (\S+) step (\S+) \| hand_R (\S+) (\S+) (\S+) \| step (\S+) parts .* \| waits (.*)$',l)
+        if m:
+            rows.append(dict(t=int(m[1]),act=m[3],since=int(m[5]),cut=bool(m[6]),clip=m[7],cs=m[8],p=(float(m[9]),float(m[10]),float(m[11])),step=float(m[12]),waits=m[13].strip())); continue
+        m=re.match(r'ZZW (\d+)\s+(\S+) (\w+) nth (\d+) of (\d+) first (\d+) since (\S+) known (\S+) by (.+?) cut (\S+) \| from .* \| top (.*?) \| p (\S+) (\S+) (\S+) way (\w+)',l)
+        if m:
+            t=int(m[1]); d=stacks.setdefault((m[2],int(m[6])),dict(seen=t,first=int(m[6]),kind=m[3],by=m[9],since=m[7],p0=(m[12],m[13],m[14]),moved=None,w2t=[]))
+            if d['moved'] is None and (m[12],m[13],m[14])!=d['p0']: d['moved']=t
+            w=re.search(r'wrist to top (\S+)',m[11])
+            if w: d['w2t'].append((float(w[1]),t))
+    print('==',f.split('/')[-1],'tick lines',len(rows),'span',rows[0]['t'],rows[-1]['t'])
+    prev=None
+    for r in rows:
+        if prev is None or r['act']!=prev['act'] or r['since']!=prev['since']:
+            print('  action',r['act'],'since',r['since'],'cut' if r['cut'] else '','drawn',r['clip'],'first line',r['t'])
+        prev=r
+    w=[r for r in rows if r['waits']!='none']
+    if w: print('  waits "%s" on %d lines, %d to %d'%(w[0]['waits'],len(w),w[0]['t'],w[-1]['t']))
+    firsts=sorted(set((k[1]) for k in stacks))
+    for F in firsts:
+        ks=[k for k in stacks if k[1]==F]; d=stacks[ks[0]]
+        seen=min(stacks[k]['seen'] for k in ks); moved=[stacks[k]['moved'] for k in ks if stacks[k]['moved']]
+        r=[x for x in rows if x['t']==seen]
+        allw=[x for k in ks for x in stacks[k]['w2t']]
+        mn=min(allw) if allw else None
+        print('  stamp first %d kind %s by "%s" since %s: %d stacks, in print from %d; wrist step on that line %.1f mm (clip %s step %s); world place first changed %s; wrist to top least %s'%(F,d['kind'],d['by'],d['since'],len(ks),seen,r[0]['step'] if r else -1,r[0]['clip'] if r else '',r[0]['cs'] if r else '',min(moved) if moved else 'never in span',('%.1f mm at %d'%mn) if mn else 'none'))
+    big=max(rows[1:],key=lambda r:r['step'])
+    over=[(r['t'],r['step'],r['clip'],r['cs']) for r in rows[1:] if r['step']>60.0]
+    print('  largest step %.1f mm at %d (%s step %s, action %s); over 60.0 mm: %d %s'%(big['step'],big['t'],big['clip'],big['cs'],big['act'],len(over),over[:12]))
+    nz=[(r['t'],r['step'],r['cs']) for r in rows[1:] if r['step']>0.5]
+    print('  steps over 0.5 mm:',' '.join('%d:%.1f'%(a,b) for a,b,c in nz))
