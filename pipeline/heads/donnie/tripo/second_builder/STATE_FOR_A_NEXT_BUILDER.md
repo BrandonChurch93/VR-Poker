@@ -4212,3 +4212,18 @@ and you say which in your next mail."
   made or changed; nothing placed, offered or laid.
 - Mail by 12:25 PM at the latest. Guard as before.
 - Free on / 2927 MB.
+
+## The twin done, 11:52 AM MT Dec 12 (B7127 (2), (3); items 248 to 250)
+
+- ONE start spent (11:49 AM, 30.1 s, exit 0). The hold held
+  by my tool alone: the page's tell mixes set empty in the
+  page's memory; no src line, no file changed.
+- Twin: still_twin_no_tells.s5.t58348.rough.png. Px that
+  differ: 296,767 by any amount, 31,248 over 8; box x 511 to
+  1342, y 123 to 1079; the room the same px for px.
+- The tell lifts the near brow's inner end 6.8 px of 1080
+  in my 16 degree still: 1.4 px at the seat's 70 degrees.
+- MY HOLDING (item 250): the bluff cannot be told from the
+  plain laugh at the seat's size; my proposal: DROP.
+- Forecast (item 248) missed four. No start is granted now.
+- Free on / 2924 MB. Next item 251; next mail files m9, m10.

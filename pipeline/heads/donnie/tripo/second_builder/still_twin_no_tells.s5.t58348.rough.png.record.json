@@ -1,0 +1,199 @@
+{
+ "what": "B7127 (2): the twin of item 245's still: the same night and moment, the tells' adds held at 0 by the tool alone",
+ "tree": "/tmp/w/j3",
+ "seed": 5,
+ "wantTick": 58348,
+ "tier": "rough",
+ "width": 1920,
+ "height": 1080,
+ "fovDegrees": 16,
+ "aimLoweredM": 0.04,
+ "wallSeconds": 110,
+ "drawn": true,
+ "readySeconds": 7.586,
+ "info": {
+  "tier": "rough",
+  "sceneTier": "rough",
+  "samples": 4,
+  "men": {
+   "Sal": {
+    "drawn": "built",
+    "why": "body /assets/men/sal-body, head /assets/men/sal-head",
+    "set": "rough"
+   }
+  },
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+   "code.made-up-player",
+   "donnie.action.idle-at-the-table",
+   "room.beads",
+   "room.calendar",
+   "room.crates",
+   "room.dartboard",
+   "room.door",
+   "room.fan",
+   "room.floor",
+   "room.kegs",
+   "room.lamp",
+   "room.lamp-chain",
+   "room.light-bake",
+   "room.neon-sign",
+   "room.phone",
+   "room.radio",
+   "room.shelf",
+   "room.smoke-in-the-room",
+   "room.walls",
+   "shop.house-card",
+   "shop.item.camera",
+   "shop.item.firecrackers",
+   "shop.item.quarters",
+   "table.thing.banded-stack",
+   "vince.action.idle-at-the-table"
+  ],
+  "game": {
+   "startTick": 0,
+   "tick": 0,
+   "autoplay": false,
+   "over": false,
+   "standInSystems": [
+    "moves"
+   ]
+  },
+  "views": [
+   "room.v1",
+   "room.v2",
+   "room.v3",
+   "table.top",
+   "table.player"
+  ]
+ },
+ "atStart": {
+  "tick": 0,
+  "seed": 5,
+  "autoplay": false
+ },
+ "hold": {
+  "held": true,
+  "why": null,
+  "mainSpec": "/config/showcase.json?import",
+  "coreSpec": "/config/showcase.json?import",
+  "mainUrl": "http://127.0.0.1:43229/config/showcase.json?import",
+  "same": true,
+  "before": {
+   "sal_puffs_faster": {
+    "cheekSquintLeft": 0.15,
+    "cheekSquintRight": 0.15,
+    "eyeSquintLeft": 0.12,
+    "eyeSquintRight": 0.12
+   },
+   "vince_toothpick_stops": {
+    "mouthPressLeft": 0.25,
+    "mouthPressRight": 0.25,
+    "eyeSquintLeft": 0.15,
+    "eyeSquintRight": 0.15
+   },
+   "donnie_grins": {
+    "mouthSmileLeft": 0.35,
+    "mouthSmileRight": 0.35,
+    "cheekSquintLeft": 0.25,
+    "cheekSquintRight": 0.25
+   },
+   "donnie_goes_quiet": {
+    "mouthPressLeft": 0.3,
+    "mouthPressRight": 0.3,
+    "browInnerUp": 0.2
+   }
+  },
+  "back": {
+   "sal_puffs_faster": {},
+   "vince_toothpick_stops": {},
+   "donnie_grins": {},
+   "donnie_goes_quiet": {}
+  },
+  "pageLoadedThatAddress": true,
+  "resourceEntries": 250
+ },
+ "autoplaySet": true,
+ "steppedSeconds": 14.549,
+ "atWantedTick": {
+  "tick": 58348,
+  "seed": 5,
+  "autoplay": true,
+  "over": false,
+  "lineId": "F1.33",
+  "lineSince": 58327,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "temper": 0,
+  "action": "laugh",
+  "actionSince": 58348,
+  "actionUntil": 58456
+ },
+ "asFirstStill": true,
+ "differsFromFirstStill": [],
+ "asForecast": true,
+ "atStill": {
+  "tick": 58348,
+  "seed": 5,
+  "autoplay": true,
+  "over": false,
+  "lineId": "F1.33",
+  "lineSince": 58327,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "temper": 0,
+  "action": "laugh",
+  "actionSince": 58348,
+  "actionUntil": 58456,
+  "head": [
+   0.8704,
+   1.2897,
+   -0.028
+  ],
+  "eye": [
+   0,
+   1.2,
+   0.9
+  ]
+ },
+ "camera": {
+  "place": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aim": [
+   0.8704,
+   1.2497,
+   -0.028
+  ],
+  "fovDegrees": 16
+ },
+ "drawSeconds": 15.546,
+ "tickAfterTheStill": 58348,
+ "bytes": 2320971,
+ "addsRead": {
+  "tick": 58348,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "held": {
+   "mouthPressLeft": 0,
+   "mouthPressRight": 0,
+   "browInnerUp": 0,
+   "cheekSquintLeft": 0,
+   "mouthSmileLeft": 0
+  },
+  "asItStood": {
+   "mouthPressLeft": 0.3,
+   "mouthPressRight": 0.3,
+   "browInnerUp": 0.2,
+   "cheekSquintLeft": 0,
+   "mouthSmileLeft": 0
+  }
+ },
+ "pageLines": [],
+ "seconds": 30.132
+}

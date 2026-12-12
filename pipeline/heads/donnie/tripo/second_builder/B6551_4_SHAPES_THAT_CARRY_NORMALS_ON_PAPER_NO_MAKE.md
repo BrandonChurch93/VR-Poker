@@ -14378,3 +14378,87 @@ start yet. Free on / 2927 MB (floor 1,640).
   floor apart.
 Nothing MET; no set picked or offered. No head file made.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### MEASURED, written 11:52 AM MT Dec 12: item 249, B7127 (2), the twin
+
+B7127 (2): THE TWIN, MEASURED. ONE start, 11:49:28 to
+11:49:59 AM, 30.1 s, exit 0; by pgrep nothing left running;
+the join's tree unchanged (git status empty). ONE still:
+still_twin_no_tells.s5.t58348.rough.png (2,320,971 bytes,
+46025636, 1920x1080), its record beside it. Free on / 2,926
+MB before, 2,924 after; now 2924.
+- THE HOLD HELD, by the record: src/main.ts and src/core/
+  config.ts take one address (/config/showcase.json?import);
+  the page had loaded that address; config is that object;
+  the 4 mixes read back empty. Read after the still from
+  live.ts's own addsAt at tick 58348: held, mouthPress 0 and
+  browInnerUp 0; as it stood, 0.30 and 0.20.
+- THE SAME NIGHT, value for value with item 245's record
+  (tick, row, tell, action, his head's place, the eyes); no
+  page warnings.
+- THE PX THAT DIFFER, by sums (stills_px_differ.s5.t58348
+  .json, 368729e1), of 2,073,600: by any amount 296,767
+  (14.3 in 100), of which 202,958 by 1 or 2 only; by more
+  than 8 of 255: 31,248 (1.5 in 100); by more than 24:
+  12,620; the largest 231. THE BOX (any amount): x 511 to
+  1342, y 123 to 1079 (832 by 957). Left of x 511 and right
+  of x 1342 NOT ONE px differs: the room is drawn the same
+  px for px in the two starts.
+- WHERE, by 60 px rows, px over 8: rows 300 to 419 (brows,
+  eyes) 10,250; rows 660 to 779 (moustache, lips) 8,480;
+  under row 960 (the jaw's edge, his neck) 419; right of x
+  1200 (by his ear) 38.
+- HOW FAR THE BROW MOVED, by sums of its dark px (under 70
+  of 255; box x 610 to 880, y 335 to 425): with the tell the
+  near brow stands 3.7 px higher (rows 378.7 and 382.4); its
+  inner end (x 610 to 700) 6.8 px higher; its outer end (x
+  790 to 880) 1.2 px. The moustache (box x 600 to 900, y 680
+  to 770): 0.2 px.
+- THE FORECAST (item 248): HIT: the hold; the same night;
+  the adds read (0 and 0.30; 0.20 apart); px over 8 (2,000
+  to 40,000); the box's sides (x 500 to 1420). MISSED, four:
+  seconds 36, took 30.1; px by any amount, 150,000 at most,
+  were 296,767; the largest, 120 at most, was 231; the box
+  to row 1000, runs to the last row 1079, and "no px outside
+  his head" is wrong: 419 px over 8 lie on his neck under
+  the jaw.
+- LOOKED AT: the twin, whole, at 1430x804, no crop; item
+  245's still AGAIN, whole, at that size (its second look,
+  said); and a map I made by sums (px over 8 yellow, over 24
+  red, on the first still in grey; kept: stills_px_differ
+  .s5.t58348.map.png, 6c9f90a8). On the map the red lies on
+  both brows' upper edges and the moustache's and the upper
+  lip's edges; yellow in the forehead's creases, by the eye
+  and at the lower lip.
+- BY MY EYE, one still after the other: I cannot tell them
+  apart at the mouth or the cheek. The near brow sits a
+  hair higher in the first; I found it only after the map
+  told me where.
+- NOT KNOWN: why 202,958 px over his whole face differ by 1
+  or 2; no cause supposed. One tick; rough tier; the grin's
+  case and the temper's not drawn; film not drawn.
+Nothing MET; no set picked or offered. No head file made.
+- Tally: 816 cells, 185 not held, 5 not judged.
+
+### My holding, written 11:52 AM MT Dec 12: item 250, B7127 (3)
+
+B7127 (3): MY HOLDING, three lines; nothing is decided by
+it. Read for it: config/showcase.json line 301
+(seatFovDegrees 70) and src/capture/views.ts line 48 (the
+eyes' view is 70 degrees upright); my stills are 16.
+- (1) NO: at the seat's size the bluff CANNOT be told from
+  the plain laugh. In my still (4.98 times the seat's size)
+  the tell lifts the brow's inner end 6.8 px of 1080 rows
+  and I could not see it without the map; at the seat's own
+  70 degrees that is 1.4 px, and the moustache's 0.2 px is
+  0.04 px.
+- (2) MY PROPOSAL: DROP, as stated. Its ground was the sums
+  (0.996, 0.30, 0.56); the twin shows the quiet's add does
+  no harm that can be seen, so the change would mend
+  nothing seen and I would not have his file changed for it.
+- (3) LEFT UNSEEN, and I ask no start: the grin in a laugh
+  (22 of the 23) and the temper's case (0 ticks found). The
+  twin also says a thing no scale mends: at this tick of
+  his laugh the quiet tell is not there for a player to
+  read.
+- Tally: 816 cells, 185 not held, 5 not judged.
