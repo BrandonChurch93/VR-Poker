@@ -1,0 +1,16 @@
+RUN.B6891.4: the one print for the unread red check, read as forecast
+The men's builder. Clock read 2:23 AM MT, Dec 12 (TZ=America/Boise date). Root read 1796 MB free on /; the lowest any start read: 1,796 MB.
+MISSES FIRST
+1. The print reads ONE payment of six (Donnie's call of seed 2, ticks 47,408 to 47,470, rough). It counts 12 of Donnie's 24 drawings by name. The other 12 of Donnie's and all 12 of Vince's are NOT READ; that they are the same cause is still a reading by file.
+2. What the print also shows and my forecast did not name: the pads are under the felt inside the rail on 4 ticks BEFORE the giver's touch as well (47,428 to 47,431, 8 pad points, lowest 4.7 mm under, 528 mm out of 529). The helper counts no tick before the touch. So way one reads 0 because the giver's window now opens where the reach's does, NOT because the pads were lifted: on the way in the lowest pad point still goes 0.3 to 4.7 mm under the felt for 16 ticks (47,428 to 47,443) on 058b0574. On 37c5b713 the wrist's way through those ticks is the same to 0.1 mm (MEASURED 2:11 AM); the pads there are NOT READ.
+3. The print's file was not type checked (one start was granted); it ran.
+THE START (MEASURED): 2:21:20 AM, NO_COLOR=1 timeout 90 npx vitest run tests/men.heldpush.test.ts on 02c9d4bd28404cfea15b9a203c89f6e4df7c42fa (branch scratch/men_builder-b6891-print, parent 058b0574; my scratch row alone, 45 lines added; pushed before the start, after FORECAST.B6891.4 at holds eca7b326). 1 passed, 69 s (forecast 68, bound 90). Root 1,796 MB before and after. Print: /dev/shm/men_builder-b6106/b6886/pads.txt, 147 lines.
+WHAT IT READS (MEASURED; felt at 740.0 mm, rail at 529 mm, 242 pad points)
+- G, the giver's touch to let go: 47,432 to 47,456. N, the namer's: 47,444 to 47,468. As forecast.
+- Ticks with a pad point under the felt inside the rail: G and not N 12 of 12; G and N 0 of 13; N and not G 0 of 12; neither 4 of 26. As forecast (1 or more of 12; 0 of 13).
+- By step of the way (each step 4 ticks): 47,428 share 0.333: lowest pad 4.7 mm under, 528 mm out, 8 points under (before G). 47,432 share 0.500: 3.4 mm under, 476 mm out, 19 points. 47,436 share 0.667: 1.8 mm under, 426 mm out, 14 points. 47,440 share 0.833: 0.3 mm under, 383 mm out, 8 points. 47,444 share 1.000, the drawn touch: 1.3 mm OVER, 336 mm out, 0 points; from there to 47,470 the lowest pad is 1.3 to 7.3 mm over.
+- The wrist through all of it: 91.9 to 99.8 mm over the felt from 47,420 on. So it is the pads alone, as line 1214 of reach.ts leaves open (only the wrist's joint is kept up on the way in).
+SO: for this payment the cause of the unread red check is MEASURED: the 12 drawings are the 12 ticks on which the giver said "has a stack" before the hand was at it; on no tick that both say is a pad under. It is the same cause as the other three red checks of 058b0574. For the other five payments it stays a reading by file.
+WHERE THE TREE STANDS: back on scratch/men_builder-b6886-came at 37c5b713, git status 0 lines.
+NOT DONE, by name: the same print on the other five payments; the pads on the way in on 37c5b713 and on 993a2475; the film tier; tests/men.wrists60 on seeds 2, 3, 1987 and tests/men.rowswhole on 37c5b713.
+I call nothing MET. Nothing is offered, joined or laid.
