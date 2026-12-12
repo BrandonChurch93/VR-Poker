@@ -6590,3 +6590,32 @@ frown_pair.json.
   the smile pair reads 111 over 10.
 - LS3 (a GUESS): rows on the smile pair and the frown pair reads
   under 111 over 10.
+
+### Read LS, run 10:15 PM MT, written 10:16 PM MT
+
+MEASURED by my reader by sum (not changed) on film ecafd11e, TIER
+film, NOT FITTED; NO head file made; records b6437/b6776_by_sum_
+smile_93_frown_51_rows_none.json, ..._rows_on_the_smile_pair.json,
+..._rows_on_the_smile_pair_and_the_frown_pair.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. Read against his records in
+this: the sum copies his shape_normals.py's lines; none of his
+records names this face.
+
+The face: mouthSmileLeft and Right 93 of 255, mouthFrownLeft and
+Right 51 of 255, no other shape. Lips' box, 799 points moved.
+
+| rows given in memory | over 10 | over 20 | mean | largest |
+|---|---|---|---|---|
+| none | 191 | 83 | 10.18 | 156.4 |
+| the smile pair (1,737 and 1,607 points) | 111 | 59 | 7.65 | 166.5 |
+| the smile pair and the frown pair (879 and 930 more) | 91 | 57 | 6.45 | 159.2 |
+
+- LS1 HELD (a CHECK): 799 moved, 191 over 10 with no rows.
+- LS2 HELD (a CHECK): 111 over 10 with rows on the smile pair, the
+  scratch's count in the SF record.
+- LS3 HELD (a GUESS): 91, under 111, with the frown pair given rows.
+- It is one face of two shapes pairs, by sum, on paper. It counts
+  points over 10, not the points further off than ecafd11e. It says
+  nothing of a px and of no frame with a jaw or a viseme. Why: NOT
+  READ.
+- Tally: 444 cells, 106 not held, 4 not judged.

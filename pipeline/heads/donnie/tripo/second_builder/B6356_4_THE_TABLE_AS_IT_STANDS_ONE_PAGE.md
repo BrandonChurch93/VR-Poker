@@ -1411,6 +1411,15 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 441 cells, 106 not held, 4 not judged.
 
+128. Added 10:16 PM MT: LS read by sum on paper, NO head file made
+  (records b6437/b6776_by_sum_smile_93_frown_51_rows_*.json): one
+  face, smile pair 93 and frown pair 51 of 255, film ecafd11e, lips'
+  box, 799 moved. Over 10 degrees: no rows 191; rows on the smile
+  pair 111 (the scratch's count in the SF record); rows on the smile
+  pair and the frown pair 91. Means 10.18, 7.65, 6.45. LS1, LS2, LS3
+  held. Nothing MET.
+- Tally: 444 cells, 106 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
