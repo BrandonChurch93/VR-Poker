@@ -5893,3 +5893,22 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   with a viseme (which carries none): 140,910 of 141,452; either
   alone nearly none.
 - Tally: 410 cells, 101 not held, 4 not judged.
+
+### Forecast LF, written 8:44 PM MT before the run (reader NOT TRIED)
+
+Reader off_by_point_on_two_files_by_line_file_over_every_frame.py,
+film ecafd11e against scratch 13409779, no row left out, join
+0743e0b4e: the every-frame counts told line file by line file.
+Out: b6437/b6729_off_by_point_by_line_file_film_ecafd11e_against_
+scratch_13409779_over_every_frame_of_donnies_line_files_join_
+0743e0b4e.json.
+
+- LF1 (a CHECK against my every-frame record b6437/b6635_off_by_
+  point_film_ecafd11e_against_scratch_13409779...json): summed over
+  the line files: frames where the scratch reads fewer 23,268, more
+  1,846; frames with 15 or more further off 4,494, in 78 files;
+  sums over 10: 7,959,024 and 6,543,011.
+- LF2 (a GUESS): the ten line files with most such frames hold over
+  half of the 4,494.
+- LF3 (a GUESS): in no line file is the scratch's sum of points
+  over 10 above ecafd11e's.
