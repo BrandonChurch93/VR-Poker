@@ -486,7 +486,7 @@ export const createStage = (o: StageOptions) => {
       let liveFence: WebGLSync | null = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
-      // B6806 (2) scratch trial (Beforeunload Draw Hold): enter no new draw once beforeunload fires,
+      // B6806 (2) / B6854 scratch trial (Beforeunload Draw Hold, desktop only): enter no new desktop draw (outside an active XR session) once beforeunload fires,
       // and resume drawing with before = null if the leave is called off and the page stays shown.
       let leaving = false;
       let leaveResumeTimer: ReturnType<typeof setTimeout> | null = null;
@@ -526,7 +526,7 @@ export const createStage = (o: StageOptions) => {
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
       const loop = (ms: number, xrFrame?: unknown) => {
-        if (firstDrawFailed || leaving) return;
+        if (firstDrawFailed) return;
         // M45: while the WebGL context is lost the night holds. No tick is stepped, nothing is drawn, and the
         // frame is not handed to the session; the time that passes is not caught up at the restore.
         if (contextHold.lost() || compiling) {
@@ -540,6 +540,7 @@ export const createStage = (o: StageOptions) => {
         }
         const session = headset && !headset.ended() && renderer.xr.isPresenting ? headset : null;
         if (headset && !session) return;
+        if (!session && leaving) return;
         if (session) {
           // "Set my seat again" on the watch (src/hands, watch.seat): the room is placed again from the head now.
           const world = night?.engine.world;
