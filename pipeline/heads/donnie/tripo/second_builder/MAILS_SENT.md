@@ -1156,3 +1156,26 @@ Clock 11:12 AM MT. Mail 2 of 2: B7106 (2), on paper, NOT STARTED (item 243).
 By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
 
 SENT 11:13 AM MT Dec 12 (the two blocks above, 148 and 149 words by wc -w; written 11:12 AM; 1 low priority, 2 high). The second ends the turn: "I stop here until your ruling; no mail promised."
+
+## Words of two mails on B7119, committed 11:43 AM MT Dec 12 before sending
+
+### Mail 1 of 2 (145 words by wc -w)
+
+Clock 11:43 AM MT. Disk / 2928 MB. Tip ed934d05e. Mail 1 of 2 on B7119. No head file made.
+MISSES FIRST: the forecast (5f95370d1, pushed first) missed twice: seconds 120, took 35.6; the inner brow, forecast "most seen", is not seen. I parsed my tool once with node --check before the start; nothing ran.
+(2) ONE start, 11:38 to 11:39 AM, exit 0. ONE still (item 245): still_bluffing_laugh.s5.t58348.rough.png, 92c51d0a. The page's night was the count's: F1.33, quiet.
+Cheek: lifted high, flushed, eye a slit; no grin here, so the laugh's own, not 0.996.
+Mouth: wide open, upper teeth bared; beside mouthPress 0.30, NO press can be told.
+Inner brow: a high arch; beside 0.56 over 0.36, the 0.20 CANNOT BE TOLD with no twin.
+MY HOLDING: it reads as a laugh; the bluff is hardly seen.
+Guard: none differs. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (146 words by wc -w)
+
+Clock 11:43 AM MT. 2 of 2: B7119 (3), items 246, 247, pushed (ed934d05e), for the faces' owner. By file; NOT RUN.
+MISS: item 246's figures were worked in my head before a command; checked after (247); all stand.
+All 23 fell on sound rows; the weight is 0 before the first burst, 1 through the laugh, down over 0.55 s after.
+Under the scale each tell's add is whole, then 0, then back. At 0: F1.34 (grin 9) 1.96 of 2.18 s; F1.33 (grin 5, quiet 1) 7.48 of 7.93; F1.32 (grin 4) 5.90 of 6.48; F1.31 (grin 3) 1.71 of 2.07; F1.35 (grin 1) 5.18 of 5.68.
+cheekSquint 0.996 falls to 0.746; browInnerUp 0.56 to 0.36; mouthPress 0.30 STAYS (before the first burst).
+My still does not make the change's case.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
