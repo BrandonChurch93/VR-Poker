@@ -3132,3 +3132,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   709 cells, 157 not held, 5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 7:40 AM.
+
+## Note of 7:30 AM MT Dec 12
+
+- Mail of 7:28 AM (146 words; read OA) sent.
+- Forecast OB pushed first (75358afa1; readers c83db6036 and
+  a5232df93 unchanged, --knots 0.5,99). ONE start is RUNNING
+  since 7:30 AM: /dev/shm/s1/ob.sh (four runs), log
+  /dev/shm/s1/ob.log, bound 25 minutes; disk / at its start
+  2,980 MB. Its last log line "bound-or-end N" says how it
+  ended; its four records go to b6437/b6945_*_knotted_at_0.5_
+  times_its_mean_and_at_weight_1_*.
+- Next: read OB in the B6551 paper, item 210 in the table, mail
+  by 7:55 AM.
