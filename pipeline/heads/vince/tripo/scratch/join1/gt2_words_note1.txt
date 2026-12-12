@@ -1,0 +1,20 @@
+gt2_words_note1.txt -- a dated note beside gt2_words.txt (da9a677e), which is not written again. Clock read 2:26:09 PM MT, Dec 12, before this note. The lead's B7217 (2:25 PM by its own head) came after gt2_words.txt was pushed. When this note was written the make's file gt2_make.py lay written in /dev/shm/join1, not pushed and not run; no number of the copy is read by anyone. This note stands over gt2_words.txt where the two differ.
+
+1. DEPTH (B7217): "depth stays as it stands. The one copy sets roughness alone … Do not move a point." So gt2_words.txt's line on what the copy sets stands as the lead's word; depth's share stays NOT READ.
+
+2. (a) THE FORECAST BY NUMBER, before the start: px under 32 by part in the opening, from the seat, film with the copy, beside film's 242 as placed (gums 116, tongue and gums 72, lining 42, tongue 12) and rough's 79:
+     gums 58 or fewer | tongue and gums 36 or fewer | tongue 6 or fewer | lining 42, as placed | in all 142 or fewer.
+   The three kinds' line is gt2_words.txt's "S at or under 39 of 100" said part by part (each half or less of its placed count).
+   THE COUNT THAT WOULD TELL ME ROUGHNESS IS NOT THE CAUSE at this pose: more than 155 of the 259 px of gums, tongue and gums, and tongue still under 32 (S over 60 of 100; with the lining's 42 that is 198 or more in all). From 53 to 155 (S over 20 and at or under 60 of 100): a part. 51 or fewer (S at or under 20 of 100): roughness carries the tiers' difference there. These are gt2_words.txt's three lines, unchanged, said as counts of 259.
+
+3. (b) THE READBACK AT THE NEW PLACE is every channel, not base colour and normal alone, and the lead's line is stricter than my STOP line of "more than 1 in a channel": at X's middle, read between texels, the base colour's three channels, the normal picture's three channels, the roughness picture's R and its B (metalness under film's factor) must read what they read at the gums' and tongue's places now, with NO difference; G alone differs, 199 to 95. The make prints each. Occlusion: the material names no occlusion picture (gt_read.print.txt, ef656d51); the make prints whether it names one and STOPS if it does or if it names an emissive picture. Which pictures of the material read by TEXCOORD_0 is printed.
+   So that the choice of X does not fail on a texel beside the patch's rim, rule (a) of gt2_words.txt is narrowed, before any tool has run: among the free texels, those at whose middle those eight channels read with no difference are the candidates; of them the greatest x + y, then the greatest x. None: STOP, no copy.
+   If the written copy's readback differs in anything but roughness: no start; a mail.
+
+4. (c) THE LINING AND THE TEETH: the make prints by count, for parts 1, 2 and 5 each: its points; how many hold their placed TEXCOORD_0; how many read, between texels, the placed base colour, normal, roughness, metalness and R in the copy. Bar R6: every point of parts 1, 2 and 5 in all three counts.
+
+5. (d) THE SHEET, over gt2_words.txt's rule: three panels in the lead's order, left to right: rough as placed, film as placed, film with the copy; from the seat; the moment of step (1) (the game's own face code, action laugh, line C6.21, tick 60, page tick 1260). Two rows, no mark, no letter, no line: the upper row at drawn size, a cut of 320 by 240 px about the middle of the opening's box (one px of the still is one px of the sheet); the lower row at eight times, the opening's box grown by 8 px each way, each px drawn 8 by 8 with no smoothing. The key is in my paper and the mail.
+
+6. THE END MAIL'S TIME, named by me as B7217 asks: 3:25 PM MT. One mail at the end; if I cannot hold it I say so in that mail's first lines.
+
+7. NOT GRANTED and not done: any placing, a change to the maker or its settings file, a second start, a moved point.
