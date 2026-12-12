@@ -2930,3 +2930,30 @@ FORECAST:
     28,800 the same as on 8e8ca908 within 0.1 mm; the window's longest step 57.8 mm on tick 28,736, 0 over 60.0.
 A line that falls is a stop and a mail; no second start, but a start that ends by its bound alone may go once more
 at 1.5 times the bound (B6892). A read on scratch calls no bar MET. I change nothing in his trial.
+
+### 45.14 (B7051 (3)): READING. The same film read on the men's trial 6f4e741c. All six lines HELD
+One start, 9:11:50 to 9:12:36 AM MT, 46.37 s by its own line (bound 65), exit 0, 1 passed; commit
+6f4e741c83df2d6e27dd3dccda3d0767a63099f7, 1 change (the one probe, taken out after; 0 after). / 1,850 MB before
+and after. Print b7051.c.s3.Vince.film.out.txt (1,161 lines), rows b7051.row.film.txt, runner b7051.c4.sh.txt (c3
+with its prints in another folder). MEASURED, all of it; set beside the print of 45.12 tick for tick.
+(a) HELD: 46.37 s, exit 0, 1 passed.
+(b) HELD: the action, the clip and the step are the same on 186 of 186 ticks; 450 pad points.
+(c) HELD: THE TOP UP, 28,624 to 28,647: 0 pad points under the rail's drawn face and 0 under the table's top on
+    24 of 24 ticks (on 8e8ca908: 118 and 14 on 8 ticks; 7, 122 and 48 on 12). On step 1 the lowest pad point over
+    the rail's ring is 753.0 mm high (the little finger's, 520.4 mm out); on steps 2 and 3 no pad point is under
+    753 mm inside 602 mm.
+(d) HELD: the wrist is higher than on 8e8ca908 by 6.5, 16.2 and 13.7 mm on steps 1, 2, 3 (forecast 6.5, 16.2,
+    13.8), with no move to the side, and the same on steps 0, 4 and 5; 12 ticks differ, 28,628 to 28,639, and no
+    other of the 186. The wrist's steps in the top up 54.3, 55.3, 50.9, 47.4, 44.5 mm (were 52.4, 51.9, 51.6,
+    49.9, 44.5); the longest 55.3 mm on tick 28,632.
+(e) HELD: THE WAY HOME, 28,732 to 28,751, as on 8e8ca908 to the number: under the rail's drawn face 2 of 450 on
+    28,740 to 28,743 (1.6 mm) and 2 on 28,744 to 28,747 (0.8 mm), 8 of 20 ticks; under the table's top 4 (3.1
+    mm), 2 (1.1 mm), 1 (0.2 mm), 12 ticks. The trial does not change it.
+(f) HELD: 28,648 to 28,731, 0 points under on 84 of 84 ticks; the wrist's place from 28,640 to 28,800 differs by
+    0.00 mm at the most; the window's longest step 57.8 mm on tick 28,736; 0 ticks over 60.0 mm.
+SECOND ROAD (b7041.road2.py.txt, the film table's file read straight, mesh table.rail alone): top up 0 of 24
+ticks; 28,648 to 28,731 0 of 84; way home 8 of 20, 2 and 2 points, 1.6 and 0.8 mm. The same as the reader's.
+NOT DONE, by name: the rough men on 6f4e741c by my probe; any other top up, night or seed of Vince's on it;
+Donnie on it; his row tests/men.heldpush and any test of record on it; the arm and the hand's other parts beside
+the pads in the risen top up; what is seen from a seat.
+A read on scratch calls no bar MET. Nothing built, offered, laid or mended; nothing changed in his trial.
