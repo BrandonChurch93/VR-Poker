@@ -3075,3 +3075,14 @@ after-value no longer reads (a log's line, not a name);
 .git/worktrees/j3/FETCH_HEAD, if git kept it, lists hashes
 that no longer read. I change neither.
 Forecasts in all: 265 cells, 68 not held, 2 not judged.
+
+## The check of this paper's lines 2869 to 3077: FORECAST (5:55 PM MT)
+
+The tool of 700532846, not changed, on lines 2869 to 3077 against
+the b6632, b6635 and b6609 records (the b6635 lists are text,
+not json, so the tool does not read them). Forecast:
+- VK15: 55 to 80 in 100 of the numbers read are found in a
+  record.
+- VK16: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
