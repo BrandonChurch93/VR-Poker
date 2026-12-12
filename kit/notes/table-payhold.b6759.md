@@ -1187,3 +1187,14 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   in this commit.
 - NOT DONE: (d) of B6885 (waits on his commit through the lead); a payhold print on 058b0574 alone; any read
   of the draw with a giver that reads the field.
+
+### 31.3 B6892 (1) (2:11 AM, Dec 12): the one read on 058b0574 alone. FORECAST, pushed before the start
+- The start: `NO_COLOR=1 timeout 35 npx vitest run tests/table.payhold.test.ts` from the clean commit
+  058b0574233592fdd9d547264c005c074ea80431 (detached, 0 changes), one process, no start under 1,640 MB on /.
+- Forecast: 1 passed of 1, exit 0, 28 s (bound 35). Root 0 MB.
+- Forecast of the line: Vince's ante of seed 1987 (the game's tick 68,312, Vince.20) prints "touch +40" on
+  058b0574 alone, as on 6416aa46: 058b0574 moves it and the field does not (8 in 10). By file: no giver reads
+  the field, and 058b0574 changed src/scenes/men/reach.ts. The other five MEASURED lines the same letter for
+  letter as on 6416aa46 (9 in 10).
+- If it prints "+36": the field's commit moves it; said so, and that line of work stops there with a mail.
+- No mend by it. No bar is called MET by it.
