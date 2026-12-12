@@ -2666,3 +2666,35 @@ FORECAST:
 (f) beside, before the call and not asked: in his top up, pad points under the table's top on each of steps 1 to 3
     (47,388 to 47,399), more than 0 on each, as found on 0743e0b4 for seed 1987.
 If any line falls, or the start ends from outside, I stop there and mail. A read on scratch calls no bar MET.
+
+### 45.5 (B7024 (1)): READING of the one more start. TWO FORECAST LINES FELL: (d) and (e)
+THE START (MEASURED): 7:34:56 AM to 7:36:02 AM on 8ccf944880a52ed43d1a8f332b662c24c89c3256 with the one untracked
+probe, exit 0, 65.86 s (forecast about 66, bound 82), 1 test passed, / 1,852 MB before and after; ticks 47,380 to
+47,500 of seed 2 printed (121); the probe taken out, the tree clean after. Print: b7024.c.8ccf9448.s2.Donnie.txt;
+reader's output b7024.padrow2.c.s2.Donnie.out.txt.
+FORECAST:
+(a) HELD.
+(b) HELD: "top up" since 47,384, "call" since 47,408 (cut), drawn clip donnie.action.call.3; stack.Donnie.20 and 21
+    have touch 47,444 and let go 47,468 by the table's steps. The way in is 47,408 to 47,444, steps 0 to 9, 37 ticks.
+(c) HELD: the wrist's longest step on 47,408 to 47,444 is 52.2 mm (tick 47,444); none over 60.0 mm on the 121 ticks.
+(d) FELL: on steps 0 to 3 (47,408 to 47,423) the wrist is where 37c5b713 has it, within 0.05 mm on every tick:
+    729.4 / -43.0; 729.4 / +7.4; 729.4 / +58.0; 721.1 / +99.8 (flat / against the felt's top). Step 4 the same
+    (671.5 / +98.5). It differs on steps 5 to 8 only, by height: 5.2, 3.9, 2.3 and 0.8 mm higher (622.0 / +102.3;
+    572.8 / +99.7; 524.2 / +96.8; 476.1 / +94.0); step 9 the same (428.8 / +91.9).
+(e) FELL: on 8 ticks of the way in pad points are under the table's top:
+    - step 4, ticks 47,424 to 47,427: 122 of 242 pad points inside the 600 mm edge and under the top there (17.8 mm
+      at the deepest, 734.2 mm high); 77 of them under the rail's drawn face (15.1 mm under it at the deepest) and
+      between the skins;
+    - step 5, ticks 47,428 to 47,431: 92 of 242 (11.5 mm at the deepest); 83 under the rail's drawn face (8.8 mm)
+      and between the skins;
+    - steps 0 to 3 and 6 to 9: 0 on every tick, by each of the four counts. Under the felt's or another skin: 0 on
+      every tick.
+(f) HELD: in his top up, steps 1, 2, 3 (47,388 to 47,399): under the table's top 99 (14.1 mm), 192 (65.2), 127
+    (116.3); under the rail's drawn face 71 (10.8), 192 (65.0), 127 (109.9); between the skins 71, 192, 4.
+AFTER THE TOUCH (not asked, printed): steps 10 to 22, 47,445 to 47,500: 0 by each count; the longest step 48.9 mm.
+SECOND ROAD: the count under the table's top made again straight from the print's points by another script: 99, 192,
+127 on the top up's steps and 122 (17.8 mm), 92 (11.5 mm), 0 on steps 4, 5, 6: equal.
+WHAT THIS IS: a read on scratch; it calls no bar MET and names no cause. NOT READ: his pads on these ticks on
+37c5b713 or on 0743e0b4 (no pad print of seed 2 is in my hand; the wrist alone is, and on steps 0 to 4 it is the
+same place); any other tick, night, seed or man on 8ccf9448.
+THE LINE OF CASTS ON 8ccf9448 STOPS HERE (a forecast fell) until the lead's word.
