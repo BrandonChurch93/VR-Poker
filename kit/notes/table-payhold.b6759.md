@@ -3364,3 +3364,18 @@ A read on the joined line calls no bar MET. Nothing named, offered or laid; no s
    tools under b7115.seat.facts/ and b7115.seat.tools/. JPEG quality 90. No mark or label on either.
 STOPPED there (a forecast line fell; no second start, and none was granted). No look is called.
 That read calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.28 (B7115 (3)): FORECAST before a read BY FILE, no start: is any drawn tick at steps 10 or 11 of Donnie's top-up clip?
+THE LINE OF THE LIST: "by sum the clip's own steps 10 and 11 put Donnie's wrist between the built table's skins (43.3
+and 21.4 mm under the felt's top at 568.1 and 519.3 mm), with no drawn case named".
+THE READ: every print under kit/notes/b6759 that holds the words "drawn donnie.action.top-up-his-money.1 step"
+(grep; the ZZW lines of my probes), the ticks counted by step, by commit and seed; then, by the source as it
+stands on 0743e0b4 (read only, no line touched), how many ticks his "top up" lasts against the clip's steps.
+FORECAST, written before the grep:
+(a) the prints that hold the words: 3 to 12 files (not counted yet).
+(b) the highest drawn step of the clip is 5 or 6 on every top up in them; 0 ticks at step 10 or 11. 8 in 10
+    (the list says "leaves top up at step 5 or 6" on the four read; these prints are other spans).
+(c) by the source his "top up" lasts 24 or 28 ticks, 4 ticks a step, so steps 0 to 5 or 6 are all that can be
+    drawn on any night as the code stands. 6 in 10 (I have not read that line for Donnie today).
+IF (b) falls (a drawn step 10 or 11 exists): I say its commit, seed, tick and the wrist's place from the print,
+stop and mail. No start either way. A read by file calls no bar MET; nothing is taken off the list.
