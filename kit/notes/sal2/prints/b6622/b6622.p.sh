@@ -14,9 +14,9 @@ for s in ${NIGHTS:-14 27}; do
   L=$O/low.p.$s; echo $d > $L; ( while :; do x=$(disk); [ "$x" -lt "$(cat $L)" ] && echo $x > $L; [ "$x" -lt 1000 ] && pkill -f vitest; sleep 2; done ) & W=$!
   t0=$(date +%s)
   git checkout -q --detach $C1; git show $H:$F > $F; cp /dev/shm/b6380/t/zz.b6622.p.test.ts tests/
-  PL_SEED=$s PL_TIER=rough timeout 300 npx vitest run tests/zz.b6622.p.test.ts --project unit > $O/t.p.$s.log 2>&1; e=$?
-  sed 's/\x1b\[[0-9;]*m//g' $O/t.p.$s.log | grep -o "H rough seed $s: .*" > $O/p.seed$s.txt
+  PL_STEPPED=${STP:-true} PL_SEED=$s PL_TIER=rough timeout 300 npx vitest run tests/zz.b6622.p.test.ts --project unit > $O/t.p.$s.log 2>&1; e=$?
+  sed 's/\x1b\[[0-9;]*m//g' $O/t.p.$s.log | grep -o "H rough seed $s.*" > $O/p.${STP:-true}.seed$s.txt
   kill $W 2>/dev/null; back
-  st "B6622-p night $s (rough, stepped) on ${C1:0:8} EXIT $e, $(( $(date +%s) - t0 )) s, lines $(wc -l < $O/p.seed$s.txt), disk before $d low $(cat $L)"
+  st "B6622-p night $s (rough, stepped ${STP:-true}) on ${C1:0:8} EXIT $e, $(( $(date +%s) - t0 )) s, lines $(wc -l < $O/p.${STP:-true}.seed$s.txt), disk before $d low $(cat $L)"
 done
 st "B6622-p DONE, tree $(git rev-parse --short=8 HEAD) $(git rev-parse --abbrev-ref HEAD)"

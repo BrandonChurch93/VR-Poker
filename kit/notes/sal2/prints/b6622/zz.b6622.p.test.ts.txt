@@ -16,14 +16,15 @@ const tier = (process.env.PL_TIER ?? "rough") as "rough" | "film";
 const D = 180 / Math.PI; const f2 = (n: number) => n.toFixed(2);
 it.skipIf(!builtOnDisk(tier))(`the head's pitch tick by tick, ${tier}, seed ${seed}`, async () => {
   await readTheList();
-  const man = await joinFromDisk(tier, { stepped: true });
+  const STEPPED = process.env.PL_STEPPED !== "false";
+  const man = await joinFromDisk(tier, { stepped: STEPPED });
   seatSal(man, config);
   const off = registerSalHandSteps(man, config);
   const night = startNight({ preset: "night.first", seed, mode: "capture", autoplay: true });
   const world = night.engine.world as World;
   const hs = () => world.game.happenings as unknown as { kind: string }[];
   for (let i = 0; i < 400_000 && !world.game.over; i++) { night.engine.step(1); if (hs().some((h) => h.kind === "keys_lost")) break; }
-  const T = `H ${tier} seed ${seed}`;
+  const T = `H ${tier} seed ${seed}${STEPPED ? "" : " room (stepped false)"}`;
   const body = man.body as unknown as { root: THREE.Object3D; neck: THREE.Object3D; head: THREE.Object3D; neckShare: number };
   type Row = { tick: number; act: string; since: number; qH: THREE.Quaternion; qT: THREE.Quaternion; qN: THREE.Quaternion; fp: number; fy: number; lookAt: string; now: string };
   const rows: Row[] = []; let since = -1; let keys = "";

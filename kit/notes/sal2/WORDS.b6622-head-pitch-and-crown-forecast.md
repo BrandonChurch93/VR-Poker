@@ -34,3 +34,13 @@ FORECAST.
 5. Whose: by the kit's list after the read; the lamp is the room's, the head's file and its materials the men's and the faces', the tone map
    the capture's. I name the file and mend nothing.
 6. One page, about 60 to 120 s; root's low 1,400 MB or more; killed under 1,000 MB.
+
+## ADDED 5:36 PM MT, before a second unit read: the room's way (stepped false)
+
+What the first read gave (MEASURED, rough, stepped true, 14 s and 13 s): the head's fall stands at 30.00 deg on ages 0 to 7 and at 42.00 deg
+(night 14) and 41.66 deg (night 27) at age 8; the largest change in one tick is 11.94 and 11.80 deg downward at age 8; at age 4 the head
+pitches 0.00 and 0.13 deg. So lines 2 and 3 above FELL: no upward pitch at +4, and it is the trunk under the neck that carries it, not the
+clip's neck and head. The page draws his face smooth (stepped false, man.ts's own note), and the first read was the stepped man's alone.
+THE SECOND READ: the same scratch with PL_STEPPED=false (the room's way), nights 14 and 27, rough.
+FORECAST: UNKNOWN in the strict sense. My guess: on whole steps (ages 0, 4, 8) the same falls to 1.0 deg; on the ticks between the head
+pitches under 2.0 deg a tick. If the room's way differs from the stepped by more than 1.0 deg on a whole step, I say it first.
