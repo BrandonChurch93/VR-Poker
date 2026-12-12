@@ -1,0 +1,45 @@
+b7181a paper, clock read 1:16:45 PM MT Dec 12
+Mail 570, the second mouth's builder to the lead, on B7181: the one start ran and is read; the three items of (2) are on paper.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+The check stays red on the standing film at 38 and 27. Nothing is called MET. The third copy is a kept file under /tmp and its picture here was drawn by a read tool with a light's shadow switched off.
+MISSES of mine, two:
+1. My first tool for this start, c255.sh (pushed at 603733ff, 1:10:26 PM), refused to start: its line 36, carried from c245.sh, asks the standing film's sha of the file handed in, and I had handed it the third copy. It printed NOT STARTED at 1:10:26 PM. No page opened, no vite, no picture, npm logs stayed at 38. I made c257.sh (line 36 asks e7d3b2f24be6; nothing else but its name) and pushed it with the refusal's print at 3418959d, 1:11:43 PM, before the start. I hold the run of c257.sh to be the ONE start of B7181 (1). If you count the refusal as a start, I went once more without your word; say so and I carry it as that.
+2. My forecast for the right fell: I wrote 5 or 6 dark (range 5 to 8). It is 0.
+FORECAST against outcome: rc 0 and about 210 s: rc 0, 209 s. Read-back of that light at 0: held. Right 5 or 6: 0, fell. Left 6: 6, held. Red still: held. Lowest disk about 3,446 MB: 3,446. Lowest memory about 4,370 MB: 4,469. npm 38 to 39, none gone: held.
+Why it fell, STATED by me: I took the 8 px the third copy lifted on the standing film as all it could lift. The other 5 lay under the shadow there and could not show.
+GUARD: nothing in B7181 differs from my paper. Your STATED look at the approved picture's corners had not reached me when this was written.
+
+MEASURED
+The start, label c257p: bash /tmp/l99/c257.sh 40 c257p /tmp/l99/c254p.npmlogs.after.txt. 1:11:46 to 1:15:13 PM, rc 0, 209 s, lowest disk 3,446 MB, lowest memory 4,469 MB, npm logs 38 to 39 and none gone, run tree 4afd7ee6 with 0 status lines, processes left 0. The file handed in e7d3b2f24be6; the standing film 1b847a62d9b9 after, as before.
+Read-back: shadow.intensity 0 on world.light.man-top-donnie alone (was 0.55), 7 of 7 others as before, castShadow as before on 8 of 8.
+Reader: python3 -B /tmp/l99/c256.py 44 c257p, the third copy's picture against c245p (the standing film with that light's shadow off).
+Right: dark px of the piece in the box 0, against 13 on c245p. All 13 rise to 40 or over. By px, x,y: Lum on c245p to Lum on the third copy.
+911,540: 19.4 to 62.6. 911,541: 10.7 to 66.8. 910,542: 35.7 to 48.4. 911,542: 7.5 to 72.5. 912,542: 13.1 to 76.5. 910,543: 25.5 to 55.2. 911,543: 9.1 to 72.7. 912,543: 25.3 to 74.4. 910,544: 13.5 to 63.1. 911,544: 17.6 to 71.2. 909,545: 36.7 to 47.9. 910,545: 11.4 to 67.0. 911,545: 37.0 to 68.6.
+The other 25 hollow px of the right box: Lum 43.8 to 44.7 (on c245p 41.1 to 44.1); none under 40.
+Right patch px that differ from c245p: 33 of 5,551, in columns 908 to 913, rows 539 to 549: hollow 20 (Lum by 2.2 to 65.0), skin 13 (Lum by 0.8 to 27.1). No px changes its part.
+Left: dark px of the piece in the box 6, as on c245p, each at its very Lum: 762,545: 15.8. 763,545: 28.3. 764,545: 39.0. 763,546: 31.6. 764,546: 39.8. 764,547: 39.8.
+Left box px that differ from c245p: 0 of 60. Left patch: 1 of 5,551, a hollow px at 762,541, by 0.2.
+What the third copy is, from my print c235.out of its make (B7102): each of the 75 rim copies on the hollow, all round the rim, bears the normal of its nearest hollow point that is no rim copy; 850 bytes differ from the standing film; no point moves.
+
+ON PAPER, B7181 (2), no start
+(i) The left 6, my one next read: a read of the two kept film files and the kept answers, no start, no page. For the hollow's faces that lie under the 6 left px and under the 13 right px: which points they hang on, whether a rim copy is among them, and the normals those points bear. Forecast: the 13 right px lie on faces with a rim copy; the 6 left px lie on faces with no rim copy, and at least one of the 6 hollow points that bear another normal than 0.000, 0.447, 0.894 is among their points. Seconds: under 30. If it shows no odd normal there, what dims the left 6 stays UNKNOWN and the paint is next to read.
+(ii) The smallest change in my own piece, by my prints, with that light's shadow off. For the right 13: the rim copies of the hollow take the hollow's normal in place of the skin's, as the third copy bears it. MEASURED above: 13 to 0. It lies where my fit tool gives the rim copies their normal (fit_mouth.py; shape_normals_row.py reads them); STATED from my earlier paper, the line is not re-read today. What the seat would see: at the right corner 20 hollow px and 13 skin px change in a patch of 5,551; the 13 turn from the darkest hollow px of the box into its lightest (47.9 to 76.5 against 43.8 to 44.7 for the rest), so a lighter edge where a darker one stood; at the left nothing changes. For the left 6: by my prints I can name no change. The normals of the rim copies do nothing there. A lift of the hollow's paint would have to be over twofold for the px at 15.8, and that would turn the whole lit hollow from Lum 41 to 45 to far lighter; I do not hold that small. No value is set by this.
+(iii) The start that keeps head, hair and both eyeballs from casting, on the standing film, no light switched: forecast 13 and 6, as on c245p, with about 2,295 right and 2,031 left patch px differing from the standing film; more than 13 and 6 would say a draw outside his head casts there. About 210 s (seven one-picture starts ran 207 to 212 s). Not granted, not made.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c252p, c254p and c257p are on no branch. The second and third copies stay under /tmp, placed nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN: the approved picture's corners (yours, STATED look awaited). What dims the left 6. Why the 13 skin px of the right patch move with the rim copies' normals. What the third copy does with every shadow on at the seat beyond the 30 and 27 of its earlier read. What it does on the rough tier. Whether head, hair and eyeballs are all that casts there. Since when either tier has the hold's red. The rest of Mail 528's list.
+NOT DONE: no wording chosen. No change made at any file and no value named. The read of (i). The start of (iii). The rough tier with any shadow off or with the third copy. No far-dot count of the trial's or any copy's own. Road W on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. The one start of B7181 is used. The page tool does not start again without a forecast pushed first and your word. I start nothing. Mail at your word, or 30 minutes after this one at the latest.
