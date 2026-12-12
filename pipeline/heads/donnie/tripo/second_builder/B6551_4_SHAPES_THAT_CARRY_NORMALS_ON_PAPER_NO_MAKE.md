@@ -3409,3 +3409,40 @@ draw; TIER film; both NOT FITTED. Forecast:
   pair alone: 0 to 5; his laugh's peak: 20 to 60.
 - JF3: outside the box, at each of the three, none differs by
   over a hundredth of a degree.
+
+## Point by point at three other faces: the read (6:06 PM MT). JF1, JF3 held; JF2 FELL by one point
+
+His reader not changed, my reader of 942c80bc8 not changed;
+forecast at 308599574 before the runs. Records: his reader's on
+ecafd11e b6437/b6635_his_reader_shape_normals_at_{his_laughs_
+peak, jawopen_alone_at_0_6, the_smiles_pair_alone_at_1}_on_
+film_ecafd11e.json; mine b6437/b6635_off_by_point_film_
+ecafd11e_against_scratch_13409779_at_{the same three}.json.
+Read against his records: the reader is his; my self-check is
+beside his reader's records on both files. TIER film; both NOT
+FITTED; the scratch a scratch file. Not a draw; no px read.
+| face | where | points moved | over 10 deg, ecafd11e | scratch | leave | enter | further off by over 1 / 5 / 10 / 20 deg | nearer by over 1 / 5 / 10 / 20 deg | largest, ecafd11e | scratch |
+|---|---|---|---|---|---|---|---|---|---|---|
+| jawOpen alone at 0.6 | the lips' box | 799 | 372 | 24 | 348 | 0 | 1 / 1 / 0 / 0 | 731 / 619 / 283 / 52 | 73.4 | 37.0 |
+| jawOpen alone at 0.6 | outside the box | 6,129 | 814 | 814 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 124.7 | 124.7 |
+| the smile's pair alone at 1 | the lips' box | 799 | 591 | 11 | 580 | 0 | 2 / 0 / 0 / 0 | 745 / 693 / 529 / 254 | 123.4 | 16.2 |
+| the smile's pair alone at 1 | outside the box | 6,620 | 1,114 | 1,114 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 130.3 | 130.3 |
+| his laugh's peak | the lips' box | 799 | 717 | 294 | 427 | 4 | 52 / 28 / 19 / 8 | 721 / 673 / 550 / 211 | 137.7 | 96.6 |
+| his laugh's peak | the minus-x end | 182 | 176 | 92 | 86 | 2 | 16 / 13 / 10 / 6 | 160 / 155 / 139 / 86 | 137.7 | 96.6 |
+| his laugh's peak | the plus-x end | 165 | 157 | 97 | 61 | 1 | 13 / 7 / 6 / 2 | 151 / 141 / 125 / 57 | 123.1 | 89.2 |
+| his laugh's peak | the box, in no end | 452 | 384 | 105 | 280 | 1 | 23 / 8 / 3 / 0 | 410 / 377 / 286 / 68 | 77.5 | 58.7 |
+| his laugh's peak | outside the box | 8,838 | 3,181 | 3,181 | 0 | 0 | 0 / 0 / 0 / 0 | 0 / 0 / 0 / 0 | 154.2 | 154.2 |
+- JF1 held: his reader on ecafd11e reads 372, 591 and 717 of
+  799 over 10 degrees in the box.
+- JF2 FELL: further off by over 10 degrees: jawOpen alone at
+  0.6: 0; the smile's pair alone: 0; his laugh's peak: 19, and
+  I forecast 20 to 60.
+- JF3 held: outside the box all 6,129, all 6,620 and all 8,838
+  within a hundredth of a degree.
+So at one shape alone (the jaw at 0.6) and at the smile's pair
+alone the rows leave 1 and 2 points further off by over 1
+degree and none by over 10; at the two laughs, where 9 to 14
+shapes stand at once, 19 and 43 by over 10. This calls nothing
+MET; nothing said of how it looks; speech's own faces (the
+visemes) are NOT READ here: UNKNOWN.
+Forecasts in all: 286 cells, 71 not held, 2 not judged.
