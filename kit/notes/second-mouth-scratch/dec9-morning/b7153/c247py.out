@@ -1,0 +1,28 @@
+c247.py: the standing film 1b847a62d9b9 (7732964 bytes), by file. The hold's shapes set as my page tool sets them (12 weights). The file's +y taken as up. No page, no start.
+THE DRAWS of the file: 6. The head's height in the file's units 0.3938; a ray counts as blocked by a face more than 0.00008 along it.
+   eyeball_L: 434 points, 864 faces, shapes set 0; y from -0.0216 to 0.0247, z from 0.0296 to 0.0780
+   eyeball_R: 434 points, 864 faces, shapes set 0; y from -0.0231 to 0.0231, z from 0.0293 to 0.0778
+   hair: 10542 points, 20576 faces, shapes set 0; y from -0.1626 to 0.1768, z from -0.1844 to 0.0921
+   head: 12499 points, 22333 faces, shapes set 12; y from -0.2227 to 0.1711, z from -0.1735 to 0.1295
+   teeth_upper: 804 points, 1452 faces, shapes set 2; y from -0.0945 to -0.0718, z from 0.0616 to 0.0978
+   teeth_lower: 804 points, 1452 faces, shapes set 3; y from -0.1231 to -0.1071, z from 0.0526 to 0.0770
+the picture's right, point 2342 at 0.0458, -0.0847, 0.0732 (x over 0 is his left): the 12 nearest hollow points stand 0.00000 to 0.00512 from it (1.3% of the head's height at most); 1 of them on the point itself or within a ten-thousandth
+   straight up, 12 rays: free of every draw 0; blocked by: head 12 (alone 0); hair 12 (alone 0); eyeball_L 12 (alone 0)
+   the cone of 6 degrees, 96 rays: free of every draw 0; blocked by: head 96 (alone 41); eyeball_L 52 (alone 0); hair 50 (alone 0)
+   the cone of 12 degrees, 96 rays: free of every draw 0; blocked by: head 96 (alone 48); hair 48 (alone 0); eyeball_L 36 (alone 0)
+   all rays, 204 rays: free of every draw 0; blocked by: head 204 (alone 89); hair 110 (alone 0); eyeball_L 100 (alone 0)
+   the draw "head" by the _PART of the face hit, all rays: skin 204; hollow 33
+   of the 204 rays: the skin blocks 204; the hollow's own faces block 33; the hollow alone of all (no skin, no gums, no other draw) 0; the skin alone of all 85
+   the nearest blocking face by draw, share of the head's height: eyeball_L 16.5% to 22.2%; hair 40.3% to 66.7%; head 0.4% to 61.3%
+the picture's left, point 1705 at -0.0443, -0.0880, 0.0749 (x over 0 is his left): the 12 nearest hollow points stand 0.00000 to 0.00403 from it (1.0% of the head's height at most); 1 of them on the point itself or within a ten-thousandth
+   straight up, 12 rays: free of every draw 0; blocked by: head 12 (alone 0); hair 12 (alone 0); eyeball_R 12 (alone 0)
+   the cone of 6 degrees, 96 rays: free of every draw 0; blocked by: head 96 (alone 26); hair 60 (alone 0); eyeball_R 53 (alone 0)
+   the cone of 12 degrees, 96 rays: free of every draw 0; blocked by: head 96 (alone 48); hair 48 (alone 0); eyeball_R 36 (alone 0)
+   all rays, 204 rays: free of every draw 0; blocked by: head 204 (alone 74); hair 120 (alone 0); eyeball_R 101 (alone 0)
+   the draw "head" by the _PART of the face hit, all rays: skin 204; hollow 90
+   of the 204 rays: the skin blocks 204; the hollow's own faces block 90; the hollow alone of all (no skin, no gums, no other draw) 0; the skin alone of all 59
+   the nearest blocking face by draw, share of the head's height: eyeball_R 16.5% to 21.5%; hair 41.0% to 66.7%; head 0.0% to 62.1%
+NOT READ here: how his head is turned and tipped at the hold; the draws of the page that are not in this file (his body, the room); which of the draws has castShadow set (my print c246.full.txt reads the page's lines).
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 27; limit 44)

@@ -1,0 +1,22 @@
+b7153b words, before the first start of B7153 (3): the standing film as it is with ONE draw kept from casting, the draw I rank first.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+WHAT THE READS BY FILE GAVE (bash /tmp/l99/c246.sh 44; bash /tmp/l99/c248.sh 50; python3 -B /tmp/l99/c247.py 44; all rc 0, 12:30 PM):
+ The page: a draw of a man's file casts unless its file says no (src/scenes/donnie/built/load.ts line 64), by whole draw. src/faces/headcast.ts keeps the head and the eyeballs from casting on the rough tier alone; its own lines say the film tier is not touched.
+ The file: 6 draws: head, hair, eyeball_L, eyeball_R, teeth_upper, teeth_lower. Rays from the 12 hollow points nearest each corner, 204 a corner (straight up, cones of 6 and 12 degrees):
+  THE RANK: 1. head: blocks 204 of 204 at each corner (alone 89 at the picture's right, 74 at its left); its skin blocks all 204, the hollow's own faces 33 and 90.
+  2. hair: 110 and 120, alone 0. 3. the eyeball over the corner: 100 and 101, alone 0. The teeth: none.
+  Straight up, 12 rays a corner: head, hair and the eyeball each block all 12.
+ My forecast of the rank: the head first HELD; teeth_upper second FELL (none); the eyeballs none FELL.
+THE START, ONE: the draw named head, castShadow false, no light switched.
+ c249.gen.mjs is c243.gen.mjs through c249.gen.sed: five lines change. c249.sh is c243.sh through c249.sed; the wall stays 300 s. Not loaded dry, not checked by node.
+ The read by file: c250.py, c244.py through c250.sed.
+THE COMMAND: bash /tmp/l99/c249.sh 40 c249p /tmp/l99/c245p.npmlogs.after.txt ; then python3 -B /tmp/l99/c250.py 44 c249p
+FORECAST:
+ Read back after the picture: head castShadow false, the other 5 draws as before; the 4 casting lights as the page sets them (0.55, 0.55, 0.55, 1).
+ THE CORNERS DO NOT COME TO 13 AND 6. The light stands near straight over the corners; there the hair and an eyeball block every ray too. I await right 30 to 38 and left 20 to 27.
+ If they come to 13 and 6 all the same, the hair and the eyeball do not stand in that light's way at the hold, and this forecast FELL.
+ Px of the patch that differ: some hundreds or more on the skin, where the head's own shadow leaves it.
+ The check does not turn; its limit is 0.
+ The start: about 210 s against the wall of 300 s, rc 0. Lowest free disk about 3,447 MB (stop 3,050). Lowest free memory about 4,400 MB (stop 1,600). npm's logs 34 to 35, none gone.
+THEN, ONE: the draw named hair, by c251 made the same way, its words pushed first. Forecast now: 38 and 27, the head still blocks every ray.
+It is a read and calls nothing MET.
