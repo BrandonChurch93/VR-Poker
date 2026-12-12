@@ -1,0 +1,55 @@
+{
+ "tool": "shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "face": "E1.08 frame 19",
+ "shapes": {
+  "eyeSquintLeft": 0.13333333333333333,
+  "eyeWideLeft": 0.058823529411764705,
+  "eyeSquintRight": 0.13333333333333333,
+  "eyeWideRight": 0.058823529411764705,
+  "jawOpen": 0.42062745098039217,
+  "mouthSmileLeft": 0.5294117647058824,
+  "mouthSmileRight": 0.5294117647058824,
+  "mouthFrownLeft": 0.2,
+  "mouthFrownRight": 0.2,
+  "browInnerUp": 0.4470588235294118,
+  "browOuterUpLeft": 0.396078431372549,
+  "browOuterUpRight": 0.396078431372549,
+  "cheekSquintLeft": 0.6901960784313725,
+  "cheekSquintRight": 0.6901960784313725
+ },
+ "shapesGivenARowInMemory": {
+  "jawOpen": 3211,
+  "mouthSmileLeft": 1737,
+  "mouthSmileRight": 1607,
+  "cheekSquintLeft": 1530,
+  "cheekSquintRight": 1570
+ },
+ "rowsGiven": 9655,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 9637,
+  "offOver5Deg": 2428,
+  "offOver10Deg": 1076,
+  "offOver20Deg": 435,
+  "offOver30Deg": 235,
+  "largestOffDeg": 143.1,
+  "meanOffDeg": 5.07
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 799,
+  "offOver5Deg": 314,
+  "offOver10Deg": 143,
+  "offOver20Deg": 71,
+  "offOver30Deg": 36,
+  "largestOffDeg": 132.4,
+  "meanOffDeg": 8.81
+ }
+}

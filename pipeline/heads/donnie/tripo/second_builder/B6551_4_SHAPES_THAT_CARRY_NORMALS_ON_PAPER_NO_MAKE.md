@@ -6673,3 +6673,35 @@ nine.json, ..._rows_on_the_nine_and_the_frown_pair.json.
   the nine shapes of the scratch reads 143 over 10.
 - LT3 (a GUESS): rows on the nine and the frown pair reads under
   143 over 10.
+
+### Read LT, run 10:26 PM MT, written 10:26 PM MT
+
+MEASURED by my reader by sum (not changed) on film ecafd11e, TIER
+film, NOT FITTED; NO head file made; records b6437/b6776_by_sum_e1_
+08_frame_19_rows_none.json, ..._rows_on_the_nine.json, ..._rows_on_
+the_nine_and_the_frown_pair.json. Heads read back: ecafd11e,
+0ede6f9a, scratch 13409779. Read against his records in this: the
+sum copies his shape_normals.py's lines; none of his records names
+this frame.
+
+The face: E1.08 frame 19 (bytes in the FR read above). Lips' box,
+799 points moved. Of the nine shapes five stand in the frame
+(jawOpen, the smile pair, the cheekSquint pair).
+
+| rows given in memory | over 10 | over 20 | mean | largest |
+|---|---|---|---|---|
+| none | 487 | 179 | 16.29 | 142.7 |
+| the nine of the scratch | 143 | 71 | 8.81 | 132.4 |
+| the nine and the frown pair | 143 | 66 | 8.33 | 141.5 |
+
+- LT1 HELD (a CHECK): 799 moved, 487 over 10 with no rows.
+- LT2 HELD (a CHECK): 143 over 10 with the nine, the scratch's count.
+- LT3 FELL (a GUESS): with the frown pair given rows too the count
+  over 10 stays 143, not under it. Over 20 reads 66 against 71; the
+  mean 8.33 against 8.81; the largest 141.5 against 132.4.
+- NOT READ by this sum: which points are further off than on
+  ecafd11e; the reader counts, it does not set point beside point.
+- So on paper, on two faces: the frown pair's rows took the count
+  over 10 from 111 to 91 on the face of two pairs alone (read LS)
+  and left it at 143 on this frame of the line file. Why: NOT READ.
+- Tally: 450 cells, 108 not held, 4 not judged.

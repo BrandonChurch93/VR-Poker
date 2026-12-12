@@ -1420,6 +1420,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   held. Nothing MET.
 - Tally: 444 cells, 106 not held, 4 not judged.
 
+129. Added 10:26 PM MT: FR read (new reader 7a7712444; record b6437/
+  b6776_the_ten_frames_with_most_further_off_of_those_with_the_
+  smile_on_and_no_viseme...json): FR1, FR2 held; FR3 FELL (the
+  first of the ten holds 40 further off, not 60 or more). The ten
+  are all of line file E1.08. LT read by sum on E1.08 frame 19, NO
+  head file made (records b6437/b6776_by_sum_e1_08_frame_19_rows_
+  *.json): over 10 in the lips' box: no rows 487; the nine 143 (the
+  scratch's count); the nine and the frown pair 143. LT1, LT2 held;
+  LT3 FELL (143, not under 143; over 20 reads 66 against 71).
+  Nothing MET.
+- Tally: 450 cells, 108 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
