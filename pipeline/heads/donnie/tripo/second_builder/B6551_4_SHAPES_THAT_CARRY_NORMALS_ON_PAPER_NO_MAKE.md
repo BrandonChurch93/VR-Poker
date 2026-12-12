@@ -9356,3 +9356,18 @@ NE1, NE2, NE3 HELD. Read against his records: none holds
 these. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 593 cells, 132 not held, 5 not judged.
+
+### Forecast NF, written 2:32 AM MT Dec 12, before the run
+
+By sum on paper, NO frame read, film ecafd11e, NOT FITTED; my
+reader f69f56ec1, unchanged; run script /dev/shm/s1/nf.sh. NO
+head file made, no draw. viseme_aa alone at bytes 26, 51, 103,
+153, 204, 255: mean off in the lips' box with no rows and with
+its row of weight 1 scaled by the weight.
+
+- NF1 (a CHECK against read NE's record): at 103, no rows 11.12,
+  scaled row 5.33.
+- NF2 (a GUESS): at 255 the scaled row reads under 0.5 degrees.
+- NF3 (a GUESS): the scaled row's mean off is greatest at 103 or
+  153, not at an end of the six.
+No cause supposed.
