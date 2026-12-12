@@ -1,0 +1,26 @@
+== weight 1.0 (the weights out of b7186's strip_1.0.json)
+rough level: control (b7186's json: strip 73 of 127): the same (73 of 127); 0.2 s
+   the opening: 127 columns, x -30.25 to +32.75 mm (63.5 mm); the upper row seen: 127 columns, x -30.25 to +32.75 mm; the strip seen: 73 columns, x -16.75 to +20.75 mm (38.0 mm end to end)
+   the strip's columns over the opening's: 73 of 127 = 0.575 (F1: 0.392); it starts at 0.213 and ends at 0.811 of the opening's width from its -x end, middle 0.512 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 12.0 mm; to its -x end: 13.5 mm
+rough seat: control (b7186's json: strip 74 of 130): the same (74 of 130); 0.2 s
+   the opening: 130 columns, x -30.75 to +33.75 mm (65.0 mm); the upper row seen: 130 columns, x -30.75 to +33.75 mm; the strip seen: 74 columns, x -16.75 to +20.75 mm (38.0 mm end to end)
+   the strip's columns over the opening's: 74 of 130 = 0.569 (F1: 0.392); it starts at 0.215 and ends at 0.800 of the opening's width from its -x end, middle 0.508 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 13.0 mm; to its -x end: 14.0 mm
+film level: control (b7186's json: strip 72 of 140): the same (72 of 140); 0.3 s
+   the opening: 144 columns, x -32.75 to +38.75 mm (72.0 mm); the upper row seen: 140 columns, x -32.75 to +36.75 mm; the strip seen: 72 columns, x -16.25 to +26.25 mm (43.0 mm end to end)
+   the strip's columns over the opening's: 72 of 144 = 0.500 (F1: 0.392); it starts at 0.229 and ends at 0.826 of the opening's width from its -x end, middle 0.528 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 12.5 mm; to its -x end: 16.5 mm
+film seat: control (b7186's json: strip 76 of 140): the same (76 of 140); 0.3 s
+   the opening: 144 columns, x -32.75 to +38.75 mm (72.0 mm); the upper row seen: 140 columns, x -32.75 to +36.75 mm; the strip seen: 76 columns, x -16.75 to +26.25 mm (43.5 mm end to end)
+   the strip's columns over the opening's: 76 of 144 = 0.528 (F1: 0.392); it starts at 0.222 and ends at 0.826 of the opening's width from its -x end, middle 0.524 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 12.5 mm; to its -x end: 16.0 mm
+== weight 0.80 (the weights out of b7186's strip_0.80.json)
+rough level: control (b7186's json: strip 34 of 128): the same (34 of 128); 0.2 s
+   the opening: 128 columns, x -30.75 to +32.75 mm (64.0 mm); the upper row seen: 128 columns, x -30.75 to +32.75 mm; the strip seen: 34 columns, x -8.25 to +18.75 mm (27.5 mm end to end)
+   the strip's columns over the opening's: 34 of 128 = 0.266 (F1: 0.392); it starts at 0.352 and ends at 0.781 of the opening's width from its -x end, middle 0.566 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 14.0 mm; to its -x end: 22.5 mm
+rough seat: control (b7186's json: strip 41 of 128): the same (41 of 128); 0.2 s
+   the opening: 128 columns, x -30.75 to +32.75 mm (64.0 mm); the upper row seen: 128 columns, x -30.75 to +32.75 mm; the strip seen: 41 columns, x -9.75 to +19.25 mm (29.5 mm end to end)
+   the strip's columns over the opening's: 41 of 128 = 0.320 (F1: 0.392); it starts at 0.328 and ends at 0.789 of the opening's width from its -x end, middle 0.559 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 13.5 mm; to its -x end: 21.0 mm
+film level: control (b7186's json: strip 41 of 140): the same (41 of 140); 0.4 s
+   the opening: 144 columns, x -32.75 to +38.75 mm (72.0 mm); the upper row seen: 140 columns, x -32.75 to +36.75 mm; the strip seen: 41 columns, x +4.75 to +25.75 mm (21.5 mm end to end)
+   the strip's columns over the opening's: 41 of 144 = 0.285 (F1: 0.392); it starts at 0.521 and ends at 0.819 of the opening's width from its -x end, middle 0.670 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 13.0 mm; to its -x end: 37.5 mm
+film seat: control (b7186's json: strip 44 of 140): the same (44 of 140); 0.3 s
+   the opening: 144 columns, x -32.75 to +38.75 mm (72.0 mm); the upper row seen: 140 columns, x -32.75 to +36.75 mm; the strip seen: 44 columns, x +4.25 to +25.75 mm (22.0 mm end to end)
+   the strip's columns over the opening's: 44 of 144 = 0.306 (F1: 0.392); it starts at 0.514 and ends at 0.819 of the opening's width from its -x end, middle 0.667 (F1: 0.494 to 0.886, middle 0.690, from its end far from the cigar); from the strip's last column to the opening's +x end: 13.0 mm; to its -x end: 37.0 mm
