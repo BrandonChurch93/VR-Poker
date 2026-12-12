@@ -1,0 +1,67 @@
+mostpx_words.txt -- the words, the dated forecast and the bound of the ONE start of the lead's B7028 (1) and (2).
+Written Dec 12 after the clock read 8:11:58 AM MT by Vince's head's second builder. Pushed before the drawer's file, the wrapper's file
+and the table's file are pushed, and before any of them runs.
+
+MY MISS, FIRST. My own promise is that a words file is pushed before its tool's file is even written. The drawer's file
+/dev/shm/join1/mostpx_draw.mjs was written at 8:09 AM (clock read 8:09:31 AM after it) and changed once more at 8:10 AM, before this file
+existed. It was checked by node --check alone; it has not run and is not pushed as this is written. The wrapper's file and the table's
+file are not written as this is written.
+
+WHAT IS MADE (three files on the scratch branch, path pipeline/heads/vince/tripo/scratch/join1/):
+ mostpx_draw.mjs  most12_draw.mjs letter for letter, with NEW TEXT in four marked blocks (A, B, C, D), another stills' folder
+                  (/dev/shm/join1/mostpx_stills) and its own name in its first print line. After each still is written the page is asked,
+                  once, for a read; no draw reads it and it changes nothing of the scene (it makes one Vector3 of its own and reads).
+                  The read, from the page's own scene and the camera of the last draw that held the node vince_head:
+                  - the stick's middle line and two ends, by the posed points of the page's own toothpick mesh (after the page's own
+                    offset, turn and taper), as the test's stickOf() finds them: the middle of its points and their longest spread;
+                    the inner end is the end nearer the middle of the head's posed points (the test takes the smaller |x|);
+                  - the inner end's 13 places as the row at line 665 of tests/faces.head.vince.test.ts lays them: the end's middle
+                    and 12 on a circle about it, square to the middle line, of the radius of the stick's points within 0.5 mm of
+                    that end. The circle's two cross lines are built as the row builds them but in the page's world, not in the
+                    head's own frame, so the 12 stand at other angles round the same circle;
+                  - for each of the 13 its px in the 1280 by 720 still, and whether it is OPEN: the line from it to the camera's
+                    place meets no triangle of any mesh under vince_head but the stick (the row's rayMeets). The row sends one
+                    direction for all 13 (toward FACES_SEAT_EYE); the page's read sends each line to the page's camera's place;
+                  - for each lip the place on the middle line (every 0.5 mm from the inner end) nearest that lip's showing skin, the
+                    nearest place on that skin, the px of both and their distance in mm, as row 719's nearestTo() measures it. Which
+                    triangles are a lip's showing skin is read from the given file by the drawer in node (block A, kindsOf), by the
+                    test's seatOfTheStick() rules; the page's head mesh is held to be the file's by its points' count, its index count
+                    and a sum over its index, or the lips are NOT READ for that still.
+                  Each read is one line of /dev/shm/join1/mostpx_stills/px.jsonl.
+ mostpx.sh        most12.sh with the names changed and three lines more at its end: cmp of each still against the still of the same
+                  name in /dev/shm/join1/most12_stills (the second start's 64), and the lines of px.jsonl. KILL at 720 s as before.
+ mostpx_table.mjs reads px.jsonl alone and prints the table and the forecast lines below, each HELD or FELL. Node, no python.
+
+WHAT THE READ IS NOT. It is the page's posed points summed on the CPU (rest points plus weight times each shape's move, then the
+mesh's world matrix), not a reading of the drawn picture: it says where a place falls in the still, not which px of the still show it.
+OPEN is by lines against triangles; it does not say a px of that place is in the picture. The two cameras (close, seat) stand at one
+place (0, 1.25, 0.898), so OPEN is one answer for both views of a pose.
+
+THE FORECAST, dated Dec 12, 8:11:58 AM MT clock read before it was written. "A forecast line that falls is a stop and a mail; no second
+start" (B7028 (2)). The ONE start: bash /dev/shm/join1/mostpx.sh fifteen "<the word>", the rough tier, the placed file
+(public/assets/men/vince-head.rough.glb) and the scratch file (/dev/shm/join1/most/vince-head.rough.most.glb), 15 poses, close and seat.
+ X1  64 stills written; each the same bytes as the second start's still of the same name (cmp): 64 of 64.
+ X2  The px read after every still: 64 of 64, none in error; the page's head mesh is the file's in all 64.
+ X3  For each file and each of the 15 named poses the OPEN count of the close still is the OPEN count of the seat still: 30 of 30.
+ X4  OPEN of 13 at the seat, for the 11 tenths own00 to own10. The only numbers that exist are my sums of row 665 on the files' own
+     points: placed 0,0,0,5,9,13,13,13,13,13,13 (rows_through.print.txt line 122); scratch 10,13,13,13,13,13,13,13,13,13,13
+     (rows_cut12.print.txt line 102). The page's ring is not the file's (the page tapers the inner ring: names.ts says tipScale
+     1.05/1.80) and the page's lines go to the camera's place. So I forecast a number only where the sum is 0 or 13:
+       placed own00, own01, own02: 0 open.  placed own05 to own10: 13 open.  scratch own01 to own10: 13 open.   (19 cells)
+     Where the sum lies between (placed own03: 5, own04: 9; scratch own00: 10) I forecast no number, only: placed own03 not more
+     than placed own04. For scowl, sideEye, rest, smile no sum of OPEN exists: UNKNOWN, no forecast.
+ X5  The px at the inner end, at the seat, both files, all 15 poses (30 seat stills): the 13 places lie in a box of at most 2.0 px
+     by 2.0 px; the ring's radius read on the page lies between 1.00 and 1.85 mm; the end's middle lies in x 620 to 680, y 350 to
+     390 (a SUM of mine from the patch x 651 to 677, y 360 to 384 of my Report 417 and the stick's length; no print holds it).
+     At the close: the 13 places in a box of at most 10.0 px by 10.0 px.
+ X6  The px at the lips' place, the four faces of row 719 (rest, scowl, sideEye, smile), both files. My sums of row 719 in mm:
+       placed  (rows_through.print.txt line 122): rest up 2.34 lo 0.11; scowl up 0.76 lo 0.10; sideEye up 0.11 lo 0.08; smile up 2.22 lo 0.12
+       scratch (rows_cut12.print.txt line 102):   rest up 0.16 lo 3.40; scowl up 4.27 lo 4.16; sideEye up 0.04 lo 3.40; smile up 0.10 lo 3.49
+     (a) the page's mm is within 0.50 mm of each of these 16 numbers; (b) in each of the 8 seat stills the stick's place and the
+     lip's place are at most 2.5 px apart, for both lips. For the 11 tenths no sum of the lips' mm exists: UNKNOWN, no forecast.
+ X7  The bound: the wrapper stops the drawer by KILL at 720 s. The second start took 172 s (most15.run.print.txt line 6); I expect
+     this start to end by itself in 150 to 300 s with exit 0. Memory's low 3,000 MB or more; root after not more than 20 MB under
+     before; /dev/shm takes under 150 MB. No start under 1,640 MB free on /; stop at 1,600 MB.
+
+WHAT STAYS. No file of record changes; nothing is placed, offered or laid; the made pair is not committed; no row is reworded; rows
+665 and 719 stay NOT MET as worded; a px read here is a reading and no bar.
