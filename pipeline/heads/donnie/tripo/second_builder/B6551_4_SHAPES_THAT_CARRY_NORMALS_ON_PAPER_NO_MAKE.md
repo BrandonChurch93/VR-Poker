@@ -2673,3 +2673,32 @@ paper; nothing in his records bears on it.
   2 the forecast's bounds; 5 of .git's growth by du. None is a
   count that a record holds as another number.
 Forecasts in all: 243 cells, 66 not held, 2 not judged.
+
+## A RED I did not forecast, and a miss of mine: / free is under the floor by a fetch I did not need (5:37 PM MT)
+
+At 5:35 PM MT, looking in the join's tree /tmp/w/j3 for what
+"his row 1" is, I typed "git fetch -q origin" in it. That tree
+shares this repo's .git. No one asked for it and no read needed
+it. MEASURED:
+- the fetch wrote one pack, .git/objects/pack/pack-4511f3de...
+  .pack, 1,043,375,429 B, with its .idx of 1,435,176 B, at
+  5:36 PM MT; it made 679 new remote-tracking names and moved
+  23 (counted from .git/logs by a line of my own, NOT a
+  committed reader).
+- / free fell from 2,612 MB to 1612 MB: 388 MB UNDER the floor of
+  2,000 MB for a gate or a browser run.
+- nothing else changed: both trees' git status print nothing;
+  my tip is pushed; film ecafd11e and rough 0ede6f9a are as
+  they were; the join's tip origin/agent/whole-game-upper is
+  still 0743e0b4e (the fetch did not move it).
+What I do: no gate and no browser run while / is under 2,000
+MB (none was planned; nothing is built). Reads by file go on;
+they write records of a few thousand bytes.
+A mend I do NOT make without the lead's word, since it removes
+things under .git: set the 23 moved names back from their
+logs, remove the 679 new remote-tracking names (names in this
+clone alone; no branch on GitHub is touched) and remove that
+one pack; all of it comes back by a fetch. It would give back
+about 1,000 MB. No git gc.
+"His row 1" was not found in his README; I seek it no further:
+it is the lead's to pass.

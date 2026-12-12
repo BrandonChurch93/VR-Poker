@@ -141,3 +141,18 @@ Line 40: assert all(set(t) == {"POSITION"} for t in targets), "a head whose shap
 Tip 6b6aa731c, then this.
 Next: check of the paper's new lines. Mail 6:00 PM.
 ```
+
+## Mail to /root, 5:38 PM MT Dec 11, 146 words, sooner: a red not forecast, written before sending
+
+```
+5:38 PM MT. RED, not forecast, and a miss of mine. Forecasts: 66 of 243 cells fell.
+MISSES
+1. At 5:35 PM I typed "git fetch origin" in the join's tree, which shares my .git. No read needed it.
+2. It wrote one pack of 1,043,375,429 B. Disk fell from 2,612 to 1612 MB: 388 MB under the floor of 2,000.
+3. VK11 fell.
+Nothing else changed: trees clean, tip pushed; the join's tip still 0743e0b4e.
+WHAT I DO: no gate, no browser run under the floor (none planned). Reads by file go on.
+A MEND, ONLY ON YOUR WORD: remove that one pack and the 679 remote-tracking names it brought, set 23 back from their logs; this clone alone, nothing on GitHub; a fetch brings all back. No git gc.
+B6632: owed 5:59 PM as set; B6627 (3) answered 5:34 PM.
+Tip 482e7d051, then this.
+```
