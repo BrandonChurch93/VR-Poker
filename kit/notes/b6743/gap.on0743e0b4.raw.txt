@@ -1,0 +1,28 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the tool tests/zz_gap.test.ts untracked beside (sha256 ce54e2f0ade23920); / free 2107 MB; START 9:00:38 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_gap.test.ts > zz gap > the world's end and the drawn end of every stack a man's hand pushes, whole nights
+ZZG givers: Sal true, Vince true, Donnie true; the list: the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.)
+ZZG END seed 1987 tick 122309; over true; 31 s on the clock
+ZZG END seed 2 tick 71492; over true; 46 s on the clock
+ZZS seed 1987 Sal: stacks 91, both ends read 91; drawn by steps 89, alone 1, as the world has it 1, action never written 0; made at his hand 7; gap (drawn end less world's end, ticks) of those by steps: least 13 middle 33 most 44; of those alone: least -8 middle -8 most -8; world's end after the stamp's first tick: least 31 middle 31 most 46; of those by steps that rode, the world's end is at or before the first tick drawn riding on 21 of 89, by least 1 middle 9 most 12 ticks
+ZZS seed 1987 Vince: stacks 85, both ends read 85; drawn by steps 82, alone 2, as the world has it 1, action never written 0; made at his hand 4; gap (drawn end less world's end, ticks) of those by steps: least 20 middle 34 most 74; of those alone: least -14 middle -10 most -10; world's end after the stamp's first tick: least 31 middle 31 most 60; of those by steps that rode, the world's end is at or before the first tick drawn riding on 13 of 82, by least 2 middle 26 most 36 ticks
+ZZS seed 1987 Donnie: stacks 114, both ends read 114; drawn by steps 110, alone 0, as the world has it 4, action never written 0; made at his hand 5; gap (drawn end less world's end, ticks) of those by steps: least 13 middle 30 most 40; of those alone: none; world's end after the stamp's first tick: least 31 middle 31 most 41; of those by steps that rode, the world's end is at or before the first tick drawn riding on 0 of 110
+ZZS seed 1987 by an action not the kind's own: stacks 61, both ends read 61; drawn by steps 52, alone 3, as the world has it 6, action never written 0; made at his hand 10; gap (drawn end less world's end, ticks) of those by steps: least 20 middle 32 most 68; of those alone: least -14 middle -10 most -8; world's end after the stamp's first tick: least 31 middle 31 most 41; of those by steps that rode, the world's end is at or before the first tick drawn riding on 2 of 52, by least 26 middle 30 most 30 ticks
+ZZS seed 2 Sal: stacks 48, both ends read 48; drawn by steps 48, alone 0, as the world has it 0, action never written 0; made at his hand 0; gap (drawn end less world's end, ticks) of those by steps: least 14 middle 32 most 44; of those alone: none; world's end after the stamp's first tick: least 31 middle 31 most 40; of those by steps that rode, the world's end is at or before the first tick drawn riding on 7 of 48, by least 9 middle 11 most 12 ticks
+ZZS seed 2 Vince: stacks 38, both ends read 38; drawn by steps 38, alone 0, as the world has it 0, action never written 0; made at his hand 4; gap (drawn end less world's end, ticks) of those by steps: least 15 middle 33 most 50; of those alone: none; world's end after the stamp's first tick: least 31 middle 31 most 40; of those by steps that rode, the world's end is at or before the first tick drawn riding on 3 of 38, by least 0 middle 5 most 5 ticks
+ZZS seed 2 Donnie: stacks 60, both ends read 60; drawn by steps 58, alone 0, as the world has it 2, action never written 0; made at his hand 3; gap (drawn end less world's end, ticks) of those by steps: least 19 middle 27 most 38; of those alone: none; world's end after the stamp's first tick: least 30 middle 31 most 46; of those by steps that rode, the world's end is at or before the first tick drawn riding on 0 of 58
+ZZS seed 2 by an action not the kind's own: stacks 32, both ends read 32; drawn by steps 30, alone 0, as the world has it 2, action never written 0; made at his hand 2; gap (drawn end less world's end, ticks) of those by steps: least 19 middle 32 most 44; of those alone: none; world's end after the stamp's first tick: least 30 middle 31 most 46; of those by steps that rode, the world's end is at or before the first tick drawn riding on 0 of 30
+ZZS all: stacks 436, both ends read 436; drawn by steps 425, alone 3, as the world has it 8, action never written 0; made at his hand 23; gap (drawn end less world's end, ticks) of those by steps: least 13 middle 31 most 74; of those alone: least -14 middle -10 most -8; world's end after the stamp's first tick: least 30 middle 31 most 60; of those by steps that rode, the world's end is at or before the first tick drawn riding on 44 of 425, by least 0 middle 9 most 36 ticks
+
+ ✓ |unit| tests/zz_gap.test.ts (1 test) 45511ms
+     ✓ the world's end and the drawn end of every stack a man's hand pushes, whole nights  45510ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:00:39
+   Duration  48.26s (transform 2.12s, setup 0ms, import 2.55s, tests 45.51s, environment 0ms)
+
+exit 0 seconds 49 END 9:01:27 PM / free 2107 MB
+after: status 0
