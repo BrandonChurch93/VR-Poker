@@ -3400,3 +3400,23 @@ stop and mail. No start either way. A read by file calls no bar MET; nothing is 
 SO: no drawn case of steps 10 and 11 is found in my prints, and by the sums above none is expected while a top up
 is squeezed beside a payment. The line of the list stays as it is: found by sum, not mended, no drawn case named.
 A read by file calls no bar MET. Nothing is taken off the list.
+
+### 45.30 (B7133 (1)): FORECAST before a read BY FILE, no start: Vince's top up of seed 3 on 0743e0b4
+THE LINE OF THE LIST: "in Vince's top up before his ante of seed 3 his pad points are inside the 600 mm edge and under
+the top there on 12 ticks, 28,628 to 28,639 (6, 77 and 26 of 229 points; 3.7, 15.0 and 12.3 mm under at the deepest, all
+in the rail's ring), and between the built table's skins on 8 of them ... his drawn wrist 85.4 to 114.5 mm over the
+felt's top".
+THE READ, three parts, as for Donnie (45.22, 45.25, 45.29), from the print n.0743e0b4.s3.Vince.txt and my other
+prints, the clip's file and the built table's two files. No start.
+FORECAST, written before any of it:
+(a) prints that hold the words "drawn vince.action.top-up-his-money.1 step": 5 to 25 files.
+(b) on 0743e0b4 seed 3 the top up before his ante is drawn for 24 or 28 ticks, steps 0 to 5 or 6 of his clip,
+    and the 12 ticks 28,628 to 28,639 are three whole steps of it. 8 in 10.
+(c) a rise of the hand of 3.7, 15.0 and 12.3 mm on those three steps (the list's depths, under 16 mm at the
+    most) would leave 0 points under the top, and with it no wrist step of the top up goes over 60 mm. 6 in 10.
+(d) eyes, by sum, tick 28,632, the same skins and the same lean box as 45.25: the seat's own eye sees 0 to 6 of
+    the listed places, and I cannot say which end before the sum: nearly all listed places lie between the
+    skins (75 of 77 by the list); the few others may lie in the open over the rail's shoulder, where the seat's
+    eye looks down on them. NOT in that sum, said here this time: Vince's own hands, arms and body, the other
+    men, the chairs, the things on the table.
+IF a line falls I stop there and mail. A read by file calls no bar MET; nothing is taken off the list.
