@@ -734,3 +734,36 @@ process, root read first.
   Donnie's top-up of seed 3 is on tick 86,254 by an older print of older code).
 - Seconds: 140 (bound 220; 1.3 ms a tick by starts (1) and (2), the night about 102,000 ticks by an older
   print). Least available 6,500 MB or more. Root within 5 MB.
+
+### 24.7 Start (3), what it gave (MEASURED; kit/notes/b6759/wrists60.seed3.out.txt, 54 lines)
+Commit 993a2475a6cac9b76fc90ac0adf4c8357927b463, changes 0, one process, START 11:32:30 PM, END 11:34:49 PM,
+exit 1, 139 s by the wall (forecast 140, bound 220), least available 6,987 MB, root 1,866 MB before and after.
+Vitest: "Test Files 1 failed (1)", "Tests 1 failed | 5 skipped (6)": the row of seed 3 is RED, at
+"ticks with a wrist over 60 mm: expected [ ...(7) ] to deeply equal []". Last tick 101,814.
+- HELD: red, 1 failed and 5 skipped; Vince R 116.4 mm at tick 28,656 and 72.7 mm at tick 28,660; no OVER line
+  before 28,656; 7 OVER lines (I said 2 to 10); seconds.
+- NOT READ by this print: whether the five of Donnie's lie within 130 ticks after a top-up of his (the print
+  holds no top-up; an older print of older code has his on tick 86,254, which is after them).
+- The seven OVER lines:
+    Vince R 116.4 mm, tick 28,656, ante, a cut: vince.action.push-a-bet.2 step 1 -> step 2
+    Vince R 72.7 mm, tick 28,660, ante, a cut: vince.action.push-a-bet.2 step 2 -> step 3
+    Donnie R 66.4 mm, tick 85,932, raise, a cut: donnie.action.raise.1 step 0 -> step 1
+    Donnie R 66.3 mm, tick 85,936, raise, a cut: step 1 -> 2
+    Donnie R 66.3 mm, tick 85,940, raise, a cut: step 2 -> 3
+    Donnie R 66.2 mm, tick 85,944, raise, a cut: step 3 -> 4
+    Donnie R 66.2 mm, tick 85,948, raise, a cut: step 4 -> 5
+- Donnie's five are even steps, 66.2 to 66.4 mm, on the first five steps of his raise, from its first step:
+  not the one-tick jump of a stamp come late, by their shape. What lies beside that raise (a top-up, a held
+  payment): NOT READ.
+- The longest of the other two wrists: Vince L 59.1 mm, Donnie L 59.2 mm.
+
+### 24.8 Start (4): tests/men.wrists60 -t "seed 1987" on 993a2475. FORECAST
+Command: `NO_COLOR=1 timeout 220 npx vitest run tests/men.wrists60.test.ts -t "seed 1987"`, changes 0, one
+process, root read first.
+- RED: 1 failed, 5 skipped of 6. Last tick 122,309.
+- An OVER line of Vince R at tick 68,345, 70 to 76 mm (the men's row has 73.5 mm there).
+- An OVER line of Donnie R at tick 38,901, over 100 mm (weak; the first draw with his call's stamp of 38,900).
+- An OVER line of Vince R at tick 93,712 (weak; the first draw with his call's stamp of 93,711).
+- OVER lines in all: 3 to 14 (weak). None before tick 38,868, his first top-up of the night.
+- Seconds: 168 (122,309 ticks at 1.3 ms and 9 s around them; bound 220). Least available 6,500 MB or more.
+  Root within 5 MB.

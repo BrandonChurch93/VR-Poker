@@ -1,0 +1,54 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0; / free 1866 MB; START 11:32:30 PM; available 7452 MB
+COMMAND NO_COLOR=1 npx vitest run tests/men.wrists60.test.ts -t "seed 3 read"
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 3 read with the list, rough files: no tick over the bar
+MEASURED seed 3, list read (THE LIST READ (772 items, from public/audio/manifest.json on): last tick 101814; the longest step of Vince L 59.1 mm (seed 3 tick 100708, show his cards: vince.action.show-his-cards.1 step 1 -> vince.action.show-his-cards.1 step 2); Vince R 116.4 mm (seed 3 tick 28656, ante, a cut: vince.action.push-a-bet.2 step 1 -> vince.action.push-a-bet.2 step 2); Donnie L 59.2 mm (seed 3 tick 16184, show his cards: donnie.action.show-his-cards.2 step 10 -> donnie.action.show-his-cards.2 step 11); Donnie R 66.4 mm (seed 3 tick 85932, raise, a cut: donnie.action.raise.1 step 0 -> donnie.action.raise.1 step 1)
+OVER Vince R 116.4 mm, seed 3 tick 28656, ante, a cut: vince.action.push-a-bet.2 step 1 -> vince.action.push-a-bet.2 step 2
+OVER Vince R 72.7 mm, seed 3 tick 28660, ante, a cut: vince.action.push-a-bet.2 step 2 -> vince.action.push-a-bet.2 step 3
+OVER Donnie R 66.4 mm, seed 3 tick 85932, raise, a cut: donnie.action.raise.1 step 0 -> donnie.action.raise.1 step 1
+OVER Donnie R 66.3 mm, seed 3 tick 85936, raise, a cut: donnie.action.raise.1 step 1 -> donnie.action.raise.1 step 2
+OVER Donnie R 66.3 mm, seed 3 tick 85940, raise, a cut: donnie.action.raise.1 step 2 -> donnie.action.raise.1 step 3
+OVER Donnie R 66.2 mm, seed 3 tick 85944, raise, a cut: donnie.action.raise.1 step 3 -> donnie.action.raise.1 step 4
+OVER Donnie R 66.2 mm, seed 3 tick 85948, raise, a cut: donnie.action.raise.1 step 4 -> donnie.action.raise.1 step 5
+
+ ❯ |unit| tests/men.wrists60.test.ts (6 tests | 1 failed | 5 skipped) 135079ms
+     ↓ the band: a quarter of a degree a step through a going-over's most steps, a degree and a half a step after
+     ↓ no pace is read from the step on which the band is twice the most the faces' reader turns the shoulders
+     ↓ the head takes what the shoulders leave: the look's whole turn is the reader's
+     ↓ the night of seed 2 read with the list, rough files: no tick over the bar
+     ↓ the night of seed 1987 read with the list, rough files: no tick over the bar
+     × the night of seed 3 read with the list, rough files: no tick over the bar 135077ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/men.wrists60.test.ts > Vince's and Donnie's wrists go no further than 60 mm in one tick of a whole night (B2092 (2)) > the night of seed 3 read with the list, rough files: no tick over the bar
+AssertionError: ticks with a wrist over 60 mm: expected [ …(7) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "Vince R 116.4 mm, seed 3 tick 28656, ante, a cut: vince.action.push-a-bet.2 step 1 -> vince.action.push-a-bet.2 step 2",
++   "Vince R 72.7 mm, seed 3 tick 28660, ante, a cut: vince.action.push-a-bet.2 step 2 -> vince.action.push-a-bet.2 step 3",
++   "Donnie R 66.4 mm, seed 3 tick 85932, raise, a cut: donnie.action.raise.1 step 0 -> donnie.action.raise.1 step 1",
++   "Donnie R 66.3 mm, seed 3 tick 85936, raise, a cut: donnie.action.raise.1 step 1 -> donnie.action.raise.1 step 2",
++   "Donnie R 66.3 mm, seed 3 tick 85940, raise, a cut: donnie.action.raise.1 step 2 -> donnie.action.raise.1 step 3",
++   "Donnie R 66.2 mm, seed 3 tick 85944, raise, a cut: donnie.action.raise.1 step 3 -> donnie.action.raise.1 step 4",
++   "Donnie R 66.2 mm, seed 3 tick 85948, raise, a cut: donnie.action.raise.1 step 4 -> donnie.action.raise.1 step 5",
++ ]
+
+ ❯ tests/men.wrists60.test.ts:149:58
+
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 5 skipped (6)
+   Start at  06:32:31
+   Duration  137.62s (transform 1.84s, setup 0ms, import 2.37s, tests 135.08s, environment 0ms)
+
+exit 1 seconds 139; / free 1866 MB; END 11:34:49 PM; least available 6987 MB
