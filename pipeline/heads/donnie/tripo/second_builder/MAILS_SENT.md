@@ -692,3 +692,5 @@ Film ecafd11e, further off, then mean off: rows scaled 351,693, 4.723; left out 
 Rough 0ede6f9a: 318,406, 5.665; 182,089, 7.046; 361,115, 5.796; 178,685, 4.036.
 Why: NOT READ. Nothing MET. Items 198-199.
 Next: forecast NT pushed, then one start: the same three parted by how many rows stand. Mail 6:14 AM.
+
+SENT 5:45 AM MT Dec 12 (the words above, 148 by wc -w).
