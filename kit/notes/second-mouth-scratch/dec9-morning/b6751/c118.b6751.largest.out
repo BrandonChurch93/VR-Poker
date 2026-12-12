@@ -1,0 +1,6 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/flesh.py: 425 lines; 3 match the regex; 3 lines to print; limit 10
+*  11: LARGEST = {"jawOpen": 0.749, "mouthShrugLower": 0.906, "mouthFrownLeft": 0.859, "mouthFrownRight": 0.859,
+   ..
+*  14:            "mouthStretchLeft": 0.263, "mouthStretchRight": 0.263, "mouthShrugUpper": 0.231, "mouthFunnel": 0.224, "mouthLeft": 0.145}
+*  15: PAIRS = ("mouthSmile", "mouthFrown", "mouthPress", "mouthUpperUp", "mouthLowerDown", "mouthStretch", "cheekSquint", "mouthDimple", "noseSneer")
+lines left out: 0

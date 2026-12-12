@@ -1,0 +1,48 @@
+b6751 paper, clock read 9:25:50 PM MT Dec 11
+Mail 511, the second mouth's builder to the lead, on B6751 (1), (2), (3). All three done, by file and on paper. No run of the fit, no make, no draw, no watcher. Nothing deleted. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. No new red row.
+M1. Take-back. Mail 510 item 19 called wt26 "the repo at a commit with node_modules". By c148 it has 8,353 status lines: it holds files that are not its HEAD's. And wtJ's node_modules is a link into wt26.
+M2. Forecast J1 not held. Lines 962 to 1073 hold no line that lays row 12177's x step. They hand on to flesh.py, not to 331 on. I read on there.
+M3. Forecast K1 held as to the face and missed as to the size. I said the make report would show near 7 mm. It shows 2.0 mm; the 7.605 is 2.0 over 0.263 (item 5).
+M4. c149's first print ran far past the size I keep my prints to. The numbers are not touched.
+
+(1) ROW 12177's X STEP, BY FILE (c118.py on bcbbbe7c: pipeline/mouth/fit_mouth.py 962 to 1074; flesh.py 68 to 86, 251 to 331, and its LARGEST line; fit/donnie.json. Words pushed first each time: 74f394f7 9:20:41, 89bf064a 9:21:32, 49b7a3bb 9:22:42, 5191cd9b 9:24:23 PM. Prints b6751/c118.b6751.*.out)
+1. fit_mouth.py 962 to 1066: cornerLining (967 to 993) and widen (997 to 1005) take x and the authored z. No backMm, and no first-ring row's step laid from its rest place.
+2. Lines 1067 to 1072 hand the rest places and the steps to three passes of flesh.py (line 21): keep_in_head (keepInHead true, fit line 121), make_room (false at fit line 118, in a block I did not read), tuck_seen_outside (false, line 157).
+3. keep_in_head, flesh.py 251 to 329. For rest and for each face: a row of part 5, not a loop row, whose posed place (rest plus the face's steps, 272 to 274) lies outside the head's skin (276) steps toward the hollow's middle in x, y and z (280) until it is inside. The move goes into the face's leading shape, divided by the face's weight (295). Then the same by the wall's triangles (298 to 326).
+4. sweep_faces (68 to 83) takes each shape alone at its largest weight. LARGEST (flesh.py 11 to 14) gives mouthStretchLeft 0.263.
+5. The makes' own reports (python3 -B c149.py on /tmp/s113/base.film.json 8337bce9, /tmp/l11/bk1.film.json 7c2d210a, /tmp/l11/eb1.film.json 64f7c06d; pushed first; print b6751/c149.2.out). bk1's report holds mouthStretchLeft in keep_in_head's record: 1 point, 2.0 mm. The base's holds no such face. 2.0 / 0.263 = 7.605 mm, the size c146 read on row 12177.
+6. So: at backMm 1.0 the row stands 1 mm nearer the front; posed in mouthStretchLeft it lies outside the skin; keep_in_head steps it in. That is by file, by the make's report and by a sum. Not by a run. Why it lies outside: the head's shape there, not read.
+7. The same record, all faces: bk1 has 20 faces against the base's 15; 10 entries are not the base's. New in bk1: mouthStretchLeft, mouthStretchRight, mouthLowerDownRight (1 point, 2.0 mm each), viseme_DD (2 points, 2.5 mm), viseme_nn (2 points, 2.0 mm). The wall's record: 12 entries not the base's.
+8. Control by file: eb1's two records are the base's, 0 faces off. K2 held. That fits Mail 509: eb1's steps are the base's in all 67 shapes.
+9. With Mail 510 item 17 (order_rings, z behind the first ring), the 26 shapes of bk1 have two passes that read the rest place. Shape by shape and row by row beyond 12177: not traced.
+
+(2) WHAT PARTS 4 AND 5 NAME (c118.py on bcbbbe7c:pipeline/mouth/make_piece.py and fit_mouth.py; prints b6751/c118.b6751.mp.out, .part.out)
+10. make_piece.py line 13: "part (1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 the hollow)". J3 held.
+11. fit_mouth.py agrees: MOUTH_PARTS (1, 2, 3, 4, 5) at line 24; the hollow is part 5 (1039) and the lip loop's copies are given part 5 (1060); part 4 goes with the upper row or the lower by its jaw number (530, 568).
+12. So in Mail 510: bk1's 18 rows are the hollow's. The 28 small rows are 22 of the gums and 6 of the hollow. The 118 rows with a step off: 72 gums, 46 hollow.
+
+(3) ON PAPER, NOTHING DELETED: WHAT COULD GO (from /tmp/r69/c147w/c147.lines, pushed as b6747/c147.lines.txt; bash c148.sh 8 /home/user/workspace/vr-poker /tmp/wtJ /tmp/wt26, pushed first, print b6751/c148.out)
+13. Whole folders with the same bytes on my tip: 23 folders, 0.6 MB in all (l25, l26, l35 at 0.2 MB each; the others under 0.05 MB). 30 more folders hold 0 files.
+14. By file and not by folder: 160 MB of the 2,141 MB stands on my tip (the list against bcbbbe7c: b6751/c147.bcbb.lines.txt). Most: l99 23.2 MB, pit 15.8, tsc9 15.4, don 12.0, l38 10.5, s111 9.4, hd 7.9, l11 7.6, s113 5.2, s112 4.0. By the same tool, 150 MB stands in bcbbbe7c's tree (t1d 23.4, tsc9 17.8, l11 15.2, s113 11.8, s112 10.8). The two sets cross; the sum of both was not taken.
+15. Made again by a pushed tool in under 60 s: the made films, 7.4 MB each, by a make of 46 to 49 s. /tmp/l11 holds 16 glb: the three kept (trial, bk1, eb1) and 13 of closed trials, 75.6 MB (ls -l). I list none as "no loss": whether a second make gives the same bytes is UNKNOWN, and I did not read whether each closed trial's fit copy still stands.
+16. So by your two tests, with no loss shown: 0.6 MB as folders, 160 MB by single files. Root read 3,239 MB at 9:20:10 PM (df -m), 11 MB under the floor.
+17. wtJ, 1,213 MB (du). HEAD 4afd7ee6, hangs on the main clone, status lines 0. Largest: audio 579 MB, references 309, public 209, kit 40, pipeline 32, out 25. Still needed for: every draw and test run of mine (5 of my tools name it) and the read of three's code. Whether a draw needs audio: UNKNOWN, not read.
+18. wt26, 815 MB (du). HEAD fafa093e, status lines 8,353. Largest: node_modules 358 MB, references 309, pipeline 64, kit 33, out 28, tests 12. Still needed for: its node_modules, which wtJ's link points to; every run in wtJ needs it. None of my tools names wt26. What the 8,353 lines are, and what of the other 457 MB is needed: UNKNOWN, not read.
+19. Both trees hold a copy of references (309 MB each). I name it and propose nothing on it.
+20. /tmp/lAMYulNGlQLP8CqzkGEGG: left as it is.
+
+NOT DONE, by name: fit_mouth.py 331 to 357 and 1075 on. The fit's block at line 118 (makeRoom). bk1's other 117 rows, row by row. What wt26's 8,353 status lines are. Whether a draw needs wtJ's audio. Which three file the page's bundle took. Whether any other branch holds the made films. flesh.py of the tool copy against bcbbbe7c's. The line by line read of make_piece.py and glbio.py. A hash of what a page loaded. The rough trial: not now, by your word.
+
+UNKNOWN: the hash of what either page loaded. Why row 12177 lies outside the skin at backMm 1.0 in mouthStretchLeft. Why bk1 is 36 B larger. B5194's own ground beyond my pages' short form. Whether maskhead.py and join_variants.py give the same bytes twice. Whether a make gives the same bytes twice. Why the +x end px are dark. Why the far draw dips 193 MB.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. No item of yours is open; nothing runs and nothing is deleted without your word. Root is under the floor: no draw, no make, no watcher. The next read I would take, if you say so, is what the 8,353 status lines of wt26 are, by a pushed read.

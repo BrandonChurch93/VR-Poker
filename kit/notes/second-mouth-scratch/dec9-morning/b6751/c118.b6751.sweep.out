@@ -1,0 +1,21 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/flesh.py: 425 lines; 0 match the regex; 19 lines to print; limit 24
+   68: def sweep_faces(names, fit, driven=True):
+   69:     """The faces bar 4 is counted on: rest, each shape alone at its largest weight, the pairs, the fit's whole faces.
+   70:     driven=False gives the shapes the game does not drive instead, each at 1.0."""
+   71:     if not driven:
+   72:         return {nm: {nm: 1.0} for nm in names if nm in NOT_DRIVEN}
+   73:     faces = {"rest": {}}
+   74:     for nm in names:
+   75:         if nm not in NOT_DRIVEN:
+   76:             faces[nm] = {nm: LARGEST.get(nm, 1.0)}
+   77:     for base in PAIRS:
+   78:         if base + "Left" in names and base + "Right" in names:
+   79:             wgt = LARGEST.get(base + "Left", 1.0)
+   80:             faces[base + " both"] = {base + "Left": wgt, base + "Right": wgt}
+   81:     for nm, f in fit.get("faces", {}).items():
+   82:         faces["face " + nm] = f
+   83:     return faces
+   84: 
+   85: 
+   86: def flesh_mask(P, soft, pts):
+lines left out: 0
