@@ -3142,3 +3142,25 @@ against his records: the reader and the record are his; the
 (not sought further). I change nothing: the rest skin's
 normals are not mine to change, and the tool is his.
 Forecasts in all: 268 cells, 68 not held, 2 not judged.
+
+## The 466, set beside the records (5:57 PM MT): a miss of mine, sought after writing and not before
+
+In the block above I wrote the 466 and the 1,109 "by a line of
+my own" and said of his records only "not sought further". My
+own lesson is to seek first. Sought now:
+- MY record of Dec 10 holds both: points_with_a_normal_of_
+  length_0_by_files_standing_film.json (my committed reader
+  points_with_a_normal_of_length_0_by_files.py, 67b4c2fd7): on
+  ecafd11e's draw head 466 of 15,756 points with a normal of
+  length 0; 26,531 triangles; those with 1, 2 or 3 such corners
+  205, 228 and 676, in all 1,109 (sum by a tool). The same 466
+  and 1,109 as today's line. It is in NOT_MET.md and in the
+  state (5:13 AM, Dec 10): "Not mended".
+- His records (files outside second_builder/ under pipeline/
+  heads/donnie/): the digits 466 stand in 7 of his json files,
+  none by its name a count of normals (not opened); no line of
+  his md or py files speaks of a normal of length 0 (rg). So
+  as far as sought: not in his records.
+What is new today is one line only: none of the 466 is used by
+a skin triangle (18,675, those that own texels), so his
+reader's counts and mm2 do not lean on them.
