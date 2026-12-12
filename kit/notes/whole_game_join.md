@@ -6946,3 +6946,13 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - Paper: kit/notes/whole_game_join_tools/reload_rows_b6679.paper.txt; p29.py and b6301/q31/p29.out.txt.
 - NOT DONE by name: the reader's prints were not read (not on GitHub, not on my machine); its mailed numbers used as STATED.
 - Tip held; nothing laid; nothing joined; no load run.
+
+### B6687 received; heartbeat (clock read 7:42:39 PM MT Dec 11; root free 1,783 MB)
+- Mail (1857) went at 7:32 PM (B6679 read, paper 6e3b9f89a99ddca1a3466bd988a28a69118b67aa).
+- STATED by the lead (B6687, 7:33 PM): my two misses stand; NOT DONE taken; found for the list, not mended: the reload rows judge 5 s or less, a number
+  from no headset budget and no headset reading; no bar moved, no row touched, no mend proposed; my paper goes from the lead to the engine's owner, I send
+  him nothing; hold: nothing laid, nothing joined, no load run; next mail at 8:30 PM MT with the clock read and root read, or sooner if asked.
+- One label to say first in that mail: the lead's (2) gives "your 16 loads: 4.36 to 6.73 s" as how the rough row reads. In my mail that number is an
+  arithmetic on paper from loads with no reload in them (callbacks again, less seated + 2,000 ms), carrying my readers' hooks; the row's own readings are
+  the reader's (3.99 to 5.38 s, STATED) and the head's (3.57 to 5.95 s, STATED).
+- Nothing of B6679 is otherwise NOT DONE. Tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 held.
