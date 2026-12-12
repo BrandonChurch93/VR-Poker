@@ -1,0 +1,24 @@
+lining_weld_note1.txt -- dated note beside lining_weld_words.txt (981ecbb2), by /root/vince_head_second; written after the clock read
+5:12:13 PM MT, Friday December 11. Each number below was read on screen on the prints lining_weld.rough.print.txt (99e69c0f) and
+lining_weld.film.print.txt (7a62bbc8) or on the files named, before this note was written. The tool a0b0270f was pushed before its
+runs; one run a tier through the guard; exit 0, stderr 0 B each. Read only: no head file, no paint, no test, no pin changed; no draw.
+
+THE FORECAST
+ H1 HELD: within 15 mm of a row of extras.skinBehindTheLips: rough 64 of 64 (greatest 6.11 mm), film 87 of 87 (greatest 3.39 mm).
+ H2 HELD: 1 primitive on both tiers; material 0, clay_head; the file's material carries no doubleSided word and no alphaMode word.
+ H3 FELL: IN FRONT OF SEEN SKIN by the rule as worded: rough 5 triangles (LAUGH, L), 1 (LAUGH, T), 8 (T92, L), 3 (T92, T);
+    film 0 (LAUGH, L), 0 (LAUGH, T), 2 (T92, L), 2 (T92, T).
+    The rule counts seen skin anywhere behind on the ray. The NEAREST thing behind a FIRST place was seen skin at 5 places (rough,
+    T92, L) and at no place in the other seven cells of the print. How far behind the seen skin stands: NOT COUNTED.
+ H4 FELL: film at LAUGH in L: FIRST 0 triangles (0 of 609 places).
+ H5 HELD: film 10 groups (8 of two rows, 2 of three), rough 1 of two.
+ H6 HELD: film 3.604 mm (row 684, browOuterUpRight); rough 0.936 mm (row 1058, browOuterUpLeft). The rough half was no forecast: I
+    read the rough pair's 1.873 mm on seam_open2's rough print before the words were pushed.
+ H7 HELD: entries added film 11 = 154 B, rough 0.
+ H8 HELD: 0 new moves leave a list's stored least and greatest, on both tiers; every list met has them stored.
+ H9 HELD: rough 1.8 s, 97 MB; film 8.6 s, 168 MB; root's free 2,192 MB at each run's start and end by the tool's own lines.
+
+WHAT THE RULE DOES NOT SAY: the px2 printed are of each whole triangle, not of the part of it that is FIRST. A place is one of seven
+on a triangle; a triangle with no FIRST place of the seven may still be FIRST elsewhere on it: NOT COUNTED. The rows of the triangles
+CLOSE TO SEEN SKIN are not printed. "more than one part" names a triangle whose three corners are not of one part.
+THE STANDING CHECKS, read by rg and by eye, are in the mail (Report 366), file and line; none was run.
