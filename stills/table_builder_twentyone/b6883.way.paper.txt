@@ -162,3 +162,25 @@ A number out of a file's comment is STATED by that comment.
 7. STANDING
  Both faults: FOUND, NOT MENDED (B6883 (3)); no bar set. The
  trial fb4b3b9c stays closed on paper, on scratch, not offered.
+
+8. ADDED 1:50 AM, Dec 12, 2026: TWO UNKNOWNS OF 5 AND 6, READ BY FILE
+ Nothing above this line is reworded. No run.
+ a. Section 5 said: which row of tests/table.fansteps.test.ts reads
+    each bar was not read. Read now on the top (git grep -n): the
+    row at line 185 reads all of them, STEP_MOST_M at 301, 401 and
+    403, TABLE_LARGEST_UNDER_M at 432, TURN_MOST_DEGREES at 327,
+    353, 355, 449, 453 and 457, IN_HAND_M and ON_WAY_M at 378 (the
+    next row begins at 469). TURN_MOST_DEGREES is read again at 713
+    (the row at 626) and at 744 (the row at 728).
+ b. Section 6 said: Vince's and Donnie's finger bones' names were
+    not read. Read now on the top (git grep in src/scenes/donnie,
+    src/scenes/vince, src/scenes/men): the one file of those three
+    folders that names a finger bone is
+    src/scenes/men/holds.measured.json, 24 places, all of the RIGHT
+    hand (index_1_R, index_2_R, index_3_R, ring_3_R, thumb_3_R), in
+    the same form as Sal's <finger>_3_L. No file of those folders
+    names a LEFT finger bone. Whether
+    their bodies have bones named <finger>_3_L: UNKNOWN by file.
+    The print of B6877 has "7 skinned meshes, 3 skeletons" in the
+    scene (MEASURED then); in how many of the three the probe found
+    a middle_3_L was not printed: UNKNOWN.
