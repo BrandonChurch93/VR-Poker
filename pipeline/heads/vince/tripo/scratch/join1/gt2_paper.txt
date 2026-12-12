@@ -1,0 +1,36 @@
+gt2_paper.txt -- the paper of steps (1), (2) and (4) of the lead's B7206, with B7217 and B7224. By Vince's head's second builder. Clock read 2:45:21 PM MT, Dec 12, before writing. A TRIAL on my scratch; nothing placed, offered or laid; the copy, the stills and the sheet are not committed. The film file is 9,989,532 B (spare 10,468 B); it was read only. Every number below is MEASURED by a pushed tool whose print is named, unless it is marked otherwise.
+
+THE POSE BY ITS SOURCE: the game's own face code, action laugh, line C6.21, tick 60 (page tick 1260), preset hand.before-draw, 1280 x 720; the seat.
+
+FORECAST LINES THAT FELL (said first)
+ 1. Step (1), gt_words.txt (578420b1): "L1 UNLIKE … film's middle over 0 for the gums" NOT HELD (metalness 0.000 on both tiers); "L6 ALIKE" NOT HELD (the gums' depth 41.76 against 31.62). Mailed in Report 442.
+ 2. The make, gt2_words.txt (da9a677e): "the gums', tongue's, teeth's and lining's points hold one place" NOT HELD (the lining 2,046 of 2,105). Mailed in Report 443.
+ 3. The count, gt2_words.txt and its note 1 (8ee63192): "S at or under 39 of 100" NOT HELD (77.2); gums 58 or fewer NOT HELD (116); tongue and gums 36 or fewer NOT HELD (72); tongue 6 or fewer NOT HELD (12); in all 142 or fewer NOT HELD (242). The lining 42 as placed: HELD (42). C1 and C2: HELD.
+
+STEP (1), gt_read.print.txt (ef656d51), rough | film, the gums' and the tongue's points:
+ roughness 0.373 | 0.780 UNLIKE; metalness 0.000 | 0.000; base colour's texel 255, 255, 255 on both; normal picture's texel 128, 128, 255 | 128, 127, 254; stored normals against the tier's own surface at my pose, middle: gums 0.74 | 0.36 degrees, tongue 6.57 | 5.85 degrees; depth of the seen points behind the lips' line, middle: gums 41.76 | 31.62 UNLIKE, tongue 23.42 | 24.20.
+ Read there too, on no limit of mine: for each film point the nearest rough point of its part at rest lies, in the middle, 3.84 mm off (gums) and 3.77 mm off (tongue), and their stored normals stand 16.45 and 31.97 degrees apart in the middle (over 20 degrees: 471 of 1,117 and 154 of 230).
+
+STEP (2)
+ THE COPY, gt2_make.print.txt (5340288e): /dev/shm/join1/gt2/vince-head.film.r95.glb, 9,989,536 B, sha256 d6f9b006a5289fbea5d8b9d03e3254a96339466826af184c7d61339365ed2164. Roughness alone: one texel of the roughness picture (x 511, y 511) G 199 to 95, and TEXCOORD_0 of the 1,347 points of parts 3 and 4 to its middle. No point moved (B7217). Bars R1 to R7 MET: the eight other channels at the new place read with no difference; metalness 0.000; the teeth 1,263 and 1,263 and the lining 2,105 read as placed; 26,926 of 26,926 points outside parts 3 and 4 read as placed.
+ THE START, gt2_draw.print.txt (00cce456): one start, two runs, 112 s and 112 s, 224 s against the bound 620 s; before it root 2,179 MB, memory available 6,523 MB, /dev/shm 3,312 MB; memory's low 3,871 MB, root's low 2,174 MB. D1 to D5 HELD; run 1's two stills are byte for byte my lining start's placed run's.
+ THE COUNT, gt2_px.print.txt (6c2b881a), px of the opening under 32, from the seat:
+   rough as placed      79 = lining 48, gums 24, tongue and gums 5, tongue 2
+   film as placed      242 = gums 116, tongue and gums 72, lining 42, tongue 12
+   film with the copy  242 = gums 116, tongue and gums 72, lining 42, tongue 12
+ On the kinds 3, 3+4 and 4 together: rough 31 of 266 px (11.7 of 100); film as placed 200 of 259 (77.2); film with the copy 200 of 259: S = 77.2 of 100.
+ Run 1 against run 2, the seat: px that differ in a channel: 11 of 259 on those three kinds, 0 of 221 on the opening's other kinds, 0 of 921,120 outside the opening; the greatest difference in a channel 1. Close: 299 of 9,468, 2 of 7,968, 2 of 904,164; the greatest 1. Close, under 32 by kind, placed to copy: tongue 657 to 661, tongue and gums 2,638 to 2,638, gums 4,872 to 4,873, lining 1,817 to 1,817.
+
+THE LINE FOR THE CAUSE, as written before the copy's numbers: S over 60 of 100: roughness does not carry it at this pose; the cause NOT READ. The note's count: more than 155 of 259 would tell roughness is NOT the cause; here 200 of 259.
+
+WHAT I HOLD THE CAUSE TO BE
+ MEASURED, not the cause at this pose from the seat: roughness (the count does not move; 11 px move by 1). Read ALIKE in step (1) and so not tried: metalness, the base colour's texel, the normal picture's texel, each tier's stored normals against its own surface. The stored colours are the same on both tiers (openwho.print.txt, 287ecc3e: gums 115, 29, 29; tongue 144, 41, 37).
+ NOT READ: depth's share (the gums' seen points 10.14 deeper behind the lips' line on rough; the copy leaves every point as placed by the lead's word). NOT READ: the share of the two surfaces' own shapes (the 3.84 and 3.77 mm and the 16.45 and 31.97 degrees above). NOT READ: how the page lights film against rough; step (3)'s light terms were not run, since (1) read the files UNLIKE. NOT READ: that the page reads the texel the file holds where a triangle's three corners hold one place; MEASURED beside it: every px that differs at the seat lies on the gums' and tongue's kinds.
+ So: the cause of film's 242 against rough's 79 is NOT READ.
+
+THE SHEET AND ITS KEY, gt2_sheet.print.txt (aebcec49): /dev/shm/join1/gt2_sheet.png, 210,609 B, sha256 4bded0f0dec9be9262c1eec75afa3d1c2868cd0d0a5074d2b9654f4eeb488fd7, 1,768 x 568 px; no mark, no letter, no line; ground 96, 96, 96.
+ Left to right: 1 rough as placed; 2 film as placed; 3 film with the copy r95.
+ Upper row: drawn size, a cut of 320 by 240 px (x 471 to 790, y 248 to 487 of the still). Lower row: the box x 596 to 666, y 351 to 385 (71 by 35 px) at eight times, each px 8 by 8, no smoothing.
+ Stills: rough /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png (sha256 937691b1…, whole in the print); film /dev/shm/join1/gt2_stills/film_placed/ and film_r95/vince_film_seat_laugh_t60.png. It holds no approved picture. It goes to the lead alone.
+
+NOT DONE AND NOT GRANTED: no second start, no second copy, no placing, no change to the maker or its settings file, no moved point, no mend. K7 NOT RUN. Rows 665 and 719 as worded. Row 540 parked.
