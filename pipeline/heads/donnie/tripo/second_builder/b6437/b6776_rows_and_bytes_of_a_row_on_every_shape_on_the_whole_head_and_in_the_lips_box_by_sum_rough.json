@@ -1,0 +1,269 @@
+{
+ "tool": "rows_and_bytes_of_a_row_on_every_shape_in_a_box_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "headBytes": 3550244,
+ "bar": 10000000,
+ "roomUnderTheBar": 6449756,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "shapesRead": 57,
+ "shapesWithARowInTheBox": 38,
+ "aRowOnEveryShapeOnTheWholeHead": {
+  "rows": 27892,
+  "bytesAsFloatsAt14": 390488,
+  "bytesAsSignedBytesAt5": 139460,
+  "floatsGoUnderTheBar": true,
+  "signedBytesGoUnderTheBar": true
+ },
+ "aRowOnEveryShapeInTheBox": {
+  "rows": 10531,
+  "bytesAsFloatsAt14": 147434,
+  "bytesAsSignedBytesAt5": 52655,
+  "floatsGoUnderTheBar": true,
+  "signedBytesGoUnderTheBar": true
+ },
+ "theVisemesInTheBox": {
+  "rows": 5097,
+  "bytesAsFloatsAt14": 71358,
+  "bytesAsSignedBytesAt5": 25485,
+  "floatsGoUnderTheBar": true,
+  "signedBytesGoUnderTheBar": true
+ },
+ "notSummed": "the JSON words of the new accessors",
+ "byShape": {
+  "eyeBlinkLeft": {
+   "rowsOnTheWholeHead": 142,
+   "rowsInTheBox": 0
+  },
+  "eyeLookDownLeft": {
+   "rowsOnTheWholeHead": 164,
+   "rowsInTheBox": 0
+  },
+  "eyeLookInLeft": {
+   "rowsOnTheWholeHead": 122,
+   "rowsInTheBox": 0
+  },
+  "eyeLookOutLeft": {
+   "rowsOnTheWholeHead": 128,
+   "rowsInTheBox": 0
+  },
+  "eyeLookUpLeft": {
+   "rowsOnTheWholeHead": 91,
+   "rowsInTheBox": 0
+  },
+  "eyeSquintLeft": {
+   "rowsOnTheWholeHead": 131,
+   "rowsInTheBox": 0
+  },
+  "eyeWideLeft": {
+   "rowsOnTheWholeHead": 55,
+   "rowsInTheBox": 0
+  },
+  "eyeBlinkRight": {
+   "rowsOnTheWholeHead": 140,
+   "rowsInTheBox": 0
+  },
+  "eyeLookDownRight": {
+   "rowsOnTheWholeHead": 167,
+   "rowsInTheBox": 0
+  },
+  "eyeLookInRight": {
+   "rowsOnTheWholeHead": 111,
+   "rowsInTheBox": 0
+  },
+  "eyeLookOutRight": {
+   "rowsOnTheWholeHead": 120,
+   "rowsInTheBox": 0
+  },
+  "eyeLookUpRight": {
+   "rowsOnTheWholeHead": 88,
+   "rowsInTheBox": 0
+  },
+  "eyeSquintRight": {
+   "rowsOnTheWholeHead": 146,
+   "rowsInTheBox": 0
+  },
+  "eyeWideRight": {
+   "rowsOnTheWholeHead": 58,
+   "rowsInTheBox": 0
+  },
+  "jawOpen": {
+   "rowsOnTheWholeHead": 1382,
+   "rowsInTheBox": 436
+  },
+  "mouthFunnel": {
+   "rowsOnTheWholeHead": 1009,
+   "rowsInTheBox": 429
+  },
+  "mouthPucker": {
+   "rowsOnTheWholeHead": 1014,
+   "rowsInTheBox": 415
+  },
+  "mouthLeft": {
+   "rowsOnTheWholeHead": 1281,
+   "rowsInTheBox": 432
+  },
+  "mouthSmileLeft": {
+   "rowsOnTheWholeHead": 773,
+   "rowsInTheBox": 274
+  },
+  "mouthSmileRight": {
+   "rowsOnTheWholeHead": 847,
+   "rowsInTheBox": 298
+  },
+  "mouthFrownLeft": {
+   "rowsOnTheWholeHead": 342,
+   "rowsInTheBox": 194
+  },
+  "mouthFrownRight": {
+   "rowsOnTheWholeHead": 421,
+   "rowsInTheBox": 202
+  },
+  "mouthStretchLeft": {
+   "rowsOnTheWholeHead": 274,
+   "rowsInTheBox": 141
+  },
+  "mouthStretchRight": {
+   "rowsOnTheWholeHead": 301,
+   "rowsInTheBox": 131
+  },
+  "mouthRollLower": {
+   "rowsOnTheWholeHead": 172,
+   "rowsInTheBox": 167
+  },
+  "mouthRollUpper": {
+   "rowsOnTheWholeHead": 379,
+   "rowsInTheBox": 226
+  },
+  "mouthShrugLower": {
+   "rowsOnTheWholeHead": 424,
+   "rowsInTheBox": 331
+  },
+  "mouthShrugUpper": {
+   "rowsOnTheWholeHead": 381,
+   "rowsInTheBox": 188
+  },
+  "mouthPressLeft": {
+   "rowsOnTheWholeHead": 315,
+   "rowsInTheBox": 125
+  },
+  "mouthPressRight": {
+   "rowsOnTheWholeHead": 354,
+   "rowsInTheBox": 141
+  },
+  "mouthLowerDownLeft": {
+   "rowsOnTheWholeHead": 146,
+   "rowsInTheBox": 145
+  },
+  "mouthLowerDownRight": {
+   "rowsOnTheWholeHead": 165,
+   "rowsInTheBox": 164
+  },
+  "mouthUpperUpLeft": {
+   "rowsOnTheWholeHead": 543,
+   "rowsInTheBox": 197
+  },
+  "mouthUpperUpRight": {
+   "rowsOnTheWholeHead": 652,
+   "rowsInTheBox": 202
+  },
+  "browDownLeft": {
+   "rowsOnTheWholeHead": 179,
+   "rowsInTheBox": 0
+  },
+  "browDownRight": {
+   "rowsOnTheWholeHead": 177,
+   "rowsInTheBox": 0
+  },
+  "browInnerUp": {
+   "rowsOnTheWholeHead": 282,
+   "rowsInTheBox": 0
+  },
+  "browOuterUpLeft": {
+   "rowsOnTheWholeHead": 169,
+   "rowsInTheBox": 0
+  },
+  "browOuterUpRight": {
+   "rowsOnTheWholeHead": 182,
+   "rowsInTheBox": 0
+  },
+  "cheekSquintLeft": {
+   "rowsOnTheWholeHead": 563,
+   "rowsInTheBox": 56
+  },
+  "cheekSquintRight": {
+   "rowsOnTheWholeHead": 625,
+   "rowsInTheBox": 70
+  },
+  "noseSneerLeft": {
+   "rowsOnTheWholeHead": 832,
+   "rowsInTheBox": 235
+  },
+  "noseSneerRight": {
+   "rowsOnTheWholeHead": 892,
+   "rowsInTheBox": 235
+  },
+  "viseme_PP": {
+   "rowsOnTheWholeHead": 555,
+   "rowsInTheBox": 291
+  },
+  "viseme_FF": {
+   "rowsOnTheWholeHead": 589,
+   "rowsInTheBox": 273
+  },
+  "viseme_TH": {
+   "rowsOnTheWholeHead": 695,
+   "rowsInTheBox": 371
+  },
+  "viseme_DD": {
+   "rowsOnTheWholeHead": 507,
+   "rowsInTheBox": 307
+  },
+  "viseme_kk": {
+   "rowsOnTheWholeHead": 524,
+   "rowsInTheBox": 343
+  },
+  "viseme_CH": {
+   "rowsOnTheWholeHead": 1008,
+   "rowsInTheBox": 423
+  },
+  "viseme_SS": {
+   "rowsOnTheWholeHead": 869,
+   "rowsInTheBox": 384
+  },
+  "viseme_nn": {
+   "rowsOnTheWholeHead": 272,
+   "rowsInTheBox": 235
+  },
+  "viseme_RR": {
+   "rowsOnTheWholeHead": 893,
+   "rowsInTheBox": 403
+  },
+  "viseme_aa": {
+   "rowsOnTheWholeHead": 1037,
+   "rowsInTheBox": 414
+  },
+  "viseme_E": {
+   "rowsOnTheWholeHead": 954,
+   "rowsInTheBox": 400
+  },
+  "viseme_I": {
+   "rowsOnTheWholeHead": 985,
+   "rowsInTheBox": 404
+  },
+  "viseme_O": {
+   "rowsOnTheWholeHead": 1120,
+   "rowsInTheBox": 432
+  },
+  "viseme_U": {
+   "rowsOnTheWholeHead": 1145,
+   "rowsInTheBox": 417
+  }
+ }
+}

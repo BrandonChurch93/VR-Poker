@@ -1685,6 +1685,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 505 cells, 120 not held, 4 not judged.
 
+153. Added 12:01 AM MT Dec 12: MA read by sum, NO head file made (new
+  reader d6e0650c6; records b6437/b6776_rows_and_bytes_of_a_row_on_
+  every_shape_on_the_whole_head_and_in_the_lips_box_by_sum_{film,
+  rough}.json): MA1, MA2, MA3 held. Film ecafd11e NOT FITTED, room
+  under 10,000,000 B: 90,224 B. A row on every shape in the lips'
+  box: 22,749 rows, 318,486 B as floats, 113,745 B as signed bytes
+  (5 B a row STATED); neither goes under the bar. Rough 0ede6f9a:
+  10,531 rows, 147,434 B, 52,655 B. Accessor words not summed. So
+  the every-shape rows of items 141 to 151 are rows the film cannot
+  hold under its byte bar. Nothing MET.
+- Tally: 508 cells, 120 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

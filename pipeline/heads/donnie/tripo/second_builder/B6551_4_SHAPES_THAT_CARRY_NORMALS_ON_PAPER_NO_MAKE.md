@@ -7788,3 +7788,36 @@ none.
   over the room of 90,224 B as floats.
 - MA3 (a GUESS): and over it as signed bytes at 5 B a row.
 No cause supposed.
+
+### Read MA, run 12:00 AM MT Dec 12, written 12:01 AM MT
+
+MEASURED by my new reader by sum (d6e0650c6, committed before the
+run); records b6437/b6776_rows_and_bytes_of_a_row_on_every_shape_
+on_the_whole_head_and_in_the_lips_box_by_sum_{film,rough}.json.
+Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO head
+file made. The JSON words of new accessors are NOT summed; 5 B a
+signed-byte row is STATED from my z1 record. Read against his
+records: none holds these counts.
+
+A row = a skin point a shape alone at weight 1 turns by over 5
+degrees (the rule my sums use).
+
+| file, NOT FITTED | where | rows | as floats, 14 B | as signed bytes, 5 B |
+|---|---|---|---|---|
+| film ecafd11e, 9,909,776 B, room 90,224 B | whole head, 67 shapes | 84,392 | 1,181,488 | 421,960 |
+| film | lips' box (47 shapes hold a row there) | 22,749 | 318,486 | 113,745 |
+| film | the visemes in the box | 8,433 | 118,062 | 42,165 |
+| rough 0ede6f9a, 3,550,244 B | whole head, 57 shapes | 27,892 | 390,488 | 139,460 |
+| rough | lips' box (38 shapes) | 10,531 | 147,434 | 52,655 |
+| rough | the visemes in the box | 5,097 | 71,358 | 25,485 |
+
+- MA1 HELD: 1,181,488 B and 118,062 B, as my papers hold.
+- MA2 HELD: film, a row on every shape in the lips' box is 318,486
+  B as floats, over the room of 90,224 B.
+- MA3 HELD: and 113,745 B as signed bytes, over it too.
+- So by sum the row-on-every-shape reads of LC to LM (film mean
+  4.723) are of rows the film cannot hold under 10,000,000 B, as
+  floats or as signed bytes, in the lips' box alone (B6609 (2): the
+  bar holds). The 10,000,000 B bar is the film's; my list holds no
+  byte bar for the rough. Nothing MET; nothing is made.
+- Tally: 508 cells, 120 not held, 4 not judged.
