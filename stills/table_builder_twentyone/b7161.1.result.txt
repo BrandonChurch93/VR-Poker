@@ -1,0 +1,104 @@
+B7161 (1), AS GRANTED AGAIN BY B7170 (1): RESULT. A GIVEN-UP
+CARD OF DONNIE'S READ UNTIL IT IS AT REST, ON (a4)
+The table's second builder, 12:53 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the prints' own lines and by the reader;
+NOT CAST by the first table. Headset: UNKNOWN against every s,
+MB, mm and degree.
+
+MY MISSES FIRST
+ m1. The first start at 12:42 PM fell at 6 s on a name of mine
+     in the probe (b7161.1.fall.txt); no reading. Mailed 12:43.
+ m2. On seed 2 the forecast's seconds fell by one (49 s; 50 to
+     80 forecast). Written before seed 3 (b7161.1.fall2.txt,
+     016d5df1).
+ m3. In the forecast of B7150 (3) I held, NOT sure, that the
+     way is off a given-up card inside S+13. It is not: the
+     card still carries its fan's seat (fanSeat) to S+14 at
+     the least and S+17 at the most, on both seeds.
+
+WHAT RAN. The probe zz_tipnot as set right (sha256
+b6f0a9ad0b25b33882fec9839f7f37209663830dfbb9a2e59ebf24708ec4da08
+), on (a4) 0ec9a052cfa8781588d80ef19f9977a3d106770c, scratch,
+not offered. Donnie, every way of his fan in the night. Two
+starts, one at a time, none retried, none cut by its bound:
+ bash /tmp/b7161.sh 2   (bound 135 s)
+ bash /tmp/b7161.sh 3   (bound 165 s)
+ python3 b7161.1.given.py.txt <stem>
+THE WINDOW. A given-up card (it was his, is not his now, is on
+a path) is read on every tick from S-7 until its path is off
+it and on the two ticks after. "At rest": the first tick on
+which the world has no path on the card. The older lines are
+read on S-7 to S+13 as before.
+
+                               seed 2          seed 3
+ EXIT, tests                   0, 1 passed     0, 1 passed
+ start                         12:49:44 PM     12:51:19 PM
+ end                           12:50:33 PM     12:52:29 PM
+ s by the wall                 49              70
+ available MB before           7,165           7,167
+   at the least                6,584           6,680
+   after                       7,177           7,164
+ / MB free before, after       9,350, 9,346    9,346, 9,340
+ ticks drawn                   4,087           5,720
+   (on B7150, short window)    3,780           5,292
+ ways of Donnie's fan          45              63
+ given-up cards (way, card)    29              42
+   read to rest                29              42
+   CAP lines, NOT DRAWN lines  0, 0            0, 0
+ card-and-tick lines           1,077           1,560
+ OVER THE WHOLE PATH
+ the most whole turn in a      29.181          28.676
+ tick, degrees
+   at tick, card               12149, card.15  43491, card.39
+   way, tick after S           down S 12138,   down S 43481,
+                               S+11            S+10
+ lines over 30 (the file's)    0               0
+ lines over 26                 6               10
+ lines over 25.5               19              27
+ AFTER S+13 (not read before)
+ lines                         662             966
+ the most, degrees             8.846           8.846
+ lines over 26                 0               0
+ WITH THE PATH OFF (the tick it goes off and two more)
+ lines                         87              126
+ the most, degrees             0.150           0.000
+ AT REST, the tick after S
+ the first card                S+29            S+29
+ the middle                    S+32            S+33.5
+ the LAST card                 S+42            S+42
+   way, card                   down S 50965,   down S 84581,
+                               card.32         card.15
+ the last tick read            S+44            S+44
+ fanSeat still on the card to  S+14 to S+17    S+14 to S+17
+
+ The most by tick after S, seed 2 | seed 3, degrees:
+  S to S+4     25.210 to 25.824 | 25.210 to 25.936
+  S+5 to S+7   20.773 to 24.406 | 22.500 to 25.334
+  S+8  26.795 | 27.321        S+9  28.257 | 27.850
+  S+10 28.251 | 28.676        S+11 29.181 | 27.275
+  S+12 to S+19   8.846 | 8.846
+  S+20 to S+25   4.615 | 4.615
+  S+26 to S+32   1.950 down to 0.150 | 0.000
+  S+33 to S+44   0.000 | 0.000
+ So every tick over 26 is in S+8 to S+11, and after S+11 no
+ tick of a given-up card is over 8.846 on either night.
+
+ The older lines are the same as on b7150.3 to the letter
+ (diff with the G lines left out: 0 of 45 and 0 of 63 files
+ differ); a rim through a card on 0 ticks on every way of both
+ seeds. To S+13 the G lines give the numbers of B7150 again.
+
+THE FORECAST (b7161.1.forecast.txt, aac3e611)
+ Seed 2: the seconds fell (m2); every other line HELD. Seed 3:
+ every line HELD (70 s in 68 to 110 as pushed, and in 62 to 75
+ as set right).
+
+WHAT THIS DOES NOT HOLD. Any seed but 2 and 3; any man but
+Donnie; a card given up after S+13 of a way (none is taken in
+after it). The room under the file's 30 stays 0.819 degrees
+(seed 2) and 1.324 (seed 3), by these two nights only.
+
+FOUND, NOT MENDED. 0ec9a052 is not passed on. No bar or pin
+set; nothing called MET or NOT MET by me; no test of record
+written, changed, reworded or copied; no limit moved; nothing
+named, offered, joined or laid.
