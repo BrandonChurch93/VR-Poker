@@ -1,0 +1,24 @@
+B6804 words, written before any run. The second mouth's builder. Dec 11.
+The clock of this file's push is the push line's own; none is written here.
+
+ORDER, one at a time, by file alone, no draw, no make, no delete, no fetch, no src line, nothing laid:
+(1) c163.sh: the commit that holds blob 924c391a (my test tests/world.donnie.mouthpage.test.ts as it lies in /tmp/tsc9).
+(2) c118.py (pushed long ago, not changed): the row's own code, tests/world.donnie.mouthpage.test.ts at bcbbbe7c (the tree
+    c140's log names in its first line), for how its still sets the face; then the file that code calls, if it names one.
+(3) c164.py: the forecast numbers for the paper on the one draw (felt at nought against as it stands): c160's sum once
+    more, printing for the 7 px and the 19 px what each of the four cells would read by the sum. Then ten lines on paper.
+
+FORECASTS, each one in two unless said:
+ (1) P1. One or more commits under my clone's remote names bring the blob in, and one or more take it out (that is why no
+     tip holds it). P2. The oldest that brings it in stands on a name of mine (agent/mouth-inside or a scratch name).
+     If the one pass prints no line, the blob stands in a tree of a shallow end alone, and I say so.
+ (2) Q1. The code sets the face by a name and a time (the laugh, its peak) through the faces' code, not from the film file;
+     so the still's face does not hang on which film is loaded, as long as the film carries the shapes' names. Two in three.
+     Q2. The code alone does not print the weights; the 18 of c124's log stay the only printed weights. Two in three.
+     Already MEASURED in Mail 516 (c160): all 18 names of c124's weights are shapes of the trial film.
+ (3) R1. By the sum with FELT at its most, felt at nought takes the base at the +x end down by 10 Lum or more in the mean,
+     and leaves the trial at the +x end within 2 Lum (its share is 0.0015). R2. At the low end it takes both down, the
+     trial by more than the base. These are bounds (hfShadow and the lamp's level at their most), not forecasts of size.
+What none of the three can say: what the page would draw. (3) is paper for a draw that waits for the lead's word.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
