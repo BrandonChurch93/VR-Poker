@@ -1,0 +1,26 @@
+B6856 words, written before any run of c177.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+GUARD: no hash, count or name of B6856 differs from my paper.
+
+(3) WHAT IS READ, by file alone: c177.py (pushed with this file, before its run; bound 150 s by timeout).
+ The trial film's normals made ANEW from its points: each triangle's own normal summed at each of its points, made one long.
+ "Each triangle's own normal, summed" can be read two ways (by the triangle's size, or made one long first), and points
+ that share a rest place can be summed together or not. I print all four ways, each with its own CONTROL: anew from the
+ REST points against the film's stored NORMAL. The way whose control stands nearest the stored is the one I read from,
+ and I say which. If no way's control stands within 0.05 of the stored dot at the 7 px, I say the read is weak.
+ Then, at the 7 px of the +x end, the dot with the way to the felt's point: anew from the points as the nine shapes move
+ them at the still's weights; anew from mouthSmileLeft's move alone; beside 0.118 (the trial's own, by its steps) and
+ 0.582 (the base's stored). Also the stored normal turned by (anew moved - anew rest).
+
+FORECAST, before the run:
+ - the control of one way or more stands within 0.05 of 0.582 at the 7 px: 2 in 3.
+ - the nine, anew: nearer 0.118 than 0.582: 2 in 3. Within 0.10 of 0.118: 1 in 2.
+ - mouthSmileLeft alone, anew: within 0.10 of its step's alone (0.197 by c172): 2 in 3.
+ - the run ends inside 150 s: 9 in 10. My last cost forecast missed by far (1 s against 60 to 120 s); this one: 2 to 20 s.
+What it cannot say: what a step should be; anything of a look. It is a sum on a file, not a draw. It meets nothing.
+
+(4) after (3)'s mail: the read of Mail 524's (3) over row 1's whole block, tool pushed first, 150 s.
+(5) the one delete (/home/user/.npm/_cacache): only after a read by file of the draws' chain, said first. Not started.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
