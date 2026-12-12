@@ -1,0 +1,10 @@
+join1_close_paper.txt, ten lines, B6790 (2), by /root/vince_head_second after the clock read 10:26:46 PM MT Dec 11. No run. No bar; nothing MET or placed.
+1. MADE TO MEND: the film head's 87 joining triangles (a hidden skin row and a mouth_interior row); on the standing file one stands FIRST
+   BY THE WORD (within 0.5 mm of the nearest) at the seat on 0.25, 0.06, 0.19 px2 in cells (3), (4), (5), and NEAREST on 0.00 px2.
+2. CHANGES, MEASURED: 80 index entries (132 bytes, 0 added), the seven that alone stop the top light left; aim 0.00 px2 in six cells; rays
+   let through 0 in nine poses; the light's nearest back face moves on 0 rays at eight poses and on 21 rays at REST.
+3. PX: at REST the seat's and the close still are the standing stills byte for byte, 0 px differ; from the seat's eye skin stands 8.85 to
+   9.04 mm before all 19 points those rays reach (prints 739b946d, efa054fa). No other px of this file was read.
+4. NOT CLOSED BY ME as changing nothing seen: no laugh px of it was read, and the first trial file (all 87) drew 1 px otherwise inside the
+   mouth's box at each of ticks 18, 60, 70 (print 0c84c8d9). ONE POSE, ONE EYE: the laugh C6.21 at tick 60 from the seat. FORECAST, as
+   pushed in join1_draw5_paper.txt (5f926e19), not reworded: inside the box 0 to 2 px, outside 0 to 5 px. It waits for the lead's word.
