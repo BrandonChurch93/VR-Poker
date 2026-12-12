@@ -2641,3 +2641,15 @@ draw of mine.
 The copy under /dev/shm/s1/ stays where it lies.
 Not in his records. Forecasts in all: 241 cells, 65 not held, 2
 not judged.
+
+## The check of this paper's lines 2362 to 2643: FORECAST (5:34 PM MT)
+
+The tool of 700532846, not changed, on lines 2362 to 2643 against
+the b6609 records, the sums' records, the rows-kept records and
+my z2 records. Forecast:
+- VK11: 40 to 70 in 100 of the numbers read are found in a
+  record (these blocks hold many sums, bytes and line numbers
+  that no record holds).
+- VK12: of those found in none, sorted by a tool by line and
+  read by eye, none is a count that a record holds as another
+  number.
