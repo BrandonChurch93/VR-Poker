@@ -1,8 +1,9 @@
 # B7081 (1) and (3): python reads of the committed body files and a reckoning of the trial's carry. Reads only; no body file written.
 import sys, time, numpy as np
-MODE = sys.argv[1]
+_M = sys.argv[1]
 sys.argv = [sys.argv[0], 'lib']
 exec(open('/dev/shm/b7062/t/r.b7062.py').read().split("\nif MODE == 'i':")[0].replace('K7062 ', 'K7081 '))
+MODE = _M  # mended 10:27 AM: the library's head had overwritten the mode, so the first run made mode 3 where mode 1 was asked
 T0 = time.time()
 a = mesh(COM + 'sal-body.rough.glb', 'sal_body')
 P = a['pos']; n = len(P); D = a['d']; col = a['col']
@@ -31,7 +32,8 @@ else:
     D0 = D.copy(); D0[cap] = 0
     still = np.abs(D0).max(axis=1) == 0
     R1, R2 = 0.020, 0.050
-    gate = still & dark(col) & (P[:, 1] >= 0.80) & (P[:, 2] >= 0.06) & (np.abs(P[:, 0]) <= 0.34)
+    tdark = (col[:, 0] < 0.30) & (col[:, 1] < 0.22)  # mended 10:27 AM: the trial's own gate (both under), where the first run had either under
+    gate = still & tdark & (P[:, 1] >= 0.80) & (P[:, 2] >= 0.06) & (np.abs(P[:, 0]) <= 0.34)
     sideOf = np.where(P[:, 0] >= 0, 1, -1)
     cl = {1: P[LW] + D0[LW], -1: P[RW] + D0[RW]}
     dist = np.full(n, np.inf)
@@ -68,7 +70,7 @@ else:
             kk = 'two carried points on two sides of the middle line' if sideOf[i] != sideOf[j] else 'two carried points on one side with two weights'
         else:
             s_ = j if car[i] else i
-            why = 'light' if not dark(col[s_:s_ + 1])[0] else 'moved by a rule above' if not still[s_] else 'outside the box of the carry' if not gate[s_] else '50 mm or more from the turned wing'
+            why = 'not dark by the trial\'s gate' if not tdark[s_] else 'moved by a rule above' if not still[s_] else 'outside the box of the carry' if not gate[s_] else '50 mm or more from the turned wing'
             kk = 'a carried point and a still one (%s)' % why
         kinds[kk] = kinds.get(kk, 0) + 1
         lines.append((ratio[q], '%.3fx [%d-%d] rest %s mm; x %s and %s mm; weights %.2f and %.2f; from the turned wing %s and %s mm' % (ratio[q], i, j, f2(1000 * rest[q]), f2(1000 * P[i, 0]), f2(1000 * P[j, 0]), w[i], w[j], f2(1000 * dist[i]) if np.isfinite(dist[i]) else 'n/a', f2(1000 * dist[j]) if np.isfinite(dist[j]) else 'n/a')))

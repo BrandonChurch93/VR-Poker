@@ -1,0 +1,24 @@
+K7081 3 THE TRIAL'S CARRY AGAIN, in python (the bake printed 150 carried, 99 whole, the most 55.47 mm; the read 1,619 active, 17 over, 3.976x at 4804-4805): whole 105
+K7081 3 as the trial has it (a weight and a side for each point): carried 158 points (most 55.47 mm); edges active 1619, over 1.5x 17, worst 3.976x (sal_body[4804-4805] rest 3.00 mm, full 11.93 mm)
+K7081 3 THE 17 BY WHAT MAKES THEM: a carried point and a still one (50 mm or more from the turned wing): 6; two carried points on one side with two weights: 11
+K7081 3   3.976x [4807-4810] rest 3.00 mm; x 29.21 and 29.10 mm; weights 0.58 and 0.71; from the turned wing 33.39 and 30.62 mm
+K7081 3   3.976x [4804-4805] rest 3.00 mm; x 29.21 and 29.10 mm; weights 0.58 and 0.71; from the turned wing 33.39 and 30.62 mm
+K7081 3   3.837x [4990-4993] rest 3.00 mm; x -29.11 and -29.21 mm; weights 0.76 and 0.64; from the turned wing 29.49 and 32.24 mm
+K7081 3   3.837x [4987-4988] rest 3.00 mm; x -29.11 and -29.21 mm; weights 0.76 and 0.64; from the turned wing 29.49 and 32.24 mm
+K7081 3   2.814x [4808-4809] rest 3.00 mm; x 53.41 and 53.24 mm; weights 0.82 and 0.92; from the turned wing 28.05 and 25.06 mm
+K7081 3   2.543x [4991-4992] rest 3.00 mm; x -53.24 and -53.41 mm; weights 0.95 and 0.87; from the turned wing 23.88 and 26.87 mm
+K7081 3   1.775x [4746-4747] rest 52.94 mm; x 77.44 and 127.48 mm; weights 1.00 and 0.00; from the turned wing 15.95 and 49.10 mm
+K7081 3   1.758x [4936-4937] rest 40.71 mm; x -136.67 and -101.57 mm; weights 0.00 and 1.00; from the turned wing 50.93 and 10.97 mm
+K7081 3   1.754x [4929-4930] rest 53.40 mm; x -128.04 and -77.45 mm; weights 0.01 and 1.00; from the turned wing 48.29 and 14.81 mm
+K7081 3   1.731x [4866-4867] rest 53.53 mm; x -53.41 and -106.27 mm; weights 0.87 and 0.03; from the turned wing 26.87 and 47.13 mm
+K7081 3   1.727x [4752-4753] rest 40.98 mm; x 101.56 and 138.88 mm; weights 1.00 and 0.00; from the turned wing 11.68 and 51.92 mm
+K7081 3   1.694x [4684-4685] rest 53.76 mm; x 106.50 and 53.41 mm; weights 0.01 and 0.82; from the turned wing 47.89 and 28.05 mm
+K7081 3   1.606x [4860-4863] rest 61.73 mm; x -89.91 and -29.21 mm; weights 0.00 and 0.64; from the turned wing 61.34 and 32.24 mm
+K7081 3   1.543x [4680-4681] rest 61.98 mm; x 90.16 and 29.21 mm; weights 0.00 and 0.58; from the turned wing 64.26 and 33.39 mm
+K7081 3   1.524x [4937-4943] rest 60.71 mm; x -101.57 and -135.67 mm; weights 1.00 and 0.00; from the turned wing 10.97 and 64.24 mm
+K7081 3   1.524x [4752-4758] rest 60.20 mm; x 101.56 and 136.44 mm; weights 1.00 and 0.00; from the turned wing 11.68 and 63.44 mm
+K7081 3   1.506x [4697-4702] rest 52.77 mm; x 101.80 and 125.67 mm; weights 1.00 and 0.02; from the turned wing 13.69 and 47.76 mm
+K7081 3 CHANGE A: each joined piece takes one side (its larger share); the weight stays each point's own [125 pieces]: carried 158 points (most 55.47 mm); edges active 1619, over 1.5x 17, worst 3.976x (sal_body[4804-4805] rest 3.00 mm, full 11.93 mm)
+K7081 3 CHANGE B: each joined piece turns whole, one side and one weight, those of its point nearest the wing [125 pieces]: carried 245 points (most 221.93 mm); edges active 1778, over 1.5x 0, worst 1.070x (sal_body[6429-6430] rest 4.11 mm, full 4.40 mm)
+K7081 3 CHANGE C: each joined piece turns whole, one side and one weight, that of its point farthest from the wing (none if a point of it lies outside the carry) [117 pieces]: carried 129 points (most 55.47 mm); edges active 1540, over 1.5x 0, worst 1.070x (sal_body[6429-6430] rest 4.11 mm, full 4.40 mm)
+K7081 lib SECONDS 0.2

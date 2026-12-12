@@ -16,3 +16,8 @@ FORECAST:
 - of the 17: the four worst (3.976x twice, 3.837x twice) join two carried points on two sides of the middle line (6 in 10); the others are two weights on one edge, or a carried point beside a still one.
 - (A): fewer than 17 over, not 0. (B) and (C): 0 over 1.5x, worst 1.070x (the wings' own edge), because a piece turned whole stretches no edge of its own and no edge joins two pieces. (B) carries 150 to 300 points; (C) fewer than 150.
 - what python cannot say: where the wing's point lies against the vest after any of them, and how any of them is drawn. Those need a bake and a read, not asked here.
+
+## ADDED 10:27 AM MT, before the second run: a slip, and the reader mended in two lines
+- SLIP: the first run (10:26 AM, asked as mode 1) made mode 3: the library's head overwrote the mode. So (3)'s read was made before (1)'s, against the lead's order. Both had been said above before it ran; it wrote no file. Its print is kept (prints/b7081/first-run.mode3-by-slip.txt).
+- By my own bar its lines are not said: python carried 158 points (105 whole) where the bake printed 150 (99). Cause by file: my python gate took a point as dark with red OR green under the line; the trial's script asks both. The edges came out as the read's (1,619; 17; 3.976x at 4804-4805) all the same.
+- Mended: the mode kept; the gate made the trial's own. Now mode 1, then mode 3 again, one at a time, the same bounds and the same forecast. One more forecast line: with the gate mended the carry gives 150 and 99.
