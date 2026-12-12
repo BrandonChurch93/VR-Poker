@@ -1,0 +1,19 @@
+c12_b7091.py | b6803/out/d/print.json: plan null; w6 entries []; cells at frame 46, c3: ['f46_c3_seat_l20']; keys of such a cell that name a face left out: []; a read of these px at frame 46, c3: False
+c12_b7091.py | b6889/out/print.json: plan [{"frame": 20, "cell": "c1_seat", "px": [[472, 535]], "parts": [], "tris": [], "readtris": [1545, 3988, 1553, 3995, 4055]}]; w6 entries [('f20_c1_seat', [[472, 535]])]; cells at frame 46, c3: []; keys of such a cell that name a face left out: []; a read of these px at frame 46, c3: False
+(X1) HELD | forecast: the two named prints hold no read at frame 46, c3 of these px: 0 of 2 | came: 0 of 2
+c12_b7091.py | b6837's stills at frame 46, c3 (/dev/shm/mi/b6837/draw, unpushed): plain 1080x1080 sha f36f01080fceefe5; nopart5 1080x1080 sha f1ffb775397ad5a7; nopart2 1080x1080 sha 4ad7412dd912b091; notri8765 1080x1080 sha a1b3b1f489d6757c; notri8772 1080x1080 sha c2acf8e8441f32c5; notri11358 1080x1080 sha 3c02df5cea3524e6; back 1080x1080 sha f36f01080fceefe5
+c12_b7091.py | C8's plain's sha256 begins f36f01080fceefe5
+(X2) HELD | forecast: b6837's plain still is C8's plain (f36f01080fceefe5); its back still has the plain's bytes | came: the plain f36f01080fceefe5, C8's f36f01080fceefe5, the same True; the back the same as the plain True
+c12_b7091.py |   nopart5: px of the whole still not the plain's 189, in x 497 to 576, y 527 to 562; greatest step 93 of 255
+c12_b7091.py |   nopart2: px of the whole still not the plain's 2, in x 528 to 554, y 556 to 568; greatest step 48 of 255
+c12_b7091.py |   notri8765: px of the whole still not the plain's 1, in x 497 to 497, y 527 to 527; greatest step 15 of 255
+c12_b7091.py |   notri8772: px of the whole still not the plain's 1, in x 502 to 502, y 562 to 562; greatest step 20 of 255
+c12_b7091.py |   notri11358: px of the whole still not the plain's 1, in x 528 to 528, y 556 to 556; greatest step 48 of 255
+c12_b7091.py |   back: px of the whole still not the plain's 0
+c12_b7091.py | px (497, 527): plain [70, 41, 33]; nopart5 [85, 51, 42]; nopart2 [70, 41, 33]; notri8765 [85, 51, 42]; notri8772 [70, 41, 33]; notri11358 [70, 41, 33]; back [70, 41, 33]
+c12_b7091.py |   its 8 neighbours, px not the plain's of 9 (the px and the 8): nopart5 1; nopart2 0; notri8765 1; notri8772 0; notri11358 0; back 0
+c12_b7091.py | px (528, 556): plain [177, 135, 104]; nopart5 [177, 135, 104]; nopart2 [129, 88, 73]; notri8765 [177, 135, 104]; notri8772 [177, 135, 104]; notri11358 [129, 88, 73]; back [177, 135, 104]
+c12_b7091.py |   its 8 neighbours, px not the plain's of 9 (the px and the 8): nopart5 0; nopart2 1; notri8765 0; notri8772 0; notri11358 1; back 0
+(X3) HELD | forecast: with face 8765 left out px (497, 527) is not the plain's colour, and with face 11358 left out px (528, 556) is not the plain's: 2 of 2 | came: 2 of 2: (497, 527) plain [70, 41, 33] -> [85, 51, 42]; (528, 556) plain [177, 135, 104] -> [129, 88, 73]
+(X4) HELD | forecast: with face 8765 left out px (528, 556) is the plain's, with face 11358 left out px (497, 527) is the plain's: 2 of 2 | came: 2 of 2
+(X0) HELD | forecast: exit 0 in under 60 s; root the same before and after | came: 0.9 s by this tool's clock to this line; root 1970 MB before, 1970 MB after; the exit is in out/c12.exit
