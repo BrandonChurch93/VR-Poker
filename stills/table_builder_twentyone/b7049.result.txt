@@ -1,0 +1,91 @@
+B7049 (1): THE CARDS NOT HIS, READ: TWO STARTS AND THE SPLIT
+The table's second builder, 9:18 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, with the command; NOT CAST by the
+first table. Headset: UNKNOWN against every number. Seed 2, rough
+tier, the list read, Donnie, all 45 ways of his fan. A scratch
+trial: not offered, not laid. No test of record run, written or
+changed; no bar set; nothing is called MET or NOT MET. Faults
+are FOUND, NOT MENDED.
+
+THE TWO STARTS (bash /tmp/b7043.2.sh top, then a290; the probe
+zz_tipnot sha256 42a06b97...a93ef8 as pushed at f128e639)
+ the top 0743e0b4: 9:13:46 to 9:14:34 AM, 48 s, bound 75 s, exit
+  0, 1 passed; available column 7,187 MB before, 6,663 MB at the
+  least, 7,167 MB after.
+ (a2) at 90 mm 0e336246: 9:15:16 to 9:16:04 AM, 48 s, exit 0, 1
+  passed; available column 7,170 MB before, 6,613 MB at the
+  least, 7,169 MB after.
+ Free on /: 9,554 MB before the first, 9,547 MB after the second.
+ 45 ways and 45 files a tree. Home 7a5b884d after each, 0
+ changes, 0 zz.
+
+THE CHECK HOLDS ON BOTH TREES: each of the 45 new way prints
+less its ZZP O lines is the old print of 7:34 / 7:36 AM byte for
+byte (grep -v '^ZZP O ' and cmp: 0 of 45 differ a tree). 319
+ZZP O lines a tree; 53,664 bytes more a tree.
+
+WHAT A CARD NOT HIS IS, IN THESE CROSSINGS (python3 b7049.2.
+split.py.txt <the top's new files> <(a2)'s new files>, print
+b7049.2.split.out.txt)
+                                   the top    (a2) 90 mm
+ crossings, one of his fan on its  245        47
+  way with one not his
+ the cards not his in them (way,   23 on 9    14 on 7
+  card)                            ways       ways
+ was his by its seat history       245        47
+  given up, ticks before the       0 to 5     0 to 6
+  crossing
+ never his in its last 3 changes   0          0
+ its middle, mm high               818.3 to   825.5 to
+                                   877.2      877.2
+ its middle, mm from his left      55.5 to    54.8 to
+  hold                             181.7      191.0
+ So every one is a card he gave up on the way's own first tick
+ or just before it, still drawn by his hand, 71 to 135 mm above
+ the 742 to 747 mm at which his cards lie in the row. The
+ world's word for it is "table" or "air" from the tick he gives
+ it up; the word is not where it is drawn.
+
+THE SPLIT (d = his card's middle from the other card's middle
+plane along that card's thin axis, signed toward the world's
+up; my choice for a print, no bar)
+                                   the top    (a2) 90 mm
+ OVER, d over +10 mm               41         10
+ THROUGH ITS MIDDLE, within 10 mm  158        37
+ UNDER, d under -10 mm             46         0
+ deepest crossing in each, mm      13.241,    11.078,
+                                   30.622,    13.168,
+                                   23.256     none
+ WHAT THE SPLIT DOES NOT SAY: the other card stands more upright
+ than flat in 189 of the top's 245 and in 27 of (a2)'s 47 (its
+ thin axis' y under 0.7071). Against an upright card "over" and
+ "under" by d are its two sides, not above and below. By plain
+ height, his card's middle less the other's:
+  higher by over 10 mm             6          33
+  within 10 mm                     76         9
+  lower by over 10 mm              163        5
+  (the top -40.0 to +13.4 mm; (a2) -12.3 to +63.5 mm)
+
+FORECAST AGAINST READING (the forecast at d97b951d)
+ INSIDE: 48 s and 48 s in 46 to 60; the least 6,663 and 6,613 MB
+  in 6,400 to 6,700; exit 0; 45 ways; the check; every card not
+  his was his, given up at most 60 ticks before, in 100 of 100;
+  never his 0; (a2) under 0 in 0 to 6; a card "in the air" 818.3
+  to 867.1 mm high in 745 to 950.
+ FELL:
+  1. The prints' size: 0.05 MB more where I wrote 0.2 to 0.6
+     (written and pushed before the second start, f6d83518).
+  2. The top's split: over 41 where I wrote 150 to 245; through
+     its middle 158 where I wrote 0 to 60; under 46 where I
+     wrote 0 to 40.
+  3. (a2)'s split: over 10 where I wrote 35 to 47; through its
+     middle 37 where I wrote 0 to 8.
+  4. A card "on the table": 825.5 to 877.2 mm high where I wrote
+     735 to 760. I took the world's word for a place.
+
+MY READING, NOT A MEASURE: the meeting is among cards that leave
+his hand together, those of his fan going down to the row and
+those he gives up on the same tick. On the top his cards pass
+mostly lower than the cards given up; on (a2) the bow carries
+them mostly higher, and the crossings are fewer.
+One seed. Donnie alone.
