@@ -1,0 +1,62 @@
+most_draw_words.txt -- words, forecast and bound of the ONE start of stills of the lead's B6980 (2), written and pushed before the drawer
+and its wrapper exist. /root/vince_head_second. Clock read before this file was written: 6:16:47 AM MT, Dec 12.
+
+WHAT IS DRAWN. ONE start, one node process, one page at a time, four cells in this order:
+  1 film, the placed pair's film file    (the clone's public/assets/men/vince-head.film.glb)
+  2 film, the scratch pair's film file   (/dev/shm/join1/most/vince-head.film.most.glb; most_make.print.txt)
+  3 rough, the placed pair's rough file  (the clone's public/assets/men/vince-head.rough.glb)
+  4 rough, the scratch pair's rough file (/dev/shm/join1/most/vince-head.rough.most.glb)
+Each file is given to the page by the drawer's own road (--head: the page's request for vince-head.<tier>.glb is answered with the file's
+bytes). The export /tmp/vh/tip, man Vince, seed 1987, preset hand.before-draw, 1280 x 720, the cameras of the earlier draws word for word:
+close=0,1.25,0.898,-0.827,1.26,0,13.3 and seat=0,1.25,0.898,-0.859,1.23,0,70. Stills to /dev/shm/join1/most_stills (a folder outside every tree).
+In each cell: two control stills at the seat (below), then the 15 poses at close, then the 15 poses at the seat: 32 stills a cell, 128 in all,
+of which 120 are the order's.
+
+THE 15 POSES, each named by its source (B6648 (1)):
+  own00 .. own10   the table OWN of rows_cut12.py lines 25-26 (the laugh's rise as my sums hold it) times 0.0, 0.1, .. 1.0
+  rest, scowl, sideEye   pipeline/heads/vince/presets.json, "faces"
+  smile                  pipeline/heads/vince/presets.json, "more"
+The drawer reads the tables from those files at its start (/dev/shm/join1/rows_cut12.py, as pushed on my scratch branch, and the clone's
+pipeline/heads/vince/presets.json); it does not carry them typed.
+
+HOW A POSE IS LAID, AND ITS LIMIT. MEASURED in the export's drawer pipeline/mouth/proofb29f.mjs: it lays only what the game's own face code
+lays (rest, smile, the laugh at a tick, a spoken line); it cannot lay a tenth of a rise, FACES.scowl or FACES.sideEye. So the new drawer (a copy
+of proofb29f.mjs kept outside the trees, importing the export's tools/lib/page.mjs) lays each pose itself: the man is left idle as proofb29f.mjs
+leaves him for "rest"; in the page's own draw call, just before the scene with the node vince_head is drawn, every mesh under vince_head that
+carries named shapes gets the pose's weight for each of its names and 0 for every other name, and the node toothpick is put at
+  the file's own place of the node + OWN_POSE.Vince.offsetM (-0.007636, -0.000299, -0.004902; src/faces/names.ts) + sum over the pose of weight x rideM,
+rideM read from the given file's own node (extras.rideM): the game's own sum (rideOf in src/faces/names.ts, called by applyFace in src/faces/head.ts).
+LIMITS, said here before any still: (i) it is a BENCH pose, not the game's face code: no easing, no blink, no noise of the game's is in it;
+(ii) the eyeballs are not turned by the bench: they stand as the game's idle look lays them, in every pose, also where the pose names eyeLook
+shapes (rest, sideEye); (iii) the page's own inner taper of the stick (OWN_POSE.Vince.taperInner) is laid by the page at load on whichever file
+it is given, as in the game; (iv) the stills are of this export's page under this preset and say nothing of another light or another seat.
+
+THE TWO CONTROL STILLS OF EACH CELL (seat): "gameRest": the game's own idle rest, no bench pose laid. "benchOfGameRest": the bench lays the
+weights that were read from the head at gameRest (unrounded) and the stick by the sum above.
+
+FORECAST, written before the drawer exists (each is said HELD or NOT HELD from the print; none is a bar of the head):
+  D1  the start ends by itself inside the bound with 128 stills written, none missing, no still's error in the log.
+  D2  in each of the four cells benchOfGameRest has the same bytes as gameRest. Where it has not, the print says by how many bytes the files
+      differ in size, and the cell's stills are said to be bench stills that the control did not carry.
+  D3  in each cell, at gameRest, the stick's place by the sum above (with the weights read from the head) stands within 0.001 mm of the place
+      the game's own code gave it.
+  D4  after every posed still, read back from the page's scene: every weight of the largest shape mesh under the node head is the pose's
+      within 0.000001, and the stick's place is the sum's within 0.000001 m.
+  D5  memory's low while it runs is 3,000 MB free or more; root's free MB after is not more than 20 MB under before; /dev/shm takes under 250 MB.
+  D6  after: the clone's status 0 lines and its HEAD as before; the export's lights.ts the same blob; the four given files the same sha256 as
+      before the start; no browser left; the copies of the approved pictures and their link gone.
+  D7  (a forecast of time, no bar) from the file times of the earlier draws' stills (M_laugh, S_film: a close still 33 to 34 s, a seat still
+      42 to 48 s): about 86 minutes.
+
+BOUND. The drawer is stopped from outside by timeout at 6,600 s (110 minutes). No start under 1,640 MB free on root; the wrapper refuses it;
+stop at 1,600 MB. Nothing runs beside it: the wrapper refuses beside another run or a python. Before the start the scratch is emptied
+(/tmp/vh/w, /tmp/playwright*, /tmp/.org.chromium*, /dev/shm/vh_w) and the free memory and disk are printed. The browser's scratch is /dev/shm/vh_w.
+A still that throws is written to the log with its cell, view and pose and the drawer goes on to the next; three in a row end the cell.
+If the start falls with no still at all, that is a start with no reading: I mail the lead and start nothing again without his word.
+
+BEFORE THE START, NO DRAW: the drawer's text is read by `node --check` (the node's own reading of a file's syntax; nothing is run, no page is
+opened), as my python tools are read by the compile check before their push.
+
+WHAT IS NOT DONE BY THIS START: no test's row is run; no file of record is read for writing or changed; nothing is placed, offered or laid;
+no approved picture is in any still's folder or commit (the copies the export's page needs lie under /dev/shm/vh_appr_t11 by texel11_appr.sh
+begin and are deleted by its end). The strip, the sheet and the six lines of B6980 (3)(4) are made after it, by python, from these stills.
