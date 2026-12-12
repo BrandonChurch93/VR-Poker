@@ -1,0 +1,22 @@
+join1_next_three_paper_note2.txt -- A DATED NOTE beside join1_next_three_paper.txt (which is not reworded). Clock read 12:33:19 AM
+MT, Dec 12, 2026, before writing. By /root/vince_head_second. On the lead's B6851 (3) and (4). Nothing is made, offered or laid.
+ONE LINE OF ITS OWN, ON NO NOT MET LIST: pick_width_row.json and pick_width_row.py stand in the tree as a WITHDRAWN CHECK. The lead's
+words (B6851 (3), STATED by the lead as read by him at 12:18 AM MT in kit/PROGRESS.md on main; I did not read main): "the stick's
+bar of 3.82 mm read the lit share alone and is withdrawn by the lead (B3779): two readers put the copy's whole stick at 0.053 to
+0.058 of the mouth's width." By my trace (Report 391): their last commit is 1d35f489 of Dec 8, which names the lead's B3730 (4);
+no file under tests/, no package.json line and no tracked build step names either file (git grep at 85a2bb58). Nothing is made for it.
+FOUND, NOT MENDED (B6851 (4)); the range is a reading and no bar. By sum (words 036c5c34, tool 01b4c376, print 90f9e83b):
+ - The two places: the two ends of the lips' rim as row 540 of the head's test takes them (the rim row of greatest x, his left, and
+   of least x, his right). Film: rows 6425 and 5681 of a rim of 196 rows. Rough: rows 6865 and 1712 of a rim of 38 rows.
+ - The stick at the middle of its length: 6.000 mm on both files.
+ - Between those two rows, across: film 94.22 mm as the file lies, 96.48 mm at the page's rest, 132.57 mm at the laugh of tick 60;
+   rough 89.87, 92.10, 131.24 mm. The stick over them: film 0.0637, 0.0622, 0.0453; rough 0.0668, 0.0651, 0.0457.
+ - Over the kept log's eight widths (row 540's own run of Dec 10): film laugh 0.0452, rest 0.0636, scowl 0.0601, sideEye 0.0601;
+   rough laugh 0.0457, rest 0.0668, scowl 0.0630, sideEye 0.0630.
+ - Beside 0.053 to 0.058: none of the eight inside. The laugh UNDER by 0.007 to 0.008; rest, scowl and sideEye OVER by 0.002 to
+   0.009. Which face of the copy the two readers read is UNKNOWN to me.
+A CORRECTION of line3_stick.print.txt (commit a9c6aaa2) and of my mails that copied it: its heading says of the kept log "its rest
+cell is the page's rest". That is not borne out. The log's rest widths (94.27 and 89.81 mm) lie within 0.06 mm of the file as it
+lies with no shape (94.22 and 89.87 mm) and 2.21 and 2.29 mm under the width with the shapes of the page's rest still (96.48 and
+92.10 mm). What face the row's rest cell holds I have not read; whether the window of 7.00 to 9.28 mm, which rough rest sets at its
+low end, is the same at the page's rest is UNKNOWN.
