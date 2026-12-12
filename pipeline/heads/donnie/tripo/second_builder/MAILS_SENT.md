@@ -439,3 +439,16 @@ Where the frown pair's rows add 15+ further off (2,311 frames, b6437/b6776_shape
 So found line (b) does not say more rows would take them away. Why: NOT READ. Nothing MET. One page items 134 to 136.
 Next, running: how many fall on the 46 low-triangle points. Mail 11:31 PM.
 SENT 11:06 PM MT Dec 11 (the words above, 144 by wc -w).
+
+## Mail of 11:26 PM MT Dec 11 (146 words; NOT YET SENT)
+
+Clock 11:26 PM MT. Disk / 3034 MB. Tip 0ae787f09. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 114 of 477; 4 not judged. New: LQ2, LA2, LB3, LC3, LD2. Wrong word 66 mended, not mailed.
+Found by sum on paper, read against his records (none holds these); heads NOT FITTED; not his reader.
+Mean off, degrees, over every frame's moved lips'-box points: no rows; the scratch's nine; a row on every shape:
+Film ecafd11e (b6437/b6776_mean_off...film...json): 12.33; 10.88; 4.72.
+Rough 0ede6f9a (b6437/b6776_mean_off...rough...json): 14.26; 12.51; 5.67.
+Points further off, film, each shape alone with its row (b6437/b6776_each_shape_alone...json): weight 1: 0; weight 0.5: 229.
+Two shapes together at weight 1 (b6437/b6776_two_shapes_together...json): 17,514, in 913 of 2,211 twos.
+Why: NOT READ. Nothing MET. One page items 137 to 142.
+Next: which frames hold the greatest mean off with every-shape rows, by file. Mail 11:51 PM.
