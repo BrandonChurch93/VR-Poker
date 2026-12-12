@@ -1,0 +1,64 @@
+join1_next_three_paper.txt -- Vince's head: THE THREE LINES OF MY NOT MET LIST I RANK FIRST by what the seat's eye would gain against
+cost (the lead's B6835 (2)). Written 11:38 PM MT, Dec 11, 2026 (clock read 11:37:35 PM before writing), by /root/vince_head_second.
+A PAPER BY FILE: no make, no draw, no bar made, moved or reworded. Nothing is offered, placed or laid. No word here is a look.
+A make or a draw named here is NOT made: each needs the lead's word.
+
+WHERE THE NUMBERS ARE READ: my table of Dec 10, 8:45 AM (/tmp/vh/excess/not_met_table.print.txt, blob
+0f63e9692baf2c46d44b02f35e693c3942a8a633, an object of my clone), read whole tonight before this paper. It is a day old: its film
+numbers are of 85a2bb58's film file (the same standing pair as tonight); nothing in it is read again tonight. Its seat measures are of
+two kinds: COUNT (px counted in a still) and SUM (mm times 0.465 px a mm on film, 0.470 on rough; the scale rests on a width STATED by
+reader z2). The draw's cost is MEASURED tonight (join1_draw7.print.txt: one page run of six stills, 268 s, memory's low 4,444 MB).
+
+HOW I RANK: the seat's measure in px (a COUNT before a SUM), over the cost of the make and of what could break. Lines with no seat
+measure in my hands are not ranked (named at the foot).
+
+FIRST. LINE 3: the stick beside F2's in its four cells, as the seat sees them (row 540). Bar: its length outside the lips within 0.06
+of F2's share.
+   Standing (the table): film laugh 0.377 (F2 0.305), rest 0.478 (0.415): out in 2 of 4. Rough laugh 0.386, rest 0.515, sideEye 0.503
+   (0.431): out in 3 of 4. FROM THE SEAT, a SUM: longer than F2's share by 4.4 px (film laugh), 2.8 px (film rest), 5.0, 4.3 and 3.2 px
+   (rough). It is the greatest seat measure of any line of the table.
+   THE MAKE I WOULD TRY: on copies of the film and the rough file, the toothpick's own mesh alone (60 rows, 116 triangles on film by
+   tonight's prints): the rows of its OUTER end drawn back along the stick's own middle line by one length, the same on both files; no
+   skin row, no index entry, no weight touched; the positions written in place.
+   FORECAST: (a) a length between 3.7 and 7.0 mm brings row 540 inside its bar in all 4 film cells and all 4 rough cells (by the
+   table's own px and shares: the cell furthest out, rough rest, needs 3.7 mm; film scowl, the cell nearest the other side, bears
+   about 7 mm); I would try 4.0 mm. (b) From the seat the stick ends 1.9 px shorter at 4.0 mm. (c) Lines 1, 2, 4, 5, 13 and P2 read
+   as they stand (they are of the inner end and the hold). (d) Each file keeps its length to the byte: film 9,989,532 B, spare 10,468 B
+   untouched. (e) The record of line 7 (scene.men.holds) names another head file after any make; it is the joiner's.
+   COST, forecast: the make under 5 s, peak under 300 MB, root 0 MB (two files, about 14 MB, on /dev/shm). The read of row 540 by a
+   sum of mine under 30 s, under 600 MB. A draw to count it in a still: 268 s, as MEASURED tonight.
+   WHAT STANDS AGAINST IT: the table says the ten toothpick rows are parked by the lead's B5851 (3); the game's toothpick place is
+   UNKNOWN to me; (a) rests on a SUM, and how row 540 takes its share (of what length) is not read yet.
+
+SECOND. LINE 1: the toothpick's inner end hidden from the seat as the laugh rises (row 665). Bar: 0 of 13 places open at every tenth.
+   Standing (the table): film 3, 6, 9, 13, 13, 13 open at 0.5 to 1.0 of the rise; rough 5, 9, 13, 13, 13, 13, 13, 13 at 0.3 to 1.0.
+   FROM THE SEAT, a SUM: the end is 3.6 mm across = 1.7 px; NOT COUNTED in a still.
+   THE MAKE I WOULD TRY: the same mesh, the rows of its INNER end drawn back along the middle line (toward the lips), the length to be
+   found by a sum first: the least that leaves 0 of 13 places open at every tenth on both files.
+   FORECAST: (a) the length found lies between 2 and 8 mm; (b) lines 4 and P2 (the stick in the lower jaw's skin, 1.94 and 2.56 mm on
+   film) read less deep or as they stand, never deeper; (c) line 13 (the stick within 1.0 mm of the upper row at every pose) is the
+   one that could break: UNKNOWN until summed; (d) the files keep their length to the byte.
+   COST, forecast: as the first; one make can carry both ends.
+   WHAT STANDS AGAINST IT: parked with the ten rows (B5851 (3)); smaller at the seat than line 3 by the sums.
+
+THIRD. LINE 9: row A, on rough one side of the band over 90 degrees at the laugh (167.0 between triangles 4022 and 4023); film green.
+   FROM THE SEAT, a COUNT (one of the two lines with a count): the seat's stills of the placed rough against the make "rough fold
+   point": rest 6 px differ, laugh 13, spoken 5.
+   THE MAKE: it exists, unplaced ("rough fold point"); nothing new is to be made.
+   FORECAST: none new; its own bars read as they were read: A9 (c) NOT MET (10 against no more than 6, at the close rest).
+   COST: no make; a draw 268 s if a fresh still is asked.
+   WHAT STANDS AGAINST IT: A9 (c) stays NOT MET and no bar is reworded; the lead's B6780 says the standing rough stays as it stands and
+   no mend is asked. I rank it; I ask for nothing on it.
+
+WEIGHED AND SET BELOW THE THREE
+   LINE 8 (film: stored normals under the lower lip, 25 of 81 over 20 degrees): the greatest COUNT of the table (film rest 66 px differ,
+   laugh 56), and the make exists; but on sheet m514 two readers, blind, named no difference in any row (STATED by the clerk's
+   readers), and the make is closed by B5901 (1).
+   P1 (film: 27 of 134 points over the rim; SUM 7.6 px of area, 0.61 px high): the fold trial on it is closed NOT MET (H1) and form C is closed.
+   LINES 2, 4, 5, P2: under 1.5 px each by the sums, or not seen on a face the page reaches.
+NOT RANKED, no seat measure in my hands: lines 7, 10, 11, 12, 13, 14, 16, 17, 19 to 25, E3, G1 to G4, H1, A9 (c).
+The NOT MET list stands unchanged. K7 NOT RUN.
+
+NEXT, BY FILE ONLY (the read the first line needs; no make): how row 540 of tests/faces.head.vince.test.ts takes the stick's length
+outside the lips and F2's share (read as text, not run); then, by a pushed sum on the standing files, the stick's middle line, its
+outer end's rows, and the length of drawing back that brings each of the eight cells inside the bar.
