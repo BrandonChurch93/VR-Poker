@@ -3970,3 +3970,26 @@ blink.json. Forecast:
 - VK27: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 3712 to 3958: the read (6:26 PM MT). VK26, VK27 held
+
+Tool of 700532846, not changed, run once; forecast at 08286e557
+before the run; record b6437/b6635_check_of_the_4_papers_
+lines_3712_to_3958_against_the_records_they_name.json, 126
+records. A check of my own paper; his record was among the
+records, and no number of these lines stands against it.
+- VK26 held: 345 numbers read, 247 found in a record (71.6 in
+  100), 98 in none.
+- VK27 held: the 98 (81 different), listed by the tool by line
+  and read by eye: the checks' own counts and shares said
+  again; line, commit and file names; tallies (267, 281, 252,
+  302, 305); the disk; forecasts' bounds; the lead's 679; the
+  areas said again; the bar; the sums and subtractions of
+  bytes and rows by lines of my own (287 to 31,655; 5,927 to
+  13,145); ten of the shares in the visemes' table (51.4 to
+  86.7, laid by a line of my own from two records' cells); the
+  two files' chunks read by a line of my own (3,442; 3,416;
+  52,424; 44,028; 9,857,324; 9,901,352); z1's 1,770, STATED
+  from an older record. None stands as a count where a record
+  holds another number.
+Forecasts in all: 307 cells, 72 not held, 3 not judged.

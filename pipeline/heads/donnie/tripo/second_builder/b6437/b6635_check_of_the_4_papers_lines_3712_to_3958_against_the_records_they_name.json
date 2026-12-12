@@ -1,0 +1,504 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "pipeline/heads/donnie/tripo/second_builder/B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 3712,
+ "toLine": 3958,
+ "records": 126,
+ "leaves": 1900,
+ "least": 100.0,
+ "numbersRead": 345,
+ "foundInARecord": 247,
+ "foundInNone": 98,
+ "notFound": [
+  {
+   "line": 3713,
+   "number": "3521",
+   "text": "## The check of this paper's lines 3521 to 3711: FORECAST (6:16 PM MT)"
+  },
+  {
+   "line": 3715,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, run ONCE, on lines 3521 to"
+  },
+  {
+   "line": 3715,
+   "number": "3521",
+   "text": "The tool of 700532846, not changed, run ONCE, on lines 3521 to"
+  },
+  {
+   "line": 3716,
+   "number": "3711",
+   "text": "3711 against: the b6635, b6632 and b6609 json records with every"
+  },
+  {
+   "line": 3727,
+   "number": "3521",
+   "text": "## The check of lines 3521 to 3711: the read (6:17 PM MT). VK24 FELL; VK25 held"
+  },
+  {
+   "line": 3729,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed, run once; forecast at 1223308f0"
+  },
+  {
+   "line": 3734,
+   "number": "42.3",
+   "text": "- VK24 FELL: 208 numbers read, 88 found in a record (42.3 in"
+  },
+  {
+   "line": 3740,
+   "number": "91.8",
+   "text": "again (178, 194, 91.8, 76.3, 217, 186, 85.7, 68.5, 71.4,"
+  },
+  {
+   "line": 3740,
+   "number": "217",
+   "text": "again (178, 194, 91.8, 76.3, 217, 186, 85.7, 68.5, 71.4,"
+  },
+  {
+   "line": 3740,
+   "number": "85.7",
+   "text": "again (178, 194, 91.8, 76.3, 217, 186, 85.7, 68.5, 71.4,"
+  },
+  {
+   "line": 3740,
+   "number": "68.5",
+   "text": "again (178, 194, 91.8, 76.3, 217, 186, 85.7, 68.5, 71.4,"
+  },
+  {
+   "line": 3741,
+   "number": "76.5",
+   "text": "76.5, 51.7, 50.9, 77.6); line, commit and file names (3355,"
+  },
+  {
+   "line": 3741,
+   "number": "50.9",
+   "text": "76.5, 51.7, 50.9, 77.6); line, commit and file names (3355,"
+  },
+  {
+   "line": 3741,
+   "number": "77.6",
+   "text": "76.5, 51.7, 50.9, 77.6); line, commit and file names (3355,"
+  },
+  {
+   "line": 3741,
+   "number": "3355",
+   "text": "76.5, 51.7, 50.9, 77.6); line, commit and file names (3355,"
+  },
+  {
+   "line": 3742,
+   "number": "3078",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "3354",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "2644",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "2868",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "2869",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "3077",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "2362",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "2643",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "3156",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3742,
+   "number": "486",
+   "text": "3078, 3354, 2644, 2868, 2869, 3077, 2362, 2643, 3156, 486,"
+  },
+  {
+   "line": 3743,
+   "number": "700532846",
+   "text": "700532846, 308599574, 13409779); tallies and the disk (267,"
+  },
+  {
+   "line": 3743,
+   "number": "308599574",
+   "text": "700532846, 308599574, 13409779); tallies and the disk (267,"
+  },
+  {
+   "line": 3743,
+   "number": "13409779",
+   "text": "700532846, 308599574, 13409779); tallies and the disk (267,"
+  },
+  {
+   "line": 3743,
+   "number": "267",
+   "text": "700532846, 308599574, 13409779); tallies and the disk (267,"
+  },
+  {
+   "line": 3744,
+   "number": "281",
+   "text": "281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds"
+  },
+  {
+   "line": 3744,
+   "number": "252",
+   "text": "281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds"
+  },
+  {
+   "line": 3744,
+   "number": "1612",
+   "text": "281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds"
+  },
+  {
+   "line": 3744,
+   "number": "2,094",
+   "text": "281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds"
+  },
+  {
+   "line": 3744,
+   "number": "2037",
+   "text": "281, 243, 252, 297, 1612, 2,094, 2037); forecasts' bounds"
+  },
+  {
+   "line": 3745,
+   "number": "500",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3745,
+   "number": "450",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3745,
+   "number": "680",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3745,
+   "number": "530",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3745,
+   "number": "400",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3745,
+   "number": "1,500",
+   "text": "(500, 650, 730, 450, 680, 530, 400, 1,500); the points with"
+  },
+  {
+   "line": 3747,
+   "number": "679",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3747,
+   "number": "208.8",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3747,
+   "number": "4,202.2",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3747,
+   "number": "246.9",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3747,
+   "number": "222",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3747,
+   "number": "812",
+   "text": "679; the areas said again (208.8, 4,202.2, 246.9, 222, 812,"
+  },
+  {
+   "line": 3748,
+   "number": "10,000,000",
+   "text": "373, 231); the bar (10,000,000); and sums and subtractions"
+  },
+  {
+   "line": 3750,
+   "number": "287",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "1,949",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "9,604",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "3,430",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "8,433",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "118,062",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "42,165",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3750,
+   "number": "33,176",
+   "text": "287, 1,949; 9,604, 3,430, 8,433, 118,062, 42,165; 33,176,"
+  },
+  {
+   "line": 3751,
+   "number": "75,282",
+   "text": "75,282, 615, 165,638, 31,655). None stands as a count where"
+  },
+  {
+   "line": 3751,
+   "number": "615",
+   "text": "75,282, 615, 165,638, 31,655). None stands as a count where"
+  },
+  {
+   "line": 3751,
+   "number": "165,638",
+   "text": "75,282, 615, 165,638, 31,655). None stands as a count where"
+  },
+  {
+   "line": 3751,
+   "number": "31,655",
+   "text": "75,282, 615, 165,638, 31,655). None stands as a count where"
+  },
+  {
+   "line": 3753,
+   "number": "91.8",
+   "text": "- Run 1's 178 of 194 (91.8) and run 2's 187 at 6:10 PM have no"
+  },
+  {
+   "line": 3802,
+   "number": "51.4",
+   "text": "| viseme_FF | 799 | 237 | 99.1 | 461; 51.4 | 1,281 | 0 | 5.0 |"
+  },
+  {
+   "line": 3803,
+   "number": "63.9",
+   "text": "| viseme_TH | 799 | 364 | 152.4 | 570; 63.9 | 1,619 | 0 | 5.0 |"
+  },
+  {
+   "line": 3804,
+   "number": "48.3",
+   "text": "| viseme_DD | 799 | 202 | 133.9 | 418; 48.3 | 1,180 | 0 | 5.0 |"
+  },
+  {
+   "line": 3805,
+   "number": "68.2",
+   "text": "| viseme_kk | 797 | 330 | 131.9 | 484; 68.2 | 1,205 | 0 | 5.0 |"
+  },
+  {
+   "line": 3806,
+   "number": "85.6",
+   "text": "| viseme_CH | 799 | 629 | 158.8 | 735; 85.6 | 2,338 | 0 | 5.0 |"
+  },
+  {
+   "line": 3809,
+   "number": "77.8",
+   "text": "| viseme_RR | 799 | 542 | 150.9 | 697; 77.8 | 2,102 | 0 | 5.0 |"
+  },
+  {
+   "line": 3811,
+   "number": "70.5",
+   "text": "| viseme_E | 799 | 484 | 162.1 | 687; 70.5 | 2,218 | 0 | 5.0 |"
+  },
+  {
+   "line": 3812,
+   "number": "71.9",
+   "text": "| viseme_I | 799 | 522 | 145.4 | 726; 71.9 | 2,224 | 0 | 4.9 |"
+  },
+  {
+   "line": 3813,
+   "number": "86.3",
+   "text": "| viseme_O | 799 | 647 | 160.3 | 750; 86.3 | 2,656 | 0 | 4.9 |"
+  },
+  {
+   "line": 3814,
+   "number": "86.7",
+   "text": "| viseme_U | 799 | 647 | 168.1 | 746; 86.7 | 2,694 | 0 | 5.0 |"
+  },
+  {
+   "line": 3816,
+   "number": "86.7",
+   "text": "- VA2 held: the 14 read 37.4 to 86.7 in 100 of their rows in"
+  },
+  {
+   "line": 3828,
+   "number": "302",
+   "text": "Forecasts in all: 302 cells, 72 not held, 3 not judged."
+  },
+  {
+   "line": 3840,
+   "number": "8,433",
+   "text": "| turned over 5 degrees (the rule as it stands; my b6551 record) | 8,433 | 118,062 B | 75,"
+  },
+  {
+   "line": 3840,
+   "number": "118,062",
+   "text": "| turned over 5 degrees (the rule as it stands; my b6551 record) | 8,433 | 118,062 B | 75,"
+  },
+  {
+   "line": 3840,
+   "number": "75,282",
+   "text": "| turned over 5 degrees (the rule as it stands; my b6551 record) | 8,433 | 118,062 B | 75,"
+  },
+  {
+   "line": 3841,
+   "number": "5,927",
+   "text": "| over 10 degrees off | 5,927 | 82,978 B | 40,198 B over |"
+  },
+  {
+   "line": 3841,
+   "number": "82,978",
+   "text": "| over 10 degrees off | 5,927 | 82,978 B | 40,198 B over |"
+  },
+  {
+   "line": 3841,
+   "number": "40,198",
+   "text": "| over 10 degrees off | 5,927 | 82,978 B | 40,198 B over |"
+  },
+  {
+   "line": 3842,
+   "number": "3,165",
+   "text": "| over 20 degrees off | 3,165 | 44,310 B | 1,530 B over |"
+  },
+  {
+   "line": 3842,
+   "number": "44,310",
+   "text": "| over 20 degrees off | 3,165 | 44,310 B | 1,530 B over |"
+  },
+  {
+   "line": 3844,
+   "number": "29,635",
+   "text": "takes them UNKNOWN) the over-10 rows are 29,635 B and would"
+  },
+  {
+   "line": 3845,
+   "number": "13,145",
+   "text": "leave 13,145 B. The new accessors' own words are NOT summed in"
+  },
+  {
+   "line": 3846,
+   "number": "3,442",
+   "text": "any cell; for the scratch they came to 3,442 B (47,444 B added"
+  },
+  {
+   "line": 3849,
+   "number": "10,000,000",
+   "text": "not fit under 10,000,000 B beside the scratch's rows at any of"
+  },
+  {
+   "line": 3854,
+   "number": "3,442",
+   "text": "## WRONG WORD 54, set right (6:22 PM MT): the 3,442 B are not all words"
+  },
+  {
+   "line": 3857,
+   "number": "3,442",
+   "text": "to 3,442 B\". I had only subtracted (47,444 less 44,002); I had"
+  },
+  {
+   "line": 3860,
+   "number": "3,416",
+   "text": "the JSON chunk grew 3,416 B (52,424 to 55,840); the binary"
+  },
+  {
+   "line": 3860,
+   "number": "52,424",
+   "text": "the JSON chunk grew 3,416 B (52,424 to 55,840); the binary"
+  },
+  {
+   "line": 3861,
+   "number": "44,028",
+   "text": "chunk grew 44,028 B (9,857,324 to 9,901,352), which is the"
+  },
+  {
+   "line": 3861,
+   "number": "9,857,324",
+   "text": "chunk grew 44,028 B (9,857,324 to 9,901,352), which is the"
+  },
+  {
+   "line": 3861,
+   "number": "9,901,352",
+   "text": "chunk grew 44,028 B (9,857,324 to 9,901,352), which is the"
+  },
+  {
+   "line": 3863,
+   "number": "3,416",
+   "text": "byte by byte). 3,416 and 44,028 make the 47,444. So the words"
+  },
+  {
+   "line": 3863,
+   "number": "44,028",
+   "text": "byte by byte). 3,416 and 44,028 make the 47,444. So the words"
+  },
+  {
+   "line": 3864,
+   "number": "3,416",
+   "text": "are 3,416 B, not 3,442. The table's cells do not change."
+  },
+  {
+   "line": 3864,
+   "number": "3,442",
+   "text": "are 3,416 B, not 3,442. The table's cells do not change."
+  },
+  {
+   "line": 3883,
+   "number": "1,770",
+   "text": "z1's written record; z1's new words were 1,770 B for two"
+  },
+  {
+   "line": 3916,
+   "number": "13409779",
+   "text": "after (ecafd11e, 13409779). Records, 13 of each: b6437/b6635_"
+  },
+  {
+   "line": 3955,
+   "number": "305",
+   "text": "Forecasts in all: 305 cells, 72 not held, 3 not judged."
+  }
+ ]
+}
