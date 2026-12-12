@@ -6161,3 +6161,43 @@ alone_standing...json.
 - FB2 (a GUESS): the sum over 10 on the scratch's side with the
   smile rows alone stands under that with the cheekSquint rows
   alone.
+
+### Reads FA and FB, run 9:28 to 9:43 PM MT, written 9:43 PM MT
+
+MEASURED by reader 72cf6a1fd (unchanged), film ecafd11e against
+scratch 13409779, NOT FITTED, rows left out of the scratch's sum by
+arithmetic alone (no file made), join 0743e0b4e. Records b6437/
+b6729_shapes_in_the_frames_of_more_with_the_smile_rows_alone_
+standing_of_the_scratchs_sum_film_ecafd11e_against_scratch_13409779_
+join_0743e0b4e.json (FA) and b6437/b6729_shapes_in_the_frames_of_
+more_with_the_cheeksquint_rows_alone_standing_of_the_scratchs_sum_
+film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json (FB).
+Heads read back after the runs: ecafd11e, 0ede6f9a, scratch
+13409779. No draw.
+
+- FA1 HELD (a CHECK): sum over 10 on ecafd11e 7,959,024 in both.
+- FA2 HELD (a GUESS): smile rows alone: frames with 15 or more
+  further off 2,472 (bounds 2,389 to 4,774). 50 or more 203; 80 or
+  more 32; most 89; 1 or more 6,077. Sum on the scratch's side
+  7,044,284 (11.5 in 100 fewer). Fewer in 13,285 frames, the same
+  14,599, more 1,242.
+- FB1 FELL (a GUESS): cheekSquint rows alone: frames with 15 or
+  more further off 345, not under 277. 50 or more 0; 80 or more 0;
+  most 32; 1 or more 3,129. Sum on the scratch's side 7,889,698
+  (0.9 in 100 fewer). Fewer in 10,374 frames, the same 15,595, more
+  3,157.
+- FB2 HELD (a GUESS): 7,044,284 stands under 7,889,698.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch. Why: NOT READ; no cause supposed.
+- Tally: 428 cells, 105 not held, 4 not judged.
+
+### Forecast TB3, written 9:43 PM MT before the table tool is run again
+
+Tool 628cc22ba, unchanged, nine rows, to a NEW pair of files b6437/
+b6729_one_table_of_my_every_frame_records_nine_rows_film_ecafd11e
+.json and .md; the two tables before it are left as they stand.
+
+- TB3 (a CHECK against the FA and FB reads above): the two new rows
+  read sums 7,044,284 and 7,889,698 and frames of 15 or more 2,472
+  and 345; the seven old rows read as in the second table.
