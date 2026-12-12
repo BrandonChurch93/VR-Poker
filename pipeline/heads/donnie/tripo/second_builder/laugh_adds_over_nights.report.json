@@ -1,0 +1,468 @@
+{
+ "what": "B7106 (1): the count over played nights at Donnie's 11 rows. No head file made, nothing drawn.",
+ "tree": "/tmp/w/j3",
+ "preset": "night.first, autoplay, mode capture",
+ "lines": "THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.",
+ "seedsAsked": [
+  1,
+  2,
+  3,
+  4,
+  5,
+  6,
+  7,
+  8,
+  9,
+  10
+ ],
+ "wallSeconds": 240,
+ "stoppedAtWall": false,
+ "seconds": 207.534,
+ "donniePerformancesRead": 189,
+ "donniePerformancesWithSound": 9,
+ "rowsOfThe11WithSound": [
+  "B6.r01",
+  "C10.r01",
+  "D1.r02",
+  "F1.31",
+  "F1.32",
+  "F1.33",
+  "F1.34",
+  "F1.35",
+  "F1.45"
+ ],
+ "nights": [
+  {
+   "seed": 1,
+   "ticks": 101286,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 24552,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 13
+  },
+  {
+   "seed": 2,
+   "ticks": 71492,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 17524,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 8
+  },
+  {
+   "seed": 3,
+   "ticks": 101814,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 24352,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 11
+  },
+  {
+   "seed": 4,
+   "ticks": 133336,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 28156,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 7
+  },
+  {
+   "seed": 5,
+   "ticks": 97596,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 21084,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 12
+  },
+  {
+   "seed": 6,
+   "ticks": 101464,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 28940,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 11
+  },
+  {
+   "seed": 7,
+   "ticks": 73166,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 12728,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 14
+  },
+  {
+   "seed": 8,
+   "ticks": 109913,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 23404,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 11
+  },
+  {
+   "seed": 9,
+   "ticks": 143852,
+   "over": true,
+   "whole": true,
+   "donnieRows": 4,
+   "donnieTellTicks": 35584,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 9
+  },
+  {
+   "seed": 10,
+   "ticks": 100208,
+   "over": true,
+   "whole": true,
+   "donnieRows": 3,
+   "donnieTellTicks": 29436,
+   "donnieTemperTicks": 0,
+   "donnieLaughStarts": 11
+  }
+ ],
+ "rowsSaid": 6,
+ "rowsUnderAnAdd": 5,
+ "occurrences": 39,
+ "occurrencesUnderAnAdd": 23,
+ "byRow": {
+  "B6.r01": {
+   "said": 0,
+   "ticks": 0,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {}
+  },
+  "C10.r01": {
+   "said": 0,
+   "ticks": 0,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {}
+  },
+  "D1.r02": {
+   "said": 5,
+   "ticks": 244,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {
+    "idle": 244
+   }
+  },
+  "F1.31": {
+   "said": 7,
+   "ticks": 840,
+   "saidUnderAnAdd": 3,
+   "ticksUnderAnAdd": 360,
+   "saidWithGrin": 3,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 7,
+   "actions": {
+    "idle": 160,
+    "laugh": 664,
+    "play with his chain": 8,
+    "drum the rail": 8
+   }
+  },
+  "F1.32": {
+   "said": 4,
+   "ticks": 1536,
+   "saidUnderAnAdd": 4,
+   "ticksUnderAnAdd": 1536,
+   "saidWithGrin": 4,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 4,
+   "actions": {
+    "idle": 208,
+    "laugh": 1328
+   }
+  },
+  "F1.33": {
+   "said": 11,
+   "ticks": 5192,
+   "saidUnderAnAdd": 6,
+   "ticksUnderAnAdd": 2832,
+   "saidWithGrin": 5,
+   "saidGoneQuiet": 1,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 11,
+   "actions": {
+    "idle": 356,
+    "laugh": 4796,
+    "lean back": 16,
+    "drum the rail": 8,
+    "fix his hair": 16
+   }
+  },
+  "F1.34": {
+   "said": 10,
+   "ticks": 1280,
+   "saidUnderAnAdd": 9,
+   "ticksUnderAnAdd": 1152,
+   "saidWithGrin": 9,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 10,
+   "actions": {
+    "laugh": 1240,
+    "idle": 40
+   }
+  },
+  "F1.35": {
+   "said": 2,
+   "ticks": 672,
+   "saidUnderAnAdd": 1,
+   "ticksUnderAnAdd": 336,
+   "saidWithGrin": 1,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 2,
+   "actions": {
+    "idle": 48,
+    "laugh": 624
+   }
+  },
+  "F1.45": {
+   "said": 0,
+   "ticks": 0,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {}
+  },
+  "C4.05": {
+   "said": 0,
+   "ticks": 0,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {}
+  },
+  "C6.04": {
+   "said": 0,
+   "ticks": 0,
+   "saidUnderAnAdd": 0,
+   "ticksUnderAnAdd": 0,
+   "saidWithGrin": 0,
+   "saidGoneQuiet": 0,
+   "saidWithTemper": 0,
+   "saidWithBodyBrow": 0,
+   "saidWithBodyPuff": 0,
+   "saidInLaughAction": 0,
+   "actions": {}
+  }
+ },
+ "largestWithAdds": {
+  "cheekSquint": {
+   "withAdds": 0.996,
+   "laughsOwn": 0.746,
+   "seed": 2,
+   "tick": 21644,
+   "row": "F1.33"
+  },
+  "mouthPress": {
+   "withAdds": 0.3,
+   "laughsOwn": 0,
+   "seed": 5,
+   "tick": 58332,
+   "row": "F1.33"
+  },
+  "browInnerUp": {
+   "withAdds": 0.56,
+   "laughsOwn": 0.36,
+   "seed": 5,
+   "tick": 58348,
+   "row": "F1.33"
+  },
+  "mouthFrown": {
+   "withAdds": 0,
+   "laughsOwn": 0,
+   "seed": 1,
+   "tick": 8832,
+   "row": "D1.r02"
+  },
+  "browDown": {
+   "withAdds": 0,
+   "laughsOwn": 0,
+   "seed": 1,
+   "tick": 8832,
+   "row": "D1.r02"
+  }
+ },
+ "largestOverTheLaughsOwn": {
+  "cheekSquint": {
+   "over": 0.25,
+   "withAdds": 0.719,
+   "laughsOwn": 0.469,
+   "seed": 2,
+   "tick": 21956,
+   "row": "F1.33",
+   "tells": [
+    "donnie_grins"
+   ],
+   "temper": 0,
+   "action": "idle",
+   "brow": 0,
+   "puff": 0
+  },
+  "mouthPress": {
+   "over": 0.3,
+   "withAdds": 0.3,
+   "laughsOwn": 0,
+   "seed": 5,
+   "tick": 58332,
+   "row": "F1.33",
+   "tells": [
+    "donnie_goes_quiet"
+   ],
+   "temper": 0,
+   "action": "idle",
+   "brow": 0,
+   "puff": 0
+  },
+  "browInnerUp": {
+   "over": 0.2,
+   "withAdds": 0.56,
+   "laughsOwn": 0.36,
+   "seed": 5,
+   "tick": 58348,
+   "row": "F1.33",
+   "tells": [
+    "donnie_goes_quiet"
+   ],
+   "temper": 0,
+   "action": "laugh",
+   "brow": 0,
+   "puff": 0
+  },
+  "mouthFrown": null,
+  "browDown": null
+ },
+ "worstCase": {
+  "sumOver": 0.5,
+  "seed": 5,
+  "tick": 58332,
+  "row": "F1.33",
+  "lineSince": 58327,
+  "tells": [
+   "donnie_goes_quiet"
+  ],
+  "temper": 0,
+  "action": "idle",
+  "actionSince": 58308,
+  "brow": 0,
+  "puff": 0,
+  "shapes": {
+   "cheekSquintLeft": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "cheekSquintRight": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "mouthPressLeft": {
+    "withAdds": 0.3,
+    "laughsOwn": 0
+   },
+   "mouthPressRight": {
+    "withAdds": 0.3,
+    "laughsOwn": 0
+   },
+   "browInnerUp": {
+    "withAdds": 0.2,
+    "laughsOwn": 0
+   },
+   "mouthFrownLeft": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "mouthFrownRight": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "browDownLeft": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "browDownRight": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "jawOpen": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "mouthSmileLeft": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "mouthSmileRight": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "browOuterUpLeft": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   },
+   "browOuterUpRight": {
+    "withAdds": 0,
+    "laughsOwn": 0
+   }
+  }
+ },
+ "faceErrors": 0,
+ "firstFaceError": ""
+}

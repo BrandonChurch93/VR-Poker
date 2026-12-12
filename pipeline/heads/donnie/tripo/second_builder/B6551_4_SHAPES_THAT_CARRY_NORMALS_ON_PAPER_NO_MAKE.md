@@ -14093,3 +14093,71 @@ folder (sha256 c24efcc0, first 8). NOT YET RUN.
 No head file made; nothing drawn; nothing fitted or offered.
 Nothing MET; no set picked.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Measured, written 11:12 AM MT Dec 12: item 242, B7106 (1)
+
+B7106 (1): THE ONE START, RUN. MEASURED. Start 11:07:18 AM,
+end 11:10:46 AM; exit 0; 207.5 seconds by the tool's own
+clock; the wall of 240 was not reached; all 10 nights whole
+(71,492 to 143,852 ticks each); faceAt threw 0 times. The
+record: laugh_adds_over_nights.report.json (8,521 bytes;
+sha256 794a3b33). Free on / 2,945 MB before, 2,941 after. By
+pgrep nothing runs. No head file made; nothing drawn.
+- (1) THE FORECAST MISSED on four counts: rows said, 7
+  forecast, 6 found; rows under an add, 3 forecast, 5 found;
+  seconds, 120 forecast, 207.5; the body's brow forecast as
+  a cause, found on no tick. It HELD on the five shapes.
+- (2) ROWS SAID, 6 of the 11, 39 times: F1.33 11, F1.34 10,
+  F1.31 7, D1.r02 5, F1.32 4, F1.35 2. Not said in these 10
+  nights: B6.r01, C10.r01, F1.45, C4.05, C6.04.
+- (3) UNDER AN ADD: 5 of the 11 rows (F1.31 to F1.35), 23
+  of the 39 times, 6,216 of 9,764 ticks. Every one is a
+  TELL: the grin 22 times (F1.34 9, F1.33 5, F1.32 4, F1.31
+  3, F1.35 1), the quiet once (F1.33, seed 5). A temper: 0
+  ticks in all 10 nights. The body's brow: 0. The puff: 0.
+  D1.r02 fell under none (5 times, all idle).
+- (4) THE LARGEST, with the laugh's own beside it (the same
+  tick, the adds taken off): cheekSquint 0.996 over 0.746
+  (seed 2, tick 21644, F1.33); mouthPress 0.30 over 0 (seed
+  5, tick 58332, F1.33); browInnerUp 0.56 over 0.36 (seed 5,
+  tick 58348, F1.33, in his laugh); mouthFrown 0; browDown 0.
+- (5) WHAT IT DOES NOT SAY: the made-up player raised no
+  temper, so the temper's case is not found, not ruled out.
+  The 5 rows not said are not read. The tool's "worstCase"
+  is a tick 5 ticks into the row, where the laugh's own
+  face is still 0: it is NOT the laugh's worst; a weakness
+  of my tool. The jaw at tick 58348 was not recorded. The
+  faces were read stepped, the first set's records, on no
+  head: shape values only, nothing drawn.
+- (6) Item 240's open point, for these nights: none of the
+  39 fell in one of his three musts (actions found: laugh,
+  idle, and three of his business).
+This is a reading of WHERE and HOW OFTEN, not of why.
+Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
+
+### On paper, written 11:12 AM MT Dec 12: item 243, B7106 (2)
+
+B7106 (2): ON PAPER, four lines, NOT STARTED, no file of the
+join's changed. By file: src/faces/live.ts lines 1097 to
+1101, 1110 to 1206; src/faces/CONTRACT.md line 3.
+- (a) THE ONE CHANGE: in addsAt, lay the temper's and the
+  tells' mixes times (1 less the laugh's weight), the weight
+  addsAt itself works out and hands back; at the laugh's
+  whole weight the laugh's own face stands alone.
+- (b) WHERE, WHOSE: src/faces/live.ts, where the two mixes
+  are added (lines 1097 to 1101). The faces' file (written
+  by face_player_builder, CONTRACT.md); not mine, not the
+  head's. I change nothing there.
+- (c) THE RISK, for the three moods as I read the word (the
+  grin, the quiet, the temper): the grin is lost least (the
+  laugh smiles; 22 of 39). The quiet: a bluffing Donnie
+  laughs with no press and no raised brow, so the player
+  loses that tell for the row's seconds (1 of 39). The
+  temper: his scowl lifts while he laughs (0 found). Whether
+  a test holds a tell on the face inside a laugh: NOT READ.
+- (d) THE ONE STILL, my holding: seed 5, row F1.33 begun at
+  tick 58327, at tick 58348: bluffing, in his laugh,
+  browInnerUp 0.56 over 0.36 (MEASURED) and mouthPress 0.30
+  (by the file's rule; measured at tick 58332).
+- Tally: 816 cells, 185 not held, 5 not judged.

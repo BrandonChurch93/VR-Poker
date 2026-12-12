@@ -4088,3 +4088,19 @@ and you say which in your next mail."
   laugh_adds_over_nights.tool.ts (sha256 c24efcc0). NOT YET RUN.
 - The start named by B7106 (1) is ONE: tsx on the tool, seeds
   1 to 10, wall 240 s, timeout 300 s. Free on / 2946 MB.
+
+## The one start of B7106 (1) is RUN, 11:12 AM MT Dec 12
+
+- ONE start, 11:07:18 to 11:10:46 AM, exit 0, 207.5 s, 10
+  whole nights. Record: laugh_adds_over_nights.report.json
+  (sha256 794a3b33). Item 242 holds the result, item 243 the four
+  lines of B7106 (2) on paper.
+- Found: 6 of his 11 rows said (39 times); 5 rows under an
+  add, 23 of 39 times, every one a TELL (grin 22, quiet 1);
+  no temper, no body brow, no puff. cheekSquint 0.996 over
+  0.746; mouthPress 0.30 over 0; browInnerUp 0.56 over 0.36.
+- The forecast missed: rows said (7, found 6), rows under an
+  add (3, found 5), seconds (120, took 207.5), the body's
+  brow (found none). It held on the five shapes.
+- The start is SPENT. No further start is granted. By pgrep
+  nothing runs. Free on / 2941 MB. Next item 244; next read OS.
