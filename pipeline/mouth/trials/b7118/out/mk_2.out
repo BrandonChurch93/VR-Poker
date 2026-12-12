@@ -1,0 +1,15 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7118/mk_b7118.py", line 33, in <module>
+    make(os.path.join(here, "..", "b7058", "gdraw_b7058.mjs"), "gdraw_b7058.mjs", "idraw_b7118.mjs", [
+    ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (687, "  const PLAN = [", "  " + LIFT + " const PLAN = ["),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ...<3 lines>...
+    //   the plan is frame 46, c1_seat, px (498, 531) and (579, 532); ONE still more, the lift still (part 5's points take part 4's first point's colour
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    //   in the page's own colour array for that still alone; the old array put back after; `theColourIsBack`). 3 old lines changed: 687, 688, 704.""", ("lifted", "lift5", "theColourIsBack"))
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7118/mk_b7118.py", line 13, in make
+    for w in new_words: assert w not in src, w
+                               ^^^^^^^^^^^^
+AssertionError: lifted

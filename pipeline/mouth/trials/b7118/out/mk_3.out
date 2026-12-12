@@ -1,0 +1,4 @@
+idraw_b7118.mjs: 764 lines (761 of gdraw_b7058.mjs, sha256 1755419c157ebd60; its lines changed [687, 688, 704], 3 head lines more), sha256 3d325700147f0746
+jdraw_b7118.mjs: 767 lines (764 of hdraw_b7101.mjs, sha256 f3af87a287f3357c; its lines changed [691, 707, 710], 3 head lines more), sha256 51218d1720be4666
+chain2_b7118.sh: 54 lines, sha256 3e581063ab262758; S /dev/shm/mi/b7118; the drawer idraw_b7118.mjs; the places where b7101 is still named: 3
+chain3_b7118.sh: 54 lines, sha256 38649621c289854b; S /dev/shm/mi/b7118c; the drawer jdraw_b7118.mjs; the places where b7101 is still named: 3
