@@ -1,0 +1,42 @@
+f2_words.txt -- the rule, the forecast and the bound of the read of F2's approved laughing mouth, asked by the lead's B7242 ("ALSO, by
+file, no start"). Written after 3:24 PM MT, Dec 12 (clock read 3:24:11 PM), before the tool f2_px.py exists and before any px of the
+copy is read by me. The film file, 9,989,532 B (spare 10,468 B), is not concerned: no start, no make, no draw; nothing placed.
+
+WHAT IS READ. A copy of "VR Poker - R4 F2 - 2400x1792.png", made by cp to /dev/shm/join1/f2copy/F2.png, read there, deleted after
+(its sha256 printed; find over /dev/shm and /tmp for it printed after: 0). The tool writes no file; no px of the picture goes into any
+PNG, print or commit: the print carries counts only. The part read is the mouth's box of the file of record
+pipeline/heads/vince/tripo/tripo.json, arcProof.f2.mouthBoxPx = [1660, 470, 1960, 684] (300 by 214 px of the sheet), read by the tool
+from that file, not typed.
+
+THE RULE FOR "THE OPENING" in a picture with no map of parts (the stills' rule, openwho.py's, needs the page's mesh and cannot be used):
+ luma is the stills' own: 0.2126 R + 0.7152 G + 0.0722 B on the bytes. At the sheet's own size, in the box:
+ DARK  = luma under 48 (the count's own edge "48 and over").
+ TOOTH = luma 120 or more and (greatest channel less least channel) over the greatest channel at or under 0.30.
+ The seed is the largest piece of DARK and TOOTH px together, px joined by a side or a corner. THE OPENING is, column by column, every
+ px from the seed's highest px to its lowest px in that column. So what lies between teeth and dark (tongue, gums) is in; a tongue or
+ gum that lies against a lip with no tooth or dark beyond it is OUT and NOT READ; a pale thing joined to the seed (the stick, a shine
+ on a lip) is IN and makes the opening's px larger, not the dark count. DARK px of the box outside the opening are printed as a count.
+ Beside it, printed and no more than a sensitivity: the same with DARK under 32 and under 64, and with TOOTH at 0.25 and at 0.35.
+
+"BROUGHT TO THE SEAT'S SIZE". The sheet shows him from the front and the seat sees him from his left side (tripo.json's own note says
+so), so no one scale makes widths and heights alike; the count's unit is the opening's px, so the opening's px is what is matched:
+ the box and the opening's mask are made smaller by s = square root of (480 over the opening's px at the sheet's size), bytes averaged
+ as they are (PIL BOX), a px in the opening where the mask covers half of it or more; then the stills' count: the opening's px, under
+ 16, 16 to under 32, 32 to under 48, 48 and over, the mean, under 32 in all. The same again at 495 (rough's opening). Also printed: the
+ same bands at the sheet's own size (no making smaller) as px and as a share. A scale by millimetres (tripo.json's f2MmPerPx against
+ the seat's) is NOT READ here: the seat's mm a px at the mouth is not in my papers.
+
+BESIDE WHAT. MEASURED before (gt3_px.print.txt, 0248ea59): rough as placed 79 of 495 px; film as placed 242 of 480 px; film with the
+head casting nothing 64 of 480 px.
+
+THE LINE FOR "WHICH TIER STANDS NEARER", written before the number: by the count at 480 px, N: nearer rough where N is 160 or fewer,
+nearer film where N is 161 or more (79 and 242 lie 163 apart; N - 79 against 242 - N). Where one of the four sensitivity rows falls
+on the other side of 160 than the main rule: "NOT TOLD by this rule". It tells of the count alone, at one size, of a painted sheet
+seen from the front under its own light; it is no bar, and nothing is called a fault or MET by it.
+
+FORECAST (a guess; I have no reading of the sheet's mouth in my papers): G1 the opening at the sheet's size 6,000 to 30,000 px of the
+box's 64,200; G2 N at 480 px: 160 or fewer; G3 DARK px of the box outside the opening: under 2,000; G4 the tool ends inside 30 s;
+its memory under the guard's cap. A forecast line that falls is said first in the end mail; no second run with another rule.
+CONTROLS: K1 the copy is 2400 by 1792; K2 the box read from tripo.json is [1660, 470, 1960, 684]; K3 after: the copy deleted, 0 files
+named F2 under /dev/shm and /tmp; K4 approved status prints nothing and 15 lines OK before the commits; clone status 0 lines.
+BOUND: 30 s, the tool's own alarm; no run with root or memory under 1,640 MB.
