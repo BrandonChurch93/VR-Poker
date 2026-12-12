@@ -1,0 +1,12 @@
+B6764 WORDS 2, before the one delete in /tmp/tsc9. Clock read 9:47:30 PM MT Dec 11. Root 3239 MB, memory 7133 MB (df -m /, free -m).
+MEASURED so far (c152.sh, prints pushed): ruling 1 ran once: 10 work files deleted, 0 listed and not deleted, the folder stands;
+ df in the tool 3,193 before, 3,244 after. T1 (3,243 to 3,247) held.
+ tsclist: 1,302 files walked under /tmp/tsc9; 1,005 on the list, 15.3 MB by size (ts 900, mjs 74, json 30, mts 1);
+ 297 files, 6.8 MB, are LEFT: their bytes are not in both trees. No tool of mine holds the text tsc9 (T2 held).
+THE RUN, once: bash c152.sh tscdelete 12 <clone> 2899... /tmp/l99/c152.tsclist.out /tmp/l99/c152.tscdelete.out
+FORECAST T5: 1,005 deleted, 0 listed and not deleted. Nine in ten.
+FORECAST T6: root after 3,254 to 3,262 MB, over the 3,250 floor. Two in three. Root read 3,239 in the list run and 3239 now: it moves
+ by a few MB between reads with nothing of mine open, so the low end could fall short.
+Over the floor changes nothing by itself: no draw, no make, no watcher without your word.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.

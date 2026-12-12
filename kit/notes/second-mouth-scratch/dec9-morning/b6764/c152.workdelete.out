@@ -1,0 +1,13 @@
+(a) mode workdelete. git ls-remote: origin's scratch/mouth_builder_second-tools is at c1bcb448b8598ad273ebcdc37a99f0dc4b8d1a04. The tip named: 28996065e450f8ee38d68e0c7cbd1525702f45c5. It is that commit or an ancestor of it: YES
+(b) the list /tmp/l99/c152.worklist.out stands in origin's tip's tree: YES. df -m / before: 3193 MB free
+DELETED 623862 B /tmp/r69/c150w/all
+DELETED 656077 B /tmp/r69/c150w/class
+DELETED 44155030 B /tmp/r69/c150w/corpus
+DELETED 2079319 B /tmp/r69/c150w/ids
+DELETED 6273 B /tmp/r69/c150w/ids2
+DELETED 5461 B /tmp/r69/c150w/list
+DELETED 758226 B /tmp/r69/c150w/names
+DELETED 9893 B /tmp/r69/c150w/subs
+DELETED 2483359 B /tmp/r69/c150w/tree1
+DELETED 2483944 B /tmp/r69/c150w/tree2
+(d) deleted 10 files; listed and not deleted 0; left in /tmp/r69/c150w: 0 entries (the folder stands). df -m / after: 3244 MB free
