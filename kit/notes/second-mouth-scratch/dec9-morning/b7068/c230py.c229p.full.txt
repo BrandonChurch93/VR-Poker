@@ -1,0 +1,34 @@
+c230.py: label c229p. Dark is Lum under 40. The second copy against the first copy 561730da and the trial 6a754a5a (both read at 8:39 AM), the film tier, the hold.
+second: the trial head /tmp/t7068/s6650.smileLeftSkinOnly.film.glb; tier film; read in 208492 ms; loop points 80; shapes set 17
+trial: the trial head /tmp/l11/s6650.film.glb; tier film; read in 210238 ms; loop points 80; shapes set 17
+copy: the trial head /tmp/t6881/s6650.noSmileLeft.film.glb; tier film; read in 208911 ms; loop points 80; shapes set 17
+the picture's right: point 2342 at px 912.1, 540.5; its column 912; box x 906 to 915, y 540 to 545; patch x 867 to 957, y 511 to 571 (5551 px)
+   THE CHECK'S NUMBER, dark px of the piece in the box: the second copy 38 (the tool's own count 38); the trial 31; the first copy 38. Px of the piece in the box: 38, 38, 38
+   WORDING ONE on the second copy, outward of the point's column, px of the piece / dark / of the dark, hollow: in the box 0 / 0 / 0; on all rows of the patch 0 / 0 / 0
+   THE SECOND LIMIT'S COUNT on the second copy, hollow or gums in the box, dark or not: 38, of them dark 38
+   BY COLUMN of the box from the outermost inward, hollow px on the second copy: 915:0 914:0 913:0 912:2 911:6 910:6 909:6 908:6 907:6 906:6
+   PX OF THE PATCH THAT DIFFER, the second copy against the first copy: 1869 (part differs 0); columns 867 to 921, rows 511 to 571; hollow 12 (Lum from -4.0 to -0.9 over); upper teeth 1 (Lum from -0.9 to -0.9 over); skin 1856 (Lum from -56.1 to 90.2 over)
+   PX OF THE PATCH THAT DIFFER, the second copy against the trial: 30 (part differs 0); columns 908 to 913, rows 539 to 548; hollow 20 (Lum from -52.4 to -0.3 over); skin 10 (Lum from -33.1 to -0.2 over)
+   THE PX THE TRIAL LIFTED over Lum 40 in the box (hollow, dark on the first copy, not dark on the trial): 7; of them under 40 on the second copy: 7; at the first copy's very Lum: 7; hollow on the second copy: 7
+      x,y: Lum on the first copy / the trial / the second copy: 911,542: 26.9 / 50.9 / 26.9; 912,542: 20.5 / 70.8 / 20.5; 911,543: 33.5 / 69.6 / 33.5; 912,543: 10.2 / 62.6 / 10.2; 911,544: 23.9 / 70.2 / 23.9; 910,545: 27.5 / 55.1 / 27.5; 911,545: 18.1 / 64.8 / 18.1
+   OF THE 1886 PX THAT DIFFERED, trial against first copy, by their part on the trial; on the second copy the same as the first copy / the same as the trial / as neither:
+      hollow 29: 17 / 9 / 3
+      upper teeth 1: 0 / 1 / 0; 880,536: 73.8 / 72.9 / 72.9 (upper teeth on the second)
+      skin 1856: 0 / 1846 / 10
+   THE CONTROL: of the 3665 px the same on trial and first copy, the same on the second copy too: 3665; not the same: 0
+the picture's left: point 1705 at px 762.1, 545.9; its column 762; box x 759 to 768, y 545 to 550; patch x 717 to 807, y 516 to 576 (5551 px)
+   THE CHECK'S NUMBER, dark px of the piece in the box: the second copy 27 (the tool's own count 27); the trial 27; the first copy 27. Px of the piece in the box: 27, 27, 27
+   WORDING ONE on the second copy, outward of the point's column, px of the piece / dark / of the dark, hollow: in the box 0 / 0 / 0; on all rows of the patch 4 / 2 / 2; those px: 761,542 761,544
+   THE SECOND LIMIT'S COUNT on the second copy, hollow or gums in the box, dark or not: 27, of them dark 27; the limit asks the right corner alone
+   BY COLUMN of the box from the outermost inward, hollow px on the second copy: 759:0 760:0 761:0 762:1 763:2 764:3 765:4 766:5 767:6 768:6
+   PX OF THE PATCH THAT DIFFER, the second copy against the first copy: 573 (part differs 0); columns 764 to 807, rows 516 to 576; hollow 2 (Lum from -0.9 to -0.2 over); upper teeth 1 (Lum from 0.8 to 0.8 over); skin 570 (Lum from -13.4 to 9.4 over)
+   PX OF THE PATCH THAT DIFFER, the second copy against the trial: 0 (part differs 0)
+   THE PX THE TRIAL LIFTED over Lum 40 in the box (hollow, dark on the first copy, not dark on the trial): 0; of them under 40 on the second copy: 0; at the first copy's very Lum: 0; hollow on the second copy: 0
+   OF THE 573 PX THAT DIFFERED, trial against first copy, by their part on the trial; on the second copy the same as the first copy / the same as the trial / as neither:
+      hollow 2: 0 / 2 / 0; 781,567: 42.9 / 42.0 / 42.0 (hollow on the second); 791,575: 45.5 / 45.3 / 45.3 (hollow on the second)
+      upper teeth 1: 0 / 1 / 0; 790,537: 115.8 / 116.6 / 116.6 (upper teeth on the second)
+      skin 570: 0 / 570 / 0
+   THE CONTROL: of the 4978 px the same on trial and first copy, the same on the second copy too: 4978; not the same: 0
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

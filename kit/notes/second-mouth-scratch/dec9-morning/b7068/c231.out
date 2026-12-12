@@ -1,0 +1,9 @@
+c231: my kept copy /tmp/l99/s6650tool/fit_mouth.py: sha256 208ef277b4a2, 1658 lines; its line 1580: t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+origin/agent/mouth-inside (9fb3d6fd; remote branches of my clone that hold it: origin/agent/men-glass-holds-lips-695d329a origin/agent/mouth-inside origin/agent/mouth-second-pair-fs1 origin/scratch/mouth_builder_second): pipeline/mouth/fit_mouth.py: sha256 272c16f95c3d, 1577 lines; the whole file my kept copy's: NO; its line 158
+4afd7ee6 (4afd7ee6; remote branches of my clone that hold it: origin/agent/b2338-donnie-mouth-box origin/agent/b2737-eyes-spark-sal-whites-next21 origin/agent/b2882-sal-lidrim-inhand origin/agent/b2913): no fit_mouth.py named in its tree, or the tree is not in my clone: NOT READ
+bcbbbe7c (bcbbbe7c; remote branches of my clone that hold it: origin/scratch/mouth_builder_second-b5300-read origin/scratch/mouth_builder_second-b5368-read-lipknee origin/scratch/mouth_builder_second-b): pipeline/mouth/fit_mouth.py: sha256 208ef277b4a2, 1658 lines; the whole file my kept copy's: YES; its line 1580 my kept copy's
+fafa093e (fafa093e; remote branches of my clone that hold it: origin/agent/men-glass-holds-lips-695d329a origin/agent/mouth-inside origin/agent/mouth-second-pair-fs1 origin/scratch/mouth_builder_second): pipeline/mouth/fit_mouth.py: sha256 272c16f95c3d, 1577 lines; the whole file my kept copy's: NO; its line 1580 my kept copy's:
+Read only. No fetch. Nothing started. Nothing deleted. No test, no bar, no list changes. It calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 8; limit 12)

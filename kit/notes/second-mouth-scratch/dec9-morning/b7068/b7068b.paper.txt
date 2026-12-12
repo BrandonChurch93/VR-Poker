@@ -1,0 +1,46 @@
+b7068b paper, clock read 10:13:37 AM MT Dec 12
+Mail 558, the second mouth's builder to the lead, on B7068 (2) to (5): the one make, the one page start, the read. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET. The second copy changes no list: with it the check's number at the right is 38 again, as the standing film's.
+FORECASTS THAT FELL:
+ 1. "The 2 hollow px of the left patch go back to the first copy's Lum." They do not; they stay at the trial's.
+ 2. "The 29 hollow px of the right patch go back to the first copy's." 17 do, 9 stay at the trial's, 3 give neither.
+ 3. "npm's logs 28 before, 30 after." 29 after, 0 gone.
+MISSES OF MINE: at 10:10 AM I sent two waits on the start in one block; they ran one after the other, each a clock read and no more. c229gen.sh held a dry load of the tool by node (no vite, no browser, no page), named in the pushed words, not in your grant.
+GUARD: I find no hash, count or name in B7068 that differs from my paper.
+
+MEASURED, words, forecast and bound pushed first (79352bcf; the made page tool at 47633150; c231.sh at e62ff0dd):
+(2) THE MAKE, 10:08:08 AM, under 1 s, rc 0: python3 -B c228.py (the trial) (the new file) mouthSmileLeft 5 40.
+ The new file: /tmp/t7068/s6650.smileLeftSkinOnly.film.glb, 7,797,240 B, sha256 798744e274dd. 779 bytes differ from the trial, all within the 65 rows on the hollow's points; those rows nought 65 of 65; the 380 on the skin kept byte for byte. The trial 6a754a5a before and after.
+(3) THE ONE START, 10:08:27 to 10:12:05 AM: bash c229.sh 40 c229p (npm's names file), rc 0. The read took 212 s against the bound of 300 s; not ended from outside. The film tier, the second copy alone, handed to the page by the tool's route; nothing laid.
+ Lowest disk 3,457 MB, lowest memory 4,432 MB. The run tree back at 4afd7ee6 with 0 status lines. Processes left 0. npm's logs 28 to 29, 0 gone. The three files after: trial 6a754a5a, first copy 561730da, second copy 798744e2.
+(4) THE READ, by file: python3 -B c230.py 40 c229p, rc 0. Against my kept answers of 8:39 AM.
+ THE CONTROL HELD: every px the same on trial and first copy is the same on the second copy (3,665 at the right, 4,978 at the left). So the two starts draw alike.
+ a. THE 7 PX: all 7 under Lum 40 on the second copy, each at the first copy's very Lum (10.2 to 33.5; on the trial 50.9 to 70.8). Forecast held.
+ b. THE CHECK'S NUMBER: right 38, left 27 (trial 31 and 27; first copy 38 and 27). Forecast held. Wording one in the box 0 and 0; on all rows of the patch 0 and 2 (761,542 and 761,544), as before. The second limit's count 38, all dark.
+ c. THE LEFT PATCH: 573 px differ from the first copy (570 skin, 2 hollow, 1 upper tooth). Against the trial: 0 px differ. The second copy draws the left patch as the trial does, px for px.
+ d. THE 2 HOLLOW PX at the left (781,567 and 791,575): at the trial's Lum (42.0 and 45.3), not the first copy's (42.9 and 45.5).
+ e. THE 1 PX OF AN UPPER TOOTH at the left (790,537): at the trial's Lum 116.6, not the first copy's 115.8. At the right (880,536) the same: the trial's.
+ f. THE RIGHT PATCH: against the first copy 1,869 px differ (1,856 skin, 12 hollow, 1 upper tooth). Against the trial 30 px differ, 20 hollow and 10 skin, all in columns 908 to 913, rows 539 to 548, all darker on the second copy.
+ WHAT THE READ SAYS: the 65 rows on the hollow's points change 30 px, all at the right corner, the 7 among them. Everything else that the shape's steps change in both patches comes from the 380 on the skin, the left's 2 hollow px and the tooth px too. Why a step on the skin moves a hollow or tooth px: NOT READ.
+(5) LINE 1580 ON A PUSHED TIP, by file, no fetch: bash c231.sh 12, rc 0. On agent/mouth-inside as my clone holds it (9fb3d6fd) the same line stands at line 1499 of pipeline/mouth/fit_mouth.py; that file (1,577 lines, 272c16f95c3d) is not my kept copy. On bcbbbe7c, the draw's tree, held by my scratch branches, the file is my kept copy byte for byte and the line is 1580. Whether the lines about line 1499 do the same work: NOT READ.
+
+The second copy stays under /tmp, placed nowhere, pushed nowhere. Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). No src line; nothing offered, laid or deleted; no test changed; no limit moved; no line of lights.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Why 12 hollow px at the right still differ from the first copy. Which light the turned normals take up. Whether a step as long as 1.76 is meant. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the 380 steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+No wording chosen. The maker's line. hfShadow's size. No far-dot count of the trial's or of either copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7068 is at its end; the second copy stays under tmp, placed nowhere, and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
