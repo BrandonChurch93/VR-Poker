@@ -1,0 +1,80 @@
+B6718 (4): THE RUN ON e3fcb0cf, WHAT CAME OF IT
+Written 8:53:37 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN. Every line below is MEASURED
+by /tmp/list.sh (b6718.4.list.sh.txt) on the list b6718.4.list.txt:
+NO_COLOR=1 npx vitest run --project unit <file>, one process, one file
+at a time. The whole print: b6718.4.run.e3fcb0cf.raw.txt.
+The forecast was pushed before the run: commit 711c87ae.
+
+Whole: 8:22:57 PM to 8:52:59 PM, 1,802 s by the wall, stopped by the
+time bound inside file 20. Of 31 files: 17 green, 2 RED (neither
+forecast), 1 stopped by the time bound, 11 not reached. No file run
+twice. Least of the available column over the whole: 6,141 MB (file
+16). Disk: 10,690 MB before, 10,668 MB after.
+
+SUMMARY (one line a file, in the order run)
+1 GREEN exit 0 in 181 s, least available 6722 MB tests/men.test.ts
+2 GREEN exit 0 in 60 s, least available 6526 MB tests/scene.sal.head-slice.test.ts
+3 GREEN exit 0 in 883 s, least available 6587 MB tests/men.headdrawn.test.ts
+4 GREEN exit 0 in 111 s, least available 6627 MB tests/scene.sal.engine-integration.test.ts
+5 RED exit 1 in 88 s, least available 6648 MB tests/scene.sal.b707-sip-look.test.ts
+6 RED exit 1 in 16 s, least available 6735 MB tests/men.lookstand.test.ts
+7 GREEN exit 0 in 3 s, least available 6919 MB tests/scene.sal.befores-keep.test.ts
+8 GREEN exit 0 in 3 s, least available 6911 MB tests/men.limit.test.ts
+9 GREEN exit 0 in 6 s, least available 6869 MB tests/men.tells.test.ts
+10 GREEN exit 0 in 18 s, least available 6548 MB tests/scene.sal.lifecycle.test.ts
+11 GREEN exit 0 in 15 s, least available 6577 MB tests/scene.sal.audio-and-perf.test.ts
+12 GREEN exit 0 in 8 s, least available 6646 MB tests/scene.sal.vr-and-resilience.test.ts
+13 GREEN exit 0 in 2 s, least available 7017 MB tests/scene.sal.loading.test.ts
+14 GREEN exit 0 in 2 s, least available 7038 MB tests/scene.vince.loading.test.ts
+15 GREEN exit 0 in 48 s, least available 6592 MB tests/scene.sal.serve.test.ts
+16 GREEN exit 0 in 23 s, least available 6141 MB tests/table.steady-alloc.test.ts
+17 GREEN exit 0 in 11 s, least available 6689 MB tests/table.onedraw.test.ts
+18 GREEN exit 0 in 12 s, least available 6723 MB tests/table.perf-and-culling.test.ts
+19 GREEN exit 0 in 189 s, least available 6751 MB tests/shop.cap.test.ts
+20 STOPPED (STOPPED BY THE TIME BOUND at 1800 s of the whole (bound 1800 s)) after 120 s tests/scene.sal.idle-start.test.ts
+21 NOT REACHED tests/table.serve.promises.test.ts
+22 NOT REACHED tests/scene.sal.slice-keys.test.ts
+23 NOT REACHED tests/table.cutalone.test.ts
+24 NOT REACHED tests/table.carryfan.test.ts
+25 NOT REACHED tests/table.heldcards.test.ts
+26 NOT REACHED tests/scene.donnie.mouth-neck.test.ts
+27 NOT REACHED tests/scene.donnie.mouth-reach.test.ts
+28 NOT REACHED tests/scene.donnie.mouth-rim.test.ts
+29 NOT REACHED tests/scene.donnie.mouth-rows.test.ts
+30 NOT REACHED tests/scene.donnie.mouth-tongue-width.test.ts
+31 NOT REACHED tests/scene.sal.collar.browser.test.ts
+
+THE TWO REDS, NEITHER FORECAST (I forecast green for both)
+ 5 tests/scene.sal.b707-sip-look.test.ts: 15 of 16 passed; failed:
+   "the longest list of befores in the three nights is under the most
+   it may hold (16)": seed 3, Donnie at tick 52120, 16 against under 16.
+   By file: the trial changes no line that names befores and not this
+   test file. STATED by another's print on the line (kit/notes/sal2/
+   scratch/pair.print.txt, salset.be543c54.perfile.txt, laid Dec 8):
+   the same row red on two other commits, there on seed 2, Donnie at
+   tick 62796. On the line ab14c7dc today: UNKNOWN, not run by me.
+ 6 tests/men.lookstand.test.ts: no test passed or failed; "Worker
+   exited unexpectedly" 14 s in, 0 of 3 tests reported. Cause UNKNOWN.
+   Least available 6,735 MB. On the line today: UNKNOWN, not run by me.
+
+NOT DONE, BY NAME
+ 20 tests/scene.sal.idle-start.test.ts: stopped at 120 s by the bound
+    of the whole; neither green nor red.
+ 21 to 31: not reached. Of them 22 to 30 were printed green on e3fcb0cf
+    by me earlier today (commit a184213a and before); 21
+    (table.serve.promises) and 31 (scene.sal.collar.browser) have never
+    been run on the trial: UNKNOWN.
+ Not run again, by the forecast: table.loosesteps, table.fansteps,
+    scene.donnie.mouth-inside (each red on the trial and on the line
+    alike, earlier today).
+
+MISSES
+ 1. Two reds not forecast.
+ 2. Reads beside the run: while files 1 to 6 ran I read prints and the
+    repo's history (grep, git grep, git show; no test, no build). File
+    6's worker died in that time. Whether my reads had a part: UNKNOWN.
+ 3. The order: a file of 883 s stood third, so 11 files were not
+    reached and one was cut.
+ 4. Heartbeat: 8:17:37 PM to 8:41:43 PM is 24 minutes against 20; the
+    runner makes one only between two files and file 3 ran 883 s.

@@ -1,0 +1,998 @@
+HEAD e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (scratch/w-lookbefore-b6589) changes 0 zz 0
+BOUNDS the whole stopped at 1800 s by the wall; a file stopped under 1600 MB available; none started under 1640 MB available or under 2000 MB of disk; no file run twice
+df -m / at the start: /dev/root          25189 14229     10690  58% /
+START OF THE WHOLE 8:22:57 PM available 7165 MB (the available column of free -m), disk 10690 MB (the available column of df -m /)
+
+=== FILE 1 tests/men.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.test.ts
+START 8:22:57 PM at 0 s of the whole; available 7165 MB (the available column of free -m), disk 10690 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.test.ts > the men: stepped like a puppet, and never still > a man's state changes only on a puppet step, on every tick of the three nights
+MEASURED night 1987, 114162 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 507
+MEASURED night 2, 67300 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 292
+MEASURED night 3, 96654 ticks, the three men: changes of state between two puppet steps, his inbox and his face's row left out, 0; changes of his face's row between two puppet steps 383
+
+stdout | tests/men.test.ts > the men: what they do > a line whose act is an action of the table (laughing, leaning in, a small nod) has the man do it on the step read: the step he begins the line on; for a laugh whose line is a row of the table of beats, the first step at or after the line's first tick + the row's startAt
+ACT NOT DONE seed 2, tick 55544, Donnie, line D2.78, act "laugh": the game has him at look at his cards, an action of the game, ticks 55532 to 55612
+ACT NOT DONE seed 3, tick 55520, Sal, line D2.10, act "laugh": the game has him at shuffle, an action of the game, ticks 55372 to 55600
+ACT NOT DONE seed 3, tick 78420, Sal, line D2.38, act "laugh": the game has him at shuffle, an action of the game, ticks 78416 to 78644
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.10, act "laugh": read on tick 55520, 12 ticks after the step the line was first seen on; done false
+ACT READ ON ITS ROW'S STEP seed 3, Sal, line D2.38, act "laugh": read on tick 78420, 4 ticks after the step the line was first seen on; done false
+MEASURED (seeds 1987, 2, 3, silent lengths): 10 lines with an act begun, the act done on the step it is read on (the line's first; a laugh on a row of the table of beats, the row's own first step) in 7, not done in 3, of them with no action of the game on that step 0.
+
+stdout | tests/men.test.ts > the men: what they do > the men look at the player more when his hand moves than when he sits still
+MEASURED looks at the seat on puppet steps in 40 s, the hand still / moving: 572 / 807 over all steps, 261 / 496 outside his own rows
+
+ ✓ |unit| tests/men.test.ts (27 tests) 176202ms
+     ✓ the same seed gives the same poses at every puppet step, and another seed gives others  7126ms
+     ✓ the men look at the player more when his hand moves than when he sits still  561ms
+     ✓ put into the engine's own list of systems in place of the stand-in men, they do not move one happening of a night by a tick  136130ms
+
+ Test Files  1 passed (1)
+      Tests  27 passed (27)
+   Start at  03:22:58
+   Duration  179.20s (transform 2.17s, setup 0ms, import 2.79s, tests 176.20s, environment 0ms)
+
+EXIT 0 of tests/men.test.ts
+END 8:25:58 PM, 181 s by the wall; available at the least 6722 MB, now 7189 MB (the available column of free -m), read each second; disk 10690 MB
+
+=== FILE 2 tests/scene.sal.head-slice.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.head-slice.test.ts
+START 8:25:58 PM at 181 s of the whole; available 7189 MB (the available column of free -m), disk 10690 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) rough, the face in steps: headDrawnAt asked in steps from the drawn head's middle over ticks 1..400: mean 1.1 mm, most 7.0 mm at tick 320, over 30 mm on 0 ticks; largest move in one tick 51.1 mm (tick 320), the drawn head's 51.7 mm (tick 320); its turn from the drawn head's at the most 0.32 deg (tick 320; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) rough, the face smooth: world.men.Sal.headDrawn from the drawn head's middle over ticks 1..400: mean 1.1 mm, most 7.1 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 41.7 mm (tick 320), the drawn head's 42.2 mm (tick 320); its turn from the drawn head's at the most 0.33 deg (tick 323; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > rough: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick
+B2940 (1) rough: world.men.Sal.head (the old slice) from the drawn head's middle over ticks 1..400: mean 185.7 mm, most 328.9 mm at tick 324, over 30 mm on 400 ticks; largest move in one tick 388.4 mm (tick 296), the drawn head's 51.5 mm (tick 320)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) film, the face in steps: headDrawnAt asked in steps from the drawn head's middle over ticks 1..400: mean 0.4 mm, most 7.1 mm at tick 320, over 30 mm on 0 ticks; largest move in one tick 51.1 mm (tick 320), the drawn head's 51.7 mm (tick 320); its turn from the drawn head's at the most 0.32 deg (tick 320; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm
+B2923 (3) film, the face smooth: world.men.Sal.headDrawn from the drawn head's middle over ticks 1..400: mean 0.4 mm, most 7.2 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 41.7 mm (tick 320), the drawn head's 42.2 mm (tick 320); its turn from the drawn head's at the most 0.33 deg (tick 323; within 4.71)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): world.men.Sal.headDrawn stands where his head is drawn (night.later, seed 1987, ticks 1 to 400) > film: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick
+B2940 (1) film: world.men.Sal.head (the old slice) from the drawn head's middle over ticks 1..400: mean 185.7 mm, most 328.9 mm at tick 324, over 30 mm on 400 ticks; largest move in one tick 388.4 mm (tick 296), the drawn head's 51.5 mm (tick 320)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.later, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.later seed 1987: the plan differs on 0 of 3001 ticks (348 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 1.0 mm, most 7.1 mm at tick 323, over 30 mm on 0 ticks; largest move in one tick 56.3 mm (tick 2268), the drawn head's 56.3 mm (tick 2268)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.first, seed 7, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.first seed 7: the plan differs on 0 of 3001 ticks (240 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 4.2 mm at tick 1887, over 30 mm on 0 ticks; largest move in one tick 50.0 mm (tick 1808), the drawn head's 50.0 mm (tick 1808)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.later, seed 31, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.later seed 31: the plan differs on 0 of 3001 ticks (204 ticks drawn from a mix, 0 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 1.3 mm at tick 228, over 30 mm on 0 ticks; largest move in one tick 14.2 mm (tick 2924), the drawn head's 14.2 mm (tick 2924)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > night.first, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds
+B2923 (3) rough, night.first seed 1987: the plan differs on 0 of 3001 ticks (196 ticks drawn from a mix, 52 on a cut sip's walk home); world.men.Sal.headDrawn from the drawn head's middle over ticks 1..3000: mean 0.9 mm, most 4.5 mm at tick 1352, over 30 mm on 0 ticks; largest move in one tick 32.8 mm (tick 1264), the drawn head's 32.7 mm (tick 1264)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2923 (3): the plan headDrawn is summed from is the plan the built man is drawn with > a take's world: headDrawnAt the same asked twice, and the read laid on it is that sum
+MEASURED night.later seed 1987, ticks 0..400: ticks the sum differs asked twice 0; ticks the read laid on a take's world is not that sum 0; ticks the row's bytes hold the read 0
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > rough, night.later seed 2, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) rough, night.later seed 2, ticks 1..3000: a new action starts on 13 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2987 other ticks: mean 0.9 mm, most 3.7 mm (tick 1904), over 15 mm on 0; the 13 ticks a new action starts: most 4.4 mm (tick 1976), over 20 mm on 0; next's turn from the drawn head's at the most 0.49 deg (tick 1976); p on its own tick: mean 0.9 mm, most 3.7 mm (tick 1904), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.6 mm, most 34.0 mm (tick 1904), over 15 mm on 11
+B2948 rough, night.later seed 2, ticks 1..3000: the largest move of p in one tick 33.70 mm (tick 1904); the drawn head's own 34.20 mm (tick 1904)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > rough, night.later seed 1987, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) rough, night.later seed 1987, ticks 1..3000: a new action starts on 16 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2984 other ticks: mean 1.0 mm, most 7.1 mm (tick 323), over 15 mm on 0; the 16 ticks a new action starts: most 4.2 mm (tick 392), over 20 mm on 0; next's turn from the drawn head's at the most 0.34 deg (tick 2904); p on its own tick: mean 1.0 mm, most 7.1 mm (tick 323), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.8 mm, most 57.2 mm (tick 2268), over 15 mm on 45
+B2948 rough, night.later seed 1987, ticks 1..3000: the largest move of p in one tick 56.29 mm (tick 2268); the drawn head's own 56.33 mm (tick 2268)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > rough, night.later seed 3, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) rough, night.later seed 3, ticks 1..3000: a new action starts on 13 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2987 other ticks: mean 0.9 mm, most 1.2 mm (tick 143), over 15 mm on 0; the 13 ticks a new action starts: most 10.8 mm (tick 1692), over 20 mm on 0; next's turn from the drawn head's at the most 3.16 deg (tick 1692); p on its own tick: mean 0.9 mm, most 1.2 mm (tick 143), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.6 mm, most 24.0 mm (tick 2960), over 15 mm on 32
+B2948 rough, night.later seed 3, ticks 1..3000: the largest move of p in one tick 23.13 mm (tick 2960); the drawn head's own 23.18 mm (tick 2960)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > film, night.later seed 2, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) film, night.later seed 2, ticks 1..3000: a new action starts on 13 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2987 other ticks: mean 0.1 mm, most 4.0 mm (tick 1904), over 15 mm on 0; the 13 ticks a new action starts: most 3.6 mm (tick 1976), over 20 mm on 0; next's turn from the drawn head's at the most 0.49 deg (tick 1976); p on its own tick: mean 0.1 mm, most 4.0 mm (tick 1904), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.0 mm, most 34.9 mm (tick 1904), over 15 mm on 11
+B2948 film, night.later seed 2, ticks 1..3000: the largest move of p in one tick 33.70 mm (tick 1904); the drawn head's own 34.22 mm (tick 1904)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > film, night.later seed 1987, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) film, night.later seed 1987, ticks 1..3000: a new action starts on 16 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2984 other ticks: mean 0.1 mm, most 7.2 mm (tick 323), over 15 mm on 0; the 16 ticks a new action starts: most 3.3 mm (tick 392), over 20 mm on 0; next's turn from the drawn head's at the most 0.34 deg (tick 2904); p on its own tick: mean 0.1 mm, most 7.2 mm (tick 323), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.2 mm, most 56.3 mm (tick 2268), over 15 mm on 49
+B2948 film, night.later seed 1987, ticks 1..3000: the largest move of p in one tick 56.29 mm (tick 2268); the drawn head's own 56.32 mm (tick 2268)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2972 (2): world.men.Sal.headDrawn.next is his head as it is drawn on the tick after > film, night.later seed 3, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick
+B2972 (2) film, night.later seed 3, ticks 1..3000: a new action starts on 13 ticks; next unwritten on 0 ticks; next of the tick before against the head drawn on the tick, the 2987 other ticks: mean 0.1 mm, most 0.7 mm (tick 143), over 15 mm on 0; the 13 ticks a new action starts: most 10.6 mm (tick 1692), over 20 mm on 0; next's turn from the drawn head's at the most 3.16 deg (tick 1692); p on its own tick: mean 0.1 mm, most 0.7 mm (tick 143), over 15 mm on 0; for the record, p of the tick before against the head drawn on the tick: mean 1.0 mm, most 23.2 mm (tick 2960), over 15 mm on 32
+B2948 film, night.later seed 3, ticks 1..3000: the largest move of p in one tick 23.13 mm (tick 2960); the drawn head's own 23.19 mm (tick 2960)
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > rough, night.later seed 2, ticks 0, 58, 124, 324
+B2948 rough, seed 2, tick 0 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 2, tick 58 (idle): p 0.8 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 2, tick 124 (call the ante): p 0.8 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.9; nape -5.7 mm
+B2948 rough, seed 2, tick 324 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.7 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 8.0; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > rough, night.later seed 1987, ticks 0, 58, 124, 324
+B2948 rough, seed 1987, tick 0 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 1987, tick 58 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 1987, tick 124 (call the ante): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 1987, tick 324 (lean back): p 5.8 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown -3.9; brow 8.7; temple, his left 11.6; temple, his right 15.0; nape -5.6 mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > rough, night.later seed 3, ticks 0, 58, 124, 324
+B2948 rough, seed 3, tick 0 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 3, tick 58 (idle): p 0.9 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+B2948 rough, seed 3, tick 124 (call the ante): p 0.8 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.9; nape -5.7 mm
+B2948 rough, seed 3, tick 324 (idle): p 0.8 mm from the middle of the tick's own skin's box (half sizes 164.1, 242.9, 198.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 2.0; brow 10.7; temple, his left 13.1; temple, his right 15.8; nape -5.7 mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > film, night.later seed 2, ticks 0, 58, 124, 324
+B2948 film, seed 2, tick 0 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 2, tick 58 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 2, tick 124 (call the ante): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 2, tick 324 (idle): p 0.0 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.6 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 8.5; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > film, night.later seed 1987, ticks 0, 58, 124, 324
+B2948 film, seed 1987, tick 0 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 1987, tick 58 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 1987, tick 124 (call the ante): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 1987, tick 324 (lean back): p 5.8 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown -4.7; brow 9.4; temple, his left 11.6; temple, his right 14.9; nape -4.2 mm
+
+stdout | tests/scene.sal.head-slice.test.ts > B2948: Sal's headDrawn as an ellipsoid stands within 20 mm of his drawn skin at the crown, both temples, the brow and the nape > film, night.later seed 3, ticks 0, 58, 124, 324
+B2948 film, seed 3, tick 0 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 3, tick 58 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 3, tick 124 (call the ante): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.3; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+B2948 film, seed 3, tick 324 (idle): p 0.1 mm from the middle of the tick's own skin's box (half sizes 164.3, 242.9, 199.5 mm against halfM 164.3, 242.9, 182.1); the ellipsoid beyond the skin: crown 1.2; brow 10.6; temple, his left 13.3; temple, his right 15.8; nape -4.7 mm
+
+ ✓ |unit| tests/scene.sal.head-slice.test.ts (25 tests) 55811ms
+     ✓ rough, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm  1612ms
+     ✓ rough, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm  1100ms
+     ✓ rough: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick  781ms
+     ✓ film, the face in steps: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm  1162ms
+     ✓ film, the face smooth: the slice within 30 mm of the drawn head's middle on every tick; its largest move in one tick no more than the drawn head's plus 5 mm  1012ms
+     ✓ film: the old slice, world.men.Sal.head, is left as it is: the stand-in's head, a mean 185.7 mm from the drawn head, 328.2 mm at the most, moving 388.4 mm in one tick  851ms
+     ✓ night.later, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds  4454ms
+     ✓ night.first, seed 7, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds  4045ms
+     ✓ night.later, seed 31, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds  4038ms
+     ✓ night.first, seed 1987, ticks 1 to 3000 (rough): plan.ts from the made tables gives drawAt's mix on every tick, and the slice holds its two bounds  3956ms
+     ✓ a take's world: headDrawnAt the same asked twice, and the read laid on it is that sum  351ms
+     ✓ rough, night.later seed 2, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4362ms
+     ✓ rough, night.later seed 1987, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4377ms
+     ✓ rough, night.later seed 3, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4117ms
+     ✓ film, night.later seed 2, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4418ms
+     ✓ film, night.later seed 1987, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4551ms
+     ✓ film, night.later seed 3, ticks 1 to 3000: next of the tick before within 15 mm of the drawn head (20 mm where a new action starts), p within 15 mm on its own tick  4301ms
+     ✓ rough, night.later seed 2, ticks 0, 58, 124, 324  611ms
+     ✓ rough, night.later seed 1987, ticks 0, 58, 124, 324  595ms
+     ✓ rough, night.later seed 3, ticks 0, 58, 124, 324  755ms
+     ✓ film, night.later seed 2, ticks 0, 58, 124, 324  1431ms
+     ✓ film, night.later seed 1987, ticks 0, 58, 124, 324  1468ms
+     ✓ film, night.later seed 3, ticks 0, 58, 124, 324  1422ms
+
+ Test Files  1 passed (1)
+      Tests  25 passed (25)
+   Start at  03:25:59
+   Duration  58.70s (transform 2.14s, setup 0ms, import 2.71s, tests 55.81s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.head-slice.test.ts
+END 8:26:58 PM, 60 s by the wall; available at the least 6526 MB, now 7184 MB (the available column of free -m), read each second; disk 10690 MB
+
+=== FILE 3 tests/men.headdrawn.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.headdrawn.test.ts
+START 8:26:58 PM at 241 s of the whole; available 7184 MB (the available column of free -m), disk 10690 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > ticks 1 to 400 of night.later, seed 1987, rough, drawn smooth as the game's page draws: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts
+MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53), 400 ticks: world.men.Vince.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 280), over 30.0 mm on 0 ticks; its largest move in a tick 18.858 mm (tick 224), the drawn head's 18.836 mm (tick 224); q carries the crown 0.0 mm off the drawn head's at the most (tick 280); next, read the tick before: 1.1 mm at the most (tick 280), over 30.0 mm on 0 of 397 ticks no action of his starts on; on the 2 ticks one starts 1.9 mm at the most (tick 220), over on 0. The old slice (head, the stand-in's): a mean 61.0 mm from it, 170.7 mm at the most. The tables: the drawer draws a later step of a push's clip on 0 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 0 ticks he says one of 0 lines none said, over 0.05 mm on 0 of the 0 lines; on the 400 ticks he says none 0.016 mm at the most (tick 280).
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), 400 ticks: world.men.Donnie.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 380), over 30.0 mm on 0 ticks; its largest move in a tick 17.698 mm (tick 256), the drawn head's 17.702 mm (tick 256); q carries the crown 0.0 mm off the drawn head's at the most (tick 284); next, read the tick before: 1.1 mm at the most (tick 380), over 30.0 mm on 0 of 396 ticks no action of his starts on; on the 3 ticks one starts 1.1 mm at the most (tick 192), over on 0. The old slice (head, the stand-in's): a mean 59.4 mm from it, 309.3 mm at the most. The tables: the drawer draws a later step of a push's clip on 0 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 116 ticks he says one of 1 lines 0.010 mm at the most (E3.04, tick 16), over 0.05 mm on 0 of the 1 lines; on the 284 ticks he says none 0.013 mm at the most (tick 284).
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > ticks 1 to 400 of night.later, seed 1987, film, drawn smooth as the game's page draws: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts
+MEASURED Vince, film (public/assets/men/vince-head.film.glb blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81; public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530), 400 ticks: world.men.Vince.headDrawn p a mean 0.0 mm from the drawn head's middle, 0.0 mm at the most (tick 288), over 30.0 mm on 0 ticks; its largest move in a tick 18.858 mm (tick 224), the drawn head's 18.853 mm (tick 224); q carries the crown 0.0 mm off the drawn head's at the most (tick 280); next, read the tick before: 0.0 mm at the most (tick 288), over 30.0 mm on 0 of 397 ticks no action of his starts on; on the 2 ticks one starts 1.6 mm at the most (tick 220), over on 0. The old slice (head, the stand-in's): a mean 60.5 mm from it, 170.4 mm at the most. The tables: the drawer draws a later step of a push's clip on 0 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 0 ticks he says one of 0 lines none said, over 0.05 mm on 0 of the 0 lines; on the 400 ticks he says none 0.016 mm at the most (tick 280).
+MEASURED Donnie, film (public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1; public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555), 400 ticks: world.men.Donnie.headDrawn p a mean 0.0 mm from the drawn head's middle, 0.0 mm at the most (tick 380), over 30.0 mm on 0 ticks; its largest move in a tick 17.698 mm (tick 256), the drawn head's 17.695 mm (tick 256); q carries the crown 0.0 mm off the drawn head's at the most (tick 284); next, read the tick before: 0.0 mm at the most (tick 380), over 30.0 mm on 0 of 396 ticks no action of his starts on; on the 3 ticks one starts 0.0 mm at the most (tick 288), over on 0. The old slice (head, the stand-in's): a mean 59.7 mm from it, 309.1 mm at the most. The tables: the drawer draws a later step of a push's clip on 0 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 116 ticks he says one of 1 lines 0.010 mm at the most (E3.04, tick 16), over 0.05 mm on 0 of the 1 lines; on the 284 ticks he says none 0.013 mm at the most (tick 284).
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > every tick of the whole night of seed 2 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+MEASURED night.first seed 2, rough, list read: over at tick 71492, 205.1 s
+MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53), 71492 ticks: world.men.Vince.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 32188), over 15.0 mm on 0 ticks; its largest move in a tick 50.884 mm (tick 32212), the drawn head's 50.816 mm (tick 32212); q carries the crown 0.0 mm off the drawn head's at the most (tick 45751); next, read the tick before: 5.7 mm at the most (tick 52296), over 15.0 mm on 0 of 71265 ticks no action of his starts on; on the 226 ticks one starts 15.6 mm at the most (tick 32180), over on 1. The old slice (head, the stand-in's): a mean 67.5 mm from it, 259.2 mm at the most. The tables: the drawer draws a later step of a push's clip on 912 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 4412 ticks he says one of 45 lines 0.017 mm at the most (A6.73, tick 45805), over 0.05 mm on 0 of the 45 lines; on the 67080 ticks he says none 0.016 mm at the most (tick 67256).
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), 71492 ticks: world.men.Donnie.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 60376), over 15.0 mm on 0 ticks; its largest move in a tick 41.881 mm (tick 4360), the drawn head's 41.906 mm (tick 4360); q carries the crown 0.0 mm off the drawn head's at the most (tick 4356); next, read the tick before: 4.9 mm at the most (tick 4312), over 15.0 mm on 0 of 71088 ticks no action of his starts on; on the 403 ticks one starts 19.2 mm at the most (tick 48196), over on 2. The old slice (head, the stand-in's): a mean 47.5 mm from it, 391.8 mm at the most. The tables: the drawer draws a later step of a push's clip on 52 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 88 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 10976 ticks he says one of 61 lines 0.014 mm at the most (A6.54, tick 60376), over 0.05 mm on 0 of the 61 lines; on the 60516 ticks he says none 0.014 mm at the most (tick 35995).
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > every tick of the whole night of seed 1987 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+MEASURED night.first seed 1987, rough, list read: over at tick 122309, 356.5 s
+MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53), 122309 ticks: world.men.Vince.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 68380), over 15.0 mm on 0 ticks; its largest move in a tick 50.812 mm (tick 35200), the drawn head's 50.745 mm (tick 35200); q carries the crown 0.0 mm off the drawn head's at the most (tick 7519); next, read the tick before: 5.6 mm at the most (tick 19700), over 15.0 mm on 0 of 121910 ticks no action of his starts on; on the 398 ticks one starts 15.6 mm at the most (tick 35168), over on 2. The old slice (head, the stand-in's): a mean 70.2 mm from it, 265.5 mm at the most. The tables: the drawer draws a later step of a push's clip on 836 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 6600 ticks he says one of 60 lines 0.017 mm at the most (A6.70, tick 96680), over 0.05 mm on 0 of the 60 lines; on the 115709 ticks he says none 0.016 mm at the most (tick 60128).
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), 122309 ticks: world.men.Donnie.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 35536), over 15.0 mm on 0 ticks; its largest move in a tick 35.311 mm (tick 38952), the drawn head's 35.316 mm (tick 38952); q carries the crown 0.0 mm off the drawn head's at the most (tick 38897); next, read the tick before: 2.1 mm at the most (tick 96092), over 15.0 mm on 0 of 121565 ticks no action of his starts on; on the 743 ticks one starts 15.7 mm at the most (tick 38892), over on 1. The old slice (head, the stand-in's): a mean 47.1 mm from it, 372.1 mm at the most. The tables: the drawer draws a later step of a push's clip on 684 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 92 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 15520 ticks he says one of 73 lines 0.021 mm at the most (A12.09, tick 38899), over 0.05 mm on 0 of the 73 lines; on the 106789 ticks he says none 0.015 mm at the most (tick 98640).
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > every tick of the whole night of seed 3 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn
+MEASURED night.first seed 3, rough, list read: over at tick 101814, 300.6 s
+MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53), 101814 ticks: world.men.Vince.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 30816), over 15.0 mm on 0 ticks; its largest move in a tick 50.821 mm (tick 85724), the drawn head's 50.753 mm (tick 85724); q carries the crown 0.0 mm off the drawn head's at the most (tick 3580); next, read the tick before: 5.6 mm at the most (tick 101168), over 15.0 mm on 0 of 101448 ticks no action of his starts on; on the 365 ticks one starts 15.6 mm at the most (tick 50752), over on 2. The old slice (head, the stand-in's): a mean 70.7 mm from it, 257.8 mm at the most. The tables: the drawer draws a later step of a push's clip on 1324 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 0 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 5908 ticks he says one of 53 lines 0.016 mm at the most (A6.53, tick 19069), over 0.05 mm on 0 of the 53 lines; on the 95906 ticks he says none 0.016 mm at the most (tick 55908).
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), 101814 ticks: world.men.Donnie.headDrawn p a mean 1.1 mm from the drawn head's middle, 1.1 mm at the most (tick 54319), over 15.0 mm on 0 ticks; its largest move in a tick 27.192 mm (tick 27864), the drawn head's 27.207 mm (tick 27864); q carries the crown 0.0 mm off the drawn head's at the most (tick 85935); next, read the tick before: 1.9 mm at the most (tick 7092), over 15.0 mm on 0 of 101191 ticks no action of his starts on; on the 622 ticks one starts 20.5 mm at the most (tick 16576), over on 2. The old slice (head, the stand-in's): a mean 48.2 mm from it, 337.3 mm at the most. The tables: the drawer draws a later step of a push's clip on 56 ticks; the pose the sum lays is not the one drawn on 0 ticks; a laugh is laid over his action on 60 ticks, the size the sum lays is not the drawer's on 0. The line he says: p from the drawn head's point where the table's box's middle is, on the 14204 ticks he says one of 66 lines 0.019 mm at the most (A12.09, tick 85933), over 0.05 mm on 0 of the 66 lines; on the 87610 ticks he says none 0.014 mm at the most (tick 21132).
+
+stdout | tests/men.headdrawn.test.ts > world.men.{Vince, Donnie}.headDrawn stands where each man's head is drawn (the lead's B2943 (2), B2948, B3338 (1), B3369) > Donnie's line F1.33 on the whole night of seed 3 (night.first, rough, list read), drawn smooth: on every tick he says it p stands within 0.05 mm of the drawn head's point where the table's box's middle is (B3525 (2); it was NOT MET until the sum was given the line's nods, lifts and beats: 2.867 mm at the most on the 472 ticks, tick 27588)
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), night.first seed 3, the 472 ticks he says F1.33: p 0.013 mm at the most from the drawn head's point (tick 27424)
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > the read is not listed among his row's fields, the state's bytes are the same before and after it is read, asked twice in a tick it says the same, and its sizes are the head's table's
+MEASURED Vince at tick 120 of night.later, seed 1987: p (-0.8171, 1.3288, 0.0048), q (-0.0056, 0.6601, 0.0040, 0.7512), halfM 0.13697, 0.19032, 0.15642, radiusM 0.13697; the bytes of his row 1388 letters, the same after the read
+MEASURED Donnie at tick 120 of night.later, seed 1987: p (0.8683, 1.2735, -0.0069), q (0.0221, -0.3857, 0.0092, 0.9223), halfM 0.12824, 0.1984, 0.14209, radiusM 0.12824; the bytes of his row 1186 letters, the same after the read
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > each man's head.json is what the tool gives from his body's and his head's files (both tiers read; the film head's box, the rough head's stand-off written in it)
+MEASURED /home/user/workspace/VR-Poker/src/scenes/vince/built/head.json: equal to the tool's text (31470 letters); from public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53; public/assets/men/vince-head.film.glb blob c7ad6fb56ad7a72bbd654e74c56d9d18592bdc81; public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; the rough head's box stands 1.1 mm (middle) and 1.1 mm (half sizes) off the film head's
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > each man's head.json is what the tool gives from his body's and his head's files (both tiers read; the film head's box, the rough head's stand-off written in it)
+MEASURED /home/user/workspace/VR-Poker/src/scenes/donnie/built/head.json: equal to the tool's text (34099 letters); from public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e; public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1; public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; the rough head's box stands 1.1 mm (middle) and 0.4 mm (half sizes) off the film head's
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > head.json's late steps' table is the rough body's reach's own, and the count from it gives the reach's count on a grid of tops for every clip of a push
+MEASURED Vince, rough (public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53): head.json's late equal to the reach's lateTable(); 9 clips of a push, 43245 tops on the grid (x, z from -0.6 to 0.6 m by 0.04; y 0.74 to 0.9 m), late on 39201 of them (20 steps at the most): the count from the table differs from the reach's lateOf on 0
+MEASURED Donnie, rough (public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e): head.json's late equal to the reach's lateTable(); 9 clips of a push, 43245 tops on the grid (x, z from -0.6 to 0.6 m by 0.04; y 0.74 to 0.9 m), late on 38043 of them (18 steps at the most): the count from the table differs from the reach's lateOf on 0
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > the sum's copy of the reach's lookTickBefore gives what the reach's gives
+MEASURED lookTickBeforeOf (src/scenes/men/headsum.ts) against lookTickBefore (src/scenes/men/reach.ts): the same on 45 of 45 states
+
+stdout | tests/men.headdrawn.test.ts > the read of world.men.{Vince, Donnie}.headDrawn and the tables it is summed from > MEASURED, no bar: what the sum leaves out (ticks 1 to 3,000 of night.first, seed 1987, rough)
+MEASURED Vince, rough (public/assets/men/vince-head.rough.glb blob 83483fad785a2a51de3b094bd46f2ae5352e6b7e; public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53), ticks 1 to 3000 of night.first, seed 1987, list read, p from the drawn head's middle: as the world holds it a mean 1.1 mm, 1.1 mm at the most (tick 2295); with the lines' files a mean 1.1 mm, 1.1 mm at the most (tick 2295); with the lines' files and the drawn pose a mean 1.1 mm, 1.1 mm at the most (tick 2295); in steps, against the man drawn in steps a mean 1.1 mm, 1.1 mm at the most (tick 1544). Ticks the reach draws a later step of a push's clip: 0. Ticks a laugh is laid over his action: 0.
+MEASURED Donnie, rough (public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f; public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e), ticks 1 to 3000 of night.first, seed 1987, list read, p from the drawn head's middle: as the world holds it a mean 1.1 mm, 1.1 mm at the most (tick 377); with the lines' files a mean 1.1 mm, 1.1 mm at the most (tick 377); with the lines' files and the drawn pose a mean 1.1 mm, 1.1 mm at the most (tick 377); in steps, against the man drawn in steps a mean 1.1 mm, 1.1 mm at the most (tick 380). Ticks the reach draws a later step of a push's clip: 0. Ticks a laugh is laid over his action: 0.
+
+ ✓ |unit| tests/men.headdrawn.test.ts (14 tests) 878353ms
+     ✓ ticks 1 to 400 of night.later, seed 1987, rough, drawn smooth as the game's page draws: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts  2692ms
+     ✓ ticks 1 to 400 of night.later, seed 1987, film, drawn smooth as the game's page draws: p within 30 mm, the largest move in a tick no more than the drawn head's plus 5 mm, q within the turn that moves the crown 20 mm, next within 30 mm where no action starts  2123ms
+     ✓ every tick of the whole night of seed 2 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn  205294ms
+     ✓ every tick of the whole night of seed 1987 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn  356719ms
+     ✓ every tick of the whole night of seed 3 (night.first, rough, list read), drawn smooth: p within 15 mm of the drawn head's middle, and the pose the sum lays the clip and step drawn  300746ms
+     ✓ each man's head.json is what the tool gives from his body's and his head's files (both tiers read; the film head's box, the rough head's stand-off written in it)  1203ms
+     ✓ head.json's late steps' table is the rough body's reach's own, and the count from it gives the reach's count on a grid of tops for every clip of a push  308ms
+     ✓ MEASURED, no bar: what the sum leaves out (ticks 1 to 3,000 of night.first, seed 1987, rough)  9136ms
+
+ Test Files  1 passed (1)
+      Tests  11 passed | 3 expected fail (14)
+   Start at  03:26:59
+   Duration  881.35s (transform 2.26s, setup 0ms, import 2.82s, tests 878.35s, environment 0ms)
+
+EXIT 0 of tests/men.headdrawn.test.ts
+END 8:41:41 PM, 883 s by the wall; available at the least 6587 MB, now 7176 MB (the available column of free -m), read each second; disk 10690 MB
+
+HEARTBEAT c370cbd89c8e57ce55cbd8e9b3e46d45d786d301 at 8:41:43 PM on 5b3f3b5ced32ff4fb0a1cc014cb0f0a3546df304 (between two files)
+
+=== FILE 4 tests/scene.sal.engine-integration.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.engine-integration.test.ts
+START 8:41:44 PM at 1124 s of the whole; available 7187 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.engine-integration.test.ts > Call 263: Full-Engine 3-Hand Sal Integration & Determinism Audit > drives BuiltSal, SalPuppet, and Smoke through 3 complete poker hands via createEngine/makeSystems with finite in-bounds state, zero per-tick GPU allocations, and bit-exact 2-run determinism (film)
+MEASURED Call 263 3-hand full-engine (film, seed=1987): hands=3 ticks=18675 newGeo=0 newMat=0 newTex=0 actions=24 gazeTargets=9 lines=51 maxViseme=0.500 maxSmile=0.949 maxScowl=1.000 maxLaugh=1.000 ember=[2.40,10.40] maxSmokeLag=0.0001mm handDigests=6c1ab6eb10e7,5b83a2e0959b,def801b0a726 bitExact=true
+
+stdout | tests/scene.sal.engine-integration.test.ts > Call 263: Full-Engine 3-Hand Sal Integration & Determinism Audit > drives BuiltSal, SalPuppet, and Smoke through 3 complete poker hands via createEngine/makeSystems with finite in-bounds state, zero per-tick GPU allocations, and bit-exact 2-run determinism (rough)
+MEASURED Call 263 3-hand full-engine (rough, seed=1987): hands=3 ticks=18675 newGeo=0 newMat=0 newTex=0 actions=24 gazeTargets=9 lines=51 maxViseme=0.500 maxSmile=0.949 maxScowl=1.000 maxLaugh=1.000 ember=[2.40,10.40] maxSmokeLag=0.0001mm handDigests=4453b4614697,5b83a2e0959b,f81fdf8c7f20 bitExact=true
+
+ ✓ |unit| tests/scene.sal.engine-integration.test.ts (2 tests) 106389ms
+     ✓ drives BuiltSal, SalPuppet, and Smoke through 3 complete poker hands via createEngine/makeSystems with finite in-bounds state, zero per-tick GPU allocations, and bit-exact 2-run determinism (film)  56331ms
+     ✓ drives BuiltSal, SalPuppet, and Smoke through 3 complete poker hands via createEngine/makeSystems with finite in-bounds state, zero per-tick GPU allocations, and bit-exact 2-run determinism (rough)  50055ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:41:45
+   Duration  109.08s (transform 2.01s, setup 0ms, import 2.51s, tests 106.39s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.engine-integration.test.ts
+END 8:43:35 PM, 111 s by the wall; available at the least 6627 MB, now 7194 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 5 tests/scene.sal.b707-sip-look.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.b707-sip-look.test.ts
+START 8:43:35 PM at 1238 s of the whole; available 7192 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.2219 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=86 boundary=6 cut=16) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1742 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=86 boundary=6 cut=16)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1820 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=75 boundary=5 cut=16) cum(hold=161 boundary=11 cut=32)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1797 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=31 boundary=4 cut=13) cum(hold=192 boundary=15 cut=45)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=1987 ticks 90000..end (endTick=122312, over=true): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=41 boundary=4 cut=5) cum(hold=233 boundary=19 cut=50)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=30 boundary=3 cut=10) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1679 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=30 boundary=3 cut=10)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=2 ticks 45000..end (endTick=71492, over=true): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=80 boundary=6 cut=24) cum(hold=110 boundary=9 cut=34)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 0..22500 (endTick=22500, over=false): maxHeadRad=0.1585 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=25 boundary=2 cut=12)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 22500..45000 (endTick=45000, over=false): maxHeadRad=0.1800 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=36 boundary=6 cut=3) cum(hold=61 boundary=8 cut=15)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 45000..67500 (endTick=67500, over=false): maxHeadRad=0.1331 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=25 boundary=2 cut=12) cum(hold=86 boundary=10 cut=27)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 67500..90000 (endTick=90000, over=false): maxHeadRad=0.1831 maxHoldMm=0.000 maxHoldDeg=0.016 maxMouthMm=0.000 part(hold=78 boundary=6 cut=10) cum(hold=164 boundary=16 cut=37)
+
+stdout | tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad
+MEASURED seed=3 ticks 90000..end (endTick=101816, over=true): maxHeadRad=0.0722 maxHoldMm=0.000 maxHoldDeg=0.000 maxMouthMm=0.000 part(hold=0 boundary=0 cut=0) cum(hold=164 boundary=16 cut=37)
+
+ ❯ |unit| tests/scene.sal.b707-sip-look.test.ts (16 tests | 1 failed) 83770ms
+     ✓ eases look out over grab-6..grab, holds nil on grab..back, eases in over back..back+6, and keeps eyes on target 245ms
+     ✓ seed 1987 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  7084ms
+     ✓ seed 1987 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5761ms
+     ✓ seed 1987 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6662ms
+     ✓ seed 1987 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  7146ms
+     ✓ seed 1987 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  10833ms
+     ✓ seed 2 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5238ms
+     ✓ seed 2 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5694ms
+     ✓ seed 2 ticks 45000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  7160ms
+     ✓ seed 3 ticks 0..22500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5200ms
+     ✓ seed 3 ticks 22500..45000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  5570ms
+     ✓ seed 3 ticks 45000..67500 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6128ms
+     ✓ seed 3 ticks 67500..90000 (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  6257ms
+     ✓ seed 3 ticks 90000..end (Sal + table drawn): hold <= 5 mm / 1 deg, mouth <= 2 mm, cut speed <= whole sip, max head step <= 0.30 rad  3439ms
+     × the longest list of befores in the three nights is under the most it may hold (16) 6ms
+     ✓ the rule keeps 16 starts that fall inside each other's mix, and keeps the newest 16 where a 17th would have to be kept 2ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/scene.sal.b707-sip-look.test.ts > B707 + B703 (2): Sal sip look-ease, cut-sip carry-home, and <= 0.30 rad head turn > the longest list of befores in the three nights is under the most it may hold (16)
+AssertionError: seed 3: the longest list, Donnie at tick 52120: expected 16 to be less than 16
+ ❯ tests/scene.sal.b707-sip-look.test.ts:387:105
+    385|       expect(longest!.over, `seed ${seed}: walked to its end`).toBe(tr…
+    386|       expect(longest!.most, `seed ${seed}: a list was read`).toBeGreat…
+    387|       expect(longest!.most, `seed ${seed}: the longest list, ${longest…
+       |                                                                                                         ^
+    388|       said.push(`seed ${seed} ${longest!.most} starts (${longest!.man}…
+    389|     }
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 15 passed (16)
+   Start at  03:43:36
+   Duration  86.44s (transform 2.08s, setup 0ms, import 2.48s, tests 83.77s, environment 0ms)
+
+EXIT 1 of tests/scene.sal.b707-sip-look.test.ts
+END 8:45:03 PM, 88 s by the wall; available at the least 6648 MB, now 7189 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 6 tests/men.lookstand.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.lookstand.test.ts
+START 8:45:03 PM at 1326 s of the whole; available 7187 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+⎯⎯⎯⎯⎯⎯ Unhandled Errors ⎯⎯⎯⎯⎯⎯
+
+Vitest caught 1 unhandled error during the test run.
+This might cause false positive tests. Resolve unhandled errors to make sure your tests are not affected.
+
+⎯⎯⎯⎯⎯⎯ Unhandled Error ⎯⎯⎯⎯⎯⎯⎯
+Error: [vitest-pool]: Worker forks emitted error.
+ ❯ EventEmitter.onTaskError node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3526:21
+ ❯ EventEmitter.emit node:events:524:28
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3092:22
+ ❯ ChildProcess.emit node:events:524:28
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+Caused by: Error: Worker exited unexpectedly
+ ❯ ChildProcess.emitUnexpectedExit node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:3090:33
+ ❯ ChildProcess.emit node:events:524:28
+ ❯ ChildProcess._handle.onexit node:internal/child_process:293:12
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯
+
+
+ Test Files   (1)
+      Tests   (3)
+     Errors  1 error
+   Start at  03:45:04
+   Duration  14.05s (transform 1.83s, setup 0ms, import 2.32s, tests 0ms, environment 0ms)
+
+EXIT 1 of tests/men.lookstand.test.ts
+END 8:45:19 PM, 16 s by the wall; available at the least 6735 MB, now 7182 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 7 tests/scene.sal.befores-keep.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.befores-keep.test.ts
+START 8:45:19 PM at 1342 s of the whole; available 7180 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.befores-keep.test.ts > befores keeps a start for as long as the man's character asks (B2709 (1)) > a second start at every gap: the cut sip stays in befores under the man's count and goes at it; Sal names no count and his goes at 9
+MEASURED befores after a second start, the gap from 1 puppet step up: Vince (asks 57): 60 walks, the cut sip kept at every gap to 56 puppet steps, gone from 57; Donnie (asks 46): 49 walks, the cut sip kept at every gap to 45 puppet steps, gone from 46; Sal (names no count): 12 walks, the cut sip kept at every gap to 8 puppet steps, gone from 9; 0 gaps of 121 not as the count says
+
+stdout | tests/scene.sal.befores-keep.test.ts > befores keeps a start for as long as the man's character asks (B2709 (1)) > a start on every gap of 1 to 6 puppet steps after the cut, the man asking 57: no step throws and befores is never over 16
+MEASURED befores under a start on every gap, Vince's character asking 57 (the most 16): gap 1: longest list 16, the cut sip gone at start 15 after the idle, 21 puppet steps after the cut; gap 2: longest list 16, the cut sip gone at start 15 after the idle, 36 puppet steps after the cut; gap 3: longest list 16, the cut sip gone at start 15 after the idle, 51 puppet steps after the cut; gap 4: longest list 16, the cut sip gone at start 15 after the idle, 66 puppet steps after the cut; gap 5: longest list 16, the cut sip gone at start 15 after the idle, 81 puppet steps after the cut; gap 6: longest list 16, the cut sip gone at start 15 after the idle, 96 puppet steps after the cut
+
+ ✓ |unit| tests/scene.sal.befores-keep.test.ts (2 tests) 164ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:45:19
+   Duration  1.40s (transform 824ms, setup 0ms, import 1.06s, tests 164ms, environment 0ms)
+
+EXIT 0 of tests/scene.sal.befores-keep.test.ts
+END 8:45:22 PM, 3 s by the wall; available at the least 6919 MB, now 7188 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 8 tests/men.limit.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.limit.test.ts
+START 8:45:22 PM at 1345 s of the whole; available 7188 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.limit.test.ts > the limit on the men's built files of one page (B208, 3a) > a request that never answers: the build waits, and when the limit ends the stand-in is drawn and the reason kept
+MEASURED a drawer that never answers: the build ended when the test fired the 30 second timer by hand (no wall time), the stand-in was built once, kept: "his built files did not come within 30 seconds (B208): the stand-in is drawn"
+
+ ✓ |unit| tests/men.limit.test.ts (6 tests) 13ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  03:45:22
+   Duration  1.31s (transform 881ms, setup 0ms, import 1.13s, tests 13ms, environment 0ms)
+
+EXIT 0 of tests/men.limit.test.ts
+END 8:45:25 PM, 3 s by the wall; available at the least 6911 MB, now 7180 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 9 tests/men.tells.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/men.tells.test.ts
+START 8:45:25 PM at 1348 s of the whole; available 7180 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/men.tells.test.ts > the men: the tick each tell was put on and taken off > tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)
+seed 2 (silent lengths): 67300 ticks; the game said "a tell shows" 11 times and "a tell stops" 11 times; on the slices 11 words put on, 11 taken off
+seed 1987 (silent lengths): 114162 ticks; the game said "a tell shows" 20 times and "a tell stops" 20 times; on the slices 20 words put on, 20 taken off
+seed 3 (silent lengths): 96654 ticks; the game said "a tell shows" 14 times and "a tell stops" 14 times; on the slices 14 words put on, 14 taken off
+
+ ✓ |unit| tests/men.tells.test.ts (3 tests) 3187ms
+     ✓ tellSince and tellUntil track every put-on and take-off across whole nights (silent lengths)  2982ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:45:26
+   Duration  4.65s (transform 1.01s, setup 0ms, import 1.27s, tests 3.19s, environment 0ms)
+
+EXIT 0 of tests/men.tells.test.ts
+END 8:45:31 PM, 6 s by the wall; available at the least 6869 MB, now 7181 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 10 tests/scene.sal.lifecycle.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.lifecycle.test.ts
+START 8:45:31 PM at 1354 s of the whole; available 7179 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.lifecycle.test.ts > Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Repeated Lifecycle Audit > runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough
+MEASURED Call 260 1000-tick stability (film): ticks=1000 newGeo=0 newMat=0 newTex=0 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.lifecycle.test.ts > Call 260: Sal Scene GPU Disposal, 1,000-Tick Zero-GPU-Allocation & Repeated Lifecycle Audit > runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough
+MEASURED Call 260 1000-tick stability (rough): ticks=1000 newGeo=0 newMat=0 newTex=0 maxSmokeLag=0.0001mm
+
+ ✓ |unit| tests/scene.sal.lifecycle.test.ts (4 tests) 14623ms
+     ✓ disposes every BufferGeometry, Material, ShaderMaterial, and owned Texture cleanly and idempotently on double-dispose (film & rough)  1956ms
+     ✓ disposes stand-in buildMan resources idempotently, cleans orphaned textures in wearWorld, and disposes prior drawer on makeManSystem rebuild  935ms
+     ✓ runs 1,000 consecutive ticks across speech, gaze, blinks, actions, interrupts, and smoke with strictly zero GPU allocations on film and rough  2733ms
+     ✓ resets deterministically across repeated mount -> animate -> mid-clip interrupt -> night-reset -> dispose cycles with film <-> rough switching  8996ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:45:32
+   Duration  16.49s (transform 1.96s, setup 0ms, import 1.69s, tests 14.62s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.lifecycle.test.ts
+END 8:45:49 PM, 18 s by the wall; available at the least 6548 MB, now 7194 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 11 tests/scene.sal.audio-and-perf.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.audio-and-perf.test.ts
+START 8:45:49 PM at 1372 s of the whole; available 7193 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough
+MEASURED Call 265 1000-tick steady-state (film): ticks=1000 checkpoints=0,250,500,750,999 newGeo=0 newMat=0 newTex=0 salMeshes=17 salNodes=78 smokeMeshes=2 tableMeshes=94 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough
+MEASURED Call 265 1000-tick steady-state (rough): ticks=1000 checkpoints=0,250,500,750,999 newGeo=0 newMat=0 newTex=0 salMeshes=7 salNodes=66 smokeMeshes=2 tableMeshes=94 maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough
+MEASURED Call 265 spatial audio (film): events=6 maxMouthDrift=211.3mm maxCigarToMouth=171.5mm maxCigarToHandR=64.9mm minGlassToMouth=64.3mm maxGlassToHandL=135.6mm maxSmokeLag=0.0001mm
+
+stdout | tests/scene.sal.audio-and-perf.test.ts > Call 265: Sal 1,000-Tick Zero-GPU-Allocation, Mesh-Count Constancy & Spatial Audio Placement Audit > verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough
+MEASURED Call 265 spatial audio (rough): events=6 maxMouthDrift=211.3mm maxCigarToMouth=171.5mm maxCigarToHandR=64.9mm minGlassToMouth=63.0mm maxGlassToHandL=135.6mm maxSmokeLag=0.0001mm
+
+ ✓ |unit| tests/scene.sal.audio-and-perf.test.ts (2 tests) 12360ms
+     ✓ runs 1,000 consecutive ticks of active Sal gameplay (speaking, laughing, puffing, dealing, chip push, sip, smoke, lamp toggles) with zero GPU allocations and constant mesh/child counts at checkpoints 0, 250, 500, 750, 999 on film and rough  10468ms
+     ✓ verifies every Sal spatial audio anchor and emitted sound placement (mouth, cigar, glass, chips, hand) stays finite, within room bounds, and aligned with Sal's live world pose across speaking, laughing, puffing, drinking, and dealing on film and rough  1890ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  03:45:50
+   Duration  14.23s (transform 1.96s, setup 0ms, import 1.70s, tests 12.36s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.audio-and-perf.test.ts
+END 8:46:04 PM, 15 s by the wall; available at the least 6577 MB, now 7207 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 12 tests/scene.sal.vr-and-resilience.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.vr-and-resilience.test.ts
+START 8:46:04 PM at 1387 s of the whole; available 7205 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough
+MEASURED Call 261 VR frustum audit (film): headings=504 skinned=10 morph=1 rigid=6 visibleRigidChecks=3024 falseCulls=0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough
+MEASURED Call 261 VR frustum audit (rough): headings=504 skinned=2 morph=1 rigid=4 visibleRigidChecks=2016 falseCulls=0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick
+MEASURED Call 261 NaN/Inf resilience (film): maxBoneRecoveryDiff=0.00e+0 cigarTipDiff=0.00e+0
+
+stdout | tests/scene.sal.vr-and-resilience.test.ts > Call 261: 360-Degree VR Skinned-Mesh Frustum-Culling & NaN/Infinity Input Resilience Audit > resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick
+MEASURED Call 261 NaN/Inf resilience (rough): maxBoneRecoveryDiff=0.00e+0 cigarTipDiff=0.00e+0
+
+ ✓ |unit| tests/scene.sal.vr-and-resilience.test.ts (3 tests) 4105ms
+     ✓ passes 360-degree VR frustum-culling audit across 72 yaw/pitch headings and rest + 6 extreme poses on film and rough  1164ms
+     ✓ resists NaN, Infinity, -Infinity, out-of-range gaze/visemes/mood/tick/action on BuiltSal & Smoke and recovers cleanly on next valid tick  1498ms
+     ✓ resists bad ticks, non-finite player gaze/hands, and corrupt actions in makeManSystem and self-heals on valid ticks (film & rough)  1441ms
+
+ Test Files  1 passed (1)
+      Tests  3 passed (3)
+   Start at  03:46:05
+   Duration  5.83s (transform 1.26s, setup 0ms, import 1.55s, tests 4.10s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.vr-and-resilience.test.ts
+END 8:46:12 PM, 8 s by the wall; available at the least 6646 MB, now 7185 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 13 tests/scene.sal.loading.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.loading.test.ts
+START 8:46:12 PM at 1395 s of the whole; available 7185 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.loading.test.ts > loading the built Sal > the word in shipped.ts is true to the disk: yes with all four files in public/assets/men/, no with none
+MEASURED 4 of 4 built files of Sal are in public/assets/men/; BUILT_FILES_ON_MAIN is true
+
+stdout | tests/scene.sal.loading.test.ts > what the built Sal wears > SKIPPED with no built files of Sal on this machine. With them: every material name of the body's and the head's files maps to a material of the world or is on the list of the kept
+MEASURED the material names of the film files: sal_clay_skin: kept; sal_button: kept; sal_cloth_pinstripe: the world's wool; sal_cloth_square: kept; sal_metal_ring: kept; sal_cloth_shirt: kept; sal_leather_shoe: kept; sal_cloth_tie: kept; sal_cloth_waistcoat: kept; clay_cigar.001: kept; clay_band.001: kept; clay_ember.001: kept; clay_ash.001: kept; clay_eye.001: kept; clay_head: kept
+
+ ✓ |unit| tests/scene.sal.loading.test.ts (7 tests) 48ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  03:46:12
+   Duration  1.12s (transform 710ms, setup 0ms, import 908ms, tests 48ms, environment 0ms)
+
+EXIT 0 of tests/scene.sal.loading.test.ts
+END 8:46:14 PM, 2 s by the wall; available at the least 7017 MB, now 7179 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 14 tests/scene.vince.loading.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.vince.loading.test.ts
+START 8:46:14 PM at 1397 s of the whole; available 7177 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.film.glb
+
+stderr | tests/scene.vince.loading.test.ts > loading the built Vince > forwards stage.tier (film and rough) cleanly to loader and falls back to stand-in on 404
+a built file of Vince's was not found or did not join: 404 vince-body.rough.glb
+
+ ✓ |unit| tests/scene.vince.loading.test.ts (5 tests | 1 skipped) 10ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed | 1 skipped (5)
+   Start at  03:46:15
+   Duration  433ms (transform 162ms, setup 0ms, import 252ms, tests 10ms, environment 0ms)
+
+EXIT 0 of tests/scene.vince.loading.test.ts
+END 8:46:16 PM, 2 s by the wall; available at the least 7038 MB, now 7190 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 15 tests/scene.sal.serve.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.serve.test.ts
+START 8:46:16 PM at 1399 s of the whole; available 7189 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 1 (film). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s
+MEASURED serve all 18 kinds (film, 17 felt + 1 floor): worstGrip=0.000 mm (<=10), worstElbow=162.68 deg (dice(L)@98, <=174), worstRate=370.2 deg/s (dice at slideOffset=61, <=400)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 1 (rough). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s
+MEASURED serve all 18 kinds (rough, 17 felt + 1 floor): worstGrip=0.000 mm (<=10), worstElbow=162.68 deg (dice(L)@98, <=174), worstRate=391.6 deg/s (dice at slideOffset=62, <=400)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases
+MEASURED serve clearance (241 ticks across 3 phases): worstGlassCenterDist=91.7 mm (>36 mm), worstCigarDist=183.5 mm (>100 mm)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 3. forward trunk lean stays within the 25 degree serve limit plus <= 1 deg idle breath
+MEASURED serve lean angle: rest=4.22 deg, maxDelta=25.00 deg (25.0 deg cap + <=1.0 deg idle breath)
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in taking_payment (tick 16): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in reaching_under (tick 105): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 4. a take cut in each phase gives the exact same pose as the live night
+MEASURED take cut in sliding (tick 204): max bone diff = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 7. through the whole serve, exactly 1 copy of the bought thing is drawn (shop's model at world.things pose) across all 18 kinds and both tiers (B408 #2)
+MEASURED B408 #2 single-copy serve: 18 kinds x 2 tiers, 2936 visible frames checked, 1 copy on every frame, worst pose err = 0.0000 mm
+
+stdout | tests/scene.sal.serve.test.ts > Sal's serve (B368 / B385 / B388) > 8. fingers close on the served thing by kind (wrap / pinch / flat) with <= 1 mm skinned-vertex penetration across all 18 kinds, both hands, and both tiers (B408 #3)
+MEASURED B408 #3 finger grip (72 cases = 18 kinds x 2 hands x 2 tiers; wrap=12, pinch=5, flat=1): film worst=0.65 mm (lighter(R)@82), rough worst=0.65 mm (quarters(R)@51) [limit <= 1.00 mm]
+
+ ✓ |unit| tests/scene.sal.serve.test.ts (10 tests) 44986ms
+     ✓ 1 (film). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s  8002ms
+     ✓ 1 (rough). every bought kind (both hands): grip <= 10 mm, elbow <= 174 deg, elbow rate <= 400 deg/s  6882ms
+     ✓ 2. nothing of his passes through the rail, the felt, his glass, his cards, or the cigar across all 3 phases  1000ms
+     ✓ 3. forward trunk lean stays within the 25 degree serve limit plus <= 1 deg idle breath  520ms
+     ✓ 4. a take cut in each phase gives the exact same pose as the live night  1806ms
+     ✓ 5. serve can be broken into by a game action like his other actions  325ms
+     ✓ 7. through the whole serve, exactly 1 copy of the bought thing is drawn (shop's model at world.things pose) across all 18 kinds and both tiers (B408 #2)  4790ms
+     ✓ 8. fingers close on the served thing by kind (wrap / pinch / flat) with <= 1 mm skinned-vertex penetration across all 18 kinds, both hands, and both tiers (B408 #3)  2522ms
+     ✓ 9. B474 #4 real hold: thumb + >=2 fingers (>=1 for 5 small kinds) within 1.0 mm of surface, <=1.0 mm in, >120 deg apart, vessels side-held with rim free, firecrackers pinched thumb-above/fingers-below on every carry & set-down frame  19126ms
+
+ Test Files  1 passed (1)
+      Tests  10 passed (10)
+   Start at  03:46:17
+   Duration  47.79s (transform 2.12s, setup 0ms, import 2.62s, tests 44.99s, environment 0ms)
+
+EXIT 0 of tests/scene.sal.serve.test.ts
+END 8:47:04 PM, 48 s by the wall; available at the least 6592 MB, now 7181 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 16 tests/table.steady-alloc.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.steady-alloc.test.ts
+START 8:47:04 PM at 1447 s of the whole; available 7180 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it
+MEASURED night.first, seed 2, while the night is made: by V8's sampling 183.37 MB in all, 90.31 MB under warmFreePlace, 0.00 MB of those in Math.hypot (0 bytes); Math.hypot in the whole making 1.70 MB. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB
+MEASURED night.first, seed 2, 7200 ticks (silent lengths, captions off; the counters in changedSince are in the code while the MB are read): changedSince called 7200 times; it made 0 arrays, 0 objects, 0 pushes; by V8's sampling the night made 580.28 MB, 2.99 MB of them in changedSince and 0.98 MB in stepLetGoRest. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in freeBesideStanding are in the code while the MB are read): 48 free-place calls in 42 ms, freeBesideStanding called 86 times; it made 172 empty lists (2.0 a call); by V8's sampling the pass made 5.96 MB, 0.27 MB of them in freeBesideStanding's own frame. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in footprintOf are in the code while the MB are read): 48 free-place calls, footprintOf called 3935 times; it made 3568 lists with something in them (0.9 a call) and 446 empty; by V8's sampling the pass made 6.05 MB, 0.66 MB of them in footprintOf's own frame and 0.00 MB in the walks it starts. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls; the frames a number of hyp2 comes back in made 0.74 MB (hyp2 0.31, segDist 0.00, gapBetween 0.04, depthBetween 0.03, shortOfGap 0.36), by V8's sampling (the bar: under 2.56 MB); the pass made 6.26 MB in all (Headset: UNKNOWN)
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3441 times; where it is written it asked hyp2 3035 times (0.9 a call; the bar: at most 4.9) and made 0 lists with something in them; by V8's sampling in Node the pass made 5.99 MB, 0.07 MB of them in lack's own frame (printed, not bound: see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, farthestCorner called 8499 times; where it is written it asked hyp2 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, lack called 3441 times; it asked footprintOf 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, gapBetween called 6326 times; where it is written it asked segDist 0 times (the bar: 0) and made 0 lists and 0 objects. No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back reachOf was asked 24 times (the bar: at most 1 a call of letGoShortAt). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times; inside it and the function it gives back groundAt was asked 0 times (the bar: 0). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up: 48 free-place calls, letGoShortAt called 39 times and the function it gives back 2014 times; inside them 0 walks were started with for...of (the bar: 0) and hyp2 was asked 352 times (0.2 a place; the bar: at most 6.4). No MB are read by this row (see the head). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in hullOf are in the code while the MB are read): 48 free-place calls, hullOf called 2361 times; where it is written it made 0 lists with something in them, 0 empty lists, 0 objects and 0 pushes; by V8's sampling the pass made 6.07 MB, 0.00 MB of them in hullOf's own frame and 0.07 MB in all it starts (0.00 MB of those in V8's sort). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in standingFor are in the code while the MB are read): 48 free-place calls, standingFor called 60 times; where it is written it made 240 objects (4.0 a call), 180 empty lists, 120 lists with something in them, and pushed 9408 times (156.8 a call); in its own frame 0.33 MB of 6.24 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it asked blocker 9 times (0.2 a call), made 9 objects, 39 empty lists, 9 lists with something in them, and pushed 1829 times; blocker made 0.01 MB in its own frame under it, and blockersOf 0.03 MB in its own, of 6.22 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in laid are in the code while the MB are read): 48 free-place calls, laid called 3441 times; where it is written it made 0 objects (0.0 a call), 0 empty lists and 0 lists with something in them (0.0 a call); in its own frame 0.00 MB of 6.33 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in lack are in the code while the MB are read): 48 free-place calls, lack called 3441 times; where it is written it made 0 lists with something in them (0.0 a call), 0 empty lists and 0 objects, and started 0 walks with for...of (0.0 a call); in its own frame 0.08 MB of 6.21 MB in all (V8's sampling, every 4096 bytes). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in the function letGoShortAt gives back are in the code while the MB are read): 48 free-place calls, letGoShortAt called 39 times and the function it gives back 1975 times; where that one is written it made 0 lists with something in them (0.0 a place), 0 empty lists and 0 objects, and asked hyp2 336 times (0.2 a place; the bar: at most 2.2); by V8's sampling in Node the pass made 6.03 MB, 0.08 MB of them in its own frame and 0.01 MB in hyp2's under it, 0.09 MB the two (the bar: under 0.14). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame
+MEASURED night.first, seed 2, one pass of the warm calls made again after the set-up (the counters in blockersOf are in the code while the MB are read): 48 free-place calls, blockersOf called 39 times; where it is written it made 9 lists with something in them, 39 empty lists and 9 objects (a function written there counts as one each time it is made), 57 in all (1.5 a call; the bar: at most 2), pushed 1829 times, and started 0 walks with for...of (0.0 a call; the bar: 0); by V8's sampling in Node the pass made 6.20 MB, 0.04 MB of them in blockersOf's own frame (the bar: under 0.1). Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; lack made fast 1 times and its fast code thrown away 0 times. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > night.first of seed 2, the same process and trace: the engine makes standingFor fast and throws that fast code away 0 times
+MEASURED night.first, seed 2, the night's start and one pass of the warm calls in a process of its own, nothing counted in the code, by V8's own trace: 48 free-place calls in the pass; standingFor made fast 1 times and its fast code thrown away 0 times. Headset: UNKNOWN.
+
+stdout | tests/table.steady-alloc.test.ts > what changedSince makes on a tick (things.ts; the lead's B2023, 4) > when the rows above are done, this file's worker holds under half of the heap Node gives it
+MEASURED this file's worker when the rows above are done: 19 of the one files loaded, 453 MB of heap in use, of 2096 MB that Node gives it (the bar: under half, 1048 MB). Headset: UNKNOWN.
+
+ ✓ |unit| tests/table.steady-alloc.test.ts (22 tests) 20567ms
+     ✓ night.first of seed 2, while the night is made: warmFreePlace runs, and Math.hypot makes 0 bytes under it  1206ms
+     ✓ night.first of seed 2, 7200 ticks: changedSince is called, makes 0 arrays, 0 objects and 0 pushes, and under 7.3 MB; stepLetGoRest makes under 8.3 MB  3082ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: freeBesideStanding makes at most 4 empty lists a call, and under 1.36 MB in its own frame  970ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: footprintOf makes at most 8 lists with something in them a call, and under 8.1 MB in its own frame and in the walks it starts  844ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the frames a number of hyp2 comes back in (hyp2, segDist, gapBetween, depthBetween, shortOfGap) make under 2.56 MB  903ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks hyp2 at most 4.9 times a call where it is written  918ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: farthestCorner asks hyp2 0 times where it is written  771ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack asks footprintOf 0 times for the laid thing's outline  821ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: gapBetween asks segDist 0 times where it is written  878ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks reachOf at most once for each call of letGoShortAt  845ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back asks groundAt 0 times  842ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: what letGoShortAt gives back starts no walk with for...of and asks hyp2 at most 6.4 times a place  981ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: hullOf writes no list and no push, and makes under 1.56 MB in its own frame and in all it starts  944ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: standingFor makes at most 4 objects a call, none for a thing it reads, and under 0.65 MB in its own frame  885ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf asks blocker for no fixed place (under 21 askings a call), and blocker makes under 0.08 MB under it  913ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: laid makes no object and no list at a place where it is written, and under 0.72 MB in its own frame  884ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: lack makes no list and starts no walk with for...of at a place, and makes under 0.28 MB in its own frame  882ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: the function letGoShortAt gives back makes no list at a place, asks hyp2 at most 2.2 times a place, and makes under 0.14 MB in its own frame and hyp2's under it  993ms
+     ✓ night.first of seed 2, the warm pass's calls made again after the set-up: blockersOf makes at most 2 lists and objects a call where it is written, starts no walk with for...of, and makes under 0.1 MB in its own frame  924ms
+     ✓ night.first of seed 2, from the night's start to the end of one pass of the warm calls, in a process of its own: the engine makes lack fast and throws that fast code away 0 times  1074ms
+
+ Test Files  1 passed (1)
+      Tests  22 passed (22)
+   Start at  03:47:05
+   Duration  20.84s (transform 83ms, setup 0ms, import 99ms, tests 20.57s, environment 0ms)
+
+EXIT 0 of tests/table.steady-alloc.test.ts
+END 8:47:27 PM, 23 s by the wall; available at the least 6141 MB, now 7183 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 17 tests/table.onedraw.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.onedraw.test.ts
+START 8:47:27 PM at 1470 s of the whole; available 7182 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.onedraw.test.ts > on the rough tier a see-through thing and the ranking card are one draw each (B1295 2) > picture T built from the table's files: rough draws no shape twice, film draws the see-through shapes twice as before
+MEASURED picture T built from the table's files, no browser: film: 30 shapes shown, 34 draws in the main pass (every glass 2, every liquid 2, every whiskey_bottle 2, tablethingashtray_1 2, ranking_card 1 + its face 1); rough: 30 shapes shown, 29 draws in the main pass (every glass 1, every liquid 1, every whiskey_bottle 1, tablethingashtray_1 1, ranking_card 0 + its face 1)
+
+stdout | tests/table.onedraw.test.ts > on the rough tier a see-through thing and the ranking card are one draw each (B1295 2) > rough: each see-through shape is the file's shape written twice, marked 0 then 1, and its program keeps the back faces of the first and the front faces of the second
+MEASURED rough: every glass 396 triangles in the file, 792 in the one draw; every liquid 180 triangles in the file, 360 in the one draw; every whiskey_bottle 768 triangles in the file, 1536 in the one draw; tablethingashtray_1 504 triangles in the file, 1008 in the one draw
+
+stdout | tests/table.onedraw.test.ts > on the rough tier a see-through thing and the ranking card are one draw each (B1295 2) > rough: the ranking card's box is in its face's draw, where the box is, in paper of about the box's colour; film: two shapes as before
+MEASURED the ranking card: film: box 12 + face 160 triangles, 2 draws; rough: face 8 + box 12 triangles in 1 draw; the box reads the picture's dot at uv [0.0197, 0.5000], 4.3 of 255 from the box's colour a channel
+
+ ✓ |unit| tests/table.onedraw.test.ts (4 tests) 7226ms
+     ✓ picture T built from the table's files: rough draws no shape twice, film draws the see-through shapes twice as before  3473ms
+     ✓ rough: each see-through shape is the file's shape written twice, marked 0 then 1, and its program keeps the back faces of the first and the front faces of the second  666ms
+     ✓ rough: the ranking card's box is in its face's draw, where the box is, in paper of about the box's colour; film: two shapes as before  3084ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:47:28
+   Duration  9.21s (transform 1.42s, setup 0ms, import 1.81s, tests 7.23s, environment 0ms)
+
+EXIT 0 of tests/table.onedraw.test.ts
+END 8:47:38 PM, 11 s by the wall; available at the least 6689 MB, now 7188 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 18 tests/table.perf-and-culling.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.perf-and-culling.test.ts
+START 8:47:38 PM at 1481 s of the whole; available 7186 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+ ✓ |unit| tests/table.perf-and-culling.test.ts (4 tests) 9098ms
+     ✓ [film][GLB] 1,000-tick live gameplay: zero GPU allocations, bounded draw calls & 72-heading VR frustum culling  3705ms
+     ✓ [film][stand-in] 1,000-tick live gameplay: zero GPU allocations, bounded draw calls & 72-heading VR frustum culling  3109ms
+     ✓ [rough][GLB] 1,000-tick live gameplay: zero GPU allocations, bounded draw calls & 72-heading VR frustum culling  1204ms
+     ✓ [rough][stand-in] 1,000-tick live gameplay: zero GPU allocations, bounded draw calls & 72-heading VR frustum culling  1078ms
+
+ Test Files  1 passed (1)
+      Tests  4 passed (4)
+   Start at  03:47:39
+   Duration  11.07s (transform 1.36s, setup 0ms, import 1.74s, tests 9.10s, environment 0ms)
+
+EXIT 0 of tests/table.perf-and-culling.test.ts
+END 8:47:50 PM, 12 s by the wall; available at the least 6723 MB, now 7187 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 19 tests/shop.cap.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/shop.cap.test.ts
+START 8:47:50 PM at 1493 s of the whole; available 7187 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1 to 100 of the one night (part 1 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1 to 100: ticks 1 to 35649, 1.4 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 94, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1169 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 101 to 200 of the one night (part 2 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 101 to 200: ticks 35650 to 71575, 1.5 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 194, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1169 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 201 to 300 of the one night (part 3 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 201 to 300: ticks 71576 to 107429, 1.8 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 293, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 301 to 400 of the one night (part 4 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 301 to 400: ticks 107430 to 144100, 2.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 392, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 401 to 500 of the one night (part 5 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 401 to 500: ticks 144101 to 186333, 2.8 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 494, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 501 to 600 of the one night (part 6 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 501 to 600: ticks 186334 to 220120, 2.6 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 593, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 601 to 700 of the one night (part 7 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 601 to 700: ticks 220121 to 254349, 2.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 694, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 701 to 800 of the one night (part 8 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 701 to 800: ticks 254350 to 289046, 3.3 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 794, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1391 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 801 to 900 of the one night (part 9 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 801 to 900: ticks 289047 to 326170, 3.8 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 892, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 901 to 1000 of the one night (part 10 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 901 to 1000: ticks 326171 to 361595, 3.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 992, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1001 to 1100 of the one night (part 11 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1001 to 1100: ticks 361596 to 395225, 4.0 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1094, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1101 to 1200 of the one night (part 12 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1101 to 1200: ticks 395226 to 429946, 4.5 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1194, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1201 to 1300 of the one night (part 13 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1201 to 1300: ticks 429947 to 466840, 5.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1294, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1301 to 1400 of the one night (part 14 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1301 to 1400: ticks 466841 to 499811, 4.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1393, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1724 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1401 to 1500 of the one night (part 15 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1401 to 1500: ticks 499812 to 536482, 5.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1493, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1501 to 1600 of the one night (part 16 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1501 to 1600: ticks 536483 to 572899, 6.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1593, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1601 to 1700 of the one night (part 17 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1601 to 1700: ticks 572900 to 606970, 6.1 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1694, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1701 to 1800 of the one night (part 18 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1701 to 1800: ticks 606971 to 641707, 6.7 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1794, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1801 to 1900 of the one night (part 19 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1801 to 1900: ticks 641708 to 674054, 6.3 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1894, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 1901 to 2000 of the one night (part 20 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 1901 to 2000: ticks 674055 to 712388, 7.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 1994, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2001 to 2100 of the one night (part 21 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2001 to 2100: ticks 712389 to 749771, 8.3 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2094, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2101 to 2200 of the one night (part 22 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2101 to 2200: ticks 749772 to 784500, 7.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2194, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2201 to 2300 of the one night (part 23 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2201 to 2300: ticks 784501 to 823771, 9.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2294, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2301 to 2400 of the one night (part 24 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2301 to 2400: ticks 823772 to 857590, 8.5 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2394, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2401 to 2500 of the one night (part 25 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2401 to 2500: ticks 857591 to 893008, 9.4 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2494, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2501 to 2600 of the one night (part 26 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2501 to 2600: ticks 893009 to 932549, 10.6 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2594, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2601 to 2700 of the one night (part 27 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2601 to 2700: ticks 932550 to 964444, 9.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2694, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2701 to 2800 of the one night (part 28 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2701 to 2800: ticks 964445 to 999239, 10.2 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2793, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2801 to 2900 of the one night (part 29 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2801 to 2900: ticks 999240 to 1031623, 9.9 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2894, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, orders 2901 to 3000 of the one night (part 30 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks
+MEASURED the cap, orders 2901 to 3000: ticks 1031624 to 1067617, 11.3 s; so far most bought things at once 8, most orders by the floor 3, orders named to go 2993, named in view 0, in view a tick later 0, unclear ways 0, the longest wait 1799 ticks
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > 3000 orders through the shop's engine and the table's serve, the one night summed: 3000 served, 8 things reached and never passed, never more than 3 orders by the floor, more than 750 orders named to go and never one while the head's view holds it, 0 unclear ways, the guard dropped some and no wait reached 1800 ticks
+MEASURED the felt's places: most orders on the felt at once 6; orders on the felt when an order went by the floor (orders: times) 1: 1, 2: 41, 3: 1392, 4: 767, 5: 386, 6: 18; things standing on a tick one was named to go (things: times) 5: 1, 6: 647, 7: 443, 8: 1664
+MEASURED the cap: 3000 orders in 1067617 ticks; most bought things at once 8; most orders by the floor 3; orders by the floor 2605, unclear ways 0; orders named to go 2993 (3500 things), named in view 0, in view a tick later 0, the nearest a named thing was to straight ahead 70.0 degrees; ticks an order waited 380613, the longest wait 1799 ticks (29.98 s)
+MEASURED the guard in the 3000: 4 orders dropped not paid for at 1800 ticks, beside the 3000 served
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > an order that must wait is "waiting" before Sal's reach (B851, 1): through a wait of 600 ticks it is unpaid and no serve, so Sal's serve has nothing to play on any tick of it; the reach begins on the tick room is made and runs its own length
+MEASURED a wait: the ninth order "waiting" from tick 2233 for 600 ticks, unpaid, world.shop.serve absent on 600 of 600; ticks of it with the reach 0; room made and the reach begun on tick 2833, 9 bought; reach 149 ticks (149), slide 79 ticks (79), served on tick 3061
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > a wait through the game's own spend (B877, e): the ninth order waits unpaid for 600 ticks with no spend asked, the card's dollars less its price, no serve; after the head turns the spend is asked once, the game takes the money once and the reach begins
+MEASURED a wait through the game's spend: the camera pressed on tick 2610, waiting from tick 2660 for 600 ticks unpaid, 0 spends asked; the head turns from tick 3260; spend asked on 3274, money taken on 3275, reach from 3275, served on 3503; named bought.4; most standing 8
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > the head turns back in the one tick between the ask and the game's yes (B877, a): the order is paid for and waits, Sal has no serve and nothing is named; it is owed, and when room is made the reach begins with no second spend
+MEASURED paid and waiting: spend asked on tick 2775 with the head at -120 degrees, the head back at -112 on tick 2776, the money taken on that tick, the order "waiting" and paid for 301 ticks, no serve; the head turns on from tick 3077, reach from 3077, served on 3305; named bought.4
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > the guard, an order not paid for (B907, 2a): the ninth order, pressed with the eight in the head's view and the head still, leaves the queue when it has stood 1800 ticks with Sal free (B1650, 4), 49 ticks of a level-1 line or a deal not counted, on tick 4459: no spend was asked, nothing is named, the eight stand, the card's dollars are back, its plate says TABLE'S FULL for 180 ticks and then BUY; the order behind it goes on and is served when the head turns
+MEASURED the guard, unpaid: the camera pressed on tick 2610, the flare on 2910; the camera left the queue on tick 4459 (1849 ticks after its press, 49 of them with a level-1 line said or Sal dealing), 0 spends asked for it, nothing named; its plate TABLE'S FULL for 180 ticks; the head turns from tick 4640; the flare served on 4883, 1 spend, named bought.4
+
+stdout | tests/shop.cap.test.ts > the cap on bought things (B813) > the guard, an order paid for (B907, 2a): paid for and held because the head turned back, its reach begins when it has stood 1800 ticks with Sal free (B1650, 4), 49 ticks of a level-1 line or a deal not counted, on tick 4459, with the head where it is: the oldest order goes though the head sees it, no second spend, the eight stand
+MEASURED the guard, paid: the camera pressed on tick 2610, paid for and waiting from tick 2776 with the head at -112 degrees; reach from 4459 (1849 ticks after its press), served on 4687; named bought.3 at 62.0 degrees from straight ahead; 1 spend
+
+ ✓ |unit| tests/shop.cap.test.ts (40 tests) 184003ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1 to 100 of the one night (part 1 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  1441ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 101 to 200 of the one night (part 2 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  1453ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 201 to 300 of the one night (part 3 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  1775ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 301 to 400 of the one night (part 4 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  2155ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 401 to 500 of the one night (part 5 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  2830ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 501 to 600 of the one night (part 6 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  2555ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 601 to 700 of the one night (part 7 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  2852ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 701 to 800 of the one night (part 8 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  3283ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 801 to 900 of the one night (part 9 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  3807ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 901 to 1000 of the one night (part 10 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  3915ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1001 to 1100 of the one night (part 11 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  4041ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1101 to 1200 of the one night (part 12 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  4510ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1201 to 1300 of the one night (part 13 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  5211ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1301 to 1400 of the one night (part 14 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  4868ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1401 to 1500 of the one night (part 15 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  5860ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1501 to 1600 of the one night (part 16 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  6196ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1601 to 1700 of the one night (part 17 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  6087ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1701 to 1800 of the one night (part 18 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  6660ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1801 to 1900 of the one night (part 19 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  6293ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 1901 to 2000 of the one night (part 20 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  7853ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2001 to 2100 of the one night (part 21 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  8253ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2101 to 2200 of the one night (part 22 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  7893ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2201 to 2300 of the one night (part 23 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  9158ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2301 to 2400 of the one night (part 24 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  8507ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2401 to 2500 of the one night (part 25 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  9381ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2501 to 2600 of the one night (part 26 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  10600ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2601 to 2700 of the one night (part 27 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  9209ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2701 to 2800 of the one night (part 28 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  10200ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2801 to 2900 of the one night (part 29 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  9883ms
+     ✓ 3000 orders through the shop's engine and the table's serve, orders 2901 to 3000 of the one night (part 30 of 30, B2863): so far never more than 8 things, never more than 3 orders by the floor, never one named while the head's view holds it, 0 unclear ways, no wait of 1800 ticks  11312ms
+     ✓ a wait through the game's own spend (B877, e): the ninth order waits unpaid for 600 ticks with no spend asked, the card's dollars less its price, no serve; after the head turns the spend is asked once, the game takes the money once and the reach begins  1721ms
+     ✓ the head turns back in the one tick between the ask and the game's yes (B877, a): the order is paid for and waits, Sal has no serve and nothing is named; it is owed, and when room is made the reach begins with no second spend  1036ms
+     ✓ the guard, an order not paid for (B907, 2a): the ninth order, pressed with the eight in the head's view and the head still, leaves the queue when it has stood 1800 ticks with Sal free (B1650, 4), 49 ticks of a level-1 line or a deal not counted, on tick 4459: no spend was asked, nothing is named, the eight stand, the card's dollars are back, its plate says TABLE'S FULL for 180 ticks and then BUY; the order behind it goes on and is served when the head turns  1538ms
+     ✓ the guard, an order paid for (B907, 2a): paid for and held because the head turned back, its reach begins when it has stood 1800 ticks with Sal free (B1650, 4), 49 ticks of a level-1 line or a deal not counted, on tick 4459, with the head where it is: the oldest order goes though the head sees it, no second spend, the eight stand  1291ms
+
+ Test Files  1 passed (1)
+      Tests  40 passed (40)
+   Start at  03:47:51
+   Duration  186.60s (transform 1.90s, setup 0ms, import 2.41s, tests 184.00s, environment 0ms)
+
+EXIT 0 of tests/shop.cap.test.ts
+END 8:50:59 PM, 189 s by the wall; available at the least 6751 MB, now 7182 MB (the available column of free -m), read each second; disk 10682 MB
+
+=== FILE 20 tests/scene.sal.idle-start.test.ts
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/scene.sal.idle-start.test.ts
+START 8:50:59 PM at 1682 s of the whole; available 7182 MB (the available column of free -m), disk 10682 MB (the available column of df -m /)
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.idle-start.test.ts > Report 64: a start out of an idle under 9 steps old, the glass standing on the felt > row 1, his right wrist: where one of the four actions that are not a sip starts in the idle's pose out of an idle under 9 steps old, it does not move over 60 mm in a drawn step and more than 60 mm over the action's own
+MEASURED a start out of an idle under 9 steps old: 0 of 2200 starts with a wrist step over 60 mm that is more than 60 mm over the action's own (0 steps, 0 of them on the tick of the start; the right wrist in 0 starts, the left in 0); the worst: none
+
+STOPPED BY THE TIME BOUND at 1800 s of the whole (bound 1800 s)
+EXIT 143 of tests/scene.sal.idle-start.test.ts
+END 8:52:59 PM, 120 s by the wall; available at the least 6534 MB, now 7177 MB (the available column of free -m), read each second; disk 10668 MB
+
+THE WHOLE STOPPED BY THE TIME BOUND at 1800 s (bound 1800 s), inside file 20 tests/scene.sal.idle-start.test.ts
+END OF THE WHOLE 8:52:59 PM, 1802 s by the wall; available 7176 MB (the available column of free -m), disk 10668 MB
+df -m / at the end: /dev/root          25189 14250     10668  58% /
+SUMMARY (one line a file, in the order run)
+1 GREEN exit 0 in 181 s, least available 6722 MB tests/men.test.ts
+2 GREEN exit 0 in 60 s, least available 6526 MB tests/scene.sal.head-slice.test.ts
+3 GREEN exit 0 in 883 s, least available 6587 MB tests/men.headdrawn.test.ts
+4 GREEN exit 0 in 111 s, least available 6627 MB tests/scene.sal.engine-integration.test.ts
+5 RED exit 1 in 88 s, least available 6648 MB tests/scene.sal.b707-sip-look.test.ts
+6 RED exit 1 in 16 s, least available 6735 MB tests/men.lookstand.test.ts
+7 GREEN exit 0 in 3 s, least available 6919 MB tests/scene.sal.befores-keep.test.ts
+8 GREEN exit 0 in 3 s, least available 6911 MB tests/men.limit.test.ts
+9 GREEN exit 0 in 6 s, least available 6869 MB tests/men.tells.test.ts
+10 GREEN exit 0 in 18 s, least available 6548 MB tests/scene.sal.lifecycle.test.ts
+11 GREEN exit 0 in 15 s, least available 6577 MB tests/scene.sal.audio-and-perf.test.ts
+12 GREEN exit 0 in 8 s, least available 6646 MB tests/scene.sal.vr-and-resilience.test.ts
+13 GREEN exit 0 in 2 s, least available 7017 MB tests/scene.sal.loading.test.ts
+14 GREEN exit 0 in 2 s, least available 7038 MB tests/scene.vince.loading.test.ts
+15 GREEN exit 0 in 48 s, least available 6592 MB tests/scene.sal.serve.test.ts
+16 GREEN exit 0 in 23 s, least available 6141 MB tests/table.steady-alloc.test.ts
+17 GREEN exit 0 in 11 s, least available 6689 MB tests/table.onedraw.test.ts
+18 GREEN exit 0 in 12 s, least available 6723 MB tests/table.perf-and-culling.test.ts
+19 GREEN exit 0 in 189 s, least available 6751 MB tests/shop.cap.test.ts
+20 STOPPED (STOPPED BY THE TIME BOUND at 1800 s of the whole (bound 1800 s)) after 120 s tests/scene.sal.idle-start.test.ts
+21 NOT REACHED tests/table.serve.promises.test.ts
+22 NOT REACHED tests/scene.sal.slice-keys.test.ts
+23 NOT REACHED tests/table.cutalone.test.ts
+24 NOT REACHED tests/table.carryfan.test.ts
+25 NOT REACHED tests/table.heldcards.test.ts
+26 NOT REACHED tests/scene.donnie.mouth-neck.test.ts
+27 NOT REACHED tests/scene.donnie.mouth-reach.test.ts
+28 NOT REACHED tests/scene.donnie.mouth-rim.test.ts
+29 NOT REACHED tests/scene.donnie.mouth-rows.test.ts
+30 NOT REACHED tests/scene.donnie.mouth-tongue-width.test.ts
+31 NOT REACHED tests/scene.sal.collar.browser.test.ts
+Headset: UNKNOWN
+after: changes 0, zz 0, running 0
+LIST DONE
