@@ -1817,6 +1817,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   with no rows: 1,111 / 459. Why: NOT READ. Nothing MET.
 - Tally: 535 cells, 123 not held, 5 not judged.
 
+164. Added 12:50 AM MT Dec 12: read MN by sum over every frame, NO head
+  file made (reader a17b06345 unchanged; record b6437/b6776_
+  further_off_point_frames_on_low_triangles_by_sum_the_13_against_
+  the_13_less_the_frown_pair_film_ecafd11e_join_0743e0b4e.json):
+  MN1 to MN3 held. Film ecafd11e NOT FITTED, point-frames over 10
+  degrees off / further off than with no rows: the 13 less the
+  frown pair 4,344,355 / 233,671; the 13 4,312,604 / 385,130. The
+  frown pair's rows laid on the nine add 187005 further-off
+  point-frames and take 26656 from those over 10; on the 11 they
+  add 151459 and take 31751. Why: NOT READ. Nothing MET.
+- Tally: 538 cells, 123 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

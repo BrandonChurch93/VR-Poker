@@ -8360,3 +8360,55 @@ Second set: the 13 less the frown pair (11). It offers no set.
 - MN2 (a GUESS): the 11 hold fewer than 385,130.
 - MN3 (a GUESS): the 11 hold more than the nine's 147,399.
 No cause supposed.
+
+### Read MN, run 12:42 AM to 12:49 AM MT Dec 12 (the log's own start and end), written 12:50 AM MT
+
+MEASURED by my reader by sum (a17b06345, not changed, --under
+0.05) over every frame of the join's 170 line files (tip
+0743e0b4e; 29,126 frames that move the lips' box), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_further_off_point_
+frames_on_low_triangles_by_sum_the_13_against_the_13_less_the_
+frown_pair_film_ecafd11e_join_0743e0b4e.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. NO head file made; nothing
+fitted, drawn or offered. Read against his records: none holds
+these.
+
+Point-frames, the sets read so far side by side (the nine with
+the frown pair is my earlier read, the 11:05 PM mail's table):
+
+| rows | over 10 degrees off | further off than with no rows | frames with 15 or more further-off points |
+|---|---|---|---|
+| none | 7,959,024 | - | - |
+| the scratch's nine | 6,543,011 | 147,399 | 4,494 |
+| the nine with the frown pair | 6,516,355 | 334,404 | 6,706 |
+| the 13 less the frown pair (11) | 4,344,355 | 233,671 | 5,561 |
+| the 13 | 4,312,604 | 385,130 | 7,118 |
+| every shape | 1,998,153 | 351,693 | 6,241 |
+
+Of the 11's 233,671 further-off point-frames, 123,546 fall on the
+46 points on triangles under 0.05 mm, 110,125 on 245 other points.
+
+- MN1 HELD: 385,130. MN2 HELD: 233,671. MN3 HELD: 233,671 is more
+  than 147,399.
+- By sum, the frown pair's rows laid on a set: on the nine they
+  add 187005 further-off point-frames and take 26656 from the
+  point-frames over 10; on the 11 they add 151459 and take 31751 (by a
+  line of my own on the table, NOT a committed reader). Why: NOT
+  READ; no cause supposed. Nothing MET; no set offered.
+- Tally: 538 cells, 123 not held, 5 not judged.
+
+### Forecast MO, written 12:50 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+a17b06345, not changed, --under 0.05; run script /dev/shm/s1/
+mo.sh. NO head file made, no draw. First set: a row on every
+shape (67). Second set: every shape but the frown pair (65).
+
+- MO1 (a CHECK against my earlier record, the nine against a row
+  on every shape): every shape holds 351,693 further-off
+  point-frames.
+- MO2 (a GUESS): every shape but the frown pair holds fewer than
+  351,693.
+- MO3 (a GUESS): it holds fewer than the 11's 233,671.
+No cause supposed.

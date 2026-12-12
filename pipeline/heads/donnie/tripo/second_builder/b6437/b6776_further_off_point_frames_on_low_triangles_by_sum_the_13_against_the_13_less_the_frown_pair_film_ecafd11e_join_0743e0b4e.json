@@ -1,0 +1,219 @@
+{
+ "tool": "further_off_point_frames_on_low_triangles_by_sum_for_two_sets_of_rows_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rowsFirst": [
+  "jawOpen",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "viseme_aa",
+  "viseme_I",
+  "viseme_DD",
+  "mouthLeft",
+  "viseme_nn",
+  "viseme_PP"
+ ],
+ "rowsSecond": [
+  "jawOpen",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "viseme_aa",
+  "viseme_I",
+  "viseme_DD",
+  "mouthLeft",
+  "viseme_nn",
+  "viseme_PP"
+ ],
+ "pointsGivenARowInMemoryByShape": {
+  "cheekSquintLeft": 1530,
+  "cheekSquintRight": 1570,
+  "jawOpen": 3211,
+  "mouthFrownLeft": 879,
+  "mouthFrownRight": 930,
+  "mouthLeft": 2581,
+  "mouthSmileLeft": 1737,
+  "mouthSmileRight": 1607,
+  "viseme_DD": 1180,
+  "viseme_I": 2224,
+  "viseme_PP": 1171,
+  "viseme_aa": 2465,
+  "viseme_nn": 579
+ },
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "sumOver10": {
+  "noRows": 7959024,
+  "first": 4312604,
+  "second": 4344355
+ },
+ "sumFurtherOffThanWithNoRowsByOver10Deg": {
+  "first": 385130,
+  "second": 233671,
+  "underBoth": 214726
+ },
+ "framesWith15OrMoreFurtherOff": {
+  "first": 7118,
+  "second": 5561
+ },
+ "framesWith1OrMoreFurtherOff": {
+  "first": 18968,
+  "second": 16752
+ },
+ "framesWhereTheSecondHoldsFewerFurtherOffThanTheFirst": 5654,
+ "framesWhereTheTwoHoldTheSame": 21931,
+ "framesWhereTheSecondHoldsMore": 1541,
+ "framesWhereTheSecondsCountOver10IsUnderTheFirsts": 3339,
+ "framesWhereTheSecondsCountOver10IsOverTheFirsts": 5434,
+ "greatestFurtherOffInAFrame": {
+  "first": 199,
+  "second": 113
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame",
+ "underMm": 0.05,
+ "skinPointsOfTheBox": 849,
+ "lowPointsOfTheBox": 46,
+ "furtherOffPointFramesByPoint": {
+  "first": {
+   "onLowPoints": 133327,
+   "onTheOtherPoints": 251803,
+   "lowPointsThatHoldAny": 46,
+   "otherPointsThatHoldAny": 320
+  },
+  "second": {
+   "onLowPoints": 123546,
+   "onTheOtherPoints": 110125,
+   "lowPointsThatHoldAny": 46,
+   "otherPointsThatHoldAny": 245
+  }
+ },
+ "theTenPointsThatHoldMostUnderTheSecond": [
+  {
+   "point": 2156,
+   "restMm": [
+    38.56,
+    -91.04,
+    15.75
+   ],
+   "low": false,
+   "first": 6003,
+   "second": 5838
+  },
+  {
+   "point": 2032,
+   "restMm": [
+    39.15,
+    -91.41,
+    14.88
+   ],
+   "low": false,
+   "first": 5634,
+   "second": 5545
+  },
+  {
+   "point": 2221,
+   "restMm": [
+    37.4,
+    -91.19,
+    16.25
+   ],
+   "low": true,
+   "first": 5526,
+   "second": 5448
+  },
+  {
+   "point": 8511,
+   "restMm": [
+    37.4,
+    -91.19,
+    16.25
+   ],
+   "low": true,
+   "first": 5526,
+   "second": 5448
+  },
+  {
+   "point": 8154,
+   "restMm": [
+    36.8,
+    -91.08,
+    16.73
+   ],
+   "low": true,
+   "first": 4644,
+   "second": 5145
+  },
+  {
+   "point": 8466,
+   "restMm": [
+    36.8,
+    -91.08,
+    16.73
+   ],
+   "low": true,
+   "first": 4644,
+   "second": 5145
+  },
+  {
+   "point": 2089,
+   "restMm": [
+    39.41,
+    -90.96,
+    15.28
+   ],
+   "low": false,
+   "first": 4535,
+   "second": 4439
+  },
+  {
+   "point": 2104,
+   "restMm": [
+    38.41,
+    -91.45,
+    15.29
+   ],
+   "low": true,
+   "first": 4451,
+   "second": 4177
+  },
+  {
+   "point": 8513,
+   "restMm": [
+    38.41,
+    -91.45,
+    15.29
+   ],
+   "low": true,
+   "first": 4451,
+   "second": 4177
+  },
+  {
+   "point": 1984,
+   "restMm": [
+    -36.4,
+    -91.54,
+    16.88
+   ],
+   "low": true,
+   "first": 4286,
+   "second": 3912
+  }
+ ]
+}
