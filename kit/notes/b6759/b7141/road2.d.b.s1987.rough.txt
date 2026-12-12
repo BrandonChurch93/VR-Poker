@@ -1,0 +1,7 @@
+table.rail of table.rough.glb: 845 points, 1536 faces, height 700.0 to 752.0
+38861 listed 0 under 0 deepest 0.0
+38872 listed 156 under 136 deepest 20.1
+38876 listed 192 under 192 deepest 73.9
+38880 listed 134 under 127 deepest 118.3
+38884 listed 0 under 0 deepest 0.0
+ticks read 60; ticks with a point under 12; deepest 118.3

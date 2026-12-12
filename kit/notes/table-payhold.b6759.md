@@ -3753,3 +3753,42 @@ LINES
     points a tick (Vince's has 450 against 229; Donnie's on film I have not counted). 6 in 10.
 A line that falls is written down as fallen and the next start goes on (B7179 (3)); a start that does not exit 0
 stops me and is mailed at once. A read on scratch calls no bar MET.
+
+### 45.43 (B7179 (3)): READING. Donnie's top up before his call of seed 1987 on scratch beff21c1, film then rough
+TWO STARTS (MEASURED), one at a time, the film read before the rough began, on
+beff21c1c6895f294c3d42f2dff8f68832440f41 with the one untracked probe; forecast 45.42 (c4563f16) pushed first.
+- film: START 1:11:09 PM, exit 0, 1 passed, 57.49 s (bound 76); status 0 after; / 1,950 MB before and after.
+- rough: START 1:12:23 PM, exit 0, 1 passed, 54.79 s (bound 71); status 0 after; / 1,950 MB before and after.
+Ticks 38,861 to 38,920 (60). By print his "top up" is since 38,868, steps 0 to 5 on 38,868 to 38,891, "call" from 38,892.
+"felt" = points under the felt's top (740.0 mm) inside the 600 mm edge, the count of 39.2 (the lead's 76, 192, 127);
+"top" = the reader's ROW 1 (740.0 inside 517 mm, 752.0 from 517 to 600 mm); "face" = under the rail's drawn face.
+Deepest mm in brackets. 255 points a tick on film (51 a finger), 242 on rough.
+    tier   step  ticks             hand_R over 740  step into  felt          top           face (rail)
+    film   idle  38,861 to 38,867  +67.1            0.0        0             0             0
+    film   0     38,868 to 38,871  +67.0            0.0        0             0             0
+    film   1     38,872 to 38,875  +48.3            23.0       86 (11.6)     155 (23.6)    150 (20.8)
+    film   2     38,876 to 38,879  +11.0            45.9       204 (62.1)    204 (74.1)    204 (74.0)
+    film   3     38,880 to 38,883  -26.3            45.9       131 (112.8)   131 (124.8)   131 (118.7)
+    film   4, 5  38,884 to 38,891  -63.5, -100.7    45.8       0             0             0
+    rough  idle  38,861 to 38,867  +67.1            0.0        0             0             0
+    rough  0     38,868 to 38,871  +67.0            0.0        0             0             0
+    rough  1     38,872 to 38,875  +48.3            23.0       76 (11.4)     144 (23.4)    136 (20.1)
+    rough  2     38,876 to 38,879  +11.0            45.9       192 (62.1)    192 (74.1)    192 (73.9)
+    rough  3     38,880 to 38,883  -26.3            45.9       127 (112.8)   127 (124.8)   127 (118.3)
+    rough  4, 5  38,884 to 38,891  -63.5, -100.7    45.8       0             0             0
+- Beside, step 1: 1 point on film (3.2 mm) and 2 on rough (1.0 mm) under the felt's or another skin. Inside the 529 mm
+  ring on step 1: 45 on film, 44 on rough.
+- After the top up, 38,892 to 38,920 (29 ticks): 0 by all three counts on both tiers.
+- The wrist's longest step of the span 54.5 mm at tick 38,908 on both tiers; 0 ticks over 60.0 mm.
+SET BESIDE 0743e0b4 (my rough print n.0743e0b4.s1987.Donnie.txt, 5:13 AM, and 39.2): rough on beff21c1 reads the same
+76, 192 and 127 of 242 points and the same 11.4, 62.1 and 112.8 mm; hand_R differs by 0.0 mm and the wrist's step by
+0.0 mm on 60 of 60 ticks, and his action's name on none. So on rough the rise does not move Donnie's top up, and
+nothing of his on these 60 ticks reads otherwise than on 0743e0b4. FILM for Donnie on 0743e0b4 is NOT READ by my
+probe: the film numbers stand alone; the film wrist is the rough wrist to 0.0 mm on 60 of 60 ticks.
+SECOND ROAD: (1) "felt" was counted again from the print's own point lists by a few lines of python apart from the
+reader (r under 600, y under 740.0), giving the 39.2 count on rough to the point. (2) road2.py / road2r.py (the
+table's file read straight, the rail's mesh alone): ticks with a point under 12 of 60 on each tier, deepest 118.7 mm
+(film) and 118.3 mm (rough); by step 150, 204, 131 and 136, 192, 127, the reader's "face" to the point.
+FORECAST 45.42: (a), (b), (c), (d), (e), (f), (g), (h) HELD. None fell.
+NOT READ: Donnie on film on 0743e0b4; any other top up, night or seed of his on beff21c1; ticks outside 38,861 to
+38,920; the arm, palm and the hand's other parts; any test of record. A read on scratch calls no bar MET.

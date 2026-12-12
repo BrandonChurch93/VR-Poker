@@ -1,0 +1,7 @@
+table.rail of table.film.glb: 3225 points, 6144 faces, height 700.0 to 752.0
+38861 listed 0 under 0 deepest 0.0
+38872 listed 166 under 150 deepest 20.8
+38876 listed 204 under 204 deepest 74.0
+38880 listed 141 under 131 deepest 118.7
+38884 listed 0 under 0 deepest 0.0
+ticks read 60; ticks with a point under 12; deepest 118.7
