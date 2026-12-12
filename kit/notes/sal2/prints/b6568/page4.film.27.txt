@@ -1,0 +1,19 @@
+film ready 10.5 s; patched 1
+T stepped to 29691 at 14.1 s; autoplay true; hold true
+T tick 29691 (age -9, page at 29691) drawn in 89.8 s, at 103.9 s
+T tick 29692 (age -8, page at 29692) drawn in 71.1 s, at 174.9 s
+T tick 29695 (age -5, page at 29695) drawn in 69.0 s, at 244.0 s
+T tick 29696 (age -4, page at 29696) drawn in 69.1 s, at 313.1 s
+T tick 29699 (age -1, page at 29699) drawn in 68.9 s, at 382.0 s
+T tick 29700 (age 0, page at 29700) drawn in 68.9 s, at 450.8 s
+T tick 29703 (age 3, page at 29703) drawn in 69.5 s, at 520.4 s
+T tick 29704 (age 4, page at 29704) drawn in 69.3 s, at 589.7 s
+T tick 29707 (age 7, page at 29707) drawn in 68.9 s, at 658.5 s
+T tick 29708 (age 8, page at 29708) drawn in 69.7 s, at 728.3 s
+DRAW4 film night 27 first tick 29700: autoplay true; ended at 728.3 s; eye 0,1200,900 fov 70; chain >the game>sal.built>Scene>sal_skeleton>root>hips>spine_1>spine_2>chest>shoulder_R>upper_arm_R>forearm_R>hand_R>sal_hold_R
+P film night 27: age -12: not drawn
+P film night 27: age -8 tick 29692 (page at 29692) action "pull in the pot" since 29660: the hold's step 12.7 mm (world read 12.7 mm), 4.0 px on the seat's picture | the chest turns 1.41 deg and alone carries 16.4 mm | the three ticks after it step -, -, - mm | the hold's px 653,542
+P film night 27: age -4 tick 29696 (page at 29696) action "pull in the pot" since 29660: the hold's step 15.3 mm (world read 15.3 mm), 9.3 px on the seat's picture | the chest turns 1.71 deg and alone carries 20.0 mm | the three ticks after it step -, -, - mm | the hold's px 644,544
+P film night 27: age 0 tick 29700 (page at 29700) action "take the keys" since 29700: the hold's step 32.8 mm (world read 32.8 mm), 20.4 px on the seat's picture | the chest turns 2.29 deg and alone carries 26.6 mm | the three ticks after it step -, -, - mm | the hold's px 624,539
+P film night 27: age 4 tick 29704 (page at 29704) action "take the keys" since 29700: the hold's step 82.4 mm (world read 82.4 mm), 52.1 px on the seat's picture | the chest turns 0.84 deg and alone carries 9.2 mm | the three ticks after it step -, -, - mm | the hold's px 610,589
+P film night 27: age 8 tick 29708 (page at 29708) action "take the keys" since 29700: the hold's step 47.7 mm (world read 47.7 mm), 28.9 px on the seat's picture | the chest turns 2.26 deg and alone carries 24.2 mm | the three ticks after it step -, -, - mm | the hold's px 599,562

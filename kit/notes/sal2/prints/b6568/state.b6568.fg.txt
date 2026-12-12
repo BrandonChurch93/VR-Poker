@@ -1,0 +1,10 @@
+B6568-f START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1563 4:40:47 PM
+B6568-f film night 14 EXIT 124, 900 s, disk before 1563 low 1557 | status 1 disk 1563 4:55:48 PM
+B6568-f film night 27 STOPPED BY ME at 90 s (film 14 killed at 900 s, same page); procs left 0; tree ff16c96a status 0 disk 1561 4:57:23 PM
+B6568-g START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1561 4:58:53 PM
+B6568-g rough night 27 EXIT 0, 70 s, disk before 1561 low 1559 | status 1 disk 1561 5:00:04 PM
+B6568-g DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1561 5:00:05 PM
+B6568-g START on d13ae142f0b325be609ca707d06838cde1f95a18 | status 1 disk 1561 5:00:13 PM
+B6568-g film night 14 EXIT 0, 742 s, disk before 1561 low 1555 | status 1 disk 1561 5:12:36 PM
+B6568-g film night 27 EXIT 0, 734 s, disk before 1561 low 1555 | status 1 disk 1561 5:24:51 PM
+B6568-g DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1561 5:24:52 PM

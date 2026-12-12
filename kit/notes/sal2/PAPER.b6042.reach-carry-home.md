@@ -4419,6 +4419,30 @@ with no mix at the action's start in the sum: it is not a drawn read and reads n
 116.2, 133.8; low 1,559).
 
 
+### 57.5 The film row, drawn (written Dec 11, 2026, 5:25 PM MT; B6612: the lead has the strips by mail)
+
+Misses first. (1) Film at 22 draws a page (forecast df94133c) was killed at 900 s on night 14, no still kept; the same page of night 27 I
+stopped at 90 s. The limit was not raised. (2) The film row is therefore by TEN draws a page (forecast e55ba3c9; draw4.mjs): the two ticks of
+each of the five whole steps; the ticks between are not drawn on film and not read. (3) My note to the lead stamped 5:05 PM went at 5:04 PM:
+the clock was not read before the stamp.
+
+MEASURED (/dev/shm/b6262/b6568.g.sh; d13ae142 + keysend.ts of 7ed25e2f; the seat's eye; prints page4.*.txt):
+| page | s | draws | a draw s | hold's step mm, ages -8, -4, 0, +4, +8 | chest alone mm | px moved | low MB |
+|---|---|---|---|---|---|---|---|
+| rough 27, ten draws (the way's check) | 70 | 10 | 14.1, then 4.2 to 4.9 | 12.7, 15.3, 32.8, 82.4, 47.7 | 16.4, 20.0, 26.6, 9.2, 24.2 | 4.0, 9.3, 20.4, 52.1, 28.9 | 1,559 |
+| film 14, ten draws | 742 | 10 | 92.1, then 69.4 to 71.5 | 11.9, 14.7, 32.3, 74.5, 57.5 | 16.3, 19.7, 26.6, 11.5, 31.1 | 2.5, 9.3, 20.1, 48.6, 33.2 | 1,555 |
+| film 27, ten draws | 734 | 10 | 89.8, then 68.9 to 71.1 | 12.7, 15.3, 32.8, 82.4, 47.7 | 16.4, 20.0, 26.6, 9.2, 24.2 | 4.0, 9.3, 20.4, 52.1, 28.9 | 1,555 |
+
+The forecast's lines: 1 holds (the ten-draw way reads the full page's mm to the decimal on rough 27); 2: a film draw is 69 to 72 s after the
+first (my guess was 30 to 90 s), a page 12.4 minutes; 3 holds (film's mm are the rough's to the decimal on all ten cells); 4 holds (film's px
+the rough's to 0.1); 5 holds. No longer UNKNOWN: what a film draw costs here (about 70 s at 1280 x 960); the film page's whole steps.
+The strips with both rows: kit/notes/sal2/prints/b6568/print.b6568-3a.strip.rough-film.n14.png and .n27.png (top row "rough", every tick
+drawn; bottom row "film", ten ticks drawn). A trial picture; no cell stands for a build.
+What stands in the cells, both rows, both nights, by eye, no mm: at -8, -4, 0 his head is bowed over the pot and both hands are over it; at
++4 his face is toward the seat and the right hand is lower on the picture; at +8 the crown of his head is toward the seat. The head's mm
+between the cells: UNKNOWN. I say nothing of the look.
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4648,3 +4672,5 @@ ticks between, and whether they stand on the branch of record or on today's join
 3 and 7 alone on the branch of record); skin against the rail; why the yaw rises at age 8.
 
 ADDED Dec 11 (section 57, B6568): B1 stands as written, NOT MET by its letter on nights 14 and 27, not reworded, not closed; sentence E a row of its own beside it, MET by print on rough and no more (STATED, the lead). The strip from the seat: rough drawn on nights 14 and 27, the page's mm the unit's to the decimal; FILM NOT DRAWN. No longer UNKNOWN: the film tier of the whole steps in the unit print (0 lines differ from rough on twelve nights). The chest's 26.6 mm: man.ts:2355, the look's yaw of the shoulders laid on the chest, paced in src/faces/live.ts (not my file). The giving hand on a top up: touch +34 and let go +52 by a fixed 52 at handsteps.ts line 291, so by file; the sum in 57.4. UNKNOWN: night 16's 4.8 and 4.3 mm until read; the head's mm between the strip's cells; whether the table's 60 mm a tick binds a carried thing.
+
+ADDED Dec 11 (section 57.5, B6568 (3a), B6612): the strip's film row is drawn on nights 14 and 27 by ten draws a page; its mm and px are the rough's to the decimal. Film at 22 draws a page was killed at 900 s; the limit was not raised. The ticks between are not drawn on film. No src line, no build, nothing offered, nothing laid.
