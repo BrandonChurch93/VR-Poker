@@ -1,0 +1,17 @@
+B6647-l before night 14 (rough) on d13ae142 EXIT 0, 13 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 6:55:27 PM
+B6647-l before night 27 (rough) on d13ae142 EXIT 0, 13 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 6:55:40 PM
+B6647-l before DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1729 6:55:40 PM
+B6647-l trial night 14 (rough) on 072b96df EXIT 0, 12 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 6:55:53 PM
+B6647-l trial night 27 (rough) on 072b96df EXIT 0, 13 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 6:56:06 PM
+B6647-l trial DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1729 6:56:07 PM
+B6647-d START on 072b96df9ec7119ea149343523b5fef6f7d3ca01 | status 1 disk 1729 6:56:19 PM
+B6647-d rough night 14 EXIT 0, 116 s, disk before 1729 low 1723 | status 1 disk 1729 6:58:15 PM
+B6647-d rough night 27 EXIT 0, 114 s, disk before 1729 low 1723 | status 1 disk 1729 7:00:09 PM
+B6647-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1729 7:00:10 PM
+B6647-l trial2 night 14 (rough) on a2d474ec EXIT 0, 13 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 7:02:56 PM
+B6647-l trial2 night 27 (rough) on a2d474ec EXIT 0, 13 s, lines 28, disk before 1729 low 1715 | status 0 disk 1729 7:03:09 PM
+B6647-l trial2 DONE, tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1729 7:03:09 PM
+B6647-d START on a2d474ecabf82c27bf533384c6eb8587ec6cc87b | status 1 disk 1729 7:03:10 PM
+B6647-d rough night 14 EXIT 0, 115 s, disk before 1729 low 1723 | status 1 disk 1729 7:05:05 PM
+B6647-d rough night 27 EXIT 0, 114 s, disk before 1729 low 1723 | status 1 disk 1729 7:06:59 PM
+B6647-d DONE tree ff16c96a agent/sal2-wrist-trial | status 0 disk 1729 7:07:00 PM

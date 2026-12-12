@@ -4642,6 +4642,146 @@ keys. It does nothing for those two steps and nothing for the head bone's 116.5 
 9.0, 32.8 mm), not reworded, not closed; row E stands beside it, MET by print on rough and no more than that.
 
 
+## 60. B6647, B6656, B6659: THE KEYS' LEAN PACED AND SHARED (FIRST TRIAL) AND SHARED ALONE (SECOND TRIAL), BY UNIT READ AND BY TWO ROUGH PAGES EACH (written Dec 11, 2026, 7:11 PM MT)
+
+Labels: MEASURED (I ran it; the command is given), STATED (another's word), RECKONED (a sum from measured numbers), BY EYE (my eye on a picture; no
+word of a look), UNKNOWN. Both trials are scratch branches of my own from d13ae142: not offered, not joined, not laid, named to no one but the lead.
+
+### 60.0 Misses first
+
+1. Second trial, bar b NOT MET on night 27 by 0.17 deg: the head's fall is 30.17, 30.13, 30.06, 30.02, 30.01, 30.01, 30.01 deg at +8 to +32 and
+   30.00 from +36 (MEASURED). Night 14: 30.00 on every step of the plan. Forecast 1 of c857eada (MET on both nights) FELL on night 27. Why the
+   sum is 0.17 deg short on night 27 and 0.00 on night 14: UNKNOWN (a guess only: the share adds two pitches, and that sum is the fall to the room
+   only where the head's turn is nil). Not mended; no third build.
+2. Second trial, bar c NOT MET on night 14 at +52, +56, +60, +64: the head's fall steps -8.24, -4.70, -3.27, -4.10 deg (as on d13ae142, to 0.01);
+   forecast said about 8.6, 5.0, 3.5, 4.4 (each 0.2 to 0.4 deg too large). At +48: -1.14 (forecast about 1.2; d13ae142 -7.15). Night 27 MET: the
+   largest step 0.16 deg at +8 (d13ae142: 11.80 at +8, -6.19 at +48).
+3. Second trial, forecast 6 FELL by 0.9 / 0.8 mm: the head bone's travel at +8 is 117.4 / 118.1 mm (d13ae142 116.5 / 117.3); at +4 the same, 76.2 / 76.8.
+4. First trial (072b96df), against the forecast of 8e2d713a: bar a NOT MET (forecast MET): the lean's largest step 2.32 deg (night 14, +28) and
+   2.50 (night 27, +28), and -2.08, -2.28, -2.14 at +44 to +52 on night 14. Bar c NOT MET on night 14 at +48 to +64 (forecast under 0.5 deg): -5.11,
+   -6.41, -4.72, -3.39, -2.40 deg. "The largest lift 8 to 13 deg" FELL: no lift was ever asked. Bar e forecast NOT MET (60 to 150 mm) FELL: MET
+   (39.0 / 41.2 mm at the touch). The hold's steps FELL: 52.9 / 31.0 mm at +4 (forecast 55 to 75), 23.0 / 21.2 at +8 (forecast 60 to 110). The chest
+   within 0.5 deg FELL at +4 on night 14 (2.23 for 1.03) and +8 on night 27 (1.38 for 2.26). Forecast 6 FELL: on d13ae142 the lean is 0 from +68;
+   the steps down are at +48 and +52 (-7.13, -7.27 on night 14).
+5. Paper 59 struck in two places by this print: "the need is 25.00 on every step" holds only to +44 (17.87, 10.60, 8.02, 6.02, 1.05, 0 after it on
+   night 14); "the whole 25 deg holds the place" is struck (in the first trial 6 to 10 deg of lean hold the place to 0.0 mm at +12 to +20). My guess
+   "d13ae142's hold under 40 mm at the touch" FELL: 41.1 / 42.8 mm. My RECKONED "14.0 deg at the touch, 20.0 at most, the hold short" of 6:53 PM FELL.
+6. The first trial's two rough pages were drawn (6:56 to 7:00 PM) before B6659 (6:57 PM) was read at 6:59 PM; four rough pages stand in all, two a trial.
+7. A slip of my runner: the first trial's pages were first written into /dev/shm/b6568/o4 (a sed missed the out path); the older files there were
+   copied aside first and put back, and the trial's files moved to /dev/shm/b6647/o1. Nothing on the branch.
+8. A slip in the scratch test: the SUM line prints "the hold's step at ages 0, +4, +8" wrongly (0.0, 0.1, 0.1); the steps are read from the S lines
+   (the table below).
+9. NOT DONE by name: tests/scene.sal.* and tests/world.sal.* (104 test files) NOT RUN on 072b96df and NOT RUN on a2d474ec (one file alone took
+   404 s at 2:51 PM, STATED by my state file); neither commit is named for a join. The lean was not slowed or capped in the second trial (60.4).
+   The pale top is not mended (B6647 (4)). No film page. No third build.
+
+### 60.1 The two trials, by file and by line (MEASURED: git diff --stat d13ae142 <hash>)
+
+| trial | branch | hash | files and lines | tsc |
+|---|---|---|---|---|
+| first: the lean paced and the share (B6647) | agent/sal2-lean-paced-shared-trial | 072b96df9ec7119ea149343523b5fef6f7d3ca01 | src/scenes/sal/built/keys.ts +24 -4, src/scenes/sal/built/man.ts +13 -1: 2 files changed, 32 insertions(+), 5 deletions(-) | exit 0 |
+| second: the share alone, the lean at the pace it has (B6659) | agent/sal2-lean-shared-trial | a2d474ecabf82c27bf533384c6eb8587ec6cc87b | keys.ts +5 (two constants), man.ts +13 -1: 2 files changed, 17 insertions(+), 1 deletion(-) | exit 0 |
+
+The file where the edit is smallest: man.ts (the share, 11 lines before applyBody(body, face) in the keys' part alone, and one import line); keys.ts
+carries its two constants (the head's most fall 30 deg; the lift's most 20 deg). The share: the body's own down pitch at the head is read as the
+faces' cap reads it; what that and the face's pitch pass 30 deg by is taken off the face's pitch, held at 20 deg of lift. Nothing in src/faces, the
+men's files, the puppet, the table, serve.ts, game.ts, respond.ts.
+
+### 60.2 The differences B6656 asked for, one line each (STATED in 8e2d713a before any run)
+
+1. The head's 30 deg: no difference (src/faces/live.ts MAX_DOWN_HEAD_PITCH_DEG; paper 59.3).
+2. "Pace alone leaves the head past its limit": no difference (paper 59.3).
+3. The pale net: no difference in what it is (papers 58, 59.2).
+4. One B6656 did not list: the 2.0 deg bound was for the head's fall a whole step, not for the trunk's lean. B6659 (STATED, the lead) took it so.
+
+### 60.3 The unit read (MEASURED)
+
+Command: BUILD=<hash> TAG=<tag> OUT=<dir> bash /dev/shm/b6262/b6647.l.sh (the scratch test zz.b6647.l.test.ts, --project unit, PL_TIER=rough, PL_SEED 14
+and 27, keysend.ts of 7ed25e2f laid in the working tree alone and put back). 13 s a night a build; root 1,729 MB before, low 1,715 MB.
+The table of every whole step from 0 to +88, three builds a cell, both nights: prints/b6647/table.b6647.txt. Here the rows that carry the bars.
+
+Night 14 (d13ae142 / first trial / second trial):
+
+| age | the plan's lean, deg | the head's fall, deg | its step, deg | the hold's step, mm | the hold from the plan's place, mm |
+|---|---|---|---|---|---|
+| +4 | 8.80 / 2.00 / 8.80 | 30.00 / 30.00 / 30.00 | 0.00 / 0.00 / 0.00 | 74.5 / 52.9 / 74.5 | 82.1 / 22.7 / 82.1 |
+| +8 | 22.40 / 4.00 / 22.40 | 42.00 / 30.00 / 30.00 | +11.94 / 0.00 / 0.00 | 57.5 / 23.0 / 57.5 | 31.3 / 6.0 / 31.3 |
+| +12 | 25.00 / 6.00 / 25.00 | 42.90 / 30.00 / 30.00 | +0.90 / 0.00 / 0.00 | 32.0 / 27.2 / 32.0 | 0.1 / 0.0 / 0.1 |
+| +28 (the touch) | 25.00 / 12.32 / 25.00 | 37.35 / 30.00 / 30.00 | -0.05 / 0.00 / 0.00 | 26.7 / 18.2 / 26.7 | 41.1 / 39.0 / 41.1 |
+| +44 | 25.00 / 10.92 / 25.00 | 36.20 / 30.00 / 30.00 | -0.38 / 0.00 / 0.00 | 87.1 / 85.0 / 87.1 | 9.5 / 6.9 / 9.5 |
+| +48 | 17.87 / 8.64 / 17.87 | 28.83 / 24.80 / 28.83 | -7.15 / -5.11 / -1.14 | 74.3 / 72.5 / 74.3 | 16.2 / 16.8 / 16.2 |
+| +52 | 10.60 / 6.50 / 10.60 | 20.24 / 18.16 / 20.24 | -8.24 / -6.41 / -8.24 | 49.7 / 50.1 / 49.7 | 28.5 / 29.0 / 28.5 |
+| +56 (the let-go) | 8.02 / 4.50 / 8.02 | 15.27 / 13.21 / 15.27 | -4.70 / -4.72 / -4.70 | 18.9 / 19.0 / 18.9 | 33.4 / 33.8 / 33.4 |
+| +60 | 6.02 / 2.50 / 6.02 | 11.79 / 9.62 / 11.79 | -3.27 / -3.39 / -3.27 | 16.7 / 16.9 / 16.7 | 16.8 / 17.0 / 16.8 |
+| +64 | 1.05 / 0.50 / 1.05 | 7.41 / 7.06 / 7.41 | -4.10 / -2.40 / -4.10 | 35.6 / 35.6 / 35.6 | 0.0 / 0.0 / 0.0 |
+| +68 | 0 / 0 / 0 | 6.42 / 6.42 / 6.42 | -0.92 / -0.60 / -0.92 | 49.3 / 49.3 / 49.3 | 0.0 / 0.0 / 0.0 |
+
+Night 27 (d13ae142 / first trial / second trial): the head's fall 41.66 / 29.93 / 30.17 at +8, 42.64 / 29.95 / 30.13 at +12, 37.32 / 30.00 / 30.01 at
++28, 30.00 on all three from +48; its largest step 11.80 (+8) / 0.03 / 0.16 (+8); the hold from the plan's place at the touch 42.8 / 41.2 / 42.8 mm, at
+the let-go 32.6 / 33.0 / 32.6 mm; the hold's step at +4 and +8: 82.4, 47.7 / 31.0, 21.2 / 82.4, 47.7 mm.
+
+Both nights, the other things asked:
+
+| what | d13ae142 (14 / 27) | first trial | second trial |
+|---|---|---|---|
+| the head's fall, its most, deg | 42.90 / 42.64 | 30.00 / 30.00 | 30.00 / 30.17 |
+| the largest change of the head's fall in a whole step, deg | 11.94 (+8) / 11.80 (+8) | -6.41 (+52) / 0.03 | -8.24 (+52) / 0.16 (+8) |
+| the most lift on the neck and head (the face's least pitch), deg | none by a share (the face's pitch is 0.00 at +8 to +44, the faces' cap takes it to nil and no further) | none asked (3.08 / 3.59 least while the plan stands) | 12.90 (+12) / 12.64 (+12), of 20 |
+| the shoulders' turn a step (the chest) at 0, +4, +8, deg | 2.14, 1.03, 2.95 / 2.29, 0.84, 2.26 | 2.14, 2.23, 2.86 / 2.29, 0.96, 1.38 | 2.14, 1.03, 2.95 / 2.29, 0.84, 2.26 |
+| the trunk under the neck, its largest pitch step, deg | 12.22 (+8) / 12.27 (+8) | -2.67 (+48) / 2.45 (+28) | 12.22 (+8) / 12.27 (+8) |
+| the head bone's travel at +4, +8, mm | 76.2, 116.5 / 76.8, 117.3 | 15.8, 14.5 / 15.9, 14.5 | 76.2, 117.4 / 76.8, 118.1 |
+| the hold from the plan's place at the touch (+28), mm | 41.1 / 42.8 | 39.0 / 41.2 | 41.1 / 42.8 |
+| the same at the let-go (+56), mm | 33.4 / 32.6 | 33.8 / 33.0 | 33.4 / 32.6 |
+| the hold's largest step, mm | 87.1 (+44) / 87.0 (+44) | 85.0 (+44) / 85.0 | 87.1 (+44) / 87.0 (+44) |
+
+The second trial's hold: the same as d13ae142 to 0.1 mm on every whole step from 0 to +88, both nights, in its step and in its distance from the
+plan's place (MEASURED: the two prints compared row by row). So the hand reaches the keys as it does today; today that is 41.1 / 42.8 mm from the
+plan's place at the touch, and why it is that far on every build stays UNKNOWN.
+
+### 60.4 The bars of the second trial, and B6659's last rule
+
+| bar | night 14 | night 27 |
+|---|---|---|
+| b. the head's fall at or under 30.0 deg (30.05 in my words of c857eada) | MET, 30.00 | NOT MET by 0.17 deg (30.17 at +8; over 30.05 at +8, +12, +16) |
+| c. the head's fall changes by no more than 2.0 deg a whole step | NOT MET at +52, +56, +60, +64 (-8.24, -4.70, -3.27, -4.10); MET from 0 to +48 | MET, largest 0.16 |
+| d. the lift under 20 deg, left over 0.00 | MET, 12.90 | MET, 12.64 |
+| e. the hold at the touch and the let-go no further than on d13ae142 plus 5 mm | MET, 41.1 and 33.4 mm, the same | MET, 42.8 and 32.6 mm, the same |
+
+B6659: "Only if the share cannot hold both bounds is the lean slowed or capped, by the least that does it". The share as built does not hold bound c
+on night 14 at +52 to +64. Slowing the lean does not hold it either: in the first print the lean leaves at 2.08 to 2.28 deg a step there and the
+head's fall still steps -5.11, -6.41, -4.72, -3.39, -2.40 deg, because the face's own pitch moves with it (7.88, 5.34, 1.18, -1.51, -2.94, -3.44 deg at
++44 to +64: his look's own lift from the keys, 30.00 deg down to 6.42). So no least slowing was found, the lean is not slowed and not capped in the
+second trial, and the hold falls short of the keys by 0.0 mm more than today. Default taken, the lead rules: nothing more is built.
+What those four steps are made of on the second trial (RECKONED from the print, night 14): at +52 the trunk under the neck pitches -7.61 deg and the
+face's pitch moves -0.98; at +56 -2.84 and -2.12; at +60 -2.17 and -1.32; at +64 -5.02 and +0.64. A way on paper only, not built: hold the head's
+rise itself to 2.0 deg a whole step while the plan stands and on its way off (30.00 to 6.42 deg is 23.6 deg: 12 whole steps where there are 5 now);
+that paces his look's own lift, which is the faces' side.
+
+### 60.5 Two rough pages a trial (MEASURED)
+
+Command: HASHFILE=<file> OUT=<dir> RUNS="rough.14.29472 rough.27.29700" bash /dev/shm/b6262/b6647.d.sh (draw3.mjs of B6568, one Chromium page at a time, the
+seat's eye, ages -8 to +8). First trial 116 s and 114 s; second trial 115 s and 114 s; root 1,729 MB before, low 1,723 MB; every page under the 900 s stop.
+The page's own read of the hold agrees with the unit read: second trial, night 14, 74.5 mm at +4 and 57.5 at +8, the chest alone 11.5 and 31.1 mm, the
+hold at px 564,609 and 553,578 (all as the standing row); night 27, 82.4 and 47.7 mm, the chest alone 9.2 and 24.2 mm.
+Strips, three rows (standing d13ae142, trial 1, trial 2), five cells: prints/b6647/print.b6647-3.strip.standing-trial.n14.png and .n27.png (strip3.py).
+
+B6647 (4), whether the pale top still shows in the trial's last cell (+8), said only so:
+
+| +8 cell | skin-toned pixels lighter than 200 in the cut, night 14 / 27 (MEASURED, strip3.py, a crude count; the -8 cell counts 12,449 / 12,002) | BY EYE |
+|---|---|---|
+| standing d13ae142 (lean 22.40, fall 42.00 / 41.66) | 17,208 / 18,098 | pale patches show on the crown and brow |
+| trial 1 072b96df (lean 4.00, fall 30.00 / 29.93) | 9,703 / 9,875 | none shows |
+| trial 2 a2d474ec (lean 22.40, fall 30.00 / 30.17) | 16,005 / 16,263 | pale patches still show on the crown and brow |
+
+So with the head's fall the same (30.0 deg), it shows with the trunk leaned 22.4 deg and does not with it leaned 4.0 deg (two nights, one step). At
+later steps of trial 1 (its lean at its most, 15.00 deg at +36): UNKNOWN, not drawn. Not mended: the lamp and the head's material are not mine.
+
+### 60.6 Prints
+
+kit/notes/sal2/prints/b6647/: o1/ (the first print: l.before.seed14/27.txt of d13ae142, l.trial.seed14/27.txt of 072b96df, cells.rough.n14/27.json), o2/
+(l.trial2.seed14/27.txt of a2d474ec, cells.rough.n14/27.json), table.b6647.txt, strip.n14.txt, strip.n27.txt, the two strips, strip3.py, b6647.l.sh,
+b6647.d.sh, state.b6647.txt; the scratch test at kit/notes/sal2/scratch/zz.b6647.l.test.ts.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -4877,3 +5017,5 @@ ADDED Dec 11 (section 57.5, B6568 (3a), B6612): the strip's film row is drawn on
 ADDED Dec 11 (section 58, B6622): the head bone's fall stands at 30.00 deg on ages 0 to 7 and 42.00 deg at age +8 (night 14; 29.86 to 29.99 and 41.66 on night 27); the largest change in one tick is 11.94 and 11.80 deg down at age +8, carried by the trunk's lean for the keys (keys.ts line 117, man.ts:2011, 2015) once the face's cap (src/faces/face.ts lines 240 to 262, not my file) has no pitch left to give. TAKEN BACK: 'at +4 his face is toward the seat' (by eye; the head's pitch does not change at +4). The pale net on the top of his head at age +8 goes with the lamp's two lights and is not in the head's colour map; by the kit's list the lamp (src/world/lights.ts) and the head's material are the quality team's. UNKNOWN: which of the lamp's two lights; which of the normal map, roughness map or metalness; what makes the +4 cell read otherwise than the cell at 0; which draw the page's one shader error belongs to. Nothing mended; no src line.
 
 ADDED Dec 11 (section 59, B6637): by file, the chest's 2.13 deg in the first tick is four ticks of the look's turn gathered into one by the hold of face.shoulders.yaw between his body's whole steps (man.ts 2236 to 2242, laid at 2355); the live yaw moves about 0.6 deg a tick there (live.ts 659 to 664, lookFromNow at 526). Two more rough draws at tick 29,480: the points over 200 on his head go with the spot alone (41 and 40 as it stands, 0 and 0 with the spot alone out, 41 and 42 with the head's normal map off); B6622's one shader error was of my own flat draw's MeshBasicMaterial. By unit read the keys' lean is 8.80, 22.40, 25.00 deg at ages +4, +8, +12 (its need at its most, 25.00, on every step; the pace is the arm weight's), and the head's fall is 30.00, 42.00, 42.90, 41.00, 39.10, 37.40 deg at +4 to +24 (night 14). Ways on paper, none built: a cap (the hold then short of the keys by an amount UNKNOWN), a share at the neck and head (the hold's 74.5 and 57.5 mm steps the same, RECKONED by the chain), a pace (passes 30.0 whatever the pace). Bound proposed: 2.0 deg a whole step, from the part's own other steps. No src line, nothing offered, nothing laid, nothing mended.
+
+ADDED Dec 11 (section 60, B6647, B6656, B6659): two scratch trials from d13ae142, not offered, not joined. First (072b96df, the lean paced and the share): the head's fall at most 30.00 deg; its largest step -6.41 deg on night 14 (+52), 0.03 on night 27; the lean's own step 2.32 / 2.50 deg at +28 (bar a NOT MET); the hold 39.0 / 41.2 mm from the plan's place at the touch (41.1 / 42.8 on d13ae142). Second (a2d474ec, the share alone, B6659): the hold the same as d13ae142 to 0.1 mm on every whole step; the head's fall at most 30.00 deg on night 14 and 30.17 on night 27 (NOT MET by 0.17 deg, why UNKNOWN); its step NOT MET on night 14 at +52 to +64 (-8.24, -4.70, -3.27, -4.10 deg; the lean coming off and his look's own lift), MET on night 27 (0.16); the lift 12.90 / 12.64 of 20 deg. The lean was not slowed: the first print says slowing does not hold those steps. In the +8 cell the pale patches on his head show on d13ae142 and on the second trial and not on the first (BY EYE, with a crude count). tests/scene.sal.* and tests/world.sal.* NOT RUN on either trial. Nothing mended, no film page, no third build.

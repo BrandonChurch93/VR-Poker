@@ -1,0 +1,16 @@
+P night 27, standing d13ae142, age -8: hold's step 12.7 mm, chest alone 16.4 mm, hold px 653.2,542.2; skin-toned pixels lighter than 200 in the cut: 12002
+P night 27, standing d13ae142, age -4: hold's step 15.3 mm, chest alone 20.0 mm, hold px 644.1,544.0; skin-toned pixels lighter than 200 in the cut: 12014
+P night 27, standing d13ae142, age +0: hold's step 32.8 mm, chest alone 26.6 mm, hold px 623.9,538.7; skin-toned pixels lighter than 200 in the cut: 12531
+P night 27, standing d13ae142, age +4: hold's step 82.4 mm, chest alone 9.2 mm, hold px 609.8,588.8; skin-toned pixels lighter than 200 in the cut: 8925
+P night 27, standing d13ae142, age +8: hold's step 47.7 mm, chest alone 24.2 mm, hold px 599.4,561.9; skin-toned pixels lighter than 200 in the cut: 18098
+P night 27, trial 1 072b96df, age -8: hold's step 12.7 mm, chest alone 16.4 mm, hold px 653.2,542.2; skin-toned pixels lighter than 200 in the cut: 12002
+P night 27, trial 1 072b96df, age -4: hold's step 15.3 mm, chest alone 20.0 mm, hold px 644.1,544.0; skin-toned pixels lighter than 200 in the cut: 12014
+P night 27, trial 1 072b96df, age +0: hold's step 32.8 mm, chest alone 26.6 mm, hold px 623.9,538.7; skin-toned pixels lighter than 200 in the cut: 12531
+P night 27, trial 1 072b96df, age +4: hold's step 31.0 mm, chest alone 10.7 mm, hold px 609.1,550.7; skin-toned pixels lighter than 200 in the cut: 10671
+P night 27, trial 1 072b96df, age +8: hold's step 21.2 mm, chest alone 15.2 mm, hold px 597.5,545.8; skin-toned pixels lighter than 200 in the cut: 9875
+P night 27, trial 2 a2d474ec, age -8: hold's step 12.7 mm, chest alone 16.4 mm, hold px 653.2,542.2; skin-toned pixels lighter than 200 in the cut: 12002
+P night 27, trial 2 a2d474ec, age -4: hold's step 15.3 mm, chest alone 20.0 mm, hold px 644.1,544.0; skin-toned pixels lighter than 200 in the cut: 12014
+P night 27, trial 2 a2d474ec, age +0: hold's step 32.8 mm, chest alone 26.6 mm, hold px 623.9,538.7; skin-toned pixels lighter than 200 in the cut: 12531
+P night 27, trial 2 a2d474ec, age +4: hold's step 82.4 mm, chest alone 9.2 mm, hold px 609.8,588.8; skin-toned pixels lighter than 200 in the cut: 8925
+P night 27, trial 2 a2d474ec, age +8: hold's step 47.7 mm, chest alone 24.2 mm, hold px 599.4,561.9; skin-toned pixels lighter than 200 in the cut: 16263
+/dev/shm/b6647/p/print.b6647-3.strip.standing-trial.n27.png (2324, 1482)
