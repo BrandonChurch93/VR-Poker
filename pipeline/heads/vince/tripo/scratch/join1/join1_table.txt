@@ -1,0 +1,44 @@
+join1_table.txt -- by /root/vince_head_second; written after the clock read 7:32:04 PM MT, Friday December 11 (root free 2,196 MB,
+/dev/shm 3,741 MB, read in the same command). THE TRIAL "join 1" (WAY 1) IN ONE TABLE, every number copied from a pushed print of this
+branch, named by its commit. It names no bar; nothing is called MET. Not offered, not placed, not laid; no blind sheet; no pin, bar or
+test edited; the standing head files untouched. A forecast line reads AS FORECAST or MISSED and no more.
+
+(b) THE TWO TRIAL FILES (prints 5d9f9084 rough, 22be3e16 film), outside the tree, in no commit
+ rough: 3,539,896 B (the standing 3,539,896 B); index entries that differ 64, one a joining triangle; 108 bytes differ, all inside the
+        index's own bytes; rows on no triangle 68 (standing 68). J1 AS FORECAST.
+ film:  9,989,532 B (the standing 9,989,532 B; bytes added 0; limit 10,000,000 B, spare 10,468 B); index entries that differ 87;
+        142 bytes differ, all inside the index's own bytes; rows on no triangle 76 (standing 76). J1 AS FORECAST.
+ Read again by the loader, both: points, parts, picture places, every shape's moves, names and the file's words the same; triangles as
+ rewritten. J5 (rows on no triangle, 0 to 30 more film, 0 to 20 more rough): read 0 more on both: AS FORECAST.
+
+(c) THE SUMS AT THE SEAT, 16 rays a px, px2 where a joining triangle stood NEAREST | FIRST BY THE WORD on the standing file
+ cell                                                  rough            film
+ (1) tripo.json laugh, world L                         2.56 | 2.75      0.00 | 0.00
+ (2) tripo.json laugh, world T                         3.06 | 3.31      0.00 | 0.00
+ (3) the first mouth's tick92.pose.json, world L       2.31 | 3.75      0.00 | 0.25
+ (4) the first mouth's tick92.pose.json, world T       1.94 | 3.56      0.00 | 0.06
+ (5) the page's laugh still's own weights and world    2.00 | 3.44      0.00 | 0.19
+ (6) REST, the kept seat rest's own weights and world  0.00 | 0.00      0.00 | 0.00
+ On the trial files: joining triangles with three different rows 0 of 64 and 0 of 87; samples with a joining triangle nearest 0 in all
+ 12 cells: J2 AS FORECAST. NOTHING OF THE HEAD behind: 0 samples in all 12 cells: J4's second half AS FORECAST.
+ J3 rough (1) to (4) 1.5 to 7.0, (5) 1.0 to 8.0, (6) 0 to 3.0: AS FORECAST. J3 film (1), (2), (6): AS FORECAST; (3), (4) forecast 0.05
+ to 0.6 and (5) forecast 0.02 to 0.4, read 0.00: MISSED. J4 rough (more than half mouth_interior, teeth or gums; skin in the pictures
+ under a third): AS FORECAST in (1) to (5). J6 (the laugh still more than REST): rough AS FORECAST; film 0.00 and 0.00: MISSED.
+ J7: rough 3.3 s, 120 MB; film 2.2 s, 257 MB; root 2,192 MB before and 2,191 MB after; /dev/shm 3,763 MB before the rough run and 3,749 MB after the film run: AS FORECAST.
+
+(d) THE THREE DRAWS (prints 2c6b9f57, a57842ba, 3a9b44f5; counts 08b3d822, af2fcc17, 2e346cc1; marked PNGs 3aefb5a2, 6cfe408b)
+ DRAW 1 rough, the standing head, game tree a47f466e: 22 s. Against the older still of Dec 9: 0 px differ of 921,600, the same bytes.
+        AS FORECAST.
+ DRAW 2 rough, the trial's file, the same command back to back: 24 s. Against draw 1: 11 px differ; INSIDE the mouth's box
+        (x 600..662, y 356..381) 11; OUTSIDE 0; the greatest difference 47 levels. AS FORECAST (3 to 40, all inside, over 20 levels).
+ DRAW 3 film, the trial's file, the export: 294 s. Against the standing stills of 2:53 AM:
+        seat tick 60: 26 px differ; INSIDE the box (x 599..663, y 355..382) 1, at 3 levels; OUTSIDE 25, the greatest 9 levels, all in
+        x 604..613, y 440..445. Inside 0 to 6: AS FORECAST. OUTSIDE 0: MISSED. Under 60 levels: AS FORECAST.
+        seat tick 18: 40 px, greatest 18 levels; seat tick 70: 49 px, greatest 16 levels. Forecast 0 to 30 each: MISSED.
+        close ticks 18, 60, 70: 5, 10, 7 px; greatest 18, 22, 13 levels. Forecast 0 to 30 each: AS FORECAST.
+        Like for like by file: the drawer's command letter for letter YES; lights.ts and the drawer by blob YES; ticks, action, line and
+        weights laid YES; the export carries no commit's name, 0 of its files written after 2:53:00 AM MT today.
+ D3 cost: rough draws 22 s and 24 s, film 294 s: AS FORECAST; memory's low while a drawer ran: NOT READ, UNKNOWN.
+
+UNKNOWN: whether film's 25 px outside the box differ by the head or by the draw (no two draws of one film file by this command);
+ the rough pair under the export's light; any pose but those read; whether any test row turns red on the trial files (none run).
