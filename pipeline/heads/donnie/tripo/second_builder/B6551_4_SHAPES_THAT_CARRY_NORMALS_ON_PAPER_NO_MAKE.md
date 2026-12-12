@@ -10666,3 +10666,41 @@ Read against his records: none holds these (rg at read NS for the
 keys furtherOff outside my folder: 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 682 cells, 151 not held, 5 not judged.
+
+### Forecast NX, written 6:47 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, point_frames_
+off_over_10_and_over_20_degrees_and_nearer_by_over_10_under_rows_
+fitted_at_named_times_each_shape_s_mean_standing_weight_beside_
+rows_scaled_by_sum_over_every_frame.py, committed with this
+forecast before it runs; it was parsed, never run; no head file
+and no frame was read. Run script /dev/shm/s1/nx.sh. NO head
+file made, no draw. ONE start: two runs, one after the other, a
+row on every shape, --times 0.25,0.5,1,2: film ecafd11e (67),
+rough 0ede6f9a (57). Its bound: 25 minutes for the whole start
+(read NW took 10); by B6945 (4), if it ends by the bound alone
+it may go once more at 37.5 minutes. Disk / at the start is
+printed first.
+Read: read NW's sums (no rows, SCALED, FITTED AT 0.25, 0.5, 1,
+2) by three more counts: the point-frames off over 10 degrees,
+over 20 degrees (the off itself), and those nearer than under no
+rows by over 10 degrees. Sums in memory; no file holds them; no
+plan of a mend; no weight or set is picked or offered.
+
+- NX1 (a CHECK against read NS's and read NW's records): film:
+  off over 10 degrees no rows 7,959,024, SCALED 1,998,153;
+  further off at 0.25 / 0.5 / 1 / 2: 181,838 / 197,175 / 217,985
+  / 271,756. Rough: 5,268,502, 1,659,502; 97,445 / 110,682 /
+  174,884 / 277,909.
+- NX2 (a GUESS): film: off over 10 degrees at 1 is under
+  SCALED's 1,998,153.
+- NX3 (a GUESS): film: off over 10 degrees at 2 is under that
+  at 1.
+- NX4 (a GUESS): film: off over 10 degrees at 0.25 is over
+  SCALED's 1,998,153.
+- NX5 (a GUESS): rough: off over 10 degrees at 2 is under that
+  at 1.
+- NX6 (a GUESS): rough: off over 10 degrees at 0.25 is over
+  SCALED's 1,659,502.
+No cause supposed.
