@@ -2698,3 +2698,49 @@ WHAT THIS IS: a read on scratch; it calls no bar MET and names no cause. NOT REA
 37c5b713 or on 0743e0b4 (no pad print of seed 2 is in my hand; the wrist alone is, and on steps 0 to 4 it is the
 same place); any other tick, night, seed or man on 8ccf9448.
 THE LINE OF CASTS ON 8ccf9448 STOPS HERE (a forecast fell) until the lead's word.
+
+### 45.6 (B7024 (2)): BY FILE and BY SUM, no start: the least change that keeps the top ups' pad points over the rail
+Read on 0743e0b4. The sums are from my own prints of the two top ups (n.0743e0b4.s1987.Donnie.txt,
+n.0743e0b4.s3.Vince.txt; listed points under 752 mm and inside 602 mm), the hand moved as one: "lift" is the least
+rise that puts every listed point inside the 600 mm edge at or over the top there (752.0 mm in the rail's ring, 740.0
+mm inside 517 mm; the rail's tape is 0.8 mm higher and not in the sum); "way out" is the least shift along the
+wrist's own line out from the table's middle that puts every such point at 600 mm or more.
+1. WHAT IS NEEDED, BY SUM, steps 1, 2, 3 (steps 0, 4, 5 need nothing). Donnie: lift 23.4, 74.1, 124.8 mm, or way
+   out 85.3, 54.4, 21.1 mm (his wrist 626.2, 651.8, 677.6 mm out and +48.3, +11.0, -26.3 mm against the felt's
+   top). Vince: lift 3.7, 15.0, 12.3 mm, or way out 82.9, 70.2, 20.4 mm (his wrist 661.0, 670.9, 685.9 mm out and
+   +85.4, +99.4, +114.5 mm).
+2. IN THE CLIP'S FILE, BY FILE. Donnie: pipeline/blender/donnie/actions.json, performance
+   donnie.action.top-up-his-money.1, keys home (0), pocket_reach (6), money_reach (14), home (20): one straight
+   way from his rest to the pocket; the least change there is one pose keyed between home and pocket_reach that
+   takes the hand out past the rail before it goes down (and one on the way back, where by sum steps 10 and 11
+   put his wrist between the skins). Vince: pipeline/blender/vince/actions.json, performance
+   vince.action.top-up-his-money.1, beats top_up_pocket (7), top_up_way (3), bet_grab (4), home (6): his way back
+   has a way pose, his way out has none; the least change is the same kind, or 15.0 mm and a margin more height
+   on the way to top_up_pocket. A changed file then goes through Blender (make_body.sh) into
+   public/assets/men/<man>-body.rough.glb and .film.glb, and from those into src/scenes/<man>/built/arms.json
+   (src/scenes/men/clipsteps.tool.ts) and the tables counted from the clips' steps.
+3. IN CODE, BY FILE: src/scenes/men/reach.ts line 373 gives the reach a track only for the clips named in
+   src/scenes/men/pushsteps.ts lines 10 to 29 (18 clips, no top up), so nothing moves the drawn wrist in a top up
+   today. The least change in code is a rise of the drawn wrist on the top up's steps where a pad point is under
+   the top, of the kind reach.ts has for the push after a top up (padOverM 1 mm, edgeOverM 88 mm, edgeOutM 700
+   mm, lines 98 to 107): the top-up clips given a track, and the rise laid on steps 1 to 3. Files: reach.ts,
+   with or without a row in pushsteps.ts; no body file.
+4. WHAT EACH COSTS, BY SUM. Vince: the code's rise is 15.0 mm at the most on three steps; the wrist's step
+   changes by 12.3 mm at the most (the rise's own change from one step to the next: 3.7, 11.3, 2.7 and 12.3
+   mm on steps 1 to 4); his wrist's steps as drawn there are NOT SUMMED against 60 mm with the rise laid on. Donnie: with the rise alone his wrist would stand 124.8 mm higher on step 3 than his clip has
+   it, and from a risen step 2 (651.8 mm out, +85.1 mm) to his step 4 as it is (703.5 mm out, -63.5 mm) is 157.3
+   mm in two steps, over 60 mm a step; so by sum Donnie's does not fit his clip's steps 1 to 5 by a rise or a way
+   out of the wrist alone. His needs more steps on the way down (a longer top up: the nights' ticks move; how many
+   rows of record pin them is NOT READ) or another pose of the hand on the way (the fingers; the clip's file).
+   NOT SUMMED: a cornered way over steps 2 to 6; a changed pose of the fingers.
+5. WHO HOLDS EACH, BY MY READING OF THE RECORD. The clips' files (actions.json, actions.py, the body files,
+   arms.json): last changed by the commits "Men: the sips and the top-ups paced by equal steps" (0e2de940, Dec
+   5), 8f37bdf4 and 51f8da82 (Dec 6) and laid by the merge b777b5cc "into agent/rough-bodies" (Dec 7): the
+   bodies' line (the branch agent/rough-bodies stands on GitHub at ef31785a by ls-remote; not fetched). parts/PARTS.json has donnie.body, vince.body and both top-up rows as stand-in, by
+   rules_builder, files empty: it names no holder. Who holds that line today: UNKNOWN to me, the lead's to rule.
+   The code (src/scenes/men/reach.ts, pushsteps.ts): the men's builder, whose scratch trials 6e61bdeb, d4411557,
+   91075c36 and 8ccf9448 all change reach.ts.
+6. SO, BY MY READING: for Vince the least change is in code, one file, a rise of at most 15.0 mm and a margin on
+   three steps; for Donnie no change of the wrist alone fits his five steps, and the least is in his clip's file
+   (one or two poses keyed on the way, then the body files and arms.json made again). These are sums and
+   readings: no line is written, nothing is named as a mend of mine, and no bar is called MET.
