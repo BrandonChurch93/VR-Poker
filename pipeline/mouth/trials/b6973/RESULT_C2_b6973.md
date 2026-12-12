@@ -41,5 +41,5 @@ MEASURED (out/mread.out, sha 8ad04e3910c539bb, exit 0, 9.0 s, at 971beb3f7):
   on face 1545 (skin), 21.03 mm behind the stored 1.108955 m. The gap this line of work is about STANDS, at any of the four
   tables (20.30 to 21.51 mm). Its cause is UNKNOWN.
 - Beside: by way 2 (block B) no table holds more than 2 of 36 within 0.2 mm. Way 1 stands as the row rule.
-- STATED limit: the fill rule on a shared side is not modelled. The four samples within 1 mm but over 0.2 mm at the mirrored
-  place (+0.31, -0.23, +0.54 mm and one more) were not looked into.
+- STATED limit: the fill rule on a shared side is not modelled. The three samples within 1 mm but over 0.2 mm at the mirrored
+  place (+0.31, -0.23, +0.54 mm) were not looked into. (Mended before C3's reader ran: this line first said four.)
