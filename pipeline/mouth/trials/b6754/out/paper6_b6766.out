@@ -1,0 +1,57 @@
+paper6_b6766.py | a.whole | 1,166,400
+paper6_b6766.py | a.k3px | 1 px at c2 and 3 px at c3
+paper6_b6766.py | a.eyes | c2 (0.1471, 1.2, 0.7645), 0.200 m from the seat's eye; c3 (-0.1471, 1.2, 1.0355), 0.200 m from it
+paper6_b6766.py | a.cameras | c1 the seat's eye (0, 1.20, 0.90) at 70 degrees; c2 that eye 0.20 m right; c3 0.20 m left; c4 the draws' eye (0, 1.25, 0.898) at 70
+paper6_b6766.py | a.d6 | c1 0, c2 9, c3 12, c4 3
+paper6_b6766.py | a.d6less | c2 8, c3 9, c4 3
+paper6_b6766.py | a.angle | 0.0743 degrees (4.46 minutes of arc)
+paper6_b6766.py | a.mm | 1.143 m (c2) and 1.144 m (c3) from the aim, so about 1.48 mm and 1.48 mm a px there
+paper6_b6766.py | a.cell1 | cell 1, c2 (504, 545), triangle 9462: plain [103, 70, 57], without the triangle [123, 86, 71], less [-20, -16, -14]
+paper6_b6766.py | a.nb1 | cell 1: its eight neighbours' mean [124, 88, 72] in the plain and [124, 88, 72] without the triangle; the px less that mean [-21, -18, -15] in the plain and [-1, -2, -1] without
+paper6_b6766.py | a.cell2 | cell 2, c3 (497, 527), triangle 8765: plain [70, 41, 33], without the triangle [85, 51, 42], less [-15, -10, -9]
+paper6_b6766.py | a.nb2 | cell 2: its eight neighbours' mean [91, 56, 46] in the plain and [91, 56, 46] without the triangle; the px less that mean [-21, -15, -13] in the plain and [-6, -5, -4] without
+paper6_b6766.py | a.cell3 | cell 3, c3 (502, 562), triangle 8772: plain [113, 80, 67], without the triangle [133, 97, 83], less [-20, -17, -16]
+paper6_b6766.py | a.nb3 | cell 3: its eight neighbours' mean [133, 97, 82] in the plain and [133, 97, 82] without the triangle; the px less that mean [-20, -17, -15] in the plain and [0, 0, 1] without
+paper6_b6766.py | a.cell4 | cell 4, c3 (528, 556), triangle 11358: plain [177, 135, 104], without the triangle [129, 88, 73], less [48, 47, 31]
+paper6_b6766.py | a.nb4 | cell 4: its eight neighbours' mean [130, 89, 74] in the plain and [130, 89, 74] without the triangle; the px less that mean [47, 46, 30] in the plain and [-1, -1, -1] without
+paper6_b6766.py | a.k5 | the quarter that leaves the px the plain's: ['lr'] at 4 of 4
+paper6_b6766.py | a.cells56 | cell 5: read A's nearest level with green 1.04 mm before the lay's skin; read B's whole colour 4 mm before it: True; cell 6: read A's nearest level with green 0.10 mm before the lay's skin; read B's whole colour 4 mm before it: True
+paper6_b6766.py | b.file | pipeline/heads/vince/tripo/built/vince-head.rough.glb, blob b8de1b3f, 3,539,896 bytes
+paper6_b6766.py | b.last | 5c7a3ad2 of Dec 9
+paper6_b6766.py | b.index | 37,938 to 37,926 index numbers (12,646 to 12,642 triangles; 12 numbers, 24 bytes)
+paper6_b6766.py | b.drawn | index counts drawn in K: 37,935 at c2 and 37,929 at c3
+paper6_b6766.py | b.gate | c2 f9b7afe88e933da6 to fe0650ecd909d0e0; c3 f36f01080fceefe5 to c748dc37a05ca297
+paper6_b6766.py | b.seconds | 289 s for 20 stills
+paper6_b6766.py | c.frames | 53 frames (0 to 52)
+paper6_b6766.py | c.pool | 50 frames with the action "laugh" (frames 2 to 51), jawOpen 0 to 0.35537, the greatest at 1 frame(s)
+paper6_b6766.py | c.instant | frame 46
+paper6_b6766.py | c.lay | 15.56 to 44.54 mm behind the skin
+paper6_b6766.py | OK  | the paper holds a.whole as printed: True
+paper6_b6766.py | OK  | the paper holds a.k3px as printed: True
+paper6_b6766.py | OK  | the paper holds a.eyes as printed: True
+paper6_b6766.py | OK  | the paper holds a.cameras as printed: True
+paper6_b6766.py | OK  | the paper holds a.d6 as printed: True
+paper6_b6766.py | OK  | the paper holds a.d6less as printed: True
+paper6_b6766.py | OK  | the paper holds a.angle as printed: True
+paper6_b6766.py | OK  | the paper holds a.mm as printed: True
+paper6_b6766.py | OK  | the paper holds a.cell1 as printed: True
+paper6_b6766.py | OK  | the paper holds a.nb1 as printed: True
+paper6_b6766.py | OK  | the paper holds a.cell2 as printed: True
+paper6_b6766.py | OK  | the paper holds a.nb2 as printed: True
+paper6_b6766.py | OK  | the paper holds a.cell3 as printed: True
+paper6_b6766.py | OK  | the paper holds a.nb3 as printed: True
+paper6_b6766.py | OK  | the paper holds a.cell4 as printed: True
+paper6_b6766.py | OK  | the paper holds a.nb4 as printed: True
+paper6_b6766.py | OK  | the paper holds a.k5 as printed: True
+paper6_b6766.py | OK  | the paper holds a.cells56 as printed: True
+paper6_b6766.py | OK  | the paper holds b.file as printed: True
+paper6_b6766.py | OK  | the paper holds b.last as printed: True
+paper6_b6766.py | OK  | the paper holds b.index as printed: True
+paper6_b6766.py | OK  | the paper holds b.drawn as printed: True
+paper6_b6766.py | OK  | the paper holds b.gate as printed: True
+paper6_b6766.py | OK  | the paper holds b.seconds as printed: True
+paper6_b6766.py | OK  | the paper holds c.frames as printed: True
+paper6_b6766.py | OK  | the paper holds c.pool as printed: True
+paper6_b6766.py | OK  | the paper holds c.instant as printed: True
+paper6_b6766.py | OK  | the paper holds c.lay as printed: True
+paper6_b6766.py | numbers the paper does not hold as printed: 0 of 28; notes: 0
