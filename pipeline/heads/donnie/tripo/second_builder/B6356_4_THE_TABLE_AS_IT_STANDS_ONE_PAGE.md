@@ -2337,6 +2337,24 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   offered.
 - Tally: 593 cells, 132 not held, 5 not judged.
 
+185. Added 2:33 AM MT Dec 12: read NF by sum, NO head file made, NO
+  frame read (reader f69f56ec1 unchanged; six records b6437/
+  b6898_one_face_rows_of_weight_1_scaled_beside_rows_made_at_
+  the_bytes_film_viseme_aa_alone_at_{26,51,103,153,204,255}.
+  json).
+  Film ecafd11e NOT FITTED, NO frame read; viseme_aa alone; mean
+  off degrees in the lips' box, no rows / its row of weight 1
+  scaled by the weight (points off over 30 degrees), by byte:
+  26: 3.62 / 2.40 (6 / 6). 51: 6.12 / 3.61 (17 / 13). 103: 11.12
+  / 5.33 (29 / 27). 153: 15.33 / 5.83 (67 / 26). 204: 19.93 /
+  3.94 (135 / 19). 255: 24.63 / 0.45 (190 / 0).
+  So the scaled row reads nearer than no rows at each of the six
+  bytes, and its own off is greatest at 153 and least at 255.
+  NF1, NF2, NF3 HELD. Read against his records: none holds
+  these. Why: NOT READ. No cause supposed. Nothing MET; no set
+  picked or offered.
+- Tally: 596 cells, 132 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

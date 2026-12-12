@@ -2740,3 +2740,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   of viseme_aa's row, not with the adding (read NC: for
   mouthFrownRight with noseSneerRight, with the adding). Tally
   593 cells, 132 not held, 5 not judged.
+
+## Note of 2:33 AM MT Dec 12
+
+- Read NF (item 185; /dev/shm/s1/nf.sh; seconds): viseme_aa
+  alone at six bytes. Tally 596 cells, 132 not held, 5 not
+  judged. Next mail due 2:40 AM; next read named in it.
