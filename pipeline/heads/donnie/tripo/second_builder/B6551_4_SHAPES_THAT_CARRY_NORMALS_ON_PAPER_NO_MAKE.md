@@ -9744,3 +9744,38 @@ count of twos as read NL. No plan of a mend.
   the least, over noseSneerRight's 36,777): the two that stands
   at the most point-frames that stay holds jawOpen.
 No cause supposed.
+
+### Read NM, written 3:46 AM MT Dec 12 (run 3:42 to 3:45 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip 0743e0b4e;
+29,607 frames, 28,996 move the lips' box, 12,775,721 moved
+point-frames), NO head file made, NO draw (reader 903bcd404 unchanged;
+record b6437/b6898_twos_of_rows_that_stand_together_at_the_further_off
+_point_frames_that_stay_and_at_those_that_do_not_a_row_on_every_shape_
+rough_0ede6f9a_join_0743e0b4e.json). Heads read back: ecafd11e
+0ede6f9a 13409779. Rough 0ede6f9a, TIER rough, NOT FITTED.
+A row on every shape (57): further off under rows of weight 1 scaled
+318,406; 121,668 stay further off under rows made at the frame's
+weights; 196,738 do not. Twos of rows standing together at those that
+stay: 320 twos; the most: jawOpen with mouthFrownRight 48,473; jawOpen
+with mouthSmileRight 36,834; jawOpen with viseme_aa 35,155;
+mouthFrownRight with noseSneerRight 35,053; jawOpen with
+noseSneerRight 34,390; mouthFrownRight with mouthPressRight 33,534. At
+those that do not: 324 twos; the most: jawOpen with mouthSmileRight
+78,368; jawOpen with viseme_aa 61,881; jawOpen with mouthSmileLeft
+54,184; jawOpen with viseme_I 52,511; jawOpen with mouthFrownRight
+51,435; jawOpen with mouthFrownLeft 47,636.
+Stay / not / added, by two: mouthFrownRight with noseSneerRight 35,053
+/ 17,952 / 53,005 (66.1 in 100 stay). mouthFrownRight with
+mouthPressRight 33,534 / 15,474 / 49,008 (68.4). jawOpen with
+mouthFrownRight 48,473 / 51,435 / 99,908 (48.5). jawOpen with
+viseme_aa 35,155 / 61,881 / 97,036 (36.2). jawOpen with
+mouthSmileRight 36,834 / 78,368 / 115,202 (32.0).
+NM1 HELD (318,406; 121,668). NM2 HELD (115,202; 99,908; 53,005). NM3
+HELD (35,053 is over half of 53,005). NM4 HELD (36,834 is under half
+of 115,202). NM5 HELD (jawOpen with mouthFrownRight, 48,473).
+A point-frame where 3 or more rows stand is counted under each two of
+them. Read against his records: none holds these (rg by content at
+read NG, 0 files). Why: NOT READ. No cause supposed. Nothing MET; no
+set picked or offered.
+- Tally: 626 cells, 135 not held, 5 not judged.

@@ -2806,3 +2806,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   903bcd404): film, every shape; twos of rows at the further-off
   point-frames that stay and at those that do not. NL5 fell.
   Tally 621 cells, 135 not held, 5 not judged.
+
+## Note of 3:46 AM MT Dec 12
+
+- Read NM (item 192; /dev/shm/s1/nm.sh; 3 minutes): rough, the
+  same count of twos. NM1 to NM5 held. Tally 626 cells, 135 not
+  held, 5 not judged. Next mail due 3:57 AM.
