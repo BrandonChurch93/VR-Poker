@@ -1,0 +1,40 @@
+hashes: Sal rough, Sal film, F1, F2, Vince plain: 3af072e0a68d5711, 7ed40e6b2399ce8c, bb137d2b8b30864b, 3fb0dfb9e2d3dc1d, 9da0ca59754e210a; Vince lift d5905d1d7876fc28
+==== F1's laugh (b7194's reading): the dark behind by b7194's rule 3284 px; with 'Lum under 4 is dark' added 3286 px: 3286 px, mean Lum 9.47, middle 7.90, least 0.2, greatest 55.3; under Lum 12: 2618 (0.797); under 32: 3232; under 40: 3275; exactly 0, 0, 0: 0
+   the opening 4717 px, 176 by 54; the upper row 1191 px (0.252 of the opening), greatest column 16; the lower row 242 px (0.051); the opening's greatest column 51; the upper's greatest over it 0.314; the dark over the opening 0.696; width over height 3.26
+==== Sal, rough, c3_seat (1080 by 1080): search box x 495..600, y 505..545; seed (530, 528) colour [4, 0, 0] Lum 0.9; dark pieces in the box 5; the seed is dark: True
+   the dark (the seed's piece, cut at the cigar's x 562): 640 px, mean Lum 21.80, middle 5.54, least 0.0, greatest 59.6; under Lum 12: 373 (0.583); under 32: 381; under 40: 387; exactly 0, 0, 0: 1; of them dark by b7194's rule without the addition: 639; other dark px in the box left of the cigar: 100; its box x 501..561, y 514..535; commonest colours [([3, 0, 0], 65), ([2, 0, 0], 53), ([4, 0, 0], 43), ([5, 0, 0], 28), ([1, 0, 0], 13), ([6, 1, 0], 9)]
+   teeth's pieces kept 3 of 3; the upper row 145 px, columns 38, greatest column 6, mean Lum 130.4; the lower row 0 px, columns 0
+   the opening (the dark and the rows): 785 px; box x 501..561, y 514..535 (61 by 22 px); columns 61; greatest column 19; width over height 2.77
+   the opening's box, 1342 px: under Lum 12: 373 (0.278); under 32: 391 (0.291); under 40: 405 (0.302); exactly 0, 0, 0: 1
+   F1's opening's box brought to 61 px of width (61 by 19 = 1159 px): under Lum 12: 300 (0.259); under 32: 416 (0.359); under 40: 455 (0.393); exactly 0, 0, 0: 0
+   Sal's over F1's, px: under 12: 1.24; under 32: 0.94; under 40: 0.89 | by the box's share: 1.07; 0.81; 0.77
+   shares, Sal rough beside F1: the dark over the opening 0.815 | 0.696; the upper row over the opening 0.185 | 0.252; the upper's greatest column over the opening's 0.316 | 0.314; the lower row over the opening 0.000 | 0.051; width over height 2.77 | 3.26; the dark's mean Lum 21.80 | 9.47; middle 5.54 | 7.90
+==== Sal, film, c3_seat (1080 by 1080): search box x 495..600, y 505..545; seed (530, 528) colour [3, 0, 0] Lum 0.6; dark pieces in the box 3; the seed is dark: True
+   the dark (the seed's piece, cut at the cigar's x 562): 725 px, mean Lum 20.69, middle 6.68, least 0.2, greatest 59.5; under Lum 12: 431 (0.594); under 32: 448; under 40: 466; exactly 0, 0, 0: 0; of them dark by b7194's rule without the addition: 725; other dark px in the box left of the cigar: 89; its box x 499..561, y 514..536; commonest colours [([2, 0, 0], 85), ([3, 0, 0], 59), ([1, 0, 0], 36), ([4, 0, 0], 25), ([5, 0, 0], 13), ([6, 1, 0], 13)]
+   teeth's pieces kept 1 of 1; the upper row 167 px, columns 45, greatest column 6, mean Lum 122.6; the lower row 0 px, columns 0
+   the opening (the dark and the rows): 892 px; box x 499..561, y 514..536 (63 by 23 px); columns 63; greatest column 21; width over height 2.74
+   the opening's box, 1449 px: under Lum 12: 431 (0.297); under 32: 456 (0.315); under 40: 479 (0.331); exactly 0, 0, 0: 0
+   F1's opening's box brought to 63 px of width (63 by 19 = 1197 px): under Lum 12: 309 (0.258); under 32: 435 (0.363); under 40: 467 (0.390); exactly 0, 0, 0: 0
+   Sal's over F1's, px: under 12: 1.39; under 32: 1.05; under 40: 1.03 | by the box's share: 1.15; 0.87; 0.85
+   shares, Sal film beside F1: the dark over the opening 0.813 | 0.696; the upper row over the opening 0.187 | 0.252; the upper's greatest column over the opening's 0.286 | 0.314; the lower row over the opening 0.000 | 0.051; width over height 2.74 | 3.26; the dark's mean Lum 20.69 | 9.47; middle 6.68 | 7.90
+==== Vince, frame 46, c1: the lining's 155 px: the plain mean Lum 7.93, middle 0.85; the lift still mean 21.90, middle 17.29; the box x 497..579, y 529..553 (2075 px) under Lum 12, 32, 40: the plain [173, 277, 335], the lift still [49, 272, 332]; exactly 0, 0, 0: 2, 1
+==== F2's laugh (crop x 1650..1939, y 480..647): the opening by b6423's rule 3610 px; x 56..244 of the crop (1706..1894), y 47..107 (527..587): 189 by 61 px
+   F2's dark (b7194's rule and 'Lum under 4', pieces of 20 px or more in the opening's box; 2 of 41 pieces kept): 2441 px, mean Lum 23.23, middle 19.38, least 3.8, greatest 59.8; under Lum 12: 407 (0.167); under 32: 1890; under 40: 2150; exactly 0, 0, 0: 0; by b7194's rule without the addition 2441 px; of the dark px inside the opening's own px 2441; the dark over the opening's px 0.676
+   F2's opening's box at its own size, 11529 px: under Lum 12: 569 (0.049); under 32: 2363 (0.205); under 40: 2718 (0.236); exactly 0, 0, 0: 0; by luma (0.299, 0.587, 0.114) in the whole crop under 12: 414 (b6423: 414)
+   F2's opening's box brought to Vince's 83 px of width (83 by 27 = 2241 px): under Lum 12: 86 (0.038); under 32: 435 (0.194); under 40: 509 (0.227); exactly 0, 0, 0: 0; least Lum 6.6
+   beside Vince's box of 2075 px: the plain 173 (0.083), 277 (0.133), 335 (0.161); the lift still 49, 272, 332 | the plain's over F2's: under 12: 2.01; under 32: 0.64; under 40: 0.66 | the lift still's over F2's: 0.57; 0.63; 0.65
+   the dark's share of the opening's px: Vince 155 of 941 = 0.165; F2 2441 of 3610 = 0.676
+   F2's dark's mean Lum 23.23: from the plain's 7.93: 15.30; from the lift still's 21.90: 1.33 | middle 19.38: from the plain's 0.85: 18.53; from the lift still's 17.29: 2.09
+(X0) HELD | forecast: exit 0, under 20 s; the five hashes | came: 1.3 s; ['3af072e0a68d5711', '7ed40e6b2399ce8c', 'bb137d2b8b30864b', '3fb0dfb9e2d3dc1d', '9da0ca59754e210a']
+(X1) HELD | forecast: F1's dark 3,284 px, mean Lum 9.48; Vince's lining 155 px, mean 7.93, middle 0.85; Vince's box 173, 277, 335; F2's opening 3,610 px, 189 by 61 | came: 3284, 9.48 (with the addition 3286 px); 155, 7.93, 0.85; [173, 277, 335]; 3610, 189 by 61
+(X2) HELD | forecast: F2's dark 1,500 to 2,900 px, 0.42 to 0.80 of the opening's; mean Lum 14 to 26; middle 13 to 22; 0.08 to 0.30 under Lum 12; 0 px of exactly 0, 0, 0 | came: 2441 px, 0.676; mean 23.23; middle 19.38; 0.167; exactly 0, 0, 0: 0
+(X3) HELD | forecast: F2 at Vince's size under Lum 12: 80 to 170; under 32: 380 to 540; under 40: 480 to 620; fewer under 12 than the plain's 173, more under 32 and 40 (277, 335) | came: 86, 435, 509 (box 83 by 27)
+(X4) HELD | forecast: F2's dark's mean Lum stands nearer the lift still's than the plain's; by the middles too | came: mean: 1.33 from the lift still's, 15.30 from the plain's; middle: 2.09, 18.53
+(X5) FELL | forecast: Sal's opening, rough: 50 to 70 px wide, 10 to 20 px tall | came: 61 by 22
+(X6) FELL | forecast: Sal's dark, rough: 60 to 250 px; 0.15 to 0.45 of the opening's px; mean Lum 4 to 20; exactly 0, 0, 0: 0 to 5 | came: 640 px; 0.815; mean 21.80; exactly 0, 0, 0: 1
+(X7) FELL | forecast: Sal's upper row, rough: 0.35 to 0.65 of the opening's px; its greatest column over the opening's 0.5 to 0.9 | came: 0.185; 0.316
+(X8) FELL | forecast: Sal's box beside F1's at one size: under Lum 12 0.2 to 0.7 of F1's; under 40 0.3 to 0.9 | came: 1.24; 0.89
+(X9) HELD | forecast: the film's opening width within 3 px of the rough's; its dark's px within 25 in 100 | came: width 63 against 61; dark 725 against 640
+(X+) HELD | forecast: by tz4's rule the lower row at weight 0 has 0 px in both stills | came: rough 0; film 0
+1.3 s
+exit 0
