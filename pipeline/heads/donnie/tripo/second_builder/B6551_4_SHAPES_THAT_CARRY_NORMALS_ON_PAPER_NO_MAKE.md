@@ -7483,3 +7483,20 @@ lips' box, 798 skin points moved:
   (10.91) when the noseSneer pair stands beside it. Why: NOT READ;
   no cause supposed. Nothing MET.
 - Tally: 488 cells, 116 not held, 4 not judged.
+
+### Forecast LK, written 11:38 PM MT, before the run
+
+The LE read again with its list made long (--top 1300), so the
+frames over 10 degrees under every-shape rows can be told by line
+file and by the shapes they hold. Same reader (c1d64f84b), not
+changed; film ecafd11e, NOT FITTED, join 0743e0b4e; NO head file
+made, no draw. The counts of LK2 and LK3 will be taken by a line
+of my own on the record, NOT a committed reader.
+
+- LK1 (a CHECK against my LE record): 1,260 frames hold a mean off
+  over 10 under every-shape rows.
+- LK2 (a GUESS): over 1,000 of the 1,260 lie in the seven line
+  files that hold mouthFrown at 156 or at 104 in every frame.
+- LK3 (a GUESS): over 1,000 of the 1,260 hold the noseSneer pair
+  with the frown pair.
+No cause supposed.
