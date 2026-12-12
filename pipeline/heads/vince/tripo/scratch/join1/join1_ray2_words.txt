@@ -1,0 +1,38 @@
+join1_ray2_words.txt -- the words and the forecast of a SECOND SUM of the trial "join 1", written before its tool exists.
+By /root/vince_head_second; written after the clock read 8:18:38 PM MT, Friday December 11 (root free 2,196 MB, /dev/shm 3,735 MB,
+memory 6,974 MB free, read in the same command). Allowed by the lead's B6712 (4): one more sum under 60 s, same guard, no draw.
+No bar is set here and nothing is called MET by it. The tool reads files alone and writes nothing but its print.
+
+A NOTE FIRST, on which file the first sum read. The first sum (join1_ray_top.py, print 77a8cbc1) read the STANDING film head
+(public/assets/men/vince-head.film.glb), not the trial's file: its 90 rays are rays on which, on the STANDING head, joining triangles
+are the only triangles of "head" that turn their back to the top light. The trial's file is the standing file with the 87 joining
+triangles written as triangles of no area (join1_make.py's print 22be3e16: read again by the loader, the triangles as rewritten YES).
+So by those two prints, on those 90 rays the STANDING head has a back face (a joining triangle) and the TRIAL has none: the trial
+would let the top light through there, the standing head would not. This sum reads it out ray by ray on the standing file.
+
+WHAT IS SUMMED (the tool join1_ray2.py, through the guard, one process):
+ (a) the same pose, light's place and 5,742 rays as the first sum (the standing film head; the page's laugh still's weights and world;
+     Vince's top light at -0.76, 2.51, 0; 66 points on each of the 87 joining triangles); the control of the pose printed again.
+ (b) BACKS ALONE, on the STANDING file's list, for every ray: how many triangles of "head" that turn their back to the light it
+     crosses, joining and other. Counted: rays with no back face at all; rays whose back faces are joining triangles alone (the 90 of
+     the first sum, if the sum repeats); rays with a back face that is no joining triangle.
+     On the rays whose back faces are joining triangles alone: WHAT CASTS, by name: each joining triangle that is a back face there,
+     its number in the list, its three rows and their parts, its area in mm2, and on how many of those rays it lies.
+     The same count with the 87 joining triangles left out of the list (the trial's list by the make's print; the trial's file is NOT
+     opened by this tool): rays with no back face of "head" at all.
+ (c) FROM THE STILLS (draw 3, the trial, against draw 4, the standing head; seat, tick 60): for each of the 25 px that differ outside
+     the mouth's box and the 1 px inside it: the standing colour, the trial's colour, and the difference of the brightness
+     (0.2126 R + 0.7152 G + 0.0722 B, levels of 255), LIGHTER when over 0, DARKER when under 0; whether all three channels go the same
+     way; and whether the px holds a step of one of the rays of (b) carried on (as in the first sum).
+ WHAT IT DOES NOT SUM: as the first sum (the body's file, the eyeballs, the teeth, the toothpick, the lamp; no shadow map is drawn).
+
+FORECAST (written before the tool exists)
+ (S1) the control of the pose: within 0.05 px.
+ (S2) on the standing list: rays whose back faces are joining triangles alone: 90; rays with no back face at all: 0 to 50 of 5,742;
+      with the 87 left out: that count plus 90.
+ (S3) what casts on the 90 rays: 4 joining triangles (the 4 of the first sum), each of them with a row of hidden skin and a row of
+      mouth_interior; on some rays more than one of them.
+ (S4) the stills: of the 25 px outside the box the trial is LIGHTER on 20 or more; of the 12 px that hold a step, LIGHTER on 10 or
+      more. The 1 px inside the box: no forecast.
+ (S5) cost: under 15 s; root 0 MB; memory NOT READ beside it (the guard's cap alone).
+If (S4) falls (the trial is darker on most), the reading "the trial lets the top light through" is NOT borne by the stills and is said so.
