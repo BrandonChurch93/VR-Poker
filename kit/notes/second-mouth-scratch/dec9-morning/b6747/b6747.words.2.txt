@@ -1,0 +1,15 @@
+B6747 WORDS 2, the second mouth's builder, written before the rerun of c145.py. Clock last read 9:06:51 PM MT Dec 11 (push 646's clock read).
+
+A gap of mine in c145.py's first run (9:06 PM, print c145.out): the two teeth draws carry shapes of their own (teeth_upper 2, teeth_lower 19).
+The first run read only their count. c144.py read the head draw's shapes alone. So the teeth's shape steps of the trial against the base's were read by no tool.
+c145.py is changed in one thing: for every draw with shapes it now reads each shape's stores (POSITION, NORMAL and any other) against the base's
+and says in how many shapes a step is off. The head draw's shapes are said again beside c144's numbers and stay out of THE SUM, as its name says.
+ python3 -B c145.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/s6650.film.glb > c145.2.out
+No draw, no make. Writes nothing.
+
+FORECAST D6: the teeth draws' shape steps are the base's in every shape (2 of 2 and 19 of 19). Four in five.
+FORECAST D7: the head's line again says c144's numbers: POSITION steps off in 0 of 67; NORMAL stores 67 against 0, off in 9 of 67. Nine in ten.
+FORECAST D8: every other number of the first print again; THE SUM 0.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.

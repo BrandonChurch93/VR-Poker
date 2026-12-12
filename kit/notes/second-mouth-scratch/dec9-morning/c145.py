@@ -75,6 +75,18 @@ for f in FILMS:
             for k in keys:
                 if k not in px['attributes'] or k not in pbb['attributes']: said.append('%s IN ONE FILE ONLY (%s)' % (k, 'the film' if k in px['attributes'] else 'the base')); notsame += 1; continue
                 r = cmp(X.acc(px['attributes'][k]), B0.acc(pbb['attributes'][k])); said.append('%s %s' % (k, r[1])); notsame += 0 if r[0] == 0 else 1
+            tx = px.get('targets', []); tb = pbb.get('targets', [])
+            for k in sorted({q for t_ in tx + tb for q in t_}):
+                sa = sum(1 for t_ in tx if k in t_); sb_ = sum(1 for t_ in tb if k in t_); off = 0; big = 0.0
+                for a_, b_ in zip(tx, tb):
+                    if k not in a_ and k not in b_: continue
+                    A = X.acc(a_[k]) if k in a_ else None; Bq = B0.acc(b_[k]) if k in b_ else None
+                    if A is None: A = np.zeros_like(Bq)
+                    if Bq is None: Bq = np.zeros_like(A)
+                    r = cmp(A, Bq)
+                    if r[0] != 0: off += 1; big = max(big, float(np.abs(A - Bq).max())) if r[0] else big
+                said.append('the shapes\' %s steps: stores %d against %d, off the base\'s in %d of %d shapes%s' % (k, sa, sb_, off, min(len(tx), len(tb)), (', the largest %.6g' % big) if off else ''))
+                if pbb is not pb: notsame += off
             oth = []
             for k in ('material', 'mode'):
                 if px.get(k) != pbb.get(k): oth.append('%s %s against %s' % (k, px.get(k), pbb.get(k)))
