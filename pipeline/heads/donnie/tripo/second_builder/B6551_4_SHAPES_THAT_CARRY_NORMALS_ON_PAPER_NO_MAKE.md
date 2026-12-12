@@ -7425,3 +7425,22 @@ moves (points in brackets):
   10.91; face B 14.00 against 10.94). Why: NOT READ; no cause
   supposed. Nothing MET.
 - Tally: 485 cells, 115 not held, 4 not judged.
+
+### Forecast LJ, written 11:37 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw; film ecafd11e,
+NOT FITTED. One face: the frown pair at 156 with the noseSneer
+pair at 98. Point beside point by my reader points_further_off_
+than_with_no_rows_under_a_face_for_two_sets_of_rows_by_sum_no_
+file_made.py (168672869, not changed): first set of rows the
+frown pair alone, second set all four shapes; then my reader
+points_of_a_point_beside_point_record_that_lie_on_low_triangles.py
+(c53092c40, not changed) on its record, under 0.05 mm.
+
+- LJ1 (a CHECK against my LH record): with rows on all four, 222
+  points of the box are over 10 degrees off; with no rows 268.
+- LJ2 (a GUESS): with rows on the frown pair alone fewer points
+  are further off than with rows on all four.
+- LJ3 (a GUESS): over half of the points further off with rows on
+  all four lie on full triangles (not on the 46 low ones).
+No cause supposed.
