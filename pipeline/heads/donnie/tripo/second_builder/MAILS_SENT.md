@@ -492,3 +492,4 @@ Of 1,259 of those (b6437/b6776_shapes_that_stand_in_the_listed_frames...json): 1
 Those two pairs alone, frown 156, noseSneer 98 (b6437/b6776_by_sum_the_frown_pair_at_156_beside_the_nosesneer...json): mean off 10.91 with no rows, 13.96 with rows. Frown pair alone: 15.41, 4.72.
 Why: NOT READ. Nothing MET. One page items 143 to 149.
 Next, running: the frames over 10 on rough 0ede6f9a, by sum. Mail 12:14 AM.
+SENT 11:50 PM MT Dec 11 (the words above, 144 by wc -w).

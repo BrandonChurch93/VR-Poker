@@ -2563,3 +2563,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   --top 1300), script /dev/shm/s1/lk.sh, log /dev/shm/s1/lk.log;
   record b6437/b6776_the_1300_frames_with_the_greatest_mean_off_
   by_sum_...json, not yet committed. Next mail 11:52 PM.
+- 11:50 PM MT Dec 11: mail sent (144 words; next 12:14 AM Dec 12).
+  Since the last note, by sum on paper, NO head file made (one
+  page items 147 to 149): LK and LM (of the 1,259 listed frames
+  over 10 degrees under every-shape rows, 1,036 lie in the seven
+  line files that hold mouthFrown at 156 or 104, 1,027 hold the
+  frown pair with the noseSneer pair, 124 neither and all of those
+  hold a viseme); LN (the smile pair at 103 with viseme_U at 130:
+  no rows 18.24, rows on the smile pair 16.67, on all three 8.57).
+  Forecasts 497 cells, 118 not held (new LN1, LN2), 4 not judged.
+  New reader of mine, not to change: shapes_that_stand_in_the_
+  listed_frames_over_a_mean_off_by_record.py (8a4c01bd3).
+- Running detached from 11:50 PM: read LP (forecast in the B6551
+  paper; the LE reader on the rough with --top 1300), script
+  /dev/shm/s1/lp.sh, log /dev/shm/s1/lp.log; record b6437/b6776_
+  the_1300_frames_..._rough_0ede6f9a_join_0743e0b4e.json, not yet
+  committed.
