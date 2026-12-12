@@ -3383,3 +3383,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   h 1, j 0). Rough h 1, j 0: 12.25 against SCALED 9.44. OK3,
   OK4, OK5 fell. Tally 772 cells, 178 not held, 5 not judged.
   NOT YET MAILED at this note. Next item 220; next read OL.
+
+## Note of 8:30 AM MT Dec 12
+
+- Read OL written (item 220): read OH's reader unchanged, rows
+  fitted to the join's laugh at both 1, the 19 sound and cue
+  files' frames. Mean off SCALED / by size / evenly: film 3.431
+  / 4.171 / 3.804; rough 4.257 / 5.796 / 5.232. Film evenly over
+  20: 24,690 against SCALED's 29,506. OL4 fell. Tally 778 cells,
+  179 not held, 5 not judged. OK and OL NOT YET MAILED at this
+  note. Next item 221; next read OM.
+- A NEAR MISS caught before the push: forecast OL's byte counts
+  were first written from my head (228, 229); wc -c said 215,
+  216; set right in scratch before the forecast was appended.
+  The lesson stands: wc -c first, then write.

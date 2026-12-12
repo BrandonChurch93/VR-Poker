@@ -12445,3 +12445,79 @@ row, way, face or set is picked or offered.
 - OL6 (a GUESS): rough: the rows shared by size read a mean off
   over SCALED's 4.257.
 No cause supposed.
+
+### Read OL, written 8:30 AM MT Dec 12 (run 8:29 AM by its log)
+
+By sum over EVERY frame of Donnie's face files of kind sound and
+kind cue, NOT FITTED, NO head file made, NO draw (read OH's
+reader 8a8cc43aa, unchanged, given another --face; two records
+b6437/b6945_the_off_over_every_frame_of_his_sound_and_cue_files_
+under_rows_that_share_out_the_remainder_of_the_joins_laugh_at_
+hold_1_jaw_1_two_ways_beside_rows_scaled_a_row_on_every_shape_
+{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 10 minutes (under 1 by its log);
+disk / at its start 2,967 MB. Heads read back: ecafd11e 0ede6f9a
+13409779. Its log of errors is empty. 19 files read (16 sound, 3
+cue), 2,551 frames; each frame's weights as the file writes
+them, jawOpen as written; the live laugh of src/faces/live.ts,
+adds of rest and eases NOT laid: the files' frames, not the
+faces the page shows.
+The rows that share a remainder are fitted to THE JOIN'S LAUGH
+AT HOLD 1, JAW 1 (jawOpen 0.6, mouthUpperUp 0.25 and the rest),
+as in read OK; in read OH they were fitted to the face of
+jawOpen 0.5.
+Film ecafd11e, TIER film, the lips' box, 2,062 frames that move
+it, 1,588,931 moved point-frames; SCALED / shared by size /
+shared evenly (read OH's two in brackets):
+- mean off 3.431 / 4.171 / 3.804 (4.241, 4.136; no rows 12.531);
+- off over 10 degrees 89,182 / 118,293 / 103,605 (120,043,
+  130,029; no rows 655,658);
+- off over 20 degrees 29,506 / 39,026 / 24,690 (42,974, 35,594;
+  no rows 223,803);
+- further off than under no rows by over 10 degrees 4,221 /
+  4,218 / 3,773 (5,383, 4,498);
+- nearer by over 10 degrees 465,410 / 406,829 / 420,840
+  (404,878, 401,444).
+Rough 0ede6f9a, TIER rough, the lips' box, 2,005 frames that
+move it, 883,213 moved point-frames:
+- mean off 4.257 / 5.796 / 5.232 (5.909, 5.519; no rows 13.327);
+- off over 10 degrees 74,435 / 91,106 / 90,390 (100,259,
+  105,955; no rows 432,167);
+- off over 20 degrees 27,971 / 42,528 / 37,058 (46,340, 43,192;
+  no rows 130,546);
+- further off by over 10 degrees 7,011 / 8,429 / 7,461 (9,546,
+  10,717);
+- nearer by over 10 degrees 285,739 / 246,993 / 259,427
+  (250,074, 251,574).
+At the face itself, as read OK: film 799 points, no rows 28.0,
+SCALED 13.73, both ways 0.01; rough 444; 32.77; 19.98; 0.02.
+mouthLowerDownLeft, mouthLowerDownRight, mouthUpperUpLeft and
+mouthUpperUpRight stand in no frame read here.
+OL1 HELD (19; 2,551; 2,062; 1,588,931; 12.531; 3.431; 2,005;
+883,213; 13.327; 4.257). OL2 HELD (28.0; 13.73; 0.01; 32.77;
+19.98; 0.02). OL3 HELD (4.171 over 3.431). OL4 FELL (4.171 under
+4.241). OL5 HELD (39,026 over 29,506). OL6 HELD (5.796 over
+4.257).
+So by sum alone, over these 19 files' frames as written: (1)
+rows fitted to the join's laugh at both 1 read a mean off OVER
+SCALED's on both heads, both ways (film 4.171 and 3.804 against
+3.431; rough 5.796 and 5.232 against 4.257), as read OH's rows
+did. (2) Beside read OH's rows they read less on mean off, over
+10, over 20 and further off, on both heads, both ways; of the
+nearer by over 10 they count more on film both ways and on rough
+evenly, and fewer on rough by size (246,993 against 250,074).
+(3) ONE WAY goes under SCALED on two counts: film, shared
+evenly, off over 20 degrees 24,690 against 29,506, and further
+off 3,773 against 4,221; on rough the same way reads over SCALED
+on both (37,058 against 27,971; 7,461 against 7,011). (4) The
+mean off over these frames is under 5 on film under every set
+read (3.431; 4.171; 3.804) and over 5 on rough under the shared
+rows (5.796; 5.232; SCALED 4.257). The bar of the row B2266 (5)
+is at one face, film, not over frames: this turns no part of it.
+Sums in memory; no file holds them; nothing here is a fit of a
+head, a draw or a px; no plan of a mend; no weight, row, way,
+face or set is picked or offered.
+Read against his records: none holds these (sought before the
+forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
+picked or offered.
+- Tally: 778 cells, 179 not held, 5 not judged.
