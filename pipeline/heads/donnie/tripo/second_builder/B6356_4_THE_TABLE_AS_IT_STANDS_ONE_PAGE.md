@@ -1530,6 +1530,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   hold 125 further-off point-frames on the scratch against 147,399
   with every shape laid. Corrected in the paper below the block.
 
+140. Added 11:12 PM MT: LB read by sum, NO head file made (new reader
+  ddf4fac1e; record b6437/b6776_two_shapes_together_at_weight_1_
+  each_with_its_own_row_by_sum_film_ecafd11e.json): LB1, LB2 held;
+  LB3 FELL. Every two different shapes together at weight 1, each
+  with its own row, lips' box, summed over the 2,211 twos: over 10
+  off with no rows 885,693, with the two rows 129,593; further off
+  17,514 in 913 twos (each shape alone at weight 1: 0). Both of
+  the scratch's nine: 147 in 18 twos; one of them: 3,056; neither:
+  14,311. Why: NOT READ. Nothing MET.
+- Tally: 472 cells, 112 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

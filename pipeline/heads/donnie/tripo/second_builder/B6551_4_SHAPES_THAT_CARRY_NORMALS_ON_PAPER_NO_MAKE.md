@@ -7125,3 +7125,39 @@ shapes together each with a row at weight 1.
   off.
 - LB3 (a GUESS): the two that hold the most have a viseme in them.
 No cause supposed.
+
+### Read LB, run 11:12 PM MT, written 11:12 PM MT
+
+MEASURED by my new reader by sum (ddf4fac1e, committed before the
+run; 35 s) on film ecafd11e, TIER film, NOT FITTED; record b6437/
+b6776_two_shapes_together_at_weight_1_each_with_its_own_row_by_
+sum_film_ecafd11e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made; no draw. Read against his
+records: none holds two shapes together with rows.
+
+Every two different shapes TOGETHER at weight 1, each with its own
+row, lips' box, summed over the 2,211 twos: 1,518,018 points
+moved; over 10 degrees off with no rows 885,693; with the two rows
+129,593; further off 17,514, in 913 of the twos. (Each shape ALONE
+at weight 1: 0, read LA.)
+
+- LB1 HELD: 2,211 twos read.
+- LB2 HELD: 17,514 further off, over 1,000.
+- LB3 FELL: the two that hold the most are mouthLeft with
+  mouthRight (160), no viseme in them. Next: mouthPucker with
+  viseme_E 142, cheekPuff with viseme_E 138, mouthClose with
+  viseme_aa 130, viseme_I with viseme_U 125.
+- By a line of my own on that record, NOT a committed reader: of
+  the 913 twos, both shapes among the scratch's nine: 18 twos, 147
+  points (most: jawOpen with mouthUpperUpLeft 22; the smile pair
+  together: 0); one of the nine: 257 twos, 3,056; neither: 638
+  twos, 14,311. Twos with a viseme: 513, holding 11,212. By shape
+  over the twos it stands in: viseme_U 1,496, mouthPucker 1,489,
+  mouthRight 1,397, mouthFunnel 1,368, mouthLeft 1,323, cheekPuff
+  1,289; 20 shapes hold 0.
+- So by file: with this page's rule a row made from a shape alone
+  holds 0 further-off points when the shape stands alone at weight
+  1, and holds them when a second shape stands with it at weight 1
+  or when it stands alone at a part weight. Why: NOT READ; no
+  cause supposed. Nothing MET.
+- Tally: 472 cells, 112 not held, 4 not judged.

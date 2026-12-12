@@ -1,0 +1,7598 @@
+{
+ "tool": "two_shapes_together_at_one_weight_each_with_its_own_row_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "shapesRead": 67,
+ "weight": 1.0,
+ "summedOverTheTwos": {
+  "twosRead": 2211,
+  "pointsMoved": 1518018,
+  "over10NoRows": 885693,
+  "over10WithTheTwoRows": 129593,
+  "furtherOff": 17514,
+  "twosWithAPointFurtherOff": 913
+ },
+ "byShapeOverTheTwosItStandsIn": {
+  "eyeBlinkLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookDownLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookInLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookOutLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookUpLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeSquintLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeWideLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeBlinkRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookDownRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookInRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookOutRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeLookUpRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeSquintRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "eyeWideRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "jawForward": {
+   "furtherOff": 1006,
+   "twosWithAPointFurtherOff": 46
+  },
+  "jawLeft": {
+   "furtherOff": 681,
+   "twosWithAPointFurtherOff": 45
+  },
+  "jawRight": {
+   "furtherOff": 813,
+   "twosWithAPointFurtherOff": 43
+  },
+  "jawOpen": {
+   "furtherOff": 688,
+   "twosWithAPointFurtherOff": 44
+  },
+  "mouthClose": {
+   "furtherOff": 959,
+   "twosWithAPointFurtherOff": 44
+  },
+  "mouthFunnel": {
+   "furtherOff": 1368,
+   "twosWithAPointFurtherOff": 46
+  },
+  "mouthPucker": {
+   "furtherOff": 1489,
+   "twosWithAPointFurtherOff": 46
+  },
+  "mouthLeft": {
+   "furtherOff": 1323,
+   "twosWithAPointFurtherOff": 44
+  },
+  "mouthRight": {
+   "furtherOff": 1397,
+   "twosWithAPointFurtherOff": 45
+  },
+  "mouthSmileLeft": {
+   "furtherOff": 491,
+   "twosWithAPointFurtherOff": 35
+  },
+  "mouthSmileRight": {
+   "furtherOff": 657,
+   "twosWithAPointFurtherOff": 36
+  },
+  "mouthFrownLeft": {
+   "furtherOff": 503,
+   "twosWithAPointFurtherOff": 37
+  },
+  "mouthFrownRight": {
+   "furtherOff": 462,
+   "twosWithAPointFurtherOff": 30
+  },
+  "mouthDimpleLeft": {
+   "furtherOff": 542,
+   "twosWithAPointFurtherOff": 35
+  },
+  "mouthDimpleRight": {
+   "furtherOff": 534,
+   "twosWithAPointFurtherOff": 35
+  },
+  "mouthStretchLeft": {
+   "furtherOff": 535,
+   "twosWithAPointFurtherOff": 33
+  },
+  "mouthStretchRight": {
+   "furtherOff": 630,
+   "twosWithAPointFurtherOff": 33
+  },
+  "mouthRollLower": {
+   "furtherOff": 203,
+   "twosWithAPointFurtherOff": 32
+  },
+  "mouthRollUpper": {
+   "furtherOff": 602,
+   "twosWithAPointFurtherOff": 40
+  },
+  "mouthShrugLower": {
+   "furtherOff": 1171,
+   "twosWithAPointFurtherOff": 45
+  },
+  "mouthShrugUpper": {
+   "furtherOff": 202,
+   "twosWithAPointFurtherOff": 36
+  },
+  "mouthPressLeft": {
+   "furtherOff": 212,
+   "twosWithAPointFurtherOff": 27
+  },
+  "mouthPressRight": {
+   "furtherOff": 380,
+   "twosWithAPointFurtherOff": 32
+  },
+  "mouthLowerDownLeft": {
+   "furtherOff": 146,
+   "twosWithAPointFurtherOff": 32
+  },
+  "mouthLowerDownRight": {
+   "furtherOff": 215,
+   "twosWithAPointFurtherOff": 27
+  },
+  "mouthUpperUpLeft": {
+   "furtherOff": 404,
+   "twosWithAPointFurtherOff": 34
+  },
+  "mouthUpperUpRight": {
+   "furtherOff": 445,
+   "twosWithAPointFurtherOff": 32
+  },
+  "browDownLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "browDownRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "browInnerUp": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "browOuterUpLeft": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "browOuterUpRight": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "cheekPuff": {
+   "furtherOff": 1289,
+   "twosWithAPointFurtherOff": 46
+  },
+  "cheekSquintLeft": {
+   "furtherOff": 173,
+   "twosWithAPointFurtherOff": 28
+  },
+  "cheekSquintRight": {
+   "furtherOff": 131,
+   "twosWithAPointFurtherOff": 25
+  },
+  "noseSneerLeft": {
+   "furtherOff": 453,
+   "twosWithAPointFurtherOff": 34
+  },
+  "noseSneerRight": {
+   "furtherOff": 456,
+   "twosWithAPointFurtherOff": 32
+  },
+  "tongueOut": {
+   "furtherOff": 880,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_sil": {
+   "furtherOff": 0,
+   "twosWithAPointFurtherOff": 0
+  },
+  "viseme_PP": {
+   "furtherOff": 731,
+   "twosWithAPointFurtherOff": 42
+  },
+  "viseme_FF": {
+   "furtherOff": 365,
+   "twosWithAPointFurtherOff": 37
+  },
+  "viseme_TH": {
+   "furtherOff": 1002,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_DD": {
+   "furtherOff": 583,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_kk": {
+   "furtherOff": 921,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_CH": {
+   "furtherOff": 1246,
+   "twosWithAPointFurtherOff": 45
+  },
+  "viseme_SS": {
+   "furtherOff": 1069,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_nn": {
+   "furtherOff": 456,
+   "twosWithAPointFurtherOff": 41
+  },
+  "viseme_RR": {
+   "furtherOff": 1092,
+   "twosWithAPointFurtherOff": 44
+  },
+  "viseme_aa": {
+   "furtherOff": 1146,
+   "twosWithAPointFurtherOff": 45
+  },
+  "viseme_E": {
+   "furtherOff": 1145,
+   "twosWithAPointFurtherOff": 43
+  },
+  "viseme_I": {
+   "furtherOff": 1171,
+   "twosWithAPointFurtherOff": 44
+  },
+  "viseme_O": {
+   "furtherOff": 1165,
+   "twosWithAPointFurtherOff": 45
+  },
+  "viseme_U": {
+   "furtherOff": 1496,
+   "twosWithAPointFurtherOff": 46
+  }
+ },
+ "twosThatHoldAPointFurtherOff": [
+  {
+   "first": "mouthLeft",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 545,
+   "furtherOff": 160
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 268,
+   "furtherOff": 142
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 605,
+   "over10WithTheTwoRows": 299,
+   "furtherOff": 138
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 622,
+   "over10WithTheTwoRows": 497,
+   "furtherOff": 130
+  },
+  {
+   "first": "viseme_I",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 699,
+   "over10WithTheTwoRows": 289,
+   "furtherOff": 125
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 718,
+   "over10WithTheTwoRows": 269,
+   "furtherOff": 124
+  },
+  {
+   "first": "jawLeft",
+   "second": "jawRight",
+   "pointsMoved": 798,
+   "over10NoRows": 185,
+   "over10WithTheTwoRows": 165,
+   "furtherOff": 123
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 380,
+   "over10WithTheTwoRows": 238,
+   "furtherOff": 119
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 644,
+   "over10WithTheTwoRows": 288,
+   "furtherOff": 114
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 241,
+   "furtherOff": 110
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 272,
+   "furtherOff": 108
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 621,
+   "over10WithTheTwoRows": 170,
+   "furtherOff": 107
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 235,
+   "furtherOff": 104
+  },
+  {
+   "first": "viseme_E",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 302,
+   "furtherOff": 103
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 672,
+   "over10WithTheTwoRows": 187,
+   "furtherOff": 100
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 681,
+   "over10WithTheTwoRows": 247,
+   "furtherOff": 100
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 711,
+   "over10WithTheTwoRows": 217,
+   "furtherOff": 98
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 573,
+   "over10WithTheTwoRows": 233,
+   "furtherOff": 89
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_kk",
+   "pointsMoved": 797,
+   "over10NoRows": 363,
+   "over10WithTheTwoRows": 197,
+   "furtherOff": 88
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 213,
+   "furtherOff": 83
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 752,
+   "over10WithTheTwoRows": 442,
+   "furtherOff": 83
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 390,
+   "over10WithTheTwoRows": 206,
+   "furtherOff": 83
+  },
+  {
+   "first": "viseme_RR",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 639,
+   "over10WithTheTwoRows": 207,
+   "furtherOff": 83
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 584,
+   "over10WithTheTwoRows": 188,
+   "furtherOff": 82
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_aa",
+   "pointsMoved": 796,
+   "over10NoRows": 531,
+   "over10WithTheTwoRows": 302,
+   "furtherOff": 81
+  },
+  {
+   "first": "mouthPucker",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 565,
+   "over10WithTheTwoRows": 195,
+   "furtherOff": 80
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 233,
+   "furtherOff": 79
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 655,
+   "over10WithTheTwoRows": 291,
+   "furtherOff": 76
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 692,
+   "over10WithTheTwoRows": 250,
+   "furtherOff": 74
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 516,
+   "over10WithTheTwoRows": 247,
+   "furtherOff": 73
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 667,
+   "over10WithTheTwoRows": 246,
+   "furtherOff": 72
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 465,
+   "over10WithTheTwoRows": 199,
+   "furtherOff": 70
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 437,
+   "over10WithTheTwoRows": 228,
+   "furtherOff": 68
+  },
+  {
+   "first": "viseme_I",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 694,
+   "over10WithTheTwoRows": 293,
+   "furtherOff": 68
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 228,
+   "furtherOff": 66
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 466,
+   "furtherOff": 66
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 741,
+   "over10WithTheTwoRows": 414,
+   "furtherOff": 66
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 750,
+   "over10WithTheTwoRows": 481,
+   "furtherOff": 66
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 627,
+   "over10NoRows": 288,
+   "over10WithTheTwoRows": 159,
+   "furtherOff": 66
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 470,
+   "over10WithTheTwoRows": 183,
+   "furtherOff": 64
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 605,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 64
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 547,
+   "over10WithTheTwoRows": 255,
+   "furtherOff": 62
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 634,
+   "over10WithTheTwoRows": 146,
+   "furtherOff": 60
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 649,
+   "over10WithTheTwoRows": 233,
+   "furtherOff": 60
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 636,
+   "over10WithTheTwoRows": 170,
+   "furtherOff": 59
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthClose",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 476,
+   "furtherOff": 58
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 760,
+   "over10WithTheTwoRows": 501,
+   "furtherOff": 58
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 677,
+   "over10WithTheTwoRows": 173,
+   "furtherOff": 58
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 712,
+   "over10WithTheTwoRows": 357,
+   "furtherOff": 58
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 556,
+   "over10WithTheTwoRows": 139,
+   "furtherOff": 57
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 671,
+   "over10WithTheTwoRows": 241,
+   "furtherOff": 57
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 625,
+   "over10WithTheTwoRows": 214,
+   "furtherOff": 57
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 729,
+   "over10WithTheTwoRows": 365,
+   "furtherOff": 56
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 707,
+   "over10WithTheTwoRows": 364,
+   "furtherOff": 56
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 402,
+   "over10WithTheTwoRows": 136,
+   "furtherOff": 56
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 623,
+   "over10WithTheTwoRows": 333,
+   "furtherOff": 55
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 204,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 55
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 737,
+   "over10WithTheTwoRows": 429,
+   "furtherOff": 54
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 665,
+   "over10WithTheTwoRows": 139,
+   "furtherOff": 54
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 311,
+   "furtherOff": 54
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 54
+  },
+  {
+   "first": "viseme_RR",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 625,
+   "over10WithTheTwoRows": 197,
+   "furtherOff": 54
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 385,
+   "over10WithTheTwoRows": 179,
+   "furtherOff": 53
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 689,
+   "over10WithTheTwoRows": 250,
+   "furtherOff": 53
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 624,
+   "over10NoRows": 289,
+   "over10WithTheTwoRows": 150,
+   "furtherOff": 53
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 566,
+   "over10WithTheTwoRows": 123,
+   "furtherOff": 52
+  },
+  {
+   "first": "mouthLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 722,
+   "over10WithTheTwoRows": 374,
+   "furtherOff": 52
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 378,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 52
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 728,
+   "over10WithTheTwoRows": 395,
+   "furtherOff": 51
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 668,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 51
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 649,
+   "over10WithTheTwoRows": 175,
+   "furtherOff": 51
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 735,
+   "over10WithTheTwoRows": 292,
+   "furtherOff": 51
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 648,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 51
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 182,
+   "furtherOff": 51
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 419,
+   "over10WithTheTwoRows": 211,
+   "furtherOff": 50
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 644,
+   "over10WithTheTwoRows": 134,
+   "furtherOff": 50
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 412,
+   "over10WithTheTwoRows": 147,
+   "furtherOff": 50
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 312,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 50
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 683,
+   "over10WithTheTwoRows": 264,
+   "furtherOff": 49
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 674,
+   "over10WithTheTwoRows": 305,
+   "furtherOff": 49
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 731,
+   "over10WithTheTwoRows": 441,
+   "furtherOff": 49
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 602,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 49
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 642,
+   "over10WithTheTwoRows": 243,
+   "furtherOff": 49
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 631,
+   "over10WithTheTwoRows": 235,
+   "furtherOff": 48
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 660,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 48
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 638,
+   "over10WithTheTwoRows": 274,
+   "furtherOff": 48
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 148,
+   "furtherOff": 48
+  },
+  {
+   "first": "mouthRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 747,
+   "over10WithTheTwoRows": 452,
+   "furtherOff": 47
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 629,
+   "over10NoRows": 244,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 47
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 662,
+   "over10WithTheTwoRows": 128,
+   "furtherOff": 47
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 578,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 47
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 152,
+   "furtherOff": 47
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 187,
+   "furtherOff": 46
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 274,
+   "furtherOff": 46
+  },
+  {
+   "first": "cheekPuff",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 641,
+   "over10WithTheTwoRows": 231,
+   "furtherOff": 46
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 660,
+   "over10WithTheTwoRows": 339,
+   "furtherOff": 46
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 165,
+   "over10WithTheTwoRows": 90,
+   "furtherOff": 46
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 659,
+   "over10WithTheTwoRows": 167,
+   "furtherOff": 45
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 667,
+   "over10WithTheTwoRows": 146,
+   "furtherOff": 45
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 551,
+   "over10WithTheTwoRows": 117,
+   "furtherOff": 45
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 685,
+   "over10WithTheTwoRows": 198,
+   "furtherOff": 44
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 731,
+   "over10WithTheTwoRows": 421,
+   "furtherOff": 44
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 709,
+   "over10WithTheTwoRows": 360,
+   "furtherOff": 44
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 645,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 44
+  },
+  {
+   "first": "viseme_aa",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 356,
+   "furtherOff": 44
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 682,
+   "over10WithTheTwoRows": 361,
+   "furtherOff": 43
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 251,
+   "furtherOff": 43
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 700,
+   "over10WithTheTwoRows": 331,
+   "furtherOff": 43
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 591,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 43
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 172,
+   "furtherOff": 42
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 669,
+   "over10WithTheTwoRows": 214,
+   "furtherOff": 42
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 590,
+   "over10WithTheTwoRows": 130,
+   "furtherOff": 42
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 589,
+   "over10WithTheTwoRows": 133,
+   "furtherOff": 42
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 618,
+   "over10WithTheTwoRows": 140,
+   "furtherOff": 41
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 41
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 652,
+   "over10WithTheTwoRows": 401,
+   "furtherOff": 40
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 709,
+   "over10WithTheTwoRows": 355,
+   "furtherOff": 40
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 186,
+   "furtherOff": 40
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 437,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 688,
+   "over10WithTheTwoRows": 123,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 721,
+   "over10WithTheTwoRows": 276,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 739,
+   "over10WithTheTwoRows": 409,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 672,
+   "over10WithTheTwoRows": 162,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 679,
+   "over10WithTheTwoRows": 134,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 693,
+   "over10WithTheTwoRows": 199,
+   "furtherOff": 39
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 579,
+   "over10WithTheTwoRows": 186,
+   "furtherOff": 39
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 630,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 39
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 240,
+   "furtherOff": 38
+  },
+  {
+   "first": "jawForward",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 415,
+   "over10WithTheTwoRows": 188,
+   "furtherOff": 38
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 677,
+   "over10WithTheTwoRows": 235,
+   "furtherOff": 38
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 751,
+   "over10WithTheTwoRows": 457,
+   "furtherOff": 38
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 734,
+   "over10WithTheTwoRows": 333,
+   "furtherOff": 38
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 709,
+   "over10WithTheTwoRows": 363,
+   "furtherOff": 38
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 697,
+   "over10WithTheTwoRows": 189,
+   "furtherOff": 38
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 296,
+   "furtherOff": 38
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 211,
+   "furtherOff": 37
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 676,
+   "over10WithTheTwoRows": 226,
+   "furtherOff": 37
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 661,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 37
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 627,
+   "over10NoRows": 238,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 37
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthFunnel",
+   "pointsMoved": 799,
+   "over10NoRows": 705,
+   "over10WithTheTwoRows": 170,
+   "furtherOff": 36
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 176,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 686,
+   "over10WithTheTwoRows": 371,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 705,
+   "over10WithTheTwoRows": 444,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 679,
+   "over10WithTheTwoRows": 192,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 233,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 706,
+   "over10WithTheTwoRows": 295,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 638,
+   "over10WithTheTwoRows": 130,
+   "furtherOff": 36
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 478,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 36
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 636,
+   "over10WithTheTwoRows": 158,
+   "furtherOff": 36
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 661,
+   "over10WithTheTwoRows": 183,
+   "furtherOff": 36
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 659,
+   "over10WithTheTwoRows": 140,
+   "furtherOff": 35
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 195,
+   "furtherOff": 35
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 697,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 35
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 607,
+   "over10WithTheTwoRows": 142,
+   "furtherOff": 35
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 694,
+   "over10WithTheTwoRows": 216,
+   "furtherOff": 34
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 591,
+   "over10WithTheTwoRows": 198,
+   "furtherOff": 34
+  },
+  {
+   "first": "viseme_RR",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 245,
+   "furtherOff": 34
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 721,
+   "over10WithTheTwoRows": 266,
+   "furtherOff": 33
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 547,
+   "over10WithTheTwoRows": 129,
+   "furtherOff": 33
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 33
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 583,
+   "over10WithTheTwoRows": 137,
+   "furtherOff": 33
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 623,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 33
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 682,
+   "over10WithTheTwoRows": 187,
+   "furtherOff": 33
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 602,
+   "over10WithTheTwoRows": 123,
+   "furtherOff": 33
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 427,
+   "over10WithTheTwoRows": 88,
+   "furtherOff": 32
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 579,
+   "over10WithTheTwoRows": 137,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 580,
+   "over10WithTheTwoRows": 155,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 678,
+   "over10WithTheTwoRows": 202,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 563,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 644,
+   "over10WithTheTwoRows": 161,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 662,
+   "over10WithTheTwoRows": 205,
+   "furtherOff": 32
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 692,
+   "over10WithTheTwoRows": 128,
+   "furtherOff": 32
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 166,
+   "furtherOff": 32
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 655,
+   "over10WithTheTwoRows": 103,
+   "furtherOff": 32
+  },
+  {
+   "first": "viseme_E",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 285,
+   "furtherOff": 32
+  },
+  {
+   "first": "jawForward",
+   "second": "jawOpen",
+   "pointsMoved": 799,
+   "over10NoRows": 605,
+   "over10WithTheTwoRows": 168,
+   "furtherOff": 31
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 598,
+   "over10WithTheTwoRows": 183,
+   "furtherOff": 31
+  },
+  {
+   "first": "jawOpen",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 685,
+   "over10WithTheTwoRows": 305,
+   "furtherOff": 31
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 689,
+   "over10WithTheTwoRows": 145,
+   "furtherOff": 31
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 685,
+   "over10WithTheTwoRows": 209,
+   "furtherOff": 31
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 127,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 31
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 733,
+   "over10WithTheTwoRows": 175,
+   "furtherOff": 31
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 398,
+   "over10WithTheTwoRows": 125,
+   "furtherOff": 30
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 632,
+   "over10WithTheTwoRows": 143,
+   "furtherOff": 30
+  },
+  {
+   "first": "mouthRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 693,
+   "over10WithTheTwoRows": 263,
+   "furtherOff": 30
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 696,
+   "over10WithTheTwoRows": 230,
+   "furtherOff": 30
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 583,
+   "over10WithTheTwoRows": 113,
+   "furtherOff": 30
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 213,
+   "over10WithTheTwoRows": 51,
+   "furtherOff": 30
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 528,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 30
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 650,
+   "over10WithTheTwoRows": 127,
+   "furtherOff": 30
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 623,
+   "over10WithTheTwoRows": 166,
+   "furtherOff": 29
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 565,
+   "over10WithTheTwoRows": 209,
+   "furtherOff": 29
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 730,
+   "over10WithTheTwoRows": 326,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 619,
+   "over10WithTheTwoRows": 409,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 630,
+   "over10WithTheTwoRows": 129,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 677,
+   "over10WithTheTwoRows": 150,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthRight",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 681,
+   "over10WithTheTwoRows": 236,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthFrownRight",
+   "pointsMoved": 634,
+   "over10NoRows": 275,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 668,
+   "over10NoRows": 339,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 585,
+   "over10WithTheTwoRows": 174,
+   "furtherOff": 29
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 577,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 29
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 179,
+   "furtherOff": 28
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 730,
+   "over10WithTheTwoRows": 198,
+   "furtherOff": 28
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 363,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 27
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 644,
+   "over10WithTheTwoRows": 174,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 308,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 671,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 664,
+   "over10WithTheTwoRows": 154,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 175,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 715,
+   "over10WithTheTwoRows": 160,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 666,
+   "over10NoRows": 309,
+   "over10WithTheTwoRows": 88,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 385,
+   "over10WithTheTwoRows": 127,
+   "furtherOff": 27
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 523,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 27
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthFunnel",
+   "pointsMoved": 799,
+   "over10NoRows": 690,
+   "over10WithTheTwoRows": 164,
+   "furtherOff": 26
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 751,
+   "over10WithTheTwoRows": 369,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthClose",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 445,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 723,
+   "over10WithTheTwoRows": 341,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 716,
+   "over10WithTheTwoRows": 163,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 645,
+   "over10WithTheTwoRows": 147,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 709,
+   "over10WithTheTwoRows": 161,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 553,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 26
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 490,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 26
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 573,
+   "over10WithTheTwoRows": 115,
+   "furtherOff": 26
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 645,
+   "over10WithTheTwoRows": 116,
+   "furtherOff": 26
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 591,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 26
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 667,
+   "over10WithTheTwoRows": 221,
+   "furtherOff": 26
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 412,
+   "over10WithTheTwoRows": 84,
+   "furtherOff": 25
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 552,
+   "over10WithTheTwoRows": 97,
+   "furtherOff": 25
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 653,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 25
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 636,
+   "over10WithTheTwoRows": 65,
+   "furtherOff": 25
+  },
+  {
+   "first": "jawLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 652,
+   "over10WithTheTwoRows": 169,
+   "furtherOff": 24
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 530,
+   "over10WithTheTwoRows": 149,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthFunnel",
+   "pointsMoved": 799,
+   "over10NoRows": 744,
+   "over10WithTheTwoRows": 388,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 163,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 683,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 727,
+   "over10WithTheTwoRows": 268,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 277,
+   "over10WithTheTwoRows": 120,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 698,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 667,
+   "over10WithTheTwoRows": 127,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 213,
+   "furtherOff": 24
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 612,
+   "over10NoRows": 168,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 24
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 663,
+   "over10WithTheTwoRows": 162,
+   "furtherOff": 24
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 660,
+   "over10WithTheTwoRows": 163,
+   "furtherOff": 24
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 541,
+   "over10WithTheTwoRows": 111,
+   "furtherOff": 24
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 531,
+   "over10WithTheTwoRows": 93,
+   "furtherOff": 24
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 722,
+   "over10WithTheTwoRows": 198,
+   "furtherOff": 24
+  },
+  {
+   "first": "jawRight",
+   "second": "jawOpen",
+   "pointsMoved": 799,
+   "over10NoRows": 658,
+   "over10WithTheTwoRows": 148,
+   "furtherOff": 23
+  },
+  {
+   "first": "jawRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 660,
+   "over10WithTheTwoRows": 152,
+   "furtherOff": 23
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 683,
+   "over10WithTheTwoRows": 179,
+   "furtherOff": 23
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 710,
+   "over10WithTheTwoRows": 306,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 591,
+   "over10WithTheTwoRows": 143,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 134,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 653,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 502,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 543,
+   "over10WithTheTwoRows": 97,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 509,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 414,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 566,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 23
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 641,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 23
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 572,
+   "over10WithTheTwoRows": 120,
+   "furtherOff": 23
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 625,
+   "over10WithTheTwoRows": 108,
+   "furtherOff": 22
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 657,
+   "over10WithTheTwoRows": 151,
+   "furtherOff": 22
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 610,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 22
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 700,
+   "over10WithTheTwoRows": 407,
+   "furtherOff": 22
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 180,
+   "furtherOff": 22
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 635,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 22
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 471,
+   "over10WithTheTwoRows": 72,
+   "furtherOff": 22
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 519,
+   "over10WithTheTwoRows": 60,
+   "furtherOff": 22
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 663,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 22
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 612,
+   "over10WithTheTwoRows": 150,
+   "furtherOff": 22
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthClose",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 267,
+   "furtherOff": 21
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 490,
+   "over10WithTheTwoRows": 107,
+   "furtherOff": 21
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 527,
+   "over10WithTheTwoRows": 145,
+   "furtherOff": 21
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 543,
+   "over10WithTheTwoRows": 159,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 634,
+   "over10WithTheTwoRows": 145,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthClose",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 607,
+   "over10WithTheTwoRows": 360,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 613,
+   "over10WithTheTwoRows": 339,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 311,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 143,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 619,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 173,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 575,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 611,
+   "over10WithTheTwoRows": 86,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 366,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 563,
+   "over10WithTheTwoRows": 62,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 473,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 21
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 111,
+   "furtherOff": 21
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 566,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 21
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 21
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 380,
+   "over10WithTheTwoRows": 71,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 678,
+   "over10WithTheTwoRows": 150,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 688,
+   "over10WithTheTwoRows": 170,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthStretchRight",
+   "pointsMoved": 668,
+   "over10NoRows": 337,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthRollUpper",
+   "pointsMoved": 798,
+   "over10NoRows": 426,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 476,
+   "over10WithTheTwoRows": 93,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 679,
+   "over10WithTheTwoRows": 118,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 322,
+   "over10WithTheTwoRows": 62,
+   "furtherOff": 20
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 672,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 20
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 572,
+   "over10WithTheTwoRows": 135,
+   "furtherOff": 20
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 517,
+   "over10WithTheTwoRows": 143,
+   "furtherOff": 20
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 671,
+   "over10WithTheTwoRows": 139,
+   "furtherOff": 20
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 637,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 20
+  },
+  {
+   "first": "viseme_aa",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 690,
+   "over10WithTheTwoRows": 256,
+   "furtherOff": 20
+  },
+  {
+   "first": "mouthPucker",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 684,
+   "over10WithTheTwoRows": 186,
+   "furtherOff": 19
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 710,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 19
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 541,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 19
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 628,
+   "over10NoRows": 284,
+   "over10WithTheTwoRows": 67,
+   "furtherOff": 19
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 604,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 19
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 649,
+   "over10WithTheTwoRows": 111,
+   "furtherOff": 19
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 104,
+   "furtherOff": 19
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 285,
+   "over10WithTheTwoRows": 51,
+   "furtherOff": 19
+  },
+  {
+   "first": "jawForward",
+   "second": "jawLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 475,
+   "over10WithTheTwoRows": 149,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawForward",
+   "second": "jawRight",
+   "pointsMoved": 799,
+   "over10NoRows": 513,
+   "over10WithTheTwoRows": 148,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawForward",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 541,
+   "over10WithTheTwoRows": 107,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 501,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthClose",
+   "pointsMoved": 799,
+   "over10NoRows": 646,
+   "over10WithTheTwoRows": 241,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 508,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 413,
+   "over10WithTheTwoRows": 139,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 560,
+   "over10WithTheTwoRows": 191,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthClose",
+   "pointsMoved": 799,
+   "over10NoRows": 639,
+   "over10WithTheTwoRows": 250,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 521,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 688,
+   "over10WithTheTwoRows": 211,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 710,
+   "over10WithTheTwoRows": 379,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 680,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthLeft",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 659,
+   "over10WithTheTwoRows": 217,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 694,
+   "over10WithTheTwoRows": 209,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 133,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 135,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 334,
+   "over10WithTheTwoRows": 88,
+   "furtherOff": 18
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 706,
+   "over10WithTheTwoRows": 144,
+   "furtherOff": 18
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 541,
+   "over10WithTheTwoRows": 86,
+   "furtherOff": 18
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 374,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 18
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 389,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 425,
+   "over10WithTheTwoRows": 158,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 494,
+   "over10WithTheTwoRows": 183,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthFunnel",
+   "pointsMoved": 799,
+   "over10NoRows": 732,
+   "over10WithTheTwoRows": 382,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 693,
+   "over10WithTheTwoRows": 238,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 711,
+   "over10WithTheTwoRows": 300,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 665,
+   "over10WithTheTwoRows": 207,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 658,
+   "over10WithTheTwoRows": 106,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 529,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 513,
+   "over10WithTheTwoRows": 75,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 638,
+   "over10WithTheTwoRows": 113,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 399,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 149,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 373,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 17
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 614,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 17
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 536,
+   "over10WithTheTwoRows": 93,
+   "furtherOff": 17
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 690,
+   "over10WithTheTwoRows": 147,
+   "furtherOff": 17
+  },
+  {
+   "first": "viseme_aa",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 678,
+   "over10WithTheTwoRows": 269,
+   "furtherOff": 17
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 431,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 16
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 380,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 668,
+   "over10WithTheTwoRows": 45,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 688,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthPucker",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 595,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 658,
+   "over10WithTheTwoRows": 162,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 495,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 343,
+   "over10WithTheTwoRows": 65,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 458,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 631,
+   "over10WithTheTwoRows": 138,
+   "furtherOff": 16
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 16
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 147,
+   "furtherOff": 16
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 363,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 16
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 622,
+   "over10WithTheTwoRows": 201,
+   "furtherOff": 16
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 526,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 15
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 396,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 15
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 553,
+   "over10WithTheTwoRows": 171,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 621,
+   "over10WithTheTwoRows": 168,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 171,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 725,
+   "over10WithTheTwoRows": 177,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 585,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 634,
+   "over10NoRows": 375,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 670,
+   "over10NoRows": 344,
+   "over10WithTheTwoRows": 113,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 431,
+   "over10WithTheTwoRows": 103,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 652,
+   "over10WithTheTwoRows": 37,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 605,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 372,
+   "over10WithTheTwoRows": 38,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 216,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 324,
+   "over10WithTheTwoRows": 42,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 134,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 513,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 552,
+   "over10WithTheTwoRows": 58,
+   "furtherOff": 15
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 338,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 15
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 704,
+   "over10WithTheTwoRows": 143,
+   "furtherOff": 15
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 518,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 15
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 640,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 15
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 242,
+   "furtherOff": 15
+  },
+  {
+   "first": "jawForward",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 551,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 14
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 674,
+   "over10WithTheTwoRows": 252,
+   "furtherOff": 14
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 14
+  },
+  {
+   "first": "jawOpen",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 662,
+   "over10WithTheTwoRows": 174,
+   "furtherOff": 14
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 703,
+   "over10WithTheTwoRows": 236,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 677,
+   "over10WithTheTwoRows": 204,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 642,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 650,
+   "over10WithTheTwoRows": 118,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 583,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 594,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 14
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 413,
+   "over10WithTheTwoRows": 41,
+   "furtherOff": 14
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 404,
+   "furtherOff": 14
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 731,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 14
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 635,
+   "over10WithTheTwoRows": 203,
+   "furtherOff": 14
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 573,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 14
+  },
+  {
+   "first": "viseme_aa",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 715,
+   "over10WithTheTwoRows": 339,
+   "furtherOff": 14
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 517,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 13
+  },
+  {
+   "first": "jawOpen",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 155,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 644,
+   "over10WithTheTwoRows": 322,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 741,
+   "over10WithTheTwoRows": 340,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 663,
+   "over10WithTheTwoRows": 93,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 651,
+   "over10WithTheTwoRows": 155,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 704,
+   "over10WithTheTwoRows": 159,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 379,
+   "over10WithTheTwoRows": 107,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 635,
+   "over10WithTheTwoRows": 115,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 629,
+   "over10NoRows": 255,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 639,
+   "over10WithTheTwoRows": 121,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 498,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 668,
+   "over10NoRows": 302,
+   "over10WithTheTwoRows": 83,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 515,
+   "over10WithTheTwoRows": 33,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 590,
+   "over10NoRows": 336,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 563,
+   "over10WithTheTwoRows": 77,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 13
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 340,
+   "over10WithTheTwoRows": 24,
+   "furtherOff": 13
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 530,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 13
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 686,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 13
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 449,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 402,
+   "over10WithTheTwoRows": 76,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 470,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawRight",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 321,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 465,
+   "over10WithTheTwoRows": 121,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 439,
+   "over10WithTheTwoRows": 166,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 630,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 650,
+   "over10WithTheTwoRows": 115,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 151,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 586,
+   "over10WithTheTwoRows": 66,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 646,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 704,
+   "over10WithTheTwoRows": 424,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 166,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 693,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 670,
+   "over10NoRows": 376,
+   "over10WithTheTwoRows": 107,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 634,
+   "over10NoRows": 409,
+   "over10WithTheTwoRows": 114,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 796,
+   "over10NoRows": 426,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 491,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthStretchRight",
+   "pointsMoved": 665,
+   "over10NoRows": 249,
+   "over10WithTheTwoRows": 108,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 347,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 589,
+   "over10WithTheTwoRows": 108,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 623,
+   "over10WithTheTwoRows": 148,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 571,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 366,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 429,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 12
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 335,
+   "over10WithTheTwoRows": 38,
+   "furtherOff": 12
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 41,
+   "furtherOff": 12
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 453,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 12
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 719,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 12
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 623,
+   "over10WithTheTwoRows": 146,
+   "furtherOff": 12
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 550,
+   "over10WithTheTwoRows": 158,
+   "furtherOff": 12
+  },
+  {
+   "first": "jawForward",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 355,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 388,
+   "over10WithTheTwoRows": 135,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 414,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 477,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 510,
+   "over10WithTheTwoRows": 90,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 671,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthClose",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 721,
+   "over10WithTheTwoRows": 194,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 677,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 596,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 697,
+   "over10WithTheTwoRows": 162,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 700,
+   "over10WithTheTwoRows": 201,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 432,
+   "over10WithTheTwoRows": 170,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 634,
+   "over10NoRows": 332,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 617,
+   "over10WithTheTwoRows": 108,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 631,
+   "over10NoRows": 245,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 379,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 494,
+   "over10WithTheTwoRows": 90,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 463,
+   "over10WithTheTwoRows": 85,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 425,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 349,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 11
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 11
+  },
+  {
+   "first": "cheekPuff",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 725,
+   "over10WithTheTwoRows": 213,
+   "furtherOff": 11
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 621,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 11
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 679,
+   "over10WithTheTwoRows": 181,
+   "furtherOff": 11
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 528,
+   "over10WithTheTwoRows": 164,
+   "furtherOff": 10
+  },
+  {
+   "first": "jawLeft",
+   "second": "jawOpen",
+   "pointsMoved": 799,
+   "over10NoRows": 657,
+   "over10WithTheTwoRows": 153,
+   "furtherOff": 10
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 366,
+   "over10WithTheTwoRows": 86,
+   "furtherOff": 10
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 393,
+   "over10WithTheTwoRows": 133,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 712,
+   "over10WithTheTwoRows": 134,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 740,
+   "over10WithTheTwoRows": 414,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 592,
+   "over10WithTheTwoRows": 182,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 129,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthPucker",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 603,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 186,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 685,
+   "over10WithTheTwoRows": 149,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 467,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 642,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 634,
+   "over10NoRows": 450,
+   "over10WithTheTwoRows": 165,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 400,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 456,
+   "over10WithTheTwoRows": 106,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 762,
+   "over10NoRows": 279,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 662,
+   "over10WithTheTwoRows": 62,
+   "furtherOff": 10
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 653,
+   "over10WithTheTwoRows": 90,
+   "furtherOff": 10
+  },
+  {
+   "first": "cheekPuff",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 643,
+   "over10WithTheTwoRows": 52,
+   "furtherOff": 10
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 638,
+   "over10WithTheTwoRows": 37,
+   "furtherOff": 10
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 637,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 10
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 394,
+   "over10WithTheTwoRows": 36,
+   "furtherOff": 10
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 491,
+   "over10WithTheTwoRows": 141,
+   "furtherOff": 10
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 466,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 10
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 478,
+   "over10WithTheTwoRows": 85,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 533,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 461,
+   "over10WithTheTwoRows": 172,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 353,
+   "over10WithTheTwoRows": 49,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 484,
+   "over10WithTheTwoRows": 177,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthRight",
+   "pointsMoved": 799,
+   "over10NoRows": 723,
+   "over10WithTheTwoRows": 200,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 480,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 366,
+   "over10WithTheTwoRows": 106,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthSmileRight",
+   "pointsMoved": 799,
+   "over10NoRows": 682,
+   "over10WithTheTwoRows": 138,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 705,
+   "over10WithTheTwoRows": 156,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthClose",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 195,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 648,
+   "over10WithTheTwoRows": 191,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 719,
+   "over10WithTheTwoRows": 451,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 690,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 703,
+   "over10WithTheTwoRows": 217,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 611,
+   "over10WithTheTwoRows": 122,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 540,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 770,
+   "over10NoRows": 323,
+   "over10WithTheTwoRows": 50,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthPressLeft",
+   "pointsMoved": 627,
+   "over10NoRows": 242,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 543,
+   "over10WithTheTwoRows": 109,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 417,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 497,
+   "over10WithTheTwoRows": 87,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 458,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 630,
+   "over10NoRows": 286,
+   "over10WithTheTwoRows": 48,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 385,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthPressRight",
+   "pointsMoved": 665,
+   "over10NoRows": 182,
+   "over10WithTheTwoRows": 67,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 634,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 620,
+   "over10NoRows": 117,
+   "over10WithTheTwoRows": 21,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 637,
+   "over10WithTheTwoRows": 80,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 9
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 9
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 639,
+   "over10WithTheTwoRows": 42,
+   "furtherOff": 9
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 584,
+   "over10WithTheTwoRows": 90,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 455,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawForward",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 366,
+   "over10WithTheTwoRows": 49,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 681,
+   "over10WithTheTwoRows": 197,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 215,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 348,
+   "over10WithTheTwoRows": 88,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 369,
+   "over10WithTheTwoRows": 33,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 502,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 430,
+   "over10WithTheTwoRows": 154,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 340,
+   "over10WithTheTwoRows": 86,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 657,
+   "over10WithTheTwoRows": 118,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 58,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 700,
+   "over10WithTheTwoRows": 128,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthPucker",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 725,
+   "over10WithTheTwoRows": 314,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 657,
+   "over10WithTheTwoRows": 128,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 798,
+   "over10NoRows": 488,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthPressRight",
+   "pointsMoved": 628,
+   "over10NoRows": 233,
+   "over10WithTheTwoRows": 67,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 441,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 630,
+   "over10NoRows": 326,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 376,
+   "over10WithTheTwoRows": 60,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 634,
+   "over10NoRows": 380,
+   "over10WithTheTwoRows": 120,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 616,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 663,
+   "over10WithTheTwoRows": 71,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 479,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 626,
+   "over10NoRows": 332,
+   "over10WithTheTwoRows": 75,
+   "furtherOff": 8
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 663,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 8
+  },
+  {
+   "first": "cheekPuff",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 8
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 130,
+   "furtherOff": 8
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 725,
+   "over10WithTheTwoRows": 388,
+   "furtherOff": 8
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 682,
+   "over10WithTheTwoRows": 190,
+   "furtherOff": 8
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 449,
+   "over10WithTheTwoRows": 131,
+   "furtherOff": 8
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 608,
+   "over10WithTheTwoRows": 178,
+   "furtherOff": 8
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 534,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 8
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 540,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 8
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 660,
+   "over10WithTheTwoRows": 190,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 401,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawForward",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 191,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 502,
+   "over10WithTheTwoRows": 127,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 401,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 415,
+   "over10WithTheTwoRows": 38,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 453,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 535,
+   "over10WithTheTwoRows": 68,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 647,
+   "over10WithTheTwoRows": 150,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawOpen",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 599,
+   "over10WithTheTwoRows": 27,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawOpen",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 622,
+   "over10WithTheTwoRows": 33,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 633,
+   "over10WithTheTwoRows": 154,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 631,
+   "over10WithTheTwoRows": 179,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 117,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 628,
+   "over10WithTheTwoRows": 116,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthPucker",
+   "pointsMoved": 799,
+   "over10NoRows": 731,
+   "over10WithTheTwoRows": 376,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 674,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 679,
+   "over10WithTheTwoRows": 288,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 659,
+   "over10WithTheTwoRows": 159,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 424,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 418,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 576,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 667,
+   "over10NoRows": 266,
+   "over10WithTheTwoRows": 85,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 296,
+   "over10WithTheTwoRows": 41,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 434,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 324,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 494,
+   "over10WithTheTwoRows": 137,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 696,
+   "over10WithTheTwoRows": 83,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 624,
+   "over10NoRows": 297,
+   "over10WithTheTwoRows": 58,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 715,
+   "over10WithTheTwoRows": 157,
+   "furtherOff": 7
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 611,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 7
+  },
+  {
+   "first": "cheekPuff",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 723,
+   "over10WithTheTwoRows": 212,
+   "furtherOff": 7
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 140,
+   "furtherOff": 7
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 410,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 7
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 225,
+   "furtherOff": 7
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 602,
+   "over10WithTheTwoRows": 135,
+   "furtherOff": 7
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 571,
+   "over10WithTheTwoRows": 97,
+   "furtherOff": 7
+  },
+  {
+   "first": "viseme_O",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 734,
+   "over10WithTheTwoRows": 450,
+   "furtherOff": 7
+  },
+  {
+   "first": "jawForward",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 178,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 496,
+   "over10WithTheTwoRows": 85,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 414,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 421,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 359,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawRight",
+   "second": "noseSneerLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 540,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawOpen",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 682,
+   "over10WithTheTwoRows": 186,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 668,
+   "over10WithTheTwoRows": 201,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 674,
+   "over10WithTheTwoRows": 175,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 656,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 699,
+   "over10WithTheTwoRows": 162,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 700,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthPucker",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 683,
+   "over10WithTheTwoRows": 172,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthPucker",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 719,
+   "over10WithTheTwoRows": 346,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 665,
+   "over10WithTheTwoRows": 82,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 695,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthPressRight",
+   "pointsMoved": 634,
+   "over10NoRows": 297,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 655,
+   "over10WithTheTwoRows": 110,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 350,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 611,
+   "over10WithTheTwoRows": 114,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 294,
+   "over10WithTheTwoRows": 48,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 436,
+   "over10WithTheTwoRows": 66,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 798,
+   "over10NoRows": 264,
+   "over10WithTheTwoRows": 26,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 342,
+   "over10WithTheTwoRows": 62,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 592,
+   "over10WithTheTwoRows": 153,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 444,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 702,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 285,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 652,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 317,
+   "over10WithTheTwoRows": 45,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 319,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "noseSneerRight",
+   "pointsMoved": 626,
+   "over10NoRows": 348,
+   "over10WithTheTwoRows": 84,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 530,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 6
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 710,
+   "over10WithTheTwoRows": 138,
+   "furtherOff": 6
+  },
+  {
+   "first": "viseme_PP",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 351,
+   "over10WithTheTwoRows": 80,
+   "furtherOff": 6
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 492,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 6
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 425,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 6
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthFunnel",
+   "pointsMoved": 799,
+   "over10NoRows": 708,
+   "over10WithTheTwoRows": 215,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 412,
+   "over10WithTheTwoRows": 48,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 445,
+   "over10WithTheTwoRows": 28,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 511,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 451,
+   "over10WithTheTwoRows": 68,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 323,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 461,
+   "over10WithTheTwoRows": 84,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 621,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 619,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 50,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 72,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 658,
+   "over10WithTheTwoRows": 125,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 669,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 670,
+   "over10WithTheTwoRows": 176,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRight",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 680,
+   "over10WithTheTwoRows": 68,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthPressLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 310,
+   "over10WithTheTwoRows": 51,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 416,
+   "over10WithTheTwoRows": 124,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 667,
+   "over10NoRows": 235,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 324,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthStretchRight",
+   "pointsMoved": 665,
+   "over10NoRows": 237,
+   "over10WithTheTwoRows": 103,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 529,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 536,
+   "over10WithTheTwoRows": 119,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 627,
+   "over10NoRows": 277,
+   "over10WithTheTwoRows": 36,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 390,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 417,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 608,
+   "over10WithTheTwoRows": 113,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "mouthPressLeft",
+   "pointsMoved": 667,
+   "over10NoRows": 168,
+   "over10WithTheTwoRows": 52,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 566,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "mouthShrugLower",
+   "pointsMoved": 744,
+   "over10NoRows": 400,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 786,
+   "over10NoRows": 305,
+   "over10WithTheTwoRows": 11,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "noseSneerLeft",
+   "pointsMoved": 787,
+   "over10NoRows": 362,
+   "over10WithTheTwoRows": 12,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 531,
+   "over10WithTheTwoRows": 87,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthPressRight",
+   "pointsMoved": 797,
+   "over10NoRows": 383,
+   "over10WithTheTwoRows": 37,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "noseSneerLeft",
+   "pointsMoved": 798,
+   "over10NoRows": 416,
+   "over10WithTheTwoRows": 172,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 676,
+   "over10WithTheTwoRows": 136,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 335,
+   "over10WithTheTwoRows": 51,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 503,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 668,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 525,
+   "over10WithTheTwoRows": 65,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 422,
+   "over10WithTheTwoRows": 25,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 436,
+   "over10WithTheTwoRows": 37,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_aa",
+   "pointsMoved": 798,
+   "over10NoRows": 572,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 590,
+   "over10WithTheTwoRows": 63,
+   "furtherOff": 5
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 601,
+   "over10WithTheTwoRows": 110,
+   "furtherOff": 5
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 353,
+   "over10WithTheTwoRows": 33,
+   "furtherOff": 5
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 370,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 5
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 224,
+   "over10WithTheTwoRows": 22,
+   "furtherOff": 5
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 337,
+   "over10WithTheTwoRows": 30,
+   "furtherOff": 5
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 617,
+   "over10WithTheTwoRows": 151,
+   "furtherOff": 5
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 558,
+   "over10WithTheTwoRows": 148,
+   "furtherOff": 5
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 611,
+   "over10WithTheTwoRows": 140,
+   "furtherOff": 5
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 636,
+   "over10WithTheTwoRows": 190,
+   "furtherOff": 5
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 580,
+   "over10WithTheTwoRows": 110,
+   "furtherOff": 5
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 675,
+   "over10WithTheTwoRows": 129,
+   "furtherOff": 5
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 584,
+   "over10WithTheTwoRows": 152,
+   "furtherOff": 5
+  },
+  {
+   "first": "jawForward",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 536,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 4
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 674,
+   "over10WithTheTwoRows": 208,
+   "furtherOff": 4
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthFrownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 413,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 4
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 575,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 4
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 696,
+   "over10WithTheTwoRows": 250,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 733,
+   "over10WithTheTwoRows": 212,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 684,
+   "over10WithTheTwoRows": 140,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthStretchRight",
+   "pointsMoved": 799,
+   "over10NoRows": 690,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 683,
+   "over10WithTheTwoRows": 126,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 632,
+   "over10NoRows": 335,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 457,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 457,
+   "over10WithTheTwoRows": 76,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 475,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 468,
+   "over10WithTheTwoRows": 89,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 461,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 584,
+   "over10WithTheTwoRows": 97,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 668,
+   "over10WithTheTwoRows": 139,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthRollLower",
+   "pointsMoved": 780,
+   "over10NoRows": 291,
+   "over10WithTheTwoRows": 21,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 358,
+   "over10WithTheTwoRows": 52,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 784,
+   "over10NoRows": 320,
+   "over10WithTheTwoRows": 10,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "noseSneerRight",
+   "pointsMoved": 785,
+   "over10NoRows": 378,
+   "over10WithTheTwoRows": 16,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 797,
+   "over10NoRows": 345,
+   "over10WithTheTwoRows": 87,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 777,
+   "over10NoRows": 386,
+   "over10WithTheTwoRows": 137,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "noseSneerRight",
+   "pointsMoved": 796,
+   "over10NoRows": 440,
+   "over10WithTheTwoRows": 153,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 738,
+   "over10NoRows": 452,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 771,
+   "over10NoRows": 263,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 713,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 624,
+   "over10NoRows": 278,
+   "over10WithTheTwoRows": 68,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 326,
+   "over10WithTheTwoRows": 51,
+   "furtherOff": 4
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 537,
+   "over10WithTheTwoRows": 112,
+   "furtherOff": 4
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 122,
+   "over10WithTheTwoRows": 22,
+   "furtherOff": 4
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 505,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 4
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 472,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 4
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 197,
+   "furtherOff": 4
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 168,
+   "furtherOff": 4
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 504,
+   "over10WithTheTwoRows": 70,
+   "furtherOff": 3
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 413,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 3
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 373,
+   "over10WithTheTwoRows": 27,
+   "furtherOff": 3
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 373,
+   "over10WithTheTwoRows": 32,
+   "furtherOff": 3
+  },
+  {
+   "first": "jawOpen",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 735,
+   "over10WithTheTwoRows": 352,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthClose",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 662,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthClose",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 624,
+   "over10WithTheTwoRows": 61,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 657,
+   "over10WithTheTwoRows": 190,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthClose",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 177,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 739,
+   "over10WithTheTwoRows": 430,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 692,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 471,
+   "over10WithTheTwoRows": 91,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 412,
+   "over10WithTheTwoRows": 31,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "cheekSquintRight",
+   "pointsMoved": 635,
+   "over10NoRows": 310,
+   "over10WithTheTwoRows": 35,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthRollLower",
+   "pointsMoved": 784,
+   "over10NoRows": 295,
+   "over10WithTheTwoRows": 17,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 629,
+   "over10NoRows": 244,
+   "over10WithTheTwoRows": 50,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 628,
+   "over10NoRows": 179,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 254,
+   "over10WithTheTwoRows": 35,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 541,
+   "over10WithTheTwoRows": 106,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 775,
+   "over10NoRows": 369,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthPressLeft",
+   "pointsMoved": 627,
+   "over10NoRows": 247,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 374,
+   "over10WithTheTwoRows": 67,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 600,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthRollUpper",
+   "pointsMoved": 798,
+   "over10NoRows": 464,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 465,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 632,
+   "over10NoRows": 325,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "cheekSquintRight",
+   "pointsMoved": 631,
+   "over10NoRows": 239,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 404,
+   "over10WithTheTwoRows": 42,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 136,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 300,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 246,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 665,
+   "over10NoRows": 229,
+   "over10WithTheTwoRows": 49,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 439,
+   "over10WithTheTwoRows": 84,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 438,
+   "over10WithTheTwoRows": 88,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 407,
+   "over10WithTheTwoRows": 77,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 504,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 503,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "mouthShrugLower",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 734,
+   "over10NoRows": 470,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 395,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "mouthPressRight",
+   "pointsMoved": 763,
+   "over10NoRows": 263,
+   "over10WithTheTwoRows": 23,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 386,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 595,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 460,
+   "over10WithTheTwoRows": 60,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 650,
+   "over10WithTheTwoRows": 53,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 401,
+   "over10WithTheTwoRows": 22,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "mouthUpperUpLeft",
+   "pointsMoved": 795,
+   "over10NoRows": 350,
+   "over10WithTheTwoRows": 17,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "cheekSquintRight",
+   "pointsMoved": 625,
+   "over10NoRows": 145,
+   "over10WithTheTwoRows": 25,
+   "furtherOff": 3
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 617,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 3
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 701,
+   "over10WithTheTwoRows": 254,
+   "furtherOff": 3
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 233,
+   "over10WithTheTwoRows": 28,
+   "furtherOff": 3
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 123,
+   "over10WithTheTwoRows": 28,
+   "furtherOff": 3
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_aa",
+   "pointsMoved": 799,
+   "over10NoRows": 537,
+   "over10WithTheTwoRows": 35,
+   "furtherOff": 3
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 539,
+   "over10WithTheTwoRows": 42,
+   "furtherOff": 3
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 558,
+   "over10WithTheTwoRows": 144,
+   "furtherOff": 3
+  },
+  {
+   "first": "noseSneerRight",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 399,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 3
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 540,
+   "over10WithTheTwoRows": 154,
+   "furtherOff": 3
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 519,
+   "over10WithTheTwoRows": 129,
+   "furtherOff": 3
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 399,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 3
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 582,
+   "over10WithTheTwoRows": 171,
+   "furtherOff": 3
+  },
+  {
+   "first": "viseme_TH",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 518,
+   "over10WithTheTwoRows": 151,
+   "furtherOff": 3
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 423,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 3
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 733,
+   "over10WithTheTwoRows": 357,
+   "furtherOff": 3
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 658,
+   "over10WithTheTwoRows": 97,
+   "furtherOff": 3
+  },
+  {
+   "first": "viseme_E",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 708,
+   "over10WithTheTwoRows": 241,
+   "furtherOff": 3
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 419,
+   "over10WithTheTwoRows": 74,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 465,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthPressLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 349,
+   "over10WithTheTwoRows": 45,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawLeft",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 334,
+   "over10WithTheTwoRows": 30,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawRight",
+   "second": "mouthLowerDownRight",
+   "pointsMoved": 799,
+   "over10NoRows": 392,
+   "over10WithTheTwoRows": 49,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthFrownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 629,
+   "over10WithTheTwoRows": 142,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthClose",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 626,
+   "over10WithTheTwoRows": 57,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 736,
+   "over10WithTheTwoRows": 364,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 720,
+   "over10WithTheTwoRows": 310,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthPucker",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 133,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthSmileLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 687,
+   "over10WithTheTwoRows": 190,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthDimpleLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 681,
+   "over10WithTheTwoRows": 101,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthRollLower",
+   "pointsMoved": 799,
+   "over10NoRows": 673,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthRollUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 666,
+   "over10WithTheTwoRows": 205,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 650,
+   "over10WithTheTwoRows": 68,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRight",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 689,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 460,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "mouthRollLower",
+   "pointsMoved": 781,
+   "over10NoRows": 260,
+   "over10WithTheTwoRows": 19,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthDimpleLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 544,
+   "over10WithTheTwoRows": 96,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "mouthPressRight",
+   "pointsMoved": 630,
+   "over10NoRows": 264,
+   "over10WithTheTwoRows": 66,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 439,
+   "over10WithTheTwoRows": 85,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "mouthPressLeft",
+   "pointsMoved": 771,
+   "over10NoRows": 178,
+   "over10WithTheTwoRows": 17,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 369,
+   "over10WithTheTwoRows": 38,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 357,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_TH",
+   "pointsMoved": 799,
+   "over10NoRows": 385,
+   "over10WithTheTwoRows": 48,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 233,
+   "over10WithTheTwoRows": 28,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "viseme_kk",
+   "pointsMoved": 798,
+   "over10NoRows": 336,
+   "over10WithTheTwoRows": 38,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 799,
+   "over10NoRows": 559,
+   "over10WithTheTwoRows": 58,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "cheekSquintRight",
+   "pointsMoved": 799,
+   "over10NoRows": 405,
+   "over10WithTheTwoRows": 58,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 453,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 608,
+   "over10NoRows": 159,
+   "over10WithTheTwoRows": 29,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 275,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 319,
+   "over10WithTheTwoRows": 36,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 261,
+   "over10WithTheTwoRows": 23,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 560,
+   "over10WithTheTwoRows": 46,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 595,
+   "over10NoRows": 266,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 529,
+   "over10WithTheTwoRows": 116,
+   "furtherOff": 2
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "cheekPuff",
+   "pointsMoved": 799,
+   "over10NoRows": 711,
+   "over10WithTheTwoRows": 164,
+   "furtherOff": 2
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "noseSneerLeft",
+   "pointsMoved": 629,
+   "over10NoRows": 319,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 2
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 274,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 2
+  },
+  {
+   "first": "tongueOut",
+   "second": "viseme_DD",
+   "pointsMoved": 799,
+   "over10NoRows": 413,
+   "over10WithTheTwoRows": 99,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 616,
+   "over10WithTheTwoRows": 110,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 336,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 602,
+   "over10WithTheTwoRows": 132,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_DD",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 618,
+   "over10WithTheTwoRows": 134,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_nn",
+   "pointsMoved": 799,
+   "over10NoRows": 381,
+   "over10WithTheTwoRows": 77,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 735,
+   "over10WithTheTwoRows": 403,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 691,
+   "over10WithTheTwoRows": 217,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_SS",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 716,
+   "over10WithTheTwoRows": 227,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 562,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_nn",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 583,
+   "over10WithTheTwoRows": 86,
+   "furtherOff": 2
+  },
+  {
+   "first": "viseme_RR",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 715,
+   "over10WithTheTwoRows": 355,
+   "furtherOff": 2
+  },
+  {
+   "first": "jawLeft",
+   "second": "mouthUpperUpRight",
+   "pointsMoved": 799,
+   "over10NoRows": 483,
+   "over10WithTheTwoRows": 54,
+   "furtherOff": 1
+  },
+  {
+   "first": "jawLeft",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 315,
+   "over10WithTheTwoRows": 39,
+   "furtherOff": 1
+  },
+  {
+   "first": "jawLeft",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 527,
+   "over10WithTheTwoRows": 76,
+   "furtherOff": 1
+  },
+  {
+   "first": "jawLeft",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 454,
+   "over10WithTheTwoRows": 77,
+   "furtherOff": 1
+  },
+  {
+   "first": "jawOpen",
+   "second": "mouthStretchLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 627,
+   "over10WithTheTwoRows": 117,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthFunnel",
+   "second": "mouthLowerDownLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 671,
+   "over10WithTheTwoRows": 87,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLeft",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 799,
+   "over10NoRows": 654,
+   "over10WithTheTwoRows": 47,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthRight",
+   "second": "mouthDimpleRight",
+   "pointsMoved": 799,
+   "over10NoRows": 720,
+   "over10WithTheTwoRows": 105,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthSmileLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 775,
+   "over10NoRows": 429,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthSmileRight",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 769,
+   "over10NoRows": 450,
+   "over10WithTheTwoRows": 71,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthFrownLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 433,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 763,
+   "over10NoRows": 339,
+   "over10WithTheTwoRows": 48,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthFrownRight",
+   "second": "noseSneerLeft",
+   "pointsMoved": 798,
+   "over10NoRows": 483,
+   "over10WithTheTwoRows": 3,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthDimpleRight",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 615,
+   "over10WithTheTwoRows": 106,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 790,
+   "over10NoRows": 328,
+   "over10WithTheTwoRows": 45,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 434,
+   "over10WithTheTwoRows": 72,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_kk",
+   "pointsMoved": 799,
+   "over10NoRows": 410,
+   "over10WithTheTwoRows": 83,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 537,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 565,
+   "over10WithTheTwoRows": 92,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 575,
+   "over10WithTheTwoRows": 94,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "mouthShrugUpper",
+   "pointsMoved": 789,
+   "over10NoRows": 333,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 357,
+   "over10WithTheTwoRows": 60,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthStretchRight",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 527,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthRollLower",
+   "second": "cheekSquintLeft",
+   "pointsMoved": 780,
+   "over10NoRows": 116,
+   "over10WithTheTwoRows": 14,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthRollUpper",
+   "second": "cheekSquintRight",
+   "pointsMoved": 760,
+   "over10NoRows": 338,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "mouthPressRight",
+   "pointsMoved": 799,
+   "over10NoRows": 425,
+   "over10WithTheTwoRows": 75,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 492,
+   "over10WithTheTwoRows": 135,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthShrugLower",
+   "second": "viseme_FF",
+   "pointsMoved": 799,
+   "over10NoRows": 535,
+   "over10WithTheTwoRows": 95,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 509,
+   "over10WithTheTwoRows": 100,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthShrugUpper",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 602,
+   "over10WithTheTwoRows": 73,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 455,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 491,
+   "over10WithTheTwoRows": 55,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthPressLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 532,
+   "over10WithTheTwoRows": 59,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthPressRight",
+   "second": "cheekSquintRight",
+   "pointsMoved": 621,
+   "over10NoRows": 112,
+   "over10WithTheTwoRows": 40,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "noseSneerRight",
+   "pointsMoved": 799,
+   "over10NoRows": 379,
+   "over10WithTheTwoRows": 22,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 544,
+   "over10WithTheTwoRows": 56,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 651,
+   "over10WithTheTwoRows": 81,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLowerDownLeft",
+   "second": "viseme_U",
+   "pointsMoved": 799,
+   "over10NoRows": 651,
+   "over10WithTheTwoRows": 79,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthLowerDownRight",
+   "second": "viseme_aa",
+   "pointsMoved": 798,
+   "over10NoRows": 588,
+   "over10WithTheTwoRows": 78,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthUpperUpLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 361,
+   "over10WithTheTwoRows": 64,
+   "furtherOff": 1
+  },
+  {
+   "first": "mouthUpperUpRight",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 387,
+   "over10WithTheTwoRows": 69,
+   "furtherOff": 1
+  },
+  {
+   "first": "cheekPuff",
+   "second": "viseme_CH",
+   "pointsMoved": 799,
+   "over10NoRows": 742,
+   "over10WithTheTwoRows": 310,
+   "furtherOff": 1
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 265,
+   "over10WithTheTwoRows": 34,
+   "furtherOff": 1
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 472,
+   "over10WithTheTwoRows": 41,
+   "furtherOff": 1
+  },
+  {
+   "first": "cheekSquintLeft",
+   "second": "viseme_I",
+   "pointsMoved": 799,
+   "over10NoRows": 556,
+   "over10WithTheTwoRows": 43,
+   "furtherOff": 1
+  },
+  {
+   "first": "cheekSquintRight",
+   "second": "tongueOut",
+   "pointsMoved": 799,
+   "over10NoRows": 372,
+   "over10WithTheTwoRows": 36,
+   "furtherOff": 1
+  },
+  {
+   "first": "noseSneerLeft",
+   "second": "viseme_PP",
+   "pointsMoved": 799,
+   "over10NoRows": 417,
+   "over10WithTheTwoRows": 103,
+   "furtherOff": 1
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_SS",
+   "pointsMoved": 799,
+   "over10NoRows": 538,
+   "over10WithTheTwoRows": 98,
+   "furtherOff": 1
+  },
+  {
+   "first": "viseme_FF",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 601,
+   "over10WithTheTwoRows": 102,
+   "furtherOff": 1
+  },
+  {
+   "first": "viseme_kk",
+   "second": "viseme_E",
+   "pointsMoved": 799,
+   "over10NoRows": 596,
+   "over10WithTheTwoRows": 176,
+   "furtherOff": 1
+  },
+  {
+   "first": "viseme_CH",
+   "second": "viseme_RR",
+   "pointsMoved": 799,
+   "over10NoRows": 716,
+   "over10WithTheTwoRows": 261,
+   "furtherOff": 1
+  },
+  {
+   "first": "viseme_RR",
+   "second": "viseme_O",
+   "pointsMoved": 799,
+   "over10NoRows": 717,
+   "over10WithTheTwoRows": 306,
+   "furtherOff": 1
+  }
+ ]
+}
