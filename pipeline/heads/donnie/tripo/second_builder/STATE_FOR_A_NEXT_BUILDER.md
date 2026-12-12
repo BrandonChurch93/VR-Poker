@@ -3707,3 +3707,21 @@ covers 226; not a miss).
   list, or live.ts's mix. To be item 233. Mail promised
   9:45 AM.
 - NO START IS GRANTED (B7052 (3)); none is running.
+
+## Item 233 written, 9:25 AM MT Dec 12 (by file, no start)
+
+- Item 233 is in both papers: the bar's own test (his
+  shapes.test.mjs lines 1480 to 1492) LAYS NO FACE: it reads
+  his record shape_normals_at_the_laugh_and_the_blink.json
+  (e9598e124), whose laughPeak is the OLDER face (jawOpen 0.5,
+  mouthUpperUp 0.0), and asks for the head's sha256 and two
+  numbers, on FOUR rows (film, rough; laugh in the box, blink
+  over the head). The join's tree holds no such test. His
+  folder holds the name laughPeak on two faces. My item 218
+  (read OJ) is his reader on the heads of record at the
+  join's face: film 28.0 (501 of 799), rough 32.77 (309 of
+  444).
+- LESSON kept: I sought my own folder before writing "none"
+  (lesson (b)); item 218's records were there.
+- No start run; none granted (B7052 (3)). Next item 234; next
+  read OS. Mail due 9:45 AM.

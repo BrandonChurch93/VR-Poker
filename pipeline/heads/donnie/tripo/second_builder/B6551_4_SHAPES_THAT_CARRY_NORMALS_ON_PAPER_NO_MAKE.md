@@ -13683,3 +13683,62 @@ look, the lids, and the temper, tells, listening, puff and
 brow of the tick. This is a reading of WHERE, not of why.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 9:24 AM MT Dec 12: which face the bar's own test lays at the join's tip
+
+Which face the bar's own test lays at the join's tip. BY FILE,
+NO START, NO FORECAST; no cell is counted. His files read in
+this branch's tree (pipeline/heads/donnie/tripo; by `git log`
+his test last changed at 46638f817, his reader at 2138a2829,
+his record at e9598e124); the join's tree /tmp/w/j3
+(0743e0b4e) read only.
+- (1) THE JOIN'S TREE HOLDS NO SUCH TEST: `git ls-files` of
+  /tmp/w/j3 names 5 files under pipeline/heads/donnie
+  (line_above_the_tooth_tops.py, line_above_the_tooth_tops_
+  on_the_join.json, line_on_the_join_row.py, ring_still.mjs,
+  rough_mouth_on_the_join.test.mjs): not his shapes.test.mjs,
+  not shape_normals.py, not the record. Its tests/ hold a
+  faces.laugh-shapes.test.ts; NOT READ here.
+- (2) THE TEST LAYS NO FACE: his shapes.test.mjs lines 1480 to
+  1492 read the record shape_normals_at_the_laugh_and_the_
+  blink.json and ask three things: the record's headSha256 is
+  the sha256 of the head file of the folder; meanOffDeg 5 or
+  less; offOver20Deg over pointsTheFaceMoves 0.05 or less.
+  FOUR rows: film and rough, each at `laughPeak` in the lips'
+  box and at `blink` over the whole head. My NOT_MET.md names
+  the film row at the laugh; the other three are his rows
+  too. No row of record is reworded.
+- (3) THE RECORD'S laughPeak IS THE OLDER FACE: jawOpen 0.5,
+  mouthUpperUp 0.0, both tiers. Its `what` says: "laughPeak
+  is the faces' owner's as he has it at fcd7ef3a6e75... (STATED
+  by him 1:29 AM MT Dec 7; read from that commit's
+  src/faces/live.ts, hold plus pulse)". The record's four
+  rows, points; mean; over 20 (in 100): film laugh 799; 27.62;
+  451 (56.4). Rough laugh 444; 28.45; 276 (62.2). Film blink
+  1,408; 21.14; 541 (38.4). Rough blink 513; 18.8; 187 (36.5).
+  Heads ecafd11e and 0ede6f9a: the folder's, by sha256sum now.
+- (4) HIS READER HOLDS NO FACE: shape_normals.py line 4 takes
+  it by `--faces F.json [--face K]` or `--shapes '{..}'`.
+- (5) ONE NAME, TWO FACES in his folder: his
+  donnie-head.rough.json names `laughPeak` in two other
+  records (cornersRowsBack, laughDotsRowsBack: passes[0],
+  mixes) at jawOpen 0.6 with mouthUpperUp 0.25, the join's
+  face; his faces_of_the_tests.json names `laugh` at jawOpen
+  0.5 with no mouthUpperUp.
+- (6) BESIDE, from my own paper (item 218, read OJ, records
+  b6437/b6945_his_reader_shape_normals_at_the_joins_laugh_
+  hold_1_jaw_1_on_{film_ecafd11e,rough_0ede6f9a}.json): HIS
+  reader on the heads of record at the join's face, in the
+  box: film 799; 28.0; 501 (62.7). Rough 444; 32.77; 309
+  (69.6). The blink's face (eyeBlinkLeft and eyeBlinkRight at
+  1) is not the laugh's: the join's face does not turn it.
+So, by the files: the bar's own test is tied to a record at
+the OLDER face. For the limit to be read at the join's face
+(B7045 (1)) by the bar's own test, his record would have to
+be made anew by his reader with that face on the head's
+file. No file of the folder is such a record; item 218's two
+records of my folder are the nearest. His record is his: not
+changed by me. This is a reading of WHERE the bar reads, not
+of why any point is off.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
