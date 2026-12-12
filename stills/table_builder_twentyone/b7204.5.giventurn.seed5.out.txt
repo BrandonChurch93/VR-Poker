@@ -1,0 +1,7 @@
+== the top: 371 (tick, card) pairs with an O line on the tick before; of a card that was his 371, never his 0
+   a card that was his: the most thin-axis turn in a tick 13.3 degrees (way S 79638, tick 79644, card.18); over 12 degrees 221, over 20 degrees 0, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+== (a8): 371 (tick, card) pairs with an O line on the tick before; of a card that was his 371, never his 0
+   a card that was his: the most thin-axis turn in a tick 25.2 degrees (way S 94426, tick 94430, card.42); over 12 degrees 128, over 20 degrees 120, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.

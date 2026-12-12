@@ -1,0 +1,16 @@
+tick 12138 (S+0): pixels that differ at all 6890, bounds (1980, 619, 2106, 798), inside the box: yes; by more than 24 of 255 in grey 3706, bounds (1982, 619, 2105, 798), inside the box: yes
+tick 12139 (S+1): pixels that differ at all 11310, bounds (1919, 625, 2078, 794), inside the box: yes; by more than 24 of 255 in grey 8253, bounds (1932, 625, 2078, 794), inside the box: yes
+tick 12140 (S+2): pixels that differ at all 9742, bounds (1911, 634, 2043, 787), inside the box: yes; by more than 24 of 255 in grey 6108, bounds (1911, 634, 2042, 787), inside the box: yes
+tick 12141 (S+3): pixels that differ at all 11912, bounds (1815, 636, 1979, 766), inside the box: yes; by more than 24 of 255 in grey 7414, bounds (1815, 636, 1979, 765), inside the box: yes
+tick 12142 (S+4): pixels that differ at all 9928, bounds (1764, 640, 1913, 753), inside the box: yes; by more than 24 of 255 in grey 6576, bounds (1765, 640, 1913, 745), inside the box: yes
+tick 12143 (S+5): pixels that differ at all 9430, bounds (1719, 647, 1864, 742), inside the box: yes; by more than 24 of 255 in grey 5779, bounds (1719, 647, 1864, 742), inside the box: yes
+tick 12144 (S+6): pixels that differ at all 7766, bounds (1679, 654, 1820, 726), inside the box: yes; by more than 24 of 255 in grey 4743, bounds (1679, 654, 1820, 726), inside the box: yes
+tick 12145 (S+7): pixels that differ at all 6545, bounds (1643, 654, 1782, 719), inside the box: yes; by more than 24 of 255 in grey 4299, bounds (1643, 654, 1782, 719), inside the box: yes
+tick 12146 (S+8): pixels that differ at all 6073, bounds (1611, 651, 1746, 718), inside the box: yes; by more than 24 of 255 in grey 4025, bounds (1611, 651, 1746, 717), inside the box: yes
+tick 12147 (S+9): pixels that differ at all 5718, bounds (1582, 647, 1714, 712), inside the box: yes; by more than 24 of 255 in grey 4212, bounds (1582, 647, 1714, 712), inside the box: yes
+tick 12148 (S+10): pixels that differ at all 5213, bounds (1556, 645, 1687, 707), inside the box: yes; by more than 24 of 255 in grey 3741, bounds (1556, 645, 1687, 707), inside the box: yes
+tick 12149 (S+11): pixels that differ at all 4952, bounds (1532, 644, 1662, 704), inside the box: yes; by more than 24 of 255 in grey 3448, bounds (1532, 644, 1662, 704), inside the box: yes
+tick 12150 (S+12): pixels that differ at all 4524, bounds (1512, 644, 1640, 701), inside the box: yes; by more than 24 of 255 in grey 3112, bounds (1512, 644, 1640, 701), inside the box: yes
+tick 12151 (S+13): pixels that differ at all 4151, bounds (1496, 644, 1619, 699), inside the box: yes; by more than 24 of 255 in grey 2850, bounds (1496, 644, 1619, 699), inside the box: yes
+the box (1334, 242, 2293, 995). A bound is (left, top, right, bottom) px, right and bottom one past the last.
+MEASURED by the second table's builder from the pictures' pixels. NOT CAST by the first table. Headset: UNKNOWN.

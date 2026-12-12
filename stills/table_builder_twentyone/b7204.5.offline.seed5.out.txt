@@ -1,0 +1,4 @@
+way files 67; lines of a card of his on both prints 7035 (on one print only: 0; with another share on the trial: 0)
+AT AN END (share 0 or 1): 3958 lines; the most 0.0 mm (up.S95053, card.6, tick 95066); lines over 0.1 mm: 0
+ON THE WAY (share between): 3077 lines; the most 0.0 mm (up.S95053, card.6, tick 95062, share 0.889); the middle 0.0; the least 0.0; lines under 0.1 mm: 3077
+  by share (lines: least to most mm): 0.111 (363: 0.0 to 0.0); 0.222 (354: 0.0 to 0.0); 0.333 (463: 0.0 to 0.0); 0.444 (363: 0.0 to 0.0); 0.556 (354: 0.0 to 0.0); 0.667 (463: 0.0 to 0.0); 0.778 (363: 0.0 to 0.0); 0.889 (354: 0.0 to 0.0)

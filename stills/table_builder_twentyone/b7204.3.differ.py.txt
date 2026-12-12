@@ -1,0 +1,14 @@
+# B7204 (3): where the top's picture and (a8)'s differ on the same tick, whole frames (2720 x 1530), by pixel; and
+# whether that lies inside the sheet's box. No start. python3 b7204.3.differ.py.txt <top8> <a8 8> <l> <t> <r> <b>
+import sys
+from PIL import Image, ImageChops
+top, a8 = sys.argv[1:3]; box = tuple(int(v) for v in sys.argv[3:7])
+D31 = "/home/user/stills/b7031"; D04 = "/home/user/stills/b7204"; worst = None
+for t in range(12138, 12152):
+    a = Image.open(f"{D31 if t <= 12144 else D04}/strip.t{t}.w12138.{top}.rough.png").convert("RGB"); b = Image.open(f"{D04}/strip.t{t}.w12138.{a8}.rough.png").convert("RGB")
+    d = ImageChops.difference(a, b).convert("L"); any_ = d.getbbox(); big = d.point(lambda v: 255 if v > 24 else 0).getbbox()
+    n = sum(d.point(lambda v: 1 if v > 24 else 0).getdata()); n0 = sum(d.point(lambda v: 1 if v > 0 else 0).getdata())
+    ins = lambda bb: bb is None or (bb[0] >= box[0] and bb[1] >= box[1] and bb[2] <= box[2] and bb[3] <= box[3])
+    print(f"tick {t} (S+{t - 12138}): pixels that differ at all {n0}, bounds {any_}, inside the box: {'yes' if ins(any_) else 'NO'}; by more than 24 of 255 in grey {n}, bounds {big}, inside the box: {'yes' if ins(big) else 'NO'}")
+print(f"the box {box}. A bound is (left, top, right, bottom) px, right and bottom one past the last.")
+print("MEASURED by the second table's builder from the pictures' pixels. NOT CAST by the first table. Headset: UNKNOWN.")

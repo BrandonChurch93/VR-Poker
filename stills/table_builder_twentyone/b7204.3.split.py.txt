@@ -1,0 +1,17 @@
+# B7204 (3): the sheet cut by file into pieces a reader can open; the same pixels, none scaled, nothing drawn in.
+# My own reader would not open the whole sheet (6809 x 3132 px: over its limit for a decoded picture).
+#   python3 b7204.3.split.py.txt <sheet png>      Out, beside the sheet:
+#   <sheet>.band1.png, .band2.png: a band of seven ticks, the top above, (a8) below (the sheet's own two bands);
+#   <sheet>.t<tick>.png: ONE column of the sheet, that tick alone: the top above, (a8) below.
+import sys, hashlib
+from PIL import Image
+f = sys.argv[1]; s = Image.open(f).convert("RGB"); W, H, GAP, BAND = 959, 753, 12, 60; sha = lambda p: hashlib.sha256(open(p, "rb").read()).hexdigest()
+assert s.size == (GAP + 7 * (W + GAP), GAP + 4 * (H + GAP) + BAND), s.size
+bh = 2 * (H + GAP); stem = f[:-4]
+for b in (0, 1):
+    y0 = b * (bh + BAND); im = s.crop((0, y0, s.size[0], y0 + bh + GAP)); o = f"{stem}.band{b + 1}.png"; im.save(o)
+    print(f"{o}: {im.size[0]} x {im.size[1]} px, the sheet's rows {y0} to {y0 + bh + GAP - 1}, sha256 {sha(o)}; ticks {12138 + 7 * b} to {12144 + 7 * b} left to right; the top above, (a8) below")
+    for k in range(7):
+        t = 12138 + 7 * b + k; x0 = k * (W + GAP); c = im.crop((x0, 0, x0 + W + 2 * GAP, im.size[1])); o = f"{stem}.t{t}.png"; c.save(o)
+        print(f"{o}: {c.size[0]} x {c.size[1]} px, tick {t} (S+{t - 12138}) alone, sha256 {sha(o)}; the top above, (a8) below")
+print(f"cut from {f} sha256 {sha(f)}; no pixel scaled; no label, word or mark")

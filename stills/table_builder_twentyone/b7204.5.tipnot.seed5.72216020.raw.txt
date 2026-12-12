@@ -1,0 +1,157 @@
+HEAD 72216020e0bc411bb94adf5055831f0e3708d7e1 changes 1 zz 1
+COMMAND ZZ_SEED=5 ZZ_MEN=Donnie ZZ_OUT=/home/user/prints/b7204.5.tipnot.seed5.72216020 NO_COLOR=1 npx vitest run --project unit tests/zz_tipnot.test.ts
+BOUNDS stopped after 175 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 2:24:09 PM available 7166 MB (the available column), disk 9145 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_tipnot.test.ts > zz tip ways > Vince's and Donnie's first and second joints and palm against a card, on a way
+ZZM HEAD seed 5, the list read; men Donnie; pass A, nothing drawn, went to tick 97596 (the night over: true; cap 200000); ways found 67
+ZZM WAY Donnie up S 4509: card.12 share 0.000 to 0.111; read 4502 to 4522, drawn from 4439
+ZZM WAY Donnie down S 6155: card.12 share 1.000 to 0.889; read 6148 to 6168, drawn from 6085
+ZZM WAY Donnie up S 6751: card.12 share 0.000 to 0.111; read 6744 to 6764, drawn from 6681
+ZZM WAY Donnie down S 8710: card.12 share 1.000 to 0.889; read 8703 to 8723, drawn from 8640
+ZZM WAY Donnie up S 11425: card.7 share 0.000 to 0.111; read 11418 to 11438, drawn from 11355
+ZZM WAY Donnie down S 14031: card.13 share 1.000 to 0.889; read 14024 to 14044, drawn from 13961
+ZZM WAY Donnie up S 14705: card.11 share 0.000 to 0.111; read 14698 to 14718, drawn from 14635
+ZZM WAY Donnie down S 15774: card.11 share 1.000 to 0.889; read 15767 to 15787, drawn from 15704
+ZZM WAY Donnie up S 18477: card.5 share 0.000 to 0.111; read 18470 to 18490, drawn from 18407
+ZZM WAY Donnie down S 20073: card.36 share 1.000 to 0.889; read 20066 to 20086, drawn from 20003
+ZZM WAY Donnie up S 20447: card.7 share 0.000 to 0.111; read 20440 to 20460, drawn from 20377
+ZZM WAY Donnie down S 21143: card.7 share 1.000 to 0.889; read 21136 to 21156, drawn from 21073
+ZZM WAY Donnie up S 23806: card.0 share 0.000 to 0.111; read 23799 to 23819, drawn from 23736
+ZZM WAY Donnie down S 24765: card.49 share 1.000 to 0.889; read 24758 to 24778, drawn from 24695
+ZZM WAY Donnie up S 25157: card.7 share 0.000 to 0.111; read 25150 to 25170, drawn from 25087
+ZZM WAY Donnie down S 25805: card.7 share 1.000 to 0.889; read 25798 to 25818, drawn from 25735
+ZZM WAY Donnie up S 28077: card.7 share 0.000 to 0.111; read 28070 to 28090, drawn from 28007
+ZZM WAY Donnie down S 30414: card.36 share 1.000 to 0.889; read 30407 to 30427, drawn from 30344
+ZZM WAY Donnie up S 31266: card.5 share 0.000 to 0.111; read 31259 to 31279, drawn from 31196
+ZZM WAY Donnie down S 32265: card.5 share 1.000 to 0.889; read 32258 to 32278, drawn from 32195
+ZZM WAY Donnie up S 34281: card.13 share 0.000 to 0.111; read 34274 to 34294, drawn from 34211
+ZZM WAY Donnie down S 36301: card.43 share 1.000 to 0.889; read 36294 to 36314, drawn from 36231
+ZZM WAY Donnie up S 36950: card.33 share 0.000 to 0.111; read 36943 to 36963, drawn from 36880
+ZZM WAY Donnie down S 38027: card.33 share 1.000 to 0.889; read 38020 to 38040, drawn from 37957
+ZZM WAY Donnie up S 40239: card.21 share 0.000 to 0.111; read 40232 to 40252, drawn from 40169
+ZZM WAY Donnie down S 41309: card.21 share 1.000 to 0.889; read 41302 to 41322, drawn from 41239
+ZZM WAY Donnie up S 42089: card.21 share 0.000 to 0.111; read 42082 to 42102, drawn from 42019
+ZZM WAY Donnie down S 43558: card.21 share 1.000 to 0.889; read 43551 to 43571, drawn from 43488
+ZZM WAY Donnie up S 45953: card.26 share 0.000 to 0.111; read 45946 to 45966, drawn from 45883
+ZZM WAY Donnie down S 46769: card.40 share 1.000 to 0.889; read 46762 to 46782, drawn from 46699
+ZZM WAY Donnie up S 47578: card.14 share 0.000 to 0.111; read 47571 to 47591, drawn from 47508
+ZZM WAY Donnie down S 48613: card.14 share 1.000 to 0.889; read 48606 to 48626, drawn from 48543
+ZZM WAY Donnie up S 55189: card.9 share 0.000 to 0.111; read 55182 to 55202, drawn from 55119
+ZZM WAY Donnie down S 56505: card.9 share 1.000 to 0.889; read 56498 to 56518, drawn from 56435
+ZZM WAY Donnie up S 57075: card.9 share 0.000 to 0.111; read 57068 to 57088, drawn from 57005
+ZZM WAY Donnie down S 57851: card.9 share 1.000 to 0.889; read 57844 to 57864, drawn from 57781
+ZZM WAY Donnie up S 60233: card.5 share 0.000 to 0.111; read 60226 to 60246, drawn from 60163
+ZZM WAY Donnie down S 61358: card.20 share 1.000 to 0.889; read 61351 to 61371, drawn from 61288
+ZZM WAY Donnie up S 61850: card.7 share 0.000 to 0.111; read 61843 to 61863, drawn from 61780
+ZZM WAY Donnie down S 63009: card.7 share 1.000 to 0.889; read 63002 to 63022, drawn from 62939
+ZZM WAY Donnie up S 64562: card.7 share 0.000 to 0.111; read 64555 to 64575, drawn from 64492
+ZZM WAY Donnie down S 65874: card.7 share 1.000 to 0.889; read 65867 to 65887, drawn from 65804
+ZZM WAY Donnie up S 66529: card.0 share 0.000 to 0.111; read 66522 to 66542, drawn from 66459
+ZZM WAY Donnie up S 70309: card.9 share 0.000 to 0.111; read 70302 to 70322, drawn from 70239
+ZZM WAY Donnie down S 71793: card.24 share 1.000 to 0.889; read 71786 to 71806, drawn from 71723
+ZZM WAY Donnie up S 72209: card.24 share 0.000 to 0.111; read 72202 to 72222, drawn from 72139
+ZZM WAY Donnie down S 72865: card.24 share 1.000 to 0.889; read 72858 to 72878, drawn from 72795
+ZZM WAY Donnie up S 74607: card.9 share 0.000 to 0.111; read 74600 to 74620, drawn from 74537
+ZZM WAY Donnie down S 75721: card.40 share 1.000 to 0.889; read 75714 to 75734, drawn from 75651
+ZZM WAY Donnie up S 75985: card.5 share 0.000 to 0.111; read 75978 to 75998, drawn from 75915
+ZZM WAY Donnie down S 76545: card.5 share 1.000 to 0.889; read 76538 to 76558, drawn from 76475
+ZZM WAY Donnie up S 78321: card.4 share 0.000 to 0.111; read 78314 to 78334, drawn from 78251
+ZZM WAY Donnie down S 79638: card.4 share 1.000 to 0.889; read 79631 to 79651, drawn from 79568
+ZZM WAY Donnie up S 80333: card.4 share 0.000 to 0.111; read 80326 to 80346, drawn from 80263
+ZZM WAY Donnie down S 81862: card.4 share 1.000 to 0.889; read 81855 to 81875, drawn from 81792
+ZZM WAY Donnie up S 83807: card.8 share 0.000 to 0.111; read 83800 to 83820, drawn from 83737
+ZZM WAY Donnie down S 85329: card.25 share 1.000 to 0.889; read 85322 to 85342, drawn from 85259
+ZZM WAY Donnie up S 86037: card.25 share 0.000 to 0.111; read 86030 to 86050, drawn from 85967
+ZZM WAY Donnie down S 87338: card.25 share 1.000 to 0.889; read 87331 to 87351, drawn from 87268
+ZZM WAY Donnie up S 89158: card.9 share 0.000 to 0.111; read 89151 to 89171, drawn from 89088
+ZZM WAY Donnie down S 90501: card.9 share 1.000 to 0.889; read 90494 to 90514, drawn from 90431
+ZZM WAY Donnie up S 90750: card.9 share 0.000 to 0.111; read 90743 to 90763, drawn from 90680
+ZZM WAY Donnie down S 91421: card.9 share 1.000 to 0.889; read 91414 to 91434, drawn from 91351
+ZZM WAY Donnie up S 93197: card.19 share 0.000 to 0.111; read 93190 to 93210, drawn from 93127
+ZZM WAY Donnie down S 94426: card.19 share 1.000 to 0.889; read 94419 to 94439, drawn from 94356
+ZZM WAY Donnie up S 95053: card.6 share 0.000 to 0.111; read 95046 to 95066, drawn from 94983
+ZZM WAY Donnie down S 96101: card.6 share 1.000 to 0.889; read 96094 to 96114, drawn from 96031
+ZZM PASS B went to tick 96114; ticks drawn 6060
+ZZM FILE Donnie up S 4509: 598 lines
+ZZM FILE Donnie down S 6155: 746 lines
+ZZM FILE Donnie up S 6751: 598 lines
+ZZM FILE Donnie down S 8710: 601 lines
+ZZM FILE Donnie up S 11425: 598 lines
+ZZM FILE Donnie down S 14031: 738 lines
+ZZM FILE Donnie up S 14705: 598 lines
+ZZM FILE Donnie down S 15774: 603 lines
+ZZM FILE Donnie up S 18477: 598 lines
+ZZM FILE Donnie down S 20073: 760 lines
+ZZM FILE Donnie up S 20447: 598 lines
+ZZM FILE Donnie down S 21143: 603 lines
+ZZM FILE Donnie up S 23806: 598 lines
+ZZM FILE Donnie down S 24765: 761 lines
+ZZM FILE Donnie up S 25157: 598 lines
+ZZM FILE Donnie down S 25805: 601 lines
+ZZM FILE Donnie up S 28077: 598 lines
+ZZM FILE Donnie down S 30414: 733 lines
+ZZM FILE Donnie up S 31266: 598 lines
+ZZM FILE Donnie down S 32265: 604 lines
+ZZM FILE Donnie up S 34281: 598 lines
+ZZM FILE Donnie down S 36301: 743 lines
+ZZM FILE Donnie up S 36950: 598 lines
+ZZM FILE Donnie down S 38027: 603 lines
+ZZM FILE Donnie up S 40239: 598 lines
+ZZM FILE Donnie down S 41309: 643 lines
+ZZM FILE Donnie up S 42089: 598 lines
+ZZM FILE Donnie down S 43558: 604 lines
+ZZM FILE Donnie up S 45953: 598 lines
+ZZM FILE Donnie down S 46769: 764 lines
+ZZM FILE Donnie up S 47578: 598 lines
+ZZM FILE Donnie down S 48613: 603 lines
+ZZM FILE Donnie up S 55189: 598 lines
+ZZM FILE Donnie down S 56505: 694 lines
+ZZM FILE Donnie up S 57075: 598 lines
+ZZM FILE Donnie down S 57851: 603 lines
+ZZM FILE Donnie up S 60233: 598 lines
+ZZM FILE Donnie down S 61358: 741 lines
+ZZM FILE Donnie up S 61850: 598 lines
+ZZM FILE Donnie down S 63009: 603 lines
+ZZM FILE Donnie up S 64562: 598 lines
+ZZM FILE Donnie down S 65874: 691 lines
+ZZM FILE Donnie up S 66529: 598 lines
+ZZM FILE Donnie up S 70309: 598 lines
+ZZM FILE Donnie down S 71793: 646 lines
+ZZM FILE Donnie up S 72209: 598 lines
+ZZM FILE Donnie down S 72865: 603 lines
+ZZM FILE Donnie up S 74607: 598 lines
+ZZM FILE Donnie down S 75721: 749 lines
+ZZM FILE Donnie up S 75985: 598 lines
+ZZM FILE Donnie down S 76545: 601 lines
+ZZM FILE Donnie up S 78321: 598 lines
+ZZM FILE Donnie down S 79638: 751 lines
+ZZM FILE Donnie up S 80333: 598 lines
+ZZM FILE Donnie down S 81862: 602 lines
+ZZM FILE Donnie up S 83807: 598 lines
+ZZM FILE Donnie down S 85329: 701 lines
+ZZM FILE Donnie up S 86037: 598 lines
+ZZM FILE Donnie down S 87338: 601 lines
+ZZM FILE Donnie up S 89158: 598 lines
+ZZM FILE Donnie down S 90501: 644 lines
+ZZM FILE Donnie up S 90750: 598 lines
+ZZM FILE Donnie down S 91421: 601 lines
+ZZM FILE Donnie up S 93197: 598 lines
+ZZM FILE Donnie down S 94426: 643 lines
+ZZM FILE Donnie up S 95053: 598 lines
+ZZM FILE Donnie down S 96101: 601 lines
+
+ ✓ |unit| tests/zz_tipnot.test.ts (1 test) 68222ms
+     ✓ Vince's and Donnie's first and second joints and palm against a card, on a way  68220ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  21:24:10
+   Duration  71.40s (transform 2.50s, setup 0ms, import 3.00s, tests 68.22s, environment 0ms)
+
+EXIT 0
+END 2:25:22 PM, 73 s by the wall; available at the least 6671 MB, now 7163 MB (the available column), read each second; disk 9139 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_tipnot.test.ts sha256 b6f0a9ad0b25b33882fec9839f7f37209663830dfbb9a2e59ebf24708ec4da08; after: changes 0, zz 0, running 0

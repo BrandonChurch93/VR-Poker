@@ -1,0 +1,160 @@
+ZZM HEAD seed 1987, the list read; men Donnie; pass A, nothing drawn, went to tick 122309 (the night over: true; cap 200000); ways found 79
+ZZM WAY Donnie up S 4417: card.15 share 0.000 to 0.111; read 4410 to 4430, drawn from 4347
+ZZM WAY Donnie down S 5795: card.15 share 1.000 to 0.889; read 5788 to 5808, drawn from 5725
+ZZM WAY Donnie up S 6549: card.12 share 0.000 to 0.111; read 6542 to 6562, drawn from 6479
+ZZM WAY Donnie down S 7982: card.12 share 1.000 to 0.889; read 7975 to 7995, drawn from 7912
+ZZM WAY Donnie up S 9707: card.4 share 0.000 to 0.111; read 9700 to 9720, drawn from 9637
+ZZM WAY Donnie down S 10954: card.4 share 1.000 to 0.889; read 10947 to 10967, drawn from 10884
+ZZM WAY Donnie up S 11193: card.4 share 0.000 to 0.111; read 11186 to 11206, drawn from 11123
+ZZM WAY Donnie down S 11653: card.4 share 1.000 to 0.889; read 11646 to 11666, drawn from 11583
+ZZM WAY Donnie up S 15399: card.6 share 0.000 to 0.111; read 15392 to 15412, drawn from 15329
+ZZM WAY Donnie down S 17210: card.33 share 1.000 to 0.889; read 17203 to 17223, drawn from 17140
+ZZM WAY Donnie up S 17703: card.25 share 0.000 to 0.111; read 17696 to 17716, drawn from 17633
+ZZM WAY Donnie down S 19254: card.25 share 1.000 to 0.889; read 19247 to 19267, drawn from 19184
+ZZM WAY Donnie up S 21750: card.18 share 0.000 to 0.111; read 21743 to 21763, drawn from 21680
+ZZM WAY Donnie up S 26373: card.14 share 0.000 to 0.111; read 26366 to 26386, drawn from 26303
+ZZM WAY Donnie down S 27190: card.36 share 1.000 to 0.889; read 27183 to 27203, drawn from 27120
+ZZM WAY Donnie up S 27830: card.9 share 0.000 to 0.111; read 27823 to 27843, drawn from 27760
+ZZM WAY Donnie down S 29661: card.9 share 1.000 to 0.889; read 29654 to 29674, drawn from 29591
+ZZM WAY Donnie up S 31721: card.12 share 0.000 to 0.111; read 31714 to 31734, drawn from 31651
+ZZM WAY Donnie up S 34485: card.11 share 0.000 to 0.111; read 34478 to 34498, drawn from 34415
+ZZM WAY Donnie down S 36201: card.29 share 1.000 to 0.889; read 36194 to 36214, drawn from 36131
+ZZM WAY Donnie up S 37877: card.19 share 0.000 to 0.111; read 37870 to 37890, drawn from 37807
+ZZM WAY Donnie down S 39769: card.19 share 1.000 to 0.889; read 39762 to 39782, drawn from 39699
+ZZM WAY Donnie up S 41913: card.3 share 0.000 to 0.111; read 41906 to 41926, drawn from 41843
+ZZM WAY Donnie down S 42951: card.22 share 1.000 to 0.889; read 42944 to 42964, drawn from 42881
+ZZM WAY Donnie up S 43263: card.4 share 0.000 to 0.111; read 43256 to 43276, drawn from 43193
+ZZM WAY Donnie up S 45422: card.8 share 0.000 to 0.111; read 45415 to 45435, drawn from 45352
+ZZM WAY Donnie down S 47269: card.8 share 1.000 to 0.889; read 47262 to 47282, drawn from 47199
+ZZM WAY Donnie up S 47871: card.0 share 0.000 to 0.111; read 47864 to 47884, drawn from 47801
+ZZM WAY Donnie down S 49797: card.0 share 1.000 to 0.889; read 49790 to 49810, drawn from 49727
+ZZM WAY Donnie up S 53263: card.12 share 0.000 to 0.111; read 53256 to 53276, drawn from 53193
+ZZM WAY Donnie down S 54234: card.12 share 1.000 to 0.889; read 54227 to 54247, drawn from 54164
+ZZM WAY Donnie up S 55061: card.12 share 0.000 to 0.111; read 55054 to 55074, drawn from 54991
+ZZM WAY Donnie down S 56209: card.12 share 1.000 to 0.889; read 56202 to 56222, drawn from 56139
+ZZM WAY Donnie up S 58713: card.0 share 0.000 to 0.111; read 58706 to 58726, drawn from 58643
+ZZM WAY Donnie down S 59693: card.0 share 1.000 to 0.889; read 59686 to 59706, drawn from 59623
+ZZM WAY Donnie up S 60385: card.0 share 0.000 to 0.111; read 60378 to 60398, drawn from 60315
+ZZM WAY Donnie down S 61835: card.0 share 1.000 to 0.889; read 61828 to 61848, drawn from 61765
+ZZM WAY Donnie up S 64079: card.5 share 0.000 to 0.111; read 64072 to 64092, drawn from 64009
+ZZM WAY Donnie down S 65583: card.28 share 1.000 to 0.889; read 65576 to 65596, drawn from 65513
+ZZM WAY Donnie up S 66350: card.14 share 0.000 to 0.111; read 66343 to 66363, drawn from 66280
+ZZM WAY Donnie down S 67306: card.14 share 1.000 to 0.889; read 67299 to 67319, drawn from 67236
+ZZM WAY Donnie up S 69413: card.11 share 0.000 to 0.111; read 69406 to 69426, drawn from 69343
+ZZM WAY Donnie down S 70518: card.30 share 1.000 to 0.889; read 70511 to 70531, drawn from 70448
+ZZM WAY Donnie up S 71015: card.7 share 0.000 to 0.111; read 71008 to 71028, drawn from 70945
+ZZM WAY Donnie up S 74538: card.0 share 0.000 to 0.111; read 74531 to 74551, drawn from 74468
+ZZM WAY Donnie down S 75713: card.31 share 1.000 to 0.889; read 75706 to 75726, drawn from 75643
+ZZM WAY Donnie up S 77842: card.31 share 0.000 to 0.111; read 77835 to 77855, drawn from 77772
+ZZM WAY Donnie up S 81098: card.7 share 0.000 to 0.111; read 81091 to 81111, drawn from 81028
+ZZM WAY Donnie down S 82021: card.36 share 1.000 to 0.889; read 82014 to 82034, drawn from 81951
+ZZM WAY Donnie up S 82811: card.15 share 0.000 to 0.111; read 82804 to 82824, drawn from 82741
+ZZM WAY Donnie down S 85183: card.15 share 1.000 to 0.889; read 85176 to 85196, drawn from 85113
+ZZM WAY Donnie up S 87126: card.6 share 0.000 to 0.111; read 87119 to 87139, drawn from 87056
+ZZM WAY Donnie down S 88430: card.32 share 1.000 to 0.889; read 88423 to 88443, drawn from 88360
+ZZM WAY Donnie up S 88650: card.3 share 0.000 to 0.111; read 88643 to 88663, drawn from 88580
+ZZM WAY Donnie down S 89397: card.3 share 1.000 to 0.889; read 89390 to 89410, drawn from 89327
+ZZM WAY Donnie up S 91197: card.3 share 0.000 to 0.111; read 91190 to 91210, drawn from 91127
+ZZM WAY Donnie down S 92171: card.24 share 1.000 to 0.889; read 92164 to 92184, drawn from 92101
+ZZM WAY Donnie up S 92982: card.24 share 0.000 to 0.111; read 92975 to 92995, drawn from 92912
+ZZM WAY Donnie down S 94117: card.24 share 1.000 to 0.889; read 94110 to 94130, drawn from 94047
+ZZM WAY Donnie up S 95961: card.3 share 0.000 to 0.111; read 95954 to 95974, drawn from 95891
+ZZM WAY Donnie down S 98114: card.9 share 1.000 to 0.889; read 98107 to 98127, drawn from 98044
+ZZM WAY Donnie up S 98393: card.9 share 0.000 to 0.111; read 98386 to 98406, drawn from 98323
+ZZM WAY Donnie up S 100317: card.4 share 0.000 to 0.111; read 100310 to 100330, drawn from 100247
+ZZM WAY Donnie down S 101569: card.4 share 1.000 to 0.889; read 101562 to 101582, drawn from 101499
+ZZM WAY Donnie up S 102011: card.4 share 0.000 to 0.111; read 102004 to 102024, drawn from 101941
+ZZM WAY Donnie down S 103069: card.4 share 1.000 to 0.889; read 103062 to 103082, drawn from 102999
+ZZM WAY Donnie up S 105877: card.3 share 0.000 to 0.111; read 105870 to 105890, drawn from 105807
+ZZM WAY Donnie down S 106885: card.8 share 1.000 to 0.889; read 106878 to 106898, drawn from 106815
+ZZM WAY Donnie up S 107201: card.8 share 0.000 to 0.111; read 107194 to 107214, drawn from 107131
+ZZM WAY Donnie down S 107923: card.8 share 1.000 to 0.889; read 107916 to 107936, drawn from 107853
+ZZM WAY Donnie up S 109966: card.11 share 0.000 to 0.111; read 109959 to 109979, drawn from 109896
+ZZM WAY Donnie down S 111311: card.41 share 1.000 to 0.889; read 111304 to 111324, drawn from 111241
+ZZM WAY Donnie up S 111573: card.2 share 0.000 to 0.111; read 111566 to 111586, drawn from 111503
+ZZM WAY Donnie down S 112054: card.2 share 1.000 to 0.889; read 112047 to 112067, drawn from 111984
+ZZM WAY Donnie up S 113617: card.5 share 0.000 to 0.111; read 113610 to 113630, drawn from 113547
+ZZM WAY Donnie down S 115249: card.19 share 1.000 to 0.889; read 115242 to 115262, drawn from 115179
+ZZM WAY Donnie up S 116121: card.19 share 0.000 to 0.111; read 116114 to 116134, drawn from 116051
+ZZM WAY Donnie down S 118221: card.19 share 1.000 to 0.889; read 118214 to 118234, drawn from 118151
+ZZM WAY Donnie up S 120353: card.0 share 0.000 to 0.111; read 120346 to 120366, drawn from 120283
+ZZM PASS B went to tick 120366; ticks drawn 7181
+ZZM FILE Donnie up S 4417: 598 lines
+ZZM FILE Donnie down S 5795: 643 lines
+ZZM FILE Donnie up S 6549: 598 lines
+ZZM FILE Donnie down S 7982: 601 lines
+ZZM FILE Donnie up S 9707: 598 lines
+ZZM FILE Donnie down S 10954: 645 lines
+ZZM FILE Donnie up S 11193: 598 lines
+ZZM FILE Donnie down S 11653: 601 lines
+ZZM FILE Donnie up S 15399: 598 lines
+ZZM FILE Donnie down S 17210: 748 lines
+ZZM FILE Donnie up S 17703: 598 lines
+ZZM FILE Donnie down S 19254: 601 lines
+ZZM FILE Donnie up S 21750: 598 lines
+ZZM FILE Donnie up S 26373: 598 lines
+ZZM FILE Donnie down S 27190: 749 lines
+ZZM FILE Donnie up S 27830: 598 lines
+ZZM FILE Donnie down S 29661: 601 lines
+ZZM FILE Donnie up S 31721: 598 lines
+ZZM FILE Donnie up S 34485: 598 lines
+ZZM FILE Donnie down S 36201: 759 lines
+ZZM FILE Donnie up S 37877: 598 lines
+ZZM FILE Donnie down S 39769: 601 lines
+ZZM FILE Donnie up S 41913: 598 lines
+ZZM FILE Donnie down S 42951: 747 lines
+ZZM FILE Donnie up S 43263: 598 lines
+ZZM FILE Donnie up S 45422: 598 lines
+ZZM FILE Donnie down S 47269: 760 lines
+ZZM FILE Donnie up S 47871: 598 lines
+ZZM FILE Donnie down S 49797: 601 lines
+ZZM FILE Donnie up S 53263: 598 lines
+ZZM FILE Donnie down S 54234: 747 lines
+ZZM FILE Donnie up S 55061: 598 lines
+ZZM FILE Donnie down S 56209: 605 lines
+ZZM FILE Donnie up S 58713: 598 lines
+ZZM FILE Donnie down S 59693: 731 lines
+ZZM FILE Donnie up S 60385: 598 lines
+ZZM FILE Donnie down S 61835: 603 lines
+ZZM FILE Donnie up S 64079: 598 lines
+ZZM FILE Donnie down S 65583: 753 lines
+ZZM FILE Donnie up S 66350: 598 lines
+ZZM FILE Donnie down S 67306: 606 lines
+ZZM FILE Donnie up S 69413: 598 lines
+ZZM FILE Donnie down S 70518: 751 lines
+ZZM FILE Donnie up S 71015: 598 lines
+ZZM FILE Donnie up S 74538: 598 lines
+ZZM FILE Donnie down S 75713: 753 lines
+ZZM FILE Donnie up S 77842: 598 lines
+ZZM FILE Donnie up S 81098: 598 lines
+ZZM FILE Donnie down S 82021: 763 lines
+ZZM FILE Donnie up S 82811: 598 lines
+ZZM FILE Donnie down S 85183: 606 lines
+ZZM FILE Donnie up S 87126: 598 lines
+ZZM FILE Donnie down S 88430: 753 lines
+ZZM FILE Donnie up S 88650: 598 lines
+ZZM FILE Donnie down S 89397: 605 lines
+ZZM FILE Donnie up S 91197: 598 lines
+ZZM FILE Donnie down S 92171: 646 lines
+ZZM FILE Donnie up S 92982: 598 lines
+ZZM FILE Donnie down S 94117: 606 lines
+ZZM FILE Donnie up S 95961: 598 lines
+ZZM FILE Donnie down S 98114: 738 lines
+ZZM FILE Donnie up S 98393: 598 lines
+ZZM FILE Donnie up S 100317: 598 lines
+ZZM FILE Donnie down S 101569: 695 lines
+ZZM FILE Donnie up S 102011: 598 lines
+ZZM FILE Donnie down S 103069: 606 lines
+ZZM FILE Donnie up S 105877: 598 lines
+ZZM FILE Donnie down S 106885: 746 lines
+ZZM FILE Donnie up S 107201: 598 lines
+ZZM FILE Donnie down S 107923: 606 lines
+ZZM FILE Donnie up S 109966: 598 lines
+ZZM FILE Donnie down S 111311: 750 lines
+ZZM FILE Donnie up S 111573: 598 lines
+ZZM FILE Donnie down S 112054: 606 lines
+ZZM FILE Donnie up S 113617: 598 lines
+ZZM FILE Donnie down S 115249: 698 lines
+ZZM FILE Donnie up S 116121: 598 lines
+ZZM FILE Donnie down S 118221: 606 lines
+ZZM FILE Donnie up S 120353: 598 lines

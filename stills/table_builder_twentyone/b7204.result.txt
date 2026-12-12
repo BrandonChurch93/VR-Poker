@@ -1,0 +1,187 @@
+B7204: RESULT. NINE STARTS, ALL EXIT 0; NO STOP RULE MET
+The table's second builder, 2:34 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the prints' own lines unless marked. NOT
+CAST by the first table. Headset: UNKNOWN against every number.
+(a8) 72216020 and 0ec9a052 stay scratch: not named, offered,
+joined or laid; nothing called MET or NOT MET; no bar, pin,
+limit or test of record changed; nothing sent to an owner, the
+joiner, the men's builder or a reader.
+
+GUARD AND MISSES FIRST
+ g1. MINE, set right. In b7204.forecast.txt I wrote that the
+     sheet would not be attached, by the lead's B4714. That
+     stretched the guard: an order to attach is no hash, count
+     or name. B7204 (6) is the lead's newer word and is taken:
+     the sheet is attached AND pushed, its path below.
+ g2. The whole sheet (6,809 x 3,132 px) will not open in my own
+     reader: "estimated decoded allocation ... exceeding the
+     limit". It is pushed whole; attached are its two bands,
+     cut by file, the same pixels, which do open.
+ g3. B7204 "No mail between them" is taken over my paper's 10
+     to 30 minutes: this is the one mail.
+ m1. TWO forecasts fell, each written and pushed before the
+     next start: the takes on (a8) took 8 s where I wrote 12 to
+     30 (b7204.fall1.txt, f87f0f11); free on / fell by 135 MB
+     over the two pages where I wrote 140 to 200
+     (b7204.fall2.txt, 7ff503af). Both UNDER. No bound changed.
+ m2. In b7192.result.txt (1:52 PM) I wrote that on (a8) the
+     three given-up cards "turn on ticks 12139, 12141 and
+     12142" and "turn no more from 12143". That was the THIN
+     AXIS only, and its first line is tick 12138, so it could
+     not show the tick before. By the probe's whole turn (below)
+     they turn 25.2 degrees on 12138 too, and from 12143 they
+     go on turning about the thin axis, up to 29.181 on 12149.
+ m3. The top's WHOLE turn by card on these 14 ticks is NOT
+     HELD: my print of the top on seed 2 (b7043.2) is of an
+     earlier form of the probe, which printed no such line.
+     See (6).
+ No other forecast line fell.
+
+THE NINE STARTS (bash /tmp/b7204.sh <step>; b7204.sh.txt), each
+alone, one at a time, none retried, none cut by a bound:
+ step      tree  EXIT from PM  to PM    s    bound least MB
+ a8take    (a8)  0    2:12:16  2:12:24  8    50    6,724
+ a8page    (a8)  0    2:12:51  2:15:59  188  268   5,600
+ toptake   top   0    2:16:04  2:16:11  7    50    6,735
+ toppage   top   0    2:16:17  2:17:59  102  140   5,541
+ loose     (a8)  0    2:20:35  2:24:03  208  287   6,676
+ s5a8      (a8)  0    2:24:09  2:25:22  73   175   6,671
+ s5top     top   0    2:25:34  2:26:44  70   175   6,565
+ s1987a8   (a8)  0    2:26:50  2:28:21  91   175   6,649
+ s1987top  top   0    2:28:31  2:30:04  93   175   6,615
+ "least MB" is the least on the AVAILABLE column of memory,
+ read each second; before each start it stood at 7,165 to
+ 7,180 MB. Free on /: 9,287 MB before the first, 9,119 MB after
+ the last. Takes: 1 passed each; 14 and 7 written. Pages: 14
+ and 7 pictures, each 2,720 x 1,530 px. Probes not changed.
+
+(3) THE SHEET, by file (python3 strip7204.py 0743e0b4 72216020
+<out>; b7204.3.sheet.out.txt holds every cell's file and sha256)
+ b7204.3.sheet.top.a8.w12138.14ticks.1x.png, 6,809 x 3,132 px,
+ sha256 70bc0613...810a10. No label, word or mark; grey ground.
+ THE KEY: two bands. Upper band ticks 12138 to 12144, lower
+ band 12145 to 12151, left to right. In each band the upper row
+ is the top 0743e0b4, the lower row (a8) 72216020; a column is
+ one tick. The top's first seven are my stills of 8:08 AM.
+ Every cell is ONE same box of the picture at drawn size, no
+ pixel scaled: (1334, 242, 2293, 995), 959 x 753 px. Whole
+ frames were not used: seven of 2,720 px side by side must be
+ shrunk, and a card here is 88 to 110 px long flat on at drawn
+ size (reckoned: 88.9 mm at 879 to 1,108 mm from the eye).
+ The box is reckoned, not chosen by eye: the bounds of the
+ middles of Donnie's moving cards as the pages print them and
+ of the three given-up cards' places put into the picture by
+ the seat's own eye, 14 ticks, two trees, and 250 px more on
+ every side. Checked by pixel: on each of the 14 ticks every
+ pixel that differs between the top's picture and (a8)'s lies
+ inside the box (b7204.3.differ.out.txt; 4,151 to 11,912
+ pixels a tick differ, none outside).
+ Pieces cut from it by file, the same pixels
+ (b7204.3.split.out.txt): ....band1.png and ....band2.png
+ (6,809 x 1,542 px each), and one column a tick,
+ ....t12138.png to ....t12151.png (983 x 1,542 px: the top
+ above, (a8) below). STATED from my own look: my reader shows
+ a band shrunk to its own width and a column near drawn size.
+ I write no word on how any of it reads.
+
+(4) tests/table.loosesteps.test.ts ON (a8): GREEN
+ Test Files 1 passed (1); Tests 1 passed (1); 0 failed.
+ Its own lines: 71,492 ticks, 10,567,248 steps of drawn things
+ (89,933 on a path; 2,429 of those a card with some of its way
+ from a hand left): over 60 mm by the table 0; the largest step
+ 58.6 mm at tick 16096, stack.Vince.5; with a man's hold that
+ itself went over 60 mm 0; in the player's hands 0; a man's
+ glass in his hand over 60 mm 0. But for the HEAD line and the
+ times the print is (a4)'s of 11:45 AM to the letter.
+
+(5) TWO MORE NIGHTS: SEEDS 5 AND 1987, the probe zz_tipnot,
+Donnie, every way of his fan, both trees; then by file
+(b7072.6.table.py, b7161.1.given.py, b7082.3.giventurn.py,
+b7161.3.offline.py; outputs b7204.5.*.out.txt). Seeds 2 and 3
+are my 1:17 PM numbers, set beside them.
+                          seed 5   seed 1987  seed 2   seed 3
+ ways of his fan          67       79         45       63
+ A CARD HE KEEPS AND ONE HE GAVE UP, a rim through the other:
+  crossings, the top      388      514        245      452
+  crossings, (a8)         2        4          2        2
+  ticks, the top          66       89         38       75
+  ticks, (a8)             1        2          1        1
+  ways, the top           15       19         9        16
+  ways, (a8)              1        2          1        1
+  deepest mm, the top     30.461   30.103     30.622   28.502
+  deepest mm, (a8)        0.661    0.650      0.642    0.652
+  on (a8) and not the top 0        0          0        0
+  Each one left on (a8) is on the tick after the way's first
+  tick, with a card given up on that way, and is on the top
+  too with the same depth (ticks 6156; 5796 and 111312).
+ TWO CARDS HE GAVE UP, a rim through the other:
+  crossings, the top      45       30         25       39
+  crossings, (a8)         0        2          0        0
+  deepest mm, (a8)        0        0.478      0        0
+  The 2 on seed 1987 are on tick 59693, card.25 and card.34,
+  and are on the top on that tick with the same depths.
+ A GIVEN-UP CARD'S LARGEST WHOLE TURN IN ONE TICK, degrees:
+  the top                 18.544   17.072     not held not held
+  (a8)                    29.181   28.676     29.181   28.676
+  lines read, (a8)        1,475    1,956      1,077    1,560
+  over 30 degrees, (a8)   0        0          0        0
+  over 30 degrees, top    0        0          not held not held
+  given-up cards          40       52         29       42
+  On seed 5 (a8) reads 29.181 three times (ticks 30425, 79649,
+  94437), on seed 1987 28.676 three times: 0.819 and 1.324
+  under 30. The top's lines read on seeds 5 and 1987 are as
+  many as (a8)'s. On seed 2 the fan steps file's own line, a
+  reader of another make, has the top's most at 17.1 (tick
+  50981) and (a8)'s at 29.2 (tick 12149).
+ ITS THIN AXIS'S LARGEST TURN IN ONE TICK, degrees:
+  the top                 13.3     13.3       13.3     13.4
+  (a8)                    25.2     25.2       25.2     25.2
+ UNCHANGED BY (a8), the top = (a8):
+  finger joints through his kept cards  2,632  3,084
+  palm through his kept cards           437    515
+  a kept card's place, (a8) from the top: 0.0 mm on 7,035 of
+  7,035 lines (seed 5) and 8,295 of 8,295 (seed 1987).
+ His hand through a card not his on that tick: the top 380 |
+ 482, (a8) 351 | 439.
+ STOP RULES: none met. No red in (4); no one-step turn over 30
+ degrees on (a8) on either seed; no start ended by its bound;
+ the gates were never near.
+
+(6) THE TURN BY CARD OVER THE 14 TICKS, way down S 12138, seed
+2, as my prints hold it (python3 b7204.6.bycard.py.txt ...;
+b7204.6.bycard.out.txt). W = the card's WHOLE turn as drawn
+from the tick before, degrees (the probe's G line); X = the
+turn of its thin axis only (from the probe's O lines; about
+0.1 degree of rounding); "-" = my print holds no line.
+ (a8) 72216020     card.11       card.15       card.16
+ tick   S+         W       X     W       X     W       X
+ 12138  0          25.166  -     25.210  -     25.158  -
+ 12139  1          25.166  25.2  25.210  25.2  25.158  25.2
+ 12140  2          0.015   0.0   0.000   0.0   0.005   0.0
+ 12141  3          25.227  25.1  25.464  25.1  25.180  25.1
+ 12142  4          25.286  25.2  25.691  25.2  25.224  25.2
+ 12143  5          8.470   0.0   17.506  0.0   5.442   0.0
+ 12144  6          2.370   0.0   4.542   0.0   2.745   0.0
+ 12145  7          11.447  0.0   23.214  0.0   8.960   0.0
+ 12146  8          12.971  0.0   26.134  0.0   10.827  0.0
+ 12147  9          14.079  -     28.257  -     12.263  -
+ 12148  10         3.126   -     5.992   -     3.961   -
+ 12149  11         14.561  -     29.181  -     13.194  -
+ 12150  12         2.083   -     3.993   -     3.024   -
+ 12151  13         1.250   -     2.396   -     2.160   -
+ the top 0743e0b4: W NOT HELD on any of the 14 ticks (m3). X:
+ 12139 to 12144    12.6 each     11.9 or 12.0  13.3 each
+ 12145             12.6          11.9          7.4
+ 12146             0.0           5.3           0.0
+ 12138 and 12147 to 12151: no line held.
+ The largest W of each band on (a8): 25.691 on tick 12142
+ (card.15) and 29.181 on tick 12149 (card.15): the two columns
+ attached beside the bands.
+ To hold the top's W on these ticks takes ONE start that is not
+ granted: the probe as it is now, seed 2, on the top (49 s on
+ (a8) by b7175.4's print; bound 135 s). NOT STARTED; asked.
+
+NOT HELD: any man but Donnie (the trial names him); any seed but
+2, 3, 5 and 1987 by the probe, and but 2 by the fan steps and
+loose steps files; any view but the seat's; any tier but rough;
+a cast by the first table; a look in a headset.

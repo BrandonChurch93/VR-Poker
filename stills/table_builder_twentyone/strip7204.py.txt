@@ -1,0 +1,102 @@
+#!/usr/bin/env python3
+# B7204 (3): ONE sheet of the way down S 12138 of Donnie's fan (seed 2, rough, from the seat) on TWO trees, 14 ticks
+# (made from strip7031.py). Outside the tree; no start.
+# NO LABEL, NO WORD AND NO MARK IS DRAWN IN THE PICTURE: a grey ground and the cells alone. The key is this print.
+#   python3 strip7204.py <top tree8> <a8 tree8> <out png>
+# TWO BANDS of seven ticks: 12138..12144 above, 12145..12151 below, ticks left to right. In a band THE TOP ABOVE,
+# (a8) BELOW, the same tick in a column. A cell is one BOX of a 2720x1530 rough seat still, the same box in every
+# cell, no pixel scaled. THE BOX IS RECKONED, NOT CHOSEN BY EYE:
+#  (k) the middles of Donnie's cards that move, as the pages print them (px), 14 ticks, the two trees;
+#  (g) the three cards he gives up on this way (card.11, card.15, card.16): their places in the takes (the world's
+#      place, m) on the 14 ticks of the two trees and, where the probe zz_tipnot printed one, their place as drawn
+#      (its O line, mm), put into the picture by the seat's own eye: the head's p and q of the take and ONE number,
+#      the focal length in px, fitted by least squares to the pages' own CARD lines (place as drawn -> px);
+#  the box is the bounds of (k) and (g) and PAD px more on every side, moved in if it would leave the picture.
+import sys, re, json, math, hashlib
+from PIL import Image
+top, a8, outpng = sys.argv[1:4]
+P = "/home/user/prints"; D31 = "/home/user/stills/b7031"; D04 = "/home/user/stills/b7204"
+TICKS = list(range(12138, 12152)); GIVEN = ("card.11", "card.15", "card.16"); PAD = 250; GAP = 12; BAND = 60; GREY = (96, 96, 96); SIZE = (2720, 1530)
+sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+def src(tree, t):  # (picture, take, the page's print)
+    old = tree == top and t <= 12144
+    return (f"{D31 if old else D04}/strip.t{t}.w12138.{tree}.rough.png", f"{D31 if old else D04}/first.t{t}.{tree}.take.json", f"{P}/{'b7031.1' if old else 'b7204'}.draw.w12138.{tree}.raw.txt")
+CARD = re.compile(r"^  CARD (card\.\d+) tick (\d+) .*drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm; step from the take before ([\d.]+|none) mm; in the picture at \(([-\d.]+), ([-\d.]+)\) px")
+TAKE = re.compile(r"^TAKE \d+ tick (\d+): (\S+) sha256 (\w+); .* -> (\S+) \d+ bytes sha256 (\w+)")
+rows = {top: [], a8: []}; said = {}
+for tree in (top, a8):
+    for f in sorted({src(tree, t)[2] for t in TICKS}):
+        for l in open(f):
+            m = CARD.match(l)
+            if m and int(m.group(2)) in TICKS: rows[tree].append((m.group(1), int(m.group(2)), tuple(float(m.group(i)) / 1000 for i in (3, 4, 5)), m.group(6), float(m.group(7)), float(m.group(8))))
+            m = TAKE.match(l)
+            if m: said[(tree, int(m.group(1)))] = (m.group(2), m.group(3), m.group(4), m.group(5))
+# the files are the ones the pages wrote
+for tree in (top, a8):
+    for t in TICKS:
+        pic, take, _ = src(tree, t); s = said.get((tree, t))
+        if not s: sys.exit(f"no TAKE line for tick {t} on {tree}")
+        if s[0] != take or s[2] != pic: sys.exit(f"tick {t} on {tree}: the page's print names other files: {s[0]} {s[2]}")
+        if sha(take) != s[1] or sha(pic) != s[3]: sys.exit(f"tick {t} on {tree}: a file is not the one the page printed (sha256)")
+print(f"28 pictures and 28 takes are the files the pages' prints name, each sha256 as printed there")
+# the seat's eye, from a take
+h = json.load(open(src(a8, 12138)[1]))["slices"]["hands"][0][1]["head"]; eye = h["p"]; qx, qy, qz, qw = h["q"]
+def rot(v):
+    x, y, z = v
+    ix = qw * x + qy * z - qz * y; iy = qw * y + qz * x - qx * z; iz = qw * z + qx * y - qy * x; iw = -qx * x - qy * y - qz * z
+    return (ix * qw + iw * -qx + iy * -qz - iz * -qy, iy * qw + iw * -qy + iz * -qx - ix * -qz, iz * qw + iw * -qz + ix * -qy - iy * -qx)
+AX = (rot((1, 0, 0)), rot((0, 1, 0)), rot((0, 0, 1)))
+def cam(p):
+    d = [p[i] - eye[i] for i in range(3)]; return [sum(a[i] * d[i] for i in range(3)) for a in AX]
+num = den = 0.0
+allrows = rows[top] + rows[a8]
+for c, t, p, st, x, y in allrows:
+    X, Y, Z = cam(p); u, v = X / -Z, Y / -Z
+    num += u * (x - SIZE[0] / 2) + v * (SIZE[1] / 2 - y); den += u * u + v * v
+F = num / den
+def px(p):
+    X, Y, Z = cam(p); return (SIZE[0] / 2 + F * X / -Z, SIZE[1] / 2 - F * Y / -Z)
+res = max(math.hypot(px(p)[0] - x, px(p)[1] - y) for c, t, p, st, x, y in allrows)
+print(f"the seat's eye: p ({', '.join(f'{v:g}' for v in eye)}) m, q ({', '.join(f'{v:.6f}' for v in h['q'])}); focal length fitted to {len(allrows)} CARD lines of the pages: {F:.2f} px; the farthest a CARD line's own px lies from the fit: {res:.2f} px")
+xs, ys = [], []
+for tree in (top, a8):
+    moves = {c for c, t, p, st, x, y in rows[tree] if st != "none" and float(st) > 0}
+    still = sorted({r[0] for r in rows[tree]} - moves)
+    print(f"{tree}: Donnie's cards in the pages' prints that move: {', '.join(sorted(moves))}; left out, every printed step 0.00 mm: {', '.join(still) if still else 'none'}")
+    for c, t, p, st, x, y in rows[tree]:
+        if c in moves: xs.append(x); ys.append(y)
+nk = len(xs); print(f"(k) middles of his moving cards as drawn: {nk}; x {min(xs):.1f} to {max(xs):.1f}, y {min(ys):.1f} to {max(ys):.1f} px")
+O = re.compile(r"^ZZP O (\d+) (\S+) seat (\S*) +where (\S+) heldBy (\S+) at (\S+) (\S+) (\S+) axis")
+STEM = {top: f"{P}/b7043.2.tipnot.seed2.{top}.donnie.down.S12138.out.txt", a8: f"{P}/b7175.4.tipnot.seed2.{a8}.donnie.down.S12138.out.txt"}
+gx, gy = [], []; far = 0.0; nO = 0; depth = []
+for tree in (top, a8):
+    drawn = {}
+    for l in open(STEM[tree]):
+        m = O.match(l)
+        if m and m.group(2) in GIVEN and int(m.group(1)) in TICKS: drawn[(int(m.group(1)), m.group(2))] = tuple(float(m.group(i)) / 1000 for i in (6, 7, 8))
+    nO += len(drawn)
+    for t in TICKS:
+        th = json.load(open(src(tree, t)[1]))["slices"]["things"][0][1]["list"]
+        for c in GIVEN:
+            w = [x for x in th if x and x.get("id") == c][0]["p"]; a = px(w); gx.append(a[0]); gy.append(a[1]); depth.append(-cam(w)[2])
+            if (t, c) in drawn:
+                b = px(drawn[(t, c)]); gx.append(b[0]); gy.append(b[1]); far = max(far, math.dist(w, drawn[(t, c)]) * 1000)
+print(f"(g) the three given-up cards: {len(gx)} places put into the picture ({nO} of them the probe's places as drawn); x {min(gx):.1f} to {max(gx):.1f}, y {min(gy):.1f} to {max(gy):.1f} px; where both are held, the place as drawn lies at the most {far:.1f} mm from the take's place")
+print(f"a card 88.9 mm long, {min(depth) * 1000:.0f} to {max(depth) * 1000:.0f} mm ahead of the eye, is at the most {F * 0.0889 / min(depth):.0f} and at the least {F * 0.0889 / max(depth):.0f} px long seen flat on; in a whole frame shrunk to a seventh of the sheet's width it would be a seventh of that or less")
+xs += gx; ys += gy
+out_of = sum(1 for x, y in zip(xs, ys) if not (0 <= x < SIZE[0] and 0 <= y < SIZE[1])); print(f"middles and places that fall outside the picture: {out_of} of {len(xs)}")
+W = min(int(max(xs) - min(xs) + 2 * PAD + 0.999), SIZE[0]); H = min(int(max(ys) - min(ys) + 2 * PAD + 0.999), SIZE[1])
+x0 = max(0, min(int(min(xs) - PAD), SIZE[0] - W)); y0 = max(0, min(int(min(ys) - PAD), SIZE[1] - H)); box = (x0, y0, x0 + W, y0 + H)
+print(f"THE BOX, the same in all 28 cells: {box} (left, top, right, bottom px of 2720 x 1530), {W} x {H} px, pad {PAD} px; no pixel scaled")
+bands = [TICKS[:7], TICKS[7:]]
+sheet = Image.new("RGB", (GAP + 7 * (W + GAP), GAP + 2 * (2 * (H + GAP)) + BAND), GREY)
+for b, ticks in enumerate(bands):
+    for r, tree in enumerate((top, a8)):
+        for k, t in enumerate(ticks):
+            im = Image.open(src(tree, t)[0]).convert("RGB")
+            if im.size != SIZE: sys.exit(f"a picture is not {SIZE}")
+            at = (GAP + k * (W + GAP), GAP + b * (2 * (H + GAP) + BAND) + r * (H + GAP)); sheet.paste(im.crop(box), at)
+            print(f"band {b + 1} row {r + 1} ({'the top' if tree == top else '(a8)'} {tree}) column {k + 1}: tick {t} (S+{t - 12138}), cell at ({at[0]}, {at[1]}) px of the sheet; {src(tree, t)[0]} sha256 {sha(src(tree, t)[0])}")
+sheet.save(outpng)
+print(f"SHEET {outpng}: {sheet.size[0]} x {sheet.size[1]} px, sha256 {sha(outpng)}; ground grey {GREY}; gap {GAP} px, {BAND} px more between the two bands; nothing else is drawn in it")
+print("MEASURED by the second table's builder from the pages' and the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")

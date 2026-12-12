@@ -1,0 +1,29 @@
+# B7204 (6): the turn by card over the 14 ticks 12138..12151 of the way down S 12138 (seed 2), as my prints hold
+# it. python3 b7204.6.bycard.py.txt "<name>=<stem>" ...   No start.
+#  W = the WHOLE turn of the card as drawn from the tick before to this tick (the probe's G line; degrees);
+#  X = the turn of its THIN AXIS ONLY from the tick before (from the probe's O lines' axis, printed to 3 places:
+#      about 0.1 degree of rounding); "-" = my print holds no such line for that tick.
+import sys, re, math
+G = re.compile(r"^ZZP G (\d+) (\S+) seat .* toHold (\S+) turn (\S+) degrees"); O = re.compile(r"^ZZP O (\d+) (\S+) seat .* axis (\S+) (\S+) (\S+) toHold")
+T = list(range(12138, 12152)); C = ("card.11", "card.15", "card.16")
+for name, stem in (a.split("=", 1) for a in sys.argv[1:]):
+    g, ax = {}, {}
+    for l in open(stem + ".donnie.down.S12138.out.txt"):
+        m = G.match(l)
+        if m: g[(int(m.group(1)), m.group(2))] = m.group(4)
+        m = O.match(l)
+        if m: ax[(int(m.group(1)), m.group(2))] = tuple(float(m.group(i)) for i in (3, 4, 5))
+    print(f"== {name} ({stem}): G lines of these cards on these ticks {sum(1 for k in g if k[0] in T and k[1] in C)}, O lines {sum(1 for k in ax if k[0] in T and k[1] in C)}")
+    print("tick   S+ | " + " | ".join(f"{c}  W     X  " for c in C))
+    for t in T:
+        cells = []
+        for c in C:
+            w = g.get((t, c)); x = "-"
+            if (t, c) in ax and (t - 1, c) in ax:
+                a, b = ax[(t, c)], ax[(t - 1, c)]; d = max(-1.0, min(1.0, sum(p * q for p, q in zip(a, b)) / (math.hypot(*a) * math.hypot(*b)))); x = f"{math.degrees(math.acos(d)):.1f}"
+            cells.append(f"{(f'{float(w):.3f}' if w and w != 'none' else '-'):>14} {x:>5}  ")
+        print(f"{t} {t - 12138:>3} | " + " | ".join(cells))
+    for c in C:
+        ws = [(float(g[(t, c)]), t) for t in T if g.get((t, c)) not in (None, "none")]
+        if ws: print(f"   {c}: W the most {max(ws)[0]:.3f} at tick {max(ws)[1]}; the sum of W over the ticks held {sum(w for w, _ in ws):.1f}")
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")
