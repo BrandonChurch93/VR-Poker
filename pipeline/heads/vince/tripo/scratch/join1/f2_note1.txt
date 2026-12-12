@@ -1,0 +1,16 @@
+f2_note1.txt -- a dated note beside f2_words.txt (ba0ac873) and f2_px.print.txt (b2266c0e); neither is written again. Written after
+3:26 PM MT, Dec 12 (clock read 3:26:47 PM). The film file, 9,989,532 B (spare 10,468 B), is not concerned.
+
+(1) K3 AS WORDED IS NOT HELD. The command that ran the tool deleted its copy (/dev/shm/join1/f2copy is gone, MEASURED by ls) and then
+    counted files named F2.png or "*R4 F2*" under /dev/shm and /tmp: 2, not 0. Both are of Dec 9, 14:09 UTC, 5,576,583 B each, under
+    /tmp/vh/game/references/approved/ and /tmp/vh/game/references/drafts/round-4/: an older tree in /tmp, not made by this read. Whose
+    they are is UNKNOWN to my papers. They are left where they lie; nothing is freed or deleted by me.
+(2) THE MAIN RULE'S OPENING IS NOT SHOWN TO BE THE MOUTH'S OPENING. By the main rule the opening is 25,826 px of the box's 64,200,
+    columns 48 to 299 and rows 19 to 213 of a box 300 by 214, and it touches the box's edge: the TOOTH class at 0.30 took in px out to
+    the edge. My words did not foresee this; G1 to G3 read HELD by their numbers and tell nothing of it.
+(3) WHAT THE PRINT GIVES, as numbers: under 32 at 480 px: 33 by the main rule; 0, 33, 238 and 18 by the four sensitivity rows. The row
+    at TOOTH 0.25 alone gives an opening that does not touch the edge (4,337 px, columns 48 to 227, rows 60 to 116; 2,363 of them under
+    32 at the sheet's size) and reads 238 of 471 px at 480 px. The line written before the number therefore reads: NOT TOLD by this rule.
+    Free of any rule for the opening: the whole box holds 2,667 px under luma 32 at the sheet's size (2,532 in the main rule's opening
+    and 135 outside it).
+(4) No second run with another rule is made (f2_words.txt's own line). Which tier stands nearer F2 stays NOT TOLD.
