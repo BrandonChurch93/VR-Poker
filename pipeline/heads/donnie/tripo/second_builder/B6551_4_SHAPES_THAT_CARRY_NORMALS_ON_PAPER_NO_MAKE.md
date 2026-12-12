@@ -6634,3 +6634,42 @@ on_and_no_viseme_film_ecafd11e_against_scratch_13409779_join_
   15 or more, 6,038 further-off point-frames.
 - FR2 (a GUESS): the mouthFrown pair stands in each of the ten.
 - FR3 (a GUESS): the first of the ten holds 60 or more further off.
+
+### Read FR, run 10:18 to 10:25 PM MT, written 10:26 PM MT
+
+MEASURED by my new reader (7a7712444, committed before the run);
+record b6437/b6776_the_ten_frames_with_most_further_off_of_those_
+with_the_smile_on_and_no_viseme_film_ecafd11e_against_scratch_
+13409779_join_0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. No head file made, no draw. Read against his
+records in this: none names the scratch.
+
+- FR1 HELD (a CHECK): 2,768 frames, 230 with 15 or more, 6,038.
+- FR2 HELD (a GUESS): the mouthFrown pair stands in each of the ten.
+- FR3 FELL (a GUESS): the first of the ten holds 40 further off,
+  not 60 or more.
+- All ten are frames of ONE line file, E1.08 (frames 19, 25, 37,
+  50, 36, 41, 51, 55, 58, 62); each holds 38 to 40 further off.
+- The first, E1.08 frame 19: 799 moved; over 10 on ecafd11e 487, on
+  the scratch 143; 40 further off. Its bytes: jawOpen 173 (before
+  the jaw's scale 0.62), mouthSmileLeft and Right 135, mouthFrown
+  Left and Right 51, cheekSquintLeft and Right 176, browInnerUp
+  114, browOuterUpLeft and Right 101, eyeSquintLeft and Right 34,
+  eyeWideLeft and Right 15.
+- Why: NOT READ.
+- Tally: 447 cells, 107 not held, 4 not judged.
+
+### Forecast LT, written 10:26 PM MT before three runs by sum
+
+My reader by sum (not changed) on film ecafd11e, TIER film, NOT
+FITTED; the face is E1.08 frame 19 as that record holds it (each
+byte over 255; jawOpen times 0.62). NO head file is made. Outs:
+b6437/b6776_by_sum_e1_08_frame_19_rows_none.json, ..._rows_on_the_
+nine.json, ..._rows_on_the_nine_and_the_frown_pair.json.
+
+- LT1 (a CHECK against the FR record): rows none reads 799 moved in
+  the box and 487 over 10.
+- LT2 (a CHECK against the FR record, the scratch's count): rows on
+  the nine shapes of the scratch reads 143 over 10.
+- LT3 (a GUESS): rows on the nine and the frown pair reads under
+  143 over 10.
