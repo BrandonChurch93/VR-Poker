@@ -6531,3 +6531,23 @@ minus_45_to_minus_20.json, ..._x_minus_20_to_20.json, ..._x_20_to_45
   parts sum to 799 points moved and 451 over 20 degrees.
 - LG2 (a GUESS): in each part ecafd11e's mean stands above the
   scratch's (14.18, 9.09, 11.65).
+
+### Read LG, run 10:11 PM MT, written 10:11 PM MT
+
+MEASURED by HIS reader shape_normals.py (not changed) on film
+ecafd11e at his laugh's peak; records b6437/b6776_film_ecafd11e_his_
+reader_shape_normals_at_his_laughs_peak_x_minus_45_to_minus_20.json,
+..._x_minus_20_to_20.json and ..._x_20_to_45.json. Heads read back:
+ecafd11e, 0ede6f9a, scratch 13409779. No draw; nothing made. Read
+against his records in this: the reader is his.
+
+| part by x, mm | moved | film ecafd11e: over 20; mean; largest | scratch NOT FITTED (read LE): over 20; mean; largest |
+|---|---|---|---|
+| -45 to -20 (his right end) | 256 | 152; 32.46; 137.7 | 42; 14.18; 96.6 |
+| -20 to 20 (the middle) | 294 | 153; 24.26; 77.5 | 41; 9.09; 58.7 |
+| 20 to 45 (his left end) | 249 | 146; 26.62; 123.1 | 27; 11.65; 89.2 |
+
+- LG1 HELD (a CHECK): the parts sum to 799 moved and 451 over 20.
+- LG2 HELD (a GUESS): in each part ecafd11e's mean stands above the
+  scratch's.
+- Tally: 441 cells, 106 not held, 4 not judged.

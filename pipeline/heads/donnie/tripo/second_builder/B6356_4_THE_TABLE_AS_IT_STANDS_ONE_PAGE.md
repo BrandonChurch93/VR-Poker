@@ -1403,6 +1403,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   on the scratch NOT FITTED (bar 5). The Dec 9 list of rows the
   shape normals "could bear on" was a STATED forecast, never read.
 
+127. Added 10:11 PM MT: the same three parts on film ecafd11e by HIS
+  reader (records b6437/b6776_film_ecafd11e_his_reader_shape_
+  normals_at_his_laughs_peak_x_*.json). LG1, LG2 held. Means,
+  ecafd11e then the scratch NOT FITTED: his right end 32.46, 14.18;
+  the middle 24.26, 9.09; his left end 26.62, 11.65. Bar 5. Nothing
+  MET.
+- Tally: 441 cells, 106 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
