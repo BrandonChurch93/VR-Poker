@@ -3028,3 +3028,67 @@ pad points of 45.12): the wrist at px (255, 331) and (252, 322), the listed pad 
 374. Box x 180 to 420, y 260 to 420 (240 x 160 px), each px made 3 x 3 with no filter: 720 x 480 px. The same
 box on both. If the hand is not whole in the box I say so and cut again; that takes no start.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.17 (B7069 (3) to (8)): READING. Three starts made; the top up from the seat, film, 1,280 x 720
+RED FIRST, by its line and number: forecast line (c), second part, "within 2 MB of 1,842 after each", read 1,850 MB
+after each of the three starts, 8 MB more free. Before each start the print reads 1,850 MB too (0 MB taken by any
+start); with my paper branch checked out / read 1,842 MB before the first start and after the third. No cause
+named. I did not stop at it after start 1; starts 2 and 3 were made. That is mine to own.
+STARTS (MEASURED, prints t.8e8ca908.out.txt, d.8e8ca908.out.txt, d.6f4e741c.out.txt):
+1. take on 8e8ca908036448ffc1877808f837329d4234992b: exit 0, 1 passed, 11.02 s (bound 25); tick 28,632, Vince
+   "top up" since 28,624; take 114,436 bytes, sha256 6abc0d45abeb9cf5f33dfea0814aefa6e015264e1ca4354d2cba9b5304b480ce.
+2. draw on 8e8ca908, changes 0: exit 0, 103.70 s (bound 114; drawn in 90.06 s), film, 1,280 x 720, 16 samples.
+3. draw on 6f4e741c83df2d6e27dd3dccda3d0767a63099f7, changes 0, the same take's bytes under a second name (same
+   sha256): exit 0, 91.338 s (bound 114; drawn in 78.74 s), film, 1,280 x 720, 16 samples.
+FORECAST: (a) HELD. (b) HELD. (c) first part HELD (/ least 1,839 and 1,843 MB against 1,760), third part HELD
+(the copy out/work/site 4,824 kB at the most on each draw, 0 after), second part FELL as above. (d) HELD. (e) HELD.
+(4) THE HOOK (MEASURED): the page draws Vince's bone hand_R at (-665.6, 839.4, 84.3) mm on 8e8ca908 and at
+(-665.6, 855.6, 84.3) mm on 6f4e741c; my probe's (45.12, 45.14) are the same to the print's 0.1 mm: difference
+0.0 mm on each. The two draws differ by 16.2 mm in height at that bone, the probe's +16.2 mm of step 2.
+THE PICTURES (MEASURED, b7069_px.py, two counts by two libraries, the same): 37,039 of 921,600 px differ between
+the two PNGs as drawn, x 0 to 373, y 211 to 462; 14,534 by over 8 of 255; the most 227. In the cut's box
+13,045 of 38,400 px differ; 23,994 outside it. By the camera file the bone hand_R lies at px (254.4, 331.0) and
+(251.2, 322.3), against (255, 331) and (252, 322) by sum before the draws. I looked at both cuts: Vince's right
+hand is whole in the box on each; his other hand is cut by the box's top edge. I call no look.
+ON stills/table_builder_twenty, commit 5dbd8d4aa54dc93215d748545ae08daa03c29dce (over 38177ca4), JPEG quality 90,
+a .record.json beside each naming the full commit with changes 0:
+- b7069.topup/pay.tick28632.8e8ca908.film.jpg, 217,273 bytes, sha256 4e45777a178febddb5079176a7c923c1850420682ebf337506388deb2fcd9e40
+- b7069.topup/pay.tick28632.8e8ca908.film.x180y260.3x.jpg, 56,853 bytes, sha256 5694813cb7b007ea1b0d2f628ac4b7c8794969edab934fefe41405dca7491b69
+- b7069.topup/pay.tick28632.6f4e741c.film.jpg, 217,566 bytes, sha256 429d468fc61e52bfe28fecc582fd6e45b9f6f67919ab6b7df963ba25319a5663
+- b7069.topup/pay.tick28632.6f4e741c.film.x180y260.3x.jpg, 56,825 bytes, sha256 b4130851900456b0df4da421f46d355c7cf91a0faead1e4e8c2ac1d8510cc966
+Beside them b7069.topup.facts (records of the PNGs, camera files, the take twice, three prints) and
+b7069.topup.tools (six files). The whole stills hold three heads; the cuts hold none. None is on a code branch.
+The PNGs as drawn (1,675,623 and 1,676,317 bytes; sha256 640ee80b... and 23c72ce9...) stay under /dev/shm/b7059.
+(7) MY OLD DRAWS, on paper, no start, nothing taken out (MEASURED, du -sm and newest file's date, UTC):
+/home/user/see 4,191 MB, 11,100 files: hand 2,824 MB (7,785 files, Dec 10 18:34); rest 540 (112, Dec 10 17:29);
+  loose files 273 (189, Dec 10 06:46 to 07:24; 43 PNG 269 MB); strip 181 (585, Dec 10 11:32); fan 166 (1,477,
+  Dec 10 08:54); b6318 86 (66, Dec 11 17:09); scan 50 (369, Dec 10 06:52); b6121 29 (50, Dec 11 12:10); join 25
+  (10, Dec 10 14:36); b5949 5; out 4; b5880w 4; b6421 2; b6080 2; b6019 2; and b5897, b6012, b6039, b6108, b6193,
+  b6209, b6219, b6247, b6254, b6273, b6302, b6332, b6397, b6451 at 1 MB or under each (Dec 10 16:42 to Dec 11 20:10).
+/home/user/pay 225 MB, 145 files: loose 220 MB (143 files, Dec 12 05:16 to 05:25; 34 rough PNGs with take,
+  record and camera file each, 4 logs); out 4 MB (2 files, Dec 12 05:26).
+/home/user/strip 362 MB, 175 files: loose 244 MB (104, Dec 9 19:47 to Dec 10 03:07); first 51 (25, Dec 10 02:31);
+  second 51 (25, Dec 10 02:33); out 17 (21, Dec 10 03:08).
+WHAT STILL POINTS THERE (MEASURED, git grep over all 1,255 files of the stills commit 5dbd8d4a, by first folder,
+lines): see/hand 1,468; see/strip 171; pay's loose files 103 and the folder alone 6; see/scan 92; see's loose
+files 78 and the folder alone 5; strip's loose files 105 (names pothand 66, turn 39) and the folder alone 10;
+see/b6318 37; see/rest 35; b5897 5; b6451, b6332, b6254, b6121,
+b5880w 4 each; b6273, b6247 3 each; fan, b6421, b6397, b6302, b6219, b6209, b6193, b6108, b6080, b5949 1 each.
+No line of the stills commit names see/join, see/out, see/b6012, see/b6019, see/b6039, pay/out, strip/first,
+strip/second or strip/out. These lines are path names in records, prints and tools; the strips, sheets and
+prints they stand beside are themselves in the commits. My paper branch names the three folders on two lines
+(45.15, the sizes) and no file under them. NOT READ: the papers of other branches, and whether any delivered
+sheet outside my stills branch names a path there.
+(8) BESIDE, BY FILE (my reader padrow3.py, my papers 45.12 and 45.14; no start), for the men's builder's guard,
+Vince's top up on 8e8ca908 on film, 450 pad points a tick:
+- 7, 122 and 48 of 450, on 12 ticks 28,628 to 28,639 (steps 1, 2, 3; 15.2 mm at the deepest): points inside the
+  600 mm edge and under the table's top taken FLAT by place, 740.0 mm inside 517 mm and 752.0 mm from 517 to
+  600 mm. "122 of 450 on 12 steps" is step 2's count; the 12 are ticks, 4 a step.
+- 0, 118 and 14, on 8 ticks 28,632 to 28,639 (steps 2 and 3; 15.1 and 6.6 mm): points under the rail's DRAWN
+  face, the topmost face of the built table's mesh on the point's plumb line.
+They differ because the drawn rail is rounded and lies under 752.0 mm away from its crest: 7 of 7, 4 of 122 and
+34 of 48 points are under the flat top and over the drawn face. Both stand, each for its own count; neither
+takes the other's place. Which of them is the like of a count in his reach.ts I have NOT READ today; STATED by
+my own earlier paper only.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed; no limit
+moved; nothing sent to the men's builder or the joiner. tests/zz_paytake.test.ts taken out after start 1.

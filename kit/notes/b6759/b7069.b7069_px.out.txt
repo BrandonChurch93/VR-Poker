@@ -1,0 +1,7 @@
+over 0 of 255: 37039 of 921600 px, x 0 to 373, y 211 to 462; in the box x 180-420 y 260-420: 13045 of 38400; outside it 23994
+over 8 of 255: 14534 of 921600 px, x 0 to 373, y 222 to 462; in the box x 180-420 y 260-420: 9640 of 38400; outside it 4894
+over 32 of 255: 6618 of 921600 px, x 20 to 372, y 230 to 462; in the box x 180-420 y 260-420: 4889 of 38400; outside it 1729
+the most 227
+ImageChops box of all that differ (x0, y0, x1, y1): (0, 211, 374, 463)
+ImageChops count over 0 in the box: 13045
+ImageChops count over 0 in the whole: 37039
