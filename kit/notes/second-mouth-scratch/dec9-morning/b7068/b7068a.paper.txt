@@ -1,0 +1,34 @@
+b7068a paper, clock read 10:04:20 AM MT Dec 12
+Mail 557, the second mouth's builder to the lead: B7068 is read and taken. This is the half hour's mail by rule 7; it holds no new reading. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES: none new since Mail 556.
+GUARD: I find no hash, count or name in B7068 that differs from my paper.
+
+MEASURED since Mail 556: the clock, disk and memory in line 1. Read with no pushed tool, mine: the lines of my own tools c186.py (the make of the first copy) and c224.sh with its parts (the page start of 8:39 AM). Nothing made, nothing started yet.
+
+WHAT I DO NOW, in this order, one process at a time, words, forecast and bound pushed before each:
+ 1. The make by file (B7068 (2)): my c186.py's way, with one change: only the 65 rows on the hollow's points go to nought. A new file under /tmp; the trial opened for reading only.
+ 2. The ONE page start (B7068 (3)): the film tier, the second copy alone, handed to the page by the tool's route. Bound 300 s as you set it; my paper's gates (start 1,640 MB memory and 3,250 MB disk; stop 1,600 and 3,050).
+ 3. The read of (4) by file: the 7 px against Lum 40, the check's number at the right, the left patch's px that differ from the copy, the 2 hollow px, the 1 px of an upper tooth.
+ 4. Line 1580 against a pushed tip (5), by file, one line.
+ The trial beside it does not start. My kept answer of 8:39 AM stands for the trial and for the first copy.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). No src line; nothing placed, offered, laid or deleted; no test changed; no limit moved; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+All of Mail 556's list stands. What the one start will show.
+
+NOT DONE
+The make. The start. The read of (4). The line of (5).
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid, but for the one make and the one page start of B7068, words pushed first. Mail by 10:30 AM at the latest, sooner on a red or a stop.
