@@ -8249,3 +8249,21 @@ the mean is over the 22,957,527 moved point-frames:
   by sum. It is no fit, no file, no offer; the JSON words of new
   accessors are not summed in its 81,970 B. Nothing MET.
 - Tally: 529 cells, 122 not held, 5 not judged.
+
+### Forecast ML, written 12:26 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+further_off_point_frames_on_low_triangles_by_sum_for_two_sets_of_
+rows_over_every_frame.py (a17b06345), not changed, --under 0.05;
+run script /dev/shm/s1/ml.sh. NO head file made, no draw. First
+set: the scratch's nine. Second set: read MK's 13.
+
+- ML1 (a CHECK against my record b6437/b6776_further_off_point_
+  frames_on_low_triangles_by_sum_the_nine_against_a_row_on_every_
+  shape_film_ecafd11e_join_0743e0b4e.json): the nine hold 147,399
+  further-off point-frames, 94,814 of them on low points.
+- ML2 (a GUESS): the 13 hold more further-off point-frames than
+  the nine's 147,399.
+- ML3 (a GUESS): the 13 hold fewer than every shape's 351,693.
+No cause supposed.
