@@ -15849,3 +15849,72 @@ The laugh is seen from his side: its widths are not compared
 with a front view; that is a limit, said before the read.
 No head file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7243: Donnie at the seat beside his approved face: the read, written 3:26 PM MT Dec 12: item 275
+B7243, the read. By file from stills held; no start.
+MISSES FIRST.
+(a) AT REST: NOT DONE. No still is held on the page's pair at
+the seat's own view with Donnie at rest. The nearest held is
+a Dec 10 TRIAL rough head 0ede6f9a at 1280x720 from a camera
+aimed at him: shown under that name, not measured.
+(b) No spoken face is approved: the spoken moment stands
+beside the approved REST view.
+(c) The laugh is seen from his side; the approved laugh is a
+front view. Widths there are not compared.
+(d) The tool was changed AFTER the rule was pushed (3c928b50
+to 989513da): its kind run broke at the pupils, so kinds
+skin, mean and deep were added. The cheek's red is read as
+deep red (R-G of 60 or more and G under 0.6 of the same
+picture's forehead's mean G), set after I saw that a plain
+R-G bound caught the whole face in the room's warm light.
+(e) The line under the jaw was not among the rule's parts; I
+added it after looking at a cut of 4 times.
+(f) Two forecasts fell: G2 and G3.
+THE READS (b7243_reads.driver.py acf030df, parsed once by
+py_compile; record b7243_donnie_at_the_seat_beside_his_
+approved_face.reads.json a95fd7c5; F3 0fdc9fa0):
+s, pupils' row to the moustache's upper edge: approved rest
+104.1 rows; spoken tick 71 52.4, s 0.503; tick 100 s 0.501;
+laugh tick 21659 52.4 over 99.7, s 0.526.
+THE DEPARTURES A PLAYER WOULD SEE, worst first:
+1. HIS FACE IS DRAWN WIDE. Spoken, tick 71, columns 1603 to
+1861 at rows 326 to 336: 259 px across the cheeks against
+177.7 at the same size: +81.3 px (tick 100 +82.0). Pupil to
+pupil 119.6 against 76.9: +42.7 px (+43.6). Moustache 159
+against 95.6: +63.4 px. It is the FRAME'S, not the head's:
+he sits 45.8 degrees off the frame's middle, where a flat
+frame of 70 degrees draws 2.058 times larger along its line
+from the middle and 1.435 across. The same still turned by
+file to face him (yaw 44.77, pitch -10.94; b2a7c3de): cheeks
+138 against 116.0, +22.0 px (tick 100 +20.0); pupils +9.5;
+moustache +18.6. Whether what is left is his smile, his turn
+of about a quarter or the head: NOT READ.
+2. DEEP RED ON THE CHEEK at the frame's right, spoken, box
+1745,1870,325,400: 3,142 px (tick 100 3,417); it fills the
+box, 126 by 76. The approved rest face at the same size:
+152 px. The other cheek 740 against 4. At the laugh, near
+cheek, 247 against 304 and 422: no departure there. Texture
+or the room's light: NOT READ.
+3. A DARK LINE UNDER THE JAW, Lum under 120: at the laugh
+columns 1645 to 1720, rows 462 to 488, 76 px wide (it fills
+my box), 11.0 thick, 835 px; spoken tick 71 columns 1647 to
+1716, 70 px wide, 776 px; tick 100 792 px. The approved face
+shows none there (by eye; its collar is dark, so no sum).
+UNDER 20 PX, not named: the iris's dark 9.0 rows tall
+against 12.3 (-3.3); the moustache's thickness +4.1; at the
+laugh the iris -4.7.
+THE FORECAST: G1 HELD (+81.3, +82.0). G2 FELL (+22.0,
++20.0). G3 FELL (parts 2 and 3; the moustache's width goes
+with 1). G4 HELD: the reads took 10.5 s in one run; root
+2,219 MB before and after.
+THE SHEETS, under /dev/shm/s1/b7243, NOT committed (they hold
+the approved picture's px): B7243_A_spoken_E3.04_t71.png
+6353de59, B7243_B_laugh_F1.33_t21659.png 9fe63890,
+B7243_C_rest_NOT_HELD_nearest_only.png eb868ec8.
+THE RECIPE for the clerk: left picture the still's box at 1
+to 1 (spoken 1520,110,1920,510; laugh 1500,120,1920,540);
+right picture F3's box 300,0,900,760 (rest) or 1500,0,2100,
+760 (laugh) brought to s, the pupils' rows level.
+Not NONE SEEN: three are named. Nothing placed, offered or
+laid. No head file, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

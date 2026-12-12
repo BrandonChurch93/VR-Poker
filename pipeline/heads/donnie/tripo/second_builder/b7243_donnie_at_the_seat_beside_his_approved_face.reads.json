@@ -1,0 +1,548 @@
+{
+ "what": "B7243: Donnie at the seat beside his approved face; reads by sums",
+ "tool": {
+  "file": "face_extents_px.tool.py",
+  "sha256_8": "989513da"
+ },
+ "approved": {
+  "file": "references/approved/VR Poker - R4 F3 - 2400x1792.png",
+  "sha256_8": "0fdc9fa0",
+  "viewBoxes": {
+   "rest": [
+    300,
+    0,
+    900,
+    760
+   ],
+   "laugh": [
+    1500,
+    0,
+    2100,
+    760
+   ]
+  }
+ },
+ "approvedRest": {
+  "pupilLeftInThePicture": [
+   520.7,
+   359.7
+  ],
+  "irisDarkTall": 24.5,
+  "irisDarkWide": 29.5,
+  "pupilRightInThePicture": [
+   673.4,
+   360.0
+  ],
+  "pupilToPupil": 152.7,
+  "pupilsRow": 359.9,
+  "moustacheUpperEdgeUnderTheNoseRow": 464,
+  "rowsPupilsToMoustache": 104.1,
+  "faceAtTheCheekRow": {
+   "from": 421,
+   "to": 773,
+   "long": 353
+  },
+  "moustacheWide": 190,
+  "moustacheMeanThick": 26.7,
+  "foreheadMeanG": 177.1,
+  "deepRedBoundG": 106.3,
+  "deepRedPx": [
+   15,
+   601
+  ],
+  "deepRedBoxes": [
+   [
+    420,
+    560,
+    390,
+    500
+   ],
+   [
+    640,
+    780,
+    390,
+    500
+   ]
+  ]
+ },
+ "approvedLaugh": {
+  "pupilLeftInThePicture": [
+   1724.6,
+   355.7
+  ],
+  "irisDarkTall": 16.5,
+  "irisDarkWide": 31.5,
+  "pupilRightInThePicture": [
+   1873.5,
+   354.9
+  ],
+  "pupilToPupil": 148.9,
+  "pupilsRow": 355.3,
+  "moustacheUpperEdgeUnderTheNoseRow": 455,
+  "rowsPupilsToMoustache": 99.7,
+  "foreheadMeanG": 178.9,
+  "deepRedBoundG": 107.3,
+  "deepRedPx": [
+   1100,
+   1527
+  ],
+  "deepRedBoxes": [
+   [
+    1620,
+    1760,
+    390,
+    500
+   ],
+   [
+    1840,
+    1980,
+    390,
+    500
+   ]
+  ]
+ },
+ "spokenDrawn_t71": {
+  "pupilLeftInThePicture": [
+   1664.1,
+   319.2
+  ],
+  "irisDarkTall": 9.0,
+  "irisDarkWide": 22.5,
+  "pupilRightInThePicture": [
+   1783.5,
+   312.1
+  ],
+  "pupilToPupil": 119.6,
+  "pupilsRow": 315.6,
+  "moustacheUpperEdgeUnderTheNoseRow": 368,
+  "rowsPupilsToMoustache": 52.4,
+  "faceAtTheCheekRow": {
+   "from": 1603,
+   "to": 1861,
+   "long": 259
+  },
+  "moustacheWide": 159,
+  "moustacheMeanThick": 17.5,
+  "foreheadMeanG": 144.8,
+  "deepRedBoundG": 86.9,
+  "deepRedPx": [
+   740,
+   3142
+  ],
+  "deepRedBoxes": [
+   [
+    1590,
+    1700,
+    325,
+    400
+   ],
+   [
+    1745,
+    1870,
+    325,
+    400
+   ]
+  ],
+  "lineUnderTheJaw": {
+   "box": [
+    1640,
+    1716,
+    458,
+    488
+   ],
+   "lumUnder": 120,
+   "px": 776,
+   "wide": 70,
+   "meanThick": 11.1,
+   "boxAbout": [
+    1647,
+    1716,
+    465,
+    483
+   ]
+  }
+ },
+ "spokenTurnedToFaceHim_t71": {
+  "pupilLeftInThePicture": [
+   288.5,
+   306.3
+  ],
+  "irisDarkTall": 6.5,
+  "irisDarkWide": 10.5,
+  "pupilRightInThePicture": [
+   347.8,
+   313.3
+  ],
+  "pupilToPupil": 59.7,
+  "pupilsRow": 309.8,
+  "moustacheUpperEdgeUnderTheNoseRow": 344,
+  "rowsPupilsToMoustache": 34.2,
+  "faceAtTheCheekRow": {
+   "from": 245,
+   "to": 382,
+   "long": 138
+  },
+  "moustacheWide": 81,
+  "moustacheMeanThick": 12.1,
+  "foreheadMeanG": 167.8,
+  "deepRedBoundG": 100.7,
+  "deepRedPx": [
+   198,
+   1055
+  ],
+  "deepRedBoxes": [
+   [
+    245,
+    300,
+    315,
+    360
+   ],
+   [
+    335,
+    385,
+    315,
+    360
+   ]
+  ]
+ },
+ "spokenDrawn_t100": {
+  "pupilLeftInThePicture": [
+   1663.7,
+   318.4
+  ],
+  "irisDarkTall": 9.5,
+  "irisDarkWide": 23.0,
+  "pupilRightInThePicture": [
+   1783.7,
+   311.2
+  ],
+  "pupilToPupil": 120.2,
+  "pupilsRow": 314.8,
+  "moustacheUpperEdgeUnderTheNoseRow": 367,
+  "rowsPupilsToMoustache": 52.2,
+  "faceAtTheCheekRow": {
+   "from": 1603,
+   "to": 1861,
+   "long": 259
+  },
+  "moustacheWide": 155,
+  "moustacheMeanThick": 18.2,
+  "foreheadMeanG": 146.8,
+  "deepRedBoundG": 88.1,
+  "deepRedPx": [
+   762,
+   3417
+  ],
+  "deepRedBoxes": [
+   [
+    1590,
+    1700,
+    325,
+    400
+   ],
+   [
+    1745,
+    1870,
+    325,
+    400
+   ]
+  ],
+  "lineUnderTheJaw": {
+   "box": [
+    1640,
+    1716,
+    458,
+    488
+   ],
+   "lumUnder": 120,
+   "px": 792,
+   "wide": 70,
+   "meanThick": 11.3,
+   "boxAbout": [
+    1647,
+    1716,
+    464,
+    482
+   ]
+  }
+ },
+ "spokenTurnedToFaceHim_t100": {
+  "pupilLeftInThePicture": [
+   288.1,
+   305.8
+  ],
+  "irisDarkTall": 6.0,
+  "irisDarkWide": 11.0,
+  "pupilRightInThePicture": [
+   347.7,
+   312.6
+  ],
+  "pupilToPupil": 60.0,
+  "pupilsRow": 309.2,
+  "moustacheUpperEdgeUnderTheNoseRow": 344,
+  "rowsPupilsToMoustache": 34.8,
+  "faceAtTheCheekRow": {
+   "from": 245,
+   "to": 382,
+   "long": 138
+  },
+  "moustacheWide": 79,
+  "moustacheMeanThick": 12.6,
+  "foreheadMeanG": 165.1,
+  "deepRedBoundG": 99.1,
+  "deepRedPx": [
+   194,
+   1064
+  ],
+  "deepRedBoxes": [
+   [
+    245,
+    300,
+    315,
+    360
+   ],
+   [
+    335,
+    385,
+    315,
+    360
+   ]
+  ]
+ },
+ "laughDrawn_t21659": {
+  "pupilLeftInThePicture": [
+   1675.9,
+   317.6
+  ],
+  "irisDarkTall": 4,
+  "irisDarkWide": 9,
+  "pupilsRow": 317.6,
+  "moustacheUpperEdgeUnderTheNoseRow": 370,
+  "rowsPupilsToMoustache": 52.4,
+  "foreheadMeanG": 104.2,
+  "deepRedBoundG": 62.5,
+  "deepRedPx": [
+   247,
+   null
+  ],
+  "deepRedBoxes": [
+   [
+    1640,
+    1820,
+    300,
+    380
+   ],
+   null
+  ],
+  "lineUnderTheJaw": {
+   "box": [
+    1645,
+    1720,
+    462,
+    492
+   ],
+   "lumUnder": 120,
+   "px": 835,
+   "wide": 76,
+   "meanThick": 11.0,
+   "boxAbout": [
+    1645,
+    1720,
+    462,
+    488
+   ]
+  }
+ },
+ "departures": {
+  "spokenDrawn_t71_vs_rest": {
+   "s": 0.503,
+   "pupilToPupil": {
+    "still": 119.6,
+    "approvedAtS": 76.9,
+    "stillLessApproved": 42.7
+   },
+   "faceAtTheCheekRow": {
+    "still": 259,
+    "approvedAtS": 177.7,
+    "stillLessApproved": 81.3
+   },
+   "moustacheWide": {
+    "still": 159,
+    "approvedAtS": 95.6,
+    "stillLessApproved": 63.4
+   },
+   "moustacheMeanThick": {
+    "still": 17.5,
+    "approvedAtS": 13.4,
+    "stillLessApproved": 4.1
+   },
+   "irisDarkTall": {
+    "still": 9.0,
+    "approvedAtS": 12.3,
+    "stillLessApproved": -3.3
+   },
+   "irisDarkWide": {
+    "still": 22.5,
+    "approvedAtS": 14.8,
+    "stillLessApproved": 7.7
+   },
+   "deepRedPx": {
+    "still": [
+     740,
+     3142
+    ],
+    "approvedAtS": [
+     4,
+     152
+    ]
+   }
+  },
+  "spokenTurned_t71_vs_rest": {
+   "s": 0.329,
+   "pupilToPupil": {
+    "still": 59.7,
+    "approvedAtS": 50.2,
+    "stillLessApproved": 9.5
+   },
+   "faceAtTheCheekRow": {
+    "still": 138,
+    "approvedAtS": 116.0,
+    "stillLessApproved": 22.0
+   },
+   "moustacheWide": {
+    "still": 81,
+    "approvedAtS": 62.4,
+    "stillLessApproved": 18.6
+   },
+   "moustacheMeanThick": {
+    "still": 12.1,
+    "approvedAtS": 8.8,
+    "stillLessApproved": 3.3
+   },
+   "irisDarkTall": {
+    "still": 6.5,
+    "approvedAtS": 8.0,
+    "stillLessApproved": -1.5
+   },
+   "irisDarkWide": {
+    "still": 10.5,
+    "approvedAtS": 9.7,
+    "stillLessApproved": 0.8
+   },
+   "deepRedPx": {
+    "still": [
+     198,
+     1055
+    ],
+    "approvedAtS": [
+     2,
+     65
+    ]
+   }
+  },
+  "spokenDrawn_t100_vs_rest": {
+   "s": 0.501,
+   "pupilToPupil": {
+    "still": 120.2,
+    "approvedAtS": 76.6,
+    "stillLessApproved": 43.6
+   },
+   "faceAtTheCheekRow": {
+    "still": 259,
+    "approvedAtS": 177.0,
+    "stillLessApproved": 82.0
+   },
+   "moustacheWide": {
+    "still": 155,
+    "approvedAtS": 95.3,
+    "stillLessApproved": 59.7
+   },
+   "moustacheMeanThick": {
+    "still": 18.2,
+    "approvedAtS": 13.4,
+    "stillLessApproved": 4.8
+   },
+   "irisDarkTall": {
+    "still": 9.5,
+    "approvedAtS": 12.3,
+    "stillLessApproved": -2.8
+   },
+   "irisDarkWide": {
+    "still": 23.0,
+    "approvedAtS": 14.8,
+    "stillLessApproved": 8.2
+   },
+   "deepRedPx": {
+    "still": [
+     762,
+     3417
+    ],
+    "approvedAtS": [
+     4,
+     151
+    ]
+   }
+  },
+  "spokenTurned_t100_vs_rest": {
+   "s": 0.334,
+   "pupilToPupil": {
+    "still": 60.0,
+    "approvedAtS": 51.0,
+    "stillLessApproved": 9.0
+   },
+   "faceAtTheCheekRow": {
+    "still": 138,
+    "approvedAtS": 118.0,
+    "stillLessApproved": 20.0
+   },
+   "moustacheWide": {
+    "still": 79,
+    "approvedAtS": 63.5,
+    "stillLessApproved": 15.5
+   },
+   "moustacheMeanThick": {
+    "still": 12.6,
+    "approvedAtS": 8.9,
+    "stillLessApproved": 3.7
+   },
+   "irisDarkTall": {
+    "still": 6.0,
+    "approvedAtS": 8.2,
+    "stillLessApproved": -2.2
+   },
+   "irisDarkWide": {
+    "still": 11.0,
+    "approvedAtS": 9.9,
+    "stillLessApproved": 1.1
+   },
+   "deepRedPx": {
+    "still": [
+     194,
+     1064
+    ],
+    "approvedAtS": [
+     2,
+     67
+    ]
+   }
+  },
+  "laughDrawn_t21659_vs_laugh": {
+   "s": 0.526,
+   "irisDarkTall": {
+    "still": 4,
+    "approvedAtS": 8.7,
+    "stillLessApproved": -4.7
+   },
+   "deepRedPx": {
+    "still": [
+     247,
+     null
+    ],
+    "approvedAtS": [
+     304,
+     422
+    ]
+   }
+  }
+ }
+}

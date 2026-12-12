@@ -4553,3 +4553,7 @@ Plan: find by file which stills I hold of Donnie at rest, at the laugh and at a 
 ## B7243: the rule and the forecast, before the read, 3:19 PM MT Dec 12 (B7243; item 274)
 
 Item 274 holds the rule (same size s; a departure counts at 20 px or more), the two tools (face_extents_px.tool.py 3c928b50, seat_still_reaimed.tool.py 94797760, each parsed once by py_compile), what was seen before the rule, and forecast G1 to G4. AT REST no still is held on the page's pair at the seat's own view. Next: the read (item 275), one mail.
+
+## B7243: the read; three departures named; at rest NOT HELD, 3:26 PM MT Dec 12 (B7243; item 275)
+
+Item 275. Misses: AT REST no still held on the page's pair at the seat's view (nearest: a trial head, shown not measured); no spoken face approved (rest view used); laugh seen from his side; tool changed after the rule (989513da); G2 and G3 fell. Named, worst first: (1) his face drawn wide at the spoken moment, +81.3 px across the cheeks at the same size; the FRAME'S (45.8 degrees off its middle, 2.058 times along), turned to face him +22.0; (2) deep red on the cheek at the frame's right, 3,142 px against 152; (3) a dark line under the jaw, 70 to 76 px wide. Sheets under /dev/shm/s1/b7243, NOT committed (approved px). Record b7243_donnie_at_the_seat_beside_his_approved_face.reads.json.
