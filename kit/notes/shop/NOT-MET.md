@@ -857,3 +857,15 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
   opens it); which line of the table's step lays a die on a pile; the bottle's 543.8 mm beside place66's 393.5 mm;
   what touches the thing asked for (the hands' builder's cloth read, not mine); the 30 cells of section 154; why
   glass.You stands on the quarters' turn 195; what tips Donnie's things in the left hand's 8; anything after 3 s.
+
+## Brought up to mail 465 (written 5:02 PM MT, Dec 11, 2026, by the clock)
+
+- THE 13 PLACES NOT CLEAR WHERE THE SET THING ROSE (section 176): they lie over Vince's or Donnie's banded
+  stacks; 160 of 160 risen things had pileAt over 0 at the set; the game's firstClear calls all 13 not clear.
+  Fallen forecasts: G2 (the dice's 17: underside 6.0 mm under a pileAt of 42.0 mm), G4 (7 darts at the darts' 13
+  with a pile under their middle did not rise). No fault of the shop's named from it.
+- STILL NOT READ: those two (section 177 opens them); which line of the table's step lays a thing that is not
+  flat on a pile; the bottle's 543.8 mm beside place66's 393.5 mm; what touches the thing asked for (the hands'
+  builder's cloth read, not mine); the 30 cells of section 154; why glass.You stands on the quarters' turn 195;
+  what tips Donnie's things in the left hand's 8; anything after 3 s.
+- FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
