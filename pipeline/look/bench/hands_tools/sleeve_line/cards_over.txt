@@ -1,0 +1,7 @@
+the set: 108 points; the cards' span x -0.1797 to 0.1797 m, z 0.3735 to 0.4625 m; a card's outline over the point at 59; the house card's at 0; not under a card: 32 on the player's side of the cards (z over 0.4625), 5 on the far side, 12 in the gaps between cards or beside them
+point 1 [-0.18, 0.46]: in the set True; the die taken's middle under a card False; the order's other die at [-0.156, 0.46] under a card True; the least way from the taken die's middle to a card's outline 0.3 mm
+point 2 [-0.16, 0.44]: in the set True; the die taken's middle under a card True; the order's other die at [-0.136, 0.44] under a card True; the least way from the taken die's middle to a card's outline 0.0 mm
+point 3 [0.00, 0.40]: in the set True; the die taken's middle under a card True; the order's other die at [0.024, 0.40] under a card True; the least way from the taken die's middle to a card's outline 0.0 mm
+point 4 [0.00, 0.48]: in the set True; the die taken's middle under a card False; the order's other die at [0.024, 0.48] under a card False; the least way from the taken die's middle to a card's outline 17.5 mm
+point 5 [0.16, 0.44]: in the set True; the die taken's middle under a card True; the order's other die at [0.184, 0.44] under a card False; the least way from the taken die's middle to a card's outline 0.0 mm
+point 6 [0.18, 0.46]: in the set True; the die taken's middle under a card False; the order's other die at [0.204, 0.46] under a card False; the least way from the taken die's middle to a card's outline 0.3 mm

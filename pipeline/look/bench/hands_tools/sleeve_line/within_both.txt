@@ -1,0 +1,15 @@
+bottle_rocket: within 560 mm for BOTH hands 113 points; of them CLEAR of the three for both 113; CLEAR of every standing thing (19) for both with no outline over the point 113: x -0.20 to 0.20 m, z 0.34 to 0.50 m. Within 560 mm for ONE hand or both 283; of them CLEAR of every standing thing for both hands (past or within), no outline, 260: x -0.38 to 0.32, z 0.32 to 0.50
+dice: within 560 mm for BOTH hands 108 points; of them CLEAR of the three for both 108; CLEAR of every standing thing (19) for both with no outline over the point 108: x -0.18 to 0.18 m, z 0.36 to 0.50 m. Within 560 mm for ONE hand or both 278; of them CLEAR of every standing thing for both hands (past or within), no outline, 257: x -0.38 to 0.32, z 0.32 to 0.50
+darts: within 560 mm for BOTH hands 108 points; of them CLEAR of the three for both 108; CLEAR of every standing thing (19) for both with no outline over the point 108: x -0.18 to 0.18 m, z 0.36 to 0.50 m. Within 560 mm for ONE hand or both 278; of them CLEAR of every standing thing for both hands (past or within), no outline, 257: x -0.38 to 0.32, z 0.32 to 0.50
+quarters: within 560 mm for BOTH hands 108 points; of them CLEAR of the three for both 108; CLEAR of every standing thing (19) for both with no outline over the point 108: x -0.18 to 0.18 m, z 0.36 to 0.50 m. Within 560 mm for ONE hand or both 278; of them CLEAR of every standing thing for both hands (past or within), no outline, 257: x -0.38 to 0.32, z 0.32 to 0.50
+flare: within 560 mm for BOTH hands 113 points; of them CLEAR of the three for both 113; CLEAR of every standing thing (19) for both with no outline over the point 113: x -0.20 to 0.20 m, z 0.34 to 0.50 m. Within 560 mm for ONE hand or both 283; of them CLEAR of every standing thing for both hands (past or within), no outline, 260: x -0.38 to 0.32, z 0.32 to 0.50
+the five kinds' sets of points are one set: False ; in all five: 108
+ROWS, the dice kind, within 560 mm for both hands, CLEAR of every standing thing for both, no outline:
+z 0.36: x -0.04 to 0.04 (5)
+z 0.38: x -0.08 to 0.08 (9)
+z 0.40: x -0.10 to 0.10 (11)
+z 0.42: x -0.14 to 0.14 (15)
+z 0.44: x -0.16 to 0.16 (17)
+z 0.46: x -0.18 to 0.18 (19)
+z 0.48: x -0.18 to 0.18 (19)
+z 0.50: x -0.12 to 0.12 (13)

@@ -1,0 +1,67 @@
+{
+ "about": "B6638 (3): six points of the map (the thing taken at the point; the dice order's middle 12 mm to +x of it, turn 0), held in the tool's memory alone; entries 21 to 26 are points 1 to 6 (the dice list has 20 places)",
+ "read": [
+  [
+   "dice",
+   21,
+   "both"
+  ],
+  [
+   "dice",
+   22,
+   "both"
+  ],
+  [
+   "dice",
+   23,
+   "both"
+  ],
+  [
+   "dice",
+   24,
+   "both"
+  ],
+  [
+   "dice",
+   25,
+   "both"
+  ],
+  [
+   "dice",
+   26,
+   "both"
+  ]
+ ],
+ "points": [
+  [
+   -0.168,
+   0.46,
+   0
+  ],
+  [
+   -0.148,
+   0.44,
+   0
+  ],
+  [
+   0.012,
+   0.4,
+   0
+  ],
+  [
+   0.012,
+   0.48,
+   0
+  ],
+  [
+   0.172,
+   0.44,
+   0
+  ],
+  [
+   0.192,
+   0.46,
+   0
+  ]
+ ]
+}
