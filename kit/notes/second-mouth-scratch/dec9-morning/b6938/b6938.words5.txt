@@ -1,0 +1,25 @@
+b6938.words5.txt -- the second mouth's builder, words and forecast BEFORE the two version reads of B6949 (1). Pushed first.
+THE WORD: B6949 (1) rules KEEP. ASIS is not granted: no start of mine deletes a log of npm's.
+THE TOOL: c204.sh as pushed at 017f5322, no line changed since. Two starts, one at a time, cwd /tmp/l99:
+ first:  timeout 60 bash c204.sh vitest 30 40 keep > c204.vitest.keep.out
+         which runs (cd /tmp/wtJ && npm_config_logs_max=1000 timeout -k 5 30 npx vitest --version)
+ second: timeout 60 bash c204.sh vite 30 40 keep > c204.vite.keep.out
+         which runs (cd /tmp/wtJ && npm_config_logs_max=1000 timeout -k 5 30 npx vite --version)
+ The outer 60 s is the tool's own wall for its reads before and after; the read's bound is 30 s.
+ Prints: c204.vitest.keep.out, c204.vitest.keep.full.txt, c204.vite.keep.out, c204.vite.keep.full.txt, and beside them
+ the lists of names c204.<which>.logs.before and .after, the read's own two streams, and the print of /usr/bin/time.
+
+B6949 (2), THE STOP: after each read the tool says by name which logs are gone and which are new. If one name is gone
+ after the first read, I start nothing more, the second read too, and say which name.
+
+FORECAST for each read (as Mails 528, 537 and 539 had it)
+ 2 to 10 s: 3 in 4. Disk fall under 1 MB. Memory under 300 MB for one process.
+ It prints the version: vitest 4.1.12, then vite 8.4.1: 9 in 10.
+ npm's _logs holds every name it held before and 1 new one: 9 in 10 (by file). 11 names before the first, 12 after,
+ 13 after the second.
+ _cacache comes back: 1 in 3. The run tree's status stays at 0 lines: 9 in 10. No process of npx, vitest or vite left.
+ If a read ends by its bound alone with no reading, it may go once more at 45 s (B6949 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
