@@ -6551,3 +6551,22 @@ against his records in this: the reader is his.
 - LG2 HELD (a GUESS): in each part ecafd11e's mean stands above the
   scratch's.
 - Tally: 441 cells, 106 not held, 4 not judged.
+
+### The NV record read again by a line of my own, 10:12 PM MT
+
+By a line of my own on the record b6437/b6729_shapes_in_the_frames_
+with_the_smile_on_and_no_viseme...json, NOT a committed reader; no
+run of a reader, no file made. Read against his records in this:
+none names the scratch.
+
+- The 2,768 are the sum of three cells of the WB record (smile
+  1-64, 65-128, 129-192 with viseme 0): 1,819 + 869 + 80.
+- Of them 230 hold 15 or more further off, 52 hold 1 to 14, 2,486
+  hold none.
+- Shapes whose share of the 230 stands furthest above their share
+  of the 2,486, in 100: mouthFrownLeft and Right 97.8 against 20.1;
+  eyeBlinkLeft and Right 41.3 against 0.3; jawOpen 95.7 against
+  62.3 (mean byte where on 42.3 against 17.9); mouthFunnel 13.9
+  against 0.0.
+- The smile pair and browInnerUp stand in every frame of both.
+- Why: NOT READ. No cause supposed.
