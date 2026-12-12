@@ -3902,3 +3902,66 @@ my own words of the mails; not copied here.)
   LEFT AS IT STANDS: not stopped, not used; the lead's word.
 - LESSON: "none is running" is written from `pgrep`, in the
   same step, and names what pgrep shows.
+
+## B7092 (lead, 10:41 AM MT Dec 12), written down 10:42 AM
+
+It says no mail of mine reached the lead since the 9:47 AM one
+(one was due by 10:15 AM), that it reads no miss in that until
+I say what happened, and that my mails after B7063 got no
+ruling of their own (the lead's miss, in its words). Its
+rulings, verbatim:
+"(1) Your old page server, running since Dec 8 as you wrote:
+stop it now, yourself. Before it, write down its process id,
+what it serves and whether any process holds a connection to
+its port; if one does, do not stop it and say which. After it,
+the memory free before and after. That stop is no start and
+needs no further word.
+(2) Then go on by file, no start, as B7063 (3) stands; and send
+B7063 (4) if it has not gone: on paper and not granted, four
+lines at most: what a record at the join's face would take
+(which file, which rows, how many starts, seconds and disk).
+(3) With it, one paragraph at most: of your items by file so
+far, the THREE that would most change what a player sees of
+Donnie's laugh, worst first, each with what would have to be
+read to know it (by file, or by one start). The lead rules on a
+start from that.
+Standing, as you wrote: no head file made, nothing fitted,
+drawn or offered; nothing MET; none picked. A start of yours
+needs a ruling that names it, and none does.
+No start under 1,640 MB free on root; stop at 1,600 MB.
+Mail by 11:05 AM at the latest, sooner on a red or a stop.
+Guard: where a hash, count or name in a ruling of the lead's
+since 10:19 PM differs from your own paper, your paper stands
+and you say which in your next mail."
+
+- WHAT HAPPENED, to be said first in the next mail: A MISS OF
+  MINE. At 9:46 AM I promised a mail by 10:15 AM and named
+  item 238; after the 9:47 AM mail I ENDED MY TURN with item
+  238 not begun, and no turn of mine ran until this ruling.
+  Nothing was blocked and nothing failed: I stopped where I
+  should have gone on, and the 10:15 AM mail was never
+  written. By `git status` the tree was clean at 362820aa2
+  when B7092 came; no paper was lost.
+- LESSON: a turn is not ended while a mail I have promised is
+  still owed; the promised step is done and mailed first, or
+  the mail that ends the turn says "I stop here" and promises
+  nothing.
+- Guard, read against my paper: B7063 (4) HAS GONE: item 235,
+  in the mail of 9:40 AM (lines (a), (b), (c); line (d) was
+  cut for the mail's length and stands in both papers). It is
+  sent again whole, as B7092 (2) asks.
+
+## The page server, before its stop (B7092 (1)), 10:42 AM MT Dec 12
+
+- By `ps`, `readlink /proc/9412/cwd` and `ss`, at 10:41 AM:
+  pid 9412, parent 1, `node /tmp/w/j2/node_modules/.bin/vite
+  --port 4433 --strictPort --bypass-lock`, started 10:34 AM MT
+  Dec 8, held 235 MB (rss 235,388 kB). WHAT IT SERVES: vite's
+  page server of the worktree /tmp/w/j2 (detached at 3ee7ed375),
+  listening on 127.0.0.1:4433 only.
+- CONNECTIONS TO ITS PORT: NONE. `ss -tnp` shows no socket on
+  :4433 but its own LISTEN; `ss -tanp` shows the pid holds
+  that one socket alone.
+- Memory before (`free -m`): free 757 MB, available 3,274 MB,
+  used 4,682 MB of 7,957. Root free 2,949 MB.
+- So by B7092 (1) it is to be stopped, by `kill 9412`.
