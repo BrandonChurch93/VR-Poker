@@ -496,6 +496,19 @@ points to a block at its foot. Nothing is built.
     of 799: a quarter 43, half 98, the peak 342 (with no rows
     179, 517, 715). EP3, EP4, HF1, VK7 fell. Wrong word 48 set
     right. Forecasts 229 cells, 64 not held, 2 not judged.
+83. Added 5:31 PM MT, on B6616 (5:28 PM): the kit's list of owners
+    (kit/05-ARCHITECTURE.md lines 18 to 55) has no line for
+    pipeline/mouth/: the owner of teeth_nodes.py is UNKNOWN by
+    it; kit/PROGRESS.md line 3975 in the join's tree names
+    mouth_inside_builder, branch agent/mouth-inside; the file's
+    one commit is 3022cca13. B6609 (3) stands for rows inside
+    the lips' box only. B6600 (3)'s "what your paper proposes"
+    differs from my mails: the paper proposes nothing. By his
+    reader (his records': the reader is his): by area the lips'
+    box reads 1,461.0 mm2 over 10 degrees on the scratch film
+    against 5,663.2; the ends by parts with no rows: the
+    smile's pair alone 158 and 144 (6 and 1 with rows). AR3
+    fell. Forecasts 237 cells, 65 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 

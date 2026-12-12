@@ -2540,3 +2540,30 @@ off, -x end of 182 and +x end of 165:
   count of 5:24 PM is under ecafd11e's (6 pairs).
 - EN3: (e) reads 175 and 149, as the sum's records with no
   rows.
+
+## The two ends by parts with no rows: the read (5:31 PM MT). EN1, EN2, EN3 held
+
+His reader not changed; forecast at d400d5e62 before the read;
+film ecafd11e read again after by hash: unchanged. No draw.
+Read against his records in this: the reader is his. Records
+b6437/b6609_film_ecafd11e_his_reader_at_parts_of_f133_peak_
+part_{a..e}_*_the_{minus,plus}_x_end.json (10). Points over 10
+degrees off, with no rows (ecafd11e) and with rows (the scratch
+file 13409779, NOT FITTED, the read of 5:24 PM):
+| part, at F1.33's weights | -x of 182, none / rows | +x of 165, none / rows |
+|---|---|---|
+| (a) the smile's pair | 158 / 6 | 144 / 1 |
+| (b) the pair and jawOpen 0.6 | 179 / 67 | 149 / 70 |
+| (c) the pair and mouthLowerDown | 171 / 47 | 153 / 35 |
+| (d) the pair and cheekSquint 0.75 | 164 / 35 | 149 / 22 |
+| (e) all but the brows' three | 175 / 115 | 149 / 116 |
+- EN1 held: the smile's pair alone with no rows: 158 and 144.
+- EN2 held: in all 6 pairs the scratch file reads under
+  ecafd11e.
+- EN3 held: (e) 175 and 149.
+By file, by his reader's sum: with no rows the smile's pair
+alone already puts 158 and 144 of the ends' points over 10
+degrees; each added shape adds few. With rows the pair alone
+leaves 6 and 1, and each added shape adds many. Not a draw; no
+px read; nothing said of how it looks; nothing proposed.
+Forecasts in all: 237 cells, 65 not held, 2 not judged.

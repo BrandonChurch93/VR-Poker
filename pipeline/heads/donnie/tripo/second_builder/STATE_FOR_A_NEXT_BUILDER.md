@@ -2088,3 +2088,13 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   48 set right. One page item 82. Forecasts 229 cells, 64 not
   held, 2 not judged. Nothing made again, fitted, drawn or
   offered. Next mail due 5:45 PM.
+- 5:31 PM MT Dec 11: B6616 came 5:28 PM (B6609 (3) stands for rows
+  in the lips' box only; name teeth_nodes.py's owner by the
+  kit's list; say where B6600 differs from my mails). Mail sent
+  5:30 PM: the kit's list names no owner for pipeline/mouth/;
+  line 40 quoted; one statement of B6600 differs. Reads since:
+  by area (AR3 fell), the ends by parts with no rows (EN held).
+  One page item 83. Forecasts 237 cells, 65 not held, 2 not
+  judged. Scratch film 13409779 still at /dev/shm/s1/, NOT
+  FITTED, not made again, offered to no one. Next mail due
+  5:59 PM.
