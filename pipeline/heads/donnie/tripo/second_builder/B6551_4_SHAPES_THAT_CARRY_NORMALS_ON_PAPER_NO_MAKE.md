@@ -7717,3 +7717,27 @@ against his records: none holds these frames.
   outside the two pairs; the rough's are 3,293 with 1,197 outside.
   Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 503 cells, 120 not held, 4 not judged.
+
+### WRONG WORD 67 (pushed at 11:57 PM, not mailed), written 11:58 PM MT
+
+The LR block above says "run 11:55 to 11:57 PM". The run's own log
+(/dev/shm/s1/lr.log) says start 11:54 PM, end 11:57 PM. I wrote the
+start by hand and not from the log. The numbers are not touched.
+
+### Forecast LO, written 11:58 PM MT, before the run
+
+A CHECK of my sum against HIS reader on a real file: at his
+laugh's peak (jawOpen 0.5, the smile pair 1, the cheekSquint pair
+0.75, the mouthLowerDown pair 1, three brow shapes) my older
+reader by sum (45b5fd76c, not changed) on film ecafd11e with rows
+on the scratch's nine, set beside his reader shape_normals.py on
+the scratch 13409779 (b6437/b6609_scratch_film_13409779_his_
+reader_shape_normals_at_his_laughs_peak.json: mean 11.52, 110 of
+799 over 20). With no rows the two already read the same: my
+record b6437/b6551_shaded_normal_by_sum_his_peak_no_rows.json
+holds 27.62 and 451 of 799, his reader on ecafd11e 27.62 and 451.
+
+- LO1 (a CHECK against his reader's record on the scratch): my sum
+  with the nine's rows reads a mean within 0.5 of 11.52.
+- LO2 (the same CHECK): points over 20 within 10 of 110.
+No cause supposed. NO head file made; no draw.
