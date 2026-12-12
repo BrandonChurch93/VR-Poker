@@ -2446,3 +2446,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   viseme holds 6,038 further-off point-frames in the files' own
   frames. Forecasts 432 cells, 105 not held, 4 not judged. One page
   item 120.
+
+- 10:01 PM MT Dec 11: NV read done (record b6437/b6729_shapes_in_the_
+  frames_with_the_smile_on_and_no_viseme...json): the mouthFrown
+  pair stands in 97.8 in 100 of the 230 frames. Forecasts 434 cells,
+  105 not held, 4 not judged. One page item 121. 9:53 PM mail sent;
+  next 10:18 PM.

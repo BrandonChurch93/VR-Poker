@@ -6308,3 +6308,29 @@ scratch_13409779_join_0743e0b4e.json.
 - NV2 (a GUESS): one shape that carries no row on the scratch
   stands in over 90 in 100 of the 230 and in under half of the such
   frames with none further off.
+
+### Read NV, run 9:53 to 10:01 PM MT, written 10:01 PM MT
+
+MEASURED by shapes_that_stand_in_the_frames_with_the_smile_on_and_
+no_viseme_over_every_frame.py (09663a45f), film ecafd11e against
+scratch 13409779, NOT FITTED, no row left out, join 0743e0b4e;
+record b6437/b6729_shapes_in_the_frames_with_the_smile_on_and_no_
+viseme_film_ecafd11e_against_scratch_13409779_join_0743e0b4e.json.
+Heads read back after the run: ecafd11e, 0ede6f9a, scratch
+13409779. No draw; nothing made.
+
+- NV1 HELD (a CHECK): 2,768 frames with the smile on and no viseme;
+  230 with 15 or more further off; 6,038 further-off point-frames.
+  52 frames hold 1 to 14; 2,486 hold none. The 230 lie in 6 line
+  files.
+- NV2 HELD (a GUESS): mouthFrownLeft and mouthFrownRight (no row on
+  the scratch) each stand in 97.8 in 100 of the 230 and in 20.1 in
+  100 of the 2,486 with none (by a line of my own on that record,
+  NOT a committed reader). No other shape passes both bounds.
+- Also by that line: eyeBlink pair 41.3 against 0.3; jawOpen 95.7
+  against 62.3 (mean byte where on 42.3 against 17.9); mouthFunnel
+  13.9 against 0.0.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch. Why: NOT READ; no cause supposed.
+- Tally: 434 cells, 105 not held, 4 not judged.

@@ -1343,6 +1343,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   scratch. Why: NOT READ. Nothing MET.
 - Tally: 432 cells, 105 not held, 4 not judged.
 
+121. Added 10:01 PM MT: which shapes stand in the 2,768 frames with
+  the smile on and no viseme (reader 09663a45f; record b6437/b6729_
+  shapes_in_the_frames_with_the_smile_on_and_no_viseme...json;
+  scratch NOT FITTED; no draw, no make). NV1, NV2 held: 230 of them
+  hold 15 or more further off, in 6 line files; the mouthFrown pair
+  (no row on the scratch) stands in 97.8 in 100 of the 230 and in
+  20.1 in 100 of the 2,486 with none. Read against his records by
+  content: none names the scratch. Why: NOT READ. Nothing MET.
+- Tally: 434 cells, 105 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
