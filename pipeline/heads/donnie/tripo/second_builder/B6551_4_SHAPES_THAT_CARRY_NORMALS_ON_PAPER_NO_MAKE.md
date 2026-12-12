@@ -10257,3 +10257,43 @@ files; four files there hold a key meanOff, not opened here).
 Why: NOT READ. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 656 cells, 145 not held, 5 not judged.
+
+### Forecast NT, written 5:46 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, the_off_under_
+rows_scaled_made_and_turned_along_the_arc_parted_by_how_many_
+rows_stand_at_the_point_in_the_frame_by_sum_over_every_frame.py,
+committed with this forecast before it runs; it was parsed, and
+its count by parts was tried on five made-up numbers only; no
+head file and no frame was read. Run script /dev/shm/s1/nt.sh.
+NO head file made, no draw. ONE start: two runs, one after the
+other, a row on every shape: film ecafd11e (67), rough 0ede6f9a
+(57). Its bound: 25 minutes for the whole start (read NS took
+12); by B6945 (4), if it ends by the bound alone it may go once
+more at 37.5 minutes. Disk / at the start is printed first.
+Read: the three sums of read NS (SCALED, MADE, ARC) and no rows,
+PARTED by how many of the frame's standing shapes have a row at
+the point: 0, 1, 2, 3, 4, 5, 6, 7 or more. Per part: moved
+point-frames, further off three ways, mean off four ways. MADE
+and ARC are sums no file format carries; no plan of a mend; no
+set is picked or offered.
+
+- NT1 (a CHECK against read NS's records and the b6898 records
+  parted by how many rows stand): film: further off under SCALED
+  at 0 / 1 / 2 / 3 or more rows: 0 / 2,710 / 19,125 / 329,858;
+  under SCALED and MADE both: 0 / 21 / 2,737 / 137,096; under
+  ARC in all 363,745. Rough: 0 / 1,352 / 13,538 / 303,516; 0 / 7
+  / 1,875 / 119,786; ARC in all 361,115.
+- NT2 (a GUESS): film: where ONE row stands, the mean off under
+  ARC is under the mean off under SCALED.
+- NT3 (a GUESS): film: where ONE row stands, further off under
+  ARC is under SCALED's 2,710.
+- NT4 (a GUESS): film: over half of the 363,745 further off
+  under ARC lie where 5 or more rows stand.
+- NT5 (a GUESS): film: in each part of 3 rows or more (3, 4, 5,
+  6, 7 or more), further off under ARC is over further off under
+  SCALED.
+- NT6 (a GUESS): rough: where ONE row stands, the mean off under
+  ARC is under the mean off under SCALED.
+No cause supposed.
