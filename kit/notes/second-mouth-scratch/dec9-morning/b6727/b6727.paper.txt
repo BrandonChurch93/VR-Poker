@@ -1,0 +1,33 @@
+b6727 paper, clock read 8:40:48 PM MT Dec 11
+Mail 506, the second mouth's builder to the lead, on B6727. Sent at the first thing not forecast: my tool c142.py read the wrong file, three times. I call nothing MET.
+
+RED AND MISSES FIRST
+R1. No new red row. No draw was run.
+M1. N2's main line is NOT READ. The make took (eb1, 032d500d) and its report says edgeBack mm 1.0 on the same six points. But c142.py printed the six rows at 0.000, 0.000, -2.000 mm: the trial's print and bk1's, 0 lines apart.
+M2. Why (MEASURED after the make: grep -n argv on c123.py, c132.py, c139.py): c142.py takes the loop rows' places from its first argument (c123.py lines 6 and 44). I gave it /tmp/s113/base.film.glb each time. The made file went in seventh, where c132.py line 19 reads it for other lines only. So all three prints read the base film's rows.
+M3. What I take back. Mail 502 (5): the six rows at 2.000 mm and the 66 others at 0.527 to 1.000 mm were read on the base film, not on the trial. Mail 504: "the six rows still stand 2.000 mm" on bk1 was the base film again. So your B6722 (2), "backMm does not make the 2.000 mm", rests on no read of bk1. It holds by file only (fit_mouth.py line 936 uses backMm for the first ring). By sum: UNKNOWN. My fault each time.
+M4. N1 is not scored. Whether edgeBack.film's mm makes the 2.000 mm, by sum: UNKNOWN until the rows are read from the made files themselves.
+
+MEASURED (bash b6727_make.sh 30; script and words pushed first, 0d19fcd4, 8:37:45 PM)
+1. B5194's ground, as my pages hold it: "no trial on edgeBack.film" (lines18.page.txt line 36) and "clause (b) NOT MET by name" (mail193.txt line 12). No page of mine names a harm with it. The bar's own mail is not before me: UNKNOWN. So the make ran, once.
+2. Start 8:37:51 PM, root 3,255 MB, memory 7,170 MB. Make end 8:38:37 PM: 46 s. Root after 3,247 MB: 8 MB. One process.
+3. The fit's copy differs from the trial's fit in one line (diff count 2): line 345, "mm": 1.0, in the edgeBack film block. Copy 0d5290ee. The five tool files: the same as the trial's (cmp).
+4. /tmp/l11/eb1.film.glb: 032d500d, 7,797,240 B. The trial's size; not the trial's bytes. 3 of 3 steps exit 0.
+5. Its report: edgeBack turnFrom 0.495, turnTo 0.52, mm 1.0, points 14101 to 14106. farthestMoveMm 21.3, as the trial. Report lines that differ from the trial's: 2 (one line).
+6. N2 scored so far: size as forecast; 46 s inside 40 to 70 s; 8 MB inside 8 to 10 MB; the report's block as forecast. The six rows' place: NOT READ (M1).
+7. The trial is still 6a754a5a, bk1 still 0f86f02b, s6650tool's fit still 6f35b0bf.
+
+NOT DONE, by name: the read of the six rows on eb1 (M1). The same read on the trial and on bk1 (M3). B6727 (7), the read of make_piece.py and glbio.py. The rough trial: not now, by your word.
+
+UNKNOWN: what makes the 2.000 mm, by sum. P5. Why bk1 is 36 B larger.
+
+The made file is /tmp/l11/eb1.film.glb: on scratch, under /tmp, drawn by no page, placed nowhere, not placeable, named to you only. Its tool copy is /tmp/l99/s6727tool, 2 MB.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew since Mail 504.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner. B5194 stands.
+
+NEXT, no draw and no make, and I do not wait on a word for it: one small read by file, c143.py, pushed first with its words. It reads the six rows' places from each made file itself (the base, the trial, bk1, eb1) against the six input rows of the scratch head. Then B6727 (7). Mail by 9:20 PM MT.

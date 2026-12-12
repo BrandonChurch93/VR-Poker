@@ -1,0 +1,26 @@
+start 8:37:51 PM disk 3255 root 3255 memory 7170
+the fit's copy: lines that differ from the trial's fit 2 (2 says one line); lines 340 to 347 now: "edgeBack":{ "film":[ { "turnFrom":0.495, "turnTo":0.52, "mm":1.0 } ] ; fit copy 0d5290ee
+tool fit_mouth.py: SAME-AS-THE-TRIAL
+tool teeth_nodes.py: SAME-AS-THE-TRIAL
+tool make_piece.py: SAME-AS-THE-TRIAL
+tool glbio.py: SAME-AS-THE-TRIAL
+tool flesh.py: SAME-AS-THE-TRIAL
+make: eb1 film 032d500d 7797240 B; disk 3239 8:38:37 PM; exits: 3 of 3 at 0: make_piece exit 0; piece.film.npz 85ce97;fit exit 0;nodes exit 0;
+the make's last line if a step stopped: fit: {"man": "donnie", "tier": "film", "in": "head.scratch.glb", "inSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6", "inFromCommit": "7fd82c7c9f538704fb996e2c9c6a83843e952364", 
+the make's files, in B: eb1.film.done 5;eb1.film.fit.log 15885;eb1.film.glb 7797240;eb1.film.json 20085;eb1.film.log 267;eb1.film.nodes.json 521;eb1.film.piece.log 299;
+against the trial: 0 B more; same bytes: NO; the trial still 6a754a5a; bk1 still 0f86f02b
+the reports' edgeBack blocks: trial: "edgeBack":[{"turnFrom":0.495,"turnTo":0.52,"mm":2.0,"points":[14101,14102,14103,14104,14105,14106] | the make: "edgeBack":[{"turnFrom":0.495,"turnTo":0.52,"mm":1.0,"points":[14101,14102,14103,14104,14105,14106]
+the reports' rings lines: trial "farthestMoveMm":21.3,; the make "farthestMoveMm":21.3,; report lines that differ from the trial's: 2
+make end 8:38:37 PM disk 3247 root 3247 memory 7168; the tool's copy stays at /tmp/l99/s6727tool, 2 MB; s6650tool's fit still 6f35b0bf
+c142 exit 0
+c142 on the make: 7 lines; lines that differ from the trial's print: 0; from bk1's: 0
+(i) FROM THE LOOP ROW TO THE INPUT ROW IT COPIES, at rest. The 75 at a skin row's place: 75 rows; the least 0.000 mm, the largest 1.000 mm, the mean 0.822 mm; over 2 mm: 0; at 2.000 mm (to 0.001): 0; under 0.001 mm: 9; rows with more than one input row of the same step: 4; rows with none: 0
+(i) Of the 75, those not at their input row's own place: 66 rows; the least 0.527 mm, the largest 1.000 mm, the mean 0.934 mm; over 2 mm: 0; at 2.000 mm (to 0.001): 0; under 0.001 mm: 0; rows with more than one input row of the same step: 1; rows with none: 0
+(i) The 6 at no skin row's place: 6 rows; the least 2.000 mm, the largest 2.000 mm, the mean 2.000 mm; over 2 mm: 0; at 2.000 mm (to 0.001): 6; under 0.001 mm: 0; rows with more than one input row of the same step: 3; rows with none: 0
+(ii) THE 6 ROWS' STEP FROM THE INPUT ROW: 12493 from input row 1846: 0.000 0.000 -2.000 mm, length 2.000; with
+ 12494 from input row 7688: 0.000 0.000 -2.000 mm, length 2.000; with -z 0.0 deg; with the input row's normal 
+ 12495 from input row 7689: 0.000 0.000 -2.000 mm, length 2.000; with -z 0.0 deg; with the input row's normal 
+ 12496 from input row 2158: 0.000 0.000 -2.000 mm, length 2.000; with -z 0.0 deg; with the input row's normal 
+ 12497 from input row 2111: 0.000 0.000 -2.000 mm, length 2.000; with -z 0.0 deg; with the input row's normal 
+ 12498 from input row 2227: 0.000 0.000 -2.000 mm, length 2.000; with -z 0.0 deg; with the input row's normal 
+end 8:38:44 PM disk 3247 root 3247 memory 7166; far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. No draw was run; no count is counted anew.
