@@ -1,0 +1,14 @@
+(A1) HELD | forecast: 0 lines under the tip's src/ name laughLowerRow | came: 0 lines (git grep exit 1) []
+   src/faces/face.ts at the tip: 474 lines (git show exit 0); lines that name laughUpperLip: [145]; that name laughLowerRow: []
+      145: if (man === "Sal") v.sal_laughUpperLip = Math.max(v.sal_laughUpperLip ?? 0, kJaw);
+   src/faces/live.ts at the tip: 1226 lines (git show exit 0); lines that name laughUpperLip: [952, 964]; that name laughLowerRow: []
+      952: sal_laughUpperLip: 0.65,
+      964: sal_laughUpperLip: 0.35,
+(A2) HELD | forecast: sal_laughUpperLip at face.ts 145 and live.ts 952, 964 | came: face.ts [145], live.ts [952, 964]
+   files under the tip's src/ that name laughUpperLip (file:lines): ['src/faces/face.ts:1', 'src/faces/live.ts:2']
+(A3) HELD | forecast: the patch b4038_driver.patch is in my tree and names sal_laughLowerRow | came: in the tree: True; 105 lines; lines that name it: [(81, "+    // TRIAL DRIVER (B4038, scratch tree only, not in git): sal_laughLowerRow takes the weight of sal_laughUpperLip. The take's face at F1.03 f124 carries"), (85, '+    for (const name in at) values[at[name]!] = name === "sal_laughLowerRow" ? lrW : (face.shapes[name] ?? 0);'), (86, '+    if (at.sal_laughLowerRow !== undefined) (globalThis as any).__lr = [at.sal_laughLowerRow, face.shapes.sal_laughUpperLip ?? -1, values[at.sal_laughLowerRow]];')]; the files it changes: ['+++ b/src/faces/head.ts']
+(A4) HELD | forecast: the last commit of each file and its author's name print | came: src/faces/face.ts: last commit 1871251e | Brandon Church | Dec 10 05:38 | Join (upper line, unread, local): the faces' Sal cigar ease at its new tip 768131a5 laid on a merge of its  || its commits by author's name: {'Brandon Church': 31} || commits that changed the count of sal_laughUpperLip in it: ['438d59f5 | Brandon Church | Dec 8 02:01 | B3059 (1) & (2c): carry sal_laughUpperLip (3db1d2c1) with upper-teet'] || src/faces/live.ts: last commit 9d1505de | Brandon Church | Dec 10 01:35 | faces: B5539 (4)(b) Sal cigar +13.5 deg at rest eased to +3.0 deg on laugh & inside mouth hold || its commits by author's name: {'Brandon Church': 72} || commits that changed the count of sal_laughUpperLip in it: ['438d59f5 | Brandon Church | Dec 8 02:01 | B3059 (1) & (2c): carry sal_laughUpperLip (3db1d2c1) with upper-teet']
+
+real	0m36.127s
+user	0m6.665s
+sys	0m6.730s

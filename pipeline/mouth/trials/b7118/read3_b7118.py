@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
 # read3_b7118.py (B7118 (3); WORDS_b7118.md pushed first): by file, no page. From /dev/shm/mi/b7118c/draw/print.json: the stored depth at
 # px (472, 535), frame 20, c1, samples 1 to 4, with face 9586 left out, with 9690 left out, with none. Rows (C0) to (C4). It names no cause.
-import json, numpy as np
+import re, json, numpy as np
 from PIL import Image
 O = "/dev/shm/mi/b7118c/draw"; p = json.load(open(f"{O}/print.json")); w = p["w6"][0]; ex = open(f"{O}/exit").read().strip()
+wall = int(re.search(r"the run: exit \d+ .*, (\d+) s", open("/dev/shm/mi/b7118c/stage_d_draw.out").read()).group(1))   # the chain's own wall; the forecast's clock
 row = lambda name, ok, fore, came: print(f"({name}) {'HELD' if ok else 'FELL'} | forecast: {fore} | came: {came}")
 print(f"the run: exit {ex}; seconds {p.get('seconds')}; the cell {w['key']}, px {w['px']}; outs {len(w['outs'])}; left {p.get('left')}")
-row("C0", ex == "0" and 264 <= float(p.get("seconds", 0)) <= 290, "exit 0, 264 to 290 s", f"exit {ex}, {p.get('seconds')} s by the drawer's own clock")
+row("C0", ex == "0" and 264 <= wall <= 290, "exit 0, 264 to 290 s", f"exit {ex}, {wall} s by the chain's wall, {p.get('seconds')} s by the drawer's own clock")
 def four(out):
     dp = out.get("depth") or {}; return [dp["bySample"][s]["metresBeforeTheEye"][4] for s in range(4)] if dp.get("bySample") else None
 reads = [("9586", w["depthRead"]["out"], w["depthRead"].get("theSameBytesAsThePlain"))] + [(",".join(str(t) for t in o["leftOutOfTheRead"]) or "none", o["out"], o.get("theSameBytesAsThePlain")) for o in w["outs"] if "leftOutOfTheRead" in o]
