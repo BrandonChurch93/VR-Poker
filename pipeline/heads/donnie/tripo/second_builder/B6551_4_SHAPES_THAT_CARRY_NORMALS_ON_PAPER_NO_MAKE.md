@@ -10472,3 +10472,42 @@ Read against his records: none holds these (rg at read NS for the
 keys furtherOff outside my folder: 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 669 cells, 147 not held, 5 not judged.
+
+### Forecast NV, written 6:18 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over the join's 170 line files (tip 0743e0b4e),
+NOT FITTED; a new reader of mine, the_off_over_one_half_of_the_
+line_files_under_rows_fitted_at_each_shape_s_mean_standing_
+weight_in_the_other_half_beside_rows_scaled_and_made_by_sum.py,
+committed with this forecast before it runs; it was parsed,
+never run; no head file and no frame was read. Run script
+/dev/shm/s1/nv.sh. NO head file made, no draw. ONE start: four
+runs, one after the other, a row on every shape: film ecafd11e
+(67) half 0, half 1; rough 0ede6f9a (57) half 0, half 1. Its
+bound: 25 minutes for the whole start (read NU took 12); by
+B6945 (4), if it ends by the bound alone it may go once more at
+37.5 minutes. Disk / at the start is printed first.
+Read: read NU's caveat, put to the sum: the line files parted in
+two halves by their place in the sorted list (half 0 the even
+places, half 1 the odd); the sum runs over one half; each
+shape's mean standing weight is taken from the OTHER half alone.
+MADE and MEANW are sums in memory; no file holds them; no plan
+of a mend; no set is picked or offered.
+
+- NV1 (a CHECK against read NU's records): the two halves
+  together: film moved point-frames 22,957,527, further off
+  SCALED 351,693, MADE 231,370; rough 12,775,721, 318,406,
+  178,685.
+- NV2 (a GUESS): film: in each half, further off under MEANW is
+  under SCALED's there.
+- NV3 (a GUESS): film: in each half, the mean off under MEANW is
+  under SCALED's there.
+- NV4 (a GUESS): film: the two halves' further off under MEANW
+  together lie within 5 in 100 of read NU's 217,985 (207,086 to
+  228,884).
+- NV5 (a GUESS): rough: in each half, further off under MEANW is
+  under SCALED's there.
+- NV6 (a GUESS): rough: the two halves' further off under MEANW
+  together lie within 5 in 100 of read NU's 174,884 (166,140 to
+  183,628).
+No cause supposed.
