@@ -1,0 +1,42 @@
+join1_draw6_words.txt -- THE WORDS AND THE FORECAST of ONE draw at REST, pushed before its tools exist and before the draw. By
+/root/vince_head_second, written after the clock read 9:59:25 PM MT, Friday December 11. The lead's B6771 (3): the one draw that could
+reach the 21 rays: REST, the standing file beside the made file, the top light as the page has it; forecast pushed first in numbers;
+once, if the sum's controls held, the forecast is pushed before the draw, root stays over the stop, at most four stills, one process.
+No bar is set here; nothing is called MET. No make, no src line, no test, no gate, no blind sheet. Nothing offered, placed or laid.
+
+WHAT THE SUM GAVE (the print 5bcec79e, MEASURED): its controls (0), (i), (ii), (iv), (v) held, (iii) YES in all nine. At REST the 21
+rays stood behind the joining triangles 38014 (11 rays) and 38015 (10 rays). On the made file the nearest back face there is skin by
+its rows on 19 rays, hidden skin on 1, mouth_interior+skin on 1. Between the two, 19 rays cross a face of mouth_interior that is
+toward the light (2 triangles), 7.43 to 8.37 mm behind the standing nearest; eyeballs and toothpick at the file's place: 0. Those 19
+points fall in the seat camera's picture at x 639.2 to 639.7, y 369.1 to 369.3 px (a projection; whether the eye gets them: NOT
+SUMMED). By my awk of the two cameras (same eye) that is x 576.7 to 579.7, y 489.7 to 490.9 px in the close camera's picture.
+
+HOW IT IS DRAWN (one process, two stills)
+ The drawer takes one head a process. So the ONE process draws the MADE file alone (the seven left, blob 44e38c72, in /dev/shm/join1/
+ pair, in no commit): fold2c_draw.sh's own rest line, word for word: the export /tmp/vh/tip, proofb29f.mjs, --man Vince --tiers film,
+ cameras close and seat as before, --faces rest, --preset hand.before-draw, 1280 x 720, the made file by --head. Stills to
+ /dev/shm/join1/M_rest. No file of any tree is written.
+ THE STANDING SIDE is not drawn again: it is the two stills of my draw of 9:27 AM today (/dev/shm/fold2c/draw_rest_base, print
+ fold2c_draw.rest_base.print.txt: head blob 4bcaaff2, the export's lights.ts 100e9233, drawer 69a3582e; seat 1,246,685 B, close
+ 1,026,970 B). Read before this paper: the export's lights.ts and drawer are those two blobs now; and five other rest draws on this
+ machine give those two stills byte for byte (L_C_film of Dec 10, V_asis_film, V_s00_film, V_k00_film, draw_rest_formC). The draw's
+ tool stops before drawing if the standing print, the standing stills' sha256, the light or the drawer are not as said here.
+ THE READ AFTER: a still with the standing still's bytes differs in 0 px and is said so in one line. Else join1_px3.py (through the
+ guard, pushed before the draw): px that differ (any channel, any amount), the greatest difference in levels, their box, lighter or
+ darker, inside and outside the boxes below; and a cut of them, standing beside made beside the px that differ, one PNG a view.
+
+COST, forecast before the draw: under 200 s (the two rest draws on record: 114 s and 117 s; the tool stops the drawer at 900 s, which
+ is the older tools' own stop and no forecast); memory's low over 3,000 MB (on record 4,277 MB); root 0 MB (the browser's scratch is in
+ /dev/shm), so root ends at about 2,193 MB, 593 MB over the stop of 1,600 MB; /dev/shm under 12 MB. The draw does not start if root
+ reads under 1,640 MB.
+
+FORECAST IN NUMBERS, the film tier (the rough file is not touched and not drawn):
+ G1. The seat's still, 1280 x 720: px that differ 0 to 6, every one inside x 632..647, y 362..377. Outside that box: 0 px.
+ G2. The close still, 1280 x 720: px that differ 0 to 150, every one inside x 548..608, y 460..520. Outside that box: 0 px.
+ G3. The count I think likeliest is 0 px in both stills, the two files' stills the same bytes: at REST the lips are pressed and
+     the 19 points lie inside the mouth. If a px differs it is lighter on the made file, not darker.
+ G4. The laid weights, the tick and the toothpick's place are the standing draw's own.
+ G5. The jacket, the collar, the face outside the boxes: 0 px (G1 and G2 say it; said again because the first trial file gave 25
+     to 48 px there at the laugh).
+ A line that falls is said as fallen and is not reworded. If the stills differ in no px, the 21 rays change nothing the eye gets at
+ REST from these two cameras; other cameras, other poses and the lamp's rays stay UNKNOWN by name.
