@@ -4638,3 +4638,22 @@ how many points read further off with all rows is UNKNOWN to
 this read. I name no cause. Nothing is made, fitted or
 offered; nothing MET.
 Forecasts in all: 340 cells, 78 not held, 4 not judged.
+
+## The two frames by point, rows none against rows all, by sum: FORECAST (6:44 PM MT)
+
+The part above left UNKNOWN how many points read further off
+with a row on every shape. A new reader of mine, committed
+with this forecast, not yet run: off_by_point_by_sum_under_
+two_sets_of_rows_no_file_made.py (my sum's lines copied, not
+changed, done twice at one face and set point by point). ON
+PAPER, film ecafd11e, no file made, at E1.10 frame 32 and
+G3.07 frame 187, whole frames: A = rows none, B = rows all.
+Forecast, the lips' box of 799, at both frames:
+- BP1: the counts over 10 degrees off equal my sum's records
+  of the part above (A 595, B 195; A 560, B 157) and the
+  largests equal (86.5, 145.0; 91.6, 143.0).
+- BP2: 20 to 100 points read further off with all rows by over
+  10 degrees.
+- BP3: over half of those lie in the two ends.
+- BP4: over 300 points read nearer with all rows by over 10
+  degrees.
