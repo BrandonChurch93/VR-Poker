@@ -1906,7 +1906,25 @@ export const buildTable = async (stage: Stage, ctx: Ctx): Promise<void> => {
           if (onMove?.hidden) continue;
           const then = from.at !== null && from.at < frame.tick ? holdLThen(name, man, from.at) : holdL;
           const open = t.data.toFaceUp === true;
-          salPropPoses.set(t.id, rideWayPose(onMove ?? { p: t.p, q: t.q }, fanCardPose(fanAt(then), from.i, from.n), from.hand, onMove ? (onMove.way ?? 0) : wayShareOf(t), rowCardPose(name, 0, open).q, open));
+          const rideShare = onMove ? (onMove.way ?? 0) : wayShareOf(t);
+          const rideHand = fanCardPose(fanAt(then), from.i, from.n);
+          const ride = rideWayPose(onMove ?? { p: t.p, q: t.q }, rideHand, from.hand, rideShare, rowCardPose(name, 0, open).q, open);
+          salPropPoses.set(t.id, ride);
+          // SCRATCH TRIAL (a3) (the lead's B7072 (5), Dec 12, 2026): NOT OFFERED, NOT LAID. A card Donnie gave up
+          // with some of its way from his hand still on it rides the same bow by its share: round the same ball
+          // of BALL_M about the same joints' middle, each such card by its own ends (the place its path has it
+          // on this tick with nothing of the way on it, and that place moved by the whole of the way from where
+          // its path started to where it stood in his built hand); a share of the way is that share of the
+          // bowed way's length. Its turn is the straight way's own (`rideWayPose`). Where the form does not hold
+          // (no joint found, its place in his hand outside the ball, its path's place inside it, a start that is
+          // no number) it stands on the straight way, as set above.
+          if (name === "Donnie" && rideShare > 0 && rideShare < 1) {
+            const ball = ballMiddleOf(man.body.holds.L as THREE.Object3D);
+            const whole: V3 = [rideHand.p[0] - Number(t.data.fromX), rideHand.p[1] - Number(t.data.fromY), rideHand.p[2] - Number(t.data.fromZ)];
+            const lies: V3 = [ride.p[0] - whole[0] * rideShare, ride.p[1] - whole[1] * rideShare, ride.p[2] - whole[2] * rideShare];
+            const bowed = ball && whole.every(Number.isFinite) ? bowedPlace(lies, [lies[0] + whole[0], lies[1] + whole[1], lies[2] + whole[2]], ball, BALL_M, rideShare) : null;
+            if (bowed) salPropPoses.set(t.id, { p: bowed, q: ride.q });
+          }
         }
       }
       if (fan.length === 0) return;
