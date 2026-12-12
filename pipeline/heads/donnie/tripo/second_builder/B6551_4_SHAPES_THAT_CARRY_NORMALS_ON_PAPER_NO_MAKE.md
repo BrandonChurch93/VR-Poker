@@ -9916,3 +9916,40 @@ Points of the rough that share a place are counted each on its own
 holds these (rg by content at read NG, 0 files). Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 636 cells, 136 not held, 5 not judged.
+
+### Forecast NP, written 4:48 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, further_off_
+point_frames_that_stay_and_those_that_do_not_by_the_greatest_
+turn_at_weight_1_of_a_row_standing_there_by_sum_over_every_
+frame.py, committed with this forecast before it runs; it was
+parsed, never run. Run script /dev/shm/s1/np.sh. NO head file
+made, no draw. ONE start: two runs, one after the other, a row
+on every shape: film ecafd11e (67), rough 0ede6f9a (57). Its
+bound: 20 minutes for the whole start (read NO took 11); by
+B6945 (4), if it ends by the bound alone it may go once more at
+30 minutes. Disk / at the start is printed first (no start
+under 1,640 MB).
+A row's turn at weight 1 at a point: the angle between the
+point's stored normal and that normal with the shape's row of
+weight 1 added and made unit. Each moved point-frame of the
+lips' box, each further off that stays and each that does not
+is put by the GREATEST such turn among the rows standing at the
+point in that frame: no row stands; under 15 degrees; 15 to 30;
+30 to 45; 45 to 60; 60 to 90; 90 and over. No plan of a mend.
+
+- NP1 (a CHECK against read NG's and read NH's records): film
+  351,693, stay 139,854; rough 318,406, stay 121,668.
+- NP2 (a GUESS): film: over half of the 351,693 further off lie
+  where the greatest turn is 30 degrees or more (the four upper
+  parts together).
+- NP3 (a GUESS): film: further off in each 1,000 moved
+  point-frames is greater where the greatest turn is 45 or more
+  (three parts together) than where it is under 30 (two parts
+  together).
+- NP4 (a GUESS): film: of the further off, the share that stay
+  is smaller where the greatest turn is 45 or more than where
+  it is under 45 with a row standing.
+- NP5 (a GUESS): rough: NP3's line holds on the rough too.
+No cause supposed.
