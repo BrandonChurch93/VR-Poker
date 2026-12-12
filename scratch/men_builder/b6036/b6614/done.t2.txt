@@ -1,0 +1,3 @@
+BEGIN 7:01:11 PM on 7fcdc5b3ace53e6b8557dbbc360c8ef90038816e, branch scratch/men_builder-b6614-topup, git status 0 lines; disk 1857 MB
+tsc prints nothing with the copy 7:01:16 PM
+END t2 on 7fcdc5b3: 7:01:16 PM to 7:08:39 PM, 443 s; EXIT 0; Tests  3 passed (3); git status 0 lines; zz files 0; disk 1857 MB, lowest sampled 1857

@@ -1,0 +1,24 @@
+B6584P seed \d+ PUSH: 570 lines here, 570 in the 7:00 PM print; byte for byte the same: True; differing 0
+B6614T seed \d+ TOPUP: 103 lines here, 103 in the 7:00 PM print; byte for byte the same: True; differing 0
+B6651T seed 1987 ACT Donnie "top up" variant 0 since 38868, its end as first read 38952 (84 ticks); he does "call" since 38892: the top up lasted 24 ticks
+B6651T seed 1987 ACT Vince "top up" variant 0 since 68312, its end as first read 68416 (104 ticks); he does "ante" since 68336: the top up lasted 24 ticks
+B6651T seed 1987 ACT Vince "top up" variant 0 since 93680, its end as first read 93784 (104 ticks); he does "call" since 93704: the top up lasted 24 ticks
+B6651T seed 2 ACT Donnie "top up" variant 0 since 47384, its end as first read 47468 (84 ticks); he does "call" since 47408: the top up lasted 24 ticks
+B6651T seed 1 ACT Vince "top up" variant 0 since 28100, its end as first read 28204 (104 ticks); he does "raise" since 28128: the top up lasted 28 ticks
+B6651T seed 1 ACT Donnie "top up" variant 0 since 33400, its end as first read 33484 (84 ticks); he does "raise" since 33428: the top up lasted 28 ticks
+PILE seed 1 Donnie first 33400: 16 stacks; hold at the touch against the stack whole 437.6 / level 303.7 / height -315.0 mm; against the landing on the pile whole 443.1 to 453.2 / level 425.4 to 435.9 / height -124.0 mm; hold at the let go against the landing 109.1 to 131.6 mm; the hold's longest step in a tick, touch to let go, 56.4 mm
+PILE seed 1 Vince first 28098: 16 stacks; hold at the touch against the stack whole 243.2 / level 238.0 / height -50.0 mm; against the landing on the pile whole 369.5 to 435.2 / level 341.5 to 409.6 / height 141.0 to 147.0 mm; hold at the let go against the landing 108.1 to 153.7 mm; the hold's longest step in a tick, touch to let go, 49.9 mm
+PILE seed 2 Donnie first 47384: 18 stacks; hold at the touch against the stack whole 437.6 / level 303.7 / height -315.0 mm; against the landing on the pile whole 441.5 to 451.6 / level 425.4 to 435.9 / height -118.0 mm; hold at the let go against the landing 111.8 to 133.9 mm; the hold's longest step in a tick, touch to let go, 56.4 mm
+PILE seed 1987 Donnie first 38868: 16 stacks; hold at the touch against the stack whole 437.6 / level 303.7 / height -315.0 mm; against the landing on the pile whole 443.2 to 454.0 / level 425.5 to 435.0 / height -130.0 to -124.0 mm; hold at the let go against the landing 108.0 to 130.3 mm; the hold's longest step in a tick, touch to let go, 56.4 mm
+PILE seed 1987 Vince first 68312: 19 stacks; hold at the touch against the stack whole 243.2 / level 238.0 / height -50.0 mm; against the landing on the pile whole 372.0 to 436.0 / level 341.7 to 410.5 / height 147.0 mm; hold at the let go against the landing 114.3 to 153.8 mm; the hold's longest step in a tick, touch to let go, 49.9 mm
+PILE seed 1987 Vince first 93679: 18 stacks; hold at the touch against the stack whole 243.2 / level 238.0 / height -50.0 mm; against the landing on the pile whole 370.2 to 436.2 / level 342.3 to 410.6 / height 141.0 to 147.0 mm; hold at the let go against the landing 108.0 to 153.6 mm; the hold's longest step in a tick, touch to let go, 49.9 mm
+PILE ALL Vince: 53 stacks; against the stack whole 243.2 / level 238.0 / height -50.0 mm; against the pile whole 369.5 to 436.2 / level 341.5 to 410.6 / height 141.0 to 147.0 mm; at the let go against the landing 108.0 to 153.8 mm; the hold's longest step 49.9 mm
+PILE ALL Donnie: 50 stacks; against the stack whole 437.6 / level 303.7 / height -315.0 mm; against the pile whole 441.5 to 454.0 / level 425.4 to 435.9 / height -130.0 to -118.0 mm; at the let go against the landing 108.0 to 133.9 mm; the hold's longest step 56.4 mm
+RAW lines with the pile read 103; without 0
+✓ |unit| tests/zz_b6651_p.test.ts (3 tests) 438448ms
+✓ seed 1987, the whole night  186176ms
+✓ seed 2, the whole night  104320ms
+✓ seed 1, the whole night  147948ms
+Test Files  1 passed (1)
+Tests  3 passed (3)
+Duration  441.63s (transform 2.31s, setup 0ms, import 3.00s, tests 438.45s, environment 0ms)
