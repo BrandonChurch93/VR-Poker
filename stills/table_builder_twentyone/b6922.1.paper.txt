@@ -1,0 +1,92 @@
+B6922 (1): TWO FORMS IN draw.ts ALONE, BY ARITHMETIC FROM MY PRINTS
+The table's second builder, 3:20 AM MT, Dec 12, 2026.
+ON PAPER: NO START. The sums are python3 over the prints of B6906
+(3) (top 0743e0b4, seed 2, Donnie; the F, C and T lines); the lines
+of code are read by git show on the top. Every number MEASURED by me
+from a print or SUMMED from such numbers, or marked; NOT CAST by the
+first table. Headset: UNKNOWN. A forecast is no reading.
+Limits of tests/table.fansteps.test.ts as read at its lines 108 to
+131: 0 steps of the table's own over 60 mm (STEP_MOST_M,
+TABLE_OVER_MOST), none of 80 mm (TABLE_LARGEST_UNDER_M), no turn
+over 30 degrees in a tick (TURN_MOST_DEGREES).
+
+WHAT THE PRINTS GIVE (mm; y is up)
+ card.31 in his hand 509.7 851.3 202.7; in his row 255.0 740.2
+ -139.0; the straight way 440.4 mm, 9 going ticks of 48.937 mm.
+ His eight first and second joints (index to pinky) on tick 5965:
+ their middle 472.4 826.1 136.4, the farthest of them 48.3 mm from
+ it. That middle lies 11.1 mm from the straight way, at share 0.82:
+ his fingers stand on the line between his fan and his row.
+ Pairs through a card, first and second joints, on the top, by the
+ tick: down 5965 (8/9) 22, of them 4 with card.8 going out; 5966
+ (7/9) 6; 5967 (6/9) 5; 5968 (6/9, the way stood) 5: 38. Up 4706
+ (6/9) 5; 4707 (7/9) 6; 4708 (7/9, stood) 6; 4709 (8/9) 22: 39.
+ The farthest a joint stood from the middle of a card it stood
+ through: 86.9 mm (index1, card.31, 5967). The nearest a joint
+ stood to a card's middle and not through: 20.4 mm (ring2, 4707).
+ So distance alone does not say through or not under 86.9 mm; the
+ card's turn does, and the prints carry no turn.
+
+(a) A BOWED WAY THAT STAYS OUTSIDE HIS CLOSED HAND
+ Form: for Donnie the place is not on cards.ts 1030's line but on a
+ way that leaves his fan away from his fingers, goes round a ball
+ about their middle and comes straight down to the row; the nine
+ going ticks take equal lengths of it. The ball's middle is carried
+ in the frame of his left hold (draw.ts 1868 has the hold's pose).
+ The sum (out of the ball by the shortest, round it, the tangent to
+ the row; his fan's middle is 80.2 mm from the ball's middle, his
+ row 361.2 mm, 170.3 degrees round from it):
+  ball   nearest joint   length   a going tick
+  95     46.7 at least   521.7    57.97 mm
+  100    51.7            535.1    59.46 mm
+  102    53.7            540.5    60.05 mm   (over)
+  110    61.7            562.1    62.45 mm   (over)
+  135    86.7            630.8    70.09 mm   (over)
+ LARGEST STEP BY MY SUM: 59.46 mm with a ball of 100 mm, the widest
+ that stays inside 60 mm. No more than 0.54 mm inside the bar.
+ PAIRS FORECAST: with a ball of 135 mm no joint is nearer a card's
+ middle than 86.7 mm and by the prints none stands through: his own
+ cards 0 out of his hand; but 70.09 mm a tick is over the bar. With
+ the ball of 100 mm the cards pass 51.7 mm or more from the joints,
+ nearer than in his hand now (56.9 mm, pinky1): through or not hangs
+ on the turn: UNKNOWN by arithmetic, between 4 a way (index1's one
+ point of 49, as in hand) and the top's 38 and 39.
+ The turn: qWayTurn as now, 26 degrees a tick at the most.
+ LINES: about 25 in draw.ts (the ball's middle in the hold's frame
+ as two constants MEASURED from the print, the bowed place, the
+ call), none elsewhere.
+
+(b) H'S KEEPING SPREAD OVER THE LAST TICKS, NO TICK OVER 60 mm
+ Form: for Donnie the drawn share is the world's share times 9/8,
+ 1 at the most: in his hand at 8/9, then eight equal steps of the
+ same straight line; the turn by qWayTurn over 8 steps, not 9.
+ The sum: 440.4 / 8 = 55.05 mm. Keeping two going ticks in his
+ hand leaves 7 steps: 62.92 mm, over (60.88 mm on the way down
+ from 5968, his hand being nearer the row: still over). So one
+ going tick is the most that can be kept inside 60 mm.
+ LARGEST STEP BY MY SUM: 55.05 mm. The turn 26 degrees a tick.
+ PAIRS FORECAST: no fall. The tick at 8/9 is clear (in his hand:
+ index1 1, and on 5965 the 4 with card.8). But the card is then
+ drawn at 0.875 of the line on the tick at 7/9, 6 mm from where the
+ top has it at 8/9 (22 pairs), at 0.75 on the ticks at 6/9, and at
+ 0.625 on the tick at 5/9 (between the top's 5 and none: UNKNOWN).
+  down: 5 + about 18 + about 6 + about 6 + 0 to 5 = 35 to 40
+        (top 38);
+  up: the tick the way stands falls on the 0.875 place: 1 + about
+      22 + about 22 + about 6 + 0 to 5 = 51 to 56 (top 39): worse.
+ LINES: about 6 in draw.ts (the share, the place, the turn by
+ qWayTurn with 8, and qWayTurn added to the import), none elsewhere.
+
+WHICH HAS THE SMALLER LARGEST STEP
+ (b), 55.05 mm against (a)'s 59.46 mm. By (2) of B6922 the trial is
+ (b). By the same sums (b) does not keep the pairs down, and the
+ only form of (a) inside 60 mm passes his joints nearer than his
+ hand holds the cards now. Said before the start, not after it.
+ Under 60 mm a tick the card takes three going ticks to cross the
+ 150 mm about his fingers on either form; H crossed it in one.
+
+WHAT LIES IN HIS FINGERS' POSE stays named for the men's builder on
+b6912.2.paper.txt section 6; nothing is sent to him.
+GUARD: B6922 (5) says "no start under 1,640 MB free on root; stop
+at 1,600 MB". My paper stands: 1,640 and 1,600 MB are read on the
+AVAILABLE column of memory, and the floor on / is 2,000 MB free.
