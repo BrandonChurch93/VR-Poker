@@ -4597,3 +4597,44 @@ Forecast, the lips' box of 799, at both frames:
   under 100.
 - BS4: (f): under 150 over 10 degrees off, largest under 100.
 - BS5: (g): under 100 over 10 degrees off.
+
+## The two frames by shape, by sum: the read (6:44 PM MT). BS3, BS4, BS5 FELL; BS1, BS2 held
+
+My sum of 45b5fd76c, not changed; forecast at 4d4681b2c before
+the runs; ecafd11e read back after. Records, 14: b6437/b6635_
+shaded_normal_by_sum_at_the_whole_frame_for_viseme_{ch_cap,
+o_cap}_film_ecafd11e_rows_*.json. Not read against his
+records: none holds a sum or a whole frame. The table is laid
+from the records by a line of my own, NOT a committed reader.
+The files' frames, not what the page draws; TIER film; NOT
+FITTED; ON PAPER; no file made; no draw. Lips' box of 799:
+| rows given in memory | E1.10 frame 32: rows | over 10 deg off | over 20 | largest, deg | G3.07 frame 187: rows | over 10 deg off | over 20 | largest, deg |
+|---|---|---|---|---|---|---|---|---|
+| (a) none | 0 | 595 | 268 | 86.5 | 0 | 560 | 261 | 91.6 |
+| (b) the five | 9,655 | 426 | 135 | 132.0 | 9,655 | 473 | 163 | 141.5 |
+| (c) the mouthSmile pair | 3,344 | 532 | 159 | 96.4 | 3,344 | 500 | 168 | 112.1 |
+| (d) the cheekSquint pair | 3,100 | 601 | 271 | 105.0 | 3,100 | 568 | 262 | 95.2 |
+| (e) jawOpen | 3,211 | 552 | 196 | 83.0 | 3,211 | 535 | 227 | 90.5 |
+| (f) the five and the frame's visemes | 11,993 | 172 | 88 | 142.2 | 13,482 | 157 | 89 | 143.0 |
+| (g) all | 21,001 | 195 | 104 | 145.0 | 17,291 | 157 | 89 | 143.0 |
+- BS1 held: (a) 595 and 560, his reader's counts on ecafd11e.
+- BS2 held: (b) 426 and 473, largest 132.0 and 141.5: the
+  scratch's own counts and largests.
+- BS3 FELL: the largest with (c), the mouthSmile pair's rows
+  alone, is 96.4 and 112.1 (forecast over 120); with (d) 105.0
+  and 95.2 (forecast under 100: not at E1.10); with (e) 83.0
+  and 90.5. No one of the three makes the 132.0 or the 141.5
+  alone; the five together do.
+- BS4 FELL: (f) 172 and 157 over 10 degrees off (forecast
+  under 150), largest 142.2 and 143.0 (forecast under 100).
+- BS5 FELL: (g), a row on every shape of the frame: 195 and
+  157 over 10 degrees off (forecast under 100); largest 145.0
+  and 143.0.
+So at these two whole frames, on paper, a row on every shape
+the frame holds lowers the count over 10 degrees off (595 to
+195; 560 to 157) and raises the box's largest off (86.5 to
+145.0; 91.6 to 143.0). The sum says counts, not which points:
+how many points read further off with all rows is UNKNOWN to
+this read. I name no cause. Nothing is made, fitted or
+offered; nothing MET.
+Forecasts in all: 340 cells, 78 not held, 4 not judged.
