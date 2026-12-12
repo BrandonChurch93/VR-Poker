@@ -906,3 +906,18 @@ Why: NOT READ. Nothing MET. Item 218.
 Next: forecast, one start. Mail 8:52 AM.
 
 SENT 8:26 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 8:42 AM MT Dec 12 (149 words)
+
+Clock 8:42 AM MT. Disk / 2966 MB. Tip 53d10f6db. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: B7045 (2) says ONE start; its reads were already run as THREE (OK 8:28, OL 8:29, OM 8:31 to 8:40), forecasts pushed first, before your mail. Nothing started again.
+181 of 784 forecasts fallen, 5 not judged. New: OK3, OK4, OK5, OL4, OM3, OM4.
+Expected on sound and cue (forecast 5892c6acb): over scaled. Held.
+Rows fitted to the join's face, NOT FITTED, mean off scaled, by size, evenly; files b6437/b6945_*_the_joins_laugh_*:
+At it: film 13.73, 0.01, 0.01; rough 19.98, 0.02, 0.02.
+7 other faces, film: 3.09-9.9; 3.24-5.17; 3.34-5.29.
+Lines: film 4.723, 4.77, 4.746; rough 5.665, 5.556, 5.517.
+Sound, cue: film 3.431, 4.171, 3.804; rough 4.257, 5.796, 5.232.
+Guard: none differs. None picked.
+Why: NOT READ. Nothing MET. Items 219 to 221.
+Next: forecast, one start. Mail 9:05 AM.
