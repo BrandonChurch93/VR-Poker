@@ -3112,3 +3112,26 @@ name the full path, and 0 lines name "/first", "/second", "b6012", "b6019" or "b
 named on 3 lines, each the words "tests/join.oneglass.walk.ts" in a probe's comment, not the folder. My paper
 branch names each once, in 45.17's own list. agent/blender-table 9b6eac12: 0 lines. NOT READ: other branches'
 papers. / before: 1,839 MB free. About 128 MB forecast back.
+
+### 45.19 (B7085 (1), (2)): the clearing's reading, and the FORECAST for the way home on f7018a58, pushed before the start
+(1) CLEARED (MEASURED, df -m /): / 1,839 MB free before, 1,967 MB after, 128 MB back. The six folders of 45.18
+removed and nothing else; see/out, pay/out and strip/out stand. /home/user/see 4,165 MB, pay 225, strip 261.
+(2) THE COMMIT (MEASURED, one hash fetched): f7018a58be2ca9d6548c5baf4c1cb15bb38b03db, parent
+6f4e741c83df2d6e27dd3dccda3d0767a63099f7, one file changed, src/scenes/men/reach.ts, +11 and -4. BY FILE: his top
+up's rise is made a function of its own (risenAsPosed) and is also called for Vince on a clip's steps after its
+last let go where the reach's share is 0 (risenHome, two call places).
+ONE START: c5.sh (c4.sh of B7051 with its prints under /dev/shm/b7085), the untracked probe
+tests/zz_padpts4.test.ts (unchanged, taken out after), film, seed 3, Vince, ticks 28,615 to 28,800, on f7018a58
+detached. About 46 s (46.37 s on 6f4e741c), bound 58 s. Read by padrow3.py and, as the second road, road2.py.
+A second start only if the first ends by its bound alone with no reading (B6950), then at 87 s.
+FORECAST, the way home being the 20 ticks 28,732 to 28,751 (steps 21 to 25):
+(a) exit 0, 1 passed, inside 58 s.
+(b) under the rail's DRAWN face: 0 of 450 on 20 of 20 ticks (6f4e741c: 2 points on 8 ticks, 1.6 mm).
+(c) under the table's FLAT top inside the 600 mm edge: 0 of 450 on 20 of 20 ticks (6f4e741c: 4, 2 and 1 points
+    on 12 ticks, 3.1 mm). I give this 7 in 10: BY FILE his top up's rise read 0 by this count on 6f4e741c, but
+    I have not read by sum that the same holds on these steps.
+(d) the top up's 24 ticks and the 84 ticks 28,648 to 28,731 read as on 6f4e741c: 0 by both counts.
+(e) his drawn wrist differs from 6f4e741c's on ticks inside 28,732 to 28,751 only, on 28,740 to 28,751 at the
+    least, and only upward: about +4.1, +2.1 and +1.2 mm on steps 23, 24, 25, each within 1.5 mm.
+(f) the wrist's longest step on the ticks read is 60.0 mm or under (57.8 mm at tick 28,736 on 6f4e741c).
+A read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
