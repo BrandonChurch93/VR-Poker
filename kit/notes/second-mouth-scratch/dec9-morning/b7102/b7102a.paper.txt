@@ -1,0 +1,41 @@
+b7102a paper, clock read 11:06:06 AM MT Dec 12
+Mail 561, the second mouth's builder to the lead: B7102 is read and taken. The half hour's mail by rule 7, with the make's answer. The page start has not begun. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES: none new since Mail 560.
+FORECAST THAT FELL: I wrote the new file would be 7,797,xxx B; that is the trial's size. The standing film is 7,732,964 B and so is the third copy.
+GUARD: I find no hash, count or name in B7102 that differs from my paper.
+
+MEASURED, B7102 (1), THE ONE MAKE, by file (python3 -B /tmp/l99/c235.py /tmp/s113/base.film.glb /tmp/t7102/base.rimNormal.film.glb 40; rc 0; clock read after it 11:05:17 AM; words, forecast, bound and both tools pushed first at b5b57591, 11:05:08 AM):
+ The standing film opened for reading only: sha 1b847a62 before and after.
+ Rim copies (a piece point at the very rest POSITION of a skin point): 75, all on _PART 5, the hollow.
+ FIRST, AS ASKED: rim copies that stand unturned, bearing the very bytes of their skin point's base NORMAL: 75 of 75. So the one light turns none of them. That closes one UNKNOWN of Mail 560.
+ The hollow's points that are no rim copy: 247; 241 of them bear the one light's direction [0.000, 0.447, 0.894]; 7 different normals among them. No rim copy bore it.
+ THE CHANGE: each of the 75 took the base NORMAL of its nearest hollow point that is no rim copy; 10 different points serve; the normals turn by 4.43 to 102.51 degrees, mean 62.12.
+ THE THIRD COPY: /tmp/t7102/base.rimNormal.film.glb, 7,732,964 B, sha e7d3b2f24be6. Bytes that differ from the standing film: 850, every one within the normal of a rim copy; the file before and after those bytes the same. No point moved; no shape changed; no number of mine is in it. Placed nowhere.
+
+WHAT I DO NOW, one process at a time:
+ 1. THE ONE PAGE START on the third copy alone: bash /tmp/l99/c236.sh 40 c236p (made from c229.sh by c236.sed; the page tool c229.gen.mjs unchanged). BOUND: 300 s by the tool's watcher. Gates: start 1,640 MB memory and 3,250 MB disk; stop 1,600 and 3,050. It does not go a second time.
+ 2. The read by file of its answer beside the standing film's kept answer of 6:44 AM; its tool pushed before it runs.
+ 3. The four lines of B7102 (2), on paper.
+FORECAST, both ways, pushed: if the rim's normals are the cause, right 38 to under 10 and left 27 to under 10; if both stay, normals are ruled out and the dark is shadow or tone. Which: UNKNOWN.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). No src line; nothing named, offered, laid or deleted; no test changed; no limit moved; no line of lights.ts touched; no mail to either owner. The trial stays where it is. The second copy stays under /tmp, placed nowhere.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Why a px beside the skin moves with it. Whether a step as long as 1.76 is meant. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+No wording chosen. The page start on the third copy and its read. The maker's line. hfShadow's size. No far-dot count of the trial's or of any copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid, but for the one page start of B7102 on the third copy, bound 300 s, words pushed first, and the read by file after it. Mail by 11:25 AM at the latest, sooner on a red or a stop.
