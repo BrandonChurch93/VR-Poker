@@ -1,0 +1,29 @@
+#!/bin/bash
+# /dev/shm/b6759/r2.sh: B6875 (a). Six reads, one after the other, one process at a time, of the men's builder's
+# scratch commit 058b0574 with the one untracked probe (tests/zz_wristread.test.ts, unchanged). df before each
+# start; no start under 1,640 MB; a run still alive is refused.
+cd /home/user/wt
+R=058b0574233592fdd9d547264c005c074ea80431
+while read -r tag seed man from to bound; do
+  out=/dev/shm/b6759/r2.$tag.out.txt; rm -f /dev/shm/b6759/r2.$tag.avail.txt
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+  echo "COMMAND ZZ_SEED=$seed ZZ_MAN=$man ZZ_FROM=$from ZZ_TO=$to NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts" >> $out
+  if [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short)" != "?? tests/zz_wristread.test.ts" ]; then echo "NOT STARTED not 058b0574 with the one probe" >> $out; break; fi
+  if [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; break; fi
+  if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; break; fi
+  s=$(date +%s)
+  ( while sleep 5; do echo "$(free -m | awk '/Mem/{print $7}')" >> /dev/shm/b6759/r2.$tag.avail.txt; done ) & w=$!
+  ZZ_SEED=$seed ZZ_MAN=$man ZZ_FROM=$from ZZ_TO=$to NO_COLOR=1 timeout $bound npx vitest run tests/zz_wristread.test.ts >> $out 2>&1; x=$?
+  kill $w 2>/dev/null
+  echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); least available $(sort -n /dev/shm/b6759/r2.$tag.avail.txt 2>/dev/null | head -1) MB" >> $out
+  if [ "$x" != 0 ]; then break; fi
+done <<LIST
+s2.Donnie 2 Donnie 47380 47500 85
+s3.Vince 3 Vince 28615 28740 54
+s3.Donnie 3 Donnie 85890 86010 151
+s1987.Donnie 1987 Donnie 38860 38980 71
+s1987.Vince.ante 1987 Vince 68305 68425 121
+s1987.Vince.call 1987 Vince 93670 93790 164
+LIST
+touch /dev/shm/b6759/r2.done

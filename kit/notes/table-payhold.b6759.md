@@ -1005,3 +1005,29 @@ carry "tests/table.twonights on the trial" as not done; which earlier ones do: N
   step; the first draw with the stamp and its step in mm. That would make eight cases of Vince and Donnie.
 - What it would not give: a row of record. Seed 1 is not a seed of tests/men.wrists60 (2, 1987, 3).
 - Odds, mine: both payments found in the span 8 in 10; a step over 60 mm at one of them 8 in 10.
+
+## 29. B6875 (a) (12:53 AM, Dec 12): my six cases read on the men's builder's scratch commit 058b0574
+
+### 29.1 FORECAST, pushed before the first start (mine, NOT MEASURED but where said)
+- What is read: 058b0574233592fdd9d547264c005c074ea80431 (parent e9a41626, whose parent is 993a2475; MEASURED by
+  git log), fetched by that one hash (root 1,865 to 1,860 MB by the fetch, MEASURED). Its diff from 993a2475:
+  src/scenes/men/reach.ts and tests/men.heldpush.test.ts, 363 lines in, 23 out; no line of src/scenes/table
+  (MEASURED by git diff --stat). Read in my own clone at a detached HEAD with the one untracked probe
+  (tests/zz_wristread.test.ts, unchanged). Nothing is written to his branch.
+- Six starts, one process at a time, runner kit/notes/b6759/r2.sh.txt. Seconds by 1.36 ms a tick and 3.5 s:
+  seed 2 Donnie 47,380 to 47,500: 68 s (bound 85); seed 3 Vince 28,615 to 28,740: 43 s (54); seed 3 Donnie
+  85,890 to 86,010: 121 s (151); seed 1987 Donnie 38,860 to 38,980: 57 s (71); seed 1987 Vince 68,305 to
+  68,425: 97 s (121); seed 1987 Vince 93,670 to 93,790: 131 s (164). All six: 517 s.
+- Root: 0 MB by the reads (prints go to /dev/shm). No start under 1,640 MB.
+- Exit 0 and "1 passed (1)" on each: 9 in 10.
+- The ticks of hold, of the action's first tick and of the push are the same as on 993a2475 at all six (the
+  stamp is the table's, his diff has no table line): 9 in 10.
+- The wrist's step on the first draw with the stamp (on 993a2475: 195.2, 116.4, 58.5, 169.2, 68.0, 73.5 mm):
+  seed 2's at or under 60.0 mm: 8 in 10. All six at or under 60.0 mm: 4 in 10. All six at or under 62 mm:
+  6 in 10.
+- Donnie's five steps of seed 3 after his raise's push (66.2 to 66.4 mm on 993a2475) at or under 60.0 mm:
+  7 in 10.
+- The largest wrist step of each whole span at or under 60.0 mm on all six: 3 in 10.
+- A stack's first tick off its place later than on 993a2475 at one case or more (his giver and namer are
+  changed): 6 in 10.
+If a line falls it is said as fallen with its number; no cause beyond the print.
