@@ -2077,6 +2077,26 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   cause supposed. Nothing MET; no set picked or offered.
 - Tally: 566 cells, 129 not held, 5 not judged.
 
+176. Added 2:06 AM MT Dec 12: read MX by sum, NO head file made, NO
+  frame read (reader 45b5fd76c unchanged; six records b6437/
+  b6884_by_sum_frownright_136_nosesneerright_84_pressright_17_
+  rows_{none,all,frown,nosesneer,press,frown_nosesneer}.json).
+  Film ecafd11e NOT FITTED; NO frame read; ONE face of my own
+  making: mouthFrownRight at byte 136, noseSneerRight at 84,
+  mouthPressRight at 17 (read MW's mean bytes at the Right
+  three's further off); 620 points of the lips' box moved. Rows
+  in memory on / mean off degrees / points off over 10, over 30:
+  none / 6.44 / 79, 14.
+  all three / 8.85 / 111, 59.
+  mouthFrownRight alone / 10.04 / 146, 57.
+  noseSneerRight alone / 6.91 / 114, 22.
+  mouthPressRight alone / 6.34 / 78, 14.
+  mouthFrownRight with noseSneerRight / 8.86 / 112, 58.
+  MX1, MX2, MX3 HELD. Read against his records: none holds
+  these. Why: NOT READ. No cause supposed. Nothing MET; no set
+  picked or offered.
+- Tally: 569 cells, 129 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
