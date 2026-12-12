@@ -943,3 +943,25 @@ Fetched: c0ae95292bb2647aed089c45e2f293786bedfa7e alone (no blobs), then its nin
 - WHAT THE PRINTS DO NOT HOLD: a card line carries a place and a distance, no turn. So "no card is seen to
   gain" is of the PLACE of five cards at two holds; his own words. That each print came of its tree: STATED
   by the raw prints' HEAD lines.
+
+## 28. B6855 (4): tests/table.loosesteps and tests/table.twonights on the trial 993a2475
+
+### 28.1 FORECAST, pushed before the start (mine, NOT MEASURED but where said)
+MY MISS, said first: my NOT DONE lists since 10:26 PM name "tests/table.twonights on the trial" as not done.
+Section 2 of this paper has it RUN on 993a2475 at 9:55:51 PM: 2 of 2 green, 196 s (print
+/dev/shm/b6759/f5.twonights.out.txt). The lead's word of B6855 (4) is for both files, so it runs again; the
+9:55 PM read is the second road for it. tests/table.loosesteps was not run on the trial.
+Runner kit/notes/b6759/two.sh.txt, on 993a2475a6cac9b76fc90ac0adf4c8357927b463 with changes 0, one process
+at a time, each file its own start, loosesteps first.
+- tests/table.loosesteps.test.ts (1 row, seed 2 rough, the whole night, its own limit 600 s): 210 s by the
+  wall (150 to 250; a guess from 1.3 ms a tick with the men drawn and the second table's 200 s for a whole
+  night of seed 2 drawn whole on his machine); bound 262 s.
+- tests/table.twonights.test.ts (2 rows): 196 s (MEASURED at 9:55 PM); bound 245 s.
+- Together 406 s; the bound for both 507 s, under 600. So both go.
+- Verdicts: loosesteps GREEN, 1 of 1, 6 in 10 (the table's steps over 60 mm 0 against 0 at the most; the
+  largest step under 100 mm; a man's glass in his hand at most 16); WEAK: its state on 0743e0b4 is not in
+  my papers. If red: the row by name with its first line. twonights GREEN, 2 of 2, 9 in 10, with the same
+  print as at 9:55 PM (25 stacks; top_up 20; "call by call" 1).
+- Root 1,866 MB before, within 20 MB of it after each (a vitest temp folder may stay if a start is ended
+  from outside; it is then taken out). No start under 1,640.
+- The second does not start if the first is ended from outside at its bound; then I mail.

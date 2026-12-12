@@ -1,0 +1,25 @@
+#!/bin/bash
+# /dev/shm/b6759/two.sh: B6855 (4). tests/table.loosesteps then tests/table.twonights on 993a2475, changes 0,
+# one process at a time, each its own start; df before each; no start under 1,640 MB; a run still alive is
+# refused; loosesteps ended from outside at 262 s, twonights at 245 s; the second does not start if the
+# first was ended from outside.
+cd /home/user/wt
+rm -f /dev/shm/b6759/two.done
+one() { # <tag> <file> <bound>
+  tag="$1"; f="$2"; bound="$3"; out=/dev/shm/b6759/two.$tag.out.txt; rm -f /dev/shm/b6759/two.$tag.avail.txt
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+  echo "COMMAND NO_COLOR=1 timeout $bound npx vitest run $f" >> $out
+  if [ "$(git rev-parse HEAD)" != 993a2475a6cac9b76fc90ac0adf4c8357927b463 ] || [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED not 993a2475 clean" >> $out; return 9; fi
+  if [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; return 9; fi
+  if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; return 9; fi
+  s=$(date +%s)
+  ( while sleep 5; do echo "$(free -m | awk '/Mem/{print $7}')" >> /dev/shm/b6759/two.$tag.avail.txt; done ) & w=$!
+  NO_COLOR=1 timeout $bound npx vitest run "$f" >> $out 2>&1; x=$?
+  kill $w 2>/dev/null
+  echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); least available $(sort -n /dev/shm/b6759/two.$tag.avail.txt 2>/dev/null | head -1) MB" >> $out
+  return $x
+}
+one loosesteps tests/table.loosesteps.test.ts 262; x=$?
+if [ $x != 124 ] && [ $x != 9 ]; then one twonights tests/table.twonights.test.ts 245; fi
+touch /dev/shm/b6759/two.done
