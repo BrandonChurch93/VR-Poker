@@ -1,0 +1,6 @@
+8:42:48 PM before the ONE page run of B6724 (3): root 1997 MB, /dev/shm 2328 MB, load 0.05, memory 5167 MB; the browser /home/user/.cache/ms-playwright/chromium_headless_shell-1255/chrome-headless-shell-linux64/chrome-headless-shell (Google Chrome for Testing 159.0.8154.6 ); the drawer sha256 009fe0ef5ea81af1; near.json sha256 0154410dcc1c6159; b6697's print sha256 5252eb12a6564611
+the tip's page lib by its path gives: args formatOf freeDiskGb freePort now openPage pngOf record seconds writeRecord
+the run: exit 0 (124: stopped by the clock at 400 s), 328 s
+files: 39, png 33, 49 MB
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; the root tree after: status []
+8:48:16 PM after the run: root 1997 MB, /dev/shm 2280 MB, memory 5110 MB; processes of the shell left: 0
