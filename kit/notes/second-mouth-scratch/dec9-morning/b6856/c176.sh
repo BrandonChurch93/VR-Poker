@@ -1,5 +1,5 @@
 #!/bin/bash
-# c176.sh <print limit>  -- B6856 (5): by file, does any script in the chain of the draws run an install or fetch a package?
+# c176.sh <print limit> [a laid test file ...]  -- B6856 (5): by file, does any script in the chain of the draws run an install or fetch a package?
 # Reads only. Writes one scratch file of its own under /tmp/l99 and removes it. Runs no npm, no npx, no node, no test.
 # Deletes nothing else. Meets nothing.
 L=${1:?print limit}; T=/tmp/l99/c176.tmp.$$; W=/tmp/wtJ
@@ -35,6 +35,12 @@ echo "TEST FILES under tests/ with a child process: $(grep -lE "$RUN" $W/tests/*
 grep -lE "$RUN" $W/tests/*.ts 2>/dev/null | xargs -r grep -nE "$PAT" | cut -c1-170 | sed "s|$W/||; s/^/   /"
 for t in $(grep -ohE 'tests/[A-Za-z0-9_.-]+\.ts' /tmp/don/onec.sh /tmp/don/cap.sh /tmp/l99/c165_chain.sh 2>/dev/null | sort -u); do
   [ -f "$W/$t" ] && echo "THE DRAWS' TEST $t: with a child process: $(grep -cE "$RUN" "$W/$t"); that match the pattern: $(grep -cE "$PAT" "$W/$t")"
+done
+shift
+for x in "$@"; do
+  if [ -f "$x" ]; then echo "THE DRAWS' LAID TEST $x: $(wc -l < "$x") lines, sha256 $(sha256sum "$x" | cut -c1-12); with a child process: $(grep -cE "$RUN" "$x"); that match the pattern: $(grep -cE "$PAT" "$x"); import lines from outside the tree (node: or a bare name): $(grep -cE "^import .* from ['\"](node:[a-z_/]+|[a-z@][^'\"./]*[^'\"]*)['\"]" "$x")"
+    grep -nE "$RUN|$PAT" "$x" | cut -c1-160 | sed 's/^/   /'; grep -ohE "from ['\"](node:[a-z_/]+|[a-z@][^'\"]*)['\"]" "$x" | sort -u | tr '\n' ' ' | cut -c1-170 | sed 's/^/   imports: /'; echo
+  else echo "THE DRAWS' LAID TEST $x: NOT THERE"; fi
 done
 echo "NPM'S CACHE: ~/.npmrc $([ -f /home/user/.npmrc ] && echo "there, cache lines $(grep -ciE '^cache' /home/user/.npmrc)" || echo 'not there'); npm_config_cache in my shell: ${npm_config_cache:-not set}; /home/user/.npm/_cacache $(du -sm /home/user/.npm/_cacache 2>/dev/null | cut -f1) MB; /home/user/.npm/_npx $(du -sm /home/user/.npm/_npx 2>/dev/null | cut -f1) MB"
 echo "THE BROWSER: /home/user/.cache/ms-playwright $(du -sm /home/user/.cache/ms-playwright 2>/dev/null | cut -f1) MB, folders $(ls /home/user/.cache/ms-playwright 2>/dev/null | wc -l) (not under .npm)"
