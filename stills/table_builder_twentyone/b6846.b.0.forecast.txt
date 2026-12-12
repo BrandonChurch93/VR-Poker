@@ -1,0 +1,69 @@
+B6846 (b): WORDS AND FORECAST, PUSHED BEFORE A RUN.
+Written 12:06:50 AM MT, Dec 12 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN against every second and mm.
+Nothing is offered or laid; no test of record is written or changed.
+
+THE PROBE: zz_nightcards (beside this paper, b6846.zz_nightcards.test.ts
+.txt; sha256 da5b185e...; 193 lines), untracked, taken out again after
+each run. It names no sliceThen: the SAME file on both trees.
+ The whole night of the seed, the whole scene drawn on EVERY tick,
+ nothing posed by the probe. On every tick, for every card that asks
+ for a man's hold of a tick gone by (as the drawer's two callers of
+ holdLThen ask: a card that left a hand on a path; a card laid on its
+ way down): its DRAWN PLACE (mm, 3 places) and its DRAWN TURN (a
+ quaternion, 5 places), read from the cards' one mesh as tests/
+ table.cutalone reads it. Three men's cards. On a tick a card of
+ Sal's asks: Sal's left hold as drawn too.
+ NOT typechecked and NOT run before. Syntax only: node_modules/.bin/
+ esbuild --log-level=warning <the file>, exit 0. A fault of the
+ probe's own at its last lines would show only at a run's end; such a
+ run is NOT REPORTED and I mail.
+ CHANGED FROM MY MAIL OF 12:03:51 AM: I said the scene would be drawn
+ only near each hold. It is drawn on every tick of the night instead:
+ runs 1 to 4 of B6820 did that inside 365 s, so nothing is left weak
+ on that score.
+
+THE RUNNER (b6846.sh.txt): /tmp/b6846.sh 2, then /tmp/b6846.sh 1987.
+One process at a time, nothing beside one; git only between runs. Not
+started under 1,640 MB on the available column or under 2,000 MB free
+on /; stopped under 1,600 MB available and at its bound, 1.25 times
+the forecast seconds to the second below. A run cut is NOT REPORTED,
+not run again, and I mail.
+   ZZ_SEED=<n> ZZ_OUT=<out> NO_COLOR=1 npx vitest run --project unit
+     tests/zz_nightcards.test.ts
+ b1  seed 2, the trial fb4b3b9c      forecast 210 s, bound 262 s
+ b2  seed 2, the top 0743e0b4        forecast 210 s, bound 262 s
+ b3  seed 1987, the trial fb4b3b9c   forecast 370 s, bound 462 s
+ b4  seed 1987, the top 0743e0b4     forecast 370 s, bound 462 s
+ b3 and b4 are started ONLY IF b1 and b2 both end inside 262 s with
+ exit 0. A top's run is not started if its trial's run did not exit 0.
+ The seconds are from runs 1 to 4 of B6820, which drew the whole
+ scene on every tick of the same nights and posed besides (210, 207,
+ 364, 359 s by the wall). Least available: 6,500 MB (6,646 there).
+ The lead's line: seed 2's forecast is 210 s, under 600 s, so I start.
+
+WHAT WILL BE READ (my forecast)
+ Seed 2: 71,492 ticks drawn; 98 holds asked (Sal 55, of them down 39,
+  path 6, down+path 10; Vince 19; Donnie 24: run 3's print); lines of
+  a card: UNKNOWN, my guess 6,000 to 8,000 (1,403 ticks asked by a
+  hold in run 3, 5 cards a hold); Sal's hold on at most 734 ticks.
+ Seed 1987: 166 holds asked (Sal 85: down 58, path 11, down+path 16;
+  Vince 38; Donnie 43: run 4's print); Sal's hold on at most 1,136.
+ LINES THAT DIFFER between the trial and the top: 0, at every kind of
+  hold, for every man, in both seeds; the two raws the same to the
+  byte. In place: 0, as B6840 (2) read at two holds. In turn: 0, by my
+  reading that at a down hold Sal's turn is from fixed axes
+  (cards.ts 879-893). That reading is the weak part.
+ IF IT FALLS, I expect it at Sal's holds of the kind DOWN that the
+  trial mends (53836 and 57225 of seed 2; 50045 and 56479 of seed
+  1987), in the TURN and not the place, on up to 12 ticks by 5 cards
+  a hold: at most 120 lines in a seed. At a hold of the kind path or
+  down+path: 0 (the top's pose is 0.000 mm off at all of them but
+  116008 of seed 1987, 0.151 mm, the same with the trial).
+
+WHAT IS PUSHED AFTER: the small raw prints of vitest; one print a seed
+from b6846cmp.py (beside this paper): the two raws' sums, counts by
+seat and kind of hold, the first 40 lines that differ, and at the
+four holds the trial mends the gap from Sal's hand as drawn to his
+card as drawn on both trees. The raws of the cards stay on my disk in
+/home/user/raw. Mail at the end of seed 2 and at the end of (b).

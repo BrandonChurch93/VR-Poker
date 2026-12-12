@@ -1,0 +1,69 @@
+# /tmp/b6846cmp.py <trial's out> <top's out> [hold hold ...]
+# B6846 (b): the two trees' raws of zz_nightcards set beside each other. Counts by seat and kind of hold, the
+# first 40 lines that differ, and at the holds named (Sal's) the gap from his hand as drawn to his card as drawn.
+import sys, math, hashlib
+def load(p):
+    b = open(p, 'rb').read(); N = {}; H = {}; head = ''
+    for l in b.decode().splitlines():
+        w = l.split()
+        if l.startswith('ZZN HEAD'): head = l
+        elif w[0] == 'H': H[int(w[1])] = tuple(map(float, w[2:5]))
+        elif w[0] == 'N':
+            k = (int(w[1]), w[2], w[3], w[4], int(w[5]))
+            N[k] = None if w[6] == 'not' else (tuple(map(float, w[6:9])), tuple(map(float, w[9:13])), ' '.join(w[6:]))
+    return b, head, N, H
+tb, thead, TN, TH = load(sys.argv[1]); pb, phead, PN, PH = load(sys.argv[2]); named = [int(x) for x in sys.argv[3:]]
+print('COMMAND  python3 /tmp/b6846cmp.py <trial\'s out> <top\'s out> ' + ' '.join(map(str, named)))
+for nm, b, N, H in (('trial', tb, TN, TH), ('top  ', pb, PN, PH)):
+    print(' %s sha256 %s, %d bytes, %d lines of a card, %d of Sal\'s hold' % (nm, hashlib.sha256(b).hexdigest()[:16], len(b), len(N), len(H)))
+print(' the two raws the same to the byte: ' + ('YES' if tb == pb else 'NO'))
+print(' the two heads the same: ' + ('YES' if thead == phead else 'NO'))
+h = thead.replace('ZZN HEAD ', '')
+while h:
+    cut = h if len(h) <= 76 else h[:h.rfind(' ', 0, 76)]
+    print('   ' + cut); h = h[len(cut):].strip()
+only_t = [k for k in TN if k not in PN]; only_p = [k for k in PN if k not in TN]
+print(' lines of a card only on the trial: %d; only on the top: %d' % (len(only_t), len(only_p)))
+kinds = {}
+for k in TN: kinds.setdefault((k[2], k[4]), set()).add(k[3])
+def apart(a, b):
+    mm = math.dist(a[0], b[0]); d = abs(sum(x * y for x, y in zip(a[1], b[1])))
+    n = math.sqrt(sum(x * x for x in a[1]) * sum(x * x for x in b[1]))
+    return mm, math.degrees(2 * math.acos(min(1.0, d / n))) if n > 0 else 0.0
+rows = {}; diff = []
+for k in sorted(TN):
+    kind = '+'.join(sorted(kinds[(k[2], k[4])])); r = rows.setdefault((k[2], kind), {'holds': set(), 'lines': 0, 'differ': 0, 'mm': 0.0, 'deg': 0.0})
+    r['holds'].add(k[4]); r['lines'] += 1
+    a = TN[k]; b = PN.get(k)
+    if a is None or b is None:
+        if (a is None) != (b is None) or k not in PN: r['differ'] += 1; diff.append((k, None, None))
+        continue
+    if a[2] != b[2]:
+        mm, deg = apart(a, b); r['differ'] += 1; r['mm'] = max(r['mm'], mm); r['deg'] = max(r['deg'], deg); diff.append((k, mm, deg))
+print()
+print('BY SEAT AND KIND OF HOLD ("differ" is by the text of the line)')
+print(' seat    kind of hold   holds  lines of a card  differ  place most  turn most')
+for (seat, kind) in sorted(rows):
+    r = rows[(seat, kind)]
+    print(' %-7s %-13s %6d %16d %7d %8.3f mm %7.3f deg' % (seat, kind, len(r['holds']), r['lines'], r['differ'], r['mm'], r['deg']))
+print(' ALL: %d holds, %d lines of a card, %d differ' % (len(kinds), len(TN), len(diff)))
+print()
+print('THE FIRST 40 LINES THAT DIFFER (of %d)' % len(diff))
+for k, mm, deg in diff[:40]:
+    print(' tick %d %s %s %s, hold of %d: ' % k + ('drawn on one tree only' if mm is None else 'place %.3f mm, turn %.3f deg apart' % (mm, deg)))
+if not diff: print(' none')
+for at in named:
+    print()
+    ks = sorted(k for k in TN if k[2] == 'Sal' and k[4] == at)
+    if not ks: print('SAL\'S HOLD OF %d: no line of a card' % at); continue
+    ticks = sorted(set(k[0] for k in ks)); nd = sum(1 for k, _, _ in diff if k[2] == 'Sal' and k[4] == at)
+    print('SAL\'S HOLD OF %d, kind %s: asked on ticks %d to %d (%d ticks),' % (at, '+'.join(sorted(kinds[('Sal', at)])), ticks[0], ticks[-1], len(ticks)))
+    print(' %d lines of a card, %d differ.' % (len(ks), nd))
+    print(' His hand as drawn on the tick to his card as drawn, mm: nearest, farthest')
+    print('  tick      trial               top')
+    for t in ticks:
+        out = []
+        for N, H in ((TN, TH), (PN, PH)):
+            g = [math.dist(H[t], N[k][0]) for k in ks if k[0] == t and N.get(k)] if t in H else []
+            out.append('%8.3f %8.3f' % (min(g), max(g)) if g else '   not read      ')
+        print('  %d  %s   %s' % (t, out[0], out[1]))
