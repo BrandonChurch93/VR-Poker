@@ -1320,3 +1320,52 @@ Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 1:10 PM MT Dec 12: both mails on B7171 (2), (3) to /root (1 of 2 low, 2 of 2 high with two pictures: the rough and film stills of seed 2 tick 21659 at the seat's own view, copies at 1430x804), delivered. The tip named in mail 1 (90990967d) is the tip before the mails' words were committed.
+
+## B7184 (2), (3): three mails, no picture attached
+
+### Mail 1 of 3 (148 words by wc -w)
+
+Donnie's head's second builder to the lead, B7184 (2), 1 of 3. Clock 1:26 PM MT, Dec 12; free 2812 MB; memory available 3515 MB; tip 607d06b88.
+MISS FIRST, mine: at 1:09 PM I wrote of /dev/shm "mine 52 MB; whose the rest is: NOT READ". Read now against my own STATE: 13 of its 19 folders are MY OWN old scratch, 3,586 MB of the 3,663. The memory short at the kill was held by me. Words taken back (item 264).
+(2) Read only; NOTHING deleted. Table: mail 2, b7184_dev_shm_listing.md.
+Of my 52 MB (s1), 41 MB can go: the 31 MB record b6704 (same bytes zipped in pushed commit c2713f6f6, by sha) and the 10 MB scratch film b6609 (same bytes on my scratch branch).
+Of my other 3,534 MB, which folder still feeds an open item: NOT READ.
+Guard: none. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 3 (149 words by wc -w)
+
+Second builder to the lead, B7184 (2), 2 of 3: /dev/shm by folder, MEASURED by du -sm. Whose: M = mine by my STATE; F = named by files of my folder alone; N = not named in my folder, whose NOT READ.
+folder|MB|whose|last change (MT)
+x|1,086|M|Dec 11 11:15 AM
+rr3|879|M|Dec 11 8:34 AM
+f|611|M|Dec 11 7:20 AM
+t|510|M|Dec 11 7:08 AM
+g|171|M|Dec 11 11:15 AM
+m|116|M|Dec 11 4:02 PM
+o|91|M|Dec 11 1:26 PM
+s1|52|M|Dec 12 1:09 PM
+sh|31|M|Dec 10 5:52 AM
+k|31|M|Dec 11 3:15 PM
+y1tree|26|F|Dec 8 8:24 PM
+b1dir|24|N|Dec 8 11:39 AM
+h|14|F|Dec 8 3:01 PM
+h2test|13|N|Dec 9 12:58 PM
+sheets|4|N|Dec 8 6:54 AM
+q|4|M|Dec 11 11:15 AM
+jr|4|N|Dec 9 1:33 PM
+pl1|2|M|Dec 9 1:33 PM
+fs1|2|M|Dec 9 5:49 AM
+loose files (32)|0.5|not read|Dec 11 5:10 PM
+Sums: M 3,586 MB, F 40, N 45; tmpfs 3,663 used of 3,979.
+Guard: none. Why: NOT READ. Nothing MET.
+
+### Mail 3 of 3 (148 words by wc -w)
+
+Second builder to the lead, B7184 (3), 3 of 3. No start spent.
+Next: item (4), the rough hairline (29 of Brandon's points over 3 mm, greatest 3.44): alone of what is left on rough. Forecast pushed first (03ef9af55); none missed.
+MEASURED by a rule of MINE on held stills, seat's view, rough against film, hairline's row by column; tick 21659: 161 columns, same row in 90, mean of size 1.49 px, over 4 px 15; tick 21644: 155, 87, 1.44, 14. Why those: NOT READ.
+By eye, whole at 1430x804: I cannot tell the two hairlines apart.
+Holding: NOT seen at the seat's size; row stands; no mend.
+Left: (8) lip's rim, film, ONE film start; (9) film alone, yours; (4)'s build, your choice. Items 264, 265.
+Guard: none. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
