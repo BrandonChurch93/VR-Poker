@@ -1,0 +1,57 @@
+most24_words.txt -- words, forecast and bound of the ONE start of 24 stills of the lead's B6990 (3) (6:21 AM), written and pushed before
+its wrapper exists. /root/vince_head_second. Clock read before this file was written: 6:23:26 AM MT, Dec 12.
+
+A DATED NOTE FIRST, beside most_draw_words.txt (which is not written again). The start that most_draw_words.txt describes was made at
+6:21:20 AM, as my Report 412 said I would unless the lead's word came first; B6990 came at 6:21 AM and holds that drawer on paper (5). I
+stopped the start by hand at 6:21:51 AM (the drawer took the first stop as its browser's end and went on to its next cell; I ended it; its wrapper's AFTER line reads 6:22:17 AM).
+MEASURED from its print (most_draw.run.print.txt): 56 s, 0 stills written, no reading; memory's low 4,258 MB; root 2,189 to 2,184 MB.
+The 5 MB on root are the stopped drawer's own built copy of the site, /tmp/vh/tip/out/work/site/p5279.FEKamm (5 MB by du), which a drawer
+that ends by itself deletes. It is named here before it is deleted: the wrapper of this start deletes it when it empties the scratch.
+The still errors in that print are after my stop; they say nothing of the drawer. D1 to D7 of most_draw_words.txt are NOT READ.
+
+WHAT IS DRAWN NOW. The pushed drawer as it is, pipeline/mouth/proofb29f.mjs of the export /tmp/vh/tip (blob
+69a3582efd3c94b9b932d7c455bc31551d200eb3), no new text in it. It takes a head file by its own word --head, on the one tier named, so the
+four files are four runs of the drawer, one after another inside ONE start of one wrapper, never two together:
+  1 film, the placed pair's film file    (the clone's public/assets/men/vince-head.film.glb)        -> /dev/shm/join1/most24/film_placed
+  2 film, the scratch pair's film file   (/dev/shm/join1/most/vince-head.film.most.glb)             -> /dev/shm/join1/most24/film_scratch
+  3 rough, the placed pair's rough file  (the clone's public/assets/men/vince-head.rough.glb)       -> /dev/shm/join1/most24/rough_placed
+  4 rough, the scratch pair's rough file (/dev/shm/join1/most/vince-head.rough.most.glb)            -> /dev/shm/join1/most24/rough_scratch
+Each run, word for word but for the tier, the file and the out folder:
+  node pipeline/mouth/proofb29f.mjs --man Vince --tiers <tier> --cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70'
+  --views close,seat --faces rest,smile,laugh --line C6.21 --ticks 60 --head <file> --preset hand.before-draw --w 1280 --h 720 --out <folder>
+which is the command of the earlier draws of this trial (join1_draw2.sh) with --faces rest,smile,laugh for --faces laugh and --ticks 60 for
+--ticks 18,60,70. Six stills a run (rest, smile, laugh at close; the same three at the seat), 24 in all. The game's own face code lays all three.
+
+THE LAUGH'S MOMENT NAMED: tick 60 after its start, the line C6.21. Of my three moments (18, 60, 70) it is the one the drawer's own text calls
+the peak, and the one whose still of the placed film file I hold from the fourth draw (/dev/shm/join1/S_film, drawn 2:40 to 2:43 AM), so that
+this draw can be laid against it (E2). MEASURED before, in S_film/weights.jsonl: at tick 60 the page lays jawOpen 0.36.
+With --ticks 60 the drawer draws the smile at tick 60 too (its own rule: --ticks goes for the laugh and the smile) and reads the tick back.
+
+FORECAST, written before the wrapper exists (each said HELD or NOT HELD from the print; none is a bar of the head):
+  E1  each of the four runs ends by itself with exit 0 and 6 stills; 24 stills in all.
+  E2  the placed film file's two stills of the laugh, vince_film_close_laugh_t60.png and vince_film_seat_laugh_t60.png, have the same bytes
+      as the fourth draw's stills of those names in /dev/shm/join1/S_film (997,773 B and 1,248,767 B; their sha256 in
+      join1_draw.film_standing.print.txt). Where they have not, the print says both sizes.
+  E3  on each tier the scratch file's run has, still for still, the same tick, action, line and weights laid in weights.jsonl as the
+      placed file's run (the game's face is the same; only the file differs).
+  E4  memory's low is 3,000 MB free or more; root's free MB after is not more than 20 MB under before; /dev/shm takes under 100 MB.
+  E5  after: the clone's status 0 lines and its HEAD as before; the export's lights.ts and drawer the same blobs; the four given files the
+      same sha256 as before; no browser left.
+  E6  (a forecast of time, no bar) by my own seconds: the earlier runs of this drawer with six stills of the film tier took 268, 269 and
+      294 s whole (join1_draw7.print.txt, join1_draw.film_standing.print.txt, join1_draw.film.print.txt). Two film runs: about 9 to 10 minutes.
+      The rough tier at these two views has no time of mine (UNKNOWN); I forecast it not slower than film. The whole start: 10 to 20 minutes.
+
+BOUND. Each run of the drawer is stopped from outside by timeout at 900 s, the bound of the earlier draws of six stills, unchanged; the whole
+start is so bound at 3,600 s. No start under 1,640 MB free on root (the wrapper refuses); between two runs the wrapper reads root again and
+goes on to no next run under 1,640 MB; stop at 1,600 MB. Nothing runs beside it (the wrapper refuses beside another run or a python).
+Before the start the scratch is emptied (/tmp/vh/w, /tmp/playwright*, /tmp/.org.chromium*, /dev/shm/vh_w, the leaving named above) and the
+free memory and disk are printed. The browser's scratch is /dev/shm/vh_w. A run that does not exit 0 ends the start: no next run.
+
+LIMITS, said before any still: the stills are of this export's page under this preset at these two cameras and say nothing of another light
+or seat; the page lays its own inner taper on the stick at load on whichever file it is given; the 12 other poses (the tenths of the rise,
+scowl, sideEye) are NOT drawn by this start; rest, smile and laugh are the game's own faces, not the tables of my sums (FACES.rest,
+FACES.smile, OWN), and where the game's weights differ from those tables the stills are of the game's.
+
+WHAT IS NOT DONE: no test's row is run; no file of record is changed; nothing is placed, offered or laid; no approved picture is in any
+still's folder or commit (the copies the export's page needs lie under /dev/shm/vh_appr_t11 and are deleted by texel11_appr.sh end after).
+The strip and the sheet of B6990 (4) are made after it, by python, from these stills.
