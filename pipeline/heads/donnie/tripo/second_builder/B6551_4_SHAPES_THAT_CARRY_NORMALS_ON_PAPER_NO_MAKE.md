@@ -7958,3 +7958,32 @@ with rows on all four. NO head file made, no draw.
 - MD2 (a GUESS): at 25 the rows on all four still read under no
   rows.
 No cause supposed.
+
+### Read MD, run 12:04 AM MT Dec 12, written 12:04 AM MT
+
+MEASURED by my reader by sum (45b5fd76c, not changed) on film
+ecafd11e, TIER film, NOT FITTED; four records b6437/b6776_by_sum_
+the_frown_pair_at_156_beside_the_nosesneer_pair_at_{25,49}_rows_
+{none,all}.json, with the records of reads LF (weight 0) and LH
+(weight 98). Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; nothing fitted, drawn or offered.
+Read against his records: none holds these faces.
+
+The frown pair at 156, the noseSneer pair laid at a weight, lips'
+box, mean off in degrees (points over 20):
+
+| the noseSneer pair's weight | no rows | rows on all four |
+|---|---|---|
+| 0 (read LF) | 15.41 | 4.72 |
+| 25 | 13.34 (118) | 6.14 (63) |
+| 49 | 11.91 (85) | 8.31 (96) |
+| 98 (read LH) | 10.91 (86) | 13.96 (150) |
+
+- MD1 HELD: with rows the mean rises at each step: 4.72, 6.14,
+  8.31, 13.96.
+- MD2 HELD: at 25 the rows read 6.14, under 13.34 with none.
+- With rows the mean passes the no-rows mean between weights 49
+  and 98; at 49 the points over 20 are already more with rows (96)
+  than with none (85). Why: NOT READ; no cause supposed. Nothing
+  MET.
+- Tally: 515 cells, 121 not held, 4 not judged.

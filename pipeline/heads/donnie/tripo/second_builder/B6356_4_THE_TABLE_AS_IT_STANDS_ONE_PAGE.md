@@ -1724,6 +1724,16 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 513 cells, 121 not held, 4 not judged.
 
+156. Added 12:04 AM MT Dec 12: read MD by sum, NO head file made
+  (reader 45b5fd76c unchanged; four records b6437/b6776_by_sum_the_
+  frown_pair_at_156_beside_the_nosesneer_pair_at_{25,49}_rows_
+  {none,all}.json): MD1, MD2 held. Film ecafd11e NOT FITTED, lips'
+  box, the frown pair at 156 with the noseSneer pair at 0 / 25 /
+  49 / 98, mean off in degrees: no rows 15.41 / 13.34 / 11.91 /
+  10.91; rows on all four 4.72 / 6.14 / 8.31 / 13.96. Why: NOT
+  READ. Nothing MET.
+- Tally: 515 cells, 121 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
