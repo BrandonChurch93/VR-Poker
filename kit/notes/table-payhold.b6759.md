@@ -3306,3 +3306,27 @@ to 38,883; I changed no clip):
    all points are outside already),
 3. OR the hand stays up: higher by 23.4 / 74.1 / 124.8 mm on steps 1 / 2 / 3, and then step 4 on must change
    too, since the step into tick 38,884 would be 164 mm or more against 60.
+
+### 45.26 (B7115 (1)): FORECAST before the ONE film draw of Donnie's top up. Pushed before the start
+THE START: the film draw at 1,280 x 720 of the kept take /dev/shm/b7107/pay.tick38876.0743e0b4.take.json (sha256
+3e42d0e0ea54858a94c004ecd5d0abc34f169c6ca9daf55faf4ae4f53d7e10c4) on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the
+tree clean, the same tool (still-file.hand.mjs, sha256 756487f9...) and the same script d2.sh as 45.23. Bound
+180 s (the lead's; 1.25 times my 144). One start; no retry on a red (B7115). Not started under 1,640 MB.
+FORECAST:
+(a) exit 0 in 91 to 144 s: the page opens in 10 to 42 s (10.3, 9.8 and 42.0 s on today's three), then 81 to 102 s.
+    7 in 10: I name no cause for the 42.0 s, so I cannot say it will not be longer.
+(b) one still, film, 16 samples; the record names the full commit, changes 0.
+(c) / at 1,930 MB or over at the least and 1,940 MB or over after (1,946 now).
+(d) the hook: Donnie's hand_R drawn at (629.6, 751.0, -168.7) mm, within 1.0 mm of my probe's line 318. 8 in 10.
+(e) WHAT THE PICTURE SHOWS WHERE THE PAD PLACES MEET THE TOP (BY SUM, first.py, the still's own eye (0, 1,200,
+    898) mm from today's camera file): each of the 68 places lies behind a face of the top, 75 to 149 mm behind
+    it: behind table.felt on 43 (rough) / 44 (film) and behind table.rail on 25 / 24. Those meetings fall at px x
+    889 to 934, y 358 to 372 (height 739 to 752 mm, r 482 to 559 mm: the felt's edge and the rail's inner slope on
+    Donnie's side). So at those px the picture shows FELT AND RAIL, no finger. His wrist is drawn at px (920, 321),
+    over the rail's far top; I forecast the hand seen from the wrist down to where it ends at the rail's top line,
+    and no part of it at px y 358 to 372 inside x 889 to 934. 8 in 10.
+THE CUT, as set in 45.23: box x 800 to 1,040, y 250 to 410 (240 x 160 px), each px made 3 x 3 with no filter:
+720 x 480. If the hand is not whole in the box I say so and cut again; no start.
+The whole still holds heads; it and the cut go on stills/table_builder_twenty only. The picture is for the look
+only (B7115 (2)); I report what is in the cut in plain words and call no look.
+A read on the joined line calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
