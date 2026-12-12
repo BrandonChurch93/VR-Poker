@@ -6570,3 +6570,23 @@ none names the scratch.
   against 0.0.
 - The smile pair and browInnerUp stand in every frame of both.
 - Why: NOT READ. No cause supposed.
+
+### Forecast LS, written 10:15 PM MT before three runs by sum
+
+My reader by sum shaded_normal_under_a_face_if_named_shapes_carried_
+rows_by_sum_no_file_made.py (not changed) on film ecafd11e, TIER
+film, NOT FITTED. NO head file is made; the only files are the three
+records. The face: mouthSmileLeft and Right at 93 of 255,
+mouthFrownLeft and Right at 51 of 255, no other shape: the set of
+the SF record (b6437/b6729_the_smile_pair_and_the_mouthfrown_pair_
+alone...json) with the most points further off on the scratch (39).
+Outs: b6437/b6776_by_sum_smile_93_frown_51_rows_none.json,
+..._rows_on_the_smile_pair.json, ..._rows_on_the_smile_pair_and_the_
+frown_pair.json.
+
+- LS1 (a CHECK against that set of the SF record): rows none reads
+  799 moved in the box and 191 over 10 degrees.
+- LS2 (a CHECK against the same set, the scratch's count): rows on
+  the smile pair reads 111 over 10.
+- LS3 (a GUESS): rows on the smile pair and the frown pair reads
+  under 111 over 10.
