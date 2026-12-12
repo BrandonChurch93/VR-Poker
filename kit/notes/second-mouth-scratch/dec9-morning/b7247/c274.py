@@ -123,6 +123,10 @@ for og in OTHERS:
                 dd = np.abs(pos[[tw_of[i][0] for i in last6 if tw_of.get(i)]] - p2[w]).max(1) if any(tw_of.get(i) for i in last6) else np.array([9.0])
                 if dd.min() < 2e-6: hit += 1
             P('   of the report\'s %d rows in %s, %d stand where a twin of the film file\'s last six stands (within 0.002 mm), in any order.' % (len(want), d[0], hit))
+            hit6 = sum(1 for w in want if np.abs(pos[last6] - p2[w]).max(1).min() < 2e-6)
+            inorder = sum(1 for w, i in zip(want, last6) if np.abs(pos[i] - p2[w]).max() < 2e-6)
+            P('   of the report\'s %d rows in %s, %d stand where one of the film file\'s last six itself stands (within 0.002 mm), in any order; %d in the same order.' % (len(want), d[0], hit6, inorder))
+            P('   %s has %d points; rows %d to %d are %s its last six.' % (d[0], d[4], min(want), max(want), 'ALSO' if max(want) == d[4] - 1 and len(want) == 6 else 'NOT'))
 P('COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base\'s; the trial\'s own not shown by a draw.')
 P('Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.')
 full = '/tmp/l99/c274py.%s.full.txt' % LAB
