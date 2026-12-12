@@ -12273,3 +12273,52 @@ shape_normals.py in json outside my folder: 2 files) holds the
 join's face on either head. Why: NOT READ. No cause supposed.
 Nothing MET; no set picked or offered.
 - Tally: 766 cells, 175 not held, 5 not judged.
+
+### Forecast OK, written 8:27 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper at the same 8 FACES OF THE JOIN'S LIVE LAUGH for
+Donnie as read OI, NOT FITTED, with read OI's reader UNCHANGED
+(b5ad99a7c; git diff of it against that commit: 0 lines), given
+another --face: the rows that share a remainder are now fitted
+to THE JOIN'S LAUGH AT HOLD 1, JAW 1 (jawOpen 0.6, mouthSmile 1,
+cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, the three
+brows), not to the face of jawOpen 0.5. Run script
+/dev/shm/s1/ok.sh (read OI's with that face, that --name and
+other records' names; shell-parsed, never run; it stops before
+any run if a record's name is over 255 bytes; the names are 243
+and 244 by wc -c, taken before this was written). NO head file
+made, no draw. ONE start: two runs, one after the other, a row
+on every shape, --grid 0,0.5,1: film ecafd11e (67), rough
+0ede6f9a (57). Its bound: 10 minutes for the whole start (read
+OI took under 1); by B6945 (4), if it ends by the bound alone it
+may go once more at 15 minutes. Disk / at the start is printed
+first.
+Sought before this was written (the lesson of read OJ): rg for
+shape_normals.py in json outside my folder: 2 files of his
+(shape_normals_at_the_laugh_and_the_blink.json; normals_in_
+shapes_trial_rough_sha256_9bc81f9f_not_landed.json); neither
+holds rows that share a remainder, nor the join's face. My own
+older paper holds SCALED's at "F1.33's peak" on film (13.73; 140
+over 20), which OK1 checks.
+Why this read: read OI fitted the rows to the older face. This
+reads the same 8 faces with the rows fitted to the face the
+join's tip lays at both 1. It turns no part of the row B2266
+(5); which face that row means is the lead's. Sums in memory; no
+file holds them; no plan of a mend; no weight, row, way, face or
+set is picked or offered.
+
+- OK1 (a CHECK against reads OI and OJ): at the face the rows
+  are fitted to: film 799 points, mean off no rows 28.0, SCALED
+  13.73; rough 444; 32.77; 19.98.
+- OK2 (a GUESS): at that face the shared rows read a mean off
+  under 0.2 on film and under 0.2 on rough.
+- OK3 (a GUESS): film: at hold 1, jaw and pulse 0 the rows
+  shared by size read a mean off over SCALED's there (5.39).
+- OK4 (a GUESS): film: over the 7 other faces the rows shared by
+  size read over SCALED at 3 or more.
+- OK5 (a GUESS): film: over the 7 other faces the largest mean
+  off of the rows shared by size is over 5.72 (read OI's
+  largest).
+- OK6 (a GUESS): rough: at hold 1, jaw and pulse 0 the rows
+  shared by size read a mean off over SCALED's there (9.44).
+No cause supposed.
