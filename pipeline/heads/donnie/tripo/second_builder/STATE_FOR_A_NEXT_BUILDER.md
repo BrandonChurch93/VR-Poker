@@ -2929,3 +2929,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   head files sets the upper lid's place and the eye's place at
   rest; (3) no head file changed for this without the lead's word.
   Next mail as it stands, 6:14 AM. Not yet done at this note.
+
+## Note of 5:59 AM MT Dec 12
+
+- Read NT (item 200; /dev/shm/s1/nt.sh; 12 minutes inside a
+  bound of 25; reader d004311d9): SCALED, MADE, ARC parted by how
+  many rows stand at the point in the frame (0 to 7 or more).
+  Where one row stands SCALED and ARC give the same mean off to
+  two places (film 1.525, 1.524; rough 1.3, 1.297) and MADE about
+  half (0.796; 0.685). ARC leaves more further off than SCALED at
+  1 to 4 rows on both tiers. NT3 and NT5 fell. Tally 662 cells,
+  147 not held, 5 not judged.
+- No start is running. Next, by B6968 (2), by file, no start: the
+  six lines, then what in my two head files sets the upper lid's
+  place and the eye's place at rest. Mail due 6:14 AM.

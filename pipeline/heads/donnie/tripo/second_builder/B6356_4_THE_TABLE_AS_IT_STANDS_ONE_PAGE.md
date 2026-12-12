@@ -2915,6 +2915,71 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   offered.
 - Tally: 656 cells, 145 not held, 5 not judged.
 
+200. Added 5:59 AM MT Dec 12: read NT (run 5:46 to 5:58 AM by its
+  log; forecast d004311d9 pushed first).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader d004311d9, a new file of mine; two records b6437/b6945_
+  the_off_under_rows_scaled_made_and_turned_along_the_arc_parted_
+  by_how_many_rows_stand_at_the_point_in_the_frame_a_row_on_every_
+  shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json). ONE
+  start, inside its bound of 25 minutes (12 by its log); disk / at
+  its start 2,990 MB. Heads read back: ecafd11e 0ede6f9a 13409779.
+  Parts: how many of the frame's standing shapes have a row at the
+  point: 0 / 1 / 2 / 3 / 4 / 5 / 6 / 7 or more.
+  Film ecafd11e, TIER film, a row on every shape (67):
+  moved point-frames 572,868 / 3,168,940 / 5,204,596 / 5,951,487 /
+  3,983,268 / 2,571,143 / 1,020,266 / 484,959.
+  Further off SCALED 0 / 2,710 / 19,125 / 58,199 / 69,470 / 110,909
+  / 63,123 / 28,157.
+  Further off MADE 0 / 26 / 4,586 / 35,783 / 43,615 / 81,627 /
+  44,165 / 21,568.
+  Further off ARC 0 / 3,758 / 26,296 / 67,687 / 74,178 / 108,425 /
+  57,413 / 25,988.
+  SCALED and MADE both 0 / 21 / 2,737 / 16,595 / 24,706 / 50,474 /
+  35,303 / 10,018.
+  Mean off, no rows 1.61 / 4.219 / 8.483 / 13.654 / 15.224 / 20.718
+  / 17.772 / 23.369; SCALED 1.61 / 1.525 / 3.079 / 4.315 / 5.399 /
+  9.312 / 9.894 / 11.205; MADE 1.61 / 0.796 / 1.295 / 2.882 / 4.261
+  / 8.192 / 8.451 / 10.491; ARC 1.61 / 1.524 / 3.125 / 4.487 / 5.61
+  / 9.634 / 9.32 / 11.674.
+  Rough 0ede6f9a, TIER rough, a row on every shape (57):
+  moved point-frames 192,012 / 1,514,369 / 2,526,742 / 3,338,828 /
+  2,192,686 / 1,814,698 / 747,251 / 449,135.
+  Further off SCALED 0 / 1,352 / 13,538 / 51,253 / 60,229 / 98,631
+  / 57,542 / 35,861.
+  Further off MADE 0 / 7 / 3,681 / 22,861 / 35,063 / 54,772 /
+  42,490 / 19,811.
+  Further off ARC 0 / 2,198 / 20,859 / 64,988 / 71,854 / 104,666 /
+  57,491 / 39,059.
+  SCALED and MADE both 0 / 7 / 1,875 / 14,112 / 22,915 / 38,594 /
+  31,771 / 12,394.
+  Mean off, no rows 1.79 / 3.976 / 8.942 / 15.244 / 15.869 / 22.208
+  / 21.103 / 25.45; SCALED 1.79 / 1.3 / 3.058 / 4.86 / 6.169 / 9.95
+  / 11.604 / 13.025; MADE 1.79 / 0.685 / 1.453 / 3.249 / 4.66 /
+  7.565 / 9.821 / 9.742; ARC 1.79 / 1.297 / 3.131 / 5.173 / 6.452 /
+  10.063 / 10.992 / 13.204.
+  NT1 HELD (film 0, 2,710, 19,125, 329,858 by sum of the five last
+  parts; 0, 21, 2,737, 137,096; ARC 363,745. Rough 0, 1,352, 13,538,
+  303,516; 0, 7, 1,875, 119,786; ARC 361,115). NT2 HELD, by the
+  last place read (1.524 under 1.525). NT3 FELL (3,758 is not under
+  2,710). NT4 HELD (191,826 of 363,745 at 5 rows or more). NT5 FELL
+  (at 5, 6, and 7 or more rows ARC's 108,425, 57,413, 25,988 are
+  under SCALED's 110,909, 63,123, 28,157). NT6 HELD, by the last
+  place read (1.297 under 1.3).
+  So on both tiers, where ONE row stands the scaled row and the
+  arc give the same mean off to two places, and the row made at the
+  frame's weight gives about half of it; ARC leaves more further
+  off than SCALED at 1, 2, 3 and 4 rows on both tiers; from 5 rows
+  up it leaves fewer on film, and on rough fewer at 6 alone. In
+  every part with a row, MADE has the least mean off. MADE and ARC
+  are sums no file format carries; no plan of a mend.
+  Read against his records: none holds these (rg at read NS for the
+  keys furtherOff and TurnedAlongTheArc outside my folder: 0 files).
+  Why: NOT READ. No cause supposed. Nothing MET; no set picked or
+  offered.
+- Tally: 662 cells, 147 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
