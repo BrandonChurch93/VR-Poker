@@ -1,0 +1,30 @@
+B6747 WORDS, the second mouth's builder, written before any read of B6747. Clock last read 9:00:15 PM MT Dec 11 (Mail 509's clock read).
+No draw, no make, no watcher. I change no test. I delete nothing I keep. One process at a time. Each read runs only after this file and its tool are pushed.
+
+(2) THE TRIAL AGAINST THE BASE, ALL BUT THE HEAD DRAW'S SHAPES (c144.py read those)
+ python3 -B c145.py 30 /tmp/s113/base.film.glb /tmp/l11/eb1.film.glb 6 1.0 /tmp/l11/s6650.film.glb > c145.out
+ It reads, for every draw of every mesh (the head's, teeth_upper's, teeth_lower's and any other): the points, the triangles, every store by
+ name (POSITION, NORMAL, the part numbers, colours, joints, weights), the material number and the shapes' count; and the file's nodes, scenes,
+ skins with their bind matrices, materials, textures, samplers, pictures by the hash of their bytes, animations, extension lists.
+ CONTROL FIRST: eb1's head POSITION against the base's must be off in exactly 6 rows, each 1.000 mm, with the base's triangles. Else print and stop.
+ FORECAST D1: the control holds. Nineteen in twenty.
+ FORECAST D2: the trial's two teeth draws are the base's in every store and in their triangles. Four in five.
+ FORECAST D3: the head's triangles and part numbers are the base's. Nine in ten (c134 said the triangles; the part numbers are new).
+ FORECAST D4: the head's NORMAL store at rest is the base's. Two in three. (The scratch head carries NORMAL steps in the shapes; whether its
+  rest normals were changed too I have not read.)
+ FORECAST D5: nodes, scenes, skins, materials, pictures the same. Three in four. A list that names store numbers could differ by numbering
+  alone (the trial has 67 more stores); if so I say which keys differ and do not call it a difference of the thing.
+ If D2 or D3 breaks, item 9 of Mail 509 is broken and I say so first.
+
+(3) THREE'S getVertexPosition, BY ITS CODE
+ c127.py (as pushed) on the run tree's node_modules: /tmp/wtJ/node_modules/three/src/objects/Mesh.js and SkinnedMesh.js, regex getVertexPosition
+ with the lines after it; and three's package.json for the version. If the files stand elsewhere in node_modules I say where.
+ FORECAST E1: Mesh.getVertexPosition takes the rest place, lays on each shape's step by its weight (morphTargetInfluences; the steps as they are
+  when morphTargetsRelative is set), and SkinnedMesh's own lays on the bones after. Nine in ten.
+
+(4) bk1's 26 SHAPES AND THE 28 SMALL ROWS: only if (2) and (3) are in and time is left before 9:40 PM; else NOT DONE by name. No forecast.
+
+(5) One list of what I keep under /tmp with its MB, largest first (du -sm), and which of it is on a remote.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. The trial's own: not shown by a draw. No draw is run; no count is counted anew.
