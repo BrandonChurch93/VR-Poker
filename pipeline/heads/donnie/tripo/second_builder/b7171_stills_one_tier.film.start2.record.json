@@ -1,0 +1,92 @@
+{
+ "what": "B7171 (3): stills of ONE tier at the seat's own view, the page as it stands",
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "row": "F1.33",
+ "nights": [
+  {
+   "seed": 2,
+   "since": 21483,
+   "ticks": [
+    21659
+   ]
+  }
+ ],
+ "wall": 200,
+ "memAvailableMB": [
+  {
+   "at": "start",
+   "s": 0,
+   "mb": 3511
+  },
+  {
+   "at": "film.s2 ready",
+   "s": 9.6,
+   "mb": 1834
+  },
+  {
+   "at": "film.s2 tick 21659 drawn",
+   "s": 140.1,
+   "mb": 826
+  }
+ ],
+ "pairs": [
+  {
+   "tier": "film",
+   "seed": 2,
+   "begun": 0.67,
+   "pages": {
+    "standing": {
+     "headAnswers": [
+      {
+       "url": "/assets/men/donnie-head.film.glb",
+       "status": 200,
+       "bytes": 7731296,
+       "sha256": "db9ba1f1"
+      }
+     ],
+     "readySeconds": 9.633
+    }
+   },
+   "stills": [
+    {
+     "tick": 21659,
+     "steppedSeconds": 12.334,
+     "night": {
+      "tick": 21659,
+      "seed": 2,
+      "over": false,
+      "lineId": "F1.33",
+      "lineSince": 21483,
+      "tells": [
+       "donnie_grins"
+      ],
+      "temper": 0,
+      "action": "laugh",
+      "actionSince": 21604
+     },
+     "sameNight": true,
+     "differ": [],
+     "asNamed": true,
+     "files": {
+      "standing": {
+       "file": "/tmp/b7171/stills_one_tier.film.s2.t21659.standing.png",
+       "bytes": 3332498,
+       "sha256": "a4428364",
+       "tickAfter": 21659
+      }
+     },
+     "drawnSeconds": 140.136
+    }
+   ],
+   "ended": 140.378
+  }
+ ],
+ "notDrawn": [],
+ "seconds": 140.496,
+ "leastMemAvailableMB": 826
+}

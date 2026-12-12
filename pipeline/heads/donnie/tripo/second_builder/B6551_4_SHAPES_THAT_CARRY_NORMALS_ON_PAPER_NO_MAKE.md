@@ -15125,3 +15125,60 @@ Free on / 2824 MB.
 Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### Start 2 run and the eyes at the seat's size, written 1:08 PM MT Dec 12: item 263, XX
+B7171 (3): START 2 RUN, AND THE READ OF THE EYES AT THE SEAT'S
+SIZE. MISSES FIRST: start 1's (item 262: exit 1 at my wall;
+LE1, LE2 missed). In start 2 none of the five missed.
+Nothing placed; no head file of record, test or limit
+changed; the join's tree: git status 0 lines after.
+START 2 (film alone, ONE page, ONE still): 1:04:42 to 1:07:03
+PM, exit 0, 140.5 s; nothing in its error file. The film
+still: seed 2, tick 21659, the seat's own view, 1920x1080,
+a4428364, under /tmp/b7171, not committed; the page was
+answered with db9ba1f1 (7,731,296 bytes); the moment is the
+named one (F1.33, the laugh, the grin's tell on).
+- Memory available: 3,516 MB just before; in the start 3,511
+  at the start, 1,834 at the page's ready, 826 after the
+  still: the least read is 826. No chrome killed. Free on
+  / 2,823 MB before, 2,820 after. By pgrep nothing runs.
+- BOTH STARTS OF B7171 (3) ARE SPENT. Film at seed 5: NOT
+  DRAWN.
+THE EYES, by my rule (eye_box_dark_px.tool.py: px under 70
+in Lum in a box about each eye; NOT his ball px), rough
+against film, the join's pair (6d6ee6fb, db9ba1f1):
+- tick 21659 (the whole face): the eye at the picture's
+  left: 25 against 31 (of 567 px in the box); at the
+  right: 79 against 71 (of 1,242).
+- tick 21644 (jaw 0.9839), the boxes moved 45 px left: the
+  left 26 against 34; the right 57 against 62.
+- So by this rule the tiers stand 5 to 8 px apart in an
+  eye's box, and at the picture's left it is FILM that holds
+  the more dark px (31 and 34 against 25 and 26): not the way of
+  his rows (rough 1.147 to 1.180 of film's ball px). The
+  rule counts dark px (the disc, the lashes' line, shade),
+  not the ball; it cannot turn or hold his rows.
+- Px of the eye's box that differ between the tiers by over
+  24 in Lum, tick 21659: left 93 (16.4 in 100), right 261
+  (21.0 in 100). Over the whole picture: 144,478 of
+  2,073,600 (7.0 in 100): the tiers differ all over the
+  picture (the light, the bodies), not at his eyes alone.
+- BY EYE (I looked whole at 1430x804, no crop, at the rough
+  and film stills of both ticks): his eyes are two thin
+  squints with a dark dot; I can NOT tell rough's from film's
+  by how much of the ball shows. I can tell the tiers apart
+  by the softer shade over the whole picture.
+THE FORECAST of item 262: LF1 HELD (140.5 s; one still;
+db9ba1f1). LF2 HELD (826). LF3 HELD. LF4 HELD (31; 71). LF5
+HELD (by my eye). None missed.
+MY HOLDING, not a measure: at the seat's own view and size
+the four rough lids rows' difference is NOT SEEN by me and
+is not shown by my rule; his rows stand as they were (read
+at 26.3 and 13.3 degrees on the pair of record; on the
+join's pair NOT READ). No mend is asked for.
+NOT READ: his ball px on the join's pair; seed 5 on film;
+motion; a nearer view than the seat's; the packed road.
+Free on / 2,818 MB.
+Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

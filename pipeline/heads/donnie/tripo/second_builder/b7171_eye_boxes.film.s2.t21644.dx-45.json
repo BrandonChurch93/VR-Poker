@@ -1,0 +1,66 @@
+{
+ "tool": "eye_box_dark_px.tool.py",
+ "dx": -45,
+ "still": "stills_one_tier.film.s2.t21644.standing.png",
+ "sha256": "885ea62c",
+ "size": [
+  1920,
+  1080
+ ],
+ "eyes": {
+  "leftOfThePicture": {
+   "box": [
+    1557,
+    312,
+    1583,
+    332
+   ],
+   "px": 567,
+   "under50": 23,
+   "under70": 34,
+   "under90": 66,
+   "boxOfUnder70": [
+    1563,
+    312,
+    1573,
+    328
+   ],
+   "least": 0.0,
+   "mean": 146.0,
+   "differFromOther": {
+    "over8": 148,
+    "over24": 54,
+    "greatest": 97.8
+   }
+  },
+  "rightOfThePicture": {
+   "box": [
+    1615,
+    302,
+    1660,
+    328
+   ],
+   "px": 1242,
+   "under50": 37,
+   "under70": 62,
+   "under90": 133,
+   "boxOfUnder70": [
+    1615,
+    308,
+    1629,
+    318
+   ],
+   "least": 0.0,
+   "mean": 149.3,
+   "differFromOther": {
+    "over8": 579,
+    "over24": 212,
+    "greatest": 174.7
+   }
+  }
+ },
+ "other": {
+  "still": "stills_normals_trial.rough.s2.t21644.standing.png",
+  "sha256": "7e34a9ec"
+ }
+}

@@ -1,0 +1,52 @@
+{
+ "tool": "eye_box_dark_px.tool.py",
+ "dx": -45,
+ "still": "stills_normals_trial.rough.s2.t21644.standing.png",
+ "sha256": "7e34a9ec",
+ "size": [
+  1920,
+  1080
+ ],
+ "eyes": {
+  "leftOfThePicture": {
+   "box": [
+    1557,
+    312,
+    1583,
+    332
+   ],
+   "px": 567,
+   "under50": 21,
+   "under70": 26,
+   "under90": 62,
+   "boxOfUnder70": [
+    1567,
+    322,
+    1572,
+    328
+   ],
+   "least": 16.2,
+   "mean": 147.1
+  },
+  "rightOfThePicture": {
+   "box": [
+    1615,
+    302,
+    1660,
+    328
+   ],
+   "px": 1242,
+   "under50": 41,
+   "under70": 57,
+   "under90": 144,
+   "boxOfUnder70": [
+    1616,
+    308,
+    1641,
+    325
+   ],
+   "least": 19.5,
+   "mean": 144.9
+  }
+ }
+}
