@@ -913,3 +913,14 @@ Nothing here is mended, named, offered or laid; no mend is opened (the lead's B6
 - THE LEAD'S READING OF THE TABLE (B6620 (2)): no word differs from the print; pushed and tipped are counted on
   the tick before the hold tick, not at 3 s.
 - FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
+
+## Brought up to mail 470 (written 6:55 PM MT, Dec 11, 2026, by the clock)
+
+- MY MISS: Mail 469 named a next mail by 6:10 PM and none went. STATED.
+- THE HAND AT 3 s IN THE 7 SERVED TAKES NEVER HELD (the lead's B6652; section 185; MEASURED on 1c6baf8b, read
+  only, 4 s): the wrist's middle 144.8 to 214.5 mm from the thing's middle, the hand holding nothing, 7 of 7. The
+  wrist's nearest to the thing in the 3 s is 118.8 to 138.2 mm, before the hold tick in 7 of 7. The thing at 3 s
+  lies asleep on the table 61.2 to 120.0 mm flat from where it lay at the asking. This closes section 183's
+  NOT ON PRINT for these 7 starts; for the 20 set starts it stands (no read of set things).
+- STILL NOT READ: what moved the thing (the hands' builder's cloth read); anything after 3 s.
+- FOUND, NOT MENDED, and RED BY NAME: as under mail 464, unchanged.
