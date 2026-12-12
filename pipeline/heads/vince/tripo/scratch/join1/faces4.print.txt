@@ -1,0 +1,49 @@
+capped: root 2179 MB, /dev/shm 3396 MB, memory 6596 MB free, 1:25:22 PM
+faces4.py | the bound 20 s | root free at the start: 2178 MB (no run under 1,640 MB), /dev/shm 3395 MB
+the file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head: 7439 points, 12646 triangles
+the still's pose by its source: /dev/shm/join1/lining_stills/rough_placed/weights.jsonl | action laugh, line C6.21, tick 1260 | 22 shapes named, of them 22 the file holds: eyeBlinkLeft 0.0572, eyeLookDownLeft 0.0958, eyeLookInLeft 0.1389, eyeSquintLeft 0.57, eyeBlinkRight 0.0572, eyeLookDownRight 0.0958, eyeLookInRight 0.0302, eyeSquintRight 0.57, jawOpen 0.36, mouthSmileLeft 1, mouthSmileRight 1, mouthStretchLeft 0.45, mouthStretchRight 0.45, mouthLowerDownLeft 0.2, mouthLowerDownRight 0.2, mouthUpperUpLeft 0.14, mouthUpperUpRight 0.14, browInnerUp 0.9, cheekSquintLeft 0.5, cheekSquintRight 0.5, noseSneerLeft 0.11, noseSneerRight 0.11
+the box at rest of the skin, mm, x, y, z from least to greatest: -137.0..137.0, -195.2..141.7, -179.4..94.6
+the box at rest of part 5, mm, x, y, z from least to greatest: -55.1..52.0, -148.1..-65.7, -104.0..57.6
+THE SKIN (F3): 6795 triangles whose three points are all of part 0
+FACE 9462 | F1. his STATED part 5 against the row's points' parts [5, 5, 5]: HELD
+    F2. points [2697, 2774, 2676] | parts 5 (mouth_interior), 5 (mouth_interior), 5 (mouth_interior) | COLOR_0 10, 2, 2, 255; 10, 2, 2, 255; 10, 2, 2, 255 | area at rest 75.671 mm2 | middle at rest, mm: -47.37, -121.01, -12.82
+        across the edge 2697-2774, by point numbers: face 8770 of parts [5, 5, 5]
+        across the edge 2774-2676, by point numbers: face 8700 of parts [5, 5, 5]
+        across the edge 2676-2697, by point numbers: face 9455 of parts [5, 5, 5]
+    F3 (a) at rest, to the nearest place on the skin: point 2697 23.231 mm BEHIND (skin face 462); point 2774 29.998 mm BEHIND (skin face 2848); point 2676 21.388 mm BEHIND (skin face 136); the middle 24.737 mm BEHIND (skin face 136)
+    F3 (b) at rest, from the middle along each axis, the first skin met: +x: 120.10 mm from behind (the middle is under it) (skin face 1026); -x: 29.25 mm from behind (the middle is under it) (skin face 2851); +y: 96.16 mm from behind (the middle is under it) (skin face 10293); -y: 46.08 mm from behind (the middle is under it) (skin face 2904); +z: 42.77 mm from behind (the middle is under it) (skin face 2474); -z: 138.07 mm from behind (the middle is under it) (skin face 4881)
+    F3 (a) at the still's pose, to the nearest place on the skin: point 2697 21.347 mm BEHIND (skin face 462); point 2774 20.557 mm BEHIND (skin face 1572); point 2676 16.664 mm BEHIND (skin face 450); the middle 19.824 mm BEHIND (skin face 450)
+    F3 (b) at the still's pose, from the middle along each axis, the first skin met: +x: 131.81 mm from behind (the middle is under it) (skin face 3280); -x: 27.00 mm from behind (the middle is under it) (skin face 2683); +y: 98.71 mm from behind (the middle is under it) (skin face 10281); -y: 54.72 mm from behind (the middle is under it) (skin face 601); +z: 34.87 mm from behind (the middle is under it) (skin face 3990); -z: none
+FACE 8765 | F1. his STATED part 5 against the row's points' parts [5, 5, 5]: HELD
+    F2. points [2634, 2765, 2766] | parts 5 (mouth_interior), 5 (mouth_interior), 5 (mouth_interior) | COLOR_0 10, 2, 2, 255; 10, 2, 2, 255; 10, 2, 2, 255 | area at rest 116.699 mm2 | middle at rest, mm: -52.62, -94.75, -16.91
+        across the edge 2634-2765, by point numbers: face 9457 of parts [5, 5, 5]
+        across the edge 2765-2766, by point numbers: face 9598 of parts [5, 5, 5]
+        across the edge 2766-2634, by point numbers: face 9597 of parts [5, 5, 5]
+    F3 (a) at rest, to the nearest place on the skin: point 2634 20.761 mm BEHIND (skin face 555); point 2765 30.952 mm BEHIND (skin face 2483); point 2766 27.681 mm BEHIND (skin face 554); the middle 28.558 mm BEHIND (skin face 555)
+    F3 (b) at rest, from the middle along each axis, the first skin met: +x: 131.98 mm from behind (the middle is under it) (skin face 942); -x: 31.34 mm from behind (the middle is under it) (skin face 2569); +y: 71.67 mm from behind (the middle is under it) (skin face 10295); -y: 67.83 mm from behind (the middle is under it) (skin face 2706); +z: 46.01 mm from behind (the middle is under it) (skin face 530); -z: none
+    F3 (a) at the still's pose, to the nearest place on the skin: point 2634 8.356 mm BEHIND (skin face 1539); point 2765 22.159 mm BEHIND (skin face 1539); point 2766 13.685 mm BEHIND (skin face 1537); the middle 13.029 mm BEHIND (skin face 1539)
+    F3 (b) at the still's pose, from the middle along each axis, the first skin met: +x: 146.01 mm from behind (the middle is under it) (skin face 3145); -x: 31.92 mm from behind (the middle is under it) (skin face 2483); +y: 70.70 mm from behind (the middle is under it) (skin face 10208); -y: 73.09 mm from behind (the middle is under it) (skin face 2903); +z: 37.84 mm from behind (the middle is under it) (skin face 1540); -z: none
+FACE 8772 | F1. his STATED part 5 against the row's points' parts [5, 5, 5]: HELD
+    F2. points [2783, 2784, 2706] | parts 5 (mouth_interior), 5 (mouth_interior), 5 (mouth_interior) | COLOR_0 10, 2, 2, 255; 10, 2, 2, 255; 10, 2, 2, 255 | area at rest 161.266 mm2 | middle at rest, mm: -33.66, -142.09, -37.08
+        across the edge 2783-2784, by point numbers: face 9627 of parts [5, 5, 5]
+        across the edge 2784-2706, by point numbers: face 9693 of parts [5, 5, 5]
+        across the edge 2706-2783, by point numbers: face 9622 of parts [5, 5, 5]
+    F3 (a) at rest, to the nearest place on the skin: point 2783 25.179 mm BEHIND (skin face 2705); point 2784 17.236 mm BEHIND (skin face 748); point 2706 19.268 mm BEHIND (skin face 2856); the middle 20.631 mm BEHIND (skin face 2856)
+    F3 (b) at rest, from the middle along each axis, the first skin met: +x: 104.20 mm from behind (the middle is under it) (skin face 3606); -x: 38.19 mm from behind (the middle is under it) (skin face 610); +y: none; -y: 36.93 mm from behind (the middle is under it) (skin face 2906); +z: 78.52 mm from behind (the middle is under it) (skin face 2601); -z: 114.77 mm from behind (the middle is under it) (skin face 4852)
+    F3 (a) at the still's pose, to the nearest place on the skin: point 2783 22.961 mm BEHIND (skin face 2856); point 2784 8.512 mm BEHIND (skin face 748); point 2706 20.762 mm BEHIND (skin face 2856); the middle 16.016 mm BEHIND (skin face 2856)
+    F3 (b) at the still's pose, from the middle along each axis, the first skin met: +x: 110.51 mm from behind (the middle is under it) (skin face 3609); -x: 34.65 mm from behind (the middle is under it) (skin face 2943); +y: none; -y: 42.21 mm from behind (the middle is under it) (skin face 2731); +z: 72.44 mm from behind (the middle is under it) (skin face 2606); -z: 102.37 mm from behind (the middle is under it) (skin face 4863)
+FACE 11358 | F1. his STATED part 2 against the row's points' parts [2, 2, 2]: HELD
+    F2. points [5476, 5477, 5482] | parts 2 (teeth_lower), 2 (teeth_lower), 2 (teeth_lower) | COLOR_0 223, 201, 151, 255; 223, 201, 151, 255; 223, 201, 151, 255 | area at rest 90.074 mm2 | middle at rest, mm: -22.69, -121.34, 24.62
+        across the edge 5476-5477, by point numbers: face 11682 of parts [2, 2, 2]
+        across the edge 5477-5482, by point numbers: face 11357 of parts [2, 2, 2]
+        across the edge 5482-5476, by point numbers: face 11352 of parts [2, 2, 2]
+    F3 (a) at rest, to the nearest place on the skin: point 5476 20.689 mm BEFORE (skin face 3982); point 5477 10.045 mm BEFORE (skin face 8601); point 5482 26.504 mm BEHIND (skin face 2606); the middle 20.886 mm BEHIND (skin face 453)
+    F3 (b) at rest, from the middle along each axis, the first skin met: +x: 74.39 mm from behind (the middle is under it) (skin face 3132); -x: 29.74 mm from behind (the middle is under it) (skin face 450); +y: 220.19 mm from behind (the middle is under it) (skin face 2951); -y: 61.68 mm from behind (the middle is under it) (skin face 3072); +z: 29.35 mm from behind (the middle is under it) (skin face 4014); -z: none
+    F3 (a) at the still's pose, to the nearest place on the skin: point 5476 21.254 mm BEHIND (skin face 1575); point 5477 14.526 mm BEFORE (skin face 8674); point 5482 26.678 mm BEHIND (skin face 2604); the middle 19.390 mm BEHIND (skin face 4045)
+    F3 (b) at the still's pose, from the middle along each axis, the first skin met: +x: 71.08 mm from behind (the middle is under it) (skin face 1006); -x: 30.37 mm from behind (the middle is under it) (skin face 2592); +y: none; -y: 58.02 mm from behind (the middle is under it) (skin face 3072); +z: 30.32 mm from behind (the middle is under it) (skin face 1577); -z: 167.93 mm from behind (the middle is under it) (skin face 4870)
+THE FORECAST, line by line:
+    F1 HELD for all four: HELD (4 of 4)
+    at rest the middle of each of the four lies BEHIND its nearest skin: HELD (4 of 4)
+    at the still's pose at least one of the three faces of part 5 has a point or its middle BEFORE its nearest skin: NOT HELD (0 of 3)
+ended in 0.5 s. No file was written; nothing was made or drawn.
+capped: exit 0
