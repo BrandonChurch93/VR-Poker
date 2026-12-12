@@ -1,0 +1,25 @@
+way down, the top 0743e0b4:
+   the probe's 21 ticks: fingers' joints 46 (deepest 16.229 mm (ring1 card.32 tick 5965)); thumb 0; palm 39 (deepest 57.782 mm (palm card.39 tick 5958)); any part 85
+   the sheet's ten ticks: fingers' joints 38 (deepest 16.229 mm (ring1 card.32 tick 5965)); thumb 0; palm 4 (deepest 24.787 mm (palm card.31 tick 5965)); any part 42
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick not printed
+way down, (a) 3bb48983:
+   the probe's 21 ticks: fingers' joints 12 (deepest 12.843 mm (middle1 card.8 tick 5964)); thumb 0; palm 35 (deepest 57.782 mm (palm card.39 tick 5958)); any part 47
+   the sheet's ten ticks: fingers' joints 4 (deepest 7.347 mm (ring1 card.8 tick 5965)); thumb 0; palm 0 (deepest none); any part 4
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick 25.210 degrees
+way down, (a2) at 90 mm 0e336246:
+   the probe's 21 ticks: fingers' joints 12 (deepest 12.843 mm (middle1 card.8 tick 5964)); thumb 0; palm 35 (deepest 57.782 mm (palm card.39 tick 5958)); any part 47
+   the sheet's ten ticks: fingers' joints 4 (deepest 7.347 mm (ring1 card.8 tick 5965)); thumb 0; palm 0 (deepest none); any part 4
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick 25.210 degrees
+way up, the top 0743e0b4:
+   the probe's 21 ticks: fingers' joints 42 (deepest 16.093 mm (ring1 card.32 tick 4709)); thumb 0; palm 23 (deepest 57.782 mm (palm card.39 tick 4710)); any part 65
+   the sheet's ten ticks: fingers' joints 40 (deepest 16.093 mm (ring1 card.32 tick 4709)); thumb 0; palm 13 (deepest 57.782 mm (palm card.39 tick 4710)); any part 53
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick not printed
+way up, (a) 3bb48983:
+   the probe's 21 ticks: fingers' joints 3 (deepest 2.818 mm (index1 card.40 tick 4710)); thumb 0; palm 15 (deepest 57.782 mm (palm card.39 tick 4710)); any part 18
+   the sheet's ten ticks: fingers' joints 1 (deepest 2.818 mm (index1 card.40 tick 4710)); thumb 0; palm 5 (deepest 57.782 mm (palm card.39 tick 4710)); any part 6
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick 25.210 degrees
+way up, (a2) at 90 mm 0e336246:
+   the probe's 21 ticks: fingers' joints 3 (deepest 2.818 mm (index1 card.40 tick 4710)); thumb 0; palm 15 (deepest 57.782 mm (palm card.39 tick 4710)); any part 18
+   the sheet's ten ticks: fingers' joints 1 (deepest 2.818 mm (index1 card.40 tick 4710)); thumb 0; palm 5 (deepest 57.782 mm (palm card.39 tick 4710)); any part 6
+   a card's rim stands through a card on 0 of 21 ticks (tick:pairs): none; the most turn in a tick 25.210 degrees
+MEASURED by the second table's builder from the probe's prints; NOT CAST. Headset: UNKNOWN.

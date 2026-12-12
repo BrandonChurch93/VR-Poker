@@ -1,0 +1,29 @@
+#!/usr/bin/env python3
+# B6997 (1): from the probe's own line "ZZP SUM 1 any part through a card" of each print (no start): the pairs of
+# a part of Donnie's left hand and a card that stand THROUGH, by tree, by way, over the probe's 21 ticks and over
+# the sheets' ten; fingers' first and second joints, the thumb's two, the palm; and the rim line (ZZP SUM 2);
+# and the most turn in a tick (ZZP Q) where the print has it.
+import re
+P = "/home/user/prints"
+TREES = (("the top 0743e0b4", "b6906.tipparts.seed2.0743e0b4"), ("(a) 3bb48983", "b6929.1.tipturn.seed2.3bb48983"), ("(a2) at 90 mm 0e336246", "b6997.1.tipturn.seed2.0e336246"))
+SHEET = {"down": range(5965, 5975), "up": range(4701, 4711)}
+for way in ("down", "up"):
+    for name, stem in TREES:
+        L = open(f"{P}/{stem}.donnie.{way}.out.txt").read().split("\n")
+        anyl = [l for l in L if l.startswith("ZZP SUM 1 any part through a card")][0]
+        rim = [l for l in L if l.startswith("ZZP SUM 2 a card's rim")][0]
+        pairs = re.findall(r"(\d+) (\w+) (card\.\d+) ([\d.]+)", anyl.split(":", 2)[2])
+        def cnt(sel, ticks=None):
+            x = [(int(t), p, c, float(d)) for t, p, c, d in pairs if sel(p) and (ticks is None or int(t) in ticks)]
+            return len(x), (max(x, key=lambda r: r[3]) if x else None)
+        fj = lambda p: re.match(r"(index|middle|ring|pinky|little)[12]$", p) is not None
+        th = lambda p: p.startswith("thumb"); pa = lambda p: p == "palm"
+        q = [float(m[1]) for m in (re.match(r"ZZP Q \d+ \S+ up \S+ turn ([\d.]+) degrees", l) for l in L) if m]
+        s = f"way {way}, {name}:"
+        for lab, ticks in (("the probe's 21 ticks", None), ("the sheet's ten ticks", SHEET[way])):
+            a, b, c = cnt(fj, ticks), cnt(th, ticks), cnt(pa, ticks)
+            deep = lambda r: "none" if r[1] is None else f"{r[1][3]:.3f} mm ({r[1][1]} {r[1][2]} tick {r[1][0]})"
+            s += f"\n   {lab}: fingers' joints {a[0]} (deepest {deep(a)}); thumb {b[0]}; palm {c[0]} (deepest {deep(c)}); any part {a[0] + b[0] + c[0]}"
+        s += f"\n   {rim[10:80]}; the most turn in a tick {'%.3f degrees' % max(q) if q else 'not printed'}"
+        print(s)
+print("MEASURED by the second table's builder from the probe's prints; NOT CAST. Headset: UNKNOWN.")

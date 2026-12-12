@@ -1,0 +1,90 @@
+B6997 (1): THE PROBE ON (a2) AT 90 mm, THE TOP AND (a) BESIDE IT
+The table's second builder, 6:43 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, with the command; NOT CAST by the
+first table. Headset: UNKNOWN against every number. Seed 2, rough
+tier, Donnie's first way down and first way up of the night. A
+scratch trial: not offered, not laid. No test of record run,
+written or changed; no bar set; nothing is called MET. Faults are
+FOUND, NOT MENDED.
+
+THE START, ONE (bash /tmp/b6997.1.sh; forecast and bound pushed
+first at 33152a0c)
+ ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=/home/user/prints/
+ b6997.1.tipturn.seed2.0e336246 NO_COLOR=1 npx vitest run
+ --project unit tests/zz_tipturn.test.ts
+ on 0e336246904e881fc7d75d46e3565d44185d94cc.
+ 6:41:51 to 6:42:02 AM, 11 s by the wall (forecast 10 to 12 s,
+ bound 75 s), exit 0, 1 passed, vitest's Duration 9.76 s.
+ Available column 7,192 MB before, 6,648 MB at the least, 7,188
+ MB after; 9,822 MB free on / before, 9,821 MB after.
+ The probe: sha256 b514993b814e0f4f406cebbb6fee51ae284ecf7b165932
+ daa6d9dd33e98ee69b, the one that read (a); copied in, taken out
+ again (0 left); home 7a5b884d, 0 changes, nothing running.
+
+THE COUNTS (python3 b6997.1.count.py.txt, print b6997.1.count.out.
+txt: from each print's own line "ZZP SUM 1 any part through a
+card"; the top's print is of 3:01 AM, (a)'s of 3:56 AM)
+ Pairs of a part of his left hand and a card that stand THROUGH.
+ OVER THE SHEETS' TEN TICKS A WAY (the 20 of B6997)
+                          top        (a)        (a2) 90 mm
+  way down 5965 to 5974
+   fingers' joints        38         4          4
+   the palm               4          0          0
+   any part               42         4          4
+   deepest joint, mm      16.229     7.347      7.347
+  way up 4701 to 4710
+   fingers' joints        40         1          1
+   the palm               13         5          5
+   any part               53         6          6
+   deepest joint, mm      16.093     2.818      2.818
+ OVER THE PROBE'S 21 TICKS A WAY (as counted for (a))
+  way down 5958 to 5978
+   fingers' joints        46         12         12
+   the palm               39         35         35
+   any part               85         47         47
+  way up 4692 to 4712
+   fingers' joints        42         3          3
+   the palm               23         15         15
+   any part               65         18         18
+ The thumb's two joints: 0 on all three, both ways.
+ A CARD'S RIM THROUGH A CARD (ZZP SUM 2): 0 of 21 ticks, both
+ ways, on all three trees.
+
+WHERE THE PAIRS LEFT ON (a2) AT 90 mm ARE (python3 b6906.parts.py.
+txt <four prints>, print b6997.1.parts.out.txt)
+ ON THE WAY, down: 4, all on tick 5965 and all with card.8, the
+  card he gives up, which goes on a path of its own: ring1 and
+  ring2 7.347 mm, pinky1 and pinky2 4.089 mm. With a card of his
+  fan on its way: 0.
+ ON THE WAY, up: 0. The palm on the way: 0 down, 0 up.
+ IN HIS HAND (ticks 5958 to 5964 and 4710 to 4712): 43 down, 18
+  up, as on (a) and on every tree: the palm 5 a tick (deepest
+  57.782 mm, card.39), index1 with card.40 1 a tick (2.818 mm),
+  middle1 with card.8 on 5964 (12.843 mm). The hand's pose with
+  the fan at rest, not the way. The 6 on the sheet's way up are
+  these, on tick 4710.
+ So (a2) at 90 mm reads pair for pair as (a) did, in count and in
+ depth; no pair of (a2)'s is new.
+ Lines by the second rule (python3 b6893.rule2.py.txt, print
+  b6997.1.rule2.out.txt): 17 down, 6 up; (a) 17 and 6; the top 28
+  and 20.
+ The most turn of a card of his in a tick: 25.210 degrees, as on
+  (a); none over 30. On the top it is not printed: UNKNOWN there.
+ Vince: his two prints differ from those of (a) in 0 lines (diff).
+
+FORECAST AGAINST READING: every line fell inside the forecast
+ (time 11 s in 10 to 12; down 4 in 4 to 8; up 0 in 0 to 4; deepest
+ 7.347 mm; the palm 0 and 0 in 0 to 10; in hand 43 and 18; any
+ part 47 in 47 to 65 and 18 in 18 to 32; rim 0; second rule 17 in
+ 17 to 25 and 6 in 6 to 14; turn 25.210 in 25 to 26; Vince 0).
+ No forecast fell.
+GUARD: B6997 says "the same 20 ticks". The probe reads 21 a way,
+ 42 in all, which hold the 20; both counts are above.
+
+WHAT THIS DOES NOT SAY
+ One seed, his first way down and first way up. The 540 fans on a
+ tick of the whole night were read for the step only (6:04 AM),
+ not for a joint or a rim: UNKNOWN there. The probe's rule is
+ skin points with their foot inside a card's outline on both
+ sides of its solid; a part that stands close to a card and not
+ through it is not counted. Sal and Vince have no bowed way.
