@@ -2762,6 +2762,60 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 641 cells, 137 not held, 5 not judged.
 
+197. Added 5:17 AM MT Dec 12: read NQ (run 5:05 to 5:16 AM by its
+  log; forecast 19b32f06d pushed first).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+  (reader 19b32f06d, a new file of mine; two records b6437/b6945_
+  which_shapes_row_holds_the_greatest_turn_at_weight_1_where_it_is_
+  90_or_more_at_the_further_off_point_frames_and_at_what_byte_a_row_
+  on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.
+  json). ONE start, inside its bound of 20 minutes (11 by its log);
+  disk / at its start 2,993 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779.
+  Where the greatest turn at weight 1 among the rows standing at
+  the point in the frame is 90 degrees or more; by the shape whose
+  row holds that turn: moved point-frames / further off that stay
+  / further off that do not / further off in each 1,000 moved.
+  Film ecafd11e, TIER film, a row on every shape (67): 221,128
+  further off; 28 shapes hold the greatest turn somewhere, 27 hold
+  further off; 4 shapes hold half, 15 hold nine tenths. viseme_aa
+  218,401 / 7,330 / 33,078 / 185.02. mouthFrownRight 192,202 /
+  24,922 / 8,657 / 174.71. viseme_I 179,257 / 6,279 / 18,681 /
+  139.24. viseme_U 107,590 / 4,130 / 17,992 / 205.61.
+  mouthFrownLeft 44,254 / 4,664 / 7,163 / 267.25. viseme_PP 40,030
+  / 4,816 / 4,618 / 235.67. jawOpen is the 25th: 153,690 / 0 / 105
+  / 0.68. The visemes together hold 124,765 of the 221,128.
+  By the byte at which the shape holding the greatest turn stands
+  in the frame: 1 to 64: 884,522 / 26,413 / 36,052 / 70.62. 65 to
+  128: 401,752 / 40,502 / 61,777 / 254.58. 129 to 192: 163,997 /
+  23,647 / 25,426 / 299.23. 193 to 255: 94,442 / 4,093 / 3,218 /
+  77.41. At a byte of 128 or under: 164,744 of 221,128 (74.5 in
+  100).
+  Rough 0ede6f9a, TIER rough, a row on every shape (57): 195,472
+  further off; 27 shapes hold the greatest turn somewhere, 26 hold
+  further off; 5 shapes hold half, 13 hold nine tenths. viseme_aa
+  288,170 / 6,390 / 21,201 / 95.75. viseme_I 174,324 / 11,251 /
+  16,118 / 157.00. mouthFrownRight 117,950 / 15,234 / 5,289 /
+  174.00. mouthFrownLeft 70,719 / 6,441 / 13,435 / 281.06. jawOpen
+  248,452 / 4,405 / 10,904 / 61.62. viseme_SS 73,940 / 7,487 /
+  6,680 / 191.60. The visemes together hold 105,304 of the
+  195,472.
+  By byte: 1 to 64: 812,533 / 18,156 / 38,761 / 70.05. 65 to 128:
+  372,142 / 38,656 / 51,300 / 241.72. 129 to 192: 153,967 / 22,445
+  / 20,060 / 276.07. 193 to 255: 95,470 / 5,061 / 1,033 / 63.83. At
+  a byte of 128 or under: 146,873 of 195,472 (75.1 in 100).
+  NQ1 HELD (1,544,713, 94,655, 126,473; 1,434,112, 84,318,
+  111,154). NQ2 FELL (viseme_aa holds the most, 40,408; jawOpen's
+  row holds 105). NQ3 FELL (15 shapes hold nine tenths). NQ4 HELD
+  (164,744 of 221,128). NQ5 HELD (viseme_aa on both).
+  The shape "holding" a point-frame is the one whose row turns
+  most at weight 1 there; other rows stand there too, and this
+  read does not part them. Read against his records: none holds
+  these (rg by content at read NP: my own files alone). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 646 cells, 139 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

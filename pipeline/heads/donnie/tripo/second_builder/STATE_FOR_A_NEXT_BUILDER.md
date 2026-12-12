@@ -2868,3 +2868,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   warning that it stopped background work did not stop it.
 - Owed in the next mail: reads NN and NO (items 193, 194; the
   4:22 AM mail that was never sent) beside NP.
+
+## Note of 5:17 AM MT Dec 12
+
+- Mail sent 5:03 AM (149 words; reads NN, NO, NP); next due
+  5:28 AM.
+- Read NQ (item 197; /dev/shm/s1/nq.sh; 11 minutes inside a
+  bound of 20; reader 19b32f06d): where the greatest turn at
+  weight 1 is 90 or more, the shape whose row holds it and its
+  byte in the frame. Film: viseme_aa holds the most (40,408 of
+  221,128), then mouthFrownRight, viseme_I, viseme_U; jawOpen
+  105. 74.5 in 100 lie at a byte of 128 or under. Rough:
+  viseme_aa 27,591 of 195,472; 75.1 in 100 at 128 or under.
+  NQ2 and NQ3 fell. Tally 646 cells, 139 not held, 5 not
+  judged.
