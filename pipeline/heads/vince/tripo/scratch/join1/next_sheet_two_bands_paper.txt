@@ -1,0 +1,27 @@
+next_sheet_two_bands_paper.txt -- ON PAPER ONLY. Dec 12, after the clock read 8:20:55 AM MT. By Vince's head's second builder.
+No sheet is made by this, nothing goes to the clerk or to a reader, no start is made. It lays down, before any sheet tool exists, how
+my next sheet carries the two kinds of band the lead's B7023 (3) and B7028 ask for: "a same-picture band and a band that is another
+band with its sides changed."
+
+WHAT THE LAST SHEET HAD (most24_sheet.png, its key never pushed): 13 bands; one same-picture band (one cut laid twice); no band that
+was another band with its sides changed.
+
+THE RULES OF THE NEXT SHEET, whatever its pictures are:
+ S1  One PNG, all bands in it at drawn size, a band = two cuts side by side (L, R) of one tier, one view, one pose; the band's number
+     is the only word on it. No copy of an approved picture in it.
+ S2  THE SAME-PICTURE BAND: one band whose L and R are the same cut laid twice (which file, drawn by the seed below). The sheet tool
+     prints that its two cuts are the same px for px on the sheet as written, and that no other band's are.
+ S3  THE CHANGED-SIDES BAND: one band that is another band of the same sheet with its L and R changed over: the same two cuts, the
+     same tier, view and pose, at another place in the order (not next to its twin). The sheet tool prints that band's L is its
+     twin's R px for px and its R is its twin's L px for px, and that this holds for no other pair of bands.
+ S4  The order of the bands and each band's side (which file is L) are drawn from one seed written in the sheet's words file before
+     the tool exists; the twin of S3 is the pair's side as drawn, the changed-sides band is its opposite by rule, not by draw.
+ S5  The key (band, tier, view, pose, L, R, which band is S2, which two are S3's pair) goes to the lead alone in a mail of its own
+     and is never pushed. The readers are asked the same one question for every band; the question is written in the words file
+     before the tool exists and names neither kind of control.
+ S6  What the two controls can say, written before any answer: S2 read as "differs" by a reader is a false call of that reader; S3's
+     two bands answered for the same SIDE (not the same FILE) by a reader is a call that follows the side. Neither is a bar on a head.
+
+WHAT IS NOT SAID HERE: which tier, views and poses the next sheet carries. The film tier's poses wait for the readers' words on the
+last sheet and the lead's word (B7006 (2)); the rough stills in hand are the second start's 64 (/dev/shm/join1/most12_stills, the same
+bytes as /dev/shm/join1/mostpx_stills by cmp).
