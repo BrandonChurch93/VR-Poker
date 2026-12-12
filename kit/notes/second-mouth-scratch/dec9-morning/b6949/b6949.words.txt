@@ -1,0 +1,23 @@
+b6949.words.txt -- the second mouth's builder, words and forecast for the paper of B6949 on the draw. Pushed with its tool first.
+WHY A READ BEFORE THE PAPER: the draw itself starts npx (the chain's under-tool runs "npx vitest run"). By npm's rule
+ read for Mail 539, an npx start with logs-max 10 takes away npm's oldest logs. 13 logs stand now. So a draw as my
+ chain stands would make npm delete logs of its own, and B6949 (1) rules that no start of mine does. The paper must say
+ how many npx starts a draw makes and what else a draw lays, writes and takes away, by file, before your word.
+
+THE TOOL: c205.sh <print limit>. One start: timeout 60 bash c205.sh 60 > c205.out (cwd /tmp/l99). One process at a time.
+ Read only: my two under-tools /tmp/don/cap.sh and /tmp/don/onec.sh, my kept laid test, the three films' sha256, the
+ run tree's HEAD and status, /tmp/lay, npm's logs by name. It starts no draw, no npx, no browser. Nothing deleted.
+ Prints: c205.out, c205.full.txt.
+
+FORECAST
+ onec.sh has one line with npx (the vitest run): 9 in 10. My laid test spawns one more process for the page's server,
+ and it goes by npx: 1 in 2. So a draw makes 1 or 2 npx starts.
+ /tmp/lay does not hold my test now: 9 in 10 (my mails' check "lay 0"). So a draw needs the lay first, which is a placing.
+ onec.sh has lines that take a file away or put the tree back (the laid test leaves the run tree at the end): 3 in 4.
+ The three films' sha256 are 1b847a62, 6a754a5a, 561730da; the draw's commit stands: 9 in 10.
+ Cost: under 3 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6949 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
