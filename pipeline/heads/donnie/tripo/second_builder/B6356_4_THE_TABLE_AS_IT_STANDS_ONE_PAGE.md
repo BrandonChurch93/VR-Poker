@@ -3588,6 +3588,68 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   supposed. Nothing MET; no set picked or offered.
 - Tally: 717 cells, 159 not held, 5 not judged.
 
+211. Added 7:54 AM MT Dec 12: read OC (run 7:53 AM by its log;
+  forecast 8a69ecf4d pushed first).
+  By sum at ONE face, his laugh's peak (the face of the row B2266
+  (5); weights as forecast NZ names them), NOT FITTED, NO head file
+  made, NO draw (reader 8a69ecf4d, a new file of mine; two records
+  b6437/b6945_the_off_at_his_laughs_peak_parted_by_how_many_rows_
+  stand_at_the_point_under_rows_scaled_rows_made_and_two_rows_a_
+  shape_a_row_on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_
+  0743e0b4e.json). The join's 170 line files (tip 0743e0b4e) were
+  read for the mean standing weights alone.
+  ONE start, inside its bound of 10 minutes (under 1 by its log);
+  disk / at its start 2,978 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779.
+  Parts: rows standing at the point 0 / 1 / 2 / 3 / 4 or more.
+  Film ecafd11e, TIER film, the lips' box, 799 points the face
+  moves: 9 / 31 / 198 / 294 / 267.
+  - Mean off: no rows 4.15 / 11.64 / 17.36 / 24.48 / 41.35; SCALED
+    4.15 / 7.36 / 6.17 / 7.65 / 20.48; MADE 4.15 / 7.2 / 6.31 /
+    7.68 / 19.98; TWO ROWS 4.15 / 7.44 / 7.66 / 8.62 / 20.42.
+  - Over 20 degrees: no rows 0 / 3 / 57 / 157 / 234; SCALED 0 / 3
+    / 1 / 11 / 95; MADE 0 / 3 / 1 / 13 / 86; TWO ROWS 0 / 3 / 8 /
+    24 / 94.
+  - Over 10 degrees: no rows 0 / 16 / 160 / 276 / 265; SCALED 0 /
+    6 / 34 / 77 / 177; MADE 0 / 4 / 41 / 83 / 176; TWO ROWS 0 / 4
+    / 56 / 96 / 173.
+  Rough 0ede6f9a, TIER rough, the lips' box, 444 points the face
+  moves: 2 / 23 / 107 / 115 / 197.
+  - Mean off: no rows 3.95 / 8.66 / 18.75 / 25.1 / 38.22; SCALED
+    3.95 / 4.79 / 7.6 / 13.53 / 24.56; MADE 3.95 / 5.33 / 7.14 /
+    13.37 / 24.53; TWO ROWS 3.95 / 5.66 / 7.45 / 12.52 / 23.4.
+  - Over 20 degrees: no rows 0 / 0 / 34 / 65 / 177; SCALED 0 / 0 /
+    7 / 22 / 78; MADE 0 / 0 / 6 / 16 / 74; TWO ROWS 0 / 0 / 6 / 15
+    / 74.
+  - Over 10 degrees: no rows 0 / 8 / 94 / 103 / 191; SCALED 0 / 1
+    / 19 / 50 / 135; MADE 0 / 2 / 17 / 63 / 134; TWO ROWS 0 / 2 /
+    19 / 53 / 139.
+  OC1 HELD (the sixteen cells of read NZ's records, the same). OC2
+  HELD (9 points). OC3 FELL (7.2 is not under 5). OC4 FELL (where 3
+  rows stand MADE reads 7.68, not over 11.39; where 4 or more,
+  19.98). OC5 HELD (13 and 86 make 99 of 103). OC6 FELL (5.33 is
+  not under 5). OC7 HELD (7.36 is not under 7.2).
+  So at the bar's own face on film the off under rows lies mostly
+  where 4 or more rows stand at the point: 267 of the 799 points,
+  mean off SCALED 20.48, MADE 19.98, TWO ROWS 20.42, and 95 of
+  SCALED's 110 over 20 degrees, 86 of MADE's 103. Where 1, 2 or 3
+  rows stand the three sums read a mean of 6.17 to 8.62: under the
+  whole's and still over the bar's 5; where none stands the 9
+  points read 4.15. I had guessed MADE under 5 where one row
+  stands; it reads 7.2 on film and 5.33 on rough. The rough runs
+  the same way (197 of 444 points where 4 or more stand, mean
+  24.56, 24.53, 23.4).
+  The bar's row is his reader's on the HEAD's file; these are sums
+  of no file and turn no part of that row.
+  Sums in memory; no file holds them; nothing here is a fit, a
+  draw or a px; no plan of a mend; no weight, row or set is picked
+  or offered.
+  Read against his records: the whole's no-rows cells are his
+  reader's (record b6635, film); for the rest none holds these.
+  Why: NOT READ. No cause supposed. Nothing MET; no set picked or
+  offered.
+- Tally: 724 cells, 162 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

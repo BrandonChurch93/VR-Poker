@@ -3180,3 +3180,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   159 not held, 5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 7:55 AM (the miss said first).
+
+## Note of 7:54 AM MT Dec 12
+
+- Mail of 7:52 AM (148 words; read OB, the miss said first) sent.
+- Read OC (item 211; /dev/shm/s1/oc.sh; under 1 minute inside a
+  bound of 10; reader 8a69ecf4d): his laugh's peak parted by how
+  many rows stand at the point. Film, 799 points: 9 / 31 / 198 /
+  294 / 267 at 0 / 1 / 2 / 3 / 4 or more rows; mean off under
+  SCALED 4.15 / 7.36 / 6.17 / 7.65 / 20.48, MADE 4.15 / 7.2 /
+  6.31 / 7.68 / 19.98; 95 of SCALED's 110 and 86 of MADE's 103
+  points over 20 degrees lie where 4 or more rows stand. OC3,
+  OC4, OC6 fell. Tally 724 cells, 162 not held, 5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 8:18 AM.
