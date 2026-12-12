@@ -97,3 +97,18 @@ then 77 to 103 as above, after the stamp's first tick by far: no margin to miss.
 Any run; the six numbers by a road of mine; the slide's length after his let go; whether "top up" has a
 track at reach.ts 1055; the most of ticks for either wait; Sal's top-up under either way; the bet (none
 among the six).
+
+## 5. Added 8:52 PM: the slide after his let go, by the reader's own form (a sum, no run)
+
+handsteps.ts 244 (`goTicks`): a thing that goes on from a hand takes ceil(2 x the way / 50 mm) ticks, that
+is ceil(40 x the way in metres): 4 ticks for 100 mm, 8 for 200, 12 for 300, 16 for 400, 20 for 500. A second
+road for the form: the row of 943759bc, a way of 111 mm, MEASURED 5 ticks; ceil(40 x 0.111) = 5.
+The way is from his hold at the let go to the stack's place on the heap. The heap is inside the pot's
+disc (radius 125 mm at the middle, layout.ts 54) and his piles are inside the felt (radius 517 mm), so
+the way is under 517 mm and the slide 21 ticks at the most; less by what his hand has carried the stack.
+So under W1 or W2 the payment is at rest in the pot, as drawn, by his let go plus 21 at the most: 122,
+146, 127, 126, 152 and 122 ticks for the six, against 32 to 43 in the world today. His hold's place at
+the let go: not before me; so the slide of each of the six is bounded, not known.
+
+Corrected here: section 2 says the drawn stack "stands from the stamp to the touch (3 to 30 ticks)"; by
+sum it is 3 to 29 against a stamp at 74.
