@@ -1,48 +1,45 @@
-# B6926 — Step (3): What Offering `a5da067f6` Would Take (On Paper, No Start — Nothing Offered)
+# Offer-Readiness Paper — `scratch/engine-firstload-mount-first` (`a5da067f6`)
 
-- Scratch branch under review: `scratch/engine-firstload-mount-first` (`a5da067f6` over `0743e0b4e`, `src/main.ts` `+2 / -0`, NOT offered, NOT laid).
-- Headset: UNKNOWN. The 5 s limit stays NOT MET on software drawing and UNKNOWN on a headset.
-- Nothing is offered by this paper.
-
----
-
-## 1. Status of Every Check of Record on `a5da067f6`
-
-### GREEN (MEASURED on `a5da067f6`)
-1. `npm run typecheck` (`tsc --noEmit`): **GREEN** (`4.51 s`, `exit 0`).
-2. `npm run hostcheck` (`tools/hostcheck.mjs`): **GREEN — PASS 14 of 14** (`38.33 s`, `exit 0`; `firstLoad`: `4 files, 4,735,467 B (4.74 MB)` vs `25 MB` at `0.458 s`; `untilReady`: `52 files, 64,827,758 B (64.83 MB)` at `8.523 s`).
-3. `tests/page.b2821.test.ts`: **GREEN — 5 of 5 passed** (`111.05 s` on 1.5× retry `112 s`; `timeout 112` caught process teardown at `112.05 s`, `EXIT=124`).
-4. `tests/page.test.ts` (whole): **GREEN — 16 of 16 passed** (`112.28 s`, `exit 0`).
-
-### MIXED / RED ON SOFTWARE DRAWING (MEASURED in part on `a5da067f6`)
-5. `tests/page.b3635-reload.test.ts`:
-   - Standalone `rough: the reload` (two starts on `a5da067f6`): **1 GREEN (`4.92 s`, `Sit offered 8.43 s`, `exit 0`) and 1 RED (`5.431 s`, `Sit offered 8.73 s`, `exit 1`)** — straddling `5.00 s` on SwiftShader, matching `0743e0b4e`.
-   - Remaining 4 rows (`B4837`, `film` reload, `B4478 (2)`, `B4561 (2)`) and whole file (`~494 s`): **NOT READ** on `a5da067f6`.
-
-### NOT READ on `a5da067f6`
-6. `tests/engine.headset.test.ts` (emulated WebXR, `~390 s`): **NOT READ**.
-7. `tests/engine.test.ts` (whole, `~224–269 s`): **NOT READ**.
-8. `tests/page.b3531-worker.test.ts` (Service Worker & 5-file boot check): **NOT READ**.
-9. `tests/page.b4045-reloadparts.test.ts` (reload parts / cache share): **NOT READ**.
-10. `tests/page.contextlost.test.ts`, `tests/page.seatpress.test.ts`, `tests/page.settier.test.ts`, `tests/page.b6822-beforeunload-hold.test.ts` (remaining browser/page suites): **NOT READ**.
-11. `npm run measure` (`tools/measure.mjs` — reads `hostcheck.json` into `site.json`), `npm run draws`, `npm run budget`, `glmem.mjs`: **NOT READ** on `a5da067f6`.
-12. Whole `npm test` suite (~366 files): **NOT READ**.
+Updated under B6930 (5). **Nothing is offered. No mend; no limit is changed.**
+- Headset: UNKNOWN.
+- Branch under review: `scratch/engine-firstload-mount-first` (`a5da067f6` over standing top `0743e0b4e`, NOT offered, NOT laid).
+- Diff: `src/main.ts` `+2 / -0` lines (`if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));` before `preloadBakedPictures` / `prefetchGlbs`, so `mountPage()` attaches the lobby/canvas and registers `ready` before the live-mode GLB/texture prefetches start).
 
 ---
 
-## 2. What Offering `a5da067f6` Would Take (STATED; Nothing Offered Here)
+## 1. MEASURED on `a5da067f6`
 
-1. **Code & scope:** Clean `+2 / -0` in `src/main.ts` alone on top of current `main` (`0743e0b4e`); no check of record changed; only affects `mode === "live"` (`capture`, `autopilot`, `face` untouched; determinism and pixels unchanged).
-2. **Remaining verification (per lead's ruling):**
-   - Clean `exit 0` run of `tests/page.b2821.test.ts` with teardown headroom (e.g. `135 s` bound).
-   - `npm run measure` (`site` row) to confirm `site.json` flips to PASS from the fresh `hostcheck.json`.
-   - Any additional page/boot/headset checks the lead requires before join (most directly `tests/page.b3531-worker.test.ts`, `tests/page.b4045-reloadparts.test.ts`, `tests/page.seatpress.test.ts`, and `tests/engine.headset.test.ts`).
-3. **Explicit lead authorization** to offer/join (nothing is offered or laid here).
+- `npm run typecheck`: **PASS** (`exit 0`, `4.51 s`, B6920).
+- `npm run hostcheck`: **PASS 14/14** (`38.33 s`, `firstLoad`: `4 files, 4,735,467 B (4.74 MB)` vs `25 MB` limit; `untilReady`: `52 files, 64,827,758 B (64.83 MB)` in `8.523 s`, B6920).
+- `npm run measure -- site`: **PASS** (`exit 0`, `0.51 s`, `3915 files, 283.06 MB of 400 MB`; largest `assets/men/vince-head.film.glb 9.99 MB of 10 MB`; `first load 4.74 MB of 25 MB`, B6930).
+- `node pipeline/look/bench/whole_game_join1/glmem.mjs --all`: **`exit 0`** (`32.65 s`, **`237.06 MB of 256 MB`**, `145` textures alive `184.32 MB`, renderbuffers `45.7 MB`, canvas `7.03 MB` stated, `hook error null`, `unknown formats none` — matches `0743e0b4e`, B6930).
+- `npm run draws`: **`exit 0`** (`99.34 s`, 6 moments: `rest 78 draws / 178,948 tris`, `turn 79 / 178,958`, `aside 68 / 159,486`, `flight 77 / 174,538`, `cards 76 / 174,018`, `show 64 / 152,850` — matches `0743e0b4e`, B6930).
+- `tests/page.b2821.test.ts` (5 tests): **5/5 passed** in `111.05 s` on 1.5x retry (`112 s` bound, `EXIT=124` on teardown after printing `5 passed`, B6920).
+- `tests/page.test.ts` whole (16 tests): **16/16 GREEN** (`112.28 s`, `exit 0`, B6926).
+- `tests/page.b3531-worker.test.ts` (4 tests): **4/4 GREEN** (`119.34 s`, `exit 0`, on 1.5x retry `170 s` after hitting `113 s` bound `EXIT=124`, B6930).
+- `tests/page.b4045-reloadparts.test.ts` (4 tests): **4/4 GREEN** (`261.69 s`, `exit 0`, on 1.5x retry `338 s` after hitting `225 s` bound `EXIT=124`, B6930).
+- `tests/page.seatpress.test.ts` (2 tests): **2/2 GREEN** (`26.33 s`, `exit 0`, B6930).
+- `tests/engine.test.ts` whole (23 tests): **23/23 GREEN** (`223.48 s`, `exit 0`, B6930).
+- `tests/page.settier.test.ts` (2 tests): **2/2 GREEN** (`219.55 s`, `exit 0`, B6930).
+- Standalone `rough` reload (`tests/page.b3635-reload.test.ts -t "rough"`): **5 starts on `a5da067f6`**: `4.92 s` (GREEN), `5.431 s` (RED), `5.444 s` (RED), `5.114 s` (RED), `5.468 s` (RED) — least **`4.92 s`**, most **`5.468 s`**, **`4 of 5` over `5 s`**, called **neither MET nor NOT MET**.
+  - Baseline before the trial (from papers only, no start, B6930 (2)): on `0743e0b4`, cold standalone Vitest recorded as `5.13–5.51 s` (`325dad63f`, `1910d7a13`; exact per-run count on `0743e0b4` UNKNOWN); on `7880a9453` (B6848), 5 standalone starts MEASURED `5.085, 5.578, 4.90, 5.257, 5.326 s` (`4 of 5` over `5 s`).
+  - Standing rule: **the 5 s limit stays NOT MET on software drawing and UNKNOWN on a headset.**
 
 ---
 
-## 3. What a Headset Would Have to Say (`Headset: UNKNOWN`)
+## 2. Unread — Staying on Paper (Forecast > 320 s, in Parts) / Headset / Absent
 
-1. On a real Quest 3 / WebXR headset browser, cold load of `a5da067f6` mounts `#sit` and the lobby still immediately, `canHeadset()` resolves properly, and pressing Sit down still requests the WebXR session synchronously inside transient user activation (`src/main.ts:429-438`, unchanged).
-2. Deferring `start()` by one `setTimeout(0)` macrotask in live mode does not race or break an early Sit down press (`sitDown()` awaits `started` at `src/main.ts:439`, and `buttonReady` disables `#sit` until ready).
-3. Actual headset first-load time, time to Sit down enabled, stereo frame time, and seated reload time remain **UNKNOWN** until measured on a real headset.
+- `tests/page.contextlost.test.ts` (3 tests, `450.4 s` at `kit/notes/whole_game_join.md:1586` > `320 s`): **STAYS ON PAPER IN PARTS** (~`120–160 s` per test).
+- `tests/page.b3635-reload.test.ts` whole (5 tests, `493.85 s` > `320 s`): **STAYS ON PAPER IN PARTS** (`B4837 < 1 s`, `film ~145 s`, `B4478 ~90–110 s`, `B4561 ~225 s`, `rough ~23 s`).
+- `npm run budget` whole (`rough ~45 s` + `preview ~118 s` + `film ~226 s` ≈ `389 s` > `320 s`): **STAYS ON PAPER IN PARTS**; live-room `budget` change stays on paper per B6926 (4) and B6930 (4).
+- Whole `npm test` (~366 files, `4,245 s` > `320 s`): **STAYS ON PAPER**.
+- `tests/engine.headset.test.ts`: **NOT READ** (headset file, per B6930 (3)).
+- Correction from `55ea0252a`: `tests/page.b6822-beforeunload-hold.test.ts` does **not** exist on `a5da067f6` (it existed only on put-aside scratch `67b717c94`).
+
+---
+
+## 3. Standing Status & Open Items
+
+- **Not offered; not laid.** No mend; no limit is changed.
+- Put-aside scratch branches remain untouched and not offered: `67b717c94`, `e705dfa18` (on this renderer the wait is moved before the offer, about 5.3 to 5.6 s of it, not removed), `57a0bd702`, `22d8ec2a0`.
+- Other active scratch branch (not offered): `scratch/engine-probe-unstub` (`0b9bc51d7`).
