@@ -2798,3 +2798,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   more rows stand; 47,487 where a shape with no row there moves
   the point. NK1 to NK4 held. Tally 616 cells, 134 not held, 5
   not judged. Mail due 3:32 AM.
+
+## Note of 3:42 AM MT Dec 12
+
+- Mail sent 3:32 AM (148 words); next due 3:57 AM.
+- Read NL (item 191; /dev/shm/s1/nl.sh; 8 minutes; reader
+  903bcd404): film, every shape; twos of rows at the further-off
+  point-frames that stay and at those that do not. NL5 fell.
+  Tally 621 cells, 135 not held, 5 not judged.

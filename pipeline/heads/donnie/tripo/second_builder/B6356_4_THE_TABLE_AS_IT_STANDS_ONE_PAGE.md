@@ -2507,6 +2507,45 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   set picked or offered.
 - Tally: 616 cells, 134 not held, 5 not judged.
 
+191. Added 3:42 AM MT Dec 12: read NL (run 3:33 to 3:41 AM by its
+  log).
+  By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames, 29,126 move the lips' box, 22,957,527
+  moved point-frames), NO head file made, NO draw (reader 903bcd404,
+  a new file of mine; record b6437/b6898_twos_of_rows_that_stand_tog
+  ether_at_the_further_off_point_frames_that_stay_and_at_those_that_
+  do_not_a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.json).
+  Heads read back: ecafd11e 0ede6f9a 13409779. Film ecafd11e, TIER
+  film, NOT FITTED.
+  A row on every shape (67): further off under rows of weight 1
+  scaled 351,693; 139,854 stay further off under rows made at the
+  frame's weights; 211,839 do not. Twos of rows standing together at
+  those that stay: 318 twos; the most: mouthFrownRight with
+  noseSneerRight 52,012; mouthFrownRight with mouthPressRight
+  48,200; jawOpen with mouthFrownRight 48,114; mouthPressRight with
+  noseSneerRight 47,536; jawOpen with noseSneerRight 40,178; jawOpen
+  with mouthFrownLeft 38,067. At those that do not: 322 twos; the
+  most: jawOpen with viseme_aa 69,613; jawOpen with mouthFrownLeft
+  53,087; jawOpen with mouthSmileLeft 50,952; jawOpen with
+  mouthFrownRight 45,505; jawOpen with viseme_I 44,992; jawOpen with
+  mouthSmileRight 39,378.
+  Stay / not / added, by two: mouthFrownRight with noseSneerRight
+  52,012 / 27,037 / 79,049 (65.8 in 100 stay). mouthPressRight with
+  noseSneerRight 47,536 / 20,792 / 68,328 (69.6). mouthFrownRight
+  with mouthPressRight 48,200 / 21,576 / 69,776 (69.1). jawOpen with
+  mouthFrownRight 48,114 / 45,505 / 93,619 (51.4). jawOpen with
+  viseme_aa 30,977 / 69,613 / 100,590 (30.8).
+  NL1 HELD (351,693; 139,854). NL2 HELD (100,590; 93,619; 79,049).
+  NL3 HELD (52,012 is over half of 79,049). NL4 HELD (30,977 is
+  under half of 100,590). NL5 FELL (the two at the most point-frames
+  that stay is mouthFrownRight with noseSneerRight, 52,012; it does
+  not hold jawOpen).
+  A point-frame where 3 or more rows stand is counted under each two
+  of them. Read against his records: none holds these (rg by content
+  at read NG, 0 files). Why: NOT READ. No cause supposed. Nothing
+  MET; no set picked or offered.
+- Tally: 621 cells, 135 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
