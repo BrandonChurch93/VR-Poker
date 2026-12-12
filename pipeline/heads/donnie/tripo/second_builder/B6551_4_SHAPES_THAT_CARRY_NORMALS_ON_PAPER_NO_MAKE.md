@@ -4437,3 +4437,17 @@ bytes see the part "rows by threshold" above: float rows for
 the 14 visemes inside the box alone stand over the scratch's
 spare. Nothing is made, fitted or offered; nothing MET.
 Forecasts in all: 329 cells, 73 not held, 4 not judged.
+
+## The check of this paper's lines 4071 to 4439: FORECAST (6:39 PM MT)
+
+The tool of 700532846, not changed, run ONCE, on lines 4071 to
+4439 against: the b6635, b6632 and b6609 json records of b6437
+with every file named "_check_of_" left out; my records b6437/
+b6551_shape_normal_rows_in_the_lips_box_and_its_ends_the_
+speechs_41_film.json and b5893/speech.j3.json; and his record
+shape_normals_at_the_laugh_and_the_blink.json. Forecast:
+- VK30: 60 to 85 in 100 of the numbers read are found in a
+  record.
+- VK31: of those found in none, listed by the tool by line and
+  read by eye, none stands as a count where a record holds
+  another number.
