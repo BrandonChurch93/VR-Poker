@@ -1,0 +1,1049 @@
+{
+"what": "B6654 R3: every traced event of 1 ms or longer in the gpu-process from 7,900 to 16,200 ms after the address; taken from /dev/shm/b6547/a15_R3.trace.json (40,384,894 bytes, sha256 ac389a8f866db91f3e3ddc479baa2783475c5eae358d1703fef72bd62a45c2b6), which stays in /dev/shm and is not committed",
+"offset_epoch_less_monotonic_ms": 1796413349883,
+"events": [
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 7904.2,
+"ms": 106.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 7904.2,
+"ms": 106.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 7904.2,
+"ms": 106.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 7909.2,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 7909.3,
+"ms": 94.4
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8003.1,
+"ms": 18.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8003.1,
+"ms": 18.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8003.1,
+"ms": 18.3
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8011.2,
+"ms": 3.8
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8016.0,
+"ms": 21.6
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8016.0,
+"ms": 21.6
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8016.0,
+"ms": 21.6
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8016.0,
+"ms": 18.0
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8016.0,
+"ms": 18.0
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8016.0,
+"ms": 18.0
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8016.0,
+"ms": 18.0
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8021.4,
+"ms": 1.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8021.4,
+"ms": 1.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8021.4,
+"ms": 1.2
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8022.3,
+"ms": 10.2
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8022.3,
+"ms": 10.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8034.0,
+"ms": 12.1
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8034.0,
+"ms": 12.0
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8034.0,
+"ms": 12.0
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8037.5,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8037.5,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8037.5,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8037.6,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8037.6,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8037.6,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8037.6,
+"ms": 5.9
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8043.7,
+"ms": 7.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8043.7,
+"ms": 7.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8043.7,
+"ms": 7.2
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8045.9,
+"ms": 13.5
+},
+{
+"thread": "CrGpuMain",
+"name": "GLES2DecoderPassthroughImpl::DoLinkProgram",
+"kind": "gpu",
+"at_ms_after_address": 8054.3,
+"ms": 4.7
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8054.4,
+"ms": 4.7
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8054.7,
+"ms": 4.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8054.8,
+"ms": 4.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8054.8,
+"ms": 4.3
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8069.8,
+"ms": 93.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8070.2,
+"ms": 1.0
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8070.2,
+"ms": 1.0
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8071.8,
+"ms": 5.1
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8071.8,
+"ms": 5.1
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8077.4,
+"ms": 225.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8077.4,
+"ms": 225.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8077.4,
+"ms": 225.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8077.6,
+"ms": 1.4
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8077.6,
+"ms": 1.4
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8111.2,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8111.2,
+"ms": 5.9
+},
+{
+"thread": "CrGpuMain",
+"name": "GLES2DecoderPassthroughImpl::DoLinkProgram",
+"kind": "gpu",
+"at_ms_after_address": 8117.1,
+"ms": 26.3
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8117.2,
+"ms": 26.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8132.0,
+"ms": 242.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8132.0,
+"ms": 242.2
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8132.0,
+"ms": 242.2
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8143.7,
+"ms": 1.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8143.7,
+"ms": 1.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8145.9,
+"ms": 17.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8145.9,
+"ms": 17.4
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8164.4,
+"ms": 42.9
+},
+{
+"thread": "CrGpuMain",
+"name": "GLES2DecoderPassthroughImpl::DoLinkProgram",
+"kind": "gpu",
+"at_ms_after_address": 8164.4,
+"ms": 16.0
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8164.4,
+"ms": 16.0
+},
+{
+"thread": "VizCompositorThread",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8170.7,
+"ms": 2.5
+},
+{
+"thread": "VizCompositorThread",
+"name": "SimpleWatcher::OnHandleReady",
+"kind": "toplevel",
+"at_ms_after_address": 8170.7,
+"ms": 2.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8180.5,
+"ms": 249.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8180.5,
+"ms": 249.4
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8180.5,
+"ms": 249.4
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8183.4,
+"ms": 16.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8183.4,
+"ms": 16.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "GpuChannel::ExecuteDeferredRequest",
+"kind": "gpu",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "WebGL",
+"kind": "gpu",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBuffer::Flush",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferStub::OnAsyncFlush",
+"kind": "gpu",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "CommandBufferService:PutChanged",
+"kind": "gpu",
+"at_ms_after_address": 8207.3,
+"ms": 31.7
+},
+{
+"thread": "CrGpuMain",
+"name": "Compile/Link (unlocked)",
+"kind": "gpu.angle",
+"at_ms_after_address": 8207.9,
+"ms": 30.4
+},
+{
+"thread": "CrGpuMain",
+"name": "ShaderTranslateTask::run",
+"kind": "gpu.angle",
+"at_ms_after_address": 8207.9,
+"ms": 30.4
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8239.1,
+"ms": 7756.1
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 8239.1,
+"ms": 7756.1
+},
+{
+"thread": "CrGpuMain",
+"name": "SkiaOutputSurfaceImplOnGpu::SwapBuffers",
+"kind": "viz",
+"at_ms_after_address": 8239.3,
+"ms": 7755.9
+},
+{
+"thread": "CrGpuMain",
+"name": "Graphics.Pipeline",
+"kind": "viz,benchmark,graphics.pipeline",
+"at_ms_after_address": 8239.3,
+"ms": 7755.9
+},
+{
+"thread": "CrGpuMain",
+"name": "FramebufferVk::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 8239.3,
+"ms": 7755.8
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixels",
+"kind": "gpu.angle",
+"at_ms_after_address": 8239.3,
+"ms": 7755.8
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 8239.3,
+"ms": 7755.8
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl - CPU Readback",
+"kind": "gpu.angle",
+"at_ms_after_address": 8239.3,
+"ms": 7755.8
+},
+{
+"thread": "CrGpuMain",
+"name": "ContextVk::finishImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 8239.7,
+"ms": 7755.0
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8302.9,
+"ms": 3.9
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8302.9,
+"ms": 3.9
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8302.9,
+"ms": 3.8
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8306.8,
+"ms": 9.6
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8306.8,
+"ms": 9.6
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8306.8,
+"ms": 9.6
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8316.4,
+"ms": 3.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8316.4,
+"ms": 3.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8316.4,
+"ms": 3.3
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ThreadPool_RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 8319.7,
+"ms": 145.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ANGLEPlatformImpl::RunWorkerTask",
+"kind": "toplevel",
+"at_ms_after_address": 8319.7,
+"ms": 145.5
+},
+{
+"thread": "ThreadPoolForegroundWorker",
+"name": "ProgramExecutableVk::warmUpGraphicsPipelineCache",
+"kind": "gpu.angle",
+"at_ms_after_address": 8319.7,
+"ms": 145.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ContextVk::clearAllGarbage",
+"kind": "gpu.angle",
+"at_ms_after_address": 15993.0,
+"ms": 1.6
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 15996.0,
+"ms": 7.6
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 15996.0,
+"ms": 7.6
+},
+{
+"thread": "CrGpuMain",
+"name": "SkiaOutputSurfaceImplOnGpu::SwapBuffers",
+"kind": "viz",
+"at_ms_after_address": 15996.1,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "Graphics.Pipeline",
+"kind": "viz,benchmark,graphics.pipeline",
+"at_ms_after_address": 15996.1,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "FramebufferVk::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 15996.2,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixels",
+"kind": "gpu.angle",
+"at_ms_after_address": 15996.2,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 15996.2,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl - CPU Readback",
+"kind": "gpu.angle",
+"at_ms_after_address": 15996.2,
+"ms": 7.5
+},
+{
+"thread": "CrGpuMain",
+"name": "ContextVk::finishImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 15996.4,
+"ms": 6.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ThreadControllerImpl::RunTask",
+"kind": "toplevel",
+"at_ms_after_address": 16021.0,
+"ms": 10.1
+},
+{
+"thread": "CrGpuMain",
+"name": "Scheduler::RunTask",
+"kind": "gpu,toplevel.flow",
+"at_ms_after_address": 16021.0,
+"ms": 10.1
+},
+{
+"thread": "CrGpuMain",
+"name": "SkiaOutputSurfaceImplOnGpu::SwapBuffers",
+"kind": "viz",
+"at_ms_after_address": 16021.1,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "Graphics.Pipeline",
+"kind": "viz,benchmark,graphics.pipeline",
+"at_ms_after_address": 16021.2,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "FramebufferVk::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 16021.2,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixels",
+"kind": "gpu.angle",
+"at_ms_after_address": 16021.2,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 16021.2,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ImageHelper::readPixelsImpl - CPU Readback",
+"kind": "gpu.angle",
+"at_ms_after_address": 16021.2,
+"ms": 9.9
+},
+{
+"thread": "CrGpuMain",
+"name": "ContextVk::finishImpl",
+"kind": "gpu.angle",
+"at_ms_after_address": 16021.3,
+"ms": 9.4
+}
+]
+}

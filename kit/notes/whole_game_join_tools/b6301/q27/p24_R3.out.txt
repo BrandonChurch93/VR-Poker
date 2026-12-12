@@ -1,0 +1,21 @@
+R3: long turn 2,862.4 to 8,098.9 ms (5,236.5 ms); callbacks on 2 turn(s) after it; NO CALLBACK for 7,675.8 ms, from 8,314.8 (callback of 0.0 ms) to 15,990.6; Sit down read as offered 8,717 ms after the address; read at 20,719; visibility at the read: visible
+R1 asks kept 617; callback turns kept 328; asks inside the long turn 2; the LAST ask before the gap at 8,314.8 ms (+0.0 ms from the start of the last callback before the gap); asks INSIDE the gap: 0; the standing ask waited 7,675.8 ms
+   after the gap: 568 asks over 284 callback turns; from an ask to the next callback's start: median 16.7 ms, most 26.1 ms
+R2 samples 261, -1,444 to 24,679 ms after the address; apart median 100.1 ms; Chrome processes 16: browser x1, crashpad x2, zygote x2, gpu-process x1, utility:NetworkService x1, utility:StorageService x1, renderer x6, utility:TracingService x1, utility:AudioService x1
+   spans, ms after the address: before the long turn 0 to 2,862; the long turn 2,862 to 8,099; THE GAP 8,099 to 15,991; 1 s after the callbacks again 15,991 to 16,991; from then to the read 16,991 to 20,719
+   mean cores at work (CPU ms per ms of clock), one row a process that reached 0.03 in any span:
+   browser                    pid  20021:  0.12 |  0.01 |  0.00 |  0.00 |  0.00
+   gpu-process                pid  20057:  0.48 |  1.80 |  2.09 |  0.01 |  0.01
+   renderer                   pid  20151:  1.51 |  0.12 |  0.48 |  0.02 |  0.02
+   ALL Chrome processes                 :  2.16 |  1.93 |  2.58 |  0.03 |  0.04
+   threads of gpu-process pid 20057 (15 names), cores, the six busiest of each span:
+      the long turn                 : ThreadPoolForeg 0.82; chrome 0.64; Thread<01> 0.09; Thread<00> 0.08; Thread<02> 0.08; Thread<03> 0.07
+      THE GAP                       : chrome 0.59; Thread<01> 0.37; Thread<02> 0.37; Thread<00> 0.36; Thread<03> 0.36; ThreadPoolForeg 0.03
+      1 s after the callbacks again : VizCompositorTh 0.01
+   threads of renderer pid 20151 (12 names), cores, the six busiest of each span:
+      the long turn                 : chrome 0.09; ThreadPoolForeg 0.01; Compositor 0.01
+      THE GAP                       : ThreadPoolForeg 0.40; chrome 0.07
+      1 s after the callbacks again : chrome 0.01; Compositor 0.01
+   every 0.5 s to 24 s (s after the address : gpu-process cores / busiest renderer cores):
+   0.0:0.65/0.97 0.5:1.25/1.10 1.0:0.19/2.30 1.5:0.33/1.68 2.0:0.19/1.62 2.5:0.16/1.57 3.0:1.04/0.09 3.5:2.14/0.23 4.0:2.06/0.07 4.5:1.60/0.28 5.0:1.00/0.01 5.5:0.98/0.03 6.0:2.06/0.11 6.5:2.55/0.07 7.0:2.58/0.12 7.5:1.77/0.04 8.0:2.88/0.90 8.5:1.69/1.85 9.0:1.17/2.51 9.5:0.99/2.81 10.0:0.94/0.00 10.5:3.51/0.00 11.0:3.92/0.00 11.5:2.18/0.00 12.0:2.00/0.00 12.5:1.67/0.00 13.0:1.23/0.00 13.5:2.17/0.00 14.0:2.72/0.00 14.5:2.22/0.00 15.0:1.60/0.00 15.5:2.23/0.00 16.0:0.01/0.03 16.5:0.01/0.02 17.0:0.01/0.02 17.5:0.01/0.02 18.0:0.02/0.03 18.5:0.01/0.02 19.0:0.01/0.02 19.5:0.01/0.02 20.0:0.01/0.03 20.5:0.01/0.05
+   gpu-process by 200 ms around the callbacks' return (ms from the return : cores): -1000:1.05 -800:2.44 -600:1.58 -400:3.41 -200:1.21 +0:0.01 +200:0.01 +400:0.01 +600:0.01 +800:0.01 +1000:0.01 +1200:0.01

@@ -1,0 +1,26 @@
+R3: long turn 2,862.4 to 8,098.9 ms (5,236.5); NO CALLBACK for 7,675.8 ms, 8,314.8 to 15,990.6; asks inside the gap 0; Sit offered 8,717; read 20,719
+trace events 155,774; by phase: X 116,302, I 13,780, s 7,016, f 7,016, b 5,517, e 5,513, n 456, M 77
+   kinds with the most events: toplevel 57,664, gpu 14,255, cc 12,706, toplevel,mojom 8,999, cc,benchmark 5,155, gpu.angle 3,745, viz,benchmark,graphics.pipeline 3,601, gpu,toplevel.flow 3,469, viz 2,912, blink,benchmark 2,658
+   processes named: Browser x1, GPU Process x1, Renderer x2, Service: tracing.mojom.TracingService x1, Service: network.mojom.NetworkService x1, Service: storage.mojom.StorageService x1, WebUI Top Renderer x1, Service: audio.mojom.AudioService x1
+   trace spans from -24 to 20,765 ms after the address (by the offset read on this machine)
+== THE GAP: 8,099 to 15,991 ms (7,892 ms)
+   gpu-process thread 'CrGpuMain': 7,892 ms under traced events (100% of the span)
+      by SELF time: ContextVk::finishImpl 7,751 ms x1; ShaderTranslateTask::run 77 ms x11; Compile/Link (unlocked) 42 ms x17; CommandBufferService:PutChanged 19 ms x5; LinkTaskVk::linkImpl 1 ms x6; RasterDecoderImpl::DoEndRasterCHROMIUM::Flush 0 ms x1; ImageHelper::readPixelsImpl - CPU Readback 0 ms x1; GLES2DecoderPassthroughImpl::DoLinkProgram 0 ms x6; SkiaOutputSurfaceImplOnGpu::FinishPaintCurrentFrame 0 ms x1
+      by WHOLE time: ThreadControllerImpl::RunTask 7,892 ms x15; Scheduler::RunTask 7,891 ms x8; SkiaOutputSurfaceImplOnGpu::SwapBuffers 7,751 ms x1; Graphics.Pipeline 7,751 ms x1; FramebufferVk::readPixelsImpl 7,751 ms x1; ImageHelper::readPixels 7,751 ms x1; ImageHelper::readPixelsImpl 7,751 ms x1; ImageHelper::readPixelsImpl - CPU Readback 7,751 ms x1; ContextVk::finishImpl 7,751 ms x1
+   gpu-process thread 'ThreadPoolForegroundWorker': 366 ms under traced events (5% of the span)
+      by SELF time: ProgramExecutableVk::warmUpGraphicsPipelineCache 366 ms x5; ANGLEPlatformImpl::RunWorkerTask 0 ms x5; ThreadPool_RunTask 0 ms x5
+      by WHOLE time: ThreadPool_RunTask 366 ms x5; ANGLEPlatformImpl::RunWorkerTask 366 ms x5; ProgramExecutableVk::warmUpGraphicsPipelineCache 366 ms x5
+   gpu-process thread 'ThreadPoolForegroundWorker': 249 ms under traced events (3% of the span)
+      by SELF time: ProgramExecutableVk::warmUpGraphicsPipelineCache 249 ms x1; ThreadPool_RunTask 0 ms x1; ANGLEPlatformImpl::RunWorkerTask 0 ms x1
+      by WHOLE time: ThreadPool_RunTask 249 ms x1; ANGLEPlatformImpl::RunWorkerTask 249 ms x1; ProgramExecutableVk::warmUpGraphicsPipelineCache 249 ms x1
+   renderer pid 20151 thread 'ThreadPoolForegroundWorker': 1,655 ms; by SELF: ThreadPool_RunTask 1,654 ms x201; SimpleWatcher::OnHandleReady 1 ms x43; Receive mojo message 0 ms x94; Closed mojo endpoint 0 ms x5; Receive mojo reply 0 ms x3; CommandBuffer::OrderingBarrier 0 ms x1
+   renderer pid 20151 thread 'ThreadPoolForegroundWorker': 1,411 ms; by SELF: ThreadPool_RunTask 1,409 ms x367; Receive mojo message 1 ms x262; SimpleWatcher::OnHandleReady 1 ms x93; RasterImplementation::RasterCHROMIUM 0 ms x1; TaskSetFinishedTaskImpl::RunOnWorkerThread 0 ms x2; Receive mojo reply 0 ms x2
+   renderer pid 20151 thread 'ThreadPoolForegroundWorker': 1,133 ms; by SELF: ThreadPool_RunTask 1,132 ms x271; RasterImplementation::RasterCHROMIUM 0 ms x2; SimpleWatcher::OnHandleReady 0 ms x2; Receive mojo message 0 ms x32; TaskSetFinishedTaskImpl::RunOnWorkerThread 0 ms x4; TaskGraphRunner::RunTask 0 ms x8
+== the long turn: 2,862 to 8,099 ms (5,236 ms)
+   gpu-process thread 'CrGpuMain': 4,798 ms under traced events (92% of the span)
+      by SELF time: CommandBufferService:PutChanged 4,140 ms x168; ShaderTranslateTask::run 445 ms x113; Upload image data on host 68 ms x116; Compile/Link (unlocked) 60 ms x184; GpuChannel::ExecuteDeferredRequest 29 ms x185; LinkTaskVk::linkImpl 22 ms x61; GLES2DecoderPassthroughImpl::DoLinkProgram 12 ms x61; CommandBufferStub::WaitForGetOffsetInRange 12 ms x63; ContextVk::flushAndSubmitCommands 2 ms x4
+      by WHOLE time: ThreadControllerImpl::RunTask 4,798 ms x426; Scheduler::RunTask 4,783 ms x191; GpuChannel::ExecuteDeferredRequest 4,782 ms x185; WebGL 4,749 ms x174; CommandBuffer::Flush 4,748 ms x168; CommandBufferStub::OnAsyncFlush 4,748 ms x168; CommandBufferService:PutChanged 4,747 ms x168; Compile/Link (unlocked) 527 ms x184; ShaderTranslateTask::run 445 ms x113
+   gpu-process thread 'ThreadPoolForegroundWorker': 4,537 ms under traced events (87% of the span)
+      by SELF time: ProgramExecutableVk::warmUpGraphicsPipelineCache 4,536 ms x58; ANGLEPlatformImpl::RunWorkerTask 1 ms x58; ThreadPool_RunTask 1 ms x58
+      by WHOLE time: ThreadPool_RunTask 4,537 ms x58; ANGLEPlatformImpl::RunWorkerTask 4,536 ms x58; ProgramExecutableVk::warmUpGraphicsPipelineCache 4,536 ms x58
+   renderer pid 20151 thread 'CrRendererMain': 5,236 ms; by SELF: CommandBufferProxyImpl::WaitForGetOffset 4,664 ms x63; ProxyMain::BeginMainFrame 510 ms x1; CommandBufferProxyImpl::Flush 29 ms x163; CommandBufferProxyImpl::WaitForToken 13 ms x2; GLES2Implementation::GetProgramiv 6 ms x2680; ThreadControllerImpl::RunTask 5 ms x4

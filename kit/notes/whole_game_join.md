@@ -6906,3 +6906,20 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   0 test runs of mine. No answer yet to mail (1854). Tip held; nothing laid; nothing joined; T2 stays scratch.
 - MEASURED 6:47:43 PM: root 1,788 MB free; agent/whole-game-upper at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (git ls-remote); chain pid 26565 alive, idle;
   0 test runs of mine. No answer yet to mail (1854). Tip held; nothing laid; nothing joined; T2 stays scratch.
+
+### B6654 read: R1, R2, R3 (clock read 7:01:36 PM MT Dec 11)
+- STATED by the lead (B6654, 6:49 PM): YES to R1 and R2, read-only; R3 only if R2 says busy; nothing laid, nothing pushed to the line; the four places
+  where a ruling differs from my mail, one line each in the next mail.
+- MISS, mine: r2.py named every Chrome process "browser" (it split the command line on NUL and kept the first reading); the first load could not say
+  which process is the drawer's. Mended in r2b.py; one more load made for it. A slip in the print ("1,4xx turns"; it is 1,441) is corrected there.
+- MEASURED, three loads on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, nobody pressing, 4 cores, software drawing:
+  no callback for 7,227.1; 7,307.5; 7,675.8 ms after the long turn; ONE ask stands through it and 0 are made inside it (all three).
+  The gpu-process works at 2.08 and 2.09 cores through it (two loads by name; the first by shape only) and is at 0.00 in the first 200 ms after.
+  Traced load: the gpu-process's main thread spends the gap in one task: SkiaOutputSurfaceImplOnGpu::SwapBuffers -> readPixels (CPU readback) ->
+  ContextVk::finishImpl, 7,755.0 ms, 8,239.7 to 15,994.7 ms; callbacks again at 15,990.6 ms.
+- Forecasts: F1, F4, G1 to G5, H1, H4 met; H2 missed (the time is under the browser's swap, not under a command of the page's); H3 not decided.
+- UNKNOWN: what the finish waits for; the same on a headset; whether the trial's stands are the same thing.
+- Root free 1,787 MB before the first load and 1,786 MB after the last; lowest seen 1,784 MB; 0 profiles to root; the trace (40.4 MB) stays in /dev/shm.
+- Third reader's mail of 6:57 PM: turns 47, 48; rough reload whole-file readings 54 = 48 green, 6 red; no red off the list; nothing asked. No answer owed.
+- Tip held; nothing laid; nothing joined; T2 stays scratch; the trial e705dfa1 not laid.
+- Paper: kit/notes/whole_game_join_tools/film_turns_b6301.a6f6f697.print.txt (four B6654 sections); b6301/q27/ (q27.record.json and readings).

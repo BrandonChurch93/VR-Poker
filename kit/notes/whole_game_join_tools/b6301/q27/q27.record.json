@@ -1,0 +1,15 @@
+{
+  "ruling": "B6654",
+  "tip_commit": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "tip_changes": "",
+  "machine": "4 cores, software drawing (SwiftShader), headless Chrome/159.0.8154.6, no headset",
+  "loads": [
+    {"tag": "R1", "lines_commit": "4fa5180c7db46a68ff95808f0baac0493b23ec60", "lines_changes": "", "lines": "a14.mjs, r2.py, seq27.sh.txt", "begun": "6:53:23 PM MT", "ended": "6:54:05 PM MT", "exit": 0, "root_free_mb_before": 1787, "root_free_mb_after": 1787, "note": "r2.py named every process browser (my line's fault); R1 stands"},
+    {"tag": "R2", "lines_commit": "2939af319d333f30abc5eefec3d2c97b28dc1eae", "lines_changes": "", "lines": "a14.mjs, r2b.py, seq28.sh.txt", "begun": "6:56:45 PM MT", "ended": "6:57:28 PM MT", "exit": 0, "root_free_mb_before": 1787, "root_free_mb_after": 1787},
+    {"tag": "R3", "lines_commit": "06ed839d43a5498eb64e77921b7d80c9141805c7", "lines_changes": "", "lines": "a15.mjs, r2b.py, seq29.sh.txt", "begun": "7:00:06 PM MT", "ended": "7:00:32 PM MT", "exit": 0, "root_free_mb_before": 1786, "root_free_mb_after": 1786, "trace": "/dev/shm/b6547/a15_R3.trace.json, 40384894 bytes, sha256 ac389a8f866db91f3e3ddc479baa2783475c5eae358d1703fef72bd62a45c2b6, not committed"}
+  ],
+  "root_free_mb_lowest_seen": 1784,
+  "profiles_written_to_root": 0,
+  "tip_back": "head 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, status 0, dist index 2ae10cca45f9e000, 3913 of 3913 files, 0 chrome",
+  "laid": "nothing", "pushed_to_the_line": "nothing"
+}

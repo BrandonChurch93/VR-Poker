@@ -1838,3 +1838,40 @@ FORECAST:
   H4  The trace is 20 to 100 MB. Trust 5 in 10.
 WHAT IT MAY NOT SAY: if the browser gives no event per command for this drawer, the trace names the task and not the command; I will say so and guess nothing.
 THE LIMIT: one load; the trace itself costs time in the processes it reads; the temp place moved to /dev/shm is one more difference from the loads above.
+
+==== B6654 R3 READ: THE BROWSER'S OWN TRACE, ONE LOAD. Clock read 7:01:36 PM MT Dec 11 ====
+THE LOAD R3: from the lines' commit 06ed839d43a5498eb64e77921b7d80c9141805c7, on the tip 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 built plain (exit 0),
+  status 0; begun 7:00:06 PM, ended 7:00:32 PM MT, exit 0; the tip's dist back at 7:00:33 PM (index 2ae10cca45f9e000, 3,913 of 3,913 files, status 0).
+  Root free 1,786 MB before, 1,784 MB while the build stood, 1,786 MB after. The trace: /dev/shm/b6547/a15_R3.trace.json, 40,384,894 bytes
+  (sha256 ac389a8f866db9...45c2b6), 155,774 events. It stays in /dev/shm and is NOT committed (no profile to root). Committed from it: every event of
+  1 ms or longer in the gpu-process from 7,900 to 16,200 ms (b6301/q27/r3_gpu_events_in_gap.json) and the readings p25, p26.
+  The trace's clock (monotonic) is set against the page's by an offset read on this machine after the run; the two agree to about 4 ms (below).
+MEASURED (p24, p25, p26; one traced load):
+  long turn 2,862.4 to 8,098.9 ms (5,236.5 ms); 2 callbacks after; NO CALLBACK for 7,675.8 ms, from 8,314.8 to 15,990.6 ms; 0 asks inside; "visible".
+  gpu-process 1.80 cores through the long turn, 2.09 through the gap, 0.01 in the 1 s after.                                    H1 MET.
+  On the gpu-process's main thread (CrGpuMain) the gap is ONE task, 7,756.1 ms long, begun at 8,239.1 ms. Its chain by the trace's own names:
+     Scheduler::RunTask
+       SkiaOutputSurfaceImplOnGpu::SwapBuffers        [viz; step "BUFFER_SWAP_POST_SUBMIT"]      8,239.3 ms, 7,755.9 ms long
+         FramebufferVk::readPixelsImpl -> ImageHelper::readPixels -> "ImageHelper::readPixelsImpl - CPU Readback"   [gpu.angle]
+           ContextVk::finishImpl                      [gpu.angle]                                8,239.7 to 15,994.7 ms, 7,755.0 ms long
+     It ends at 15,994.7 ms; the page's callbacks come again at 15,990.6 ms by the page's clock (4.1 ms apart, inside the clocks' skew).
+     The next swap of the same kind on that thread, at 16,021.0 ms, took 9.9 ms.
+  So by name the time is under the BROWSER's own swap of the picture (it reads the picture's pixels back and waits in "finish"), not under a command of
+  the page's.                                                                                                                  H2 MISSED.
+  H3 (draw calls, not uploads): NOT DECIDED. No draw call and no upload holds the time on that thread in the gap; the decoder's own kind gave 0 events.
+  H4 MET (40.4 MB).
+  What "finish" waits FOR is not named by the trace: UNKNOWN. In the same span the four threads "Thread<00>" to "Thread<03>" of the gpu-process work at
+  0.36 or 0.37 of a core each (r2b) and carry no traced event; the main thread itself 0.59.
+  Other traced work in the gap: gpu-process pool threads, "ProgramExecutableVk::warmUpGraphicsPipelineCache", 366 ms and 249 ms (in the long turn:
+  4,536 ms on one pool thread, 58 tasks). Page's process: pool threads from 8,105 to 9,972 ms, 22 tasks over 20 ms, first of each from
+  "decodeAudioData" (webaudio); its main thread 306 ms of microtasks over the gap.
+  The long turn, for contrast: the page's main thread waits 4,664 ms in "CommandBufferProxyImpl::WaitForGetOffset" (63 times); the gpu-process's main
+  thread is 4,747 ms inside the page's own command buffer ("WebGL", CommandBuffer::Flush, 168 times), 445 ms of it "ShaderTranslateTask::run" (113).
+MY READING, NOT MEASURED: the browser's first swap after the lobby's one drawn turn has to read the finished picture back, and so waits for the software
+  drawer to finish everything queued before it, the page's first drawing among it. That would make the 7.3 to 8.2 s a cost of the first drawn picture
+  in software drawing, paid inside the browser's swap. Whether a headset's own drawer pays anything like it: UNKNOWN; nothing here was read on one.
+WHAT STANDS AFTER B6654, by label:
+  MEASURED (3 loads): one ask stands the whole gap, 0 asks inside it (7,227.1; 7,307.4; 7,675.8 ms).
+  MEASURED (2 loads by name, 1 by shape): the gpu-process works at 2.08 to 2.09 cores through the gap and stops within 200 ms of the callbacks' return.
+  MEASURED (1 traced load): the gpu-process's main thread spends the gap in one swap of the browser's, in "ContextVk::finishImpl".
+  UNKNOWN: what the finish waits for; whether the trial e705dfa1's two stands are the same thing; anything on a headset.

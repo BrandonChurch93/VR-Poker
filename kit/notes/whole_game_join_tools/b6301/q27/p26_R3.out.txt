@@ -1,0 +1,34 @@
+the long event: ContextVk::finishImpl from 8,239.7 to 15,994.7 ms after the address (7,755.0 ms), kind gpu.angle
+its chain, outermost first (name [kind] start, length ms):
+   ThreadControllerImpl::RunTask [toplevel] 8,239.1, 7,756.1 args {"src_file": "gpu/command_buffer/service/scheduler.cc", "src_func": "RunNextTask", "src_line": 654}
+   Scheduler::RunTask [gpu,toplevel.flow] 8,239.1, 7,756.1
+   SkiaOutputSurfaceImplOnGpu::SwapBuffers [viz] 8,239.3, 7,755.9
+   Graphics.Pipeline [viz,benchmark,graphics.pipeline] 8,239.3, 7,755.9 args {"chrome_graphics_pipeline": {"display_trace_id": 6275752244779690634, "step": "STEP_BUFFER_SWAP_POST_SUBMIT"}, "current_task": {"event_offset_from_task_start_t
+   FramebufferVk::readPixelsImpl [gpu.angle] 8,239.3, 7,755.8
+   ImageHelper::readPixels [gpu.angle] 8,239.3, 7,755.8
+   ImageHelper::readPixelsImpl [gpu.angle] 8,239.3, 7,755.8
+   ImageHelper::readPixelsImpl - CPU Readback [gpu.angle] 8,239.3, 7,755.8
+   ContextVk::finishImpl [gpu.angle] 8,239.7, 7,755.0
+tasks on that thread from 400 ms before it to 300 ms after: 71
+   task at 16,004.3 ms, 0.0 ms: Scheduler::RunTask 0.0; Scheduler::FinishTask 0.0
+   task at 16,004.3 ms, 0.5 ms: Scheduler::RunTask 0.5; GpuChannel::ExecuteDeferredRequest 0.5; RendererRasterWorker 0.5
+   task at 16,004.9 ms, 0.0 ms: Scheduler::RunTask 0.0; GpuChannel::ExecuteDeferredRequest 0.0; RendererRasterWorker 0.0
+   task at 16,004.9 ms, 0.0 ms: Scheduler::RunTask 0.0; GpuChannel::ExecuteDeferredRequest 0.0; RendererRasterWorker 0.0
+   task at 16,004.9 ms, 0.1 ms: Scheduler::RunTask 0.1; Receive mojo message 0.0; CommandBufferStub::SetGetBuffer 0.0
+   task at 16,004.9 ms, 0.0 ms: Scheduler::RunTask 0.0; Receive mojo message 0.0; CommandBufferStub::OnRegisterTransferBuffer 0.0
+   task at 16,005.0 ms, 0.0 ms: Scheduler::RunTask 0.0; Receive mojo message 0.0; CommandBufferStub::SetGetBuffer 0.0
+   task at 16,005.0 ms, 0.0 ms: Scheduler::RunTask 0.0; Receive mojo message 0.0; CommandBufferStub::OnRegisterTransferBuffer 0.0
+   task at 16,005.0 ms, 0.0 ms: Scheduler::RunTask 0.0; Receive mojo message 0.0; CommandBufferStub::OnRegisterTransferBuffer 0.0
+   task at 16,005.0 ms, 0.7 ms: Scheduler::RunTask 0.7; GpuChannel::ExecuteDeferredRequest 0.7; RendererRasterWorker 0.7
+   task at 16,005.7 ms, 0.1 ms: Scheduler::RunTask 0.1; GpuChannel::ExecuteDeferredRequest 0.1; SharedImageStub::OnDestroySharedImage 0.0
+   task at 16,007.8 ms, 0.0 ms: CommandBufferStub::PerformWork 0.0; GPUTracer::ProcessTraces 0.0
+   task at 16,021.0 ms, 10.1 ms: Scheduler::RunTask 10.1; SkiaOutputSurfaceImplOnGpu::SwapBuffers 9.9; Graphics.Pipeline 9.9
+   task at 16,031.1 ms, 0.0 ms: 
+events of the decoder's own kind (one per command): 0
+events of kind gpu.service: 3706 : kBufferData 824, kBindTexture 438, WebGL-0x4340034ae00 392, kTexStorage2DEXT 224, kTexSubImage2D 224, kBindFramebuffer 222
+other gpu-process threads with traced events during it (thread: ms, nested counted more than once): ThreadPoolForegroundWorker 1,651; VizCompositorThread 5; PerfettoTrace 2; Chrome_ChildIOThread 2; ANGLE-GC 0
+gpu-process thread names in the trace: ANGLE-GC, Chrome_ChildIOThread, CrGpuMain, PerfettoTrace, ThreadPoolForegroundWorker, ThreadPoolServiceThread, VizCompositorThread
+   renderer pid 20151 CrRendererMain: BlinkScheduler_PerformMicrotaskCheckpoint 306 ms x1938; SimpleWatcher::OnHandleReady 65 ms x13; ProxyMain::BeginMainFrame 7 ms x1; LocalFrameView::layout 5 ms x2; LocalFrameView::performLayout 5 ms x2
+   renderer pool thread tid 20164: 6 tasks over 20 ms, from 8,105 to 9,967 ms, 1,207 ms; args of the first: {"src_file": "third_party/blink/renderer/modules/webaudio/base_audio_context.cc", "src_func": "decodeAudioData", "src_line": 433}
+   renderer pool thread tid 20168: 10 tasks over 20 ms, from 8,116 to 9,972 ms, 516 ms; args of the first: {"src_file": "third_party/blink/renderer/modules/webaudio/base_audio_context.cc", "src_func": "decodeAudioData", "src_line": 433}
+   renderer pool thread tid 20183: 6 tasks over 20 ms, from 8,921 to 9,961 ms, 168 ms; args of the first: {"src_file": "third_party/blink/renderer/modules/webaudio/base_audio_context.cc", "src_func": "decodeAudioData", "src_line": 433}
