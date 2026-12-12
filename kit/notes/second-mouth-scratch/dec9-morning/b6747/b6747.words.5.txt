@@ -1,0 +1,14 @@
+B6747 WORDS 5, the second mouth's builder, written before one more read. Clock last read 9:11:44 PM MT Dec 11 (the push line's clock).
+
+WHAT CAME OF READ 1 (c147.out, the scratch tip 497ff6ca): H1 held, H2 held (eb1 on no path), H3 FAILED: the base film is on no path of
+ the scratch branch's tip. So "the base film is the repo's file" is not shown by that tree.
+
+READ 1b: bash c147.sh 8 /home/user/workspace/vr-poker bcbbbe7cec31e2bd19432646fd0917d77837c39b /tmp/r69/c147x wtJ,wt26 <the five films> > c147.bcbb.out
+ The same tool, no line changed, against the tree of bcbbbe7c (the commit the tests run at).
+ FORECAST H4: the base film stands at a path of bcbbbe7c's tree. Three in four. The four others on no path. Three in four.
+ Whether bcbbbe7c is on a remote: by ls-remote, in the mail as a hand read if I have no pushed read of it.
+
+READ 2 stands as in words 4.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
