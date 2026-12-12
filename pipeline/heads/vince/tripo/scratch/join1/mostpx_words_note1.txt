@@ -1,0 +1,27 @@
+mostpx_words_note1.txt -- a dated note beside mostpx_words.txt (which is not written again). Dec 12, after the clock read 8:20:07 AM MT.
+By Vince's head's second builder.
+
+1. A WRONG SENTENCE OF MINE in mostpx_words.txt, and in block A's comment of mostpx_draw.mjs, and in my Report 419 (line 2 of its (3)):
+   "The row sends one direction for all 13 (toward FACES_SEAT_EYE)". By file it is not so. tests/faces.head.vince.test.ts (blob
+   6a8fed3cd4e821f85358f39bba0658ef9abe1a68, the same blob in my clone and in the export /tmp/vh/tip) line 334: toEye is
+   "(p) => unit([eye.placeM - p])", and the row at lines 706 to 707 calls "const towards = toTheSeat(o)" for each place o. So the row
+   sends each place's own line to the eye's place, as the page's read does. What differs between the row and the page's read is
+   therefore not the kind of line. My sums (rows_cut12.py line 204: unit(EYE - o)) do as the row does.
+
+2. WHAT DIFFERS, by file, between the page's read of OPEN and my sums of row 665 (3 cells differ: placed own03 3 against 5, placed own04
+   10 against 9, scratch own00 13 against 10):
+   (a) the ring: the page's 1.050 mm (mostpx_table.print.txt, all 60 posed stills) against the file's 1.80 mm in my sums. MEASURED.
+   (b) the eye's place in the head's own frame: the row's is seatEyeInHead's placeM (-0.033391, -0.098559, 1.145566) (the export's
+       src/faces/names.ts lines 152 to 155; rows_cut12.py line 22 holds the same three numbers). The page's camera stands at world
+       (0, 1.25, 0.898) (px.jsonl); where that is in the head's own frame in the stills' pose is NOT READ: px.jsonl holds no matrix
+       of the head.
+   Which of (a) and (b) moves the three cells is NOT READ.
+
+3. FOUND BY FILE, said because it bears on what "the page" is: the page I draw with is the export /tmp/vh/tip. Its src/faces/names.ts
+   is blob c630f8ff25735f22bfc420aeb7185b176ea7b052, 173 lines, and holds taperInner and seatEyeInHead. My clone's src/faces/names.ts
+   (agent/head-vince at 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7) is blob 5f3bebcf816b43629af5af79a730e07542ea3e7e, 94 lines, and no
+   file under my clone's src/faces holds the words OWN_POSE, taperInner or seatEyeInHead (rg -l: none; the export's head.ts, names.ts
+   and index.ts hold them). So the taper to 1.05 mm is the export's faces' doing, not my branch's.
+
+4. A SUM, not a reading: the seat's 0.42 to 0.44 px a mm "by the ring's box" in mostpx_table.print.txt is a floor too (the box of 12
+   places on a tilted circle is not longer than the circle's width on the page).
