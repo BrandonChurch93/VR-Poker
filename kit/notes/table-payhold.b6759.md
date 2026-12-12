@@ -3472,3 +3472,27 @@ Forecast, on scratch 37c5b713 (a read on scratch calls no bar MET):
 (b) hand_R of seed 3 on 37c5b713 lies within 2.0 mm of hand_R of seed 3 on 0743e0b4 on those three ticks.
 (c) the wrist's step into each of those ticks is at or under 60.0 mm in all three top ups.
 If a line falls: stop and mail. Nothing is run; the prints are read by a script kept beside the paper.
+
+### 45.34 READING BY FILE of 45.33: forecast (a) FELL; (b) and (c) HELD. Stopped there
+RED FIRST: (a) FELL. On scratch 37c5b713, on the first tick of clip steps 1, 2 and 3, Vince's hand_R in his two
+top ups of seed 1987 is NOT within 2.0 mm of its place in his seed 3 top up: 5.6 / 5.2 / 4.8 mm off before his
+ante (ticks 68,316 / 68,320 / 68,324) and 8.3 / 7.9 / 7.3 mm off before his call (93,684 / 93,688 / 93,692)
+(MEASURED by file, vince1987.py). No cause named; the print holds the places and no more. My miss: I forecast one
+place for one clip step in one seat and did not allow for the night.
+What the files hold (MEASURED):
+   seed 1987 before his ante: hand_R (-648.6, 820.0, 132.2), (-666.2, 834.4, 85.5), (-685.1, 849.9, 40.1) mm;
+      661.9 / 671.7 / 686.3 mm from the middle; +80.0 / +94.4 / +109.9 mm against 740.0.
+   seed 1987 before his call: hand_R (-651.7, 820.9, 137.0), (-668.5, 835.5, 90.5), (-686.4, 851.2, 45.2) mm;
+      665.9 / 674.6 / 687.9 mm from the middle; +80.9 / +95.5 / +111.2 mm against 740.0.
+   seed 3 (37c5b713 and 0743e0b4 alike): 661.0 / 670.9 / 685.9 mm; +85.4 / +99.4 / +114.5 mm.
+   So on seed 1987 his wrist is 4.6 to 5.4 mm (ante) and 3.3 to 4.5 mm (call) LOWER on those steps than on seed 3,
+   and 0.4 to 4.9 mm farther from the middle.
+(b) HELD: seed 3's hand_R on 37c5b713 is 0.0 mm from 0743e0b4's on the three ticks.
+(c) HELD: the wrist's step into those ticks is 52.1 / 51.9 / 51.6 mm (ante), 51.7 / 51.5 / 51.2 mm (call), 52.4 /
+    51.9 / 51.6 mm (seed 3); the most on any step of the three top ups after the first 54.2 mm. Second road, by
+    differences of the printed places: the same to 0.1 mm.
+NOT READ: the pad points of seed 1987 (the prints hold none); whether more or fewer of them are under the top
+there than on seed 3. The counts 6 / 77 / 26 and the rise 3.7 / 15.0 / 12.3 mm of 45.31 are seed 3's alone and are
+NOT carried to seed 1987; with the wrist 3.3 to 5.4 mm lower there, a rise read from seed 3 is not shown to be
+enough on seed 1987. A read of them wants a start, which I have not got and do not take.
+STOPPED: a forecast line fell; this line of work stops here and I mail. A read on scratch calls no bar MET.

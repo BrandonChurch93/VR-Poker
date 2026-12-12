@@ -1,0 +1,20 @@
+s3 0743e0b4 (lines with a place: 101)
+   tick 28628 top-up-his-money step 1: hand_R (-647.9, 825.4, 131.1); 0.0 mm from seed 3 on 37c5b713; step into it 52.4 mm printed, 52.4 by places; r 661.0, +85.4 against 740
+   tick 28632 top-up-his-money step 2: hand_R (-665.6, 839.4, 84.3); 0.0 mm from seed 3 on 37c5b713; step into it 51.9 mm printed, 52.0 by places; r 670.9, +99.4 against 740
+   tick 28636 top-up-his-money step 3: hand_R (-684.8, 854.5, 38.9); 0.0 mm from seed 3 on 37c5b713; step into it 51.6 mm printed, 51.6 by places; r 685.9, +114.5 against 740
+   the most printed step on the top up after its first: 54.2 mm
+s3 37c5b713 (lines with a place: 126)
+   tick 28628 top-up-his-money step 1: hand_R (-647.9, 825.4, 131.1); 0.0 mm from seed 3 on 37c5b713; step into it 52.4 mm printed, 52.4 by places; r 661.0, +85.4 against 740
+   tick 28632 top-up-his-money step 2: hand_R (-665.6, 839.4, 84.3); 0.0 mm from seed 3 on 37c5b713; step into it 51.9 mm printed, 52.0 by places; r 670.9, +99.4 against 740
+   tick 28636 top-up-his-money step 3: hand_R (-684.8, 854.5, 38.9); 0.0 mm from seed 3 on 37c5b713; step into it 51.6 mm printed, 51.6 by places; r 685.9, +114.5 against 740
+   the most printed step on the top up after its first: 54.2 mm
+s1987 ante 37c5b713 (lines with a place: 121)
+   tick 68316 top-up-his-money step 1: hand_R (-648.6, 820.0, 132.2); 5.6 mm from seed 3 on 37c5b713; step into it 52.1 mm printed, 52.1 by places; r 661.9, +80.0 against 740
+   tick 68320 top-up-his-money step 2: hand_R (-666.2, 834.4, 85.5); 5.2 mm from seed 3 on 37c5b713; step into it 51.9 mm printed, 51.9 by places; r 671.7, +94.4 against 740
+   tick 68324 top-up-his-money step 3: hand_R (-685.1, 849.9, 40.1); 4.8 mm from seed 3 on 37c5b713; step into it 51.6 mm printed, 51.6 by places; r 686.3, +109.9 against 740
+   the most printed step on the top up after its first: 53.0 mm
+s1987 call 37c5b713 (lines with a place: 121)
+   tick 93684 top-up-his-money step 1: hand_R (-651.7, 820.9, 137.0); 8.3 mm from seed 3 on 37c5b713; step into it 51.7 mm printed, 51.6 by places; r 665.9, +80.9 against 740
+   tick 93688 top-up-his-money step 2: hand_R (-668.5, 835.5, 90.5); 7.9 mm from seed 3 on 37c5b713; step into it 51.5 mm printed, 51.6 by places; r 674.6, +95.5 against 740
+   tick 93692 top-up-his-money step 3: hand_R (-686.4, 851.2, 45.2); 7.3 mm from seed 3 on 37c5b713; step into it 51.2 mm printed, 51.2 by places; r 687.9, +111.2 against 740
+   the most printed step on the top up after its first: 52.4 mm
