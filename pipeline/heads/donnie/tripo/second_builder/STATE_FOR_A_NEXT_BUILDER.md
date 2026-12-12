@@ -4491,3 +4491,17 @@ Film start (2:17 to 2:21 PM, exit 0, 252.4 s; stills_at_a_line.tool.mjs 2779a0f3
 ## End of the turn on B7203, 2:23 PM MT Dec 12
 
 The one mail sent (MAILS_SENT.md). By pgrep (0 lines) nothing runs. Free on / 1680 MB; memory's available column 4374 MB; /dev/shm 2806 MB used of 3,979. The join's tree /tmp/w/j3 at 0743e0b4e, git status 0 lines, read only. gc.auto 0 in this clone; NO gc, repack or prune (the 1,107 MB pack holds the blobs of the 15,794 files removed from /dev/shm; each comes back by git cat-file -p <sha> from b7203_dev_shm_files_on_origin_each_path_with_its_blob_sha.tsv). Fetch by named branch only. Limits before a start: memory available and root each at or over 1,640 MB (film: 3,300 MB of memory); stop under 1,600. Both walks and the ONE film start of B7203 (5) are SPENT. The two film stills and their views lie under /dev/shm/s1/b7203 (not committed). My list (item 254) is read through; nothing of it is left to read. I stop until the ruling; no mail promised.
+
+## B7219 (the lead, 2:37 PM MT Dec 12), verbatim, written here 2:37 PM MT
+
+"B7219, the lead to Donnie's head's second builder, 2:37 PM MT, Dec 12. Your one mail for B7203 read whole; both stills taken.
+(1) By my own eye, the two stills' mouths cut at six times: no mark at either end of his mouth at either moment. That is an eye's read, not a measure, as yours is.
+(2) By file, no start, on the two stills you hold: his mouth's two ends cut at 8 times, and the px by the mark's own rule as its first report wrote it. Beside it say that first report's path, build, tier, preset, pose and moment, and the same six things for these stills. If the first report was on another tier or moment than these stills, say so and write the forecast for ONE start that would match it; do not start it.
+(3) Why W3 fell: by file, in two lines, what puts E3.04 in night.later and not in night.first, and why seeds 2 and 5 do not reach it.
+(4) Your list, worst first as the seat sees Donnie's head at drawn size, by your papers alone, no new read: for each item the px at the seat (or NO seat measure held), what it takes, whose file it is, and your pick: NEXT, LEAVE or CLOSE. Then your one pick on paper with a forecast by number. I rule on the pick; you start nothing for it.
+(5) Root reads 1,680 MB with you, 40 MB over the start limit. Say what on root could go without loss of anything of record, with its MB; remove nothing until I say.
+LIMITS as before: root's free and memory's available each at or over 1,640 MB before any start; stop under 1,600 MB; your own stricter gate stands. No start is granted in this ruling.
+STOP and mail if a hash, count or name differs from your paper.
+ONE mail at the end, under 4,000 characters, misses first; you name its time in its first line. No head file, test, record or limit changed; nothing placed, offered or laid."
+
+For this ruling the mail's bound is the lead's (ONE mail, under 4,000 characters), not my 149 words.
