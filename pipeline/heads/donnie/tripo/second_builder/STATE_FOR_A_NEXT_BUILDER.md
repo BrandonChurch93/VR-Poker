@@ -2979,3 +2979,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   files; no file, fit, draw or px; no set picked or offered;
   whether such a row is to be made is the lead's to rule.
 - No start is running. Mail due 6:30 AM.
+
+## Note of 6:20 AM MT Dec 12
+
+- Mail sent 6:17 AM (149 words; read NU); next due 6:55 AM.
+- Forecast NV and its reader pushed 8e8d8f012; ONE start at 6:19
+  AM (/dev/shm/s1/nv.sh, log nv.log; four runs; bound 25 minutes;
+  disk / 2,987 MB): read NU's caveat put to the sum: the sum over
+  one half of the line files, the mean standing weights from the
+  other half. Record stem b6437/b6945_the_off_over_one_half_of_*.
