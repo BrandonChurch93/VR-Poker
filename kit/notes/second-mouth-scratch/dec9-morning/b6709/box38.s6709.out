@@ -1,0 +1,19 @@
+== trial film 6a754a5a: /tmp/l99/keep_s6709, film
+ tick 40: list 1902 px, box x 413..694 y 348..423 adds 19530 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none
+ tick 71: list 7131 px, box x 417..738 y 334..432 adds 24747 px
+   on the list:  old rule's near class 71 (right 31, left 40); by what the stills draw 58 (right 28, left 30)
+   list and box: old rule's near class 78 (right 31, left 47); by what the stills draw 58 (right 28, left 30)
+   old rule's near px OUTSIDE the kept list: 7 (right 0, left 7); of them with a skin's back before the piece 7; by triangle: 22268 x2, 22270 x3, 22271 x2
+   their px: 451,367 452,367 453,366 453,367 454,367 454,368 455,368
+ tick 100: list 8236 px, box x 415..740 y 328..431 adds 25668 px
+   on the list:  old rule's near class 78 (right 45, left 33); by what the stills draw 66 (right 42, left 24)
+   list and box: old rule's near class 93 (right 47, left 46); by what the stills draw 66 (right 42, left 24)
+   old rule's near px OUTSIDE the kept list: 15 (right 2, left 13); of them with a skin's back before the piece 15; by triangle: 22265 x1, 22266 x3, 22268 x5, 22270 x4, 22330 x2
+   their px: 448,364 448,365 449,363 449,364 449,365 450,362 450,363 450,364 450,365 451,363 451,364 451,365 451,366 708,364 709,364
+ tick 125: list 341 px, box x 435..718 y 341..410 adds 19539 px
+   on the list:  old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   list and box: old rule's near class 0 (right 0, left 0); by what the stills draw 0 (right 0, left 0)
+   old rule's near px OUTSIDE the kept list: 0 (right 0, left 0); of them with a skin's back before the piece 0; by triangle: none

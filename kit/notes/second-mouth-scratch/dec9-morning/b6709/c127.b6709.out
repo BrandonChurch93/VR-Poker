@@ -1,0 +1,33 @@
+/tmp/l11/s6650.film.json: 1325 lines; 2 match the regex; 50 lines to print; limit 30
+  579:     10429,
+  580:     10428,
+  581:     10706,
+  582:     10427,
+  583:     10432,
+  584:     10423,
+  585:     10430
+  586:    ],
+  587:    "riseMm": 22.2
+  588:   },
+  589:   "hollowPointsMoved": 90
+  590:  },
+* 591:  "rings": {
+  592:   "firstRingPointsOnTheLipsEdge": 18,
+  593:   "farthestMoveMm": 21.3,
+  594:   "firstRingHalfWidthMm": {
+  595:    "before": [
+  596:     41.2,
+  597:     41.2
+  598:    ],
+  599:    "after": [
+  600:     36.9,
+  601:     36.7
+  602:    ]
+  603:   },
+   ..
+  923:    "into": "jawOpen",
+  924:    "points": 6,
+  925:    "farthestMm": 0.85,
+  926:    "notCleared": 0,
+  927:    "farthestToothMm": 0.0,
+lines left out: 20

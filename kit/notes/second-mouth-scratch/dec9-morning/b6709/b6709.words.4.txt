@@ -1,0 +1,15 @@
+b6709 words (4), before the make. B6709 (the lead, clock 7:57 PM MT Dec 11) (4): YES to one make with rings.backMm changed to 1.0, on scratch, no draw.
+
+THE MAKE: bash b6709_make.sh 20. The trial's make again (the same tool's copy, the same scratch head 13409779, the same road) with one line of the fit's copy changed: rings.backMm 2.0 -> 1.0. Out: /tmp/l11/bk1.film.glb and its reports. No draw. The value is named for nothing.
+THE READ AFTER: python3 -B c142.py /tmp/s113/base.film.glb page_c124.film.log page_c115.film.log page_c114.film.log page_c112.film.log 40 /tmp/l11/bk1.film.glb /tmp/h6640/head.scratch.glb /tmp/l11/bk1.film.json (c142.py as pushed, no line changed).
+
+WHAT I HOLD BEFORE IT, by file
+The report of the trial says rings.firstRingPointsOnTheLipsEdge 18 (c127.py on /tmp/l11/s6650.film.json). Line 936 of fit_mouth.py moves rows of the hollow's first ring, with 0.5 mm sideways beside the backMm.
+The 6 rows are the loop's last six. They stand 0.000, 0.000, -2.000 mm from their input rows, with no sideways part, and they are 6, not 18.
+
+FORECAST, each scored after
+K1. The 6 rows do NOT go to 1.000 mm. They stand 2.000 mm off as before: 0.000, 0.000, -2.000 mm each, the same six rows 12,493 to 12,498. So rings.backMm does not make the 2.000 mm. I hold this at about two in three. If they stand 1.000 mm off, K1 is MISSED and backMm makes it.
+K2. The 75 others: as the trial. Least 0.000, largest 1.000 mm, 9 under 0.001 mm, none over 2 mm.
+K3. The file differs from the trial's in bytes (the first ring's 18 points move) and has the trial's size, 7,797,240 B.
+K4. The report says firstRingPointsOnTheLipsEdge 18 again.
+K5. The three steps exit 0. The make takes 40 to 70 s. Disk falls by 8 to 10 MB for the make's files and 2 MB for the tool's copy.
