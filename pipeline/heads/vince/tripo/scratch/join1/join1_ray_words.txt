@@ -1,0 +1,41 @@
+join1_ray_words.txt -- the words and the forecast of ONE SUM of the trial "join 1", written before its tool exists.
+By /root/vince_head_second; written after the clock read 7:48:15 PM MT, Friday December 11 (root free 2,196 MB, /dev/shm 3,735 MB,
+memory 6,940 MB free, read in the same command). THE SUM IS NOT RUN BEFORE THE LEAD'S WORD (asked in Report 375, 7:46 PM).
+No bar is set here and nothing is called MET by it. No draw, no test, no file of the game written; the tool reads files alone.
+
+WHY. By the count after the fourth draw (join1_px2.print.txt) the 25 px that differ outside the mouth's box at the seat, tick 60
+(x 604..613, y 440..445) follow the head's file. The lead's B6686 (5): name by file what of the trial could reach the jacket; a shadow
+is the lead's guess only. By file (the export /tmp/vh/tip): src/faces/headcast.ts takes the shapes "head" and the eyeballs out of the
+shadow pass on rough alone; src/world/lights.ts lines 1068, 1074 let each man's own top light cast on film alone; line 908 the lamp casts.
+
+WHAT IS SUMMED (the tool join1_ray.py, through the guard, the film tier):
+ (a) THE POSE: the standing film head's rows with the page's laugh still's own weights in its own world (/tmp/vh/pw/laugh.film.json,
+     tick 1,260 = 60 ticks into the laugh; cell (5) of join1_make.py). CONTROL: the seat px of rows 1689, 1767, 1776, 1870 by this pose
+     against the page's own read of them in the fourth draw's weights.jsonl (seat, tick 60): the greatest distance in px is printed.
+ (b) THE LIGHTS' PLACES, by file: Vince's top light at (pivot x + ux * dr, pivot y - the pendulum's length + dy, pivot z + uz * dr) with
+     the pivot 0, 2.6, 0 (src/scenes/room/layout.ts), the bulb's rest height 1.53 + 0.08 = 1.61 m, ux, uz = -1, 0 (src/world/look.ts),
+     dr 0.76, dy 0.9 (config/look.json): -0.76, 2.51, 0. The lamp: at its REST place 0, 1.61, 0 only; where it swings at tick 60 is in no
+     file I hold, so the lamp's rows are said as "the lamp at rest", not as the draw's lamp.
+ (c) THE RAYS: on each of the 87 joining triangles of the standing file, 66 points (a grid of tenths over the triangle); from each light
+     one ray through each point. On each ray every triangle of the shape "head" it crosses is found (the standing file's list), with
+     whether the triangle turns its back to the light. three.js draws into a shadow map, for a one-sided material, the triangles that
+     turn their BACK to the light (WebGLShadowMap: shadowSide of FrontSide is BackSide); the file names no doubleSided material (by rg).
+     Both are printed: BACKS ALONE (three's rule) and ANY FACING.
+     Counted: rays where a joining triangle is the NEAREST caster of "head" (the map's depth there changes when the triangle is taken
+     out); of them, rays where NO other caster of "head" lies on the ray (the map there holds nothing of "head" in the trial).
+ (d) THE CROSSING: each ray of the last kind is carried on from the triangle to 1.65 m from the light (the top map's far end,
+     config/look.json) in steps of 0.25 mm, and each step is laid in the seat's picture (the camera of the stills). Counted: how many of
+     the px that differ between draw 3 and draw 4 at seat tick 60 OUTSIDE the box (read from the two stills) hold a step of such a ray;
+     how many such rays cross at least one of those px; the world height and the distance from the eye of the steps inside those px.
+     For a like count beside it: how many px of the same 10 by 6 block moved 12 px to the left and 12 px to the right hold such a step.
+ WHAT IT DOES NOT SUM: the body's file (collar, jacket) is not read; whether the jacket's surface stands where a ray crosses a px's line
+ of sight stays UNKNOWN; the eyeballs, the teeth and the toothpick are not in the rays' list; no shadow map is drawn.
+
+FORECAST (written before the tool exists)
+ (R1) the control of the pose: the four rows within 1.5 px of the page's read.
+ (R2) the top light, BACKS ALONE: a joining triangle is the nearest caster on 10 to 60 of 100 rays; no other caster of "head" on 2 to 30
+      of 100 rays. The lamp at rest: no other caster of "head" on fewer than 5 of 100 rays.
+ (R3) the top light: at least 1 ray with no other caster crosses a px that differs; of the 25 px, 5 or more hold a step; the steps inside
+      them lie at a world height of 1.00 to 1.20 m. The two blocks beside: fewer px with a step than the block of the px that differ.
+ (R4) cost: under 60 s, under 1,500 MB of memory, root 0 MB.
+If (R3) falls (no ray crosses), the shadow of the rewritten triangles under the top light is NOT shown by this sum and is said so.
