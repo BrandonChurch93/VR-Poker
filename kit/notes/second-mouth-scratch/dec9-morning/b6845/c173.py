@@ -9,7 +9,14 @@ CT = {5120: np.int8, 5121: np.uint8, 5122: np.int16, 5123: np.uint16, 5125: np.u
 for f in sys.argv[2:]:
     raw = open(f, 'rb').read(); jl = struct.unpack('<I', raw[12:16])[0]; J = json.loads(raw[20:20 + jl]); BIN = raw[20 + jl + 8:]
     def acc(k):
-        a = J['accessors'][k]; v = J['bufferViews'][a['bufferView']]; n = NC[a['type']]; dt = np.dtype(CT[a['componentType']]); o = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', 0)
+        a = J['accessors'][k]; n = NC[a['type']]; dt = np.dtype(CT[a['componentType']])
+        if 'bufferView' not in a:  # no bytes of its own: all 0, plus the sparse rows if the file names any
+            out = np.zeros((a['count'], n), dtype=dt); sp = a.get('sparse')
+            if sp:
+                vi = J['bufferViews'][sp['indices']['bufferView']]; ix = np.frombuffer(BIN, np.dtype(CT[sp['indices']['componentType']]), sp['count'], vi.get('byteOffset', 0) + sp['indices'].get('byteOffset', 0))
+                vv = J['bufferViews'][sp['values']['bufferView']]; out[ix] = np.frombuffer(BIN, dt, sp['count'] * n, vv.get('byteOffset', 0) + sp['values'].get('byteOffset', 0)).reshape(sp['count'], n)
+            return out
+        v = J['bufferViews'][a['bufferView']]; o = v.get('byteOffset', 0) + a.get('byteOffset', 0); st = v.get('byteStride', 0)
         if st and st != dt.itemsize * n: return np.stack([np.frombuffer(BIN, dt, n, o + i * st) for i in range(a['count'])])
         return np.frombuffer(BIN, dt, a['count'] * n, o).reshape(a['count'], n)
     nd = [q for q in J['nodes'] if q.get('name') == 'head' and 'mesh' in q]
