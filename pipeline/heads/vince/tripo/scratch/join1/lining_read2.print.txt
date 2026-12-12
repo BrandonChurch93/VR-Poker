@@ -1,0 +1,35 @@
+capped: root 2179 MB, /dev/shm 3396 MB, memory 6596 MB free, 1:09:13 PM
+lining_read2.py | the bound 20 s | root free at the start: 2178 MB (no run under 1,640 MB), /dev/shm 3395 MB
+R1. the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head: 7439 points, 12646 triangles
+    R2. mixed triangles: 451 | of them with a point of part 5: 64 | by the parts their points are of: 0+5: 64; 0+6: 179; 0+7: 107; 3+4: 101
+    extras.skinBehindTheLips is held by the head's node
+    R3/R4. the skin's points at 13, 4, 4: 45
+      (a) by the triangle list, how many of them share a triangle with (a point may count under several): a white skin point: 0; a skin point at 157, 52, 44: 29; a skin point at 13, 4, 4: 45; a skin point of another colour: 0; a point of part 1 (teeth_upper): 0; a point of part 2 (teeth_lower): 0; a point of part 3 (tongue): 0; a point of part 4 (gums): 0; a point of part 5 (mouth_interior): 14; a point of part 6 (hair): 0; a point of part 7 (brow): 0
+      (b) by place at rest, mm to the nearest point of each part (least, middle, greatest; how many have it as the nearest of the five): part 1 (teeth_upper): 2.03, 4.75, 8.67; 20; part 2 (teeth_lower): 3.13, 8.41, 11.28; 0; part 3 (tongue): 10.87, 13.63, 23.15; 0; part 4 (gums): 5.16, 9.77, 14.09; 0; part 5 (mouth_interior): 1.75, 4.48, 8.89; 25
+      the file's extras.skinBehindTheLips names 144 points; of these 45 points it names 45
+    R3/R4. the skin's points at 20, 20, 20: 0
+    R3/R4. the skin's points at 157, 52, 44: 598
+      (a) by the triangle list, how many of them share a triangle with (a point may count under several): a white skin point: 0; a skin point at 157, 52, 44: 529; a skin point at 13, 4, 4: 27; a skin point of another colour: 0; a point of part 1 (teeth_upper): 0; a point of part 2 (teeth_lower): 0; a point of part 3 (tongue): 0; a point of part 4 (gums): 0; a point of part 5 (mouth_interior): 18; a point of part 6 (hair): 0; a point of part 7 (brow): 0
+      (b) by place at rest, mm to the nearest point of each part (least, middle, greatest; how many have it as the nearest of the five): part 1 (teeth_upper): 3.02, 81.63, 117.08; 30; part 2 (teeth_lower): 7.04, 106.00, 138.73; 0; part 3 (tongue): 9.52, 109.65, 140.09; 0; part 4 (gums): 6.46, 64.29, 97.13; 181; part 5 (mouth_interior): 2.56, 62.43, 96.41; 387
+      the file's extras.skinBehindTheLips names 144 points; of these 598 points it names 60
+R1. the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head: 28273 points, 50600 triangles
+    R2. mixed triangles: 885 | of them with a point of part 5: 148 | by the parts their points are of: 0+5: 148; 0+6: 283; 0+7: 207; 3+4: 247
+    extras.skinBehindTheLips is held by the head's node
+    R3/R4. the skin's points at 13, 4, 4: 393
+      (a) by the triangle list, how many of them share a triangle with (a point may count under several): a white skin point: 0; a skin point at 157, 52, 44: 143; a skin point at 13, 4, 4: 392; a skin point of another colour: 0; a point of part 1 (teeth_upper): 0; a point of part 2 (teeth_lower): 0; a point of part 3 (tongue): 0; a point of part 4 (gums): 0; a point of part 5 (mouth_interior): 36; a point of part 6 (hair): 0; a point of part 7 (brow): 0
+      (b) by place at rest, mm to the nearest point of each part (least, middle, greatest; how many have it as the nearest of the five): part 1 (teeth_upper): 1.02, 3.76, 8.64; 164; part 2 (teeth_lower): 3.04, 8.91, 12.38; 0; part 3 (tongue): 9.78, 12.45, 17.45; 0; part 4 (gums): 5.65, 11.04, 15.70; 0; part 5 (mouth_interior): 0.58, 3.61, 6.95; 229
+      the file's extras.skinBehindTheLips names 946 points; of these 393 points it names 393
+    R3/R4. the skin's points at 20, 20, 20: 29
+      (a) by the triangle list, how many of them share a triangle with (a point may count under several): a white skin point: 3; a skin point at 157, 52, 44: 0; a skin point at 13, 4, 4: 0; a skin point of another colour: 25; a point of part 1 (teeth_upper): 0; a point of part 2 (teeth_lower): 0; a point of part 3 (tongue): 0; a point of part 4 (gums): 0; a point of part 5 (mouth_interior): 29; a point of part 6 (hair): 0; a point of part 7 (brow): 0
+      (b) by place at rest, mm to the nearest point of each part (least, middle, greatest; how many have it as the nearest of the five): part 1 (teeth_upper): 2.27, 4.06, 5.17; 0; part 2 (teeth_lower): 3.04, 9.40, 11.46; 0; part 3 (tongue): 9.78, 13.01, 14.85; 0; part 4 (gums): 5.65, 11.67, 13.09; 0; part 5 (mouth_interior): 0.58, 1.26, 2.18; 29
+      the file's extras.skinBehindTheLips names 946 points; of these 29 points it names 29
+    R3/R4. the skin's points at 157, 52, 44: 2093
+      (a) by the triangle list, how many of them share a triangle with (a point may count under several): a white skin point: 0; a skin point at 157, 52, 44: 2016; a skin point at 13, 4, 4: 144; a skin point of another colour: 0; a point of part 1 (teeth_upper): 0; a point of part 2 (teeth_lower): 0; a point of part 3 (tongue): 0; a point of part 4 (gums): 0; a point of part 5 (mouth_interior): 31; a point of part 6 (hair): 0; a point of part 7 (brow): 0
+      (b) by place at rest, mm to the nearest point of each part (least, middle, greatest; how many have it as the nearest of the five): part 1 (teeth_upper): 1.48, 79.33, 117.41; 79; part 2 (teeth_lower): 5.49, 107.48, 138.37; 0; part 3 (tongue): 8.79, 108.56, 139.67; 0; part 4 (gums): 4.55, 69.92, 96.54; 531; part 5 (mouth_interior): 1.21, 66.00, 96.19; 1483
+      the file's extras.skinBehindTheLips names 946 points; of these 2093 points it names 252
+R5. THE FORECAST, line by line:
+    rough: mixed triangles with a point of part 5 are 64: HELD (64) | none shares a triangle with a point of the hair or the brow: HELD (0)
+    film: mixed triangles with a point of part 5 are 148: HELD (148) | none shares a triangle with a point of the hair or the brow: HELD (0)
+    'every skin point at 13, 4, 4 shares a triangle with another skin point' is read from the (a) lines above: a point shares one when it counts under any of the four skin groups; this tool does not sum them, since a point may count under several.
+ended in 1.3 s. No file was written; nothing was made or drawn.
+capped: exit 0
