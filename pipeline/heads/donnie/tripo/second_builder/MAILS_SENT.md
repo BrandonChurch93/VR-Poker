@@ -753,3 +753,15 @@ Why: NOT READ. Nothing MET. Item 204.
 Next: forecast, one start: the four by point-frames over 10 degrees. Mail 7:12 AM.
 
 SENT 6:47 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 7:01 AM MT Dec 12 (149 words)
+
+Clock 7:01 AM MT. Disk / 2984 MB. Tip 6081c8a95. By sum; no head file made; nothing fitted, drawn, offered. NX inside bound.
+MISSES FIRST: 152 of 688 forecasts fallen, 5 not judged. New: NX6: I guessed rough at 0.25 over scaled; it is under.
+NOT FITTED; his records hold none; files b6437/b6945_point_frames_off_over_10_*.
+Point-frames off over 10 degrees, rows fitted at 0.25 / 0.5 / 1 / 2 times the mean weight:
+Film ecafd11e: 2,060,279 / 1,914,590 / 1,680,175 / 1,522,572 (scaled 1,998,153; no rows 7,959,024).
+Rough 0ede6f9a: 1,607,197 / 1,513,285 / 1,374,928 / 1,301,813 (1,659,502; 5,268,502).
+Over 20 runs the same way. Both run with the mean off, against the count further off. None picked.
+Why: NOT READ. Nothing MET. Item 205.
+Running since 7:00, forecast 6081c8a95 pushed first, bound 25 minutes: two rows a shape, knotted at 0.5 and 2 times its mean weight. Mail 7:26 AM.
