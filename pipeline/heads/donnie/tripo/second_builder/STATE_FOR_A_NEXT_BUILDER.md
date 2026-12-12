@@ -2072,3 +2072,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   hand over; I mail him nothing). Do NOT make it again without
   the lead's word. SF6 fell. One page item 80. Forecasts 209
   cells, 59 not held, 2 not judged. Mail due by 5:40 PM.
+- 5:21 PM MT Dec 11: mail sent 5:19 PM (answers B6609). Scratch
+  film 13409779 read by his reader at five more faces (records
+  b6437/b6609_scratch_film_13409779_his_reader_*): each shape's
+  rows read true alone at 1; his laugh's peak 294 of 799; the
+  ends hold 231 of the 342 left at F1.33's peak. HP1 fell. One
+  page item 81. Forecasts 219 cells, 60 not held, 2 not judged.
+  Next mail due 5:45 PM.

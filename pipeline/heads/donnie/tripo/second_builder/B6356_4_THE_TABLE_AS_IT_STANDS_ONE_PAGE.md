@@ -477,6 +477,15 @@ points to a block at its foot. Nothing is built.
     71, config/showcase.json 13, tools/hostcheck.mjs 53); none
     for the rough alone. Forecasts 209 cells, 59 not held, 2
     not judged.
+81. Added 5:21 PM MT: the scratch film 13409779 (NOT FITTED, no
+    draw, offered to no one) by his reader (read against his
+    records: the reader is his) at other faces, the lips' box
+    over 10 degrees off: his laugh's peak 294 of 799 (717 with
+    no rows); jawOpen alone at 1: 0; at 0.6: 24; the smile's
+    pair alone at 1: 11; the blink unchanged (720 of 1,408). At
+    F1.33's peak the two ends' boxes hold 231 of the 342 left
+    (of 347 points); the rest of the box 111 of 452. HP1 fell.
+    Forecasts 219 cells, 60 not held, 2 not judged.
 
 ## The 169 rows red by value on the standing folder
 

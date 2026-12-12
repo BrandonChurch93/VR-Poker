@@ -2181,3 +2181,44 @@ of 1,408; none in the box). Forecast:
   degrees off (a normal does not turn by a straight line).
 - SP1: the smile's pair alone at 1: the box under 40 points
   over 10 degrees off.
+
+## The scratch file at other faces: the read (5:21 PM MT). HP1 FELL; HP2, BL1, JO1, JO2, SP1 held
+
+His reader not changed; forecast at 4030ac34d before the read;
+the scratch file NOT FITTED, not made again, its hash read
+again after: 13409779. No draw. Read against his records in
+this: the reader is his. Records b6437/b6609_scratch_film_
+13409779_his_reader_shape_normals_at_{his_laughs_peak,the_
+blinks_pair_at_1,jawopen_alone_at_1,jawopen_alone_at_0_6,the_
+smiles_pair_alone_at_1}.json. The lips' box, of 799 points:
+| face | over 5 | over 10 | over 20 | over 30 | mean |
+|---|---|---|---|---|---|
+| his laugh's peak | 524 | 294 | 110 | 54 | 11.52 |
+| jawOpen alone at 1 | 0 | 0 | 0 | 0 | 0.27 |
+| jawOpen alone at 0.6 | 67 | 24 | 8 | 1 | 2.28 |
+| the smile's pair alone at 1 | 77 | 11 | 0 | 0 | 1.94 |
+- HP1 FELL: 294 of 799 over 10 degrees off; I forecast 300 to
+  400. With no rows the sum's record says 717.
+- HP2 held: all of the head 3,475 of 9,637 = 3,898 less 423; the
+  box fell by 423 too (717 less 294).
+- BL1 held: the blink's pair at 1: 720 of 1,408; the box 0 of 0.
+  The scratch file changes nothing at the eyes.
+- JO1 held: jawOpen alone at 1: no point of the box over 5
+  degrees off. The rows read true at the face they were made at.
+- JO2 held: jawOpen alone at 0.6: 24 over 10 degrees.
+- SP1 held: the smile's pair alone at 1: 11 over 10 degrees.
+What the read says, by file, by his reader's sum: each shape's
+rows stand true at that shape alone at 1; what is left over 10
+degrees at a peak (342 at F1.33's, 294 at his) comes where
+several shapes are summed and at weights under 1.
+Where the 342 at F1.33's peak lie, from the records of 5:17 PM
+(added by a tool): the two ends' boxes hold 231 of them, of
+347 points (66.6 in 100); the rest of the lips' box 111 of 452
+(24.6 in 100). With no rows: the ends 324 of 347 (93.4 in 100),
+the rest 391 of 452 (86.5 in 100). So by this sum the rows mend
+the mouth's ends least. Not a draw; no px read; nothing said
+of how it looks.
+The writer holds no clock and no chance (rg of its text: no
+random, time, datetime, uuid): a second make would be forecast
+to give the same hash. NOT MADE AGAIN; UNKNOWN until made.
+Forecasts in all: 219 cells, 60 not held, 2 not judged.
