@@ -1,0 +1,68 @@
+// zz_yaw: a reading tool of table_builder_twenty's (the lead's B6996 (2)). Untracked; taken out after the read.
+// ZZ_NIGHTS = "seed:from-to,from-to;seed:from-to". Each night (night.first, mode capture, the player played by the game, the
+// sound's list read) is stepped tick by tick with Vince and Donnie drawn on every tick as tests/men.wrists60 draws them, the
+// men joined anew for each night. On each tick of a span: Vince's action, the clip and step drawn, his bone hand_R in the room,
+// and what `drawAt` gives back: face.shoulders.yaw (the number src/scenes/vince/built/man.ts line 659 lays on the chest),
+// breathM, sipOff and the order of its steps. No bar is read.
+import * as THREE from "three";
+import { describe, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const NIGHTS = String(process.env.ZZ_NIGHTS).split(";").map((n) => { const [seed, spans] = n.split(":"); return { seed: Number(seed), spans: spans!.split(",").map((x) => x.split("-").map(Number) as [number, number]) }; });
+const file = (man: string, part: string): string => repoPath("public", "assets", "men", `${man}-${part}.rough.glb`);
+interface Shown { now?: { name?: string; step?: number }; face?: { shoulders?: { yaw?: number } } | null; breathM?: number; sipOff?: number; order?: string[] }
+interface Drawer { root: THREE.Object3D; drawAt(world: World, tick: number): Shown }
+
+describe("zz yaw read", () => {
+  it("prints the spans", async () => {
+    const t0 = Date.now();
+    const read = await readTheList();
+    console.log(`ZZY LIST ${String(read.said).slice(0, 60)}`);
+    for (const N of NIGHTS) {
+      const held = new Map<string, unknown>();
+      const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+      const vb = await parseGlb(file("vince", "body")), vh = await parseGlb(file("vince", "head"));
+      const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: "rough", head: headOf("Vince", "rough", vh.scene), lines } as never);
+      seatVince(vince, config);
+      const db = await parseGlb(file("donnie", "body")), dh = await parseGlb(file("donnie", "head"));
+      const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", "rough", dh.scene), lines } as never);
+      seatDonnie(donnie, config);
+      const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+      if (!rv || !rd) throw new Error("a man's reach was not made");
+      const off = [registerReach(rv), registerReach(rd)];
+      const men = { Vince: vince as unknown as Drawer, Donnie: donnie as unknown as Drawer };
+      let bone: THREE.Object3D | undefined;
+      men.Vince.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") bone = o; });
+      if (!bone) throw new Error("no bone hand_R");
+      const night = startNight({ preset: "night.first", seed: N.seed, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const p = new THREE.Vector3();
+      const mm = (v: number) => (v * 1000).toFixed(3);
+      const TO = Math.max(...N.spans.map((x) => x[1]));
+      console.log(`ZZY SEATED seed ${N.seed} after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+      while (!world.game.over && world.tick < TO) {
+        night.engine.step(1);
+        let shown: Shown = {};
+        for (const m of ["Vince", "Donnie"] as const) {
+          const s = men[m].drawAt(world, world.tick);
+          men[m].root.updateMatrixWorld(true);
+          if (m === "Vince") shown = s;
+        }
+        if (!N.spans.some((x) => world.tick >= x[0] && world.tick <= x[1])) continue;
+        bone.getWorldPosition(p);
+        const s = world.men.Vince, yaw = shown.face?.shoulders?.yaw;
+        console.log(`ZZY ${N.seed} ${world.tick} Vince ${s.action}.${s.variant} since ${s.actionSince}${s.cut ? " cut" : ""} | drawn ${shown.now?.name ?? "?"} step ${shown.now?.step ?? "?"} | hand_R ${mm(p.x)} ${mm(p.y)} ${mm(p.z)} | yaw ${yaw === undefined ? "none" : `${yaw.toFixed(6)} rad ${((yaw * 180) / Math.PI).toFixed(4)} deg`} | breath ${shown.breathM === undefined ? "?" : mm(shown.breathM)} | sipOff ${shown.sipOff ?? "?"} | order ${(shown.order ?? []).join(",")}`);
+      }
+      off.forEach((f) => f());
+      console.log(`ZZY END seed ${N.seed} tick ${world.tick} after ${((Date.now() - t0) / 1000).toFixed(1)} s`);
+    }
+  }, 600_000);
+});

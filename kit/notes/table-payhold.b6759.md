@@ -2503,3 +2503,29 @@ the film body exists; the rough body's sum of 43.1 stands beside it. 450 pad poi
 - Steps 0, 4, 5: row 1 and row 2 read 0 in both. hand_R is the same in both files on all six steps (within 0.1 mm);
   the lowest pad with the going-over 742.4, 736.8, 739.2 mm (rough 742.6, 737.0, 739.7).
 - The look's turn of the chest is not in either sum.
+
+### 44.2 (B6996 (2)): FORECAST, pushed before the start. ONE start: the code's own turn of the chest beside my fitted sizes
+WHAT IS STARTED: one process, `ZZ_NIGHTS="3:28596-28647;1987:68300-68335,93665-93703" timeout 212 npx vitest run
+tests/zz_yaw.test.ts`, on 0743e0b4 detached and clean with the one untracked probe (b6996.zz_yaw.test.ts.txt, sha256
+2129825a731801b9...; runner b6996.y.sh.txt). The probe plays seed 3 and then seed 1987, the men joined anew for each
+night, and on each tick of a span prints Vince's action, the drawn clip and step, his bone hand_R and what `drawAt`
+gives back: face.shoulders.yaw, the number man.ts line 659 lays on the chest. No src, no test of record changed;
+the probe is taken out after.
+ONE LINE ON THE LETTER: my 18 steps lie on two commits (seed 3 on 0743e0b4; seed 1987's ante and call on the men's
+scratch 37c5b713) and one start holds one commit. I take 0743e0b4 for both nights and print hand_R beside the turn,
+so each fit can be made again on this start's own hand. And the idle ticks I fitted are 3, not 2 (28,600; 68,305;
+93,670): my mail of 6:25 AM said 2, wrongly.
+SECONDS: about 170 s (44 s to tick 28,700 of seed 3 and about 128 s to tick 93,790 of seed 1987, kept seconds, the
+pads not printed this time). BOUND 212 s (1.25 times). / is at 1,849 MB; no start under 1,640, stop at 1,600.
+FORECAST
+(a) The start ends of itself, exit 0, inside the bound; / stays over 1,640 MB.
+(b) On 0743e0b4 Vince's "top up" begins at 28,624 (seed 3) and at 68,312 and 93,680 (seed 1987), each with drawn steps
+    0 to 5 on 4 ticks a step.
+(c) hand_R of this start equals the prints I fitted within 0.1 mm an axis on all 18 steps and the 3 idle ticks
+    (seed 1987's against the prints of 37c5b713).
+(d) The code's turn is within 0.03 degrees of my fitted size on each of the 18 steps and 3 idle ticks: seed 3
+    +1.25, +1.58, +1.85, +2.09, +1.80, +1.05 and idle +1.08; seed 1987's ante +1.10, +1.28, +1.49, +1.69, +1.87, +1.99
+    and idle +1.08; seed 1987's call -0.02 to +0.02 and idle 0.00.
+(e) On the 4 ticks of one drawn step the code's turn is one number.
+If a line falls or the start is ended from outside, I stop there and mail. One more go at 1.5 times the bound (318 s)
+only if the start ends by its bound alone with no reading (B6892).
