@@ -493,3 +493,16 @@ Those two pairs alone, frown 156, noseSneer 98 (b6437/b6776_by_sum_the_frown_pai
 Why: NOT READ. Nothing MET. One page items 143 to 149.
 Next, running: the frames over 10 on rough 0ede6f9a, by sum. Mail 12:14 AM.
 SENT 11:50 PM MT Dec 11 (the words above, 144 by wc -w).
+
+## Mail of 12:16 AM MT Dec 12 (147 words; NOT YET SENT)
+
+Clock 12:16 AM MT. Disk / 3019 MB. Tip 25659f85f. By sum on paper, read against his records (none holds these); no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 122 of 522 forecasts fallen, 5 not judged. New: LP2, LR2, MB3, MH2.
+Guard: nothing differs.
+Your add, film ecafd11e NOT FITTED, lips' box, mean off in degrees, no rows / rows (b6437/b6776_by_sum_the_*nosesneer*):
+frown pair alone 15.41 / 4.72; noseSneer pair alone 14.24 / 6.12; both 10.91 / 13.96.
+Whose rows: the frown pair's. Its rows alone read 16.29; the noseSneer pair's alone 11.20.
+Rough 0ede6f9a NOT FITTED, both (b6437/b6776_by_sum_rough_0ede6f9a_*): 13.20 / 18.86.
+Film frames with mean over 10, of 28,933 (b6437/b6776_frames_with_the_greatest_*less_the_frown*): every shape's rows 1,260; less the frown pair's 1,536.
+Why: NOT READ. Nothing MET. Items 150 to 159.
+Next: per shape, rows in the lips' box beside frames it stands in. Mail 12:40 AM.
