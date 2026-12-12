@@ -2,7 +2,7 @@
 // every helper command and every test. In capture nothing is drawn until it is asked for, and a drawn
 // frame is a pure function of its take, its frame index, the format, the tier and the committed inputs.
 import { createContextHold, type HoldTimers } from "../core/contexthold";
-import { createFenceGate } from "./fencegate";
+import { createFenceGate, createPassStepGate } from "./fencegate";
 import * as THREE from "three";
 import facts from "virtual:vr-poker-facts";
 import { clockNumbers, config, look, type Tier } from "../core/config";
@@ -541,6 +541,7 @@ export const createStage = (o: StageOptions) => {
       let liveFence: WebGLSync | null = null;
       let livePass: ReturnType<typeof beginDrawGamePass> = null;
       const fenceGate = createFenceGate();
+      const passGate = createPassStepGate();
       let lastLiveDrawEnd: number | null = null;
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
       // from the session's own frames (with the session's frame) while a session runs.
@@ -554,6 +555,7 @@ export const createStage = (o: StageOptions) => {
             livePass?.abort();
             livePass = null;
             fenceGate.reset();
+            passGate.reset();
             lastLiveDrawEnd = null;
           }
           before = null;
@@ -617,6 +619,7 @@ export const createStage = (o: StageOptions) => {
             try {
               draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
               firstDrawn = true;
+              passGate.armFromLobby(performance.now() - drawStart);
             } catch (err) {
               firstDrawFailed = true;
               renderer.setAnimationLoop(null);
@@ -624,7 +627,7 @@ export const createStage = (o: StageOptions) => {
               o.onFirstDrawFailed?.(err);
               return;
             }
-          } else if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && night && tier !== "rough") {
+          } else if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && night && tier !== "rough" && (livePass || passGate.active())) {
             if (livePass && livePass.tier !== tier) {
               livePass.abort();
               livePass = null;
@@ -668,6 +671,7 @@ export const createStage = (o: StageOptions) => {
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
             lastLiveDrawEnd = drawEnd;
+            passGate.record(frameMs);
             if (steppedMultiPass || fenceGate.record(frameMs)) {
               liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
               if (liveFence) gl.flush();

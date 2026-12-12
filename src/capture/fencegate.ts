@@ -52,3 +52,22 @@ export const createFenceGate = (
     mean: () => (samples.length > 0 ? sum / samples.length : 0),
   };
 };
+
+export interface PassStepGate extends FenceGate {
+  /** Arm or leave off from the lobby frame's draw duration (ms) before the first seated frame. */
+  armFromLobby(lobbyDrawMs: number): boolean;
+}
+
+/** B7022 (2): hysteresis gate for one-pass-per-step live film rendering, armed from lobby draw time. */
+export const createPassStepGate = (
+  opts: { window?: number; onAboveMs?: number; offBelowMs?: number } = {},
+): PassStepGate => {
+  const inner = createFenceGate(opts);
+  return {
+    ...inner,
+    armFromLobby: (lobbyDrawMs: number) => {
+      inner.reset();
+      return inner.record(lobbyDrawMs);
+    },
+  };
+};
