@@ -388,3 +388,14 @@ b6437/b6729_one_table...nine_rows...md, arithmetic, no file made: smile rows alo
 Why: NOT READ. Nothing MET.
 Next: which shapes stand in those 2,768 frames, by file. Mail 10:18 PM.
 SENT 9:53 PM MT Dec 11 (the words above, 143 by wc -w).
+
+## Mail of 10:08 PM MT Dec 11 (149 words; NOT YET SENT)
+
+Clock 10:08 PM MT. Disk / 3045 MB. Tip 2b5d2c377. No head file changed; nothing made, fitted, drawn or offered.
+MISSES: fallen 106 of 437; 4 not judged. New: SF2. Wrong word 65, corrected before mailing. My 9:53 PM mail left 2,768 unexplained.
+Question: 2,768 = frames with the smile on and no viseme (b6437/b6729_frames_by_the_smiles_weight...json).
+Found, read against his records (none names the scratch), b6437/b6729_shapes_in_the_frames_with_the_smile_on_and_no_viseme...json: 230 hold 15+ further off; mouthFrown stands in 97.8 in 100 of those.
+Two lines, one page items 122 to 124:
+Cost: film fit 48 s by my Dec 9 record of trial u1; about 25.5 MB on /dev/shm.
+Line: row B2266 (5), film, laugh's peak. His test reads the HEAD's file: a fit alone turns none. His reader on the scratch NOT FITTED (b6437/b6609_scratch_film_13409779_his_reader...laughs_peak.json): mean 11.52; 110 of 799 over 20; bar 5, 5 in 100.
+Next: where those 110 lie. Mail 10:43.
