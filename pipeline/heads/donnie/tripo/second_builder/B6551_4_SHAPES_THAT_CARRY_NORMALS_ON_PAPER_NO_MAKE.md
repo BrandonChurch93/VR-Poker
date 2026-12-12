@@ -8070,3 +8070,21 @@ moved:
 - With rows on all three the mean stays over 10. Why: NOT READ;
   no cause supposed. Nothing MET.
 - Tally: 519 cells, 121 not held, 4 not judged.
+
+### Forecast MH, written 12:07 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e, /tmp/w/j3, read only), film ecafd11e, TIER film,
+NOT FITTED; my reader c1d64f84b, not changed; run script
+/dev/shm/s1/mh.sh. NO head file made, no draw. First set of rows:
+every shape but the frown pair (65 names). Second set: every shape
+but the frown pair and the noseSneer pair (63 names). Read LE gave
+1,260 frames with mean off over 10 under a row on every shape.
+
+- MH1 (a GUESS): under the first set the frames with mean off
+  over 10 are more than 1,260.
+- MH2 (a GUESS): under the second set they are more than under
+  the first.
+- MH3 (a GUESS): line file B12.13's mean under the first set is
+  under its 14.55 of read LE.
+No cause supposed.
