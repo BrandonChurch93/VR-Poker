@@ -278,8 +278,8 @@ touch, 3 alone, 1 no steps; Donnie 268, 258, 4, 6; wrist 57.1 and 54.5 mm):
 Section 10 said 16 test files name the pot's things. That count's pattern also matched `spotOf(`. By the
 stricter pattern (`potOf(` as a word, `=== "pot"`, `!== "pot"`, `spot: "pot"`): 11 files, and one of them
 (tests/game.sim.test.ts) reads the game's stage, not the world's pot: 10. Of the 10, by how each makes its
-world: 5 make a world with no man's body in it or no night (cards, layout, letfall, namedplace, potfree,
-slideback are of that kind: 6 by name; the hold cannot act: `toppingUp` needs a body); tests/hands.bet
+world: 6 make a world with no man's body in it or no night (cards, layout, letfall, namedplace, potfree,
+slideback; the hold cannot act: `toppingUp` needs a body); tests/hands.bet
 (seed 2, the page's systems, the player's own stacks in the pot); tests/table.dynamics (lines 374 to 560 on
 a made-up world, no body; line 828 a night of seed 2); tests/table.handsteps (ran GREEN on the trial, 16 of
 16); tests/table.tier-and-engine (seed 1987, three hands, the whole set: it reads the world's pot's worth as
