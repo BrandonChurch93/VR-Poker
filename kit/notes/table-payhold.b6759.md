@@ -4038,3 +4038,35 @@ on 3370f4c6 on Dec 11; 8 in 10 each on the rows, 7 in 10 that each ends inside i
 2 s of room).
 A red row, or a start ended by its bound (exit 124), stops the list; said as a red with its line and number and
 mailed at once; no second start. No test line is changed; no bar moves. Scratch: no bar is called MET.
+
+### 45.51 (B7207 (3)): READING of the checks of record on fe5aba7b. 15 starts, each exit 0 inside its bound; 0 red
+On fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9, clean (changes 0 before each), one process at a time, 2:40:28 to
+3:20:07 PM; the list did not stop. / 1,947 or 1,948 MB and memory available 7,427 MB or more at each line. Prints:
+kit/notes/b7207/facts/k.*.out.txt (the group's gzipped). MEASURED:
+| start | read | exit | seconds (forecast; bound) |
+| the type check | 0 lines | 0 | 5.64 (6.4; 8) |
+| tests/men.followhand | 5 passed of 5 | 0 | 8.02 (8; 10) |
+| tests/men.reachlook | 2 of 2 | 0 | 15.43 (16; 20) |
+| tests/table.turnshort | 2 of 2 | 0 | 35.47 (37; 46) |
+| tests/scene.sal.b931-gather | 6 of 6 | 0 | 40.68 (41; 51) |
+| tests/table.handsteps | 16 of 16 | 0 | 43.94 (42; 52) |
+| tests/table.touchtick | 5 of 5 | 0 | 46.54 (46; 57) |
+| tests/scene.sal.b720-hand-rule | 5 of 5 | 0 | 47.22 (48; 60) |
+| tests/scene.sal.handsteps | 10 of 10 | 0 | 78.95 (78; 97) |
+| tests/table.touchlate | 6 of 6 | 0 | 103.64 (104; 130) |
+| tests/table.twonights | 2 of 2 | 0 | 201.18 (201; 251) |
+| tests/men.sip | 5 of 5 | 0 | 234.49 (236; 295) |
+| tests/men.reach | 10 of 10 | 0 | 328.61 (319; 398) |
+| tests/men.moneyhand | 15 of 15 | 0 | 479.59 (465; 581) |
+| the table's group | 85 files passed of 85; 1,046 passed, 1 expected fail, of 1,047 | 0 | 671.47 (710; 887) |
+By sum 2,340.9 s (forecast 2,357). Every forecast line HELD. SECOND ROAD: the 13 files' rows by sum 89 (5, 2, 2, 6,
+16, 5, 5, 10, 6, 2, 5, 10, 15); the group's file count against the tree and against the print's pass marks is in
+this commit's message.
+BESIDE (MEASURED): while tests/scene.sal.b931-gather ran I wrote git objects for the stills commit (no file of the
+tree touched; status 0 before the next start). Its seconds read 40.68 against 41.
+NOT IN THAT TREE, NOT RUN: tests/table.handsteps.moreseeds (the seed 21 row) and tests/table.gatherslot.
+NOT RUN: any other test of record (the whole run, the browser list, the other owners' files).
+These greens are on scratch: no bar is called MET by them. Nothing named, offered or laid.
+SECOND ROAD on the group's files (MEASURED): fe5aba7b's tree holds 87 files tests/table.*.test.ts; the group's print
+has a pass mark on 85; the 2 not in the group are tests/table.far.browser.test.ts and
+tests/table.wholehand.browser.test.ts, which the two projects named do not take. NOT RUN: those two browser files.
