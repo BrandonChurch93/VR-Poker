@@ -3590,3 +3590,33 @@ VK15 stay as they are. Forecast:
 - VK23: the numbers that fall out of "found" by it, read by
   eye: none stands as a count where a record holds another
   number.
+
+## The two older checks run again: the read (6:12 PM MT). VK21, VK22, VK23 held
+
+Tool of 700532846, not changed; forecast at fb19990db before the
+runs; records b6437/b6635_check_of_the_4_papers_lines_{2644_
+to_2868, 2869_to_3077}_run_again_with_the_checks_own_records_
+left_out.json. A check of my own paper; nothing in his records
+bears on it.
+- VK21 held: lines 2644 to 2868, 40 records: 46 of 89 found
+  (51.7 in 100), 43 in none; as run at 5:46 PM 61 (68.5).
+- VK22 held: lines 2869 to 3077, 52 records: 57 of 112 found
+  (50.9 in 100), 55 in none; as run at 5:55 PM 80 (71.4).
+- VK23 held: 15 and 24 fell out of "found", listed by a line
+  of my own beside the older records and read by eye: line
+  names (2362, 2643, 2644, 2868), names of a commit and of the
+  scratch's sha256 (700532846; 13409779), a note's bytes
+  (2037), the tallies (243, 245, 252), the disk (1612; 2,094),
+  the lead's 679 (my wrong word 50; the record holds 678), a
+  share said again (77.6), and of the areas 812, 25.8, 373
+  twice and 246.9 seven times, each a subtraction or share of
+  cells that records hold (25.8, 373 and 246.9 made again now
+  by lines of my own: the same). None stands as a count where
+  a record holds another number.
+So the three shares I wrote for VK13, VK15 and VK17 (68.5,
+71.4, 85.7) are of runs that counted the checks' own records;
+with those left out they read 51.7, 50.9 and 76.5. By the
+shares run again VK13 (25 to 55) and VK17 (60 to 85) would
+have held and VK15 (55 to 80) would have fallen; I do not
+judge them again: the tally keeps them as they were judged.
+Forecasts in all: 294 cells, 71 not held, 3 not judged.

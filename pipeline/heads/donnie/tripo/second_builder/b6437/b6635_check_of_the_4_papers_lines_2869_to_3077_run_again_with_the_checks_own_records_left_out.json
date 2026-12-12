@@ -1,0 +1,289 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "pipeline/heads/donnie/tripo/second_builder/B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 2869,
+ "toLine": 3077,
+ "records": 52,
+ "leaves": 875,
+ "least": 100.0,
+ "numbersRead": 112,
+ "foundInARecord": 57,
+ "foundInNone": 55,
+ "notFound": [
+  {
+   "line": 2870,
+   "number": "2644",
+   "text": "## The check of this paper's lines 2644 to 2868: FORECAST (5:46 PM MT)"
+  },
+  {
+   "line": 2872,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on lines 2644 to 2868 against"
+  },
+  {
+   "line": 2872,
+   "number": "2644",
+   "text": "The tool of 700532846, not changed, on lines 2644 to 2868 against"
+  },
+  {
+   "line": 2872,
+   "number": "2868",
+   "text": "The tool of 700532846, not changed, on lines 2644 to 2868 against"
+  },
+  {
+   "line": 2881,
+   "number": "2644",
+   "text": "## The check of lines 2644 to 2868: the read (5:46 PM MT). VK13 FELL; VK14 held"
+  },
+  {
+   "line": 2883,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at 53c2ba0da before the"
+  },
+  {
+   "line": 2887,
+   "number": "68.5",
+   "text": "- VK13 FELL: 89 numbers read, 61 found in a record (68.5 in"
+  },
+  {
+   "line": 2890,
+   "number": "77.6",
+   "text": "eye: 10 said again from the check before (77.6; six of the"
+  },
+  {
+   "line": 2892,
+   "number": "243",
+   "text": "(243, 245, 248, 252); 4 times 679, each time quoted as the"
+  },
+  {
+   "line": 2892,
+   "number": "245",
+   "text": "(243, 245, 248, 252); 4 times 679, each time quoted as the"
+  },
+  {
+   "line": 2892,
+   "number": "252",
+   "text": "(243, 245, 248, 252); 4 times 679, each time quoted as the"
+  },
+  {
+   "line": 2892,
+   "number": "679",
+   "text": "(243, 245, 248, 252); 4 times 679, each time quoted as the"
+  },
+  {
+   "line": 2893,
+   "number": "2,612",
+   "text": "wrong word 50 (the record holds 678); 7 of the disk (2,612;"
+  },
+  {
+   "line": 2894,
+   "number": "1612",
+   "text": "1612; 2,000 twice; 1,000; 1,610 twice); 2 forecast's bounds"
+  },
+  {
+   "line": 2894,
+   "number": "2,000",
+   "text": "1612; 2,000 twice; 1,000; 1,610 twice); 2 forecast's bounds"
+  },
+  {
+   "line": 2894,
+   "number": "1,000",
+   "text": "1612; 2,000 twice; 1,000; 1,610 twice); 2 forecast's bounds"
+  },
+  {
+   "line": 2894,
+   "number": "1,610",
+   "text": "1612; 2,000 twice; 1,000; 1,610 twice); 2 forecast's bounds"
+  },
+  {
+   "line": 2895,
+   "number": "1,044,810,605",
+   "text": "(1,044,810,605; 100,000); 1 of .git's growth by du (88,391)."
+  },
+  {
+   "line": 2895,
+   "number": "100,000",
+   "text": "(1,044,810,605; 100,000); 1 of .git's growth by du (88,391)."
+  },
+  {
+   "line": 2895,
+   "number": "88,391",
+   "text": "(1,044,810,605; 100,000); 1 of .git's growth by du (88,391)."
+  },
+  {
+   "line": 2901,
+   "number": "1609",
+   "text": "/ free reads 1609 MB. The pack my fetch wrote stays; its removal"
+  },
+  {
+   "line": 2905,
+   "number": "481",
+   "text": "joiners_tip.sh name it); du reads 481 MB; it is clean (git"
+  },
+  {
+   "line": 2913,
+   "number": "2,000",
+   "text": "2,000 MB or more (by sum 1609 and 481, a line of my own)."
+  },
+  {
+   "line": 2913,
+   "number": "1609",
+   "text": "2,000 MB or more (by sum 1609 and 481, a line of my own)."
+  },
+  {
+   "line": 2913,
+   "number": "481",
+   "text": "2,000 MB or more (by sum 1609 and 481, a line of my own)."
+  },
+  {
+   "line": 2922,
+   "number": "2,092",
+   "text": "- WJ1 held: / free reads 2,092 MB, 92 over the floor of 2,000."
+  },
+  {
+   "line": 2922,
+   "number": "2,000",
+   "text": "- WJ1 held: / free reads 2,092 MB, 92 over the floor of 2,000."
+  },
+  {
+   "line": 2924,
+   "number": "351",
+   "text": "commit and 351 of origin's names hold it; git's names read"
+  },
+  {
+   "line": 2925,
+   "number": "1,105",
+   "text": "1,105 before and 1,105 after, the list's sha256 the same"
+  },
+  {
+   "line": 2925,
+   "number": "1,105",
+   "text": "1,105 before and 1,105 after, the list's sha256 the same"
+  },
+  {
+   "line": 2936,
+   "number": "257",
+   "text": "Forecasts in all: 257 cells, 68 not held, 2 not judged."
+  },
+  {
+   "line": 2938,
+   "number": "246.9",
+   "text": "## The 246.9 mm2 of AR3, by triangle: FORECAST (5:50 PM MT). A guess of mine read by file "
+  },
+  {
+   "line": 2941,
+   "number": "246.9",
+   "text": "its points\" and that I read the 246.9 mm2 as triangles \"with a"
+  },
+  {
+   "line": 2954,
+   "number": "13409779",
+   "text": "scratch 13409779, face and box taken from his reader's own"
+  },
+  {
+   "line": 2961,
+   "number": "246.9",
+   "text": "- AT3: classes 1 and 2 together read 246.9 mm2 less on the"
+  },
+  {
+   "line": 2965,
+   "number": "246.9",
+   "text": "## The 246.9 mm2 by triangle: the read (5:51 PM MT). AT1 to AT4 held"
+  },
+  {
+   "line": 2970,
+   "number": "13409779",
+   "text": "13409779.json. Read against his records: his reader's two"
+  },
+  {
+   "line": 2979,
+   "number": "208.8",
+   "text": "| 2 | 78 | 40 | 513.3 | 304.4 | 208.8 |"
+  },
+  {
+   "line": 2980,
+   "number": "4,202.2",
+   "text": "| 3 | 1,070 | 493 | 5,663.2 | 1,461.0 | 4,202.2 |"
+  },
+  {
+   "line": 2987,
+   "number": "246.9",
+   "text": "246.9 mm2 less."
+  },
+  {
+   "line": 2988,
+   "number": "208.8",
+   "text": "- AT4 held: class 1 lost 38.1, class 2 lost 208.8."
+  },
+  {
+   "line": 2989,
+   "number": "246.9",
+   "text": "So AR3's 246.9 mm2 is the 222 triangles that have one or two"
+  },
+  {
+   "line": 2989,
+   "number": "222",
+   "text": "So AR3's 246.9 mm2 is the 222 triangles that have one or two"
+  },
+  {
+   "line": 3003,
+   "number": "679",
+   "text": "write to /dev/shm the pack's name and bytes, the 679 names, and"
+  },
+  {
+   "line": 3005,
+   "number": "679",
+   "text": "23 back from their logs and delete the 679; (c) do not delete"
+  },
+  {
+   "line": 3019,
+   "number": "679",
+   "text": "The lead's 679 and 23 are my wrong word 50 (mailed right at"
+  },
+  {
+   "line": 3023,
+   "number": "2,092",
+   "text": "Disk before: 2,092 MB (over the floor since 5:48 PM by my own"
+  },
+  {
+   "line": 3024,
+   "number": "1,105",
+   "text": "scratch tree; the lead has not that yet). Git's names: 1,105."
+  },
+  {
+   "line": 3040,
+   "number": "3,089",
+   "text": "- WB4: (e) disk after 3,089 MB, within 3."
+  },
+  {
+   "line": 3058,
+   "number": "1,105",
+   "text": "1,105 before, 427 after; the other names unchanged (origin/"
+  },
+  {
+   "line": 3067,
+   "number": "172",
+   "text": "agent/head-donnie-second less aa10f1ca5: exit 0, 172 lines;"
+  },
+  {
+   "line": 3071,
+   "number": "2,094",
+   "text": "2,094 MB, after 3,090 MB. .git reads 8,574,474,174 B (du)."
+  },
+  {
+   "line": 3071,
+   "number": "3,090",
+   "text": "2,094 MB, after 3,090 MB. .git reads 8,574,474,174 B (du)."
+  },
+  {
+   "line": 3071,
+   "number": "8,574,474,174",
+   "text": "2,094 MB, after 3,090 MB. .git reads 8,574,474,174 B (du)."
+  },
+  {
+   "line": 3077,
+   "number": "265",
+   "text": "Forecasts in all: 265 cells, 68 not held, 2 not judged."
+  }
+ ]
+}
