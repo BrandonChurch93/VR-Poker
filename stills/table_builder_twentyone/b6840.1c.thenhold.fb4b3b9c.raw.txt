@@ -1,0 +1,21 @@
+HEAD fb4b3b9cfb89af624cbd92868c9c9ff9c074d23d changes 0 zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.thenhold.test.ts
+BOUNDS stopped after 25 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 11:44:32 PM available 7175 MB (the available column), disk 10447 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/table.thenhold.test.ts > Sal's hold of a tick gone by is posed where it was drawn (B6840 1, scratch) > rough, the night of seed 2, Sal's holds of 53836 and 57225: on every tick a card asks, his left hold as posed is within 0.01 mm of it as drawn
+MEASURED rough, seed 2, the list read: Sal's left hold as posed for a tick gone by against as drawn on it: the hold of 53836: asked on 12 ticks to 53848, the farthest apart 0.000 mm, over 0.01 mm on 0 ticks; the hold of 57225: asked on 12 ticks to 57237, the farthest apart 0.000 mm, over 0.01 mm on 0 ticks
+
+ ✓ |unit| tests/table.thenhold.test.ts (1 test) 15090ms
+     ✓ rough, the night of seed 2, Sal's holds of 53836 and 57225: on every tick a card asks, his left hold as posed is within 0.01 mm of it as drawn  15088ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  06:44:33
+   Duration  18.01s (transform 2.15s, setup 0ms, import 2.70s, tests 15.09s, environment 0ms)
+
+EXIT 0
+END 11:44:51 PM, 19 s by the wall; available at the least 6663 MB, now 7170 MB (the available column), read each second; disk 10447 MB free on /
+Headset: UNKNOWN

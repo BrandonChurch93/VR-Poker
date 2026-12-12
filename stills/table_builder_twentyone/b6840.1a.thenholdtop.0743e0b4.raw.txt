@@ -1,0 +1,37 @@
+HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 zz 1
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_thenholdtop.test.ts
+BOUNDS stopped after 25 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 11:44:04 PM available 7169 MB (the available column), disk 10447 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_thenholdtop.test.ts > Sal's hold of a tick gone by is posed where it was drawn (B6840 1, scratch) > rough, the night of seed 2, Sal's holds of 53836 and 57225: on every tick a card asks, his left hold as posed is within 0.01 mm of it as drawn
+MEASURED rough, seed 2, the list read: Sal's left hold as posed for a tick gone by against as drawn on it: the hold of 53836: asked on 12 ticks to 53848, the farthest apart 4.936 mm (tick 53848), over 0.01 mm on 1 ticks; the hold of 57225: asked on 12 ticks to 57237, the farthest apart 3.088 mm (tick 57228), over 0.01 mm on 10 ticks
+
+ ❯ |unit| tests/zz_thenholdtop.test.ts (1 test | 1 failed) 15329ms
+     × rough, the night of seed 2, Sal's holds of 53836 and 57225: on every tick a card asks, his left hold as posed is within 0.01 mm of it as drawn 15327ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_thenholdtop.test.ts > Sal's hold of a tick gone by is posed where it was drawn (B6840 1, scratch) > rough, the night of seed 2, Sal's holds of 53836 and 57225: on every tick a card asks, his left hold as posed is within 0.01 mm of it as drawn
+AssertionError: the hold of 53836: his left hold as posed stands 4.936 mm from where it was drawn: expected 4.935514682280977 to be less than or equal to 0.01
+ ❯ tests/zz_thenholdtop.test.ts:217:147
+    215|         console.log(`MEASURED rough, seed ${SEED}, ${read.timed}: Sal'…
+    216|         for (const g of got) expect(g.asked, `the hold of ${g.at} is a…
+    217|         for (const g of got) expect(g.most, `the hold of ${g.at}: his …
+       |                                                                                                                                                   ^
+    218|       } finally {
+    219|         scene.dispose();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  06:44:04
+   Duration  18.07s (transform 2.13s, setup 0ms, import 2.56s, tests 15.33s, environment 0ms)
+
+EXIT 1
+END 11:44:23 PM, 19 s by the wall; available at the least 6667 MB, now 7181 MB (the available column), read each second; disk 10447 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_thenholdtop.test.ts sha256 9d4d1cafc185e6dcb515bb3ed09e68f742204657e992bf17c1fdb80a6e8dcebb; after: changes 0, zz 0, running 0
