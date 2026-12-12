@@ -8186,3 +8186,29 @@ bar for the rough, so that line is no bar's room.
   18 stand in no frame.
 - Nothing MET; no set is picked or offered by this count.
 - Tally: 525 cells, 122 not held, 5 not judged.
+
+### Forecast MK, written 12:18 AM MT Dec 12, before the run
+
+Read MJ against his records, checked 12:18 AM MT by rg of his papers
+and tools for words of shapes that stand in no frame: none holds
+such a count.
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; my reader
+c1d64f84b, not changed; run script /dev/shm/s1/mk.sh. NO head file
+made, no draw. First set of rows: the scratch's nine. Second set:
+the 13 shapes with a row in the lips' box that read MJ's order of
+frames sets first under the 90,224 B room (jawOpen, the
+cheekSquint pair, the smile pair, the frown pair, viseme_aa,
+viseme_I, viseme_DD, mouthLeft, viseme_nn, viseme_PP). The order
+of frames gave the 13; I picked none, and the read offers none.
+
+- MK1 (a CHECK against read LE's record): under the nine, 15,413
+  frames with mean off over 10.
+- MK2 (a GUESS): under the 13 the mean off over the moved
+  point-frames is under the nine's 10.879.
+- MK3 (a GUESS): under the 13 fewer frames than 15,413 hold a mean
+  over 10.
+- MK4 (a GUESS): under the 13 more than 5,000 frames hold a mean
+  over 10.
+No cause supposed.
