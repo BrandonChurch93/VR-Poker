@@ -3862,3 +3862,28 @@ chunk grew 44,028 B (9,857,324 to 9,901,352), which is the
 44,002 B of rows and 26 B more (padding, by its size; not read
 byte by byte). 3,416 and 44,028 make the 47,444. So the words
 are 3,416 B, not 3,442. The table's cells do not change.
+
+## WRONG WORD 55, set right (6:23 PM MT): signed-byte rows are not UNKNOWN in this paper
+
+Twice above (6:15 and 6:22 PM) I wrote "whether the page takes
+signed-byte rows UNKNOWN". This paper's own read of 3:42 PM
+(lines 386 to 414) holds more, and I had not sought it:
+- MEASURED by file then (the join's tree at 0743e0b4e, three
+  0.185.0), nothing drawn: GLTFLoader.js names KHR_mesh_
+  quantization among the extensions it takes; WebGLMorphtargets
+  .js reads a shape's normal through fromBufferAttribute, which
+  denormalizes where "normalized" is set. Read again now in my
+  own tree's node_modules, by lines of my own: three 0.185.0;
+  the same lines (85; 419 to 423).
+- NOT proved by a draw: trial z1, the one file with such rows,
+  never reached the page; the join's fit read its bytes as
+  whole numbers and the teeth step stopped (STATED in that
+  read from z1's records, not run again).
+- The size: 5 B a row (3 of the value, 2 of the index), from
+  z1's written record; z1's new words were 1,770 B for two
+  shapes.
+So the right words are: by file the page's three would take
+signed-byte rows; no draw has shown it; the join's fit and the
+teeth step did not carry them. The miss is the third of its
+kind today (the 466; his laugh's peak; this): a record sought
+after writing.
