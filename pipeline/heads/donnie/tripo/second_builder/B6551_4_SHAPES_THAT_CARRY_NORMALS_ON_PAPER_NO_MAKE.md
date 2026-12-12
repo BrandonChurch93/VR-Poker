@@ -4363,3 +4363,36 @@ A miss of order, a sixth time (6:36 PM MT): "by 32 to 437" just
 above was subtracted by hand from an older print and written;
 a tool counted it after, in the same command: 32 and 437, the
 same. Not pushed before this note.
+
+## viseme_FF's rise by point, from the record: A READ WITH NO FORECAST (6:38 PM MT)
+
+Cells of the record already made (b6437/b6635_off_by_point_
+film_ecafd11e_against_scratch_13409779_at_viseme_ff_cap_at_
+the_files_weights.json), read after the red, with no forecast
+written for them. Not read against his records (none holds
+this face). viseme_FF 1 with jawOpen 0.158, the lips' box:
+- 44 points read over 10 degrees off on the scratch and not on
+  ecafd11e; 23 the other way; 203 on both.
+- No point reads further off on the scratch by over 10
+  degrees; 21 by over 5; the greatest gain 9.6 degrees, the
+  greatest loss 10.8. Largest off 98.4 on ecafd11e, 101.1 on
+  the scratch.
+- Of the 44: 11 in the minus-x end, 5 in the plus-x end, 28 in
+  neither. Over 10 in the minus-x end 71 to 80; in the plus-x
+  end 82 to 71; in neither 73 to 96.
+So the rise is points moved across the 10 degree line by
+under 10 degrees each. Of the scratch's 9 shapes with rows
+this face holds jawOpen alone.
+
+## By sum at the files' weights, film ecafd11e: FORECAST (6:38 PM MT)
+
+Sought first by content: no record holds a sum at these faces.
+My sum of 45b5fd76c, not changed, ON PAPER, no file made, at
+the 14 faces of the part above (two greatests, not one frame):
+rows that viseme and jawOpen, all 14; and at viseme_FF also
+rows jawOpen alone. Forecast, the lips' box of 799:
+- SF1: viseme_FF, rows jawOpen: within 5 points of the
+  scratch's 247.
+- SF2: rows the viseme and jawOpen: under 60 points over 10
+  degrees off at 10 or more of the 14.
+- SF3: at viseme_FF, rows both: under ecafd11e's 226.

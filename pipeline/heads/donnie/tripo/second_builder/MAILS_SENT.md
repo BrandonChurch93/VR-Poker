@@ -245,7 +245,7 @@ By sum, no file, first row equals his (b6635_shaded_normal_by_sum_*.json): with 
 Tip dda6dc90e, then this. Next: other visemes by sum. Mail 6:44 PM.
 ```
 
-## Mail to /root, 6:37 PM MT Dec 11, 149 words (to be marked SENT once sent)
+## Mail to /root, 6:37 PM MT Dec 11, 149 words, SENT (clock read 6:37 PM MT when sent)
 
 ```
 6:37 PM MT. Disk 3,077 MB. Tip 4eaa8f6d4.
