@@ -1787,3 +1787,26 @@ WHAT WOULD TELL MORE, on paper only (no start asked here):
   trial's kind, so its stacks, touch and pads there may differ; I read them and say them, and call nothing by it.
 - If (a), (b) or (c) reads otherwise: said first with its number; the line stops; I mail. A start that ends by
   its bound alone goes once more at 102 s and I say so. Nothing is called MET.
+
+### 38.2 (1): the reading, MEASURED on the joined line 0743e0b4 (print kit/notes/b6759/j.0743e0b4.s1987.Donnie.txt)
+- Start 4:26:42 AM, exit 0, 1 passed of 1, 56.5 s against 55 forecast and the bound 68; ended by itself; the 1.5
+  times bound not used. Commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes the one untracked probe,
+  status 0 after. Root 1,856 MB before and after.
+- (a) Pads found: 242 points (index 47, middle 50, pinky 47, ring 48, thumb 50), as on 37c5b713 (HOLDS).
+- (b) On ticks 38,872 to 38,875 his action is "top up.0 since 38868", the drawn clip top-up-his-money.1, step
+  1 (HOLDS).
+- (c) On those 4 ticks 44 pad points are under the felt's top inside the rail, 11.4 mm deep at the most
+  (HOLDS). THE 11.4 mm IS ON THE JOINED LINE TOO: it is not brought by the trial's field or by 37c5b713.
+- Second road (awk on the raw lines of a stack stamped through the whole span): 4 ticks with a point under,
+  38,872 to 38,875, 44 points, deepest 11.4. The same.
+- NOT forecast, read on the joined line, nothing called by it:
+  - No other tick of the span has a pad point under the felt inside the rail (4 ticks in all). On 37c5b713
+    there are 8 more, 38,912 to 38,919 (3 points, 2.5 mm): those are not on the joined line. On the ticks
+    38,908 to 38,928 by the whole steps (38,908, 38,912, 38,916, 38,920, 38,924, 38,928) the lowest pad point is 13.0, 13.0, 1.0, 1.0,
+    1.0, 1.0 mm over the felt's top on the joined line and -4.4, -2.5, -0.3, 2.3, 4.7, 7.3 mm on 37c5b713 (the
+    -4.4 of 38,908 is not inside the rail by the count).
+  - The payment's stacks on the joined line are Donnie.20 to .23, stamped on the game's tick 38,868 and drawn
+    as the world has them from 38,869 on: the money goes on the game's tick (the found thing of B6728 (5)). On
+    37c5b713 they are Donnie.16, .17, .19, .20 and ride his hold from 38,928.
+  - The lines "ZZW" of the two prints are not one (815 against 683 lines).
+- Nothing is called MET. The lead passes the 11.4 mm to the men's builder; I send him nothing.
