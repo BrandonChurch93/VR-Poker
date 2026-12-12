@@ -1,0 +1,92 @@
+B6922 (2) AND (3): THE SCRATCH TRIAL (b), READ ONCE; fansteps ON PAPER
+The table's second builder, 3:24 AM MT, Dec 12, 2026.
+Every number MEASURED by me (the command is named) unless marked;
+NOT CAST by the first table. Headset: UNKNOWN against every number.
+NOT OFFERED, NOT LAID, named for no join. No test of record run,
+written or changed; no bar set. Found, not mended.
+
+THE TRIAL: commit 225b1c44dcecf02c18dc79965bd4aee6ba0b0785, branch
+twentyone/scratch-b-b6922-on-0743, one commit on the top 0743e0b4:
+src/scenes/table/draw.ts alone, 9 lines in, 2 out
+(b6922.2.b.diff.txt). For Donnie alone a card on its way is drawn
+at 9/8 of the world's share, 1 at the most. The forecast was pushed
+first (commit 38f00f32 of this branch).
+
+THE TWO STARTS (bash /tmp/b6922.2.sh; b6922.2.sh.txt), each its own
+ 1. NO_COLOR=1 npm run typecheck on 225b1c44: 3:22:50 to 3:22:56 AM,
+    exit 0, 5 s by the wall (forecast 10 s, bound 75 s). Available
+    7,191 MB before, 5,677 MB at the least (forecast 1,700 MB taken,
+    1,514 taken), the available column, read each second.
+ 2. ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=<prints>/b6922.2.tipparts
+    .seed2.225b1c44 NO_COLOR=1 npx vitest run --project unit
+    tests/zz_tipparts.test.ts (the probe of B6906 (3) unchanged,
+    sha256 dc960a6f...35c1): 3:22:56 to 3:23:06 AM, exit 0, 10 s by
+    the wall (forecast 15 s, bound 75 s), 1 test passed. Available
+    6,650 MB at the least (forecast 700 MB taken, 541 taken).
+ Free on /: 10,365 MB before, 10,352 MB at the end of each start,
+ 10,364 MB after. Home again on 7a5b884d, 0 changes, 0 zz, nothing
+ running. (5) was not used: neither start ended by its bound.
+
+THE FORECAST AGAINST THE READING, MISSES FIRST
+ MISSED: Donnie's way up, 59 pairs; forecast 51 to 56. The ticks at
+  7/9 (4707, and 4708 where the way stood) read 26 each; forecast
+  18 to 22. Five of each 26 are with card.8.
+ MISSED: Donnie's way down, 34 pairs; forecast 35 to 40 (one
+  under). Every tick was inside its own range: 5, 21, 4, 4, 0.
+ MISSED: the deepest on the way up, 18.166 mm (ring1, card.32,
+  4708); forecast 14 to 17 mm. Down 14.237 mm: inside.
+ MISSED: Vince's print of the way up is not the same line for line:
+  one line differs, card.17's step on 5019, 41.276 against 41.275
+  mm (the third decimal). His way down: 0 lines differ. Every count
+  of his is the same.
+ MISSED by 0.21 mm: the largest step, 55.262 mm (card.31, 4699);
+  forecast 55.05 mm. Down 55.054 mm.
+ MET: no fall, as forecast; the tick at 8/9 reads as in hand (5965:
+  index1 1 and the 4 with card.8; 4709: index1 1); 5969 and 4705
+  read 0; no step over 60 mm; 5968 goes 11.261 mm.
+
+DONNIE, FIRST AND SECOND JOINTS, PAIRS THROUGH A CARD ON THE WAY
+(python3 b6906.parts.py.txt over the four prints; b6922.2.parts
+.out.txt; the count by the tick is python3 over the F lines)
+            top 0743e0b4    H b6f774e2      (b) 225b1c44
+ way down   38              8               34
+  by tick   22, 6, 5, 5     5, 1, 1, 1      5, 21, 4, 4
+  deepest   16.229 mm       7.347 mm        14.237 mm
+ way up     39              4               59
+  by tick   5, 6, 6, 22     1, 1, 1, 1      6, 26, 26, 1
+  deepest   16.093 mm       2.818 mm        18.166 mm
+ (ticks 5965 to 5968 and 4706 to 4709; no pair on any other tick
+ of the way on any of the three.)
+ Palm (UNKNOWN as a fault): on the way down 4, 16, 7; up 8, 20, 13.
+ All parts, in hand and on the way: down 85, 67, 84; up 65, 42, 90.
+ Second rule (python3 b6893.rule2.py.txt; b6922.2.rule2.out.txt):
+ Donnie down 28, 25, 33 lines; up 20, 14, 23. Vince 8 and 5 on all.
+
+THE STEPS OF card.31 UNDER (b), FROM THE C LINES (mm in a tick)
+ down: 5965 0.000 (in his hand); 5966 and 5967 55.054; 5968 11.261
+ (the way stood, his hand stepped); 5969 to 5971 53.273; 5972
+ 14.490; 5973 to 5975 48.731.
+ up: 4699 55.262; 4701 to 4703 55.246; 4705 to 4707 55.228; 4709
+ 55.211; the ticks the way stood 0.064, 0.259, 0.458.
+ The largest of any card printed on the two ways: 55.262 mm. The
+ top's largest on them: 48.937 mm (49.092 on the way up). H's:
+ 196.368 mm.
+ The turn is not printed by this probe: UNKNOWN.
+
+(3) tests/table.fansteps.test.ts: STAYS ON PAPER, NOT RUN
+ From my prints, one start of the file alone (6 rows) took by
+ vitest's own Duration: 285.97 s (b5317.4.rows.fansteps.86666dfd
+ .raw.txt), 280.65 s (b5456.a.red.fansteps.3eaf5724.raw.txt),
+ 312.68 s (b5534.1.fansteps.line.aef3b018.raw.txt), 287.23 s
+ (b6398.4d.fansteps.parent.a97378a6.raw.txt), 285.86 s (b6528.3
+ .fansteps.scratch-c2.b504a118.txt), 282.60 s (b6589.c.before.line
+ .ab14c7dc.raw.txt): 280.65 to 312.68 s, MEASURED on Dec 10 and 11
+ on other trees. More than 60 s: by (3) it is not run on the trial.
+ What the read above says of its limits: no step of card.31 over
+ 60 mm (the largest 55.262 mm). The turn against 30 degrees, and
+ the whole night against the bars: UNKNOWN, not run.
+
+WHAT THIS SAYS, AND NO MORE
+ (b) keeps every step under 60 mm and does not keep the pairs down:
+ 34 against 38 on the way down, 59 against 39 on the way up. It is
+ a reading, not a mend: not offered, not laid.
