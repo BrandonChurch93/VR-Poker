@@ -5936,6 +5936,48 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     his laugh the quiet tell is not there for a player to
     read.
 - Tally: 816 cells, 185 not held, 5 not judged.
+251. Added 12:03 PM MT Dec 12: B7136 (2), the grin's pair: the
+  forecast, pushed before the ONE start; the tool.
+  B7136 (2): THE FORECAST, pushed BEFORE the ONE start. No
+  start yet. Free on / 2920 MB (floor 1,640).
+  - THE MOMENT I NAME: seed 2, tick 21644, the made-up player
+    on from tick 0: by item 242's record the tick of the
+    largest cheekSquint, 0.996 over the laugh's own 0.746, on
+    row F1.33. The record holds no slice for that tick; by the
+    tick 21956 of the same saying (grin, F1.33) I take the
+    tell to be donnie_grins. Where at the tick he does not say
+    F1.33 holding donnie_grins: NO still.
+  - THE TOOL: stills_grin_pair.tool.mjs (b37bcff1), parsed once
+    (node --check), nothing run. ONE start: one page server,
+    TWO pages side by side, the same address. Page OFF sets
+    the ONE mix donnie_grins empty in the page's memory at
+    tick 0 (item 249's way; read back); the other three
+    tells' mixes are not touched, for Sal and Vince stand in
+    the seat's frame. No src line, no file, no head file.
+    Gate: the two pages' slices the same value for value.
+  - THE STILLS: first the SEAT'S VIEW from both (no camera set
+    by me: the page's view "eyes", 70 degrees upright); then,
+    where the wall (110 s) leaves time, my 16 degrees from
+    both. Then by sums (stills_px_differ.tool.py, 3a2e3f2c).
+  - FORECAST: (a) seconds 95, with the 16 degree pair drawn;
+    bound 120 (timeout 120). Two pages share 4 cores: if the
+    seat's pair is not done by 70 s the 16 pair is NOT drawn.
+    (b) the hold holds; the nights the same; he is in the
+    action laugh; the row begun between ticks 21480 and 21644.
+    (c) adds read after: ON, cheekSquint 0.25 and mouthSmile
+    0.35 a side; OFF, 0 and 0.
+    (d) AT 16 DEGREES, px over 8 of 255: 20,000 to 90,000; the
+    box inside his figure (x 450 to 1400, y 80 to 1079).
+    (e) AT THE SEAT, px over 8: 500 to 4,000; the box no
+    larger than 260 by 260 px, in the frame's right half; not
+    one px differing on Sal, Vince or the room.
+    (f) by eye: at 16 degrees the grin CAN be told (the
+    mouth's corners higher, the cheek fuller); at the seat I
+    expect not to tell it.
+  - WHAT WOULD MISS IT: he may not be in the seat's frame at
+    that tick (the made-up player's look is not read).
+  Nothing MET; no set picked or offered. No head file made.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
