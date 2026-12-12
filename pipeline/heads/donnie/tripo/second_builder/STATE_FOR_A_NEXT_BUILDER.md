@@ -2405,3 +2405,9 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   record b6437/b6729_shapes_that_stand_in_the_frames...json). FM2,
   FM3 fell. Forecasts 416 cells, 104 not held, 4 not judged. One
   page item 114.
+
+- 9:11 PM MT Dec 11: FJ read done (jawOpen's row left out, arithmetic;
+  record b6437/b6729_shapes_that_stand_in_the_frames_of_more_with_
+  jawopens_row_left_out...json). All three cells held. Forecasts 419
+  cells, 104 not held, 4 not judged. One page item 115. 9:02 PM mail
+  sent; next mail 9:32 PM.

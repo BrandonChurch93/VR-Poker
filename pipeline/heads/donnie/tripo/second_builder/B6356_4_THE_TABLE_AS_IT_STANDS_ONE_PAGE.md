@@ -1279,6 +1279,18 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 416 cells, 104 not held, 4 not judged.
 
+115. Added 9:11 PM MT: jawOpen's row left out of the scratch's sum,
+  arithmetic alone, no file made (reader 72cf6a1fd; record b6437/
+  b6729_shapes_that_stand_in_the_frames_of_more_with_jawopens_row_
+  left_out...json; scratch NOT FITTED; no draw). FJ1, FJ2, FJ3 held:
+  sum over 10 on the scratch's side 6,992,104 (12.1 in 100 fewer
+  than ecafd11e's 7,959,024); frames with 15 or more further off
+  4,774; 80 or more 126; fewer in 13,209 frames, the same 14,587,
+  more 1,330, all 1,330 with a smile or cheekSquint shape on. Read
+  against his records by content: none names the scratch. Why: NOT
+  READ. Nothing MET.
+- Tally: 419 cells, 104 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

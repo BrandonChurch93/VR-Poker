@@ -6009,3 +6009,38 @@ scratch_13409779_join_0743e0b4e.json.
   off stand above 4,494.
 - FJ3 (a GUESS): the sum over 10 on the scratch's side stands
   between 6,543,011 and 7,959,024.
+
+### Read FJ, run 9:02 to 9:09 PM MT, written 9:11 PM MT
+
+MEASURED by shapes_that_stand_in_the_frames_where_the_second_file_
+reads_more_over_10_over_every_frame.py (72cf6a1fd), film ecafd11e
+against scratch 13409779, NOT FITTED, jawOpen's row left out of the
+scratch's sum by arithmetic alone (no file made), join 0743e0b4e;
+record b6437/b6729_shapes_that_stand_in_the_frames_of_more_with_
+jawopens_row_left_out_of_the_scratchs_sum_film_ecafd11e_against_
+scratch_13409779_join_0743e0b4e.json. Heads read back after the run:
+ecafd11e, 0ede6f9a, scratch 13409779. No draw; nothing made.
+
+- FJ1 HELD (a CHECK): 29,126 frames move the box; sum over 10 on
+  ecafd11e 7,959,024.
+- FJ2 HELD (a GUESS): frames with 15 or more further off 4,774
+  (with jawOpen's row in: 4,494). 50 or more 412; 80 or more 126;
+  most in a frame 108; 1 or more 8,544.
+- FJ3 HELD (a GUESS): sum over 10 on the scratch's side 6,992,104
+  (12.1 in 100 fewer than ecafd11e's).
+- Also in the record: fewer in 13,209 frames, the same in 14,587,
+  more in 1,330. All 1,330 hold a smile or cheekSquint shape on (902
+  with a viseme on, 428 with none); 39 of them hold 15 or more
+  further off; the count is over by 10,174 points summed.
+- By a line of my own on my records, NOT a committed reader: fewer
+  points over 10 than ecafd11e, summed over the frames: all nine
+  rows 1,416,013 (record b6635_off_by_point_film_ecafd11e_against_
+  scratch_13409779...json); jawOpen's row alone 414,308 (record
+  b6704_off_by_point_with_the_smile_and_cheeksquint_rows_left_out
+  ...json); the smile and cheekSquint rows alone 966,920 (this
+  record); those two summed 1,381,228, under the nine rows' by
+  34,785.
+- Read against his records by content (rg of "13409779" and "b6609"
+  under pipeline/heads/donnie outside second_builder, 9:01 PM: 0
+  files): none names the scratch. Why: NOT READ; no cause supposed.
+- Tally: 419 cells, 104 not held, 4 not judged.
