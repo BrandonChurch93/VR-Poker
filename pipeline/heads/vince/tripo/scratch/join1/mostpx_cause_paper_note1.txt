@@ -1,0 +1,22 @@
+mostpx_cause_paper_note1.txt -- a dated note beside mostpx_cause_paper.txt (898d5d84); the paper itself is not written again.
+Written Dec 12 after the clock read 9:16:51 AM MT by Vince's head's second builder. Every number below was read in a pushed print.
+
+The paper named four things that differ between row 665 as I sum it and the page: (a) the ring's radius, (b) the 12 places' angles,
+(c) the eye's place in the head's frame, (d) the middle line. It left open which of them moves each of the three cells.
+
+(a) READ, ring105_sum.print.txt (5dbeccd5), one run at 9:11:50 AM, no draw. With the ring at 1.05 mm in place of the file's 1.80 mm,
+    the row's angles and the row's eye, my sums give the page's counts in all 22 cells (placed 0,0,0,3,10,13,13,13,13,13,13; scratch
+    13 eleven times); the three cells: placed own03 3, placed own04 10, scratch own00 13. At 1.80 mm the same tool gives my earlier
+    sums in 22 of 22. So the radius alone accounts for the three cells. Compared: counts. Not compared: each place's flag.
+
+(c) READ, mostm_table.print.txt (41652510) and mostm_px.jsonl (dd16edb2), one start at 9:14:10 AM: rough, the placed file, the
+    seat, 4 stills (each the same bytes as the second start's still of the same name). The head mesh's matrix is one in all 4 reads.
+    The page's camera in the head mesh's own frame: (-0.042103, -0.068287, 1.124147) m, 1.1270 m from its origin. The row's eye:
+    (-0.033391, -0.098559, 1.145566) m, 1.1503 m. Apart 0.0381 m; 1.517 degrees at the head's origin; the ups 1.044 degrees apart.
+    My forecast lines M3 and M4 of mostm_words.txt FELL. So (c) is a difference between the row and the page at the stills' tick.
+    Taken with (a): it moves none of the 22 counts. Why the head stands 0.023 m nearer than the row's eye says: NOT READ.
+
+(b) and (d): NOT READ singly. With (a) alone giving the 22 counts they are not needed to account for the three cells; that is not a
+    reading that they are nothing.
+
+What stays: rows 665 and 719 NOT MET as worded; no row reworded; nothing placed, offered or laid; no file of record changed.
