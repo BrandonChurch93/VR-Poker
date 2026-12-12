@@ -5027,3 +5027,25 @@ count of a FITTED film head; "his base is the join's own film head"
 above says more than the files do: his three numbers fit either. The
 scratch 13409779 as I made it is NOT FITTED and reads 15,756. Whether
 he fitted it, and by what step, is UNKNOWN to me.
+
+### Forecast WS1 to WS5, written 7:21 PM MT Dec 11, before the run
+
+The read: where the further-off points lie, by point, over every
+frame of Donnie's 170 line files (the join's tree 0743e0b4e), film
+ecafd11e, A SUM IN MEMORY, no head file made: rows none (A) against a
+row on every shape (B). New reader of mine, not tried:
+`where_the_further_off_points_lie_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files.py`.
+The same two ends. TIER film, NOT FITTED. Not a draw. Calls nothing
+MET. Read against his records: the search of the WL forecast above
+stands (28 records name a line's file; none of his found reads the
+shaded normal at a frame, holds a sum, or keeps a tally by point).
+
+- WS1: 29,126 frames move the box; point-frames over 10 degrees off:
+  A 7,959,024, B 1,998,153 (my ES record's sums).
+- WS2: of the point-frames further off on B by over 10 degrees, over
+  90 in 100 lie in the two ends.
+- WS3: half of them are held by under 40 points.
+- WS4: the 20 points with the most all lie at |x| 33 to 40 mm, y -94
+  to -88 mm.
+- WS5: point-frames over 90 degrees off on B: under 300,000 (A reads
+  381,772 by the WL record).
