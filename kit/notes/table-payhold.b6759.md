@@ -4098,3 +4098,48 @@ shortest way to its tick), with seed 10's ante at 10,745 read in the same print 
 then seed 4's deal. 6 starts for the first, by the list above.
 NOT A PICK OF MINE: anything on fe5aba7b's standing. It is scratch; bar 9 by its letter and the ruling on it are
 the lead's.
+
+### 45.53 (after 45.52): READ BY CODE AND BY SUM, no start: what each tree draws the 12 things by, and a finding by the way
+WHY: 45.52 could not say what the 12 stamps change as drawn. This reads the code of 0743e0b4 and fe5aba7b (their
+diff under src is 4 lines of src/scenes/table/handsteps.ts; src/scenes/table/onmove.ts, src/scenes/sal/built/
+handsteps.ts and src/scenes/sal/built/record.seated.film.json are the same blobs on both, MEASURED by git rev-parse)
+and reckons Sal's giver's ticks from the record's keys. No start, no build. Tool: kit/notes/b7207/tools/
+cutcount.py.txt (sha256 763c16cb...); print: kit/notes/b7207/facts/cutcount.out.txt.
+BY CODE (read, not run):
+- 0743e0b4: each of the 12 is stamped on its first tick with "puff his cigar" or "idle". Sal's giver answers null
+  for those (their clip is an idle one, not a tracked one); the stamp was written on `first`, so `aloneSteps` is
+  null too; `stepsOnMove` is null and the thing is drawn where the world has it from `first` on, with no hand's
+  steps. The same road as seed 21's three cards (MEASURED Dec 11: "no giver's steps").
+- fe5aba7b: the stamp waits 3 ticks (the thing stands where it lay), is written with the kind's own action, and the
+  giver answers; the thing stands till the touch, rides his hold, and goes at the let go or at the cut.
+BY SUM (the giver's rule and the record's keys; clips by `playedFor`), fe5aba7b, the list read:
+| seed | things | clip | touch | let go | the stamp's cut |
+| 4 | card.4, card.35, card.14 | deal-the-draw.1 | 51,664 | 51,704; 51,732; 51,764 | 51,724 |
+| 10 | stack.Sal.9 | push-a-bet.3 | 10,768 | 10,796 | 10,800 |
+| 10 | card.38, .46, .7, .8, .49 | fold.2 | 23,656 | 23,684 | 23,688 |
+| 16 | card.34, card.24, card.20 | deal-the-draw.1 | 132,268 | 132,308; 132,336; 132,368 | 132,328 |
+The stack's row is the giver's alone; a stack's touch can be named by its man's scene as well, NOT READ here.
+SECOND ROAD for the reckoning: seed 21 on fe5aba7b, the list not read. By sum: touch 7,376; let go 7,416, 7,444,
+7,476. My print of Dec 11 (zz_s21men.men.onfe5aba7b.log) has "steps touch 7376 letGo 7416", "letGo 7444",
+"letGo 7476" for card.6, card.17, card.47. Equal, 4 of 4 numbers.
+WHAT IT DOES NOT SAY: where a thing is drawn on any tick of the 4 moves, or from which tick the two trees differ.
+On seed 21 the first step of card.6 is on tick 7,385 on both trees (32 ticks after `first`). NOT READ for the 12.
+A FINDING BY THE WAY (BY SUM over BY FILE; not a red of any check of record; whether it is a fault is the lead's):
+on both trees, Sal's dealt and folded cards whose let go by his giver comes after his action ends are cut: by the
+reader (`placeOnMove`) such a card goes alone from his hold on the tick of the cut. Counts, night.first, seeds 1
+to 24, the list read, 0743e0b4 (fe5aba7b in brackets where it differs):
+- "deal the draw": 1,665 of 2,669 cards (1,669 of 2,675), the cut up to 40 ticks before the let go;
+- "dealer draws": 536 of 903, up to 40 ticks;
+- "fold": 240 of 675 (240 of 680), up to 20 ticks;
+- "deal" (the first deal): 0 of 8,200.
+His "deal the draw" and "dealer draws" last 80 ticks on every stamp of the dump (2,669 and 903) and the clip lets
+the 2nd and 3rd card go 88 and 120 ticks in; so every card after the first is cut (875 + 790 and 272 + 264; of the
+first cards 0 of 1,004 and 0 of 367), and the 2nd and 3rd of one draw go on the same tick. His "fold" lasts 36 or
+48 ticks; fold.1 lets go 56 ticks in (195 of 195 cut), fold.2 and fold.3 44 ticks in (20 and 25 cut, the 36s).
+BY FILE, one case: seed 21 on fe5aba7b (Dec 11 print, rough): card.17 and card.47 ride his hold to tick 7,436,
+both "goes" from 7,437 with cutAt 7,436, first steps 48.7 and 48.3 mm, from (54.1, 813.6, -560.6) and
+(54.1, 818.4, -560.6) mm; their let go by the giver is 7,444 and 7,476.
+For stacks (ante, bet, call) the tool prints counts too; I do not carry them: the men's scene can name a stack's
+touch, let go and cut, and my sum does not read that.
+NOT READ: the seat's px for any of it; whether Sal's drawn hand is still at the cards on the tick of the cut.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.

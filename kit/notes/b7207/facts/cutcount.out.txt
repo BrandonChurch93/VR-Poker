@@ -1,0 +1,82 @@
+dump.night.list.on0743e0b4.jsonl
+ steps by sum ('ante', 'ante') things 395 cut before the let-go 124 most (16, 1, 'stack.Donnie.14', 8138, 8140, 8192, ('sal.action.push-a-bet.2', 8160, 8208))
+ steps by sum ('bet', 'push a bet') things 84 cut before the let-go 33 most (16, 1, 'stack.Vince.14', 21542, 21544, 21596, ('sal.action.push-a-bet.2', 21564, 21612))
+ steps by sum ('call', 'call') things 724 cut before the let-go 245 most (4, 1, 'stack.Donnie.12', 26384, 26384, 26436, ('sal.action.call.3', 26404, 26440))
+ steps by sum ('call', 'match the keys') things 50 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal') things 8200 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 2669 cut before the let-go 1665 most (40, 1, 'card.7', 6045, 6048, 6128, ('sal.action.deal-the-draw.1', 6068, 6168))
+ steps by sum ('deal', 'dealer draws') things 903 cut before the let-go 536 most (40, 1, 'card.17', 6408, 6408, 6488, ('sal.action.deal-the-draw.1', 6428, 6528))
+ steps by sum ('fold', 'fold') things 675 cut before the let-go 240 most (20, 19, 'card.8', 18177, 18180, 18216, ('sal.action.fold.1', 18196, 18236))
+ steps by sum ('raise', 'raise') things 536 cut before the let-go 0 most None
+ no steps by sum ('ante', 'puff his cigar') 1
+ no steps by sum ('ante', 'top up') 4
+ no steps by sum ('call', 'top up') 22
+ no steps by sum ('deal', 'puff his cigar') 6
+ no steps by sum ('fold', 'idle') 5
+ no steps by sum ('raise', 'top up') 22
+dump.night.list.onfe5aba7b.jsonl
+ steps by sum ('ante', 'ante') things 396 cut before the let-go 124 most (16, 1, 'stack.Donnie.14', 8138, 8140, 8192, ('sal.action.push-a-bet.2', 8160, 8208))
+ steps by sum ('bet', 'push a bet') things 84 cut before the let-go 33 most (16, 1, 'stack.Vince.14', 21542, 21544, 21596, ('sal.action.push-a-bet.2', 21564, 21612))
+ steps by sum ('call', 'call') things 724 cut before the let-go 245 most (4, 1, 'stack.Donnie.12', 26384, 26384, 26436, ('sal.action.call.3', 26404, 26440))
+ steps by sum ('call', 'match the keys') things 50 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal') things 8200 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 2675 cut before the let-go 1669 most (40, 1, 'card.7', 6045, 6048, 6128, ('sal.action.deal-the-draw.1', 6068, 6168))
+ steps by sum ('deal', 'dealer draws') things 903 cut before the let-go 536 most (40, 1, 'card.17', 6408, 6408, 6488, ('sal.action.deal-the-draw.1', 6428, 6528))
+ steps by sum ('fold', 'fold') things 680 cut before the let-go 240 most (20, 19, 'card.8', 18177, 18180, 18216, ('sal.action.fold.1', 18196, 18236))
+ steps by sum ('raise', 'raise') things 536 cut before the let-go 0 most None
+ no steps by sum ('ante', 'top up') 4
+ no steps by sum ('call', 'top up') 22
+ no steps by sum ('raise', 'top up') 22
+dump.hand.nolist.on0743e0b4.jsonl
+ steps by sum ('ante', 'ante') things 28 cut before the let-go 10 most (16, 1, 'stack.Donnie.14', 7919, 7920, 7972, ('sal.action.push-a-bet.2', 7940, 7988))
+ steps by sum ('bet', 'push a bet') things 1 cut before the let-go 0 most None
+ steps by sum ('call', 'call') things 29 cut before the let-go 6 most (4, 1, 'stack.Sal.10', 6760, 6760, 6812, ('sal.action.call.3', 6780, 6816))
+ steps by sum ('deal', 'deal') things 500 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 139 cut before the let-go 86 most (40, 1, 'card.7', 5903, 5904, 5984, ('sal.action.deal-the-draw.1', 5924, 6024))
+ steps by sum ('deal', 'dealer draws') things 51 cut before the let-go 30 most (40, 1, 'card.17', 6266, 6268, 6348, ('sal.action.deal-the-draw.1', 6288, 6388))
+ steps by sum ('fold', 'fold') things 20 cut before the let-go 5 most (20, 15, 'card.17', 8260, 8260, 8296, ('sal.action.fold.1', 8276, 8316))
+ steps by sum ('raise', 'raise') things 28 cut before the let-go 0 most None
+ no steps by sum ('deal', 'puff his cigar') 3
+dump.hand.nolist.onfe5aba7b.jsonl
+ steps by sum ('ante', 'ante') things 28 cut before the let-go 10 most (16, 1, 'stack.Donnie.14', 7919, 7920, 7972, ('sal.action.push-a-bet.2', 7940, 7988))
+ steps by sum ('bet', 'push a bet') things 1 cut before the let-go 0 most None
+ steps by sum ('call', 'call') things 29 cut before the let-go 6 most (4, 1, 'stack.Sal.10', 6760, 6760, 6812, ('sal.action.call.3', 6780, 6816))
+ steps by sum ('deal', 'deal') things 500 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 142 cut before the let-go 88 most (40, 1, 'card.7', 5903, 5904, 5984, ('sal.action.deal-the-draw.1', 5924, 6024))
+ steps by sum ('deal', 'dealer draws') things 51 cut before the let-go 30 most (40, 1, 'card.17', 6266, 6268, 6348, ('sal.action.deal-the-draw.1', 6288, 6388))
+ steps by sum ('fold', 'fold') things 20 cut before the let-go 5 most (20, 15, 'card.17', 8260, 8260, 8296, ('sal.action.fold.1', 8276, 8316))
+ steps by sum ('raise', 'raise') things 28 cut before the let-go 0 most None
+dump.hand.list.on0743e0b4.jsonl
+ steps by sum ('ante', 'ante') things 26 cut before the let-go 8 most (16, 2, 'stack.Sal.14', 3569, 3572, 3624, ('sal.action.push-a-bet.2', 3592, 3640))
+ steps by sum ('bet', 'push a bet') things 1 cut before the let-go 0 most None
+ steps by sum ('call', 'call') things 29 cut before the let-go 3 most (4, 2, 'stack.Sal.12', 5760, 5760, 5812, ('sal.action.call.3', 5780, 5816))
+ steps by sum ('deal', 'deal') things 480 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 142 cut before the let-go 88 most (40, 1, 'card.7', 6154, 6156, 6236, ('sal.action.deal-the-draw.1', 6176, 6276))
+ steps by sum ('deal', 'dealer draws') things 51 cut before the let-go 30 most (40, 1, 'card.17', 6517, 6520, 6600, ('sal.action.deal-the-draw.1', 6540, 6640))
+ steps by sum ('fold', 'fold') things 20 cut before the let-go 5 most (8, 15, 'card.17', 8629, 8632, 8668, ('sal.action.fold.2', 8648, 8676))
+ steps by sum ('raise', 'raise') things 28 cut before the let-go 0 most None
+dump.night.nolist.on0743e0b4.jsonl
+ steps by sum ('ante', 'ante') things 394 cut before the let-go 127 most (16, 1, 'stack.You.14', 16314, 16316, 16368, ('sal.action.push-a-bet.2', 16336, 16384))
+ steps by sum ('bet', 'push a bet') things 84 cut before the let-go 30 most (16, 1, 'stack.Donnie.13', 18667, 18668, 18720, ('sal.action.push-a-bet.2', 18688, 18736))
+ steps by sum ('call', 'call') things 723 cut before the let-go 236 most (4, 1, 'stack.Sal.10', 6539, 6540, 6592, ('sal.action.call.3', 6560, 6596))
+ steps by sum ('call', 'match the keys') things 50 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal') things 8200 cut before the let-go 0 most None
+ steps by sum ('deal', 'deal the draw') things 2652 cut before the let-go 1655 most (40, 1, 'card.7', 5682, 5684, 5764, ('sal.action.deal-the-draw.1', 5704, 5804))
+ steps by sum ('deal', 'dealer draws') things 903 cut before the let-go 536 most (40, 1, 'card.17', 6045, 6048, 6128, ('sal.action.deal-the-draw.1', 6068, 6168))
+ steps by sum ('fold', 'fold') things 680 cut before the let-go 270 most (20, 19, 'card.4', 56546, 56548, 56584, ('sal.action.fold.1', 56564, 56604))
+ steps by sum ('raise', 'raise') things 536 cut before the let-go 0 most None
+ no steps by sum ('ante', 'idle') 1
+ no steps by sum ('ante', 'puff his cigar') 1
+ no steps by sum ('ante', 'sip') 1
+ no steps by sum ('ante', 'top up') 3
+ no steps by sum ('call', 'idle') 1
+ no steps by sum ('call', 'top up') 22
+ no steps by sum ('deal', 'idle') 15
+ no steps by sum ('deal', 'lean back') 1
+ no steps by sum ('deal', 'lean in') 3
+ no steps by sum ('deal', 'puff his cigar') 1
+ no steps by sum ('deal', 'square the deck') 3
+ no steps by sum ('raise', 'top up') 22
+0776ff479c2b76f419a0ec08cf2428f7c4a959d07a6525ed7e382b38f7511b3e  /dev/shm/b6484/dump.night.list.on0743e0b4.jsonl
+aa156b1319f1d6a1ce0f0d501fd7c83f41365660c60eb427dd24fec8323088c9  /dev/shm/b6484/dump.night.list.onfe5aba7b.jsonl
+80d476dd1b215377549a5a3feb89ef286b243c7decdd6e7fb13e9a891d37bd9b  /dev/shm/sal.record.json
