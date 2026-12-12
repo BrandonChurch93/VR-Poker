@@ -1,0 +1,12 @@
+== stage move
+root free MB 574, /dev/shm free MB 1981, clock 6:57:14 AM
+objects in the pack: 91140
+7d667c7fd94cbce3  .git/objects/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.pack
+24fce1d016c56c62  .git/objects/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.idx
+3b71a96828c34279  .git/objects/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.rev
+7d667c7fd94cbce3 24fce1d016c56c62 3b71a96828c34279
+2552992 pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.idx
+1463398625 pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.pack
+364612 pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.rev
+0
+root free MB 1973, /dev/shm free MB 579, clock 6:57:30 AM
