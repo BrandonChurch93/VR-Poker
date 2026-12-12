@@ -31,7 +31,7 @@ columns of 0.5 mm; start and end as shares of the opening's width from its -x en
 | 0.80 | film seat | 144, 72.0 mm | 44 | 0.306 | 0.514 | 0.819 | 13.0 mm |
 
 - At 1.0 (the record's weight) the built row is 1.28 to 1.47 times F1's share of the opening, and it starts at 0.21 to 0.23 of the
-  opening where F1's starts at 0.494: it runs toward the -x side 17 to 18 mm farther than F1's place would have it. Its middle
+  opening where F1's starts at 0.494: it runs toward the -x side 18 to 20 mm farther than F1's place would have it. Its middle
   is at 0.51 to 0.53; F1's at 0.69.
 - At 0.80 the built row is 0.68 to 0.82 of F1's share. The film's then starts at 0.51 to 0.52 and ends at 0.82, near F1's 0.494
   to 0.886; the rough's starts at 0.33 to 0.35.
@@ -71,9 +71,9 @@ Left out of the lead's list, and said plainly:
 
 My pick, one thing: item 2, by file only, no page, no weight over 1. On paper first, then one by-file read if the lead says so:
 the shape's move as it stands, played at 0.80 and at 1.0, with the row's seen start held to F1's place (0.494 of the opening;
-that is about 17 to 18 mm of the row at the -x side not raised), and its numbers beside F1's 0.392 width and 0.278 to 0.312
+that is about 18 to 20 mm of the row at the -x side not raised), and its numbers beside F1's 0.392 width and 0.278 to 0.312
 height. Forecast if read: film at 0.80 is already near F1's place (0.51 to 0.82) and under F1's width (0.285 to 0.306) and
-height (0.180 to 0.201); rough at 1.0 would fall from 0.575 to about 0.33 of the opening. A make is NOT asked by me.
+height (0.180 to 0.201); rough at 1.0 would fall from 0.575 to about 0.32 of the opening. A make is NOT asked by me.
 Both readers could not tell the sides apart at the sheet's own size; by b6320 the row is 3 px tall from the seat at weight 1.
 So by the seat's measure none of the six is large, and none needs a start.
 
@@ -82,6 +82,7 @@ So by the seat's measure none of the six is large, and none needs a start.
 - Hand reads before the words (said in them).
 - B7209 (2) said "from b7186's pushed prints"; I made a new by-file read with a tool, under the ruling's last lines. Said here
   so the lead can strike it if that was not meant: the prints alone give NOT READ.
+- This paper's first push (eea54bedf) read "17 to 18 mm" and "about 0.33"; by the table they are 18 to 20 mm and about 0.32. Set right in the next commit.
 - The item list in (4) is from my papers of b6320, b6374, b6697, b7035, b7039, b7113, b7152 to b7194; README is not re-read.
 
 ## Standing
