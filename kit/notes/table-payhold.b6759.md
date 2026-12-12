@@ -434,3 +434,94 @@ Section 20, two lines more (BY FILE and by older prints; no run):
     seat, stacks, kind and since in `things.waitingPay` (src/scenes/table/index.ts lines 104 and 105 on
     993a2475). So nothing new is drawn while it waits; what tests/table.twonights reads when it is pushed is
     still NOT READ.
+
+## 21. B6821: R1's table side, by file and by the kept takes (no run, no build, no src line)
+
+The men's builder's paper read: scratch/men_builder/b6036/PAPER.B6802.md, last changed by aa5e1ef5 (the
+branch's tip when I fetched it: 75504ab42bf0e270e839ba17151b1105cd6e7e63). Nothing else of his was read.
+
+### 21.1 What the table knows on the tick it holds a payment (BY FILE)
+- Which stacks: NOT under the trial's rule as it stands. `pushToPot` (money.ts line 149) picks at the push:
+  those at rest as drawn first, then the highest, then by id. Which are at rest then hangs on the tick his
+  paying action begins, and that tick is the men's system's. It can be said at the hold only if the pick is
+  made at the hold: his stacks at rest then, the highest first, then the top-up's in the order sent.
+- Where across the felt: yes. `bringStacks` (money.ts line 118) starts each top-up stack on a path on the
+  top-up's tick, and `startPath` (cards.ts lines 153, 154) writes its end on the stack as `toX`, `toZ`, with
+  its pile.
+- When it will lie there: yes. `pathT0 + pathFly + pathSlide` is on the stack; the n-th starts 1 + 4 n ticks
+  after the top-up.
+- How high: by a sum only. The end height is read at the landing from what lies under (cards.ts lines 197
+  to 208). The sum: the pile's rest height plus one stack's height (6 mm) for each stack that will lie under
+  it. It holds while no stack under it is taken or moved before it lands.
+
+### 21.2 The same on one kept case (MEASURED on the takes of section 16, tool dbe7ea21, seed 1987, Donnie's call)
+- At the hold (tick 38,868) Donnie has three stacks at rest: stack.Donnie.16 (pile 1, y 0.743),
+  stack.Donnie.17 (pile 0, y 0.743), stack.Donnie.19 (pile 0, y 0.749). The payment is 4. The top-up is 20
+  stacks, stack.Donnie.20 to .39; each carries toX, toZ, its pile and pathT0 38,869 + 4 n, 13 + 17 ticks.
+- stack.Donnie.20 (the top-up's first) is on its path in the take of 38,896 and at rest in the take of
+  38,900: its place is its toX, toZ to the last bit (0.0000 mm across the felt) and y 0.749, the sum's
+  (0.743 + 0.006, on stack.Donnie.16). Its landing tick by the sum is 38,899.
+- The push is on 38,900 and takes 19, 20, 16, 17 (mvNth 0, 1, 2, 3). Each one's stamped place (mvFx, mvFy,
+  mvFz) is its toX, toZ and its height above, to the last bit. 19 and 20 are both at 0.749 to the last bit;
+  the id parts them.
+- So on this case a mark made at the hold by the rule of 21.1 would name the four that went, and its places
+  would be the stamp's places with 0.0000 mm between them. One case; no other was read.
+- Where the sum falls, on the same takes: stack.Donnie.21 is on its way to y 0.755 in the take of 38,896 (on
+  17 and 19) and lies at y 0.743 in the take of 38,904, because the payment took 17 and 19 from under it on
+  38,900. It is not a stack of the payment.
+- stack.Donnie.20 carries the top-up's own stamp through 38,900 (mvKind "top_up", mvSince 38,868, mvCut
+  38,892). A thing carries one stamp. So the mark cannot be written in the stamp's own keys on a top-up's
+  stack: it needs names of its own, and the men's line 724 would read those names.
+
+### 21.3 What it would cost in lines of mine (an estimate BY FILE; nothing written)
+- src/scenes/table/index.ts: `holdPay` picks and marks (about 20 to 25 lines); `payWaiting`'s ready test and
+  the two `pushToPot` calls take the marked ones (about 4 lines changed); the mark is taken off at the push
+  (about 3 lines).
+- src/scenes/table/money.ts: 0 to 2 lines (the order at the push kept as the mark's).
+- src/scenes/table/handsteps.ts: 0 lines if the mark has names of its own. If it were the stamp's keys, four
+  readers of mine would misread it: `stampMen` would write the action he is doing on the next step ("top
+  up"), `waitingForHisAction` and `drawnOnMove` would draw the stack where the mark says before it lies there,
+  and `toppingUp` reads the top-up's stamp on the same stack.
+- src/core/world.ts: 0 lines (the mark rides on the things' data).
+- About 30 lines of src/scenes/table in all. `new WeakMap` stays 4. No import from src/shop.
+
+### 21.4 Which rows of mine would read it (BY FILE)
+- tests/table.payhold.test.ts (the trial's own row: none made at his hand, none stamped by "top up", none
+  stamped before its action began).
+- The five that ran on the trial: tests/table.handsteps, table.touchtick, table.touchlate, table.turnshort,
+  table.twonights. And tests/table.steady-alloc and the bit-for-bit row of tests/table.tier-and-engine.
+- My tool's count (436 of 436 by steps on the trial) would have to be read again: the pick changes.
+- A new row would be owed: the mark's place against the stamp's place at the push, in mm, on seeds 2 and 1987.
+
+### 21.5 What goes wrong if the place said early is off
+- If the push writes the stamp from where the stack lies then (as `stampMove` does today, handsteps.ts lines
+  354 to 356), the way's end moves by the offset on the stamp's tick, and the wrist steps that far on that
+  tick on top of its paced step.
+- If the push keeps the mark's place, the wrist does not step but the hand is at the said place and the
+  stack is the offset away from it.
+- The offset on the one case read is 0.0000 mm. It is not small where the payment is pushed before its
+  stacks rest: `payNow` pushes at once when the game says something that reads the pot or his money, and
+  `payWaiting` pushes after 30 puppet steps whatever lies. There a marked stack can be in the air, and the
+  offset is up to its whole way from his hand (0.497, 0.94, 0 for Donnie) to its pile.
+- It is also off where a stack under a marked one is taken or moved between the hold and the push (the case
+  of stack.Donnie.21 above, 12 mm in height, had it been marked).
+
+### 21.6 R1 against R2, my view in three lines
+1. R1's table side can be said and is small, and on the one case read its places are the stamp's to the last
+   bit; but it changes which stacks go whenever his action begins after more than the payment's count have
+   landed, so the trial's own reads must be made again.
+2. R1 does not cover a payment pushed before its stacks rest or a pile touched between hold and push; there
+   the way's end still moves on one tick, and only a rule of R2's kind (pace anew from where the wrist is)
+   keeps the wrist from stepping.
+3. So I rank R1 first, weakly, for the plain case, and I would not call it whole without R2's rule behind
+   it; if only one is built, R2 alone covers every case, at the price of a later touch. Not built; not read
+   in mm.
+
+### 21.7 B6821 (2): the two longest steps
+My prints do NOT hold the wrist's place on either tick. They hold the step's length and its tick only:
+195.2 mm at seed 2 tick 47,421 (Donnie, "call") and 116.4 mm at seed 3 tick 28,656 (Vince, "ante"), from
+the men's row's own print. By my tool on seed 2: Donnie's "call" is since 47,408; stack.Donnie.20 and .21
+are stamped first on 47,420 and known on 47,420; the stated touch is 12 ticks after the action's start,
+which is the stamp's own tick; the longest step is printed for the tick after it. On seed 3 the stamp's
+tick is NOT READ. The world's own `handR` in my takes is the stand-in's hand, not the drawn wrist the row
+reads, and the takes are of seed 1987 only. The jump by its parts: NOT READ.
