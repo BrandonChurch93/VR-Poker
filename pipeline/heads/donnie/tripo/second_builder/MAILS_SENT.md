@@ -425,3 +425,16 @@ E1.08 frame 19 (b6437/b6776_e1_08_frame_19...json): 40 points further off, 24 on
 Why: NOT READ. Nothing MET. One page items 128 to 133.
 Next: by file, which shapes stand where the frown pair's rows read more. Mail 11:08 PM.
 SENT 10:41 PM MT Dec 11 (the words above, 144 by wc -w).
+
+## Mail of 11:05 PM MT Dec 11 (144 words; NOT YET SENT)
+
+Clock 11:05 PM MT. Disk / 3037 MB. Tip a17b06345. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 109 of 465; 4 not judged. None new.
+Found by sum on paper, read against his records; film ecafd11e NOT FITTED; rows given in memory; 29,126 frames; points over 10 summed, further-off point-frames, frames of 15+ (b6437/b6776_by_sum_every_frame...json, two records):
+No rows: 7,959,024.
+The scratch's nine: 6,543,011; 147,399; 4,494.
+The nine and the frown pair: 6,516,355; 334,404; 6,706.
+A row on every shape: 1,998,153; 351,693; 6,241.
+Where the frown pair's rows add 15+ further off (2,311 frames, b6437/b6776_shapes_that_stand_where...json) the smile pair stands in 0.4 in 100.
+So found line (b) does not say more rows would take them away. Why: NOT READ. Nothing MET. One page items 134 to 136.
+Next, running: how many fall on the 46 low-triangle points. Mail 11:31 PM.
