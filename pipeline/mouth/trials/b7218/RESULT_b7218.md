@@ -42,7 +42,7 @@ MEASURED. Over the opening | the record's way width | the record's way greatest 
 | 0.80 | film seat | 0.306 | 0.303 (44 of 145) | 0.77 | 0.312 | 0.201 | 0.517 | 0.821 | 13.0 mm |
 
 - Held to F1's start, the built row is UNDER F1's width in all eight: 0.78 to 0.84 of it at 1.0, 0.60 to 0.77 at 0.80. Its seen end
-  stands at 0.80 to 0.83 of the opening where F1's runs to 0.886: 4 to 5 mm short of F1's end, 12 to 14 mm short of the +x end.
+  stands at 0.80 to 0.83 of the opening where F1's runs to 0.886: 4.2 to 5.6 mm short of F1's end at 1.0 (4.7 to 6.7 mm at 0.80), 12 to 14 mm short of the +x end.
 - The greatest height is not touched by the hold: its column stands at x +17.75 mm in all sixteen reads, inside the held part.
   So at 1.0: rough 0.207 and 0.226 (under F1's 0.278), film 0.261 (under) and 0.285 (inside F1's 0.278 to 0.312). At 0.80 all
   four are under F1's by 0.077 or more.
@@ -63,7 +63,7 @@ The letter and its source, at the game's tip 0743e0b4:
 
 F1's own share against the letter, by my read (b7194, b7209):
 - greatest: 0.278 to 0.312, INSIDE 0.25 to 0.40. The bar the 2 rows fail does not ask more than F1 shows; its low end is under
-  F1's. The rough at 1.0 stands under the bar and under F1's by 0.05 to 0.10.
+  F1's. The rough at 1.0 stands under the bar and under F1's by 0.052 to 0.105.
 - width: 0.392 to under 0.531 against 0.50 to 0.70: at or under the bar's low end; the top is over F1's in any case.
 - the letter's "wide thin strip ... under the upper row": by my read F1's strip is 69 px, 0.392 of the opening, from 0.494 to
   0.886, at the cigar's side; by both readers' eye a thin sliver and no row.
@@ -86,6 +86,8 @@ Items 1, 3, 4, 5: LEFT. Item 6 (N2, N3, C6): CLOSED unread, not met. (D7) NOT ME
 
 - Hand reads before the words (said in them).
 - I wrote "unchanged" for the film at 0.80 as exact numbers; the joined opening is a column wider and they moved by up to 0.003.
+- This paper's first push (4424f96b7) read "4 to 5 mm short of F1's end" and "0.05 to 0.10"; by the table they are 4.2 to 5.6 mm at 1.0
+  (4.7 to 6.7 mm at 0.80) and 0.052 to 0.105. Set right in the next commit.
 - The "one piece at the lower edge" in (2) is reckoned from read_3's print (3 kept; the upper row's gap), not counted by a tool.
 
 ## Standing
