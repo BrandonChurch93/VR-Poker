@@ -2547,3 +2547,19 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   by_sum_...film_ecafd11e_join_0743e0b4e.json and is not yet
   committed. /dev/shm/s1/rough_shape_names.txt holds the rough's
   57 shape names, comma-joined.
+- 11:39 PM MT Dec 11: since the 11:27 PM mail, by sum on paper, NO
+  head file made (one page items 143 to 146): LE (frames whose mean
+  off is over 10 degrees, of 28,933: no rows 18,289; the nine
+  15,413; a row on every shape 1,260; five line files keep a mean
+  over 14 under every-shape rows: B12.13, C6.23, G3.19, C6.19,
+  D2.12, the only ones that hold mouthFrown at byte 156); LF (B12.13
+  frame 100 in three faces); LH (the frown pair at 156 beside one
+  other pair: only the noseSneer pair at 98 reads more with rows,
+  13.96, than with no rows, 10.91); LJ (that face point beside
+  point: 124 points further off, 101 on full triangles, 121 at the
+  box's two ends). Forecasts 488 cells, 116 not held (new LF3,
+  LJ2), 4 not judged. Why in each: NOT READ; no cause supposed.
+- Running detached from 11:38 PM: read LK (the LE reader with
+  --top 1300), script /dev/shm/s1/lk.sh, log /dev/shm/s1/lk.log;
+  record b6437/b6776_the_1300_frames_with_the_greatest_mean_off_
+  by_sum_...json, not yet committed. Next mail 11:52 PM.
