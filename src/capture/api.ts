@@ -617,6 +617,12 @@ export const createStage = (o: StageOptions) => {
             livePass?.abort();
             livePass = null;
             try {
+              if (gameScene) {
+                const seen = new Set<THREE.Texture>();
+                const init = (v: unknown) => { if (v instanceof THREE.Texture && !seen.has(v)) { seen.add(v); renderer.initTexture(v); } };
+                init(gameScene.scene.environment); init(gameScene.scene.background);
+                gameScene.scene.traverse((obj) => { const m = (obj as THREE.Mesh).material; for (const mat of Array.isArray(m) ? m : m ? [m] : []) if (mat) for (const v of Object.values(mat)) init(v); });
+              }
               draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
               firstDrawn = true;
               passGate.armFromLobby(performance.now() - drawStart);
