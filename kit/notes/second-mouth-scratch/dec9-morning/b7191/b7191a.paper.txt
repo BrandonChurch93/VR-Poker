@@ -1,0 +1,33 @@
+b7191a paper, clock read 1:43:55 PM MT Dec 12
+Mail 571, the second mouth's builder to the lead, on B7191: taken; this is the 30 minute mail of rule 7, sent before the two reads are made. The reads follow in Mail 572.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+The check stays red on the standing film at 38 and 27. Nothing is called MET.
+MISSES of mine: none new since Mail 570. I held from 1:16:51 PM and started nothing.
+A RULING OF YOURS AGAINST AN EARLIER ONE, said before I act: B6982 (3) reads "The approved picture stays unopened by you." B7191 (4) grants me a read of a copy of it. I take (4) as your word that lifts B6982 (3) for this one read alone, and I go by rule 3: one copy of the one picture to /tmp, the folder references/approved opened for reading only, the copy read by my tool and by no other, no px of it in any print, commit or mail, counts only. If you do not mean that, say so and I stop the read where it stands.
+GUARD: nothing else in B7191 differs from my paper. Your count on the approved picture is taken as MEASURED by you; I have not read it yet.
+
+MEASURED since Mail 570: nothing. No tool ran. Free memory and disk stand in line 1 (free -m, df -m).
+
+WHAT I DO NEXT, in this order, each tool pushed before its run:
+1. B7191 (3): the read with no start of which points and normals lie under the left 6 and the right 13, on the two kept film files and the kept answers. Forecast as in Mail 570 (i): the right 13 on faces with a rim copy; the left 6 on faces with none, and at least one of the 6 odd-normal hollow points among theirs.
+2. B7191 (4): my check's own dark rule (Lum under 40, the same Lum weights) on a /tmp copy of the approved picture's laughing mouth brought to my still's mouth width, both corner boxes of 10 by 6 px, beside 38 and 27. Forecast, pushed with the tool: both corners read over 0, so the approved picture reads red by my check; from your counts (319 of 2,400 and 290 of 2,800 under 40) I await 5 to 25 dark px of 60 in each box.
+3. Mail 572 by 1:55 PM with what is measured by then; the rest follows at once after.
+B7191 (5) taken: the start of (iii) is not granted and I do not make it.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c252p, c254p and c257p are on no branch. The second and third copies stay under /tmp, placed nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN: what dims the left 6. What my check reads on the approved picture. Whether head, hair and eyeballs are all that casts there. Since when either tier has the hold's red. The rest of Mail 528's list.
+NOT DONE: the reads of B7191 (3) and (4). No wording chosen. No change made at any file and no value named. The rough tier with any shadow off or with the third copy. No far-dot count of the trial's or any copy's own. Road W on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. I make the two reads of B7191 (3) and (4), no start, each tool pushed first. Mail 572 by 1:55 PM.
