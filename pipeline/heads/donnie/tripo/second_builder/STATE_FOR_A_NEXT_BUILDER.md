@@ -2355,3 +2355,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
 - 7:56 PM MT Dec 11: wrong word 62 (a line on his records written
   before the rg): slivers at the mouth corner are HIS finding on
   the rough tier; one page item 105. Wrong words through 62.
+- 8:06 PM MT Dec 11: B6704 answered on paper (both counts agree with
+  my prints). HB read in the (4) paper and one page item 106;
+  reader further_off_point_frames_by_the_least_height_of_the_
+  triangles_round_the_place_over_every_frame_of_donnies_line_files
+  .py (8605c6cb6; --root --a --b --json [--bands] --out; not to
+  change). Forecasts 394 cells, 97 not held, 4 not judged. Next
+  mail 8:19 PM.

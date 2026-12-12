@@ -1,0 +1,185 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/further_off_point_frames_by_the_least_height_of_the_triangles_round_the_place_over_every_frame_of_donnies_line_files.py",
+ "root": "/tmp/w/j3",
+ "a": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "b": {
+  "file": "donnie-head.film.b6609.scratch.glb",
+  "sha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6"
+ },
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "endsMm": [
+  "-40,-100,-20,-78",
+  "20,-100,40,-78"
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "differentFaces": 24373,
+ "framesThatMoveTheBox": 29126,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "bandsByLeastHeightMm": [
+  {
+   "leastHeightFromMm": 0.0,
+   "leastHeightUnderMm": 0.05,
+   "wholeBox": {
+    "skinPoints": 46,
+    "pointFramesMoved": 1324787,
+    "over10OnA": 1161652,
+    "over10OnB": 1111220,
+    "furtherOffOnB": 94814,
+    "furtherOffOnBWhereAWasAt10OrUnder": 4691,
+    "furtherOffOnA": 168510,
+    "over90OnA": 290846,
+    "over90OnB": 277972
+   },
+   "theEndsTogether": {
+    "skinPoints": 46,
+    "pointFramesMoved": 1324787,
+    "over10OnA": 1161652,
+    "over10OnB": 1111220,
+    "furtherOffOnB": 94814,
+    "furtherOffOnBWhereAWasAt10OrUnder": 4691,
+    "furtherOffOnA": 168510,
+    "over90OnA": 290846,
+    "over90OnB": 277972
+   }
+  },
+  {
+   "leastHeightFromMm": 0.05,
+   "leastHeightUnderMm": 0.2,
+   "wholeBox": {
+    "skinPoints": 9,
+    "pointFramesMoved": 259937,
+    "over10OnA": 193031,
+    "over10OnB": 179911,
+    "furtherOffOnB": 2888,
+    "furtherOffOnBWhereAWasAt10OrUnder": 605,
+    "furtherOffOnA": 26616,
+    "over90OnA": 14021,
+    "over90OnB": 13933
+   },
+   "theEndsTogether": {
+    "skinPoints": 9,
+    "pointFramesMoved": 259937,
+    "over10OnA": 193031,
+    "over10OnB": 179911,
+    "furtherOffOnB": 2888,
+    "furtherOffOnBWhereAWasAt10OrUnder": 605,
+    "furtherOffOnA": 26616,
+    "over90OnA": 14021,
+    "over90OnB": 13933
+   }
+  },
+  {
+   "leastHeightFromMm": 0.2,
+   "leastHeightUnderMm": 0.5,
+   "wholeBox": {
+    "skinPoints": 50,
+    "pointFramesMoved": 1442609,
+    "over10OnA": 951593,
+    "over10OnB": 861431,
+    "furtherOffOnB": 20769,
+    "furtherOffOnBWhereAWasAt10OrUnder": 6094,
+    "furtherOffOnA": 124034,
+    "over90OnA": 56034,
+    "over90OnB": 54262
+   },
+   "theEndsTogether": {
+    "skinPoints": 49,
+    "pointFramesMoved": 1413692,
+    "over10OnA": 940156,
+    "over10OnB": 849728,
+    "furtherOffOnB": 20766,
+    "furtherOffOnBWhereAWasAt10OrUnder": 6091,
+    "furtherOffOnA": 123797,
+    "over90OnA": 55572,
+    "over90OnB": 53787
+   }
+  },
+  {
+   "leastHeightFromMm": 0.5,
+   "leastHeightUnderMm": 1.0,
+   "wholeBox": {
+    "skinPoints": 156,
+    "pointFramesMoved": 4370963,
+    "over10OnA": 1940900,
+    "over10OnB": 1599214,
+    "furtherOffOnB": 23379,
+    "furtherOffOnBWhereAWasAt10OrUnder": 12163,
+    "furtherOffOnA": 162643,
+    "over90OnA": 19021,
+    "over90OnB": 18581
+   },
+   "theEndsTogether": {
+    "skinPoints": 118,
+    "pointFramesMoved": 3280297,
+    "over10OnA": 1463430,
+    "over10OnB": 1198214,
+    "furtherOffOnB": 21506,
+    "furtherOffOnBWhereAWasAt10OrUnder": 11454,
+    "furtherOffOnA": 122116,
+    "over90OnA": 18075,
+    "over90OnB": 17621
+   }
+  },
+  {
+   "leastHeightFromMm": 1.0,
+   "leastHeightUnderMm": null,
+   "wholeBox": {
+    "skinPoints": 588,
+    "pointFramesMoved": 15559231,
+    "over10OnA": 3711848,
+    "over10OnB": 2791235,
+    "furtherOffOnB": 5549,
+    "furtherOffOnBWhereAWasAt10OrUnder": 3301,
+    "furtherOffOnA": 187444,
+    "over90OnA": 1850,
+    "over90OnB": 1740
+   },
+   "theEndsTogether": {
+    "skinPoints": 141,
+    "pointFramesMoved": 3715382,
+    "over10OnA": 1115917,
+    "over10OnB": 846280,
+    "furtherOffOnB": 1960,
+    "furtherOffOnBWhereAWasAt10OrUnder": 1322,
+    "furtherOffOnA": 55753,
+    "over90OnA": 1363,
+    "over90OnB": 1318
+   }
+  }
+ ],
+ "allBands": {
+  "wholeBox": {
+   "skinPoints": 849,
+   "pointFramesMoved": 22957527,
+   "over10OnA": 7959024,
+   "over10OnB": 6543011,
+   "furtherOffOnB": 147399,
+   "furtherOffOnBWhereAWasAt10OrUnder": 26854,
+   "furtherOffOnA": 669247,
+   "over90OnA": 381772,
+   "over90OnB": 366488
+  },
+  "theEndsTogether": {
+   "skinPoints": 363,
+   "pointFramesMoved": 9994095,
+   "over10OnA": 4874186,
+   "over10OnB": 4185353,
+   "furtherOffOnB": 141934,
+   "furtherOffOnBWhereAWasAt10OrUnder": 24163,
+   "furtherOffOnA": 496792,
+   "over90OnA": 379877,
+   "over90OnB": 364631
+  }
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

@@ -5492,3 +5492,49 @@ scratch_13409779_over_every_frame_of_donnies_line_files_join_
   them.
 - HB5 (a GUESS): the band under 0.05 mm holds over half of the
   over-90-on-A point-frames.
+
+### The HB read (8:06 PM MT)
+
+MEASURED, record `b6437/b6704_further_off_point_frames_by_the_least_height_of_the_triangles_round_the_place_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json`
+(reader 8605c6cb6, run once, 7 m 6 s; film ecafd11e = A against
+scratch 13409779 = B, both NOT FITTED, TIER film; 170 line files,
+29,607 frames, 29,126 move the box; no point left out). Read
+against his records: none names the scratch (rg of 13409779: 0
+files); slivers at the mouth's corner are HIS finding on the rough
+tier (item 105).
+
+Skin points of the lips' box by the least height at rest of any
+skin triangle round the point's place; point-frames over every
+frame:
+
+| least height mm | points | further off on scratch | of those, ecafd11e at 10 or under | over 90 on ecafd11e | further off on ecafd11e |
+|---|---|---|---|---|---|
+| under 0.05 | 46 | 94,814 | 4,691 | 290,846 | 168,510 |
+| 0.05 to 0.2 | 9 | 2,888 | 605 | 14,021 | 26,616 |
+| 0.2 to 0.5 | 50 | 20,769 | 6,094 | 56,034 | 124,034 |
+| 0.5 to 1 | 156 | 23,379 | 12,163 | 19,021 | 162,643 |
+| 1 and over | 588 | 5,549 | 3,301 | 1,850 | 187,444 |
+| all | 849 | 147,399 | 26,854 | 381,772 | 669,247 |
+
+- HB1 HELD: every sum over the bands is the WL record's number
+  (22,957,527 point-frames moved; over 10 on A 7,959,024, on B
+  6,543,011; the ends together 141,934 further off).
+- HB2 HELD: 46 points under 0.05 mm; 849 in all.
+- HB3 HELD: the 46 points under 0.05 mm hold 94,814 of the 147,399
+  further-off point-frames (64.3 in 100).
+- HB4 FELL: the 744 points of 0.5 mm and over hold 28,928 (19.6 in
+  100); I guessed under a tenth.
+- HB5 HELD: the 46 hold 290,846 of the 381,772 over-90-on-ecafd11e
+  point-frames (76.2 in 100); the 105 points under 0.5 mm hold
+  360,901 (94.5).
+- The trial's own share (further off on the scratch where ecafd11e
+  was at 10 or under): 26,854 point-frames in the box; 15,464 of
+  them (57.6 in 100) stand on points of 0.5 mm and over, 4,691
+  (17.5) on the 46. So the larger part of what the trial itself
+  puts off does NOT stand on low triangles.
+- Further off on ecafd11e than on the scratch: 669,247; 350,087 of
+  them on points of 0.5 mm and over (162,643 + 187,444, added by
+  python3).
+- What this does not say: whether any of it shows on the page (no
+  draw); why (I suppose no cause).
+- Tally: 394 cells, 97 not held, 4 not judged.
