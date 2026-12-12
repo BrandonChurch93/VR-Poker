@@ -5049,3 +5049,31 @@ shaded normal at a frame, holds a sum, or keeps a tally by point).
   to -88 mm.
 - WS5: point-frames over 90 degrees off on B: under 300,000 (A reads
   381,772 by the WL record).
+
+### The WS read, run 7:21 to 7:27 PM MT Dec 11 (6 min 38 s, one process); written 7:28 PM MT
+
+A SUM IN MEMORY; no head file made; it calls nothing MET. TIER film,
+NOT FITTED. Reader as committed at 08e5338ba, not changed, run once.
+Record: `b6437/b6672_where_the_further_off_points_lie_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json`.
+Head read back ecafd11e after. A = rows none; B = a row on every
+shape (66 shapes, 84,392 rows, in memory). 849 skin points in the
+box, 363 in the two ends. His records: as the WS forecast says.
+
+- WS1 HELD: 29,126 frames; point-frames over 10 degrees off: A
+  7,959,024, B 1,998,153.
+- WS2 HELD: point-frames further off on B by over 10 degrees:
+  351,693; in the two ends 331,605 (94.3 in 100).
+- WS3 FELL: half of them are held by 53 points (forecast under 40);
+  253 points in all, 208 of them in the ends.
+- WS4 FELL at one bound: the 20 points with the most lie at |x| 35.5
+  to 39.5 mm, y -94.1 to -89.6 mm (forecast y -94 to -88); all 20 in
+  the ends, at 16 places, 4 on his right (x under 0), 16 on his left.
+- WS5 HELD: point-frames over 90 degrees off: A 381,772, B 122,574
+  (98.7 in 100 of B's in the ends; 121 points; half on 15).
+
+Beside the forecast, same record: the other way, further off on A
+than on B by over 10 degrees: 5,686,954 point-frames over 785 points
+(58.8 in 100 in the ends). Over 10 degrees off on B: 488 points in
+some frame (A 792); 92.6 in 100 of B's point-frames in the ends.
+
+Forecast tally after WS: 364 cells, 83 not held, 4 not judged.
