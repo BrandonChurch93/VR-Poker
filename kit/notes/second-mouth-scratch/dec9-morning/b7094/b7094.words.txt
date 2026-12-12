@@ -1,0 +1,16 @@
+b7094.words.txt -- the second mouth's builder, WORDS AND FORECAST before the one read of B7094 (1). Written before the read.
+No make, no start, no fetch. One tool, by file: python3 -B c234.py 44 sf
+Both head files are opened for reading only: the standing film kept at /tmp/s113 (base.film.glb, 1b847a62) and, beside it, the trial (6a754a5a).
+
+WHAT IT READS
+ A. The standing film's rows of mouthSmileLeft's stored NORMAL by _PART and by the side of the middle, and their step; the trial's same numbers beside; the trial's skin rows looked up on the standing film by rest place.
+ B. The two records, base.film.json and s6650.film.json: keys in one alone, keys whose words differ, and their words on the shapes' normals, the one light and the corner band.
+ C. From my kept prints alone: the standing film as my page drew it at 6:44 AM against the trial and the second copy: the box's hollow px and their Lum at both corners; the px of each patch that differ.
+
+FORECAST
+ A. The standing film holds NO row of the shape on the hollow's points. I forecast it holds no stored NORMAL of the shape at all (its record has no word on the shapes' normals). If it holds the 380 on the skin and none on the hollow, that is said first.
+ B. The trial's record has shapesNormalsKept and oneLight; the standing film's has neither.
+ C. The box's hollow px: standing film 38 and 27, all dark, as the second copy's. The standing film and the second copy differ in px of both patches (the trial's other changes); how many: UNKNOWN.
+
+WHAT THIS IS NOT: no wording chosen, no limit moved, nothing named, offered or laid, no test changed, no src line, no mail to either owner. The hold's first check stays red on both tiers by name. Nothing is called MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
