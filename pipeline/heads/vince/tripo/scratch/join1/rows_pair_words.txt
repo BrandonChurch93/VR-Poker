@@ -1,0 +1,29 @@
+rows_pair_words.txt -- THE WORDS, THE FORECAST AND THE BOUND of ONE SUM BY FILE granted by the lead's B6919 (2): a lay and a ride at
+once. Clock read 3:13:31 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second. Written and pushed before the tool
+(rows_pair.py) exists. No make, no draw, no test run; one process; nothing is written but the print.
+WHAT IS SUMMED: the standing film and rough files; the stick laid as rows_turn.py lays it; the whole stick moved by s along the lay's
+unit of its sum A AND the ride's jawOpen share lifted by g along row 585's unit of its sum B (both units found again at s = 0, g = 0
+and printed), at the 30 pairs of s = 0.0, 0.5, 1.0, 1.5, 2.0 mm with g = 2.0, 2.5, 3.0, 3.5, 4.0, 4.5 mm a whole weight, and at
+s = 0, g = 0 for the controls. At each pair: row 585 (its own shapes, jawOpen 0.50), row 596 and row 665 (the faces' own laugh times
+k/10), row 540's laugh cell and P2 (the faces' own laugh). At each s: row 719 (FACES.rest, scowl, sideEye, smile of presets.json)
+and row 540's rest, scowl and sideEye cells; the tool reads these once an s and says so, after it has read that those four faces
+carry no jawOpen (if one does, it stops). Poses by their source as in rows_turn_words.txt.
+CONTROLS, bars written here before any number: at s = 0, g = 0 the controls of rows_turn_words.txt for rows 585, 596, 665, 719, P2
+and row 540's cells; at the six pairs with s = 0 rows 585 and P2 within 0.006 mm of the pushed rows_turn_ride.print.txt and at the
+same places; at each s row 719's clearance past the lips within 0.006 mm of the pushed rows_turn_lay.print.txt. A row whose control
+falls prints NOT SUMMED.
+"TURNS TOGETHER" means: at one pair rows 719 and 585 both hold on both files. THE COST is said against s = 0, g = 0: for rows 596
+and 665 the counts; for P2 its clearance; for row 540 each part that is inside its give at s = 0, g = 0 and outside at the pair.
+BOUND: forecast 60 s, bound 90 s; the tool ends itself at its bound. (B6919 (4): once more at 1.5 times the bound, 135 s, if a
+start ends by its bound alone.)
+THE FORECAST (by text; not reworded after):
+ Z1 the controls hold.
+ Z2 row 585 holds on both files at the pairs (s 0.0, g 4.5), (0.5, 4.0), (1.5, 2.5), (2.0, 2.0), and at s = 1.0 at g = 3.0 or at
+    g = 3.5 or at both.
+ Z3 row 719 is red at every s on both files; no pair turns rows 719 and 585 together.
+ Z4 row 665 is red at every pair on both files; row 596 is red at every pair on film. (Rough row 596: no forecast.)
+ Z5 P2 is red at every pair at which row 585 holds on both files.
+ Z6 row 540: the laugh cell's length outside the lips is outside at every pair and no other part of it changes side; film
+    sideEye's length is outside at s = 1.5 and 2.0 and inside at s = 0.0, 0.5 and 1.0; no other part changes side on either file.
+ Z7 the sum ends under 60 s, peak under 800 MB, 0 MB of root.
+No stick is made; no row is called MET by a sum; no bar, pin or row is moved or reworded; nothing is placed, offered or laid.
