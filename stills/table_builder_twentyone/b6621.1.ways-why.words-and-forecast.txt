@@ -1,0 +1,39 @@
+B6621 (4), AFTER THE OPEN MEASURE: WHY ONE TICK IS OFF, AND THE TURN'S
+OWN FLOOR. WORDS AND FORECAST, PUSHED BEFORE THE RUN.
+Written 5:37:08 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN.
+
+WHAT FELL (print b6621.ways.seed2.w.e3fcb0cf.out.txt, commit d1e9bc22)
+ My forecast 2 (W, Sal, 0.000 mm on every tick asked): 0.576 mm on ONE
+ tick of 734, tick 28412, the hold of 28399 (13 ticks gone), Sal doing
+ "show his cards".2, one look begun inside; LINE 0.576 mm the same.
+ My forecasts 2 and 3 (0.000 degrees): Sal 0.03 to 0.04 deg on every
+ hold, Donnie 0.015 deg, Vince 0.000, all at 0.000 mm.
+
+WHAT IS RUN
+ The probe zz_wayswhy (sha256 03fcbaf2642fe0002171f0a0084f735d555800f38bd98fcb0ab46f0a656f853d;
+ beside this paper as b6621.zz_wayswhy.test.ts.txt), untracked on the
+ scratch e3fcb0cf and taken out again; seed 2, one process, to tick 28412:
+   /tmp/probe.sh zz_wayswhy <raw print> ZZ_SEED=2 ZZ_AT=28399 ZZ_TO=28412
+     ZZ_OUT=<out print>
+ The whole scene is drawn on every tick to 28412, as in the open measure.
+ On 28399 Sal's slice and his left hold as drawn are kept. On each tick
+ after it: the keys in which the slice sliceThen gives for 28399 differs
+ from the slice kept are named (lookBefore itself left out); he is posed
+ by sliceThen's slice (W), by the slice kept (KEPT), and by sliceThen's
+ slice with the kept value of each such key laid back, one at a time
+ (BACK), each against the hold as drawn on 28399. And on every tick, for
+ each man, the turn of his drawn hold against ITSELF.
+
+FORECAST (before the run)
+ 1. W: 0.000 mm on 28400 to 28411 and 0.576 mm on 28412, as measured.
+ 2. KEPT: 0.000 mm on every tick: his pose reads his slice and nothing
+    else of the later world. Weak: never measured.
+ 3. On 28412 some key other than the action's and the look's nine differs,
+    and laying ONE key back takes the 0.576 mm to 0.000. Which key:
+    UNKNOWN. My guess, weak: one the reader does not set back with the
+    action (beforesLong, homing, a tell or a line's word).
+ 4. The turn of a drawn hold against itself is over 0 for Sal (0.03 to
+    0.04 deg) and Donnie (near 0.015), 0.000 for Vince: the turns of the
+    open measure are the measure's own floor and not the pose's. Weak.
+ Run time about 80 s (28,412 of 71,492 ticks at 193 s the night): UNKNOWN.
