@@ -1,0 +1,19 @@
+# B7053 (3)-(4): File Explanation (`+1.72` vs `+9.22 deg`) and `#1` Laugh Sheet Cost (Paper Only, No Start)
+
+- Branch: `scratch/faces-b6987-stills` (base: `scratch/faces-b6979-cuttail-entry` at `ca8375b75f14f9363b8a1d64bde7b645ef8515ea`, held untouched; five held/closed branches untouched).
+- `agent/tripo-heads-in-game`: `c6afede2f05a744a56fac20bff3817c676bd317c`.
+- Status: paper only, no start; not offered, not laid, nothing called MET; `ca8375b75` unchanged; `tests/faces.eye-disc-drawn.test.ts` stays **NOT READ**; no head file touched.
+
+## 1. B7053 (3): Why Uncapped `base` Reads `+1.72 deg` Outside the Page vs `+9.22 deg` on the Live Page (4 lines, by file)
+
+1. Node (`pipeline/faces/b7038_manifest_node_rank.ts:18, 297`) passes a flat static `SAL_SEAT` (`forward: [0, 0, 1]`, `bodyDownPitch = 0 deg`) and reads `turnAt(...).head.pitch` alone (only the live gaze/overlay pitch relative to flat forward).
+2. The live page (`src/scenes/sal/built/man.ts:2013-2025, 2308` and `src/faces/body.ts:104-112`) first poses Sal's body action (`idle` at `cut+16t`), reads the posed `head` bone's world `forward`/`up` into `seat` (carrying the body pose's `bodyDownPitch`), and then lays `face.head.pitch` on top of that pose via `applyBody` (`turnOnTop(body.head, turn, want)`).
+3. In `src/faces/face.ts:415, 455-458`, `maxDown = capDeg * RAD - bodyDownPitch`, so when `trial` is capped at `cut+16t` (`capDeg = +0.37 deg`), `bodyDownPitch + maxDown` lands on `+0.37 deg` in both Node and the page; when `base` is uncapped (`capDeg = +30 deg`), the page's `sal_head_mount` (`pipeline/faces/render_b7032_sal_rough.mjs:115-126`) reads the full `bodyDownPitch + face.head.pitch` (`+9.22 deg`) while Node omits `bodyDownPitch` and reads `+1.72 deg`.
+4. **NOT READ** from the files alone: the exact numeric `bodyDownPitch` of Sal's `idle` `.glb` clip at `t = 12024` (how much of the `+7.50 deg` gap comes from the body clip's pitch versus any live `eye` position or `performance`/accent offset).
+
+## 2. B7053 (4): Cost & Forecast for a Sheet of the `#1` Laugh (`night.later:9`, `92364..92380`, `dur 16`, `13.16 deg`; Not Granted)
+
+- **Starts (`STATED`)**: `1` start (building and rendering `base` `0743e0b4e` then `trial` `ca8375b75` sequentially with one scratch `dist` on disk at a time), or `2` starts (`base` then `trial`) if each start is kept under `300 s`.
+- **Seconds (`STATED`)**: `92,364..92,476` requires `ticks = 92500` (`5.14x` B7032's `18,000` ticks). Scaling B7032's `makeTake` (`~30 s` per `18,000` ticks in Chromium) gives `~155 s` per `makeTake`, plus two Vite builds (`~14 s`) and two Chromium boots with 6 rough frames each (`~25 s`): **`~350 s` total (bound `480 s`)** in 1 start, or **`~180 s` per start (bound `260 s`)** in 2 starts. (`UNKNOWN`: whether `v.makeTake` at `92,500` ticks stays inside Chromium's JSON string/RAM ceiling without a start.)
+- **Root disk (`STATED`)**: peak `~237 MB` for one scratch `/tmp` `dist` at a time (removed right after its render), keeping `/` at `~2,164 MB` lowest free (from `2,401 MB`, above `2,100 MB` floor) and `0 MB` net after cleanup.
+- **Forecast of what it would show (`STATED`, from Node `MEASURED` in `b7038_print.md` + B7032)**: `cut-4t` and `cut` identical between `base` and `trial`; at `cut+16t` (`t = 92396`), `trial` capped at `+0.37 deg` vs `base` uncapped at `>= +10.93 deg` (plus `bodyDownPitch`, `UNKNOWN`), giving a `>= 10.56 deg` downward tilt difference (larger than B7032's `8.85 deg`, where readers measured `15–26 px` shift); at `cut+28t` (`13.16 deg` in Node) and tail peak `+36t` (`t = 92416`, `11.41 deg` in Node, `base >= +19.54 deg` vs `trial +8.12 deg`), `base` bowed visibly further down than `trial` with more of Sal's face and cigar showing on `trial`'s side, room/dartboard/left shoulder unchanged px for px, and the same rough-tier crown-outline and brow-edge traits on both sides.
