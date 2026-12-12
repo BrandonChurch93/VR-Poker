@@ -1,0 +1,93 @@
+B6760 (2): THE FORECAST FOR THE TYPECHECK AND THE 34 FILES ON THE TRIAL AS
+LAID ON THE TOP. PUSHED BEFORE THE FIRST STARTS.
+Written 9:46:47 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN; every second is this machine's.
+
+THE TREE
+ cc4f98b737d8996b080ffc5bff54e4b0f813a65c, GitHub branch
+ twentyone/scratch-w-b6760-on-0743: the trial's one commit e3fcb0cf laid
+ by git cherry-pick on the standing top 0743e0b4e5e8990add0835022de9bcdd
+ 1b7c9ec5. No file conflicts; none edited by hand; the lines added and
+ removed are the same in all four files (print b6760.1.lay-on-0743e0b4
+ .print.txt, beside this paper). A trial still: not offered, not laid.
+
+WHAT I HAVE AND HAVE NOT TO FORECAST FROM
+ I have NO reading of mine of 0743e0b4 itself, of any file. The third
+ reader's readings of it are with the lead, not with me. So a red on
+ cc4f98b7 is, by this run alone, NOT told apart from a red of the top's
+ own; I will name it and not call it the trial's or the top's.
+ MEASURED by git, no run (git diff --numstat ab14c7dc 0743e0b4):
+ - of the 34 test files, ONE is changed on the top since ab14c7dc:
+   tests/scene.sal.b707-sip-look.test.ts, 177 added 27 removed. All 34
+   are on cc4f98b7; tests/table.cutalone.test.ts only by the trial.
+ - under src/, 38 files are changed, 1,290 added 233 removed; among them
+   files these tests read: scenes/sal/built/man.ts 94/17, scenes/men/
+   reach.ts 152/4, scenes/men/lookhold.ts 41/1, scenes/table/cards.ts
+   44/6, scenes/table/things.ts 41/5, scenes/donnie/built/man.ts 47/4,
+   scenes/vince/built/man.ts 29/3, scenes/sal/puppet/system.ts 16/1,
+   and five measured .json files of the men.
+ - package.json and package-lock.json: unchanged; node_modules is not
+   touched. vite.config.ts: 8 added (not mine, not touched).
+ So every forecast below is WEAK but the typecheck's: the readings I
+ forecast from are of another tree.
+
+FORECAST, BY NAME (35 runs)
+ GREEN, 32:
+  1 npm run typecheck: exit 0.
+  2 tests/table.cutalone: 1 passed of 1; 0.00 mm at its three ticks.
+  3 tests/scene.sal.slice-keys: 1 of 1.
+  4 tests/scene.sal.b707-sip-look: GREEN. By name, as asked: on the top
+    the file is the new form (commits 14326588 and f2b398c5, STATED by
+    Sal's scene's builder through the lead; MEASURED by me only that the
+    file differs by 177/27 and that both commits are ancestors of the
+    top). The trial writes no line that names befores. What would fell
+    it: the new form reading a man's whole slice, with lookBefore in it.
+  5 tests/men.lookstand: 3 of 3. One of two runs on e3fcb0cf ended with a
+    dead worker, cause UNKNOWN; if it comes, it is named DEAD WORKER and
+    the file is not run again.
+  7 tests/table.carryfan 2 of 2; 8 tests/table.heldcards 3 of 3.
+  11 to 30, 32 to 35: green as on e3fcb0cf, by the same counts where the
+    files are unchanged (men.test, men.headdrawn, men.limit, men.tells,
+    scene.sal.head-slice, .befores-keep, .lifecycle, .audio-and-perf,
+    .vr-and-resilience, .loading, .serve, .engine-integration,
+    .idle-start 7 of 7, scene.vince.loading, table.serve.promises 140 of
+    140, table.steady-alloc, table.onedraw, table.perf-and-culling,
+    shop.cap, scene.donnie.mouth-neck, -reach, -rim, -rows,
+    -tongue-width).
+  31 tests/scene.sal.collar.browser: 8 passed and the file's own 1
+    expected fail of 9.
+ RED, 3, as on ab14c7dc and on e3fcb0cf, and each of these is the
+ weakest forecast here:
+  6 tests/scene.donnie.mouth-inside: 1 failed, 9 passed (0.63 against
+    0.58). The top holds 47/4 lines in Donnie's built man since
+    ab14c7dc; whether they mend it: UNKNOWN.
+  9 tests/table.loosesteps: 1 failed of 1 (2 steps over 60 mm).
+  10 tests/table.fansteps: 1 failed, 5 passed.
+    The top holds 44/6 lines in scenes/table/cards.ts since ab14c7dc,
+    one commit of them named a mend of Sal's fan's way (b263872d);
+    whether the two rows are green on the top: UNKNOWN. If they come
+    green it is the top's doing and not the trial's: the trial did not
+    move them on the base.
+ The 32 and the 3 are the whole of it. I forecast no dead worker and no
+ file cut by its bound.
+ SECONDS: about those on the base, 2,685 s in all; on this tree UNKNOWN.
+
+THE ORDER AND THE BOUNDS
+ The order is the runner's (/tmp/b6760.sh, beside this paper as
+ b6760.sh.txt): the typecheck; the control; slice-keys; b707; lookstand;
+ the three beside the list with carryfan and heldcards between; then the
+ rest, short before long, the 883 s file last.
+ One process at a time; nothing beside a running file: the runner reads
+ each second the clock, the available column of free -m and the count of
+ lines the file has written, and nothing else. git only between two
+ files: one checkout before the first, one after the last, heartbeats.
+ Each file once. Its bound: three times its seconds on the base and 180 s
+ more (the typecheck 267 s; the longest, men.headdrawn, 2,829 s). A file
+ cut by its bound is NOT REPORTED and not run again. No file is started
+ later than 5,400 s after the first start; the files not reached are
+ named NOT RUN. No start under 1,640 MB in the available column or under
+ 2,000 MB free on /; a file is stopped under 1,600 MB available.
+ The home tree is checked out to cc4f98b7 for the run (268 files differ
+ from my home branch's tip) and back to twentyone/local-fan-fourth after.
+ No test, bar, pin or limit of record is changed; no probe file is laid.
+ At a red I did not forecast I mail the lead and go on with the list.

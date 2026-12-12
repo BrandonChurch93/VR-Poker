@@ -1,0 +1,267 @@
+B6760 (1): THE ONE COMMIT OF THE TRIAL LAID ON THE STANDING TOP, BY GIT ALONE
+Made 9:44:02 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST
+by the first table. No build, no test run. Headset: UNKNOWN.
+
+The top: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, fetched alone by its hash:
+  git fetch -q origin 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+The trial: e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (parent ab14c7dc).
+MEASURED: git rev-list --left-right --count e3fcb0cf...0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+  1	352   (the trial 1 ahead, 352 behind)
+
+WHAT THE TOP DID TO THE TRIAL'S FILES SINCE ab14c7dc
+MEASURED: git diff --numstat ab14c7dc 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 -- <the four files, CONTRACT.md, package.json, package-lock.json>
+  11	0	src/core/world.ts
+  16	1	src/scenes/sal/puppet/system.ts
+  5	4	src/scenes/table/draw.ts
+  (a file not listed is the same on both: tests/table.cutalone.test.ts is
+  not on the top; CONTRACT.md, package.json and package-lock.json unchanged)
+
+FIRST, WITH NO TREE AT ALL
+COMMAND git merge-tree --write-tree --name-only --merge-base=ab14c7dc 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 e3fcb0cf
+EXIT 0. Output, whole:
+  120b2fcdddb458012af6fc26d9e993bbf8a4e6db
+  (one line, the tree; no file named as conflicting)
+
+THEN IN A SCRATCH WORK TREE (/tmp/wt-b6760, sparse: src/core,
+src/scenes/sal/puppet, src/scenes/table, tests; 17 MB on disk)
+COMMAND git worktree add -q --no-checkout --detach /tmp/wt-b6760 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+COMMAND git sparse-checkout set --cone src/core src/scenes/sal/puppet src/scenes/table tests
+COMMAND git checkout -q --detach 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+COMMAND git cherry-pick e3fcb0cf1f671ac58f877b76461af215d4df9ac7
+EXIT 0. Output, whole:
+  Auto-merging src/core/world.ts
+  Auto-merging src/scenes/sal/puppet/system.ts
+  Auto-merging src/scenes/table/draw.ts
+  [detached HEAD bcc592954fa6] Scratch trial, not offered: road W, the look before (B6589)
+   Date: Fri Dec 11 23:44:13 2026 +0000
+   4 files changed, 283 insertions(+), 10 deletions(-)
+   create mode 100644 tests/table.cutalone.test.ts
+FILES THAT CONFLICT: 0 (git diff --name-only --diff-filter=U printed nothing).
+No file was edited by hand. Then the message alone was amended (five
+lines saying where it is laid); the tree is the same as merge-tree's.
+
+THE NEW COMMIT: cc4f98b737d8996b080ffc5bff54e4b0f813a65c
+  parent 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, tree 120b2fcdddb458012af6fc26d9e993bbf8a4e6db
+  pushed to GitHub branch twentyone/scratch-w-b6760-on-0743 (a new
+  branch; twentyone/scratch-w-b6589 stays at e3fcb0cf; no forced push)
+MEASURED: git diff --numstat 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 cc4f98b737d8996b080ffc5bff54e4b0f813a65c
+  22	0	src/core/world.ts
+  19	0	src/scenes/sal/puppet/system.ts
+  38	10	src/scenes/table/draw.ts
+  204	0	tests/table.cutalone.test.ts
+MEASURED: git diff --numstat ab14c7dc e3fcb0cf (the trial as it was)
+  22	0	src/core/world.ts
+  19	0	src/scenes/sal/puppet/system.ts
+  38	10	src/scenes/table/draw.ts
+  204	0	tests/table.cutalone.test.ts
+Are the lines the commit adds and removes the same lines? MEASURED, for
+each file f: git diff -U0 <a> <b> -- f | grep -E '^[+-]' | grep -v -E
+'^(\+\+\+|---)' | sha256sum, for ab14c7dc..e3fcb0cf and 0743e0b4..cc4f98b7:
+  0f0d058b4a5eb6a0 0f0d058b4a5eb6a0 SAME src/core/world.ts
+  43eb5354bf7c580c 43eb5354bf7c580c SAME src/scenes/sal/puppet/system.ts
+  f39d03c9f4d9ac64 f39d03c9f4d9ac64 SAME src/scenes/table/draw.ts
+  6b9e0e7ffad6b629 6b9e0e7ffad6b629 SAME tests/table.cutalone.test.ts
+(git patch-id --stable of the two whole diffs DIFFERS, c4ecc846 against
+2b5aaa7a: it reads the lines around a hunk too, and the top moved lines
+around the trial's hunks in draw.ts: one import added at line 22, so the
+trial's hunks stand one line lower.)
+
+THE HUNKS AS THEY LAND: src/core/world.ts
+COMMAND git diff -U6 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 cc4f98b737d8996b080ffc5bff54e4b0f813a65c -- src/core/world.ts
+diff --git a/src/core/world.ts b/src/core/world.ts
+index d455b4c6afc8..7cbb160d014d 100644
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -260,12 +260,25 @@ export interface Before {
+    * drawer reads the entry as it did before the key was. (B5516 (3); the note reworded by B5523 (5) and
+    * B5599 (2)(d), Dec 9, 2026.)
+    */
+   span?: number;
+ }
+ 
++/** SCRATCH TRIAL (road W, B6589): the nine fields of a man's look, as `ManState` has them. */
++export interface LookBefore {
++  lookAt: string | null;
++  lookPoint: Vec3;
++  lookFromPoint: Vec3;
++  lookFromEyes: Vec3 | null;
++  lookFromShoulders: Vec3 | null;
++  lookFromStand: Vec3 | null;
++  lookSince: number;
++  lookUntil: number;
++  lookVariant: number;
++}
++
+ export interface ManState {
+   /** The action he is doing ("push a bet", "look at his cards", "idle", ...), its variant and the tick it began. */
+   action: string;
+   variant: number;
+   actionSince: number;
+   /** The tick the action ends, or null for one that holds. While tick < busyUntil he may not start a move of the game. */
+@@ -403,12 +416,20 @@ export interface ManState {
+    * word is put on again. A stateless drawer reads it to ease out of a tell row taken off part way.
+    */
+   tellUntil: Record<string, { since: number; until: number }>;
+   lookSince: number;
+   lookUntil: number;
+   lookVariant: number;
++  /**
++   * SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he was in before
++   * the look he is in now: its nine fields as they stood before a line of this look was written (puppet/system.ts,
++   * `look`). Read by the table's drawer alone (draw.ts, `holdLThen`): on a tick before `lookSince` he is posed in
++   * it. One look back and no more. Null (the default of `stillMan`) or left out (a slice of the old kind): no
++   * look before is known and he is posed in the look he is in.
++   */
++  lookBefore?: LookBefore | null;
+   /** The variant used last for each action, so that none comes twice running. */
+   lastVariant: Record<string, number>;
+   /** The tick his next idle business may start. */
+   nextBusinessAt: number;
+   /** The player's head and two wrists as he saw them on his last puppet step (nine numbers, room space), and the tick he last saw one of them move, or null. */
+   playerAt: number[];
+@@ -1005,12 +1026,13 @@ const stillMan = (): ManState => ({
+   lookFromStand: null,
+   tellSince: {},
+   tellUntil: {},
+   lookSince: 0,
+   lookUntil: 0,
+   lookVariant: 0,
++  lookBefore: null,
+   lastVariant: {},
+   nextBusinessAt: 0,
+   playerAt: [],
+   playerMovedAt: null,
+   inbox: [],
+   queue: [],
+
+THE HUNKS AS THEY LAND: src/scenes/sal/puppet/system.ts
+COMMAND git diff -U12 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 cc4f98b737d8996b080ffc5bff54e4b0f813a65c -- src/scenes/sal/puppet/system.ts
+diff --git a/src/scenes/sal/puppet/system.ts b/src/scenes/sal/puppet/system.ts
+index 9c842bd31c84..e9d1fb26097d 100644
+--- a/src/scenes/sal/puppet/system.ts
++++ b/src/scenes/sal/puppet/system.ts
+@@ -340,45 +340,64 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+   const gatesByRows = ROWS_WHOLE_MEN.includes(me);
+   /**
+    * The tick the action he is doing ends for the GAME's orders. With `clipSteps` an action of the game is drawn
+    * to the end of its performance, and `busyUntil` keeps the engine's end (a look at his cards that waits moves
+    * `busyUntil` one step on only after that end has passed). Without it: `actionUntil`, as before.
+    */
+   const orderedUntil = (s: Readonly<ManState>): number =>
+     options.clipSteps && s.busyUntil !== null && safeActionOf(s.action).kind === "game" ? Math.min(s.busyUntil, s.actionUntil) : s.actionUntil;
+ 
+   const look = (s: ManState, target: string | null, T: number, holdTicks: number, world: World, ctx: Ctx, k: number): void => {
+     const safeHold = Number.isFinite(holdTicks) ? Math.max(0, Math.min(1e9, holdTicks)) : 0;
+     const ahead = aheadOf(ch, ctx.config);
++    // SCRATCH TRIAL (road W, B6589): `lookUntil` as it stands before this call moves it, for `lookBefore` below.
++    const untilWas = s.lookUntil;
+     const rawPoint = lookPointOf(target, ch, s, world, ctx);
+     const point: Vec3 = isFiniteV3(rawPoint) ? rawPoint : ahead;
+     const same = isFiniteV3(s.lookPoint) && s.lookAt === target && point[0] === s.lookPoint[0] && point[1] === s.lookPoint[1] && point[2] === s.lookPoint[2];
+     s.lookUntil = Number.isFinite(s.lookUntil) ? Math.max(s.lookUntil, T + safeHold) : T + safeHold;
+     if (same) return;
+     // Where the DRAWN eyes, head and shoulders aim on this tick (the faces' own eases), read before the new
+     // look is written: each part of the new look starts from where it is, so a look begun inside the look
+     // before throws nothing (the lead, Dec 2, 2026, 2:30 PM MT). The stand-in's own head starts there too.
+     const from = lookFromNow(world, me, T, ctx.config);
+     // The stand-in's own head, read before the new look is written too (the lead's ruling of Dec 2, 2026,
+     // 6:06 PM MT). The stand-in's head arrives in 3 to 6 puppet steps and the faces' head in 0.6 s, so the
+     // faces' from-point is not where the stand-in's head is: begun from it, the drawn head went back toward
+     // the look before in one step (MEASURED, CONTRACT.md section L). The stand-in goes on from where it is.
+     const rawStand = tidy3(headPointNow(s, T, k));
+     const stand: Vec3 = isFiniteV3(rawStand) ? rawStand : ahead;
+     // The three from-points are written WHOLE, not rounded to a tenth of a millimetre as the poses are (asked
+     // by the faces' fifth owner through the lead, Dec 2, 2026, 4:35 PM MT). A rounded from-point moved the part
+     // by up to 0.087 mm on the tick a look begins, on top of the look's own step, and the faces' test of the
+     // largest turn in one tick has less room than that (tests/faces.look.night.test.ts). `lookFromNow` is plus,
+     // minus, times and one division on doubles, so the numbers are the same on every machine. `lookPoint`
+     // stays as it was.
++    // SCRATCH TRIAL (road W, the lead's B6589 (3), Dec 11, 2026; not offered, not laid). The look he is in, whole,
++    // before a line of the new look is written: the table's drawer poses him in it on a tick before the new
++    // look began (draw.ts, `holdLThen`). Not written twice on one tick: a second look begun on the tick of the
++    // first keeps the look that stood before the tick.
++    const c3 = (v: Vec3 | null): Vec3 | null => (v ? [v[0], v[1], v[2]] : null);
++    if (s.lookSince !== T || !s.lookBefore)
++      s.lookBefore = {
++        lookAt: s.lookAt,
++        lookPoint: c3(s.lookPoint)!,
++        lookFromPoint: c3(s.lookFromPoint)!,
++        lookFromEyes: c3(s.lookFromEyes),
++        lookFromShoulders: c3(s.lookFromShoulders),
++        lookFromStand: c3(s.lookFromStand),
++        lookSince: s.lookSince,
++        lookUntil: untilWas,
++        lookVariant: s.lookVariant,
++      };
+     s.lookFromEyes = isFiniteV3(from.eyes) ? [from.eyes[0], from.eyes[1], from.eyes[2]] : [ahead[0], ahead[1], ahead[2]];
+     s.lookFromPoint = isFiniteV3(from.head) ? [from.head[0], from.head[1], from.head[2]] : [ahead[0], ahead[1], ahead[2]];
+     s.lookFromShoulders = isFiniteV3(from.shoulders) ? [from.shoulders[0], from.shoulders[1], from.shoulders[2]] : [ahead[0], ahead[1], ahead[2]];
+     s.lookFromStand = stand;
+     s.lookPoint = point;
+     s.lookAt = target;
+     if (target === "You") ch.flags.look("player");
+     else if (target !== null && isMan(target)) ch.flags.look("man");
+     s.lookSince = T;
+     s.lookUntil = T + safeHold;
+     // Three ways of turning to look, never the same twice running.
+     const stream = ctx.random.stream(`${ch.unit}.look`);
+
+WHAT THE TOP ITSELF CHANGED IN THOSE TWO FILES SINCE ab14c7dc
+COMMAND git diff -U3 ab14c7dc 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 -- src/scenes/sal/puppet/system.ts src/core/world.ts
+diff --git a/src/core/world.ts b/src/core/world.ts
+index 8455693e81b1..d455b4c6afc8 100644
+--- a/src/core/world.ts
++++ b/src/core/world.ts
+@@ -250,6 +250,17 @@ export interface Before {
+   since: number;
+   line: string | null;
+   lineSince: number;
++  /**
++   * The ticks the action was given at its start: `actionUntil` less `actionSince` as they stood when the next
++   * action began. A type alone: nothing in src/core writes it or reads it. It has one writer, the puppet's start
++   * (src/scenes/sal/puppet/system.ts), by that file's rule `spanGiven`, which leaves the key out where the
++   * ticks are not a finite number over 0; a test that writes the list a second time calls that rule and does not
++   * write it again. Its readers are the drawer's two files (src/scenes/sal/built/man.ts and plan.ts): an ended
++   * action is read back at the pace it was drawn at. Left out of a slice made by hand or of an old take: the
++   * drawer reads the entry as it did before the key was. (B5516 (3); the note reworded by B5523 (5) and
++   * B5599 (2)(d), Dec 9, 2026.)
++   */
++  span?: number;
+ }
+ 
+ export interface ManState {
+diff --git a/src/scenes/sal/puppet/system.ts b/src/scenes/sal/puppet/system.ts
+index 057ef3ea5fd4..9c842bd31c84 100644
+--- a/src/scenes/sal/puppet/system.ts
++++ b/src/scenes/sal/puppet/system.ts
+@@ -237,6 +237,18 @@ export const beforesAfterStart = <B extends { since: number }>(starts: readonly
+   return list;
+ };
+ 
++/**
++ * The ticks an action was given, as the key a `before` entry carries (`span`): `until` less `since` as they
++ * stood when the next action began, and no key where that is not a finite number over 0 (an action never begun).
++ * The puppet's start below calls it. Exported by the lead's B5570 (1), Dec 9, 2026, so that a test that
++ * writes the list a second time calls this rule and does not write it again (tests/scene.sal.b707-sip-look).
++ * The two expressions are the pace mend's own (B5516 (3)), moved here whole: no number moved.
++ */
++export const spanGiven = (since: number, until: number): { span?: number } => {
++  const given = until - since;
++  return Number.isFinite(given) && given > 0 ? { span: given } : {};
++};
++
+ /** The idle's pick after `before`, from the number drawn: moved on by one until its step from `before` is divided by none of 2, 3, 5, 7, 11, 13. */
+ export const idlePickAfter = (before: number, drawn: number): number => {
+   let pick = drawn;
+@@ -458,7 +470,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
+     // An action that began on this very tick was never drawn (an idle that a pick of his follows on the same
+     // puppet step): `before` then stays the one before it.
+     if (s.before === null || s.actionSince !== T) {
+-      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart };
++      // B5516 (3), on scratch: SAL'S SCENE'S SECOND BUILDER'S LINE. The ticks this action was given, beside its
++      // start: an ended squeezed action (a top up of 24 ticks in a run of two) is read back at the pace it was
++      // drawn at, and not at the game's whole window (tests/scene.sal.ended-pace).
++      s.before = { action: s.action, variant: s.variant, since: s.actionSince, line: s.lineAtStart, lineSince: s.lineSinceAtStart, ...spanGiven(s.actionSince, s.actionUntil) };
+       // The starts before this one, newest first (asked by the scene's third owner, Dec 2, 2026, 2:45 PM MT):
+       // each start for as long as the start over it began before its own mix was whole (`beforesAfterStart`
+       // above). A drawer that eases out of a row finds the rows it was still easing out of in it.

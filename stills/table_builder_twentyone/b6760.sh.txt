@@ -1,0 +1,128 @@
+#!/bin/bash
+# /tmp/b6760.sh <out txt>: the lead's B6760 (3). The typecheck and the 34 files, once each, on the trial's one
+# commit as laid on the standing top (cc4f98b7 on 0743e0b4). One process at a time, nothing beside it. While a
+# file runs the runner reads, each second and nothing else: the clock, the available column of free -m, and the
+# count of lines the file itself has written so far. git is used only between two runs: one checkout before the
+# first, one after the last, and a heartbeat before a file when the time since the last heartbeat and the
+# seconds that file took on the base together come to 900 s or more.
+# No start under 1,640 MB available or under 2,000 MB free on /; a file is stopped under 1,600 MB available.
+# Each file once. Bound of a file: three times its seconds on the base and 180 s more; a file cut by its bound
+# is NOT REPORTED and is not run again. No file is started later than 5,400 s after the first start (a file
+# then running is not cut by that); the files not reached are named NOT RUN.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=$1
+NEW=cc4f98b737d8996b080ffc5bff54e4b0f813a65c
+export GIT_AUTHOR_NAME="Brandon Church" GIT_COMMITTER_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+BEAT0=${BEAT0:-$(date +%s)}; SUM=/tmp/b6760.sum; : > $SUM; RUN0=$(date +%s)
+beat() { # <seconds the next file took on the base>
+  [ $(( $(date +%s) - BEAT0 + $1 )) -ge 900 ] || return 0
+  local TIP NOW C
+  TIP=$(git ls-remote origin refs/heads/agent/blender-table-beat | cut -f1)
+  git cat-file -e $TIP 2>/dev/null || git fetch -q origin agent/blender-table-beat
+  NOW=$(now)
+  C=$(printf 'Table: heartbeat of the second builder, %s MT\n\nAn empty commit: the tree is that of 3ae6afa1, nothing is changed.\nBetween two files of a run; nothing was open when it was made.\n\nCo-authored-by: Perplexity <noreply@perplexity.ai>\n' "$NOW" | git commit-tree 2c889cc536882b7c408c62bd856d043dd1d8be32 -p $TIP)
+  git push -q origin $C:refs/heads/agent/blender-table-beat && { echo; echo "HEARTBEAT $C at $NOW on $TIP (between two files)"; } | tee -a $OUT
+  BEAT0=$(date +%s)
+}
+one() { # <n> <seconds on the base> <what> <file or -> ; what: unit | browser | typecheck
+  local N=$1 BASE=$2 PROJ=$3 F=$4 LIMIT=$(( 3 * $2 + 180 )) A0 D0 F0 LEAST WHY="" PID X A E S LN LN0=0 SEEN="" CMD
+  if [ $(( $(date +%s) - RUN0 )) -gt 5400 ]; then echo "$N NOT RUN (later than 5,400 s after the first start): $F" | tee -a $SUM; return 4; fi
+  beat $BASE
+  if [ "$PROJ" = typecheck ]; then CMD="npm run typecheck"; F="npm run typecheck"; else CMD="env NO_COLOR=1 npx vitest run --project $PROJ $F"; fi
+  A0=$(av); D0=$(dk)
+  {
+  echo
+  echo "=== RUN $N $F on $(git rev-parse HEAD), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_')"
+  echo "COMMAND $CMD"
+  echo "BOUND stopped at $LIMIT s (on the base it took $BASE s)"
+  echo "df -m /: $(df -m / | tail -1)"
+  echo "START $(now); available $A0 MB (the available column of free -m), disk $D0 MB (the available column of df -m /)"
+  } >> $OUT
+  if [ "$(git rev-parse HEAD)" != "$NEW" ]; then echo "$N NOT STARTED (the tree is not $NEW): $F" | tee -a $SUM; return 8; fi
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under the floor" >> $OUT; echo "$N NOT STARTED (floor: $A0 MB available, $D0 MB disk): $F" | tee -a $SUM; return 3; fi
+  F0=$(date +%s); LEAST=$A0
+  setsid $CMD > /tmp/b6760.$N.out 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - F0 ))
+    LN=$(wc -l < /tmp/b6760.$N.out); if [ "$LN" != "$LN0" ]; then SEEN="$SEEN ${E}s:$LN"; LN0=$LN; fi
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  S=$(( $(date +%s) - F0 ))
+  {
+  cat /tmp/b6760.$N.out
+  [ -n "$WHY" ] && echo "$WHY"
+  echo "EXIT $X of $F"
+  echo "LINES WRITTEN BY THE FILE, as second:count of lines so far (read each second):$SEEN"
+  echo "END $(now), $S s by the wall; available at the least $LEAST MB, now $(av) MB (the available column of free -m), read each second; disk $(dk) MB"
+  } >> $OUT
+  local T; T=$(grep -E '^ +Tests ' /tmp/b6760.$N.out | tail -1 | sed -E 's/^ +//; s/ +/ /g')
+  if [ -n "$WHY" ]; then echo "$N NOT REPORTED ($WHY) after $S s, least available $LEAST MB: $F" | tee -a $SUM
+  elif grep -q 'Worker exited unexpectedly' /tmp/b6760.$N.out; then echo "$N DEAD WORKER exit $X, ended at $S s by the wall, least available $LEAST MB: $F" | tee -a $SUM
+  elif [ "$X" = 0 ]; then echo "$N GREEN exit 0 in $S s (base $BASE s), least available $LEAST MB, ended $(now): $F [$T]" | tee -a $SUM
+  else echo "$N RED exit $X in $S s (base $BASE s), least available $LEAST MB, ended $(now): $F [$T]" | tee -a $SUM; fi
+}
+: > $OUT
+{
+echo "B6760 (3): THE TYPECHECK AND THE 34 FILES ON cc4f98b7 (the trial's one commit laid on the top 0743e0b4)"
+echo "Runner /tmp/b6760.sh, started $(now) MT, Dec 11 2026. Headset: UNKNOWN."
+echo "before: HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|chrom')"
+} >> $OUT
+if [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED: the home tree is not clean" | tee -a $OUT; exit 7; fi
+C0=$(date +%s)
+git checkout -q --detach $NEW 2>> $OUT || { echo "CHECKOUT OF $NEW FAILED" | tee -a $OUT; git status --short | head -5 >> $OUT; exit 8; }
+echo "checkout of $NEW: $(( $(date +%s) - C0 )) s; HEAD $(git rev-parse HEAD), changes $(git status --short | wc -l); available $(av) MB, disk $(dk) MB" | tee -a $OUT
+RUN0=$(date +%s)
+one 1 29 typecheck -
+one 2 28 unit tests/table.cutalone.test.ts
+one 3 4 unit tests/scene.sal.slice-keys.test.ts
+one 4 88 unit tests/scene.sal.b707-sip-look.test.ts
+one 5 94 unit tests/men.lookstand.test.ts
+one 6 3 unit tests/scene.donnie.mouth-inside.test.ts
+one 7 8 unit tests/table.carryfan.test.ts
+one 8 6 unit tests/table.heldcards.test.ts
+one 9 203 unit tests/table.loosesteps.test.ts
+one 10 285 unit tests/table.fansteps.test.ts
+one 11 3 unit tests/scene.sal.befores-keep.test.ts
+one 12 60 unit tests/scene.sal.head-slice.test.ts
+one 13 3 unit tests/men.limit.test.ts
+one 14 6 unit tests/men.tells.test.ts
+one 15 6 unit tests/table.serve.promises.test.ts
+one 16 2 unit tests/scene.sal.loading.test.ts
+one 17 2 unit tests/scene.vince.loading.test.ts
+one 18 8 unit tests/scene.sal.vr-and-resilience.test.ts
+one 19 11 unit tests/table.onedraw.test.ts
+one 20 12 unit tests/table.perf-and-culling.test.ts
+one 21 15 unit tests/scene.sal.audio-and-perf.test.ts
+one 22 18 unit tests/scene.sal.lifecycle.test.ts
+one 23 23 unit tests/table.steady-alloc.test.ts
+one 24 18 unit tests/scene.donnie.mouth-neck.test.ts
+one 25 24 unit tests/scene.donnie.mouth-reach.test.ts
+one 26 2 unit tests/scene.donnie.mouth-rim.test.ts
+one 27 2 unit tests/scene.donnie.mouth-rows.test.ts
+one 28 3 unit tests/scene.donnie.mouth-tongue-width.test.ts
+one 29 48 unit tests/scene.sal.serve.test.ts
+one 30 111 unit tests/scene.sal.engine-integration.test.ts
+one 31 116 browser tests/scene.sal.collar.browser.test.ts
+one 32 181 unit tests/men.test.ts
+one 33 189 unit tests/shop.cap.test.ts
+one 34 191 unit tests/scene.sal.idle-start.test.ts
+one 35 883 unit tests/men.headdrawn.test.ts
+git checkout -q twentyone/local-fan-fourth 2>> $OUT
+{
+echo
+echo "SUMMARY (one line a run, in the order run)"
+cat $SUM
+echo "Headset: UNKNOWN"
+echo "after: HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|chrom'); whole $(( $(date +%s) - RUN0 )) s from the first start"
+echo B6760 DONE
+} >> $OUT
+echo "B6760 DONE $(now)"
