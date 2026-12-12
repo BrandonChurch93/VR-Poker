@@ -4451,3 +4451,27 @@ shape_normals_at_the_laugh_and_the_blink.json. Forecast:
 - VK31: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 4071 to 4439: the read (6:39 PM MT). VK30 FELL; VK31 held
+
+Tool of 700532846, not changed, run once; forecast at b97ae41c7
+before the run; record b6437/b6635_check_of_the_4_papers_
+lines_4071_to_4439_against_the_records_they_name.json, 255
+records. A check of my own paper; his record was among the
+records, and no number of these lines stands against it.
+- VK30 FELL: 497 numbers read, 484 found in a record (97.4 in
+  100; forecast 60 to 85), 13 in none.
+- VK31 held: the 13 (9 different), listed by the tool by line
+  and read by eye: line and commit names; the check before's
+  share (70.9); the lead's 679; z1's 1,770, STATED; two shares
+  said again (31.4, 86.3); the scratch's 13409779 as a name.
+  None stands as a count where a record holds another number.
+A LIMIT OF THIS CHECK, said by the tool's own first lines and
+now felt: it seeks a number in ANY of the records. With 255
+records (2,750 different leaves, the record's "leaves" cell)
+a tally such as 322 or 329 is found by chance. The share
+found says less with each record added; it does not say a
+found number stands by the right words. I do not lean on this
+share for these lines; the tables above were laid from their
+records by lines of my own, named so at each.
+Forecasts in all: 331 cells, 74 not held, 4 not judged.

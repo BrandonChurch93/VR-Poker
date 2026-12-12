@@ -1,0 +1,79 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 4071,
+ "toLine": 4439,
+ "records": 255,
+ "leaves": 2750,
+ "least": 100.0,
+ "numbersRead": 497,
+ "foundInARecord": 484,
+ "foundInNone": 13,
+ "notFound": [
+  {
+   "line": 4072,
+   "number": "3959",
+   "text": "## The check of this paper's lines 3959 to 4070: FORECAST (6:29 PM MT)"
+  },
+  {
+   "line": 4074,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, run ONCE, on lines 3959 to"
+  },
+  {
+   "line": 4074,
+   "number": "3959",
+   "text": "The tool of 700532846, not changed, run ONCE, on lines 3959 to"
+  },
+  {
+   "line": 4075,
+   "number": "4070",
+   "text": "4070 against: the b6635, b6632 and b6609 json records of b6437"
+  },
+  {
+   "line": 4086,
+   "number": "3959",
+   "text": "## The check of lines 3959 to 4070: the read (6:29 PM MT). VK28, VK29 held"
+  },
+  {
+   "line": 4088,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed, run once; forecast at 73090c034"
+  },
+  {
+   "line": 4093,
+   "number": "70.9",
+   "text": "- VK28 held: 151 numbers read, 107 found in a record (70.9 in"
+  },
+  {
+   "line": 4097,
+   "number": "679",
+   "text": "own share and the tallies said again; the lead's 679; sums"
+  },
+  {
+   "line": 4099,
+   "number": "1,770",
+   "text": "again; z1's 1,770, STATED; and shares in the rough's table"
+  },
+  {
+   "line": 4100,
+   "number": "31.4",
+   "text": "and its two notes (31.4 to 86.3, laid by a line of my own"
+  },
+  {
+   "line": 4100,
+   "number": "86.3",
+   "text": "and its two notes (31.4 to 86.3, laid by a line of my own"
+  },
+  {
+   "line": 4303,
+   "number": "13409779",
+   "text": "scratch 13409779; then my reader of 942c80bc8, not changed."
+  },
+  {
+   "line": 4319,
+   "number": "13409779",
+   "text": "after (ecafd11e, 13409779). Records, 14 of each: b6437/b6635_"
+  }
+ ]
+}
