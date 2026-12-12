@@ -3457,3 +3457,18 @@ and you say which in your next mail."
   guard: none differs). Next mail 9:05 AM at the latest. No
   start is running. Tally 784 cells, 181 not held, 5 not judged.
   Next item 222; next read ON.
+
+## Note of 8:45 AM MT Dec 12
+
+- Item 222 (by file, no start, no forecast): reads OL and OM by
+  how many rows stand at the point: the join-fitted rows read
+  over SCALED where 1 to 3 rows stand (92.2 in 100 of the sound
+  and cue files' point-frames on film; 62.4 of the lines'), and
+  under SCALED where 5 or more stand on the lines.
+- Read ON written (item 223): read OG's reader unchanged, parts
+  0.25, 0.5, 0.75, 1 of the join's face. Film SCALED / shared:
+  3.58 / 3.84; 6.02 / 4.41; 9.38 / 3.02; 13.73 / 0.01. Rough
+  4.24 / 4.66; 8.38 / 6.56; 13.64 / 5.07; 19.98 / 0.02. All six
+  cells held. Tally 790 cells, 181 not held, 5 not judged. Items
+  222, 223 NOT YET MAILED at this note. No start is running.
+  Next item 224; next read OO.

@@ -12749,3 +12749,53 @@ row, way, face or set is picked or offered.
 - ON6 (a GUESS): rough: at part 0.75 the shared rows read a mean
   off under SCALED's there.
 No cause supposed.
+
+### Read ON, written 8:45 AM MT Dec 12 (run 8:44 AM by its log)
+
+By sum at 0.25, 0.5, 0.75 and 1 of THE JOIN'S LAUGH AT HOLD 1,
+JAW 1 (every weight of it times the part), NOT FITTED, NO head
+file made, NO draw (read OG's reader 366f6a53a, unchanged, given
+that --face; two records b6437/b6945_the_off_at_0.25_0.5_0.75_
+and_1_of_the_joins_laugh_at_hold_1_jaw_1_under_rows_scaled_rows_
+made_and_rows_that_share_out_its_remainder_two_ways_a_row_on_
+every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 10 minutes (under 1 by its log);
+disk / at its start 2,965 MB. Heads read back: ecafd11e 0ede6f9a
+13409779. Its log of errors is empty. No frame of any file was
+read. The two ways read the same at every part, as in read OG.
+Film ecafd11e, TIER film, the lips' box, 799 points at each
+part; mean off (in 100 over 20 degrees): no rows; SCALED; MADE;
+shared:
+- 0.25: 8.56 (5.5); 3.58 (2.1); 2.3 (1.5); 3.84 (2.3).
+- 0.5: 15.28 (18.9); 6.02 (5.4); 4.91 (2.5); 4.41 (2.9).
+- 0.75: 21.59 (40.7); 9.38 (9.9); 8.56 (7.5); 3.02 (2.0).
+- 1: 28.0 (62.7); 13.73 (17.5); 13.42 (17.4); 0.01 (0.0).
+Rough 0ede6f9a, TIER rough, the lips' box, 444 points at each
+part:
+- 0.25: 9.52 (7.2); 4.24 (3.2); 3.16 (2.7); 4.66 (3.2).
+- 0.5: 17.34 (28.6); 8.38 (10.4); 7.47 (8.1); 6.56 (6.1).
+- 0.75: 24.75 (51.1); 13.64 (21.4); 13.24 (17.1); 5.07 (4.1).
+- 1: 32.77 (69.6); 19.98 (28.6); 20.55 (25.9); 0.02 (0.0).
+ON1 HELD (799; 28.0; 13.73; 13.42; 0.01; 444; 32.77; 19.98;
+20.55; 0.02). ON2 HELD (4.41 under 6.02). ON3 HELD (3.02 under
+5). ON4 HELD (3.84 over 3.58). ON5 HELD (4.41 over 4.25). ON6
+HELD (5.07 under 13.64).
+So by sum alone, at parts of the face the limit is now read at:
+(1) on film the rows fitted to it read a mean off under 5 at all
+four parts (3.84; 4.41; 3.02; 0.01) and 2.9 in 100 or fewer over
+20 degrees; SCALED reads 3.58 to 13.73 and 2.1 to 17.5 in 100.
+(2) They read over SCALED at the quarter part alone (film 3.84
+against 3.58; rough 4.66 against 4.24). (3) On rough they read
+over 5 at two parts (6.56 at the half; 5.07 at three quarters).
+(4) The half part is read OK's face h 0.5, j 0.5, and reads the
+same there (film 6.02; 4.91; 4.41).
+These are parts of one face, not the frames the page lays; over
+the files' frames reads OL and OM stand. Sums of no file: no
+head holds these rows, so the limit of 5 is MET by nothing here.
+Sums in memory; no file holds them; nothing here is a fit of a
+head, a draw or a px; no plan of a mend; no weight, row, way,
+face or set is picked or offered.
+Read against his records: none holds these (sought before the
+forecast). Why: NOT READ. No cause supposed. Nothing MET; no set
+picked or offered.
+- Tally: 790 cells, 181 not held, 5 not judged.
