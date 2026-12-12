@@ -986,3 +986,13 @@ Why: NOT READ. Nothing MET.
 Next: by file, no start. Mail 9:55 AM.
 
 SENT 9:11 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 9:15 AM MT Dec 12 (149 words)
+
+Clock 9:15 AM MT. Disk / 2957 MB. Tip 6630fef7f. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: none new. 185 of 816 fallen, 5 not judged.
+Item 230, by file (join 0743e0b4e): the page DOES hand the laugh-sound record to face.ts: store.ts line 281 sets it; man.ts lines 331, 332 hand the row; face.ts line 169 takes it. 9 of his 19 sound, cue rows have a manifest item and passing record, both sets; the 10 silent have none. With a record the laugh sound is active the WHOLE row: 1,821 of 2,551 sound, cue frames are never laid. F1.45 is sent "[happy] Ahh." and passes too.
+NOT READ: the packed road; the page as served.
+Guard: nothing new differs.
+Why: NOT READ. Nothing MET.
+Next: by file, no start: on which rows the whole join's face can stand. Mail 9:45 AM.
