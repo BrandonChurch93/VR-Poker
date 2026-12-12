@@ -7386,6 +7386,68 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Not NONE SEEN: three are named. Nothing placed, offered or
   laid. No head file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+276. Added 4:59 PM MT Dec 12: B7255: one film still at rest turned to face him; the deep red by part: the moment, the rules and the forecast, BEFORE the start.
+  ONE start granted by B7255 (1). Nothing named, offered or laid.
+  B7255 (1), (2): the moment, the forecast and the two rules,
+  written and pushed BEFORE the start and before the read.
+  THE APPROVED PICTURE: a copy at deliver/b7255/F3.copy.png
+  (0fdc9fa0; deliver/ is ignored by git), never the file in
+  references/approved. MISS: items 274 and 275 read the file in
+  references/approved itself (b7243_reads.driver.py).
+  THE START (ONE, granted by B7255 (1)): the tool
+  still_at_rest_turned_to_face_him.tool.mjs (c6398fdf, parsed
+  once by node --check), the join's tree /tmp/w/j3 (0743e0b4e),
+  film, 1920x1080, the page as it stands, no state set.
+  THE MOMENT: night.later, seed 3, autoplay; the first tick
+  from 100 on, read every 10, at which for 60 ticks Donnie's
+  action has been idle, he has no tells and no line of his
+  runs (his lineUntil passed, or nobody named Donnie in the
+  page's talk.speaking). By my walk of that night (rough) his
+  line E3.04 begins at tick 12 and his next, D1.09, at 629. I
+  expect a tick between 160 and 600. If none comes by 600 the
+  still is drawn at 600 and said NOT as named.
+  THE EYE: the page's own setCamera: place 0,1.2,0.9 (the
+  seat's, by file: eyeHeightM 1.2, half the table 0.6 + 0.3),
+  aim 0.79,1.25,0 (his face's middle, from his eyeballs'
+  places in a Dec 10 record less 3.5 cm; a guess to within a
+  few cm), 70 degrees: his face in the frame's middle.
+  LIMIT: that he does not move is read from the page's state,
+  not from two pictures; an idle breath is not ruled out.
+  THE COUNTS I EXPECT, against the approved rest face's copy
+  at the same size s (the rule of item 274; the tool of item
+  275, 989513da):
+  H1 width at the cheek row, still less the copy at s: under
+  20 px of size (I expect about +12);
+  H2 deep red on the redder cheek: 150 to 900 px (I expect
+  400); the copy at s under 100;
+  H3 the dark line under the jaw: 25 to 60 px wide (I expect
+  40); the copy none;
+  H4 the run ends within 240 s (I expect 160; wall 300); least
+  memory about 1,700 MB (the film run of B7203 fell to 1,694);
+  the run stops itself under 1,600 MB; root falls by 5 MB at
+  most.
+  (2) THE RULE FOR THE 3,142 PX, by file, on the still held
+  (efd0c78c, E3.04 tick 71, box 1745,1870,325,400, deep red as
+  in item 275, G under 86.9), each px in the first class that
+  takes it:
+  MOUTH: under the lowest px of Lum under 60 in its column,
+  where that column holds 6 or more such px in rows 360 to 400
+  (the moustache) and the column is 1800 or less; of these,
+  LIPS where R is 190 or more, INSIDE OF THE MOUTH otherwise;
+  RIM OF HAIR: within 2 px of a px of Lum under 60 (moustache,
+  sideburn, hair);
+  EAR: column 1858 or more (skin of the ear);
+  SKIN: the rest; its largest joined patch is printed with its
+  box. CLOTH: the box holds none by eye (the collar begins
+  under row 430); any px no class takes is printed.
+  SEEN BEFORE THE RULE: a cut of 6 times of that box with the
+  deep red marked: one large patch on the cheek, thin rims
+  about the moustache, some in the mouth's corner and the ear.
+  FORECAST for (2): K1 skin's largest patch over 2,000 of the
+  3,142; K2 lips and inside of the mouth together under 300;
+  K3 rim of hair 200 to 700; K4 the read under 20 s.
+  No head file, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

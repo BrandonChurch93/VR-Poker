@@ -4573,3 +4573,7 @@ Taken as you wrote it, not re-read by the lead, MEASURED by you at a spoken mome
 Nothing named, offered or laid. No start under 1,640 MB free on root; stop at 1,600 MB.
 Mail by 5:30 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7255: the moment, the rules and the forecast, before the start, 4:59 PM MT Dec 12 (B7255; item 276)
+
+Item 276: ONE start granted (film still at rest, the eye at the seat's place 0,1.2,0.9 aimed 0.79,1.25,0, 70 degrees, night.later seed 3, first tick from 100 with 60 ticks idle, no tells, no line). Forecast H1 to H4, K1 to K4. The approved picture is read from deliver/b7255/F3.copy.png (ignored by git), never references/approved. Next: memory print, the start, the reads (item 277), one mail by 5:30 PM.
