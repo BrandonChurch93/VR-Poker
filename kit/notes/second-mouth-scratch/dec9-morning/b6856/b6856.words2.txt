@@ -1,0 +1,26 @@
+B6856 words 2, written after c177's run and before any run of c178.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT c177 GAVE (print c177.out; wall 1 s; control HELD), at the 7 px of the +x end, mean dot:
+ the base's stored 0.582; the trial's own by its nine steps 0.118.
+ Anew at rest (the control), four ways: 0.535, 0.527, 0.590, 0.533. Three within 0.05 of 0.582, one at 0.055.
+ Anew from the nine's moved points, the same four ways: 0.347, 0.133, 0.368, 0.218.
+ Anew from mouthSmileLeft's move alone: 0.285, 0.147, 0.234, 0.159; its film step alone gives 0.197.
+ So the answer hangs on the way of summing. It is not one number. Over the whole head the stored NORMAL stands 10 to 14
+ degrees (mean) from normals made anew at rest: the film's stored normals are not made from its triangles alone.
+ At the low end the control fails (0.359 against 0.862): nothing is read there.
+MY FORECASTS FOR c177: control within 0.05: came. The nine nearer 0.118 than 0.582: came in 2 of 4 ways, not in the way
+ whose control is nearest. Within 0.10 of 0.118: 1 of 4 ways. mouthSmileLeft alone within 0.10 of 0.197: came, 4 of 4.
+ Cost 2 to 20 s: it took 1 s.
+
+WHY c178, inside B6856 (3)'s question (are the steps true to the moved points; does the fault lie in how they were made):
+ one shape alone stands near its points; the nine together do not, in 3 of 4 ways. c178 reads, by the same files:
+ (A) the film's steps against steps made from points, shape by shape, four ways: does any way give the film's steps back;
+ (B) nine steps made from points and ADDED, against ONE step made from the nine's move together, at the 7 px.
+FORECAST, before the run:
+ - (A) some way gives the film's steps back to within 0.05 (mean length) for all nine: 1 in 3.
+ - (B) the ADDED dot stands under the ONE-step dot in all four ways: 2 in 3. ADDED within 0.05 of 0.118 in a way or more: 1 in 2.
+ - cost: under 10 s; bound 150 s.
+What it cannot say: what a step should be. A sum on files, not a draw. It meets nothing.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
