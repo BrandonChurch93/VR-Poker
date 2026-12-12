@@ -1,0 +1,59 @@
+#!/usr/bin/env python3
+# B7005 (3): over the probe's prints, one file a way (no start): for each way of Donnie's fan the pairs of a part
+# of his left hand and a card that stand THROUGH (the probe's own line "ZZP SUM 1 any part through a card"), split
+# by where the CARD is on that tick, from the probe's own C lines (his cards, with the world's share):
+#   ON ITS WAY  the card is his and its share is between 0 and 1;
+#   IN HAND     the card is his and its share is 1.000;      IN ROW  his and 0.000;
+#   NOT HIS     the card has no C line on that tick (a card he has given up, or another's).
+# and the rim line (ZZP SUM 2), the most turn in a tick (ZZP Q), the action he is in on the way's first tick.
+#   python3 b7005.3.count.py.txt <name>=<glob of the way files> [<name>=<glob> ...]
+import re, sys, glob
+FJ = re.compile(r"(index|middle|ring|pinky|little)[12]$")
+def way(path):
+    L = open(path).read().split("\n"); C = {}; act = {}; q = []
+    head = next(l for l in L if l.startswith("ZZP HEAD"))
+    m = re.search(r"way (down|up) of the night.*? on tick (\d+);", head); d, S = m[1], int(m[2])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) ", l)
+        if m: C[(int(m[1]), m[2])] = float(m[4]); continue
+        m = re.match(r"ZZP T (\d+) \S+ doing (.+?)\.\d+ since", l)
+        if m: act[int(m[1])] = m[2]; continue
+        m = re.match(r"ZZP Q \d+ \S+ up \S+ turn ([\d.]+) degrees", l)
+        if m: q.append(float(m[1]))
+    anyl = next(l for l in L if l.startswith("ZZP SUM 1 any part through a card"))
+    rim = next(l for l in L if l.startswith("ZZP SUM 2 a card's rim"))
+    rimticks = int(re.search(r"through a card on (\d+) of (\d+) ticks", rim)[1])
+    rimdeep = float(re.search(r"deepest: ([\d.]+) mm", next(l for l in L if l.startswith("ZZP SUM 2 the deepest")))[1])
+    n = {}; deep = {}
+    for t, p, c, mm in re.findall(r"(\d+) (\w+) (card\.\d+) ([\d.]+)", anyl.split(":", 2)[2]):
+        s = C.get((int(t), c))
+        where = "NOT HIS" if s is None else "IN HAND" if s >= 1 else "IN ROW" if s <= 0 else "ON ITS WAY"
+        part = "joint" if FJ.match(p) else "palm" if p == "palm" else "thumb"
+        n[(where, part)] = n.get((where, part), 0) + 1
+        if float(mm) > deep.get((where, part), (0, ""))[0]: deep[(where, part)] = (float(mm), f"{p} {c} tick {t}")
+    return dict(S=S, d=d, act=act.get(S, "?"), n=n, deep=deep, rim=rimticks, rimdeep=rimdeep, turn=max(q) if q else None, movers=sum(1 for (t, c), s in C.items() if t == S and 0 < s < 1))
+KEYS = [("ON ITS WAY", "joint"), ("ON ITS WAY", "palm"), ("ON ITS WAY", "thumb"), ("NOT HIS", "joint"), ("NOT HIS", "palm"), ("NOT HIS", "thumb"), ("IN HAND", "joint"), ("IN HAND", "palm"), ("IN HAND", "thumb"), ("IN ROW", "joint"), ("IN ROW", "palm"), ("IN ROW", "thumb")]
+for arg in sys.argv[1:]:
+    name, pat = arg.split("=", 1); W = sorted((way(f) for f in glob.glob(pat)), key=lambda w: w["S"])
+    print(f"== {name}: {len(W)} ways ({sum(w['d'] == 'up' for w in W)} up, {sum(w['d'] == 'down' for w in W)} down)")
+    print("   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn")
+    for w in W:
+        g = [w["n"].get(k, 0) for k in KEYS]
+        print(f"   {w['S']} {w['d']} {w['act'].replace(' ', '_')} {w['movers']} | {g[0]} {g[1]} {g[2]} | {g[3]} {g[4]} {g[5]} | {g[6]} {g[7]} {g[8]} | {g[9]} {g[10]} {g[11]} | {w['rim']} | {'%.3f' % w['turn'] if w['turn'] is not None else 'none'}")
+    for sel, lab in ((lambda w: True, "all ways"), (lambda w: w["d"] == "down", "ways down"), (lambda w: w["d"] == "up", "ways up")):
+        X = [w for w in W if sel(w)]
+        tot = {k: sum(w["n"].get(k, 0) for w in X) for k in KEYS}
+        dp = {}
+        for w in X:
+            for k, v in w["deep"].items():
+                if v[0] > dp.get(k, (0, ""))[0]: dp[k] = (v[0], f"{v[1]}, way S {w['S']}")
+        print(f"   SUM {lab} ({len(X)}): " + "; ".join(f"{a} {b} {tot[(a, b)]}" for a, b in KEYS if tot[(a, b)]) + f"; ways with a rim through a card {sum(1 for w in X if w['rim'])} (ticks {sum(w['rim'] for w in X)}, deepest {max([w['rimdeep'] for w in X] or [0]):.3f} mm)")
+        print(f"   DEEPEST {lab}: " + "; ".join(f"{a} {b} {dp[(a, b)][0]:.3f} mm ({dp[(a, b)][1]})" for a, b in KEYS if (a, b) in dp))
+        print(f"   WAYS {lab} with a joint or the palm through a card ON ITS WAY: {sum(1 for w in X if w['n'].get(('ON ITS WAY', 'joint'), 0) + w['n'].get(('ON ITS WAY', 'palm'), 0))} of {len(X)}")
+    acts = sorted({w["act"] for w in W})
+    for a in acts:
+        X = [w for w in W if w["act"] == a]
+        print(f"   BY ACTION {a} ({len(X)} ways): ON ITS WAY joint {sum(w['n'].get(('ON ITS WAY', 'joint'), 0) for w in X)}, palm {sum(w['n'].get(('ON ITS WAY', 'palm'), 0) for w in X)}; NOT HIS joint {sum(w['n'].get(('NOT HIS', 'joint'), 0) for w in X)}, palm {sum(w['n'].get(('NOT HIS', 'palm'), 0) for w in X)}; rim ticks {sum(w['rim'] for w in X)}")
+    t = [w["turn"] for w in W if w["turn"] is not None]
+    print(f"   the most turn of a card of his in a tick, all ways: {'%.3f degrees' % max(t) if t else 'not printed'}")
+print("MEASURED by the second table's builder from the probe's prints; NOT CAST. Headset: UNKNOWN.")

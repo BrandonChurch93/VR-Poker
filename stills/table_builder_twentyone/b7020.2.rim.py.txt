@@ -1,0 +1,38 @@
+#!/usr/bin/env python3
+# B7020 (2): the probe's rim lines (ZZP R), way for way, the two trees side by side (no start). A crossing is an
+# ordered pair "the rim of A through B" on a tick. Each card of the pair is named by where it is on that tick,
+# from the probe's own C lines: WAY (his, share between 0 and 1), HAND (his, 1.000), ROW (his, 0.000), NOT HIS
+# (no C line on that tick: a card he has given up, or another's).
+#   python3 b7020.2.rim.py.txt <stem of the top's files> <stem of (a2)'s files>
+import re, sys, glob
+def way(path):
+    L = open(path).read().split("\n"); C = {}; out = []
+    S = int(re.search(r"on tick (\d+);", next(l for l in L if l.startswith("ZZP HEAD")))[1])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) ", l)
+        if m: C[(int(m[1]), m[2])] = float(m[4])
+    kind = lambda t, c: (lambda s: "NOT HIS" if s is None else "HAND" if s >= 1 else "ROW" if s <= 0 else "WAY")(C.get((t, c)))
+    for l in L:
+        m = re.match(r"ZZP R (\d+) rims through a card: (\d+) of (\d+) ordered pairs: (.*)", l)
+        if not m: continue
+        t = int(m[1])
+        for a, b, f, mf, bk, mb in re.findall(r"(card\.\d+)>(card\.\d+) front (\d+) \(\+([\d.]+)\) back (\d+) \(-([\d.]+)\)", m[4]):
+            out.append((t, a, b, kind(t, a), kind(t, b), min(float(mf), float(mb))))
+    return S, out
+T = {}
+for name, stem in (("top", sys.argv[1]), ("a2", sys.argv[2])):
+    for f in glob.glob(stem + ".donnie.*.out.txt"):
+        S, out = way(f); T.setdefault(S, {})[name] = out
+tot = {}
+for S in sorted(T):
+    row = []
+    for name in ("top", "a2"):
+        o = T[S][name]; k = {}
+        for t, a, b, ka, kb, d in o:
+            key = " through ".join((ka, kb)); k.setdefault(key, [0, 0.0, set()]); k[key][0] += 1; k[key][1] = max(k[key][1], d); k[key][2].add(t)
+            tt = tot.setdefault((name, key), [0, 0.0, set(), set()]); tt[0] += 1; tt[1] = max(tt[1], d); tt[2].add(t); tt[3].add(S)
+        row.append(f"{name}: " + ("; ".join(f"{key} {v[0]} crossings on {len(v[2])} ticks ({min(v[2])} to {max(v[2])}), deepest {v[1]:.3f} mm" for key, v in sorted(k.items())) or "none"))
+    if any(T[S][n] for n in ("top", "a2")): print(f"way S {S}: " + " || ".join(row))
+print(f"ways with no crossing on either tree: {sum(1 for S in T if not T[S]['top'] and not T[S]['a2'])} of {len(T)}")
+for (name, key), v in sorted(tot.items()): print(f"SUM {name}: the rim of a card {key.split(' through ')[0]} through a card {key.split(' through ')[1]}: {v[0]} crossings on {len(v[2])} ticks of {len(v[3])} ways, deepest {v[1]:.3f} mm")
+print("MEASURED by the second table's builder from the probe's prints; NOT CAST. Headset: UNKNOWN.")

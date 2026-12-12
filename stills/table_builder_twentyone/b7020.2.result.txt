@@ -1,0 +1,107 @@
+B7020 (1), (2): THE PROBE ON EVERY WAY OF DONNIE'S FAN IN THE
+NIGHT, THE TOP AND (a2) AT 90 mm, WAY FOR WAY
+The table's second builder, 7:39 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, with the command; NOT CAST by the
+first table. Headset: UNKNOWN against every number. Seed 2, rough
+tier, the list read. A scratch trial: not offered, not laid. No
+test of record run, written or changed; no bar set; nothing is
+called MET. Faults are FOUND, NOT MENDED, and called nothing more.
+
+THE TWO STARTS (bash /tmp/b7005.3.sh top, then a290; the probe
+zz_tipways as pushed at 784392cc, sha256 15414d6a...6b92c5, the
+same file MEASURED before the first start; ZZ_SEED=2 ZZ_MEN=Donnie)
+ the top 0743e0b4: 7:33:58 to 7:34:46 AM, 48 s, bound 125 s, exit
+  0, 1 passed; available column 7,179 MB before, 6,601 MB at the
+  least, 7,180 MB after.
+ (a2) at 90 mm 0e336246: 7:35:37 to 7:36:23 AM, 46 s, bound 125
+  s, exit 0, 1 passed; available column 7,179 MB before, 6,626 MB
+  at the least, 7,181 MB after.
+ Free on /: 9,772 MB before the first, 9,765 MB after the second.
+ Each: 45 ways found (24 up, 21 down), the same 45 on both trees
+ (diff of the ways' lines: 0), 3,780 ticks drawn, 45 files. The
+ probe taken out again each time; home 7a5b884d, 0 changes.
+
+THE CHECK THAT THE READING IS NOT CHANGED (diff, before any count)
+ the top, ways S 4699 and S 5965 against the print of 3:01 AM: the
+  head line and the 105 turn lines a way the old print has not;
+  other lines 0.
+ (a2) at 90 mm, the same two ways against the print of 6:42 AM:
+  the head line alone (2 lines of diff a way); other lines 0.
+ THE CHECK HOLDS ON BOTH TREES.
+
+THE TABLE, way for way: b7020.2.table.out.txt (python3 b7020.2.
+table.py.txt <the top's files> <(a2)'s files>). Its sums:
+                                       the top    (a2) 90 mm
+ A PART THROUGH A CARD OF HIS FAN ON ITS WAY, 45 ways
+  fingers' first and second joints      1,789      0
+  the palm                              303        0
+  ways with one or more                 45 of 45   0 of 45
+  (the top: 10 to 60 joints a way, 1 to 12 of the palm; deepest
+   joint 21.653 mm, palm 39.841 mm, both on the way S 21309)
+ A CARD'S RIM THROUGH A CARD
+  two cards of his fan on their way     0          0
+  ticks with any crossing (of 945)      43         24
+  ways with any crossing                9          8
+ All crossings lie on 9 ways DOWN on which 2 or 3 cards of his go
+ (S 12138, 18717, 26331, 31055, 46121, 50965, 55153, 60825,
+ 66665): the ways after he has given cards up. Every crossing has
+ a card that is NOT HIS on that tick (it has no line among his
+ cards: a card he has given up, on a path of its own):
+  one of his fan on its way and one     245        47
+   not his, crossings (ordered pairs    on 38      on 13
+   on a tick)                           ticks,     ticks,
+                                        9 ways     7 ways
+   deepest                              30.622 mm  13.168 mm
+  both not his                          25         25
+   (the same 25 on both trees, deepest 1.739 mm)
+ On the 24 ways up: 0 crossings on both trees.
+
+WHAT IS NEW ON (a2) AT 90 mm (FOUND, NOT MENDED)
+ Of its 47 crossings with a card not his, 6 are the top's own and
+ 41 are on (a2) alone, on 13 ticks of 7 ways; on 8 ticks (a2) has
+ such a crossing where the top has none. On one way, S 50965, the
+ deepest is deeper than the top's: 13.168 mm where the top has
+ 12.266 mm. On the other eight it is less (the top / (a2), mm:
+ 30.6/4.3, 12.5/11.1, 29.0/4.7, 23.3/5.5, 13.2/10.4, 13.1/10.0,
+ 20.9/none, 11.3/none).
+ So the bowed way takes his fan's cards out of his hand and out
+ of each other on every way read, and it meets a card he has
+ given up less often and less deep than the top does, but in
+ other places.
+
+WHAT THE TRIAL DOES NOT MOVE (the same on both trees, pair for
+pair and depth for depth; python3 b7005.3.count.py.txt, print
+b7020.2.count.out.txt)
+ a part through a card NOT HIS on that tick: 252 (202 joints, 50
+  of the palm; deepest joint 18.439 mm, palm 40.592 mm), all on
+  ways down;
+ a part through a card IN HIS HAND, the fan at rest: 224 joints
+  (deepest 2.818 mm), 1,126 of the palm (deepest 57.782 mm).
+ The thumb's two joints: 0 everywhere.
+ The most turn of a card of his in a tick: 25.339 degrees on both
+ trees (way S 55771); none over 30. The top's turn is now printed:
+ it is the same as (a2)'s on every way.
+
+FORECAST AGAINST READING (the forecast at 784392cc and 26542410)
+ INSIDE: ways 45, 24 and 21; ticks drawn 3,780; the second start
+  46 s in 44 to 56; (a2) with a card of his fan on its way 0 in 0
+  to 15; turn 25.339 in 25 to 26; the check.
+ FELL:
+  1. Time of the first start: 48 s where I wrote 75 to 100 s
+     (better side; written before the second start).
+  2. A card's rim through a card: I wrote 0 on every way of both
+     trees and called the line loose. It is 43 ticks on 9 ways on
+     the top and 24 on 8 on (a2). The first ways had no card
+     given up near the fan on its way.
+  3. With a card he gives up: I wrote 0 to 6 pairs a way on the
+     way's first tick. It is up to 42 a way (S 50965: 34 joints,
+     8 of the palm) over several ticks, the same on both trees.
+  4. The top, joints a way: I wrote 20 to 45; it is 10 to 60.
+
+WHAT THIS DOES NOT SAY
+ One seed. Donnie alone; Sal and Vince have no bowed way. The
+ probe's rule: skin points with their foot inside a card's
+ outline on both sides of its solid; near and not through is not
+ counted. A look at the ways with a card given up: none taken;
+ the stills of 6:13 AM are of S 4699 and S 5965, which have no
+ crossing. UNKNOWN to the eye.
