@@ -3754,3 +3754,9 @@ records, and no number of these lines stands against it.
   file: one overwritten, one removed. They are named so here
   and are quoted nowhere else.
 Forecasts in all: 299 cells, 72 not held, 3 not judged.
+
+## WRONG WORD 53, set right (6:17 PM MT): a clock
+
+The line above says run 1 and run 2 were "at 6:10 PM". 6:10 PM
+is when their section was written; the clock printed after the
+runs read 6:08 PM. No number of a head is touched by it.
