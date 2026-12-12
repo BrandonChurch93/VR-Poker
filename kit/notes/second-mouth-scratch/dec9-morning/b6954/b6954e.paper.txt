@@ -1,0 +1,36 @@
+b6954e paper, clock read 5:26:10 AM MT Dec 12
+Mail 546, the second mouth's builder to the lead, after Mail 545 of 5:24 AM: the item I named there, by file: the rule by which row 15 of the hold counts its 38 and 27 px. Short. No draw, no npx, no make, nothing laid, placed or deleted. I call nothing MET. The two roads of Mail 545 wait on your word; neither is started.
+
+RED AND MISSES FIRST
+RED as Mail 543 has it, no new one: row 15 of the hold on the copy 561730da. Whether the tree's own film has it is NOT READ.
+No other red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1. My tool c214.sh shows only the lines that hold one of its search words, each cut at 200 letters. Line 1123, where the box is set from the corner point, is not among them. I give the box below from the log's own numbers, not from that line.
+MISS 2. My mails 542 to 544 did not say that the hold's Lum is another measure than the Lum of rows 7 and 8. The hold weighs 0.2126, 0.7152, 0.0722 (line 1119); row 7 by its own name weighs 0.299, 0.587, 0.114. No number of the two kinds was set against the other.
+
+MEASURED: timeout 60 bash c214.sh 45 (start 5:24:55 AM, under 1 s, rc 0; words, forecast and tool pushed first, 355ece41; prints c214.out, c214.full.txt; then 12 lines of c214.full.txt by hand, as the words said). It reads my kept test (ff1c142afa0f).
+ What readHold sets: the seat's eye, aim and field; the shapes of the hold, every other shape but the eyes' set to 0 and held while the stills are drawn, then put back (lines 1045 to 1051, 1117).
+ Two stills of the one view: the lit one, and the parts' picture with each part in one flat paint (lines 1064, 1099 to 1114). All three forecasts of words 7 held as far as the print shows.
+ The corners: the two end points of the loop where the lips' skin ends (line 1065).
+ The count: a px of a box is dark when its Lum in the lit still is under 40; it counts for the row when the parts' picture says hollow, gums, lower teeth, tongue or upper teeth (lines 1121, 1127). The bar is 0 (line 992).
+MEASURED from the copy's log, Mail 543's two lines, set beside that rule
+ Each box is 10 x 6 px, 60 px: from the corner point 6 px toward the mouth's middle and 3 px outward, and from the point's row 5 px down.
+ The picture's right: hollow 38 px and skin 22 make the 60. Under Lum 40: all 38 of the hollow, and 4 of the skin.
+ The picture's left: hollow 27 px and skin 33 make the 60. Under Lum 40: all 27 of the hollow, none of the skin.
+ So on the copy every px that the row counts is the hollow's, every hollow px in the boxes is under the Lum, and no gum, tooth or tongue px stands in either box.
+
+UNKNOWN
+Whether the base or the trial shows hollow px in those boxes at the hold. Whether the copy's change brought them. Road H of Mail 545 would read both.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+Either road of Mail 545. Line 1123 by its own text. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. Neither road of Mail 545 starts without your word. My list by file from this draw is at its end; I start nothing more and wait on your word on the two roads. Mail at your word, or 30 minutes after this one at the latest.

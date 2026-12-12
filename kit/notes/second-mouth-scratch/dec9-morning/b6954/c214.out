@@ -1,0 +1,46 @@
+c214: my kept test, what readHold sets and counts. sha ff1c142afa0f, 1185 lines.
+A. the lines of the whole file that set a name beginning HOLD_ :
+991:const HOLD_DARK = 40;
+992:const HOLD_PIT_BAR = 0;
+993:const HOLD_LINE_BAR = 0;
+B. lines 1034 to 1160 that speak of a shape, the tick, the eye, the loop, a corner, a box, the dark, a lum or the parts (line: text, cut at 200):
+1036: m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = a.eye; m.lookSince = 1080;
+1037: api.setCamera(a.eye, a.aim, a.fov);
+1038: api.still("eyes");
+1045: const kept = meshes.map((o) => o.morphTargetInfluences.slice());
+1046: let shapesSet = 0;
+1048: if (k in a.shapes) { o.morphTargetInfluences[i] = a.shapes[k]; shapesSet++; } else if (!k.startsWith("eye")) o.morphTargetInfluences[i] = 0;
+1050: const real = meshes.map((o) => o.morphTargetInfluences);
+1051: meshes.forEach((o) => { o.morphTargetInfluences = new Proxy(o.morphTargetInfluences, { set: () => true }); });
+1060: let lit: Uint8ClampedArray, parts: Uint8ClampedArray;
+1061: let corners: { point: number; x: number; y: number }[] = []; let loopPoints = 0;
+1064: lit = await pixels(api.still("eyes"));
+1065: // the corners: the loop's two end points where this still stands them
+1072: const pieceAt = new Set<string>();
+1073: for (let i = 0; i < pos.count; i++) if (Math.round(prt.getX(i)) > 0) pieceAt.add(key(i));
+1076: if (Math.round(prt.getX(i)) !== 0 || !pieceAt.has(key(i))) continue;
+1077: loopPoints++;
+1081: if (loopPoints < 8) throw new Error(`the loop where the lips' skin ends holds ${loopPoints} points`);
+1086: const f = unit(sub(a.aim, a.eye)), r = unit(cross(f, [0, 1, 0])), u = cross(r, f), t = Math.tan((a.fov * Math.PI) / 360);
+1095: const d = sub([v.x, v.y, v.z], a.eye), zz = dot(d, f);
+1098: corners = [put(ib), put(ia)];
+1099: // the parts' picture, as (8) draws it
+1111: const flat = (mat: any): any => new T.MeshBasicMaterial({ color: marks ? 0xffffff : up ? 0xffff00 : low ? 0x00ffff : 0xff00ff, vertexColors: !!marks, side: mat.side, toneMapped: false });
+1114: try { parts = await pixels(api.still("eyes")); } finally { for (const [o, c] of dressed) { if (c) o.geometry.setAttribute("color", c); else o.geometry.deleteAttribute("color"); } }
+1117: meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
+1119: const lum = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return 0.2126 * lit[i]! + 0.7152 * lit[i + 1]! + 0.0722 * lit[i + 2]!; };
+1120: const partAt = (x: number, y: number): number => { const i = (y * a.W + x) * 4; return (parts[i]! > 127 ? 4 : 0) + (parts[i + 1]! > 127 ? 2 : 0) + (parts[i + 2]! > 127 ? 1 : 0); };
+1121: const piece = (k: number): boolean => k === 1 || k === 2 || k === 3 || k === 4 || k === 6;
+1122: const pits: Pit[] = corners.map((c, n) => {
+1124: const by = new Array<number>(8).fill(0), darkBy = new Array<number>(8).fill(0); let least = 255, sum = 0, darkPiece = 0;
+1126: const k = partAt(x, y), L = lum(x, y); by[k]!++; least = Math.min(least, L);
+1127: if (L < a.dark) { darkBy[k]!++; if (piece(k)) { darkPiece++; sum += L; } }
+1129: return { side: n === 0 ? "the picture's right" : "the picture's left", point: c.point, at: [+c.x.toFixed(1), +c.y.toFixed(1)], box: [x0, y0, x1, y1], by, darkBy, darkPiece, leastLum: +least.toFi
+1131: // the line above the tooth tops
+1132: const bx0 = Math.round(Math.min(corners[0]!.x, corners[1]!.x)) - 20, bx1 = Math.round(Math.max(corners[0]!.x, corners[1]!.x)) + 20, by0 = Math.round(Math.min(corners[0]!.y, corners[1]!.y)) - 25,
+1134: let columns = 0, withLine = 0, linePx = 0; const lineBy = new Array<number>(8).fill(0);
+1136: let top = -1;
+1139: for (let q = 0; q < 6; q++) if (!(lum(x, y + q) >= 90 && gr(x, y + q) >= 0.7)) { run = false; break; }
+1140: if (run) { top = y; break; }
+1142: if (top < 0 || top - by0 < 4) continue;
+(11 lines left out of 56; limit 45)
