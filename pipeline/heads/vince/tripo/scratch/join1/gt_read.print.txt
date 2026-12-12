@@ -1,0 +1,79 @@
+capped: root 2179 MB, /dev/shm 3396 MB, memory 6604 MB free, 2:16:14 PM
+gt_read.py | the bound 20 s | at the start root free 2178 MB, memory available 6598 MB (no run with either under 1,640 MB), /dev/shm 3395 MB
+TIER rough | public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head: 7439 points, 12646 triangles | attributes: COLOR_0, NORMAL, POSITION, TANGENT, TEXCOORD_0, TEXCOORD_1, _PART | targets: 68, the first holds ['POSITION']
+  G1. the head's material, whole: {"name": "clay_head", "normalTexture": {"index": 1}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}, "roughnessFactor": 1}}
+      the base colour: image "his_colour" | image/jpeg | 113215 B | 1024 x 1024 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_0
+      the normal picture: image "his_normal" | image/png | 1159669 B | 1024 x 1024 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_0
+      the metallicRoughness picture: image "his_roughness_one_number" | image/png | 75 B | 4 x 4 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_1
+      the occlusion picture: the material names none
+      the emissive picture: the material names none
+      the whole metallicRoughness picture: the share of its texels with B over 0: 0.0000 | its B least, middle, greatest: 0, 0, 0 | its G: 95, 95, 95
+  the pose by its source: /dev/shm/join1/lining_stills/rough_placed/weights.jsonl | action laugh, line C6.21, tick 1260 | 22 shapes, of them 22 the file holds
+  G4. the lips' line: 73 points of the 144 the file names | at my pose its mean z 27.47; the skin's z from -179.38 to 93.65 (the file's units times 1,000)
+  the seat's map: /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png.geo.json | the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+  PART 4 (gums): 322 points | COLOR_0's middle: 115, 29, 29
+    G2. the base colour at the points, least, middle, greatest: R 255, 255, 255 | G 255, 255, 255 | B 255, 255, 255
+    G2. the normal picture at the points, least, middle, greatest: R 128, 128, 128 | G 128, 128, 128 | B 255, 255, 255
+    G2. the metallicRoughness picture at the points, least, middle, greatest: R 0, 0, 0 | G 95, 95, 95 | B 0, 0, 0
+    G2. roughness (factor 1.000 times G), least, middle, greatest: 0.373, 0.373, 0.373 | metalness (factor 0.000 times B): 0.000, 0.000, 0.000
+    G3. stored NORMAL against the surface's own, degrees, least, middle, greatest: at rest 0.00, 0.00, 0.00 (over 20: 0, over 90: 0) | at my pose 0.00, 0.74, 78.31 (over 20: 4, over 90: 0)
+    G4. at my pose, all 322 points: (a) mm to the nearest point of the line: 3.52, 46.85, 117.92 | (b) that line point's z less the point's z: -4.45, 33.29, 99.84 | the part's mean z -24.24
+    G4. THE SEEN (points of the part in the 43 triangles that hold a point of the part and win a px from the seat): 50 points: (a) 38.63, 54.30, 112.45 | (b) 18.39, 41.76, 97.32
+  PART 3 (tongue): 57 points | COLOR_0's middle: 144, 41, 37
+    G2. the base colour at the points, least, middle, greatest: R 255, 255, 255 | G 255, 255, 255 | B 255, 255, 255
+    G2. the normal picture at the points, least, middle, greatest: R 128, 128, 128 | G 128, 128, 128 | B 255, 255, 255
+    G2. the metallicRoughness picture at the points, least, middle, greatest: R 0, 0, 0 | G 95, 95, 95 | B 0, 0, 0
+    G2. roughness (factor 1.000 times G), least, middle, greatest: 0.373, 0.373, 0.373 | metalness (factor 0.000 times B): 0.000, 0.000, 0.000
+    G3. stored NORMAL against the surface's own, degrees, least, middle, greatest: at rest 0.00, 0.00, 0.00 (over 20: 0, over 90: 0) | at my pose 1.10, 6.57, 10.44 (over 20: 0, over 90: 0)
+    G4. at my pose, all 57 points: (a) mm to the nearest point of the line: 17.54, 30.39, 62.87 | (b) that line point's z less the point's z: 13.60, 22.99, 41.68 | the part's mean z 8.38
+    G4. THE SEEN (points of the part in the 18 triangles that hold a point of the part and win a px from the seat): 13 points: (a) 21.43, 30.85, 46.66 | (b) 17.29, 23.42, 31.47
+TIER film | public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head: 28273 points, 50600 triangles | attributes: COLOR_0, NORMAL, POSITION, TEXCOORD_0, _PART | targets: 68, the first holds ['POSITION']
+  G1. the head's material, whole: {"name": "clay_head", "normalTexture": {"index": 1}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 1.0, "metallicRoughnessTexture": {"index": 2}, "roughnessFactor": 1.0}}
+      the base colour: image "his_colour" | image/jpeg | 365762 B | 2048 x 2048 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_0
+      the normal picture: image "his_normal" | image/jpeg | 1175677 B | 2048 x 2048 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_0
+      the metallicRoughness picture: image "his_roughness" | image/png | 163173 B | 512 x 512 px | as stored its mode is RGB, read here as RGB | by TEXCOORD_0
+      the occlusion picture: the material names none
+      the emissive picture: the material names none
+      the whole metallicRoughness picture: the share of its texels with B over 0: 0.9890 | its B least, middle, greatest: 0, 11, 50 | its G: 15, 102, 241
+  the pose by its source: /dev/shm/join1/lining_stills/film_placed/weights.jsonl | action laugh, line C6.21, tick 1260 | 22 shapes, of them 22 the file holds
+  G4. the lips' line: 424 points of the 946 the file names | at my pose its mean z 17.39; the skin's z from -178.87 to 93.70 (the file's units times 1,000)
+  the seat's map: /dev/shm/join1/lining_stills/film_placed/vince_film_seat_laugh_t60.png.geo.json | the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+  PART 4 (gums): 1117 points | COLOR_0's middle: 115, 29, 29
+    G2. the base colour at the points, least, middle, greatest: R 255, 255, 255 | G 255, 255, 255 | B 255, 255, 255
+    G2. the normal picture at the points, least, middle, greatest: R 128, 128, 128 | G 127, 127, 127 | B 254, 254, 254
+    G2. the metallicRoughness picture at the points, least, middle, greatest: R 255, 255, 255 | G 199, 199, 199 | B 0, 0, 0
+    G2. roughness (factor 1.000 times G), least, middle, greatest: 0.780, 0.780, 0.780 | metalness (factor 1.000 times B): 0.000, 0.000, 0.000
+    G3. stored NORMAL against the surface's own, degrees, least, middle, greatest: at rest 0.00, 0.00, 0.00 (over 20: 0, over 90: 0) | at my pose 0.00, 0.36, 61.12 (over 20: 18, over 90: 0)
+    G4. at my pose, all 1117 points: (a) mm to the nearest point of the line: 2.75, 41.68, 118.88 | (b) that line point's z less the point's z: -3.87, 27.46, 92.59 | the part's mean z -21.63
+    G4. THE SEEN (points of the part in the 96 triangles that hold a point of the part and win a px from the seat): 103 points: (a) 31.18, 46.75, 77.94 | (b) 18.05, 31.62, 67.30
+  PART 3 (tongue): 230 points | COLOR_0's middle: 144, 41, 37
+    G2. the base colour at the points, least, middle, greatest: R 255, 255, 255 | G 255, 255, 255 | B 255, 255, 255
+    G2. the normal picture at the points, least, middle, greatest: R 128, 128, 128 | G 127, 127, 127 | B 254, 254, 254
+    G2. the metallicRoughness picture at the points, least, middle, greatest: R 255, 255, 255 | G 199, 199, 199 | B 0, 0, 0
+    G2. roughness (factor 1.000 times G), least, middle, greatest: 0.780, 0.780, 0.780 | metalness (factor 1.000 times B): 0.000, 0.000, 0.000
+    G3. stored NORMAL against the surface's own, degrees, least, middle, greatest: at rest 0.00, 0.00, 0.00 (over 20: 0, over 90: 0) | at my pose 0.71, 5.85, 24.10 (over 20: 2, over 90: 0)
+    G4. at my pose, all 230 points: (a) mm to the nearest point of the line: 13.39, 29.91, 70.84 | (b) that line point's z less the point's z: 6.53, 22.24, 51.30 | the part's mean z 5.15
+    G4. THE SEEN (points of the part in the 43 triangles that hold a point of the part and win a px from the seat): 25 points: (a) 18.95, 32.37, 46.64 | (b) 12.22, 24.20, 31.25
+G1, tier against tier, the head's material field by field:
+    name: rough "clay_head" | film "clay_head" | the same
+    normalTexture.index: rough 1 | film 1 | the same
+    pbrMetallicRoughness.baseColorTexture.index: rough 0 | film 0 | the same
+    pbrMetallicRoughness.metallicFactor: rough 0 | film 1.0 | DIFFERS
+    pbrMetallicRoughness.metallicRoughnessTexture.index: rough 2 | film 2 | the same
+    pbrMetallicRoughness.metallicRoughnessTexture.texCoord: rough 1 | film "not held" | DIFFERS
+    pbrMetallicRoughness.roughnessFactor: rough 1 | film 1.0 | the same
+G3, tier against tier: for each film point the nearest rough point of the same part at rest:
+    gums: mm between them, least, middle, greatest: 0.01, 3.84, 20.34 | degrees between their stored normals: 0.47, 16.45, 176.78 (over 20: 471 of 1117)
+    tongue: mm between them, least, middle, greatest: 0.53, 3.77, 27.48 | degrees between their stored normals: 1.79, 31.97, 179.12 (over 20: 154 of 230)
+MY LIMITS, each for gums and for tongue (rough's middle, film's middle):
+    L1 metalness (more than 0.02 apart is UNLIKE): gums 0.0, 0.0 (apart 0.000); tongue 0.0, 0.0 (apart 0.000): ALIKE
+    L2 roughness (more than 0.02 apart is UNLIKE): gums 0.373, 0.78 (apart 0.408); tongue 0.373, 0.78 (apart 0.408): UNLIKE
+    L3 the base colour's texel (more than 2 apart is UNLIKE): gums [255.0, 255.0, 255.0], [255.0, 255.0, 255.0] (apart 0.000); tongue [255.0, 255.0, 255.0], [255.0, 255.0, 255.0] (apart 0.000): ALIKE
+    L4 the normal picture's texel (more than 4 apart is UNLIKE): gums [128.0, 128.0, 255.0], [128.0, 127.0, 254.0] (apart 1.000); tongue [128.0, 128.0, 255.0], [128.0, 127.0, 254.0] (apart 1.000): ALIKE
+    L5 stored normals, the middle angle at my pose (more than 5 apart is UNLIKE): gums 0.744, 0.362 (apart 0.382); tongue 6.569, 5.851 (apart 0.718): ALIKE
+    L6 depth, the middle of (b) for THE SEEN (more than 1.0 apart is UNLIKE): gums 41.756, 31.62 (apart 10.135); tongue 23.424, 24.198 (apart 0.774): UNLIKE
+THE FORECAST, line by line:
+    L1 UNLIKE: NOT HELD | rough's metalness 0 at every point: HELD | film's middle over 0 for the gums: NOT HELD (0.0)
+    L5 ALIKE: HELD | L6 ALIKE: NOT HELD
+ended in 1.9 s. No file was written; nothing was made or drawn.
+capped: exit 0
