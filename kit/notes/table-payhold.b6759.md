@@ -3092,3 +3092,23 @@ takes the other's place. Which of them is the like of a count in his reach.ts I 
 my own earlier paper only.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed; no limit
 moved; nothing sent to the men's builder or the joiner. tests/zz_paytake.test.ts taken out after start 1.
+
+### 45.18 (B7085 (1)): CLEARING, written before anything is removed
+MY PAPER 45.17 MISREAD three of the nine: it counted full path names only. A second road (git grep of the
+stills commit 5dbd8d4a for the folder by a tool's variable) finds tools there that point at an "out" folder
+through D: b6785.strip.tools/paystrip.py.txt line 34 and paystrip_push.sh.txt lines 4, 11, 12 (D=/home/user/pay,
+O=$D/out), tools/strip_push.sh.txt lines 5 and 13 (D=/home/user/strip, O=$D/out), tools/see_count2.py line 120
+({D}/out/). By B7085 (1), "No folder a record points at is touched": /home/user/see/out (4,080 kB, 16 files),
+/home/user/pay/out (3,760 kB, 2 files) and /home/user/strip/out (16,920 kB, 21 files) are NOT removed.
+THE SIX I REMOVE (MEASURED, du -sk and find; no folder inside any):
+- /home/user/see/join, 24,652 kB, 10 files
+- /home/user/see/b6012, 576 kB, 5 files
+- /home/user/see/b6019, 1,480 kB, 15 files
+- /home/user/see/b6039, 592 kB, 8 files
+- /home/user/strip/first, 51,820 kB, 25 files
+- /home/user/strip/second, 52,116 kB, 25 files
+No record points at any of the six, by two roads over all 1,255 files of the stills commit 5dbd8d4a: 0 lines
+name the full path, and 0 lines name "/first", "/second", "b6012", "b6019" or "b6039" in any form; "/join" is
+named on 3 lines, each the words "tests/join.oneglass.walk.ts" in a probe's comment, not the folder. My paper
+branch names each once, in 45.17's own list. agent/blender-table 9b6eac12: 0 lines. NOT READ: other branches'
+papers. / before: 1,839 MB free. About 128 MB forecast back.
