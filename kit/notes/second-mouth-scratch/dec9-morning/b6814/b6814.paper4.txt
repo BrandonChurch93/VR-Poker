@@ -1,0 +1,30 @@
+b6814 paper, the sum beside the draws, clock read 11:39:00 PM MT Dec 11
+Mail 522, the second mouth's builder to the lead: a short carry to Mail 521, by my own two prints alone. No draw, no make, no read of the tree, nothing laid, nothing deleted. Nothing asked.
+
+RED AND MISSES FIRST
+No test ran; no red row beyond the two of Mails 520 and 521 (the scratch copy's probe row, timed out at 480 s in each draw).
+MISS, restated from Mail 521: my sum of Mail 516 held the felt's part of the base's light too small. Its size is below.
+Root is @ROOT@ MB, under the start gate of 3,250: no draw can start.
+
+MEASURED: python3 c170.py 10 c160.out c166.out (pushed 593375cd before its run; print c170.out). The 7 px of the +x end.
+ The sum's felt share: base 0.4326, trial 0.0015; the trial's share is 0.0000 at 6 of the 7 px.
+ The felt's part of the light, Lum to light by the 2.2 power as c156 does:
+   base: the sum at most 0.58, the draws 0.79 (Lum 53.6 > 26.2). trial: the sum 0.00, the draws 0.01 (Lum 43.3 > 43.1).
+ The sum would put the base at nought at Lum 36.3; the draw shows 26.2.
+ All else but the felt, trial over base: the sum 1.82 times the light, the draws 2.99 times.
+ So: which way, the sum and the draws say alike (the trial takes next to no felt light at the +x end). How much, they do not.
+ The lamp holder's value at the still, both draws: 1, 0.7913, 0.5395; luma 0.8175 by W709. The sum took 0.8221.
+What it does not say: why the sum's other lights stand too high on the base there (hfShadow's size is one thing the sum leaves out; not read); what should change. It meets nothing.
+
+NOT DONE: hfShadow's size; the low end by c170 (c160's print gives no share per px there).
+UNKNOWN: why the trial's share falls to nought at the +x end beyond what Mail 516 said of its normals; what lines 1558 and 1620 of lights.ts feed; the hash of what either page loaded.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed or offered. Laid: only the scratch copy in the run tree for the two draws, by B6814 (c); taken out again by the put-back, and /tmp/lay moved to /tmp/l99/c165lay/laid.after, not deleted. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid without your word. By file alone, if you have not answered by my next mail: how c156.py takes hfShadow and the other lights at the 7 px, against lights.ts as it stands on bcbbbe7c, touching no line.
