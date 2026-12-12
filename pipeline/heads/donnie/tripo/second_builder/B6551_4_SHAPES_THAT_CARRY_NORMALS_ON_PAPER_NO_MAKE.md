@@ -4884,7 +4884,7 @@ The ends: x -40..-20 and 20..40, y -100..-78 mm (the two I used before).
 TIER film, NOT FITTED. Not a draw. It calls nothing MET.
 Read against his records, AFTER I had written here that I had (a
 claim written before it was read, again; see wrong word 59 below):
-rg of a line's name ([A-H]n.nn) in T/*.json finds 31 records, 27 of
+rg of a line's name ([A-H]n.nn) in T/*.json finds 28 records, 24 of
 them his. They read frames of line files as px of a draw (line A6.79
 frames 171, 99, 128, 119; neck px at D2.78, D2.83, E1.08, E1.10,
 E5.08) and one reads the faces files' jaw
@@ -4912,7 +4912,8 @@ page's items 96 and 97, the ES read above, the state note, the NOT
 MET list, and my 7:05 PM mail's "none of his reads a frame") is
 wrong as worded. Records of his DO read frames of Donnie's line
 files: as px of a draw (the chin, the upper lip, the neck in the
-mouth, the turned px; line A6.79 and five more lines), and
+mouth, the turned px; nine names of files in all: A6.79, C6.21,
+D2.10, D2.78, D2.83, E1.08, E1.10, E5.08, F1.32), and
 faces_files_jaw_alone_rows.json (f5fb0971b, Dec 8) reads every faces
 file's jawOpen. What holds, by the search named in the WL forecast:
 none of his reads the SHADED NORMAL at a frame of a line file. The
@@ -4929,3 +4930,11 @@ files of Donnie (170 line, 3 cue, 16 sound); byte 173 (173 / 255 =
 0.678) is reached in D2.78 (frame 21), D2.83 (62), E1.08 (19) and
 E1.10 (17). The two agree on the value; the file named differs
 because four files reach it.
+
+Wrong word 60 (7:10 PM MT): at 461053ec3 I wrote "31 records, 27 of them
+his" and "five more lines", counted by eye from a list. Counted by a
+line of my own, NOT a committed reader (first commit of each record
+set against 2c1ff4ebe): 28 records in T name a line, 24 of them his,
+4 mine; 3 of his hold the word "normal"; his name nine files. Set
+right above by this commit. Stood pushed about three minutes; no mail
+carried it.
