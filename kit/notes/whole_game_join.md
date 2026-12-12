@@ -7010,3 +7010,12 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - No word from the lead since B6700. Nothing laid, nothing joined, no load run since 7:20 PM.
 - MEASURED 9:53:31 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
   `pgrep -fc 'vitest run'` 0.
+
+### Heartbeat, holding (clock read 10:10:00 PM MT Dec 11; root free 1,776 MB)
+- No word from the lead to me since B6700. Nothing laid, nothing joined, no load run since 7:20 PM.
+- MEASURED 10:10:00 PM: line's tip on GitHub 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (`git ls-remote origin agent/whole-game-upper`); chain pid 26565 alive, idle;
+  `pgrep -fc 'vitest run'` 0.
+- STATED by the third reader (mail of 9:55 PM, turns 59, 60): rough reload 66 readings = 60 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.48 and 4.48 s;
+  film reload red by name (62.73, 62.33 s); headset A, B, B4478, B4561 66 of 66 green. No red off the list; nothing asked; no answer owed.
+- A mail of the third reader at 10:00 PM reached me: it answers a ruling B6775 of the lead to it from its own records by about 10:15 PM. B6775 was not
+  sent to me; what it asks is UNKNOWN to me. Nothing for me to do on it.
