@@ -157,7 +157,7 @@ B6632: owed 5:59 PM as set; B6627 (3) answered 5:34 PM.
 Tip 482e7d051, then this.
 ```
 
-## Mail to /root, 5:45 PM MT Dec 11, 149 words, sooner: the scratch branch's tip moved (a wrong word in a pushed note another builder may lean on), NOT YET SENT
+## Mail to /root, 5:45 PM MT Dec 11, 149 words, sooner: the scratch branch's tip moved (a wrong word in a pushed note another builder may lean on), SENT
 
 ```
 5:45 PM MT, sooner: the scratch branch's tip moved. Forecasts: 67 of 252 fell. Disk 1,610 MB, under the floor.
