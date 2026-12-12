@@ -62,17 +62,19 @@ Beside the table:
 5. STATED limits: lines 2 and 3 are read on rough alone, film from the seat NOT READ; line 1's count is from the draws'
    eye, not the seat's own. Line 1 stands first because it is tens of px in every laugh; 2 and 3 are 2 px and 1 px.
 
-## (4) One line, by file
+## (4) One line, by file (put right after the first push: I had named export_head.py's reduce() alone as the step)
 
 No step of my build lays the upper teeth of the pair on the tip: the tip's Vince rough head holds 818 upper-teeth
 triangles (b6428/out/apart.out line 1, MEASURED), my piece holds 230 rough and 1,452 film (built/piece.json), so those
-teeth are the head's own, laid by pipeline/heads/vince/export_head.py (another builder's file): both tiers are written
-from one head.npz, each thinned by reduce() (line 511) to its own count (lines 28 and 31: film 1,250, rough 420
-points), so by that file they are meant to stand at one place and differ by the thinning alone; STATED from those
-lines, not measured. In my own build, were it laid: step 4 of fit_mouth.py, run once a tier by build.sh with one
-recipe (fit/vince.json: scale 1.84, one origin, pitch 0, no knob of the upper row by tier), so also meant at one place;
-the piece's two upper rows are authored within 0.5, 0.2 and 1.3 mm of each other by their bounds (x, y, z; times 1.84
-in the head).
+teeth are the head's own, made by another builder's files, read at the tip 0743e0b4: pipeline/heads/vince/mouth.py
+build() lays teeth_upper for film and rough on ONE arch (lines 199 to 202; its head words: "Both tiers are built by the
+same numbers: film with more rings, rough with fewer. Nothing is thinned afterwards"), and export_head.py lines 28 and
+31 name a thinning count for teeth_upper by tier (film 1,250, rough 420). Which of these, or which recipe under
+pipeline/heads/vince/tripo, made the placed pair's 818 and 2,462: NOT READ. By both files the two tiers are meant to
+stand at one place; STATED from those lines, not measured. In my own build, were it laid: step 4 of fit_mouth.py, run
+once a tier by build.sh with one recipe (fit/vince.json: scale 1.84, one origin, pitch 0, no knob of the upper row by
+tier), so also meant at one place; the piece's two upper rows are authored within 0.5, 0.2 and 1.3 mm of each other
+by their bounds (x, y, z; times 1.84 in the head).
 
 ## Standing
 
