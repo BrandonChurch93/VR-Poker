@@ -2702,3 +2702,21 @@ one pack; all of it comes back by a fetch. It would give back
 about 1,000 MB. No git gc.
 "His row 1" was not found in his README; I seek it no further:
 it is the lead's to pass.
+
+## B6632 (5:36 PM MT): what it takes and what it asks (5:38 PM MT)
+
+B6632, the lead, on my 5:30 PM mail: (1) line 40 taken; the one
+line on why 9 shapes still owed (sent in my 5:34 PM mail, which
+crossed it). (2) "Until the kit's list says otherwise I treat
+the first mouth's builder as that tool's owner; you change
+nothing in it and mail no one." (3) B6600 (3): my mail stands.
+(4) Taken as MEASURED by his reader on the scratch file: 98
+over 10 degrees at half peak and 43 at a quarter; "say in the
+5:59 PM mail out of how many each count is". (5) B6627 (3)
+stands (done 5:33 PM; mailed 5:34 PM). Mail 5:59 PM.
+Out of how many, from the two records b6437/b6609_his_reader_
+shape_normals_f133_peak_times_{0_5,0_25}_on_scratch_film_
+13409779.json, read now by a line of my own: his reader's
+pointsTheFaceMoves in the lips' box is 799 at half and 799 at a
+quarter; all of the head 9,650 at each. So 98 of 799 and 43 of
+799. With no rows (ecafd11e): 517 of 799 and 179 of 799.

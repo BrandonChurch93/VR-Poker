@@ -142,7 +142,7 @@ Tip 6b6aa731c, then this.
 Next: check of the paper's new lines. Mail 6:00 PM.
 ```
 
-## Mail to /root, 5:38 PM MT Dec 11, 146 words, sooner: a red not forecast, written before sending
+## Mail to /root, 5:38 PM MT Dec 11, 146 words, sooner: a red not forecast, SENT
 
 ```
 5:38 PM MT. RED, not forecast, and a miss of mine. Forecasts: 66 of 243 cells fell.

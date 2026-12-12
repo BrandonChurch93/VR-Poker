@@ -2107,3 +2107,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   passes it to the second mouth's builder, not I. No draw of
   mine. PB1 to PB4 held. One page item 84. Forecasts 241 cells,
   65 not held, 2 not judged. Next mail due 6:00 PM.
+- 5:38 PM MT Dec 11: A MISS OF MINE AND A RED: at 5:35 PM I typed
+  "git fetch origin" in /tmp/w/j3, which shares this .git. It
+  wrote pack-4511f3de (1,043 MB); / free fell to 1,612 MB,
+  UNDER the 2,000 floor. LESSON: never fetch in any tree here
+  but one named ref, forecast first with its bytes. NOTHING IS
+  REMOVED: the mend (that pack, 679 new remote-tracking names,
+  23 set back) waits on the lead's word; no git gc. No gate, no
+  browser run while under the floor. Mailed red 5:38 PM.
+  B6632 came 5:36 PM: the first mouth's builder is treated as
+  teeth_nodes.py's owner; change nothing, mail no one; say out
+  of how many (98 of 799; 43 of 799) in the 5:59 PM mail.
+  Forecasts 243 cells, 66 not held, 2 not judged.
