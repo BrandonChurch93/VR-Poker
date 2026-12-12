@@ -8028,3 +8028,20 @@ box, mean off in degrees (points over 20):
 - ME2 HELD: at 49 the rows read 9.33, under 11.06 with none.
 - Why: NOT READ; no cause supposed. Nothing MET.
 - Tally: 517 cells, 121 not held, 4 not judged.
+
+### Forecast MF, written 12:06 AM MT Dec 12, before the run
+
+By sum on paper, rough 0ede6f9a, TIER rough, NOT FITTED; my
+point-beside-point reader (168672869, not changed). NO head file
+made, no rough scratch, no draw. One face at the mean bytes read
+LR's record gives for the rough's 1,197 listed frames that hold
+neither pair (mouthSmile 92.2, viseme_aa 115.9, read from the
+record by a line of my own, NOT a committed reader): the smile
+pair at 92 with viseme_aa at 116; first set of rows the smile
+pair alone, second set all three shapes.
+
+- MF1 (a GUESS): rows on all three read a lower mean off than no
+  rows.
+- MF2 (a GUESS): rows on the smile pair alone read a lower mean
+  off than no rows.
+No cause supposed.
