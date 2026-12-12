@@ -1841,6 +1841,25 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   226,163 from those over 10. Why: NOT READ. Nothing MET.
 - Tally: 541 cells, 124 not held, 5 not judged.
 
+166. Added 1:08 AM MT Dec 12: B6879 (12:57 AM) read against my paper:
+  counts agree; its "NOT FITTED by any of the three sets" differs
+  in wording (NOT FITTED names the head file's state; my paper
+  stands; said in the 1:03 AM mail). Read MP by sum over every
+  frame, NO head file made (new reader further_off_point_frames_
+  by_how_many_shapes_with_a_row_move_the_point_by_sum_over_every_
+  frame.py, ed8ed7892; record b6437/b6879_further_off_point_
+  frames_by_how_many_shapes_with_a_row_move_the_point_by_sum_the_
+  nine_the_13_and_every_shape_film_ecafd11e_join_0743e0b4e.json):
+  MP1 to MP4 held. Film ecafd11e NOT FITTED, point-frames further
+  off than with no rows by over 10 degrees / nearer by over 10:
+  the nine 147,399 / 669,247; the 13 385,130 / 3,324,841; every
+  shape 351,693 / 5,686,954. Of the further off, those at points
+  where three or more shapes of the frame hold a row: 118,749 /
+  277,047 / 329,858; where one holds a row: 2,101 / 15,302 /
+  2,710. What in the summed rows sends them further off: NOT READ.
+  Nothing MET.
+- Tally: 545 cells, 124 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

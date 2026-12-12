@@ -1,0 +1,367 @@
+{
+ "tool": "further_off_point_frames_by_how_many_shapes_with_a_row_move_the_point_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "first": {
+  "rows": [
+   "jawOpen",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight"
+  ],
+  "rowsNamed": 9,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "over10WithNoRows": 7959024,
+   "over10WithTheSetsRows": 6543011,
+   "furtherOffByOver10": 147399,
+   "nearerByOver10": 669247
+  },
+  "byClass": [
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 0,
+    "over10WithNoRows": 0,
+    "over10WithTheSetsRows": 0,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 2061941,
+    "over10WithNoRows": 469059,
+    "over10WithTheSetsRows": 469059,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 832188,
+    "over10WithNoRows": 8185,
+    "over10WithTheSetsRows": 5534,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 728
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 10040249,
+    "over10WithNoRows": 3351975,
+    "over10WithTheSetsRows": 3096848,
+    "furtherOffByOver10": 2101,
+    "nearerByOver10": 14503
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 92790,
+    "over10WithNoRows": 45307,
+    "over10WithTheSetsRows": 20552,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 29700
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 5702097,
+    "over10WithNoRows": 1901107,
+    "over10WithTheSetsRows": 1367346,
+    "furtherOffByOver10": 26549,
+    "nearerByOver10": 176765
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 150658,
+    "over10WithNoRows": 91741,
+    "over10WithTheSetsRows": 31578,
+    "furtherOffByOver10": 78,
+    "nearerByOver10": 66013
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 4077604,
+    "over10WithNoRows": 2091650,
+    "over10WithTheSetsRows": 1552094,
+    "furtherOffByOver10": 118671,
+    "nearerByOver10": 381538
+   }
+  ]
+ },
+ "second": {
+  "rows": [
+   "jawOpen",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "viseme_aa",
+   "viseme_I",
+   "viseme_DD",
+   "mouthLeft",
+   "viseme_nn",
+   "viseme_PP"
+  ],
+  "rowsNamed": 13,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "over10WithNoRows": 7959024,
+   "over10WithTheSetsRows": 4312604,
+   "furtherOffByOver10": 385130,
+   "nearerByOver10": 3324841
+  },
+  "byClass": [
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 0,
+    "over10WithNoRows": 0,
+    "over10WithTheSetsRows": 0,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 900570,
+    "over10WithNoRows": 85464,
+    "over10WithTheSetsRows": 85464,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 1123831,
+    "over10WithNoRows": 118550,
+    "over10WithTheSetsRows": 23266,
+    "furtherOffByOver10": 707,
+    "nearerByOver10": 98901
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 3859642,
+    "over10WithNoRows": 837652,
+    "over10WithTheSetsRows": 735084,
+    "furtherOffByOver10": 14595,
+    "nearerByOver10": 46846
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 931363,
+    "over10WithNoRows": 308082,
+    "over10WithTheSetsRows": 109625,
+    "furtherOffByOver10": 7275,
+    "nearerByOver10": 213512
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 5730008,
+    "over10WithNoRows": 1731620,
+    "over10WithTheSetsRows": 1060758,
+    "furtherOffByOver10": 85506,
+    "nearerByOver10": 500706
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 1607370,
+    "over10WithNoRows": 1030077,
+    "over10WithTheSetsRows": 485122,
+    "furtherOffByOver10": 57541,
+    "nearerByOver10": 722460
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 8804743,
+    "over10WithNoRows": 3847579,
+    "over10WithTheSetsRows": 1813285,
+    "furtherOffByOver10": 219506,
+    "nearerByOver10": 1742416
+   }
+  ]
+ },
+ "third": {
+  "rows": [
+   "eyeBlinkLeft",
+   "eyeLookDownLeft",
+   "eyeLookInLeft",
+   "eyeLookOutLeft",
+   "eyeLookUpLeft",
+   "eyeSquintLeft",
+   "eyeWideLeft",
+   "eyeBlinkRight",
+   "eyeLookDownRight",
+   "eyeLookInRight",
+   "eyeLookOutRight",
+   "eyeLookUpRight",
+   "eyeSquintRight",
+   "eyeWideRight",
+   "jawForward",
+   "jawLeft",
+   "jawRight",
+   "jawOpen",
+   "mouthClose",
+   "mouthFunnel",
+   "mouthPucker",
+   "mouthLeft",
+   "mouthRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthDimpleLeft",
+   "mouthDimpleRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthRollLower",
+   "mouthRollUpper",
+   "mouthShrugLower",
+   "mouthShrugUpper",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekPuff",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "tongueOut",
+   "viseme_sil",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "rowsNamed": 67,
+  "sums": {
+   "movedPointFrames": 22957527,
+   "over10WithNoRows": 7959024,
+   "over10WithTheSetsRows": 1998153,
+   "furtherOffByOver10": 351693,
+   "nearerByOver10": 5686954
+  },
+  "byClass": [
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 0,
+    "over10WithNoRows": 0,
+    "over10WithTheSetsRows": 0,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "0",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 572868,
+    "over10WithNoRows": 0,
+    "over10WithTheSetsRows": 0,
+    "furtherOffByOver10": 0,
+    "nearerByOver10": 0
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 1202068,
+    "over10WithNoRows": 144013,
+    "over10WithTheSetsRows": 24531,
+    "furtherOffByOver10": 734,
+    "nearerByOver10": 122887
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "1",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 1966872,
+    "over10WithNoRows": 82383,
+    "over10WithTheSetsRows": 17343,
+    "furtherOffByOver10": 1976,
+    "nearerByOver10": 44457
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 1502299,
+    "over10WithNoRows": 510541,
+    "over10WithTheSetsRows": 150714,
+    "furtherOffByOver10": 10430,
+    "nearerByOver10": 366813
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "2",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 3702297,
+    "over10WithNoRows": 547349,
+    "over10WithTheSetsRows": 68171,
+    "furtherOffByOver10": 8695,
+    "nearerByOver10": 355417
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": false,
+    "movedPointFrames": 4373225,
+    "over10WithNoRows": 2881529,
+    "over10WithTheSetsRows": 1293500,
+    "furtherOffByOver10": 242757,
+    "nearerByOver10": 2054847
+   },
+   {
+    "shapesInTheFrameWithARowAtThePoint": "3 or more",
+    "aShapeInTheFrameMovesThePointWithNoRowThere": true,
+    "movedPointFrames": 9637898,
+    "over10WithNoRows": 3793209,
+    "over10WithTheSetsRows": 443894,
+    "furtherOffByOver10": 87101,
+    "nearerByOver10": 2742533
+   }
+  ]
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

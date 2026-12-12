@@ -8475,3 +8475,60 @@ read MK's 13, a row on every shape.
 - MP4 (a GUESS): under each of the three sets the point-frames
   nearer by over 10 degrees are more than the further off.
 No cause supposed.
+
+### Read MP, run 1:00 AM to 1:07 AM MT Dec 12 (the log's own start and end), written 1:08 AM MT
+
+MEASURED by my reader by sum further_off_point_frames_by_how_many_
+shapes_with_a_row_move_the_point_by_sum_over_every_frame.py
+(ed8ed7892) over every frame of the join's 170 line files (tip
+0743e0b4e; 29,126 frames that move the lips' box; 22,957,527
+moved point-frames), film ecafd11e, TIER film, NOT FITTED; record
+b6437/b6879_further_off_point_frames_by_how_many_shapes_with_a_
+row_move_the_point_by_sum_the_nine_the_13_and_every_shape_film_
+ecafd11e_join_0743e0b4e.json. Heads read back: ecafd11e,
+0ede6f9a, scratch 13409779. NO head file made; nothing fitted,
+drawn or offered. Read against his records: none holds these.
+The sums by class below are by a line of my own on the record,
+NOT a committed reader; the record holds each class.
+
+Point-frames further off than with no rows by over 10 degrees /
+nearer than with no rows by over 10 degrees:
+
+| rows | further off | nearer |
+|---|---|---|
+| the scratch's nine | 147,399 | 669,247 |
+| the 13 of read MK | 385,130 | 3,324,841 |
+| every shape | 351,693 | 5,686,954 |
+
+By how many shapes that stand in the frame hold a row AT the
+point (moved point-frames / further off / nearer; further off in
+each 1,000 moved):
+
+| rows at the point | the nine | the 13 | every shape |
+|---|---|---|---|
+| 0 | 2,061,941 / 0 / 0; 0.0 | 900,570 / 0 / 0; 0.0 | 572,868 / 0 / 0; 0.0 |
+| 1 | 10,872,437 / 2,101 / 15,231; 0.2 | 4,983,473 / 15,302 / 145,747; 3.1 | 3,168,940 / 2,710 / 167,344; 0.9 |
+| 2 | 5,794,887 / 26,549 / 206,465; 4.6 | 6,661,371 / 92,781 / 714,218; 13.9 | 5,204,596 / 19,125 / 722,230; 3.7 |
+| 3 or more | 4,228,262 / 118,749 / 447,551; 28.1 | 10,412,113 / 277,047 / 2,464,876; 26.6 | 14,011,123 / 329,858 / 4,797,380; 23.5 |
+
+Further-off point-frames at points that a shape with NO row there
+also moves: the nine 147,321 of 147,399; the 13 319,607 of
+385,130; every shape 97,772 of 351,693. Under every shape's rows
+242,757 further-off point-frames lie where three or more rows
+stand and no shape moves the point without a row.
+
+- MP1 HELD: 147,399 / 385,130 / 351,693.
+- MP2 HELD: under every shape's rows 348,983 of 351,693 lie where
+  two or more rows stand at the point (329,858 where three or
+  more).
+- MP3 HELD: under the nine 147,321 of 147,399.
+- MP4 HELD: nearer is more than further off under each set.
+- What the read says, by sum: each larger set brings more
+  point-frames nearer by over 10 degrees (669,247; 3,324,841;
+  5,686,954) than it sends further off (147,399; 385,130;
+  351,693); and under each set the further-off point-frames lie
+  mostly where three or more rows are summed at the point (118,749
+  of 147,399; 277,047 of 385,130; 329,858 of 351,693). It is a
+  read of where, by count. What in the summed rows sends them
+  further off: NOT READ; no cause supposed. Nothing MET.
+- Tally: 545 cells, 124 not held, 5 not judged.
