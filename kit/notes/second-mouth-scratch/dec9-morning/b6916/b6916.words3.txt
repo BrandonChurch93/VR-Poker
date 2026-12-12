@@ -1,0 +1,24 @@
+B6916 words 3, for point (3), written after c191 and c192 ran and before any run of c193.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT c191 GAVE for (1) (2 s): no file of the run tree /tmp/wtJ (2,902 searched) names disable-dev-shm-usage or /dev/shm.
+ My laid test launches the browser with four args (lines 322 and 1004); the flag is not among them.
+ The browser's library (playwright-core 1.65.2) names the flag in 2 files: coreBundle.js line 36591, electron/loader.js line 62.
+ Whether line 36591 stands in the list given to this browser: not read. /dev/shm now: 3,979 MB, 1 MB used.
+ FORECASTS: the run tree names it: no (1 in 4 held). My test: no. The library names it: came.
+WHAT c192 GAVE for (2) (2 s): the fit.py that commit 7fd82c7c9f53 lists is blob d15686ff, the same as at f0e620d0; its bytes are here.
+ 660 lines; lines with NORMAL: 0. It has def normals(X, T) at line 47, used at lines 60, 271, 357, 370, 472.
+ So no line of fit.py writes a NORMAL into a shape. The line that makes the steps' numbers stands in another file. Not named by this read.
+ That commit's tree lists 312 .py under second_builder and a WHAT_THIS_IS.md under scratch_b6609 (blob 94aaede4), not read.
+ FORECASTS: the bytes here: came. "Some fit.py has a line that writes a NORMAL into a shape": did not come.
+
+(3) c193.py, by sum on files, one start, bound 60 s, no make and no draw: at the faces under the 412 px, the degrees between
+ the stored normal with its steps at the still's weights and the normal reckoned from the faces' moved places at the same
+ weights: for the trial, for the copy, for the trial's stored normal with no step, and for the base if the chain holds it.
+ Two ways of reckoning: the face's own flat normal; a smooth normal made anew.
+ FORECAST: my files can say it (the chain holds the trial's moved points): 4 in 5. Controls come back (3,124; 412; 353): 9 in 10.
+ Against the smooth normal at the 412 px: the trial's mean between 15 and 45 degrees: 1 in 2; the copy's mean under the
+ trial's: 3 in 4; the copy's mean under 20 degrees: 1 in 2. The copy nearer than the trial at more than 300 of the 412 px: 2 in 3.
+ Cost 4 to 12 s.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
