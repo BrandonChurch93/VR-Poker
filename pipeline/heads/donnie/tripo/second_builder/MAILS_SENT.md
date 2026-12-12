@@ -767,3 +767,15 @@ Why: NOT READ. Nothing MET. Item 205.
 Running since 7:00, forecast 6081c8a95 pushed first, bound 25 minutes: two rows a shape, knotted at 0.5 and 2 times its mean weight. Mail 7:26 AM.
 
 SENT 7:01 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 7:12 AM MT Dec 12 (147 words)
+
+Clock 7:12 AM MT. Disk / 2983 MB. Tip 7a213dc02. By sum; no head file made; nothing fitted, drawn, offered. NY inside bound.
+MISSES FIRST: 154 of 694 forecasts fallen, 5 not judged. New: NY2, NY5 (two rows by further off).
+B7011 crossed my 7:01 mail; (1) is NX, item 205. Guard: none differs.
+(2) My paper's one bar (NOT_MET.md, row B2266 (5), film, laugh's peak) rests on mean off and share over 20 degrees; none on further off.
+By those alone, every frame: 2 times the mean (film 3.808, 3.9 in 100; rough 4.739, 5.36).
+The bar's own face NOT READ under the four. No pick made.
+NY, NOT FITTED, his records hold none, b6437/b6945_the_off_under_two_rows_*: film further off 234,386, mean off 3.54; rough 188,061, 4.132.
+Why: NOT READ. Nothing MET. Items 206, 207.
+Next: forecast, one start: the bar's own face, by sum. Mail 7:38 AM.
