@@ -1,0 +1,239 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } from "../src/scenes/men/holds";
+import { readTheList } from "../src/sound/testing/listread";
+import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { kindOf, qTurn } from "../src/scenes/table/kinds";
+import { eyesOf } from "../src/scenes/table/layout";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/**
+ * A card's way between row and hand takes no step of its own on a tick his hold goes further than this,
+ * metres (cards.ts, `stepFanWays`: the way stands on the tick his body steps). MEASURED Dec 5, 2026, the
+ * list-read night of seed 2: 9,198 ticks of a card on such a way, the way stood on 2,475, and on the ticks
+ * it went on his hold went 0.0 mm at the most.
+ */
+const HOLD_STILL_M = 0.005;
+/** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
+const TABLE_LARGEST_UNDER_M = 0.08;
+/**
+ * What is asked (the lead's B832 (3), Dec 5, 2026): 0 steps over 60 mm. It stood at 1 as a holding line for
+ * Sal's 60.2 mm at tick 46164 (card.51, "dealer draws") until the cards on their way down kept their place in
+ * the fan they were laid from; MEASURED after that: 0, the largest 57.6 mm.
+ */
+const TABLE_OVER_MOST = 0;
+/** The lead's B1037 (2), Dec 5, 2026: no card on a way to or from a man's hand turns more than this in one tick, degrees. */
+const TURN_MOST_DEGREES = 30;
+/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.walk.ts). */
+const IN_HAND_M = 0.15;
+/** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
+const ON_WAY_M = 0.25;
+/** The men whose turn on a way is held: every man since the show's commit (see the head of this file). */
+const TURN_HELD: readonly Man[] = MEN;
+/** Steps of a card that left a hand on a path, read in the night at the least, by man (MEASURED seed 2: 873, 818, 738). */
+const RIDE_STEPS_LEAST = 300;
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+
+import { fanUpOf as zzFanUpOf, spotOf as zzSpotOf } from "../src/scenes/table/cards";
+import { sliceThen as zzSliceThen } from "../src/scenes/table/draw";
+import { heldBy as zzHeldBy } from "../src/scenes/men/holds";
+// PROBE, never committed (taken out again): WHY the open measure's one tick is off (B6621 (4), after the run).
+// The night of ZZ_SEED is stepped and the whole scene drawn on every tick to ZZ_TO. On ZZ_AT the man's slice
+// and his left hold as drawn are kept. On every tick after it to ZZ_TO: the keys in which the slice sliceThen
+// gives for ZZ_AT differs from the slice kept are named, and he is posed (his own drawAt, on that tick's world)
+//   W     by sliceThen's slice;                    KEPT  by the slice kept on ZZ_AT;
+//   BACK k  by sliceThen's slice with the kept value of key k laid back, one key at a time;
+// each against the hold as drawn on ZZ_AT, mm and degrees. And on every tick of the run, for each man, the
+// turn of his drawn hold AGAINST ITSELF (the same quaternion both sides) and how far its length is from 1.
+describe("zz ways why 2", () => {
+  it("which key carries the miss, and the turn's own floor", async () => {
+    const read = await readTheList();
+    console.log(`ZZY LINES TIMED: ${read.said}`);
+    const SEEDN = Number(process.env.ZZ_SEED ?? 2);
+    const AT = Number(process.env.ZZ_AT ?? 28399);
+    const TO = Number(process.env.ZZ_TO ?? 28412);
+    const WHO = (process.env.ZZ_MAN ?? "Sal") as Man;
+    const scene = await sceneOf();
+    try {
+      type Body = { drawAt(world: unknown, tick: number): unknown; body: { holds: { L: THREE.Object3D } } };
+      const bodies: Record<Man, Body> = {
+        Sal: builtSalState().man as unknown as Body,
+        Vince: zzHeldBy("Vince")!.man as unknown as Body,
+        Donnie: zzHeldBy("Donnie")!.man as unknown as Body,
+      };
+      type Hold = { p: [number, number, number]; q: THREE.Quaternion };
+      const v = new THREE.Vector3();
+      const standing = (name: Man): Hold => {
+        const o = bodies[name].body.holds.L;
+        o.updateWorldMatrix(true, false);
+        o.getWorldPosition(v);
+        return { p: [v.x, v.y, v.z], q: o.getWorldQuaternion(new THREE.Quaternion()) };
+      };
+      const mm = (a: Hold, b: Hold) => Math.hypot(a.p[0] - b.p[0], a.p[1] - b.p[1], a.p[2] - b.p[2]) * 1000;
+      const deg = (a: Hold, b: Hold) => (a.q.angleTo(b.q) * 180) / Math.PI;
+      type Slice = Record<string, unknown>;
+      const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world = night.engine.world;
+      const lines: string[] = [];
+      const self: Record<Man, { most: number; at: number; least: number; unit: number; ticks: number; over: number }> = {
+        Sal: { most: 0, at: -1, least: Infinity, unit: 0, ticks: 0, over: 0 },
+        Vince: { most: 0, at: -1, least: Infinity, unit: 0, ticks: 0, over: 0 },
+        Donnie: { most: 0, at: -1, least: Infinity, unit: 0, ticks: 0, over: 0 },
+      };
+      let kept: Slice | null = null;
+      let keptHold: Hold | null = null;
+      const short = (x: unknown): string => {
+        const s = JSON.stringify(x) ?? "undefined";
+        return s.length > 300 ? `${s.slice(0, 300)}… (${s.length} chars)` : s;
+      };
+      const pose = (slice: unknown, tick: number): Hold => {
+        bodies[WHO].drawAt({ ...world, men: { ...world.men, [WHO]: slice } }, tick);
+        return standing(WHO);
+      };
+      while (!world.game.over && world.tick < TO) {
+        night.engine.step(1);
+        const T = world.tick;
+        scene.draw(world, SEEDN);
+        for (const name of MEN) {
+          const h = standing(name);
+          const a = deg(h, h);
+          const s = self[name];
+          s.ticks += 1;
+          if (a > 0) s.over += 1;
+          if (a > s.most) {
+            s.most = a;
+            s.at = T;
+          }
+          if (a < s.least) s.least = a;
+          s.unit = Math.max(s.unit, Math.abs(h.q.length() - 1));
+        }
+        if (T === AT) {
+          kept = JSON.parse(JSON.stringify(world.men[WHO])) as Slice;
+          keptHold = standing(WHO);
+          lines.push(`ZZY KEPT ${WHO} on ${AT}: ${Object.keys(kept).length} keys; action ${short(kept.action)}.${short(kept.variant)} since ${short(kept.actionSince)}; lookSince ${short(kept.lookSince)} lookUntil ${short(kept.lookUntil)}; lookBefore ${short(kept.lookBefore)}`);
+        }
+        if (T > AT && kept && keptHold) {
+          const now = world.men[WHO] as unknown as Slice;
+          const then = JSON.parse(JSON.stringify(zzSliceThen(now, AT))) as Slice;
+          const keys = [...new Set([...Object.keys(kept), ...Object.keys(then)])].filter((k) => k !== "lookBefore" && JSON.stringify(kept![k]) !== JSON.stringify(then[k]));
+          const w = pose(then, AT);
+          const k0 = pose(kept, AT);
+          const fans = world.things.list.filter((t) => t && t.kind === "card" && t.data?.seat === WHO && t.data?.fanAt === AT).map((t) => `${t!.id}:${zzFanUpOf(t!).toFixed(3)}`);
+          lines.push(`ZZY TICK ${T} (${T - AT} gone): now ${short(now.action)}.${short(now.variant)} since ${short(now.actionSince)}, lookSince ${short(now.lookSince)}; W ${mm(w, keptHold).toFixed(3)} mm ${deg(w, keptHold).toFixed(3)} deg; KEPT ${mm(k0, keptHold).toFixed(3)} mm ${deg(k0, keptHold).toFixed(3)} deg; keys that differ ${keys.length}: ${keys.join(" ") || "none"}; cards laid from ${AT}, fan up: ${fans.join(" ") || "none"}`);
+          // SECOND FORM (zz_wayswhy2): only on a tick W is off. BUT k: every differing key laid back except k
+          // (a key the miss needs shows over 0 here). GROUP: named groups of keys laid back together, the rest
+          // left as sliceThen gives them.
+          if (mm(w, keptHold) > 0.0005) {
+            const backOf = (ks: string[]): Slice => {
+              const x: Slice = { ...then };
+              for (const k of ks) x[k] = kept![k];
+              return x;
+            };
+            for (const k of keys) {
+              const b = pose(backOf(keys.filter((x) => x !== k)), AT);
+              lines.push(`ZZY   BUT ${k} at ${T}: ${mm(b, keptHold).toFixed(3)} mm (all ${keys.length} laid back but this one)`);
+            }
+            const groups: Record<string, string[]> = {
+              "line (lineId lineSince lineUntil lastLineId)": ["lineId", "lineSince", "lineUntil", "lastLineId"],
+              "lineId lineSince": ["lineId", "lineSince"],
+              "lineId lineSince lineUntil": ["lineId", "lineSince", "lineUntil"],
+              "faceLine (faceLineId faceLineSince faceLineUntil)": ["faceLineId", "faceLineSince", "faceLineUntil"],
+              "line and faceLine (7)": ["lineId", "lineSince", "lineUntil", "lastLineId", "faceLineId", "faceLineSince", "faceLineUntil"],
+              "places (head mouth handL)": ["head", "mouth", "handL"],
+              "the action's (busyUntil actionUntil lineAtStart lineSinceAtStart before befores beforesLong homing cards lastVariant inbox)": ["busyUntil", "actionUntil", "lineAtStart", "lineSinceAtStart", "before", "befores", "beforesLong", "homing", "cards", "lastVariant", "inbox"],
+            };
+            for (const [g, ks] of Object.entries(groups)) {
+              const b = pose(backOf(ks.filter((k) => keys.includes(k))), AT);
+              lines.push(`ZZY   GROUP ${g} at ${T}: ${mm(b, keptHold).toFixed(3)} mm (${ks.filter((k) => keys.includes(k)).length} of the ${keys.length} laid back)`);
+            }
+            const b = pose(backOf(keys), AT);
+            lines.push(`ZZY   BACK all ${keys.length} at ${T}: ${mm(b, keptHold).toFixed(3)} mm`);
+          }
+          bodies[WHO].drawAt(world, T);
+        }
+      }
+      for (const name of MEN) {
+        const s = self[name];
+        lines.push(`ZZY SELF seed ${SEEDN} ${name}: his drawn hold's turn against itself over ${s.ticks} ticks: largest ${s.most.toFixed(3)} deg (tick ${s.at}), least ${s.least.toFixed(3)} deg, over 0 on ${s.over} ticks; its quaternion's length from 1 at the most ${s.unit.toExponential(2)}`);
+      }
+      lines.push(`ZZY ALL seed ${SEEDN}, to tick ${world.tick}, ${WHO}'s hold of ${AT}`);
+      for (const l of lines) console.log(l);
+      if (process.env.ZZ_OUT) (await import("node:fs")).writeFileSync(process.env.ZZ_OUT, lines.join("\n") + "\n");
+      expect(kept, "the slice was kept").not.toBeNull();
+    } finally {
+      scene.dispose();
+    }
+  }, 2_400_000);
+});

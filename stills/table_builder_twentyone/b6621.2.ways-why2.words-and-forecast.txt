@@ -1,0 +1,33 @@
+B6621 (4), AFTER THE OPEN MEASURE: WHICH KEYS TOGETHER CARRY THE ONE
+TICK. WORDS AND FORECAST, PUSHED BEFORE THE RUN.
+Written 5:39:40 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN.
+
+WHAT THE FIRST WHY-PROBE GAVE (zz_wayswhy, seed 2 to 28412, 76.68 s)
+ MEASURED: W 0.000 mm on 28400 to 28411, 0.576 mm on 28412 (forecast 1
+ held). KEPT (the slice of 28399 on the later world) 0.000 mm on all 13
+ ticks (forecast 2 held). Forecast 3 FELL: on 28412, 21 keys differ and
+ NO ONE key laid back takes the 0.576 mm off (each leaves 0.576 mm); all
+ 21 laid back give 0.000 mm. The six keys that differ on 28412 and not
+ on 28411: lineSince, lineUntil, lastLineId, faceLineSince,
+ faceLineUntil, handL; lineId and faceLineId go from null to "A9.07"
+ (lineSince 28410). Forecast 4 FELL in part: the turn of a drawn hold
+ against itself is over 0 for all three men (largest Sal 0.078 deg,
+ Vince 0.055, Donnie 0.050; over 0 on 26,324, 620 and 2,388 of 28,412
+ ticks), so this measure does not tell a turn under 0.08 deg from none.
+
+WHAT IS RUN
+ The probe zz_wayswhy2 (sha256 2b3a8cfb27166562db545f1d5d17df7f41258a0c538bce592d59a845fcd45d84;
+ beside this paper as b6621.zz_wayswhy2.test.ts.txt): the same run, and on
+ the tick W is off: every differing key laid back BUT one, for each key;
+ and named groups of keys laid back together.
+   /tmp/probe.sh zz_wayswhy2 <raw print> ZZ_SEED=2 ZZ_AT=28399 ZZ_TO=28412
+     ZZ_OUT=<out print>
+
+FORECAST (before the run)
+ 1. BUT k is over 0 for two keys or more, and they are among the line's
+    (lineId, lineSince, lineUntil, lastLineId) or the face's line's.
+    Which: UNKNOWN. My guess, weak: lineId with lineSince.
+ 2. GROUP line and faceLine (7) laid back: 0.000 mm. Weak.
+ 3. GROUP places (head mouth handL) laid back alone: 0.576 mm.
+ Run time about 77 s: UNKNOWN.

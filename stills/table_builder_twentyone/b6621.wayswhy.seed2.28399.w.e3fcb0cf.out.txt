@@ -1,0 +1,232 @@
+ZZY KEPT Sal on 28399: 51 keys; action "idle".0 since 28040; lookSince 28152 lookUntil 28398; lookBefore {"lookAt":"Vince","lookPoint":[-0.8591,1.341,-0.0018],"lookFromPoint":[0,1.2,0.9],"lookFromEyes":[0,1.2,0.9],"lookFromShoulders":[0,1.2,0.9],"lookFromStand":[0,1.2,0.9],"lookSince":28100,"lookUntil":28172,"lookVariant":0}
+ZZY TICK 28400 (1 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:1.000 card.15:1.000 card.22:1.000 card.42:1.000 card.48:1.000
+ZZY   BACK busyUntil at 28400: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28400: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28400: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28400: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28400: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28400: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28400: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28400: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28400: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28400: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28400: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28400: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28400: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28400: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2874,-0.8537]
+ZZY   BACK mouth at 28400: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0047,1.2252,-0.7293]
+ZZY   BACK all 15 at 28400: 0.000 mm
+ZZY TICK 28401 (2 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.889 card.15:0.889 card.22:0.889 card.42:0.889 card.48:0.889
+ZZY   BACK busyUntil at 28401: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28401: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28401: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28401: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28401: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28401: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28401: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28401: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28401: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28401: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28401: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28401: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28401: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28401: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2874,-0.8537]
+ZZY   BACK mouth at 28401: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0047,1.2252,-0.7293]
+ZZY   BACK all 15 at 28401: 0.000 mm
+ZZY TICK 28402 (3 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.778 card.15:0.778 card.22:0.778 card.42:0.778 card.48:0.778
+ZZY   BACK busyUntil at 28402: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28402: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28402: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28402: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28402: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28402: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28402: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28402: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28402: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28402: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28402: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28402: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28402: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28402: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2874,-0.8537]
+ZZY   BACK mouth at 28402: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0047,1.2252,-0.7293]
+ZZY   BACK all 15 at 28402: 0.000 mm
+ZZY TICK 28403 (4 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.667 card.15:0.667 card.22:0.667 card.42:0.667 card.48:0.667
+ZZY   BACK busyUntil at 28403: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28403: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28403: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28403: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28403: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28403: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28403: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28403: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28403: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28403: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28403: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28403: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28403: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28403: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2874,-0.8537]
+ZZY   BACK mouth at 28403: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0047,1.2252,-0.7293]
+ZZY   BACK all 15 at 28403: 0.000 mm
+ZZY TICK 28404 (5 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.667 card.15:0.667 card.22:0.667 card.42:0.667 card.48:0.667
+ZZY   BACK busyUntil at 28404: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28404: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28404: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28404: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28404: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28404: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28404: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28404: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28404: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28404: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28404: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28404: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28404: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28404: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2866,-0.8537]
+ZZY   BACK mouth at 28404: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0043,1.1812,-0.763]
+ZZY   BACK all 15 at 28404: 0.000 mm
+ZZY TICK 28405 (6 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.556 card.15:0.556 card.22:0.556 card.42:0.556 card.48:0.556
+ZZY   BACK busyUntil at 28405: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28405: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28405: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28405: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28405: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28405: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28405: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28405: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28405: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28405: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28405: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28405: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28405: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28405: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2866,-0.8537]
+ZZY   BACK mouth at 28405: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0043,1.1812,-0.763]
+ZZY   BACK all 15 at 28405: 0.000 mm
+ZZY TICK 28406 (7 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.444 card.15:0.444 card.22:0.444 card.42:0.444 card.48:0.444
+ZZY   BACK busyUntil at 28406: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28406: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28406: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28406: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28406: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28406: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28406: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28406: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28406: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28406: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28406: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28406: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28406: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28406: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2866,-0.8537]
+ZZY   BACK mouth at 28406: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0043,1.1812,-0.763]
+ZZY   BACK all 15 at 28406: 0.000 mm
+ZZY TICK 28407 (8 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.333 card.15:0.333 card.22:0.333 card.42:0.333 card.48:0.333
+ZZY   BACK busyUntil at 28407: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28407: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28407: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28407: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28407: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28407: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28407: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28407: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28407: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28407: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28407: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28407: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28407: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28407: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2866,-0.8537]
+ZZY   BACK mouth at 28407: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0043,1.1812,-0.763]
+ZZY   BACK all 15 at 28407: 0.000 mm
+ZZY TICK 28408 (9 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.333 card.15:0.333 card.22:0.333 card.42:0.333 card.48:0.333
+ZZY   BACK busyUntil at 28408: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28408: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28408: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28408: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28408: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28408: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28408: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28408: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28408: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28408: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28408: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28408: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28408: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28408: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2858,-0.8537]
+ZZY   BACK mouth at 28408: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0038,1.1718,-0.774]
+ZZY   BACK all 15 at 28408: 0.000 mm
+ZZY TICK 28409 (10 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.222 card.15:0.222 card.22:0.222 card.42:0.222 card.48:0.222
+ZZY   BACK busyUntil at 28409: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28409: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28409: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28409: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28409: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28409: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28409: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28409: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28409: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28409: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28409: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28409: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28409: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28409: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2858,-0.8537]
+ZZY   BACK mouth at 28409: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0038,1.1718,-0.774]
+ZZY   BACK all 15 at 28409: 0.000 mm
+ZZY TICK 28410 (11 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.111 card.15:0.111 card.22:0.111 card.42:0.111 card.48:0.111
+ZZY   BACK busyUntil at 28410: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28410: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28410: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28410: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28410: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28410: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28410: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28410: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28410: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28410: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28410: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28410: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28410: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28410: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2858,-0.8537]
+ZZY   BACK mouth at 28410: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0038,1.1718,-0.774]
+ZZY   BACK all 15 at 28410: 0.000 mm
+ZZY TICK 28411 (12 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.000 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 15: busyUntil lineId actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lastVariant inbox faceLineId homing head mouth; cards laid from 28399, fan up: card.14:0.000 card.15:0.000 card.22:0.000 card.42:0.000 card.48:0.000
+ZZY   BACK busyUntil at 28411: 0.000 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28411: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK actionUntil at 28411: 0.000 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28411: 0.000 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28411: 0.000 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28411: 0.000 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28411: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28411: 0.000 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28411: 0.000 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lastVariant at 28411: 0.000 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28411: 0.000 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK faceLineId at 28411: 0.000 mm; kept "B13.05"; sliceThen null
+ZZY   BACK homing at 28411: 0.000 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28411: 0.000 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.005,1.2858,-0.8537]
+ZZY   BACK mouth at 28411: 0.000 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0038,1.1718,-0.774]
+ZZY   BACK all 15 at 28411: 0.000 mm
+ZZY TICK 28412 (13 gone): now "show his cards".2 since 28400, lookSince 28400; W 0.576 mm 0.036 deg; KEPT 0.000 mm 0.036 deg; keys that differ 21: busyUntil lineId lineSince actionUntil lineAtStart lineSinceAtStart before befores beforesLong cards lineUntil lastVariant inbox lastLineId faceLineId faceLineSince faceLineUntil homing head mouth handL; cards laid from 28399, fan up: card.14:0.000 card.15:0.000 card.22:0.000 card.42:0.000 card.48:0.000
+ZZY   BACK busyUntil at 28412: 0.576 mm; kept null; sliceThen 28472
+ZZY   BACK lineId at 28412: 0.576 mm; kept "B13.05"; sliceThen "A9.07"
+ZZY   BACK lineSince at 28412: 0.576 mm; kept 28148; sliceThen 28410
+ZZY   BACK actionUntil at 28412: 0.576 mm; kept 28056; sliceThen 28400
+ZZY   BACK lineAtStart at 28412: 0.576 mm; kept "A7.05"; sliceThen "B13.05"
+ZZY   BACK lineSinceAtStart at 28412: 0.576 mm; kept 27928; sliceThen 28148
+ZZY   BACK before at 28412: 0.576 mm; kept {"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}; sliceThen null
+ZZY   BACK befores at 28412: 0.576 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928}]; sliceThen []
+ZZY   BACK beforesLong at 28412: 0.576 mm; kept [{"action":"read a hand","variant":0,"since":27988,"line":"A7.05","lineSince":27928},{"action":"idle","variant":0,"since":27972,"line":"A7.05","lineSince":27928},{"action":"call for the cards","variant":0,"since":27920,"line":"D2.114","lineSince":27611},{"action":"sip","variant":2,"since":27888,"lin… (409 chars); sliceThen [{"action":"idle","variant":0,"since":28040,"line":"A7.05","lineSince":27928}]
+ZZY   BACK cards at 28412: 0.576 mm; kept "held"; sliceThen "shown"
+ZZY   BACK lineUntil at 28412: 0.576 mm; kept 28398; sliceThen 28457
+ZZY   BACK lastVariant at 28412: 0.576 mm; kept {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":0,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars); sliceThen {"puff his cigar":2,"lean back":0,"call the ante":0,"ante":0,"shuffle":1,"sip":2,"deal":0,"look at his cards":2,"knock":2,"deal the draw":0,"dealer draws":0,"call for the cards":0,"read a hand":0,"show his cards":2,"push the pot":0,"pull in the pot":1,"gather the cards":0,"laugh":2,"square the deck"… (389 chars)
+ZZY   BACK inbox at 28412: 0.576 mm; kept [{"action":"show his cards","must":true,"cards":"shown"}]; sliceThen []
+ZZY   BACK lastLineId at 28412: 0.576 mm; kept "B13.05"; sliceThen "A9.07"
+ZZY   BACK faceLineId at 28412: 0.576 mm; kept "B13.05"; sliceThen "A9.07"
+ZZY   BACK faceLineSince at 28412: 0.576 mm; kept 28148; sliceThen 28410
+ZZY   BACK faceLineUntil at 28412: 0.576 mm; kept 28398; sliceThen 28457
+ZZY   BACK homing at 28412: 0.576 mm; kept {"action":"sip","variant":2,"since":27888,"line":"D2.114","lineSince":27611,"cutAt":27920}; sliceThen null
+ZZY   BACK head at 28412: 0.576 mm; kept [-0.0327,1.2852,-0.8602]; sliceThen [-0.0047,1.2705,-0.7142]
+ZZY   BACK mouth at 28412: 0.576 mm; kept [-0.0301,1.2196,-0.7376]; sliceThen [-0.0029,1.1565,-0.6346]
+ZZY   BACK handL at 28412: 0.576 mm; kept [0,0.865,-0.499]; sliceThen [-0.0181,0.8312,-0.3518]
+ZZY   BACK all 21 at 28412: 0.000 mm
+ZZY SELF seed 2 Sal: his drawn hold's turn against itself over 28412 ticks: largest 0.078 deg (tick 4372), least 0.000 deg, over 0 on 26324 ticks; its quaternion's length from 1 at the most 1.14e-7
+ZZY SELF seed 2 Vince: his drawn hold's turn against itself over 28412 ticks: largest 0.055 deg (tick 16260), least 0.000 deg, over 0 on 620 ticks; its quaternion's length from 1 at the most 2.05e-7
+ZZY SELF seed 2 Donnie: his drawn hold's turn against itself over 28412 ticks: largest 0.050 deg (tick 4596), least 0.000 deg, over 0 on 2388 ticks; its quaternion's length from 1 at the most 5.53e-8
+ZZY ALL seed 2, to tick 28412, Sal's hold of 28399
