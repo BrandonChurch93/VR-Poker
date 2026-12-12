@@ -3177,3 +3177,23 @@ hold, as said, the fetch's line whose value no longer reads.
 - FS1: it ends within 900 s with exit 0.
 - FS2: its words hold no line with "missing" or "broken".
 - FS3: my tree clean after; disk / within 2 MB of before.
+
+## Git's own walk: the read (5:59 PM MT). FS1 to FS3 held. A control: FORECAST
+
+Forecast at 8abf8fdb3 before the run. By lines of my own, NOT a
+committed reader. git fsck --connectivity-only --no-reflogs
+--no-dangling: ended in 2 s, exit 0, no word at all (the log
+holds my "exit 0" line alone); my tree clean; disk / 3,088 MB
+before and after. Git counts 14,562 loose objects and 140,945
+in 12 packs (git count-objects -v). Also read: no file over
+50,000,000 B at my tip nor at the scratch branch's 56f357f0e
+(git ls-tree -r -l).
+- FS1 held. FS2 held. FS3 held.
+A walk that says nothing in 2 s proves little unless it is seen
+to speak where a hole is known. The control: the same walk
+WITH the logs (no --no-reflogs), read-only. Forecast:
+- FS4: it speaks; every line of it is of a log's entry
+  ("reflog") and names one of the 22 names or its value after
+  the fetch; 22 or 44 lines; none is of a name's own tip or of
+  a tree.
+Forecasts in all: 271 cells, 68 not held, 2 not judged.
