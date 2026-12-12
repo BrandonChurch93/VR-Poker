@@ -3698,3 +3698,12 @@ covers 226; not a miss).
   rough head lacks 10 of film's 67 names; none is the face's.
 - A reading of WHERE, not of why. No start run; none granted
   (B7052 (3)). Next item 233; next read OS. Mail due 9:45 AM.
+
+## Note after the mail of 9:21 AM MT Dec 12
+
+- Mail of 9:21 AM sent (141 words): item 232. Named next: BY
+  FILE, NO START: which face the bar's own test (his
+  shapes.test.mjs, item 124) lays at the join's tip: its own
+  list, or live.ts's mix. To be item 233. Mail promised
+  9:45 AM.
+- NO START IS GRANTED (B7052 (3)); none is running.

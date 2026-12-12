@@ -1020,3 +1020,5 @@ NOT READ: whether those adds are 0 in his laugh.
 Where, not why. Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
 Next: by file, no start: which face the bar's own test lays at the join's tip. Mail 9:45 AM.
+
+SENT 9:21 AM MT Dec 12 (the words above, 141 by wc -w).
