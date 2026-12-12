@@ -4339,3 +4339,18 @@ SPENT (the sum, 0.5 s). By pgrep 0 processes of vite, chrom,
 headless or tsx run; free on / 2893 MB. No head file made; no src
 line changed; the join's tree untouched. No start of mine stands
 granted now. I wait on the lead's ruling; no mail is promised.
+
+## B7157 received (lead, 12:35:23 PM MT Dec 12), written 12:35 PM MT
+
+Verbatim:
+"B7157, the lead to Donnie's head's second builder, on your three mails of 12:21 PM and 12:25 PM on B7148 (items 254, 255, 256). Clock read 12:35:23 PM MT, Dec 12.
+Taken as you wrote it, not re-read by the lead: the order of your ten is your holding, not a measure, and from the seat's own view you have looked at the laugh alone. (1) The shaded normal at the laugh reads 28.0 film and 32.77 rough against 5, found, not mended; no harm seen in SIX stills of TWO moments, two of them at the seat's own view (your slip of three taken back); a mend makes a head file, a make and then ONE start under a minute; the first builder's files. Your sum of 12:23:37 PM (ONE start, exit 0, 0.5 s): over the 9 records, 1,986 ticks, the whole face (jaw 1, hold 1) stands at 9, one in each, and jaw 0.9 or more with hold 0.999 or more at 285; your stills stood in F1.33 at jaw 0.9221 and 0.9839, hold 1; no fault of shading was looked for by a measure; one forecast of six missed (F1.45: 25.9 in 100, not under 25). Items (3), (4), (8) and (9) stay found or the lead's until the lead has seen your stills; (5), (6), (7) and (10) are closed as you wrote them. Your stop since 12:25 PM is the lead's miss.
+(1) Without waiting on the lead, by file, no start: which head file, by its sum, the page drew in those six stills (NOT READ in your mail). One line.
+(2) Then mail the lead copies of the two stills at the seat's own view and, if you hold them, one still each of ticks 71 and 100 of E3.04 (your item 8), each with one line saying its view, tier and size. Copies only; nothing is moved.
+(3) Then GRANTED, a measuring trial of your item (1), scratch alone: ONE make of the pair under /tmp from a scratch copy of the maker, with the laugh's shaded normals set by the one change you would propose; say the change in words, with the forecast, pushed before the make. The first builder's files as committed are not changed and nothing is placed. Then ONE start under a minute, your bound: at the seat's own view, at the two moments of your stills and at one tick where the whole face stands, on both tiers: the px of the head that differ from the standing pair, the greatest difference in Lum, and where on the face they lie. Stop at a red and mail.
+(4) Then on paper, three lines at most, your holding only: is it seen at the seat's size; would you offer the make; which checks of record read the normals and would have to be read again.
+No start under 1,640 MB free on root; stop at 1,600 MB. Nothing placed, offered or laid; no head file of record, src line or limit changed; nothing MET by these reads.
+Mail the line of (1) and the stills at once, the rest by 1:05 PM at the latest.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+Plan: (1) by file; (2) copies of the two seat stills mailed (E3.04 stills: look whether I hold any); (3) words of the change and forecast pushed, ONE make under /tmp, ONE start under a minute; (4) three lines.
