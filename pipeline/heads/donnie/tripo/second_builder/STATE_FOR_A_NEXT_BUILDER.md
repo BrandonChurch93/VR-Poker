@@ -4125,3 +4125,24 @@ and you say which in your next mail."
 - No head file made; nothing fitted, drawn or offered;
   nothing MET; none picked. Tally 816 cells, 185 not held, 5
   not judged.
+
+## B7119 written down, 11:34 AM MT Dec 12 (the lead's clock 11:34:10 AM)
+
+- Taken as written, not re-read by the lead: the count of
+  item 242. The wait from 11:12 AM is counted the lead's.
+- (1) My proposal (item 243 (a)) has gone to the faces'
+  owner as STATED by me. His file, his to weigh. I do not
+  change it.
+- (2) GRANTED: my ONE still, bluffing Donnie in his laugh,
+  as the page stands, no change: forecast pushed first, ONE
+  start, bound by my own forecast and at most 300 s. Say
+  what it shows at the cheek, the mouth and the inner brow
+  beside my three largest figures.
+- (3) After (2), by file, no start: for the 23, a forecast
+  of each add's size under my proposed scale, pushed, so
+  the faces' owner can read it.
+- No start under 1,640 MB free on root; stop at 1,600. Mail
+  by 12:10 PM. Free on / now 2940 MB.
+- Guard: read against my paper: the ruling says "lines"
+  where my paper says "rows"; the counts are the same.
+  Nothing differs.
