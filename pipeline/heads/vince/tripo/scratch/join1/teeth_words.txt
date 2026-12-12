@@ -1,0 +1,35 @@
+teeth_words.txt -- THE RULE, THE SIZE, THE FORECAST AND THE BOUND of ONE run by sums (the lead's B7112 (1)): how far the two tiers'
+upper teeth stand apart, on the placed pair. Written Dec 12 after the clock read 11:11:47 AM MT by Vince's head's second builder,
+and pushed before the tool's file (teeth_sum.py) is written. Nothing is started by this file. Nothing drawn, nothing made, no file
+written by the tool but its print. The film file is 9,989,532 B (spare 10,468 B); the two placed files are opened for reading only.
+
+THE RULE, written before the run. "The upper teeth" of a tier are the triangles of kind teeth_upper as kinds_words.txt (94c58c13)
+wrote the kind (three corners of the file's number teeth_upper), and their points.
+ (a) THE BOXES: least and greatest x, y, z of those points, in mm, in the file's own frame, each tier, at rest (no weight) and at
+     own10 (the faces' own laugh whole); the boxes' middles and sizes; rough minus film. And the largest move of any such point
+     over the 11 tenths of the rise against rest.
+ (b) THE SURFACES: from each point of the rough's upper teeth the nearest place on the film's upper teeth (the nearest place on
+     a triangle, not on a point), and from each point of the film's the nearest place on the rough's: mean, median, the 95th of
+     100, the greatest, in mm; at rest. Then THE BEST MOVE: the one move (no turn, no scale) that carries the rough's points
+     nearest to the film's surface, found by 10 rounds of "move by the mean of the lines to the nearest places"; the move in mm
+     by x, y, z, and the same four numbers after it. Limits said before: a move only; the pairing is by nearest place; the rough
+     holds fewer triangles, so some distance stays that is the coarser surface's and no difference of place.
+ (c) THE LINES: the row's lines as part5_sum.py and kinds_sum.py lay them (13 places of the inner end, 11 tenths, the row's eye,
+     the file's ring and 1.05 mm, each tier's toothpick), each line read against EACH tier's upper teeth as the face poses them.
+     Where the line meets the teeth: the first meeting's distance from the place, in mm. Where it does not: the nearest place of
+     the teeth to the line (read on the triangles' corners, their sides' middles and their middles: a limit, up to a part of a
+     triangle's size), its distance from the line in mm, and which way it lies from the line (x, y, z of the file's frame).
+     Printed as counts and as mean, least, greatest; per stick and ring, and by pose for the 1.05 mm ring. No line of the print cut.
+
+THE SIZE against the guard's cap of 3,000,000 kB (a SUM, not measured): the two files as in kinds_sum.py, the teeth's arrays small
+beside the heads'; under 150 MB. Root 0 MB (within 1 MB); /dev/shm the print alone, under 1 MB.
+
+THE FORECAST (written before the tool exists; not reworded after). A line that falls is a stop and a mail; one run.
+ T1 the control: with a tier's own toothpick the lines of the 143 that meet that tier's upper teeth number as
+    kinds_sum.print.txt's: rough 32 (the file's ring) and 34 (1.05 mm), film 80 and 83.
+ T2 the upper teeth do not move with the laugh: the largest move of a point over the 11 tenths is under 0.01 mm on both tiers.
+ T3 the film's upper teeth reach lower than the rough's: the film's box's least y lies 1.0 mm or more under the rough's at rest.
+    (My one pick of the way; y is the frame's up.)
+ T4 it reads as place more than form: after the best move the mean of (b) from the rough's points falls under half of the mean
+    before it.
+ T5 the bound 30 s; 3 to 12 s expected.
