@@ -1,0 +1,193 @@
+r3_b6696.py | the tip: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; the clone's HEAD d3a519d4; three 0.185.0
+r3_b6696.py | == files of src at the tip that set onBeforeCompile or name a program of their own: 18
+r3_b6696.py | -- src/core/instances.ts (202 lines): {'onBeforeCompile': 1, 'customProgramCacheKey': 1, 'vertexShader': 3, 'gl_Position': 2, 'transformed': 2, 'mvPosition': 2}
+r3_b6696.py |      28: const PROJECTED_ONE = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = placeForEyeA * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+r3_b6696.py |      30: const PROJECTED = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = ( placeEye > 0.5 ? placeForEyeB : placeForEyeA ) * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+r3_b6696.py |      50: const read = shader.vertexShader.includes("void main() {") && shader.vertexShader.includes("#include <project_vertex>") && (!normals || shader.vertexShader.includes("#include <defaultnormal_vertex>"));
+r3_b6696.py |      53: shader.vertexShader = shader.vertexShader.replace("void main() {", normals ? DECLARED_ONE : DECLARED).replace("#include <project_vertex>", normals ? PROJECTED_ONE : PROJECTED);
+r3_b6696.py |      54: if (normals) shader.vertexShader = shader.vertexShader.replace("#include <defaultnormal_vertex>", NORMAL);
+r3_b6696.py | -- src/core/sampler.ts (397 lines): {'ShaderMaterial': 4, 'vertexShader': 2, 'fragmentShader': 2, 'gl_Position': 1, 'depthTest': 2, 'depthWrite': 2}
+r3_b6696.py |      62: gl_Position = vec4(position.xy, 0.0, 1.0);
+r3_b6696.py |      128: vertexShader: quadVertex,
+r3_b6696.py |      130: depthTest: false,
+r3_b6696.py |      131: depthWrite: false,
+r3_b6696.py |      148: vertexShader: quadVertex,
+r3_b6696.py |      150: depthTest: false,
+r3_b6696.py |      151: depthWrite: false,
+r3_b6696.py | -- src/faces/strand-tile.ts (95 lines): {'onBeforeCompile': 2, 'customProgramCacheKey': 2, 'vertexShader': 1, 'fragmentShader': 1}
+r3_b6696.py |      68: shader.vertexShader = shader.vertexShader
+r3_b6696.py |      70: .replace("#include <begin_vertex>", `#include <begin_vertex>\n${VERT_BEGIN}`);
+r3_b6696.py | -- src/hands/clay-pose.ts (843 lines): {'onBeforeCompile': 3, 'customProgramCacheKey': 3, 'vertexShader': 3, 'fragmentShader': 3}
+r3_b6696.py |      231: type Program = { vertexShader: string; fragmentShader: string; uniforms?: Record<string, { value: unknown }> };
+r3_b6696.py |      257: if (!shader.vertexShader.includes(MAIN) || !shader.fragmentShader.includes(MAIN) || !shader.fragmentShader.includes(CLIP)) {
+r3_b6696.py |      262: shader.vertexShader = shader.vertexShader.replace(MAIN, `${SLEEVE_THIN_GLSL.vertexHead}\n${MAIN}\n\t${SLEEVE_THIN_GLSL.vertexBody}`);
+r3_b6696.py | -- src/scenes/phase0/scene.ts (503 lines): {'ShaderMaterial': 1, 'vertexShader': 1, 'fragmentShader': 1, 'gl_Position': 1, 'depthWrite': 1, 'renderOrder': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/room/dartboard.ts (266 lines): {'onBeforeCompile': 2, 'customProgramCacheKey': 1, 'fragmentShader': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/room/fan.ts (956 lines): {'onBeforeCompile': 6, 'customProgramCacheKey': 3, 'vertexShader': 3, 'fragmentShader': 4, 'transformed': 4, 'depthTest': 1, 'depthWrite': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/room/lamp.ts (366 lines): {'onBeforeCompile': 3, 'customProgramCacheKey': 2, 'vertexShader': 1, 'fragmentShader': 2, 'transformed': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/room/shapes.ts (811 lines): {'ShaderMaterial': 1, 'vertexShader': 1, 'fragmentShader': 1, 'mvPosition': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/room/surfaces.ts (3904 lines): {'onBeforeCompile': 29, 'customProgramCacheKey': 15, 'vertexShader': 3, 'fragmentShader': 15, 'transformed': 6, 'mvPosition': 1, 'depthWrite': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/table/card-atlas.ts (294 lines): {'onBeforeCompile': 2, 'customProgramCacheKey': 2, 'vertexShader': 1}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/scenes/table/draw.ts (2170 lines): {'onBeforeCompile': 6, 'customProgramCacheKey': 6, 'vertexShader': 5, 'fragmentShader': 5, 'discard': 3, 'transformed': 4, 'depthWrite': 2, 'renderOrder': 5, 'customDepthMaterial': 4}
+r3_b6696.py |      (a file of the room: its counts alone)
+r3_b6696.py | -- src/shop/draw3d.ts (2788 lines): {'onBeforeCompile': 1, 'customProgramCacheKey': 1, 'fragmentShader': 1, 'polygonOffset': 3}
+r3_b6696.py |      2065: polygonOffset: true,
+r3_b6696.py |      2066: polygonOffsetFactor: -1,
+r3_b6696.py |      2067: polygonOffsetUnits: -1,
+r3_b6696.py | -- src/shop/pieces3d.ts (363 lines): {'ShaderMaterial': 1, 'vertexShader': 1, 'fragmentShader': 1, 'gl_Position': 1, 'mvPosition': 4, 'depthTest': 1, 'depthWrite': 1}
+r3_b6696.py |      93: vec4 mvPosition = modelViewMatrix * vec4( middle, 1.0 );
+r3_b6696.py |      95: if ( aKind.z < 0.5 ) mvPosition.xy += corner * aSize * vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );
+r3_b6696.py |      99: vAt = ( back * mvPosition ).xyz;
+r3_b6696.py |      101: gl_Position = projectionMatrix * mvPosition;
+r3_b6696.py |      217: vertexShader: VERTEX,
+r3_b6696.py |      220: depthWrite: false,
+r3_b6696.py |      221: depthTest: true,
+r3_b6696.py | -- src/shop/roughthing.ts (934 lines): {'onBeforeCompile': 2, 'customProgramCacheKey': 1, 'vertexShader': 2, 'fragmentShader': 1, 'depthTest': 2, 'depthWrite': 2, 'alphaTest': 4, 'colorWrite': 1, 'customDepthMaterial': 1, 'displacementMap': 3}
+r3_b6696.py |      199: const OTHER_MAPS = ["normalMap", "roughnessMap", "metalnessMap", "aoMap", "emissiveMap", "alphaMap", "envMap", "bumpMap", "lightMap", "displacementMap"] as const;
+r3_b6696.py |      206: if (s.flatShading || s.wireframe || !s.depthTest || !s.depthWrite || !s.visible || s.envMapIntensity !== 1) return false;
+r3_b6696.py |      387: const mat = caster.material as THREE.Material & { alphaMap?: THREE.Texture | null; displacementMap?: THREE.Texture | null; wireframe?: boolean };
+r3_b6696.py |      389: else if (!mat.visible || mat.alphaTest > 0 || mat.alphaMap || mat.displacementMap || mat.wireframe === true) ok = false;
+r3_b6696.py |      391: else if (caster.customDepthMaterial) ok = false;
+r3_b6696.py |      458: const material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false });
+r3_b6696.py |      763: shader.vertexShader = shader.vertexShader
+r3_b6696.py |      771: .replace("#include <begin_vertex>", chunk.begin_vertex.replace(/vec3\( position \)/g, "vec3( ownPosition )"))
+r3_b6696.py |      772: .replace("#include <project_vertex>", chunk.project_vertex.replace(/modelViewMatrix/g, "stillModelView"))
+r3_b6696.py |      778: shader.vertexShader = shader.vertexShader
+r3_b6696.py | -- src/world/lights.ts (1817 lines): {'onBeforeCompile': 16, 'customProgramCacheKey': 16, 'vertexShader': 16, 'fragmentShader': 24, 'transformed': 8}
+r3_b6696.py |      1179: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+r3_b6696.py |      1184: vs = injectBlockOnce(vs, "#include <begin_vertex>", "world.lights:handFillV", "vHandPart = _part;");
+r3_b6696.py |      1189: "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+r3_b6696.py |      1191: shader.vertexShader = vs;
+r3_b6696.py |      1233: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", ["varying vec3 vHandWorldPos;"]);
+r3_b6696.py |      1238: "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+r3_b6696.py |      1240: shader.vertexShader = vs;
+r3_b6696.py |      1271: let vsS = injectDeclsOnce(shader.vertexShader, "#include <common>", ["varying vec3 vHandWorldPos;"]);
+r3_b6696.py |      1276: "vHandWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;",
+r3_b6696.py |      1278: shader.vertexShader = vsS;
+r3_b6696.py |      1383: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+r3_b6696.py |      1388: `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHea
+r3_b6696.py |      1390: shader.vertexShader = vs;
+r3_b6696.py |      1559: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+r3_b6696.py |      1567: "vSalJWorldPos = (modelMatrix * vec4(transformed, 1.0)).xyz;\nvSalJWorldNormal = normalize(mat3(modelMatrix) * objectNormal);",
+r3_b6696.py |      1569: shader.vertexShader = vs;
+r3_b6696.py |      1621: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+r3_b6696.py |      1629: "{\n  vec4 bsWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    bsWp = instanceMatrix * bsWp;\n  #endif\n  vBodySkinWorldPos = (modelMatrix * bsWp).xyz;\n  vBodySkinWorldNY = normalize(mat3(modelMatrix)
+r3_b6696.py |      1631: shader.vertexShader = vs;
+r3_b6696.py |      1710: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", ["varying vec3 vDonnieHairLocalPos;"]);
+r3_b6696.py |      1711: vs = injectBlockOnce(vs, "#include <worldpos_vertex>", "world.lights:donnieHairV", "vDonnieHairLocalPos = transformed;");
+r3_b6696.py |      1712: shader.vertexShader = vs;
+r3_b6696.py |      1784: let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", [
+r3_b6696.py |      1792: "{\n  vec4 hcWp = vec4(transformed, 1.0);\n  vec3 hcWn = objectNormal;\n  #ifdef USE_INSTANCING\n    hcWp = instanceMatrix * hcWp;\n    hcWn = mat3(instanceMatrix) * hcWn;\n  #endif\n  vHeldCardWorldPos = (mode
+r3_b6696.py |      1794: shader.vertexShader = vs;
+r3_b6696.py | -- src/world/materials.ts (347 lines): {'onBeforeCompile': 2, 'customProgramCacheKey': 2, 'vertexShader': 2, 'fragmentShader': 2, 'transformed': 4}
+r3_b6696.py |      95: wAt = (modelMatrix * vec4(transformed, 1.0)).xyz;
+r3_b6696.py |      98: wAt = transformed;
+r3_b6696.py |      102: wRoom = (modelMatrix * vec4(transformed, 1.0)).xyz;
+r3_b6696.py |      295: shader.vertexShader = shader.vertexShader.replace("#include <common>", `#include <common>\n${PARS_VERTEX}`).replace("#include <begin_vertex>", `#include <begin_vertex>\n${AT_VERTEX}`);
+r3_b6696.py |      325: shader.vertexShader = shader.vertexShader.replace("#include <common>", "#include <common>\nvarying vec3 wAt;").replace("#include <begin_vertex>", "#include <begin_vertex>\n  wAt = transformed;");
+r3_b6696.py | -- src/world/smoke.ts (315 lines): {'onBeforeCompile': 1, 'customProgramCacheKey': 1, 'vertexShader': 1, 'fragmentShader': 1, 'gl_Position': 2, 'depthWrite': 1, 'renderOrder': 2}
+r3_b6696.py |      59: gl_Position = projectionMatrix * viewMatrix * room;
+r3_b6696.py |      117: gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0);
+r3_b6696.py |      148: const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+r3_b6696.py |      154: shader.vertexShader = vertex;
+r3_b6696.py | == in all of src at the tip but src/scenes: lines with gl_FragDepth, discard, a depth switch, a polygon offset, alpha to coverage, a depth material, a logarithm or a turned depth
+r3_b6696.py |    64 lines, 38 of them under src/scenes (not printed), 26 elsewhere:
+r3_b6696.py |      src/core/HANDOVER.md:396:is drawn over everything (`src/ui/words3d.ts` lines 76 to 82 and 97: `depthTest: false`, render order
+r3_b6696.py |      src/core/sampler.ts:130:      depthTest: false,
+r3_b6696.py |      src/core/sampler.ts:131:      depthWrite: false,
+r3_b6696.py |      src/core/sampler.ts:150:      depthTest: false,
+r3_b6696.py |      src/core/sampler.ts:151:      depthWrite: false,
+r3_b6696.py |      src/hands/sleeve.ts:544:  fragmentBody: `if ( clamp( ( vSleeveZ - ${(SLEEVE.endM - SLEEVE.thinM).toFixed(4)} ) / ${SLEEVE.thinM.toFixed(4)}, 0.0, 1.0 ) > fract( sleeveThinLevel( gl_FragCoord.xy ) + uSleeveShutt
+r3_b6696.py |      src/hands/sources/scripted.ts:431:   * hand.whole, tests/hands.keepoff.test.ts: the left hand laying a discard at (-0.07, 0.085) stood with its wrist
+r3_b6696.py |      src/hands/sources/scripted.ts:444:   * discard's hand at (-0.07, 0.085) stood with its wrist 27.5 mm from the ashtray's middle on 22 to 25 ticks of
+r3_b6696.py |      src/hands/sources/scripted.ts:594:  // before this, hand.whole seeds 1987, 2, 5 and 9, the first discard's put: the left hand held the card with the
+r3_b6696.py |      src/shop/draw3d.ts:2065:    polygonOffset: true,
+r3_b6696.py |      src/shop/draw3d.ts:2066:    polygonOffsetFactor: -1,
+r3_b6696.py |      src/shop/draw3d.ts:2067:    polygonOffsetUnits: -1,
+r3_b6696.py |      src/shop/flare3d.ts:146:  const glareMaterial = new THREE.SpriteMaterial({ map: soft, color: 0xffffff, transparent: true, opacity: 0, depthWrite: false, depthTest: false, blending: THREE.AdditiveBlending, fog: 
+r3_b6696.py |      src/shop/pieces3d.ts:220:    depthWrite: false,
+r3_b6696.py |      src/shop/pieces3d.ts:221:    depthTest: true,
+r3_b6696.py |      src/shop/roughthing.ts:206:  if (s.flatShading || s.wireframe || !s.depthTest || !s.depthWrite || !s.visible || s.envMapIntensity !== 1) return false;
+r3_b6696.py |      src/shop/roughthing.ts:391:    else if (caster.customDepthMaterial) ok = false;
+r3_b6696.py |      src/shop/roughthing.ts:458:  const material = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false, depthTest: false });
+r3_b6696.py |      src/ui/roughbatch.ts:263:      depthWrite: false,
+r3_b6696.py |      src/ui/roughbatch.ts:264:      depthTest: false,
+r3_b6696.py |      src/ui/words3d.ts:181:          depthWrite: !overAll,
+r3_b6696.py |      src/ui/words3d.ts:182:          depthTest: !overAll,
+r3_b6696.py |      src/ui/words3d.ts:185:      : new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, depthTest: !overAll, toneMapped: false, side: THREE.FrontSide });
+r3_b6696.py |      src/ui/words3d.ts:229:        depthTest: false,
+r3_b6696.py |      src/ui/words3d.ts:230:        depthWrite: false,
+r3_b6696.py |      src/world/smoke.ts:148:  const material = new THREE.MeshBasicMaterial({ transparent: true, depthWrite: false, side: THREE.DoubleSide });
+r3_b6696.py | == who names the head's material or the clay patch (clay_head, clayHead, applyClay, clay-pose, strand-tile, instances), but src/scenes
+r3_b6696.py |      src/capture/gamescene.ts:6:import { INSTANCES_ROW, forInstances, normalRows } from "../core/instances";
+r3_b6696.py |      src/capture/gamescene.ts:68:  // The same colour for the shapes that draw many things at once (src/core/instances.ts): their places come by the row.
+r3_b6696.py |      src/core/HANDOVER.md:2484:| 579b2dd0 | CUT 2 of the draws (B126): every loose thing of the table but the ranking card is a row of its kind's one shape (src/core/instances.ts, src/scenes/table/draw.ts); the liqu
+r3_b6696.py |      src/core/HANDOVER.md:2540:How cut 2 keeps the bytes (src/core/instances.ts): three.js's own instancing multiplies two matrices on
+r3_b6696.py |      src/faces/head.ts:9:import { applyStrandTile } from "./strand-tile";
+r3_b6696.py |      src/faces/strand-tile.ts:5:import tileData from "./strand-tile.json";
+r3_b6696.py |      src/hands/built.ts:2:// (public/models/hands/{left,right}-hand.{film,rough}.glb) and its one poser (./clay-pose.ts). This loads the two
+r3_b6696.py |      src/hands/built.ts:10:import { captureClayHandRest, disposeClayHandRig, poseClayHand, showClayWatch, type ClayHandRig } from "./clay-pose";
+r3_b6696.py |      src/hands/draw.ts:5:// can read where the joints and bones are off a scene. Three.js is imported here and in ./built.ts and ./clay-pose.ts:
+r3_b6696.py |      src/hands/index.ts:22:export { captureClayHandRest, isRoughHand, poseClayHand, showClayWatch, disposeClayHandRig, CLAY_FINGERS, type ClayHandRig } from "./clay-pose";
+r3_b6696.py |      src/hands/sleeve.ts:79: * of the arm), so the watch showed at rest. As a hand is made ready (clay-pose.ts) the cloth is drawn forward there
+r3_b6696.py |      src/hands/sleeve.ts:92:   * The cuff's button on the cloth as drawn (clay-pose.ts, seatCuffButton): its underside lies this far under the
+r3_b6696.py |      src/hands/sleeve.ts:529: * sleeve's end (clay-pose.ts, thinSleeveEnd). A vertex's place at rest is its place up the arm, so nothing is added
+r3_b6696.py |      src/hands/watch-seat.ts:5:// page's watch is (built.ts, clay-pose.ts showClayWatch). Whoever draws a watch on the wrist reads its place HERE, by
+r3_b6696.py |      src/hands/watch-seat.ts:12:// The seat rides the SLEEVE'S bone (the forearm of clay-pose.ts), not the hand's: the strap, the cuff and its button
+r3_b6696.py |      src/hands/watch-seat.ts:22:  /** The bone the seat rides (clay-pose.ts): the sleeve's, which stands where the wrist is and turns by the wrist's bend. */
+r3_b6696.py |      src/world/lights.ts:1345:          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+r3_b6696.py | == three's own programs side by side: the standard (meshphysical.glsl.js) and the basic (meshbasic.glsl.js)
+r3_b6696.py |    the standard's vertex stage, in order: common batching_pars_vertex uv_pars_vertex displacementmap_pars_vertex color_pars_vertex fog_pars_vertex normal_pars_vertex morphtarget_pars_vertex skinning_pars_vertex shadowmap_pars_vertex logdepthbuf_pars_vertex clipping_planes_pars_vertex uv_vertex color_vertex morphinstance_vertex morphcolor_vertex batching_vertex beginnormal_vertex morphnormal_vertex skinbase_vertex skinnormal_vertex defaultnormal_vertex normal_vertex begin_vertex morphtarget_vertex skinning_vertex displacementmap_vertex project_vertex logdepthbuf_vertex clipping_planes_vertex worldpos_vertex shadowmap_vertex fog_vertex
+r3_b6696.py |    the basic's vertex stage, in order: common batching_pars_vertex uv_pars_vertex envmap_pars_vertex color_pars_vertex fog_pars_vertex morphtarget_pars_vertex skinning_pars_vertex logdepthbuf_pars_vertex clipping_planes_pars_vertex uv_vertex color_vertex morphinstance_vertex morphcolor_vertex batching_vertex beginnormal_vertex morphnormal_vertex skinbase_vertex skinnormal_vertex defaultnormal_vertex begin_vertex morphtarget_vertex skinning_vertex project_vertex logdepthbuf_vertex clipping_planes_vertex worldpos_vertex envmap_vertex fog_vertex
+r3_b6696.py |    in the standard's vertex stage and not the basic's: displacementmap_pars_vertex normal_pars_vertex shadowmap_pars_vertex normal_vertex displacementmap_vertex shadowmap_vertex
+r3_b6696.py |    in the basic's and not the standard's: envmap_pars_vertex envmap_vertex
+r3_b6696.py |    the fragment stages' chunks that can drop a px or touch depth or alpha: the standard: dithering_pars_fragment alphamap_pars_fragment alphatest_pars_fragment alphahash_pars_fragment logdepthbuf_pars_fragment clipping_planes_pars_fragment clipping_planes_fragment logdepthbuf_fragment alphamap_fragment alphatest_fragment alphahash_fragment opaque_fragment premultiplied_alpha_fragment dithering_fragment | the basic: dithering_pars_fragment alphamap_pars_fragment alphatest_pars_fragment alphahash_pars_fragment logdepthbuf_pars_fragment clipping_planes_pars_fragment clipping_planes_fragment logdepthbuf_fragment alphamap_fragment alphatest_fragment alphahash_fragment opaque_fragment premultiplied_alpha_fragment dithering_fragment
+r3_b6696.py |    the standard's vertex stage, outside its chunks: gl_Position 0, gl_FragDepth 0, discard 0
+r3_b6696.py |    the basic's vertex stage, outside its chunks: gl_Position 0, gl_FragDepth 0, discard 0
+r3_b6696.py |    the standard's fragment stage, outside its chunks: gl_Position 0, gl_FragDepth 0, discard 0
+r3_b6696.py |    the basic's fragment stage, outside its chunks: gl_Position 0, gl_FragDepth 0, discard 0
+r3_b6696.py | -- chunk begin_vertex (4 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 1; its switches: ['USE_ALPHAHASH']
+r3_b6696.py |      vec3 transformed = vec3( position );
+r3_b6696.py |      #ifdef USE_ALPHAHASH
+r3_b6696.py |      vPosition = vec3( position );
+r3_b6696.py |      #endif
+r3_b6696.py | -- chunk morphtarget_vertex (9 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 2; its switches: ['USE_MORPHTARGETS']
+r3_b6696.py |      #ifdef USE_MORPHTARGETS
+r3_b6696.py |      // morphTargetBaseInfluence is set based on BufferGeometry.morphTargetsRelative value:
+r3_b6696.py |      // When morphTargetsRelative is false, this is set to 1 - sum(influences); this results in position = sum((target - base) * influence)
+r3_b6696.py |      // When morphTargetsRelative is true, this is set to 1; as a result, all morph targets are simply added to the base after weighting
+r3_b6696.py |      transformed *= morphTargetBaseInfluence;
+r3_b6696.py |      for ( int i = 0; i < MORPHTARGETS_COUNT; i ++ ) {
+r3_b6696.py |      if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ];
+r3_b6696.py |      }
+r3_b6696.py |      #endif
+r3_b6696.py | -- chunk skinning_vertex (9 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 2; its switches: ['USE_SKINNING']
+r3_b6696.py | -- chunk displacementmap_vertex (3 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 1; its switches: ['USE_DISPLACEMENTMAP']
+r3_b6696.py |      #ifdef USE_DISPLACEMENTMAP
+r3_b6696.py |      transformed += normalize( objectNormal ) * ( texture2D( displacementMap, vDisplacementMapUv ).x * displacementScale + displacementBias );
+r3_b6696.py |      #endif
+r3_b6696.py | -- chunk project_vertex (9 lines): gl_Position 1, gl_FragDepth 0, discard 0, transformed 1; its switches: ['USE_BATCHING', 'USE_INSTANCING']
+r3_b6696.py |      vec4 mvPosition = vec4( transformed, 1.0 );
+r3_b6696.py |      #ifdef USE_BATCHING
+r3_b6696.py |      mvPosition = batchingMatrix * mvPosition;
+r3_b6696.py |      #endif
+r3_b6696.py |      #ifdef USE_INSTANCING
+r3_b6696.py |      mvPosition = instanceMatrix * mvPosition;
+r3_b6696.py |      #endif
+r3_b6696.py |      mvPosition = modelViewMatrix * mvPosition;
+r3_b6696.py |      gl_Position = projectionMatrix * mvPosition;
+r3_b6696.py | -- chunk logdepthbuf_vertex (4 lines): gl_Position 1, gl_FragDepth 0, discard 0, transformed 0; its switches: ['USE_LOGARITHMIC_DEPTH_BUFFER']
+r3_b6696.py | -- chunk clipping_planes_vertex (3 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 0; its switches: ['NUM_CLIPPING_PLANES > 0']
+r3_b6696.py | -- chunk batching_vertex (3 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 0; its switches: ['USE_BATCHING']
+r3_b6696.py | -- chunk worldpos_vertex (10 lines): gl_Position 0, gl_FragDepth 0, discard 0, transformed 1; its switches: ['USE_BATCHING', 'USE_INSTANCING', 'defined( USE_ENVMAP ) || defined( DISTANCE ) || defined ( USE_SHADOWMAP ) || defined ( USE_TRANSMISSION ) || NUM_SPOT_LIGHT_COORDS > 0']
+r3_b6696.py | -- chunk alphatest_fragment (8 lines): gl_Position 0, gl_FragDepth 0, discard 2, transformed 0; its switches: ['ALPHA_TO_COVERAGE', 'USE_ALPHATEST']
+r3_b6696.py | -- chunk alphahash_fragment (3 lines): gl_Position 0, gl_FragDepth 0, discard 1, transformed 0; its switches: ['USE_ALPHAHASH']
+r3_b6696.py | -- chunk clipping_planes_fragment (47 lines): gl_Position 0, gl_FragDepth 0, discard 4, transformed 0; its switches: ['ALPHA_TO_COVERAGE', 'NUM_CLIPPING_PLANES > 0', 'UNION_CLIPPING_PLANES < NUM_CLIPPING_PLANES']
+r3_b6696.py | -- chunk logdepthbuf_fragment (5 lines): gl_Position 0, gl_FragDepth 1, discard 0, transformed 0; its switches: ['defined( USE_LOGARITHMIC_DEPTH_BUFFER )']

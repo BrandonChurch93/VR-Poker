@@ -1,0 +1,74 @@
+r1_b6696.py | CELL 1: c2_seat_r20 px (504, 545), the painted part lining. plain f9b7afe88e933da6 (the print's sha256, RGBA, 1080 x 1080); painted 1225769fa710b52d (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the lining still: 61 px with all 8 neighbours passing; middle value [156, 221, 86]; least [156, 221, 86], greatest [156, 221, 86]; the most met [(61, [156, 221, 86])]; the nearest such px (508, 539), 7.2 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [103, 70, 57] (G-R -33, G-B 13); painted [117, 164, 70] (G-R 47, G-B 94); painted less plain [14, 94, 13]; passes the count rule True; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.447 (times 4: 1.79); what the share leaves unsaid, greatest of 3: 0.0458 of 1
+r1_b6696.py |   the other parts' stills at the px: upper teeth the plain's bytes; lower teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  543  .....      0    0    0    0    0
+r1_b6696.py |     y  544  .....      0    0    0    0    0
+r1_b6696.py |     y  545  ..#..      0    0   94    0    0
+r1_b6696.py |     y  546  .....      0    0    0    0    0
+r1_b6696.py |     y  547  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 1 px pass the rule, 1 differ from the plain; in the whole still 153 pass, 179 differ
+r1_b6696.py | CELL 2: c3_seat_l20 px (497, 527), the painted part lining. plain f36f01080fceefe5 (the print's sha256, RGBA, 1080 x 1080); painted ff3081679ac53bb7 (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the lining still: 71 px with all 8 neighbours passing; middle value [156, 221, 86]; least [156, 221, 86], greatest [156, 221, 86]; the most met [(71, [156, 221, 86])]; the nearest such px (558, 544), 63.3 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [70, 41, 33] (G-R -29, G-B 8); painted [85, 156, 45] (G-R 71, G-B 111); painted less plain [15, 115, 12]; passes the count rule True; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.397 (times 4: 1.59); what the share leaves unsaid, greatest of 3: 0.0779 of 1
+r1_b6696.py |   the other parts' stills at the px: upper teeth the plain's bytes; lower teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  525  .....      0    0    0    0    0
+r1_b6696.py |     y  526  .....      0    0    0    0    0
+r1_b6696.py |     y  527  ..#..      0    0  115    0    0
+r1_b6696.py |     y  528  .....      0    0    0    0    0
+r1_b6696.py |     y  529  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 1 px pass the rule, 1 differ from the plain; in the whole still 159 pass, 189 differ
+r1_b6696.py | CELL 3: c3_seat_l20 px (502, 562), the painted part lining. plain f36f01080fceefe5 (the print's sha256, RGBA, 1080 x 1080); painted ff3081679ac53bb7 (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the lining still: 71 px with all 8 neighbours passing; middle value [156, 221, 86]; least [156, 221, 86], greatest [156, 221, 86]; the most met [(71, [156, 221, 86])]; the nearest such px (558, 545), 58.5 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [113, 80, 67] (G-R -33, G-B 13); painted [125, 167, 80] (G-R 42, G-B 87); painted less plain [12, 87, 13]; passes the count rule True; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.462 (times 4: 1.85); what the share leaves unsaid, greatest of 3: 0.0373 of 1
+r1_b6696.py |   the other parts' stills at the px: upper teeth the plain's bytes; lower teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  560  .....      0    0    0    0    0
+r1_b6696.py |     y  561  .....      0    0    0    0    0
+r1_b6696.py |     y  562  ..#..      0    0   87    0    0
+r1_b6696.py |     y  563  .....      0    0    0    0    0
+r1_b6696.py |     y  564  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 1 px pass the rule, 1 differ from the plain; in the whole still 159 pass, 189 differ
+r1_b6696.py | CELL 4: c3_seat_l20 px (528, 556), the painted part lower teeth. plain f36f01080fceefe5 (the print's sha256, RGBA, 1080 x 1080); painted 8119b3159697bce3 (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the lining (the cell's own part has 0 such px) still: 71 px with all 8 neighbours passing; middle value [156, 221, 86]; least [156, 221, 86], greatest [156, 221, 86]; the most met [(71, [156, 221, 86])]; the nearest such px (558, 545), 32.0 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [177, 135, 104] (G-R -42, G-B 31); painted [122, 165, 72] (G-R 43, G-B 93); painted less plain [-55, 30, -32]; passes the count rule True; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.384 (times 4: 1.54); what the share leaves unsaid, greatest of 3: 0.2038 of 1
+r1_b6696.py |   the other parts' stills at the px: upper teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes; lining the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  554  .....      0    0    0    0    0
+r1_b6696.py |     y  555  .....      0    0    0    0    0
+r1_b6696.py |     y  556  ..#..      0    0   30    0    0
+r1_b6696.py |     y  557  .....      0    0    0    0    0
+r1_b6696.py |     y  558  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 1 px pass the rule, 1 differ from the plain; in the whole still 1 pass, 2 differ
+r1_b6696.py | CELL 5: c3_seat_l20 px (529, 526), the painted part upper teeth. plain f36f01080fceefe5 (the print's sha256, RGBA, 1080 x 1080); painted 2202ca720927965f (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the upper teeth still: 326 px with all 8 neighbours passing; middle value [156, 221, 86]; least [0, 145, 0], greatest [156, 221, 86]; the most met [(318, [156, 221, 86]), (5, [127, 210, 64]), (1, [97, 191, 40]), (1, [83, 191, 36])]; the nearest such px (529, 534), 8.0 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [202, 163, 134] (G-R -39, G-B 29); painted [157, 176, 104] (G-R 19, G-B 72); painted less plain [-45, 13, -30]; passes the count rule False; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.484 (times 4: 1.94); what the share leaves unsaid, greatest of 3: 0.1284 of 1
+r1_b6696.py |   the other parts' stills at the px: lower teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes; lining the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  524  .....      0    0    0    0    0
+r1_b6696.py |     y  525  .....      0    0    0    0    0
+r1_b6696.py |     y  526  ..+..      0    0   13    0    0
+r1_b6696.py |     y  527  .....      0    0    0    0    0
+r1_b6696.py |     y  528  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 0 px pass the rule, 1 differ from the plain; in the whole still 500 pass, 509 differ
+r1_b6696.py | CELL 6: c4_draws_seat px (540, 566), the painted part lower teeth. plain 243a0a376039c7e7 (the print's sha256, RGBA, 1080 x 1080); painted 69ba2fb5944833ad (the print's sha256, RGBA)
+r1_b6696.py |   the paint's own colour, from the lining (the cell's own part has 0 such px) still: 54 px with all 8 neighbours passing; middle value [156, 221, 86]; least [156, 221, 86], greatest [156, 221, 86]; the most met [(54, [156, 221, 86])]; the nearest such px (566, 546), 32.8 px off, holds [156, 221, 86]
+r1_b6696.py |   AT THE PX: plain [157, 119, 90] (G-R -38, G-B 29); painted [109, 163, 66] (G-R 54, G-B 97); painted less plain [-48, 44, -24]; passes the count rule True; alpha plain 255, painted 255
+r1_b6696.py |   IT HOLDS: a mix. The rough share of paint between the plain's bytes and the paint's middle value, the display curve undone, the grade NOT undone: 0.342 (times 4: 1.37); what the share leaves unsaid, greatest of 3: 0.1826 of 1
+r1_b6696.py |   the other parts' stills at the px: upper teeth the plain's bytes; tongue the plain's bytes; gums the plain's bytes; lining the plain's bytes
+r1_b6696.py |   the 5 x 5 px about it in the painted still (# passes the rule, + differs from the plain and does not pass, . the plain's bytes), and painted less plain in G:
+r1_b6696.py |     y  564  .....      0    0    0    0    0
+r1_b6696.py |     y  565  .....      0    0    0    0    0
+r1_b6696.py |     y  566  ..#..      0    0   44    0    0
+r1_b6696.py |     y  567  .....      0    0    0    0    0
+r1_b6696.py |     y  568  .....      0    0    0    0    0
+r1_b6696.py |   in the 7 x 7 about it: 1 px pass the rule, 1 differ from the plain; in the whole still 1 pass, 3 differ
+r1_b6696.py | THE TALLY of six px: the paint's own colour 0; a mix 6; the plain's bytes 0; of the mixes, a rough share of paint under one half 6
+r1_b6696.py | FORECAST (r1) said: own colour 0, a mix 6, share under one half in at least 4. HELD

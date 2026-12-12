@@ -1,0 +1,231 @@
+== src/faces/strand-tile.ts whole but its long data lines (cut at 230)
+// Donnie's rough hair strand tile (kind T15s8, B2196 (4), B2200 (3), B2207 (1)).
+// Lines from pipeline/look/bench/donnie_hair/tools/game_three_views.mjs (--strandTile)
+// and donnie.T15s8.tile.handover.txt.
+import * as THREE from "three";
+import tileData from "./strand-tile.json";
+
+export const STRAND_TILE_KEY = "|strandTile|bend";
+
+const VERT_COMMON =
+  "attribute float _flow; attribute vec3 _flowg; varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP;";
+const VERT_BEGIN = "vStrandFlow = _flow - dot(_flowg, position); vStrandG = _flowg; vStrandP = position;";
+const FRAG_COMMON =
+  "varying float vStrandFlow; varying vec3 vStrandG; varying vec3 vStrandP; uniform sampler2D uStrandTile; uniform float uStrandTileM; uniform float uStrandSlope;";
+const FRAG_NORMAL = `{
+  vec3 sp_ = -vViewPosition; vec3 dpx_ = dFdx(sp_); vec3 dpy_ = dFdy(sp_); vec3 r1_ = cross(dpy_, normal); vec3 r2_ = cross(normal, dpx_); float det_ = dot(dpx_, r1_);
+  float c_ = vStrandFlow + dot(vStrandG, vStrandP);
+  if (abs(det_) > 1e-14) {
+    vec3 gc_ = (dFdx(c_) * r1_ + dFdy(c_) * r2_) / det_;
+    float s_ = (texture2D(uStrandTile, vec2(c_ / uStrandTileM, 0.5)).r * 2.0 - 1.0) * uStrandSlope;
+    normal = normalize(normal - s_ * gc_);
+  }
+}`;
+
+let cachedTexture: THREE.DataTexture | null = null;
+
+/** Builds a 256x4 RGBA8 DataTexture from tl18.tile.json (shared across draws on the page). */
+export const makeStrandTileTexture = (): THREE.DataTexture => {
+  const width = tileData.slopes.length;
+  const height = 4;
+  const data = new Uint8Array(width * height * 4);
+  for (let y = 0; y < height; y++) {
+    for (let x = 0; x < width; x++) {
+      const v = Math.round((tileData.slopes[x]! * 0.5 + 0.5) * 255);
+      const i = (y * width + x) * 4;
+      data[i] = v;
+      data[i + 1] = v;
+      data[i + 2] = v;
+      data[i + 3] = 255;
+    }
+  }
+  const tex = new THREE.DataTexture(data, width, height, THREE.RGBAFormat);
+  tex.wrapS = THREE.RepeatWrapping;
+  tex.wrapT = THREE.RepeatWrapping;
+  tex.magFilter = THREE.LinearFilter;
+  tex.minFilter = THREE.LinearMipmapLinearFilter;
+  tex.generateMipmaps = true;
+  tex.colorSpace = THREE.NoColorSpace;
+  tex.needsUpdate = true;
+  return tex;
+};
+
+const sharedStrandTileTexture = (): THREE.DataTexture => {
+  if (!cachedTexture) cachedTexture = makeStrandTileTexture();
+  return cachedTexture;
+};
+
+const patchMaterial = (mat: THREE.Material): boolean => {
+  if (mat.userData.__strandTileApplied) return false;
+  mat.userData.__strandTileApplied = true;
+  const prevCompile = mat.onBeforeCompile;
+  const prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => "";
+  mat.customProgramCacheKey = () => `${prevKey()}${STRAND_TILE_KEY}`;
+  mat.onBeforeCompile = (shader, renderer) => {
+    prevCompile.call(mat, shader, renderer);
+    shader.uniforms.uStrandTile = { value: sharedStrandTileTexture() };
+    shader.uniforms.uStrandTileM = { value: tileData.tileM };
+    shader.uniforms.uStrandSlope = { value: tileData.maxSlope };
+    shader.vertexShader = shader.vertexShader
+      .replace("#include <common>", `#include <common>\n${VERT_COMMON}`)
+      .replace("#include <begin_vertex>", `#include <begin_vertex>\n${VERT_BEGIN}`);
+    shader.fragmentShader = shader.fragmentShader
+      .replace("#include <common>", `#include <common>\n${FRAG_COMMON}`)
+      .replace("#include <normal_fragment_maps>", `#include <normal_fragment_maps>\n${FRAG_NORMAL}`);
+  };
+  mat.needsUpdate = true;
+  return true;
+};
+
+/**
+ * Applies the T15s8 strand tile shader to every material on a mesh under `root` whose geometry
+ * carries `_flow`. Meshes without `_flow` are untouched. Returns how many materials were wired.
+ */
+export const applyStrandTile = (root: THREE.Object3D): number => {
+  let count = 0;
+  root.traverse((obj) => {
+    const mesh = obj as THREE.Mesh;
+    if (!mesh.isMesh || !mesh.geometry?.getAttribute?.("_flow")) return;
+    const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+    for (const mat of mats) {
+      if (mat && patchMaterial(mat)) count++;
+    }
+  });
+  return count;
+};
+== src/faces/head.ts: lines that name a material, a program, the strand tile, a depth switch, a side, a render order
+9:import { applyStrandTile } from "./strand-tile";
+78:  applyStrandTile(root);
+233:  for (const side of ["left", "right"] as const) {
+234:    const eye = head.eyes[side];
+236:    euler.set(face.eyes[side].pitch, face.eyes[side].yaw, 0, "YXZ");
+240:    const ownAngle = face.eyesOwn?.[side];
+245:    eye.quaternion.multiply(head.eyeRest[side]);
+== lines in src but src/scenes where 'transformed' or 'mvPosition' or 'gl_Position' is written (a set, add, take or times)
+0743e0b4:src/core/instances.ts:28:const PROJECTED_ONE = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = placeForEyeA * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+0743e0b4:src/core/instances.ts:30:const PROJECTED = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = ( placeEye > 0.5 ? placeForEyeB : placeForEyeA ) * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+0743e0b4:src/core/sampler.ts:62:  gl_Position = vec4(position.xy, 0.0, 1.0);
+0743e0b4:src/shop/pieces3d.ts:93:	vec4 mvPosition = modelViewMatrix * vec4( middle, 1.0 );
+0743e0b4:src/shop/pieces3d.ts:95:	if ( aKind.z < 0.5 ) mvPosition.xy += corner * aSize * vec2( length( modelMatrix[ 0 ].xyz ), length( modelMatrix[ 1 ].xyz ) );
+0743e0b4:src/shop/pieces3d.ts:101:	gl_Position = projectionMatrix * mvPosition;
+0743e0b4:src/world/smoke.ts:59:  gl_Position = projectionMatrix * viewMatrix * room;
+0743e0b4:src/world/smoke.ts:117:  gl_Position = projectionMatrix * viewMatrix * vec4(room, 1.0);
+== who calls the instances' patch (forInstances, INSTANCES_ROW, normalRows), all of src
+0743e0b4:src/capture/gamescene.ts:6:import { INSTANCES_ROW, forInstances, normalRows } from "../core/instances";
+0743e0b4:src/capture/gamescene.ts:69:  const flaggedMany = forInstances(flagged);
+0743e0b4:src/capture/gamescene.ts:71:  const normalsMany = forInstances(normals, true);
+0743e0b4:src/capture/gamescene.ts:113:          if (!mesh.material || !mesh.geometry?.getAttribute(INSTANCES_ROW)) return;
+0743e0b4:src/capture/gamescene.ts:117:        normalRows(true);
+0743e0b4:src/capture/gamescene.ts:121:          normalRows(false);
+0743e0b4:src/capture/gamescene.ts:132:        mesh.material = mesh.geometry?.getAttribute(INSTANCES_ROW) ? flaggedMany : flagged;
+0743e0b4:src/core/instances.ts:18:// shape drawn alone: those rows are filled only while that view asks (`normalRows`), and for one camera
+0743e0b4:src/core/instances.ts:33:export const INSTANCES_ROW = "placeForEyeA";
+0743e0b4:src/core/instances.ts:40:export const normalRows = (on: boolean): void => void (normalsAsked = on);
+0743e0b4:src/core/instances.ts:45: * `normalRows(true)` while it draws.
+0743e0b4:src/core/instances.ts:47:export const forInstances = <M extends THREE.Material>(material: M, normals = false): M => {
+0743e0b4:src/core/instances.ts:130: * mesh's own, and every material one made by `forInstances`. The mesh must stay unmoved under its parent.
+0743e0b4:src/scenes/table/draw.ts:21:import { forInstances, instancesOf, type Instances } from "../../core/instances";
+0743e0b4:src/scenes/table/draw.ts:1378:                const inst = forInstances(item);
+0743e0b4:src/scenes/table/draw.ts:1383:              return forInstances(item);
+0743e0b4:src/scenes/table/draw.ts:1385:          : forInstances(given);
+== src/core/instances.ts lines 20 to 60
+// program has room for 16 rows of this kind, MEASURED "Too many attributes" with both eyes' places and the
+// normals). three.js's own instance matrix is kept filled as well, for any other material.
+import * as THREE from "three";
+import { sendIfChanged } from "./sendonce";
+
+/** The words that replace three.js's own in a material's vertex program. */
+const DECLARED = "attribute mat4 placeForEyeA;\nattribute mat4 placeForEyeB;\nuniform float placeEye;\nvoid main() {";
+const DECLARED_ONE = "attribute mat4 placeForEyeA;\nattribute mat3 normalForView;\nvoid main() {";
+const PROJECTED_ONE = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = placeForEyeA * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+const NORMAL = "vec3 transformedNormal = normalForView * objectNormal;\n#ifdef FLIP_SIDED\n\ttransformedNormal = - transformedNormal;\n#endif";
+const PROJECTED = "vec4 mvPosition = vec4( transformed, 1.0 );\nmvPosition = ( placeEye > 0.5 ? placeForEyeB : placeForEyeA ) * mvPosition;\ngl_Position = projectionMatrix * mvPosition;";
+
+/** The name of the row a geometry carries when its mesh is one of these. */
+export const INSTANCES_ROW = "placeForEyeA";
+
+/** Which eye is being drawn: one number for every material here, set before each draw. */
+const eye = { value: 0 };
+
+/** Whether the rows for normals are filled: only a view that shows normals asks, and stops asking after. */
+let normalsAsked = false;
+export const normalRows = (on: boolean): void => void (normalsAsked = on);
+
+/**
+ * A copy of a plain material whose vertex program takes each one's whole matrix from its row. With
+ * `normals`, its normals too (a material that shows them, and has no tangents; one camera only): ask
+ * `normalRows(true)` while it draws.
+ */
+export const forInstances = <M extends THREE.Material>(material: M, normals = false): M => {
+  const copy = material.clone() as M;
+  copy.onBeforeCompile = (shader) => {
+    const read = shader.vertexShader.includes("void main() {") && shader.vertexShader.includes("#include <project_vertex>") && (!normals || shader.vertexShader.includes("#include <defaultnormal_vertex>"));
+    if (!read) throw new Error("instances: three.js's vertex program is not as it was read (r185); the rows cannot be put in.");
+    shader.uniforms.placeEye = eye;
+    shader.vertexShader = shader.vertexShader.replace("void main() {", normals ? DECLARED_ONE : DECLARED).replace("#include <project_vertex>", normals ? PROJECTED_ONE : PROJECTED);
+    if (normals) shader.vertexShader = shader.vertexShader.replace("#include <defaultnormal_vertex>", NORMAL);
+  };
+  copy.customProgramCacheKey = () => (normals ? "instances/whole-matrix-and-normals" : "instances/whole-matrix");
+  return copy;
+};
+
+export interface Instances {
+== src/world/lights.ts lines 1335 to 1392 (the head's patch)
+        const m = o as THREE.Mesh;
+        const manKey = manKeyOfHead(m);
+        const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+        const mats = Array.isArray(m.material) ? m.material : [m.material];
+        for (const mat of mats) {
+          if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+          headFeltSeen.add(mat);
+          headFeltTaggedCount++;
+          const [gr, gg, gb] = skinSpec.grade;
+          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+          const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+          const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+          const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+          // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+          const vinceMouthOn =
+            manKey === "vince" &&
+            !headHasOwnMouthShade(m) &&
+            Boolean(m.geometry?.getAttribute("_part"));
+          // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+          const skinGradeOn = !MEN_GRADE_OFF;
+          const headFeltStrength =
+            frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+              ? skinSpec.feltStrengthFilm
+              : skinSpec.feltStrength;
+          const prevCompile = mat.onBeforeCompile;
+          const prevKey = mat.customProgramCacheKey?.bind(mat);
+          mat.customProgramCacheKey = () =>
+            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey === "donnie" ? "|db1|dl1|dfhk1" : ""}${wrapBase > 0 ? `|hw:${
+          mat.onBeforeCompile = (shader, renderer) => {
+            prevCompile?.(shader, renderer);
+            shader.uniforms.uHeadFeltLamp = uHeadFeltLamp;
+            if (salRimOn) shader.uniforms.uSalRimColor = uSalRimColor;
+            if (manKey === "sal") shader.uniforms.uSalBrowBandStrength = uSalBrowBandStrength;
+            if (manKey === "donnie") shader.uniforms.uDonnieLowerLidGain = uDonnieLowerLidGain;
+            if (wrapBase > 0) shader.uniforms.uHeadWrapScale = uHeadWrapScale;
+            if (donnieHairMaskOn) shader.uniforms.uDonnieHairGain = uDonnieHairGain;
+            const headVDecls = [
+              "varying vec3 vHeadFeltWorldPos;",
+              "varying vec3 vHeadFeltWorldNormal;",
+              "varying float vHeadFeltBackPitch;",
+              "varying float vHeadFeltObjNormalY;",
+              "varying float vHeadOriginWorldX;",
+              "varying vec3 vHeadRestPos;",
+              ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
+              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+            ];
+            let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+            vs = injectBlockOnce(
+              vs,
+              "#include <worldpos_vertex>",
+              "world.lights:headSkinV",
+              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectN
+            );
+            shader.vertexShader = vs;
+            const crownSnippet =
+              skinGradeOn && skinSpec.crownSoftCap > 0
