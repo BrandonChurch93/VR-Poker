@@ -1,0 +1,17 @@
+vtext_b6931.py | (T2) the text: f20_c1_seat.with.draw0.vert.glsl, 20788 characters, 672 lines, sha256 begins 7b7c68caffd05141; the print's (sha def65ac26882002b) says 20788 characters, sha begins 7b7c68caffd05141: HELD
+vtext_b6931.py | (T3) #if, #ifdef, #ifndef, #elif lines worked out: 118; not worked out (both sides kept): 0; names defined at the end: 35; lines kept of 672: 171
+vtext_b6931.py |   main() found 1 time(s); functions of the text: 16: pow2, pow3, pow4, max3, average, rand, precisionSafeLength, transformDirection, transformNormalByInverseViewMatrix, transformDirectionByInverseViewMatrix, isPerspectiveMatrix, equirectUv, BRDF_Lambert, F_Schlick, getMorph: HELD
+vtext_b6931.py |   uniforms declared in the lines kept: 17; attributes declared: 7: _part, color, normal, position, tangent, uv, uv1
+vtext_b6931.py | (T4) main(): lines kept 45 (the text's lines 407 to 663), statements joined 45; on the path to gl_Position 8; of them in the lay's list 7 (every closing brace counts as the lay's); of the lay's eight lines found among them 7; not found: if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ) * morphTargetInfluences[ i ];: FELL
+vtext_b6931.py | (T5) lines on the path NOT IN THE LAY'S LIST: 1; forecast one or more: HELD
+vtext_b6931.py |   line 581: if ( morphTargetInfluences[ i ] != 0.0 ) transformed += getMorph( gl_VertexID, i, 0 ).xyz * morphTargetInfluences[ i ];
+vtext_b6931.py | functions of the text the path calls: 1: getMorph (lines 329 to 335, in the lay)
+vtext_b6931.py | uniforms the path names: 6; of them the lay uses 6; attributes the path names: 1; of them the lay uses 1
+vtext_b6931.py |   uniform mat4 modelViewMatrix (line 48): the lay uses it; in the print: [0.9823766350746155, 0.036373037844896317, -0.18333867192268372, 0, -0.03932064771652222, 0.9991487264633179, -0.012466605752706528, 0, 0.1827290654182434, 0.01945589669048786, 0.9829707145690918, 0, -0.044047027826309204, 0.1083846390247345, -1.14759671688079... (1 values)
+vtext_b6931.py |   uniform float morphTargetBaseInfluence (line 324): the lay uses it; in the print: 1
+vtext_b6931.py |   uniform float morphTargetInfluences (line 325): the lay uses it; in the print: [0.07396651059389114, 0.12379487603902817, 0.3596764802932739, 0, 0, 0.47999998927116394, 0, 0.07396651059389114, 0.12379487603902817, 0, 0.1821703463792801, 0, 0.47999998927116394, 0, 0, 0, 0, 0.1979999989271164, 0, 0, 0, 0, 0, 1, 1, 0, 0, 0, 0, 0.44999998807... (68 values)
+vtext_b6931.py |   uniform sampler2DArray morphTargetsTexture (line 327): the lay uses it; in the print: 1
+vtext_b6931.py |   uniform ivec2 morphTargetsTextureSize (line 328): the lay uses it; in the print: [7439, 1]
+vtext_b6931.py |   uniform mat4 projectionMatrix (line 49): the lay uses it; in the print: [1.4281480312347412, 0, 0, 0, 0, 1.4281480312347412, 0, 0, 0, 0, -1.001668095588684, -1, 0, 0, -0.10008340328931808, 0]
+vtext_b6931.py |   attribute vec3 position (line 63): the lay uses it
+vtext_b6931.py | (T6) lines on the path not in the lay's list that name a uniform or attribute the lay does not use: 0; such uniforms []; such attributes []; forecast one or more lines: FELL
