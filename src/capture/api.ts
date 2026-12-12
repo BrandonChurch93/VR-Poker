@@ -398,6 +398,61 @@ export const createStage = (o: StageOptions) => {
     count(samples, sync);
   };
 
+  /** B7001 (4) scratch trial: begin a multi-sample live desktop frame stepped one pass per animation frame. */
+  const beginDrawGamePass = (tick: number, viewName: string | null) => {
+    const game = gameAt(tick);
+    const g = gameScene;
+    if (!game || !g) return null;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    if (samples <= 1) return null;
+    const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : -1;
+    const next = worldTake && Math.floor(tick) + 1 <= worldTake.ticks ? worldAt(worldTake, Math.floor(tick) + 1) : null;
+    const wristsBefore = worldTake ? wristsBeforeAt(worldTake, Math.floor(tick)) : night?.wristsBefore();
+    const world = game.world;
+    const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
+    g.aim(named, world, width / height);
+    const drawWorld: World =
+      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+        : world;
+    const info = { tick: world.tick, shutter: 0, next, frame, seed: world.seed, tier, diagnostic, captions };
+    g.draw(drawWorld, { ...info, wristsBefore });
+    platesDrawn = platesIn(g.scene);
+    let unpaint = g.paint(diagnostic);
+    const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+    sampler.setSize(width, height);
+    renderer.info.reset();
+    const passTier = tier;
+    const sessionPass = sampler.beginMultiPass({
+      scene: g.scene,
+      camera: g.camera,
+      samples,
+      msaaSamples: 0,
+      grade: grade(),
+      lens: named ? look.lens : lensForEyes(world, look.lens),
+      rotate: [valueAt(world.seed, 31, turn), valueAt(world.seed, 32, turn), valueAt(world.seed, 33, turn)],
+      beforeSample: ({ shutter }) => {
+        unpaint();
+        g.draw(drawWorld, { ...info, shutter, wristsBefore });
+        unpaint = g.paint(diagnostic);
+      },
+    });
+    return {
+      tier: passTier,
+      step: () => sessionPass.step(),
+      finish: () => {
+        unpaint();
+        plateBoxesDrawn = plateBoxesIn(g.scene, g.camera, width, height);
+        mouthsDrawn = mouthsIn(g.scene);
+        count(samples, false);
+      },
+      abort: () => {
+        sessionPass.abort();
+        unpaint();
+      },
+    };
+  };
+
   /**
    * Draws one frame of a headset session: straight to the headset's two cameras (the renderer swaps them in
    * for the game's camera and sets them from the headset's pose in room space). One sample, no lens and no
@@ -484,6 +539,7 @@ export const createStage = (o: StageOptions) => {
       // a player whose frames come on time makes 0 fenceSync calls, while slow/unthrottled software
       // loops stay bounded to 1 frame in flight.
       let liveFence: WebGLSync | null = null;
+      let livePass: ReturnType<typeof beginDrawGamePass> = null;
       const fenceGate = createFenceGate();
       let lastLiveDrawEnd: number | null = null;
       // One loop for the page and for a headset session: the renderer calls it from the window's frames, and
@@ -495,6 +551,8 @@ export const createStage = (o: StageOptions) => {
         if (contextHold.lost() || compiling) {
           if (contextHold.lost()) {
             liveFence = null;
+            livePass?.abort();
+            livePass = null;
             fenceGate.reset();
             lastLiveDrawEnd = null;
           }
@@ -535,6 +593,8 @@ export const createStage = (o: StageOptions) => {
         const firstTick = before === null;
         before = ms;
         if (session && night) {
+          livePass?.abort();
+          livePass = null;
           lastLiveDrawEnd = null;
           drawHeadset(night.engine.world);
           if (wantStill) {
@@ -550,7 +610,10 @@ export const createStage = (o: StageOptions) => {
             liveFence = null;
           }
           const drawStart = performance.now();
+          let steppedMultiPass = false;
           if (!firstDrawn) {
+            livePass?.abort();
+            livePass = null;
             try {
               draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
               firstDrawn = true;
@@ -561,10 +624,29 @@ export const createStage = (o: StageOptions) => {
               o.onFirstDrawFailed?.(err);
               return;
             }
+          } else if (!frozenIdle && !o.continuousIdle && !o.syncLiveFrames && night && tier !== "rough") {
+            if (livePass && livePass.tier !== tier) {
+              livePass.abort();
+              livePass = null;
+            }
+            if (!livePass) livePass = beginDrawGamePass(currentTick(), view === "eyes" ? null : view);
+            if (livePass) {
+              steppedMultiPass = true;
+              if (livePass.step()) {
+                livePass.finish();
+                livePass = null;
+              }
+            } else {
+              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+            }
           } else {
+            livePass?.abort();
+            livePass = null;
             draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
           }
           if (frozenIdle) {
+            livePass?.abort();
+            livePass = null;
             if (drainNextIdle) {
               drainNextIdle = false;
               if (!contextHold.lost()) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
@@ -586,7 +668,7 @@ export const createStage = (o: StageOptions) => {
             const drawMs = drawEnd - drawStart;
             const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
             lastLiveDrawEnd = drawEnd;
-            if (fenceGate.record(frameMs)) {
+            if (steppedMultiPass || fenceGate.record(frameMs)) {
               liveFence = gl.fenceSync(gl.SYNC_GPU_COMMANDS_COMPLETE, 0);
               if (liveFence) gl.flush();
             }

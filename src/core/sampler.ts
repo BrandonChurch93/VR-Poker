@@ -387,6 +387,111 @@ export class Sampler {
     renderer.toneMapping = keepTone;
   }
 
+  /** B7001 (4) scratch trial: queue multi-sample passes one step at a time for live desktop frames. */
+  beginMultiPass(o: FrameOptions): { step: () => boolean; abort: () => void } {
+    const { renderer } = this;
+    const { camera, scene } = o;
+    const n = Math.max(1, Math.floor(o.samples));
+    const sampleTarget = this.sampleTarget(o.msaaSamples ?? 0);
+    const sum = this.sumTarget();
+    const [turnLensA, turnLensB, turnShutter] = o.rotate ?? [0, 0, 0];
+    const keepAutoClear = renderer.autoClear;
+    const keepTone = renderer.toneMapping;
+
+    camera.aspect = this.width / this.height;
+    camera.updateProjectionMatrix();
+    camera.updateMatrixWorld(true);
+    const baseProjection = camera.projectionMatrix.clone();
+    const basePosition = camera.position.clone();
+    const right = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 0);
+    const up = new THREE.Vector3().setFromMatrixColumn(camera.matrixWorld, 1);
+    const lensRadius = o.lens?.radiusM ?? 0;
+    const focus = Math.max(0.05, o.lens?.focusM ?? 1);
+
+    renderer.toneMapping = THREE.NoToneMapping;
+    renderer.setRenderTarget(sum);
+    renderer.setClearColor(0x000000, 0);
+    renderer.autoClear = true;
+    renderer.clear(true, false, false);
+    renderer.autoClear = keepAutoClear;
+    renderer.toneMapping = keepTone;
+
+    let i = 0;
+    let done = false;
+    const restoreCamera = () => {
+      camera.position.copy(basePosition);
+      camera.projectionMatrix.copy(baseProjection);
+      camera.projectionMatrixInverse.copy(baseProjection).invert();
+      camera.updateMatrixWorld(true);
+    };
+
+    return {
+      step: () => {
+        if (done) return true;
+        const curAutoClear = renderer.autoClear;
+        const curTone = renderer.toneMapping;
+        renderer.toneMapping = THREE.NoToneMapping;
+
+        const px = radicalInverse(i + 1, 2) - 0.5;
+        const py = radicalInverse(i + 1, 3) - 0.5;
+        let lx = 0;
+        let ly = 0;
+        if (lensRadius > 0) {
+          const r = Math.sqrt(frac(radicalInverse(i + 1, 5) + turnLensA));
+          const a = 2 * Math.PI * frac(radicalInverse(i + 1, 7) + turnLensB);
+          lx = lensRadius * r * Math.cos(a);
+          ly = lensRadius * r * Math.sin(a);
+        }
+        const shutter = (i + frac(radicalInverse(i + 1, 11) + turnShutter)) / n;
+
+        const e = camera.projectionMatrix.copy(baseProjection).elements;
+        e[8] += -(2 * px) / this.width - (e[0] * lx) / focus;
+        e[9] += -(2 * py) / this.height - (e[5] * ly) / focus;
+        camera.projectionMatrixInverse.copy(camera.projectionMatrix).invert();
+        camera.position.copy(basePosition).addScaledVector(right, lx).addScaledVector(up, ly);
+        camera.updateMatrixWorld(true);
+
+        o.beforeSample?.({ index: i, count: n, shutter });
+
+        renderer.setRenderTarget(sampleTarget);
+        renderer.autoClear = true;
+        renderer.render(scene, camera);
+
+        this.quad.material = this.sumMaterial;
+        this.sumMaterial.uniforms.tSample.value = sampleTarget.texture;
+        this.sumMaterial.uniforms.weight.value = 1 / n;
+        renderer.setRenderTarget(sum);
+        renderer.autoClear = false;
+        renderer.render(this.quadScene, this.quadCamera);
+
+        restoreCamera();
+        i++;
+        if (i >= n) {
+          done = true;
+          const u = this.gradeMaterial.uniforms;
+          u.tSum.value = sum.texture;
+          u.exposure.value = o.grade.exposure;
+          u.gain.value.set(...o.grade.gain);
+          u.lift.value.set(...o.grade.lift);
+          u.saturation.value = o.grade.saturation;
+          u.curve.value = o.grade.toneCurve === "none" ? 0 : 1;
+          this.quad.material = this.gradeMaterial;
+          renderer.setRenderTarget(null);
+          renderer.autoClear = true;
+          renderer.render(this.quadScene, this.quadCamera);
+        }
+        renderer.autoClear = curAutoClear;
+        renderer.toneMapping = curTone;
+        return done;
+      },
+      abort: () => {
+        if (done) return;
+        done = true;
+        restoreCamera();
+      },
+    };
+  }
+
   dispose() {
     this.releaseTargets();
     this.sumMaterial.dispose();
