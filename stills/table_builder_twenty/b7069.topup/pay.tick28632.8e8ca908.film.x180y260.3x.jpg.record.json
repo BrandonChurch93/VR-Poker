@@ -1,0 +1,95 @@
+{
+  "made": "Dec 12, 2026, 10:08 AM MT",
+  "agent": "table_builder_twenty",
+  "commit": "8e8ca9080",
+  "configSha256": "0f38b8059782f7cbff0939076563cf9034057c5c7357bc1691b817725045ea6a",
+  "lookSha256": "e592d9238f788de881a9e7deccc53e2bde2441c5f9ffaea37f42d15e94382a50",
+  "browser": "Google Chrome for Testing 159.0.8154.6",
+  "machine": {
+    "host": "space-sandbox",
+    "cpu": "Intel(R) Xeon(R) Processor @ 2.90GHz",
+    "cores": 4,
+    "memoryGb": 7.8,
+    "platform": "linux 6.1.155",
+    "node": "v20.20.2"
+  },
+  "commitFull": "8e8ca908036448ffc1877808f837329d4234992b",
+  "changes": 0,
+  "what": "still",
+  "view": "eyes",
+  "frame": 0,
+  "frames": 1,
+  "preset": "night.first",
+  "seed": 3,
+  "ticks": 0,
+  "startTick": 28632,
+  "takeFile": "/dev/shm/b7059/pay.tick28632.8e8ca908.take.json",
+  "takeSha256": "6abc0d45abeb9cf5f33dfea0814aefa6e015264e1ca4354d2cba9b5304b480ce",
+  "takeMadeBy": [
+    "made by hand: night.first, seed 3, mode capture, the player played by the game, the list read, stepped to tick 28632 by the probe zz_paytake"
+  ],
+  "head": {
+    "p": [
+      0,
+      1.2,
+      0.898
+    ],
+    "q": [
+      -0.23449547203595825,
+      0,
+      0,
+      0.9721172118600889
+    ]
+  },
+  "tier": "film",
+  "samples": 16,
+  "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+  },
+  "loadSeconds": 10.334910198,
+  "drawSeconds": 90.061538143,
+  "renderer": "ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)",
+  "standIns": [
+    "code.made-up-player",
+    "donnie.action.idle-at-the-table",
+    "room.beads",
+    "room.calendar",
+    "room.crates",
+    "room.dartboard",
+    "room.door",
+    "room.fan",
+    "room.floor",
+    "room.kegs",
+    "room.lamp",
+    "room.lamp-chain",
+    "room.light-bake",
+    "room.neon-sign",
+    "room.phone",
+    "room.radio",
+    "room.shelf",
+    "room.smoke-in-the-room",
+    "room.walls",
+    "shop.house-card",
+    "shop.item.camera",
+    "shop.item.firecrackers",
+    "shop.item.quarters",
+    "table.thing.banded-stack",
+    "vince.action.idle-at-the-table"
+  ],
+  "onePage": "take 1 of 1 drawn in one page, in this order: pay.tick28632.8e8ca908.take.json",
+  "file": "pay.tick28632.8e8ca908.film.x180y260.3x.jpg",
+  "madeFrom": {
+    "file": "pay.tick28632.8e8ca908.film.png",
+    "sha256": "640ee80b5bf716246b3f361017e34e05d9594beaee5a294e268457e44c14c339",
+    "bytes": 1675623
+  },
+  "how": "the box x 180 to 420, y 260 to 420 (240 x 160 px) of the PNG as drawn, each px made 3 x 3 with no filter (720 x 480), written as JPEG quality 90 by Pillow 13.0.0",
+  "sha256": "5694813cb7b007ea1b0d2f628ac4b7c8794969edab934fefe41405dca7491b69",
+  "bytes": 56853,
+  "size": [
+    720,
+    480
+  ]
+}

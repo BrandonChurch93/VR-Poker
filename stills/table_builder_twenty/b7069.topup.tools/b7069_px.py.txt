@@ -1,0 +1,16 @@
+# /dev/shm/b7059/b7069_px.py: the px that differ between the two PNGs as drawn (the most of the three channels), by count and box.
+from PIL import Image
+import numpy as np
+a=np.asarray(Image.open('/dev/shm/b7059/pay.tick28632.8e8ca908.film.png').convert('RGB')).astype(int)
+b=np.asarray(Image.open('/dev/shm/b7059/pay.tick28632.6f4e741c.film.png').convert('RGB')).astype(int)
+d=np.abs(a-b).max(axis=2)
+for th in (0,8,32):
+    m=d>th; ys,xs=np.nonzero(m); box=m[260:420,180:420]
+    print(f'over {th} of 255: {m.sum()} of {m.size} px, x {xs.min()} to {xs.max()}, y {ys.min()} to {ys.max()}; in the box x 180-420 y 260-420: {box.sum()} of {box.size}; outside it {m.sum()-box.sum()}')
+print('the most', d.max())
+# the second road: by rows of the hand's box, count by ImageChops
+from PIL import ImageChops
+A=Image.open('/dev/shm/b7059/pay.tick28632.8e8ca908.film.png').convert('RGB'); B=Image.open('/dev/shm/b7059/pay.tick28632.6f4e741c.film.png').convert('RGB')
+df=ImageChops.difference(A,B); print('ImageChops box of all that differ (x0, y0, x1, y1):', df.getbbox())
+n=sum(1 for p in df.crop((180,260,420,420)).getdata() if p!=(0,0,0)); print('ImageChops count over 0 in the box:', n)
+n2=sum(1 for p in df.getdata() if p!=(0,0,0)); print('ImageChops count over 0 in the whole:', n2)
