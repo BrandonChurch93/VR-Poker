@@ -1,0 +1,7 @@
+hand_R at px (920, 321), colour (160, 97, 66), other
+index: 47 points at px x 923 to 934, y 362 to 370: {'skin-like': 47}
+middle: 50 points at px x 904 to 916, y 365 to 372: {'green': 7, 'skin-like': 31, 'other': 12}
+ring: 48 points at px x 895 to 905, y 363 to 370: {'green': 34, 'other': 14}
+pinky: 47 points at px x 889 to 897, y 358 to 364: {'other': 7, 'green': 40}
+all 192: {'skin-like': 78, 'green': 81, 'other': 33}
+second road (by hue): {'skin-like': 90, 'green': 81, 'other': 21}

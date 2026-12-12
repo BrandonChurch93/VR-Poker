@@ -3330,3 +3330,37 @@ THE CUT, as set in 45.23: box x 800 to 1,040, y 250 to 410 (240 x 160 px), each 
 The whole still holds heads; it and the cut go on stills/table_builder_twenty only. The picture is for the look
 only (B7115 (2)); I report what is in the cut in plain words and call no look.
 A read on the joined line calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.27 (B7115 (1)): READING. The still made; forecast (e) FELL: his other hand stands before the place. STOPPED
+1. the draw on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes 0 (MEASURED, print d.0743e0b4.out.txt): exit 0 in
+   116.35 s (bound 180); "page opened in 29.4 s"; drawn in 82.77 s; film, 1,280 x 720, renders 16; PNG 1,703,558
+   bytes, sha256 34c0c0399a2f69491a71c958ca756c1f3a25cf7fc026389146cfeb78c56052f3; the record names the full
+   commit, changes 0. Forecast (a) HELD (91 to 144), (b) HELD.
+   / 1,954 MB before, 1,943 at the least, 1,954 after; (c) HELD. Site copy 4,816 kB at the most, 0 after; no
+   process left alive.
+2. the hook (MEASURED): the page drew Donnie's hand_R at (629.6, 751.0, -168.7) mm; my probe's line 318 says the
+   same three numbers. (d) HELD. The camera file is the same as this morning's, number for number.
+3. WHAT THE PICTURE SHOWS THERE (MEASURED by pxread.py on the PNG as drawn; the words on what is drawn are my
+   reading of the picture, STATED): forecast (e) FELL.
+   - The drawn hand_R falls at px (920, 321). The picture there is the back of a hand that holds his fan of
+     cards (colour 160, 97, 66). By my reading that is his OTHER hand, nearer the eye; the hand that tops up is
+     behind it and I cannot tell any part of it apart in the still or the cut.
+   - The 192 listed pad points fall at px x 889 to 934, y 358 to 372, as forecast. The picture's px there:
+     skin colour on 78 (the index's 47 of 47 and 31 of the middle's 50: they lie on the lowest finger of the
+     card hand), green on 81 (felt: 34 of the ring's 48, 40 of the pinky's 47, 7 of the middle's), other on 33
+     (the bottle's label edge and dark px at the finger's edge). Second road, classes by hue: 90, 81 and 21.
+   - I forecast "felt and rail, no finger" at those px and "the hand seen from the wrist down to the rail's top
+     line". Neither is what is drawn: a finger of the other hand is drawn on 78 to 90 of the 192, and no hand is
+     cut by the rail's line. My sum of 45.25 and first.py leaves his own hands and body out (said in 45.25,
+     NOT said in the forecast 45.26 (e): my miss).
+   - So from the seat's eye at tick 38,876 the still neither shows nor denies a hand under the top: the place
+     is covered by his card hand. The by-sum reading of 45.25 for the seat's eyes is untouched by this (B7115 (2)).
+4. the files, on stills/table_builder_twenty, commit 386f363f365a02cb2ecada034774a2291c1ae6e5 (over 5dbd8d4a):
+   b7115.seat/pay.tick38876.0743e0b4.film.jpg, 228,377 bytes, sha256
+   0940dcf4cb0cb7e295839ec97baccf5ac13d0bdcbaa61c8488e1ef2071739984 (three heads in it);
+   b7115.seat/pay.tick38876.0743e0b4.film.x800y250.3x.jpg, 69,700 bytes, sha256
+   3de90b011dce9cde8a977d085ad01877e03faf47b3579fe2b6c164809e6a624f (the box x 800 to 1,040, y 250 to 410 at three
+   times; no head in it; the card hand is whole in the box); a .record.json beside each; records, take, prints and
+   tools under b7115.seat.facts/ and b7115.seat.tools/. JPEG quality 90. No mark or label on either.
+STOPPED there (a forecast line fell; no second start, and none was granted). No look is called.
+That read calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
