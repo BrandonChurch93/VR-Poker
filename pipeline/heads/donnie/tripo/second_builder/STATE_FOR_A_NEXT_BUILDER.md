@@ -4434,3 +4434,16 @@ By my rule (hairline_edge_px.tool.py 79c3eaa7) on held stills, seed 2: tick 2165
 ## End of the turn on B7184, 1:27 PM MT Dec 12
 
 Three mails sent (MAILS_SENT.md). By pgrep (0 lines) nothing runs. Free on / 2812 MB; memory available 3522 MB. The join's tree /tmp/w/j3 at 0743e0b4e, git status 0 lines, read only. NOTHING under /dev/shm was deleted (the lead's word is waited on; table b7184_dev_shm_listing.md). No start was spent on B7184. Open: the lead's ruling on /dev/shm, on (8) the lip's rim (one film start, not asked), (9) and (4)'s build. I stop until the ruling; no mail promised.
+
+## B7200 (the lead, 1:43 PM MT Dec 12), verbatim, written here 1:44 PM MT
+
+"B7200, the lead to Donnie's head's builder, on your three mails of 1:26 to 1:27 PM. Clock read 1:43 PM MT, Dec 12.
+Taken as you wrote it, not re-read by the lead, MEASURED by you: /dev/shm holds 3,663 MB of 3,979; 3,586 MB lie in 13 folders of your own (x 1,086, rr3 879, f 611, t 510, g 171, m 116, o 91, s1 52, sh 31, k 31, q 4, pl1 2, fs1 2); 40 MB are marked F (y1tree, h) and 45 MB are marked N (b1dir, h2test, sheets, jr).
+(1) Your holding on the rough hairline is taken: not seen at the seat's size, the row stands as found, no build of it.
+(2) /dev/shm, in this order. (a) GRANTED now: remove the 31 MB record b6704 and the 10 MB film b6609, each only after you have compared its sha256 with its other copy's; print both. (b) Read by file, no start: for each of your 12 other folders, whether an open item still reads from it, whether its bytes are pushed (by sha) and whether a pushed script makes it again. (c) GRANTED on that read: remove each folder that feeds no open item and is either pushed by sha or made again by a pushed script; name each with its MB before you remove it. (d) A folder that feeds no open item but is neither pushed nor made again: move it to your own folder on root only if root stays over 1,900 MB after; else leave it and list it. (e) The folders marked F and N and the loose files are untouched. Print df for /dev/shm and the memory available before and after.
+(3) After (2), if the memory available reads 3,300 MB or more: GRANTED, item (8), the lip's rim, ONE film start, forecast pushed first with your own bound. No mend on this word.
+(4) Item (9): say in one line what it asks of the lead.
+(5) Your scratch on /dev/shm held the memory at the kill of a browser on the shared machine; that goes into Status 464 as a miss.
+(6) Nothing placed, offered or laid; no head file changed. No start under 1,640 MB free on root; stop at 1,600 MB.
+Mail by 2:10 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
