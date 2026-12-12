@@ -12705,3 +12705,47 @@ picked or offered.
 Read against his records: none holds these. Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 784 cells, 181 not held, 5 not judged.
+
+### Forecast ON, written 8:44 AM MT Dec 12, before the run (B6945 (2); B7045 (1))
+
+By sum on paper at 0.25, 0.5, 0.75 and 1 of THE JOIN'S LAUGH AT
+HOLD 1, JAW 1 (jawOpen 0.6, mouthSmile 1, cheekSquint 0.75,
+mouthLowerDown 1, mouthUpperUp 0.25, the three brows: the face
+B7045 (1) says the limit of 5 is read at), every weight of it
+times the part, NOT FITTED, with read OG's reader UNCHANGED
+(366f6a53a; git diff of it against that commit: 0 lines), given
+that --face. Run script /dev/shm/s1/on.sh (read OG's with that
+face, that --name and other records' names; shell-parsed, never
+run; it stops before any run if a record's name is over 255
+bytes; the names are 201 and 202 by wc -c, taken before this was
+written). NO head file made, no draw. ONE start: two runs, one
+after the other, a row on every shape: film ecafd11e (67), rough
+0ede6f9a (57). Its bound: 10 minutes for the whole start (read
+OG took under 1); by B6945 (4), if it ends by the bound alone it
+may go once more at 15 minutes. Disk / at the start is printed
+first.
+Sought before this was written: his 2 json records by
+shape_normals.py hold no part of a face and no rows that share a
+remainder; my own paper holds read OG (parts of the jawOpen 0.5
+face: film SCALED / shared 3.45 / 3.46; 5.36 / 4.25; 7.98 / 2.9;
+11.52 / 0.05) and read OK (these rows at 8 faces of the two
+mixes, which are not parts of one face).
+Why this read: read OG was at the older face; the limit is now
+read at the join's. It turns no part of the row B2266 (5). Sums
+in memory; no file holds them; no plan of a mend; no weight,
+row, way, face or set is picked or offered.
+
+- ON1 (a CHECK against read OK's records): at part 1: film 799
+  points, mean off no rows 28.0, SCALED 13.73, MADE 13.42,
+  shared 0.01. Rough 444; 32.77; 19.98; 20.55; 0.02.
+- ON2 (a GUESS): film: at part 0.5 the shared rows read a mean
+  off under SCALED's there.
+- ON3 (a GUESS): film: at part 0.75 the shared rows read a mean
+  off under 5.
+- ON4 (a GUESS): film: at part 0.25 the shared rows read a mean
+  off over SCALED's there.
+- ON5 (a GUESS): film: at part 0.5 the shared rows read a mean
+  off over read OG's 4.25.
+- ON6 (a GUESS): rough: at part 0.75 the shared rows read a mean
+  off under SCALED's there.
+No cause supposed.
