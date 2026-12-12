@@ -1,0 +1,25 @@
+B6747 WORDS 4, the second mouth's builder, written before two reads. Clock last read 9:10:04 PM MT Dec 11 (TZ=America/Boise date).
+
+WHAT CAME OF WORDS 3 (c146.out; c118.b6747.ring.out)
+ G1 held. G2 held as to the numbers (the 18 rows are part 5; the 28 are part 4: 22 and part 5: 6); what part 5 and part 4 name was not read.
+ G3 FAILED: 118 rows have a step off in some shape; 90 of them stand at the base's rest place. G4 held (0 loop rows).
+ fit_mouth.py 917-961: backMm stands in line 936 alone (the target of a first-ring row's rest place). Lines 939-941 and 947-961 lay
+ steps and hold no backMm. So these lines do not say why 118 rows' steps move.
+
+A MISS, named now: at 9:10 PM I read the remote's heads, the scratch tree's names and sizes, and nine folders' names by hand lines, with
+ no pushed tool. The read below is the pushed one; the hand read's numbers go into no mail but as a hand read.
+
+READ 1 (B6747 (5)): bash c147.sh 60 /home/user/workspace/vr-poker <tip of the scratch branch> /tmp/r69/c147w wtJ,wt26 <the five films> > c147.out
+ Which of what I keep under /tmp stands, by blob id, at a path of the scratch branch's tip. Reads only. wtJ and wt26 are skipped by name
+ (the repo at a commit, with node_modules).
+ FORECAST H1: the trial and bk1 are on no path of the tree. Three in four.
+ FORECAST H2: eb1 is on no path of the tree. One in two: my notes say two things.
+ FORECAST H3: the base film is at a path of the tree (it is the repo's file). Three in four.
+
+READ 2 (B6747 (4), by file): c118.py on bcbbbe7c:pipeline/mouth/fit_mouth.py, the regex 'order_rings|gapMm', to find the pass that
+ line 916 names ("made after the head's own passes"), then its lines. No forecast. If the lines do not say why: UNKNOWN by name.
+
+No draw, no make, no watcher. One process at a time.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.
