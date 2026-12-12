@@ -1637,6 +1637,17 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   FITTED. Why: NOT READ. Nothing MET.
 - Tally: 494 cells, 116 not held, 4 not judged.
 
+149. Added 11:49 PM MT: LN read by sum, NO head file made (reader
+  168672869 unchanged; records b6437/b6776_by_sum_the_smile_pair_
+  at_103_beside_viseme_u_at_130_...json and b6437/b6776_by_sum_the_
+  smile_pair_at_103_viseme_u_at_130_jawopen_at_44_...json): LN3
+  held; LN1, LN2 FELL. Film ecafd11e NOT FITTED, lips' box, mean
+  off in degrees: the smile pair at 103 with viseme_U at 130: no
+  rows 18.24; rows on the smile pair 16.67; on all three 8.57. With
+  jawOpen 44 and the cheekSquint pair 90 too: 18.09; the scratch's
+  five 16.97; all six 10.15. Why: NOT READ. Nothing MET.
+- Tally: 497 cells, 118 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

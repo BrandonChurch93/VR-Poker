@@ -7587,3 +7587,33 @@ Two faces at the mean bytes read LM gave for the 124 frames:
   greater mean off than with no rows.
 - LN3 (a GUESS): face E with rows on all six: mean off over 10.
 No cause supposed.
+
+### Read LN, run 11:49 PM MT, written 11:49 PM MT
+
+MEASURED by my point-beside-point reader by sum (168672869, not
+changed) on film ecafd11e, TIER film, NOT FITTED; records b6437/
+b6776_by_sum_the_smile_pair_at_103_beside_viseme_u_at_130_rows_on_
+the_smile_pair_against_rows_on_all_three.json and b6437/b6776_by_
+sum_the_smile_pair_at_103_viseme_u_at_130_jawopen_at_44_
+cheeksquint_pair_at_90_rows_on_the_scratchs_five_against_rows_on_
+all_six.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; no draw. Read against his records:
+none holds these faces.
+
+Lips' box, 799 skin points moved:
+
+| face | rows | mean off | over 10 | over 20 | further off than with no rows |
+|---|---|---|---|---|---|
+| D, smile pair 103, viseme_U 130 | none | 18.24 | 561 | 208 | - |
+| D | on the smile pair | 16.67 | 486 | 179 | 48 |
+| D | on all three | 8.57 | 164 | 86 | 35 |
+| E, D with jawOpen 44, cheekSquint 90 | none | 18.09 | 574 | 230 | - |
+| E | on the scratch's five | 16.97 | 472 | 169 | 69 |
+| E | on all six | 10.15 | 160 | 94 | 55 |
+
+- LN1 FELL: face D with rows on all three reads 8.57, not over 10.
+- LN2 FELL: face D with rows on the smile pair alone reads 16.67,
+  under the 18.24 with no rows, not over it.
+- LN3 HELD: face E with rows on all six reads 10.15.
+- Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 497 cells, 118 not held, 4 not judged.
