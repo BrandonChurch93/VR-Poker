@@ -1076,3 +1076,13 @@ Why: NOT READ. Nothing MET.
 Next: by file, no start: what hands Donnie's puff and brow to the face. Mail 10:15 AM.
 
 SENT 9:43 AM MT Dec 12 (the words above, 147 by wc -w; written 9:42 AM).
+
+## Mail of 9:46 AM MT Dec 12 (148 words)
+
+Clock 9:46 AM MT. Disk / 2950 MB. Tip e8180f309. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: none new. 185 of 816 fallen, 5 not judged.
+Item 237, by file: Donnie's body puff and brow are his ACTION'S keys. The brow is never under 0: browUpMix only. The action laugh holds no brow and no puff key: under it both are 0. But held by the game a laugh row stands under another action, and 8 actions hold a brow key (at most 0.36 on the three brow names). Puff his cigar is not of his business.
+NOT READ: which of the 8 are his; on which of his 11 rows he is held.
+Guard: nothing new differs.
+Why: NOT READ. Nothing MET.
+Next: by file, no start: on which of his 11 rows he can be held. Mail 10:15 AM.
