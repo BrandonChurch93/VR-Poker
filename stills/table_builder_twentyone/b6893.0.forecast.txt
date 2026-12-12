@@ -32,3 +32,18 @@ named <finger>_3_L (thumb, index, middle, ring, little) as Sal's.
  YES for both men: (2) may begin, its own forecast pushed first.
  NO for either: (3), a line, and by file what a read would need.
 No src line changed; nothing placed, offered or laid.
+
+ADDED 2:14 AM, before the tool has started once. Nothing above is
+reworded. MISS, mine: the command above names /usr/bin/time, which
+is not on this box. Started at 2:14:16 AM it ended at once with
+exit 127 ("/usr/bin/time: No such file or directory"): the shell
+found no such program, python was not started, no file was read.
+THE COMMAND NOW, whole, in the repo's top folder (the same tool,
+the same bound, the shell's own clock around it):
+ S=$(date +%s.%N); timeout 60 python3 /home/user/probes/b6893.bones.py
+  > /home/user/prints/b6893.bones.out.txt; echo "exit $?";
+  E=$(date +%s.%N); echo "$E - $S" | bc
+The process's memory at its most is then not measured: UNKNOWN;
+memory available is read before and after.
+One start of the tool. If it ends past 60 s or with an exit other
+than 0, it is NOT REPORTED as a reading and not started again.
