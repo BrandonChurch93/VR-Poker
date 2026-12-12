@@ -3156,3 +3156,32 @@ SECOND ROAD (road2.py, the film table's file read straight, mesh table.rail alon
 on f7018a58 of 186; 8 ticks, 1.6 mm, on 6f4e741c.
 NOT READ: rough; any other seed, night or man; any test of record on f7018a58; Donnie (the change names Vince alone).
 A read on scratch calls no bar MET. No picture. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.21 (B7097 (1), (2)): FORECAST for rough on f7018a58, pushed before the start; and why (2) is not started
+(1) ONE START: c5.sh, the untracked probe tests/zz_padpts4.test.ts (unchanged, taken out after), ZZ_TIER=rough,
+seed 3, Vince, ticks 28,615 to 28,800, on f7018a58be2ca9d6548c5baf4c1cb15bb38b03db detached. About 50 s (50.38 s
+on film); bound 87 s, the lead's word in B7097 (1) (my own rule of 1.25 would give 63 s; I say so). / 1,953 MB
+now, over 1,640. Read by padrow3.py (rough: the kept arrays of table.rough.glb) and, as the second road,
+road2r.py (road2.py with the file's name changed to table.rough.glb, mesh table.rail alone).
+FORECAST:
+(a) exit 0, 1 passed, inside 87 s.
+(b) the way home, 20 ticks 28,732 to 28,751: under the rail's DRAWN face 0 points on 20 of 20 ticks.
+(c) the same ticks: under the table's FLAT top inside the 600 mm edge 0 points on 20 of 20 ticks.
+(d) all 186 ticks: 0 by both counts.
+(e) the wrist's longest step on the ticks read 60.0 mm or under.
+(b) to (d) at 7 in 10: I have no rough read of these ticks on 6f4e741c or 8e8ca908 to set beside it (NOT DONE
+by name), so on rough I can say what f7018a58 reads and not what it changed.
+(2) NOT STARTED, by B7097 (2)'s own line ("if it cannot fit your cap, no start"): the cap is ONE start, and the
+picture takes TWO. MEASURED by file: I hold no take of seed 1987 at any tick before 38,892 (my 34 takes are
+38,892 to 38,956 by 4, on fac582d7 and dbe7ea21), and the draw tool draws a take's own tick alone. So: one take
+start on 0743e0b4 (seed 1987 to tick 38,876; about 15 s by my take of today at tick 28,632, 11.02 s, bound 19),
+then one film draw at 1,280 x 720 (about 91 to 104 s by today's two, bound 114, inside 120). Disk by today's
+draws: 11 MB under the start's reading at the least, back after; 1,953 MB now.
+THE TICK, by my own read (45.x, lines 1983 to 1985 of this paper): 38,876, the first of the four ticks 38,876 to
+38,879 where 192 of 242 pad points stand under the felt's top inside the 600 mm edge (62.1 mm); 76 on 38,872
+to 38,875 and 127 on 38,880 to 38,883.
+FORECAST IN WAITING for that picture (BY SUM, no start): from the seat's eye (0, 1,200, 898 mm) the points under
+the top are HIDDEN, not seen through: the eye is over the table's top and on the far side of the middle from
+his hand, so each line of sight to a point under the top and inside the 600 mm edge meets the top's skin first.
+What I forecast is seen: his wrist and the hand's upper part ending at the rail's face. 8 in 10.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
