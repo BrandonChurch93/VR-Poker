@@ -75,6 +75,7 @@ def s_run():
             give("run." + str(sum(1 for k, _ in out if k.startswith("run.")) + 1), l.strip()[:600])
     give("r.print", f"the drawer's print: {J.get('seconds')} s; cells {len(J.get('cells', []))} of 4; reads at the head's draw {len(J.get('hooked') or [])} of 2; "
          f"frame 20 read: {'yes' if J.get('then') else 'no'}; the error it holds: {(J.get('error') or 'none')[:300]}")
+    give("r.left", f"left out by the drawer's own stops (310 s a cell, 324 s a read, 320 s frame 20): {J.get('left') or 'none'}")
     give("r.checks", "the drawer's own checks: " + json.dumps(J.get("checks"), sort_keys=True))
     give("r.first", "frame 0 timed first: " + json.dumps(J.get("firstFrame"), sort_keys=True))
     scan, kscan = J.get("scan") or [], K["scan"]

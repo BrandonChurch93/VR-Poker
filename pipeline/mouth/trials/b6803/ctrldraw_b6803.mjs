@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// ctrldraw_b6803.mjs (B6803 (2); WORDS_D_b6803.md pushed first): countdraw_b6777.mjs, its lines as they stood but for these five:
+// ctrldraw_b6803.mjs (B6803 (2); WORDS_D_b6803.md pushed first): countdraw_b6777.mjs, its lines as they stood but for these six (A to F):
 //   A. --withinstant lifts the refusal of the instant among --frames (one clause of one line). Nothing else of the count is changed: the frame is
 //      asked again as at any named frame, change 6 stands, the stills are made by the same lines. So frame 46's counts are this drawer's control.
 //   B. AFTER every control still is taken (no control still is drawn with a hook on the head): at each cell of --readcells one more plain still is
@@ -9,8 +9,12 @@
 //      rows from the page's own index, their places in the page's own position attribute, moved by the page's own shapes and weights, and carried
 //      through the page's own matrices to px and to metres before the eye. The still is written and its sha256 set beside the control's plain's.
 //   C. then --thenframe is asked and ONE plain still at --thencell is read the same way with no triangle (the head's matrixWorld and weights there).
-//   D. no still is begun past 380 s (the count drawer: 560 s).
-//   E. the print holds `hooked` and `then`.
+//   D. the lead's bound for this run is 330 s by the wall (B6813), ended from outside (the chain's timeout). Under it the drawer's own stops: no
+//      cell is begun past 310 s (the count drawer: 560 s; a cell forecast 17.2 s); no read still is begun past 324 s and frame 20 is not asked
+//      past 320 s: those are then left out and that is printed (`left`), the run is not failed for them.
+//   E. the print holds `hooked`, `then` and `left`.
+//   F. if the run is ended from outside (SIGTERM), the print is written with what was taken to then, a line says so, exit 8. Nothing is drawn by it.
+//   The one clause lifted, by file and line: countdraw_b6777.mjs line 90, `F === best.f`; here line 108, `(F === best.f && !WITHINSTANT)`.
 // countdraw_b6777.mjs (B6777 (2); WORDS_C_b6777.md pushed first): b6374's own drawer (sheetdraw_b6374.mjs), its lines as they stood but for these:
 //   1. --frames a,b,c (one to three frames, each a frame of the action "laugh" and none the instant): after the instant, the aim and the paints are
 //      made AT THE INSTANT exactly as b6374 made them, the page is asked each named frame in turn and the cells are stilled at it. The aim and the
@@ -42,7 +46,7 @@ const argv = process.argv.slice(2);
 const flag = (n, d = null) => { const i = argv.indexOf(`--${n}`); return i >= 0 && argv[i + 1] ? argv[i + 1] : d; };
 for (const n of ["preset", "line", "head", "tipmap", "rootpublic", "sound", "out", "pagelib", "frames"]) if (!flag(n)) { console.error(`usage: --${n} is wanted`); process.exit(2); }
 const { openPage, pngOf } = await import(pathToFileURL(resolve(flag("pagelib"))).href);   // the tip's own tools/lib/page.mjs, in the scratch clone
-const FRAMES = flag("frames").split(",").map(Number), LIMIT = 380, WITHINSTANT = argv.includes("--withinstant");
+const FRAMES = flag("frames").split(",").map(Number), LIMIT = 310, LIMITREAD = 324, LIMITTHEN = 320, WITHINSTANT = argv.includes("--withinstant");
 const PRESET = flag("preset"), LINE = flag("line"), LAST = Number(flag("last", "52")), OUT = resolve(flag("out")), ROOTPUBLIC = resolve(flag("rootpublic")), SOUND = resolve(flag("sound")), SIZE = 1080;
 mkdirSync(OUT, { recursive: true });
 const MAN = "Vince", TIER = "rough", EYE = [0, 1.25, 0.898], SEAT = [0, 1.2, 0.9];
@@ -54,6 +58,8 @@ const tipMap = Object.fromEntries(readFileSync(flag("tipmap"), "utf8").split("\n
 const HEAD = readFileSync(resolve(flag("head")));
 const rec = { asked: { preset: PRESET, line: LINE, lastFrameAsked: LAST, man: MAN, tier: TIER, seed: 1987, width: SIZE, height: SIZE, seatEye: SEAT, drawsEye: EYE, closeFovDegrees: Number(closeFov.toFixed(3)), headGiven: { file: resolve(flag("head")), bytes: HEAD.length, sha256: sha256(HEAD) } }, cells: [] };
 const notes = [], sound = [], heads = []; const t0 = Date.now(); let code = 0, opened = null; const el = () => ((Date.now() - t0) / 1000).toFixed(0);
+process.on("SIGTERM", () => { try { rec.error = `ended from outside (SIGTERM) at ${el()} s; the print holds what was taken to then`; rec.headAsks = heads; rec.sound = sound; rec.notes = notes; rec.seconds = Math.round((Date.now() - t0) / 1000);
+  writeFileSync(`${OUT}/print.json`, JSON.stringify(rec, null, 1) + "\n"); console.log(`ENDED FROM OUTSIDE at ${el()} s: the print is written with ${rec.cells.length} cells, ${(rec.hooked || []).length} reads, frame 20 ${rec.then ? "read" : "not read"}`); } finally { process.exit(8); } });
 try {
   opened = await openPage({ width: SIZE, height: SIZE, tier: TIER, seed: 1987, query: { preset: PRESET } });
   const page = opened.page;
@@ -186,14 +192,14 @@ try {
       } catch (e) { out.error = String(e && e.stack ? e.stack : e).slice(0, 600); } };
     let url = null; try { window.vrPoker.setCamera(eye, aim, fov); url = window.vrPoker.still("eyes"); } finally { head.onAfterRender = a0; }
     out.theHookIsBack = head.onAfterRender === a0; return { url, out }; }, { eye, aim: rec.setup.aim, fov, tris, W: SIZE });
-  rec.hooked = []; const TRIS = (flag("tris") || "").split(",").filter(Boolean).map(Number), READCELLS = (flag("readcells") || "").split(",").filter(Boolean), THENFRAME = flag("thenframe") === null ? null : Number(flag("thenframe")), THENCELL = flag("thencell"), lastF = FRAMES[FRAMES.length - 1];
+  rec.hooked = []; rec.left = []; const TRIS = (flag("tris") || "").split(",").filter(Boolean).map(Number), READCELLS = (flag("readcells") || "").split(",").filter(Boolean), THENFRAME = flag("thenframe") === null ? null : Number(flag("thenframe")), THENCELL = flag("thencell"), lastF = FRAMES[FRAMES.length - 1];
   for (const key of READCELLS) { const C = CELLS.find((c) => c.key === key); if (!C) throw new Error(`--readcells: no cell ${key}`);
-    if ((Date.now() - t0) / 1000 > LIMIT) throw new Error(`the clock passed ${LIMIT} s before the read at ${key}; no further still is taken`);
+    if ((Date.now() - t0) / 1000 > LIMITREAD) { rec.left.push(`the read at ${key}: the clock passed ${LIMITREAD} s`); console.log(`[${el()} s] LEFT OUT: the read at ${key}: the clock passed ${LIMITREAD} s`); continue; }
     const got = await hooked(C.eye, C.fov, TRIS), png = pngOf(got.url), file = `${OUT}/f${lastF}_${C.key}.read.png`, sh = sha256(png), ctl = rec.cells.find((c) => c.key === `f${lastF}_${C.key}`); writeFileSync(file, png);
     rec.hooked.push({ key: `f${lastF}_${C.key}`, frame: lastF, cell: C.key, eye: C.eye, fovDegrees: C.fov, file, sha256: sh, theControlsPlainSha256: ctl ? ctl.plainSha256 : null, theSameBytesAsTheControlsPlain: ctl ? ctl.plainSha256 === sh : null, read: got.out });
     console.log(`[${el()} s] the read at the head's draw, frame ${lastF}, ${C.key}: draws of the head ${got.out.drawsOfTheHead}; the hook back ${got.out.theHookIsBack}; error ${got.out.error || "none"}; weights read ${got.out.weightsCount}; triangles read ${Object.keys(got.out.tris).length}; the still's bytes are the control's plain's: ${ctl ? ctl.plainSha256 === sh : "no control"}`); }
-  if (THENFRAME !== null && THENCELL) { const C = CELLS.find((c) => c.key === THENCELL); if (!C) throw new Error(`--thencell: no cell ${THENCELL}`);
-    if ((Date.now() - t0) / 1000 > LIMIT) throw new Error(`the clock passed ${LIMIT} s before frame ${THENFRAME}; no further still is taken`);
+  if (THENFRAME !== null && THENCELL && (Date.now() - t0) / 1000 > LIMITTHEN) { rec.left.push(`frame ${THENFRAME}: the clock passed ${LIMITTHEN} s`); console.log(`[${el()} s] LEFT OUT: frame ${THENFRAME}: the clock passed ${LIMITTHEN} s`); }
+  else if (THENFRAME !== null && THENCELL) { const C = CELLS.find((c) => c.key === THENCELL); if (!C) throw new Error(`--thencell: no cell ${THENCELL}`);
     const given = await page.evaluate((f) => window.vrPoker.frame(f), THENFRAME), at = await readAt();
     const got = await hooked(C.eye, C.fov, []), png = pngOf(got.url), file = `${OUT}/f${THENFRAME}_${C.key}.read.png`; writeFileSync(file, png);
     rec.then = { f: THENFRAME, scan: scan[THENFRAME], given, at, cell: C.key, eye: C.eye, file, sha256: sha256(png), read: got.out };

@@ -7,8 +7,9 @@
 # draw:   ONE stage, ONE process: one rough page, frames 0 to 52, then frame 46 asked again and b6374's own stills (plain and parts 1 to 5 painted)
 #         at c1 to c4, 24 stills (the control); then two read stills at c2 and c3 (the 68 weights and the four triangles' corners at the head's
 #         draw); then frame 20 and one read still at c1: ctrldraw_b6803.mjs, on the tip, in the scratch clone on the tip (chain_b6232.sh tip before,
-#         back after); every write in shared memory; nothing is copied into the clone or the root tree. The run is stopped at 420 s (timeout); the
-#         drawer itself begins no still past 380 s. If the stop ends it there is no second start. The drawer's lines are shown as they come (tee).
+#         back after); every write in shared memory; nothing is copied into the clone or the root tree. The run is ended from outside at 330 s by the wall
+#         (timeout; the lead's bound, B6813); the drawer itself begins no cell past 310 s, no read still past 324 s, and does not ask frame 20
+#         past 320 s; ended from outside it writes its print with what was taken. If the stop ends it there is no second start. The drawer's lines are shown as they come (tee).
 #         No start under root 1,640 MB, under /dev/shm 1,000 MB, under memory 1,500 MB, over load 4.
 # read:   by file: b6374's own reader, as pushed, on the run's print; its print is the stage's print.
 # result: by file: result_d_b6803.py as pushed on the run's print, the read stage's print and the draw stage's print.
@@ -45,8 +46,8 @@ echo "$(TZ=America/Boise date '+%-I:%M:%S %p') before the ONE page run of B6803 
 lib=$(node --input-type=module -e "const m = await import('file://$C/tools/lib/page.mjs'); console.log(Object.keys(m).sort().join(' '));" 2>&1 | tail -1); echo "the tip's page lib by its path gives: $lib"
 case " $lib " in *" openPage "*) ;; *) echo "STOPPED: the page lib does not give openPage by its path"; exit 4;; esac; case " $lib " in *" pngOf "*) ;; *) echo "STOPPED: no pngOf"; exit 4;; esac
 mkdir -p $O; t0=$(date +%s)
-timeout -k 15 420 node $D $ARGS --out $O 2>&1 | tee $O/log.txt; e=${PIPESTATUS[0]}
-echo $e > $O/exit; echo "the run: exit $e (124: stopped by the clock at 420 s; 7: the drawer's own stop or a failure, see the log), $(( $(date +%s) - t0 )) s"
+timeout -k 15 330 node $D $ARGS --out $O 2>&1 | tee $O/log.txt; e=${PIPESTATUS[0]}
+echo $e > $O/exit; echo "the run: exit $e (124: ended from outside at the bound of 330 s; 7: the drawer's own stop or a failure, see the log), $(( $(date +%s) - t0 )) s"
 echo "files: $(ls $O | wc -l), png $(ls $O | grep -c '\.png$'), $(du -sm $O | cut -f1) MB"; echo "the clone after: status [$(git status --short | tr '\n' ' ')]; the root tree after: status [$(git -C $W status --short | tr '\n' ' ')]"
 echo "$(TZ=America/Boise date '+%-I:%M:%S %p') after the run: root $(df -m / | awk 'NR==2{print $4}') MB, /dev/shm $(df -m /dev/shm | awk 'NR==2{print $4}') MB, memory $(free -m | awk '/^Mem:/{print $7}') MB; processes of the shell left: $(ps -eo args | grep -v grep | grep -c chrome-headless-shell)";;
 read)

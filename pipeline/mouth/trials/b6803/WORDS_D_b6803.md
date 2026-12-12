@@ -55,8 +55,31 @@ From item 2's log (MEASURED, b6777/out/c/log.txt): frame 0 12.25 s; the scan of 
 
 - STATED: this is OVER the 300 s under which B6803 lets the run start without a word. So it does not start without the lead's word.
 - Without frame 20: about 312 s. Without the control (frame 15 in its place, one cell): about 250 s. Neither is laid out here.
-- The stops: the drawer begins no still past 380 s; the chain's `timeout` ends the run at 420 s. If a stop ends it there is no second start.
-  These two stops are mine, STATED, not the lead's; if he names others the chain is changed and pushed again before the run.
+- The stops as first written (380 s and 420 s, mine) are replaced by the amendment below, before any run.
+
+## Amended at 10:55 PM MT (clock read), on B6813 (10:54 PM), before any run
+
+The lead's word is given for the run WITH the control: frame 46, c1 to c4, six stills each, the refusal lifted and nothing else changed; the
+scan to frame 52 in b6374's own order; a bound of 330 s by the wall, at which the run is ended from outside.
+
+- The one clause lifted, by file and line (MEASURED by search): `pipeline/mouth/trials/b6777/countdraw_b6777.mjs` line 90, the clause
+  `F === best.f` of the refusal. In `pipeline/mouth/trials/b6803/ctrldraw_b6803.mjs` it stands at line 108 as `(F === best.f && !WITHINSTANT)`,
+  and the chain gives `--withinstant`. No other clause of that line is changed.
+- The outside stop: the chain's `timeout` ends the run at 330 s (TERM; KILL 15 s after). There is no second start.
+- My forecast of 318 s has a band of 305 to 335 s: its upper 5 s lie OVER the bound. STATED before the run: the run may be ended from
+  outside. So that what was taken is not lost, the drawer has its own stops under the bound and writes its print if it is ended:
+  - no cell is begun past 310 s (forecast: the fourth cell begins at 288 s);
+  - no read still is begun past 324 s (forecast: they begin at 305 s and 308 s); one left out is printed as LEFT OUT, the run is not failed;
+  - frame 20 is not asked past 320 s (forecast: asked at 311 s); left out it is printed as LEFT OUT;
+  - ended from outside (SIGTERM) the drawer writes `print.json` with what was taken to then, prints one line, exit 8; the chain prints 124.
+- Forecast, seconds: 318 s (band 305 to 335 s) against the bound of 330 s.
+- Forecast, MB: 40 MB in shared memory (band 30 to 55 MB), 27 stills; 0 MB on root from the run; text alone on root after it (under 1 MB).
+- Forecast, what the 68 weights will read against the lay: the lay took its weights from b6537's probe at frame 46 (22 not 0, printed to nine
+  figures). Forecast: the head's own array at its draw holds 22 not 0 and is the probe's to nine figures at 68 of 68 names; the bound program's
+  `morphTargetInfluences` are those numbers as 32-bit floats at 68 of 68. This is (G5).
+- Forecast, what the four triangles' corners will read against the lay: each of the 12 corners within 0.05 px and 0.05 mm of depth of the lay's
+  (b6788/out/ra.out: triangle 9462 at c2; 8765, 8772, 11358 at c3), and the page's index gives the file's own three rows for each. This is (G6).
+- Root and shared memory are read before the start (the chain's first printed line); no start under 1,640 MB on root.
 - Disk: about 27 stills, forecast 40 MB (band 30 to 55 MB) in shared memory; nothing in the root tree but text after the run.
 - Guards at the start: root 1,640 MB or more, /dev/shm 1,000 MB or more, memory 1,500 MB or more, load 4 or under, no browser of the shell running.
 - The by-file stages: reader forecast under 30 s; result tool forecast under 10 s.
