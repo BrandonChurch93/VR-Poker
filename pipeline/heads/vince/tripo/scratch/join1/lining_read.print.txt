@@ -1,0 +1,32 @@
+capped: root 2180 MB, /dev/shm 3454 MB, memory 6670 MB free, 12:45:52 PM
+lining_read.py | the bound 20 s | root free at the start: 2179 MB (no run under 1,640 MB), /dev/shm 3453 MB
+R1. the rough file: public/assets/men/vince-head.rough.glb | 3539896 B | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | the head: 7439 points, 12646 triangles, 1 primitive(s) in its mesh
+    COLOR_0 as the file holds it: accessor 14, componentType 5121, type VEC4, normalized True, count 7439, accessor byteOffset 0 | its bufferView 14: byteOffset 260504, byteLength 29756, byteStride None | other accessors on that bufferView: 0 | sparse: False
+    R2. triangles whole in one part: 12195; mixed: 451
+    R3. part 0 (skin): 4203 points, 6795 triangles whole in it | 3 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 3560 points; 157, 52, 44, 255 on 598 points; 13, 4, 4, 255 on 45 points
+    R3. part 1 (teeth_upper): 441 points, 818 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 223, 201, 151, 255 on 441 points
+    R3. part 2 (teeth_lower): 441 points, 818 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 223, 201, 151, 255 on 441 points
+    R3. part 3 (tongue): 57 points, 62 triangles whole in it | 9 distinct COLOR_0 values (4 channels): 144, 41, 37, 255 on 42 points; 143, 40, 37, 255 on 8 points; 127, 34, 32, 255 on 1 points; 128, 34, 33, 255 on 1 points; 131, 35, 33, 255 on 1 points; 132, 36, 34, 255 on 1 points; 136, 37, 35, 255 on 1 points; 138, 38, 35, 255 on 1 points; 142, 40, 37, 255 on 1 points
+    R3. part 4 (gums): 322 points, 525 triangles whole in it | 14 distinct COLOR_0 values (4 channels): 115, 29, 29, 255 on 304 points; 122, 32, 31, 255 on 3 points; 118, 30, 29, 255 on 2 points; 121, 31, 30, 255 on 2 points; 127, 34, 32, 255 on 2 points; 116, 29, 29, 255 on 1 points; 117, 29, 29, 255 on 1 points; 117, 30, 29, 255 on 1 points; 122, 31, 31, 255 on 1 points; 123, 32, 31, 255 on 1 points; 125, 33, 32, 255 on 1 points; 131, 35, 33, 255 on 1 points | CUT HERE BY THE RULE (R3): 2 more distinct values on 2 points are left out
+    R3. part 5 (mouth_interior): 419 points, 804 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 10, 2, 2, 255 on 419 points
+    R3. part 6 (hair): 1496 points, 2314 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 1496 points
+    R3. part 7 (brow): 60 points, 59 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 60 points
+    R4. points holding 10, 2, 2 in their first three channels: 419 in all | by part: 0 (skin) 0, 1 (teeth_upper) 0, 2 (teeth_lower) 0, 3 (tongue) 0, 4 (gums) 0, 5 (mouth_interior) 419, 6 (hair) 0, 7 (brow) 0
+R1. the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head: 28273 points, 50600 triangles, 1 primitive(s) in its mesh
+    COLOR_0 as the file holds it: accessor 14, componentType 5121, type VEC4, normalized True, count 28273, accessor byteOffset 0 | its bufferView 14: byteOffset 942392, byteLength 113092, byteStride None | other accessors on that bufferView: 0 | sparse: False
+    R2. triangles whole in one part: 49715; mixed: 885
+    R3. part 0 (skin): 16050 points, 27395 triangles whole in it | 4 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 13535 points; 157, 52, 44, 255 on 2093 points; 13, 4, 4, 255 on 393 points; 20, 20, 20, 255 on 29 points
+    R3. part 1 (teeth_upper): 1263 points, 2462 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 223, 201, 151, 255 on 1263 points
+    R3. part 2 (teeth_lower): 1263 points, 2462 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 223, 201, 151, 255 on 1263 points
+    R3. part 3 (tongue): 230 points, 333 triangles whole in it | 11 distinct COLOR_0 values (4 channels): 144, 41, 37, 255 on 207 points; 142, 40, 37, 255 on 7 points; 143, 40, 37, 255 on 5 points; 133, 36, 34, 255 on 2 points; 136, 37, 35, 255 on 2 points; 141, 39, 36, 255 on 2 points; 131, 35, 34, 255 on 1 points; 134, 37, 35, 255 on 1 points; 139, 38, 36, 255 on 1 points; 140, 39, 36, 255 on 1 points; 144, 40, 37, 255 on 1 points
+    R3. part 4 (gums): 1117 points, 1995 triangles whole in it | 13 distinct COLOR_0 values (4 channels): 115, 29, 29, 255 on 1092 points; 125, 33, 32, 255 on 4 points; 118, 30, 30, 255 on 3 points; 120, 31, 30, 255 on 3 points; 116, 29, 29, 255 on 2 points; 118, 30, 29, 255 on 2 points; 119, 30, 30, 255 on 2 points; 121, 31, 30, 255 on 2 points; 124, 32, 31, 255 on 2 points; 126, 33, 32, 255 on 2 points; 117, 29, 29, 255 on 1 points; 127, 34, 32, 255 on 1 points | CUT HERE BY THE RULE (R3): 1 more distinct values on 1 points are left out
+    R3. part 5 (mouth_interior): 2105 points, 4016 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 10, 2, 2, 255 on 2105 points
+    R3. part 6 (hair): 6039 points, 10779 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 6039 points
+    R3. part 7 (brow): 206 points, 273 triangles whole in it | 1 distinct COLOR_0 values (4 channels): 255, 255, 255, 255 on 206 points
+    R4. points holding 10, 2, 2 in their first three channels: 2105 in all | by part: 0 (skin) 0, 1 (teeth_upper) 0, 2 (teeth_lower) 0, 3 (tongue) 0, 4 (gums) 0, 5 (mouth_interior) 2105, 6 (hair) 0, 7 (brow) 0
+R5. THE FORECAST, line by line:
+    rough: every point of part 5 holds 10, 2, 2: HELD | no point of another part holds it: HELD
+    film: every point of part 5 holds 10, 2, 2: HELD | no point of another part holds it: HELD
+    the rough's part 5 has 419 points: HELD (419) | 804 triangles: HELD (804) | the film's part 5 has 4,016 triangles: HELD (4016; its points 2105)
+ended in 0.5 s. No file was written; nothing was made or drawn.
+capped: exit 0
