@@ -1,0 +1,63 @@
+#!/bin/bash
+# /tmp/two.sh <out txt>: the lead's B6737 (2) and (3). One process at a time, nothing beside it (the runner itself
+# reads the clock and the available column of free -m each second for the bounds, and nothing else, while a file
+# runs; git is used only between two runs, to change the tree).
+#  A. tests/scene.sal.b707-sip-look.test.ts alone on ab14c7dc, stopped at 176 s.
+#  B. tests/men.lookstand.test.ts alone on ab14c7dc, stopped at 32 s.
+#  C. only if B reports its 3 tests: tests/men.lookstand.test.ts once more alone on e3fcb0cf, stopped at 32 s.
+# No start under 1,640 MB available or under 2,000 MB free on /; a file is stopped under 1,600 MB available.
+cd /home/user/workspace/VR-Poker || exit 9
+OUT=$1
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+one() { # <label> <file> <limit s>
+  local L=$1 F=$2 LIMIT=$3 A0 D0 F0 LEAST WHY="" PID X A E
+  A0=$(av); D0=$(dk)
+  {
+  echo
+  echo "=== RUN $L $F on $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_')"
+  echo "COMMAND NO_COLOR=1 npx vitest run --project unit $F"
+  echo "BOUND stopped at $LIMIT s"
+  echo "df -m /: $(df -m / | tail -1)"
+  echo "START $(now); available $A0 MB (the available column of free -m), disk $D0 MB (the available column of df -m /)"
+  } >> $OUT
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under the floor" >> $OUT; return 3; fi
+  F0=$(date +%s); LEAST=$A0
+  setsid env NO_COLOR=1 npx vitest run --project unit $F > /tmp/two.$L.out 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - F0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s)"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  {
+  cat /tmp/two.$L.out
+  [ -n "$WHY" ] && echo "$WHY"
+  echo "EXIT $X of $F"
+  echo "END $(now), $(( $(date +%s) - F0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column of free -m), read each second; disk $(dk) MB"
+  } >> $OUT
+  [ -n "$WHY" ] && return 4
+  return 0
+}
+: > $OUT
+git checkout -q ab14c7dca897ad30ac0e9403bdc5d7d57abc7eb1 || { echo "CHECKOUT FAILED" >> $OUT; exit 8; }
+one A tests/scene.sal.b707-sip-look.test.ts 176
+one B tests/men.lookstand.test.ts 32; RB=$?
+if [ "$RB" = 0 ] && grep -qE '^\s+Tests\s+.*(passed|failed).*\(3\)' /tmp/two.B.out; then
+  echo >> $OUT; echo "B REPORTED ITS 3 TESTS: C is run (B6737 (3))" >> $OUT
+  git checkout -q scratch/w-lookbefore-b6589 && one C tests/men.lookstand.test.ts 32
+else
+  echo >> $OUT; echo "B DID NOT REPORT ITS 3 TESTS (or was stopped): C is NOT RUN (B6737 (3))" >> $OUT
+fi
+git checkout -q twentyone/local-fan-fourth
+{
+echo
+echo "Headset: UNKNOWN"
+echo "after: HEAD $(git rev-parse HEAD) ($(git rev-parse --abbrev-ref HEAD)), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)"
+echo TWO DONE
+} >> $OUT

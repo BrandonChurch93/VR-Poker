@@ -1,0 +1,37 @@
+B6737 (2), (3): THE TWO RED FILES ALONE ON THE LINE, FORECAST
+Written 8:54:44 PM MT, Dec 11 2026, by the table's second builder, BEFORE the
+first starts. MINE, NOT CAST by the first table. Headset: UNKNOWN.
+Runner: b6737.two.sh.txt (beside this). Same command as before:
+NO_COLOR=1 npx vitest run --project unit <file>. One process at a time.
+While a file runs the runner reads the clock and the available column
+of free -m each second for the bounds, and nothing else; I read
+nothing, grep nothing and call no git until the runner has ended.
+
+A. tests/scene.sal.b707-sip-look.test.ts alone on ab14c7dc, stopped at
+   176 s. FORECAST: RED, 1 failed and 15 passed, the same row and the
+   same number as on the trial: "the longest list of befores in the
+   three nights is under the most it may hold (16)", seed 3, Donnie at
+   tick 52120, 16 against under 16. Why: the trial changes no line
+   that names befores, and the two nights I have walked on both trees
+   (seeds 2 and 1987) gave the same control lines to the byte. Seed 3
+   I have walked on neither: the tick is the part I hold least sure.
+   Time: about 88 s as on the trial.
+
+B. tests/men.lookstand.test.ts alone on ab14c7dc, stopped at 32 s.
+   FORECAST: GREEN, its 3 tests reported and passed. Held weakly: I
+   know no cause for the dead worker on the trial, so I have nothing
+   by which to expect it on the line.
+   What I cannot forecast: its time. The 16 s on the trial was a
+   death, not a run; the file walks three whole nights and its own
+   limit is 400 s a test. The 32 s bound may cut a run that is alive.
+   If it does, that is said as "cut by the bound, not reported", it
+   is neither green nor red, and by B6737 (3) I stop there.
+
+C. Only if B reports its 3 tests: tests/men.lookstand.test.ts once
+   more alone on e3fcb0cf, stopped at 32 s. FORECAST: its 3 tests
+   reported and passed, the worker does not end again. Held weakly,
+   for the same cause as B. If the worker ends again, the dead worker
+   is the trial's and I say so.
+
+Bounds: no start under 1,640 MB on the available column of free -m or
+under 2,000 MB free on /; a file is stopped under 1,600 MB available.
