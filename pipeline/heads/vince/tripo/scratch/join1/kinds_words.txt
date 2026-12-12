@@ -1,0 +1,28 @@
+kinds_words.txt -- THE RULE, THE SIZE, THE FORECAST AND THE BOUND of ONE run by sums (the lead's B7103 (1)): part C of the head
+split by its kinds, on the placed pair. Written Dec 12 after the clock read 10:55:18 AM MT by Vince's head's second builder, and
+pushed before the tool's file (kinds_sum.py) is written. Nothing is started by this file. Nothing drawn, nothing made, no file
+written by the tool but its print. The film file is 9,989,532 B (spare 10,468 B); the two placed files are opened for reading only.
+(The made pair is not read by this run: the order names the placed pair, and on the made files M(C) read 0 in part5_sum.print.txt.)
+
+THE RULE OF THE SPLIT, written before the run. Parts U, L, X, B stand as part5_words.txt (40ee51a4) wrote them. Part C (every
+triangle that is not all skin) is split by the file's OWN names: the names its head node holds in extras.partNumbers, as the tool
+prints them. A triangle of C whose three corners carry one number is of the kind that number is named ("teeth_upper",
+"teeth_lower" and whatever else the file names; the tool prints each name and its count, I name none from memory but the two the
+test's l.486-487 name). A triangle of C whose corners carry more than one number is of the kind "mixed". A triangle of one number
+that the file does not name is of the kind "no name". Every triangle of the head is in exactly one of U, L, X, B and C's kinds.
+The sums are part5_sum.py's, unchanged: the row's eye, the row's angles, 13 places of the inner end, the 11 tenths of the rise,
+the file's ring and 1.05 mm, each tier's head with its OWN toothpick. "K alone" is that head with its triangles of kind K taken
+out and the other tier's triangles of kind K put in. M(K) is the sum over the 44 placed cells (2 tiers, 2 rings, 11 poses) of
+|count with K alone swapped - own count|. The M of the kinds need not add up to M(C): two kinds may hide the same line.
+Also printed: which kinds the hid lines meet, the head as it is, and how many are hid by one kind alone.
+
+THE SIZE against the guard's cap of 3,000,000 kB (a SUM, not measured): two files in place of part5's four, the same arrays; under
+150 MB. Root 0 MB (within 1 MB); /dev/shm the print alone, under 1 MB.
+
+THE FORECAST (written before the tool exists; not reworded after). A line that falls is a stop and a mail; one run.
+ K1 the controls on the 44 placed cells: own counts as part5_sum.print.txt's own, 44 of 44; all of C's kinds together taken from
+    the other tier as part5's "C alone", 44 of 44; the whole head taken as part5's "whole", 44 of 44.
+ K2 the kinds' triangles add up to part5's C on each file: rough 5,851, film 23,205; "no name" holds 0 on both.
+ K3 the largest M among C's kinds is a kind of teeth (teeth_upper or teeth_lower); my one pick: teeth_upper.
+ K4 the kinds of hair and of the brows, if the files name such, read M 0 and no hid line meets them.
+ K5 the bound 30 s; 4 to 10 s expected.
