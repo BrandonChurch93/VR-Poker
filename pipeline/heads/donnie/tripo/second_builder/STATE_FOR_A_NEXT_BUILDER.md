@@ -2764,3 +2764,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   240,414 (the 51) stay further off under rows made at the
   frame's weights. NH1 to NH4 held. Tally 604 cells, 134 not
   held, 5 not judged. Next mail due 3:07 AM.
+
+## Note of 3:06 AM MT Dec 12
+
+- Read NI (item 188; /dev/shm/s1/ni.sh; 8 minutes): film less
+  the six pairs' shapes; 88,754 of 239,337 stay further off
+  under rows made at the frame's weights. NI1 to NI3 held.
+  Tally 607 cells, 134 not held, 5 not judged. Mail next.

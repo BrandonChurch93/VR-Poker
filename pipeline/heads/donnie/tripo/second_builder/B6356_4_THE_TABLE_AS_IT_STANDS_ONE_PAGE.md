@@ -2415,6 +2415,30 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   offered.
 - Tally: 604 cells, 134 not held, 5 not judged.
 
+188. Added 3:06 AM MT Dec 12: read NI (run 2:58 to 3:06 AM by its
+  log). By sum over every frame of the join's 170 line files (tip
+  0743e0b4e; 29,607 frames, 29,126 move the lips' box,
+  22,957,527 moved point-frames), NO head file made, NO draw
+  (reader 350f0ecc5 unchanged; record b6437/b6898_further_off_
+  point_frames_that_stay_further_off_when_rows_are_made_at_the_
+  frame_s_weights_less_the_frown_nosesneer_and_press_pairs_
+  film_ecafd11e_join_0743e0b4e.json). Heads read back: ecafd11e
+  0ede6f9a 13409779. Film ecafd11e, TIER film, NOT FITTED.
+  Rows on the 61: further off under rows of weight 1 scaled
+  239,337; of those, 88,754 (37.1 in 100) stay further off when
+  each row is made at the frame's own weight and the rows are
+  added; 150,583 do not. Further off under rows made at the
+  frame's weights, all told: 176,534. Mean off degrees: no rows
+  12.33; rows scaled 4.992; rows made at the weights 3.981.
+  NI1 HELD (239,337). NI2 HELD (88,754 is under half of
+  239,337). NI3 HELD (3.981 under 4.992).
+  Rows made at a frame's weights are a sum no file format
+  carries; this is no plan of a mend. Read against his records:
+  none holds these (rg by content at read NG, 0 files). Why: NOT
+  READ. No cause supposed. Nothing MET; no set picked or
+  offered.
+- Tally: 607 cells, 134 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
