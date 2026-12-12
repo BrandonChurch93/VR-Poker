@@ -259,7 +259,7 @@ FOUND, the red's records: at the other 13 the scratch reads 3 to 90 fewer.
 Next: viseme_FF's rise, by point. Mail 7:02 PM.
 ```
 
-## Mail to /root, 6:42 PM MT Dec 11, 142 words (to be marked SENT once sent)
+## Mail to /root, 6:42 PM MT Dec 11, 142 words, SENT (clock read 6:42 PM MT when sent)
 
 ```
 6:42 PM MT. Disk 3,075 MB. Tip 2411766b9.

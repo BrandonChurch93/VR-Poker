@@ -4566,3 +4566,34 @@ smile's pair (0.5216; 0.4667) and the cheekSquint pair
 on those and none on a viseme. I name no cause beyond that.
 Outside the box the two files read the same count at each.
 Forecasts in all: 335 cells, 75 not held, 4 not judged.
+
+## The two frames by shape, by sum, on paper: FORECAST (6:43 PM MT)
+
+(A name said twice: "SF1 to SF3" stands in this paper for the
+scratch's make, near line 2033, and again for the sum at the
+files' weights at 6:38 PM today. They are two sets; where I
+quote the later I say "SF of 6:38 PM".)
+(Checked by a tool after the part above was pushed: 231 and
+595 as the least and most of FR4, and 8 of 14 for FR3, were
+read by eye from a print; the tool says the same.)
+Sought first by content: no record holds a sum at a whole
+frame. The scratch's rows stand on 9 shapes (this paper, near
+line 2072): jawOpen, the mouthSmile pair, the cheekSquint
+pair, the mouthLowerDown pair, the mouthUpperUp pair. The two
+frames hold five of them: jawOpen, the mouthSmile pair, the
+cheekSquint pair. My sum of 45b5fd76c, not changed, ON PAPER,
+film ecafd11e, no file made, at E1.10 frame 32 (viseme_CH's)
+and G3.07 frame 187 (viseme_O's), whole frames, seven times
+each: rows (a) none; (b) the five; (c) the mouthSmile pair;
+(d) the cheekSquint pair; (e) jawOpen; (f) the five and the
+frame's visemes (viseme_CH; viseme_O and viseme_PP); (g) all.
+The sum says counts and the largest, not which points.
+Forecast, the lips' box of 799, at both frames:
+- BS1: (a) equals his reader's count on ecafd11e (595; 560).
+- BS2: (b) within 5 points of the scratch's count (426; 473)
+  and its largest within 1 degree of the scratch's (132.0;
+  141.5).
+- BS3: the largest with (c) is over 120; with (d) and with (e)
+  under 100.
+- BS4: (f): under 150 over 10 degrees off, largest under 100.
+- BS5: (g): under 100 over 10 degrees off.
