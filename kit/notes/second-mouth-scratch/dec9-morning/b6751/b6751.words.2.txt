@@ -1,0 +1,19 @@
+B6751 WORDS 2, the second mouth's builder, written before the next reads. Clock last read 9:20:41 PM MT Dec 11 (the push line's clock).
+
+WHAT CAME OF (1) SO FAR (c118.b6751.a.out, .b.out, .defs.out, .fit.out)
+ Lines 962 to 1073 hold no line that lays the x of a first-ring row's step from its rest place. J1 not held so far.
+ cornerLining (967-993, on by the fit's line 175) and widen (997-1005) take x and the authored z, no backMm.
+ Lines 1067-1072 hand the rest places and the steps to keep_in_head (keepInHead true, fit line 121), make_room (makeRoom false at fit
+ line 118, in a block I have not read) and tuck_seen_outside (false, line 157). None of the three is defined in fit_mouth.py.
+ So the lines point out of fit_mouth.py, not into 331 on.
+
+NEXT READS, by file, the same tool:
+ a. fit_mouth.py, the regex 'keep_in_head|make_room|tuck_seen_outside|^from |^import ' : which file holds keep_in_head.
+ b. that file, at bcbbbe7c: keep_in_head's lines. Asked: does it move a step in x by a row's rest place.
+    FORECAST J5: it does (it holds a row inside the head by its posed place, rest plus step). One in two.
+ c. fit_mouth.py and the piece's makers, the regex on the part numbers, for (2).
+
+By file only. No run. One process at a time.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.

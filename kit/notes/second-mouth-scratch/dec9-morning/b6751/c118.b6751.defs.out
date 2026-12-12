@@ -1,0 +1,37 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 18 match the regex; 18 lines to print; limit 60
+*  27: def srgb_to_linear(c):
+   ..
+*  32: def kabsch(A, B, w=None):
+   ..
+*  42: def vertex_normals(P, F):
+   ..
+*  51: def weld_ids(P):
+   ..
+*  57: def pick_texel(g, bin_, mat, uv, moved=True, window=0.06, palest=False):
+   ..
+*  66:     def pic(i):
+   ..
+* 117: def split_and_loop(P, F, part, also=None):
+   ..
+* 167: def loop_turns(Q):
+   ..
+* 171:     def path(a, b):
+   ..
+* 179:     def fill(p, t0):
+   ..
+* 195: def close_rest_lips(P, kept, skin_rows, loop_rows, turn, fit, report):
+   ..
+* 230: def _close_once(P, kept, skin_rows, Q, centre, turn, lim, over, reach, look):
+   ..
+* 267: def order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck):
+   ..
+* 301:     def push(ws, lead, lead_w):
+   ..
+* 327:     def left_wrong(ws):
+   ..
+* 358: def jaw_model(P, skin_rows, shapes, names, report):
+   ..
+* 388: def main():
+   ..
+*1042:     def inward_share(tris):
+lines left out: 0

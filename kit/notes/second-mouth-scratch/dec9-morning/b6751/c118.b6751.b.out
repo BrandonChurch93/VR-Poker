@@ -1,0 +1,60 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 0 match the regex; 58 lines to print; limit 60
+ 1017:         tk = pturn[ring1[k]] if k < m else 2.0
+ 1018:         t_next_i = tmon[i + 1] if i + 1 < L else 1.0
+ 1019:         t_next_k = pturn[ring1[k + 1]] if k + 1 < m else 1.0
+ 1020:         if k >= m or (i < L and t_next_i <= t_next_k):
+ 1021:             band.append((loop_new[la], loop_new[lb], ka)); i += 1
+ 1022:         else:
+ 1023:             band.append((loop_new[la], kb, ka)); k += 1
+ 1024:     band = np.array(band, dtype=np.int64)
+ 1025:     if shut_groups:                                              # zigsShut: the triangles left with no area
+ 1026:         gone = np.zeros(len(band), bool)
+ 1027:         for grp in shut_groups:
+ 1028:             gone |= np.isin(band, loop_new[grp]).sum(1) >= 2
+ 1029:         band = band[~gone]
+ 1030:         report["zigsShut"][0]["bandTrianglesNotWritten"] = int(gone.sum())
+ 1031:     # the skin's own edge runs one way; the band must run the other way along it
+ 1032:     first_edge_with_skin = (loop_rows.index(loop_rows[lo[0]]) + 1) % L == lo[1] if L > 1 else True
+ 1033:     # lo runs with rising turn; loop_rows runs as the skin's triangles do. If both run the same way, flip the band.
+ 1034:     same_way = ((lo[1] - lo[0]) % L) == 1
+ 1035:     if same_way:
+ 1036:         band = band[:, ::-1]
+ 1037:     PF = piece["f"].astype(np.int64)
+ 1038:     # does the authored hollow face the same way as the band? compare with the hollow's middle
+ 1039:     hol = np.nonzero(pp == 5)[0]
+ 1040:     cen = X[hol].mean(0)
+ 1041:     Xall = np.concatenate([X, Qc])
+ 1042:     def inward_share(tris):
+ 1043:         nrm = np.cross(Xall[tris[:, 1]] - Xall[tris[:, 0]], Xall[tris[:, 2]] - Xall[tris[:, 0]])
+ 1044:         mid = Xall[tris].mean(1)
+ 1045:         return float((((cen - mid) * nrm).sum(1) > 0).mean())
+ 1046:     is_h = (pp[PF] == 5).all(1)
+ 1047:     report["hollowFacesInward"] = {"band": round(inward_share(band), 3), "ringsAsAuthored": round(inward_share(PF[is_h]), 3)}
+ 1048:     if inward_share(PF[is_h]) < 0.5:
+ 1049:         PF[is_h] = PF[is_h][:, ::-1]
+ 1050:     if inward_share(band) < 0.5:
+ 1051:         report["hollowFacesInward"]["bandTurnedByTheMiddleNotByTheSkinsEdge"] = True
+ 1052:         band = band[:, ::-1]
+ 1053: 
+ 1054:     # ---- the new draw ----
+ 1055:     used_rows = np.nonzero(used)[0]
+ 1056:     remap = -np.ones(len(P), dtype=np.int64); remap[used_rows] = np.arange(len(used_rows))
+ 1057:     n_old = len(used_rows)
+ 1058:     newF = np.concatenate([remap[kept], PF + n_old, band + n_old])
+ 1059:     newP = np.concatenate([P[used_rows], X, Qc]).astype(P.dtype)
+ 1060:     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
+ 1061:     # a step of the piece's smaller than 0.05 mm is not carried (the shapes are stored sparsely; a head near its
+ 1062:     # cap in bytes cannot pay for thousands of steps nobody can see)
+ 1063:     small = fit.get("dropStepsUnderMm", 0.05) * 0.001
+ 1064:     for i in range(len(names)):
+ 1065:         dX[i][np.abs(dX[i]).max(1) < small] = 0.0
+ 1066:     new_shapes = [np.concatenate([shapes[i][used_rows], dX[i], Dc[i]]) for i in range(len(names))]
+ 1067:     if fit.get("keepInHead", False):
+ 1068:         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
+ 1069:     if fit.get("makeRoom", True):
+ 1070:         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
+ 1071:     if fit.get("tuckSeenOutside", False):
+ 1072:         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+ 1073:     if rk:
+ 1074:         new_shapes = order_rings(newP, new_shapes, names, fit, rk, report, n_old, ring, neck)
+lines left out: 0

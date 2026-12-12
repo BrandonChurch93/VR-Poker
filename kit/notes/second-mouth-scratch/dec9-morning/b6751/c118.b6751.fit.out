@@ -1,0 +1,41 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit/donnie.json: 358 lines; 20 match the regex; 20 lines to print; limit 30
+*  70:  "film": {
+   ..
+* 118:   "makeRoom": false
+   ..
+* 121:  "keepInHead": true,
+   ..
+* 157:  "tuckSeenOutside": false,
+   ..
+* 165:   "film": [0, -2.25, 0]
+   ..
+* 168:  "rings": {
+   ..
+* 170:   "backMm": 2.0,
+   ..
+* 175:   "cornerLining": {
+   ..
+* 204:   "film": [0.062, 0.018, 0.025],
+   ..
+* 210:   "film": 11.0
+   ..
+* 219:   "film": {
+   ..
+* 225:   "film": {
+   ..
+* 235:   "film": {
+   ..
+* 278:   "film": [1.0, 1.85, 2.1],
+   ..
+* 289:    "film": {
+   ..
+* 309:    "film": {
+   ..
+* 320:   "film": {
+   ..
+* 332:     "rings": [1],
+   ..
+* 341:   "film": [
+   ..
+* 352:   "film": {"left": [[11.0, 1.0], [17.5, 0.83], [26.7, 0.53]], "right": [[11.0, 1.0], [17.7, 0.66], [26.5, 0.45]]}
+lines left out: 0

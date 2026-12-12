@@ -1,0 +1,57 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 0 match the regex; 55 lines to print; limit 60
+  962:         # `cornerLining` (off unless the fit names it): the lining this fit takes out stood behind each corner and went
+  963:         # farther than the lip's corner in the faces that draw the corner (the smile, the frown). The hollow stands where
+  964:         # it stood, so the deeper rings at a corner take the motion of the corner's lining, sideways and up or down, by
+  965:         # the same share as above: the lining's motion is the mean of the `points` points taken out on that side that
+  966:         # rise most in the side's own smile.
+  967:         cl = rk.get("cornerLining")
+  968:         if cl:
+  969:             gone = np.setdiff1d(np.unique(np.asarray(removed).reshape(-1)), np.unique(np.asarray(kept).reshape(-1)))
+  970:             said = {}
+  971:             Lc = {}
+  972:             for side, nm in ((+1, "mouthSmileLeft"), (-1, "mouthSmileRight")):
+  973:                 t = shapes[names.index(nm)][gone, 1]
+  974:                 cand = gone[(side * (P[gone, 0] - O[0]) > 0.015)]
+  975:                 top = cand[np.argsort(-shapes[names.index(nm)][cand, 1])[:int(cl.get("points", 8))]]
+  976:                 Lc[side] = [np.asarray(shapes[i][top], float).mean(0) for i in range(len(names))]
+  977:                 said["hisLeft" if side > 0 else "hisRight"] = {"points": [int(x) for x in top], "riseMm": round(float(shapes[names.index(nm)][top, 1].mean()) * 1000, 2)}
+  978:             za = piece["v"].astype(float)[:, 2]; moved = 0
+  979:             for rr in range(2, int(ring.max())):
+  980:                 rows_r = np.nonzero(ring == rr)[0]
+  981:                 f_r = float(np.clip((za[rows_r[0]] + 66.0) / (66.0 - 24.0), 0, 1)) * float(cl.get("share", 1.0))
+  982:                 for k, r in enumerate(rows_r):
+  983:                     u = pturn[r]
+  984:                     dcorner = min(u % 1.0, 1.0 - (u % 1.0), abs(u - 0.5))
+  985:                     c = float(np.clip(1.0 - dcorner / (float(cl.get("turns", 1.5)) * ct), 0, 1)) if ct > 0 else 0.0
+  986:                     c = c * c * (3 - 2 * c) * f_r
+  987:                     if c <= 0:
+  988:                         continue
+  989:                     side = +1 if X[r, 0] >= O[0] else -1
+  990:                     for i in range(len(names)):
+  991:                         dX[i][r, :2] += c * (Lc[side][i][:2] - dX[i][r, :2])
+  992:                     moved += 1
+  993:             said["hollowPointsMoved"] = moved
+  994:             report["cornerLining"] = said
+  995:         half1 = {+1: float(X[ring1, 0].max() - O[0]), -1: float(O[0] - X[ring1, 0].min())}
+  996:         widened = {}
+  997:         if rk.get("widen", True):
+  998:             za = piece["v"].astype(float)[:, 2]
+  999:             tp = np.clip((za + 66.0) / (66.0 - 37.0), 0, 1)
+ 1000:             deeper = (pp == 5) & (ring >= 2)
+ 1001:             for side in (+1, -1):
+ 1002:                 kx = max(1.0, half1[side] / max(half0[side], 1e-9))
+ 1003:                 sel = deeper & (side * (X[:, 0] - O[0]) > 0)
+ 1004:                 X[sel, 0] = O[0] + (X[sel, 0] - O[0]) * (1.0 + (kx - 1.0) * tp[sel])
+ 1005:                 widened["hisLeft" if side > 0 else "hisRight"] = round(kx, 3)
+ 1006:         report["rings"] = {"firstRingPointsOnTheLipsEdge": hugged, "farthestMoveMm": round(far * 1000, 2),
+ 1007:                            "firstRingHalfWidthMm": {"before": [round(half0[1] * 1000, 1), round(half0[-1] * 1000, 1)], "after": [round(half1[1] * 1000, 1), round(half1[-1] * 1000, 1)]},
+ 1008:                            "deeperRingsWidenedBy": widened}
+ 1009:     # the band between: walk both rings by their place round the mouth
+ 1010:     band = []
+ 1011:     lo = list(order); tmon = turn[lo]                          # loop points by rising turn (the skin's own edge order)
+ 1012:     i, k = 0, 0
+ 1013:     while i < L or k < m:
+ 1014:         la, lb = lo[i % L], lo[(i + 1) % L]
+ 1015:         ka, kb = ring1[k % m], ring1[(k + 1) % m]
+ 1016:         ti = tmon[i] if i < L else 2.0
+lines left out: 0
