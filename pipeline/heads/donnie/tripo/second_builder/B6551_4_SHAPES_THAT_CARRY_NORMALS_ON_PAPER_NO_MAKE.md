@@ -9307,3 +9307,21 @@ most is jawOpen + viseme_aa). Read against his records: none
 holds a count of further-off point-frames. Why: NOT READ. No
 cause supposed. Nothing MET; no set picked or offered.
 - Tally: 590 cells, 132 not held, 5 not judged.
+
+### Forecast NE, written 2:31 AM MT Dec 12, before the run
+
+By sum on paper, NO frame read, film ecafd11e, NOT FITTED; my
+reader f69f56ec1, unchanged; run script /dev/shm/s1/ne.sh. NO
+head file made, no draw. Faces of my own making: jawOpen at byte
+26 times the page's 0.62 (16.12, laid as the byte since this
+reader does not scale jawOpen) with viseme_aa at 103 (read MW's
+mean bytes at that two's further off, to the whole byte); each
+alone.
+
+- NE1 (a GUESS): the two together: rows of weight 1 scaled read
+  a mean off in the lips' box under the mean off with no rows.
+- NE2 (a GUESS): the two together: rows made at the bytes,
+  added, read a mean off under the rows of weight 1 scaled.
+- NE3 (a GUESS): each alone, rows made at its byte read under 1
+  degree.
+No cause supposed.
