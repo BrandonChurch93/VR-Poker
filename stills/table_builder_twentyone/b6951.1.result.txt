@@ -1,0 +1,81 @@
+B6951 (1) AND (2): tests/table.fansteps.test.ts ON THE TOP, AND THE
+TWO PRINTS SIDE BY SIDE
+The table's second builder, 5:00 AM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me, NOT CAST by the first table.
+Headset: UNKNOWN. A READ: no test of record written or changed,
+no bar set, nothing offered, joined or laid, nothing called MET.
+
+THE START (bash /tmp/b6951.1.sh; forecast pushed first, 95437e68)
+ Tree: the top 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, 0 changes,
+ 0 zz. NO_COLOR=1 npx vitest run --project unit --reporter=verbose
+ tests/table.fansteps.test.ts. 4:54:33 to 4:59:16 AM, 283 s by the
+ wall, EXIT 0; Duration 281.41 s (forecast 290; bound 362, not
+ reached; once-more NOT used); Tests 6 passed (6). Available column
+ 7,201 MB before, 6,636 MB at the least, 7,183 MB after; 10,049 MB
+ free on / before and after. Print: b6951.1.fansteps.0743e0b4.
+ raw.txt. The other print: b6940.1.fansteps.3bb48983.raw.txt.
+
+MY MISSES, FIRST
+ 1 The night's largest step on the top: forecast Sal's 55.7 mm at
+   tick 26361; READ Sal's 55.8 mm at tick 57091, card.8, "sip".
+ 2 Donnie's standing card on its way on the top: forecast 85.2
+   mm; READ 84.5 mm (tick 5966, card.40, "ask for cards").
+ The rest of the forecast held: 6 passed; every number of Sal's
+ and Vince's the same on both trees; Donnie at an end 70.8 mm,
+ his face 97.0 and 101.0 degrees; the most turn 26.0 degrees.
+
+SIDE BY SIDE (the whole night of seed 2, rough tier, 71,492 ticks,
+622,900 steps of the men's cards, 10,091 on a way, on both trees;
+python3 b6951.1.side.py.txt: 13 of the 16 MEASURED lines are the
+same letter for letter; the 3 that differ are the Donnie rows
+marked * below)
+                               the top 0743e0b4   trial (a) 3bb48983
+ THE NIGHT'S LARGEST STEP    * 55.8 mm, Sal,      59.8 mm, Donnie,
+  (the file prints one for     tick 57091, card.8  tick 17142, card.0
+  the table, not one a man)
+  steps over 60 mm             Sal 0 Vince 0       Sal 0 Vince 0
+                               Donnie 0            Donnie 0
+ STANDING CARD ON ITS WAY, from the hold (the file's 250 mm)
+  Sal                          197.5 mm            197.5 mm
+  Vince                         99.6 mm             99.6 mm
+  Donnie                     *  84.5 mm            126.0 mm
+ STANDING CARD AT AN END (the file's 150 mm)
+  Sal                           81.1 mm             81.1 mm
+  Vince                         87.7 mm             87.7 mm
+  Donnie                        70.8 mm             70.8 mm
+ LEAST FACE ANGLE of a card not face up (the file's 90 degrees)
+  Sal                           96.2 (on a way)     96.2
+  Vince                         92.0 (at an end)    92.0
+  Donnie, at an end             97.0                97.0
+  Donnie, on a way           * 101.0                97.6
+  under 90 degrees              0 steps each man    0 steps each man
+ MOST TURN IN A TICK on a way (the file's 30 degrees; the file
+ prints the most of the table, and a count a man)
+  the most                      26.0, Vince,        26.0, Vince,
+                                tick 15026          tick 15026
+  over 30 degrees               Sal 0 of 6,450      Sal 0 of 6,450
+                                Vince 0 of 1,877    Vince 0 of 1,877
+                                Donnie 0 of 2,599   Donnie 0 of 2,599
+  a card that left a hand       17.1, Donnie        17.1, Donnie
+ The most turn of Sal's and of Donnie's own: NOT PRINTED by this
+ file on either tree; my probe read Donnie's 25.210 degrees under
+ (a) on his first two ways only (b6929.1); the rest UNKNOWN.
+
+WHICH MOVED WITH (a) (the top against (a), nothing else between)
+ the night's largest step: 55.8 mm (Sal's) to 59.8 mm (Donnie's),
+  4.0 mm more; room under the file's 60 mm 4.2 mm to 0.2 mm;
+ Donnie's standing card on its way: 84.5 to 126.0 mm, 41.5 more;
+ Donnie's least face angle on a way: 101.0 to 97.6, 3.4 less.
+ Nothing of Sal's or Vince's moved; no count moved.
+
+WHICH CAME WITH THE TOP (a97378a6, 353 commits under it, against
+the top; 10 of 16 lines the same)
+ Sal at an end 92.5 to 81.1 mm; Vince on his way 100.7 to 99.6 mm
+ (another tick and card); Donnie on his way 85.2 to 84.5 mm; the
+ largest step 55.7 mm (tick 26361) to 55.8 mm (tick 57091), both
+ Sal's; steps read 623,365 to 622,900, on a way 9,956 to 10,091;
+ the ticks of several leasts moved, their numbers did not (92.0,
+ 97.0, 26.0, 17.1). So the two numbers I could not place at 4:36
+ AM (Sal 81.1, Vince 99.6) came with the top, not with (a).
+
+One seed, rough tier; other seeds UNKNOWN.

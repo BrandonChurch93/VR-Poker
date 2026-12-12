@@ -1,0 +1,54 @@
+MEASURED lines: top 0743e0b4 16, (a) 3bb48983 16, a97378a6 16
+lines the same, the top against (a): 13 of 16
+LINE 1 differs (10 against 10 parts):
+   top: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.8 mm at tick 57091, card.8, Sal doing "sip";
+   (a): over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 59.8 mm at tick 17142, card.0, Donnie doing "idle";
+   top: the largest of all 55.8 mm at tick 57091, card.8, Sal doing "sip";
+   (a): the largest of all 59.8 mm at tick 17142, card.0, Donnie doing "idle";
+LINE 2 differs (7 against 7 parts):
+   top: Donnie 84.5 mm (tick 5966, card.40, "ask for cards", on its way);
+   (a): Donnie 126.0 mm (tick 40980, card.13, "idle", on its way);
+LINE 5 differs (10 against 10 parts):
+   top: on a way between row and hand 1848 steps, the least there 101.0
+   (a): on a way between row and hand 1848 steps, the least there 97.6
+lines the same, the top against a97378a6: 10 of 16
+LINE 1 differs from a97378a6 (10 against 10 parts):
+   top:      word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 622900 steps of the men's cards in fan and row, 10091 of them drawn on a way:
+   a97378a6: word times of 635 lines handed to the captions, 597 kept.), 71492 ticks, 623365 steps of the men's cards in fan and row, 9956 of them drawn on a way:
+   top:      over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.8 mm at tick 57091, card.8, Sal doing "sip";
+   a97378a6: over 60 mm by the table 0 (Sal 0, Vince 0, Donnie 0), the largest 55.7 mm at tick 26361, card.17, Sal doing "idle";
+   top:      the largest of all 55.8 mm at tick 57091, card.8, Sal doing "sip";
+   a97378a6: the largest of all 55.7 mm at tick 26361, card.17, Sal doing "idle";
+   top:      the least face angle of a card not face up 92.0 degrees at tick 50488, card.43, Vince doing "call"
+   a97378a6: the least face angle of a card not face up 92.0 degrees at tick 41780, card.46, Vince doing "call"
+LINE 2 differs from a97378a6 (7 against 7 parts):
+   top:      Vince 99.6 mm (tick 38674, card.41, "show his cards", on its way);
+   a97378a6: Vince 100.7 mm (tick 43374, card.14, "show his cards", on its way);
+   top:      Donnie 84.5 mm (tick 5966, card.40, "ask for cards", on its way);
+   a97378a6: Donnie 85.2 mm (tick 37642, card.45, "lean back", on its way);
+   top:      Sal 81.1 mm, Vince 87.7 mm, Donnie 70.8 mm;
+   a97378a6: Sal 92.5 mm, Vince 87.7 mm, Donnie 70.8 mm;
+LINE 3 differs from a97378a6 (4 against 4 parts):
+   top:      9256 ticks of a card on such a way, the way stood on 2490 of them (his body's step);
+   a97378a6: 9136 ticks of a card on such a way, the way stood on 2460 of them (his body's step);
+LINE 5 differs from a97378a6 (10 against 10 parts):
+   top:      on a way between row and hand 5587 steps, the least there 96.2;
+   a97378a6: on a way between row and hand 5462 steps, the least there 96.2;
+   top:      under 90 degrees at 0 steps, the least 92.0 (tick 50488, card.43, "call", at an end, to the place [0.30, 1.05, 0.55]);
+   a97378a6: under 90 degrees at 0 steps, the least 92.0 (tick 41780, card.46, "call", at an end, to the place [0.30, 1.05, 0.55]);
+   top:      on a way between row and hand 1376 steps, the least there 92.0;
+   a97378a6: on a way between row and hand 1366 steps, the least there 92.0;
+   top:      under 90 degrees at 0 steps, the least 97.0 (tick 59140, card.31, "idle", at an end, to the place [-0.30, 1.05, 1.00]);
+   a97378a6: under 90 degrees at 0 steps, the least 97.0 (tick 59052, card.31, "idle", at an end, to the place [-0.30, 1.05, 1.00]);
+   top:      on a way between row and hand 1848 steps, the least there 101.0
+   a97378a6: on a way between row and hand 1853 steps, the least there 101.0
+LINE 6 differs from a97378a6 (4 against 4 parts):
+   top:      over 30 degrees Sal 0 of 6450 steps (0 of them on a tick the way went on), Vince 0 of 1877 steps (0 of them on a tick the way went on), Donnie 0 of 2599 steps (0 of them on a tick the way went on);
+   a97378a6: over 30 degrees Sal 0 of 6305 steps (0 of them on a tick the way went on), Vince 0 of 1872 steps (0 of them on a tick the way went on), Donnie 0 of 2599 steps (0 of them on a tick the way went on);
+   top:      the most 26.0 degrees at tick 15026, card.40, Vince doing "show his cards";
+   a97378a6: the most 26.0 degrees at tick 33105, card.37, Vince doing "show his cards";
+   top:      the most on a tick the way went on 26.0 at tick 15026, card.40, Vince doing "show his cards"
+   a97378a6: the most on a tick the way went on 26.0 at tick 33105, card.37, Vince doing "show his cards"
+LINE 7 differs from a97378a6 (5 against 5 parts):
+   top:      the most 17.1 degrees at tick 50981, card.47, Donnie doing "ask for cards"
+   a97378a6: the most 17.1 degrees at tick 50893, card.47, Donnie doing "ask for cards"

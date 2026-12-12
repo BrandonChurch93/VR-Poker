@@ -1,0 +1,25 @@
+#!/usr/bin/env python3
+# B6951 (2): the MEASURED lines of two prints of tests/table.fansteps.test.ts side by side, cut at the same places.
+#   python3 b6951.1.side.py.txt <print of the top> <print of (a)> [<older print>]
+import re, sys
+def lines(f): return [l.rstrip("\n") for l in open(f) if l.startswith("MEASURED")]
+P = [lines(f) for f in sys.argv[1:]]
+names = ["top 0743e0b4", "(a) 3bb48983", "a97378a6"][:len(P)]
+print(f"MEASURED lines: {', '.join(f'{n} {len(p)}' for n, p in zip(names, P))}")
+same = sum(1 for a, b in zip(P[0], P[1]) if a == b)
+print(f"lines the same, the top against (a): {same} of {len(P[0])}")
+for i, (a, b) in enumerate(zip(P[0], P[1])):
+    if a == b: continue
+    ta = re.split(r"(?<=[;:(]) ", a); tb = re.split(r"(?<=[;:(]) ", b)
+    print(f"LINE {i + 1} differs ({len(ta)} against {len(tb)} parts):")
+    for x, y in zip(ta, tb):
+        if x != y: print(f"   top: {x}\n   (a): {y}")
+if len(P) > 2:
+    same = sum(1 for a, b in zip(P[0], P[2]) if a == b)
+    print(f"lines the same, the top against a97378a6: {same} of {len(P[0])}")
+    for i, (a, b) in enumerate(zip(P[0], P[2])):
+        if a == b: continue
+        ta = re.split(r"(?<=[;:(]) ", a); tb = re.split(r"(?<=[;:(]) ", b)
+        print(f"LINE {i + 1} differs from a97378a6 ({len(ta)} against {len(tb)} parts):")
+        for x, y in zip(ta, tb):
+            if x != y: print(f"   top:      {x}\n   a97378a6: {y}")
