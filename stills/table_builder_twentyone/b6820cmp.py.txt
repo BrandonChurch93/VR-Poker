@@ -1,0 +1,54 @@
+import re,sys
+# /tmp/b6820cmp.py <out of the run on cc4f98b7> <out of the run on 0743e0b4, the top form>
+# Sets the top form's print beside the LINE of the named probe's print, hold by hold and man by man.
+a,b=sys.argv[1],sys.argv[2]
+A=open(a).read().splitlines(); B=open(b).read().splitlines()
+rx=re.compile(r'^ZZV (W|LINE) OFF (\w+) hold of (\d+), asked to (\d+), ([a-z+]+), (\d+) cards, (\d+) looks inside: (.*)$')
+def holds(L):
+    d={}
+    for l in L:
+        m=rx.match(l)
+        if not m: continue
+        kind,man,at,last,kinds,cards,looks,rest=m.groups()
+        w=re.search(r'W farthest ([\d.]+) mm',rest); ln=re.search(r'LINE farthest ([\d.]+) mm',rest)
+        ov=re.search(r'over 0\.01 mm on (\d+) of (\d+) ticks asked',rest)
+        tk=re.search(r'\(tick (\d+),',rest)
+        tr=re.search(r'largest turn ([\d.]+) deg',rest)
+        d[(man,int(at))]=dict(kind=kind,last=int(last),w=float(w.group(1)),line=float(ln.group(1)),over=int(ov.group(1)),ticks=int(ov.group(2)),tick=tk.group(1) if tk else None,turn=float(tr.group(1)),looks=int(looks))
+    return d
+HA,HB=holds(A),holds(B)
+print(f"lines: {len(A)} and {len(B)}; lines of the second not in the first, to the byte: {len([l for l in B if l not in set(A)])}")
+print(f"holds listed: {len(HA)} and {len(HB)}; in the first only {sorted(set(HA)-set(HB))}; in the second only {sorted(set(HB)-set(HA))}")
+dif=0; rows=[]
+for k in sorted(set(HA)|set(HB), key=lambda x:(x[1],x[0])):
+    x,y=HA.get(k),HB.get(k)
+    if not x or not y: continue
+    d1=abs(x['line']-y['w']); d2=abs(y['w']-y['line']); d3=abs(x['line']-y['line'])
+    if max(d1,d2,d3)>0.0005 or x['last']!=y['last'] or x['ticks']!=y['ticks']: dif+=1; print("DIFFERS",k,x,y)
+    if x['line']>0.01 or y['w']>0.01 or x['w']>0.01: rows.append((k,x,y))
+print(f"holds in both whose LINE farthest (first), W farthest (second) and LINE farthest (second) are not one number to 0.001 mm, or whose last tick asked or ticks asked differ: {dif} of {len(set(HA)&set(HB))}")
+print("the holds where any pose is over 0.01 mm:")
+for k,x,y in rows:
+    print(f"  {k[0]} hold of {k[1]}, {x['looks']} looks inside, {x['ticks']} ticks asked: on cc4f98b7 W {x['w']:.3f} mm on {x['over']} ticks, LINE {x['line']:.3f} mm; on 0743e0b4 its own pose {y['w']:.3f} mm on {y['over']} ticks (farthest at tick {y['tick']}), turn {y['turn']:.3f} deg; W gains {y['w']-x['w']:.3f} mm, {y['over']-x['over']} ticks")
+def man(L,tag):
+    return [l for l in L if re.match(r'^ZZV MAN seed \d+ \w+ '+tag,l)]
+for tag in ['LINE']:
+    la,lb=man(A,tag),man(B,tag)
+    print(f"MAN {tag} lines, first against second, to the byte: {sum(1 for p,q in zip(la,lb) if p==q)} of {len(la)} the same")
+wb,lb=man(B,r'W \(the written look before\)'),man(B,'LINE')
+strip=lambda l: re.sub(r'^ZZV MAN seed \d+ (\w+) (W \(the written look before\): farthest from the hold as drawn|LINE \(the action set back alone\): farthest)',r'\1',l)
+print(f"second print, each man's W line against his LINE line, the words of the name taken off: {sum(1 for p,q in zip(wb,lb) if strip(p)==strip(q))} of {len(wb)} the same")
+for l in wb:
+    m=re.match(r'^ZZV MAN seed (\d+) (\w+) W.*?drawn ([\d.]+) mm.*?over 0\.01 mm on (\d+) of (\d+) ticks asked',l)
+    print(f"  second print, {m.group(2)}: its own pose farthest {m.group(3)} mm, over 0.01 mm on {m.group(4)} of {m.group(5)} ticks asked")
+for L,nm in ((A,'first'),(B,'second')):
+    for l in L:
+        if l.startswith('ZZV ALL'): print(f"  {nm}: {l[:140]}")
+    for l in L:
+        m=re.match(r'^ZZV MAN seed \d+ (\w+): (\d+) holds.*?, (\d+) ticks asked and posed',l)
+        if m: print(f"  {nm}: {m.group(1)} {m.group(2)} holds, {m.group(3)} ticks asked")
+sa=[l for l in A if l.startswith('ZZV SAID') and ' WL ' in l]; sb=[l for l in B if l.startswith('ZZV SAID') and ' WL ' in l]
+for nm,ls in (('first',sa),('second',sb)):
+  for l in ls:
+    m=re.search(r'seed (\d+) (\w+) WL.*of all: farthest ([\d.]+) mm.*over 0\.01 mm on (\d+) of (\d+) ticks asked',l)
+    print(f"  WL {nm} {m.group(2)}: farthest {m.group(3)} mm, over 0.01 mm on {m.group(4)} of {m.group(5)}")

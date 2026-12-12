@@ -1,0 +1,71 @@
+B6820/B6829: runs 3 and 4 (0743e0b4, the top form) beside the LINE of runs 1 and 2 (cc4f98b7, the probe as named).
+Made 11:25:46 PM MT, Dec 11 2026, by /tmp/b6820cmp.py (beside this print) from the four out prints. MINE, NOT CAST. Headset: UNKNOWN.
+===== seed 2: run 1 (cc4f98b7) beside run 3 (0743e0b4)
+COMMAND python3 /tmp/b6820cmp.py b6820.run1.zz_waysw2.seed2.cc4f98b7.out.txt b6820.run3.zz_waysw2top.seed2.0743e0b4.out.txt
+lines: 118 and 118; lines of the second not in the first, to the byte: 5
+holds listed: 61 and 61; in the first only []; in the second only []
+holds in both whose LINE farthest (first), W farthest (second) and LINE farthest (second) are not one number to 0.001 mm, or whose last tick asked or ticks asked differ: 0 of 61
+the holds where any pose is over 0.01 mm:
+  Sal hold of 28399, 1 looks inside, 12 ticks asked: on cc4f98b7 W 0.576 mm on 1 ticks, LINE 0.576 mm; on 0743e0b4 its own pose 0.576 mm on 1 ticks (farthest at tick 28412), turn 0.036 deg; W gains 0.000 mm, 0 ticks
+  Sal hold of 53836, 1 looks inside, 12 ticks asked: on cc4f98b7 W 0.000 mm on 0 ticks, LINE 4.936 mm; on 0743e0b4 its own pose 4.936 mm on 1 ticks (farthest at tick 53848), turn 0.679 deg; W gains 4.936 mm, 1 ticks
+  Sal hold of 57225, 1 looks inside, 12 ticks asked: on cc4f98b7 W 0.000 mm on 0 ticks, LINE 3.088 mm; on 0743e0b4 its own pose 3.088 mm on 10 ticks (farthest at tick 57228), turn 0.426 deg; W gains 3.088 mm, 10 ticks
+MAN LINE lines, first against second, to the byte: 3 of 3 the same
+second print, each man's W line against his LINE line, the words of the name taken off: 3 of 3 the same
+  second print, Sal: its own pose farthest 4.936 mm, over 0.01 mm on 12 of 734 ticks asked
+  second print, Vince: its own pose farthest 0.000 mm, over 0.01 mm on 0 of 300 ticks asked
+  second print, Donnie: its own pose farthest 0.000 mm, over 0.01 mm on 0 of 369 ticks asked
+  first: ZZV ALL seed 2, 71492 ticks, the whole scene drawn on 71492 ticks, 4209 poses by the probe (three for each tick asked); asks whose drawn hol
+  first: Sal 55 holds, 734 ticks asked
+  first: Vince 19 holds, 300 ticks asked
+  first: Donnie 24 holds, 369 ticks asked
+  second: ZZV ALL seed 2, 71492 ticks, the whole scene drawn on 71492 ticks, 4209 poses by the probe (three for each tick asked); asks whose drawn hol
+  second: Sal 55 holds, 734 ticks asked
+  second: Vince 19 holds, 300 ticks asked
+  second: Donnie 24 holds, 369 ticks asked
+  WL first Sal: farthest 0.000 mm, over 0.01 mm on 0 of 734
+  WL first Vince: farthest 0.000 mm, over 0.01 mm on 0 of 300
+  WL first Donnie: farthest 0.000 mm, over 0.01 mm on 0 of 369
+  WL second Sal: farthest 4.936 mm, over 0.01 mm on 11 of 734
+  WL second Vince: farthest 0.000 mm, over 0.01 mm on 0 of 300
+  WL second Donnie: farthest 0.000 mm, over 0.01 mm on 0 of 369
+the lines of the second not in the first:
+ZZV W OFF Sal hold of 53836, asked to 53848, down, 5 cards, 1 looks inside: W farthest 4.936 mm (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48), largest turn 0.679 deg; over 0.01 mm on 1 of 12 ticks asked; LINE farthest 4.936 mm
+ZZV W OFF Sal hold of 57225, asked to 57237, down, 5 cards, 1 looks inside: W farthest 3.088 mm (tick 57228, the hold of 57225 (3 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48), largest turn 0.426 deg; over 0.01 mm on 10 of 12 ticks asked; LINE farthest 3.088 mm
+ZZV MAN seed 2 Sal W (the written look before): farthest from the hold as drawn 4.936 mm (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48); over 0.01 mm on 12 of 734 ticks asked; largest turn 0.679 deg (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48); by looks begun: 0 inside: 539 ticks asked, farthest 0.000 mm, over 0.01 mm 0, largest turn 0.039 deg; 1 inside: 195 ticks asked, farthest 4.936 mm, over 0.01 mm 12, largest turn 0.679 deg; 2 or more inside: 0 ticks asked, farthest 0.000 mm, over 0.01 mm 0, largest turn 0.000 deg
+ZZV SAID seed 2 Sal W by his line on the tick asked: SAME: 619 ticks asked, farthest 4.936 mm (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48; line SAME), over 0.01 mm 11; BEGUN: 68 ticks asked, farthest 0.576 mm (tick 28412, the hold of 28399 (13 ticks gone), Sal doing "show his cards".2, 1 looks begun inside, down, card.14 card.15 card.22 card.42 card.48; line BEGUN), over 0.01 mm 1; OTHER: 47 ticks asked, farthest 0.000 mm, over 0.01 mm 0
+ZZV SAID seed 2 Sal WL (W with the kept lineId and lineSince laid back) by his line on the tick asked: SAME: 619 ticks asked, farthest 4.936 mm (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48; line SAME), over 0.01 mm 11; BEGUN: 68 ticks asked, farthest 0.000 mm, over 0.01 mm 0; OTHER: 47 ticks asked, farthest 0.000 mm, over 0.01 mm 0; of all: farthest 4.936 mm (tick 53848, the hold of 53836 (12 ticks gone), Sal doing "sip".1, 1 looks begun inside, down, card.0 card.4 card.8 card.12 card.48; line SAME), over 0.01 mm on 11 of 734 ticks asked
+===== seed 1987: run 2 (cc4f98b7) beside run 4 (0743e0b4)
+COMMAND python3 /tmp/b6820cmp.py b6820.run2.zz_waysw2.seed1987.cc4f98b7.out.txt b6820.run4.zz_waysw2top.seed1987.0743e0b4.out.txt
+lines: 175 and 175; lines of the second not in the first, to the byte: 6
+holds listed: 98 and 98; in the first only []; in the second only []
+holds in both whose LINE farthest (first), W farthest (second) and LINE farthest (second) are not one number to 0.001 mm, or whose last tick asked or ticks asked differ: 0 of 98
+the holds where any pose is over 0.01 mm:
+  Sal hold of 50045, 1 looks inside, 12 ticks asked: on cc4f98b7 W 0.000 mm on 0 ticks, LINE 3.088 mm; on 0743e0b4 its own pose 3.088 mm on 10 ticks (farthest at tick 50048), turn 0.426 deg; W gains 3.088 mm, 10 ticks
+  Sal hold of 56479, 1 looks inside, 12 ticks asked: on cc4f98b7 W 0.000 mm on 0 ticks, LINE 16.780 mm; on 0743e0b4 its own pose 16.780 mm on 12 ticks (farthest at tick 56481), turn 2.199 deg; W gains 16.780 mm, 12 ticks
+  Sal hold of 116008, 0 looks inside, 17 ticks asked: on cc4f98b7 W 0.151 mm on 2 ticks, LINE 0.151 mm; on 0743e0b4 its own pose 0.151 mm on 2 ticks (farthest at tick 116024), turn 0.036 deg; W gains 0.000 mm, 0 ticks
+MAN LINE lines, first against second, to the byte: 3 of 3 the same
+second print, each man's W line against his LINE line, the words of the name taken off: 3 of 3 the same
+  second print, Sal: its own pose farthest 16.780 mm, over 0.01 mm on 24 of 1136 ticks asked
+  second print, Vince: its own pose farthest 0.000 mm, over 0.01 mm on 0 of 615 ticks asked
+  second print, Donnie: its own pose farthest 0.000 mm, over 0.01 mm on 0 of 699 ticks asked
+  first: ZZV ALL seed 1987, 122309 ticks, the whole scene drawn on 122309 ticks, 7350 poses by the probe (three for each tick asked); asks whose draw
+  first: Sal 85 holds, 1136 ticks asked
+  first: Vince 38 holds, 615 ticks asked
+  first: Donnie 43 holds, 699 ticks asked
+  second: ZZV ALL seed 1987, 122309 ticks, the whole scene drawn on 122309 ticks, 7350 poses by the probe (three for each tick asked); asks whose draw
+  second: Sal 85 holds, 1136 ticks asked
+  second: Vince 38 holds, 615 ticks asked
+  second: Donnie 43 holds, 699 ticks asked
+  WL first Sal: farthest 0.542 mm, over 0.01 mm on 12 of 1136
+  WL first Vince: farthest 0.000 mm, over 0.01 mm on 0 of 615
+  WL first Donnie: farthest 0.000 mm, over 0.01 mm on 0 of 699
+  WL second Sal: farthest 16.780 mm, over 0.01 mm on 34 of 1136
+  WL second Vince: farthest 0.000 mm, over 0.01 mm on 0 of 615
+  WL second Donnie: farthest 0.000 mm, over 0.01 mm on 0 of 699
+the lines of the second not in the first:
+ZZV W OFF Sal hold of 50045, asked to 50057, down, 5 cards, 1 looks inside: W farthest 3.088 mm (tick 50048, the hold of 50045 (3 ticks gone), Sal doing "show his cards".1, 1 looks begun inside, down, card.18 card.30 card.33 card.38 card.46), largest turn 0.426 deg; over 0.01 mm on 10 of 12 ticks asked; LINE farthest 3.088 mm
+ZZV W OFF Sal hold of 56479, asked to 56492, down, 5 cards, 1 looks inside: W farthest 16.780 mm (tick 56481, the hold of 56479 (2 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49), largest turn 2.199 deg; over 0.01 mm on 12 of 12 ticks asked; LINE farthest 16.780 mm
+ZZV MAN seed 1987 Sal W (the written look before): farthest from the hold as drawn 16.780 mm (tick 56481, the hold of 56479 (2 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49); over 0.01 mm on 24 of 1136 ticks asked; largest turn 2.199 deg (tick 56481, the hold of 56479 (2 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49); by looks begun: 0 inside: 916 ticks asked, farthest 0.151 mm, over 0.01 mm 2, largest turn 0.049 deg; 1 inside: 220 ticks asked, farthest 16.780 mm, over 0.01 mm 22, largest turn 2.199 deg; 2 or more inside: 0 ticks asked, farthest 0.000 mm, over 0.01 mm 0, largest turn 0.000 deg
+ZZV LINE BEGUN Sal hold of 56479, asked to 56492, down, 5 cards, 1 looks inside: a line of his begun inside on 1 of 12 ticks asked (first tick 56492: "A8.07" since 56309 to "A9.07" since 56490); W farthest 16.780 mm; WL farthest 16.780 mm; LINE farthest 16.780 mm
+ZZV SAID seed 1987 Sal W by his line on the tick asked: SAME: 1021 ticks asked, farthest 3.088 mm (tick 50048, the hold of 50045 (3 ticks gone), Sal doing "show his cards".1, 1 looks begun inside, down, card.18 card.30 card.33 card.38 card.46; line SAME), over 0.01 mm 10; BEGUN: 90 ticks asked, farthest 16.780 mm (tick 56492, the hold of 56479 (13 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49; line BEGUN), over 0.01 mm 3; OTHER: 25 ticks asked, farthest 16.780 mm (tick 56481, the hold of 56479 (2 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49; line OTHER), over 0.01 mm 11
+ZZV SAID seed 1987 Sal WL (W with the kept lineId and lineSince laid back) by his line on the tick asked: SAME: 1021 ticks asked, farthest 3.088 mm (tick 50048, the hold of 50045 (3 ticks gone), Sal doing "show his cards".1, 1 looks begun inside, down, card.18 card.30 card.33 card.38 card.46; line SAME), over 0.01 mm 10; BEGUN: 90 ticks asked, farthest 16.780 mm (tick 56492, the hold of 56479 (13 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49; line BEGUN), over 0.01 mm 13; OTHER: 25 ticks asked, farthest 16.780 mm (tick 56481, the hold of 56479 (2 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49; line OTHER), over 0.01 mm 11; of all: farthest 16.780 mm (tick 56492, the hold of 56479 (13 ticks gone), Sal doing "show his cards".0, 1 looks begun inside, down, card.1 card.2 card.9 card.35 card.49; line BEGUN), over 0.01 mm on 34 of 1136 ticks asked
