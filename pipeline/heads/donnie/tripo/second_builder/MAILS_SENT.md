@@ -575,3 +575,13 @@ Nothing MET. Items 173-179.
 Next: rough, the other reads. Mail 2:40 AM.
 
 SENT 2:17 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 2:42 AM MT Dec 12 (146 words; NOT YET SENT)
+
+Clock 2:42 AM MT. Disk / 3003 MB. Tip 350f0ecc5. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 132 of 596 forecasts fallen, 5 not judged. New: ND2, ND3.
+NOT FITTED, no frame read, faces of my own making, read against his records (none holds these); b6437/b6898_one_face_*; mean off, film ecafd11e / rough 0ede6f9a:
+mouthFrownRight 136 with noseSneerRight 84: no rows 6.42 / 7.60; rows scaled 8.73 / 10.65; rows made at those bytes, added, 9.05 / 11.86; each alone, made at its byte, under 1. This two's further off stands with the adding.
+jawOpen with viseme_aa, film: 11.66; scaled 5.22; made at bytes 0.79. Here it stands with the scaling: viseme_aa alone, scaled, at bytes 51, 153, 255: 3.61, 5.83, 0.45.
+Why past that: NOT READ. Nothing MET. Items 180-185.
+Next, running: every frame's further off parted so. Mail 3:07 AM.
