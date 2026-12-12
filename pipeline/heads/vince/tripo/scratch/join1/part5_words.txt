@@ -1,0 +1,45 @@
+part5_words.txt -- the rule, the size against the cap, the dated forecast and the bound of the ONE run the lead's B7093 (2) grants:
+"ONE more run by sums, nothing drawn, the same four files read only, bound 30 s, rule and forecast pushed first: which part of the
+head's surface moves the counts. Split the head's triangles by a rule you write before the run ... and give the same counts with
+one part alone taken from the other tier."
+Written Dec 12 after the clock read 10:42:10 AM MT by Vince's head's second builder. Pushed before the tool's file is written.
+The film file is 9,989,532 B (spare 10,468 B); it is opened for reading only and no byte is added to it.
+
+THE RULE OF THE SPLIT, written before the run. It is the test's own (tests/faces.head.vince.test.ts l.474-496, read at 10:41 AM),
+from each file's own numbers: the points' part numbers (_PART, partNumbers), the file's list skinBehindTheLips, and each point's
+step under the shape jawOpen (most = the largest step of any point). Every triangle of a head falls in exactly one of five parts:
+   C  THE INSIDE AND THE REST   not all three corners are skin (teeth, tongue, gums, lining, hair, brow, and any mixed triangle)
+   B  THE SKIN BEHIND THE LIPS  all three corners skin, and a corner is in the file's list skinBehindTheLips
+   U  THE UPPER SHOWING SKIN    all skin, no corner behind, every corner's step under half of most   (the test's upperShowing)
+   L  THE LOWER SHOWING SKIN    all skin, no corner behind, every corner's step half of most or more (the test's lowerShowing)
+   X  THE BAND BETWEEN          all skin, no corner behind, its corners on both sides of the half
+ The print says how many triangles each part holds in each file.
+
+WHAT IS MADE: part5_sum.py on the scratch branch (path pipeline/heads/vince/tripo/scratch/join1/). By sums only: no draw, no make,
+no file written, no head file changed; it prints. One run through the guard, cwd the clone. The four files, read only, as in
+swap4_sum.py. Each tier's head keeps its OWN toothpick. For each side (placed, made), each tier, each pose own00 to own10 and each
+ring (the file's, 1.05 mm), each of the 13 lines to the row's eye is tried against both tiers' posed heads, and for each of the five
+parts of each head it is kept whether the line meets it. From that, with no further line drawn:
+   own      the head as it is                                          (the control: RR and FF of the pushed prints)
+   Q alone  the head with part Q taken out and the other tier's part Q put in, for Q = U, L, X, B, C
+   whole    all five parts from the other tier                          (the control: FR and RF of swap4_sum.print.txt, 598d38ed)
+ The sums are swap4_sum.py's lines for the posed points, the stick, the places and the line's meeting of a triangle.
+
+THE MEASURE, written before the run: for a part Q, M(Q) = the sum over the 88 cells (2 tiers x 2 sides x 2 rings x 11 poses) of
+|count with Q alone swapped - own count|. W = the same sum for the whole swap. The part that MOVES THE COUNTS MOST is the largest M.
+
+THE SIZE AGAINST THE CAP (a SUM; the guard's cap is 3,000,000 kB): the two files of a side at a time, their targets laid out whole:
+46 MB + 12 MB; posed heads and their triangle arrays under 10 MB; each line's working arrays about 8 MB. Under 150 MB: it fits.
+THE COST (a SUM): 2 sides x 2 toothpicks x 2 rings x 11 poses x 13 = 1,144 lines, each against both heads: the same work as
+swap4_sum.py (8.6 s). 7 to 13 s expected; bound 30 s by the tool's own alarm; the placed files come first.
+
+THE FORECAST, dated Dec 12, 10:42:10 AM MT clock read before it was written. A line that falls is a stop and a mail; one run.
+ Q1  The controls: own gives RR and FF in 88 of 88 cells; whole gives swap4_sum.print.txt's FR and RF in 88 of 88 cells.
+ Q2  M(C) = 0: the inside and the rest move no count (I expect the end to be hid from the seat by skin, not by teeth or gums).
+ Q3  The largest M is M(L) or M(X): the lower showing skin or the band between, not U, B or C. My one pick: L. My reason, on
+     paper only: the row's eye lies 4.9 degrees under the head's level, and the end comes OPEN as the jaw drops. My least sure
+     line: I have no read of which part the lines meet; this run gives the first.
+ Q4  The bound 30 s; 7 to 13 s expected; root's dip 0 to 1 MB. No run under 1,640 MB free on /.
+
+WHAT STAYS: no file of record changes; nothing placed, offered or laid; the made pair not committed; no row reworded; rows 665 and
+719 NOT MET as worded; the toothpick's lay and length parked; the film px read not made.
