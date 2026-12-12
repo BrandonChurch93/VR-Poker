@@ -7110,3 +7110,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   chain pid 26565 alive, idle; `pgrep -fc 'vitest run'` 0.
 - STATED by the third reader (mail of 12:57 AM, turns 71, 72): rough reload 78 readings = 72 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.58 and 4.56 s;
   film reload red by name (62.11, 59.95 s); headset A, B, B4478, B4561 78 of 78 green. No red off the list; nothing asked; no answer owed.
+
+### Heartbeat, holding (clock read 1:28:41 AM MT Dec 12; root free 1,768 MB)
+- No word from the lead since B6809 (10:38 PM Dec 11). Nothing laid, nothing joined, no load run since 7:20 PM Dec 11.
+- MEASURED 1:28:41 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines): both 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5;
+  chain pid 26565 alive, idle; `pgrep -fc 'vitest run'` 0.
+- STATED by the third reader (mail of 1:27 AM, turns 73, 74): rough reload 80 readings = 74 green, 6 red (turns 1, 6, 9, 10, 24, 25), prints 4.26 and 4.53 s;
+  film reload red by name (61.44, 63.23 s); headset A, B, B4478, B4561 80 of 80 green. No red off the list; nothing asked; no answer owed.
