@@ -2222,3 +2222,23 @@ The writer holds no clock and no chance (rg of its text: no
 random, time, datetime, uuid): a second make would be forecast
 to give the same hash. NOT MADE AGAIN; UNKNOWN until made.
 Forecasts in all: 219 cells, 60 not held, 2 not judged.
+
+## Bytes on a fitted file, by sum alone (5:21 PM MT); no file made
+
+B6609 (2): the film's 10,000,000 B holds on the fitted file
+too; bytes a fit adds count. By sum, NOT MEASURED: the scratch
+fitted film 2da45963 weighs 7,733,064 B (wc -c, my copy under
+/dev/shm; a scratch, not of record). Were all 47,444 B of the
+scratch film's normals carried through a fit, the sum is
+7,780,508 B, under the bar by 2,219,492 B. No such file is
+made: the join's teeth_nodes.py line 40 stops on it. Not in
+his records.
+
+## The check of this paper's lines 2136 to 2235: FORECAST (5:21 PM MT)
+
+The tool of 700532846, not changed, on lines 2136 to 2235 against
+the b6609 records and the sums' records. Forecast:
+- VK7: 60 to 90 in 100 of the numbers read are found in a
+  record.
+- VK8: of those found in none, read by eye, none is a count
+  that a record holds as another number.
