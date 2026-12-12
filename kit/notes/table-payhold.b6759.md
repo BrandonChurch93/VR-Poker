@@ -3716,3 +3716,40 @@ or test of record changed.
    92840" (833 ticks before 93,673); the probe on 0743e0b4, film, seed 1987, ticks 68,104 to 68,311, one start
    of about 100 s (bound 125), a print of about 0.4 MB on /dev/shm and nothing on /, gives the ticks with a
    point under and the deepest; the call's idle would be a second start of about 136 s (bound 170).
+
+### 45.42 (B7179 (3)): FORECAST before two starts, pushed first. Donnie's top up before his call of seed 1987 on scratch beff21c1
+WHAT: the same one untracked probe (tests/zz_padpts4.test.ts, copied in, taken out after) and readers (padrow3.py;
+road2.py on film, road2r.py on rough), on beff21c1c6895f294c3d42f2dff8f68832440f41, seed 1987, ZZ_MAN=Donnie, ticks
+38,861 to 38,920 (60 ticks: the 7 of his idle before, his top up 38,868 to 38,891, and 29 ticks of his call after).
+Film first, then rough, ONE at a time, each read before the next. Nothing built; no src or test of record changed.
+SECONDS AND BOUNDS (mine): film about 61 s, bound 76; rough about 57 s, bound 71 (by today's starts: seed 3 to tick
+28,800 took 48.10 and 43.46 s, seed 1987 to 68,340 took 101.0 and 91.49 s). DISK: / 1,941 MB now; no start under
+1,640; each print about 0.2 MB on /dev/shm, nothing on /.
+WHAT I SET IT BESIDE: my read of 0743e0b4 ROUGH (39.2 and 45.22 of this paper, print n.0743e0b4.s1987.Donnie.txt):
+76, 192 and 127 of 242 points under the top inside the 600 mm edge on steps 1, 2, 3 (11.4, 62.1, 112.8 mm); hand_R
++48.3, +11.0 and -26.3 mm over 740 on those steps; the wrist's longest step on 38,861 to 38,920 54.5 mm (tick 38,908),
+45.9 mm in the top up. FILM for Donnie on 0743e0b4 is NOT READ by my probe: the film start has no number of the
+joined line to stand beside, and I say so in the mail.
+BY FILE (git show beff21c1, src/scenes/men/reach.ts): the rise is behind `RISES = seat === "Vince"`; Donnie's is not
+called. beff21c1's parent 47016648 is 48 commits before 0743e0b4, so a difference could come from those too.
+LINES
+(a) each start: exit 0, 1 passed, inside its bound, status 0 lines after the probe is taken out. 9 in 10.
+(b) by print, both tiers: Donnie "idle" to 38,867, "top up" since 38,868, steps 0 to 5 on 38,868 to 38,891, "call"
+    from 38,892. 9 in 10.
+(c) ROUGH, the top: 76, 192 and 127 of 242 on steps 1, 2, 3, deepest 11.4, 62.1 and 112.8 mm, each to 0.2 mm; 0 on the
+    idle, step 0, steps 4 and 5. So the rise does not move his top up. 8 in 10.
+(d) ROUGH, the wrist: hand_R +48.3, +11.0, -26.3 mm over 740 on steps 1, 2, 3, each to 0.2 mm; the longest step of the
+    span 54.5 mm within 0.5; 0 ticks over 60.0 mm. 8 in 10.
+(e) ROUGH, the face: points under a drawn skin on all 12 ticks of steps 1 to 3; under the rail's the deepest 20.1 mm on
+    step 1 within 1.0 (45.22's 20.1, 73.9 and 118.3 mm were sums against the rail's top skin; the reader's split of
+    rail and other on steps 2 and 3 is not forecast). 7 in 10.
+(f) ROUGH, after the top up, 38,892 to 38,920: 0 under the top inside the 600 mm edge (on 0743e0b4 the least was
+    626.3 mm from the middle). It could fall the way scratch 37c5b713 read (2.5 mm under on 38,912 to 38,919, not on
+    0743e0b4); 47016648 is behind both. 7 in 10.
+(g) FILM, the wrist: hand_R on steps 1, 2, 3 within 1.0 mm of rough's (no rise is called for him; Vince's unrisen
+    wrist read alike on both tiers on 0743e0b4); the longest step within 1.0 mm of rough's; 0 ticks over 60.0. 7 in 10.
+(h) FILM, the top: points under on all 12 ticks of steps 1 to 3 and on none of the idle, step 0, steps 4, 5; the
+    deepest 11.4, 62.1, 112.8 mm each within 2.0; the counts not forecast beyond "more than rough's" if film has more
+    points a tick (Vince's has 450 against 229; Donnie's on film I have not counted). 6 in 10.
+A line that falls is written down as fallen and the next start goes on (B7179 (3)); a start that does not exit 0
+stops me and is mailed at once. A read on scratch calls no bar MET.
