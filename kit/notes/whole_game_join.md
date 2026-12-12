@@ -7436,3 +7436,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 11:31:05, 11:34:21, 11:37:36, 11:40:52, 11:44:08 AM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Third reader (STATED, low, 11:35 AM): his nights on 07307998, each alone: 8 of 30 files ended, 0 failed rows in the nights; a miss of his said (his session cut about 11:30 AM, one status read beside the file in hand). Nothing asked; no red off the list.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 12:01:03 PM MT Dec 12; root free 1,704 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 119 files of 728 printed (begun 9:16:00 AM); files with failed rows 7; failed rows 13. Last three printed: tests/faces.look-ease-turn.test.ts (2 tests) 18996ms;tests/tools.sampler.test.ts (40 tests) 18721ms;tests/faces.sal-laugh-pitch-ease.test.ts (2 tests) 18319ms;
+- The script's own last line: 11:57:00 AM MT root 1706 MB files printed 108 load 1.24 1.32 1.25
+- MEASURED watch reads 11:47:50, 11:51:06, 11:54:22, 11:57:38 AM, 12:00:53 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Not yet printed (a grep of the printed list, 1 file, 0 lines): tests/faces.head.vince (10 rows on the list), tests/men.pacestep (2), tests/men.headdrawn, the two body-wholestep files. No mail in since 11:35 AM.
+- This push is beside the unit whole.
