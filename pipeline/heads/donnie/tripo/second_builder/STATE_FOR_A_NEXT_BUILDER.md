@@ -4317,3 +4317,16 @@ records.tool.ts, 042fa0d0; parsed by esbuild, not yet run). Next:
 check disk and pgrep; ONE start by the join's tsx under timeout
 120; then item 256 (what it read, forecast held or missed), the
 mail, and the end-of-turn note.
+
+## The sum done, 12:24 PM MT Dec 12 (B7148 (3); item 256)
+
+Item 256 (both papers): ONE start 12:23:37 PM, exit 0, 0.5 s; report
+sound_laugh_ticks_over_the_9_records.report.json. The whole face
+(jaw 1, hold 1) stands at 9 ticks of 1,986, one in each record; jaw
+0.9 or more with hold 0.999 or more at 285. My stills stood in
+F1.33 at jaw 0.9221 (tick 21) and 0.9839 (tick 161), hold 1.
+Forecast: SA3 missed (F1.45 25.9 in 100), the other five held.
+MY SLIP: item 254 and mail 1 said three moments and three stills;
+it is two moments, six stills, two of them at the seat's own view.
+The start B7148 (3) granted is SPENT. Next: the mail; then stop
+until the lead's ruling.

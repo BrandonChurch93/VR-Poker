@@ -14695,3 +14695,69 @@ temper and rest laid on top; what a player sees.
 Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### The sum, written 12:24 PM MT Dec 12: item 256, B7148 (3)
+
+B7148 (3): THE ONE START, RUN. A SUM; no page, no server, no
+browser, no head file, no src line. Start 12:23:37 PM, end
+12:23:37 PM; exit 0; 0.5 seconds by the shell's clock (0.015
+by the tool's own); nothing written to its error file. Free
+on / 2,893 MB before and after. By pgrep nothing ran before
+or after. The join's tree: git status 0 lines before and
+after. Report sound_laugh_ticks_over_the_9_records.report.json
+(2b5d1189, first 8). The start is spent.
+WHAT IT READ: jaw and hold by the join's own laughSoundAt at
+every tick, 60 a second, of the 9 records, from the row's
+start to the later of the record's seconds and its last
+burst's end plus the tail of 0.55 s: 1,986 ticks in all.
+- (1) THE WHOLE FACE (jaw exactly 1, hold exactly 1) stands
+  at 9 ticks of 1,986: ONE tick in each record, where the
+  level is the record's own peak.
+- (2) NEAR IT, over all 9: jaw 0.99 or more at 18 ticks
+  (0.9 in 100); jaw 0.9 or more with hold 0.999 or more
+  at 285 (14.4); jaw 0.8 or more at 600 (30.2); hold
+  0.999 or more at 1,580 (79.6); jaw over 0 at 1,514.
+- (3) BY RECORD (ticks; hold 0.999 or more; jaw 0.8, 0.9,
+  0.99 or more; jaw 1 and its tick):
+  B6.r01: 100; 51; 10; 2; 1; 1 (tick 20).
+  C10.r01: 160; 114; 40; 22; 1; 1 (tick 54).
+  D1.r02: 77; 36; 11; 6; 3; 1 (tick 20).
+  F1.31: 149; 103; 31; 13; 2; 1 (tick 24).
+  F1.32: 398; 354; 151; 58; 1; 1 (tick 130).
+  F1.33: 502; 449; 179; 99; 1; 1 (tick 176).
+  F1.34: 157; 119; 45; 22; 1; 1 (tick 68).
+  F1.35: 358; 311; 103; 44; 3; 1 (tick 98).
+  F1.45: 85; 43; 30; 22; 5; 1 (tick 12).
+- (4) MY STILLS, both in F1.33: at tick 21 (items 245, 249)
+  jaw 0.9221, hold 1; at tick 161 (item 252) jaw
+  0.9839, hold 1. So by this sum my stills stood within
+  0.08 and 0.02 of the whole jaw (my subtraction), at the
+  whole hold: they are stills of the limit's face of item
+  254 (1) nearly whole, on the rough tier.
+MY SLIP, said first in the mail: item 254 and my mail 1 of
+12:21 PM say "three moments" and "three stills". By the
+files it is TWO moments and SIX stills, and only TWO of the
+six (item 252's) are at the seat's own view. Those words of
+item 254 are taken back; no number of it changes.
+THE FORECAST: SA1 HELD (exit 0; 0.5 s; 9 read; none a
+breath). SA2 HELD (1 tick in each of the 9). SA3 MISSED:
+F1.45 reads 25.9 in 100 (22 of 85); the other 8 read
+2.0 to 19.7. SA4 HELD (8 of the 9 over half; D1.r02
+reads 36 of 77). SA5 HELD (the jaw at tick 161 under
+0.99 by 0.0061, my subtraction). SA6 HELD. One miss.
+MY HOLDING, not a measure: the limit's face is a face the
+page lays for about a seventh of his sound laughs' ticks,
+and I have looked at it nearly whole in six stills at two
+ticks, rough tier (by the files' names, listed in this step:
+tick 21, two at 16 degrees; tick 161, two at the seat's own
+view and two at 16 degrees); I named no harm at the mouth or
+eyes there. I did NOT look for a fault
+of shading by any measure, and his reader's 28.0 and 32.77
+are not turned by this.
+NOT READ BY THIS SUM: the row's end tick on the page; which
+ticks the face is stepped at (faces.stepHz); the tells, the
+temper and rest laid on top; the film tier; motion; the 10
+silent rows and the 2 with a wordless start; what a player
+sees. Nothing fitted, offered or laid; no set picked.
+Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

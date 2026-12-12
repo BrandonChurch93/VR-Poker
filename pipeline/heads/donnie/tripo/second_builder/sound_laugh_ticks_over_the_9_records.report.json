@@ -1,0 +1,365 @@
+{
+ "what": "B7148 (3): jaw and hold by the join's own laughSoundAt at every tick (60 a second) of the 9 sound records; a sum; no face laid, no night read, no page",
+ "tree": "/tmp/w/j3",
+ "tickHz": 60,
+ "tailSeconds": 0.55,
+ "rows": [
+  {
+   "id": "B6.r01",
+   "sha": {
+    "opus": "d39ce12a",
+    "mp3": "d39ce12a"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 1.62,
+   "bursts": 3,
+   "firstBurstStart": 0.18,
+   "lastBurstEnd": 1.1,
+   "level30": 49,
+   "lastTick": 99,
+   "counts": {
+    "ticks": 100,
+    "holdOver0": 88,
+    "hold999": 51,
+    "jawOver0": 38,
+    "jaw55": 29,
+    "jaw80": 10,
+    "jaw90": 2,
+    "jaw99": 1,
+    "jaw1": 1,
+    "jaw90hold999": 2,
+    "jaw99hold999": 1,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 20,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    20
+   ]
+  },
+  {
+   "id": "C10.r01",
+   "sha": {
+    "opus": "4201cdf2",
+    "mp3": "4201cdf2"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 2.24,
+   "bursts": 1,
+   "firstBurstStart": 0.14,
+   "lastBurstEnd": 2.11,
+   "level30": 67,
+   "lastTick": 159,
+   "counts": {
+    "ticks": 160,
+    "holdOver0": 151,
+    "hold999": 114,
+    "jawOver0": 120,
+    "jaw55": 116,
+    "jaw80": 40,
+    "jaw90": 22,
+    "jaw99": 1,
+    "jaw1": 1,
+    "jaw90hold999": 22,
+    "jaw99hold999": 1,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 54,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    54
+   ]
+  },
+  {
+   "id": "D1.r02",
+   "sha": {
+    "opus": "6f20df3f",
+    "mp3": "6f20df3f"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 0.88,
+   "bursts": 1,
+   "firstBurstStart": 0.04,
+   "lastBurstEnd": 0.72,
+   "level30": 26,
+   "lastTick": 76,
+   "counts": {
+    "ticks": 77,
+    "holdOver0": 74,
+    "hold999": 36,
+    "jawOver0": 42,
+    "jaw55": 39,
+    "jaw80": 11,
+    "jaw90": 6,
+    "jaw99": 3,
+    "jaw1": 1,
+    "jaw90hold999": 6,
+    "jaw99hold999": 3,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 20,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    20
+   ]
+  },
+  {
+   "id": "F1.31",
+   "sha": {
+    "opus": "b53a5615",
+    "mp3": "b53a5615"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 2.07,
+   "bursts": 1,
+   "firstBurstStart": 0.13,
+   "lastBurstEnd": 1.92,
+   "level30": 62,
+   "lastTick": 148,
+   "counts": {
+    "ticks": 149,
+    "holdOver0": 141,
+    "hold999": 103,
+    "jawOver0": 109,
+    "jaw55": 105,
+    "jaw80": 31,
+    "jaw90": 13,
+    "jaw99": 2,
+    "jaw1": 1,
+    "jaw90hold999": 13,
+    "jaw99hold999": 2,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 24,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    24
+   ]
+  },
+  {
+   "id": "F1.32",
+   "sha": {
+    "opus": "5309e5cb",
+    "mp3": "5309e5cb"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 6.48,
+   "bursts": 4,
+   "firstBurstStart": 0.09,
+   "lastBurstEnd": 6.07,
+   "level30": 194,
+   "lastTick": 397,
+   "counts": {
+    "ticks": 398,
+    "holdOver0": 392,
+    "hold999": 354,
+    "jawOver0": 319,
+    "jaw55": 304,
+    "jaw80": 151,
+    "jaw90": 58,
+    "jaw99": 1,
+    "jaw1": 1,
+    "jaw90hold999": 58,
+    "jaw99hold999": 1,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 130,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    130
+   ]
+  },
+  {
+   "id": "F1.33",
+   "sha": {
+    "opus": "94cf4560",
+    "mp3": "94cf4560"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 7.93,
+   "bursts": 2,
+   "firstBurstStart": 0.24,
+   "lastBurstEnd": 7.8,
+   "level30": 238,
+   "lastTick": 501,
+   "counts": {
+    "ticks": 502,
+    "holdOver0": 486,
+    "hold999": 449,
+    "jawOver0": 446,
+    "jaw55": 437,
+    "jaw80": 179,
+    "jaw90": 99,
+    "jaw99": 1,
+    "jaw1": 1,
+    "jaw90hold999": 99,
+    "jaw99hold999": 1,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 176,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    176
+   ],
+   "atMyStills": [
+    {
+     "tick": 21,
+     "seconds": 0.35,
+     "jaw": 0.9221,
+     "hold": 1,
+     "level": 0.8268,
+     "db": -13.25
+    },
+    {
+     "tick": 161,
+     "seconds": 2.6833,
+     "jaw": 0.9839,
+     "hold": 1,
+     "level": 0.9643,
+     "db": -9.4
+    }
+   ]
+  },
+  {
+   "id": "F1.34",
+   "sha": {
+    "opus": "e17597b1",
+    "mp3": "e17597b1"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 2.18,
+   "bursts": 1,
+   "firstBurstStart": 0.02,
+   "lastBurstEnd": 2.06,
+   "level30": 65,
+   "lastTick": 156,
+   "counts": {
+    "ticks": 157,
+    "holdOver0": 155,
+    "hold999": 119,
+    "jawOver0": 124,
+    "jaw55": 120,
+    "jaw80": 45,
+    "jaw90": 22,
+    "jaw99": 1,
+    "jaw1": 1,
+    "jaw90hold999": 22,
+    "jaw99hold999": 1,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 68,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    68
+   ]
+  },
+  {
+   "id": "F1.35",
+   "sha": {
+    "opus": "0a698802",
+    "mp3": "0a698802"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 5.68,
+   "bursts": 5,
+   "firstBurstStart": 0.14,
+   "lastBurstEnd": 5.4,
+   "level30": 170,
+   "lastTick": 357,
+   "counts": {
+    "ticks": 358,
+    "holdOver0": 348,
+    "hold999": 311,
+    "jawOver0": 267,
+    "jaw55": 248,
+    "jaw80": 103,
+    "jaw90": 44,
+    "jaw99": 3,
+    "jaw1": 1,
+    "jaw90hold999": 44,
+    "jaw99hold999": 3,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 98,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    98
+   ]
+  },
+  {
+   "id": "F1.45",
+   "sha": {
+    "opus": "0269861a",
+    "mp3": "0269861a"
+   },
+   "breathById": false,
+   "breathByText": false,
+   "read": true,
+   "seconds": 1.11,
+   "bursts": 1,
+   "firstBurstStart": 0.08,
+   "lastBurstEnd": 0.86,
+   "level30": 33,
+   "lastTick": 84,
+   "counts": {
+    "ticks": 85,
+    "holdOver0": 80,
+    "hold999": 43,
+    "jawOver0": 49,
+    "jaw55": 44,
+    "jaw80": 30,
+    "jaw90": 22,
+    "jaw99": 5,
+    "jaw1": 1,
+    "jaw90hold999": 19,
+    "jaw99hold999": 5,
+    "jaw1hold1": 1
+   },
+   "maxJaw": 1,
+   "maxJawTick": 12,
+   "holdAtMaxJaw": 1,
+   "jaw1Ticks": [
+    12
+   ]
+  }
+ ],
+ "all": {
+  "ticks": 1986,
+  "holdOver0": 1915,
+  "hold999": 1580,
+  "jawOver0": 1514,
+  "jaw55": 1442,
+  "jaw80": 600,
+  "jaw90": 288,
+  "jaw99": 18,
+  "jaw1": 9,
+  "jaw90hold999": 285,
+  "jaw99hold999": 18,
+  "jaw1hold1": 9
+ },
+ "seconds": 0.015
+}
