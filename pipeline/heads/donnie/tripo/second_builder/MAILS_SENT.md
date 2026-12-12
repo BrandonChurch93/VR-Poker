@@ -337,3 +337,14 @@ b6437/b6704_the_trials_own...json: on triangles 0.5 mm and over, the trial's own
 Next: the smile rows by weight, by file. Mail 8:44 PM.
 
 SENT 8:18 PM MT Dec 11 (the words above, 145 by wc -w).
+
+## Mail of 8:41 PM MT Dec 11 (149 words; NOT YET SENT)
+
+Clock 8:41 PM MT. Disk / 3056 MB. Tip 3874e5d5d. No head file changed; nothing made or offered.
+MISSES: forecasts fallen 101 of 409; 4 not judged. New: SW1, SW2, SW3, SV3. Wrong word 64: I wrote the smile row carries the trial's own "laid at part weight", an unread cause; wrong.
+Found, read against his records (none names the scratch), files in b6437/:
+b6704_the_smile_pair_alone...json: the smile pair alone, every weight the files hold: 0 further off on full triangles.
+b6704_the_five_row_shapes_alone...json: the five row shapes alone: 125 further-off point-frames; with the 14 visemes (..._and_the_visemes...json.gz) 141,452 of 147,399.
+b6704_by_viseme...json: smile on with a viseme on holds 140,910. No viseme carries a row.
+b6704_off_by_point_with_the_smile...json, arithmetic alone: those four rows left out, frames with 15+ further off 37, from 4,494; the scratch's gain over 10 falls from 1,416,013 to 414,308.
+Next: one table of these reads from my records. Mail 9:07 PM.
