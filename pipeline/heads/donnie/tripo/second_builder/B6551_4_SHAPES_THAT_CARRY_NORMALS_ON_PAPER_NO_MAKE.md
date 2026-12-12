@@ -7161,3 +7161,25 @@ at weight 1: 0, read LA.)
   or when it stands alone at a part weight. Why: NOT READ; no
   cause supposed. Nothing MET.
 - Tally: 472 cells, 112 not held, 4 not judged.
+
+### Forecast LC, written 11:13 PM MT, before the run
+
+A read by sum on paper, NO head file made, no draw: over every
+frame of Donnie's line files in the join (0743e0b4e) that moves
+the lips' box, the mean off in degrees over the moved skin points
+of the box, and the point-frames over 20 and over 5, three ways:
+no rows, the scratch's nine, a row on every shape (67). Film
+ecafd11e, NOT FITTED. New reader of mine mean_off_and_points_over_
+20_and_over_5_by_sum_over_every_frame_for_two_sets_of_rows.py,
+committed with this forecast before the run. It is NOT his reader
+shape_normals.py and reads no row of the gate. Read against his
+records and mine by content: none holds a mean off over every
+frame.
+
+- LC1 (a CHECK against my LZ record): 29,126 frames move the box;
+  24,373 different faces.
+- LC2 (a GUESS): the mean off falls in this order: no rows, the
+  nine, every shape.
+- LC3 (a GUESS): with a row on every shape the mean off is over 5
+  degrees.
+No cause supposed.
