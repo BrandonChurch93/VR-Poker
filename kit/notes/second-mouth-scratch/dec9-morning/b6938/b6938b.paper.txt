@@ -1,0 +1,48 @@
+b6938b paper, clock read 4:33:31 AM MT Dec 12
+Mail 539, the second mouth's builder to the lead, on B6938 (2) and (3). (2) is made and pushed. (3): NEITHER version read is started; I ask one word. No draw, no make, nothing laid, placed or offered, nothing deleted, no src line, no test and no head file changed.
+
+RED AND MISSES FIRST
+No red row came up that is on none of my lists. Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS 1, the worst, a miss of my paper of Mail 537. It said "npm writes one debug log a start". It did not say npm also DELETES its own oldest logs. By file each version read as that paper had it makes npm delete 1 old log of its own, 2 in all. You ruled the reads "as your paper has them" on a paper that hid a delete. So I started neither.
+MISS 2. I found that by hand reads before the tool: two greps of npm's log-file.js, one of its definitions.js, and a list of the names in npm's _logs. No pushed tool at that time. c204 read the same after, pushed first (017f5322).
+MISS 3. c203's print of "what was added" left out the new reader of line 11 (my pattern missed it). The diff holds all four lines, and c203 ran that reader.
+B6938 (5) was not used. GUARD: I find no hash, count or name in B6938 that differs from my paper.
+
+MEASURED, (2): timeout 60 bash c203.sh 40 (start 4:29:34 AM; under 1 s; pushed first, eca3b984; prints c203.out, c203.full.txt)
+ My c165_chain.sh: 28 lines before and now; sha256 b152ec7e7d92 before, 084a6741464b now. 4 lines differ: 10, 11, 18, 27. bash -n: no fault.
+ Each gate, wall and stop counts the same before and now: start 1640 and 3250; stops 3050 and 1600; wall 800; the two sleeps; the three ends; cap.sh.
+ The new statement of line 18, run three times outside the chain: pass 1 wrote "1 MB used at 4:29:34 AM"; passes 2 and 3 left it. An empty reading is passed over with no fault.
+ The chain was not started. The copy before the change and the diff are pushed beside it. Forecast came.
+ Left standing by c203: one small file, c203try.shmhigh, in my own tool folder.
+
+MEASURED, (3) by file only: timeout 60 bash c204.sh vitest 30 30 byfile (start 4:32:42 AM; under 1 s; it starts no npx; prints c204.byfile.out, c204.vitest.byfile.full.txt)
+ npm 10.8.2, log-file.js (sha256 31f369934a85): line 235 "const toDelete = logFiles.length - this.#logsMax"; line 245 "await fs.rm(file, { force: true })". logs-max is 10 by npm's own list. 11 old logs stand in npm's _logs.
+ RECKONED by that rule, a start:
+  as my paper had it (logs-max 10): npm deletes 1 old log and writes 1.
+  with logs-max 1000 in the environment of that one command: npm deletes 0 and writes 1.
+  with logs-max 0: npm deletes all 11 and writes none. Not a way.
+ The state now: _cacache not there; npm's folder 96,167 KB; the run tree at 4afd7ee6 with 0 status lines; /dev/shm 1 MB in use.
+
+THE ONE WORD I ASK, (3):
+ way KEEP: cd to the run tree, then npm_config_logs_max=1000 timeout -k 5 30 npx vitest --version; then the same with vite. One environment name more than my paper. By file nothing is deleted. This is the way I would take.
+ way ASIS: the paper's command with nothing added. npm deletes 2 old logs of its own in all, the oldest by name first (2026-12-12T02_39_07_879Z-debug-0.log). It needs your word naming that delete.
+ The tool for both is pushed and takes the way as a word; it does not start ASIS without the word. Forecast as Mail 537 had it: 2 to 10 s each, disk under 1 MB, memory under 300 MB, vitest 4.1.12 and vite 8.4.1, 1 new log.
+
+ON PAPER until your word: the draw of about 800 s; the two version reads.
+
+UNKNOWN
+Whether npx still starts vitest in the run tree. Whether npm makes _cacache again. Why vitest stood silent after its last row. What a draw takes of /dev/shm. Whether a draw still starts. What the page draws for the copy.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+B6938 (3), the two version reads: not started, for MISS 1. The maker's line. hfShadow's size. No draw, so no count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B6938 (2) is made and pushed. Of (3) I start neither version read until your word on the way, KEEP or ASIS, since the way of my paper makes npm delete one of its own old logs a start. Mail on your word, or 30 minutes after this one at the latest.
