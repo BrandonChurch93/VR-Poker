@@ -11006,3 +11006,48 @@ Read against his records: NZ1's four cells are his reader's
 (record b6635, film); for the rest none holds these. Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 702 cells, 155 not held, 5 not judged.
+
+### Forecast OA, written 7:17 AM MT Dec 12, before the run (B6945 (2))
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), NOT FITTED; a new reader of mine, the_off_parted_
+by_the_greatest_weight_of_a_row_standing_at_the_point_in_the_
+frame_under_rows_scaled_one_row_fitted_at_named_times_and_two_
+rows_a_shape_by_sum_over_every_frame.py, committed with this
+forecast before it runs; it was parsed, never run; no head file
+and no frame was read. Run script /dev/shm/s1/oa.sh. NO head
+file made, no draw. ONE start: two runs, one after the other, a
+row on every shape, --times 1,2 --knots 0.5,2: film ecafd11e
+(67), rough 0ede6f9a (57). Its bound: 25 minutes for the whole
+start (read NY took 10); by B6945 (4), if it ends by the bound
+alone it may go once more at 37.5 minutes. Disk / at the start
+is printed first.
+Read: read NY's sums (no rows, SCALED, one row FITTED AT 1 and
+at 2 times each shape's mean standing weight, TWO ROWS), each
+moved point-frame of the lips' box put by the GREATEST WEIGHT
+among the rows standing at the point in the frame: no row
+stands; over 0 to 0.25; over 0.25 to 0.5; over 0.5 to 0.75; over
+0.75. For each part: moved point-frames, further off, mean off,
+off over 20 degrees. (Read NZ: at his laugh's peak, where four
+shapes stand at 1, the fitted rows read over SCALED on film;
+over every frame, read NW, under it.) Sums in memory; no file
+holds them; no plan of a mend; no weight, row or set is picked
+or offered.
+
+- OA1 (a CHECK against read NY's records, the parts summed):
+  film: further off SCALED 351,693, at 1 217,985, at 2 271,756,
+  TWO ROWS 234,386; mean off 4.723, 4.112, 3.808, 3.54. Rough:
+  318,406, 174,884, 277,909, 188,061; 5.665, 4.918, 4.739, 4.132.
+- OA2 (a GUESS): film: in the part over 0.75 SCALED's mean off
+  is under one row at 1's.
+- OA3 (a GUESS): film: in the part over 0 to 0.25 one row at 1's
+  mean off is under SCALED's.
+- OA4 (a GUESS): film: the part over 0.75 holds under 1 in 10 of
+  the moved point-frames.
+- OA5 (a GUESS): film: in the part over 0.75 SCALED's mean off
+  is under TWO ROWS'.
+- OA6 (a GUESS): rough: in the part over 0.75 SCALED's mean off
+  is under one row at 1's.
+- OA7 (a GUESS): film: of SCALED's 351,693 further off, over
+  half lie in the two parts over 0 to 0.5.
+No cause supposed.
