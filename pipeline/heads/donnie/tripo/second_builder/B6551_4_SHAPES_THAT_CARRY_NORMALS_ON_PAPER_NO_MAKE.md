@@ -2798,3 +2798,34 @@ copy under /dev/shm/s1/ (hash 13409779). Read-only. Forecast:
   equal on every mesh; the one thing that differs is the
   shapes' NORMAL on the draw head, rows only the scratch file
   has.
+
+## The scratch file against ecafd11e by his reader: the read (5:42 PM MT). GD1, GD2, GD3 held. Wrong word 51, mine, on the scratch branch
+
+His reader glb_rows_diff.py not changed (in his records);
+forecast at e9646b927 before the run; record b6437/b6632_his_
+reader_glb_rows_diff_film_ecafd11e_against_scratch_film_
+13409779.json. Read-only.
+- GD1 held: it ran to its end.
+- GD2 held: the 4 pictures inside are equal by bytes and sha256
+  (67,309; 474,638; 469,482; 1,289,411 B); the 5 materials
+  equal; nodesEqual true; skinsEqual true.
+- GD3 held: on all 7 draws (eyeball_L, eyeball_R, gums, hair,
+  head, teeth_lower, teeth_upper) every point row and the
+  indices are equal, COLOR_0 among them; every shape's POSITION
+  equal; what differs is 67 entries, all on the draw head, all
+  a shape's NORMAL, all "only in b" (the scratch file).
+So the paint of the scratch file is Brandon's paint as in
+ecafd11e, now by a read.
+WRONG WORD 51, mine, in WHAT_THIS_IS.md on the scratch branch
+at 7fd82c7c9, a note another builder may read:
+- it says "NOT FITTED: no mouth's inside is in it". Wrong. The
+  scratch file, as ecafd11e, holds the head's own draws gums,
+  teeth_lower and teeth_upper. What is true: the JOIN'S mouth
+  piece is not fitted into it.
+- it says the paint is the same, "read back by the writer". The
+  writer did not read the pictures. True now by his reader, as
+  above.
+The mend: one more commit on top of 7fd82c7c9 on that branch
+(no forced push; 7fd82c7c9 stays), changing the note alone; the
+glb is the same blob.
+Forecasts in all: 248 cells, 67 not held, 2 not judged.
