@@ -1,0 +1,54 @@
+#!/usr/bin/env python3
+# B7161 (1): reads the ZZP G lines of the probe zz_tipnot with its longer window (a given-up card read on every
+# tick until REST ticks after its path is off it) from every way file of a stem.
+# usage: python3 b7161.1.given.py.txt <stem>      (files <stem>.donnie.<dir>.S<tick>.out.txt)
+import glob, re, statistics, sys
+stem = sys.argv[1]
+G = re.compile(r'^ZZP G (\d+) (\S+) seat (\S+) where (\S+) fanSeat (\S+) path (on|off) ends (\S+) toHold (\S+) turn (\S+) degrees')
+files = sorted(glob.glob(stem + '.donnie.*.S*.out.txt'))
+rows = []      # (turn, tick, card, way, path, k, toHold, fanSeat)
+none = notdrawn = caps = 0
+closed = []    # (k, way)
+rest = []      # (k of the first tick with the path off after the last tick with it on, way, card)
+unrested = []
+for f in files:
+    S = int(re.search(r'\.S(\d+)\.out\.txt$', f).group(1))
+    way = f.split('.donnie.')[1].replace('.out.txt', '')
+    on, off = {}, {}
+    for l in open(f):
+        if not l.startswith('ZZP G '): continue
+        if ' NOT DRAWN' in l: notdrawn += 1; continue
+        if ' CAP:' in l: caps += 1; continue
+        m = re.match(r'^ZZP G (\d+) CLOSED.* S\+(-?\d+)', l)
+        if m: closed.append((int(m.group(2)), way)); continue
+        m = G.match(l)
+        if not m: print('NOT PARSED: ' + l.strip()[:120]); continue
+        T, card, seat, where, fan, path, ends, toh, turn = m.groups()
+        T = int(T)
+        (on if path == 'on' else off).setdefault(card, []).append(T)
+        if turn == 'none': none += 1; continue
+        rows.append((float(turn), T, card, way, path, T - S, float(toh), fan))
+    for card, ts in on.items():
+        after = [t for t in off.get(card, []) if t > max(ts)]
+        if after: rest.append((min(after) - S, way, card))
+        else: unrested.append((way, card))
+def say(name, sel):
+    if not sel: print(f'{name}: 0 lines'); return
+    top = max(sel)
+    print(f'{name}: {len(sel)} lines; over 30 degrees {sum(1 for r in sel if r[0] > 30)}; over 26 {sum(1 for r in sel if r[0] > 26)}; over 25.5 {sum(1 for r in sel if r[0] > 25.5)}; '
+          f'the most {top[0]:.3f} at tick {top[1]}, {top[2]}, way {top[3]}, S+{top[5]}, path {top[4]}, {top[6]:.1f} mm from his hold')
+print(f'way files {len(files)}; G lines {len(rows) + none} (turn not read: {none}); given-up cards (way and card) {len(rest) + len(unrested)}; fanSeat not Donnie: {sum(1 for r in rows if r[7] != "Donnie")} lines')
+say('THE WHOLE PATH (every line)', rows)
+print('  the five most: ' + '; '.join(f'{r[0]:.3f} tick {r[1]} {r[2]} S+{r[5]} path {r[4]}' for r in sorted(rows, reverse=True)[:5]))
+say('to S+13 (the window of B7150)', [r for r in rows if r[5] <= 13])
+say('after S+13 (new)', [r for r in rows if r[5] > 13])
+say('with the path off (the tick it goes off and the two after)', [r for r in rows if r[4] == 'off'])
+ks = sorted(r[0] for r in rest)
+if ks:
+    last = max(rest)
+    print(f'AT REST (the first tick with the path off, after S): cards {len(ks)}; the least S+{ks[0]}, the middle S+{statistics.median(ks):g}, the last S+{last[0]} (way {last[1]}, {last[2]})')
+print(f'cards not read to rest: {len(unrested)}{(": " + "; ".join(f"{w} {c}" for w, c in unrested[:6])) if unrested else ""}; NOT DRAWN lines {notdrawn}; CAP lines {caps}')
+if closed: print(f'ways closed: {len(closed)} of {len(files)}; the last tick read at the most S+{max(closed)[0]} (way {max(closed)[1]}), at the least S+{min(closed)[0]}')
+by = {}
+for r in rows: by.setdefault(r[5], []).append(r[0])
+print('the most by tick after S: ' + '; '.join(f'{k}: {max(v):.3f}' for k, v in sorted(by.items())))

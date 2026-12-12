@@ -323,12 +323,48 @@ describe("zz tip ways", () => {
       type Win = Way & { first: number; last: number; lines: string[]; before: Map<string, THREE.Vector3>; holdBefore: THREE.Vector3 | null; nearBefore: string; sum1: string[]; sum1any: string[]; sum2: string[]; most1: { mm: number; at: number; what: string }; most2: { mm: number; at: number; what: string } };
       const wins: Win[] = ways.map((w) => ({ ...w, first: w.S - 7, last: w.S + 13, lines: [], before: new Map(), holdBefore: null, nearBefore: "", sum1: [], sum1any: [], sum2: [], most1: { mm: 0, at: 0, what: "none" }, most2: { mm: 0, at: 0, what: "none" } }));
       const lastOfAll = Math.max(0, ...wins.map((w) => w.last));
+      // B7161 (1): a given-up card (it was his, is not his now, is on a path) is read at any distance, on every tick
+      // from the window's first to REST ticks after its path is off it: its whole turn in the tick. A way stays
+      // open after its last tick (S + 13) for these lines alone, until every such card is at rest or CAP ticks are
+      // gone. After S + 13 no new card is taken in. The other lines are read on S - 7 to S + 13 as before.
+      const REST = 3;
+      const CAP = 240;
+      const tailOf = new Set<Win>();
+      const givenOf = new Map<Win, Map<string, number>>();
+      const gTurn = new Map<string, THREE.Quaternion>();
+      const gRead = (w: Win, T: number, all: Card[], hold: THREE.Vector3, L: string[]): void => {
+        const g = givenOf.get(w) ?? new Map<string, number>();
+        givenOf.set(w, g);
+        const seen = new Set<string>();
+        for (const c of all) {
+          const t = thing(c.id);
+          const on = t?.data?.seat !== w.man && !!t?.data?.path && t?.where !== "away" && (seatHist.get(String(c.id)) ?? []).some(([, v]) => v.startsWith(`${w.man}|`));
+          const r = g.get(c.id);
+          if (on && (T <= w.last || (r !== undefined && r < REST))) g.set(c.id, 0);
+          else if (r === undefined || r >= REST) continue;
+          else g.set(c.id, r + 1);
+          seen.add(c.id);
+          const qb = gTurn.get(`${w.S}|${c.id}`) ?? turnBefore.get(`${w.man} ${w.dir}|${c.id}`);
+          const d = t?.data ?? {};
+          L.push(`ZZP G ${T} ${c.id} seat ${String(d.seat || "-")} where ${String(t?.where)} fanSeat ${String(d.fanSeat ?? "-")} path ${on ? "on" : "off"} ends ${Number(d.pathT0) + Number(d.pathFly) + Number(d.pathSlide)} toHold ${f1(c.p.distanceTo(hold) * 1000)} turn ${qb ? f3((qb.angleTo(turnOf(c)) * 180) / Math.PI) : "none"} degrees`);
+        }
+        for (const [id, r] of g) if (r < REST && !seen.has(id)) { g.set(id, REST); L.push(`ZZP G ${T} ${id} NOT DRAWN, read no further`); }
+        for (const c of all) gTurn.set(`${w.S}|${c.id}`, turnOf(c));
+        if (T < w.last) return;
+        const still = [...g].filter(([, r]) => r < REST).map(([id]) => id);
+        if (still.length && T < w.last + CAP) tailOf.add(w);
+        else {
+          if (still.length) L.push(`ZZP G ${T} CAP: read no further; not at rest: ${still.join(" ")}`);
+          if (tailOf.has(w) || T === w.last) L.push(`ZZP G ${T} CLOSED: the last tick read for the given-up cards, S+${T - w.S}`);
+          tailOf.delete(w);
+        }
+      };
       const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
       const world = night.engine.world as World;
       const thing = (id: string): any => (world.things.list as any[]).find((t) => t && t.id === id);
       let drawnTicks = 0;
       const seatHist = new Map<string, [number, string][]>();
-      while (world.tick < lastOfAll && !(world as any).game.over) {
+      while ((world.tick < lastOfAll || tailOf.size > 0) && !(world as any).game.over) {
         night.engine.step(1);
         const T = world.tick;
         // B7043 (2): every card's seat and where, each change kept with its tick, from the night's first tick.
@@ -338,7 +374,7 @@ describe("zz tip ways", () => {
           const hl = seatHist.get(String(t.id)) ?? [];
           if (!hl.length || hl[hl.length - 1]![1] !== now) { hl.push([T, now]); seatHist.set(String(t.id), hl); }
         }
-        const open = wins.filter((w) => T >= w.first - 63 && T <= w.last);
+        const open = wins.filter((w) => T >= w.first - 63 && (T <= w.last || tailOf.has(w)));
         if (!open.length) continue;
         scene.draw(world, SEEDN);
         drawnTicks += 1;
@@ -355,6 +391,7 @@ describe("zz tip ways", () => {
             w.holdBefore = hold;
             continue;
           }
+          if (T > w.last) { gRead(w, T, all, hold, L); continue; }
           if (T === w.first) L.push(`ZZP HEAD seed ${SEEDN}, ${read.timed}; ${w.man}, a way ${w.dir} of the night (S ${w.S}): the world's share of ${w.card} goes ${f3(w.from)} to ${f3(w.to)} on tick ${w.S}; drawn from tick ${w.first - 63} to ${w.last}, read from ${w.first}; mm; the seat's eye ${EYE.toArray().join(" ")} m; a card's box ${size.map((s) => f3(s * 1000)).join(" x ")} mm, thin axis ${thin}; cards within ${NEAR_M * 1000} mm of ${w.man}'s left hold are read`);
           if (!h.chosen) {
             h.chosen = true;
@@ -380,8 +417,7 @@ describe("zz tip ways", () => {
             const hl = (seatHist.get(String(c.id)) ?? []).slice(-3).map(([k, v]) => `${k} ${v}`).join(" > ");
             L.push(`ZZP O ${T} ${c.id} seat ${String(t?.data?.seat ?? "-")} where ${String(t?.where)} heldBy ${String(t?.heldBy)} at ${c.p.toArray().map((x) => f1(x * 1000)).join(" ")} axis ${ax.toArray().map((x) => f3(x)).join(" ")} toHold ${f1(c.p.distanceTo(hold) * 1000)}; changes: ${hl || "none"}`);
           }
-          // B7150 (3): a card that was his, is not his now and is on a path, at any distance: its whole turn in this tick.
-          for (const c of all) { const t = thing(c.id); const qb = turnBefore.get(`${w.man} ${w.dir}|${c.id}`); if (t?.data?.seat !== w.man && t?.data?.path && t?.where !== "away" && (seatHist.get(String(c.id)) ?? []).some(([, v]) => v.startsWith(`${w.man}|`))) L.push(`ZZP G ${T} ${c.id} seat ${String(t?.data?.seat || "-")} where ${String(t?.where)} fanSeat ${String(t?.data?.fanSeat ?? "-")} toHold ${f1(c.p.distanceTo(hold) * 1000)} turn ${qb ? f3((qb.angleTo(turnOf(c)) * 180) / Math.PI) : "none"} degrees`); }
+          gRead(w, T, all, hold, L);
           for (const c of all) {
             const t = thing(c.id);
             if (t?.data?.seat !== w.man) continue;

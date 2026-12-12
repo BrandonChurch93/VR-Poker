@@ -1,0 +1,63 @@
+B7161 (1): FORECAST, PUSHED BEFORE ANY START
+The table's second builder, 12:41 PM MT, Dec 12, 2026 (clock read).
+Every number is a forecast, mine. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+WHAT. The probe zz_tipnot with its window made longer for the
+given-up cards (zz_tipnot.test.ts.txt here, sha256
+a6f2a0ba8ebfa632069c0cb70b800bbd
+57b0efc3386e72dccfff9bd9bfe8d03f;
+diff to the probe of B7150: 44 lines in or out). On (a4)
+0ec9a052cfa8781588d80ef19f9977a3d106770c, scratch, not offered.
+Two starts, one at a time, seed 2 then seed 3, no retry (runner
+b7161.sh.txt, reader b7161.1.given.py.txt):
+ bash /tmp/b7161.sh 2     bound 135 s
+ bash /tmp/b7161.sh 3     bound 165 s
+ python3 b7161.1.given.py.txt <stem of the way files>
+
+THE WINDOW
+ The older lines: ticks S-7 to S+13 of each way, as before.
+ The G lines (a card that was Donnie's, is not his now and is
+ on a path, at any distance): from S-7 on EVERY tick until the
+ card's path is off it, and on that tick and the two after it
+ (so the turn on the tick it comes to rest is read). A way
+ stays open for these lines until each such card is so read,
+ or to S+253 at the most (S+13 and 240 ticks); a card not at
+ rest by then is named on a CAP line. No new card is taken in
+ after S+13. "At rest" here: the first tick on which the world
+ has no path on the card.
+
+THE BOUNDS. 135 s for seed 2 and 165 s for seed 3 (my forecast's
+upper end, 80 s and 110 s, and 55 s). A start cut by its bound
+is NOT REPORTED and nothing more is started.
+
+FORECAST, seed 2
+ EXIT 0, 1 passed. 50 to 80 s by the wall. Least available
+ 6,400 to 6,750 MB.
+ The older lines the same as on b7150.3 to the letter (diff
+ with the G lines left out: 0 of 45 files). NOT sure: more
+ ticks are drawn between the windows than before.
+ Given-up cards 29. To S+13 as on b7150.3: the most 29.181 at
+ tick 12149, card.15; over 30: 0; over 26: 6.
+ After S+13: the most 8.846 a tick; over 26: 0; over 30: 0.
+ With the path off (the tick it goes off and two after): the
+ most under 9. NOT sure of either: the tick a card comes to
+ rest is not read by any print of mine.
+ So over the whole path: the most 29.181, 0 over 30, 6 over 26.
+ The last card at rest: S+25 to S+70, NOT sure. Cards not read
+ to rest 0; CAP lines 0; NOT DRAWN lines 0, NOT sure.
+
+FORECAST, seed 3
+ EXIT 0, 1 passed. 68 to 110 s. Least available 6,400 to 6,750.
+ The older lines the same as on b7150.3 (0 of 63 files).
+ Given-up cards 42. To S+13: the most 28.676 at tick 43491,
+ card.39; over 30: 0; over 26: 10. After S+13: the most 8.846;
+ 0 over 26. Over the whole path: the most 28.676, 0 over 30, 10
+ over 26. The last card at rest: S+25 to S+70, NOT sure.
+
+By B7161 (1) a line that falls is written down and the second
+start goes on; I stop only if a start does not exit 0, runs past
+its bound or a gate is met (no start under 1,640 MB in the
+available column or 2,000 MB free on /; stopped under 1,600).
+No bar set; nothing called MET or NOT MET by me; no test of
+record written, changed, reworded or copied; no limit moved.
