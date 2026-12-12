@@ -3225,3 +3225,31 @@ So the walk speaks where the hole is known (the logs' lines),
 and with the logs left out it has no word: nothing that a name
 or a tree holds is missing. The logs' lines stay as they are.
 Forecasts in all: 272 cells, 69 not held, 2 not judged.
+
+## Which points the rows leave further off, point by point: FORECAST (6:01 PM MT)
+
+A thing his records hold that this paper has not said: in the
+lips' box at F1.33's peak the LARGEST off reads 110.6 degrees
+on ecafd11e and 119.2 on the scratch 13409779 (his reader's two
+records b6437/b6609_his_reader_shape_normals_at_f133_peak_on_
+film_ecafd11e.json and b6437/b6609_scratch_film_13409779_his_
+reader_shape_normals_at_f133_peak.json; the minus-x end's
+record holds the 119.2 too). So one point or more is further
+off WITH the rows than with none. His reader says counts, not
+which points. A new reader of my own, read-only, off_by_point_
+on_two_files_with_his_arithmetic.py: his arithmetic (copied)
+on both files, the two offs set beside each other point by
+point, in the box, outside it, and in the two ends' boxes
+(-40,-100,-20,-78 and 20,-100,40,-78, as the ends' records).
+Not a draw; no make; TIER film; both NOT FITTED. Forecast:
+- PW1: its self-check reads as his records: in the box 715 and
+  342 of 799 over 10 degrees, largest 110.6 and 119.2; all of
+  the head 4,144 and 3,771 of 9,650.
+- PW2: in the box, points further off on the scratch by over 1
+  degree: 20 to 120 of 799.
+- PW3: in the box, points over 10 degrees on the scratch and
+  not on ecafd11e: 1 to 30.
+- PW4: outside the box (8,851 points the face moves): none
+  differs by over a hundredth of a degree.
+- PW5: of the points further off by over 1 degree, more than
+  half lie in the two ends' boxes.
