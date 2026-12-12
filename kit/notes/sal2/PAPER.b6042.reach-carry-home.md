@@ -5226,6 +5226,233 @@ changes over 2.0 deg, trial 3:  4: +11.41 at +12, +6.77 at +16, +3.02 at +24, -3
 S1 (where the trial's fall is under 30.00 the standing fall is the same to 0.01): HELD on every such step
 
 
+## 64. B6758: NIGHTS 12, 7, 3 ON BOTH BUILDS; THE COMMITS BEHIND THE b707 ROW ON THREE TIPS; THE STEPS OVER 2.0 DEG THE THIRD TRIAL KEEPS, WORST FIRST, WITH A PROPOSAL (written 9:38 PM MT, Dec 11)
+
+A proposal for the lead's ruling, not a change. No src line, no page, no draw; nothing offered, joined, laid or mended.
+
+### 64.0 Misses first
+
+1. Forecast T3 FELL on night 12: the most lift reads 20.00 deg at +16 (I wrote "no more than 12.90"), the same on both builds, at a step where the
+   fall is 15.00: it is the look's own lift, at the lift's most, not the share's.
+2. 64.4's table is RECKONED from prints, not run; the plain sum it rests on is off by up to 0.4 deg a step (the rest column of 64.3).
+3. The standing build was never read by this tool on nights 11, 26, 13; so "twelve nights on both builds" cannot be said: nine.
+
+### 64.1 B6758 (1): are 14326588 and f2b398c5 ancestors of three tips (MEASURED 9:31 PM: git ls-remote origin; gh api repos/BrandonChurch93/VR-Poker/compare/<commit>...<tip>; no fetch)
+
+| tip | 143265887db45184ab68309a08434954254c4519 | f2b398c5916ff5d9764697de7266f2c4c2a666c9 |
+|---|---|---|
+| 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (agent/whole-game-upper and two more refs) | YES: status ahead, behind_by 0, ahead_by 159 | YES: status ahead, behind_by 0, ahead_by 49 |
+| main's top edb18c7ea60db3d4035d7b333b06f73ca11fc998 | NO: diverged, behind_by 3,506, merge base 209e4958 | NO: diverged, behind_by 3,616, merge base 209e4958 |
+| e3fcb0cf1f671ac58f877b76461af215d4df9ac7 (twentyone/scratch-w-b6589) | NO: diverged, behind_by 193, ahead_by 1, merge base ab14c7dc | NO: diverged, behind_by 303, ahead_by 1, merge base ab14c7dc |
+
+Six answers, each MEASURED. e3fcb0cf is one commit on ab14c7dc; so the old row of tests/scene.sal.b707-sip-look.test.ts stands on it.
+
+### 64.2 B6758 (2): nights 12, 7, 3 (MEASURED: BUILD=ff957454... TAG=trial3c NIGHTS="12 7 3" bash /dev/shm/b6262/b6647.l.sh, 9:32 to 9:33:48 PM; BUILD=d13ae142... TAG=standing, 9:33:48 to 9:35:01 PM; exit 0 six times; root 1,712 MB before each, low 1,698; python3 /dev/shm/b6758/cmp.py; forecast 32d6fc34 pushed first; prints/b6758/)
+
+| line | read | |
+|---|---|---|
+| T1 ticks 64,888, 72,516, 101,164; 23 steps; the lean's most 25.00 | the same | HELD |
+| T2 the trial's fall at most 30.00 | 30.00, 30.00, 30.00 | HELD |
+| T3 the most lift no more than 12.90 | 20.00 (night 12, +16), 5.00, 10.65 | FELL on night 12 |
+| T4 no change larger than 11.41 on the way in, 8.59 on the way back | +11.41 (night 3, +12); -3.58 (+88) | HELD |
+| T5 the hold at the touch 29.5 to 43.0 mm, at the let-go 31.5 to 33.4 mm | 30.1, 30.9, 35.9; 32.0, 31.6, 32.1 | HELD |
+| U1 the same fall to 0.01 where the trial's is under 30.00 | on every such step | HELD |
+| U2 standing over 30.00 where the trial is 30.00 with the face's pitch under 0 (5, 9, 5 steps); no more than 42.64 | over on all 19; the most 35.00 three times | HELD |
+| U3 at least as many steps over 2.0; none the trial has alone | 6, 3, 6 against 5, 1, 4 | HELD |
+| U4 ticks, lean, the hold at the touch and the let-go the same to 0.1 mm | the same | HELD |
+| U5 the standing most lift no more than the trial's | 20.00 / 20.00, 0.00 / 5.00, 10.65 / 10.65 | HELD |
+
+Steps over 2.0 deg, standing: night 12: +6.64 at +12, +5.15 at +20, +5.66 at +24, +7.69 at +28, -5.00 at +48, -3.58 at +88; night 7: +5.00 at +12,
+-5.00 at +48, -3.58 at +88; night 3: +11.41 at +12, +6.80 at +16, +3.02 at +24, +5.20 at +28, -5.00 at +48, -3.58 at +88. Trial 3: night 12: +6.64
+at +12, +5.15 at +20, +5.66 at +24, +4.19 at +28, -3.58 at +88; night 7: -3.58 at +88; night 3: +11.41 at +12, +6.80 at +16, +3.02 at +24, -3.58 at
++88. On the nine nights now read on both builds (14, 27, 16, 21, 28, 29, 12, 7, 3): the standing build has 49 steps over 2.0 (6, 2, 9, 6, 5, 6,
+6, 3, 6), the trial 31 (4, 0, 6, 4, 3, 4, 5, 1, 4). Nights 11, 26, 13: the trial 0; the standing build NOT READ by this tool. Row (i) is green on nights 3 and 7 alone; this read turns no row.
+
+### 64.3 B6758 (4): the 31 steps over 2.0 deg the third trial keeps, worst first (MEASURED from the unit prints: python3 /dev/shm/b6758/steps.py)
+
+The fall's change = the change of the trunk under the neck (what the lean brings to the neck) + the change of the face's pitch (the look's, and the
+share's where it acts) + a rest under 0.4 deg.
+
+| # | night | step | fall before to after | change | lean before to after | the trunk under the neck, change | the face's pitch before to after, change | rest |
+|---|---|---|---|---|---|---|---|---|
+| 1 | 3 | +12 | 6.14 to 17.55 | +11.41 | 1.25 to 17.22 | +15.59 | -5.11 to -9.67, -4.56 | +0.38 |
+| 2 | 29 | +12 | 6.17 to 17.58 | +11.41 | 1.30 to 17.27 | +15.59 | -5.12 to -9.69, -4.57 | +0.39 |
+| 3 | 28 | +12 | 6.05 to 17.42 | +11.37 | 1.10 to 17.05 | +15.57 | -5.05 to -9.63, -4.58 | +0.38 |
+| 4 | 21 | +12 | 7.22 to 18.58 | +11.36 | 1.06 to 16.99 | +15.60 | -3.84 to -8.41, -4.57 | +0.33 |
+| 5 | 14 | +52 | 28.83 to 20.24 | -8.59 | 17.87 to 10.60 | -7.60 | 0.14 to -0.84, -0.98 | -0.01 |
+| 6 | 16 | +48 | 29.68 to 21.31 | -8.37 | 25.00 to 17.29 | -8.08 | -6.51 to -6.80, -0.29 | -0.00 |
+| 7 | 21 | +16 | 18.58 to 25.51 | +6.93 | 16.99 to 25.00 | +7.70 | -8.41 to -9.49, -1.08 | +0.31 |
+| 8 | 28 | +16 | 17.42 to 24.35 | +6.93 | 17.05 to 25.00 | +7.64 | -9.63 to -10.65, -1.02 | +0.31 |
+| 9 | 3 | +16 | 17.55 to 24.35 | +6.80 | 17.22 to 25.00 | +7.48 | -9.67 to -10.65, -0.98 | +0.30 |
+| 10 | 29 | +16 | 17.58 to 24.35 | +6.77 | 17.27 to 25.00 | +7.43 | -9.69 to -10.65, -0.96 | +0.30 |
+| 11 | 12 | +12 | 7.01 to 13.65 | +6.64 | 1.36 to 17.30 | +15.94 | -4.35 to -13.65, -9.30 | +0.00 |
+| 12 | 16 | +52 | 21.31 to 14.88 | -6.43 | 17.29 to 10.28 | -7.34 | -6.80 to -5.87, +0.93 | -0.02 |
+| 13 | 12 | +24 | 20.15 to 25.81 | +5.66 | 25.00 to 25.00 | +0.00 | -14.85 to -9.19, +5.66 | +0.00 |
+| 14 | 12 | +20 | 15.00 to 20.15 | +5.15 | 25.00 to 25.00 | +0.00 | -20.00 to -14.85, +5.15 | -0.00 |
+| 15 | 14 | +56 | 20.24 to 15.27 | -4.97 | 10.60 to 8.02 | -2.84 | -0.84 to -2.96, -2.12 | -0.01 |
+| 16 | 14 | +64 | 11.79 to 7.41 | -4.38 | 6.02 to 1.05 | -5.01 | -4.28 to -3.64, +0.64 | -0.01 |
+| 17 | 12 | +28 | 25.81 to 30.00 | +4.19 | 25.00 to 25.00 | +0.00 | -9.19 to -5.00, +4.19 | +0.00 |
+| 18 | 29 | +88 | 28.71 to 25.07 | -3.64 | 0.00 to 0.00 | +0.00 | 18.71 to 15.07, -3.64 | +0.00 |
+| 19 | 21 | +88 | 28.73 to 25.15 | -3.58 | 0.00 to 0.00 | +0.00 | 18.73 to 15.15, -3.58 | -0.00 |
+| 20 | 12 | +88 | 28.73 to 25.15 | -3.58 | 0.00 to 0.00 | +0.00 | 18.73 to 15.15, -3.58 | -0.00 |
+| 21 | 7 | +88 | 28.73 to 25.15 | -3.58 | 0.00 to 0.00 | +0.00 | 18.73 to 15.15, -3.58 | -0.00 |
+| 22 | 3 | +88 | 28.73 to 25.15 | -3.58 | 0.00 to 0.00 | +0.00 | 18.73 to 15.15, -3.58 | -0.00 |
+| 23 | 14 | +60 | 15.27 to 11.79 | -3.48 | 8.02 to 6.02 | -2.16 | -2.96 to -4.28, -1.32 | +0.00 |
+| 24 | 16 | +56 | 14.88 to 11.41 | -3.47 | 10.28 to 7.88 | -2.66 | -5.87 to -6.68, -0.81 | -0.00 |
+| 25 | 29 | +24 | 25.92 to 28.94 | +3.02 | 25.00 to 25.00 | +0.02 | -9.08 to -6.06, +3.02 | -0.02 |
+| 26 | 28 | +24 | 25.92 to 28.94 | +3.02 | 25.00 to 25.00 | +0.02 | -9.08 to -6.06, +3.02 | -0.02 |
+| 27 | 3 | +24 | 25.92 to 28.94 | +3.02 | 25.00 to 25.00 | +0.02 | -9.08 to -6.06, +3.02 | -0.02 |
+| 28 | 21 | +24 | 27.22 to 30.00 | +2.78 | 25.00 to 25.00 | +0.02 | -7.78 to -5.00, +2.78 | -0.02 |
+| 29 | 16 | +64 | 9.12 to 6.45 | -2.67 | 5.70 to 0.29 | -5.46 | -6.63 to -3.84, +2.79 | +0.00 |
+| 30 | 16 | +60 | 11.41 to 9.12 | -2.29 | 7.88 to 5.70 | -2.33 | -6.68 to -6.63, +0.05 | -0.01 |
+| 31 | 16 | +84 | 8.89 to 6.77 | -2.12 | 0.00 to 0.00 | +0.00 | -1.11 to -3.23, -2.12 | -0.00 |
+
+By term, as the prints give it:
+- The lean (the trunk under the neck changes by more than 2.0 in the step): 20 steps: 1 to 12, 15, 16, 23, 24, 29, 30. The lean is keys.ts 119 to
+  122: need x armWeight; armWeight is smooth(age / KEYS_BLEND_TICKS 10), so 0.352, 0.896, 1 at +4, +8, +12; the need rises with the hold's place
+  on the way in and falls with it from +48. The lean's largest step 15.97 deg (night 3, +12), 7.71 back (night 16, +48).
+- The face's pitch alone, the lean at rest (the look's own): 11 steps: 13, 14, 17 (night 12, +20 to +28), 25 to 28 (+24 on nights 29, 28, 3, 21),
+  31 (night 16, +84) and 18 to 22 (+88 on nights 29, 21, 12, 7, 3: past the part's end, where no plan of the keys stands).
+- The share: 0 steps. It makes none; it ends two short at 30.00 (17: +4.19 where the standing build has +7.69; 28: +2.78 for +3.25).
+What stands under the lean's 20, by an older print (MEASURED, section 60, the first trial 072b96df, night 14 alone): with the lean held to about
+2.0 deg a step the fall still read -5.11, -6.41, -4.72, -3.39, -2.40 at +48 to +64. So on the way back the look's wish itself leaves the keys at
+that rate and the face's pitch takes up what the lean does not bring; whether the same holds on the way in on nights 3, 29, 28, 21, 12 is UNKNOWN
+by print (the first trial was read on nights 14 and 27 alone), and the look's wish before the faces' cap is not printed.
+
+### 64.4 The least change by file, and its cost (a proposal; nothing built)
+
+A. The fall's change held to 2.0 deg a whole step, laid on the face's pitch where the share is laid (src/scenes/sal/built/man.ts, the isKeysPlan
+   block before applyBody, about 10 lines and one kept number: the fall at the last whole step of the part; keys.ts one constant). Inside the
+   lift's most 20.00 and the fall's most 30.00. The lean is not slowed or capped (B6681 (1)); the faces' way is not opened.
+   RECKONED from the trial's prints (python3 /dev/shm/b6758/reckon.py; a deg off the fall taken as a deg off the face's pitch):
+
+| night | steps over 2.0 now | left over 2.0 with the hold (age: change) | the fall at the touch +28: the look's / with the hold | at the let-go +56: the look's / with the hold | the most lift with the hold | the fall against the look's at +80, where the plan ends |
+|---|---|---|---|---|---|---|
+| 14 | 4 | 1: +84: -6.41 | 30.00 / 30.00 | 15.27 / 24.83 | 12.90 | +6.41 |
+| 27 | 0 | 0: none | 30.00 / 30.00 | 30.00 / 30.00 | 12.77 | +0.00 |
+| 11 | 0 | 0: none | 30.00 / 30.00 | 30.00 / 30.00 | 12.90 | +0.00 |
+| 16 | 6 | 1: +84: -4.91 | 30.00 / 30.00 | 11.41 / 23.68 | 12.77 | +2.79 |
+| 26 | 0 | 0: none | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 | +0.00 |
+| 21 | 4 | 2: +16: +5.78, +88: -3.58 | 30.00 / 21.00 | 30.00 / 30.00 | 20.00 | +0.00 |
+| 28 | 3 | 1: +16: +6.95 | 30.00 / 21.00 | 30.00 / 30.00 | 20.00 | +0.00 |
+| 13 | 0 | 0: none | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 | +0.00 |
+| 29 | 4 | 2: +16: +6.83, +88: -3.64 | 30.00 / 21.00 | 30.00 / 30.00 | 20.00 | +0.00 |
+| 12 | 5 | 2: +16: +5.99, +88: -3.58 | 30.00 / 21.00 | 30.00 / 30.00 | 20.00 | +0.00 |
+| 7 | 1 | 1: +88: -3.58 | 30.00 / 30.00 | 30.00 / 30.00 | 5.00 | +0.00 |
+| 3 | 4 | 2: +16: +6.86, +88: -3.58 | 30.00 / 21.00 | 30.00 / 30.00 | 20.00 | +0.00 |
+| all | 31 | 12 | | | | |
+
+   So A is RECKONED to bring 31 to 12. Left: +16 on nights 21, 28, 29, 12, 3 (+5.78 to +6.95: the lift's most 20.00 runs out); +84 on nights 14 and
+   16 (-6.41, -4.91: what the hold owes when the plan ends is paid in one step); +88 on five nights (past the part).
+   Cost at the touch (+28): the hold 0.0 mm by structure (the head is not in the arm's chain; MEASURED for the share: the hold the same to 0.1 mm on
+   the nine nights read on both builds); the head's fall 21.00 deg where the look's is 30.00 on nights 21, 28, 29, 12, 3 (9.00 deg short of where he looks now), no cost on
+   the seven others. Cost at the let-go (+56): the hold 0.0 mm; the fall 24.83 for 15.27 on night 14 and 23.68 for 11.41 on night 16 (9.56 and 12.27
+   deg lower than the look's), no cost on the ten others. Whether that reads as he looks at the keys or not: BY EYE, not drawn, UNKNOWN.
+B. To clear the five at +16 as well: either the lift's most over 20.00 (the faces' config headMaxDegrees.up: not mine, not opened) or the lean
+   paced as the first trial paced it (keys.ts +24 -4; MEASURED there on nights 14, 27: the hold at the touch 39.0 / 41.2 mm against 41.1 / 42.8, at
+   the let-go 33.8 / 33.0 against 33.4 / 32.6; its bars a and c NOT MET). B6681 (1) rules the lean is not slowed; named so the ruling has the
+   numbers, not asked for.
+C. To clear the two at +84: the hold of A carried past the part's end until it has paid what it owes at 2.0 a step (man.ts, 3 to 4 lines more; the
+   kept number outlives the plan): night 14 four steps more (6.41 deg owed, to +96), night 16 two (2.79 owed; its -2.12 at +84 is the look's own, D). Cost at the touch and the let-go: none more than A's.
+D. The six steps past or at the part's end made by the face's pitch alone (+88 on five nights, -3.58 or -3.64; +84 on night 16, -2.12): no file of
+   mine acts there. They are the pace of the look: the faces' side, not opened; least change UNKNOWN by file.
+My default while no ruling stands: none of A to D is built.
+
+### 64.5 NOT DONE, by name
+
+The 105 files on a2d474ec and on d13ae142; b707-sip-look on ff16c96a itself (B6758 (3): not now). A to D: NOT BUILT. The first trial on any night but
+14 and 27: NOT READ. No page, no draw, no film.
+
+### 64.6 The print of nights 12, 7, 3 (s = standing d13ae142, t = third trial ff957454)
+
+NIGHT 12: the keys' first tick 64888 (standing) / 64888 (trial 3); steps 23 / 23; the lean's most 25.00 / 25.00; the fall's most 35.00 / 30.00; the face's pitch at its lowest -20.00 / -20.00
+| age | lean s / t | fall s / t | change s / t | face's pitch s / t | hold from the plan's place s / t |
+| +0 | 0.00 / 0.00 | 6.33 / 6.33 |  /  | -3.67 / -3.67 | NaN / NaN |
+| +4 | 0.00 / 0.00 | 6.33 / 6.33 | +0.00 / +0.00 | -3.67 / -3.67 | 17.9 / 17.9 |
+| +8 | 1.36 / 1.36 | 7.01 / 7.01 | +0.68 / +0.68 | -4.35 / -4.35 | 8.4 / 8.4 |
+| +12 | 17.30 / 17.30 | 13.65 / 13.65 | +6.64 / +6.64 | -13.65 / -13.65 | 0.1 / 0.1 |
+| +16 | 25.00 / 25.00 | 15.00 / 15.00 | +1.35 / +1.35 | -20.00 / -20.00 | 0.1 / 0.1 |
+| +20 | 25.00 / 25.00 | 20.15 / 20.15 | +5.15 / +5.15 | -14.85 / -14.85 | 0.0 / 0.0 |
+| +24 | 25.00 / 25.00 | 25.81 / 25.81 | +5.66 / +5.66 | -9.19 / -9.19 | 13.1 / 13.1 |
+| +28 | 25.00 / 25.00 | 33.50 / 30.00 | +7.69 / +4.19 | -1.50 / -5.00 | 30.1 / 30.1 |
+| +32 | 25.00 / 25.00 | 35.00 / 30.00 | +1.50 / +0.00 | 0.00 / -5.00 | 25.1 / 25.1 |
+| +36 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 15.5 / 15.5 |
+| +40 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 7.9 / 7.9 |
+| +44 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 3.5 / 3.5 |
+| +48 | 18.19 / 18.19 | 30.00 / 30.00 | -5.00 / +0.00 | 1.81 / 1.81 | 12.4 / 12.4 |
+| +52 | 10.77 / 10.77 | 30.00 / 30.00 | +0.00 / +0.00 | 9.23 / 9.23 | 26.0 / 26.0 |
+| +56 | 8.10 / 8.10 | 30.00 / 30.00 | +0.00 / +0.00 | 11.90 / 11.90 | 32.0 / 32.0 |
+| +60 | 5.83 / 5.83 | 30.00 / 30.00 | +0.00 / +0.00 | 14.17 / 14.17 | 12.3 / 12.3 |
+| +64 | 0.52 / 0.52 | 30.00 / 30.00 | +0.00 / +0.00 | 19.48 / 19.48 | 0.0 / 0.0 |
+| +68 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +72 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +76 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 3.3 / 3.3 |
+| +80 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 5.5 / 5.5 |
+| +84 | 0.00 / 0.00 | 28.73 / 28.73 | -1.27 / -1.27 | 18.73 / 18.73 | NaN / NaN |
+| +88 | 0.00 / 0.00 | 25.15 / 25.15 | -3.58 / -3.58 | 15.15 / 15.15 | NaN / NaN |
+changes over 2.0 deg, standing: 6: +6.64 at +12, +5.15 at +20, +5.66 at +24, +7.69 at +28, -5.00 at +48, -3.58 at +88
+changes over 2.0 deg, trial 3:  5: +6.64 at +12, +5.15 at +20, +5.66 at +24, +4.19 at +28, -3.58 at +88
+S1 (where the trial's fall is under 30.00 the standing fall is the same to 0.01): HELD on every such step
+
+NIGHT 7: the keys' first tick 72516 (standing) / 72516 (trial 3); steps 23 / 23; the lean's most 25.00 / 25.00; the fall's most 35.00 / 30.00; the face's pitch at its lowest 0.00 / -5.00
+| age | lean s / t | fall s / t | change s / t | face's pitch s / t | hold from the plan's place s / t |
+| +0 | 0.00 / 0.00 | 30.00 / 30.00 |  /  | 20.00 / 20.00 | NaN / NaN |
+| +4 | 5.51 / 5.51 | 30.00 / 30.00 | +0.00 / +0.00 | 14.49 / 14.49 | 39.9 / 39.9 |
+| +8 | 19.44 / 19.44 | 30.00 / 30.00 | +0.00 / +0.00 | 0.56 / 0.56 | 21.1 / 21.1 |
+| +12 | 25.00 / 25.00 | 35.00 / 30.00 | +5.00 / +0.00 | 0.00 / -5.00 | 0.2 / 0.2 |
+| +16 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 0.2 / 0.2 |
+| +20 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 0.0 / 0.0 |
+| +24 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 19.6 / 19.6 |
+| +28 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 30.9 / 30.9 |
+| +32 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 26.3 / 26.3 |
+| +36 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 16.6 / 16.6 |
+| +40 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 8.9 / 8.9 |
+| +44 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 4.4 / 4.4 |
+| +48 | 18.19 / 18.19 | 30.00 / 30.00 | -5.00 / +0.00 | 1.81 / 1.81 | 12.4 / 12.4 |
+| +52 | 10.77 / 10.77 | 30.00 / 30.00 | +0.00 / +0.00 | 9.23 / 9.23 | 25.6 / 25.6 |
+| +56 | 8.10 / 8.10 | 30.00 / 30.00 | +0.00 / +0.00 | 11.90 / 11.90 | 31.6 / 31.6 |
+| +60 | 6.00 / 6.00 | 30.00 / 30.00 | +0.00 / +0.00 | 14.00 / 14.00 | 15.6 / 15.6 |
+| +64 | 0.99 / 0.99 | 30.00 / 30.00 | +0.00 / +0.00 | 19.01 / 19.01 | 0.0 / 0.0 |
+| +68 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +72 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +76 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 3.1 / 3.1 |
+| +80 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 5.4 / 5.4 |
+| +84 | 0.00 / 0.00 | 28.73 / 28.73 | -1.27 / -1.27 | 18.73 / 18.73 | NaN / NaN |
+| +88 | 0.00 / 0.00 | 25.15 / 25.15 | -3.58 / -3.58 | 15.15 / 15.15 | NaN / NaN |
+changes over 2.0 deg, standing: 3: +5.00 at +12, -5.00 at +48, -3.58 at +88
+changes over 2.0 deg, trial 3:  1: -3.58 at +88
+S1 (where the trial's fall is under 30.00 the standing fall is the same to 0.01): HELD on every such step
+
+NIGHT 3: the keys' first tick 101164 (standing) / 101164 (trial 3); steps 23 / 23; the lean's most 25.00 / 25.00; the fall's most 35.00 / 30.00; the face's pitch at its lowest -10.65 / -10.65
+| age | lean s / t | fall s / t | change s / t | face's pitch s / t | hold from the plan's place s / t |
+| +0 | 0.00 / 0.00 | 5.23 / 5.23 |  /  | -4.77 / -4.77 | NaN / NaN |
+| +4 | 0.00 / 0.00 | 5.23 / 5.23 | +0.00 / +0.00 | -4.77 / -4.77 | 61.1 / 61.1 |
+| +8 | 1.25 / 1.25 | 6.14 / 6.14 | +0.91 / +0.91 | -5.11 / -5.11 | 16.0 / 16.0 |
+| +12 | 17.22 / 17.22 | 17.55 / 17.55 | +11.41 / +11.41 | -9.67 / -9.67 | 0.0 / 0.0 |
+| +16 | 25.00 / 25.00 | 24.35 / 24.35 | +6.80 / +6.80 | -10.65 / -10.65 | 0.0 / 0.0 |
+| +20 | 25.00 / 25.00 | 25.92 / 25.92 | +1.57 / +1.57 | -9.08 / -9.08 | 0.0 / 0.0 |
+| +24 | 25.00 / 25.00 | 28.94 / 28.94 | +3.02 / +3.02 | -6.06 / -6.06 | 14.3 / 14.3 |
+| +28 | 25.00 / 25.00 | 34.14 / 30.00 | +5.20 / +1.06 | -0.86 / -5.00 | 35.9 / 35.9 |
+| +32 | 25.00 / 25.00 | 35.00 / 30.00 | +0.86 / +0.00 | 0.00 / -5.00 | 24.8 / 24.8 |
+| +36 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 12.4 / 12.4 |
+| +40 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 2.5 / 2.5 |
+| +44 | 25.00 / 25.00 | 35.00 / 30.00 | +0.00 / +0.00 | 0.00 / -5.00 | 1.5 / 1.5 |
+| +48 | 18.19 / 18.19 | 30.00 / 30.00 | -5.00 / +0.00 | 1.81 / 1.81 | 12.4 / 12.4 |
+| +52 | 10.77 / 10.77 | 30.00 / 30.00 | +0.00 / +0.00 | 9.23 / 9.23 | 26.0 / 26.0 |
+| +56 | 8.10 / 8.10 | 30.00 / 30.00 | +0.00 / +0.00 | 11.90 / 11.90 | 32.1 / 32.1 |
+| +60 | 5.99 / 5.99 | 30.00 / 30.00 | +0.00 / +0.00 | 14.01 / 14.01 | 15.4 / 15.4 |
+| +64 | 0.95 / 0.95 | 30.00 / 30.00 | +0.00 / +0.00 | 19.05 / 19.05 | 0.0 / 0.0 |
+| +68 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +72 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 0.0 / 0.0 |
+| +76 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 3.1 / 3.1 |
+| +80 | 0.00 / 0.00 | 30.00 / 30.00 | +0.00 / +0.00 | 20.00 / 20.00 | 5.3 / 5.3 |
+| +84 | 0.00 / 0.00 | 28.73 / 28.73 | -1.27 / -1.27 | 18.73 / 18.73 | NaN / NaN |
+| +88 | 0.00 / 0.00 | 25.15 / 25.15 | -3.58 / -3.58 | 15.15 / 15.15 | NaN / NaN |
+changes over 2.0 deg, standing: 6: +11.41 at +12, +6.80 at +16, +3.02 at +24, +5.20 at +28, -5.00 at +48, -3.58 at +88
+changes over 2.0 deg, trial 3:  4: +11.41 at +12, +6.80 at +16, +3.02 at +24, -3.58 at +88
+S1 (where the trial's fall is under 30.00 the standing fall is the same to 0.01): HELD on every such step
+
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -5469,3 +5696,5 @@ ADDED Dec 11 (section 61, B6673): no build, no run. A miss first: section 60's "
 ADDED Dec 11 (section 62, B6681, B6695, B6723, B6726, B6748): the third trial ff957454 (agent/sal2-lean-solved-trial; man.ts alone, 8 lines for 3; the share's pitch solved where it was summed), scratch, not offered, not joined, not laid. By unit read every forecast line held on nights 14 and 27 (night 27's fall 30.00 on every whole step +8 to +32; the hold, the head bone, the chest and the trunk as on the second trial). Found, not forecast, not mended: on nights 21, 28, 29 the head's fall changes by +11.36 to +11.41 deg in one whole step on the way in and on night 16 by -8.37 to -2.29 on the way back, where the bound is 2.0; whether the standing build reads the same is said in section 63 when it is read. The 105 files on the trial: 96 exit 0, 8 red by a row with the same 34 red rows as c2ad106d's print of last night and none other, 1 stopped from outside (signal's sender UNKNOWN) and 10 of 10 on its second run. Row (i) is green on nights 3 and 7 alone. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 11 (section 63, B6695 (5)): the standing build d13ae142 read by unit on nights 16, 21, 28, 29. Every step of B6695 (3)'s found list reads the same on it to 0.01 deg, so those steps stood before the third trial. Steps over 2.0 deg: 9, 6, 5, 6 standing against 6, 4, 3, 4 on the trial; the fall's most 42.64, 35.00, 35.00, 35.00 against 30.00. Nothing mended; the third trial stays a trial, not offered, not joined, not laid.
+
+ADDED Dec 11 (section 64, B6758): nights 12, 7, 3 read by unit on the third trial ff957454 and on the standing build d13ae142: every forecast line held but one (the most lift on night 12 is 20.00 deg, the look's own, on both builds). The trial keeps 31 whole steps over 2.0 deg on the twelve nights: 20 where the lean moves the trunk under the neck, 11 where the face's pitch moves alone, none made by the share. A proposal on paper (the fall's change held to 2.0 a step on the face's pitch, man.ts alone) is RECKONED to leave 12 and to cost 0.0 mm at the hold and 9.00 deg of the look at the touch on five nights; nothing built. 14326588 and f2b398c5 are ancestors of 0743e0b4 and not of main's top edb18c7e nor of e3fcb0cf. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
