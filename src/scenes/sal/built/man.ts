@@ -1956,6 +1956,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // B5479 (5), a scratch build: his right hand at the keys he takes (./keys.ts).
     let isKeysPlan = false;
     let keysStep = NaN;
+    let keysCarry = false;
     if (!play) {
       const worldThings = (safeWorld as { things?: { list?: readonly Thing[] } }).things?.list;
       // B3114: the lean comes in from the start of his "serve", goes out under an action that cuts it, and goes on
@@ -2014,6 +2015,10 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             keysStep = keysTick;
             leanRad = Math.max(leanRad, keysPlan.leanRad);
           }
+        } else if (keysFall.at === keysTick || keysFall.at === keysTick - k) {
+          // B6765 C, scratch trial, the carry: no plan of the keys stands on this whole step, but the hold laid a fall at the step before.
+          keysCarry = true;
+          keysStep = keysTick;
         }
       }
       if (leanRad > 0) serveRig.applyLean(leanRad);
@@ -2347,7 +2352,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       }
       handTarget.decompose(own.node.position, own.node.quaternion, own.node.scale);
     }
-    if (isKeysPlan) {
+    if (isKeysPlan || keysCarry) {
       // B6659, scratch trial, the share: what the head's fall to the room (the body's own down pitch as the face's cap reads it, his
       // lean in it, and the face's pitch) would pass KEYS_HEAD_DOWN_MOST_RAD by is taken off the face's pitch, so the neck and the head take
       // it back; the lift is held at KEYS_HEAD_LIFT_MOST_RAD.
@@ -2361,11 +2366,12 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       const bx = b.x * Math.cos(face.head.roll) - b.y * Math.sin(face.head.roll), by = b.x * Math.sin(face.head.roll) + b.y * Math.cos(face.head.roll);
       const A = -(w.y * by + w.z * b.z), B = w.y * b.z - w.z * by;
       const most = Math.asin(Math.min(1, (Math.sin(KEYS_HEAD_DOWN_MOST_RAD) + w.x * bx) / Math.hypot(A, B))) - Math.atan2(A, B);
-      if (face.head.pitch > most) face = { ...face, head: { ...face.head, pitch: Math.max(most, -KEYS_HEAD_LIFT_MOST_RAD) } };
+      if (isKeysPlan && face.head.pitch > most) face = { ...face, head: { ...face.head, pitch: Math.max(most, -KEYS_HEAD_LIFT_MOST_RAD) } };
       // B6765, scratch trial, the hold: the fall that pitch gives (the same sum, turned round) is kept within KEYS_HEAD_FALL_STEP_RAD of the fall
       // laid at the whole step before, inside the lift's most. With no step before kept (the plan's first step, or a tick drawn alone): unheld.
       const H = Math.hypot(A, B), ph = Math.atan2(A, B), off = w.x * bx;
       const fallOf = (p: number): number => Math.asin(Math.max(-1, Math.min(1, H * Math.sin(p + ph) - off)));
+      const look = face.head.pitch;
       if (keysStep !== keysFall.at) {
         keysFall.beforeAt = keysStep === keysFall.at + k ? keysFall.at : NaN;
         keysFall.before = keysFall.fall;
@@ -2379,7 +2385,11 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
           face = { ...face, head: { ...face.head, pitch: Math.max(pitch, -KEYS_HEAD_LIFT_MOST_RAD) } };
         }
       }
-      if (keysStep !== keysFall.at) {
+      // B6765 C, the carry: past the plan the hold goes on until the look's own fall is within the step of the fall laid before; then it is paid
+      // and the kept step is let go.
+      const paid = keysCarry && (keysFall.beforeAt !== keysStep - k || Math.abs(fallOf(look) - keysFall.before) <= KEYS_HEAD_FALL_STEP_RAD);
+      if (paid) keysFall.at = keysFall.beforeAt = NaN;
+      else if (keysStep !== keysFall.at) {
         keysFall.at = keysStep;
         keysFall.fall = fallOf(face.head.pitch);
       }
