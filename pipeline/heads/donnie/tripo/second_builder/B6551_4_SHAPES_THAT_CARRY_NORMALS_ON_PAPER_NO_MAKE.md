@@ -11678,3 +11678,9 @@ set is picked or offered.
 - OF6 (a GUESS): rough: the mean off under the rows shared by
   size is over SCALED's 5.665.
 No cause supposed.
+
+Set right at 8:01 AM MT Dec 12, before the start: A MISS OF MINE in
+forecast OF: the records' names are 166 and 167 bytes by wc -c,
+not 164 and 165 (I wrote the count before I took it; the same
+slip as in forecast OD). Both are under 255. No forecast cell is
+changed. No cause supposed.
