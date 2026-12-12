@@ -1,0 +1,13 @@
+== b6912.tipparts.seed2.0743e0b4.sal.down.out.txt
+4889 middle2 card.37 joint 17.118 in 5 front 4 26.153 back 1 7.359
+4890 middle2 card.51 joint -9.178 in 5 front 1 2.131 back 4 29.334
+   finger lines 231 on 21 ticks; with a card under the joint 34; with skin over a card 63; lines by the second rule 2
+== b6912.tipparts.seed2.0743e0b4.sal.down31057.out.txt
+31057 middle2 card.10 joint 16.567 in 4 front 3 14.019 back 1 8.254
+31058 index2 card.40 joint 16.904 in 7 front 4 28.533 back 3 2.921
+31058 middle2 card.5 joint -9.218 in 5 front 1 1.865 back 4 29.955
+   finger lines 231 on 21 ticks; with a card under the joint 38; with skin over a card 66; lines by the second rule 3
+== b6912.tipparts.seed2.0743e0b4.sal.up.out.txt
+4737 middle2 card.51 joint -8.43 in 5 front 1 2.879 back 4 28.586
+4738 middle2 card.37 joint 17.184 in 5 front 4 26.219 back 1 7.293
+   finger lines 231 on 21 ticks; with a card under the joint 28; with skin over a card 49; lines by the second rule 2

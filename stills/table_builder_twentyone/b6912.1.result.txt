@@ -1,0 +1,81 @@
+B6912 (1): SAL'S FIRST AND SECOND JOINTS AND PALM ON THREE WAYS
+The table's second builder, 2:48 AM MT, Dec 12, 2026.
+MEASURED by me, NOT CAST by the first table. Headset: UNKNOWN.
+No src line changed; nothing placed, offered or laid; no bar set.
+FOUND, NOT MENDED, and called nothing more until the lead's word.
+
+THE START (one process, one start; forecast f770696e before it)
+ bash /tmp/b6912.sh on 0743e0b4, rough, seed 2, the list read.
+ 2:47:17 AM to 2:47:31 AM, exit 0, 14 s by the wall (vitest's own
+ 13.08 s; 1 test passed). Forecast 25 s, bound 75 s.
+ Memory available 7,176 MB at the start, 6,645 MB at the least,
+ 7,187 MB at the end (available column, read each second): 531 MB
+ taken at the most; forecast 700 MB. Free on /: 10,369 MB at the
+ start and the end by the runner; 10,382 MB before, 10,381 after.
+ The probe was taken out; home at 7a5b884d, 0 changes, 0 zz.
+
+THE WAYS
+ Pass A stopped at tick 4,889 with 2 of 2 found:
+  Sal UP    S 4729 (card.10 share 0.000 to 0.111), read 4722-4742
+  Sal DOWN  S 4889 (card.10 share 1.000 to 0.889), read 4882-4902
+ and by name, B6877's:
+  Sal DOWN  S 31057,                               read 31050-31070
+ Pass B drew 252 ticks. 21 ticks and 231 part lines on each.
+
+THE SKIN IS THIN HERE (read this before the counts)
+ Sal's rough body gives these parts few skin points: thumb1 7,
+ thumb2 7, index1 3, index2 7, middle1 2, middle2 6, ring1 2,
+ ring2 6, little1 4, little2 4, palm 176. (Donnie's first joints
+ have 43 to 49, Vince's 21 to 27.) With 2 or 3 points a part can
+ pass a card and never show a point on each side: a 0 for Sal's
+ first joints says little. The film tier was not read.
+
+THE READING BY THE RULE (tick-and-card pairs; the deepest in mm)
+              up 4729        down 4889      down 31057
+ in hand      4 ticks        7 ticks        7 ticks
+  every finger part and the palm: 0 pairs on all three
+ on the way   17 ticks       14 ticks       14 ticks
+  thumb1,2    0              0              0
+  index1      0              0              1, 6.345 (31060)
+  index2      2, 1.172       2, 1.920       4, 6.036
+              (4737)         (4890)         (31058-31060)
+  middle1     0              0              0
+  middle2     7, 7.293       8, 7.359       7, 8.254
+              (4737-4738)    (4889-4892)    (31057-31058)
+  ring1,2     0              0              0
+  little1,2   0              0              0
+  palm        4, 23.452      5, 22.704      4, 23.491
+              UNKNOWN        UNKNOWN        UNKNOWN
+ The palm is written UNKNOWN as ruled (B6912 (1)): hand_L holds
+ skin of both faces of the hand. It reads 0 with the fan in hand
+ and, at its deepest on the way, 16 points before and 27 to 29
+ behind, of 176.
+ In every finger line above the lesser side is 1 to 3 points (of
+ 3 to 7): thin, as said.
+
+SO, IN WORDS
+ Sal's second joint of the middle finger stands through cards on
+ two or three ticks of each of the three ways, 7.293 to 8.254
+ mm, and the index's second joint on one or two ticks of each.
+ It is the same place in the way as Donnie's (the first ticks
+ down, the last ticks up), on fewer ticks and by fewer points.
+
+THE SECOND RULE (b6893.rule2 over these prints; lines)
+ up 2 (middle2, 4737 4738); down 4889: 2 (middle2, 4889 4890);
+ down 31057: 3 (middle2 31057 31058; index2 31058).
+
+FAULT 2, BESIDE (the same probe reads it on every way)
+ A rim through a card on 6 of 21 ticks on EACH of the three ways:
+ 4733-4738 (up), 4889-4894 (down), 31057-31062 (down); 8 to 12
+ pairs of 20; deepest 11.471 mm on each (4733, 4894, 31062).
+ The 31057 line is B6877's own, read again and the same. So on
+ this seed fault 2 of Sal's is not of one way: 3 ways of 3 read.
+
+WHAT IS NOT READ
+ Sal's right hand; between two ticks; his other ways; other
+ seeds; the film tier; ab14c7dc; any picture.
+
+THE PRINTS (beside this)
+ b6912.tipparts.seed2.0743e0b4.sal.{up,down,down31057}.out.txt,
+ .ways.out.txt, .raw.txt; b6912.parts.out.txt (by
+ b6906.parts.py.txt); b6912.rule2.out.txt (by b6893.rule2.py.txt).

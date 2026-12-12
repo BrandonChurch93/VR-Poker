@@ -1,0 +1,8 @@
+ZZM HEAD seed 2, the list read; men Sal; pass A, nothing drawn, went to tick 4889 (the night over: false; cap 31100); ways found 2 of 2
+ZZM WAY Sal up S 4729: card.10 share 0.000 to 0.111; read 4722 to 4742, drawn from 4659
+ZZM WAY Sal down S 4889: card.10 share 1.000 to 0.889; read 4882 to 4902, drawn from 4819
+ZZM WAY Sal down S 31057: named by ZZ_ALSO, not found by pass A share NaN to NaN; read 31050 to 31070, drawn from 30987
+ZZM PASS B went to tick 31070; ticks drawn 252
+ZZM FILE Sal up: 388 lines
+ZZM FILE Sal down: 391 lines
+ZZM FILE Sal down31057: 393 lines
