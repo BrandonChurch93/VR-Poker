@@ -1,0 +1,50 @@
+the hold: 0.494 of the opening's width from its -x end; a hard step, no blend. F1: 0.392 of the opening, 0.494 to 0.886; the record's way greatest 0.278 to 0.312, width under 0.531
+== rough level (sal-head.rough.glb sha256 b59581fc60e6c303)
+   at 0, whole: the strip seen: 0 columns; the opening 128 columns; the upper row seen 128
+   weight 1.0, control (b7186's json: strip 73 of 127, greatest 0.207): the same
+   weight 1.0, whole: the opening 127 columns (63.5 mm); the upper row seen 127; the strip seen 73 columns, x -16.75 to +20.75 mm; over the opening 0.575; the record's way: width 0.575, greatest 2.02 mm of 9.75 mm = 0.207 (its column at x +17.75); starts 0.213, ends 0.811
+   weight 1.0, the hold's edge at x +0.87 mm: 88 columns take the weight's lines, 92 the lines at 0 (of those, strip seen at 0: 0)
+   weight 1.0, HELD: the opening 128 columns (64.0 mm); the upper row seen 128; the strip seen 40 columns, x +1.25 to +20.75 mm; over the opening 0.312; the record's way: width 0.312, greatest 2.02 mm of 9.75 mm = 0.207 (its column at x +17.75); starts 0.500, ends 0.812
+      beside F1's 0.392: 0.80 times; from the strip's last column to the opening's +x end 12.0 mm
+   weight 0.80, control (b7186's json: strip 34 of 128, greatest 0.08): the same
+   weight 0.80, whole: the opening 128 columns (64.0 mm); the upper row seen 128; the strip seen 34 columns, x -8.25 to +18.75 mm; over the opening 0.266; the record's way: width 0.266, greatest 0.78 mm of 9.75 mm = 0.080 (its column at x +17.75); starts 0.352, ends 0.781
+   weight 0.80, the hold's edge at x +0.62 mm: 89 columns take the weight's lines, 91 the lines at 0 (of those, strip seen at 0: 0)
+   weight 0.80, HELD: the opening 128 columns (64.0 mm); the upper row seen 128; the strip seen 30 columns, x +3.25 to +18.75 mm; over the opening 0.234; the record's way: width 0.234, greatest 0.78 mm of 9.75 mm = 0.080 (its column at x +17.75); starts 0.531, ends 0.781
+      beside F1's 0.392: 0.60 times; from the strip's last column to the opening's +x end 14.0 mm
+== rough seat (sal-head.rough.glb sha256 b59581fc60e6c303)
+   at 0, whole: the strip seen: 0 columns; the opening 128 columns; the upper row seen 128
+   weight 1.0, control (b7186's json: strip 74 of 130, greatest 0.226): the same
+   weight 1.0, whole: the opening 130 columns (65.0 mm); the upper row seen 130; the strip seen 74 columns, x -16.75 to +20.75 mm; over the opening 0.569; the record's way: width 0.569, greatest 2.18 mm of 9.64 mm = 0.226 (its column at x +17.75); starts 0.215, ends 0.800
+   weight 1.0, the hold's edge at x +1.11 mm: 88 columns take the weight's lines, 92 the lines at 0 (of those, strip seen at 0: 0)
+   weight 1.0, HELD: the opening 130 columns (65.0 mm); the upper row seen 130; the strip seen 40 columns, x +1.25 to +20.75 mm; over the opening 0.308; the record's way: width 0.308, greatest 2.18 mm of 9.64 mm = 0.226 (its column at x +17.75); starts 0.492, ends 0.800
+      beside F1's 0.392: 0.78 times; from the strip's last column to the opening's +x end 13.0 mm
+   weight 0.80, control (b7186's json: strip 41 of 128, greatest 0.099): the same
+   weight 0.80, whole: the opening 128 columns (64.0 mm); the upper row seen 128; the strip seen 41 columns, x -9.75 to +19.25 mm; over the opening 0.320; the record's way: width 0.320, greatest 0.95 mm of 9.55 mm = 0.099 (its column at x +17.75); starts 0.328, ends 0.789
+   weight 0.80, the hold's edge at x +0.62 mm: 89 columns take the weight's lines, 91 the lines at 0 (of those, strip seen at 0: 0)
+   weight 0.80, HELD: the opening 128 columns (64.0 mm); the upper row seen 128; the strip seen 33 columns, x +3.25 to +19.25 mm; over the opening 0.258; the record's way: width 0.258, greatest 0.95 mm of 9.55 mm = 0.099 (its column at x +17.75); starts 0.531, ends 0.789
+      beside F1's 0.392: 0.66 times; from the strip's last column to the opening's +x end 13.5 mm
+== film level (sal-head.film.glb sha256 a461f884fc73ff3e)
+   at 0, whole: the strip seen: 0 columns; the opening 145 columns; the upper row seen 141
+   weight 1.0, control (b7186's json: strip 72 of 140, greatest 0.261): the same
+   weight 1.0, whole: the opening 144 columns (72.0 mm); the upper row seen 140; the strip seen 72 columns, x -16.25 to +26.25 mm; over the opening 0.500; the record's way: width 0.514, greatest 2.84 mm of 10.88 mm = 0.261 (its column at x +17.75); starts 0.229, ends 0.826
+   weight 1.0, the hold's edge at x +2.57 mm: 85 columns take the weight's lines, 95 the lines at 0 (of those, strip seen at 0: 0)
+   weight 1.0, HELD: the opening 145 columns (72.5 mm); the upper row seen 141; the strip seen 48 columns, x +2.75 to +26.25 mm; over the opening 0.331; the record's way: width 0.340, greatest 2.84 mm of 10.88 mm = 0.261 (its column at x +17.75); starts 0.497, ends 0.828
+      beside F1's 0.392: 0.84 times; from the strip's last column to the opening's +x end 12.5 mm
+   weight 0.80, control (b7186's json: strip 41 of 140, greatest 0.18): the same
+   weight 0.80, whole: the opening 144 columns (72.0 mm); the upper row seen 140; the strip seen 41 columns, x +4.75 to +25.75 mm; over the opening 0.285; the record's way: width 0.293, greatest 1.96 mm of 10.88 mm = 0.180 (its column at x +17.75); starts 0.521, ends 0.819
+   weight 0.80, the hold's edge at x +2.57 mm: 85 columns take the weight's lines, 95 the lines at 0 (of those, strip seen at 0: 0)
+   weight 0.80, HELD: the opening 145 columns (72.5 mm); the upper row seen 141; the strip seen 41 columns, x +4.75 to +25.75 mm; over the opening 0.283; the record's way: width 0.291, greatest 1.96 mm of 10.88 mm = 0.180 (its column at x +17.75); starts 0.524, ends 0.821
+      beside F1's 0.392: 0.72 times; from the strip's last column to the opening's +x end 13.0 mm
+== film seat (sal-head.film.glb sha256 a461f884fc73ff3e)
+   at 0, whole: the strip seen: 0 columns; the opening 146 columns; the upper row seen 141
+   weight 1.0, control (b7186's json: strip 76 of 140, greatest 0.285): the same
+   weight 1.0, whole: the opening 144 columns (72.0 mm); the upper row seen 140; the strip seen 76 columns, x -16.75 to +26.25 mm; over the opening 0.528; the record's way: width 0.543, greatest 3.02 mm of 10.58 mm = 0.285 (its column at x +17.75); starts 0.222, ends 0.826
+   weight 1.0, the hold's edge at x +2.57 mm: 85 columns take the weight's lines, 95 the lines at 0 (of those, strip seen at 0: 0)
+   weight 1.0, HELD: the opening 145 columns (72.5 mm); the upper row seen 141; the strip seen 48 columns, x +2.75 to +26.25 mm; over the opening 0.331; the record's way: width 0.340, greatest 3.02 mm of 10.58 mm = 0.285 (its column at x +17.75); starts 0.497, ends 0.828
+      beside F1's 0.392: 0.84 times; from the strip's last column to the opening's +x end 12.5 mm
+   weight 0.80, control (b7186's json: strip 44 of 140, greatest 0.201): the same
+   weight 0.80, whole: the opening 144 columns (72.0 mm); the upper row seen 140; the strip seen 44 columns, x +4.25 to +25.75 mm; over the opening 0.306; the record's way: width 0.314, greatest 2.13 mm of 10.58 mm = 0.201 (its column at x +17.75); starts 0.514, ends 0.819
+   weight 0.80, the hold's edge at x +2.57 mm: 85 columns take the weight's lines, 95 the lines at 0 (of those, strip seen at 0: 0)
+   weight 0.80, HELD: the opening 145 columns (72.5 mm); the upper row seen 141; the strip seen 44 columns, x +4.25 to +25.75 mm; over the opening 0.303; the record's way: width 0.312, greatest 2.13 mm of 10.58 mm = 0.201 (its column at x +17.75); starts 0.517, ends 0.821
+      beside F1's 0.392: 0.77 times; from the strip's last column to the opening's +x end 13.0 mm
+3.1 s
