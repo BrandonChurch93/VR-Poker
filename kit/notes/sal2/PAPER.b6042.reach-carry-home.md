@@ -5985,6 +5985,38 @@ By python from stills already drawn (the two pages of night 14, section 69; the 
 - What the sheet cannot say: the film tier; nights beyond 21 and 14; ages between whole steps; the way in on night 14 or the way home on night 21. On night 14 the first and the last cell of the two builds are the same pixels (0 px apart, section 69).
 - SAID PLAINLY: the two labelled strips lie on this same branch (prints/b6943, prints/b6960). A reader who opens them can undo the lot. The row with the same strip twice can be found by any reader who lays its halves over each other.
 
+## 73. B6975 (3): PX THAT DIFFER BETWEEN THE THIRD TRIAL AND THE HAIR TRIAL, CELL BY CELL, ON THE SHEET'S 18 CELLS (written 6:04 AM MT, Dec 12)
+
+By python over the 36 stills already drawn; no start, no page. Forecast pushed first (f326ba08, 6:03 AM). One process, 2 s; root 1,681 MB before and after. The print: prints/b6975/cells.b6975.txt (tool cells.py beside it). It is laid beside the readers' words when they come; it calls nothing MET and says nothing of a look. B6975 (1), (2): the sheet and its row cuts go from the lead to the clerk; nothing goes from me; the key is in no commit, paper or mail but the lead's.
+
+THE THRESHOLD NAMED: a pixel differs when its grey difference (PIL ImageChops.difference, RGB turned to L) is over 8 of 255. The cell: x 500..820, y 200..520 of the still (102,400 px), the sheet's cut. MEASURED (python3 cells.py):
+
+| night | age | px over 8 in the cell | of the cell | box in the cell (x0, y0, x1, y1 of the still) | edges touched | px over 8 in the whole still | cell's share |
+|---|---|---|---|---|---|---|---|
+| 21 | +12 | 23,336 | 22.8% | 587, 250, 819, 510 | right | 24,138 | 0.967 |
+| 21 | +16 | 29,261 | 28.6% | 603, 267, 819, 519 | right, bottom | 30,753 | 0.951 |
+| 21 | +20 | 28,914 | 28.2% | 602, 268, 819, 519 | right, bottom | 30,632 | 0.944 |
+| 21 | +24 | 29,295 | 28.6% | 599, 269, 819, 519 | right, bottom | 31,193 | 0.939 |
+| 21 | +28 | 28,128 | 27.5% | 593, 270, 819, 519 | right, bottom | 30,422 | 0.925 |
+| 21 | +32 | 27,522 | 26.9% | 586, 272, 819, 519 | right, bottom | 30,039 | 0.916 |
+| 21 | +36 | 25,588 | 25.0% | 580, 273, 819, 519 | right, bottom | 28,330 | 0.903 |
+| 21 | +40 | 20,977 | 20.5% | 576, 275, 819, 519 | right, bottom | 22,794 | 0.920 |
+| 21 | +44 | 12,085 | 11.8% | 571, 277, 819, 519 | right, bottom | 12,874 | 0.939 |
+| 14 | +48 | 0 | 0.0% | none | none | 0 | - |
+| 14 | +52 | 21,800 | 21.3% | 572, 246, 819, 519 | right, bottom | 22,062 | 0.988 |
+| 14 | +56 | 25,263 | 24.7% | 572, 241, 819, 518 | right | 25,357 | 0.996 |
+| 14 | +60 | 25,814 | 25.2% | 571, 238, 819, 512 | right | 25,835 | 0.999 |
+| 14 | +64 | 27,344 | 26.7% | 571, 236, 817, 511 | none | 27,386 | 0.998 |
+| 14 | +68 | 26,107 | 25.5% | 571, 236, 816, 512 | none | 26,158 | 0.998 |
+| 14 | +84 | 16,728 | 16.3% | 575, 236, 816, 455 | none | 16,732 | 1.000 |
+| 14 | +88 | 11,384 | 11.1% | 576, 237, 809, 514 | none | 11,385 | 1.000 |
+| 14 | +92 | 0 | 0.0% | none | none | 0 | - |
+
+- MISS against the forecast: M5 fell on night 14 at +88 (3,524 px over 32 of 255 is 0.310 of the 11,384 over 8; I wrote a third to two thirds). On the other 15 cells that are not 0 the share is 0.354 to 0.550. M1 to M4 held; neither of M6's two named risks fell.
+- What the sheet's cut leaves out: on night 21, 789 to 2,742 px over 8 of each still lie outside the cell (3.3% to 9.7%), to the right of x 819 (the whole still's box runs to x 849 to 899), below y 519 (to y 510 to 591) and above y 200 at +12 (to y 159). On night 14, 1 to 262 px (0.0% to 1.2%). What those px are (the cigar, a shadow, the collar) is UNKNOWN: not read.
+- The largest cell is 29,295 px (28.6% of the cell), night 21 at +24, the age where the falls are widest apart (11.00 deg). The smallest that is not 0: 11,384 px, night 14 at +88 (2.11 deg apart).
+- What the count cannot say: the film tier; other nights; between whole steps; the one way of each night that was not drawn. Px that differ are not px that an eye marks.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6246,3 +6278,5 @@ ADDED Dec 12 (section 70, B6953): the third trial's all digits on its ten other 
 ADDED Dec 12 (section 71, B6960): one strip of the way in, night 21, rough, nine whole steps +12 to +44, the third trial above the hair trial, from the seat and a closer cut of the same stills: two pages, 270 and 271 s, root's low 1,684 MB; the stills part by 24,138 px at +12, 30,039 to 31,193 px at +16 to +32, 28,330 at +36, 22,794 at +40, 12,874 at +44. The strip does not show the film tier, the nights beyond 21 or the ages between whole steps. The 105 files on d13ae142 and a2d474ec are not granted (B6960 (1)) and stay on paper. A picture for the lead to see, called nothing more. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 72, B6971): one sheet by lot for the blind readers, by python from the stills of nights 21 and 14, no start and no page: four rows, the third trial's and the hair trial's strip side by side with the sides by lot, one row with the same strip twice, one earlier row again with its sides changed; no name, hash or number in the picture; the key in no commit, to the lead alone. The 105 files and the film tier stay not granted. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 73, B6975): by python over the 36 stills, no start: px whose grey difference between the third trial and the hair trial is over 8 of 255, in each of the sheet's 18 cells (x 500..820, y 200..520): night 21, 12,085 to 29,295 px (11.8% to 28.6% of the cell); night 14, 0 at +48 and +92, 11,384 to 27,344 px between; the cell holds 0.903 to 1.000 of the whole still's count. A count to lie beside the readers' words; it calls nothing MET. The sheet and its key are the lead's; nothing went from me to the clerk or a reader. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
