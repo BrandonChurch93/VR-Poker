@@ -1,0 +1,269 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "pipeline/heads/donnie/tripo/second_builder/B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 3078,
+ "toLine": 3354,
+ "records": 53,
+ "leaves": 938,
+ "least": 100.0,
+ "numbersRead": 217,
+ "foundInARecord": 166,
+ "foundInNone": 51,
+ "notFound": [
+  {
+   "line": 3079,
+   "number": "2869",
+   "text": "## The check of this paper's lines 2869 to 3077: FORECAST (5:55 PM MT)"
+  },
+  {
+   "line": 3081,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on lines 2869 to 3077 against"
+  },
+  {
+   "line": 3081,
+   "number": "2869",
+   "text": "The tool of 700532846, not changed, on lines 2869 to 3077 against"
+  },
+  {
+   "line": 3081,
+   "number": "3077",
+   "text": "The tool of 700532846, not changed, on lines 2869 to 3077 against"
+  },
+  {
+   "line": 3090,
+   "number": "2869",
+   "text": "## The check of lines 2869 to 3077: the read (5:55 PM MT). VK15, VK16 held"
+  },
+  {
+   "line": 3092,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at 71c7de2ab before the"
+  },
+  {
+   "line": 3096,
+   "number": "71.4",
+   "text": "- VK15 held: 112 numbers read, 80 found in a record (71.4 in"
+  },
+  {
+   "line": 3100,
+   "number": "257",
+   "text": "tally (254, 257, 265); 10 of the disk (1609 twice; 481 twice;"
+  },
+  {
+   "line": 3100,
+   "number": "265",
+   "text": "tally (254, 257, 265); 10 of the disk (1609 twice; 481 twice;"
+  },
+  {
+   "line": 3100,
+   "number": "1609",
+   "text": "tally (254, 257, 265); 10 of the disk (1609 twice; 481 twice;"
+  },
+  {
+   "line": 3100,
+   "number": "481",
+   "text": "tally (254, 257, 265); 10 of the disk (1609 twice; 481 twice;"
+  },
+  {
+   "line": 3101,
+   "number": "2,000",
+   "text": "2,000 twice; 2,092 twice; 3,089; 3,090), by df and du; 5 of"
+  },
+  {
+   "line": 3101,
+   "number": "2,092",
+   "text": "2,000 twice; 2,092 twice; 3,089; 3,090), by df and du; 5 of"
+  },
+  {
+   "line": 3101,
+   "number": "3,089",
+   "text": "2,000 twice; 2,092 twice; 3,089; 3,090), by df and du; 5 of"
+  },
+  {
+   "line": 3101,
+   "number": "3,090",
+   "text": "2,000 twice; 2,092 twice; 3,089; 3,090), by df and du; 5 of"
+  },
+  {
+   "line": 3102,
+   "number": "351",
+   "text": "git's names (351; 1,105 four times), by lines of my own; 4 of"
+  },
+  {
+   "line": 3102,
+   "number": "1,105",
+   "text": "git's names (351; 1,105 four times), by lines of my own; 4 of"
+  },
+  {
+   "line": 3103,
+   "number": "208.8",
+   "text": "the areas (208.8 twice and 4,202.2, each a subtraction by a"
+  },
+  {
+   "line": 3103,
+   "number": "4,202.2",
+   "text": "the areas (208.8 twice and 4,202.2, each a subtraction by a"
+  },
+  {
+   "line": 3104,
+   "number": "222",
+   "text": "tool of unrounded values the records hold; 222, the sum of"
+  },
+  {
+   "line": 3105,
+   "number": "172",
+   "text": "113 and 109 by a tool); 1 the walk's 172 lines; 1 .git's"
+  },
+  {
+   "line": 3108,
+   "number": "267",
+   "text": "Forecasts in all: 267 cells, 68 not held, 2 not judged."
+  },
+  {
+   "line": 3112,
+   "number": "246.9",
+   "text": "At the 246.9 read I left UNKNOWN whether his reader prints the"
+  },
+  {
+   "line": 3136,
+   "number": "1,109",
+   "text": "by donnie-head.film.json) use none of the 466; 1,109 of the"
+  },
+  {
+   "line": 3137,
+   "number": "7,856",
+   "text": "7,856 other triangles use one or more. So the division of 0"
+  },
+  {
+   "line": 3144,
+   "number": "268",
+   "text": "Forecasts in all: 268 cells, 68 not held, 2 not judged."
+  },
+  {
+   "line": 3148,
+   "number": "1,109",
+   "text": "In the block above I wrote the 466 and the 1,109 \"by a line of"
+  },
+  {
+   "line": 3156,
+   "number": "205",
+   "text": "205, 228 and 676, in all 1,109 (sum by a tool). The same 466"
+  },
+  {
+   "line": 3156,
+   "number": "228",
+   "text": "205, 228 and 676, in all 1,109 (sum by a tool). The same 466"
+  },
+  {
+   "line": 3156,
+   "number": "676",
+   "text": "205, 228 and 676, in all 1,109 (sum by a tool). The same 466"
+  },
+  {
+   "line": 3156,
+   "number": "1,109",
+   "text": "205, 228 and 676, in all 1,109 (sum by a tool). The same 466"
+  },
+  {
+   "line": 3157,
+   "number": "1,109",
+   "text": "and 1,109 as today's line. It is in NOT_MET.md and in the"
+  },
+  {
+   "line": 3174,
+   "number": "900",
+   "text": "under timeout 900, its words kept in /dev/shm/s1/fsck.log. The"
+  },
+  {
+   "line": 3177,
+   "number": "900",
+   "text": "- FS1: it ends within 900 s with exit 0."
+  },
+  {
+   "line": 3186,
+   "number": "3,088",
+   "text": "holds my \"exit 0\" line alone); my tree clean; disk / 3,088 MB"
+  },
+  {
+   "line": 3187,
+   "number": "14,562",
+   "text": "before and after. Git counts 14,562 loose objects and 140,945"
+  },
+  {
+   "line": 3187,
+   "number": "140,945",
+   "text": "before and after. Git counts 14,562 loose objects and 140,945"
+  },
+  {
+   "line": 3189,
+   "number": "50,000,000",
+   "text": "50,000,000 B at my tip nor at the scratch branch's 56f357f0e"
+  },
+  {
+   "line": 3199,
+   "number": "271",
+   "text": "Forecasts in all: 271 cells, 68 not held, 2 not judged."
+  },
+  {
+   "line": 3206,
+   "number": "210",
+   "text": "It spoke: exit 2, 210 lines."
+  },
+  {
+   "line": 3207,
+   "number": "210",
+   "text": "- FS4 FELL on the count: 210 lines; I forecast 22 or 44. Held on"
+  },
+  {
+   "line": 3208,
+   "number": "210",
+   "text": "the kind: all 210 read \"invalid reflog entry\", each names one"
+  },
+  {
+   "line": 3227,
+   "number": "272",
+   "text": "Forecasts in all: 272 cells, 69 not held, 2 not judged."
+  },
+  {
+   "line": 3233,
+   "number": "13409779",
+   "text": "on ecafd11e and 119.2 on the scratch 13409779 (his reader's two"
+  },
+  {
+   "line": 3263,
+   "number": "13409779",
+   "text": "ecafd11e NOT FITTED; the scratch 13409779 NOT FITTED, a scratch"
+  },
+  {
+   "line": 3279,
+   "number": "61.4",
+   "text": "- PW5 held: 51 of the 83 lie in the two ends' boxes (61.4 in"
+  },
+  {
+   "line": 3293,
+   "number": "277",
+   "text": "Forecasts in all: 277 cells, 69 not held, 2 not judged."
+  },
+  {
+   "line": 3340,
+   "number": "231",
+   "text": "over 10 degrees on the scratch, the two ends hold 231 of 342"
+  },
+  {
+   "line": 3344,
+   "number": "281",
+   "text": "Forecasts in all: 281 cells, 69 not held, 2 not judged."
+  },
+  {
+   "line": 3348,
+   "number": "231",
+   "text": "The three sums 231, 86 and 42 were written into the block"
+  },
+  {
+   "line": 3352,
+   "number": "231",
+   "text": "in the same step after the writing, printed 231, 86, 42 (115"
+  }
+ ]
+}

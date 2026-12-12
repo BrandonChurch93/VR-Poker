@@ -1,0 +1,244 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "pipeline/heads/donnie/tripo/second_builder/B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 3355,
+ "toLine": 3520,
+ "records": 52,
+ "leaves": 875,
+ "least": 100.0,
+ "numbersRead": 194,
+ "foundInARecord": 148,
+ "foundInNone": 46,
+ "notFound": [
+  {
+   "line": 3356,
+   "number": "3078",
+   "text": "## The check of this paper's lines 3078 to 3354: FORECAST (6:04 PM MT)"
+  },
+  {
+   "line": 3358,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on lines 3078 to 3354 against"
+  },
+  {
+   "line": 3358,
+   "number": "3078",
+   "text": "The tool of 700532846, not changed, on lines 3078 to 3354 against"
+  },
+  {
+   "line": 3358,
+   "number": "3354",
+   "text": "The tool of 700532846, not changed, on lines 3078 to 3354 against"
+  },
+  {
+   "line": 3368,
+   "number": "3078",
+   "text": "## The check of lines 3078 to 3354: the read (6:04 PM MT). VK17 FELL; VK18 held, with a mi"
+  },
+  {
+   "line": 3370,
+   "number": "700532846",
+   "text": "Tool of 700532846, not changed; forecast at 4779c71af before the"
+  },
+  {
+   "line": 3374,
+   "number": "217",
+   "text": "- VK17 FELL: 217 numbers read, 186 found in a record (85.7 in"
+  },
+  {
+   "line": 3374,
+   "number": "186",
+   "text": "- VK17 FELL: 217 numbers read, 186 found in a record (85.7 in"
+  },
+  {
+   "line": 3374,
+   "number": "85.7",
+   "text": "- VK17 FELL: 217 numbers read, 186 found in a record (85.7 in"
+  },
+  {
+   "line": 3378,
+   "number": "267",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3378,
+   "number": "268",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3378,
+   "number": "271",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3378,
+   "number": "272",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3378,
+   "number": "277",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3378,
+   "number": "281",
+   "text": "tally (267, 268, 271, 272, 277, 281); 8 of the points with a"
+  },
+  {
+   "line": 3379,
+   "number": "1,109",
+   "text": "normal of length 0 (1,109 four times; 7,856; 205; 228; 676:"
+  },
+  {
+   "line": 3379,
+   "number": "7,856",
+   "text": "normal of length 0 (1,109 four times; 7,856; 205; 228; 676:"
+  },
+  {
+   "line": 3379,
+   "number": "205",
+   "text": "normal of length 0 (1,109 four times; 7,856; 205; 228; 676:"
+  },
+  {
+   "line": 3379,
+   "number": "228",
+   "text": "normal of length 0 (1,109 four times; 7,856; 205; 228; 676:"
+  },
+  {
+   "line": 3381,
+   "number": "900",
+   "text": "9 of git's walk (900 twice; 3,088; 14,562; 140,945;"
+  },
+  {
+   "line": 3381,
+   "number": "3,088",
+   "text": "9 of git's walk (900 twice; 3,088; 14,562; 140,945;"
+  },
+  {
+   "line": 3381,
+   "number": "14,562",
+   "text": "9 of git's walk (900 twice; 3,088; 14,562; 140,945;"
+  },
+  {
+   "line": 3381,
+   "number": "140,945",
+   "text": "9 of git's walk (900 twice; 3,088; 14,562; 140,945;"
+  },
+  {
+   "line": 3382,
+   "number": "50,000,000",
+   "text": "50,000,000; 210 three times), by lines of my own; 1 a share"
+  },
+  {
+   "line": 3382,
+   "number": "210",
+   "text": "50,000,000; 210 three times), by lines of my own; 1 a share"
+  },
+  {
+   "line": 3383,
+   "number": "61.4",
+   "text": "(61.4) by a tool. None stands as a count where a record"
+  },
+  {
+   "line": 3385,
+   "number": "205",
+   "text": "- A MISS found by it: 205, 228 and 676 at line 3156 were added"
+  },
+  {
+   "line": 3385,
+   "number": "228",
+   "text": "- A MISS found by it: 205, 228 and 676 at line 3156 were added"
+  },
+  {
+   "line": 3385,
+   "number": "676",
+   "text": "- A MISS found by it: 205, 228 and 676 at line 3156 were added"
+  },
+  {
+   "line": 3385,
+   "number": "3156",
+   "text": "- A MISS found by it: 205, 228 and 676 at line 3156 were added"
+  },
+  {
+   "line": 3386,
+   "number": "191",
+   "text": "by head (191 and 14; 224 and 4; 674 and 2); only their sum"
+  },
+  {
+   "line": 3386,
+   "number": "674",
+   "text": "by head (191 and 14; 224 and 4; 674 and 2); only their sum"
+  },
+  {
+   "line": 3387,
+   "number": "1,109",
+   "text": "1,109 was by a tool. Added by a tool now: 205, 228, 676. No"
+  },
+  {
+   "line": 3387,
+   "number": "205",
+   "text": "1,109 was by a tool. Added by a tool now: 205, 228, 676. No"
+  },
+  {
+   "line": 3387,
+   "number": "228",
+   "text": "1,109 was by a tool. Added by a tool now: 205, 228, 676. No"
+  },
+  {
+   "line": 3387,
+   "number": "676",
+   "text": "1,109 was by a tool. Added by a tool now: 205, 228, 676. No"
+  },
+  {
+   "line": 3405,
+   "number": "500",
+   "text": "799: jawOpen alone at 0.6: 150 to 500; the smile's pair alone"
+  },
+  {
+   "line": 3406,
+   "number": "300",
+   "text": "at 1: 300 to 700; his laugh's peak: 650 to 730."
+  },
+  {
+   "line": 3406,
+   "number": "650",
+   "text": "at 1: 300 to 700; his laugh's peak: 650 to 730."
+  },
+  {
+   "line": 3406,
+   "number": "730",
+   "text": "at 1: 300 to 700; his laugh's peak: 650 to 730."
+  },
+  {
+   "line": 3416,
+   "number": "308599574",
+   "text": "forecast at 308599574 before the runs. Records: his reader's on"
+  },
+  {
+   "line": 3458,
+   "number": "486",
+   "text": "799 over 10 degrees in the box. My own line 486 of this paper"
+  },
+  {
+   "line": 3459,
+   "number": "650",
+   "text": "holds the 717 too. So JF1's part on his laugh's peak (650 to"
+  },
+  {
+   "line": 3460,
+   "number": "730",
+   "text": "730) was NO FORECAST; JF1 is a forecast on its two other"
+  },
+  {
+   "line": 3484,
+   "number": "450",
+   "text": "- WS2: on the scratch, over 10 degrees in the box: 450 to 680."
+  },
+  {
+   "line": 3484,
+   "number": "680",
+   "text": "- WS2: on the scratch, over 10 degrees in the box: 450 to 680."
+  }
+ ]
+}

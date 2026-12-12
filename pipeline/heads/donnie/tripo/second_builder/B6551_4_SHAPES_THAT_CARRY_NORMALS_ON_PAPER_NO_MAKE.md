@@ -3528,3 +3528,49 @@ records. Forecast:
 - VK20: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 3355 to 3520: the read (6:10 PM MT). VK19 NOT JUDGED, by a miss of mine; VK20 held. A flaw found in how I ran the checks
+
+Tool of 700532846, not changed; forecast at ccdc19075 before the
+runs. A check of my own paper; nothing in his records bears on
+it. I ran it three times, and that is the miss:
+1. with his record shape_normals_at_the_laugh_and_the_blink.
+   json added to the records, which the forecast did not name:
+   178 of 194 found (91.8 in 100). File overwritten.
+2. without his record, but the pattern b6635_*.json took in
+   the file run 1 had just written: 187 of 194. Spoiled; file
+   removed.
+3. with every record named "_check_of_" left out (7 of them),
+   52 records: 148 of 194 found (76.3 in 100), 46 in none.
+   This is the record that stands: b6437/b6635_check_of_the_4_
+   papers_lines_3355_to_3520_against_the_records_they_name.json.
+- VK19 (70 to 90 in 100) NOT JUDGED: run 1 reads above it, run 3
+  inside it, and I changed the records after I saw a number.
+- VK20 held on run 3's list, read by eye: the 46 are the check
+  before said again (3078, 3354, 217, 186, 85.7, 700532846, the
+  tallies 267 to 281, 1,109, 7,856, 205, 228, 676, 191, 674,
+  git's walk's 900 to 210, 61.4), line and commit names (3156,
+  486, 308599574) and forecasts' bounds (500, 300, 650, 730,
+  450, 680). None stands as a count where a record holds
+  another number.
+THE FLAW. A check's own record holds, in its list of numbers
+not found, the paper's numbers. My pattern b6635_*.json (and
+b6632_, b6609_) took such records in as records, so a number
+the paper says again was "found" in the check before. So the
+shares of VK13 (68.5), VK15 (71.4) and VK17 (85.7) each stand
+as run and each counts the checks' own records among its
+records. Run again on lines 3078 to 3354 with those left out,
+A READ WITH NO FORECAST: 166 of 217 found (76.5 in 100), 51 in
+none (record b6437/b6635_check_of_the_4_papers_lines_3078_to_
+3354_run_again_with_the_checks_own_records_left_out.json).
+The numbers that fell out of "found" by it, read by eye: said
+again from the check before, but for four of the areas (208.8;
+4,202.2; 246.9 mm2; 222 triangles), which no record holds as
+such: each is a subtraction or a sum of cells of the two b6632
+area records. Made again now by a line of my own, NOT a
+committed reader: 208.8, 4,202.2, 246.9 and 222, the same. No
+number wrong. Lines 2644 to 2868 and 2869 to 3077 are not run
+again yet.
+A second miss of order: 289 and 176 above (6:08 PM) were
+written in the same command as the line that printed them.
+Forecasts in all: 291 cells, 71 not held, 3 not judged.
