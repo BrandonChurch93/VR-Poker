@@ -751,3 +751,5 @@ Rough 0ede6f9a: 97,445 / 110,682 / 174,884 / 277,909 (318,406); 5.727 / 5.365 / 
 The two counts run against each other. Sums in memory; none picked.
 Why: NOT READ. Nothing MET. Item 204.
 Next: forecast, one start: the four by point-frames over 10 degrees. Mail 7:12 AM.
+
+SENT 6:47 AM MT Dec 12 (the words above, 149 by wc -w).
