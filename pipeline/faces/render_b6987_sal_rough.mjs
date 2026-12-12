@@ -3,11 +3,12 @@ import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from "no
 import { extname, join, resolve } from "node:path";
 import { chromium } from "playwright";
 
-const [DIST_DIR, TAG, OUT_DIR, FORCED_LOWEST_ARG] = process.argv.slice(2);
+const [DIST_DIR, TAG, OUT_DIR, FORCED_CUT_ARG, FORCED_LOWEST_ARG] = process.argv.slice(2);
 if (!DIST_DIR || !TAG || !OUT_DIR) {
-  console.error("Usage: node pipeline/faces/render_b6987_sal_rough.mjs <distDir> <tag> <outDir> [forcedLowestFrame]");
+  console.error("Usage: node pipeline/faces/render_b6987_sal_rough.mjs <distDir> <tag> <outDir> [forcedCutFrame30] [forcedLowestFrame30]");
   process.exit(1);
 }
+const FORCED_CUT = FORCED_CUT_ARG !== undefined ? Number(FORCED_CUT_ARG) : null;
 const FORCED_LOWEST = FORCED_LOWEST_ARG !== undefined ? Number(FORCED_LOWEST_ARG) : null;
 mkdirSync(OUT_DIR, { recursive: true });
 
@@ -41,13 +42,7 @@ const startServer = async (distDir) => {
 const FOV = 16.0;
 const SEAT_EYE = [0, 1.15, 0.95];
 const W = 320, H = 240;
-const CUT_FRAMES = [
-  { key: "cut_m2", label: "cut-8t (t=9284)", frame30: 4642 },
-  { key: "cut_m1", label: "cut-4t (t=9288)", frame30: 4644 },
-  { key: "cut_0", label: "cut (t=9292)", frame30: 4646 },
-  { key: "cut_p1", label: "cut+4t (t=9296)", frame30: 4648 },
-  { key: "cut_p2", label: "cut+8t (t=9300)", frame30: 4650 },
-];
+const TICKS = 18000;
 
 const { srv, url } = await startServer(DIST_DIR);
 const browser = await chromium.launch({
@@ -65,40 +60,68 @@ page.on("pageerror", (e) => errors.push(String(e)));
 await page.goto(`${url}/?tier=rough&capture=1`, { waitUntil: "domcontentloaded", timeout: 90000 });
 await page.waitForFunction(() => Boolean(window.vrPoker?.ready), null, { timeout: 90000 });
 
-const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame }) => {
+const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, TICKS, forcedCutFrame, forcedLowestFrame }) => {
   const v = window.vrPoker;
   await v.ready;
   v.setCaptions(false);
   v.setFormat(W, H);
-  const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: 9320, autoplay: true, captions: false });
+  const tkC = await v.makeTake({ preset: "night.first", seed: 2, ticks: TICKS, autoplay: true, captions: false });
 
-  // B6995 (2) gate: check in-page before any still is kept that Sal's action at t=9284 is laugh
+  // B7003 (1): extract all of Sal's laugh windows from parsed.slices.men inside the page
   const parsed = JSON.parse(tkC.text);
   const menRows = parsed.slices?.men || [];
+  const getSal = (val) => val?.Sal ?? val?.sal ?? null;
+
+  const laughWindows = [];
+  let activeSince = null;
+  for (const [tk, val] of menRows) {
+    const sal = getSal(val);
+    if (!sal) continue;
+    if (sal.action === "laugh") {
+      if (activeSince !== sal.actionSince) {
+        if (activeSince !== null) {
+          laughWindows.push({ since: activeSince, until: tk, dur: tk - activeSince, cut: true });
+        }
+        activeSince = sal.actionSince;
+      }
+    } else if (activeSince !== null) {
+      const wasCut = Boolean(sal.cut && sal.cutOf?.action === "laugh");
+      laughWindows.push({ since: activeSince, until: tk, dur: tk - activeSince, cut: wasCut });
+      activeSince = null;
+    }
+  }
+  if (activeSince !== null) {
+    laughWindows.push({ since: activeSince, until: TICKS, dur: TICKS - activeSince, cut: false, openAtEnd: true });
+  }
+
+  const cutLaugh =
+    laughWindows.find((w) => w.cut && w.dur <= 112 && w.until + 8 <= TICKS && w.since >= 8) ||
+    laughWindows.find((w) => w.cut && w.until + 8 <= TICKS && w.since >= 8) ||
+    null;
+
+  if (!cutLaugh) {
+    return {
+      aborted: true,
+      autoplay: parsed.autoplay,
+      startTick: parsed.startTick,
+      ticks: parsed.ticks,
+      laughWindows,
+    };
+  }
+
+  const shortLaugh =
+    (cutLaugh.dur <= 112 ? cutLaugh : null) ||
+    laughWindows.find((w) => w.dur <= 112 && !w.openAtEnd) ||
+    cutLaugh;
+
   const actionAt = (t) => {
     let cur = menRows.length ? menRows[0][1] : null;
     for (const [tk, val] of menRows) {
       if (tk <= t) cur = val;
       else break;
     }
-    return cur?.Sal?.action ?? cur?.sal?.action ?? null;
+    return getSal(cur)?.action ?? null;
   };
-  const salAction9284 = actionAt(9284);
-  if (salAction9284 !== "laugh") {
-    return {
-      aborted: true,
-      salAction9284,
-      autoplay: parsed.autoplay,
-      startTick: parsed.startTick,
-      actions: {
-        t9252: actionAt(9252),
-        t9284: salAction9284,
-        t9288: actionAt(9288),
-        t9292: actionAt(9292),
-        t9296: actionAt(9296),
-      },
-    };
-  }
 
   await v.loadTake(tkC.text);
 
@@ -121,11 +144,14 @@ const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, for
     return { downPitchDeg, pos };
   };
 
+  const cutFrame30 = forcedCutFrame !== null ? forcedCutFrame : Math.floor(cutLaugh.until / 2);
   let lowestFrame = forcedLowestFrame;
   if (lowestFrame === null) {
     let maxDown = -Infinity;
-    lowestFrame = 4626;
-    for (let f = 4626; f <= 4644; f += 2) {
+    const fStart = Math.ceil(shortLaugh.since / 2);
+    const fEnd = Math.max(fStart, Math.floor((shortLaugh.until - 2) / 2));
+    lowestFrame = fStart;
+    for (let f = fStart; f <= fEnd; f += 2) {
       await v.frame(f);
       const h = readHead();
       if (h.downPitchDeg > maxDown) {
@@ -136,11 +162,15 @@ const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, for
   }
 
   const cells = [
-    ...CUT_FRAMES,
+    { key: "cut_m2", label: `cut-8t (t=${(cutFrame30 - 4) * 2})`, frame30: cutFrame30 - 4 },
+    { key: "cut_m1", label: `cut-4t (t=${(cutFrame30 - 2) * 2})`, frame30: cutFrame30 - 2 },
+    { key: "cut_0", label: `cut (t=${cutFrame30 * 2})`, frame30: cutFrame30 },
+    { key: "cut_p1", label: `cut+4t (t=${(cutFrame30 + 2) * 2})`, frame30: cutFrame30 + 2 },
+    { key: "cut_p2", label: `cut+8t (t=${(cutFrame30 + 4) * 2})`, frame30: cutFrame30 + 4 },
     { key: "short_low", label: `short low (t=${lowestFrame * 2})`, frame30: lowestFrame },
   ];
 
-  await v.frame(4646);
+  await v.frame(cutFrame30);
   const refHead = readHead();
   const aim = [refHead.pos[0], refHead.pos[1] - 0.03, refHead.pos[2]];
 
@@ -160,8 +190,19 @@ const result = await page.evaluate(async ({ SEAT_EYE, FOV, W, H, CUT_FRAMES, for
       png,
     });
   }
-  return { aborted: false, salAction9284, autoplay: parsed.autoplay, lowestFrame, shots };
-}, { SEAT_EYE, FOV, W, H, CUT_FRAMES, forcedLowestFrame: FORCED_LOWEST });
+  return {
+    aborted: false,
+    autoplay: parsed.autoplay,
+    startTick: parsed.startTick,
+    ticks: parsed.ticks,
+    laughWindows,
+    cutLaugh,
+    shortLaugh,
+    cutFrame30,
+    lowestFrame,
+    shots,
+  };
+}, { SEAT_EYE, FOV, W, H, TICKS, forcedCutFrame: FORCED_CUT, forcedLowestFrame: FORCED_LOWEST });
 
 await page.close();
 await browser.close();
@@ -185,8 +226,13 @@ for (const s of result.shots) {
 const summary = {
   tag: TAG,
   elapsed_s,
-  salAction9284: result.salAction9284,
   autoplay: result.autoplay,
+  startTick: result.startTick,
+  ticks: result.ticks,
+  laughWindows: result.laughWindows,
+  cutLaugh: result.cutLaugh,
+  shortLaugh: result.shortLaugh,
+  cutFrame30: result.cutFrame30,
   lowestFrame: result.lowestFrame,
   shots: out,
   errors,
