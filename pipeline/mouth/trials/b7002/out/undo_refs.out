@@ -1,0 +1,13 @@
+== stage refs
+root free MB 571, /dev/shm free MB 1982, clock 6:56:55 AM
+listed 966, made new 939, moved 27, a ref listed twice 0, refs under refs/remotes/origin now 1156
+refs whose value now is not the fetch's: 0
+start: ok
+prepare: ok
+commit: ok
+update-ref exit 0
+refs under refs/remotes/origin after: 217
+refs not in the list whose value changed: 1
+new refs still there: 0; moved refs not at their old value: 0
+own branch here 04f22edfc, its tracking ref 04f22edfc
+root free MB 574, /dev/shm free MB 1981, clock 6:56:57 AM
