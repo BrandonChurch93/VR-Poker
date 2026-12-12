@@ -1,0 +1,100 @@
+paths at bcbbbe7c that match: 5; read: the first 60 at most
+src/world/lights.ts: 1816 lines, 89 match
+   369: * diffuse fill masked to bright sclera pixels (`smoothstep(0.18, 0.35, diffuseColor.g)`), leaving iris,
+   396:  if (fragmentShader.includes("/* world.lights:eyePoint */")) return fragmentShader;
+   415:          "    float wSclera = smoothstep( 0.22, 0.34, diffuseColor.g );",
+   436:          "    float wSclera = smoothstep( 0.18, 0.32, diffuseColor.g );",
+   453:          `    float wSclera = smoothstep( ${lidShade ? "0.18, 0.32" : "0.24, 0.38"}, diffuseColor.g );`,
+   456:          `    reflectedLight.indirectDiffuse += diffuseColor.rgb * vec3( ${scleraFill[0].toFixed(4)}, ${scleraFill[1].toFixed(4)}, ${scleraFill[2].toFixed(4)} ) * uEyeLamp * wSclera * wSpecHold;`,
+   500:    "  float wEyeLum = max( uEyeBulbColor.r, max( uEyeBulbColor.g, uEyeBulbColor.b ) );",
+   523:    "      wEyeLight.color = uEyeBulbColor;",
+   548:  return injectBlockOnce(withPars, EYE_END_ANCHOR, "world.lights:eyePoint", mirror.replace(`${EYE_END_ANCHOR}\n`, ""));
+   873:      mask: "smoothstep(0.24, 0.34, diffuseColor.r - diffuseColor.b) * smoothstep(0.10, 0.16, diffuseColor.b)",
+   879:      mask: "smoothstep(0.18, 0.28, diffuseColor.r - diffuseColor.b) * smoothstep(0.16, 0.22, diffuseColor.b)",
+   904:  group.name = "world.lights";
+   907:  lamp.name = "world.light.lamp";
+   917:  wide.name = "world.light.lamp-wide";
+   950:      top: makeMenSpot("world.light.man-top-sal", initMen.top, true),
+   951:      fill: makeMenSpot("world.light.man-fill-sal", initMen.fill),
+   954:      top: makeMenSpot("world.light.man-top-vince", initMen.top, true),
+   955:      fill: makeMenSpot("world.light.man-fill-vince", initMen.fill),
+   958:      top: makeMenSpot("world.light.man-top-donnie", initMen.top, true),
+   959:      fill: makeMenSpot("world.light.man-fill-donnie", initMen.fill),
+   963:  neon.name = "world.light.neon";
+   966:  flare.name = "world.light.flare";
+   968:  fill.name = "world.light.fill";
+   970:  bounce.name = "world.light.lamp-bounce";
+   1104:      eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+   1107:      eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+   1129:          const skinLiftGlsl = `float sY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+   1130:  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(sY), ${hsDesat.toFixed(4)}) * vec3(${hsR.toFixed(4)}, ${hsG.toFixed(4)}, ${hsB.toFixed(4)});`;
+   1133:          const cuffLiftGlsl = `float cY = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));
+   1134:  diffuseColor.rgb = mix(diffuseColor.rgb, vec3(cY), ${hcDesat.toFixed(4)}) * vec3(${hcR.toFixed(4)}, ${hcG.toFixed(4)}, ${hcB.toFixed(4)});`;
+   1148:            "    reflectedLight.directDiffuse += diffuseColor.rgb * (wHKey * wHDiff * wHGate);",
+   1166:            "    reflectedLight.directDiffuse += diffuseColor.rgb * (wCKey * wCDiff * wCGate);",
+   1184:              vs = injectBlockOnce(vs, "#include <begin_vertex>", "world.lights:handFillV", "vHandPart = _part;");
+   1188:                "world.lights:handFillWP",
+   1201:                "world.lights:handFillMap",
+   1213:                "world.lights:handFillLight",
+   1221:    reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+   1224:    reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45 + 0.55 * hfView));
+   1237:                "world.lights:handCuffWP",
+   1249:                "world.lights:handCuffMap",
+   1257:                "world.lights:handCuffLight",
+   1264:  reflectedLight.indirectDiffuse += diffuseColor.rgb * cuffFill * (0.45 + 0.55 * hfShadow) * (0.55 + 0.45 * hfView);
+   1275:                  "world.lights:handSkinWP",
+   1288:                  "world.lights:handSkinMap",
+   1297:                "world.lights:handSkinLight",
+   1298:                `{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse += diffuseColor.rgb * uHandFillColor * (hfShadow * (0.45
+   1315:      uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
+   1317:      HELD_CARD_FILL_UNIFORM.value.set(lampColour.r * cs, lampColour.g * cs, lampColour.b * cs);
+   1325:      uHandFillColor.value.set(0, 0, 0);
+   1387:              "world.lights:headSkinV",
+   1400:                ? `\n  {\n    float sbY = smoothstep(-0.012, -0.004, vHeadRestPos.y) * (1.0 - smoothstep(0.022, 0.032, vHeadRestPos.y));\n    float sbZ = smoothstep(0.005, 0.028, vHeadRestPos.z);\n    float sbX = 1.0 - smoothstep(0.068, 0.095, abs(vHeadRestPos.x));\n    float sbL = dot(diffuseC
+   1405:                ? `\n  {\n    float vbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float vbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float vbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.x));\n    float vbL = dot(diffuseCo
+   1410:                ? `\n  {\n    float dbY = smoothstep(0.008, 0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.036, 0.048, vHeadRestPos.y));\n    float dbZ = smoothstep(-0.005, 0.018, vHeadRestPos.z);\n    float dbX = 1.0 - smoothstep(0.070, 0.102, abs(vHeadRestPos.x));\n    float dbL = dot(diffuseCo
+   1427:              ? `\n  if (uDonnieHairGain > 0.0001) {\n    float dhL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));\n    float dhRegion = max(smoothstep(0.050, 0.062, vHeadLocalPos.y), smoothstep(-0.035, -0.055, vHeadLocalPos.z));\n    float dhMask = dhRegion * (1.0 - smoothstep(0.08, 0.
+   1449:                "world.lights:headSkinGrade",
+   1452:                  "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+   1458:                        "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
+   1459:                        "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+   1463:                        "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+   1465:                  `  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+   1473:                        "    float lcRed = smoothstep(0.25, 0.55, (diffuseColor.r - diffuseColor.g) / max(diffuseColor.r, 0.001));",
+   1475:                        "    diffuseColor.r = mix(diffuseColor.r, min(diffuseColor.r, diffuseColor.g * 1.05), lcMask);",
+   1485:                "world.lights:headSkinRough",
+   1498:                ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ulCorner);\n    float ulY = smoothste
+   1503:              "world.lights:headSkinLight",
+   1504:              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${skinSpec.feltLo.toFixed(3)}, ${skin
+   1506:            if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+   1511:                  "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLight.directDiffuse += ( hw > 0.0 ? ( dotNLWrap * directLig
+   1527:      uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+   1537:      uSalRimColor.value.set(0.24 * ns, 0.05 * ns, 1.0 * ns);
+   1539:      uSalRimColor.value.set(0, 0, 0);
+   1566:              "world.lights:salJacketV",
+   1578:              "world.lights:salJacketLight",
+   1585:  reflectedLight.indirectDiffuse += diffuseColor.rgb * (uSalJacketLamp * vec3(1.05, 0.88, 1.02) * 0.4800) * (sjShadow * (0.25 + 0.75 * sjFelt));
+   1628:              "world.lights:menBodySkinV",
+   1634:              ? "float bsMask = smoothstep(0.54, 0.60, diffuseColor.r) * smoothstep(0.20, 0.25, diffuseColor.r - diffuseColor.g) * smoothstep(0.30, 0.36, diffuseColor.r - diffuseColor.b);"
+   1636:                ? "float bsMask = smoothstep(0.22, 0.28, diffuseColor.r) * smoothstep(0.16, 0.21, diffuseColor.r - diffuseColor.g) * smoothstep(0.18, 0.23, diffuseColor.r - diffuseColor.b) * (1.0 - smoothstep(0.16, 0.22, diffuseColor.g));"
+   1652:                ? `\n    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\n    reflectedLight.directDiffuse *= bsDonnieLScale;\n    reflectedLight.indirectDiffuse *= bsDonnieLScale;\n    float bsDonnieNeck = 
+   1663:              "world.lights:menBodySkinColor",
+   1669:                "  diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * bsGrade, bsMask);",
+   1676:              "world.lights:menBodySkinRough",
+   1682:              "world.lights:menBodySkinLight",
+   1683:              `{\n  if (bsSkinMask > 0.001) {\n    float bsDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n    float bsShadow = smoothstep(${spec.shadowHi.toFixed(4)}, ${spec.shadowLo.toFixed(4)}, bsDirectY);\n    float bsNearFelt = smoothstep(1.02, 0.94, vBodySkinWo
+   1711:            vs = injectBlockOnce(vs, "#include <worldpos_vertex>", "world.lights:donnieHairV", "vDonnieHairLocalPos = transformed;");
+   1720:              "world.lights:donnieHairLight",
+   1755:              "world.lights:menHandLight",
+   1791:              "world.lights:heldCardYouV",
+   1804:              "world.lights:heldCardYouLight",
+   1805:              "{\n  float hcRaised = smoothstep(0.90, 0.96, vHeldCardWorldPos.y) * smoothstep(0.18, 0.30, vHeldCardWorldPos.z);\n  float hcFacing = smoothstep(0.05, 0.35, vHeldCardWorldNormal.z);\n  float hcFaceUv = 1.0;\n  #ifdef USE_MAP\n    hcFaceUv = step(0.33, vMapUv.y);\n  #endif\n  float
+src/world/look.ts: 188 lines, 0 match
+src/world/materials.ts: 346 lines, 4 match
+   179:    diffuseColor.rgb = mix(diffuseColor.rgb, wColourB, clamp(wTone, 0.0, 1.0));
+   186:    diffuseColor.rgb = mix(diffuseColor.rgb, wBand, below * (1.0 - clamp(wTone, 0.0, 1.0)));
+   188:    diffuseColor.rgb *= (1.0 + wStain.y * slow) * (1.0 - wDetail.z * (1.0 - wHeight));
+   340:    diffuseColor.rgb = mix(diffuseColor.rgb, mix(painted, wPupil, pupil), iris);
+src/world/smoke.ts: 314 lines, 0 match
+src/world/textures.ts: 294 lines, 0 match
+lines left out: 0 of 98; paths not read: 0

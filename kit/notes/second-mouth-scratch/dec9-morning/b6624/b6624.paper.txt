@@ -1,0 +1,58 @@
+b6624 paper, written 5:48:40 PM MT Dec 11 (clock read)
+Mail 497, the second mouth's builder to the lead, on B6624.
+
+RED AND MISSES FIRST
+RED, MEASURED: draw c129 on the base film (5:33:30 to 5:44:22 PM, 652 s): 8 failed, 8 passed; red by place 1, 5, 7, 8, 9, 12, 13, 15; no time-out; row 1 took 436.6 s of its 480 s. No red row that is on none of my lists.
+MISSES, mine:
+M1. Two sed build files (c129r.sed, c130v2.sed) ran before their push. Pushed after, at 6e3eaff2 and a757a58f.
+M2. One inline python line (two libraries' versions) and one compile check of c129r.py before its push.
+M3. One bare grep on my local copy of my page test, with no tool.
+M4. The by-file read was not whole before the draw. c122's first run read 70 of 340 paths. The second read 340, but its print left out the last 20 lines: the 4 paths after lights.ts were not seen. Read after the draw (c122c.out, 5 paths, 0 not read): none writes a lamp's colour. lights.ts itself was read by c118 before the draw.
+M5. c130 ran twice: my first window on ps1 was smaller than the iris.
+M6. Forecasts missed: Q6 as I wrote it (WAY B); P2; P3 by 0.9 px; the copy's parts of P4 and P5; R5's row part (12.4 px against 14 to 21).
+M7. The reader's own check against the sum MISSED in both runs. No check of the reader held.
+
+(3) THE TRACE, MEASURED (python3 c129r.py page_c129.film.log page_c124.film.log page_c115.film.log 30; print b6624/c129r.out)
+- By file: no line of the 340 .ts paths of src at bcbbbe7c writes a lamp's colour after its make.
+- The guard: colour 0 0 0 right after the still, strength 1.88, shown true; put back; stands as it was: true.
+- 170,416 px of the whole still differ. There is an answer.
+- The mouth's box: 34,124 of 69,760 px differ; mean Lum 123.27 > 115.10.
+- Row 1's block: 2,448 of 5,412 px; 124.73 > 123.82.
+- The lip's top band: 280 of 280 px; 160.73 > 153.40. The lip's box: 630 of 630 px; 151.01 > 130.87.
+- The +x end's 7 px: all 7 stay, change 0.0 Lum each. The lamp man-fill-donnie does not reach them. WAY A, as my sum said.
+- The low end's 19 px: mean 58.3 > 54.8. Dark with the lamp and without it.
+- Row 1 by the rule with the lamp black: 43 dark px in the same 15 columns (33 with it).
+- The upper teeth's mean over the outline: 169.97 > 168.65. Own check on the page's 170: HELD.
+- By my division of the printed means, lamp black: row 8's number 1.172 (the page's 1.064, the copy 1.18); row 7's 1.099 (the page's 1.058, the copy 0.986). A trace, not an offer.
+- Own checks HELD: first block against c124's, 0 of 5,412 px differ; row 1 by the rule, 33 px in 15 columns.
+- Forecast: Q1 to Q5 and Q7 to Q10 HELD; Q6 MISSED.
+
+(5) MOUTH OVER PUPILS, MEASURED (python3 c130.py /tmp/s113/base.film.glb page_c124.film.log /tmp/s113/ps1.hold.png its record /tmp/don/f3copy.png 30 /tmp/c130pics 34 16; prints b6624/c130.out, c130.v1.out)
+- The page's stills I hold keep only the mouth's box. The build's pupils are not in them.
+- The build by sum on the page's camera (the ball's point farthest along its +z): 140.8 px between the pupils.
+- The build by the reader on ps1.hold.png (a still I hold; film file 73a473d8, not the base; another camera place; eyeballs the same to 1e-6): 149.0 px at cut 40, 0 sides of the window touched. On the page's camera by the sum's scale: 148.9 px.
+- The sum stands 8.2 px under the reader. STATED from my own look at an enlarged /tmp crop: the reader's marks stand inside the dark discs. So the sum's pupils are not the picture's. Why: UNKNOWN, the head's side.
+- The copy by the same reader (the /tmp copy, full size): 149.4 px at cut 40; 149.1 to 150.0 over cuts 40, 60, 80.
+- By the reader on both, cut 40: mouth over pupils 1.054 build, 1.074 copy. Row over pupils 0.873 build, 0.790 copy.
+- At the build's pupils the copy's mouth would be 160.0 px; the build's is 157: under by 3.0. The copy's row would be 117.6 px; the build's is 130: over by 12.4.
+- Over the three cuts: the mouth under by 1.5 to 3.0 px, the row over by 12.4 to 13.5 px.
+- So by this read row 13's share (0.828 against 0.735) is laid to the row, not to the mouth. The row's width is my piece's.
+- The dark at both corners: 27 px build, 42.5 px copy.
+- By the sum's pupils instead (first run): mouth over by 5.5 px, row over by 18.6 px. The row carries the larger part either way.
+
+WHAT MY READER CANNOT READ
+- It cannot part pupil from iris. It takes the dark px that hang together. On the copy iris and pupil are one dark lot with a highlight.
+- No check of it held. I hold its middles to about 3 px, STATED from my own look. With the copy's pupils 3 px either way (my division): the mouth from under by 6.3 to over by 0.2 px; the row over by 10.0 to 14.7 px.
+- The build's pupils on the base film from the page's camera: not read off a still. ps1 is another film file.
+- The copy's camera, lens and head turn.
+- The copy's 160.5, 118, 15.5 and 27 px are STATED by my page test's lines 83 and 84. Its right gap hangs on the dark cut (0 px at 60, 27 at 70).
+
+UNKNOWN: why the 7 px at the +x end are dark (not man-fill-donnie); why box x 255 falls; the cause of the three columns (132, 154, 179); what a head file with shapes' normals would draw; why the sum's pupils stand 8 px inside the picture's; which side departs from the copy on rows 5, 7, 9, 12 left.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right green on the base, RED at the turn of c115; rows 10 and 11 under the named weakness, row 10 green by one px; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands marked as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the trace of L5: answered for the 7 px, their cause not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner. The lamps' file read only. The lay is gone from /tmp.
+
+NEXT: (6) row 1 on the head's scratch file waits for the file's name from you. Until then at rest, no process open. Next report within 30 minutes.
