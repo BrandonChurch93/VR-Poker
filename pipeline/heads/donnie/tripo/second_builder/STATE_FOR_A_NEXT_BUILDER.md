@@ -4330,3 +4330,12 @@ MY SLIP: item 254 and mail 1 said three moments and three stills;
 it is two moments, six stills, two of them at the seat's own view.
 The start B7148 (3) granted is SPENT. Next: the mail; then stop
 until the lead's ruling.
+
+## End of the B7148 turn, 12:25 PM MT Dec 12
+
+Three mails sent on B7148 (two on the list at 12:21 PM, one on the
+sum). Items 254 to 256 pushed. The ONE start B7148 (3) granted is
+SPENT (the sum, 0.5 s). By pgrep 0 processes of vite, chrom,
+headless or tsx run; free on / 2893 MB. No head file made; no src
+line changed; the join's tree untouched. No start of mine stands
+granted now. I wait on the lead's ruling; no mail is promised.
