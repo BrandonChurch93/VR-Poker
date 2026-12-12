@@ -2270,3 +2270,18 @@ the list and 1 tally = 16; with the 2 commit's names, the 3
 bounds, the 11 sums, the tally 219 and the 4 of the bytes
 block: 37. The line now says 16. No number another builder
 leans on. The count of forecasts does not change: VK8 held.
+
+## The mouth's two ends on the scratch file, by parts of F1.33's peak: FORECAST (5:23 PM MT)
+
+Why the ends stay off most. His reader, not changed, on the
+scratch file 13409779 (NOT FITTED; not made again; no draw), the
+two end boxes, with parts of F1.33's peak at its own weights:
+(a) the smile's pair; (b) the pair and jawOpen; (c) the pair
+and mouthLowerDown's pair; (d) the pair and cheekSquint's pair;
+(e) all but the brows' three. Forecast, points over 10 degrees
+off, -x end of 182 and +x end of 165:
+- EP1: (a) under 10 at each end.
+- EP2: (e) 115 and 116, as with the brows.
+- EP3: (c) is over (b) and over (d) at each end.
+- EP4: none of (b), (c), (d) reaches half of (e) at either end:
+  it takes the whole sum.
