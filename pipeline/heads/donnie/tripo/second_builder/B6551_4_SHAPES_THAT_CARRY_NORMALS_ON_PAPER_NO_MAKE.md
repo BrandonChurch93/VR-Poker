@@ -9612,3 +9612,21 @@ the set, or is named and its row is 0 at the point. Read against his
 records: none holds these (rg by content at read NG, 0 files). Why:
 NOT READ. No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 612 cells, 134 not held, 5 not judged.
+
+### Forecast NK, written 3:26 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), rough 0ede6f9a, TIER rough, NOT FITTED; reader
+fdb794988 unchanged; run script /dev/shm/s1/nk.sh. NO head file
+made, no draw. One set: a row on every shape (57). The same
+parting as read NJ. No plan of a mend.
+
+- NK1 (a CHECK against read NH's record): further off 318,406,
+  stay 121,668.
+- NK2 (a GUESS): of the 121,668 that stay, over 90 in 100 lie
+  where 3 or more rows stand.
+- NK3 (a GUESS): among those that stay, the shape whose row
+  stands at the most point-frames is jawOpen.
+- NK4 (a GUESS): of the 121,668 that stay, under half lie where
+  a shape with no row there moves the point.
+No cause supposed.
