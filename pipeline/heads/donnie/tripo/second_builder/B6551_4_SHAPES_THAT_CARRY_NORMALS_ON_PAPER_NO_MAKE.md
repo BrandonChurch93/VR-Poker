@@ -7218,3 +7218,18 @@ lips' box). Over those:
   351,693 point-frames are further off than with no rows (the nine:
   147,399).
 - Tally: 475 cells, 113 not held, 4 not judged.
+
+### Forecast LD, written 11:22 PM MT, before the run
+
+The LC read again on the ROUGH, on paper, NO head file made, no
+draw, no row of a file touched (the rows stand in memory): rough
+0ede6f9a, TIER rough, NOT FITTED, join 0743e0b4e; three ways: no
+rows, the same nine shapes, a row on every shape of the rough
+(57). Same reader (1ed75c8f9), not changed. B6729 (3) stands: no
+rough scratch is made.
+
+- LD1 (a GUESS): the mean off falls in the order no rows, the
+  nine, every shape.
+- LD2 (a GUESS): with a row on every shape the mean off is under
+  5 degrees.
+No cause supposed.
