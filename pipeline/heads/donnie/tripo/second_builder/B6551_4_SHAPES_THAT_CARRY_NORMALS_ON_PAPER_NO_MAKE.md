@@ -2718,5 +2718,17 @@ Out of how many, from the two records b6437/b6609_his_reader_
 shape_normals_f133_peak_times_{0_5,0_25}_on_scratch_film_
 13409779.json, read now by a line of my own: his reader's
 pointsTheFaceMoves in the lips' box is 799 at half and 799 at a
-quarter; all of the head 9,650 at each. So 98 of 799 and 43 of
+quarter; all of the head 9,600 at half (1,914 over 10 degrees)
+and 9,463 at a quarter (646). So 98 of 799 and 43 of
 799. With no rows (ecafd11e): 517 of 799 and 179 of 799.
+
+## Wrong word 49, mine, set right (5:38 PM MT)
+
+At b913f6201 the block on B6632 said "all of the head 9,650 at
+each". I wrote it before the line that reads the records had
+printed: a guess set down as a read. The records say: his
+reader's pointsTheFaceMoves over all of the head is 9,600 at
+half the peak (1,914 over 10 degrees) and 9,463 at a quarter
+(646); 9,650 is the peak's. The lips' box is 799 at both, as
+written: 98 of 799 and 43 of 799 stand. Stood in a pushed paper
+for under 2 minutes; in no mail. The line now says so.
