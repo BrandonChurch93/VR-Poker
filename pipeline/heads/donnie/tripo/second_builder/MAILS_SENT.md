@@ -823,3 +823,15 @@ Why: NOT READ. Nothing MET. Item 210.
 Next: forecast, one start: his laugh's peak by rows standing. Mail 8:18 AM.
 
 SENT 7:52 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 7:56 AM MT Dec 12 (149 words)
+
+Clock 7:56 AM MT. Disk / 2977 MB. Tip 654f716e8. By sum; no head file made; nothing fitted, drawn, offered. OC, OD inside bound.
+MISSES FIRST: 164 of 730 forecasts fallen, 5 not judged. New: OC3, OC4, OC6, OD2, OD5.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_at_his_laughs_peak_parted_by_*.
+His laugh's peak, film ecafd11e, 799 points, by rows standing at the point 0, 1, 2, 3, 4 or more: points 9, 31, 198, 294, 267; mean off scaled 4.15, 7.36, 6.17, 7.65, 20.48; made 4.15, 7.2, 6.31, 7.68, 19.98.
+Where a cheekSquint's row stands (213 points): scaled 21.39, made 20.97, 76 of scaled's 110 over 20 degrees. The other 586: 7.93, 7.91; bar 5.
+Rough 0ede6f9a: 126 of 444: 28.99, 29.51; others 11.55, 11.16.
+None picked.
+Why: NOT READ. Nothing MET. Items 211, 212.
+Next: forecast, one start: that face, each shape's row left out in turn. Mail 8:22 AM.
