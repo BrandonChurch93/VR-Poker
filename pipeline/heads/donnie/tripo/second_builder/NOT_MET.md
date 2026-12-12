@@ -5775,3 +5775,35 @@ file and by sum only. The papers hold it in full:
 - Misses of this stretch: wrong words 38 to 40 and items 43 to 50
   of the one page; I sought the first builder's records and not
   my own (z1, z2, B5546). Forecasts: 86 cells, 31 not held.
+
+## B6609 to B6635 (the lead, 5:02 to 5:51 PM MT, Dec 11): written 6:02 PM MT
+
+Nothing built on a head of record, nothing fitted, drawn, turned,
+repainted, offered or laid. ONE scratch file made once (B6609
+(3)); it calls nothing MET (B6096 (3)). The paper that holds it
+in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
+- The scratch film 13409779 (9,957,220 B; NOT FITTED; float
+  NORMAL rows on 9 shapes inside the lips' box) by the first
+  builder's reader shape_normals.py at F1.33's peak (b6437/
+  b6609_scratch_film_13409779_his_reader_shape_normals_at_f133_
+  peak.json; ecafd11e's beside it): in the lips' box 342 of 799
+  points still over 10 degrees off (715 with no rows); largest
+  119.2 (110.6); 1,461.0 mm2 (5,663.2). All of the head 3,771 of
+  9,650 (4,144). Outside the box nothing changes by points.
+- NOT MET by this file, by the same reads: the two ends of the
+  mouth hold 231 of the 342 (115 of 182, 116 of 165); 83 points
+  of the box read FURTHER off with the rows by over 1 degree, 43
+  by over 10 (b6437/b6635_off_by_point_film_ecafd11e_against_
+  scratch_13409779_at_f133_peak.json).
+- NOT RUN, UNKNOWN: any draw of it; the join's fit on it (the
+  join's teeth_nodes.py line 40 stops on a head whose shapes
+  carry more than POSITION, by file; not mine to change, B6632
+  (2)); the second mouth's builder's one read by file (the
+  lead's to pass, B6635 (1)).
+- Misses since the block above (3:49 PM): wrong words 41 to 51
+  (each on the one page, items 57 on); at 5:35 PM a
+  fetch in a tree that shares this .git (1 GB; mended 5:53 PM
+  by the lead's order, B6635 (2); B6635 (3) now stands: no
+  fetch, no pull, no remote update in such a tree); a note on
+  the scratch branch with two unbacked lines (set right by
+  56f357f0e). Forecasts: 277 cells, 69 not held, 2 not judged.
