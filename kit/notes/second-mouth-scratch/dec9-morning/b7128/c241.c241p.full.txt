@@ -1,0 +1,20 @@
+c241, the one start of B7128 (1), my tool that reads the page at the hold on the film tier, the standing film alone, one picture for each casting light with its shadow alone off, handed to the page, label c241p. BEFORE at 11:47:05 AM: memory 7166 MB free; /tmp 3592 MB free; root 3592 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the made tool d90837af04f2, no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's 31 logs as named, the two start gates:  all hold
+THE READ STARTS at 11:47:10 AM on tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621
+THE READ ENDED at 11:54:08 AM: rc 1, 422 s; status lines of the run tree at the draw's tree: 0
+the run tree put back by checkout: rc 0
+ENDED FROM OUTSIDE: PAST THE WALL BOUND of 420 s at 11:54:07 AM (none, if nothing stands before this bracket)
+NPM'S LOGS: 31 names before, 32 after. NAMES GONE: 0 
+   new 1: 18_47_11 exec -- vite --port 38695 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0
+PROCESSES LEFT of the draw's kind: 0
+THE WATCHER: lowest free disk 3448 MB at 11:48:43 AM; lowest free memory 4319 MB at 11:47:35 AM; highest use of /dev/shm 1 MB used at 11:47:06 AM; reads 390
+THE FILES KEPT: c241p.second.json NOT THERE; 
+THE TOOL'S LINES (4 lines in the log; those that begin [c229], each cut at 700 letters):
+   [c229] second: FAILED after 416405 ms: page.evaluate: Target page, context or browser has been closed
+   other lines of the log, the first 4:     at readHold (/tmp/l99/c241.gen.mjs:58:31)|    at async file:///tmp/l99/c241.gen.mjs:306:17|
+THE FILES AFTER: the standing film 1b847a62d9b9, trial 6a754a5a16ac, copy 561730da1fec, the third copy e7d3b2f24be6, the file handed in 1b847a62d9b9
+AFTER at 11:54:13 AM: memory 7181 MB free; /tmp 3592 MB free; root 3592 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

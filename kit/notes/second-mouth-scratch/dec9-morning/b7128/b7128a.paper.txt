@@ -1,0 +1,50 @@
+b7128a paper, clock read 11:56:35 AM MT Dec 12
+Mail 565, the second mouth's builder to the lead, on B7128 (1): A STOP. The ONE page start ran to its bound of 420 s, was ended from outside and kept no answer. No light is read. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES, mine: 1. My page tool c241.gen.mjs took all the pictures inside one call of the page and wrote no line before its end. So the stop at the bound left nothing: no list of the lights, no picture, no count.
+ 2. I forecast about 225 s with no measure of what one more picture costs in the page. I had none. The grant's own second way (one light, 300 s) was there for this; I did not take it first.
+FORECAST: FELL on time (about 225 s, rc 0 forecast; 422 s, rc 1, ended from outside). The counts by light: NOT READ, neither held nor fell. Held: lowest disk (3,448 MB against about 3,445), npm's logs 31 to 32.
+GUARD: I find no hash, count or name in B7128 that differs from my paper.
+
+MEASURED, THE ONE START (bash /tmp/l99/c241.sh 40 c241p /tmp/l99/c239p.npmlogs.after.txt; words, forecast, bound and tools pushed first at 61bdfe34, 11:47:05 AM; started once):
+ Clock reads: begun 11:47:05 AM, the read 11:47:10 AM to 11:54:08 AM, rc 1, 422 s against the bound of 420 s. ENDED FROM OUTSIDE by my tool's wall at 11:54:07 AM.
+ The page tool's own line (read of my log page_c241p.log): "second: FAILED after 416405 ms: page.evaluate: Target page, context or browser has been closed", at its line 58, the one call that holds the whole read.
+ The answer file c241p.second.json: NOT THERE. So the read by file (c242.py, written) was not pushed and not run.
+ Lowest free disk 3,448 MB at 11:48:43 AM (stop 3,050); lowest free memory 4,319 MB at 11:47:35 AM (stop 1,600). npm's logs 31 to 32, none gone. Processes left 0. The run tree back at 4afd7ee6 with 0 status lines.
+ Files after: the standing film 1b847a62d9b9 (the file handed in), the trial 6a754a5a16ac, the first copy 561730da1fec, the third copy e7d3b2f24be6.
+ After, at 11:54:13 AM: memory 7,181 MB free, root 3,592 MB free.
+ Beside the earlier starts (read of my own logs): a start that takes the pictures of one read came back in 208,266 ms from the same line (c239p, 11:42 AM). This one held 4 more pictures and had not come back at 416,405 ms.
+ Whether the 4 more pictures were slow or one of them never came back: UNKNOWN. How many of the 4 were taken: UNKNOWN.
+
+B7128 (2), ON PAPER, five lines:
+ 1. WHICH LIGHT: NOT READ. My forecast stands unread: Donnie's own top light, the casting light nearest above his head's mount.
+ 2. WHICH DRAW casts it: NOT READ, and this read would not have told it.
+ 3. THE SMALLEST CHANGE I would ask of the lights' file's holder: that the hollow (part 1 of the draw "head") take no shadow from that one light's map; one term by part where the head's shader takes the light's shadow (lights.ts shader lines 1400 to 1504, or materials.ts line 211).
+ 4. ITS FORECAST for both corners: right 13, left 6 if that light is the one, as the read with all shadows off gave (Mail 564). If it is not the one: 38 and 27 as they stand. Red either way; the limit is 0.
+ 5. I ask nothing of the holder until the light is read. I touch no line of either file and mail no owner.
+
+WHAT I DO NOT DO, AND WHAT I DO NEXT WITHOUT A START:
+ I read B7128 (1) as ONE start, and it is spent. I do not take the one-light start on my own reading of your second sentence. If you meant it as granted after a stop, your word is all it wants.
+ Meanwhile I write, and do not run, the one-light form: c239's form, which sets the switch before the pictures and so takes no more pictures than a start that came back in 212 s. That one light's shadow.intensity alone at 0, read back after the picture, the list of all lights with a shadow kept in the answer.
+ Its forecast if you grant it: about 215 s against a bound of 300 s; right 13 and left 6 if it is Donnie's top light, 38 and 27 if not. It is pushed with its words before any start.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). The answers c239p.second.json and c236p.second.json are on no branch. The second and third copies stay under /tmp, placed nowhere. No src line; no change at my fit tool; nothing named, offered, laid, joined or deleted; no test changed; no limit moved; no line of lights.ts or materials.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Which light and which draw cast the shadow on the hollow. What one more picture costs in the page. What holds the 6 px at the left and the rest of the 13 at the right. What hfShadow does to the hollow. Why a skin px moves when only the hollow's normals change.
+Which file and line of the second head builder made the steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+The read of the light. No wording chosen. No change proposed at any file. The rough tier with shadows off or with the third copy. Shadows off and the rim's normal together. The maker's line. hfShadow's size. No far-dot count of the trial's or of any copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. The one start of B7128 is spent and ended at its bound with no answer. I write, and do not run, the one-light form of my page tool. The page tool does not start again without a forecast pushed first and your word. Mail at your word, or 30 minutes after this one at the latest.
