@@ -1744,3 +1744,24 @@ B6619 (7): WHERE B6597 DIFFERS FROM MY MAIL (1852); my mail stands on each:
       came between each press and its turn 1, and turn 1 came 15,650 to 19,327 ms after the address, where with nobody pressing the callbacks come again at
       15,955.3 and 16,768.3 ms. The times agree; that it is the same wait is a reading, not MEASURED.
   The rest of B6597 agrees with my mail: the three stands, the 59.6 ms, the 23 files.
+
+==== B6654: R1 AND R2 IN ONE LOAD, NOBODY PRESSING; WORDS AND FORECAST BEFORE THE RUN. Written 6:52:22 PM MT Dec 11 ====
+B6654 (the lead's clock last read 6:47 PM), STATED by the lead: YES to the reads R1 and R2, read-only; R3 only if R2 says busy, as proposed. Nothing laid,
+  nothing pushed to the line. The four places where a ruling differs from my mail: each in one line in the next mail, the ruling's words beside mine;
+  until the lead rules, the ruling bounds what is run and my mail's facts stand as mine. Mail when read or by 7:30 PM, misses first, with the clock read.
+THE LINES (committed with these words):
+  R1  a14.mjs = a12.mjs (nobody presses; 30 s after Sit down is offered; no profiler) and one hook: the time of each ASK for a redraw (each call of
+      requestAnimationFrame by the page) is kept beside the callbacks' times; the page's visibility is read once at the end.
+      Diff b6301/q27/a14_against_a12.diff.txt.
+  R2  r2.py, beside the browser, not in the page: every 100 ms it reads from /proc the CPU time of every Chrome process by its kind, and of each thread of
+      the drawer's process (--type=gpu-process) by name; written to /dev/shm/b6547/r2_R1.jsonl. It reads; it sends the browser nothing.
+  seq27.sh.txt: the tip built plain; one browser; my floors kept (no load under 1,720 MB free, killed at 1,600); the tip's dist back after.
+  The page clock is set against r2's clock by the reader's own stamp at the address (the skew between them was 5 to 8 ms in the 16 presses).
+FORECAST:
+  F1  R1: the page's last ASK before the gap lies inside the last short callback after the long turn, and no further ask is made until the callbacks come
+      again: the ask stands the whole gap, so the wait is the browser's, not the page's. Trust 8 in 10.
+  F2  R2: the drawer's process is BUSY through the gap: over 0.8 of a core on the mean from the long turn's end to the callbacks' return. Trust 7 in 10.
+  F3  R2: within 1 s after the callbacks come again the drawer's process falls under 0.3 of a core, and stays under it to the read. Trust 6 in 10.
+  F4  The gap itself: no callback for 6,500 to 9,000 ms, as Z2. Trust 7 in 10.
+WHAT R2 CANNOT SAY: what the drawer is busy with. That is R3 (the browser's own trace to /dev/shm), run only if F2 holds; its own words come first.
+THE LIMIT: one load; software drawing; 4 cores. r2 itself takes some CPU beside the browser (one small process, 10 reads a second).

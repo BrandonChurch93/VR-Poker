@@ -1,0 +1,7 @@
+20a21,22
+>   // --- B6654 R1, read only: the time of each ASK for a redraw (each call of requestAnimationFrame by the page), beside the callbacks' times kept above
+>   state.asks = []; { const r1 = window.requestAnimationFrame; window.requestAnimationFrame = (cb) => { try { if (state.asks.length < 8000) state.asks.push([performance.now(), state.frames]); } catch {} return r1(cb); }; }
+166c168
+<     const lobby = await page.evaluate(() => { const s = window.__b4561; return { cb0: s.cb0, cb1: s.cb1, frames: s.frames, ticks: s.ticks, press: s.press, now: performance.now(), links: s.links.map((l) => ({ kind: l.kind, marks: l.marks, 
+---
+>     const lobby = await page.evaluate(() => { const s = window.__b4561; return { asks: s.asks, vis: document.visibilityState, cb0: s.cb0, cb1: s.cb1, frames: s.frames, ticks: s.ticks, press: s.press, now: performance.now(), links: s.links
