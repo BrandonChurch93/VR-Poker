@@ -6650,6 +6650,77 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing fitted, offered or laid; no set picked.
   Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+264. Added 1:25 PM MT Dec 12: B7184 (2) and (3): /dev/shm by folder, MY MISS on whose it is,
+  the next item (the rough hairline) and its forecast; no start.
+  B7184 (2) and (3): THE LISTING OF /dev/shm, MY MISS ON IT, THE
+  NEXT ITEM, BY FILE, AND THE FORECAST, pushed before the read.
+  No start is asked or spent. NOTHING IS DELETED. Nothing
+  placed; no head file, maker or file of record changed.
+  Free on / 2814 MB; memory available 3524 MB. By pgrep
+  (0 lines) nothing runs.
+  MISS FIRST: my mail 1 of 1:09 PM and item 261 say of /dev/shm
+  "mine 52 MB; whose the rest is: NOT READ". Read now against
+  my own STATE: 13 of its 19 folders are named there as my own
+  scratch, 3,586 MB of the 3,663 (du's MB). The memory that
+  was short at the kill was held by MY OWN old scratch. Those
+  words of item 261 are taken back.
+  (2) THE LISTING: b7184_dev_shm_listing.md (this folder), a
+  table of 19 folders and the loose files: size by du -sm,
+  files, last change, whose by its path in my paper.
+  - Mine by my STATE: x 1,086 MB, rr3 879, f 611, t 510, g
+    171, m 116, o 91, s1 52, sh 31, k 31, q 4, pl1 2, fs1 2.
+    Last changed Dec 9 to Dec 11, but s1 (today).
+  - Named by files of my folder, not by my STATE: y1tree 26
+    (a scratch tree at the first builder's tip 78975dec9), h
+    14. Not named in my folder, whose NOT READ: b1dir 24,
+    h2test 13, sheets 4, jr 4. 32 loose files, 0.5 MB.
+  - WHAT OF MY 52 MB (s1) CAN GO, one line: 41 MB of it: the
+    31 MB record b6704 (7b13cc20; the same bytes stand zipped
+    in my pushed commit c2713f6f6, read by gunzip and sha in
+    this step) and the 10 MB scratch film b6609 (13409779, the
+    same bytes on my pushed scratch branch); the rest is this
+    session's bodies and my helper, and stays.
+  - Of the other 3,534 MB of mine: which folder still feeds an
+    open item is NOT READ folder by folder; x, rr3, f and t
+    (3,086 MB) are scratch of trials by my STATE. I delete
+    none before the lead's word.
+  (3) WHICH IS NEXT, one line: item (4) of my list (item 254),
+  THE ROUGH HAIRLINE; it is next in my own order, and of what
+  is left ((4), (8), (9)) it alone is on the rough tier and in
+  stills I hold.
+  BY FILE (NOT_MET_ONE_PAGE item 4, read in this step): 29 of
+  Brandon's points stand over 3 mm from the rough, the
+  greatest 3.44 mm; rules QH5 and QH6 worded, met by count,
+  NOT built; the ONE build unspent; the lead's choice.
+  - MY ARITHMETIC, not a measure: at 70 degrees and 1080 high
+    a mm at 1.221 m (the first builder's seat camera to its
+    aim) is 0.63 px: 3.44 mm is 2.17 px, the bar's 3 mm 1.89
+    px, the part over the bar (0.44 mm) 0.28 px. Where his
+    head stands from the seat's eye in the laugh: NOT READ.
+  - The page does not draw Brandon's copy: no start of a page
+    can read mm against it. What I can read by file: the
+    hairline's row, column by column, rough against film, in
+    the stills I hold at the seat's own view (seed 2, ticks
+    21659 and 21644), by a RULE OF MINE
+    (hairline_edge_px.tool.py, 79c3eaa7; py_compile ok; not
+    run): going down a column over his forehead, the first row
+    of Lum 110 or more for 6 rows after 3 or more rows under
+    70. Band at tick 21659: x 1625 to 1785, y 160 to 272 (set
+    on one crop of the rough still at 4 times; 161 columns);
+    at tick 21644 the band moved 45 px to the left.
+  THE FORECAST (by head):
+  - HL1: both stills hold a row in 120 or more of the 161
+    columns, at each tick.
+  - HL2: film's row less rough's: mean of size under 3 px;
+    columns of size over 4: under 30, at each tick.
+  - HL3: looking whole at 1430x804 I can NOT tell the rough's
+    hairline from the film's.
+  NO START IS ASKED: the stills are held and the page gives the
+  same bytes each time. WHAT THIS CANNOT SAY: mm against
+  Brandon's copy; whether QH5 or QH6 would be seen; at rest.
+  Nothing fitted, offered or laid; no set picked.
+  Why: NOT READ. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

@@ -4422,3 +4422,7 @@ Taken as you wrote it, not re-read by the lead; MEASURED by you unless marked: t
 Nothing placed, offered or laid; no head file, maker or file of record changed; nothing sent to a reader or another builder. No start under 1,640 MB free on root; stop at 1,600 MB.
 Mail by 1:45 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7184 (2) and (3): /dev/shm listed, my miss, the hairline's forecast pushed before the read, 1:25 PM MT Dec 12 (B7184 (2), (3); item 264)
+
+MISS: /dev/shm is 3,586 MB of 3,663 MY OWN old scratch by this STATE (13 of 19 folders), not 52 MB as mailed at 1:09 PM. Table: b7184_dev_shm_listing.md. NOTHING under /dev/shm is deleted before the lead's word. Of s1, 41 MB can go (b6704 json, bytes zipped in c2713f6f6; scratch film b6609, on the scratch branch). Next item: (4) the rough hairline, by file on held stills with hairline_edge_px.tool.py (79c3eaa7); forecast HL1 to HL3 in item 264; no start asked.
