@@ -1,0 +1,28 @@
+B6876 words 2, written after c181.sh's one start and before any run of c182.sh. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT c181 GAVE (print c181.out, whole print c181.full.txt; one start; 5 s; rc 0):
+ (a) Both films' asset line names pipeline/heads/donnie/tripo/fit.py, the head's maker. The head piece's extras say the
+     mouth's part is "by pipeline/mouth/fit_mouth.py". Trial: 67 shapes, 67 with a NORMAL step, all 67 kept sparse.
+     Base: 67 shapes, 0 with a NORMAL step.
+ (b) /tmp/l99/s6650tool is a copy of pipeline/mouth: 92 files. Six text files hold the word NORMAL. The one line that
+     writes a NORMAL into a film's shape: fit_mouth.py line 1580. It carries the given head's own steps (its used rows,
+     noughts for the new points, its loop rows). Lines 412 and 413 take them from the head given, if that head has them.
+     So fit_mouth.py makes no step of its own. The steps' numbers were made before it, in the head file it was given.
+     shape_normals_row.py (a row's tool) has a make that gives a head a NORMAL in every shape (lines 50, 56).
+ (c) No line under pipeline/ of the two work trees names both a target and NORMAL, but for blender/test/check_glb.py (a count).
+ NOT NAMED BY THIS READ: the tool and line that made the numbers in the head given to the trial's make.
+FORECASTS: (a) "a library or nothing": did not come; it names the head's maker. (b) a line found: came; in a file of
+ mine: came, but the line carries and does not make. (c) did not come as said: one line serves both films; the difference
+ is the head given. Cost under 15 s: came (5 s).
+MISS of c181: its per-file line for /tmp/wtJ/pipeline was cut at 180 letters, so whether heads/donnie/tripo/fit.py holds
+ the word NORMAL there is not in the print.
+
+WHAT c182.sh READS for B6876 (2): every folder of /tmp of 20 MB or more (not the two work trees, not the folder left as it
+ is): MB, files, and how many files and MB are byte for byte in the tree of a pushed tip (the tools tip, agent/mouth-inside,
+ the three work trees' HEADs, the draws' commit), and the biggest files on no tip. A list. It deletes nothing.
+FORECAST: folders of 20 MB or more: 10 to 25 (2 in 3). In the sum more MB on no tip than on a tip (2 in 3).
+ Cost 10 to 60 s (2 in 3); bound 150 s.
+What it cannot say: whether a folder is needed. A file on a tip may still be kept by a ruling.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
