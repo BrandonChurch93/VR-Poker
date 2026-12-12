@@ -1,0 +1,86 @@
+B6840: WHAT AN OFFER OF THE TRIAL WOULD BE. NOT OFFERED, NOT LAID.
+Written 11:50:45 PM MT, Dec 11 2026, by the table's second builder. Every
+number MINE, NOT CAST by the first table. Headset: UNKNOWN against
+every second and mm. Labels: MEASURED (the command is given or the
+print named), STATED (whose word), NOT READ.
+
+1 THE THING ITSELF
+ Branch twentyone/scratch-w-b6760-on-0743, tip fb4b3b9c, two commits on
+ the top 0743e0b4: cc4f98b7 (road W, the look before) and fb4b3b9c (the
+ scratch row). MEASURED: git diff --numstat 0743e0b4 fb4b3b9c; git diff
+ -U0 0743e0b4 fb4b3b9c -- src. 5 files, 493 lines in, 10 out:
+  src/core/world.ts                 22 in, 0 out   lines 266-278,
+    422-429, 1032: the field lookBefore on a man's state.
+  src/scenes/sal/puppet/system.ts   19 in, 0 out   lines 352-353,
+    375-391: where a look begins, the look before it is written.
+  src/scenes/table/draw.ts          38 in, 10 out  lines 172-206
+    (sliceThen), 1846 (in place of the top's 1811-1819), 1848-1849 (the
+    look in the cache's key, in place of the top's 1821).
+  tests/table.cutalone.test.ts      204 in, 0 out  a new file.
+  tests/table.thenhold.test.ts      210 in, 0 out  a new file (form A).
+ src/core/world.ts is the core's file and the row in src/core/
+ CONTRACT.md is owed and not mine to write: it stays words on paper.
+
+2 THE CHECKS RUN, WITH THEIR VERDICTS (all MEASURED, prints named)
+ On cc4f98b7 (b6760.3.result.txt): npm run typecheck exit 0; 34 files,
+  33 GREEN, 1 RED. The red: scene.donnie.mouth-inside, 9 of 10, 12 px
+  against 19; red the same on 0743e0b4 without the trial (the joiner's
+  print, its item 13). table.loosesteps 1 of 1 and table.fansteps 6 of
+  6, 0 steps over 60 mm: green on 0743e0b4 without the trial too
+  (STATED by the lead, B6798, the joiner's print; not run by me), so
+  the two rows say nothing for the trial.
+ On cc4f98b7 and 0743e0b4, seeds 2 and 1987 (b6820.2.cmp.txt): Sal's
+  left hold as posed for a tick gone by, against as drawn on it, on
+  734 and 1,136 ticks asked. The top: over 0.01 mm on 12 and 24 ticks,
+  farthest 4.936 and 16.780 mm. The trial: over on 1 and 2 ticks,
+  farthest 0.576 and 0.151 mm. Vince and Donnie 0.000 mm both ways.
+ On cc4f98b7 with the row laid in (b6840.1b): npm run typecheck exit 0.
+
+3 FORM A, ITS WORDS (tests/table.thenhold.test.ts, one row)
+ "rough, the night of seed 2, Sal's holds of 53836 and 57225: on every
+ tick a card asks, his left hold as posed is within 0.01 mm of it as
+ drawn". Posed by sliceThen through his built body's drawAt.
+ RED on the top form on 0743e0b4 (b6840.1a): exit 1; 4.936 mm at
+  53836, over on 1 of 12 ticks; 3.088 mm at 57225, over on 10 of 12.
+  It fell on the first bar; the second hold's expect was not reached.
+ GREEN on fb4b3b9c (b6840.1c): 1 of 1; 0.000 mm at both, 0 ticks over.
+ WHAT THE ROW IS NOT: it reads Sal's hand. It reads no card.
+
+4 WHAT (2) READ (b6840.2.cmp.txt and the eight prints beside it)
+ The probe zz_cardthen, the same file on both trees, the whole scene
+ drawn: the drawn place of each of the 5 cards that ask, on 18 ticks
+ through the hold, to 0.001 mm.
+  the hold of 56479 of seed 1987: trial against top, 0 of 114 lines
+   differ; the two prints are the same to the byte.
+  the hold of 53836 of seed 2: 0 of 108 lines differ; the same.
+ A CARD IS NOT SEEN TO GAIN at either hold.
+ WHY, STATED from my own reading of the code, not measured: both holds
+ are of the kind "down". For a card going down the drawer takes only
+ the turn from the posed hold (draw.ts line 1913 on cc4f98b7), and
+ Sal's fan has its turn from fixed axes (cards.ts lines 879-893). The
+ posed hold's place reaches only a card that left on a path (draw.ts
+ line 1879).
+ From runs 3 and 4 of B6820: the four holds the trial mends (53836,
+ 57225; 50045, 56479) are all "down". The two it leaves (28399 down,
+ 0.576 mm; 116008 path, 0.151 mm) it does not mend.
+ So what an offer would rest on today: a pose mended, with no card
+ seen drawn any differently for it.
+
+5 WHAT STAYS NOT READ, BY NAME
+ A card's turn through the drawer (the probe prints place only).
+ A card's place at any hold but those two; any night but seeds 2 and
+  1987; whether lookBefore changes a drawn card anywhere.
+ The joiner's other 14 files of red rows, none run by me on the trial:
+  scene.sal.lip-rim, scene.sal.rough-lid-dots-and-crease,
+  head.sal-b4038-laugh-lower-row, scene.sal.lid-rim.browser,
+  scene.sal.lower-lip-step.browser,
+  scene.sal.b2701-iris-lower-arc.browser, pipeline.mouth.bytes,
+  faces.sal-laugh-eye-arch, faces.head.vince, men.pacestep,
+  world.donnie.eyewhite, shop.flareglow.browser, page.b3635-reload,
+  scene.sal.idle-sipcut.
+ 806 of the 841 test files under tests/ and the 2 under pipeline/; the
+  34 files of section 2 were run on cc4f98b7, not on fb4b3b9c (no file
+  of src differs between them).
+ Any ms bar; the film tier but for the one red row; the headset.
+ The cast of the first table: none of this is cast by him by run
+  (the lead's B6746 (5)).
