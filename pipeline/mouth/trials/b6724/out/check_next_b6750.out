@@ -1,0 +1,13 @@
+check_next_b6750.py | OK  | read A, mm before the lay's skin, cells 1 to 4: the paper holds ['12.25, 15.07, 15.85 or more, and 13.19 mm']: True; the print gives ['12.25', '15.07', '15.85', '13.19']
+check_next_b6750.py | OK  | the named triangles of cells 1 to 4: the paper holds ['c2: 9462; c3: 8765, 8772, 11358']: True; the print gives {'c2': [9462], 'c3': [8765, 8772, 11358], 'c4': []}
+check_next_b6750.py | OK  | the head's triangles: the paper holds ['12,646 triangles']: True; the print gives index count 37938, a third 12646.0
+check_next_b6750.py | OK  | the head's children: the paper holds ['its three children']: True; the print gives {'childrenOfTheHead': 3, 'childrenOfTheRoot': 2}
+check_next_b6750.py | OK  | read B, the whole colour 4 mm before the skin, cells 1 to 4: the paper holds ["the px does not take the pane's whole colour"]: True; the print gives [False, False, False, False]
+check_next_b6750.py | OK  | the stills of A and B: the paper holds ['326.7 s in A (33 stills)', '334.0 s in B (36 stills)']: True; the print gives [33, 36]
+check_next_b6750.py | OK  | the logs' times: the paper holds ['230.4 s', '232.9 s after 3.55 s', '326.7 s', '334.0 s', 'about 2.9 s a still']: True; the print gives lines found [True, True, True, True]; seconds a still [2.92, 2.91]
+check_next_b6750.py | OK  | the forecast of the cost: the paper holds ['275 to 295 s', '255 to 270 s']: True; the print gives 230 s and 18 stills: [283, 282] s; and 10 stills: [259, 259] s
+check_next_b6750.py | OK  | the stills' sizes (the twelve of b6724 on stills/mouth1, as the local ref holds it): the paper holds ['1.49 to 1.56 MB', 'About 27 MB', '15 MB', 'about 1.5 MB for each still']: True; the print gives 12 files, 1.486 to 1.555 MB; 18 of them 26.7 to 28.0 MB; 10 of them 14.9 to 15.5 MB
+check_next_b6750.py | OK  | the paint's share at the six px (r1.out): the paper holds ['0.342 to 0.484']: True; the print gives [0.447, 0.397, 0.462, 0.384, 0.484, 0.342]
+check_next_b6750.py | OK  | the px of the whole still moved by the triangle alone (RESULT_b6697.md): the paper holds ['moves 1, 4 and 1 px of the whole still at c2, c3 and c4']: True; the print gives c2 1, c3 4, c4 1 as RESULT_b6697.md has it
+check_next_b6750.py | OK  | b6697's seconds a still (NEXT_b6719.md): the paper holds ['2.84 to 3.79 s a still']: True; the print gives single stills 2.84 to 3.79 s
+check_next_b6750.py | checks that did not hold: 0
