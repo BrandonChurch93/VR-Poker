@@ -5024,6 +5024,59 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
     files do not say.
   No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+230. Added 9:14 AM MT Dec 12: by file, no start: whether the page
+  hands the laugh-sound record to face.ts.
+  Item 227 (4) left open whether the page hands the laugh-sound
+  record to face.ts. BY FILE, NO START, NO FORECAST; no cell is
+  counted. Files of /tmp/w/j3 (join tip 0743e0b4e, read only,
+  tree clean); not read against the first builder's records.
+  - (1) WHERE `sound` IS SET: one place, src/faces/store.ts line
+    281 (`if (ls) perf.sound = ls;`), in loadPerformance (lines
+    243 to 292). It is tried when the row has no words, or its
+    id starts "F1.", or holds ".r", or is C6.21 (line 262): all
+    19 of his sound and cue ids pass that line.
+  - (2) WHAT IT NEEDS (lines 263 to 281): an item of the id in
+    public/audio/manifest.json with a first piece's file; a set
+    (first: opus; second: mp3); the record beside the voice file;
+    the id not in BREATH_EXHALE_ROW_IDS; the record not a breath
+    (isBreathSidecar); readLaughSound (laugh-sound.ts lines 52 on)
+    not null.
+  - (3) BY THE FILES: the manifest holds an item for 9 of the 19
+    (B6.r01, C10.r01, D1.r02, F1.31 to F1.35, F1.45), each of 1
+    piece, file voice/<id>; all 9 records pass (2) in BOTH sets.
+    The other 10 (F1.36 to F1.44, F1.46) have NO item; index.json
+    of public/faces names each `silent: true`; no record is
+    sought for them. The 9 are item 227's 9: the count holds by
+    a second road.
+  - (4) HOW IT REACHES face.ts: scenes/donnie/built/load.ts lines
+    41 to 43 ask loadPerformances for every row of index.json
+    whose man is Donnie; built/man.ts lines 331 and 332 hand
+    `lines.get(lineId)` as `performance` and `lines.get(
+    lastLineId)` as `lastPerformance`; face.ts line 169 takes
+    `input.performance?.sound`. No `laughSound` is handed by
+    man.ts itself. main.ts line 320 defers the faces (store.ts
+    lines 149 to 219): the same loadPerformance is called, later.
+  - (5) FOR HOW LONG: live.ts lines 1110 to 1143: with a record,
+    laughSoundActive is true for the WHOLE row (startTick to
+    endTick and a tail of 0.55 s), not in the bursts alone, when
+    the row is his and not cut. With face.ts line 203 (item 227): on
+    those 9 rows NO frame of the file is laid: 1,821 of his
+    2,551 sound and cue frames (item 227's count). The 730
+    frames of the 10 silent files can be laid. Of the 9, one
+    (F1.45) is sent as "[happy] Ahh.", no laugh by its words;
+    it has a record and passes (2) all the same.
+  - (6) NOT READ: the packed road (core/packs.ts lines 182
+    on; taken only when the page holds the meta
+    `vr-poker-packs`; tools/pack-assets.mjs packs the opus
+    records): no build is made and no built pack is read.
+    Whether the page as served does as the files say: no
+    browser read is made.
+  So reads OL and OP, over sound and cue frames, read 1,821
+  frames the files say the page never lays; what the page lays
+  there is way (a) of item 227 (read OK's faces). Reads of the
+  170 line files (OF, OQ) are not touched by this.
+  No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

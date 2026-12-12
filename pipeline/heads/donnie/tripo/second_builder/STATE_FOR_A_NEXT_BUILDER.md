@@ -3640,3 +3640,17 @@ covers 226; not a miss).
   left it open). Next mail promised 9:55 AM.
 - NO START IS GRANTED (B7052 (3)); none is running; none is to
   be run until the lead's word. Next item 230; next read OS.
+
+## Item 230 written, 9:14 AM MT Dec 12 (by file, no start)
+
+- Item 230 is in both papers: the page DOES hand the
+  laugh-sound record to face.ts, by the files: store.ts line
+  281 sets `perf.sound`; man.ts lines 331, 332 hand the row's
+  performance; face.ts line 169 takes its sound. 9 of his 19
+  sound and cue ids have a manifest item and a record that
+  passes, in both sets; the 10 silent have no item. With a
+  record the laugh sound is active the WHOLE row, so 1,821 of
+  2,551 sound and cue frames are never laid by the page (by
+  file; no browser read; the packed road NOT READ).
+- No start run; none granted (B7052 (3)). Next item 231; next
+  read OS. Mail promised 9:55 AM.
