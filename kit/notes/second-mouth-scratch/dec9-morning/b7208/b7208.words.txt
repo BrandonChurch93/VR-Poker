@@ -1,0 +1,19 @@
+b7208.words.txt: the words, the bound and the forecast for the ONE make and the ONE start of B7208 (2), pushed before either.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+THE MAKE: python3 -B /tmp/l99/c260.py 30. It writes /tmp/t7208/base.sixNormals.film.glb: the third copy (e7d3b2f24be6) with the six odd hollow points 12493 to 12498 bearing the very bytes of the common normal [0.000, 0.447, 0.894] as point 12202 bears them. Nothing else changes.
+THE CHECK BEFORE THE START: the tool reads both files back from disk and sets them side by side byte for byte: every differing byte must lie within the 72 bytes of those six normals. If not, it writes no sha file, the page tool refuses the file, I stop and mail at once.
+THE START: bash /tmp/l99/c262.sh 40 c262p /tmp/l99/c257p.npmlogs.after.txt. c262.sh is c257.sh through c262.sed: the fourth copy handed to the page; the page tool c229.gen.mjs as pushed (182aace7dd6c), unchanged: the page as it stands, every shadow on, no light switched. The film tier, the hold's still, my check's two boxes.
+THE BOUND, named before the start: 300 s, the tool's own wall; its stops at 3,050 MB of disk and 1,600 MB of memory; no start under 1,640 MB free. If it does not exit 0 or the wall ends it: stop and mail at once.
+THE READER: python3 -B /tmp/l99/c263.py 40 c262p. THE CUT: python3 -B /tmp/l99/c264.py 12 c262p, grey from Lum, 8 times, no marks.
+
+FORECAST, each box's count as a range:
+1. rc 0, about 210 s, lowest disk about 3,440 MB, lowest memory about 4,400 MB, npm logs 39 to 40 and none gone.
+2. Right box: 30 dark, range 28 to 30 (the third copy reads 30 with every shadow on; the standing film 38).
+3. Left box: 27 dark, range 25 to 27 (the third copy 27; the standing film 27). Under that light's shadow the hollow stands near Lum 26 and the six points' normal does not lift a px over 40.
+4. The left 6 px rise in Lum on the fourth copy over the third (each by 0 to 15) and stay under 40. The right 13 px: the same Lum as on the third copy, or within 2.
+5. The check stays red. Nothing is MET by it.
+WHAT WOULD MAKE IT FALL: a left box under 25 says the odd normal held px dark even under the shadow; a right box off 30 says one of the other five odd points shows at the right corner.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
