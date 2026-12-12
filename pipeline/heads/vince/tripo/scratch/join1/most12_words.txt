@@ -1,0 +1,58 @@
+most12_words.txt -- words, forecast and bound of the ONE start of the lead's B7006 (2) and of the read of B7006 (3), written and pushed
+before the drawer, its wrapper and the read's tool exist. /root/vince_head_second. Clock read before this file was written: 7:08:08 AM MT, Dec 12.
+
+WHAT IS DRAWN (B7006 (2)). ONE start, one node process, one page at a time, the ROUGH tier alone, two cells in this order:
+  1 rough, the placed pair's rough file  (the clone's public/assets/men/vince-head.rough.glb)
+  2 rough, the scratch pair's rough file (/dev/shm/join1/most/vince-head.rough.most.glb; most_make.print.txt)
+The drawer is most_draw.mjs (pushed at cb29a6a7, never run to a still) with new text: the cells and the poses are words given by the wrapper,
+the stills' folder is /dev/shm/join1/most12_stills, and the forecast lines count what these words give. Nothing else of its text is changed:
+the bench pose, the two control stills, the cameras, the seed, the preset and the read back are most_draw_words.txt's, and its limits (i) to
+(iv) stand here word for word (a BENCH pose, not the game's face code; the eyeballs are not turned by the bench; the page's own inner taper
+lies on whichever file it is given; the stills are of this export's page under this preset).
+THE POSES, each named by its source (B6648 (1)): the 12 that the 24 stills of B6990 (3) did not draw:
+  own00 .. own09   the table OWN of rows_cut12.py lines 25-26 times 0.0, 0.1, .. 0.9
+  scowl, sideEye   pipeline/heads/vince/presets.json, "faces"
+MEASURED before this file, in /dev/shm/join1/most24/rough_placed/weights.jsonl: the game's laugh C6.21 at tick 60 carries OWN's 16 weights as
+they stand; the game's rest carries faces.rest's mouthPress, mouthFrown and bite, not its brow and eyeLookDown weights; the game's smile at
+tick 60 carries mouthSmile 0.4875, cheekSquint 0.315 and no bite, where presets "more".smile has 0.7, 0.7 and bite 0.5. So I asked the lead
+(7:07:53 AM) whether own10, rest and smile are drawn by the bench too. ONLY IF his word is read before the start, the wrapper gives 15 poses
+(the 12, then own10, rest, smile) in the same ONE start; else 12. The print's first line says which, and with whose word.
+In each cell: the two control stills at the seat (gameRest, benchOfGameRest), then the poses at close, then the poses at the seat:
+  12 poses: 26 stills a cell, 52 in all.    15 poses: 32 stills a cell, 64 in all.
+
+FORECAST of the start, written before the drawer's new text exists (each said HELD or NOT HELD from the print; none is a bar of the head):
+  R1  the start ends by itself inside the bound with all its stills written (52, or 64), no still's error in the log.
+  R2  in each of the two cells benchOfGameRest has the same bytes as gameRest. Where it has not, the print says both sizes, and that cell's
+      stills are said to be bench stills that the control did not carry.
+  R3  in each cell, at gameRest, the stick's place by the sum (the file's own place + OWN_POSE.Vince.offsetM + sum of weight x rideM, with
+      the weights read from the head) stands within 0.001 mm of the place the game's own code gave it.
+  R4  after every posed still, read back from the page's scene: every weight of the largest shape mesh under the node head is the pose's
+      within 0.000001, the stick's place is the sum's within 0.000001 m, and the bench laid the pose once or more in that still.
+  R5  memory's low while it runs is 3,000 MB free or more; root's free MB after is not more than 20 MB under before; /dev/shm takes under 150 MB.
+  R6  after: the clone's status 0 lines and its HEAD as before; the export's lights.ts the same blob; the two given files the same sha256 as
+      before the start; no browser left; the copies of the approved pictures and their link gone (texel11_appr.sh end, after the wrapper).
+  R7  (a forecast of time, no bar) from the file times of the 24 stills (most24.run.print.txt: rough close 2 to 3 s a still, rough seat 2 to
+      4 s, about 20 s from a run's start to its first still): 12 poses about 224 s, 15 poses about 266 s.
+
+BOUND. The drawer is stopped from outside by timeout at 720 s. No start under 1,640 MB free on root; the wrapper refuses it; stop at 1,600 MB
+(the wrapper stops the drawer; it ends node by KILL and then the browser, since the stopped start of 6:21 AM showed that TERM alone does not
+end it). Nothing runs beside it: the wrapper refuses beside another run or a python. Before the start the scratch is emptied (/tmp/vh/w,
+/tmp/playwright*, /tmp/.org.chromium*, /dev/shm/vh_w, the stills' folder) and the free memory and disk are printed. A still that throws is
+written to the log with its cell, view and pose and the drawer goes on; three in a row end the cell. If the start falls with no still at
+all, that is a start with no reading: I mail the lead; the standing rule on a bound alone is the lead's.
+BEFORE THE START, NO DRAW: the drawer's text is read by `node --check` and the wrapper's by `bash -n` (nothing is run, no page is opened).
+
+THE READ OF B7006 (3): most12_count.py, through the guard, ONE run, after the start; no further start. For each pose and each view, the
+placed still against the scratch still of the same pose: px that differ (any channel, any amount) in the whole still, in the cut (close
+x 240..879, y 320..719; seat x 531..730, y 230..429) and outside it; the greatest difference in levels; the patch (least and greatest x and
+y of the px that differ); at the seat also inside the mouth's box x 599..663, y 355..382 (the box of the film's seat laugh still, as in
+most24_sheet.py: a limit, it is not laid anew for a pose), how many differ and how many are lighter, darker or the same sum on the scratch
+still. The two controls are counted the same way. The toothpick's place of each still is printed from weights.jsonl (the page's own read
+back, stickM, in mm) for both files, beside the place the bench asked for. The tool writes no picture and no file but its print.
+  C1  every still the start wrote is read, each 1280 x 720, each pose with both files' stills: said with the counts.
+  C2  the run ends inside 60 s, its peak under 1,000 MB, root's free MB after as before.
+No word is said on how a still reads. A count is a count of px; it is no bar and none of it is called MET.
+
+WHAT IS NOT DONE: no film file is drawn; no test's row is run; no file of record is read for writing or changed; nothing is placed, offered or
+laid; the made pair is not committed; pair A is not made; no approved picture is in any still's folder or commit; no strip and no sheet is
+made of these stills without the lead's word.
