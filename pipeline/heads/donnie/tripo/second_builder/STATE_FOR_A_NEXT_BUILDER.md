@@ -3725,3 +3725,13 @@ covers 226; not a miss).
   (lesson (b)); item 218's records were there.
 - No start run; none granted (B7052 (3)). Next item 234; next
   read OS. Mail due 9:45 AM.
+
+## A slip, 9:26 AM MT Dec 12: a time written from my head
+
+- The note added to item 233 ("what was sought") was headed
+  9:26 AM in both papers; the clock read 9:25 AM when it was
+  pushed (f20f1b43e). Mended to 9:25 AM in both papers. The
+  mail written at 9:25 AM (147 words, pushed 7305ee9c0) was
+  NOT sent; the mail that goes says the slip first.
+- LESSON: a paper's time is taken from the clock by a
+  command, in the same step that writes it; never typed.

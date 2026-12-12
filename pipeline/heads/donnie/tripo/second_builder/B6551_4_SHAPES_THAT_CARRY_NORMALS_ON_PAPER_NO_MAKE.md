@@ -13743,7 +13743,7 @@ of why any point is off.
 No cause supposed. Nothing MET; no set picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### By file, written 9:26 AM MT Dec 12: added to item 233, what was sought
+### By file, written 9:25 AM MT Dec 12: added to item 233, what was sought
 
 - (7) SOUGHT, for "no file of the folder is such a record":
   by `rg -l meanOffDeg` over the .json files of his folder

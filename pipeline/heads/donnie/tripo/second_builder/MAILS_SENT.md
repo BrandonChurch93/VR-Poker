@@ -1023,11 +1023,17 @@ Next: by file, no start: which face the bar's own test lays at the join's tip. M
 
 SENT 9:21 AM MT Dec 12 (the words above, 141 by wc -w).
 
-## Mail of 9:25 AM MT Dec 12 (147 words)
+## Mail of 9:25 AM MT Dec 12 (147 words): NOT SENT
 
-Clock 9:25 AM MT. Disk / 2954 MB. Tip 0bed29330. By file; no start; no head file made; nothing fitted, drawn, offered.
-MISSES FIRST: none new. 185 of 816 fallen, 5 not judged.
-Item 233, by file: the bar's own test (his shapes.test.mjs lines 1480-1492) lays NO face: it reads his record (e9598e124), whose laughPeak is the OLDER face (jawOpen 0.5, mouthUpperUp 0), on FOUR rows: film, rough; laugh in the box, blink over the head. The join's tree holds no such test. His folder holds the name laughPeak on two faces. Beside, my item 218: his reader on the heads of record at the join's face: film 28.0, rough 32.77.
+These words were written and pushed (7305ee9c0) and NOT sent: a
+slip of mine came after them (a paper's time written from my
+head), and a miss is said first. The mail below stands for it.
+
+## Mail of 9:26 AM MT Dec 12 (148 words)
+
+Clock 9:26 AM MT. Disk / 2954 MB. Tip f20f1b43e. By file; no start; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: a paper's time written from my head (9:26 for 9:25), mended. 185 of 816 fallen, 5 not judged.
+Item 233, by file: the bar's own test (his shapes.test.mjs lines 1480-1492) lays NO face: it reads his record (e9598e124), whose laughPeak is the OLDER face (jawOpen 0.5, mouthUpperUp 0), on FOUR rows: film, rough; laugh in the box, blink over the head. His folder holds the name laughPeak on two faces. Beside, item 218: his reader at the join's face on the heads of record: film 28.0, rough 32.77.
 So the limit at the join's face (B7045 (1)) is read by no record of his.
 Guard: nothing new differs.
 Why: NOT READ. Nothing MET.
