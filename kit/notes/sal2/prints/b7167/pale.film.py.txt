@@ -1,0 +1,8 @@
+# B7167 (4): pale px (r 200, g 150, b 110 or more) in the cut x 574..706, y 434..557 of the film still; the rule and the cut of B7158.
+from PIL import Image
+import numpy as np
+x0,x1,y0,y1=574,706,434,557; mid=int(round(639.4-x0))  # the split of B7158's pale.py
+for tag,f in (('film committed','/dev/shm/b7167/F/S.committed.film.png'),('rough committed','/dev/shm/b7158/A/S.committed.rough.png')):
+    a=np.asarray(Image.open(f).convert('RGB').crop((x0,y0,x1,y1))).astype(int)
+    pale=(a[:,:,0]>=200)&(a[:,:,1]>=150)&(a[:,:,2]>=110); xs=np.arange(a.shape[1]); ys,xx=np.nonzero(pale)
+    print(f"K7167 PALE {tag}: cut {pale.size} px; pale {int(pale.sum())} (left of x 639.4: {int(pale[:,xs<mid].sum())}, right {int(pale[:,xs>=mid].sum())}); box x {x0+xx.min()} to {x0+xx.max()}, y {y0+ys.min()} to {y0+ys.max()}; at y 494 and below {int((ys+y0>=494).sum())}")

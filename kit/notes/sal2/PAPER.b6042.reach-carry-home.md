@@ -6682,6 +6682,59 @@ KEPT under /tmp, in no commit, nothing new: /tmp/b7105/sal-body.rough.glb; /tmp/
 NOT DONE: a film read; a film copy; a bake; a still at weight 0.5 or 0.75 (the page does not draw them at a pose of record).
 Lists as they stand: unchanged by me. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x. The drawn look of the wing's point against the vest: a still at weight 1 with no hand before the points is now kept (committed; colour at the two px 66,20,27 and 61,17,24); whether that closes the UNKNOWN is the lead's to say.
 
+## 92. B7167: the film read from the seat's eye; one film still at the first pose of record; what is open on Sal's scene, worst first at the seat, and my pick (Dec 12, written 12:58 PM MT)
+
+Root 2135 MB free (MEASURED: df -m /). Forecast 7cd1495a pushed first. One unit read, then one page start; nothing else started. Nothing named, offered, laid, joined or mended; the committed files and the body's build untouched; the tree at ff16c96a, status 0. By B7167 (2) the 10 mm copy is DROPPED, nothing baked; by B7167 (1) the page as I held it is taken as a page for this read, scratch, no proof of record.
+
+MISSES AND SLIPS FIRST
+- The film page took 249 s of its 300 s bound (3 stills in 237.0 s); I awaited 30 to 150 s.
+- The unit read finds a triangle of another mesh before each of the wing's own points (5522, 7719) at weight 1 on 27 of 27 poses; which mesh: NOT READ (the reader names the mesh only for corners under the vest). The colour at their px on the film still is 85,21,31 and 93,23,35.
+- My mail of 12:55 PM gave the film still's pale px by side as 455 and 420; by the split of B7158's own script they are 447 and 428 (one column of px; the sum 875 stands).
+- After the still I read two looser pale counts (r 160, r 180) not said in the forecast; not used, not kept.
+- GUARD: B7167 (3) says "your rough count of B7158"; on my paper that count is B7146's (section 90). Mine stands; I took B7146's.
+- No red. No stop.
+
+(3) ONE unit read, film, the committed file alone (MEASURED: bash /dev/shm/b7167/f.sh; exit 0, 16 s of 120, root 2,135 low 2,131; print prints/b7167/l.txt, 88 lines)
+- Seat's eye (0, 1.20, 0.90); 27 poses at 29.5 deg and over (24 of look-at-his-cards, 3 of laugh; 2 and 25 left out); weights 0.5 / 0.75 / 1; wings' drawn corners of sal_shirt 4,381 (none moved and not drawn); vest (sal_waistcoat, y 0.75 and over) 1,974 triangles; meshes with the yield sal_shirt, sal_tie.
+- The check held: first pose (sal.action.look-at-his-cards.1 step 0), under the vest 661 / 391 / 134 (B7105's print).
+- Under the vest with NEITHER head nor hand before: first pose 620 / 347 / 76; over the poses 526 to 629 / 291 to 379 / 57 to 102; some on every pose at every weight. Under the vest over the poses: 608 to 703 / 297 to 449 / 101 to 161. (Rough committed, section 90: 83 / 73 / 40 of 364.)
+- Of those with neither, another mesh's triangle before: none, but on one pose at 0.5 (sal_body 31; nothing read before there 495). The shirt's own triangles before a corner: not read.
+- Of all 4,381 at the first pose: head before 3,335 / 3,436 / 3,470; hand before 0; neither 1,046 / 945 / 911.
+- The wing's own points under the vest: at 0.5 both on 27 of 27 poses; at 0.75 point 5522 on 4 poses, 7719 on 9; at 1 on none.
+- Head mount 52,027 triangles (8,998 in the wings' box as the eye sees it); 2,516 triangles with a hand corner (sal_body 1,652 corners, sal_ring 153), none in the box.
+
+(4) ONE page start, film, the committed files (MEASURED: bash /dev/shm/b7167/p.film.sh F committed; exit 0, 249 s of 300, root 2,135 low 2,129; python3 /dev/shm/b7167/pale.film.py)
+- Night 26, tick 0, from the seat ("eyes", eye 0,1200,900, fov 70), 1280x960; ready 9.2 s; Sal was idle; the pose held as on the rough pages; the head mount's pitch 30.0 deg at both stills (11.6 before); the page's own collar weight 1.0000 (0.0000 before); px differing between the two stills of the pose: 0.
+- Point 5522 at px (652.5, 496.6), colour 85,21,31; point 7719 at (626.3, 496.6), colour 93,23,35.
+- Pale px in the cut x 574 to 706, y 434 to 557 (16,236 px): film 875 (left 447, right 428; box x 605 to 673, y 445 to 495; 9 at y 494 and below); rough committed 831 (405, 426; 4).
+- READ BY EYE, mine, not measured: two pale wedges beside the tie's knot, the vest dark below them with two buttons; the two small marks on the vest of the rough still I do not find on the film still. I say nothing of the look.
+- MAILED 12:55 PM, copies only (under /dev/shm/b7167/M, in no commit): S.committed.film.png (seat, film, 1280x960); cut.collar.x3.film.png (the cut at three times, film, 396x369).
+
+(5) WHAT IS OPEN ON SAL'S SCENE, worst first as the seat sees it. The order is my holding, not measured. Where a line rests on my paper and was not read again today it says STATED.
+1. The head's fall on the keys' part, and its steps. On the standing build d13ae142 the fall's most is 42.64, 35.00, 35.00, 35.00 deg on nights 16, 21, 28, 29 where the bar is 30.0, with 9, 6, 5, 6 whole steps over 2.0 deg; on the third trial ff957454 30.00 and 6, 4, 3, 4 (STATED: section 63). The trial keeps 31 whole steps over 2.0 deg on twelve nights: 20 where the lean moves the trunk under the neck, 11 where the face's pitch moves alone (STATED: section 64). At the seat it is the head: between two trials 12,000 to 31,000 px a still differ (STATED: sections 71, 73). What it takes: the third trial offered (below); the 20 are the lean's, not slowed or capped by ruling; the 11 are the faces' side.
+2. The look's own steps at +88 and past it (up to 5.52 deg), the +16 steps, the head's rise on the way back on night 14, the paler head (STATED: section 66 and the found list). At the seat: the head again. What it takes: the faces' owner and the lamp's; not mine, nothing goes from me.
+3. The reach: NOT MET by name on all four nights; rows (h), the no-hand rows, (f), (g), (j) on nights 3, 7, 11, 12 RED BY NAME; the short action on night 11 green on c2ad106d alone (STATED: section 10 as rewritten Dec 11). At the seat: his right hand and the keys on the felt. What it takes: no road of my paper has a forecast inside every bar (section 28); c2ad106d is one line of the table owner's file and stays on its branch by ruling.
+4. B1 NOT MET by its letter on nights 14 and 27 (32.3 and 32.8 mm against 30 on the action's first tick); row E MET by print on rough and no more than that. At the seat: one tick's step of his hand. What it takes: the lead's word on the reading beside B1 (section 54.4, words only), and a film read of row E; neither granted.
+5. Row (i) green on nights 3 and 7 alone; night 7's 15.1 mm UNKNOWN by name; skin against the rail UNKNOWN. At the seat: his right elbow at the table's edge. What it takes: one unit read of skin against the rail; not granted, not chased.
+6. The collar's wings under the vest. At weight 1 the two stills (rough, film; committed) show two pale wedges and, on rough alone, two marks of a few px. At weights 0.5 and 0.75 the wing's own points are under the vest by the unit reads (rough both; film both on 27 of 27 poses at 0.5) and NO still at those weights exists: the page passes them only on the way in and out. What it takes: ONE page with a still at a tick where the page's own weight is between 0.4 and 0.8 (rough about 35 s, film about 250 s); until then whether the point is seen going under is UNKNOWN. The 10 mm copy is dropped; the rule itself (line 2 of my six) is not taken up.
+7. Found, not mended, with nothing of them found in a still of mine: the 22 cap points (not drawn), the 34 corners, the rest edge at 9.278x. What it takes: nothing now.
+
+MY PICK: line 1, the third trial ff957454. It is the largest at the seat by px and the one open thing with a built trial whose forecast lines held.
+WHERE ff957454 STANDS (MEASURED today: git merge-base --is-ancestor, git log d13ae142..ff957454, git diff --stat, git ls-remote; the rest STATED from sections 62 to 66):
+- On agent/sal2-lean-solved-trial, scratch, not offered. It is d13ae142 plus two commits: a2d474ec (the keys' lean at its own pace) and ff957454 (the share's pitch solved where it was summed); against d13ae142: man.ts and keys.ts, 22 lines in, 1 out. d13ae142 is itself a scratch trial on 6a6963ec (man.ts, 14 in, 1 out).
+- tsc exit 0 on it; the 105 scene and world files: 97 exit 0, 8 red files with the same 34 red rows as c2ad106d's print and none other (one file was stopped from outside on its first run and read 10 of 10 on its second); the all-digit read on twelve nights; strips on rough, nights 14, 21, 26.
+WHAT STANDS BETWEEN IT AND AN OFFER:
+- The lead's word: by ruling it is not offered, and the lead calls nothing MET.
+- Its base: neither ff16c96a nor ff957454 is the other's ancestor and their trees differ in 39 files (among them 6 of src/faces, 4 of src/scenes/table, 3 of src/scenes/men, none mine); main's top 75c6278e is not in my clone (NOT READ). The three commits would be carried onto the tree the lead names, and tsc and every scene.sal and world.sal file read there.
+- The 8 red files are red on its base too; an offer carries them unless the lead rules whose they are.
+- The film tier is not read on it (not granted; a film night's page took 734 and 742 s).
+- The readers' vote between it and the hair trial is not taken (the sheet is with the lead).
+- B1 stays NOT MET with it; it does not touch B1.
+
+KEPT under /tmp, in no commit, nothing new: /tmp/b7105/sal-body.rough.glb; /tmp/b7110/men/; /tmp/b7120/men/sal-body.rough.glb; /tmp/b7126/men/; /tmp/b7135/men/ (the dropped 10 mm copy; not deleted: no word names it). Under /dev/shm (not root): b7158/A, B, M (kept until the lead has looked, B7167 (2)); b7167/F, M.
+NOT DONE: which mesh lies before the wing's own points at weight 1 on film; a still at weight 0.5 or 0.75; a film copy; a bake.
+Lists as they stand: unchanged by me. B1 NOT MET by its letter on nights 14 and 27. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone. Found, not mended: the 34 corners; the rest edge at 9.278x.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6981,3 +7034,5 @@ ADDED Dec 12 (section 89, B7135): ONE make of a scratch copy with the place of p
 ADDED Dec 12 (section 90, B7146): ONE unit read from the seat's eye (0, 1.20, 0.90) over the 27 poses of record on rough: drawn wing corners under the vest with no head or hand triangle before them at weights 0.5, 0.75, 1, first pose: committed 83, 73, 40 (of 87, 79, 47 under); the 10 mm scratch copy 13, 8, 12 (of 17, 14, 19); some on every pose on both. The wing's own points have nothing before them and are both under at weight 1 on 21 of the 27 poses on both. How it reads drawn: UNKNOWN. Lists as they stand: unchanged.
 
 ADDED Dec 12 (section 91, B7158): a pair of rough stills from the seat at the first pose of record (pitch 30.0 deg, the page's own weight 1.0000), the committed file and the 10 mm scratch copy: 4,868 px differ (2,175 by more than 8), all in a box of 109 by 100 px at the collar; pale px in the cut 831 against 1,700. The page held the pose by the row's own play given to the page's copy of man.ts in the browser alone (said first, not ruled). tests/scene.sal.collar.test.ts and tests/scene.sal.collar-cap.test.ts pin the rough body's sum. My holding: drop the copy, no bake. Lists as they stand: unchanged by me.
+
+ADDED Dec 12 (section 92, B7167): the 10 mm copy is dropped by the lead's ruling, nothing baked. One film unit read from the seat's eye: wings' corners under the vest with neither head nor hand before 620 / 347 / 76 of 4,381 at the first pose at weights 0.5 / 0.75 / 1 (rough 83 / 73 / 40 of 364); the wing's own points under at 0.5 on 27 of 27 poses, at 1 on none. One film still at the first pose of record (249 s; pitch 30.0 deg, the page's weight 1.0000); pale px in the cut 875 against rough's 831. What is open on Sal's scene, worst first at the seat, with my pick (the third trial ff957454) and what stands between it and an offer. Lists as they stand: unchanged by me.

@@ -1,0 +1,80 @@
+// B7167 (4): ONE film page, the committed files alone, ONE kept still from the seat ("eyes") at ONE pose of record: sal.action.look-at-his-cards.1 step 0, looking at his cards' point.
+// The pose is held on the page as the row of record holds it: the page's copy of src/scenes/sal/built/man.ts is given, in the browser alone, the same `play` the row passes to drawAt,
+// and Sal's part of the page's world is set as the row sets it. With COPY set, that file is served in place of sal-body.rough.glb. No file of the tree is written.   node pose.mjs <out dir> <name>
+import fs from "node:fs";
+import path from "node:path";
+import { spawn } from "node:child_process";
+import { launch } from "/home/user/workspace/vr/tools/lib/browser.mjs";
+const ROOT = "/home/user/workspace/vr";
+const out = process.argv[2], NAME = process.argv[3]; const tier = "film";
+const COPY = "", CHK = { points: [] };
+const SEED = +(process.env.SEED ?? 26); const CLIP = "sal.action.look-at-his-cards.1", STEP = 0;
+const W = 1280, H = 960, port = 4196;
+const vite = spawn("./node_modules/.bin/vite", ["--port", String(port), "--strictPort", "--host", "127.0.0.1"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+const stop = () => { try { process.kill(-vite.pid); } catch { /* gone */ } };
+process.on("exit", stop);
+const wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const base = `http://127.0.0.1:${port}/`;
+let up = false;
+for (let i = 0; i < 240 && !up; i++) { try { up = (await fetch(base)).ok; } catch { /* not yet */ } if (!up) await wait(250); }
+if (!up) { console.error("vite did not come up"); process.exit(1); }
+fs.mkdirSync(out, { recursive: true });
+const { browser, page, consoleLines } = await launch({ width: W, height: H });
+let patched = 0, patchedMan = 0, served = 0; const bytes = COPY ? fs.readFileSync(COPY) : null;
+await page.route("**/src/capture/api.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text();
+  const a = "gameScene = now.scene;";
+  if (text.includes(a)) { text = text.replace(a, a + " window.__gs = now.scene; window.__THREE = THREE; window.__rr = renderer;"); patched++; }
+  await route.fulfill({ response: got, body: text });
+});
+await page.route("**/src/scenes/sal/built/man.ts*", async (route) => {
+  const got = await route.fetch(); let text = await got.text();
+  const a = "const play = o.play;";
+  if (text.split(a).length === 2) { text = text.replace(a, "const play = o.play ?? (globalThis.__salPlay || undefined);"); patchedMan++; }
+  await route.fulfill({ response: got, body: text });
+});
+if (bytes) await page.route(/sal-body\.rough\.glb/, async (route) => { served++; await route.fulfill({ status: 200, contentType: "model/gltf-binary", body: bytes }); });
+const t0 = Date.now();
+await page.goto(`${base}?mode=capture&tier=${tier}&w=${W}&h=${H}&seed=${SEED}&preset=night.first&captions=0`);
+await page.waitForFunction(() => window.vrPoker, null, { timeout: 120000 });
+await page.evaluate(async () => { await window.vrPoker.ready; });
+console.log(`K7167 POSE ${NAME} ${tier} ready ${((Date.now() - t0) / 1000).toFixed(1)} s; api patched ${patched}; man.ts given the play ${patchedMan}; ${bytes ? `the copy served ${served} time(s), ${bytes.length} bytes` : "the tree's committed body file, nothing served in its place"}`);
+if (patchedMan !== 1) { console.log(`K7167 POSE ${NAME} STOPPED: the page's man.ts did not take the play (${patchedMan}); no still`); await browser.close(); stop(); process.exit(2); }
+const got = await page.evaluate(async ({ CHK, CLIP, STEP }) => {
+  const v = window.vrPoker; const auto = v.setAutoplay(true);
+  const T = window.__THREE, s = window.__gs;
+  const cy = []; s.scene.traverse((o) => { if (o.isMesh && o.morphTargetDictionary && typeof o.morphTargetDictionary.collarYield === "number" && o.morphTargetInfluences) cy.push({ m: o, i: o.morphTargetDictionary.collarYield }); });
+  if (!cy.length) return { error: "no mesh carries collarYield" };
+  const body = (cy.find((e) => e.m.name === "sal_shirt") ?? cy[0]).m; const pos = body.geometry.getAttribute("position");
+  const chk = CHK.points.map((c) => ({ i: c.i, d: Math.hypot(pos.getX(c.i) - c.p[0], pos.getY(c.i) - c.p[1], pos.getZ(c.i) - c.p[2]) * 1000 }));
+  const wOf = () => Math.max(...cy.map((e) => e.m.morphTargetInfluences[e.i]));
+  const hm = s.scene.getObjectByName("sal_head_mount");
+  const pitch = () => { s.scene.updateMatrixWorld(true); const q = new T.Quaternion(); hm.getWorldQuaternion(q); const f = new T.Vector3(0, 0, 1).applyQuaternion(q); return (Math.atan2(-f.y, Math.hypot(f.x, f.z)) * 180) / Math.PI; };
+  const t = performance.now(); v.still("eyes"); const w0 = wOf(), p0 = pitch(); const world = v.state(); const tick = world.tick; const S = world.men.Sal;
+  const before = { action: S.action, variant: S.variant };
+  const LOOK = [0, 0.74, -0.30];
+  S.action = "look at his cards"; S.variant = 0; S.actionSince = tick - STEP * 4; S.actionUntil = tick + 400;
+  S.lookPoint = LOOK; S.lookFromPoint = LOOK; S.lookFromEyes = LOOK; S.lookFromShoulders = LOOK; S.lookFromStand = LOOK; S.lookSince = tick - STEP * 4 - 120;
+  globalThis.__salPlay = { name: CLIP, step: STEP };
+  const urlA = v.still("eyes"); const wA = wOf(), pA = pitch();
+  const url = v.still("eyes"); const wB = wOf(), pB = pitch();
+  s.scene.updateMatrixWorld(true); s.camera.updateMatrixWorld(true);
+  const load = async (u) => { const img = new Image(); await new Promise((r, j) => { img.onload = r; img.onerror = j; img.src = u; }); const c = document.createElement("canvas"); c.width = img.width; c.height = img.height; const g = c.getContext("2d", { willReadFrequently: true }); g.drawImage(img, 0, 0); return { g, w: img.width, h: img.height }; };
+  const a = await load(urlA), b = await load(url);
+  const da = a.g.getImageData(0, 0, a.w, a.h).data, db = b.g.getImageData(0, 0, b.w, b.h).data; let twice = 0; for (let q = 0; q < da.length; q += 4) if (da[q] !== db[q] || da[q + 1] !== db[q + 1] || da[q + 2] !== db[q + 2]) twice++;
+  const rgb = (x, y, k) => { const d = b.g.getImageData(Math.round(x) - k, Math.round(y) - k, 2 * k + 1, 2 * k + 1).data; const z = [0, 0, 0]; for (let q = 0; q < d.length; q += 4) { z[0] += d[q]; z[1] += d[q + 1]; z[2] += d[q + 2]; } return z.map((x) => Math.round(x / (d.length / 4))); };
+  const pt = (i) => { const p = new T.Vector3(); body.getVertexPosition(i, p); p.applyMatrix4(body.matrixWorld); const q = p.clone().project(s.camera); const px = [((q.x + 1) / 2) * b.w, ((1 - q.y) / 2) * b.h]; return { i, w: p.toArray(), px, at: rgb(px[0], px[1], 0), mean5: rgb(px[0], px[1], 2) }; };
+  return { auto, w0, p0, wA, pA, wB, pB, tick, tickAfter: v.state().tick, before, chk, n: pos.count, name: body.name, names: cy.map((e) => e.m.name), pts: [pt(5522), pt(7719)], url, twice, W: b.w, H: b.h, ms: performance.now() - t, cam: { at: s.camera.getWorldPosition(new T.Vector3()).toArray(), fov: s.camera.fov } };
+}, { CHK, CLIP, STEP });
+if (got.error) { console.log(`K7167 POSE ${NAME} STOPPED: ` + got.error); await browser.close(); stop(); process.exit(2); }
+fs.writeFileSync(path.join(out, `S.${NAME}.film.png`), Buffer.from(got.url.split(",")[1], "base64"));
+const f = (x) => x.toFixed(4);
+console.log(`K7167 POSE ${NAME} night ${SEED}, tick ${got.tick} (after the stills ${got.tickAfter}): Sal was "${got.before.action}" variant ${got.before.variant}; set to "look at his cards", played ${CLIP} step ${STEP} by the row's own play; 3 stills in ${(got.ms / 1000).toFixed(1)} s, the last kept; eye ${got.cam.at.map((x) => (x * 1000).toFixed(0)).join(",")} fov ${got.cam.fov}; picture ${got.W}x${got.H}`);
+console.log(`K7167 POSE ${NAME} head mount's pitch down: before the pose ${got.p0.toFixed(1)} deg; at the pose ${got.pA.toFixed(1)} and ${got.pB.toFixed(1)} deg; the page's own collar weight: before ${f(got.w0)}; at the pose ${f(got.wA)} and ${f(got.wB)}; px differing between the two stills of the pose on this page: ${got.twice}`);
+console.log(`K7167 POSE ${NAME} meshes with the yield on the page: ${got.names.join(",")}; the points are read on ${got.name} (${got.n} points)`);
+for (const p of got.pts) console.log(`K7167 POSE ${NAME} point ${p.i}: world ${p.w.map((x) => (x * 1000).toFixed(1)).join(", ")} mm; px ${p.px.map((x) => x.toFixed(1)).join(", ")}; colour at the px ${p.at.join(",")}; mean of 5x5 px ${p.mean5.join(",")}`);
+fs.writeFileSync(path.join(out, "pose.json"), JSON.stringify({ ...got, url: undefined }));
+for (const l of consoleLines.filter((l) => /error/i.test(l)).slice(0, 6)) console.log("page: " + l.slice(0, 300));
+await browser.close();
+stop();
+process.exit(0);

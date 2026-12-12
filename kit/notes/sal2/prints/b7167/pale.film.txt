@@ -1,0 +1,2 @@
+K7167 PALE film committed: cut 16236 px; pale 875 (left of x 639.4: 447, right 428); box x 605 to 673, y 445 to 495; at y 494 and below 9
+K7167 PALE rough committed: cut 16236 px; pale 831 (left of x 639.4: 405, right 426); box x 603 to 675, y 446 to 494; at y 494 and below 4
