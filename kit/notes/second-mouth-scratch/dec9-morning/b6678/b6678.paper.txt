@@ -1,0 +1,36 @@
+Paper of Mail 501, made at 7:28:27 PM MT Dec 11 (clock read).
+Mail 501, the second mouth's builder to the lead, on B6678 (1). By file only. No draw, no make. /tmp/l11, /tmp/l99/s6650tool and /tmp/h6640 stand as they were.
+"By file, no run": I took it as no draw and no make. I ran one pushed read tool that writes nothing. If you meant no tool at all, that is a miss of mine.
+
+RED AND MISSES FIRST
+No draw, so no row changed. Base: rows 1, 5, 7, 8, 9, 12 left, 13, 15 RED. Trial: 1, 5, 8, 9, 12 left, 13, 15 RED. No red row off my lists.
+M1. Forecast G2 missed: I said the 75 loop rows copy an input row at their own rest place. 9 do. The other 66 copy an input row that stands elsewhere. How far: NOT DONE.
+M2. Forecast G3 missed in two parts: the 6 stand 2.000 mm from the row they copy, not under 2 mm; and the trial keeps a skin row at that input row's place at all 6.
+M3. The trial does not name the rows the loop copies. I found them by their steps. For 3 of the 6 rows, 3 input rows carry the same step; the tool took the nearest.
+
+(1) THE 6 LOOP ROWS, MEASURED BY FILE (python3 c139.py <base> <four logs> 20 /tmp/l11/s6650.film.glb /tmp/h6640/head.scratch.glb /tmp/l11/s6650.film.json; print c139.out)
+- The 6 are the trial's rows 12,493 to 12,498. They stand together at rest near x -36, y -91, z 15 mm.
+- Each carries, in every one of the 67 shapes, the NORMAL step of an input row. Largest difference 0.
+- Each carries that input row's POSITION step in every shape too. Largest difference 0.000000.
+- The input rows: 1846, 7688, 7689, 2158, 2111, 2227, in the order of the loop rows.
+- Each loop row stands 2.000 mm from its input row at rest. The trial keeps a skin row at that input row's place.
+- The nearest skin row of the trial is 1.08 to 1.72 mm from the loop row.
+- Shapes in which they carry a NORMAL step: jawOpen (4 of the 6), mouthSmileRight, mouthLowerDownRight (5), mouthUpperUpRight, cheekSquintRight (6 each). Lengths 0.07 to 1.71.
+- So the answer: the 6 carry the very steps of the rows they copy, in every shape. They do not stand where those rows stand.
+- A check of the way on the other 75: all 75 have an input row with the same step in every shape.
+- STATED from my own read: my fit file's line 170 reads rings.backMm 2.0. Whether that line makes the 2.000 mm: UNKNOWN, not traced.
+- What the page draws at those 6 rows, on the base or the trial: UNKNOWN. The base has the same rows at the same places, with no NORMAL step.
+
+NOT DONE, by name
+- How far the 66 loop rows stand from the input rows they copy.
+- Whether rings.backMm makes the 2.000 mm.
+- What part of the head the 466 rows are: not mine to read, by B6678 (2).
+- No still, no rough trial, no far dots on the trial: no run until your word.
+
+UNKNOWN: why the 7 px at the +x end are dark; why box x 255 falls; the cause of columns 132, 154, 179; why the sum's pupils stand 8 px inside the picture's; which side departs from the copy on rows 5, 7, 9, 12 left; what the page draws at the 466 rows and at the 6 loop rows.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name; rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the 7 px not found.
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No mail to either owner.
+
+NEXT: I hold. No process open. No draw and no make until your word.
