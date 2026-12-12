@@ -1,0 +1,245 @@
+{
+  "preset": "night.first",
+  "seed": 2,
+  "totalTicks": 67059,
+  "maxStandingWhole": {
+    "Vince": 0.961141109000092,
+    "Donnie": 0.8019672719836299
+  },
+  "summary": {
+    "standing_0743e0b4": {
+      "Vince": {
+        "maxStep": 0.961141109000092,
+        "gt03333": 501,
+        "gtWinCap": 501,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      },
+      "Donnie": {
+        "maxStep": 0.8019672719836299,
+        "gt03333": 175,
+        "gtWinCap": 2871,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      }
+    },
+    "guard_1345832c": {
+      "Vince": {
+        "maxStep": 1,
+        "gt03333": 649,
+        "gtWinCap": 649,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      },
+      "Donnie": {
+        "maxStep": 1,
+        "gt03333": 176,
+        "gtWinCap": 3620,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      }
+    },
+    "form1_deadband": {
+      "Vince": {
+        "maxStep": 1,
+        "gt03333": 787,
+        "gtWinCap": 787,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      },
+      "Donnie": {
+        "maxStep": 1,
+        "gt03333": 579,
+        "gtWinCap": 3729,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      }
+    },
+    "form2_thresh_020": {
+      "Vince": {
+        "maxStep": 1,
+        "gt03333": 606,
+        "gtWinCap": 606,
+        "steps": 134116,
+        "cliffCrossings": 1568,
+        "maxCliffStep": 1,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      },
+      "Donnie": {
+        "maxStep": 1,
+        "gt03333": 215,
+        "gtWinCap": 3266,
+        "steps": 134116,
+        "cliffCrossings": 1644,
+        "maxCliffStep": 1,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      }
+    },
+    "revert_0743e0b4": {
+      "Vince": {
+        "maxStep": 0.961141109000092,
+        "gt03333": 501,
+        "gtWinCap": 501,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      },
+      "Donnie": {
+        "maxStep": 0.8019672719836299,
+        "gt03333": 175,
+        "gtWinCap": 2871,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      }
+    },
+    "ramp_01655_02174": {
+      "Vince": {
+        "maxStep": 1,
+        "gt03333": 915,
+        "gtWinCap": 915,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0.6332764900098952,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      },
+      "Donnie": {
+        "maxStep": 0.8637261065364384,
+        "gt03333": 655,
+        "gtWinCap": 3181,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0.8637261065364384,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      }
+    },
+    "eased_over_pitch": {
+      "Vince": {
+        "maxStep": 0.961141109000092,
+        "gt03333": 854,
+        "gtWinCap": 854,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      },
+      "Donnie": {
+        "maxStep": 0.8019672719836299,
+        "gt03333": 477,
+        "gtWinCap": 1632,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      }
+    },
+    "donnie_alone_guard": {
+      "Vince": {
+        "maxStep": 0.961141109000092,
+        "gt03333": 501,
+        "gtWinCap": 501,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 0
+      },
+      "Donnie": {
+        "maxStep": 1,
+        "gt03333": 176,
+        "gtWinCap": 3620,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0,
+        "carryTicks": 0,
+        "gtMaxWhole0743": 2
+      }
+    },
+    "guard_capped_carry": {
+      "Vince": {
+        "maxStep": 0.3333333333333334,
+        "gt03333": 0,
+        "gtWinCap": 0,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0.6666666666666667,
+        "carryTicks": 1179,
+        "gtMaxWhole0743": 0
+      },
+      "Donnie": {
+        "maxStep": 0.3166666666666667,
+        "gt03333": 0,
+        "gtWinCap": 0,
+        "steps": 134116,
+        "cliffCrossings": 0,
+        "maxCliffStep": 0,
+        "rampBandMaxStep": 0,
+        "maxCarryResidual": 0.6833333333333333,
+        "carryTicks": 3628,
+        "gtMaxWhole0743": 0
+      }
+    }
+  }
+}
