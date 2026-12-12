@@ -121,3 +121,9 @@ game's tick, mine plus 1): a push of 4 stacks (19 pushes, 76 stacks) ends 32 to 
 So the two are not read by a road of mine; they lie in or one tick past what 19 pushes of that size gave
 on seeds 1987 and 2. Other sizes, in his count: 1 stack 32 to 43 (174); 2 stacks 31 to 47 (81 pushes);
 3 stacks 32 to 38 (2); 6 stacks 32 to 61 (3).
+
+## 8. The seeds of tests/scene.sal.body-wholestep (BY FILE, lines 134 to 138)
+
+Seeds 2, 1987 and 3. So that file of Sal's reads the money's off-step ticks on the night (seed 1987) where
+the run found Sal's two payments stamped by "top up" (ticks 63,132 and 81,753). Whether its rows move if
+Sal's payments wait is his builder's to say; Sal's top-up under either way stays NOT DONE.
