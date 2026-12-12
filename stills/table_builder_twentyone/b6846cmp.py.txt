@@ -15,7 +15,8 @@ def load(p):
 tb, thead, TN, TH = load(sys.argv[1]); pb, phead, PN, PH = load(sys.argv[2]); named = [int(x) for x in sys.argv[3:]]
 print('COMMAND  python3 /tmp/b6846cmp.py <trial\'s out> <top\'s out> ' + ' '.join(map(str, named)))
 for nm, b, N, H in (('trial', tb, TN, TH), ('top  ', pb, PN, PH)):
-    print(' %s sha256 %s, %d bytes, %d lines of a card, %d of Sal\'s hold' % (nm, hashlib.sha256(b).hexdigest()[:16], len(b), len(N), len(H)))
+    print(' %s sha256 %s, %d bytes,' % (nm, hashlib.sha256(b).hexdigest()[:16], len(b)))
+    print('       %d lines of a card, %d of Sal\'s hold' % (len(N), len(H)))
 print(' the two raws the same to the byte: ' + ('YES' if tb == pb else 'NO'))
 print(' the two heads the same: ' + ('YES' if thead == phead else 'NO'))
 h = thead.replace('ZZN HEAD ', '')
