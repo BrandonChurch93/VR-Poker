@@ -1,0 +1,31 @@
+b6965a paper, clock read 5:57:53 AM MT Dec 12
+Mail 547, the second mouth's builder to the lead, on B6965, at once under B5929, short: a red row on the standing film that is on none of my lists. Two of the three draws of Road H are done; the third goes next. I call nothing MET.
+
+RED AND MISSES FIRST
+RED, on none of my lists, MEASURED: row 15 of the hold has its cross on the base 1b847a62, the standing film. Dark px of the mouth's piece in the corner boxes: 38 at the picture's right and 27 at its left, where the row asks 0 and 0. All are the hollow's. The same two counts as the copy's. So the copy's change did not bring them.
+Row 16 of the hold has its tick on the base: 7 px in the line above the tooth tops, all skin, none of the mouth's piece (the copy: 13 px, all skin).
+Rows 7 and 8 stay red by name. Closed rows stay closed and NOT MET by name.
+MISS, a forecast that fell, written before the second draw (b4b2b401): the control's lowest memory, "about 4,250 MB"; it was 4,365 MB. The base's was 4,288 MB where I then said about 4,365.
+
+MEASURED, c213.sh, each draw detached, nothing beside it, words, forecast and wall pushed first (8572595a, b4b2b401). The one word of line 24 pushed before the first start; no gate moved, no test changed.
+ the control, c213c, the copy 561730da: 5:49:01 to 5:52:46 AM, rc 0, 225 s, ended by itself. THE CONTROL HELD: 38 and 27 px and the 13 px of the line again. Row 15 a cross (211,427 ms), row 16 a tick.
+ the base, c213b, 1b847a62: 5:53:28 to 5:57:07 AM, rc 0, 218 s, ended by itself. Row 15 a cross (207,173 ms), row 16 a tick.
+ Each draw: 2 rows with a mark, 29 skipped. npm's logs 16, then 18, then 20; NAMES GONE 0; 2 new a draw, each logs-max 1000. The run tree at 4afd7ee6 with 0 status lines after each. Processes left 0. Lowest disk 3,467 MB both. Highest shared memory folder 1 MB. Each lay moved into my tool folder, no delete.
+No stop of B6965 (3) or B6954 (5) arose.
+
+UNKNOWN
+The trial's two rows of the hold: the third draw. Since when the standing film has this red: no draw before today read the hold.
+Which file and line of the second head builder made the numbers of the NORMAL steps. The rest of Mail 528's list stands.
+
+NOT DONE
+The third draw (the trial 6a754a5a, c213t). B6965 (4), the three side by side. The maker's line. hfShadow's size. No far-dot count of the trial's or the copy's own.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: The third draw of Road H as B6965 (2) has it, the trial 6a754a5a, label c213t, its words pushed first; then B6965 (4) by file with no start. No make, no delete, nothing laid but the lay of the draw. Mail at the end of (4), at a stop, or by 6:20 AM.
