@@ -2767,3 +2767,53 @@ FORECAST:
 (f) beside: in his top up, steps 1, 2, 3 (47,388 to 47,399), under the table's top 99, 192, 127 and between the
     skins 71, 192, 4, as on 8ccf9448.
 A line that falls is a stop and a mail; no second start. A read on scratch calls no bar MET.
+
+### 45.8 (B7029 (1)): READING of the one start on 8e8ca908. All six forecast lines HELD
+THE START (MEASURED): 8:04:34 AM to 8:05:41 AM on 8e8ca908036448ffc1877808f837329d4234992b with the one untracked
+probe, exit 0, 66.87 s (forecast about 66, bound 82), 1 test passed, / 1,852 MB before and after; ticks 47,380 to
+47,500 of seed 2 printed (121); the probe taken out, the tree clean after. Print: b7029.c.8e8ca908.s2.Donnie.txt;
+reader's output b7029.padrow2.8e8ca908.s2.Donnie.out.txt.
+(a) HELD. (b) HELD: "top up" since 47,384, "call" since 47,408 (cut), clip donnie.action.call.3; stack.Donnie.20 and
+21 touch 47,444, let go 47,468; action, clip and step equal to 8ccf9448's on all 121 ticks.
+(c) HELD: the wrist's longest step on 47,408 to 47,444 is 54.2 mm (tick 47,444); steps 0 to 9: 50.4, 50.5, 50.5,
+    42.7, 53.7, 52.5, 53.9, 54.0, 54.1, 54.2 mm; none over 60.0 mm on the 121 ticks.
+(d) HELD: against 8ccf9448 the wrist is 31.2, 23.1, 17.3, 11.8 and 6.2 mm away on steps 4 to 8 and the same place
+    on steps 0 to 3 and 9 (0.0 mm). Flat / against the felt's top, steps 4 to 8: 677.7 / +129.0; 627.6 / +124.6;
+    577.1 / +116.4; 526.9 / +108.2; 477.4 / +100.0 (8ccf9448: 671.5 / +98.5; 622.0 / +102.3; 572.8 / +99.7;
+    524.2 / +96.8; 476.1 / +94.0). Outside 47,408 to 47,447 the two prints' wrists are equal on every tick.
+(e) HELD: on 47,408 to 47,444, 0 pad points under the table's top, 0 under the rail's drawn face, 0 under the
+    felt's or another skin, 0 between the skins, on every tick. Listed (under 753 mm, inside 602 mm): 0 on steps
+    0 to 6; 12 on step 7 (751.9 mm at the lowest, 428.2 mm out), 63 on step 8 (746.5 mm), 167 on step 9 (741.3 mm
+    at 336.0 mm out, 1.3 mm over the felt's top).
+(f) HELD: in his top up, steps 1, 2, 3: under the table's top 99 (14.1 mm), 192 (65.2), 127 (116.3); between the
+    skins 71, 192, 4: as on 8ccf9448.
+SECOND ROAD: the count under the table's top made again straight from the print's points by another script: 99,
+192, 127 on the top up's steps and 0 on each of the call's steps 0 to 9: equal.
+A read on scratch: it calls no bar MET. NOT READ on 8e8ca908: any other tick, night, seed or man; any row.
+
+### 45.9 (B7029 (2)): BY FILE, then FORECAST pushed before the start: the same cast on the joined line 0743e0b4
+BY FILE, whether his call lies in ticks 47,380 to 47,500 on 0743e0b4:
+- 0743e0b4 is in 8e8ca908's line; between the two, under src, five files differ: src/core/world.ts (a type and one
+  field that may be absent, 14 lines), src/scenes/table/handsteps.ts, index.ts and money.ts (the table's trial,
+  `payWaiting`), src/scenes/men/reach.ts (how the wrist is drawn). No file of src/game and no other file of
+  src/scenes/men differs.
+- BY PRINT in hand, on the other night: Donnie's top up and call of seed 1987 read on 0743e0b4 (5:13 AM) and on
+  37c5b713 (2:22 AM run) have the same action, clip and step on all 121 ticks, 38,860 to 38,980.
+- So by the files his action "call" lies in those ticks on 0743e0b4 as on the scratch commits, and I start.
+- But by the files it is not a HELD call there: on 0743e0b4 the payment's money leaves on the game's tick, the
+  top up's own (found, not mended, B6728 (5)); the hold until his paying action begins is the trial's (`payWaiting`
+  in index.ts, `waitingPay` in world.ts). On seed 1987 on 0743e0b4 his call's four stacks print "steps none".
+WHAT: seed 2, Donnie, ticks 47,380 to 47,500, on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, the same probe, reader
+and runner (b7029.c2.sh.txt).
+COMMAND: ZZ_SEED=2 ZZ_MAN=Donnie ZZ_FROM=47380 ZZ_TO=47500 NO_COLOR=1 timeout 82 npx vitest run tests/zz_padpts3.test.ts
+FORECAST:
+(a) exit 0, 1 test passed, about 66 s (bound 82, 1.25 times); / at or over 1,640 MB before and after.
+(b) "top up" since 47,384, "call" since 47,408 (cut), clip donnie.action.call.3, steps 0 to 22, idle from 47,500:
+    the same action, clip and step as on 8e8ca908 on all 121 ticks.
+(c) no stack of his has a touch tick in 47,408 to 47,499: his call there is a push after a top up with no stack
+    on its move.
+(d) on 47,408 to 47,444 the wrist's longest step is at or under 60.0 mm.
+(e) on 47,408 to 47,444: 0 pad points under the table's top, 0 under the rail's drawn face, 0 between the skins,
+    on every tick (as on his call of seed 1987 on this line, 38,892 to 38,928).
+(f) in his top up, steps 1, 2, 3: under the table's top 99, 192, 127; between the skins 71, 192, 4.
+A line that falls is a stop and a mail. A read calls no bar MET.
