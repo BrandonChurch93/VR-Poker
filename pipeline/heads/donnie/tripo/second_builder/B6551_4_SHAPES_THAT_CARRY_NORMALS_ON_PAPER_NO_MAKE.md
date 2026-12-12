@@ -2285,3 +2285,34 @@ off, -x end of 182 and +x end of 165:
 - EP3: (c) is over (b) and over (d) at each end.
 - EP4: none of (b), (c), (d) reaches half of (e) at either end:
   it takes the whole sum.
+
+## The two ends by parts of F1.33's peak: the read (5:23 PM MT). EP3, EP4 FELL; EP1, EP2 held
+
+His reader not changed; forecast at f882900ef before the read;
+the scratch file NOT FITTED, not made again, its hash read
+again after: 13409779. No draw. Read against his records in
+this: the reader is his. Records b6437/b6609_scratch_film_
+13409779_his_reader_at_parts_of_f133_peak_part_{a..e}_*_the_
+{minus,plus}_x_end.json (10). Points over 10 degrees off (and
+over 30), -x end of 182, +x end of 165:
+| part, at F1.33's weights | -x | +x | -x over 30 | +x over 30 |
+|---|---|---|---|---|
+| (a) the smile's pair | 6 | 1 | 0 | 0 |
+| (b) the pair and jawOpen 0.6 | 67 | 70 | 16 | 7 |
+| (c) the pair and mouthLowerDown | 47 | 35 | 22 | 14 |
+| (d) the pair and cheekSquint 0.75 | 35 | 22 | 12 | 3 |
+| (e) all but the brows' three | 115 | 116 | 33 | 26 |
+- EP1 held: (a) 6 and 1.
+- EP2 held: (e) 115 and 116, as with the brows.
+- EP3 FELL: (c) is over (d) at each end and UNDER (b) at each
+  end: the jaw, not the lower lip, is the pair's worst partner
+  by count over 10 degrees. (Over 30 degrees (c) leads.)
+- EP4 FELL: (b) alone reaches over half of (e) at each end (67
+  of 115; 70 of 116). It does not take the whole sum.
+What it says, by file, by his reader's sum: at the mouth's ends
+the smile's rows alone read near true (6 and 1); what is left
+comes when another shape that turns the same points is summed
+on them, the jaw at 0.6 most by count. A straight sum of rows
+does not hold where two shapes turn one point. Not a draw; no
+px read; nothing said of how it looks; nothing proposed.
+Forecasts in all: 225 cells, 63 not held, 2 not judged.
