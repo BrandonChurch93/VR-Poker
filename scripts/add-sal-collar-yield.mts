@@ -424,7 +424,7 @@ function patchGlbWithSparseMorph(
 
     // Check if this component is tie-coloured (either dark plum tie or white tie corner)
     const isTieColor = (() => {
-      let tieCount = 0;
+      let tieCount = 0, wingCount = 0;
       for (const i of c.verts) {
         const r = rCol.getX(i), g = rCol.getY(i), bl = rCol.getZ(i);
         // The gate as it read on the rough colours before b13717c7 (B1915 (5) / B1922 (2)): the wine tie AND the
@@ -434,7 +434,14 @@ function patchGlbWithSparseMorph(
         // (0.041), and a red of 0.65 or more is taken only when it stands 0.2 over green (wings 0.248, cream
         // 0.105 to 0.108). Held by the compare of the baked points against aa358037's (0 of 22,803 differ).
         if ((r > g + 0.06 && (r < 0.65 || r - g > 0.2)) || (r > 0.85 && g > 0.85 && bl > 0.85)) tieCount++;
+        if (r >= 0.65 && r - g > 0.2) wingCount++;
       }
+      // B7223 (scratch): a piece of the wings' colour that holds a triangle (three points or more, joined by the
+      // index) is the wing's and not the knot's: it is not taken here and goes on to the vote below. On the file
+      // of 0743e0b4 that is 60 pieces (135 triangles, 256 points) along each wing's inner edge, which went with
+      // the knot and stood out on the vest at a collar weight under 1; the vote gives every one to a wing. The
+      // single points of that colour (in no triangle; they draw nothing) stay with the knot as before.
+      if (c.verts.length >= 3 && wingCount >= c.verts.length * 0.5) return false;
       return tieCount >= c.verts.length * 0.5 && c.min[0] >= -0.09 && c.max[0] <= 0.09 && c.min[2] >= 0.16;
     })();
 
