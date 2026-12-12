@@ -743,10 +743,10 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const keeps = ctx.config.game.orderedRowsWhole === true && gatesByRows;
       const curDraw = s.action === "deal the draw" || s.action === "dealer draws" ? (() => { const pc = placeAndCount(s.args, me); return drawRoundOf(world.game.view, pc.place, pc.count); })() : undefined;
       const inRow = keeps && T < s.actionUntil && safeActionOf(s.action).kind === "game" && rowSeconds(ch.unit, s.action, s.variant, s.args, me, curDraw) !== null;
-      if (inRow) {
+      if (inRow || (s.action === "top up" && s.queue.length > 0 && T < orderedUntil(s))) {
         s.queue = [...s.queue, ...run];
       } else {
-        const all = keeps ? [...s.queue, ...run] : run;
+        const all = keeps || s.action === "top up" ? [...s.queue, ...run] : run;
         s.queue = all.slice(1);
         start(s, all[0].action, all[0].args, T, world, ctx, k, all[0].ticks);
       }
