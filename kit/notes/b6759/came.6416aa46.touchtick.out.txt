@@ -1,0 +1,38 @@
+commit 6416aa4694c4d0ee4a007d6cf2189c22ec07f8cc changes 0; / free 1861 MB; START 1:46:23 AM; available 7454 MB
+COMMAND NO_COLOR=1 timeout 56 npx vitest run tests/table.touchtick.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.touchtick.test.ts > no touch tick given: the draw is as it was (B2817, 1) > hand.whole, seed 2, the made-up giver at the three seats: with a namer that names nothing every stamped thing is drawn where it is with no namer, on every tick, to the last bit
+MEASURED hand.whole, seed 2, the made-up giver: 41 moves, 48761 thing-ticks drawn with no namer and 48761 with a namer that names nothing (asked 5999 times); 0 differ.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > one stack on one move, the tick named from 5 ticks before the giver's touch to 72 ticks after it: named at or before the tick it first moves, the draw is as it was; named later, the stack is where it lay up to and on the named tick, no step is over 60 mm, and it ends at its landing place
+MEASURED one stack on one move of 0.49 m, the giver's touch 8 ticks in and its let go 24 ticks in:
+  cut none, giver: first moves 8 ticks in; 2 named ticks change nothing, 9 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut none, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 3, giver: first moves 3 ticks in; 1 named ticks change nothing, 10 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 3, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 12, giver: first moves 8 ticks in; 2 named ticks change nothing, 9 later: away before or on the named tick 0, longest step 47.8 mm, not landed 0
+  cut 12, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 2, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone; and the chips and the game are the same on every tick as with no namer, and every thing on each tenth
+MEASURED hand.whole, seed 2, the made-up giver and a made-up namer: 5 moves of stacks, 4 of them with a tick named (by ticks after the giver's touch: {"0":1,"8":1,"20":1,"72":1,"null":1}); 126 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 47.7 mm: stack.Donnie.12, Donnie call, tick 5763, goes); the namer was asked {"stack":5999}; of 6840 ticks the chips and the game (and, on each tenth tick and the last, every thing) differ from the night with no namer on 0.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 5, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone
+MEASURED hand.whole, seed 5, the made-up giver and a made-up namer: 9 moves of stacks, 7 of them with a tick named (by ticks after the giver's touch: {"0":2,"8":2,"20":2,"72":1,"null":2}); 181 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 48.0 mm: stack.Donnie.11, Donnie bet, tick 7553, goes); the namer was asked {"stack":10770}.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 9, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone
+MEASURED hand.whole, seed 9, the made-up giver and a made-up namer: 7 moves of stacks, 5 of them with a tick named (by ticks after the giver's touch: {"0":2,"8":1,"20":1,"72":1,"null":2}); 145 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 48.0 mm: stack.Vince.12, Vince call, tick 8369, goes); the namer was asked {"stack":4893}.
+
+ ✓ |unit| tests/table.touchtick.test.ts (5 tests) 41209ms
+     ✓ hand.whole, seed 2, the made-up giver at the three seats: with a namer that names nothing every stamped thing is drawn where it is with no namer, on every tick, to the last bit  14051ms
+     ✓ hand.whole, seed 2, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone; and the chips and the game are the same on every tick as with no namer, and every thing on each tenth  14664ms
+     ✓ hand.whole, seed 5, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone  6625ms
+     ✓ hand.whole, seed 9, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone  5683ms
+
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Start at  08:46:24
+   Duration  43.38s (transform 1.58s, setup 0ms, import 2.00s, tests 41.21s, environment 0ms)
+
+exit 0 seconds 45; / free 1861 MB; END 1:47:08 AM; available 7433 MB

@@ -1,0 +1,22 @@
+#!/bin/bash
+# /dev/shm/b6759/came.sh: B6885 (b). The type check, then three rows, each its own start, one process at a time,
+# from the clean commit of the scratch trial. df before each start; no start under 1,640 MB; a run alive is refused.
+cd /home/user/wt
+while read -r tag f bound; do
+  out=/dev/shm/b6759/came.$tag.out.txt
+  free=$(df -m / | tail -1 | awk '{print $4}')
+  echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" > $out
+  if [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED the tree is not clean" >> $out; break; fi
+  if [ "$(pgrep -f "[v]itest|[t]sc --noEmit|[c]hrome" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out; break; fi
+  if [ "$free" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out; break; fi
+  s=$(date +%s)
+  if [ "$f" = typecheck ]; then echo "COMMAND timeout $bound npx tsc --noEmit" >> $out; timeout $bound npx tsc --noEmit >> $out 2>&1; x=$?
+  else echo "COMMAND NO_COLOR=1 timeout $bound npx vitest run $f" >> $out; NO_COLOR=1 timeout $bound npx vitest run $f >> $out 2>&1; x=$?; fi
+  echo "exit $x seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(free -m | awk '/Mem/{print $7}') MB" >> $out
+done <<LIST
+typecheck typecheck 290
+payhold tests/table.payhold.test.ts 35
+handsteps tests/table.handsteps.test.ts 51
+touchtick tests/table.touchtick.test.ts 56
+LIST
+touch /dev/shm/b6759/came.done

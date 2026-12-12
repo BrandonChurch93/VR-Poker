@@ -1158,3 +1158,32 @@ Odds, mine: with WAY S on both sides tests/men.reach line 108 green: 6 in 10. My
   no start under 1,640 MB.
 - What the draw does with it before his side is written: nothing (no giver reads the field yet): 9 in 10.
 If a line falls it is said as fallen with its number; no cause beyond the print.
+
+### 31.2 What came of it (MEASURED where said; prints kit/notes/b6759/came.6416aa46.*.out.txt, runner came.sh.txt)
+- The commit: 6416aa4694c4d0ee4a007d6cf2189c22ec07f8cc, one commit on
+  058b0574233592fdd9d547264c005c074ea80431, remote agent/blender-table-trial-came0885. MEASURED by
+  `git show --stat`: src/scenes/table/handsteps.ts alone, 23 lines in, 2 out. No line of onmove.ts, of a test or
+  of another builder's file. `new WeakMap` in src/scenes/table: 4 (things 1, landing 1, draw 2). Scratch: not
+  offered, not named, not laid; no bar is called MET by it.
+- The four starts, each its own, one process at a time, each from the clean commit (0 changes by its print's
+  first line), 1:45:11 to 1:47:08 AM:
+  | start | forecast | MEASURED | bound |
+  | the type check (`tsc --noEmit`) | exit 0 | exit 0, 0 lines, 5 s | 290 |
+  | tests/table.payhold | 1 of 1, 28 s | 1 passed of 1, exit 0, 28 s | 35 |
+  | tests/table.handsteps | 16 of 16, 41 s | 16 passed of 16, exit 0, 39 s | 51 |
+  | tests/table.touchtick | 5 of 5, 45 s | 5 passed of 5, exit 0, 45 s | 56 |
+  Root: 1,860 MB before the first start, 1,861 MB after the last (forecast 0 MB; MEASURED 1 MB the other way).
+  No forecast line fell.
+- One number of the payhold print is not the kept one: Vince's ante of seed 1987 (the game's tick 68,312,
+  Vince.20) prints "touch +40" on 6416aa46 against "touch +36" in the kept print on 993a2475
+  (/dev/shm/b6759/row.new.out.txt). The other five MEASURED lines of the two prints are the same letter for
+  letter (`diff`: 4 lines, that one line each way). The row is green on both. Which of the two commits between
+  them moves it (058b0574, his reach; or 6416aa46, the field) is NOT READ: no payhold print on 058b0574 itself
+  is kept. A read of it is one start, 28 s, bound 35 s; not started, it is not in B6885 (b).
+- BY FILE, the field: `HandMove.came?: { action: string; variant: number; since: number }`. On the stamp:
+  mvCameAction, mvCameVariant, mvCameSince, written by `stampCame` from `man.before` on the tick his action is
+  written (`stampActionNow`, and `stampMen`'s own-action branch), where mvKind is ante, bet, call or raise and
+  `man.before` is not null; taken off by `unstampMove`; given by `moveOf`; held in `keyOf`. No giver reads it
+  in this commit.
+- NOT DONE: (d) of B6885 (waits on his commit through the lead); a payhold print on 058b0574 alone; any read
+  of the draw with a giver that reads the field.
