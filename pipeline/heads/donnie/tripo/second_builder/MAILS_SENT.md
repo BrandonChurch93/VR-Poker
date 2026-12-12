@@ -613,3 +613,15 @@ Why: NOT READ. Nothing MET. Items 186-188.
 Next: which shapes stand at the 13's 242,573 that stay; forecast first. Mail 3:32 AM.
 
 SENT 3:07 AM MT Dec 12 (the words above, 145 by wc -w).
+
+## Mail of 3:32 AM MT Dec 12 (148 words; NOT YET SENT)
+
+Clock 3:32 AM MT. Disk / 2999 MB. Tip fad2c5ac5. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 134 of 616 forecasts fallen, 5 not judged. None new.
+Film ecafd11e NOT FITTED, every frame of the join's line files, read against his records (none holds these); files b6437/b6898_further_off_point_frames_that_stay_parted_*.
+The further-off point-frames that stay further off under rows made at the frame's weights, parted:
+The 13: of 242,573, 227,932 lie where a shape with no row there moves the point. Most such: noseSneerRight 80,922; mouthPressRight 80,887; noseSneerLeft 68,614; mouthPressLeft 65,135.
+Every shape: of 139,854, 27,354 lie so; 137,096 lie where 3 or more rows stand.
+Rough 0ede6f9a NOT FITTED, every shape: of 121,668, 47,487 lie so; 119,786 where 3 or more rows stand.
+Why: NOT READ. Nothing MET. Items 189-190.
+Next: which twos of rows stand at those that stay; forecast first. Mail 3:57 AM.
