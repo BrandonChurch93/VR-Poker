@@ -1,0 +1,22 @@
+B7140 (2): by file, no start. (a4) 0ec9a052, the probe's prints of seeds 2 and 3.
+COMMANDS
+ python3 b7005.3.count.py.txt "(a4) seed N=<stem>.donnie.*.S*.out.txt"   (last lines)
+ python3 b7098.2.giventurn.py.txt "(a4) seed N=<stem of (a4)>=<stem of (a5), for its A lines>"
+== SEED 2: kept cards (Q lines)
+   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn
+   the most turn of a card of his in a tick, all ways: 25.339 degrees
+== SEED 2: given-up cards (O lines, thin axis)
+== (a4) seed 2: 290 (tick, card) pairs with an O line on the tick before; of a card that was his 290, never his 0
+   a card that was his: the most thin-axis turn in a tick 25.2 degrees (way S 66665, tick 66669, card.9); over 12 degrees 96, over 20 degrees 87, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+   (the A lines of the tick before are borrowed from b7098.1.tipnot.seed2.20934d6d)
+   on the tick a card leaves his fan (29 (tick, card) pairs, a pair counted once): the most thin-axis turn 25.1 degrees (way S 55153, tick 55153, card.9); the least 11.9; over 12 degrees 28, over 20 degrees 20, over 26.5 degrees 0
+== SEED 3: kept cards (Q lines)
+   S dir action movers | card ON ITS WAY: joint palm thumb | card NOT HIS: joint palm thumb | card IN HAND: joint palm thumb | card IN ROW: joint palm thumb | rim ticks | most turn
+   the most turn of a card of his in a tick, all ways: 25.212 degrees
+== SEED 3: given-up cards (O lines, thin axis)
+== (a4) seed 3: 358 (tick, card) pairs with an O line on the tick before; of a card that was his 358, never his 0
+   a card that was his: the most thin-axis turn in a tick 25.2 degrees (way S 94554, tick 94558, card.45); over 12 degrees 132, over 20 degrees 126, over 26.5 degrees 0; ticks with no turn (under 0.2 degrees) between two ticks that turn: not counted
+   a card never his: none
+   (the A lines of the tick before are borrowed from b7098.1.tipnot.seed3.20934d6d)
+   on the tick a card leaves his fan (42 (tick, card) pairs, a pair counted once): the most thin-axis turn 25.1 degrees (way S 94554, tick 94554, card.45); the least 11.9; over 12 degrees 40, over 20 degrees 36, over 26.5 degrees 0

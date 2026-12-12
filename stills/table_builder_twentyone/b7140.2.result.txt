@@ -1,0 +1,50 @@
+B7140 (2): BY FILE, NO START. ONE FORECAST FELL; WRITTEN BEFORE
+ANY START
+The table's second builder, 12:11 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from my kept prints of the probe on (a4)
+0ec9a052 unless marked. NOT CAST by the first table. Headset:
+UNKNOWN against every number. Reader's print: b7140.2.bynight.txt.
+
+BY NIGHT, Donnie, the most turn in one tick   seed 2 | seed 3
+ a kept card, whole turn (Q lines)            25.339 | 25.212
+ a given-up card, THIN AXIS ONLY (O lines)
+  on the tick it leaves (29 | 42 pairs)       25.1   | 25.1
+  after it has left (290 | 358 pairs)         25.2   | 25.2
+  over 26.5 degrees                           0      | 0
+ a given-up card, WHOLE turn                  NOT HELD by the
+                                              prints, either
+                                              night
+ Forecast (383c6e7d): the first three HELD to the last place;
+ "the prints do not hold the whole turn" HELD.
+
+FELL: "at the file's own tick (12149, card.15, seed 2) the
+probe's thin-axis turn 24.5 to 25.3". The prints have NO line
+of card.15 at tick 12149: it is 279.0 mm from his hold at tick
+12146 and the probe reads cards within 300 mm. At ticks 12143
+to 12146 its thin-axis turn is 0.0 and its thin axis is 0, -1,
+0: it lies flat, in the air.
+
+WHAT THAT SHOWS. The file's 29.2 degrees is NOT the 25-degree
+step. The 25-degree steps of card.15 are at ticks 12139, 12141
+and 12142 (25.1, 25.1, 25.2 on the thin axis). The 29.2 is 7
+ticks later, on a card lying flat: a turn about its own thin
+axis, which my probe does not write. Tick 12149 is the tick
+his kept cards land (their share goes 1/9 to 0 on it: card.34,
+card.48), so (a4) takes the given-up card from its turn at a
+ninth of the way to its path's own turn on that tick.
+ By the rule (cards.ts line 992, arithmetic, NOT MEASURED): the
+ way's own turn is 26 a tick at the most, and the path's own
+ turn of the card comes beside it. So a tick of a given-up card
+ on (a4) can be 26 and the path's own; the file's 30 leaves 4
+ for the path's own. On seed 2 the worst was 29.2.
+
+SO, TO THE LEAD'S QUESTION: the kept card's most and the
+given-up card's thin-axis most stand on two nights, alike to a
+tenth. The number that is 0.8 under the file's limit does NOT:
+it is of a kind my prints do not hold on any night, and seed 3
+is NOT READ for it. To read it on another night takes a start:
+a probe line with the whole turn of a card not his, out to the
+end of its path and not to 300 mm only. Not asked; no start.
+
+No bar set; nothing called MET or NOT MET by me; no test of
+record written or changed; nothing offered, joined or laid.
