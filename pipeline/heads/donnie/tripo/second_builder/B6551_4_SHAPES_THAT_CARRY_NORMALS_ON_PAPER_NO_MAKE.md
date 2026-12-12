@@ -8120,3 +8120,20 @@ the mean is over the 22,957,527 moved point-frames:
   fewest frames over 10. Why: NOT READ; no cause supposed. Nothing
   MET.
 - Tally: 522 cells, 122 not held, 5 not judged.
+
+### Forecast MJ, written 12:17 AM MT Dec 12, before the run
+
+A count on paper: a new reader of mine, frames_each_shape_stands_
+in_beside_its_rows_in_a_box_by_record.py (committed with this
+forecast, before it runs). It reads read MA's records (rows in the
+lips' box per shape) and the join's line files (tip 0743e0b4e,
+/tmp/w/j3, read only): per shape, the frames it stands in beside
+its rows in the box. NO head file read or made; it picks no set.
+
+- MJ1 (a CHECK against read MA's film record): the rows in the
+  box summed over the shapes read 22,749.
+- MJ2 (a GUESS): of the film's shapes with a row in the box,
+  jawOpen stands in the most frames.
+- MJ3 (a GUESS): of the film's 47 shapes with a row in the box,
+  more than 10 stand in no frame of the join.
+No cause supposed.
