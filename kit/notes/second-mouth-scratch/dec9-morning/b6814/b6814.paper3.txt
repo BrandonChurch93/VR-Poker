@@ -1,0 +1,46 @@
+b6814 paper after draw 2, clock read 11:35:33 PM MT Dec 11
+Mail 521, the second mouth's builder to the lead, on B6814 (c): the draws' end. Both draws ran; both were ended from outside at the wall; the probe's lines stand whole in both logs.
+
+RED AND MISSES FIRST
+RED, as in Mail 520, now twice: in draw 2 the scratch copy's row that carries the probe timed out at 480 s again (480,343 ms). My probe's doing. A row of the scratch copy in the run tree, not a row of record. No timeout lengthened.
+ENDED FROM OUTSIDE, twice: draw 2 passed 800 s; the watcher ended it at 11:34:30 PM; wall 822 s (c165t.prog). 14 row marks (8 pass, 6 fail), no summary line. Fail marks by name against c140's log: 6 in both, 0 in draw 2 alone, 1 in c140 alone (grep, sort, comm on my two logs).
+ROOT is now @ROOT@ MB: under the start gate of 3,250. No draw can start. Nothing moved, nothing deleted.
+MISS 1: both at-nought cells of the base missed my forecast, both below (Mail 520).
+MISS 2: my cost forecast missed in both draws (818 s and 822 s against 586 to 652 s).
+MISS 3: neither word of my forecast (FOR within 5 of 43.3, AGAINST within 3 of 53.6) fits what came. The words were badly cut: I had the felt too small.
+MISS 4: I started draw 2 knowing it would most likely pass the wall. Said before it in Mail 520; if that was not within your word, it is mine.
+
+MEASURED: python3 c166.py ... 60 on both logs (pushed 49cac52e before its run; print c166.out). Mean Lum, W709.
+ CELL                as it stands   at nought   step    forecast as stands / at nought
+ base,  +x end 7 px      53.6         26.2      -27.4   52-56 IN / 35-47 OUT
+ trial, +x end 7 px      43.3         43.1       -0.2   41-45 IN / 41-45 IN
+ base,  low end 19 px    58.3         30.2      -28.1   56-60 IN / 40-52 OUT
+ trial, low end 19 px   128.8        106.0      -22.8   126-132 IN / 105-122 IN
+ In both draws: the holder was reached; the control still and the still after put-back are the first still, 0 px of the whole still differ; the lamp's value after is as before (1, 0.791, 0.539); .set is the shape's own again.
+ Row 1's block at nought: base 2,963 of 5,412 px differ; trial 2,150 of 5,412. Whole still: 55,154 and 53,615 px.
+ The first stills give the old pages' means at the +x end: base 53.6 (c124), trial 43.3 (c140). Px for px against the old pages: not read.
+
+WHAT THE NUMBERS SAY, no more:
+ At the +x end the felt lamp gives the base head 27.4 Lum and the trial head 0.2.
+ With the felt lamp at nought the trial stands 16.9 OVER the base there (43.1 against 26.2). With it on, 10.3 under.
+ So at these 7 px the felt lamp alone is more than the whole step base > trial; what is left runs the other way.
+ At the low end the felt lamp gives both heads about the same (28.1 and 22.8); the trial's rise there (58.3 > 128.8) stands without it (30.2 > 106.0).
+WHAT THEY DO NOT SAY: why the trial's skin takes no felt light at the +x end; what should change; anything of a look. They meet nothing.
+ At nought the three bands of lines 1400 to 1410 and lines 1558 and 1620 go to nought too, for all three men. At row 1's px that is the felt light alone as far as I read by file (Mail 519); lines 1558 and 1620 UNKNOWN.
+
+MEASURED after draw 2: /tmp/wtJ at 4afd7ee6, 0 status lines; 0 processes; /tmp/lay moved to /tmp/l99/c165lay/laid.after (mv), 1 file. Lowest disk 3,107 MB at 11:23:33 PM; lowest memory 4,305 MB at 11:22:55 PM. Draw 2 started at root 3,253 MB, 11:21:09 PM.
+B6828: said in Mail 520 (both head files leave blinkShutAt and eyeTurnDegrees out; c168.py).
+Guard: no hash, count or name of B6814 or B6828 differs from my paper beyond the one said in Mail 519.
+
+NOT DONE: hfShadow's size; the lamp's level; any read of why the sum held the felt so small.
+UNKNOWN: why the trial takes no felt light at the +x end; whether the probe ended before each row's timeout; the hash of what either page loaded; whether the six eye shapes carry a weight not 0 at the still; what lines 1558 and 1620 feed.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed or offered. Laid: only the scratch copy in the run tree for the two draws, by B6814 (c); taken out again by the put-back, and /tmp/lay moved to /tmp/l99/c165lay/laid.after, not deleted. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid without your word. By file alone, if you have not answered by my next mail: why my sum of Mail 516 held the felt so small against what the two draws show, from c156.py and lights.ts as they stand on bcbbbe7c.

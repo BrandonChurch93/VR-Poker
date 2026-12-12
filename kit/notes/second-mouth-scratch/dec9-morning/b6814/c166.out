@@ -1,0 +1,57 @@
+CONTROL, c125's own check:  points turned over 1 degree 9485; the probe's print: places 10671; triangles 22333; rest1 10.22, moved1 21.17, turned 15.82; over 1 degree 9485. HELD
+CONTROL: HELD
+G2, row 1's skin px by the page's own ray (c112): 26 (26 said in Mail 489); low end 19, high end 7
+LAMPS of c112's list: L0 Spot man-top-sal; L1 Spot man-fill-sal; L2 Spot man-top-vince; L3 Spot man-fill-vince; L4 Spot man-top-donnie; L5 Spot man-fill-donnie; L6 Spot lamp; L7 Point neon; L8 Hemisphere fill; L9 Hemisphere lamp-bounce. Taken as the felt's lamp colour: L6, luma 0.8221
+px read: +x end 7, low end 19 (c160's rows); block 132 x 41. Old pages at the +x end: c124 base first 53.6; c140 trial first 43.3
+BASE film: probe lines 15, of them p4 7
+BASE film: p4 materials under donnie_head_mount 4; compiled anew 5; of them with the felt lamp 1; holder reached true
+BASE film: p4 felt lamp value: before 1 0.7912979403281551 0.5394794890033748; right after the nought still 0 0 0; .set is the shape's own again: true
+CELL BASE film, +x END, mean Lum of 7 px: as it stands 53.6 (forecast 52 to 56: IN); the control 53.6; at nought 26.2 (forecast 35 to 47: OUT); first > nought -27.4
+CELL BASE film, LOW END, mean Lum of 19 px: as it stands 58.3 (forecast 56 to 60: IN); the control 58.3; at nought 30.2 (forecast 40 to 52: OUT); first > nought -28.1
+BASE film, row 1's whole block: first against control: 0 of 5412 px differ, most 0 of 255; first against nought: 2963 of 5412 px differ, most 65 of 255; control against nought: 2963 of 5412 px differ, most 65 of 255
+TRIAL film: probe lines 15, of them p4 7
+TRIAL film: p4 materials under donnie_head_mount 4; compiled anew 5; of them with the felt lamp 1; holder reached true
+TRIAL film: p4 felt lamp value: before 1 0.7912979403281551 0.5394794890033748; right after the nought still 0 0 0; .set is the shape's own again: true
+CELL TRIAL film, +x END, mean Lum of 7 px: as it stands 43.3 (forecast 41 to 45: IN); the control 43.3; at nought 43.1 (forecast 41 to 45: IN); first > nought -0.2
+CELL TRIAL film, LOW END, mean Lum of 19 px: as it stands 128.8 (forecast 126 to 132: IN); the control 128.8; at nought 106.0 (forecast 105 to 122: IN); first > nought -22.8
+TRIAL film, row 1's whole block: first against control: 0 of 5412 px differ, most 0 of 255; first against nought: 2150 of 5412 px differ, most 60 of 255; control against nought: 2150 of 5412 px differ, most 60 of 255
+THE FORECAST'S TWO WORDS at the +x end: base at nought 26.2: from 43.3 by -17.1 (FOR the felt if within 5 while the trial does not move), from 53.6 by -27.4 (AGAINST if within 3). The trial moved -0.2
+MARKS c165b: lines with a pass mark 7, with a fail mark 7; no summary line
+MARKS c165t: lines with a pass mark 8, with a fail mark 6; no summary line
+MARKS c140: lines with a pass mark 9, with a fail mark 14; Test Files  1 failed (1) | Tests  7 failed | 9 passed | 15 skipped (31)
+BASE film: p4 still control (compiled anew, felt as it stands): 0 px of the whole still differ from the first (the largest sum of the three colours' steps 0)
+BASE film: p4 still nought: 55154 px of the whole still differ from the first (the largest sum of the three colours' steps 271)
+BASE film: p4 still back (wrappers off, .set back): 0 px of the whole still differ from the first (the largest sum of the three colours' steps 0); felt lamp value now 1 0.7912979403281551 0.5394794890033748
+TRIAL film: p4 still control (compiled anew, felt as it stands): 0 px of the whole still differ from the first (the largest sum of the three colours' steps 0)
+TRIAL film: p4 still nought: 53615 px of the whole still differ from the first (the largest sum of the three colours' steps 271)
+TRIAL film: p4 still back (wrappers off, .set back): 0 px of the whole still differ from the first (the largest sum of the three colours' steps 0); felt lamp value now 1 0.7912979403281551 0.5394794890033748
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+px +x 256,533: base first 66 control 66 nought 43; trial first 47 control 47 nought 47
+px +x 257,533: base first 54 control 54 nought 29; trial first 42 control 42 nought 42
+px +x 258,533: base first 47 control 47 nought 20; trial first 47 control 47 nought 47
+px +x 258,532: base first 63 control 63 nought 37; trial first 39 control 39 nought 39
+px +x 260,533: base first 40 control 40 nought 7; trial first 60 control 60 nought 60
+px +x 260,532: base first 44 control 44 nought 11; trial first 40 control 40 nought 40
+px +x 260,531: base first 62 control 62 nought 37; trial first 27 control 27 nought 26
+px low 134,534: base first 50 control 50 nought 22; trial first 146 control 146 nought 138
+px low 134,533: base first 59 control 59 nought 31; trial first 152 control 152 nought 148
+px low 134,532: base first 67 control 67 nought 38; trial first 154 control 154 nought 150
+px low 135,534: base first 50 control 50 nought 23; trial first 146 control 146 nought 138
+px low 135,533: base first 59 control 59 nought 32; trial first 147 control 147 nought 136
+px low 135,532: base first 67 control 67 nought 38; trial first 145 control 145 nought 127
+px low 136,534: base first 50 control 50 nought 23; trial first 145 control 145 nought 133
+px low 136,533: base first 60 control 60 nought 32; trial first 134 control 134 nought 108
+px low 136,532: base first 66 control 66 nought 37; trial first 129 control 129 nought 96
+px low 137,534: base first 51 control 51 nought 23; trial first 140 control 140 nought 122
+px low 137,533: base first 60 control 60 nought 31; trial first 123 control 123 nought 88
+px low 137,532: base first 70 control 70 nought 40; trial first 121 control 121 nought 86
+px low 138,534: base first 51 control 51 nought 24; trial first 131 control 131 nought 107
+px low 138,533: base first 62 control 62 nought 33; trial first 118 control 118 nought 83
+px low 139,534: base first 53 control 53 nought 26; trial first 119 control 119 nought 87
+px low 139,533: base first 66 control 66 nought 37; trial first 109 control 109 nought 75
+px low 140,534: base first 54 control 54 nought 26; trial first 108 control 108 nought 75
+px low 141,534: base first 57 control 57 nought 29; trial first 97 control 97 nought 65
+px low 142,534: base first 59 control 59 nought 29; trial first 83 control 83 nought 52
+far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 56; limit 60)
