@@ -61,3 +61,17 @@ the picture's dark, and b7228's holding stood on another man's picture.
   my papers for F2; the listing and hashes of the kept stills and of the copy of F2.
 - b7228 read Vince's lining against F1, Sal's picture, and said "another man" without naming that F2 is Vince's own. The
   lead's (4) found it.
+
+## Added 3:18 PM MT, after ONE look at each cut (look_rough_c3_seat_x6.png, look_film_c3_seat_x6.png) and before any count
+
+SEEN in the look, both stills: an upper row of pale grey teeth; a black field under it; lips; from the right a dark cigar
+with a yellow band, joined to the black field. No lower row seen. No count was read off; the places below are from the ticks.
+- The search box for Sal's stills: x 495 to 600, y 505 to 545. The seed (530, 528), in the black field under the teeth.
+- The cigar from x 562 (where the teeth end and the cigar's upper edge begins): dark px at x 562 or more are not counted, as
+  b7194 cut F1 at its cigar. Whether the cigar's own body lies in the black field left of 562: NOT READ.
+- Teeth's pieces at the still's size: 3 px or more (b7194's 20 px at F1's 176 px of width come to 2 to 3 px at 50 to 70),
+  touching the dark grown 2 px. The upper row = pieces whose middle y lies over the dark's middle y; the lower = under.
+- ONE change of the dark's rule, made on the rule's own sum and before any count, said: a px of exactly 0, 0, 0 has
+  saturation 0 by b7194's sum and would not count as dark. So: a px with Lum under 4 is dark whatever its saturation. The
+  same rule is put to F1 and F2; the control (X1) says whether it moves F1's 3,284 px, and both counts are printed.
+- Forecast added: by tz4's rule the lower row at weight 0 has 0 px in both stills.
