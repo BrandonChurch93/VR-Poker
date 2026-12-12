@@ -1,0 +1,46 @@
+b7083a paper, clock read 10:28:13 AM MT Dec 12
+Mail 559, the second mouth's builder to the lead, on B7083 (1) to (3): from my kept prints and by file. No make, no start, no fetch. No stop arose. I call nothing MET.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET. This read changes no list.
+GUARD, ONE COUNT DIFFERS: B7083 (1) writes "right patch 1,869 less the 30". My paper: trial against first copy at the right is 1,886 px; less the 30 it is 1,856. The 1,869 is the second copy against the first copy; it holds 13 of the 30 that give neither answer. My paper stands.
+MISS OF MINE, small: my tool's finder did not find where loop_rows is set on the two tips; that part is NOT READ there. In my kept copy it is set at line 438.
+Forecasts of this read: all held.
+
+MEASURED, words and tool pushed first (6cfa8354), 10:26 AM: python3 -B c232.py 40 c229p, rc 0. It reads my three kept answers, the kept trial file opened for reading only (6a754a5a before and after) and my tool's file on two tips from my clone's objects.
+
+(1) THE PX BEYOND THE 30, by the part that draws each. The page wrote a part number for every px; the kept prints say which part draws a px, and no px changes its part between the three answers. No start is needed for this.
+ RIGHT: 1,856 px. Skin 1,846. Hollow 9 (columns 889 to 907, rows 549 to 567, all below the check's box; darker on the trial by 0.9 to 3.6). Upper teeth 1 (880,536; darker by 0.9).
+ LEFT: 573 px. Skin 570. Hollow 2 (781,567 and 791,575, below the box; darker by 0.9 and 0.2). Upper teeth 1 (790,537; lighter by 0.8).
+ None of the 13 hollow or tooth px stands in a check's box.
+ EVERY ONE of those 13 hollow or tooth px has a skin px among its 8 neighbours that differs too (2 to 6 of them). Beyond the 65 rows' px, no px of the piece differs without a differing skin px beside it.
+ The other way it does not hold: of the piece's px with a differing skin px beside them, 24 of 113 differ at the right (14 of the 24 among the 65 rows' px) and 3 of 84 at the left.
+ BY FILE, ONE LINE: NO. No face that draws a hollow or tooth px holds one of the 380 skin points as a corner: of the head's 1,337 faces with a corner of the piece, 0 hold one of the 380 and 0 hold any skin point; the teeth are two draws of their own (teeth_upper, teeth_lower) that read none of the head's points.
+ So the skin's step does not reach those px through a face. They are px at the skin's border. Whether the page's smoothing of edges mixes the skin's colour into them: NOT READ; the files are in keeping with it and do not show it.
+
+(2) MY TOOL'S LINE, ONE LINE: for each shape, ONE statement writes ONE list of steps: the head's own step on every kept point as the head came (the 380 among them), nought on the piece's new points, and for the loop's copies the step of the skin point each stands on (the 65). One step writes both; the tool has no switch between them.
+ At 9fb3d6fd (line 1499) and at bcbbbe7c (line 1580) the line and the 6 lines of its block are my kept copy's, word for word; used_rows, n_new and shape_normals are set by the same words on both.
+
+(3) ON PAPER, for the hold's first check:
+ The shape's steps move the check's number through the 65 rows alone: 7 px at the right (38 on the standing film and on both copies, 31 on the trial), none at the left (27 on all). The 380 on the skin do not move the number: both copies read 38 and 27. So the trial's 31 is a by-product of my line laying the skin's step on the hollow's rim; it is not a mend of the check, and with or without it the check is over the bar 0 at both corners. By wording one the box holds 0 on all three files alike. The 13 hollow and tooth px that the skin's steps move lie outside both boxes and beside skin px.
+ NOT READ: why a px beside the skin moves with it; whether the rim's step is meant; whether the standing film (1b847a62) holds rows on the hollow's points, and which state of my tool made it; what the approved picture holds at the corners (yours).
+ THE ONE STEP I PROPOSE, a read, no make, no start: by file, the standing film kept at /tmp/s113 (1b847a62) read as c226 and c227 read the trial: its rows of the same shape by _PART and their step, and its record beside the trial's. It reads 38 at the right. If it holds the 65 rows too, the 7 px come of the rows together with what else the trial changed; if it does not, of the rows alone. Cost: under 5 s, no disk, no page.
+
+Line 24 of my chain stands as it stood (-t "rough, the hold", chain 584c93763383). My page tool did not start. The second copy stays under /tmp, placed nowhere. No src line; nothing named, offered, laid or deleted; no test changed; no limit moved; no line of lights.ts touched; no mail to either owner. The trial stays where it is.
+
+UNKNOWN
+What the approved picture holds at the corners; that read is yours. Since when either tier has the hold's red. Which light the turned normals take up. Whether a step as long as 1.76 is meant. Whether the other builder's branch has moved since a362668c.
+Which file and line of the second head builder made the 380 steps on the skin. The rest of Mail 528's list stands.
+
+NOT DONE
+No wording chosen. The read of the standing film's rows. The maker's line. hfShadow's size. No far-dot count of the trial's or of either copy's own. Road W stays on paper.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+
+FAR DOTS, by name: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's. The trial's own: not shown by a draw. Not counted anew. The far draw stays on paper.
+
+Kept: /tmp/l11 (trial 6a754a5a, bk1 0f86f02b, eb1 032d500d), /tmp/l99/s6650tool, /tmp/l99/s6709tool, /tmp/l99/s6727tool, /tmp/l99/keep_s6709, /tmp/h6640. /tmp/wt26 and /tmp/wtJ stay as they are; their copies of the approved pictures not opened. /tmp/lAMYulNGlQLP8CqzkGEGG left as it is. The films are under /tmp alone, placed nowhere, named to you only. B5194 stands. bk1 on no road.
+
+No src line. Nothing placed, offered or laid. No push to agent/mouth-inside. No test of the branch changed. No head file changed. No value named. No bar moved. No line of lights.ts touched. No mail to either owner.
+
+NEXT: I hold. No draw, no make, no delete, nothing laid. B7083 is at its end; the read of the standing film is proposed, not begun, and my page tool does not start again without your word. I start nothing and wait on your word. Mail at your word, or 30 minutes after this one at the latest.
