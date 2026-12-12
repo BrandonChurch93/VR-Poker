@@ -1,0 +1,38 @@
+B6653, RUN 2 OF 2: THE OPEN MEASURE ON SEED 1987. WORDS AND FORECAST,
+PUSHED BEFORE THE RUN.
+Written 6:56:32 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT CAST.
+Headset: UNKNOWN. No file on the line is changed; the trial stays a trial.
+
+WHAT RUN 1 GAVE (seed 2, 6:52:25 to 6:55:46 PM, EXIT 0, 200.03 s by
+vitest, 201 s by the wall; available at the least 6,684 MB)
+ MEASURED. Control: the 70 lines W OFF, LINE OFF and MAN are the same to
+ the byte as my 5:34 PM print (forecast 1 held). Holds with a line of
+ his BEGUN inside: Sal 22 of 55 (110 card ways, 68 of 734 ticks asked),
+ Vince 0 of 19, Donnie 16 of 24 (80 card ways, 57 of 369 ticks asked).
+ My guess in forecast 2 (Sal 1 to 6, Donnie 0 to 3) FELL. W by class:
+ SAME 0.000 mm, OTHER 0.000 mm, BEGUN over 0.01 mm on 1 of Sal's 68
+ ticks (0.576 mm, tick 28412) and 0 of Donnie's 57 (forecast 3 held).
+ WL 0.000 mm on 734, 300 and 369 ticks asked (forecast 4 held).
+
+WHAT IS RUN
+ The same probe zz_waysw2 (sha256 1b2cdf16db6b4e62399ade94515230506127914c
+ 7b80cf067113f72387fb63dc, pushed in e435c81a) on the scratch e3fcb0cf,
+ one process, the list read, seed 1987, stopped at 660 s (twice the 330 s
+ I named), stopped under 1,600 MB available, not started under 1,640 MB:
+   /tmp/probe2.sh zz_waysw2 <raw print> 660 ZZ_SEED=1987 ZZ_OUT=<out print>
+
+FORECAST (before the run)
+ 1. Holds asked: Sal 85, Vince 38, Donnie 43 (166; 830 card ways), with
+    none / one / two or more looks begun inside 69/16/0, 26/12/0, 35/8/0,
+    as my 4:52 PM print of this night.
+ 2. W: 0.000 mm on every SAME and every OTHER tick, all three men. On
+    BEGUN ticks: Vince and Donnie 0.000 mm; Sal over 0.01 mm on 0 to 3
+    ticks, each under 2 mm. Weak: one night's one tick is all I have.
+ 3. WL: 0.000 mm on every tick asked, all three men.
+ 4. LINE (lookBefore off): over 0.01 mm at holds of Sal's with one look
+    inside and at no hold with none; farthest under 30 mm.
+ 5. Holds with a line of his BEGUN inside: Sal 25 to 45 of 85, Vince 0
+    to 3 of 38, Donnie 20 to 35 of 43. Weak.
+ 6. Asks whose drawn hold was not kept: 0.
+ Run time: 122,309 ticks against 71,492 at 200 s is 342 s by my sum; not
+ a run, so UNKNOWN.
