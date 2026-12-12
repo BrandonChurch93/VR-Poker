@@ -1,0 +1,2 @@
+point 4, right hand: start lines 10; the die taken at [('0.0000', '0.4800')]; 0.00 to 0.00 mm from the landing; places tried ['1']; hold tick 28 to 39; the cloth inside: {'nothing': 10}
+point 4, left hand: start lines 10; the die taken at [('0.0000', '0.4800')]; 0.00 to 0.00 mm from the landing; places tried ['1']; hold tick 28 to 39; the cloth inside: {'nothing': 10}
