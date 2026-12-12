@@ -9543,3 +9543,34 @@ none holds these (rg by content at read NG, 0 files). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 607 cells, 134 not held, 5 not judged.
+
+### Forecast NJ, written 3:09 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; a new
+reader of mine, further_off_point_frames_that_stay_parted_by_
+how_many_rows_stand_and_whether_a_shape_with_no_row_there_
+moves_the_point_by_sum_over_every_frame.py, committed with this
+forecast before it runs; run script /dev/shm/s1/nj.sh. NO head
+file made, no draw. Two sets, one after the other: rows on the
+13; a row on every shape. The further-off point-frames of read
+NG, those that stay and those that do not, parted by how many
+rows stand at the point and by whether a shape with no row
+there moves the point. No plan of a mend.
+
+- NJ1 (a CHECK against read NG's records): the 13: further off
+  385,130, stay 242,573; every shape: 351,693, stay 139,854.
+- NJ2 (a CHECK against my record b6437/b6879_further_off_point_
+  frames_by_how_many_shapes_with_a_row_move_the_point_*): stay
+  and not, added: the 13: 319,607 where a shape with no row
+  there moves the point, 65,523 where none does, 277,047 where
+  3 or more rows stand; every shape: 97,772, 253,921, 329,858.
+- NJ3 (a GUESS): the 13: of the 242,573 that stay, over 83.0 in
+  100 lie where a shape with no row there moves the point (83.0
+  is the share among all 385,130).
+- NJ4 (a GUESS): every shape: of the 139,854 that stay, over
+  93.8 in 100 lie where 3 or more rows stand (93.8 is the share
+  among all 351,693).
+- NJ5 (a GUESS): the 13: among those that stay, the shape whose
+  row stands at the most point-frames is jawOpen.
+No cause supposed.
