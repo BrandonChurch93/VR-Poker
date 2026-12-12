@@ -533,3 +533,15 @@ The read for why: further-off point-frames split by how many shapes with a row m
 Next, running: that. Why: NOT READ. Nothing MET. Items 163-165. Mail 1:30 AM.
 
 SENT 1:03 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 1:27 AM MT Dec 12 (148 words; NOT YET SENT)
+
+Clock 1:27 AM MT. Disk / 3014 MB. Tip 43436f86d. By sum, read against his records (none holds these); no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 125 of 551 forecasts fallen, 5 not judged. New: MQ3.
+Film ecafd11e NOT FITTED, the nine / the 13 / every shape (b6437/b6879_*):
+Point-frames further off than with no rows by over 10 degrees: 147,399 / 385,130 / 351,693; nearer by over 10: 669,247 / 3,324,841 / 5,686,954.
+Further off at points with three or more rows: 118,749 / 277,047 / 329,858.
+Further off where the summed rows turn the stored normal over 10 degrees past wanted: 35,296 / 226,124 / 292,176.
+Every shape, further off per 1,000 moved, by rows' summed weight at the point: to 0.5: 1.9; over 1.5: 94.3.
+Why: NOT READ. Nothing MET. Items 166-168.
+Next: which shapes' rows stand together there. Mail 1:55 AM.
