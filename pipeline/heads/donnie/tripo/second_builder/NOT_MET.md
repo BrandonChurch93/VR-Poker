@@ -5807,3 +5807,11 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   fetch, no pull, no remote update in such a tree); a note on
   the scratch branch with two unbacked lines (set right by
   56f357f0e). Forecasts: 277 cells, 69 not held, 2 not judged.
+- 6:11 PM MT Dec 11: at the widest speech face the scratch film
+  13409779 (NOT FITTED) leaves 514 of 799 points of the lips'
+  box over 10 degrees off (690 on ecafd11e) and 26 further off
+  by over 10: rows on the laugh's shapes alone do not reach the
+  visemes. Wrong word 52 (his record held his laugh's peak and
+  the widest speech face on ecafd11e; I wrote it held neither).
+  My lines' checks counted their own records among the records.
+  Forecasts: 291 cells, 71 not held, 3 not judged.

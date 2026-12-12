@@ -585,6 +585,30 @@ points to a block at its foot. Nothing is built.
     (no number wrong). Forecasts 281 cells, 69 not held, 2 not
     judged.
 
+89. Added 6:11 PM MT: reads since item 88, each forecast first, on
+    the scratch film 13409779 beside ecafd11e (both NOT FITTED;
+    calls nothing MET; no draw), his reader shape_normals.py not
+    changed, then my reader of 942c80bc8; records b6437/b6635_
+    his_reader_shape_normals_at_*.json and b6437/b6635_off_by_
+    point_*_at_{his_laughs_peak, jawopen_alone_at_0_6, the_
+    smiles_pair_alone_at_1, the_widest_speech_face}.json. In
+    the lips' box of 799, over 10 degrees off, ecafd11e then the
+    scratch; then points further off on the scratch by over 10:
+    jawOpen alone at 0.6: 372, 24; 0. The smile's pair alone at
+    1: 591, 11; 0. His laugh's peak: 717, 294; 19. The widest
+    speech face (viseme_aa 1, jawOpen 0.749; the scratch carries
+    no row on a viseme): 690, 514; 26, and the largest in the
+    box 166.2 then 169.0. Outside the box none changes at any
+    of the four. Read against his record shape_normals_at_the_
+    laugh_and_the_blink.json: my reads again of 717 and 690 on
+    ecafd11e equal his on all 16 cells each. WRONG WORD 52: I
+    wrote that his reader had no record of those faces on
+    ecafd11e and that speech was not read; his record held both.
+    A flaw in how I ran my lines' checks: the checks' own
+    records were counted among the records (VK13, VK15, VK17
+    stand as run; VK19 not judged). No number wrong. Forecasts
+    291 cells, 71 not held, 3 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

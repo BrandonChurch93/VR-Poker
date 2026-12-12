@@ -2205,3 +2205,12 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   reader area_over_10_off_by_points_of_each_triangle_in_the_
   box.py). Mailed 5:54 PM; next mail 6:24 PM. Forecasts 265
   cells, 68 not held, 2 not judged.
+- 6:11 PM MT Dec 11: four more faces read point by point on the
+  scratch beside ecafd11e (one page item 89; the (4) paper's
+  last sections). When you run numbers_of_a_papers_lines_
+  sought_in_json_records.py, leave out of --records every file
+  named "_check_of_": they hold the paper's own numbers. Before
+  writing "his reader has no record of this", read his record
+  shape_normals_at_the_laugh_and_the_blink.json (laughPeak,
+  blink, widestSpeech, both tiers). Forecasts 291 cells, 71
+  not held, 3 not judged. Next mail 6:24 PM.
