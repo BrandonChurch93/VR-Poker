@@ -1292,3 +1292,22 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
 - MISS, mine: I listed his folder with `git ls-tree -l`, which on this partial clone began to fetch every
   file of the folder for its size. Stopped by hand within a minute; nothing kept in the pack folder's temp
   names; root 1,858 MB before, 1,856 MB after the four files.
+
+## 33. By file and by sum, no run (2:36 AM, Dec 12): what tests/table.payhold would print on 37c5b713
+- BY FILE (tests/table.payhold.test.ts as on 37c5b713, lines 110 to 153): the row's four bars are a count of
+  payments (3 or more), stacks not read, stacks made at his hand, stacks not stamped by a paying action, and
+  stacks stamped before their action began. No bar reads "touch"; it is printed only (`on.steps.touch`, the
+  giver's touch as the table holds it for the stack). So by file the row does not go red by a later touch.
+- BY SUM, NOT MEASURED, for the three held payments of Vince and Donnie on seed 1987 (Sal's two are his own
+  giver's and not in this trial):
+  | payment | action begun | clip's touch | way in ends (my read on 058b0574) | late by sum | touch on 993a2475, on 058b0574 | touch by sum on 37c5b713 |
+  | Donnie's call, game's tick 38,868 | 38,892 | 38,912 | 38,928 | 4 steps | +44, +44 | +60 |
+  | Vince's ante, game's tick 68,312 | 68,336 | 68,348 | 68,356 | 2 steps | +36, +40 | +44 |
+  | Vince's call, game's tick 93,679 | 93,704 | 93,720 | 93,724 | 1 step | +41, +41 | +45 |
+  The sum: with his side the giver counts the late the reach's slice counts, so the giver's touch is the tick
+  the reach's way in ends. One case of that is MEASURED: Donnie's call of seed 2 (action begun 47,408, clip's
+  touch 47,432, way in ends 47,444 by my read, 3 steps) prints "the slice's late 3, the giver's 3" in the
+  loosesteps print on 37c5b713. The three of seed 1987 are by sum alone: 6 in 10 each.
+- What follows by sum if it holds: as drawn, the stacks of a held payment leave his pile at the later touch,
+  up to 16 ticks after the tick they left on 058b0574 (Donnie's call of seed 1987). Their world place does not
+  change (my six reads, 31.6). NOT READ by a run: the payhold print on 37c5b713; a stack's drawn place.
