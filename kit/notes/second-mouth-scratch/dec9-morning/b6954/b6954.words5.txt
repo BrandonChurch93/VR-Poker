@@ -1,0 +1,14 @@
+b6954.words5.txt -- the second mouth's builder, words before the paper on a later wall. Pushed first. NO START.
+WHY: B6954 (4): "a later wall stays on paper, with its forecast, for the lead's word." Mail 544 said I set it out next.
+WHAT I DO: reads by hand of my own tool files, prints and logs alone, each by grep, sed -n or cat with a cut at 200
+ letters and a head; no tool of the game's, no npx, no draw, no file of the tree's, no kept test opened:
+  /tmp/l99/c165_chain.sh, /tmp/don/cap.sh, /tmp/don/onec.sh (the wall, the cap, the gates, by line);
+  /tmp/l99/c208.full.txt, c208c.prog, c208c.chain.out, c208c.lowest, c208c.lowmem (the copy's draw by the clock);
+  /tmp/l99/c207.out, c205.out (my earlier prints on the hold's rows and their timeouts in my test);
+  /tmp/l99/page_c165b.film.log, page_c165t.film.log, page_c208c.film.log (the ms of each row; vitest's own Duration);
+  /tmp/l99/c165*.out and c165*.prog where they give last night's two draws by the clock.
+ Then I write the paper b6954.wall.paper.txt and push it with the mail. It changes no gate; it asks for a word.
+FORECAST: the base's draw would end near 835 s and the trial's near 818 s if the hold costs each what it cost the copy
+ (208 s): 1 in 2. Mail 542 said 840 to 870 s; if the reads give another figure I say which stands.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
