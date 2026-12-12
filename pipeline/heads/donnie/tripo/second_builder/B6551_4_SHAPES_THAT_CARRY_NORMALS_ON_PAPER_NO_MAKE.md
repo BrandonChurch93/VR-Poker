@@ -7821,3 +7821,30 @@ degrees (the rule my sums use).
   bar holds). The 10,000,000 B bar is the film's; my list holds no
   byte bar for the rough. Nothing MET; nothing is made.
 - Tally: 508 cells, 120 not held, 4 not judged.
+
+### B6849 (arrived 12:01 AM MT Dec 12) and forecast MB, written 12:01 AM MT, before the run
+
+B6849's word: go on with the rough's frames over 10 (done before
+it came: reads LP and LR, one page items 150, 151); one add by
+sum: the noseSneer pair alone at the weight of my third file (98),
+with no rows and with rows, the four corners side by side; and one
+line on whose rows turn 10.91 into 13.96. No head file made,
+nothing fitted, drawn or offered. Its guard: read against my
+paper, B6849's hashes, counts and names differ in nothing.
+
+By sum, film ecafd11e NOT FITTED, readers 45b5fd76c and 168672869,
+not changed: (1) the noseSneer pair alone at 98 with no rows (with
+rows stands in read LH: 6.12); (2) the frown pair at 156 with the
+noseSneer pair at 98 laid, rows on the noseSneer pair ALONE against
+rows on all four (rows on the frown pair alone stands in read LJ:
+16.29).
+
+- MB1 (a CHECK against my LH record): the noseSneer pair alone
+  with its rows reads 6.12 again in the two-set run's kin (not
+  re-run; the check is that the both-laid run reads 10.91 with no
+  rows and 13.96 with rows on all four again).
+- MB2 (a GUESS): the noseSneer pair alone with no rows reads a mean
+  off over its 6.12 with rows.
+- MB3 (a GUESS): both pairs laid, rows on the noseSneer pair alone:
+  mean off under 10.91.
+No cause supposed.
