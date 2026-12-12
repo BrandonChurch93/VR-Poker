@@ -1,0 +1,15 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 9 match the regex; 9 lines to print; limit 20
+*  14: import sys, os, json, io, argparse, math
+*  15: import numpy as np
+*  16: from scipy.spatial import cKDTree
+   ..
+*  20: import glbio  # noqa: E402
+*  21: from flesh import odd_along, make_room, keep_in_head, tuck_seen_outside  # noqa: E402
+*  22: import flesh as _flesh  # noqa: E402
+   ..
+*1068:         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
+   ..
+*1070:         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
+   ..
+*1072:         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+lines left out: 0

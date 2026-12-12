@@ -1,0 +1,25 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/flesh.py: 425 lines; 12 match the regex; 12 lines to print; limit 40
+*  19: def tri_dist(p, a, b, c):
+   ..
+*  35: def odd_along(P, tris, pts, d):
+   ..
+*  68: def sweep_faces(names, fit, driven=True):
+   ..
+*  86: def flesh_mask(P, soft, pts):
+   ..
+* 110: def through(P, soft, hard):
+   ..
+* 124: def make_room(newP, newF, new_part, new_shapes, names, fit, report):
+   ..
+* 208: def one_sheet(P, tris):
+   ..
+* 215: def in_head(P, skin, pts):
+   ..
+* 229: def wall_out(P, F, part, n_loop, within_m=0.012):
+   ..
+* 251: def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+   ..
+* 332: def tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+   ..
+* 356:     def seen_outside(Q):
+lines left out: 0

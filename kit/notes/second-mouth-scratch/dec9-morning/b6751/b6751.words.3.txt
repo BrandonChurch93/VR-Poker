@@ -1,0 +1,21 @@
+B6751 WORDS 3, the second mouth's builder, written before two reads. Clock read 9:21:53 PM MT Dec 11 (TZ=America/Boise date).
+
+WHAT CAME OF WORDS 2 (c118.b6751.imp.out, .part.out, .fdefs.out, .mp.out, .kih.out)
+ keep_in_head is flesh.py's (fit_mouth.py line 21). flesh.py 251-329: for rest and for each face, a row of part 5 (not a loop row) whose
+ posed place (rest plus the face's steps, 272-274) lies outside the head's skin (276) steps toward the hollow's middle in x, y and z (280)
+ until inside; the move goes into the leading shape's step (295). Then the same by the wall's triangles (298-326).
+ J5 held by file. That is a reading of lines, not a run.
+ (2): make_piece.py line 13: "part (1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 the hollow)". J3 held.
+
+READ 1: python3 -B c149.py 12 /tmp/s113/base.film.json /tmp/l11/bk1.film.json /tmp/l11/eb1.film.json > c149.out
+ The make reports I keep (written by the makes of the base, bk1 and eb1; no make now). The two records keep_in_head writes.
+ FORECAST K1: bk1's report names a face that leads into mouthStretchLeft whose entry is not the base's (more points or a farther move,
+ near 7 mm). Two in three.
+ FORECAST K2: eb1's two records are the base's. Three in four.
+
+READ 2: bash c148.sh 8 /home/user/workspace/vr-poker /tmp/wtJ /tmp/wt26 > c148.out   (as in the first words; J4)
+
+By file only. No run of the fit, no make, no draw. One process at a time.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2.
+ These are the base's. No draw is run; no count is counted anew.

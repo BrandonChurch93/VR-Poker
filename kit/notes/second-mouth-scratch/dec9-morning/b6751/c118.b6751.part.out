@@ -1,0 +1,77 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/fit_mouth.py: 1659 lines; 52 match the regex; 52 lines to print; limit 40
+*  24: MOUTH_PARTS = (1, 2, 3, 4, 5)
+   ..
+* 122:     mouth = np.isin(part[F], MOUTH_PARTS).any(1)
+   ..
+* 406:     had_part = "_PART" in A
+   ..
+* 408:         A["_PART"] = np.zeros((len(P), 1))
+* 409:     part = np.round(A["_PART"][:, 0]).astype(int)
+   ..
+* 416:     # 0. a head whose old inside is not marked by _PART: its lining is the named rows of triangles inside the
+   ..
+* 441:                         "byPart": {str(p): int((tp == p).sum()) for p in MOUTH_PARTS}}
+   ..
+* 450:     skin_rows = np.nonzero(used & (part == 0))[0]
+   ..
+* 522:     pj = piece["jaw"].astype(float); pp = piece["part"].astype(int); ring = piece["ring"].astype(int); pturn = piece["turn"].astype(float)
+* 523:     rides = np.isin(pp, (2, 3)) | ((pp == 4) & (pj > 0.5))
+   ..
+* 530:         for nm_, m_, top in (("lower", (pp == 4) & (pj > 0.5), True), ("upper", (pp == 4) & (pj <= 0.5), False)):
+   ..
+* 560:         for c_ in np.unique(lab_[pp == 2]):
+   ..
+* 568:     upper_rows = (pp == 1) | ((pp == 4) & (pj <= 0.5))      # the upper row and its gum: `upperShiftMm`, the piece's own millimetres
+   ..
+* 586:         tgm = pp == 3
+   ..
+* 675:             for eg_c in np.unique(eg_lab[pp == 1]):
+* 676:                 eg_m = np.nonzero((eg_lab == eg_c) & (pp == 1))[0]; eg_e = eg_m[eg_P0[eg_m, 1] < float(eg_ed.get("underMm", 1.6))]
+   ..
+* 713:         kk = np.where(pp == 3, float(neck.get("tongueScale", k)), k)      # the tongue may be drawn in further: its root stands clear of the wall
+   ..
+* 725:                           "hollowBackMm": round(float(O[2] * 1000.0 + s * V[pp == 5, 2].min()), 2),
+   ..
+* 761:             rowsel = (pp == 2) | ((pp == 4) & (pj > 0.5))
+* 762:             xa_, xb_ = float(X[pp == 2, 0].min()), float(X[pp == 2, 0].max())
+   ..
+* 793:             tooth_ = (pp == 2)[rowsel]
+   ..
+* 806:             dX[i][(pp == 2) | ((pp == 4) & (pj > 0.5))] += np.array([0.0, float(fit["lowerRowUpAtJawOpenMm"] if lru_ is None else lru_) * 0.001, 0.0])
+   ..
+* 815:             dX[i][pp == 3] += np.array(fit["tongueStepIn"][nm], float) * 0.001
+   ..
+*1000:             deeper = (pp == 5) & (ring >= 2)
+   ..
+*1039:     hol = np.nonzero(pp == 5)[0]
+   ..
+*1060:     new_part = np.concatenate([part[used_rows], pp, np.full(L, 5)])
+   ..
+*1068:         new_shapes = keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, L)
+   ..
+*1070:         new_shapes = make_room(newP, newF, new_part, new_shapes, names, fit, report)
+   ..
+*1072:         new_shapes = tuck_seen_outside(newP, newF, new_part, new_shapes, names, fit, report, L)
+   ..
+*1098:         rows_h = n_old + np.nonzero(pp == 5)[0]
+   ..
+*1158:         mid_h = Xn[pp == 5].mean(0); said = []
+   ..
+*1160:             sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+   ..
+*1216:             sel = np.nonzero((pp == 5) & np.isin(ring, w_["rings"]) & (pturn >= float(w_["turnFrom"]) - 1e-6) & (pturn <= float(w_["turnTo"]) + 1e-6))[0]
+   ..
+*1257:             sel = np.nonzero(pp == int(prt))[0]
+   ..
+*1273:             sel = np.nonzero(pp == int(prt))[0]
+   ..
+*1301:     old_teeth = np.nonzero(part == 1)[0]
+   ..
+*1360:         own5 = np.concatenate([pp == 5, np.zeros(L, bool)])
+   ..
+*1366:         pc[np.concatenate([pp == 5, np.zeros(L, bool)])] *= np.array(ht, float)
+   ..
+*1483:         tg = pp_all == 3
+   ..
+*1495:             tg = pp_all == 3
+lines left out: 12

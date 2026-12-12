@@ -1,0 +1,11 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/make_piece.py: 465 lines; 5 match the regex; 5 lines to print; limit 14
+*  13: # Every point carries: part (1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 the hollow), a colour (linear),
+   ..
+* 133:     part = 1 if upper else 2
+   ..
+* 295:     t = part == 3
+   ..
+* 414:     part = np.array(mesh.part, dtype=np.int32); q = np.array(mesh.q)
+   ..
+* 417:     out = dict(v=v.astype(np.float32), f=f, part=part, col=np.array(mesh.col, dtype=np.float32), jaw=np.array(mesh.jaw, dtype=np.float32),
+lines left out: 0

@@ -1,0 +1,83 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/flesh.py: 425 lines; 0 match the regex; 81 lines to print; limit 85
+  251: def keep_in_head(newP, newF, new_part, new_shapes, names, fit, report, n_loop):
+  252:     """The hollow is authored once and the three heads are not one shape: where a point of the hollow lies outside a
+  253:     head's skin (past the mouth's corner, under the chin), at rest or in a face, it steps toward the hollow's middle
+  254:     until it is inside by a margin. At rest the step goes into its place; in a face, into the leading shape's delta."""
+  255:     tri_part = new_part[newF]
+  256:     skin = newF[~np.isin(tri_part, (1, 2, 3, 4, 5)).any(1)]
+  257:     bag = np.nonzero(new_part == 5)[0]
+  258:     bag = bag[bag < len(newP) - n_loop]                 # the loop's copies lie on the skin itself
+  259:     # the mouth's opening is shut for the count by a fan over the lip loop (its copies are the last rows), so that a
+  260:     # ray to the side cannot leave by a wide mouth's corner; the fan's middle is one more row, used here only
+  261:     loop = np.arange(len(newP) - n_loop, len(newP)); mid = len(newP)
+  262:     fan = np.stack([loop, np.roll(loop, -1), np.full(n_loop, mid)], 1)
+  263:     skin = np.concatenate([skin, fan])
+  264:     with_mid = lambda P: np.concatenate([P, P[loop].mean(0)[None]])
+  265:     made = {}
+  266:     step_m, margin_m, far = 0.0005, fit.get("headMarginMm", 1.5) * 0.001, 80
+  267:     for nm, f in sweep_faces(names, fit).items():
+  268:         ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+  269:         if nm != "rest" and not ws:
+  270:             continue
+  271:         lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+  272:         P = newP.copy()
+  273:         for i, w in ws:
+  274:             P = P + w * new_shapes[i]
+  275:         P = with_mid(P)
+  276:         off = bag[~in_head(P, skin, P[bag])]
+  277:         if not len(off):
+  278:             continue
+  279:         cen = P[bag].mean(0)
+  280:         d = cen - P[off]; dist = np.linalg.norm(d, axis=1); d /= dist[:, None]
+  281:         need = np.zeros(len(off)); left = np.ones(len(off), bool)
+  282:         for k in range(1, far + 1):
+  283:             ids = np.nonzero(left)[0]
+  284:             ok = in_head(P, skin, P[off[ids]] + d[ids] * (k * step_m))
+  285:             need[ids[ok]] = k * step_m + margin_m
+  286:             left[ids[ok]] = False
+  287:             if not left.any():
+  288:                 break
+  289:         need[left] = far * step_m
+  290:         need = np.minimum(need, 0.9 * dist)
+  291:         move = np.zeros((len(newP), 3)); move[off] = d * need[:, None]
+  292:         if lead is None:
+  293:             newP += move
+  294:         else:
+  295:             new_shapes[lead] = new_shapes[lead] + move / lead_w
+  296:         made[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "points": int(len(off)),
+  297:                     "farthestMm": round(float(need.max()) * 1000, 2), "notBroughtIn": int(left.sum())}
+  298:     # the same by the wall's triangles: a triangle with a place outside the skin steps in whole, a millimetre a try
+  299:     by_tri = {}
+  300:     for nm, f in sweep_faces(names, fit).items():
+  301:         ws = [(names.index(k), w) for k, w in f.items() if k in names and w > 0]
+  302:         if nm != "rest" and not ws:
+  303:             continue
+  304:         lead, lead_w = max(ws, key=lambda iw: iw[1] * float(np.abs(new_shapes[iw[0]]).max())) if ws else (None, 1.0)
+  305:         first = None; total = np.zeros((len(newP), 3)); left = 0
+  306:         for _try in range(int(fit.get("wallTries", 6)) + 1):
+  307:             P = newP.copy()
+  308:             for i, w in ws:
+  309:                 P = P + w * new_shapes[i]
+  310:             wall, out = wall_out(P, newF, new_part, n_loop)
+  311:             left = int(out.sum())
+  312:             if first is None:
+  313:                 first = left
+  314:             if not left or _try == int(fit.get("wallTries", 6)):
+  315:                 break
+  316:             rows = np.unique(wall[out > 0])
+  317:             d = P[bag].mean(0) - P[rows]; dist = np.linalg.norm(d, axis=1, keepdims=True)
+  318:             move = np.zeros((len(newP), 3)); move[rows] = d / np.maximum(dist, 1e-9) * np.minimum(0.001, 0.5 * dist)
+  319:             total += move
+  320:             if lead is None:
+  321:                 newP += move
+  322:             else:
+  323:                 new_shapes[lead] = new_shapes[lead] + move / lead_w
+  324:         if first:
+  325:             by_tri[nm] = {"into": "the hollow's place at rest" if lead is None else names[lead], "placesOutBefore": first, "placesOutAfter": left,
+  326:                           "points": int((np.abs(total).max(1) > 0).sum()), "farthestMm": round(float(np.linalg.norm(total, axis=1).max()) * 1000, 2)}
+  327:     report["hollowsWallKeptInTheHeadByItsTriangles"] = by_tri
+  328:     report["hollowKeptInTheHead"] = made
+  329:     return new_shapes
+  330: 
+  331: 
+lines left out: 0
