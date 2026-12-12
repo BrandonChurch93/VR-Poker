@@ -2626,3 +2626,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   233,671; the 13 4,312,604 / 385,130; every shape but the frown
   pair 2,224,316 / 295,289; every shape 1,998,153 / 351,693. No
   set is picked, fitted or offered.
+
+## Note of 1:17 AM MT Dec 12
+
+- Since the 12:58 AM note: B6879 (12:57 AM) answered in the 1:03
+  AM mail. Reads MP, MQ (one page items 166, 167), by sum over
+  every frame, NO head file made. Two new readers, not to change:
+  further_off_point_frames_by_how_many_shapes_with_a_row_move_
+  the_point_by_sum_over_every_frame.py (ed8ed7892) and turn_by_
+  sum_beside_turn_wanted_at_the_further_off_point_frames_by_sum_
+  over_every_frame.py (15d6c5c89); each takes three sets of rows
+  in one pass, about 7 minutes on the film.
+- Tally 548 cells, 125 not held, 5 not judged. Wrong words through
+  67.

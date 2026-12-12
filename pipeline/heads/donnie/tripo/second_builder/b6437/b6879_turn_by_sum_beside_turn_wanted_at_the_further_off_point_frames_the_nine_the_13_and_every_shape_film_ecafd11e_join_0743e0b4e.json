@@ -1,0 +1,179 @@
+{
+ "tool": "turn_by_sum_beside_turn_wanted_at_the_further_off_point_frames_by_sum_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "framesThatMoveTheBox": 29126,
+ "movedPointFrames": 22957527,
+ "differentFacesRead": 24373,
+ "first": {
+  "rows": [
+   "jawOpen",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight"
+  ],
+  "rowsNamed": 9,
+  "furtherOffPointFrames": 147399,
+  "byTurn": {
+   "theSumTurnsOver10DegMoreThanWanted": {
+    "furtherOffPointFrames": 35296,
+    "meanTurnBySumDeg": 48.01,
+    "meanTurnWantedDeg": 21.38
+   },
+   "theSumTurnsOver10DegLessThanWanted": {
+    "furtherOffPointFrames": 66427,
+    "meanTurnBySumDeg": 23.42,
+    "meanTurnWantedDeg": 74.34
+   },
+   "theSumTurnsWithin10DegOfTheTurnWanted": {
+    "furtherOffPointFrames": 45676,
+    "meanTurnBySumDeg": 22.12,
+    "meanTurnWantedDeg": 21.04
+   }
+  }
+ },
+ "second": {
+  "rows": [
+   "jawOpen",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "viseme_aa",
+   "viseme_I",
+   "viseme_DD",
+   "mouthLeft",
+   "viseme_nn",
+   "viseme_PP"
+  ],
+  "rowsNamed": 13,
+  "furtherOffPointFrames": 385130,
+  "byTurn": {
+   "theSumTurnsOver10DegMoreThanWanted": {
+    "furtherOffPointFrames": 226124,
+    "meanTurnBySumDeg": 54.56,
+    "meanTurnWantedDeg": 18.31
+   },
+   "theSumTurnsOver10DegLessThanWanted": {
+    "furtherOffPointFrames": 66386,
+    "meanTurnBySumDeg": 27.59,
+    "meanTurnWantedDeg": 67.81
+   },
+   "theSumTurnsWithin10DegOfTheTurnWanted": {
+    "furtherOffPointFrames": 92620,
+    "meanTurnBySumDeg": 22.5,
+    "meanTurnWantedDeg": 20.32
+   }
+  }
+ },
+ "third": {
+  "rows": [
+   "eyeBlinkLeft",
+   "eyeLookDownLeft",
+   "eyeLookInLeft",
+   "eyeLookOutLeft",
+   "eyeLookUpLeft",
+   "eyeSquintLeft",
+   "eyeWideLeft",
+   "eyeBlinkRight",
+   "eyeLookDownRight",
+   "eyeLookInRight",
+   "eyeLookOutRight",
+   "eyeLookUpRight",
+   "eyeSquintRight",
+   "eyeWideRight",
+   "jawForward",
+   "jawLeft",
+   "jawRight",
+   "jawOpen",
+   "mouthClose",
+   "mouthFunnel",
+   "mouthPucker",
+   "mouthLeft",
+   "mouthRight",
+   "mouthSmileLeft",
+   "mouthSmileRight",
+   "mouthFrownLeft",
+   "mouthFrownRight",
+   "mouthDimpleLeft",
+   "mouthDimpleRight",
+   "mouthStretchLeft",
+   "mouthStretchRight",
+   "mouthRollLower",
+   "mouthRollUpper",
+   "mouthShrugLower",
+   "mouthShrugUpper",
+   "mouthPressLeft",
+   "mouthPressRight",
+   "mouthLowerDownLeft",
+   "mouthLowerDownRight",
+   "mouthUpperUpLeft",
+   "mouthUpperUpRight",
+   "browDownLeft",
+   "browDownRight",
+   "browInnerUp",
+   "browOuterUpLeft",
+   "browOuterUpRight",
+   "cheekPuff",
+   "cheekSquintLeft",
+   "cheekSquintRight",
+   "noseSneerLeft",
+   "noseSneerRight",
+   "tongueOut",
+   "viseme_sil",
+   "viseme_PP",
+   "viseme_FF",
+   "viseme_TH",
+   "viseme_DD",
+   "viseme_kk",
+   "viseme_CH",
+   "viseme_SS",
+   "viseme_nn",
+   "viseme_RR",
+   "viseme_aa",
+   "viseme_E",
+   "viseme_I",
+   "viseme_O",
+   "viseme_U"
+  ],
+  "rowsNamed": 67,
+  "furtherOffPointFrames": 351693,
+  "byTurn": {
+   "theSumTurnsOver10DegMoreThanWanted": {
+    "furtherOffPointFrames": 292176,
+    "meanTurnBySumDeg": 63.3,
+    "meanTurnWantedDeg": 20.25
+   },
+   "theSumTurnsOver10DegLessThanWanted": {
+    "furtherOffPointFrames": 14905,
+    "meanTurnBySumDeg": 39.3,
+    "meanTurnWantedDeg": 75.06
+   },
+   "theSumTurnsWithin10DegOfTheTurnWanted": {
+    "furtherOffPointFrames": 44612,
+    "meanTurnBySumDeg": 27.25,
+    "meanTurnWantedDeg": 23.98
+   }
+  }
+ },
+ "notApplied": "beat floor, caps, eases and the adds of rest that the page lays on a spoken frame"
+}

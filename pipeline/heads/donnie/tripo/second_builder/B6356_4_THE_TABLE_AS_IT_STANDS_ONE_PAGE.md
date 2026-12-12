@@ -1860,6 +1860,20 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing MET.
 - Tally: 545 cells, 124 not held, 5 not judged.
 
+167. Added 1:17 AM MT Dec 12: read MQ by sum over every frame, NO head
+  file made (new reader turn_by_sum_beside_turn_wanted_at_the_
+  further_off_point_frames_by_sum_over_every_frame.py, 15d6c5c89;
+  record b6437/b6879_turn_by_sum_beside_turn_wanted_at_the_
+  further_off_point_frames_the_nine_the_13_and_every_shape_film_
+  ecafd11e_join_0743e0b4e.json): MQ1, MQ2 held; MQ3 FELL. Film
+  ecafd11e NOT FITTED: of the further-off point-frames, those
+  where the summed rows turn the stored normal over 10 degrees
+  more than wanted: the nine 35,296 of 147,399; the 13 226,124 of
+  385,130; every shape 292,176 of 351,693 (mean turn by sum 63.30
+  degrees where 20.25 is wanted). Why the sum turns further: NOT
+  READ. Nothing MET.
+- Tally: 548 cells, 125 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

@@ -8551,3 +8551,39 @@ summed rows turn the stored normal, beside the angle wanted.
   over 10 degrees more than wanted.
 - MQ3 (a GUESS): the same under the nine.
 No cause supposed.
+
+### Read MQ, run 1:09 AM to 1:17 AM MT Dec 12 (the log's own start and end), written 1:17 AM MT
+
+MEASURED by my reader by sum turn_by_sum_beside_turn_wanted_at_
+the_further_off_point_frames_by_sum_over_every_frame.py
+(15d6c5c89) over every frame of the join's 170 line files (tip
+0743e0b4e; 29,126 frames that move the lips' box; 22,957,527
+moved point-frames), film ecafd11e, TIER film, NOT FITTED; record
+b6437/b6879_turn_by_sum_beside_turn_wanted_at_the_further_off_
+point_frames_the_nine_the_13_and_every_shape_film_ecafd11e_join_
+0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; nothing fitted, drawn or offered.
+Read against his records: none holds these.
+
+The further-off point-frames, by how far the summed rows turn the
+stored normal beside the turn wanted (count; mean turn by sum /
+mean turn wanted, degrees):
+
+| the sum turns | the nine (147,399) | the 13 (385,130) | every shape (351,693) |
+|---|---|---|---|
+| over 10 degrees MORE than wanted | 35,296; 48.01 / 21.38 | 226,124; 54.56 / 18.31 | 292,176; 63.30 / 20.25 |
+| over 10 degrees LESS than wanted | 66,427; 23.42 / 74.34 | 66,386; 27.59 / 67.81 | 14,905; 39.30 / 75.06 |
+| within 10 degrees of the turn wanted | 45,676; 22.12 / 21.04 | 92,620; 22.50 / 20.32 | 44,612; 27.25 / 23.98 |
+
+- MQ1 HELD: 147,399 / 385,130 / 351,693.
+- MQ2 HELD: under every shape's rows 292,176 of 351,693.
+- MQ3 FELL: under the nine 35,296 of 147,399; the largest class
+  there is the sum turning less than wanted (66,427).
+- What the read says, by sum: under every shape's rows and under
+  the 13, most further-off point-frames are ones where the summed
+  rows turn the stored normal further than wanted (a mean 63.30
+  where 20.25 is wanted; 54.56 where 18.31). Under the nine the
+  classes are nearer even. With read MP: they lie mostly where
+  three or more rows are summed at the point. Why the sum turns
+  further: NOT READ; no cause supposed. Nothing MET.
+- Tally: 548 cells, 125 not held, 5 not judged.
