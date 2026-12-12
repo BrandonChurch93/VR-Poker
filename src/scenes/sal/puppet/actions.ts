@@ -82,6 +82,22 @@ export const PLAIN_MOVE = 0.2;
 export const runMostSeconds = (seconds: readonly number[]): number => seconds[seconds.length - 1] ?? 0;
 
 /**
+ * TRIAL, scratch only (the lead's B6707, Dec 11, 2026): IN A RUN OF A TOP UP AND A PAYMENT, VINCE'S AND DONNIE'S
+ * TOP UP IS GIVEN TO ITS LET GO. The drawn step of each man's one top-up clip on which the hand lets the money
+ * go over his pile (vince.action.top-up-his-money.1 step 16, donnie.action.top-up-his-money.1 step 14; the
+ * same steps as the men's own table of them in src/scenes/men/reach.ts). A table of the puppet's own: this
+ * folder reads nothing of the men's. Sal is not in it: his run is squeezed as before.
+ */
+export const TOP_UP_LET_GO_STEPS: Readonly<Record<string, number>> = { Vince: 16, Donnie: 14 };
+/**
+ * The puppet steps a top up is given in a run, or null where the squeeze's share stands: a top up of a man of
+ * the table above that is not the last order of its run. The orders after it keep the share the squeeze gave
+ * them, so the run is longer than the last order's seconds by what the top up is given over its share.
+ */
+export const topUpStepsInRun = (man: string, action: string, nth: number, of: number): number | null =>
+  action === "top up" && nth < of - 1 && Object.prototype.hasOwnProperty.call(TOP_UP_LET_GO_STEPS, man) ? TOP_UP_LET_GO_STEPS[man]! : null;
+
+/**
  * A PUSH SQUEEZED INTO A RUN IS DRAWN AS A VARIANT THAT CAN BE DRAWN IN ITS TICKS (the lead's ruling B752,
  * Dec 5, 2026). The pose is drawn on puppet steps; a release's mark stands on the tick its key is reached. In
  * few ticks the toss's lift and drop fall between two drawn steps: on the tick of the release the drawn hand

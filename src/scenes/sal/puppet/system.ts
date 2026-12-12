@@ -18,7 +18,7 @@ import { glanceOf, GLANCE_TICKS, HANDS_ACTIONS, noteTalk, saidToOf, tableLookOf 
 import { cardsOf, handOf } from "../../table/cards";
 import { serveWayOf } from "../../table/bought";
 import { serveAfterOf, servedThingOf } from "../built/serve";
-import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf } from "./actions";
+import { ACTIONS, LOOK_VARIANTS, PLAIN_MOVE, pushVariantFor, runMostSeconds, safeActionOf, topUpStepsInRun } from "./actions";
 import { drawRoundOf, placeAndCount, rowSeconds } from "./rowseconds";
 import { HOMING_STEPS, type Character } from "./character";
 import { aheadOf, frameOf, fromOf, headPointNow, MEN, pointOf, poseOf, sizesOf, toldAt, trunkAtRest } from "./pose";
@@ -736,7 +736,12 @@ export const makeManSystem = (ch: Character, options: ManSystemOptions = {}): Sy
       const seconds = musts.map((r) => safeActionOf(r.action as string).seconds(r.args ?? []));
       const totalSeconds = seconds.reduce((a, b) => a + b, 0);
       const squeeze = totalSeconds > 0 ? runMostSeconds(seconds) / totalSeconds : 1;
-      const run = musts.map((r, i) => ({ action: r.action as string, args: r.args ?? [], ticks: ticksOf(seconds[i] * squeeze, ctx) }));
+      // TRIAL, scratch only (the lead's B6707): Vince's and Donnie's top up in a run is given to its let go and
+      // not its share (actions.ts, `topUpStepsInRun`); every other order keeps the share.
+      const run = musts.map((r, i) => {
+        const toLetGo = topUpStepsInRun(me, r.action as string, i, musts.length);
+        return { action: r.action as string, args: r.args ?? [], ticks: toLetGo !== null ? toLetGo * k : ticksOf(seconds[i] * squeeze, ctx) };
+      });
       // THE ROWS WHOLE: inside the built row of an action the game ordered, a new order does not cut it. It
       // waits in his queue behind what waits there already, and starts when the row is whole. None is dropped.
       // And an order that waits there is never thrown away by a later one: what waited goes first.
