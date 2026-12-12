@@ -1116,6 +1116,20 @@ export const makeReach = (
     wrist.y += under;
     return solveArm(upper, fore, hand, wrist, t0);
   };
+  /**
+   * (W, a scratch trial, B6947 (4)) A held payment's way in, the arm solved: the pads as drawn are lifted where they
+   * are under `padOverM` over the table's top under them (the felt, and the rail's ring), as the form with no stacks
+   * before it does (`pushAfterTopUp`). Gives the arm's shortfall.
+   */
+  const liftedOver = (shortM: number): number => {
+    for (let pass = 0; pass < 2; pass++) {
+      const short = padsShort();
+      if (short <= 1e-5) break;
+      wrist.y += short;
+      shortM = solveArm(upper, fore, hand, wrist, t0);
+    }
+    return shortM;
+  };
   const pushAfterTopUp = (track: Track, now: Readonly<NowLike>, entered?: () => CameIn | null, poseBefore?: (d: CameIn["before"]) => void): Reached | null => {
     const after = afterTopUp(track, entered);
     if (!after || !poseBefore || now.step < after.came.step) return null;
@@ -1238,7 +1252,9 @@ export const makeReach = (
       t0.copy(qNow.copy(cameTurn).slerp(t0, along));
       // Over the table the wrist's joint is kept over the felt's top.
       if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-      return { share: along, shortM: liftedIn(solveArm(upper, fore, hand, wrist, t0)), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
+      // (W) A held payment before its touch: over the rail's ring as well; else the lift L-b as it was.
+      const solved = solveArm(upper, fore, hand, wrist, t0);
+      return { share: along, shortM: held && now.step < first ? liftedOver(solved) : liftedIn(solved), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
     wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
