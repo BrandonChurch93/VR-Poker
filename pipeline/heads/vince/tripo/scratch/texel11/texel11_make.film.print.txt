@@ -1,0 +1,13 @@
+capped: root 2193 MB, /dev/shm 3776 MB, memory 6967 MB free, 5:41:54 PM
+texel11_make.py film | root free at the start: 2192 MB (no run under 1,640 MB), /dev/shm 3775 MB
+the files: /tmp/vh/u1/seat_kinds_read.py blob 97be61895fba61f75e4a6893b5fc5fa6acdc078c | the head public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568, 9989532 B | the still /tmp/vh/joinrest/L_C_film/vince_film_seat_rest.png sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | the pose /tmp/vh/joinrest/L_C_film/restb.film.json blob 94f065dc657c2d00650d3c5e9629014ceb29c5b1
+######## SET A: the line's row y 365 | 84 px, 3500 distinct texels (the bars' file: 84 and 3,500) | its middle unlit colour R 226.8, G 148.7, B 136.8, q 15.24 | THE FACTOR for q + 6.0: 0.7080 (the bars' file: 0.7080)
+######## THE PICTURE now: 365762 B at the place 8217112 of the file's second part, format JPEG, 2048 x 2048, sampling code 2, 2 quantisation table(s) | CONTROL, written again unpainted with optimize: 357625 B (the bars' file: 357,625 B)
+######## THE PAINT, before any writing: set A's 3500 texels, the middles of red, green, blue: now 227, 149, 137; painted 227, 127, 117 | texels changed by the paint: 3500; texels outside set A changed by the paint: 0
+######## THE PAINTED PICTURE WRITTEN: 358230 B (-7532 B against the picture now; +605 B against the unpainted writing) | the place holds 365762 B: zeros after it 7532 B
+######## THE FILE WRITTEN: /dev/shm/texel11/pair/vince-head.film.glb | 9989532 B (the placed file 9989532 B; the limit 10,000,000 B; bytes added 0; spare as before 10468 B) | blob 725bcf21d060eb88d12e2cb908d240f8bd9e313d | sha256 29f20be5308d03faa5292f4aae83601cbb9b1b2c848f9601129161d7d6c15761
+   bytes that differ from the placed file: 363979 in all; outside the picture's place: 5, all inside the file's words (bytes 20 to 43263): YES | a file written tight would be 7532 B shorter
+######## THE PICTURE READ BACK FROM THE FILE WRITTEN (2048 x 2048): the same as the painted writing decoded: YES | set A's texels, the middles of red, green, blue: 226, 127, 117 (the paint asked 227, 127, 117; now 227, 149, 137) | q of those middles 21.06 (now 15.20)
+   set A's texels: green differs from the paint asked by more than 2 levels on 632 of 3500, the greatest 13 | texels OUTSIDE set A that differ from the picture now: 408915 of 4190804 (9.8 of 100), by more than 2 levels 77248, the greatest 20 levels | by the unpainted writing alone (the control), more than 2 levels: 75944, the greatest 14
+ended | 5.7 s | the greatest memory held 479 MB | root free 2192 MB, /dev/shm 3766 MB
+capped: exit 0
