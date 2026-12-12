@@ -1,52 +1,62 @@
-# Offer-Readiness Paper — `scratch/engine-firstload-mount-first` (`a5da067f6`)
+# Offer-Readiness Paper — Side-by-Side (`0743e0b4e` vs `a5da067f6`)
 
-Updated under B6944 (2). **Nothing is offered. No mend; no limit is changed.**
+Updated under B6958 (3). **Nothing is offered. No mend; no limit is changed.**
 - Headset: UNKNOWN.
-- Branch under review: `scratch/engine-firstload-mount-first` (`a5da067f6` over standing top `0743e0b4e`, NOT offered, NOT laid).
-- Diff: `src/main.ts` `+2 / -0` lines (`if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));` before `preloadBakedPictures` / `prefetchGlbs`, so `mountPage()` attaches the lobby/canvas and registers `ready` before live-mode GLB/texture prefetches start).
+- Standing top: `0743e0b4e`.
+- Trial branch: `scratch/engine-firstload-mount-first` (`a5da067f6` over `0743e0b4e`, `src/main.ts` `+2 / -0`, NOT offered, NOT laid).
 
 ---
 
-## 1. MEASURED on `a5da067f6` (With Standing Top `0743e0b4e` From Papers)
+## 1. Misses & Unread First
 
-- `npm run typecheck`: **PASS** (`exit 0`, `4.51 s`, B6920). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `npm run hostcheck`: **PASS 14/14** (`38.33 s`, `firstLoad`: `4 files, 4,735,467 B (4.74 MB)` vs `25 MB` limit; `untilReady`: `52 files, 64,827,758 B (64.83 MB)` in `8.523 s`, B6920). Standing top `0743e0b4e`: FAIL (`firstLoad` `16 files, 31.11 MB` vs `25 MB`, B6899).
-- `npm run measure -- site`: **PASS** (`exit 0`, `0.51 s`, `3915 files, 283.06 MB of 400 MB`; largest `assets/men/vince-head.film.glb 9.99 MB of 10 MB`; `first load 4.74 MB of 25 MB`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `node pipeline/look/bench/whole_game_join1/glmem.mjs --all`: **`exit 0`** (`32.65 s`, **`237.06 MB of 256 MB`**, `145` textures alive `184.32 MB`, renderbuffers `45.7 MB`, canvas `7.03 MB` stated, `hook error null`, `unknown formats none`, B6930). Standing top `0743e0b4e`: MEASURED `237.06 MB of 256 MB` (B6899).
-- `npm run draws`: **`exit 0`** (`99.34 s`, 6 moments: `rest 78 draws / 178,948 tris`, `turn 79 / 178,958`, `aside 68 / 159,486`, `flight 77 / 174,538`, `cards 76 / 174,018`, `show 64 / 152,850`, B6930). Standing top `0743e0b4e`: MEASURED identical 6 moments in `101 s` (B6899).
-- `tests/page.b2821.test.ts` (5 tests): **5/5 passed** in `111.05 s` on 1.5x retry (`112 s` bound, `EXIT=124` on teardown after printing `5 passed`, B6920). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/page.test.ts` whole (16 tests): **16/16 GREEN** (`112.28 s`, `exit 0`, B6926). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/page.b3531-worker.test.ts` (4 tests): **4/4 GREEN** (`119.34 s`, `exit 0`, on 1.5x retry `170 s` after hitting `113 s` bound `EXIT=124`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/page.b4045-reloadparts.test.ts` (4 tests): **4/4 GREEN** (`261.69 s`, `exit 0`, on 1.5x retry `338 s` after hitting `225 s` bound `EXIT=124`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/page.seatpress.test.ts` (2 tests): **2/2 GREEN** (`26.33 s`, `exit 0`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/engine.test.ts` whole (23 tests): **23/23 GREEN** (`223.48 s`, `exit 0`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers (`23/23 GREEN` in `224.28 s` was on `0b9bc51d7`, B6920).
-- `tests/page.settier.test.ts` (2 tests): **2/2 GREEN** (`219.55 s`, `exit 0`, B6930). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-- `tests/page.contextlost.test.ts` (read part by part, 3/3 GREEN, B6944 (1); forecast `1e246a03c`; zero retries):
-  - Part 1 (`holds the night while the context is lost, and goes on at the restore`): **GREEN** (`41.21 s`, `exit 0`, 0 page errors, 0 console errors). Standing top `0743e0b4e`: `UNKNOWN`.
-  - Part 2 (`a loss that lasts the whole time...`): **GREEN** (`38.03 s`, `exit 0`, 0 page errors, 0 console errors). Standing top `0743e0b4e`: `UNKNOWN`.
-  - Part 3 (`a loss in the middle of a hand, with money in the pot...`): **GREEN** (`56.25 s`, `exit 0`, stacks+pot 80/80/80, 0 page errors, 0 console errors). Standing top `0743e0b4e`: `UNKNOWN`.
-- `tests/page.b3635-reload.test.ts` (read part by part, 3 GREEN / 2 RED on SwiftShader, B6944 (1); forecast `1e246a03c`; zero retries):
-  - Part 1 (`B4837`): **GREEN** (`1.60 s`, `exit 0`). Standing top `0743e0b4e`: `UNKNOWN`.
-  - Part 2 (`film: the reload of a seated page`): **RED** (`154.71 s`, `exit 1`; `Sit offered 18.59 s`, reload committed after **`66.138 s`** vs `5 s` bar on SwiftShader). Standing top `0743e0b4e`: `UNKNOWN` in our papers.
-  - Part 3 (`B4478`): **GREEN** (`104.05 s`, `exit 0`; `film`: `beforeunload` ended `0.008 s`, `pagehide` ended `0.019 s`, commit `65.07 s` not judged; `rough`: `beforeunload` ended `0.006 s`, `pagehide` ended `0.015 s`, commit `4.79 s` not judged). Standing top `0743e0b4e`: `UNKNOWN`.
-  - Part 4 (`B4561`): **GREEN** (`238.96 s`, `exit 0`; `film`: `110` programs linked before press, `0` first built after press, `0` relinked; `rough`: `67` programs linked before press, `0` first built after press, `2` relinked `MeshDepthMaterial` not judged). Standing top `0743e0b4e`: `UNKNOWN`.
-  - Part 5 (`rough: the reload of a seated page`): **RED** (`24.64 s`, `exit 1`; `Sit offered 9.40 s`, reload committed after **`5.65 s`** vs `5 s` bar on SwiftShader).
-    - All 6 standalone `rough` reload starts on `a5da067f6` (B6926, B6930, B6944): `4.92, 5.431, 5.444, 5.114, 5.468, 5.65 s` (least **`4.92 s`**, most **`5.65 s`**, **`5 of 6` over `5 s`**), called **neither MET nor NOT MET**.
-    - Standing top `0743e0b4e` (from papers `325dad63f`, `1910d7a13`): cold standalone Vitest recorded as `5.13–5.51 s` (exact per-run list/count `UNKNOWN`).
-    - Standing rule: **the 5 s limit stays NOT MET on software drawing and UNKNOWN on a headset.**
+- **5 s reload limit (`tests/page.b3635-reload.test.ts`):** **the 5 s limit stays NOT MET on software drawing and UNKNOWN on a headset.**
+  - `film` reload on `a5da067f6`: MEASURED **RED** (`66.138 s` vs `5 s` on SwiftShader, B6944). Not started by us on `0743e0b4e`; STATED by the lead from the third reader's mail of 4:55 AM (on his own machine, not ours): red in `94 of 94` readings on `0743e0b4`.
+  - `rough` reload on our machine: MEASURED **`5 of 6` over `5 s`** on `a5da067f6` (`4.92–5.65 s`) and **`6 of 6` over `5 s`** on `0743e0b4e` (`5.28–5.82 s`), called **neither MET nor NOT MET**. STATED by the lead from the third reader's mail of 4:55 AM (on his own machine, not ours): green in `88 of 94` on `0743e0b4` with prints of `4.16` and `4.56 s` in the last two.
+- **`tests/page.contextlost.test.ts` Part 1 on `0743e0b4e`:** MEASURED **RED** on our machine (`AssertionError: expected 35 to be less than or equal to 32` at line `162:29`, `38.22 s`, `exit 1`, B6958). On `a5da067f6`: MEASURED **GREEN** (`41.21 s`, `exit 0`, B6944).
+- **`npm run hostcheck` on `0743e0b4e`:** MEASURED **FAIL** (`firstLoad` `16 files, 31.11 MB` vs `25 MB` limit, B6899). On `a5da067f6`: MEASURED **PASS 14/14** (`firstLoad` `4 files, 4.74 MB` vs `25 MB`, B6920).
+- **On paper / NOT READ until the lead's word (B6944 (3), B6958 (4)):** `npm run budget` whole (`~389 s`) and its live room; whole `npm test` (`~366` files, `4,245 s`); `tests/engine.headset.test.ts` (**NOT READ**).
+- **Correction carried from `a8634ec00`:** `tests/page.b6822-beforeunload-hold.test.ts` does not exist on `0743e0b4e` or `a5da067f6` (existed only on put-aside scratch `67b717c94`).
 
 ---
 
-## 2. Staying on Paper Until the Lead's Word (B6944 (3))
+## 2. Plain Line on `rough` Reload (`0743e0b4e` vs `a5da067f6` on Our Machine)
 
-- `npm run budget` whole (`rough ~45 s` + `preview ~118 s` + `film ~226 s` ≈ `389 s`) and its live-room change (B6926 (4)).
-- Whole `npm test` (~366 files, `4,245 s`).
-- `tests/engine.headset.test.ts` (**NOT READ**; headset stays `UNKNOWN`).
-- Correction carried from `a8634ec00`: `tests/page.b6822-beforeunload-hold.test.ts` does not exist on `a5da067f6` (existed only on put-aside scratch `67b717c94`).
+**No — the rough reload does not differ between `0743e0b4e` and `a5da067f6` by more than the spread inside either:** on our machine, `0743e0b4e` measured `5.467, 5.523, 5.82, 5.696, 5.705, 5.28 s` (least `5.28 s`, most `5.82 s`, spread `0.54 s`, mean `5.582 s`, median `5.610 s`, `6 of 6` over `5 s`) and `a5da067f6` measured `4.92, 5.431, 5.444, 5.114, 5.468, 5.65 s` (least `4.92 s`, most `5.65 s`, spread `0.73 s`, mean `5.338 s`, median `5.438 s`, `5 of 6` over `5 s`); the difference of means (`0.244 s`) and medians (`0.172 s`) is smaller than both within-tree spreads (`0.54 s` and `0.73 s`), and the ranges overlap from `5.28 s` to `5.65 s`.
 
 ---
 
-## 3. Standing Status
+## 3. Side-by-Side by File on Our Machine (`0743e0b4e` vs `a5da067f6`)
+
+| File / Check | Standing Top `0743e0b4e` (Our Machine) | Trial `a5da067f6` (Our Machine) |
+| --- | --- | --- |
+| `npm run typecheck` | UNKNOWN | MEASURED PASS (`4.51 s`, `exit 0`, B6920) |
+| `npm run build` | MEASURED PASS (`22.2 s`, `exit 0` on 1.5x retry `38 s`, B6958) | MEASURED PASS (via `hostcheck`, B6920) |
+| `npm run hostcheck` | MEASURED FAIL (`firstLoad` `16 files, 31.11 MB` vs `25 MB`, B6899) | MEASURED PASS 14/14 (`38.33 s`; `firstLoad` `4 files, 4.74 MB`; `untilReady` `52 files, 64.83 MB`, B6920) |
+| `npm run measure -- site` | UNKNOWN | MEASURED PASS (`0.51 s`, `exit 0`, `283.06 MB / 400 MB`, `firstLoad 4.74 MB / 25 MB`, B6930) |
+| `glmem.mjs --all` | MEASURED `237.06 MB / 256 MB` (`exit 0`, B6899) | MEASURED `237.06 MB / 256 MB` (`32.65 s`, `exit 0`, B6930) |
+| `npm run draws` | MEASURED `exit 0` (`101 s`, 6 moments, B6899) | MEASURED `exit 0` (`99.34 s`, identical 6 moments, B6930) |
+| `tests/page.b2821.test.ts` (5) | UNKNOWN | MEASURED 5/5 passed (`111.05 s`, 1.5x retry `112 s`, `EXIT=124` teardown, B6920) |
+| `tests/page.test.ts` (16) | UNKNOWN | MEASURED 16/16 GREEN (`112.28 s`, `exit 0`, B6926) |
+| `tests/page.b3531-worker.test.ts` (4) | UNKNOWN | MEASURED 4/4 GREEN (`119.34 s`, `exit 0`, 1.5x retry `170 s`, B6930) |
+| `tests/page.b4045-reloadparts.test.ts` (4) | UNKNOWN | MEASURED 4/4 GREEN (`261.69 s`, `exit 0`, 1.5x retry `338 s`, B6930) |
+| `tests/page.seatpress.test.ts` (2) | UNKNOWN | MEASURED 2/2 GREEN (`26.33 s`, `exit 0`, B6930) |
+| `tests/engine.test.ts` (23) | UNKNOWN (`23/23 GREEN` on `0b9bc51d7` in B6920) | MEASURED 23/23 GREEN (`223.48 s`, `exit 0`, B6930) |
+| `tests/page.settier.test.ts` (2) | UNKNOWN | MEASURED 2/2 GREEN (`219.55 s`, `exit 0`, B6930) |
+| `tests/page.contextlost.test.ts` Part 1 | MEASURED **RED** (`38.22 s`, `exit 1`, `35 <= 32` at line 162, B6958) | MEASURED GREEN (`41.21 s`, `exit 0`, B6944) |
+| `tests/page.contextlost.test.ts` Part 2 | MEASURED GREEN (`37.28 s`, `exit 0`, B6958) | MEASURED GREEN (`38.03 s`, `exit 0`, B6944) |
+| `tests/page.contextlost.test.ts` Part 3 | MEASURED GREEN (`53.12 s`, `exit 0`, B6958) | MEASURED GREEN (`56.25 s`, `exit 0`, B6944) |
+| `tests/page.b3635-reload.test.ts` `B4837` | MEASURED GREEN (`1.62 s`, `exit 0`, B6958) | MEASURED GREEN (`1.60 s`, `exit 0`, B6944) |
+| `tests/page.b3635-reload.test.ts` `film` | Not started by us (B6958 (2)). STATED by lead from third reader's 4:55 AM mail (other machine): red `94/94` | MEASURED **RED** (`154.71 s`, `exit 1`, `66.138 s` vs `5 s`, B6944) |
+| `tests/page.b3635-reload.test.ts` `B4478` | Not started by us (B6958 (2)). STATED by lead from third reader's 4:55 AM mail (other machine): green `94/94` | MEASURED GREEN (`104.05 s`, `exit 0`, B6944) |
+| `tests/page.b3635-reload.test.ts` `B4561` | Not started by us (B6958 (2)). STATED by lead from third reader's 4:55 AM mail (other machine): green `94/94` | MEASURED GREEN (`238.96 s`, `exit 0`, B6944) |
+| `tests/page.b3635-reload.test.ts` `rough` (×6) | MEASURED `5.467, 5.523, 5.82, 5.696, 5.705, 5.28 s` (`6/6 > 5 s`, B6958). STATED by lead from third reader's 4:55 AM mail (other machine): green `88/94`, last two `4.16` and `4.56 s` | MEASURED `4.92, 5.431, 5.444, 5.114, 5.468, 5.65 s` (`5/6 > 5 s`, B6926/B6930/B6944) |
+| `npm run budget` whole & live room | On paper (B6944 (3), B6958 (4)) | On paper (B6944 (3), B6958 (4)) |
+| Whole `npm test` (~366 files) | On paper (B6944 (3), B6958 (4)) | On paper (B6944 (3), B6958 (4)) |
+| `tests/engine.headset.test.ts` | NOT READ (B6944 (3), B6958 (4)) | NOT READ (B6944 (3), B6958 (4)) |
+
+---
+
+## 4. Standing Status
 
 - **Not offered; not laid.** No mend; no limit is changed.
 - Put-aside scratch branches remain untouched and not offered: `67b717c94`, `e705dfa18` (on this renderer the wait is moved before the offer, about 5.3 to 5.6 s of it, not removed), `57a0bd702`, `22d8ec2a0`.
