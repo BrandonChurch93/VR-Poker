@@ -3683,3 +3683,29 @@ at 6:03 PM that is six sums written before their print. Each
 read the same after; no number wrong; the rule was not kept.
 From here a sum is printed by one command and written by the
 next.
+
+## What speech's rows would weigh beside the scratch: from my own record, sought first (6:15 PM MT)
+
+No new run. Sought by name and content before writing: my
+record b6437/b6551_shape_normal_rows_in_the_lips_box_and_its_
+ends_the_speechs_41_film.json (c58551eb8; my reader shape_
+normal_rows_over_5_degrees_in_boxes_of_rest_places_for_named_
+shapes.py; film ecafd11e, NOT FITTED) already holds the rows by
+shape in the lips' box. Nothing in his records bears on it:
+his record counts no rows. Read from it by a line of my own,
+NOT a committed reader; the sums and subtractions printed by
+one command before this was written:
+| shapes | rows in the lips' box | at 14 B a row (floats) | at 5 B a row (signed bytes; the size STATED) |
+|---|---|---|---|
+| viseme_aa alone | 686 | 9,604 B | 3,430 B |
+| the 14 visemes among speech's 41 | 8,433 | 118,062 B | 42,165 B |
+| speech's 41 | 14,887 | 208,418 B | 74,435 B |
+The scratch stands 42,780 B under the 10,000,000 B bar (B6609
+(2)). So beside the scratch's rows: viseme_aa's alone as
+floats would leave 33,176 B; the 14 visemes' as floats are
+75,282 B over; as signed bytes they would leave 615 B, with
+the new accessors' own words NOT summed and whether the page
+takes signed-byte rows UNKNOWN; speech's 41 are over either
+way (165,638 B; 31,655 B). The file holds 15 visemes; 14 are
+among speech's 41 by this record. A sum on paper; nothing
+made; it calls nothing MET.
