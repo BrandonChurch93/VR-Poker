@@ -101,3 +101,24 @@ begun 3 after it). So beside a top-up Sal's paying action is replaced after 25 t
 Which action replaces it, and where that is said (Sal's files or the men's queue): NOT READ; it needs one
 read of a night's span of about 17 s, over the ten seconds a read may take without a word.
 Vince and Donnie: the four payments ride to their let go (rode 25, 25, 33, 25 ticks): no cut on the six read.
+
+## 7. B6785 (1): the read of Sal's ante, the forecast, written before the run
+
+MISS, mine: my rider said one read of about 17 s names what replaces "his ante and his call". 17 s reaches
+the ante (tick 63,172) alone. The call is at tick 81,796 and needs a read of about 25 s. So this read is the
+ante's; the call stays BY SUM (the same 16, 9 and 25) and NOT READ until a read of that size is allowed.
+
+The run: one file, one process, the trial's code and the tool committed beside it (side branch
+agent/blender-table-trial-payhold0743-tool), seed 1987 stepped to tick 63,262, rough, the three built men.
+It prints Sal's action, variant, begin, end and queue on every tick they change from 63,120 on, the game's
+happenings of that span, and the stamp of stack.Sal.22. No bar. Forecast of cost: 17 to 22 s; / stays 2,106 MB.
+
+FORECAST of the answer (BY FILE, src/scenes/sal/puppet/system.ts 734 to 752 and actions.ts 76 to 82):
+- The game orders Sal "top up" and "ante" on one puppet step. The run of two is squeezed to the seconds of
+  the last of them (`runMostSeconds`), each by its share: "top up" 24 ticks, then "ante" from 63,156 with
+  about 24 ticks, its end written as 63,180 (or 63,184).
+- At that end no order of the game replaces it: the squeezed "ante" runs out and the next thing he does
+  begins on that puppet step, by my guess "idle" or a look or other free business (the weakest point).
+  `actionSince` changes there, and the stamp is cut on 63,180 or 63,181.
+- Where it is said: in the queue of src/scenes/sal/puppet/system.ts (the squeeze), which serves the three
+  men; not in Sal's built files and not in a line of the table's.
