@@ -1,0 +1,292 @@
+"""rows_pair.py [again] -- ONE SUM BY FILE (rows_pair_words.txt, pushed before this tool existed; the lead's B6919 (2)): A LAY AND A RIDE AT ONCE.
+The whole stick moved by s mm along the lay's unit of rows_turn.py's sum A AND the ride's jawOpen share lifted by g mm a whole weight along row
+585's unit of its sum B (a pose's stick moves by its jawOpen times g), both units found again here at s = 0, g = 0 and printed. The 30 pairs of
+s = 0.0, 0.5, 1.0, 1.5, 2.0 with g = 2.0, 2.5, 3.0, 3.5, 4.0, 4.5, and s = 0, g = 0 for the controls. At each pair rows 585, 596, 665, row 540's
+laugh cell and P2; at each s row 719 and row 540's rest, scowl and sideEye cells (read once an s: the tool first reads that those four faces
+carry no jawOpen, and stops if one does). Everything but the pairs is rows_turn.py's own text, taken over line for line, save the cut of the
+triangles, which is wider here (36 mm) for the longer move. POSES BY THEIR SOURCE as rows_turn.py says them. CONTROLS: the kept log and my table
+at s = 0, g = 0; the pushed rows_turn_ride.print.txt at the six pairs with s = 0; the pushed rows_turn_lay.print.txt at each s. No make, no
+draw, no page run, no test run. It writes nothing but its print. Ends itself at its bound of 90 s; with the word "again" 135 s (B6919 (4))."""
+import sys, os, json, math, hashlib, shutil, time, resource, signal, re
+sys.dont_write_bytecode = True
+AGAIN = len(sys.argv) > 1 and sys.argv[1] == "again"; BOUND = 135 if AGAIN else 90; FORE = 60
+free = shutil.disk_usage("/").free // (1024 * 1024); t00 = time.time()
+def stopb(sig, frm):
+    print("STOPPED BY THE TOOL'S OWN ALARM AT ITS BOUND OF %d s (%.1f s). What is printed above is all that was read." % (BOUND, time.time() - t00)); sys.stdout.flush(); os._exit(9)
+signal.signal(signal.SIGALRM, stopb); signal.alarm(BOUND)
+print("rows_pair.py%s | the bound %d s | root free at the start: %d MB (no run under 1,640 MB), /dev/shm %d MB" % (" again" if AGAIN else "", BOUND, free, shutil.disk_usage("/dev/shm").free // (1024 * 1024)))
+if free < 1640: print("NOT RUN: root's free disk reads under 1,640 MB."); sys.exit(3)
+import numpy as np
+sys.path.insert(0, "/home/user/workspace/VR-Poker/pipeline/heads/vince/tripo")
+import mouth_read as M
+FILES = [("film", "public/assets/men/vince-head.film.glb"), ("rough", "public/assets/men/vince-head.rough.glb")]
+LOG = "/tmp/vh/rest0/rest0.85a2bb58.log"; PRE = "pipeline/heads/vince/presets.json"
+OFF = np.array([-0.007636, -0.000299, -0.004902]); TURN = 9.5 * math.pi / 180
+EYE = np.array([-0.033391, -0.098559, 1.145566]); EUP = np.array([-0.003477, 0.999942, 0.010196])
+LJ050 = {"jawOpen": 0.5, "mouthSmileLeft": 1.0, "mouthSmileRight": 1.0, "mouthLowerDownLeft": 0.5, "mouthLowerDownRight": 0.5, "mouthUpperUpLeft": 0.16, "mouthUpperUpRight": 0.16,
+         "cheekSquintLeft": 0.5, "cheekSquintRight": 0.5, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57}
+OWN = {"mouthSmileLeft": 1.00, "mouthSmileRight": 1.00, "mouthStretchLeft": 0.45, "mouthStretchRight": 0.45, "eyeSquintLeft": 0.57, "eyeSquintRight": 0.57, "cheekSquintLeft": 0.50, "cheekSquintRight": 0.50,
+       "browInnerUp": 0.90, "noseSneerLeft": 0.11, "noseSneerRight": 0.11, "jawOpen": 0.36, "mouthLowerDownLeft": 0.20, "mouthLowerDownRight": 0.20, "mouthUpperUpLeft": 0.14, "mouthUpperUpRight": 0.14}
+F2 = {"laugh": (10 / 185, 56.4 / 185, 30.2), "rest": (10.2 / 159, 66 / 159, 32.0), "scowl": (9 / 135, 63.2 / 135, 34.7), "sideEye": (9.9 / 162.5, 70 / 162.5, 31.0)}; GIVE = (0.015, 0.06, 5.0)
+T5 = {"film": -0.69, "rough": -0.71}; T6 = {"film": (-2.56, 11.0), "rough": (-2.92, 9.0)}        # my table of Dec 10, lines 2 and P2
+gb = lambda p: (lambda x: hashlib.sha1(b"blob %d\0" % len(x) + x).hexdigest())(open(p, "rb").read())
+pre = json.load(open(PRE)); FACES = dict(pre["faces"]); FACES.update(pre.get("more", {}))
+print("######## (0) THE FILES: %s | presets %s blob %s | the kept log %s blob %s" % (" | ".join("%s %s blob %s" % (t_, p_, gb(p_)) for t_, p_ in FILES), PRE, gb(PRE), LOG, gb(LOG)))
+# ---------------------------------------------------------------- the kept log's lines (the first of each)
+L585 = {}; L596 = {}; L665 = {}; L719 = {}; L540 = {}
+p585 = re.compile(r"faces: Vince's (film|rough) head, the laugh with jawOpen 0\.50: .*? stands (-?[0-9.]+) mm clear of the lower jaw's skin at ([0-9.]+) mm along")
+p596 = re.compile(r"faces: Vince's (film|rough) head, the faces' own laugh's rise by tenths .*?how many of those places show from the seat or the front: (.*)$")
+p665 = re.compile(r"faces: Vince's (film|rough) head, the toothpick \(.*?places of its inner end open to the seat's eye: (.*)$")
+p719 = re.compile(r"faces: Vince's (film|rough) head, (rest|scowl|sideEye|smile): the toothpick .*?its middle line comes within ([0-9.]+) mm of the upper lip's showing skin \(at ([0-9.]+) mm along\) and ([0-9.]+) mm of the lower lip's \(at ([0-9.]+) mm\); radius ([0-9.]+) mm; past the lips it stays (-?[0-9.]+) mm clear of all skin")
+p540 = re.compile(r"faces: Vince's (film|rough) head, (\w+): the seat's eye .*?the mouth ([0-9.]+) mm wide as the seat sees it; the toothpick's thickness ([0-9.]+) of it \(F2 [0-9.]+\), its length outside the lips ([0-9.]+) \(F2 [0-9.]+\), its slope ([0-9.]+) degrees")
+side = re.compile(r"(upper|lower) (\d+)(?: at ([0-9., ]+) mm from its inner end)? of which (\d+) show")
+for ln in open(LOG):
+    ln = ln.rstrip("\n")
+    m_ = p585.search(ln)
+    if m_ and m_.group(1) not in L585: L585[m_.group(1)] = (float(m_.group(2)), float(m_.group(3)))
+    m_ = p596.search(ln)
+    if m_ and m_.group(1) not in L596:
+        d_ = {}
+        for part_ in m_.group(2).split("; "):
+            key = part_.split(":")[0].strip(); got = {}
+            for s_ in side.finditer(part_): got[s_.group(1)] = (int(s_.group(2)), [float(x_) for x_ in s_.group(3).split(",")] if s_.group(3) else [], int(s_.group(4)))
+            d_[key] = got
+        L596[m_.group(1)] = d_
+    m_ = p665.search(ln)
+    if m_ and m_.group(1) not in L665:
+        d_ = {}
+        for q_ in re.finditer(r"(\d\.\d): (\d+) of 13 \(the end at \((-?[0-9.]+), (-?[0-9.]+), (-?[0-9.]+)\) mm\)", m_.group(2)): d_[q_.group(1)] = (int(q_.group(2)), np.array([float(q_.group(3)), float(q_.group(4)), float(q_.group(5))]))
+        L665[m_.group(1)] = d_
+    m_ = p719.search(ln)
+    if m_ and (m_.group(1), m_.group(2)) not in L719: L719[(m_.group(1), m_.group(2))] = tuple(float(m_.group(i_)) for i_ in (3, 4, 5, 6, 8))
+    m_ = p540.search(ln)
+    if m_ and (m_.group(1), m_.group(2)) not in L540: L540[(m_.group(1), m_.group(2))] = tuple(float(m_.group(i_)) for i_ in (3, 4, 5, 6))
+print("   the kept log's lines read: row 585: %d of 2 | row 596: %d of 2 | row 665: %d of 2 | row 719: %d of 8 | row 540's cells: %d of 8 (%s)" % (len(L585), len(L596), len(L665), len(L719), len(L540), ", ".join("%s %s" % k_ for k_ in sorted(L540))))
+if not (len(L585) == 2 and len(L596) == 2 and len(L665) == 2 and len(L719) == 8 and len(L540) == 8 and all(len(v_) == 11 for v_ in L596.values()) and all(len(v_) == 11 for v_ in L665.values())):
+    print("STOP: the log's lines are not read as wanted."); sys.exit(4)
+SS = [0.0, 0.5, 1.0, 1.5, 2.0]; GG = [2.0, 2.5, 3.0, 3.5, 4.0, 4.5]; N4 = ("rest", "scowl", "sideEye", "smile"); LAYP = "/dev/shm/join1/rows_turn_lay.print.txt"; RIDEP = "/dev/shm/join1/rows_turn_ride.print.txt"
+PLAY = {"film": {}, "rough": {}}; PRIDE = {"film": {}, "rough": {}}; nl = 0; nr = 0
+pface = re.compile(r"(rest|scowl|sideEye|smile) up ([0-9.]+) lo ([0-9.]+) past ([-+][0-9.]+) at ([0-9.]+)")
+for ln in open(LAYP):
+    m_ = re.match(r"   s ([0-9.]+) \| 719 ", ln)
+    if not m_: continue
+    nl += 1; tier_ = "film" if nl <= 21 else "rough"
+    for f_ in pface.finditer(ln.split(" | 585 ")[0]): PLAY[tier_][(m_.group(1), f_.group(1))] = (float(f_.group(4)), float(f_.group(5)))
+for ln in open(RIDEP):
+    m_ = re.match(r"   g ([0-9.]+) \| 585 (?:red|holds): ([-+][0-9.]+) at ([0-9.]+) \| P2 (?:red|holds): ([-+][0-9.]+) at ([0-9.]+) ", ln)
+    if not m_: continue
+    nr += 1; PRIDE["film" if nr <= 13 else "rough"][m_.group(1)] = tuple(float(m_.group(i_)) for i_ in (2, 3, 4, 5))
+print("   the pushed prints: %s blob %s, step lines read %d of 42, reads of row 719 film %d of 84, rough %d of 84 | %s blob %s, step lines read %d of 26, film %d of 13, rough %d of 13"
+      % (LAYP, gb(LAYP), nl, len(PLAY["film"]), len(PLAY["rough"]), RIDEP, gb(RIDEP), nr, len(PRIDE["film"]), len(PRIDE["rough"])))
+if not (nl == 42 and len(PLAY["film"]) == 84 and len(PLAY["rough"]) == 84 and nr == 26 and len(PRIDE["film"]) == 13 and len(PRIDE["rough"]) == 13): print("STOP: the prints' lines are not read as wanted."); sys.exit(4)
+def tri_q(p, A, B, C):
+    ab = B - A; ac = C - A; ap = p - A; d1 = (ab * ap).sum(1); d2 = (ac * ap).sum(1); bp = p - B; d3 = (ab * bp).sum(1); d4 = (ac * bp).sum(1); cp = p - C; d5 = (ab * cp).sum(1); d6 = (ac * cp).sum(1)
+    vc = d1 * d4 - d3 * d2; vb = d5 * d2 - d1 * d6; va = d3 * d6 - d5 * d4; Q = np.zeros_like(A); done = np.zeros(len(A), bool)
+    def put(m, val):
+        mm = m & ~done; Q[mm] = val[mm]; done[mm] = True
+    with np.errstate(divide="ignore", invalid="ignore"):
+        put((d1 <= 0) & (d2 <= 0), A); put((d3 >= 0) & (d4 <= d3), B)
+        put((vc <= 0) & (d1 >= 0) & (d3 <= 0), A + (d1 / (d1 - d3))[:, None] * ab); put((d6 >= 0) & (d5 <= d6), C)
+        put((vb <= 0) & (d2 >= 0) & (d6 <= 0), A + (d2 / (d2 - d6))[:, None] * ac)
+        put((va <= 0) & ((d4 - d3) >= 0) & ((d5 - d6) >= 0), B + ((d4 - d3) / ((d4 - d3) + (d5 - d6)))[:, None] * (C - B))
+        den = va + vb + vc; put(~done, A + ab * (vb / den)[:, None] + ac * (vc / den)[:, None])
+    d = np.linalg.norm(p - Q, axis=1); return np.where(np.isfinite(d), d, np.inf), Q
+def pernear(along, P, tris):
+    """for each place: the nearest it comes to the triangles (the row's own first sieve: the first corner within 30 mm on each axis) and the nearest point"""
+    A = P[tris[:, 0]]; B = P[tris[:, 1]]; C = P[tris[:, 2]]; out = np.full(len(along), np.inf); pts = np.zeros((len(along), 3))
+    for k, p in enumerate(along):
+        ok = np.nonzero((np.abs(A - p) <= 0.03).all(1))[0]
+        if len(ok):
+            d, Q = tri_q(p, A[ok], B[ok], C[ok]); i = int(np.argmin(d)); out[k] = float(d[i]); pts[k] = Q[i]
+    return out, pts
+def cut(P, tris, along):
+    """the triangles whose first corner lies within 36 mm an axis of the stick's places at s = 0, g = 0: every triangle the row's sieve (30 mm) can take at any pair (the stick moves 2.0 + 0.5 x 4.5 = 4.25 mm at the most), and no result changed"""
+    A = P[tris[:, 0]]; return tris[((A >= along.min(0) - 0.036) & (A <= along.max(0) + 0.036)).all(1)]
+def rays(o, d, P, tris):
+    A = P[tris[:, 0]]; e1 = P[tris[:, 1]] - A; e2 = P[tris[:, 2]] - A; h = np.cross(d[None], e2); det = (e1 * h).sum(1)
+    with np.errstate(divide="ignore", invalid="ignore"):
+        s = o[None] - A; u = (s * h).sum(1) / det; q = np.cross(s, e1); v = (q @ d) / det; t = (e2 * q).sum(1) / det
+        hit = (np.abs(det) >= 1e-18) & (u >= 0) & (u <= 1) & (v >= 0) & (u + v <= 1)
+    return hit, t
+unit = lambda x: x / np.linalg.norm(x)
+def picture(aim):
+    fw = aim - EYE; fw = fw / np.linalg.norm(fw); ac = np.cross(fw, EUP); ac = ac / np.linalg.norm(ac); up = np.cross(ac, fw); depth = float((aim - EYE) @ fw)
+    seen = lambda p: np.array([((p - EYE) @ ac) * depth / ((p - EYE) @ fw), ((p - EYE) @ up) * depth / ((p - EYE) @ fw)]); share = lambda p: depth / float((p - EYE) @ fw)
+    return seen, share
+REC = {}; OKS = {}
+for tier, path in FILES:
+    g = M.load(path); h = g["head"]; j = g["json"]; P0 = np.asarray(h["P"], float); T0 = np.asarray(h["T"]).astype(np.int64).reshape(-1, 3); part = np.asarray(h["part"]).astype(int); N = len(P0)
+    names = list(h["names"]); DA = [np.asarray(g["acc"](tg["POSITION"])).astype(float) for tg in h["targets"]]; ex = h["node"].get("extras", {}); pn = ex["partNumbers"]; sk = pn["skin"]
+    behind = np.zeros(N, bool); behind[np.asarray(ex.get("skinBehindTheLips", []), int)] = True
+    step = np.linalg.norm(DA[names.index("jawOpen")], axis=1); most = float(step.max())
+    skinT = T0[(part[T0] == sk).all(1)]; low = (step[skinT] >= 0.5 * most).all(1); up_ = (step[skinT] < 0.5 * most).all(1); shows = (~behind[skinT]).all(1)
+    lowerJaw = skinT[low]; lowerShowing = skinT[low & shows]; upperShowing = skinT[up_ & shows]; onrim = np.zeros(N, bool); rr = skinT[behind[skinT].any(1)].ravel(); onrim[rr[~behind[rr]]] = True; rim = np.nonzero(onrim)[0]
+    upperTeeth = T0[(part[T0] == pn["teeth_upper"]).all(1)]; lowerTeeth = T0[(part[T0] == pn["teeth_lower"]).all(1)]
+    tp = g["toothpick"]; S0 = np.asarray(tp["P"], float); nd = tp["node"]; rest_at = np.array(nd.get("translation", [0, 0, 0]), float)
+    ride = (nd.get("extras") or {}).get("rideM")
+    if ride is None: ride = (j["meshes"][nd["mesh"]].get("extras") or {}).get("rideM")
+    if ride is None: ride = {}
+    def posed(face):
+        D = np.zeros((N, 3))
+        for k_, v in face.items():
+            if v and k_ in names: D += float(v) * DA[names.index(k_)]
+        return (P0 + D).astype(np.float32).astype(float)
+    def stick(face):
+        at = rest_at.copy()
+        for nm_, mv in ride.items():
+            w = float(face.get(nm_, 0) or 0)
+            if w: at += w * np.array(mv[:3], float)
+        c = math.cos(TURN); s = math.sin(TURN); Q = S0.copy(); Q[:, 0] = c * S0[:, 0] - s * S0[:, 1]; Q[:, 1] = s * S0[:, 0] + c * S0[:, 1]; at = at + OFF; Q = Q + at
+        mid = Q.mean(0); V = Q - mid; d = np.array([0.6, -0.3, 0.7])
+        for it in range(20):
+            nx = ((V @ d)[:, None] * V).sum(0); d = nx / np.linalg.norm(nx)
+        t = V @ d; lo = float(t.min()); hi = float(t.max()); off_ = np.linalg.norm(V - t[:, None] * d, axis=1); radius = float(off_.max()); inner = mid + lo * d; outer = mid + hi * d
+        innerIsLow = abs(inner[0]) <= abs(outer[0]); near_end = ((t - lo) if innerIsLow else (hi - t)) <= 0.0005; innerRadius = float(off_[near_end].max())
+        if not innerIsLow: inner, outer = outer, inner; d = -d
+        far = hi - lo; ts = np.arange(0, int(math.floor(far / 0.0005 + 1e-9)) + 1) * 0.0005; along = inner[None] + ts[:, None] * d[None]
+        return dict(inner=inner, outer=outer, dir=d, length=far, radius=radius, innerRadius=innerRadius, along=along)
+    def pose(face, cuts):
+        P = posed(face); st = stick(face); c = dict(P=P, st=st, jaw=float(face.get("jawOpen", 0) or 0))
+        if cuts: c["U"] = cut(P, upperShowing, st["along"]); c["L"] = cut(P, lowerShowing, st["along"]); c["S"] = cut(P, skinT, st["along"])
+        return c
+    def moved(c, s, g, unL, unR):
+        """the pose's stick at the pair: moved by s mm along the lay's unit and by the pose's jawOpen times g mm along the ride's unit"""
+        sh = np.zeros(3)
+        if s and unL is not None: sh = sh + s * 1e-3 * unL
+        if g and c["jaw"] and unR is not None: sh = sh + c["jaw"] * g * 1e-3 * unR
+        if not sh.any(): return c["st"]
+        st = dict(c["st"]); st["inner"] = st["inner"] + sh; st["outer"] = st["outer"] + sh; st["along"] = st["along"] + sh; return st
+    def lips(st, c):
+        dU, qU = pernear(st["along"], c["P"], c["U"]); dL, qL = pernear(st["along"], c["P"], c["L"]); return float(dU.min()), int(np.argmin(dU)), float(dL.min()), int(np.argmin(dL))
+    def r719(st, c):
+        um, ua, lm, la = lips(st, c); frm = max(ua, la) + 8; dS, qS = pernear(st["along"][frm:], c["P"], c["S"]); k = int(np.argmin(dS)); pm = float(dS[k]); rad = st["radius"]
+        return dict(um=um * 1000, ua=ua, lm=lm * 1000, la=la, clear=(pm - rad) * 1000, pa=frm + k, q=qS[k], holds=(um <= rad and lm <= rad and pm - rad >= 0))
+    def r585(st, c):
+        d, q = pernear(st["along"], c["P"], lowerJaw); at = int(np.argmin(d)); clear = (float(d[at]) - st["radius"]) * 1000; return dict(clear=clear, at=at, q=q[at], holds=(-0.3 <= clear <= 0.5))
+    def rise(st, c):
+        P = c["P"]; e = st["outer"] - st["inner"]; Lmm = st["length"] * 1000; got = {}
+        def showsAt(a_):
+            o = st["inner"] + a_ * e
+            for towards in (unit(EYE - o), np.array([0.0, 0.0, 1.0])):
+                hit, t = rays(o, towards, P, skinT)
+                if not (hit & (t > 1e-6)).any(): return True
+            return False
+        for nm_, tris in (("upper", upperTeeth), ("lower", lowerTeeth)):
+            hit, t = rays(st["inner"], e, P, tris); al = np.sort(t[hit & (t > 0) & (t < 1)]); got[nm_] = [(float(a_) * Lmm, showsAt(float(a_))) for a_ in al]
+        d = st["dir"]; size = math.hypot(d[2], d[0]); u = np.array([-d[2] / size, 0.0, d[0] / size]); v = np.cross(d, u); places = [st["inner"]]
+        for a_ in range(12): places.append(st["inner"] + math.cos(a_ * math.pi / 6) * st["innerRadius"] * u + math.sin(a_ * math.pi / 6) * st["innerRadius"] * v)
+        cnt = 0
+        for o in places:
+            hit, t = rays(o, unit(EYE - o), P, T0)
+            if not (hit & (t > 1e-6)).any(): cnt += 1
+        return got, cnt
+    def cell(st, c, name, ua, la):
+        P = c["P"]; Lr = int(rim[np.argmax(P[rim, 0])]); Rr = int(rim[np.argmin(P[rim, 0])]); seen, share = picture((P[Lr] + P[Rr]) / 2); width = float(np.linalg.norm(seen(P[Lr]) - seen(P[Rr])))
+        fi = la if name == "laugh" else max(ua, la); frm = st["along"][fi]; a = seen(frm); b = seen(st["outer"]); half = (frm + st["outer"]) / 2
+        thick = 2 * st["radius"] * share(half) / width; outside = float(np.linalg.norm(b - a)) / width; slope = math.degrees(math.atan2(-(b[1] - a[1]), b[0] - a[0])); f = F2[name]
+        return dict(width=width * 1000, thick=thick, outside=outside, slope=slope, ins=(abs(thick - f[0]) <= GIVE[0], abs(outside - f[1]) <= GIVE[1], abs(slope - f[2]) <= GIVE[2]))
+    C719 = {n_: pose(FACES[n_], True) for n_ in N4}; CJ = pose(LJ050, False); CO = pose(OWN, True); CT = [pose({n_: float(w_) * k / 10 for n_, w_ in OWN.items()}, False) for k in range(11)]
+    print("######## %s, %s: rows %d, triangles %d | the stick %.2f mm long, radius %.2f mm | jawOpen in row 719's four faces: %s | in row 585's shapes %.2f, in the faces' own laugh %.2f"
+          % (tier, path, N, len(T0), CJ["st"]["length"] * 1000, CJ["st"]["radius"] * 1000, ", ".join("%s %.2f" % (n_, C719[n_]["jaw"]) for n_ in N4), CJ["jaw"], CO["jaw"]))
+    if any(C719[n_]["jaw"] for n_ in N4): print("STOP: a face of row 719 carries jawOpen; this tool reads those faces once an s only."); sys.exit(5)
+    def at_s(s, unL):
+        q = {n_: r719(moved(C719[n_], s, 0.0, unL, None), C719[n_]) for n_ in N4}
+        return dict(q=q, cells={n_: cell(moved(C719[n_], s, 0.0, unL, None), C719[n_], n_, q[n_]["ua"], q[n_]["la"]) for n_ in ("rest", "scowl", "sideEye")})
+    def at_pair(s, g, unL, unR):
+        r = {"585": r585(moved(CJ, s, g, unL, unR), CJ)}; tot = 0; opens = []; gots = []
+        for k in range(11):
+            got, cnt = rise(moved(CT[k], s, g, unL, unR), CT[k]); gots.append(got); opens.append(cnt); tot += sum(1 for nm_ in ("upper", "lower") for x_ in got[nm_] if x_[1])
+        so = moved(CO, s, g, unL, unR); um, ua, lm, la = lips(so, CO); r["596"] = tot; r["665"] = opens; r["gots"] = gots; r["laugh"] = cell(so, CO, "laugh", ua, la); r["p2"] = r585(so, CO)
+        return r
+    # ---- s = 0, g = 0: the controls and the two units
+    S0r = at_s(0.0, None); P0r = at_pair(0.0, 0.0, None, None); ctl = {}
+    lg = L585[tier]; ctl["585"] = abs(P0r["585"]["clear"] - lg[0]) <= 0.01 and abs(P0r["585"]["at"] * 0.5 - lg[1]) < 0.01; c2 = True; c3 = True
+    for k in range(11):
+        key = "%.1f" % (k / 10)
+        for nm_ in ("upper", "lower"):
+            mine = P0r["gots"][k][nm_]; lc, lmm, lsh = L596[tier][key][nm_]; c2 = c2 and len(mine) == lc and sum(1 for x_ in mine if x_[1]) == lsh and all(abs(mine[i_][0] - lmm[i_]) <= 0.06 for i_ in range(min(len(mine), len(lmm))))
+        lo_ = L665[tier][key]; c3 = c3 and P0r["665"][k] == lo_[0] and float(np.abs(CT[k]["st"]["inner"] * 1000 - lo_[1]).max()) <= 0.01
+    ctl["596"] = c2; ctl["665"] = c3; c5 = True
+    for n_, cl in (("laugh", P0r["laugh"]), ("scowl", S0r["cells"]["scowl"]), ("sideEye", S0r["cells"]["sideEye"])):
+        lw, lt, lo2, ls = L540[(tier, n_)]; c5 = c5 and abs(cl["width"] - lw) <= 0.05 and abs(cl["thick"] - lt) <= 0.001 and abs(cl["outside"] - lo2) <= 0.002 and abs(cl["slope"] - ls) <= 0.15
+    ctl["540"] = c5; c7 = abs(S0r["q"]["rest"]["clear"] - T5[tier]) <= 0.01
+    for n_ in ("scowl", "sideEye", "smile"):
+        q7 = S0r["q"][n_]; lg7 = L719[(tier, n_)]; c7 = c7 and abs(q7["um"] - lg7[0]) <= 0.01 and abs(q7["ua"] * 0.5 - lg7[1]) < 0.01 and abs(q7["lm"] - lg7[2]) <= 0.01 and abs(q7["la"] * 0.5 - lg7[3]) < 0.01 and abs(q7["clear"] - lg7[4]) <= 0.01
+    ctl["719"] = c7; ctl["p2"] = abs(P0r["p2"]["clear"] - T6[tier][0]) <= 0.01 and abs(P0r["p2"]["at"] * 0.5 - T6[tier][1]) < 0.01
+    unL = unit(np.sum([unit(C719[n_]["st"]["along"][S0r["q"][n_]["pa"]] - S0r["q"][n_]["q"]) for n_ in N4], axis=0)); unR = unit(CJ["st"]["along"][P0r["585"]["at"]] - P0r["585"]["q"])
+    print("   THE LAY'S UNIT (sum A's, found again): (%.3f, %.3f, %.3f) | THE RIDE'S UNIT (sum B's, row 585's own, found again): (%.3f, %.3f, %.3f) (x his left, y up, z front)" % (unL[0], unL[1], unL[2], unR[0], unR[1], unR[2]))
+    print("   THE CONTROLS at s = 0, g = 0: " + " | ".join("row %s %s" % (k_ if k_ != "p2" else "P2 (scratch)", "HOLDS" if v_ else "DOES NOT HOLD") for k_, v_ in ctl.items()))
+    yn = lambda b_: "holds" if b_ else "red"; io = lambda b_: "in" if b_ else "OUT"
+    def say_pair(s, g, r):
+        cl_ = r["laugh"]
+        return "   s %.1f g %.1f | 585 %s: %+.2f at %.1f | P2 %s: %+.2f at %.1f | 596 %s: %d show | 665 %s: open %s | 540 laugh thick %.4f %s, outside %.4f %s, slope %.1f %s" % (
+            s, g, yn(r["585"]["holds"]), r["585"]["clear"], r["585"]["at"] * 0.5, yn(r["p2"]["holds"]), r["p2"]["clear"], r["p2"]["at"] * 0.5, yn(r["596"] == 0), r["596"], yn(not any(r["665"])), ",".join(str(o_) for o_ in r["665"]),
+            cl_["thick"], io(cl_["ins"][0]), cl_["outside"], io(cl_["ins"][1]), cl_["slope"], io(cl_["ins"][2]))
+    print(say_pair(0.0, 0.0, P0r)); RS = {}; RP = {}; x719 = 0.0; xr = 0.0; xrpl = True
+    for s in SS:
+        a = S0r if s == 0 else at_s(s, unL); RS[s] = a
+        for n_ in N4: pl = PLAY[tier][("%.1f" % s, n_)]; x719 = max(x719, abs(a["q"][n_]["clear"] - pl[0]))
+        print("   s %.1f, every g (read once) | 719 %s: %s | 540 %s" % (s, yn(all(q_["holds"] for q_ in a["q"].values())), "; ".join("%s up %.2f lo %.2f past %+.2f at %.1f" % (n_, q_["um"], q_["lm"], q_["clear"], q_["pa"] * 0.5) for n_, q_ in a["q"].items()),
+              "; ".join("%s thick %.4f %s, outside %.4f %s, slope %.1f %s" % (n_, c_["thick"], io(c_["ins"][0]), c_["outside"], io(c_["ins"][1]), c_["slope"], io(c_["ins"][2])) for n_, c_ in a["cells"].items())))
+        for g_ in GG:
+            r = at_pair(s, g_, unL, unR); RP[(s, g_)] = r
+            if s == 0:
+                pr = PRIDE[tier]["%.1f" % g_]; xr = max(xr, abs(r["585"]["clear"] - pr[0]), abs(r["p2"]["clear"] - pr[2])); xrpl = xrpl and abs(r["585"]["at"] * 0.5 - pr[1]) < 0.01 and abs(r["p2"]["at"] * 0.5 - pr[3]) < 0.01
+            print(say_pair(s, g_, r)); sys.stdout.flush()
+    okr = xr <= 0.006 and xrpl; okl = x719 <= 0.006
+    print("   THE CONTROLS against the pushed prints: rows 585 and P2 at the six pairs with s = 0 differ from the ride sum's by %.4f mm at the most (bar 0.006), the places %s: %s | row 719 at the five s differs from the lay sum's by %.4f mm at the most (bar 0.006): %s"
+          % (xr, "the same" if xrpl else "NOT the same", "HOLDS" if okr else "DOES NOT HOLD", x719, "HOLDS" if okl else "DOES NOT HOLD"))
+    OKS[tier] = {"585": ctl["585"] and okr, "p2": ctl["p2"] and okr, "719": ctl["719"] and okl, "596": ctl["596"], "665": ctl["665"], "540": ctl["540"]}; REC[tier] = dict(RS=RS, RP=RP, P0=P0r, S0=S0r)
+# ---------------------------------------------------------------- what the pairs say
+PAIRS = [(s, g_) for s in SS for g_ in GG]; pn_ = lambda p_: "(s %.1f, g %.1f)" % p_; names3 = ("thickness", "length outside the lips", "slope")
+sayp = lambda v_: "NOT SUMMED" if v_ is None else ((", ".join(pn_(p_) for p_ in v_)) if v_ else "NO pair")
+says = lambda v_: "NOT SUMMED" if v_ is None else (("s " + ", ".join("%.1f" % x_ for x_ in v_)) if v_ else "NO s")
+H = {}
+def changed(tier, pair):
+    """row 540's parts that lie on the other side of their give than at s = 0, g = 0: the laugh's at the pair (or at every pair), the other three cells' at the pair's s (or at every s)"""
+    R = REC[tier]; out = []
+    for p_ in ([pair] if pair else PAIRS):
+        for i_ in range(3):
+            if R["RP"][p_]["laugh"]["ins"][i_] != R["P0"]["laugh"]["ins"][i_]: out.append(("laugh", i_, p_[0], p_[1]))
+    for s in ([pair[0]] if pair else SS):
+        for n_ in ("rest", "scowl", "sideEye"):
+            for i_ in range(3):
+                if R["RS"][s]["cells"][n_]["ins"][i_] != R["S0"]["cells"][n_]["ins"][i_]: out.append((n_, i_, s, None))
+    return out
+def sayc(tier, v_):
+    out = []
+    for n_, i_, s, g_ in v_:
+        was = REC[tier]["P0"]["laugh"]["ins"][i_] if n_ == "laugh" else REC[tier]["S0"]["cells"][n_]["ins"][i_]
+        out.append("%s's %s goes %s at s %.1f%s" % (n_, names3[i_], "OUTSIDE" if was else "inside", s, "" if g_ is None else ", g %.1f" % g_))
+    return "; ".join(out) or "none"
+print("######## WHAT THE PAIRS SAY (s in mm of lay, g in mm of lift a whole weight of jawOpen; a row whose control fell is NOT SUMMED):")
+for tier, path in FILES:
+    R = REC[tier]; ok = OKS[tier]
+    H[(tier, "585")] = [p_ for p_ in PAIRS if R["RP"][p_]["585"]["holds"]] if ok["585"] else None; H[(tier, "p2")] = [p_ for p_ in PAIRS if R["RP"][p_]["p2"]["holds"]] if ok["p2"] else None
+    H[(tier, "596")] = [p_ for p_ in PAIRS if R["RP"][p_]["596"] == 0] if ok["596"] else None; H[(tier, "665")] = [p_ for p_ in PAIRS if not any(R["RP"][p_]["665"])] if ok["665"] else None
+    H[(tier, "719")] = [s for s in SS if all(q_["holds"] for q_ in R["RS"][s]["q"].values())] if ok["719"] else None; H[(tier, "540")] = changed(tier, None) if ok["540"] else None
+    print("   %s: row 585 holds at %s | row 719 holds at %s | P2 (scratch) holds at %s | row 596 holds at %s | row 665 holds at %s" % (tier, sayp(H[(tier, "585")]), says(H[(tier, "719")]), sayp(H[(tier, "p2")]), sayp(H[(tier, "596")]), sayp(H[(tier, "665")])))
+    print("      row 540, %s: parts on the other side of their give than at s = 0, g = 0 (there: the laugh's length outside the lips is %s its give; the other three cells' parts outside: %s): %s" % (tier, "OUTSIDE" if not R["P0"]["laugh"]["ins"][1] else "inside",
+          ", ".join("%s's %s" % (n_, names3[i_]) for n_ in ("rest", "scowl", "sideEye") for i_ in range(3) if not R["S0"]["cells"][n_]["ins"][i_]) or "none", "NOT SUMMED" if H[(tier, "540")] is None else sayc(tier, H[(tier, "540")])))
+bothp = lambda key: None if (H[("film", key)] is None or H[("rough", key)] is None) else [p_ for p_ in H[("film", key)] if p_ in H[("rough", key)]]
+B585 = bothp("585"); B719 = bothp("719"); TOG = None if (B585 is None or B719 is None) else [p_ for p_ in B585 if p_[0] in B719]
+print("   BOTH FILES: row 585 holds at %s | row 719 holds at %s | ROWS 719 AND 585 TURN TOGETHER at %s" % (sayp(B585), says(B719), sayp(TOG)))
+for p_ in (B585 or []):
+    for tier, path in FILES:
+        R = REC[tier]; r = R["RP"][p_]; z = R["P0"]
+        print("   THE COST at %s, %s: row 585 %+.2f (at s 0, g 0: %+.2f) | row 719 %s | P2 %+.2f, %s (%+.2f) | row 596: %d show (%d) | row 665 open %s (%s) | row 540's parts that change side: %s"
+              % (pn_(p_), tier, r["585"]["clear"], z["585"]["clear"], "red" if (H[(tier, "719")] is not None and p_[0] not in H[(tier, "719")]) else ("holds" if H[(tier, "719")] is not None else "NOT SUMMED"), r["p2"]["clear"], yn(r["p2"]["holds"]), z["p2"]["clear"], r["596"], z["596"],
+                 ",".join(str(o_) for o_ in r["665"]), ",".join(str(o_) for o_ in z["665"]), "NOT SUMMED" if H[(tier, "540")] is None else sayc(tier, changed(tier, p_))))
+# ---------------------------------------------------------------- the forecast
+el = time.time() - t00; pk = resource.getrusage(resource.RUSAGE_SELF).ru_maxrss // 1024; fr = shutil.disk_usage("/").free // (1024 * 1024); hf = lambda b_: "HELD" if b_ else "FELL"
+allctl = all(all(OKS[t_].values()) for t_ in OKS) and len(OKS) == 2
+z2 = B585 is not None and all(p_ in B585 for p_ in ((0.0, 4.5), (0.5, 4.0), (1.5, 2.5), (2.0, 2.0))) and ((1.0, 3.0) in B585 or (1.0, 3.5) in B585)
+z3 = H[("film", "719")] == [] and H[("rough", "719")] == [] and TOG == []
+z4 = H[("film", "665")] == [] and H[("rough", "665")] == [] and H[("film", "596")] == []
+z5 = B585 is not None and H[("film", "p2")] is not None and H[("rough", "p2")] is not None and all((p_ not in H[("film", "p2")]) and (p_ not in H[("rough", "p2")]) for p_ in B585)
+z6 = H[("film", "540")] is not None and H[("rough", "540")] is not None and sorted(H[("film", "540")], key=str) == sorted([("sideEye", 1, 1.5, None), ("sideEye", 1, 2.0, None)], key=str) and H[("rough", "540")] == [] and all(not REC[t_]["P0"]["laugh"]["ins"][1] for t_ in ("film", "rough")) and REC["film"]["S0"]["cells"]["sideEye"]["ins"][1]
+print("######## THE FORECAST (rows_pair_words.txt, not reworded): Z1 the controls hold: %s | Z2 row 585 holds on both files at (s 0.0, g 4.5), (0.5, 4.0), (1.5, 2.5), (2.0, 2.0) and at s = 1.0 at g = 3.0 or 3.5 or both: %s | Z3 row 719 red at every s on both files and no pair turns rows 719 and 585 together: %s | Z4 row 665 red at every pair on both files, row 596 red at every pair on film: %s | Z5 P2 red at every pair at which row 585 holds on both files: %s | Z6 row 540: the laugh's length outside at every pair and no other part of it changes side; film sideEye's length outside at s = 1.5 and 2.0 and inside at 0.0, 0.5 and 1.0; no other part changes side on either file: %s | Z7 under %d s, peak under 800 MB, 0 MB of root (%.1f s, %d MB, root %d MB against %d at the start): %s"
+      % (hf(allctl), hf(z2), hf(z3), hf(z4), hf(z5), hf(z6), FORE, el, pk, fr, free, hf(el < FORE and pk < 800 and abs(fr - free) <= 1)))
+signal.alarm(0)
+print("######## ended in %.1f s (the bound stood at %d s) | the tool's peak of memory (ru_maxrss): %d MB | root free %d MB, /dev/shm %d MB | nothing was written but this print"
+      % (time.time() - t00, BOUND, pk, fr, shutil.disk_usage("/dev/shm").free // (1024 * 1024)))
