@@ -5436,3 +5436,23 @@ scratch; none reads a triangle's height (as item 102 says).
   those 46 points are well or ill lit; what the page draws there is
   UNKNOWN (no draw).
 - Tally: 389 cells, 96 not held, 4 not judged.
+
+### Wrong word 62 (7:56 PM MT)
+
+WRONG WORD 62 (mine, found 7:56 PM MT): in the LO read I wrote of his
+records "none reads a triangle's height (as item 102 says)". I had
+not read them for it, and item 102 says no such thing. Read now, by
+rg of the word "sliver" in T outside second_builder: 7 files of his
+hold it. corner_black_on_the_page_26_3.json: rows 2918 to 2920 of
+the ROUGH's head draw are "the three slivers at the left corner"
+(0.31, 0.31 and 0.61 mm2), black px at a draw; shapes.test.mjs
+names the same three; donnie-head.rough.json holds a key
+farCornerSliverNotDrawn; skin_lay.py says a sliver's "own facing at
+rest says nothing"; unturn.py, lip_split.py and seat_back.py name
+slivers where the skin turns. So slivers at the mouth's corner are
+HIS finding, on the rough tier and in his tools. The two json among
+the seven are of the rough tier; by this rg none of the seven is a
+record of the FILM's corner triangles by height or area. What my AR
+and LO reads add is the film tier's count by file (46 points under
+0.05 mm; 25 of the 38 named) and the every-frame counts without
+them. Wrong words through 62.

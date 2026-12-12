@@ -2352,3 +2352,6 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   .py (bc24d8e71; args as the every-frame reader plus
   --leave-out-under MM; not to change). Forecasts 389 cells, 96 not
   held, 4 not judged. Next mail 8:19 PM.
+- 7:56 PM MT Dec 11: wrong word 62 (a line on his records written
+  before the rg): slivers at the mouth corner are HIS finding on
+  the rough tier; one page item 105. Wrong words through 62.
