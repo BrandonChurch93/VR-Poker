@@ -5182,3 +5182,38 @@ points at one place at these 38 or a turn at a small weight.
   point's surface normal turns over 45 degrees.
 - FW5: under viseme_aa at weight 1 the place of 20 or more of the 38
   has parted.
+
+### The FW read, run 7:33 PM MT Dec 11 (2 s, one process); written 7:33 PM MT
+
+A SUM IN MEMORY; no head file made; it calls nothing MET. TIER film,
+NOT FITTED. Reader as committed at 32cd5edcf, not changed, run once.
+Record: `b6437/b6672_the_place_shared_at_rest_and_its_parting_at_the_named_points_of_the_lips_corners_shape_by_shape_film_ecafd11e.json`.
+Head read back ecafd11e after. ALL FIVE CELLS FELL: what I supposed
+(two sheets sharing a place at rest and parting) is not what the file
+holds at these 38 points.
+
+- FW1 FELL: 25 of the 38 share their place at rest with another skin
+  point (forecast 30 or more); by points at a place: 13 alone, 9 of
+  two, 12 of three, 4 of four; 23 different places.
+- FW2 FELL: at 2 of the 38 the sum of the area normals round the
+  place is under half the sum of their lengths (forecast 20 or
+  more); least 0.364, median 0.992.
+- FW3 FELL: under viseme_aa at weight 0.01 the greatest turn at a
+  named point is 18.2 degrees (forecast over 45).
+- FW4 FELL: under 22 of the 47 shapes, at weight 0.01, a named
+  point's surface normal turns over 45 degrees (forecast 30 or
+  more); over 10 degrees under 39. The greatest 175.9 (mouthFrown
+  Left), the least 2.0 (mouthSmileRight).
+- FW5 FELL: under no shape of the 47 has the place of any named
+  point parted at weight 1 (forecast 20 or more under viseme_aa).
+
+Beside the forecast, same record: the stored rest normal stands 0.0
+to 42.6 degrees from the surface's own at rest at the 38; over 10
+degrees at 11. Skin triangles round a place: 2 to 6.
+
+What stands: a hundredth of a shape turns the surface's own normal
+at a named point over 45 degrees under 22 shapes, and no place
+parts. Why is UNKNOWN; the area of the triangles round those places
+is not yet read.
+
+Forecast tally after FW: 375 cells, 92 not held, 4 not judged.

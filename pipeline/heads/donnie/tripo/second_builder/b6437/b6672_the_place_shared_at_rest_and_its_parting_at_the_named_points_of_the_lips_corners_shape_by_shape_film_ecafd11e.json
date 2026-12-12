@@ -1,0 +1,1191 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/the_place_shared_at_rest_and_its_parting_at_named_points_shape_by_shape.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; one shape at a time, no face of a file; it calls nothing MET",
+ "head": {
+  "file": "donnie-head.film.glb",
+  "sha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e"
+ },
+ "pointsFrom": [
+  "b6635_where_the_further_off_points_lie_film_ecafd11e_against_scratch_13409779_over_every_frame_of_donnies_line_files_join_0743e0b4e.json",
+  "b6672_where_the_further_off_points_lie_by_sum_rows_none_against_rows_all_over_every_frame_of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json"
+ ],
+ "smallWeight": 0.01,
+ "namedPoints": 38,
+ "namedPointsThatShareTheirPlaceAtRest": 25,
+ "differentPlacesOfTheNamedPointsAtRest": 23,
+ "namedPointsWithSumOverLengthsUnderHalfAtRest": 2,
+ "namedPointsWithSumOverLengthsUnderATenthAtRest": 0,
+ "shapesThatMoveANamedPointAtAll": 47,
+ "shapesUnderWhichANamedPointsPlacePartsAtWeight1": 0,
+ "shapesThatTurnANamedPointOver45AtTheSmallWeight": 22,
+ "shapesThatTurnANamedPointOver10AtTheSmallWeight": 39,
+ "points": [
+  {
+   "point": 1610,
+   "xMm": -36.2,
+   "yMm": -91.9,
+   "zMm": 16.6,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.935,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1755,
+   "xMm": 39.2,
+   "yMm": -94.1,
+   "zMm": 13.3,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.937,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1761,
+   "xMm": -38.6,
+   "yMm": -91.4,
+   "zMm": 15.2,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1833,
+   "xMm": 37.9,
+   "yMm": -93.5,
+   "zMm": 14.5,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.898,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1900,
+   "xMm": 37.1,
+   "yMm": -91.6,
+   "zMm": 15.7,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.896,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1901,
+   "xMm": -39.5,
+   "yMm": -90.2,
+   "zMm": 15.9,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1903,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 4,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.989,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1976,
+   "xMm": 39.0,
+   "yMm": -91.7,
+   "zMm": 14.6,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.972,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1984,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 1986,
+   "xMm": -38.2,
+   "yMm": -89.9,
+   "zMm": 17.3,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2032,
+   "xMm": 39.1,
+   "yMm": -91.4,
+   "zMm": 14.9,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 1.0,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2033,
+   "xMm": 37.9,
+   "yMm": -91.3,
+   "zMm": 15.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.997,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2089,
+   "xMm": 39.4,
+   "yMm": -91.0,
+   "zMm": 15.3,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2104,
+   "xMm": 38.4,
+   "yMm": -91.5,
+   "zMm": 15.3,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2156,
+   "xMm": 38.6,
+   "yMm": -91.0,
+   "zMm": 15.8,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2157,
+   "xMm": 36.0,
+   "yMm": -91.3,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.998,
+   "storedNormalFromTheSurfacesAtRestDeg": 42.6
+  },
+  {
+   "point": 2158,
+   "xMm": -35.9,
+   "yMm": -91.3,
+   "zMm": 17.6,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.992,
+   "storedNormalFromTheSurfacesAtRestDeg": 37.0
+  },
+  {
+   "point": 2221,
+   "xMm": 37.4,
+   "yMm": -91.2,
+   "zMm": 16.3,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 2401,
+   "xMm": 36.8,
+   "yMm": -91.1,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.94,
+   "storedNormalFromTheSurfacesAtRestDeg": 13.6
+  },
+  {
+   "point": 8150,
+   "xMm": -35.9,
+   "yMm": -91.3,
+   "zMm": 17.6,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.992,
+   "storedNormalFromTheSurfacesAtRestDeg": 37.0
+  },
+  {
+   "point": 8151,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 4,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.989,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8153,
+   "xMm": 36.8,
+   "yMm": -91.1,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.94,
+   "storedNormalFromTheSurfacesAtRestDeg": 13.6
+  },
+  {
+   "point": 8154,
+   "xMm": 36.8,
+   "yMm": -91.1,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.364,
+   "storedNormalFromTheSurfacesAtRestDeg": 21.0
+  },
+  {
+   "point": 8155,
+   "xMm": 37.4,
+   "yMm": -91.2,
+   "zMm": 16.3,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.697,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8465,
+   "xMm": 37.4,
+   "yMm": -91.2,
+   "zMm": 16.3,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.697,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8466,
+   "xMm": 36.8,
+   "yMm": -91.1,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.364,
+   "storedNormalFromTheSurfacesAtRestDeg": 21.0
+  },
+  {
+   "point": 8467,
+   "xMm": 37.9,
+   "yMm": -91.3,
+   "zMm": 15.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.997,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8487,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 4,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.989,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8501,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8503,
+   "xMm": -36.4,
+   "yMm": -91.5,
+   "zMm": 16.9,
+   "skinPointsAtItsPlaceAtRest": 4,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.989,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8504,
+   "xMm": -35.9,
+   "yMm": -91.3,
+   "zMm": 17.6,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.992,
+   "storedNormalFromTheSurfacesAtRestDeg": 37.0
+  },
+  {
+   "point": 8511,
+   "xMm": 37.4,
+   "yMm": -91.2,
+   "zMm": 16.3,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8512,
+   "xMm": 37.4,
+   "yMm": -91.2,
+   "zMm": 16.3,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.697,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8513,
+   "xMm": 38.4,
+   "yMm": -91.5,
+   "zMm": 15.3,
+   "skinPointsAtItsPlaceAtRest": 2,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.999,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8514,
+   "xMm": 36.8,
+   "yMm": -91.1,
+   "zMm": 16.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 3,
+   "sumOverLengthsAtRest": 0.94,
+   "storedNormalFromTheSurfacesAtRestDeg": 13.6
+  },
+  {
+   "point": 8515,
+   "xMm": 37.9,
+   "yMm": -91.3,
+   "zMm": 15.7,
+   "skinPointsAtItsPlaceAtRest": 3,
+   "skinTrianglesRoundThatPlace": 6,
+   "sumOverLengthsAtRest": 0.997,
+   "storedNormalFromTheSurfacesAtRestDeg": 0.0
+  },
+  {
+   "point": 8535,
+   "xMm": -35.5,
+   "yMm": -89.9,
+   "zMm": 15.7,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 2,
+   "sumOverLengthsAtRest": 0.992,
+   "storedNormalFromTheSurfacesAtRestDeg": 17.2
+  },
+  {
+   "point": 8593,
+   "xMm": 35.5,
+   "yMm": -89.6,
+   "zMm": 15.8,
+   "skinPointsAtItsPlaceAtRest": 1,
+   "skinTrianglesRoundThatPlace": 2,
+   "sumOverLengthsAtRest": 0.997,
+   "storedNormalFromTheSurfacesAtRestDeg": 28.4
+  }
+ ],
+ "shapes": [
+  {
+   "shape": "eyeBlinkLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookDownLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookInLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookOutLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookUpLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeSquintLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeWideLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeBlinkRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookDownRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookInRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookOutRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeLookUpRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeSquintRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "eyeWideRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "jawForward",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 7.4,
+    "median": 1.4,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 171.8,
+    "pointsOver45": 14
+   }
+  },
+  {
+   "shape": "jawLeft",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 65.7,
+    "median": 1.0,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 119.3,
+    "pointsOver45": 26
+   }
+  },
+  {
+   "shape": "jawRight",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 78.9,
+    "median": 0.9,
+    "pointsOver45": 5,
+    "pointsOver10": 9
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 127.8,
+    "pointsOver45": 19
+   }
+  },
+  {
+   "shape": "jawOpen",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 20.7,
+    "median": 0.4,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 66.9,
+    "pointsOver45": 8
+   }
+  },
+  {
+   "shape": "mouthClose",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 51.4,
+    "median": 13.3,
+    "pointsOver45": 6,
+    "pointsOver10": 22
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 174.1,
+    "pointsOver45": 36
+   }
+  },
+  {
+   "shape": "mouthFunnel",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 42.4,
+    "median": 1.3,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 153.8,
+    "pointsOver45": 17
+   }
+  },
+  {
+   "shape": "mouthPucker",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 33.4,
+    "median": 2.2,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 171.7,
+    "pointsOver45": 11
+   }
+  },
+  {
+   "shape": "mouthLeft",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 71.1,
+    "median": 4.4,
+    "pointsOver45": 5,
+    "pointsOver10": 12
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 162.1,
+    "pointsOver45": 33
+   }
+  },
+  {
+   "shape": "mouthRight",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 76.6,
+    "median": 2.8,
+    "pointsOver45": 5,
+    "pointsOver10": 12
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 156.0,
+    "pointsOver45": 35
+   }
+  },
+  {
+   "shape": "mouthSmileLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 48.4,
+    "median": 0.6,
+    "pointsOver45": 2,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 123.4,
+    "pointsOver45": 14
+   }
+  },
+  {
+   "shape": "mouthSmileRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 2.0,
+    "median": 0.4,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 132.0,
+    "pointsOver45": 12
+   }
+  },
+  {
+   "shape": "mouthFrownLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 175.9,
+    "median": 2.6,
+    "pointsOver45": 5,
+    "pointsOver10": 8
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 135.1,
+    "pointsOver45": 20
+   }
+  },
+  {
+   "shape": "mouthFrownRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 14.1,
+    "median": 8.8,
+    "pointsOver45": 0,
+    "pointsOver10": 7
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 134.3,
+    "pointsOver45": 11
+   }
+  },
+  {
+   "shape": "mouthDimpleLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 120.6,
+    "median": 2.2,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 158.7,
+    "pointsOver45": 21
+   }
+  },
+  {
+   "shape": "mouthDimpleRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 14.6,
+    "median": 3.8,
+    "pointsOver45": 0,
+    "pointsOver10": 4
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 144.0,
+    "pointsOver45": 13
+   }
+  },
+  {
+   "shape": "mouthStretchLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 148.9,
+    "median": 1.3,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 148.9,
+    "pointsOver45": 22
+   }
+  },
+  {
+   "shape": "mouthStretchRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 7.4,
+    "median": 4.8,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 120.4,
+    "pointsOver45": 14
+   }
+  },
+  {
+   "shape": "mouthRollLower",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 8.9,
+    "median": 0.2,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 165.0,
+    "pointsOver45": 15
+   }
+  },
+  {
+   "shape": "mouthRollUpper",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 33.4,
+    "median": 1.0,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 170.0,
+    "pointsOver45": 23
+   }
+  },
+  {
+   "shape": "mouthShrugLower",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 48.5,
+    "median": 2.6,
+    "pointsOver45": 3,
+    "pointsOver10": 15
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 169.8,
+    "pointsOver45": 34
+   }
+  },
+  {
+   "shape": "mouthShrugUpper",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 4.6,
+    "median": 0.3,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 58.6,
+    "pointsOver45": 10
+   }
+  },
+  {
+   "shape": "mouthPressLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 32.8,
+    "median": 0.9,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 99.1,
+    "pointsOver45": 16
+   }
+  },
+  {
+   "shape": "mouthPressRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 5.3,
+    "median": 2.6,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 80.4,
+    "pointsOver45": 12
+   }
+  },
+  {
+   "shape": "mouthLowerDownLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 23.0,
+    "median": 0.2,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 64.2,
+    "pointsOver45": 5
+   }
+  },
+  {
+   "shape": "mouthLowerDownRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 2.6,
+    "median": 1.5,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 81.6,
+    "pointsOver45": 8
+   }
+  },
+  {
+   "shape": "mouthUpperUpLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 35.9,
+    "median": 2.5,
+    "pointsOver45": 0,
+    "pointsOver10": 8
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 85.8,
+    "pointsOver45": 11
+   }
+  },
+  {
+   "shape": "mouthUpperUpRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 13.6,
+    "median": 8.6,
+    "pointsOver45": 0,
+    "pointsOver10": 7
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 77.5,
+    "pointsOver45": 12
+   }
+  },
+  {
+   "shape": "browDownLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "browDownRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "browInnerUp",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "browOuterUpLeft",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "browOuterUpRight",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "cheekPuff",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 26.7,
+    "median": 3.0,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 150.2,
+    "pointsOver45": 22
+   }
+  },
+  {
+   "shape": "cheekSquintLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 33.3,
+    "median": 0.4,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 120.4,
+    "pointsOver45": 12
+   }
+  },
+  {
+   "shape": "cheekSquintRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 3.3,
+    "median": 1.0,
+    "pointsOver45": 0,
+    "pointsOver10": 0
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 107.9,
+    "pointsOver45": 9
+   }
+  },
+  {
+   "shape": "noseSneerLeft",
+   "namedPointsItMovesAtAll": 24,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 42.0,
+    "median": 5.1,
+    "pointsOver45": 0,
+    "pointsOver10": 8
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 87.2,
+    "pointsOver45": 19
+   }
+  },
+  {
+   "shape": "noseSneerRight",
+   "namedPointsItMovesAtAll": 14,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 27.3,
+    "median": 17.0,
+    "pointsOver45": 0,
+    "pointsOver10": 7
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 114.8,
+    "pointsOver45": 14
+   }
+  },
+  {
+   "shape": "tongueOut",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 143.5,
+    "median": 3.1,
+    "pointsOver45": 5,
+    "pointsOver10": 15
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 152.9,
+    "pointsOver45": 26
+   }
+  },
+  {
+   "shape": "viseme_sil",
+   "namedPointsItMovesAtAll": 0
+  },
+  {
+   "shape": "viseme_PP",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 38.3,
+    "median": 1.5,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 148.9,
+    "pointsOver45": 29
+   }
+  },
+  {
+   "shape": "viseme_FF",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 34.5,
+    "median": 1.1,
+    "pointsOver45": 0,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 102.4,
+    "pointsOver45": 21
+   }
+  },
+  {
+   "shape": "viseme_TH",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 142.7,
+    "median": 3.0,
+    "pointsOver45": 5,
+    "pointsOver10": 15
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 151.0,
+    "pointsOver45": 26
+   }
+  },
+  {
+   "shape": "viseme_DD",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 111.2,
+    "median": 0.7,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 133.9,
+    "pointsOver45": 20
+   }
+  },
+  {
+   "shape": "viseme_kk",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 158.0,
+    "median": 2.6,
+    "pointsOver45": 5,
+    "pointsOver10": 9
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 167.0,
+    "pointsOver45": 26
+   }
+  },
+  {
+   "shape": "viseme_CH",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 49.2,
+    "median": 0.8,
+    "pointsOver45": 2,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 116.1,
+    "pointsOver45": 14
+   }
+  },
+  {
+   "shape": "viseme_SS",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 96.3,
+    "median": 1.6,
+    "pointsOver45": 5,
+    "pointsOver10": 9
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 176.6,
+    "pointsOver45": 33
+   }
+  },
+  {
+   "shape": "viseme_nn",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 102.1,
+    "median": 0.7,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 133.4,
+    "pointsOver45": 20
+   }
+  },
+  {
+   "shape": "viseme_RR",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 62.2,
+    "median": 1.3,
+    "pointsOver45": 2,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 102.2,
+    "pointsOver45": 18
+   }
+  },
+  {
+   "shape": "viseme_aa",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 18.2,
+    "median": 0.4,
+    "pointsOver45": 0,
+    "pointsOver10": 3
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 174.2,
+    "pointsOver45": 31
+   }
+  },
+  {
+   "shape": "viseme_E",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 158.2,
+    "median": 1.6,
+    "pointsOver45": 5,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 162.1,
+    "pointsOver45": 36
+   }
+  },
+  {
+   "shape": "viseme_I",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 111.7,
+    "median": 1.4,
+    "pointsOver45": 5,
+    "pointsOver10": 9
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 165.1,
+    "pointsOver45": 35
+   }
+  },
+  {
+   "shape": "viseme_O",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 91.4,
+    "median": 3.1,
+    "pointsOver45": 5,
+    "pointsOver10": 15
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 126.3,
+    "pointsOver45": 24
+   }
+  },
+  {
+   "shape": "viseme_U",
+   "namedPointsItMovesAtAll": 38,
+   "namedPointsWhosePlaceHasPartedAtWeight1": 0,
+   "turnAtTheSmallWeightDeg": {
+    "greatest": 54.7,
+    "median": 1.9,
+    "pointsOver45": 2,
+    "pointsOver10": 5
+   },
+   "turnAtWeight1Deg": {
+    "greatest": 153.2,
+    "pointsOver45": 24
+   }
+  }
+ ]
+}
