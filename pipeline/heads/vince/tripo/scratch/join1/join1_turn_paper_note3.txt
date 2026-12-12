@@ -1,0 +1,73 @@
+join1_turn_paper_note3.txt -- A THIRD DATED NOTE BESIDE join1_turn_paper.txt (the paper is not written again: the lead's B6939 (1);
+this note is asked by B6972 (1)). Clock read 5:50:17 AM MT, Dec 12, 2026, before writing. By /root/vince_head_second.
+
+THE PLAIN LINE: of the 84 reads of the two starts, row 665 holds on film at 4 (lengthened by 4 mm with lay up +3, front -3, with
+and without the ring at 0.60 mm, at both pairs), on rough at none, on both files at none.
+
+The two starts: rows_cut12.py (44 reads, print rows_cut12.print.txt) and rows_end.py (40 reads, print rows_end.print.txt), both on
+this branch, each with its words and forecast pushed before the tool existed (rows_cut12_words.txt, rows_cut12_words_amend1.txt)
+and the tool pushed before its run. By file; no make, no draw, no head file changed. Nothing here is called MET and nothing is
+called a cure. Every figure below is MEASURED from those two prints. "film / rough" is the order of every pair of figures, in mm.
+A = (s 4.00, g -0.75), B = (s 4.50, g -1.50). The outer end is cut 12 mm at every one of the 84 reads.
+
+WHAT IS NOT IN THESE SUMS (a miss of mine, said in Report 409): none of the six measures reads whether an inner end carried
+further in passes through teeth, tongue or the mouth's inside. "Hidden" below says only that triangles of the head lie between
+the end and the seat's eye. NOT SUMMED here. How any of it reads at the seat: UNKNOWN.
+
+THE STARTS: rows_cut12.py one start, 92.4 s against a bound of 135 s, peak 154 MB, root 2,188 MB at start and end; forecast W1
+to W9 HELD. rows_end.py one start, 87.1 s against 135 s, peak 153 MB, root 2,188 MB at start and end; forecast Y1 to Y6 HELD.
+The controls hold in both. The bound rule was used in neither.
+
+THE BASE (the outer end cut 12 mm alone): 719 holds / holds; 585 holds / holds (A +0.474 / -0.232; B +0.454 / -0.274); 596 red on
+film (A 3, B 5 show), holds on rough; 665 red / red (open from rise 0.6 / 0.2; 13 of 13 at 1.0); P2 holds on film, red on rough
+(A -0.007 / -0.782; B +0.096 / -0.710); row 540's twelve parts outside their give: 0 / 0.
+
+A. ROW 665 (the inner end hidden from the seat's eye at each of the 11 tenths of the laugh's rise, 0 of 13 places open at each).
+ - First start: red on both files at all 44. The read hiding the end longest there: lay up +3, front -3 (film opens from 0.9,
+   A 0,0,0,0,0,0,0,0,0,5,10; rough from 0.6).
+ - Second start, each alone: lengthened by 2, 4, 6 mm: opens from 0.7 / 0.3, 0.8 / 0.5, 0.8 / 0.6 (at 1.0: 13, 11, 8 of 13 on
+   film; 13 on rough). Drawn in by 2, 4 mm: the same open lists as lengthened by 2, 4. Ring 1.20, 0.60 mm: film from 0.7; rough
+   from 0.2 (A, 1.20) or 0.3.
+ - Second start, together: lengthened by 6 with ring 0.60: film opens only at 1.0 (10 of 13), rough from 0.7. Lengthened by 4
+   with lay up +3, front -3 (read 13), and that with ring 0.60 (read 15): on film 0 of 13 open at all 11 tenths at both pairs;
+   on rough open from 0.7 (read 13, A: 0,0,0,0,0,0,0,1,5,10,13) and from 0.8 (read 15).
+ - What is red at reads 13 and 15: on film 719, 585 (A +0.610, B +0.585), 596 (4 show), P2 (A +0.501, B +0.600) and two of row
+   540's parts (the scowl's and sideEye's lengths outside); on rough 719, 596 (4 show), 665 and one of row 540's parts (the
+   scowl's length). Rough's 585 and P2 hold there.
+
+B. ROW 596 ON FILM (0 teeth crossings showing).
+ - Holds at the inner end cut 4.5 mm at A only (B: 1 show), at 5.0 and 5.5 mm at both pairs, and where a pair of changes carries
+   the cut 5.0. What bounds it: row 719 (cut 4.5: film holds, scowl's upper lip A 2.64, B 2.86; rough red, 3.10, 3.25 against
+   3.00. Cut 5.0: red on both, film 3.08, 3.32; rough 3.53, 3.68) and row 665, which opens sooner (cut 4.5: film from 0.1,
+   rough from 0.0).
+ - At A with the cut 4.5, on film alone, rows 719, 585, 596, P2 and 540 hold and only 665 is red.
+ - Holds at none of the 40 reads of the second start. Rough's row 596 holds at the base and is red at every lengthening and
+   every drawing in (1 to 3 show).
+
+C. P2 ON ROUGH (window -0.3 to +0.5 mm).
+ - Holds at radius 2.50 alone (A -0.282, B -0.210; there film 585 is red, +0.974, +0.954); at lay up +2, front -2 (-0.292,
+   -0.217; film 585 red); at lay up +3, front -3 (-0.047, +0.029); at lay left +3, up +0.75 (-0.236, -0.149).
+ - At lay left +3, up +0.75 rows 585 and P2 hold on both files at both pairs (A 585 +0.500 / -0.147, P2 +0.348 / -0.236; B 585
+   +0.488 / -0.198, P2 +0.442 / -0.149), row 540 0 / 0. Film 585 at A prints +0.500, the window's end: a margin, not a plain
+   hold. Red there: 719 on both files (lower lip 3.03 to 4.16 against 3.00), film 596 (2 show), 665.
+ - With the inner end cut 5.0 as well: 585, P2, 596 and row 540's twelve parts hold on both files at both pairs; 719 red on both,
+   665 red and open from rise 0.0.
+
+D. A THINNER STICK ALONE. Radius 2.75: film 585 red (+0.724, +0.704), rough P2 red (-0.532, -0.460), 719 red on rough at B
+   (scowl's lower lip 2.92 against 2.75). Radius 2.50: rough P2 holds,
+   film 585 red; 719 red on rough at A (scowl's lower lip 2.57 against 2.50) and on both files at B. Rows 596 and 665 turn at
+   neither.
+
+E. TILT -6 AND -8 ALONE. The laugh's slope leaves its give (row 540's parts outside 2 / 2 and 3 / 3). At B rows 719 and 585 hold
+   together on both files; at A 719 is red.
+
+F. ROW 540. With the outer end cut 12 mm its twelve parts lie inside on both files at the base. Drawing in sends parts outside
+   (by 2: the scowl's length on both files; by 4: the scowl's and sideEye's lengths on film, the scowl's on rough). Lengthening
+   and the ring leave all twelve inside.
+
+G. ALL SIX TOGETHER. No read of the 84 has rows 719, 585, 596, 665, P2 and row 540's twelve parts holding together on both files
+   (W8 and Y5 HELD).
+
+NOT SUMMED: the steps between those read; a roll about the stick's own line; whether a lengthened or laid end passes through
+teeth, tongue or the mouth's inside. UNKNOWN: how any of it reads at the seat; which triangles hide the inner end.
+No stick is made, no head file is changed, nothing is placed, offered or laid.
