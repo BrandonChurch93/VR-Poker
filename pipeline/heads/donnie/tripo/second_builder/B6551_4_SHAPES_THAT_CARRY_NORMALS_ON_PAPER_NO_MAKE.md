@@ -1942,3 +1942,105 @@ rows-kept records, Sal's words' record, my z2's px record, the
   subtractions).
 - VK4: of those found in none, read by eye, none is a count
   that a record holds as another number.
+
+## The check of lines 1737 to 1931: the read (5:15 PM MT). VK3, VK4 held
+
+Tool 700532846 not changed; forecast at c9070e982 before the
+run; record b6437/b6600_check_of_the_4_papers_lines_1737_to_
+1931_against_the_records_they_name.json. Numbers read 130,
+found 107 (82.3 in 100), found in none 23. VK3 held. The 23 by
+eye: 2 are a commit's name; 5 are shares or tallies by a tool's
+line; 3 are the suite's 10,485,760 and a tool's subtraction
+from it; 2 are line numbers; 1 is the record's -7.19 written
+without its sign beside "behind"; 6 are the bound's arithmetic
+by a tool's line; 5 are z2's 48,388, 3,338 and 1,656 (48,388 is
+in trial_z2_written_film.json, found by rg; the other two are
+its subtraction and sum, checked at 4:49 PM). None is a count a
+record holds as another number. VK4 held.
+Forecasts in all: 203 cells, 58 not held, 2 not judged.
+
+## B6609 (5:11 PM MT): the lead's YES to ONE scratch film; the kit's words; FORECAST (5:15 PM MT)
+
+B6609 (3), the lead's words: "YES to the one scratch film head
+with normals on the laugh's 14 shapes inside the lips' box:
+forecast pushed first with the accessors' words summed, made
+once, weighed, read by file, no draw, one process, your disk
+floor kept. Stop and mail if it weighs over 10,000,000 B. It
+changes no head file of record and is offered to no one; say
+its hash and where it lies, for one draw by the second mouth's
+builder on the lead's word. Name in the paper what
+teeth_nodes.py does on such a file and whose tool it is; change
+no tool that is not yours."
+B6609 (2): the film's 10,000,000 B holds on the file the page
+loads, so on the fitted file too.
+
+### The rough's byte number: the kit's own words, by file (B6609 (2))
+
+Read now by rg in this tree (the kit is the planner's; kit/14-
+FACES.md first committed 2490a27e7, Dec 2). STATED by file:
+- kit/14-FACES.md line 30: "A head file over
+  `repo.hostedFileMaxMb`: first store the shapes sparsely, then
+  split the file, then use fewer points. Never fewer shapes."
+- kit/06-ASSETS.md line 71: "No shipped file over
+  `repo.hostedFileMaxMb` MB; split a large light map, model or
+  long sound to fit."
+- config/showcase.json line 13: "hostedFileMaxMb": 10.
+- tools/hostcheck.mjs line 53 reads it as bytes so: "f.bytes >
+  cfg.repo.hostedFileMaxMb * 1e6".
+So the kit gives ONE number for any shipped file and names no
+tier: 10 MB, read by its own check as 10,000,000 B. It gives no
+number for the rough head alone. The suite's 10,485,760 (head.
+test.mjs line 16) is the suite's. Rough 0ede6f9a weighs
+3,550,244 B; the copy of the join's fitted rough 6d6ee6fb
+3,489,212 B (wc -c now).
+
+### What teeth_nodes.py does on such a file, and whose tool it is (by file, not run)
+
+pipeline/mouth/teeth_nodes.py in the join's tree at 0743e0b4e
+(my copy, only read). Its line 40: assert all(set(t) ==
+{"POSITION"} for t in targets), "a head whose shapes carry more
+than POSITION is not handled". So on a head whose shapes carry
+a NORMAL it STOPS at that line and writes no file. STATED by
+file; not run on the scratch file. Whose: the join's mouth
+tools; its last commit there is 3022cca13 (Dec 7, "mouth:
+Donnie's second mouth for the join"), the second mouth's
+builder's work. It is not mine; I change no line of it. (My z2
+of Dec 9 went past it only by a copy changed in memory, teeth_
+nodes_carrying_normals.py, a trial alone.)
+
+### The scratch file: what is made, and the forecast
+
+Writer: shape_normal_rows_as_floats_for_named_shapes_inside_a_
+box.py, new, committed with this forecast before its one run.
+From film ecafd11e (NOT FITTED, not changed): the laugh's 14
+shapes; rows for skin points that rest in the lips' box (-45,
+-110, 45, -70 mm) and that the shape turns by over 5 degrees;
+sparse floats; every other shape points at one shared row of
+zeros. Out: /dev/shm/s1/donnie-head.film.b6609.scratch.glb. One
+process; / has 2,625 MB (floor 2,000). No fit, no teeth step,
+no draw.
+The accessors' words summed first (by a line of my own, from
+records): 9 of the 14 hold rows in the box (the rows-kept
+record's rowsByShape: jawOpen 733, the smile's pair 466 and
+485, the cheeks' 98 and 116, mouthLowerDown 270 and 293,
+mouthUpperUp 337 and 345; the brows' three and the blink's pair
+0). Rows 3,143 x 14 B = 44,002 B. Beyond the rows: z2's file
+cost 1,656 B for 3 accessors, 6 bufferViews, 67 NORMAL entries
+and the empty row; here 10 accessors and 20 bufferViews, 7
+more accessors at 152 characters and 14 more views at 52: 7 x
+(152 + 2 x 52) = 1,792; 1,656 + 1,792 = 3,448 B of words.
+Forecast:
+- SF1: 3,143 rows in 9 shapes; 5 of the 14 hold none in the box.
+- SF2: accessors added 10, bufferViews added 20.
+- SF3: bytes added 47,300 to 47,600 (the sum says 47,450); the
+  file weighs 9,957,076 to 9,957,376 B, under 10,000,000 B by
+  42,624 to 42,924.
+- SF4: read back: every accessor the file had reads the same;
+  points, rest normals and every shape's POSITION equal; every
+  NORMAL reads as written; 67 of 67 shapes carry a NORMAL.
+- SF5: his reader shape_normals.py on the scratch file at
+  F1.33's peak says in the lips' box 342 of 799 points over 10
+  degrees off (the sum's number), and over all the head 3,771
+  of 9,650 (4,144 less the box's 715 - 342).
+- SF6: my reader of kinds says 67 targets with a NORMAL, floats,
+  sparse, 3,144 rows in all (the empty row among them).

@@ -1,0 +1,129 @@
+{
+ "tool": "pipeline/heads/donnie/tripo/second_builder/numbers_of_a_papers_lines_sought_in_json_records.py",
+ "paper": "B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md",
+ "fromLine": 1737,
+ "toLine": 1931,
+ "records": 43,
+ "leaves": 1019,
+ "least": 100.0,
+ "numbersRead": 130,
+ "foundInARecord": 107,
+ "foundInNone": 23,
+ "notFound": [
+  {
+   "line": 1740,
+   "number": "700532846",
+   "text": "The tool of 700532846, not changed, on this paper's lines 1557"
+  },
+  {
+   "line": 1750,
+   "number": "700532846",
+   "text": "Tool 700532846 not changed; forecast at 9a4a174c7 before the"
+  },
+  {
+   "line": 1753,
+   "number": "94.3",
+   "text": "- numbers read 211, found in a record 199 (94.3 in 100), found"
+  },
+  {
+   "line": 1765,
+   "number": "196",
+   "text": "Forecasts in all: 196 cells, 56 not held, 2 not judged."
+  },
+  {
+   "line": 1778,
+   "number": "10,485,760",
+   "text": "1024\" (10,485,760; STATED by file, read now by rg)."
+  },
+  {
+   "line": 1780,
+   "number": "6,935,516",
+   "text": "0ede6f9a 3,550,244 B (6,449,756 B under 10,000,000; 6,935,516"
+  },
+  {
+   "line": 1781,
+   "number": "10,485,760",
+   "text": "B under 10,485,760). MEASURED by file; NOT FITTED."
+  },
+  {
+   "line": 1784,
+   "number": "5451",
+   "text": "2da45963 weighs 7,733,064 B, NOT_MET.md 5451)."
+  },
+  {
+   "line": 1851,
+   "number": "74.4",
+   "text": "y; 421 (74.4 in 100) stand over 5 mm behind the foremost one;"
+  },
+  {
+   "line": 1853,
+   "number": "7.19",
+   "text": "it, 1 within 1 mm, none before it; the middle one 7.19 mm"
+  },
+  {
+   "line": 1879,
+   "number": "201",
+   "text": "Forecasts in all: 201 cells, 58 not held, 2 not judged."
+  },
+  {
+   "line": 1888,
+   "number": "46,222",
+   "text": "- the spare after the rows alone: 90,224 - 44,002 = 46,222 B."
+  },
+  {
+   "line": 1893,
+   "number": "20,612",
+   "text": "one sparse: 20,612 characters; 46,222 - 20,612 = 25,610 B"
+  },
+  {
+   "line": 1893,
+   "number": "46,222",
+   "text": "one sparse: 20,612 characters; 46,222 - 20,612 = 25,610 B"
+  },
+  {
+   "line": 1893,
+   "number": "20,612",
+   "text": "one sparse: 20,612 characters; 46,222 - 20,612 = 25,610 B"
+  },
+  {
+   "line": 1893,
+   "number": "25,610",
+   "text": "one sparse: 20,612 characters; 46,222 - 20,612 = 25,610 B"
+  },
+  {
+   "line": 1896,
+   "number": "48,388",
+   "text": "line 215): +48,388 B for 3,338 rows; 48,388 - 3,338 x 14 ="
+  },
+  {
+   "line": 1896,
+   "number": "3,338",
+   "text": "line 215): +48,388 B for 3,338 rows; 48,388 - 3,338 x 14 ="
+  },
+  {
+   "line": 1896,
+   "number": "48,388",
+   "text": "line 215): +48,388 B for 3,338 rows; 48,388 - 3,338 x 14 ="
+  },
+  {
+   "line": 1896,
+   "number": "3,338",
+   "text": "line 215): +48,388 B for 3,338 rows; 48,388 - 3,338 x 14 ="
+  },
+  {
+   "line": 1897,
+   "number": "1,656",
+   "text": "1,656 B beyond the rows for the whole draw."
+  },
+  {
+   "line": 1898,
+   "number": "46,222",
+   "text": "So by these two records the words are far under the 46,222 B"
+  },
+  {
+   "line": 1929,
+   "number": "226",
+   "text": "226). Mailed now, sooner than the 25 minutes, as a correction"
+  }
+ ]
+}
