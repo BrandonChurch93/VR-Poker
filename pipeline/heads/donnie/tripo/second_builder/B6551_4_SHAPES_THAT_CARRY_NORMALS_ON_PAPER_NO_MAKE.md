@@ -13838,3 +13838,13 @@ my own records; no start; no cell is counted.
   join's test reads way (a)'s whole face, positions only.
 Nothing here is asked for: no start, no make, no pick.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 9:39 AM MT Dec 12: added to item 234, the two of the 110 that are Donnie's
+
+- (5) OF THE 110, 2 are Donnie's by name:
+  faces.donnie-m74-eye-aim.test.ts holds only `normalized`
+  (an accessor's flag, lines 49, 52);
+  scene.donnie.body.test.ts lines 108, 109 read a
+  primitive's own NORMAL at rest, no shape's. The other 108
+  stay NOT READ one by one.
+- Tally: 816 cells, 185 not held, 5 not judged.

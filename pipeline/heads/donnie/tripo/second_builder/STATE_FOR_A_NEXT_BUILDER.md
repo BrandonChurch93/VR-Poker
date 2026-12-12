@@ -3812,3 +3812,6 @@ my own words of the mails; not copied here.)
   frames only; (d) elsewhere the mouth is the file's.
 - No start run; none granted. Free on / 2953 MB. Next item 236;
   next read OS. Mail due 9:50 AM.
+- Added to item 234 at 9:39 AM: of the 110, the 2 that are
+  Donnie's by name read no shape's normal (`normalized`, a
+  flag; a primitive's own NORMAL at rest). 108 NOT READ.

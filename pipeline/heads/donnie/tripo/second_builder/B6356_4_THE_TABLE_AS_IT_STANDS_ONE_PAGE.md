@@ -5297,6 +5297,14 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   WHERE, not of why. No cause supposed. Nothing MET; no set
   picked or offered.
 - Tally: 816 cells, 185 not held, 5 not judged.
+  Added to item 234 at 9:39 AM MT Dec 12:
+  - (5) OF THE 110, 2 are Donnie's by name:
+    faces.donnie-m74-eye-aim.test.ts holds only `normalized`
+    (an accessor's flag, lines 49, 52);
+    scene.donnie.body.test.ts lines 108, 109 read a
+    primitive's own NORMAL at rest, no shape's. The other 108
+    stay NOT READ one by one.
+- Tally: 816 cells, 185 not held, 5 not judged.
 235. Added 9:37 AM MT Dec 12: B7063 (4), on paper, not granted.
   B7063 (4), ON PAPER, NOT GRANTED, four lines. BY FILE and by
   my own records; no start; no cell is counted.
