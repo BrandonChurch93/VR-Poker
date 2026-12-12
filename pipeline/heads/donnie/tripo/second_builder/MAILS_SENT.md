@@ -939,3 +939,19 @@ Why: NOT READ as a cause; 222, 224 say where. Nothing MET.
 Next: forecast, one start: sound, cue by shapes standing. Mail 9:14 AM.
 
 SENT 8:48 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 8:52 AM MT Dec 12 (146 words)
+
+Clock 8:52 AM MT. Disk / 2962 MB. Tip 70c962480. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 184 of 803 forecasts fallen, 5 not judged. New: OP4, OP6.
+Item 225, one start: sound, cue frames by which shapes of the join's face stand; rows fitted to it, NOT FITTED; files b6437/b6945_*_by_which_shapes_*.
+mouthLowerDown, mouthUpperUp stand in none of the 2,551 frames.
+Film mean off scaled, by size, evenly:
+brows, squint, smile, jawOpen (909 frames): 3.782, 4.323, 3.907.
+Same without jawOpen (844): 2.956, 4.107, 3.688.
+No face shape (603): 4.286 each.
+jawOpen alone (54): 2.042, 2.161, 2.19.
+Of the sum over scaled by size, 66 in 100 lies in the 844; rough 70.
+Guard: none differs. None picked.
+Why: NOT READ as a cause; a reading of where. Nothing MET.
+Next: forecast, one start: lines' frames by the same classes. Mail 9:25 AM.
