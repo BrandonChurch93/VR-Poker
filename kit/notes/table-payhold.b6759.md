@@ -1397,3 +1397,25 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   stack looks so.
 - Beside it, by file: two rows of the men's builder read `drawnOnMove` for a push's stacks
   (tests/men.moneyhand line 173, tests/men.reach.helpers line 359); they are his rows and his to run.
+
+## 35. B6917 (3:07 AM, Dec 12): a stack's drawn place on 37c5b713
+### 35.1 (1): FORECAST, pushed with the changed probe before the start
+- The probe: kit/notes/b6759/zz_drawnread.test.ts.txt, my zz_wristread with 10 lines more (an import of
+  `drawnOnMove`, a map of each stack's last drawn place, and a line "ZZD" a stamped stack a tick: its part of
+  the move, hidden or not, the drawn place, its step from the tick before, its distance to the drawn wrist
+  (bone hand_R), to its world place and to where it lay). Untracked in tests/ for the start, taken out after.
+  No line of src, no test of record. Runner kit/notes/b6759/f.sh.txt.
+- The start: on 37c5b7135897a51398f4d6672874de3ca6be3b16, seed 1987, Donnie, ticks 38,860 to 38,980 (his call
+  beside his top-up, the game's tick 38,868; 4 stacks stamped first 38,900; the giver's touch MEASURED 38,928).
+  One process. Forecast exit 0, 54 s, bound 68 s (9 in 10). Root 0 MB.
+- Forecast of the reading:
+  (a) the first tick a stack's drawn place is off where it lay: 38,929 to 38,932, the first step of his hold
+      after the touch 38,928 (7 in 10). My sum in 34.4 said "38,928"; by the words over `onMoveOf` its first
+      step away is after the named tick, so I set the sum right here, before the start.
+  (b) the largest drawn step of a stack in the span: at or under 60 mm (6 in 10).
+  (d) no stack hidden on a tick of the span (6 in 10).
+  The lines "ZZW" the same as in my print of this span on 37c5b713 of 2:27 AM, to the letter (9 in 10).
+- NOT forecast (I do not know): (c) the least distance from the drawn wrist to a stack while it rides; (e) the
+  tick the drawn place and the world place are one again; how many ticks a stack rides.
+- If (b) reads over 60 mm, or a stack is hidden, or (a) falls: said first with its number; no cause beyond the
+  print; the two other reads of (2) do not start, and I mail. Nothing is called MET by any of it.
