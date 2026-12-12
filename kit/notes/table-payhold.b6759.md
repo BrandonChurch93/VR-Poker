@@ -2160,3 +2160,24 @@ the built table's skins; (q) the same start on a night where Donnie's top up pla
 one by file.
 
 - Set right in 39.5 (i): the lines of draw.ts where the built file is laid are 1185 to 1186; I first wrote 1188 to 1189 from a count by eye.
+
+### 39.6 BY FILE: can a night be named where Donnie's top up plays to its end? (no start)
+- src/game/game.ts lines 1201 to 1209 on 0743e0b4: a man tops up only inside `pay`, in a loop before the
+  payment that needed it; "man_tops_up" is sent, then that payment, on the same step of the game. It is the
+  one place in src/game that sends it.
+- src/scenes/sal/puppet/system.ts lines 734 to 739: two orders of the game on one step are done one after the
+  other and the run is squeezed, each by its share, to the seconds of the last
+  (src/scenes/sal/puppet/actions.ts, `runMostSeconds`). "top up" and "ante", "call", "push a bet" have the
+  same seconds (actions.ts lines 380, 381, 386: low(P.manMove) * 0.9), "raise" 0.95; so the top up's share in
+  a run of two is one half, or 0.95 / 1.85 before a raise.
+- The print holds that: his top up runs 24 ticks, 38,868 to 38,891, clip steps 0 to 5 (4 ticks a step:
+  tickHz 60, puppetStepHz 15, config/showcase.json lines 640 and 642), and the call cuts it at 38,892.
+- So BY SUM: at its own length, twice that, the top up would be 48 ticks, steps 0 to 11 of the clip's 21; in
+  a run with its payment it is steps 0 to 5 or 6. By the files it is never ordered alone. I can name no night
+  by file on which steps 10 and 11 are drawn, and by these lines there is none while the payment follows on
+  the same step. Not proven by a run: a run of three or more, or an order that waits in his queue, is NOT READ.
+- So the wrist between the built table's skins on steps 10 and 11 (39.5 (ii)) stands as a thing of the clip's
+  file, found by sum, with no drawn case named. What IS drawn is steps 1 to 5: the hand down past the rim.
+- NOT DONE: Vince's top-up clip by the same sum (src/scenes/vince/built/arms.json, 26 steps, its chain begins
+  at the hips; to lay his wrist in the world I need his seat's place and turn, which I hold in no print);
+  Sal has no arms.json (his puppet is made of keys, not of a body's clip).
