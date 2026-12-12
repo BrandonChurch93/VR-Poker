@@ -1,0 +1,207 @@
+import { dirname, join } from "node:path";
+import { fileURLToPath } from "node:url";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { clockNumbers, config } from "../src/core/config";
+import { markStandIn } from "../src/core/parts";
+import { createRandom } from "../src/core/random";
+import type { Ctx, FrameInfo, Stage, World } from "../src/core/world";
+import { builtDonnie, builtDonnieState } from "../src/scenes/donnie/built";
+import { joinDonnie } from "../src/scenes/donnie/built/man";
+import { DONNIE } from "../src/scenes/donnie/character";
+import { builtSal, builtState as builtSalState } from "../src/scenes/sal/built";
+import { joinFromDisk as joinSalFromDisk, parseGlb } from "../src/scenes/sal/built/testing";
+import { SAL } from "../src/scenes/sal/character";
+import { system as tableSystem } from "../src/scenes/table";
+import { FACE_AWAY_DEGREES, FACE_BACK_DEGREES, SEAT_HEAD_PLACES, faceToSeat } from "../src/scenes/men/holds";
+import { readTheList } from "../src/sound/testing/listread";
+import { FAN_WAY_TICKS, SHOW_TURN_TICKS, rowCardPose, showTurnPose, wayFromOf, wayShareOf } from "../src/scenes/table/cards";
+import { kindOf, qTurn } from "../src/scenes/table/kinds";
+import { eyesOf } from "../src/scenes/table/layout";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { builtState as builtVinceState, builtVince } from "../src/scenes/vince/built";
+import { joinVince } from "../src/scenes/vince/built/man";
+import { VINCE } from "../src/scenes/vince/character";
+
+const repo = join(dirname(fileURLToPath(import.meta.url)), "..");
+const bodyFile = (man: string): string => join(repo, "public", "assets", "men", `${man}-body.rough.glb`);
+const MEN = ["Sal", "Vince", "Donnie"] as const;
+type Man = (typeof MEN)[number];
+const SEED = 2;
+/** B528: no thing goes further than this in a tick, metres. */
+const STEP_MOST_M = 0.06;
+/**
+ * A card's way between row and hand takes no step of its own on a tick his hold goes further than this,
+ * metres (cards.ts, `stepFanWays`: the way stands on the tick his body steps). MEASURED Dec 5, 2026, the
+ * list-read night of seed 2: 9,198 ticks of a card on such a way, the way stood on 2,475, and on the ticks
+ * it went on his hold went 0.0 mm at the most.
+ */
+const HOLD_STILL_M = 0.005;
+/** No step of the table's own is this long, metres (the lead's bar for the largest step of all is 0.1: B785, 4). */
+const TABLE_LARGEST_UNDER_M = 0.08;
+/**
+ * What is asked (the lead's B832 (3), Dec 5, 2026): 0 steps over 60 mm. It stood at 1 as a holding line for
+ * Sal's 60.2 mm at tick 46164 (card.51, "dealer draws") until the cards on their way down kept their place in
+ * the fan they were laid from; MEASURED after that: 0, the largest 57.6 mm.
+ */
+const TABLE_OVER_MOST = 0;
+/** The lead's B1037 (2), Dec 5, 2026: no card on a way to or from a man's hand turns more than this in one tick, degrees. */
+const TURN_MOST_DEGREES = 30;
+/** A card that stands has its middle this near the man's left hold, at the most (tests/join.oneglass.walk.ts). */
+const IN_HAND_M = 0.15;
+/** The same for a card on its way between row and hand (the lead's B1066 (2): a changed claim, see the head of this file). */
+const ON_WAY_M = 0.25;
+/** The men whose turn on a way is held: every man since the show's commit (see the head of this file). */
+const TURN_HELD: readonly Man[] = MEN;
+/** Steps of a card that left a hand on a path, read in the night at the least, by man (MEASURED seed 2: 873, 818, 738). */
+const RIDE_STEPS_LEAST = 300;
+
+/** The three built men and the table of the rough tier, built into one root as the page builds them. */
+const sceneOf = async () => {
+  const ctx: Ctx = { config, random: createRandom(config.seed), clock: clockNumbers() };
+  const root = new THREE.Group();
+  const stage = { root, scene: new THREE.Scene(), camera: new THREE.PerspectiveCamera(50, 1, 0.05, 30), tier: "rough", standIn: (id: string, o: THREE.Object3D) => markStandIn(id, o) } as Stage;
+  stage.scene.add(root);
+  const noStandIn = (): never => {
+    throw new Error("a stand-in was asked for: the built files did not load");
+  };
+  const sal = await builtSal({ standIn: noStandIn, load: () => joinSalFromDisk("rough") })(SAL, stage, ctx);
+  const vince = await builtVince({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("vince"));
+      return joinVince({ config, body: body.scene, animations: body.animations, tier: "rough" });
+    },
+  })(VINCE, stage, ctx);
+  const donnie = await builtDonnie({
+    standIn: noStandIn,
+    load: async () => {
+      const body = await parseGlb(bodyFile("donnie"));
+      return joinDonnie({ config, body: body.scene, animations: body.animations });
+    },
+  })(DONNIE, stage, ctx);
+  expect([builtSalState().drawn, builtVinceState().drawn, builtDonnieState().drawn], "the three men are built").toEqual(["built", "built", "built"]);
+  await tableSystem.build!(stage, ctx);
+  let every: THREE.InstancedMesh | null = null;
+  root.traverse((o) => {
+    if ((o as THREE.InstancedMesh).isInstancedMesh && o.name === "every card") every = o as THREE.InstancedMesh;
+  });
+  expect(every, "the table's one mesh of cards").not.toBeNull();
+  const cards = every! as THREE.InstancedMesh;
+  return {
+    cards,
+    draw(world: World, seed: number) {
+      const f: FrameInfo = { tick: world.tick, shutter: 0, next: null, frame: 0, seed, tier: "rough", diagnostic: "none", captions: false };
+      sal.draw(world, f);
+      vince.draw(world, f);
+      donnie.draw(world, f);
+      tableSystem.draw!(world, f);
+    },
+    dispose() {
+      sal.dispose?.();
+      vince.dispose?.();
+      donnie.dispose?.();
+    },
+  };
+};
+import { fanUpOf, spotOf } from "../src/scenes/table/cards";
+
+// PROBE, never committed (taken out again): THROUGH THE DRAWER (the lead's B6840 (2)). The night of ZZ_SEED
+// stepped with nothing drawn to 64 ticks before ZZ_AT, then the whole scene drawn at every tick to ZZ_LAST + 2.
+// On every tick from ZZ_AT - 2: Sal's left hold as drawn, and the DRAWN PLACE of every card of his that asks for
+// the hold of ZZ_AT on any tick, read from the cards' one mesh (as tests/table.cutalone reads it), set against his
+// left hold AS DRAWN on ZZ_AT; and the card's step from the tick before. It names no sliceThen: the same file
+// runs on the top and on the trial, and the two prints are set beside each other.
+describe("zz card then", () => {
+  it("a card's drawn place through a hold of a tick gone by", async () => {
+    const read = await readTheList();
+    const SEEDN = Number(process.env.ZZ_SEED ?? 2);
+    const at = Number(process.env.ZZ_AT ?? 53836);
+    const last = Number(process.env.ZZ_LAST ?? 53848);
+    const scene = await sceneOf();
+    try {
+      type Body = { body: { holds: { L: THREE.Object3D } } };
+      const sal = builtSalState().man as unknown as Body;
+      const v = new THREE.Vector3();
+      const holdL = (): [number, number, number] => {
+        const o = sal.body.holds.L;
+        o.updateWorldMatrix(true, false);
+        o.getWorldPosition(v);
+        return [v.x * 1000, v.y * 1000, v.z * 1000];
+      };
+      const night = startNight({ preset: "night.first", seed: SEEDN, mode: "capture", autoplay: true });
+      const world = night.engine.world;
+      const asking = (T: number): string[] => {
+        const ids: string[] = [];
+        for (const t of world.things.list) {
+          if (!t || t.kind !== "card" || t.where === "away") continue;
+          const from = wayFromOf(t);
+          if (from && from.seat === "Sal" && from.at === at && from.at < T && !drawnOnMove(world, t, T)?.hidden) ids.push(t.id);
+          else if (t.data?.seat === "Sal" && spotOf(t) === "row" && !t.data.path && t.heldBy === null) {
+            const up = fanUpOf(t);
+            if (up > 0 && up < 1 && typeof t.data.fanI === "number" && typeof t.data.fanN === "number" && t.data.fanN >= 1 && t.data.fanAt === at && at < T) ids.push(t.id);
+          }
+        }
+        return ids;
+      };
+      const places = (): Map<string, [number, number, number]> => {
+        const o = new Map<string, [number, number, number]>();
+        const rows = scene.cards.userData.rows as string[];
+        const m = new THREE.Matrix4();
+        scene.cards.updateWorldMatrix(true, false);
+        for (let r = 0; r < scene.cards.count; r++) {
+          scene.cards.getMatrixAt(r, m);
+          v.set(m.elements[12]!, m.elements[13]!, m.elements[14]!).applyMatrix4(scene.cards.matrixWorld);
+          o.set(rows[r]!, [v.x * 1000, v.y * 1000, v.z * 1000]);
+        }
+        return o;
+      };
+      const far = (p: readonly number[], q: readonly number[]) => Math.hypot(p[0]! - q[0]!, p[1]! - q[1]!, p[2]! - q[2]!);
+      while (world.tick < at - 64) night.engine.step(1);
+      type Row = { T: number; hold: [number, number, number]; cards: Map<string, [number, number, number]>; asked: Set<string>; doing: string; look: string };
+      const kept: Row[] = [];
+      const ids = new Set<string>();
+      let was: [number, number, number] | null = null;
+      while (world.tick < last + 2) {
+        night.engine.step(1);
+        const T = world.tick;
+        scene.draw(world, SEEDN);
+        if (T === at) was = holdL();
+        if (T < at - 2) continue;
+        const a = new Set(asking(T));
+        for (const id of a) ids.add(id);
+        const s = (world.men as unknown as Record<string, { action: string; variant: number; actionSince: number; lookAt: unknown; lookSince: number }>).Sal!;
+        kept.push({ T, hold: holdL(), cards: places(), asked: a, doing: `${s.action}.${s.variant} since ${s.actionSince}`, look: `${String(s.lookAt)} since ${s.lookSince}` });
+      }
+      const f = (n: number) => n.toFixed(3);
+      const lines: string[] = [];
+      lines.push(`ZZC HEAD seed ${SEEDN}, ${read.timed}, the hold of ${at} asked to ${last}; drawn from tick ${at - 63} to ${last + 2}; mm; Sal's left hold as drawn on ${at}: ${was!.map(f).join(" ")}; cards that ask for it: ${[...ids].sort().join(" ")}`);
+      const most = new Map<string, { step: number; at: number }>();
+      let before: Row | null = null;
+      for (const r of kept) {
+        lines.push(`ZZC T ${r.T} hold ${r.hold.map(f).join(" ")} fromHoldAt ${f(far(r.hold, was!))} step ${before ? f(far(r.hold, before.hold)) : "none"} doing ${r.doing} look ${r.look}`);
+        for (const id of [...ids].sort()) {
+          const p = r.cards.get(id);
+          if (!p) {
+            lines.push(`ZZC C ${r.T} ${id} not drawn`);
+            continue;
+          }
+          const b = before?.cards.get(id);
+          const st = b ? far(p, b) : null;
+          lines.push(`ZZC C ${r.T} ${id} ${p.map(f).join(" ")} toHoldAt ${f(far(p, was!))} step ${st === null ? "none" : f(st)} asked ${r.asked.has(id) ? 1 : 0}`);
+          if (st !== null && r.T > at && r.T <= last + 2) {
+            const m = most.get(id);
+            if (!m || st > m.step) most.set(id, { step: st, at: r.T });
+          }
+        }
+        before = r;
+      }
+      for (const id of [...ids].sort()) lines.push(`ZZC MOST ${id}: largest step from tick ${at + 1} to ${last + 2}: ${f(most.get(id)?.step ?? 0)} mm at tick ${most.get(id)?.at ?? 0}`);
+      for (const l of lines) console.log(l);
+      (await import("node:fs")).writeFileSync(process.env.ZZ_OUT ?? "/tmp/zz_cardthen.txt", lines.join("\n") + "\n");
+    } finally {
+      scene.dispose();
+    }
+  }, 120000);
+});

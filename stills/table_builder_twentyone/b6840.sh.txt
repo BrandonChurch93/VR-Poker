@@ -1,0 +1,71 @@
+#!/bin/bash
+# /tmp/b6840.sh one | two      The lead's B6840. One process at a time, nothing beside one; git only between runs.
+#  one: (1a) the row's top form, a probe, on 0743e0b4; (1b) the typecheck on cc4f98b7 with the row's file laid
+#       in; the row committed on cc4f98b7 and pushed to twentyone/scratch-w-b6760-on-0743 ONLY IF (1b) exits 0;
+#       (1c) the row on that commit.
+#  two: the probe zz_cardthen on the row's commit (the trial) and on 0743e0b4 (the top), the hold of 56479 of
+#       seed 1987 first, then the hold of 53836 of seed 2.
+# No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
+# at its bound (1.25 times the forecast seconds, to the second below); a run cut is NOT REPORTED, not run again.
+cd /home/user/workspace/VR-Poker || exit 9
+TOP=0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; TRIAL=cc4f98b737d8996b080ffc5bff54e4b0f813a65c; BR=twentyone/scratch-w-b6760-on-0743
+export GIT_AUTHOR_NAME="Brandon Church" GIT_COMMITTER_NAME="Brandon Church" GIT_AUTHOR_EMAIL="200545962+BrandonChurch93@users.noreply.github.com" GIT_COMMITTER_EMAIL="200545962+BrandonChurch93@users.noreply.github.com"
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST WHY="" PID X A E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(dk) MB free on /"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-90) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Tests ' $RAW | sed 's/^ *//')"
+  return $X
+}
+probe() { # <tag> <probe> <raw> <limit> [VAR=value ...]
+  local TAG=$1 Q=$2 RAW=$3 LIMIT=$4; shift 4
+  cp /home/user/probes/$Q.test.ts tests/$Q.test.ts
+  bounded "$TAG" $RAW $LIMIT "$@" NO_COLOR=1 npx vitest run --project unit tests/$Q.test.ts; local X=$?
+  rm -f tests/$Q.test.ts
+  echo "PROBE /home/user/probes/$Q.test.ts sha256 $(sha256sum /home/user/probes/$Q.test.ts | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $RAW
+  return $X
+}
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+if [ "$1" = one ]; then
+  git checkout -q --detach $TOP || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+  probe "1a the row's top form on 0743e0b4" zz_thenholdtop $P/b6840.1a.thenholdtop.0743e0b4.raw.txt 25
+  git checkout -q --detach $TRIAL || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+  cp /home/user/rows/table.thenhold.test.ts tests/table.thenhold.test.ts
+  bounded "1b the typecheck, the row laid in on cc4f98b7" $P/b6840.1b.typecheck.raw.txt 8 npm run typecheck; X=$?
+  if [ $X != 0 ]; then rm -f tests/table.thenhold.test.ts; git checkout -q twentyone/local-fan-fourth; echo "THE ROW IS NOT COMMITTED (the typecheck did not exit 0). HOME $(git rev-parse HEAD), changes $(git status --short | wc -l)"; echo ALL DONE; exit 1; fi
+  AP="$(git status --short references/approved | wc -l) lines, $(cd references/approved && sha256sum -c MANIFEST.sha256 | grep -c OK) OK"
+  REM=$(git ls-remote origin refs/heads/$BR | cut -f1)
+  if [ "$AP" != "0 lines, 15 OK" ] || [ "$REM" != "$TRIAL" ]; then rm -f tests/table.thenhold.test.ts; git checkout -q twentyone/local-fan-fourth; echo "THE ROW IS NOT COMMITTED: approved $AP; the branch's tip $REM"; echo ALL DONE; exit 1; fi
+  git add tests/table.thenhold.test.ts && git commit -q -F /tmp/b6840.msg && R=$(git rev-parse HEAD) && git push -q origin $R:refs/heads/$BR && echo "COMMIT $R on $TRIAL, pushed to $BR at $(now); approved $AP; $(git show --numstat --format= $R | tr '\t' ' ')"
+  echo $R > /tmp/b6840.R
+  bounded "1c the row on its commit" $P/b6840.1c.thenhold.$(echo $R | cut -c1-8).raw.txt 25 NO_COLOR=1 npx vitest run --project unit tests/table.thenhold.test.ts
+else
+  R=$(cat /tmp/b6840.R); S=$(echo $R | cut -c1-8)
+  git checkout -q --detach $R || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+  probe "2a card, 56479 of seed 1987, the trial" zz_cardthen $P/b6840.2a.cardthen.seed1987.56479.$S.raw.txt 25 ZZ_SEED=1987 ZZ_AT=56479 ZZ_LAST=56492 ZZ_OUT=$P/b6840.2a.cardthen.seed1987.56479.$S.out.txt
+  probe "2b card, 53836 of seed 2, the trial" zz_cardthen $P/b6840.2b.cardthen.seed2.53836.$S.raw.txt 25 ZZ_SEED=2 ZZ_AT=53836 ZZ_LAST=53848 ZZ_OUT=$P/b6840.2b.cardthen.seed2.53836.$S.out.txt
+  git checkout -q --detach $TOP || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+  probe "2c card, 56479 of seed 1987, the top" zz_cardthen $P/b6840.2c.cardthen.seed1987.56479.0743e0b4.raw.txt 25 ZZ_SEED=1987 ZZ_AT=56479 ZZ_LAST=56492 ZZ_OUT=$P/b6840.2c.cardthen.seed1987.56479.0743e0b4.out.txt
+  probe "2d card, 53836 of seed 2, the top" zz_cardthen $P/b6840.2d.cardthen.seed2.53836.0743e0b4.raw.txt 25 ZZ_SEED=2 ZZ_AT=53836 ZZ_LAST=53848 ZZ_OUT=$P/b6840.2d.cardthen.seed2.53836.0743e0b4.out.txt
+fi
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)"
+echo ALL DONE

@@ -1,0 +1,92 @@
+B6840 (1) AND (2): WORDS AND FORECAST, PUSHED BEFORE A RUN.
+Written 11:43:32 PM MT, Dec 11 2026, by the table's second builder. MINE, NOT
+CAST by the first table. Headset: UNKNOWN against every second and mm.
+Nothing is offered or laid; no test of record is written or changed.
+
+THE RUNNER (beside this paper, b6840.sh.txt): /tmp/b6840.sh one, then
+/tmp/b6840.sh two. One process at a time, nothing beside one; git only
+between two runs. Not started under 1,640 MB on the available column
+or under 2,000 MB free on /; stopped under 1,600 MB available and at
+its bound: 1.25 times the forecast seconds, to the second below. A
+run cut is NOT REPORTED, is not run again, and I mail.
+
+(1) FORM A AS A SCRATCH ROW
+ The row: tests/table.thenhold.test.ts (beside this paper as
+ b6840.table.thenhold.test.ts.txt; sha256 875c16fd...), 210 lines, one
+ row, the head of tests/table.cutalone.test.ts copied whole. The night
+ of seed 2, rough, stepped undrawn to 64 ticks before each hold's tick
+ and then drawn at every tick. At Sal's holds of 53836 (to 53848) and
+ 57225 (to 57237): on every tick a card of his asks for the hold he is
+ posed for the hold's tick by sliceThen through his built body's
+ drawAt; his left hold against his left hold as drawn on the hold's
+ tick. Held: each hold asked on 12 ticks; the farthest apart at most
+ 0.01 mm.
+ Its top form (b6840.zz_thenholdtop.test.ts.txt; sha256 9d4d1caf...):
+ the same file with the import of sliceThen out and the top's own
+ lines of holdLThen in (16 lines of diff). A probe, untracked, taken
+ out again.
+ 1a  the top form on 0743e0b4:
+       NO_COLOR=1 npx vitest run --project unit
+         tests/zz_thenholdtop.test.ts
+     Forecast 20 s, bound 25 s; least available 6,500 MB.
+     Will read: RED, exit 1, 1 failed of 1. Asked on 12 and 12 ticks;
+     the hold of 53836 4.936 mm (tick 53848), over on 1 tick; the hold
+     of 57225 3.088 mm (tick 57228), over on 10 ticks. It falls on the
+     first bar, the hold of 53836. WEAK in the last digit: here the
+     night is drawn from 64 ticks before, not whole as in runs 1 to 4.
+ 1b  the typecheck on cc4f98b7 with the row's file laid in, before
+     the commit:   npm run typecheck
+     Forecast 7 s, bound 8 s. Will read: exit 0. WEAK: nothing has
+     typechecked this file yet. If it does not exit 0 the row is NOT
+     committed and I mail.
+     Then the commit, on cc4f98b7, that one file added, pushed at once
+     to twentyone/scratch-w-b6760-on-0743 (a fast-forward; no force).
+ 1c  the row on its commit:
+       NO_COLOR=1 npx vitest run --project unit
+         tests/table.thenhold.test.ts
+     Forecast 20 s, bound 25 s; least available 6,500 MB.
+     Will read: GREEN, 1 of 1. Asked on 12 and 12 ticks; 0.000 mm at
+     both holds, over on 0 ticks.
+ The seconds are from tests/table.cutalone (26.52 s by vitest for two
+ nights stepped to tick 50964 and 195 draws); here one night to 57237.
+
+(2) THE PROBE THROUGH THE DRAWER
+ The probe: zz_cardthen (b6840.zz_cardthen.test.ts.txt; sha256
+ b7cb98ae...), untracked, taken out again. It names no sliceThen, so
+ the SAME file runs on the top and on the trial. The night stepped
+ undrawn to 64 ticks before the hold's tick, then the whole scene
+ drawn at every tick to 2 ticks past the last tick asked. On every
+ tick from 2 before the hold's tick: Sal's left hold as drawn; and for
+ every card of his that asks for the hold on any tick, its DRAWN
+ PLACE read from the cards' one mesh (as tests/table.cutalone reads
+ it), its distance from Sal's left hold AS DRAWN on the hold's tick,
+ and its step from the tick before. The two trees' prints are then
+ set beside each other, card by card and tick by tick.
+   ZZ_SEED=<n> ZZ_AT=<hold> ZZ_LAST=<last> ZZ_OUT=<out> NO_COLOR=1
+     npx vitest run --project unit tests/zz_cardthen.test.ts
+ 2a  the trial (the row's commit: cc4f98b7 and the one test file
+     more; no file of src differs), seed 1987, the hold of 56479
+     (to 56492)
+ 2b  the trial, seed 2, the hold of 53836 (to 53848)
+ 2c  the top 0743e0b4, seed 1987, the hold of 56479
+ 2d  the top 0743e0b4, seed 2, the hold of 53836
+ Forecast 20 s each, bound 25 s each; least available 6,500 MB.
+ Will read:
+  a. The same 5 cards on both trees: card.1 card.2 card.9 card.35
+     card.49 at 56479; card.0 card.4 card.8 card.12 card.48 at 53836.
+  b. Sal's left hold as drawn on the hold's tick, and on every tick
+     printed, the same on both trees to 0.001 mm (the trial moves no
+     tick of the game and no draw of a man).
+  c. WHAT A CARD DOES IS UNKNOWN; that is what is asked. My guess,
+     weak: a card's drawn place on the top stands off its place on
+     the trial on the ticks where the hold's pose is off, and by no
+     more than the hold is off: at most 16.780 mm on up to 12 ticks at
+     56479, at most 4.936 mm on 1 tick at 53836; less where the card
+     is nearer its row than his hand. On every other tick 0.000 mm.
+  d. A card's largest step through the hold: on the trial not larger
+     than on the top. Weak. No bar is read: the largest step of all
+     is held by table.loosesteps and table.fansteps, green both ways.
+ If the two trees' prints are the same to the byte, then a card is
+ NOT seen to gain at these two holds, and I say so.
+
+AFTER: the mail at the end of (1) and of (2); then the page on paper.
