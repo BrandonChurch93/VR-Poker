@@ -1,0 +1,67 @@
+way down, the top: expected through over the ten ticks 27.26; nearest joint to a card's middle 12.5 mm (ring2 card.31 tick 5966)
+   5965: 32 pairs, nearest 14.3 mm, expected 11.15
+   5966: 32 pairs, nearest 12.5 mm, expected 10.49
+   5967: 32 pairs, nearest 44.1 mm, expected 2.26
+   5968: 32 pairs, nearest 38.9 mm, expected 3.17
+   5969: 32 pairs, nearest 80.3 mm, expected 0.19
+   5970: 32 pairs, nearest 115.5 mm, expected 0.00
+   5971: 32 pairs, nearest 151.3 mm, expected 0.00
+   5972: 32 pairs, nearest 125.3 mm, expected 0.00
+   5973: 32 pairs, nearest 157.0 mm, expected 0.00
+   5974: 32 pairs, nearest 189.0 mm, expected 0.00
+way down, (a): expected through over the ten ticks 0.41; nearest joint to a card's middle 69.9 mm (pinky1 card.31 tick 5965)
+   5965: 32 pairs, nearest 69.9 mm, expected 0.21
+   5966: 32 pairs, nearest 77.4 mm, expected 0.14
+   5967: 32 pairs, nearest 90.4 mm, expected 0.00
+   5968: 32 pairs, nearest 90.9 mm, expected 0.00
+   5969: 32 pairs, nearest 86.0 mm, expected 0.06
+   5970: 32 pairs, nearest 103.3 mm, expected 0.00
+   5971: 32 pairs, nearest 135.5 mm, expected 0.00
+   5972: 32 pairs, nearest 113.2 mm, expected 0.00
+   5973: 32 pairs, nearest 145.6 mm, expected 0.00
+   5974: 32 pairs, nearest 182.2 mm, expected 0.00
+way down, (a2) at 90 mm: expected through over the ten ticks 1.13; nearest joint to a card's middle 68.2 mm (middle1 card.31 tick 5966)
+   5965: 32 pairs, nearest 74.4 mm, expected 0.32
+   5966: 32 pairs, nearest 68.2 mm, expected 0.26
+   5967: 32 pairs, nearest 70.6 mm, expected 0.22
+   5968: 32 pairs, nearest 71.4 mm, expected 0.20
+   5969: 32 pairs, nearest 77.5 mm, expected 0.14
+   5970: 32 pairs, nearest 105.9 mm, expected 0.00
+   5971: 32 pairs, nearest 137.9 mm, expected 0.00
+   5972: 32 pairs, nearest 114.0 mm, expected 0.00
+   5973: 32 pairs, nearest 146.5 mm, expected 0.00
+   5974: 32 pairs, nearest 182.8 mm, expected 0.00
+way up, the top: expected through over the ten ticks 47.44; nearest joint to a card's middle 11.5 mm (ring2 card.31 tick 4707)
+   4701: 40 pairs, nearest 200.5 mm, expected 0.00
+   4702: 40 pairs, nearest 162.3 mm, expected 0.00
+   4703: 40 pairs, nearest 124.5 mm, expected 0.00
+   4704: 40 pairs, nearest 124.4 mm, expected 0.00
+   4705: 40 pairs, nearest 87.2 mm, expected 0.12
+   4706: 40 pairs, nearest 44.5 mm, expected 2.95
+   4707: 40 pairs, nearest 11.5 mm, expected 13.63
+   4708: 40 pairs, nearest 11.6 mm, expected 13.63
+   4709: 40 pairs, nearest 13.9 mm, expected 14.59
+   4710: 40 pairs, nearest 45.6 mm, expected 2.51
+way up, (a): expected through over the ten ticks 3.30; nearest joint to a card's middle 45.6 mm (middle1 card.40 tick 4710)
+   4701: 40 pairs, nearest 186.7 mm, expected 0.00
+   4702: 40 pairs, nearest 145.0 mm, expected 0.00
+   4703: 40 pairs, nearest 109.4 mm, expected 0.00
+   4704: 40 pairs, nearest 109.4 mm, expected 0.00
+   4705: 40 pairs, nearest 87.7 mm, expected 0.06
+   4706: 40 pairs, nearest 88.4 mm, expected 0.03
+   4707: 40 pairs, nearest 75.2 mm, expected 0.20
+   4708: 40 pairs, nearest 75.5 mm, expected 0.20
+   4709: 40 pairs, nearest 68.9 mm, expected 0.31
+   4710: 40 pairs, nearest 45.6 mm, expected 2.51
+way up, (a2) at 90 mm: expected through over the ten ticks 3.83; nearest joint to a card's middle 45.6 mm (middle1 card.40 tick 4710)
+   4701: 40 pairs, nearest 189.1 mm, expected 0.00
+   4702: 40 pairs, nearest 148.6 mm, expected 0.00
+   4703: 40 pairs, nearest 113.9 mm, expected 0.00
+   4704: 40 pairs, nearest 113.9 mm, expected 0.00
+   4705: 40 pairs, nearest 82.4 mm, expected 0.09
+   4706: 40 pairs, nearest 72.3 mm, expected 0.26
+   4707: 40 pairs, nearest 70.0 mm, expected 0.28
+   4708: 40 pairs, nearest 70.0 mm, expected 0.28
+   4709: 40 pairs, nearest 73.7 mm, expected 0.41
+   4710: 40 pairs, nearest 45.6 mm, expected 2.51
+A FORECAST by the rates of three other trees; no reading. Headset: UNKNOWN.

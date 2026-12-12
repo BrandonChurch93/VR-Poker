@@ -1,0 +1,60 @@
+B6997 (1): FORECAST AND BOUND, PUSHED BEFORE THE ONE START
+The table's second builder, 6:41 AM MT, Dec 12, 2026 (clock read).
+A forecast is no reading. Numbers named from earlier prints are
+MEASURED by me then, NOT CAST by the first table. Headset: UNKNOWN
+against every number. Nothing offered, joined or laid.
+
+THE START, ONE: bash /tmp/b6997.1.sh (b6997.1.sh.txt), on scratch
+0e336246904e881fc7d75d46e3565d44185d94cc, (a2) at 90 mm:
+ ZZ_SEED=2 ZZ_MEN=Vince,Donnie ZZ_OUT=/home/user/prints/
+ b6997.1.tipturn.seed2.0e336246 NO_COLOR=1 npx vitest run
+ --project unit tests/zz_tipturn.test.ts
+ The probe is the one that read (a) at 3:56 AM, not a byte changed:
+ sha256 b514993b814e0f4f406cebbb6fee51ae284ecf7b165932daa6d9dd33e9
+ 8ee69b. Copied in, taken out again. No type check: that of
+ 6:06 AM on this tree stands (exit 0).
+ BOUND 75 s, as for (a). If it ends by the bound alone with no
+ reading it goes once more at 112 s (B6940 (4)) and I say so.
+ Gates: no start under 1,640 MB on the available column or under
+ 2,000 MB free on /; stopped under 1,600 MB.
+
+THE TICKS. B6997 says "the same 20 ticks". The probe reads 21
+ticks a way, 42 in all: down 5958 to 5978, up 4692 to 4712. They
+hold the sheets' 20 (5965 to 5974, 4701 to 4710). It is run as it
+ran for (a); I count both: over the sheets' 20 and over its 42.
+
+THE READERS, unchanged: python3 b6906.parts.py.txt <four prints>;
+python3 b6893.rule2.py.txt <four prints>; ZZP SUM lines by grep.
+The top and (a) beside it from their own prints of 3:01 and 3:56
+AM (b6906.tipparts..., b6929.1.tipturn...); no start for them.
+
+FORECAST
+ Time: exit 0, 1 passed, 10 to 12 s ((a) took 10 s).
+ Donnie, first and second joints through a card ON THE WAY (top
+ 38 down, 39 up; (a) 4 and 0):
+  down 4 to 8: the 4 on tick 5965 with card.8, the card he gives
+   up, as on (a) and H, and 0 to 4 with a card of his fan;
+  up 0 to 4.
+  On what (b6997.1.fore.py.txt, its print b6997.1.fore.out.txt):
+  the eight joints as the top's print has them and the cards'
+  middles as drawn on this tree; the nearest joint to a moving
+  card's middle is 68.2 mm (middle1, card.31, tick 5966) where (a)
+  has 69.9 mm and the top 12.5 mm. By the rates of b6929.1.rate.
+  out.txt the pairs expected on the sheets' ticks: 1.13 down, 1.32
+  up before tick 4710 (the top by the same sum 27.26 and 44.92,
+  where it READ 38 and 39: the rates are rough).
+ Deepest: down 7.347 mm (card.8, tick 5965); up under 8 mm or none.
+ The palm through a card on the way (top 4 down, 8 up; (a) 0, 0):
+  0 to 10 each way. The palm is not in my sum: wide.
+ In his hand (before the way down, after the way up): as on every
+  tree, 43 down and 18 up. So any part: down 47 to 65, up 18 to 32.
+ A card's rim through a card (ZZP SUM 2): 0 of 21 ticks both ways,
+  as on all four trees: the fan keeps the top's shape.
+ Second rule (b6893.rule2.py.txt; top 28 and 20, (a) 17 and 6):
+  down 17 to 25, up 6 to 14.
+ The turn in a tick: none over 30 degrees; the most 25 to 26.
+ Vince: every count the top's; his two prints differ from those of
+  (a) in 0 lines.
+
+A count is no bar: none is set, none is called MET. No test of
+record is run, written or changed.

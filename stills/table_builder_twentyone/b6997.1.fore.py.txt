@@ -1,0 +1,42 @@
+#!/usr/bin/env python3
+# B6997 (1): a forecast and no reading. The eight first and second joints of Donnie's left hand as the top's
+# print has them (b6906.tipparts.seed2.0743e0b4.donnie.<way>.out.txt, ZZP F; his hand is not moved by the trial),
+# and his moving cards' middles as drawn on (a2) at 90 mm, on (a) and on the top (b6940.2.draw.<way>.<tree>.raw.txt);
+# by the rates of b6929.1.rate.out.txt (through / seen, by 10 mm of joint to card's middle) the pairs expected.
+import re, math
+P = "/home/user/prints"
+J8 = [f + n for f in ("index", "middle", "ring", "pinky") for n in "12"]
+RATE = {}
+for l in open(f"{P}/b6929.1.rate.out.txt"):
+    m = re.match(r"BAND\s+(\d+) to\s+\d+ mm: pairs seen\s+(\d+), through\s+(\d+)", l)
+    if m: RATE[int(m[1]) // 10] = int(m[3]) / int(m[2])
+def joints(way):
+    out = {}
+    for l in open(f"{P}/b6906.tipparts.seed2.0743e0b4.donnie.{way}.out.txt"):
+        m = re.match(r"ZZP F (\d+) (\S+) joint (\S+) (\S+) (\S+);", l)
+        if m and m[2] in J8: out.setdefault(int(m[1]), {})[m[2]] = (float(m[3]), float(m[4]), float(m[5]))
+    return out
+def cards(way, tree):
+    rows = []
+    for l in open(f"{P}/b6940.2.draw.{way}.{tree}.raw.txt"):
+        m = re.match(r"^  CARD (card\.\d+) tick (\d+) .*drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm; step from the take before ([\d.]+|none) mm", l)
+        if m: rows.append((m[1], int(m[2]), tuple(float(m[k]) for k in (3, 4, 5)), m[6]))
+    mv = {c for c, t, p, s in rows if s != "none" and float(s) > 0}
+    out = {}
+    for c, t, p, s in rows:
+        if c in mv: out.setdefault(t, {})[c] = p
+    return out
+for way in ("down", "up"):
+    J = joints(way)
+    for tree, name in (("0743e0b4", "the top"), ("3bb48983", "(a)"), ("0e336246", "(a2) at 90 mm")):
+        C = cards(way, tree); tot = 0; line = []; near = (1e9, "")
+        for t in sorted(C):
+            e = 0; n = 0; lo = 1e9
+            for j, jp in J[t].items():
+                for c, cp in C[t].items():
+                    d = math.dist(jp, cp); n += 1; e += RATE.get(min(int(d // 10), 15), 0); lo = min(lo, d)
+                    if d < near[0]: near = (d, f"{j} {c} tick {t}")
+            tot += e; line.append(f"{t}: {n} pairs, nearest {lo:.1f} mm, expected {e:.2f}")
+        print(f"way {way}, {name}: expected through over the ten ticks {tot:.2f}; nearest joint to a card's middle {near[0]:.1f} mm ({near[1]})")
+        for x in line: print("   " + x)
+print("A FORECAST by the rates of three other trees; no reading. Headset: UNKNOWN.")
