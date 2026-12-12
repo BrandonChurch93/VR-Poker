@@ -4124,3 +4124,47 @@ FITTED; no draw. Forecast:
 - VS3: rows the viseme and jawOpen: fewer than with jawOpen
   alone at all 13; and over 50 points still over 10 degrees
   off at 9 or more of the 13.
+
+## By sum, each speaking viseme with jawOpen 0.749: the read (6:31 PM MT). VS1, VS2, VS3 held
+
+My sum of 45b5fd76c, not changed; forecast at 2d016d6e7 before
+the runs; ecafd11e read back after (no file made, no row
+touched). Records, 39: b6437/b6635_shaded_normal_by_sum_at_
+viseme_*_with_jawopen_0_749_film_ecafd11e_rows_{none,jawopen,
+that_viseme_and_jawopen}.json. Read against his records: no
+record of his holds a sum, nor any of these 13 faces; the
+"his reader" and "scratch" columns are from my records of
+his reader on the two files (b6635_off_by_point_..._with_
+jawopen_0_749.json). The table is laid from the records by a
+line of my own, NOT a committed reader. The jaw's weight is MY
+CHOICE for these 13. TIER film; NOT FITTED; ON PAPER; not a
+draw; no px read. Points of the lips' box of 799 over 10
+degrees off:
+| viseme at 1 with jawOpen 0.749 | rows none (by sum) | his reader on ecafd11e | rows jawOpen (by sum, all of the skin) | his reader on the scratch | rows the viseme and jawOpen (by sum) | of those, over 20 deg | largest in the box, deg | rows given in memory |
+|---|---|---|---|---|---|---|---|---|
+| viseme_PP | 589 | 589 | 290 | 290 | 137 | 69 | 166.5 | 4,382 |
+| viseme_FF | 507 | 507 | 214 | 214 | 87 | 41 | 62.5 | 4,492 |
+| viseme_TH | 630 | 630 | 354 | 354 | 132 | 49 | 99.5 | 4,830 |
+| viseme_DD | 538 | 538 | 186 | 186 | 62 | 15 | 143.1 | 4,391 |
+| viseme_kk | 625 | 625 | 299 | 299 | 110 | 45 | 104.5 | 4,416 |
+| viseme_CH | 693 | 693 | 605 | 605 | 194 | 52 | 166.7 | 5,549 |
+| viseme_SS | 643 | 643 | 408 | 408 | 161 | 74 | 89.7 | 5,091 |
+| viseme_nn | 537 | 537 | 100 | 100 | 44 | 17 | 103.6 | 3,790 |
+| viseme_RR | 664 | 664 | 506 | 506 | 131 | 43 | 90.1 | 5,313 |
+| viseme_E | 668 | 668 | 489 | 489 | 175 | 78 | 111.9 | 5,429 |
+| viseme_I | 673 | 673 | 490 | 490 | 190 | 82 | 119.1 | 5,435 |
+| viseme_O | 718 | 718 | 608 | 608 | 234 | 59 | 167.6 | 5,867 |
+| viseme_U | 683 | 683 | 651 | 651 | 295 | 74 | 163.3 | 5,905 |
+- VS1 held: rows none equals his reader on ecafd11e at all 13.
+- VS2 held: rows jawOpen equals the scratch's count at all 13
+  (forecast: within 5 at 10 or more).
+- VS3 held: with the viseme's rows too the count is the lower
+  at all 13; over 50 points still read over 10 degrees off at
+  12 of the 13 (not at viseme_nn, 44).
+So with a row on the viseme and on jawOpen both, by sum, 44
+(viseme_nn) to 295 (viseme_U) of the box's 799 points still
+read over 10 degrees off at these faces (viseme_aa: 227, read
+before): rows summed by weight do not make the turned face's
+normal where two shapes move one point. This calls nothing
+MET; nothing said of how it looks; nothing made.
+Forecasts in all: 315 cells, 72 not held, 4 not judged.
