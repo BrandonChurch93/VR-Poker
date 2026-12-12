@@ -5765,6 +5765,45 @@ no page was drawn (UNKNOWN). Why the code's fall parts from the bones' fall by u
 words. Row E MET by print on rough and no more than that. Row (i) green on nights 3 and 7 alone.
 NOT DONE, by name: the 105 files on 443fbe65, on d13ae142, on a2d474ec; the third trial's all digits on its ten other nights.
 
+## 68. B6903: THE 105 SCENE AND WORLD FILES ON THE HAIR TRIAL (443fbe65)
+
+Written 4:09 AM MT, Dec 12. Root free 1695 MB (MEASURED: df -m /). Scratch: not offered, named for no join. The lead calls nothing MET.
+
+### 68.1 The ruling
+
+B6903 (2): granted, the 105 scene and world files on 443fbe65 alone; forecast with its seconds and bound pushed first; one process; the lowest root
+said; no start under 1,640 MB, stop at 1,600. (3): on paper until the lead's word: the same files on d13ae142 and on a2d474ec, the third trial's all
+digits on its ten other nights. (5): a start that ends by its bound alone may go once more at 1.5 times the bound (not used). Forecast: eeebc09b.
+
+### 68.2 The run (MEASURED: BUILD=443fbe65 TAG=H bash b6792.t.sh, 2:29:13 to 4:08:12 AM; python3 lists.py H)
+
+| build | files read | exit 0 | red | passed | failed | expected fail | files whose row names differ from the third trial's | seconds summed | root's low |
+|---|---|---|---|---|---|---|---|---|---|
+| A (55460d3f) | 105 | 97 | 8 | 473 | 34 | 12 | 0 | 5,872 | 1,678 |
+| C (33cc73f1) | 105 | 97 | 8 | 473 | 34 | 12 | 0 | 5,872 | 1,678 |
+| hair trial (443fbe65) | 105 | 97 | 8 | 473 | 34 | 12 | 0 | 5,933 | 1,677 |
+
+The 8 red files, their count lines: scene.sal.idle-sipcut 4 failed, 2 passed (6); scene.sal.keys-part 22 failed, 6 passed (28); scene.sal.lip-rim
+1 failed, 5 passed (6); scene.sal.rough-lid-dots-and-crease 2 failed, 1 passed (3); scene.sal.b2701-iris-lower-arc.browser 2 failed (2);
+scene.sal.lid-rim.browser 1 failed (1); scene.sal.lower-lip-step.browser 1 failed (1); world.sal.bodymask 1 failed, 3 passed (4).
+Files whose exit or count differs from C's: 0. Files ended from outside: 0. No stop. No file neared its 2,400 s bound.
+Red rows' own lines: 33 of 34 the same to the letter as the third trial's; world.sal.bodymask's differs (it holds man.ts's sha256, d2fb1df8 here).
+Root 1,695 MB at the start, lowest read 1,677, 1,695 at the end. Prints: kit/notes/sal2/prints/b6903/ (e4a65e05).
+
+### 68.3 The forecast beside the run, misses first
+
+- No line fell: J1 (105, 97, the eight), J2 (473, 34, 12), J3 (0 turned, 0 from outside), J4 (33 of 34), J5 (5,933 s for 5,872 give or take 200; low
+  18 MB under the start for 14 to 18).
+- A slip of mine in J1's words: the three browser reds were written "2 failed, 2 passed", "1 failed, 1 passed", "1 failed, 1 passed"; their count
+  lines read 2 failed (2), 1 failed (1), 1 failed (1). The totals stand.
+
+### 68.4 What this does and does not say
+
+The 105 files read on the hair trial as on A, on C and on the third trial. No file of the 105 bars the head's fall, so the run says nothing of B1;
+it says nothing of a picture (no page drawn): UNKNOWN. B1 stays on the NOT MET list in those words. Row E MET by print on rough and no more than
+that. Row (i) green on nights 3 and 7 alone.
+NOT DONE, by name: the 105 files on d13ae142 and on a2d474ec; the third trial's all digits on its ten other nights.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6016,3 +6055,5 @@ ADDED Dec 11 (section 65, B6765): the fourth trial A (55460d3f, the fall's chang
 ADDED Dec 12 (section 66, B6792, B6795, B6818): the 105 scene and world files read on A (55460d3f) and on C (33cc73f1) as on the third trial, row for row: 97 files exit 0 and the same eight red, 473 rows passed, 34 failed, 12 expected fail on each; no file of the 105 bars the head's fall. By an all-digit unit read the steps over 2.0 deg on the float are 54 on A and 56 on C against the third trial's 31: the hold lays the fall at 2.0, not under it, and 42 and 46 of the held steps land over by 0.000012 deg at most; over 2.0001 the counts are 12 and 10. The carry on C is paid at +92 on nights 14 and 16. Past +88 the look's own turn goes on in steps of up to 5.52 deg (the faces' side, found, not mended). A and C on scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 67, B6897): the hold a hair under 2.0 deg (0.0015), a scratch trial on C, 443fbe65, man.ts alone, tsc exit 0, the 105 files NOT RUN on it. By the all-digit read on the twelve nights the steps over 2.0 deg on the float, ages +4 to +88, are 10 (third 31, A 54, C 56): five at +16 where the lift's most runs out and five at +88 of the look's own turn; of 61 held steps none is over 2.0 (least 1.998475, most 1.998512). The carry is paid at +92 on nights 14 and 16. Past +88 the same 12 steps of the look's own as on C. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 68, B6903): the 105 scene and world files read on the hair trial 443fbe65 as on A, on C and on the third trial: 97 exit 0, the same 8 red files, 473 passed, 34 failed, 12 expected fail, 0 files whose row names differ, 5,933 s, root's low 1,677 MB. No file of the 105 bars the head's fall. Scratch, not offered, named for no join. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
