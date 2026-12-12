@@ -1,0 +1,38 @@
+mostm_words.txt -- the words, the dated forecast and the bound of the ONE start the lead's B7050 (3) grants: "ONE start of your D as
+you wrote it: rough, the placed file alone, the seat alone, three poses, 4 stills with the control, about 35 s, bound 240 s, root's
+dip about 5 MB; your forecast M1 to M4 dated and pushed first." D is section D of mostpx_cause_paper.txt (898d5d84).
+Written Dec 12 after the clock read 9:12:26 AM MT by Vince's head's second builder. Pushed before the drawer's file, the wrapper's
+file and the table's file are written.
+
+WHAT IS MADE (three files on the scratch branch, path pipeline/heads/vince/tripo/scratch/join1/):
+ mostm_draw.mjs   mostpx_draw.mjs letter for letter (mostpx_draw.mjs is not written again), but: the seat's view alone; another
+                  stills' folder (/dev/shm/join1/mostm_stills); its own name in its first print line; and, in block A's read after
+                  each still, lines more that put into each line of px.jsonl: the head mesh's matrixWorld (16 numbers), the node
+                  vince_head's matrixWorld, the toothpick's matrixWorld and its parent's name, the camera's place carried into the
+                  head mesh's own frame (the inverse of its matrixWorld), the world's up (0, 1, 0) carried into it as a direction,
+                  and the camera's distance from that frame's origin. The read makes one Matrix4 of its own (a copy, inverted) and
+                  changes nothing of the scene; no draw reads it. The 12 places' angles are NOT mended in this text: D as written.
+ mostm.sh         mostpx.sh with the names changed, the one word "matrix": the cell rough_placed alone, the poses own00 and own10
+                  (with the game's rest and its bench control the drawer always takes: 4 stills), KILL at 240 s, and the cmp of
+                  each still written against the second start's still of the same name in /dev/shm/join1/most12_stills.
+ mostm_table.mjs  reads /dev/shm/join1/mostm_stills/px.jsonl alone, prints the matrices and the lines M2 to M4. Node, no python.
+
+THE FORECAST, dated Dec 12, 9:12:26 AM MT clock read before it was written (section D's lines, a SUM from files). A line that falls
+is a stop and a mail; no second start.
+ M1  4 stills written (rough_placed_seat_gameRest, _benchOfGameRest, _own00, _own10), each the same bytes as the second start's
+     still of the same name (cmp): 4 of 4. The px read: 4 of 4, none in error.
+ M2  One head matrix for all 4 reads: no one of its 16 numbers differs by more than 1e-6 between the reads.
+ M3  The camera stands 1.150 m, within 0.005, from the head mesh's own origin (|placeM| of the row's eye is 1.1503 m).
+ M4  The camera's place in the head's own frame lies within 0.010 m of the row's eye (-0.033391, -0.098559, 1.145566). My least
+     sure line: no file of mine says the idle head's turn at the stills' tick. If it falls, (c) of mostpx_cause_paper.txt is a
+     difference between the row and the page, and its size is what the table prints (the angle between the two lines to the eye).
+ M5  The bound: KILL at 240 s; I expect the drawer to end by itself in 25 to 60 s with exit 0. Memory's low 3,000 MB or more; root
+     after not more than 20 MB under before; /dev/shm takes under 150 MB (I expect about 5 MB). No start under 1,640 MB free on /;
+     stop at 1,600 MB.
+
+BESIDE IT, read at 9:11 AM and pushed (ring105_sum.print.txt, 5dbeccd5): my sums of row 665 with the ring at 1.05 mm, the row's
+angles and the row's eye, give the page's counts in all 22 cells. So this start is not needed to account for the three cells; it
+says whether the page's eye is the row's.
+
+WHAT STAYS: no file of record changes; nothing placed, offered or laid; the made pair not committed; no row reworded; rows 665 and
+719 NOT MET as worded.
