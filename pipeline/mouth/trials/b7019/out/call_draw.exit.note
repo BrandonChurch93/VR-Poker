@@ -1,0 +1,1 @@
+NOT WRITTEN: the call was made as a job in the background and the shell around it was ended by the tool after 4 s; the chain ran on to its end; its own exit is in out/exit and in stage_d_draw.out
