@@ -1,0 +1,12 @@
+capped: root 2180 MB, /dev/shm 3454 MB, memory 6679 MB free, 12:25:51 PM
+steps12.py | the bound 20 s | root free at the start: 2179 MB (no run under 1,640 MB), /dev/shm 3453 MB
+   the film file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | the head 28273 points, 50600 triangles, 68 shapes | the upper teeth 2462 triangles in 16 pieces
+   piece 12: 86 triangles, 45 points | box least (9.194, -110.937, 36.505), greatest (26.061, -75.236, 49.973)
+######## THE SHAPES THAT STEP A POINT OF THE FILM'S PIECE 12 by more than 0.001 mm (of 68 shapes)
+   mouthRight: 6 of 45 points | the greatest step 3.8395 mm | the mean of the steps of the stepped (-0.769, 0.981, -0.821) mm | over 0.1 mm 6, over 1.0 mm 6 | the rough's piece 12 (piece_sum.print.txt): 4 points, the largest 2.1142 mm
+   mouthRollLower: 5 of 45 points | the greatest step 3.4953 mm | the mean of the steps of the stepped (0.660, 1.800, -0.884) mm | over 0.1 mm 5, over 1.0 mm 5 | the rough's piece 12 (piece_sum.print.txt): 3 points, the largest 3.2982 mm
+   mouthRollUpper: 22 of 45 points | the greatest step 8.2756 mm | the mean of the steps of the stepped (0.139, -0.378, -2.666) mm | over 0.1 mm 22, over 1.0 mm 22 | the rough's piece 12 (piece_sum.print.txt): 8 points, the largest 7.9534 mm
+the control (the piece as the earlier prints: 86 triangles, 45 points, box least (9.194, -110.937, 36.505)): HELD
+F1 (3 shapes step the film's piece 12: mouthRollUpper, mouthRollLower, mouthRight; the greatest step 7.0 to 9.4 mm): 3 shapes (mouthRight, mouthRollLower, mouthRollUpper), the greatest 8.2756 mm : HELD
+F2 (the bound 20 s; under 3 s expected): 0.5 s : HELD | root free at the end: 2179 MB
+capped: exit 0
