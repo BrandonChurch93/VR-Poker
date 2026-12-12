@@ -4475,3 +4475,33 @@ found number stands by the right words. I do not lean on this
 share for these lines; the tables above were laid from their
 records by lines of my own, named so at each.
 Forecasts in all: 331 cells, 74 not held, 4 not judged.
+
+## Fourteen whole frames of the files, ecafd11e against the scratch: FORECAST (6:40 PM MT)
+
+("2,750 different leaves" in the part above: I wrote
+"different" before I read the tool's line for that cell; read
+after: the cell counts a set, so the word stands. A seventh
+miss of order.)
+Sought first by content: my record b5893/speech.j3.json holds
+one whole frame (D2.78 frame 21, the greatest jaw, no viseme);
+no record of mine or his holds a whole frame with a viseme.
+The faces above were two greatests with the frame's other
+shapes left out. This read takes the WHOLE frame: for each of
+the 14 visemes the frame my weights record names in its cell
+"at" (the greatest jawOpen byte while the viseme stands at
+byte 128 or over), all of its shapes, jawOpen times 0.62,
+eyeLook shapes left out, as my tool of Dec 10 does. A new
+reader of mine, committed with this forecast, not yet run:
+shapes_of_the_frames_named_in_my_weights_record.py. Then his
+reader, not changed, on ecafd11e and on the scratch 13409779,
+and my reader of 942c80bc8, not changed. The files' frames,
+not what the page draws. TIER film; NOT FITTED; no draw;
+nothing made. Forecast, the lips' box of 799:
+- FR1: his reader runs on all 14 frames (each shape the frames
+  name is a shape of the film).
+- FR2: the scratch reads fewer points over 10 degrees off than
+  ecafd11e at 10 or more of the 14 frames.
+- FR3: at 12 or more of the 14, under 15 points read further
+  off on the scratch by over 10 degrees.
+- FR4: on ecafd11e, over 150 points over 10 degrees off at all
+  14 frames.
