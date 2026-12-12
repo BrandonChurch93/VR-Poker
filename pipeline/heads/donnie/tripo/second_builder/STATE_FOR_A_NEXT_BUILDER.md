@@ -2395,3 +2395,8 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   records_copied_by_key.py, 628cc22ba). Found, not mended: the 46
   points on low triangles; smile with a viseme. One page item 112.
   Forecasts 410 cells, 101 not held, 4 not judged. Next mail 9:07.
+
+- 8:52 PM MT Dec 11: LF read done (by line file; record b6437/b6729_
+  off_by_point_by_line_file...json). LF2 fell. Forecasts 413 cells,
+  102 not held, 4 not judged. One page item 113. B6729 (3): NO rough
+  scratch held with the shapes' NORMAL steps alone; none made.

@@ -1253,6 +1253,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   alone nearly none.
 - Tally: 410 cells, 101 not held, 4 not judged.
 
+113. Added 8:52 PM MT: the every-frame counts told line file by
+  line file (reader off_by_point_on_two_files_by_line_file_over_
+  every_frame.py 7281358ff; record b6437/b6729_off_by_point_by_line_
+  file_film_ecafd11e_against_scratch_13409779...json; scratch NOT
+  FITTED; no draw, no make). LF1, LF3 held; LF2 FELL: the ten line
+  files with most frames of 15 or more further off hold 1,353 of
+  4,494 (30.1 in 100), in 78 files. In 0 of 170 line files is the
+  scratch's sum over 10 above ecafd11e's; least fewer B12.13 (2.2 in
+  100), most C6.04 (61.0). Frames where the scratch reads more:
+  1,846 in 134 line files. Read against his records by content: none
+  tells these counts by line file. Why: NOT READ. Nothing MET.
+- Tally: 413 cells, 102 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

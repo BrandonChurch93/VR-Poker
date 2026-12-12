@@ -5912,3 +5912,33 @@ scratch_13409779_over_every_frame_of_donnies_line_files_join_
   half of the 4,494.
 - LF3 (a GUESS): in no line file is the scratch's sum of points
   over 10 above ecafd11e's.
+
+### Read LF, run 8:44 to 8:51 PM MT, written 8:52 PM MT
+
+MEASURED by off_by_point_on_two_files_by_line_file_over_every_frame.py
+(7281358ff), film ecafd11e against scratch 13409779, NOT FITTED, no
+row left out, join 0743e0b4e; record b6437/b6729_off_by_point_by_
+line_file_film_ecafd11e_against_scratch_13409779_over_every_frame_
+of_donnies_line_files_join_0743e0b4e.json. Heads read back after the
+run: ecafd11e, 0ede6f9a, scratch 13409779. No draw; nothing made.
+
+- LF1 HELD (a CHECK): summed over the 170 line files: fewer 23,268,
+  the same 4,012, more 1,846; frames with 15 or more further off
+  4,494 in 78 files; sums 7,959,024 and 6,543,011.
+- LF2 FELL (a GUESS): the ten line files with most such frames hold
+  1,353 of the 4,494 (30.1 in 100), not over half. Most: A9.33 181,
+  D2.01 163, G3.17 141, G3.07 138, E1.01 134.
+- LF3 HELD (a GUESS): in 0 of 170 line files is the scratch's sum of
+  points over 10 above ecafd11e's. Least fewer: B12.13 82,326 to
+  80,551 (2.2 in 100), D2.12 2.2, C6.23 2.3. Most fewer: C6.04
+  77,338 to 30,199 (61.0), A10.08 55.2.
+- Also in the record: frames where the scratch reads more stand in
+  134 line files (the ten with most hold 568 of 1,846; D2.03 76 of
+  its 344 frames, H2.06 73 of 342, A9.36 66 of 257); in 0 line files
+  do such frames outnumber the frames of fewer; 28 line files hold
+  no further-off point at all.
+- Read against his records by content (rg of "A9.33", "by line
+  file", "byLineFile", "per line file" under pipeline/heads/donnie
+  outside second_builder: 0 files): none of his tells these counts
+  by line file. Why the counts spread so: NOT READ.
+- Tally: 413 cells, 102 not held, 4 not judged.
