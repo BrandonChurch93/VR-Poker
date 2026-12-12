@@ -1369,3 +1369,5 @@ Holding: NOT seen at the seat's size; row stands; no mend.
 Left: (8) lip's rim, film, ONE film start; (9) film alone, yours; (4)'s build, your choice. Items 264, 265.
 Guard: none. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+
+SENT 1:27 PM MT Dec 12: three mails on B7184 (2), (3) to /root (1 and 2 of 3 low, 3 of 3 high; no picture), delivered. The tip named in mail 1 (607d06b88) is the tip before the mails' words were committed.

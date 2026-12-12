@@ -4430,3 +4430,7 @@ MISS: /dev/shm is 3,586 MB of 3,663 MY OWN old scratch by this STATE (13 of 19 f
 ## B7184 (3): the rough hairline read by file at the seat's view; not seen; what is left, 1:26 PM MT Dec 12 (B7184 (3); item 265)
 
 By my rule (hairline_edge_px.tool.py 79c3eaa7) on held stills, seed 2: tick 21659 161 of 161 columns, same row in 90, mean of size 1.49 px, over 4 px 15, greatest -23; tick 21644 155 columns, same 87, mean of size 1.44, over 4 px 14, greatest 26. HL1, HL2, HL3 HELD. Holding: the rough hairline's row is NOT SEEN at the seat's size; it stands as worded; no mend asked. Left: (8) the lip's rim (film; one film start, not asked), (9) film alone (the lead's), (4)'s build (the lead's choice). Why the 15 and 14 columns over 4 px: NOT READ.
+
+## End of the turn on B7184, 1:27 PM MT Dec 12
+
+Three mails sent (MAILS_SENT.md). By pgrep (0 lines) nothing runs. Free on / 2812 MB; memory available 3522 MB. The join's tree /tmp/w/j3 at 0743e0b4e, git status 0 lines, read only. NOTHING under /dev/shm was deleted (the lead's word is waited on; table b7184_dev_shm_listing.md). No start was spent on B7184. Open: the lead's ruling on /dev/shm, on (8) the lip's rim (one film start, not asked), (9) and (4)'s build. I stop until the ruling; no mail promised.
