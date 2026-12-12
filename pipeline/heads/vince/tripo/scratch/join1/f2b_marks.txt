@@ -1,0 +1,25 @@
+f2b_marks.txt -- the four places marked by hand on each of the four pictures, for the lead's B7256 (1). Written after 4:58 PM MT,
+Dec 12 (clock read 4:58:00 PM), after tool 1's four crops were looked at by me (f2b_crop.py a8281ab6; its print f2b_crop.print.txt is
+pushed with or after this file) and BEFORE tool 2 (the count) is written and before any luma of any of the four is read under this
+rule. The rule and forecast are f2b_words.txt (3d5887ce). The film file, 9,989,532 B (spare 10,468 B), is not concerned.
+
+Each line: the picture's name, then xL xR yU yD in the picture's own px. The box is columns xL to xR and rows yU to yD, both ends in:
+xL the first column and xR the last column of the mouth between its corners; yU the first row under the upper lip's lower edge and yD
+the last row over the lower lip's upper edge, both at the mouth's middle (the column midway between xL and xR). Tool 2 reads only the
+five lines that begin with "MARK" or "SLACK".
+
+MARK F2     1708 1885 547 594
+MARK rough   603  658 366 377
+MARK film    604  658 366 377
+MARK nocast  604  658 366 377
+SLACK F2 4 rough 1 film 1 nocast 1
+
+HOW SURE THE HAND IS (said as it is, no measure): the marks were read by my eye off enlarged crops with a ruler (F2 at 4 times, the
+stills at 12 times). I hold the stills' marks to about 1 px and F2's to about 3 px. A still's box is only 12 rows tall, so one row is
+a twelfth of it. film and nocast are the same pose and the same file; I marked each and the marks came out the same. On rough the row
+377 at the middle shows pale spots among the red (I read them as the lower row's tops) and I left it in the box.
+
+BESIDE THE MAIN COUNT, declared here before the count and deciding nothing: tool 2 prints the same two shares with every picture's box
+made TALLER by its SLACK rows at each end (yU less the slack, yD more the slack) and SHORTER by its SLACK at each end, the columns as
+marked. These two rows a picture only show how much the hand's mark carries. The line for "nearer" is read off the main marks alone;
+where a slack row would turn it, the mail says so in a line. No mark is moved after a count is read, and no second count is made.
