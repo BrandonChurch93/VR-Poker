@@ -46,6 +46,16 @@ hand in a plain night. No look of mine is in it.
      card names 6 files of the table and Sal; in the 4 I read
      (table.cardstop, table.fansteps, scene.sal.actions-props,
      scene.sal.wrist) the word is in a caption alone.
+  g. ADDED 12:36:33 AM MT, by file (git show b263872d -- src/scenes/table/
+     cards.ts; salFanUp at cards.ts 1321 on 0743e0b4): on the top the
+     fan STANDS in the hand on the tick he starts to lay it down
+     (one line added: "if (downs[ago] && !downs[ago + 1]) continue").
+     On Dec 9 its share was 0.9167 on tick 31056 and 0.8889 on 31057
+     (MEASURED then). So on the top the way begins one tick later:
+     what the readers saw on 31057 would lie on 31058, if it is
+     there at all. STATED from reading; the drawer takes the lesser
+     of this and the card's own fanUpOf, which I have not read
+     through. The read's ticks 31050 to 31070 hold both.
   WHOSE: the table's (a, b) or Sal's (d): UNKNOWN until read.
  ONE READ WOULD COST: one probe, untracked, on 0743e0b4 with 0
   changes, rough, seed 2, drawn on ticks 31050 to 31070: on each tick
