@@ -849,3 +849,5 @@ Rough: both cheekSquints 15.94, 16.02; both mouthLowerDowns 15.97, 14.73: less t
 None picked.
 Why: NOT READ. Nothing MET. Item 213.
 Next: OF running since 8:01 AM (bound 25 minutes): every frame under rows carrying that face's remainder. Mail 8:27 AM.
+
+SENT 8:02 AM MT Dec 12 (the words above, 146 by wc -w).
