@@ -4082,3 +4082,22 @@ laugh_and_the_blink.json. Forecast:
 - VK29: of those found in none, listed by the tool by line and
   read by eye, none stands as a count where a record holds
   another number.
+
+## The check of lines 3959 to 4070: the read (6:29 PM MT). VK28, VK29 held
+
+Tool of 700532846, not changed, run once; forecast at 73090c034
+before the run; record b6437/b6635_check_of_the_4_papers_
+lines_3959_to_4070_against_the_records_they_name.json, 154
+records. A check of my own paper; his record was among the
+records, and no number of these lines stands against it.
+- VK28 held: 151 numbers read, 107 found in a record (70.9 in
+  100), 44 in none.
+- VK29 held: the 44 (37 different), listed by the tool by line
+  and read by eye: line and commit names; the check before's
+  own share and the tallies said again; the lead's 679; sums
+  by lines of my own said again; the two files' chunks said
+  again; z1's 1,770, STATED; and shares in the rough's table
+  and its two notes (31.4 to 86.3, laid by a line of my own
+  from two records' cells each). None stands as a count where
+  a record holds another number.
+Forecasts in all: 312 cells, 72 not held, 4 not judged.
