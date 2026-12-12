@@ -1,0 +1,31 @@
+# /tmp/b6846a.py : B6846 (a), by sum from prints held, no run.
+# python3 /tmp/b6846a.py <trial out> <top out> <off mm of the top's pose, farthest> <ticks over 0.01 mm>
+import sys, math, hashlib
+tr, tp, off, over = sys.argv[1], sys.argv[2], float(sys.argv[3]), sys.argv[4]
+same = open(tr,'rb').read() == open(tp,'rb').read()
+T = {}; C = {}; head = ''
+for l in open(tr):
+    w = l.split()
+    if l.startswith('ZZC HEAD'): head = l
+    elif w[1] == 'T': T[int(w[2])] = tuple(map(float, w[4:7]))
+    elif w[1] == 'C': C.setdefault(int(w[2]), []).append((w[3], tuple(map(float, w[4:7])), float(w[8]), w[-1] == '1'))
+d = lambda a, b: math.sqrt(sum((x - y) ** 2 for x, y in zip(a, b)))
+name = head.split(', the list read, ')[0].replace('ZZC HEAD ', '') + ', ' + head.split(', the list read, ')[1].split(';')[0]
+print(' ' + name + ':')
+print('  trial print and top print the same to the byte: ' + ('YES' if same else 'NO'))
+print('  tick   hand as drawn NOW to card   hold as drawn THEN to card')
+print('         nearest   farthest          nearest   farthest   (mm, 5 cards)')
+lo = hi = None
+for t in sorted(C):
+    rows = [r for r in C[t] if r[3]]
+    if not rows: continue
+    now = [d(T[t], r[1]) for r in rows]; then = [r[2] for r in rows]
+    print('  %d  %8.3f  %8.3f          %8.3f  %8.3f' % (t, min(now), max(now), min(then), max(then)))
+    lo = min(then) if lo is None else min(lo, min(then)); hi = max(then) if hi is None else max(hi, max(then))
+print('  THE TRIAL: his hold as posed is his hold as drawn THEN to 0.000 mm (runs 1, 2')
+print('   and 1c), so the gap asked is the right-hand pair: %.3f to %.3f mm.' % (lo, hi))
+print('  THE TOP: his hold as posed stands at the farthest %.3f mm from his hold as' % off)
+print('   drawn THEN, over 0.01 mm on %s ticks (runs 3, 4). Its place is' % over)
+print('   not in a print I hold, only that distance. So on the top the gap asked')
+print('   is within %.3f mm of the right-hand pair on those ticks: a bound by' % off)
+print('   sum, not a reading.')

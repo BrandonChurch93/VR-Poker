@@ -1,0 +1,79 @@
+B6846 (a): BY SUM FROM THE PRINTS HELD, NO RUN.
+Made 12:03:05 AM MT, Dec 12 2026, by the table's second builder. MINE,
+NOT CAST by the first table. Headset: UNKNOWN against every mm.
+COMMAND  python3 /tmp/b6846a.py <trial's out> <top's out> <mm> <ticks>
+ on b6840.2a/2c (56479) and b6840.2b/2d (53836); the script is beside
+ this print (b6846a.py.txt).
+
+1 IS FORM A'S mm THE GAP BETWEEN A HAND AND ITS CARD? NO.
+ Form A's mm is between two places of the SAME HAND: Sal's left hold as
+ posed for a tick gone by, and his left hold as he was drawn on that tick.
+ The posed hold is never drawn. In holdLThen (src/scenes/table/draw.ts,
+ cc4f98b7): line 1854 poses him for the tick gone by, line 1855 reads his
+ hold, line 1856 poses him again for the frame's tick, and that is what is
+ drawn. (0743e0b4: lines 1826, 1827, 1828.) The posed hold goes on only
+ into a card: its place at line 1879 (a card on a path), its turn at line
+ 1913 (a card going down). STATED from my own reading of the code.
+ So what a seat's eye could see of it is only what a card is drawn by.
+
+2 THE GAPS, AT THE TWO HOLDS WHERE I HOLD A PRINT OF THE CARDS
+ NOW is the tick drawn; THEN is the hold's tick. Ticks a card asks.
+ seed 1987, the hold of 56479 asked to 56492:
+ seed 1987, the hold of 56479 asked to 56492:
+  trial print and top print the same to the byte: YES
+  tick   hand as drawn NOW to card   hold as drawn THEN to card
+         nearest   farthest          nearest   farthest   (mm, 5 cards)
+  56481    64.407    91.153            69.967   105.075
+  56482    73.745   118.255            86.008   134.210
+  56483   101.761   153.539           116.302   169.996
+  56484   101.714   153.507           116.389   170.057
+  56485   137.468   192.555           152.593   209.052
+  56486   176.300   233.474           191.455   249.813
+  56487   216.560   275.433           231.642   291.600
+  56488   216.637   275.494           231.607   291.573
+  56489   257.697   318.115           272.537   334.004
+  56490   299.200   361.143           313.926   376.867
+  56491   340.989   404.447           355.613   420.030
+  56492   341.187   404.614           355.613   420.030
+  THE TRIAL: his hold as posed is his hold as drawn THEN to 0.000 mm (runs 1, 2
+   and 1c), so the gap asked is the right-hand pair: 69.967 to 420.030 mm.
+  THE TOP: his hold as posed stands at the farthest 16.780 mm from his hold as
+   drawn THEN, over 0.01 mm on 12 of 12 ticks (runs 3, 4). Its place is
+   not in a print I hold, only that distance. So on the top the gap asked
+   is within 16.780 mm of the right-hand pair on those ticks: a bound by
+   sum, not a reading.
+ seed 2, the hold of 53836 asked to 53848:
+  trial print and top print the same to the byte: YES
+  tick   hand as drawn NOW to card   hold as drawn THEN to card
+         nearest   farthest          nearest   farthest   (mm, 5 cards)
+  53837    66.961    98.466            66.961    98.466
+  53838    88.922   136.482            88.922   136.482
+  53839   129.441   182.603           129.441   182.603
+  53840   129.464   182.711           129.408   182.394
+  53841   176.096   232.112           176.214   231.967
+  53842   225.101   283.094           225.318   283.060
+  53843   275.216   334.936           275.494   334.980
+  53844   276.520   336.466           274.848   334.219
+  53845   327.491   389.094           325.804   386.881
+  53846   378.818   442.050           377.120   439.867
+  53847   430.370   495.232           428.666   493.071
+  53848   428.516   493.837           428.666   493.071
+  THE TRIAL: his hold as posed is his hold as drawn THEN to 0.000 mm (runs 1, 2
+   and 1c), so the gap asked is the right-hand pair: 66.961 to 493.071 mm.
+  THE TOP: his hold as posed stands at the farthest 4.936 mm from his hold as
+   drawn THEN, over 0.01 mm on 1 of 12 ticks (runs 3, 4). Its place is
+   not in a print I hold, only that distance. So on the top the gap asked
+   is within 4.936 mm of the right-hand pair on those ticks: a bound by
+   sum, not a reading.
+
+3 WHAT A SEAT'S EYE COULD SEE, AT THESE TWO HOLDS
+ The hand as drawn and the card as drawn are the left-hand pair. They are
+ the same on the top and on the trial on every tick (the prints are the
+ same to the byte): the hand is no nearer its card on the trial. 0.000 mm
+ of difference between the trees.
+
+4 THE OTHER TWO HOLDS THE TRIAL MENDS: 57225 OF SEED 2, 50045 OF SEED 1987
+ NOT READ. I hold no print of a card's drawn place there. What I hold is
+ the pose alone (runs 1 to 4): the top 3.088 mm off at each, over 0.01 mm
+ on 10 of 12 ticks; the trial 0.000 mm. Both are of the kind "down". The
+ run of (b) reads the cards there.
