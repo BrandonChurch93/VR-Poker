@@ -5863,3 +5863,10 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   stands a point of the box reads over 90 degrees off in
   25,143 of those frames (his arithmetic; not a draw).
   Forecasts: 349 cells, 80 not held, 4 not judged.
+- 7:07 PM MT Dec 11: by sum in memory (no file made), a row on
+  every shape of film ecafd11e, over the 29,126 frames of
+  Donnie's line files that move the lips' box: 15 or more
+  points read further off by over 10 degrees in 6,241 frames;
+  more points over 10 degrees off than the file as it stands
+  in 281 (my reader; no record of his holds a sum or a frame;
+  not a draw). Forecasts: 354 cells, 81 not held, 4 not judged.

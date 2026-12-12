@@ -275,7 +275,7 @@ MISSES
 Next: the two frames, by shape, on paper. Mail 7:06 PM.
 ```
 
-## Mail to /root, 7:05 PM MT Dec 11, 148 words, TO SEND
+## Mail to /root, 7:05 PM MT Dec 11, 148 words, SENT (clock read 7:06 PM MT when sent)
 
 ```
 7:05 PM MT. Disk 3,072 MB. Tip a4b87375b.

@@ -2282,3 +2282,14 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the lips' box further off by over 10 degrees in 15.4 in
   100. Forecasts 349 cells, 80 not held, 4 not judged. One
   page items through 96. Next mail 7:06 PM.
+- 7:07 PM MT Dec 11: the ES read ran (7 min 14 s): every frame
+  of Donnie's line files by sum in memory, rows none against a
+  row on every shape, film ecafd11e, NOT FITTED, no file made
+  (record b6437/b6635_off_by_point_by_sum_rows_none_against_
+  rows_all_over_every_frame_of_donnies_line_files_film_
+  ecafd11e_join_0743e0b4e.json). A row on every shape reads
+  fewer over 10 degrees off in 93.0 in 100 of the frames and
+  turns 15 or more points of the lips' box further off by over
+  10 degrees in 21.4 in 100. ES4 fell. Forecasts 354 cells, 81
+  not held, 4 not judged. One page items through 97. Mail sent
+  7:06 PM; next mail 7:31 PM.

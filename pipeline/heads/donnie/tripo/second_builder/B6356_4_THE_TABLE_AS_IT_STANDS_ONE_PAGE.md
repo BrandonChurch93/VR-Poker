@@ -750,6 +750,28 @@ points to a block at its foot. Nothing is built.
     Forecasts 349 cells, 80 not held, 4 not judged. Not a
     draw; nothing made, fitted, offered or called MET.
 
+97. Added 7:07 PM MT: EVERY frame of Donnie's 170 line files
+    again (the join's tree 0743e0b4e; 29,126 frames move the
+    lips' box), film ecafd11e, BY SUM IN MEMORY, no head file
+    made: rows none (A, the file as it stands) against a row
+    on every shape (B; 66 shapes, 84,392 rows) (my reader
+    off_by_point_by_sum_rows_none_against_rows_all_over_every_
+    frame_of_donnies_line_files.py; record b6437/b6635_off_by_
+    point_by_sum_rows_none_against_rows_all_over_every_frame_
+    of_donnies_line_files_film_ecafd11e_join_0743e0b4e.json;
+    no record of his holds a sum or a frame). B reads fewer
+    points of the box over 10 degrees off in 27,077 frames
+    (93.0 in 100), the same in 1,768, more in 281 (1.0 in
+    100). 15 or more points read further off on B by over 10
+    degrees in 6,241 frames (21.4 in 100), 50 or more in
+    1,671, 80 or more in 1,017; the most 165 (C6.23 frame
+    139). More points over 90 degrees off on B than on A in
+    1,795 frames (6.2 in 100; ES4 fell, forecast 20 to 60);
+    more on A than on B in 21,659. Summed over the frames,
+    over 10 degrees: A 7,959,024, B 1,998,153. Forecasts 354
+    cells, 81 not held, 4 not judged. Not a draw; nothing
+    made, fitted, offered or called MET.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own
