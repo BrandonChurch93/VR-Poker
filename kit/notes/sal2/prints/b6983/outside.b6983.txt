@@ -1,0 +1,30 @@
+B6983 (1): px whose grey difference between the third trial ff957454 and the hair trial 443fbe65 is over 8 of 255, OUTSIDE the sheet's cell (x 500..820, y 200..520), by part. Rough tier, stills 1280 x 960.
+right = x over 819 (any y); below = y over 519 and x 500..819; above = y under 200 and x 500..819; left = x under 500 (any y). Boxes x0, y0, x1, y1 of the still, both ends counted.
+
+NIGHT 21: the strip's cut x 559..912, y 147..604 (353 x 457)
+| age | over 8 in the whole still | outside the cell | right | box right | below | box below | above | box above | left |
+|---|---|---|---|---|---|---|---|---|---|
+| +12 | 24138 | 802 | 802 | (820, 159, 883, 375) | 0 | None | 0 | None | 0 |
+| +16 | 30753 | 1492 | 1196 | (820, 210, 899, 464) | 296 | (658, 520, 708, 536) | 0 | None | 0 |
+| +20 | 30632 | 1718 | 1417 | (820, 238, 899, 433) | 301 | (658, 520, 707, 535) | 0 | None | 0 |
+| +24 | 31193 | 1898 | 1549 | (820, 259, 896, 439) | 349 | (658, 520, 715, 535) | 0 | None | 0 |
+| +28 | 30422 | 2294 | 1615 | (820, 252, 896, 434) | 679 | (657, 520, 753, 569) | 0 | None | 0 |
+| +32 | 30039 | 2517 | 1578 | (820, 234, 888, 424) | 939 | (645, 520, 747, 573) | 0 | None | 0 |
+| +36 | 28330 | 2742 | 1265 | (820, 230, 880, 411) | 1477 | (635, 520, 779, 584) | 0 | None | 0 |
+| +40 | 22794 | 1817 | 888 | (820, 239, 871, 402) | 929 | (628, 520, 773, 587) | 0 | None | 0 |
+| +44 | 12874 | 789 | 357 | (820, 332, 849, 392) | 432 | (622, 520, 763, 591) | 0 | None | 0 |
+image: strip.b6983.n21.difference-box.third.hair.marks.png (3225, 1473)
+
+NIGHT 14: the strip's cut x 559..853, y 144..546 (294 x 402)
+| age | over 8 in the whole still | outside the cell | right | box right | below | box below | above | box above | left |
+|---|---|---|---|---|---|---|---|---|---|
+| +48 | 0 | 0 | 0 | None | 0 | None | 0 | None | 0 |
+| +52 | 22062 | 262 | 180 | (820, 254, 835, 311) | 82 | (600, 520, 754, 525) | 0 | None | 0 |
+| +56 | 25357 | 94 | 90 | (820, 260, 835, 302) | 4 | (627, 521, 655, 533) | 0 | None | 0 |
+| +60 | 25835 | 21 | 20 | (820, 159, 838, 290) | 1 | (630, 524, 630, 524) | 0 | None | 0 |
+| +64 | 27386 | 42 | 42 | (830, 156, 838, 212) | 0 | None | 0 | None | 0 |
+| +68 | 26158 | 51 | 51 | (830, 172, 838, 209) | 0 | None | 0 | None | 0 |
+| +84 | 16732 | 4 | 4 | (840, 176, 840, 179) | 0 | None | 0 | None | 0 |
+| +88 | 11385 | 1 | 0 | None | 1 | (642, 524, 642, 524) | 0 | None | 0 |
+| +92 | 0 | 0 | 0 | None | 0 | None | 0 | None | 0 |
+image: strip.b6983.n14.difference-box.third.hair.marks.png (2694, 1308)

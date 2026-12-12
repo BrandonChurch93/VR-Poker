@@ -6017,6 +6017,44 @@ THE THRESHOLD NAMED: a pixel differs when its grey difference (PIL ImageChops.di
 - The largest cell is 29,295 px (28.6% of the cell), night 21 at +24, the age where the falls are widest apart (11.00 deg). The smallest that is not 0: 11,384 px, night 14 at +88 (2.11 deg apart).
 - What the count cannot say: the film tier; other nights; between whole steps; the one way of each night that was not drawn. Px that differ are not px that an eye marks.
 
+## 74. B6983 (1), (2): ONE STRIP A NIGHT OF THE WHOLE STILL'S DIFFERENCE BOX, THE PX OVER 8 MARKED; WHAT THE PX OUTSIDE THE SHEET'S CELL ARE, BY NAME (written 6:24 AM MT, Dec 12)
+
+By python over the 36 stills already drawn; no start, no page. Forecast pushed first (5ef4c2bd, 6:22 AM). One process, 13 s; root 1,681 MB before the read. Nothing offered, named, laid or joined. B6983 (3): the sheet went from the lead to the clerk at 6:02 AM and to two readers at 6:06 AM (STATED by the lead); nothing went from me.
+
+- The strips (prints/b6983/): strip.b6983.n21.difference-box.third.hair.marks.png (3225 x 1473; cut x 559..912, y 147..604) and strip.b6983.n14.difference-box.third.hair.marks.png (2694 x 1308; cut x 559..853, y 144..546). Nine cells across, pixel for pixel. Row 1 the third trial, row 2 the hair trial, row 3 the px over 8 of 255 in red on the third's still in dim grey, the sheet's cell (x 500..820, y 200..520) as a yellow line.
+- MEASURED (python3 boxes.py; prints/b6983/outside.b6983.txt), px over 8 outside the cell, by part:
+
+| night | age | outside the cell | right of x 819 | its box | below y 519 | its box |
+|---|---|---|---|---|---|---|
+| 21 | +12 | 802 | 802 | 820, 159, 883, 375 | 0 | none |
+| 21 | +16 | 1,492 | 1,196 | 820, 210, 899, 464 | 296 | 658, 520, 708, 536 |
+| 21 | +20 | 1,718 | 1,417 | 820, 238, 899, 433 | 301 | 658, 520, 707, 535 |
+| 21 | +24 | 1,898 | 1,549 | 820, 259, 896, 439 | 349 | 658, 520, 715, 535 |
+| 21 | +28 | 2,294 | 1,615 | 820, 252, 896, 434 | 679 | 657, 520, 753, 569 |
+| 21 | +32 | 2,517 | 1,578 | 820, 234, 888, 424 | 939 | 645, 520, 747, 573 |
+| 21 | +36 | 2,742 | 1,265 | 820, 230, 880, 411 | 1,477 | 635, 520, 779, 584 |
+| 21 | +40 | 1,817 | 888 | 820, 239, 871, 402 | 929 | 628, 520, 773, 587 |
+| 21 | +44 | 789 | 357 | 820, 332, 849, 392 | 432 | 622, 520, 763, 591 |
+| 14 | +52 | 262 | 180 | 820, 254, 835, 311 | 82 | 600, 520, 754, 525 |
+| 14 | +56 | 94 | 90 | 820, 260, 835, 302 | 4 | 627, 521, 655, 533 |
+| 14 | +60 | 21 | 20 | 820, 159, 838, 290 | 1 | 630, 524 |
+| 14 | +64 | 42 | 42 | 830, 156, 838, 212 | 0 | none |
+| 14 | +68 | 51 | 51 | 830, 172, 838, 209 | 0 | none |
+| 14 | +84 | 4 | 4 | 840, 176, 840, 179 | 0 | none |
+| 14 | +88 | 1 | 0 | none | 1 | 642, 524 |
+
+  Night 14 at +48 and +92: 0. On no cell does a px lie above the cell (y under 200, x 500..819) or left of it (x under 500).
+- (2) What the px outside the cell are, BY EYE of the strips alone (a name, not a word of the look):
+  1. Right of x 819, both nights: the cigar's smoke. Two thin curved lines rise from the cigar's end over the curtain, one where each build's cigar stands.
+  2. Right of x 819, night 21 at +16 to +28: also the cigar's own end, where it passes the cell's right edge.
+  3. The specks high on the right (to y 159 on night 21 at +12, to y 156 on night 14): the upper ends of the same smoke lines.
+  4. Below y 519, night 21 at +16 to +24: the underside of the chin and the throat between the collar's points.
+  5. Below y 519, night 21 from +28: the same, and a shade on the collar's right point and the lapel that runs down to the glass's rim and the fingertips. I take it for the head's and the cigar's shadow; that is not read in the code: UNKNOWN.
+  6. Night 14: the smoke lines on the right; below, a few px at the collar under the chin (82 at +52, 4, 1, 1 after).
+- SLIP of mine, named: section 73 and my 6:04 AM mail wrote of px "above y 200 at +12 (to y 159)" as outside the cell upward. By part they lie right of x 819 (x 820..883); none lies above the cell.
+- MISSES against the forecast: N2 fell at +28 and +32 on night 21 (right of x 819 is still the larger part there: 1,615 against 679, 1,578 against 939; below is the larger only from +36). N3 fell in two of its three names: on the right it is the cigar's smoke, not what the head throws on the curtain; above the cell there is nothing. N1 held to the px.
+- What the strips cannot say: the film tier; other nights; between whole steps; the one way of each night that was not drawn. Whether the smoke's place follows the head by rule or by chance of the tick is not read.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -6280,3 +6318,5 @@ ADDED Dec 12 (section 71, B6960): one strip of the way in, night 21, rough, nine
 ADDED Dec 12 (section 72, B6971): one sheet by lot for the blind readers, by python from the stills of nights 21 and 14, no start and no page: four rows, the third trial's and the hair trial's strip side by side with the sides by lot, one row with the same strip twice, one earlier row again with its sides changed; no name, hash or number in the picture; the key in no commit, to the lead alone. The 105 files and the film tier stay not granted. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
 
 ADDED Dec 12 (section 73, B6975): by python over the 36 stills, no start: px whose grey difference between the third trial and the hair trial is over 8 of 255, in each of the sheet's 18 cells (x 500..820, y 200..520): night 21, 12,085 to 29,295 px (11.8% to 28.6% of the cell); night 14, 0 at +48 and +92, 11,384 to 27,344 px between; the cell holds 0.903 to 1.000 of the whole still's count. A count to lie beside the readers' words; it calls nothing MET. The sheet and its key are the lead's; nothing went from me to the clerk or a reader. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
+
+ADDED Dec 12 (section 74, B6983): one strip a night of the whole still's difference box, the px over 8 marked, the third and the hair trial beside it, by python over the 36 stills, no start. The px outside the sheet's cell, BY EYE of the strips alone: on the right the cigar's smoke (two thin lines, one for each build) and at +16 to +28 on night 21 the cigar's end; below, on night 21, the underside of the chin, the throat between the collar's points and from +28 a shade on the collar, the lapel and down to the glass. None lies above the cell or left of it. B1 stays on the NOT MET list in those words. The lead calls nothing MET.
