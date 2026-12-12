@@ -1,0 +1,20 @@
+c263.py: label c262p. Dark is Lum under 40. The page as it stands (every shadow on) for the standing film, the third copy and the fourth copy; c245p names the 13 and the 6. The check's number is the dark px of the mouth's piece in the box.
+the picture's right: point 2342 at px [912.1, 540.5]; box x 906 to 915, y 540 to 545; patch 5551 px.
+   the standing film: THE CHECK'S NUMBER 38 (px of the piece in the box 38); hollow px of the box 38, Lum 7.5 to 28.0, at 40 or over 0; the corner point here: 2342 at [912.1, 540.5]
+   the third copy: THE CHECK'S NUMBER 30 (px of the piece in the box 38); hollow px of the box 38, Lum 24.3 to 48.5, at 40 or over 8; the corner point here: 2342 at [912.1, 540.5]
+   the fourth copy: THE CHECK'S NUMBER 30 (px of the piece in the box 38); hollow px of the box 38, Lum 24.3 to 48.5, at 40 or over 8; the corner point here: 2342 at [912.1, 540.5]
+   THE 13 px (hollow and dark in the box on c245p), x,y: Lum on the standing film / the third copy / the fourth copy: 911,540: 12.3 / 38.4 / 38.4; 911,541: 9.1 / 40.9 / 40.9; 910,542: 20.3 / 27.9 / 27.9; 911,542: 7.5 / 45.5 / 45.5; 912,542: 12.0 / 48.5 / 48.5; 910,543: 15.9 / 33.2 / 33.2; 911,543: 9.1 / 45.7 / 45.7; 912,543: 18.7 / 47.1 / 47.1; 910,544: 10.9 / 38.8 / 38.8; 911,544: 14.6 / 45.1 / 45.1; 909,545: 21.3 / 27.7 / 27.7; 910,545: 11.2 / 41.9 / 41.9; 911,545: 28.0 / 46.6 / 46.6
+   OF THOSE 13: at 40 or over on the standing film 0, on the third copy 8, on the fourth copy 8; Lum on the fourth copy 27.7 to 48.5
+   PX OF THE PATCH THAT DIFFER, the fourth copy against the third copy: 0 of 5551 (part differs 0); in the box 0; none
+   PX OF THE PATCH THAT DIFFER, the fourth copy against the standing film: 33 of 5551 (part differs 0); in the box 21; hollow 20 (Lum by 1.2 to 38.0); skin 13 (Lum by 0.2 to 15.5)
+the picture's left: point 1705 at px [762.1, 545.9]; box x 759 to 768, y 545 to 550; patch 5551 px.
+   the standing film: THE CHECK'S NUMBER 27 (px of the piece in the box 27); hollow px of the box 27, Lum 15.6 to 26.7, at 40 or over 0; the corner point here: 1705 at [762.1, 545.9]
+   the third copy: THE CHECK'S NUMBER 27 (px of the piece in the box 27); hollow px of the box 27, Lum 15.6 to 26.7, at 40 or over 0; the corner point here: 1705 at [762.1, 545.9]
+   the fourth copy: THE CHECK'S NUMBER 27 (px of the piece in the box 27); hollow px of the box 27, Lum 26.4 to 39.4, at 40 or over 0; the corner point here: 1705 at [762.1, 545.9]
+   THE 6 px (hollow and dark in the box on c245p), x,y: Lum on the standing film / the third copy / the fourth copy: 762,545: 15.6 / 15.6 / 39.4; 763,545: 20.8 / 20.8 / 34.8; 764,545: 24.6 / 24.6 / 30.7; 763,546: 22.8 / 22.8 / 34.4; 764,546: 25.1 / 25.1 / 29.6; 764,547: 25.0 / 25.0 / 29.1
+   OF THOSE 6: at 40 or over on the standing film 0, on the third copy 0, on the fourth copy 0; Lum on the fourth copy 29.1 to 39.4
+   PX OF THE PATCH THAT DIFFER, the fourth copy against the third copy: 42 of 5551 (part differs 0); in the box 15; hollow 28 (Lum by 0.2 to 33.2); skin 14 (Lum by 0.2 to 21.7)
+   PX OF THE PATCH THAT DIFFER, the fourth copy against the standing film: 42 of 5551 (part differs 0); in the box 15; hollow 28 (Lum by 0.2 to 33.2); skin 14 (Lum by 0.2 to 21.7)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. Nothing started. Nothing deleted. No test, no bar, no list changes. It names no value for any file and calls nothing MET.
+(0 lines left out of 19; limit 40)

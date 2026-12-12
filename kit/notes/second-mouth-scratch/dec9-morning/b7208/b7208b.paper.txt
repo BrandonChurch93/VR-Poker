@@ -1,0 +1,31 @@
+b7208b paper, clock read 2:30:06 PM MT Dec 12
+Mail 575, the second mouth's builder to the lead: end mail of B7208, the one cut attached.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES of mine: the forecast said each left px rises 0 to 15; one rose 23.8. Mail 574 said sent late; it went 10 s before due.
+MEASURED. MAKE (python3 -B /tmp/l99/c260.py 30): /tmp/t7208/base.sixNormals.film.glb, sha 1acd18b78820. Both files read back from disk, set byte by byte: 67 bytes differ, all in the 72 of the six normals.
+START (bash /tmp/l99/c262.sh 40 c262p): 2:23:52 to 2:27:20 PM, rc 0, 210 s of 300; lowest disk 3,432 MB, memory 4,423 MB.
+BOXES (python3 -B /tmp/l99/c263.py 40 c262p), right / left: standing film 38 / 27; third copy 30 / 27; fourth copy 30 / 27. RED still; limit 0. Forecast 28 to 30, 25 to 27.
+RIGHT 13 px: fourth equals third at every px. Lum 7.5 to 28.0 on the standing film; 27.7 to 48.5 on both copies, 8 at 40 or over.
+LEFT 6 px, Lum on standing film and third alike / on fourth: 15.6 / 39.4; 20.8 / 34.8; 24.6 / 30.7; 22.8 / 34.4; 25.1 / 29.6; 25.0 / 29.1. None reaches 40.
+CUT (python3 -B /tmp/l99/c264.py 12 c262p), 960 by 480: panes left to right standing film, third copy, fourth copy; top row the picture's left corner, bottom row its right. Lum as grey at 8 times, not the page's colour. No marks, no words: STATED from my own look.
+B7216 (4), Mail 573: the left 6 px lie on one face (12493, 12202, 12201); of the right 13, 9 on rim copies' faces, 4 on face 12273, 12322, 12321.
+
+NOT MET, worst first, none taken off: the 15 lines of t79.table.txt by name; lines 16, 17, 18; film rows 1, 12 left, 13 RED, with 5, 7, 8, 9, 15 RED; rows 7 and 8 red by name (row 7's green on the trial meets nothing); rows 2, 3, 4, 6, 14, 16 green on the base and no end MET; row 12 right RED at the turn of c115; rows 10 and 11 under the named weakness; the road by the turn closed NOT MET; trials w13, w11, wl14, wr07 closed NOT MET; F2, F3, nk1, trial (a) and the knobs on paper; my two bands as not holding; the lamps' and the grade's side of rows 7 and 8; bcbbbe7c not placeable; neither end MET; the lay's naming of the part at the lip's edge; the lamps' sum at the +x end; the cause of the dark px at the +x end not found.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: ONE start, no make: the fourth copy, film tier, the hold, Donnie's top light's shadow off.
+Tool: c257.sh through a sed (file and sha guard alone), c245.gen.mjs as pushed. Bound 300 s.
+Forecast: right 0, left 0 to 2.
+It tells if the left 6 pass 40 with that shadow off. This start, every shadow on, cannot (B7216 (3)).
+ASK 2, if you want the one point parted: ONE make (third copy, 12493 alone) and ONE start the same way.
+It tells if 12493 alone carries the left side.
+ASK 3: may I read fit_mouth.py (mine; by file, no start) for the line that gave the six their normals?
+ASK 4: your word on the shadow. With every shadow on both corners stay red on every copy. I name no value.
+Until you rule: the check as written, red by name; no wording chosen.
+No src line. No test changed. Nothing placed, offered or laid. No mail to either owner.
+If no answer by my next mail: I take ASK 3 alone, the tool pushed first, and say so.
+UNKNOWN: headset. NOT DONE: the start of (iii); ASK 1 to 4.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

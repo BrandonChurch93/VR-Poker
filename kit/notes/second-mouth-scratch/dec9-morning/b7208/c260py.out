@@ -1,0 +1,13 @@
+c260.py, the one make of B7208 (2). THE THIRD COPY /tmp/t7102/base.rimNormal.film.glb: 7732964 B, sha256 e7d3b2f24be6. THE STANDING FILM: 7732964 B, sha256 1b847a62d9b9.
+THE HEAD'S NORMAL: accessor 14, 12499 points, at bytes 3162412 to 3312400. The six points' normals lie at bytes 3312328 to 3312400 (72 bytes), the last six of it. Other accessors that read those bytes: 0.
+THE COMMON NORMAL as point 12202 bears it: [0.000, 0.447, 0.894]; points of the head that bear those very bytes: 313.
+THE SIX BEFORE: 12493 [-0.681, -0.720, 0.136]; 12494 [-0.076, -0.090, 0.993]; 12495 [0.077, -0.554, 0.829]; 12496 [-0.327, -0.250, 0.911]; 12497 [-0.385, -0.713, 0.586]; 12498 [-0.297, -0.780, 0.552]
+WRITTEN /tmp/t7208/base.sixNormals.film.glb: 7732964 B (the third copy 7732964 B); sha256 1acd18b78820.
+THE CHECK, both files read back from disk and set side by side byte for byte: bytes that differ 67, the first at 3312328, the last at 3312398; every one within the 72 bytes of the six normals: True; the file before byte 3312328 the same: True; from byte 3312400 on the same: True. So every value but those six normals is the same: True
+THE SIX AFTER, in the new file: 12493 [0.000, 0.447, 0.894]; 12494 [0.000, 0.447, 0.894]; 12495 [0.000, 0.447, 0.894]; 12496 [0.000, 0.447, 0.894]; 12497 [0.000, 0.447, 0.894]; 12498 [0.000, 0.447, 0.894]; each the very bytes of point 12202: True
+AGAINST THE STANDING FILM: bytes that differ 917, all within the head's NORMAL: True.
+THE KEPT FILES AFTER: the third copy e7d3b2f24be6, the standing film 1b847a62d9b9 (as before: True).
+The new file's sha is written to /tmp/l99/c260.fourth.sha for the page tool's guard.
+It stands on no road: under /tmp only, laid nowhere, pushed nowhere. No point moved; no shape changed. Nothing deleted. It calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+(0 lines left out of 12; limit 30)
