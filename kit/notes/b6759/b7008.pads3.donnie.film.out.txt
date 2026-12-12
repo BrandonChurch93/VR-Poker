@@ -1,0 +1,11 @@
+donnie-body.film.glb start tick 38868
+extensionsUsed ['KHR_materials_specular', 'KHR_materials_sheen'] skins 1 meshes 13 animations 47
+pad points 255: index 51, middle 51, pinky 51, ring 51, thumb 51
+donnie-body.film.glb, clip donnie.action.top-up-his-money.1, steps 0 to 5 from tick 38868; breath print; turns none
+step tick | print: listed, row 1, row 2 | (A) the clip alone: hand_R flat / over 740; listed, row 1 (deepest), row 2; lowest pad y flat finger | (B) with the going-over: the same | the lift, mm
+0 38868 | 0,0,0 | 613.4 / +67.0; 0, 0 (0.0), 0; 753.2 510.6 pinky | 613.4 / +67.0; 0, 0 (0.0), 0; 753.2 510.6 pinky | -5.0
+1 38872 | 144,144,138 | 626.2 / +48.3; 156, 155 (23.6), 151; 728.4 526.4 pinky | 626.2 / +48.3; 156, 155 (23.6), 151; 728.4 526.4 pinky | -5.0
+2 38876 | 192,192,177 | 651.9 / +11.0; 204, 204 (74.1), 192; 677.9 555.8 pinky | 651.9 / +11.0; 204, 204 (74.1), 192; 677.9 555.8 pinky | -4.9
+3 38880 | 134,127,0 | 677.6 / -26.3; 141, 131 (124.8), 1; 627.2 591.7 pinky | 677.6 / -26.3; 141, 131 (124.8), 1; 627.2 591.7 pinky | -4.8
+4 38884 | 0,0,0 | 703.4 / -63.5; 0, 0 (0.0), 0; 577.4 630.1 pinky | 703.4 / -63.5; 0, 0 (0.0), 0; 577.4 630.1 pinky | -4.6
+5 38888 | 0,0,0 | 729.3 / -100.7; 0, 0 (0.0), 0; 528.7 659.0 ring | 729.3 / -100.7; 0, 0 (0.0), 0; 528.7 659.0 ring | -4.4

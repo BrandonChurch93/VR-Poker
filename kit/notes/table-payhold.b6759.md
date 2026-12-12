@@ -2554,3 +2554,35 @@ WHAT THIS SAYS: on the 18 steps and 3 idle ticks read, the drawn hand_R is the f
 with the code's own turn of the chest laid on, within 0.01 mm. Whether the 4.8 to 5.7 mm of 42.3 line 5 is thereby
 FOUND is the lead's to rule.
 NOT READ: any other night, seed or man; Donnie's breath by the files alone.
+
+### 45.1 (B7008 (2)): three sums from my NOT DONE lines. By sum, no start
+The tool: b7008.pads3.py.txt, the sum of 44.1 with any steps of the clip, the breath's three ways, and the look's
+turn of the chest laid on as man.ts lines 221 to 230 lay it, its size given a step from the start of 44.3.
+TOOL CHECK (b7008.pads3.vince.s3.turn.out.txt): Vince's rough file on seed 3's top up with the going-over, the
+breath and the code's six turns of 44.3 gives, on steps 0 to 5, listed 0, 65, 77, 38, 0, 0; row 1 0, 6 (3.7 mm), 77
+(15.0), 26 (12.3), 0, 0; row 2 0, 0, 75, 6, 0, 0; the lowest pad 742.6, 737.0, 739.7 mm at 504.8, 542.7, 585.8 mm
+out. The print of 6:05 AM reads the same on every one of these numbers (hand_R's flat within 0.1 mm). The 15
+against 6 and 31 against 26 of 43.1 line 5 were the turn.
+(i) DONNIE'S FILM FILE, his top up before his call of seed 1987, steps 0 to 5, the breath's lift set from the rough
+print's hand_R: 255 pad points (51 a finger) against 242. Steps 1, 2, 3: row 1 155 (23.6 mm), 204 (74.1), 131
+(124.8); row 2 against the film table's file 151, 192, 1. (Rough, 44.1: 144, 192, 127; 138, 177, 0.) Steps 0, 4, 5:
+0. The clip alone and with the going-over are the same numbers. hand_R and the lowest pad's height equal the rough
+file's within 0.1 mm on steps 2 to 5 (728.4 against 728.6 mm on step 1). No print of the film body exists.
+(ii) DONNIE'S STEPS 6 TO 9, the clip's pose alone, no breath laid on (his is the face's, up to 5 mm either way
+when plain). NO PRINT is in my hand for them: as drawn on the night read he leaves the top up at step 5. The clip
+has 21 steps (0 to 20) in both files.
+- hand_R, flat / against the felt's top: 742.3 / -115.0; 717.2 / -104.1; 667.2 / -82.2; 617.6 / -60.4 mm.
+- Rough: row 1 0, 0, 123 (196.1 mm under), 196 (166.3) of 242; row 2 0, 0, 0, 4; lowest pad 508.4, 524.6, 555.9,
+  585.7 mm high at 679.3, 646.2, 594.6, 534.8 mm out. On steps 6 and 7 every pad point is outside the 600 mm edge.
+- Film: row 1 0, 0, 130, 207 of 255; row 2 0, 0, 0, 2.
+(iii) VINCE'S PADS ON SEED 1987, rough file, with the going-over, his breath and the code's turn of 44.3. NO PAD
+PRINT is in my hand for these ticks (the prints of 37c5b713 print pads only beside a stack; none is there then).
+hand_R of the sum equals those prints' within 0.1 mm on all 12 steps.
+- His top up before his ante (68,312 to 68,335), steps 0 to 5: listed 35, 109, 97, 44, 0, 0; row 1 0, 61 (9.1 mm),
+  97 (20.0), 32 (16.8), 0, 0; row 2 0, 35, 91, 9, 0, 0; lowest pad 737.1, 732.0, 735.2 mm on steps 1 to 3.
+- His top up before his call (93,680 to 93,703), the turn 0: listed 31, 109, 91, 41, 0, 0; row 1 0, 46 (13.3 mm),
+  91 (18.9), 32 (15.5), 0, 0; row 2 0, 25, 78, 9, 0, 0; lowest pad 738.0, 733.1, 736.5 mm.
+- The clip's pose alone on the same ticks: row 1 2 (1.5 mm), 63, 78, 10, 0, 0 and 2 (0.7), 59, 77, 9, 0, 0.
+- More points and deeper than on seed 3 (6, 77, 26; 15.0 mm): his breath stands 3.0 to 4.0 mm lower on these ticks
+  (+0.8 to +1.5 mm on seed 3's).
+These are sums, not prints: they call no bar MET and name no red of a row of record.

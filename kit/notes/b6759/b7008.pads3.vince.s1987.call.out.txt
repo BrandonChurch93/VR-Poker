@@ -1,0 +1,11 @@
+vince-body.rough.glb start tick 93680
+extensionsUsed ['KHR_materials_specular', 'KHR_materials_sheen'] skins 1 meshes 3 animations 33
+pad points 229: index 46, little 45, middle 46, ring 46, thumb 46
+vince-body.rough.glb, clip vince.action.top-up-his-money.1, steps 0 to 5 from tick 93680; breath sine; turns none
+step tick | print: listed, row 1, row 2 | (A) the clip alone: hand_R flat / over 740; listed, row 1 (deepest), row 2; lowest pad y flat finger | (B) with the going-over: the same | the lift, mm
+0 93680 | - | 663.9 / +73.4; 65, 2 (0.7), 0; 745.5 496.5 ring | 662.1 / +67.9; 31, 0 (0.0), 0; 748.8 490.3 ring | -3.3
+1 93684 | - | 670.0 / +87.0; 77, 59 (11.9), 51; 740.1 520.1 ring | 665.9 / +80.9; 109, 46 (13.3), 25; 738.0 508.9 ring | -3.0
+2 93688 | - | 679.1 / +100.6; 77, 77 (14.8), 77; 737.2 554.1 little | 674.6 / +95.5; 91, 91 (18.9), 78; 733.1 545.3 little | -2.8
+3 93692 | - | 690.9 / +114.2; 13, 9 (12.4), 3; 739.6 590.4 little | 687.9 / +111.2; 41, 32 (15.5), 9; 736.5 585.1 little | -2.5
+4 93696 | - | 705.3 / +127.8; 0, 0 (0.0), 0; 748.2 644.9 little | 705.3 / +127.8; 0, 0 (0.0), 0; 748.2 644.9 little | -2.2
+5 93700 | - | 722.2 / +141.5; 0, 0 (0.0), 0; 763.7 692.8 little | 722.2 / +141.5; 0, 0 (0.0), 0; 763.7 692.8 little | -1.8
