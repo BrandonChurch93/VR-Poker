@@ -3117,3 +3117,28 @@ nothing); its stderr kept under /dev/shm/s1/. Forecast:
 - HW1: his reader prints the same warning, at its own line that
   sets the shaded normal to length 1, and its numbers on stdout
   are those of the record (715 of 799 in the box).
+
+## His reader's own warning: the read (5:57 PM MT). HW1 held; the UNKNOWN is closed
+
+His reader shape_normals.py not changed; forecast at 0b325c9ac
+before the run; it wrote nothing (no --report); my tree clean
+after. TIER film, ecafd11e, NOT FITTED.
+- HW1 held: his reader prints "RuntimeWarning: invalid value
+  encountered in divide" at its line 47, the line that sets the
+  shaded normal to length 1 (the line my reader copies), exit
+  0, and its stdout reads 715 of 799 in the box, as its record
+  b6437/b6609_his_reader_shape_normals_at_f133_peak_on_film_
+  ecafd11e.json.
+Where the warning comes from, by a line of my own, NOT a
+committed reader (numpy on ecafd11e's draw head): of 15,756
+points 466 hold a rest normal of length 0; of the 26,531
+triangles the 18,675 skin triangles (those that own texels,
+by donnie-head.film.json) use none of the 466; 1,109 of the
+7,856 other triangles use one or more. So the division of 0
+by 0 falls on points no skin triangle uses, and no count or
+mm2 of his reader or of mine at these reads leans on it. Read
+against his records: the reader and the record are his; the
+466 are not in his records by that number that I have sought
+(not sought further). I change nothing: the rest skin's
+normals are not mine to change, and the tool is his.
+Forecasts in all: 268 cells, 68 not held, 2 not judged.
