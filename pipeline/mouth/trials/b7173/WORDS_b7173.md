@@ -45,3 +45,14 @@ What each outcome names, and no more: (K3) HELD: the 19 px lie on triangles the 
 by the lay. (K5) HELD: a px is the mean of 4 samples and its samples lie on triangles of two parts; each part's paint fills its own.
 (K5) FELL: the px that fail are listed with each sample's front triangle, the next one behind it and the depth between; no cause
 named past that. Any FELL is said first, as it came.
+
+## Added 1:09 PM MT, after lay_1.out (exit 0, 3 s), before the second run. (K3) fell 18 of 19; (K6) fell; said first in the paper
+
+The reader gets one option (`other`: the places the other way) and three rows more. Nothing else in it changes. Read from
+lay_1.out before these words (so the level rule below is made after seeing its table, said): the full paint is 156, 221, 86; a px
+with 1, 2, 3 samples of paint shows G near 146, 191, 210 to 214.
+- The level rule, mine, for this read alone: samples of paint in a painted px by its G: 1 under 175; 2 from 175; 3 from 206; 4 from 218.
+- (K7) for (b): at each of the 31 px the two parts' samples by that rule sum to 4 or fewer: 31 of 31; 27 or more sum to 4.
+- (K8) for (a): with the places the other way (1 - x), 17 or more of the 19 px have a sample on a triangle with one or two corners
+  of part 5; (581, 530) is one of them.
+- (K9) Of the 19 px, more rose in luma in the lift still than fell (print: how many of each).

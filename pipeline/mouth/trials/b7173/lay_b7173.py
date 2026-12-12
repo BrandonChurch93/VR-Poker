@@ -2,7 +2,8 @@
 # lay_b7173.py (B7173 (3); WORDS_b7173.md pushed first; pushed before it runs). By file, no page: it lays the head's triangles on the still's
 # px by b7118's corner file (each point as the page's own vertex text placed it, frame 46, c1) and names, at each of the 4 sample places of a
 # px, the front triangle. It reads b6374's kept stills and b7118's pair with read_b6374.py's rule. It makes no still, changes nothing, names no cause.
-import json, struct, base64, hashlib, collections
+import json, struct, base64, hashlib, collections, sys
+OTHER = len(sys.argv) > 1 and sys.argv[1] == "other"   # added after lay_1.out: the places the other way, and rows (K7) to (K9)
 import numpy as np
 from PIL import Image
 row = lambda name, ok, fore, came: print(f"({name}) {'HELD' if ok else 'FELL'} | forecast: {fore} | came: {came}")
@@ -54,7 +55,9 @@ for way in (0, 1):
         ag = sum(int(((nall[k] > 0) & cut(df[k])).sum()) for k in (1, 3, 4, 5)); mis = sum(int(((nall[k] > 0) ^ cut(df[k])).sum()) for k in (1, 3, 4, 5))
         print(f"   the lay, places {'as laid' if way == 0 else 'with 1 - x'}, {MODES[mo]}: part 5: px with a sample on a triangle all of part 5 {int(S.sum())}; in both with the px that differ in its painted still {both}, the lay alone {onlyS}, the still alone {onlyD} | parts 1, 3, 4, 5 together: in both {ag}, in one alone {mis}")
         if best is None or (both - onlyS - onlyD) > best[0]: best = (both - onlyS - onlyD, way, mo, both, onlyS, onlyD)
-_, way, mo, both, onlyS, onlyD = best; T, nall, nm5 = counts(mo, way); off = way * 4 * nx * ny
+_, way, mo, both, onlyS, onlyD = best
+if OTHER: way = 1 - way; print("OPTION other: the places the other way, the same side rule")
+T, nall, nm5 = counts(mo, way); off = way * 4 * nx * ny
 print(f"the way used below: places {'as laid' if way == 0 else 'with 1 - x'}, {MODES[mo]} (the head's side by b6374's print: {d['setup']['headSide']})")
 row("K1", both >= 170, "part 5, c1: 170 or more px in both (a sample on a triangle all of part 5; differs in part 5's painted still, 180)", f"in both {both}, the lay alone {onlyS}, the still alone {onlyD}; the px that differ in that still {int(df[5].sum())}")
 m50 = int((mixed & has5 & (tp == 0).any(axis=1)).sum()); kinds = collections.Counter(tuple(sorted(set(r.tolist()))) for r in tp[mix5])
@@ -88,3 +91,10 @@ for k in (4, 5, 1):
         mk = (nall[k] == s) & (cut(df[k]) if s else np.ones((ny, nx), bool)); cols = collections.Counter(tuple(v) for v in cut(Bp[k])[mk].tolist()); print(f"   part {k}, {s} of 4: px {int(mk.sum())}; {cols.most_common(2)}; of them that differ in its painted still {int((mk & cut(df[k])).sum())}, that pass the rule {int((mk & cut(P[k])).sum())}")
 m4 = nall[4] == 4; c4 = collections.Counter(tuple(v) for v in cut(Bp[4])[m4].tolist()); top = c4.most_common(1)[0] if c4 else (None, 0)
 row("K6", int(m4.sum()) > 0 and c4.get((124, 210, 63), 0) * 2 > int(m4.sum()), "in part 4's painted still, of the px whose 4 samples are all on triangles all of part 4, more than half are 124, 210, 63", f"{c4.get((124, 210, 63), 0)} of {int(m4.sum())}; the commonest {top}")
+lev = lambda g: 0 if g < 100 else 1 if g < 175 else 2 if g < 206 else 3 if g < 218 else 4
+sums = [sum(lev(int(Bp[k][y, x][1])) for k in P if P[k][y, x]) for y, x in zip(ys2, xs2)]
+row("K7", all(s <= 4 for s in sums) and sum(1 for s in sums if s == 4) >= 27 and len(sums) == 31, "at each of the 31 px the two parts' samples by the level rule sum to 4 or fewer: 31 of 31; 27 or more sum to 4", f"sums {sorted(collections.Counter(sums).items())}; 4 or fewer {sum(1 for s in sums if s <= 4)} of {len(sums)}; over 4 at {[(int(x), int(y)) for (y, x), s in zip(zip(ys2, xs2), sums) if s > 4]}")
+ok8 = [(int(x), int(y)) for y, x in zip(ys19, xs19) if nm5[y - y0, x - x0] >= 1]
+row("K8", OTHER and len(ok8) >= 17 and (581, 530) in ok8, "with the places the other way, 17 or more of the 19 px have a sample on a triangle with one or two corners of part 5; (581, 530) is one", f"{'the places the other way' if OTHER else 'NOT this run (the option was not given)'}: {len(ok8)} of {len(ys19)}; (581, 530) among them {(581, 530) in ok8}; those without {[(int(x), int(y)) for y, x in zip(ys19, xs19) if nm5[y - y0, x - x0] < 1]}")
+L = lambda M: 0.299 * M[..., 0] + 0.587 * M[..., 1] + 0.114 * M[..., 2]; dl = (L(Fl) - L(A2))[n19]; up, dn = int((dl > 0).sum()), int((dl < 0).sum()); dall = (L(Fl) - L(A2))[D]
+row("K9", up > dn, "of the 19 px, more rose in luma in the lift still than fell", f"rose {up}, fell {dn}, the same {int((dl == 0).sum())}; luma change least {dl.min():.1f}, greatest {dl.max():.1f} | of all {int(D.sum())} that differ: rose {int((dall > 0).sum())}, fell {int((dall < 0).sum())}; the px that fell, by (a sample all of part 5, a sample with one or two corners of part 5): {dict(sorted(collections.Counter((int(nall[5][y - y0, x - x0] > 0), int(nm5[y - y0, x - x0] > 0)) for y, x in zip(*np.where(D & ((L(Fl) - L(A2)) < 0)))).items()))}")
