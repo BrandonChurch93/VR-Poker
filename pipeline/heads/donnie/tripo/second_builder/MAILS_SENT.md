@@ -808,3 +808,16 @@ Why: NOT READ. Nothing MET. Item 209.
 Next: forecast, one start: two rows, upper knot at weight 1. Mail 7:55 AM.
 
 SENT 7:29 AM MT Dec 12 (the words above, 146 by wc -w).
+
+## Mail of 7:52 AM MT Dec 12 (148 words)
+
+Clock 7:52 AM MT. Disk / 2979 MB. Tip e0d32db4c. By sum; no head file made; nothing fitted, drawn, offered.
+A MISS OF MINE FIRST: OB's start lost two of four runs: record name over 255 bytes; no number seen. Said, pushed (3fe5962fc), then a second start under B6945 (2). Both inside bound.
+MISSES FIRST: 159 of 717 forecasts fallen, 5 not judged. New: OB3, OB6.
+NOT FITTED; his records hold none; files b6437/b6945_*_at_weight_1_*.
+Two rows, upper knot at 1 (at twice the mean; scaled):
+His laugh's peak, film ecafd11e: mean off 11.49 (12.23; 11.52); in 100 over 20: 13.6 (16.1; 13.8). Bar 5; 5.
+Every frame, film: mean off 3.791 (3.54; 4.723); further off 262,273 (234,386; 351,693). Rough 0ede6f9a: 4.263 (4.132; 5.665); 180,888 (188,061; 318,406).
+None picked.
+Why: NOT READ. Nothing MET. Item 210.
+Next: forecast, one start: his laugh's peak by rows standing. Mail 8:18 AM.
