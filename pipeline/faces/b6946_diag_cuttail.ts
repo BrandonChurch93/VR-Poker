@@ -3,7 +3,14 @@ import { config } from "../../src/core/config";
 import type { World } from "../../src/core/world";
 import { startNight } from "../../src/capture/worldtake";
 import { turnAt } from "../../src/faces";
-import { downHeadPitchCapDeg, LAUGH_PITCH_CAP_EASE_TICKS, MAX_DOWN_HEAD_PITCH_DEG } from "../../src/faces/live";
+import {
+  HEAD_NUMBERS_STATED,
+  LAUGH_PITCH_CAP_EASE_TICKS,
+  MAX_DOWN_HEAD_PITCH_DEG,
+  addsAt,
+  downHeadPitchCapDeg,
+  lookAtTick,
+} from "../../src/faces/live";
 import type { Seat } from "../../src/faces/types";
 
 const OUT = process.argv[2] || "/tmp/b6946_diag_cuttail.json";
@@ -25,6 +32,11 @@ const SETS: Record<string, Array<{ preset: "night.first" | "night.later"; seed: 
     { preset: "night.later", seed: 2 },
     { preset: "night.later", seed: 3 },
     { preset: "night.later", seed: 1987 },
+  ],
+  before_p2_unread: [
+    { preset: "night.first", seed: 1987 },
+    { preset: "night.later", seed: 2 },
+    { preset: "night.later", seed: 3 },
   ],
 };
 
@@ -148,10 +160,12 @@ for (const { preset, seed } of NIGHTS) {
 
       let p96 = p16;
       if (cap16.active !== cap96.active || cap16.ease !== cap96.ease) {
-        const trRaw = turnAt({ man: "Sal", world: w, tick, config, stepped: true });
-        const rawPitch = trRaw.head.pitch;
-        const c16Deg = downHeadPitchCapDeg("Sal", 0, cap16.active, cap16.ease);
-        const c96Deg = downHeadPitchCapDeg("Sal", 0, cap96.active, cap96.ease);
+        const look = lookAtTick(w, "Sal", tick, config, SAL_SEAT, HEAD_NUMBERS_STATED);
+        const { adds, headPitch } = addsAt(w, "Sal", tick, config, undefined);
+        const rawPitch = look.head.pitch + headPitch;
+        const capJaw = adds.jawOpen ?? 0;
+        const c16Deg = downHeadPitchCapDeg("Sal", capJaw, cap16.active, cap16.ease);
+        const c96Deg = downHeadPitchCapDeg("Sal", capJaw, cap96.active, cap96.ease);
         const check16 = clampPitch(rawPitch, c16Deg) * DEG;
         const err = Math.abs(check16 - p16);
         if (err > maxInlineErrDeg) maxInlineErrDeg = err;
