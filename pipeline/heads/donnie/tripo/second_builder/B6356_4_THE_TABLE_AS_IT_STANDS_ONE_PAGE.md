@@ -3650,6 +3650,86 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   offered.
 - Tally: 724 cells, 162 not held, 5 not judged.
 
+212. Added 7:56 AM MT Dec 12: read OD (run 7:55 AM by its log;
+  forecast 68c35a4e3 pushed first).
+  By sum at ONE face, his laugh's peak (the face of the row B2266
+  (5); weights as forecast NZ names them), NOT FITTED, NO head file
+  made, NO draw (reader 68c35a4e3, a new file of mine; two records
+  b6437/b6945_the_off_at_his_laughs_peak_parted_by_which_shapes_
+  rows_stand_at_the_point_under_rows_scaled_and_rows_made_a_row_
+  on_every_shape_{film_ecafd11e,rough_0ede6f9a}_join_0743e0b4e.
+  json). A wrong number in forecast OD: the records' names are 166
+  and 167 bytes, not 165 and 166.
+  ONE start, inside its bound of 10 minutes (under 1 by its log);
+  disk / at its start 2,977 MB. Heads read back: ecafd11e 0ede6f9a
+  13409779.
+  Film ecafd11e, TIER film, the lips' box, 799 points the face
+  moves, 44 sets of shapes whose rows stand at a point; 15 sets of
+  4 or more rows hold the 267 points.
+  - At how many points each shape's row stands, in all (where 4 or
+    more stand): jawOpen 733 (262); mouthSmileLeft 466 (207);
+    mouthSmileRight 485 (212); cheekSquintLeft 98 (66);
+    cheekSquintRight 116 (71); mouthLowerDownLeft 270 (167);
+    mouthLowerDownRight 293 (167); the three brows 0 (0).
+  - The sets with the most points: points; mean off no rows /
+    SCALED / MADE; over 20 degrees SCALED / MADE:
+    jawOpen, mouthSmileRight, mouthLowerDownRight: 95; 24.76 / 7.17
+    / 7.22; 1 / 1.
+    jawOpen, mouthSmileLeft: 89; 16.5 / 6.49 / 6.5; 1 / 1.
+    jawOpen, mouthSmileLeft, mouthLowerDownLeft: 78; 25.03 / 8.41 /
+    8.73; 5 / 8.
+    jawOpen, mouthSmileRight: 71; 16.68 / 5.94 / 6.28; 0 / 0.
+    jawOpen, mouthSmileRight, cheekSquintRight,
+    mouthLowerDownRight: 46; 63.18 / 38.16 / 37.37; 32 / 31.
+    jawOpen, mouthSmileLeft, cheekSquintLeft, mouthLowerDownLeft:
+    43; 52.65 / 25.81 / 27.18; 19 / 17.
+    jawOpen, mouthSmileLeft, mouthSmileRight: 39; 21.3 / 4.42 /
+    4.43; 0 / 0.
+  - By a line of my own over the record's sets (means of the
+    sets' rounded means): the sets that hold a cheekSquint's row:
+    213 points; mean off SCALED 21.39, MADE 20.97; over 20 degrees
+    76 of SCALED's 110, 71 of MADE's 103. The sets that hold none:
+    586 points; 7.93, 7.91; 34, 32. Sets that hold both
+    mouthSmileLeft and mouthSmileRight: 203 points.
+  Rough 0ede6f9a, TIER rough, the lips' box, 444 points the face
+  moves, 30 sets; 12 sets of 4 or more rows hold the 197 points.
+  - Each shape's row, in all (where 4 or more stand): jawOpen 436
+    (197); mouthSmileLeft 274 (151); mouthSmileRight 298 (175);
+    cheekSquintLeft 56 (41); cheekSquintRight 70 (52);
+    mouthLowerDownLeft 145 (112); mouthLowerDownRight 164 (133);
+    the three brows 0 (0).
+  - The set with the most points: jawOpen, both mouthSmiles, both
+    mouthLowerDowns: 59; 31.55 / 11.66 / 11.89; 5 / 5. Then
+    jawOpen, mouthSmileRight: 55; 19.75 / 7.75 / 7.16; 5 / 4.
+    jawOpen, mouthSmileRight, cheekSquintRight,
+    mouthLowerDownRight: 37; 49.75 / 36.68 / 38.99; 29 / 27.
+  - By the same line of my own: sets that hold a cheekSquint's
+    row: 126 points; SCALED 28.99, MADE 29.51; 70 of SCALED's 107
+    over 20 degrees, 66 of MADE's 96. Sets that hold none: 318
+    points; 11.55, 11.16; 37, 30.
+  OD1 HELD (799, 267, 11.52, 11.39; 444, 197, 16.5, 16.36). OD2
+  FELL (jawOpen's row stands at 262 of the 267). OD3 HELD (0 of
+  799). OD4 HELD (jawOpen, mouthSmileRight, cheekSquintRight,
+  mouthLowerDownRight: 46 points). OD5 FELL (203 points). OD6 HELD
+  (197 of 197).
+  So at the bar's own face on film, the points where a
+  cheekSquint's row stands beside others (213 of 799) carry 76 of
+  SCALED's 110 points over 20 degrees and a mean off of 21.39
+  (MADE 20.97); the 586 other points read 7.93 (MADE 7.91), still
+  over the bar's 5. The two sets jawOpen, mouthSmile, cheekSquint,
+  mouthLowerDown of one side (46 and 43 points) read 38.16 and
+  25.81 under SCALED and hold 51 of the 110. MADE reads beside
+  SCALED in every set named here (within 1.4 degrees on film).
+  The bar's row is his reader's on the HEAD's file; these are sums
+  of no file and turn no part of that row.
+  Sums in memory; no file holds them; nothing here is a fit, a
+  draw or a px; no plan of a mend; no weight, row or set is picked
+  or offered.
+  Read against his records: none holds these (the whole's no-rows
+  cells are his reader's, record b6635, film). Why: NOT READ. No
+  cause supposed. Nothing MET; no set picked or offered.
+- Tally: 730 cells, 164 not held, 5 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

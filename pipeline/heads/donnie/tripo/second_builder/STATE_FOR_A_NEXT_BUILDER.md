@@ -3194,3 +3194,16 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   OC4, OC6 fell. Tally 724 cells, 162 not held, 5 not judged.
 - Sums in memory; no weight, row or set is picked or offered.
 - No start is running. Mail due 8:18 AM.
+
+## Note of 7:56 AM MT Dec 12
+
+- Read OD (item 212; /dev/shm/s1/od.sh; under 1 minute inside a
+  bound of 10; reader 68c35a4e3): his laugh's peak by which
+  shapes' rows stand at the point. Film: the sets that hold a
+  cheekSquint's row: 213 of 799 points, mean off SCALED 21.39,
+  MADE 20.97, 76 of SCALED's 110 over 20 degrees; the other 586:
+  7.93, 7.91, 34. Rough: 126 of 444: 28.99, 29.51, 70 of 107;
+  the other 318: 11.55, 11.16, 37. OD2, OD5 fell. Tally 730
+  cells, 164 not held, 5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 8:18 AM.
