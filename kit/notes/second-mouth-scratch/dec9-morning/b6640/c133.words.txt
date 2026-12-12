@@ -1,0 +1,19 @@
+c133 words, before the run. B6640 (2) (c). By file. No draw, no fit, no build.
+
+c132, SCORED (print c132.out; it ran three times: twice it stopped with no print on a slice of c125 I cut wrongly)
+- S1 HELD: c125's own check G1 holds again.
+- S2 MISSED: base rows marked skin with no scratch row at the same rest place: 197 (forecast 150 to 450: inside; HELD). I write it as it is: HELD.
+- S3 HELD: over the 442 base rows that take a step, scratch to turned: median 6.6 degrees (mean 14.4; within 10 degrees 309; over 20 degrees 61).
+- S4 MISSED: row 1's low end, 19 px: a scratch step at 0 px. The sum for the scratch head stands as stored (0.1371); for turned 0.3689.
+- S5 MISSED: the +x end's 7 px: a scratch step at 0 px.
+- S6 MISSED in part: the four newly dark columns: head skin in front at 4 of 4 px and a step at one point of three at each; but the sum for scratch stands as stored or a little over (0.2390 against 0.2305), not darker as turned (0.1603).
+- A thing I did not forecast: the page's own printed weights at the hold are jawOpen 0.6, mouthSmile 1, mouthLowerDown 1, mouthUpperUp 0.25, cheekSquint 0.75. c131's hold numbers (653 rows over 10 degrees) were made with the ps1 record's weights (0.6, 0.75, 0.4, 0.22, 0.5). So c131's hold numbers are not the page's hold. Not counted anew.
+- A weakness of c132: it carries by rest place. No px of row 1's 26 has all three points at a scratch row's rest place, so the carry cannot follow them; my fit carries by the row.
+
+WHAT c133 READS: how far, at rest, the points under row 1's skin px stand from the nearest scratch row that takes a step at the hold. That holds under either carry.
+
+FORECAST
+T1. Low end's points: the nearest row that takes a step is over 3 mm off for most; none within 1 mm.
+T2. The +x end's points: the same; none within 1 mm.
+T3. The newly dark columns' points: some within 1 mm.
+T4. Of the base's 197 marked skin rows with no scratch row at the same place: over half have a nearest scratch row that takes a step.
