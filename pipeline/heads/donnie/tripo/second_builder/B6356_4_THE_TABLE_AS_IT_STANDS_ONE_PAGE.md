@@ -1660,6 +1660,19 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MET.
 - Tally: 500 cells, 119 not held, 4 not judged.
 
+151. Added 11:57 PM MT: LR, the rough's frames over 10 by the shapes
+  they hold, NO head file made, no rough scratch (readers c1d64f84b
+  and 8a4c01bd3 unchanged; records b6437/b6776_the_3400_frames_...
+  rough_0ede6f9a_join_0743e0b4e.json and b6437/b6776_shapes_that_
+  stand_in_the_listed_frames_over_10_under_every_shape_rows_rough_
+  0ede6f9a_join_0743e0b4e.json): LR1, LR3 held; LR2 FELL. Rough
+  0ede6f9a NOT FITTED, under a row on every shape (57), of 3,293
+  listed frames over 10 degrees: 1,511 (45.9 in 100) hold the frown
+  pair with the noseSneer pair; 1,197 hold neither, 1,194 of them
+  with a viseme, 1,048 with the smile pair. Why: NOT READ. Nothing
+  MET.
+- Tally: 503 cells, 120 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

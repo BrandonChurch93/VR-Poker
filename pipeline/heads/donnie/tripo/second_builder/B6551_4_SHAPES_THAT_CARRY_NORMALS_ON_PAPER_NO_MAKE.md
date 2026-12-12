@@ -7685,3 +7685,35 @@ file made, no rough scratch, no draw.
 - LR3 (a GUESS): of those that hold neither pair, over 9 in 10
   hold a viseme.
 No cause supposed.
+
+### Read LR, run 11:55 to 11:57 PM MT, written 11:57 PM MT
+
+MEASURED by the LE reader (c1d64f84b) with --top 3400 on rough
+0ede6f9a, TIER rough, NOT FITTED, join 0743e0b4e, then by my
+reader of a record (8a4c01bd3); readers not changed. Records
+b6437/b6776_the_3400_frames_with_the_greatest_mean_off_by_sum_the_
+nine_against_a_row_on_every_shape_rough_0ede6f9a_join_0743e0b4e.
+json (1,603,989 B) and b6437/b6776_shapes_that_stand_in_the_
+listed_frames_over_10_under_every_shape_rows_rough_0ede6f9a_join_
+0743e0b4e.json. Heads read back: ecafd11e, 0ede6f9a, scratch
+13409779. NO head file made; no rough scratch; no draw. Read
+against his records: none holds these frames.
+
+- LR1 HELD: 3,297 by the record's own count (3,293 of the listed
+  means, kept to two places, read over 10; the list reaches below
+  10).
+- LR2 FELL: 1,511 of the 3,293 hold the frown pair with the
+  noseSneer pair, 45.9 in 100, not over half.
+- LR3 HELD: of the 1,197 that hold neither pair, 1,194 hold a
+  viseme (99.7 in 100).
+- Of the 3,293: 1,375 lie in the seven line files, 1,918 in 145
+  others; 580 hold the frown pair with no noseSneer, 5 the
+  noseSneer pair with no frown. Of the 1,197 with neither (in 107
+  line files): the smile pair stands in 1,048 (mean byte 92.2),
+  viseme_aa in 810 (115.9); in 12 the mean with rows is over the
+  frame's mean with no rows.
+- So by file the rough differs from the film here: under
+  every-shape rows the film's frames over 10 are 1,259 with 124
+  outside the two pairs; the rough's are 3,293 with 1,197 outside.
+  Why: NOT READ; no cause supposed. Nothing MET.
+- Tally: 503 cells, 120 not held, 4 not judged.
