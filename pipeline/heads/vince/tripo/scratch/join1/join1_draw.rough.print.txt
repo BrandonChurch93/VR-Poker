@@ -1,0 +1,11 @@
+join1_draw.sh rough | BEFORE 7:21:32 PM MT: mem avail 6934 MB; root free 2196M; shm free 3749M
+head given: /dev/shm/join1/pair/9930dc33fa47d344ab9d21ea7b32cb42191cbc8dc5184745f5652e257747c6ac.vince-head.rough.glb | 3539896 B | blob a122e7fa53bfacf9e14fe1861444fdcdf5f4c1f6 | the standing head in the clone: blob b8de1b3f95d5de4ba7b3567688b892013957f8fc | the tree /tmp/vh/game: lights.ts f4ad45012514b5089d3cd818536fe4f0fd9da054, the drawer pipeline/mouth/proofb29.mjs 0062428fce5052cc0a308b20e8c2af97173381bd
+   the game tree: HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634; status [?? pipeline/mouth/page_weights.mjs;?? pipeline/mouth/proofb29.mjs;]
+draw exit 0 in 24 s (124 would be the stop at 900 s); the log's lines without WARN: 1 (all of them follow, each cut at 220 letters)
+/dev/shm/join1/R_rough/vince_rough_cam_laugh.png
+   vince_rough_cam_laugh.png 1297960 B sha256 2ddaf4a7c916e954c207283cafae10f7989510e03959f37f958cb2097cb27d6d | the standing still /dev/shm/join1/S_rough/vince_rough_cam_laugh.png 1298013 B sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112 | the same bytes: NO
+   vince_rough_cam_laugh.png against the older still of Dec 9 (/tmp/vh/sheetD/placed/laughseat/vince_rough_cam_laugh.png, sha256 424652ffafe0da76e91e82adbf4d4b76df2d42dd7e938adfe212950728c8d112): the same bytes: NO
+   weights.jsonl: in the out folder NO, in the standing folder NO: not compared
+   ticks.jsonl: in the out folder NO, in the standing folder NO: not compared
+after: the tree's lights.ts f4ad45012514b5089d3cd818536fe4f0fd9da054 | clone HEAD 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7, status lines 0 | the standing head in the clone b8de1b3f95d5de4ba7b3567688b892013957f8fc | browsers left: 0
+AFTER 7:21:56 PM MT: mem avail 6960 MB; root free 2196M; shm free 3748M
