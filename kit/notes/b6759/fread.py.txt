@@ -1,0 +1,29 @@
+# Reader of the ZZD lines of zz_drawnread: for each stamped stack, by its drawn place tick by tick.
+import sys
+for f in sys.argv[1:]:
+    st={}; ticks=set()
+    for l in open(f):
+        w=l.split()
+        if len(w)<8 or w[0]!='ZZD': continue
+        T=int(w[1]); ticks.add(T)
+        part=w[4]; hid=w[6]; step=w[w.index('step')+1]; wrist=float(w[w.index('wrist')+1]); offw=float(w[w.index('off-world')+1]); offf=float(w[w.index('off-from')+1])
+        st.setdefault(w[2],[]).append(dict(t=T,part=part,hid=hid,step=None if step=='?' else float(step),wrist=wrist,offw=offw,offf=offf))
+    print('==',f.split('/')[-1],'ZZD lines',sum(len(v) for v in st.values()),'stacks',len(st),'ticks',min(ticks) if ticks else None,'to',max(ticks) if ticks else None)
+    for k in sorted(st):
+        r=st[k]
+        parts=[]
+        for x in r:
+            if not parts or parts[-1][0]!=x['part']: parts.append([x['part'],x['t'],x['t']])
+            else: parts[-1][2]=x['t']
+        left=[x['t'] for x in r if x['offf']>0.05]
+        steps=[x for x in r if x['step'] is not None]
+        big=max(steps,key=lambda x:x['step']) if steps else None
+        rides=[x for x in r if x['part']=='rides']
+        nr=min(rides,key=lambda x:x['wrist']) if rides else None
+        fr=max(rides,key=lambda x:x['wrist']) if rides else None
+        hid=[x['t'] for x in r if x['hid']!='false']
+        apart=[x['t'] for x in r if x['offw']>0.05]
+        print('  %s: in print %d to %d; parts %s'%(k,r[0]['t'],r[-1]['t'],' '.join('%s %d-%d'%tuple(p) for p in parts)))
+        print('     first tick off where it lay: %s; largest drawn step %s; over 60 mm: %d'%(left[0] if left else 'never', ('%.1f mm at %d (%s)'%(big['step'],big['t'],big['part'])) if big else 'none', len([x for x in steps if x['step']>60.0])))
+        print('     while it rides (%d ticks): wrist to stack least %s, most %s; hidden on %d ticks; drawn off its world place on %d ticks%s'%(len(rides),('%.1f mm at %d'%(nr['wrist'],nr['t'])) if nr else 'none',('%.1f mm at %d'%(fr['wrist'],fr['t'])) if fr else 'none',len(hid),len(apart),(', %d to %d, the most %.1f mm'%(apart[0],apart[-1],max(x['offw'] for x in r))) if apart else ''))
+        print('     steps over 0.5 mm: '+' '.join('%d:%.1f'%(x['t'],x['step']) for x in steps if x['step']>0.5))

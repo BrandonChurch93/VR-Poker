@@ -1419,3 +1419,37 @@ If a line falls it is said as fallen with its number; no cause beyond the print.
   tick the drawn place and the world place are one again; how many ticks a stack rides.
 - If (b) reads over 60 mm, or a stack is hidden, or (a) falls: said first with its number; no cause beyond the
   print; the two other reads of (2) do not start, and I mail. Nothing is called MET by any of it.
+### 35.2 (1): the reading, MEASURED on 37c5b713 (print kit/notes/b6759/f.37c5b713.s1987.Donnie.txt)
+- Start 3:09:00 AM, exit 0, 1 passed of 1, 59.0 s against 54 forecast and the bound 68; it ended by itself.
+  Commit 37c5b7135897a51398f4d6672874de3ca6be3b16, changes: the one untracked probe; status 0 after. Root 1,857
+  MB before and after.
+- Donnie's call, the 4 stacks of the payment (Donnie.16, .17, .19, .20), by the reader fread.py:
+  - each stands 38,901 to 38,927, rides 38,928 to 38,952 (25 ticks), goes alone 38,953 to 38,962 / 38,962 /
+    38,967 / 38,969, then is drawn as the world has it;
+  - (a) first tick the drawn place is off where it lay: 38,932 on all 4 (forecast 38,929 to 38,932: HOLDS; my
+    sum of 34.4 said 38,928, the touch itself: 4 ticks early, set right in 35.1 before the start);
+  - (b) largest drawn step: 54.5 mm (Donnie.16 and .20) and 50.7 mm (Donnie.17 and .19), each on tick 38,952,
+    the last tick it rides; 0 steps over 60 mm (forecast at or under 60: HOLDS);
+  - (c) drawn wrist (bone hand_R) to the stack while it rides: least 130.4 mm (Donnie.19, tick 38,928), most
+    167.7 mm (Donnie.16, tick 38,952); by stack 149.0 to 167.7, 132.6 to 135.7, 130.4 to 134.7, 148.5 to 166.7 mm
+    (NOT forecast);
+  - (d) hidden on 0 ticks (forecast: HOLDS);
+  - drawn off its world place on 52 to 63 ticks a stack, first 38,902, last 38,969, the most 496.0 mm (NOT
+    forecast; the world has it gone before the draw lets it go: the found thing of B6728 (5), not mended).
+  - Two more stacks in the print, Donnie.18 and Sal.14: drawn as the world has them on all 121 ticks, no step.
+  - The 683 lines "ZZW" are the same as my 2:27 AM print of this span on 37c5b713, 0 lines differ (HOLDS).
+  - "HELD MORE" (the men's builder's scratch lines): 4, one a stack, each "more 0 (the slice's late 4, the
+    giver's 4)". STATED by his print; not read further.
+- SECOND ROAD (awk over the raw lines, not the reader): the same largest step, rides lines, least and most
+  wrist distance, hidden lines and first tick off where it lay.
+- Nothing is called MET by this. No cause is named.
+
+### 35.3 (2): FORECAST of the two other reads, pushed before each start
+- Vince's ante: seed 1987, Vince, ticks 68,305 to 68,425 (game's tick 68,312; giver's touch 68,356). Forecast
+  exit 0, 95 s, bound 118 s (9 in 10). (a) first tick off where it lay 68,360, the step after the touch as on
+  Donnie's (7 in 10); (b) largest drawn step at or under 60 mm (6 in 10); (d) hidden on 0 ticks (7 in 10);
+  "ZZW" lines the same as my print of 2:29 AM (9 in 10). NOT forecast: (c), and how many stacks.
+- Vince's call: seed 1987, Vince, ticks 93,670 to 93,790 (game's tick 93,679, 2 stacks; giver's touch 93,724).
+  Forecast exit 0, 127 s, bound 158 s (9 in 10). (a) 93,728 (7 in 10); (b) at or under 60 mm (6 in 10); (d)
+  hidden on 0 ticks (7 in 10); "ZZW" lines the same as my print of 2:31 AM (9 in 10). NOT forecast: (c).
+- If one reads otherwise than its forecast: said first with its number, that line of work stops, and I mail.
