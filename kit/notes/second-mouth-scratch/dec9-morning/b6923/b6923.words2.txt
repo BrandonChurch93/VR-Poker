@@ -1,0 +1,25 @@
+b6923.words2.txt -- the second mouth's builder, words and forecast BEFORE the start of B6923 (2). Pushed with its tool before the start.
+B6923 (2): by file, tool pushed first, no browser started: whether the library's own list for this browser carries the flag
+(--disable-dev-shm-usage, the flag that keeps the browser off the shared-memory disk).
+
+THE TOOL: c195.sh <print limit>. One start: timeout 60 bash c195.sh 45 > c195.out (cwd /tmp/l99). One process at a time.
+ It reads the library's files under /tmp/wt26/node_modules/playwright-core (coreBundle.js, electron/loader.js, package.json) and
+ my own laid test in /tmp/wtJ. It finds the declaration the flag's line stands in, the name of that list, every line that names
+ the list and the function each stands in, the lines on ignoreDefaultArgs, and how my test launches.
+ It starts no browser and runs nothing of the library's. No line changed. Nothing deleted.
+ Prints: c195.out, c195.full.txt (with the lines around each place), c195.ctx.txt.
+ AFTER the start I read by hand my own print c195.full.txt (the lines around each place) to say under what condition the
+ list is given. Named here.
+
+FORECAST
+ The flag stands in a list of the library's default switches for Chromium, with no condition on it: 3 in 4.
+ That list is used by the function that builds the default args of a Chromium launch: 3 in 4.
+ My test gives no ignoreDefaultArgs, so the library's default args go to the browser with my four: 9 in 10.
+ So by file the browser gets the flag and keeps off /dev/shm: 2 in 3. If so, a draw's shared memory goes to files under /tmp,
+ which is root's disk here, not to /dev/shm; that bears on the paper of (3).
+ Cost: 1 to 10 s.
+ If the start ends by its bound alone with no reading, it may go once more at 90 s (B6923 (4)); I say so in the mail.
+
+GATES: no start under 1,640 MB of free memory, stop at 1,600 MB; disk floor 3,000 MB on root. Both as my paper has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+ 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
