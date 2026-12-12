@@ -7817,3 +7817,70 @@ FORECASTS, each with its ground.
 - T1. Both hands held 10 of 10 with nothing pushed or tipped in 21 rows: the dice 11, the darts 4, the quarters 6, the bottle rocket 0, the flare 0. Ground: cross161's lists for places 2 on (10, 4, 6) and place66's control lines for place 1, read by eye just now (the dice's place 1 so for both hands; the other four not, by the right hand). Medium to high.
 
 A forecast that falls is said as fallen, first in the mail.
+
+## 180. As found: the table of the 41 clear places for the lead's ruling (5:12 PM MT)
+
+AS FOUND. Words and forecasts stood pushed first (section 179, 6ec89346; units run 205 exit 0 before that push). MEASURED by record: `node /tmp/fg/lv/cfg/table179.cjs`: exit 0, error stream 0 bytes, 52 lines (print /tmp/fg/lv/table179.txt, sha256 d3c6f5face173c3f4fb8d77c855beafe8976880713a67d7e21c066fd0f16d380). Nothing of the game was run.
+
+NO FORECAST FELL. MET: T0 (41 rows, no cell missing), T1 (both hands so in 21 rows: the dice 11, the darts 4, the quarters 6, the bottle rocket 0, the flare 0).
+
+HOW TO READ A CELL: six counts of 10 starts: held by 3 s / never held by 3 s / the whiskey bottle over 1 mm from where it stood (pushed) / the bottle with the tipped mark (tipped) / glass.You with the tipped mark / the thing asked for over 1 mm from where it lay (moved); the last four on the tick before the hold tick. The last column is left empty for the hands' cloth read, which the lead fills from his paper.
+
+LIMITS. 10 starts a cell (seeds 1987 and 1 to 9), night.later, 1c6baf8b, the hand named in the take, to 3 s. Places 2 on are SET by my tool, not served by the game; only place 1 is where the game itself served. The take with no hand named is NOT READ. Donnie's things, the ball and the hand's own road are not in the table. No place is named by it; the count under it is a count.
+
+THE PRINT, whole:
+
+T9 lines: firstClear 71 places (clear in 10 of 10 at 41, in 0 at 30, between at 0); place 1 as bought 10 cells; places 2 on set 132 cells
+
+| thing | place | x, z (m); turn; side of the player | how served in my read | right hand: held / never held / bottle pushed / bottle tipped / glass.You tipped / thing moved | left hand: the same six | the hands' cloth read |
+|---|---|---|---|---|---|---|
+| bottle_rocket | 1 | 0.18, 0.15; 90; right | as bought | 7 / 3 / 1 / 0 / 1 / 10 | 9 / 1 / 0 / 0 / 0 / 10 |  |
+| bottle_rocket | 2 | 0.20, 0.14; 105; right | set | 9 / 1 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| bottle_rocket | 3 | 0.17, 0.15; 90; right | set | 7 / 3 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| bottle_rocket | 4 | 0.17, 0.13; 90; right | set | 8 / 2 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 1 | 0.18, 0.09; 120; right | as bought | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 2 | 0.17, 0.09; 90; right | set | 10 / 0 / 0 / 0 / 0 / 9 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 3 | -0.17, 0.05; 90; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 4 | 0.25, 0.10; 30; right | set | 10 / 0 / 3 / 1 / 2 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 5 | 0.17, 0.01; 90; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 6 | -0.17, -0.01; 0; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 7 | -0.22, 0.10; 75; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 8 | 0.22, 0.08; 30; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 9 | 0.19, 0.04; 90; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 10 | 0.19, -0.01; 90; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 11 | 0.29, 0.09; 105; right | set | 9 / 1 / 10 / 10 / 3 / 7 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 12 | 0.14, 0.08; 90; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| dice | 13 | 0.14, 0.03; 90; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 1 | 0.22, 0.15; 0; right | as bought | 9 / 1 / 1 / 0 / 1 / 8 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 2 | 0.19, 0.14; 0; right | set | 9 / 1 / 1 / 0 / 1 / 9 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 3 | 0.25, 0.15; 165; right | set | 9 / 1 / 10 / 6 / 4 / 5 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 4 | 0.24, 0.15; 0; right | set | 10 / 0 / 10 / 0 / 2 / 6 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 5 | 0.17, 0.05; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 6 | 0.16, 0.05; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 7 | 0.16, 0.06; 165; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 8 | -0.18, 0.04; 0; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| darts | 12 | 0.22, 0.14; 120; right | set | 10 / 0 / 10 / 0 / 3 / 4 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 1 | 0.25, 0.12; 0; right | as bought | 10 / 0 / 10 / 4 / 3 / 7 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 2 | 0.18, 0.10; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 3 | 0.26, 0.12; 0; right | set | 10 / 0 / 10 / 7 / 2 / 6 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 4 | 0.26, 0.11; 0; right | set | 10 / 0 / 10 / 6 / 3 / 8 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 5 | 0.26, 0.10; 0; right | set | 10 / 0 / 10 / 7 / 3 / 9 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 6 | 0.17, 0.09; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 7 | -0.18, 0.07; 0; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 8 | 0.17, 0.01; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 13 | 0.19, 0.11; 0; right | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| quarters | 17 | -0.17, 0.07; 0; left | set | 10 / 0 / 0 / 0 / 0 / 10 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| flare | 1 | 0.25, 0.16; 90; right | as bought | 8 / 2 / 10 / 3 / 3 / 7 | 9 / 1 / 0 / 0 / 0 / 10 |  |
+| flare | 2 | 0.20, 0.16; 105; right | set | 6 / 4 / 1 / 0 / 1 / 9 | 10 / 0 / 0 / 0 / 0 / 10 |  |
+| flare | 3 | 0.18, 0.15; 90; right | set | 9 / 1 / 1 / 0 / 1 / 10 | 9 / 1 / 0 / 0 / 0 / 10 |  |
+| flare | 4 | 0.17, 0.07; 90; right | set | 7 / 3 / 0 / 0 / 0 / 10 | 8 / 2 / 0 / 0 / 0 / 10 |  |
+| flare | 5 | 0.17, 0.15; 90; right | set | 8 / 2 / 0 / 0 / 0 / 10 | 9 / 1 / 0 / 0 / 0 / 10 |  |
+
+T9S rows 41; rows with a cell missing 0; held 10 of 10 with the bottle not pushed, not tipped and glass.You not tipped: for both hands 21; the right hand alone 0; the left hand alone 15; neither 5
+T9S bottle_rocket: rows 4; so for both hands 0; for the right hand 0; for the left hand 3
+T9S dice: rows 13; so for both hands 11; for the right hand 11; for the left hand 13
+T9S darts: rows 9; so for both hands 4; for the right hand 4; for the left hand 9
+T9S quarters: rows 10; so for both hands 6; for the right hand 6; for the left hand 10
+T9S flare: rows 5; so for both hands 0; for the right hand 0; for the left hand 1
+
+Sent to the lead whole in Mail 466. No mend; no place named; nothing offered; neither owner mailed.
