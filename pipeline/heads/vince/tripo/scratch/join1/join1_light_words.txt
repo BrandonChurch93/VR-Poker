@@ -1,0 +1,34 @@
+join1_light_words.txt -- THE WORDS AND THE FORECAST of one sum by file (the lead's B6835 (1)): at four px that differ between the made
+file's stills and the fourth draw's, does the TOP LIGHT's ray to the skin point there cross a joining triangle, on the standing list
+and on the made list, and how far from the skin. By /root/vince_head_second after the clock read 11:32:12 PM MT, Dec 11. Written
+before the tool exists. No draw, no make, no test. No bar is set; nothing is called MET. The trial stays closed.
+
+THE LIGHT: the top light at the place my tools hold by file, (-0.76, 2.51, 0) (join1_eye.py's line of L, copied). B6835 also says
+"the lamp's shadow": if another light than this one is meant, its ray is in no tool of mine and stays UNKNOWN.
+THE FOUR PX: the seat's still at tick 60, px 612,374; and on each close still (ticks 18, 60, 70) the px of the greatest difference in
+levels between /dev/shm/join1/S_film and /dev/shm/join1/M_laugh, found by the tool (the first in reading order if two are equal; said).
+THE POSES, each by its source: tick 60: /tmp/vh/pw/laugh.film.json, its shapes in its own world. Ticks 18 and 70: the shapes the
+fourth draw laid (S_film/weights.jsonl) and the head's place FITTED to the drawer's own px of four skin points on the close and the
+seat still of that tick (join1_seven.py's lines of tickdata, rod and fit, copied; six numbers fitted to sixteen).
+THE TOOL (join1_light.py; one start through the guard; ends itself at 60 s; root 0 MB):
+ CONTROLS FIRST, else it stops: the files as before (80 with a row named twice, 87 joining); at ticks 60, 18, 70 the fit's leftover is
+ no more than 0.05 px and the close and seat lines of a tick carry the same weights.
+ THEN at 16 places inside each px (steps of 0.25 px), on the standing list and on the made list: the face of "head" toward the eye
+ that stands nearest (triangle, part): the skin point. Whether that face is toward the light. On the light's ray to that point, before
+ the point: the faces of "head" turned away from the light (the backs, as the sums before): how many, the nearest to the light by
+ triangle and part, how far before the skin it stands; every joining triangle crossed (either facing) and how far from the skin, mm;
+ whether the nearest back is one triangle on both lists.
+WHAT IT DOES NOT SAY: the drawer's shadow map is 512 px and read through its own filter, so rays beside the point count on the page and
+are not read here; any other light; the body, the collar, the room. It gives no cause; it says what the ray crosses.
+
+FORECAST, before the tool exists:
+ L1. The controls hold.
+ L2. At all 16 places of each of the four px the nearest face toward the eye is skin or hidden skin by its rows, the same triangle on
+     both lists.
+ L3. On the standing list a joining triangle is crossed before the skin point at 1 or more of the 16 places at 1 or more of the four
+     px; at no px at more than 8 places. On the made list: at 0 places (or a triangle of the seven left).
+ L4. Where a back stands before the skin point, the nearest back to the light is one triangle on both lists, at every place.
+ L5. At each px, at 12 or more of the 16 places the skin point's face is turned away from the light or a back stands before it, on
+     both lists.
+ L6. One process, under 30 s, peak under 600 MB, root 0 MB.
+ A line that falls is said as fallen and is not reworded.
