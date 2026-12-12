@@ -1,0 +1,23 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/join_variants.py: 57 lines; 12 match the regex; 12 lines to print; limit 36
+*   2: """join_variants.py <head.glb> <out.glb> <mode>: B3744, the first mouth's dots' recipe (fardots2.sh: no_piece.py then maskhead.py) for a head whose
+   ..
+*   4:   teethflat  the two teeth meshes take an unlit flat material (upper 255,0,0; lower 0,255,0), COLOR_0 and TEXCOORD_0 dropped (run AFTER maskhead.py);
+*   5:   nopiece    every triangle of the head's draw with a corner in parts 1 to 5 made to nothing in place (as no_piece.py does), and every triangle of the
+   ..
+*  13: def span(i):
+   ..
+*  17: def acc(i):
+   ..
+*  19: def put(i, arr):
+   ..
+*  23: if mode == 'teethflat':
+   ..
+*  25:     if 'KHR_materials_unlit' not in used: used.append('KHR_materials_unlit')
+   ..
+*  28:         g['materials'].append({'name': 'mask_' + nm, 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': col, 'metallicFactor': 0, 'roughnessFactor': 1}, 'extensions': {'KHR_materials_unlit': {}}})
+   ..
+*  30:             pr['material'] = len(g['materials']) - 1; pr['attributes'].pop('COLOR_0', None); pr['attributes'].pop('TEXCOORD_0', None)
+*  31: elif mode == 'nopiece':
+   ..
+*  39:     # B3744, the cause of a dot: one thing made to nothing at a time. nopart:K = the head's triangles with a corner in part K alone; noteeth = the two teeth meshes alone.
+lines left out: 0

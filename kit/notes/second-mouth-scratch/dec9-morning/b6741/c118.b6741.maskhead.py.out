@@ -1,0 +1,22 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:pipeline/mouth/maskhead.py: 69 lines; 12 match the regex; 12 lines to print; limit 36
+*   2: """maskhead.py <head.glb> <out.glb>: (env MASKNOSKIN=1, B2890 (1): every all-skin triangle is left out of the first draw and the second draw is not added, so the
+   ..
+*   4:  a head file for a px mask of what an opening shows. The head's draw is given an unlit
+   ..
+*   6: and a second draw is added on the same points with every all-skin triangle turned round, unlit cyan: it is drawn only
+   ..
+*  13: def acc(i):
+   ..
+*  40: def add(data, target=None):
+   ..
+*  45: def accessor(bv, ct, count, typ, norm=False):
+   ..
+*  54:     g['materials'].append({'name': nm, 'doubleSided': False, 'pbrMetallicRoughness': {'baseColorFactor': [1, 1, 1, 1], 'metallicFactor': 0, 'roughnessFactor': 1}, 'extensions': {'KHR_materials_unlit': {}}})
+   ..
+*  56: if 'KHR_materials_unlit' not in used: used.append('KHR_materials_unlit')
+*  57: k = len(g['materials']) - 2
+*  58: pr['material'] = k; pr['attributes']['COLOR_0'] = aA; pr['attributes'].pop('TEXCOORD_0', None)
+   ..
+*  60: p2['attributes']['COLOR_0'] = aB
+*  61: if 'targets' in pr: p2['targets'] = pr['targets']
+lines left out: 0

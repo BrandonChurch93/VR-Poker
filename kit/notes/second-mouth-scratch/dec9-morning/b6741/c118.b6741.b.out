@@ -1,0 +1,49 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:tests/world.donnie.fardots.test.ts: 403 lines; 0 match the regex; 47 lines to print; limit 60
+  176:           const got = await page.evaluate((c: { eye: number[]; aim: number[]; fov: number; pose: boolean }) => {
+  177:             const w = window as any; w.vrPoker.setCamera(c.eye, c.aim, c.fov);
+  178:             const url = w.vrPoker.still("eyes") as string;
+  179:             // the lips' line: the loop of the skin's open edges that the piece is sewn to, as posed now (world places, six numbers an edge)
+  180:             const rim: number[] = []; const meshes: { name: string; world: string; index: string; part: string | null }[] = [];
+  181:             const b64 = (arr: Float32Array | Uint32Array): string => { const by = new Uint8Array(arr.buffer, arr.byteOffset, arr.byteLength); let t = ""; for (let i = 0; i < by.length; i += 0x8000) t += String.fromCharCode(...by.s
+  182:             const posed = (s: any, part: ArrayLike<number> | null): void => {
+  183:               const g = s.geometry; const n = g.attributes.position.count as number; const P = new Float32Array(n * 3); s.updateWorldMatrix(true, false); const v = s.position.clone();
+  184:               for (let i = 0; i < n; i++) { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); P[i * 3] = v.x; P[i * 3 + 1] = v.y; P[i * 3 + 2] = v.z; }
+  185:               meshes.push({ name: s.name as string, world: b64(P), index: b64(Uint32Array.from(g.index.array as ArrayLike<number>)), part: part ? b64(Float32Array.from(part)) : null });
+  186:             };
+  187:             for (const sc of (w.__seen as any[]).filter((x) => x && x.isScene)) sc.traverse((root: any) => {
+  188:               if (root.name !== "donnie.built") return;
+  189:               root.traverse((s: any) => {
+  190:                 const g = s.geometry; if (!s.isMesh || !g || !g.index || typeof s.getVertexPosition !== "function") return;
+  191:                 const pk = Object.keys(g.attributes).find((k) => k.toLowerCase() === "_part");
+  192:                 if (!pk) { if (c.pose && (s.name === "teeth_upper" || s.name === "teeth_lower")) posed(s, null); return; }
+  193:                 if (c.pose) posed(s, g.attributes[pk].array as ArrayLike<number>);
+  194:                 const part = g.attributes[pk].array as ArrayLike<number>; const pos = g.attributes.position.array as ArrayLike<number>; const n = g.attributes.position.count as number;
+  195:                 const key = (i: number): string => `${pos[i * 3]},${pos[i * 3 + 1]},${pos[i * 3 + 2]}`;
+  196:                 const ids = new Map<string, number>(); const wid = new Int32Array(n);
+  197:                 for (let i = 0; i < n; i++) { const k = key(i); let id = ids.get(k); if (id === undefined) { id = ids.size; ids.set(k, id); } wid[i] = id; }
+  198:                 const pieceAt = new Set<number>(); for (let i = 0; i < n; i++) if (Math.round(part[i]!) !== 0) pieceAt.add(wid[i]!);
+  199:                 const idx = g.index.array as ArrayLike<number>; s.updateWorldMatrix(true, false); const v = s.position.clone();
+  200:                 const place = (i: number): number[] => { s.getVertexPosition(i, v); v.applyMatrix4(s.matrixWorld); return [v.x, v.y, v.z]; };
+  201:                 // the skin's open edges, points that share a rest place taken as one
+  202:                 const held = new Map<string, number[]>();
+  203:                 for (let t = 0; t + 2 < idx.length; t += 3) {
+  204:                   const tri = [idx[t]!, idx[t + 1]!, idx[t + 2]!]; if (tri.some((i) => Math.round(part[i]!) !== 0)) continue;
+  205:                   for (const [a, b] of [[tri[0]!, tri[1]!], [tri[1]!, tri[2]!], [tri[2]!, tri[0]!]] as const) {
+  206:                     const wa = wid[a]!, wb = wid[b]!; const k = wa < wb ? `${wa},${wb}` : `${wb},${wa}`; const e = held.get(k); if (e) e[0] = e[0]! + 1; else held.set(k, [1, a, b]);
+  207:                   }
+  208:                 }
+  209:                 const open = Array.from(held.values()).filter((e) => e[0] === 1);
+  210:                 // joined into loops; the loops that hold an edge the piece is sewn to
+  211:                 const up = new Map<number, number>(); const top = (x: number): number => { let r = x; while (up.get(r) !== r) r = up.get(r)!; return r; };
+  212:                 for (const e of open) { const wa = wid[e[1]!]!, wb = wid[e[2]!]!; if (!up.has(wa)) up.set(wa, wa); if (!up.has(wb)) up.set(wb, wb); const ra = top(wa), rb = top(wb); if (ra !== rb) up.set(ra, rb); }
+  213:                 const lips = new Set<number>(); for (const e of open) if (pieceAt.has(wid[e[1]!]!) && pieceAt.has(wid[e[2]!]!)) lips.add(top(wid[e[1]!]!));
+  214:                 for (const e of open) if (lips.has(top(wid[e[1]!]!))) rim.push(...place(e[1]!), ...place(e[2]!));
+  215:               });
+  216:             });
+  217:             return { url, asked: Array.from(new Set(w.__rbs as number[])), rim, meshes };
+  218:           }, { eye: EYE, aim, fov: FOV, pose });
+  219:           const segs: number[] = [];
+  220:           for (let k = 0; k + 5 < got.rim.length; k += 6) segs.push(...pxOf(got.rim.slice(k, k + 3), aim), ...pxOf(got.rim.slice(k + 3, k + 6), aim));
+  221:           out.push({ ...at, url: got.url, asked: got.asked, rim: segs, aim, meshes: got.meshes });
+  222:         }
+lines left out: 0

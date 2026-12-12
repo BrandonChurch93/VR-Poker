@@ -1,0 +1,81 @@
+bcbbbe7cec31e2bd19432646fd0917d77837c39b:tests/world.donnie.fardots.test.ts: 403 lines; 46 match the regex; 46 lines to print; limit 70
+*   1: // B3788 (1) and (2), lead, Dec 8, 2026, 9:30 AM MT: "red row first (dots 0 at the far tick and three more ticks, with the
+*   2: // samples on and off), then the mend in the fit." B3828 (2), 9:53 AM MT: "at tick 71 and ticks 40, 100 and 125 of E3.04,
+   ..
+*   6: // B3766 (4)), stepped by the engine's own step to a tick of Donnie's line E3.04 (ticks 12 to 130), drawn from the seat's
+   ..
+*  12: // their own): the head file is drawn twice in flat colours that take no light, once as it is (pipeline/mouth/maskhead.py,
+*  13: // then join_variants.py teethflat: the skin one grey, each part of the mouth's piece and each row of teeth a colour of its
+*  14: // own) and once with the piece's triangles and the teeth's made to nothing (join_variants.py nopiece, then the same two).
+   ..
+*  21: // channel of a teeth row's flat colour (255,0,0 or 0,255,0) in the still with the piece, or (b) lies, every px of it by
+   ..
+*  34: // cell's middle, read from the head as the page poses it (pipeline/mouth/piece_before_skin.py, "slit"), a gap point is
+   ..
+*  41: // on rough bb3f2c36 and 0, 0, 0, 0 on film b48f5f03 at ticks 40, 71, 100, 125.
+   ..
+*  55: // his skin lies behind it on the same line (pipeline/mouth/piece_before_skin.py). TWO CLASSES (B3934 (2), B3961 (1), lead,
+   ..
+*  65: // The bar is 0 at each of the four ticks on each tier: eight rows. The head read is the
+   ..
+*  86: const TICKS = [40, FAR_TICK, 100, 125];
+   ..
+* 123: interface Posed { name: string; world: string; index: string; part: string | null }
+* 124: interface Still { tick: number; lineId: string | null; mouth: Vec; url: string; asked: number[]; rim: number[]; aim: Vec; meshes: Posed[] }
+   ..
+* 127: interface Read { head: string; way: Record<"on" | "off", { tick: number; lineId: string | null; asked: number[]; d: Dots; before: Before }[]> }
+   ..
+* 129: /** The two flat-colour files of the head, in a folder of their own under the machine's temp folder. */
+* 130: function flatPair(HEAD: string): { mask: Buffer; nomask: Buffer; dir: string } {
+* 131:   const dir = fs.mkdtempSync(path.join(os.tmpdir(), "fardots-"));
+* 132:   const py = (tool: string, ...a: string[]): void => { execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth", tool), ...a], { stdio: ["ignore", "ignore", "inherit"] }); };
+   ..
+* 134:   py("maskhead.py", HEAD, f("m0.glb")); py("join_variants.py", f("m0.glb"), f("mask.glb"), "teethflat");
+* 135:   py("join_variants.py", HEAD, f("np.glb"), "nopiece"); py("maskhead.py", f("np.glb"), f("n0.glb")); py("join_variants.py", f("n0.glb"), f("nomask.glb"), "teethflat");
+   ..
+* 141:   const pair = flatPair(HEAD);
+   ..
+* 151:     const stills = async (body: Buffer, off: boolean, pose: boolean): Promise<Still[]> => {
+   ..
+* 169:         for (const tick of TICKS) {
+   ..
+* 173:             return { tick: w.tick as number, lineId: (m.lineId ?? null) as string | null, mouth: Array.from(m.mouth as number[]) };
+   ..
+* 178:             const url = w.vrPoker.still("eyes") as string;
+   ..
+* 234:         for (let i = 0; i < TICKS.length; i++) {
+   ..
+* 236:           if (a.tick !== TICKS[i] || b.tick !== TICKS[i]) throw new Error(`the page stands at tick ${a.tick} and ${b.tick}, not ${TICKS[i]}`);
+   ..
+* 248:             const flat = new Uint8Array(N); let shows = 0; const showsAt: number[] = [];
+* 249:             for (let i = 0; i < N; i++) { const k = i * 4; if (Math.max(Math.abs(A[k]! - B[k]!), Math.abs(A[k + 1]! - B[k + 1]!), Math.abs(A[k + 2]! - B[k + 2]!)) > 8) { flat[i] = 1; shows++; showsAt.push(i % Wd, Math.floor(i / Wd
+   ..
+* 263:             for (let i = 0; i < N; i++) if (flat[i] && !lab[i]) { const id = sizes.length; sizes.push(spread(i, (j) => flat[j] === 1 && lab[j] === 0, (j) => { lab[j] = id; })); }
+   ..
+* 279:             let first = 0; for (let i = 0; i < N; i++) if (flat[i] && !op[i]) first++;
+   ..
+* 298:             for (let i = 0; i < N; i++) { if (op[i]) opening++; else if (flat[i]) dots.push({ x: i % Wd, y: Math.floor(i / Wd), with: [A[i * 4]!, A[i * 4 + 1]!, A[i * 4 + 2]!], without: [B[i * 4]!, B[i * 4 + 1]!, B[i * 4 + 2]!], p
+   ..
+* 302:           const poseFile = path.join(pair.dir, `pose.${way}.${a.tick}.json`); const pxs: number[][] = [];
+   ..
+* 305:           fs.writeFileSync(poseFile, JSON.stringify({ eye: EYE, aim: a.aim, fov: FOV, W, H, px: pxs, dots: d.dots.map((p) => [p.x, p.y]), meshes: a.meshes }));
+* 306:           const before = JSON.parse(execFileSync("python3", ["-B", path.join(ROOT, "pipeline/mouth/piece_before_skin.py"), poseFile], { encoding: "utf8", maxBuffer: 1 << 26 })) as Before;
+* 307:           fs.rmSync(poseFile, { force: true }); d.showsAt = [];
+   ..
+* 314:           read.way[way].push({ tick: a.tick, lineId: a.lineId, asked: a.asked, d, before });
+   ..
+* 323:     fs.rmSync(pair.dir, { recursive: true, force: true });
+   ..
+* 337:     for (const tick of TICKS) {
+* 338:       it(`${tier}, tick ${tick}${tick === FAR_TICK ? ", the far tick" : ""}, the samples as the tier ships them: dots ${DOTS_BAR} (px where the mouth's piece or his teeth show outside the opening, by the two flat-colour stills; cl
+   ..
+* 352: // ticks where clause (b) took 0 px on the landed film ac37fba3 and on the joined line's pair db9ba1f1 (40, 71 and 100). Tick 125, where
+   ..
+* 354: describe("Donnie's far frame as the game draws it (the same stills): on film clause (b), the pieces within 1 px of the lips' line, takes no px at the ticks where it took none on the landed film (B4335 (3))", () => {
+   ..
+* 356:   for (const tick of TICKS.filter((t) => TOOK.film[t] === 0)) {
+   ..
+* 374:     for (const tick of TICKS) {
+   ..
+* 393:   for (const tick of TICKS.filter((t) => TOOK.film[t] !== 0)) {
+lines left out: 0
