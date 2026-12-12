@@ -7450,3 +7450,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 12:04:35, 12:07:51, 12:11:07, 12:14:23, 12:17:38 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Third reader (STATED, low 12:04 PM; high 12:14 PM): his nights on 07307998 ENDED: 30 files each alone, 11:08:55 AM to 12:13:51 PM; 30 of 30 exit 0; 215 rows, 215 passed, 0 failed; against his each-alone read of 0743e0b4 all 215 rows by name carry the same state; none called MET. (The placer's two rows are among his 215 green; on my machine the same file read 2 green, 1 red on 07307998.) His unit group (728 files each alone) began 12:13:51 PM; end about 4:55 PM; whole ended about 5:05 PM. No red to answer. Nothing asked.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 12:34:38 PM MT Dec 12; root free 1,671 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 548 files of 728 printed (begun 9:16:00 AM); files with failed rows 7; failed rows 13. Last three printed: tests/shop.guard-salfree.test.ts (7 tests) 156ms;tests/men.squeeze.test.ts (3 tests) 143ms;tests/scene.sal.slerp-alias.test.ts (1 test) 172ms;
+- The script's own last line: 12:27:12 PM MT root 1683 MB files printed 364 load 1.83 1.61 1.56
+- MEASURED watch reads 12:21:22, 12:24:38, 12:27:54, 12:31:09, 12:34:25 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- Root falls as the short files go: 1,696 MB at 12:17, 1,693 at 12:21, 1,688 at 12:24, 1,681 at 12:27, 1,676 at 12:31, 1,672 at 12:34, 1,671 MB at 12:34:38 PM. My forecast of the low was about 1,668 MB; it may be passed. The start is killed by the script under 1,600 MB. Where the bytes go: UNKNOWN (out 51 MB and node_modules/.vite 8 MB by du, 2 folders). No mail in since 12:14 PM.
+- This push is beside the unit whole.
