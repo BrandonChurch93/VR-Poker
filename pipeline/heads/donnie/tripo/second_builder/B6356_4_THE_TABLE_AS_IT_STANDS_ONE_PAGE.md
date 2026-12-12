@@ -667,6 +667,20 @@ points to a block at its foot. Nothing is built.
     not held, 4 not judged. Nothing here calls a row MET, moves
     a row, or changes a head file of record.
 
+93. Added 6:32 PM MT: by sum, ON PAPER, film ecafd11e, no file made:
+    with a row on the viseme and a row on jawOpen both, at each
+    speaking viseme at 1 with jawOpen 0.749 (my choice of weight
+    for 13 of the 14), 44 (viseme_nn) to 295 (viseme_U) of the
+    lips' box's 799 points still read over 10 degrees off
+    (viseme_aa 227). jawOpen alone at 0.749 with its row: 20.
+    viseme_U and viseme_nn with jawOpen both at 1, rows both:
+    407 and 66. Each viseme alone at 1 with its own row: 0.
+    Records b6437/b6635_shaded_normal_by_sum_at_*.json. No
+    record of his holds a sum. Wrong word 57 (a cause I wrote
+    and had not read) set right: I name no cause beyond the
+    counts. The lines' check of lines 3959 to 4070: VK28, VK29
+    held. Forecasts 318 cells, 72 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

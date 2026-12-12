@@ -5834,3 +5834,9 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   10 than ecafd11e at all 14 speaking visemes and 4 to 46
   points further off by over 10. Wrong word 56 set right.
   Forecasts: 310 cells, 72 not held, 4 not judged.
+- 6:32 PM MT, Dec 11 (a read on paper; nothing MET, nothing made):
+  by sum on film ecafd11e a row on the viseme and on jawOpen
+  both still leaves 44 to 295 of the lips' box's 799 points
+  over 10 degrees off at the 14 speaking faces with jawOpen
+  0.749 (my choice of weight for 13). Wrong word 57 set right.
+  Forecasts: 318 cells, 72 not held, 4 not judged.

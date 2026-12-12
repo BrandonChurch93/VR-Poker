@@ -2243,3 +2243,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   the NEXT, and never write "see the note below". Wrong words
   through 56. Forecasts 310 cells, 72 not held, 4 not judged.
   One page items through 92. Next mail 6:44 PM.
+- 6:32 PM MT, Dec 11: by sum on paper (film ecafd11e): a row on the
+  viseme and on jawOpen both still leaves 44 to 295 of the
+  lips' box's 799 over 10 degrees off at the 14 speaking
+  faces with jawOpen 0.749; jawOpen alone at 0.749 leaves 20.
+  Wrong word 57: I wrote a cause before reading it; write
+  counts, name no cause a read has not parted. The (4) paper
+  is checked through line 4070. Forecasts 318 cells, 72 not
+  held, 4 not judged. One page items through 93.

@@ -4190,3 +4190,27 @@ page is known to play. Forecast:
 - JW1: (a) under 60 of the box's 799 over 10 degrees off.
 - JW2: (b) over 150 (with the jaw at 0.749: 295).
 - JW3: (c) over 20 (with the jaw at 0.749: 44).
+
+## The read to part two causes (6:32 PM MT). JW1, JW2, JW3 held
+
+My sum of 45b5fd76c, not changed; forecast at e55cbea57 before
+the runs; ecafd11e read back after. Records: b6437/b6635_
+shaded_normal_by_sum_at_{jawopen_alone_at_0_749_film_ecafd11e_
+rows_jawopen, viseme_u_cap_with_jawopen_1_film_ecafd11e_rows_
+that_viseme_and_jawopen, viseme_nn_with_jawopen_1_film_
+ecafd11e_rows_that_viseme_and_jawopen}.json. Not read against
+his records: no record of his holds a sum or these faces.
+TIER film; NOT FITTED; ON PAPER; no draw. Points of the lips'
+box of 799 over 10 degrees off, by sum:
+- JW1 held: jawOpen alone at 0.749, rows jawOpen: 20 (3 over
+  20 degrees; largest 25.1).
+- JW2 held: viseme_U at 1 with jawOpen at 1, rows both: 407
+  (103 over 20; largest 156.9). With the jaw at 0.749: 295.
+- JW3 held: viseme_nn at 1 with jawOpen at 1, rows both: 66
+  (23 over 20; largest 106.5). With the jaw at 0.749: 44.
+MEASURED so far as these three go: the part weight alone
+leaves 20; the viseme with the jaw, both at 1 and both with
+rows, leaves more than with the jaw at 0.749. Each viseme
+alone at 1 with its own rows left 0 (read at 6:21 PM). I name
+no cause beyond these counts. Nothing MET; nothing made.
+Forecasts in all: 318 cells, 72 not held, 4 not judged.
