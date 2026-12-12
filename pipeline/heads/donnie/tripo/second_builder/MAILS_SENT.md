@@ -1249,3 +1249,15 @@ MY PICK: (2), a read alone (a sum; no page, no head file, no src line). Under (3
 Guard: none differs. Why: NOT READ. Nothing MET.
 
 SENT 12:21 PM MT Dec 12: both mails on B7148 (2) to /root (1 of 2 low, 2 of 2 high), delivered.
+
+## B7148 (3): the sum, one mail
+
+### Mail (149 words by wc -w)
+
+Clock 12:25 PM MT. Free 2893 MB. Tip b6af2b24f. B7148 (3): items 255 (forecast first), 256.
+MISSES FIRST. (a) My slip: item 254 and mail 1 said "three moments", "three stills". By the files: TWO moments, SIX stills; two at the seat's own view. Taken back. (b) One forecast of six missed (F1.45: 25.9 in 100, not under 25).
+ONE start, a sum, 12:23:37 PM, exit 0, 0.5 s; no head file, no src line. Spent.
+Over the 9 records, 1,986 ticks: the whole face (jaw 1, hold 1) stands at 9, one in each; jaw 0.9 or more with hold 0.999 or more at 285.
+My stills stood in F1.33 at jaw 0.9221 and 0.9839, hold 1. No fault of shading was looked for by a measure.
+Guard: none differs. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
