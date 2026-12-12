@@ -50,9 +50,9 @@ const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
 };
 
 export type { Mode };
-/** The modes of kit/05. `probe` and `face` are stubs in Phase 2: they say so and show the game. */
-export const modeNames: Mode[] = ["live", "autopilot", "capture"];
-export const stubModeNames: Mode[] = ["probe", "face"];
+/** The modes of kit/05. `face` is a stub in Phase 2: it says so and shows the game. */
+export const modeNames: Mode[] = ["live", "autopilot", "capture", "probe"];
+export const stubModeNames: Mode[] = ["face"];
 export const tierNames: Tier[] = ["rough", "preview", "film"];
 /** The diagnostic views built so far; the full list is kit/04-LOOK.md, section 9. */
 export const diagnostics = ["none", "standins", "normals", "linear"];
@@ -224,7 +224,7 @@ export const createStage = (o: StageOptions) => {
   /** Presses waiting for the next tick: the keys of live play, and press() from a test. */
   const pressed: string[] = [];
   const keysSource: InputSource = { name: "keys", at: (tick) => ({ ...stillInputs(tick, config), presses: pressed.splice(0) }) };
-  const engineMode: Mode = stubModeNames.includes(o.mode) ? "live" : o.mode;
+  const engineMode: Mode = o.mode === "probe" || stubModeNames.includes(o.mode) ? "live" : o.mode;
   // ---- the hands of live play (kit/05-ARCHITECTURE.md, Modes) ----
   // The page's live night is played by hands: the real hands and the real move reader of src/hands are in
   // its list. Its inputs are the headset's (tracked hands or controllers) while a session runs, and the mouse
