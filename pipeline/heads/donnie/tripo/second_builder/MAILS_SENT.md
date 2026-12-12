@@ -325,3 +325,13 @@ ecafd11e reads the same shapes off there: 80.6 and 86.7 in 100 over 10 already. 
 Next: corners with sliver triangles left out, by file; running. Mail 8:19 PM.
 
 SENT 7:53 PM MT Dec 11 (the words above, 149 by wc -w).
+
+## Mail of 8:17 PM MT Dec 11 (145 words; NOT YET SENT)
+
+Clock 8:17 PM MT. Disk / 3063 MB. Tip 3ef46fda2. No head file changed; nothing offered.
+MISSES: forecasts fallen 97 of 398; 4 not judged. New: LO4, LO5, HB4. Wrong word 62: I wrote of his records "none reads a triangle's height" unread; slivers at the mouth's corner are HIS finding, on the rough (corner_black_on_the_page_26_3.json). Wrong word 63: a key in my record misnames 67 shapes.
+B6704: both your counts agree with my prints: T/donnie-head.film.glb ecafd11e 15,756 rows; the join's db9ba1f1 12,499 (my own line, no committed reader).
+Found, read against his records (none names the scratch):
+b6437/b6704_further_off_point_frames_by_the_least_height...json: 46 points on triangles under 0.05 mm hold 94,814 of 147,399 further-off point-frames.
+b6437/b6704_the_trials_own...json: on triangles 0.5 mm and over, the trial's own 15,464; mouthSmileRight's row carries 11,087 of his right's 11,274, mouthSmileLeft's 3,500 of 4,045.
+Next: the smile rows by weight, by file. Mail 8:44 PM.
