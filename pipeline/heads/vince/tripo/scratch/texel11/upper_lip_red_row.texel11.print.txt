@@ -1,0 +1,5 @@
+capped: root 2193 MB, /dev/shm 3765 MB, memory 6967 MB free, 5:45:15 PM
+upper_lip_red_row film row y 365 | U1 columns with none 7 against no more than 4 NOT MET | U2 middle 3.0 against 2.0 to 4.0 MET | U3 7 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.5, greatest 9 against 1.0 and no more than 9 NOT MET
+upper_lip_red_row rough row y 365 | U1 columns with none 25 against no more than 4 NOT MET | U2 middle 0.0 against 2.0 to 4.0 NOT MET | U3 11 with none and middle 0.0 against no more than 2 and no less than 1.0 NOT MET | U4 lower lip middle 1.0, greatest 10 against 1.0 and no more than 9 NOT MET
+NOT MET: film U1; film U3; film U4; rough U1; rough U2; rough U3; rough U4
+capped: exit 1
