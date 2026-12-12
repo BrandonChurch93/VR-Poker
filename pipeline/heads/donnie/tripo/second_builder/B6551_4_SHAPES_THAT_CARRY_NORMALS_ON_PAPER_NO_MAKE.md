@@ -14254,3 +14254,63 @@ changed; nothing patched; no head file made.
   drawn.
 Nothing fitted or offered; nothing MET; no set picked.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### By file, written 11:41 AM MT Dec 12: item 246, B7119 (3), for the faces' owner
+
+B7119 (3): FOR THE FACES' OWNER. A FORECAST, BY FILE, NO
+START, NOT RUN: the size of each add on the 23, were the
+temper's and the tells' mixes laid times (1 less the
+laugh's weight) (item 243 (a)). It is his file and his to
+weigh; I change nothing. Read: src/faces/live.ts lines 1097
+to 1101 and 1121 to 1142; src/faces/laugh-sound.ts lines 87
+to 148; the five records public/audio/opus/voice/F1.31 to
+F1.35 .json (their `bursts`); item 242's record.
+- (1) THE WEIGHT, by the file: all 23 fell on sound rows,
+  where the weight is laughSoundAt's `hold` (live.ts line
+  1142): 0 before the first burst; up to 1 over 0.08 s; 1
+  through every burst and every silence under 0.5 s (no
+  silence of the five rows reaches 0.5 s: the widest is
+  0.40 s, F1.35); after the last sound, down to 0 over 0.55
+  s. So under the scale an add is WHOLE before the first
+  burst, 0 through the laugh, and comes back in the tail.
+- (2) THE ADDS' SIZES NOW (live.ts tell mixes, item 236):
+  the grin: cheekSquint 0.25 and mouthSmile 0.35 a side;
+  the quiet: mouthPress 0.30 a side and browInnerUp 0.20.
+  UNDER THE SCALE, each: that size times (1 less hold).
+- (3) BY ROW (seconds from the row's start; "end" is the
+  share of the add that stands at the row's last tick):
+  F1.34, grin 9 times: whole to 0.02 s; 0 from 0.10 to 2.06
+  s (1.96 of 2.18 s); end 12 in 100; whole again 2.61 s.
+  F1.33, grin 5 times, quiet once: whole to 0.24 s; 0 from
+  0.32 to 7.80 s (7.48 of 7.93 s); end 14 in 100; whole
+  again 8.35 s.
+  F1.32, grin 4 times: whole to 0.09 s; 0 from 0.17 to 6.07
+  s (5.90 of 6.48 s); end 84 in 100; whole again 6.62 s.
+  F1.31, grin 3 times: whole to 0.13 s; 0 from 0.21 to 1.92
+  s (1.71 of 2.07 s); end 18 in 100; whole again 2.47 s.
+  F1.35, grin once: whole to 0.14 s; 0 from 0.22 to 5.40 s
+  (5.18 of 5.68 s); end 51 in 100; whole again 5.95 s.
+- (4) AT MY THREE LARGEST, under the scale: cheekSquint
+  0.996 (seed 2, tick 21644, F1.33) falls to the laugh's
+  own 0.746. browInnerUp 0.56 (seed 5, tick 58348, 0.35 s
+  into F1.33, hold 1) falls to 0.36. mouthPress 0.30 (seed
+  5, tick 58332, 0.08 s into F1.33, before its first burst
+  at 0.24 s: hold 0) STAYS 0.30: no laugh's face stands
+  there yet, so nothing is summed past it.
+- (5) WHAT THE SCALE WOULD NOT TOUCH: the listening add,
+  the body's brow and puff (none found on the 23). A laugh
+  of the body's with no sound row takes its weight from the
+  envelope (live.ts line 1204): not among the 23, not
+  forecast here.
+- (6) FOR HIS WEIGHING, from item 245: in my ONE still (the
+  quiet, tick 58348, rough, from the seat) the bluff is
+  hardly seen, if at all: the case for the change is NOT
+  made by that still. The grin's case (22 of the 23:
+  cheekSquint up 0.25 on a cheek already at 0.746) is not
+  drawn. With the scale a player would lose the tell for
+  the laugh's seconds (item 243 (c)): up to 7.48 s on F1.33.
+- (7) THIS IS ARITHMETIC ON THE FILES: the faces are laid in
+  steps, so the ticks will differ by a step; nothing was
+  run; no test was read for a tell held inside a laugh.
+No cause supposed. Nothing MET; no set picked or offered.
+- Tally: 816 cells, 185 not held, 5 not judged.

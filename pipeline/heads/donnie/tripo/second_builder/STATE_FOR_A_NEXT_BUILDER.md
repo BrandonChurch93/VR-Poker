@@ -4169,3 +4169,15 @@ and you say which in your next mail."
 - The start is SPENT. No further start is granted. By pgrep
   nothing of it is left. Free on / 2931 MB. Next: B7119 (3),
   by file. Next item 246.
+
+## Item 246 written, 11:41 AM MT Dec 12 (B7119 (3), by file, no start)
+
+- For the faces' owner: under my proposed scale each tell's
+  add is whole before the row's first burst, 0 through the
+  laugh, and back in the 0.55 s tail. By row in item 246.
+  cheekSquint 0.996 would fall to 0.746; browInnerUp 0.56 to
+  0.36; mouthPress 0.30 at tick 58332 would stay (before the
+  first burst). Arithmetic on the files; NOT RUN.
+- Said with it: my one still does not make the case for the
+  change (the bluff is hardly seen).
+- By pgrep nothing runs. Free on / 2929 MB. Next item 247.
