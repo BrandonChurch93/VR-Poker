@@ -7281,3 +7281,47 @@ frame by frame over every frame.
 - LE3 (a GUESS): under 1,000 frames hold a mean off under
   every-shape rows that is over their own mean with no rows.
 No cause supposed.
+
+### Read LE, run 11:27 to 11:34 PM MT, written 11:35 PM MT
+
+MEASURED by my new reader by sum (c1d64f84b, committed before the
+run) on film ecafd11e, TIER film, NOT FITTED, join 0743e0b4e;
+record b6437/b6776_frames_with_the_greatest_mean_off_by_sum_the_
+nine_against_a_row_on_every_shape_film_ecafd11e_join_0743e0b4e.
+json. Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO
+head file made; no draw. Not his reader; no row of the gate read.
+Read against his records by content: none names these line files
+or holds a mean off frame by frame.
+
+29,126 frames move the box; 28,933 of them move 100 or more skin
+points of it. Frames of those 28,933 whose own mean off is:
+
+| rows | over 5 degrees | over 10 | over the frame's mean with no rows |
+|---|---|---|---|
+| none | 25,560 | 18,289 | - |
+| the scratch's nine | 23,131 | 15,413 | 548 |
+| a row on every shape (67) | 11,492 | 1,260 | 536 |
+
+- LE1 HELD: 29,126 frames; 4.723 again.
+- LE2 HELD: the frame with the greatest mean under every-shape
+  rows, B12.13 frame 100 (799 points; no rows 19.89, the nine
+  19.03, every shape 21.60), holds viseme_I 89 and viseme_U 150.
+- LE3 HELD: 536 frames, under 1,000.
+- Of the 1,260 frames over 10 under every-shape rows: 1,184 hold
+  a viseme; 135 hold the smile.
+- The 20 frames with the greatest mean under every-shape rows
+  (17.24 to 21.60) lie in three line files, B12.13, C6.23, D2.12;
+  all 20 hold mouthFrown at byte 156 and a viseme; in 8 of the 20
+  the mean under every-shape rows is over the mean with no rows.
+- By line file, the mean of its frames' means under every-shape
+  rows: B12.13 14.55, C6.23 14.47, G3.19 14.32, C6.19 14.30, D2.12
+  14.17; then H2.06 9.68, H1.13 9.46; then 6.99 and under.
+- By a line of my own on the join's files, NOT a committed reader:
+  those five are the only Donnie line files of the 170 that hold
+  mouthFrownLeft at byte 156, in every frame (mood stern 0.9);
+  H2.06 and H1.13 hold it at 104 in every frame (stern 0.6).
+- So by file: with a row on every shape, by sum, the frames left
+  with a mean off over 10 are 1,260 of 28,933, and the line files
+  that hold the frown at 156 keep a mean over 14. Why: NOT READ;
+  no cause supposed. Nothing MET.
+- Tally: 480 cells, 114 not held, 4 not judged.

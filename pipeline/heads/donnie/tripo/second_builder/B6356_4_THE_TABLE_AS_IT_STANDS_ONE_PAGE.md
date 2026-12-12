@@ -1565,6 +1565,20 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   reader; no row of the gate read. Why: NOT READ. Nothing MET.
 - Tally: 477 cells, 114 not held, 4 not judged.
 
+143. Added 11:35 PM MT: LE read by sum, frame beside frame, NO head file
+  made (new reader c1d64f84b; record b6437/b6776_frames_with_the_
+  greatest_mean_off_by_sum_the_nine_against_a_row_on_every_shape_
+  film_ecafd11e_join_0743e0b4e.json): LE1, LE2, LE3 held. Of the
+  28,933 frames that move 100 or more skin points of the lips' box,
+  frames whose mean off is over 10 degrees: no rows 18,289; the
+  nine 15,413; a row on every shape 1,260 (over 5: 25,560; 23,131;
+  11,492). By line file under every-shape rows: B12.13 14.55, C6.23
+  14.47, G3.19 14.32, C6.19 14.30, D2.12 14.17, then 9.68 and
+  under; by a line of my own those five are the only Donnie line
+  files that hold mouthFrown at byte 156 (every frame). Not his
+  reader; file NOT FITTED. Why: NOT READ. Nothing MET.
+- Tally: 480 cells, 114 not held, 4 not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

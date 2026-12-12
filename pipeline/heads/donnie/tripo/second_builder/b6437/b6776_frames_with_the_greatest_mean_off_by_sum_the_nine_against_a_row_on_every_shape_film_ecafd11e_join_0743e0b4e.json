@@ -1,0 +1,690 @@
+{
+ "tool": "frames_with_the_greatest_mean_off_by_sum_for_two_sets_of_rows_over_every_frame.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "root": "/tmp/w/j3",
+ "head": "donnie-head.film.glb",
+ "headSha256": "ecafd11e3a5dcf3c7b90c966b1cf3c73ee5cd45c0cf31263b9b4d85c963cf51e",
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "jawScale": 0.62,
+ "lineFilesRead": 170,
+ "framesRead": 29607,
+ "curvesNamedThatAreNoShapeOfTheFile": [],
+ "rowsFirst": [
+  "jawOpen",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight"
+ ],
+ "rowsSecond": [
+  "eyeBlinkLeft",
+  "eyeLookDownLeft",
+  "eyeLookInLeft",
+  "eyeLookOutLeft",
+  "eyeLookUpLeft",
+  "eyeSquintLeft",
+  "eyeWideLeft",
+  "eyeBlinkRight",
+  "eyeLookDownRight",
+  "eyeLookInRight",
+  "eyeLookOutRight",
+  "eyeLookUpRight",
+  "eyeSquintRight",
+  "eyeWideRight",
+  "jawForward",
+  "jawLeft",
+  "jawRight",
+  "jawOpen",
+  "mouthClose",
+  "mouthFunnel",
+  "mouthPucker",
+  "mouthLeft",
+  "mouthRight",
+  "mouthSmileLeft",
+  "mouthSmileRight",
+  "mouthFrownLeft",
+  "mouthFrownRight",
+  "mouthDimpleLeft",
+  "mouthDimpleRight",
+  "mouthStretchLeft",
+  "mouthStretchRight",
+  "mouthRollLower",
+  "mouthRollUpper",
+  "mouthShrugLower",
+  "mouthShrugUpper",
+  "mouthPressLeft",
+  "mouthPressRight",
+  "mouthLowerDownLeft",
+  "mouthLowerDownRight",
+  "mouthUpperUpLeft",
+  "mouthUpperUpRight",
+  "browDownLeft",
+  "browDownRight",
+  "browInnerUp",
+  "browOuterUpLeft",
+  "browOuterUpRight",
+  "cheekPuff",
+  "cheekSquintLeft",
+  "cheekSquintRight",
+  "noseSneerLeft",
+  "noseSneerRight",
+  "tongueOut",
+  "viseme_sil",
+  "viseme_PP",
+  "viseme_FF",
+  "viseme_TH",
+  "viseme_DD",
+  "viseme_kk",
+  "viseme_CH",
+  "viseme_SS",
+  "viseme_nn",
+  "viseme_RR",
+  "viseme_aa",
+  "viseme_E",
+  "viseme_I",
+  "viseme_O",
+  "viseme_U"
+ ],
+ "framesThatMoveTheBox": 29126,
+ "differentFacesRead": 24373,
+ "pointFramesMoved": 22957527,
+ "meanOffDegOverThePointFramesMoved": {
+  "noRows": 12.33,
+  "first": 10.879,
+  "second": 4.723
+ },
+ "leastPoints": 100,
+ "framesThatMoveLeastPointsOrMore": 28933,
+ "framesWhoseMeanOffIsOver5": {
+  "noRows": 25560,
+  "first": 23131,
+  "second": 11492
+ },
+ "framesWhoseMeanOffIsOver10": {
+  "noRows": 18289,
+  "first": 15413,
+  "second": 1260
+ },
+ "framesWhoseMeanOffIsOverTheirMeanWithNoRows": {
+  "first": 548,
+  "second": 536
+ },
+ "ofTheFramesOver10UnderTheSecond": {
+  "withAViseme": 1184,
+  "withTheSmileOn": 135
+ },
+ "theFramesWithTheGreatestMeanOffUnderTheSecond": [
+  {
+   "lineFile": "B12.13",
+   "frame": 100,
+   "pointsMoved": 799,
+   "meanOffNoRows": 19.89,
+   "meanOffFirst": 19.03,
+   "meanOffSecond": 21.6,
+   "bytes": {
+    "eyeSquintLeft": 100,
+    "eyeSquintRight": 100,
+    "jawOpen": 61,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 231,
+    "browDownRight": 231,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 89,
+    "viseme_U": 150
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 99,
+   "pointsMoved": 799,
+   "meanOffNoRows": 17.26,
+   "meanOffFirst": 16.77,
+   "meanOffSecond": 20.04,
+   "bytes": {
+    "eyeSquintLeft": 85,
+    "eyeSquintRight": 85,
+    "jawOpen": 52,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 206,
+    "browDownRight": 206,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 114,
+    "viseme_U": 79
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 138,
+   "pointsMoved": 799,
+   "meanOffNoRows": 17.37,
+   "meanOffFirst": 17.02,
+   "meanOffSecond": 18.79,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 23,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_aa": 142,
+    "viseme_U": 43
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 152,
+   "pointsMoved": 799,
+   "meanOffNoRows": 22.36,
+   "meanOffFirst": 21.95,
+   "meanOffSecond": 18.77,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 33,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 128,
+    "viseme_O": 127
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 153,
+   "pointsMoved": 799,
+   "meanOffNoRows": 21.9,
+   "meanOffFirst": 21.5,
+   "meanOffSecond": 18.62,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 27,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 107,
+    "viseme_O": 148
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 101,
+   "pointsMoved": 799,
+   "meanOffNoRows": 24.79,
+   "meanOffFirst": 23.93,
+   "meanOffSecond": 18.52,
+   "bytes": {
+    "eyeSquintLeft": 119,
+    "eyeSquintRight": 119,
+    "jawOpen": 59,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 255,
+    "browDownRight": 255,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 45,
+    "viseme_U": 202
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 120,
+   "pointsMoved": 799,
+   "meanOffNoRows": 18.55,
+   "meanOffFirst": 18.01,
+   "meanOffSecond": 18.45,
+   "bytes": {
+    "eyeSquintLeft": 118,
+    "eyeSquintRight": 118,
+    "jawOpen": 33,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 255,
+    "browDownRight": 255,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_RR": 81,
+    "viseme_aa": 150
+   }
+  },
+  {
+   "lineFile": "D2.12",
+   "frame": 105,
+   "pointsMoved": 799,
+   "meanOffNoRows": 15.47,
+   "meanOffFirst": 14.68,
+   "meanOffSecond": 18.44,
+   "bytes": {
+    "eyeSquintLeft": 107,
+    "eyeSquintRight": 107,
+    "jawOpen": 66,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 241,
+    "browDownRight": 241,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_RR": 158,
+    "viseme_I": 60
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 139,
+   "pointsMoved": 799,
+   "meanOffNoRows": 15.72,
+   "meanOffFirst": 15.32,
+   "meanOffSecond": 18.43,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 27,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_aa": 97,
+    "viseme_U": 65
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 151,
+   "pointsMoved": 799,
+   "meanOffNoRows": 23.05,
+   "meanOffFirst": 22.63,
+   "meanOffSecond": 18.08,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 38,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 149,
+    "viseme_O": 106
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 154,
+   "pointsMoved": 799,
+   "meanOffNoRows": 21.71,
+   "meanOffFirst": 21.35,
+   "meanOffSecond": 18.06,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 23,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 84,
+    "viseme_O": 163
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 140,
+   "pointsMoved": 799,
+   "meanOffNoRows": 16.52,
+   "meanOffFirst": 16.08,
+   "meanOffSecond": 17.92,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 31,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_aa": 61,
+    "viseme_U": 88
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 137,
+   "pointsMoved": 799,
+   "meanOffNoRows": 21.12,
+   "meanOffFirst": 20.86,
+   "meanOffSecond": 17.74,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 16,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_aa": 188,
+    "viseme_U": 21
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 105,
+   "pointsMoved": 799,
+   "meanOffNoRows": 17.45,
+   "meanOffFirst": 16.67,
+   "meanOffSecond": 17.62,
+   "bytes": {
+    "eyeSquintLeft": 94,
+    "eyeSquintRight": 94,
+    "jawOpen": 45,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 220,
+    "browDownRight": 220,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_RR": 117,
+    "viseme_aa": 110
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 64,
+   "pointsMoved": 799,
+   "meanOffNoRows": 18.28,
+   "meanOffFirst": 17.9,
+   "meanOffSecond": 17.6,
+   "bytes": {
+    "eyeSquintLeft": 85,
+    "eyeSquintRight": 85,
+    "jawOpen": 26,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 206,
+    "browDownRight": 206,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_PP": 74,
+    "viseme_aa": 133
+   }
+  },
+  {
+   "lineFile": "C6.23",
+   "frame": 141,
+   "pointsMoved": 799,
+   "meanOffNoRows": 17.71,
+   "meanOffFirst": 17.19,
+   "meanOffSecond": 17.55,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 37,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_aa": 32,
+    "viseme_U": 112
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 119,
+   "pointsMoved": 799,
+   "meanOffNoRows": 17.52,
+   "meanOffFirst": 16.64,
+   "meanOffSecond": 17.32,
+   "bytes": {
+    "eyeSquintLeft": 107,
+    "eyeSquintRight": 107,
+    "jawOpen": 51,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 241,
+    "browDownRight": 241,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_RR": 131,
+    "viseme_aa": 98
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 174,
+   "pointsMoved": 799,
+   "meanOffNoRows": 14.7,
+   "meanOffFirst": 14.42,
+   "meanOffSecond": 17.28,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 32,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_PP": 68,
+    "viseme_U": 83
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 121,
+   "pointsMoved": 799,
+   "meanOffNoRows": 22.43,
+   "meanOffFirst": 22.14,
+   "meanOffSecond": 17.26,
+   "bytes": {
+    "eyeSquintLeft": 123,
+    "eyeSquintRight": 123,
+    "jawOpen": 18,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 255,
+    "browDownRight": 255,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_RR": 37,
+    "viseme_aa": 197
+   }
+  },
+  {
+   "lineFile": "B12.13",
+   "frame": 155,
+   "pointsMoved": 799,
+   "meanOffNoRows": 22.01,
+   "meanOffFirst": 21.69,
+   "meanOffSecond": 17.24,
+   "bytes": {
+    "eyeSquintLeft": 78,
+    "eyeSquintRight": 78,
+    "jawOpen": 20,
+    "mouthFrownLeft": 156,
+    "mouthFrownRight": 156,
+    "mouthPressLeft": 12,
+    "mouthPressRight": 12,
+    "browDownLeft": 195,
+    "browDownRight": 195,
+    "noseSneerLeft": 98,
+    "noseSneerRight": 98,
+    "viseme_I": 62,
+    "viseme_O": 174
+   }
+  }
+ ],
+ "theLineFilesWithTheGreatestMeanOfTheirFramesMeansUnderTheSecond": [
+  {
+   "lineFile": "B12.13",
+   "mean": 14.55,
+   "frames": 189
+  },
+  {
+   "lineFile": "C6.23",
+   "mean": 14.47,
+   "frames": 160
+  },
+  {
+   "lineFile": "G3.19",
+   "mean": 14.32,
+   "frames": 203
+  },
+  {
+   "lineFile": "C6.19",
+   "mean": 14.3,
+   "frames": 170
+  },
+  {
+   "lineFile": "D2.12",
+   "mean": 14.17,
+   "frames": 153
+  },
+  {
+   "lineFile": "H2.06",
+   "mean": 9.68,
+   "frames": 342
+  },
+  {
+   "lineFile": "H1.13",
+   "mean": 9.46,
+   "frames": 184
+  },
+  {
+   "lineFile": "E4.06",
+   "mean": 6.99,
+   "frames": 116
+  },
+  {
+   "lineFile": "H1.17",
+   "mean": 6.72,
+   "frames": 273
+  },
+  {
+   "lineFile": "C8.01",
+   "mean": 6.72,
+   "frames": 135
+  },
+  {
+   "lineFile": "D2.01",
+   "mean": 6.69,
+   "frames": 199
+  },
+  {
+   "lineFile": "G3.22",
+   "mean": 6.29,
+   "frames": 186
+  },
+  {
+   "lineFile": "G3.07",
+   "mean": 6.29,
+   "frames": 225
+  },
+  {
+   "lineFile": "A9.33",
+   "mean": 6.28,
+   "frames": 260
+  },
+  {
+   "lineFile": "G3.17",
+   "mean": 6.23,
+   "frames": 203
+  },
+  {
+   "lineFile": "C5.02",
+   "mean": 6.23,
+   "frames": 151
+  },
+  {
+   "lineFile": "G4.01",
+   "mean": 6.19,
+   "frames": 151
+  },
+  {
+   "lineFile": "C10.11",
+   "mean": 6.17,
+   "frames": 138
+  },
+  {
+   "lineFile": "B8.06",
+   "mean": 6.15,
+   "frames": 146
+  },
+  {
+   "lineFile": "D1.13",
+   "mean": 6.06,
+   "frames": 132
+  }
+ ],
+ "notApplied": "beat floor, caps, eases, the adds of rest; not shape_normals.py; no row of the gate read"
+}
