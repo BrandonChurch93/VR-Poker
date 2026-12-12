@@ -1,0 +1,1 @@
+169.0: const LAUGH_PEAK: Record<string, number> = { jawOpen: 0.6, mouthSmileLeft: 1.0, mouthSmileRight: 1.0, cheekSquintLeft: 0.75, cheekSquintRight: 0.75, mouthLowerDownLeft: 1.0, mouthLowerDownRight: 1.0, mouthUpperUpLeft: 0.25, mouthUpperUpRight: 0.25, browOuterUpLeft: 0.34, browOuterUpRight: 0.38, browInnerUp: 0.36 };

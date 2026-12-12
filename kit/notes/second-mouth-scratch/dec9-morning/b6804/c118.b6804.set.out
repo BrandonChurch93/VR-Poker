@@ -1,0 +1,24 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 56 match the regex; 51 lines to print; limit 22
+  340:       if (trial) {
+  341:         const buf = fs.readFileSync(trial);
+  342:         await page.route(`**/assets/men/donnie-head.${tier}.glb*`, (route: { fulfill: (opts: unknown) => Promise<void> }) => route.fulfill({ status: 200, contentType: "model/gltf-binary", body: buf }));
+  343:       }
+  344:       await page.goto(`http://127.0.0.1:${port}/?mode=capture&preset=hand.before-draw&seed=1987&tier=${tier}&w=${W}&h=${H}`, { waitUntil: "domcontentloaded", timeout: 120_000 });
+  345:       await page.waitForFunction(() => Boolean((window as unknown as { vrPoker?: { ready?: unknown } }).vrPoker?.ready), { timeout: 240_000 });
+  346:       await page.evaluate(() => (window as unknown as { vrPoker: { ready: Promise<unknown> } }).vrPoker.ready);
+* 347:       const shoot = (front: boolean): Promise<Read> => page.evaluate(async (a: { front: boolean; stray: number; eye: number[]; aim: number[]; fov: number; shapes: Record<string, number>; box: { x0: number; y0: number; x1: number; 
+  348:         /* eslint-disable @typescript-eslint/no-explicit-any */
+  349:         const win = window as any;
+  350:         const api = win.vrPoker;
+  351:         const w = api.state();
+* 352:         w.tick = 1260; w.talk.speaking.length = 0;
+  353:         const m = w.men.Donnie;
+  354:         m.lineId = m.lastLineId = null; m.lineSince = m.lineUntil = 0; m.action = "idle"; m.actionSince = m.actionUntil = 0; m.temper = 0; m.tells = [];
+* 355:         m.lookPoint = m.lookFromPoint = m.lookFromEyes = m.lookFromShoulders = m.lookFromStand = a.eye; m.lookSince = 1080;
+* 356:         api.setCamera(a.eye, a.aim, a.fov);
+* 357:         api.still("eyes");
+  358:         // the hook stands once the page has drawn
+  359:         const T = win.__THREE_REF, root = win.__WORLD_ROOT;
+  360:         if (!root || !T) throw new Error("the page gave no hook to its scene");
+  361:         const mount = root.getObjectByName("donnie_head_mount");
+lines left out: 29

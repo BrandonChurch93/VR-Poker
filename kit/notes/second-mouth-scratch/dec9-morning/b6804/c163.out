@@ -1,0 +1,12 @@
+BLOB 924c391a234ce6eebaf0c51409a7be137fd37b85: in the store: YES; size 115765 B. Commits under the remote names: 12226; shallow ends: 0
+LINES: brings the bytes in 1; takes them out 1
+IN commit dc3a685a 2026-12-09 path tests/world.donnie.mouthpage.test.ts
+OUT commit e34b9175 2026-12-09 path tests/world.donnie.mouthpage.test.ts
+OLDEST THAT BRINGS IT IN: dc3a685a3a738663da967555056bedcc2388b88f 2026-12-09 | Brandon Church | TEST mouthpage: the teeth over lip row split in two (B4766 (1))
+  parents: f25622a05; a shallow end: 
+  remote names that hold it: 8; first 4 by name: origin/agent/men-glass-holds-lips-695d329a origin/agent/mouth-second-pair-fs1 origin/scratch/mouth_builder_second-cand-fs1e-d7e813f84 origin/scratch/mouth_builder_second-merge-0750577ce 
+  its tree holds the blob: 1 path(s): tests/world.donnie.mouthpage.test.ts 
+SECOND WAY: commits under the remote names whose raw lines name a path ending in world.donnie.mouthpage.test.ts: 32
+This read meets nothing. Nothing deleted, nothing fetched, no file written by the tool.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
+(0 lines left out of 11; limit 40)

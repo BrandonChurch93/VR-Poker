@@ -1,0 +1,81 @@
+bcbbbe7c:tests/world.donnie.mouthpage.test.ts: 1128 lines; 64 match the regex; 64 lines to print; limit 45
+*   1: // B3074 (3), B3108: the page's own counts on Donnie's upper teeth at his laugh's peak, close (1600 x 900 at 26.3
+   ..
+* 121: //     head draw's world matrix at the page's own still; 16.7 degrees at headShare 0.6, 8.9 at 0.8). His look stays on
+   ..
+* 151: import { describe, expect, it } from "vitest";
+* 152: import { spawn } from "node:child_process";
+* 153: import { createRequire } from "node:module";
+* 154: import fs from "node:fs";
+* 155: import path from "node:path";
+   ..
+* 157: import { freePort } from "../tools/lib/page.mjs";
+   ..
+* 168: /** His laugh's peak as the unit rows and the readers' sheets hold it (F1.31's widest mouth). */
+   ..
+* 192:  *  over the lower lip's mean Lum, on film at the laugh from his face's front, within 0.05 of the copy's read by the same rule". The copy's number is
+   ..
+* 197: /** B3766 (1), the lead: "the readers' weights (0.299, 0.587, 0.114), as you plan, since the band 1.10 to 1.20 was read with them. The title says so, and the
+* 198:  *  page's weights' number (1.203 on the copy) is printed beside as data." No bar stands on this number. */
+   ..
+* 201:  *  b48f5f03 as the row read it on e0b1b4f52 (the whole gate, 9:26 to 9:34 AM MT, Dec 8): 1.093 by the readers' weights, 1.132 by the page's. Words of the
+   ..
+* 212:  *  sheet's cut (8 rows) at a mean Lum of 159.4; teeth 157.1 over it 0.986 (by the page's weights 1.017; reader tz4 by those weights 1.01); the
+* 213:  *  band over the old box's 135.1 is 1.180 (by the page's weights 1.183). In the lead's word the two stood as 0.996 and 1.167: those are my counts
+   ..
+* 275:   /** (12), B3747 (2): the upper teeth's mean Lum over the lower lip's, by the readers' Lum weights. */
+   ..
+* 352:         w.tick = 1260; w.talk.speaking.length = 0;
+   ..
+* 357:         api.still("eyes");
+   ..
+* 364:         // (the +z column of his head draw's world matrix at the still just drawn); his look stays on the seat's eye
+   ..
+* 382:         const kept = meshes.map((o) => o.morphTargetInfluences.slice());
+   ..
+* 385:           if (k in a.shapes) { o.morphTargetInfluences[i] = a.shapes[k]; shapesSet++; } else if (!k.startsWith("eye")) o.morphTargetInfluences[i] = 0;
+   ..
+* 387:         const real = meshes.map((o) => o.morphTargetInfluences);
+* 388:         meshes.forEach((o) => { o.morphTargetInfluences = new Proxy(o.morphTargetInfluences, { set: () => true }); });
+   ..
+* 391:           await new Promise<void>((res, rej) => { img.onload = () => res(); img.onerror = () => rej(new Error("the still did not load")); img.src = url; });
+   ..
+* 394:           if (img.width !== 1600 || img.height !== 900) throw new Error(`the still is ${img.width} x ${img.height}`);
+   ..
+* 401:           lamps = await pixels(api.still("eyes"));
+   ..
+* 409:           paint = await pixels(api.still("eyes"));
+   ..
+* 419:             mask = await pixels(api.still("eyes"));
+   ..
+* 437:             try { partsPic = await pixels(api.still("eyes")); } finally { for (const [o, c] of dressed) { if (c) o.geometry.setAttribute("color", c); else o.geometry.deleteAttribute("color"); } }
+   ..
+* 446:             noTeeth = await pixels(api.still("eyes"));
+   ..
+* 450:           meshes.forEach((o, i) => { o.morphTargetInfluences = real[i]; for (let k = 0; k < kept[i]!.length; k++) o.morphTargetInfluences[k] = kept[i]![k]; });
+   ..
+* 621:         // (12) B3747 (2), the lead: "the upper teeth's mean Lum over the lower lip's mean Lum, on film at the laugh from his face's front, within 0.05 of
+   ..
+* 623:         //   Lum = 0.299 R + 0.587 G + 0.114 B, the readers' weights (the rows above keep the page's 0.2126, 0.7152, 0.0722);
+   ..
+* 630:         //     carried heads at the laugh the parts' picture holds no px of that node in those columns (tongue, then px marked skin), though the
+   ..
+* 765: describe(`the page's own counts on Donnie's upper teeth at his laugh's peak, close ${EYE === "front" ? "from his face's front (the seat's eye turned about the aim onto his head's forward line; the seat's numbers beside where the s
+   ..
+* 775:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: upper row ${r.columns} columns, x ${r.first} to ${r.last}, outline ${r.outlinePx} px (${r.meshesSwapped} meshes drawn with paint alone, ${r.shapes
+   ..
+* 779:       expect(r.shapesSet, "the laugh's shapes were set on his head").toBeGreaterThan(0);
+   ..
+* 783:       ? `${tier}: no column inside his upper row (the ${SLIT_ENDS} at each end left out) is lit under ${SLIT_SHARE} of the row's median on the page's still (B3108 (ii), the page's count of the slits between his teeth)`
+* 784:       : `${tier}: the reading with no bar (B3108 (ii), until a reader sees slits on film) of the columns inside his upper row (the ${SLIT_ENDS} at each end left out) lit under ${SLIT_SHARE} of the row's median on the page's still`
+   ..
+* 786:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the page's count of the slits: ${r.slits.length} columns of ${r.columns} lit under ${SLIT_SHARE} of the row's median (${runsOf(r.slits.map((x) => 
+   ..
+* 795:       console.log(`Donnie ${tier}, the page's still (${head}), laugh's peak, close: the ends of his upper row (${e.columns} columns at each end against the middle third): light, lum of 255, left ${e.leftLight}, right ${e.rightLigh
+   ..
+* 831:     const TEETH_OVER_LIP_OLD_TITLE = `film: his upper teeth as lit stand over his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the mean Lum 
+* 832:     if (tier === "film") it(`film: his upper teeth as lit stand over the top band of his lower lip as the copy's do: the mean Lum (0.299 R + 0.587 G + 0.114 B, the readers' weights) over the teeth_upper node's outline, over the me
+   ..
+* 835:       console.log(`[mouthpage] film teeth over lip on ${head}: the upper teeth a mean Lum of ${t.teeth} over ${r.outlinePx} px, the lower lip ${t.lip} in the box x ${t.box[0]! - BOX.x0} to ${t.box[1]! - BOX.x0}, y ${t.box[2]! - BO
+* 836:       beside(tier, seat, (s) => `the upper teeth over the lower lip ${s.teethLip.ratio} (${s.teethLip.teeth} over ${s.teethLip.lip}; by the page's weights ${s.teethLip.pageRatio}); over the lip's top band ${s.teethLip.bandRatio} (
+lines left out: 19
