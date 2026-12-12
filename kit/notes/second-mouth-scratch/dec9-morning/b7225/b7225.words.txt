@@ -1,0 +1,21 @@
+b7225.words.txt: the words, the bound and the forecast for B7225, pushed before any read or start of it.
+The second mouth's builder, Dec 12. No clock stands in this file; the push line bears the time.
+
+ORDER: (ASK 3) the read of fit_mouth.py by file; (ASK 1) the one start; (ASK 4's second read) F3's laughing mouth at the seat's size, its tool and words pushed apart before it runs; one mail at the end.
+
+ASK 3, THE READ BY FILE: python3 -B /tmp/l99/c266.py <limit> <what> <context> <roots>. It opens the text of fit_mouth.py (mine) for reading and prints lines. Nothing loaded, nothing run from it. The same tool goes again with other words to print (the tool unchanged, so not pushed again).
+ASK 1, THE START, no make: bash /tmp/l99/c265.sh 40 c265p /tmp/l99/c262p.npmlogs.after.txt. c265.sh is c257.sh through c265.sed: the fourth copy (1acd18b78820) handed to the page in place of the third, its sha guard, and the names in the words; c245.gen.mjs as pushed (d021ca63ed52), unchanged: the film tier, the hold's still, the shadow of Donnie's top light off.
+THE BOUND, named before the start: 300 s, the tool's own wall; its stops at 3,050 MB of disk and 1,600 MB of memory; no start under 1,640 MB free on root or of memory. If it does not exit 0 or the wall ends it: stop and mail at once.
+THE READER: python3 -B /tmp/l99/c268.py 40 c265p.
+
+FORECAST for the start, each box's count as a range:
+1. rc 0, about 210 s, lowest disk about 3,430 MB, lowest memory about 4,400 MB, npm logs 40 to 41 and none gone.
+2. Right box: 0 dark, range 0 to 0 (the third copy read 0 with that shadow off; the fourth equals the third at every px of the right patch with every shadow on).
+3. Left box: 0 dark, range 0 to 2 (the third copy read 6 with that shadow off, all six on the one face of point 12493).
+4. The left 6 px on the fourth copy: each at Lum 40 to 80. The right 13 px: the same Lum as on the third copy with that shadow off, or within 2.
+5. Whatever it reads, the check as written stays red by name; this is a read of a cause, not a mend. Nothing is MET by it.
+WHAT WOULD MAKE IT FALL: a left box over 2 says something other than the six normals and that light's shadow holds the left px dark.
+FORECAST for ASK 3: the six points are made in one place of fit_mouth.py after the hollow's other points, and their normals come from a sum over faces and not from the line that sets the common normal. A guess; the read says.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It is a read and calls nothing MET.
