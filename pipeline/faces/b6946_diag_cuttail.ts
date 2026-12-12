@@ -38,6 +38,18 @@ const SETS: Record<string, Array<{ preset: "night.first" | "night.later"; seed: 
     { preset: "night.later", seed: 2 },
     { preset: "night.later", seed: 3 },
   ],
+  after_p1: [
+    { preset: "night.first", seed: 2 },
+    { preset: "night.first", seed: 3 },
+    { preset: "night.first", seed: 5 },
+    { preset: "night.first", seed: 7 },
+  ],
+  after_p3: [
+    { preset: "night.later", seed: 5 },
+    { preset: "night.later", seed: 7 },
+    { preset: "night.later", seed: 9 },
+    { preset: "night.later", seed: 1987 },
+  ],
 };
 
 const NIGHTS = SETS[SET] ?? SETS.p1;
