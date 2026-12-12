@@ -5,6 +5,57 @@ STATED by me unless a line says
 MEASURED; the proofs are the commits named. Rewritten as parts
 end. The list of what is NOT MET is NOT_MET.md beside this file.
 
+## READ THIS FIRST: where it stands, Dec 11, 5:56 PM MT
+
+STATED by me from this folder's papers; each number's file is in
+the dated lines at this file's end and in the papers named here.
+What follows below this block is older (Dec 9 on) and is kept as
+it was written.
+- Heads of record, NOT FITTED, not changed since B5784: film
+  ecafd11e (9,909,776 B), rough 0ede6f9a (3,550,244 B).
+- NOTHING IS BUILT on Donnie's head (B6402 (2)) until the one
+  page has no row whose owner the notes cannot say, or the lead
+  rules sooner. No rows are moved on a guess (B6402 (4)). No
+  paint is changed, nothing is tried on the lips' gap (B6411).
+- The one scratch file (B6609 (3), made once): a film with float
+  NORMAL rows on 9 shapes inside the lips' box, sha256 13409779,
+  9,957,220 B, at /dev/shm/s1/ and on my scratch branch agent/
+  head-donnie-second-scratch-film-b6609-normals-NOT-FITTED-NOT-
+  TO-LAY, tip 56f357f0e (first commit 7fd82c7c9; same glb).
+  Offered to no one; no draw of mine; no head file of record
+  changed. The lead names the branch to the second mouth's
+  builder for one read by file (B6635 (1)); I mail him nothing
+  (B6479 (4)). It calls nothing MET (B6096 (3)).
+- Not mine to change: pipeline/mouth/teeth_nodes.py and the
+  join's tools (B6616 (3), B6627 (2), B6632 (2)); the page's
+  files (B5926); config/look.json, the room's model, bake_light,
+  mix_light.
+- How a number is said (standing): with its file (B6551 (2));
+  a found thing says in the same line whether it was read
+  against the first builder's records (B6487 (3)); the read
+  that ran with no forecast is named so (B6518 (2)); TIER and
+  FITTED / NOT FITTED; MEASURED, STATED or UNKNOWN.
+- git here (B6635 (3), after my miss of 5:35 PM): in any tree
+  that shares a .git with another, no fetch, no pull, no remote
+  update; the remote is read by git ls-remote alone. No git gc.
+- Owed by the lead, not mine to settle: why the rough's shape
+  normals were dropped (B1646 (2), B6580 (3)); the owner of the
+  6 rows of the laugh's hold; whose the lining is to turn;
+  whether "the eye rows" take in the 22; step nc1's first cell;
+  whether points' colour counts as paint; whether "placed pair"
+  means the join's own files; whether the normals road opens
+  beyond this one scratch file.
+- Papers: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md
+  (every read of the scratch file, forecast first); B6356_4_THE_
+  TABLE_AS_IT_STANDS_ONE_PAGE.md (items to 87); NOT_MET.md;
+  MAILS_SENT.md (each mail's words, committed before sending).
+- Trees: this repo; /tmp/w/j3, the join's tip 0743e0b4e, read
+  only (it shares this .git); /tmp/w/jq removed 5:48 PM (how to
+  bring it back is in the dated lines); /tmp/w/j2 is never to
+  be removed (its commit was never pushed).
+- Counts at this hour: forecasts 267 cells, 68 not held, 2 not
+  judged; wrong words of mine through 51; disk / 3,089 MB.
+
 ## Standing, trials, branches
 
 - Standing pair: film ecafd11e, rough 0ede6f9a (B4535).
