@@ -3185,3 +3185,36 @@ the top are HIDDEN, not seen through: the eye is over the table's top and on the
 his hand, so each line of sight to a point under the top and inside the 600 mm edge meets the top's skin first.
 What I forecast is seen: his wrist and the hand's upper part ending at the rail's face. 8 in 10.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.22 (B7097 (1), (3)): READING of rough on f7018a58; and Donnie's rise by sum
+(1) ONE START (MEASURED): on f7018a58be2ca9d6548c5baf4c1cb15bb38b03db with the one untracked probe, ZZ_TIER=rough:
+exit 0, 1 passed, 46.17 s (bound 87). / 1,960 MB before and after. Rough, seed 3, Vince, 229 pad points a tick:
+- the way home, 20 ticks 28,732 to 28,751: under the rail's DRAWN face 0 on 20 of 20; under the table's FLAT
+  top inside the 600 mm edge 0 on 20 of 20. Forecast (b), (c) HELD.
+- all 186 ticks 28,615 to 28,800: 0 by both counts on 186 of 186. Forecast (d) HELD.
+- the wrist's longest step 57.8 mm at tick 28,736; 0 ticks over 60.0 mm. Forecast (e) HELD. (a) HELD.
+- his drawn wrist on steps 23, 24, 25 stands +67.9, +67.3 and +67.5 mm over 740 (on film on the same commit
+  +69.4, +68.9, +68.7; on film on 6f4e741c +65.3, +66.8, +67.5). NOT READ on rough on 6f4e741c, so what f7018a58
+  changed on rough is not measured.
+SECOND ROAD (road2r.py, table.rough.glb read straight, mesh table.rail alone, 845 points, 1,536 faces): 0 ticks
+with a point under, of 186.
+(3) DONNIE'S RISE, BY SUM, no start (my read of 0743e0b4, seed 1987, his top up; lines 1898 to 1903, 1983 to
+1985 and 2220 to 2236 of this paper; each step stands 4 ticks with the same numbers). The rise is taken straight
+up, his hand's turn and flat place as posed, so the points inside the 600 mm edge stay the same points. mm:
+    ticks             step  points   to clear the     to clear the top     to clear the rail's   wrist over the felt's
+                            inside   felt's top       taken flat by place  drawn top skin,       top: as posed / after
+                            600 mm   (740.0)          (740.0 / 752.0)      rough (film)          the middle rise
+    38,872 to 38,875  1     76       11.4             23.4                 20.1 (20.7)           +48.3 / +71.7
+    38,876 to 38,879  2     192      62.1             74.1                 73.9 (74.0)           +11.0 / +85.1
+    38,880 to 38,883  3     127      112.8            124.8                118.3 (118.7)         -26.3 / +98.5
+  The middle column is the one his own rule reads (topUnder, BY FILE in my earlier paper; NOT READ today); with
+  the 1 mm his Vince's rise keeps over it: 24.4, 75.1 and 125.8 mm.
+  On steps 0 (38,868) and 4 on (38,884 on) no pad point is inside the 600 mm edge and under a top: rise 0.
+  BESIDE, BY SUM: a rise on these three steps alone would leave the wrist's step into tick 38,884 at about
+  164 mm (as posed 45.3 mm: 25.9 flat and 37.2 down; the rise of 124.8 mm falling to 0 adds to the fall),
+  against 60. The steps into 38,872, 38,876 and 38,880 would be about 13.6, 28.9 and 29.1 mm.
+  These four are from the wrist's distance from the table's middle and its height alone (a second reckoning
+  by python gives the same 164.1, 13.6, 28.9, 29.1); any move across is not in them, so each is a least.
+  NOT in these sums: the palm, the fingers' other parts, the arm; on step 3 all 127 points are under the lowest
+  skin (the hand is under the table), and a rise of 118 to 125 mm takes them up through it.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
