@@ -1263,3 +1263,14 @@ Guard: none differs. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 12:25 PM MT Dec 12: the mail on B7148 (3) to /root (high), delivered.
+
+## B7157 (1), (2): one mail, two stills attached
+
+### Mail (149 words by wc -w)
+
+Clock 12:36 PM MT. Free 2892 MB. Tip 808227f30. B7157 (1), (2): item 257, by file, no start.
+MISS FIRST: the six stills did NOT draw the rough of record. (1) By the text and the tree (the page's fetch not asked) they drew the join's own public/assets/men/donnie-head.rough.glb: sha256 6d6ee6fb, 3,489,212 bytes: the join's FITTED rough (0ede6f9a through the join's fit, my paper B6487_2 line 262). Item 218's 32.77 was read on 0ede6f9a itself.
+(2) Two copies attached. seat.on (7e34a9ec): the page's own "eyes" view, fov 70 upright, tier rough, 1920x1080, the grin's add on. seat.off (7ee849d6): the same view, tier and size, the add off by my hold.
+Ticks 71 and 100 of E3.04: I hold no still; B6056 was a read by files.
+(3) follows: words and forecast pushed before the make. A mail is promised by 1:05 PM.
+Guard: none differs. Why: NOT READ. Nothing MET.
