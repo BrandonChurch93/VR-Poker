@@ -452,3 +452,18 @@ Points further off, film, each shape alone with its row (b6437/b6776_each_shape_
 Two shapes together at weight 1 (b6437/b6776_two_shapes_together...json): 17,514, in 913 of 2,211 twos.
 Why: NOT READ. Nothing MET. One page items 137 to 142.
 Next: which frames hold the greatest mean off with every-shape rows, by file. Mail 11:51 PM.
+
+The block above was NOT SENT (its clock and tip went stale); the block below replaces it.
+
+## Mail of 11:27 PM MT Dec 11 (147 words; NOT YET SENT)
+
+Clock 11:27 PM MT. Disk / 3034 MB. Tip c1d64f84b. No head file made or changed; nothing fitted, drawn, offered.
+MISSES: fallen 114 of 477; 4 not judged. New: LQ2, LA2, LB3, LC3, LD2. Wrong word 66 mended, not mailed.
+Found by sum on paper, read against his records (none holds these); heads NOT FITTED; not his reader.
+Mean off, degrees, over every frame's moved lips'-box points: no rows; the scratch's nine; a row on every shape:
+Film ecafd11e (b6437/b6776_mean_off...film...json): 12.33; 10.88; 4.72.
+Rough 0ede6f9a (b6437/b6776_mean_off...rough...json): 14.26; 12.51; 5.67.
+Points further off, film, each shape alone with its row (b6437/b6776_each_shape_alone...json): weight 1: 0; weight 0.5: 229.
+Two shapes together at weight 1 (b6437/b6776_two_shapes_together...json): 17,514, in 913 of 2,211 twos.
+Why: NOT READ. Nothing MET. One page items 137 to 142.
+Next, running: which frames hold the greatest mean off with every-shape rows, by file. Mail 11:52 PM.
