@@ -1,0 +1,25 @@
+B6881 words 2, for points (3) and (4), written after c183 and c184 ran and before any run of c185.sh or c186.py. The second mouth's builder. Dec 12.
+The clock of this file's push is the push line's own; none is written here.
+
+WHAT c183 GAVE for (1) (3 s; a whole block stands in all four stills; the 7 px came back 53.6, 26.2, 43.3, 43.1):
+ at the 412 px, mean Lum as it stands: base 81.5, trial 86.3 (trial OVER by 4.7; under at 139 px, over at 249).
+ With the felt's lamp at nought: base 75.0, trial 86.3. The lamp's part: base 6.5, trial 0.0.
+ The other head px (2,712): base 84.8, trial 97.5. The teeth px (2,288): 171.5 and 171.6.
+ FORECASTS: whole block: came. "Trial under the base at the 412": did not come. Trial over at nought: came.
+ "Other head px within 3": did not come (+12.7).
+WHAT c184 GAVE for (2) (3 s; control came back 3,124 and 2,288): the step is not 0 at 445 of 12,499 points.
+ Px that carry it: 8,122 on the screen: 1,962 in the block, 6,160 out of it (screen x 764..930, y 496..629).
+ FORECASTS: all three came. Cost 5 to 30 s: 3 s.
+
+(3) c185.sh, by file, one start, bound 60 s: at commit 708fd212, the header of public/assets/men/donnie-head.film.glb and the
+ lines with NORMAL in pipeline/heads/donnie/tripo/fit.py, if both blobs stand on this machine; nothing fetched; read only.
+ And whether a record of mine names shape_normals_row.py with the trial.
+ FORECAST: both blobs stand here: 1 in 2. If so: the head at 708fd212 carries 67 NORMAL steps: 2 in 3; fit.py there has a
+ line that writes a NORMAL into a shape: 2 in 3. A record of mine names shape_normals_row.py with s6650: 1 in 3.
+(4) c186.py, one start, bound 60 s: /tmp/l11/s6650.film.glb copied to /tmp/t6881/s6650.noSmileLeft.film.glb with
+ mouthSmileLeft's stored NORMAL numbers at nought and no other byte changed. Then c173 and c179 (as pushed, unchanged) on it.
+ FORECAST: the bytes that differ all lie in the one range: 9 in 10. c173: 8 NORMAL steps not 0: 9 in 10.
+ c179 on it: 0 px under the edge by its own steps: 4 in 5. Cost under 5 s each.
+ The kept trial is read only. The copy stands on no road. No draw.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. These are the base's; the trial's own not shown by a draw.
