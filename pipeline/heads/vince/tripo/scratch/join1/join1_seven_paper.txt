@@ -1,0 +1,58 @@
+join1_seven_paper.txt -- ON PAPER, the words and the forecast of a film file of the trial "join 1" that leaves the third sum's list as
+it stands. By /root/vince_head_second, by the lead's B6731 (5); written after the clock read 9:02:01 PM MT, Friday December 11 (root
+free 2,195 MB, /dev/shm 3,735 MB, memory 6,953 MB free, read in the same command). NO FILE IS MADE BY THIS PAPER and no tool exists
+for it. No bar is set here and nothing is called MET. Nothing is offered, placed or laid. It is one file, not reworded after its push.
+
+1. WHAT THE FILE WOULD BE (words)
+ The standing film head (blob 4bcaaff2, 9,989,532 B, 50,600 triangles) byte for byte, but for the index entries of 80 of its 87 joining
+ triangles, each of the 80 written as a triangle of no area by the rule of join1_make.py (one entry of the triangle renamed to another
+ row of the same triangle). THE SEVEN of the third sum's list are left as they stand: 37994, 37995, 37998, 37999, 38004, 38006, 38007
+ (the print 8579cd84). The rough file is not in this paper: by src/faces/headcast.ts the rough head casts nothing (read by rg earlier).
+
+2. ITS BYTES AGAINST THE SPARE (forecast; the first make's print 22be3e16 is what it rests on)
+ (F1) length 9,989,532 B; bytes added 0; the spare stays 10,468 B of the limit 10,000,000 B. The index is 2 B a number, 151,800
+      numbers at bytes 1,211,848 to 1,515,447 of the file, and is rewritten in place.
+ (F2) index entries that differ from the standing file: exactly 80. Bytes that differ: 80 to 160, all inside the index's own bytes
+      (the first make: 87 entries, 142 bytes).
+ (F3) read again by the loader: the same points, parts, picture places, shapes' moves, shapes' names and file's words. Triangles of
+      the list with a row named twice: 80 (the standing file 0; the first trial file 87). Triangles that hold a hidden skin row and
+      a row of mouth_interior with three different rows: 7 (the first trial file 0). Rows on no triangle: 76, as both files have it.
+
+3. THE LIGHT (forecast, resting on the third sum; Vince's top light alone, backs alone)
+ (F4) on the third sum's own 5,742 rays, in each of its nine poses: rays with no back face of "head": 0. This follows from how the
+      list was drawn up (every joining triangle that is a back face on a ray whose back faces are joining triangles alone is in it),
+      so it is the sum said again, not a new number.
+ (F5) what the sum does not reach: its rays are 66 points on each joining triangle, so a strip narrower than the points' spacing can
+      be missed; and the nearest back face steps back on rays where a joining triangle of the 80 stood nearest and another back face
+      stands behind it (the first sum at tick 60: a joining triangle nearest on 128 rays, no other back face on 90 of them; so up to
+      38 rays). Whether a lit face lies between the two on such a ray is UNKNOWN.
+ (F6) if a draw of it were ever ruled, against the fourth draw at the seat, px that differ: outside the mouth's box 0 to 5 at each
+      tick (the first trial file at ticks 18, 60, 70, as Report 376 has it: 39, 25, 48); inside the box 0 to 2 (the first trial file: 1, 1, 1).
+
+4. WHAT IT GIVES BACK OF THE AIM, BY CELL (the aim as the make sums it: px2 at the seat, 16 samples a px, where a joining triangle of
+   the standing file is NEAREST the eye, or FIRST BY THE WORD, none more than 0.5 mm nearer)
+   cell                                              standing file,      of it on one     given back by
+                                                     FIRST BY THE WORD   of THE SEVEN     leaving the seven
+   (1) tripo.json openingShape.poses.laugh, world L  0.00 px2            0.00 px2         0.00 px2
+   (2) the same, world T                             0.00 px2            0.00 px2         0.00 px2
+   (3) the first mouth's tick92.pose.json, world L   0.25 px2            0.00 px2         0.00 px2
+   (4) the same, world T                             0.06 px2            0.00 px2         0.00 px2
+   (5) the page's laugh still, its own world         0.19 px2            0.00 px2         0.00 px2
+   (6) REST, the kept seat rest's own world          0.00 px2            0.00 px2         0.00 px2
+   The first two columns are MEASURED (the make's print 22be3e16 and the third sum's print 8579cd84; the joining triangles first at
+   those samples are 37954, 39195, 40019, none of the seven). NEAREST is 0.00 px2 in all six cells on the standing file (22be3e16).
+   The third column is a FORECAST, not a number: it is 0 at the samples summed, but
+ (F7) NOT SUMMED: a sample where one of the seven stands behind a joining triangle of the 80. With the 80 gone, one of the seven is
+      the first joining triangle there, and it can then be FIRST BY THE WORD. Forecast: 0 to 0.25 px2 in any cell, and NEAREST 0.00
+      px2 in all six. The make's own sums on the new file would print it; no run is asked for it here.
+ (F8) the joining triangles' own drawing at the seat (20.44 to 25.75 px2 a cell on the standing file; none of it NEAREST the eye there)
+      was not split by triangle; the seven's part of it is UNKNOWN.
+
+5. WHAT A MAKE WOULD COST, if the lead rules one (the first film make: 2.2 s, 257 MB at the greatest, root 0 MB, /dev/shm 10 MB)
+ One process through the guard: under 30 s, memory under 600 MB, root 0 MB, /dev/shm 10 MB for the file (in no commit; the film file
+ is not committed tonight without the lead's word, B6120 (1)). It needs a tool of its own, pushed before its run, with its words
+ before it; join1_make.py as pushed rewrites all 87 and is not edited.
+
+6. WHAT STAYS UNKNOWN BY NAME: the lamp's rays; the body, the collar, the jacket; the eyeballs, teeth, toothpick; every tick but 18,
+ 60, 70 and every pose but the nine; any light but Vince's top light; the tests' index rows (no run without the lead's word).
+ Everything on the list of what stands before any placing (join1_bars_paper.txt, part 2) stands for this file as for the first.
