@@ -1,0 +1,40 @@
+{
+ "tool": "shaded_normal_under_a_face_if_named_shapes_carried_rows_by_sum_no_file_made.py",
+ "firstLine": "A SUM IN MEMORY; no head file made; it calls nothing MET",
+ "head": "donnie-head.rough.glb",
+ "headSha256": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+ "face": "nosesneer_98_alone",
+ "shapes": {
+  "noseSneerLeft": 0.3843137254901961,
+  "noseSneerRight": 0.3843137254901961
+ },
+ "shapesGivenARowInMemory": {
+  "noseSneerLeft": 832,
+  "noseSneerRight": 892
+ },
+ "rowsGiven": 1724,
+ "boxMm": [
+  -45.0,
+  -110.0,
+  45.0,
+  -70.0
+ ],
+ "allOfTheHead": {
+  "pointsTheFaceMoves": 2588,
+  "offOver5Deg": 313,
+  "offOver10Deg": 173,
+  "offOver20Deg": 100,
+  "offOver30Deg": 72,
+  "largestOffDeg": 134.3,
+  "meanOffDeg": 3.98
+ },
+ "inTheBox": {
+  "pointsTheFaceMoves": 444,
+  "offOver5Deg": 133,
+  "offOver10Deg": 91,
+  "offOver20Deg": 57,
+  "offOver30Deg": 49,
+  "largestOffDeg": 134.1,
+  "meanOffDeg": 11.9
+ }
+}

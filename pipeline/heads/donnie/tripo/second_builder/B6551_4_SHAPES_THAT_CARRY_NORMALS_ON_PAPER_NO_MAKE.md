@@ -7903,3 +7903,45 @@ touched, no draw.
   the greatest mean of the four (none, noseSneer rows, frown rows,
   all four).
 No cause supposed.
+
+### Read MC, run 12:02 AM MT Dec 12, written 12:03 AM MT
+
+B6849's guard, checked 12:03 AM MT by rg against MAILS_SENT.md's
+11:49 PM block: tip, disk, 118 of 497, the four new misses and
+each count and mean B6849 quotes stand there as it quotes them.
+
+MEASURED by my readers by sum (45b5fd76c and 168672869, not
+changed) on rough 0ede6f9a, TIER rough, NOT FITTED; six records
+b6437/b6776_by_sum_rough_0ede6f9a_the_{frown_pair_at_156,
+nosesneer_pair_at_98}_alone_rows_{none,all}.json and b6437/
+b6776_by_sum_rough_0ede6f9a_the_frown_pair_at_156_beside_the_
+nosesneer_pair_at_98_rows_on_the_{frown,nosesneer}_pair_against_
+rows_on_all_four.json. Heads read back: ecafd11e, 0ede6f9a,
+scratch 13409779. NO head file made, no rough scratch; nothing
+fitted, drawn or offered. Read against his records: none holds
+these faces.
+
+The four corners on the rough, lips' box, mean off in degrees:
+
+| face | no rows | with a row on each shape laid |
+|---|---|---|
+| the frown pair alone at 156 (443 points) | 16.74 | 4.65 |
+| the noseSneer pair alone at 98 (444) | 21.02 | 11.90 |
+| both pairs laid (444) | 13.20 | 18.86 |
+
+Both pairs laid, by whose rows:
+
+| rows | mean off | over 10 | over 20 | further off than with no rows |
+|---|---|---|---|---|
+| none | 13.20 | 165 | 66 | - |
+| on the noseSneer pair alone | 13.71 | 214 | 80 | 48 |
+| on the frown pair alone | 20.61 | 206 | 123 | 100 |
+| on all four | 18.86 | 163 | 125 | 89 |
+
+- MC1 HELD: 18.86 with rows on all four, 13.20 with none.
+- MC2 HELD: the frown pair's rows alone read 20.61, the greatest.
+- By sum on the rough too, neither pair's rows alone lower the
+  mean: the frown pair's alone add 7.41, the noseSneer pair's alone
+  add 0.51, the two together add 5.66. Why: NOT READ; no cause
+  supposed. Nothing MET.
+- Tally: 513 cells, 121 not held, 4 not judged.

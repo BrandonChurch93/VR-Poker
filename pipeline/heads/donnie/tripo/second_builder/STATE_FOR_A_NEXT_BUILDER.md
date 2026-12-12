@@ -2579,3 +2579,23 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   /dev/shm/s1/lp.sh, log /dev/shm/s1/lp.log; record b6437/b6776_
   the_1300_frames_..._rough_0ede6f9a_join_0743e0b4e.json, not yet
   committed.
+
+## Note of 12:03 AM MT Dec 12
+
+- Since the 11:50 PM note, all by sum on paper, NO head file made,
+  nothing fitted, drawn or offered; heads of record unchanged
+  (film ecafd11e, rough 0ede6f9a, scratch 13409779), NOT FITTED.
+- Reads LP, LR, LO, MA, MB, MC: one page items 150 to 155; each
+  forecast and read is in B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_
+  PAPER_NO_MAKE.md. NOT_MET.md took one block at 11:54 PM ("The
+  shape-normal row by sum, a row on every shape").
+- New reader, not to change: rows_and_bytes_of_a_row_on_every_
+  shape_in_a_box_by_sum_no_file_made.py (d6e0650c6).
+- B6849 (12:01 AM, the lead): go on; one add (the four corners);
+  done as reads MB (film) and MC (rough). Its guard checked: no
+  hash, count or name differs from MAILS_SENT.md.
+- Wrong words through 67. Tally 513 cells, 121 not held, 4 not
+  judged. Still owed by the lead: the ruling from B6776's two
+  lines, and the list in the notes above.
+- Not to do without the lead's word: any make (a rough scratch
+  too), fit, teeth step, draw, browser read, fetch or pull.
