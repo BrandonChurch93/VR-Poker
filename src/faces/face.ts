@@ -62,7 +62,12 @@ const laughCapAt = (
     }
     return {
       active: true,
-      ease: winUntil > winSince ? laughEnvelope(tick, winSince, winUntil, LAUGH_PITCH_CAP_EASE_TICKS, LAUGH_PITCH_CAP_EASE_OUT_TICKS) : undefined,
+      ease:
+        winUntil > winSince
+          ? tick > winSince && tick < winUntil
+            ? smooth01((tick - winSince) / Math.max(1, LAUGH_PITCH_CAP_EASE_TICKS))
+            : 0
+          : undefined,
     };
   }
   let cutAt: number | null = null;
@@ -71,10 +76,10 @@ const laughCapAt = (
     cutAt = wm.actionSince;
     laughSince = typeof wm.cutOf.since === "number" ? wm.cutOf.since : null;
   } else if (Array.isArray(wm?.beforesLong)) {
-    for (let i = 1; i < wm.beforesLong.length; i++) {
+    for (let i = 0; i < wm.beforesLong.length; i++) {
       const prev = wm.beforesLong[i];
       if (prev?.action === "laugh") {
-        cutAt = wm.beforesLong[i - 1]!.since;
+        cutAt = i === 0 ? wm.actionSince : wm.beforesLong[i - 1]!.since;
         laughSince = prev.since;
         break;
       }
