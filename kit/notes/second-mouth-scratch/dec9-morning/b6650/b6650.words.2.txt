@@ -1,0 +1,27 @@
+b6650 words, second file: before the draw. The make and the read by file are done; the draw is not begun.
+
+THE MAKE, SCORED (bash b6650_make.sh 20; print b6650.make.out)
+K1 HELD: the control gives the base film byte for byte (1b847a62, 7,732,964 B).
+K2 HELD: the trial's three steps ended at 0.
+K3 HELD: the trial is 7,797,240 B, sha256 6a754a5a: 64,276 B more than the base.
+K4 HELD: disk 3,285 > 3,276 MB.
+K5 HELD: fit_mouth.py, teeth_nodes.py, make_piece.py, glbio.py of the tool's copy are bcbbbe7c's by blob.
+
+THE READ BY FILE, SCORED (python3 c134.py <base> <four logs> 20 /tmp/l11/s6650.film.glb; print c134.out; BY SUM, not drawn)
+R1 MISSED in part: 12,499 rows, the same triangles, the same rest places. But the trial's STORED normals stand apart from the base's by over 0.1 degree at 466 rows. Why: UNKNOWN. Where: not read.
+R2: all 67 shapes carry a NORMAL key; nine have steps. At the hold 81 rows of my piece's parts take a step; the lip's loop has 81 points by the fit's report. Whether they are the same rows: not read.
+R3 MISSED: 711 trial rows take a step at the hold (forecast 400 to 700). Trial to turned: median 10.6 degrees (forecast under 10), mean 22.5; 231 rows over 20 degrees.
+R4 HELD: row 1's low end: a step at 19 of 19 px; the sum says lighter than stored at 19 (stored 0.1371, turned 0.3689, trial 0.6462).
+R5 HELD: the +x end: a step at 7 of 7 px. The sum: stored 0.1148, turned 0.1078, trial 0.2090; lighter at 4 px, darker at 3.
+The four columns the turned still newly darkened: the sum says darker than stored at 3 of 4 px (stored 0.2305, turned 0.1603, trial 0.1886).
+
+THE DRAW: my page test as it stands at bcbbbe7c, the 16 film rows in one run, row 1 once, no probe, no still, no lay; the film file by the test's own DONNIE_MOUTHPAGE_FILM. bash t17_chain.sh s6650 /tmp/l11/s6650.film.glb. I stop it at 900 s, or under 1,600 MB of memory. The base to read against: page_c126.film.log (8 failed, 8 passed).
+
+FORECAST for the draw, each scored after
+D1. The page takes the shapes' normals: row 1's count is not the base's 33 px in 15 columns.
+D2. Row 1 stays RED: 8 to 22 dark px in 6 to 12 columns.
+D3. 8 failed, 8 passed, the same rows by place: 1, 5, 7, 8, 9, 12, 13, 15. No row turns green; no green row turns red.
+D4. Rows 7 and 8 stay RED; each of their two ratios moves by under 0.05. Which way: I do not forecast.
+D5. The teeth's own number on row 7 stays within 2 of 170.
+D6. The run ends in 580 to 670 s with no time-out; lowest disk 3,120 MB or over.
+What the test's rows do not print, and so the draw will not say: which columns of row 1 are dark; that needs a still, and none is asked.

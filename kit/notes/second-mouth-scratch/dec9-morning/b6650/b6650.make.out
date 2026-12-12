@@ -1,0 +1,12 @@
+start 6:52:14 PM disk 3285 memory 7159
+the tool's copy: 2 MB; fit file 6f35b0bf
+tool fit_mouth.py: blob 0c67b618e4; bcbbbe7c's 0c67b618e4; SAME
+tool teeth_nodes.py: blob 211dd2aefe; bcbbbe7c's 211dd2aefe; SAME
+tool make_piece.py: blob 01a0c0dffd; bcbbbe7c's 01a0c0dffd; SAME
+tool glbio.py: blob 1c37e37c67; bcbbbe7c's 1c37e37c67; SAME
+control: cb50 film 1b847a62 7732964 B; disk 3269 6:53:02 PM; exits: 3 of 3 at 0; the base film 1b847a62 7732964 B; same bytes: YES
+trial: s6650 film 6a754a5a 7797240 B; disk 3269 6:53:50 PM; exits: 3 of 3 at 0: make_piece exit 0; piece.film.npz 85ce97;fit exit 0;nodes exit 0;
+the trial's last lines if a step stopped: fit: {"man": "donnie", "tier": "film", "in": "head.scratch.glb", "inSha256": "1340977927953863af6c07aabf8b14e294773a14664aee0ca2357195c26ecbe6", "inFromCommit": "7fd82c7c9f538704fb996e2c9c6a83843e952364", 
+the trial's files, in B: s6650.film.done 5;s6650.film.fit.log 15885;s6650.film.glb 7797240;s6650.film.json 20085;s6650.film.log 271;s6650.film.nodes.json 523;s6650.film.piece.log 299;
+the trial against the base: 64276 B more
+end 6:53:50 PM disk 3276 memory 7164; the tool's copy stays at /tmp/l99/s6650tool, 2 MB
