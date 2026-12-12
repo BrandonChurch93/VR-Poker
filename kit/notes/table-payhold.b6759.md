@@ -767,3 +767,32 @@ process, root read first.
 - OVER lines in all: 3 to 14 (weak). None before tick 38,868, his first top-up of the night.
 - Seconds: 168 (122,309 ticks at 1.3 ms and 9 s around them; bound 220). Least available 6,500 MB or more.
   Root within 5 MB.
+
+### 24.9 Start (4), what it gave (MEASURED; kit/notes/b6759/wrists60.seed1987.out.txt, 54 lines)
+Commit 993a2475a6cac9b76fc90ac0adf4c8357927b463, changes 0, one process, START 11:35:32 PM, END 11:38:13 PM,
+exit 1, 161 s by the wall (forecast 168, bound 220), least available 6,961 MB, root 1,866 MB before and after.
+Vitest: "Tests 1 failed | 5 skipped (6)": the row of seed 1987 is RED, 7 OVER lines.
+- FORECAST FALLEN: "Vince R at tick 68,345, 70 to 76 mm". At 68,345 it is 68.0 mm; the 73.5 mm is at 68,348.
+- HELD: the rest (red; Donnie R at 38,901 over 100 mm; Vince R at 93,712; 7 lines; none before 38,868).
+- The seven OVER lines:
+    Donnie R 169.2 mm, tick 38,901, call, a cut: donnie.action.call.1 step 2 -> step 2
+    Donnie R 62.7 mm, tick 38,904, call, a cut: step 2 -> 3
+    Donnie R 62.6 mm, tick 38,908, call, a cut: step 3 -> 4
+    Donnie R 62.6 mm, tick 38,912, call, a cut: step 4 -> 5
+    Vince R 68.0 mm, tick 68,345, ante, a cut: vince.action.push-a-bet.3 step 2 -> step 2
+    Vince R 73.5 mm, tick 68,348, ante, a cut: step 2 -> 3
+    Vince R 73.5 mm, tick 93,712, call, a cut: vince.action.call.3 step 1 -> step 2
+- Each is 33 to 44 ticks after a top-up of that man (38,868; 68,312; 93,679) and 1 to 12 ticks after the
+  push of his held payment (38,900; 68,344; 93,711).
+
+### 24.10 The three nights together (MEASURED; three starts)
+15 OVER lines on the trial: seed 2 one (195.2 mm), seed 3 seven, seed 1987 seven. Two shapes:
+- a step on the first draw with the stamp in the world, the clip's step standing or going one on: 195.2 mm
+  (seed 2, 47,421), 169.2 mm (1987, 38,901), 116.4 mm (seed 3, 28,656), 68.0 mm (1987, 68,345), 73.5 mm
+  (1987, 93,712);
+- steps that follow it, one a puppet step, 62.6 to 73.5 mm: 72.7 mm (seed 3, 28,660); 62.7, 62.6, 62.6 mm
+  (1987, 38,904 to 38,912); 73.5 mm (1987, 68,348);
+- and Donnie's five of seed 3 (66.2 to 66.4 mm, 85,932 to 85,948, the first five steps of a raise). Whether
+  a held payment lies beside that raise on the trial: NOT READ. An older print of older code has his top-up
+  and a raise of 4 stacks said on one tick there (86,254, hand 15), on a night that ends 356 ticks later.
+The lead's read of the joiner's print finds tests/men.wrists60 not among the top's reds (STATED).
