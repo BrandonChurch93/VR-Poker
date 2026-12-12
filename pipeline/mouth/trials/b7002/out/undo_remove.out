@@ -1,0 +1,8 @@
+== stage remove
+root free MB 1975, /dev/shm free MB 559, clock 6:58:16 AM
+removed /dev/shm/mi/b7002/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.pack
+removed /dev/shm/mi/b7002/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.idx
+removed /dev/shm/mi/b7002/pack/pack-9f32a57bfea3796c50c2aa2bb54c5e4483885a74.rev
+3
+0
+root free MB 1975, /dev/shm free MB 1957, clock 6:58:16 AM
