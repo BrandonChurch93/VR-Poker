@@ -50,3 +50,9 @@ K8. tests/scene.sal.serve.test.ts was ended from outside once on the third trial
 - Files that open a page: the 19 browser files of BROWSER_TESTS, each alone, one page at a time, after the 86 unit files of each trial; on the third
   trial their seconds summed to 2819 s. The 86 unit files open no page. By name they are the files ending .browser.test.ts in the list plus those
   named in browser.txt (prints/b6681).
+
+## ADDED 10:46 PM MT (B6809)
+
+- B6809 takes B6795's 1,650 back: the start floor is 1,640 MB, the stop 1,600, as the runner holds them. The watcher was ended by me at 10:42:19 PM;
+  it laid no mark (MEASURED: no STOPPED file in A or C; the state's line). Root's low from the start to 10:46 PM: 1,681.
+- At 10:46 PM: 21 of 105 files read on A, exit 0 on all, each file's rows and marks the same as the third trial's print.
