@@ -673,6 +673,9 @@ export const makeReach = (
   const gF = new THREE.Vector3();
   const wF = new THREE.Vector3();
   const tF = new THREE.Quaternion();
+  const wTo = new THREE.Vector3();
+  const tTo = new THREE.Quaternion();
+  const armWas = [new THREE.Quaternion(), new THREE.Quaternion(), new THREE.Quaternion()];
   /** The wrist's joint and the hand's turn at the clip's first touch, the reach whole: the grip hangs on the hand as in the hand's own frame, turned with it. */
   const wristAtFirst = (track: Track, tops: readonly number[], wheres: readonly Where[], out: THREE.Vector3, turn: THREE.Quaternion): void => {
     const first = track.pairs[0]![0];
@@ -1110,8 +1113,8 @@ export const makeReach = (
     return short;
   };
   /** (The lift L-b) On the way in, the arm solved: where a pad as drawn is under the felt, the wrist is raised by that much and the arm solved once more. Gives the arm's shortfall. */
-  const liftedIn = (shortM: number): number => {
-    const under = padsUnderFelt();
+  const liftedIn = (shortM: number, atLeastM = 0): number => {
+    const under = Math.max(padsUnderFelt(), atLeastM);
     if (under <= 1e-5) return shortM;
     wrist.y += under;
     return solveArm(upper, fore, hand, wrist, t0);
@@ -1231,14 +1234,33 @@ export const makeReach = (
       }
       // The wrist at the first touch, the reach whole; then as far along the straight way to it from where it
       // was as the steps drawn are of the steps there are: the same length on every step.
-      wristAtFirst(track, tops, wheres, wrist, t0);
+      wristAtFirst(track, tops, wheres, wTo, tTo);
       const along = (now.step - came.step + 1) / (first - came.step + 1);
-      if (held) alongBy(cameWrist, ahead, hEdge, wrist, along, wrist);
-      else wrist.lerpVectors(cameWrist, wrist, along);
-      t0.copy(qNow.copy(cameTurn).slerp(t0, along));
-      // Over the table the wrist's joint is kept over the felt's top.
-      if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
-      return { share: along, shortM: liftedIn(solveArm(upper, fore, hand, wrist, t0)), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
+      const stepIn = (st: number): number => {
+        const a = (st - came.step + 1) / (first - came.step + 1);
+        if (held) alongBy(cameWrist, ahead, hEdge, wTo, a, wrist);
+        else wrist.lerpVectors(cameWrist, wTo, a);
+        t0.copy(qNow.copy(cameTurn).slerp(tTo, a));
+        // Over the table the wrist's joint is kept over the felt's top.
+        if (Math.hypot(wrist.x, wrist.z) < TABLE.feltRadius + REACH.railM) wrist.y = Math.max(wrist.y, TABLE.feltY + REACH.wristOverM);
+        return solveArm(upper, fore, hand, wrist, t0);
+      };
+      // (Easing B, a scratch trial, B6937 (2)) The lift is carried back: the later steps of the way in are posed
+      // as he stands now and the most any of them is lifted is kept; where the wrist is past its top (the step
+      // after is no higher) this step is lifted by that much at the least, so that it does not rise again.
+      let aheadM = 0;
+      let nextY = -Infinity;
+      const arm = [upper, fore, hand] as const;
+      arm.forEach((bone, i) => armWas[i]!.copy(bone.quaternion));
+      for (let st = first; st > now.step; st--) {
+        stepIn(st);
+        nextY = wrist.y;
+        aheadM = Math.max(aheadM, padsUnderFelt());
+      }
+      // The arm as the clip posed it, so that this step is solved from the same pose as without the look ahead.
+      arm.forEach((bone, i) => bone.quaternion.copy(armWas[i]!));
+      const shortM = stepIn(now.step);
+      return { share: along, shortM: liftedIn(shortM, wrist.y >= nextY ? aheadM : 0), late, from: [cameWrist.x, cameWrist.y, cameWrist.z] };
     }
     wantAt(track, step, tops, wheres, g0, t0);
     man.root.updateMatrixWorld(true);
