@@ -3620,3 +3620,24 @@ shares run again VK13 (25 to 55) and VK17 (60 to 85) would
 have held and VK15 (55 to 80) would have fallen; I do not
 judge them again: the tally keeps them as they were judged.
 Forecasts in all: 294 cells, 71 not held, 3 not judged.
+
+## A sum in memory at the widest speech face, rows in the viseme too: FORECAST (6:13 PM MT)
+
+The scratch carries no row on a viseme, and at the widest
+speech face 514 of 799 points of the box stay over 10 degrees
+off on it. What would rows in viseme_aa as well leave? ON
+PAPER: my reader by sum of 45b5fd76c (shaded_normal_under_a_
+face_if_named_shapes_carried_rows_by_sum_no_file_made.py), not
+changed, on film ecafd11e at viseme_aa 1 with jawOpen 0.749,
+three times: --rows none, --rows jawOpen, --rows
+viseme_aa,jawOpen. NO head file made; no draw; TIER film; NOT
+FITTED. Its rows are on every point a shape turns by over 5
+degrees, not in the lips' box alone as the scratch's are.
+Forecast:
+- SW1 (NO FORECAST: his record holds it): rows none: 690 of
+  799 in the box.
+- SW2: rows in jawOpen alone, in the box: 500 to 530 (the
+  scratch by his reader: 514).
+- SW3: rows in both, in the box: 100 to 400 over 10 degrees.
+- SW4: rows in both, all of the head: under 1,500 of 7,009
+  over 10 degrees (2,554 with none).
