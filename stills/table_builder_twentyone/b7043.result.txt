@@ -1,0 +1,67 @@
+B7043 (2), (3): ON PAPER AND BY FILE, NO START
+The table's second builder, 8:41 AM MT, Dec 12, 2026 (clock read).
+Numbers under (3) are MEASURED by me from the probe's prints of
+7:34 and 7:36 AM; numbers under (2) are FORECASTS, mine. NOT CAST
+by the first table. Headset: UNKNOWN against every number. Seed
+2, rough, Donnie. No bar set; nothing called MET; no test of
+record written or changed; scratch not offered, not laid.
+
+(3) THE CROSSINGS OF ONE OF HIS FAN ON ITS WAY WITH ONE NOT HIS,
+BY WHERE THE PROBE HAS THE CARD NOT HIS ON THAT TICK
+(python3 b7043.3.airtable.py.txt <the top's files> <(a2)'s
+files>, print b7043.3.airtable.out.txt; the word is the one in
+the probe's last N line at or before the tick: the thing's
+"where"). THE PRINTS HOLD IT.
+                      the top 0743e0b4     (a2) at 90 mm
+ all                  245                  47
+ in the air           89 on 25 ticks of    18 on 10 ticks of
+                      8 ways, deepest      6 ways, deepest
+                      30.622 mm            13.168 mm
+ on the table         156 on 33 ticks of   29 on 6 ticks of
+                      9 ways, deepest      5 ways, deepest
+                      17.495 mm            5.464 mm
+ other word           0                    0
+ Way for way (air, table), the top | (a2):
+  S 12138  10, 26 | 0, 7      S 46121   7, 23 | 3, 2
+  S 18717   7, 23 | 3, 0      S 50965   8, 17 | 8, 7
+  S 26331  21, 14 | 1, 6      S 55153   5, 24 | 2, 0
+  S 31055  15, 21 | 1, 7      S 60825  16,  4 | 0, 0
+                              S 66665   0,  4 | 0, 0
+ What the word is not: a place. "table" and "air" are the
+ world's words for the thing, not a height read by the probe.
+
+(2) THE SIX LINES ON READING LINE 4 (no start; nothing changed)
+ 1. A card not his, each read tick: the probe has every drawn
+    card's place already and prints it for his alone. It must
+    print, for each near card whose seat is not his, one line:
+    tick, card, seat, where, heldBy, its middle as drawn (mm),
+    its thin axis as drawn (the face's normal), mm from his hold.
+ 2. Its seat history: from the night's first tick, for every
+    card, each change of seat or of where, kept; in a way's file
+    the last three changes of each near card not his, with their
+    ticks. That says "his until tick t" or "never his this hand".
+ 3. The change: 12 to 18 added lines in two places of the probe;
+    no reading line changed. The check as before: the old and
+    new prints of S 4699 and S 5965 differ in the head line and
+    the added lines alone; if in more, I say which and count
+    nothing.
+ 4. The cost: one start a tree, two starts, one at a time. Each
+    46 to 60 s by the wall (48 s and 46 s at 7:34 and 7:36 AM;
+    the history is one pass over 52 cards a tick), bound 75 s;
+    available column at the least 6,400 to 6,700 MB (6,601 and
+    6,626 MB then); prints 0.2 to 0.6 MB more a tree on / (3.5
+    MB a tree now). The probe's own limit stays 120 s.
+ 5. The split, as I would reckon it: for each crossing, d = his
+    card's middle from the other card's middle plane along that
+    card's thin axis, signed toward the world's up. OVER d over
+    +10 mm; UNDER d under -10 mm; THROUGH ITS MIDDLE within 10
+    mm. The 10 mm is my choice and no bar.
+ 6. FORECAST of the split, LOOSE (no place of a card not his is
+    read yet). The top's 245: over 150 to 245, through its
+    middle 0 to 60, under 0 to 40. (a2)'s 47: over 35 to 47,
+    through its middle 0 to 8, under 0 to 6. Ground: on the 8
+    ticks of b7031.2.why.out.txt his card's middle is 784.8 to
+    921.0 mm high where his cards at rest in the row lie at
+    about 742 to 747 mm, and 156 and 29 of the crossings are
+    with a card "on the table". For the 89 and 18 with a card
+    in the air I have no ground at all.

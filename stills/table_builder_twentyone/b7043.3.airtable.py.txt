@@ -1,0 +1,43 @@
+#!/usr/bin/env python3
+# B7043 (3), by file, no start: the crossings of a card of his fan on its way with a card not his (FN, as
+# b7020.2.table.py.txt counts them: ordered pairs on a tick), split by where the probe has the card not his on that
+# tick: the word in its last N line at or before the tick (table / air / man / ...). The N line is printed on a
+# tick only when the list of near cards or a word in it changes; "not in the N line" = the card is in no N list.
+#   python3 b7043.3.airtable.py.txt <stem of the top's files> <stem of (a2)'s files>
+import re, sys, glob
+def way(path):
+    L = open(path).read().split("\n"); C = {}; R = {}; N = {}
+    S = int(re.search(r"\(S (\d+)\)", next(l for l in L if l.startswith("ZZP HEAD")))[1])
+    for l in L:
+        m = re.match(r"ZZP C (\d+) (\S+) spot (\S+) up (\S+) ", l)
+        if m: C[(int(m[1]), m[2])] = float(m[4]); continue
+        m = re.match(r"ZZP N (\d+) near: (.*)", l)
+        if m: N[int(m[1])] = dict(re.findall(r"(card\.\d+)\(([^)]*)\)", m[2])); continue
+        m = re.match(r"ZZP R (\d+) rims through a card: \d+ of \d+ ordered pairs: (.*)", l)
+        if m: R[int(m[1])] = [(a, b, min(float(f), float(k))) for a, b, f, k in re.findall(r"(card\.\d+)>(card\.\d+) front \d+ \(\+([\d.]+)\) back \d+ \(-([\d.]+)\)", m[2])]
+    return S, dict(C=C, R=R, N=N)
+def split(stem):
+    W = dict(map(way, glob.glob(stem + ".donnie.*.out.txt"))); out = {}; nticks = {}; perway = {}; words = set(); nlines = 0
+    for S, w in W.items():
+        nlines += len(w["N"])
+        for t, X in w["R"].items():
+            on = lambda c: (t, c) in w["C"] and 0 < w["C"][(t, c)] < 1
+            his = lambda c: (t, c) in w["C"]
+            for a, b, d in X:
+                if on(a) and not his(b): o = b
+                elif on(b) and not his(a): o = a
+                else: continue
+                k = max((x for x in w["N"] if x <= t), default=None)
+                word = "not in the N line" if k is None or o not in w["N"][k] else w["N"][k][o]
+                seat, where, _ = (word.split("|") + ["", ""])[:3] if "|" in word else ("?", word, "")
+                key = where + (" (seat " + seat + ")" if seat else "")
+                e = out.setdefault(key, [0, 0.0, set(), set()]); e[0] += 1; e[1] = max(e[1], d); e[2].add(t); e[3].add(S)
+                perway.setdefault(S, {}).setdefault(key, 0); perway[S][key] += 1
+    return out, perway, nlines
+for name, stem in (("the top 0743e0b4", sys.argv[1]), ("(a2) at 90 mm 0e336246", sys.argv[2])):
+    out, perway, nlines = split(stem)
+    print(f"{name}: {sum(e[0] for e in out.values())} crossings of one of his fan on its way with one not his; N lines in the 45 prints: {nlines}")
+    for key in sorted(out):
+        e = out[key]; print(f"   the card not his is '{key}': {e[0]} crossings on {len(e[2])} ticks of {len(e[3])} ways, deepest {e[1]:.3f} mm")
+    for S in sorted(perway): print(f"   way S {S}: " + ", ".join(f"{k} {v}" for k, v in sorted(perway[S].items())))
+print("MEASURED by the second table's builder from the probe's prints. NOT CAST by the first table. Headset: UNKNOWN.")
