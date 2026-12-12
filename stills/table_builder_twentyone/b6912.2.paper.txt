@@ -1,0 +1,166 @@
+B6912 (2): WHY DONNIE'S JOINTS STAND THROUGH ON FOUR TICKS OF EACH WAY
+The table's second builder, 2:57 AM MT, Dec 12, 2026.
+ON PAPER, BY FILE ALONE: NO RUN, no src line changed. Files are read
+by git show on the top 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; the
+ticks are read from the prints of B6906 (3) (start 2:34:04 AM; commit
+ba15b8c9 of stills/table_builder_twentyone). MEASURED = I read the
+line or the print; STATED = a file's own word; UNKNOWN. Every number
+NOT CAST by the first table. Headset: UNKNOWN against every number.
+Found, not mended; no bar named; nothing offered or laid.
+
+1. THE FOUR TICKS (MEASURED, prints b6906.tipparts...donnie.*.out.txt)
+ Way down, card.31, his action "ask for cards.1" since 5964:
+  tick   share  mm to hold  his hold stepped
+  5964   9/9    70.8        0.073 mm (his body's tick)
+  5965   8/9    45.7        stood        THROUGH
+  5966   7/9    62.8        stood        THROUGH
+  5967   6/9    102.9       stood        THROUGH
+  5968   6/9    98.3        14.843 mm    THROUGH (the way stood)
+  5969   5/9    142.1       stood        none
+ Way up, idle.0 since 4664 (his hold steps about 0.5 mm):
+  4705   5/9                stood        none
+  4706   6/9    103.0       stood        THROUGH
+  4707   7/9    62.6        stood        THROUGH
+  4708   7/9                0.523 mm     THROUGH (the way stood)
+  4709   8/9    45.4        stood        THROUGH
+  4710   9/9    70.8        stood        in hand
+ So the four are the three shares 6/9, 7/9 and 8/9 of the way, the
+ third of it next his hand, and the one tick on which the way stands
+ while his body steps. At 5/9 (142.1 mm) no joint stands through.
+ In hand it is not none either (b6906.parts.out.txt lines 55, 59,
+ 79): index1 1 pair a tick, 2.818 mm, 1 point of 49 on the lesser
+ side, on 5958 to 5964 and 4710 to 4712; middle1 1 pair on 5964,
+ 12.843 mm, card.8, 8 points of 49 behind: the first tick of "ask
+ for cards.1", his cards still at share 9/9.
+
+2. WHICH LINE PLACES THE FAN, AND ON WHICH CLOCK (MEASURED by reading)
+ The count of the way: src/scenes/table/cards.ts 1250 to 1255
+ (stepFanWays writes data.fanUp, 0 to FAN_WAY_TICKS 12, line 912).
+ How much a tick: line 1216: none on the tick his body steps, 4/3
+ of a tick's worth on the others. Who says his body steps:
+ src/scenes/table/index.ts 412 to 419: (safeTick + 1 - his
+ actionSince) is a whole number of perStep, perStep = tickHz /
+ puppetStepHz = 60 / 15 = 4 (config/showcase.json 640, 642).
+ CLOCK: the game's tick, 60 a second; it goes on three ticks of four
+ and stands on the fourth. Nine going ticks make the way (1016).
+ The drawn share: src/scenes/table/draw.ts 1858 and 1859 (fanUpOf,
+ cards.ts 1300 to 1304; for a card of the fan no more than byPlay,
+ draw.ts 1897 to 1900, fanWayShare cards.ts 914, with the ticks
+ since the flip from src/scenes/men/holds.ts 160).
+ The drawn place: draw.ts 1886 calls fanWayPose; cards.ts 1030 is the
+ line: the straight line from its place in the row (draw.ts 1862)
+ to its place in his hand on this tick (draw.ts 1877), at the
+ share. Line 1031 is "void holdL": the way reads no finger and not
+ the hold. The turn: cards.ts 1032, qWayTurn 992 to 1013.
+
+3. WHICH LINE PLACES THE HAND, AND ON WHICH CLOCK (MEASURED by reading)
+ src/scenes/donnie/built/man.ts 157: k = tickHz / puppetStepHz = 4;
+ 522: steps = floor((tick - actionSince) / k) + 1; 201: the clip is
+ read at (step + 0.25) / puppetStepHz. His bones, the fingers with
+ them, are set from the clip at whole puppet steps.
+ CLOCK: the puppet's step, 15 a second, one tick in four, counted
+ from the start of his action. The print agrees: his hold steps on
+ 5964, 5968, 5972, 5976 and on 4692, 4696 ... 4712, and stands on
+ the ticks between.
+ The hand end of the way is read from his hand as posed on the same
+ tick: draw.ts 1867 to 1869 (readHoldLPose of man.body.holds.L),
+ then src/scenes/men/holds.ts 109 to 112 (fanHoldOf).
+
+4. WHY FOUR
+ a. Not a slip between the two clocks. The hand end of the line is
+    his hand of the same tick (3), so the way is never a tick behind
+    his hand. On three of the four ticks his hand stands; on the
+    fourth it steps and the way stands (cards.ts 1237 to 1244).
+ b. The line itself goes through his closed hand. The card's middle
+    passes nearer his hold on the way (45.7 mm at 8/9) than it
+    stands in his hand (70.8 mm): the row lies beyond his fist from
+    his fan, and cards.ts 1030 draws straight to it. His fingers
+    keep the pose of the step (3) while the card goes: on 5965 to
+    5967 they are as on 5964; on 4706 and 4707 as on 4704.
+ c. The count. The card is within reach of his joints at 6/9, 7/9
+    and 8/9: three going ticks. Any four ticks running hold one tick
+    of his body's, on which the share is kept. So the count is four
+    where that tick falls among the three or after them, and three
+    where it falls just before the first: four on three starts of
+    the way in four. Both ways read fell on four. On the way down
+    the way began the tick after his action's start (5964), which is
+    his body's tick: for a way down begun so it is always four.
+    Whether every way down of his begins so: UNKNOWN (holds.ts 120
+    and 121 say it by the step he plays).
+
+5. THE SMALLEST SCRATCH TRIAL THAT KEEPS THE FAN WITH THE HAND (H)
+ One line of src/scenes/table/draw.ts, 1886, and one beside it: for
+ Donnie alone the card is drawn in his hand (inHand, line 1877, of
+ this tick) while its share is 6/9 or more, where now it is drawn
+ so only at 1. The world's count and place (cards.ts), the light's
+ fill (draw.ts 1874), Sal's and Vince's cards are as they are.
+ What it would read, by file and print (a forecast, not a reading):
+  - 5965 to 5967: his hand stands as on 5964 and the cards would
+    stand where they stood on 5964: the reading of 5964 again, that
+    is index1 1 pair 2.818 mm and middle1 1 pair 12.843 mm a tick.
+    Not none. 5968, his hand's next step with the cards in it:
+    UNKNOWN.
+  - 4706 to 4709: idle, as 4710: index1 1 pair 2.818 mm a tick.
+  - Against now: first and second joints through on those ticks with
+    ring1 16.229 mm the deepest (b6906.3.result.txt).
+ What it costs in the picture, by arithmetic on MEASURED numbers:
+  - on the tick the share passes 6/9 the card goes 4/9 of the line
+    at once: 4 x 48.937 mm = 195.7 mm in a tick, against 48.9 now;
+  - its turn: by cards.ts 998 the swing of Donnie's face, 100.3
+    degrees (STATED, cards.ts 973), takes k = 4 of the 9 going
+    ticks, from share 5/9 to 1. H draws none of it: the whole swing
+    in one tick, against 26 a tick now.
+ Checks of record it would touch (none is run or changed by H):
+  - tests/table.fansteps.test.ts row at 185 (the whole night of seed
+    2: no card steps 80 mm or more in a tick, 0 steps over 60 mm,
+    no card turns over 30 degrees in a tick on its way; lines 432,
+    433, bar names STEP_MOST_M, TABLE_LARGEST_UNDER_M,
+    TURN_MOST_DEGREES): RED by arithmetic if the row reads the drawn
+    place, 195.7 against 80 and 100.3 against 30. Which place it
+    reads was not read line by line: UNKNOWN.
+  - the same file, rows at 469 and 523 (the drawer keeps nothing):
+    H is a rule of the share alone and keeps nothing; no change by
+    file.
+  - tests/table.heldcards.test.ts (a card reads his seat only at a
+    share of 1): draw.ts 1874 is not touched; no change by file.
+  - tests/table.carryfan.test.ts (fanned at the hold, laid in the
+    row): the two ends are as they are; a tick between: UNKNOWN.
+  - tests/table.loosesteps.test.ts (the 60 mm bar on the cards' one
+    mesh) and the 18 files that read that mesh: UNKNOWN row by row.
+  - tests/scene.sal.*: they read FAN_WAY_TICKS and Sal; neither is
+    touched; no change by file.
+ So H can be read under (3), and by file it cannot be offered as it
+ is: it trades four ticks of joints through a card for one step of
+ 195.7 mm and a whole swing in a tick, against two standing bars.
+ What one read of it would cost (MEASURED before, Headset: UNKNOWN):
+ the type check 6 s by the wall, available 5,647 MB at the least
+ against 7,186 MB at its end (b6840.1b.typecheck.raw.txt, 11:44 PM,
+ the available column); the read of B6906 (3) 10 s
+ by the wall, 530 MB taken at the most (b6906.3.result.txt). Bound
+ 75 s a start. One file of mine changed on a scratch branch.
+
+6. WHAT IS NOT H, AND WHOSE IT IS
+ - A way that goes round his fist (cards.ts 1030 and 1031, the
+   table's own; holdL is already in the call): a new line of the
+   way for every card of every man, the same rows touched; whether
+   it clears his joints cannot be told by file: UNKNOWN. Larger
+   than H; not taken up.
+ - His fingers on the ticks the cards come and go (the clip's pose
+   at the first step of "ask for cards.1", through card.8 by
+   12.843 mm with the cards still in his hand), the step at which
+   his cards are said to be down (src/scenes/men/holds.ts 120, 121,
+   donniePropsStateAt) and the fan's place in his hold (holds.ts
+   103, DONNIE_FAN): these lie in src/scenes/men and
+   src/scenes/donnie, the men's builder's (/root/men_builder).
+   Named here and stopped at the paper; nothing is sent to him.
+
+7. WHOSE FILES H LIES IN
+ src/scenes/table/draw.ts alone: the table's. No file of another
+ builder's, no src/core, no test of record. By (3) it is granted on
+ a scratch branch of mine; my default is to go on to it: forecast
+ pushed first, the type check, then the read of B6906 (3) again
+ with the same probe, one process at a time, bound 75 s a start.
+ Named for no join; nothing offered or laid.
+
+GUARD: nothing in B6912 was found to differ from my own paper.
+(5) of B6912 was not used: the one start of (1) ended by itself.
