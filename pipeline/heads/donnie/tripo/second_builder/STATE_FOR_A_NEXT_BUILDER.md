@@ -3118,3 +3118,17 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   b6437/b6945_the_off_parted_by_the_greatest_weight_*.
 - Next: read OA in the B6551 paper, item 209 in the table, mail
   by 7:40 AM.
+
+## Note of 7:28 AM MT Dec 12
+
+- Read OA (item 209; /dev/shm/s1/oa.sh; 10 minutes inside a bound
+  of 25; reader c83db6036): every frame parted by the greatest
+  weight of a row standing at the point. Where it is over 0.75
+  (film 3,185,644 of 22,957,527 moved point-frames; rough
+  1,938,298 of 12,775,721) SCALED reads the least mean off (film
+  4.936 against one row at 1's 7.66, at 2's 5.445, TWO ROWS'
+  5.44; rough 6.223 against 9.324, 6.71, 6.385); in the three
+  parts under it TWO ROWS read the least. OA4, OA7 fell. Tally
+  709 cells, 157 not held, 5 not judged.
+- Sums in memory; no weight, row or set is picked or offered.
+- No start is running. Mail due 7:40 AM.

@@ -11051,3 +11051,77 @@ or offered.
 - OA7 (a GUESS): film: of SCALED's 351,693 further off, over
   half lie in the two parts over 0 to 0.5.
 No cause supposed.
+
+### Read OA, written 7:28 AM MT Dec 12 (run 7:17 to 7:27 AM by its log)
+
+By sum over every frame of the join's 170 line files (tip
+0743e0b4e; 29,607 frames), NOT FITTED, NO head file made, NO draw
+(reader c83db6036, a new file of mine; two records b6437/b6945_
+the_off_parted_by_the_greatest_weight_of_a_row_standing_at_the_
+point_in_the_frame_under_rows_scaled_one_row_fitted_at_1_and_2_
+times_and_two_rows_a_shape_a_row_on_every_shape_{film_ecafd11e,
+rough_0ede6f9a}_join_0743e0b4e.json).
+ONE start, inside its bound of 25 minutes (10 by its log); disk /
+at its start 2,981 MB. Heads read back: ecafd11e 0ede6f9a
+13409779.
+Parts, by the greatest weight among the rows standing at the
+point in the frame: no row stands / over 0 to 0.25 / over 0.25
+to 0.5 / over 0.5 to 0.75 / over 0.75.
+Film ecafd11e, TIER film, a row on every shape (67): moved
+point-frames 572,868 / 7,399,587 / 7,163,699 / 4,635,729 /
+3,185,644 (22,957,527 in all).
+- Mean off: no rows 1.61 / 4.291 / 12.99 / 18.792 / 22.049;
+  SCALED 1.61 / 2.506 / 5.633 / 7.097 / 4.936; one row at 1: 1.61
+  / 1.445 / 3.72 / 6.843 / 7.66; one row at 2: 1.61 / 1.737 /
+  4.017 / 5.936 / 5.445; TWO ROWS 1.61 / 1.348 / 3.592 / 5.893 /
+  5.44.
+- Off over 20 degrees: no rows 0 / 147,653 / 945,334 / 1,215,748
+  / 1,035,076; SCALED 0 / 110,551 / 448,660 / 399,271 / 165,036;
+  at 1: 0 / 56,332 / 251,640 / 343,828 / 277,779; at 2: 0 /
+  74,234 / 310,237 / 319,753 / 191,193; TWO ROWS 0 / 49,294 /
+  250,707 / 306,664 / 186,122.
+- Further off: SCALED 0 / 11,634 / 130,326 / 159,081 / 50,652;
+  at 1: 0 / 16,224 / 70,627 / 90,774 / 40,360; at 2: 0 / 17,163 /
+  97,583 / 115,154 / 41,856; TWO ROWS 0 / 8,867 / 75,410 /
+  106,880 / 43,229.
+Rough 0ede6f9a, TIER rough, a row on every shape (57): moved
+point-frames 192,012 / 3,792,799 / 4,036,315 / 2,816,297 /
+1,938,298 (12,775,721 in all).
+- Mean off: no rows 1.79 / 4.154 / 14.077 / 21.498 / 25.119;
+  SCALED 1.79 / 2.343 / 6.353 / 9.032 / 6.223; one row at 1: 1.79
+  / 1.285 / 4.214 / 8.002 / 9.324; one row at 2: 1.79 / 1.677 /
+  4.811 / 7.605 / 6.71; TWO ROWS 1.79 / 1.155 / 3.964 / 6.99 /
+  6.385.
+- Off over 20 degrees: no rows 0 / 78,201 / 674,647 / 907,278 /
+  724,366; SCALED 0 / 49,753 / 311,051 / 332,505 / 139,803; at 1:
+  0 / 22,352 / 177,940 / 283,494 / 240,126; at 2: 0 / 37,915 /
+  228,930 / 264,634 / 152,771; TWO ROWS 0 / 14,727 / 171,522 /
+  238,712 / 142,382.
+- Further off: SCALED 0 / 9,893 / 120,656 / 141,534 / 46,323; at
+  1: 0 / 10,076 / 55,552 / 71,113 / 38,143; at 2: 0 / 20,824 /
+  101,050 / 111,663 / 44,372; TWO ROWS 0 / 5,362 / 57,735 /
+  88,236 / 36,728.
+OA1 HELD (the sixteen cells of read NY's records, the same). OA2
+HELD (4.936 is under 7.66). OA3 HELD (1.445 is under 2.506). OA4
+FELL (3,185,644 of 22,957,527 is 13.9 in 100, not under 1 in
+10). OA5 HELD (4.936 is under 5.44). OA6 HELD (6.223 is under
+9.324). OA7 FELL (11,634 and 130,326 make 141,960, under half of
+351,693).
+So on both tiers, where the greatest weight of a row standing is
+over 0.75, SCALED reads the least mean off (film 4.936 against
+7.66, 5.445, 5.44; rough 6.223 against 9.324, 6.71, 6.385) and
+the fewest off over 20 degrees (film 165,036 against 277,779,
+191,193, 186,122; rough 139,803 against 240,126, 152,771,
+142,382); in each of the three parts under it TWO ROWS read the
+least mean off and SCALED the most of the four sums with rows.
+By the count further off SCALED reads the most in the three
+upper parts on both tiers. This sits with read NZ (his laugh's
+peak, four shapes at 1: SCALED under the fitted on film) and
+with read NW (over every frame: the fitted under SCALED).
+Sums in memory; no file holds them; nothing here is a fit, a
+draw or a px; no plan of a mend; no weight, row or set is picked
+or offered.
+Read against his records: none holds these (rg at read NS for the
+keys furtherOff outside my folder: 0 files). Why: NOT READ. No
+cause supposed. Nothing MET; no set picked or offered.
+- Tally: 709 cells, 157 not held, 5 not judged.
