@@ -2614,3 +2614,15 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   A set by count, by sum only; no fit, no file, no offer.
 - Tally 532 cells, 123 not held, 5 not judged. Wrong words
   through 67.
+
+## Note of 12:58 AM MT Dec 12
+
+- Since the 12:34 AM note: reads MM, MN, MO (one page items 163
+  to 165), all by sum over every frame, NO head file made. Mail
+  sent 12:39 AM. Tally 541 cells, 124 not held, 5 not judged.
+- The sets read by sum so far, film ecafd11e NOT FITTED,
+  point-frames over 10 / further off than with no rows: the nine
+  6,543,011 / 147,399; the 13 less the frown pair 4,344,355 /
+  233,671; the 13 4,312,604 / 385,130; every shape but the frown
+  pair 2,224,316 / 295,289; every shape 1,998,153 / 351,693. No
+  set is picked, fitted or offered.

@@ -8412,3 +8412,30 @@ shape (67). Second set: every shape but the frown pair (65).
   351,693.
 - MO3 (a GUESS): it holds fewer than the 11's 233,671.
 No cause supposed.
+
+### Read MO, run 12:50 AM to 12:57 AM MT Dec 12 (the log's own start and end), written 12:58 AM MT
+
+MEASURED by my reader by sum (a17b06345, not changed, --under
+0.05) over every frame of the join's 170 line files (tip
+0743e0b4e; 29,126 frames that move the lips' box), film ecafd11e,
+TIER film, NOT FITTED; record b6437/b6776_further_off_point_
+frames_on_low_triangles_by_sum_a_row_on_every_shape_against_
+every_shape_less_the_frown_pair_film_ecafd11e_join_0743e0b4e.
+json. Heads read back: ecafd11e, 0ede6f9a, scratch 13409779. NO
+head file made; nothing fitted, drawn or offered. Read against
+his records: none holds these.
+
+| rows | point-frames over 10 degrees off | further off than with no rows | frames with 15 or more further-off points |
+|---|---|---|---|
+| every shape but the frown pair (65) | 2,224,316 | 295,289 | 6,152 |
+| every shape (67) | 1,998,153 | 351,693 | 6,241 |
+
+- MO1 HELD: 351,693. MO2 HELD: 295,289.
+- MO3 FELL: 295,289 is more than the 11's 233,671.
+- By sum, the frown pair's rows laid on every other shape's rows
+  add 56,404 further-off point-frames and take 226,163 from the
+  point-frames over 10 (by a line of my own on the table, NOT a
+  committed reader). On the nine they add 187,005 and take 26,656;
+  on the 11 they add 151,459 and take 31,751 (read MN). Why: NOT
+  READ; no cause supposed. Nothing MET; no set offered.
+- Tally: 541 cells, 124 not held, 5 not judged.
