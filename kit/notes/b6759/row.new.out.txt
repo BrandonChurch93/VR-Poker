@@ -1,0 +1,21 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0 free 2107 start 9:50:54 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.payhold.test.ts > a man's payment beside his top-up leaves his pile with his paying action (B6728 (5), B6759) > rough, seed 1987 to tick 93800: of every payment the game says on the tick of his top-up no stack is made at his hand, none is stamped by "top up", none is stamped before its action began
+MEASURED rough, seed 1987, Donnie's call of 4 beside his top-up, the game's tick 38868: Donnie.16 stamped +32 by "call" begun +24, drawn by the hand's steps, touch +44; Donnie.17 stamped +32 by "call" begun +24, drawn by the hand's steps, touch +44; Donnie.19 stamped +32 by "call" begun +24, drawn by the hand's steps, touch +44; Donnie.20 stamped +32 by "call" begun +24, drawn by the hand's steps, touch +44
+MEASURED rough, seed 1987, Sal's ante of 1 beside his top-up, the game's tick 63132: Sal.22 stamped +40 by "ante" begun +24, drawn by the hand's steps, touch +44
+MEASURED rough, seed 1987, Vince's ante of 1 beside his top-up, the game's tick 68312: Vince.20 stamped +32 by "ante" begun +24, drawn by the hand's steps, touch +36
+MEASURED rough, seed 1987, Sal's call of 1 beside his top-up, the game's tick 81753: Sal.42 stamped +43 by "call" begun +27, drawn by the hand's steps, touch +47
+MEASURED rough, seed 1987, Vince's call of 2 beside his top-up, the game's tick 93679: Vince.22 stamped +32 by "call" begun +25, drawn by the hand's steps, touch +41; Vince.40 stamped +32 by "call" begun +25, drawn by the hand's steps, touch +41
+MEASURED rough, seed 1987, the list read, to tick 93800: 5 payments beside a top-up, 9 stacks read of 9
+
+ ✓ |unit| tests/table.payhold.test.ts (1 test) 23854ms
+     ✓ rough, seed 1987 to tick 93800: of every payment the game says on the tick of his top-up no stack is made at his hand, none is stamped by "top up", none is stamped before its action began  23853ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:50:55
+   Duration  26.44s (transform 2.00s, setup 0ms, import 2.43s, tests 23.85s, environment 0ms)
+
+exit 0 seconds 28 free 2107

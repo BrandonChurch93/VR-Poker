@@ -1,0 +1,73 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0 free 2107 start 9:53:27 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > his rest begins at the end of the push's own clock, before the late hand is at the stack: with the drawn clip not cut the stack stands until the named tick, rides the late hold to the late let go and lands; it does not go alone
+MEASURED one stack on a push of 0.49 m, the giver's touch 8 ticks in and its let go 24, the namer answering the hand late with cutAt null:
+  late 16, the table's cut 30: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 12: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 24: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 29: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut none: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 30: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 36: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 48: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 53: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut none: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 30: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 56: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 68: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 73: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut none: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 30: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 84: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 96: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 101: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut none: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > the drawn clip is cut (a second start): before the late hand is at the stack it goes alone from the named tick and never rides; while it rides it goes alone from where it is at the cut; and the table's own cut is not read when the namer says its own
+MEASURED the same stack, the hand 40 ticks late, the namer saying the tick the drawn clip is cut:
+  the drawn clip cut 28 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 28 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 47 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 47 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 54 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 7, off the hold 0; ticks lifted with no hand 0; longest step 48.1 mm; landed true
+  the drawn clip cut 54 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 7, off the hold 0; ticks lifted with no hand 0; longest step 48.1 mm; landed true
+  the drawn clip cut 67 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 17, off the hold 0; ticks lifted with no hand 0; longest step 50.0 mm; landed true
+  the drawn clip cut 67 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 17, off the hold 0; ticks lifted with no hand 0; longest step 50.0 mm; landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > an object with the touch alone is the plain tick: the same places on every tick, to the last bit; and what cannot be (a let go before the touch, a hold that is no place) goes alone from the named tick
+MEASURED an object with the touch alone against the plain tick: 16032 ticks, 0 differ.
+  a hold that is no place: places that are no place 0, away at or before the named tick 0, ticks lifted 0, longest step 47.6 mm, landed true
+  no let go of its own and the giver's before the named tick: places that are no place 0, away at or before the named tick 0, ticks lifted 0, longest step 47.6 mm, landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > hand.whole, seed 2, the made-up giver at the three seats, every move of a stack drawn late by 16, 40 or 72 ticks in turn with the drawn clip not cut: no stack is away before its named tick, each rides its late hold, no step is over 60 mm, and the chips and the game are as with no namer on every tick
+MEASURED hand.whole, seed 2, each move of a stack drawn 16, 40 or 72 ticks late in turn, cutAt null: 5 moves with steps, 1 of them cut by the table's own reading at or before the late let go; 218 stack-ticks at or before the named tick, away from where it lay on 0; 80 stack-ticks of the late ride, off the late hold on 0; steps over 60 mm 0, longest 50.0 mm; stacks not where the world has them on the last tick 0; the chips and the game differ from the night with no namer on 0 of 6840 ticks.
+
+stdout | tests/table.touchlate.test.ts > the arrival after a late let go (B2813 (2)(c), B2901 (3)) > a stack let go late by 1 to 72 ticks comes to rest on the clock's tick while that leaves the slide the least share of its own length or more, else after the least share of it; the first step of the slide is its longest and 50 mm or less, the steps never grow, the last is under 15 mm; not late, it is the slide as it was to the last bit
+MEASURED a stack of Vince's, the made-up giver (a way of 249 mm after the let go, its own slide 10 ticks, first step 47.4 mm, last 2.5 mm):
+  late 1: the slide 9 ticks (its own 10, the least 8); at rest 0 ticks after the clock's tick, 1 sooner than a slide of its own length; first step 50.0 mm, last 3.8 mm, steps that grow 0
+  late 2: the slide 8 ticks (its own 10, the least 8); at rest 0 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 3: the slide 8 ticks (its own 10, the least 8); at rest 1 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 4: the slide 8 ticks (its own 10, the least 8); at rest 2 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 8: the slide 8 ticks (its own 10, the least 8); at rest 6 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 16: the slide 8 ticks (its own 10, the least 8); at rest 14 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 40: the slide 8 ticks (its own 10, the least 8); at rest 38 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 72: the slide 8 ticks (its own 10, the least 8); at rest 70 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+
+stdout | tests/table.touchlate.test.ts > the arrival after a late let go (B2813 (2)(c), B2901 (3)) > night.first played to its end, seeds 2, 1987 and 3, the made-up giver at the three seats, every move of a stack let go 24, 40, 60 or 72 ticks late in turn: each slide is its least share or what the clock leaves, never its own length; no step of a slide is over 50 mm; no stack is at rest later than its hand is late
+MEASURED three nights, each move of a stack let go 24, 40, 60 or 72 ticks late in turn (the made-up giver; no man's own hand is read here):
+  seed 2, 67059 ticks: 332 moves of a stack with steps, 122 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 332 read to their rest, 0 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 15 ticks, the slide as drawn 5 to 12 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 11.8 mm
+  seed 1987, 113921 ticks: 616 moves of a stack with steps, 288 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 616 read to their rest, 5 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 14 ticks, the slide as drawn 5 to 11 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 12.3 mm
+  seed 3, 96413 ticks: 570 moves of a stack with steps, 218 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 570 read to their rest, 1 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 14 ticks, the slide as drawn 5 to 11 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 13.5 mm
+
+ ✓ |unit| tests/table.touchlate.test.ts (6 tests) 96646ms
+     ✓ hand.whole, seed 2, the made-up giver at the three seats, every move of a stack drawn late by 16, 40 or 72 ticks in turn with the drawn clip not cut: no stack is away before its named tick, each rides its late hold, no step is over 60 mm, and the chips and the game are as with no namer on every tick  16647ms
+     ✓ night.first played to its end, seeds 2, 1987 and 3, the made-up giver at the three seats, every move of a stack let go 24, 40, 60 or 72 ticks late in turn: each slide is its least share or what the clock leaves, never its own length; no step of a slide is over 50 mm; no stack is at rest later than its hand is late  79723ms
+
+ Test Files  1 passed (1)
+      Tests  6 passed (6)
+   Start at  04:53:28
+   Duration  99.00s (transform 1.73s, setup 0ms, import 2.19s, tests 96.65s, environment 0ms)
+
+exit 0 seconds 100 free 2107

@@ -1,0 +1,90 @@
+# B6759: the trial "the world holds the payment until the paying action", where it stands
+
+Dec 11, 2026. The first table's builder. Scratch: not named, not offered, not laid; nothing to the joiner.
+Base 0743e0b4. Forecast d2aba85b (pushed before any line). Row alone 7cd7a5a3. Code 993a2475 (one commit).
+Tool beside the code, side branch agent/blender-table-trial-payhold0743-tool, 5e7e4d78. Headset: UNKNOWN.
+Prints: kit/notes/b6759/ (each names its commit and "changes 0", but tc.wip, which had 4; tc.clean is the
+clean one).
+
+STOPPED after step 4: two forecasts fell (section 3). Steps 5 and 7 are not done. Step 6 is a sum, below.
+
+## 1. The change (BY FILE, git diff --numstat 7cd7a5a3 993a2475)
+
+src/core/world.ts 14/0 (not mine: `waitingPay?: WaitingPay[]` on ThingsSlice and the interface);
+src/scenes/table/index.ts 68/5; src/scenes/table/money.ts 5/3; src/scenes/table/handsteps.ts 13/0.
+No test line of record, bar, pin or limit changed; vite.config.ts not touched; `new WeakMap` in
+src/scenes/table 4; no import from src/shop; src/hands, src/shop, the men's and Sal's files not touched.
+
+## 2. Runs (MEASURED; one process at a time; / 2,107 MB before and after each)
+
+| run | commit | result | seconds |
+|---|---|---|---|
+| new check, old code | 7cd7a5a3 | RED once: 9 of 9 stacks of 5 payments made at his hand, stamped by "top up" | 28 |
+| typecheck | 993a2475 | exit 0 | 4 |
+| new check | 993a2475 | green, 5 payments, 9 stacks of 9 | 28 |
+| tests/table.handsteps | 993a2475 | 16 of 16 | 41 |
+| tests/table.touchtick | 993a2475 | 5 of 5 | 45 |
+| tests/table.touchlate | 993a2475 | 6 of 6 | 100 |
+| tests/table.turnshort | 993a2475 | 2 of 2 | 35 |
+| tests/table.twonights | 993a2475 | 2 of 2; "call by top up" 2 and 5 gone; top_up 20 and 20; "call by call" 1 and 1 as on the standing top; 25 and 25 as before | 196 |
+| two-night tool | 5e7e4d78 | exit 0; ends 122,309 and 71,492 | 50 |
+
+Not run on the trial: every other file of the suite; the men's seven; any browser file.
+
+## 3. The two-night tool, the trial beside the standing top (MEASURED; kit/notes/b6759/gap.differ.txt)
+
+| | standing 0743e0b4 | trial |
+|---|---|---|
+| stacks stamped for a push | 436 | 436 |
+| drawn by steps / alone / as the world has it | 425 / 3 / 8 | 436 / 0 / 0 |
+| made at his hand | 23 | 12 |
+| stamped by an action not the kind's own | 61 + 32 | 52 + 30 |
+| rows the same to the line | | 420 |
+
+FORECAST FALLEN (4): I said 425 rows the same; 420 are. Five rows of Sal's stacks later in seed 1987 differ
+(ticks 78,494 to 119,311): the same moves, ticks, touch and let go, other stacks of his taken, the world's
+end 37 to 45 and 40 to 33 on two, the drawn end 56 to 59, 62 to 59, 62 to 65 on three.
+FORECAST FALLEN (5): I said the drawn end comes 13 to 74 ticks after the world's, as today. On the 11 it is
+-7 to 18; under 13 on 8 of 11; under 0 on Sal's two.
+Guess fallen: Sal's two by steps, not alone. Donnie's call of 1987 by steps (three stacks lay on his pile).
+
+The 11 stacks (ticks; "in his count" = from the game's tick):
+
+| payment | stacks taken | stamp, in his count (today 1) | his action begun, before the stamp | touch after the stamp | let go after the stamp | rides from, goes from | world's end | drawn end | drawn less world |
+|---|---|---|---|---|---|---|---|---|---|
+| Donnie's call, 1987 | Donnie.19, 20, 16, 17 | 33 | 8 | 12 | 36 | 12, 37 | 31, 34, 54, 35 | 47, 52, 54, 47 | 16, 18, 0, 12 |
+| Sal's ante, 1987 | Sal.22 | 41 | 16 | 4 | 52 | 4, 9 | 31 | 25 | -6 |
+| Vince's ante, 1987 | Vince.20 | 33 | 8 | 4 | 28 | 4, 29 | 38 | 43 | 5 |
+| Sal's call, 1987 | Sal.42 | 44 | 16 | 4 | 28 | 4, 9 | 31 | 24 | -7 |
+| Vince's call, 1987 | Vince.22, 40 | 33 | 7 | 9 | 41 | 9, 42 | 43, 34 | 58, 50 | 15, 16 |
+| Donnie's call, seed 2 | Donnie.20, 21 | 37 | 12 | 12 | 36 | 12, 37 | 40, 41 | 52, 50 | 12, 9 |
+
+- The margin, stamp to touch: 12, 4, 4, 4, 9, 12 ticks, that is 3, 1, 1, 1, 2 and 3 steps (my sum on his
+  other column said 3 or 4; my forecast at empty piles said -1, 3, 0 or 4, 11).
+- Touch and let go in his count: Donnie's call 45 and 69 (his: 45, 69); Vince's ante 37 and 61 (his: 37,
+  85; why 61: NOT READ); Vince's call 42 and 74 (his: 38, 66, with the doubt 42, 74); Donnie's call of
+  seed 2 49 and 73 (his: 49, 73).
+- The drawn landing, in his count: 66 to 91 on the 11. Today these 11 are drawn as the world has them
+  or alone and are drawn at rest 21 to 42 in; a push with a hand at it today is drawn at rest 49 to 112 in.
+- Sal's two: drawn riding 5 ticks, going alone from tick 9, 43 and 19 ticks before the read let go, and
+  drawn at rest 6 and 7 ticks before the world's stack is. Why: NOT READ. Found on the trial, not mended.
+- The world's pot is short of the game's count until the last stack rests: 71 to 87 ticks in his count on
+  the six (forecast 65 to 87); today 32 to 43.
+- Not read: the two payments of seed 1 (Vince's raise, Donnie's raise): seed 1 is not in the tool.
+
+## 4. Step 6, BY SUM, no run: the player's all in inside a top-up
+
+The window itself (from the game's tick to the begin of his paying action, 25 to 31 ticks by the men's
+builder's numbers, STATED) is in the men's queue, which the trial does not touch: left as it is.
+What follows from it changes. Today the money has gone on the game's tick and only his hand's action is
+thrown away. Under the trial the money waits for that action; if it never begins the payment goes at the
+next thing the game says of him or of the pot (another move of his, keys matched, stacks returned, the pot
+pushed, the hand ended, a deal started) or after 120 ticks (30 steps, a stand-in number), with no hand at
+it, from stacks at rest on his pile and not from the stand-in point. Till then the world's pot is short by
+that payment: up to 120 ticks against 32 to 43 today. Not run; no night with that all in is read.
+
+## 5. Not done, by name
+
+Step 5 (the strip): not drawn. Step 7: the scratch commit is not named to the men's builder by me.
+The one line to the owner of src/core/world.ts: the owner's address is UNKNOWN to me; the line is in my
+mail to the lead. m by a read of its own; Sal's two rows' cause; Vince's ante's let go; seed 1.

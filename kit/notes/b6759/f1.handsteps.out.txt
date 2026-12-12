@@ -1,0 +1,41 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0 free 2107 start 9:51:51 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 41 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.3 mm: card.8, Donnie discard, tick 5939, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 45 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 56.7 mm: card.1, Sal discard, tick 7154, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.9, Donnie fold, tick 8576, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":299,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal discard":6}.
+
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8713.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 12 stamped moves of stacks, each with the place of the highest of its move; 6 of them are not the highest themselves.
+
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 48.9 mm, card.9 at tick 8309, Sal gather; 9 cards went alone with a way from a hand on them, their longest step 44.6 mm
+
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 37746ms
+     ✓ seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  7695ms
+     ✓ seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  6860ms
+     ✓ seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  5865ms
+     ✓ with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's  5785ms
+     ✓ hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own  5867ms
+     ✓ night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them  3210ms
+     ✓ night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before  2445ms
+
+ Test Files  1 passed (1)
+      Tests  16 passed (16)
+   Start at  04:51:52
+   Duration  40.17s (transform 1.80s, setup 0ms, import 2.26s, tests 37.75s, environment 0ms)
+
+exit 0 seconds 41 free 2107

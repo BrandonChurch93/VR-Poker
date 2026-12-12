@@ -1,0 +1,26 @@
+commit 993a2475a6cac9b76fc90ac0adf4c8357927b463 changes 0 free 2107 start 9:55:51 PM
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED film, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1185 moves with steps; night two seed 5 97596 ticks, 1755 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED film, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED rough, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1185 moves with steps; night two seed 5 97596 ticks, 1755 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED rough, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince top_up by \"top up\"":20}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+ ✓ |unit| tests/table.twonights.test.ts (2 tests) 192774ms
+     ✓ film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  96758ms
+     ✓ rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  94681ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  04:55:52
+   Duration  195.25s (transform 1.82s, setup 0ms, import 2.31s, tests 192.77s, environment 0ms)
+
+exit 0 seconds 196 free 2107

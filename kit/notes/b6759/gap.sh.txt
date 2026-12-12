@@ -1,0 +1,10 @@
+#!/bin/bash
+# B6759 step 4: the two-night tool once on the trial; one file, one process, from a clean commit (the trial's code and the tool, committed).
+cd /home/user/wt || exit 1
+D=/dev/shm/b6759; f=$D/gap.trial.raw.txt
+[ "$(git status --short | wc -l)" = 0 ] || { echo "tree not clean" > $f; exit 1; }
+free=$(df -m / | tail -1 | awk '{print $4}'); [ "$free" -ge 1640 ] || { echo "NOT STARTED: / at $free MB, under 1,640" > $f; exit 1; }
+[ "$(pgrep -f '[v]itest' | wc -l)" = 0 ] || { echo "a run is alive" > $f; exit 1; }
+s=$(date +%s)
+{ echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p')"; ZZ_NIGHTS="1987:200000,2:200000" ZZ_STOP_S=240 ZZ_OUT=$D/gap.trial.out.txt NO_COLOR=1 timeout 295 npx vitest run --project unit tests/zz_gap.test.ts 2>&1; echo "exit $? seconds $(( $(date +%s) - s )); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); status $(git status --short | wc -l)"; } > $f
+touch $D/gap.done
