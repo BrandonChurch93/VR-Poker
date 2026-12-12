@@ -2226,3 +2226,11 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   nothing made. Print a sum by one command, write it by the
   next (broken three times today). Forecasts 297 cells, 71 not
   held, 3 not judged.
+- 6:24 PM MT Dec 11: each viseme alone at 1 read on ecafd11e (one
+  page item 91). Three times today I wrote "no record" or
+  "UNKNOWN" and a record of his or of mine held it (the 466;
+  his laugh's peak; signed-byte rows). Before you write either
+  word: rg the term in this folder's papers AND in the json
+  records by content, and read shape_normals_at_the_laugh_and_
+  the_blink.json. Wrong words now through 55. Forecasts 302
+  cells, 72 not held, 3 not judged. Next mail 6:44 PM.

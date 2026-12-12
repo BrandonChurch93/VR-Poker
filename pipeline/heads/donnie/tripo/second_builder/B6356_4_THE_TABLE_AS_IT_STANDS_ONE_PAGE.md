@@ -624,6 +624,28 @@ points to a block at its foot. Nothing is built.
     order a third time: six sums written before their print;
     none wrong. Forecasts 297 cells, 71 not held, 3 not judged.
 
+91. Added 6:24 PM MT: (a) each of the file's 15 visemes alone at
+    weight 1 on film ecafd11e (NOT FITTED; no draw; calls
+    nothing MET), his reader not changed, then my sum of
+    45b5fd76c with that viseme's rows, no file made; records
+    b6437/b6635_his_reader_shape_normals_at_viseme_*_alone_at_
+    1_on_film_ecafd11e.json and b6437/b6635_shaded_normal_by_
+    sum_at_viseme_*_alone_at_1_film_ecafd11e_rows_in_that_
+    viseme.json; read against his records: the reader is his,
+    no record of his holds a viseme alone on the film. As the
+    file stands 101 (viseme_nn) to 647 (viseme_O, viseme_U) of
+    the lips' box's 799 points read over 10 degrees off;
+    viseme_sil moves none; on paper its own rows take each to
+    0. (b) On paper, by lines of my own: float rows for the 14
+    speaking visemes in the lips' box are 118,062 B (the rule
+    as it stands), 82,978 B (only points over 10 degrees off)
+    or 44,310 B (over 20); the scratch leaves 42,780 B under
+    the bar: none fits. (c) WRONG WORDS 53 (a clock), 54 (the
+    scratch's new words are 3,416 B, not 3,442) and 55 (I
+    wrote signed-byte rows UNKNOWN; this paper's 3:42 PM read
+    holds them by file). Forecasts 302 cells, 72 not held, 3
+    not judged.
+
 ## The 169 rows red by value on the standing folder
 
 The x5 copy reads 188; its 19 more are chain 8's, held on their own

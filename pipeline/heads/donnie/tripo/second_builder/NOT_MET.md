@@ -5821,3 +5821,8 @@ in full: B6551_4_SHAPES_THAT_CARRY_NORMALS_ON_PAPER_NO_MAKE.md.
   14 visemes' rows in the box as floats (118,062 B) do not fit
   in the 42,780 B the scratch leaves under the bar. A miss of
   order a third time (six sums written before their print).
+- 6:24 PM MT Dec 11: as the file stands each speaking viseme alone
+  leaves 101 to 647 of the lips' box's 799 points over 10
+  degrees off on film ecafd11e (his reader); the scratch
+  carries no row on a viseme. Wrong words 53, 54, 55 set
+  right. Forecasts: 302 cells, 72 not held, 3 not judged.
