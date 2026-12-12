@@ -7457,3 +7457,10 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - MEASURED watch reads 12:21:22, 12:24:38, 12:27:54, 12:31:09, 12:34:25 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
 - Root falls as the short files go: 1,696 MB at 12:17, 1,693 at 12:21, 1,688 at 12:24, 1,681 at 12:27, 1,676 at 12:31, 1,672 at 12:34, 1,671 MB at 12:34:38 PM. My forecast of the low was about 1,668 MB; it may be passed. The start is killed by the script under 1,600 MB. Where the bytes go: UNKNOWN (out 51 MB and node_modules/.vite 8 MB by du, 2 folders). No mail in since 12:14 PM.
 - This push is beside the unit whole.
+
+### Heartbeat: the unit whole on Z133 07307998 runs (clock read 12:52:52 PM MT Dec 12; root free 1,665 MB)
+- MEASURED (a grep of /dev/shm/b6986/unit_whole.log, 1 file): 711 files of 728 printed (begun 9:16:00 AM); files with failed rows 8; failed rows 23. Last three printed: tests/men.emptyhold.test.ts (73 tests) 263272ms;tests/men.facereads.test.ts (10 tests) 35363ms;tests/men.headcost.test.ts (6 tests) 16540ms;
+- The script's own last line: 12:47:19 PM MT root 1665 MB files printed 711 load 1.12 1.16 1.30
+- MEASURED watch reads 12:37:26, 12:39:33, 12:42:56, 12:46:12, 12:49:28, 12:52:44 PM (`git ls-remote origin agent/whole-game-upper agent/whole-game-upper-unread-2`, 2 lines each): agent/whole-game-upper 0743e0b4; the unread line 07307998. NOT LAID.
+- MEASURED: tests/faces.head.vince printed (47 tests, 10 failed; 10 on the list): failed rows now 23 in 8 files = the 13 of 9:23 AM and these 10. tests/men.pacestep (2 on the list) not yet printed; 17 files to go, the long ones among them. Root 1,665 MB since 12:37 PM: 3 MB under my forecast low of about 1,668; over 1,640. Third reader (STATED, low, 12:48 PM): his unit group on 07307998: 140 of 728 files ended; 10 failed rows, all in tests/faces.head.vince, the same 10 as on 0743e0b4. Answered low: ON THE LIST. Nothing asked.
+- This push is beside the unit whole.
