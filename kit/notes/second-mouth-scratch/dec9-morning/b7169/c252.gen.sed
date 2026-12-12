@@ -1,0 +1,2 @@
+s/c243P.shadow.intensity = 0;/c243P.shadow.intensity = 0; const c252H = mount.getObjectByName("head"); if (!c252H || !c252H.isMesh) throw new Error("no draw named head"); const c252was = c252H.material; const c252one = Array.isArray(c252was) ? c252was[0] : c252was; const c252W = new T.MeshStandardMaterial({ color: 16777215, roughness: 1, metalness: 0, side: c252one.side }); c252H.material = c252W;/
+s/was: c243was,/was: c243was, mat: [c252one.type, c252H.material === c252W, Array.isArray(c252H.material) ? "a list" : c252H.material.type, Array.isArray(c252was)],/

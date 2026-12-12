@@ -1,0 +1,24 @@
+b7169 words, before the two starts of B7169 (1) and (2), ONE at a time.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+START ONE, B7169 (1): the standing film with the shadow of world.light.man-top-donnie off and the draw head in a plain white material.
+ c252.gen.mjs is c245.gen.mjs through c252.gen.sed: two lines change. The white one is a MeshStandardMaterial, white, roughness 1, metalness 0, with the side of the head's own material. It stands on the whole draw head: skin, hollow, gums.
+ c252.sh is c245.sh through c252.sed; the wall stays 300 s. Not loaded dry, not checked by node.
+ The read by file: c253.py, c244.py through c253.sed: the picture in white beside c245p (that light's shadow off alone), by px.
+ THE COMMAND: bash /tmp/l99/c252.sh 40 c252p /tmp/l99/c251p.npmlogs.after.txt ; then python3 -B /tmp/l99/c253.py 44 c252p
+ FORECAST:
+  Read back after the picture: that light's shadow.intensity 0, the rest as before; the white material stands on the draw head.
+  The white material bears none of the terms the page's lights file writes into the head's shader. If the page reaches for those on a frame, the start fails with rc 1 and no answer; that is a stop and a mail.
+  Of the 13 dark hollow px at the picture's right on c245p: 9 to 13 rise to 40 or over in white; the 2 to 4 that stand lowest (Lum 7.5 and near it) may stay under 40.
+  Of the 6 at the left: 5 or 6 rise.
+  If so, the paint (the head's material) keeps most of them dark, and how the normal stands to the lights keeps the lowest few.
+  The skin of the box rises too. The check's number in white is no count of the standing film's and is called nothing.
+  The start: about 210 s against the wall of 300 s, rc 0. Lowest free disk about 3,447 MB (stop 3,050). Lowest free memory about 4,400 MB (stop 1,600). npm's logs 36 to 37, none gone.
+START TWO, B7169 (2), after the first is read: the standing film with the draws head and hair kept from casting together, no light switched.
+ c254.gen.mjs is c249.gen.mjs through c254.gen.sed: one line changes. c254.sh is c249.sh through c254.sed; the wall stays 300 s. Not loaded dry, not checked by node. The read by file: c250.py as pushed.
+ THE COMMAND: bash /tmp/l99/c254.sh 40 c254p /tmp/l99/c252p.npmlogs.after.txt ; then python3 -B /tmp/l99/c250.py 44 c254p
+ FORECAST:
+  Read back after the picture: head and hair castShadow false, the eyeballs casting, the teeth not.
+  The corners do NOT come to 13 and 6: by file the eyeball over each corner still blocks every ray straight up and about half on the cones. I await right 15 to 38 and left 8 to 27.
+  If they come to 13 and 6 all the same, head and hair are all that casts on the corners, the eyeball is not needed, and this forecast FELL.
+  The start: about 210 s against the wall of 300 s, rc 0. Disk and memory as above. npm's logs 37 to 38, none gone.
+It is a read and calls nothing MET.
