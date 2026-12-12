@@ -1,0 +1,23 @@
+b6650 words, before the make. B6650 (the lead, 6:47 PM MT Dec 11): YES to the fit in /tmp and to one draw. Forecast before the draw comes in a second file, after the fit and its read by file.
+
+A MISS FIRST: Mail 498 said "next mail within 30 minutes" (by about 6:32 PM). None was sent. I ended the turn at rest and took no turn until B6650 came.
+
+c133, SCORED (print c133.out): T1 MISSED, T2 MISSED (8 of the low end's 9 points and 9 of the +x end's 10 stand within 1 mm of a scratch row that takes a step). T3 HELD (9 of 9). T4 HELD (155 of 197).
+
+THE MAKE (b6650_make.sh): the road /tmp/l11/l11_make.sh: make_piece.py, fit_mouth.py, teeth_nodes.py, by a copy of /tmp/l90/tool with the base's fit file (6f35b0bf).
+- Mail 498 named the road "fit_mouth.py, teeth_nodes.py, the tone". The road that gave the base film byte for byte this morning (wr07.make.out, 8:54 AM) is make_piece.py, fit_mouth.py, teeth_nodes.py; it has no step of its own for the tone. I use that road.
+- First a control on the head my piece is fitted to, then the trial on the scratch head.
+
+FORECAST for the make
+K1. The control gives the base film byte for byte: 1b847a62, 7,732,964 B.
+K2. The trial's three steps end at 0.
+K3. The trial is larger than the base by 10,000 to 1,500,000 B.
+K4. Disk after the make: at most 40 MB under the 3,285 MB of before.
+K5. The four tool files are bcbbbe7c's by blob.
+
+FORECAST for the read by file (c134.py)
+R1. The trial's head is the base's row for row: 12,499 rows, the same triangles, the same rest places and stored normals.
+R2. Nine shapes carry a NORMAL step; no row of my piece's new parts carries one, save loop rows.
+R3. At the hold 400 to 700 trial rows take a step; over them trial to turned: median under 10 degrees.
+R4. Row 1's low end, 19 px: a step at 15 px or more; the sum says lighter than stored at 15 px or more.
+R5. The +x end's 7 px: a step at 5 px or more.
