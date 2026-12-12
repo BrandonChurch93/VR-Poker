@@ -1,0 +1,69 @@
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+at the frame drawn: 0 caption(s) up (0 placed), the help shut.
+rough 1280x720, hand.before-draw frame 33, one sample: the whole frame 79 draws, 178950 triangles; 60 lines of 77 shapes sum to 79 draws, 178950 triangles; the rest (0 draws, 0 triangles) is the whole frame's own (the pass for shapes that bend light: without them the frame is 79 draws).
+the renderer's own count of that frame: 80 draws, 178952 triangles, of which 1 draw(s) and 2 triangles are the frame's own with no shape of the game seen. The sum is held to it: the lines that bend no light and the frame's own make 80 draws, 178952 triangles; the renderer counts 80 and 178952 without the shapes that bend light: HOLDS.
+draws  main  shadow  tri      shapes  line                                                          file
+5      5     0       13309    5       Sal: head, eyes and cigar (under sal_head_mount)              src/scenes/sal/built/man.ts
+5      5     0       12732    5       Donnie: head, eyes and cigar (under donnie_head_mount)        src/scenes/donnie/built/man.ts
+4      4     0       13578    4       Vince: head, eyes and cigar (under vince_head_mount)          src/scenes/vince/built/man.ts
+3      2     1       9964     2       Vince: body (Scene/Armature, skinned)                         src/scenes/vince/built/man.ts
+3      2     1       9806     2       Donnie: body (Scene/donnie_skeleton, skinned)                 src/scenes/donnie/built/man.ts
+3      2     1       5717     2       Sal: body (Scene/sal_skeleton, skinned)                       src/scenes/sal/built/man.ts
+2      1     1       14774    1       hands: left_hand                                              src/hands/built.ts
+2      1     1       14300    1       hands: right_hand                                             src/hands/built.ts
+2      2     0       1374     2       table: ashtray                                                src/scenes/table/draw.ts
+2      2     0       640      1       smoke: world.smoke.sheets                                     src/world/smoke.ts
+2      2     0       384      1       smoke: world.smoke.threads                                    src/world/smoke.ts
+1      0     1       12586    1       table: table.caster (the shadows of the table's things at rest, one shape)src/scenes/table/farcast.ts
+1      1     0       6714     1       room: room.walls                                              src/scenes/room/build.ts
+1      1     0       6250     1       room: room.beads/room.beads.strands                           src/scenes/room/build.ts
+1      1     0       4368     1       room: room.crates                                             src/scenes/room/build.ts
+1      1     0       3864     1       room: room.kegs                                               src/scenes/room/build.ts
+1      1     0       3360     1       table: every stack                                            src/scenes/table/draw.ts
+1      1     0       3278     1       room: room.lamp/room.lamp                                     src/scenes/room/build.ts
+1      1     0       3168     1       table: every glass                                            src/scenes/table/draw.ts
+1      1     0       2844     1       room: room.shelf                                              src/scenes/room/build.ts
+by owner:
+25           1       44048            table
+20           0       39154            room
+8            1       19026            Sal
+8            1       22538            Donnie
+7            1       23542            Vince
+5            2       29092            hands
+4            0       1024             smoke
+1            0       418              the page's words
+1            0       108              shop
+against the shares (config/showcase.json, budgets.rough.shares):
+  who                                         draws         triangles           
+  room                                        20 of 20      39154 of 40000      within
+! table                                       25 of 20      44048 of 45000      OVER by 5 draws
+  Sal                                         8 of 12       19026 of 25000      within
+    Sal: head group                           5 of 4        13309 of 14000      OVER by 1 draw
+    Sal: body                                 2+1 of 2+1    5717 of 10000       within
+    Sal: held cards                           0+0 of 1+1    0                   within
+    Sal: glass                                0+0 of 1+0    0                   within
+    Sal: held cards and glass together        0             0 of 1000           within
+    Sal: anything else (from his spare)       0 of 2        0                   within
+  Vince                                       7 of 12       23542 of 25000      within
+    Vince: head group                         4 of 4        13578 of 14000      within
+    Vince: body                               2+1 of 2+1    9964 of 10000       within
+    Vince: held cards                         0+0 of 1+1    0                   within
+    Vince: glass                              0+0 of 1+0    0                   within
+    Vince: held cards and glass together      0             0 of 1000           within
+    Vince: anything else (from his spare)     0 of 2        0                   within
+  Donnie                                      8 of 12       22538 of 25000      within
+    Donnie: head group                        5 of 4        12732 of 14000      OVER by 1 draw
+    Donnie: body                              2+1 of 2+1    9806 of 10000       within
+    Donnie: held cards                        0+0 of 1+1    0                   within
+    Donnie: glass                             0+0 of 1+0    0                   within
+    Donnie: held cards and glass together     0             0 of 1000           within
+    Donnie: anything else (from his spare)    0 of 2        0                   within
+  hands                                       5 of 6        29092 of 30000      within
+  shop                                        1 of 10       108 of 8000         within
+  smoke                                       4 of 4        1024 of 1100        within
+  words in the world                          1 of 2        418                 within
+  no owner's line (from the spare)            0 of 2        0                   within
+  the whole frame                             79 of 100     178950 of 200000    within
+OVER its share: table.

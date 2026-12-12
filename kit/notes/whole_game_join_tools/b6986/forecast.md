@@ -38,3 +38,20 @@ No start under 1,640 MB of root; a start is killed at 1,600 MB. 10 s before the 
 | 3 | the headset file alone | `npx vitest run --project browser tests/engine.headset.test.ts` | 395 | 600 | 393.6 s on 0743e0b4 (mine), 383.46 s earlier | 8 rows; rows A and B red by turns on my list; the owner STATES 8 of 8 on this tree |
 
 Sum of forecasts 469 s and 20 s of waits: about 8 minutes. Sum of bounds 780 s.
+
+# B7018 (2): the nights on Z133, forecast and bounds BEFORE the first start (clock read 7:31:09 AM MT, Dec 12; root free 1,751 MB; /dev/shm free 3,573 MB)
+
+Z133 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a, on the unread line, NOT LAID. The script: kit/notes/whole_game_join_tools/b6986/seq33.sh.
+Five starts, one at a time, the cheapest first, in the standing tree checked out at Z133 with Z133's own dist of 6:34 AM in place; no build; the tip and its dist put back at the end.
+No start under 1,640 MB of root; a start is killed at 1,600 MB. A start that does not exit 0, or ends by its bound alone, stops the list. Bounds are 1.5 times the forecast (the placer's 60 s).
+
+| # | start | command | files, rows | forecast s | bound s | forecast taken from (0743e0b4, my machine) | outcome forecast |
+| - | - | - | - | - | - | - | - |
+| 1 | the placer | `npx vitest run --project nights tests/ui.placer-budget` | 1, 2 | 13 | 60 | 12.88, 11.29, 14.12 s | 2 of 2; seed 2 red by turns on my list |
+| 2 | shop, table, world | `… --project nights tests/shop. tests/table. tests/world.` | 7, 121 | 234 | 351 | 233.69 s | 121 of 121 |
+| 3 | the men | `… --project nights tests/men.` | 4, 13 | 628 | 942 | 628.14 s | 13 of 13 |
+| 4 | the scenes | `… --project nights tests/scene.` | 9, 63 | 931 | 1,397 | 930.95 s | 63 of 63 |
+| 5 | faces, hands, join | `… --project nights tests/faces. tests/hands. tests/join.` | 9, 16 | 2,080 | 3,120 | 2,079.76 s | 16 of 16 |
+
+Sum: 30 files, 215 rows, forecast 3,886 s (about 65 minutes), end about 8:37 AM MT. Sum of bounds 5,870 s.
+A correction to the paper above (B7018 (1), row 1): "1 red in 10 readings" was written without a count; the number of readings of the placer on 0743e0b4 is UNKNOWN as written there; the one red (2.613 ms, 3:02 PM Dec 10) is on my paper.

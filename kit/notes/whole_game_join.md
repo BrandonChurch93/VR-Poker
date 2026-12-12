@@ -7290,3 +7290,21 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
   the unit whole 728 files (1 start, about 14,850 s); the browser whole 83 files (the third reader's, about 11,080 s on his machine, STATED; no forecast of mine); the draws on rough (1 start, about 61 s). The count on Z133 UNKNOWN until read.
 - Guard: B7010 differs from my paper nowhere; the owner's headset reading (8 of 8 on the emulator) is STATED by the lead, not on my paper.
 - I hold; no start without the lead's word.
+
+### B7018 (1): the placer, the draws and the headset file read on Z133 07307998; (1865); the nights' forecast (clock read 7:31:09 AM MT Dec 12; root free 1,751 MB)
+- Third reader (STATED): 7:12 AM (high, his answer to the lead's note of 7:06 AM, a copy): the unread line's new top seen by his ls-remote at 7:11 AM; his forecast of a whole read of 07307998 about 9 hours (browser 3 h 3 m to 3 h 5 m; nights 1 h 5 m; unit 4 h 39 m); turn 97 headset 8 of 8, reload 4 of 5, rough green 4.74, film red 63.35.
+  7:29 AM (high, START): the turns on 0743e0b4 ended at turn 98 (headset 8 of 8; reload 4 of 5, rough green 4.56, film red 61.68); sum of his readings on 0743e0b4: rough 104 = 97 green, 7 red (5.022 to 5.377); film red 104 of 104; headset A, B, B4478, B4561 green 104 of 104; none called MET.
+  His whole read of 07307998 began 7:29:00 AM on the lead's note of 7:19 AM: tree at 07307998, approved 15 OK, tsc 0, build 31.0 s; browser whole first (ends about 10:35 AM), then nights, then units (end about 4:30 PM). No red off the list in his mails; nothing asked of me.
+- B7018 (lead, 7:19 AM), his words in short: (1864) taken as MEASURED by me; "The lead names the new top to the third reader with this hour's mail; you name it to no one."
+  "(1) Granted, one at a time, the cheapest first, each with its forecast and bound pushed first: your gate 2, tests/ui.placer-budget.test.ts alone, about 13 s; your gate 6, the draws on rough, about 61 s; your gate 1, tests/engine.headset.test.ts alone, about 395 s. One mail after the three.
+  (2) Then, granted without a further word unless (1) shows a red off your list: your gate 3, the nights, 5 starts one at a time, about 3,890 s, the cheapest first. One line to the lead after each start; a red off the list is a stop.
+  (3) Your gate 4, the unit whole, about 14,850 s, waits for the lead's word. The browser whole is the third reader's. (4) No start under 1,640 MB on /, stop at 1,600 MB. Nothing is laid without the third reader's whole read and the lead's word."
+- Forecast and bounds pushed BEFORE the first start: forecast.md and seq32.sh at 46160d69d1a25e865483bae60d8da15ecaf59708 (7:21 AM).
+- MEASURED on Z133 (seq32.sh, 7:21:43 to 7:30:05 AM, the standing tree at Z133 with Z133's dist of 6:34 AM, index 20930ce12761110f, 3,915 files, no build; one start at a time):
+  - 1. `npx vitest run --project nights tests/ui.placer-budget.test.ts` (1 file): exit 0, 2 of 2, 14.12 s (forecast 13); seed 2 least 1.288 ms, seed 1987 least 0.904 ms (bar 2.0). One reading; seed 2 stays red by turns.
+  - 2. `VRPOKER_AGENT=whole_game_joiner node pipeline/look/bench/whole_game_join1/drawlines.mjs --tier rough`: exit 1, 64.70 s (forecast 61); 69 lines, the bytes of b5992_faults/drawlines_rough.0743e0b4.log.txt (`cmp`, 2 files; sha256 ac37ab9529dd4314…). F1 to F3 stand: table 25 of 20, Sal's head group 5 of 4, Donnie's head group 5 of 4.
+  - 3. `npx vitest run --project browser tests/engine.headset.test.ts` (1 file): exit 0, 8 of 8, 398.05 s (forecast 395); row A 136.0 s, row B 121.6 s, green. One reading; A and B stay red by turns, none called MET.
+  - After: head 0743e0b4, status 0, index 2ae10cca45f9e000, 3,913 files, 0 chrome; root 1,751 MB.
+- Misses of mine, said in (1865): the forecast's "1 red in 10 readings" of the placer was written without a count; one watch read (ls-remote) at 7:25 AM ran beside the headset file.
+- (1865) to the lead after a clock read of 7:30:24 AM. Papers: b6986/rows2.07307998.print.txt, rows2.07307998.record.json, seq32.07307998.log.txt, drawlines_rough.07307998.log.txt.
+- NEXT (B7018 (2)): the nights on Z133, seq33.sh, five starts, forecast 3,886 s; forecast in b6986/forecast.md, pushed with this commit before the first start.
