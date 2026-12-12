@@ -794,3 +794,15 @@ Why: NOT READ. Nothing MET. Item 208.
 Next: forecast, one start: every frame by the greatest weight standing. Mail 7:40 AM.
 
 SENT 7:16 AM MT Dec 12 (the words above, 149 by wc -w).
+
+## Mail of 7:28 AM MT Dec 12 (146 words)
+
+Clock 7:28 AM MT. Disk / 2981 MB. Tip e6d119e08. By sum; no head file made; nothing fitted, drawn, offered. OA inside bound.
+MISSES FIRST: 157 of 709 forecasts fallen, 5 not judged. New: OA4, OA7.
+NOT FITTED; his records hold none; files b6437/b6945_the_off_parted_by_the_greatest_weight_*.
+Every frame, parted by the greatest weight of a row standing at the point. Mean off: scaled, fitted at 1, at 2, two rows:
+Film ecafd11e, over 0.75 (3,185,644 of 22,957,527): 4.936, 7.66, 5.445, 5.44. Over 0.25 to 0.5: 5.633, 3.72, 4.017, 3.592.
+Rough 0ede6f9a, over 0.75 (1,938,298 of 12,775,721): 6.223, 9.324, 6.71, 6.385. Over 0.25 to 0.5: 6.353, 4.214, 4.811, 3.964.
+So scaled reads least where a row stands over 0.75, most under it; this sits with NZ. None picked.
+Why: NOT READ. Nothing MET. Item 209.
+Next: forecast, one start: two rows, upper knot at weight 1. Mail 7:55 AM.
