@@ -1181,3 +1181,22 @@ My still does not make the change's case.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 
 SENT 11:43 AM MT Dec 12: both mails on B7119 to /root (1 of 2 low, 2 of 2 high), delivered.
+
+## Words of two mails on B7127, committed 11:53 AM MT Dec 12 before sending
+
+### Mail 1 of 2 (146 words by wc -w)
+
+Clock 11:53 AM MT. Disk / 2920 MB. Tip 44b6cabd6. 1 of 2 on B7127. No head file made; no src line changed.
+MISSES FIRST: the forecast (131f86bfa, pushed first) missed four: seconds 36, took 30.1; px by any amount 296,767, forecast 150,000 at most; largest 231, forecast 120; the box runs to the last row, and 419 px lie on his neck. I looked at item 245's still a second time.
+(2) ONE start, 11:49 AM, exit 0. The hold HELD by my tool alone: the page's tell mixes emptied in its memory; adds read 0 where 0.30 and 0.20 stood. Same night, value for value. ONE still, 46025636 (item 249).
+Px that differ, of 2,073,600: any amount 296,767; over 8 of 255: 31,248. Box x 511 to 1342, y 123 to 1079. Outside it none differs.
+Guard: none differs. Why: NOT READ. Nothing MET.
+
+### Mail 2 of 2 (147 words by wc -w)
+
+Clock 11:53 AM MT. 2 of 2 on B7127: (3), item 250, pushed (44b6cabd6). My holding only.
+By sums the tell lifts the near brow's inner end 6.8 px of 1080 rows in my still; the moustache 0.2 px. By eye I cannot tell the stills apart at mouth or cheek; the brow I found only after a map of the sums showed where.
+(1) NO: at the seat's size the bluff cannot be told from the plain laugh. My stills are 16 degrees upright; the seat's view is 70: there the 6.8 px is 1.4 px.
+(2) My proposal: DROP. The quiet's add does no harm that can be seen; the change would mend nothing seen.
+(3) Left unseen, no start asked: the grin (22 of 23); the temper.
+By pgrep nothing runs; the start is spent. I stop here until your ruling; no mail promised.
