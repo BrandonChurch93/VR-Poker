@@ -1,0 +1,99 @@
+B7175 (4): RESULT. ITEM 1 ON THE SCRATCH TRIAL (a8), TWO STARTS
+The table's second builder, 1:16 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me from the prints' own lines and my readers (the
+commands below). NOT CAST by the first table. Headset: UNKNOWN
+against every s, MB, mm and degree. Donnie alone, seeds 2 and 3.
+Not named, offered, joined or laid; nothing called MET or NOT
+MET; no bar set; no test of record run, written or changed.
+
+MISSES FIRST
+ m1. My runner did not start the type check the first time:
+     its gate read its own command line (the step's name was
+     "tsc"). Nothing was started; set right by a new step
+     name, paper pushed first (b7175.4.runner.fall.txt,
+     e78f2c68). Neither of the two starts was used by it.
+ m2. I wrote "I hold 0 the most likely" for the crossings
+     left. It is 2 | 2, inside my range and not 0.
+ No forecast line fell on either seed (b7175.4.forecast.txt,
+ 0aaf60df, pushed before any start).
+
+THE TRIAL (a8) 72216020e0bc411bb94adf5055831f0e3708d7e1, branch
+twentyone/scratch-a8-b7175-on-0743: one commit on the top
+0743e0b4, src/scenes/table/draw.ts alone, 12 lines in, 1 out:
+(a4)'s lines and nothing of the bowed way.
+ Type check, not one of the two: bash /tmp/b7175.sh types
+ (node_modules/.bin/tsc --noEmit): EXIT 0, 5 s, 1:12:40 to
+ 1:12:45 PM; available 7,163 MB before, 5,741 at the least.
+
+THE TWO STARTS, one at a time, none retried, none cut
+ bash /tmp/b7175.sh 2 (bound 135 s) | bash /tmp/b7175.sh 3
+ (bound 165 s); the probe zz_tipnot, sha256 b6f0a9ad..., as
+ run for B7170, not changed.
+                            seed 2          | seed 3
+ EXIT, tests                0, 1 passed     | 0, 1 passed
+ from, to (PM)              1:12:51-1:13:40 | 1:14:18-1:15:28
+ seconds by the wall        49              | 70
+ available MB before,
+  least, after              7,160 6,656 7,166 | 7,167 6,616 7,172
+ / MB free before, after    9,322 9,319     | 9,318 9,313
+ ways; given-up cards       45; 29 of 29    | 63; 42 of 42
+  read to rest; cap lines 0, not-drawn lines 0 on both
+
+THE THING ASKED: A KEPT CARD THROUGH THE CARD HE GIVES UP
+                            the top  (a8)   | the top  (a8)
+ rim crossings              245      2      | 452      2
+ on ticks                   38       1      | 75       1
+ the deepest, mm            30.622   0.642  | 28.502   0.652
+ The 2 | 2 left on (a8) are on the top too, the same pair on
+ the same tick: tick 31056 (way down S 31055, S+1), card.12
+ (no seat) and card.32 (his, on its way) | tick 38316 (way
+ down S 38315, S+1), card.11 (no seat) and card.33 (his, on
+ its way). No crossing on (a8) that the top has not. The kind
+ is the reader's: a card of his fan on its way with a card
+ that has no seat; that the card with no seat is the one he
+ gave up on that way is not read from these lines.
+
+WHAT ELSE THE PRINTS HOLD, seed 2 | seed 3
+ AS ON THE TOP (no kept card is touched):
+  joints through a card of his fan on its way  1,789 | 2,495
+  palm through a card of his fan on its way      303 | 421
+  two of his fan on their way                      0 | 0
+  one his, not on its way                          0 | 0
+  most turn in a tick, a card of his          25.339 | 25.212
+ AS ON (a4):
+  two not his (the top 25 | 39)                    0 | 0
+  a part of his hand through a card not his      246 | 294
+   (the top 252 | 378), the same pairs and depths as (a4)
+  the given-up cards' lines (ZZP G): 0 of 45 | 0 of 63 way
+   files differ from (a4)'s of B7170. So, as there: the most
+   whole turn in a tick 29.181 | 28.676 degrees, 0 | 0 lines
+   over the file's 30, 6 | 10 over 26, the last card at rest
+   at S+42 | S+42.
+ THE COST, as on (a4): a given-up card's thin axis turns up
+  to 25.2 | 25.2 degrees in a tick (the top 13.3 | 13.4,
+  b7082.result.txt).
+
+NOT HELD BY THIS
+ No test of record was run on (a8): tests/table.carryfan,
+ fansteps, loosesteps, heldcards are NOT RUN there. By file
+ (the forecast's 2) line 117 cannot go red by it; by run:
+ UNKNOWN. The room under the file's 30 degrees is as (a4)'s,
+ 0.819 | 1.324, on these two nights. No seed but 2 and 3; no
+ man but Donnie (the trial names him); no cast by the first
+ table; no look in a headset; no picture made.
+ The fingers through his kept cards ((i) of b7175.3.paper.txt)
+ stand as on the top: this trial does nothing for them.
+
+COMMANDS (in /home/user/prints; outputs pushed beside this)
+ python3 b7072.6.table.py.txt <top stem> <(a8) stem> "<T>" "<A>"
+  -> b7175.4.table.seed<2|3>.top.a8.out.txt
+ the same with (a4)'s stem -> b7175.4.table.seed<2|3>.a4.a8.out.txt
+ python3 b7161.1.given.py.txt <(a8) stem>
+  -> b7175.4.given.seed<2|3>.out.txt
+ python3 b7082.3.giventurn.py.txt "(a8)=<(a8) stem>"
+  -> b7175.4.giventurn.seed<2|3>.out.txt
+ python3 b7005.3.count.py.txt "(a8)=<(a8) stem>.donnie.*.out.txt"
+ diff of the ZZP G lines, way file by way file, against
+  b7161.1.tipnot.seed<2|3>.0ec9a052.*
+ Stems: (a8) b7175.4.tipnot.seed<2|3>.72216020; the top
+ b7043.2.tipnot.seed2.0743e0b4, b7066.1.tipnot.seed3.0743e0b4.

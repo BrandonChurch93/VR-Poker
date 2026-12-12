@@ -1,0 +1,10 @@
+way files 63; G lines 1560 (turn not read: 0); given-up cards (way and card) 42; fanSeat not Donnie: 855 lines
+THE WHOLE PATH (every line): 1560 lines; over 30 degrees 0; over 26 10; over 25.5 27; the most 28.676 at tick 43491, card.39, way down.S43481, S+10, path on, 272.5 mm from his hold
+  the five most: 28.676 tick 43491 card.39 S+10 path on; 27.850 tick 14126 card.17 S+9 path on; 27.581 tick 14127 card.17 S+10 path on; 27.321 tick 14125 card.17 S+8 path on; 27.275 tick 66541 card.47 S+11 path on
+to S+13 (the window of B7150): 594 lines; over 30 degrees 0; over 26 10; over 25.5 27; the most 28.676 at tick 43491, card.39, way down.S43481, S+10, path on, 272.5 mm from his hold
+after S+13 (new): 966 lines; over 30 degrees 0; over 26 0; over 25.5 0; the most 8.846 at tick 84600, card.21, way down.S84581, S+19, path on, 464.3 mm from his hold
+with the path off (the tick it goes off and the two after): 126 lines; over 30 degrees 0; over 26 0; over 25.5 0; the most 0.000 at tick 94592, card.45, way down.S94554, S+38, path off, 530.3 mm from his hold
+AT REST (the first tick with the path off, after S): cards 42; the least S+29, the middle S+33.5, the last S+42 (way down.S84581, card.15)
+cards not read to rest: 0; NOT DRAWN lines 0; CAP lines 0
+ways closed: 63 of 63; the last tick read at the most S+44 (way down.S84581), at the least S+13
+the most by tick after S: -1: 13.319; 0: 25.210; 1: 25.444; 2: 25.651; 3: 25.478; 4: 25.936; 5: 22.679; 6: 25.334; 7: 22.500; 8: 27.321; 9: 27.850; 10: 28.676; 11: 27.275; 12: 8.846; 13: 8.846; 14: 8.846; 15: 8.846; 16: 8.846; 17: 8.846; 18: 8.846; 19: 8.846; 20: 4.615; 21: 4.615; 22: 4.615; 23: 4.615; 24: 4.615; 25: 4.615; 26: 0.000; 27: 0.000; 28: 0.000; 29: 0.000; 30: 0.000; 31: 0.000; 32: 0.000; 33: 0.000; 34: 0.000; 35: 0.000; 36: 0.000; 37: 0.000; 38: 0.000; 39: 0.000; 40: 0.000; 41: 0.000; 42: 0.000; 43: 0.000; 44: 0.000
