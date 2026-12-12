@@ -411,3 +411,4 @@ By sum (b6437/b6776_by_sum...json), one smile-and-frown face, over 10: smile row
 Cost: 48 s by my record of u1's film fit, not the scratch's; 25.5 MB by my own line.
 Line (his test and reader read): none shown to turn. Row B2266 (5) reads the HEAD's file; his reader on the scratch NOT FITTED (b6437/b6609_scratch...json): 11.52, bar 5.
 Next: that sum on a frame of the 230. Mail 10:43 PM.
+SENT 10:17 PM MT Dec 11 (the words above, 148 by wc -w).
