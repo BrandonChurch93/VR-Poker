@@ -627,3 +627,17 @@ Why: NOT READ. Nothing MET. Items 189-190.
 Next: which twos of rows stand at those that stay; forecast first. Mail 3:57 AM.
 
 SENT 3:32 AM MT Dec 12 (the words above, 148 by wc -w).
+
+## Mail of 3:57 AM MT Dec 12 (148 words; NOT YET SENT)
+
+Clock 3:57 AM MT. Disk / 2997 MB. Tip e4717ab47. By sum; no head file made; nothing fitted, drawn, offered.
+MISSES FIRST: 135 of 626 forecasts fallen, 5 not judged. New: NL5.
+NOT FITTED, every frame of the join's line files, a row on every shape, read against his records (none holds these); files b6437/b6898_twos_of_rows_*.
+Twos of rows standing together at further-off point-frames: how many stay further off under rows made at the frame's weights, of all; film ecafd11e, then rough 0ede6f9a:
+mouthFrownRight with noseSneerRight: 52,012 of 79,049; 35,053 of 53,005.
+mouthFrownRight with mouthPressRight: 48,200 of 69,776; 33,534 of 49,008.
+jawOpen with mouthFrownRight: 48,114 of 93,619; 48,473 of 99,908.
+jawOpen with viseme_aa: 30,977 of 100,590; 35,155 of 97,036.
+Three or more rows there: counted under each two.
+Why: NOT READ. Nothing MET. Items 191-192.
+Next, running: where in the lips' box those that stay lie. Mail 4:22 AM.
