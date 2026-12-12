@@ -1,0 +1,64 @@
+capped: root 2179 MB, /dev/shm 3396 MB, memory 6603 MB free, 1:47:41 PM
+openwho.py | the bound 20 s | root free at the start: 2178 MB (no run under 1,640 MB), /dev/shm 3395 MB
+the control's lines read in lining_px.print.txt (rough close, rough seat, film close, film seat; opening, under 16, under 32, under 48): [(17947, 2587, 3550, 11177), (495, 55, 79, 264), (17436, 2256, 9984, 10964), (480, 47, 242, 274)]
+TIER rough | public/assets/men/vince-head.rough.glb | sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f | 7439 points, 12646 triangles | extras.skinBehindTheLips names 144 points
+  the kinds among the head's triangles that hold a point of parts 1 to 5 (W2), with their triangles: 0+5: 64; 1: 818; 2: 818; 3: 62; 3+4: 101; 4: 525; 5: 804 | all-skin triangles with a point of skinBehindTheLips (W4): 216
+  VIEW close | still /dev/shm/join1/lining_stills/rough_placed/vince_rough_close_laugh_t60.png | 968583 B | sha256 9d17824b5f42d369b6c5b1fe97bd9d9e904d2bfef2c57c36409058167e390d2b
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 17947 px | under 16: 2587 | 16 to under 32: 963 | 32 to under 48: 7627 | 48 and over: 6770 | mean of the sum 86.32
+    W3 the control: opening, under 16, under 32, under 48 here (17947, 2587, 3550, 11177) against lining_px.print.txt's (17947, 2587, 3550, 11177): equal
+      kind 0+5   (skin + mouth_interior): 73 px | under 16: 27 | 16 to under 32: 6 | 32 to under 48: 8 | 48 and over: 32 | mean of the sum 66.49
+      kind 1     (teeth_upper): 6091 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 6091 | mean of the sum 188.47
+      kind 2     (teeth_lower): 23 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 23 | mean of the sum 215.27
+      kind 3     (tongue): 626 px | under 16: 0 | 16 to under 32: 77 | 32 to under 48: 474 | 48 and over: 75 | mean of the sum 44.52
+      kind 3+4   (tongue + gums): 5125 px | under 16: 26 | 16 to under 32: 179 | 32 to under 48: 4577 | 48 and over: 343 | mean of the sum 42.68
+      kind 4     (gums): 3668 px | under 16: 272 | 16 to under 32: 695 | 32 to under 48: 2541 | 48 and over: 160 | mean of the sum 37.11
+      kind 5     (mouth_interior): 2341 px | under 16: 2262 | 16 to under 32: 6 | 32 to under 48: 27 | 48 and over: 46 | mean of the sum 3.75
+      the kinds' px add to 17947; the opening's px 17947: equal
+    W4, not of the opening: px won by an all-skin triangle with a point of skinBehindTheLips: 1510 px | under 16: 2 | 16 to under 32: 50 | 32 to under 48: 107 | 48 and over: 1351 | mean of the sum 126.68
+  VIEW seat | still /dev/shm/join1/lining_stills/rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 495 px | under 16: 55 | 16 to under 32: 24 | 32 to under 48: 185 | 48 and over: 231 | mean of the sum 91.32
+    W3 the control: opening, under 16, under 32, under 48 here (495, 55, 79, 264) against lining_px.print.txt's (495, 55, 79, 264): equal
+      kind 0+5   (skin + mouth_interior): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 155.76
+      kind 1     (teeth_upper): 162 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 162 | mean of the sum 186.11
+      kind 2     (teeth_lower): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan
+      kind 3     (tongue): 19 px | under 16: 0 | 16 to under 32: 2 | 32 to under 48: 7 | 48 and over: 10 | mean of the sum 69.34
+      kind 3+4   (tongue + gums): 141 px | under 16: 0 | 16 to under 32: 5 | 32 to under 48: 121 | 48 and over: 15 | mean of the sum 45.08
+      kind 4     (gums): 106 px | under 16: 7 | 16 to under 32: 17 | 32 to under 48: 53 | 48 and over: 29 | mean of the sum 52.44
+      kind 5     (mouth_interior): 66 px | under 16: 48 | 16 to under 32: 0 | 32 to under 48: 4 | 48 and over: 14 | mean of the sum 25.24
+      the kinds' px add to 495; the opening's px 495: equal
+    W4, not of the opening: px won by an all-skin triangle with a point of skinBehindTheLips: 36 px | under 16: 1 | 16 to under 32: 2 | 32 to under 48: 3 | 48 and over: 30 | mean of the sum 113.45
+TIER film | public/assets/men/vince-head.film.glb | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | extras.skinBehindTheLips names 946 points
+  the kinds among the head's triangles that hold a point of parts 1 to 5 (W2), with their triangles: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016 | all-skin triangles with a point of skinBehindTheLips (W4): 1455
+  VIEW close | still /dev/shm/join1/lining_stills/film_placed/vince_film_close_laugh_t60.png | 997773 B | sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 17436 px | under 16: 2256 | 16 to under 32: 7728 | 32 to under 48: 980 | 48 and over: 6472 | mean of the sum 84.56
+    W3 the control: opening, under 16, under 32, under 48 here (17436, 2256, 9984, 10964) against lining_px.print.txt's (17436, 2256, 9984, 10964): equal
+      kind 0+5   (skin + mouth_interior): 13 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 13 | mean of the sum 108.70
+      kind 1     (teeth_upper): 6062 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 6062 | mean of the sum 198.68
+      kind 2     (teeth_lower): 4 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 4 | mean of the sum 163.96
+      kind 3     (tongue): 1377 px | under 16: 7 | 16 to under 32: 650 | 32 to under 48: 621 | 48 and over: 99 | mean of the sum 34.59
+      kind 3+4   (tongue + gums): 2770 px | under 16: 79 | 16 to under 32: 2559 | 32 to under 48: 123 | 48 and over: 9 | mean of the sum 25.72
+      kind 4     (gums): 5321 px | under 16: 394 | 16 to under 32: 4478 | 32 to under 48: 215 | 48 and over: 234 | mean of the sum 26.72
+      kind 5     (mouth_interior): 1889 px | under 16: 1776 | 16 to under 32: 41 | 32 to under 48: 21 | 48 and over: 51 | mean of the sum 3.64
+      the kinds' px add to 17436; the opening's px 17436: equal
+    W4, not of the opening: px won by an all-skin triangle with a point of skinBehindTheLips: 1604 px | under 16: 2 | 16 to under 32: 28 | 32 to under 48: 52 | 48 and over: 1522 | mean of the sum 104.60
+  VIEW seat | still /dev/shm/join1/lining_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 47 | 16 to under 32: 195 | 32 to under 48: 32 | 48 and over: 206 | mean of the sum 89.51
+    W3 the control: opening, under 16, under 32, under 48 here (480, 47, 242, 274) against lining_px.print.txt's (480, 47, 242, 274): equal
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 195.48
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 108.18
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 12 | 32 to under 48: 16 | 48 and over: 7 | mean of the sum 39.33
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 70 | 32 to under 48: 3 | 48 and over: 1 | mean of the sum 26.55
+      kind 4     (gums): 148 px | under 16: 8 | 16 to under 32: 108 | 32 to under 48: 7 | 48 and over: 25 | mean of the sum 37.16
+      kind 5     (mouth_interior): 50 px | under 16: 37 | 16 to under 32: 5 | 32 to under 48: 6 | 48 and over: 2 | mean of the sum 14.65
+      the kinds' px add to 480; the opening's px 480: equal
+    W4, not of the opening: px won by an all-skin triangle with a point of skinBehindTheLips: 49 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 49 | mean of the sum 107.41
+THE FORECAST, line by line:
+    the control is equal in all four stills: HELD (4 of 4)
+    of the film seat still's 195 px from 16 to under 32, over half lie on the kinds 3, 4 and 3+4 together: HELD (190) | under a quarter on 1 and 2 together: HELD (0)
+ended in 2.8 s. No file was written; nothing was made or drawn.
+capped: exit 0
