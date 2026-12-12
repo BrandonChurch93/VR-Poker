@@ -2431,3 +2431,10 @@ not one measure; MEASURED on standing, the rest BY COUNT in memory):
   item 117. Mails sent 9:02 PM, 9:27 PM; next 9:53 PM. Nothing is
   MET; nothing is built on the head (B6402 (2)); the lead owes the
   words listed in this paper's earlier lines.
+
+- 9:44 PM MT Dec 11: FA, FB reads and the nine-row table done (b6437/
+  b6729_one_table_of_my_every_frame_records_nine_rows_film_ecafd11e
+  .md). Smile rows alone 7,044,284 / 2,472 frames of 15 or more;
+  cheekSquint rows alone 7,889,698 / 345. FB1 fell. Forecasts 429
+  cells, 105 not held, 4 not judged. One page item 119. Next mail
+  9:53 PM.
