@@ -9501,3 +9501,20 @@ none holds these (rg by content at read NG, 0 files). Why: NOT
 READ. No cause supposed. Nothing MET; no set picked or
 offered.
 - Tally: 604 cells, 134 not held, 5 not judged.
+
+### Forecast NI, written 2:57 AM MT Dec 12, before the run
+
+By sum on paper over every frame of the join's 170 line files
+(tip 0743e0b4e), film ecafd11e, TIER film, NOT FITTED; reader
+350f0ecc5 unchanged; run script /dev/shm/s1/ni.sh. NO head file
+made, no draw. One set: rows on the 61 left when the
+mouthFrown, noseSneer and mouthPress pairs are taken out. The
+same parting as reads NG and NH. No plan of a mend.
+
+- NI1 (a CHECK against read MT's record): further off under
+  rows of weight 1 scaled: 239,337.
+- NI2 (a GUESS): under half of the 239,337 stay further off
+  under rows made at the frame's weights.
+- NI3 (a GUESS): the mean off under rows made at the frame's
+  weights is under the mean off under rows of weight 1 scaled.
+No cause supposed.
