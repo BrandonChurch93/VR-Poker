@@ -3559,3 +3559,18 @@ and you say which in your next mail."
   and mouthUpperUp come from, since no file of his writes them).
   It is a reading of text: item 227, no forecast (nothing is
   run). Next mail promised 9:30 AM. No start is running.
+
+## Note of 9:07 AM MT Dec 12
+
+- Item 227 written (BY FILE, no start, no forecast, no cell):
+  how src/faces/live.ts and face.ts at the join lay the laugh.
+  THREE ways (sound laugh; wordless start; body laugh). While a
+  laugh sound is active the FILE'S FRAME IS NOT LAID (face.ts
+  line 203); 9 of his 19 sound and cue files (1,821 of 2,551
+  frames) have a laugh-sound record at the join. So reads OL, OP
+  are readings of the files, not of what the page draws in a
+  sound laugh; read OK (8 faces of the sound-laugh way) is the
+  nearer one. Faces of the two other ways (jawOpen with hold)
+  are among none of my reads. NOT YET MAILED at this note; mail
+  promised 9:30 AM. No start is running. Next item 228; next
+  read OR.

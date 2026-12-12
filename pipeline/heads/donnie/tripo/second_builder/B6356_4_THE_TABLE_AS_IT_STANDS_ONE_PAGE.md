@@ -4841,6 +4841,81 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   readings of where. No cause supposed. Nothing MET; no set picked
   or offered.
 - Tally: 810 cells, 184 not held, 5 not judged.
+227. Added 9:07 AM MT Dec 12: by file, no start: how the join lays
+  the laugh on his frames.
+  BY FILE, NO START, NO FORECAST (text and file names were read;
+  nothing was run, no sum made, no cell is counted). The join's
+  tree /tmp/w/j3 at 0743e0b4e, read only: src/faces/live.ts,
+  src/faces/face.ts, src/faces/names.ts, src/faces/laugh-sound.ts,
+  public/faces and public/audio/{opus,mp3}/voice. It is a reading
+  of text: no page was opened; what a page draws was not seen.
+  Sought first: my papers and his records hold nothing on this
+  (the words laughSoundActive, sidecar, bursts stand in none).
+  What the text says, STATED by the text, not MEASURED:
+  (1) Where the limit's face comes from. No file of his writes
+  mouthLowerDown or mouthUpperUp (reads OP, OQ). live.ts lines 892
+  to 931 hold Donnie's hold mix and pulse mix; hold at 1 with
+  pulse at 1 is the join's face (jawOpen 0.6, mouthSmile 1,
+  cheekSquint 0.75, mouthLowerDown 1, mouthUpperUp 0.25, brows).
+  (2) THREE WAYS live.ts lays those mixes (addsAt, line 1084 on):
+  (a) lines 1120 to 1143, a row with a laugh sound: the hold mix
+  less its jawOpen times the sound's hold; jawOpen 0.6 times the
+  sound's jaw; the pulse mix times the sound's jaw. Read OK's 8
+  faces are of this way. (b) lines 1144 to 1167, a spoken line
+  with a wordless laugh start: the WHOLE hold mix (jawOpen with
+  it) times hold, the pulse mix times jaw. (c) lines 1169 to 1206,
+  a body laugh while a row is spoken: the whole hold mix times an
+  ease, the pulse mix times that ease times a pulse. Faces of ways
+  (b) and (c) with the jaw open under hold alone (hold 1, pulse 0:
+  jawOpen 0.6, mouthSmile 0.75, cheekSquint 0.5, mouthLowerDown
+  0.4, mouthUpperUp 0.22) are among NONE of my reads.
+  (3) THE FILE'S FRAME IS NOT LAID WHILE A LAUGH SOUND IS ACTIVE.
+  face.ts line 203: the file's value of a shape is taken only if
+  laughSoundActive is false; else the shape is the live side
+  alone (lines 198 to 202: rest, the between-lines rest, the
+  adds). The laugh sound is read from a record beside the voice
+  file (laugh-sound.ts lines 1 to 3: bursts and level30 in
+  public/audio/{opus,mp3}/voice/<id>.json).
+  (4) Which of his 19 sound and cue files have such a record at
+  the join, by file: 9 have one with bursts and level30 (B6.r01,
+  C10.r01, D1.r02, F1.31, F1.32, F1.33, F1.34, F1.35, F1.45;
+  1,821 of the 2,551 frames); 10 have none (F1.36 to F1.44 and
+  F1.46; 73 frames each, 730). None of the 19 is in the list of
+  breath rows that never drive it (laugh-sound.ts line 41: D2.r04,
+  D2.r01, F1.27). Whether the page hands that record to face.ts
+  for each of the 9 (face.ts line 169) was not followed to its
+  end.
+  (5) On a spoken line (laugh sound not active) face.ts lines 207
+  to 218: a mouth shape (names.ts lines 67 to 73: viseme_, jaw,
+  mouth, tongueOut, cheekPuff) takes the file's value alone,
+  jawOpen times 0.62 for Donnie; any other shape takes the file's
+  value plus the adds; both eased to the live side by the line's
+  ease.
+  What this means for my own reads, said plainly:
+  - Reads OL and OP and the sound-and-cue half of item 222 read
+    the 2,551 frames AS THE FILES WRITE THEM. By (3) and (4), for
+    9 of the 19 files (1,821 frames) the page, while the laugh
+    sound is active, lays no frame of the file: it lays way (a)'s
+    faces on his rest. Those reads said they laid none of what the
+    page lays; they did not say the file's frame itself is set
+    aside. They stand as readings of the files, not of what the
+    page draws in a sound laugh. B7045 (2) asked for them over the
+    files, and that is what they are.
+  - Read OK (8 faces of way (a) at hold and jaw of 0, 0.5, 1) is
+    the nearer reading of a sound laugh; it lays no rest and none
+    of the other adds, and its 8 faces are corners and middles,
+    not the hold and jaw the 9 records give tick by tick.
+  - Reads OM and OQ lay the lines' frames with jawOpen times 0.62
+    and no adds; by (5) that is the mouth as the page lays it
+    while a line is fully in (ease 0), less the adds on shapes not
+    of the mouth.
+  NOT READ here: his rest face and between-lines rest; the other
+  adds (temper, tells, listening, puff, brow); the hold and jaw
+  the 9 records give; the caps and eases. No cause supposed.
+  Nothing here is a sum, a fit of a head, a draw or a px; no plan
+  of a mend; no weight, row, way, face or set is picked or
+  offered. Nothing MET.
+- Tally: 810 cells, 184 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
