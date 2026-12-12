@@ -32,7 +32,7 @@ for x in SC:
     top = min(lay) if lay else None; bot = max(lay) if lay else None
     hd_over = sum(1 for y, w in zip(al, fr) if w == 'head' and (top is None or y < top)); hd_under = sum(1 for y, w in zip(al, fr) if w == 'head' and bot is not None and y > bot)
     hd_in = sum(1 for y, w in zip(al, fr) if w == 'head') - hd_over - hd_under
-    col[x] = dict(alone=len(al), lay=len(lay), outline=len(ol.get(x, {})), over=hd_over, under=hd_under, mid=hd_in, low=sum(1 for w in fr if w == 'teeth_lower'))
+    col[x] = dict(top=top if top is not None else float('nan'), bot=bot if bot is not None else float('nan'), atop=min(al) if al else float('nan'), abot=max(al) if al else float('nan'), alone=len(al), lay=len(lay), outline=len(ol.get(x, {})), over=hd_over, under=hd_under, mid=hd_in, low=sum(1 for w in fr if w == 'teeth_lower'))
 out('THE SCAN: box x %d to %d, y %d to %d (screen); the outline (c115, first still) stands on box x %d to %d, %d columns' % (SC[0], SC[-1], ya, yb, xs[0], xs[-1], n))
 m = lambda S, k: float(np.mean([col[x][k] for x in S])); md = lambda S, k: float(np.median([col[x][k] for x in S]))
 third = xs[n // 3: n - n // 3]; L22, R22 = xs[:22], xs[-22:]; L11, R11 = xs[:11], xs[-11:]
@@ -55,4 +55,11 @@ out('ROW 13, the row\'s width BY SUM: my piece alone stands on box x %s to %s (%
     sum(1 for x in al if ly and x < ly[0]), sum(1 for x in al if ly and x > ly[-1])))
 out('ROW 13, the last columns, box x: alone/lay/outline px: left %s; right %s' % (' '.join('%d:%d/%d/%d' % (x, col[x]['alone'], col[x]['lay'], col[x]['outline']) for x in range(124, 138)), ' '.join('%d:%d/%d/%d' % (x, col[x]['alone'], col[x]['lay'], col[x]['outline']) for x in range(258, 272))))
 out('H3 forecast: the head covers my piece over the row by a mean of 1 px or more in each of the three bands of row 5: left %.1f, right %.1f, middle %.1f: %s' % (m(L22, 'over'), m(R22, 'over'), m(third, 'over'), 'HELD' if min(m(L22, 'over'), m(R22, 'over'), m(third, 'over')) >= 1 else 'MISSED'))
+# added after the first run (words 2 pushed first): where the two edges of the drawn row stand, by band, in screen y (down is more)
+def edges(nm, S, C):
+    t, bt, tc, bc = m(S, 'top'), m(S, 'bot'), m(C, 'top'), m(C, 'bot')
+    out('%s: the lip\'s edge (the lay\'s first px of my piece) at y %.1f, my piece\'s lower edge at y %.1f; the middle: %.1f and %.1f. The band is %.1f px shorter than the middle by the lay: %.1f px by the lip\'s edge standing lower, %.1f px by my lower edge standing higher. My piece alone: its own top at y %.1f (middle %.1f)' % (
+        nm, t, bt, tc, bc, (bc - tc) - (bt - t), t - tc, bc - bt, m(S, 'atop'), m(C, 'atop')))
+for nm, S, C in (('EDGES, row 5 left end band', L22, third), ('EDGES, row 5 right end band', R22, third), ('EDGES, row 9 outermost 11 left', L11, third), ('EDGES, row 9 outermost 11 right', R11, third), ('EDGES, row 12 left tenth', L13, M13), ('EDGES, row 12 right tenth', R13, M13)): edges(nm, S, C)
+out('H5 forecast: at each end band of row 5 my lower edge carries more than half of the band\'s shortfall against the middle')
 done()

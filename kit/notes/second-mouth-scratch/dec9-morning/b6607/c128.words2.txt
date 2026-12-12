@@ -1,0 +1,5 @@
+c128 words 2, the second mouth's builder, B6607 (3)(b). Written at 5:15:48 PM MT Dec 11 (clock read). Pushed before the second run.
+The first run's print is kept as c128.v1.out. H1, H2, H3 HELD; H4 MISSED (the head cuts 0 columns at either end of my row).
+ADDED after the first run: by band, the screen y of the lip's edge (the lay's first px of my piece) and of my piece's lower edge, so the band's shortfall against the middle is parted in px: by the lip's edge, by my lower edge.
+H5. At each end band of row 5 my lower edge carries more than half of the band's shortfall against the middle.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. Not counted anew.
