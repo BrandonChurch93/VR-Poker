@@ -1,0 +1,237 @@
+the print: seconds 62; cells 4; error None; notes 0; the wrap {"wrapped": 145, "shadowCamerasFound": {"world.light.lamp": true, "world.light.man-top-sal": true, "world.light.man-top-vince": true, "world.light.man-top-donnie": true}}; made to cast {"meshes": 9, "frame": {"index": 46, "tick": 92}}; heads alone {"mode": "heads", "frame": {"index": 46, "tick": 92}}; same {"still2AsStill1": false, "stillHeadsAloneAsStill2": false, "stillBackAsStill1": true}
+==== 1 as it stands: sha256 9da0ca59754e210a
+   draws 66, triangles 161,008; in the shadow passes {"draws": 6, "triangles": 26450, "notOfTriangles": 0}; outside {"draws": 60, "triangles": 134558}; draws of the scene 2; held {"geometries": 72, "textures": 122, "programs": 60}
+   shadow passes: [{"lightsGiven": 1, "names": ["world.light.lamp"], "draws": 6, "triangles": 26450}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]
+   rows made before the still (not counted): 0; the wrap's mode None; cuts by the wrap 0
+   MAP lamp: draws 6, triangles 26,450; meshes asked 6
+      DRAWN: donnie.built | donnie_body: asks 1, draws 1, triangles 1,398
+      DRAWN: sal.built | sal_jacket: asks 1, draws 1, triangles 1,656
+      DRAWN: the game>left_hand_rig | left_hand: asks 1, draws 1, triangles 4,654
+      DRAWN: the game>right_hand_rig | right_hand: asks 1, draws 1, triangles 4,656
+      DRAWN: the game>the game | table.caster: asks 1, draws 1, triangles 12,586
+      DRAWN: vince.built | vince_body: asks 1, draws 1, triangles 1,500
+   the wrap's sum over the maps: draws 6, triangles 26,450; the counter's shadow passes: draws 6, triangles 26,450; the same: True
+   meshes that cast after this still: 19
+      donnie.built|donnie_body: {"triangles": 8362, "range": [0, 20892], "culled": false, "skinned": true, "instances": null, "visible": true}
+      sal.built|cigar: {"triangles": 520, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar_3: {"triangles": 224, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|sal_jacket: {"triangles": 3071, "range": [0, 4245], "culled": false, "skinned": true, "instances": null, "visible": true}
+      table|every beer_bottle: {"triangles": 364, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every bill: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every camera: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every cigar: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecracker: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecrackers: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every house_card: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 1, "visible": false}
+      table|every peanut: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every print: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarter: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarters: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      the game>left_hand_rig|left_hand: {"triangles": 14774, "range": [0, 30360], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>right_hand_rig|right_hand: {"triangles": 14300, "range": [0, 28932], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>the game|table.caster: {"triangles": 32930, "range": [98793, 0], "culled": false, "skinned": false, "instances": null, "visible": true}
+      vince.built|vince_body: {"triangles": 6456, "range": [0, 14868], "culled": false, "skinned": true, "instances": null, "visible": true}
+==== 2 the shadow: sha256 88500a4f796997e1
+   draws 81, triangles 216,314; in the shadow passes {"draws": 21, "triangles": 81756, "notOfTriangles": 0}; outside {"draws": 60, "triangles": 134558}; draws of the scene 2; held {"geometries": 74, "textures": 128, "programs": 116}
+   shadow passes: [{"lightsGiven": 4, "names": ["world.light.man-top-sal", "world.light.man-top-vince", "world.light.man-top-donnie", "world.light.lamp"], "draws": 21, "triangles": 81756}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]
+   rows made before the still (not counted): 38; the wrap's mode None; cuts by the wrap 0
+   MAP lamp: draws 7, triangles 38,159; meshes asked 7
+      DRAWN: donnie.built | donnie_body: asks 1, draws 1, triangles 1,398
+      DRAWN: sal.built | head: asks 1, draws 1, triangles 11,709
+      DRAWN: sal.built | sal_jacket: asks 1, draws 1, triangles 1,656
+      DRAWN: the game>left_hand_rig | left_hand: asks 1, draws 1, triangles 4,654
+      DRAWN: the game>right_hand_rig | right_hand: asks 1, draws 1, triangles 4,656
+      DRAWN: the game>the game | table.caster: asks 1, draws 1, triangles 12,586
+      DRAWN: vince.built | vince_body: asks 1, draws 1, triangles 1,500
+   MAP man-top-donnie: draws 4, triangles 13,670; meshes asked 10
+      DRAWN: donnie.built | donnie_body: asks 1, draws 1, triangles 1,398
+      DRAWN: donnie.built | eyeball_L: asks 1, draws 1, triangles 216
+      DRAWN: donnie.built | eyeball_R: asks 1, draws 1, triangles 216
+      DRAWN: donnie.built | head: asks 1, draws 1, triangles 11,840
+      asked, not drawn: sal.built | head: asks 1, draws 0, triangles 0
+      asked, not drawn: sal.built | sal_jacket: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0
+      asked, not drawn: vince.built | vince_body: asks 1, draws 0, triangles 0
+   MAP man-top-sal: draws 6, triangles 14,965; meshes asked 11
+      asked, not drawn: donnie.built | donnie_body: asks 1, draws 0, triangles 0
+      DRAWN: sal.built | cigar: asks 1, draws 1, triangles 520
+      DRAWN: sal.built | cigar_3: asks 1, draws 1, triangles 224
+      DRAWN: sal.built | eyeball_L: asks 1, draws 1, triangles 428
+      DRAWN: sal.built | eyeball_R: asks 1, draws 1, triangles 428
+      DRAWN: sal.built | head: asks 1, draws 1, triangles 11,709
+      DRAWN: sal.built | sal_jacket: asks 1, draws 1, triangles 1,656
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0
+      asked, not drawn: vince.built | vince_body: asks 1, draws 0, triangles 0
+   MAP man-top-vince: draws 4, triangles 14,962; meshes asked 10
+      asked, not drawn: donnie.built | donnie_body: asks 1, draws 0, triangles 0
+      asked, not drawn: sal.built | head: asks 1, draws 0, triangles 0
+      asked, not drawn: sal.built | sal_jacket: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0
+      DRAWN: vince.built | eyeball_L: asks 1, draws 1, triangles 408
+      DRAWN: vince.built | eyeball_R: asks 1, draws 1, triangles 408
+      DRAWN: vince.built | head: asks 1, draws 1, triangles 12,646
+      DRAWN: vince.built | vince_body: asks 1, draws 1, triangles 1,500
+   the wrap's sum over the maps: draws 21, triangles 81,756; the counter's shadow passes: draws 21, triangles 81,756; the same: True
+   meshes that cast after this still: 28
+      donnie.built|donnie_body: {"triangles": 8362, "range": [0, 20892], "culled": false, "skinned": true, "instances": null, "visible": true}
+      donnie.built|eyeball_L: {"triangles": 216, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      donnie.built|eyeball_R: {"triangles": 216, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      donnie.built|head: {"triangles": 11840, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar: {"triangles": 520, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar_3: {"triangles": 224, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|eyeball_L: {"triangles": 428, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|eyeball_R: {"triangles": 428, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|head: {"triangles": 11709, "range": [0, "all"], "culled": false, "skinned": false, "instances": null, "visible": true}
+      sal.built|sal_jacket: {"triangles": 3071, "range": [0, 4245], "culled": false, "skinned": true, "instances": null, "visible": true}
+      table|every beer_bottle: {"triangles": 364, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every bill: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every camera: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every cigar: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecracker: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecrackers: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every house_card: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 1, "visible": false}
+      table|every peanut: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every print: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarter: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarters: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      the game>left_hand_rig|left_hand: {"triangles": 14774, "range": [0, 30360], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>right_hand_rig|right_hand: {"triangles": 14300, "range": [0, 28932], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>the game|table.caster: {"triangles": 32930, "range": [98793, 0], "culled": false, "skinned": false, "instances": null, "visible": true}
+      vince.built|eyeball_L: {"triangles": 408, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|eyeball_R: {"triangles": 408, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|head: {"triangles": 12646, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|vince_body: {"triangles": 6456, "range": [0, 14868], "culled": false, "skinned": true, "instances": null, "visible": true}
+==== 3 heads alone: sha256 b80c8d88e3194ace
+   draws 75, triangles 199,307; in the shadow passes {"draws": 15, "triangles": 64749, "notOfTriangles": 0}; outside {"draws": 60, "triangles": 134558}; draws of the scene 2; held {"geometries": 74, "textures": 128, "programs": 116}
+   shadow passes: [{"lightsGiven": 4, "names": ["world.light.man-top-sal", "world.light.man-top-vince", "world.light.man-top-donnie", "world.light.lamp"], "draws": 15, "triangles": 64749}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]
+   rows made before the still (not counted): 38; the wrap's mode heads; cuts by the wrap 21
+   MAP lamp: draws 6, triangles 26,450; meshes asked 7
+      DRAWN: donnie.built | donnie_body: asks 1, draws 1, triangles 1,398
+      asked, not drawn: sal.built | head: asks 1, draws 0, triangles 0, cut by the wrap 1
+      DRAWN: sal.built | sal_jacket: asks 1, draws 1, triangles 1,656
+      DRAWN: the game>left_hand_rig | left_hand: asks 1, draws 1, triangles 4,654
+      DRAWN: the game>right_hand_rig | right_hand: asks 1, draws 1, triangles 4,656
+      DRAWN: the game>the game | table.caster: asks 1, draws 1, triangles 12,586
+      DRAWN: vince.built | vince_body: asks 1, draws 1, triangles 1,500
+   MAP man-top-donnie: draws 3, triangles 12,272; meshes asked 10
+      asked, not drawn: donnie.built | donnie_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+      DRAWN: donnie.built | eyeball_L: asks 1, draws 1, triangles 216
+      DRAWN: donnie.built | eyeball_R: asks 1, draws 1, triangles 216
+      DRAWN: donnie.built | head: asks 1, draws 1, triangles 11,840
+      asked, not drawn: sal.built | head: asks 1, draws 0, triangles 0
+      asked, not drawn: sal.built | sal_jacket: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: vince.built | vince_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+   MAP man-top-sal: draws 3, triangles 12,565; meshes asked 11
+      asked, not drawn: donnie.built | donnie_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: sal.built | cigar: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: sal.built | cigar_3: asks 1, draws 0, triangles 0, cut by the wrap 1
+      DRAWN: sal.built | eyeball_L: asks 1, draws 1, triangles 428
+      DRAWN: sal.built | eyeball_R: asks 1, draws 1, triangles 428
+      DRAWN: sal.built | head: asks 1, draws 1, triangles 11,709
+      asked, not drawn: sal.built | sal_jacket: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: vince.built | vince_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+   MAP man-top-vince: draws 3, triangles 13,462; meshes asked 10
+      asked, not drawn: donnie.built | donnie_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: sal.built | head: asks 1, draws 0, triangles 0
+      asked, not drawn: sal.built | sal_jacket: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>left_hand_rig | left_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>right_hand_rig | right_hand: asks 1, draws 0, triangles 0, cut by the wrap 1
+      asked, not drawn: the game>the game | table.caster: asks 1, draws 0, triangles 0, cut by the wrap 1
+      DRAWN: vince.built | eyeball_L: asks 1, draws 1, triangles 408
+      DRAWN: vince.built | eyeball_R: asks 1, draws 1, triangles 408
+      DRAWN: vince.built | head: asks 1, draws 1, triangles 12,646
+      asked, not drawn: vince.built | vince_body: asks 1, draws 0, triangles 0, cut by the wrap 1
+   the wrap's sum over the maps: draws 15, triangles 64,749; the counter's shadow passes: draws 15, triangles 64,749; the same: True
+   meshes that cast after this still: 28
+      donnie.built|donnie_body: {"triangles": 8362, "range": [0, 20892], "culled": false, "skinned": true, "instances": null, "visible": true}
+      donnie.built|eyeball_L: {"triangles": 216, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      donnie.built|eyeball_R: {"triangles": 216, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      donnie.built|head: {"triangles": 11840, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar: {"triangles": 520, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar_3: {"triangles": 224, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|eyeball_L: {"triangles": 428, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|eyeball_R: {"triangles": 428, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|head: {"triangles": 11709, "range": [0, "all"], "culled": false, "skinned": false, "instances": null, "visible": true}
+      sal.built|sal_jacket: {"triangles": 3071, "range": [0, 4245], "culled": false, "skinned": true, "instances": null, "visible": true}
+      table|every beer_bottle: {"triangles": 364, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every bill: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every camera: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every cigar: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecracker: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecrackers: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every house_card: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 1, "visible": false}
+      table|every peanut: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every print: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarter: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarters: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      the game>left_hand_rig|left_hand: {"triangles": 14774, "range": [0, 30360], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>right_hand_rig|right_hand: {"triangles": 14300, "range": [0, 28932], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>the game|table.caster: {"triangles": 32930, "range": [98793, 0], "culled": false, "skinned": false, "instances": null, "visible": true}
+      vince.built|eyeball_L: {"triangles": 408, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|eyeball_R: {"triangles": 408, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|head: {"triangles": 12646, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      vince.built|vince_body: {"triangles": 6456, "range": [0, 14868], "culled": false, "skinned": true, "instances": null, "visible": true}
+==== 4 back: sha256 9da0ca59754e210a
+   draws 66, triangles 161,008; in the shadow passes {"draws": 6, "triangles": 26450, "notOfTriangles": 0}; outside {"draws": 60, "triangles": 134558}; draws of the scene 2; held {"geometries": 74, "textures": 128, "programs": 116}
+   shadow passes: [{"lightsGiven": 1, "names": ["world.light.lamp"], "draws": 6, "triangles": 26450}, {"lightsGiven": 0, "names": [], "draws": 0, "triangles": 0}]
+   rows made before the still (not counted): 6; the wrap's mode None; cuts by the wrap 0
+   MAP lamp: draws 6, triangles 26,450; meshes asked 6
+      DRAWN: donnie.built | donnie_body: asks 1, draws 1, triangles 1,398
+      DRAWN: sal.built | sal_jacket: asks 1, draws 1, triangles 1,656
+      DRAWN: the game>left_hand_rig | left_hand: asks 1, draws 1, triangles 4,654
+      DRAWN: the game>right_hand_rig | right_hand: asks 1, draws 1, triangles 4,656
+      DRAWN: the game>the game | table.caster: asks 1, draws 1, triangles 12,586
+      DRAWN: vince.built | vince_body: asks 1, draws 1, triangles 1,500
+   the wrap's sum over the maps: draws 6, triangles 26,450; the counter's shadow passes: draws 6, triangles 26,450; the same: True
+   meshes that cast after this still: 19
+      donnie.built|donnie_body: {"triangles": 8362, "range": [0, 20892], "culled": false, "skinned": true, "instances": null, "visible": true}
+      sal.built|cigar: {"triangles": 520, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|cigar_3: {"triangles": 224, "range": [0, "all"], "culled": true, "skinned": false, "instances": null, "visible": true}
+      sal.built|sal_jacket: {"triangles": 3071, "range": [0, 4245], "culled": false, "skinned": true, "instances": null, "visible": true}
+      table|every beer_bottle: {"triangles": 364, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every bill: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every camera: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every cigar: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecracker: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every firecrackers: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every house_card: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 1, "visible": false}
+      table|every peanut: {"triangles": 100, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every print: {"triangles": 12, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarter: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      table|every quarters: {"triangles": 80, "range": [0, "all"], "culled": false, "skinned": false, "instances": 0, "visible": false}
+      the game>left_hand_rig|left_hand: {"triangles": 14774, "range": [0, 30360], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>right_hand_rig|right_hand: {"triangles": 14300, "range": [0, 28932], "culled": false, "skinned": true, "instances": null, "visible": true}
+      the game>the game|table.caster: {"triangles": 32930, "range": [98793, 0], "culled": false, "skinned": false, "instances": null, "visible": true}
+      vince.built|vince_body: {"triangles": 6456, "range": [0, 14868], "culled": false, "skinned": true, "instances": null, "visible": true}
+==== THE ROWS OF THE FORECAST
+(H3) HELD | forecast: OFF 66 and 161,008; ON 81 and 216,314; BACK as OFF | came: OFF 66 and 161,008; ON 81 and 216,314; BACK 66 and 161,008
+(H4) HELD | forecast: stills of OFF, ON, BACK: 9da0ca59754e210a, 88500a4f796997e1, 9da0ca59754e210a | came: ['9da0ca59754e210a', '88500a4f796997e1', 'b80c8d88e3194ace', '9da0ca59754e210a']
+   ON, split: {"lamp heads": [1, 11709], "lamp others": [6, 26450], "tops heads": [9, 38299], "tops others": [5, 5298], "another": [0, 0]}
+(H5) FELL | forecast: at ON the 9 each in its OWN top map, none in the lamp's | came: top maps: heads and eyeballs [9, 38299]; the lamp's map: heads and eyeballs [1, 11709]
+(H6) FELL | forecast: past the 9 at ON: the table's "every" shapes, 2 a map and 5,669 a map | came: {"man-top-donnie": [["donnie.built", "donnie_body", 1, 1398]], "man-top-sal": [["sal.built", "cigar", 1, 520], ["sal.built", "cigar_3", 1, 224], ["sal.built", "sal_jacket", 1, 1656]], "man-top-vince": [["vince.built", "vince_body", 1, 1500]]}
+   HEADS ALONE, split: {"lamp heads": [0, 0], "lamp others": [6, 26450], "tops heads": [9, 38299], "tops others": [0, 0], "another": [0, 0]}
+(H7) HELD | forecast: HEADS ALONE less OFF +9 and +38,299, all in the top maps; the lamp's map 6 and 26,450; the whole 75 and 199,307 (high +15 and +55,306) | came: +9 and +38,299; the whole 75 and 199,307; the lamp's map 6 and 26,450; top maps heads [9, 38299], others [0, 0]; outside the passes {"draws": 60, "triangles": 134558}
+(H9) HELD | forecast: the lamp's map at OFF: 6 draws, no head and no eyeball | came: [["donnie.built", "donnie_body", 1, 1398], ["sal.built", "sal_jacket", 1, 1656], ["the game>left_hand_rig", "left_hand", 1, 4654], ["the game>right_hand_rig", "right_hand", 1, 4656], ["the game>the game", "table.caster", 1, 12586], ["vince.built", "vince_body", 1, 1500]]
+(H10) HELD | forecast: the wrap's sum equals the counter's shadow passes in each draw | came: {"1": [[6, 26450], {"draws": 6, "triangles": 26450, "notOfTriangles": 0}], "2": [[21, 81756], {"draws": 21, "triangles": 81756, "notOfTriangles": 0}], "3": [[15, 64749], {"draws": 15, "triangles": 64749, "notOfTriangles": 0}], "4": [[6, 26450], {"draws": 6, "triangles": 26450, "notOfTriangles": 0}]}
+==== THE 34 px (columns 544 to 549, rows 548 to 552 in full; and (549, 547), (544 to 546, 553)); Lum by Rec. 709 on the still's own bytes
+   kept: b7419 as it stands (my paper: 49.2): sha256 9da0ca59754e210a; px 34; Lum 49.17; under 32: 0 of 34
+   kept: b7419 the shadow (my paper: 29.6): sha256 88500a4f796997e1; px 34; Lum 29.63; under 32: 31 of 34
+   1 OFF: sha256 9da0ca59754e210a; px 34; Lum 49.17; under 32: 0 of 34
+   2 ON: sha256 88500a4f796997e1; px 34; Lum 29.63; under 32: 31 of 34
+   3 HEADS ALONE: sha256 b80c8d88e3194ace; px 34; Lum 29.63; under 32: 31 of 34
+   4 BACK: sha256 9da0ca59754e210a; px 34; Lum 49.17; under 32: 0 of 34
+(H8) HELD | forecast: the 34 px at HEADS ALONE: Lum 29.6 (26 to 46); the still as ON to the byte at trust 4 in 10 | came: Lum 29.63; as ON to the byte: False
+   HEADS ALONE against ON over the whole still: px that differ 949 of 1166400; greatest difference 20; they lie in columns 375 to 1011, rows 675 to 888; of the 34 px, differing 0
+(H1), (H2) stand in the chain's print (seconds, exit, shell left, root, memory), not here.

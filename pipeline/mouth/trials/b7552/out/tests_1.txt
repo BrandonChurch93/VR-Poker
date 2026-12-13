@@ -1,0 +1,385 @@
+1:07:29 AM root 1934 MB
+tests on the pair: 874 files; named m to w: 616; of those that hold drawCalls, triangles, draws or budgets: 195
+tests/men.breathact.test.ts:5 tests/men.breathcorners.test.ts:1 tests/men.clips.test.ts:1 tests/men.collarband.test.ts:13 tests/men.emptyhold.test.ts:1 tests/men.facereads.test.ts:15 tests/men.headdrawn.test.ts:8 tests/men.headturn.test.ts:1 tests/men.idle.test.ts:2 tests/men.laughbeats-draw.test.ts:5 tests/men.laughbuild.test.ts:10 tests/men.laughsaid.test.ts:1 tests/men.limit.test.ts:1 tests/men.lipsplace.test.ts:1 tests/men.lookhold.test.ts:1 tests/men.lookstand.test.ts:1 tests/men.moneyfar.test.ts:1 tests/men.moneyhand.test.ts:1 tests/men.neckseen.test.ts:23 tests/men.pacebefore.test.ts:2 tests/men.pacedmix.test.ts:3 tests/men.pacejoin.test.ts:1 tests/men.pacestep.test.ts:2 tests/men.reach-aftertopup.test.ts:4 tests/men.reach.test.ts:1 tests/men.reachjoins.test.ts:2 tests/men.reachlook.test.ts:1 tests/men.rowseconds.test.ts:16 tests/men.seconds.test.ts:3 tests/men.secondturn.test.ts:2 tests/men.sipcuts.test.ts:5 tests/men.sipfan.test.ts:1 tests/men.siprelease.test.ts:4 tests/men.startcost.test.ts:9 tests/men.test.ts:3 tests/men.walk.test.ts:9 tests/men.wayin.test.ts:3 tests/men.wrists60.test.ts:1 tests/page.b3131-idlewire.test.ts:3 tests/page.b3198-portraits.test.ts:3 tests/page.b3635-reload.pictures.txt:17 tests/page.b3635-reload.test.ts:1 tests/page.b4130-brandshown.test.ts:1 tests/page.b4797-uploads.test.ts:13 tests/page.b5071-heldframe.test.ts:17 tests/page.contextlost.test.ts:1 tests/page.opaquesort.test.ts:20 tests/page.prebake.test.ts:1 tests/page.seatpress.test.ts:1 tests/page.settier.test.ts:4 tests/page.test.ts:9 tests/room.audio-and-perf.test.ts:10 tests/room.audit.test.ts:5 tests/room.board-zero.test.ts:1 tests/room.build.test.ts:1 tests/room.light.test.ts:1 tests/room.pbr-and-budget.test.ts:29 tests/room.shapes.test.ts:11 tests/room.surfaces.test.ts:4 tests/room.test.ts:1 tests/room.views.test.ts:1 tests/scene.donnie.body.test.ts:4 tests/scene.donnie.loading.test.ts:1 tests/scene.donnie.mouth-inside.test.ts:1 tests/scene.donnie.mouth-neck.test.ts:4 tests/scene.donnie.mouth-reach.test.ts:2 tests/scene.donnie.mouth-rim.test.ts:1 tests/scene.donnie.mouth-rows.test.ts:2 tests/scene.donnie.mouth-tone.test.ts:3 tests/scene.donnie.mouth-tongue-width.test.ts:1 tests/scene.men.heads.test.ts:8 tests/scene.men.holds.test.ts:4 tests/scene.sal.b707-sip-look.test.ts:5 tests/scene.sal.befores-knocks.test.ts:1 tests/scene.sal.body-wholestep.test.ts:11 tests/scene.sal.cigar-drawn.test.ts:2 tests/scene.sal.collar-fold-dark.browser.test.ts:2 tests/scene.sal.collar-yield-edges.test.ts:1 tests/scene.sal.collar.test.ts:4 tests/scene.sal.draw-cost.test.ts:20 tests/scene.sal.handsteps.test.ts:1 tests/scene.sal.head-serve.test.ts:1 tests/scene.sal.head-slice.test.ts:6 tests/scene.sal.head-takeoff-calledoff.test.ts:1 tests/scene.sal.head-takeoff.test.ts:1 tests/scene.sal.idle-sipcut.test.ts:1 tests/scene.sal.idle-start.test.ts:3 tests/scene.sal.loading.test.ts:1 tests/scene.sal.mouth-drawn.test.ts:1 tests/scene.sal.pbr-and-budget.test.ts:29 tests/scene.sal.pitch30-clearance.test.ts:7 tests/scene.sal.plainchange.test.ts:1 tests/scene.sal.rough-cull.test.ts:4 tests/scene.sal.serve-step.test.ts:1 tests/scene.sal.slice-keys.test.ts:1 tests/scene.sal.steptalk.test.ts:1 tests/scene.sal.takeoff-fingers.test.ts:1 tests/scene.sal.takeoff-onehold.test.ts:1 tests/scene.sal.takeoff-slide.test.ts:1 tests/scene.sal.walkhome-cutters.test.ts:5 tests/scene.sal.walkhome-seeds.test.ts:5 tests/scene.sal.walkhome-table.test.ts:3 tests/scene.sal.walkhome.test.ts:2 tests/scene.vince.body.test.ts:7 tests/scene.vince.loading.test.ts:1 tests/sheet.test.ts:1 tests/shop.canvas.browser.test.ts:1 tests/shop.card-layout.test.ts:2 tests/shop.card-rest.test.ts:1 tests/shop.cardhands.test.ts:1 tests/shop.dartsapart.browser.test.ts:2 tests/shop.disposal.test.ts:4 tests/shop.draw3d.test.ts:7 tests/shop.economy-stress.test.ts:2 tests/shop.edge-cases.test.ts:7 tests/shop.flags.test.ts:1 tests/shop.flaredraws.browser.test.ts:22 tests/shop.flareglow.browser.test.ts:1 tests/shop.flarewall.browser.test.ts:5 tests/shop.flow3d.test.ts:1 tests/shop.fuzz.test.ts:1 tests/shop.inkrows.py:1 tests/shop.interaction3d.test.ts:11 tests/shop.leveledge.browser.test.ts:1 tests/shop.navigation.test.ts:2 tests/shop.notes/trial.4.238014060.patch.txt:1 tests/shop.onecopy.test.ts:5 tests/shop.oneshadow.test.ts:14 tests/shop.onestill.test.ts:37 tests/shop.pbr-and-budget.test.ts:50 tests/shop.perf-and-churn.test.ts:19 tests/shop.print.test.ts:4 tests/shop.props-integration.test.ts:13 tests/shop.props3d.audit.test.ts:28 tests/shop.roughthing.test.ts:18 tests/shop.take.test.ts:2 tests/shop.things-helper.ts:4 tests/shop.things3d.test.ts:16 tests/shop.tier-switch.test.ts:5 tests/shop.type.test.ts:1 tests/shop.vr-and-culling.test.ts:1 tests/shop.vr-and-perf.test.ts:5 tests/sound.music.test.ts:3 tests/table.audit.test.ts:14 tests/table.beer.test.ts:5 tests/table.built.test.ts:4 tests/table.cards.test.ts:1 tests/table.carryfan.test.ts:1 tests/table.carryglass.test.ts:1 tests/table.dealjoin.test.ts:2 tests/table.draw.test.ts:5 tests/table.fansteps.test.ts:2 tests/table.far.browser.test.ts:27 tests/table.far.test.ts:33 tests/table.helpers.ts:1 tests/table.homeglass.test.ts:2 tests/table.layout.test.ts:3 tests/table.level.test.ts:4 tests/table.levelwhiskey.test.ts:2 tests/table.loosesteps.test.ts:1 tests/table.onedraw.test.ts:33 tests/table.pack.top-maps.test.ts:12 tests/table.pbr-and-budget.test.ts:46 tests/table.perf-and-culling.test.ts:9 tests/table.pictures.test.ts:1 tests/table.rankingput.test.ts:2 tests/table.resilience.test.ts:4 tests/table.restcast.test.ts:40 tests/table.serve.promises.test.ts:1 tests/table.shopdraws.test.ts:7 tests/table.stackband.test.ts:4 tests/table.turnshort.test.ts:2 tests/table.wholehand.browser.test.ts:20 tests/talk-parts.test.ts:3 tests/talk.needs.test.ts:1 tests/tools.browser.test.ts:4 tests/tools.emulator.test.ts:1 tests/tools.files.test.ts:8 tests/tools.media.test.ts:1 tests/tools.page.test.ts:5 tests/tools.sampler.test.ts:1 tests/tools.words.test.ts:7 tests/ui.lettering.test.ts:4 tests/ui.plate-edges.test.ts:1 tests/ui.portraits.test.ts:1 tests/ui.watch-seat.test.ts:3 tests/ui.words.roughbudget.test.ts:24 tests/ui.words3d.test.ts:2 tests/world.bench.test.ts:1 tests/world.sal.bodymask.helpers.ts:7 tests/world.sal.bodymask.test.ts:1 tests/world.sal.bodymask.whole.test.ts:1 tests/world.sal.browband.test.ts:1 tests/world.sal.eyewhite.test.ts:1 tests/world.vince.mouth-switch.test.ts:1 
+==== A. lines that hold drawCalls, draw calls, draws or triangles AND a test's word or budgets.: 292
+tests/men.clips.test.ts:75:            expect(book.CLIP_STEPS[joined.name], `${man} "${s.action}" at tick ${t}${lateTicks > 0 ? `, its clip joined ${lateTicks} ticks late,` : ""} draws ${joined.name}`).toBe(steps);
+tests/men.collarband.test.ts:347:    expect(triangles).toBeLessThanOrEqual(most);
+tests/men.facereads.test.ts:205:      expect(x.draws).toBeGreaterThan(2000);
+tests/men.facereads.test.ts:206:      expect(`${(x.paced / x.draws).toFixed(2)} against ${(x.free / x.draws).toFixed(2)}`).toBe(was);
+tests/men.facereads.test.ts:210:      expect(x.draws).toBeGreaterThan(2000);
+tests/men.facereads.test.ts:211:      expect(`${x.over} of ${x.draws} drawings read the whole face more often with the pace`).toBe(`0 of ${x.draws} drawings read the whole face more often with the pace`);
+tests/men.laughbuild.test.ts:202:        expect(x[who].draws, `${who}: draws`).toBeGreaterThan(40);
+tests/men.neckseen.test.ts:512:            `least gap ${r.gap.leastMm.toFixed(1)} mm${r.gap.leastMm >= GAP_REACH_M * 1000 ? " or more" : ""}${r.gap.by ? ` (by draw: ${r.gap.by}${r.gap.at ? `; the nearest triangle of the body that does not cut the set has its middle at (${r.gap.at}) m of the chest's 
+tests/men.neckseen.test.ts:525:        expect(r.cross.jawTris, `${name}: triangles of the jaw's set`).toBeGreaterThan(100);
+tests/men.neckseen.test.ts:530:        expect(r.headTris, `${name}: the head's triangles`).toBeGreaterThan(500);
+tests/men.neckseen.test.ts:531:        expect(r.bodyTris, `${name}: the body's triangles`).toBeGreaterThan(5000);
+tests/men.rowseconds.test.ts:62:    expect(rowSeconds("sal", "dealer draws", 0, [2], "Sal")).toBe(1.9);
+tests/men.rowseconds.test.ts:119:    expect(rowSeconds("sal", "dealer draws", 0, [0], "Sal", { deckUp: true, drawnPlaces: ["Donnie", "You"], lastInRound: true })).toBeCloseTo(1.401, 6);
+tests/men.rowseconds.test.ts:125:    expect(rowSeconds("sal", "dealer draws", 0, [0], "Sal", { deckUp: false, drawnPlaces: [], lastInRound: true })).toBeNull();
+tests/men.startcost.test.ts:154:      expect(r.draws).toBeGreaterThan(2000);
+tests/men.startcost.test.ts:155:      expect(`${r.over} of ${r.draws} drawings write his bones more than ${MORE_MOST} time more`).toBe(`0 of ${r.draws} drawings write his bones more than ${MORE_MOST} time more`);
+tests/men.test.ts:472:    for (const action of ["ask for cards", "deal the draw", "dealer draws"]) expect(actionOf(action).seconds(["Donnie", config.game.maxSwap])).toBeLessThanOrEqual(low(paceSeconds.manDraw));
+tests/men.walk.test.ts:111:    expect(r.Donnie.draws).toBe(Math.floor(LAST_TICK / EVERY));
+tests/page.b5071-heldframe.test.ts:185:    expect(whole.draws).toBeGreaterThan(0);
+tests/page.b5071-heldframe.test.ts:197:    expect(whole.draws).toBeGreaterThan(0);
+tests/page.opaquesort.test.ts:252:        expect(besideDraws, `${tier}: companion page must have drawn beside the 3 fresh pages`).toBeGreaterThan(0);
+tests/page.opaquesort.test.ts:372:            expect(s.draws, `${tier} ${v}: draws must not rise`).toBeLessThanOrEqual(u.draws);
+tests/page.opaquesort.test.ts:373:            expect(s.triangles, `${tier} ${v}: triangles must not rise`).toBeLessThanOrEqual(u.triangles);
+tests/room.audio-and-perf.test.ts:512:      expect(baseline.drawCalls, `${tier}: baseline drawCalls > 0`).toBeGreaterThan(0);
+tests/room.audio-and-perf.test.ts:514:      expect(baseline.drawCalls, `${tier}: drawCalls bounded`).toBeLessThanOrEqual(tier === "rough" ? 120 : 180);
+tests/room.audio-and-perf.test.ts:545:          expect(snap.drawCalls, `${tier} tick ${t}: constant drawCalls`).toBe(baseline.drawCalls);
+tests/room.audio-and-perf.test.ts:574:    expect(blockBase.drawCalls).toBeGreaterThan(0);
+tests/room.audio-and-perf.test.ts:575:    expect(blockBase.drawCalls).toBeLessThanOrEqual(120);
+tests/room.audio-and-perf.test.ts:587:        expect(snap.drawCalls, `blockout tick ${t}: constant drawCalls`).toBe(blockBase.drawCalls);
+tests/room.audit.test.ts:469:      expect(snap2.drawCalls, `${tier} deterministic draw calls`).toBe(snap1.drawCalls);
+tests/room.audit.test.ts:473:        expect(snap1.drawCalls).toBeLessThanOrEqual(PROPOSED_SHARE.drawCalls + 4);
+tests/room.audit.test.ts:508:      expect(b2.drawCalls, `blockout ${tier} draw calls`).toBe(b1.drawCalls);
+tests/room.pbr-and-budget.test.ts:401:        expect(tris, `${tier} ${mesh.name} positive triangles`).toBeGreaterThan(0);
+tests/room.pbr-and-budget.test.ts:423:    expect(stats.rough.glbDrawn).toBeLessThanOrEqual(PROPOSED_SHARE.triangles);
+tests/room.pbr-and-budget.test.ts:424:    expect(stats.rough.triangles).toBeGreaterThan(0);
+tests/room.pbr-and-budget.test.ts:425:    expect(stats.rough.triangles).toBeLessThanOrEqual(50_000);
+tests/room.pbr-and-budget.test.ts:426:    expect(stats.rough.triangles).toBeLessThan(config.budgets.rough.triangles);
+tests/room.pbr-and-budget.test.ts:428:    expect(stats.rough.drawCalls).toBeGreaterThan(0);
+tests/room.pbr-and-budget.test.ts:429:    expect(stats.rough.drawCalls).toBeLessThanOrEqual(PROPOSED_SHARE.drawCalls + 5);
+tests/room.pbr-and-budget.test.ts:430:    expect(stats.rough.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/room.pbr-and-budget.test.ts:434:    expect(stats.rough.triangles).toBeLessThanOrEqual(stats.film.triangles);
+tests/room.pbr-and-budget.test.ts:435:    expect(stats.rough.drawCalls).toBeLessThanOrEqual(stats.film.drawCalls);
+tests/room.pbr-and-budget.test.ts:436:    expect(stats.film.drawCalls).toBeLessThanOrEqual(PROPOSED_SHARE.drawCalls + 5);
+tests/room.pbr-and-budget.test.ts:437:    expect(stats.film.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/room.pbr-and-budget.test.ts:438:    expect(stats.film.triangles).toBeLessThan(500_000);
+tests/room.pbr-and-budget.test.ts:449:      expect(roughTris, `per-mesh rough <= film triangles for ${name}`).toBeLessThanOrEqual(filmTris);
+tests/room.shapes.test.ts:86:        expect(sets[set].triangles[name], `${set} ${name}`).toBeGreaterThan(0);
+tests/room.shapes.test.ts:95:    expect(drawn).toBeLessThanOrEqual(PROPOSED_SHARE.triangles);
+tests/room.shapes.test.ts:96:    expect(PROPOSED_SHARE.triangles).toBeLessThan(config.budgets.rough.triangles);
+tests/room.shapes.test.ts:101:    expect(draws).toBeLessThanOrEqual(PROPOSED_SHARE.drawCalls + 3); // the three sheets that stand in for the smoke are not the room's shapes
+tests/room.shapes.test.ts:102:    expect(PROPOSED_SHARE.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/room.surfaces.test.ts:384:      const expectedMeshes = set === "rough" ? PROPOSED_SHARE.drawCalls + 2 : PROPOSED_SHARE.drawCalls + 4;
+tests/room.surfaces.test.ts:419:    expect(totalRoomMeshCounts[0]).toBe(PROPOSED_SHARE.drawCalls + 2);
+tests/room.surfaces.test.ts:420:    expect(totalRoomMeshCounts[1]).toBe(PROPOSED_SHARE.drawCalls + 4);
+tests/scene.donnie.body.test.ts:101:      expect(glb.json.meshes.length).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.donnie.body.test.ts:154:        expect(totalTris).toBeLessThanOrEqual(40000);
+tests/scene.donnie.body.test.ts:156:        expect(totalTris).toBeLessThanOrEqual(80000);
+tests/scene.men.heads.test.ts:274:        expect(meshes.length, `${man} ${tier}: draws`).toBe(draws);
+tests/scene.men.holds.test.ts:129:    expect(inside, "triangles that stand in the glass").toBeGreaterThan(40);
+tests/scene.sal.collar.test.ts:111:    if (Math.abs(mx) <= 0.045) coveredCenterTris++;
+tests/scene.sal.collar.test.ts:147:      `MEASURED B1656 film collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY=
+tests/scene.sal.collar.test.ts:152:    expect(coveredCenterTris).toBeGreaterThanOrEqual(100);
+tests/scene.sal.collar.test.ts:153:    expect(knotTris).toBeGreaterThanOrEqual(150);
+tests/scene.sal.collar.test.ts:165:    // The knot: the triangles at the knot's place (y >= 0.96, z >= 0.205) whose mean corner colour is the tie's
+tests/scene.sal.collar.test.ts:190:      `MEASURED B1656 rough collar: innerGap=${(gapM * 1000).toFixed(2)} mm (<=10 mm), leftPointY=${minLeftPointY.toFixed(4)}, rightPointY=${minRightPointY.toFixed(4)} (<=${MAX_WING_POINT_Y_M}), coveredCenterTris=${coveredCenterTris}, knotTris=${knotTris}, knotMaxY
+tests/scene.sal.collar.test.ts:195:    expect(coveredCenterTris).toBeGreaterThanOrEqual(40);
+tests/scene.sal.collar.test.ts:196:    expect(knotTris).toBeGreaterThanOrEqual(40);
+tests/scene.sal.draw-cost.test.ts:280:    expect(drawsWith, "draws on which the body's tree is built by itself: with none nothing was counted").toBeGreaterThan(DRAWS_WITH_AT_LEAST);
+tests/scene.sal.draw-cost.test.ts:282:    expect(all / draws, `times a draw the body's tree is built by itself over the night (${all} in ${draws} draws; the most in one draw ${most} at ${mostAt})`).toBeLessThanOrEqual(BY_ITSELF_A_DRAW_AT_MOST);
+tests/scene.sal.pbr-and-budget.test.ts:659:        expect(filmWorn.drawCalls).toBe(filmRaw.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:661:        expect(filmWorn.triangles).toBe(filmRaw.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:664:        expect(roughWorn.drawCalls).toBe(roughRaw.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:666:        expect(roughWorn.triangles).toBe(roughRaw.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:668:        // 2. Rough <= Film on triangles, vertices, and draw calls (and strictly fewer tris/verts)
+tests/scene.sal.pbr-and-budget.test.ts:669:        expect(roughWorn.triangles).toBeLessThan(filmWorn.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:671:        expect(roughWorn.drawCalls).toBeLessThanOrEqual(filmWorn.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:672:        expect(smokeRoughStats.triangles).toBeLessThanOrEqual(smokeFilmStats.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:673:        expect(smokeRoughStats.drawCalls).toBeLessThanOrEqual(smokeFilmStats.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:678:        expect(roughWorn.triangles + smokeRoughStats.triangles).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:679:        expect(roughWorn.drawCalls + smokeRoughStats.drawCalls).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:680:        expect(standInRoughStats.triangles).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:681:        expect(standInRoughStats.drawCalls).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:682:        expect(standInRoughStats.triangles).toBeLessThanOrEqual(standInFilmStats.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:683:        expect(standInRoughStats.drawCalls).toBeLessThanOrEqual(standInFilmStats.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:696:        expect(roughBodyTris, "B373 rough body triangles <= 10,000").toBeLessThanOrEqual(10_000);
+tests/scene.sal.pbr-and-budget.test.ts:712:          `MEASURED Call 262 budget: film(tris=${filmWorn.triangles} verts=${filmWorn.vertices} headVerts=${filmWorn.headVertices}/${config.faces.budgets.film.headPoints} draws=${filmWorn.drawCalls}) rough(tris=${roughWorn.triangles} verts=${roughWorn.verti
+tests/scene.sal.pitch30-clearance.test.ts:362:              const lapelTris = buildTris(bakeWorldVerts(jMesh), jMesh, (_a, _b, _c, _mx, my, mz) => my >= 0.78 && mz >= -0.78);
+tests/scene.sal.pitch30-clearance.test.ts:367:                collarTris = buildTris(bakeWorldVerts(sMesh), sMesh, (_a, _b, _c, _mx, my, mz) => my >= 0.90 && mz >= -0.68);
+tests/scene.sal.pitch30-clearance.test.ts:371:                chestTris = buildTris(bakeWorldVerts(vMesh), vMesh, (_a, _b, _c, _mx, my) => my >= 0.75);
+tests/scene.sal.pitch30-clearance.test.ts:391:                expect(tieTris.length, "the rough tie's triangles by UV against rough.cloth.json's count").toBe(roughCloth().tie.triangles);
+tests/scene.sal.rough-cull.test.ts:13:    expect(res.pokeCount, "0 under-jacket vertices may poke outside post-thinned sal_jacket triangles").toBe(0);
+tests/scene.sal.rough-cull.test.ts:14:    expect(res.totalTris, "total rough triangles must strictly decrease below pre-cull 7,294").toBeLessThan(PRE_CULL_TRIS);
+tests/scene.sal.rough-cull.test.ts:15:    expect(res.mainPlusShadowTris, "main + shadow triangles must stay <= 10,000").toBeLessThanOrEqual(MAX_MAIN_PLUS_SHADOW_TRIS);
+tests/scene.vince.body.test.ts:221:      expect(meshes.length, `${label} draw count`).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.vince.body.test.ts:234:        expect(tris).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/scene.vince.body.test.ts:236:      expect(tris).toBeGreaterThan(1000);
+tests/shop.draw3d.test.ts:199:      expect(drawCalls, `${id} draw call count too high`).toBeLessThanOrEqual(8);
+tests/shop.draw3d.test.ts:200:      expect(totalTris, `${id} triangle count too high`).toBeLessThanOrEqual(3500);
+tests/shop.draw3d.test.ts:232:    expect(totalDrawCalls / catalogIds.length).toBeLessThanOrEqual(5);
+tests/shop.edge-cases.test.ts:400:    expect(drawer.canvasRedrawCount - redrawsBefore).toBe(1);
+tests/shop.edge-cases.test.ts:447:    expect(drawer.canvasRedrawCount).toBe(redrawsBeforeStale);
+tests/shop.edge-cases.test.ts:521:    expect(drawer.canvasRedrawCount - redrawsBeforeBuy).toBe(1);
+tests/shop.flaredraws.browser.test.ts:3:// The rough frame has a cap of 100 draws and the shop a share of 10 of them (config/showcase.json, budgets.rough:
+tests/shop.flaredraws.browser.test.ts:28:const FRAME_CAP = config.budgets.rough.drawCalls;
+tests/shop.flaredraws.browser.test.ts:29:const SHOP_SHARE = config.budgets.rough.shares.shop.draws;
+tests/shop.flaredraws.browser.test.ts:90:      expect(c.shop, `tick ${tick}: the shop's draws`).toBeLessThanOrEqual(SHOP_SHARE);
+tests/shop.flaredraws.browser.test.ts:94:      expect(c.frame, `tick ${tick}: the frame's draws`).toBeLessThanOrEqual(FRAME_CAP);
+tests/shop.flarewall.browser.test.ts:320:    expect(n.bakedSets, `the baked level was set to 0 before every draw of the scene: ${n.bakedSets} sets in ${n.renders} draws`).toBe(n.renders);
+tests/shop.interaction3d.test.ts:422:    expect(countDrawCalls(mountedProp)).toBeLessThanOrEqual(8);
+tests/shop.onecopy.test.ts:162:    expect(root.userData.shopDrawsBought).toBe(true);
+tests/shop.onecopy.test.ts:165:    expect(root.userData.shopDrawsBought).toBeUndefined();
+tests/shop.oneshadow.test.ts:126:    expect((shape.geometry.index as THREE.BufferAttribute).count / 3).toBe(triangles);
+tests/shop.oneshadow.test.ts:128:    expect(shape.userData.triangles).toBe(triangles);
+tests/shop.oneshadow.test.ts:165:      expect(shape.userData.triangles, what).toBeLessThan(all);
+tests/shop.oneshadow.test.ts:171:      expect(shape.userData.triangles, what).toBe(all);
+tests/shop.oneshadow.test.ts:280:    expect(shape.count()).toEqual({ things: 2, corners: 48, triangles: 24 });
+tests/shop.onestill.test.ts:208:    expect(drawsOn).toBe(drawsOff - plainOff.length + 1);
+tests/shop.onestill.test.ts:245:    expect((shape.geometry.index as THREE.BufferAttribute).count / 3).toBe(triangles);
+tests/shop.onestill.test.ts:246:    expect(shape.userData.triangles).toBe(triangles);
+tests/shop.onestill.test.ts:326:      expect(drawsOn).toBe(drawsOff - joinedOff.length + 1);
+tests/shop.onestill.test.ts:330:      expect(drawsOff).toBe(22);
+tests/shop.onestill.test.ts:331:      expect(drawsOn).toBe(2);
+tests/shop.onestill.test.ts:374:      expect(shape.userData.triangles).toBe(triangles);
+tests/shop.onestill.test.ts:376:      expect(triangles).toBe(TRIANGLES_WITH_SHEET);
+tests/shop.onestill.test.ts:612:      expect(shape.userData.triangles, what).toBe(allTriangles - trianglesOf(part));
+tests/shop.onestill.test.ts:617:      expect(shape.userData.triangles, what).toBe(allTriangles);
+tests/shop.onestill.test.ts:763:    expect(shape.userData.triangles).toBe(trianglesWas - soldTriangles);
+tests/shop.onestill.test.ts:789:    expect(shape.userData.triangles).toBe(0);
+tests/shop.onestill.test.ts:869:    expect(shape.count()).toEqual({ things: 2, corners: 6, triangles: 2 });
+tests/shop.pbr-and-budget.test.ts:188:  expect(Number.isFinite(triangles) && Number.isInteger(triangles) && triangles > 0).toBe(true);
+tests/shop.pbr-and-budget.test.ts:189:  expect(Number.isFinite(drawCalls) && Number.isInteger(drawCalls) && drawCalls >= 1).toBe(true);
+tests/shop.pbr-and-budget.test.ts:575:  it("verifies film/rough tier budget (rough <= film for triangles, vertices, draw calls, canvas texels & anisotropy) and shadow/culling flags across all 18 props + House Card", () => {
+tests/shop.pbr-and-budget.test.ts:623:        expect(cardBudget.triangles).toBe(2 * (outlinePoints - 2) + 2 * outlinePoints);
+tests/shop.pbr-and-budget.test.ts:624:        expect(cardBudget.triangles).toBe(108);
+tests/shop.pbr-and-budget.test.ts:625:        expect(cardBudget.vertices).toBe(3 * cardBudget.triangles);
+tests/shop.pbr-and-budget.test.ts:626:        expect(cardBudget.drawCalls).toBe(1);
+tests/shop.pbr-and-budget.test.ts:647:          expect(oneShape?.userData.triangles, `${tier}: the one shape has triangles`).toBeGreaterThan(0);
+tests/shop.pbr-and-budget.test.ts:676:          expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeGreaterThanOrEqual(1);
+tests/shop.pbr-and-budget.test.ts:677:          expect(budget.drawCalls, `${tier}:${itemId} drawCalls`).toBeLessThanOrEqual(8);
+tests/shop.pbr-and-budget.test.ts:678:          expect(budget.triangles, `${tier}:${itemId} triangles`).toBeGreaterThanOrEqual(12);
+tests/shop.pbr-and-budget.test.ts:679:          expect(budget.triangles, `${tier}:${itemId} triangles`).toBeLessThanOrEqual(3500);
+tests/shop.pbr-and-budget.test.ts:690:        expect(totalDrawCalls, `${tier} total 18-prop drawCalls`).toBeLessThanOrEqual(90);
+tests/shop.pbr-and-budget.test.ts:691:        expect(totalTriangles, `${tier} total 18-prop triangles`).toBeLessThanOrEqual(25000);
+tests/shop.pbr-and-budget.test.ts:720:      expect(r.drawCalls, `${item.id} rough drawCalls <= film`).toBeLessThanOrEqual(f.drawCalls);
+tests/shop.pbr-and-budget.test.ts:721:      expect(r.triangles, `${item.id} rough triangles <= film`).toBeLessThanOrEqual(f.triangles);
+tests/shop.pbr-and-budget.test.ts:727:        expect(r.triangles, `${item.id} rough triangles`).toBe(cut[0]);
+tests/shop.pbr-and-budget.test.ts:728:        expect(f.triangles, `${item.id} film triangles`).toBe(cut[1]);
+tests/shop.pbr-and-budget.test.ts:730:        expect(r.triangles, `${item.id} rough triangles = film`).toBe(f.triangles);
+tests/shop.pbr-and-budget.test.ts:738:    expect(rough.totalProps.drawCalls).toBeLessThanOrEqual(film.totalProps.drawCalls);
+tests/shop.pbr-and-budget.test.ts:739:    expect(rough.totalProps.triangles).toBeLessThanOrEqual(film.totalProps.triangles);
+tests/shop.pbr-and-budget.test.ts:743:    expect(rough.card.triangles).toBeLessThanOrEqual(film.card.triangles);
+tests/shop.pbr-and-budget.test.ts:745:    expect(rough.card.drawCalls).toBeLessThanOrEqual(film.card.drawCalls);
+tests/shop.perf-and-churn.test.ts:366:      expect(baseRedraws).toBe(1);
+tests/shop.perf-and-churn.test.ts:399:          expect(countDrawCalls(drawer.group)).toBe(baseDrawCalls);
+tests/shop.perf-and-churn.test.ts:409:      expect(drawer.canvasRedrawCount).toBe(baseRedraws);
+tests/shop.perf-and-churn.test.ts:653:        expect(drawCalls, `tick ${tick} draw calls bound`).toBeLessThanOrEqual(maxDrawCallsFor(activeProps));
+tests/shop.perf-and-churn.test.ts:680:      expect(peakDrawCalls).toBeLessThanOrEqual(maxDrawCallsFor(peakActiveProps));
+tests/shop.perf-and-churn.test.ts:739:      expect(countDrawCalls(shopGroup)).toBeLessThanOrEqual(6 + activeProps.children.length * 8);
+tests/shop.props-integration.test.ts:254:        expect(draws, `${tierLabel}/${itemId} draw calls`).toBeGreaterThanOrEqual(1);
+tests/shop.props-integration.test.ts:255:        expect(draws, `${tierLabel}/${itemId} bounded draw calls`).toBeLessThanOrEqual(8);
+tests/shop.props-integration.test.ts:271:    expect(roughTotalDraws).toBeLessThan(filmTotalDraws);
+tests/shop.props-integration.test.ts:272:    expect(roughTotalDraws).toBeLessThanOrEqual(3 * DRAWN_MODELS);
+tests/shop.props-integration.test.ts:273:    expect(filmTotalDraws).toBeLessThanOrEqual(90);
+tests/shop.props3d.audit.test.ts:262:  expect(drawCalls, `${tierLabel}:${id} draw calls exceed budget`).toBeLessThanOrEqual(8);
+tests/shop.props3d.audit.test.ts:263:  expect(triangles, `${tierLabel}:${id} triangles below minimum`).toBeGreaterThanOrEqual(12);
+tests/shop.props3d.audit.test.ts:264:  expect(triangles, `${tierLabel}:${id} triangles exceed budget`).toBeLessThanOrEqual(3500);
+tests/shop.props3d.audit.test.ts:346:    expect(totalDrawCalls / catalogIds.length).toBeLessThanOrEqual(5);
+tests/shop.props3d.audit.test.ts:459:        expect(oneShape?.userData.triangles, `${tier}: the one shape has triangles`).toBeGreaterThan(0);
+tests/shop.props3d.audit.test.ts:472:      expect(tierDrawCalls / DRAWN_ITEMS.length).toBeLessThanOrEqual(5);
+tests/shop.props3d.audit.test.ts:510:      expect(r.drawCalls, `${item.id} drawCalls rough vs film`).toBeLessThanOrEqual(f.drawCalls);
+tests/shop.props3d.audit.test.ts:515:        expect(r.triangles, `${item.id} (${r.id}) triangles rough`).toBe(cut[0]);
+tests/shop.props3d.audit.test.ts:516:        expect(f.triangles, `${item.id} (${r.id}) triangles film`).toBe(cut[1]);
+tests/shop.props3d.audit.test.ts:518:        expect(r.triangles, `${item.id} triangles rough vs film`).toBe(f.triangles);
+tests/shop.roughthing.test.ts:177:        for (const [look, n] of r) expect(n, `${thing} (${model.userData.item}): triangles of ${look}, rough against film`).toBeLessThanOrEqual(fl.get(look)!);
+tests/shop.roughthing.test.ts:178:        expect([...r.values()].reduce((a, n) => a + n, 0), `${thing} (${model.userData.item}): rough triangles`).toBe(cut.rough);
+tests/shop.roughthing.test.ts:179:        expect([...fl.values()].reduce((a, n) => a + n, 0), `${thing} (${model.userData.item}): film triangles`).toBe(cut.film);
+tests/shop.roughthing.test.ts:202:    expect(filmTriangles).toBe(7922);
+tests/shop.roughthing.test.ts:203:    expect(triangles).toBe(7294);
+tests/shop.roughthing.test.ts:508:    expect((merged.geometry.index as THREE.BufferAttribute).count / 3).toBe(triangles);
+tests/shop.things3d.test.ts:257:        expect(trianglesOf(card), item).toBe(2284);
+tests/shop.things3d.test.ts:258:        expect(trianglesOf(thing), item).toBe(804);
+tests/shop.things3d.test.ts:259:      } else expect(trianglesOf(thing), item).toBe(trianglesOf(card));
+tests/shop.things3d.test.ts:382:    expect(stage.root.userData.shopDrawsBought).toBeUndefined();
+tests/shop.things3d.test.ts:384:    expect(stage.root.userData.shopDrawsBought).toBe(true);
+tests/shop.things3d.test.ts:392:    expect(stage.root.userData.shopDrawsBought).toBeUndefined();
+tests/shop.tier-switch.test.ts:530:        expect(drawer.canvasRedrawCount).toBe(redrawsBeforePostDraw);
+tests/shop.vr-and-perf.test.ts:542:        expect(baselineDrawCalls).toBeGreaterThan(0);
+tests/shop.vr-and-perf.test.ts:632:          expect(countDrawCalls(shopGroup), `tick ${i} draw calls`).toBe(baselineDrawCalls);
+tests/table.audit.test.ts:352:    expect(totalTriangles(tableFilm), "table.film triangle budget").toBeLessThanOrEqual(30000);
+tests/table.audit.test.ts:353:    expect(totalTriangles(tableRough), "table.rough triangle budget").toBeLessThanOrEqual(12000);
+tests/table.audit.test.ts:354:    expect(totalTriangles(tableRough), "table.rough strictly lighter than table.film").toBeLessThan(
+tests/table.audit.test.ts:370:    expect(totalTriangles(propsFilm), "table_props.film triangle budget").toBeLessThanOrEqual(25000);
+tests/table.audit.test.ts:371:    expect(totalTriangles(propsRough), "table_props.rough triangle budget").toBeLessThanOrEqual(15000);
+tests/table.audit.test.ts:372:    expect(totalTriangles(propsRough), "table_props.rough strictly lighter than table_props.film").toBeLessThan(
+tests/table.audit.test.ts:637:    expect(tapeP.length, `${file}: the tape's draws`).toBe(1);
+tests/table.beer.test.ts:125:    expect(drawsLiquid(beer), "the whiskey's column is drawn for the beer").toBe(false);
+tests/table.beer.test.ts:126:    expect(drawsLiquid(thingById(n.world.things, "glass.You")!)).toBe(true);
+tests/table.beer.test.ts:127:    expect(drawsLiquid(thingById(n.world.things, "whiskey_bottle")!)).toBe(true);
+tests/table.far.browser.test.ts:242:    expect(r.drawsIn, `frame ${r.frame}: draws with the heads in the pass`).toBeGreaterThan(r.drawsOut);
+tests/table.far.test.ts:103:    expect(draws.length).toBeLessThanOrEqual(6);
+tests/table.far.test.ts:104:    expect(draws).toContain("table.caster");
+tests/table.far.test.ts:105:    for (const kind of REST_KINDS) expect(draws, `every ${kind} at rest`).not.toContain(`every ${kind}`);
+tests/table.far.test.ts:116:    expect(casterTriangles(t.root)).toBeGreaterThan(5000);
+tests/table.far.test.ts:124:    expect(draws.length).toBeGreaterThan(8);
+tests/table.far.test.ts:126:    for (const kind of REST_KINDS) expect(draws).toContain(`every ${kind}`);
+tests/table.far.test.ts:136:    expect(lampDraws(t.root)).toContain("every cap");
+tests/table.far.test.ts:139:    expect(lampDraws(t.root)).not.toContain("every cap");
+tests/table.far.test.ts:149:    expect(lampDraws(t.root).length).toBe(before + 1);
+tests/table.far.test.ts:153:    expect(casterTriangles(t.root)).toBe(atRest);
+tests/table.far.test.ts:154:    expect(lampDraws(t.root).length).toBe(before);
+tests/table.far.test.ts:181:            expect(casterTriangles(t.root), `tick ${ticks}: the moving ashtray is out of the caster`).toBeLessThan(atRest);
+tests/table.far.test.ts:182:            expect(lampDraws(t.root).length, `tick ${ticks}: the moving ashtray casts by itself, one draw more`).toBe(before.length + 1);
+tests/table.far.test.ts:183:          } else expect(lampDraws(t.root), `tick ${ticks}: the moving ${kind} casts`).toContain(`every ${kind}`);
+tests/table.far.test.ts:193:      expect(casterTriangles(t.root), `the ${kind} asleep: the caster whole again`).toBe(atRest);
+tests/table.far.test.ts:194:      expect(lampDraws(t.root)).toEqual(before);
+tests/table.far.test.ts:203:    for (const kind of REST_KINDS) expect(draws).toContain(`every ${kind}`);
+tests/table.level.test.ts:107:    expect(Math.min(...trianglesOf(l.positions).flat().map((v) => v[1]))).toBeCloseTo(AT[1] - TALL / 2 + BASE_LIFT, 12);
+tests/table.onedraw.test.ts:102:      expect(twice, `[${tier}] the shapes three.js draws twice`).toEqual(tier === "film" ? [...SEE_THROUGH].sort() : []);
+tests/table.onedraw.test.ts:103:      for (const name of SEE_THROUGH) expect(mainDraws(byName.get(name)!), `[${tier}] the draws of ${name}`).toBe(tier === "film" ? 2 : 1);
+tests/table.onedraw.test.ts:147:      expect(trianglesOf(g), `${name}: the file's triangles twice`).toBe(trianglesOf(from) * 2);
+tests/table.onedraw.test.ts:165:      expect(wrongOrder, `${name}: triangles out of the file's order`).toBe(0);
+tests/table.onedraw.test.ts:174:      expect(shader.vertexShader, `${name}: the mark is handed on`).toContain(`vTableOneDrawSide = ${ONE_DRAW_ATTR};`);
+tests/table.onedraw.test.ts:175:      expect(shader.fragmentShader, `${name}: the first copy keeps its back faces, the second its front faces`).toContain("if ( ( vTableOneDrawSide < 0.5 ) == gl_FrontFacing ) discard;");
+tests/table.onedraw.test.ts:191:    expect(trianglesOf(twice)).toBe(24);
+tests/table.onedraw.test.ts:218:      expect(mainDraws(box) + mainDraws(face), `[${tier}] the ranking card's draws`).toBe(tier === "film" ? 2 : 1);
+tests/table.onedraw.test.ts:228:      expect((box.material as THREE.Material).visible, "[rough] the box's own material draws nothing").toBe(false);
+tests/table.onedraw.test.ts:230:      expect([dot!.faceTriangles, dot!.boxTriangles]).toEqual([8, 12]);
+tests/table.onedraw.test.ts:231:      expect(trianglesOf(face.geometry)).toBe(20);
+tests/table.onedraw.test.ts:262:      expect(inward, "[rough] triangles of the box that face into it").toBe(0);
+tests/table.pack.top-maps.test.ts:101:      expect(into.length, `${seat}'s top map, draws`).toBe(5);
+tests/table.pack.top-maps.test.ts:108:    expect(drawsInto(s.scene, s.lights.lamp).length).toBe(14);
+tests/table.pack.top-maps.test.ts:109:    expect(drawsInto(s.scene, s.lights.lamp)).not.toContain("wall");
+tests/table.pack.top-maps.test.ts:149:      expect(into.length, `${seat}'s top map, draws`).toBe(5);
+tests/table.pack.top-maps.test.ts:151:    expect(drawsInto(s.scene, s.lights.lamp).length).toBe(15);
+tests/table.pbr-and-budget.test.ts:292:        expect(Number.isFinite(budget.triangles) && budget.triangles > 0).toBe(true);
+tests/table.pbr-and-budget.test.ts:294:        expect(Number.isFinite(budget.drawCalls) && budget.drawCalls > 0).toBe(true);
+tests/table.pbr-and-budget.test.ts:298:      // Rough tier must be <= film tier across triangles, vertices, and draw calls, with matching mesh names.
+tests/table.pbr-and-budget.test.ts:301:        `${grp.name} rough triangles (${metricsByTier.rough.triangles}) <= film (${metricsByTier.film.triangles})`,
+tests/table.pbr-and-budget.test.ts:302:      ).toBeLessThanOrEqual(metricsByTier.film.triangles);
+tests/table.pbr-and-budget.test.ts:309:        `${grp.name} rough drawCalls (${metricsByTier.rough.drawCalls}) <= film (${metricsByTier.film.drawCalls})`,
+tests/table.pbr-and-budget.test.ts:310:      ).toBeLessThanOrEqual(metricsByTier.film.drawCalls);
+tests/table.pbr-and-budget.test.ts:442:        expect(casterTriangles, `[rough] table.caster's triangles in the lamp's pass against the sum of ${castsThroughCaster.join(", ")}`).toBe(castsThroughTriangles);
+tests/table.pbr-and-budget.test.ts:448:      expect(Number.isFinite(budget.triangles) && budget.triangles > 0).toBe(true);
+tests/table.pbr-and-budget.test.ts:450:      expect(Number.isFinite(budget.drawCalls) && budget.drawCalls > 0).toBe(true);
+tests/table.pbr-and-budget.test.ts:456:    // Tier budget & parity: rough <= film across drawn triangles, unique vertices, and draw calls.
+tests/table.pbr-and-budget.test.ts:459:      `drawn rough triangles (${sceneBudgets.rough.triangles}) <= film (${sceneBudgets.film.triangles})`,
+tests/table.pbr-and-budget.test.ts:460:    ).toBeLessThanOrEqual(sceneBudgets.film.triangles);
+tests/table.pbr-and-budget.test.ts:467:      `drawn rough drawCalls (${sceneBudgets.rough.drawCalls}) <= film (${sceneBudgets.film.drawCalls})`,
+tests/table.pbr-and-budget.test.ts:468:    ).toBeLessThanOrEqual(sceneBudgets.film.drawCalls);
+tests/table.perf-and-culling.test.ts:406:  expect(minDrawCalls).toBeGreaterThan(0);
+tests/table.perf-and-culling.test.ts:407:  expect(maxDrawCalls).toBeLessThanOrEqual(useRealGlbs ? 40 : 50);
+tests/table.resilience.test.ts:296:      const expectedSig = captureDrawSignature(cleanStage.root);
+tests/table.restcast.test.ts:161:      expect(draws, `every ${kind} at rest is no draw of the lamp's pass`).not.toContain(`every ${kind}`);
+tests/table.restcast.test.ts:168:    expect(casterTriangles(t.root), `the caster's triangles against the sum of ${said.names.join(", ")}`).toBe(said.triangles);
+tests/table.restcast.test.ts:182:    expect(draws.length).toBe(with5.length + KINDS.length);
+tests/table.restcast.test.ts:184:      expect(draws).toContain(`every ${kind}`);
+tests/table.restcast.test.ts:188:    expect(trianglesNow - casterTriangles(t.root)).toBe(five);
+tests/table.restcast.test.ts:217:      expect(lampDraws(t.root), `${kind} in a hand: its shape casts`).toContain(`every ${kind}`);
+tests/table.restcast.test.ts:218:      expect(lampDraws(t.root).length, `${kind} in a hand: one draw more`).toBe(before.length + 1);
+tests/table.restcast.test.ts:221:      expect(atRest - casterTriangles(t.root), `${kind} in a hand: the caster is less by the kind's triangles`).toBe(own);
+tests/table.restcast.test.ts:228:      expect(lampDraws(t.root), `${kind} let lie`).toEqual(before);
+tests/table.restcast.test.ts:229:      expect(casterTriangles(t.root)).toBe(atRest);
+tests/table.restcast.test.ts:266:          expect(lampDraws(t.root), `tick ${ticks}: the moving ${kind} casts by itself`).toContain(`every ${kind}`);
+tests/table.restcast.test.ts:275:      expect(lampDraws(t.root), `the ${kind} asleep: the lamp's pass as before`).toEqual(before);
+tests/table.restcast.test.ts:276:      expect(casterTriangles(t.root)).toBe(atRest);
+tests/table.restcast.test.ts:317:      expect(draws).toContain(`every ${kind}`);
+tests/table.shopdraws.test.ts:95:      expect(root.userData.shopDrawsBought).toBe(true);
+tests/table.shopdraws.test.ts:127:      expect(draws).toBe(PLAYED_NIGHTS.seeds.length * PLAYED_TO);
+tests/table.shopdraws.test.ts:135:      expect(root.userData.shopDrawsBought).toBeUndefined();
+tests/table.shopdraws.test.ts:141:      expect(root.userData.shopDrawsBought).toBeUndefined();
+tests/table.stackband.test.ts:146:  expect(prims.length, `${tier}: the stack's draws`).toBe(1);
+tests/table.stackband.test.ts:190:  expect(top.length, `${tier}: the top face's triangles`).toBeGreaterThan(0);
+tests/table.stackband.test.ts:223:    expect(tris.length, `${tier}: the ${side} side face's triangles`).toBeGreaterThan(0);
+tests/table.wholehand.browser.test.ts:109:      expect(overDraws.map((row) => `frame ${row[0]}: ${row[1]} draws`), `frames over ${BUDGET.drawCalls} draws`).toEqual([]);
+tests/table.wholehand.browser.test.ts:110:      expect(overTriangles.map((row) => `frame ${row[0]}: ${row[2]} triangles`), `frames over ${BUDGET.triangles} triangles`).toEqual([]);
+tests/tools.words.test.ts:12:    expect(costWords({ perSample, built: { triangles: 250000, headPoints: 30000 } })).toBe("One sample: 123,456 triangles in 211 draws. Built: 250,000 triangles, 30,000 head points in three heads.");
+tests/tools.words.test.ts:20:    expect(costWords(game)).toBe("One sample: 123,456 triangles in 211 draws. Built: the page gave no count for this scene (the game's scene gives none; only the Phase 0 test scene does).");
+tests/tools.words.test.ts:23:    expect(costWords(undefined)).toContain("the page gave no count of triangles and draws");
+tests/tools.words.test.ts:24:    expect(costWords({ perSample, built: { triangles: 12 } })).toBe("One sample: 123,456 triangles in 211 draws. Built: 12 triangles.");
+tests/ui.watch-seat.test.ts:136:    expect(count, "rough watch draws triangles").toBeGreaterThan(30);
+tests/ui.words.roughbudget.test.ts:3:// the words issue <= 2 main draw calls and 0 draws in the lamp's shadow pass, while leaving the film tier untouched.
+tests/ui.words.roughbudget.test.ts:115:  it("draws <= 2 meshes and 0 shadow casters when all five things are shown at once on rough", () => {
+tests/ui.words.roughbudget.test.ts:126:    // unlit atlas is 1024x1024, lit watch atlas is 256x256, and mainDraws <= 2.
+tests/ui.words.roughbudget.test.ts:131:    expect(restStats.mainDraws).toBeLessThanOrEqual(2);
+tests/ui.words.roughbudget.test.ts:132:    expect(restStats.shadowDraws).toBe(0);
+tests/ui.words.roughbudget.test.ts:161:    expect(stats.mainDraws).toBeLessThanOrEqual(3);
+tests/ui.words.roughbudget.test.ts:162:    expect(stats.mainDraws).toBe(3);
+tests/ui.words.roughbudget.test.ts:163:    expect(stats.shadowDraws).toBe(0);
+tests/ui.words.roughbudget.test.ts:164:    expect(stats.triangles).toBeGreaterThan(100);
+tests/ui.words.roughbudget.test.ts:193:    expect(emptyStats.shadowDraws).toBe(0);
+tests/ui.words.roughbudget.test.ts:204:    expect(stats.mainDraws).toBeGreaterThan(10);
+tests/ui.words.roughbudget.test.ts:205:    expect(stats.shadowDraws).toBeGreaterThan(0);
+==== B. every line that names budgets.rough or config.budgets in tests m to w: 25
+tests/room.pbr-and-budget.test.ts:426:    expect(stats.rough.triangles).toBeLessThan(config.budgets.rough.triangles);
+tests/room.pbr-and-budget.test.ts:430:    expect(stats.rough.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/room.pbr-and-budget.test.ts:437:    expect(stats.film.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/room.shapes.test.ts:96:    expect(PROPOSED_SHARE.triangles).toBeLessThan(config.budgets.rough.triangles);
+tests/room.shapes.test.ts:102:    expect(PROPOSED_SHARE.drawCalls).toBeLessThan(config.budgets.rough.drawCalls);
+tests/scene.donnie.body.test.ts:100:      expect(mb).toBeLessThanOrEqual(config.budgets.site.largestFileMb);
+tests/scene.donnie.body.test.ts:101:      expect(glb.json.meshes.length).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.men.heads.test.ts:72:        expect(statSync(f).size, f).toBeLessThanOrEqual(config.budgets.site.largestFileMb * 1_000_000);
+tests/scene.sal.pbr-and-budget.test.ts:16://      and strictly within `config.budgets.rough` and `config.faces.budgets`; `wearWorld()` preserves all counts and
+tests/scene.sal.pbr-and-budget.test.ts:676:        expect(roughWorn.headVertices).toBeLessThanOrEqual(config.faces.budgets.rough.headPoints);
+tests/scene.sal.pbr-and-budget.test.ts:678:        expect(roughWorn.triangles + smokeRoughStats.triangles).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:679:        expect(roughWorn.drawCalls + smokeRoughStats.drawCalls).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:680:        expect(standInRoughStats.triangles).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/scene.sal.pbr-and-budget.test.ts:681:        expect(standInRoughStats.drawCalls).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.sal.pbr-and-budget.test.ts:712:          `MEASURED Call 262 budget: film(tris=${filmWorn.triangles} verts=${filmWorn.vertices} headVerts=${filmWorn.headVertices}/${config.faces.budgets.film.headPoints} draws=${filmWorn.drawCalls}) rough(tris=${roughWorn.triangles} verts=${roughWorn.verti
+tests/scene.vince.body.test.ts:203:    const maxBytes = config.budgets.site.largestFileMb * 1024 * 1024;
+tests/scene.vince.body.test.ts:221:      expect(meshes.length, `${label} draw count`).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/scene.vince.body.test.ts:234:        expect(tris).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/shop.flaredraws.browser.test.ts:3:// The rough frame has a cap of 100 draws and the shop a share of 10 of them (config/showcase.json, budgets.rough:
+tests/shop.flaredraws.browser.test.ts:28:const FRAME_CAP = config.budgets.rough.drawCalls;
+tests/shop.flaredraws.browser.test.ts:29:const SHOP_SHARE = config.budgets.rough.shares.shop.draws;
+tests/sound.music.test.ts:85:        expect(f.bytes).toBeLessThanOrEqual(config.budgets.site.largestFileMb * 1e6);
+tests/sound.music.test.ts:100:      expect(mb[name].largestMb).toBeLessThanOrEqual(config.budgets.site.largestFileMb);
+tests/table.wholehand.browser.test.ts:3:// budgets.rough). Not frame 33 of hand.before-draw alone: tests/table.far.browser.test.ts holds that one.
+tests/table.wholehand.browser.test.ts:33:const BUDGET = config.budgets.rough;
+==== C. tests/room.pbr-and-budget.test.ts 360 to 420 (452 lines)
+360:           expect(mesh.receiveShadow, `${tier} baked ${mesh.name} receiveShadow`).toBe(true);
+361:           expect(mesh.castShadow, `${tier} baked ${mesh.name} castShadow`).toBe(false);
+362:         }
+363:       }
+364: 
+365:       drawing.dispose();
+366:     }
+367: 
+368:     // Blockout fallback adds zero lights to stage.scene and stage.root.
+369:     const blockStage = makeStage("rough");
+370:     const blockDrawing = buildRoom(blockStage, makeCtx());
+371:     expect(collectLights(blockStage.scene)).toHaveLength(0);
+372:     expect(collectLights(blockStage.root)).toHaveLength(0);
+373:     blockDrawing.dispose();
+374:   });
+375: 
+376:   it("keeps rough and film triangle counts and draw-call counts strictly within budget with rough <= film", async () => {
+377:     const stats: Record<
+378:       ShapeSet,
+379:       { triangles: number; drawCalls: number; glbTotal: number; glbDrawn: number; perMesh: Map<string, number> }
+380:     > = {
+381:       rough: { triangles: 0, drawCalls: 0, glbTotal: 0, glbDrawn: 0, perMesh: new Map() },
+382:       film: { triangles: 0, drawCalls: 0, glbTotal: 0, glbDrawn: 0, perMesh: new Map() },
+383:     };
+384: 
+385:     for (const tier of TIERS) {
+386:       const shapes = await shapesOf(tier);
+387:       const light = makeLight(tier);
+388:       const stage = makeStage(tier);
+389:       const ctx = makeCtx();
+390:       const drawing = buildRoomShapes(stage, ctx, shapes, light);
+391:       const world = emptyWorld(config, config.seed);
+392:       initRoom(world, ctx);
+393:       drawing.draw(world, makeFrame(tier));
+394: 
+395:       const meshes = collectMeshes(stage.root);
+396:       const visibleMeshes = meshes.filter((m) => m.visible);
+397:       const perMesh = new Map<string, number>();
+398:       let totalTriangles = 0;
+399:       for (const mesh of visibleMeshes) {
+400:         const tris = trianglesOfMesh(mesh);
+401:         expect(tris, `${tier} ${mesh.name} positive triangles`).toBeGreaterThan(0);
+402:         perMesh.set(mesh.name, tris);
+403:         totalTriangles += tris;
+404:       }
+405: 
+406:       const curtainMesh = visibleMeshes.find((m) => m.name === "room.beads.strands") as THREE.InstancedMesh | undefined;
+407:       const strandCount = curtainMesh?.count ?? 1;
+408:       const glbDrawn = shapes.total + shapes.triangles["room.beads.strand"] * (strandCount - 1);
+409: 
+410:       stats[tier] = {
+411:         triangles: totalTriangles,
+412:         drawCalls: visibleMeshes.length,
+413:         glbTotal: shapes.total,
+414:         glbDrawn,
+415:         perMesh,
+416:       };
+417: 
+418:       drawing.dispose();
+419:     }
+420: 
+==== seconds 1; root 1934 MB
