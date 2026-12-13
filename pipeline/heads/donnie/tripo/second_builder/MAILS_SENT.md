@@ -1898,3 +1898,5 @@ Paper fab90de62; item 308 at 9a536f806; ONE short read, rule first (9010b9bc1); 
 (v) NAMED: moved fill 0.8, top at 0, then 0.5; 195 to 240 s.
 Guard: your "eight files" are my eight ROADS in three files.
 Root free 2,142 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 12:56 AM MT Dec 13, high priority, delivered; the words above, 148 by wc -w.
