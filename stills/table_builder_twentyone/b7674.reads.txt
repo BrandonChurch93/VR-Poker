@@ -104,3 +104,13 @@ ROUND 5 NAMED at 7:06:44 AM MT; nothing below is made before this push.
  a. git grep -n -o -w -E 'stack|yawOf' 07307998 --
     src/scenes/table/kinds.ts   (name and line alone)
     The lines it gives are named in round 6 before they are read.
+
+ROUND 5 MADE: stack l.38, 39, 41; yawOf l.166.
+
+ROUND 6 NAMED at 7:07:05 AM MT; nothing below is made before this push.
+ a. src/scenes/table/kinds.ts on 07307998: l.36 to 42 (the stack's
+    kind); l.160 to 172 (yawOf).
+ b. a reckoning by python3 of footprintHolds' own sum (things.ts
+    l.393 to 414) with the size and the turn read in a., for the
+    pairs Vince.2 over Donnie.18's middle and Donnie.18 over
+    Vince.2's middle, from the rows of 52,499. L4 is its forecast.
