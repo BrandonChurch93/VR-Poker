@@ -57,9 +57,9 @@ const OLD_DONNIE_L =
   "    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\\n" +
   "    reflectedLight.directDiffuse *= bsDonnieLScale;\\n" +
   "    reflectedLight.indirectDiffuse *= bsDonnieLScale;\\n";
-const OLD_CAP_START = "capStart: 0.04,";
+const OLD_CAP_START = "capStart: .04,";
 const NEW_CAP_START = "capStart: 0,";
-const OLD_CAP_KNEE = "capKnee: 0.068,";
+const OLD_CAP_KNEE = "capKnee: .068,";
 const NEW_CAP_KNEE = "capKnee: 0,";
 const OLD_LAMP_SHADOW = "lamp.castShadow = true;";
 const NEW_LAMP_SHADOW = "lamp.castShadow = false;";
