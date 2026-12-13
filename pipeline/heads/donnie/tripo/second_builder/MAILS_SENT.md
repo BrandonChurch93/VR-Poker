@@ -1709,3 +1709,14 @@ Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 9:49 PM MT Dec 12, high priority, delivered; left out of the mail for words, held in item 294: the script's 2.6 s under my low of 5 s; in the approved pictures the side is less red than the front cheek (0.8082 times), as drawn more (1.3015 times); by my eye on the pair the skin beside the patch reads yellower.
+
+## Mail on B7423, words committed before sending, 10:05 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7423, 10:05 PM MT, Dec 12. Root free 2167 MB.
+MISSES FIRST: my model's driver ran three times, not once (px unrounded; target 2.1529 against the pushed 2.153, naming 0.66 and 0.67; the pushed rule stands). My count forecasts FELL: 392 (low 400), stay 332 (low 340). The record's "what" line is stale.
+Guard: your "721 stay"; my paper: 721 is the count, 673 stay.
+(1) B7423_1_ONE_SHORT_PAPER.md, pushed b923d72fb before the start. MODEL named red times 0.67.
+(2) ONE start, exit 0, 110 s of 162, memory's least 2,244 MB. Front cheek's H 2.2593 (forecast 2.257), 1.0494 times F3's copy; side 2.4148, 1.388 times. Scaled, blue stays 12.7 under the copy's. By eye: skin sallow, patch still seen.
+(3) Not blind; by a pushed script.
+Item 295 at 743b4b306. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
