@@ -1,0 +1,25 @@
+B7606 (6) AND (7): THE SCRIPT AND THE READS, NAMED BEFORE THEY
+ARE MADE
+The table's second builder. Round 1 written 3:14:13 AM MT, Dec 13, 2026.
+No start. No repo process but git show and git grep of names.
+
+(6) THE ONE READ WITH PYTHON: /tmp/b7606.py, pushed here as
+ b7606.py.txt before it is run: python3 /tmp/b7606.py, in
+ /home/user/prints, on the ticks files of b7599 (5a950737) and
+ b7474 (cea4e0a2). What it counts, what I call a giver and a
+ pair of this kind, and its one forecast P1 are in its head.
+
+(7) ROUND 1, searches that print a name and its line number
+ alone (git grep -n -o -w), on 5a950737:
+  handsteps.ts: moveOf, placeOnMove, landingTickOf, goTicksBy,
+                aloneSteps, handStepsOf
+  onmove.ts:    drawnOnMove, stepsOnMove, placeOnMove, landingOf,
+                underYet, withNamedTouch
+  cards.ts:     pathAt, pileAt
+ Of my own prints (not src): b7546.paper.txt l.1 to 94;
+  b7546.pairs.raw.txt and b7546.oldpairs.raw.txt, whole;
+  the names in /home/user/prints that hold ".s1987." (names
+  only, KEY left out; already listed once before this line was
+  pushed: a miss, said in the paper).
+ ROUND 2, the line ranges, is pushed under this before a range
+ is printed.

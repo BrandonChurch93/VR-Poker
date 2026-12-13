@@ -1,0 +1,62 @@
+# B7606 (6): ONE read with python on the ticks files I hold; no repo process. Pushed before it is run.
+# N = b7599 (scratch 5a950737), OLD = b7474 (cea4e0a2). Run in /home/user/prints: python3 /tmp/b7606.py
+# For each piece that is drawn at its end LATER in N than in OLD (the end tick as b7546.py has it: the first tick
+# drawn at its last drawn place, flat): its pot, nth, end in OLD, end in N, ticks later; then the GIVERS by the rows:
+# the other pieces of the pot whose last drawn place is within 25.005 mm flat of this one's and whose end tick IN OLD
+# (their own slide, no end-no-sooner) is this piece's end tick in N. For each giver: flat mm, the tick its world way
+# ends (the first row not "path" after a row "path") against this piece's, and its world height on the last row
+# against this piece's. "A PAIR OF THIS KIND" as I define it before the run: a giver that on the last row lies
+# ABOVE this piece (as stack.Vince.4 over stack.Donnie.18 and stack.Donnie.17 over stack.Vince.14 did in C).
+# FORECAST, by the line typed in 5a950737: P1. no giver's world way ends after the piece's own (0 of all givers).
+# NO FORECAST: how many of the pieces have a giver by this rule; how many have a pair of this kind.
+import math, collections
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,rows=collections.defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,nth=int(c[2]),path=c[6])
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            wend=None
+            for t in ts:
+                if r[t]['path']!='path' and t-1 in r and r[t-1]['path']=='path': wend=t
+            p['info'][a]=dict(Ld=Ld,fin=fin,nth=r[ts[0]]['nth'],wend=wend,lastw=r[ts[-1]]['w'],last=ts[-1])
+    return pots
+N=load('b7599.p3.potcast.5a950737.s2.ticks.txt'); O=load('b7474.p3.potcast.cea4e0a2.s2.ticks.txt')
+tot=0; withg=0; kind=0; givers=0; p1=0; other=set(); later=set(); above=collections.Counter()
+for pn,po in zip(N,O):
+    I=pn['info']; J=po['info']
+    for a in I:
+        if a in J and any(t in po['rows'][a] and math.dist(pn['rows'][a][t]['d'],po['rows'][a][t]['d'])>=0.005 for t in pn['rows'][a]): other.add((pn['name'],a))
+    L=[a for a in sorted(I,key=lambda x:I[x]['nth']) if a in J and I[a]['Ld']>J[a]['Ld']]
+    if not L: continue
+    print(pn['name'])
+    for a in L:
+        tot+=1; later.add((pn['name'],a)); A=I[a]
+        G=[g for g in I if g!=a and g in J and math.hypot(I[g]['fin'][0]-A['fin'][0],I[g]['fin'][2]-A['fin'][2])<=25.005 and J[g]['Ld']==A['Ld']]
+        print('   %-16s nth %2d | end OLD %d, N %d, +%d | world way ends %s, last row height %.2f'%(a,A['nth'],J[a]['Ld'],A['Ld'],A['Ld']-J[a]['Ld'],A['wend'],A['lastw'][1]))
+        if G: withg+=1
+        else: print('        no giver by this rule')
+        k=False
+        for g in sorted(G,key=lambda x:I[x]['nth']):
+            B=I[g]; givers+=1
+            flat=math.hypot(B['fin'][0]-A['fin'][0],B['fin'][2]-A['fin'][2])
+            rel='ABOVE' if B['lastw'][1]>A['lastw'][1]+0.005 else ('below' if B['lastw'][1]<A['lastw'][1]-0.005 else 'the same height')
+            wl=(B['wend'] is not None and A['wend'] is not None and B['wend']>A['wend'])
+            p1+=wl; above[rel]+=1; k=k or rel=='ABOVE'
+            print('        giver %-16s nth %2d | flat %5.2f mm | its end in OLD %d | its world way ends %s (%s this piece\'s) | last row height %.2f: %s this piece'%(g,B['nth'],flat,J[g]['Ld'],B['wend'],'AFTER' if wl else 'not after',B['lastw'][1],rel))
+        kind+=k
+print()
+print('ALL: pieces that end later in N than in OLD: %d; with a giver by this rule: %d; without: %d; givers in all: %d'%(tot,withg,tot-withg,givers))
+print('P1: givers whose world way ends AFTER the piece\'s own: %d of %d'%(p1,givers))
+print('givers on the last row: above %d, below %d, the same height %d'%(above['ABOVE'],above['below'],above['the same height']))
+print('pieces with A PAIR OF THIS KIND (a giver that lies above it on the last row): %d of %d'%(kind,tot))
+print('the pieces with another drawn place than OLD (r6\'s rule): %d; the same set as those that end later: %s'%(len(other),'yes' if other==later else 'NO (%d only another place, %d only later)'%(len(other-later),len(later-other))))
