@@ -1,0 +1,480 @@
+{
+ "sets": {
+  "PATCH": {
+   "px": 2011,
+   "cols": [
+    940,
+    1040
+   ],
+   "rows": [
+    520,
+    590
+   ],
+   "meanCol": 1013.9,
+   "meanRow": 559.7,
+   "headX": [
+    0.0183,
+    0.0917,
+    0.1074
+   ],
+   "headY": [
+    -0.1197,
+    -0.0681,
+    -0.0059
+   ],
+   "normalZMean": 0.173
+  },
+  "BLUSH": {
+   "px": 1527,
+   "cols": [
+    940,
+    1040
+   ],
+   "rows": [
+    520,
+    590
+   ],
+   "meanCol": 978.7,
+   "meanRow": 555.6,
+   "headX": [
+    0.0177,
+    0.0661,
+    0.107
+   ],
+   "headY": [
+    -0.1193,
+    -0.0614,
+    -0.0058
+   ],
+   "normalZMean": 0.662
+  },
+  "CHEEK": {
+   "px": 1527,
+   "cols": [
+    940,
+    1025
+   ],
+   "rows": [
+    520,
+    590
+   ],
+   "meanCol": 972.1,
+   "meanRow": 540.0,
+   "headX": [
+    0.0112,
+    0.0556,
+    0.1028
+   ],
+   "headY": [
+    -0.117,
+    -0.0376,
+    -0.0058
+   ],
+   "normalZMean": 0.626
+  },
+  "frontCheek897": {
+   "px": 897,
+   "cols": [
+    957,
+    992
+   ],
+   "rows": [
+    529,
+    558
+   ],
+   "meanCol": 974.0,
+   "meanRow": 543.3,
+   "headX": [
+    0.0401,
+    0.0644,
+    0.0849
+   ],
+   "headY": [
+    -0.065,
+    -0.0423,
+    -0.02
+   ],
+   "normalZMean": 0.834
+  }
+ },
+ "thirdsOfH": [
+  2.3433,
+  2.9342
+ ],
+ "skinPxInFirstBox": 6591,
+ "a": {
+  "A_asItStands": {
+   "PATCH": {
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "linear": [
+     0.3607,
+     0.0976,
+     0.0474
+    ],
+    "H": 3.6954
+   },
+   "BLUSH": {
+    "means": [
+     180.9,
+     99.3,
+     73.6
+    ],
+    "linear": [
+     0.5232,
+     0.1465,
+     0.0787
+    ],
+    "H": 3.5717
+   },
+   "CHEEK": {
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "linear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ],
+    "H": 1.9404
+   },
+   "frontCheek897": {
+    "means": [
+     226.3,
+     137.9,
+     108.7
+    ],
+    "linear": [
+     0.7719,
+     0.2729,
+     0.1689
+    ],
+    "H": 2.8282
+   },
+   "PATCH_over_CHEEK": {
+    "linearRGB": [
+     0.3953,
+     0.2076,
+     0.1498
+    ],
+    "H": 1.9045
+   },
+   "BLUSH_over_CHEEK": {
+    "linearRGB": [
+     0.5734,
+     0.3115,
+     0.2489
+    ],
+    "H": 1.8407
+   }
+  },
+  "X_redTimes0.8": {
+   "PATCH": {
+    "means": [
+     144.0,
+     86.5,
+     60.2
+    ],
+    "linear": [
+     0.2826,
+     0.096,
+     0.0461
+    ],
+    "H": 2.9454
+   },
+   "BLUSH": {
+    "means": [
+     166.7,
+     98.6,
+     73.1
+    ],
+    "linear": [
+     0.4364,
+     0.1447,
+     0.0779
+    ],
+    "H": 3.016
+   },
+   "CHEEK": {
+    "means": [
+     235.4,
+     180.4,
+     149.7
+    ],
+    "linear": [
+     0.8383,
+     0.4655,
+     0.3126
+    ],
+    "H": 1.8009
+   },
+   "frontCheek897": {
+    "means": [
+     212.4,
+     136.4,
+     107.5
+    ],
+    "linear": [
+     0.6728,
+     0.267,
+     0.1652
+    ],
+    "H": 2.5201
+   },
+   "PATCH_over_CHEEK": {
+    "linearRGB": [
+     0.3372,
+     0.2061,
+     0.1474
+    ],
+    "H": 1.6355,
+    "H_overAs": 0.8588,
+    "sameWithin5Percent": false
+   },
+   "BLUSH_over_CHEEK": {
+    "linearRGB": [
+     0.5206,
+     0.3109,
+     0.2494
+    ],
+    "H": 1.6747,
+    "H_overAs": 0.9098,
+    "sameWithin5Percent": false
+   }
+  },
+  "X_redTimes0.67": {
+   "PATCH": {
+    "means": [
+     131.1,
+     86.1,
+     59.6
+    ],
+    "linear": [
+     0.2305,
+     0.095,
+     0.0452
+    ],
+    "H": 2.4257
+   },
+   "BLUSH": {
+    "means": [
+     155.3,
+     98.2,
+     72.7
+    ],
+    "linear": [
+     0.3731,
+     0.144,
+     0.0777
+    ],
+    "H": 2.5912
+   },
+   "CHEEK": {
+    "means": [
+     226.8,
+     179.9,
+     149.2
+    ],
+    "linear": [
+     0.7728,
+     0.4626,
+     0.31
+    ],
+    "H": 1.6706
+   },
+   "frontCheek897": {
+    "means": [
+     200.6,
+     135.6,
+     106.8
+    ],
+    "linear": [
+     0.5957,
+     0.2637,
+     0.1629
+    ],
+    "H": 2.2593
+   },
+   "PATCH_over_CHEEK": {
+    "linearRGB": [
+     0.2982,
+     0.2054,
+     0.1459
+    ],
+    "H": 1.452,
+    "H_overAs": 0.7624,
+    "sameWithin5Percent": false
+   },
+   "BLUSH_over_CHEEK": {
+    "linearRGB": [
+     0.4828,
+     0.3112,
+     0.2505
+    ],
+    "H": 1.5511,
+    "H_overAs": 0.8427,
+    "sameWithin5Percent": false
+   }
+  }
+ },
+ "b": {
+  "joinsFilmHead": {
+   "fileSha": "db9ba1f1",
+   "facePictureSha": "b0983c35",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  "keptLaterHead": {
+   "fileSha": "ecafd11e",
+   "facePictureSha": "b0983c35"
+  },
+  "samePicture": true,
+  "onTheJoinsPicture": {
+   "PATCH": {
+    "texelMeans": [
+     209.7,
+     136.6,
+     130.8
+    ],
+    "texelH": 2.5629,
+    "texelLevel": 0.3418,
+    "maskMean": 0.9426,
+    "texelBlueOverGreen": 0.904
+   },
+   "BLUSH": {
+    "texelMeans": [
+     200.1,
+     120.2,
+     117.5
+    ],
+    "texelH": 3.0442,
+    "texelLevel": 0.2913,
+    "maskMean": 0.8608,
+    "texelBlueOverGreen": 0.9383
+   },
+   "CHEEK": {
+    "texelMeans": [
+     219.1,
+     141.6,
+     134.2
+    ],
+    "texelH": 2.6289,
+    "texelLevel": 0.3622,
+    "maskMean": 0.9907,
+    "texelBlueOverGreen": 0.8889
+   },
+   "frontCheek897": {
+    "texelMeans": [
+     219.7,
+     128.8,
+     125.5
+    ],
+    "texelH": 3.2487,
+    "texelLevel": 0.3237,
+    "maskMean": 1.0,
+    "texelBlueOverGreen": 0.9431
+   },
+   "PATCH_over_CHEEK": {
+    "texelH": 0.9749,
+    "texelLevel": 0.9437,
+    "inThePicture": false,
+    "stillAsHRatio": 1.9045,
+    "shareByLogs": -0.039
+   },
+   "BLUSH_over_CHEEK": {
+    "texelH": 1.158,
+    "texelLevel": 0.8043,
+    "inThePicture": true,
+    "stillAsHRatio": 1.8407,
+    "shareByLogs": 0.24
+   }
+  }
+ },
+ "model": {
+  "asItStands": {
+   "H_frontCheek": 2.8282,
+   "H_PATCH": 3.6954,
+   "H_BLUSH": 3.5717,
+   "H_CHEEK": 1.9404,
+   "frontCheekMeans": [
+    226.3,
+    137.9,
+    108.7
+   ],
+   "firstBoxMeans": [
+    193.5,
+    120.9,
+    92.2
+   ],
+   "firstBoxDeepRed": 2144,
+   "ofAs2144Stay": 2144
+  },
+  "skinAfterTheGradeMadeGrey_levelKept": {
+   "H_frontCheek": 1.4786,
+   "H_PATCH": 1.6048,
+   "H_BLUSH": 1.5532,
+   "H_CHEEK": 1.3723,
+   "frontCheekMeans": [
+    182.0,
+    151.8,
+    130.1
+   ],
+   "firstBoxMeans": [
+    160.1,
+    130.5,
+    109.0
+   ],
+   "firstBoxDeepRed": 133,
+   "ofAs2144Stay": 133
+  },
+  "skinsRedOverGreenSetToTheCHEEKsMean": {
+   "H_frontCheek": 2.5096,
+   "H_PATCH": 3.6829,
+   "H_BLUSH": 3.1654,
+   "H_CHEEK": 1.9356,
+   "frontCheekMeans": [
+    211.2,
+    136.2,
+    107.3
+   ],
+   "firstBoxMeans": [
+    190.9,
+    120.7,
+    92.1
+   ],
+   "firstBoxDeepRed": 2065,
+   "ofAs2144Stay": 2002
+  },
+  "lightAndSkinSums_redOverGreen": {
+   "PATCH": 2.5721,
+   "BLUSH": 3.0988,
+   "CHEEK": 2.5616,
+   "frontCheek897": 3.157
+  },
+  "skinAfterTheGrade_redOverGreen": {
+   "PATCH": 1.9846,
+   "BLUSH": 2.3622,
+   "CHEEK": 2.0355,
+   "frontCheek897": 2.5151
+  },
+  "lightAlone_redOverGreen_sumsOverSkin": {
+   "PATCH": 1.296,
+   "BLUSH": 1.3118,
+   "CHEEK": 1.2585,
+   "frontCheek897": 1.2552
+  }
+ },
+ "map": {
+  "file": "b7431_first_box_A_beside_the_sets.3x.png",
+  "sha256_8": "263083c6",
+  "what": "the first box at three times: still A's own px on the left; on the right A in grey with PATCH red, BLUSH magenta, CHEEK green"
+ },
+ "seconds": 3.8
+}
