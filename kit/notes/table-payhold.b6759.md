@@ -4289,3 +4289,27 @@ SECOND ROAD: the raw rows by rg against the reading: card.38 on fe5aba7b at 23,6
 over the same ticks 5 cards x 21 = 105.
 NOT DONE: the seat's px of any of this; seeds 4 and 16 as drawn; any other fold or ante; 741d931e run.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.60 (no start): HOW FAR 45.59's FINDING 1 REACHES, by code and by file. It is not fe5aba7b's alone.
+45.59 finding 1 (the fold's cards ride with no hold within 275 mm and are drawn under y 740.0) was MEASURED on
+fe5aba7b and not on 0743e0b4 FOR SEED 10's FOLD. That fold is the one fold whose stamp differs between the trees.
+BY CODE (the same bytes on 0743e0b4 and fe5aba7b: src/scenes/sal tree 135345d1905d892bc679f536308c86b922283546 on
+both; the reader's lines from `const inHold` to the end of `placeOnMove` differ on 0 lines):
+- the felt's top is y 740.0 mm (config/showcase.json line 624, tableHeightM 0.74; src/scenes/table/layout.ts line
+  36). So the 131 rows are under the felt's top, by as much as 39.3 mm.
+- a fold stamped "fold" gets Sal's giver's steps: his L hold's baked track of the clip, from the key "cards_low" to
+  the toss, shove or lay (src/scenes/sal/built/handsteps.ts, "5. FOLD").
+- while it rides, the reader draws the thing at the hold's place plus where the thing lay at the touch measured
+  from the hold at the touch (`inHold`; "It does not jump to the hold"). The table's own word for a giver
+  (handsteps.ts line 68) is that at the touch the hold is within 30 mm of where the thing lies.
+- the print: at the touch the cards lie 380.9 to 445.7 mm from his drawn L hold, and from the touch to the let go
+  each card's drawn place moves by (-134.8, -34.6, +217.2) mm, the same for all five.
+BY FILE (my Dec 11 dumps of the stamps, seeds 1 to 24, the list read): Sal's folds on 0743e0b4 are 136 moves, 680
+things: 135 moves (675 things) stamped "fold" (variant 0: 39, 1: 53, 2: 43) and 1 move (5 things) stamped "idle",
+seed 10's. On fe5aba7b all 136 moves (680 things) are stamped "fold" (variant 1: 54).
+SO, by code and by file, NOT MEASURED as drawn: on 0743e0b4 the other 135 of Sal's 136 folds go by the same reader
+and the same giver as seed 10's fold does on fe5aba7b. What fe5aba7b changes is that seed 10's fold goes that way
+too. Whether those 135 are drawn under the felt's top on 0743e0b4: NOT READ; no fold stamped "fold" was in the two
+prints of 45.59, and I hold no other print of one.
+Whose it is to mend, if it is a fault, is the lead's to say: the giver is under src/scenes/sal, not the table's.
+I mail no owner. Nothing named, offered or laid; no src or test of record changed.
