@@ -63,3 +63,13 @@ ROUND 2 NAMED at 7:04:08 AM MT; nothing below is made before this push.
     its first lines:
     python3 /tmp/b7674.py b7660.potcast.07307998.s2.ticks.txt \
       b7655.potcast.07307998.s1987.ticks.txt > b7674.read.raw.txt
+
+ROUND 2 MADE (a. to c. each made). T1 to T3 STOOD
+ (b7674.read.raw.txt): RISE 1 and 0; RISE FROM UNDER 0 and 0; FELL
+ 2 and 0.
+
+ROUND 3 NAMED at 7:04:31 AM MT; nothing below is made before this push.
+ a. src/scenes/table/things.ts on 07307998: l.386 to 460 (FAR,
+    footprintHolds, baseY, pileUnder, pileAt, upOf); l.1,905 to
+    1,920 (heldUpStill); l.2,496 to 2,575 (changedSince, remember,
+    anyChange).

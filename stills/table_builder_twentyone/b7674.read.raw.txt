@@ -1,0 +1,8 @@
+PRINT b7660.potcast.07307998.s2.ticks.txt | pieces 200
+ RISE: 1 [('Donnie.18', 62157, 821.0, 827.0)]
+ RISE FROM UNDER: 0 []
+ FELL: 2 [('Sal.9', 52512, 845.0, 839.0), ('Sal.13', 52514, 857.0, 851.0)]
+PRINT b7655.potcast.07307998.s1987.ticks.txt | pieces 388
+ RISE: 0 []
+ RISE FROM UNDER: 0 []
+ FELL: 0 []
