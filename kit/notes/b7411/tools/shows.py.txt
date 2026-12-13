@@ -1,0 +1,15 @@
+# B7411 (6), after the start: at each folded card's drawn middle (px through the page's camera) the mean colour of the 5 x 5 px about it in the
+# still, on both trees; and whether it is a card back's red (r over 110, r - g over 50) or the felt's green (g over r + 20).
+import json
+from PIL import Image
+rec=json.load(open('/dev/shm/b7411/out/fold.seeds14.19.ticks6040.11728.13828.seat.rough.sheet.jpg.record.json'))
+for col in rec['columns']:
+    for tree in ('0743e0b4','7bbb89c1'):
+        im=Image.open('/dev/shm/b7411/pay.tick%d.%s.rough.png'%(col['tick'],tree)).convert('RGB'); out=[]; red=0
+        for k,v in col['places'].items():
+            if not k.startswith(tree+' card.') or 'to Sal' in k: continue
+            x,y=v['px']; px=[im.getpixel((int(round(x))+dx,int(round(y))+dy)) for dx in range(-2,3) for dy in range(-2,3)]
+            m=[sum(p[i] for p in px)/25 for i in range(3)]
+            kind='card back red' if m[0]>110 and m[0]-m[1]>50 else ('felt green' if m[1]>m[0]+20 else 'other')
+            red+= kind=='card back red'; out.append('%s%s (%d, %d, %d) %s'%(k.split()[1],' DEEPEST' if k.split()[1]==col['deepest'] else '',m[0],m[1],m[2],kind))
+        print(col['fold'],'seed',col['seed'],'tick',col['tick'],tree,'| card back red at',red,'of 5 middles |','; '.join(out))

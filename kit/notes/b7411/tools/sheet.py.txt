@@ -1,0 +1,70 @@
+#!/usr/bin/env python3
+# /dev/shm/b7411/sheet.py: B7411 (6). Joins the six rough stills (three rows of folds, two trees) into one sheet, outside the game:
+# a column a row (seed, tick); above the still drawn on 0743e0b4, below the still drawn on 7bbb89c1; beside each still a cut at three
+# times (nearest neighbour, no smoothing). The cut's box is one box a column, the same on both trees: 240 x 240 px about the mean of
+# the five folded cards' drawn middles and Sal's bone hand_R on both trees, through the page's own camera (.camera.json) and the page's
+# own lines SEENALL and HANDS. Nothing is drawn in but the seed and the tick over each column. Also writes each still as JPEG q90.
+import json, re, hashlib
+from PIL import Image, ImageDraw, ImageFont
+D='/dev/shm/b7411'; TREES=['0743e0b4','7bbb89c1']
+COLS=[('A',14,6040,'card.19',['card.10','card.13','card.19','card.39','card.48']),('B',14,11728,'card.40',['card.3','card.25','card.28','card.40','card.44']),('D',19,13828,'card.7',['card.7','card.17','card.22','card.36','card.45'])]
+W,H=1280,720; CW=240; Z=3; PAD=16; TOP=56
+def lines(tree,seed): return open('%s/d.%s.s%d.out.txt'%(D,tree,seed)).read().split('\n')
+def cards(tree,seed,tick):
+    o={}
+    for l in lines(tree,seed):
+        m=re.match(r'SEENALL \S+: tick (\d+): (card\.\d+) in the mesh "every card", drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm',l)
+        if m and int(m[1])==tick: o[m[2]]=tuple(float(m[i])/1000 for i in (3,4,5))
+    return o
+def hand(tree,seed,tick,bone):
+    for l in lines(tree,seed):
+        if l.startswith('HANDS') and 'tick %d:'%tick in l:
+            m=re.search(bone+r' under "the game" \(Scene<sal\.built<the game\) at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm',l)
+            return tuple(float(m[i])/1000 for i in (1,2,3))
+def mul(m,v): return [sum(m[c*4+r]*v[c] for c in range(4)) for r in range(4)]
+def px(cam,p):
+    e=mul(cam['inv'],[p[0],p[1],p[2],1]); c=mul(cam['proj'],e); return ((c[0]/c[3]*0.5+0.5)*W,(1-(c[1]/c[3]*0.5+0.5))*H)
+font=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSansMono.ttf',36)
+colw=W+PAD+CW*Z; sheet=Image.new('RGB',(len(COLS)*colw+(len(COLS)-1)*PAD*2, TOP+2*H+PAD),(0,0,0)); dr=ImageDraw.Draw(sheet)
+rec={'what':'sheet joined outside the game from six rough stills','columns':[],'marks':'the seed and the tick over each column, nothing else','cutScale':Z,'cutResample':'nearest','rows':['upper: drawn on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5','lower: drawn on 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e']}
+def differ(a,b,th):
+    pa,pb=a.load(),b.load(); n=0; m=0
+    for y in range(a.size[1]):
+        for x in range(a.size[0]):
+            d=max(abs(pa[x,y][k]-pb[x,y][k]) for k in range(3)); m=max(m,d); n+= d>th
+    return n,m
+for ci,(name,seed,t,deep,ids) in enumerate(COLS):
+    x0=ci*(colw+PAD*2); dr.text((x0,6),'seed %d tick %d'%(seed,t),font=font,fill=(255,255,255))
+    pts=[]; per={}
+    for tree in TREES:
+        cam=json.load(open('%s/pay.tick%d.%s.rough.png.camera.json'%(D,t,tree))); cs=cards(tree,seed,t)
+        for i in ids:
+            q=px(cam,cs[i]); pts.append(q); per['%s %s'%(tree,i)]={'mm':[round(v*1000,1) for v in cs[i]],'px':[round(q[0],1),round(q[1],1)]}
+        for bone in ('hand_R','hand_L'):
+            hp=hand(tree,seed,t,bone); q=px(cam,hp); per['%s Sal %s'%(tree,bone)]={'mm':[round(v*1000,1) for v in hp],'px':[round(q[0],1),round(q[1],1)]}
+            if bone=='hand_R': pts.append(q)
+        d=cs[deep]; hr=hand(tree,seed,t,'hand_R'); hl=hand(tree,seed,t,'hand_L'); qd=px(cam,d); qh=px(cam,hr)
+        per['%s %s to Sal hand_R'%(tree,deep)]={'mm':round(1000*sum((d[k]-hr[k])**2 for k in range(3))**.5,1),'px':round(((qd[0]-qh[0])**2+(qd[1]-qh[1])**2)**.5,1),'mm to hand_L':round(1000*sum((d[k]-hl[k])**2 for k in range(3))**.5,1)}
+    cx=sum(p[0] for p in pts)/len(pts); cy=sum(p[1] for p in pts)/len(pts)
+    bx=int(round(min(max(cx-CW/2,0),W-CW))); by=int(round(min(max(cy-CW/2,0),H-CW)))
+    inside=sum(1 for p in pts if bx<=p[0]<bx+CW and by<=p[1]<by+CW)
+    cells=[]
+    for ri,tree in enumerate(TREES):
+        f='%s/pay.tick%d.%s.rough.png'%(D,t,tree); im=Image.open(f).convert('RGB'); assert im.size==(W,H)
+        y0=TOP+ri*(H+PAD); sheet.paste(im,(x0,y0))
+        cut=im.crop((bx,by,bx+CW,by+CW)); sheet.paste(cut.resize((CW*Z,CW*Z),Image.NEAREST),(x0+W+PAD,y0)); cells.append((im,cut))
+        j='%s/out/fold.seed%d.tick%d.%s.seat.rough.jpg'%(D,seed,t,tree); im.save(j,quality=90)
+        r=json.load(open(f+'.record.json')); r['jpegOf']={'pngSha256':hashlib.sha256(open(f,'rb').read()).hexdigest(),'quality':90}; r['jpegSha256']=hashlib.sha256(open(j,'rb').read()).hexdigest()
+        json.dump(r,open(j+'.record.json','w'),indent=1)
+        cut.resize((CW*Z,CW*Z),Image.NEAREST).save('%s/out/cut.%s.%s.png'%(D,name,tree))
+    nc,mc=differ(cells[0][1],cells[1][1],8); nf,mf=differ(cells[0][0],cells[1][0],8)
+    col={'fold':name,'seed':seed,'tick':t,'deepest':deep,'boxPx':[bx,by,CW,CW],'placesInsideBox':'%d of %d'%(inside,len(pts)),'places':per,'pxDifferingOver8InCut':nc,'pxOfCut':CW*CW,'pxDifferingOver8InFrame':nf,'pxOfFrame':W*H,'pxDifferingOutsideCut':nf-nc,'greatestChannelDifference':mf,'stills':[]}
+    for tree in TREES:
+        r=json.load(open('%s/pay.tick%d.%s.rough.png.record.json'%(D,t,tree)))
+        col['stills'].append({'commitFull':r['commitFull'],'changes':r['changes'],'tier':r['tier'],'takeSha256':r['takeSha256'],'pngSha256':hashlib.sha256(open('%s/pay.tick%d.%s.rough.png'%(D,t,tree),'rb').read()).hexdigest()})
+    rec['columns'].append(col)
+    print(name,'seed',seed,'tick',t,'box',bx,by,'places inside',inside,'of',len(pts),'| px differing over 8: cut',nc,'of',CW*CW,'frame',nf,'outside the cut',nf-nc,'greatest',mf)
+    for k,v in per.items(): print('   ',k,v)
+out=D+'/out/fold.seeds14.19.ticks6040.11728.13828.seat.rough.sheet.jpg'; sheet.save(out,quality=90)
+rec['size']=list(sheet.size); rec['sha256']=hashlib.sha256(open(out,'rb').read()).hexdigest()
+json.dump(rec,open(out+'.record.json','w'),indent=1); print(out,sheet.size)
