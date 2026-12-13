@@ -1,0 +1,22 @@
+the drawer sha256 5120912a7cec9167; the browser Google Chrome for Testing 159.0.8154.6 
+6:47:32 PM before the film page: root 1961 MB, /dev/shm 1770 MB, load 1.19, memory 4594 MB
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+[113 s] frame 46 asked directly: {"index":46,"tick":92}; action laugh, tick 92, tier film; jawOpen 0.35537 (the walk of b7118: 0.35537)
+[164 s] c1_seat plain: 51.6 s; sha256 cf80c7d9a17622e5; the control's cf80c7d9a17622e5: true (no stop either way)
+[219 s] c1_seat all parts flat: 54.1 s; sha256 e2b9494865c4ef39; pieces 8; shown {"0":"ff0000","1":"00ff00","2":"0000ff","3":"ff00ff","4":"ffff00","5":"00ffff","6":"ffffff","7":"ff8000"}; hidden and colours back true; error none; triangles painted {"0":27395,"1":2462,"2":2462,"3":333,"4":1995,"5":4016,"6":10779,"7":273}
+== the lift's drawer, film: 219 s; cells 0; the head given by route {"file":"/dev/shm/c79/public/assets/men/vince-head.film.glb","bytes":9989532,"sha256":"29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":28273,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"film","sceneTier":"film","assets":"film","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}; jawOpen 0.35537; at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"film","sceneTier":"film","assets":"film","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the aim: [-0.7616,1.225,0.0725]; rows a part: {"0":16050,"1":1263,"2":1263,"3":230,"4":1117,"5":2105,"6":6039,"7":206}
+  the cells: []
+  checks: {"headAsks":1,"headSha256":"29570caa9cfa7558","cells":0,"coloursBack":true,"plainAgainTheSame":null,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  sound asks not answered with the tip's bytes: []
+  the page's notes (0): []
+the print: /dev/shm/mi/b7325/draw/print_film.json
+the film page: exit 0 (124: ended from outside at the bound of 330 s; 8: ended from outside, the print written; 7: the drawer's own stop or a failure), 220 s
+6:51:12 PM after the film page: root 1962 MB, /dev/shm 1768 MB, memory 4599 MB; processes of the shell left: 0
+files: 5, png 2, 3 MB
+e2b9494865c4ef39  /dev/shm/mi/b7325/draw/film_f46_c1_seat.parts.png
+cf80c7d9a17622e5  /dev/shm/mi/b7325/draw/film_f46_c1_seat.plain.png
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; the root tree after: status []
