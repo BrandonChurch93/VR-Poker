@@ -5473,3 +5473,60 @@ THE LEAD'S MISSES: (a) you have waited 5 minutes for this ruling, and you stoppe
 Nothing named, offered or laid.
 Mail by 11:58 PM at the latest, with the lines of 5; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7490 (5): the rule, the forecast and the tool, BEFORE the read; 11:29 PM MT Dec 12
+
+GUARD: B7490 (c) says B7477 4 named three runs, low 330 s,
+bound 500. So it did; my forecast paper (two runs, low 220,
+bound 337) stood, as the lead says. Nothing else differs.
+ONE read, on my kept copy of P3 alone (deliver/b7412/
+P3.copy.png, git-ignored); nothing inside references/approved
+is opened; no new copy; no start. Beside it, places only (no
+picture): still A, fit.npz, the film head as served (db9ba1f1).
+THE RULE (tool b7490_read.driver.py, parsed by py_compile):
+1. The sets are item 296's, from still A: PATCH (2,011 px),
+   CHEEK (1,527 px). Each set's place in the head's frame is
+   the z (front) and y (up) of its px by fit.npz; its BOX is
+   the 10th to the 90th percentile of z and of y.
+2. On P3: the ground is the median of the four corners' 20 by
+   20 px; the figure is every px over 30 from it in any
+   channel. The profile is the joined part of the figure that
+   holds most px of item 294's box (1160..1205 by 296..345).
+   The window, cols 950..1450 by rows 0..420, comes from my
+   look of item 294 (BY EYE); the marks inside it are by rule.
+3. Three outline marks, the same rule on both sides. P3: crown
+   = the part's top row; nose tip = the least col in the 200
+   rows under the crown (he faces left), its row the median of
+   the rows within 1 col of it; back = the greatest col from
+   the crown to the nose tip's row. Head file, all its meshes:
+   nose tip = the greatest z (its y the median within 1 mm of
+   it); crown = the greatest y; back = the least z at or over
+   the nose tip's y.
+4. TWO scales: depth (nose tip to back) and height (crown to
+   nose tip). Each carries the boxes onto P3 from the nose tip.
+5. PLACED only if, for BOTH sets, the two scales' box centres
+   lie nearer than half the box's smaller side, each box holds
+   100 px or more and lies 0.9 or more on the figure, no mark
+   touches the window's edge, and no node of the head file
+   carries a turn or a scale. Then the read is the MEAN
+   scale's. Else NOT READ by name; what the tool prints stays
+   in the record as NOT STANDING.
+6. The read, per box: px made linear, the mean, mean red over
+   mean green; the px count; the count of clipped px (any
+   channel at 254 or over). Beside it, second-rank: the same
+   over the box's skin-like px (red over green over blue, red
+   at 120 or more), and how far the two boxes overlap. If they
+   overlap over half the smaller box: NOT TOLD APART.
+FORECAST (from item 294 (b), the by-eye box 1.7399): the two
+scales differ by 8 percent (held: under 15); PLACED: yes, 0.6;
+PATCH 1.74 (held 1.55 to 1.95); CHEEK 1.80 (1.60 to 2.10);
+PATCH over CHEEK 0.97 (0.85 to 1.10); clipped 0 in both.
+Seconds: low 2, high 10, bound 60.
+WHAT IT GIVES: whether the approved side picture shows the
+patch's place redder than the cheek's, beside 1.90 drawn.
+WHAT IT CANNOT GIVE: what F3 would show; a proof that the
+painter's head is the head file's (the two scales are the
+only check of it); the CHEEK set as the side view sees it (it
+was cut from the seat's view; its mean nx is printed); hair,
+ear or moustache px inside a box told apart from skin, other
+than by the skin-like count.
