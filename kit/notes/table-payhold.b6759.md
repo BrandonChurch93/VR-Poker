@@ -7985,3 +7985,11 @@ G6. SECONDS (the lines that carry seconds): the row under 1 s; the whole start u
 G7. PROCESSES: one vitest, one worker; at most 5 lines by the loop's pgrep.
 G8. LOWS: memory never under 5,000 MB; / never under 1,640 MB.
 A red I did not forecast is mailed first.
+
+## 45.187 THE ONE START OF B7723 6, MEASURED. Tree 135994577fd929f61d2dcb374ff86ceed16774d0 with the one throwaway (status "?? tests/zz_h_slideback.test.ts", sha256 checked by the script); START 10:05:13 AM, END 10:05:17 AM MT; exit 0; 3.05226 s (bound 60 s); no retry; pgrep 0 before, 0 after; the throwaway taken out, tree status 0 after. Kept whole: kit/notes/b7723/t.13599457.throwaway.out.txt, t.lows.txt.
+PRINTS: "H TRIAL (throwaway, B7723 6): the pile's tops over the felt, mm: [6,12,18,24]". The row's own: "MEASURED a card with its edge over the pot's pile (stack.Donnie.14, stack.Vince.14, stack.Sal.14), asked back past it: stopped by stack.Donnie.14, 28.7 mm from where it lay, 1 ticks; highest over the felt 0.00 mm; its middle nearer a stack it lay over by 0.000 mm; the pile moved 0.000 mm; ...". The file's: "0 pairs at rest in one another at their own height but these, counted apart: 0 of a man's own two piles as the table lays them, 0 of the pot's own stacks as a night laid them".
+COUNTS: 1 file, 12 tests, 1 not red, 11 skipped, 0 red. The row 381 ms; the file 384 ms; vitest's duration 1.24 s.
+FORECAST AGAINST PRINT: G1 STOOD (exit 0). G2 STOOD (the row not red: every line l.450 to l.500). G3 STOOD (l.118 not red). G4 STOOD ([6,12,18,24]). G5 STOOD (1 and 11 of 12). G6 STOOD (0.381 s; 3.05 s). G7 STOOD (5 at the most). G8 STOOD (lows in 3 reads: memory 7,073 MB, / 1,887 MB).
+So: the red of l.118 in the first start came with the throw at l.449 and not with H. MEASURED now, where 45.184 had it RECKONED.
+THEN, B7723 7, on paper: kit/notes/b7723/PAGE.cost.md. Read for it: money.ts l.29 to l.31; onmove.ts l.155 to l.165.
+A DIFFERENCE SAID (the Guard): B7714 6 carried the men's counts "Vince's 19 on counts 5 to 77, Donnie's 16 on 17 to 77"; by money.ts l.125 the waits are 1 to 73 and 1 to 61 ticks from the tick of making. My paper stands on the file; which count 0 his sum uses: UNKNOWN.

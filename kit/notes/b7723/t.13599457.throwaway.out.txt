@@ -1,0 +1,22 @@
+commit 135994577fd929f61d2dcb374ff86ceed16774d0 changes before the throwaway 0; with it: ?? tests/zz_h_slideback.test.ts ; / free 1890 MB; START 10:05:13 AM; available 7339 MB; processes before 0
+COMMAND timeout 60 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/zz_h_slideback.test.ts -t "asked back past the pile"
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_h_slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay
+H TRIAL (throwaway, B7723 6): the pile's tops over the felt, mm: [6,12,18,24]
+MEASURED a card with its edge over the pot's pile (stack.Donnie.14, stack.Vince.14, stack.Sal.14), asked back past it: stopped by stack.Donnie.14, 28.7 mm from where it lay, 1 ticks; highest over the felt 0.00 mm; its middle nearer a stack it lay over by 0.000 mm; the pile moved 0.000 mm; laid under the top stack's overhang: stopped by stack.Sal.14, highest over the felt 0.00 mm
+
+stdout | tests/zz_h_slideback.test.ts
+MEASURED over every world of this file at its row's end: 0 pairs at rest in one another at their own height but these, counted apart: 0 of a man's own two piles as the table lays them, 0 of the pot's own stacks as a night laid them
+
+ ✓ |unit| tests/zz_h_slideback.test.ts (12 tests | 11 skipped) 384ms
+     ✓ a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay  381ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed | 11 skipped (12)
+   Start at  17:05:14
+   Duration  1.24s (transform 569ms, setup 0ms, import 692ms, tests 384ms, environment 0ms)
+
+exit 0 seconds 3.05226; / free 1890 MB; END 10:05:17 AM; available 7359 MB
+LOWS in 3 reads a second apart: memory available 7073 MB, / free 1887 MB, vitest processes at once the most 5
