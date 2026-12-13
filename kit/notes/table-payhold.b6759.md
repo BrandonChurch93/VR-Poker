@@ -6440,3 +6440,54 @@ l.157 alone, for `hidden` (l.162, l.184). After `holdStack` `where` is "man" and
 WHICH PRINT WOULD MAKE IT FALL: "hidden true" on any line of the four; a drawn place of the four that differs from n; a
 world line, a hold line, a line of Donnie's or of another stack that differs from n; a to-place of the four that differs
 (that would be `freePotPlace`); not exit 0; seconds outside 48 to 66.
+
+## 45.102 B7549 7 and 8: the ONE start on c3d3f898 against the forecast of 45.101 (6f806986); the lines of the two things that stay
+
+Written at 1:06:20 AM MT (clock read by the command that wrote this line). / free 1906 MB, memory available 7354 MB (MEASURED).
+
+THE START (MEASURED): pgrep 0 before it; one read: / free 1,922 MB, memory 7,362 MB. ONE start of ONE process on
+c3d3f898c1349a176f88651d7aa6dd4604c1ee09 with the one untracked probe ("call.0" 44; taken out after; tree clean).
+START 1:03:47 AM, END 1:04:40 AM (the script's clock), exit 0, 1 passed, 53.47 s (forecast 55, low 48, high 66).
+/ free 1,922 MB after, memory 7,355 MB. The forecast's commit is stamped 1:03:37 AM, 10 s before the start.
+Print: kit/notes/b7549/c.c3d3f898.c44.s1987.Donnie.txt. No bar MET, nothing named. "Drawn" is the reader's place; no picture.
+
+### The print against the forecast: NO FALL
+
+| forecast | print |
+|---|---|
+| 1. every count drawn; "hidden true" on 0 lines | 0 lines (n: 80) |
+| 2. on counts 0 to 43 the four at 340.4 773.0 9.4; 345.7 767.0 10.4; 346.5 761.0 10.0; 341.1 755.0 4.1; stands on 0 and 25 to 43, as-the-world 1 to 24 | the same places, one place each on all 44 counts; 20 and 24 counts; drawn off the world 0.0 mm |
+| 3. the four's 452 drawn lines differ from n on 80, in the word after "hidden" alone | 80, that word alone; counts 0 and 25 to 43 for each of the four |
+| 4. ride 45.6, 42.7, 42.7, 40.4 on 67; after the let go 154.6, 211.5, 281.0, 259.4 on 75, 76, 75, 78 | the same numbers and counts |
+| 5. the other stacks' 726 lines, Donnie's 121, the four's world and hold lines: 0 differ; 818, 694, 694 | 0, 0, 0 and 0; 818, 694, 694 |
+Two lines of the print differ that are no line of the world: its own seconds ("SEATED after 0.8 s" for 0.7, "END ... after
+49.9 s" for 51.6). I did not name them in the forecast.
+
+DID ANY LINE OF ANOTHER MAN'S STACKS MOVE: the print reads the stacks stamped with Donnie's seat alone: the four, and two
+more in an older move of his (stack.Sal.14, stack.Donnie.18): 0 of their 726 lines differ. A stack in another man's move:
+NOT READ by this print. By file the three lines write no thing but the taken stacks of the one payment (RECKONED).
+
+### B7549 8, by file alone (read, not judged; the numbers are 9bb19190's lines unless said)
+
+THE FOUR SHOW ALL AT ONCE (on count 1 on 9bb19190; on count 0 on c3d3f898):
+- src/scenes/table/index.ts l.121, l.122: the top up's event makes the stacks (`bringStacks`); l.113: the call's event pays
+  (`pushToPot`, kind "call"). Both on tick 38868 (the print: the four are stamped "call ... first 38868"). Which line of
+  src/game puts both events on one tick: NOT READ (game.ts l.1208 emits the top up; another unit's file).
+- src/scenes/table/money.ts l.237 to l.241 (the 10 lines; l.238 to l.242 on c3d3f898): one loop lays each of the four on
+  pile 0 (`layAt` at `pileAt(seat, 0, k)`) on that one tick. No line gives them a tick each.
+- src/scenes/table/onmove.ts l.161, l.162: on count 0 his action is not written yet, so the part is "stands" at the stamp's
+  place and `hidden` is `notOutYet` (l.157): true on 9bb19190 (`mvFromHand`), false on c3d3f898.
+- onmove.ts l.163, l.164: on counts 1 to 24 `stepsOnMove` (l.38 to l.46) gives null, so the stack is drawn where the world
+  has it. Which of l.41 and l.43 to l.45 gives the null: NOT READ.
+- src/scenes/table/draw.ts l.1961: a hidden one is passed over; else it is drawn.
+- Why his wrist is 301.5 mm from them: the line in reach.ts NOT READ. The print: the top up's clip is on step 0 on 38868.
+
+hand_R'S STEP ON 25 (38893), as 45.100 has it:
+- money.ts l.166: on the tick the call is seen begun (38892) `restampFor` writes the stamp anew (handsteps.ts l.448 to
+  l.456; l.453 `mvSince`).
+- src/scenes/men/reach.ts (the men's, read only) l.985 `onMove` (l.708 to l.733; l.724 asks `mvSince` against his
+  action's) gives a stack from 38893; l.1016 `paced`; l.1026, l.1027 put the wrist `along` of the way in; l.1031 calls
+  `solveArm` (l.327 to l.350), which writes the bones. That it is l.1031 and not l.1034 to l.1049: my reading, not shown.
+- On 38892 `on` is null: l.987 or l.999. Which: NOT READ.
+
+NOT DONE: seeds 2 and 3; C3; the 14 test files; a test of record; a build; film; tsc on c3d3f898.
