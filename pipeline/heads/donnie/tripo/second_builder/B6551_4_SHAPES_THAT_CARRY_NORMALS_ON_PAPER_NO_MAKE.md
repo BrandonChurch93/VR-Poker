@@ -17990,3 +17990,40 @@ Church. GUARD: eight ROADS in three files, not eight files.
 s. Whether the top can be typed in the same replaced text: NOT
 TRIED.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7550 5: the top against the moved light, four runs, written 1:07 AM MT Dec 13: item 309
+B7550 4 and 5: the ONE start SPENT, two runs, exit 0, 219.7 s,
+memory's least 2,215 MB; forecast first at bf4816475; paper
+B7550_5_ONE_SHORT_PAPER.md at 8906ca792. The moved fill at 0.8
+with Donnie's top at 0 (X) and at 0.5 (Y). A reading; no mend.
+Nothing MET.
+MISSES: Y's cheek FELL: forecast 400 to 800 px clipped, drawn
+212; I leaned on the refit. My reckoned clip counts have
+fallen twice; not to lean on. B7544's paper gave the lamp's
+cone as 72 deg: WRONG for the live light, 38 deg (look.json
+13; look.ts 161 to 172). Which channel clips, unread in B7544:
+read now, RED alone in all six stills.
+DRAWN. X: PATCH 2.1366 (1.19 times P3's), 0 clipped, level
+0.4085; CHEEK 0 of 1,527 clipped, 2.3040 (1.27 times), level
+0.3892; patch over cheek 0.9273. Y: PATCH 2.1419, 0 clipped,
+level 0.4099; CHEEK 212 clipped, 1.9680, level 0.5462; patch
+over cheek 1.0884, clipped left out 1.0639. All other
+forecasts HELD.
+THE FOUR RUNS (top, fill: cheek clipped): 0, 0.8: 0; 0.5, 0.8:
+212; 1, 0.8: 996; 1, 1.2: 1,187. CAN tell: the moved light
+alone burns no cheek px; the burn needs the top and starts
+under half of it; the cheek's level is a straight line in the
+top (0.157, 0.156 a half); the top does not reach the patch
+(level moves 0.0028); unclipped the cheek reads redder than
+P3's. CANNOT: where under 0.5 the first px clips; any pair
+that gives P3's two readings; what the top does beyond the two
+sets.
+BY FILE ALONE: the lamp's own spot, cone 38 deg, bulb at rest
+0, 1.61, 0 (layout.ts 277 to 287) aimed down: the cheek's
+place lies 65.5 deg off the axis: at rest it does NOT reach;
+the bulb's place at tick 190 NOT READ. The wide: strength
+times 0 (look.ts 59; look.json 32): no light. The neon: reach
+1.65 m with the lamp at 1 (lights.ts 1078 to 1081); the file's
+note puts Donnie at 2.15 m or more; the lamp's level at the
+tick NOT READ.
+- Tally: 816 cells, 185 not held, 5 not judged.
