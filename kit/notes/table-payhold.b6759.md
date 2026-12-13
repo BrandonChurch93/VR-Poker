@@ -6910,3 +6910,18 @@ Written at 2:57:33 AM MT (clock read by the command that wrote this line). Zero 
 So by file the men's namer names no tick on counts 2 to 25, and part 2 of the forecast of 45.110 no longer rests on a guess of mine.
 Read beside it, cause still UNKNOWN: reach.ts l.718 takes for the wrist's way only stacks whose stamp's kind is in PUSH_KINDS.
 NOT DONE: as 45.110. The hold stays FOUND, NOT MENDED. No bar MET.
+
+## 45.112 B7597 3: the scratch commit and the forecast, pushed before the start
+
+Written at 3:02:36 AM MT (clock read by the command that wrote this line).
+- Scratch commit d8ea58d1954d18f86c5b3f5d714d0c3cc4a5cd51 on agent/blender-table-trial-payc30743, over c3d3f898: one line of
+  src/scenes/table/onmove.ts (l.44), 1 added, 1 taken out:
+  -  const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
+  +  const alone = hasGiver(move.seat) && typeof t.data.heldSince !== "number" ? aloneSteps(move, Number(t.data.mvKnown)) : null;
+  Scratch: not named, not offered, not laid. tsc not run on it (not in the grant: one process).
+- THE FORECAST: 45.110 holds all seven parts as they are forecast, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt; nothing is
+  added or changed here but that part 2 no longer rests on my 8 in 10 (45.111).
+- ONE start, ONE process (count of processes: 1), alone on my machine: the probe as pushed at 2d3ecf01, unchanged (cmp: the same),
+  ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
+  Script: kit/notes/b7597/run.sh.txt. Seconds: forecast 44, low 37, high 52, bound 65. Floors read before the start: / 1,640 MB,
+  memory 5,000 MB; under either, no start. No retry, no second start.
