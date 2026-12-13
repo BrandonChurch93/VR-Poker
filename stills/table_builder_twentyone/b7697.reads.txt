@@ -125,3 +125,8 @@ ROUND 5 NAMED at 9:17:41 AM MT, nothing of it made yet. No start.
     the form and size of a kind's outline (B7697 5 iv).
  b. the paper b7697.paper.txt is written of my b7697.read.raw.txt
     and of the lines above; no new reading.
+
+ROUND 5 MADE by 9:17:45 AM MT: kinds.ts l.1 to l.45 read. A stack
+is a box 134 mm across, 6 tall, 63 deep (l.39). The kinds after
+l.45 are NOT READ. The paper is written next; no further read, no
+start.

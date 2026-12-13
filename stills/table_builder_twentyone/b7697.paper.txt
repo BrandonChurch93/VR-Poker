@@ -1,0 +1,160 @@
+B7697, PAPER OF THE TABLE'S SECOND BUILDER, written 9:18:58 AM MT, Dec 13.
+THE ONE START of B7697 (6) is made (seed 2, the ninth print); no
+retry. NOT CAST by the first table. Headset: UNKNOWN. Nothing MET,
+nothing chosen, nothing offered, nothing typed in any tree. FOUND,
+NOT MENDED. No file of record changed; the probe was in tests for
+the run alone and is out. Reads and checks named first, by round:
+b7697.reads.txt (08930466, c8c1b6ff, 7fff66a0, ec92e712, 672a9047).
+
+MY MISSES
+ 1. WITHDRAWN (B7697 3): "the lander is raised in its stead" under
+    W2, of my paper 46a09e62. I wrote it without reckoning it from
+    my own column. See THE LANDER below.
+ 2. Two forecasts of the name search fell (P9 for "near"; the count
+    of the word deg): the word is in two comments of the eighth,
+    and "turn deg" is in two head lines. No name is hidden now.
+ 3. L6's second clause FELL: 18 landings, not 10 or fewer, have the
+    lander's outline over a lying middle at its height and no
+    rising after.
+ 4. NOT SAID BEFORE: my probe asks the table's own footprintHolds
+    (things.ts l.393), and each ask adds one to the count
+    PILE_TALLY.holds (l.396; "turns" at l.407). So "nothing of the
+    world is written" is true of the world and not of that tally.
+    The seventh and eighth prints did the same. By the file's own
+    comment (l.422 to l.424) the table reads neither count: STATED
+    from the comment, not followed further. The three runs' ticks,
+    wide and rise prints agree by sha256.
+ 5. No heartbeat between 7:56:41 and 9:08:49 AM: no turn of mine
+    was open then; nothing ran.
+GUARD: two places. (a) B7697 (2) takes "the lander's outline covers
+the lying riser's middle 22 of 22" as measured; my label 1161178d
+had it STATED. By this turn's read of the eighth print whole, its
+l.254 keeps as a tie only a stack whose outline holds the riser's
+middle; and the land rows count it for the 19 of the pot (T, 19 of
+19). So it is now MEASURED: 27 of 27 by l.254, 19 of 19 by row.
+(b) the mail B7697 calls "of 7:58 AM" has my clock read 7:57:51 AM.
+
+THE START: bash /tmp/b7697.sh (pushed as b7697.sh.txt), seed 2 on
+07307998 detached, one process, the ninth print (sha256
+2755de5faf76dea4c747e9d029427e7e07dcfe5181c9842f52abd87b998405f8;
+35 lines in and 5 out against the eighth; parsed by esbuild, exit
+0; sha256, diff and forecasts pushed first, 7fff66a0). 9:12:37 to
+9:16:09 AM MT. EXIT 0; 210 s by the wall, Duration 207.98 s
+(Headset: UNKNOWN). Available column 7,173 MB before, 6,548 at the
+least, 7,145 after; / 7,863 MB before, 7,836 at the least, 7,861
+after. Running 0 before and after; home 7a5b884d, 0 changes, zz 0.
+ L1 STOOD (210 s). L2 STOOD: the ticks print has the seventh's
+ sha256 again, 465f9ca5...119c: the helper's name is mended. L3
+ STOOD: wide aa784987...68ee; the rise print whole 69b7098d...38de,
+ the eighth's. L4 STOOD (T, 19 of 19). L5 STOOD (0 stacks took the
+ word pot while lying, so the rows hold every landing in the pot).
+ L6 STOOD in its first clause (37), FELL in its second (18). L7
+ STOOD (0). L8 STOOD (34). L9 STOOD (200 landings, 34 places).
+ K1, K2 STOOD (round 4). J1 STOOD (round 1).
+
+WHAT A ROW IS (land print b7697.potcast.07307998.s2.land.txt,
+sha256 d32e8931...9cf9, 200 rows): a stack with the spot word "pot"
+on the first tick of its rest (no way, no hand, on the table).
+Beside it every stack at rest whose outline holds its middle or
+whose middle its outline holds, with since, place, turn, way, and
+whether the two heights are the same number to the last bit.
+
+(5 i) THE MOST STACKS LYING IN THE POT AT ONE TIME, seed 2: 34,
+first at tick 14,316. MEASURED: counted by the probe on each of
+71,492 ticks (the line ZZPOT LANDS of the sum print).
+ The 1987 night: UNKNOWN (its prints are the seventh's and hold no
+ landing; the ninth is granted for seed 2 alone).
+
+(5 ii) EVERY FLAT PLACE A STACK CAME TO REST AT IN THE POT, seed 2,
+x,z in mm with its count of landings; 34 places, 200 landings.
+MEASURED by python3 /tmp/b7697.py (b7697.read.raw.txt, PLACES).
+  -15.29,9.50      12   -61.44,27.60      8   21.41,-91.01      2
+  0.00,0.00        12   64.44,-7.72       8   91.74,2.71        2
+  10.72,29.28      12   22.64,-65.93      6   -17.42,-91.86     1
+  5.32,-24.89      12   -70.42,-23.44     5   -60.60,-71.20     1
+  -33.19,29.03     11   70.05,-30.41      5   -92.20,-15.56     1
+  -35.27,-7.21     11   -38.53,-70.68     4   0.55,-93.50       1
+  -53.97,-1.69     11   -84.40,2.23       4   83.11,42.83       1
+  -9.11,-46.74     11   81.14,14.84       4   83.74,-41.60      1
+  35.54,-18.90     11   -57.86,-68.94     3   86.17,36.28       1
+  45.17,-34.63     11   23.65,-83.02      3   89.30,-27.70      1
+  46.54,20.65      11   -69.81,62.20      2
+  -30.23,-54.54     9   -91.76,17.97      2
+ All 200 are of kind stack, words table|-|pot|-1, half height 3.00
+ mm. Heights mm with landings: 743: 12; 749: 24; 755: 12; 761: 8;
+ 767: 26; 773: 37; 779: 33; 785: 19; 791: 16; 797: 7; 803: 4; 809:
+ 2. Landings of a stack anywhere on the table: 489, of which 60 on
+ the first tick stepped. The 1987 night: UNKNOWN.
+
+(5 iii) OF THE 200 LANDINGS IN THE POT, seed 2, MEASURED by the
+same script (COUNTS), a lying stack being one at rest since an
+earlier tick:
+ the lander's outline over a lying stack's middle AT ITS HEIGHT
+  (the same number to the last bit): 37 landings (M2's case);
+ a lying stack's outline over the lander's middle at its height: 0;
+ both on one landing: 0;
+ at any height: the lander's outline over a lying middle, 188; a
+  lying outline over the lander's middle, 188; no stack near, 12
+  (the 12 at 0.00, 0.00 at 743 mm, the first of each pot);
+ a fellow come to rest on the same tick at its height: 0;
+ a lying stack within 0.001 mm of its height and not the same
+  number: 0.
+ THE 37, by the lander's place (of all landings at that place):
+  10.72,29.28: 12 of 12    64.44,-7.72: 8 of 8
+  -70.42,-23.44: 5 of 5    81.14,14.84: 4 of 4
+  91.74,2.71: 2 of 2       86.17,36.28: 1 of 1
+  -92.20,-15.56: 1 of 1    22.64,-65.93: 2 of 6
+  -84.40,2.23: 1 of 4      21.41,-91.01: 1 of 2
+ and by the stacks lying in the pot as it lands: 4: 12; 13: 7; 14:
+ 1; 15: 2; 16: 5; 19: 4; 20: 1; 23: 2; 25: 1; 29: 1; 31: 1.
+ Each of the 12 pots has the first of these: the stack that comes
+ to rest at 10.72, 29.28 at 749 mm when 4 lie, over the middle of
+ the one at -15.29, 9.50 at 749 mm (32.67 mm off).
+ OF THE 37 (round 4, K1): in 19 the lander is the earlier of the
+ list and the lying stack rises on the next tick (the 19 risings of
+ the pot that are not steps, T 19 of 19); in 18 the lander is the
+ later of the list and nothing rises: the two stay at one height,
+ the lander's outline over the lying one's middle. How long those
+ 18 pairs lie so: UNKNOWN. The 37 rows whole: b7697.read.raw.txt.
+ The 1987 night: UNKNOWN.
+
+(5 iv) THE OUTLINE, BY KIND, READ BY FILE at 07307998 (things.ts
+l.392 to l.414, kinds.ts l.1 to l.45; the kinds after l.45 NOT
+READ):
+ The question: does the flat thing g, where it lies, cover the
+ point x,z. Farther than 130 mm on x or on z: no.
+ A disc: yes within half its size across (roll 66 mm across, glass
+ 78, whiskey bottle 92).
+ A box: yes within the circle that fits in it; no past its corner;
+ between, the point is turned by the thing's turn into the box's
+ own lines and held if within half across and half deep.
+  stack: box 134 mm across, 63 deep (6 tall). So: held within 31.5
+   mm whatever the turn; not past 74.04 mm (RECKONED: half of the
+   root of 134*134 + 63*63); between, by its turn.
+  bill: box 134 by 63. card: box 63.5 by 89.
+ My rows ask it of stacks alone: lander and lying are both of kind
+ stack. Loose bills or other kinds in the pot: not in the print,
+ UNKNOWN.
+
+THE LANDER UNDER W2 (B7697 3): WITHDRAWN, from my rows. In the 22
+risings that are not steps the lying stack's outline does not hold
+the lander's middle (riserHolds no, 22 of 22; a2 is 0 of 200). The
+pile's rule lifts a thing over a top under its middle; nothing is
+under the lander's middle; so with the lying one kept the lower,
+the lander is NOT raised: RECKONED. The two would lie at one
+height, one's outline over the other's middle, as the 18 above lie
+today. Mine agrees there with the word carried from the first
+table. How W2 would be typed: UNKNOWN; it is typed nowhere.
+
+FOR THE HEAP LAID AHEAD, RECKONED from the rows, nothing chosen:
+the pot's stacks come to rest at 34 flat places on 12 heights (743
+to 809 mm by 6); at 7 of the places every landing is M2's case, at
+3 some; 163 of 200 landings are not. The same place takes its
+stack at more than one height (64.44, -7.72 at 773 and at 779 mm),
+so a place alone does not give the height. What line gives a stack
+its place in the pot: NOT READ by me.
+
+UNKNOWN: the 1987 night's landings; any other seed; how long the 18
+pairs lie at one height; bills and other kinds in the pot; where a
+lander goes under M2; the game as joined in a headset.
+N, C and OLD stay scratch.
