@@ -1,0 +1,24 @@
+c305.py, label x1: kept prints only, zero starts. In a row of marks a digit is a px at Lum 40 or over; a letter is a px under Lum 40 (b = mark 1 hollow, h = mark 7 skin).
+A = c301u.second.json (head public__assets__men__donnie-head.film.glb): left point 2111 at px [760.1, 542.7], box x 757 to 766, y 542 to 547; patch x 715 to 805, y 513 to 573
+B = c301w.second.json (head base.film.glb): left point 1705 at px [762.1, 545.9], box x 759 to 768, y 545 to 550; patch x 717 to 807, y 516 to 576
+C = c301v.second.json (head m1.film.glb): left point 1705 at px [762.4, 550.5], box x 759 to 768, y 549 to 554; patch x 717 to 807, y 520 to 580
+   A at its OWN box, box x 757 to 766, y 542 to 547: hollow 43, skin 17, other marks 0; dark px of the piece 43; dark skin px 0 | rows 777bbbbbbb 777bbbbbbb 777bbbbbbb 777bbbbbbb 77bbbbbbbb 777bbbbbbb
+      the read's own counts: by mark [0, 43, 0, 0, 0, 0, 0, 17], dark by mark [0, 43, 0, 0, 0, 0, 0, 0], dark px of the piece 43: AGREE
+   A at B's PX box, box x 759 to 768, y 545 to 550: hollow 50, skin 10, other marks 0; dark px of the piece 50; dark skin px 0 | rows 7bbbbbbbbb bbbbbbbbbb 7bbbbbbbbb 7bbbbbbbbb 77bbbbbbbb 77777bbbbb
+   A at B's POINT 1705 (in A at px 762.42, 550.48), box x 759 to 768, y 549 to 554: hollow 31, skin 29, other marks 0; dark px of the piece 30; dark skin px 0 | rows 77bbbbbbbb 77777bbbbb 77777bbbbb 77777bbbbb 777777bbbb 7777771bbb
+   A at C's PX box, box x 759 to 768, y 549 to 554: hollow 31, skin 29, other marks 0; dark px of the piece 30; dark skin px 0 | rows 77bbbbbbbb 77777bbbbb 77777bbbbb 77777bbbbb 777777bbbb 7777771bbb
+   A at C's POINT 1705 (in A at px 762.42, 550.48), box x 759 to 768, y 549 to 554: hollow 31, skin 29, other marks 0; dark px of the piece 30; dark skin px 0 | rows 77bbbbbbbb 77777bbbbb 77777bbbbb 77777bbbbb 777777bbbb 7777771bbb
+   B at its OWN box, box x 759 to 768, y 545 to 550: hollow 27, skin 33, other marks 0; dark px of the piece 27; dark skin px 0 | rows 777bbbbbbb 7777bbbbbb 77777bbbbb 777777bbbb 7777777bbb 77777777bb
+      the read's own counts: by mark [0, 27, 0, 0, 0, 0, 0, 33], dark by mark [0, 27, 0, 0, 0, 0, 0, 0], dark px of the piece 27: AGREE
+   B at A's PX box, box x 757 to 766, y 542 to 547: hollow 31, skin 29, other marks 0; dark px of the piece 31; dark skin px 2 | rows 777hbbbbbb 777bbbbbbb 777hbbbbbb 77777bbbbb 777777bbbb 7777777bbb
+   B at A's POINT 2111: NOT READ: B's loop list does not hold point 2111
+   B at C's PX box, box x 759 to 768, y 549 to 554: hollow 9, skin 51, other marks 0; dark px of the piece 9; dark skin px 0 | rows 7777777bbb 77777777bb 77777777bb 777777777b 777777777b 7777777777
+   B at C's POINT 1705 (in B at px 762.09, 545.91), box x 759 to 768, y 545 to 550: hollow 27, skin 33, other marks 0; dark px of the piece 27; dark skin px 0 | rows 777bbbbbbb 7777bbbbbb 77777bbbbb 777777bbbb 7777777bbb 77777777bb
+   C at its OWN box, box x 759 to 768, y 549 to 554: hollow 29, skin 31, other marks 0; dark px of the piece 28; dark skin px 0 | rows 7777bbbbbb 77777bbbbb 77777bbbbb 77777bbbbb 777777bbbb 7777771bbb
+      the read's own counts: by mark [0, 29, 0, 0, 0, 0, 0, 31], dark by mark [0, 28, 0, 0, 0, 0, 0, 0], dark px of the piece 28: AGREE
+   C at A's PX box, box x 757 to 766, y 542 to 547: hollow 39, skin 21, other marks 0; dark px of the piece 39; dark skin px 0 | rows 7777bbbbbb 7777bbbbbb 7777bbbbbb 777bbbbbbb 777bbbbbbb 777bbbbbbb
+   C at A's POINT 2111: NOT READ: C's loop list does not hold point 2111
+   C at B's PX box, box x 759 to 768, y 545 to 550: hollow 46, skin 14, other marks 0; dark px of the piece 46; dark skin px 0 | rows 7bbbbbbbbb 7bbbbbbbbb 7bbbbbbbbb 7b7bbbbbbb 7777bbbbbb 77777bbbbb
+   C at B's POINT 1705 (in C at px 762.42, 550.48), box x 759 to 768, y 549 to 554: hollow 29, skin 31, other marks 0; dark px of the piece 28; dark skin px 0 | rows 7777bbbbbb 77777bbbbb 77777bbbbb 77777bbbbb 777777bbbb 7777771bbb
+A reading of kept prints: no bar, no limit, no mend, nothing MET; no cause claimed beyond the counts.
+(0 lines left out of 23; limit 30; the whole print: /tmp/l99/c305py.x1.full.txt)

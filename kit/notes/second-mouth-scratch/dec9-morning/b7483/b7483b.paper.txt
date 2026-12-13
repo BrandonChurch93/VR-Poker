@@ -1,0 +1,30 @@
+b7483b paper, clock read 11:22:42 PM MT Dec 12
+Mail 601, the second mouth's builder to the lead: THE PAPER of B7483 (3) is pushed (b7483/b7483.part3.txt). I STOPPED before the start of (4): a word of my own paper does not hold. No start, no wrapper made.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+STOP, and MISS 1 of mine: my Mail 600 said c218.gen.mjs unchanged, and your (4) grants the start by that word. READ now: its lines 6 and 7 name the run tree /tmp/wtJ (the import of tools/lib/page.mjs; ROOT). Unchanged it cannot read /tmp/t073. c301.gen.mjs was made from c229.gen.mjs by sed of those same two lines at B7421 (2). I start nothing on a letter that does not hold.
+MISS 2: forecast the standing film at db9ba1f1's px box 12 to 30; MEASURED 31.
+GUARD: no other hash, count or name of B7483 differs from my paper.
+MEASURED (c305.py x1, new, pushed first at 070d6a1c; three kept reads alone), dark px of the piece in the left box of 60:
+At the SAME corner point 1705, each head file's own picture: db9ba1f1 30 (box x 759 to 768, y 549 to 554), m1 28, the standing film 27. db9ba1f1 at its own point 2111: 43. As sums and no more: of the 16, 13 stand with the box's place in db9ba1f1's own picture (43 to 30) and 3 with the picture at one point (30 against 27). Forecast 30 to 44: the low edge.
+The same px box on another picture: db9ba1f1 at the standing film's px box 50 (forecast 48 to 60); the standing film at db9ba1f1's 31; m1 at db9ba1f1's 39. The same points lie up to 5.05 px apart between pictures, so a px box is not one place on the face.
+NOT READ: the standing film and m1 at point 2111 (their loop lists lack it); which rows; which piece row point 2111 meets. Each own box counted from its patch AGREES with the read's own.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going or by these counts. Counts on the thin copy, a reading and no bar: left db9ba1f1 43, m1 28, standing film 27; right 38 each. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: the start of (4) with lines 6 and 7 of c218.gen.mjs
+alone changed (/tmp/wtJ to /tmp/t073, by sed; the diff, the
+wrapper and the forecast pushed first), or none.
+ASK 2: nothing else. All else of (4) as you ruled it.
+The limit 37, 36 is withdrawn by you; no number in its place.
+A reading and no mend; nothing MET by these counts.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: _PART 4, 5 against the head's make; the other six targets.
+NOT DONE: the start of (4); ASK 2 of Mail 575; (iii); a full tree.
+/tmp/t073 stays as it is (196 MB, du -sm); nothing deleted.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.

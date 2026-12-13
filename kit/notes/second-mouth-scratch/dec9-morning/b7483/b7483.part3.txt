@@ -1,0 +1,23 @@
+B7483 (3), the second mouth's builder: one paper, by file from three kept prints, zero starts. Clock last read 11:21:15 PM MT, Dec 12.
+Tool: python3 -B c305.py 30 x1 c301u.second.json c301w.second.json c301v.second.json (pushed first at 070d6a1c with the words; rc 0; the
+whole print c305py.x1.full.txt, 23 lines). A = db9ba1f1's read on the thin copy; B = the standing film's; C = m1's.
+A reading: no bar, no limit, no mend, nothing MET; no cause claimed beyond what the counts say.
+
+MISS of mine: forecast B at A's px box 12 to 30; MEASURED 31.
+Inside the forecast: A at point 1705: 30 to 44, was 30 (the low edge); A at B's px box 48 to 60, was 50; C's own 28; each own box AGREES.
+
+THE COUNTS: dark px of the piece (all of mark 1, the tool's hollow) in the left box of 60 px; hollow px / skin px beside.
+ 1. THE SAME CORNER POINT 1705, each head file's own picture, the box laid by the tool's rule at that point:
+      db9ba1f1 (A): 30 (hollow 31, skin 29); point 1705 at px 762.42, 550.48; box x 759 to 768, y 549 to 554
+      m1 (C):       28 (hollow 29, skin 31); point 1705 at px 762.42, 550.48; the same box (C's own)
+      standing film (B): 27 (hollow 27, skin 33); point 1705 at px 762.09, 545.91; box x 759 to 768, y 545 to 550 (B's own)
+ 2. db9ba1f1 at its own corner point 2111 (box x 757 to 766, y 542 to 547): 43 (hollow 43, skin 17).
+    The standing film and m1 at point 2111: NOT READ; their loop lists do not hold point 2111.
+ 3. So, as sums of these counts and no more: of the 16 (43 less 27), 13 stand with the box's place within db9ba1f1's own picture
+    (43 at point 2111, 30 at point 1705) and 3 with the picture at one point (30 against 27). Against m1: 15 is 13 and 2.
+ 4. THE SAME PX BOX laid on another picture (the same points lie up to 5.05 px apart between the pictures, so a px box is not one
+    place on the face):
+      db9ba1f1 at the standing film's px box (x 759 to 768, y 545 to 550): 50 (hollow 50, skin 10)
+      the standing film at db9ba1f1's px box (x 757 to 766, y 542 to 547): 31 (hollow 31, skin 29; 2 skin px under Lum 40 besides)
+      m1 at db9ba1f1's px box: 39; m1 at the standing film's px box: 46; the standing film at m1's px box: 9.
+NOT READ by name: which rows draw any px; why point 2111 is a loop point in db9ba1f1 and not in the other two (which piece row it meets).
