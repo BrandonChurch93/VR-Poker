@@ -1,0 +1,11 @@
+b7275 words two, the second mouth's builder, before the compile with a control. Pushed before the run.
+WHY: c279.sh 24 t1 said exit 0 in 0 s (tsc Version 7.0.2), 0 lines. Exit 0 in under a second does not by itself show that tsc read and typed
+the two files. So one more compile, c281.sh, new: the same plan and a third file, the scratch check with one line added at its end that must
+not compile (a number given a string), and tsc's own list of the files it read. It draws nothing, starts no page, lays nothing in a tree.
+FORECAST: exit not 0; ONE error line, on the control's added line (1,128); 0 errors that name the scratch check or the check as it was; the
+three files stand in tsc's list. If the control draws no error, the compile of c279 shows nothing and (4) stays UNKNOWN, and I say so.
+MISSES so far on B7275, to stand first in the mail: the start took 219 s where I forecast 205 to 215 s (the bound of 300 s was not reached);
+the left's number is 43 where I forecast 22 to 32.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
