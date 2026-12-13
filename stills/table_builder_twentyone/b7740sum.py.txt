@@ -1,0 +1,110 @@
+# b7740sum.py: a sum on my kept land rows alone (B7740 5 (ii)), made from b7734sum.py. No draw, no start.
+# Rule and forecasts: b7740.reads.txt, round 3b, pushed before this was written.
+import math, sys
+M = 0xffffffff
+def imul(a, b): return ((a & M) * (b & M)) & M
+def valueAt(seed, *at):
+    h = (seed & M) ^ 0x9e3779b9
+    for v in at:
+        h = imul(h ^ (v & M), 0x85ebca6b); h ^= h >> 13; h = imul(h, 0xc2b2ae35); h ^= h >> 16
+    h = imul(h ^ (h >> 15), 0x2c1b3c6d); h ^= h >> 12
+    return h / 4294967296
+def potPlace(n, cap, seed=1987):
+    ang = n * 2.399963 + valueAt(seed, n, 11) * 0.6; r = min(cap, 18.0 * math.sqrt(n))
+    return (math.cos(ang) * r, math.sin(ang) * r, valueAt(seed, n, 12) * math.pi * 2)
+HX, HZ, FELT, TH = 67.0, 31.5, 740.0, 6.0
+def corners(x, z, yaw, hx=HX, hz=HZ):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in ((hx, hz), (hx, -hz), (-hx, -hz), (-hx, hz))]
+def holds(g, x, z):
+    dx, dz = x - g[0], z - g[2]; c, s = math.cos(g[3]), math.sin(g[3])
+    return abs(dx * c - dz * s) <= HX and abs(dx * s + dz * c) <= HZ
+def depth(A, B):
+    d = 1e9
+    for P in (A, B):
+        for i in range(2):
+            ex, ez = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]; L = math.hypot(ex, ez); ax, az = ex / L, ez / L
+            pa = [p[0] * ax + p[1] * az for p in A]; pb = [p[0] * ax + p[1] * az for p in B]
+            d = min(d, min(max(pa), max(pb)) - max(min(pa), min(pb)))
+    return d
+def cross(a, b): return depth(a[4], b[4]) > 0.001
+def segd(p, a, b):
+    vx, vz = b[0] - a[0], b[1] - a[1]; t = max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz)))
+    return math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vz)
+def gap(A, B):
+    if depth(A, B) >= 0: return 0.0
+    d = 1e9
+    for P, Q in ((A, B), (B, A)):
+        for p in P:
+            for i in range(4): d = min(d, segd(p, Q[i], Q[(i + 1) % 4]))
+    return d
+RANK = corners(0.0, 161.0, math.pi / 2, 52.5, 72.7); HOUSE = corners(5.0, 286.0, 0.0, 95.0, 62.5)
+def offcards(o): return gap(o, RANK) >= 3.0 and gap(o, HOUSE) >= 3.0
+def restY(lying, x, z):
+    top = FELT
+    for g in lying:
+        if g[1] + TH / 2 > top and holds(g, x, z): top = g[1] + TH / 2
+    return top + TH / 2
+def rows(fn):
+    out = []
+    for l in open(fn).read().split("\n")[1:]:
+        f = l.split("\t")
+        if len(f) < 8 or "|pot|" not in f[5]: continue
+        out.append(int(f[7]))
+    return out
+def potsizes(rs):
+    out, cur, last = [], 0, 0
+    for r in rs:
+        if r < last or (r == 1 and cur): out.append(cur); cur = 0
+        cur += 1; last = r
+    if cur: out.append(cur)
+    return out
+PL = {}
+def place(k, cap):
+    if (k, cap) not in PL:
+        x, z, yaw = potPlace(k, cap); o = corners(x, z, yaw); PL[(k, cap)] = (x, z, yaw, o, offcards(o))
+    return PL[(k, cap)]
+def lay(N, cap, rule, cards):
+    L = []; held = set(); nofree = 0; wenton = 0; top_k = 0
+    for n in range(N):
+        best = None
+        for k in range(n, n + 97):
+            if k in held: continue
+            x, z, yaw, o, off = place(k, cap)
+            if cards and not off: continue
+            y = restY(L, x, z); c = (x, y, z, yaw, o)
+            if rule != "old" and any(g[1] >= y - 1e-6 and cross(c, g) for g in L): continue
+            if rule in ("old", "first"): best = (c, k); break
+            if best is None or y < best[0][1] - 1e-6: best = (c, k)
+        if best is None:
+            nofree += 1
+            for k in range(n, n + 97):
+                x, z, yaw, o, off = place(k, cap)
+                if k not in held and (off or not cards): best = ((x, restY(L, x, z), z, yaw, o), k); break
+        c, k = best; held.add(k); top_k = max(top_k, k)
+        if k != n: wenton += 1
+        L.append(c)
+    return L, nofree, wenton, top_k
+def tell(P):
+    pairs = sum(1 for i in range(len(P)) for j in range(i) if abs(P[i][1] - P[j][1]) < TH - 1e-6 and cross(P[i], P[j]))
+    unheld = sum(1 for i in range(len(P)) if P[i][1] - TH / 2 > FELT + 1e-6 and not any(abs(g[1] + TH / 2 - (P[i][1] - TH / 2)) < 1e-6 and holds(g, P[i][0], P[i][2]) for g in P[:i]))
+    lv = len(set(round(g[1], 2) for g in P)); tp = max(g[1] for g in P) + TH / 2 - FELT; onfelt = sum(1 for g in P if abs(g[1] - TH / 2 - FELT) < 1e-6)
+    return pairs, unheld, lv, tp, onfelt
+print("THE CONTROL against his sum.out.txt: one fill of 34 from empty, seed 1987, with the two cards, bound 93.50")
+for rule in ("old", "first"):
+    P, nofree, wenton, top_k = lay(34, 93.5, rule, True); pairs, unheld, lv, tp, onfelt = tell(P)
+    print(f" rule {rule}: levels {lv}, top {tp:.0f} mm over the felt; pairs crossing {pairs}; places not the m-th {wenton}; none free {nofree}; highest place {top_k}; on the felt {onfelt}")
+NIGHTS = [("seed 2", "/home/user/prints/b7715.potcast.07307998.s2.land.txt"), ("seed 1987", "/home/user/prints/b7705.potcast.07307998.s1987.land.txt")]
+for name, fn in NIGHTS:
+    sizes = potsizes(rows(fn)); big = max(sizes)
+    print(f"NIGHT {name} on 07307998: pots {len(sizes)}, landers {sum(sizes)}, the largest pot {big}")
+    for cards in (True, False):
+        for rule in ("first", "low"):
+            for cap in (93.5, 113.5, 133.5):
+                tp_ = [0, 0, 0, 0]; laid = {}
+                for N in sorted(set(sizes)): laid[N] = lay(N, cap, rule, cards)
+                pairs = unheld = nofree = wenton = onfeltall = 0; mostk = 0
+                for N in sizes:
+                    P, nf, wo, tk = laid[N]; a, b, lv, tp, of = tell(P); pairs += a; unheld += b; nofree += nf; wenton += wo; onfeltall += of; mostk = max(mostk, tk - (N - 1))
+                P, nf, wo, tk = laid[big]; a, b, lv, tp, of = tell(P)
+                print(f" {'with the cards' if cards else 'no cards'}, rule {rule.upper()}, bound {cap:.2f}: pairs crossing {pairs}; not held {unheld}; with no place {nofree}; went on {wenton} of {sum(sizes)}; on the felt itself {onfeltall} of {sum(sizes)}. The pot of {big}: levels {lv}, top {tp:.2f} mm, on the felt {of}, highest place {tk}; at each level, lowest first: {' '.join(str(sum(1 for g in P if round((g[1] - 743) / 6) == i)) for i in range(lv))}")

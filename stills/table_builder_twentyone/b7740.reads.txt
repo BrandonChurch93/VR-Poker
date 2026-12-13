@@ -106,3 +106,27 @@ ROUND 3, named at 10:52:49 AM MT, not yet made (no start)
         cards' middles.
      C4 the take names a playing card within 40 mm of each red
         back's place.
+
+ROUND 3a and 3b as made, written at 10:53:58 AM MT
+ 3a made: things.ts l.19 to 23 are imports, not isLow's making
+ (my guess of the line was wrong). The take file's top keys
+ read; no thing of it yet.
+ 3b made: /tmp/b7740sum.py written, parsed, run once:
+ python3 /tmp/b7740sum.py > b7740.sum.raw.txt, exit 0.
+ T1 STOOD: the control gives his sum.out.txt lines 6 and 10 to
+    the number (11 levels, 66 mm, 23, 42; 22 levels, 132 mm, 29,
+    75).
+ T2 STOOD: 22 levels, 132.00 mm.
+ T3 FELL ON ITS LEVELS: 0 pairs, 0 not held, 0 with no place on
+    both nights: stood; 3 stacks on the felt: stood; the pot of
+    34 on 15 levels (forecast 7 to 14: FELL by one). Written and
+    pushed here before any further read or tool.
+ T4 STOOD: 11 levels and 4 on the felt at 113.50; 12 and 4 at
+    133.50; 15 and 3 at 93.50.
+ROUND 4, named at 10:53:58 AM MT, not yet made (no start)
+ 4a. things.ts at 07307998: the line number of 'isLow =' by
+     search, then at most 8 lines about it.
+ 4b. my take file first.t14900.07307998.take.json: the form of
+     slices.things (its length, its first entry's keys, and one
+     thing of it), 900 letters at most.
+ 4c. the tool of 3c, as named there.
