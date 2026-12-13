@@ -1,0 +1,66 @@
+--- money.top.ts	2026-12-13 19:15:58.877431435 +0000
++++ money.formB.ts	2026-12-13 19:17:20.205431435 +0000
+@@ -11,8 +11,8 @@
+ import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+ import { footprintOf, gapBetween } from "./landing";
+ import { kindOf, qLying } from "./kinds";
+-import { isLow, layAt, makeThing } from "./things";
+-import { holdPointOf, startPath } from "./cards";
++import { footprintHolds, isLow, layAt, makeThing } from "./things";
++import { holdPointOf, pathEnd, startPath } from "./cards";
+ import { stampTop, type MoveBy } from "./handsteps";
+ import { hyp2 } from "./hyp";
+ 
+@@ -152,7 +152,10 @@
+   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
+   // From the top of the piles down: the highest first.
+   const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
++  const was = take.map((t) => t.where);
+   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
++  // FORM B: no place is moved; the stacks of this push change ends among themselves (the counts 0, 3, 6 ... stay).
++  if (take.length > 1 && take.length <= 5) orderPush(things, take, was, tick, clock, by);
+   if (by) stampTop(take);
+   return take;
+ };
+@@ -248,6 +251,41 @@
+   return first;
+ };
+ 
++/** FORM B: of all orders of one push, the one in which the fewest stacks come to lie crossing another at one level. */
++const orderPush = (things: ThingsSlice, take: Thing[], was: Thing["where"][], tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): void => {
++  type Lies = { g: Thing; o: Flat[]; lv: number; end: number };
++  const where = (g: Thing): Lies => {
++    const at: Thing = g.data.path === true ? { ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number(g.data.toYaw) || 0) } : g;
++    return { g: at, o: footprintOf(at), lv: Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5), end: g.data.path === true ? pathEnd(g) + things.list.indexOf(g) * 1e-6 : -1 };
++  };
++  const pot = things.list.filter((g) => g && g.kind === "stack" && g.heldBy === null && moneySpotOf(g) === "pot" && !take.includes(g) && (g.data.path === true || g.where === "table")).map(where);
++  const mine = take.map(where);
++  const pairsOf = (order: number[]): number => {
++    const heap = pot.filter((h) => h.end < 0);
++    let pairs = 0;
++    for (const h of [...pot.filter((h) => h.end >= 0), ...order.map((k, slot) => ({ ...mine[k]!, end: mine[k]!.end + (slot - k) * 3 }))].sort((a, b) => a.end - b.end)) {
++      const lv = 1 + heap.reduce((m, b) => (footprintHolds(b.g, h.g.p[0], h.g.p[2]) ? Math.max(m, b.lv) : m), 0);
++      pairs += heap.filter((b) => b.lv === lv && gapBetween(h.o, b.o) <= 0).length;
++      heap.push({ ...h, lv });
++    }
++    return pairs;
++  };
++  let best = take.map((_, k) => k);
++  let least = pairsOf(best);
++  const walk = (order: number[], left: number[]): void => {
++    if (left.length > 0) return left.forEach((k) => walk([...order, k], left.filter((x) => x !== k)));
++    const pairs = pairsOf(order);
++    if (pairs < least) [least, best] = [pairs, order];
++  };
++  walk([], best);
++  best.forEach((k, slot) => {
++    if (k === slot) return;
++    const t = take[k]!;
++    t.where = was[k]!;
++    startPath(t, [Number(t.data.toX), Number(t.data.toZ)], qLying(Number(t.data.toYaw) || 0), tick, clock, { slideOnly: true, delayTicks: slot * 3, ...(by ? { by: { ...by, nth: slot, of: take.length } } : {}) });
++  });
++};
++
+ /** One piece of money becomes the pot's and goes to its place in the middle. */
+ export const toPot = (things: ThingsSlice, t: Thing, tick: number, clock: ClockNumbers, delayTicks = 0, by?: MoveBy) => {
+   const n = potOf(things).length;

@@ -1,0 +1,35 @@
+the test's fifteen, one count
+  today's rule      : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15
+  FORM A at 400     :  0 pairs,  8 levels,  48 mm; by the fall-back 0; highest place 89
+  FORM B batch      :  4 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 15; pushes whose order was changed 3
+  FORM B later      :  5 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 15; put later 4
+  FORM B best found :  0 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 15
+the pot of 34, fours, ends as sent (A)
+  today's rule      : 32 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 42
+  FORM A at 400     :  0 pairs, 20 levels, 120 mm; by the fall-back 0; highest place 68
+  FORM B batch      : 25 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 42; pushes whose order was changed 4
+  FORM B later      : 32 pairs, 11 levels,  66 mm; by the fall-back 0; highest place 42; put later 0
+  FORM B best found : 25 pairs, 13 levels,  78 mm; by the fall-back 0; highest place 42
+the pot of 34, fours, ends turned round (B)
+  today's rule      : 28 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42
+  FORM A at 400     :  0 pairs, 18 levels, 108 mm; by the fall-back 0; highest place 133
+  FORM B batch      : 25 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42; pushes whose order was changed 2
+  FORM B later      : 28 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42; put later 1
+  FORM B best found : 25 pairs, 12 levels,  72 mm; by the fall-back 0; highest place 42
+the keys' row, 45 in three fifteens
+  today's rule      : 29 pairs, 13 levels,  78 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm
+  FORM A at 400     :  0 pairs, 35 levels, 210 mm; by the fall-back 0; highest place 318; least gap to the keys 3.1 mm
+  FORM B batch      : 16 pairs, 17 levels, 102 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm; pushes whose order was changed 5
+  FORM B later      : 25 pairs, 15 levels,  90 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm; put later 5
+  FORM B best found :  7 pairs, 19 levels, 114 mm; by the fall-back 30; highest place 133; least gap to the keys 0.0 mm
+THE COUNTING FILE'S FIVE ROWS (the fifteen on one count; his stack lies at level 1 and is counted), today's rule and FORM B batch:
+  nothing in the ring    today's rule : 13 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 15
+  nothing in the ring    FORM B batch :  4 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 15; pushes whose order was changed 3
+  (0, 0.09), his own     today's rule : 11 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm
+  (0, 0.09), his own     FORM B batch :  5 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; pushes whose order was changed 3
+  (0, 0.09), taken       today's rule : 11 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm
+  (0, 0.09), taken       FORM B batch :  5 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 33; least gap to his stack 6.7 mm; pushes whose order was changed 3
+  (0.11, 0.045), his own today's rule :  9 pairs,  7 levels,  42 mm; by the fall-back 0; highest place 23; least gap to his stack 3.7 mm
+  (0.11, 0.045), his own FORM B batch :  4 pairs, 10 levels,  60 mm; by the fall-back 0; highest place 23; least gap to his stack 3.7 mm; pushes whose order was changed 2
+  (0.11, 0.045), taken   today's rule : 10 pairs,  6 levels,  36 mm; by the fall-back 0; highest place 25; least gap to his stack 3.7 mm
+  (0.11, 0.045), taken   FORM B batch :  3 pairs,  9 levels,  54 mm; by the fall-back 0; highest place 25; least gap to his stack 3.7 mm; pushes whose order was changed 3
