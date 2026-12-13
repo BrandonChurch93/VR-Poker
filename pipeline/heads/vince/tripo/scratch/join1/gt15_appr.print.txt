@@ -1,0 +1,4 @@
+gt15_appr.sh one | root free 2169 MB, memory 6483 MB (no run under 1,640 MB), /dev/shm 3278 MB | 10:07:27 PM MT | the clone's commit 85a2bb585ddb8fcd8b0025dfdcc62ef58a99d4c7
+   VR Poker - R4 F2 - 2400x1792.png | blob 33ec8bc186ee179f71c68d0fd639281b628a777c | 5576583 B | the copy's sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 | the manifest's line 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5 | THE SAME
+the copy deleted | files left under /dev/shm/vh_appr_g15: 0 | the folder there: NO | files named *R4 F2* anywhere under /dev/shm: 0 | git status of the clone: 0 lines
+ended in .239140669 s
