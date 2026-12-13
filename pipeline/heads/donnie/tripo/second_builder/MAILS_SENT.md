@@ -2180,3 +2180,5 @@ SENT (the mail above) by 7:10 AM MT Dec 13, high priority, delivered; no attachm
 ## A mend of that mail, words committed before sending, 7:10 AM MT Dec 13 (65 words by wc -w)
 
 B7673, 7:10 AM MT, a mend of my own mail's word, nothing new. I wrote "by hue ... R1 nearest". That holds on the PATCH alone (R1 53.2 degrees; copy 53.8). On the CHEEK V1 is nearest by hue (51.1; copy 49.8), R1 54.5, R2 58.9. The paper ef7d67041 has it right. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT (the mend) by 7:10 AM MT Dec 13, low priority, delivered; 65 words by wc -w; no attachment.

@@ -7204,3 +7204,34 @@ b7673_measure.reads.json (4e29cc3b), b7673_reach.reckon.json
 (70115fdd). The one read of P3's copy granted by B7673 6 (i) is MADE.
 A start is NAMED (X1, X2), NOT granted. The item's words are in B6356
 item 330. Nothing is chosen. No bar MET.
+
+## End of turn, 7:10 AM MT Dec 13 (B7673 answered on paper; no start)
+
+By pgrep 0 run. Root free 2089 MB; memory available 5028 MB; /dev/shm
+used 2145 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper ef7d67041 (the five asked); item 330 at e92b17aa6; mail's
+words at 0deda2e6e (149 by wc -w), sent high priority, delivered, no
+attachment; a MEND of its word on hue at b55cc7c45 (65 words), sent
+low priority, delivered.
+NO start and NO read stands granted now. The one read of P3's copy
+of B7673 6 (i) is MADE. A start is NAMED (X1: reach 5.0, top whole,
+R1's grade; X2: X1 with grade 1.584, 2.728, 2.964), NOT granted; no
+env or start script is written for it.
+Misses in the paper and not in the mail: the first tool's reach part
+was not physical and is not used; the grade of X2 is INTERPOLATED;
+G1 to G4 (blue lifted on V1's px) overshoot to pink; every cell's
+colour is stronger than P3's (chroma 29 to 39 against 24.6); P3 has
+almost no step from patch to cheek (2.2), ours is 11.3, all
+lightness; the mouth-tone row is NOT READ; the 12 boxes' places are
+not in the skin-grade row.
+Misses in no paper until this line: the mail said "by hue R1
+nearest": true on the patch alone; mended by a second mail. One
+draft of the mail (157 words) failed the gate and was not committed.
+The paper's sums for the term at reach 6 (1.10, 1.10, 0.90) and the
+paint's 1.24 are HAND sums on the reckoning's numbers, and its bands
+"0.86 to 0.98" (way b) and "0 to 150" clipped are judgment, not
+reckoned. The start as named does NOT try way (b), the gain in line
+1511. F1's floor (R1 against R2 outside his head) is NOT READ. The
+paper says the mouth-tone row is lines 29 to 50; it is 28 to 48.
+What W, L20, F0, F10 drew was not re-read this turn and they are
+not used. Scratch /dev/shm/s1/b7669try and b7659try still lie.
