@@ -7194,3 +7194,13 @@ MY SLIP: 45.117 wrote "Which was meant: UNKNOWN". My own paper 45.101 had it alr
 
 NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 9bb19190 on
 seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
+
+## 45.120 B7620 (7): the reads, named before they are made (4:13:17 AM MT, Dec 13)
+Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
+- (i) the kept prints of d8ea58d1: kit/notes/b7597/c.d8ea58d1.s3.Vince.txt and kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt, the ZZW
+  stack lines (kind, first, since, known, by, way) and ZZD, ZZH lines of every stack of Vince's on ticks 28,640 to 28,664.
+- (ii) by file on d8ea58d1, read only: src/scenes/men/reach.ts l.700 to l.1125 (stepOn, onMove, the way's re-timing near l.800 to
+  l.930, the drawn step's count, apply, drawnOf, giver, namer); src/scenes/men/drawn.ts where it calls them; src/scenes/table/
+  handsteps.ts l.330 to l.460 (the stamps, restampFor); money.ts l.130 to l.170 and l.216 to l.252.
+- (iii) every print I hold of 0743e0b4 or 07307998 with Vince on seed 3 (kit/notes/b6759/ and any other under kit/notes, found
+  by name): the ZZW hand lines of the same push by tick.
