@@ -7252,6 +7252,83 @@ THE BODY'S LAUGH AFTER A CUT, BY FILE (B7326 (5); MEASURED by rg and sed of the 
 AS THEY STAND: a6f3a7a2 scratch, named to no one, not offered, not laid; laughover.ts and laughs.ts untouched; no bar,
 limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, /dev/shm/b7293, /dev/shm/b7312, /dev/shm/b7326.
 
+## 105. B7338: what would hold both ends, by paper and no start; the clip's own steps beside the cut's; forecast, not started (6:55 PM MT, Dec 12, 2026)
+
+Reads made: rg and sed of the files of 0743e0b4 and a6f3a7a2 (copies under /dev/shm) and of my own prints; arithmetic
+by awk; no python, no page, no build, no test. Everything headed MY VIEW is my view; the lead calls nothing MET.
+
+MISSES AND SLIPS FIRST
+(a) My mail on B7326 said "that whole size in one step is what moved the head 15.11 deg". Not the whole of it. BY FILE:
+    the laugh at 92380 was cut 4 drawn steps after it began (92364: prints/b7260/b7280.read.txt line 3), inside its
+    own going-in of 9 steps (man.ts line 1504 of 0743e0b4, 1506 of a6f3a7a2: weight = smoothstep01((elapsed + 1) /
+    (blendSteps + 1)); smoothstep01 at line 995 / 997 is 0.7 x cubic + 0.3 x quintic). Its share of the drawn pose by
+    step: 0.0222 0.0902 0.2001 0.3416 (RECKONED by that line; my print has the chest's steps there 0.00 0.00 2.85
+    4.15 deg). On the cut's step as it stood the size laid is 1.0000 (MEASURED): the laugh goes from 0.3416 to 1.0000,
+    0.6584 of it in one step. That is the 11.97 deg of the chest and the 10.11 of the 15.11 deg of pitch.
+(b) So my eye's "drops to little at the cut" (B7312) was not a drop from a whole laugh at 92380: the laugh was a third
+    in when cut. And "size laid" in my mails is the MOVING clip's share alone: by file (man.ts 2618 to 2628 of
+    0743e0b4, `carried`; laughover.ts 211 to 213) the pose he left keeps the laugh's pose STANDING STILL at the share
+    the going-over has left of it, and only as much comes off as is laid. With a6f3a7a2 the trunk therefore holds the
+    still pose fading over 9 steps while the moving laugh is small: RECKONED by file, NOT READ on a night. The ruling's
+    "the body stops laughing" stands in that sense: it stops moving; the lean fades, it does not fall at once.
+(c) When the laughs cut at 18924 and 19784 began is not in my prints: UNKNOWN. That they were whole when cut is
+    RECKONED from the pitch steps of 0.05 and 0.06 deg on those cuts as it stood with 1.0000 laid.
+
+(a) WHAT WOULD HOLD BOTH ENDS (B7338 4a). MY VIEW.
+File: src/scenes/sal/built/man.ts, Sal's scene's; the block the lead named me for in B7260; the lines that are 2621 to
+2625 on a6f3a7a2 (after line 2614 of 0743e0b4). No line of laughs.ts or laughover.ts.
+WAY A, "the laugh's own going-in, gone on with": the size laid after a cut is the men's size times the share an UNCUT
+laugh would have had on that step: smoothstep01((steps since the LAUGH began + 1) / (TRANSITION_BLEND_STEPS + 1)).
+Against a6f3a7a2 it is one name in one line: s.actionSince becomes s.before.since (the cut laugh's begin; the
+condition of line 2622 already asks that it is this row's laugh). By paper:
+- 92380 (cut 4 steps in): 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000, whole on tick 92400 (20 ticks after the cut;
+  a6f3a7a2: 36). Never under the 0.3416 the pose held: no drop. On the cut's step the laugh grows 0.1584, where it
+  grew 0.6584 as it stood. RECKONED in a line from my prints: pitch step -7.4 deg (-5.00 of it is there with nothing
+  laid over), chest 2.9 deg (the two steps before the cut: 2.85, 4.15), the head's whole turn 8.7 deg.
+- a laugh 9 or more steps old when cut (18924 and 19784, RECKONED): the factor is 1 and the size is the men's, as it
+  stood (1.0000 on the cut): no drop; the pitch steps there as it stood are 0.05 and 0.06 deg.
+WAY A', "held one step": the same less the "+ 1": on the cut's step the size is what the pose held (0.3416), then
+0.5000 ... whole on tick 92404. RECKONED pitch step on the cut -5.0 deg, within 0.5 deg; which side of 5.00: UNKNOWN.
+WHAT I CANNOT SAY: with nothing laid over the head's own step on 92380 is -5.00 deg MEASURED (the look's). A limit of
+5.00 there leaves 0.00 deg for the trunk; way A is over it by reckoning, way A' stands on it. The faces' owner's 14
+rows against either way: NOT READ, UNKNOWN.
+A WORD OF THE MEN'S BUILDER: not needed for the lines (none of his changes; his `over` takes the still pose off as the
+laid goes on, laughover.ts 211 to 213, as it stands). For him to KNOW, by the lead if at all: his laughWholeAt
+(laughs.ts:179 to 180) says "whole" where laughOverOf's size is 1, and man.ts would lay less than 1 on 5 steps after
+such a cut (as it already does by min(1, look), line 2615 of 0743e0b4). I send him nothing.
+
+(b) THE CLIP'S OWN STEPS BESIDE THE CUT'S (B7338 4b), from my prints:
+- By file (prints/b7260/b7293.clip.txt; sal.action.laugh.3, the trunk: spine_1 x spine_2 x chest, whole size, key to
+  key): 14.2 deg the largest (drawn step 2, the first swing), 11.9 deg three times (steps 7, 11, 15), 10.6 (step 28).
+  No neck or head track: the head rides the trunk.
+- On the night with no cut on the step (prints/b7260/b7280.read.txt, .pitch.txt; night.later 9): the head's whole turn
+  (body.mount) on the clip's beats 92392, 92408, 92424, as it stood: 11.6, 11.5, 11.9 deg; the chest 11.9 each; the
+  pitch step there -0.3, +0.8, 0.0. 20.7 to 20.8 px of the head's bone at 1280x960 (section 103).
+- Inside the laugh as his action before the cut: head 5.56, 11.82, 11.99 deg on 92368, 92372, 92376; of them pitch
+  -5.00, -11.00, -11.00 (the look's); the chest 0.00, 2.85, 4.15.
+- The cut's step as it stood: head 17.06 deg, pitch -15.11, chest 11.97; 6.8 px of the head's bone.
+- NOT READ: a whole laugh of Sal's with no cut on a night (all 3 of this walk were cut); the 14.2 deg swing at whole size.
+MY VIEW: the chest's 11.97 on the cut is the SIZE of the clip's own rocks (11.9) but it is no key of the clip (the
+clip's key on that step is 1.5 deg): it is the share going 0.3416 to 1 in one step. The head's 17.06 is over every
+step of the clip I have read (11.9 on the night, 14.2 by file), and it is in pitch, where the clip's rocks read 0.0
+to 0.8 deg. So by my prints the cut's step is a thing of its own, not the clip's own size.
+
+(c) FORECAST FOR ONE START ON WAY A, NOT STARTED (B7338 4c). It needs the lead's word and, first, bars in words pushed.
+One scratch commit off 0743e0b4 on a branch of its own (one file, man.ts, 11 lines in, 1 out, as a6f3a7a2 but for the
+one name). The start, one process: the scratch file once (as B7326's, the three cuts, printing beside the sizes when
+each cut laugh began, the chest's step and the head's whole turn): 28 to 40 s, most 50 s. With npx tsc --noEmit and
+the 11 files that were run on a6f3a7a2 before it: 380 to 470 s, most 585 s (B7280's start of the same files: 485 s).
+F1. 92380: sizes 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 1.0000 ...; pitch step on the cut -6.8 to -8.0 deg; chest
+    2.5 to 3.5; head 7.5 to 9.5.
+F2. 18924, 19784: sizes and pitch as it stood (1.0000 0.7500 ...; 1.0000 0.9365 ...; 0.05, 0.06 deg), IF those laughs
+    were 9 or more steps old when cut; else by the same curve.
+F3. Both pins of B7326 RED on it (0.50 on the cut; over 5.00): they pin the closed trial's curve and are not its rows.
+F4. tsc exit 0; the 11 files exit 0 (they pass on 0743e0b4 and on a6f3a7a2; way A lies between the two).
+F5. Root's low not under 2,085 MB; memory's low not under 3,000 MB.
+
+AS THEY STAND: a6f3a7a2 closed as not offered, on its branch; the two pins scratch, in no file of record; laughs.ts and
+laughover.ts untouched; nothing named, offered or laid; no bar, limit or test moved; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7583,3 +7660,5 @@ stays "found, not mended", no more.
 ADDED with section 103 (B7312): the strip of both ways is drawn and pushed (two cuts); by my eye the body's laugh drops to little at the cut with a6f3a7a2 while the mouth laughs, and is back about 0.5 s after it; the clip's rocks (20.8 px of the head's bone in one drawn step) stand in both rows. The row's words stand on paper only. a6f3a7a2 stays scratch, named to no one.
 
 ADDED with section 104 (B7326): two scratch rows, both titled pin, read in ONE start of 56 s: red on 0743e0b4's man.ts (size 1.0000 on the cut; 15.11 deg), green on a6f3a7a2 (0.0222; 4.97 deg). Their limits come from the trial's own reading and from the faces' owner's 5.00; from no approved picture and no reader. Found, not mended: the body's laugh dropping at the cut with a6f3a7a2 is my own line's (man.ts 2621 to 2625); on the idle cuts at 18924 and 19784 it does not come back whole (0.1001, 0.5055 at most).
+
+ADDED with section 105 (B7338): a6f3a7a2 is CLOSED AS NOT OFFERED by the lead (the moving laugh does not come back whole after two of the three cuts); it stays on its branch. By file the 15.11 deg is the laugh's share going 0.3416 to 1.0000 in one step (the cut came 4 steps into the laugh's 9-step going-in). Way A (my view, on paper, not built): the size after a cut follows the going-in an uncut laugh would have had.
