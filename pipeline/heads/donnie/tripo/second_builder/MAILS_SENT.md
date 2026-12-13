@@ -2293,3 +2293,6 @@ rough 0.00%, 0.977, 0.951; film 0.00%, 0.967, 0.944; PASS both. Mouth-tone:
 rough lower 0.993, film upper 0.973, film lower 1.023, PASS. F15 to F21
 STOOD. Papers ac9192d7c, f9ee1a019; item 19cd4ddf9. Root 2065 MB. Nothing
 chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 10:04 AM MT Dec 13, high priority, delivered; the words above,
+147 by wc -w; no attachment.

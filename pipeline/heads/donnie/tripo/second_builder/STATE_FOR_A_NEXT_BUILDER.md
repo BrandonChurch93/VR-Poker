@@ -7784,3 +7784,42 @@ run: 140 s, exit 1 (one failed row), least memory 1,960 MB, no
 retry. Under X1 the forehead test PASSES on both tiers; the
 mouth-tone test FAILS on rough upper (0.945 against 0.96). Each
 number as it stands is UNKNOWN. Papers ac9192d7c and f9ee1a019.
+
+## End of turn, 10:04 AM MT Dec 13 (B7718 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2065 MB; memory available 5009 MB; /dev/shm
+used 2181 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7718_5_THE_TWO_TESTS_BY_FILE_WHO_ELSE_FORECAST_RUNNER.md at
+ac9192d7c (before the start, with the preload and the runner);
+B7718_7_THE_TWO_TESTS_UNDER_X1.md at 19bb90cf2, mended at f9ee1a019.
+Item 337 at 19cd4ddf9. Mail's words at cf49fe52d, heading mended at
+150e0b6f8 (147 by wc -w), sent high priority, delivered, no
+attachment.
+The ONE start of B7718 6 is SPENT: the two tests once under X1 by
+the preload, 140 s, exit 1 (one failed row), no retry. NO start
+stands granted. NO read of the copy stands granted; the copy was NOT
+opened. Kept: /dev/shm/s1/b7718/ (vitest.log, watch.log, two hook
+logs). Under X1: forehead test PASSES on both tiers (ck/fh 0.951,
+0.944); mouth-tone test FAILS on rough upper (0.945 against 0.96),
+the other three rows pass. Each number AS IT STANDS is UNKNOWN.
+Nothing chosen; nothing typed; no file changed under src, config,
+tests or the heads of record. Road 1 is the LEAD's, on paper.
+Misses in the papers and not in the mail: the test prints no point
+counts (F18 judged by its asserts); the memory watch was alive when
+the command gave back and the shell stopped it; the preload was not
+trialled on vite before the start; F19's part on the fall cannot be
+judged; the other browser rows that name donnie were not read and
+not run; world.skin.grade's typed boxes for donnie and the
+mouth-tone test's comment l.7-8 would be stale under X1; 1,960 MB is
+360 MB above the stop and under every launch of B7709.
+Misses in no paper until this line: the mail gives the forehead
+test's three numbers without their names (R>=240 share, mf/fh,
+ck/fh). After the start I read, in the home tree, the mouth-tone
+test l.1-44, the forehead test's route lines by rg, and
+world.skin.grade.test.ts l.60-150: reads of files, no run. Whether
+X1's grade was the one handed to paint_tone.py rests on the
+preload's log (vitest's read replaced), not on a print of the
+grade. The hand sum 235.0 was made by python from the printed 225.6
+and 0.96. The mail's words heading ran over 76 columns from
+cf49fe52d to 150e0b6f8. The mail says 10:03 AM, the minute its
+words were made.
