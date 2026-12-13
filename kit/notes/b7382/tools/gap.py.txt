@@ -1,0 +1,30 @@
+# B7382 (5a), by paper from the prints of 45.77 (no start): for folds A, B, D, the two trees side by side.
+# "lift" = the card's drawn height with the floor less its height as it stood on the same tick: how far the floored card stands over
+# the place it rides at by the giver's hold (the reader's hold: hold + how it sat in it at the touch). The print holds no place of a
+# hold, only the drawn card's distance to the body's drawn R and L holds (ZZH), read here on both trees.
+import re,sys
+O='/dev/shm/b7367'
+def load(F):
+    P={};H={}
+    for l in open(F):
+        m=re.match(r"ZZP (\S+) tick (\d+): step [\d.]+ mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\).*?onmove (\w+)",l)
+        if m: P[(m[1],int(m[2]))]=(float(m[3]),float(m[4]),float(m[5]),m[6])
+        h=re.match(r"ZZH (\S+) tick (\d+): .*?R hold ([\d.]+) mm, to his L hold ([\d.]+) mm",l)
+        if h: H[(h[1],int(h[2]))]=(float(h[3]),float(h[4]))
+    return P,H
+for name in 'ABD':
+    A,HA=load(f'{O}/cut.{name}.a.txt'); B,HB=load(f'{O}/cut.{name}.b.txt')
+    rows=[k for k in A if k in B and B[k][1]-A[k][1]>0.05]
+    lift={k:B[k][1]-A[k][1] for k in rows}
+    deep=max(rows,key=lambda k:lift[k]); c,t=deep
+    over10=sum(1 for k in rows if lift[k]>10); over20=sum(1 for k in rows if lift[k]>20); over30=sum(1 for k in rows if lift[k]>30)
+    near=lambda H,k: min(H[k]) if k in H else None
+    nr=[(near(HA,k),near(HB,k)) for k in rows if k in HA and k in HB]
+    farther=sum(1 for a,b in nr if b>a+0.05); nearer=sum(1 for a,b in nr if b<a-0.05)
+    print(f"FOLD {name}: rows lifted by the floor {len(rows)} (ticks {min(k[1] for k in rows)} to {max(k[1] for k in rows)}); lift over 10 mm on {over10} rows, over 20 mm on {over20}, over 30 mm on {over30}; the greatest {max(lift.values()):.1f} mm")
+    print(f"   the deepest row: {c} tick {t}, part {A[deep][3]}: as it stood drawn ({A[deep][0]}, {A[deep][1]}, {A[deep][2]}), with the floor ({B[deep][0]}, {B[deep][1]}, {B[deep][2]}); lift {lift[deep]:.1f} mm")
+    print(f"   that row, the drawn card to his body's drawn holds: as it stood R {HA[deep][0]} L {HA[deep][1]} mm; with the floor R {HB[deep][0]} L {HB[deep][1]} mm")
+    print(f"   over the {len(nr)} lifted rows with a hold line: to his nearer drawn hold as it stood {min(a for a,b in nr):.1f} to {max(a for a,b in nr):.1f} mm, with the floor {min(b for a,b in nr):.1f} to {max(b for a,b in nr):.1f} mm; with the floor nearer on {nearer} rows, farther on {farther}, the same on {len(nr)-nearer-farther}; the greatest change nearer {max(a-b for a,b in nr):.1f} mm, farther {max(b-a for a,b in nr):.1f} mm")
+    parts={}
+    for k in rows: parts[A[k][3]]=parts.get(A[k][3],0)+1
+    print(f"   lifted rows by part of the way: {parts}; rows lifted but not under 740.0 as it stood: {sum(1 for k in rows if A[k][1]>=740.0)}")
