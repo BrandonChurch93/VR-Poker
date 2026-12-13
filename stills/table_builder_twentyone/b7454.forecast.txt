@@ -1,0 +1,117 @@
+B7454 (2): FORECAST BEFORE THE ONE START OF TWO PROCESSES ON THE
+SCRATCH TIP cea4e0a2
+The table's second builder, 10:46 PM MT, Dec 12, 2026 (clock
+read). Written and pushed before the start. Every number here
+MEASURED by me on kept files by the commands named, or a forecast
+of mine. NOT CAST by the first table. Headset: UNKNOWN. Nothing
+called MET; nothing named, offered or laid.
+
+MY MISS, FOUND BEFORE THE START
+ m1. My B7441 paper's f6 (and my mail of 10:38 PM) said the last
+     drawn step would be on 15,788, give or take 1. That tick is
+     the last rise of 6 mm in the scratch's kept file, and the
+     change takes the rises out. The last piece is first drawn
+     at its end on 15,779 there. f6 below is set right.
+
+GUARD (my paper stands; I say which)
+ The bound of 581 s is the lead's; my paper named none. "Stop as
+ your paper says": my paper has a stop on memory (under 1,600 MB
+ on the available column) and floors read before each process
+ (1,640 MB available, 2,000 MB free on /). It has no stop on /
+ inside a process; the runner reads / each second and prints the
+ least. The lead's "counts" are my ticks.
+
+THE START (runner: bash /tmp/b7454.sh, here as b7454.sh.txt)
+ Tree cea4e0a2e40120d78feac39d937323b3aaa19a4a, unchanged,
+ detached; then home. ONE bound over both processes, 581 s: p2
+ is given what p1 leaves of it. If p1 ends other than 0, p2 is
+ not started. A process cut by the bound is NOT REPORTED and not
+ run again. No retry. No type check, no build.
+ p1. ZZ_SEED=2 ZZ_OUT=<ticks> ZZ_SUM=<sum> NO_COLOR=1 npx vitest
+     run --project unit tests/zz_potcast.test.ts
+     the probe /home/user/probes/zz_potcast.test.ts (sha256
+     e324b850450fe478a23552925e5b864f07089dad187da61d0250456c015f
+     7a4b, split for the line's length), unchanged, untracked,
+     taken out at once after; in no commit. It plays the whole
+     night of seed 2 with the three men built and writes, for
+     the 34 pieces of Sal's pot at 15,661, each tick 15,662 to
+     15,798: where the world has the piece and where it is drawn.
+     Low 195 s, high 225 s.
+ p2. NO_COLOR=1 npx vitest run --project unit
+     tests/table.handsteps.test.ts
+     tests/scene.sal.handsteps.test.ts
+     tests/scene.sal.b931-gather.test.ts
+     three test files of record, unchanged: 14, 3 and 1 rows by
+     my count of "it(" lines. Low 40 s, high 240 s: a guess, I
+     hold no kept reading of their seconds.
+ Read after p1: timeout 60 python3 /tmp/b7454_read.py <ticks>
+ (b7454_read.py.txt: the read of B7441 and, new, THE COST as
+ drawn). The same read of the scratch's kept night, run before
+ the start, is b7454.read.scratch.raw.txt: THE COST there 0
+ pieces, 0 ticks; last drawn step 15,788.
+
+WHAT THE START CANNOT GIVE
+ c1. Whether the change type-checks: vitest reads no types and
+     no type check is granted.
+ c2. The other 9 test files and the helper that read these
+     places, the other unit rows, a build.
+ c3. Any night but seed 2 and any pot but Sal's at 15,661: two
+     piles, 34 pieces, all on ways of the clock. Whether the
+     world lays stacks to rest in pathEnd's order on other
+     nights is not read by it.
+ c4. The change alone on the joined top: cea4e0a2 holds the
+     first table's mend (handsteps.ts, money.ts) under it. The
+     reading is of both together, beside 1679c4e3's kept night.
+ c5. Whose a red in p2 is: I hold no reading of these three
+     files on 1679c4e3 or on 07307998 to lay beside it, and none
+     is granted. A green of 3 says nothing of the change either:
+     no row of theirs was written to ask what the change does.
+ c6. A picture. Nothing is drawn to pixels; THE COST is counted
+     in the file's mm and ticks only. No word on how it reads.
+ c7. The headset.
+
+THE LINES (p1, the 34 pieces; the scratch's kept night first)
+ f1. Steps of +6.000 mm after a piece is drawn at its end place:
+     61 -> 0; steps of any other size there: 0 -> 0.
+ f2. First drawn at the end at its last height: 5 -> 34 of 34.
+ f3. Ticks with two of a pile, both drawn at their end, less
+     than 6 mm apart in height: 99 -> 0; pairs 61 -> 0.
+ f4. THE COST, as drawn: 0 -> 2 pieces over a place of their
+     pile not yet filled: stack.Donnie.4 (773 mm) on 15,689 to
+     15,692, 4 ticks, one place under it; stack.You.13 (833 mm)
+     on 15,751, 1 tick, one place under it. 5 ticks with any.
+     If the ticks of arriving move by 1: 1 to 3 pieces, at most
+     5 ticks a piece.
+ f5. First tick off its drawn place: the same as the scratch's
+     kept night on 34 of 34 (2 on 15,666, then one each 3rd
+     tick).
+ f6. Last drawn step on 15,779, give or take 1 (m1).
+ f7. Largest drawn step between 47.5 and 50.0 mm; none over 50.
+     Held weakly: by a straight share of the slide to the last
+     height (timeout 60 python3 /tmp/b7454_fc.py, b7454.fc.raw.
+     txt) it is 48.63 mm, but that share gives the drawn height
+     as it is today on only 1,996 of 2,361 rows.
+ f8. The world's column and the path column the same letters as
+     the scratch's kept file on 2,995 of 2,995 rows; the drawn
+     column on fewer than 2,995.
+ f9. Last drawn height = last world height on 34 of 34.
+ f10. p1 EXIT 0 in 195 to 225 s; p2 EXIT 0 with 18 rows passed
+     and 0 red in 40 to 240 s (held weakly, c5); both inside
+     581 s.
+
+WHAT MAKES IT FALL
+ - All at once, red in under 60 s: the typed change does not
+   load (a name not exported by things.ts as I read it, or a
+   slip of the hand). Then p2 is not started.
+ - f1, f2, f3 fall if the world does not lay this pot's stacks
+   to rest in pathEnd's order, if footprintHolds says no for a
+   stack of the same pile laid at its end (the pile's ends are
+   up to 7.3 mm apart), or if stepsOnMove is not the way these
+   pieces are drawn at their end.
+ - f1 falls to steps of another size if underYet counts a stack
+   already at rest or one of the other pile.
+ - f4 falls if the higher end moves the tick a slide arrives by
+   more than 1.
+ - f5 falls if the first step waits on the landing's height.
+ - f8 falls if the change reaches the world: it must not.
+ - f10 falls with the machine, or by c5.

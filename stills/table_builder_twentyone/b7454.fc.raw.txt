@@ -1,0 +1,4 @@
+COMMAND timeout 60 python3 /tmp/b7454_fc.py
+the straight share gives the drawn height of the slide within 0.02 mm on 1996 of 2361 rows; the most it is off, mm: 19.596
+largest drawn step, mm: as drawn 48.65; with each slide to its last height 48.63 ('stack.You.14', 15750) | steps over 50 mm: 0
+EXIT 0
