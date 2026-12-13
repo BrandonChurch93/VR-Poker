@@ -10319,7 +10319,8 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 334. Added 9:17 AM MT Dec 13: B7696 4 to 6: ONE start, three launches:
-  the top's shadow lies on the patch in part; the lamp's does not; P/C 0.759 at best.
+  the top's shadow lies on the patch in part; the lamp's does not;
+  P/C 0.759 at best.
   Item 334 (B7696 4 to 6): THE TWO SHADOWS AND THE LIGHTS' SHEEN
   UNDER X1, MEASURED: ONE START, THREE LAUNCHES, NO RETRY. Paper
   B7696_6_THE_TWO_SHADOWS_AND_THE_SHEEN_UNDER_X1.md (9da3a589a);
