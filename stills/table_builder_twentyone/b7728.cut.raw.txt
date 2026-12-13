@@ -1,0 +1,17 @@
+13599457 count 14900: pot stacks drawn within 0.01 mm of their take p: 34 of 34; stack.Vince.4 drawn at (83.11, 863.00, 42.83)
+13599457 count 14900: stack rows 60; pot stacks 34; levels 21; highest 863.0; stack.Vince.4 take p (83.11, 863.00, 42.83) mm px (1459.3, 657.6)
+07307998 count 14900: pot stacks drawn within 0.01 mm of their take p: 34 of 34; stack.Vince.4 drawn at (83.11, 797.00, 42.83)
+07307998 count 14900: stack rows 60; pot stacks 34; levels 12; highest 809.0; stack.Vince.4 take p (83.11, 797.00, 42.83) mm px (1456.1, 728.9)
+THE COUNT USED: 14900
+THE BOX (px, the same on both trees): x 1164..1554, y 521..861: 390 by 340; at three times 1170 by 1020
+letters: DejaVuSans 44
+WROTE /home/user/stills/b7728/pot3.t14900.s2.13599457.rough.plain.png 1170x1020 sha256 064a4a201833b3dac6d347d274c225bdfebed8d84dc83c3dff36a94329da6ef5
+PLAIN WHOLE /home/user/stills/b7728/strip.t14900.s2.13599457.rough.png 2720x1530 sha256 de89706e8d61413c28dae46a811a72580a8f8edcc1f31c86e5d4139897580c81
+CELL 1 NAMED: H tree 13599457  seed 2  count 14900  from the seat; its letters 1179 px wide of 1170
+MARK cell 1: stack.Vince.4 middle at (886, 506) px of the side-by-side; the line from y 371 to y 221
+WROTE /home/user/stills/b7728/pot3.t14900.s2.07307998.rough.plain.png 1170x1020 sha256 2a8f8dccf31f823e44fa723dedc16fb46e57d85cf09c36b2f3d86bb564b01252
+PLAIN WHOLE /home/user/stills/b7728/strip.t14900.s2.07307998.rough.png 2720x1530 sha256 91185cc6c8edfd49e46eecc38dbb59ca84fe3a34994175dc9222e26ee116ed03
+CELL 2 NAMED: joined top 07307998  seed 2  count 14900  from the seat; its letters 1264 px wide of 1170
+MARK cell 2: stack.Vince.4 middle at (2058, 720) px of the side-by-side; the line from y 585 to y 435
+WROTE /home/user/stills/b7728/pots3.t14900.s2.13599457.beside.07307998.rough.marked.png 2352x1116 sha256 9c27120cdbd0e11a1cb07d676584e57d79cc3160b35ea46d612770997a78ec5f
+stack.Vince.4 in the whole picture: H px (1459.3, 657.6); 07307998 px (1456.1, 728.9); H higher up the picture by 71.3 px, to the side by 3.2 px

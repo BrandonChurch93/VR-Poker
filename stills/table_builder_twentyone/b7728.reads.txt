@@ -211,3 +211,30 @@ ROUND 5, named at 10:27:01 AM MT, not yet made
  5d. python3 /tmp/b7728jpg.py > b7728.jpg.raw.txt (no start), and
      ls -l of /home/user/stills/b7728/jpg (names with KEY left out).
      FORECAST: 9 files, each under 1,000,000 bytes.
+
+ROUND 5a and 5b as made, written at 10:28:55 AM MT
+ 5a. THE ONE START, made alone, no retry. MEASURED by the command
+     named in 5a, its print b7728.still.run.txt:
+     before, 10:27:12 AM: available 7183 MB (the available column),
+     / 7758 MB. After, 10:28:26 AM: available 7164 MB (the
+     available column), / 7745 MB. runner exit 0.
+     takes on 13599457 EXIT 0, 8 s; page EXIT 0, 27 s; available
+     at the least 5651 MB. takes on 07307998 EXIT 0, 8 s; page
+     EXIT 0, 27 s; available at the least 5509 MB (the available
+     column). ALL 74 s by the wall of the bound 214 s. Both trees
+     changes 0; home 7a5b884d, changes 0, zz 0, running 0.
+     Headset: UNKNOWN. NOT CAST by the first table.
+ 5b. the cut, exit 0, its print b7728.cut.raw.txt.
+ FORECASTS:
+ N1 STOOD (four EXIT 0; takes 8 s and 8 s; pages 27 s and 27 s;
+    all 74 s).
+ N2 STOOD (least 5509 MB, the available column).
+ N3 STOOD (34 pot stacks on both; 863.0 on 21 levels on H, 809.0
+    on 12 on 07307998; stack.Vince.4 take p as forecast).
+ N4 STOOD (34 of 34 drawn within 0.01 mm of take p on both trees).
+ N5 FELL IN ITS SECOND HALF: higher up the picture on H by 71.3 px
+    (forecast 55 to 80: stood); to the side by 3.2 px (forecast
+    under 3: FELL, by 0.2 px). A fallen forecast of mine; written
+    and pushed here before 5c and 5d.
+ N6 STOOD.
+ N7 NOT FORECAST; left to the one look of 5c.
