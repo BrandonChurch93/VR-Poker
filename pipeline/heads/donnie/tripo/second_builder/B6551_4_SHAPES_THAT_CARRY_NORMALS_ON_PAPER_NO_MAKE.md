@@ -14762,7 +14762,7 @@ sees. Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### By file, written 12:36 PM MT Dec 12: item 257, XX
+### By file, written 12:36 PM MT Dec 12: item 257
 B7157 (1) and (2). BY FILE, NO START, NO FORECAST; no cell is
 counted. The join's tree /tmp/w/j3 (0743e0b4e, git status 0
 lines) read only; sums by sha256sum in this step.
@@ -14794,7 +14794,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### The change and my forecast, written 12:41 PM MT Dec 12: item 258, XX
+### The change and my forecast, written 12:41 PM MT Dec 12: item 258
 B7157 (3): THE CHANGE IN WORDS AND THE FORECAST, pushed before
 the ONE make. Scratch alone; nothing placed; no head file of
 record, src line or limit changed. Free on / 2,891 MB.
@@ -14863,7 +14863,7 @@ Nothing placed, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### The make and the start, a red on the film, written 12:45 PM MT Dec 12: item 259, XX
+### The make and the start, a red on the film, written 12:45 PM MT Dec 12: item 259
 B7157 (3): THE ONE MAKE AND THE ONE START, RUN. A RED STANDS:
 THE FILM TIER IS NOT DRAWN. I stopped there. Scratch alone;
 nothing placed; no head file of record, src line or limit
@@ -14959,7 +14959,7 @@ Nothing placed, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### My holding on B7157 (4), written 12:45 PM MT Dec 12: item 260, XX
+### My holding on B7157 (4), written 12:45 PM MT Dec 12: item 260
 B7157 (4): ON PAPER, MY HOLDING ONLY, three statements (each
 wrapped to this paper's columns). No start. Nothing MET.
 (i) IS IT SEEN AT THE SEAT'S SIZE: on the rough, yes by sum
@@ -14991,7 +14991,7 @@ Nothing placed, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### The memory, the next item and my forecast, written 12:59 PM MT Dec 12: item 261, XX
+### The memory, the next item and my forecast, written 12:59 PM MT Dec 12: item 261
 B7171 (2) and (3): THE MEMORY LINE, THE NEXT ITEM, BY FILE, AND
 THE FORECAST, pushed before a start. No start is spent yet.
 Nothing placed; no head file of record, test or limit changed.
@@ -15072,7 +15072,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### Start 1 run and my forecast of start 2, written 1:04 PM MT Dec 12: item 262, XX
+### Start 1 run and my forecast of start 2, written 1:04 PM MT Dec 12: item 262
 B7171 (3): START 1 RUN, MISSES FIRST; then the words and the
 forecast of START 2, pushed before it. Nothing placed.
 START 1 (film alone, the page as it stands, the seat's own
@@ -15126,7 +15126,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### Start 2 run and the eyes at the seat's size, written 1:08 PM MT Dec 12: item 263, XX
+### Start 2 run and the eyes at the seat's size, written 1:08 PM MT Dec 12: item 263
 B7171 (3): START 2 RUN, AND THE READ OF THE EYES AT THE SEAT'S
 SIZE. MISSES FIRST: start 1's (item 262: exit 1 at my wall;
 LE1, LE2 missed). In start 2 none of the five missed.
@@ -15183,7 +15183,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7184 (2) and (3): /dev/shm by folder, my miss, the rough hairline's forecast, written 1:25 PM MT Dec 12: item 264, XX
+### B7184 (2) and (3): /dev/shm by folder, my miss, the rough hairline's forecast, written 1:25 PM MT Dec 12: item 264
 B7184 (2) and (3): THE LISTING OF /dev/shm, MY MISS ON IT, THE
 NEXT ITEM, BY FILE, AND THE FORECAST, pushed before the read.
 No start is asked or spent. NOTHING IS DELETED. Nothing
@@ -15254,7 +15254,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7184 (3): the rough hairline against the film's at the seat's view, by file, written 1:26 PM MT Dec 12: item 265, XX
+### B7184 (3): the rough hairline against the film's at the seat's view, by file, written 1:26 PM MT Dec 12: item 265
 B7184 (3): THE ROUGH HAIRLINE AGAINST THE FILM'S AT THE SEAT'S
 OWN VIEW, BY FILE, on the stills I hold. No start asked or
 spent. The forecast of item 264 was pushed first (03ef9af55).
@@ -15316,7 +15316,7 @@ Nothing fitted, offered or laid; no set picked.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7200: /dev/shm by file, my new miss, item (8) not started, written 1:51 PM MT Dec 12: item 266, XX
+### B7200: /dev/shm by file, my new miss, item (8) not started, written 1:51 PM MT Dec 12: item 266
 B7200 (1) to (5): /dev/shm BY FILE, WHAT WAS REMOVED, A NEW
 MISS OF MINE (a fetch took 1,107 MB of root), AND ITEM (8)
 NOT STARTED. Nothing placed; no head file changed.
@@ -15384,7 +15384,7 @@ for neither.
 Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7203 (1) to (5): /dev/shm files on origin removed; the walk's forecast, written 2:11 PM MT Dec 12: item 267, XX
+### B7203 (1) to (5): /dev/shm files on origin removed; the walk's forecast, written 2:11 PM MT Dec 12: item 267
 B7203 (1) to (4): THE FILES ON ORIGIN REMOVED FROM /dev/shm,
 (2) NONE, gc.auto 0, AND THE WALK'S BOUND AND FORECAST, pushed
 before the start. Nothing placed; no head file changed.
@@ -15453,7 +15453,7 @@ ends between two looks is not seen.
 Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7203 (5): the first walk; E3.04 in neither; the second walk's forecast, written 2:14 PM MT Dec 12: item 268, XX
+### B7203 (5): the first walk; E3.04 in neither; the second walk's forecast, written 2:14 PM MT Dec 12: item 268
 B7203 (5): THE FIRST WALK (seeds 2 and 5): E3.04 IN NEITHER.
 WHY, BY FILE, and the second walk's bound and forecast,
 pushed before the start.
@@ -15508,7 +15508,7 @@ THE FORECAST (by head):
 Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7203 (5): E3.04 found; the film start's forecast, written 2:16 PM MT Dec 12: item 269, XX
+### B7203 (5): E3.04 found; the film start's forecast, written 2:16 PM MT Dec 12: item 269
 B7203 (5): THE SECOND WALK: E3.04 FOUND (night.later, seeds 3
 and 1987, begun at tick 12), and THE FILM START'S BOUND AND
 FORECAST, pushed before the start.
@@ -15559,7 +15559,7 @@ rough still of this moment is held or asked. No mend.
 Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7203 (5): the film start of item (8); by eye not seen at the seat's size, written 2:22 PM MT Dec 12: item 270, XX
+### B7203 (5): the film start of item (8); by eye not seen at the seat's size, written 2:22 PM MT Dec 12: item 270
 B7203 (5): THE FILM START OF ITEM (8), ONCE: two stills at
 the seat's own view at E3.04's ticks 71 and 100; by eye NO
 mark at the ends of his mouth. No mend. Nothing placed.
@@ -15605,7 +15605,7 @@ closed; (2) run; (8) read here: not seen; (9) the lead's
 Why: NOT READ. Nothing MET. Headset: UNKNOWN.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7219: the lip's rim by the mark's rule on db9ba1f1; why W3 fell; my list at the seat; root, written 2:44 PM MT Dec 12: item 271, XX
+### B7219: the lip's rim by the mark's rule on db9ba1f1; why W3 fell; my list at the seat; root, written 2:44 PM MT Dec 12: item 271
 B7219, BY FILE, NO START, no browser, no build. Nothing here
 is a new read of a page; (4) is from my papers alone.
 MY MISSES: (a) my first try at the seat's camera by file
@@ -15713,7 +15713,7 @@ No head file, test, record or limit changed; nothing placed,
 offered or laid. Why: NOT READ. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7232 (2): the rough brows at the seat's size: the rule, the bands and the forecast, before the read, written 2:59 PM MT Dec 12: item 272, XX
+### B7232 (2): the rough brows at the seat's size: the rule, the bands and the forecast, before the read, written 2:59 PM MT Dec 12: item 272
 B7232 (2): my pick (5) GRANTED as a read by file, no start.
 Written and pushed BEFORE the read.
 THE RULE (brow_edge_px.tool.py 76194eff, parsed once by
@@ -15744,7 +15744,7 @@ px in under 30 of 100 at both ticks; R5 by eye, whole, at
 No head file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
 
-### B7232: the rough brows read at the seat's size; the lead's sum by file; /tmp/w/fs removed, written 3:02 PM MT Dec 12: item 273, XX
+### B7232: the rough brows read at the seat's size; the lead's sum by file; /tmp/w/fs removed, written 3:02 PM MT Dec 12: item 273
 B7232, BY FILE, NO START, no browser, no build.
 (2) THE ROUGH BROWS AT THE SEAT'S SIZE, read 3:00 PM by
 brow_edge_px.tool.py 76194eff, exit 0 twice, 1.1 s and 0.5 s;

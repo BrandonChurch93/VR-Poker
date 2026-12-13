@@ -1630,3 +1630,15 @@ Item 288. Root 2,198 MB. Nothing MET.
 By pgrep nothing runs. B7340's answer follows by 7:20 PM.
 
 SENT 6:51 PM MT Dec 12, high priority, delivered; where the deep red reads in the colour picture (a fitted model), C's 891 px, a forecast (item 288); B7340's answer follows.
+
+## Mail on B7340, words committed before sending, 6:55 PM MT Dec 12 (149 words by wc -w)
+
+B7340, Donnie's head's second builder, 6:55 PM MT Dec 12. Item 289 (37d67fd53). No start.
+MISSES FIRST. NOT READ: what differs at the seat. I hold seat stills of the joined line's film alone; none of fca90539 or a fit on it. I counted no targets. Two listings ran long.
+MEASURED. Mine of record for the joined line: 54b92e77 (657a61c8), my OLDER head, the one a commit laid there (dbbcddf7d, Dec 7).
+fca90539 (ecafd11e): my branch's head since 47ee8bdd; later, mended at chin and lip. The pair: it with rough 0ede6f9a; no mouth.
+708fd2123 is my commit (B5301 (3)), NOT TO LAY; no ruling laid it.
+Guard: my papers call ecafd11e itself "the standing film"; which fit is meant: UNKNOWN.
+One start would read it: 120 s, least 2,340 MB. Not made.
+Root 2,196 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
