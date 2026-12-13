@@ -13,7 +13,7 @@ import { clockNumbers, type ShowcaseConfig } from "../../../core/config";
 import type { ShopServe, Thing } from "../../../core/world";
 import { speakingOnStep } from "./steptalk";
 import { applyBody, bodyOf, mountHead, moveOwnThing, type Body } from "../../../faces/body";
-import { faceAt } from "../../../faces/face";
+import { faceAt, turnAt } from "../../../faces/face";
 import { applyFace, type Head } from "../../../faces/head";
 import { rideOf } from "../../../faces/names";
 import type { Face, FaceWorld, Performance, Seat } from "../../../faces/types";
@@ -24,7 +24,7 @@ import cigarSteps from "./cigar.json";
 import glassSteps from "./glass.json";
 import puffSteps from "./puff.json";
 import { actFor, HOME_PERFORMANCE, performanceAt, playedFor, stepTicksOf, type CigarStepsRow, type Now } from "./played";
-import { keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
+import { KEYS_ACTION, keysHandOver, keysMoveOf, keysPlanAt, keysStepTick } from "./keys";
 import { makeServeRig, MAX_LEAN_RAD, serveLeanAt, type ServePlan } from "./serve";
 import { makeTakeOffTracker, takeOffTrunkYawRad, type ShopTakeOff } from "./takeoff";
 import { makeSipRig, RIGHT_CLEAR_CUSHION_M, SIP_LIPS_WINDOWS, sipLipsWeight, type RightClear, type RightWatch } from "./sip";
@@ -49,6 +49,8 @@ export const TRANSITION_BLEND_STEPS = 9;
  * before, so that the guard lets go over steps and not in one (B2220 (4), B2517 (3)).
  */
 const GLASS_CARRY: readonly number[] = [0.64, 0.4, 0.16];
+/** B7497 (4), scratch, a trial: the whole steps over which the kept shoulders' yaw of the keys' first tick eases out. */
+const KEYS_YAW_KEPT_STEPS = 8;
 /** The puppet steps after the one that cut a reaching sip on which the glass's guard keeps the grip's weight. */
 const CUT_HELD_STEPS = 2;
 /**
@@ -2040,6 +2042,8 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
     // is what cb91bd57 took away; tests/men.salholdstands on three seeds is the only guard of it (3.9 mm at the
     // most there).
     let stepFace: Face | null = null;
+    // B7497 (4), scratch, a trial: the look's shoulders' yaw kept over the first tick of the keys' part (see below).
+    let keysYawKept = 0;
     if (!face) {
       const eyeL = head.eyes.left;
       const eyeR = head.eyes.right;
@@ -2079,6 +2083,23 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
         stepped: man.stepped,
         head: head.numbers,
       });
+      // B7497 (4), scratch, a trial, not offered: WAY B READ FROM THE STATE, NO KEPT NUMBER. The look's shoulders' yaw
+      // is read on the faces' grid, so on the keys' first tick (a grid tick) four ticks' turn of it falls on his chest
+      // in one step. Here, while the look that ran across the part's start still runs (lookSince before actionSince),
+      // the yaw on his chest is the grid's yaw plus what the grid's yaw stepped by on the part's first tick, eased out
+      // over KEYS_YAW_KEPT_STEPS whole steps: on the first tick his chest's yaw on top is the tick before's. It
+      // changes on whole steps alone. A look begun in the part, a face handed in, or a drawing asked unstepped: as before.
+      if (man.stepped !== false && s.action === KEYS_ACTION && Number.isFinite(s.lookSince) && s.lookSince < s.actionSince) {
+        const keptStep = Math.floor((safeTick - s.actionSince) / k);
+        if (keptStep >= 0 && keptStep < KEYS_YAW_KEPT_STEPS) {
+          const firstAt = Math.max(0, s.actionSince - (safeTick - faceTick));
+          const turnInput = { man: "Sal" as const, world: faceWorld, config: c, performance, lastPerformance, seat, body: bodyTold, stepped: true, head: head.numbers };
+          const yawBefore = turnAt({ ...turnInput, tick: Math.max(0, firstAt - 1) }).shoulders.yaw;
+          const yawFirst = turnAt({ ...turnInput, tick: firstAt }).shoulders.yaw;
+          const kept = (yawBefore - yawFirst) * (1 - keptStep / KEYS_YAW_KEPT_STEPS);
+          keysYawKept = Number.isFinite(kept) ? kept : 0;
+        }
+      }
       // On the ticks his face's row is ahead of his body's (1 to 3 a play), the breath (it lifts his chest) stays
       // his body's row's: a second read on his body's row, made on those ticks alone.
       if (rowWorld !== safeWorld) {
@@ -2352,7 +2373,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestPoseQ.copy(chest.quaternion);
       _chestPoseP.copy(chest.position);
     }
-    yawOnTop(chest, face.shoulders.yaw + takeYaw);
+    yawOnTop(chest, face.shoulders.yaw + takeYaw + keysYawKept);
     order.push("shoulders");
     riseOnTop(chest, BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look);
     order.push("breath");
@@ -2363,7 +2384,7 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
       _chestLiveP.copy(chest.position);
       chest.quaternion.copy(_chestPoseQ);
       chest.position.copy(_chestPoseP);
-      yawOnTop(chest, face.shoulders.yaw + takeYaw);
+      yawOnTop(chest, face.shoulders.yaw + takeYaw + keysYawKept);
       const riseLive = BREATH_M * Math.max(-2, Math.min(2, face.breath.chest * face.breath.depth)) * look;
       const riseStep = BREATH_M * Math.max(-2, Math.min(2, stepFace.breath.chest * stepFace.breath.depth)) * look;
       riseOnTop(chest, Math.abs(riseLive - riseStep) <= STEP_BREATH_RIDE_M ? riseStep : riseLive);
