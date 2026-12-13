@@ -1,0 +1,53 @@
+K7373 stills kept: as it stood 13, way A 13; ticks 92368 92372 92376 92380 92381 92382 92383 92384 92388 92392 92396 92400 92404
+K7373 BETWEEN THE SIDES tick 92368: px differing 0; in the box 0; head bone 0.00 deg
+K7373 BETWEEN THE SIDES tick 92372: px differing 0; in the box 0; head bone 0.00 deg
+K7373 BETWEEN THE SIDES tick 92376: px differing 0; in the box 0; head bone 0.01 deg
+K7373 BETWEEN THE SIDES tick 92380: px differing 69420; in the box 66149; head bone 9.48 deg
+K7373 BETWEEN THE SIDES tick 92381: px differing 69382; in the box 66120; head bone 9.48 deg
+K7373 BETWEEN THE SIDES tick 92382: px differing 69391; in the box 66107; head bone 9.48 deg
+K7373 BETWEEN THE SIDES tick 92383: px differing 69370; in the box 66089; head bone 9.48 deg
+K7373 BETWEEN THE SIDES tick 92384: px differing 67247; in the box 64298; head bone 6.48 deg
+K7373 BETWEEN THE SIDES tick 92388: px differing 64296; in the box 61896; head bone 3.80 deg
+K7373 BETWEEN THE SIDES tick 92392: px differing 60602; in the box 58412; head bone 1.71 deg
+K7373 BETWEEN THE SIDES tick 92396: px differing 49193; in the box 47678; head bone 0.41 deg
+K7373 BETWEEN THE SIDES tick 92400: px differing 0; in the box 0; head bone 0.00 deg
+K7373 BETWEEN THE SIDES tick 92404: px differing 0; in the box 0; head bone 0.00 deg
+K7373 as it stood, tick 92372 against 92368: px differing in the whole still 329808; in the box 92426; head bone 3.32 deg, chest 2.85
+K7373 as it stood, tick 92376 against 92372: px differing in the whole still 331643; in the box 93516; head bone 4.73 deg, chest 4.15
+K7373 as it stood, tick 92380 against 92376: px differing in the whole still 328756; in the box 92302; head bone 12.91 deg, chest 11.97
+K7373 as it stood, tick 92381 against 92380: px differing in the whole still 89419; in the box 28246; head bone 0.40 deg, chest 0.00
+K7373 as it stood, tick 92382 against 92381: px differing in the whole still 80667; in the box 24152; head bone 0.15 deg, chest 0.00
+K7373 as it stood, tick 92383 against 92382: px differing in the whole still 82212; in the box 23779; head bone 0.14 deg, chest 0.00
+K7373 as it stood, tick 92384 against 92383: px differing in the whole still 234248; in the box 63056; head bone 0.41 deg, chest 0.00
+K7373 as it stood, tick 92388 against 92384: px differing in the whole still 312053; in the box 77385; head bone 0.80 deg, chest 0.67
+K7373 as it stood, tick 92392 against 92388: px differing in the whole still 329120; in the box 93602; head bone 11.94 deg, chest 11.93
+K7373 as it stood, tick 92396 against 92392: px differing in the whole still 309777; in the box 81946; head bone 2.28 deg, chest 1.67
+K7373 as it stood, tick 92400 against 92396: px differing in the whole still 306887; in the box 79009; head bone 2.57 deg, chest 0.71
+K7373 as it stood, tick 92404 against 92400: px differing in the whole still 304672; in the box 80694; head bone 3.16 deg, chest 0.85
+K7373 way A, tick 92372 against 92368: px differing in the whole still 329808; in the box 92426; head bone 3.32 deg, chest 2.85
+K7373 way A, tick 92376 against 92372: px differing in the whole still 331643; in the box 93516; head bone 4.73 deg, chest 4.15
+K7373 way A, tick 92380 against 92376: px differing in the whole still 324151; in the box 88041; head bone 4.76 deg, chest 2.49
+K7373 way A, tick 92381 against 92380: px differing in the whole still 91463; in the box 30264; head bone 0.40 deg, chest 0.00
+K7373 way A, tick 92382 against 92381: px differing in the whole still 81968; in the box 25376; head bone 0.15 deg, chest 0.00
+K7373 way A, tick 92383 against 92382: px differing in the whole still 83310; in the box 24912; head bone 0.14 deg, chest 0.00
+K7373 way A, tick 92384 against 92383: px differing in the whole still 254502; in the box 82235; head bone 3.40 deg, chest 3.00
+K7373 way A, tick 92388 against 92384: px differing in the whole still 321778; in the box 86943; head bone 3.37 deg, chest 2.06
+K7373 way A, tick 92392 against 92388: px differing in the whole still 330183; in the box 94607; head bone 10.57 deg, chest 10.18
+K7373 way A, tick 92396 against 92392: px differing in the whole still 308396; in the box 80723; head bone 2.95 deg, chest 0.50
+K7373 way A, tick 92400 against 92396: px differing in the whole still 303191; in the box 75164; head bone 2.76 deg, chest 0.33
+K7373 way A, tick 92404 against 92400: px differing in the whole still 304672; in the box 80694; head bone 3.16 deg, chest 0.85
+K7373 F4 as it stood, tick 92381 against 92380: px differing in the box 28246 (where: x 440 to 879, y 230 to 598 of the still); in the whole still 89419; largest channel step 244
+K7373 F4 as it stood, tick 92382 against 92380: px differing in the box 31841 (where: x 440 to 879, y 230 to 599 of the still); in the whole still 120317; largest channel step 255
+K7373 F4 as it stood, tick 92383 against 92380: px differing in the box 33780 (where: x 440 to 879, y 230 to 599 of the still); in the whole still 142146; largest channel step 252
+K7373 F4 way A, tick 92381 against 92380: px differing in the box 30264 (where: x 440 to 879, y 230 to 598 of the still); in the whole still 91463; largest channel step 244
+K7373 F4 way A, tick 92382 against 92380: px differing in the box 34061 (where: x 440 to 879, y 230 to 599 of the still); in the whole still 122588; largest channel step 244
+K7373 F4 way A, tick 92383 against 92380: px differing in the box 36035 (where: x 440 to 879, y 230 to 599 of the still); in the whole still 144405; largest channel step 244
+K7373 M7 as it stood against B7361 kept stills, ticks 92376 92380 92384 92388 92392 92396 92400 92404: px differing 0 0 0 0 0 0 0 0
+K7373 M7 way A against B7361 kept stills, ticks 92376 92380 92384 92388 92392 92396 92400 92404: px differing 0 0 0 0 0 0 0 0
+K7373 frames 40, ticks 92368 to 92407, 888 x 434 px; 30 of them hold the still of the body step they stand in
+K7373 CLIP clip.b7373.rough.92380.game-rate.60.mp4: ffmpeg exit 0 ; ffprobe (width,height,rate,seconds,frames) 888,434,60/1,0.666667,40; 413072 bytes
+K7373 CLIP clip.b7373.rough.92380.quarter-rate.15.mp4: ffmpeg exit 0 ; ffprobe (width,height,rate,seconds,frames) 888,434,15/1,2.666667,40; 631910 bytes
+K7373 SHEET sheet.b7373.rough.92380.frames.png (4472, 876): the clip's 10 steps in order, left to right, top to bottom, each cell as it stood left and way A right; 12.7 s in all
+K7373 F4 stood 92383 against 92380, px over 0 in parts of the box (x of the still): left band x 440 to 520: 13693; head x 550 to 740, y 234 to 424: 17890; cigar smoke line x 740 to 880, y 230 to 340: 1383; the rest (trunk, hands, tie, glass, table: y 425 to 600, x 520 to 880): 30
+K7373 F4 wayA 92383 against 92380, px over 0 in parts of the box (x of the still): left band x 440 to 520: 13735; head x 550 to 740, y 234 to 424: 19683; cigar smoke line x 740 to 880, y 230 to 340: 1426; the rest (trunk, hands, tie, glass, table: y 425 to 600, x 520 to 880): 386
+K7373 F4 by parts (px with a channel step over 0 / over 8 / over 32 in the box; head box; curtain; lowest rows) and bone px, as printed by the read after clip.py:

@@ -7565,6 +7565,78 @@ upper one is.
 AS THEY STAND: unchanged from section 108. 164a8e49 scratch, named to no one, not offered, not laid; nothing called MET.
 The miss of the steps (the first strip beginning at 92388) is the lead's by B7370 (2), STATED.
 
+## 110. B7375: way B+, the motion over the cut on 92380: ONE start of two rough pages (200 s of 263, exits 0 0); F4 MEASURED over 0; one clip at 60 and at 15 a second; a sheet of its ten steps (7:40 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) M6 FELL for the head: I wrote "Sal's body and face 0 px by file" on the counts between the body's steps. MEASURED:
+    on 92381, 92382, 92383 the head bone turns 0.40, 0.15, 0.14 deg (count to count; the same on both pages) and
+    16,442 to 19,683 px of the head box differ from 92380's still. The body held: chest 0.00 deg; head, neck, chest and
+    both hands' bones 0.00 px from 92380. What turns the head on those counts: NOT READ by file (the look's way is the
+    faces' side: not opened).
+(b) So the clip, made of the ten steps each held four counts as ruled, leaves out a small turn of the head on the
+    counts between (0.69 deg over the three, the same on both sides) and the smoke's drift. By B7375 (6) the lead
+    rules whether the counts between are drawn.
+(c) I cannot play a clip: my eye's words below are of its frames (the sheet), not of the motion. The mp4 is not
+    px-true: frame 13 against its own png differs by 2.05 a channel in the mean, 56 at most (crf 10, 4:2:0). The sheet
+    and the stills are px-true.
+(d) WORDS.b7373-motion-forecast.md said "ffmpeg 4.4"; it is 8.0.1 (set right in WORDS.b7375 before the start).
+(e) Between the sides on 92376 the head bone reads 0.01 deg apart with 0 px differing; not chased.
+
+THE START (MEASURED: bash /dev/shm/b7373/run9.sh 92368:92404:4+92381,92382,92383 125 263; forecast ddbb800d pushed first)
+7:34:53 to 7:38:13 PM MT: 200 s of 263. Page 1, as it stood (0743e0b4's tree; man.ts c8e6dd980766): exit 0, 101 s.
+Page 2, way A (164a8e49; man.ts c42eee386727): exit 0, 95 s. One after the other. The cut at 92380 on both; ticks held
+13 of 13 on both (the page draws a count between the body's steps: MEASURED now). Root 2,101 MB before, least 2,095,
+2,101 after; memory's least 4,833 MB. The tree back on ff16c96a, status 0.
+The reads: timeout 120 python3 /dev/shm/b7373/clip.py 92368 92407: exit 0, 13 s.
+
+FORECAST AGAINST READING
+M1 exits 0 0, the cut at 92380, 13 of 13 stills on the tick asked: HELD.
+M2 180 to 210 s: 200 s. HELD.
+M3 memory's least 4,833 (not under 4,000), root's 2,095 (not under 2,090): HELD.
+M4 the eye, by the frames: HELD, below.
+M5 head bone steps as section 108 has them; between the sides 0 px on 92368, 92372, 92376, 92400, 92404: HELD.
+   Between the sides: 92380 69,420 px (9.48 deg); 92381 69,382; 92382 69,391; 92383 69,370; 92384 67,247 (6.48);
+   92388 64,296 (3.80); 92392 60,602 (1.71); 92396 49,193 (0.41).
+M6 FELL for the head, (a) above; held for the body.
+M7 the steps 92376 to 92404 against B7361's kept stills: 0 px on each of 8, both pages. HELD.
+
+F4 MEASURED (B7375 (5)(a)): px that differ in the box 440,230 to 880,600 against 92380's still
+                 92381    92382    92383
+  as it stood   28,246   31,841   33,780     (with a channel step over 8: 3,069 4,045 5,046; over 32: 633 789 1,014)
+  way A         30,264   34,061   36,035     (over 8: 2,906 3,802 4,767; over 32: 513 691 906)
+WHERE IN THE BOX AND WHAT IT IS BY MY EYE (B7375 (6); masks kept as prints, f4.<page>.<tick>.mask.png):
+ 1. The head (16,442 to 19,683 px of the head box): the skin, the brows, the mouth and the cigar shift by a px or so:
+    the head turns a little on each count (the bone 0.40, 0.15, 0.14 deg; its root 0.00 px). The same on both sides.
+ 2. A thin line from the cigar's tip up to the right, to the top of the box: the cigar's smoke by my eye (RECKONED).
+ 3. A curved band down the left edge of the box, about x 440 to 520, top to bottom: smoke drifting by my eye
+    (RECKONED; not read by file).
+ 4. The trunk, the hands, the tie, the glass and the table: black in the mask by my eye; the bones 0.00 px.
+On 92383 by parts (px over 0): as it stood left band 13693, way A 13735; the other parts in prints/b7373/reads.b7375.txt.
+
+THE CLIP (B7375 (5)(b)): 40 frames, the counts 92368 to 92407, each of the ten steps held four counts; 888 x 434 px; the
+box 440,230 to 880,600 at drawn size, as it stood left, way A right, the count above; the two names under the cells in
+the margin; no word in a cell. mp4, libx264 crf 10, ffmpeg 8.0.1.
+  kit/notes/sal2/clips/clip.b7373.rough.92380.game-rate.60.mp4: 60 a second (the game's clock: clock.tickHz 60),
+    0.667 s, 40 frames, 413,072 bytes, sha256 4a27caf1c22d385c...
+  kit/notes/sal2/clips/clip.b7373.rough.92380.quarter-rate.15.mp4: 15 a second, 2.667 s, 40 frames, 631,910 bytes,
+    sha256 ca8c8aad2a1cbe53...
+THE SHEET (B7375 (5)(c)): kit/notes/sal2/strips/sheet.b7373.rough.92380.ten-steps.png, 4472 x 876 px, 1,955,028 bytes,
+sha256 31c5f875cc2119ee...: the clip's ten steps, 5 across and 2 down, each cell the clip's frame at drawn size (as it
+stood left, way A right, the count above). For the lead, to no reader.
+
+MY EYE ON THE FRAMES (no word of how it looks; not the motion)
+92368, 92372, 92376: the two sides are one picture; the head near upright, the eyes open, the hands moving.
+92380: left, the head has gone over toward the picture's right in the one step, the eyes near shut; right, part of
+that way. 92384: left as its 92380; right a little further over. 92388: the two heads differ in tilt, less.
+92392: both heads go over toward the picture's left together (the laugh's beat: 11.94 and 10.57 deg); I see small
+differences only. 92396: small differences only. 92400, 92404: one picture.
+In the hands, the tie, the glass and the cards I see no difference between the sides on any step.
+How the cut reads at the seat in motion: UNKNOWN to me; the clip is for an eye that can play it.
+
+AS THEY STAND: 164a8e49 scratch, named to no one, not offered, not laid; a6f3a7a2 closed; pins and bars scratch, not
+reworded; B1 NOT MET; row (i) green on nights 3 and 7 alone; no film still; nothing called MET.
+KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361, b7373.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7906,3 +7978,5 @@ ADDED with section 107 (B7344): on way A's top 164a8e49 (the comment set right o
 ADDED with section 108 (B7361): the two rough pages of 92380, as it stood and way A (164a8e49, scratch, not offered), ONE start, 198 s, exits 0 0. Head BONE turn on the cut 12.91 deg as it stood, 4.76 deg way A (the bone, not body.mount). The pages differ on 92380 to 92396 and by 0 px from 92400. One strip, 92388 to 92428, for the lead alone; how the cut reads at the seat in motion stays UNKNOWN. Nothing called MET.
 
 ADDED with section 109 (B7370): a second strip, ticks 92376, 92380, 92384, by python from the kept stills of the same start (3 s; no page). On 92376 the rows are the same picture; on 92380 and 92384 they differ (69,420 and 67,247 px; head bone 9.48 and 6.48 deg between the rows). For the lead alone. Nothing called MET.
+
+ADDED with section 110 (B7375): the motion over the cut on 92380 on rough, ONE start, 200 s, exits 0 0: two pages of 13 stills; one clip of the ten steps each held four counts, at 60 and at 15 a second, and a sheet of the ten steps, for the lead alone. Found: on the counts between the body's steps the head turns a little (0.40, 0.15, 0.14 deg, the same on both sides) and smoke drifts; the clip leaves those counts out. How the cut reads at the seat stays UNKNOWN. Nothing called MET.

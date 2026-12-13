@@ -1,0 +1,6 @@
+K7373 rough ready 6.8 s; patched 1
+K7373 autoplay true; walked to tick 92368 in 11.2 s (cap 60 s)
+K7373 stills 13 in 70.1 s; last tick 92404
+K7373 AT TICK 92380: Sal {"action":"call","variant":2,"actionSince":92380,"busyUntil":92432,"lookAt":"pot","lineId":"D2.r02","lineSince":92353,"temper":0,"actionUntil":92432,"cut":true,"cutOf":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353},"lineAtStart":"D2.r02","lineSinceAtStart":92353,"before":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353,"span":96},"idlePick":457637,"cards":"held","lineUntil":92457,"lookSince":92380,"lookUntil":92432,"lookVariant":1,"nextBusinessAt":92503,"playerMovedAt":null,"startledAt":null,"lastLineId":"D2.r02","faceLineId":"D2.r02","faceLineSince":92353,"faceLineUntil":92457,"homing":null}
+K7373 THE CUT IS AT TICK 92380 ON THIS PAGE
+K7373 TICKS HELD: 13 of 13
