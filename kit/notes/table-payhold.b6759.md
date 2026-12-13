@@ -4846,10 +4846,13 @@ MEASURED ON THE STILLS (strip.py; px whose greatest channel differs by more than
  tick 10,136: 1,560 px, all inside the cut, 0 outside.
  tick 10,146: 776 px, all inside the cut, 0 outside.
  The ten drawn middles of the five cards (both trees) are inside the cut's box at each tick, 10 of 10.
- By the camera's own numbers the cards' middles as it stood sit 9.2 to 9.9 px lower at 10,130, 16.6 to 17.3 px lower
+ By the camera's own numbers the cards' middles as it stood sit 9.3 to 9.9 px lower at 10,130, 16.9 to 17.3 px lower
  at 10,136 and 4.0 to 6.1 px lower at 10,146 than with the floor.
 MY READ OF THE CUT (STATED, a builder's read, not the eye's): on the upper row I find no card back in the cut where
  the five middles project, at any of the three ticks: felt is drawn there. On the lower row card backs are drawn
  there at each of the three ticks; at 10,146 they lie partly behind the pot's bills.
 NOT DONE: 28 of the 31 steps (not drawn); the other 132 folds; film; a build; a reader. No bar is called MET.
 Nothing is named, offered or laid.
+
+MENDED in 45.74 (my own slip, found on reading the print again): the px lower read 9.2 and 16.6 at their low ends;
+the print (kit/notes/b7347/facts/strip.print.txt) gives 9.3 and 16.9. No other number is changed.
