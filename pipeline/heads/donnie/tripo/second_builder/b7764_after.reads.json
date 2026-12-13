@@ -1,0 +1,831 @@
+{
+ "what": "B7764 3 (i) to (iii): the blotch in the paint, a box on it, the least repaint on a scratch copy; no start, no test run",
+ "tiers": {
+  "film": {
+   "sides": {
+    "his left (x over 0)": {
+     "the cheek region's texels": 239985,
+     "the blotch's texels": 94901,
+     "parts kept": 1,
+     "its box in the paint's picture: cols, rows (least, most)": [
+      [
+       964,
+       1407
+      ],
+      [
+       643,
+       963
+      ]
+     ],
+     "its red over green, median, over K": 1.214,
+     "the region's other texels over K": 0.994,
+     "its points": 243,
+     "on his skull, rest x, y, z (tenth, median, nine tenths)": [
+      [
+       0.0246,
+       0.0425,
+       0.0923
+      ],
+      [
+       -0.057,
+       -0.047,
+       -0.0347
+      ],
+      [
+       -0.0241,
+       0.012,
+       0.026
+      ]
+     ],
+     "the points' colour, red over green, on its points and on the face's": [
+      1.0,
+      1.0
+     ]
+    },
+    "his right (x under 0)": {
+     "the cheek region's texels": 238637,
+     "the blotch's texels": 71207,
+     "parts kept": 2,
+     "its box in the paint's picture: cols, rows (least, most)": [
+      [
+       448,
+       825
+      ],
+      [
+       500,
+       955
+      ]
+     ],
+     "its red over green, median, over K": 1.174,
+     "the region's other texels over K": 0.969,
+     "its points": 368,
+     "on his skull, rest x, y, z (tenth, median, nine tenths)": [
+      [
+       -0.065,
+       -0.0308,
+       -0.0229
+      ],
+      [
+       -0.0914,
+       -0.0512,
+       -0.0373
+      ],
+      [
+       0.0024,
+       0.0175,
+       0.0294
+      ]
+     ],
+     "the points' colour, red over green, on its points and on the face's": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+    "db9ba1f1",
+    7731296
+   ],
+   "the paint": [
+    "donnie_clay_face-colour.film",
+    "JPEG",
+    469482,
+    "b0983c35",
+    [
+     2048,
+     2048
+    ]
+   ],
+   "K (the face's median red over green, linear)": 2.7026,
+   "points: the face's, the cheek region's": [
+    6578,
+    1676
+   ],
+   "the repaint": {
+    "soft edge, texels": 8.0,
+    "texels with a weight over 0": 243483,
+    "of the picture's": 4194304,
+    "8 bit steps on the blotch's texels, red, green, blue: mean of new less old as decoded": [
+     -9.9903,
+     5.0359,
+     4.9762
+    ],
+    "greatest fall of red on them": 35,
+    "the blotch's red over green over K: before, after (as decoded)": [
+     1.189,
+     1.0
+    ],
+    "luminance on them, after over before (means)": 0.9991,
+    "texels with weight 0 moved by the writing again: count, greatest 8 bit step, mean step": [
+     2487,
+     16,
+     0.0008
+    ]
+   },
+   "the scratch head": {
+    "file": "/dev/shm/s1/b7764/after/donnie-head.film.scratch.glb",
+    "bytes": 8227792,
+    "sha": "98373319",
+    "the paint's bytes": [
+     496494,
+     "b504a93a"
+    ],
+    "accessors the same as the file's": [
+     117,
+     117
+    ],
+    "accessors that differ": [],
+    "other pictures' bytes the same": [
+     true,
+     true,
+     true
+    ],
+    "the paint read back decodes": [
+     2048,
+     2048,
+     3
+    ]
+   },
+   "the mouth-tone test's points with a repainted texel: chin, teeth (of)": [
+    0,
+    77,
+    0,
+    1608
+   ]
+  },
+  "rough": {
+   "sides": {
+    "his left (x over 0)": {
+     "the cheek region's texels": 38461,
+     "the blotch's texels": 12637,
+     "parts kept": 1,
+     "its box in the paint's picture: cols, rows (least, most)": [
+      [
+       504,
+       714
+      ],
+      [
+       219,
+       318
+      ]
+     ],
+     "its red over green, median, over K": 1.191,
+     "the region's other texels over K": 0.971,
+     "its points": 64,
+     "on his skull, rest x, y, z (tenth, median, nine tenths)": [
+      [
+       0.0252,
+       0.049,
+       0.0922
+      ],
+      [
+       -0.0533,
+       -0.0449,
+       -0.0355
+      ],
+      [
+       -0.0252,
+       0.0097,
+       0.0187
+      ]
+     ],
+     "the points' colour, red over green, on its points and on the face's": [
+      1.0,
+      1.0
+     ]
+    },
+    "his right (x under 0)": {
+     "the cheek region's texels": 37237,
+     "the blotch's texels": 7222,
+     "parts kept": 2,
+     "its box in the paint's picture: cols, rows (least, most)": [
+      [
+       241,
+       418
+      ],
+      [
+       167,
+       314
+      ]
+     ],
+     "its red over green, median, over K": 1.147,
+     "the region's other texels over K": 0.96,
+     "its points": 77,
+     "on his skull, rest x, y, z (tenth, median, nine tenths)": [
+      [
+       -0.0718,
+       -0.0351,
+       -0.0242
+      ],
+      [
+       -0.0921,
+       -0.0899,
+       -0.0423
+      ],
+      [
+       -0.0013,
+       0.0179,
+       0.0261
+      ]
+     ],
+     "the points' colour, red over green, on its points and on the face's": [
+      1.0,
+      1.0
+     ]
+    }
+   },
+   "the file": [
+    "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+    "6d6ee6fb",
+    3489212
+   ],
+   "the paint": [
+    "donnie_clay_face-colour.rough",
+    "PNG",
+    445752,
+    "383c5e5e",
+    [
+     1024,
+     1024
+    ]
+   ],
+   "K (the face's median red over green, linear)": 2.8423,
+   "points: the face's, the cheek region's": [
+    2622,
+    896
+   ],
+   "the repaint": {
+    "soft edge, texels": 4.0,
+    "texels with a weight over 0": 33571,
+    "of the picture's": 1048576,
+    "8 bit steps on the blotch's texels, red, green, blue: mean of new less old as decoded": [
+     -8.6543,
+     4.5428,
+     4.5045
+    ],
+    "greatest fall of red on them": 22,
+    "the blotch's red over green over K: before, after (as decoded)": [
+     1.171,
+     1.003
+    ],
+    "luminance on them, after over before (means)": 0.9999,
+    "texels with weight 0 moved by the writing again: count, greatest 8 bit step, mean step": [
+     0,
+     0,
+     0.0
+    ]
+   },
+   "the scratch head": {
+    "file": "/dev/shm/s1/b7764/after/donnie-head.rough.scratch.glb",
+    "bytes": 3958392,
+    "sha": "9364b63e",
+    "the paint's bytes": [
+     469175,
+     "83a6df34"
+    ],
+    "accessors the same as the file's": [
+     105,
+     105
+    ],
+    "accessors that differ": [],
+    "other pictures' bytes the same": [
+     true,
+     true
+    ],
+    "the paint read back decodes": [
+     1024,
+     1024,
+     3
+    ]
+   },
+   "the mouth-tone test's points with a repainted texel: chin, teeth (of)": [
+    0,
+    16,
+    0,
+    308
+   ]
+  }
+ },
+ "the box on the blotch, film at rest": {
+  "px": 1472,
+  "cols, rows (least, most)": [
+   [
+    920,
+    1019
+   ],
+   [
+    498,
+    651
+   ]
+  ],
+  "cols, rows (2 to 98 in 100)": [
+   [
+    932,
+    1009
+   ],
+   [
+    534,
+    571
+   ]
+  ],
+  "rest x, y, z (tenth, median, nine tenths)": [
+   [
+    0.0269,
+    0.07,
+    0.0944
+   ],
+   [
+    -0.0638,
+    -0.0466,
+    -0.0327
+   ],
+   [
+    -0.0303,
+    -0.0008,
+    0.0181
+   ]
+  ],
+  "px shared with PATCH, with CHEEK": [
+   356,
+   112
+  ],
+  "the repaint's new over old on its px, mean (r, g, b)": [
+   0.8934,
+   1.0962,
+   1.0973
+  ]
+ },
+ "the same place on the copy": {
+  "the copy read ONCE": "/home/user/workspace/VR-Poker/deliver/b7412/P3.copy.png",
+  "marks on A (eye row, mouth corner row, moustache end col, ear front col)": [
+   512.0,
+   582.0,
+   956.0,
+   1042.0
+  ],
+  "marks on the copy": [
+   255.0,
+   340.0,
+   1115.0,
+   1213.0
+  ],
+  "the box: cols, rows": [
+   [
+    1088,
+    1175
+   ],
+   [
+    282,
+    327
+   ]
+  ],
+  "px": 4048,
+  "level before tone": 0.3658,
+  "red over green": 1.89,
+  "drawn mean": [
+   213.8,
+   160.1,
+   137.7
+  ]
+ },
+ "stills": {
+  "filmRest": {
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "hops": [],
+   "px": 1472,
+   "cols, rows (least, most)": [
+    [
+     920,
+     1019
+    ],
+    [
+     498,
+     651
+    ]
+   ],
+   "clipped px (a channel at 255)": 19,
+   "drawn mean": [
+    207.6,
+    117.0,
+    89.4
+   ],
+   "as it stands: level, red over green": [
+    0.2461,
+    3.3209
+   ],
+   "each over the copy's same place": [
+    0.673,
+    1.757
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.757,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.672,
+    1.487
+   ]
+  },
+  "filmLaugh": {
+   "still": "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 88,
+     "moving as one": 49,
+     "their miss, median px": 0.92,
+     "turn deg": 5.08,
+     "scale": 0.979,
+     "shift px (x, y) of the head box's middle": [
+      22.5,
+      -4.0
+     ]
+    }
+   ],
+   "px": 1412,
+   "cols, rows (least, most)": [
+    [
+     943,
+     1033
+    ],
+    [
+     489,
+     646
+    ]
+   ],
+   "clipped px (a channel at 255)": 95,
+   "drawn mean": [
+    203.3,
+    122.2,
+    94.8
+   ],
+   "as it stands: level, red over green": [
+    0.2843,
+    2.7803
+   ],
+   "each over the copy's same place": [
+    0.777,
+    1.471
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.471,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.783,
+    1.262
+   ]
+  },
+  "roughLaugh": {
+   "still": "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 30,
+     "moving as one": 12,
+     "their miss, median px": 0.95,
+     "turn deg": 4.88,
+     "scale": 0.9675,
+     "shift px (x, y) of the head box's middle": [
+      22.5,
+      -3.6
+     ]
+    }
+   ],
+   "px": 1383,
+   "cols, rows (least, most)": [
+    [
+     945,
+     1033
+    ],
+    [
+     490,
+     645
+    ]
+   ],
+   "clipped px (a channel at 255)": 95,
+   "drawn mean": [
+    198.4,
+    117.7,
+    91.2
+   ],
+   "as it stands: level, red over green": [
+    0.2688,
+    2.8371
+   ],
+   "each over the copy's same place": [
+    0.735,
+    1.501
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.501,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.74,
+    1.283
+   ]
+  },
+  "roughRest": {
+   "still": "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 64,
+     "moving as one": 52,
+     "their miss, median px": 0.55,
+     "turn deg": 0.18,
+     "scale": 0.9977,
+     "shift px (x, y) of the head box's middle": [
+      -0.0,
+      0.1
+     ]
+    }
+   ],
+   "px": 1472,
+   "cols, rows (least, most)": [
+    [
+     920,
+     1019
+    ],
+    [
+     498,
+     651
+    ]
+   ],
+   "clipped px (a channel at 255)": 24,
+   "drawn mean": [
+    207.3,
+    117.0,
+    89.3
+   ],
+   "as it stands: level, red over green": [
+    0.2465,
+    3.3103
+   ],
+   "each over the copy's same place": [
+    0.674,
+    1.752
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.752,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.674,
+    1.48
+   ]
+  },
+  "kFilmLaugh": {
+   "still": "/dev/shm/s1/b7764/KL.KL.film.night.later.s3.t3671.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 88,
+     "moving as one": 49,
+     "their miss, median px": 0.92,
+     "turn deg": 5.08,
+     "scale": 0.979,
+     "shift px (x, y) of the head box's middle": [
+      22.5,
+      -4.0
+     ]
+    }
+   ],
+   "px": 1413,
+   "cols, rows (least, most)": [
+    [
+     943,
+     1033
+    ],
+    [
+     489,
+     646
+    ]
+   ],
+   "clipped px (a channel at 255)": 91,
+   "drawn mean": [
+    198.8,
+    124.8,
+    97.3
+   ],
+   "as it stands: level, red over green": [
+    0.2846,
+    2.5557
+   ],
+   "each over the copy's same place": [
+    0.778,
+    1.352
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.352,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.787,
+    1.157
+   ]
+  },
+  "kRoughLaugh": {
+   "still": "/dev/shm/s1/b7764/KRL.KRL.rough.night.later.s3.t3671.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 30,
+     "moving as one": 12,
+     "their miss, median px": 0.95,
+     "turn deg": 4.88,
+     "scale": 0.9675,
+     "shift px (x, y) of the head box's middle": [
+      22.5,
+      -3.6
+     ]
+    }
+   ],
+   "px": 1383,
+   "cols, rows (least, most)": [
+    [
+     945,
+     1033
+    ],
+    [
+     490,
+     645
+    ]
+   ],
+   "clipped px (a channel at 255)": 92,
+   "drawn mean": [
+    195.6,
+    119.4,
+    92.7
+   ],
+   "as it stands: level, red over green": [
+    0.2687,
+    2.6872
+   ],
+   "each over the copy's same place": [
+    0.735,
+    1.422
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.422,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.742,
+    1.213
+   ]
+  },
+  "kFilmRest": {
+   "still": "/dev/shm/s1/b7764/KF.KF.film.night.later.s3.t190.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 207,
+     "moving as one": 207,
+     "their miss, median px": 0.0,
+     "turn deg": -0.0,
+     "scale": 1.0,
+     "shift px (x, y) of the head box's middle": [
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "px": 1472,
+   "cols, rows (least, most)": [
+    [
+     920,
+     1019
+    ],
+    [
+     498,
+     651
+    ]
+   ],
+   "clipped px (a channel at 255)": 16,
+   "drawn mean": [
+    199.6,
+    121.6,
+    93.5
+   ],
+   "as it stands: level, red over green": [
+    0.2457,
+    2.8296
+   ],
+   "each over the copy's same place": [
+    0.672,
+    1.497
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.497,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.678,
+    1.258
+   ]
+  },
+  "kRoughRest": {
+   "still": "/dev/shm/s1/b7764/KR.KR.rough.night.later.s3.t190.png",
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 64,
+     "moving as one": 52,
+     "their miss, median px": 0.56,
+     "turn deg": 0.18,
+     "scale": 0.9978,
+     "shift px (x, y) of the head box's middle": [
+      -0.0,
+      0.1
+     ]
+    }
+   ],
+   "px": 1472,
+   "cols, rows (least, most)": [
+    [
+     920,
+     1019
+    ],
+    [
+     498,
+     651
+    ]
+   ],
+   "clipped px (a channel at 255)": 21,
+   "drawn mean": [
+    201.7,
+    120.3,
+    92.4
+   ],
+   "as it stands: level, red over green": [
+    0.2464,
+    2.9515
+   ],
+   "each over the copy's same place": [
+    0.674,
+    1.562
+   ],
+   "the model's own red on the px as they stand (a check of the model)": 1.562,
+   "FORECAST with the repaint, by sum: level, red, each over the copy's": [
+    0.678,
+    1.314
+   ]
+  }
+ },
+ "Brandon's file": {
+  "file": "/tmp/tripo/his.inframe.glb",
+  "points": 1575595,
+  "units divided by": 1.0,
+  "extent x, y, z": [
+   [
+    -0.1388,
+    0.1413
+   ],
+   [
+    -0.1704,
+    0.1767
+   ],
+   [
+    -0.2565,
+    0.0579
+   ]
+  ],
+  "nodes with a move of their own": 0,
+  "pictures: bytes, sha, size": [
+   [
+    2070587,
+    "2501bd29",
+    [
+     4096,
+     4096
+    ]
+   ],
+   [
+    1683416,
+    "ad7df5d4",
+    null
+   ],
+   [
+    3522977,
+    "f2f6457b",
+    null
+   ]
+  ],
+  "the face's points": 123075,
+  "K there": 2.6071,
+  "sides": {
+   "his left (x over 0)": {
+    "his file's points in the blotch's box on the skull": 4349,
+    "their red over green over his K": 1.289,
+    "the film head's points in that box": 206,
+    "theirs over the film head's K": 1.162
+   },
+   "his right (x under 0)": {
+    "his file's points in the blotch's box on the skull": 5538,
+    "their red over green over his K": 1.178,
+    "the film head's points in that box": 381,
+    "theirs over the film head's K": 1.155
+   }
+  },
+  "the file as it came": {
+   "file": "/tmp/tripo/donnie_head_tripo_5b6fceb5.glb",
+   "bytes": 148755372,
+   "pictures: bytes, sha": [
+    [
+     2070587,
+     "2501bd29"
+    ],
+    [
+     1683416,
+     "ad7df5d4"
+    ],
+    [
+     3522977,
+     "f2f6457b"
+    ]
+   ]
+  }
+ }
+}

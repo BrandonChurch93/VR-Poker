@@ -1,0 +1,114 @@
+{
+ "cells": [
+  {
+   "row": 0,
+   "col": 0,
+   "name": "FILM  THE PAGE AS IT STANDS, at rest. KEPT",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sha": "76ae4be2",
+   "level, red over the copy's": [
+    0.673,
+    1.757
+   ]
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "name": "FILM  THE REPAINT (scratch), at rest. NOW",
+   "still": "/dev/shm/s1/b7764/KF.KF.film.night.later.s3.t190.png",
+   "sha": "31c63744",
+   "level, red over the copy's": [
+    0.672,
+    1.497
+   ]
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "name": "FILM  THE PAGE AS IT STANDS, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+   "sha": "89939843",
+   "level, red over the copy's": [
+    0.777,
+    1.471
+   ]
+  },
+  {
+   "row": 0,
+   "col": 3,
+   "name": "FILM  THE REPAINT (scratch), at the laugh. NOW",
+   "still": "/dev/shm/s1/b7764/KL.KL.film.night.later.s3.t3671.png",
+   "sha": "b034f392",
+   "level, red over the copy's": [
+    0.778,
+    1.352
+   ]
+  },
+  {
+   "row": 1,
+   "col": 0,
+   "name": "ROUGH  THE PAGE AS IT STANDS, at rest. KEPT",
+   "still": "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   "sha": "2603d339",
+   "level, red over the copy's": [
+    0.674,
+    1.752
+   ]
+  },
+  {
+   "row": 1,
+   "col": 1,
+   "name": "ROUGH  THE REPAINT (scratch), at rest. NOW",
+   "still": "/dev/shm/s1/b7764/KR.KR.rough.night.later.s3.t190.png",
+   "sha": "947cce62",
+   "level, red over the copy's": [
+    0.674,
+    1.562
+   ]
+  },
+  {
+   "row": 1,
+   "col": 2,
+   "name": "ROUGH  THE PAGE AS IT STANDS, at the laugh. KEPT",
+   "still": "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   "sha": "1d74f4c4",
+   "level, red over the copy's": [
+    0.735,
+    1.501
+   ]
+  },
+  {
+   "row": 1,
+   "col": 3,
+   "name": "ROUGH  THE REPAINT (scratch), at the laugh. NOW",
+   "still": "/dev/shm/s1/b7764/KRL.KRL.rough.night.later.s3.t3671.png",
+   "sha": "5e5a7149",
+   "level, red over the copy's": [
+    0.735,
+    1.422
+   ]
+  }
+ ],
+ "PUSH": {
+  "file": "b7764_sheet.rest_laugh.film_rough.page_repaint.no_px_of_the_copy.jpg",
+  "size": [
+   2460,
+   1684
+  ],
+  "sha": "f96d2d7f"
+ },
+ "the copy's cut: cols, rows": [
+  991,
+  52,
+  1333,
+  514
+ ],
+ "FULL": {
+  "file": "/home/user/workspace/VR-Poker/deliver/b7764/b7764_sheet.rest_laugh.film_rough.page_repaint_P3.jpg",
+  "size": [
+   3072,
+   1684
+  ],
+  "sha": "ce858ee5"
+ }
+}

@@ -1,0 +1,242 @@
+{
+ "forecasts": {
+  "F50": {
+   "still": "kFilmLaugh",
+   "as it stood: level, red": [
+    0.777,
+    1.471
+   ],
+   "forecast": [
+    0.783,
+    1.262
+   ],
+   "measured": [
+    0.778,
+    1.352
+   ],
+   "off by": [
+    -0.005,
+    0.09
+   ],
+   "px": 1413,
+   "clipped px": 91,
+   "hop": {
+    "marks at rest": 207,
+    "matched": 88,
+    "moving as one": 49,
+    "their miss, median px": 0.92,
+    "turn deg": 5.08,
+    "scale": 0.979,
+    "shift px (x, y) of the head box's middle": [
+     22.5,
+     -4.0
+    ]
+   },
+   "says": "FELL"
+  },
+  "F51": {
+   "still": "kRoughLaugh",
+   "as it stood: level, red": [
+    0.735,
+    1.501
+   ],
+   "forecast": [
+    0.74,
+    1.283
+   ],
+   "measured": [
+    0.735,
+    1.422
+   ],
+   "off by": [
+    -0.005,
+    0.139
+   ],
+   "px": 1383,
+   "clipped px": 92,
+   "hop": {
+    "marks at rest": 207,
+    "matched": 30,
+    "moving as one": 12,
+    "their miss, median px": 0.95,
+    "turn deg": 4.88,
+    "scale": 0.9675,
+    "shift px (x, y) of the head box's middle": [
+     22.5,
+     -3.6
+    ]
+   },
+   "says": "FELL"
+  },
+  "F52": {
+   "still": "kFilmRest",
+   "as it stood: level, red": [
+    0.673,
+    1.757
+   ],
+   "forecast": [
+    0.672,
+    1.487
+   ],
+   "measured": [
+    0.672,
+    1.497
+   ],
+   "off by": [
+    0.0,
+    0.01
+   ],
+   "px": 1472,
+   "clipped px": 16,
+   "hop": {
+    "marks at rest": 207,
+    "matched": 207,
+    "moving as one": 207,
+    "their miss, median px": 0.0,
+    "turn deg": -0.0,
+    "scale": 1.0,
+    "shift px (x, y) of the head box's middle": [
+     0.0,
+     0.0
+    ]
+   },
+   "says": "STOOD"
+  },
+  "F53": {
+   "still": "kRoughRest",
+   "as it stood: level, red": [
+    0.674,
+    1.752
+   ],
+   "forecast": [
+    0.674,
+    1.48
+   ],
+   "measured": [
+    0.674,
+    1.562
+   ],
+   "off by": [
+    0.0,
+    0.082
+   ],
+   "px": 1472,
+   "clipped px": 21,
+   "hop": {
+    "marks at rest": 207,
+    "matched": 64,
+    "moving as one": 52,
+    "their miss, median px": 0.56,
+    "turn deg": 0.18,
+    "scale": 0.9978,
+    "shift px (x, y) of the head box's middle": [
+     -0.0,
+     0.1
+    ]
+   },
+   "says": "FELL"
+  }
+ },
+ "records": {
+  "KF": {
+   "scratch": {
+    "file": "/dev/shm/s1/b7764/donnie-head.film.scratch.glb",
+    "bytes": 8227792,
+    "sha256": "98373319",
+    "answers": 1
+   },
+   "light's text replaced": [
+    true
+   ],
+   "failed": null,
+   "head answers": [
+    [
+     8227792,
+     "98373319",
+     200
+    ]
+   ],
+   "stills": [
+    [
+     "/dev/shm/s1/b7764/KF.KF.film.night.later.s3.t190.png",
+     true
+    ]
+   ]
+  },
+  "KL": {
+   "scratch": {
+    "file": "/dev/shm/s1/b7764/donnie-head.film.scratch.glb",
+    "bytes": 8227792,
+    "sha256": "98373319",
+    "answers": 1
+   },
+   "light's text replaced": [
+    true
+   ],
+   "failed": null,
+   "head answers": [
+    [
+     8227792,
+     "98373319",
+     200
+    ]
+   ],
+   "stills": [
+    [
+     "/dev/shm/s1/b7764/KL.KL.film.night.later.s3.t3671.png",
+     true
+    ]
+   ]
+  },
+  "KR": {
+   "scratch": {
+    "file": "/dev/shm/s1/b7764/donnie-head.rough.scratch.glb",
+    "bytes": 3958392,
+    "sha256": "9364b63e",
+    "answers": 1
+   },
+   "light's text replaced": [
+    true
+   ],
+   "failed": null,
+   "head answers": [
+    [
+     3958392,
+     "9364b63e",
+     200
+    ]
+   ],
+   "stills": [
+    [
+     "/dev/shm/s1/b7764/KR.KR.rough.night.later.s3.t190.png",
+     true
+    ]
+   ]
+  },
+  "KRL": {
+   "scratch": {
+    "file": "/dev/shm/s1/b7764/donnie-head.rough.scratch.glb",
+    "bytes": 3958392,
+    "sha256": "9364b63e",
+    "answers": 1
+   },
+   "light's text replaced": [
+    true
+   ],
+   "failed": null,
+   "head answers": [
+    [
+     3958392,
+     "9364b63e",
+     200
+    ]
+   ],
+   "stills": [
+    [
+     "/dev/shm/s1/b7764/KRL.KRL.rough.night.later.s3.t3671.png",
+     true
+    ]
+   ]
+  }
+ }
+}
