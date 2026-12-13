@@ -8044,3 +8044,22 @@ KNOWN LIMITS, by reading, not by a run: (1) a piece on its way gets its level fr
 
 ## 45.199 The mail for B7737 SENT 10:49:32 AM MT (the clock read alone right before); 3,968 characters by wc -m on the kept text (kit/notes/b7737/mail.1049.txt, the clock's place held by a mark of the same length). Paper named in it: ad5306635dcb8391096d62b7563af870fc5ebbb1. It carries: 3 (i) to (iii); the form typed on scratch bad9bef0; NO START (the limit passes 600 s); the ask for one start of seven files under 400 s (the kept seconds of six: potfree 0.392, slideback 2.611, cards 21.472, dynamics 36.662, answertaken 4.137, twonights 197.480: 262.754 s; namedplace UNKNOWN).
 The worktree stands on scratch/form1048 bad9bef0, clean; scratch/h0950 13599457 not moved. This commit is a beat; the next is owed by 11:09 AM MT. I stand on the lead's next word; nothing is typed and nothing started meanwhile.
+
+## 45.200 (10:55:30 AM MT, Dec 13) B7741 received; THE FORECAST for the one start, pushed before it; the reads named
+RECEIVED: B7741 (10:54 AM): 1 taken, the event order to read by file; 2 the form taken as typed, not run; 3 ONE start granted on bad9bef0, seven files, bound 400 s, forecast first; 4 on paper by sum, the lowest-rest rule for 34 and 37 at bounds 125, 145, 165.
+GUARD: the ruling names my paper ad530663; that is 45.198; the paper's tip at my mail was ee908782959f1df63a5fb3543119a0148a9e5f27 (45.199). My paper stands. The ruling's "your 136 and 120 fall": my paper holds 140 and 136 as the mended numbers; I do not find 136 and 120 as a pair on my paper; UNKNOWN which line of mine they are.
+THE START (not yet made): script /dev/shm/b7741/run.sh, sha256 da69c58343a030f3bd9db750f59a9c961e14f61d21e015b4d4b90574f8e3cfb3, kept as kit/notes/b7741/run.sh.txt. Tree bad9bef0d00b440633fa4e9b9d23d6988ac245a7, clean (status 0 lines); against 07307998 one file changed, 19 in, 2 out (MEASURED now). No probe, no throwaway, no name set: the seven files as they stand, each there and the same as on 07307998 (the script counts 7 or does not start). Their blobs: potfree 470b257a, slideback 3c467ab9, cards c7c423d2, dynamics 91a909ce, answertaken 4cff5028, twonights 79a34b20, namedplace 7b08f25b.
+COMMAND: timeout 400 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 (the seven files). PROCESSES: 1 start (one vitest, one worker); alive before, MEASURED now: 0; no render process. FLOORS read now: / 1,886 MB free (floor 1,640; the stop 1,600); memory 7,342 MB (floor 5,000). LIMIT: 400 s as granted; kept seconds of six 262.754 s, namedplace UNKNOWN; whether the run ends inside 400 s: UNKNOWN. If the bound ends it (exit 124): I stop and mail at once; no retry.
+FORECAST BY LINE (as worded in kit/notes/b7737/PAGE.ii-iii.md, not re-worded; line numbers read again now by sed on bad9bef0):
+- F1 tests/table.potfree.test.ts l.91: RED (holds a rule, pins no found fault).
+- F2 potfree, every other line (l.54, l.81, l.94, l.113, l.114, l.124, l.125, l.159, l.160, l.169 to l.185): NOT RED.
+- F3 tests/table.slideback.test.ts l.449 and l.118, and the rest of the file: NOT RED.
+- F4 tests/table.cards.test.ts l.386 to l.391, and the rest of the file: NOT RED.
+- F5 tests/table.dynamics.test.ts l.525, and the rest of the file: NOT RED.
+- F6 tests/table.answertaken.test.ts l.124, l.154: NOT RED, WEAK.
+- F7 tests/table.twonights.test.ts l.181: NOT RED, WEAK; the rest of the file NOT RED.
+- F8 tests/table.namedplace.test.ts l.110 NOT RED; l.376 NOT RED, WEAK.
+- F9 the form was never run or type-read: a line of it that does not load would red all seven; forecast: it loads.
+- F10 exit 1 (by F1), not 0.
+READS NAMED before they are made (item 1's NOT READ): src/scenes/table/index.ts; and ONE grep of names only, rg -l "man_tops_up" over src and tests, to find the file that sends the top up's event and the payment's; the files it finds are named in a pushed line before any is opened; no head's file is opened. Item 4: my own sum (kit/notes/b7737/sum2.py.txt) and money.ts, layout.ts as already named.
+Nothing named, offered or laid. No bar MET.
