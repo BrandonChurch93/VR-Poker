@@ -1,0 +1,44 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 (?? tests/zz_dealtake.test.ts ); / free 1934 MB; memory available 7394 MB; START 9:47:16 PM; probe sha256 37eab50a754a00ead7a8e51eabcac6d37f7962c1a51124fe77d1de1d6d54eeea
+COMMAND ZZ_PRESET=night.first ZZ_LIST=read ZZ_SEED=14 ZZ_MAN=Sal ZZ_TICKS=6040,11728 ZZ_IDS=card.10,card.13,card.19,card.39,card.48,card.3,card.25,card.28,card.40,card.44 ZZ_OUTDIR=/dev/shm/b7411 ZZ_TAG=0743e0b4 NO_COLOR=1 timeout 13 npx vitest run --project unit --project nights tests/zz_dealtake.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/zz_dealtake.test.ts > zz pay take > writes the takes
+ZZS LINES TIMED: THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+ZZS NIGHT preset night.first, seed 14, begun at tick 0
+ZZP MAN tick 6040 Sal "fold" since 6000 until 6048
+ZZP CARD tick 6040 card.3 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.74105,-0.367]
+ZZP CARD tick 6040 card.10 where air way true spot discards mv fold first 5998 by fold since 6000 cut null p [0.11976193771626296,0.7410499999999999,-0.22504152249134948]
+ZZP CARD tick 6040 card.13 where table way false spot discards mv fold first 5998 by fold since 6000 cut null p [0.12,0.74015,-0.225]
+ZZP CARD tick 6040 card.19 where table way false spot discards mv fold first 5998 by fold since 6000 cut null p [0.165,0.7407499999999999,-0.24]
+ZZP CARD tick 6040 card.25 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.7449499999999998,-0.367]
+ZZP CARD tick 6040 card.28 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.7458499999999997,-0.367]
+ZZP CARD tick 6040 card.39 where table way false spot discards mv fold first 5998 by fold since 6000 cut null p [0.145,0.7404499999999999,-0.2]
+ZZP CARD tick 6040 card.40 where man way false spot fan mv undefined first undefined by undefined since undefined cut undefined p [0.4570828005478683,1.001724883422586,0.014900199809629599]
+ZZP CARD tick 6040 card.44 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.7482499999999994,-0.367]
+ZZP CARD tick 6040 card.48 where table way false spot discards mv fold first 5998 by fold since 6000 cut null p [0.165,0.74015,-0.24]
+ZZP TAKE tick 6040, /dev/shm/b7411/pay.tick6040.0743e0b4.take.json, 64597 bytes, sha256 08c13a55b3c18adf03a3a7a9cd7c1d6a4623e3dd2e30a9927523e5cf66b4ba2b
+ZZP MAN tick 11728 Sal "fold" since 11688 until 11736
+ZZP CARD tick 11728 card.3 where table way false spot discards mv fold first 11688 by fold since 11688 cut null p [0.12,0.7422499999999997,-0.225]
+ZZP CARD tick 11728 card.10 where table way false spot discards mv undefined first undefined by undefined since undefined cut undefined p [0.12,0.74015,-0.225]
+ZZP CARD tick 11728 card.13 where table way false spot discards mv undefined first undefined by undefined since undefined cut undefined p [0.145,0.7404499999999999,-0.2]
+ZZP CARD tick 11728 card.19 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.7458499999999995,-0.367]
+ZZP CARD tick 11728 card.25 where air way true spot discards mv fold first 11688 by fold since 11688 cut null p [0.14290036290581196,0.7425499999999997,-0.20058619309736214]
+ZZP CARD tick 11728 card.28 where table way false spot discards mv fold first 11688 by fold since 11688 cut null p [0.165,0.7419499999999998,-0.24]
+ZZP CARD tick 11728 card.39 where table way false spot deck mv undefined first undefined by undefined since undefined cut undefined p [-0.027,0.7482499999999992,-0.367]
+ZZP CARD tick 11728 card.40 where table way false spot discards mv fold first 11688 by fold since 11688 cut null p [0.12,0.7425499999999997,-0.225]
+ZZP CARD tick 11728 card.44 where table way false spot discards mv fold first 11688 by fold since 11688 cut null p [0.145,0.7416499999999998,-0.2]
+ZZP CARD tick 11728 card.48 where man way false spot fan mv deal first 10604 by deal since 10604 cut 10892 p [0.45808509915117446,1.002384730003096,-0.014900199809629602]
+ZZP TAKE tick 11728, /dev/shm/b7411/pay.tick11728.0743e0b4.take.json, 80829 bytes, sha256 b8a9056ef1e5e7d7a7aa994f56df01fc7c9ec261b0691b5a1fcd8a39a64bbf55
+ZZP head p (0, 1.2, 0.898), q (-0.234495, 0.000000, 0.000000, 0.972117); captions on true
+
+ ✓ |unit| tests/zz_dealtake.test.ts (1 test) 3239ms
+     ✓ writes the takes  3238ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  04:47:17
+   Duration  5.95s (transform 1.99s, setup 0ms, import 2.53s, tests 3.24s, environment 0ms)
+
+exit 0 seconds 6.9685; / free 1934 MB; memory available 7395 MB; END 9:47:23 PM
+status 0

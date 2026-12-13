@@ -1,0 +1,620 @@
+{
+ "what": "sheet joined outside the game from six rough stills",
+ "columns": [
+  {
+   "fold": "A",
+   "seed": 14,
+   "tick": 6040,
+   "deepest": "card.19",
+   "boxPx": [
+    434,
+    222,
+    240,
+    240
+   ],
+   "placesInsideBox": "12 of 12",
+   "places": {
+    "0743e0b4 card.10": {
+     "mm": [
+      -195.8,
+      702.2,
+      -29.2
+     ],
+     "px": [
+      544.3,
+      369.9
+     ]
+    },
+    "0743e0b4 card.13": {
+     "mm": [
+      -129.8,
+      701.3,
+      -29.2
+     ],
+     "px": [
+      576.6,
+      370.3
+     ]
+    },
+    "0743e0b4 card.19": {
+     "mm": [
+      -217.8,
+      700.7,
+      -29.2
+     ],
+     "px": [
+      533.6,
+      370.6
+     ]
+    },
+    "0743e0b4 card.39": {
+     "mm": [
+      -173.8,
+      701.9,
+      -29.2
+     ],
+     "px": [
+      555.1,
+      370.1
+     ]
+    },
+    "0743e0b4 card.48": {
+     "mm": [
+      -151.8,
+      701.6,
+      -29.2
+     ],
+     "px": [
+      565.8,
+      370.2
+     ]
+    },
+    "0743e0b4 Sal hand_R": {
+     "mm": [
+      -219.3,
+      865.1,
+      -383.0
+     ],
+     "px": [
+      552.8,
+      246.3
+     ]
+    },
+    "0743e0b4 Sal hand_L": {
+     "mm": [
+      156.5,
+      862.1,
+      -352.1
+     ],
+     "px": [
+      703.5,
+      250.7
+     ]
+    },
+    "0743e0b4 card.19 to Sal hand_R": {
+     "mm": 390.1,
+     "px": 125.8,
+     "mm to hand_L": 520.0
+    },
+    "7bbb89c1 card.10": {
+     "mm": [
+      -195.8,
+      741.0,
+      -29.2
+     ],
+     "px": [
+      542.7,
+      352.9
+     ]
+    },
+    "7bbb89c1 card.13": {
+     "mm": [
+      -129.8,
+      740.1,
+      -29.2
+     ],
+     "px": [
+      575.5,
+      353.3
+     ]
+    },
+    "7bbb89c1 card.19": {
+     "mm": [
+      -217.8,
+      740.1,
+      -29.2
+     ],
+     "px": [
+      531.8,
+      353.3
+     ]
+    },
+    "7bbb89c1 card.39": {
+     "mm": [
+      -173.8,
+      740.4,
+      -29.2
+     ],
+     "px": [
+      553.6,
+      353.2
+     ]
+    },
+    "7bbb89c1 card.48": {
+     "mm": [
+      -151.8,
+      740.1,
+      -29.2
+     ],
+     "px": [
+      564.6,
+      353.3
+     ]
+    },
+    "7bbb89c1 Sal hand_R": {
+     "mm": [
+      -219.3,
+      865.1,
+      -383.0
+     ],
+     "px": [
+      552.8,
+      246.3
+     ]
+    },
+    "7bbb89c1 Sal hand_L": {
+     "mm": [
+      156.5,
+      862.1,
+      -352.1
+     ],
+     "px": [
+      703.5,
+      250.7
+     ]
+    },
+    "7bbb89c1 card.19 to Sal hand_R": {
+     "mm": 375.2,
+     "px": 109.1,
+     "mm to hand_L": 509.2
+    }
+   },
+   "pxDifferingOver8InCut": 1514,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 1514,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 203,
+   "stills": [
+    {
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "08c13a55b3c18adf03a3a7a9cd7c1d6a4623e3dd2e30a9927523e5cf66b4ba2b",
+     "pngSha256": "6d7a000f0b3e29796167764f4e68f39523855efcee9228de6dea3a7766e85112"
+    },
+    {
+     "commitFull": "7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "08c13a55b3c18adf03a3a7a9cd7c1d6a4623e3dd2e30a9927523e5cf66b4ba2b",
+     "pngSha256": "f27babbc13e376fecf919dcadff0ca2dfc44a0c9e0d54e3c770a578842d8cec2"
+    }
+   ]
+  },
+  {
+   "fold": "B",
+   "seed": 14,
+   "tick": 11728,
+   "deepest": "card.40",
+   "boxPx": [
+    434,
+    221,
+    240,
+    240
+   ],
+   "placesInsideBox": "12 of 12",
+   "places": {
+    "0743e0b4 card.3": {
+     "mm": [
+      -217.8,
+      700.7,
+      -29.2
+     ],
+     "px": [
+      533.6,
+      370.6
+     ]
+    },
+    "0743e0b4 card.25": {
+     "mm": [
+      -195.8,
+      702.2,
+      -29.2
+     ],
+     "px": [
+      544.3,
+      369.9
+     ]
+    },
+    "0743e0b4 card.28": {
+     "mm": [
+      -173.8,
+      701.9,
+      -29.2
+     ],
+     "px": [
+      555.1,
+      370.1
+     ]
+    },
+    "0743e0b4 card.40": {
+     "mm": [
+      -151.8,
+      701.6,
+      -29.2
+     ],
+     "px": [
+      565.8,
+      370.2
+     ]
+    },
+    "0743e0b4 card.44": {
+     "mm": [
+      -129.8,
+      701.3,
+      -29.2
+     ],
+     "px": [
+      576.6,
+      370.3
+     ]
+    },
+    "0743e0b4 Sal hand_R": {
+     "mm": [
+      -219.3,
+      879.0,
+      -383.0
+     ],
+     "px": [
+      552.4,
+      240.8
+     ]
+    },
+    "0743e0b4 Sal hand_L": {
+     "mm": [
+      154.4,
+      861.7,
+      -354.6
+     ],
+     "px": [
+      702.6,
+      250.6
+     ]
+    },
+    "0743e0b4 card.40 to Sal hand_R": {
+     "mm": 401.5,
+     "px": 130.1,
+     "mm to hand_L": 474.6
+    },
+    "7bbb89c1 card.3": {
+     "mm": [
+      -217.8,
+      740.1,
+      -29.2
+     ],
+     "px": [
+      531.8,
+      353.3
+     ]
+    },
+    "7bbb89c1 card.25": {
+     "mm": [
+      -195.8,
+      741.6,
+      -29.2
+     ],
+     "px": [
+      542.7,
+      352.7
+     ]
+    },
+    "7bbb89c1 card.28": {
+     "mm": [
+      -173.8,
+      741.3,
+      -29.2
+     ],
+     "px": [
+      553.6,
+      352.8
+     ]
+    },
+    "7bbb89c1 card.40": {
+     "mm": [
+      -151.8,
+      741.0,
+      -29.2
+     ],
+     "px": [
+      564.6,
+      352.9
+     ]
+    },
+    "7bbb89c1 card.44": {
+     "mm": [
+      -129.8,
+      740.7,
+      -29.2
+     ],
+     "px": [
+      575.5,
+      353.1
+     ]
+    },
+    "7bbb89c1 Sal hand_R": {
+     "mm": [
+      -219.3,
+      879.0,
+      -383.0
+     ],
+     "px": [
+      552.4,
+      240.8
+     ]
+    },
+    "7bbb89c1 Sal hand_L": {
+     "mm": [
+      154.4,
+      861.7,
+      -354.6
+     ],
+     "px": [
+      702.6,
+      250.6
+     ]
+    },
+    "7bbb89c1 card.40 to Sal hand_R": {
+     "mm": 385.7,
+     "px": 112.8,
+     "mm to hand_L": 462.8
+    }
+   },
+   "pxDifferingOver8InCut": 1561,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 1561,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 203,
+   "stills": [
+    {
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "b8a9056ef1e5e7d7a7aa994f56df01fc7c9ec261b0691b5a1fcd8a39a64bbf55",
+     "pngSha256": "95aace3db7e226e7513f0ddc2acc33fd61b61e8c7605bc069bab0ca4692b74a3"
+    },
+    {
+     "commitFull": "7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "b8a9056ef1e5e7d7a7aa994f56df01fc7c9ec261b0691b5a1fcd8a39a64bbf55",
+     "pngSha256": "9762194c2f963a8cdac96a4497e56ba50fe04c8511fa5be417f92a05c66d6c8e"
+    }
+   ]
+  },
+  {
+   "fold": "D",
+   "seed": 19,
+   "tick": 13828,
+   "deepest": "card.7",
+   "boxPx": [
+    434,
+    221,
+    240,
+    240
+   ],
+   "placesInsideBox": "12 of 12",
+   "places": {
+    "0743e0b4 card.7": {
+     "mm": [
+      -129.8,
+      701.3,
+      -29.2
+     ],
+     "px": [
+      576.6,
+      370.3
+     ]
+    },
+    "0743e0b4 card.17": {
+     "mm": [
+      -173.8,
+      701.9,
+      -29.2
+     ],
+     "px": [
+      555.1,
+      370.1
+     ]
+    },
+    "0743e0b4 card.22": {
+     "mm": [
+      -195.8,
+      702.2,
+      -29.2
+     ],
+     "px": [
+      544.3,
+      369.9
+     ]
+    },
+    "0743e0b4 card.36": {
+     "mm": [
+      -217.8,
+      700.7,
+      -29.2
+     ],
+     "px": [
+      533.6,
+      370.6
+     ]
+    },
+    "0743e0b4 card.45": {
+     "mm": [
+      -151.8,
+      701.6,
+      -29.2
+     ],
+     "px": [
+      565.8,
+      370.2
+     ]
+    },
+    "0743e0b4 Sal hand_R": {
+     "mm": [
+      -219.3,
+      880.3,
+      -383.0
+     ],
+     "px": [
+      552.3,
+      240.3
+     ]
+    },
+    "0743e0b4 Sal hand_L": {
+     "mm": [
+      154.1,
+      861.7,
+      -354.9
+     ],
+     "px": [
+      702.4,
+      250.6
+     ]
+    },
+    "0743e0b4 card.7 to Sal hand_R": {
+     "mm": 406.5,
+     "px": 132.3,
+     "mm to hand_L": 460.9
+    },
+    "7bbb89c1 card.7": {
+     "mm": [
+      -129.8,
+      740.7,
+      -29.2
+     ],
+     "px": [
+      575.5,
+      353.1
+     ]
+    },
+    "7bbb89c1 card.17": {
+     "mm": [
+      -173.8,
+      741.3,
+      -29.2
+     ],
+     "px": [
+      553.6,
+      352.8
+     ]
+    },
+    "7bbb89c1 card.22": {
+     "mm": [
+      -195.8,
+      741.6,
+      -29.2
+     ],
+     "px": [
+      542.7,
+      352.7
+     ]
+    },
+    "7bbb89c1 card.36": {
+     "mm": [
+      -217.8,
+      740.1,
+      -29.2
+     ],
+     "px": [
+      531.8,
+      353.3
+     ]
+    },
+    "7bbb89c1 card.45": {
+     "mm": [
+      -151.8,
+      741.0,
+      -29.2
+     ],
+     "px": [
+      564.6,
+      352.9
+     ]
+    },
+    "7bbb89c1 Sal hand_R": {
+     "mm": [
+      -219.3,
+      880.3,
+      -383.0
+     ],
+     "px": [
+      552.3,
+      240.3
+     ]
+    },
+    "7bbb89c1 Sal hand_L": {
+     "mm": [
+      154.1,
+      861.7,
+      -354.9
+     ],
+     "px": [
+      702.4,
+      250.6
+     ]
+    },
+    "7bbb89c1 card.7 to Sal hand_R": {
+     "mm": 390.7,
+     "px": 115.2,
+     "mm to hand_L": 448.7
+    }
+   },
+   "pxDifferingOver8InCut": 1275,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 1275,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 203,
+   "stills": [
+    {
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "4d33245262971e124ed2a14bdaf928ee85625a3c48c9316ef6db2a3045350e75",
+     "pngSha256": "c04c9cceba64c58b1431cb87b96d024084be10af0e675203909e38e9b132e025"
+    },
+    {
+     "commitFull": "7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e",
+     "changes": 0,
+     "tier": "rough",
+     "takeSha256": "4d33245262971e124ed2a14bdaf928ee85625a3c48c9316ef6db2a3045350e75",
+     "pngSha256": "8e53bad047d30953b8b14995493944b7ca16090c54684940250e1d1f38bf1e35"
+    }
+   ]
+  }
+ ],
+ "marks": "the seed and the tick over each column, nothing else",
+ "cutScale": 3,
+ "cutResample": "nearest",
+ "rows": [
+  "upper: drawn on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+  "lower: drawn on 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e"
+ ],
+ "size": [
+  6112,
+  1512
+ ],
+ "sha256": "b3b74961933462c77d48f89509769da988e49f1f39ad04fdcaa40e87bf4fc450"
+}

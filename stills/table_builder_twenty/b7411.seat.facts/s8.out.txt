@@ -1,0 +1,10 @@
+START 9:47:15 PM
+take seed 14 on 0743e0b4: exit 0 seconds 6.9685; / free 1934 MB; memory available 7395 MB; END 9:47:23 PM
+take seed 19 on 0743e0b4: exit 0 seconds 7.2321; / free 1934 MB; memory available 7402 MB; END 9:47:30 PM
+draw seed 14 on 0743e0b4: exit 0 seconds 30.606; / free least 1927 MB, after 1934 MB; END 9:48:01 PM
+draw seed 19 on 0743e0b4: exit 0 seconds 26.351; / free least 1927 MB, after 1934 MB; END 9:48:28 PM
+take seed 14 on 7bbb89c1: exit 0 seconds 6.9148; / free 1934 MB; memory available 7375 MB; END 9:48:35 PM
+take seed 19 on 7bbb89c1: exit 0 seconds 6.8291; / free 1934 MB; memory available 7385 MB; END 9:48:43 PM
+draw seed 14 on 7bbb89c1: exit 0 seconds 29.572; / free least 1927 MB, after 1934 MB; END 9:49:12 PM
+draw seed 19 on 7bbb89c1: exit 0 seconds 24.339; / free least 1927 MB, after 1934 MB; END 9:49:37 PM
+END 9:49:37 PM whole seconds 141.947 last exit 0; tree 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e changes 0
