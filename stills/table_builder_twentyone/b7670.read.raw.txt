@@ -1,0 +1,8 @@
+PRINT b7660.potcast.07307998.s2.ticks.txt
+ not at the last height on E: 98 | by R1 on E: 68 | by R2 on E: 68 | by R1 on one tick or more from E to before R: 77 | ticks so, summed: 2835
+ at the last height on E: 102 | by R1 on E: 10 | by R2 on E: 11
+ partners by R1 on E of another pot: 0 | the most partners one piece has on E: 7 | the first: ('stack.Donnie.4', "Sal's pot at 15661 [alone]", 15680, '-322.32,755.00,295.53', 'stack.Vince.9')
+PRINT b7655.potcast.07307998.s1987.ticks.txt
+ not at the last height on E: 239 | by R1 on E: 179 | by R2 on E: 179 | by R1 on one tick or more from E to before R: 209 | ticks so, summed: 7351
+ at the last height on E: 149 | by R1 on E: 23 | by R2 on E: 24
+ partners by R1 on E of another pot: 0 | the most partners one piece has on E: 8 | the first: ('stack.Donnie.8', "Donnie's pot at 12733 [hand]", 12752, '345.52,761.00,4.62', 'stack.Donnie.14')

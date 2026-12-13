@@ -66,3 +66,29 @@ ROUND 2 NAMED at 6:55:05 AM MT; nothing below is made before this push.
     number on it is NOT READ by it. No forecast of a count is made
     of a search of names; it is a list.
  g. the gates as in round 1 i.
+
+ROUND 2 MADE (a. to g. each made).
+ N1 STOOD: EXIT 0, 198 s by the wall. N2 STOOD: the ticks print has
+ the sha256 465f9ca5...119c. N4 STOOD: mean 0.1826 ms, the most
+ 1.8541 ms (the line ZZPOT COST).
+ N3 FELL, written here before any further read: its first clause
+ stood (on 52,503 Donnie.0 is at 833.00 mm, not at 839.00); its
+ second fell: it is not on a way, not in a hand, not at another
+ flat place. It lay where it was and fell 6 mm itself, on 52,502.
+ P1 to P5 STOOD (b7670.read.raw.txt): by R1 on E 68 of 98 and 179
+ of 239; by R2 the same; on one tick or more 77 and 209; of those
+ at their last height on E 10 of 102 and 23 of 149; partners of
+ another pot 0.
+ The search of f. gave 64 names (b7670.search.txt).
+
+ROUND 3 NAMED at 6:56:40 AM MT; nothing below is made before this push.
+ a. b7670.potcast.07307998.s2.wide.txt, ticks 52,490 to 52,506, the
+    whole 75 mm: for each thing its row on a tick where its height,
+    where, sleep or way differs from its row a tick before, things
+    on a way that stay on a way left out; and the first and each
+    changed row of Donnie.18, You.13, Vince.5 over the whole print.
+    FORECAST L2: on tick 52,498 or 52,499 one thing or more of the
+    print comes to rest or changes its height within 45 mm of
+    Donnie.18's flat place (-392.31, 27.69) mm, before Donnie.18
+    is awake. If it falls, what woke Donnie.18 is UNKNOWN by rows.
+ b. wc -l and awk 'length>80' over the paper and this file.
