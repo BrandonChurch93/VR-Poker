@@ -2442,3 +2442,22 @@ until ruled.
 
 SENT by 11:48 AM MT Dec 13, high priority, delivered; the words above,
 149 by wc -w; no attachment.
+
+## Mail on B7764, words committed before sending, 12:10 PM MT Dec 13
+(148 words by wc -w)
+
+B7764, 12:10 PM MT; root free 2027 MB. ONE start SPENT: 275 s, four stills;
+scratch heads NOT placed.
+MISSES: three of four red forecasts FELL. Wrapper stopped by my launch
+line; start whole.
+Paper 7a6318c41, before the start; results 25d3da25d; item ce5db67ea.
+(i) The blotch is in Brandon's file as it came; no head step adds it.
+(ii), (iii) Blotch box's red over the copy's: stood, forecast, measured.
+Film rest 1.757, 1.487, 1.497 STOOD. Film laugh 1.471, 1.262, 1.352 FELL.
+Rough laugh 1.501, 1.283, 1.422 FELL. Rough rest 1.752, 1.480, 1.562 FELL.
+Levels all STOOD. Repaint: mean 10 steps of red.
+By my look: patch gone at rest; faint rim at the laugh; face stays redder
+than the copy.
+Mouth-tone, skin.grade NOT JUDGED: no test run.
+Guard: rough rest as it stands I HELD.
+Nothing chosen. No bar MET. By pgrep nothing runs. Item 5's papers follow.
