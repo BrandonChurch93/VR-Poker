@@ -33,3 +33,20 @@ ROUND 2, written 2:56:08 AM MT: the line ranges, on 2496666c
             /home/user/prints, searched for "steps down", names
             with KEY left out.
  A range beyond these is pushed as ROUND 3 before it is printed.
+
+ROUND 2 MADE SO FAR: onmove.ts l.1 to 160 and the diff --stat
+ (handsteps.ts 13 lines, onmove.ts 33 lines); cards.ts l.320 to
+ 372; things.ts l.405 to 445, l.590 to 627, l.672 to 690,
+ l.1,160 to 1,195, l.2,618 to 2,696. Not made: cards.ts l.160 to
+ 232, things.ts l.628 to 671 (both read under B7571 and B7575),
+ things.ts l.2,555 to 2,617, the diff of onmove.ts, my papers.
+
+ROUND 3, written 2:57:18 AM MT: on 2496666c
+ things.ts  l.2,296 to 2,345 (the head of the step of one thing,
+            where l.2,333 reads restOf); the lines that hold
+            "const wake", "restTicks" and "restSpeed" (a search
+            of things.ts)
+ handsteps.ts  git diff cea4e0a2 2496666c of it (13 lines: what
+            endNoSooner does), and the lines that hold
+            "endNoSooner" (a search)
+ my papers b7546, b7553, b7563 for "steps down", as in round 2.
