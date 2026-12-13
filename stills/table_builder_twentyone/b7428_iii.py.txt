@@ -1,0 +1,99 @@
+# B7428 3 (iii): by file, no start. The kept night's file of the scratch 1679c4e3 only.
+# What a piece drawn at its end place does in height, and what the change of the paper would leave.
+import math
+from collections import defaultdict
+F='/home/user/prints/b7363.1.potcast.1679c4e3.s2.ticks.txt'
+rows=defaultdict(dict)
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    w=tuple(float(v) for v in c[3].split(',')); d=tuple(float(v) for v in c[4].split(','))
+    rows[c[1]][int(c[0])]=dict(nth=int(c[2]),w=w,d=d,path=c[6],where=c[10])
+ids=sorted(rows,key=lambda i:rows[i][min(rows[i])]['nth'])
+tmin=min(min(r) for r in rows.values()); tmax=max(max(r) for r in rows.values())
+print('file rows by piece: pieces',len(ids),'ticks',tmin,'to',tmax,'| rows a piece, least and most:',min(len(r) for r in rows.values()),max(len(r) for r in rows.values()))
+def at(i,t):
+    r=rows[i]; ts=sorted(r)
+    if t in r: return r[t]
+    return r[ts[-1]] if t>ts[-1] else r[ts[0]]
+info={}
+for i in ids:
+    r=rows[i]; ts=sorted(r); fin=r[ts[-1]]['d']
+    Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)   # drawn at its end place (x, z)
+    Lw=next((t for t in ts if r[t]['path']=='rest'),None)                                       # at rest in the world
+    ups=[(t,r[t]['d'][1]-r[t-1]['d'][1]) for t in ts if t-1 in r and t>Ld and abs(r[t]['d'][1]-r[t-1]['d'][1])>0.005]
+    info[i]=dict(Ld=Ld,Lw=Lw,fin=fin,y0=r[Ld]['d'][1],ups=ups,nth=r[ts[0]]['nth'],finw=r[ts[-1]]['w'])
+n6=sum(1 for i in ids for t,dy in info[i]['ups'] if abs(dy-6.0)<0.005); other=sum(1 for i in ids for t,dy in info[i]['ups'] if abs(dy-6.0)>=0.005)
+print('steps in height after a piece is drawn at its end place (x, z): of +6.000 mm',n6,'on',sum(1 for i in ids if any(abs(dy-6)<0.005 for t,dy in info[i]['ups'])),'pieces; of any other size',other)
+print('pieces whose height when first drawn at the end place is their last height:',sum(1 for i in ids if abs(info[i]['y0']-info[i]['fin'][1])<0.005),'of',len(ids))
+rise=[info[i]['fin'][1]-info[i]['y0'] for i in ids]
+print('rise from first drawn at the end to the last height, mm: least %.3f most %.3f; in steps of 6: %s'%(min(rise),max(rise),sorted(set(round(x/6,3) for x in rise))))
+print('last drawn height = last world height on',sum(1 for i in ids if abs(info[i]['fin'][1]-info[i]['finw'][1])<0.005),'of',len(ids))
+gap=[info[i]['Lw']-info[i]['Ld'] for i in ids if info[i]['Lw'] is not None]
+print('ticks from drawn at the end place to at rest in the world: least',min(gap),'most',max(gap),'| pieces with a world rest row',len(gap))
+# piles at the end: pieces whose end places (x, z) lie within 25 mm of one another are one pile
+par={i:i for i in ids}
+def fd(i):
+    while par[i]!=i: i=par[i]
+    return i
+for a in ids:
+    for b in ids:
+        fa,fb=info[a]['fin'],info[b]['fin']
+        if a<b and math.hypot(fa[0]-fb[0],fa[2]-fb[2])<25: par[fd(a)]=fd(b)
+piles=defaultdict(list)
+for i in ids: piles[fd(i)].append(i)
+print('piles at the end (end places within 25 mm of one another):',len(piles),'| pieces in each:',sorted(len(v) for v in piles.values()))
+for k,v in piles.items():
+    xs=[info[i]['fin'][0] for i in v]; zs=[info[i]['fin'][2] for i in v]; ys=sorted(info[i]['fin'][1] for i in v)
+    print('  pile of %d: x %.1f to %.1f, z %.1f to %.1f mm; last heights %.0f to %.0f mm, heights that differ %d'%(len(v),min(xs),max(xs),min(zs),max(zs),ys[0],ys[-1],len(set(round(y,2) for y in ys))))
+# TODAY: two pieces drawn at one end place (x, z) nearer than a stack's height apart, by tick
+H=6.0
+both=set(); pairs=set(); worst=0; inone=set(); most={}; dys=set()
+for t in range(tmin,tmax+1):
+    for k,v in piles.items():
+        ls=[i for i in v if t>=info[i]['Ld']]
+        for a in range(len(ls)):
+            for b in range(a+1,len(ls)):
+                dy=abs(at(ls[a],t)['d'][1]-at(ls[b],t)['d'][1])
+                if dy<H-0.005:
+                    dys.add(round(dy,3))
+                    both.add(t); pairs.add((ls[a],ls[b])); inone.add(ls[a]); inone.add(ls[b]); most[t]=most.get(t,0)+1
+print('TODAY, as drawn: ticks on which two pieces of one pile, both drawn at their end place (x, z), are less than 6 mm apart in height:',len(both),('(%d to %d)'%(min(both),max(both)) if both else ''),'| pairs',len(pairs))
+print('   the heights apart in those pairs, mm:',sorted(dys))
+print('   pieces in such a pair:',len(inone),'of',len(ids),'| the most such pairs on one tick:',max(most.values()) if most else 0,'| ticks of the file',tmax-tmin+1)
+# WITH THE CHANGE, by arithmetic on this file: each piece at its last height from the tick it is first drawn at its end place.
+# (1) the order of arriving, drawn against the world's, in each pile; (2) a piece over one not yet drawn there.
+over=0; overT=0; mostT=0; outoforder=0
+for k,v in piles.items():
+    byh=sorted(v,key=lambda i:info[i]['fin'][1])
+    for a in range(len(byh)):
+        for b in range(a):
+            lo,hi=byh[b],byh[a]
+            if info[lo]['Ld']>info[hi]['Ld']: outoforder+=1
+    for a,hi in enumerate(byh):
+        late=[info[lo]['Ld']-info[hi]['Ld'] for lo in byh[:a] if info[lo]['Ld']>info[hi]['Ld']]
+        if late: over+=1; overT+=max(late); mostT=max(mostT,max(late))
+print('WITH THE CHANGE, by arithmetic: pairs in one pile where the lower is drawn at the end after the higher:',outoforder,'| pieces that would stand over a place not yet filled:',over,'| the longest such, ticks:',mostT)
+
+for k,v in piles.items():
+    byh=sorted(v,key=lambda i:info[i]['fin'][1])
+    for a in range(len(byh)):
+        for b in range(a):
+            lo,hi=byh[b],byh[a]
+            if info[lo]['Ld']>info[hi]['Ld']: print('   the lower',lo,'(last height %.0f, drawn at its end %d) after the higher'%(info[lo]['fin'][1],info[lo]['Ld']),hi,'(last height %.0f, drawn at its end %d)'%(info[hi]['fin'][1],info[hi]['Ld']))
+# the arithmetic of the change: height when first drawn at the end + 6 mm for each piece of its pile the world lays to rest after that tick and before its own rest
+ok=0; worldorder=0
+for k,v in piles.items():
+    for i in v:
+        n=sum(1 for u in v if u!=i and info[i]['Ld']<info[u]['Lw']<info[i]['Lw'])
+        if abs(info[i]['y0']+6.0*n-info[i]['fin'][1])<0.005: ok+=1
+    for a in v:
+        for b in v:
+            if info[a]['Lw']<info[b]['Lw'] and info[a]['fin'][1]>info[b]['fin'][1]: worldorder+=1
+print('the arithmetic (height first drawn at the end + 6 mm x pieces of its pile at rest in the world after that tick and before its own rest) gives the last height on',ok,'of',len(ids))
+print('pairs in one pile where the one at rest earlier in the world lies higher at the end:',worldorder)
+print('ticks on which a piece of its pile comes to rest in the world on the same tick as another of that pile:',sum(1 for k,v in piles.items() for a in v for b in v if a<b and info[a]['Lw']==info[b]['Lw']))
+# the pieces: ticks of the slide by the file's form, as today and then
+print('piece | nth | first drawn at end | at rest in the world | height then mm | last height mm | steps')
+for i in ids:
+    x=info[i]; print(' ',i,x['nth'],x['Ld'],x['Lw'],'%.2f'%x['y0'],'%.2f'%x['fin'][1],[(t,round(dy,3)) for t,dy in x['ups']])

@@ -1,0 +1,10 @@
+COMMAND timeout 60 python3 /tmp/b7428_i.py b7369.page.07307998.raw.txt b7369.page.1679c4e3.raw.txt (in /home/user/prints)
+b7369.page.07307998.raw.txt
+  pieces 34 ticks 15662 to 15675 count 14 pairs of next ticks 442
+  steps straight up or down (dx,dz under 0.005 mm, dy over): 0 | of them +6.000 mm: 0
+  pieces moved and then drawn at one place on the last two ticks: 0 | largest step mm 48.65
+b7369.page.1679c4e3.raw.txt
+  pieces 34 ticks 15662 to 15675 count 14 pairs of next ticks 442
+  steps straight up or down (dx,dz under 0.005 mm, dy over): 0 | of them +6.000 mm: 0
+  pieces moved and then drawn at one place on the last two ticks: 0 | largest step mm 48.55
+EXIT 0

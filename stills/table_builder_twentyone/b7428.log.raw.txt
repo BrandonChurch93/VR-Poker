@@ -1,0 +1,26 @@
+COMMAND (TZ=America/Boise) git --no-pager log -L 31,31:src/scenes/table/onmove.ts --format='COMMIT %H %an %ad%n  S: %s' --date=format-local:'%b %-d %-I:%M:%S %p' -s 07307998
+COMMIT 5345c0253e6b9bd1c49cec7903257cd1e1e5619f Brandon Church Dec 5 3:18:00 AM
+  S: Table: the reader of a hand's steps is used by the drawing; each move is stamped on its thing (B572, 1)
+
+COMMAND the same with -L 198,203:src/scenes/table/cards.ts
+COMMIT 45c1da803e0d9ccd5c1082af5a4d8b2155211d4c Brandon Church Dec 5 9:58:46 AM
+  S: table: a thing on its way lands on the pile's top, not lifted there in one tick (B785 4)
+
+COMMAND git name-rev --refs='refs/remotes/origin/*' 5345c0253e6b9bd1c49cec7903257cd1e1e5619f
+5345c0253e6b9bd1c49cec7903257cd1e1e5619f remotes/origin/agent/blender-table~437^2~62^2
+COMMAND git --no-pager log --merges --ancestry-path --reverse --format='%h %ad %s' --date=format-local:'%b %-d %-I:%M %p' 5345c0253e6b9bd1c49cec7903257cd1e1e5619f..07307998 | head -2
+0af12be59694 Dec 5 3:20 AM Merge remote-tracking branch 'origin/agent/blender-table' into agent/sal-serve-scratch
+adc1de5a0b19 Dec 5 4:26 AM Merge the table's reader of a hand's steps (5345c025, agent/blender-table): the drawing reads each move's steps, noSteps by seat
+COMMAND git name-rev --refs='refs/remotes/origin/*' 45c1da803e0d9ccd5c1082af5a4d8b2155211d4c
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c remotes/origin/agent/blender-table~471^2~38
+COMMAND git --no-pager log --merges --ancestry-path --reverse --format='%h %ad %s' --date=format-local:'%b %-d %-I:%M %p' 45c1da803e0d9ccd5c1082af5a4d8b2155211d4c..07307998 | head -2
+d4af54707d1a Dec 5 10:42 AM Merge the table's e53c2d31 (agent/blender-table): a thing on its way lands on the pile's top (45c1da80), a card from a man's hand rides down from the hand, the ranking card's face one-sided (e53c2d31)
+596a54e87a5f Dec 5 10:57 AM Merge the light's a914acee: Sal's hand tint (B894 (2))
+COMMAND git --no-pager blame -l -L 198,203 07307998 -- src/scenes/table/cards.ts ; -L 31,31 -- src/scenes/table/onmove.ts (first 41 letters a row)
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+45c1da803e0d9ccd5c1082af5a4d8b2155211d4c 
+5345c0253e6b9bd1c49cec7903257cd1e1e5619f 

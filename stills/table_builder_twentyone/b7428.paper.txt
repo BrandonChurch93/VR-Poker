@@ -1,0 +1,185 @@
+B7428: THE 6 MM STEPS BY FILE, WHOSE LINES, THE SMALLEST CHANGE
+ON PAPER, SAL'S GATHER, AND THE MEND'S LINES AGAINST THE MEN'S
+The table's second builder, 10:15 PM MT, Dec 12, 2026 (clock
+read). Zero starts. No line under src changed. Every number
+MEASURED by me by the commands and files named, NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no test of record changed; nothing named, offered
+or laid. To no reader, no owner, no other builder.
+
+MY MISSES
+ m1. My script for (iii) first took each end place for a pile
+     of its own (34 piles of 1) and printed 0 pairs. Seen in its
+     own print; the piles are now the end places within 25 mm of
+     one another (2 piles, 16 and 18). No word of the first
+     print left my hands.
+ m2. My first git log printed its time in UTC; read again with
+     TZ=America/Boise. The times below are Mountain Time.
+
+GUARD (my paper stands; I say which)
+ g-a. The lead's "handsteps.ts l.284" (inHold) is line 284 on
+      the joined top 07307998. On the scratch 1679c4e3 inHold is
+      line 287; line 284 there is "export type MovePart".
+ g-b. The lead's "actions.ts l.82" of the men's builder: the one
+      actions.ts in my trees is src/scenes/sal/puppet/actions.ts
+      and its line 82 is runMostSeconds. I find no "24 counts,
+      steps 0 to 5" at it. Which file he means: NOT READ.
+ g-c. The lead's "counts" are my ticks; my floors are 1,640 MB
+      on memory's available column and 2,000 MB on /.
+
+3 (i) HOW MANY SUCH STEPS THE LINE DRAWS
+ I hold NO kept night's file drawn by the joined top for the
+ whole of this pot. What I hold of the line is the page raw of
+ B7369, ticks 15,662 to 15,675 only (b7369.page.07307998.raw.txt,
+ 34 pieces, 442 pairs of next ticks). ONE script on it, under
+ 1 s of 60, EXIT 0 (b7428.i.raw.txt): steps straight up 0, of
+ +6.000 mm 0; and 0 of 34 pieces are drawn at their end place in
+ those ticks, so the 14 ticks hold no answer: NOT READ.
+ By file only: the three places are the same on the line
+ (onmove.ts and cards.ts the same blobs; the "landed" line is
+ handsteps.ts l.307 there, l.310 on the scratch).
+ The ONE start that would read it (named, not asked):
+   tree 07307998 alone; ONE process; the probe
+   /home/user/probes/zz_potcast.test.ts (sha256 e324b850...7a4b)
+   ZZ_SEED=2 ZZ_OUT=<ticks file> ZZ_SUM=<sum file> NO_COLOR=1
+   npx vitest run --project unit tests/zz_potcast.test.ts
+   seconds: 203 s by the wall on the scratch at 7:18 PM (MEASURED
+   then, b7363.1.potcast.1679c4e3.s2.raw.txt); low 195, high 225;
+   the bound I would set 300 s. It answers: +6.000 mm steps and
+   pairs at one height as the line draws this pot, every tick.
+
+3 (ii) WHOSE COMMITS LAST SET THE LINES (b7428.log.raw.txt)
+ onmove.ts l.31: 5345c0253e6b9bd1c49cec7903257cd1e1e5619f,
+   Dec 5, 3:18:00 AM MT, "Table: the reader of a hand's steps is
+   used by the drawing; each move is stamped on its thing (B572,
+   1)". name-rev: origin/agent/blender-table~437^2~62^2. The
+   merge that carries it says "(5345c025, agent/blender-table)"
+   (adc1de5a0b19, Dec 5, 4:26 AM).
+ cards.ts l.198 to l.203, all six:
+   45c1da803e0d9ccd5c1082af5a4d8b2155211d4c, Dec 5,
+   9:58:46 AM MT, "table: a thing on its way lands on the
+   pile's top, not lifted there in one tick (B785 4)".
+   name-rev: origin/agent/blender-table~471^2~38. The merge
+   that carries it says "the table's e53c2d31
+   (agent/blender-table)" (d4af54707d1a, Dec 5, 10:42 AM).
+ Author and committer on both: Brandon Church (every builder's).
+ Both are of Dec 5; my reflog begins Dec 8, 4:53:51 PM: NOT MINE
+ by it. Which builder of agent/blender-table: UNKNOWN to me.
+ 45c1da80's own words: before it "the pile's height was added on
+ the tick it arrived: one step of 6 mm for each stack under it,
+ to 234 mm"; it made the WORLD's way end on the pile's top, read
+ each tick. The drawn place of a stamped piece reads that same
+ end (onmove.ts l.31), so the old step lives on in the drawing.
+
+3 (iii) BY PAPER: THE SMALLEST CHANGE I WOULD TRY ON SCRATCH
+ What the kept night's file says today (scratch 1679c4e3, ONE
+ script, under 1 s of 60, EXIT 0, b7428.read.raw.txt):
+  - +6.000 mm steps after a piece is drawn at its end place:
+    61 on 29 of 34 pieces; steps of any other size there: 0.
+  - Height when first drawn at the end = its last height on 5 of
+    34; the rise to the last height is 0, 6, 12, 18 or 24 mm.
+  - A piece is drawn at its end place 8 to 15 ticks before the
+    world lays it to rest (34 of 34).
+  - Two piles at the end: 16 pieces (761 to 851 mm) and 18
+    pieces (755 to 857 mm), every last height its own.
+  - NEW BY FILE, the same lines' other face: on 99 ticks (15,689
+    to 15,787) two pieces of one pile are both drawn at their
+    end place 0.000 mm apart in height: 61 pairs, 34 of 34
+    pieces in such a pair, at most 10 pairs on one tick. By my
+    paper FOUND, NOT MENDED; called nothing more.
+  - The arithmetic "height first drawn at the end + 6 mm for
+    each piece of its pile the world lays to rest after that
+    tick and before its own rest" gives the last height on 34 of
+    34; 0 pairs where the earlier at rest lies higher; 0 ties.
+ THE CHANGE (written here only; not typed into any tree, not
+ compiled): onmove.ts l.31, landingOf, and one helper above it.
+ Today the end's height is the pile's top as the world has it
+ now (cards.ts l.202, l.203). Added to it: the height of each
+ stack still on its way (data.path set) whose end place the
+ world's own rule puts under this one's (things.ts
+ footprintHolds, asked of it laid at its data.toX, data.toZ)
+ and whose way ends before this one's (cards.ts pathEnd; a tie
+ by the list's order, as things.ts l.663 to l.666 has it).
+ Stacks only; every kind of move. About 12 lines, one file.
+ handsteps.ts, cards.ts, things.ts, money.ts: no line.
+ LINES IT TOUCHES BY ITS RESULT (move.to is read there):
+  onmove.ts l.40 and l.82 (the move's landing place);
+  handsteps.ts l.308 (the slide's ticks, by the way's length),
+  l.310 (landed), l.311 (goes), l.319 (landingTickOf, the tick
+  of the landing for the sound, B528 (4) by the file's word);
+  onmove.ts l.98 (arriveBy), l.167 (lands), l.180 (the turn).
+ NOT KNOWN, said before any try: a top up's stacks wait with
+ the man (money.ts l.125, waitsWith "man"); if their way's end
+ moves while they wait, the order may change and a step may
+ stay. The 1 m cap of cards.ts l.202 and the ranking card's
+ lift (things.ts upOf) are not in the sum.
+ THE OTHER WAY, not chosen: count the pieces already DRAWN at
+ the pile. It leaves no piece over an empty place, but where
+ the drawn order is not the world's (2 pairs tonight) a step
+ stays. It does not do what the lead's words ask.
+ TESTS OF RECORD THAT READ THOSE PLACES (git grep on tests/ at
+ 1679c4e3; none started):
+  call drawnOnMove or stepsOnMove (11 files and 1 helper):
+   men.followhand, men.moneyhand, men.reach.helpers,
+   scene.sal.b931-gather, scene.sal.body-wholestep,
+   scene.sal.handsteps, table.fansteps, table.handsteps,
+   table.touchlate, table.touchtick, table.turnshort,
+   table.twonights (.test.ts but the helper);
+  call placeOnMove or landingTickOf: scene.sal.b720-hand-rule
+   and five of the above.
+  Any test that reads the drawing through draw.ts: NOT READ.
+  table.twonights' "no stack stands drawn in the air" (2 mm)
+  reads stacks of part "stands" only (its l.90), not "landed".
+ MY FORECAST, if the lead grants a try (scratch on 1679c4e3,
+ the same probe, seed 2, Sal's pot at 15,661, ONE process, low
+ 195 s, high 225 s):
+  f1. +6.000 mm steps after drawn at the end: 61 -> 0.
+  f2. height first drawn at the end = last height: 5 -> 34 of 34.
+  f3. ticks with two of a pile at one height: 99 -> 0.
+  f4. THE COST: pieces drawn at the end over a lower piece not
+      yet drawn there: 0 -> 2 (stack.Donnie.4 over stack.You.9,
+      4 ticks from 15,689; stack.You.13 over stack.You.11, 1
+      tick, 15,751), by arithmetic on today's file. With landing
+      ticks moved by 1: 1 to 3 pieces, at most 5 ticks.
+  f5. first tick off its place: the same on 34 of 34 (the 34th
+      on 15,762).
+  f6. last drawn step on 15,788, give or take 1 tick; the
+      landing tick moves by 1 on 0 to 6 pieces. Which: UNKNOWN.
+  f7. largest step 48.65 mm, give or take 0.5; none over 50 mm.
+  f8. the world's columns the same bytes on 2,995 of 2,995 rows.
+  f9. tests of record: I forecast 0 red in the 13 files named,
+      and hold it weakly; least sure table.handsteps and
+      scene.sal.body-wholestep (12 calls). UNKNOWN until run. A
+      red goes by B7114 (3): no retry, named by file.
+
+4. SAL'S GATHER THE CARDS (READ, one line)
+ src/scenes/sal/puppet/respond.ts l.96 orders it on the event
+ hand_ended; game.ts l.924 sends that when night.ts does the
+ step end_hand, l.225, seconds(paceSeconds.gatherCards) = 2 s
+ (gaps.ts l.41; 120 ticks at 60) after the pot's push, when the
+ due tick is come and the hook mayMove lets the dealer move
+ (night.ts l.354 to l.357, l.370 to l.374). It reads no piece
+ of the pot and no way of a thing: it does NOT wait on the last
+ piece's rest (15,791). By the stamp's first tick, 15,661 + 120
+ = 15,781; 15,784 is 3 ticks on (respond.ts l.94 says 0 to 3). What
+ mayMove itself reads: NOT READ.
+
+6. THE MEND'S LINES AGAINST THE MEN'S (READ, one line)
+ Scratch handsteps.ts l.459 to l.469 (aloneSteps) SET nothing in
+ the world or on a thing; they READ `known`, move.first,
+ move.kind, move.nth and move.from. The mend's one new read is
+ move.nth with POT_APART_TICKS, and only for kind "pot" (l.467).
+ money.ts l.118 to l.125 stamp kind "top_up" (index.ts l.122)
+ and l.149 to l.156 stamp ante, bet, call or raise (index.ts
+ l.108, l.113): for those l.467 gives `known`, as the line's
+ own l.456 and l.457 do. One shared read, the same on both
+ trees: a top up that goes alone starts from move.from, which
+ is the place money.ts l.118 and l.124 make it at. inHold (l.287
+ scratch, l.284 line) is not reached by a move that goes alone
+ (touch is the largest whole number; handsteps.ts l.303, l.306).
+ money.ts l.125's delay and l.155's are not read by these lines.
+
+AS THEY STAND
+ 1679c4e3 scratch, not offered, to no reader. 34cd2458 the first
+ table's by name, not closed. twentyone/local-fan-fourth
+ 7a5b884d at rest, clean, nothing running.
