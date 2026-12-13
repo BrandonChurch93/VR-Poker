@@ -92,3 +92,11 @@ ROUND 3 NAMED at 6:56:40 AM MT; nothing below is made before this push.
     Donnie.18's flat place (-392.31, 27.69) mm, before Donnie.18
     is awake. If it falls, what woke Donnie.18 is UNKNOWN by rows.
  b. wc -l and awk 'length>80' over the paper and this file.
+
+ROUND 3 MADE at 6:58:30 AM MT (a. and b. made).
+ L2 FELL: on 52,498 and 52,499 nothing of the wide print comes to
+ rest or changes its height within 45 mm of Donnie.18; Vince.2 comes
+ to rest on 52,499, 72.7 mm away flat. What woke Donnie.18 is
+ UNKNOWN by rows. Written before any further read; none is made.
+ Also read under round 1 b.: the probe's l.114 to 150 (aheadOf).
+ The paper is b7670.paper.txt.

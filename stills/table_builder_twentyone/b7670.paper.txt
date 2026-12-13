@@ -1,0 +1,160 @@
+B7670, PAPER OF THE TABLE'S SECOND BUILDER, written 6:58:05 AM MT, Dec 13.
+NOT CAST by the first table. Headset: UNKNOWN against every ms and
+seconds number. Nothing MET, nothing chosen, nothing offered. FOUND,
+NOT MENDED. No file of record changed. Reads named first: see
+b7670.reads.txt (9be7dd90, 1c2fa934, a6ebbf35).
+
+MY MISSES
+ 1. Forecast N3 fell in its second clause (below); written and
+    pushed (a6ebbf35) before any further read.
+ 2. Forecast L2 (what woke Donnie.18) fell; written here.
+ 3. Round 2 c. named every row on ticks 52,496 to 52,506; I printed
+    those within 25 mm of Sal.9's place alone. Round 3 read the
+    whole 75 mm for changes.
+ 4. The runner's second line (a comment, its own name) was set
+    right by sed -i after its diff was printed; the runner pushed
+    as b7670.sh.txt is the one that ran.
+GUARD: nothing in B7670 differs from my paper ed8a0536 but the time
+of my mail (written 6:46:49 AM; the ruling says 6:47 AM).
+
+THE ONE START (B7670 (6)), as named: seed 2 on 07307998 detached, no
+line of mine under src, ZZ_ALL=1, one process, my sixth probe (sha256
+58182280b61bd28a38efc91b33d338c87fb5a93af9644a88cd4b2fab861971c1),
+ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075 with ZZ_WIDE_OUT.
+ Command: bash /tmp/b7670.sh (pushed as b7670.sh.txt), which runs
+  ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=... ZZ_SUM=... ZZ_WIDE=... ZZ_WIDE_OUT=...
+  NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts
+ MEASURED by it: before, 7,187 MB on the available column and 7,925
+ MB free on /, running of mine 0. START 6:50:08 AM, END 6:53:26 AM,
+ EXIT 0, 198 s by the wall of 590; Test Files 1 passed (1), Tests 1
+ passed (1); available at the least 6,636 MB, disk at the least
+ 7,898 MB. After: 7,173 MB on the available column, 7,923 MB free
+ on /; changes 0, tests/zz_* 0, running 0; home 7a5b884d. No retry.
+ Kept in /home/user/prints, sha256 by sha256sum:
+  b7670.potcast.07307998.s2.ticks.txt 465f9ca5970b04e417c74d841d4f
+   bbef7817ce2963592aa105d1c3c93e16119c (12 pots, 14,314 lines)
+  b7670.potcast.07307998.s2.wide.txt 6c263f3eca5ce2aeb9300a13094bf
+   e68b2a9b717f36c2f2d6a43fd1066d7bc21 (2,322 lines, 34 things)
+
+(7)(i) THE OUTCOME: Q1, the wide print names what ceased to hold
+Sal.9. N1 STOOD (EXIT 0, 198 s). N2 STOOD (the ticks print's sha256
+is the last one's). N4 STOOD (below). N3 FELL in its second clause:
+on 52,503 Donnie.0 is at 833.00 mm, not at 839.00, but it is on no
+way and in no hand and at no other flat place: it fell 6 mm itself.
+L2 FELL (below).
+ BY THE ROWS of the wide print (mm; x, height, z; list place):
+ - Donnie.18 (list 145) comes to rest at -392.31, 827.00, 27.69 on
+   52,484, asleep. Over it are then laid, each asleep at its rest:
+   You.13 (102) at 833.00 on 52,490; Donnie.0 (73) at 839.00 on
+   52,493; Sal.9 (130) at 845.00 on 52,496. Their flat places lie
+   within 7 mm of Donnie.18's.
+ - On 52,499 Donnie.18 is awake, still at 827.00. On 52,500 it is at
+   839.00 and on 52,501 at 851.00, each time where "table", on no
+   way, in no hand: the world moves it UP from under the three.
+ - The three it left fall 6 mm in turn: You.13 awake 52,500, 830.99
+   on 52,501, 827.00 on 52,502. Donnie.0 awake 52,501, 836.99 on
+   52,502, 833.00 on 52,503. Sal.9 awake 52,502, 842.99 on 52,503,
+   839.00 on 52,504.
+ - Sal.13 (134) ends its way on 52,502 at 857.00, on Donnie.18 at
+   851.00. Donnie.18 then falls to 845.00 (52,505), onto Sal.9 at
+   839.00, and Sal.13 to 851.00 (52,506).
+ So what ceased to hold Sal.9: Donnie.0 under it fell, not taken;
+ You.13 under Donnie.0 fell; Donnie.18 under You.13 was raised by
+ the world from the pile's foot to its top. Sal.13's fall is of the
+ same rising.
+ UNKNOWN by rows: what woke Donnie.18 on 52,499, and which line
+ raised it. L2 FELL: on 52,498 and 52,499 nothing of the print comes
+ to rest or changes height within 45 mm of Donnie.18. The one other
+ change on the 75 mm print on ticks 52,497 to 52,499: Vince.2 (107)
+ comes to rest on 52,499 at -346.49, 827.00, 84.09, 72.7 mm away
+ flat (RECKONED by the root of the squares), the same tick Donnie.18
+ is first awake and at the height it lay at.
+ RECKONED, not traced, from my reading in paper 0d9d0e3c (things.ts
+ l.2,691 wakes a sleeper off its restOf; l.2,336 lays it at restOf):
+ a sleeper under later stacks, once awake, is laid on the highest
+ top under its middle, and that top is now of the stacks over it.
+ What would tell: a read of things.ts restOf and the wake's lines
+ against these rows; not made, not asked.
+ W1's REACH, RECKONED: the fall begins with a stack at rest raised
+ by the step, not with a laying at a way's end; W1 as worded (layAt)
+ is not on that road. Donnie.18 is also the piece of the third move
+ (62,157, 821 to 827).
+
+(7)(ii) THE COST LINE AS PRINTED (b7670...s2.sum.txt):
+ ZZPOT COST: the laying ahead on 1059 ticks with a pot open: mean
+ 0.1826 ms, the middle 0.1760 ms, 95 in 100 at or under 0.3983 ms,
+ the most 1.8541 ms; stacks laid a tick: mean 11.10, the most 34;
+ the draw: mean 2.2875 ms a tick over 71492 ticks. Headset: UNKNOWN
+ WHAT IT DOES NOT TELL: it times my probe's own walk (aheadOf, the
+ probe's l.123 to 150), not a line of landingOf, which is not typed;
+ it is node on this box, one seed, one night; not a browser's page,
+ not a headset, not a second night; the draw is scene.draw as the
+ probe calls it in node, with no page and no screen. It is timed on
+ ticks with a pot open alone (1,059 of 71,492).
+
+(7)(iii) ONE PLACE, ONE HEIGHT. MEASURED by
+  python3 /tmp/b7670.py b7660.potcast.07307998.s2.ticks.txt \
+    b7655.potcast.07307998.s1987.ticks.txt > b7670.read.raw.txt
+ in /home/user/prints (pushed as b7670.py.txt with its rule and P1
+ to P5 first, 1c2fa934). RULE R1: on the tick, another piece on the
+ print is drawn within 2.00 mm of it on x and on z and under 3.00 mm
+ of it in height. First number seed 2, second seed 1987:
+ - of those not at their last height on E (98; 239), drawn by R1
+   with another on E: 68; 179.
+ - by the wider R2 (height under 5.985 mm): 68; 179.
+ - by R1 on one tick or more from E to their last height: 77; 209.
+   Ticks so, summed over them: 2,835; 7,351.
+ - of those AT their last height on E (102; 149), by R1 on E: 10; 23.
+ - partners of another pot: 0; 0. The most partners one piece has on
+   E: 7; 8.
+ P1 to P5 STOOD.
+ WHAT IT DOES NOT TELL: a partner is any piece on the print drawn
+ there on that tick, at its end or passing; a piece of an earlier
+ pot at rest is not on the print and not counted; whether a watcher
+ sees two as one: by a look UNKNOWN.
+
+(7)(iv) THE TEST FILES, by one named search, names alone:
+  git grep -l -E --all-match -e 'startNight' \
+    -e 'p\[1\]|pileAt|groundAt' 07307998 -- tests \
+    ':(exclude,icase)*key*'
+ It gave 64 names: files under tests on 07307998 that both start a
+ night and read a thing's height or a pile's. Whether a row of
+ theirs holds a number of a night's heights: NOT READ. A file that
+ starts a night by another word is not on it. By family: faces 1, hands 15,
+ men 4, scene 9, shop 13, table 18, ui 4.
+ The names (tests/, .test.ts left off; the list is b7670.search.txt):
+  faces.sal-laugh-pitch-ease hands.arm hands.betpile-men hands.betspots
+  hands.bowl-opening hands.buycard hands.cuff hands.gather
+  hands.held-back-by hands.keepoff hands.lean hands.letgo-named hands.pull
+  hands.sleeve-frame hands.table-port-alloc hands.upper-arm men.headdrawn
+  men.lookbound men.reach.helpers.ts men.rest scene.sal.b720-hand-rule
+  scene.sal.b931-gather scene.sal.body-wholestep scene.sal.handsteps
+  scene.sal.head-cost scene.sal.head-nod scene.sal.head-serve
+  scene.sal.head-takeoff-calledoff scene.sal.head-takeoff shop.by-hands
+  shop.canvas.browser shop.cap shop.card-rest shop.cardhands
+  shop.drawnhead-asks shop.drawnhead shop.flare shop.heldback shop.print
+  shop.serve shop.takeoff-table shop.touch-again table.dealjoin
+  table.dynamics table.fansteps table.grabbed table.handsteps
+  table.keptoutlines table.made table.mousepress table.peanutreach
+  table.rideover table.serve.arcs table.serve.promises table.steady-alloc
+  table.throwman table.touchlate table.touchtick table.turnshort
+  table.twonights ui.caption-first-place ui.captions.orientation
+  ui.captions.stability ui.refusal
+
+(7)(v) ONE SENTENCE on the laying ahead, for the lead to carry:
+ landingOf (onmove.ts l.30 to 31) would read, for a stack on a way,
+ the height it will have when its way ends, which is the top of the
+ pile at its end place once every stack on a way that ends there
+ before it (by the way's end tick, then by the place in the list) is
+ counted as laid, in place of the top of the pile as it lies on the
+ tick it is asked; it would leave as they are the flat place, the
+ landing tick, moveOf, placeOnMove, landingTickOf, the hand's steps
+ and every line of the world (things.ts, money.ts).
+ Its ground: my probe's aheadOf does that walk on a copy of the list
+ and gave the world's last height on 388 of 388 (seed 1987) and 197
+ of 200 (seed 2; the 3 are the moves after a rest). NOT CAST.
+
+STOOD: N1, N2, N4, P1 to P5. FELL: N3 (second clause), L2.
+UNKNOWN: what woke Donnie.18 on 52,499 and the line that raised it;
+the cost of the laying ahead in landingOf, in a page, in a headset;
+the game as joined in a headset. N, C and OLD stay scratch.
