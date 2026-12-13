@@ -1858,3 +1858,5 @@ Cheek: by the stills 1.4 where I said 1.5; floors.
 Other heads: no set. Px beyond his head lit from column 421; left of it none. Sal the same by sum only; Vince NOT READ.
 Guard: none differs.
 Root free 2148 MB. Nothing MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 12:19 AM MT Dec 13, high priority, delivered; the corrected words above, 149 by wc -w.

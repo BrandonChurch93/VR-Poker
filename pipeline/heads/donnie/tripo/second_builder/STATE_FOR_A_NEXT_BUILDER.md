@@ -5768,3 +5768,17 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7522 3 and 4: the one start run and read, 12:18 AM MT Dec 13 (B7522; item 305)
 
 One start, two runs, exit 0, 226 s. Paper B7522_4_ONE_SHORT_PAPER.md at 3398d9995; forecast at 47f4075b6. Both patch forecasts FELL low; both strengths overshot into the clip. Item 305 holds the line. The granted start is SPENT. No road chosen; the patch FOUND, NOT MENDED.
+
+## End of turn, 12:19 AM MT Dec 13 (B7522 answered; item 305; the one start spent; mail sent)
+
+- By pgrep 0 run. Root free 2148 MB; memory available 5085 MB; /dev/shm used 2077 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+- Forecast and tools pushed first at 47f4075b6; paper B7522_4_ONE_SHORT_PAPER.md at 3398d9995; item 305 at faaa5e3da; mail's corrected words at bc2c332f5, sent 12:19 AM MT.
+- B7522 3's ONE start is SPENT (two runs, exit 0, 226 s). NO start stands granted. NO read of P3's or F3's copy stands granted.
+- New scratch stills kept, not committed: /dev/shm/s1/b7515/rest.X.film.night.later.s3.t190.png (2a279ce3, his fill moved, times 2) and rest.Y... (f8b1873e, times 3.5).
+- No road is chosen; whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED. Nothing MET.
+- Misses not in the mail (they are in item 305 or the paper):
+  - The mail's words were committed twice: the first block (95904685d) put the drawn ratios 1.04 and 0.96 under "Times P3's own"; caught before sending, corrected, the first block marked NOT sent. Three drafts ran 152, 150 and 149 words; the gate held the first two back. The ending line was shortened to "I stop until ruled."
+  - The read tool took kept stills A and F beside the two new ones (said before the start).
+  - Every level before tone in X and Y is a floor (1,826 and 1,857 PATCH px, 1,266 and 1,340 CHEEK px clipped); the 0.50 and 0.53 and the "times 1.25 to 1.4" for the aim are sums from floors, NOT DRAWN.
+  - What the lit px in columns 421 to 860 are is NOT READ; Sal's head "the same" rests on my sum (column 283) alone; Vince NOT READ.
+  - The level forecasts for the PATCH (times 2.8 to 4.2, 4.2 to 6.6) and the CHEEK FELL over; the mail says only that the cheek forecasts FELL.
