@@ -79,22 +79,6 @@ for (const tier of ["film", "rough"]) {
 
         let activeOverrides = {};
         const origInf = headMesh.morphTargetInfluences;
-        headMesh.morphTargetInfluences = new Proxy(origInf, {
-          set(target, prop, value, receiver) {
-            const idx = Number(prop);
-            if (Number.isInteger(idx) && idxToName[idx] && Object.prototype.hasOwnProperty.call(activeOverrides, idxToName[idx])) {
-              return Reflect.set(target, prop, activeOverrides[idxToName[idx]], receiver);
-            }
-            return Reflect.set(target, prop, value, receiver);
-          },
-          get(target, prop, receiver) {
-            const idx = Number(prop);
-            if (Number.isInteger(idx) && idxToName[idx] && Object.prototype.hasOwnProperty.call(activeOverrides, idxToName[idx])) {
-              return activeOverrides[idxToName[idx]];
-            }
-            return Reflect.get(target, prop, receiver);
-          },
-        });
 
         const eL = mount.getObjectByName("eyeball_L").matrixWorld.elements;
         const eR = mount.getObjectByName("eyeball_R").matrixWorld.elements;
@@ -118,6 +102,38 @@ for (const tier of ["film", "rough"]) {
         const asUrl = (x) => (typeof x === "string" ? x : x.dataUrl);
 
         api.setFormat(W, H);
+        // Draw setting A first with NO Proxy installed (B7381 (3)).
+        const noProxyA = {};
+        for (const [camera, place, aim] of [
+          ["seat", placeSeat, aimSeat],
+          ["close", placeClose, aimClose],
+        ]) {
+          api.setCamera(place, aim, FOV_DEG);
+          await api.frame(40);
+          noProxyA[camera] = asUrl(await api.png());
+        }
+
+        headMesh.morphTargetInfluences = new Proxy(origInf, {
+          set(target, prop, value, receiver) {
+            if (typeof prop === "string") {
+              const idx = Number(prop);
+              if (Number.isInteger(idx) && idxToName[idx] && Object.prototype.hasOwnProperty.call(activeOverrides, idxToName[idx])) {
+                return Reflect.set(target, prop, activeOverrides[idxToName[idx]], receiver);
+              }
+            }
+            return Reflect.set(target, prop, value, receiver);
+          },
+          get(target, prop, receiver) {
+            if (typeof prop === "string") {
+              const idx = Number(prop);
+              if (Number.isInteger(idx) && idxToName[idx] && Object.prototype.hasOwnProperty.call(activeOverrides, idxToName[idx])) {
+                return activeOverrides[idxToName[idx]];
+              }
+            }
+            return Reflect.get(target, prop, receiver);
+          },
+        });
+
         const out = [];
         for (const s of SETTINGS) {
           activeOverrides = s.overrides;
@@ -134,7 +150,8 @@ for (const tier of ["film", "rough"]) {
               eyeSquintRight: headMesh.morphTargetInfluences[dict.eyeSquintRight],
             };
             const dataUrl = asUrl(await api.png());
-            out.push({ id: s.id, camera, dataUrl, readback });
+            const proxySameAsNoProxy = s.id === "A" ? dataUrl === noProxyA[camera] : null;
+            out.push({ id: s.id, camera, dataUrl, readback, proxySameAsNoProxy });
           }
         }
         return out;
@@ -147,7 +164,7 @@ for (const tier of ["film", "rough"]) {
       const file = resolve(OUT_DIR, `vince_laugh_${item.id}_${tier}_${item.camera}.png`);
       writeFileSync(file, Buffer.from(b64, "base64"));
       console.log(
-        `STILL | ${item.id} ${tier} ${item.camera} | jawOpen=${item.readback.jawOpen?.toFixed(3)} mLD=${item.readback.mouthLowerDownLeft?.toFixed(3)} mUU=${item.readback.mouthUpperUpLeft?.toFixed(3)} eyeSqR=${item.readback.eyeSquintRight?.toFixed(3)} | ${file}`,
+        `STILL | ${item.id} ${tier} ${item.camera} | jawOpen=${item.readback.jawOpen?.toFixed(3)} mLD=${item.readback.mouthLowerDownLeft?.toFixed(3)} mUU=${item.readback.mouthUpperUpLeft?.toFixed(3)} eyeSqR=${item.readback.eyeSquintRight?.toFixed(3)} proxySame=${item.proxySameAsNoProxy} | ${file}`,
       );
     }
   } finally {
