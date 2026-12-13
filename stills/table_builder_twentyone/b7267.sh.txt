@@ -1,0 +1,63 @@
+#!/bin/bash
+# /tmp/b7267.sh <types|draw>   UNDER THE LEAD'S B7267 (4): one process at a time, nothing beside it; git only before and after. No retry. The probes are not changed (sha256 in each print).
+#  types: the type check of the scratch trial (a9) 584b454a: node_modules/.bin/tsc --noEmit (bound 90 s). No test of record.
+#  draw:  ONLY IF types ended EXIT 0. (a9) 584b454a: the takes of ticks 12138..12151 (zz_donnietake, bound 50 s) and then, only if the takes end EXIT 0, the page of 14 (still-strip-donnie.mjs, bound 285 s); one after the other, never beside.
+# No start under 1,640 MB available or under 2,000 MB free on /; a run is stopped under 1,600 MB available and
+# at its bound; a run cut is NOT REPORTED and I stop there and mail.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST WHY="" PID X A E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ]; then echo "NOT STARTED: under a floor" >> $RAW; echo "$TAG NOT STARTED (floor)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk $(dk) MB free on /"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-90) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Tests ' $RAW | sed 's/^ *//')"
+  return $X
+}
+probe() { # <tag> <probe> <raw> <limit> [VAR=value ...]
+  local TAG=$1 Q=$2 RAW=$3 LIMIT=$4; shift 4
+  cp /home/user/probes/$Q.test.ts tests/$Q.test.ts
+  bounded "$TAG" $RAW $LIMIT "$@" NO_COLOR=1 npx vitest run --project unit tests/$Q.test.ts; local X=$?
+  rm -f tests/$Q.test.ts
+  echo "PROBE /home/user/probes/$Q.test.ts sha256 $(sha256sum /home/user/probes/$Q.test.ts | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $RAW
+  return $X
+}
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+A9=584b454a73505ce9bbb6c71b6056e48c2c1e4ed2; D=/home/user/stills/b7267
+T14=12138,12139,12140,12141,12142,12143,12144,12145,12146,12147,12148,12149,12150,12151
+case "$1" in
+  types|draw) H=$A9;;
+  *) echo "say types or draw"; exit 5;;
+esac
+S=$(echo $H | cut -c1-8)
+if [ "$1" = draw ]; then grep -qx 'EXIT 0' $P/b7267.1.tsc.$S.raw.txt 2>/dev/null || { echo "NOT STARTED: the type check has not ended EXIT 0"; exit 4; }; fi
+git checkout -q --detach $H || exit 8; echo "TREE $(git rev-parse HEAD) at $(now)"
+page() { # <ticks> <bound>
+  local TAKES=$(echo $1 | tr , '\n' | sed "s|^|$D/first.t|; s|\$|.$S.take.json|" | paste -sd,)
+  bounded "page of S 12138 on $S" $P/b7267.2.draw.w12138.$S.raw.txt $2 VRPOKER_AGENT=table_builder_twentyone node /home/user/probes/still-strip-donnie.mjs --takes $TAKES --tier rough --format seatStill --outdir $D --tag w12138.$S
+  echo "PROBE /home/user/probes/still-strip-donnie.mjs sha256 $(sha256sum /home/user/probes/still-strip-donnie.mjs | cut -c1-64)" >> $P/b7267.2.draw.w12138.$S.raw.txt
+}
+case "$1" in
+  types) bounded "type check on $S" $P/b7267.1.tsc.$S.raw.txt 90 node_modules/.bin/tsc --noEmit;;
+  draw) probe "takes on $S" zz_donnietake $P/b7267.2.takes.$S.raw.txt 50 ZZ_TICKS=$T14 ZZ_CUT=12138 ZZ_OUTDIR=$D ZZ_TAG=$S && page $T14 285;;
+esac
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc|chrome|still-strip')"
+echo ALL DONE

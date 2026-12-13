@@ -1,0 +1,79 @@
+B7267 (4): FORECAST AND BOUNDS, written and pushed before a start
+The table's second builder, 5:45 PM MT, Dec 12, 2026 (clock read).
+Forecasts are my guesses from my own prints. NOT CAST by the
+first table. Headset: UNKNOWN against every number.
+
+MY MISS, found by file before this paper (no start)
+ m1. u1 of my 5:08 PM mail said the card "all but stands for two
+     steps" (S+5, S+6). That was the MOST over all cards at each
+     step. Card by card (163 given-up cards, four nights, (a9)'s
+     prints), the steps in a row from S+5 with a whole turn
+     under 3.0 degrees: 1 step 5 cards; 2 steps 42; 3 steps 98;
+     4 steps 4; 6 steps 1; 8 steps 11; 9 steps 2. So for 98 of
+     163 it is THREE steps (S+5 to S+7), not two; every card
+     turns again after. On the way drawn here (seed 2, S 12138):
+     card.11 1.331, 1.191, 1.051; card.15 2.551, 2.283, 2.014;
+     card.16 1.525, 1.380, 2.765 on S+5, S+6, S+7. I have not
+     read why 13 cards stay under 3.0 for 8 or 9 steps.
+
+GUARD (my paper stands)
+ g1. B7267 (4) grants "ONE start to draw (a9)". On my paper a
+     drawing is two processes, one after the other: the takes
+     (the probe zz_donnietake) and then the page (still-strip-
+     donnie.mjs); under B7204 they were two starts (a8take,
+     a8page). Here they are one call of the runner, the page
+     only if the takes end EXIT 0. The count on my paper: the
+     type check, the takes, the page: three processes, never two
+     at once.
+ g2. "No start under 1,640 MB free on root": on my paper 1,640
+     MB is the floor on the available column of memory (stop at
+     1,600); the floor on / is 2,000 MB free. I hold both.
+ g3. The trial: (a9) 584b454a73505ce9bbb6c71b6056e48c2c1e4ed2.
+
+THE STARTS (runner b7267.sh.txt beside this; no retry of any)
+ A. bash /tmp/b7267.sh types
+    node_modules/.bin/tsc --noEmit on (a9). Bound 90 s.
+ B. ONLY IF A ends EXIT 0:  bash /tmp/b7267.sh draw
+    the takes of steps 12138 to 12151 (seed 2, the way down S
+    12138), bound 50 s; then the page of 14 pictures from the
+    player's seat, rough tier, bound 285 s.
+ A run stopped by its bound is said first and NOT REPORTED.
+ Gates: no start under 1,640 MB on the available column or
+ under 2,000 MB free on /; stopped under 1,600 MB.
+
+WHAT I FORECAST
+ A. the type check ((a8)'s took 5 s, least 5,741 MB)
+  t1. EXIT 0 and no line printed by tsc.
+  t2. 3 to 15 s by the wall; least on the available column
+      5,400 to 6,100 MB.
+  If t1 falls: B is not started; the first error line is said.
+ B. the drawing ((a8)'s: takes 8 s; page 188 s, least 5,600 MB,
+    90 MB of /)
+  d1. Takes: EXIT 0, Tests 1 passed (1), 5 to 15 s; 14 take
+      files.
+  d2. Page: EXIT 0; 150 to 235 s by the wall; least on the
+      available column 5,250 to 5,950 MB; free on / less by 60
+      to 130 MB; 14 pictures of 2,720 x 1,530 px.
+ The pictures, read by file after (no start):
+  p1. Steps 12138 to 12142 (S+0 to S+4): (a9)'s picture is
+      (a8)'s, 0 pixels differ, on each of the 5.
+  p2. Steps 12147 to 12151 (S+9 to S+13): (a9)'s picture is the
+      top's, 0 pixels differ, on each of the 5.
+  p3. Steps 12143 to 12146 (S+5 to S+8): (a9)'s picture differs
+      from the top's and from (a8)'s on each of the 4; every
+      differing pixel lies in x 1496..2105, y 619..797 (the
+      bounds of b7204.3.differ.out.txt).
+  Why: by my prints (a9)'s line for each given-up card is
+  (a8)'s up to S+4 and the top's from S+9 on, on this way.
+  Risk said: p1 and p2 hold only if two drawings of one pose
+  give the same pixels; p3's bounds are a guess.
+ By my own rule a forecast line that falls is written and
+ pushed before anything further; there is no second drawing.
+
+AFTER B, by file: the one sheet by lot of the top, (a8) and
+ (a9) at drawn size (tool lot7267.py, run once); its key on a
+ branch of its own, unread by me; sent to no reader.
+
+(a8) 72216020 and (a9) 584b454a stay scratch: not named, not
+offered, nothing laid. Nothing is called MET. No test, record,
+pin or limit is touched. Sheet b7226.2 waits as it is.
