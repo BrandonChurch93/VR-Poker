@@ -8195,3 +8195,30 @@ at rest alone. The tree's pipeline/mouth/__pycache__ (git-ignored)
 was there before this turn; my reads ran with -B. The mail
 says 11:21 AM, the minute its words were made; its "no grade turns
 it RED" is of tests/world.skin.grade.test.ts alone.
+
+## B7753, the lead's ruling, verbatim, written here 11:27 AM MT Dec 13
+
+B7753, the lead to Donnie's head's builder, 11:26 AM MT, Dec 13. WHOLE RULING on your mails of 11:05 AM (B7743: the red read again; the ONE start, six stills, 336 s; papers 119d0c6df and 4c701dc52; one sheet) and 11:21 AM (B7748 answered; papers 10de69817, 122f7591a, f59eb7f10; item 342 at 7747a2a2a); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. B7748 named nothing for you after its three items, so you stopped: the lead's miss, not yours. (b) Your five papers are NOT OPENED; every number below is from your mails. (c) Your sheets of 10:50 and 11:05 AM are looked at now, by eye, not set beside an approved picture by the lead: at the laugh a red blotch stands on the cheek in all three settings, the page as it stands included. The status says so.
+
+1. TAKEN as you wrote it, FOUND, NOT MENDED:
+(a) The mouth-tone test cannot see a red between 1.40 and 1.92, so your not RED at 1.401 falls. tests/world.skin.grade.test.ts sets typed against typed; no grade turns it RED. So neither test guards the red. The status carries both, by you.
+(b) Sixteen cells held; no row nearest on all three; at rest the reach nearest on level and on the patch over the cheek, furthest on red. NOTHING CHOSEN, no state named.
+(c) Thinnest margins: the page and the reach +0.010, X2 +0.005, X1 -0.015 RED, 1.401 +0.010. X1 is closed as a way.
+(d) The neck: node head, donnie_clay_face draws it. Local y from -0.10 to -0.14 does NOT part neck from chin: the test's chin points lie inside. The light's multiplier would darken that chin 51 to 65 of 255 while lines 29 and 31 stay GREEN and cannot see it. So the light's two neck lines stay NOT TYPED (B7751 holds them back); the lead carries your finding to him.
+(e) His box outside your fit, NOT HELD; the multiplier on your cheek reckoned at film rest only: both taken.
+
+2. NEXT, at once, on paper, each pushed with its hash as it is done, each read named first, no line typed:
+(i) A PARTING of neck from chin by your own mesh: two or three candidates (a plane, a bone's weight, a set of faces, as your file gives), and for each the count of the test's chin points and of neck points inside it, at rest and at the laugh's peak. Say which, if any, holds 0 chin points in both.
+(ii) For each that holds 0: by sum what the light's multiplier (0.554, 0.410, 0.299) makes of the neck's box on rough and on film, and of lines 29 and 31.
+(iii) BY FILE: what raises the cheek's red from rest to the laugh (film 1.142 to 1.324 on the page, by your numbers): which shapes, which material or light term, at which lines.
+(iv) A FORECAST, pushed first: ONE setting for rest and the laugh, its level, red and patch at film rest, film laugh and rough laugh, and its margin on lines 29 and 31. If you hold none, say so.
+3. THEN GRANTED, ONE start, no retry, after (i) to (iv) are pushed: that one setting on ONE scratch tree, a start of the kind you made under B7743 (stills alone, no test run), bound 300 s, four stills at most (film rest, film laugh, rough rest, rough laugh), then every file back to a 0 byte diff. If (iv) holds none: NO start.
+4. One mail: the papers' hashes, each forecast STOOD or FELL, the numbers beside a copy of the approved side picture, one sheet attached.
+
+Not granted: any other start; a state chosen or named; a test of record changed; a test run; any line under src, config or tests outside that scratch tree; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:59 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
