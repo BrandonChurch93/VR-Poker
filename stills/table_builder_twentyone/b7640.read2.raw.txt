@@ -1,0 +1,10 @@
+T1 | pieces 200 | with a T 200 | of the 84 with no height on E: with a T 84, T the tick before E 48 | E minus T: 1: 48; 3: 2; 5: 1; 8: 1; 9: 1; 11: 1; 12: 1; 13: 2; 15: 3; 16: 2; 17: 1; 19: 1; 21: 1; 22: 1; 23: 1; 24: 1; 25: 1; 26: 3; 27: 2; 28: 2; 30: 3; 31: 1; 32: 1; 37: 1; 41: 1; 43: 1
+T2 | the height laid ahead on T is the last drawn height: 194 of 200 (of the 84: 84)
+T4 | of the 84, laid ahead on T is the world on the tick its way ends: 84
+T3 | THE PIECES THAT ARE NOT SO:
+  Sal's pot at 28736 [hand] | stack.Donnie.14 | E 28764, T 28764, way ends 28773 | laid ahead on T 761.00 | last drawn 768.94 | world at the end of its way 761.00 | on E a height: yes
+  Sal's pot at 28736 [hand] | stack.Sal.4 | E 28764, T 28764, way ends 28767 | laid ahead on T 755.00 | last drawn 774.94 | world at the end of its way 755.00 | on E a height: yes
+  Vince's pot at 52447 [hand] | stack.Sal.9 | E 52484, T 52484, way ends 52496 | laid ahead on T 845.00 | last drawn 839.00 | world at the end of its way 845.00 | on E a height: yes
+  Sal's pot at 57687 [hand] | stack.Donnie.8 | E 57716, T 57716, way ends 57721 | laid ahead on T 767.00 | last drawn 786.94 | world at the end of its way 767.00 | on E a height: yes
+  Donnie's pot at 62095 [hand] | stack.Vince.4 | E 62144, T 62144, way ends 62159 | laid ahead on T 827.00 | last drawn 833.00 | world at the end of its way 833.00 | on E a height: yes
+  Donnie's pot at 62095 [hand] | stack.Donnie.18 | E 62135, T 62135, way ends 62150 | laid ahead on T 821.00 | last drawn 827.00 | world at the end of its way 821.00 | on E a height: yes

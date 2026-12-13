@@ -110,3 +110,15 @@ ROUND 4, named before it is made (NO start; the same print):
  (c) round 2 (d) as named, and on cea4e0a2 in
    src/scenes/table/things.ts every "function NAME" with its
    line number alone (git grep -n -o -E).
+
+ROUND 4 (a) MADE, written 5:07:47 AM MT, before any further read.
+ T1 FELL IN ITS SECOND HALF: 200 of 200 have a T (stood); for
+   the 84, T is the tick before E for 48, not 84; for the
+   other 36 it is 3 to 43 ticks before E.
+ T2 STOOD: 194 of 200 (84 of the 84, 110 of the 116).
+ T3 STOOD: the 6 are those of the first read.
+ T4 STOOD: 84 of 84.
+ Round 4 (b) and (c) follow as named; to (b) is added, named
+ here first: the last 3 rows of stack.Donnie.14 and
+ stack.Sal.4 on ticks 28,736 to 33,631 and of stack.Donnie.8
+ on ticks 57,687 to 62,094.
