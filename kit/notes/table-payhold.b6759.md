@@ -8436,3 +8436,7 @@ Nothing named, offered or laid. No bar MET.
 ## 45.243 (12:22:34 PM MT, Dec 13) B7769 4 ON PAPER: kit/notes/b7769/PAGE4.md, glbsize.out.txt. No start; no line typed
 Drawn, MEASURED from the models' bounds, scale 1: whiskey bottle 280.0 mm, beer bottle 230.0, whiskey glass 85.0, ashtray 30.0, one stack 6.3. A man's resting hand: UNKNOWN (not in the table's files or config; the hands' and the men's NOT OPENED). No bar found in tests/*.ts on a heap's height (by grep, weak); six lines that read a height in or about a heap are in the page.
 Nothing named, offered or laid. No bar MET.
+
+## 45.244 (12:23:19 PM MT, Dec 13) the mail of 12:22:56 PM as sent: kit/notes/b7769/mail.1222.txt (clock read alone in its own block, then the send). B7769 3 and 4 are both mailed
+NEXT, on paper, no start, no line typed, A READ NAMED BEFORE IT IS MADE: whether the diff on paper (kit/notes/b7769/formB.diff.txt, made against money.ts as on 07307998, 316 lines) lies the same on money.ts as on 8f1ae744 (352 lines): a diff of the two files' line counts by block (git diff --stat and the hunk headers alone between the copy held at /dev/shm/b7769/money.top.ts and src/scenes/table/money.ts), and "git apply --check" of the paper diff against a COPY of the 352-line file under /dev/shm (nothing in the tree is touched; no typecheck, no test).
+Nothing named, offered or laid. No bar MET.

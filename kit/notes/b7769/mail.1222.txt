@@ -1,0 +1,36 @@
+DISK: / 1,868 MB free (MEASURED).
+ASKED (B7769 4): by file, the drawn heights of the bottle, a whiskey glass, the ashtray, a man's resting hand; whether a test of record reads a heap's height.
+FOUND: bottle 280.0 mm, glass 85.0, ashtray 30.0 (MEASURED from the models' bounds, drawn at scale 1); a hand's height UNKNOWN; no bar found on a heap's height.
+PAPER (agent/blender-table-trial-payhold0743): a89094120e787571f5b273a98045bfcceb8608e7, kit/notes/b7769/PAGE4.md, glbsize.py.txt, glbsize.out.txt. Reads named first at 8cf2ae29 and 0bdfe249. No start, no line typed.
+GUARD: nothing differs. Two things to say: money.ts is 352 lines on 8f1ae744 and 316 on 07307998; the diff on paper of 12:19 is against the 316, NOT CAST on the 352. SLIP: my first grep over tests/*.ts was too wide and printed lines of the hands' and the men's tests; a narrower one followed.
+
+DRAWN, mm (rough and film files agree) | kinds.ts | 66 mm against it | 210 mm against it
+whiskey bottle 280.0 | 280 | 24 % | 75 %
+beer bottle 230.0 | 230 | 29 % | 91 %
+whiskey glass 85.0 | 85 | 78 % | 2.47 glasses
+ashtray 30.0 | 30 | 2.2 ashtrays | 7.0
+one banded stack 6.3 | 6, one level | 11 levels | 35 levels
+A man's resting hand: UNKNOWN. The table's files and config hold no height of a hand; landing.ts l.56 has the player's hands at rest from above alone. The hands' and the men's files NOT OPENED.
+STATED, a comment (tests/men.resthands.test.ts l.12, l.13): a man's own pile grows "84 mm and more in his nights".
+FORM B's lines, 54, 78, 102 mm: 64 %, 92 %, 1.2 of the glass.
+SEEN, NOT ASKED: the cigar box's model is 195.5 mm tall where kinds.ts l.54 gives 50 mm; whether its lid stands open: NOT READ.
+
+TESTS, by grep, weak. No bar found on how high the pot's heap stands. What reads a height in or about a heap:
+1. tests/table.twonights.test.ts l.181 (l.31, l.100 to l.107): 0 stack-ticks drawn standing more than 2 mm over what holds the stack's middle.
+2. tests/table.slideback.test.ts l.118: pairs in one another at one height; the pot's own pairs are counted APART (l.106) and printed (l.121), no bar on them.
+3. tests/table.namedplace.test.ts l.195, l.196, l.216, l.220: undersides against tops inside an outline. NOT CAST against a higher heap.
+4. tests/men.reach.helpers.ts l.319, printed at tests/men.reach.test.ts l.96: how far over the felt the highest stack on the move stood. Whether a bar rests on it: NOT READ further.
+5. The rule, not a test: money.ts l.343 to l.348 on 8f1ae744 takes the heap from its top down, by height.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat a8909412, paper branch, by hand, 12:22:34 PM; the loop ended; next by 12:42 PM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: a8909412, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 12:22:56 PM MT. Nothing more is asked of me; I keep the beat.
+Nothing named, offered or laid. No bar MET.
