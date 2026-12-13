@@ -1,0 +1,115 @@
+12:24:08 AM
+==== who calls loadHead( under src (not .md): 5
+src/faces/viewer.ts:222:      const loaded = await loadHead({ man, tier, url: headUrl(man) });
+src/scenes/donnie/built/load.ts:35:    loadHead({ man: "Donnie", tier: o.tier, url: headUrl }).catch((e: unknown) => {
+src/scenes/phase0/scene.ts:251:  const source = await loadHead(set);
+src/scenes/sal/built/load.ts:29:  const [head, gltf] = await Promise.all([loadHead({ man: "Sal", tier: o.tier, url: o.files.head }), loadGlb(headFile(o.files.body, o.tier))]);
+src/scenes/vince/built/load.ts:37:    loadHead({ man: "Vince", tier: o.tier, url: headUrl }).catch((e: unknown) => {
+==== files under src whose name holds vince: 17
+src/scenes/vince/built/arms.json src/scenes/vince/built/glass.json src/scenes/vince/built/head.json src/scenes/vince/built/headdrawn.ts src/scenes/vince/built/index.ts src/scenes/vince/built/load.ts src/scenes/vince/built/man.ts src/scenes/vince/built/played.ts src/scenes/vince/built/seconds.json src/scenes/vince/built/shipped.ts src/scenes/vince/built/testing.ts src/scenes/vince/built/wear.ts src/scenes/vince/character.ts src/scenes/vince/index.ts src/scenes/vince/parts.ts src/scenes/vince/puppet/index.ts src/scenes/vince/puppet/props.ts 
+==== src/scenes/vince/built/load.ts: 70 lines; its lines that hold tier, rough, film, throw, castShadow, name tests or a count's test:
+7:import type { ShowcaseConfig, Tier } from "../../../core/config";
+14:  /** The body's address without ".film.glb" or ".rough.glb" (matches headFile convention). */
+22:  tier: Tier;
+34:  if (!headUrl) throw new Error("built Vince: no head file was named (files.head): he is not drawn with a plain ball for a head");
+36:    loadGlb(headFile(o.files.body, o.tier)),
+37:    loadHead({ man: "Vince", tier: o.tier, url: headUrl }).catch((e: unknown) => {
+38:      throw new Error(`built Vince: his head file ${headFile(headUrl, o.tier)} was not found or did not load (${e instanceof Error ? e.message : String(e)}): he is not drawn with a plain ball for a head`);
+47:  const man = joinVince({ config: o.config, body: gltf.scene, animations: gltf.animations, tier: o.tier, head, lines, stepped: o.stepped });
+48:  man.root.userData.set = headSetOf(o.tier);
+49:  man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+53:    // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+54:    // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+55:    // rough glass says so too (puppet/props.ts).
+56:    mesh.castShadow = mesh.userData.castShadow !== false;
+58:    // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+60:    if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+==== a limit of triangles or draws that stops a page (src, not .md, not tests): lines holding 200000, 200_000, maxTriangles, MAX_TRI, triangleBudget, drawBudget, 'triangles >' or 'draws >': 19
+src/capture/testing/cigarscan.ts:32:  while (!world.game.over && world.tick < 200_000) {
+src/capture/testing/owncuts.ts:23:  const end = review ? first + 160 * config.clock.tickHz : 200_000;
+src/shop/draw3d.ts:2473:    if (shadowShape) shadowShape.mesh.visible = activePropsGroup.visible && shadowShape.count().triangles > 0;
+src/shop/draw3d.ts:2511:    if (stillShape) stillShape.mesh.visible = activePropsGroup.visible && stillShape.count().triangles > 0;
+src/sound/dealt/hand.whole.s2.json:195:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:339:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:387:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:435:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:579:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:627:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/hand.whole.s2.json:675:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:75:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:195:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:267:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:315:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:363:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:579:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:627:   "pieceTicks": 31.200000000000003,
+src/sound/dealt/review.hand.s27.json:675:   "pieceTicks": 31.200000000000003,
+==== src/faces/head.ts 66 to 100 and 186 to 210 on the pair
+66: 
+67: /** Makes a Head of a loaded file's scene. Fails loudly when a named part is not there. */
+68: export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D): Head => {
+69:   const skins: Head["skins"] = [];
+70:   const names: string[] = [];
+71:   root.traverse((o) => {
+72:     const mesh = o as THREE.Mesh;
+73:     if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+74:     skins.push({ mesh, at: mesh.morphTargetDictionary });
+75:     for (const name of Object.keys(mesh.morphTargetDictionary)) if (!names.includes(name)) names.push(name);
+76:   });
+77:   // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+78:   applyStrandTile(root);
+79:   const headNode = root.getObjectByName(PARTS.head);
+80:   if (!headNode) throw new Error(`faces: the head file of ${man} holds no node named ${PARTS.head}`);
+81:   if (skins.length === 0) throw new Error(`faces: the head file of ${man} carries no named shapes`);
+82:   const left = root.getObjectByName(PARTS.eyeLeft) ?? null;
+83:   const right = root.getObjectByName(PARTS.eyeRight) ?? null;
+84:   if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
+85:   const eyeRest = {
+86:     left: left ? left.quaternion.clone() : new THREE.Quaternion(),
+87:     right: right ? right.quaternion.clone() : new THREE.Quaternion(),
+88:   };
+89:   const own = headNumbersOf(headNode.userData);
+90:   const eyeOwn = eyeOwnDegreesOf(man, set);
+91:   // The own thing, by the name of its node. Its ride comes from the file (`extras.rideM` of that node) or not at all.
+92:   const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+93:   let handRest: [number, number, number] | undefined;
+94:   let handRestTurn: THREE.Quaternion | undefined;
+95:   if (thing && OWN_POSE[man] && ((thing as THREE.Mesh).isMesh || thing.children.length > 0)) {
+96:     const pose = OWN_POSE[man]!;
+97:     if (pose.mouthHoldOnly) {
+98:       handRest = [thing.position.x, thing.position.y, thing.position.z];
+99:       handRestTurn = thing.quaternion.clone();
+100:     }
+186: };
+187: 
+188: /** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
+189: export const loadHead = async (options: { man: ManName; tier: Tier; url: string }): Promise<Head> => {
+190:   const gltf = await loadGlb(headFile(options.url, options.tier));
+191:   roughHeadCastsNone(gltf.scene, options.tier);
+192:   return headOf(options.man, headSetOf(options.tier), gltf.scene);
+193: };
+194: 
+195: const turn = new THREE.Quaternion();
+196: const euler = new THREE.Euler(0, 0, 0, "YXZ");
+197: const ownTurn = new THREE.Quaternion();
+198: const ownZQuat = new THREE.Quaternion();
+199: const Z_AXIS = new THREE.Vector3(0, 0, 1);
+200: 
+201: /** Puts a Face on a Head: sets every shape the head carries and turns the two eyeballs. Changes nothing else. */
+202: export const applyFace = (head: Head, face: Face): void => {
+203:   for (const { mesh, at } of head.skins) {
+204:     const values = mesh.morphTargetInfluences!;
+205:     for (const name in at) values[at[name]!] = face.shapes[name] ?? 0;
+206:   }
+207:   if (head.missing.length === 0) {
+208:     for (const name in face.shapes) if (face.shapes[name]! > 0 && !head.names.includes(name) && !head.missing.includes(name)) head.missing.push(name);
+209:   }
+210:   // The own thing rides the lip by the head's own numbers. With none in the file it keeps its place.
+==== PARTS and the eyes' names (src/faces/names.ts or where PARTS is made)
+src/faces/body.ts:15:export const BODY_PARTS = { neck: "neck", head: "head", mount: "_head_mount", holdLeft: "_hold_L", holdRight: "_hold_R" } as const;
+src/faces/names.ts:12:export const PARTS = { head: "head", eyeLeft: "eyeball_L", eyeRight: "eyeball_R" } as const;
+==== headHasOwnMouthShade and manKeyOfHead in lights.ts
+236:const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null => {
+811:export const headHasOwnMouthShade = (head: THREE.Object3D): boolean =>
+1336:        const manKey = manKeyOfHead(m);
+1352:            !headHasOwnMouthShade(m) &&
