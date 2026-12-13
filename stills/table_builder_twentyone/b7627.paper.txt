@@ -1,0 +1,148 @@
+B7627 (7): ON PAPER, ZERO STARTS. The second table builder.
+Written 4:41:54 AM MT. NOT CAST by the first table. Headset:
+UNKNOWN against every time. Nothing here is called MET.
+
+MY MISSES FIRST
+ m1. My forecast L1 FELL (below). It was written into the
+     paper (faa3a1ca) before any further read.
+ m2. Round 1's search for the bare word turns was too wide:
+     it printed rows from 205 files beside the point (688
+     rows on N; MEASURED: git grep -n -o -w turns 5a950737
+     -- tests src | wc -l). Only PILE_TALLY's rows are used.
+ m3. Round 2 named three ranges of letgo.ts; I did not read
+     them (not needed). Named and not read.
+ m4. My reads of my own commit 0e721659 (stat, date, line
+     count) and four counts at 4:41 to 4:43 AM were made
+     before their line was pushed. They stay as readings.
+GUARD: none of substance. B7627 (1) has "355 lines"; that
+ is what the commit adds (MEASURED: git show --stat
+ 0e721659, 355 insertions). The six files hold 374 lines
+ (MEASURED: git show <c>:<f> | wc -l, summed; b7622.reads
+ had 19 lines before). Its date is 4:23:55 AM (MEASURED: git
+ show -s --format=%cd); my 4:23:57 was the clock after.
+
+READS, each named in a pushed line first, but m4:
+ d7aa00d0 (round 1 and the script with its forecast),
+ faa3a1ca (L1 fell), 3819af48 (round 2), 1e9b9cab (3),
+ 670d2f81 (4), 144fd13f (5), 6deaa228 (6). File:
+ b7627.reads.txt. Script: b7627.py.txt.
+
+(i) WHAT 1679c4e3 DRAWS ON THE 9 STEPS' PIECES, SEED 2
+ MEASURED by file, no start: in /home/user/prints,
+ python3 /tmp/b7627.py b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+  b7494.p4.potcast.1679c4e3.s2.ticks.txt   EXIT 0
+ (b7627.raw.txt, 29 lines). Heights drawn, mm. "end" is the
+ tick the piece is first drawn at its end place; "last" its
+ last drawn height (the same in both prints for all six).
+ piece (pot)          end     last  1679c4e3    cea4e0a2
+                                    (no underYet) (underYet)
+ Donnie.5 (22,653)   22,707   785   773 (-12)   797 (+12)
+ Vince.5  (22,653)   22,705   773   773 (0)     785 (+12)
+ Donnie.8 (48,545)   48,571   809   797 (-12)   815 (+6)
+ Vince.14 (48,545)   48,574/5 815   797 (-18)   821 (+6)
+ Donnie.18 (62,095)  62,135   827   815 (-12)   827 (0)
+ You.2    (62,095)   62,115   797   797 (0)     803 (+6)
+ AFTER THE END, 1679c4e3 (no underYet):
+  Donnie.5   22,717: 773 to 785 (one step of +12)
+  Vince.5    no change
+  Donnie.8   48,576: 797 to 803; 48,579: to 809
+  Vince.14   48,576: 797 to 803; 48,579: to 809; 48,585:
+             to 815
+  Donnie.18  62,141: 815 to 821; 62,157: to 827
+  You.2      no change
+ AFTER THE END, cea4e0a2 (underYet):
+  Donnie.5   22,708: 797 to 791; 22,711: to 785; 22,717:
+             to 791; 22,720: to 785
+  Vince.5    22,708: 785 to 779; 22,711: to 773
+  Donnie.8   48,582: 815 to 809
+  Vince.14   48,582: 821 to 815
+  Donnie.18  62,138: 827 to 821; 62,157: to 827
+  You.2      62,126: 803 to 797
+ On the six: 1679c4e3 draws 4 below the last height at the
+ end (by 12, 12, 18, 12) and 2 at it; it steps UP 8 times
+ (seven of +6.000, one of +12.000), never down. cea4e0a2
+ draws 5 above it (12, 12, 6, 6, 6) and 1 at it; it steps
+ DOWN 9 times and up twice.
+ OVER ALL 200 PIECES of the print (12 pots: grep -c 'pot at'):
+                                   1679c4e3   cea4e0a2
+  drawn at the end below its last      92          6
+  drawn at the end at its last        108        188
+  drawn at the end above its last       0          6
+  steps of +6.000 mm after the end    185          7
+  steps of -6.000 mm after the end      0          9
+ SO, by these two prints on seed 2: BOTH. underYet takes
+ away most of the low ends and of the rises (92 to 6 pieces;
+ 185 to 7 steps) and it makes the high ends and the steps
+ down (0 to 6 pieces; 0 to 9 steps). 6 low ends and 7 rises
+ are left with it. Seed 1987 on 1679c4e3: UNKNOWN (no print).
+ FORECAST: L1 FELL (I wrote all six would be drawn below the
+ last height on 1679c4e3 and rise by steps of 6.000: 4 of 6
+ are, 2 are at it, and Donnie.5 rises by one step of
+ 12.000). L2 STOOD (no step down on 1679c4e3). L3 STOOD (the
+ last heights are the same in both).
+
+(ii) THE ROW THAT READS PILE_TALLY's turns, by file on N
+ (5a950737; the test file is the same on 07307998: MEASURED,
+ git diff 07307998 5a950737 -- tests/table.letgo.test.ts,
+ 0 lines).
+ PILE_TALLY stands under tests in ONE file,
+ tests/table.letgo.test.ts (l.32, 372, 375, 766, 782, 783,
+ 833, 845, 847). Its turns are read by ONE row, l.680:
+  "the pile's rule works out a lying thing's turn only
+  where the place is no farther from its middle than its
+  corner: the keys let go from a hand 5 mm and 20 mm a tick
+  toward the middle at those six places, the turn worked out
+  for fewer than half the outlines asked in that tick"
+ Its two checks: l.691 holds over 2,000; l.692 turns under
+ half of holds. Both are sums over 12 let-goes (l.684) of
+ what keysLetGo counts (l.347 to 391): PILE_TALLY copied at
+ l.372, ONE go() at l.373, the difference taken at l.375.
+ go() is system.step alone (l.352 to 356).
+ The other reads of PILE_TALLY there (things, edgeThings:
+ l.766 to 783, l.833 to 847) are other rows; not turns.
+ CAN A DRAW'S COUNT TURN IT RED? By file: NO, as the row
+ stands; NOT MEASURED (no start).
+  a. The span counted is one system.step. The table's step
+     ends at index.ts l.433; draw is a member apart (l.439
+     to 441) and calls a drawer that only draw.ts sets when
+     the browser has built (l.444 to 446). The word draw
+     stands in index.ts at l.2, 436, 439 and 444 alone; the
+     step's lines above l.430 were not read whole.
+  b. underYet's ask (onmove.ts l.55, footprintHolds) is in
+     onmove.ts, which under src is imported by draw.ts l.13
+     alone. drawnOnMove is called at draw.ts l.1,849 and
+     l.1,960 and nowhere else under src but onmove.ts
+     itself (cards.ts l.1,103, l.1,132: in comments).
+  c. The test file imports no draw (l.21 to 32) and its head
+     says "Nothing is drawn" (l.20). drawnOnMove stands in
+     11 other test files, not in this one.
+  d. The tally is never set back; the row reads differences,
+     so a draw made before or after the span adds nothing.
+ Were a draw ever called inside such a span: each ask of
+ underYet's adds 1 to holds (things.ts l.396) and at most 1
+ to turns (l.407). Which way that moves the row: UNKNOWN.
+
+(iii) MY OWN WORD, ten lines
+ 1. The fault: a piece drawn at its end stood at the pile's
+  top as the world had it then and rose 6.000 mm each time
+  another was laid under it: 273 such steps on 07307998, 61
+  on 1679c4e3 (Sal's pot at 15,661, seed 2; print b7441;
+  MEASURED by file then; no picture). Would I offer N: NO.
+ 2. Between N and an offer: the 9 and the 8 steps down
+  (MEASURED, not mended); the rows of record on N and the
+  l.680 row (NOT MEASURED); a draw's cost (NOT MEASURED);
+  07307998's second print, other seeds, a picture (UNKNOWN);
+  the owner's check and the lead's choice of ends (UNKNOWN).
+
+STANDING, as B7627 (5): the 9 steps down (seed 2), the 8
+ (seed 1987), the step of 97.68 mm (seed 2, C) and the step
+ of 57.722 mm (seed 1987, C) are findings on MY SCRATCH
+ TREES, FOUND, NOT MENDED there. None is a finding on the
+ game as joined: 07307998 and 0743e0b4 are UNKNOWN by a
+ print. Order C not chosen; order B not typed; N, C and OLD
+ stay scratch. The later ends are the lead's choice, open.
+NOT DONE, as ruled: no start; no line under src, config or
+ tests; no build; no film; no word to another builder, a
+ reader or the clerk; nothing inside references/approved.
+ Nothing named, offered or laid. No bar, pin, limit or test
+ of record changed.
