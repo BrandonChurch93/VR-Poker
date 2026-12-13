@@ -1,0 +1,73 @@
+{
+ "what": "B7544 4 (ii): the sets' px in the fit's x, y, z, and the count inside each place gate of lights.ts",
+ "PATCH": {
+  "px": 2011,
+  "x least, middle, most": [
+   0.0183,
+   0.0973,
+   0.1074
+  ],
+  "y least, middle, most": [
+   -0.1197,
+   -0.0649,
+   -0.0059
+  ],
+  "z least, middle, most": [
+   -0.1268,
+   -0.0658,
+   0.0347
+  ],
+  "forehead knee, y over 0.022": 0,
+  "brow band": 0,
+  "lower lid shade": 15,
+  "lip knee": 129,
+  "mouth box, under 1.15": 0
+ },
+ "CHEEK": {
+  "px": 1527,
+  "x least, middle, most": [
+   0.0112,
+   0.0528,
+   0.1028
+  ],
+  "y least, middle, most": [
+   -0.117,
+   -0.0233,
+   -0.0058
+  ],
+  "z least, middle, most": [
+   -0.0711,
+   0.005,
+   0.0347
+  ],
+  "forehead knee, y over 0.022": 0,
+  "brow band": 0,
+  "lower lid shade": 226,
+  "lip knee": 273,
+  "mouth box, under 1.15": 0
+ },
+ "all skin px of the fit": {
+  "px": 19720,
+  "x least, middle, most": [
+   -0.1183,
+   0.0663,
+   0.1271
+  ],
+  "y least, middle, most": [
+   -0.22,
+   -0.046,
+   0.1652
+  ],
+  "z least, middle, most": [
+   -0.1885,
+   -0.0163,
+   0.0576
+  ],
+  "forehead knee, y over 0.022": 3796,
+  "brow band": 1578,
+  "lower lid shade": 985,
+  "lip knee": 3036,
+  "mouth box, under 1.15": 0
+ },
+ "seconds": 1.5
+}
