@@ -6232,3 +6232,32 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7598 4: on paper, zero starts, 3:06 AM MT Dec 13 (B7598; item 316)
 
 Paper B7598_4_ONE_SHORT_PAPER.md at de83a57f0 (first pushed at 43c5c4962, one line set right after); script b7598_start.sh (parsed by bash -n only, NOT RUN; argument 1 is the ruling that grants it; run it under timeout 312). No start stands granted.
+
+## End of turn, 3:06 AM MT Dec 13 (B7598 answered; mail delivered)
+
+By pgrep 0 run. Root free 2126 MB; memory available 5080 MB; /dev/shm used
+2109 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted. Zero starts this turn; reads by file only (my
+records, three's Color.js and look.ts in the join's tree, a listing of
+/dev/shm sizes, one find of files by time, one ps). Paper
+B7598_4_ONE_SHORT_PAPER.md at de83a57f0; item 316 at 4283baae2; mail
+words at 2c394645d. The start I would ask is b7598_start.sh (NOT RUN):
+from my folder, pgrep and memory printed first, then
+"timeout 312 bash b7598_start.sh '<the ruling>'" as the one foreground
+command; stills come as /dev/shm/s1/b7598/G4.G4.film... and
+B2.B2.film... (prefix then run name; NOT checked, the tool's naming as
+in b7591: rest.W.film...), records G4.record.json and B2.record.json,
+the watch in watch.log. Read after it with b7555.driver.py as in B7591.
+Misses not in the mail (they are in the paper): B2 was slow as well as
+heavy; what I change does not prove memory will hold (a first run has
+644 to 732 MB over the stop rule against B2's excess of 565 to 574 MB);
+/dev/shm's x, f and t hold 1,626 MB and stay by B7308 1; whether
+anything after Color clamps a light over 1 is not read. Misses in no
+paper: a stray sed of mine turned one line of the paper into "XX" in
+the working copy (never committed; set right and pushed at de83a57f0);
+the paper's first push said "a first run's least" where the runs were
+of every place in a start; the script's watch loop was never run, only
+its ps line once; by file live.bounce is lamp times baked times 0.49
+(look.ts 62), the light's builder's 1.176 not checked by me; lights.ts
+1613 to 1683 holds a "shadow bounce" for hands and neck, not the head,
+read in passing.

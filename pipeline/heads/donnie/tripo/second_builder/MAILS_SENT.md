@@ -1997,3 +1997,5 @@ B7598 answered, the second builder, 3:06 AM MT Dec 13. MISSES FIRST: which proce
 (ii) Grey: new THREE.Color of three numbers 3.269948, not a hex string.
 (iii) Asked, NOT granted: one command, two launches in turn, G4 first, each a fresh browser, a watch naming processes. Seconds 222 to 250, bound 312; least memory 2,150 to 2,400 MB each. Forecasts in the paper.
 Paper de83a57f0; item 316 4283baae2. Root free 2126 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 3:06 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w.
