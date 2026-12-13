@@ -1,0 +1,67 @@
+# B7627 (7)(i): ONE read with python of two kept ticks files, seed 2, the second print; no repo process.
+# WITH = cea4e0a2 (holds underYet), WITHOUT = 1679c4e3 (does not). Run in /home/user/prints:
+#   python3 /tmp/b7627.py b7474.p3.potcast.cea4e0a2.s2.ticks.txt b7494.p4.potcast.1679c4e3.s2.ticks.txt
+# For each of the 6 pieces of the 9 steps down, in each file: its end tick (first drawn at its last drawn place,
+# flat: b7546.py's rule, its load() unchanged), the drawn height on the tick before the end and on the end tick,
+# every change of drawn height after the end (tick, from, to), its last drawn height, the world height on the
+# last row, and the tick its world way ends. Then, over all pieces of each file: how many are drawn at their end
+# tick above, at, below their last drawn height; steps of +6.000 and -6.000 mm after the end.
+# FORECAST, written before the run:
+#  L1. WITHOUT: each of the 6 is drawn on its end tick BELOW its last drawn height and comes up after it by
+#      steps of 6.000 mm; it has no step down.
+#  L2. WITH: each of the 6 is drawn on its end tick AT OR ABOVE its last drawn height.
+#  L3. The last drawn height of each of the 6 is the same in the two files.
+# NO FORECAST: the counts over all pieces.
+import math, sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,nth=int(c[2]),path=c[6])
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lay=r[ts[0]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            off=next((t for t in ts if math.dist(r[t]['d'],lay)>0.05),None)
+            p['info'][a]=dict(Ld=Ld,off=off,fin=fin,ts=ts,nth=r[ts[0]]['nth'])
+    return pots
+W=load(sys.argv[1]); O=load(sys.argv[2])
+PIECES={22653:['stack.Donnie.5','stack.Vince.5'],48545:['stack.Donnie.8','stack.Vince.14'],62095:['stack.Donnie.18','stack.You.2']}
+def wend(r,ts):
+    e=None
+    for t in ts:
+        if r[t]['path']!='path' and t-1 in r and r[t-1]['path']=='path': e=t
+    return e
+for nm,P in (('WITH underYet (cea4e0a2)',W),('WITHOUT underYet (1679c4e3)',O)):
+    print(nm)
+    for p in P:
+        if p['first'] not in PIECES: continue
+        for a in PIECES[p['first']]:
+            r=p['rows'][a]; I=p['info'][a]; ts=I['ts']; Ld=I['Ld']; fin=I['fin'][1]
+            yb=r[Ld-1]['d'][1] if Ld-1 in r else float('nan')
+            print('  pot at %d | %s | end tick %d | drawn height the tick before %.2f, on the end tick %.2f | last drawn height %.2f (%+.2f at the end tick) | world height on the last row %.2f | world way ends %s | last row %d'%(p['first'],a,Ld,yb,r[Ld]['d'][1],fin,r[Ld]['d'][1]-fin,r[ts[-1]]['w'][1],wend(r,ts),ts[-1]))
+            ch=[(t,r[t-1]['d'][1],r[t]['d'][1]) for t in ts if t>Ld and t-1 in r and abs(r[t]['d'][1]-r[t-1]['d'][1])>=0.005]
+            print('      after the end: '+('no change of drawn height' if not ch else '; '.join('%d: %.2f to %.2f'%c for c in ch)))
+print()
+for nm,P in (('WITH',W),('WITHOUT',O)):
+    ab=at=be=up=dn=0; n=0
+    for p in P:
+        for a,r in p['rows'].items():
+            I=p['info'][a]; ts=I['ts']; Ld=I['Ld']; fin=I['fin'][1]; n+=1
+            d=r[Ld]['d'][1]-fin
+            if d>0.005: ab+=1
+            elif d<-0.005: be+=1
+            else: at+=1
+            for t in ts:
+                if t>Ld and t-1 in r:
+                    s=r[t]['d'][1]-r[t-1]['d'][1]
+                    if abs(s-6.0)<0.005: up+=1
+                    if abs(s+6.0)<0.005: dn+=1
+    print('%s | pieces %d | drawn on the end tick above its last drawn height %d, at it %d, below it %d | steps after the end of +6.000 mm %d, of -6.000 mm %d'%(nm,n,ab,at,be,up,dn))

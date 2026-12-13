@@ -1,0 +1,18 @@
+B7627 (7): THE SCRIPT AND THE READS, NAMED BEFORE THEY ARE MADE
+The table's second builder. Round 1 written 4:37:30 AM MT, Dec 13, 2026.
+ZERO STARTS. No repo process but git show and git grep.
+
+(i) ONE read with python, the script pushed here as
+ b7627.py.txt before it is run, its forecast L1 to L3 in its
+ head: python3 /tmp/b7627.py
+ b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt, in /home/user/prints.
+(ii) ROUND 1, a search that prints a name and its line number
+ alone (git grep -n -o -w), on 5a950737 and on 07307998:
+ PILE_TALLY and turns under tests/ and under src/ (names with
+ KEY left out; nothing inside references/approved). The line
+ ranges it points to are pushed as ROUND 2 before one is read.
+(iii) Of my own prints: the names in /home/user/prints that
+ begin b7441 or b7428 (names only, KEY names left out); the
+ papers among them, whole; git show --stat of 4b34fd8d and its
+ message.
