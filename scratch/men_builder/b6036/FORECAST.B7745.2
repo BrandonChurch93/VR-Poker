@@ -1,0 +1,8 @@
+FORECAST.B7745.2, the men's builder, 11:15 AM MT, Dec 13. A WIDENING for item 6 (ii) and (iii), pushed before its reads. Reading only; no start.
+Of FORECAST.B7745.1: F1 STOOD (PAPER.B7745.2). F4 STOOD: 07307998 is not in my store (mailed at 11:15 AM as the stop of 7 and 8).
+READS:
+V1. src/world/lights.ts l.1000 to 1032 (cut 260): the hook that wraps a caster's onBeforeShadow and onAfterShadow and sets a draw range; whether it can leave a man's mesh on its shadow set for the main pass.
+V2. node_modules/three/src/renderers/webgl/WebGLShadowMap.js l.418 to 500 (getDepthMaterial): whether the depth material reads the mesh's corner colour. WebGLRenderer.js l.1205 to 1225 (the range read at the draw).
+V3. rg -n 'loadBuiltDonnie|donnie-body|shadowDraw' src tools pipeline/look/bench/whole_game_join1 --glob '*.ts' --glob '*.mjs' (cut 200, head 40): who draws his rough body without load.ts l.64 to 73.
+V4. /dev/shm/men_builder-b6106/b6833/tree.json (my own kept print): by python3, whether it carries seconds for the two test files (prints: the keys round each name and any duration).
+FORECAST: G1. The hook restores the range it found (the main range); a man's mesh is not left on its shadow set. G2. The depth material reads no corner colour. G3. At least one bench page or tool loads the body by another way: UNKNOWN which. G4. tree.json carries no seconds.
