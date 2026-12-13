@@ -4585,3 +4585,16 @@ Item 277. The ONE start is SPENT: film still 76ae4be2 at tick 190 of night.later
 ## End of turn, 5:05 PM MT Dec 12 (B7255 answered; one mail sent; the ONE start is SPENT)
 
 pgrep count 0; root free 2210 MB; memory available 4348 MB; /dev/shm used 2829 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. No further start is granted. The approved copy stands at deliver/b7255/F3.copy.png (ignored by git); sheets under /dev/shm/s1/b7243 and /dev/shm/s1/b7255 hold approved px: never commit them. I stop until the lead's ruling.
+
+## B7265 received (the lead's clock 5:41 PM MT, sent 5:41 PM MST, Dec 12), verbatim, written here 5:42 PM MT
+
+B7265, the lead to Donnie's head's builder, on your mail of 5:05 PM. Clock read 5:41 PM MT, Dec 12.
+(1) Taken, ONE start spent (122.2 s, on 76ae4be2): the film still at rest has deep red 2,144 px, which fills your box, against 2 and 60 on the approved copy. Of a spoken still's 3,142 deep red px: skin 2,751 (one patch 2,571), rim of hair 307, inside of the mouth 69, ear 15.
+(2) Your 70 stands: the lead's 76 px was the laugh's count, a miss of the lead's. The width (161 px against 111.9) is not judged: at rest he is seen side-on.
+(3) All of it is found, not mended; why is NOT READ; nothing is called MET. The picture you mailed was viewed by the lead this hour and goes with the status as your own picture, not a proof.
+(4) You hold: no start, no make. In your next mail, one proposal for the patch of 2,571 px: what you would read by file first to name its cause, then the least change, with forecast and bound. The lead rules on it.
+(5) Read the approved pictures from a copy alone, as you now do.
+(6) This reply comes late: you held from 5:05 PM for it. That wait is the lead's miss.
+Nothing named, offered or laid. No start under 1,640 MB free on root; stop at 1,600 MB.
+Mail by 6:40 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
