@@ -195,3 +195,41 @@ ROUND 5, named before it is made
  e. the titles of f, in the six files table.*, title and line.
  f. things.ts on 07307998 l.1,150 to 1,185 (the way's end) and
     l.600 to 639 (pileUnder's head).
+
+ROUND 5 MADE (6:26:28 AM MT).
+ a. Donnie.18's rise: Vince.6 (place 111 of the list) comes to
+    rest at 821.00 on 62,156 at (390.10, 68.05); Donnie.18 (place
+    145) lies at 821.00 at (346.37, 10.91) and is at 827.00 on
+    62,157. Sal.9's fall: at its way's end (52,496) it lies at
+    845.00 over Donnie.0 (839.00, at -397.32, 23.53) and You.13
+    (833.00); it is at 842.99 in the air on 52,503 and 839.00 on
+    52,504. Donnie.0 has no row in the window from 52,501 on.
+ b. print5 l.123 to 150, aheadOf: every stack on a way of the
+    clock, in no hand, is laid on a copy of the list in the
+    world's order (way's end tick, then list), each at its end
+    place on the highest top under its middle (pileAt).
+ c. onmove.ts on 07307998: l.31 landingOf = the way's end as
+    pathAt gives it with the list as it lies now; l.158 to 185
+    onMoveOf: the drawn place is placeOnMove(move, steps, tick);
+    l.168 to 169: null (drawn where the world has it) once the
+    hand has landed and the world's way is done.
+ d. draw.ts l.1,960 to 1,964: the drawn place is drawnOnMove's,
+    or the world's when it gives null.
+ e. rows in the six files: table.fansteps 6, table.handsteps 14,
+    table.touchlate 6, table.touchtick 3, table.turnshort 1,
+    table.twonights 1. Titles read in part (those that hold
+    land, height, lies, laid, rest, pile or top): handsteps l.69,
+    l.310; touchlate l.116, l.310.
+ f. things.ts l.1,163 to 1,191 layAt: p[1] is set to 1e9, then to
+    ground + pileUnder + half: on the highest top under its
+    middle. l.609 to 626 (pileAhead) and l.636 on (pileUnderAt)
+    carry the same rule of two at one height.
+ROUND 6, named before it is made
+ a. b7660 ticks print: Donnie.0's rows from 52,440 to 52,520:
+    the first, the last, and each row where its world place
+    changes. FORECAST K1: its world place changes between 52,497
+    and 52,503, or its rows end before 52,503 (then UNKNOWN).
+ b. python3 /tmp/b7660e.py b7660.potcast.07307998.s2.ticks.txt
+    (pushed here as b7660e.py.txt): how many pieces are drawn on
+    E at their last drawn height. FORECAST J1: 100 to 116 of 200
+    (1679c4e3 gave 108 of 200 in my B7640 paper).

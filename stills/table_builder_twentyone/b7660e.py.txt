@@ -1,0 +1,20 @@
+# B7660 round 6 b: on the b7660 print (07307998, seed 2): of the pieces, how many are drawn on E (the tick a piece is
+# first drawn at its last drawn place, flat) at their last drawn height. FORECAST J1: 100 to 116 of 200.
+import sys
+from collections import defaultdict
+pots=[]; cur=None
+for l in open(sys.argv[1]):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): cur=defaultdict(dict); pots.append(cur); continue
+    if not c[0].isdigit() or cur is None or len(c)<12: continue
+    try: d=tuple(float(v) for v in c[4].split(','))
+    except ValueError: continue
+    cur[c[1]][int(c[0])]=d
+n=eq=0; gaps=defaultdict(int)
+for p in pots:
+    for a,r in p.items():
+        ts=sorted(r); fin=r[ts[-1]]; n+=1
+        E=next(t for t in ts if abs(r[t][0]-fin[0])<0.005 and abs(r[t][2]-fin[2])<0.005)
+        if abs(r[E][1]-fin[1])<0.015: eq+=1
+        else: gaps[round(fin[1]-r[E][1])]+=1
+print('pieces %d | drawn on E at the last drawn height: %d | not so, by mm (last - on E): %s'%(n,eq,dict(sorted(gaps.items()))))
