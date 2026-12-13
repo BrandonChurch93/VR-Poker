@@ -1,0 +1,12 @@
+tsc exit 0, 5 s of 120, lines 0
+scene.sal.laugh-stop-headstep exit 0, 12 s of 240, root low 2095: Tests  4 passed (4)
+men.laughover exit 0, 11 s of 240, root low 2094: Tests  9 passed (9)
+men.laughstop-headstep exit 0, 7 s of 240, root low 2094: Tests  1 passed (1)
+faces.sal-laugh-pitch-ease exit 0, 21 s of 240, root low 2094: Tests  2 passed (2)
+men.rowact exit 0, 5 s of 240, root low 2094: Tests  2 passed (2)
+men.actlaugh exit 0, 71 s of 240, root low 2094: Tests  2 passed (2)
+men.laughsaid exit 0, 69 s of 240, root low 2094: Tests  12 passed (12)
+men.breathrow exit 0, 8 s of 240, root low 2094: Tests  1 passed (1)
+scene.sal.joined exit 0, 22 s of 240, root low 2094: Tests  14 passed (14)
+scene.sal.head-slice exit 0, 58 s of 240, root low 2094: Tests  25 passed (25)
+men.laughbuild exit 0, 139 s of 240, root low 2094: Tests  30 passed (30)

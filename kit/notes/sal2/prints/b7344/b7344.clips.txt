@@ -1,0 +1,9 @@
+K7344 rough sal.action.laugh.1: trunk (spine_1 x spine_2 x chest, STEP) key steps: 0 2 3 4 6 7 9 10 12 13 15 16 18 19 21 22 23 25 26 32 33 34 35 42
+K7344 rough sal.action.laugh.1: turn into each key after the first, deg: 16.5 7.3 1.8 3.2 0.2 3.2 0.2 3.2 0.2 3.2 0.2 3.2 0.2 11.2 4.9 1.2 10.8 0.8 3.3 2.0 1.1 0.5 0.0
+K7344 rough sal.action.laugh.1: keys of 10 deg or over (step, deg): [(2, 16.5), (21, 11.2), (25, 10.8)]; on step 7: 0.2; on step 11: no key
+K7344 rough sal.action.laugh.2: trunk (spine_1 x spine_2 x chest, STEP) key steps: 0 2 3 4 6 7 9 10 12 13 15 16 17 19 20 23 24 26 27 30 31 33 34 38 39 40 41 48
+K7344 rough sal.action.laugh.2: turn into each key after the first, deg: 3.2 1.4 0.3 13.5 1.0 13.5 1.0 13.5 1.0 13.7 6.0 1.5 10.8 0.8 10.8 0.8 10.8 0.8 4.6 0.3 13.5 1.0 8.0 4.8 2.7 1.1 0.0
+K7344 rough sal.action.laugh.2: keys of 10 deg or over (step, deg): [(6, 13.5), (9, 13.5), (12, 13.5), (15, 13.7), (19, 10.8), (23, 10.8), (26, 10.8), (33, 13.5)]; on step 7: 1.0; on step 11: no key
+K7344 rough sal.action.laugh.3: trunk (spine_1 x spine_2 x chest, STEP) key steps: 0 2 3 4 7 8 11 12 15 16 19 20 22 23 28 29 30 31 38
+K7344 rough sal.action.laugh.3: turn into each key after the first, deg: 14.2 6.3 1.5 11.9 0.9 11.9 0.9 11.9 0.9 6.9 0.5 3.2 0.2 10.6 6.3 3.6 1.5 0.0
+K7344 rough sal.action.laugh.3: keys of 10 deg or over (step, deg): [(2, 14.2), (7, 11.9), (11, 11.9), (15, 11.9), (28, 10.6)]; on step 7: 11.9; on step 11: 11.9

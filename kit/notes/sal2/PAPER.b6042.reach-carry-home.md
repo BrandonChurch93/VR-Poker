@@ -7400,6 +7400,61 @@ AS THEY STAND: ed2cf91d and a6f3a7a2 scratch, on their branches, named to no one
 closed as not offered); the pins and bars scratch, in no file of record, not reworded; laughs.ts and laughover.ts
 untouched; no bar, limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343.
 
+## 107. B7344: way A, the type check and the 11 files (ONE start, 432 s, nothing red); the step on 18920 by file; a strip's forecast (7:15 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) The forecast's paper said "4 comment lines out, 6 in"; git counts the commit 3 out, 5 in (one line stands in both).
+(b) GUARD, my paper stands against B7344 (4): the second pin's print line is in no commit of a tree; the scratch test
+    file is in no tree. The line is back in the scratch file, pushed as a print (prints/b7344/); that file NOT RUN here.
+(c) NOT RUN on 164a8e49: the files of my rule (tests/scene.sal.*, tests/world.sal.*) but the three scene.sal files
+    among the 11; the other 90 files; the build. NOT RUN by me on 0743e0b4: any of the 11.
+
+THE COMMIT: 164a8e49a35af08792d499d19342ddb789588874 over ed2cf91d on agent/sal2-laugh-ease-a-trial: one file,
+src/scenes/sal/built/man.ts, the block's comment alone (no line of code: diff of the two files, lines not comments: 0).
+Scratch: named to no one, not offered, not laid. Forecast pushed first: 87f06c52cb96073a2cf2ff49c445554fa85d1300.
+
+THE START (MEASURED: bash /dev/shm/b7344/run7.sh), 7:07:15 to 7:14:27 PM, 432 s of 585, one process at a time:
+npx tsc --noEmit: exit 0, 5 s, 0 lines.
+Each: FACES dirs set, npx vitest run tests/<file>.test.ts --project unit:
+  scene.sal.laugh-stop-headstep exit 0, 12 s, 4 passed     men.laughover exit 0, 11 s, 9 passed
+  men.laughstop-headstep exit 0, 7 s, 1 passed             faces.sal-laugh-pitch-ease exit 0, 21 s, 2 passed
+  men.rowact exit 0, 5 s, 2 passed                         men.actlaugh exit 0, 71 s, 2 passed
+  men.laughsaid exit 0, 69 s, 12 passed                    men.breathrow exit 0, 8 s, 1 passed
+  scene.sal.joined exit 0, 22 s, 14 passed                 scene.sal.head-slice exit 0, 58 s, 25 passed
+  men.laughbuild exit 0, 139 s, 30 passed
+11 files exit 0, 102 tests passed, 0 failed. Root 2,108 MB before, least 2,094, 2,108 after; memory's least 5,291 MB.
+Tree back on ff16c96a, status 0. Print: kit/notes/sal2/prints/b7344/b7344.w.txt.
+FORECAST BESIDE READING: W1 tsc exit 0: exit 0. HELD. W2 no row red, counts 4 9 1 2 2 2 12 1 14 25 30: so. HELD.
+W3 400 to 470 s: 432. HELD. W4 root's least 2,085 or over: 2,094. HELD; memory's 3,000 or over: 5,291. HELD.
+
+THE STEP ON 18920, BY FILE (B7344 (5); the read was said in the forecast before it was made; MEASURED: python of
+public/assets/men/sal-body.rough.glb, print prints/b7344/b7344.clips.txt). The trunk's keys (spine_1 x spine_2 x chest):
+  laugh.1: keys of 10 deg or over on steps 2 (16.5), 21 (11.2), 25 (10.8); step 7: 0.2 deg; step 11: no key.
+  laugh.2: on steps 6, 9, 12 (13.5 each), 15 (13.7), 19, 23, 26 (10.8 each), 33 (13.5); step 7: 1.0; step 11: no key.
+  laugh.3: on steps 2 (14.2), 7, 11, 15 (11.9 each), 28 (10.6).
+The laugh cut at 18924 began on 18876: ticks 18904 and 18920 are its drawn steps 7 and 11, and the chest reads 10.40
+and 11.95 deg there (section 106). Only laugh.3 has a large key on both. So the step on 18920 (head 13.11 deg) IS OF
+THE SAME CLIP, sal.action.laugh.3: by the keys of the three clips and my print. The clip's NAME on that tick was not
+printed on the night: that part is RECKONED, not read.
+So on night.later 9 the largest step of the head this clip makes with no cut on the step is 13.11 deg (tick 18920, the
+laugh as his own action, pitch +5.14 of it), over the 11.9 of 92424.
+
+A STRIP'S FORECAST, BY PAPER, NOT STARTED (B7344 (5)): the cut at 92380 from the seat, the eleven drawn steps 92388 to
+92428, as it stood above and way A below, rough and film: four pages, one at a time.
+- rough, two pages: 160 to 200 s (MEASURED in B7312: 122 and 119 s a page for 19 stills; a walk 11 s, a still 5.1 s;
+  11 stills a page here).
+- film, two pages: RECKONED 500 to 1,100 s, and that is the weak line: I have timed no film page of 11 stills. My film
+  pages of today: 249 s for one still, 193 s for two (short walks); two film pages of Dec 11 were killed at 600 and
+  900 s. A film still's own seconds at 1280x960: UNKNOWN.
+- whole: 660 to 1,300 s. Root's least not under 2,080 MB (a page start took 7 MB); memory's least not under 3,000 MB
+  (rough page 4,881 MEASURED, a film page 3,760 MEASURED).
+- A lesser way, my view: rough both ways first (160 to 200 s), then ONE film page of way A alone with one still timed
+  before the rest are asked.
+
+AS THEY STAND: 164a8e49 is the top of the way A trial (ed2cf91d under it); a6f3a7a2 closed as not offered; all scratch,
+named to no one, not offered, not laid; pins and bars scratch, not reworded; laughs.ts and laughover.ts untouched; no
+bar, limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7735,3 +7790,5 @@ ADDED with section 104 (B7326): two scratch rows, both titled pin, read in ONE s
 ADDED with section 105 (B7338): a6f3a7a2 is CLOSED AS NOT OFFERED by the lead (the moving laugh does not come back whole after two of the three cuts); it stays on its branch. By file the 15.11 deg is the laugh's share going 0.3416 to 1.0000 in one step (the cut came 4 steps into the laugh's 9-step going-in). Way A (my view, on paper, not built): the size after a cut follows the going-in an uncut laugh would have had.
 
 ADDED with section 106 (B7343): way A is made on scratch (ed2cf91d, agent/sal2-laugh-ease-a-trial, one file, not offered) and read once, 28 s: at 92380 the size goes 0.5000 to 1.0000 in six steps, the pitch step on the cut is -7.22 deg, head 8.14, chest 2.49; the idle cuts at 18924 and 19784 are laid as they stood. tsc and the 11 files NOT RUN on it.
+
+ADDED with section 107 (B7344): on way A's top 164a8e49 (the comment set right over ed2cf91d; scratch, not offered) tsc exits 0 and the 11 files exit 0 with 102 tests passed, 432 s. Found, not mended: the laugh clip's uncut step on tick 18920 turns the head 13.11 deg in one drawn step (sal.action.laugh.3 by its keys).
