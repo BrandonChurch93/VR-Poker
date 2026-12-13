@@ -7525,6 +7525,46 @@ the pins and way A's three bars scratch, not reworded; B1 NOT MET by its letter 
 nights 3 and 7 alone; row E MET by print on rough and no more than that; the clip's 13.11 deg step found, not mended.
 Film not drawn. Nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361.
 
+## 109. B7370: ONE strip of the cut's own step, ticks 92376, 92380, 92384, by python from the kept stills (3 s; no page, no still) (7:29 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) None against the forecast 475716e4: T1 to T5 HELD.
+(b) The cigar's tip leaves the head box at the right in all six head cells (the box is the lead's, 550,234 to 740,424).
+(c) The strip is three stills a row, 4 ticks apart; it is not the motion. How the cut reads at the seat: UNKNOWN.
+
+THE READ (MEASURED: timeout 120 python3 /dev/shm/b7361/strip3.py; the forecast 475716e4 pushed first)
+Exit 0, 3 s by the clock (2.6 s by its own print), of 120. Six stills read, all kept from B7361's ONE start
+(/dev/shm/b7361/D/stood and D/wayA, t92376, t92380, t92384), nothing else. Root 2,103 MB before and after; memory
+6,548 before, 6,553 after. No page, no still, no start.
+
+FORECAST AGAINST READING
+T1 1 to 8 s: 3 s. HELD.
+T2 1872 x 1966 px, 3 columns, 4 rows as ruled: HELD.
+T3 px differing between the rows: 92376 0; 92380 69,420; 92384 67,247. HELD. (In the head box: 0; 25,594; 24,739.)
+T4 the eye: HELD, below.
+T5 root and memory within 10 MB: HELD.
+
+THE STRIP: kit/notes/sal2/strips/strip.b7370.rough.92376-92384.stood-over-wayA.png, 1872 x 1966 px, sha256
+cf5f0db0501744d1... Columns 92376, 92380, 92384, the tick above each. Rows 1 and 2: as it stood, way A, drawn size,
+the box 440,230 to 880,600. Rows 3 and 4: the same two, the head box 550,234 to 740,424 at three times, nearest px.
+Names in the margins; nothing written into a cell. For the lead, to no reader.
+
+BESIDE IT (MEASURED in section 108, from the same pages' rows.json): the head bone's step 92376 to 92380: as it stood
+12.91 deg (6.8 px at drawn size), way A 4.76 deg (1.5 px); 92380 to 92384: 0.83 and 3.44 deg. Between the rows: 9.48 deg
+(5 px) on 92380, 6.48 deg (3 px) on 92384.
+
+MY EYE ON IT (no word of how it looks)
+92376: the two rows are the same picture (0 px): the head near upright, the face to the seat, the eyes open.
+92380: above, the head has gone over toward the picture's right in the one step: the crown stands to the right, the
+ear sits about half way up the left edge, the jaw's left side shows and the eyes are near shut. Below, the head has
+gone part of that way: the crown a little right of where it was on 92376, the ear nearer where it was. At drawn size
+I see the upper head move between columns 1 and 2 and the lower one move less.
+92384: above, near the same picture as its 92380. Below, a little further over than its 92380 and not yet where the
+upper one is.
+
+AS THEY STAND: unchanged from section 108. 164a8e49 scratch, named to no one, not offered, not laid; nothing called MET.
+The miss of the steps (the first strip beginning at 92388) is the lead's by B7370 (2), STATED.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7864,3 +7904,5 @@ ADDED with section 106 (B7343): way A is made on scratch (ed2cf91d, agent/sal2-l
 ADDED with section 107 (B7344): on way A's top 164a8e49 (the comment set right over ed2cf91d; scratch, not offered) tsc exits 0 and the 11 files exit 0 with 102 tests passed, 432 s. Found, not mended: the laugh clip's uncut step on tick 18920 turns the head 13.11 deg in one drawn step (sal.action.laugh.3 by its keys).
 
 ADDED with section 108 (B7361): the two rough pages of 92380, as it stood and way A (164a8e49, scratch, not offered), ONE start, 198 s, exits 0 0. Head BONE turn on the cut 12.91 deg as it stood, 4.76 deg way A (the bone, not body.mount). The pages differ on 92380 to 92396 and by 0 px from 92400. One strip, 92388 to 92428, for the lead alone; how the cut reads at the seat in motion stays UNKNOWN. Nothing called MET.
+
+ADDED with section 109 (B7370): a second strip, ticks 92376, 92380, 92384, by python from the kept stills of the same start (3 s; no page). On 92376 the rows are the same picture; on 92380 and 92384 they differ (69,420 and 67,247 px; head bone 9.48 and 6.48 deg between the rows). For the lead alone. Nothing called MET.

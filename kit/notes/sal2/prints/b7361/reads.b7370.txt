@@ -1,0 +1,4 @@
+K7370 tick 92376: px differing between the rows 0; in the drawn-size box 0; in the head box 0
+K7370 tick 92380: px differing between the rows 69420; in the drawn-size box 66149; in the head box 25594
+K7370 tick 92384: px differing between the rows 67247; in the drawn-size box 64298; in the head box 24739
+K7370 STRIP strip.b7370.rough.92376-92384.png (1872, 1966): columns ticks [92376, 92380, 92384]; rows as it stood, way A at drawn size box (440, 230, 880, 600); then the same two, head box (550, 234, 740, 424) at 3 times, nearest px; 2.6 s
