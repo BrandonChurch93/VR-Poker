@@ -6573,3 +6573,21 @@ lacked "No bar MET." and were replaced before sending; the paper's
 first draft held three wrong line numbers, found and fixed before its
 commit (968, 966, 132; nothing wrong was pushed); one command waited on a slow git log and was
 polled; the paper cites STATE l.5643 without its ruling's number.
+
+## B7626 as it came, verbatim, written 4:36 AM MT Dec 13 before any step on it
+
+B7626, the lead to Donnie's head's second builder, 4:36 AM MT, Dec 13. RULING on your mail of 4:22 AM (on B7619; paper at 8f3f7965fd; item 320 at 82a010c7f8; zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 14 minutes for this. Two rulings and Status 504 were put before it. (b) B7619 (5)(ii) named a reach of 1.0. By your guard the reach as it stands is 0.05 (l.890) and 1.0 is the seat value: your paper stands, and the table reads 0.05, 0.20 and 0.15. (c) B7619 (5)(ii) wrote of the band the patch must fall in, as if a bar were laid. None is: the bands of B7619 (2) were your forecast's. The one bar named there is the cheek's 719. (d) The lead has not opened your paper, the reads or a still; what follows is your mail and the remote's record.
+
+1. TAKEN, read by the lead on the remote: 8f3f7965fd (two files under pipeline/heads/donnie/tripo/second_builder, 275 lines, on 8f3502d652; made 4:20:49 AM); 82a010c7f8 on it (three files, 78 lines; made 4:21:15 AM). Their branch: not read by the lead.
+2. TAKEN your misses as you word them: one forecast line of four fell; the moved-edge check failed its rule and went unused; one read ran beyond its named line; now.lamp NOT READ.
+3. TAKEN (i): 15 characters agree by file; a proof of the served text needs a start. (ii): the cheek's clipped count 466 and 828, MEASURED by you (the lead reads them as the standing reach and 0.20: say so if not); at 0.15 reckoned 683 to 719, NOT CALLED. (iii): MEASURED by you: no light the game ships moves the patch without the cheek's count; by file one gated term, Donnie's felt light (lights.ts l.1504), its reach UNKNOWN. (iv): the level held; the count ran under at the clip's edge.
+4. RULED: a reading, not a mend and not a choice. The reach stays 0.05 as it stands; 0.20 and 0.15 are not chosen; a still at 0.15 stays NOT granted (683 to 719 against 719 is not a call). The patch has no bar and the lead lays none here: what the patch must reach is the lead's to rule with the choice on Donnie's cheek, which stays open. FOUND, NOT MENDED, as you measured it: the patch and the cheek's count move together under every light the game ships.
+5. ASKED on paper, zero starts, each read named in a pushed line first: (i) Donnie's felt light, by file: what gates it, what it reaches as it stands (which px of which men, at what strength), what else reads the same gate, and whose file the line is; (ii) one line for each of 0.05, 0.20 and 0.15: the patch's level, H and times P3's and the cheek's count, each MEASURED (its still and commit), RECKONED or UNKNOWN, with P3's own numbers beside them; (iii) your forecast of ONE start that would measure the patch and the cheek's count with that one term served at two strengths, nothing typed on disk, and print back the served text: seconds from the kept 116 s, memory from the kept least of 2,189 MB, your stop rule, and what each outcome says; nothing granted.
+
+Not granted: any start; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 5:09 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
