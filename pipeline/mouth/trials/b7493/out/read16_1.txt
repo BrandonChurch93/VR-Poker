@@ -1,0 +1,37 @@
+the px: 34 of no part of 1 to 5 on rough (b7390's map), rows 547 to 553, columns 544 to 549; all 66 px of columns 544 to 549, rows 543 to 553
+b7430 the control: sha256 9da0ca59754e210a; 1080 by 1080
+      the 34 px: R G B [106.3, 34.5, 26.1], Lum 49.2 (least 41.4, most 95.7), under Lum 32: 0 of 34
+      all 66 px: R G B [102.5, 31.2, 23.8], Lum 45.9 (least 40.5, most 95.7), under Lum 32: 0 of 66
+1 the multiply as it stands: sha256 9da0ca59754e210a; 1080 by 1080
+      the 34 px: R G B [106.3, 34.5, 26.1], Lum 49.2 (least 41.4, most 95.7), under Lum 32: 0 of 34
+      all 66 px: R G B [102.5, 31.2, 23.8], Lum 45.9 (least 40.5, most 95.7), under Lum 32: 0 of 66
+2 the multiply's number made 1.0: sha256 601df50bf95b9fff; 1080 by 1080
+      the 34 px: R G B [254.7, 163.3, 135.1], Lum 180.7 (least 175.1, most 184.4), under Lum 32: 0 of 34
+      all 66 px: R G B [254.9, 160.8, 133.3], Lum 178.8 (least 174.4, most 186.7), under Lum 32: 0 of 66
+3 as it stands again: sha256 9da0ca59754e210a; 1080 by 1080
+      the 34 px: R G B [106.3, 34.5, 26.1], Lum 49.2 (least 41.4, most 95.7), under Lum 32: 0 of 34
+      all 66 px: R G B [102.5, 31.2, 23.8], Lum 45.9 (least 40.5, most 95.7), under Lum 32: 0 of 66
+==== STILL 2 AGAINST STILL 1
+px that differ: 791 of 1166400 in the whole still; 783 of 2075 in the box (rows 529 to 553, columns 497 to 579); 34 of the 34; 66 of the 66
+the px that differ stand in rows 518 to 554, columns 497 to 579; of them lighter on still 2 (by Lum): 791, darker: 0
+the 34 px, Lum, still 2 over still 1: 3.675; R G B still 2 over still 1: [2.397, 4.729, 5.173]
+      row 543:  41.7>176.0    41.7>176.7    41.7>176.7    41.7>176.7    41.7>176.7    41.7>176.7 
+      row 544:  42.4>176.7    42.4>176.7    42.4>176.7    42.4>176.7    41.7>176.0    41.7>176.0 
+      row 545:  42.4>176.7    41.7>176.0    41.7>176.0    41.7>176.0    41.7>176.0    41.7>175.9 
+      row 546:  41.7>176.0    41.4>175.9    41.4>175.2    41.4>175.2    41.4>175.2    41.2>174.4 
+      row 547:  41.4>175.1    41.4>175.1    41.2>174.4    40.5>174.4    40.5>174.4    41.4>175.1*
+      row 548:  42.4>176.7*   42.4>176.7*   42.4>176.0*   42.4>176.7*   42.4>176.7*   42.6>177.4*
+      row 549:  43.6>179.0*   43.6>179.0*   43.6>178.2*   43.6>179.0*   43.8>179.0*   43.8>179.0*
+      row 550:  44.8>180.5*   44.8>180.5*   44.8>180.5*   45.0>181.3*   45.7>181.3*   45.7>181.3*
+      row 551:  45.9>182.8*   45.9>182.8*   46.7>182.8*   46.9>182.8*   46.9>182.8*   46.7>182.8*
+      row 552:  47.2>184.4*   47.9>184.4*   47.9>184.4*   47.9>184.4*   47.9>184.4*   47.9>184.4*
+      row 553:  89.9>181.5*   95.7>183.1*   92.0>182.3*   49.3>186.7    49.1>186.7    48.8>185.9 
+      (Lum on still 1 > Lum on still 2, columns 544 to 549; * one of the 34)
+==== THE ROWS OF THE FORECAST
+(N0) HELD | forecast: still 1 has the bytes 9da0ca59754e210a | came: 9da0ca59754e210a; b7430's control on disk: 9da0ca59754e210a
+(N1) HELD | forecast: still 3 has still 1's bytes | came: 9da0ca59754e210a
+(N2) HELD | forecast: the 34 px on still 1: Lum 49.2 (48.7 to 49.7); under Lum 32: 0 of 34 | came: Lum 49.2; under Lum 32: 0 of 34
+(N3) HELD | forecast: the 34 px on still 2: Lum 140 (80 to 220) | came: Lum 180.7; under Lum 32: 0 of 34; the same as still 1 within 1.0: False
+(N5) HELD | forecast: px that differ between still 1 and still 2: 500 (80 to 5,000) in the whole still; of the 34: 34 (30 to 34) | came: 791 in the whole still; 34 of the 34
+(N4), (N6), (N7) stand in the page's print and the chain's, not here.
+seconds 0.4
