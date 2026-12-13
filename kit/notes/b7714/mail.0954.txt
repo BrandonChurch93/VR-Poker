@@ -1,0 +1,22 @@
+DISK 1,892 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@ MT. RED NOT FORECAST, mailed first.
+ASKED (B7714 4): the ONE start of H on scratch, 4 files, bound 300 s.
+FOUND: exit 1; 44 of 45 tests not red; 1 red row, in tests/table.slideback.test.ts, with TWO red lines: l.449 forecast, l.118 NOT forecast.
+PAPER: agent/blender-table-trial-payhold0743 0acffb436a37a5bca3ac88aeb7ef657dc3b87276: kit/notes/b7714/t.13599457.4files.out.txt, t.lows.txt, run.sh.txt; forecast pushed before the start at b0e0e3d4fe965b9ae8008613c0889b571170cd33.
+TREE: agent/blender-table-trial-h0950 135994577fd929f61d2dcb374ff86ceed16774d0, one commit on 07307998, things.ts alone (28 lines in, 3 out), pushed before the start.
+
+THE START, MEASURED: ONE start, ONE vitest, one worker; START 9:52:45 AM, END 9:53:51 AM; 66.1175 s; no retry; pgrep 0 before, 0 after; tree clean after. Lows in 65 reads: memory 6,837 MB, / 1,879 MB; 5 lines of "vitest" at the most by the loop's pgrep (forecast 5).
+RED 1, forecast: slideback l.449, "the pile's tops over the felt, mm": asks [6, 12, 12, 18], got [6, 12, 18, 24] (my forecast named these four numbers).
+RED 2, NOT forecast: slideback l.118 (the file's afterEach), "pairs at rest with their outlines in one another at their own height (B1461, 2)": asks [], got ["stack.Donnie.14 in card.11 by 25.71 mm"]. It is printed after the same row, which threw at l.449, so the row's lines after l.449 did not run. Whether l.118 is red when l.449 holds: UNKNOWN. No cause named beyond that.
+NOT RED: table.potfree 8 of 8; table.cards 16 of 16; table.dynamics 9 of 9; slideback 11 of 12.
+SECONDS by file: table.dynamics 36.662; table.cards 21.472; table.slideback 2.611; table.potfree 0.478.
+The file's own print at l.121: 0 of the pot's own stacks counted apart as pairs in one another.
+FORECAST: F1, F2, F4, F5, F6, F7 held; F3 fell by one line (l.118).
+
+SLIPS: my page named pileUnderAt's line l.669; on the file it is l.668; the twin's line is l.603. The test of the outlines takes the lander in the turn it has at each asking, not the turn it will lie in (at layAt it is the end's). Not type-checked: no tsc run.
+GUARD: nothing in B7714 differs from my paper but the line number above, which was my own.
+l.449 and l.118 stay as written. No test of record changed. The scratch tree stands for the second table on your word; I do not move it.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees now (H added); none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat BEATLINE. 5. No test of record changed, no build, no second start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 0acffb43, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+Next: B7714 6 (the lines A would take in money.ts, and its red rows), on paper, mailed by 10:22 AM.
