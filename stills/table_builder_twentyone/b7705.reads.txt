@@ -53,3 +53,32 @@ number before I read the count).
  pair of 67,913: its lying stack rises on 68,119). Written here
  before any further read.
  Still to make of round 1: d's 1987 output, e and f.
+
+ROUND 1 MADE whole by 9:39:06 AM MT.
+ d. the 1987 output (194 lines): its head lines, its pairs whole,
+    and its (i) and (ii) lines counted by their ends (sort, uniq)
+    and not read one by one. N1 FELL on the 1987 night in C1: the
+    book's count is the row's on 389 of 390 land rows (2 stacks
+    landed again while still in my book: my rule of taking out
+    missed them); C2, V2 and H hold on 390 of 390. N2 STOOD on
+    1987 (1,345 of 1,345, twice). 1987: a clear turn for 80 of
+    80; a free place that clears for 80 of 80; 29 pairs.
+ e. PILE_TALLY is named in letgo.ts (l.49, 118, 472 to 477, 485,
+    486, 488 to 491), things.ts (l.396, 407, 430, 527, 528, 541,
+    542, 560, 561, 581, 583, 586, 608, 630, 631, 1496, 1497) and
+    tests/table.letgo.test.ts (l.32, 372, 375, 766, 782, 783,
+    833, 845, 847); nowhere else under src, tests or scripts. My
+    search for the words holds and turns was too wide (cut at 60
+    lines, none of them in those files): made again below.
+ f. names: tools/still.mjs, tools/lobby-still.mjs (home tree);
+    /home/user/tools and /home/user/stills (folders); /tmp
+    flatdraw.sh, flatdraw2.sh.
+
+ROUND 2 NAMED at 9:39:42 AM MT, nothing of it made yet. No start.
+ a. git grep -n -o -w for holds and turns over 07307998 in the
+    three files of e. alone: name and line alone.
+ b. the names alone in /home/user/tools and /home/user/stills
+    (KEY left out; 40 lines each at most), and wc -l of
+    tools/still.mjs in the home tree.
+ c. the paper b7705.paper.txt is written of my raw outputs; no
+    new reading.
