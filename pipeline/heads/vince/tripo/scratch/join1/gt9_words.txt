@@ -1,0 +1,54 @@
+gt9_words.txt -- the words, the forecast and the bound of the ONE film start ruled by the lead's B7351 (3) (on my Report 455). Written
+after 7:07 PM MT, Dec 12 (clock read 7:07:50 PM), before any tool of it exists. No line of the lights' file or of config/look.json
+changes; l.60 stays 0.55. The film file, 9,989,532 B (spare 10,468 B), is not served and not touched. Nothing placed, named, offered or laid.
+
+THE START. ONE film start, four runs one after another, on the export /tmp/vh/tip, preset hand.before-draw, 1280 by 720, film tier, the
+page's own head files (no --head), each run one man laid at rest by the drawer (--man <him> --faces rest: idle, no line; tick 1260):
+ run 1  Sal at rest, all lights as they stand; the flag names world.light.man-top-sal at 0.55 (the number it holds: his control).
+ run 2  Sal at rest, ONLY world.light.man-top-sal at 0.35.
+ run 3  Donnie at rest, all lights as they stand; the flag names world.light.man-top-donnie at 0.55 (his control).
+ run 4  Donnie at rest, ONLY world.light.man-top-donnie at 0.35.
+Two stills a run from the seat's eye 0,1.25,0.898, in this order: "head", then "seat":
+ Sal:    head = aim 0,1.285,-0.87, angle 20;   seat = aim 0,1.20,-0.859 (the drawer's own table's mouth of Sal), angle 70.
+ Donnie: head = aim 0.87,1.315,0, angle 26;    seat = aim 0.859,1.23,0 (the drawer's own table's mouth of Donnie), angle 70.
+ The head views' aims and angles are SUMS of mine; their framing is UNKNOWN until drawn; the count says how many of the head's points
+ fall outside the picture.
+SAID NOW: with no --head the page draws Vince with the export's own head file (sha256 e46e8164da9b7d0c84b49f6339745e83a42c04f4cdb58d4033e2e944fccdfba9),
+not the placed one; no measure of this start reads Vince's head.
+THE SETTING, as in strength_draw.mjs: in the running page alone, after it is ready and stepped, before any still: the ONE named
+light's shadow strength is set to the flag's number where it is not that number already. READ BACK after each still: every light that
+casts (shade.jsonl), the named light's number (a run whose named light does not read the flag's number ends in an error), and the
+action and line of all three men from the page's state.
+THE HEAD'S NODE, by the man's own head file and not guessed (read by me from the JSON of each file in the export's public/assets/men):
+ Donnie: the node named donnie_head (his file's one scene node; children eyeball_L, eyeball_R, hair, head, teeth_upper, teeth_lower).
+ Sal: his file names no sal_head; its scene nodes are "head" and "world"; "head" holds the mesh and the children cigar, eyeball_L,
+ eyeball_R, mouth. So Sal's head's node is asked as: the object named head that has a child named cigar.
+ The drawer takes the node as a word (--headNode donnie_head, --headNode head/cigar). If the page's scene does not hold EXACTLY ONE
+ such object at a still, the run ends in an error, the start ends there, and I mail; no other node is tried.
+
+THE MEASURE (B7351 (4)), named before the start and new for these men; from each still, the man's two runs side by side:
+ on the px of the man's own head (the px where a mesh under his head's node is the nearest of those meshes, by the page's own
+ triangles and points read after the still): the px that differ from his control and the greatest difference of a channel; the px
+ under luma 32 in each run; the mean of luma in each run. The same outside his head.
+ What the map does not know: a thing of the room that stands before his head; such px count as his head.
+ My opening count and my marked box are NOT read here (they are Vince's). No limit is set; nothing is called MET, a fault or a cure.
+THE SHEET (B7351 (6)): one PNG of the eight stills at drawn size, each cell named, for the lead's eye; no proof; to no reader.
+
+FORECAST, written before any tool of this start exists:
+ S1 each run 145 s or less (forecast 116 s a run, 464 s the start); four runs exit 0; eight stills.
+ S2 read back in every still: the named light the flag's number, the other two top lights 0.55, the lamp 1.
+ S3 the laid man reads idle with no line in both his runs; the other two men read the same in his two runs.
+ S4 the map of the man's head px for px the same in his two runs, in both views.
+ S5 on his head, at 0.35 against his control: more than 0 px differ in each man's seat still (0 would be NOT READ: the number did
+    not reach the picture); the greatest difference 40 or less; the mean of luma on his head not lower than in his control and not
+    more than 3.0 over it.
+ S6 memory's low 3,000 MB or more; root not more than 20 MB under.
+ The head views' framing and the px under luma 32: NOT forecast.
+
+BOUND (B7351 (3)). Each run stopped from outside at 145 s; the start never over 580 s: a run is given 145 s or what is left of the
+580 s, whichever is less. If a run is stopped or ends in an error, the start ends there and I mail; no second start. No start with
+root or memory under 1,640 MB; a run is ended under 1,600 MB of either. A forecast line that falls is said first in the mail, as
+numbers, with no mend.
+ORDER. This file; then the drawer (men_draw.mjs: strength_draw.mjs with the flags --topShade <man>=<number> and --headNode <word>),
+the wrapper (gt9_draw.sh) and the count tool (gt9_px.py, which also lays the sheet), each pushed before the start; the start alone;
+prints pushed; one end mail, misses first.
