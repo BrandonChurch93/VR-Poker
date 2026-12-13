@@ -6550,3 +6550,26 @@ cheek's clipped px. No forecast is made; the numbers are said as read.
 ## B7619 5: the paper as it went, 4:21 AM MT Dec 13 (B7619; item 320)
 
 Paper B7619_5_ONE_SHORT_PAPER.md at 8f3f7965f; reads b7619_one_read.reads.json, b7619b_one_read.reads.json, b7619c_one_read.reads.json; tools b7619.driver.py, b7619b.driver.py. Zero starts. No start and no read stands granted now.
+
+## End of turn, 4:22 AM MT Dec 13 (B7619 answered; mail delivered)
+
+By pgrep 0 run. Root free 2116 MB; memory available 5055 MB; /dev/shm used
+2117 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start and NO read stands granted. Zero starts were made on B7619.
+Paper B7619_5_ONE_SHORT_PAPER.md at 8f3f7965f; item 320 at 82a010c7f;
+mail words at d3e81d56c (149). Three reads' records:
+b7619_one_read, b7619b_one_read, b7619c_one_read (.reads.json).
+What stands read: the CHEEK's level at 0.20 was reckoned right (0.998)
+and its count ran under at the clip's edge; 0.15 is NOT CALLED (683 to
+719); by kept stills no shipped light moves the patch without moving
+the cheek's count; by file the head's felt light (lights.ts 1504;
+Donnie's row 157 to 169) is the one term gated against lit px, its
+reach on the patch UNKNOWN. Nothing is chosen, offered or laid.
+Misses not in the mail (they are in the paper): the 45 and 46 lines of
+the reads file; the patch fell low where his top does not reach.
+Misses in no paper: the mail's first draft failed the gate twice (157,
+151), a sixth time; the first words committed (147, at 22d572cbf)
+lacked "No bar MET." and were replaced before sending; the paper's
+first push held three wrong line numbers found and fixed before the
+commit (968, 966, 132); one command waited on a slow git log and was
+polled; the paper cites STATE l.5643 without its ruling's number.
