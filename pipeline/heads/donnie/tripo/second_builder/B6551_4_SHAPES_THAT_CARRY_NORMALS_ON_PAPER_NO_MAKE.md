@@ -18415,3 +18415,35 @@ through that tone is NOT KNOWN). Drawn A beside it: PATCH
 0.1353 (0.38 of P3's), CHEEK 0.5597 (1.41).
 Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7638 3, 4 and 6: the served text; the cause; F0 and F10 drawn, written 5:02 AM MT Dec 13: item 323
+Item 323 (B7638 3, 4 and 6): THE SERVED TEXT READ; THE CAUSE;
+F0 AND F10 DRAWN. Papers B7638_3_ONE_SHORT_PAPER.md at
+f7f76bce3 and B7638_6_ONE_SHORT_PAPER.md at 88d4abb92; records
+b7638_served_text.record.json, b7638_one_read.reads.json,
+b7638_one_start.F0.record.json,
+b7638_one_start.F10.record.json, b7638_one_start.watch.log,
+b7638_one_start.reads.json.
+MISSES, first: the cause was mine (the pattern was written
+from the file's print; the served text is the file reprinted:
+line ends inside the brackets, .91 and .14 with no leading 0);
+F10 clips 120 of the patch's 2,011 px (forecast 0: FELL) and
+3,849 of 19,720 fitted skin px (904 as shipped); F10's least
+memory 2,358 MB (forecast to 2,330: FELL); Vince's felt line
+was not kept by the page's print back (why NOT KNOWN).
+STEP ONE: Vite alone, no browser, one fetch, 2 s: 265,534
+characters, sha256 5140b92f, equal to the browser's answer.
+New pattern found exactly once (python and node).
+STEP TWO, the one start, SPENT: both exit 0, 227 s (225 to
+245: STOOD), found 1 and replaced in each; the page's shader
+reads 0.000 and 1.400 for Donnie. MEASURED: F0 PATCH level
+0.1270, H 3.7150, 2.07 times P3's, 0 clipped, CHEEK 466; F10
+PATCH 0.2050, 2.8960, 1.62 times, 120 clipped, CHEEK 509. A
+beside: 0.1353, 3.6954, 2.06, 0, 466.
+OUTCOME LINES: O1 FELL, O2 STOOD (the felt light is 6.1% of
+the patch), O3 did not happen, O4 FELL, O5 STOOD (the gate
+leaks at ten times: 43 more cheek px), O6 STOOD (plain adding:
+0.2100 against 0.2050).
+A reading, FOUND, NOT MENDED. Nothing is chosen, offered or
+laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

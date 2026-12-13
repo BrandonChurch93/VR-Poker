@@ -6793,3 +6793,7 @@ browser's answer had (if either differs, the fetch is not the text the
 browser gets, and it says so); under 15 s. The CAUSE is NOT KNOWN to me
 before the read; I forecast none. Then, with no process: my old pattern
 beside the served lines of Donnie's row, and a new pattern counted.
+
+## B7638 3 and 4: the read and the one start as they went, 5:02 AM MT Dec 13 (B7638; item 323)
+
+Papers B7638_3_ONE_SHORT_PAPER.md (f7f76bce3) and B7638_6_ONE_SHORT_PAPER.md (88d4abb92). The read and the one start are both SPENT; no start and no read stands granted now. F0: PATCH 0.1270, CHEEK 466. F10: PATCH 0.2050 (120 clipped), CHEEK 509.
