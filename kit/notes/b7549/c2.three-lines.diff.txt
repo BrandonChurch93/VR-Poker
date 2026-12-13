@@ -1,0 +1,23 @@
+diff --git a/src/scenes/table/money.ts b/src/scenes/table/money.ts
+index f9a06629f..766e73a1b 100644
+--- a/src/scenes/table/money.ts
++++ b/src/scenes/table/money.ts
+@@ -229,6 +229,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
+       return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
+     })
+     .slice(0, stacks);
++  const waiting = new Set(take.filter((t) => waitingTopUp(t) >= 0)); // SCRATCH TRIAL (B7549 7): asked before the laying, which leaves `where` "table" and `path` false.
+   // SCRATCH TRIAL (the lead's B7500 (5), Dec 12, 2026). Nothing is named by it and no bar reads it. A stack of the
+   // payment that is not out yet (made at his hand's place in the air, by a top up or by the line above, and still
+   // waiting there) is laid on his first pile before its way starts, the first to go on top, and stays his hand's
+@@ -238,9 +239,8 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
+     const spot = pileAt(seat, 0, k);
+     layAt(things, notOut[k], spot.at[0], spot.at[1], qLying(spot.yaw));
+   }
+-  for (const t of notOut) { t.where = "man"; t.data.path = true; }
+   take.forEach((t, n) => {
+-    const waits = waitingTopUp(t) >= 0;
++    const waits = waiting.has(t);
+     toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined);
+     if (waits) {
+       delete t.data.topUpN;

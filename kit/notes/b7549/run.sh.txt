@@ -1,0 +1,21 @@
+#!/bin/bash
+# /dev/shm/b7549/run.sh: B7549 7 (C2 typed, the probe with "call.0" 44). ONE start of ONE process: the print of the night seed 1987, ticks 38860 to 38980, Donnie, on the
+# scratch trial c3d3f898 with the one untracked probe tests/zz_holdread.test.ts (copied in, taken out after). Bound 82 s.
+# Up to five reads 60 s apart; no start under 1,640 MB on / (mine) or 5,000 MB of memory (B7549 7); a run alive is refused.
+cd /home/user/wt
+R=c3d3f898c1349a176f88651d7aa6dd4604c1ee09
+out=/dev/shm/b7549/c.out.txt; rm -f /dev/shm/b7549/c.done
+cp /dev/shm/b7549/zz_holdread.test.ts tests/zz_holdread.test.ts
+for i in 1 2 3 4 5; do free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo); echo "READ $i: / free $free MB, memory available $mem MB" >> /dev/shm/b7549/c.reads.txt; if [ "$free" -ge 1640 ] && [ "$mem" -ge 5000 ]; then break; fi; [ $i -lt 5 ] && sleep 60; done
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB" > $out
+echo "COMMAND ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts" >> $out
+if [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short)" != "?? tests/zz_holdread.test.ts" ]; then echo "NOT STARTED not c3d3f898 with the one probe" >> $out
+elif [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory after five reads" >> $out
+else
+  s=$(date +%s.%N)
+  ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts >> $out 2>&1; x=$?
+  echo "exit $x seconds $(echo "$(date +%s.%N) - $s" | bc | cut -c1-5); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) MB" >> $out
+fi
+rm -f tests/zz_holdread.test.ts
+echo "status $(git status --short | wc -l)" > /dev/shm/b7549/c.done
