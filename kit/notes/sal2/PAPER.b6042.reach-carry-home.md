@@ -7323,7 +7323,7 @@ F1. 92380: sizes 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 1.0000 ...; pitch ste
 F2. 18924, 19784: sizes and pitch as it stood (1.0000 0.7500 ...; 1.0000 0.9365 ...; 0.05, 0.06 deg), IF those laughs
     were 9 or more steps old when cut; else by the same curve.
 F3. Both pins of B7326 RED on it (0.50 on the cut; over 5.00): they pin the closed trial's curve and are not its rows.
-F4. tsc exit 0; the 11 files exit 0 (they pass on 0743e0b4 and on a6f3a7a2; way A lies between the two).
+F4. tsc exit 0; the 11 files exit 0 (they pass on a6f3a7a2, MEASURED in B7280's start; on 0743e0b4 NOT RUN by me. CORRECTED 6:56 PM: the first push of this section said they pass on both).
 F5. Root's low not under 2,085 MB; memory's low not under 3,000 MB.
 
 AS THEY STAND: a6f3a7a2 closed as not offered, on its branch; the two pins scratch, in no file of record; laughs.ts and
