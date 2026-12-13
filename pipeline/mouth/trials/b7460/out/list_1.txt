@@ -1,0 +1,11 @@
+list_b7460.sh; clock 10:52:47 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; other d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b; clone HEAD d3a519d4ece0ea66d0c7b7016f72f82fbd3cad6b
+==== NAMES UNDER public THAT DIFFER (status, name, pair's blob, pair's bytes, other's blob, other's bytes)
+M public/assets/men/vince-head.film.glb | pair 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532 | other ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532
+M public/assets/ui/portrait-sal.png | pair 21425bdb0ee3422085265f5e9cae4c9f3f05522d 388219 | other c8809ca0552e8359bbb9fe579b5066f38a77a011 387932
+M public/assets/ui/portrait-vince.png | pair 3dc7a703b5d78f6e294c9ea627880ca104352ab2 382941 | other 1c1d45f3188b0fc8f982ff73069dd8c32328a59a 382944
+M public/assets/ui/portraits.json | pair 1d9b133c44de9a4d1e37161d2202e2db00380cce 1750 | other d9d889ee5c324c4fbc82a670300c2edf5d5bb36d 1750
+count of names that differ: 4
+==== public ON EACH TREE (names, blobs in the clone, blobs not in the clone, bytes of those in the clone)
+0743e0b4e: names 3896, in clone 946, not in clone 2950, bytes 140516480 (134.0 MB)
+d3a519d4e: names 3896, in clone 946, not in clone 2950, bytes 140516196 (134.0 MB)
+==== THE PAIR'S public BY FIRST FOLDERS (names, bytes of blobs in the clone)
