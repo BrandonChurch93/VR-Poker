@@ -72,3 +72,10 @@ Part 4's colour closed by paper as not borne out; not MET. FOUND, NOT MENDED: fa
 part 5's point colour on Vince at C6.21 (LEAVE); the test's 2 red rows of 7; the sheet tool's lot. N2, N3, C6
 CLOSED unread, not met. Lower set parked. Sheet 20 to no reader; key unopened. Nothing called MET on scratch.
 Nothing named, placed, offered or laid. I wait on the lead's word.
+
+## Added at 10:12 PM MT (the lines above are left as they stand)
+
+- A fault of mine, said, not mended: the reader's print (out/read15_1.txt) went up in the same commit as this
+  paper (66cfc760b), not in one before it. It is as it came; the reader ran once.
+- Set right: for the lamp, lines 910 to 915 set bias, normal bias, focus, radius, near and far; no line of
+  those sets the lamp's shadow strength; the 1 is what the page holds.
