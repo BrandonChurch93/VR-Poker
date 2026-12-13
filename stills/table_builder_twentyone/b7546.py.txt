@@ -1,0 +1,97 @@
+# B7546 (6): by file, after the one start. The ticks files of the probe's second print, seed 2:
+# NEW = scratch 2496666c (cea4e0a2 + order C), OLD = cea4e0a2 (B7474's print).
+# (a) per pot: pieces, the same ids, rows whose world place differs, rows whose drawn place differs, pieces whose
+#     first tick off where they lay differs, pieces whose end tick (first drawn at the end place flat) is later / sooner.
+# (b) drawn steps over 50 mm (from the drawn places, tick to tick) in each file; the longest.
+# (c) the steps down of 6.000 mm after the end tick, in each file.
+# (d) Sal's three pots: L = the let go of B7539 (first + 60, + 52, + 61): rows up to L alike? per piece the slide's
+#     ticks (end less L) and the first drawn step after L, in both files.
+import math, sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,nth=int(c[2]),path=c[6])
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lay=r[ts[0]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            off=next((t for t in ts if math.dist(r[t]['d'],lay)>0.05),None)
+            p['info'][a]=dict(Ld=Ld,off=off,fin=fin,ts=ts,nth=r[ts[0]]['nth'])
+    return pots
+N=load(sys.argv[1]); O=load(sys.argv[2])
+print('NEW',sys.argv[1]); print('OLD',sys.argv[2]); print('pots NEW %d OLD %d; pieces NEW %d OLD %d'%(len(N),len(O),sum(len(p['rows']) for p in N),sum(len(p['rows']) for p in O)))
+print()
+print('(a) pot | pieces | same ids | same first tick | rows NEW/OLD | rows with another world place | rows with another drawn place | pieces first off on another tick | end later: pieces, ticks in sum, the most | end sooner: pieces | final drawn place another: pieces')
+TL=0;TS=0;TM=0;TSo=0
+for pn,po in zip(N,O):
+    I=pn['info'];J=po['info']; ids=set(I)==set(J)
+    wr=dr=0
+    for a in I:
+        if a not in J: continue
+        for t in pn['rows'][a]:
+            if t in po['rows'][a]:
+                wr+= math.dist(pn['rows'][a][t]['w'],po['rows'][a][t]['w'])>=0.005
+                dr+= math.dist(pn['rows'][a][t]['d'],po['rows'][a][t]['d'])>=0.005
+    offd=sum(1 for a in I if a in J and I[a]['off']!=J[a]['off'])
+    late=[I[a]['Ld']-J[a]['Ld'] for a in I if a in J and I[a]['Ld']>J[a]['Ld']]
+    soon=[a for a in I if a in J and I[a]['Ld']<J[a]['Ld']]
+    find=sum(1 for a in I if a in J and math.dist(I[a]['fin'],J[a]['fin'])>=0.005)
+    TL+=len(late);TS+=sum(late);TM=max([TM]+late);TSo+=len(soon)
+    print('%s | %d | %s | %s | %d/%d | %d | %d | %d | %d, %d, %d | %d | %d'%(pn['name'],len(I),'yes' if ids else 'NO','yes' if pn['first']==po['first'] else 'NO',sum(len(r) for r in pn['rows'].values()),sum(len(r) for r in po['rows'].values()),wr,dr,offd,len(late),sum(late),max(late) if late else 0,len(soon),find))
+    if late: print('      later by ticks: '+', '.join('%s nth %d +%d'%(a,I[a]['nth'],I[a]['Ld']-J[a]['Ld']) for a in sorted(I,key=lambda x:I[x]['nth']) if a in J and I[a]['Ld']>J[a]['Ld']))
+print('ALL: end later: %d pieces, %d ticks in sum, %d the most; end sooner: %d pieces'%(TL,TS,TM,TSo))
+print()
+print('(b) drawn steps over 50 mm, tick to tick, from the drawn places: file | steps over 50.005 mm | the longest mm | where')
+for nm,P in (('NEW',N),('OLD',O)):
+    n=0; big=(0,None)
+    for p in P:
+        for a,r in p['rows'].items():
+            ts=sorted(r)
+            for t in ts:
+                if t-1 in r:
+                    s=math.dist(r[t]['d'],r[t-1]['d'])
+                    if s>50.005: n+=1
+                    if s>big[0]: big=(s,'%s %s tick %d'%(p['name'],a,t))
+    print('%s | %d | %.3f | %s'%(nm,n,big[0],big[1]))
+print()
+print('(c) steps down of 6.000 mm after the end tick: file | n | each')
+S={}
+for nm,P in (('NEW',N),('OLD',O)):
+    L=[]
+    for p in P:
+        for a in sorted(p['info']):
+            r=p['rows'][a]
+            for t in p['info'][a]['ts']:
+                if t-1 in r and t>p['info'][a]['Ld'] and abs((r[t]['d'][1]-r[t-1]['d'][1])+6.0)<0.005: L.append((p['first'],a,t,round(r[t-1]['d'][1],2),round(r[t]['d'][1],2),round(p['info'][a]['fin'][1],2)))
+    S[nm]=L; print('%s | %d'%(nm,len(L)))
+    for x in L: print('      pot at %d | %s | tick %d | drawn %.2f to %.2f mm | last height %.2f'%x)
+print('the same in both files: %s; in NEW only %d; in OLD only %d'%('yes' if S['NEW']==S['OLD'] else 'NO',len(set(S['NEW'])-set(S['OLD'])),len(set(S['OLD'])-set(S['NEW']))))
+print()
+print('(d) Sal\'s three pots: L of B7539 | pieces with a drawn row up to L that differs | per piece: nth, way from its drawn place on L to its end mm, OLD slide ticks and first step mm, NEW slide ticks and first step mm, NEW longest step of its slide mm')
+for pn,po in zip(N,O):
+    LL={28736:60,43848:52,57687:61}.get(pn['first'])
+    if LL is None: continue
+    L=pn['first']+LL; I=pn['info'];J=po['info']
+    dif=sum(1 for a in I if any(t<=L and t in po['rows'][a] and math.dist(pn['rows'][a][t]['d'],po['rows'][a][t]['d'])>=0.005 for t in pn['rows'][a]))
+    print('%s | L %d (first + %d) | %d of %d'%(pn['name'],L,LL,dif,len(I)))
+    so=[];sn=[];to=[];tn=[];ch_o=[];ch_n=[]
+    for a in sorted(I,key=lambda x:I[x]['nth']):
+        rn=pn['rows'][a]; ro=po['rows'][a]
+        if L not in rn or L+1 not in rn: print('      %s: no row on L'%a); continue
+        way=math.dist(rn[L]['d'],rn[I[a]['Ld']]['d'])
+        s1n=math.dist(rn[L+1]['d'],rn[L]['d']); s1o=math.dist(ro[L+1]['d'],ro[L]['d'])
+        Tn=I[a]['Ld']-L; To=J[a]['Ld']-L
+        mx=max(math.dist(rn[t]['d'],rn[t-1]['d']) for t in range(L+1,I[a]['Ld']+1))
+        so.append(s1o);sn.append(s1n);to.append(To);tn.append(Tn)
+        if Tn!=To: ch_o.append(s1o); ch_n.append(s1n)
+        print('      %-16s nth %2d | way %7.2f | OLD %2d ticks, first step %6.2f | NEW %2d ticks, first step %6.2f | NEW longest %6.2f%s'%(a,I[a]['nth'],way,To,s1o,Tn,s1n,mx,'  <- longer' if Tn>To else ('  <- SHORTER' if Tn<To else '')))
+    print('   ALL %d pieces: first step OLD %.2f..%.2f mm, NEW %.2f..%.2f mm; slide ticks OLD %d..%d, NEW %d..%d'%(len(so),min(so),max(so),min(sn),max(sn),min(to),max(to),min(tn),max(tn)))
+    if ch_n: print('   THE %d with a longer slide: first step OLD %.2f..%.2f mm, NEW %.2f..%.2f mm'%(len(ch_n),min(ch_o),max(ch_o),min(ch_n),max(ch_n)))

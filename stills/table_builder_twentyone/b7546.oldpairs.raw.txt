@@ -1,0 +1,12 @@
+Sal's pot at 8548 [hand] | pairs 0 | on the tree without the change: 0
+Sal's pot at 15661 [alone] | pairs 2 | pieces that would wait 2 | their waits in ticks: stack.Donnie.4 4, stack.You.13 1 | sum 5 | the most 4 
+Donnie's pot at 22653 [hand] | pairs 1 | pieces that would wait 1 | their waits in ticks: stack.Donnie.13 1 | sum 1 | the most 1 
+Sal's pot at 28736 [hand] | pairs 10 | pieces that would wait 4 | their waits in ticks: stack.Donnie.10 1, stack.Donnie.5 2, stack.Sal.7 3, stack.Vince.2 1 | sum 7 | the most 3 
+Vince's pot at 33632 [hand] | pairs 0 | on the tree without the change: 0
+Vince's pot at 39446 [hand] | pairs 2 | pieces that would wait 2 | their waits in ticks: stack.Donnie.1 1, stack.Vince.12 1 | sum 2 | the most 1 
+Sal's pot at 43848 [hand] | pairs 17 | pieces that would wait 10 | their waits in ticks: stack.Donnie.0 1, stack.Donnie.15 1, stack.Sal.11 3, stack.Sal.3 3, stack.Sal.4 2, stack.Sal.5 3, stack.Vince.2 2, stack.You.10 2, stack.You.12 3, stack.You.13 2 | sum 22 | the most 3 
+Donnie's pot at 48545 [hand] | pairs 1 | pieces that would wait 1 | their waits in ticks: stack.Vince.9 2 | sum 2 | the most 2 
+Vince's pot at 52447 [hand] | pairs 0 | on the tree without the change: 0
+Sal's pot at 57687 [hand] | pairs 42 | pieces that would wait 16 | their waits in ticks: stack.Donnie.1 4, stack.Donnie.13 5, stack.Donnie.15 1, stack.Donnie.16 6, stack.Donnie.4 1, stack.Donnie.7 1, stack.Donnie.9 3, stack.Sal.10 6, stack.Sal.13 3, stack.Sal.3 3, stack.Sal.5 4, stack.Vince.11 1, stack.You.10 2, stack.You.12 4, stack.You.6 4, stack.You.9 3 | sum 51 | the most 6 
+Donnie's pot at 62095 [hand] | pairs 0 | on the tree without the change: 0
+Donnie's pot at 69812 [hand] | pairs 0 | on the tree without the change: 0

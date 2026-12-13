@@ -1,0 +1,28 @@
+# B7546: by file. Donnie's pot at 62095: every row whose drawn place differs between NEW (2496666c) and OLD (cea4e0a2),
+# and the rows of stack.Donnie.18 on ticks 62118..62140 in both; then the pieces of the pot and their end ticks.
+import math
+def load(F,first):
+    R={}; on=False
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): on=(' at %d '%first) in c[0]; continue
+        if on and c[0].isdigit(): R[(c[1],int(c[0]))]=c
+    return R
+N=load('b7546.p3.potcast.2496666c.s2.ticks.txt',62095); O=load('b7474.p3.potcast.cea4e0a2.s2.ticks.txt',62095)
+p=lambda s: tuple(float(v) for v in s.split(','))
+print('ROWS OF THE POT AT 62095 WITH ANOTHER DRAWN PLACE: id | tick | nth | world | OLD drawn, step | NEW drawn, step | path, where')
+for k in sorted(N,key=lambda k:(k[1],k[0])):
+    if k in O and math.dist(p(N[k][4]),p(O[k][4]))>=0.005:
+        print('%s | %d | %s | %s | OLD %s, %s | NEW %s, %s | %s, %s'%(k[0],k[1],N[k][2],N[k][3],O[k][4],O[k][5],N[k][4],N[k][5],N[k][6],N[k][10]))
+print()
+print('stack.Donnie.18, ticks 62118..62140: tick | world | OLD drawn, step | NEW drawn, step | path, where')
+for t in range(62118,62141):
+    k=('stack.Donnie.18',t)
+    if k in N: print('%d | %s | OLD %s, %s | NEW %s, %s | %s, %s'%(t,N[k][3],O[k][4],O[k][5],N[k][4],N[k][5],N[k][6],N[k][10]))
+print()
+print('THE PIECES OF THE POT AT 62095: id | nth | first row | last row | last drawn place NEW | OLD first tick at its end flat | NEW the same')
+ids=sorted({k[0] for k in N},key=lambda a:int(N[(a,min(t for (i,t) in N if i==a))][2]))
+for a in ids:
+    ts=sorted(t for (i,t) in N if i==a); fin=p(N[(a,ts[-1])][4])
+    e=lambda R: next(t for t in ts if abs(p(R[(a,t)][4])[0]-fin[0])<0.005 and abs(p(R[(a,t)][4])[2]-fin[2])<0.005)
+    print('%s | %s | %d | %d | %s | %d | %d'%(a,N[(a,ts[0])][2],ts[0],ts[-1],N[(a,ts[-1])][4],e(O),e(N)))

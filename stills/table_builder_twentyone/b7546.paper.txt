@@ -1,0 +1,150 @@
+B7546 (5), (6): THE ONE START ON ORDER C, THE PRINT AGAINST THE
+FORECAST
+The table's second builder. Written 1:04:09 AM MT, Dec 13.
+ONE start, made 12:56:35 AM, home 1:00:21 AM: p1 then p3 on
+scratch 2496666c (cea4e0a2 + order C), seed 2. No retry, no
+second start. NOT CAST by the first table. Headset: UNKNOWN
+against every second below. Nothing called met. Every number
+MEASURED by me from the files named, unless marked.
+
+MY MISSES FIRST
+ m1. TWO OF MY FORECASTS FELL (o7 and o5, below). o7 is the
+     heavy one: the lines I typed draw ONE step of 97.68 mm
+     in one tick, on a pot I forecast they would not reach.
+     Without them the longest step of the 12 pots is 48.59 mm.
+ m2. My o6 was written narrower on the before paper than in my
+     12:50 AM mail ("every count as B7474"). By its words on
+     the paper it stands; by the mail's words it falls: 5 rows
+     of one piece of Donnie's 62,095 differ.
+ m3. The scratch commit was pushed before the diff paper; the
+     paper (fc14d7bb) was pushed before the start.
+ m4. Reads made with no mail before them: handsteps.ts and
+     onmove.ts to type order C, and the six test files of (6).
+     I took them as granted by B7546 (5) and (6). Said here.
+ m5. Carried from B7539, the lead's word that it goes in this
+     status: my B7525 paper said the pieces of Vince's 33,632
+     and Donnie's 69,812 "leave by l.467's ticks". They do not;
+     they are drawn where the world has them.
+ GUARD: no hash, count or name of B7546 differs from my paper.
+
+1. THE START (b7546.run.txt, the two raw prints)
+ Before, 12:56:35 AM: memory 7,179 MB on the available column
+ (floor for this start 5,000), 8,163 MB free on / (floor
+ 2,000); running of mine 0 (pgrep). After, 1:00:21 AM: 7,172
+ MB available, 8,161 MB on /. Home 7a5b884d, changes 0, zz 0.
+  p1 node_modules/.bin/tsc --noEmit: EXIT 0, 5 s; available at
+     the least 5,676 MB.
+  p3 ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=... ZZ_SUM=... NO_COLOR=1 npx
+     vitest run --project unit tests/zz_potcast.test.ts (the
+     second print, sha256 f84db5f2...): EXIT 0, 219 s; 1 file,
+     1 test passed; available at the least 6,425 MB.
+  Both: 224 s by the wall of the bound's 318 (low 200, high
+  255). p2 not in it: no row of record was run.
+
+2. THE PRINT AGAINST THE FORECAST (b7546.raw.txt,
+ b7546.pairs.raw.txt; NEW = 2496666c, OLD = B7474's rows)
+ o1 p1 exit 0: STANDS (EXIT 0).
+ o2 no forecast (p2 not run).
+ o3 p3 exit 0, 12 pots, 200 pieces, the same first ticks:
+    STANDS (12 and 12, 200 and 200, ids and first ticks the
+    same on all 12; rows with another WORLD place: 0).
+ o4 pairs 0 on each of the 12 pots: STANDS (0 on each; OLD 75).
+ o5 36 pieces later, 90 ticks, 6 the most, none sooner: FELL.
+    The print: 37 pieces, 94 ticks, 6 the most, none sooner.
+    The one more: stack.Vince.14 (nth 4) of Donnie's 48,545,
+    4 ticks later; it was in no pair of OLD
+    (b7546.oldpairs.raw.txt). The other 36 are the 36 of the
+    forecast, each by its forecast ticks.
+ o6 the 5 pots with no pair, first off and end ticks as OLD:
+    STANDS BY ITS WORDS (0 pieces differ on each of the 5).
+    NOT THE WHOLE: on Donnie's 62,095, 5 rows differ (o7).
+    On 8,548; 33,632; 52,447; 69,812: 0 rows differ.
+ o7 steps over 50 mm no more than OLD, the longest no longer:
+    FELL. NEW 1 step over 50 mm, the longest 97.68 mm; OLD 0,
+    the longest 48.59 mm. The probe's own sum says the same
+    (pot 62095: "largest drawn step 97.68 mm, steps over 50 mm
+    1"). Part 4.
+ o8 no forecast. The print: part 5.
+
+3. THE PAIRS ON EACH OF THE 12 POTS (higher at its end first)
+  pot      road    OLD  NEW  pieces later, ticks in sum, most
+  8,548    Sal       0    0   0
+  15,661   alone     2    0   2, 5, 4
+  22,653   alone     1    0   1, 1, 1
+  28,736   Sal      10    0   4, 7, 3
+  33,632   world     0    0   0
+  39,446   alone     2    0   2, 2, 1
+  43,848   Sal      17    0   10, 22, 3
+  48,545   alone     1    0   2, 6, 4   (forecast 1, 2, 2)
+  52,447   alone     0    0   0
+  57,687   Sal      42    0   16, 51, 6
+  62,095   alone     0    0   0         (5 rows differ, part 4)
+  69,812   world     0    0   0
+  all               75    0   37, 94, 6
+ No piece is first off where it lay on another tick (0 of
+ 200). No piece's last drawn place differs (0 of 200).
+
+4. THE STEP OF 97.68 mm (b7546.x.raw.txt), FOUND, NOT MENDED
+ Donnie's pot at 62,095, stack.Donnie.18 (nth 8), off where it
+ lay on 62,121 in both files.
+  ticks 62,121 to 62,125: NEW steps 30.09, 28.81, 27.53,
+     26.25, 24.97 mm; OLD 47.53, 44.25, 40.97, 37.70, 34.42.
+  tick 62,126: NEW is drawn at OLD's place of that tick, by
+     ONE step of 97.68 mm (OLD's step there: 30.62 mm).
+  from 62,127 on: the two files the same, row for row.
+ By the lines I typed: the end no sooner is read anew on each
+ tick from the landing places as they stand on that tick, and
+ nothing holds it once a slide has begun. For five ticks a
+ later end was read for this piece; on the sixth it was not,
+ and the piece is drawn where its own slide has it.
+ Which other piece gave the later end: UNKNOWN (not read).
+ A fit by the rows alone, not a cause: 30.09 / 47.53 = 0.63,
+ a slide of 15 ticks made about 24, an end near 62,144; the
+ one piece of the pot at its end on 62,144 is stack.Vince.4
+ (nth 11), which at rest lies ABOVE this piece (833 against
+ 827 mm). 62,126 is also the tick of row 9 of the steps down.
+ stack.Vince.14's 4 ticks on 48,545 (o5) may be of the same
+ kind: UNKNOWN; no step over 50 mm there (longest 48.59 mm).
+ Whether any slide of the other 36 has such a turn under 50 mm
+ inside it: NOT MEASURED.
+
+5. THE 9 STEPS DOWN OF 6.000 mm: FOUND, NOT MENDED
+ The same 9 in NEW as in OLD: same piece, tick and heights.
+  22,653  stack.Donnie.5   22,708  797 to 791 (last 785)
+  22,653  stack.Donnie.5   22,711  791 to 785
+  22,653  stack.Donnie.5   22,720  791 to 785
+  22,653  stack.Vince.5    22,708  785 to 779 (last 773)
+  22,653  stack.Vince.5    22,711  779 to 773
+  48,545  stack.Donnie.8   48,582  815 to 809 (last 809)
+  48,545  stack.Vince.14   48,582  821 to 815 (last 815)
+  62,095  stack.Donnie.18  62,138  827 to 821 (last 827)
+  62,095  stack.You.2      62,126  803 to 797 (last 797)
+ Order C neither adds one nor takes one away.
+
+6. THE FIRST STEP OF A SLIDE ON SAL'S THREE POTS
+ L = the let go of B7539 (first + 60, + 52, + 61). Rows up to
+ L that differ between the files: 0 of 11, 0 of 14, 0 of 22
+ pieces. In NEW the first step after L is the longest of its
+ slide on every piece measured.
+  pot     pieces  first step mm OLD     NEW            ticks
+  28,736    9     44.02 to 47.67   35.09 to 47.67   9..14, 9..14
+  43,848   14     41.90 to 46.23   30.68 to 46.23   5..11, 5..11
+  57,687   21     41.97 to 47.80   28.60 to 47.80   8..16, 12..16
+ The pieces with a longer slide alone:
+  28,736    4     44.21 to 47.04   35.09 to 43.80
+  43,848   10     41.90 to 46.11   30.68 to 41.74
+  57,687   16     41.97 to 47.63   28.60 to 43.06
+ 3 pieces have no row on L (Sal.4 and Donnie.14 of 28,736,
+ Donnie.8 of 57,687) and are not in these numbers; none of the
+ 3 ends later than in OLD.
+ The least first step, 28.60 mm, is stack.You.6 (nth 8) of
+ 57,687: 8 ticks made 12, way 179.08 mm.
+
+AS THEY STAND
+ Scratch 2496666c stays scratch: not chosen, not offered, and
+ by part 4 it carries a fault of its own, FOUND, NOT MENDED.
+ Order B not typed. cea4e0a2 scratch and closed. No file of
+ record changed, no bar or test touched, no p2, no build, no
+ film. Nothing sent to any builder, reader or the clerk.
+ MY DEFAULT: nothing further is started and no line is typed
+ before the lead's word.

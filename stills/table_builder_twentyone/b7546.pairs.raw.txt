@@ -1,0 +1,41 @@
+WITH the change: b7546.p3.potcast.2496666c.s2.ticks.txt
+WITHOUT the change: b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+
+(a) PAIRS OF ONE PILE, THE HIGHER DRAWN AT ITS END BEFORE THE LOWER
+Sal's pot at 8548 [hand] | pairs 0 | on the tree without the change: 0
+Sal's pot at 15661 [alone] | pairs 0 | on the tree without the change: 2
+Donnie's pot at 22653 [hand] | pairs 0 | on the tree without the change: 1
+Sal's pot at 28736 [hand] | pairs 0 | on the tree without the change: 10
+Vince's pot at 33632 [hand] | pairs 0 | on the tree without the change: 0
+Vince's pot at 39446 [hand] | pairs 0 | on the tree without the change: 2
+Sal's pot at 43848 [hand] | pairs 0 | on the tree without the change: 17
+Donnie's pot at 48545 [hand] | pairs 0 | on the tree without the change: 1
+Vince's pot at 52447 [hand] | pairs 0 | on the tree without the change: 0
+Sal's pot at 57687 [hand] | pairs 0 | on the tree without the change: 42
+Donnie's pot at 62095 [hand] | pairs 0 | on the tree without the change: 0
+Donnie's pot at 69812 [hand] | pairs 0 | on the tree without the change: 0
+ALL 12 POTS: pairs 0 | pieces that would wait 0 | sum of their waits 0 ticks | pairs with the lower drawn through the higher meanwhile 0 | pots with pairs where the pairs and ticks are the same on both trees 0
+THE 11 BY A HAND: pairs 0 | pieces that would wait 0 | sum of their waits 0 ticks | pairs with the lower drawn through meanwhile 0
+THE 11 BY A HAND, pairs by the ticks the higher is before the lower: 
+THE 11 BY A HAND, pieces by the ticks each would wait: 
+
+(b) THE STEPS DOWN OF 6.000 mm ON THE TREE WITH THE CHANGE, AND THE ROWS OF THE SAME TICK
+1. Donnie's pot at 22653 [hand] | stack.Donnie.5 | tick 22708 | drawn 797.00 to 791.00 mm (last height 785.00) | its own row: path column path, where air, the world's height 773.00; its own way in the world ends before tick 22723
+      on this tick the path column of stack.Donnie.12 (nth 8) turns from path to rest: the world has it at (346.88, 761.00, 5.81) mm, 3.12 mm flat from this piece's end place, its middle 24.00 mm under this piece's last height
+2. Donnie's pot at 22653 [hand] | stack.Donnie.5 | tick 22711 | drawn 791.00 to 785.00 mm (last height 785.00) | its own row: path column path, where air, the world's height 773.00; its own way in the world ends before tick 22723
+      on this tick the path column of stack.Donnie.2 (nth 9) turns from path to rest: the world has it at (342.56, 767.00, 3.68) mm, 5.91 mm flat from this piece's end place, its middle 18.00 mm under this piece's last height
+3. Donnie's pot at 22653 [hand] | stack.Donnie.5 | tick 22720 | drawn 791.00 to 785.00 mm (last height 785.00) | its own row: path column path, where air, the world's height 785.00; its own way in the world ends before tick 22723
+      on this tick the path column of stack.Vince.5 (nth 12) turns from path to rest: the world has it at (345.53, 773.00, 9.56) mm, 0.88 mm flat from this piece's end place, its middle 12.00 mm under this piece's last height
+4. Donnie's pot at 22653 [hand] | stack.Vince.5 | tick 22708 | drawn 785.00 to 779.00 mm (last height 773.00) | its own row: path column path, where air, the world's height 773.00; its own way in the world ends before tick 22720
+      on this tick the path column of stack.Donnie.12 (nth 8) turns from path to rest: the world has it at (346.88, 761.00, 5.81) mm, 3.99 mm flat from this piece's end place, its middle 12.00 mm under this piece's last height
+5. Donnie's pot at 22653 [hand] | stack.Vince.5 | tick 22711 | drawn 779.00 to 773.00 mm (last height 773.00) | its own row: path column path, where air, the world's height 773.00; its own way in the world ends before tick 22720
+      on this tick the path column of stack.Donnie.2 (nth 9) turns from path to rest: the world has it at (342.56, 767.00, 3.68) mm, 6.59 mm flat from this piece's end place, its middle 6.00 mm under this piece's last height
+6. Donnie's pot at 48545 [hand] | stack.Donnie.8 | tick 48582 | drawn 815.00 to 809.00 mm (last height 809.00) | its own row: path column path, where air, the world's height 809.00; its own way in the world ends before tick 48585
+      on this tick the path column of stack.Donnie.21 (nth 2) turns from path to rest: the world has it at (341.45, 797.00, 4.98) mm, 6.30 mm flat from this piece's end place, its middle 12.00 mm under this piece's last height
+7. Donnie's pot at 48545 [hand] | stack.Vince.14 | tick 48582 | drawn 821.00 to 815.00 mm (last height 815.00) | its own row: path column path, where air, the world's height 809.00; its own way in the world ends before tick 48588
+      on this tick the path column of stack.Donnie.21 (nth 2) turns from path to rest: the world has it at (341.45, 797.00, 4.98) mm, 6.20 mm flat from this piece's end place, its middle 18.00 mm under this piece's last height
+8. Donnie's pot at 62095 [hand] | stack.Donnie.18 | tick 62138 | drawn 827.00 to 821.00 mm (last height 827.00) | its own row: path column path, where air, the world's height 815.00; its own way in the world ends before tick 62150
+      on this tick the path column of stack.Donnie.21 (nth 4) turns from path to rest: the world has it at (389.14, 797.00, 66.26) mm, 69.95 mm flat from this piece's end place, its middle 30.00 mm under this piece's last height
+9. Donnie's pot at 62095 [hand] | stack.You.2 | tick 62126 | drawn 803.00 to 797.00 mm (last height 797.00) | its own row: path column path, where air, the world's height 797.00; its own way in the world ends before tick 62129
+      on this tick the path column of stack.Donnie.38 (nth 0) turns from path to rest: the world has it at (340.20, 791.00, 6.16) mm, 7.50 mm flat from this piece's end place, its middle 6.00 mm under this piece's last height
+steps down of 6.000 mm: 9
