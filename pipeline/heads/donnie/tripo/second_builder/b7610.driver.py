@@ -10,7 +10,7 @@
 # NOT in the model: more than one light direction per px; the lamp's and the other men's spots (they take the wrap too);
 # uHeadWrapScale under 1 (NOT READ; taken as 1). Clipped px: "floor" and "green" rules as b7577.driver.py; reckoned
 # clip counts are NOT bounds (B7603's miss). Lines 13 to 39 are b7577.driver.py's lines 7 to 33.
-# usage: python3 b7610.driver.py <fit.npz> <out.json> A=<still> W=<still> T=<still> F=<still>
+# usage: python3 b7610.driver.py <fit.npz> <out.json> A=<still> W=<still> T=<still> F=<still> [E=<strength for dark px>]
 import json, sys, time
 import numpy as np
 from PIL import Image
@@ -60,6 +60,7 @@ def reckon(k, rule, h, own_div):
     div = own_div if own_div else (1 + h) * 1.05
     fA = (d + 0.05) / 1.1025; fW = (d + 0.5) / 2.25; fH = np.clip((d + h) / div, 0, 1)
     E = np.median((DA / fA)[lit & (r >= 0.7) & (r <= 2)]) if (lit & (r >= 0.7) & (r <= 2)).any() else np.median((DA / fA)[lit])
+    E = float(arg["E"]) if "E" in arg else E  # optional: the strength taken for px the light does not reach as shipped
     dd = np.clip(2.25 * np.clip(dW, 0, None) / E - 0.5, -0.5, -0.05); lam_dark = (2.25 / div) * np.clip(dd + h, 0, None) / (dd + 0.5 + 1e-9)
     near = lit & (r <= 2); far = lit & (r > 2)
     out = np.where(near[:, None], a + (fH / fA - 1)[:, None] * Dv, np.where(far[:, None], a + ((fH - fA) / np.where(far, fW - fA, 1))[:, None] * (w - a), a + lam_dark[:, None] * np.clip(w - a, 0, None)))
