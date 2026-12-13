@@ -1,0 +1,40 @@
+# b7742pairs.py: the pot at count 14900 on three trees, from the take files alone (B7742 3). No draw, no start.
+# Rule and forecasts: b7740.reads.txt, round 5c, pushed before this was written.
+import json, math, hashlib
+HX, HZ, FELT, TH = 67.0, 31.5, 740.0, 6.0
+TREES = (("07307998", "/home/user/stills/b7728/first.t14900.07307998.take.json"), ("13599457 (H)", "/home/user/stills/b7728/first.t14900.13599457.take.json"), ("bad9bef0 (the form)", "/home/user/stills/b7742/first.t14900.bad9bef0.take.json"))
+def corners(x, z, yaw):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in ((HX, HZ), (HX, -HZ), (-HX, -HZ), (-HX, HZ))]
+def holds(g, x, z):
+    dx, dz = x - g[0], z - g[2]; c, s = math.cos(g[3]), math.sin(g[3])
+    return abs(dx * c - dz * s) <= HX and abs(dx * s + dz * c) <= HZ
+def depth(A, B):
+    d = 1e9
+    for P in (A, B):
+        for i in range(2):
+            ex, ez = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]; L = math.hypot(ex, ez); ax, az = ex / L, ez / L
+            pa = [p[0] * ax + p[1] * az for p in A]; pb = [p[0] * ax + p[1] * az for p in B]
+            d = min(d, min(max(pa), max(pb)) - max(min(pa), min(pb)))
+    return d
+first = True
+for name, fn in TREES:
+    raw = open(fn, "rb").read(); d = json.loads(raw); things = d["slices"]["things"][0][1]["list"]
+    st = [t for t in things if t and t.get("kind") == "stack"]
+    pot = [t for t in st if t.get("where") == "table" and t.get("data", {}).get("spot") == "pot"]
+    if first: print("one stack of the take, as it is written:", json.dumps(pot[0] if pot else (st[0] if st else None))[:420]); first = False
+    P = []; tilt = 0.0
+    for t in pot:
+        x, y, z = (v * 1000 for v in t["p"]); q = t["q"]; yaw = 2 * math.atan2(q[1], q[3]); tilt = max(tilt, abs(q[0]), abs(q[2]))
+        P.append((x, y, z, yaw, corners(x, z, yaw), t["id"]))
+    P.sort(key=lambda g: g[1])
+    pairs = [(P[i][5], P[j][5], depth(P[i][4], P[j][4])) for i in range(len(P)) for j in range(i) if abs(P[i][1] - P[j][1]) < TH - 0.05 and depth(P[i][4], P[j][4]) > 0.001]
+    noh = [g[5] for g in P if g[1] - TH / 2 > FELT + 0.05 and not any(abs(o[1] + TH / 2 - (g[1] - TH / 2)) < 0.05 and holds(o, g[0], g[2]) for o in P if o is not g)]
+    hs = sorted(set(round(g[1], 2) for g in P)); onfelt = sum(1 for g in P if abs(g[1] - TH / 2 - FELT) < 0.05)
+    print(f"TREE {name}: take {fn} sha256 {hashlib.sha256(raw).hexdigest()}; startTick {d['startTick']}, seed {d['seed']}")
+    print(f"  stacks in the take {len(st)}; pot stacks (where table, spot pot) {len(pot)}; the most of |qx|, |qz| among them {tilt:.6f}")
+    print(f"  levels {len(hs)}; the highest middle {max(hs):.2f} mm, its top {max(hs) + 3 - FELT:.2f} mm over the felt; the lowest middle {min(hs):.2f} mm; stacks on the felt itself {onfelt}")
+    print(f"  at each height, lowest first: {' '.join(str(sum(1 for g in P if round(g[1], 2) == h)) for h in hs)}")
+    print(f"  heights not a whole 6 mm over 743.00: {sum(1 for h in hs if abs((h - 743) / 6 - round((h - 743) / 6)) > 0.01)}")
+    print(f"  PAIRS CROSSING (middles under 6 mm apart in height, outlines share ground more than 0.001 mm deep): {len(pairs)}" + (f"; the deepest {max(p[2] for p in pairs):.2f} mm ({max(pairs, key=lambda p: p[2])[0]} and {max(pairs, key=lambda p: p[2])[1]})" if pairs else ""))
+    print(f"  WITH NO HOLDER (underside over the felt, no pot stack with its top there holds the middle): {len(noh)}" + (f": {' '.join(noh[:40])}" if noh else ""))

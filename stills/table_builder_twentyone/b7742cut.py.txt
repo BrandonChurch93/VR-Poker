@@ -1,0 +1,51 @@
+# b7742cut.py: the pot of the form's still cut plain, and ONE sheet of three panes at one size (B7742 3).
+# No draw, no start. Rule: b7740.reads.txt, round 5c, pushed first. Made from /tmp/b7728cut2.py; no mark here.
+import re, sys, math, hashlib, os
+from PIL import Image, ImageDraw, ImageFont
+TREES = (("07307998", "joined top 07307998", "/home/user/prints/b7728.page.07307998.raw.txt"), ("13599457", "H tree 13599457", "/home/user/prints/b7728.page.13599457.raw.txt"), ("bad9bef0", "the form bad9bef0", "/home/user/prints/b7742.page.bad9bef0.raw.txt"))
+D = "/home/user/stills/b7742"; PAD = 90; SIZE = (2720, 1530); BAND = 96; T = 14900; SEAM = 12
+sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+TAKE = re.compile(r"^TAKE \d+ tick (\d+): (\S+) sha256 (\w+); .* -> (\S+) \d+ bytes sha256 (\w+)")
+STACK = re.compile(r"^  STACK (\S+) tick (\d+): drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm \| take p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm where (\S+) spot (\S+) .* \| px \(([-\d.]+), ([-\d.]+)\)")
+pics = {}; pot = {}
+for s, name, raw in TREES:
+    pot[s] = {}
+    for l in open(raw):
+        m = TAKE.match(l)
+        if m and int(m.group(1)) == T: pics[s] = (m.group(4), m.group(5))
+        m = STACK.match(l)
+        if m and int(m.group(2)) == T and m.group(9) == "table" and m.group(10) == "pot":
+            pot[s][m.group(1)] = (tuple(float(m.group(i)) for i in (6, 7, 8)), (float(m.group(11)), float(m.group(12))), tuple(float(m.group(i)) for i in (3, 4, 5)))
+    p = pot[s]; hs = sorted(set(round(v[0][1], 2) for v in p.values())); lying = sum(1 for v in p.values() if max(abs(a - b) for a, b in zip(v[2], v[0])) <= 0.01)
+    top = max(p.values(), key=lambda v: v[0][1]); topid = [k for k, v in p.items() if v is top][0]
+    print(f"{s} count {T}: pot stacks {len(p)}; drawn within 0.01 mm of their take p: {lying} of {len(p)}; levels {len(hs)}; the highest middle {max(hs):.2f} mm ({topid}, in the picture at ({top[1][0]:.1f}, {top[1][1]:.1f}) px); the least y px of a pot stack {min(v[1][1] for v in p.values()):.1f}")
+xs = []; ys = []
+for s, name, raw in TREES:
+    if sha(pics[s][0]) != pics[s][1]: sys.exit(f"{s}: the picture is not the one the page printed (sha256)")
+    xs += [v[1][0] for v in pot[s].values()]; ys += [v[1][1] for v in pot[s].values()]
+x0 = max(0, int(math.floor(min(xs))) - PAD); x1 = min(SIZE[0], int(math.ceil(max(xs))) + PAD); y0 = max(0, int(math.floor(min(ys))) - PAD); y1 = min(SIZE[1], int(math.ceil(max(ys))) + PAD)
+print(f"THE BOX (px, the same on the three trees): x {x0}..{x1}, y {y0}..{y1}: {x1 - x0} by {y1 - y0}; at three times {3 * (x1 - x0)} by {3 * (y1 - y0)}")
+W = 3 * (x1 - x0); H = 3 * (y1 - y0); FS = 44; FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"
+words = {s: f"{name}  seed 2  count {T}  from the seat" for s, name, raw in TREES}
+while FS > 16 and max(ImageFont.truetype(FONT, FS).getlength(w) for w in words.values()) > W - 48: FS -= 1
+font = ImageFont.truetype(FONT, FS); print(f"letters: DejaVuSans {FS}")
+sheet = Image.new("RGB", (3 * W + 2 * SEAM, H + BAND), (0, 0, 0)); d = ImageDraw.Draw(sheet)
+for i, (s, name, raw) in enumerate(TREES):
+    im = Image.open(pics[s][0]).convert("RGB")
+    if im.size != SIZE: sys.exit(f"{s}: the picture is {im.size}")
+    cut = im.crop((x0, y0, x1, y1)).resize((W, H), Image.NEAREST); ox = i * (W + SEAM); sheet.paste(cut, (ox, BAND))
+    d.text((ox + 24, 22), words[s], fill=(255, 255, 255), font=font); bb = d.textbbox((ox + 24, 22), words[s], font=font)
+    print(f"PANE {i + 1} NAMED: {words[s]}; its letters x {bb[0]}..{bb[2]} of the pane's {ox}..{ox + W}, y {bb[1]}..{bb[3]} of the band's 0..{BAND}; from {pics[s][0]} sha256 {pics[s][1]}")
+    if s == "bad9bef0":
+        f = f"{D}/pot3.t{T}.s2.{s}.rough.plain.png"; cut.save(f); print(f"WROTE {f} {cut.size[0]}x{cut.size[1]} sha256 {sha(f)}")
+        g = f"{D}/jpg/pot3.t{T}.s2.{s}.plain.jpg"; os.makedirs(f"{D}/jpg", exist_ok=True)
+        for q in (92, 88, 84, 80, 75, 70, 60):
+            cut.save(g, quality=q)
+            if os.path.getsize(g) < 1000000: break
+        print(f"WROTE {g} quality {q} {os.path.getsize(g)} bytes sha256 {sha(g)}")
+f = f"{D}/sheet3.t{T}.s2.rough.png"; sheet.save(f); print(f"WROTE {f} {sheet.size[0]}x{sheet.size[1]} sha256 {sha(f)}")
+g = f"{D}/jpg/sheet3.t{T}.s2.jpg"
+for q in (92, 88, 84, 80, 75, 70, 60, 50):
+    sheet.save(g, quality=q)
+    if os.path.getsize(g) < 1000000: break
+print(f"WROTE {g} quality {q} {sheet.size[0]}x{sheet.size[1]} {os.path.getsize(g)} bytes sha256 {sha(g)}")

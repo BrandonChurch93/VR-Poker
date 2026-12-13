@@ -246,3 +246,37 @@ ROUND 6, named at 10:57:50 AM MT, not yet made (no start)
      python3 /tmp/b7742cut.py > b7742.cut.raw.txt
  6d. my own look at the sheet and the plain pot cut (the read
      tool on the two local pictures), STATED, said in the paper.
+
+ROUND 6 as made (6a, 6b, 6c), written at 11:00:00 AM MT
+ 6a, 6b made. 6c made: the three tools written, parsed, each
+ run once, exit 0 each.
+ F3 STOOD: 34 pot stacks, 34 of 34 drawn within 0.01 mm.
+ F4 FELL: the form at 14900 has 27 levels, the highest middle
+    899.00 mm, its top 162.00 mm over the felt (forecast 20 to
+    24 levels, 857.00 to 881.00; my sum said 22 and 869.00).
+ F5 FELL ON THE FORM'S PAIRS: the form 3 pairs crossing
+    (forecast 0), 0 with no holder (stood); 07307998 27 pairs,
+    0 with no holder (stood); H 0 pairs, 21 with no holder
+    (stood).
+ F6 FELL ON THE FELT: FELT px in the box on the form 33,979
+    (forecast under 33,000). Bound L card-back px 17 (stood);
+    bound R 2 (stood).
+ F8 not forecast. Written and pushed here before any further
+ read or tool.
+ROUND 7, named at 11:00:00 AM MT, not yet made (no start)
+ 7a. /tmp/b7742pairs2.py (no start), run once:
+     python3 /tmp/b7742pairs2.py > b7742.pairs2.raw.txt
+     For the form's take and 07307998's take at 14900: each
+     crossing pair by id, both middles, heights, turns, the
+     depth shared, and each one's data as the take writes it
+     (cut to 330 letters). Rule of a pair: that of b7742pairs.
+     FORECASTS: P1 each of the form's 3 pairs has its two
+     middles under 0.01 mm apart on the felt's plane and at one
+     height (one place given twice). P2 in each of them the
+     two stacks have one mvFirst (one move's stacks).
+ 7b. BY FILE: at 07307998 src/scenes/table/money.ts l.100 to
+     113 (the bound of potPlace). At 642f62bf
+     kit/notes/b7726/sum.py.txt: a search for 0.125, 0.0935,
+     0.0315, cap and bound (line numbers alone), then those
+     lines, 12 at most. For B7742 4: which bound is the file's.
+ 7c. my own look at the two JPG copies (6d), then the paper.

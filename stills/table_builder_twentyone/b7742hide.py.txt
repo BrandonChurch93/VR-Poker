@@ -1,0 +1,34 @@
+# b7742hide.py: what the pile hides from the seat, by px, on three whole stills at 14900 (B7742 3). No draw, no start.
+# Rule and forecasts: b7740.reads.txt, round 5c, pushed first. FELT and CARD BACK rules: those of b7734hide.py and
+# b7734hide2.py; the box and the bounds L and R: theirs.
+import hashlib, sys, re
+import numpy as np
+from PIL import Image
+X0, X1, Y0, Y1 = 1164, 1554, 521, 861; C = np.array([134, 62, 55])
+TREES = (("07307998", "/home/user/prints/b7728.page.07307998.raw.txt"), ("13599457", "/home/user/prints/b7728.page.13599457.raw.txt"), ("bad9bef0", "/home/user/prints/b7742.page.bad9bef0.raw.txt"))
+NAME = {"07307998": "07307998", "13599457": "H", "bad9bef0": "the form"}
+pic = {}
+for s, raw in TREES:
+    f = h = None
+    for l in open(raw):
+        m = re.match(r"^TAKE \d+ tick 14900: .* -> (\S+) \d+ bytes sha256 (\w+)", l)
+        if m: f, h = m.group(1), m.group(2)
+    got = hashlib.sha256(open(f, "rb").read()).hexdigest()
+    if got != h: sys.exit(f"{s}: the still is not the one the page printed")
+    pic[s] = np.asarray(Image.open(f).convert("RGB")).astype(int); print(f"STILL {NAME[s]}: {f} {pic[s].shape[1]}x{pic[s].shape[0]} sha256 {got}: the page's own")
+def felt(a): return (a[..., 1] - np.maximum(a[..., 0], a[..., 2])) >= 12
+def paper(a): return (a[..., 0] >= 150) & (a[..., 1] >= 120) & (a[..., 2] >= 80) & (a[..., 0] - a[..., 2] >= 20) & ~felt(a)
+def tight(a): return np.abs(a - C).max(axis=2) <= 25
+box = {s: pic[s][Y0:Y1, X0:X1] for s, _ in TREES}; J = box["07307998"]
+print(f"THE BOX x {X0}..{X1}, y {Y0}..{Y1}: {J.shape[1]} by {J.shape[0]} = {J.shape[0] * J.shape[1]} px")
+for s, _ in TREES:
+    a = box[s]; fa, fj = felt(a), felt(J); dif = np.abs(a - J).max(axis=2) > 8
+    line = f"{NAME[s]}: FELT px in the box {int(fa.sum())}; PAPER px {int(paper(a).sum())}"
+    if s != "07307998": line += f"; FELT on 07307998 and not here {int((fj & ~fa).sum())}; FELT here and not on 07307998 {int((fa & ~fj).sum())}; px that differ from 07307998 {int(dif.sum())}"
+    rows = np.nonzero(paper(a).sum(axis=1) >= 20)[0]; line += f"; the highest row of the box with 20 PAPER px or more: y {Y0 + rows.min()}"
+    print(line)
+for name, what, (a, b, c, d) in (("L", "the deck, by my camera tool", (1317, 1357, 613, 630)), ("R", "the discards, by my camera tool", (1478, 1539, 650, 675))):
+    n = (d - c + 1) * (b - a + 1)
+    print(f"BOUND {name} ({what}) x {a}..{b}, y {c}..{d}: {n} px. " + " | ".join(f"{NAME[s]}: CARD BACK (25) {int(tight(pic[s][c:d + 1, a:b + 1]).sum())}, PAPER {int(paper(pic[s][c:d + 1, a:b + 1]).sum())}, FELT {int(felt(pic[s][c:d + 1, a:b + 1]).sum())}" for s, _ in TREES))
+F, H = box["bad9bef0"], box["13599457"]
+print(f"THE FORM AGAINST H: FELT on the form and not on H {int((felt(F) & ~felt(H)).sum())}; FELT on H and not on the form {int((felt(H) & ~felt(F)).sum())}; px that differ {int((np.abs(F - H).max(axis=2) > 8).sum())}")

@@ -1,0 +1,12 @@
+07307998 count 14900: pot stacks 34; drawn within 0.01 mm of their take p: 34 of 34; levels 12; the highest middle 809.00 mm (stack.Vince.6, in the picture at (1457.4, 684.3) px); the least y px of a pot stack 658.5
+13599457 count 14900: pot stacks 34; drawn within 0.01 mm of their take p: 34 of 34; levels 21; the highest middle 863.00 mm (stack.Vince.4, in the picture at (1459.3, 657.6) px); the least y px of a pot stack 611.2
+bad9bef0 count 14900: pot stacks 34; drawn within 0.01 mm of their take p: 34 of 34; levels 27; the highest middle 899.00 mm (stack.Vince.4, in the picture at (1254.0, 594.2) px); the least y px of a pot stack 587.9
+THE BOX (px, the same on the three trees): x 1162..1557, y 497..861: 395 by 364; at three times 1185 by 1092
+letters: DejaVuSans 39
+PANE 1 NAMED: joined top 07307998  seed 2  count 14900  from the seat; its letters x 23..1144 of the pane's 0..1185, y 29..67 of the band's 0..96; from /home/user/stills/b7728/strip.t14900.s2.07307998.rough.png sha256 91185cc6c8edfd49e46eecc38dbb59ca84fe3a34994175dc9222e26ee116ed03
+PANE 2 NAMED: H tree 13599457  seed 2  count 14900  from the seat; its letters x 1221..2266 of the pane's 1197..2382, y 29..59 of the band's 0..96; from /home/user/stills/b7728/strip.t14900.s2.13599457.rough.png sha256 de89706e8d61413c28dae46a811a72580a8f8edcc1f31c86e5d4139897580c81
+PANE 3 NAMED: the form bad9bef0  seed 2  count 14900  from the seat; its letters x 2418..3497 of the pane's 2394..3579, y 29..59 of the band's 0..96; from /home/user/stills/b7742/strip.t14900.s2.bad9bef0.rough.png sha256 792f0988a18fc56214e391b0b8ae3a59a42e7583cc7dd5a85b29df14fc708fca
+WROTE /home/user/stills/b7742/pot3.t14900.s2.bad9bef0.rough.plain.png 1185x1092 sha256 856ea189b410ebc084819db1273e3353e866c5a86919f90c2f9b53fea4d377e6
+WROTE /home/user/stills/b7742/jpg/pot3.t14900.s2.bad9bef0.plain.jpg quality 92 300614 bytes sha256 7093f1a7016a486d1e6bd5641e3c2a32834ff410d109c29da83956779ad69d60
+WROTE /home/user/stills/b7742/sheet3.t14900.s2.rough.png 3579x1188 sha256 1cb9506024e97f9ec671578ddb657f900b5887cad03e42bd462c57bb8ba312eb
+WROTE /home/user/stills/b7742/jpg/sheet3.t14900.s2.jpg quality 92 3579x1188 951950 bytes sha256 2d47f709d9a86093c853dbb5f64b34fd65b6217a6e4ea91870386efd9bc2e469

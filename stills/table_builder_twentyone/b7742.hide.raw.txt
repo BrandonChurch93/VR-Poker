@@ -1,0 +1,10 @@
+STILL 07307998: /home/user/stills/b7728/strip.t14900.s2.07307998.rough.png 2720x1530 sha256 91185cc6c8edfd49e46eecc38dbb59ca84fe3a34994175dc9222e26ee116ed03: the page's own
+STILL H: /home/user/stills/b7728/strip.t14900.s2.13599457.rough.png 2720x1530 sha256 de89706e8d61413c28dae46a811a72580a8f8edcc1f31c86e5d4139897580c81: the page's own
+STILL the form: /home/user/stills/b7742/strip.t14900.s2.bad9bef0.rough.png 2720x1530 sha256 792f0988a18fc56214e391b0b8ae3a59a42e7583cc7dd5a85b29df14fc708fca: the page's own
+THE BOX x 1164..1554, y 521..861: 390 by 340 = 132600 px
+07307998: FELT px in the box 36406; PAPER px 48829; the highest row of the box with 20 PAPER px or more: y 521
+H: FELT px in the box 30551; PAPER px 44272; FELT on 07307998 and not here 12042; FELT here and not on 07307998 6187; px that differ from 07307998 58139; the highest row of the box with 20 PAPER px or more: y 521
+the form: FELT px in the box 33979; PAPER px 40056; FELT on 07307998 and not here 13738; FELT here and not on 07307998 11311; px that differ from 07307998 67263; the highest row of the box with 20 PAPER px or more: y 521
+BOUND L (the deck, by my camera tool) x 1317..1357, y 613..630: 738 px. 07307998: CARD BACK (25) 652, PAPER 22, FELT 0 | H: CARD BACK (25) 0, PAPER 738, FELT 0 | the form: CARD BACK (25) 17, PAPER 231, FELT 0
+BOUND R (the discards, by my camera tool) x 1478..1539, y 650..675: 1612 px. 07307998: CARD BACK (25) 630, PAPER 478, FELT 140 | H: CARD BACK (25) 23, PAPER 1433, FELT 28 | the form: CARD BACK (25) 2, PAPER 931, FELT 0
+THE FORM AGAINST H: FELT on the form and not on H 9614; FELT on H and not on the form 6186; px that differ 65099

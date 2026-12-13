@@ -1,0 +1,22 @@
+one stack of the take, as it is written: {"id": "stack.Donnie.4", "kind": "stack", "p": [-0.09175643852562038, 0.797, 0.017972367375892563], "q": [0, 0.9962137336808466, 0, 0.08693789062122008], "v": [0, 0, 0], "w": [0, 0, 0], "asleep": true, "heldBy": null, "where": "table", "owner": null, "data": {"rest": 0, "on": "felt", "spot": "pot", "pile": -1, "path": false, "mvSeat": "Donnie", "mvKind": "raise", "mvFirst": 13795, "mvNth": 3, "mvOf": 4, "mvFx": 0.343
+TREE 07307998: take /home/user/stills/b7728/first.t14900.07307998.take.json sha256 62e3cd2dea8de3fec6a93703582c656efe291b7748444a1f3307852e6d464f6c; startTick 14900, seed 2
+  stacks in the take 60; pot stacks (where table, spot pot) 34; the most of |qx|, |qz| among them 0.000000
+  levels 12; the highest middle 809.00 mm, its top 72.00 mm over the felt; the lowest middle 743.00 mm; stacks on the felt itself 1
+  at each height, lowest first: 1 1 1 1 2 3 4 5 5 7 2 2
+  heights not a whole 6 mm over 743.00: 0
+  PAIRS CROSSING (middles under 6 mm apart in height, outlines share ground more than 0.001 mm deep): 27; the deepest 63.00 mm (stack.You.7 and stack.Donnie.9)
+  WITH NO HOLDER (underside over the felt, no pot stack with its top there holds the middle): 0
+TREE 13599457 (H): take /home/user/stills/b7728/first.t14900.13599457.take.json sha256 dc592904534b009666b2c3c862238e3c1902709e340444fe19fa435b44cc218f; startTick 14900, seed 2
+  stacks in the take 60; pot stacks (where table, spot pot) 34; the most of |qx|, |qz| among them 0.000000
+  levels 21; the highest middle 863.00 mm, its top 126.00 mm over the felt; the lowest middle 743.00 mm; stacks on the felt itself 1
+  at each height, lowest first: 1 1 1 1 1 2 1 2 1 1 2 2 2 2 2 3 2 2 2 2 1
+  heights not a whole 6 mm over 743.00: 0
+  PAIRS CROSSING (middles under 6 mm apart in height, outlines share ground more than 0.001 mm deep): 0
+  WITH NO HOLDER (underside over the felt, no pot stack with its top there holds the middle): 21: stack.You.12 stack.Sal.14 stack.Donnie.10 stack.Vince.10 stack.Donnie.8 stack.Donnie.11 stack.You.8 stack.You.11 stack.Vince.8 stack.You.14 stack.Sal.12 stack.Sal.13 stack.Donnie.4 stack.Donnie.9 stack.Sal.10 stack.Donnie.7 stack.You.9 stack.Vince.9 stack.You.4 stack.You.7 stack.Vince.4
+TREE bad9bef0 (the form): take /home/user/stills/b7742/first.t14900.bad9bef0.take.json sha256 d439df7d802bb01b48ed413c76a8d9200f5119abae6da0e0818b58e6ae3c3f58; startTick 14900, seed 2
+  stacks in the take 60; pot stacks (where table, spot pot) 34; the most of |qx|, |qz| among them 0.000000
+  levels 27; the highest middle 899.00 mm, its top 162.00 mm over the felt; the lowest middle 743.00 mm; stacks on the felt itself 1
+  at each height, lowest first: 1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 2 1 2 1 2 2 2 1 1 1 1 1
+  heights not a whole 6 mm over 743.00: 0
+  PAIRS CROSSING (middles under 6 mm apart in height, outlines share ground more than 0.001 mm deep): 3; the deepest 63.00 mm (stack.Sal.12 and stack.You.14)
+  WITH NO HOLDER (underside over the felt, no pot stack with its top there holds the middle): 0
