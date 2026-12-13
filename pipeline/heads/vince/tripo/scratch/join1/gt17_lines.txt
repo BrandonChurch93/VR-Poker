@@ -1,0 +1,36 @@
+gt17_lines.txt -- THE LINES of the lead's B7444 (5), by file, no run. Written after 10:37 PM MT, Dec 12 (clock read 10:37:29 PM).
+Read with rg, sed and grep alone on the clone at 85a2bb58; no python. Nothing of a look is said.
+
+(a) DOES ANY BAR OF RECORD NAME ROW 585's SHAPES OR THE SPOKEN'S TICK 14?
+ ROW 585's SHAPES: YES, three rows of tests/faces.head.vince.test.ts read them. They are the test's LAUGH_AT_JAW_050 (line 46), read at
+   line 425 by the row of line 405 ("in the laugh with jawOpen at 0.50 no skin behind the lower lip stands over 0.5 mm over the lip's
+   rim within 36 mm of the middle"), at lines 588 - 589 by the row of line 585 (the toothpick on the lower lip), and at line 756 by
+   the row of line 719 (the closed faces' toothpick). NONE of the three reads the band's sides. Row A (line 1274) reads "the laugh's
+   still" alone. So no bar of record asks the side 4022 - 4023 at row 585's shapes; that reading is of my own list.
+   Whether a move of 1776 at those shapes changes what the rows of lines 405, 585 or 719 read is UNKNOWN: not read.
+ THE SPOKEN'S TICK 14 (the 13 shapes of Dec 9's close still): no row of tests/faces.head.vince.test.ts names it (0 lines hold
+   "C6.07", "speak" or "spoken"). Two tracked files name its jawOpen ALONE, 0.3843, not its 13 shapes:
+   pipeline/heads/vince/tripo/band_stills.json line 11 ("line C6.07, frame 14: STATED by the faces' owner, B3341 ... laid alone") and
+   pipeline/heads/vince/tripo/lip_teeth_row.py line 11 (0.3843 and 0.4843). My own Dec 9 bars (rough_fold_point.bars.txt lines 51 to
+   63, A9 of the closed added-point trial) name its STILL, counted in px. No bar of record reads the band's sides there; as a face read
+   for the side it is of my own list alone. jawOpen laid alone at 0.3843 or 0.4843 is a face outside my list: NOT READ.
+
+(b) CAN A MOVE OF 1776 ALONE CHANGE THE READING OF THE TEST'S PINS BAR ON ROUGH FOR jawOpen?
+ YES by the test's own lines, and then the row is red; as run it stays UNKNOWN. The row is that of line 1018 ("every shape but the
+   ones the mend names moves every point, showing and hidden, as the pair before moved it"). The placed rough's generator is
+   pipeline/heads/vince/tripo/fit_head.py and the file holds the word mouthInside 0 times, so the row takes its plain branch, lines
+   1103 to 1107 and 1146: for each shape of shape_pins.json it sums a sha256 over that shape's moves of the pin's points, 12 bytes a
+   point, and lists the shape if the sum is not the pin's and the mend does not name it; the list must be empty.
+   shape_pins.json (tracked, 12,204 B): rough points 7,439, which is every point of the head's draw, so 1776 is inside; jawOpen is in
+   it; theMendNames is []. A changed 12 bytes at 1776 in jawOpen gives another sha256, so jawOpen is listed.
+   Not known by file: whether that row reads green on the placed rough today (I have not summed jawOpen's sha256 on the placed file).
+ WHAT A RUN WOULD NEED (not run): a made rough file, which is a make; that file with a film file in a folder of its own named by
+   VINCE_HEAD_DIR (test line 38), nothing laid in public/assets/men; one start of vitest on tests/faces.head.vince.test.ts (43 s on
+   Dec 9 by my print of that day), alone, with the lead's word (B6686 (6)). Short of a make, ONE python read could sum that sha256 in
+   memory for the placed jawOpen and for jawOpen with the more at 1776; that would be a read, not the test's run.
+ For the row to read green with jawOpen changed, theMendNames would have to name jawOpen or the pin be written again; neither is
+   mine to do (B6630 (3)), and neither is asked here.
+
+DATED NOTE to gt16_paper.txt (37aa1b43), part F, not reworded there: it says "the pin files not being open to me". That is WRONG.
+ pipeline/heads/vince/tripo/shape_pins.json is a tracked file of the tree and I have read it here by file. What stays UNKNOWN is the
+ row as run.
