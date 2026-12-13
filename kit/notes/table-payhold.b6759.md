@@ -5399,3 +5399,29 @@ Order: 1 and 2 first (numbers), then 3, 4 (the place, the world's ticks unmoved)
 By file: money.ts l.63 on 0743e0b4 names "the lead's B4436 (1) and B4459 (1), Dec 8, 2026" as the half turn of the player's
 stacks (l.75), and tests/table.stackband.test.ts names them too. Neither is in agent/blender-table 9b6eac12 (`git grep`, 0 lines).
 They are rulings on the half turn, not on l.118. No paper of mine holds them as rulings to me: NOT HELD stands.
+
+## 45.84 B7436 (4): the forecast of the smallest trial, pushed before its start
+
+The code: scratch a99544fb5cf515fa479c0715e8cfeafae53e4acf on agent/blender-table-trial-topuphold0743, a branch of its own laid on
+0743e0b4 (as the floor's was), NOT run. Nothing is named by it; no bar reads it; no test of record is changed.
+
+Where it differs from 45.83 (c), my own paper: the waiting step is in money.ts (`stepHeldStacks`) with 3 lines in index.ts, not 20
+lines in index.ts; the src is 95 lines added and 7 taken off (money.ts 93, cards.ts 5, index.ts 4), not about 50; the row file is
+169 lines with seven parts, not about 90. With no numbers for a seat (`TOPUP_TRIAL` is empty in the src) every line does what it
+did. The row sets made-up numbers for Vince and takes them off again; it says in its own words that the numbers are made up and
+that it shows the table's lines and not a man's hand. The lead's B7436 (3) is in it for the trial alone: a payment after a top up
+of the trial is paid from the top up's own stacks that still wait, the lowest number first, then by height.
+
+The start: ONE start of TWO processes in turn (kit/notes/b7436/tools/run.sh.txt): `npx tsc --noEmit`, then, only if it is exit 0,
+`npx vitest run tests/table.topuphold.test.ts`. No line is changed inside it.
+
+| | forecast | low | high |
+|---|---|---|---|
+| the type check | 5 s, exit 0 | 4 | 8 |
+| the row file | 3 s, exit 0, 7 of 7 green | 1.5 | 6 |
+| the whole | 8 s | 6 | 14 |
+
+Bound: 17.5 s for the whole (the type check ended at 10 s, the row at what is left of 17.5 s). Ended by its bound, or not exit 0:
+I stop and mail; no second try. Gates: / free and memory available each at or over 1,640 MB.
+What I am least sure of, said before: the code and the row were written without being run, so a type error or a red part is
+possible; it would be a red of the trial and not of a test of record.
