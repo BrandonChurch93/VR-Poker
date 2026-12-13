@@ -6737,3 +6737,7 @@ references/approved), by b7633.driver.py. Check set first: the copy
 must read H 1.7922 and 1.8205 and 0 clipped on 4,960 and 5,580 px,
 else the level is not said. The level rests on my tone's model; P3
 may not be drawn through that tone: said with it.
+
+## B7633 5: the one start as it went, 4:51 AM MT Dec 13 (B7633; item 322)
+
+Paper B7633_7_ONE_SHORT_PAPER.md at 9fbf5b0de. Both launches exit 0 in 30 s; the pattern was found 0 times in the served text in each; NO still. The grant is SPENT; no start stands granted now. P3's own level read from the copy: PATCH 0.3539, CHEEK 0.3963.

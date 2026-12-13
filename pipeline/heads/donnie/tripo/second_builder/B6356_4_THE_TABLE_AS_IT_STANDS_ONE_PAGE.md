@@ -9854,6 +9854,34 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   regular expression is found once on the file.
   Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+322. Added 4:51 AM MT Dec 13: B7633: the one start drew no still (pattern found 0 as served); P3's own level.
+  Paper at 9fbf5b0de.
+  Item 322 (B7633 5 and 7): THE ONE START DREW NO STILL; P3's
+  OWN LEVEL. Paper B7633_7_ONE_SHORT_PAPER.md at 9fbf5b0de;
+  records b7633_one_start.F0.record.json,
+  b7633_one_start.F10.record.json, b7633_one_start.watch.log,
+  b7633_one_read.reads.json.
+  MISSES, first: my pattern for Donnie's feltStrength was found
+  0 times in the served text in F0 and in F10 (found 1 on the
+  FILE alone); the second launch began though the first found 0
+  (my script ends only on an exit other than 0 and the tool ends
+  at 0 with no still); why it was not found is NOT KNOWN (the
+  tool kept nothing of the served text near the place); seconds
+  and memory FELL (30 s against 232 to 240; least 3,408 and
+  3,375 MB against 2,150 to 2,330); the page's print back was
+  not reached.
+  THE START: both launches exit 0, 14.8 and 14.4 s, no still, no
+  stop rule; the one answer for lights.ts 265,534 characters,
+  sha256 5140b92f in both, nothing replaced. The grant is SPENT.
+  F0 and F10: PATCH and CHEEK NOT MEASURED. Outcome lines O1 to
+  O7: none read.
+  P3's OWN LEVEL, from my git-ignored copy at the repository's
+  root (check HELD: H 1.7922 and 1.8205, 0 clipped): PATCH
+  0.3539, CHEEK 0.3963, by my tone's model (whether P3 was drawn
+  through that tone is NOT KNOWN). Drawn A beside it: PATCH
+  0.1353 (0.38 of P3's), CHEEK 0.5597 (1.41).
+  Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
