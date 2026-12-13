@@ -29,6 +29,7 @@ interface CutLaughRow {
   laughVariant: number;
   cutTick: number;
   cutStep: number;
+  salCutFlag: boolean;
   nextAction: string;
   nextVariant: number;
   lineId: string | null;
@@ -71,9 +72,16 @@ const main = async (): Promise<void> => {
   if (!Number.isInteger(k) || k <= 0) throw new Error(`bad puppet step k=${k}`);
   const listRead = await readTheList();
   console.log(listRead.said);
+  const redRowsJson = process.env.RED_ROWS_JSON ?? null;
+  const targetRedRows: CutLaughRow[] = redRowsJson ? JSON.parse(fs.readFileSync(redRowsJson, "utf8")).redRows ?? [] : [];
+  const maxEndByNight = new Map<string, number>();
+  for (const r of targetRedRows) {
+    maxEndByNight.set(r.night, Math.max(maxEndByNight.get(r.night) ?? 0, r.windowEndTick));
+  }
   const onlyNight = process.env.ONLY_NIGHT ?? null;
-  const targetNights = onlyNight ? NIGHTS.filter((n) => `${n.preset}:${n.seed}` === onlyNight) : NIGHTS;
-  console.log(`START k=${k} nights=${targetNights.map((n) => `${n.preset}:${n.seed}`).join(",")}`);
+  let targetNights = redRowsJson ? NIGHTS.filter((n) => maxEndByNight.has(`${n.preset}:${n.seed}`)) : [...NIGHTS];
+  if (onlyNight) targetNights = targetNights.filter((n) => `${n.preset}:${n.seed}` === onlyNight);
+  console.log(`START k=${k} nights=${targetNights.map((n) => `${n.preset}:${n.seed}`).join(",")} redMode=${Boolean(redRowsJson)}`);
 
   const allCutLaughs: CutLaughRow[] = [];
   const perNight: Array<{
@@ -121,7 +129,7 @@ const main = async (): Promise<void> => {
     let curLaughSteps: Array<{ tick: number; deltaPitch: number; headAng: number }> = [];
     const activeWindows: ActiveWindow[] = [];
 
-    const maxTicks = 120_000;
+    const maxTicks = redRowsJson ? Math.min(120_000, maxEndByNight.get(label) ?? 120_000) : 120_000;
     while (!world.game.over && world.tick < maxTicks) {
       night.engine.step();
       const tick = world.tick;
@@ -187,6 +195,7 @@ const main = async (): Promise<void> => {
           laughVariant: prevVariant,
           cutTick: tick,
           cutStep: tick / k,
+          salCutFlag: Boolean(sal.cut),
           nextAction: sal.action,
           nextVariant: sal.variant,
           lineId: sal.lineId,
@@ -283,11 +292,33 @@ const main = async (): Promise<void> => {
   const largestCut = [...allCutLaughs].sort((a, b) => b.cutAbsDeltaPitchDeg - a.cutAbsDeltaPitchDeg)[0] ?? null;
   const largestWin = [...allCutLaughs].sort((a, b) => b.maxWinAbsDeltaPitchDeg - a.maxWinAbsDeltaPitchDeg)[0] ?? null;
 
+  const treeCommit = process.env.TREE_COMMIT ?? "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5";
+  const matchedTargetRows = targetRedRows
+    .filter((t) => targetNights.some((n) => `${n.preset}:${n.seed}` === t.night))
+    .map((baseRow) => {
+      const cur = allCutLaughs.find((r) => r.night === baseRow.night && r.cutTick === baseRow.cutTick) ?? null;
+      return {
+        night: baseRow.night,
+        cutTick: baseRow.cutTick,
+        cutStep: baseRow.cutStep,
+        lineId: baseRow.lineId,
+        nextAction: baseRow.nextAction,
+        baseCutDeltaDeg: baseRow.cutDeltaPitchDeg,
+        baseMaxWinDeltaDeg: baseRow.maxWinDeltaPitchDeg,
+        baseMaxWinTick: baseRow.maxWinTick,
+        baseCutHeadAngDeg: baseRow.cutHeadAngDeg,
+        baseMaxWinHeadAngDeg: baseRow.maxWinHeadAngDeg,
+        cur,
+        passCut5: cur ? cur.cutAbsDeltaPitchDeg <= 5.0 : false,
+        passWin11: cur ? cur.maxWinAbsDeltaPitchDeg <= 11.0 : false,
+      };
+    });
+
   const out = {
-    treeCommit: "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+    treeCommit,
     tier: "rough",
     elapsed_s: Number(((Date.now() - t0) / 1000).toFixed(2)),
-    nightsCount: NIGHTS.length,
+    nightsCount: targetNights.length,
     totalSteps: perNight.reduce((a, b) => a + b.steps, 0),
     totalLaughs: perNight.reduce((a, b) => a + b.totalLaughs, 0),
     totalCutLaughs: allCutLaughs.length,
@@ -298,15 +329,27 @@ const main = async (): Promise<void> => {
     largestCut,
     largestWin,
     perNight,
+    matchedTargetRows,
     redRows,
     allCutLaughs,
   };
 
-  const outPath = onlyNight ? "/tmp/b7253_dry_check.json" : "/tmp/b7253_sal_cut_laughs_0743e0b4.json";
+  const outPath = process.env.OUT_JSON ?? (onlyNight ? "/tmp/b7253_dry_check.json" : "/tmp/b7253_sal_cut_laughs_0743e0b4.json");
   fs.writeFileSync(outPath, JSON.stringify(out, null, 2));
   console.log(
     `DONE elapsed=${out.elapsed_s}s steps=${out.totalSteps} laughs=${out.totalLaughs} cut=${out.totalCutLaughs} sounds=${out.totalCutWhileLineSounds} >5cut=${out.over5AtCutCount} >11win=${out.over11AcrossWinCount} red=${out.redRowCount}`,
   );
+  if (matchedTargetRows.length > 0) {
+    const passCut = matchedTargetRows.filter((m) => m.passCut5).length;
+    const passWin = matchedTargetRows.filter((m) => m.passWin11).length;
+    console.log(`TARGET_MATCHED=${matchedTargetRows.length} passCut<=5=${passCut}/${matchedTargetRows.length} passWin<=11=${passWin}/${matchedTargetRows.length}`);
+    for (const m of matchedTargetRows) {
+      const c = m.cur;
+      console.log(
+        `ROW ${m.night} tick=${m.cutTick} (step ${m.cutStep}) ${m.nextAction} ${m.lineId} salCut=${c?.salCutFlag} | cut ${m.baseCutDeltaDeg} -> ${c?.cutDeltaPitchDeg} (ang ${m.baseCutHeadAngDeg} -> ${c?.cutHeadAngDeg}) | win ${m.baseMaxWinDeltaDeg} -> ${c?.maxWinDeltaPitchDeg} @${c?.maxWinTick} (ang ${m.baseMaxWinHeadAngDeg} -> ${c?.maxWinHeadAngDeg}) | <=5:${m.passCut5} <=11:${m.passWin11}`,
+      );
+    }
+  }
   if (largestCut) {
     console.log(
       `LARGEST_CUT: ${largestCut.night} cutTick=${largestCut.cutTick} (step ${largestCut.cutStep}) cutDelta=${largestCut.cutDeltaPitchDeg} deg (|${largestCut.cutAbsDeltaPitchDeg}|) line=${largestCut.lineId} sounds=${largestCut.lineStillSounds}`,
