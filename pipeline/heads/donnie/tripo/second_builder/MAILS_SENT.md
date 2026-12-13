@@ -1764,3 +1764,14 @@ Item 298 at 9e91958be. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT by 10:55 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7467, words committed before sending, 11:03 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7467, 11:03 PM MT, Dec 12. Root free 2160 MB.
+MISSES FIRST: B7440's "rest" also holds the head's felt term and the wrap. The light's file holds five place steps of Donnie's own, unsaid before; none covers the patch's skin.
+Guard: 3.2487 is NOT the drawn px at the patch: the head's own picture's texel under the FRONT CHEEK. Drawn: PATCH 3.6954, CHEEK 1.9404.
+Paper B7467_4_ONE_SHORT_PAPER.md. PATCH over CHEEK, MODEL: 1.9045 = picture 0.975 x grade 1.000 x light's colour 1.030 x tone step 1.897. A reading: the tone step on a low level lays the rise. The lights' shares hold neither grade nor tone.
+(b) Shares need ONE start of three runs: 330 to 400 s, bound 500.
+(c) F3 must show that side.
+Item 299 at d1491a09b. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
