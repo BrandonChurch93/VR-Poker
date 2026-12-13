@@ -1,0 +1,62 @@
+# B7295 (3): clip S, by file, no start, no drawing. The 14 steps 12138 to
+# 12151 from pictures already drawn: 0743e0b4 at the LEFT, (a9) 584b454a
+# at the RIGHT, each cut at drawn size (the sheets' box x 1396..2205,
+# y 519..897: 810 x 379 px). Three mp4 files from the same 14 frames,
+# at 60, 15 and 5 a second. NO NAME, HASH OR MARK IS DRAWN IN A FRAME.
+#   python3 b7295.clip.py.txt          (in /home/user/prints)
+# A frame: 1,656 x 404 px: grey 96, 12 px left, between and right, 12 px
+# above, 13 px below (404 and not 403: this kind of mp4 needs even sides).
+import subprocess, hashlib, os, sys
+from PIL import Image, ImageChops
+BOX = (1396, 519, 2206, 898); GREY = (96, 96, 96); W, H = 1656, 404
+D31 = "/home/user/stills/b7031"; D04 = "/home/user/stills/b7204"
+D67 = "/home/user/stills/b7267"; TMP = "/tmp/clipS"
+OUT = "/home/user/stills/b7295"
+def left(t):
+    return f"{D31 if t <= 12144 else D04}/strip.t{t}.w12138.0743e0b4.rough.png"
+def right(t):
+    return f"{D67}/strip.t{t}.w12138.584b454a.rough.png"
+frames = []
+for i, t in enumerate(range(12138, 12152)):
+    a = Image.open(left(t)).convert("RGB"); b = Image.open(right(t)).convert("RGB")
+    assert a.size == b.size == (2720, 1530)
+    f = Image.new("RGB", (W, H), GREY)
+    f.paste(a.crop(BOX), (12, 12)); f.paste(b.crop(BOX), (12 + 810 + 12, 12))
+    p = f"{TMP}/f{i:02d}.png"; f.save(p); frames.append(f)
+print(f"frames made: {len(frames)}, each {W} x {H} px, steps 12138 to 12151")
+SET = ("-c:v libx264 -preset veryslow -crf 10 -g 1 -pix_fmt yuv420p "
+       "-vf scale=out_color_matrix=bt709:out_range=tv "
+       "-colorspace bt709 -color_primaries bt709 -color_trc bt709 "
+       "-color_range tv -an -movflags +faststart")
+for r in (60, 15, 5):
+    name = f"b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.{r}fps.mp4"
+    out = f"{OUT}/{name}"
+    cmd = f"ffmpeg -hide_banner -loglevel error -y -framerate {r} -i {TMP}/f%02d.png {SET} {out}"
+    print("COMMAND " + cmd)
+    x = subprocess.run(cmd, shell=True, capture_output=True, text=True)
+    print(f"EXIT {x.returncode} {x.stderr.strip()[:300]}")
+    if x.returncode: sys.exit(1)
+    pr = subprocess.run(
+        "ffprobe -v error -count_frames -select_streams v:0 -show_entries "
+        "stream=codec_name,profile,width,height,pix_fmt,r_frame_rate,"
+        f"nb_read_frames,duration -of default=nw=1 {out}",
+        shell=True, capture_output=True, text=True).stdout.split()
+    by = os.path.getsize(out); sha = hashlib.sha256(open(out, "rb").read()).hexdigest()
+    print(f"FILE {name}")
+    print(f"  bytes {by} ({by / 1048576:.3f} MB); over 4 MB: {'YES' if by > 4 * 1048576 else 'no'}")
+    print(f"  sha256 {sha}")
+    print("  read back by ffprobe: " + "; ".join(pr))
+    # every frame read back from the file beside the frame that went in
+    subprocess.run(f"rm -f {TMP}/back*.png; ffmpeg -hide_banner -loglevel error -y -i {out} "
+                   f"-vf scale=in_color_matrix=bt709:in_range=tv -fps_mode passthrough {TMP}/back%02d.png",
+                   shell=True, check=True)
+    back = sorted(p for p in os.listdir(TMP) if p.startswith("back"))
+    worst = 0; tot = 0; n = 0
+    for i, p in enumerate(back):
+        d = ImageChops.difference(frames[i], Image.open(f"{TMP}/{p}").convert("RGB"))
+        ex = d.getextrema(); worst = max(worst, max(e[1] for e in ex))
+        h = d.histogram(); tot += sum(v * (k % 256) for k, v in enumerate(h)); n += sum(h)
+    print(f"  frames read back as pictures: {len(back)}; beside the frames that went in: "
+          f"the worst difference of a colour value {worst} of 255, the mean {tot / n:.3f}")
+print("MEASURED by the second table's builder. NOT CAST by the first table.")
+print("Headset: UNKNOWN.")

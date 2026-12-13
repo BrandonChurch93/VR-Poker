@@ -1,0 +1,24 @@
+frames made: 14, each 1656 x 404 px, steps 12138 to 12151
+COMMAND ffmpeg -hide_banner -loglevel error -y -framerate 60 -i /tmp/clipS/f%02d.png -c:v libx264 -preset veryslow -crf 10 -g 1 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -an -movflags +faststart /home/user/stills/b7295/b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.60fps.mp4
+EXIT 0 
+FILE b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.60fps.mp4
+  bytes 1622167 (1.547 MB); over 4 MB: no
+  sha256 4bf47aaa4e6a977e02bfb2f58fbbe05e700d94d25cbf2e3a0818099399cbcba9
+  read back by ffprobe: codec_name=h264; profile=High; width=1656; height=404; pix_fmt=yuv420p; r_frame_rate=60/1; duration=0.233333; nb_read_frames=14
+  frames read back as pictures: 14; beside the frames that went in: the worst difference of a colour value 92 of 255, the mean 2.503
+COMMAND ffmpeg -hide_banner -loglevel error -y -framerate 15 -i /tmp/clipS/f%02d.png -c:v libx264 -preset veryslow -crf 10 -g 1 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -an -movflags +faststart /home/user/stills/b7295/b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.15fps.mp4
+EXIT 0 
+FILE b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.15fps.mp4
+  bytes 2274619 (2.169 MB); over 4 MB: no
+  sha256 56b4fd4a8e0a4665474ead631370b63f21bfbc982efd3bb814eca8e466765431
+  read back by ffprobe: codec_name=h264; profile=High; width=1656; height=404; pix_fmt=yuv420p; r_frame_rate=15/1; duration=0.933333; nb_read_frames=14
+  frames read back as pictures: 14; beside the frames that went in: the worst difference of a colour value 92 of 255, the mean 2.116
+COMMAND ffmpeg -hide_banner -loglevel error -y -framerate 5 -i /tmp/clipS/f%02d.png -c:v libx264 -preset veryslow -crf 10 -g 1 -pix_fmt yuv420p -vf scale=out_color_matrix=bt709:out_range=tv -colorspace bt709 -color_primaries bt709 -color_trc bt709 -color_range tv -an -movflags +faststart /home/user/stills/b7295/b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.5fps.mp4
+EXIT 0 
+FILE b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.5fps.mp4
+  bytes 2950313 (2.814 MB); over 4 MB: no
+  sha256 435e0ff65b57d3a99e45985cc19879fc8bd553783e300a57b597bfac3ffbb6af
+  read back by ffprobe: codec_name=h264; profile=High; width=1656; height=404; pix_fmt=yuv420p; r_frame_rate=5/1; duration=2.800000; nb_read_frames=14
+  frames read back as pictures: 14; beside the frames that went in: the worst difference of a colour value 88 of 255, the mean 1.945
+MEASURED by the second table's builder. NOT CAST by the first table.
+Headset: UNKNOWN.

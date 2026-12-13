@@ -1,0 +1,83 @@
+B7295 (3): CLIP S, three mp4 files, by file. No start, no drawing.
+The table's second builder, 6:17 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me: python3 b7295.clip.py.txt (in /home/user/prints)
+-> b7295.clip.out.txt, but for the lines marked as my own eye.
+NOT CAST by the first table. Headset: UNKNOWN against every
+number.
+
+MISSES: two forecast lines of my paper b7290.paper.txt fell.
+ m1. "as an mp4 ... 0.5 to 2 MB": the three files are 1.547,
+     2.169 and 2.814 MB. Two of the three are over 2 MB (none
+     over the lead's 4 MB).
+ m2. "MB on / while made: under 10": free on / went from 8,768
+     to 8,746 MB, 22 MB less, while the frames and the frames
+     read back lay in /tmp. Those are removed again; the three
+     files are 6.5 MB together.
+ Not as my paper said: a frame is 1,656 x 404 px, not 403: one
+ more row of grey below, because this kind of mp4 needs even
+ sides. The cuts are unchanged.
+
+WHAT IT IS
+ The 14 steps 12138 to 12151 (seed 2, the way down S 12138),
+ from the player's seat on rough, from pictures already drawn.
+ LEFT: 0743e0b4. RIGHT: (a9) 584b454a. Each side is the box
+ x 1396..2205, y 519..897 of its picture at drawn size, 810 x
+ 379 px; grey 96 around and between (12 px; 13 below). No
+ name, hash or mark is drawn in a frame; the sides are said in
+ the files' names. The same 14 frames in each file.
+
+THE THREE FILES (on the stills branch beside this paper)
+ b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.
+ 60fps.mp4
+   bytes 1,622,167; frames read back 14; 60 a second, 0.233 s
+   sha256 4bf47aaa4e6a977e02bfb2f58fbbe05e700d94d25cbf2e3a0818
+          099399cbcba9
+ ....15fps.mp4
+   bytes 2,274,619; frames read back 14; 15 a second, 0.933 s
+   sha256 56b4fd4a8e0a4665474ead631370b63f21bfbc982efd3bb814ec
+          a8e466765431
+ ....5fps.mp4
+   bytes 2,950,313; frames read back 14; 5 a second, 2.800 s
+   sha256 435e0ff65b57d3a99e45985cc19879fc8bd553783e300a57b597
+          bfac3ffbb6af
+ Read back by ffprobe -count_frames on each: h264, profile
+ High, 1656 x 404, yuv420p, nb_read_frames 14.
+
+THE TOOL'S SETTING (ffmpeg 8.0.1; R = 60, 15, 5)
+ ffmpeg -framerate R -i f%02d.png -c:v libx264 -preset
+ veryslow -crf 10 -g 1 -pix_fmt yuv420p -vf
+ scale=out_color_matrix=bt709:out_range=tv -colorspace bt709
+ -color_primaries bt709 -color_trc bt709 -color_range tv -an
+ -movflags +faststart <file>
+ -g 1: every frame stands alone, so a player can be stepped
+ one frame at a time.
+
+AN MP4 DOES NOT KEEP THE PIXELS. Each file's 14 frames read
+ back as pictures beside the 14 that went in: the worst
+ difference of a colour value 92, 92, 88 of 255 (60, 15, 5 a
+ second); the mean 2.503, 2.116, 1.945. On the frame of step
+ 12143 of the 5-a-second file: 57 of 669,024 pixels differ by
+ more than 24 of 255 in grey; the grey ground reads back 95
+ for 96.
+
+WHAT I SEE, MY OWN EYE. I cannot play a clip: I have looked at
+the 14 frames read back from the 5-a-second file laid in rows,
+and at the cards' part of steps 12143, 12144, 12145 at twice
+the size. So this is a look at stills, not at motion.
+ - The 14 frames are there in order, 0743e0b4 at the left and
+   (a9) at the right, with no name, hash or mark in them.
+ - On 12143, 12144, 12145 the given-up cards at the LEFT go
+   from tipped up to nearly level, a little more each frame;
+   at the RIGHT they are nearly level already on 12143 and
+   keep about that tilt to 12145. From 12146 I see no
+   difference between the sides.
+ - On those three steps the cards pass behind a glass and a
+   bottle that stand between the seat and them; part of each
+   card is seen through the glass.
+ Whether an eye at the seat catches it in motion: UNKNOWN to
+ me; I have no moving view of it.
+
+The clips go to no reader. M and L are not made. (a8) 72216020
+and (a9) 584b454a stay scratch: not named, not offered,
+nothing laid. Nothing is called MET. Sheet b7267.5 stays with
+me, its key unread. No whole picture is pushed.
