@@ -2133,3 +2133,18 @@ The 0.3: mostly rounding; unrounded, 99.9.
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 5:39 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w; no attachment.
+
+## Mail on B7659, words committed before sending, 6:23 AM MT Dec 13 (147 words by wc -w)
+
+B7659 answered, 6:23 AM MT, Dec 13. Root free 2099 MB. Paper 4b50a86ae. The start is SPENT.
+MISSES FIRST: Q1's cheek floor FELL: 3 px clipped, I wrote 11; the reach dims the brightest px.
+Guard: on film the patch IS dark, 0.24 of the cheek; 0.94 is the head's colour picture. Guard: the pushed sheet holds no px of P3 (B7649 4); the whole one is attached, 4cba9739.
+Exit 0; 234 s.
+Patch, cheek over P3's; cheek px clipped:
+As it stands: 0.38, 1.41; 466.
+Top at half: 0.38, 0.99; 11.
+Q1, reach 0.5, top at half: 0.58, 1.06; 3. Speaks to way 1: part way; still red.
+Q2, bounce doubled: 0.87, 1.43; 232. Speaks to the bounce's amount, not its ground colour.
+None speaks to the shape. Forecast levels STOOD.
+Pushed sheet b7659_sheet.A_T5_Q1_Q2.jpg, 62de2fce.
+No bar MET. By pgrep nothing runs. I stop until ruled.
