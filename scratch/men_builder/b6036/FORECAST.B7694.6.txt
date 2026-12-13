@@ -1,0 +1,5 @@
+FORECAST.B7694.6, the men's builder, 7:54 AM MT, Dec 13. Pushed before these are opened. Reading only; no start.
+MISS of FORECAST.B7694.5: 58.0 stands on 13 lines of my papers, forecast 2 to 12 (FELL by 1 over); it is the going-over's aim for a wrist's way in a drawn step, as forecast. C70 (correction of FORECAST.B7694.5, which is not rewritten): G1's rg over draw.ts printed 54 lines, not 44; inside the forecast 10 to 60.
+J1. My own papers under out/work/men/b6036: rg -n 'S6|S5h|S1 ' over PAPER.B7672.5.md, PAPER.B7676.3.md, PAPER.B7681.4.md, PAPER.B7684.6.md and up to 8 lines around a hit that words S6; PAPER.B7691.4.md whole (cat -n), for the standing lists.
+Forecast: S6 is worded in 1 to 3 of them; PAPER.B7691.4.md 40 to 120 lines.
+Cost: 0 starts, under 3 s. Processes: rg, sed, cat, date.
