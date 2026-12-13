@@ -6772,3 +6772,64 @@ So the height by the reading of 45.107 (a) held: 743.0.
 - The last count the drawn place is over 1 mm off the world: 121.
 
 The hold stays FOUND, NOT MENDED. NOT DONE: C3; T1's line; the 14 test files; a test of record; a build; film.
+
+## 45.109 B7585 6 and 7: the start NOT SPENT (the probe does not go onto 0743e0b4 as pushed); what 0743e0b4 draws, from a kept print; (i) to (iii) by file
+
+Written at 2:43:16 AM MT (clock read by the command that wrote this line). / free 1903 MB, memory available 7353 MB (MEASURED).
+Zero starts. No bar MET, nothing named. Lines are of c3d3f898 unless said.
+
+### (a) B7585 6: NOT STARTED
+The probe as pushed (kit/notes/b7574/zz_holdread.test.ts.txt at 2d3ecf01) writes TOPUP_TRIAL.Donnie at its l.36 and
+TOPUP_TRIAL.Vince at l.37. src/scenes/table/money.ts on 0743e0b4 has no TOPUP_TRIAL (MEASURED: 0 lines by grep; the name
+comes with scratch 796aa9b7). So l.36 would set a field on nothing and the test would stop there before its first print.
+BY FILE, NOT RUN. By B7585 6 the start is not spent. What would go on: the same probe with l.36 and l.37 taken out
+(two lines of the probe's file; not granted, not done).
+
+MY SLIP in 45.108 and the mail of 2:27:59 AM: "NOT READ: what 0743e0b4 draws on these counts". A kept print of 0743e0b4 on
+this play has it for counts 0 to 77: kit/notes/b6759/n.0743e0b4.s3.Vince.txt (ticks 28,600 to 28,700; exit 0, 44.21 s, at
+6:05 AM on Dec 12 by its head; an older probe with the same lines ZZW, ZZD, ZZH). Read now with kit/notes/b7574/read.py.txt:
+- "stands", "hidden true" on counts 0 and 1 (2 lines), drawn at the hold -499.0 940.0 0.0;
+- "goes" on counts 2 to 21, steps "alone true" from count 2; "landed" on 22 to 31; "as-the-world" from 32;
+- the world leaves the hold on count 2 and is at rest from count 32 at -15.3 749.0 9.5; the drawn place is most off the
+  world 108.1 mm (count 8);
+- the stamp stays "by top up" (cut 28,648 from the line of 28,649); hand_R steps 52.1, 53.7, 52.5, 52.5 mm on counts 29 to 41.
+So on 0743e0b4 the stack goes alone to the middle ONCE, with the world, and stays; it does not come back. The going alone
+is 0743e0b4's; the coming back to his pile on count 26 is the trial's (c3d3f898: the world held on his pile).
+NOT READ: 0743e0b4 on counts 78 to 167; 9bb19190 on this play.
+
+### (b) 7 (i): whose line writes Vince's top up one count after the stack's first
+- The stack's first is the tick the game tells the top up: src/game/game.ts l.1208 (pay), taken by src/scenes/table/index.ts l.121.
+- His action is written by his puppet: src/scenes/sal/puppet/respond.ts l.55 orders "top up"; src/scenes/sal/puppet/system.ts
+  l.6: "His state changes only on a puppet step (clock.puppetStepHz)"; l.582, l.600: k = tickHz / puppetStepHz = 60 / 15 = 4
+  (config/showcase.json l.640, l.642). The folder is src/scenes/sal/ (Sal's scene's; it steps all three men: CONTRACT.md l.18).
+- So an action begins on a tick that is a multiple of 4. 28,623 = 4 x 7,155 + 3: his top up begins on 28,624. Donnie's two
+  fall on 47,384 = 4 x 11,846 and 38,868 = 4 x 9,717: the stack's own tick. Every "since" of my three prints is a multiple of 4.
+- The table's line that then writes "known": src/scenes/table/handsteps.ts l.433 (the stamp waits for him) and l.437
+  (`mvKnown = tick`): 28,624, after the first 28,623; l.472 to l.473 then make it go alone.
+- UNKNOWN: whether a call of Donnie's falls on a multiple of 4 by a rule or by chance on these two plays (I did not read
+  which line times a man's move in the game).
+
+### (c) 7 (ii): the smallest change I see, as words; nothing typed
+ONE line, in src/scenes/table/onmove.ts at l.44 (the table's; mine): a thing the trial holds (its data has "heldSince") is not
+asked for the steps of a move that goes alone; it is then drawn where the world has it, on his pile, as Donnie's is, until
+the push's own stamp (handsteps.ts l.448 to l.456, which writes first and known as one tick: not alone).
+It touches no other folder. It changes nothing on 0743e0b4 or a joined top: "heldSince" is written only by the trial.
+Not chosen, not typed. What it leaves: the stack shows on his pile at once on count 0 with no hand at it (FOUND, NOT MENDED).
+
+### (d) 7 (iii): the 72.7 mm steps of hand_R
+- FROM: src/scenes/men/reach.ts l.1016 (`paced`) and l.1026 to l.1027 (the men's builder's file, read only): the wrist goes "as far
+  along the straight way to it from where it was as the steps drawn are of the steps there are: the same length on every step".
+  The way is from where the wrist was before the ante (28,647: -721.8 883.3 -43.1) to the wrist at the touch (28,660: -475.1
+  852.3 111.2): 292.6 mm by the print; the touch is the clip's step 3 (pushsteps.ts l.12), so 4 steps: 73.1 mm each. The print:
+  72.7 on 28,652, 28,656, 28,660; the first share is 54.2 on 28,648 (the clip alone, the stamp not yet the ante's) and 22.4 on
+  28,649 (parts together 62.2 -8.0 40.3: 74.5 mm).
+- On 0743e0b4 the stack is at the middle by then and its stamp is the top up's, cut: the hand goes by the clip, 52.1, 53.7, 52.5.
+  On c3d3f898 the stack lies on his pile under the ante's stamp, 89.7 mm from where the clip alone has the hand at the touch
+  (-528.3 858.1 39.2 on 0743e0b4): the reach takes the hand there.
+- A BAR BOUNDS IT: tests/men.wrists60.test.ts l.113 to l.115 (a test of record of the men's): neither wrist of Vince or Donnie
+  goes over 60 mm from one tick to the next on the nights of seeds 2, 1987 and 3; BAR_MM = WRIST_PACE_M x 1000 (l.45),
+  WRIST_PACE_M = 0.06 (src/scenes/men/drawn.ts l.32). 72.7 mm is over it, on three ticks of seed 3.
+- That test was NOT RUN by me. With TOPUP_TRIAL empty in src (as c3d3f898 has it) the test's nights hold no stack: by file it
+  would not see these steps. With numbers for Vince in src it would: 72.7 mm on 28,652, 28,656, 28,660 by this print. No bar is called.
+
+NOT DONE: the start of B7585 6; C3; T1's line; the 14 test files; a test of record; a build; film. The hold stays FOUND, NOT MENDED.
