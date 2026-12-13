@@ -1,0 +1,4 @@
+10:01:55 PM before the copy: root 1956 MB, /dev/shm 1768 MB, load 0.19, memory 4589 MB
+the copy's src/world/lights.ts: line 1068 changed, ONE line; it reads now: const menCast = Boolean(topShadowCfg) && (frame.tier === "film" || (globalThis as unknown as { __b7419cast?: boolean }).__b7419cast === true) && live.lamp > 0;
+the copy against the clone: src files that differ 1 [Files /dev/shm/c79/src/world/lights.ts and /tmp/b7419/src/world/lights.ts differ ]; lines of lights.ts that differ 1; tools 0; config 0; root files 0
+the copy: 25 names at its top, of them links 18; 16 MB; 1 s; root after 1941 MB
