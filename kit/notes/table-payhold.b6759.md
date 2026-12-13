@@ -8175,3 +8175,9 @@ READS NAMED NOW for B7754 5 (i), (ii), reading only: tests/table.potfree.test.ts
 6 the 407 was to the loop's fetch of agent/blender-table-beat (beat2.sh l.9); 8 lines, beats 15 to 18 twice each; the loop has ENDED by its own count, processes 0.
 SLIP SAID: none found in this entry's reads; each was named on 45.213 first.
 Nothing named, offered or laid. No bar MET.
+
+## 45.215 (11:32:38 AM MT, Dec 13) the one mail of B7754 6, sent 11:32:14 AM MT (clock read alone, immediately before the send)
+The text as sent: kit/notes/b7754/mail.1132.txt (3,897 characters by wc -m, under 4,000). Before it, a read of the remote that writes nothing (ls-remote of two refs): agent/blender-table 9b6eac1253478aabeca12e761f7d7dbb54582aef, not moved; the paper branch at 0f8837e460d4514bf47bd623b3a622385c291dfc.
+SLIP SAID: the mail's 5 (i) leaves out PAGE.5's line (c) (turning a piece at its place: NOT CAST), cut for length; it stands on the page.
+STATE: no start in hand; processes 0; fourteen scratch trees, none named, offered or laid; the hold and the wrist's 72.7 mm FOUND, NOT MENDED; onmove.ts 161, 162 NOT TYPED. The loop has ended; the beat is by hand on this branch; next by 11:51 AM.
+Nothing named, offered or laid. No bar MET.

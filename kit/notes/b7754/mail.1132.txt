@@ -1,0 +1,34 @@
+DISK: / 1,880 MB free (MEASURED).
+ASKED (B7754): 1 one start of potfree; 5 (i) l.91, (ii) the second table's cause, (iii) item 8; 6 the loop's 407.
+FOUND: the start exit 1, 3.045 s, 1 failed of 8, the red l.91 as forecast; G1 to G4 STOOD. No red I did not forecast.
+PAPER (agent/blender-table-trial-payhold0743): forecast 59bdef671a8a52820fb87ba26c018429429d1ea2; result c34450da97b5c852d0d45448c226ff871bba47b3; 5 and 6 at 0f8837e460d4514bf47bd623b3a622385c291dfc, kit/notes/b7754/PAGE.5.md.
+GUARD: none in your hashes or lines.
+
+1. THE START, MEASURED (kit/notes/b7754/t.7892833d.potfree.out.txt): commit 7892833d, changes 0; 1 process (one vitest, one worker), alive before and after 0; lows memory 7,083 MB, / 1,878 MB.
+RED: tests/table.potfree.test.ts l.91, piece 4 (stack.Donnie.11), 0.03629091841339233, bar under 1e-9.
+G1 (l.91 RED, that piece, that number) STOOD. G2 (l.180 four rows NOT RED) STOOD; least gaps 6.7, 6.7, 3.7, 3.7 mm. G3 (other three rows NOT RED) STOOD. G4 (1 of 8, exit 1) STOOD. G5 not run. G6 (it loads) STOOD.
+
+5 (i) l.91 (l.86 to l.91) reads x and z alone: each of the 15 within 1e-9 m of the heap's next place, a place passed over only for the two cards (3 mm). The pass (money.ts l.261 to l.264) is reached only where none of 97 is free at its level; piece 4 finds place 6 free in the form's loop (l.258), so RED as before.
+A laying that moves a piece for its level cannot keep l.91: today's 15 places hold 12 pairs crossing at one level (sum). One that keeps each place and gives the height alone (one level over every stack the outline crosses) keeps it by sum: 0 pairs; 15: 12 levels, 72 mm; 34: 21 levels, 126 mm (today 11, 66 mm). But 7 of 14 (21 of 33) then have no stack one level under holding the middle, and the height is the lander's to give (cards.ts l.198 to l.200, l.365). Not typed, not a way.
+
+5 (ii) BY FILE I find his cause as he does (l.229, l.235, l.239). One thing more: the holder not yet counted can be a stack that already LIES, later in the list.
+Least change, NOT typed, money.ts alone, 6 in, 2 out: lain stacks in first; those on their way after, in the order of pathEnd (cards.ts l.171), each read by levelAt; the import line. NOT READ: the order inside one tick.
+Forecast by test: l.91 RED still (by sum piece 3, stack.Donnie.10, 0.05870226826344990 m; WEAK, my sum holds no pathEnd); l.180 NOT RED; the rest NOT RED, WEAK.
+His night's 34: NOT CAST by me. My own fill of 34 in the order laid, each at the level it lies at: 22 levels, 132 mm, 0 pairs (his 22, 132, 0), 29 of 34 not at their own place.
+
+5 (iii) item 8 is at 8407de8e0fe36f13f250ddca1951130267ff087c, kit/notes/b7746/PAGE.8.md. The hold: least mend held typed and run is W1 (796aa9b7), 115 in, 8 out in 4 table files; it needs the men's numbers. The wrist's 72.7 mm: only on trial trees c3d3f898, d8ea58d1; the one-line mend is the men's reach.ts l.1,006; none in a table file.
+
+6. The 407 was to the loop's FETCH of agent/blender-table-beat (beat2.sh l.9; the push's stderr is thrown away, l.12). 8 lines: beats 15 to 18, twice each; last 11:10:29 AM. The loop's own beat does NOT go again: it ENDED by its own count, processes 0 (MEASURED 11:28 AM). Not started again.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Fourteen scratch trees; 13599457, bad9bef0, 7892833d not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 0f8837e4, paper branch, by hand, 11:31:03 AM; next by 11:51 AM.
+5. No test of record changed, no build, ONE start (granted), no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 0f8837e4, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:32:14 AM MT. Nothing started; the beat by hand.
+Nothing named, offered or laid. No bar MET.
