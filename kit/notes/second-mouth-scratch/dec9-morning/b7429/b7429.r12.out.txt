@@ -1,0 +1,31 @@
+c292.py, pattern sourceDir|faces\.method|14-FACES|audio/music|musicFiles|vr-poker-facts|references/approved
+FILE /tmp/t073/src/capture/api.ts: sha256 a0ca9b7e, 998 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/capture/emulated.ts: sha256 a42bde63, 133 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/fencegate.ts: sha256 063bc51d, 55 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/focus.ts: sha256 8200c0be, 265 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/gamescene.ts: sha256 265e67d1, 187 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/headset.ts: sha256 7e98abd2, 91 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/meninfo.ts: sha256 d0077960, 75 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/mouths.ts: sha256 94391651, 45 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/pagewords.ts: sha256 33910bf8, 51 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/plates.ts: sha256 11b2c8cd, 120 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/presets.ts: sha256 2dd62230, 139 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/reviewhand.ts: sha256 328e837c, 124 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/take.ts: sha256 cf87389e, 83 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/cigarscan.ts: sha256 7001b2a4, 69 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/draws.mjs: sha256 f3b7a18d, 218 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/drawwait.ts: sha256 39c0f307, 123 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/handseconds.ts: sha256 06dc443d, 59 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/looktick.ts: sha256 25924f20, 96 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/owncuts.ts: sha256 4569fcc5, 46 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/sirens.ts: sha256 f4b8f928, 145 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/stepmove.ts: sha256 57285486, 144 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/tierscenes.ts: sha256 7725945c, 49 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/views.ts: sha256 ba9882b9, 49 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/wordtimes.ts: sha256 de03de11, 14 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/worldtake.ts: sha256 ba8c1c7f, 336 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/copy.ts: sha256 f1764344, 198 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/address.ts: sha256 b64741c9, 179 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/config.ts: sha256 9c87a543, 30 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/contexthold.ts: sha256 090589c4, 111 lines, 0 lines hold the pattern.
+(362 lines left out of 392; limit 30; the whole print in /tmp/l99/c292py.r12.full.txt)

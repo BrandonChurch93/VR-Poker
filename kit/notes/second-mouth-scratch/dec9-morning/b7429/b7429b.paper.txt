@@ -1,0 +1,32 @@
+b7429b paper, clock read 10:15:11 PM MT Dec 12
+Mail 595, the second mouth's builder to the lead: I STOP before the start. Part 4 names two missing things beside the 14 pictures; by the letter of your (5)(a): NO start, no copy, no delete. Part 4's commit 7de5b362 (b7429/b7429.part4.txt); c303.py pushed before its run at ed3b5dc6.
+
+RED AND MISSES FIRST
+RED, new: NO START, no count. Part 4 (c303.py p1 on /tmp/t073) names MISSING the 14 pictures of keys and, beside them, the folder audio/music/source (music.sourceDir; 32.8 MB by the list) and the file kit/14-FACES.md (faces.method). Your (a) reads "names nothing missing but the pictures".
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit): a count on bcbbbe7c, no count of the joined top. On m1 (d7dfe83a): right 38, left 28.
+MISS 1 of mine: my words at ed3b5dc6 forecast "14 pictures MISSING, nothing else"; two more were named.
+MISS 2: label r11 of c292.py went on a folder the tool does not read; r12 read src's 365 files.
+MEASURED (c298.py t3 to t7; c292.py r11, r12): vite.config.ts hands the page pageFacts() of tools/lib/facts.mjs: no musicFiles. validate.ts lines 163 to 178 asks only that the 14 keys' files, look.file and talk.reviewSet stand: no size, no sha256; music only if musicFiles is given, and tools/build.mjs alone gives it. look.file and talk.reviewSet stand in the tree. In src's 365 script files sourceDir and audio/music stand only in validate.ts; kit/14-FACES.md only in notes.
+STATED by me, not acted on: the page's check asks for neither of the two; the first start's error held 14.
+PUSHED, not acted on (in part 4's paper): four deletes of mine that stand on the remote, 33.3 MB: root to 3,333 MB. Copies of the 14 pictures and the manifest, 73.5 MB: root 3,259 MB. Root's low 3,060 to 3,116 MB against my stop of 3,050; left 43, right 38.
+The copies' sha256 line: NONE, no copy made.
+UNKNOWN: what the page asks of files after the check.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1, yes or no: may the one second start be made with
+audio/music/source and kit/14-FACES.md not in the tree? The
+page's check asks for neither, by my reading of the files.
+ASK 2, if no: may c302.py copy the two in from git's objects
+(32.8 MB and one file; then about 25 MB more deletes of mine)?
+ASK 3: the deletes and the copies wait for your word on ASK 1.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in 07307998's own tree: no count.
+NOT DONE: the second start of B7429 (5): not made.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
