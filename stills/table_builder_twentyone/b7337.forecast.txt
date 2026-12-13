@@ -1,0 +1,49 @@
+B7337 (4): FORECAST, PUSHED BEFORE THE ONE START
+The table's second builder, 6:51 PM MT, Dec 12, 2026 (clock read).
+Written before the start; nothing has run. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no test of record changes; nothing named, offered
+or laid.
+
+THE START (one, alone, no retry)
+ bash /tmp/b7337.sh        (the runner: b7337.sh.txt)
+ On the joined top 07307998cb2eca1b0b812caa47e09c7a6c1c002a,
+ detached, 0 changes. The trial's test file as at aef3b018
+ (tests/table.potapart.test.ts, git blob 506808c5a717), copied
+ UNCHANGED to an untracked tests/zz_potapart.test.ts (sha256
+ 27c7083c58b5216a0180a64c6055c2d7f5e623ac6d5a211ed24fc617e3359
+ 4f1); taken out again; then home. No file of the tree changed.
+ It runs: NO_COLOR=1 npx vitest run --project unit
+          tests/zz_potapart.test.ts
+ Bound 63 s, the lead's (my paper a88c2d8d said 65; 63 is
+ ruled and is the one in the runner). No start under 1,640 MB
+ on the available column or under 2,000 MB free on /; stopped
+ under 1,600 MB available.
+
+THE FORECAST, seeds 2 | 1987
+ f1. EXIT 1; Tests 2 failed (2): RED.
+ f2. 25 to 50 s by the wall.
+ f3. Pots of 2 pieces or more read to their end: 12 | 13.
+ f4. Pieces: 200 | 247.
+ f5. Drawn off their place before the world's own tick or more
+     than 4 ticks after it: 150 | 206.
+ f6. The most pieces off their place on one drawn tick: 34 |
+     36.
+ f7. Pairs out of the world's order 0 | 0; steps over 50 mm 0
+     | 0; the largest drawn step 48.65 | 48.67 mm.
+ f8. Least on the available column 6,000 MB or more; free on /
+     less by under 30 MB.
+ GROUND: f1, f6: handsteps.ts, money.ts and onmove.ts are the
+ same blobs on 07307998 as on aef3b018, where the test was
+ written red. f3 to f7: my run of Dec 11 on ab14c7dc
+ (b6398.4e.potapart-on-joined.print.txt), 34.16 s.
+ WHAT MAY MAKE f3 TO f7 FALL (git diff --stat ab14c7dc
+ 07307998 on what the test brings in): onmove.ts (10 lines),
+ src/core/instances.ts, sendonce.ts, world.ts. Whether any of
+ them moves a night's pots or a drawn step: UNKNOWN before the
+ run.
+ A FALL TO BE SAID AT ONCE: green on a seed; the probe not
+ running; the most on one tick other than 34 | 36.
+
+AFTER IT: the probe file removed; the tree's status said; a
+fallen line written before anything further.
