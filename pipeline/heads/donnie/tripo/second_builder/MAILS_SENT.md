@@ -1737,3 +1737,16 @@ Item 296 at b866ed68d. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 10:14 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7440, words committed before sending, 10:37 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7440, 10:37 PM MT, Dec 12. Root free 2163 MB.
+MISSES FIRST: my first read of (c) reached shapes the px do not show; read once more, finer. Two listings ran long. Strengths stand on paper as READ.
+Guard: nothing differs. Your 3: "the picture" is the head's OWN colour picture; "all three" meant the STILLS, and holds in the colours; 3.2487 and 2.6289 are its texel red over green under the front cheek and the CHEEK set.
+2, no start: B7440_2_ONE_SHORT_PAPER.md.
+(a) The patch's light: lamp-bounce 0.762, fill 0.139, man-top 0.021; the cheek's man-top 0.567. Hemispheres cast no shadow.
+(b) No look's row covers the patch.
+(c) No step makes the patch's body.
+(d) By paper: no light casts a shadow; forecast: patch unmoved.
+Item 297 at e15785b32. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
