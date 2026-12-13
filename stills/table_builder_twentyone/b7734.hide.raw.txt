@@ -1,0 +1,12 @@
+STILL /home/user/stills/b7728/strip.t14900.s2.13599457.rough.png sha256 de89706e8d61413c28dae46a811a72580a8f8edcc1f31c86e5d4139897580c81: the cut's own
+STILL /home/user/stills/b7728/strip.t14900.s2.07307998.rough.png sha256 91185cc6c8edfd49e46eecc38dbb59ca84fe3a34994175dc9222e26ee116ed03: the cut's own
+CARD BACK colour at (1336, 622) on 07307998: (134, 62, 55); on H there: (251, 220, 195)
+CARD BACK colour at (1510, 663) on 07307998: (134, 62, 54); on H there: (251, 220, 194)
+THE BOX x 1164..1554, y 521..861: 390 by 340 = 132600 px
+px that differ in the box: 58139; their bound x 1164..1553, y 585..834
+FELT px in the box: H 30551; 07307998 36406; FELT on 07307998 and not on H 12042; FELT on H and not on 07307998 6187
+CARD BACK px in the box: H 15906; 07307998 13764; on 07307998 and not on H 4431; on H and not on 07307998 6573
+CARD BACK groups of 40 px or more on H: 44: 2889 px, x 1164..1353, y 521..614 ; 2380 px, x 1368..1514, y 521..611 ; 1336 px, x 1516..1553, y 570..613 ; 698 px, x 1412..1512, y 688..719 ; 552 px, x 1300..1371, y 632..650 ; 479 px, x 1386..1446, y 661..682 ; 460 px, x 1380..1436, y 720..743 ; 293 px, x 1289..1328, y 747..766
+CARD BACK groups of 40 px or more on 07307998: 26: 5801 px, x 1164..1514, y 521..635 ; 1336 px, x 1516..1553, y 570..613 ; 977 px, x 1478..1539, y 650..675 ; 714 px, x 1317..1357, y 613..630 ; 309 px, x 1302..1368, y 682..688 ; 293 px, x 1270..1310, y 750..766 ; 278 px, x 1379..1410, y 731..749 ; 235 px, x 1321..1355, y 776..791
+PAPER-coloured px among those that differ on H: 25173; the highest at y 585, the lowest at y 831, x 1168..1547
+PAPER-coloured px among those that differ on 07307998: 29729; the highest at y 585, the lowest at y 831, x 1172..1544

@@ -155,3 +155,39 @@ ROUND 5, named at 10:44:01 AM MT, not yet made (no start)
      V2 07307998 has 2 groups of CARD BACK of 200 px or more;
         H has at most 1.
      V3 FELT px in the box: fewer on H than on 07307998.
+
+ROUND 5 as made, written at 10:45:17 AM MT
+ 5a made: the page raw names 60 STACK rows and 5 CARD rows; the
+ 5 cards are card.13, .31, .34, .38, .48, spot row, in the
+ picture at x 1606 to 1624 px: outside the box. The two red
+ backs of my look are NOT NAMED by my rows.
+ 5b made: /tmp/b7734hide.py written, parsed, run once:
+ python3 /tmp/b7734hide.py > b7734.hide.raw.txt, exit 0.
+ THE FORECASTS:
+ V1 FELL: CARD BACK px in the box H 15906, 07307998 13764. My
+    colour rule (45 about (134, 62, 55)) also takes the dark
+    band at the top of the box and the stacks' dark sides: THE
+    RULE WAS TOO WIDE, a fault of my tool.
+ V2 FELL: 07307998 has 8 groups or more of 200 px or more (26
+    of 40 or more); H 44 of 40 or more.
+ V3 STOOD: FELT px H 30551, 07307998 36406.
+ Two fallen forecasts of mine, written and pushed here before
+ any further tool.
+ROUND 6, named at 10:45:17 AM MT, not yet made (no start)
+ 6a. A SECOND TOOL, /tmp/b7734hide2.py, the same two stills,
+     their sha256 checked the same way. ITS RULE:
+     - CARD BACK, tighter: no channel more than 25 from
+       (134, 62, 55).
+     - bound L: x 1317..1357, y 613..630; bound R: x 1478..1539,
+       y 650..675 (the two groups of the first tool on 07307998
+       at the places of the two red backs of my look). In each
+       bound, per still: CARD BACK px; PAPER px (the first
+       tool's paper rule).
+     - the band: y 521..640, the box's whole width, bound L left
+       out: px of the first tool's wide colour on 07307998 that
+       are PAPER on H, with their bound; and the other way.
+     FORECASTS:
+     W1 bound L: H has 0 CARD BACK px.
+     W2 bound R: H has fewer than half of 07307998's.
+     W3 the band: 300 to 900 px of the dark colour on 07307998
+        are PAPER on H; the other way under 50.
