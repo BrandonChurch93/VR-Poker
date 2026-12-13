@@ -1,0 +1,9 @@
+FORECAST.B7694.4, the men's builder, 7:51 AM MT, Dec 13. Pushed before any of these is opened. Reading only; no start. Tree: my checkout de06a74e.
+MISSES of FORECAST.B7694.3, said as read: none in the counts (onmove.ts 185 lines, handsteps.ts 482, money.ts 316; F5 printed 5 names: src/scenes/men/latestep.ts, src/scenes/men/reach.ts, src/scenes/table/draw.ts, cards.ts, onmove.ts). F4's rg was NOT RUN: the sed of F1 to F3 answered it. The lines the lead carried as handsteps.ts l.284, l.300 are not those lines in my tree (here l.296 to l.309 are placeOnMove): that tree is not mine and is NOT READ.
+Sums on my kept print wide.b7691.txt (my own file, no forecast owed, said here): its lines B7542 DR name each stack on a move by id.
+Files named now, the first table's, READ ONLY:
+G1. src/scenes/table/draw.ts: wc -l; rg -n 'where|"man"|drawnOnMove|hidden|visible' (each line holding a word); sed of up to 60 lines around the hit where a thing is or is not drawn.
+G2. src/scenes/table/onmove.ts: sed -n '1,100p' (waitingForHisAction, stepsOnMove, withNamedTouch) and rg -n 'notOutYet|hidden' (line numbers).
+G3. rg -n 'waitsWith|delayTicks' src/scenes/table (each line, with its file); no further file is opened by sed without a pushed line.
+Forecast: draw.ts 150 to 700 lines; G1's rg 10 to 60 lines; the answer (lean): draw.ts does not draw a thing whose where is "man", so the 19 (Vince) and 16 (Donnie) waiting at the man's point are not drawn; or it draws them, and then they stand 195 mm over the felt at one point; or UNKNOWN. G3 3 to 20 lines.
+Cost: 0 starts, under 5 s. Processes: wc, rg, sed, git, date.
