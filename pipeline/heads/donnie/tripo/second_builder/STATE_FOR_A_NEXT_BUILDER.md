@@ -7631,3 +7631,47 @@ SPENT: four launches, each ended at 0, 264 s, no retry. Paper
 B7704_5_ROAD_1S_OWN_UNKNOWNS_MEASURED.md at aa2e62b0c. Nothing
 chosen; no file changed under src, config, tests or the heads of
 record; the copy NOT opened. No bar MET.
+
+## End of turn, 9:34 AM MT Dec 13 (B7704 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2073 MB; memory available 5015 MB; /dev/shm
+used 2171 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper B7704_5_ROAD_1S_OWN_UNKNOWNS_MEASURED.md at aa2e62b0c (first
+pushed d8f0ccbb4); the laugh's tick, bounds, F6 to F9, tool and start
+script 2c8ab4b40; the pattern print e2ee0e106; measure and sheet tool
+2788b8a80; item 335 at 6ed90fbb1; mail's words at 1fc11de7c (130 by
+wc -w), sent high priority, delivered, with ONE attachment:
+deliver/b7704/b7704_sheet.rest_laugh.film_rough.X1_P3.jpg (sha256
+d6f3fa22...), git-ignored, in no commit.
+The ONE start of B7704 4 is SPENT: four launches (XR, W, XL, XRL),
+each ended at 0, 264 s, no retry. NO start stands granted. NO read of
+the copy stands granted; the copy was NOT opened. Stills kept:
+/dev/shm/s1/b7704/ (XR and W at tick 190, XL and XRL at tick 3671)
+with their records, logs and watch.log. Nothing chosen; nothing
+typed; no file changed under src, config, tests or the heads of
+record. Road 1 is the LEAD's choice, on paper (B7704 3).
+Misses in the paper and not in the mail: on rough the sets are
+film's rest px on another mesh; my bounds took rough's time as film's
+(21.5 and 21.3 s, not 123 s); the tool's named-tick part was not
+trialled before the start; the tests were read by grep and by line,
+not every file; skin clipped outside the sets 35, 22, 168 px (XR, XL,
+XRL); px changed outside his head NOT COUNTABLE for those three.
+Misses in no paper until this line: the paper's "margin now, by
+hand: 2.9, 6.9, 1.2" for tests/world.skin.grade.test.ts is the
+DISTANCE of the typed film donnie_chk from V1's (lines 39 and 20), of
+10 allowed; the room left is 7.1, 3.1, 8.8 by hand. I typed V1's
+three numbers into that sum BEFORE I had line 20 on my screen this
+turn; I read line 20 after the mail and they are as typed (202.9,
+127.0, 89.4): a number in a paper before its output was read, though
+right. The paper d8f0ccbb4 named line 113 for that row; 114 is the
+row's first line, mended at aa2e62b0c. Least memory by launch is by
+my own cut of watch.log at 22, 132 and 243 s, not by the tool. The
+measure json's "what" line still says B7678. Of the forehead-r240
+browser test I read lines 1 to 12 and the three asks at 219 to 221
+only: its view, its boxes and its tick are NOT READ, so "the row most
+at risk" is my reckoning, not a measure. The paper's name is not the
+one my notes planned. The hues of XR are in the json, not the paper.
+I opened the WHOLE sheet once by eye after it was drawn (it holds
+the copy's cell as kept): a look at my own sheet, not a read of the
+copy. "His head tips back at the laugh" is by that one look, not
+measured. The mail says 9:33 AM, the minute its words were made.

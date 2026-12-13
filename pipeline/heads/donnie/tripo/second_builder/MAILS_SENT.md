@@ -2255,3 +2255,5 @@ attached:
 h.X1_P3.jpg sha256
 d6f3fa224d4a36beb77a156c114dd0c4774a1f84ddaa3d2e2d841def8862c61a. Root 2073
 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 9:34 AM MT Dec 13, high priority, delivered; the words above, 130 by wc -w; ONE attachment: the whole sheet (git-ignored).
