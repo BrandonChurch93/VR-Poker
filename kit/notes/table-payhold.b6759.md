@@ -7376,3 +7376,6 @@ bound 65). No retry. / free 1,913 MB after, memory 7,371 MB. The forecast's comm
 
 NOT DONE: a second start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1;
 9bb19190 and 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
+
+MEND of 45.125, my wording: "lying there 24 ticks" is wrong as written. By the print the stack is drawn going 20 ticks
+(28,625 to 28,644) and drawn landed 4 ticks (28,645 to 28,648): 24 ticks drawn off the world in all.
