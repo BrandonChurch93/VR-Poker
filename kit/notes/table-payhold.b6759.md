@@ -6309,3 +6309,36 @@ B7540 6 gives Donnie's four as leaving on counts 0, 5, 8, 11 (the men's, his nig
 38868 on c1b279ea (45.92). The lead says they are not lined up; my paper stands for my print.
 
 Mended in the commit after 3e12b864: two line numbers of 45.98 (money.ts l.161 for l.162; reach.ts l.871 for l.870).
+
+## 45.99 B7545 5: the forecast for C1 by the number, pushed BEFORE the one start
+
+Written at 12:52:18 AM MT (clock read by the command that wrote this line). / free 1907 MB, memory available 7363 MB (MEASURED).
+
+THE START: ONE start of ONE process (the count of processes: 1), kit/notes/b7545/run.sh.txt at 4a983c55c1c71fa98944bfdab488fb4dae7a8a72: 9bb19190 as it is, no
+line under src, the probe's one line with "call.0" 44 in place of 56 (kit/notes/b7545/probe.44.diff.txt), the same print:
+`ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts`.
+Seconds 55, low 48, high 66, bound 82. Alone (pgrep first), no retry. Before it: / 1,640 MB or more (my standing limit;
+B7545 5 says 1,500: I keep the higher) and memory 5,000 MB or more; up to five reads 60 s apart, then mail and wait.
+
+FORECAST, each one answer (counts from 38868; m is the print of 45.97, k the print of 45.92). RECKONED from m's drawn
+places and k's world places moved 68 counts (k against m moved 80 counts: 0.00 mm apart on every count they share).
+
+| stack | world's place leaves pile 0 | world at rest from | most apart in the ride (44 to 68) | most apart after the let go |
+|---|---|---|---|---|
+| 20 | count 70 | 99 | 45.6 mm, count 67 | 154.5 mm, count 75 |
+| 21 | count 73 | 102 | 42.6 mm, count 67 | 211.5 mm, count 76 |
+| 22 | count 76 | 105 | 42.7 mm, count 67 | 281.0 mm, count 75 |
+| 23 | count 79 | 108 | 40.4 mm, count 67 | 259.5 mm, count 78 |
+
+- NOT DRAWN ("stands hidden true"): count 0 and counts 25 to 43, as on m (20 counts with count 0; my "19 counts" of 45.97
+  left count 0 out, which k has too).
+- Drawn, the four: as-the-world 1 to 24; rides 44 to 68; goes from 69; landed from 78, 82, 86, 78; as-the-world again
+  from 99, 102, 105, 108 (the world at rest), at k's rest places. Steps "touch 38912 letGo 38936 alone false".
+- Drawn over 1 mm off the world: counts 48 to 96, 100, 103, 106.
+- Donnie's own 121 lines: 0 differ from m (the reach reads the stamp, not the world's count). hand_R on 38893: 55.2 mm.
+- The other stacks' 727 lines: 0 differ from m. Lines ZZW 818, ZZD 694, ZZH 694. Exit 0, 1 passed.
+
+WHICH PRINT WOULD MAKE IT FALL: a leave count other than 70, 73, 76, 79; a most-apart number more than 0.3 mm from the
+table (the print rounds to 0.1 mm) or on another count; a drawn part of the four on another count than above; any of
+Donnie's own lines or of the other stacks' lines differing from m; a line count other than 818, 694, 694.
+It is a read on scratch: no bar MET whatever it prints. It cannot show drawn and world together; I forecast they are not.
