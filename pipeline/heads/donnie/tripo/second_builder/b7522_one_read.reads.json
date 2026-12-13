@@ -1,0 +1,483 @@
+{
+ "what": "B7522 4: one read of stills X and Y beside kept A and kept F (control)",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "P3": {
+  "PATCH": 1.7922,
+  "CHEEK": 1.8205
+ },
+ "fitBox": [
+  860,
+  1130,
+  380,
+  720
+ ],
+ "stills": {
+  "A": {
+   "PATCH": {
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "H": 3.6954,
+    "clippedPx": 0,
+    "overP3": 2.0619,
+    "levelDrawn": 0.1499,
+    "levelBeforeTone": 0.1353,
+    "HBeforeTone": 2.5721
+   },
+   "CHEEK": {
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "H": 1.9404,
+    "clippedPx": 466,
+    "overP3": 1.0659,
+    "levelDrawn": 0.5531,
+    "levelBeforeTone": 0.5597,
+    "HBeforeTone": 2.5616
+   },
+   "PATCH_over_CHEEK": 1.9045
+  },
+  "X": {
+   "PATCH": {
+    "means": [
+     249.3,
+     199.4,
+     176.6
+    ],
+    "H": 1.6183,
+    "clippedPx": 1826,
+    "overP3": 0.903,
+    "levelDrawn": 0.6617,
+    "levelBeforeTone": 0.8175,
+    "HBeforeTone": 2.2335
+   },
+   "CHEEK": {
+    "means": [
+     252.1,
+     206.5,
+     183.5
+    ],
+    "H": 1.5557,
+    "clippedPx": 1266,
+    "overP3": 0.8545,
+    "levelDrawn": 0.6913,
+    "levelBeforeTone": 0.9032,
+    "HBeforeTone": 1.9978
+   },
+   "PATCH_over_CHEEK": 1.0402
+  },
+  "Y": {
+   "PATCH": {
+    "means": [
+     250.6,
+     215.6,
+     199.8
+    ],
+    "H": 1.3773,
+    "clippedPx": 1857,
+    "overP3": 0.7685,
+    "levelDrawn": 0.7526,
+    "levelBeforeTone": 1.2183,
+    "HBeforeTone": 1.5433
+   },
+   "CHEEK": {
+    "means": [
+     253.2,
+     215.3,
+     196.1
+    ],
+    "H": 1.4321,
+    "clippedPx": 1340,
+    "overP3": 0.7867,
+    "levelDrawn": 0.7419,
+    "levelBeforeTone": 1.1336,
+    "HBeforeTone": 1.6239
+   },
+   "PATCH_over_CHEEK": 0.9617
+  },
+  "F": {
+   "PATCH": {
+    "means": [
+     159.4,
+     86.1,
+     60.1
+    ],
+    "H": 3.7114,
+    "clippedPx": 0,
+    "overP3": 2.0709,
+    "levelDrawn": 0.1468,
+    "levelBeforeTone": 0.1332,
+    "HBeforeTone": 2.5727
+   },
+   "CHEEK": {
+    "means": [
+     242.4,
+     178.6,
+     148.0
+    ],
+    "H": 1.9525,
+    "clippedPx": 466,
+    "overP3": 1.0725,
+    "levelDrawn": 0.5419,
+    "levelBeforeTone": 0.5497,
+    "HBeforeTone": 2.5674
+   },
+   "PATCH_over_CHEEK": 1.9008
+  }
+ },
+ "against A": {
+  "X": {
+   "by 1 level or more": {
+    "px in the head's fit box": 48773,
+    "px outside it": 66461,
+    "outside: cols and rows": [
+     421,
+     1167,
+     358,
+     980
+    ],
+    "left third (cols 0 to 639)": 27750,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3945,
+      15506,
+      2787,
+      12948,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1245,
+      15791,
+      22414,
+      31150,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6659,
+      2789,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "by 3 levels or more": {
+    "px in the head's fit box": 44301,
+    "px outside it": 57049,
+    "outside: cols and rows": [
+     421,
+     1165,
+     368,
+     963
+    ],
+    "left third (cols 0 to 639)": 24348,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3377,
+      12890,
+      2330,
+      12220,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1180,
+      14436,
+      20116,
+      27827,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      4956,
+      2018,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "largest difference, levels": 218.0,
+   "largest in the left third": 85.0,
+   "PATCH level before tone, times A's (a floor where clipped)": 6.0421,
+   "PATCH level laid before tone": 0.6822,
+   "CHEEK level before tone, times A's (a floor where clipped)": 1.6137,
+   "CHEEK level laid before tone": 0.3435,
+   "CHEEK's laid over PATCH's laid (by hand 0.70)": 0.5035
+  },
+  "Y": {
+   "by 1 level or more": {
+    "px in the head's fit box": 48889,
+    "px outside it": 67068,
+    "outside: cols and rows": [
+     421,
+     1167,
+     358,
+     980
+    ],
+    "left third (cols 0 to 639)": 28193,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      4019,
+      15915,
+      2821,
+      13036,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1248,
+      15910,
+      22379,
+      31181,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6659,
+      2789,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "by 3 levels or more": {
+    "px in the head's fit box": 44640,
+    "px outside it": 58647,
+    "outside: cols and rows": [
+     421,
+     1165,
+     364,
+     963
+    ],
+    "left third (cols 0 to 639)": 25550,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      3558,
+      13755,
+      2510,
+      12493,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      1213,
+      14952,
+      19866,
+      27966,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      4956,
+      2018,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "largest difference, levels": 241.0,
+   "largest in the left third": 115.0,
+   "PATCH level before tone, times A's (a floor where clipped)": 9.0044,
+   "PATCH level laid before tone": 1.083,
+   "CHEEK level before tone, times A's (a floor where clipped)": 2.0254,
+   "CHEEK level laid before tone": 0.5739,
+   "CHEEK's laid over PATCH's laid (by hand 0.70)": 0.5299
+  },
+  "F": {
+   "by 1 level or more": {
+    "px in the head's fit box": 27110,
+    "px outside it": 29960,
+    "outside: cols and rows": [
+     776,
+     1167,
+     679,
+     980
+    ],
+    "left third (cols 0 to 639)": 0,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      21535,
+      26087,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      6659,
+      2789,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "by 3 levels or more": {
+    "px in the head's fit box": 23615,
+    "px outside it": 25166,
+    "outside: cols and rows": [
+     794,
+     1165,
+     686,
+     963
+    ],
+    "left third (cols 0 to 639)": 0,
+    "grid 8 by 4, rows top to bottom": [
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      19402,
+      22405,
+      0,
+      0,
+      0
+     ],
+     [
+      0,
+      0,
+      0,
+      4956,
+      2018,
+      0,
+      0,
+      0
+     ]
+    ]
+   },
+   "largest difference, levels": 217.0,
+   "largest in the left third": 0.0,
+   "PATCH level before tone, times A's (a floor where clipped)": 0.9845,
+   "PATCH level laid before tone": -0.0021,
+   "CHEEK level before tone, times A's (a floor where clipped)": 0.9821,
+   "CHEEK level laid before tone": -0.01,
+   "CHEEK's laid over PATCH's laid (by hand 0.70)": 4.7619
+  }
+ },
+ "seconds": 2.3
+}
