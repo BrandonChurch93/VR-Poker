@@ -1,0 +1,22 @@
+import re,sys
+def load(F):
+    P={}
+    for l in open(F):
+        m=re.match(r"ZZH (\S+) tick (\d+): .*R hold ([\d.]+) mm, to his L hold ([\d.]+) mm; where (\w+)",l)
+        if m: P.setdefault(m[1],{}).setdefault(int(m[2]),{}).update(R=float(m[3]),L=float(m[4]),where=m[5]); continue
+        m=re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)",l)
+        if m:
+            dr=tuple(map(float,m.groups()[3:6])); w=tuple(map(float,m.groups()[6:9]))
+            P.setdefault(m[1],{}).setdefault(int(m[2]),{}).update(step=float(m[3]),dr=dr,tw=sum((a-b)**2 for a,b in zip(dr,w))**.5,part=m[10])
+    return P
+for name in ("fe5aba7b","0743e0b4"):
+    P=load(f"/dev/shm/b7207/p.s10.{name}.out.txt"); print("TREE",name)
+    for i,(a,b) in (("stack.Sal.9",(10745,10830)),("card.38",(23637,23720)),("card.46",(23637,23720)),("card.7",(23637,23720)),("card.8",(23637,23720)),("card.49",(23637,23720))):
+        T=[t for t in sorted(P[i]) if a<=t<=b]
+        mv=[t for t in T if P[i][t]['step']>0.5]
+        far=[t for t in mv if min(P[i][t]['R'],P[i][t]['L'])>100.0]
+        near=min(mv,key=lambda t:min(P[i][t]['R'],P[i][t]['L']))
+        lies=next(t for t in T if all(P[i][u]['tw']<2.0 for u in T if u>=t))
+        lowy=min(T,key=lambda t:P[i][t]['dr'][1])
+        big=max(T,key=lambda t:P[i][t]['step'])
+        print(f" {i}: moves on {len(mv)} ticks {mv[0]}-{mv[-1]}; of them {len(far)} with no hold within 100.0 mm ({far[0] if far else '-'}-{far[-1] if far else '-'}); nearest hold while moving {min(P[i][near]['R'],P[i][near]['L'])} mm at {near}; lies (drawn to world under 2.0 mm from) {lies}; least drawn y {P[i][lowy]['dr'][1]} at {lowy}; greatest step {P[i][big]['step']} at {big}")
