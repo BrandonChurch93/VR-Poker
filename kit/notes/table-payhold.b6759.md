@@ -4172,3 +4172,48 @@ to tick 23,720 about 70 s and about 75 s with the scene's load, bound 93 s; seed
 about 165 s, bound 206 s. (45.52 said about 60 and 130 s, from the take's seconds; these are from the same kind
 of run and stand in their place.)
 No start without the lead's word; a forecast pushed first. Nothing named, offered or laid.
+
+### 45.56 (B7252 (2)): THE COMMIT WITH handsteps.ts ALONE, made with no start, not offered
+741d931e3c82428a8cfb9c5d5f8138e36c8022ca, parent 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, pushed to my branch
+agent/blender-table-trial-stampalone0743. Made by git alone (read-tree of 0743e0b4, one blob set, commit-tree); no
+file of the worktree touched. MEASURED by git:
+| | 741d931e | fe5aba7b | 0743e0b4 |
+| git diff --stat against 0743e0b4 | 1 file, 2 in, 2 out: src/scenes/table/handsteps.ts | 2 files | - |
+| src (tree) | e82f1f9a576fd5f9b8f9b649f0050bd58878b9f3 | e82f1f9a576fd5f9b8f9b649f0050bd58878b9f3 | 50ae684ddd42a0bdef84628f4784fef3b9b4a1d8 |
+| tests (tree) | 165857a128965b45e1b2f3848811363e52d8e56d | 165857a128965b45e1b2f3848811363e52d8e56d | 165857a128965b45e1b2f3848811363e52d8e56d |
+| src/scenes/table/handsteps.ts (blob) | e59e3beae261aba58ef9f72e6f69270e8baa0d1a | e59e3beae261aba58ef9f72e6f69270e8baa0d1a | 11d39dd0c32d2492d38283d1e9151b3777373875 |
+| kit/notes (tree) | 8c70bf878f96fd23cc2ad3c488f31bcf8f02b3aa | aa65ac7011a345b0fa4e5f8de00d2940a328f2f2 | 8c70bf878f96fd23cc2ad3c488f31bcf8f02b3aa |
+git diff --name-only 741d931e fe5aba7b: one name, kit/notes/table-stamp0743.b6484.md. Every other path is equal.
+DOES A CHECK OF RECORD READ kit/notes? BY GREP of 741d931e's text: under tests, 14 lines in 14 files name kit/notes,
+each a comment line, 0 lines of code; under src 4 lines (a .md and three comments), 0 of code; vite.config.ts,
+package.json, tsconfig.json 0; "table-stamp0743" is named 0 times in tests, src, tools, scripts and the configs.
+In the files of the rows I read on fe5aba7b (13 files by name and tests/table.*) the one code line naming kit/ is
+a row's title (kit/13-SHOP.md). NOT TRACED: what a row's imports open at run time; a grep reads text, not a run.
+SO, by the print: the src and tests trees are equal and no row's text reads kit/notes; the 15 checks read on
+fe5aba7b (45.51) carry to 741d931e by the lead's rule in B7252 (2). They were NOT RUN on 741d931e.
+Bar 9 by its letter on 741d931e: the diff names src/scenes/table/handsteps.ts and nothing else (MEASURED). The
+other clauses of bar 9 (`new WeakMap` count, no import from src/shop, no line in src/hands) NOT RE-READ here.
+It is made, not offered. Nothing named or laid.
+
+### 45.57 (B7252 (3)): FORECAST for the first of two starts, pushed before it: seed 10 as drawn, rough, on fe5aba7b
+START 1 of 2: `bash /dev/shm/b7207/p3.sh fe5aba7bfb35c168a4a0bf6d336a1036f55a5bb9 93 10
+stack.Sal.9,card.38,card.46,card.7,card.8,card.49 10740-10830,23630-23720 23720 s10`. night.first, seed 10, the
+sound's list read, rough, every thing drawn each tick, ended after tick 23,720. Probe zz_listmen sha256 9181fbc6...
+(set right before any start: night.first begun with autoplay; 45.55's sha is the older file's). The second start,
+the same on 0743e0b4, is made only if this print stands, with its own forecast pushed first.
+SECONDS: about 75 s; bound 93 s by timeout (93 = 1.24 x 75).
+FORECAST:
+(a) exit 0 inside 93 s; 1 passed; a ZZE line at tick 23,720 or 23,721; the probe taken out, status 0. 7 in 10: the
+    probe has never been run.
+(b) the stamps as my Dec 11 dump has them: stack.Sal.9 first 10,745, "ante" since 10,748, known 10,748; the five
+    cards first 23,637, "fold" since 23,640, known 23,640.
+(c) the steps printed (the giver's): the stack touch 10,768 letGo 10,796; each card touch 23,656 letGo 23,684;
+    cutAt null till the cut, then 10,800 and 23,688. (45.53's sums.)
+(d) the five cards: "stands", step 0.0 mm, from 23,637 to 23,655; "rides" from 23,656 to 23,684; "goes" from 23,685;
+    not cut before the let go. 7 in 10.
+(e) at the touch, 23,656, each card is within 100 mm of Sal's drawn L hold. 5 in 10: I hold no number for a fold.
+(f) the stack: "stands" from 10,745 to 10,767 by the giver's steps. 6 in 10: Sal's scene can name another tick.
+(g) no step of the six things in the two spans over 60.0 mm. 8 in 10.
+(h) disk: / free 1,925 MB or over at the end.
+STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
