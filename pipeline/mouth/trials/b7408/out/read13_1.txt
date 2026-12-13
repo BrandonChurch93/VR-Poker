@@ -1,0 +1,26 @@
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; the head's draw: material 0
+   the material 'clay_head': metal factor 0.0 (named); roughness factor 1.0 (named); the metal and roughness picture's slot {"index": 2, "texCoord": 1}
+   the picture: TEXCOORD_1; {"bytes": 75, "kind": "image/png", "mode": "RGB", "name": "his_roughness_one_number", "picture": 2, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "e363608a3ba80895", "size": [4, 4], "texture": 2, "uri": null, "via": "source"}
+       row 3969: part 4; TEXCOORD_1 u 0.50000, v 0.50000; px (2, 2) of 4 by 4; the nearest px [0, 95, 0]: roughness 0.3725, metal 0.0000; the mean of the 16 px about it [0.0, 95.0, 0.0]: roughness 0.3725, metal 0.0000
+       row 3964: part 4; TEXCOORD_1 u 0.50000, v 0.50000; px (2, 2) of 4 by 4; the nearest px [0, 95, 0]: roughness 0.3725, metal 0.0000; the mean of the 16 px about it [0.0, 95.0, 0.0]: roughness 0.3725, metal 0.0000
+       row 3990: part 4; TEXCOORD_1 u 0.50000, v 0.50000; px (2, 2) of 4 by 4; the nearest px [0, 95, 0]: roughness 0.3725, metal 0.0000; the mean of the 16 px about it [0.0, 95.0, 0.0]: roughness 0.3725, metal 0.0000
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; the head's draw: material 0
+   the material 'clay_head': metal factor 1.0 (named); roughness factor 1.0 (named); the metal and roughness picture's slot {"index": 2}
+   the picture: TEXCOORD_0; {"bytes": 163173, "kind": "image/png", "mode": "RGB", "name": "his_roughness", "picture": 2, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "19906b8699d064c5", "size": [512, 512], "texture": 2, "uri": null, "via": "source"}
+       row 16132: part 4; TEXCOORD_0 u 0.99414, v 0.99414; px (509, 509) of 512 by 512; the nearest px [255, 199, 0]: roughness 0.7804, metal 0.0000; the mean of the 25 px about it [255.0, 199.0, 0.0]: roughness 0.7804, metal 0.0000
+       row 16054: part 4; TEXCOORD_0 u 0.99414, v 0.99414; px (509, 509) of 512 by 512; the nearest px [255, 199, 0]: roughness 0.7804, metal 0.0000; the mean of the 25 px about it [255.0, 199.0, 0.0]: roughness 0.7804, metal 0.0000
+       row 16061: part 4; TEXCOORD_0 u 0.99414, v 0.99414; px (509, 509) of 512 by 512; the nearest px [255, 199, 0]: roughness 0.7804, metal 0.0000; the mean of the 25 px about it [255.0, 199.0, 0.0]: roughness 0.7804, metal 0.0000
+==== THE SIX PATHS AND THEIR BLOBS ON THE PAIR (git rev-parse in /dev/shm/c79, no fetch)
+   the pair: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+   src/scenes/vince/built/headdrawn.ts: e148617d961767f547cc0d6a1818c227c1963a78
+   src/scenes/vince/built/index.ts: e35413a8cb982e7be7dc74b2bbe08dd6f3aa78cc
+   src/faces/head.ts: 9988414b864f376d78dd75d822e1be9451526186
+   src/faces/headcast.ts: 06c575cbb707bc47e2d31380ca10d4db5db5f60c
+   src/faces/glb.ts: 58d9cabab50216ab3f9828ff64c04953789a0745
+   src/world/lights.ts: 100e9233f64047534d45888269ca2980d3b27735
+==== THE ROWS OF THE FORECAST (judged on the mean of the px about each row)
+(N1) HELD | forecast: rough: metal 0 at each of the three rows | came: 3969: roughness 0.3725, metal 0.0000; 3964: roughness 0.3725, metal 0.0000; 3990: roughness 0.3725, metal 0.0000; on TEXCOORD_1
+(N2) HELD | forecast: film: metal 0 to 0.15 at each of the three rows (guess 0) | came: 16132: roughness 0.7804, metal 0.0000; 16054: roughness 0.7804, metal 0.0000; 16061: roughness 0.7804, metal 0.0000; on TEXCOORD_0
+(N3) FELL | forecast: roughness 0.5 to 1.0 at each of the six rows | came: rough 3969: 0.3725; 3964: 0.3725; 3990: 0.3725; film 16132: 0.7804; 16054: 0.7804; 16061: 0.7804
+(N4) HELD | forecast: all six blob hashes are read | came: 6 of 6
+seconds 0.5
