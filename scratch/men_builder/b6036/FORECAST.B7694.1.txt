@@ -1,0 +1,8 @@
+FORECAST.B7694.1, the men's builder, 7:48 AM MT, Dec 13. Pushed before any read. Reading only; no start; nothing typed under src, config or tests.
+Order: B7694 5 (i). Tree read: 07307998 by git show and git ls-tree, no checkout; my checkout stays de06a74e as it is.
+R1. git show 07307998:tests/scene.sal.ended-pace.test.ts | cat -n : prints the whole file, every line with its number. With it: wc -l of it (one number); rg -n '24' over it (each line holding 24); git diff --stat 07307998 de06a74e -- tests/scene.sal.ended-pace.test.ts (0 lines if the file is the same on both).
+   Forecast: 60 to 200 lines; the describe naming 24 stands at or near l.55; 24 stands as a number inside an expect on 1 to 4 lines (lean, not known); same file on both hashes (0 lines).
+R2. My own files, no repo file: out/work/men/b6036/zz_men.b7691.test.ts.txt (my words, the block mix91: rg -n 'mix91|payment|keptThings|pile' and the lines of that block by sed -n) and the kept print /dev/shm/men_builder-b6106/b7272/wide.b7691.txt (rg -n -c and rg -n of the lines my block wrote; head of each kind).
+   Forecast: the column counted every kept thing that is not one of the man's pile, each taken as a stack's box, with no id printed; names by id NOT in the print (lean); if so said NOT READ by name and what a start would need to print.
+R3. git ls-tree -r --name-only 07307998 | rg -n 'handsteps\.ts|money\.ts|onmove\.ts' : prints the path of each file so named. Forecast: 3 to 6 lines, under src/. The files it names and their lines go into FORECAST.B7694.2 before any is opened.
+Cost: 0 starts, 0 MB written but this paper, under 5 s. Processes: git, cat, wc, rg, sed, python3 (paper), date.
