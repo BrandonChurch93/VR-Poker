@@ -1,0 +1,16 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 0; / free 1942 MB; memory available 7420 MB; START 7:08:30 PM; tool sha256 f0f46eec3191429bffcd6ede4d24bc75b530ffca7882726ecc8c2a3dcab77667; take sha256 
+COMMAND VRPOKER_AGENT=table_builder_twenty timeout 98 node /dev/shm/b7207/still-file.deal.mjs --takes /dev/shm/b7347/pay.tick10130.0743e0b4.take.json,/dev/shm/b7347/pay.tick10136.0743e0b4.take.json,/dev/shm/b7347/pay.tick10146.0743e0b4.take.json --tier rough --format 1280x720 --outdir /dev/shm/b7347 --tag 0743e0b4 --again 0 --id card.23
+
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+
+page opened in 9.9 s, tier rough, 1280x720, samples 4, renderer ANGLE (Google, Vulkan 1.3.0 (SwiftShader Device (Subzero) (0x0000C0DE)), SwiftShader driver)
+HANDS pay.tick10130.0743e0b4.rough.png: tick 10130: hand_R under "the game" at (-188.5, 886.7, -505.1) mm; hand_R under "the game" at (-638.0, 813.0, 192.9) mm; hand_R under "the game" at (595.2, 808.8, -148.2) mm
+SEEN pay.tick10130.0743e0b4.rough.png: tick 10130: card.23 in the mesh "every card", drawn at (-200.8, 716.4, -126.5) mm, matrix 1.000000 0.000000 0.000000 0.000000 0.000000 -1.000000 0.000000 0.000000 0.000000 0.000000 -1.000000 0.000000 -0.200828 0.716368 -0.126542 1.000000
+DRAWN pay.tick10130.0743e0b4.rough.png: take pay.tick10130.0743e0b4.take.json (sha256 67610952ac88c2cf, start tick 10130), 1720487 bytes, sha256 cbe0bfd094cb62ee6241ad84611217490dc316a3f5e4772320252e9592efaa5c, drawn in 13.53 s; renders 1, rows 60; the row card.23: not among the rows
+HANDS pay.tick10136.0743e0b4.rough.png: tick 10136: hand_R under "the game" at (-217.8, 886.9, -378.2) mm; hand_R under "the game" at (-634.4, 812.5, 188.7) mm; hand_R under "the game" at (595.2, 808.1, -148.2) mm
+SEEN pay.tick10136.0743e0b4.rough.png: tick 10136: card.23 in the mesh "every card", drawn at (-217.8, 700.7, -29.2) mm, matrix 1.000000 0.000000 0.000000 0.000000 0.000000 -1.000000 0.000000 0.000000 0.000000 0.000000 -1.000000 0.000000 -0.217802 0.700738 -0.029210 1.000000
+DRAWN pay.tick10136.0743e0b4.rough.png: take pay.tick10136.0743e0b4.take.json (sha256 ca39cd88e6c76d5e, start tick 10136), 1718822 bytes, sha256 9cef0fdedfbc1fd59a1fb68d2346fab15c0527482402e907d46526e227b19e91, drawn in 3.75 s; renders 2, rows 60; the row card.23: not among the rows
+HANDS pay.tick10146.0743e0b4.rough.png: tick 10146: hand_R under "the game" at (-218.1, 884.1, -398.6) mm; hand_R under "the game" at (-634.4, 811.8, 188.7) mm; hand_R under "the game" at (595.2, 807.5, -148.2) mm
+SEEN pay.tick10146.0743e0b4.rough.png: tick 10146: card.23 in the mesh "every card", drawn at (-1.1, 725.1, -150.1) mm, matrix 0.116093 0.000000 -0.993238 0.000000 0.000000 -1.000000 -0.000000 0.000000 -0.993238 0.000000 -0.116093 0.000000 -0.001145 0.725127 -0.150120 1.000000
+DRAWN pay.tick10146.0743e0b4.rough.png: take pay.tick10146.0743e0b4.take.json (sha256 11b0ed95d421ef62, start tick 10146), 1719351 bytes, sha256 b27e24e4404316f3f35b7626dd5f2217fd18e3bc0daaf3c60ce8f8424f982da0, drawn in 3.60 s; renders 3, rows 60; the row card.23: not among the rows
+exit 0 seconds 34.009; / free least 1935 MB, after 1942 MB; out/work/site the most 4816 kB, after 0 kB; END 7:09:04 PM

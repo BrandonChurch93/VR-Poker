@@ -1,0 +1,289 @@
+{
+ "what": "strip joined outside the game from six rough stills",
+ "ticks": [
+  10130,
+  10136,
+  10146
+ ],
+ "rows": [
+  {
+   "row": "upper",
+   "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+   "changes": 0,
+   "tier": "rough",
+   "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+   },
+   "head": {
+    "p": [
+     0,
+     1.2,
+     0.898
+    ],
+    "q": [
+     -0.23449547203595825,
+     0,
+     0,
+     0.9721172118600889
+    ]
+   },
+   "preset": "night.first",
+   "seed": 1,
+   "stills": [
+    {
+     "tick": 10130,
+     "pngSha256": "cbe0bfd094cb62ee6241ad84611217490dc316a3f5e4772320252e9592efaa5c",
+     "takeSha256": "67610952ac88c2cf8d0ed69d886c8ad4a472d0932814b56ea6d0d5225205405d",
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0
+    },
+    {
+     "tick": 10136,
+     "pngSha256": "9cef0fdedfbc1fd59a1fb68d2346fab15c0527482402e907d46526e227b19e91",
+     "takeSha256": "ca39cd88e6c76d5e91c835b05978fae5827f2f76653a7d59373e62318d664949",
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0
+    },
+    {
+     "tick": 10146,
+     "pngSha256": "b27e24e4404316f3f35b7626dd5f2217fd18e3bc0daaf3c60ce8f8424f982da0",
+     "takeSha256": "11b0ed95d421ef6220dda9af54591b2b6df5ad7bdbd915e76ca8db92b7d9803b",
+     "commitFull": "0743e0b4e5e8990add0835022de9bcdd1b7c9ec5",
+     "changes": 0
+    }
+   ]
+  },
+  {
+   "row": "lower",
+   "commitFull": "f4ea57888530ae308c5bc308208d8468d27a2f03",
+   "changes": 0,
+   "tier": "rough",
+   "format": {
+    "width": 1280,
+    "height": 720,
+    "name": "1280x720"
+   },
+   "head": {
+    "p": [
+     0,
+     1.2,
+     0.898
+    ],
+    "q": [
+     -0.23449547203595825,
+     0,
+     0,
+     0.9721172118600889
+    ]
+   },
+   "preset": "night.first",
+   "seed": 1,
+   "stills": [
+    {
+     "tick": 10130,
+     "pngSha256": "acdea3340f3a37fbbdb8f1503a7267f145c104ba293610bcfcf9d5eea3d430fd",
+     "takeSha256": "67610952ac88c2cf8d0ed69d886c8ad4a472d0932814b56ea6d0d5225205405d",
+     "commitFull": "f4ea57888530ae308c5bc308208d8468d27a2f03",
+     "changes": 0
+    },
+    {
+     "tick": 10136,
+     "pngSha256": "6090db207a0566b1444478891a62e5a768c1aceaf2121ff965c7fb46c1c7491c",
+     "takeSha256": "ca39cd88e6c76d5e91c835b05978fae5827f2f76653a7d59373e62318d664949",
+     "commitFull": "f4ea57888530ae308c5bc308208d8468d27a2f03",
+     "changes": 0
+    },
+    {
+     "tick": 10146,
+     "pngSha256": "5cca49ec03e2d1bdf00f57bc6868affe83c8e3cc24d548c7526b2d0da79f899c",
+     "takeSha256": "11b0ed95d421ef6220dda9af54591b2b6df5ad7bdbd915e76ca8db92b7d9803b",
+     "commitFull": "f4ea57888530ae308c5bc308208d8468d27a2f03",
+     "changes": 0
+    }
+   ]
+  }
+ ],
+ "cuts": {
+  "10130": {
+   "boxPx": [
+    448,
+    218,
+    240,
+    240
+   ],
+   "cardMiddlesPx": {
+    "0743e0b4 card.7": [
+     588.8,
+     343.1
+    ],
+    "0743e0b4 card.8": [
+     568.8,
+     342.9
+    ],
+    "0743e0b4 card.19": [
+     578.8,
+     343.0
+    ],
+    "0743e0b4 card.23": [
+     548.8,
+     343.4
+    ],
+    "0743e0b4 card.51": [
+     558.8,
+     342.7
+    ],
+    "f4ea5788 card.7": [
+     588.3,
+     333.5
+    ],
+    "f4ea5788 card.8": [
+     568.1,
+     333.4
+    ],
+    "f4ea5788 card.19": [
+     578.2,
+     333.5
+    ],
+    "f4ea5788 card.23": [
+     547.9,
+     333.5
+    ],
+    "f4ea5788 card.51": [
+     558.0,
+     333.4
+    ]
+   },
+   "cardMiddlesInsideBox": "10 of 10",
+   "pxDifferingOver8InCut": 1253,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 1253,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 193
+  },
+  "10136": {
+   "boxPx": [
+    434,
+    242,
+    240,
+    240
+   ],
+   "cardMiddlesPx": {
+    "0743e0b4 card.7": [
+     576.6,
+     370.3
+    ],
+    "0743e0b4 card.8": [
+     555.1,
+     370.1
+    ],
+    "0743e0b4 card.19": [
+     565.8,
+     370.2
+    ],
+    "0743e0b4 card.23": [
+     533.6,
+     370.6
+    ],
+    "0743e0b4 card.51": [
+     544.3,
+     369.9
+    ],
+    "f4ea5788 card.7": [
+     575.5,
+     353.3
+    ],
+    "f4ea5788 card.8": [
+     553.6,
+     353.2
+    ],
+    "f4ea5788 card.19": [
+     564.6,
+     353.3
+    ],
+    "f4ea5788 card.23": [
+     531.8,
+     353.3
+    ],
+    "f4ea5788 card.51": [
+     542.7,
+     352.9
+    ]
+   },
+   "cardMiddlesInsideBox": "10 of 10",
+   "pxDifferingOver8InCut": 1560,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 1560,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 203
+  },
+  "10146": {
+   "boxPx": [
+    533,
+    210,
+    240,
+    240
+   ],
+   "cardMiddlesPx": {
+    "0743e0b4 card.7": [
+     662.1,
+     329.5
+    ],
+    "0743e0b4 card.8": [
+     655.1,
+     335.6
+    ],
+    "0743e0b4 card.19": [
+     664.0,
+     331.0
+    ],
+    "0743e0b4 card.23": [
+     639.5,
+     335.3
+    ],
+    "0743e0b4 card.51": [
+     644.2,
+     332.4
+    ],
+    "f4ea5788 card.7": [
+     662.2,
+     325.5
+    ],
+    "f4ea5788 card.8": [
+     655.2,
+     330.5
+    ],
+    "f4ea5788 card.19": [
+     664.1,
+     326.1
+    ],
+    "f4ea5788 card.23": [
+     639.5,
+     329.2
+    ],
+    "f4ea5788 card.51": [
+     644.3,
+     327.4
+    ]
+   },
+   "cardMiddlesInsideBox": "10 of 10",
+   "pxDifferingOver8InCut": 776,
+   "pxOfCut": 57600,
+   "pxDifferingOver8InFrame": 776,
+   "pxOfFrame": 921600,
+   "pxDifferingOutsideCut": 0,
+   "greatestChannelDifference": 204
+  }
+ },
+ "marks": "the tick over each column, nothing else",
+ "cutScale": 3,
+ "cutResample": "nearest",
+ "size": [
+  6112,
+  1512
+ ],
+ "sha256": "2c9685fd8fe3d89c955c4c2fb7cbc3122101470fe40dcbddcbf5dbc2bce0b276"
+}
