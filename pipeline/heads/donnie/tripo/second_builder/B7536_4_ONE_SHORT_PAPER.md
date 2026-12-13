@@ -87,8 +87,7 @@ again its least lit.
   "2.05 at least unclipped", and the count 564.
 - NOT KNOWN: between times 1.2 (3 px clipped) and times 2 (1,826 clipped)
   where the patch reads P3's 1.7922, and with how many px clipped. By the
-  level alone it would be near times 1.45 to 1.5. No start is asked for
-  here.
+  level alone it would be near times 1.4 to 1.5. No start is asked for here.
 
 Records: b7536_one_start.record.json, b7536_one_read.reads.json,
 b7536_reckoning.reads.json. Stills in scratch only:
