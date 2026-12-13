@@ -1,0 +1,2 @@
+tick begun	kind	how	a	b	height mm	middles apart mm	a at mm	a turn deg	b at mm	b turn deg	a holds b's middle	b holds a's middle	heights	a rest since	b rest since	tick ended
+
