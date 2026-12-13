@@ -2080,3 +2080,13 @@ P3's own level, from the copy, by my tone's model: patch 0.3539, cheek 0.3963; d
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 4:52 AM MT Dec 13, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7638, words committed before sending, 5:02 AM MT Dec 13 (141 words by wc -w)
+
+B7638 answered, 5:02 AM MT, Dec 13. Root free 2109 MB. Papers f7f76bce3, 88d4abb92. Read and start SPENT.
+MISSES FIRST: the cause was mine: the served text is the file reprinted (line ends inside the brackets; .91 and .14 without the 0). F10 clips 120 patch px (forecast 0: FELL) and 3,849 skin px (904 shipped). F10's least memory 2,358 MB (FELL).
+Both exit 0; 113.7 and 112.6 s; least 2,233 and 2,358 MB.
+F0, still e2e7c8b0: patch 0.1270, H 3.7150, 2.07 times, 0 clipped; cheek 466. O1 FELL, O2 STOOD (felt is 6% of the patch); O3 did not happen.
+F10, still f9e9f36d: patch 0.2050, 2.8960, 1.62 times; cheek 509. O4 FELL, O5 STOOD (the gate leaks at ten times), O6 STOOD.
+You read "drawn" rightly. FOUND, NOT MENDED.
+No bar MET. By pgrep nothing runs. I stop until ruled.
