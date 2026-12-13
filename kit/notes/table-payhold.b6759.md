@@ -7263,3 +7263,60 @@ Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
 - (named after the first three, before it is read) for (iii): the probe kit/notes/b7604/zz_holdread.test.ts.txt, what it imports and
   writes into TOPUP_TRIAL, against src/scenes/table/money.ts and index.ts of 796aa9b7 and 9bb19190 by git show and grep; index.ts
   of 0743e0b4 where stampMen is called.
+
+## 45.123 B7624 (8): the three answers on paper, zero starts (reads named first at 84c4be3b and 55a138d1)
+
+Written at 4:28:16 AM MT (clock read by the command that wrote this line). / free 1896 MB, memory available 7350 MB (MEASURED).
+Processes 0. Nothing typed under src, config or tests. Nothing named, offered or laid. No bar MET. Nothing is asked to be started.
+
+### (i) On the trial trees, is the ante's stamp a second stamp, or the first taken off and laid anew (by file, c3d3f898 = d8ea58d1 here)
+NEITHER: it is the ONE stamp with six of its fields written over where it lies.
+- restampFor (handsteps.ts l.448 to l.456) writes mvFirst, mvAction, mvVariant, mvSince, mvKnown and mvCut (null) and nothing
+  else. It calls neither unstampMove (l.341) nor stampMove (l.347). mvSeat, mvKind, mvNth, mvOf, mvFx, mvFy, mvFz, mvFace and
+  mvFromHand stay as the payment's tick wrote them.
+- It is called at money.ts l.166, in stepHeldStacks (l.148), for a stack held for a push, on the tick his action is seen to be
+  the push's (l.162: man.actionSince >= heldSince - 1, a let go number for that action, not the top up).
+- The men's 7 (i) is right of stampMen on my trees too: l.416 writes a since only where none is written; l.438 sets mvCut alone.
+  The trial's restampFor is a second writer of mvSince, outside stampMen, and so goes round l.416. That is what the trial added.
+- THE PRINT (d8ea58d1): 28,648 "ante nth 0 of 1 first 28623 since 28624 known 28624 by top up cut null | from -397.6 743.0 28.4";
+  28,649 "ante nth 0 of 1 first 28648 since 28648 known 28648 by ante cut null | from -397.6 743.0 28.4": the six fields
+  turned, kind, nth, of and the place the same.
+
+### (ii) On 0743e0b4, why the stamp of the payment did not wait and take the ante's 28,648 (by file, handsteps.ts of 0743e0b4)
+It DID wait, one tick, and took the first action he began: the top up of 28,624.
+- stampMen (l.406; called at index.ts l.357 with waitTicks = tickHz / puppetStepHz, its number NOT READ). The payment's stamp
+  has mvFirst 28,623 and kind "ante"; only gather and pot are NAMED (l.389 to l.392), so l.432 rules:
+  `if (man.actionSince < first - 1 && tick - first < waitTicks) continue;` then l.433 to l.437 write what he is doing.
+- 28,623: he is "idle.0 since 28392"; 28,392 < 28,622 and 0 < waitTicks: it waits. 28,624: he is "top up.0 since 28624";
+  28,624 is not under 28,622: it is written, mvAction "top up", mvSince 28,624, mvKnown 28,624. L.432 asks only whether he has
+  begun AN action since first - 1, not whether it is the move's own.
+- After that l.416 writes no since again; when he begins the ante l.438 sets mvCut. Print: "cut 28648" from the 28,649 line.
+- The ante began 25 ticks after first. To take it the stamp would have had to pass the top up by and wait those 25.
+- THE PRINT (kit/notes/b6759/n.0743e0b4.s3.Vince.txt): 28,623 and 28,624 "first 28623 since undefined"; 28,625 "first 28623
+  since 28624 known 28624 by top up cut null"; Vince "idle.0 since 28392" on 28,623, "top up.0 since 28624" on 28,624.
+- Why he tops up before the ante: the men's and the game's; NOT READ.
+
+### (iii) FORECAST of ONE start that would settle my first UNKNOWN (nothing granted; not asked for here)
+The UNKNOWN: whether the stamp written anew gives a wrist step over 60 on this push WITHOUT the laying of money.ts l.240.
+- THE TREE: 796aa9b76 (scratch, on its own branch, not moved): it has the hold and restampFor (money.ts l.166, l.237;
+  handsteps.ts l.448) and NOT the laying; 9bb19190 is 796aa9b7 and 10 lines of money.ts (MEASURED: git diff --stat). No line typed.
+- THE START: ONE process (count of processes: 1), alone, pgrep first: the probe of a32d2b38 (kit/notes/b7604/
+  zz_holdread.test.ts.txt, untracked, taken out after) with `ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1
+  timeout 65 npx vitest run tests/zz_holdread.test.ts` on 796aa9b7. The probe's numbers for Vince: made at -499.0 940.0 0.0.
+- SECONDS: 43, low 37, high 52, bound 65. From the kept time of the SAME probe, seed, man and ticks this night: 42.93 s on
+  d8ea58d1 (3:12:44 to 3:13:27 AM, 45.115). The two lines that carry seconds ("SEATED after", "END tick ... after") will differ.
+- MEMORY: floor 5,000 MB available and 1,640 MB on /, read before. Now 7350 MB and 1896 MB. After the three kept starts of this
+  night memory read 7,354 to 7,363 MB. The most the process takes while it runs: NOT MEASURED.
+- BY FILE, what the probe needs is on 796aa9b7: TOPUP_TRIAL (money.ts l.135), drawnOnMove and stepsOnMove, the men's reach
+  (the same blob). No night was ever run on 796aa9b7: that it runs to exit 0 is forecast, not known.
+- WHAT EACH OUTCOME SAYS (read off the ZZW lines of 28,647 to 28,664):
+  A. the stamp turns to "by ante since 28648" and a hand_R step is over 60: the stamp anew is enough without the laying.
+  B. the stamp turns and no hand_R step is over 60: on this push the over 60 needs the laid place as well.
+  C. the stamp does not turn (it stays "by top up"): the hold did not take the stack on that tree; the UNKNOWN stays.
+  D. exit not 0, or ended by the bound: nothing is settled; mail at once.
+  Which of A and B: I do not forecast it. The wrist at the first touch for a top in the air at the point is not in any print
+  I hold, and I cannot reckon it by file. On 28,648 I forecast 54.2 mm to -672.9 876.8 -20.7, as on every tree printed.
+- It says nothing of the joined top, which has no restampFor.
+
+NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 796aa9b7,
+9bb19190 and 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
