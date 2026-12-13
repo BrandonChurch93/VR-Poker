@@ -1,0 +1,14 @@
+gt20_words_note1.txt -- A DATED NOTE beside gt20_words.txt (48b8a01f), which is not reworded. Clock read 11:25:30 PM MT, Dec 12.
+Written before any run of the drawer, on the lead's B7489 (3). The film file, 9,989,532 B (spare 10,468 B), is not changed.
+
+1. WHAT FELL ALREADY: R3 of gt20_words.txt I fell on its LOW (the film read ran in 0.31 s against "0.5 to 20 s"; print 3b8bdf89).
+2. D1's LOW RESTATED, before the first run: the three-run form in 115 to 540 s (was 150 to 540 s). The high of 540 s, the bound
+   of 675 s and each run's stop at 225 s do not move. The six-run form's 300 to 1,080 s and bound 1,350 s do not move.
+   THE REASON: gt13_draw.print.txt (my own kept print) reads 113, 116, 114 and 112 s for a film run of TWO stills. This start
+   has ONE film run, of four stills; I put on it no less than gt13's least, 112 s. Its two rough runs of four stills each are
+   UNKNOWN; I hold no reading of a rough run by this drawer, so I put 3 s on the two together and no more. 150 s was paper A's
+   number and had no reading under the rough runs.
+3. THE WRAPPER gt20_draw.sh (040a3125) is not changed: its own D1 line still reads the time against 150 to 540 s. If the start
+   ends in 115 to 149 s the wrapper prints FELL on D1 and I say in my mail that the restated low holds, with both numbers.
+   If a time falls outside 115 to 540 s, low side or high, I say it first.
+4. The px forecast for point 1776 (B7482 (3)) is D3 of gt20_words.txt, pushed at 48b8a01f before any tool; it is not restated.
