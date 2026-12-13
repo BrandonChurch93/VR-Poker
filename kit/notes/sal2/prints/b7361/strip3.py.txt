@@ -1,0 +1,25 @@
+# B7370 (3): ONE strip of ticks 92376, 92380, 92384 from the stills kept of B7361's ONE start and from nothing else. Names in the margins; nothing in a cell.
+import time, numpy as np
+t0=time.time()
+from PIL import Image, ImageDraw, ImageFont
+D='/dev/shm/b7361/D'; T=[92376,92380,92384]; BOX=(440,230,880,600); HB=(550,234,740,424); gap=6; LM=150; TM=34
+im={w:{t:Image.open(f'{D}/{w}/t{t}.png').convert('RGB') for t in T} for w in ('stood','wayA')}
+P=lambda s: print('K7370 '+s)
+for t in T:
+    d=np.abs(np.asarray(im['stood'][t]).astype(int)-np.asarray(im['wayA'][t]).astype(int)).max(axis=2)>0
+    P('tick %d: px differing between the rows %d; in the drawn-size box %d; in the head box %d'%(t,d.sum(),d[BOX[1]:BOX[3],BOX[0]:BOX[2]].sum(),d[HB[1]:HB[3],HB[0]:HB[2]].sum()))
+cw=BOX[2]-BOX[0]; ch=BOX[3]-BOX[1]; hw=(HB[2]-HB[0])*3; hh=(HB[3]-HB[1])*3; col=max(cw,hw)
+W=LM+len(T)*col+(len(T)-1)*gap; H=TM+2*ch+2*hh+3*gap+TM
+S=Image.new('RGB',(W,H),(255,255,255)); dr=ImageDraw.Draw(S)
+f=ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf',20)
+ys=[TM, TM+ch+gap, TM+2*ch+2*gap+TM, TM+2*ch+3*gap+TM+hh]
+for c,t in enumerate(T):
+    x=LM+c*(col+gap)
+    dr.text((x+col//2-34,6),str(t),fill=(0,0,0),font=f); dr.text((x+col//2-34,ys[2]-TM+6),str(t),fill=(0,0,0),font=f)
+    for r,way in enumerate(('stood','wayA')):
+        S.paste(im[way][t].crop(BOX),(x+(col-cw)//2,ys[r]))
+        S.paste(im[way][t].crop(HB).resize((hw,hh),Image.NEAREST),(x+(col-hw)//2,ys[2+r]))
+for y,h,a,b in ((ys[0],ch,'as it stood','drawn size'),(ys[1],ch,'way A','drawn size'),(ys[2],hh,'as it stood','head, 3 times'),(ys[3],hh,'way A','head, 3 times')):
+    dr.text((8,y+h//2-24),a,fill=(0,0,0),font=f); dr.text((8,y+h//2+2),b,fill=(0,0,0),font=f)
+S.save('/dev/shm/b7361/strip.b7370.rough.92376-92384.png',optimize=True)
+P('STRIP strip.b7370.rough.92376-92384.png %s: columns ticks %s; rows as it stood, way A at drawn size box %s; then the same two, head box %s at 3 times, nearest px; %.1f s'%(S.size,T,BOX,HB,time.time()-t0))
