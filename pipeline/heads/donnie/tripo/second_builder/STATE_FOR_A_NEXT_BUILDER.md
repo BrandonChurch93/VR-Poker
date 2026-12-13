@@ -5729,3 +5729,16 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7515 4: the second roads' paper pushed, 12:06 AM MT Dec 13 (B7515; item 304)
 
 Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; by paper alone, zero starts. R6 needs a line of the light's file (no sideways number; the men's specs are shared). One start named, not started. Item 304 holds the line. No road chosen; the patch FOUND, NOT MENDED.
+
+## End of turn, 12:08 AM MT Dec 13 (B7515 answered; item 304; paper; mail sent)
+
+- By pgrep 0 run. Root free 2150 MB; memory available 5095 MB; /dev/shm used 2071 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+- Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; item 304 at 4fd4f44b4; mail's words at f0d834966, sent 12:08 AM MT.
+- NO start stands granted. NO read of P3's or F3's copy stands granted. The start named in the paper's (c) is NAMED ONLY, not granted, NOT TRIED.
+- No road is chosen; whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED. Nothing MET.
+- Misses not in the mail (they are in item 304 or the paper):
+  - The mail's first three drafts ran 176, 159, 156 and 152 words by wc -w; the gate held each back; cut to 148. The ending line was shortened again ("no mail promised" left out).
+  - The mail's "cheek brightens 1.5 times" is a hand sum on printed numbers (0.4244 x 0.641 / 0.914 on 0.5597), not a model's print; the paper says so, the mail says only "by hand".
+  - nx is in the head's own file frame; how that frame lies in the room at rest is NOT READ; the named start's place (0.79, 1.25, 0.8) is by the seat's aim, not by a read of the patch's place.
+  - The seats' distance from the table's centre is NOT READ; "Sal and Vince outside the cone" is a sum.
+  - One python helper wrapped the paper's lines and one printed B7477's record (too long a print); no tool ran over a still.
