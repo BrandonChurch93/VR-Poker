@@ -8032,3 +8032,5 @@ This commit is a beat too. The next is owed by 11:00 AM MT. I stand on the lead'
 - a python sum of my own (kit/notes/b7726/sum.py.txt widened); no line of the repo run before the granted start.
 
 ## 45.195 B7737 3 (i) ON PAPER: kit/notes/b7737/PAGE.i.md. The 1 and the 4 are made by the top up's own bringStacks (index.ts l.122) and taken by pushToPot l.154 as the highest; they go by toPot with delay 3 n. MY 1 to 73 and 1 to 61 FALL: by money.ts l.125 with 20 made they are 5 to 77 and 17 to 77, the men's. My 136 and 120 fall: 140 and 136.
+
+## 45.196 B7737 3 (ii) and (iii) ON PAPER: kit/notes/b7737/PAGE.ii-iii.md, sum2.py.txt, sum2.out.txt. FORECAST RED under the form: tests/table.potfree.test.ts l.91 (holds a rule; 13 of 15 places differ by sum, seed 7). BY SUM the form's heap: 22 levels, 132 mm at the bound of 125 mm; 25 levels, 150 mm at 145 mm; 33 levels, 198 mm at 165 mm: a wider bound makes it taller. The deck's middle is hidden from the seat's eye under H and under the form, not today.
