@@ -4,6 +4,8 @@
 # made linear, mean, mean red over mean green) is at or under <target> times 1.05. Beside it the box's three means
 # (px levels), the same scaled so green equals the copy's green, the counts, H over A's 2,144 px. For (1)(c): of
 # the head's own colour picture's texels, how many the grade's mask lets through (the mouth's keep left out).
+# MENDED after its first run: the shown px are ROUNDED to whole levels, as a still holds them (unrounded, the model
+# at f = 1 counted 2,203 where still A has 2,144: px at green 100 exactly fell to 99.99.. and were counted).
 # usage: python3 b7423_model.driver.py <still A> <fit.npz> <look.json> <head.glb> <target H> <copy's R,G,B means> <out.json>
 import io, json, struct, sys, time, hashlib
 import numpy as np
@@ -42,7 +44,7 @@ s0 = back(A[skin]); r1 = lambda a: [round(float(x), 1) for x in a]
 def H(P, m):
     l = lin(P[m]).mean(0); return round(float(l[0] / l[1]), 4)
 def at(fv):
-    P = A.copy(); s = s0.copy(); s[:, 0] *= 1 - mask + mask * fv; P[skin] = show(s); fm = P[like].mean(0)
+    P = A.copy(); s = s0.copy(); s[:, 0] *= 1 - mask + mask * fv; P[skin] = np.round(show(s)); fm = P[like].mean(0)
     return {"f": fv, "H_frontCheek": H(P, like), "frontCheekMeans": r1(fm), "frontCheekMeansScaledToTheCopysGreen": r1(fm * copym[1] / fm[1]), "H_As2144": H(P, dA), "firstBoxDeepRed": int((deep(P) & box1).sum()),
             "ofAs2144Stay": int((deep(P) & dA).sum()), "widerBoxDeepRed": int((deep(P) & box2).sum()), "firstBoxMeans": r1(P[box1].mean(0)), "meansOnAs2144": r1(P[dA].mean(0))}
 rows = [at(round(0.79 - 0.01 * i, 2)) for i in range(40)]; lim = round(target * 1.05, 4)
