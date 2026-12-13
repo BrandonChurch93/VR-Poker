@@ -1,0 +1,114 @@
+B7329 (3): THE ONE TABLE FAULT I WOULD TAKE NEXT. BY PAPER, NO
+START. MY VIEW, marked so.
+The table's second builder, 6:46 PM MT, Dec 12, 2026 (clock read).
+Nothing was started. MEASURED = by git now (the command is
+named) or from a print of mine that is named. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no bar, pin, limit or test of record is touched;
+nothing named, offered, joined or laid.
+
+GUARD: nothing in B7329 differs from my paper. (a9) 584b454a is
+closed as not offered and stays on its branch; the four files
+are not started.
+
+1. THE FAULT (my view: this one next)
+ A POT THAT GOES BY NO HAND IS DRAWN LEAVING ALL ON ONE TICK.
+ The lead's B5402 (3), Dec 9; "the stack lifted in one tick" in
+ the lead's B5208 list (table.NOTMET.table_builder_twentyone
+ .txt, item 4).
+
+2. WHAT IT IS BY FILE ON THE JOINED TOP 07307998
+ By the head of the trial's test (tests/table.potapart.test.ts
+ at aef3b018, its own words): the pot the game pushes to the
+ player is stamped as the dealer's; his action for it is not
+ the pot's, so after the stamp's wait it is written to go
+ alone (src/scenes/table/handsteps.ts, stampMen: mvAlone) and
+ every piece is drawn off its place on ONE tick, while the
+ world's own path of piece k starts 3 k ticks after the first
+ (src/scenes/table/money.ts, potTo). A man's own pot at a seat
+ whose giver has no steps for a pot goes the same way.
+ MEASURED by git now (git rev-parse <tree>:<path>):
+  handsteps.ts  11d39dd0c32d on 07307998, on 0743e0b4, on
+                aef3b018 (where the test was written red)
+  money.ts      199d4873bbb6 on the same three
+  onmove.ts     cbdfe46ec0a6 on the same three and on the mend
+ So the two files the fault lies in are, on 07307998, the
+ files it was read red on. NOT RUN on 07307998.
+ LAST READ BY RUN: on the joined ab14c7dc, Dec 11
+ (b6398.4e.potapart-on-joined.print.txt), seeds 2 | 1987:
+  RED, 2 failed of 2; pots of 2 pieces or more 12 | 13; pieces
+  200 | 247; drawn off their place early or late 150 | 206; the
+  most on one drawn tick 34 | 36 (the test's bar: 2).
+ RECKONED, not measured: at 3 ticks a piece the world sends a
+ pot of 34 | 36 pieces over 99 | 105 ticks, 1.65 | 1.75 s; the
+ drawing sends it on one.
+
+3. WHOSE FILE
+ The table's: src/scenes/table/handsteps.ts and money.ts. A
+ trial stands on origin, branch agent/blender-table-trial-
+ potapart at 34cd2458 (git ls-remote now): TEST aef3b018
+ (tests/table.potapart.test.ts alone, 151 lines) and MEND
+ 34cd2458 (handsteps.ts 16 lines, money.ts 4). Its bars' words
+ are on stills/table_builder_twenty (the test's own head): the
+ first table's. The test is NOT on 07307998: it is no test of
+ record there. The mend's patch against the index of 07307998
+ (git apply --cached --check in a scratch index, nothing
+ written): it applies. Not applied.
+
+4. WHICH NIGHTS ITS CHECK WALKS
+ night.first, seeds 2 and 1987, 70,000 ticks of each, stepped
+ tick by tick; a giver with no steps at the three seats. No
+ man built, nothing drawn, no browser. Seeds 3 and 5: not
+ walked.
+
+5. MY FORECAST IN SECONDS
+ ONE start, the test's file unchanged as an untracked probe on
+ 07307998 detached, taken out again:
+  25 to 50 s by the wall; bound 65 s. (34.16 s on ab14c7dc,
+  Dec 11; 32.19 s on 34cd2458, Dec 9.)
+  Outcome: RED, EXIT 1, 2 failed of 2; the most on one tick 34
+  | 36. Ground: the blobs of section 2.
+ A second, with the mend's two files on 07307998 as scratch:
+  the same 25 to 50 s; GREEN, 2 of 2. Ground: green on
+  34cd2458 on Dec 9 and the same three blobs. What else the
+  test brings in differs between those trees
+  (src/capture/worldtake.ts, src/core): UNKNOWN.
+ Beyond those: the type check (6 s on (a9)); and 14 test files
+ of record on 07307998 import handsteps.ts or money.ts by path
+ (git grep), with table.fansteps (288 s) and table.loosesteps
+ (208 s) that read drawn steps. But for those two I hold no
+ time: UNKNOWN, and I write no range I cannot ground.
+
+6. WHY THIS ONE, MY VIEW
+ a. Where: the middle of the table, the whole pot, 34 | 36
+    pieces at the most, on 12 | 13 pots a night. What stands
+    between the seat and the pot then: not measured, UNKNOWN.
+ b. How long: by the reckoning of section 2, 1.65 to 1.75 s,
+    where (a9)'s difference was 0.133 s.
+ c. Cost: a test and a mend of 20 lines are already written
+    and the patch meets 07307998; its check is 34 s where
+    (a9)'s four files were 513 s.
+ d. It is named by the lead (B5208, B5402 (3)).
+ WHAT I DO NOT HOLD, said plainly:
+  - why the trial went no further after Dec 9. I read its bars
+    4 to 7 and 9 then (b5513.2.potbars.print.txt); its bar 8
+    was not run by me. B6443 (4), Dec 11: not asked of me that
+    day. If the lead or the first table holds it closed, that
+    stands over this paper.
+  - whether a reader has read it; I hold no row.
+  - the six other pot trials on origin (potend, pothand,
+    potlay, potletwarm, potpiles, potpiles-cap8): not read by
+    me today.
+ PASSED OVER, and why:
+  - The pot's stacks in one another while it lies: it lasts a
+    whole hand and by length would stand first. But it is not
+    a mend to carry: it is the third laying, whose bars wait
+    for the lead's word (B5208 (6)), forecast NOT MET before
+    it is built, and not read on any tree since Dec 9.
+  - A rim of Sal's cards through another on "deal the draw":
+    6 ticks, 0.1 s, one way read: the same doubt as (a9).
+  - Donnie's fingers through his fan: the men's file.
+
+MY DEFAULT: nothing made, nothing started. A run on this is an
+unnamed run and is asked first (B6666 (1)); the first table
+directs it.
