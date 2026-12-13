@@ -101,3 +101,40 @@ Nothing called MET on scratch. Nothing named, placed, offered or laid. I wait on
 - A fault of mine, said, not mended: the count of lights.ts lines above ("97 lines in full ... 113") is wrong.
   The ranges it names sum to 99 (13 + 13 + 10 + 12 + 9 + 30 + 12), and with 141 to 156 again, 115.
 - The api.ts lines 181, 375, 413 and 457 named in 4 (b) were seen by search, one line each, not opened round.
+
+## Added at 11:07 PM MT on B7470 6 (i): the copy and the check of 4 (b) (the lines above are left as they stand)
+
+What these lines replace in 4 (b): "The same copy /tmp/b7419, the same one line, checked against the pair
+before and after." /tmp/b7419 is no whole copy: 18 of its 26 top names are links into the scratch clone
+(PAPER_b7460.md sections 4 and 6), public among them, and its check covered src, tools, config and the top
+files only. Nothing here is started and no copy is made; the lead rules.
+
+- (C1) The copy. A new folder under /dev/shm, made while the clone stands on the pair 0743e0b4, status clean:
+  every folder and file of the pair that is on disk in the clone copied as FILES, no link but node_modules
+  (it is in no tree). By du today: src, tools, config and top files 16 MB; public 135 MB (734 files); the other
+  9 folders 214 MB; 365 MB together. /dev/shm reads 1,756 MB free, 1,391 MB after, over its gate of 1,000;
+  root is not touched (public alone would also fit on root: 1,804 MB after, 164 over the gate of 1,640; the
+  whole would not: 1,590 MB).
+- (C2) The one line. src/world/lights.ts 1068 changed as in b7419, and nothing else; printed with the count
+  of lines that differ from the pair's blob 100e9233 (it must be 1).
+- (C3) The clone goes BACK to d3a519d4e before the page starts, so that a link left by mistake reads another
+  tree and the check of C4 shows it.
+- (C4) The check, run BEFORE the page and AGAIN AFTER it, by file: each file of the copy by its blob number
+  (git hash-object) against the pair's tree list. It must print: files in the copy; files whose blob is the
+  pair's; files that differ (must be 1, lights.ts); files in the copy and not in the pair's list (must be 0
+  but for the folder the page builds into, named); names in the pair's list and not in the copy, by count (the
+  2,950 names under public whose blobs are not in this sandbox are expected there; said, not hidden); links
+  found (must be 1, node_modules). Hash time a forecast: 10 s, low 2, high 60; bound 60 s a run.
+- (C5) The drawer prints EVERY path the page asks for and where each was answered from (the copy; my own rough
+  head by route, blob b8de1b3f; the sound by route). So "asked" is MEASURED, and a path answered from outside
+  the copy is seen. It also prints info().plates at each of the four states (src/capture/plates.ts 1 to 9), so
+  whether a plate of words is in the drawn scene is MEASURED and not by file (PAPER_b7470.md).
+- (C6) The address stays as in b7419 and b7430 (mode=capture, tier, w, h, preset; no captions=0), or the
+  bytes forecast for states 1, 2 and 3 would not be the same question.
+- (C7) What would make it stop, added to the list above: C4 before the page not as worded (no page is
+  started); C4 after the page not the same as before; a path asked and answered from outside the copy other
+  than the two routes; state 1's bytes on the true copy not 9da0ca59754e210a (that would itself be a finding
+  on the link: said first, and no cost is read from that run).
+- (C8) The copy and the two checks are stages by file, each bound 60 s, pushed before they run, their prints
+  pushed before any paper. The page is still the ONE start, bound 188 s, forecast 100 s (low 80, high 150).
+- End (i) is unchanged: the counts cannot open the road by themselves. Not granted; not started.
