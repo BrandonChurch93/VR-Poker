@@ -1,0 +1,30 @@
+B7513 (3), words before the two runs. The second mouth's builder. Zero starts. Nothing is MET by either run.
+
+THE TOOL: c307.py, new, ONE file with two modes (heads, fit), so that no second new tool is made.
+It is syntax-checked (python3 -B -c "import ast; ...") before its runs; that check is no run.
+
+RUN 1, alone, once, no retry, bound 60 s (timeout 60):
+ python3 -B /tmp/l99/c307.py 24 h1 heads <A> <B> <C> 1846,2111,2158,2227,7687,7688,7689,8150,8152,8485,8486,8504
+ A = /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (db9ba1f1825a, the joined top's film head)
+ B = /tmp/l99/b7348make/m1.film.glb (d7dfe83a0532, m1)
+ C = /tmp/s113/base.film.glb (1b847a62d9b9, the standing film)
+ It reads the three files and writes none of them. Its print: /tmp/l99/c307py.h1.full.txt.
+ FORECAST, as pushed in b7504.paper.txt: the 12 skin rows at the same place in A and B, 12 of 12; piece rows differ 12 of 12.
+ FORECAST, added now: by file the loop counts as the page read them: A 92 points, least x at row 2111, greatest at 2342;
+  B and C 80 points, least x at row 1705, greatest at 2342; the 12 given are A's not in B and A's not in C.
+  Rows: A and C 12,499 (print c290py); B's rows NOT READ before this.
+ Time: low 5 s, high 40 s. Memory under 500 MB.
+ If the by-file loop counts differ from the page's, my rule by file is not the page's and I say so first.
+
+RUN 2, alone, once, no retry, bound 60 s (timeout 60):
+ python3 -B /tmp/l99/c307.py 30 f1 fit 07307998 /tmp/l99/c299py.w1.tree.json /tmp/t073 /tmp/wtJ
+   bcbbbe7cec31e2bd19432646fd0917d77837c39b pipeline/mouth/fit_mouth.py pipeline/mouth/fit/donnie.json
+ (/tmp/wtJ is named only for its git store: rev-parse and cat-file, no fetch, no checkout; its tree stays as it is.)
+ READ from my kept list c299py.w1.tree.json: at 07307998 fit_mouth.py is blob 64c974808f5d (100,284 bytes),
+  donnie.json is blob d08275491f22 (7,677 bytes).
+ It reads the thin tree's two files (or the clone's store, or gh api into /tmp/l99/c307get.f1/), and the clone's store for
+ bcbbbe7c with no fetch. It writes no file of any tree.
+ FORECAST: at least one of the two differs. fit_mouth.py differs: my guess, no paper under it. donnie.json: no forecast.
+ Time: low 5 s, high 40 s.
+
+A run past its bound, or a need my paper does not name: I stop and mail.
