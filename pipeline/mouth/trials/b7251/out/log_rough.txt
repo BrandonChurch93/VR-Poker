@@ -1,0 +1,17 @@
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+[24 s] frame 46 asked directly: {"index":46,"tick":92}; action laugh, tick 92, tier rough; jawOpen 0.35537 (the walk of b7118: 0.35537)
+[29 s] c1_seat plain: 4.5 s; sha256 9da0ca59754e210a
+[32 s] c1_seat lift: 3.0 s; sha256 d5905d1d7876fc28; points set 419; set to [115,29,29,255]; the colour back true; error none
+[34 s] c5_draws_close plain: 2.4 s; sha256 2c4f14b35ab5317c
+[37 s] c5_draws_close lift: 2.4 s; sha256 2c4f14b35ab5317c; points set 419; set to [115,29,29,255]; the colour back true; error none
+[40 s] c1_seat plain again: its bytes are the plain's: true
+== the lift's drawer, rough: 40 s; cells 2; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}; jawOpen 0.35537; at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the aim: [-0.7625,1.225,0.072]; rows a part: {"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60}
+  the cells: [{"key":"c1_seat","plain":"9da0ca59754e210a","lift":"d5905d1d7876fc28","same":false,"pointsSet":419,"setTo":[115,29,29,255],"coloursOfPart5":{"10 2 2 255":419},"back":true},{"key":"c5_draws_close","plain":"2c4f14b35ab5317c","lift":"2c4f14b35ab5317c","same":true,"pointsSet":419,"setTo":[115,29,29,255],"coloursOfPart5":{"10 2 2 255":419},"back":true}]
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","cells":2,"coloursBack":true,"plainAgainTheSame":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  sound asks not answered with the tip's bytes: []
+  the page's notes (0): []
+the print: /dev/shm/mi/b7251/draw/print_rough.json

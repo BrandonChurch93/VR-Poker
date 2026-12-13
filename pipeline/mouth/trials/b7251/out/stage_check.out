@@ -1,0 +1,6 @@
+bash -n of this chain as pushed (sha256 1fddf167ed15bd6e): exit 0
+node --check of the drawer as pushed (sha256 b8eca613e65e0485, 132 lines): exit 0
+the tip's rough head: 3539896 B, sha256 cf2fda54cd2315dc; meshes: [('eyeball_L', ['NORMAL', 'POSITION', 'TEXCOORD_0'], 0, 241), ('eyeball_R', ['NORMAL', 'POSITION', 'TEXCOORD_0'], 0, 241), ('toothpick', ['NORMAL', 'POSITION'], 0, 60), ('head', ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART'], 68, 7439)]
+   the mesh with the most shapes (head, 68 shapes, 7439 points) holds a part row and COLOR_0: True
+the tip's film head: 9989532 B, sha256 29570caa9cfa7558; meshes: [('eyeball_L', ['NORMAL', 'POSITION', 'TEXCOORD_0'], 0, 417), ('eyeball_R', ['NORMAL', 'POSITION', 'TEXCOORD_0'], 0, 417), ('toothpick', ['NORMAL', 'POSITION'], 0, 60), ('head', ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART'], 68, 28273)]
+   the mesh with the most shapes (head, 68 shapes, 28273 points) holds a part row and COLOR_0: True
