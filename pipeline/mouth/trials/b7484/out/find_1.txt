@@ -1,0 +1,65 @@
+find_b7484.sh; clock 11:22:54 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+blob of src/render/lights.ts on the pair: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:src/render/lights.ts
+==== 1 the switch's word and the mouth's names in lights.ts; pattern: mouthInside|[Mm]outhDark|[Mm]outhDim|vinceMouth|VinceMouth|uMouth|vMouth|aMouth
+exit of the search 1; hit lines 0; files 0; error lines 0
+-- lines, tests and .md left out (at most 60, each cut at 250):
+==== 2 the numbers 0.11 and 0.99 in lights.ts; pattern: 0\.11\b|0\.99\b
+exit of the search 1; hit lines 0; files 0; error lines 0
+-- lines, tests and .md left out (at most 30, each cut at 250):
+==== 3 the part's carried value in lights.ts; pattern: _PART|_part\b|aPart|vPart|partId|partNumber|part >=|part ==|step\(|smoothstep\(
+exit of the search 1; hit lines 0; files 0; error lines 0
+-- lines, tests and .md left out (at most 60, each cut at 250):
+==== 4 where the tier turns a road on or off in lights.ts; pattern: tier === |tier !== |tier == |isRough|rough'|"rough"|'film'|"film"|onBeforeCompile|customProgramCacheKey
+exit of the search 1; hit lines 0; files 0; error lines 0
+-- lines, tests and .md left out (at most 60, each cut at 250):
+==== 5 the same names in other files under src; pattern: mouthInside|[Mm]outhDark|vinceMouth|VinceMouth|uMouth|vMouth
+exit of the search 0; hit lines 14; files 1; error lines 0
+-- lines, tests and .md left out (at most 40, each cut at 250):
+src/world/lights.ts:806: * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+src/world/lights.ts:812:  Boolean(head.userData?.mouthInside || head.parent?.userData?.mouthInside);
+src/world/lights.ts:1349:          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+src/world/lights.ts:1350:          const vinceMouthOn =
+src/world/lights.ts:1355:          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+src/world/lights.ts:1364:            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}
+src/world/lights.ts:1381:              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+src/world/lights.ts:1388:              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHead
+src/world/lights.ts:1436:              ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+src/world/lights.ts:1455:                  ...(vinceMouthOn
+src/world/lights.ts:1457:                        "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+src/world/lights.ts:1493:            const vinceMouthSnippet = vinceMouthOn
+src/world/lights.ts:1494:              ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale
+src/world/lights.ts:1504:              `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFl
+==== 6 the numbers of record in config; pattern: mouthInside|mouthDark|mouthLight|"mouth
+exit of the search 0; hit lines 51; files 1; error lines 0
+-- lines, tests and .md left out (at most 30, each cut at 250):
+config/showcase.json:717:        "mouthClose",
+config/showcase.json:718:        "mouthFunnel",
+config/showcase.json:719:        "mouthPucker",
+config/showcase.json:720:        "mouthLeft",
+config/showcase.json:721:        "mouthRight",
+config/showcase.json:722:        "mouthSmileLeft",
+config/showcase.json:723:        "mouthSmileRight",
+config/showcase.json:724:        "mouthFrownLeft",
+config/showcase.json:725:        "mouthFrownRight",
+config/showcase.json:726:        "mouthDimpleLeft",
+config/showcase.json:727:        "mouthDimpleRight",
+config/showcase.json:728:        "mouthStretchLeft",
+config/showcase.json:729:        "mouthStretchRight",
+config/showcase.json:730:        "mouthRollLower",
+config/showcase.json:731:        "mouthRollUpper",
+config/showcase.json:732:        "mouthShrugLower",
+config/showcase.json:733:        "mouthShrugUpper",
+config/showcase.json:734:        "mouthPressLeft",
+config/showcase.json:735:        "mouthPressRight",
+config/showcase.json:736:        "mouthLowerDownLeft",
+config/showcase.json:737:        "mouthLowerDownRight",
+config/showcase.json:738:        "mouthUpperUpLeft",
+config/showcase.json:739:        "mouthUpperUpRight",
+config/showcase.json:922:          "mouthSmileLeft": 0.25,
+config/showcase.json:933:          "mouthPressLeft": 0.15,
+config/showcase.json:934:          "mouthPressRight": 0.15
+config/showcase.json:937:          "mouthFrownLeft": 0.15,
+config/showcase.json:938:          "mouthFrownRight": 0.15
+config/showcase.json:948:        "mouthFrownLeft": 0.3,
+config/showcase.json:949:        "mouthFrownRight": 0.3,
+seconds .4435
