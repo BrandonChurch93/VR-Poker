@@ -18544,3 +18544,38 @@ The last 0.3 of the patch's shares is mostly rounding
 (unrounded they make 99.9). Nothing is chosen, offered or
 laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7659 4 and 5: Q1 and Q2 drawn; read beside P3's own; the sheet, written 6:22 AM MT Dec 13: item 327
+Item 327 (B7659 4, 5): THE ONE START, Q1 THEN Q2, DRAWN; READ
+BESIDE P3'S OWN; ONE SHEET. Papers B7659_4_BEFORE_THE_START.md
+(e5b80d317) and B7659_5_AFTER_THE_START.md (4b50a86ae); tools
+b7659_start.sh, b7659.sheet.py; reads b7659_sheet.reads.json.
+The start is SPENT.
+MISSES, first: Q1's cheek floor FELL (3 px clipped; I wrote a
+floor of 11): the reach divides by (1 + reach) squared, so it
+dims the brightest px and lifts the turned ones; the before
+paper's line for A at Q2 was muddled (0.29 and 0.30; the line
+is 0.30); the sheet tool's trial ran before its paper. NOT
+READ: the room and the other two men under bounce times 2, his
+eyes' glint at reach 0.5, the rough tier, the laugh.
+Guards to B7659: ON FILM the patch IS dark (0.24 of the cheek
+as it stands); 'not dark, 0.94' is the head's colour picture.
+My paper names ways, not causes. The pushed sheet holds no px
+of P3 (B7649 4 holds B5986 2 and B6164 3); the whole one is
+git-ignored and rode the mail.
+MEASURED (PATCH level, over P3's 0.3539; H over P3's; CHEEK
+level over P3's 0.3963; cheek px clipped): A 0.1353, 0.38;
+2.06; 1.41; 466. T5 0.1339, 0.38; 2.06; 0.99; 11. Q1 (reach
+0.5, top at half) 0.2054, 0.58; 1.68; 1.06; 3. Q2 (Q1 and
+bounce times 2) 0.3084, 0.87; 1.38; 1.43; 232. PATCH clipped 0
+in all. Patch over cheek: 0.24, 0.34, 0.49, 0.54; P3's 0.89.
+Skin clipped 904, 72, 5, 563.
+Forecasts: both PATCH levels STOOD (0.204, 0.307); Q2's floor
+STOOD; Q1's FELL. Outcome A both. 234 s; least memory 2,214
+and 2,173 MB; root least 2,094 MB; pgrep 0 before and after.
+Q1 speaks to way 1 (reach up, top down): part of the way, not
+closed, the patch still red. Q2 speaks to the bounce's AMOUNT,
+which lifts both boxes; not to its ground colour. No still
+speaks to the head's shape. Nothing is chosen, offered or
+laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
