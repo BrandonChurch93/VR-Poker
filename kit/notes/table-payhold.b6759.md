@@ -8100,3 +8100,8 @@ EACH FORECAST (45.200, not re-worded):
 - F9 it loads: STOOD. F10 exit 1: STOOD (by two lines, not the one forecast).
 So 9 of 10 STOOD and F2 FELL. The form as typed on bad9bef0 breaks a rule the tree of record keeps (l.180 is not red on 07307998: STATED by the kept runs, not run again now). What in the 19 lines lets a piece lie at gap 0 to his stack: NOT READ; no cause named.
 A read on scratch calls no bar MET. No retry, no second start. Nothing named, offered or laid. No bar MET.
+
+## 45.205 (11:02:49 AM MT, Dec 13) the mail for B7741 sent 11:02:26 AM MT, 3961 characters: kit/notes/b7741/mail.1102.txt
+Red first (potfree l.180, two rows, not forecast); the start's print; each forecast STOOD or FELL; item 1 by file; item 4 by sum. I stand: nothing typed, nothing started. The beat is kept by hand on this branch; the loop's own beat has not gone again (its log's last line is 15, 10:27:07 AM, by hand).
+Nothing named, offered or laid. No bar MET.
+SLIP SAID: commit 2e319853 carried the mail's file alone; this entry's text was not appended there (a path of mine was not absolute). It is appended here; nothing was moved back or forced.
