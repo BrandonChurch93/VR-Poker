@@ -1,0 +1,11 @@
+b7407.words2.txt, the second mouth's builder, words before a second read by file of B7407 (3). Clock read 9:29:49 PM MT Dec 12 (TZ=America/Boise date).
+
+WHAT THE FIRST READ GAVE (c275.sh k14 beside my run tree's list, MEASURED): between 07307998 and my run tree 4afd7ee6: src, 10 of 13 top entries differ and 1 is on 07307998 alone; src/world: lights.ts differs (99,584 bytes there, 69,227 here), materials.ts differs (17,469, 16,482), baked.ts is on 07307998 alone; tests: 126 differ, 276 on 07307998 alone (6.4 MB); public/assets/men: 8 of 12 differ (42.6 MB on 07307998). My forecast of that read held.
+
+WHAT I READ NOW, by file, zero starts: c275.sh (pushed, unchanged) with label k15, mode list, on 07307998: the root folder, public and public/assets, beside git ls-tree of my run tree's HEAD for the same. It tells whether package.json and the lock are the same (so that /tmp/wt26's node_modules would serve) and which other folders differ, for the size of a thin tree.
+
+FORECAST: package.json or its lock differs; public/assets differs in more folders than men.
+If the tool refuses the root folder as a name, the root's list is NOT READ and I say so.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+The limit 37 and 36 is the lead's STATED one, not a rule of the kit. It names no value and calls nothing MET.
