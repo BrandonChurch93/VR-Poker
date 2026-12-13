@@ -1,0 +1,55 @@
+gt19_paper.txt -- THE PAPER of the lead's B7465 (5), by file and on paper only; nothing of it is run. Written after 11:04 PM MT,
+Dec 12 (clock read 11:04:25 PM), after the make's print gt19_make.print.txt (2153e07c). It grants itself nothing; the lead rules.
+The film file, 9,989,532 B (spare 10,468 B), would be opened for reading only and served to the page from the clone; no byte of it
+changes. Nothing of a look is said. Nothing here is called MET.
+
+A. THE ONE START I WOULD ASK: stills of the copy beside the placed pair
+   THE FILES: the copy /dev/shm/join1/gt19/vince-head.rough.glb (3,539,896 B, sha256 446df41e6e1dde02296a32348d10154c769b413c32f1960c35b68b3f47d0591d,
+   MEASURED by sha256sum after the make); the placed rough and the placed film of the clone, read only.
+   THE WRAPPER: gt13_draw.sh's lines as a NEW file under a NEW name (B7434: a wrapper is changed only when next used), pushed with
+   its words before it runs, with these changes: THREE runs, one after another, never two together:
+     run 1 --tiers rough --head <the placed rough>   run 2 --tiers rough --head <the copy>   run 3 --tiers film --head <the placed film>
+   each with --man Vince --views close,seat --cams (gt13's two cameras) --preset hand.before-draw --w 1280 --h 720 and the two faces
+   --faces laugh,speak --line C6.21 --ticks 60 --speak C6.07 --speakTick 14: by the drawer's own lines 47, 145 and 203 the laugh is
+   drawn at tick 60 and the spoken line at 14 ticks after its first. FOUR stills a run, TWELVE in all; ticks.jsonl printed whole.
+   UNKNOWN by file alone: whether --line C6.21 and --speak C6.07 stand together in one run as Dec 9's draw had them (its six rough
+   stills carry rest, laugh and speak_t14, STATED by its own file names). If they do not, the faces go in two runs a file: SIX runs.
+   THE SECONDS: Dec 9, six rough stills in one start: 33 s (MEASURED then, as gt15_paper.txt line 33 says it); tonight each film
+   run of two stills: 112 to 116 s (MEASURED, gt13_draw.print.txt). Which holds for rough with tonight's wrapper: UNKNOWN.
+     three runs:  LOW 150 s | HIGH 540 s (180 s a run) | THE BOUND 675 s for the start, 25 percent over the high; each run stopped
+                  from outside at 225 s or at what is left of the 675 s, whichever is less; a run that does not exit 0 ends the start.
+     six runs:    LOW 300 s | HIGH 1,080 s | THE BOUND 1,350 s; each run 225 s. Asked only if the three cannot be.
+   THE PROCESS COUNT: one wrapper (bash); in it one node drawer at a time with its own browser; no python; no vitest; nothing
+   beside it. Before it: scratch emptied, free memory and disk written (rule f); no run with root or memory under 1,640 MB; a run
+   ended under 1,600 MB. gt13 MEASURED: memory's low 3,145 MB, root unchanged, /dev/shm 16 MB taken for eight stills.
+   ONE THING THE LEAD MUST RULE FIRST: the drawer's page needs the copies' link /tmp/vh/tip/references/approved (gt13_draw.sh line 23
+   stops without it). The old helper is called by no tool (B7434). The new helper gt15_appr.sh has a word "begin" that lays that
+   link to copies under /dev/shm and a word "end" that deletes them; whether "begin" may run for a start, against "one picture a
+   run" of B7426 (1), is not mine to say. Without a ruling the start cannot be.
+   AFTER THE START, each its own ask: a sheet's tool by python through the guard (pushed first, bound sized), the twelve stills
+   laid in coded cells, the key to /root alone in a mail of its own, the sheet to the clerk only by the lead's hand (B7006 (1)).
+   No copy of an approved picture in the sheet (B5993 (3)(e)).
+   WHAT THE START CANNOT GIVE: any test row; the pins row; whether a reader tells the copy from the placed; any face but the
+   laugh at tick 60 of C6.21 and tick 14 of C6.07; any view but close and seat; any preset but hand.before-draw; anything of the
+   film tier with the mend (there is no made film file); row B; a word of mine on a look.
+
+B. WHAT THE FILM TIER WOULD NEED (this mend does not touch the film file)
+   1. The film head has its own points (28,273 rows, 50,600 triangles, MEASURED in gt11_rows.print.txt); 1776, 4022 and 4023 are
+      numbers of the rough head alone. Whether the film head's band has a side over 90 at any face: UNKNOWN; no read of mine
+      tonight is on the film file's band.
+   2. So first ONE read by file on the placed film: row A's band and sides there, at the same 13 faces and jawOpen alone; if a
+      side turns over 90, which shape carries it and the least amount at which point (the gt16 and gt17 reads again, on film).
+   3. Only if that read shows a side over 90: a make on a /dev/shm copy of the film file. On rough the make changed 9 bytes in
+      place and the size stayed (MEASURED). If film's jawOpen is sparse too and the entry passes no min or max, a make ADDS 0 B:
+      the film file would stay 9,989,532 B (spare 10,468 B). That is a forecast to be pushed before such a make, not a measurement.
+      If a min or max were passed, its text in the JSON chunk changes and the size may; then the spare is said first (rule j).
+   4. The pin shape_pins.json holds 68 shapes for film too (28,273 points, read with jq). The row of line 1018 would read red on
+      film as on rough until the pin names jawOpen, by the hand the lead names at a lay (B7465 (3)).
+   5. A commit that concerns the film file begins "film 9,989,532 B (spare 10,468 B): "; no second commit of a film file without
+      the lead's word (B6120); nothing placed before two readings and the lead's mails to the faces' owner and the mouth's builder
+      (rule i; I mail no owner, B6361).
+   6. If the film read shows NO side over 90, the film tier needs nothing for row A, and the two tiers then differ in jawOpen at
+      one point of rough alone. Whether that is wanted is the lead's to rule.
+
+C. NOT CLAIMED: nothing of a look; no row as vitest runs it; lines 8 and 9 of the NOT MET list stay as they are. Nothing placed,
+   named, offered or laid. The copy is in no commit.
