@@ -1,0 +1,29 @@
+# b7742pairs2.py: the crossing pairs by id (B7742 3). No draw, no start. Rule and forecasts: b7740.reads.txt round 7a.
+import json, math, sys
+sys.path.insert(0, "/tmp")
+HX, HZ, TH = 67.0, 31.5, 6.0
+def corners(x, z, yaw):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in ((HX, HZ), (HX, -HZ), (-HX, -HZ), (-HX, HZ))]
+def depth(A, B):
+    d = 1e9
+    for P in (A, B):
+        for i in range(2):
+            ex, ez = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]; L = math.hypot(ex, ez); ax, az = ex / L, ez / L
+            pa = [p[0] * ax + p[1] * az for p in A]; pb = [p[0] * ax + p[1] * az for p in B]
+            d = min(d, min(max(pa), max(pb)) - max(min(pa), min(pb)))
+    return d
+for name, fn in (("bad9bef0 (the form)", "/home/user/stills/b7742/first.t14900.bad9bef0.take.json"), ("07307998", "/home/user/stills/b7728/first.t14900.07307998.take.json")):
+    things = json.load(open(fn))["slices"]["things"][0][1]["list"]
+    P = []
+    for t in things:
+        if t and t.get("kind") == "stack" and t.get("where") == "table" and t.get("data", {}).get("spot") == "pot":
+            x, y, z = (v * 1000 for v in t["p"]); yaw = 2 * math.atan2(t["q"][1], t["q"][3]); P.append((x, y, z, yaw, corners(x, z, yaw), t))
+    pairs = [(P[i], P[j], depth(P[i][4], P[j][4])) for i in range(len(P)) for j in range(i) if abs(P[i][1] - P[j][1]) < TH - 0.05 and depth(P[i][4], P[j][4]) > 0.001]
+    same = sum(1 for a, b, d in pairs if math.hypot(a[0] - b[0], a[2] - b[2]) < 0.01 and abs(a[1] - b[1]) < 0.01)
+    onemove = sum(1 for a, b, d in pairs if a[5]["data"].get("mvFirst") == b[5]["data"].get("mvFirst") and a[5]["data"].get("mvSeat") == b[5]["data"].get("mvSeat"))
+    print(f"TREE {name}: pairs crossing {len(pairs)}; of them with one place and one height (middles under 0.01 mm apart) {same}; of them both of one move (one mvSeat and one mvFirst) {onemove}; depths in mm, deepest first: {' '.join(f'{d:.2f}' for a, b, d in sorted(pairs, key=lambda p: -p[2]))}")
+    if len(pairs) <= 6:
+        for a, b, d in pairs:
+            print(f"  PAIR {a[5]['id']} and {b[5]['id']}: depth {d:.2f} mm; middles {math.hypot(a[0] - b[0], a[2] - b[2]):.2f} mm apart on the plane")
+            for g in (a, b): print(f"    {g[5]['id']} at ({g[0]:.2f}, {g[1]:.2f}, {g[2]:.2f}) mm, turn {math.degrees(g[3]) % 360:.2f} deg, asleep {g[5].get('asleep')}; data {json.dumps(g[5]['data'])[:330]}")

@@ -280,3 +280,32 @@ ROUND 7, named at 11:00:00 AM MT, not yet made (no start)
      0.0315, cap and bound (line numbers alone), then those
      lines, 12 at most. For B7742 4: which bound is the file's.
  7c. my own look at the two JPG copies (6d), then the paper.
+
+ROUND 7a and 7b as made, written at 11:00:44 AM MT
+ 7a made: /tmp/b7742pairs2.py parsed, run once, exit 0.
+ P1 FELL: none of the form's 3 pairs has one place: their
+    middles are 73.39, 49.37 and 34.02 mm apart on the plane,
+    each pair at one height (857.00, 785.00, 845.00), sharing
+    42.54, 38.34 and 63.00 mm.
+ P2 FELL FOR TWO, AND A FAULT OF MY TOOL: its line says 3 of 3
+    of one move, but two of the pairs have no mvSeat and no
+    mvFirst written in the take and my tool counted nothing
+    equal to nothing as one move. By the fields printed: pair
+    Donnie.9 and Donnie.6 has one mvFirst 13795 (stood); pairs
+    Donnie.13 and Donnie.10, and Sal.12 and You.14: not shown.
+    What the print does show for all three: the two pathT0 of
+    a pair are 3 counts apart (13795 and 13798; 11183 and
+    11186; 13653 and 13650).
+ 7b made: money.ts l.109 to 113: potPlace; l.111 radius =
+    min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 *
+    sqrt(n)). His sum.py.txt l.16: r = min(0.125 - SZ/2, ...).
+ Written and pushed here before any further read or tool.
+ROUND 8, named at 11:00:44 AM MT, not yet made (no start)
+ 8a. BY FILE at 07307998: a search under src for potDiscRadius
+     (git grep -n, names with KEY left out; name and line
+     number alone), then the one line that sets it.
+ 8b. my own look (the read tool) at two local JPG copies:
+     /home/user/stills/b7742/jpg/sheet3.t14900.s2.jpg and
+     /home/user/stills/b7742/jpg/pot3.t14900.s2.bad9bef0.plain
+     .jpg. STATED, said in the paper.
+ 8c. the heartbeat, then the paper b7740.paper.txt.
