@@ -1,0 +1,26 @@
+== read_1, 6:51 PM; the reader as pushed at cfa6452fe
+the control: sha256 cf80c7d9a17622e5; in the box under Lum 12 | Lum 32 | luma 12 | luma 32: [123, 571, 102, 506]; the painted still: sha256 e2b9494865c4ef39
+(P0) HELD | forecast: the control has cf80c7d9a17622e5; 123 under Lum 12, 571 under Lum 32 | came: cf80c7d9a17622e5; 123, 571
+film's part mask (the flat colours within 70): whole-still px a part {'skin': 23494, 'upper teeth': 0, 'lower teeth': 0, 'tongue': 19, 'gums': 0, 'lining': 0, 'hair': 5259, 'brow': 855}; unsorted 2145; px of the still that differ 31772
+   in the box (2,075 px): {'skin': 854, 'upper teeth': 0, 'lower teeth': 0, 'tongue': 12, 'gums': 0, 'lining': 0, 'hair': 0, 'brow': 33}; unsorted 1047; not changed 129
+   the unsorted px of the box by the NEAREST flat colour, no limit: {'skin': 12, 'upper teeth': 0, 'lower teeth': 0, 'tongue': 2, 'gums': 824, 'lining': 0, 'hair': 153, 'brow': 56}
+   px of the control's box by film's mask: all | skin | upper teeth | lower teeth | tongue | gums | lining | hair | brow | unsorted | not changed
+   under Lum 32: 571 | 0 | 0 | 0 | 6 | 0 | 0 | 0 | 0 | 487 | 78
+      its unsorted px by the nearest flat colour, no limit: {'skin': 2, 'upper teeth': 0, 'lower teeth': 0, 'tongue': 1, 'gums': 347, 'lining': 0, 'hair': 112, 'brow': 25}
+   under Lum 12: 123 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 123 | 0
+   under luma 32: 506 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 446 | 59
+   under luma 12: 102 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 102 | 0
+(P2) FELL | forecast: of the 571 under Lum 32: lining 105 to 125; gums 200 to 250; tongue 5 to 20; upper teeth 0 to 10; lower teeth 0 to 5; skin 150 to 240; hair 0 to 30; brow 0; unsorted and not changed together 10 to 70 | came: all 571: lining 0; gums 0; tongue 6; upper teeth 0; lower teeth 0; skin 0; hair 0; brow 0; unsorted 487; not changed 78
+   the px under Lum 32 on NO part of rough's mask (b7311's 227), by film's mask: all | skin | upper teeth | lower teeth | tongue | gums | lining | hair | brow | unsorted | not changed: 227 | 0 | 0 | 0 | 2 | 0 | 0 | 0 | 0 | 150 | 75
+(P3) FELL | forecast: of the 227 on no part of rough's mask, skin by film's mask 150 or more | came: skin 0 of 227
+   rough's mask beside film's, px of the box in both (rough's part: px | film's same part | film's other parts | unsorted | not changed):
+      upper teeth: 490 | 0 | 53 | 437 | 0
+      lower teeth: 0 | 0 | 0 | 0 | 0
+      tongue: 19 | 10 | 0 | 7 | 2
+      gums: 308 | 0 | 11 | 294 | 3
+      lining: 155 | 0 | 5 | 148 | 2
+   the px under Lum 32 that part 5's colour moves (b7311's 109; 89, 22, 22 beside the plain), by film's mask: all | skin | upper teeth | lower teeth | tongue | gums | lining | hair | brow | unsorted | not changed: 109 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 109 | 0
+(P4) FELL | forecast: of the 109 px of way (b), lining by film's mask 100 or more | came: lining 0 of 109
+(P5) FELL | forecast: of the 123 under Lum 12: lining 95 to 115; gums 10 to 30 | came: lining 0; gums 0; skin 0; unsorted 123; not changed 0
+   film's lining px in the box by film's mask: 0; of them under Lum 32 at the control 0; of them moved by the colour (89, 22, 22) 0
+exit 0
