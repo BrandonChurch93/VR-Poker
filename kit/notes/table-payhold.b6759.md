@@ -4241,3 +4241,51 @@ FORECAST:
 (g) disk: / free 1,925 MB or over at the end.
 STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.59 (B7252 (3)): BOTH STARTS READ: seed 10 as drawn, rough, the list read; the ante's stack and the fold's five cards
+Both exit 0: fe5aba7b 73.358 s, 0743e0b4 71.561 s (bound 93 each); 1 passed each; ZZE at tick 23,721 each; 1,092
+ZZP and 1,092 ZZH rows each; / free 1,946 MB before and after each. Prints and readings in kit/notes/b7252/facts/.
+"R" and "L" are the mm from the drawn thing to Sal's drawn R and L holds. For scale, MEASURED in the same prints:
+the five cards in his fan at 23,637 are 80.5 to 81.1 mm from his L hold; the lowest y a card lies at is 740.1.
+ASKED: where the things are drawn at the touch, the let go and the cut. The giver's ticks are fe5aba7b's steps
+(ante: touch 10,768, let go 10,796, cut 10,800; fold: 23,656, 23,684, 23,688). On 0743e0b4 the same ticks are read.
+| the ante's stack.Sal.9 | fe5aba7b | 0743e0b4 |
+| stamp | "ante" since 10,748, steps 10,768 / 10,796, cut 10,800 | "puff his cigar" since 10,744, no steps, cut 10,748 |
+| before the touch | stands at (-229.0, 767.0, -260.7), step 0.0, 10,745 to 10,767 | moves from 10,747, drawn as the world has it |
+| at 10,768 | still there; part rides; R 161.5 | (-5.6, 755.0, -35.9), in the air; R 408.5 |
+| 10,768 to 10,796 | rides; R 90.1 to 168.7 | at rest from 10,776 at (5.3, 755.0, -24.9) |
+| at 10,796 | (-68.7, 785.3, -218.8); R 93.2 | at rest; R 290.4 |
+| at 10,800 | (-17.5, 764.3, -84.7), goes; R 230.5 | at rest; R 293.8 |
+| at rest from | 10,806 | 10,776 |
+| greatest step | 44.0 mm at 10,797 | 27.0 mm at 10,759 |
+| the fold's five cards | fe5aba7b | 0743e0b4 |
+| stamp | "fold" since 23,640, steps 23,656 / 23,684, cut 23,688 | "idle" since 23,636, no steps, cut 23,640 |
+| 23,638 to 23,655 | part "stands", yet each goes 23.6 to 24.7 mm a tick from the fan to a row on z -255.0, y 740.1 to 741.6 | leave the fan the same; drawn as the world has it from 23,654 or 23,655 |
+| at 23,656 | in that row, step 0.0, part rides; R 291.4 to 345.0, L 380.9 to 445.7 | in the air on the world's way; R 315.6 to 421.7, L 333.7 to 417.0 |
+| 23,656 to 23,684 | rides; R 275.6 to 380.5, L 380.9 to 549.3; drawn y under 740.0 from 23,669; least y 700.7 to 702.2 at 23,680 | at rest from 23,667 to 23,680, card by card; no drawn y under 740.0 |
+| at 23,684 | z -37.8, y 705.6 to 707.1; R 326.8 to 336.6, L 392.6 to 455.4 | lying; R 352.3 to 389.8, L 117.6 to 140.7 |
+| at 23,688 | goes, y 720.6 to 725.3; R 287.3 to 311.1, L 243.9 to 296.8 | lying |
+| at rest from | 23,698 to 23,703 | 23,667 to 23,680 |
+| greatest step | 47.7 mm (card.46 at 23,685) | 27.8 mm (card.38 at 23,651) |
+| rows with drawn y under 740.0 | 131 (25 to 28 ticks a card, 23,669 to 23,696) | 0 |
+FOUND, said as the prints hold it, no cause named:
+1. On fe5aba7b each thing has its own action and waits for the touch. But through the fold's ride no hold of Sal's
+   is drawn within 275 mm of a card, and the cards are drawn as low as 39.4 mm under the lowest y a card lies at,
+   for 25 to 28 ticks each. NOT ON 0743e0b4 (0 rows). 741d931e holds the same src tree as fe5aba7b; not run.
+2. On fe5aba7b the ante's stack is 161.5 mm from his R hold at the touch and 93.2 mm at the let go.
+3. On 0743e0b4 the stack and the cards go with no hold within 100.0 mm (the stack: 245.5 mm at the nearest) and are
+   at rest before the let go tick: the stack 20 ticks before it, the cards 4 to 17 ticks before it.
+4. On both trees the cards leave the fan from 23,638 with his L hold going from them (no hold within 100.0 mm from
+   23,640 to 23,642 on).
+Whether any of the four is seen from the seat: NOT READ. Whether any is a fault is the lead's.
+FORECAST 45.57 (fe5aba7b): (a) held; (b) held; (c) held; (d) MISSED in part: "stands" is from 23,638 and the step
+is not 0.0 but 23.6 to 24.7 mm; rides and goes held; (e) MISSED: at the touch the cards are 380.9 to 445.7 mm from
+his L hold, not within 100; (f) held; (g) held, 47.7 mm; (h) held.
+FORECAST 45.58 (0743e0b4): (a) held; (b) held; (c) held: steps null, no "rides" part; (d) held: drawn to world under
+2.0 mm from 23,654 or 23,655; (e) held; (f) held, 27.8 mm; (g) held.
+SECOND ROAD: the raw rows by rg against the reading: card.38 on fe5aba7b at 23,656 R 345.0 L 380.9; card.49 on
+0743e0b4 at 23,656 R 315.6 L 417.0; the stack on 0743e0b4 at 10,768 R 408.5; card.49 on fe5aba7b at 23,680 y 700.7:
+4 of 4 equal. Rows under y 740.0 in ticks 23,650 to 23,689 by awk: 105 on fe5aba7b, 0 on 0743e0b4; by the tool
+over the same ticks 5 cards x 21 = 105.
+NOT DONE: the seat's px of any of this; seeds 4 and 16 as drawn; any other fold or ante; 741d931e run.
+A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.

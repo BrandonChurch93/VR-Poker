@@ -1,0 +1,110 @@
+== card.38 ticks 10740 - 23720 182
+ parts: null 10740-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [touch 10532 letGo 10568 alone false cutAt 10616] from 10740; [null] from 23630
+ stamp: [Sal gather first 10506 known 10508 since 10508 action gather the cards alone undefined cut 10616 ride undefined] from 10740; [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 23630; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut null ride 19.9] from 23638; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut 23640 ride 19.9] from 23641
+ greatest step 27.8 mm at 23651 (null)
+  null 10740-10830: greatest step 0.0 at 10740; R 128.6..273.5; L 344.7..356.4; least drawn y 752.4 at 10740; drawn-to-world 0.0 -> 0.0
+  null 23630-23720: greatest step 27.8 at 23651; R 346.9..538.4; L 69.4..349.9; least drawn y 742.9 at 23654; drawn-to-world 298.6 -> 0.1
+  @10745: null step 0.0 drawn (-27.0, 752.4, -367.0) R 258.9 L 345.7 where table Sal puff his cigar to-world 0.0
+  @10748: null step 0.0 drawn (-27.0, 752.4, -367.0) R 248.4 L 356.4 where table Sal ante to-world 0.0
+  @10768: null step 0.0 drawn (-27.0, 752.4, -367.0) R 247.3 L 353.7 where table Sal ante to-world 0.0
+  @10796: null step 0.0 drawn (-27.0, 752.4, -367.0) R 132.1 L 344.7 where table Sal ante to-world 0.0
+  @10800: null step 0.0 drawn (-27.0, 752.4, -367.0) R 132.4 L 344.8 where table Sal idle to-world 0.0
+  @23637: null step 0.0 drawn (305.2, 898.3, -514.4) R 538.4 L 80.5 where man Sal idle to-world 298.4
+  @23640: null step 20.7 drawn (263.6, 888.1, -465.8) R 495.5 L 83.7 where air Sal fold to-world 245.9
+  @23656: null step 3.8 drawn (98.9, 742.9, -231.0) R 421.7 L 348.0 where air Sal fold to-world 0.1
+  @23684: null step 0.0 drawn (120.0, 742.9, -225.0) R 352.5 L 124.6 where table Sal fold to-world 0.1
+  @23688: null step 0.0 drawn (120.0, 742.9, -225.0) R 353.3 L 129.3 where table Sal idle to-world 0.1
+== card.46 ticks 10740 - 23720 182
+ parts: null 10740-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [null] from 10740
+ stamp: [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 10740; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut null ride 18.9] from 23638; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut 23640 ride 18.9] from 23641
+ greatest step 26.7 mm at 23655 (null)
+  null 10740-10830: greatest step 0.0 at 10740; R 134.3..278.5; L 346.4..358.1; least drawn y 744.7 at 10740; drawn-to-world 0.1 -> 0.1
+  null 23630-23720: greatest step 26.7 at 23655; R 385.5..525.0; L 73.0..337.1; least drawn y 742.9 at 23655; drawn-to-world 298.7 -> 0.1
+  @10745: null step 0.0 drawn (-27.0, 744.7, -367.0) R 262.7 L 347.5 where table Sal puff his cigar to-world 0.1
+  @10748: null step 0.0 drawn (-27.0, 744.7, -367.0) R 252.4 L 358.1 where table Sal ante to-world 0.1
+  @10768: null step 0.0 drawn (-27.0, 744.7, -367.0) R 252.1 L 355.3 where table Sal ante to-world 0.1
+  @10796: null step 0.0 drawn (-27.0, 744.7, -367.0) R 137.8 L 346.4 where table Sal ante to-world 0.1
+  @10800: null step 0.0 drawn (-27.0, 744.7, -367.0) R 138.1 L 346.5 where table Sal idle to-world 0.1
+  @23637: null step 0.0 drawn (291.5, 902.7, -510.2) R 525.0 L 80.9 where man Sal idle to-world 298.5
+  @23640: null step 23.6 drawn (241.6, 875.8, -467.7) R 472.5 L 79.6 where table Sal fold to-world 248.9
+  @23656: null step 7.9 drawn (103.7, 742.9, -245.3) R 417.1 L 333.7 where air Sal fold to-world 0.1
+  @23684: null step 0.0 drawn (165.0, 742.9, -240.0) R 389.8 L 118.1 where table Sal fold to-world 0.1
+  @23688: null step 0.0 drawn (165.0, 742.9, -240.0) R 390.4 L 124.0 where table Sal idle to-world 0.1
+== card.49 ticks 10740 - 23720 182
+ parts: null 10740-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [null] from 10740; [touch 23164 letGo 23204 alone false cutAt 23224] from 23630; [null] from 23638
+ stamp: [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 10740; [Sal deal first 23141 known 23144 since 23144 action dealer draws alone undefined cut 23224 ride undefined] from 23630; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut null ride 19.0] from 23638; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut 23640 ride 19.0] from 23641
+ greatest step 24.2 mm at 23638 (null)
+  null 10740-10830: greatest step 0.0 at 10740; R 133.9..278.1; L 346.3..358.0; least drawn y 745.2 at 10740; drawn-to-world 0.0 -> 0.0
+  null 23630-23720: greatest step 24.2 at 23638; R 290.1..481.0; L 80.9..430.7; least drawn y 740.1 at 23655; drawn-to-world 297.9 -> 0.0
+  @10745: null step 0.0 drawn (-27.0, 745.2, -367.0) R 262.4 L 347.4 where table Sal puff his cigar to-world 0.0
+  @10748: null step 0.0 drawn (-27.0, 745.2, -367.0) R 252.1 L 358.0 where table Sal ante to-world 0.0
+  @10768: null step 0.0 drawn (-27.0, 745.2, -367.0) R 251.7 L 355.2 where table Sal ante to-world 0.0
+  @10796: null step 0.0 drawn (-27.0, 745.2, -367.0) R 137.4 L 346.3 where table Sal ante to-world 0.0
+  @10800: null step 0.0 drawn (-27.0, 745.2, -367.0) R 137.6 L 346.3 where table Sal idle to-world 0.0
+  @23637: null step 0.0 drawn (247.9, 899.1, -503.0) R 481.0 L 80.9 where man Sal idle to-world 297.7
+  @23640: null step 24.2 drawn (194.2, 872.6, -461.7) R 425.4 L 109.5 where table Sal fold to-world 247.7
+  @23656: null step 19.5 drawn (-34.2, 740.1, -252.5) R 315.6 L 417.0 where air Sal fold to-world 0.0
+  @23684: null step 0.0 drawn (165.0, 743.4, -240.0) R 389.7 L 117.6 where table Sal fold to-world 0.0
+  @23688: null step 0.0 drawn (165.0, 743.4, -240.0) R 390.2 L 123.5 where table Sal idle to-world 0.0
+== card.7 ticks 10740 - 23720 182
+ parts: null 10740-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [null] from 10740
+ stamp: [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 10740; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut null ride 19.0] from 23638; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut 23640 ride 19.0] from 23641
+ greatest step 23.8 mm at 23638 (null)
+  null 10740-10830: greatest step 0.0 at 10740; R 137.3..281.1; L 347.3..359.0; least drawn y 740.8 at 10740; drawn-to-world 0.1 -> 0.1
+  null 23630-23720: greatest step 23.8 at 23638; R 362.2..510.7; L 77.1..371.3; least drawn y 742.6 at 23659; drawn-to-world 298.6 -> 0.0
+  @10745: null step 0.0 drawn (-27.0, 740.8, -367.0) R 264.8 L 348.5 where table Sal puff his cigar to-world 0.1
+  @10748: null step 0.0 drawn (-27.0, 740.8, -367.0) R 254.5 L 359.0 where table Sal ante to-world 0.1
+  @10768: null step 0.0 drawn (-27.0, 740.8, -367.0) R 254.6 L 356.2 where table Sal ante to-world 0.1
+  @10796: null step 0.0 drawn (-27.0, 740.8, -367.0) R 140.8 L 347.3 where table Sal ante to-world 0.1
+  @10800: null step 0.0 drawn (-27.0, 740.8, -367.0) R 141.0 L 347.4 where table Sal idle to-world 0.1
+  @23637: null step 0.0 drawn (277.0, 904.3, -506.8) R 510.7 L 81.1 where man Sal idle to-world 298.4
+  @23640: null step 23.8 drawn (225.8, 877.1, -464.9) R 457.0 L 89.7 where table Sal fold to-world 248.8
+  @23656: null step 10.5 drawn (53.2, 772.1, -228.8) R 382.7 L 369.2 where air Sal fold to-world 0.0
+  @23684: null step 0.0 drawn (145.0, 743.1, -200.0) R 383.8 L 140.7 where table Sal fold to-world 0.0
+  @23688: null step 0.0 drawn (145.0, 743.1, -200.0) R 384.7 L 146.2 where table Sal idle to-world 0.0
+== card.8 ticks 10740 - 23720 182
+ parts: null 10740-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [touch 10532 letGo 10568 alone false cutAt 10616] from 10740; [null] from 23630
+ stamp: [Sal gather first 10506 known 10508 since 10508 action gather the cards alone undefined cut 10616 ride undefined] from 10740; [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 23630; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut null ride 19.0] from 23638; [Sal fold first 23637 known 23637 since 23636 action idle alone undefined cut 23640 ride 19.0] from 23641
+ greatest step 24.0 mm at 23638 (null)
+  null 10740-10830: greatest step 0.0 at 10740; R 126.5..271.6; L 344.1..355.8; least drawn y 755.5 at 10740; drawn-to-world 0.1 -> 0.1
+  null 23630-23720: greatest step 24.0 at 23638; R 314.7..495.8; L 81.0..397.2; least drawn y 742.9 at 23663; drawn-to-world 298.3 -> 0.0
+  @10745: null step 0.0 drawn (-27.0, 755.5, -367.0) R 257.4 L 345.1 where table Sal puff his cigar to-world 0.1
+  @10748: null step 0.0 drawn (-27.0, 755.5, -367.0) R 246.9 L 355.8 where table Sal ante to-world 0.1
+  @10768: null step 0.0 drawn (-27.0, 755.5, -367.0) R 245.5 L 353.1 where table Sal ante to-world 0.1
+  @10796: null step 0.0 drawn (-27.0, 755.5, -367.0) R 130.0 L 344.1 where table Sal ante to-world 0.1
+  @10800: null step 0.0 drawn (-27.0, 755.5, -367.0) R 130.2 L 344.2 where table Sal idle to-world 0.1
+  @23637: null step 0.0 drawn (262.2, 903.1, -504.4) R 495.8 L 81.1 where man Sal idle to-world 298.0
+  @23640: null step 24.0 drawn (209.9, 876.2, -462.8) R 441.2 L 99.8 where table Sal fold to-world 248.6
+  @23656: null step 8.3 drawn (-4.4, 782.9, -246.7) R 328.1 L 392.3 where air Sal fold to-world 0.0
+  @23684: null step 0.0 drawn (120.0, 743.7, -225.0) R 352.3 L 123.9 where table Sal fold to-world 0.0
+  @23688: null step 0.0 drawn (120.0, 743.7, -225.0) R 353.0 L 128.6 where table Sal idle to-world 0.0
+== stack.Sal.9 ticks 10740 - 23720 182
+ parts: null 10740-10744; stands 10745-10745; null 10746-10830; null 23630-23720
+ Sal: idle from 10740; puff his cigar from 10744; ante from 10748; idle from 10800; puff his cigar from 23630; idle from 23636; fold from 23640; idle from 23688
+ steps: [null] from 10740; [touch 23544 letGo 23568 alone false cutAt 23612] from 23630
+ stamp: [undefined undefined first undefined known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 10740; [Sal ante first 10745 known undefined since undefined action undefined alone undefined cut undefined ride undefined] from 10745; [Sal ante first 10745 known 10745 since 10744 action puff his cigar alone undefined cut null ride undefined] from 10746; [Sal ante first 10745 known 10745 since 10744 action puff his cigar alone undefined cut 10748 ride undefined] from 10749; [Vince raise first 23470 known 23472 since 23472 action raise alone undefined cut 23612 ride undefined] from 23630
+ greatest step 27.0 mm at 10759 (null)
+  null 10740-10744: greatest step 0.0 at 10740; R 239.1..239.2; L 568.9..569.0; least drawn y 767.0 at 10740; drawn-to-world 0.0 -> 0.0
+  stands 10745-10745: greatest step 0.0 at 10745; R 239.2..239.2; L 568.9..568.9; least drawn y 767.0 at 10745; drawn-to-world 0.0 -> 0.0
+  null 10746-10830: greatest step 27.0 at 10759; R 239.2..497.9; L 550.9..574.1; least drawn y 755.0 at 10759; drawn-to-world 0.0 -> 0.0
+  null 23630-23720: greatest step 0.0 at 23630; R 442.8..592.9; L 310.2..569.9; least drawn y 785.0 at 23630; drawn-to-world 0.0 -> 0.0
+  @10745: stands step 0.0 drawn (-229.0, 767.0, -260.7) R 239.2 L 568.9 where air Sal puff his cigar to-world 0.0
+  @10748: null step 24.2 drawn (-200.6, 796.3, -232.1) R 248.4 L 566.9 where air Sal ante to-world 0.0
+  @10768: null step 4.1 drawn (-5.6, 755.0, -35.9) R 408.5 L 571.6 where air Sal ante to-world 0.0
+  @10796: null step 0.0 drawn (5.3, 755.0, -24.9) R 290.4 L 567.1 where table Sal ante to-world 0.0
+  @10800: null step 0.0 drawn (5.3, 755.0, -24.9) R 293.8 L 567.1 where table Sal idle to-world 0.0
+  @23637: null step 0.0 drawn (81.1, 785.0, 14.8) R 591.7 L 569.5 where table Sal idle to-world 0.0
+  @23640: null step 0.0 drawn (81.1, 785.0, 14.8) R 591.7 L 569.6 where table Sal fold to-world 0.0
+  @23656: null step 0.0 drawn (81.1, 785.0, 14.8) R 586.7 L 569.7 where table Sal fold to-world 0.0
+  @23684: null step 0.0 drawn (81.1, 785.0, 14.8) R 456.5 L 327.2 where table Sal fold to-world 0.0
+  @23688: null step 0.0 drawn (81.1, 785.0, 14.8) R 458.6 L 330.7 where table Sal idle to-world 0.0
