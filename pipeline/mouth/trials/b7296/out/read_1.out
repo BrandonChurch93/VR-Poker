@@ -1,0 +1,16 @@
+== read_1, 6:18 PM; the reader as pushed at 17afa45f0
+the box x 497..579, y 529..553, 2,075 px; rough, c1, frame 46. px (share) under Lum 12 | Lum 32 | luma 12 | luma 32; px that differ from the plain in the whole still
+   the approved copy (b7288, of 2,241 px): 86 (0.038) | 435 (0.194) | 63 (0.028) | 400 (0.178)
+   the build 10, 2, 2 (the control): sha256 9da0ca59754e210a | 173 (0.083) | 277 (0.133) | 144 (0.069) | 257 (0.124) | differ 0
+   36, 9, 9: sha256 7eb9e9ba88f82d85 | 173 (0.083) | 275 (0.133) | 141 (0.068) | 254 (0.122) | differ 192
+   63, 16, 16: sha256 3109a5731784021d | 150 (0.072) | 275 (0.133) | 91 (0.044) | 254 (0.122) | differ 196
+   89, 22, 22: sha256 3d0e3dae969d9240 | 96 (0.046) | 275 (0.133) | 22 (0.011) | 252 (0.121) | differ 197
+   the lift 115, 29, 29 (b7251): sha256 d5905d1d7876fc28 | 49 (0.024) | 272 (0.131) | 12 (0.006) | 251 (0.121) | differ 198
+   the plain again: sha256 9da0ca59754e210a; the plain's bytes: True
+(C0) HELD | forecast: the control has b7118's bytes 9da0ca59754e210a; 173 under Lum 12, 277 under Lum 32 | came: 9da0ca59754e210a; 173, 277
+(C2) FELL | forecast: under Lum 12: 125 to 165; 100 to 145; 70 to 120 | came: 173; 150; 96
+(C3) FELL | forecast: under luma 12: 100 to 140; 60 to 115; 30 to 85 | came: 141; 91; 22
+(C4) HELD | forecast: under Lum 32 and luma 32 no count more than 10 px from the build's (277; 257) | came: 275, 254; 275, 254; 275, 252
+(C5) HELD | forecast: each count under 12 falls or stays as the colour rises (build, 36, 63, 89, lift) | came: Lum 12: [173, 173, 150, 96, 49]; luma 12: [144, 141, 91, 22, 12]
+nearest the copy under Lum 12: by px 89, 22, 22, by share 89, 22, 22; under luma 12: by px 63, 16, 16, by share 63, 16, 16 (a count, not a choice)
+exit 0
