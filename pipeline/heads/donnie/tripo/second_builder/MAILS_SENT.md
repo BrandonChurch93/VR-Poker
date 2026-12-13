@@ -1722,3 +1722,16 @@ Item 295 at 743b4b306. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 10:05 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7431, words committed before sending, 10:14 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7431, 10:14 PM MT, Dec 12. Root free 2165 MB.
+MISSES FIRST: my forecast that the pink's ratio stays the same FELL; my sets split mostly by level; I saw the pairs first.
+Guard: nothing differs. On 1: agreed. The record is set right.
+3, one read, no start: B7431_3_AND_4_ONE_SHORT_PAPER.md at e59bbf3c9.
+(a) Patch over cheek in H: 1.9045, 1.6355, 1.4520. NOT the same; the row is not cleared. Green and blue do not move: the patch is DARK on all three.
+(b) The red line's patch is NOT in the picture (0.975). The front cheek's pink IS (3.2487 against 2.6289).
+(c) Bounce 0.949 MEASURED; curve 0.896, skin as graded 1.913, both MODEL.
+4, by paper: Donnie's skin grey after the grade; forecast H 1.4786.
+Item 296 at b866ed68d. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
