@@ -1,0 +1,30 @@
+== read_1, 6:09 PM; the reader at caf4705ad
+hashes: rough the plain 9da0ca59754e210a; rough the lift d5905d1d7876fc28; film the plain cf80c7d9a17622e5; film the lift 0e37c7b324c90f47; F2's copy 3fb0dfb9e2d3dc1d; the sheet a112c481facde3838adc0e5339c6bf4bbb54bf8375d8f449de34a265284bb488
+==== (3) the box x 497..579, y 529..553 (83 by 25) of the still at c1, frame 46; each tier apart
+   rough, the plain: 2075 px | under Lum 12: 173 (0.083); under Lum 32: 277 (0.133) | under luma 12: 144 (0.069); under luma 32: 257 (0.124)
+   rough, the lift: 2075 px | under Lum 12: 49 (0.024); under Lum 32: 272 (0.131) | under luma 12: 12 (0.006); under luma 32: 251 (0.121)
+   film, the plain: 2075 px | under Lum 12: 123 (0.059); under Lum 32: 571 (0.275) | under luma 12: 102 (0.049); under luma 32: 506 (0.244)
+   film, the lift: 2075 px | under Lum 12: 64 (0.031); under Lum 32: 566 (0.273) | under luma 12: 4 (0.002); under luma 32: 500 (0.241)
+   the approved copy (F2), its opening's box brought to 83 by 27: 2241 px | under Lum 12: 86 (0.038); under Lum 32: 435 (0.194) | under luma 12: 63 (0.028); under luma 32: 400 (0.178)
+   the approved copy at its own size, 189 by 61: 11529 px | under Lum 12: 569 (0.049); under Lum 32: 2363 (0.205) | under luma 12: 414 (0.036); under luma 32: 2209 (0.192)
+   Lum12, px (share): F2 86 (0.038) | rough: the plain 173 (0.083), the lift 49 (0.024) | film: the plain 123 (0.059), the lift 64 (0.031)
+   Lum32, px (share): F2 435 (0.194) | rough: the plain 277 (0.133), the lift 272 (0.131) | film: the plain 571 (0.275), the lift 566 (0.273)
+   luma12, px (share): F2 63 (0.028) | rough: the plain 144 (0.069), the lift 12 (0.006) | film: the plain 102 (0.049), the lift 4 (0.002)
+   luma32, px (share): F2 400 (0.178) | rough: the plain 257 (0.124), the lift 251 (0.121) | film: the plain 506 (0.244), the lift 500 (0.241)
+==== (1) sheet 20: each cell against the eight cuts, by bytes (the key not opened)
+   row 1: A = the lift (rough, seat), px under Lum 12 in the cell 28694 | B = the plain (rough, seat), px under Lum 12 in the cell 28819
+   row 2: A = the lift (rough, 4 times), px under Lum 12 in the cell 1728 | B = the plain (rough, 4 times), px under Lum 12 in the cell 3728
+   row 3: A = the lift (film, 4 times), px under Lum 12 in the cell 1760 | B = the plain (film, 4 times), px under Lum 12 in the cell 2704
+   row 4: A = the plain (rough, seat), px under Lum 12 in the cell 28819 | B = the lift (rough, seat), px under Lum 12 in the cell 28694
+   row 5: A = the lift (film, seat), px under Lum 12 in the cell 28995 | B = the plain (film, seat), px under Lum 12 in the cell 29054
+   row 6: A = the lift (film, 4 times), px under Lum 12 in the cell 1760 | B = the lift (film, 4 times), px under Lum 12 in the cell 1760 | the same picture twice
+   rows of both kinds: 5; views shown once or first: 4; shown twice: [('rough', 'seat')]
+   by view: rough seat: the plain at B, the plain at A; rough 4 times: the plain at B; film 4 times: the plain at B; film seat: the plain at B
+   of the rows of both kinds, the cell with more px under Lum 12 is B in 4, A in 1
+(R0) HELD | forecast: rough under Lum 12, 32: the plain 173, 277; the lift 49, 272; F2 at 83 px 86, 435; the hashes; under 20 s | came: 173, 277; 49, 272; 86, 435; 0.7 s
+(R1) FELL | forecast: film: the plain under Lum 12 130 to 200, under 32 250 to 340; the lift under 12 40 to 90, under 32 within 15 px of the plain | came: the plain 123, 571; the lift 64, 566
+(R2) FELL | forecast: every luma count at or under its Lum count, by 0 to 25 in 100 | came: 12: 144 of 173, 32: 257 of 277; 12: 12 of 49, 32: 251 of 272; 12: 102 of 123, 32: 506 of 571; 12: 4 of 64, 32: 500 of 566; 12: 63 of 86, 32: 400 of 435 (rough plain, rough lift, film plain, film lift, F2)
+(R3) HELD | forecast: F2 under luma 12: 60 to 86; under luma 32: 380 to 435 | came: 63, 400
+(R4) HELD | forecast: all 12 cells have the bytes of one cut; 5 rows of both kinds over 4 views, the plain at B in 4 and at A in 1; the view shown twice holds it once each way (which of its two rows was drawn first the bytes do not say); a rough 4-times row 3,728 and 1,728 px under Lum 12 | came: cells matched 12 of 12; rows of both kinds 5, views 4; the plain at B in 4, at A in 1; shown twice [('rough', 'seat')]; the rough 4-times rows' cells [(1728, 3728)]
+0.7 s
+exit 0
