@@ -1,0 +1,4 @@
+hand read by number, 10:38:07 PM
+b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 /dev/shm/mi/b6374/draw/vince_tip.rough.glb
+b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896 /tmp/b7419/public/assets/men/vince-head.rough.glb
+ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532 /tmp/b7419/public/assets/men/vince-head.film.glb

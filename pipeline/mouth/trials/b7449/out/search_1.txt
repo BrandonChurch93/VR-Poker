@@ -1,0 +1,18 @@
+search_b7449.sh; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; clock 10:37:22 PM
+FILE public/assets/men/vince-head.film.glb
+  blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 size 9989532
+  first 4 bytes:  g l T F
+  first block length and kind (bytes 12 to 19): 43244  J S O N
+  word mouthInside, times: 0
+  word mouthinside in any case, times: 0
+  control _PART in any case, times: 1
+  ANSWER: no
+FILE public/assets/men/vince-head.rough.glb
+  blob b8de1b3f95d5de4ba7b3567688b892013957f8fc size 3539896
+  first 4 bytes:  g l T F
+  first block length and kind (bytes 12 to 19): 39064  J S O N
+  word mouthInside, times: 0
+  word mouthinside in any case, times: 0
+  control _PART in any case, times: 1
+  ANSWER: no
+seconds 1.130
