@@ -5648,3 +5648,28 @@ THE LEAD'S MISSES: (a) you have waited 4 minutes for this ruling, stopped. (b) Y
 Nothing named, offered or laid.
 Mail by 12:21 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7508 (5): the tool and the forecast for the roads' paper, BEFORE it runs; 11:51 PM MT Dec 12
+
+GUARD: B7508 is headed "to Donnie's head's builder"; my paper
+says the SECOND builder. Nothing else differs.
+Tool b7508_roads.driver.py (parsed by py_compile). It reads my
+KEPT stills alone (A, T, F, H, N, G, K, red times 0.8, red
+times 0.67, X felt term at 0, Y no shadows): no start, no new
+draw, no approved px, nothing under src. Part 1 MEASURED: red
+over green as drawn at the PATCH and the CHEEK in each, with
+clipped px, each over P3's 1.7922 and 1.8205. Part 2 a MODEL
+on still A: each px carried back through the tone step's own
+rule, one thing changed, carried forward. The model knows no
+light apart: a light's road is a LEVEL factor on a set from
+item 297's shares; its colour is not modelled.
+FORECAST (PATCH | CHEEK red over green): the model gives A
+again (3.6954 | 1.9404). Gain 1, 1, 1: 3.04 (2.9 to 3.2) |
+1.62 (1.50 to 1.75). Exposure 2.0: 2.9 (2.5 to 3.3) | 1.55
+(1.4 to 1.8). No curve, the gain kept: 3.13 (3.0 to 3.3) |
+2.9 (2.3 to 3.2). The PATCH's level alone times 4.137: 1.95
+(1.8 to 2.1). Lamp-bounce times 2.0: 3.05 (2.8 to 3.3) | 1.78
+(1.60 to 1.95). The PATCH's red alone times 0.5: 2.0 (1.7 to
+2.2). Measured, known before: G's PATCH near 3.05; red times
+0.8 and 0.67 PATCH over CHEEK 1.6355 and 1.4520. The other
+rows carry no forecast. Seconds: low 3, high 15, bound 60.
