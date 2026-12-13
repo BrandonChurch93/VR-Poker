@@ -8181,3 +8181,9 @@ The text as sent: kit/notes/b7754/mail.1132.txt (3,897 characters by wc -m, unde
 SLIP SAID: the mail's 5 (i) leaves out PAGE.5's line (c) (turning a piece at its place: NOT CAST), cut for length; it stands on the page.
 STATE: no start in hand; processes 0; fourteen scratch trees, none named, offered or laid; the hold and the wrist's 72.7 mm FOUND, NOT MENDED; onmove.ts 161, 162 NOT TYPED. The loop has ended; the beat is by hand on this branch; next by 11:51 AM.
 Nothing named, offered or laid. No bar MET.
+
+## 45.216 (11:35:13 AM MT, Dec 13) B7760 received (11:34 AM); the reads named before they are made
+RECEIVED: B7760: 3 on paper (i) the order inside one tick, by file, and whether my least change rests on it; (ii) the least change line by line with a forecast for potfree row by row, pushed BEFORE it is typed; (iii) in words, what l.91 would have to read. 4 then ONE start, a new scratch tree from bad9bef0 with those lines and nothing else, potfree alone, bound 60 s; a typecheck only if I hold a measured time under 120 s. 5 one mail; after it my own fill of 34 under the lowest free place with levels read true.
+GUARD: none found in its hashes or counts.
+READS NAMED NOW, reading only: src/scenes/table/cards.ts (the loop that steps the ways, about l.330 to l.372; PATH's numbers; startPath l.100 to l.170); src/scenes/table/things.ts (layAt and what it reads under a place); src/scenes/table/money.ts (pushToPot l.149 to l.158, toPot l.268 to l.280, freePotPlace); tests/table.potfree.test.ts l.20 to l.66 (how the 15 are sent, their ticks); my own paper, a grep for a measured time of a typecheck; package.json's scripts (the typecheck's command).
+Nothing named, offered or laid. No bar MET.
