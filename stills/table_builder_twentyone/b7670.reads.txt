@@ -1,0 +1,34 @@
+B7670, reads and checks of the second table builder, each named in
+a pushed line before it is made. NOT CAST by the first table.
+
+ROUND 1 NAMED at 6:49:39 AM MT; nothing below is made before this push.
+ a. /tmp/b7660.sh, whole: my runner of the last start.
+ b. /home/user/probes/zz_potcast.print6.test.ts, whole: my probe.
+ c. /home/user/prints/b7666.probe.diff.txt, whole: its diff.
+ d. /tmp/b7655.py, /tmp/b7660e.py, /tmp/b7666.py, whole: my scripts.
+ e. a list of /home/user/prints and /home/user/probes by name,
+    names with KEY left out.
+ f. sha256sum of print5 and print6 of the probe.
+ g. the runner /tmp/b7670.sh made from a. by sed, and the diff of
+    the two runners; bash -n over it.
+ h. the parse of print6 again (a parse is not a start):
+    node_modules/.bin/esbuild <print6> --log-level=warning
+ i. the gates: free -m (available column), df -m /, pgrep vitest,
+    git status --short, ls tests/zz_*.
+
+FORECAST OF THE ONE START (B7670 (6)), pushed before it. Seed 2 on
+07307998 detached, no line of mine under src, ZZ_ALL=1, one process,
+probe print6 (sha256 58182280...71c1),
+ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075 with ZZ_WIDE_OUT.
+Bound 590 s. Not started under 5,000 MB on the available column or
+under 2,000 MB free on /. No retry.
+ N1 EXIT 0 in 185 to 260 s.
+ N2 the ticks print has the sha256 of the last one,
+    465f9ca5970b04e417c74d841d4fbbef7817ce2963592aa105d1c3c93e16119c.
+ N3 on tick 52,503 Donnie.0 does not lie at (-397.32, 839.00, 23.53)
+    mm: it is on a way, in a hand or elsewhere.
+ N4 the laying ahead takes under 0.5 ms a tick in the mean and under
+    5 ms at the most. Headset: UNKNOWN.
+OUTCOMES: Q1 the wide print names what ceased to hold Sal.9. Q2 it
+does not: the rows are given, the cause stays UNKNOWN. D ended other
+than at 0, or at the bound: over, mailed at once.
