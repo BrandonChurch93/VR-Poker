@@ -6741,3 +6741,24 @@ may not be drawn through that tone: said with it.
 ## B7633 5: the one start as it went, 4:51 AM MT Dec 13 (B7633; item 322)
 
 Paper B7633_7_ONE_SHORT_PAPER.md at 9fbf5b0de. Both launches exit 0 in 30 s; the pattern was found 0 times in the served text in each; NO still. The grant is SPENT; no start stands granted now. P3's own level read from the copy: PATCH 0.3539, CHEEK 0.3963.
+
+## End of turn, 4:52 AM MT Dec 13 (B7633 answered; the one start is spent)
+
+By pgrep 0 run. Root free 2111 MB; memory available 5049 MB; /dev/shm
+used 2117 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper 9fbf5b0de; item 322 at 36bc601b7; mail's words at f69aaa708
+(148 by wc -w), sent high priority, delivered.
+NO start and NO read stands granted now. The one start of B7633 5 is
+SPENT (no still: the pattern was found 0 times in the served text in
+both launches). The one read of P3's copy is MADE.
+Misses in the paper and not in the mail: the page's print back was not
+reached (M5); my pushed line named the copy in my folder when it lies
+at the repository's root (M6); the watch's least memory 3,422 MB; the
+drawn patch at 0.38 of P3's level and the cheek at 1.41 (the mail gives
+the four levels, not the two ratios).
+Misses in no paper until this line: the paper's heading line is 77
+columns (the rule is 76); the mail's first draft counted 150 words and
+failed the gate, the second passed at 148.
+Not done and not granted: any look at the served text near Donnie's
+row (it needs a start); any mend of the script's stop rule or of the
+tool (they stand as pushed at 3be6ffbbb, with the fault of M2 and M3).
