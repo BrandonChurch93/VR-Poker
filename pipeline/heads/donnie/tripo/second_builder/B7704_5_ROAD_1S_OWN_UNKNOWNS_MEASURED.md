@@ -80,7 +80,7 @@ against the page as it stands it is UNKNOWN.
   less; mid face over forehead 0.80 or more; CHEEK over forehead 0.65
   or more. The reach lowers the cheek (0.5597 to 0.3956 here). Margin
   UNKNOWN: its view and boxes are not mine. The row most at risk.
-- tests/world.skin.grade.test.ts 113-127: pins TYPED numbers
+- tests/world.skin.grade.test.ts 114-127: pins TYPED numbers
   (donnie_chk 205.8, 120.1, 88.2 film) within 10 of 255 of V1's. It
   draws nothing: X1 cannot fail it, but the typed record goes stale.
   Its margin now, by hand: 2.9, 6.9, 1.2. Lines 96-108 pin shader
