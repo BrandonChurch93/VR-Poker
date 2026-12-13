@@ -2484,3 +2484,22 @@ Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:16 PM MT Dec 13, high priority, delivered; the words above,
 147 by wc -w; no attachment.
+
+## Mail on B7772, words committed before sending, 12:23 PM MT Dec 13
+(146 words by wc -w)
+
+B7772, 12:23 PM MT; root free 2024 MB. No start.
+MISSES: my forecast, not the repaint, was wrong. My clean box sits at the
+jaw on pale paint (0.83 K).
+Paper 239011fa2; item ecdfa0399.
+(i) His measure on my boxes, drawn, stood to repaint: film rest 1.197 to
+1.113; film laugh 1.146 to 1.108; rough laugh 1.156 to 1.131; rough rest
+1.197 to 1.133.
+(ii) Rough PROVEN by sum: rough's own paint forecasts 1.565, measured
+1.562. Laugh: only 0.576 (film), 0.419 (rough) of the box's px are
+repainted skin; the cheek slides under the box.
+(iii) No second repaint meets all four: one paint serves rest and laugh.
+Meeting the laugh wants 0.90 K: 6 steps more, a pale patch, away from the
+copy's redder cheek.
+Guard: "F3" taken as my P3 copy.
+Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
