@@ -1,0 +1,71 @@
+gt6_paper.txt -- the paper asked by the lead's B7313 (3) and (4), with the forecast of the reader granted by B7315. Written after
+6:30 PM MT, Dec 12 (clock read 6:30:42 PM). By paper and by file: no start, no draw, no make. The film file, 9,989,532 B (spare
+10,468 B), is read only. Nothing is placed, named, offered or laid. No limit is set here; nothing is called MET, a fault or a cure.
+
+A. THE ONE FILM START, AS I WOULD LAY IT (not granted; a proposal on paper).
+ The pose by its source as before: the game's own face code, the action laugh, line C6.21, tick 60, preset hand.before-draw, 1280 by
+ 720, the export /tmp/vh/tip, the placed film file. Three runs; in each ONLY Vince's own top light (world.light.man-top-vince):
+  run 1  as it stands, 0.55, no switch: the control. Its seat still must be byte for byte my held still; if not, stop and mail.
+  run 2  the shadow's strength 0.35.
+  run 3  the shadow's strength 0.15.
+ Two stills in each run: (1) the seat, as before, for the two measures; Vince's whole head lies inside it (read by me in the held
+ still, not counted: about columns 570 to 690, rows 240 to 410, so about 120 by 170 px); (2) in place of the mouth's close view, ONE
+ view of his whole head from the same eye: 0,1.25,0.898 aimed at -0.87,1.315,0 with the angle 26 (a SUM of mine from the seat
+ still; how it frames is UNKNOWN until drawn; if the head is cut, the seat still's own px of the head stand as the whole-head read).
+ SECONDS, from what is MEASURED: my two starts of three runs with two stills each took 336 s and 334 s (each run 111 to 113 s: the
+ first still 63 to 64 s after the run's begin, the second 46 to 47 s after the first). Forecast: each run 112 s, the start 336 s.
+ BOUND: each run stopped from outside at 190 s; the start 600 s. Memory's low was 3,218 to 3,255 MB, root's free unchanged at
+ 2,177 MB (its low 2,172), /dev/shm takes about 12 MB while it runs and keeps about 7 MB of stills.
+ A third still in each run (the mouth's close view kept beside the head view) would cost about 46 s more a run: about 475 s the
+ start by SUM, each run stopped at 230 s, the start's bound 690 s; I do not propose it.
+ BEFORE THE START, pushed in this order: words with the forecast and the bound; a drawer (one_draw.mjs with ONE more flag that
+ takes a number; BLOCK C lays that number instead of 0 on the one light; BLOCK D ends the run in an error unless the light reads
+ that number after each still); the wrapper; the count tool. No file of the game, of the light or of record is changed.
+
+B. THE FILE AND THE LINE THE STRENGTH IS READ FROM (MEASURED by file, the export; the same blobs at 0743e0b4 and 07307998).
+ config/look.json l.60: "intensity": 0.55, under lightGroups.lamp.men.top.shadow (l.53 to l.62). It is read in src/world/lights.ts
+ l.919 to l.923 and laid on each man's top light ONCE, when the light is made: l.940, s.shadow.intensity = topShadowCfg.intensity.
+ No other line of lights.ts names shadow.intensity. three hands it to the shader for a spot light at
+ node_modules/three/src/renderers/webgl/WebGLLights.js l.343.
+ It is ONE number for all three men: the file holds no shadow strength for one man alone (the seats' numbers, l.39 to l.43, scale
+ the light's strength, not its shadow's). A change of l.60 would move Sal's and Donnie's shadows with Vince's.
+
+C. CAN IT BE SET FOR ONE STILL IN THE PAGE WITH NO FILE CHANGED.
+ For 0: YES, MEASURED in two starts (gt4, gt5): set in the running page before every draw, read back 0 in every still, no file
+ changed; with Vince's alone at 0, 412 of the opening's 480 px changed at the seat.
+ For a number between 0 and 0.55: by file the same field of the same light takes any number, and the page writes it once at the
+ making (l.940) and not again, so a number laid in the page stays. NOT MEASURED for a number other than 0 until drawn; the read
+ back after each still would tell it, and the run ends in an error if it does not read as laid.
+
+D. THE FORECAST FOR THE THREE COUNTS (px under luma 32 in the opening of 480 px from the seat; the marked box's share beside).
+  0.55 (control): 242; the box 31.7 of 100. MEASURED (the held still).
+  0.35: 195; the box 24.8 of 100. A FORECAST.
+  0.15: 75; the box 6.8 of 100. A FORECAST.
+  0 (held, MEASURED): 64; the box 5.2 of 100.
+ The two forecasts are the reader's (gt6_fore.print.txt, 45c05a60): a sum from two stills made linear, not a measure of film.
+ The rule in one line: each px's channels made linear, laid on the straight line from the still with the shadow off to the still
+ as it stands, at the strength, brought back to bytes and counted as before. It takes as given that a px's light goes with the
+ strength in a straight line between my two stills, and that the picture's bytes are the sRGB curve of the light; what the page
+ does to the light before the bytes (its tone curve) is NOT READ. The reader's check on itself HELD: 242 at 0.55, 64 with the
+ shadow off. By part at 0.35: gums 112, tongue and gums 41, lining 40, tongue 2; at 0.15: gums 27, tongue and gums 8, lining 39,
+ tongue 1. My hand SUM before the reader said about 170 and 85.
+ What the nose, the brow and the chin lose is NOT forecast by me: the head view of each run is for that. MEASURED at strength 0
+ only: 10,459 px outside the opening differ from film as it stands at the seat (the greatest difference 60 of 255).
+
+E. B7313 (4): MY OWN MEASURE ON THE LAUGHING MOUTH OF VINCE'S APPROVED FACE.
+ Measure (a), px under luma 32 in the opening by the map rule: my tool CANNOT read it on a copy of the approved picture. Why: the
+ rule takes each px's part from the head file's own triangles as the page laid them (the geo.json the drawer writes beside each
+ still); a painted picture has no such lay. A colour rule tried on a copy instead (f2_px.print.txt, b2266c0e) let the opening run
+ to the box's edge and was NOT TOLD.
+ Measure (b), the share under luma 32 in the hand-marked box (the lead's box rule of B7256), WAS read on a copy under my scratch
+ (/dev/shm/join1/f2b, deleted after; never the file in references/approved), MEASURED (f2b_count.print.txt, 9833526c):
+  at the seat's size: 825 px in the box, 193 under luma 32: 23.4 of 100 (with the slack rows 20.4 to 25.0);
+  at the sheet's size: 8,544 px, 2,106 under luma 32: 24.6 of 100.
+ Beside it, by the same box rule on film: 31.7 as it stands (MEASURED); 24.8 at 0.35 and 6.8 at 0.15 (FORECAST); 5.2 with the
+ shadow off (MEASURED); rough 6.1 (MEASURED).
+
+F. B7313 (1): THE FOUR FILES OF OTHERS' COMMITS, read only, kept until this item closes (path | the commit and its file | B | sha256):
+  /dev/shm/join1/gt5_by_file/83b22986_lights.ts | 83b2298618ac07c5e6394f5b20f87e556af12a5f, src/world/lights.ts | 14846 B | sha256 dff1a2673d6c37a2104912ed4c134424b39b06b5e77c665d82993564e17f44c9
+  /dev/shm/join1/gt5_by_file/83b22986_look.json | 83b2298618ac07c5e6394f5b20f87e556af12a5f, config/look.json | 27785 B | sha256 30ec62c5dc96cd40db5f9601d78bd7de607c1b2334bc6285b1b17258c11640de
+  /dev/shm/join1/gt5_by_file/bef8c202_lights.ts | bef8c2020221b0807c3a4dfecc216c5ff8197245, src/world/lights.ts | 72018 B | sha256 8cc378c3dcaaddfeffa23016dc62370bf10a1785c62a9bc2c8ad79da23f08913
+  /dev/shm/join1/gt5_by_file/bef8c202_look.json | bef8c2020221b0807c3a4dfecc216c5ff8197245, config/look.json | 28030 B | sha256 261eacbf5777f3ba9a0b317b064807ed6dfe6cc03ddadddc9a3531887e6c2c8d
