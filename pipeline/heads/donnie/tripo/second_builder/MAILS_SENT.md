@@ -2120,3 +2120,14 @@ Pushed sheet b7649_sheet.F0_T5_T5B2.jpg, 8b733a24. Attached whole: 47f0f672, and
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 5:28 AM MT Dec 13, high priority, delivered; the words above, 143 by wc -w; the two whole sheets (with P3's cut, git-ignored) attached.
+
+## Mail on B7654, words committed before sending, 5:39 AM MT Dec 13 (149 words by wc -w)
+
+B7654 answered, 5:39 AM MT, Dec 13. Root free 2102 MB. Paper 403f54565, 45 lines. No start.
+MISSES FIRST: the paper was first pushed at 46 lines, then cut. Fill is 13.9 by the print; I wrote 13.8. Not known: whether P3 was drawn through this tone.
+The 0.3: mostly rounding; unrounded, 99.9.
+(i) MEASURED: the picture is not dark at the patch, 0.94 of the cheek; it is red, 2.6 against P3's 1.8. The grade doubles both boxes alike.
+(ii) Top at half: cheek at P3's level, 0.99; patch at 0.38. The gap is between the boxes; graded red is over white.
+(iii) Reach up with top down; the bounce's ground colour; the head's shape. None a mend.
+(iv) Named, not asked: reach 0.5 with top at half, then bounce doubled; reckoned patch 0.307, cheek floor 230.
+No bar MET. By pgrep nothing runs. I stop until ruled.
