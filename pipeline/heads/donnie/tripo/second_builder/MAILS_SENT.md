@@ -2150,3 +2150,15 @@ Pushed sheet b7659_sheet.A_T5_Q1_Q2.jpg, 62de2fce.
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 6:24 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w; the whole sheet (with P3's cut, git-ignored) attached.
+
+## Mail on B7664, words committed before sending, 6:39 AM MT Dec 13 (149 words by wc -w)
+
+B7664 answered, 6:39 AM MT, Dec 13. Root free 2096 MB. Papers 0ff837930, b87026706. The start is SPENT.
+MISSES FIRST: the aim is NOT reached, as I wrote before the start: patch over cheek 0.64 and 0.65; the copy's 0.89. Seconds forecast FELL low: 225.
+Guard: the term is gated, not a plain scalar alone: bright direct light shuts it.
+Top at half, reach 1.5, strength 0.14: patch 0.70, cheek 0.98 of the copy's; 0 px clipped.
+With strength 0.60: 0.74, 1.02; 0 clipped. The strength lifts both alike.
+Red 1.53, 1.49 times.
+On paper: (i) a colour in the term acts on Donnie alone. (ii) The patch's faces: 80 degrees off the seat's eye, past edge-on to his top. (iii) The picture carries the red; the grade takes red away.
+Pushed sheet b7664_sheet.A_T5_Q1_V1_V2.jpg, 4358707c; whole attached, cc5656a7.
+No bar MET. By pgrep nothing runs. I stop until ruled.
