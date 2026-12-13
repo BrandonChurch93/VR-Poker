@@ -1,0 +1,5 @@
+sha bcbbbe7cec31e2bd19432646fd0917d77837c39b
+author Brandon Church 2026-12-09T20:30:28Z
+parents 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a
+message SCRATCH for B5300 (4)(b): 708fd2123 (the line tip 4e2fcf666 + Donnie's head pair) with the mouth's fit laid as files, for a read
+branches whose top it is: scratch/mouth_builder_second-b5300-read

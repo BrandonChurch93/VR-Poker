@@ -1,0 +1,66 @@
+c300.py: remote list /tmp/l99/c299py.w1.tree.json (21433 files) beside bcbbbe7c of /tmp/wtJ (ls-tree rc 0, 21430 files).
+UNDER src/: 23 files not the same (1382082 bytes there):
+   DIFFERS: src/core/world.ts 58725 bytes
+   DIFFERS: src/faces/face.ts 22830 bytes
+   DIFFERS: src/faces/head.ts 11907 bytes
+   DIFFERS: src/faces/live.ts 54536 bytes
+   DIFFERS: src/faces/names.ts 7541 bytes
+   DIFFERS: src/faces/rest.ts 2338 bytes
+   DIFFERS: src/faces/types.ts 7857 bytes
+   DIFFERS: src/main.ts 23807 bytes
+   DIFFERS: src/scenes/donnie/built/man.ts 45122 bytes
+   DIFFERS: src/scenes/men/holds.measured.json 18077 bytes
+   DIFFERS: src/scenes/men/lips.measured.json 9289 bytes
+   DIFFERS: src/scenes/men/reach.ts 68368 bytes
+   DIFFERS: src/scenes/sal/built/headsteps.json 613392 bytes
+   DIFFERS: src/scenes/sal/built/man.ts 149742 bytes
+   DIFFERS: src/scenes/sal/built/moneyway.ts 8779 bytes
+   DIFFERS: src/scenes/sal/built/places.json 2155 bytes
+   DIFFERS: src/scenes/sal/built/plan.ts 24172 bytes
+   DIFFERS: src/scenes/sal/puppet/system.ts 64968 bytes
+   DIFFERS: src/scenes/table/cards.ts 76449 bytes
+   DIFFERS: src/scenes/table/onmove.ts 12519 bytes
+   DIFFERS: src/scenes/vince/built/head.json 31470 bytes
+   DIFFERS: src/scenes/vince/built/man.ts 48009 bytes
+   DIFFERS: src/shop/flare3d.ts 20030 bytes
+UNDER tests/: 26 files not the same (286110 bytes there):
+   DIFFERS: tests/faces.config.test.ts 12671 bytes
+   THERE ALONE: tests/faces.sal-cigar-b5539-ease.test.ts 14413 bytes
+   THERE ALONE: tests/faces.sal-cigar-mouth-hold.test.ts 9560 bytes
+   THERE ALONE: tests/faces.vince-between-lines-rest.test.ts 5713 bytes
+   DIFFERS: tests/faces.vince-pick-lip-crossing.browser.test.ts 17760 bytes
+   DIFFERS: tests/faces.vince-pick-teeth-slit.browser.test.ts 16927 bytes
+   THERE ALONE: tests/men.followhand.test.ts 9783 bytes
+   THERE ALONE: tests/men.reachjoins.test.ts 9278 bytes
+   HERE ALONE: tests/pipeline.donnie.room.test.ts
+   DIFFERS: tests/pipeline.mouth.bytes.test.ts 6417 bytes
+   HERE ALONE: tests/pipeline.mouth.shapenormals.test.ts
+   DIFFERS: tests/scene.donnie.mouth-inside.test.ts 27886 bytes
+   DIFFERS: tests/scene.donnie.mouth-rim.test.ts 16708 bytes
+   DIFFERS: tests/scene.donnie.mouth-rows.test.ts 21320 bytes
+   HERE ALONE: tests/scene.donnie.mouth-speech.test.ts
+   DIFFERS: tests/scene.sal.b707-sip-look.test.ts 29684 bytes
+   THERE ALONE: tests/scene.sal.ended-pace.test.ts 9724 bytes
+   THERE ALONE: tests/scene.sal.idle-sipcut.test.ts 15998 bytes
+   THERE ALONE: tests/scene.sal.money-top-landing.test.ts 4276 bytes
+   HERE ALONE: tests/scene.sal.mouth-corner.test.ts
+   DIFFERS: tests/scene.sal.smoke-track.test.ts 24415 bytes
+   THERE ALONE: tests/shop.flarewall.browser.test.ts 22037 bytes
+   THERE ALONE: tests/table.turnshort.test.ts 11540 bytes
+   HERE ALONE: tests/world.donnie.fardots.test.ts
+   HERE ALONE: tests/world.donnie.mouthpage.test.ts
+   HERE ALONE: tests/world.donnie.pageport.test.ts
+UNDER .: 1 files not the same (21521 bytes there):
+   DIFFERS: vite.config.ts 21521 bytes
+UNDER public/: 6 files not the same (21982950 bytes there):
+   DIFFERS: public/assets/men/donnie-head.film.glb 7731296 bytes
+   DIFFERS: public/assets/men/donnie-head.rough.glb 3489212 bytes
+   DIFFERS: public/assets/men/vince-head.film.glb 9989532 bytes
+   DIFFERS: public/assets/ui/portrait-sal.png 388219 bytes
+   DIFFERS: public/assets/ui/portrait-vince.png 382941 bytes
+   DIFFERS: public/assets/ui/portraits.json 1750 bytes
+ONE FILE src/world/lights.ts: same; there 99584 bytes, id 100e9233f640; here id 100e9233f640
+ONE FILE src/world/materials.ts: same; there 17469 bytes, id 2f0ed31153a0; here id 2f0ed31153a0
+ONE FILE vite.config.ts: DIFFERS; there 21521 bytes, id 964579a45a47; here id f83bc766fdc3
+ONE FILE src/world/baked.ts: same; there 8941 bytes, id a0bb5ed73c2b; here id a0bb5ed73c2b
+ONE FILE public/assets/men/donnie-head.film.glb: DIFFERS; there 7731296 bytes, id 402b828690d9; here id 2ece119debb6

@@ -1,0 +1,35 @@
+b7410b paper, clock read 9:44:08 PM MT Dec 12
+Mail 593, the second mouth's builder to the lead: the paper of B7410 (1): b7410/b7410.paper.txt at the tip above. By file, zero starts, no tree made, no clone.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISS 1 of mine, the worst: Mail 592 named the wrong tree. No draw of mine stands on 4afd7ee6 (Dec 7). Each checks out bcbbbe7c in /tmp/wtJ and puts 4afd7ee6 back (c282_chain.sh line 10; c296.sh line 19). bcbbbe7c is my scratch commit of Dec 9: 708fd2123 with the mouth's fit laid as files. Mail 592's lines on lights.ts, materials.ts, the tests, package.json and "Dec 7 lights" were of 4afd7ee6.
+MISS 2: 07307998's whole tree is 5,494.5 MB by its list, not my 1,250 to 1,600.
+MISS 3: the read wrote 6 MB, my words said under 5. ls and du of /tmp/wtJ went by no pushed tool.
+GUARD: B7410 (2) and its taken list carry my wrong tree. My paper of now stands: the 43 is a count on bcbbbe7c.
+MEASURED (c299.py w1, c300.py n1, c275.sh k17, k18): 07307998 beside bcbbbe7c by git id.
+Same: lights.ts, materials.ts, baked.ts, package.json (9 packages, 59 scripts, none differs). 07307998's Donnie film file is db9ba1f1, the head the 43 was drawn on.
+Not the same: vite.config.ts and 23 files of src (6 of src/faces, main.ts, Donnie's man.ts; all named in the paper).
+Thin tree: 68 files, 33.2 MB: public 21.0, pipeline 10.6, src 1.3, tests 0.3.
+/tmp/wt26/node_modules holds 8 of 9 packages in range; three, asked by npm's alias, NOT JUDGED.
+My check is not on 07307998. Its 5 imports (tools/lib) are the same. Tests with mouth in the path: 16 same, 4 differ, 4 not there, 1 new; named in the paper.
+FORECAST of the start. Seconds: 220 to 260. Memory's low: 4,200 to 4,500 MB. Root's low: 3,280 to 3,340 MB. Other than 0: 1 chance in 4. Left: 43, 2 chances in 3 within 41 to 45.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your word on the 43's name. Mine: a count on bcbbbe7c
+(Dec 9, my scratch tree) with the line's own head, lights.ts and
+materials.ts; 23 src files and vite.config.ts not the line's.
+ASK 2: the start: grant, refuse, or wait for a head. It needs a
+thin tree in /tmp by hard links to /tmp/wtJ's files (their link
+count rises; no byte of wtJ written) and a made copy of my page
+tool with the tree's path, pushed first. Your word on the links.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.

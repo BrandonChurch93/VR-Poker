@@ -1,0 +1,73 @@
+B7410 (1), the second mouth's builder: the paper. By file, zero starts, no tree made, no clone. Reads 9:39 to 9:41 PM MT, Dec 12.
+Tools, each pushed before its run: c299.py (label w1), c300.py (label n1), c275.sh (labels k17, k18; k16 spent on a folder's name, no id read).
+Prints: b7410/c299py.w1.full.txt, b7410/c300py.n1.full.txt, b7410/c275sh.k17.full.txt, b7410/c275sh.k18.full.txt. Words before the run: b7410/b7410.words.txt.
+
+MISSES OF MINE, worst first
+1. Mail 592 named the wrong tree. MEASURED by file: c282_chain.sh line 10 and c296.sh line 19 hold C=bcbbbe7cec31e2bd19432646fd0917d77837c39b;
+   each draw checks that commit out in /tmp/wtJ and puts 4afd7ee6 back after (c296.sh lines 53, 61); line 1 of the draw's log in
+   c282.c293q.full.txt (the draw of db9ba1f1, left 43) reads "tree bcbbbe7cec31...". bcbbbe7c (c275.sh k17): author date 2026-12-09T20:30:28Z,
+   parent 708fd2123, words "SCRATCH for B5300 (4)(b): 708fd2123 (the line tip 4e2fcf666 + Donnie's head pair) with the mouth's fit laid as
+   files, for a read", top of scratch/mouth_builder_second-b5300-read. Mail 592 set 07307998 beside 4afd7ee6 (Dec 7), on which no draw stood.
+   Its lines on lights.ts, materials.ts, baked.ts, public/baked, the tests (126, 276), package.json, and "drawn under my run tree's Dec 7
+   lights" were of that wrong tree. B7410 took them from my mail; the fault is mine.
+2. Mail 592's whole tree of 1,250 to 1,600 MB: the list of 07307998 holds 21,433 files, 5,494.5 MB (pipeline/look alone 4,169.3 MB).
+   My run tree is sparse (1,213 MB by du).
+3. The read wrote 5,967,934 bytes under /tmp/l99; my words said under 5 MB. Root went 3,502 to 3,496 MB.
+4. ls and du of /tmp/wtJ (names of its top folder; MB of public, src, tests, tools: 209, 9, 10, 2) went by no pushed tool at 9:40 PM.
+
+(a) THE THIN TREE, folder by folder. MEASURED: 07307998 beside bcbbbe7c by git id (c299.py w1).
+   files that differ or are on 07307998 alone: 68 files, 33.2 MB (34,845,190 bytes). Same by id: 21,365 files. In bcbbbe7c alone: 14 files.
+   public    21.0 MB, 6 files: donnie-head.film.glb 7.4, donnie-head.rough.glb 3.3, vince-head.film.glb 9.5, portrait-sal.png, portrait-vince.png, portraits.json
+   pipeline  10.6 MB, 17 files: pipeline/heads 10.4 (2 files), pipeline/mouth 0.2 (9 files; 6 more in bcbbbe7c alone), pipeline/faces 5 new, pipeline/look 1
+   src        1.3 MB, 23 files (named under)
+   tests      0.3 MB, 19 files: 9 differ, 10 on 07307998 alone; 7 in bcbbbe7c alone
+   root       vite.config.ts alone (21,521 bytes)
+   kit        2 small files on 07307998 alone
+   9 folders the same in every file.
+   What a page start loads of these: public, src, vite.config.ts, tests: 22.7 MB. The pipeline's 10.6 MB is not loaded by the page.
+   SRC, the 23 that differ: core/world.ts; faces/face.ts, head.ts, live.ts, names.ts, rest.ts, types.ts; main.ts; scenes/donnie/built/man.ts;
+   scenes/men/holds.measured.json, lips.measured.json, reach.ts; scenes/sal/built/headsteps.json, man.ts, moneyway.ts, places.json, plan.ts;
+   scenes/sal/puppet/system.ts; scenes/table/cards.ts, onmove.ts; scenes/vince/built/head.json, man.ts; shop/flare3d.ts.
+   SAME by id (c300.py n1): src/world/lights.ts (99,584 bytes), src/world/materials.ts (17,469), src/world/baked.ts (8,941).
+   THE HEAD: 07307998's public/assets/men/donnie-head.film.glb is git id 402b828690d9, 7,731,296 bytes; my kept db9ba1f1825a is the same id
+   (c275.sh k18). So the left's 43 was drawn on the line's own film head, lights.ts and materials.ts, with 23 src files and
+   vite.config.ts that are not the line's. Which of the 23 bears on the corner: NOT READ.
+
+(b) PACKAGE.JSON, the two lists side by side. MEASURED: the same file by git id, 3,464 bytes.
+   dependencies 2 and 2, devDependencies 7 and 7, scripts 59 and 59: none differs, none on one side alone. No other key differs.
+   Against /tmp/wt26/node_modules: 8 of the 9 packages held at a version the range takes. The ninth, three, is asked by npm's alias as
+   super-three 0.185.0 and held at 0.185.0: NOT JUDGED by my rule (the rule reads no alias).
+
+(c) MY CHECK against 07307998's tests. MEASURED.
+   The scratch check (b7261/world.donnie.mouthpage.test.ts, 117,781 bytes, git id b35b8defc219) is not on 07307998. bcbbbe7c holds another
+   file at that place (id 732af8f18d79).
+   Its relative imports, followed 4 deep: 5 files, all the same by id: tools/lib/browser.mjs, facts.mjs, frozen.mjs, page.mjs, paths.mjs.
+   Its bare imports: playwright held 1.65.2 (listed on neither side; playwright-core 1.65.2 listed on both), vite 8.4.1, vitest 4.1.12: held as listed.
+   Tests with mouth in the path, 25 in the two trees: 16 the same.
+     differ (4): tests/pipeline.mouth.bytes.test.ts, tests/scene.donnie.mouth-inside.test.ts, tests/scene.donnie.mouth-rim.test.ts,
+                 tests/scene.donnie.mouth-rows.test.ts
+     in bcbbbe7c, not on 07307998 (4): tests/pipeline.mouth.shapenormals.test.ts, tests/scene.donnie.mouth-speech.test.ts,
+                 tests/scene.sal.mouth-corner.test.ts, tests/world.donnie.mouthpage.test.ts
+     new on 07307998 (1): tests/faces.sal-cigar-mouth-hold.test.ts
+   Also in bcbbbe7c alone: tests/pipeline.donnie.room.test.ts, tests/world.donnie.fardots.test.ts, tests/world.donnie.pageport.test.ts.
+   Whose each of these is, and what differs inside the 4: NOT READ.
+   NOT READ: whether the page of 07307998 answers my check's address as bcbbbe7c's does; src/main.ts and vite.config.ts differ.
+   The page tool c229.gen.mjs holds /tmp/wtJ in two lines (6, 7): a start in another folder needs a made copy with the path changed.
+
+THE FORECAST AGAIN, one line each (a start of the page tool in a thin tree of 07307998; not granted, not started)
+   seconds: 220 to 260 (earlier starts 219 to 232 s).
+   memory's low: 4,200 to 4,500 MB (earlier 4,241 to 4,451 MB; 7,163 MB free now).
+   root's low: 3,280 to 3,340 MB. The tree takes under 50 MB; earlier starts dipped root by 143 MB (lows 3,360 to 3,420 MB). Start gate 3,250, stop 3,050.
+   chance that it ends other than 0: 1 in 4. Less than before: package.json is the same, node_modules serve, the imports are the same.
+      Open: vite.config.ts and src/main.ts differ; a tree of hard links has never been started by me; the tool's copy is new.
+   left: 43, 2 chances in 3 within 41 to 45. Right 38.
+   43 again: the count stands in the line's own tree. Another count: some of the 23 src files bear on it (the faces' and Donnie's man.ts first).
+
+HOW THE THIN TREE WOULD BE MADE (not made; no clone, no fetch into a clone)
+   A new folder under /tmp. While /tmp/wtJ stands on bcbbbe7c, as it does within each draw of mine, a hard link for each file that is the
+   same by id and stands in the sparse tree (no byte copied); the 68 files, or the 49 the page loads, written new by gh api git/blobs;
+   node_modules a link to /tmp/wt26/node_modules as in /tmp/wtJ. A hard link raises the link count of /tmp/wtJ's files and writes no byte of
+   them. Whether that keeps B6774's "stay as they are" is the lead's word. Without links, copies of public, src, tests, tools take 230 MB
+   and root's low falls near 3,120 MB.
+
+Nothing called MET. No bar moved, no head mended, no line under src, nothing laid.

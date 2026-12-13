@@ -1,0 +1,4 @@
+fatal: Unable to hash /tmp/l99/rh4
+sha256sum: /tmp/l99/rh4: Is a directory
+wc: standard input: Is a directory
+   /tmp/l99/rh4: git blob , sha256 , 0 bytes
