@@ -1,0 +1,383 @@
+{
+ "what": "B7673 6 (ii), (iv), (v): RECKONED, a forecast; nothing drawn",
+ "fit": {
+  "PATCH": {
+   "top off (T)": 0.1325,
+   "d": -0.2065,
+   "K at top half": 0.559,
+   "top's part drawn at w 0.05, 0.5, 1.5": [
+    0.0014,
+    0.0729,
+    0.1157
+   ],
+   "by the fit": [
+    0.0,
+    0.0729,
+    0.1157
+   ]
+  },
+  "CHEEK": {
+   "top off (T)": 0.2422,
+   "d": 0.277,
+   "K at top half": 0.5116,
+   "top's part drawn at w 0.05, 0.5, 1.5": [
+    0.1516,
+    0.1772,
+    0.145
+   ],
+   "by the fit": [
+    0.1518,
+    0.1767,
+    0.1455
+   ]
+  }
+ },
+ "levels against the reach": [
+  {
+   "reach": 1.5,
+   "top": 0.5,
+   "patch": 0.2482,
+   "patch over P3's": 0.701,
+   "cheek": 0.3877,
+   "cheek over P3's": 0.978,
+   "patch over cheek": 0.64,
+   "face-on px's share of a light": 0.4,
+   "edge-on px's share": 0.24
+  },
+  {
+   "reach": 3.0,
+   "top": 0.5,
+   "patch": 0.2301,
+   "patch over P3's": 0.65,
+   "cheek": 0.347,
+   "cheek over P3's": 0.876,
+   "patch over cheek": 0.663,
+   "face-on px's share of a light": 0.25,
+   "edge-on px's share": 0.188
+  },
+  {
+   "reach": 1.5,
+   "top": 1.0,
+   "patch": 0.3639,
+   "patch over P3's": 1.028,
+   "cheek": 0.5331,
+   "cheek over P3's": 1.345,
+   "patch over cheek": 0.683,
+   "face-on px's share of a light": 0.4,
+   "edge-on px's share": 0.24
+  },
+  {
+   "reach": 2.0,
+   "top": 1.0,
+   "patch": 0.3553,
+   "patch over P3's": 1.004,
+   "cheek": 0.5011,
+   "cheek over P3's": 1.264,
+   "patch over cheek": 0.709,
+   "face-on px's share of a light": 0.333,
+   "edge-on px's share": 0.222
+  },
+  {
+   "reach": 3.0,
+   "top": 1.0,
+   "patch": 0.3277,
+   "patch over P3's": 0.926,
+   "cheek": 0.4518,
+   "cheek over P3's": 1.14,
+   "patch over cheek": 0.725,
+   "face-on px's share of a light": 0.25,
+   "edge-on px's share": 0.188
+  },
+  {
+   "reach": 4.0,
+   "top": 1.0,
+   "patch": 0.3021,
+   "patch over P3's": 0.854,
+   "cheek": 0.4173,
+   "cheek over P3's": 1.053,
+   "patch over cheek": 0.724,
+   "face-on px's share of a light": 0.2,
+   "edge-on px's share": 0.16
+  },
+  {
+   "reach": 5.0,
+   "top": 1.0,
+   "patch": 0.2814,
+   "patch over P3's": 0.795,
+   "cheek": 0.3922,
+   "cheek over P3's": 0.99,
+   "patch over cheek": 0.717,
+   "face-on px's share of a light": 0.167,
+   "edge-on px's share": 0.139
+  },
+  {
+   "reach": 6.0,
+   "top": 1.0,
+   "patch": 0.2647,
+   "patch over P3's": 0.748,
+   "cheek": 0.3733,
+   "cheek over P3's": 0.942,
+   "patch over cheek": 0.709,
+   "face-on px's share of a light": 0.143,
+   "edge-on px's share": 0.122
+  },
+  {
+   "reach": 8.0,
+   "top": 1.0,
+   "patch": 0.2401,
+   "patch over P3's": 0.678,
+   "cheek": 0.3468,
+   "cheek over P3's": 0.875,
+   "patch over cheek": 0.692,
+   "face-on px's share of a light": 0.111,
+   "edge-on px's share": 0.099
+  }
+ ],
+ "grades on V1's px": {
+  "R1's, a CHECK": {
+   "grade times V1's": [
+    0.9,
+    1.08,
+    1.08
+   ],
+   "grade": [
+    1.728,
+    2.678,
+    2.462
+   ],
+   "PATCH": {
+    "level over P3's": 0.705,
+    "red over green, over P3's": 1.31,
+    "blue over green, over P3's": 0.79,
+    "Lab": [
+     61.96,
+     20.6,
+     27.6
+    ],
+    "hue deg": 53.3,
+    "chroma": 34.4,
+    "step to P3's: whole, lightness, colour alone": [
+     13.2,
+     -9.0,
+     9.7
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level over P3's": 0.98,
+    "red over green, over P3's": 1.126,
+    "blue over green, over P3's": 0.829,
+    "Lab": [
+     73.02,
+     18.96,
+     26.64
+    ],
+    "hue deg": 54.6,
+    "chroma": 32.7,
+    "step to P3's: whole, lightness, colour alone": [
+     8.5,
+     0.7,
+     8.5
+    ],
+    "clipped": 0
+   }
+  },
+  "G1": {
+   "grade times V1's": [
+    0.9,
+    1.04,
+    1.4
+   ],
+   "grade": [
+    1.728,
+    2.579,
+    3.192
+   ],
+   "PATCH": {
+    "level over P3's": 0.697,
+    "red over green, over P3's": 1.36,
+    "blue over green, over P3's": 1.082,
+    "Lab": [
+     61.66,
+     23.36,
+     19.28
+    ],
+    "hue deg": 39.5,
+    "chroma": 30.3,
+    "step to P3's: whole, lightness, colour alone": [
+     12.8,
+     -9.3,
+     8.8
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level over P3's": 0.969,
+    "red over green, over P3's": 1.159,
+    "blue over green, over P3's": 1.073,
+    "Lab": [
+     72.78,
+     21.75,
+     18.42
+    ],
+    "hue deg": 40.3,
+    "chroma": 28.5,
+    "step to P3's: whole, lightness, colour alone": [
+     6.0,
+     0.4,
+     5.9
+    ],
+    "clipped": 0
+   }
+  },
+  "G2": {
+   "grade times V1's": [
+    0.9,
+    1.0,
+    1.3
+   ],
+   "grade": [
+    1.728,
+    2.48,
+    2.964
+   ],
+   "PATCH": {
+    "level over P3's": 0.679,
+    "red over green, over P3's": 1.422,
+    "blue over green, over P3's": 1.036,
+    "Lab": [
+     60.99,
+     24.33,
+     20.93
+    ],
+    "hue deg": 40.7,
+    "chroma": 32.1,
+    "step to P3's: whole, lightness, colour alone": [
+     14.0,
+     -10.0,
+     9.8
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level over P3's": 0.945,
+    "red over green, over P3's": 1.202,
+    "blue over green, over P3's": 1.033,
+    "Lab": [
+     72.17,
+     22.64,
+     20.11
+    ],
+    "hue deg": 41.6,
+    "chroma": 30.3,
+    "step to P3's: whole, lightness, colour alone": [
+     7.0,
+     -0.2,
+     7.0
+    ],
+    "clipped": 0
+   }
+  },
+  "G3": {
+   "grade times V1's": [
+    0.85,
+    1.05,
+    1.45
+   ],
+   "grade": [
+    1.632,
+    2.604,
+    3.306
+   ],
+   "PATCH": {
+    "level over P3's": 0.687,
+    "red over green, over P3's": 1.292,
+    "blue over green, over P3's": 1.113,
+    "Lab": [
+     61.3,
+     21.77,
+     17.66
+    ],
+    "hue deg": 39.0,
+    "chroma": 28.0,
+    "step to P3's: whole, lightness, colour alone": [
+     12.3,
+     -9.7,
+     7.5
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level over P3's": 0.955,
+    "red over green, over P3's": 1.117,
+    "blue over green, over P3's": 1.099,
+    "Lab": [
+     72.51,
+     20.54,
+     16.97
+    ],
+    "hue deg": 39.6,
+    "chroma": 26.6,
+    "step to P3's: whole, lightness, colour alone": [
+     5.0,
+     0.1,
+     5.0
+    ],
+    "clipped": 0
+   }
+  },
+  "G4": {
+   "grade times V1's": [
+    0.95,
+    1.02,
+    1.3
+   ],
+   "grade": [
+    1.824,
+    2.53,
+    2.964
+   ],
+   "PATCH": {
+    "level over P3's": 0.701,
+    "red over green, over P3's": 1.444,
+    "blue over green, over P3's": 1.017,
+    "Lab": [
+     61.82,
+     24.99,
+     21.9
+    ],
+    "hue deg": 41.2,
+    "chroma": 33.2,
+    "step to P3's: whole, lightness, colour alone": [
+     14.0,
+     -9.2,
+     10.6
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level over P3's": 0.976,
+    "red over green, over P3's": 1.211,
+    "blue over green, over P3's": 1.018,
+    "Lab": [
+     72.87,
+     22.98,
+     20.88
+    ],
+    "hue deg": 42.3,
+    "chroma": 31.0,
+    "step to P3's: whole, lightness, colour alone": [
+     7.5,
+     0.5,
+     7.5
+    ],
+    "clipped": 0
+   }
+  }
+ },
+ "text a head-alone gain would take": {
+  "text": "dotNLWrap * directLight.color",
+  "in /tmp/w/j3/src/world/lights.ts": 1,
+  "in the kept served text": 1
+ }
+}

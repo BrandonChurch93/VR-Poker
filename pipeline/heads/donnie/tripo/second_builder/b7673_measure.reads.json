@@ -1,0 +1,841 @@
+{
+ "what": "B7673 6 (i): PATCH and CHEEK by three channels beside P3's own; 6 (iv): levels against the reach, RECKONED",
+ "stills": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "red over green": 3.6954,
+    "blue over green": 0.4852,
+    "Lab": [
+     45.62,
+     27.86,
+     28.64
+    ],
+    "chroma": 39.96,
+    "hue deg": 45.8,
+    "before tone": [
+     0.2671,
+     0.1038,
+     0.0591
+    ],
+    "level": 0.1353,
+    "step to P3's": {
+     "whole": 29.9,
+     "lightness": -25.4,
+     "colour alone": 15.8,
+     "a": 13.2,
+     "b": 8.7
+    },
+    "red over green, over P3's": 2.062,
+    "blue over green, over P3's": 0.699,
+    "before tone over P3's": [
+     0.498,
+     0.33,
+     0.287
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "drawn mean": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "red over green": 1.9404,
+    "blue over green": 0.6724,
+    "Lab": [
+     79.22,
+     18.84,
+     24.09
+    ],
+    "chroma": 30.58,
+    "hue deg": 52.0,
+    "before tone": [
+     1.1025,
+     0.4304,
+     0.2422
+    ],
+    "level": 0.5597,
+    "step to P3's": {
+     "whole": 9.2,
+     "lightness": 6.9,
+     "colour alone": 6.2,
+     "a": 3.0,
+     "b": 5.4
+    },
+    "red over green, over P3's": 1.066,
+    "blue over green, over P3's": 0.92,
+    "before tone over P3's": [
+     1.732,
+     1.259,
+     1.061
+    ]
+   },
+   "patch to cheek": {
+    "whole": 35.1,
+    "lightness": -33.6,
+    "colour alone": 10.1,
+    "a": 9.0,
+    "b": 4.6
+   },
+   "patch over cheek": 0.242
+  },
+  "T": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     157.7,
+     85.4,
+     59.5
+    ],
+    "red over green": 3.6804,
+    "blue over green": 0.4827,
+    "Lab": [
+     45.16,
+     27.54,
+     28.48
+    ],
+    "chroma": 39.61,
+    "hue deg": 46.0,
+    "before tone": [
+     0.2611,
+     0.1018,
+     0.0577
+    ],
+    "level": 0.1325,
+    "step to P3's": {
+     "whole": 30.1,
+     "lightness": -25.8,
+     "colour alone": 15.5,
+     "a": 12.9,
+     "b": 8.5
+    },
+    "red over green, over P3's": 2.054,
+    "blue over green, over P3's": 0.696,
+    "before tone over P3's": [
+     0.486,
+     0.324,
+     0.28
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "drawn mean": [
+     206.8,
+     126.2,
+     92.9
+    ],
+    "red over green": 2.9363,
+    "blue over green": 0.5252,
+    "Lab": [
+     61.17,
+     27.63,
+     31.09
+    ],
+    "chroma": 41.59,
+    "hue deg": 48.4,
+    "before tone": [
+     0.4872,
+     0.1835,
+     0.1027
+    ],
+    "level": 0.2422,
+    "step to P3's": {
+     "whole": 20.4,
+     "lightness": -11.2,
+     "colour alone": 17.1,
+     "a": 11.8,
+     "b": 12.4
+    },
+    "red over green, over P3's": 1.613,
+    "blue over green, over P3's": 0.719,
+    "before tone over P3's": [
+     0.766,
+     0.537,
+     0.45
+    ]
+   },
+   "patch to cheek": {
+    "whole": 16.2,
+    "lightness": -16.0,
+    "colour alone": 2.6,
+    "a": -0.1,
+    "b": -2.6
+   },
+   "patch over cheek": 0.547
+  },
+  "T5": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     159.5,
+     86.4,
+     60.3
+    ],
+    "red over green": 3.6909,
+    "blue over green": 0.4837,
+    "Lab": [
+     45.37,
+     27.71,
+     28.57
+    ],
+    "chroma": 39.8,
+    "hue deg": 45.9,
+    "before tone": [
+     0.2641,
+     0.1028,
+     0.0585
+    ],
+    "level": 0.1339,
+    "step to P3's": {
+     "whole": 30.0,
+     "lightness": -25.6,
+     "colour alone": 15.7,
+     "a": 13.1,
+     "b": 8.6
+    },
+    "red over green, over P3's": 2.059,
+    "blue over green, over P3's": 0.697,
+    "before tone over P3's": [
+     0.492,
+     0.327,
+     0.284
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 11,
+    "drawn mean": [
+     233.7,
+     160.9,
+     126.9
+    ],
+    "red over green": 2.2855,
+    "blue over green": 0.5999,
+    "Lab": [
+     72.78,
+     22.93,
+     28.33
+    ],
+    "chroma": 36.44,
+    "hue deg": 51.0,
+    "before tone": [
+     0.7888,
+     0.2992,
+     0.1681
+    ],
+    "level": 0.3938,
+    "step to P3's": {
+     "whole": 12.0,
+     "lightness": 0.4,
+     "colour alone": 12.0,
+     "a": 7.1,
+     "b": 9.6
+    },
+    "red over green, over P3's": 1.255,
+    "blue over green, over P3's": 0.821,
+    "before tone over P3's": [
+     1.239,
+     0.875,
+     0.737
+    ]
+   },
+   "patch to cheek": {
+    "whole": 27.8,
+    "lightness": -27.4,
+    "colour alone": 4.8,
+    "a": 4.8,
+    "b": 0.2
+   },
+   "patch over cheek": 0.34
+  },
+  "Q1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     190.6,
+     114.4,
+     83.6
+    ],
+    "red over green": 3.0046,
+    "blue over green": 0.5193,
+    "Lab": [
+     56.81,
+     26.75,
+     29.86
+    ],
+    "chroma": 40.09,
+    "hue deg": 48.1,
+    "before tone": [
+     0.4035,
+     0.1582,
+     0.0899
+    ],
+    "level": 0.2054,
+    "step to P3's": {
+     "whole": 21.1,
+     "lightness": -14.2,
+     "colour alone": 15.7,
+     "a": 12.1,
+     "b": 9.9
+    },
+    "red over green, over P3's": 1.676,
+    "blue over green, over P3's": 0.749,
+    "before tone over P3's": [
+     0.752,
+     0.503,
+     0.436
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 3,
+    "drawn mean": [
+     237.5,
+     166.2,
+     132.3
+    ],
+    "red over green": 2.2177,
+    "blue over green": 0.6088,
+    "Lab": [
+     74.39,
+     22.28,
+     27.95
+    ],
+    "chroma": 35.74,
+    "hue deg": 51.4,
+    "before tone": [
+     0.8394,
+     0.3189,
+     0.1792
+    ],
+    "level": 0.4194,
+    "step to P3's": {
+     "whole": 11.4,
+     "lightness": 2.0,
+     "colour alone": 11.3,
+     "a": 6.5,
+     "b": 9.2
+    },
+    "red over green, over P3's": 1.218,
+    "blue over green, over P3's": 0.833,
+    "before tone over P3's": [
+     1.319,
+     0.933,
+     0.785
+    ]
+   },
+   "patch to cheek": {
+    "whole": 18.2,
+    "lightness": -17.6,
+    "colour alone": 4.9,
+    "a": 4.5,
+    "b": 1.9
+   },
+   "patch over cheek": 0.49
+  },
+  "V1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     203.9,
+     128.0,
+     95.7
+    ],
+    "red over green": 2.744,
+    "blue over green": 0.5396,
+    "Lab": [
+     61.8,
+     25.7,
+     29.82
+    ],
+    "chroma": 39.37,
+    "hue deg": 49.2,
+    "before tone": [
+     0.4852,
+     0.1918,
+     0.1088
+    ],
+    "level": 0.2482,
+    "step to P3's": {
+     "whole": 17.4,
+     "lightness": -9.2,
+     "colour alone": 14.8,
+     "a": 11.1,
+     "b": 9.9
+    },
+    "red over green, over P3's": 1.531,
+    "blue over green, over P3's": 0.778,
+    "before tone over P3's": [
+     0.904,
+     0.61,
+     0.528
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "drawn mean": [
+     234.5,
+     161.2,
+     126.8
+    ],
+    "red over green": 2.3048,
+    "blue over green": 0.5933,
+    "Lab": [
+     72.77,
+     23.18,
+     28.78
+    ],
+    "chroma": 36.95,
+    "hue deg": 51.1,
+    "before tone": [
+     0.7742,
+     0.2946,
+     0.1655
+    ],
+    "level": 0.3872,
+    "step to P3's": {
+     "whole": 12.5,
+     "lightness": 0.4,
+     "colour alone": 12.5,
+     "a": 7.4,
+     "b": 10.1
+    },
+    "red over green, over P3's": 1.266,
+    "blue over green, over P3's": 0.812,
+    "before tone over P3's": [
+     1.217,
+     0.862,
+     0.725
+    ]
+   },
+   "patch to cheek": {
+    "whole": 11.3,
+    "lightness": -11.0,
+    "colour alone": 2.7,
+    "a": 2.5,
+    "b": 1.0
+   },
+   "patch over cheek": 0.641
+  },
+  "R1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     196.4,
+     132.3,
+     99.7
+    ],
+    "red over green": 2.352,
+    "blue over green": 0.548,
+    "Lab": [
+     61.96,
+     20.66,
+     27.62
+    ],
+    "chroma": 34.49,
+    "hue deg": 53.2,
+    "before tone": [
+     0.4373,
+     0.207,
+     0.1174
+    ],
+    "level": 0.2495,
+    "step to P3's": {
+     "whole": 13.3,
+     "lightness": -9.0,
+     "colour alone": 9.8,
+     "a": 6.1,
+     "b": 7.7
+    },
+    "red over green, over P3's": 1.312,
+    "blue over green, over P3's": 0.79,
+    "before tone over P3's": [
+     0.815,
+     0.658,
+     0.569
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "drawn mean": [
+     228.1,
+     165.3,
+     131.4
+    ],
+    "red over green": 2.0514,
+    "blue over green": 0.6062,
+    "Lab": [
+     73.1,
+     19.0,
+     26.64
+    ],
+    "chroma": 32.72,
+    "hue deg": 54.5,
+    "before tone": [
+     0.7002,
+     0.3189,
+     0.1792
+    ],
+    "level": 0.3899,
+    "step to P3's": {
+     "whole": 8.6,
+     "lightness": 0.7,
+     "colour alone": 8.5,
+     "a": 3.2,
+     "b": 7.9
+    },
+    "red over green, over P3's": 1.127,
+    "blue over green, over P3's": 0.83,
+    "before tone over P3's": [
+     1.1,
+     0.933,
+     0.785
+    ]
+   },
+   "patch to cheek": {
+    "whole": 11.3,
+    "lightness": -11.1,
+    "colour alone": 1.9,
+    "a": 1.7,
+    "b": 1.0
+   },
+   "patch over cheek": 0.64
+  },
+  "R2": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "drawn mean": [
+     188.2,
+     135.8,
+     103.0
+    ],
+    "red over green": 2.0187,
+    "blue over green": 0.5545,
+    "Lab": [
+     61.94,
+     15.62,
+     25.55
+    ],
+    "chroma": 29.94,
+    "hue deg": 58.6,
+    "before tone": [
+     0.3893,
+     0.2204,
+     0.125
+    ],
+    "level": 0.2494,
+    "step to P3's": {
+     "whole": 10.7,
+     "lightness": -9.0,
+     "colour alone": 5.7,
+     "a": 1.0,
+     "b": 5.6
+    },
+    "red over green, over P3's": 1.126,
+    "blue over green, over P3's": 0.799,
+    "before tone over P3's": [
+     0.725,
+     0.701,
+     0.606
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "drawn mean": [
+     221.0,
+     168.6,
+     135.1
+    ],
+    "red over green": 1.829,
+    "blue over green": 0.6163,
+    "Lab": [
+     73.22,
+     14.85,
+     24.67
+    ],
+    "chroma": 28.8,
+    "hue deg": 58.9,
+    "before tone": [
+     0.625,
+     0.3405,
+     0.1913
+    ],
+    "level": 0.3902,
+    "step to P3's": {
+     "whole": 6.1,
+     "lightness": 0.9,
+     "colour alone": 6.0,
+     "a": -1.0,
+     "b": 5.9
+    },
+    "red over green, over P3's": 1.005,
+    "blue over green, over P3's": 0.844,
+    "before tone over P3's": [
+     0.982,
+     0.996,
+     0.838
+    ]
+   },
+   "patch to cheek": {
+    "whole": 11.3,
+    "lightness": -11.3,
+    "colour alone": 1.2,
+    "a": 0.8,
+    "b": 0.9
+   },
+   "patch over cheek": 0.639
+  }
+ },
+ "P3's copy read": "ONCE, for reading only: /home/user/workspace/VR-Poker/deliver/b7412/P3.copy.png",
+ "P3's own": {
+  "PATCH": {
+   "px": 4960,
+   "clipped": 0,
+   "drawn mean": [
+    211.9,
+    163.0,
+    137.9
+   ],
+   "red over green": 1.7922,
+   "blue over green": 0.6937,
+   "Lab": [
+    70.99,
+    14.61,
+    19.97
+   ],
+   "chroma": 24.74,
+   "hue deg": 53.8,
+   "before tone": [
+    0.5367,
+    0.3145,
+    0.2062
+   ],
+   "level": 0.3539
+  },
+  "CHEEK": {
+   "px": 5580,
+   "clipped": 0,
+   "drawn mean": [
+    214.5,
+    162.8,
+    140.7
+   ],
+   "red over green": 1.8205,
+   "blue over green": 0.7305,
+   "Lab": [
+    72.36,
+    15.81,
+    18.73
+   ],
+   "chroma": 24.5,
+   "hue deg": 49.8,
+   "before tone": [
+    0.6364,
+    0.3419,
+    0.2282
+   ],
+   "level": 0.3963
+  },
+  "CHEEK without the overlap": {
+   "px": 3060,
+   "clipped": 0,
+   "drawn mean": [
+    208.6,
+    157.1,
+    136.7
+   ],
+   "red over green": 1.8331,
+   "blue over green": 0.7428,
+   "Lab": [
+    71.08,
+    15.95,
+    17.97
+   ],
+   "chroma": 24.03,
+   "hue deg": 48.4,
+   "before tone": [
+    0.6221,
+    0.3306,
+    0.2239
+   ],
+   "level": 0.3849
+  },
+  "patch to cheek": {
+   "whole": 2.2,
+   "lightness": -1.4,
+   "colour alone": 1.7,
+   "a": -1.2,
+   "b": 1.2
+  },
+  "patch to cheek without the overlap": {
+   "whole": 2.4,
+   "lightness": -0.1,
+   "colour alone": 2.4,
+   "a": -1.3,
+   "b": 2.0
+  },
+  "patch over cheek": 0.893,
+  "patch over cheek without the overlap": 0.919
+ },
+ "levels against the reach, RECKONED": {
+  "model": "L(w) at top half = c + (P + w Q) / (1 + w)^2, exact through T5 (0.05), Q1 (0.5), V1 (1.5); top whole = 2 L - L(T)",
+  "fit": {
+   "PATCH": {
+    "c": 0.2691,
+    "P": -0.1497,
+    "Q": 0.0128,
+    "top off, T": 0.1325,
+    "A drawn": 0.1353,
+    "A by 2 T5 - T": 0.1353
+   },
+   "CHEEK": {
+    "c": 0.2374,
+    "P": 0.1461,
+    "Q": 0.5269,
+    "top off, T": 0.2422,
+    "A drawn": 0.5597,
+    "A by 2 T5 - T": 0.5454
+   }
+  },
+  "forecast": [
+   {
+    "reach": 1.5,
+    "top half: patch, cheek, P/C": [
+     0.2482,
+     0.3872,
+     0.641
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.3639,
+     0.5322,
+     0.684
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 1.343,
+    "top WHOLE: patch over P3's 0.3539": 1.028
+   },
+   {
+    "reach": 2.0,
+    "top half: patch, cheek, P/C": [
+     0.2553,
+     0.3707,
+     0.689
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.3781,
+     0.4992,
+     0.757
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 1.26,
+    "top WHOLE: patch over P3's 0.3539": 1.068
+   },
+   {
+    "reach": 3.0,
+    "top half: patch, cheek, P/C": [
+     0.2621,
+     0.3453,
+     0.759
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.3917,
+     0.4484,
+     0.874
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 1.131,
+    "top WHOLE: patch over P3's 0.3539": 1.107
+   },
+   {
+    "reach": 4.0,
+    "top half: patch, cheek, P/C": [
+     0.2651,
+     0.3275,
+     0.81
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.3978,
+     0.4128,
+     0.964
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 1.042,
+    "top WHOLE: patch over P3's 0.3539": 1.124
+   },
+   {
+    "reach": 5.0,
+    "top half: patch, cheek, P/C": [
+     0.2667,
+     0.3146,
+     0.848
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.4009,
+     0.387,
+     1.036
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 0.977,
+    "top WHOLE: patch over P3's 0.3539": 1.133
+   },
+   {
+    "reach": 6.0,
+    "top half: patch, cheek, P/C": [
+     0.2676,
+     0.3049,
+     0.878
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.4027,
+     0.3675,
+     1.096
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 0.927,
+    "top WHOLE: patch over P3's 0.3539": 1.138
+   },
+   {
+    "reach": 8.0,
+    "top half: patch, cheek, P/C": [
+     0.2685,
+     0.2912,
+     0.922
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.4045,
+     0.3402,
+     1.189
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 0.858,
+    "top WHOLE: patch over P3's 0.3539": 1.143
+   },
+   {
+    "reach": 12.0,
+    "top half: patch, cheek, P/C": [
+     0.2691,
+     0.2756,
+     0.976
+    ],
+    "top WHOLE: patch, cheek, P/C": [
+     0.4057,
+     0.3091,
+     1.313
+    ],
+    "top WHOLE: cheek over P3's 0.3963": 0.78,
+    "top WHOLE: patch over P3's 0.3539": 1.146
+   }
+  ]
+ }
+}
