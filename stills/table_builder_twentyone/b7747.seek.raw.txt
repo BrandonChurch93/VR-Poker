@@ -1,0 +1,17 @@
+pot stacks in the take 34; rolls of the pot 0; pot stacks whose middle is their to-place within 0.001 mm: 34; whose turn is their toYaw within 0.001 rad: 34
+at a heap place of seed 1987, bound 93.50: 34 of 34; with an mvFirst written 8; two with one seeking count and one pathT0 (their order not known to me): 0
+THE 34 IN THE ORDER SOUGHT: placed with one or more pot stacks on their way: 18; the most on their way at one seeking: 3; a pot stack whose path ended on the very seeking count (taken as lying): 2
+ON-WAY LEVELS as his l.235 reads them, against the level the stack came to lie at (every reading): lower 17, equal 11, higher 2
+THE PLACE'S OWN LEVEL as his l.238 reads it at the seeking, against the level the stack came to lie at: lower 4, equal 29, higher 1
+PLACES TAKEN that his l.239, on this rebuilt heap, calls crossing: 0 of 34. THE REBUILD'S OWN CHECK: the place the night took is the first my rebuild calls free (n = the count sought before, k = n..n+96, not held, 3 mm off the cards, not crossing): 34 of 34
+n against k: most k - n 36; highest k 67; took their own n-th place 4
+SENDING against LANDING: pairs of stacks where the one sought later ended its path first: 0; seeking counts that differ: 18; the most stacks at one seeking count: 4
+PAIR stack.Donnie.9 (list place 82, sought 13795, pathT0 13795, path ends 13825) then stack.Donnie.6 (list place 79, sought 13795, pathT0 13798): the first on its way at the second's seeking: True
+   the first's level as l.235 reads it 1; the level it came to lie at 20. Heap stacks that hold its to-place: 5, of them LATER in the list than it (not yet in the heap when l.235 reads it): 5, the highest of those at level 19
+   the second's place: level as l.238 reads it 20; the level it came to lie at 20; l.239 as written calls it crossing: False; the first counted by l.239: False; with the first at the level it came to lie at l.239 would count it: True; the first my rebuild calls free k 52, the night took k 52, n 23
+PAIR stack.Donnie.13 (list place 86, sought 11183, pathT0 11183, path ends 11213) then stack.Donnie.10 (list place 83, sought 11183, pathT0 11186): the first on its way at the second's seeking: True
+   the first's level as l.235 reads it 1; the level it came to lie at 8. Heap stacks that hold its to-place: 1, of them LATER in the list than it (not yet in the heap when l.235 reads it): 1, the highest of those at level 7
+   the second's place: level as l.238 reads it 8; the level it came to lie at 8; l.239 as written calls it crossing: False; the first counted by l.239: False; with the first at the level it came to lie at l.239 would count it: True; the first my rebuild calls free k 30, the night took k 30, n 8
+PAIR stack.You.14 (list place 103, sought 13650, pathT0 13650, path ends 13680) then stack.Sal.12 (list place 133, sought 13653, pathT0 13653): the first on its way at the second's seeking: True
+   the first's level as l.235 reads it 1; the level it came to lie at 18. Heap stacks that hold its to-place: 2, of them LATER in the list than it (not yet in the heap when l.235 reads it): 2, the highest of those at level 17
+   the second's place: level as l.238 reads it 18; the level it came to lie at 18; l.239 as written calls it crossing: False; the first counted by l.239: False; with the first at the level it came to lie at l.239 would count it: True; the first my rebuild calls free k 34, the night took k 34, n 19

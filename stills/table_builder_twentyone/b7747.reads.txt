@@ -96,3 +96,37 @@ ROUND 4, named at 11:17:59 AM MT, not yet made (no start)
      placed with one or more pot stacks on their way. R5 34 of
      34 lie at a heap place of seed 1987, bound 93.50; no roll
      in the pot.
+
+ROUND 4 as made, written at 11:20:06 AM MT
+ 4a made: things.ts l.436 to 480; standsYet l.163 to 172 (a
+ thing on a path holds nothing up unless it is one Sal has
+ touched to take off).
+ 4b made: /tmp/b7747seek.py parsed, run once, exit 0.
+ R1 STOOD (3 of 3 on their way). R2 STOOD (l.239 as written
+ calls none of the 3 places crossing). R3 STOOD (read at level
+ 1, 1, 1; came to lie at 20, 8, 18).
+ R4 FELL: 18 of the 34 were placed with pot stacks on their
+ way (forecast 20 or more). Written and pushed here first.
+ R5 STOOD (34 of 34 at a heap place; no roll in the pot).
+ The rebuild's own check: the place the night took is the
+ first my rebuild calls free for 34 of 34.
+ROUND 5, named at 11:20:06 AM MT, not yet made (no start)
+ 5a. /tmp/b7747night.py (no start), parsed, run once:
+     python3 /tmp/b7747night.py > b7747.night.raw.txt
+     A sum that lays the pot of 34 as the night sends it: the
+     34 in the order and at the counts they sought (from my
+     take of the form), each path as long as the take wrote
+     it; his l.229 to 239 for stacks on their way; a stack's
+     level taken from what was sought before it and holds its
+     middle (the order of ending is the order of seeking, by
+     4b). No file but my take is read. Three rules:
+     FIRST (his form as typed), FIRST-TRUE (the same, a stack
+     on its way read at the level it comes to lie at), and
+     LOW-NIGHT (of the free places the one whose level by
+     l.238 is lowest, ties to lowest k; on-way levels read as
+     l.235 reads them), at bounds 93.50, 113.50, 133.50.
+     FORECASTS: N1 rule FIRST at 93.50 gives the take: 34 of 34
+     places, 27 levels, 3 pairs crossing. N2 FIRST-TRUE at
+     93.50: 22 levels, 0 pairs (my one-at-a-time sum's). N3
+     LOW-NIGHT at 93.50: 1 or more pairs crossing; 15 to 20
+     levels (my one-at-a-time sum: 15 levels, 0 pairs).

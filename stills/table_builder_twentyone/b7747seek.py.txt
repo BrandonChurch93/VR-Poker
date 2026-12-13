@@ -1,0 +1,108 @@
+# b7747seek.py: his heap as his l.229 to 239 build it, at the count each pot stack sought its place, from my take of
+# the form at 14900 alone (B7747 1). No draw, no start. Rule and forecasts: b7747.reads.txt round 4b, pushed first.
+import json, math
+M = 0xffffffff
+def imul(a, b): return ((a & M) * (b & M)) & M
+def valueAt(seed, *at):
+    h = (seed & M) ^ 0x9e3779b9
+    for v in at:
+        h = imul(h ^ (v & M), 0x85ebca6b); h ^= h >> 13; h = imul(h, 0xc2b2ae35); h ^= h >> 16
+    h = imul(h ^ (h >> 15), 0x2c1b3c6d); h ^= h >> 12
+    return h / 4294967296
+def potPlace(n, cap=93.5, seed=1987):
+    ang = n * 2.399963 + valueAt(seed, n, 11) * 0.6; r = min(cap, 18.0 * math.sqrt(n))
+    return (math.cos(ang) * r, math.sin(ang) * r, valueAt(seed, n, 12) * math.pi * 2)
+HX, HZ, FELT, TH = 67.0, 31.5, 740.0, 6.0
+def corners(x, z, yaw, hx=HX, hz=HZ):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in ((hx, hz), (hx, -hz), (-hx, -hz), (-hx, hz))]
+def holds(x0, z0, yaw, x, z):
+    dx, dz = x - x0, z - z0; c, s = math.cos(yaw), math.sin(yaw)
+    return abs(dx * c - dz * s) <= HX and abs(dx * s + dz * c) <= HZ
+def depth(A, B):
+    d = 1e9
+    for P in (A, B):
+        for i in range(2):
+            ex, ez = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]; L = math.hypot(ex, ez); ax, az = ex / L, ez / L
+            pa = [p[0] * ax + p[1] * az for p in A]; pb = [p[0] * ax + p[1] * az for p in B]
+            d = min(d, min(max(pa), max(pb)) - max(min(pa), min(pb)))
+    return d
+def segd(p, a, b):
+    vx, vz = b[0] - a[0], b[1] - a[1]; t = max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz)))
+    return math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vz)
+def gap(A, B):
+    if depth(A, B) >= 0: return 0.0
+    return min(segd(p, Q[i], Q[(i + 1) % 4]) for P, Q in ((A, B), (B, A)) for p in P for i in range(4))
+RANK = corners(0.0, 161.0, math.pi / 2, 52.5, 72.7); HOUSE = corners(5.0, 286.0, 0.0, 95.0, 62.5)
+things = json.load(open("/home/user/stills/b7742/first.t14900.bad9bef0.take.json"))["slices"]["things"][0][1]["list"]
+S = []
+for i, t in enumerate(things):
+    if not t or t.get("data", {}).get("spot") != "pot": continue
+    if t["kind"] != "stack": continue
+    d = t["data"]; S.append(dict(i=i, id=t["id"], seat=t["id"].split(".")[1], t0=d["pathT0"], end=d["pathT0"] + d["pathFly"] + d["pathSlide"], fly=d["pathFly"], tx=d["toX"] * 1000, tz=d["toZ"] * 1000, tyaw=d["toYaw"],
+                  x=t["p"][0] * 1000, y=t["p"][1] * 1000, z=t["p"][2] * 1000, yaw=2 * math.atan2(t["q"][1], t["q"][3]), mv=d.get("mvFirst"), where=t["where"]))
+rolls = sum(1 for t in things if t and t.get("kind") == "roll" and t.get("data", {}).get("spot") == "pot")
+print(f"pot stacks in the take {len(S)}; rolls of the pot {rolls}; pot stacks whose middle is their to-place within 0.001 mm: {sum(1 for a in S if math.hypot(a['x'] - a['tx'], a['z'] - a['tz']) < 0.001)}; whose turn is their toYaw within 0.001 rad: {sum(1 for a in S if abs(math.remainder(a['yaw'] - a['tyaw'], 2 * math.pi)) < 0.001)}")
+byT = {(a["seat"], a["t0"]): a for a in S}
+for a in S:
+    if a["mv"] is not None: a["s"] = a["mv"]
+    else:
+        j = 0
+        while (a["seat"], a["t0"] - 3 * (j + 1)) in byT and byT[(a["seat"], a["t0"] - 3 * (j + 1))]["mv"] is None: j += 1
+        a["s"] = a["t0"] - 3 * j
+    a["lay"] = round((a["y"] - FELT) / TH + 0.5); a["o"] = corners(a["x"], a["z"], a["yaw"]); a["k"] = None
+    for k in range(0, 400):
+        px, pz, pyaw = potPlace(k)
+        if math.hypot(px - a["tx"], pz - a["tz"]) < 0.001: a["k"] = k; break
+S.sort(key=lambda a: (a["s"], a["t0"], a["i"]))
+ties = sum(1 for u in range(1, len(S)) if (S[u]["s"], S[u]["t0"]) == (S[u - 1]["s"], S[u - 1]["t0"]))
+print(f"at a heap place of seed 1987, bound 93.50: {sum(1 for a in S if a['k'] is not None)} of {len(S)}; with an mvFirst written {sum(1 for a in S if a['mv'] is not None)}; two with one seeking count and one pathT0 (their order not known to me): {ties}")
+def build(B, before):
+    heap = []
+    for g in sorted(before, key=lambda a: a["i"]):
+        onway = g["end"] > B["s"]
+        if onway:
+            lv = 1 + max([h["lv"] for h in heap if holds(h["x"], h["z"], h["yaw"], g["tx"], g["tz"])] or [0])
+            heap.append(dict(g=g, x=g["tx"], z=g["tz"], yaw=g["tyaw"], o=corners(g["tx"], g["tz"], g["tyaw"]), lv=lv, onway=True))
+        else: heap.append(dict(g=g, x=g["x"], z=g["z"], yaw=g["yaw"], o=g["o"], lv=g["lay"], onway=False))
+    return heap
+def levelAt(heap, x, z): return 1 + max([h["lv"] for h in heap if holds(h["x"], h["z"], h["yaw"], x, z)] or [0])
+def crossing(heap, x, z, o): lv = levelAt(heap, x, z); return [h for h in heap if h["lv"] >= lv and depth(o, h["o"]) >= 0]
+nway = most = low = same = high = called = first_ok = edge = blow = bsame = bhigh = 0; rows = {}
+for u, B in enumerate(S):
+    before = S[:u]; heap = build(B, before); ow = [h for h in heap if h["onway"]]
+    edge += sum(1 for g in before if g["end"] == B["s"])
+    if ow: nway += 1
+    most = max(most, len(ow))
+    for h in ow:
+        if h["lv"] < h["g"]["lay"]: low += 1
+        elif h["lv"] == h["g"]["lay"]: same += 1
+        else: high += 1
+    oB = corners(B["tx"], B["tz"], B["tyaw"]); lvB = levelAt(heap, B["tx"], B["tz"]); cr = crossing(heap, B["tx"], B["tz"], oB)
+    if cr: called += 1
+    if lvB < B["lay"]: blow += 1
+    elif lvB == B["lay"]: bsame += 1
+    else: bhigh += 1
+    held = [(h["x"], h["z"]) for h in heap]; pick = None
+    for k in range(u, u + 97):
+        px, pz, pyaw = potPlace(k); o = corners(px, pz, pyaw)
+        if any(math.hypot(px - hx, pz - hz) <= 0.001 for hx, hz in held): continue
+        if gap(o, RANK) < 3.0 or gap(o, HOUSE) < 3.0: continue
+        if crossing(heap, px, pz, o): continue
+        pick = k; break
+    if pick == B["k"]: first_ok += 1
+    rows[B["id"]] = dict(u=u, heap=heap, lvB=lvB, cr=cr, pick=pick)
+print(f"THE 34 IN THE ORDER SOUGHT: placed with one or more pot stacks on their way: {nway}; the most on their way at one seeking: {most}; a pot stack whose path ended on the very seeking count (taken as lying): {edge}")
+print(f"ON-WAY LEVELS as his l.235 reads them, against the level the stack came to lie at (every reading): lower {low}, equal {same}, higher {high}")
+print(f"THE PLACE'S OWN LEVEL as his l.238 reads it at the seeking, against the level the stack came to lie at: lower {blow}, equal {bsame}, higher {bhigh}")
+print(f"PLACES TAKEN that his l.239, on this rebuilt heap, calls crossing: {called} of {len(S)}. THE REBUILD'S OWN CHECK: the place the night took is the first my rebuild calls free (n = the count sought before, k = n..n+96, not held, 3 mm off the cards, not crossing): {first_ok} of {len(S)}")
+print(f"n against k: most k - n {max(a['k'] - u for u, a in enumerate(S) if a['k'] is not None)}; highest k {max(a['k'] for a in S if a['k'] is not None)}; took their own n-th place {sum(1 for u, a in enumerate(S) if a['k'] == u)}")
+print(f"SENDING against LANDING: pairs of stacks where the one sought later ended its path first: {sum(1 for u in range(len(S)) for w in range(u) if S[u]['end'] < S[w]['end'])}; seeking counts that differ: {len(set(a['s'] for a in S))}; the most stacks at one seeking count: {max(sum(1 for a in S if a['s'] == s) for s in set(a['s'] for a in S))}")
+for A_id, B_id in (("stack.Donnie.9", "stack.Donnie.6"), ("stack.Donnie.13", "stack.Donnie.10"), ("stack.You.14", "stack.Sal.12")):
+    A = [a for a in S if a["id"] == A_id][0]; B = [a for a in S if a["id"] == B_id][0]; r = rows[B_id]; hA = [h for h in r["heap"] if h["g"] is A]
+    if not hA: print(f"PAIR {A_id} then {B_id}: the first is NOT in the second's heap (sought {A['s']} and {B['s']})"); continue
+    hA = hA[0]; under = [h for h in r["heap"] if h is not hA and holds(h["x"], h["z"], h["yaw"], A["tx"], A["tz"])]
+    later = [h for h in under if h["g"]["i"] > A["i"]]
+    print(f"PAIR {A_id} (list place {A['i']}, sought {A['s']}, pathT0 {A['t0']}, path ends {A['end']}) then {B_id} (list place {B['i']}, sought {B['s']}, pathT0 {B['t0']}): the first on its way at the second's seeking: {hA['onway']}")
+    print(f"   the first's level as l.235 reads it {hA['lv']}; the level it came to lie at {A['lay']}. Heap stacks that hold its to-place: {len(under)}, of them LATER in the list than it (not yet in the heap when l.235 reads it): {len(later)}, the highest of those at level {max([h['lv'] for h in later] or [0])}")
+    print(f"   the second's place: level as l.238 reads it {r['lvB']}; the level it came to lie at {B['lay']}; l.239 as written calls it crossing: {bool(r['cr'])}; the first counted by l.239: {hA in r['cr']}; with the first at the level it came to lie at l.239 would count it: {A['lay'] >= r['lvB'] and depth(corners(B['tx'], B['tz'], B['tyaw']), hA['o']) >= 0}; the first my rebuild calls free k {r['pick']}, the night took k {B['k']}, n {r['u']}")
