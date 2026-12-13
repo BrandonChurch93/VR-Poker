@@ -1,0 +1,34 @@
+B7688, READS AND CHECKS OF THE SECOND TABLE BUILDER, named before
+they are made. Dec 13, Mountain Time. NOT CAST by the first table.
+
+ROUND 1 NAMED at 7:35:40 AM MT, nothing of it made yet.
+ a. /tmp/b7688.sh made of /tmp/b7679.sh by sed: ZZ_SEED=2 to 1987,
+    the names .s2. to .s1987. and b7679 to b7688, the words "seed 2
+    on" and the two head lines; parsed by bash -n; read by its
+    diff; sha256sum of it and of the probe.
+ b. THE START, as granted in B7688 (5), made if a. gives exit 0
+    and a diff of the seed and the names alone: bash /tmp/b7688.sh,
+    alone: seed 1987 on 07307998 detached, one process, the seventh
+    print unchanged (sha256 91e9cd59...f48d) copied to
+    tests/zz_potcast.test.ts for the run and taken out after;
+    ZZ_ALL=1 ZZ_SEED=1987; bound 590 s; not under 5,000 MB on the
+    available column or 2,000 MB on /; stopped under 1,600 MB; no
+    retry. H1 to H5 and T1, T2, D: as written in b7679.paper.txt
+    of 6467ecd6, unchanged.
+ AFTER IT, in this order:
+ c. the runner's own lines.
+ d. sha256sum and wc -l of b7688.potcast.07307998.s1987.{raw,ticks,
+    sum,wide,rise}.txt and sha256sum of my kept
+    b7655.potcast.07307998.s1987.ticks.txt (for H2).
+ e. the raw's lines that begin ZZPOT RISES, EXIT, END, or hold
+    Duration, Test Files, Tests; its last 15 lines if EXIT is not 0.
+ f. by awk on the rise print: the count of rows, of rows with no
+    tie, of ids, and of rows by flat place (columns x, z of "was").
+ g. /tmp/b7688.py (pushed with this line as b7688.py.txt, its RULE
+    and FORECAST in its head; b7679.py with the rule mended where
+    Z4 fell and M1, M2 added): parsed by python3's ast, then run in
+    /home/user/prints:
+    python3 /tmp/b7688.py b7688.potcast.07307998.s1987.rise.txt \
+      b7688.potcast.07307998.s1987.ticks.txt > b7688.read.raw.txt
+    and its print read whole if it has 90 lines or fewer; if more,
+    its first 60, its last line, and every line not of class U.
