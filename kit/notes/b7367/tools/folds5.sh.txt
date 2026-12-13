@@ -1,0 +1,19 @@
+#!/bin/bash
+# /dev/shm/b7367/folds5.sh: B7367 (5). For each of the five folds: the two prints of the probe (0743e0b4, f4ea5788) cut to the fold's own
+# window (first - 8 to first + 100) and its own five cards, then cmp.py of 45.71 on the two cuts. Beside it, by another road (awk on the
+# whole prints, no part or kind asked): the rows of those cards in that window whose drawn height is under 740.0 mm, and the deepest.
+D=/dev/shm/b7207; O=/dev/shm/b7367
+one(){ # name seed first cards
+  a=$D/p.s$2.0743e0b4.out.txt; b=$D/p.s$2.f4ea5788.out.txt; lo=$(($3-8)); hi=$(($3+100)); ids=" $(echo $4 | tr ',' ' ') "
+  for t in a b; do f=$a; [ $t = b ] && f=$b
+    awk -v lo=$lo -v hi=$hi -v ids="$ids" '/^ZZ[PH] card\.[0-9]+ tick [0-9]+:/{t=$4; sub(":","",t); if (t+0>=lo && t+0<=hi && index(ids," "$2" ")) print}' $f > $O/cut.$1.$t.txt; done
+  echo "FOLD $1: seed $2, first tick $3, cards $4, window $lo to $hi; rows in the cuts $(grep -c '^ZZP' $O/cut.$1.a.txt) and $(grep -c '^ZZP' $O/cut.$1.b.txt)"
+  python3 /dev/shm/b7317/cmp.py $O/cut.$1.a.txt $O/cut.$1.b.txt $3 $4 | cut -c1-330
+  for t in a b; do f=$a; [ $t = b ] && f=$b
+    awk -v lo=$lo -v hi=$hi -v ids="$ids" '/^ZZP card\.[0-9]+ tick [0-9]+:/{t=$4; sub(":","",t); if (t+0>=lo && t+0<=hi && index(ids," "$2" ")) { match($0,/drawn \([-0-9.]+, [-0-9.]+, /); s=substr($0,RSTART,RLENGTH); split(s,p,", "); y=p[2]+0; n++; if (y<740.0) {u++; if (m==""||y<m) m=y} } } END{printf "   ANOTHER ROAD (awk, %s): %d rows of the five cards in the window; under 740.0 mm: %d; the lowest %s mm\n", FILENAME, n, u+0, (m==""?"none":m)}' $f | sed "s#$D/##"; done
+}
+one A 14 5998 card.10,card.13,card.19,card.39,card.48
+one B 14 11688 card.3,card.25,card.28,card.40,card.44
+one C 19 8243 card.11,card.23,card.32,card.39,card.44
+one D 19 13786 card.7,card.17,card.22,card.36,card.45
+one E 19 18177 card.8,card.12,card.23,card.35,card.51
