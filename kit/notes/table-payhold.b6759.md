@@ -4884,7 +4884,7 @@ THE FORECAST'S TOP IS OVER 240 s, SO BY B7359 (5) NOTHING IS STARTED: see (b).
  THE REST: 132 folds (136 less seed 8's at 5,706, seed 10's at 23,637, seed 3's at 6,578, seed 1's at 10,094): 38 of
  variant 0, 52 of variant 1, 42 of variant 2; in 24 seeds.
  PROCESSES: one a seed and a tree, to the seed's last fold and 100 ticks: 24 a tree, 48 on the two trees, one after
- another. SECONDS by the probe's pace (0.72 s and 3.076 ms a tick; today's four starts were 0.94 to 1.05 of it):
+ another. SECONDS by the probe's pace (0.72 s and 3.076 ms a tick; today's four starts were 0.93 to 1.03 of it):
  about 6,062 s a tree, about 12,124 s on the two (202 minutes); top (1.10 times) about 13,340 s; the longest one
  process about 423 s (seed 9 to tick 137,219). THE TOP IS OVER 240 s: NO START.
  ROOT AND MEMORY: / free at or over 1,900 MB (the prints go to /dev/shm, under 1 MB a process); memory available at or
@@ -4910,3 +4910,5 @@ THE FORECAST'S TOP IS OVER 240 s, SO BY B7359 (5) NOTHING IS STARTED: see (b).
  20,062, 32,057, 41,627, 53,984, 74,534, 85,282), Donnie 8 (15,242, 21,714, 28,489, 33,953, 38,142, 53,765, 76,800,
  99,605), Sal 4. Over the 24 seeds: Vince 182 folds (910 cards), Donnie 85 (425 cards), Sal 136 (680 cards).
 Nothing is named, offered or laid; f4ea5788 stays scratch; no bar is called MET.
+
+MENDED in 45.75 (my own slip): the four starts of 45.71 were 0.93 to 1.03 of the pace's reckoning (29.940 of 32.16 s; 21.985 of 21.33 s), not 0.94 to 1.05. No other number is changed.
