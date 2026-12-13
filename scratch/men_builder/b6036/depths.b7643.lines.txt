@@ -1,0 +1,99 @@
+# depths.b7643.lines.txt: lines of /dev/shm/men_builder-b6106/b7272/depths.b7643.txt (9,659 lines, 3,206,398 bytes, on my disk), cut
+## Donnie: the first count of each drawn step: count, step, highest top under any pad over the felt (which), change from the step before's first count, most lift needed (finger)
+count 24 | step 0 | top 0.0 (the felt) | change none | lift 0.0 none
+count 28 | step 1 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 36 | step 2 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 44 | step 3 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 52 | step 4 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 60 | step 5 | top 24.3 (stack.Donnie.27 at rest) | change 24.3 | lift 23.4 ring_3_R
+count 64 | step 6 | top 24.3 (stack.Donnie.27 at rest) | change 0.0 | lift 23.4 ring_3_R
+count 68 | step 7 | top 30.3 (stack.Donnie.29 at rest) | change 6.0 | lift 29.4 ring_3_R
+count 72 | step 8 | top 30.3 (stack.Donnie.29 at rest) | change 0.0 | lift 29.4 ring_3_R
+count 76 | step 9 | top 36.3 (stack.Donnie.31 at rest) | change 6.0 | lift 35.4 ring_3_R
+count 80 | step 13 | top 36.3 (stack.Donnie.31 at rest) | change 0.0 | lift 29.0 ring_3_R
+count 84 | step 15 | top 42.4 (stack.Donnie.33 at rest) | change 6.0 | lift 28.3 ring_3_R
+count 88 | step 16 | top 48.4 (stack.Donnie.36 landing) | change 6.0 | lift 0.0 none
+count 92 | step 17 | top 54.4 (stack.Donnie.39 landing) | change 6.0 | lift 0.0 none
+count 96 | step 18 | top 0.0 (the felt) | change -54.4 | lift 0.0 none
+count 100 | step 19 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 104 | step 20 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 108 | step 0 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+## Donnie: changes from one count to the next over 20 mm in size
+count 96: -54.4 (first count of a step)
+## Donnie: counts with the most lift over 48 mm
+## Vince: the first count of each drawn step: count, step, highest top under any pad over the felt (which), change from the step before's first count, most lift needed (finger)
+count 24 | step 0 | top 0.0 (the felt) | change none | lift 0.0 none
+count 28 | step 1 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 32 | step 2 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 40 | step 3 | top 12.3 (stack.Vince.23 landing) | change 12.3 | lift 6.0 thumb_3_R
+count 44 | step 5 | top 18.3 (stack.Vince.25 landing) | change 6.0 | lift 1.7 ring_3_R
+count 48 | step 6 | top 18.3 (stack.Vince.25 landing) | change 0.0 | lift 11.4 middle_3_R
+count 52 | step 7 | top 18.3 (stack.Vince.25 at rest) | change 0.0 | lift 8.4 little_3_R
+count 56 | step 8 | top 24.3 (stack.Vince.28 landing) | change 6.0 | lift 0.0 none
+count 60 | step 9 | top 0.0 (the felt) | change -24.3 | lift 0.0 none
+count 64 | step 10 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 68 | step 11 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 72 | step 12 | top 36.3 (stack.Vince.32 landing) | change 36.3 | lift 4.0 thumb_3_R
+count 76 | step 13 | top 36.3 (stack.Vince.31 at rest) | change 0.0 | lift 29.3 ring_3_R
+count 80 | step 14 | top 36.3 (stack.Vince.31 at rest) | change 0.0 | lift 35.4 middle_3_R
+count 84 | step 15 | top 42.4 (stack.Vince.33 at rest) | change 6.0 | lift 31.7 ring_3_R
+count 88 | step 16 | top 42.4 (stack.Vince.34 at rest) | change 0.0 | lift 41.3 middle_3_R
+count 92 | step 17 | top 48.4 (stack.Vince.35 at rest) | change 6.0 | lift 47.4 middle_3_R
+count 96 | step 18 | top 48.4 (stack.Vince.35 at rest) | change 0.0 | lift 38.4 little_3_R
+count 100 | step 19 | top 0.0 (the felt) | change -48.4 | lift 0.0 none
+count 104 | step 20 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 108 | step 21 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 112 | step 22 | top 54.4 (stack.Vince.38 at rest) | change 54.4 | lift 17.8 thumb_3_R
+count 116 | step 23 | top 54.4 (stack.Vince.38 at rest) | change 0.0 | lift 28.8 thumb_3_R
+count 120 | step 24 | top 54.4 (stack.Vince.38 at rest) | change 0.0 | lift 44.7 thumb_3_R
+count 124 | step 25 | top 60.4 (stack.Vince.39 at rest) | change 6.0 | lift 52.8 ring_3_R
+count 128 | step 26 | top 60.4 (stack.Vince.39 at rest) | change 0.0 | lift 50.8 ring_3_R
+count 132 | step 27 | top 0.0 (the felt) | change -60.4 | lift 0.0 none
+count 136 | step 28 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 140 | step 29 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 144 | step 30 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+count 148 | step 0 | top 0.0 (the felt) | change 0.0 | lift 0.0 none
+## Vince: changes from one count to the next over 20 mm in size
+count 59: -24.3 (inside a step)
+count 72: 36.3 (first count of a step)
+count 74: -36.3 (inside a step)
+count 75: 36.3 (inside a step)
+count 100: -48.4 (first count of a step)
+count 112: 54.4 (first count of a step)
+count 132: -60.4 (first count of a step)
+## Vince: counts with the most lift over 48 mm
+count 124: 52.8 ring_3_R
+count 125: 52.8 ring_3_R
+count 126: 52.8 ring_3_R
+count 127: 52.8 ring_3_R
+count 128: 50.8 ring_3_R
+count 129: 50.8 ring_3_R
+count 130: 50.8 ring_3_R
+count 131: 50.8 ring_3_R
+## the finger lines at the two ticks of (d)
+B7643 F Donnie | count 68 | index_3_R | lowest pad point 6.7 over the felt | top at rest under it 30.3 (stack.Donnie.29) | top landing under it none | point less top -23.6 UNDER the top
+B7643 F Donnie | count 68 | middle_3_R | lowest pad point 2.1 over the felt | top at rest under it 30.3 (stack.Donnie.29) | top landing under it none | point less top -28.3 UNDER the top
+B7643 F Donnie | count 68 | pinky_3_R | lowest pad point 6.3 over the felt | top at rest under it 30.3 (stack.Donnie.29) | top landing under it none | point less top -24.0 UNDER the top
+B7643 F Donnie | count 68 | ring_3_R | lowest pad point 1.0 over the felt | top at rest under it 30.3 (stack.Donnie.29) | top landing under it none | point less top -29.4 UNDER the top
+B7643 F Donnie | count 68 | thumb_3_R | lowest pad point 5.8 over the felt | top at rest under it 24.3 (stack.Donnie.28) | top landing under it none | point less top -18.5 UNDER the top
+B7643 F Vince | count 92 | index_3_R | lowest pad point 11.8 over the felt | top at rest under it none | top landing under it none | over no such stack
+B7643 F Vince | count 92 | little_3_R | lowest pad point 13.5 over the felt | top at rest under it 48.4 (stack.Vince.35) | top landing under it none | point less top -34.9 UNDER the top
+B7643 F Vince | count 92 | middle_3_R | lowest pad point 1.0 over the felt | top at rest under it 48.4 (stack.Vince.35) | top landing under it none | point less top -47.4 UNDER the top
+B7643 F Vince | count 92 | ring_3_R | lowest pad point 4.0 over the felt | top at rest under it 48.4 (stack.Vince.35) | top landing under it none | point less top -44.4 UNDER the top
+B7643 F Vince | count 92 | thumb_3_R | lowest pad point 7.1 over the felt | top at rest under it none | top landing under it none | over no such stack
+## the finger lines at Vince's count 124
+B7643 F Vince | count 124 | index_3_R | lowest pad point 17.3 over the felt | top at rest under it 60.4 (stack.Vince.39) | top landing under it none | point less top -43.0 UNDER the top
+B7643 F Vince | count 124 | little_3_R | lowest pad point 10.0 over the felt | top at rest under it 54.4 (stack.Vince.37) | top landing under it none | point less top -44.4 UNDER the top
+B7643 F Vince | count 124 | middle_3_R | lowest pad point 8.7 over the felt | top at rest under it 60.4 (stack.Vince.39) | top landing under it none | point less top -51.6 UNDER the top
+B7643 F Vince | count 124 | ring_3_R | lowest pad point 7.5 over the felt | top at rest under it 60.4 (stack.Vince.39) | top landing under it none | point less top -52.8 UNDER the top
+B7643 F Vince | count 124 | thumb_3_R | lowest pad point 7.6 over the felt | top at rest under it 54.4 (stack.Vince.38) | top landing under it none | point less top -46.7 UNDER the top
+## the runner
+before root 1717 MB, memory 6860 MB; start 05:06:02
+exit 0; end 05:06:54; 52.890 s; lowest root 1703 MB, memory 6332 MB; after root 1717 MB, memory 6862 MB
+     ✓ rough, seed 1987, to tick 68,460: a read  48172ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  12:06:02
+   Duration  51.23s (transform 2.26s, setup 0ms, import 2.84s, tests 48.17s, environment 0ms)
+
