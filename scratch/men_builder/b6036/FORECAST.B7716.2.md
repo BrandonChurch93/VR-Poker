@@ -1,0 +1,4 @@
+# FORECAST.B7716.2 (men_builder, 9:50 AM MT, Dec 13) — a widening of (5)(i), said before it is read; no start
+
+Read so far for (i): build_body.py l.1297 to 1322 and its export lines; the two files' asset lines; src/scenes/donnie/built/wear.ts whole (94 lines: beyond "14 lines round the hits", said here). Named now, before they are read: rg of sheen in node_modules/three/examples/jsm/loaders/GLTFLoader.js with 8 lines round each (what the loader makes of the extension); the lines with sheen, clay, satin, denim in config/look.json with 6 lines round each; src/world/materials.ts l.236 to 275; rg of wearWorld under src/scenes/donnie, src/scenes/vince, src/scenes/sal/built with 4 lines round each; src/scenes/vince/built/wear.ts l.1 to 45.
+Forecast: on film the page does not draw the file's sheen on Donnie's skin (the skin wears the world's clay); it draws it on the materials kept as the file has them. Under 15 s, 0 MB.
