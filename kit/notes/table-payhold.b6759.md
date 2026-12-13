@@ -4989,3 +4989,34 @@ stood; of the stamped folds of variant 0 read (3: seeds 3, 19, 19), none. NOT RE
 A read on scratch calls no bar MET. Nothing is named, offered or laid.
 
 MENDED in 45.77 (my own slip of words): the tally of the 9 read is 3 + 3 + 2 stamped "fold" and seed 10's beside them; no number of a row is changed.
+
+### 45.78 (B7382 (3)): FORECAST before ONE start of THREE processes on scratch 7bbb89c1, pushed first
+THE START, on 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e (f4ea5788 and the floor's test), clean, THREE PROCESSES one
+after another (tool kit/notes/b7382/tools/c2.sh.txt):
+ 1. the type check, `npx tsc --noEmit`. If it is not exit 0 the start stops there.
+ 2. the floor's own test, `npx vitest run tests/table.foldfloor.test.ts`. A red row there is a finding and does not
+    stop the third; a process ended by its bound stops the start.
+ 3. the 12 test files of 45.69 in one vitest run, side by side as vitest runs them.
+SECONDS (forecast; low; high):
+ 1. type check: 4.9 s; low 4.5; high 7 (4.914 s on af45489e, 5.64 s on fe5aba7b). Bound 9 s.
+ 2. the floor's test: 3 s; low 2; high 10. NEVER RUN. Bound 13 s.
+ 3. the 12 files: 592 s; low 560; high 640 (592.09 s on af45489e, another base). Bound 775 s.
+ THE WHOLE: about 600 s; low 567; high 657. 25 percent over the high is 821 s, over the lead's 800: so the bounds
+ are 9, 13 and 775 s, 797 s together.
+ / free at or over 1,900 MB, memory available at or over 6,000 MB before it.
+THE TYPE CHECK: FORECAST exit 0. The new test was never type-checked; by file tsconfig.json is `strict` with no other
+ check named, and the test's imports and shapes are those of tests/table.handsteps.test.ts.
+THE FLOOR'S TEST, ROW BY ROW (never run; forecast by reading handsteps.ts lines 244 to 325 on f4ea5788):
+ row 1 (a fold whose hold goes under the top): GREEN.
+ row 2 (the same, his action cut while the hold is under): GREEN.
+ row 3 (nothing but a fold is moved): GREEN.
+ row 4 (a fold whose hold stays over both ends): GREEN.
+ row 5 (the landing tick the same, and it lands where the move says): GREEN.
+THE 12 FILES: FORECAST 12 green, 0 red; 105 rows passed, 0 failed, 0 marked to fail (men.followhand 5,
+ men.moneyhand 15, scene.sal.b720-hand-rule 5, scene.sal.b931-gather 6, scene.sal.handsteps 10, scene.sal.body-wholestep
+ 27, table.fansteps 6, table.handsteps 16, table.touchlate 6, table.touchtick 5, table.turnshort 2, table.twonights 2).
+ HOW FIRM: the six table files were green on 0743e0b4 itself in my group start (85 table files, 1,046 passed); the
+ six men and Sal files were NEVER RUN BY ME on 0743e0b4's base: green on fe5aba7b and on af45489e (the stamp's base).
+ For those six the forecast is A GUESS. I name none red.
+Inside the start no line of handsteps.ts, of a test of record or of the new test is changed. No second start.
+A read on scratch calls no bar MET. Nothing is named, offered or laid.
