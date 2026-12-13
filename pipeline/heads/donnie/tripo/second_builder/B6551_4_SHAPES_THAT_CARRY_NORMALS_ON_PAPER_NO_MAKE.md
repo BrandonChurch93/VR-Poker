@@ -18705,3 +18705,47 @@ grade) and X2 (X1 with grade 1.584, 2.728, 2.964,
 interpolated); F lines and outcomes in the paper. Nothing is
 chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7678 4, 5, 6: X1 and X2 drawn; his place left as it stands; patch over cheek 0.71, written 7:26 AM MT Dec 13: item 331
+Item 331 (B7678 4, 5, 6): THE ONE START, X1 THEN X2: THE REACH
+AT 5.0 WITH THE TOP'S CALL WHOLE, ON THE SERVED COPY; THE
+SHEET; THREE ON PAPER. Papers B7678_4_BEFORE_THE_START.md
+(554a3ed30) and B7678_4_5_6_AFTER_THE_START.md (1bc0c341e);
+tools b7678_env.sh, b7678_start.sh, b7678_patterns.print.mjs,
+b7678.measure.py, b7678.sheet.py; reads
+b7678_floor.reads.json, b7678_measure.reads.json,
+b7678_sheet.reads.json. The start is SPENT. The copy was NOT
+opened.
+MISSES, first: one forecast FELL: least memory in X1 2,120 MB
+(2,140 to 2,360 written). Patch over cheek is still short:
+0.707 and 0.706 against P3's 0.89. One seat, one tick, the
+film tier at rest: the rough tier, the laugh, the room, the
+other two men, the eyes' glint NOT READ; his sheen not
+measured apart. The sheet's json wrongly says the whole sheet
+holds no px of P3: it holds the copy's cell, cut from my kept
+sheet (a jpeg of a jpeg); the pushed sheet holds none. X2's
+grade was interpolated. The gate's numbers in 6 (ii) are hand
+sums.
+MEASURED: px outside his head's box changed against A: 0 and 0
+(floor, R1 against R2: 0). X1 (reach 5.0, top whole, R1's
+grade): cheek 1.005 of P3's, patch 0.796, patch over cheek
+0.707; hue 53.8, 54.6; chroma 33.7, 32.3; step to P3's 10.8
+(patch), 8.2 (cheek). X2 (X1 with grade 1.584, 2.728, 2.964):
+cheek 0.994, patch 0.786, 0.706; hue 49.3, 49.7 (P3 53.8,
+49.8); chroma 27.9, 26.9 (P3 24.7, 24.5); blue over green
+0.972 of P3's in both; step 7.3 (lightness -6.2; colour alone
+3.8) and 2.7. No px clipped on all his skin in either. F1 to
+F5 all STOOD; outcomes X1: A, X2: A (no bar). 223 s; least
+memory 2,120 and 2,247 MB; root least 2,082 MB.
+ON PAPER: paint_tone.py writes no file by its own lines (it
+prints one line), but Python would write a __pycache__ for
+glbio unless run with -B; NOT run. The shadow gate at reach
+5.0, RECKONED from the top's part: about 0.36 on the patch and
+0.35 on the cheek: it cannot tell them apart. After the reach
+I would take PAINT (the patch about 1.26 times lighter: 0.89
+forecast; the head's pictures are mine and a make is
+forbidden, or a mask in the grade in lights.ts, the quality
+team's); the term not first; the faces no (about 0.02 at reach
+5.0).
+Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

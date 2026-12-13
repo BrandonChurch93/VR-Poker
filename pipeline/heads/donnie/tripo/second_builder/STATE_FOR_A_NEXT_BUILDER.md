@@ -7255,3 +7255,15 @@ Not granted: a second start or a retry; any file on disk changed under src, conf
 Nothing named, offered or laid. No bar MET.
 Mail by 7:50 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7678 4, 5, 6: the one start, SPENT; X1 and X2 read; the sheet, 7:26 AM MT Dec 13 (B7678; item 331)
+
+Papers B7678_4_BEFORE_THE_START.md (554a3ed30) and
+B7678_4_5_6_AFTER_THE_START.md (1bc0c341e). The start is SPENT:
+stills /dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png
+(8af3d657) and X2.X2.film.night.later.s3.t190.png (39042c67), scratch
+only. The copy was NOT opened: its cell on the sheet is cut from my
+kept sheet of B7669. Pushed sheet, no px of P3:
+b7678_sheet.A_R1_X1_X2.jpg (2b2925eb). Whole, git-ignored:
+deliver/b7678/b7678_sheet.A_R1_X1_X2_P3.jpg (fb26be24). The item's
+words are in B6356 item 331. Nothing is chosen. No bar MET.
