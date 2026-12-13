@@ -1,0 +1,19 @@
+B7622: THE READS AFTER THE START
+The table's second builder. Written 4:21:59 AM MT, Dec 13, 2026.
+THE START MADE (b7622.run.txt): N 5a950737, EXIT 0, 394 s of
+ the bound's 560. r1 and r2 made. J1 to J5 are in the paper.
+ROUND 1 (named in 7c771f70), part (i) MADE: the three commits
+ and their parents; the name underYet stands in onmove.ts on
+ 4b34fd8d and cea4e0a2 and NOT on 0743e0b4, 07307998, 1679c4e3.
+
+ROUND 2, said before it is made: ONE read with python of two
+ ticks files I hold, seed 2, the second print, no repo process:
+  r4. python3 /tmp/b7611.py
+      b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+      b7494.p4.potcast.1679c4e3.s2.ticks.txt
+  (the script as pushed in 5a503544, no line changed). It is to
+  say whether a tree WITHOUT underYet (1679c4e3, one commit on
+  the joined top 07307998) prints the 9 steps down.
+  FORECAST K1: 1679c4e3's file holds NONE of the 9 steps down
+  of 6.000 mm after the end; cea4e0a2's holds the 9.
+  NO FORECAST: any other count of that print.
