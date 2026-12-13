@@ -8187,3 +8187,11 @@ RECEIVED: B7760: 3 on paper (i) the order inside one tick, by file, and whether 
 GUARD: none found in its hashes or counts.
 READS NAMED NOW, reading only: src/scenes/table/cards.ts (the loop that steps the ways, about l.330 to l.372; PATH's numbers; startPath l.100 to l.170); src/scenes/table/things.ts (layAt and what it reads under a place); src/scenes/table/money.ts (pushToPot l.149 to l.158, toPot l.268 to l.280, freePotPlace); tests/table.potfree.test.ts l.20 to l.66 (how the 15 are sent, their ticks); my own paper, a grep for a measured time of a typecheck; package.json's scripts (the typecheck's command).
 Nothing named, offered or laid. No bar MET.
+
+## 45.217 (11:37:47 AM MT, Dec 13) B7760 3 (i), (ii), (iii) on paper BEFORE a line is typed: kit/notes/b7760/PAGE.3.md; THE FORECAST H1 to H10
+(i) the file does say it: stepPaths goes by things.list and lays a stack at once (cards.ts l.354, l.365), so of two ending on one count the one earlier in the list is laid first; my change rests on it (the sort keeps the list's order among equal pathEnd). A LIMIT: the piece being placed has no way yet, so heap stacks that end after it are read without it under them.
+(ii) the lines: 6 in, 2 out, money.ts alone. FORECAST on bad9bef0 with them (by sum6, WEAK: every fly assumed the same count of ticks): H1 row 1 l.91 RED, piece 3 (stack.Donnie.10), 0.05870226826344990 m. H2, H3 NOT RED. H4 (the keys) NOT RED, the weakest. H5 to H8 (l.180's four rows) NOT RED, least gaps 6.7, 6.7, 3.7, 3.7 mm. H9 1 failed of 8, exit 1, under 10 s. H10 the typecheck exit 0, under 10 s.
+By the same sum, read by no test of potfree: as the 15 come to lie, pairs crossing at one level 13 today, 7 with the form as typed, 11 with the change: NOT 0.
+(iii) in words: where (some place not before its own), why it passed, no crossing pair as they lie, held from below.
+NEXT, named now: the lines typed on ONE new scratch tree off bad9bef0 (the fifteenth), pushed to a branch of my own; then one typecheck (1 process, bound 120 s) and the ONE start (1 process, bound 60 s), each named with its script's hash in the next entry before it runs.
+Nothing named, offered or laid. No bar MET.

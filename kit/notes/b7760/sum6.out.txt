@@ -1,0 +1,12 @@
+ROW 1, l.91:
+  places today: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]
+  places with the change: [0, 1, 2, 4, 6, 9, 12, 14, 17, 18, 13, 22, 30, 31, 39]
+  by the fall-back: none
+  12 of 15 differ; the first is piece 3 (Donnie.10): place 4 for 3, 0.05870226826344990 m apart
+L.180 his stack at (0.0, 0.09), his own: least gap 6.7 mm; by the fall-back: none; two at one place: False; highest place 88
+L.180 his stack at (0.0, 0.09) taken: least gap 6.7 mm; by the fall-back: none; two at one place: False; highest place 88
+L.180 his stack at (0.11, 0.045), his own: least gap 3.7 mm; by the fall-back: none; two at one place: False; highest place 44
+L.180 his stack at (0.11, 0.045) taken: least gap 3.7 mm; by the fall-back: none; two at one place: False; highest place 51
+AS THEY COME TO LIE (row 1): today's rule: levels 6, 36 mm, pairs crossing at one level 13 | the form as typed: levels 7, 42 mm, pairs crossing at one level 7 | with the change: levels 5, 30 mm, pairs crossing at one level 11
+AS THEY COME TO LIE, his stack at (0.0, 0.09), his own: the form as typed: levels 11, 66 mm, pairs crossing at one level 4 | with the change: levels 9, 54 mm, pairs crossing at one level 7
+AS THEY COME TO LIE, his stack at (0.11, 0.045), his own: the form as typed: levels 5, 30 mm, pairs crossing at one level 14 | with the change: levels 6, 36 mm, pairs crossing at one level 13
