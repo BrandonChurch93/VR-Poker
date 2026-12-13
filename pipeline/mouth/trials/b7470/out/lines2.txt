@@ -1,0 +1,65 @@
+lines2: hand reads on the pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, 11:06:45 PM
+## config/showcase.json 683-692
+  "captions": {
+    "on": true,
+    "maxLines": 2,
+    "charactersPerLine": 38,
+    "textHeightDegrees": 1.4,
+    "heldDegrees": 6,
+    "readingPixelsPerDegree": 25,
+    "facePicture": true,
+    "captureSwitch": "captions=0",
+    "note": "Starting numbers the builder may tune until Review stop 1. A line too long for maxLines is shown in parts, in step with the voice. readingPixelsPerDegree is the size of a reading-test fra
+## where the address's captions is read (src, tests left out)
+src/core/address.ts:170:    captions: yesNo("captions", d.captions),
+## src/capture/api.ts 785-806
+    still: (viewName: string, index?: number) => {
+      const s = night || worldTake ? gameScene : stage;
+      const loaded = worldTake ?? take;
+      if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
+      if (!s) throw new Error("The scene is not loaded yet: wait for vrPoker.ready.");
+      let name = viewName;
+      if (!s.views[name] && name !== "eyes") {
+        note(`view ${String(viewName)} does not exist; drew room.v1.`);
+        name = "room.v1";
+      }
+      view = name;
+      // B5093 (3): a frame that is not drawn is not handed on as a picture. A draw asked while the context is lost
+      // draws nothing (three's render returns at once), and a context lost in the middle of a draw leaves a canvas
+      // that is not the frame; the canvas would still give a PNG. So the call throws, with the frame's number, and
+      // returns none. A draw of 0 calls throws as well: every still ends in the grade's quad drawn to the canvas
+      // (src/core/sampler.ts), so a drawn still holds 1 call at the least. No second try and no wait here.
+      const lostNow = () => renderer.getContext().isContextLost();
+      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn: the WebGL context is lost. No picture is returned.`);
+      draw(currentTick(), name === "eyes" ? null : name);
+      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn whole: the WebGL context was lost during its draw. No picture is returned.`);
+      if (last.calls === 0) throw new Error(`still(): frame ${frameIndex} is not drawn: its draw made 0 draw calls. No picture is returned.`);
+      return o.canvas.toDataURL("image/png");
+## src/capture/api.ts 356-368
+    if (!g) throw new Error("The game's scene is not built yet: wait for vrPoker.ready.");
+    const world = game.world;
+    const named: ViewNumbers | null = free ? { from: free.place, aim: free.aim, up: [0, 1, 0], fovDegrees: free.fieldOfView } : viewName && g.views[viewName] ? g.views[viewName] : null;
+    g.aim(named, world, width / height);
+    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+    const drawWorld: World =
+      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+        : world;
+    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+## src/capture/plates.ts 1-12, 33
+/**
+ * `info().plates`: how many plates of the page's words (the in-world captions) the scene is drawn with, read
+ * from the scene itself after a capture frame's draw: the sheets named `ui.caption.<man>` (src/ui/words3d.ts)
+ * that are seen, with every group above them seen. A plate's body (`ui.caption.<man>.body`) is not a second
+ * plate. Null: there is no scene to read, so it was not read (never 0 for that).
+ *
+ * Why: the recorder (tools/clip.mjs) wrote captions: false for a take drawn with a plate in the frame, since it
+ * knew only its own switch (the lead's B1730 (1)). With this count it names the frames that hold a plate.
+ * On the rough tier the sheet is a proxy whose `visible` the words' draw sets the same way.
+ */
+interface Seen {
+  readonly name: string;
+  /** The sheet's own name, `ui.caption.<man>`. The page uses its sheets in order, so the name is the sheet's place in that order and NOT the speaker (MEASURED: Vince's row C6.21 is drawn on `ui.caption.Sal`). */

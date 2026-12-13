@@ -1,0 +1,71 @@
+lines1: hand reads on the pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, 11:06:31 PM
+## captureSwitch and captions.on, anywhere under src, config, tools (tests left out)
+config/showcase.json:683:  "captions": {
+config/showcase.json:691:    "captureSwitch": "captions=0",
+src/capture/api.ts:742:      // The switch of capture (captions.captureSwitch) and of the review menu: it sets the ui's own flag from outside.
+src/core/required-keys.json:203:  "captions.on",
+src/core/required-keys.json:210:  "captions.captureSwitch",
+src/core/world.ts:1063:    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
+src/main.ts:79:  defaults: { mode: "live", tier: "rough", preset: defaultGamePreset, view: "none", camera: "eyes", seed: config.seed, width: config.formats.preview.width, height: config.formats.preview.height, captions: config.captions.on },
+src/ui/system.ts:795:  // The capture switch (config captions.captureSwitch) may already have been set on the slice; it is kept.
+src/ui/system.ts:796:  const on = world.ui ? world.ui.captionsOn : ctx.config.captions.on;
+src/ui/words3d.ts:410:    // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+## tools/lib: how the address is built
+tools/lib/frozen.mjs:128:export const openSite = async (dir, { width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, beside = [] } = {}) => {
+tools/lib/frozen.mjs:132:  const q = new URLSearchParams({ mode: "capture", tier, w: String(width), h: String(height), ...query });
+tools/lib/page.mjs:45:export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, from = root } = {}) => {
+tools/lib/page.mjs:47:  const opened = await openSite(site.dir, { width, height, tier, seed, query, timeoutMs, beside: [site.publicDir] });
+tools/lib/sign.mjs:23:  if (!v) return { state: document.querySelector("#note") ? "starting" : "none" };
+## src/main.ts 140-150
+    presetNamed: address.presetNamed,
+    cards: address.cards,
+    line: address.line,
+    gag: address.gag,
+    preset,
+    width: address.width,
+    height: address.height,
+    view: address.camera,
+    captions: address.captions,
+    diagnostic: address.view,
+    continuousIdle: address.stats || mode === "probe",
+## src/ui/words3d.ts 408-447
+    if (roughUnlit) roughUnlit.begin();
+
+    // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+    const lampLevel = world.room.lamp.on ? Math.max(0, Math.min(1, world.room.lamp.level)) : 0;
+    const darkShare = 1 - lampLevel;
+    let lampOn = lampLevel > 0.05;
+    if (roughUnlit && lampOn) {
+      let top: THREE.Object3D = stage.root;
+      while (top.parent) top = top.parent;
+      let sawLamp = false;
+      let anyLit = false;
+      top.traverse((o) => {
+        if ((o as THREE.SpotLight).isSpotLight || (o as THREE.PointLight).isPointLight) {
+          sawLamp = true;
+          if ((o as THREE.Light).intensity > 0.01 && o.visible) anyLit = true;
+        }
+      });
+      if (sawLamp) lampOn = anyLit;
+    }
+    const effectiveDark = lampOn ? darkShare : 1;
+    // B912 (2): portrait on speech plate at half its lit level (~0.50x L) when lamp is out (1.0 lit).
+    const portraitDim = effectiveDark > 0.001 ? 1 - (roughBatch ? 0.20 : 0.16) * effectiveDark : 1;
+    captionSheets.forEach((s) => (s.visible = false));
+    captionBodies.forEach((b) => (b.visible = false));
+    if (frame.captions && u.captionsOn) {
+      u.captions.forEach((caption, i) => {
+        const s = captionSheets[i];
+        if (!s || !caption.place) return;
+        const face = faces.get(caption.speaker) ?? null;
+        const rows = captionRows(caption);
+        const minWidthCaps = caption.place.heightM > 0 ? (caption.place.widthM / caption.place.heightM) * captionSize(rows, c).heightCaps : 0;
+        const faceTag = face ? "f" : "s";
+        const dimTag = Math.round(portraitDim * 100);
+        const capKey = `caption|${caption.speaker}|${faceTag}|${dimTag}|${caption.text}|${Math.round(minWidthCaps * 10)}`;
+        const { texture, card } = cardOf(capKey, () =>
+          captionCard({ rows, face, speaker: caption.speaker, capPx, minWidthCaps, portraitDim }, c),
+        );
+        show(s, texture, card);
+        const texAspect = card.pixels.width / Math.max(1, card.pixels.height);
+        const drawHeightM = caption.place.heightM;
