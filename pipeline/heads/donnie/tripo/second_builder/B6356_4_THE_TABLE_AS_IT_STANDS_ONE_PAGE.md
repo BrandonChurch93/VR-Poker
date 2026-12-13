@@ -9374,6 +9374,43 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   with my hand sum 1.5 against 1.4, whose band held.
   No road chosen. The patch stays FOUND, NOT MENDED. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+307. Added 12:46 AM MT Dec 13: B7536 4: one start at times 0.8 and 1.2, read against
+  the reckoning; a line of mine FELL; not a mend.
+  MY MISSES FIRST. (1) A LINE OF MINE FELL and my own test
+  missed it: "unclipped, the patch reads 2.05 at least" (B7532's
+  paper, RECKONED). Run Y, times 1.2, drew the patch at 1.8961
+  with 3 of 2,011 px clipped. I had named the test on run X
+  alone. (2) The reckoning's clipped count for the patch FELL in
+  Y: reckoned 246, forecast 150 to 450, drawn 3; so "first clip
+  at 0.86 to 1.00" FELL too; the patch clips later, not earlier.
+  (3) "P3's 1.7922 only with 564 px clipped" is not to be leant
+  on. (4) The cheek's counts FELL in Y, over: 1,187 of 1,527
+  (880 to 1,150); 721 of the 1,061 (420 to 700). (5) B7522's
+  three scratch files renamed with b7522. in front before the
+  start, said first. (6) B7536 4's "1,061" is the CHEEK's
+  unclipped as it stands; the set is 1,527.
+  B7536 4: ONE start, two runs, exit 0, 221.7 s (195 to 240:
+  HELD); least memory 2,241 MB; no retry. His own fill moved as
+  served, times 0.8 (X) and 1.2 (Y). One read tool, 2.0 s.
+  Forecast first at c2cae5590. Paper B7536_4_ONE_SHORT_PAPER.md
+  at 4376a7533.
+  As drawn. X: PATCH 2.1460 (1.20 times P3's own), 0 clipped;
+  CHEEK 1.7478 (0.96), 996 of 1,527 clipped, 530 of the 1,061;
+  PATCH over CHEEK 1.2278; clipped left out 1.0718. Y: PATCH
+  1.8961 (1.06), 3 clipped; CHEEK 1.6703 (0.92), 1,187 and 721
+  clipped; ratio 1.1352; clipped left out 0.9110. Every band of
+  X HELD; in Y all but the three counts.
+  STANDS of the reckoning: the patch's level and red over green
+  against the fill's strength, within 2.3 percent at 0.8 and
+  1.2. FELL: its clipped counts. NOT KNOWN: where between 1.2
+  and 2 the patch reads 1.7922, and with how many px clipped.
+  The cheek pays: 466, then 996, then 1,187 px clipped. Px
+  beyond his head lit from column 421, by 43 and 59 levels at
+  most in the left third; none left of it. NOT READ what they
+  are.
+  Not a mend. No road chosen. The patch stays FOUND, NOT MENDED.
+  No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

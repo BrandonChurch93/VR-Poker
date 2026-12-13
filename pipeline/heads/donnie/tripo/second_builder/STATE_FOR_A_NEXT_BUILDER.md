@@ -5838,3 +5838,7 @@ Not granted: a second start; any draw beyond the two runs; any line under src; a
 Nothing named, offered or laid. No bar MET.
 Mail by 1:11 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7536 4: the one start run and read, 12:46 AM MT Dec 13 (B7536; item 307)
+
+One start, two runs, exit 0, 221.7 s. Paper B7536_4_ONE_SHORT_PAPER.md at 4376a7533; forecast at c2cae5590. Y drew the patch at 1.8961 with 3 px clipped: my line '2.05 at least unclipped' FELL. The cheek burns (1,187 of 1,527). The granted start is SPENT. Item 307 holds the line. No road chosen; the patch FOUND, NOT MENDED.
