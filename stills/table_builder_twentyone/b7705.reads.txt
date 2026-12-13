@@ -99,3 +99,32 @@ ROUND 3 NAMED at 9:40:39 AM MT, nothing of it made yet. No start.
     names in /home/user/stills/b7417 and in /home/user/probes
     (KEY left out, 40 lines each at most); /tmp/flatdraw2.sh l.1
     to its end.
+
+ROUND 3 MADE by 9:41:51 AM MT (the paper A is pushed, 5fd0f6c0;
+in writing it one small check of my own raws was made and not
+named: the 1987 places against seed 2's, by a python line).
+ a. 4 (iv), BY FILE at 07307998: under src NO line reads the
+    tally's holds or turns. They are written at things.ts l.396
+    (holds) and l.407 (turns) and set out at l.430. letgo.ts
+    l.472 to l.477 and l.485 to l.491 read walks, things,
+    edgeWalks, edgeThings, sameAsks, sameLooks: not the two.
+    Under tests: tests/table.letgo.test.ts l.372 copies the whole
+    tally and l.375 takes holds and turns from it (the line was
+    cut at 200 letters; the search of round 2 names both words on
+    it thrice); l.682, 683 and l.688 to l.692 use them (two
+    expects, l.691, l.692). Under scripts: no line names the
+    tally.
+ b. tools/still.mjs (53 lines) draws one frame of a take by a
+    preset, seed and frame; it is the repo's, not my kept tool.
+    /home/user/stills/b7417 holds take files by tick and strips
+    by tick: my kept tool made those. /tmp/flatdraw2.sh is of an
+    older folder. The probes' names were cut at 40.
+
+ROUND 4 NAMED at 9:42:29 AM MT, nothing of it made yet. No start.
+ a. the names in /home/user/probes that hold still, strip, take,
+    first or seat, and in /tmp that hold b7417, strip or take
+    (KEY left out; 40 lines each at most).
+ b. /home/user/probes/still-strip.mjs and still-file.mjs, l.1 to
+    l.45 each, if they are there; /tmp/b7417.sh, l.1 to its end
+    (120 lines at most), if it is there: what my kept still tool
+    takes and draws as it stands (B7705 6).
