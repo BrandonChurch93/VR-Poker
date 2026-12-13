@@ -8069,3 +8069,13 @@ THE START MADE: /dev/shm/b7741/run.sh, its head line: commit bad9bef0d00b440633f
 THE GREP MADE (names only, as named in 45.200): rg -l "man_tops_up" src tests finds 14 files: src/game/{referee.ts, transcript.ts, game.ts, events.ts}, src/talk/adapter.ts, src/scenes/sal/puppet/respond.ts, src/scenes/table/index.ts, and 7 files of tests.
 READS NAMED NOW, to be made after this line is pushed, reading only, no line touched: src/game/game.ts, src/game/referee.ts, src/game/events.ts (which sends man_tops_up and the payment's event, and in what order on one count); src/scenes/table/index.ts (how the events of one count reach l.108 and l.121). Not opened: src/talk, src/scenes/sal, src/hands, src/shop, any head's file.
 Nothing named, offered or laid. No bar MET.
+
+## 45.202 (10:56:46 AM MT, Dec 13) B7741 1, BY FILE: the top up's event comes before the payment's on that count
+READ (as named in 45.201; no line touched): src/game/game.ts, src/scenes/table/index.ts. src/game/referee.ts and events.ts were grepped for the name only, not read further.
+- src/game/game.ts l.1202 pay: for a man short of the sum, the loop of l.1204 adds the top up and SENDS man_tops_up at l.1208, inside pay, before pay returns.
+- Each payment's own event is sent AFTER its call of pay, by line: the ante, pay l.451 then ante_paid l.454; the keys matched, pay l.460 then keys_matched l.463; a move, pay l.618 then noteMove l.643, which sends "move" at l.662 to l.663.
+- emit (l.1254 to l.1259) gives the event the game's tick (l.1255) and pushes it on the list (l.1257) in the order sent. So both events carry one tick and the top up's stands first on the list.
+- The table shows the list in its order: index.ts l.300 (the head of the list, the men's pushes, l.283 to l.287) and l.348 (the rest), each i from the low end. So the top up's bringStacks (l.122) runs before the payment's pushToPot (l.108 or l.113) on that count.
+SO BY FILE: the top up's event comes before the payment's on that count, and 45.195's account (the payment finds all 20 made and takes the highest waiting) stands on this order.
+NOT READ: where world.game.happenings is filled from the game's list (not in src/core or src/game by a grep of the name; src/capture has it; not opened). That it keeps the order: UNKNOWN by file; STATED by index.ts l.281 to l.282 ("the order shown is the game's").
+Nothing named, offered or laid. No bar MET.
