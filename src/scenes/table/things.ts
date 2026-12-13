@@ -388,7 +388,32 @@ export const insideASolid = (p: Vec3, half: number, radius = 0, heads: readonly 
 
 // ---- flat things lie on flat things ----
 /** No flat thing is wider than this from its middle. */
-const FAR = 0.13;
+const FAR = 0.15;
+/** TRIAL H (scratch, B7714 4; not laid): are both the pot's stacks? */
+const bothOfPot = (self: Thing, g: Thing): boolean => self.kind === "stack" && g.kind === "stack" && self.data?.spot === "pot" && g.data?.spot === "pot";
+/** TRIAL H (scratch, B7714 4; not laid): do the outlines of two boxes cross or touch, `self` taken at (x, z) in the turn it has, `g` where it lies? */
+const outlinesCross = (self: Thing, g: Thing, x: number, z: number, kind: Kind): boolean => {
+  const mine = kindOf(self.kind);
+  const ax = mine.size[0] / 2;
+  const az = mine.size[2] / 2;
+  const bx = kind.size[0] / 2;
+  const bz = kind.size[2] / 2;
+  const ya = yawOf(self.q);
+  const yb = yawOf(g.q);
+  const ca = Math.cos(ya);
+  const sa = Math.sin(ya);
+  const cb = Math.cos(yb);
+  const sb = Math.sin(yb);
+  const dx = x - g.p[0];
+  const dz = z - g.p[2];
+  const axes: [number, number][] = [[ca, -sa], [sa, ca], [cb, -sb], [sb, cb]];
+  for (const [nx, nz] of axes) {
+    const ra = ax * Math.abs(ca * nx - sa * nz) + az * Math.abs(sa * nx + ca * nz);
+    const rb = bx * Math.abs(cb * nx - sb * nz) + bz * Math.abs(sb * nx + cb * nz);
+    if (Math.abs(dx * nx + dz * nz) > ra + rb) return false;
+  }
+  return true;
+};
 /** Does the flat thing `g`, where it lies, cover the point (x, z)? The pile rule's own question. */
 export const footprintHolds = (g: Thing, x: number, z: number, kind: Kind = kindOf(g.kind)): boolean => {
   const dx = x - g.p[0];
@@ -600,7 +625,7 @@ const pileAhead = (all: readonly Thing[], self: Thing, x: number, y: number, z: 
       if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
       const kind = hasKind(g.kind) ? KINDS[g.kind] : undefined;
       if (!kind || !kind.flat) continue;
-      if (footprintHolds(g, x, z, kind)) coverList.push(g);
+      if (bothOfPot(self, g) ? outlinesCross(self, g, x, z, kind) : footprintHolds(g, x, z, kind)) coverList.push(g);
     }
     askedX = x;
     askedZ = z;
@@ -665,7 +690,7 @@ const pileUnderAt = (list: readonly Thing[], self: Thing, x: number, y: number, 
       if (selfAt < 0) selfAt = list.indexOf(self);
       if (i > selfAt) continue;
     }
-    if (footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
+    if (bothOfPot(self, g) ? outlinesCross(self, g, x, z, kind) : footprintHolds(g, x, z, kind)) { top = gTop; pileThing = g; }
   }
   return Math.max(0, top - groundYAt(x, z));
 };
