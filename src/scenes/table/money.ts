@@ -160,7 +160,7 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
 /** A piece of the pot lies at a heap place, or is on its way to one, when it is this near the place across the felt. */
 const HEAP_AT_M = 1e-6;
 /** How many heap places past the n-th are read for a free one. */
-const HEAP_TRIES = 96;
+const HEAP_TRIES = 400;
 /**
  * THE HEAP PLACE A PIECE GOES TO (the lead's B1829 (1), Dec 6, 2026: "toPot and potPlace take heap places that
  * are free of what lies in the player's ring"). The n-th place of the heap (potPlace), as before, when what the
@@ -272,9 +272,10 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number, end?: (pl
     if (!held(place) && free(place)) return place;
   }
   // None is free of what the heap did not lay: the first that no piece holds and that is clear of the two cards.
-  for (let k = n; k <= n + HEAP_TRIES; k++) {
+  for (const ring of [true, false]) for (let k = n; k <= n + HEAP_TRIES; k++) {
     const place = k === n ? first : potPlace(k);
-    if (!held(place) && offTheCards(outlineAt(place))) return place;
+    const outline = outlineAt(place);
+    if (!held(place) && offTheCards(outline) && !(ring && notTheHeaps.some((other) => gapBetween(outline, other) < REST_CLEAR_M))) return place;
   }
   return first;
 };
