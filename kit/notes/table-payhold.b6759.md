@@ -4483,3 +4483,30 @@ THE 13 TEST FILES, BY FILE, NONE RUN (B7289 4). No pinned number that I found is
    men.moneyhand: no line that names a fold or pins a height of a ride found by grep; NOT RUN.
 (5) THE FLOOR BRINGS NO HOLD NEARER. The cards still ride about 280 to 450 mm from Sal's holds (45.62: L 382.9 to
 447.5 mm at the touch, R 279.8 to 383.7 mm). The floor mends the height alone. The distance stays a found fault.
+
+45.65 B7289: THE ONE START, READ. Forecast 45.64 was pushed first (e1005ad0076117d877437d530f446c5ae4d75782).
+The start: f4ea57888530ae308c5bc308208d8468d27a2f03 checked out clean but for the one probe (sha256 9181fbc6...);
+/ free 1,944 MB, memory available 7,414 MB before; START 6:12:05 PM, exit 0 in 18.561 s (bound 23), END 6:12:24 PM;
+1 test file, 1 passed; the tree clean after. Rough, night.first, seed 8, the list read, to tick 5,800. No second start.
+Print: kit/notes/b7289/facts/p.s8.f4ea5788.out.txt. Side by side with 45.62's print: clip.read.out.txt, hold.read.out.txt.
+ONE MISS, said first. F3 for card.48: forecast least drawn y 741.1 within 0.2 mm; READ 740.5. Its rows' y differ from
+the sum by as much as 0.60 mm. The sum took the floor from the drawn y at rest (741.1); the print's drawn y for
+that card on the way is 740.5 to 741.1, each row at or 0.1 over the world's y on that tick. It is over 740.0 in
+every row. No cause named beyond that.
+HELD:
+ F1 exit 0, 18.561 s.
+ F2 rows of the five cards drawn under 740.0 on the way: 0 (as it stood 145).
+ F3 cards 7, 21, 37, 47: least drawn y 740.5, 740.1, 740.1, 740.1 mm (as it stood 701.9, 700.7, 701.3, 701.6).
+ F4 at rest from tick 5,767, 5,770, 5,765, 5,767, 5,767 (cards 7, 21, 37, 47, 48): the same five ticks as it stood.
+ F5 greatest step going on 45.1, 45.9, 45.1, 47.5, 46.3 mm (as it stood 45.3, 46.1, 45.4, 47.7, 46.5 printed);
+    riding 34.3 (34.6 printed); none over 60.0.
+ F6 x and z of all 505 rows as in 45.62's print, greatest difference 0.00 mm; no row's part differs.
+ F7 the steps and stamp text of all 505 rows the same as 45.62's (0 differ).
+NOT FORECAST, READ: 149 of the 505 rows' printed hold distances differ (ticks 5,737 to 5,767), since the cards are
+drawn higher. Riding, the least of the five cards to his R hold 279.8 mm as it stood and 279.8 with the floor; to
+his L hold 382.9 and 373.4. At the touch nothing differs (R 297.2 to 349.2, L 382.9 to 447.5 mm).
+SO (B7289 5): the floor brings no hold of his nearer than 279.8 mm. It mends the height alone, on this one fold.
+The distance stays a found fault, not mended.
+NOT READ: the other five of the ten cards (seed 10's); by file their landing ticks do not move, lines 303 and 315
+being as they were. The other 134 folds. The seat's px. Any check of record; none of the 13 test files was run.
+No type check, no build. A read on scratch calls no bar MET. f4ea5788 is not named, not offered, not laid.
