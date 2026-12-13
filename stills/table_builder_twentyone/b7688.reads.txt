@@ -32,3 +32,33 @@ ROUND 1 NAMED at 7:35:40 AM MT, nothing of it made yet.
       b7688.potcast.07307998.s1987.ticks.txt > b7688.read.raw.txt
     and its print read whole if it has 90 lines or fewer; if more,
     its first 60, its last line, and every line not of class U.
+
+ROUND 1 MADE by 7:42:09 AM MT.
+ a. /tmp/b7688.sh: bash -n exit 0; 8 lines differ from the old (the
+    two head lines, the seed, the names, the words of two prints);
+    its sha256 119d6b9c...3bbc; the probe's 91e9cd59...f48d.
+ b. the start 7:35:48 to 7:41:57 AM MT: EXIT 0, 367 s by the wall
+    (Duration 365.51 s); available column 7,166 MB before, 6,505
+    at the least, 7,164 after; / 7,895 MB before, 7,867 at the
+    least, 7,891 after; running 0 before and after; home 7a5b884d,
+    0 changes, zz 0. One start, no retry.
+ H1 STOOD (EXIT 0, 367 s). H2 STOOD (ticks sha256 cdf2887c...faaaf,
+ that of my kept b7655 print). H3 STOOD (64 risings over 122,309
+ ticks). H4 STOOD (64 with a tie). H5 STOOD (on the rows: 0).
+ Outcome T1.
+ f. 64 rows, 0 with no tie, 40 ids; by flat place: 20, 15, 13, 8,
+    6, 1, 1.
+ g. python3's ast parse ok; run, exit 0, 65 lines, read whole
+    (through a sed that drops the M1 words and shortens two names).
+    COUNTS of 64: A 0, B 0, S 13, E 0, U 51, NO TIE 0.
+ Y1 STOOD (E 0). Y2 STOOD (B 0).
+ Y3 FELL: class S is 13; I forecast 2 to 12. Written here before
+ any further read.
+
+ROUND 2 NAMED at 7:43:02 AM MT, nothing of it made yet. No start.
+ a. the paper's table of the 64 risings is made of my
+    b7688.read.raw.txt by one awk line (tick, riser, was>to, flat
+    place, tie, class); no new reading.
+ b. by awk on the rise print: the count of rows that rise 11.985
+    mm or more in the tick (two steps).
+ Y4 the count of b. is 14 to 18.

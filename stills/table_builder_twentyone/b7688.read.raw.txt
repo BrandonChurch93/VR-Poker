@@ -1,0 +1,65 @@
+3758 Vince.14 749>755 at -15.29,9.50 tie You.14@103 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+3759 Sal.14 755>761 at 5.32,-24.89 tie Vince.14@119 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+9048 Vince.13 749>761 at -15.29,9.50 tie You.13@102 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+14130 Vince.10 749>755 at -15.29,9.50 tie You.10@99 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+14131 Vince.14 755>761 at 5.32,-24.89 tie Vince.10@115 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+16722 You.11 779>785 at 45.17,-34.63 tie You.9@98 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+17874 Vince.8 785>791 at -61.44,27.60 tie You.12@101 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+18131 You.11 785>797 at 45.17,-34.63 tie You.7@96 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+18285 Vince.8 791>797 at -61.44,27.60 tie Vince.6@111 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+18456 You.11 797>803 at 45.17,-34.63 tie Donnie.6@79 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+18833 Vince.5 791>797 at 91.74,2.71 tie You.5@94 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+18839 Vince.8 797>809 at -61.44,27.60 tie You.3@92 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+30969 Sal.14 749>761 at -15.29,9.50 tie Vince.12@117 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+33509 Vince.13 749>761 at -15.29,9.50 tie Donnie.5@78 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+35739 Vince.14 779>785 at 45.17,-34.63 tie You.1@90 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+38420 Vince.14 785>791 at 45.17,-34.63 tie Donnie.13@86 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+38421 Sal.14 791>797 at 70.05,-30.41 tie Vince.14@119 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+41196 Vince.4 749>761 at -15.29,9.50 tie Donnie.1@74 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+44763 You.3 749>755 at -15.29,9.50 tie Donnie.5@78 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+44764 Sal.12 755>761 at 5.32,-24.89 tie You.3@92 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+48074 You.0 779>785 at 45.17,-34.63 tie Donnie.12@85 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+49018 Donnie.38 785>791 at -61.44,27.60 tie Donnie.11@84 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+49216 You.0 785>791 at 45.17,-34.63 tie Donnie.10@83 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+49217 Sal.10 791>797 at 70.05,-30.41 tie You.0@89 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+49218 Donnie.38 791>797 at -61.44,27.60 tie Sal.11@132 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+52136 Vince.5 749>755 at -15.29,9.50 tie You.10@99 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+52137 Sal.8 755>761 at 5.32,-24.89 tie Vince.5@110 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+56029 Sal.4 785>791 at 70.05,-30.41 tie You.9@98 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+60555 Sal.0 773>779 at 45.17,-34.63 tie Vince.11@116 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+60922 Vince.13 779>785 at -61.44,27.60 tie Vince.5@110 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+61104 Sal.0 779>791 at 45.17,-34.63 tie Donnie.7@80 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+61107 Vince.13 785>791 at -61.44,27.60 tie You.11@100 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+61441 Vince.13 791>797 at -61.44,27.60 tie Donnie.9@82 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+61442 Sal.16 797>803 at -91.76,17.97 tie Vince.13@118 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+63420 Vince.15 749>755 at -15.29,9.50 tie Sal.6@127 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+63421 Sal.20 755>761 at 5.32,-24.89 tie Vince.15@172 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+67127 Sal.38 785>791 at 70.05,-30.41 tie Sal.2@123 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+68751 Vince.20 749>761 at -15.29,9.50 tie Donnie.4@77 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+71577 Sal.31 779>785 at 45.17,-34.63 tie Sal.29@186 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+72201 Sal.31 785>791 at 45.17,-34.63 tie Sal.27@184 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+72202 Sal.39 791>797 at 70.05,-30.41 tie Sal.31@188 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+73879 Vince.39 749>761 at -15.29,9.50 tie Sal.36@193 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+78526 Vince.38 779>785 at 45.17,-34.63 tie Sal.26@183 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+78532 Sal.23 785>791 at -61.44,27.60 tie Sal.21@178 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+78905 Vince.38 785>797 at 45.17,-34.63 tie Sal.20@177 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+78907 Sal.23 791>797 at -61.44,27.60 tie Vince.15@172 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+80439 Vince.36 749>761 at -15.29,9.50 tie Sal.8@129 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+86467 Vince.32 749>755 at -15.29,9.50 tie Sal.3@124 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+86468 Sal.58 755>761 at 5.32,-24.89 tie Vince.32@209 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+89106 Vince.25 785>791 at -61.44,27.60 tie Vince.3@108 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+89198 Vince.25 791>797 at -61.44,27.60 tie Vince.23@200 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+90531 Vince.21 749>755 at -15.29,9.50 tie Sal.22@179 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+90532 Sal.55 755>761 at 5.32,-24.89 tie Vince.21@198 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+95302 Vince.59 749>761 at -15.29,9.50 tie Donnie.7@80 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+99658 Vince.57 749>761 at -15.29,9.50 tie Sal.58@235 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+102669 Sal.50 779>785 at 45.17,-34.63 tie Sal.22@179 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+102894 Sal.50 785>791 at 45.17,-34.63 tie Sal.48@225 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+102895 Vince.54 791>797 at 70.05,-30.41 tie Sal.50@227 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+104739 Vince.51 749>761 at -15.29,9.50 tie Sal.3@124 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+109307 Vince.52 749>761 at -15.29,9.50 tie Donnie.7@80 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+112957 Vince.49 749>755 at -15.29,9.50 tie Sal.3@124 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+112958 Vince.59 755>761 at 5.32,-24.89 tie Vince.49@246 | S L(g) None L(o) None d none | W1 with its first | W2 with its first | M1 DOES NOT END | M2 with its first
+117678 Vince.57 785>791 at -61.44,27.60 tie Donnie.6@79 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+119593 Vince.50 749>761 at -15.29,9.50 tie Vince.30@207 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN | M1 DOES NOT END | M2 UNKNOWN
+COUNTS of 64: A 0 B 0 S 13 E 0 U 51 NO TIE 0 ON THE ROWS 0
