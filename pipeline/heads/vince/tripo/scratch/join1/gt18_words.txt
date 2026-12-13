@@ -1,0 +1,50 @@
+gt18_words.txt -- the words, the forecast and the bound of the ONE read by file granted by the lead's B7455 (2), three parts in one
+process. Written after 10:45 PM MT, Dec 12 (clock read 10:45:31 PM), before the tool's file exists. No make, no start, no draw;
+no head file is written, no file of record touched; the tool writes its print alone. The film file, 9,989,532 B (spare 10,468 B),
+is not opened.
+
+THE READ (gt18_three.py, bound 60 s, one process alone, through the guard), on the placed rough cf2fda54. THE AMOUNT is gt17's:
+2.835 mm at weight 1 on jawOpen's entry of point 1776 alone, along gt17's way u (the fold's laugh's across way turned about).
+ (0) CONTROLS, read again from gt17_min.print.txt (67149f64): 167.0 degrees between triangles 4022 and 4023 at the fold's laugh; 1776
+     at -0.4721 mm across at rest and +0.7400 at the laugh; the across way (0.025, -0.998, -0.064); with the amount the side 4022 -
+     4023 reads 31.36 at the fold's laugh and 89.90 at Dec 9's close spoken, tick 14. If one does not read so, the tool stops there.
+ (a) THE PINS BAR'S SUM (the row of line 1018 of tests/faces.head.vince.test.ts, its plain branch, lines 1103 to 1107). As
+     pipeline/heads/vince/tripo/shape_pins.py's own line 20 sums it (mouth_read's load and acc, the moves laid out whole as 4-byte
+     floats, sha256), cut to 12 bytes times the pin's points as the test cuts it. For EVERY shape the pin holds for rough: is today's
+     sum on the placed rough the pin's? The count alike, and the names not alike. Then jawOpen: the pin's sum, today's, and the sum
+     with the amount laid at 1776 (the move summed in 8-byte floats and set down as 4-byte floats), each printed by its first 16
+     letters; and how many of the entry's bytes differ.
+ (b) ROW A AT 3.000, 3.500 AND 4.000 mm, with 2.835 beside: at each of the 13 faces of gt16_words.txt (4): the band's sides over 90,
+     the three greatest sides with their two triangles, the side 4022 - 4023, 1776's added move, and 1776's place across the side.
+ (c) jawOpen LAID ALONE at 0.3843 and at 0.4843 (the two faces band_stills.json line 11 and lip_teeth_row.py line 11 name): the
+     same reading, for the placed and for the four amounts.
+ (d) ONLY IF THE LEAD SAYS YES to my ask of 10:45 PM, and then by the word "scan" on the tool's command line; left out otherwise and
+     said so in the print: for each of the 9 faces that carry jawOpen (7 of the list and the 2 of (c)), the amount stepped from 0.005
+     to 6.000 mm by 0.005 mm: the least amount at which row A's count is 0; and the first amount above that at which any side of the
+     band reads over 90 again, with that side's two triangles and its reading.
+ WHAT THE READ CANNOT GIVE: the row of line 1018 as vitest runs it, or its other lines (the points past the pin's, the rest places of
+ shape_pins.points.json); anything of the film tier; what the rows of lines 405, 585 and 719 read with the amount; row B (gt16: a
+ move of 1776 alone did not change it); any still or look; faces outside those named; the page's own blend between faces; without
+ (d), what row A reads between the amounts named. Part (b) and (c) are summed in 8-byte floats; a made file holds 4-byte floats.
+
+FORECAST, guesses, with what each stands on and what makes it FALL:
+ S1 the controls read as written in (0). FALLS if the tool stops at a control.
+ S2 the pin holds 68 shapes for rough and today's sum is the pin's for all 68. Trusted little: I know by file only that the pin was
+    written from the pair of 0db74d3a and that the mend names no shape; I have not summed it before. FALLS if the count is not 68 or
+    any shape's sum is not the pin's.
+ S3 with the amount jawOpen's sum is neither the pin's nor today's; 12 or fewer bytes of the entry differ, and more than 0.
+    FALLS if not so.
+ S4 at 3.000, 3.500 and 4.000 mm row A reads 0 sides over 90 at every one of the 13 faces. Trusted little: at row 585's shapes 1776
+    moves 2.0 mm at 4.000, and what its other triangles then do is not reckoned. FALLS if any face reads 1 or more at any of the three.
+ S5 at Dec 9's close spoken the side 4022 - 4023 reads from 80 to 88 at 3.000, from 62 to 76 at 3.500, from 50 to 66 at 4.000. Rough
+    arithmetic: at 2.835 it reads 89.90 with 1776 at -0.0012 mm across, so 1776 stands about 0.69 mm off 4023's plane.
+    FALLS if any of the three is outside.
+ S6 jawOpen alone, placed: 1 side over 90 at each of the two weights, the side 4022 - 4023. With 2.835 and with each of the three
+    amounts: 0 sides over 90 at both. Trusted least: from jawOpen alone at 0.36 standing +0.8087 mm across (gt16) I reckon about
+    +0.90 and +1.25 placed, which over their weights is under 2.835. FALLS if the placed does not read so or any amount leaves a side
+    over 90.
+ S7 if (d) runs: at none of the 9 faces does a side read over 90 again at or under 4.000 mm. Past 4.000 I forecast nothing.
+    FALLS if one does. If (d) does not run, S7 is NOT READ.
+ S8 exit 0 in 0.5 to 30 s; the tool's peak of memory under 300 MB; root's free MB by the tool's own two lines unchanged. FALLS if not.
+ By B7028 (2) a line that falls is said first in the mail; there is no second start.
+BOUND: 60 s, the tool's own alarm. No run with root or memory under 1,640 MB; both read before and after.
