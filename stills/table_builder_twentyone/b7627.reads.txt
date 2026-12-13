@@ -60,3 +60,12 @@ ROUND 4, written 4:39:35 AM MT: on 5a950737, under src/scenes/table:
  (the lines, whole).
  Of my prints (named in round 1): b7441.paper.txt l.40 to 60
  and l.104 to 112.
+
+ROUND 4 MADE as named.
+ROUND 5, written 4:40:05 AM MT: on 5a950737
+ tests/table.letgo.test.ts l.1 to 27 (what it imports);
+ src/scenes/table/draw.ts: the lines that hold drawnOnMove,
+            whole, and the names it exports (name and line);
+ under src, name and line number alone: the lines that import
+            from the table's draw file, and the lines of
+            src/scenes/table/index.ts that hold draw or onmove.
