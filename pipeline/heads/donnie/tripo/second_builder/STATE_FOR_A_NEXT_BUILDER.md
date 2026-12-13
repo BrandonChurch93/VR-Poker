@@ -5221,3 +5221,7 @@ share. Baseline: the front cheek's 897 px by the same.
 FORECAST: on the BODY under the px no point split in normal;
 folds over 30 degrees on under 5 percent of its edges; points
 split in uv are there (a seam of the picture passes).
+
+## B7440 answered: the paper of 2, no start, 10:36 PM MT Dec 12 (B7440; item 297)
+
+See item 297 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7440_2_ONE_SHORT_PAPER.md. A reading by file; no start made; nothing MET.

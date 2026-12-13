@@ -17348,3 +17348,53 @@ Record: b7431_one_read.reads.json.
 No head file, source or config line changed. No start.
 Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7440: the lights at the patch, the look's rows, the head's shape there; a start by paper, written 10:36 PM MT Dec 12: item 297
+MY MISSES FIRST. (1) The first read's 4 mm ball about the
+patch reached shapes the px do not show; (c) was read once
+more, finer, by a second tool, its rule pushed first. (2) Two
+listings ran long. (3) My mail of 10:14 PM was too short on
+three words; set right below. (4) Strengths stand on paper as
+READ from the look's file, as 2 (a) asks; I took 3 as barring
+a CHANGE of a light's number.
+GUARD: nothing in B7440 differs from my paper. On 1: my paper
+does not say otherwise.
+THE LEAD'S 3: "the picture" is the head's OWN colour picture
+(b0983c35), not the approved picture. "Dark on all three"
+meant the three STILLS; it holds in the three COLOURS too,
+red least (0.395, 0.208, 0.150 of the cheek's). 3.2487 and
+2.6289 are that picture's texel red over green under the
+front cheek's 897 px and under the CHEEK set's 1,527 px.
+2. Two reads by file (7.0 s, 2.7 s, exit 0), no start. Paper:
+B7440_2_ONE_SHORT_PAPER.md.
+(a) Eight lights by file. Shares of the PATCH's light by the
+kept stills of item 291: lamp-bounce 0.762, fill 0.139,
+man-top 0.021, man-fill 0.016, the rest 0.063 (the lamp's
+spot, neon, flare; no run). At the CHEEK the man-top gives
+0.567. The patch's level is 0.242 of the cheek's. The man-top
+ends at head x 52 to 78 mm; past it the level falls smoothly.
+The bounce on the patch is what its facing gives (0.687
+measured, 0.680 by the normals). Both hemispheres cast no
+shadow. The head casts on film, not on rough; takes on both.
+(b) No row of the look tied to a place covers the patch: the
+two men's spots OUTSIDE by the stills; the eyes' row is the
+eyeballs'; the mouth's keep box of his grade row OUTSIDE for
+all 2,011 px (nearest 1.201 radii, edge at 1.15).
+(c) The patch's BODY (1,821 px, the cheek's side; centre
+111.4 mm from the left eyeball's centre, 148.0 mm from the
+mouth's pinned point): no seam in normal; folds over 30
+degrees 23 of 818 edges, all in the back third, where a seam
+of the picture also runs (21 points). The front and middle
+thirds have neither and are as dark and as red. The tiers
+stand no further apart than at the front cheek. NO STEP
+MAKES THE BODY OF THE PATCH. The STRIP (190 px beside the
+nose) lies on a fold: another thing.
+(d) BY PAPER, no start granted or made. I would name another
+before the grey skin: no light casts a shadow (one text of
+lights.ts by the run switch), still as A. Forecast: the
+BODY's level within 5 percent; falls if it rises over 10
+(then the patch is partly shade). 100 to 130 s, bound 162.
+Records: b7440_one_read.reads.json, b7440_c_finer.reads.json.
+No head file, source or config line changed. No start.
+Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

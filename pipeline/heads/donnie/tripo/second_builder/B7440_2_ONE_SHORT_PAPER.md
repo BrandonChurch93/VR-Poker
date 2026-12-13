@@ -16,8 +16,8 @@ whose rule was pushed first. (2) Two of my listings ran long.
 Sets as in B7431 3 (a), on still A. PATCH 2,011 px; of them the
 BODY, 1,821 px at column 990 and over (the cheek's side), and
 the STRIP, 190 px beside the nose and moustache.
-"mm" are the head file's own units: its two eyeballs' centres
-stand 89.8 mm apart, so it is not a life-size mm.
+"mm" are the head file's own units: its left eyeball's centre
+stands 44.9 mm off the middle, so it is not a life-size mm.
 
 ## (a) Every light, by file; its share at the patch, by stills
 
@@ -45,7 +45,9 @@ it lies in "the rest" with the neon and the flare.
 - THE HEAD CASTS: on film yes (the film head's file carries no
   mark; the loader's line 64), into the lamp's map and into his
   own top's map. On rough NO: headcast.ts marks the head and the
-  eyeballs to cast none on rough. THE HEAD TAKES shadow on both
+  eyeballs to cast none on rough (that his rough head goes
+  through it: by src/faces/head.ts naming it; NOT READ further;
+  his rough file's own mark says it casts). THE HEAD TAKES shadow on both
   tiers (the loader's line 74). On rough his top casts none.
 - The light's level at the PATCH is 0.242 of the CHEEK's. The
   CHEEK has 0.567 of its light from the man-top; the PATCH has
