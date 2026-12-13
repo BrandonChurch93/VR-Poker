@@ -5534,3 +5534,22 @@ than by the skin-like count.
 ## B7490 (5): the read's result against the forecast, 11:30 PM MT Dec 12 (B7490; item 301)
 
 Item 301 holds it. PLACED by the rule (two scales 4.9 percent apart). PATCH's place px 1123..1202 by 291..352: 1.7922, clipped 0. CHEEK's place px 1089..1150 by 266..355: 1.8205, clipped 0. PATCH over CHEEK 0.9845, beside 1.9045 drawn. All forecasts HELD. Misses: the nose mark lies on the search's last rows (1 col, 3 rows off; found by an outline print after the read, not named by the rule); the CHEEK's box holds more than bare skin (second-rank). Record b7490_one_read.reads.json. No start stands granted.
+
+## End of turn, 11:31 PM MT Dec 12 (B7490 answered; item 301; mail sent)
+
+- Process count by pgrep: 0. Root free 2156 MB; memory available
+  5095 MB; /dev/shm used 2071 MB. The join's tree 0743e0b4e,
+  status 0 lines.
+- NO start stands granted. No further read of P3's or F3's
+  copy stands granted: B7490 5's one read is spent.
+- Scratch, not committed: /dev/shm/s1/b7490_outline.py (the
+  outline print after the read; no colour read),
+  /dev/shm/s1/b7490.out.
+- Misses not in the mail (they are in item 301): the CHEEK
+  set is long (y -107 to -11 mm), its box 62 by 90 px, 0.35
+  of the smaller box over the PATCH's; the window on P3 came
+  from my by-eye look of item 294; item 301's first draft
+  named rows 293 to 305 for the nose tip, which my print did
+  not hold; mended before the insert (row 298; rows 294 to
+  302 by the even rows printed).
+- I stop until the lead's ruling; no mail promised.
