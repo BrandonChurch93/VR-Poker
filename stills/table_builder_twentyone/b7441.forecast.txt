@@ -1,0 +1,62 @@
+B7441 (4): FORECAST BEFORE THE ONE START ON THE JOINED TOP
+The table's second builder, 10:30 PM MT, Dec 12, 2026 (clock
+read). Written and pushed before the start. Headset: UNKNOWN.
+NOT CAST by the first table. Nothing called MET.
+
+THE START (the lead's B7441 (4)): ONE start, ONE process.
+ tree 07307998cb2eca1b0b812caa47e09c7a6c1c002a, unchanged,
+ detached; the probe /home/user/probes/zz_potcast.test.ts
+ (sha256 e324b850450fe478a23552925e5b864f07089dad187da61d025045
+ 6c015f7a4b, split here for the line's length), unchanged, as
+ the untracked tests/zz_potcast.test.ts, taken out again; it
+ goes into no commit. Runner: bash /tmp/b7441.sh (b7441.sh.txt).
+ COMMAND ZZ_SEED=2 ZZ_OUT=<ticks> ZZ_SUM=<sum> NO_COLOR=1 npx
+ vitest run --project unit tests/zz_potcast.test.ts
+ Seconds: low 195, high 225 (mine). Bound 281 s (the lead's;
+ it stands over my paper's 300). Floors read before it: 1,640
+ MB on memory's available column, 2,000 MB free on /; stopped
+ under 1,600 MB. A start cut by its bound is NOT REPORTED and
+ not run again.
+ Read after it: timeout 60 python3 /tmp/b7441_read.py <ticks>
+ (b7441_read.py.txt; the read of b7428_iii.py, of the file
+ named, and the world column against the scratch's kept file).
+
+WHY I FORECAST AS I DO (by file, B7428's paper)
+ On the line every piece of this pot leaves on one drawn tick
+ (15,666, B7369) and is drawn at its end place before the world
+ lays the first piece to rest (15,694 in the scratch's file; the
+ world is the same by the takes of B7369). A piece drawn at its
+ end stands at the pile's top as the world has it now, so every
+ piece of a pile stands at one height and each rises 6 mm when
+ any piece of its pile comes to rest before it. Piles of 18 and
+ 16: 17+16+...+0 = 153 and 15+...+0 = 120.
+
+THE LINES (the pot of Sal's push at 15,661, 34 pieces)
+ j1. Steps of +6.000 mm after a piece is drawn at its end place:
+     273, on 32 of 34 pieces; steps of any other size there: 0.
+ j2. Pairs of one pile, both drawn at their end place, 0.000 mm
+     apart in height: 273 pairs; 34 of 34 pieces in such a pair;
+     at most 273 pairs on one tick; on 103 to 108 ticks, the
+     last of them 15,787.
+ j3. Height when first drawn at the end is the last height on 2
+     of 34 pieces.
+ j4. First tick off its drawn place: 15,666 on 34 of 34.
+ j5. The world mm column the same letters as the scratch's kept
+     file on every row both files hold; rows 2,995 (weakly).
+ j6. Largest drawn step 48.65 mm, give or take 0.5; none over
+     50 mm.
+ j7. EXIT 0 in 195 to 225 s.
+
+WHAT MAKES IT FALL
+ - j1, j2, j3 fall low if a piece is not yet drawn at its end
+   when the first piece of its pile rests in the world: the
+   alone slide on the line is longer than the 15 to 21 ticks I
+   take from the scratch's file.
+ - j1 falls if two pieces of a pile rest in the world on one
+   tick (a step of 12 mm, not 6), or if the line draws a rested
+   piece elsewhere than the world has it.
+ - j2's count of ticks falls if the first two pieces of a pile
+   are drawn at their end before 15,680 or after 15,685.
+ - j5 falls if the world on the line is not the scratch's past
+   15,675 (the takes were read on 15,662 to 15,675 only).
+ - j7 falls with the machine; a start past 281 s is ended.
