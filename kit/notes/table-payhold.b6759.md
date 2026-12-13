@@ -7056,3 +7056,79 @@ READS NAMED (by file only: git show, git grep, git diff on commits I hold; no st
 - src/scenes/table/money.ts: pileAt, bringStacks, stepHeldStacks, pushToPot, and where a top up's stack is made.
 - my kept prints under kit/notes/ of the plays named (seed 3; the ticks 62,126 and 62,138 if I hold any).
 - One read more, named at 3:45:12 AM MT before it is made: `underYet` is on none of 0743e0b4, 07307998, c3d3f898 in my tree (git grep under src: 0 lines each). origin main reads 9900d199 by ls-remote, a commit I do not hold. I fetch that ONE hash of main (a read; writes nothing) to see whether main holds the lines. His branch is not fetched.
+
+## 45.117 B7609 5 (i) to (iii): by file on my own tree, zero starts, nothing typed
+
+Written at 3:49:07 AM MT (clock read by the command that wrote this line). / free 1898 MB, memory available 7360 MB (MEASURED).
+Reads as named in 45.116 (0bb05a63, 9468a426). Zero starts, zero processes. No bar MET, nothing named.
+
+### GUARD, FIRST: the lines of B7609 3 are NOT in any tree I hold
+- `underYet`: 0 lines under src on 0743e0b4, 07307998, c3d3f898, d8ea58d1 and on main's 9900d199 (git grep). `lowerEndOf`: 0 lines.
+- src/scenes/table/onmove.ts over all 110 refs of my clone: 6 files (blobs 208fdb3b 112 lines, 39f12634 177, 5b23d06a 201,
+  b772e872 238, cbdfe46e 185, edc053fa 185); none has either word. On 0743e0b4, 07307998 and c3d3f898 it is cbdfe46e, 185
+  lines; on d8ea58d1 edc053fa, 185 lines. His l.239 to l.242 lie past the end of mine.
+- handsteps.ts: his `moveOf` l.481 with `to` l.495; mine l.460 and l.474 on 0743e0b4, l.476 and l.490 on c3d3f898. Not the same file.
+- things.ts l.416 to l.418 (the pile's highest top, not a sum): the same lines in mine.
+- main's 9900d199 is not over 0743e0b4 or 07307998 (neither is its ancestor); it does not hold the lines.
+So his onmove.ts and handsteps.ts on 5a950737 carry lines that are in no tree of record I hold. Who typed them and on what base:
+UNKNOWN to me (his branch not fetched). "onmove.ts is yours" stands for the file; those lines are not mine and not in the record.
+I hold no print of ticks 62,126 or 62,138 and no paper of "9 steps down of 6.000 mm".
+
+### WHERE HIS POINTS SIT IN MINE (c3d3f898; the same lines on 0743e0b4 but for handsteps.ts)
+| his | mine | what mine says |
+| onmove.ts l.68, l.69 landingOf = end of pathAt + underYet | onmove.ts l.31 | the end of pathAt while the world moves it, else where it lies. NOTHING is added. |
+| underYet l.40 to l.58, its sum at l.55 | none | not there |
+| l.79, l.154: landingOf given to moveOf as its to | onmove.ts l.40, l.82 | the same, asked anew at each call (each draw) |
+| handsteps.ts l.481, l.495 | handsteps.ts l.476, l.490 | moveOf carries `to` as given |
+| l.239 to l.242 placeOnMove while the world's way is not done | onmove.ts l.168, l.170 | the same |
+| lowerEndOf l.100 | none | not there |
+| things.ts l.416 to l.418 | the same | the highest top, not a sum |
+
+### (i) Is his reading right?
+- OF HIS OWN LINES: UNKNOWN. I cannot read l.40 to l.69 of his file; they are in no tree I hold.
+- BY MY TREE, what holds without those lines: the end of a way is read off the pile as it lies at the tick asked (cards.ts l.207:
+  `Math.min(pileAt(list, t, to[0], to[1]), 1)`), and a stack still in the air holds up nothing (things.ts l.652:
+  `g.data?.path && !standsYet(g)` is passed over). So on my tree a sooner stack still on its way is NOT under a later one's end
+  until it lands; when it lands the later one's end rises by what the highest top rises by. The end can step UP on the way; a step
+  DOWN of one thickness (6.0 mm, kinds.ts l.39) is not made by any sum on my tree, for there is none.
+- His logic as worded holds together: a sum of one thickness for each sooner stack whose foot holds the place is more than the
+  highest top's rise wherever two sooner stacks hold the place side by side or one lands beside the highest; when such a one
+  lands, the sum falls by 6.0 and the highest top does not rise: a step down of 6.0. That is my reasoning from his words, NOT A READ.
+- So: if his 9 rows were printed on a tree WITH underYet, they are of that tree, not of 0743e0b4 or 07307998. Which tree his
+  rows are of: UNKNOWN to me.
+
+### (ii) Is his change sound, what would it break, is there a smaller one? (from his words alone; his lines NOT READ)
+SOUND IN ITS RULE: laying the sooner stacks in the order of their ends by the pile's own rule gives what the world itself will
+do at each landing (things.ts l.1191: ground + pileUnder + half), so the forecast end and the laid end agree, where:
+WHAT IT WOULD BREAK OR MISS, each by a line of mine:
+ 1. Things that are not "sooner stacks of this place": another man's stack, a card or the player's thing that lands there
+    between is not in the forecast (things.ts l.652 counts any flat thing that lies).
+ 2. A stack that does not land as its way says: one the trial holds (money.ts l.138 heldSince; its let go waits on his action),
+    one the player takes (heldBy), one Sal has touched (standsYet).
+ 3. Ties: two ends on one tick at one height; the pile takes the earlier of the list as the lower (things.ts l.663 to l.666).
+    The forecast must take the same order.
+ 4. The foot is turned: footprintHolds reads the thing's yaw; the forecast must use the yaw it lands with (toYaw), not the one it flies with.
+ 5. The drawing must write nothing (onmove.ts l.78). The pile's rule writes module state (things.ts l.440 `pileThing`, and
+    PILE_TALLY's counts, which a row of record reads: B3211 (3)). Called from a draw it would move those counts. A red there: possible, NOT MEASURED.
+ 6. Cost: one lay of every sooner stack for every stack on a way on every draw. NOT MEASURED. No new WeakMap (the count stays 4).
+ 7. move.to moves, so with it: the landing tick and arriveBy (onmove.ts l.98, l.167), the turn's share, the hand's hold at the
+    let go. The men's reach reads the stamps (mvT, mvF), not move.to: by file not moved.
+A SMALLER ONE:
+ a. On MY tree there is nothing to change: no underYet. The record's rule (l.31) has no step down from a sum; it has steps UP of
+    one thickness on the way when a sooner stack lands. Whether those steps up are what underYet was typed against: UNKNOWN.
+ b. In his words, smaller than a full lay: count a sooner stack only if its own END's foot holds this place's middle AND no
+    other counted one's end holds ITS middle beside it; that is still not the pile's rule, and I do not hold it sound. I name none.
+
+### (iii) Where the stack that shows on his pile from count 0 with no hand at it is made (trial trees c3d3f898, d8ea58d1)
+- MADE: money.ts l.237 to l.241 (the trial of B7500 (5) in pushToPot): a stack of the payment that is not out yet is laid on his
+  first pile, `layAt` at l.240, on the tick the payment is taken (28,623, count 0), before its way starts.
+- SHOWN, because: layAt leaves it `where` "table" and `path` false (things.ts l.1184, l.1187; the words at money.ts l.232 say so).
+  The stamp marks `mvFromHand` only on a stack `where` "man" (handsteps.ts l.360). So mvFromHand is not set, its kind is "ante",
+  `notOutYet` (onmove.ts l.157) is false, and `hidden` is false at onmove.ts l.162 and l.184.
+- THE PRINTS: d8ea58d1, ZZD 28623: "drawn stands hidden false | dp -397.6 743.0 28.4 | wrist 289.0". On 0743e0b4 (no trial),
+  ZZD 28623: "drawn stands hidden true | dp -499.0 940.0 0.0": there it is not shown on count 0.
+- The words at money.ts l.235, l.236 ("stays his hand's (where man), so the stamp marks it mvFromHand as before") do not agree
+  with what l.240 does. Which was meant: UNKNOWN; I change nothing.
+
+NOT DONE: any start; any line; his branch not fetched; C3; T1's line; the 14 test files; a test of record; a build; film.
+The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED. No bar MET.
