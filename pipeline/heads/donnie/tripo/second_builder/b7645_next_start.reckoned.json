@@ -1,0 +1,62 @@
+{
+ "A reckoned back and forth (check: 0.1353, 466, 904)": {
+  "PATCH": {
+   "level": 0.1353,
+   "clipped": 0,
+   "within 4 counts under": 0,
+   "H": 3.6954
+  },
+  "CHEEK": {
+   "level": 0.5597,
+   "clipped": 427,
+   "within 4 counts under": 324,
+   "H": 1.9404
+  },
+  "skin clipped": 846
+ },
+ "T5 reckoned": {
+  "PATCH": {
+   "level": 0.1339,
+   "clipped": 0,
+   "within 4 counts under": 0,
+   "H": 3.6907
+  },
+  "CHEEK": {
+   "level": 0.401,
+   "clipped": 0,
+   "within 4 counts under": 0,
+   "H": 2.2462
+  },
+  "skin clipped": 0
+ },
+ "T5B2 reckoned": {
+  "PATCH": {
+   "level": 0.237,
+   "clipped": 0,
+   "within 4 counts under": 0,
+   "H": 2.829
+  },
+  "CHEEK": {
+   "level": 0.5351,
+   "clipped": 0,
+   "within 4 counts under": 22,
+   "H": 1.9034
+  },
+  "skin clipped": 0
+ },
+ "B2 reckoned back and forth (check: 0.2384, 923)": {
+  "PATCH": {
+   "level": 0.2384,
+   "clipped": 0,
+   "within 4 counts under": 0,
+   "H": 2.8331
+  },
+  "CHEEK": {
+   "level": 0.6939,
+   "clipped": 900,
+   "within 4 counts under": 162,
+   "H": 1.7529
+  },
+  "skin clipped": 1617
+ }
+}
