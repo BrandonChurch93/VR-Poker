@@ -17944,3 +17944,49 @@ are.
 Not a mend. No road chosen. The patch stays FOUND, NOT MENDED.
 No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7544 4: lights and terms that reach the cheek and the patch, written 12:55 AM MT Dec 13: item 308
+B7544 4, zero starts; paper B7544_4_ONE_SHORT_PAPER.md at
+fab90de62; ONE short read, rule pushed first at 9010b9bc1,
+record b7544_one_read.reads.json, 1.5 s. Nothing MET.
+MISSES: my forecast PATCH 0 px in the lip knee FELL (129). The
+mouth box catches 0 of all 19,720 skin px of the fit: either
+the fit's x, y, z are not the shader's or the box sits off
+this head's mouth, NOT KNOWN which; the gate counts are
+second-rank. My checkout is not the stills' tree. I wrote a
+count before reading it (layers: 1, a comment at 997); mended
+before the push.
+(i) The cheek's 0.92 in Y is 1.6703 (all 1,527 px, 1,187
+clipped) over P3's own cheek 1.8205: 0.9175. Y's 340 unclipped
+px read 2.0811, 1.1431 times.
+(ii) Lights, src/world/lights.ts: lamp 906, 1051; wide 916,
+1063; men's top and fill 925, 950 to 959, 1073, 1075, 993;
+neon 962, 1082; flare 965; fill 967, 1091; lamp-bounce 969,
+1092. No light's layers are set. By kept stills, one light at
+0 each: the PATCH is lit by the lamp-bounce (means 160.9,
+87.2, 61.0 fall to 59.3, 22.8, 13.6), a little by the fill;
+the CHEEK first by Donnie's top (clipped 466 falls to 0), then
+the lamp-bounce (84). The lamp's own spot, wide, neon, flare,
+Sal's and Vince's spots: NOT READ. Terms, lights.ts 1365 to
+1516: grade 158; least roughness 159; wrap 890; felt term 160
+to 166, 1504; place gates: forehead knee and brow band 0 px of
+either set; lower lid PATCH 15, CHEEK 226; lip knee PATCH 129,
+CHEEK 273.
+(iii) The two runs CAN tell: the moved light lands on the
+cheek, 0.1781 of level a unit (patch 0.345); a further 530 of
+the 1,061 clip at 0.8, 191 more to 1.2. CANNOT: which channel
+clips in X and Y; which term carries it; where under 0.8 the
+count leaves 466; the true level over clipped px; top or moved
+light. By file: sampler.ts 103 applies the gain after the
+curve's clamp at 95; red reads 254 once the curve's red passes
+0.8771. Top at 0: 0 clipped; grade off: 8.
+(iv) Join's tree 0743e0b4e: sampler.ts f78e57649 Dec 9;
+look.json b247e7113 Dec 7; lights.ts 74b399665 Dec 9; look.ts
+6621652b6 Dec 6. My checkout: sampler.ts 70667e9d6 Dec 2; the
+other three e215785ad Dec 4. Every author's name is Brandon
+Church. GUARD: eight ROADS in three files, not eight files.
+(v) NAMED, not granted: ONE start, two runs, the moved fill at
+0.8 with Donnie's top at 0, then at 0.5; low 195 s, high 240
+s. Whether the top can be typed in the same replaced text: NOT
+TRIED.
+- Tally: 816 cells, 185 not held, 5 not judged.
