@@ -1,0 +1,6 @@
+FORECAST.B7738.4, the men's builder, 10:53 AM MT, Dec 13. A second WIDENING, pushed before its reads. Reading only; no start; nothing typed.
+Why: W4's first rg was cut at its 100th line by the word "textures" (the print ended in tests/room.audit.test.ts); the words that matter were not read whole.
+READS:
+X1. Over EVERY file under tests: rg -n 'KHR_materials|extensionsUsed|sheen' (cut 220, head 80); rg -c 'textures' tests summed to one count and the file names that also hold 'donnie|vince|men\.' (head 20); rg -l 'rough_pack' tests (names).
+X2. python3 IN PLACE on public/assets/men/donnie-body.rough.glb (nothing written, no copy). Prints: MIX (main-pass triangles of donnie_body whose three corners are not of one stored colour; the same count for skin against not skin).
+FORECAST: S11. X1 prints no row on a man's rough body; the lines are Sal's body rows and the player's hands'. S12. MIX is 0 and 0 (parts are joined, not welded: rough_pack.mjs l.366 to 369). Cost under 2 s, under 50 MB, root stays 1,714 MB.
