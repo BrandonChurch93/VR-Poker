@@ -1,0 +1,145 @@
+capped: root 2177 MB, /dev/shm 3335 MB, memory 6542 MB free, 6:43:39 PM
+gt7_px.py | the bound 60 s | at the start root free 2176 MB, memory available 6540 MB (no run with either under 1,640 MB), /dev/shm 3334 MB
+the film box's marks: /dev/shm/join1/f2b_marks.txt | git blob d983a663970f47f6391400cbdf7dd94b8598de2d | xL xR yU yD = (604, 658, 366, 377)
+THE NUMBER READ BACK (each run's shade.jsonl and strength.jsonl, every still; the held stills' shade.jsonl beside):
+  HELD, film as it stands (gt4's run 1) | vince_film_close_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.55, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  HELD, film as it stands (gt4's run 1) | vince_film_seat_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.55, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  HELD, film as it stands (gt4's run 1): /dev/shm/join1/gt4_stills/film_placed/strength.jsonl is not there
+  RUN 1, strength 0.55 (the control) | vince_film_head_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.55, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 1, strength 0.55 (the control) | vince_film_seat_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.55, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 1, strength 0.55 (the control) | vince_film_head_laugh_t60.png | the flag 0.55 | the page holds 0.55 | the light reads 0.55 | set by the drawer (name, found, laid): []
+  RUN 1, strength 0.55 (the control) | vince_film_seat_laugh_t60.png | the flag 0.55 | the page holds 0.55 | the light reads 0.55 | set by the drawer (name, found, laid): []
+  RUN 2, strength 0.35 | vince_film_head_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.35, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 2, strength 0.35 | vince_film_seat_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.35, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 2, strength 0.35 | vince_film_head_laugh_t60.png | the flag 0.35 | the page holds 0.35 | the light reads 0.35 | set by the drawer (name, found, laid): [['world.light.man-top-vince', 0.55, 0.35]]
+  RUN 2, strength 0.35 | vince_film_seat_laugh_t60.png | the flag 0.35 | the page holds 0.35 | the light reads 0.35 | set by the drawer (name, found, laid): [['world.light.man-top-vince', 0.55, 0.35]]
+  RUN 3, strength 0.15 | vince_film_head_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.15, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 3, strength 0.15 | vince_film_seat_laugh_t60.png | lights that cast (name, strength, shadow's strength, px): [['world.light.man-top-sal', 6.2, 0.55, 512], ['world.light.man-top-vince', 6.2, 0.15, 512], ['world.light.man-top-donnie', 6.2, 0.55, 512], ['world.light.lamp', 4.1074, 1, 2048]]
+  RUN 3, strength 0.15 | vince_film_head_laugh_t60.png | the flag 0.15 | the page holds 0.15 | the light reads 0.15 | set by the drawer (name, found, laid): [['world.light.man-top-vince', 0.55, 0.15]]
+  RUN 3, strength 0.15 | vince_film_seat_laugh_t60.png | the flag 0.15 | the page holds 0.15 | the light reads 0.15 | set by the drawer (name, found, laid): [['world.light.man-top-vince', 0.55, 0.15]]
+  R4 (in both stills of each run Vince's top light reads the flag's number, Sal's and Donnie's 0.55, the lamp 1): HELD
+VIEW seat | HELD, film as it stands (gt4's run 1):
+  STILL /dev/shm/join1/gt4_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 47 | 16 to under 32: 195 | 32 to under 48: 32 | 48 and over: 206 | mean of the sum 89.51 | under 32 in all: 242
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 195.48 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 108.18 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 12 | 32 to under 48: 16 | 48 and over: 7 | mean of the sum 39.33 | under 32: 12
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 70 | 32 to under 48: 3 | 48 and over: 1 | mean of the sum 26.55 | under 32: 72
+      kind 4     (gums): 148 px | under 16: 8 | 16 to under 32: 108 | 32 to under 48: 7 | 48 and over: 25 | mean of the sum 37.16 | under 32: 116
+      kind 5     (mouth_interior): 50 px | under 16: 37 | 16 to under 32: 5 | 32 to under 48: 6 | 48 and over: 2 | mean of the sum 14.65 | under 32: 42
+      the kinds' px add to 480; the opening's px 480: equal
+VIEW seat | RUN 1, strength 0.55 (the control):
+  STILL /dev/shm/join1/gt7_stills/film_s055/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 47 | 16 to under 32: 195 | 32 to under 48: 32 | 48 and over: 206 | mean of the sum 89.51 | under 32 in all: 242
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 195.48 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 108.18 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 12 | 32 to under 48: 16 | 48 and over: 7 | mean of the sum 39.33 | under 32: 12
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 70 | 32 to under 48: 3 | 48 and over: 1 | mean of the sum 26.55 | under 32: 72
+      kind 4     (gums): 148 px | under 16: 8 | 16 to under 32: 108 | 32 to under 48: 7 | 48 and over: 25 | mean of the sum 37.16 | under 32: 116
+      kind 5     (mouth_interior): 50 px | under 16: 37 | 16 to under 32: 5 | 32 to under 48: 6 | 48 and over: 2 | mean of the sum 14.65 | under 32: 42
+      the kinds' px add to 480; the opening's px 480: equal
+VIEW seat | RUN 2, strength 0.35:
+  STILL /dev/shm/join1/gt7_stills/film_s035/vince_film_seat_laugh_t60.png | 1249598 B | sha256 efe23d70f5872ff51ca9e45fb7a18413c25a6accb3fab134a973bb29b9ef4756
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 43 | 16 to under 32: 160 | 32 to under 48: 64 | 48 and over: 213 | mean of the sum 92.05 | under 32 in all: 203
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 194.66 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 118.32 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 2 | 32 to under 48: 24 | 48 and over: 9 | mean of the sum 43.98 | under 32: 2
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 47 | 32 to under 48: 25 | 48 and over: 2 | mean of the sum 32.07 | under 32: 49
+      kind 4     (gums): 148 px | under 16: 8 | 16 to under 32: 104 | 32 to under 48: 10 | 48 and over: 26 | mean of the sum 41.90 | under 32: 112
+      kind 5     (mouth_interior): 50 px | under 16: 33 | 16 to under 32: 7 | 32 to under 48: 5 | 48 and over: 5 | mean of the sum 15.91 | under 32: 40
+      the kinds' px add to 480; the opening's px 480: equal
+VIEW seat | RUN 3, strength 0.15:
+  STILL /dev/shm/join1/gt7_stills/film_s015/vince_film_seat_laugh_t60.png | 1250178 B | sha256 cbe7fe17c7fde728e44e918a953c88767d0421dca063bcb0bfae277552cc2e61
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 41 | 16 to under 32: 34 | 32 to under 48: 190 | 48 and over: 215 | mean of the sum 94.42 | under 32 in all: 75
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 193.80 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 127.46 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 1 | 32 to under 48: 24 | 48 and over: 10 | mean of the sum 48.85 | under 32: 1
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 6 | 32 to under 48: 65 | 48 and over: 3 | mean of the sum 37.35 | under 32: 8
+      kind 4     (gums): 148 px | under 16: 6 | 16 to under 32: 21 | 32 to under 48: 95 | 48 and over: 26 | mean of the sum 46.23 | under 32: 27
+      kind 5     (mouth_interior): 50 px | under 16: 33 | 16 to under 32: 6 | 32 to under 48: 6 | 48 and over: 5 | mean of the sum 17.11 | under 32: 39
+      the kinds' px add to 480; the opening's px 480: equal
+VIEW head | RUN 1, strength 0.55 (the control):
+  STILL /dev/shm/join1/gt7_stills/film_s055/vince_film_head_laugh_t60.png | 1025423 B | sha256 eb0f93ca59072119123052fc364692ca0e6d915458287bb332d964b4b3f6b33c
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 4482 px | under 16: 558 | 16 to under 32: 1950 | 32 to under 48: 241 | 48 and over: 1733 | mean of the sum 85.47 | under 32 in all: 2508
+      kind 0+5   (skin + mouth_interior): 4 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 4 | mean of the sum 100.88 | under 32: 0
+      kind 1     (teeth_upper): 1552 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1552 | mean of the sum 198.35 | under 32: 0
+      kind 2     (teeth_lower): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 3     (tongue): 354 px | under 16: 1 | 16 to under 32: 163 | 32 to under 48: 158 | 48 and over: 32 | mean of the sum 35.56 | under 32: 164
+      kind 3+4   (tongue + gums): 706 px | under 16: 19 | 16 to under 32: 651 | 32 to under 48: 29 | 48 and over: 7 | mean of the sum 26.12 | under 32: 670
+      kind 4     (gums): 1378 px | under 16: 95 | 16 to under 32: 1122 | 32 to under 48: 45 | 48 and over: 116 | mean of the sum 29.84 | under 32: 1217
+      kind 5     (mouth_interior): 488 px | under 16: 443 | 16 to under 32: 14 | 32 to under 48: 9 | 48 and over: 22 | mean of the sum 5.47 | under 32: 457
+      the kinds' px add to 4482; the opening's px 4482: equal
+VIEW head | RUN 2, strength 0.35:
+  STILL /dev/shm/join1/gt7_stills/film_s035/vince_film_head_laugh_t60.png | 1028623 B | sha256 c1eff1feda53b66d7bdfcb207ce5f8d79019ecae5f2a51635a3207c605ed1b50
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 4482 px | under 16: 540 | 16 to under 32: 1545 | 32 to under 48: 648 | 48 and over: 1749 | mean of the sum 87.90 | under 32 in all: 2085
+      kind 0+5   (skin + mouth_interior): 4 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 4 | mean of the sum 103.67 | under 32: 0
+      kind 1     (teeth_upper): 1552 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1552 | mean of the sum 197.51 | under 32: 0
+      kind 2     (teeth_lower): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 3     (tongue): 354 px | under 16: 1 | 16 to under 32: 33 | 32 to under 48: 276 | 48 and over: 44 | mean of the sum 39.82 | under 32: 34
+      kind 3+4   (tongue + gums): 706 px | under 16: 16 | 16 to under 32: 421 | 32 to under 48: 262 | 48 and over: 7 | mean of the sum 31.63 | under 32: 437
+      kind 4     (gums): 1378 px | under 16: 85 | 16 to under 32: 1077 | 32 to under 48: 97 | 48 and over: 119 | mean of the sum 34.55 | under 32: 1162
+      kind 5     (mouth_interior): 488 px | under 16: 438 | 16 to under 32: 14 | 32 to under 48: 13 | 48 and over: 23 | mean of the sum 6.14 | under 32: 452
+      the kinds' px add to 4482; the opening's px 4482: equal
+VIEW head | RUN 3, strength 0.15:
+  STILL /dev/shm/join1/gt7_stills/film_s015/vince_film_head_laugh_t60.png | 1030720 B | sha256 f7a57936fdcf44edca74b08239c697993f036b1f4694cee45a18fdeccba541ad
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 4482 px | under 16: 528 | 16 to under 32: 303 | 32 to under 48: 1891 | 48 and over: 1760 | mean of the sum 90.23 | under 32 in all: 831
+      kind 0+5   (skin + mouth_interior): 4 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 4 | mean of the sum 106.04 | under 32: 0
+      kind 1     (teeth_upper): 1552 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1552 | mean of the sum 196.68 | under 32: 0
+      kind 2     (teeth_lower): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 3     (tongue): 354 px | under 16: 1 | 16 to under 32: 13 | 32 to under 48: 291 | 48 and over: 49 | mean of the sum 44.24 | under 32: 14
+      kind 3+4   (tongue + gums): 706 px | under 16: 13 | 16 to under 32: 71 | 32 to under 48: 613 | 48 and over: 9 | mean of the sum 36.91 | under 32: 84
+      kind 4     (gums): 1378 px | under 16: 80 | 16 to under 32: 202 | 32 to under 48: 975 | 48 and over: 121 | mean of the sum 38.94 | under 32: 282
+      kind 5     (mouth_interior): 488 px | under 16: 434 | 16 to under 32: 17 | 32 to under 48: 12 | 48 and over: 25 | mean of the sum 6.84 | under 32: 451
+      the kinds' px add to 4482; the opening's px 4482: equal
+THE CONTROL (R1): run 1's seat still sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | the held still's 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | the same bytes: YES
+WHETHER A VIEW CUTS HIS HEAD (each still's geo.json: the points of each mesh under vince_head that fall outside the picture, and the px box of all its points):
+  view head (run 1) | mesh head: 0 of 28273 points outside the picture | columns 444.5 to 775.0, rows 95.4 to 615.5
+  view head (run 1) | mesh eyeball_L: 0 of 417 points outside the picture | columns 649.9 to 726.0, rows 302.9 to 379.3
+  view head (run 1) | mesh eyeball_R: 0 of 417 points outside the picture | columns 511.0 to 588.2, rows 308.3 to 384.9
+  view head (run 1) | mesh toothpick: 0 of 60 points outside the picture | columns 664.0 to 738.5, rows 499.7 to 544.4
+  view head (run 1) | all meshes under vince_head: 0 of 29167 points outside the picture | columns 444.5 to 775.0, rows 95.4 to 615.5 (330 by 520 px)
+  view seat (run 1) | mesh head: 0 of 28273 points outside the picture | columns 572.1 to 681.3, rows 236.3 to 408.7
+  view seat (run 1) | mesh eyeball_L: 0 of 417 points outside the picture | columns 640.0 to 665.2, rows 306.0 to 331.4
+  view seat (run 1) | mesh eyeball_R: 0 of 417 points outside the picture | columns 594.0 to 619.6, rows 307.8 to 333.2
+  view seat (run 1) | mesh toothpick: 0 of 60 points outside the picture | columns 644.6 to 669.0, rows 371.0 to 385.5
+  view seat (run 1) | all meshes under vince_head: 0 of 29167 points outside the picture | columns 572.1 to 681.3, rows 236.3 to 408.7 (109 by 172 px)
+PX THAT DIFFER FROM THE CONTROL (run 1 of this start), a channel's bytes; "on his head" is a split of the same count: the px where a mesh under vince_head is the nearest thing by the map:
+  VIEW seat, strength 0.35 against the control: the maps the same px for px: YES | in the opening: 389 of 480 px differ (the greatest difference 19) | OUTSIDE the opening: 9976 of 921120 px differ (the greatest 28) | of these on his head: 1816 of 13735 px (the greatest 20; the mean of luma on these 13735 px 105.37 in the control, 105.84 here) | off his head: 8160 px (the greatest 28)
+  VIEW seat, strength 0.15 against the control: the maps the same px for px: YES | in the opening: 404 of 480 px differ (the greatest difference 33) | OUTSIDE the opening: 10335 of 921120 px differ (the greatest 48) | of these on his head: 1933 of 13735 px (the greatest 35; the mean of luma on these 13735 px 105.37 in the control, 106.24 here) | off his head: 8402 px (the greatest 48)
+  VIEW head, strength 0.35 against the control: the maps the same px for px: YES | in the opening: 3403 of 4482 px differ (the greatest difference 19) | OUTSIDE the opening: 43770 of 917118 px differ (the greatest 28) | of these on his head: 15310 of 125122 px (the greatest 20; the mean of luma on these 125122 px 103.51 in the control, 103.99 here) | off his head: 28460 px (the greatest 28)
+  VIEW head, strength 0.15 against the control: the maps the same px for px: YES | in the opening: 3585 of 4482 px differ (the greatest difference 33) | OUTSIDE the opening: 44571 of 917118 px differ (the greatest 48) | of these on his head: 15893 of 125122 px (the greatest 36; the mean of luma on these 125122 px 103.51 in the control, 104.39 here) | off his head: 28678 px (the greatest 48)
+  R5's second half (the map of kinds at the seat px for px that of gt4's run 1, in all three runs): HELD
+THE TWO MEASURES BESIDE THE FORECAST:
+    view seat | HELD, film as it stands (gt4's run 1): (a) the opening 480 px, under 16: 47, under 32: 242 | by part: gums 116, tongue and gums 72, lining 42, tongue 12 | (b) my marked film box: 660 px, under luma 32: 209 (31.7 of 100)
+    view seat | RUN 1, strength 0.55 (the control): (a) the opening 480 px, under 16: 47, under 32: 242 | by part: gums 116, tongue and gums 72, lining 42, tongue 12 | (b) my marked film box: 660 px, under luma 32: 209 (31.7 of 100)
+    view seat | RUN 2, strength 0.35: (a) the opening 480 px, under 16: 43, under 32: 203 | by part: gums 112, tongue and gums 49, lining 40, tongue 2 | (b) my marked film box: 660 px, under luma 32: 172 (26.1 of 100)
+    view seat | RUN 3, strength 0.15: (a) the opening 480 px, under 16: 41, under 32: 75 | by part: gums 27, tongue and gums 8, lining 39, tongue 1 | (b) my marked film box: 660 px, under luma 32: 45 (6.8 of 100)
+    view head | RUN 1, strength 0.55 (the control): (a) the opening 4482 px, under 16: 558, under 32: 2508 | by part: gums 1217, tongue and gums 670, lining 457, tongue 164
+    view head | RUN 2, strength 0.35: (a) the opening 4482 px, under 16: 540, under 32: 2085 | by part: gums 1162, tongue and gums 437, lining 452, tongue 34
+    view head | RUN 3, strength 0.15: (a) the opening 4482 px, under 16: 528, under 32: 831 | by part: gums 282, tongue and gums 84, lining 451, tongue 14
+    the forecast beside (gt6_fore.print.txt, 45c05a60; a sum, no measure of film): 0.35: 195, the box 24.8, by part 112, 41, 40, 2 | 0.15: 75, the box 6.8, by part 27, 8, 39, 1 | MEASURED before: 0.55: 242 and 31.7; shadow off: 64 and 5.2; the approved face's copy's box 23.4 (the seat's size), 24.6 (the sheet's size); rough 6.1
+    R1 (run 1, 0.55; its other half is THE CONTROL's line): the opening 242 (held if 242 to 242): HELD | the box 31.7 (held if 31.7 to 31.7): HELD
+    R2 (run 2, 0.35): the opening 203 (held if 175 to 215): HELD | the box 26.1 (held if 20.8 to 28.8): HELD
+    R3 (run 3, 0.15): the opening 75 (held if 60 to 95): HELD | the box 6.8 (held if 4.8 to 9.8): HELD
+THE SHEET (B7321 (6)): for the lead's eye, no proof, to no reader:
+    /dev/shm/join1/gt7_sheet.png | 1782075 B | sha256 3e44bec7012ae2f53e3d013064be9296ce1e184b04b6627daafbedc6fb888be4 | 5448 by 1552 px | band 1 the three seat stills at drawn size, each with its opening (columns 600 to 662, rows 356 to 381 of the still, each px laid as 8 by 8, no smoothing) beside it; band 2 the three head stills at drawn size; the cells left to right 0.55, 0.35, 0.15; each cell's name is in the strip over it; no copy of an approved picture is in it
+ended in 11.8 s. One file was written, /dev/shm/join1/gt7_sheet.png; no file of the tree; nothing else was made; nothing was drawn.
+capped: exit 0
