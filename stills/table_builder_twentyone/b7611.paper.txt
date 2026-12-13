@@ -1,0 +1,123 @@
+B7611 (6): THE ONE START, STOPPED BY ITS BOUND ON THE THIRD
+PROCESS. N NOT REPORTED. WHAT THE TWO FILES SHOW.
+The table's second builder. Written 4:07:02 AM MT, Dec 13, 2026.
+ONE start made, no second, no retry. NOT CAST by the first
+table. Headset: UNKNOWN against every second and tick here.
+Nothing named, offered or laid. cea4e0a2 (OLD), 2496666c (C)
+and 5a950737 (N) are scratch.
+
+MY MISSES, FIRST
+ m1. MY FORECAST OF THE TIME FELL, and it cost the third print.
+     I wrote low 650 s, high 910 s for the three, from 215 s
+     for one print on seed 2. On seed 1987 one print took 362 s
+     (OLD) and 405 s (C): 767 s for two. The third (N) had 368
+     s left and was stopped by the bound. Seed 1987 has 23 pots
+     against seed 2's 12 (27,517 lines against 14,265). I held
+     26 older prints of seed 1987 and read no time from them
+     before I wrote the bound.
+ m2. The wall of the whole is 1,140 s against the bound of
+     1,138 s: the stop itself takes 2 s (the runner's own
+     lines). Said, not mended.
+ m3. b7611.before.paper.txt is pushed with "None since the
+     mail of 3:21 AM"; that stood when it was pushed.
+ The three correction lines owed by B7611 (4) are in
+ b7611.before.paper.txt (5a503544): c-m4, c-m5, c-m6.
+ GUARD: as in the before-paper (B7611 (1) has 52d00768 made
+ 3:21:17 AM; my print has 3:21:15 AM, read before the commit).
+
+1. THE START (b7611.run.txt; MEASURED: bash /tmp/b7611.sh, the
+ runner pushed in 5a503544 before it)
+ Before, 3:46:39 AM: 7,177 MB on the available column (floor
+ 1,640), 8,066 MB free on / (floor 2,000); running of mine 0.
+ After, 4:05:40 AM: 7,161 MB available, 8,046 MB free on /;
+ home twentyone/local-fan-fourth 7a5b884d, changes 0, zz 0,
+ running 0. Available at the least 6,382 MB; / at the least
+ 8,033 MB (read each second).
+  p1 OLD cea4e0a2: EXIT 0, 362 s, 1 file, 1 test passed; 23
+     pots, 27,517 lines; ticks sha256 ff314387893215fd95cea7b5
+     f68f4399f615680574f17e174118ba1dd486c532.
+  p2 C 2496666c: EXIT 0, 405 s, 1 file, 1 test passed; 23 pots,
+     27,580 lines; ticks sha256 7e3218849c8faa990bcedcdd12ffcf
+     590aefb68e998bb055e33c96747f3f9c57.
+  p3 N 5a950737: STOPPED BY THE TIME BOUND at 368 s of the 368
+     left; EXIT 143; NOT REPORTED. It left no ticks file
+     (MEASURED: ls of the b7611 names, KEY names left out).
+  The whole: 1,140 s by the wall of 1,138.
+ The print RUNS on seed 1987 (two of two that ended).
+ By B6940 (5) a start ended by its bound alone may go once more
+ at 1.5 times the bound; B7611 (6) has "no retry" and grants no
+ second start: I MAKE NONE.
+
+2. THE TRY OF THE READ BEFORE THE START (b7611.r0.raw.txt)
+ T1 STOOD: on the seed 2 files the script prints 437 rows with
+ another drawn place (the sum of its column), 36 pieces later,
+ 90 ticks, 6 the most, 0 sooner; steps over 50.005 mm 0 and 0;
+ steps down 9 and 9, the same. As b7599.paper.txt has them.
+
+3. J1 TO J5
+ J1 (0 rows with another world place among the three): NOT
+    SCORED as worded. Between C and OLD: 0 rows (r3).
+ J2 (0 pieces end later in N than in C): NOT SCORED. No N.
+ J3 (0 pieces end sooner in N than in OLD): NOT SCORED. No N.
+ J4 (the steps down the same in the three): NOT SCORED as
+    worded. Between C and OLD: 8 and 8, the same piece, tick
+    and heights (r3: "the same in both files: yes; in NEW only
+    0; in OLD only 0").
+ J5 (N has no step over 50.005 mm that OLD has not): NOT
+    SCORED. No N.
+ r1 and r2 are NOT MADE: they need N's file.
+
+4. WHAT THE TWO FILES SHOW, C AGAINST OLD ON SEED 1987
+ (MEASURED: python3 /tmp/b7611.py b7611.potcast.2496666c.s1987.
+ ticks.txt b7611.potcast.cea4e0a2.s1987.ticks.txt, run in
+ /home/user/prints, exit 0; b7611.r3.raw.txt, 72 lines; this
+ is r3 of the before-paper; I had NO FORECAST for its counts)
+ 23 pots and 23; 388 pieces and 388; the same ids and the same
+ first tick on all 23.
+ Rows with another world place: 0.
+ Rows with another drawn place: 576, on 13 of the 23 pots.
+ Pieces that end later in C: 47, by 100 ticks in sum, 5 the
+ most. Pieces that end sooner: 0.
+  pot        road    rows  later: pieces, ticks, most
+  8,369      hand      46    5,  8, 4
+  25,057     hand     111    9, 20, 4
+  30,350     alone     19    1,  3, 3
+  40,540     alone     31    2,  4, 3
+  51,583     hand      14    1,  1, 1
+  62,750     hand      36    2,  6, 5
+  67,983     alone     37    2,  7, 5
+  79,895     alone     17    1,  2, 2
+  85,759     alone     17    1,  1, 1
+  94,698     alone     18    1,  1, 1
+  99,002     hand      14    1,  1, 1
+  104,125    hand     103    9, 19, 5
+  118,871    hand     113   12, 27, 5
+  the other 10 pots: 0 rows.
+ DRAWN STEPS OVER 50.005 mm: C 1, OLD 0.
+  C's: 57.722 mm, pot of 62,750, stack.Sal.2, tick 62,856. OLD
+  has no step over 50.005 mm there; OLD's longest on the seed
+  is 48.772 mm (pot of 85,759, stack.Sal.36, tick 85,767).
+  FOUND, NOT MENDED. Its parts: NOT MEASURED (no terms print
+  on this seed). Whether N draws it: UNKNOWN, N did not end.
+ STEPS DOWN OF 6.000 mm after the end: 8 in C, 8 in OLD, the
+ same (the first two: pot of 51,583, stack.Sal.10, tick 51,617,
+ 803.00 to 797.00; pot of 62,750, stack.Sal.1, tick 62,782,
+ 839.00 to 833.00; all 8 in the raw print). FOUND, NOT MENDED.
+ Pairs on this seed: NOT COUNTED.
+
+5. WHAT I WOULD ASK (NOT GRANTED; nothing started)
+ The third print alone: the same probe, ZZ_ALL=1 ZZ_SEED=1987,
+ on N 5a950737, one process; low 370 s, high 450 s (from the
+ two that ended here, 362 and 405 s), bound 560 s; then r1 and
+ r2 against the two files held, by their sha256 above. J1 to
+ J5 as pushed in 5a503544, no word changed. One thing more is
+ now known that bears on J5: C has a step over 50.005 mm on
+ this seed, as it had on seed 2.
+
+STANDING: order C as typed is not chosen; order B is not typed;
+onmove.ts and handsteps.ts are the first table's builder's; I
+sent him nothing. No line typed under src, config or tests;
+the probe was laid untracked and taken out after each process.
+No bar, pin, limit or test of record changed. Nothing inside
+references/approved opened. The step of 97.68 mm and the 9
+steps down (seed 2): FOUND, NOT MENDED.

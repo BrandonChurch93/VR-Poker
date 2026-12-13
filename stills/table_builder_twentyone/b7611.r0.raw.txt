@@ -1,0 +1,55 @@
+NEW b7599.p3.potcast.5a950737.s2.ticks.txt
+OLD b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+pots NEW 12 OLD 12; pieces NEW 200 OLD 200
+
+(a) pot | pieces | same ids | same first tick | rows NEW/OLD | rows with another world place | rows with another drawn place | pieces first off on another tick | end later: pieces, ticks in sum, the most | end sooner: pieces | final drawn place another: pieces
+Sal's pot at 8548 [hand] | 4 | yes | yes | 275/275 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 15661 [alone] | 34 | yes | yes | 2995/2995 | 0 | 35 | 0 | 2, 5, 4 | 0 | 0
+      later by ticks: stack.Donnie.4 nth 4 +4, stack.You.13 nth 24 +1
+Donnie's pot at 22653 [hand] | 14 | yes | yes | 805/805 | 0 | 14 | 0 | 1, 1, 1 | 0 | 0
+      later by ticks: stack.Donnie.13 nth 3 +1
+Sal's pot at 28736 [hand] | 11 | yes | yes | 807/800 | 0 | 48 | 0 | 4, 7, 3 | 0 | 0
+      later by ticks: stack.Sal.7 nth 5 +3, stack.Vince.2 nth 8 +1, stack.Donnie.10 nth 9 +1, stack.Donnie.5 nth 10 +2
+Vince's pot at 33632 [hand] | 20 | yes | yes | 1350/1350 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Vince's pot at 39446 [hand] | 17 | yes | yes | 1054/1054 | 0 | 29 | 0 | 2, 2, 1 | 0 | 0
+      later by ticks: stack.Vince.12 nth 2 +1, stack.Donnie.1 nth 8 +1
+Sal's pot at 43848 [hand] | 14 | yes | yes | 993/976 | 0 | 95 | 0 | 10, 22, 3 | 0 | 0
+      later by ticks: stack.Sal.11 nth 3 +3, stack.Sal.3 nth 4 +3, stack.Donnie.15 nth 5 +1, stack.Sal.4 nth 6 +2, stack.Sal.5 nth 7 +3, stack.You.12 nth 9 +3, stack.Vince.2 nth 10 +2, stack.You.13 nth 11 +2, stack.You.10 nth 12 +2, stack.Donnie.0 nth 13 +1
+Donnie's pot at 48545 [hand] | 15 | yes | yes | 885/885 | 0 | 16 | 0 | 1, 2, 2 | 0 | 0
+      later by ticks: stack.Vince.9 nth 1 +2
+Vince's pot at 52447 [hand] | 11 | yes | yes | 597/597 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 57687 [hand] | 22 | yes | yes | 1841/1806 | 0 | 200 | 0 | 16, 51, 6 | 0 | 0
+      later by ticks: stack.You.9 nth 3 +3, stack.Donnie.1 nth 4 +4, stack.Sal.3 nth 6 +3, stack.You.6 nth 8 +4, stack.Donnie.15 nth 9 +1, stack.Donnie.16 nth 10 +6, stack.Donnie.4 nth 11 +1, stack.Sal.10 nth 12 +6, stack.Donnie.13 nth 13 +5, stack.You.12 nth 15 +4, stack.Donnie.7 nth 16 +1, stack.Donnie.9 nth 17 +3, stack.Sal.13 nth 18 +3, stack.Sal.5 nth 19 +4, stack.Vince.11 nth 20 +1, stack.You.10 nth 21 +2
+Donnie's pot at 62095 [hand] | 12 | yes | yes | 662/662 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Donnie's pot at 69812 [hand] | 26 | yes | yes | 1989/1989 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+ALL: end later: 36 pieces, 90 ticks in sum, 6 the most; end sooner: 0 pieces
+
+(b) drawn steps over 50 mm, tick to tick, from the drawn places: file | steps over 50.005 mm | the longest mm | where
+NEW | 0 | 48.590 | Donnie's pot at 48545 [hand] stack.Donnie.20 tick 48549
+OLD | 0 | 48.590 | Donnie's pot at 48545 [hand] stack.Donnie.20 tick 48549
+
+(c) steps down of 6.000 mm after the end tick: file | n | each
+NEW | 9
+      pot at 22653 | stack.Donnie.5 | tick 22708 | drawn 797.00 to 791.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22711 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22720 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Vince.5 | tick 22708 | drawn 785.00 to 779.00 mm | last height 773.00
+      pot at 22653 | stack.Vince.5 | tick 22711 | drawn 779.00 to 773.00 mm | last height 773.00
+      pot at 48545 | stack.Donnie.8 | tick 48582 | drawn 815.00 to 809.00 mm | last height 809.00
+      pot at 48545 | stack.Vince.14 | tick 48582 | drawn 821.00 to 815.00 mm | last height 815.00
+      pot at 62095 | stack.Donnie.18 | tick 62138 | drawn 827.00 to 821.00 mm | last height 827.00
+      pot at 62095 | stack.You.2 | tick 62126 | drawn 803.00 to 797.00 mm | last height 797.00
+OLD | 9
+      pot at 22653 | stack.Donnie.5 | tick 22708 | drawn 797.00 to 791.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22711 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22720 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Vince.5 | tick 22708 | drawn 785.00 to 779.00 mm | last height 773.00
+      pot at 22653 | stack.Vince.5 | tick 22711 | drawn 779.00 to 773.00 mm | last height 773.00
+      pot at 48545 | stack.Donnie.8 | tick 48582 | drawn 815.00 to 809.00 mm | last height 809.00
+      pot at 48545 | stack.Vince.14 | tick 48582 | drawn 821.00 to 815.00 mm | last height 815.00
+      pot at 62095 | stack.Donnie.18 | tick 62138 | drawn 827.00 to 821.00 mm | last height 827.00
+      pot at 62095 | stack.You.2 | tick 62126 | drawn 803.00 to 797.00 mm | last height 797.00
+the same in both files: yes; in NEW only 0; in OLD only 0
+
+(e) each drawn step over 50.005 mm: file | pot first tick | piece | tick | mm
+steps over 50.005 mm: NEW 0, OLD 0; NEW has that OLD has not (pot, piece, tick): 0; OLD has that NEW has not: 0

@@ -1,0 +1,14 @@
+BEFORE at 3:46:39 AM: memory 7177 MB on the available column (floor 1640), 8066 MB free on / (floor 2000); running of mine: 0
+TREE cea4e0a2e40120d78feac39d937323b3aaa19a4a at 3:46:40 AM, changes 0
+second print seed 1987 on cea4e0a2: EXIT 0; END 3:52:43 AM, 362 s by the wall; available at the least 6623 MB, now 7173 MB (the available column), read each second; disk at the least 8039 MB, now 8051 MB free on /, read each second | Duration  360.80s (transform 2.68s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+cea4e0a2: pots 23, lines 27517, sha256 ff314387893215fd95cea7b5f68f4399f615680574f17e174118ba1dd486c532
+TREE 2496666c380ff8c0d04d80aee21d116714f63caf at 3:52:43 AM, changes 0
+second print seed 1987 on 2496666c: EXIT 0; END 3:59:29 AM, 405 s by the wall; available at the least 6385 MB, now 7179 MB (the available column), read each second; disk at the least 8036 MB, now 8048 MB free on /, read each second | Duration  403.46s (transform 2.27s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+2496666c: pots 23, lines 27580, sha256 7e3218849c8faa990bcedcdd12ffcf590aefb68e998bb055e33c96747f3f9c57
+TREE 5a950737e7eacff3ee725ec586239aba5d18cd02 at 3:59:29 AM, changes 0
+second print seed 1987 on 5a950737: STOPPED BY THE TIME BOUND at 368 s (bound 368 s): NOT REPORTED; EXIT 143; END 4:05:39 AM, 370 s by the wall; available at the least 6382 MB, now 7191 MB (the available column), read each second; disk at the least 8033 MB, now 8033 MB free on /, read each second |  | 
+STOP: 5a950737 ended with EXIT 143; no later launch
+ALL: 2 of 3 ended with EXIT 0 and a pot, 1140 s by the wall of 1138 over the three
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 4:05:40 AM, changes 0, zz 0, running 0
+AFTER at 4:05:40 AM: memory 7161 MB on the available column, 8046 MB free on /
+ALL DONE

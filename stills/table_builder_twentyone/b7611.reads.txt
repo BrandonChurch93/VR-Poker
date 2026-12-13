@@ -21,3 +21,8 @@ ROUND 1 MADE: /tmp/b7599.sh whole; /tmp/b7546.py l.1 to 77 and
  248, ZZ_OUT 7, ZZ_SEED 7, ZZ_SUM 256, ZZ_TICKS 133); 26 names
  with ".s1987."; one worktree, the home tree.
  The before-paper is b7611.before.paper.txt, pushed with this.
+
+THE START MADE (b7611.run.txt). The third process was stopped
+ by the time bound: N NOT REPORTED. r0 made before the start
+ (T1 stood); r3 made after; r1 and r2 not made (no N file).
+ The paper is b7611.paper.txt, pushed with this line.
