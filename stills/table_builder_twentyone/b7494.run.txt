@@ -1,0 +1,5 @@
+TREE 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a at 11:31:24 PM, changes 0
+p4 zz_potcast second print seed 2 on 1679c4e3: EXIT 0; END 11:34:52 PM, 207 s by the wall; available at the least 6648 MB, now 7166 MB (the available column), read each second; disk at the least 8203 MB, now 8217 MB free on /, read each second | Duration  204.88s (transform 2.30s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+p4 EXIT 0
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 11:34:52 PM, changes 0, zz 0, running 0
+ALL DONE

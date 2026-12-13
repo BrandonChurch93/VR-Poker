@@ -1,0 +1,148 @@
+B7494 (6): p4, THE PROBE'S SECOND PRINT ON THE SCRATCH 1679c4e3
+(THE TREE WITHOUT THE CHANGE), AGAINST THE FORECAST c11028bc
+The table's second builder, 11:35 PM MT, Dec 12, 2026 (clock
+read). Every number MEASURED by me by the command named. NOT
+CAST by the first table. Headset: UNKNOWN against every second.
+Nothing called MET; nothing named, offered or laid; no line
+under src typed. Seed 2 alone. No cause claimed beyond this:
+the two trees differ by one file (below), and these are the
+counts of one night on each.
+
+MY MISSES FIRST
+ m1. Forecast line h5 FELL on 3 of its 7 pots. I wrote that the
+     7 pots by a hand whose sum lines are the same on both
+     trees would have every count the same without the change.
+     4 do (8,548; 28,736; 33,632; 69,812). 3 do not: 43,848
+     (+6 steps 1 where I said 0; from over 8 where I said 6),
+     48,545 (+6 steps 25 where I said 1; from under 48 where
+     I said 14; other steps 1 where I said 2, the low side)
+     and 57,687 (+6 steps 16 where I said 0; from
+     under 21 where I said 4; from over 8 where I said 9, the
+     low side). The sum file's largest step does not say
+     whether the change reaches a pot.
+ m2. (In the paper of (5), c11028bc.) My B7474 mail's "16
+     steps of another size" on cea4e0a2 hold 9 steps DOWN of
+     6.000 mm; I had let them stand as if other rises.
+
+GUARD: nothing in B7494 differs from my paper.
+
+HOW 1679c4e3 IS THE TREE WITHOUT THE CHANGE
+ git log --oneline 1679c4e3..cea4e0a2: 2 commits (4b34fd8d,
+ cea4e0a2), mine, scratch; the other way: none; merge-base
+ 1679c4e3; git diff --stat: 1 file, src/scenes/table/onmove.ts,
+ 41 lines in, 2 out.
+
+THE START (COMMAND bash /tmp/b7494.sh; b7494.run.txt)
+ ONE start of ONE process, 11:31:24 PM to 11:34:52 PM, nothing
+ beside it: EXIT 0, 207 s by the wall of the bound 281 s; Test
+ Files 1 passed (1), Tests 1 passed (1), 204.88 s by its own
+ clock. Least 6,648 MB on memory's available column, least
+ 8,203 MB free on /, read each second. Tree 1679c4e3 unchanged;
+ the probe taken out at once; home 7a5b884d after, changes 0,
+ zz 0, running 0. Ticks file 1,385,909 bytes, 14,206 lines,
+ sha256 e6792c88...fffc.
+
+THE READ (COMMAND timeout 120 python3 /tmp/b7474_read.py
+<the ticks file>, EXIT 0; b7494.read.raw.txt), beside the read
+of B7474's file. * = pieces go alone. "+6" steps of +6.000 mm
+after the end place; "oth" such steps of another size; "one"
+pairs of a pile at one height; "hf" pairs, the higher at its
+end first; "und" pairs FROM UNDER; "ovr" pairs FROM OVER.
+ WITHOUT the change (1679c4e3) | WITH it (cea4e0a2)
+ pot at  whose   pcs |  +6 oth one  hf  und  ovr |  +6 oth one  hf  und  ovr
+ 8548    Sal       4 |   0   0   0   0    0    1 |   0   0   0   0    0    1
+ 15661   Sal*     34 |  61   0  61   2   59   84 |   0   0   0   2    5   28
+ 22653   Donnie   14 |  17   1  18   1   11   36 |   1   5   0   1    1    3
+ 28736   Sal      11 |   0   0   0  10    3    4 |   0   0   0  10    3    4
+ 33632   Vince    20 |   0   0   0   0    0   21 |   0   0   0   0    0   21
+ 39446   Vince    17 |  30   0  30   2   44   24 |   0   0   0   2    3   19
+ 43848   Sal      14 |   1   0   1  17    3    8 |   0   0   0  17    3    6
+ 48545   Donnie   15 |  25   1  23   1   48   27 |   1   2   2   1   14   27
+ 52447   Vince    11 |  15   9  15   0   25   10 |   3   7   4   0   13   23
+ 57687   Sal      22 |  16   0  11  42   21    8 |   0   0   0  42    4    9
+ 62095   Donnie   12 |  20   0  18   0   37   18 |   2   2   1   0   12   24
+ 69812   Donnie   26 |   0   0   0   0    0   40 |   0   0   0   0    0   40
+ all 12              | 185  11 177  75  251  281 |   7  16   7  75   58  205
+ the 11 by a hand    | 124  11 116  73  192  197 |   7  16   7  73   53  177
+
+ WITHOUT the change: FROM UNDER            FROM OVER
+ pot at   prs tks   mm      on  n    prs tks   mm      on  n
+ 8548       0   0    -       -  -      1   1 0.49    8609  1
+ 15661*    59  51 5.98   15716  1     84  90 6.00   15715  7
+ 22653     11  11 5.95   22699  6     36  33 5.98   22696  6
+ 28736      3   5 2.54   28805  1      4   5 3.04   28805  1
+ 33632      0   0    -       -  -     21  15 6.00   33681  1
+ 39446     44  40 5.96   39467  1     24  33 6.00   39502  5
+ 43848      3   4 2.59   43908  3      8   4 1.49   43908  1
+ 48545     48  40 5.94   48565  2     27  29 5.91   48583  2
+ 52447     25  27 5.87   52471  6     10  13 5.97   52489  4
+ 57687     21   5 5.87   57759  3      8   8 2.73   57758  5
+ 62095     37  32 5.93   62120  6     18  26 6.00   62115  4
+ 69812      0   0    -       -  -     40  42 6.00   69870  3
+
+THE SIZES OF THE STEPS (COMMAND timeout 120 python3
+/tmp/b7494_5.py <the ticks file>, EXIT 0;
+b7494.steps.1679c4e3.raw.txt names every row)
+ WITHOUT the change, 196 steps: +6.000 mm x 185, +12.000 x 4,
+ +18.000 x 2, -4.620 x 1, -3.990 x 1, -2.010 x 2, +0.630 x 1.
+ No step of -6.000 mm.
+ WITH it, 23 steps: +6.000 x 7, +12.000 x 2, -6.000 x 9, and
+ five small ones of the same sizes.
+ Steps and the pieces they are on, WITHOUT: 15,661: 61 on 29;
+ 22,653: 18 on 11; 39,446: 30 on 14; 43,848: 1 on 1; 48,545:
+ 26 on 12; 52,447: 24 on 10; 57,687: 16 on 6; 62,095: 20 on 9.
+
+WHAT THE LEAD ASKED OF p4: ORDER B'S KIND OF PAIR
+ The pairs where the higher piece is at its end before the
+ lower stand WITHOUT the change as WITH it: 75 on 7 of the 12
+ pots, pot by pot the same count (2, 1, 10, 2, 17, 1, 42).
+
+THE TWO TREES SIDE BY SIDE, IN SUM (the 11 pots by a hand)
+                         WITHOUT   WITH
+ steps of +6.000 mm          124      7
+ steps of another size        11     16
+ pairs at one height         116      7
+ pairs, higher first          73     73
+ pairs from under            192     53
+ pairs from over             197    177
+ Per pot the counts WITH are at or under those WITHOUT, but:
+ steps of another size on 22,653 (5 with, 1 without),
+ 48,545 (2, 1) and 62,095 (2, 0); pairs from over on 52,447 (23 with, 10
+ without), 62,095 (24, 18) and 57,687 (9, 8).
+ The largest FROM UNDER without the change: 5.98 mm (15,661);
+ on a pot by a hand 5.96 mm (39,446, tick 39,467, 1 tick).
+ FOUND, NOT MENDED, no bar named.
+
+THE FORECAST, LINE BY LINE (c11028bc, b7494.forecast.txt)
+ h1. EXIT 0, 1 passed, 195 to 225 s: 207 s. STOOD.
+ h2. 12 pots, 200 pieces, the same ticks: so. STOOD.
+ h3. Sal's pot at 15,661 the same letters as my kept file of
+     this tree: cmp of the two blocks, 2,996 lines each with
+     the head line, finds no difference; 61, 0, 61, 2, 59, 84;
+     the sum file sha256 343e33b0...f8ff in both. STOOD.
+ h4. Higher first, pot by pot the same, 75: STOOD.
+ h5. FELL on 3 of 7 pots (m1): the high side on most counts,
+     the low side on two.
+ h6. The 4 pots, in sum: +6 steps 82 (7 to 150), other steps
+     10 (5 to 60), at one height 81 (6 to 150), from under 117
+     (29 or more), from over 88 (69 or more). STOOD in sum; on
+     two of the four the pairs from over are FEWER without
+     the change (52,447 and 62,095), which my reason did not
+     foresee.
+ h7. All 12: +6 steps 185 (69 to 212), at one height 177 (69
+     to 213), higher first 75, from under 251 (112 or more),
+     from over 281 (261 or more). STOOD in its numbers; the
+     part of it built on h5 was wrong and the sum hid it.
+
+WHAT THIS START CANNOT GIVE
+ Any night but seed 2. The joined top's 11 pots by a hand. Why
+ any step is drawn, with the change or without. Pairs with
+ middles 63 mm or more apart flat. Whether order B's line
+ takes the 73 pairs away on the pots by a hand (it is not
+ typed). A picture; the headset; a build.
+
+AS THEY STAND
+ cea4e0a2 scratch, closed, not offered. 1679c4e3 scratch, the
+ first table's trial by name. 34cd2458 the first table's, not
+ closed. Order B on paper, not chosen, not typed. No file of
+ record changed. Home 7a5b884d at rest.

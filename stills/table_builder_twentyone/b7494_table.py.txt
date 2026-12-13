@@ -1,0 +1,30 @@
+import re,sys
+def rd(f):
+    o=[]
+    for b in open(f).read().split('\nPUSH ')[1:]:
+        h=re.search(r"(\w+)'s pot at (\d+) \[(\w+)\] \| pieces (\d+)",b)
+        s=re.search(r"of \+6\.000 mm (\d+) on \d+ pieces; of another size (\d+)",b)
+        one=re.search(r"under 6 mm apart in height: (\d+)",b).group(1)
+        hf=re.search(r"before the lower: (\d+)",b).group(1)
+        def side(k):
+            m=re.search(k+r" \(.*?\): pairs (\d+) \| ticks with any (\d+) \| of one pile (\d+) \| the largest: (none|([\d.]+) mm.*?on tick (\d+); that pair through on (\d+) ticks)",b)
+            return (int(m.group(1)),int(m.group(2)),m.group(5) or '-',m.group(6) or '-',m.group(7) or '-')
+        o.append((h.group(2),h.group(1)+('*' if h.group(3)=='alone' else ''),int(h.group(4)),int(s.group(1)),int(s.group(2)),int(one),int(hf),side("FROM UNDER"),side("FROM OVER")))
+    return o
+a=rd(sys.argv[1]); b=rd(sys.argv[2])
+print(" WITHOUT the change (1679c4e3) | WITH it (cea4e0a2)")
+print(" pot at  whose   pcs |  +6 oth one  hf  und  ovr |  +6 oth one  hf  und  ovr")
+S=[0]*12; H=[0]*12
+for x,y in zip(a,b):
+    assert x[0]==y[0] and x[2]==y[2]
+    v=[x[3],x[4],x[5],x[6],x[7][0],x[8][0],y[3],y[4],y[5],y[6],y[7][0],y[8][0]]
+    print(" %-6s  %-7s %3d | %3d %3d %3d %3d %4d %4d | %3d %3d %3d %3d %4d %4d"%((x[0],x[1],x[2])+tuple(v)))
+    S=[p+q for p,q in zip(S,v)]
+    if not x[1].endswith('*'): H=[p+q for p,q in zip(H,v)]
+print(" all 12              | %3d %3d %3d %3d %4d %4d | %3d %3d %3d %3d %4d %4d"%tuple(S))
+print(" the 11 by a hand    | %3d %3d %3d %3d %4d %4d | %3d %3d %3d %3d %4d %4d"%tuple(H))
+print()
+print(" WITHOUT the change: FROM UNDER            FROM OVER")
+print(" pot at   prs tks   mm      on  n    prs tks   mm      on  n")
+for x in a:
+    print(" %-7s  %3d %3d %4s %7s %2s    %3d %3d %4s %7s %2s"%((x[0]+('*' if x[1].endswith('*') else ''),)+x[7]+x[8]))
