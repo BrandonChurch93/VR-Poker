@@ -17502,3 +17502,102 @@ marks near the patch that one rule finds within 12 px.
 No head file, source or config line changed. No start.
 Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7477 (4) and (3): the one start's result and the three lines, written 11:18 PM MT Dec 12: item 300
+MY MISSES FIRST. (1) My paper's (b) asked a run I already
+held: the grade off is kept still K of item 293. It was not
+run again; the ONE start held TWO runs. (2) SECONDS: 206
+against my low of 220: that forecast FELL, under the low. (3)
+R2's forecast "red over green before the tone step within 1
+percent of A's" FELL at the PATCH: 0.9867. (4) My paper of
+B7467 did not say that 466 of the CHEEK's 1,527 px of still A
+stand at 255 in red. Carried back, the CHEEK's level and its
+red over green before the tone step are FLOORS; so the tone
+step's 1.897 is AT LEAST and the light's colour 1.030 AT MOST.
+(5) Items 297 and 299 call 0.242 "the patch's light". It is
+the level of the px before the tone step (light times skin
+times grade), PATCH over CHEEK; the skin's own level at the
+two sets is NOT READ. (6) The record's first line says "one
+start of one run"; it held two. (7) An earlier rule block
+cited item 275 for the hand read of 358 px; it is item 274.
+GUARD: nothing in B7477 differs from my paper. On 4: no
+throwaway copy was made; each run's one text was replaced on
+its way to the browser; no file on disk changed.
+THE START (B7477 4): began 11:12:48 PM, ended 11:16:14 PM;
+exit 0; 206 s; the bound 337 not reached; no second start.
+Each text found ONCE as served and replaced (record). Least
+memory 2,287 MB, least root 2,152 MB. The head served both
+runs: db9ba1f1, 7,731,296 bytes. Stills X 6ce166cb, Y 0fb0689d
+(scratch, not committed). Process count 0 before and after.
+The join's tree 0743e0b4e, 0 lines.
+THE READS (b7477_after.driver.py, exit 0, 2 s; record
+b7477_after.reads.json). Per still: level before the tone
+step, red over green before it, red over green drawn.
+A, as it stands. PATCH 0.1353, 2.5721, 3.6954. CHEEK 0.5597,
+2.5616, 1.9404. PATCH over CHEEK: before 1.0041, drawn 1.9045.
+K = R1, the grade off. PATCH 0.0637, 3.2786, 6.3342. CHEEK
+0.2775, 3.2600, 3.1773. PATCH over CHEEK: before 1.0057, drawn
+1.9936.
+X = R2, the head's felt term at 0. PATCH 0.1270, 2.5378,
+3.7150. CHEEK 0.5553, 2.5629, 1.9452. PATCH over CHEEK: before
+0.9902, drawn 1.9098.
+Y = R3, no light casts a shadow. PATCH 0.1357, 2.5720, 3.6889.
+CHEEK 0.5624, 2.5589, 1.9360. PATCH over CHEEK: before 1.0051,
+drawn 1.9054. The front cheek's 897 px are A's to four places.
+AGAINST THE FORECAST.
+R1: level over A's PATCH 0.4708 (said 0.468) HELD; CHEEK
+0.4958 (0.455) HELD. Red over green before, over A's: 1.2747
+and 1.2726 (1.283, 1.290) HELD. Drawn PATCH 6.3342 (6.38)
+HELD; CHEEK 3.1773 (3.58; held 3.0 to 4.2) HELD.
+R2: the felt term's share of the level: PATCH 0.0613 (said
+0.03; held to 0.063) HELD, by 0.002; CHEEK 0.0079 (0.00) HELD.
+Before: PATCH 0.9867 FELL; CHEEK 1.0005 HELD. Drawn PATCH
+3.7150 (3.74) HELD; CHEEK 1.9452 (1.94) HELD.
+R3: the level rises PATCH 0.0030 (0.00) HELD; CHEEK 0.0048
+(0.02) HELD. Before: 1.0000 and 0.9989 HELD. Drawn PATCH
+3.6889 (3.68) HELD. It did not fall: the rise is far under 10
+percent.
+PATCH over CHEEK before the tone step, over A's: R2 0.9862, R3
+1.0010: HELD (within 3 percent).
+WHAT THE RUNS GIVE. The rise, PATCH over CHEEK as drawn,
+stands in all four stills: 1.9045, 1.9936, 1.9098, 1.9054. So
+it is not the grade's, not the felt term's, not a shadow's.
+Before the tone step PATCH over CHEEK is 1.00 in all four (the
+CHEEK's a floor). The patch is NOT shade: the shadows hold
+0.003 of its level. The felt term holds 0.061 of the patch's
+level (nearly all of "the rest" 0.063 of item 297), 0.008 of
+the CHEEK's, 0.140 of the front cheek's, and 1.3 percent of
+the patch's red over green before the tone step. The grade,
+measured: it lifts the level times 2.12 | 2.02 and lowers red
+over green times 0.785 | 0.786 (my MODEL said 0.774). The
+model of item 299 holds on these runs. FOUND, NOT MENDED;
+nothing is asked to be mended.
+WHAT THEY CANNOT GIVE: the tone step measured (it stays the
+rule run backwards, clip and all); the sampler's mixing; the
+wrap; the point colours; the lamp's spot, neon and flare
+apart; whether the approved picture holds the patch; a mend. K
+is all men's grade off, not Donnie's alone. Clipped px in K,
+X, Y: NOT COUNTED.
+THE LINES OF B7477 3, by file, zero starts.
+(a) RECKONED from the tone step's own rule, not what is left:
+src/core/sampler.ts 88 to 106 (curve, gain, clamp, to sRGB)
+with the look's gain 1.13, 0.93, 0.93 (config/look.json), each
+px of still A carried back through it. The two levels: PATCH
+0.1353, where red over green goes 2.5721 to 3.6954, times
+1.437; CHEEK 0.5597 (a floor), 2.5616 to 1.9404, times 0.757.
+1.437 over 0.757 is 1.897. What is LEFT after the other three
+is the light's colour, 1.030.
+(b) No print kept before this start gave them by that name.
+Read now from kept still A by the reads' driver: PATCH 0.1353,
+CHEEK 0.5597 (a floor: 466 px clipped), PATCH over CHEEK
+0.2417; luma weights 0.2126, 0.7152, 0.0722 on the set's mean.
+(c) YES, the copy of P3 shows his LEFT side, the patch's side.
+The 1.7399 box (px 1160..1205 by 296..345, 2,300 px) was set
+BY EYE on bare skin between the moustache's end and the ear's
+front edge, under the eye: the patch's part of the face as a
+part for a part, NOT placed by a rule from the head's file;
+its error is not stated. So by P3 the approved picture at the
+like part is LESS red (1.7399) than drawn (3.6954); whether
+THE patch's own place is in it stays UNKNOWN by rule. No new
+read of a copy was made for this line.
+- Tally: 816 cells, 185 not held, 5 not judged.

@@ -5437,3 +5437,7 @@ under 1,600 MB. If a run ends other than 0 or the bound is
 reached: I stop and say so; no second start.
 READS AFTER: b7477_after.driver.py (parsed by py_compile), on
 kept A, kept K and the two new stills.
+
+## B7477: the start's result against the forecast, and the lines of 3, 11:18 PM MT Dec 12 (B7477; item 300)
+
+Item 300 holds it. One start, two runs (X felt term at 0, Y no shadows), exit 0, 206 s (forecast low 220: FELL under). Kept K is R1. PATCH over CHEEK drawn stands in A, K, X, Y: 1.9045, 1.9936, 1.9098, 1.9054; before the tone step 1.00 in all four. Shadows hold 0.003 of the patch's level; felt term 0.061. R2's red over green before the tone step at the PATCH 0.9867: FELL. 466 of the CHEEK's 1,527 px are clipped in red: its level before the tone step is a floor. Records: b7477_after.reads.json, b7477_one_start.record.json. No second start stands granted.

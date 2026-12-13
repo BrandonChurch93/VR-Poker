@@ -1,0 +1,230 @@
+{
+ "what": "B7477 (4): reads after the one start; sets of item 296 made from still A",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527,
+  "frontCheek897": 897
+ },
+ "stills": {
+  "A": {
+   "PATCH": {
+    "drawnMeans": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "drawnH": 3.6954,
+    "levelBeforeTone": 0.1353,
+    "HBeforeTone": 2.5721,
+    "toneTimes": 1.4368
+   },
+   "CHEEK": {
+    "drawnMeans": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "drawnH": 1.9404,
+    "levelBeforeTone": 0.5597,
+    "HBeforeTone": 2.5616,
+    "toneTimes": 0.7575
+   },
+   "frontCheek897": {
+    "drawnMeans": [
+     226.3,
+     137.9,
+     108.7
+    ],
+    "drawnH": 2.8282,
+    "levelBeforeTone": 0.3347,
+    "HBeforeTone": 3.157,
+    "toneTimes": 0.8958
+   },
+   "PATCH_over_CHEEK": {
+    "drawnH": 1.9045,
+    "levelBeforeTone": 0.2417,
+    "HBeforeTone": 1.0041
+   },
+   "firstBoxDeepRed": 2144,
+   "ofAsDeepRedStay": 2144
+  },
+  "K": {
+   "PATCH": {
+    "drawnMeans": [
+     109.2,
+     43.0,
+     30.5
+    ],
+    "drawnH": 6.3342,
+    "levelBeforeTone": 0.0637,
+    "HBeforeTone": 3.2786,
+    "toneTimes": 1.9319
+   },
+   "CHEEK": {
+    "drawnMeans": [
+     220.7,
+     129.4,
+     100.8
+    ],
+    "drawnH": 3.1773,
+    "levelBeforeTone": 0.2775,
+    "HBeforeTone": 3.26,
+    "toneTimes": 0.9746
+   },
+   "frontCheek897": {
+    "drawnMeans": [
+     185.8,
+     83.4,
+     64.7
+    ],
+    "drawnH": 4.9339,
+    "levelBeforeTone": 0.164,
+    "HBeforeTone": 3.9975,
+    "toneTimes": 1.2342
+   },
+   "PATCH_over_CHEEK": {
+    "drawnH": 1.9936,
+    "levelBeforeTone": 0.2295,
+    "HBeforeTone": 1.0057
+   },
+   "firstBoxDeepRed": 4541,
+   "ofAsDeepRedStay": 1525,
+   "overA": {
+    "PATCH": {
+     "levelBeforeTone": 0.4708,
+     "HBeforeTone": 1.2747,
+     "drawnH": 1.7141
+    },
+    "CHEEK": {
+     "levelBeforeTone": 0.4958,
+     "HBeforeTone": 1.2726,
+     "drawnH": 1.6374
+    },
+    "frontCheek897": {
+     "levelBeforeTone": 0.49,
+     "HBeforeTone": 1.2662,
+     "drawnH": 1.7445
+    }
+   }
+  },
+  "X": {
+   "PATCH": {
+    "drawnMeans": [
+     155.2,
+     83.2,
+     57.8
+    ],
+    "drawnH": 3.715,
+    "levelBeforeTone": 0.127,
+    "HBeforeTone": 2.5378,
+    "toneTimes": 1.4639
+   },
+   "CHEEK": {
+    "drawnMeans": [
+     243.6,
+     180.1,
+     149.4
+    ],
+    "drawnH": 1.9452,
+    "levelBeforeTone": 0.5553,
+    "HBeforeTone": 2.5629,
+    "toneTimes": 0.759
+   },
+   "frontCheek897": {
+    "drawnMeans": [
+     205.1,
+     119.5,
+     93.8
+    ],
+    "drawnH": 2.8538,
+    "levelBeforeTone": 0.288,
+    "HBeforeTone": 3.1237,
+    "toneTimes": 0.9136
+   },
+   "PATCH_over_CHEEK": {
+    "drawnH": 1.9098,
+    "levelBeforeTone": 0.2287,
+    "HBeforeTone": 0.9902
+   },
+   "firstBoxDeepRed": 3494,
+   "ofAsDeepRedStay": 2103,
+   "overA": {
+    "PATCH": {
+     "levelBeforeTone": 0.9387,
+     "HBeforeTone": 0.9867,
+     "drawnH": 1.0053
+    },
+    "CHEEK": {
+     "levelBeforeTone": 0.9921,
+     "HBeforeTone": 1.0005,
+     "drawnH": 1.0025
+    },
+    "frontCheek897": {
+     "levelBeforeTone": 0.8605,
+     "HBeforeTone": 0.9895,
+     "drawnH": 1.0091
+    }
+   }
+  },
+  "Y": {
+   "PATCH": {
+    "drawnMeans": [
+     161.0,
+     87.4,
+     61.1
+    ],
+    "drawnH": 3.6889,
+    "levelBeforeTone": 0.1357,
+    "HBeforeTone": 2.572,
+    "toneTimes": 1.4342
+   },
+   "CHEEK": {
+    "drawnMeans": [
+     244.7,
+     181.5,
+     150.8
+    ],
+    "drawnH": 1.936,
+    "levelBeforeTone": 0.5624,
+    "HBeforeTone": 2.5589,
+    "toneTimes": 0.7566
+   },
+   "frontCheek897": {
+    "drawnMeans": [
+     226.3,
+     137.9,
+     108.7
+    ],
+    "drawnH": 2.8282,
+    "levelBeforeTone": 0.3347,
+    "HBeforeTone": 3.157,
+    "toneTimes": 0.8958
+   },
+   "PATCH_over_CHEEK": {
+    "drawnH": 1.9054,
+    "levelBeforeTone": 0.2413,
+    "HBeforeTone": 1.0051
+   },
+   "firstBoxDeepRed": 2133,
+   "ofAsDeepRedStay": 2133,
+   "overA": {
+    "PATCH": {
+     "levelBeforeTone": 1.003,
+     "HBeforeTone": 1.0,
+     "drawnH": 0.9982
+    },
+    "CHEEK": {
+     "levelBeforeTone": 1.0048,
+     "HBeforeTone": 0.9989,
+     "drawnH": 0.9977
+    },
+    "frontCheek897": {
+     "levelBeforeTone": 1.0,
+     "HBeforeTone": 1.0,
+     "drawnH": 1.0
+    }
+   }
+  }
+ },
+ "seconds": 1.8
+}
