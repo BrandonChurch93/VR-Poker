@@ -119,3 +119,33 @@ ROUND 4 NAMED at 7:54:31 AM MT, nothing of it made yet. No start.
  D3 the sum prints differ in 0 lines, or in lines that hold a turn.
  D4 c. gives a line of the probe's own, outside my 17, that makes
     a deg, and my line 193 that makes another.
+
+ROUND 4 MADE by 7:54:35 AM MT.
+ a. the two ticks prints: 14,302 lines differ; by column: 13 (yaw)
+    in 14,302, 14 (toYaw) in 11,757; no other column. 14,302 is
+    every line but the 12 heads of a push. D2 STOOD.
+ b. the two sum prints differ in 1 line: the line ZZPOT COST, the
+    probe's own times by the wall (mean 0.1993 against 0.2040 ms).
+    D3 FELL: I forecast 0 lines, or lines that hold a turn. Written
+    here before any further read.
+ c. the word deg in my eighth print: l.152, l.193, l.256, l.257,
+    l.292 twice, l.355. l.193, 256, 257 and 355 are of my 17 lines;
+    l.152 and l.292 are the probe's own. D4 STOOD. So my helper
+    of l.193 hid the probe's of l.152 in the loop, and l.292 wrote
+    "-" for yaw and toYaw. FOUND, a fault of my eighth print; the
+    probe is kept as run, not mended. No other field of the ticks
+    print differs; the wide print is the seventh's to the letter;
+    the rise print's first 7 columns are the seventh's.
+ d. python3's ast parse ok; run, exit 0, 28 lines, read whole.
+    COUNTS of 27: A 24, B 3, E 0, NO TIE 0, STEP 5, riserHolds yes
+    5, no 22.
+ E1 STOOD. E2 FELL (by the fault of c.). E3 STOOD. E4 STOOD. E5
+ STOOD (19 of 19). E6 STOOD (19 of 19; 32.67 mm the least).
+ R1 STOOD (24). R2 STOOD (0). R3 STOOD (5). R4 STOOD (in all 21
+ both stacks have the pile word -1; the pair of 52,500 has 0 and
+ 1).
+
+ROUND 5 NAMED at 7:55:45 AM MT, nothing of it made yet. No start.
+ a. the paper's table of the 27 risings is made of my
+    b7693.read.raw.txt by one awk line, two lines a rising; no new
+    reading. Its lines over 80 letters are counted.
