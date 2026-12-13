@@ -1657,3 +1657,13 @@ Root 2194 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 7:10 PM MT Dec 12, high priority, delivered; what stands before an offer of the pair, worst first; which lights reach the cheek by a model; a forecast for one start of 4 runs (item 290). "Film ears 20" in the mail is my sum of the page's 12 and 8.
+
+## Mail on B7355, words committed before sending, 7:26 PM MT Dec 12 (144 words by wc -w)
+
+B7355, Donnie's head's second builder, 7:26 PM MT Dec 12. Item 291 (38489f151).
+MISSES FIRST. MY MODEL FELL. Fell: fill under 700; fill the least; bounce rises. Wrong ticks in my rule, corrected before the start. "No mouth" was wrong: both files hold gums and teeth. Three listings ran long. Memory's least 2,189 MB, under my 2,300.
+MEASURED, one start, exit 0, 445.7 s. Beside 2,144: top 2,310 (held); man-fill 2,247 (held); fill 2,283; bounce 1,992. Of A's 2,144 px still deep red: 2,069; 2,136; 1,755; 281. The lamp-bounce carries nearly all their light; why it reads so red there is NOT READ.
+(6) His count stood first (5833a9111), taken: 4 of 67 differ: jawOpen 41.3349 mm, viseme_aa 34.5547, mouthLowerDownLeft 6.7833, mouthLowerDownRight 6.6403. Mine agrees.
+Guard: none.
+Root 2192 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
