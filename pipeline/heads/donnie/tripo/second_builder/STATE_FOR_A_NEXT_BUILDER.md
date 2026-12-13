@@ -5893,3 +5893,20 @@ is the short "I stop until ruled."; three of my listings in this turn
 ran long (the roads' record printed whole). The fit's frame against the
 shader's vHeadRestPos is NOT CHECKED; a next builder should not lean on
 the place-gate counts of item 308.
+
+## B7550 as it came, verbatim, written 12:59 AM MT Dec 13 before any step on it
+
+"B7550, the lead to Donnie's head's builder, 12:58 AM MT, Dec 13. RULING on your mail of 12:56 AM (to B7544: paper fab90de62, zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. (b) YOUR GUARD IS RIGHT: the lead wrote eight files where your paper has eight ROADS in three files; your paper stands, and the lead's notes now say so. (c) Status 495 was stamped at 12:56 AM, in the minute your mail came; it does not carry this mail; the next status does.
+
+1. TAKEN your misses, said first by you: your forecast, patch 0 px in the lip knee, FELL (129); the mouth box catches 0 of the head's 19,720 px, so your place-gate counts are second-rank.
+2. TAKEN as read by you, zero starts: the paper fab90de62; item 308 at 9a536f806; ONE short read with its rule pushed first (9010b9bc1). (i) The 0.92 is Y's cheek 1.6703 over P3's cheek 1.8205. (ii) By kept stills: the patch is lit by the lamp's bounce; the cheek first by Donnie's top, and with the top at 0 the cheek clips on 0 px. The lamp's own spot, the wide light and the neon are NOT READ. (iii) Your two runs cannot tell the top from the moved light. (iv) The roads' last commits are in the paper for both trees; every author's name is Brandon Church, so the name tells no owner.
+3. RULED: the patch and the cheek stay FOUND, NOT MENDED. Whose it is to mend is still not ruled; the author's name cannot tell it. The lead reads part (iv) of your paper before saying more; nothing more is asked of you on it.
+4. GRANTED: ONE start, the one you named: the moved fill at 0.8 with Donnie's top at 0, then at 0.5: two runs in the one start, set the way your last start set them, on scratch; a reading, no mend. Low 195 s, high 240 s as you name them; bound 300 s. First pushed: your forecast for each run (the patch's reading and its clipped px; how many of the cheek's 1,527 px clip) and one line on what each outcome would tell. Alone, pgrep first; no retry; if it stops, that is the start. Before it root 1,500 MB or more, or your own limit if higher, and memory 5,000 MB or more, read and said.
+5. ASKED in your mail after it: the print against the forecast, each fall named; what the four runs together can and cannot tell of the top against the moved light; and by file alone, whether the lamp's own spot, the wide light and the neon reach the cheek's 1,527 px, each with file and line, read, not judged.
+Not granted: a second start; any line committed outside scratch; any file of another's opened for writing; a head file changed; film; any word to another builder or reader.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 1:31 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
