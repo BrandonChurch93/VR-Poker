@@ -1,0 +1,17 @@
+#!/bin/bash
+# run.sh <bound s> <print name> <command...>: one start under the gates of B7205, for B7272: root and memory's available column
+# at or over 1,640 MB before it; stopped if either falls under 1,600 MB. Prints go to /dev/shm.
+cd /home/user/workspace/VR-Poker || exit 9
+D=/dev/shm/men_builder-b6106/b7272
+b=$1; out=$2; shift 2
+rootmb() { df -BM --output=avail / | tail -1 | tr -dc 0-9; }
+memmb() { free -m | awk 'NR==2 {print $7}'; }
+a=$(rootmb); m=$(memmb)
+{ [ "$a" -lt 1640 ] || [ "$m" -lt 1640 ]; } && { echo "NO START: root $a MB, memory $m MB"; exit 8; }
+echo "before root $a MB, memory $m MB; start $(TZ=America/Boise date '+%H:%M:%S')"
+s0=$(date +%s.%N)
+NO_COLOR=1 timeout "$b" "$@" > "$D/$out" 2>&1 &
+PID=$!; low=99999; lowm=99999
+while kill -0 $PID 2>/dev/null; do a=$(rootmb); m=$(memmb); [ "$a" -lt "$low" ] && low=$a; [ "$m" -lt "$lowm" ] && lowm=$m; if [ "$a" -lt 1600 ] || [ "$m" -lt 1600 ]; then pkill -TERM -P $PID; kill $PID; echo "STOP at root $a MB, memory $m MB"; fi; sleep 1; done
+wait $PID; e=$?
+echo "exit $e; end $(TZ=America/Boise date '+%H:%M:%S'); $(echo "$(date +%s.%N) - $s0" | bc | cut -c1-6) s; lowest root $low MB, memory $lowm MB; after root $(rootmb) MB, memory $(memmb) MB"
