@@ -1,0 +1,213 @@
+{
+ "what": "B7291 (1): one start of three runs at rest from the seat: A as it stands, B the felt's strength at 0 at run time, C a scratch head with the cheeks' texels changed",
+ "runs": {
+  "A": {
+   "startedSeconds": 3,
+   "leastMemAvailableMB": 1592,
+   "leastMemAt": 29.5,
+   "readySeconds": 15.2,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "failed": "stop rule at 29.5 s: memory available 1592 MB, root 2201 MB"
+  }
+ },
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "preset": "night.later",
+ "seed": 3,
+ "fromTick": 100,
+ "lastTick": 600,
+ "holdTicks": 60,
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   0.79,
+   1.25,
+   0
+  ],
+  "fovDeg": 70
+ },
+ "wall": 440,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 4335,
+   "rootFreeMB": 2203
+  },
+  {
+   "at": "A ready",
+   "s": 15.2,
+   "memAvailableMB": 2659,
+   "rootFreeMB": 2201
+  },
+  {
+   "at": "A failed",
+   "s": 29.5,
+   "memAvailableMB": 1592,
+   "rootFreeMB": 2201
+  },
+  {
+   "at": "failed",
+   "s": 29.5,
+   "memAvailableMB": 1604,
+   "rootFreeMB": 2201
+  }
+ ],
+ "least": {
+  "memAvailableMB": 1592,
+  "rootFreeMB": 2201,
+  "memAt": 29.5,
+  "reads": 29
+ },
+ "headAnswers": [
+  {
+   "run": "A",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  }
+ ],
+ "stills": [
+  {
+   "run": "A",
+   "tick": 190,
+   "steppedSeconds": 15.3,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true
+  }
+ ],
+ "failed": "Error: stop rule at 29.5 s: memory available 1592 MB, root 2201 MB\n    at Timeout._onTimeout (file:///home/user/workspace/VR-Poker/pipeline/heads/donnie/tripo/second_builder/three_runs_at_rest_from_the_seat.tool.mjs:70:16)\n    at listOnTimeout (node:internal/timers:581:17)\n    at process.processTimers (node:internal/timers:519:7)",
+ "seconds": 33.1,
+ "stopRule": "stop rule at 29.5 s: memory available 1592 MB, root 2201 MB"
+}

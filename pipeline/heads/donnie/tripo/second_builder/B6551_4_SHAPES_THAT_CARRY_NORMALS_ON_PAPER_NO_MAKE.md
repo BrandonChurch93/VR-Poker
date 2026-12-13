@@ -16435,3 +16435,62 @@ memory (B7305 (4)).
 Nothing mended, named, offered or laid. No head file of
 record, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7305 (3), (4): the start stopped again, alone; what holds the memory, by paper, written 6:20 PM MT Dec 12: item 284
+Item 284 (B7305 (3), (4)): THE SAME START, ALONE, STOPPED
+AGAIN UNDER MY STOP RULE; what holds the memory, by
+paper. pgrep 0 after.
+MISSES, first:
+M1. The start of 6:17 PM, alone (one foreground command,
+nothing read beside it), stopped at 29.5 s: memory
+available 1,592 MB, under 1,600 (root 2,201 MB). Exit 3,
+33.1 s. No still drawn, no deep red px counted. Run A's
+least 1,592 MB at 29.5 s; runs B and C never loaded, so
+they have no least. F1, F2, F3, F5 NOT TESTED; F4' FELL.
+By B7305 (4) there is no third try.
+M2. MY CAUSE OF ITEM 282 (M2) FELL: with no git read
+beside it the start stopped the same (1,592 against
+1,583 MB). The git reads were a fault, not the cause.
+M3. Setting the felt's strength at run time: NOT SHOWN.
+M4. Why this tool's run A stands lower than B7255's one
+run (ready 2,659 and 2,667 MB against 2,811; least 1,592
+and 1,583 against 1,683) is NOT KNOWN. By file the tools
+differ before the load in one call (page.unrouteAll) and
+a 9.5 MB file held by node; neither is shown to hold 100
+MB. It may be the machine at this hour.
+WHAT HOLDS THE MEMORY (B7305 (4)):
+R1. MEASURED (free -m, du, this start's record): the
+machine has 7,957 MB and no swap. Idle, 4,335 MB are
+available. /dev/shm is memory: it holds 2,840 MB, my own
+scratch folders of earlier work (rr3 835, x 747, f 549,
+t 330, g 121, o 77, s1 56, sh 31 MB). By my paper of
+1:51 PM (b7200_dev_shm_my_folders_by_file.md) no open
+item reads from rr3, x, f, t, g, o or sh; whether a
+pushed script makes them again is NOT READ there, and
+B7200 (2)(e) keeps them until the lead's word.
+R2. MEASURED: the page loaded (browser, page, server)
+holds 1,676 MB (4,335 to 2,659 at ready); the still then
+takes 1,067 MB more within 14.2 s (to 1,592 MB; it may
+have been falling yet). In B7255's run the still took
+1,127 MB by 19.6 s and held 1,025 MB at its end.
+R3. By file, MODEL: the still's own targets I can name
+(the sum, 1920 x 1080 float, 33 MB; one sample target
+with depth; the lamp's 2048 px and the tops' 512 px
+shadow maps) come to under 120 MB. What holds the other
+900 MB or more (the software GL, I guess) is NOT READ.
+ONE START OF ONE RUN ALONE, what it would hold and cost:
+R4. MEASURED once: B7255's one run held 1,683 MB least
+and cost 122.2 s. After today's two starts I cannot
+forecast that one run holds 1,600 MB: the same page
+stood 144 and 152 MB lower at ready and stopped. As the
+machine stands, one run alone is NOT SHOWN to hold.
+R5. FORECAST: room comes only from /dev/shm. Each MB
+taken out of it is about a MB of memory. With rr3 gone
+(835 MB) a run's least would stand at about 2,300 to
+2,400 MB, and the three runs in one start (374 s) would
+have 700 MB over the floor. Runs B and C alone, one
+start each, would cost about 122 s each. Moving a folder
+to root is no way: root has 2,203 MB against its floor.
+Nothing removed, mended, named, offered or laid. No head
+file of record, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

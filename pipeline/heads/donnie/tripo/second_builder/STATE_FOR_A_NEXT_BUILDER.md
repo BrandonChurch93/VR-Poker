@@ -4670,3 +4670,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7305 (3): the same start again, ALONE; what differs from item 281, 6:17 PM MT Dec 12 (B7305; item 283)
 
 Item 283: the three runs, counts and F1, F2, F3, F5 as item 281. The tool reads the least memory available of each run; wall 440 s (bound 450 s); files under /dev/shm/s1/b7305. Nothing runs or is read beside the start: one foreground command. Forecast 374 s; least memory run A 1,650 to 1,720 MB, B and C within 60 MB of A's if the page gives memory back at about:blank (not known).
+
+## B7305 (3), (4): the start STOPPED AGAIN, alone; what holds the memory, 6:20 PM MT Dec 12 (B7305; item 284)
+
+Item 284: start of 6:17 PM alone stopped at 29.5 s, memory available 1,592 MB; run A's least 1,592; B, C never loaded; no still, no count; no third try. Item 282's cause (my git reads) FELL. Memory: 7,957 MB, no swap; /dev/shm holds 2,840 MB (my scratch: rr3 835, x 747, f 549, t 330, g 121); the page loaded holds 1,676 MB; the still 1,067 MB more within 14 s (its named targets under 120 MB by file; the rest NOT READ). One run alone is NOT SHOWN to hold 1,600 MB. Room comes only from /dev/shm, by the lead's word (B7200 (2)(e)).
