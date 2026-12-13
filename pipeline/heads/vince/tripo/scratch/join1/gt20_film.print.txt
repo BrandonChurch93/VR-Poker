@@ -1,0 +1,27 @@
+capped: root 2168 MB, /dev/shm 3274 MB, memory 6465 MB free, 11:15:17 PM
+gt20_film.py | the bound 25 s | at the start root free 2167 MB, memory available 6464 MB (no run with either under 1,640 MB), /dev/shm 3273 MB
+######## (0) THE FILE: film public/assets/men/vince-head.film.glb, 9989532 B, sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 (the placed film) | the fold's laugh's shapes pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, 22 shapes named
+   the film as lip_teeth_row lays it: 28273 points (part 0: 16050), 50600 triangles, 68 shapes | the line: 198 points (upper 38, lower 160) | THE BAND: 81 points, 70 triangles wholly in it, 84 sides between two of them
+   faces read 13 of 13 | shape names of the faces that the film does not carry (laid as 0): none
+######## (1) ROW A ON THE PLACED FILM (the band's sides; summed in 8-byte floats)
+   no shape laid (the file's own points) | sides over 90: 0 | the three greatest: 39.8 (triangles 17184, 17193); 36.3 (triangles 16626, 16637); 34.7 (triangles 17361, 17364)
+   the fold's laugh (the spec) | jawOpen 0.3600 | sides over 90: 0 | the three greatest: 48.0 (triangles 17381, 17384); 43.2 (triangles 16626, 16637); 41.4 (triangles 17184, 17193)
+   presets.json faces.rest | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 49.3 (triangles 17184, 17193); 43.7 (triangles 16626, 16637); 39.6 (triangles 17361, 17364)
+   presets.json faces.laugh | jawOpen 0.3000 | sides over 90: 0 | the three greatest: 48.1 (triangles 17381, 17384); 43.0 (triangles 16626, 16637); 41.6 (triangles 17184, 17193)
+   presets.json faces.scowl | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 45.4 (triangles 17184, 17193); 42.2 (triangles 16626, 16637); 41.9 (triangles 17361, 17364)
+   presets.json faces.sideEye | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 45.6 (triangles 17184, 17193); 39.8 (triangles 16626, 16637); 38.3 (triangles 17361, 17364)
+   presets.json more.smile | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 47.8 (triangles 17184, 17193); 45.9 (triangles 16626, 16637); 40.1 (triangles 17381, 17384)
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000 | sides over 90: 0 | the three greatest: 47.4 (triangles 17381, 17384); 42.2 (triangles 16626, 16637); 40.0 (triangles 17184, 17193)
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600 | sides over 90: 0 | the three greatest: 48.0 (triangles 17381, 17384); 43.2 (triangles 16626, 16637); 41.4 (triangles 17184, 17193)
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600 | sides over 90: 0 | the three greatest: 48.0 (triangles 17381, 17384); 43.2 (triangles 16626, 16637); 41.4 (triangles 17184, 17193)
+   the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json) | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 49.3 (triangles 17184, 17193); 43.7 (triangles 16626, 16637); 39.6 (triangles 17361, 17364)
+   Dec 9's draw, rough close_rest (weights.jsonl; its shapes laid on the film) | jawOpen 0.0000 | sides over 90: 0 | the three greatest: 39.8 (triangles 17184, 17193); 36.3 (triangles 16626, 16637); 34.7 (triangles 17361, 17364)
+   Dec 9's draw, rough close_laugh (weights.jsonl; its shapes laid on the film) | jawOpen 0.3600 | sides over 90: 0 | the three greatest: 48.0 (triangles 17381, 17384); 43.2 (triangles 16626, 16637); 41.4 (triangles 17184, 17193)
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl; its shapes laid on the film) | jawOpen 0.3843 | sides over 90: 0 | the three greatest: 53.6 (triangles 17184, 17193); 52.9 (triangles 17241, 17242); 45.5 (triangles 16626, 16637)
+   IN ALL: faces with a side over 90: 0 of 13
+######## THE FORECAST (gt20_words.txt, not reworded):
+   R1 (the file is 9,989,532 B with the placed film's sha256): HELD (above).
+   R2 (13 of 13 faces are read): 13 of 13 : HELD
+   R3 (exit 0 in 0.5 to 20 s; peak under 700 MB; root's free MB unchanged): 0.31 s, 74 MB, root 2167 MB then 2167 MB : FELL (the exit is the guard's line below)
+######## ended in 0.31 s (the bound 25 s) | the tool's peak of memory (ru_maxrss): 74 MB | root free 2167 MB, memory available 6414 MB | the film file's sha256 after: as before | nothing was written but this print
+capped: exit 0
