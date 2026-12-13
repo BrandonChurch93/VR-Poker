@@ -1,0 +1,6 @@
+FORECAST.B7694.5, the men's builder, 7:52 AM MT, Dec 13. Pushed before these are opened. Reading only; no start.
+MISSES of FORECAST.B7694.4, said as read: draw.ts is 2,169 lines, not 150 to 700; G1's rg printed 44 lines (inside 10 to 60); G3 13 lines (inside). The lean (a thing whose where is "man" is not drawn) FELL: draw.ts l.1957 skips only where "away", a thing with no kind, a bought thing and (l.1961) one the table's drawnOnMove says is hidden; no line skips where "man".
+H1. My own papers and lists under out/work/men/b6036 (my working files, uncommitted, inside the repo's folder, so named here): rg -n '58\.0' over PAPER.*, lines.*, sums.* there, and up to 12 lines by sed around each hit; one ls of the folder's names (run with this push, said here).
+H2. Sums on my kept prints under /dev/shm/men_builder-b6106/b7272 (wide.b7691.txt, wide.b7684.txt, wide.b7681.txt, read.b7691.*.txt): no forecast owed; each named in the paper.
+Forecast: 58.0 stands in 2 to 12 lines of my papers as the aim of the hand's way to the pile (lean; if not found, said NOT FOUND and the aim taken as the lead words it, STATED).
+Cost: 0 starts, under 5 s. Processes: ls, rg, sed, awk, sort, uniq, cut, head, date.
