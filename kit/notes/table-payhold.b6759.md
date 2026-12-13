@@ -7055,3 +7055,4 @@ READS NAMED (by file only: git show, git grep, git diff on commits I hold; no st
 - src/scenes/table/handsteps.ts: moveOf, stampMen, waitingForHisAction. src/scenes/table/things.ts: pileUnder, layAt, pathAt, pathEnd.
 - src/scenes/table/money.ts: pileAt, bringStacks, stepHeldStacks, pushToPot, and where a top up's stack is made.
 - my kept prints under kit/notes/ of the plays named (seed 3; the ticks 62,126 and 62,138 if I hold any).
+- One read more, named at 3:45:12 AM MT before it is made: `underYet` is on none of 0743e0b4, 07307998, c3d3f898 in my tree (git grep under src: 0 lines each). origin main reads 9900d199 by ls-remote, a commit I do not hold. I fetch that ONE hash of main (a read; writes nothing) to see whether main holds the lines. His branch is not fetched.
