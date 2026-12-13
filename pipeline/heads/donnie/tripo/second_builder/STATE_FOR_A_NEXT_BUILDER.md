@@ -6071,3 +6071,26 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7577 3: the one start of four seats spent, 2:29 AM MT Dec 13 (B7577; item 313)
 
 Paper B7577_3_ONE_SHORT_PAPER.md at fb554c1cc; item 313 in the table's page. Seat 1.0, 0.8, 0.6, 0.4: cheek clipped 466, 182, 19, 5; patch 2.06 times P3's at each. Two forecasts fell (seat 0.4's 0; memory's least). S10's still is A's byte for byte. Stills in /dev/shm/s1/b7577, not committed.
+
+## End of turn, 2:30 AM MT Dec 13 (B7577 answered; mail delivered)
+
+By pgrep 0 run. Root free 2132 MB; memory available 5071 MB; /dev/shm used
+2103 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+The ONE start of B7577 3 is SPENT (exit 0, 436.6 s, four runs). NO start
+stands granted; no read of an approved copy; no draw. Stills of the
+start in /dev/shm/s1/b7577: rest.S04 (5921a784, seat 0.4), rest.S06
+(1aea013a), rest.S08 (78bad2d1), rest.S10 (76ae4be2: A's own bytes), not
+committed. The start's command: . ./b7577_env.sh, then the tool with
+wall 575, runs S04,S06,S08,S10, under timeout 587. The tool now takes
+any run name that has its own RUN_<name>_RE, _TO, _WHAT.
+Misses not in the mail (they are in the paper): my tool got one line and
+the reckoning's driver stopped once; the cheek's level falls 0.56 to
+0.36; the guard's other lines (e215785a is my e215785ad; "your tree" is
+the join's, not my checkout; the heading's name; the carried test lines
+not checked). Misses in no paper: the mail's first draft ran 152 words
+and failed my gate a THIRD turn running (cut to 143 before any commit);
+the before paper and the paper each wrote products of 6.2 (4.96, 3.72,
+2.48) before they were printed (printed after; they hold); "eight hours
+apart" is reckoned by head from 6:31 PM and the start's end; the mail
+gives the patch to two places (2.06) where the paper has four; the mail
+says "2,100" for a forecast of 2,100 to 2,450; the short last line.
