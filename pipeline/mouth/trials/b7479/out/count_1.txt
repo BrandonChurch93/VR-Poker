@@ -1,0 +1,21 @@
+count_1: a hand count in my two kept prints, 11:12:28 PM
+## /dev/shm/mi/b7419/draw/print_rough.json
+      6 "action": "laugh",
+      6 "actionSince": 4,
+      6 "actionUntil": 104,
+      6 "endTick": 235
+     12 "lineId": "C6.21",
+      6 "speaker": "Vince",
+      6 "startTick": 0,
+      6 "worldTick": 92,
+cells with a sha256 of a still: 4
+## /dev/shm/mi/b7430/draw/print_rough.json
+      6 "action": "laugh",
+      6 "actionSince": 4,
+      6 "actionUntil": 104,
+      6 "endTick": 235
+     12 "lineId": "C6.21",
+      6 "speaker": "Vince",
+      6 "startTick": 0,
+      6 "worldTick": 92,
+cells with a sha256 of a still: 4

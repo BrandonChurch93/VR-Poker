@@ -1,0 +1,170 @@
+lines_b7479.sh; clock 11:11:41 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: pair:src/ui/placer.ts 652 730 pair:src/ui/placer.ts 1296 1312 pair:src/ui/system.ts 1046 1092 pair:script/lines.json 6255 6275
+## pair:src/ui/placer.ts 652 to 730
+652: };
+653: 
+654: /**
+655:  * Where the caption goes. The first choice is just under the speaker's face; from there the nearest
+656:  * free place is taken, a place lower down before one higher up. A caption is always given a place: when
+657:  * the view has no free place of that size at all, the place that covers least is taken (`forced`), a man's
+658:  * face spared before the player's cards, the cards before another caption, and as much of the card inside
+659:  * the view as can be. A line that is spoken is never left unshown.
+660:  */
+661: export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
+662:   placeCaptionCallCount++;
+663:   const { view } = input;
+664:   const t = ui.caption;
+665:   const bounds = viewRect(view);
+666:   const mid: Vec3 = mul(add(input.speaker.min, input.speaker.max), 0.5);
+667:   const away = len(sub(mid, view.eye));
+668:   const distanceM = input.distanceM ?? Math.min(t.farM, Math.max(t.nearM, away * t.depthShare));
+669:   // B690 (2)(e): Image-plane-aligned cards keep circular portraits 1:1 round everywhere in the frame.
+670:   // Vertical foreshortening at (x, y) on an image-plane card is hypot(x, 1) / hypot(x, y, 1), so sizing
+671:   // capM for each candidate (x, y) keeps center cards uninflated while guaranteeing >= textHeightDegrees
+672:   // at every corner without growing post-search.
+673:   // B1659 (3)(a): optional 0.8x type scale, floored at 1.0 deg capital height at the seat.
+674:   const effTextDeg = input.textScale ? Math.max(1.0, c.captions.textHeightDegrees * input.textScale) : c.captions.textHeightDegrees;
+675:   const baseCapM = 2 * distanceM * Math.tan(rad(effTextDeg) / 2);
+676:   const wantRad = rad(effTextDeg) * 1.026;
+677:   const halfWCaps = input.widthCaps * 0.5;
+678:   const halfHCaps = input.heightCaps * 0.5;
+679:   const capAt = (x: number, y: number): number => {
+680:     const zc = distanceM / Math.sqrt(x * x + y * y + 1);
+681:     const px = (x < 0 ? -x : x) * zc;
+682:     const py = (y < 0 ? -y : y) * zc;
+683:     const zc2 = zc * zc;
+684:     // Two fixed-point steps give the exact worst-corner capM for this image-plane-aligned card.
+685:     let cM = baseCapM;
+686:     for (let k = 0; k < 2; k++) {
+687:       const cx = px + halfWCaps * cM;
+688:       const cy = py + halfHCaps * cM;
+689:       const r2 = cx * cx + cy * cy + zc2;
+690:       cM = (wantRad * r2) / Math.sqrt(cx * cx + zc2);
+691:     }
+692:     return cM;
+693:   };
+694:   const capM0 = capAt(0, 0);
+695:   const widthM0 = input.widthCaps * capM0;
+696:   const heightM0 = input.heightCaps * capM0;
+697:   const halfH = heightM0 / 2 / distanceM;
+698:   if (input.bottomMarginDegrees && input.bottomMarginDegrees > 0) {
+699:     const minY0 = -Math.tan(rad(Math.max(1, view.fovYDegrees / 2 - input.bottomMarginDegrees)));
+700:     if (bounds.y0 < minY0) bounds.y0 = minY0;
+701:   }
+702: 
+703:   // Project all obstacles to 2D view rectangles ONCE before the placement grid search.
+704:   const proj = projectInput(input);
+705:   const head = proj.speaker;
+706:   const s = seen(view, mid);
+707:   const inView = head !== null && s[2] > NEAR && overlaps(head, bounds);
+708:   const heldDegrees = input.ignoreHeldMargin ? 0 : c.captions.heldDegrees;
+709:   const heldBounds =
+710:     heldDegrees > 0
+711:       ? viewRect({
+712:           ...view,
+713:           fovXDegrees: Math.max(1, view.fovXDegrees - 2 * heldDegrees),
+714:           fovYDegrees: Math.max(1, view.fovYDegrees - 2 * heldDegrees),
+715:         })
+716:       : bounds;
+717:   if (heldBounds.y0 < bounds.y0) heldBounds.y0 = bounds.y0;
+718: 
+719:   let wantX: number;
+720:   let wantY: number;
+721:   if (inView && head) {
+722:     wantX = (head.x0 + head.x1) / 2;
+723:     wantY = Math.max(head.y0 - Math.tan(rad(t.dropDegrees)) - halfH, heldBounds.y0 + halfH);
+724:   } else {
+725:     // Out of view: when gazing steeply down and the speaker is horizontally within view, place at top edge toward him;
+726:     // otherwise place at the edge of view on his side.
+727:     if (view.q[0] < -0.35 && s[2] > NEAR && Math.abs(s[0] / s[2]) <= bounds.x1) {
+728:       wantX = s[0] / s[2];
+729:     } else {
+730:       const side = s[0] >= 0 ? 1 : -1;
+## pair:src/ui/placer.ts 1296 to 1312
+1296:       }
+1297:     }, 4);
+1298:     if (best) menHandsHit = true;
+1299:   }
+1300:   const forced = !best || menHandsHit;
+1301:   if (!best) {
+1302:     // No free place: the one that covers least. Every place of the same grid is weighed by what the card
+1303:     // would lie over, as a share of the card's own area on the view.
+1304:     const allFaces = proj.speaker ? [...proj.faces, proj.speaker] : proj.faces;
+1305:     const cardsList = proj.cards ? [proj.cards] : [];
+1306:     const margin = BASE_MARGIN;
+1307:     const faceBoxPad = Math.max(margin, 0.08);
+1308:     const over = (r: Rect, area: number, list: Rect[], pad = 0) => {
+1309:       let m = 0;
+1310:       for (let i = 0; i < list.length; i++) {
+1311:         const sArea = shared(r, list[i], pad);
+1312:         if (sArea > m) m = sArea;
+## pair:src/ui/system.ts 1046 to 1092
+1046:   (u as { refusalLine?: string | null }).refusalLine =
+1047:     cache.refusalText !== null && tick < cache.refusalUntilTick ? cache.refusalText : null;
+1048: 
+1049:   // B542 (2) & B550 (3): Dynamic thin-lens reading focus (0.2 s to raised watch/help or looked-at player card, 0.2 s back).
+1050:   const focusTarget = readingFocusTarget(world, Boolean(cache.focusRamp.heldEngaged));
+1051:   (u as { focus?: FocusRamp }).focus = stepReadingFocus(
+1052:     cache.focusRamp,
+1053:     focusTarget.depthM,
+1054:     ctx.clock.tickHz,
+1055:     focusTarget.heldEngaged,
+1056:     focusTarget.maxInvDelta,
+1057:   );
+1058: 
+1059:   // Captions: every spoken line being said shows the part of its words that is due now.
+1060:   const before = u.captions;
+1061:   const now: Caption[] = [];
+1062:   let placedCaptionThisTick = false;
+1063:   if (u.captionsOn && world.talk.speaking.length) {
+1064:     const cache = uiCacheOf(world);
+1065:     const slideTargets = cache.slideTargets;
+1066:     // Resolve active caption parts first (cheap cached lookup; avoids calling `manPose` when captions are steady).
+1067:     const active: { caption: Caption; maxW: number; maxH: number; partIdx: number; effEndTick: number }[] = [];
+1068:     for (const line of world.talk.speaking) {
+1069:       if (line.what !== "line" || (line.cutTick !== null && tick >= line.cutTick)) continue;
+1070:       const info = getLineInfo(line.lineId, line.startTick, line.endTick, c);
+1071:       if (!info) continue;
+1072:       const partIdx = info.parts.findIndex((p) => tick >= p.startTick && tick < p.endTick);
+1073:       if (partIdx < 0) continue;
+1074:       const part = info.parts[partIdx];
+1075:       const text = info.texts[partIdx];
+1076:       const old = before.find((b) => b.lineId === line.lineId);
+1077:       const place = old?.place ?? null;
+1078:       const effEndTick = line.cutTick !== null ? Math.min(line.cutTick, line.endTick) : line.endTick;
+1079:       active.push({
+1080:         caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
+1081:         maxW: info.maxW,
+1082:         maxH: info.maxH,
+1083:         partIdx,
+1084:         effEndTick,
+1085:       });
+1086:     }
+1087:     if (active.length > 0) {
+1088:       const eyes = eyesViewInto(inputs.head, c);
+1089:       let anyNeedsPlace = false;
+1090:       for (const a of active) {
+1091:         if (!a.caption.place || !stillInView(eyes, a.caption.place)) {
+1092:           anyNeedsPlace = true;
+## pair:script/lines.json 6255 to 6275
+6255:   "sound_mid": [],
+6256:   "v4": "[slow, dignified, an appraisal] That is now a three-dollar whiskey with a free peanut."
+6257:  },
+6258:  {
+6259:   "id": "C6.21",
+6260:   "part": "C",
+6261:   "block": "C6",
+6262:   "block_title": "Peanuts",
+6263:   "when": "It lands in Sal's glass",
+6264:   "speaker": "Vince",
+6265:   "kind": "line",
+6266:   "text": "Heh.",
+6267:   "spoken": "Heh.",
+6268:   "detail": "the first time only. Vince never laughs. This is the one time.",
+6269:   "trailer": true,
+6270:   "optional": false,
+6271:   "to": "the table",
+6272:   "how": "a real laugh, caught off guard, three beats",
+6273:   "lands": "a beat",
+6274:   "gap_seconds": 0.75,
+6275:   "tone_shared": false,
+lines asked on the pair in this call: 164

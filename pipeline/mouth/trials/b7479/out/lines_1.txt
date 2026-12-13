@@ -1,0 +1,141 @@
+lines_b7479.sh; clock 11:11:24 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: /dev/shm/mi/b7430/draw/print_rough.json 150 182 pair:src/capture/api.ts 39 50 pair:src/ui/system.ts 1700 1760 pair:src/ui/placer.ts 1432 1462
+## /dev/shm/mi/b7430/draw/print_rough.json 150 to 182
+150:     "cheekSquintRight": 0.4977,
+151:     "noseSneerLeft": 0.11,
+152:     "noseSneerRight": 0.11
+153:    },
+154:    "at": {
+155:     "infoPreset": "night.first",
+156:     "worldPreset": "night.first",
+157:     "tier": "rough",
+158:     "sceneTier": "rough",
+159:     "assets": "rough",
+160:     "worldTick": 92,
+161:     "action": "laugh",
+162:     "variant": 1,
+163:     "actionSince": 4,
+164:     "actionUntil": 104,
+165:     "lineId": "C6.21",
+166:     "lastLineId": "C6.21",
+167:     "speaking": [
+168:      {
+169:       "lineId": "C6.21",
+170:       "speaker": "Vince",
+171:       "startTick": 0,
+172:       "endTick": 235
+173:      }
+174:     ]
+175:    }
+176:   },
+177:   {
+178:    "key": "2 half A, heads and eyeballs cast",
+179:    "frame": 46,
+180:    "what": "the seat's own eye (0, 1.20, 0.90), 70 degrees",
+181:    "eye": [
+182:     0,
+## pair:src/capture/api.ts 39 to 50
+39: const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+40:   camera.updateMatrixWorld(true);
+41:   const q = camera.quaternion;
+42:   const fovYDegrees = camera.fov;
+43:   const fovXDegrees = THREE.MathUtils.radToDeg(2 * Math.atan(Math.tan(THREE.MathUtils.degToRad(fovYDegrees) / 2) * camera.aspect));
+44:   return {
+45:     eye: [camera.position.x, camera.position.y, camera.position.z],
+46:     q: [q.x, q.y, q.z, q.w],
+47:     fovYDegrees,
+48:     fovXDegrees,
+49:   };
+50: };
+## pair:src/ui/system.ts 1700 to 1760
+1700:   }
+1701: };
+1702: 
+1703: /**
+1704:  * B2099 (2): Re-places the world's active captions against a non-eyes drawn camera view
+1705:  * (e.g. room.v1 for film capture) without mutating `world.ui.captions`.
+1706:  * When `view` is null (the player's eyes / live play), returns `world.ui.captions` untouched.
+1707:  */
+1708: export const captionsForView = (
+1709:   world: Readonly<World>,
+1710:   view: SeatView | null,
+1711:   c: ShowcaseConfig,
+1712: ): Caption[] => {
+1713:   const existing = world.ui.captions;
+1714:   if (!view || !world.ui.captionsOn || existing.length === 0 || !world.men) return existing;
+1715:   const cache = uiCacheOf(world);
+1716:   const { faces, obstacles } = menFacesAndObstacles(world, c, undefined, cache);
+1717:   const cards = playerCardsBox(world);
+1718:   const { cardsHandObstacles, reachObstacles, restObstacles } = trialEPlayerObstacles(world, c);
+1719:   const taken: Box[] = [];
+1720:   const out: Caption[] = [];
+1721:   for (const cap of existing) {
+1722:     const sz = captionSize(cap.text.split("\n"), c);
+1723:     const placed = placeCaption(
+1724:       {
+1725:         view,
+1726:         speaker: faces[MEN.indexOf(cap.speaker)],
+1727:         faces,
+1728:         cardsHandObstacles,
+1729:         reachObstacles: restObstacles.length > 0 ? [...reachObstacles, ...restObstacles] : reachObstacles,
+1730:         obstacles,
+1731:         tableObstacles: [],
+1732:         softObstacles: [],
+1733:         cards,
+1734:         taken: taken.length > 0 ? taken : undefined,
+1735:         textScale: TRIAL_E_TEXT_SCALE,
+1736:         widthCaps: sz.widthCaps,
+1737:         heightCaps: sz.heightCaps,
+1738:       },
+1739:       c,
+1740:     );
+1741:     taken.push(boxOfPlacement(placed));
+1742:     out.push({ ...cap, place: { ...placed, sinceTick: cap.place?.sinceTick ?? world.tick } });
+1743:   }
+1744:   return out;
+1745: };
+1746: 
+1747: // The drawing, in a browser only: the file with three.js in it is loaded by build and by nothing else.
+1748: let words: { draw(world: Readonly<World>, frame: FrameInfo): void; ready: Promise<void> } | null = null;
+1749: const build = async (stage: Stage, ctx: Ctx): Promise<void> => {
+1750:   const { buildWords } = await import("./words3d");
+1751:   words = buildWords(stage, ctx);
+1752:   await words.ready;
+1753: };
+1754: const draw = (world: Readonly<World>, frame: FrameInfo): void => {
+1755:   if (words) words.draw(world, frame);
+1756: };
+1757: 
+1758: export const system: System = { name: "ui", slot: "ui", init, step, build, draw };
+## pair:src/ui/placer.ts 1432 to 1462
+1432:   };
+1433: };
+1434: 
+1435: /**
+1436:  * The view a caption is placed for at the seat: THE VIEW THAT IS DRAWN (Decision B29). Its upright angle is
+1437:  * eyesFovDegrees (src/capture/views.ts, the one place: formats.seatFovDegrees, 70) and its width follows from
+1438:  * the shape of the preview frame (102.4 degrees at 16:9), exactly as the capture's camera is set.
+1439:  */
+1440: export const seatView = (eye: Vec3, q: Quat, c: ShowcaseConfig = config): SeatView => {
+1441:   const aspect = c.formats.preview.width / c.formats.preview.height;
+1442:   const fovY = eyesFovDegrees(c, aspect);
+1443:   const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
+1444:   return { eye, q, fovXDegrees: fovX, fovYDegrees: fovY };
+1445: };
+1446: const _defaultRoomQ: Quat = (() => {
+1447:   const v1 = gameViews["room.v1"];
+1448:   const facing = unit(sub(v1.from, v1.aim));
+1449:   const right = unit(cross([0, 1, 0], facing));
+1450:   return quatOfAxes(right, cross(facing, right), facing);
+1451: })();
+1452: const _scratchEyesView: SeatView = { eye: [0, 0, 0], q: _defaultRoomQ, fovXDegrees: 0, fovYDegrees: 0 };
+1453: 
+1454: /**
+1455:  * Allocation-free `eyesView` writing into a reusable `SeatView` (default: module scratch).
+1456:  * Callers that only inspect the view synchronously within the same tick avoid per-tick object/array churn.
+1457:  */
+1458: export const eyesViewInto = (head: { p: Vec3; q: Quat }, c: ShowcaseConfig = config, out: SeatView = _scratchEyesView): SeatView => {
+1459:   const aspect = c.formats.preview.width / c.formats.preview.height;
+1460:   const fovY = eyesFovDegrees(c, aspect);
+1461:   const fovX = (2 * Math.atan(Math.tan(rad(fovY) / 2) * aspect) * 180) / Math.PI;
+1462:   const turned = head.q[0] !== 0 || head.q[1] !== 0 || head.q[2] !== 0;
+lines asked on the pair in this call: 104
