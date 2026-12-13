@@ -1,0 +1,92 @@
+{
+ "what": "B7328 3 (a): the head's place, turn and size in still A fitted so that its changed texels fall on the px that differ between C and A; a MODEL",
+ "log": [
+  {
+   "stage": "coarse",
+   "score": 0.986,
+   "q": [
+    0.7747,
+    1.2858,
+    -0.0114,
+    0.0,
+    0.0,
+    0.0,
+    1.0
+   ]
+  },
+  {
+   "stage": "sigma 6.0",
+   "score": 0.9929,
+   "evals": 268,
+   "q": [
+    0.77605,
+    1.28617,
+    -0.0126,
+    0.05593,
+    0.00553,
+    0.03446,
+    0.96876
+   ]
+  },
+  {
+   "stage": "sigma 3.0",
+   "score": 0.9813,
+   "evals": 156,
+   "q": [
+    0.77566,
+    1.28692,
+    -0.01277,
+    0.05803,
+    0.00524,
+    0.04195,
+    0.96909
+   ]
+  },
+  {
+   "stage": "sigma 1.5",
+   "score": 0.9715,
+   "evals": 145,
+   "q": [
+    0.77653,
+    1.28734,
+    -0.01303,
+    0.05805,
+    -0.00976,
+    0.03873,
+    0.97607
+   ]
+  },
+  {
+   "stage": "sigma 0.8",
+   "score": 0.9642,
+   "evals": 163,
+   "q": [
+    0.77658,
+    1.28743,
+    -0.01285,
+    0.05937,
+    -0.01115,
+    0.03853,
+    0.9756
+   ]
+  }
+ ],
+ "q": [
+  0.7765796685227389,
+  1.2874333208676405,
+  -0.01285248397094901,
+  0.05936518852483287,
+  -0.011145308460699416,
+  0.0385285154592105,
+  0.9755967893901247
+ ],
+ "check": {
+  "measuredDifferingPx": 3544,
+  "ofThemNamedByTheFit": 3005,
+  "namedByTheFitPx": 3241,
+  "ofThemDiffering": 3005,
+  "measuredBy4OrMore": 2237,
+  "ofThemNamed": 2130,
+  "correlationUnblurred": 0.9379
+ }
+}

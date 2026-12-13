@@ -1,0 +1,494 @@
+{
+ "fitCheck": {
+  "measuredDifferingPx": 3544,
+  "ofThemNamedByTheFit": 3005,
+  "namedByTheFitPx": 3241,
+  "ofThemDiffering": 3005,
+  "measuredBy4OrMore": 2237,
+  "ofThemNamed": 2130,
+  "correlationUnblurred": 0.9379
+ },
+ "a": {
+  "all": {
+   "deepRedInA": 2144,
+   "onTheHeadsSkinByTheFit": 2011,
+   "notOnTheHeadsSkinByTheFit": 133,
+   "where": {
+    "px": 2011,
+    "texelColumns": [
+     958,
+     1878
+    ],
+    "texelRows": [
+     341,
+     1234
+    ],
+    "headX_mm": [
+     18,
+     107
+    ],
+    "headY_mm": [
+     -120,
+     -6
+    ],
+    "headZ_mm": [
+     -127,
+     35
+    ],
+    "meanHead_mm": [
+     92,
+     -68,
+     -60
+    ],
+    "meanNormalXZ": [
+     0.91,
+     0.17
+    ],
+    "meanOwnTexel": [
+     209.7,
+     136.6,
+     130.8
+    ],
+    "redOverGreenTimesTheForeheads": 1.067,
+    "meanStillA": [
+     160.9,
+     87.2,
+     61.0
+    ]
+   }
+  },
+  "reached": {
+   "px": 891,
+   "where": {
+    "px": 840,
+    "texelColumns": [
+     1003,
+     1869
+    ],
+    "texelRows": [
+     632,
+     1187
+    ],
+    "headX_mm": [
+     27,
+     105
+    ],
+    "headY_mm": [
+     -75,
+     -10
+    ],
+    "headZ_mm": [
+     -104,
+     29
+    ],
+    "meanHead_mm": [
+     94,
+     -52,
+     -43
+    ],
+    "meanNormalXZ": [
+     0.92,
+     0.29
+    ],
+    "meanOwnTexel": [
+     211.3,
+     131.1,
+     127.4
+    ],
+    "redOverGreenTimesTheForeheads": 1.187,
+    "meanStillA": [
+     168.8,
+     87.2,
+     62.4
+    ]
+   }
+  },
+  "notReached": {
+   "px": 1253,
+   "onSkin": 1171,
+   "onSkinWhereTheScratchTexelChanged": 46,
+   "where": {
+    "px": 1171,
+    "texelColumns": [
+     958,
+     1878
+    ],
+    "texelRows": [
+     341,
+     1234
+    ],
+    "headX_mm": [
+     18,
+     107
+    ],
+    "headY_mm": [
+     -120,
+     -6
+    ],
+    "headZ_mm": [
+     -127,
+     35
+    ],
+    "meanHead_mm": [
+     90,
+     -79,
+     -71
+    ],
+    "meanNormalXZ": [
+     0.91,
+     0.09
+    ],
+    "meanOwnTexel": [
+     208.6,
+     140.5,
+     133.3
+    ],
+    "redOverGreenTimesTheForeheads": 0.993,
+    "meanStillA": [
+     155.2,
+     87.3,
+     60.0
+    ]
+   },
+   "pieces": 18,
+   "sizes": [
+    1089,
+    43,
+    41,
+    20,
+    12,
+    9,
+    9,
+    8,
+    7,
+    3,
+    3,
+    2
+   ],
+   "piecesOf20OrMore": 4,
+   "pxInPiecesOf20OrMore": 1193,
+   "largest": [
+    {
+     "px": 1089,
+     "stillColumns": [
+      1009,
+      1040
+     ],
+     "stillRows": [
+      531,
+      590
+     ],
+     "where": {
+      "px": 1009,
+      "texelColumns": [
+       1397,
+       1878
+      ],
+      "texelRows": [
+       341,
+       1234
+      ],
+      "headX_mm": [
+       88,
+       107
+      ],
+      "headY_mm": [
+       -118,
+       -24
+      ],
+      "headZ_mm": [
+       -122,
+       -48
+      ],
+      "meanHead_mm": [
+       98,
+       -81,
+       -84
+      ],
+      "meanNormalXZ": [
+       0.96,
+       0.02
+      ],
+      "meanOwnTexel": [
+       214.2,
+       146.0,
+       137.9
+      ],
+      "redOverGreenTimesTheForeheads": 0.973,
+      "meanStillA": [
+       156.4,
+       89.9,
+       61.4
+      ]
+     }
+    },
+    {
+     "px": 43,
+     "stillColumns": [
+      940,
+      962
+     ],
+     "stillRows": [
+      571,
+      579
+     ],
+     "where": {
+      "px": 43,
+      "texelColumns": [
+       965,
+       1371
+      ],
+      "texelRows": [
+       482,
+       1072
+      ],
+      "headX_mm": [
+       19,
+       48
+      ],
+      "headY_mm": [
+       -98,
+       -86
+      ],
+      "headZ_mm": [
+       9,
+       31
+      ],
+      "meanHead_mm": [
+       34,
+       -89,
+       21
+      ],
+      "meanNormalXZ": [
+       0.33,
+       0.66
+      ],
+      "meanOwnTexel": [
+       193.4,
+       114.2,
+       112.6
+      ],
+      "redOverGreenTimesTheForeheads": 1.312,
+      "meanStillA": [
+       162.2,
+       74.4,
+       54.5
+      ]
+     }
+    },
+    {
+     "px": 41,
+     "stillColumns": [
+      940,
+      947
+     ],
+     "stillRows": [
+      547,
+      553
+     ],
+     "where": {
+      "px": 41,
+      "texelColumns": [
+       958,
+       1851
+      ],
+      "texelRows": [
+       478,
+       915
+      ],
+      "headX_mm": [
+       18,
+       28
+      ],
+      "headY_mm": [
+       -58,
+       -49
+      ],
+      "headZ_mm": [
+       24,
+       35
+      ],
+      "meanHead_mm": [
+       25,
+       -53,
+       30
+      ],
+      "meanNormalXZ": [
+       0.71,
+       0.35
+      ],
+      "meanOwnTexel": [
+       217.2,
+       132.4,
+       128.4
+      ],
+      "redOverGreenTimesTheForeheads": 1.246,
+      "meanStillA": [
+       150.8,
+       72.5,
+       50.6
+      ]
+     }
+    },
+    {
+     "px": 20,
+     "stillColumns": [
+      940,
+      945
+     ],
+     "stillRows": [
+      557,
+      561
+     ],
+     "where": {
+      "px": 20,
+      "texelColumns": [
+       970,
+       1005
+      ],
+      "texelRows": [
+       685,
+       720
+      ],
+      "headX_mm": [
+       21,
+       29
+      ],
+      "headY_mm": [
+       -71,
+       -65
+      ],
+      "headZ_mm": [
+       27,
+       33
+      ],
+      "meanHead_mm": [
+       25,
+       -68,
+       31
+      ],
+      "meanNormalXZ": [
+       0.52,
+       0.68
+      ],
+      "meanOwnTexel": [
+       87.1,
+       49.2,
+       54.7
+      ],
+      "redOverGreenTimesTheForeheads": 1.289,
+      "meanStillA": [
+       116.7,
+       48.4,
+       40.5
+      ]
+     }
+    }
+   ]
+  }
+ },
+ "b": {
+  "reached": 891,
+  "leftDeepRed": 147,
+  "stayDeepRed": 744,
+  "gRiseOnTheReachedMean": 3.96,
+  "gRiseOnThoseThatLeft": 7.66,
+  "gRiseOnThoseThatStay": 3.23,
+  "levelsOfGTheStayersStillWant": {
+   "mean": 9.0,
+   "median": 8.0,
+   "least": 1.0,
+   "greatest": 23.0,
+   "under4": 113,
+   "4to8": 227,
+   "8to16": 298,
+   "16orMore": 106
+  },
+  "levelsOfGAllOfAsDeepRedWant": {
+   "mean": 7.9,
+   "median": 6.0,
+   "greatest": 31.0
+  }
+ },
+ "c": {
+  "k": 0.901,
+  "pxKWasMeasuredOn": 1851,
+  "checkOfTheModelOnRunC": {
+   "countByTheModelWithCsOwnTexelFactors": 2054,
+   "measuredInC": 1997
+  },
+  "forecast": [
+   {
+    "F": 1.0,
+    "deepRedLeftInTheFirstBox": 2143,
+    "redOverGreenTimesTheForeheadsThere": 1.067,
+    "meanTexelGThere": 136.6
+   },
+   {
+    "F": 1.12,
+    "deepRedLeftInTheFirstBox": 1415,
+    "redOverGreenTimesTheForeheadsThere": 0.953,
+    "meanTexelGThere": 143.9
+   },
+   {
+    "F": 1.19,
+    "deepRedLeftInTheFirstBox": 900,
+    "redOverGreenTimesTheForeheadsThere": 0.897,
+    "meanTexelGThere": 147.9
+   },
+   {
+    "F": 1.3,
+    "deepRedLeftInTheFirstBox": 679,
+    "redOverGreenTimesTheForeheadsThere": 0.821,
+    "meanTexelGThere": 154.0
+   },
+   {
+    "F": 1.4,
+    "deepRedLeftInTheFirstBox": 532,
+    "redOverGreenTimesTheForeheadsThere": 0.762,
+    "meanTexelGThere": 159.2
+   },
+   {
+    "F": 1.5,
+    "deepRedLeftInTheFirstBox": 398,
+    "redOverGreenTimesTheForeheadsThere": 0.711,
+    "meanTexelGThere": 164.3
+   },
+   {
+    "F": 1.75,
+    "deepRedLeftInTheFirstBox": 193,
+    "redOverGreenTimesTheForeheadsThere": 0.61,
+    "meanTexelGThere": 176.1
+   },
+   {
+    "F": 2.0,
+    "deepRedLeftInTheFirstBox": 144,
+    "redOverGreenTimesTheForeheadsThere": 0.533,
+    "meanTexelGThere": 187.0
+   },
+   {
+    "F": 2.5,
+    "deepRedLeftInTheFirstBox": 132,
+    "redOverGreenTimesTheForeheadsThere": 0.427,
+    "meanTexelGThere": 206.6
+   },
+   {
+    "F": 3.0,
+    "deepRedLeftInTheFirstBox": 132,
+    "redOverGreenTimesTheForeheadsThere": 0.356,
+    "meanTexelGThere": 224.0
+   }
+  ],
+  "foreheadTexel": [
+   220.0,
+   148.4,
+   140.1
+  ],
+  "approvedCopy": {
+   "cheeksRedOverGreenTimesTheForeheads": [
+    1.128,
+    1.112
+   ]
+  }
+ }
+}

@@ -8126,6 +8126,90 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing mended, named, offered or laid. No head file of
   record, src line, test or limit is changed. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+288. Added 6:49 PM MT Dec 12: B7328 3 (a) to (c): the deep red at rest reads on the side of his left cheek and jaw, on texels no redder than the forehead; of C's 891 px 147 left; a forecast by factor F. A fitted MODEL with its check.
+  Nothing mended, named, offered or laid. Nothing MET.
+  Item 288 (B7328 3 (a) to (c), B7330): WHERE THE DEEP RED
+  READS IN THE COLOUR PICTURE; what C's 891 px did; a
+  FORECAST. By file and from the stills held; no start.
+  MISSES AND LIMITS, first:
+  L1. The rule and the forecast of this read were NOT
+  pushed before it: my own rule, missed for the clock. The
+  tools were parsed once (py_compile) and run once each.
+  L2. Where a px reads is a MODEL: the head's place, turn
+  and size in still A are FITTED (7 numbers), not read
+  from the page. Its own check, MEASURED: of the 3,544 px
+  whose G differs between C and A the fit names 3,005; of
+  the 3,241 px it names, 3,005 differ; of 2,237 that differ
+  by 4 or more it names 2,130; correlation 0.938. The fit
+  ends at place 0.777, 1.287, -0.013, size 0.976.
+  L3. (c) is a FORECAST by arithmetic on still A, no draw.
+  Its check on run C: the model leaves 2,054 deep red px
+  where C has 1,997 (it takes 90 away, C took 147).
+  L4. NOT READ: the view of the approved copy and whether
+  the side of his jaw shows in it; the wider box.
+  (a) WHERE A's 2,144 px READ (first box), by the fit:
+  2,011 on the head's skin, 133 not on it (hair or beside
+  it). On the skin they lie on the SIDE of his left cheek
+  and jaw: x 18 to 107 mm (mean 92), y -120 to -6 (mean
+  -68), z -127 to 35 (mean -60); the normal points to his
+  left (x 0.91, z 0.17). Picture's columns 958 to 1,878,
+  rows 341 to 1,234. Their own texels' mean is 209.7,
+  136.6, 130.8: red over green 1.067 times the forehead's
+  (the approved copy's cheeks: 1.128, 1.112).
+  THE 1,253 MY PART DID NOT REACH: 18 pieces; 1,089 px,
+  43, 41, 20, and 14 pieces of 12 px or fewer. Four pieces
+  of 20 or more hold 1,193 px. 1,171 lie on the skin; on
+  46 of them a scratch texel did change (too little to
+  show). THE LARGE PIECE (1,089 px; still's columns 1,009
+  to 1,040, rows 531 to 590; it stands against the box's
+  right edge, column 1,040): x 88 to 107 mm, y -118 to -24, z -122 to
+  -48 (mean 98, -81, -84), normal x 0.96, z 0.02: the side
+  of the jaw toward the ear, behind my boxes (my weight
+  ended at normal's z 0 and at x 105, y -75). Its texels'
+  mean is 214.2, 146.0, 137.9: red over green 0.973 times
+  the forehead's: NO REDDER THAN HIS FOREHEAD. In still A
+  it stands at 156.4, 89.9, 61.4.
+  (b) OF THE 891 MY PART REACHED (B7330 1: G up 3.96 in the
+  mean is MY OWN measure, item 287): 147 left deep red (G
+  up 7.7 on them); 744 stay (G up 3.2). The 744 still want
+  9.0 levels of G in the mean (median 8.0, least 1,
+  greatest 23) to leave the rule (G to 100.0, or R - G
+  under 60): 113 want under 4; 227 want 4 to 8; 298 want 8
+  to 16; 106 want 16 or more. All of A's 2,144 wanted 7.9
+  in the mean (median 6.0, greatest 31).
+  (c) FORECAST (marked): ONE factor F on green and blue in
+  linear light, red kept, on every texel under the first
+  box; the still's G follows as F to the power 0.901
+  (measured on 1,851 px of C). Deep red left in the first
+  box / the red over green there against the forehead's:
+  F 1.12: 1,415 / 0.95.   F 1.19: 900 / 0.90.
+  F 1.30:   679 / 0.82.   F 1.40: 532 / 0.76.
+  F 1.50:   398 / 0.71.   F 1.75: 193 / 0.61.
+  F 2.00:   144 / 0.53.   F 2.5 and more: 132 (the floor:
+  px not on the skin).
+  So under 1,000 wants F 1.19; under 500, F 1.5; under 200,
+  F 1.75. WOULD IT SHOW: the approved copy's cheeks stand
+  at 1.12 times the forehead's red over green; these
+  texels stand at 1.07 now and would stand at 0.90 (F
+  1.19) or 0.71 (F 1.5): GREENER than his forehead, the
+  other way from the approved face. By this arithmetic a
+  change that size shows wherever that skin is seen lit;
+  it faces sideways, so in a view from his front it lies
+  at the face's outline (the view is NOT READ, L4).
+  WHAT IT SAYS: the deep red at rest is not in the colour
+  picture. Most of it lies on skin as pale as the forehead
+  (0.97), turned away to his left and toward the ear, in
+  shade. A change of the picture large enough to clear it
+  would be a colour fault of its own.
+  B7330 2: run B was made as B7291 (1) named it: the
+  felt's strength at 0, set at run time; the page's answer
+  for /src/world/lights.ts had the one text "feltStrength:
+  0.14" (found once) replaced by "feltStrength: 0" on its
+  way to the browser; no line of the file changed (record
+  b7308_three_runs_at_rest.record.json).
+  Nothing mended, named, offered or laid. No head file of
+  record, src line, test or limit is changed. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

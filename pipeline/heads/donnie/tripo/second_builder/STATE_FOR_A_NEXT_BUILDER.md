@@ -4734,3 +4734,16 @@ pgrep count 0; root free 2199 MB; memory available 5156 MB; /dev/shm used 2024 M
 Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
 Mail by 7:10 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7330 (lead, 6:45 PM MT, Dec 12), verbatim
+
+"B7330, the lead to Donnie's head, 6:45 PM MT, Dec 12. A correction to B7328 of 6:43 PM; no new RULING and no start.
+1. In point 3 (b) the words with G up 4.0 are from the lead's memory and from no paper in hand. Read (b) as: of the 891 px your part reached, how many left deep red under your change as your own paper has it, and by how much the others still miss the limit.
+2. Point 2 reads your second run as the lead's 6:05 PM ruling named it: the felt's strength at 0, set at run time. If your second run was made another way, say how; point 2 then waits for the lead's next word.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 7:10 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7328 3 (a) to (c), B7330: where the deep red reads in the colour picture; a FORECAST, 6:49 PM MT Dec 12 (B7328; item 288)
+
+Item 288: by a FITTED throw of the film head onto still A (check: 3,005 of 3,544 differing px named, correlation 0.938), A's 2,144 deep red px read on the side of his left cheek and jaw (mean x 92, y -68, z -60 mm; normal to his left), 2,011 on skin; own texels 1.067 times the forehead's red over green. Not reached 1,253 px in 18 pieces, one of 1,089 px toward the ear, texels 0.973 times the forehead's. Of the 891 reached 147 left; 744 want 9.0 levels of G more. Forecast, one factor F on G and B under the box: 1.19 leaves 900, 1.5 leaves 398, 1.75 leaves 193, floor 132; the skin there would stand at 0.90, 0.71, 0.61 times the forehead's red over green against the approved 1.12. Tools seat_px_to_colour_picture_by_fit.tool.py (d7e2071b), b7328_reads.driver.py (18f70af2); fit under /dev/shm/s1/b7328.
