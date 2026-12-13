@@ -1,0 +1,1 @@
+STOPPED: the clone's store does not hold the branch's tip 7e9c6734a0e61c0d75bd0e0f5a0a272df54e9728; no fetch is made
