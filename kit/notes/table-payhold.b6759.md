@@ -8390,3 +8390,7 @@ THE FINDING:
  4. So, as worded, l.91 can be met with no pair crossing at one level only by a rule that leaves the places as today and sets the ORDER the fifteen come to lie in (the counts they are sent on); by sum such orders exist and are few. NOT CAST: whether the engine's own laying gives those levels in such an order; whether the ways allow that order; any heap but these 15; his stack or the keys in the ring.
  5. What l.91 does not read: whether any two stacks cross. On 07307998's rule, which meets it, the sum counts 13 pairs for these 15.
 A sum calls no bar MET. The words of l.91 stay. Nothing named, offered or laid.
+
+## 45.237 (12:08:03 PM MT, Dec 13) SLIP SAID: three line numbers of 45.236 set right, read again from the file
+In 45.236: "l.82, to.forEach" is l.85; "potPlace(at0).at (l.89, l.91)" is l.90 and l.91; the header's words "each piece goes to the first place of the heap, from its own on, that is that clear of the two cards and that no piece before it took" are at l.23 to l.24, not l.59 to l.61. The loop that sets the place is l.83 to l.88 as written (next and own at l.83, l.84; at0 at l.86; the while at l.87; next at l.88); push is l.49 to l.56; the bar l.91; the second bar l.94. The finding does not change.
+Nothing named, offered or laid. No bar MET.
