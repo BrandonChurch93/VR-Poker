@@ -1,0 +1,4 @@
+# FORECAST.B7725.7 (men_builder, 10:23 AM MT, Dec 13) — a sixth widening said before it is read; no start
+
+Named now: src/scenes/table/money.ts l.96 to 150 (cut at 240 letters), for (iv); rg -n of bringStacks under src/scenes/table and src/game with the line; git diff --name-only 0743e0b4 de06a74e (names only, git plumbing, no fetch), to say which files I read stand as the joined base has them.
+Forecast: M1 the top up's stacks are numbered in money.ts from the stacks his payment took out in the same tick, so n starts at 1 for Vince (1 payment's stack) and at 4 for Donnie (4), and the 19 and 16 leave 5 to 77 and 17 to 77 ticks after their making; the first table's 1 to 73 and 1 to 61 hold only for a top up with no payment's stack before it. M2 none of the table's files I read (cards.ts, index.ts, onmove.ts, money.ts) differs between 0743e0b4 and de06a74e; src/scenes/men/reach.ts does. Under 10 s, 0 MB.
