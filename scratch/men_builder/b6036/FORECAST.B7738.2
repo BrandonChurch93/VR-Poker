@@ -1,0 +1,22 @@
+FORECAST.B7738.2, the men's builder, 10:50 AM MT, Dec 13. Pushed before the reads it names. Reading only; no start of the game, a test, a build, the pack or Blender; nothing typed under src, config, tests, public or pipeline; nothing written but this branch's paper.
+Of FORECAST.B7738.1: R0 STOOD for PAPER.B7732.2.md (the rough body is public/assets/men/donnie-body.rough.glb; the plan pipeline/blender/donnie/rough_pack.json; the pack pipeline/blender/rough_pack.mjs). R0 FELL for FORECAST.B7732.1: no such file under out/work/men/b6036 (rg said so; 0 lines read). R1 FELL: the rough body is not in the three folders I listed; no file of 1,644,264 bytes was printed there.
+Gates before the python3 reads: root 1,714 MB free (gate 1,640), memory 6,815 MB (gate 6,300), pgrep 0. One process at a time.
+
+READS, each by name:
+A1. python3, IN PLACE, on public/assets/men/donnie-body.rough.glb (granted by B7738 4: nothing written, no copy). Prints, cut at 260 chars: MAT (each material: name, base colour, roughness, extension names); NODE (each mesh node: name, mesh, skin, extras); PRIM (each primitive: mesh, material, attribute names, corners, triangles); COL (each primitive, each distinct COLOR_0 as stored to 3 places: corners, triangles wholly of it, the four joints that carry most of its corners by name, its box in metres, and by sum the mask of lights.ts l.879 and of l.1634 on that colour as stored and at the two rough blues the light named, 1.02 and 1.30, if the file shows where that factor goes); JNT (the joint names used in COL lines). One or two runs more of the same kind if a print is cut or a formula is typed wrong: named in the paper.
+A2. pipeline/blender/donnie/rough_pack.json whole; pipeline/blender/rough_pack.mjs whole (sed, 480 lines at most); pipeline/look/bench/rough_bodies/donnie/rough_pack.record.json whole. For the names of the ten parts, their corner counts and how an unpainted part's colour is stored.
+A3. src/world/lights.ts l.860 to 885 and l.1600 to 1652 again, for the two masks as typed and which colour each reads. Another's file: read, not touched.
+B1. src/scenes/donnie/built/wear.ts whole, load.ts whole, src/scenes/donnie/parts.ts whole; rg -n in src/scenes/donnie/built/man.ts for: satin|cuff|lapel|sleeve|rib|collar (head 40).
+B2. rg -l -i 'lapel|cuff' in pipeline/look, tests, src/world, src/scenes/donnie (file names), then rg -n -i of the same words in the files it names, head 60, cut 260: for the light's three boxes by file, if a file holds them.
+C1. tests/scene.donnie.body.test.ts whole; tests/world.body.skin.test.ts whole.
+C2. rg -l over every file under tests for: donnie-body\.rough|rough\.glb|rough_pack|bodyRough|\.rough\. ; then in the files it names rg -n for: images|samplers|textures|materials|sheen|KHR_|extensionsUsed (cut 260, head 150). And over EVERY file under tests rg -n for: images|samplers (cut 260, head 150) and for: materials\)?\.(length|size)|materials.*toHaveLength|toHaveLength.*material (head 80).
+C3. rg -l for 7244158f and for 1644264 under tests, src, config, pipeline/look (the holders by name; lines with rg -n, cut 200, head 40).
+D1. node_modules/three/src/renderers/shaders/ShaderChunk/lights_physical_fragment.glsl.js l.105 to 130 again, for the line P3W would stand on.
+
+FORECAST (each to be said STOOD or FELL):
+S1. A1 prints 0 images and one primitive under donnie_painted with 5,187 corners (the light's count), or mine differs and mine is printed beside his.
+S2. On the six unpainted parts as stored the mask of l.1634 is 0 on every one. The mask of l.879 is 1 on the cream [0.835, 0.705, 0.495] (red less blue 0.34 over 0.28; blue 0.495 over 0.22): my RECKONED 0 is MENDED for that colour; on the other unpainted colours it is 0 or small, UNKNOWN before the read.
+S3. The 179 cream corners are stripes or rib (which, UNKNOWN before the read); cuffs and lapel are in donnie_painted, not in the world's satin: a guess, said as one.
+S4. C2 finds no row that holds the rough body to no picture or no sampler; it finds at least one row that counts or names its materials.
+S5. Cost: each python3 read under 5 s and under 200 MB; rg and sed under 2 s each; root stays at 1,714 MB (nothing written but the paper, under 60 kB).
+A number that misses with nothing red is said first in the mail (B7282). Nothing here is a test of record.
