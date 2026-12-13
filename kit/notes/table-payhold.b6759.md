@@ -5206,3 +5206,78 @@ felt's green, or other), and my own look at the cuts. The places are the page's 
 - NEW finding (D with the floor): the riding cards' row at x -217.8 to -129.8, z -29.2 mm crosses where the pot's heap lies on that
   tick; the card is drawn at the felt's height inside the heap. As it stood the same row went under the felt there. Not mended.
 - UNKNOWN: film tier; any other tick of the ride; the 127 folds not read; what the nearest eye sees. A rough still calls no bar MET.
+
+## 45.82 B7411 (7), by file: the top-up stacks and a make at the hand's hold (zero starts, no line changed, nothing sent to a builder)
+
+Read on 0743e0b4 (money.ts blob 199d4873 and handsteps.ts blob 11d39dd0, the same on the joined top 07307998). The men's points are
+as the lead's B7411 (5) carries them: STATED. I have not read his paper itself. Nothing here is run.
+
+### (a) His points, one by one
+
+1. AGREE on the lines: money.ts l.118 (`const hold = holdPointOf(from);`), l.124 (each of the count made at that one point, `where:
+   "man"`), handsteps.ts l.284 (`inHold`: as it sat at the touch). His 173.3 to 301.3 mm: his measure, STATED. AGREE that the make
+   has to be at the hold, and here I take back half of 45.79 (6): my one line there (`inHold` given [0, 0, 0] for "top_up") would
+   draw the stack at his hold but would leave `move.from` at the set point, and the 30 mm at the touch is read from `move.from`
+   (his 3). Where my reading differs: the make is the world's (money.ts runs on the tick of the game's event `man_tops_up`,
+   index.ts l.121 to l.122). On that tick his action for it is not written (handsteps.ts l.431 to l.435 write it later, `stampMen`),
+   so neither the clip's variant nor a giver's answer is there, and the world may not read a drawn bone. A make "at the hand's hold"
+   can only be a closed form the world holds: numbers by seat (and by number of the stack), given by him.
+2. AGREE by file: l.125 starts stack n after 1 + 4 n ticks (`delayTicks`), a world's way each. What he has NOT READ, read here:
+   - the table's own landing sound does NOT read it: moneydrop.ts l.24 sounds only `landed` rows with a speed over 0, and a thing that
+     ends a way is said with speed 0 (cards.ts l.368). The sound system's own money sounds (src/sound): NOT READ by me.
+   - the player's hand: a stack with `where: "man"` cannot be taken (queries.ts l.223) nor landed on (landing.ts l.519, l.1,020);
+     from its start it is on the world's way, and the world's place is what a hand meets. Drawn at rest by count 41 to 44 and at rest
+     in the world by count 107, the two are apart for up to 66 counts on the last stacks. Which rows read it: none found by name.
+   - draw.ts l.1,968 (`atRest`) reads `where` and the path: the stack is not "at rest" for the draw until the world's way ends.
+3. AGREE: `touchMostM: 0.03` is handsteps.ts l.95; it is read by tests/men.reach.test.ts l.109 and tests/table.handsteps.test.ts
+   l.194 (`d > STEPS.touchMostM + 1e-9 && !s.far`). With the make left at l.118's point and his giver answering, that is over by his
+   143 mm and more. Held only if `move.from` (the stamp's mvFx, mvFy, mvFz, handsteps.ts l.354 to l.356: the thing's place when its
+   way is started) is within 30 mm of his hold at the touch.
+4. AGREE: handsteps.ts l.438 (the stamp's cut: the first tick he does another action) needs no change; onmove.ts l.80 to l.103
+   (`withNamedTouch`) and l.157 (`notOutYet`: hidden while it stands) need none.
+   C28: AGREE by file that a namer may give the touch, the let go, the hold and the cut (handsteps.ts l.150 to l.165, `NamedTouch`;
+   onmove.ts l.86 to l.101). Two things his way A meets there: onmove.ts l.86 takes a namer's fuller answer only where the seat's
+   giver HAS steps for the move (`on && !on.alone`), and men/reach.ts l.58 answers no "top_up" today, so the giver must answer too;
+   and the ride is still "as it sits in that hold at the named tick" (l.72 to l.73), so the namer's hold does not bring the stack
+   to the hand either: the make's place does.
+
+### (b) What a make at the hand's hold takes on the table's side (a list, not written), in order
+
+1. A closed-form place for a top up's make by seat, beside `holdPointOf` (cards.ts l.546 to l.549): where his pad is at the touch of
+   his top-up clip. The numbers are his. OPEN, his to say: how many variants his top up has; the variant is not known on the make's
+   tick, so one place a seat must be within 30 mm of his hold at the touch in every variant, or the place must be set later (5).
+2. money.ts l.118: that place for `by?.kind === "top_up"` at Vince and Donnie; `holdPointOf(from)` as now for all else. The same line
+   serves `breakRoll` (l.139 to l.141) and a push with too few stacks (l.152): both stay on today's point unless ruled.
+3. money.ts l.124: each stack at its own place by number (his words): the offsets are his; one point for 20 is today's.
+4. money.ts l.125: only if the world's rest is to come with the drawn rest (count 41 to 44, not 107): other delays for a top up.
+   This is the one that moves the world's ticks.
+5. Only if 1 cannot hold for every variant: `stampMen` (handsteps.ts l.431 to l.435) would set the waiting stack's place and its way's
+   start when his action is written, from a closed form by seat, variant and number. More lines, and the world's way moves.
+6. No change: handsteps.ts l.284, l.95, l.438; onmove.ts l.80 to l.103, l.157, l.162, l.184.
+
+Sal: his top up can keep its landing tick while Vince's and Donnie's change, IF 2, 3 and 4 are keyed by seat: his `from`
+(`holdPointOf("Sal")`), his delays and his giver's steps (sal/built/handsteps.ts l.276 to l.284) are then the same to the last bit,
+and `landingTickOf` reads nothing else. RECKONED by file, NOT RUN. Not keyed by seat, Sal's moves.
+
+### (c) The tests: moves or holds (by `grep` of each file for a top up, `bringStacks`, `holdPointOf`; rows NOT READ unless said)
+
+| test | lines naming a top up | with a make keyed to Vince and Donnie (b 1 to 3) | with the delays changed too (b 4) |
+|---|---|---|---|
+| table.handsteps | 0; l.194 reads the 30 mm in a night | RECKONED holds, and is the row that goes red if his giver answers and the make is NOT moved | RECKONED holds |
+| table.dynamics | 6 (l.471, a scripted `man_tops_up`) | RECKONED moves if a row reads the stacks' places; row NOT READ | RECKONED moves |
+| table.twonights | 0 | RECKONED holds (a closed form: the same night twice is the same) | RECKONED holds |
+| table.touchtick, table.touchlate | 0, 0 | RECKONED hold | RECKONED hold |
+| scene.sal.handsteps | 3 (l.109 a made Sal "top_up v0" from its own place; l.186 nights of seeds 2, 5, 9, Sal's top_up 0 over 60) | HOLDS by file if keyed by seat: Sal's is not touched | holds if keyed |
+| scene.sal.money-top-landing | 4 (seed 1987, Sal's eight stacks at tick 81,756) | holds if keyed by seat | holds if keyed |
+| scene.sal.ended-pace | 21 (Sal's) | holds if keyed by seat | holds if keyed |
+| men.moneyhand | 1 (l.438, a comment: he comes into a push from the top up) | RECKONED may move: the stacks of the push after a top up; row NOT READ | RECKONED moves |
+| men.reach | l.109 reads the 30 mm of his giver | his; it is the row that says whether (b 1) holds | his |
+| the 60 mm list on top-up nights | not a file I can name by grep | RECKONED: the step at the touch is 0 if the make is at the hold; the go from the let go is his hold to the pile | the same |
+| table.fansteps, table.turnshort | 0, 0 | RECKONED hold | RECKONED hold |
+
+In 45.79 (6) I named table.touchtick and table.touchlate as tests that could break: by grep they name no top up; RECKONED hold.
+
+### (d) B4436 and B4459
+
+NOT HELD. My papers hold no ruling B4436 or B4459: `git grep` over kit/ on my paper branch finds one line, my own of 45.79 that
+names the two commits, and none on agent/blender-table 9b6eac12. The two commits (85da97f3, 26d2d379) are not in 9b6eac12.
