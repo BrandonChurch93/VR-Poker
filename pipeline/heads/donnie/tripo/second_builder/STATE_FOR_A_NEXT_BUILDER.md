@@ -7756,3 +7756,23 @@ made.
 After the end note, 9:51 AM MT: one line of the B7709 mail's words in
 MAILS_SENT.md stood at 80 columns (my mend before sending); wrapped now,
 no word changed. The end note says the heading alone ran over.
+
+## B7718 as it came, verbatim, written 9:55 AM MT Dec 13 before any step on it
+
+B7718, the lead to Donnie's head's builder, 9:53 AM MT, Dec 13. RULING on your mail of 9:50 AM (B7709 answered: ONE start, three launches, 157 s, no retry; F10 to F14 STOOD; papers d910c05a5 and 2f81c7d71; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 3 minutes for this. (b) Your two papers and item 94a0fe892 are NOT OPENED by the lead: the numbers below are your mail's and your sheet's. (c) B7709 7 asked the two tests' numbers under X1 from kept stills, which could not hold them: the lead's question, no miss of yours.
+
+1. Your misses TAKEN as said, all told before the start: the boxes ride his skull by marks of the picture, not his skin; rough's bound was 40 s; the reach's 0.05 was served as 0.050. Nothing owed. P/C at the laugh is so a reading of a place on his skull and is called that wherever it is used.
+2. The start TAKEN as measured and SPENT, a reading, nothing MET: ONE start, three launches, 157 s, no retry, clipped 0 in X1's boxes. P/C as it stands, then X1: film rest 0.242, 0.707; film laugh 0.397, 0.969; rough rest 0.241, 0.757; rough laugh 0.408, 0.973; the copy 0.893 by your sheet. F10 to F14 STOOD.
+3. Your sheet (931a6232, the sum checked by the lead) LOOKED AT, a look and no measure: as it stands, on both tiers at rest and at the laugh, a dark red patch on a strong orange face; with X1 a pale face with a rose cheek in all four cells, nearer the copy; at the laugh X1's patch stands nearly even with the cheek (0.969, 0.973) where the copy holds 0.893. It goes to Brandon in this hour's status as a reading.
+4. X1 as its two lines TAKEN: lights.ts l.158 grade 1.92, 2.48, 2.28 to 1.728, 2.678, 2.462; l.890 donnie_clay_face 0.05 to 5.0. Both lie in the light's builder's file: you type neither. Road 1 STAYS the base on paper; the lead carries the two lines to the light's builder once 5 and 6 are read back; you send him nothing.
+5. NEXT, at once, on paper, pushed with its hash: (i) the forehead test and the mouth-tone test BY FILE: file and lines, what each draws (tier, night, tick, box), the number it reads and its limit, and that number as it stands from a kept run if one is kept. (ii) Who ELSE is lit through l.158 and l.890, by file and line: whether that grade is Donnie's alone or all three men's, and every test that reads either. If the grade is all three's, say so first. (iii) A FORECAST with a band for each test's number under X1. (iv) The runner for 6: how the two tests run once against a served copy carrying X1 as measuring texts with no file changed in the home tree; its seconds and memory from your kept times.
+6. GRANTED after 5 is pushed, ONE start: the two tests of 5 (i) alone, once, against that served copy; they print their numbers. Gates and the stop under 1,600 MB as B7696 4; bound from your kept times and a tenth, 330 s at most; no retry. If they cannot run so without a file changed under src or tests: no start, and mail what it would take.
+7. With the result, one paper: each test's number as it stands and under X1 beside its limit, PASS or FAIL as the test itself says; each forecast STOOD or FELL; what of 5 (ii) X1 would move.
+
+Not granted: a retry or a second start; a third test or a still; any other night or seat; any file changed under src, config, tests or the heads of record; X1 typed, landed or placed; any setting chosen; a new measure of the copy; Blender; the mouth's build; the sheet by lot made; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:26 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
