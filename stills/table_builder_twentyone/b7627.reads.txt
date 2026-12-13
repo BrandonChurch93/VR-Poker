@@ -23,3 +23,21 @@ MADE at 4:38:01 AM MT: b7627.py, exit 0, print b7627.raw.txt (29
  stack.You.2), and stack.Donnie.5 comes up in ONE step of 12.00
  mm, not by steps of 6.000. No step down: that part stood.
  L2 STOOD. L3 STOOD. Written before any further read.
+
+ROUND 1 MADE. The name PILE_TALLY stands under tests in ONE
+ file, tests/table.letgo.test.ts (l.32, 372, 375, 766, 782,
+ 783, 833, 845, 847), and under src in letgo.ts and things.ts.
+ The search for the word turns was too wide (rows in more than
+ 200 files); only the PILE_TALLY rows are used. The b7441 and
+ b7428 names listed; 4b34fd8d's message and stat printed.
+ROUND 2, written 4:38:32 AM MT: on 5a950737
+ tests/table.letgo.test.ts l.28 to 34, l.366 to 378, l.760 to
+            790, l.828 to 850;
+ src/scenes/table/letgo.ts l.45 to 50, l.116 to 119, l.466 to
+            492;
+ src/scenes/table/things.ts l.421 to 432, l.1,494 to 1,498;
+ src/scenes/table/onmove.ts l.28 to 36;
+ the names footprintHolds and pathAt in onmove.ts on 07307998
+ (name and line number alone); git diff --stat of
+ tests/table.letgo.test.ts between 07307998 and 5a950737.
+ Of my prints: b7441.paper.txt, the lines that hold 273 or 61.
