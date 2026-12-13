@@ -1,0 +1,68 @@
+gt8_paper.txt -- the paper of the lead's B7333 (5), by file and no start. Written after 6:47 PM MT, Dec 12 (clock read 6:47:57 PM).
+Read: the export /tmp/vh/tip my stills are drawn on (src/world/lights.ts blob 100e9233, config/look.json blob 15a5ac94), by rg and
+sed; and my own pushed prints gt7_draw.print.txt (9c3acc74) and gt7_px.print.txt (6f51f456). No line of any file changed; no tool
+run; nothing drawn. The film file, 9,989,532 B (spare 10,468 B), is not touched.
+
+(a) WHAT IT WOULD TAKE FOR VINCE'S TOP LIGHT ALONE TO HOLD ANOTHER SHADOW STRENGTH (by file; no line changed)
+ Where the ONE number is: config/look.json l.60, "intensity": 0.55, under lightGroups.lamp.men.top.shadow (l.53 to l.62). Its own
+ note, l.61: "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity
+ 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+ Where it is read: src/world/lights.ts l.919 to l.923 takes the block "shadow" of men.top as topShadowCfg; the ONE maker of a man's
+ spot, makeMenSpot (l.924 to l.946), lays it at l.940, s.shadow.intensity = topShadowCfg.intensity, the same for whichever man; the
+ three calls are l.950 (sal), l.954 (vince), l.958 (donnie), each makeMenSpot("world.light.man-top-<man>", initMen.top, true).
+ The lines a change would touch, as I read them (a SUM of mine, not tried):
+  1. config/look.json: one new key beside l.60, a number for Vince alone (as lightGroups.lamp.men.seats, l.39 to l.43, already
+     holds one number a man for the light's strength); l.60 itself may stay 0.55 for Sal and Donnie.
+  2. src/world/lights.ts l.921: the type of the block, one more field.
+  3. src/world/lights.ts l.924 and l.940: the maker must know which man it makes (a fourth word, or the number itself), and l.940
+     lays that man's number where one is given, else topShadowCfg.intensity.
+  4. src/world/lights.ts l.954 (and l.950, l.958 if the maker's words change for all three): the call.
+  So: two files, about five lines. src/world/look.ts needs no line for it: its MenSpotSpec (l.75 to l.84) and MenRigConfig (l.86
+  to l.95) do not name the block "shadow"; lights.ts reads it by a cast of its own at l.919.
+ Whose files: src/world/lights.ts is the lights' owner's (STATED by the lead, B7287 (4)); I commit no line of it. config/look.json:
+ barred to me by my standing cautions; whose it is by name is UNKNOWN to me.
+ What else reads that one number (rg over the export's src, tests, config, pipeline and tools; node_modules aside):
+  - shadow.intensity is named on ONE line of the game: src/world/lights.ts l.940. No test names it: tests/world.lights.test.ts
+    l.174 to l.190 (B588) reads the top lights' cast flag and their shadow picture's 512 px, not the strength.
+  - topShadowCfg, the block l.60 sits in, is read at l.935 to l.942 (its other six numbers, one line each) and at l.1068 as a yes
+    or no only (menCast = the block is there, the tier is film, the lamp is on).
+  - The benches src/world/bench/men.mjs and trial.mjs read lightGroups.lamp from the same file; neither names the men's top
+    shadow (rg: their "shadow" lines are the wide light's). The room's python under pipeline/blender/room names no "men" (rg: none).
+  - three: node_modules/three/src/renderers/webgl/WebGLLights.js l.343 hands each spot light's own shadow.intensity to the shader,
+    one number a light. MEASURED in the page (gt7): Vince's light at 0.35 and at 0.15 with Sal's and Donnie's reading 0.55.
+  - Tiers: the top lights cast on film only (l.1068, l.1074); on rough the number is not used.
+ NOT READ: whether a test reads the whole of config/look.json by its keys or its bytes (src/core/validate.ts names no key of the
+ men's rig by rg); what the lights' own tests cost; the joiner's line.
+
+(b) THE COST OF ONE FILM START FOR SAL'S AND DONNIE'S FACES AT REST, 0.55 AND 0.35 (not started; a paper)
+ What is MEASURED (gt7_draw.print.txt): a run of two stills took 116, 116 and 114 s; its first still was written 67 to 68 s after
+ the run began, the second 46 to 47 s after the first; the run ended 1 to 2 s later. Memory's low in the three runs: 3,793, 3,763
+ and 3,195 MB (in my two starts before: 3,218 to 3,255 MB). Root's low 2,172 MB of 2,177.
+ What the drawer does by file: one process lays ONE man (--man) at rest (--faces rest sets that man idle with no line; the other two
+ are as the preset leaves them). So each man at rest is a run of his own.
+ THE START AS I WOULD LAY IT: four runs, the preset hand.before-draw, 1280 by 720, film tier, the page's own heads (no --head):
+   run 1 --man Sal, rest, all lights as they stand (Sal's control)      run 2 --man Sal, rest, ONLY Sal's top light at 0.35
+   run 3 --man Donnie, rest, all as they stand (Donnie's control)       run 4 --man Donnie, rest, ONLY Donnie's top light at 0.35
+  two stills a run from the seat's eye 0,1.25,0.898: the seat at angle 70 aimed at the man's mouth as the drawer's own table has
+  it (Sal 0,1.20,-0.859; Donnie 0.859,1.23,0), and one head view at a narrower angle (aim and angle a SUM; framing UNKNOWN until
+  drawn; Sal sits 1.76 m from the seat's eye where Vince sits 1.24 m, so at angle 26 his head would be about 0.7 of Vince's size).
+  FORECAST: 116 s a run, 464 s the start. BOUND: each run stopped at 190 s; the start 800 s. Memory's least: forecast 3,000 MB or
+  more (MEASURED least so far 3,195 MB); each run is a process of its own. Root: no more than 20 MB under.
+  Cheaper, named with their cost: (Q) one still a run (the head view alone): about 69 s a run, about 276 s (a SUM from the first
+  still's 67 to 68 s); (R) two runs with --man Sal, four stills each (both men's two views), run 2 with Sal's and Donnie's lights
+  both at 0.35: about 210 s a run, about 420 s (a SUM); in R Donnie is as the preset leaves him, read back, not laid at rest, and
+  two lights change in one run.
+ THE CONTROL: I hold no still of these views, so no run can be compared byte for byte with a held still. What can stand in: the
+  light's number read back after each still (as gt7); each man's action and line read back from the page; the map of the head px
+  for px the same between a man's two runs.
+ "READ THE SAME TWO WAYS", said plainly:
+  - My two measures as named do NOT carry to Sal and Donnie: the opening's count needs a head file with my part numbers and an
+    open mouth (their files' parts are NOT READ by me; at rest the lips are shut), and my box is four marks on Vince's film laugh.
+  - What CAN be counted with words pushed first, as a measure named before the start and new for these men: on the px of the man's
+    own head (the page's own triangles under his head's node, as my drawer reads vince_head), the px that differ from his control
+    and the greatest difference, the px under luma 32, the mean of luma; and the same outside his head. The name of Sal's head's
+    node in the page is NOT READ by me (src/shop/hears.ts l.370 names donnie_head); the drawer would stop where the node is not found.
+  - The stills: one sheet of the eight at drawn size, each cell named, for the lead's eye, no proof, to no reader.
+ TOOLS, each pushed before the start: words with forecast and bound; the drawer (strength_draw.mjs with the flag taking a man's
+ name beside the number, and its geometry read taking the man's head's node); wrapper; count tool.
+ NOT TOLD by such a start: a laugh or a line on Sal or Donnie; other seats; the Headset; how a face reads.
