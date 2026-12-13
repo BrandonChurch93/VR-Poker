@@ -96,3 +96,14 @@ ROUND 5, named at 11:36:11 AM MT, before any of it is made
  5a. my own papers: b7474.paper.txt l.1 to 115 and b7546.paper.txt
      l.1 to 86 (what the run of the typed change gave).
  Nothing else is read in this round.
+
+ROUND 5 as made, written at 11:36:51 AM MT
+ 5a made as named (b7474.paper.txt l.1 to 115; b7546.paper.txt l.1
+  to 86).
+
+ROUND 6, named at 11:36:51 AM MT, before it is made
+ 6a. git, no fetch, numbers alone:
+     git diff --numstat 07307998 1679c4e3 -- src
+     git diff --numstat 07307998 cea4e0a2 -- src
+     git diff --numstat cea4e0a2 2496666c -- src
+ Nothing else is read in this round.
