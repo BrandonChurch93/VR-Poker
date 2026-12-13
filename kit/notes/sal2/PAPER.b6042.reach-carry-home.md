@@ -7399,3 +7399,11 @@ ADDED Dec 12 (section 99, B7260): the laugh laid over a cut laugh is eased in ma
 ADDED Dec 12 (section 100, B7277/B7280/B7283): on the faces' owner's tick 92380 (night.later seed 9, the list read) the pitch step at the cut is -15.11 deg as it stood and -4.97 deg with the trial a6f3a7a2 (scratch, not offered); the 11 files of record each exit 0 on the trial. Found, not mended: the laugh's clip turns the chest about 12 deg in one step every 16 ticks and the head rides it; the ease also reaches the idle that cuts a laugh. 13 of the faces' owner's 14 red rows NOT READ.
 
 ADDED with section 101 (B7293): found, not mended, by file: the laugh clips are drawn with beats of no step on the way (sal.action.laugh.3: 11.9 deg of the trunk in one drawn step every 16 ticks; its first step 14.2 deg), rough and film the same; the +30.00 after a cut laugh is the faces' cap (src/faces/live.ts:358) reached when the laugh's cap lets go. My reading of the faces' owner's third bar by the number alone is withdrawn to UNKNOWN (section 101).
+
+ADDED on B7297 (6:15 PM MT, Dec 12, 2026; nothing started). (a) B7297 (4): the start of 5:57 PM kept NUMBERS ALONE. MEASURED:
+find /dev/shm/b7260 /dev/shm/b7293 for png, jpg, jpeg, webp, ppm, bmp gives 0 files; R3 holds 22 files (logs, read.txt,
+pitch.txt, w.txt, measure.json, wlow, wmlow, done, red.txt); the scratch read ran as a unit file (--project unit) and
+the words toDataURL, readPixels, screenshot and WebGLRenderer stand nowhere in it or in its runner. No strip can be
+cut; none made. (b) SET RIGHT: section 101 writes src/faces/head.ts:189; on 0743e0b4 the line is 232 (189 is the line
+on my tree at rest, ff16c96a). (c) The swing of the clip is not called a fault by the lead (B7297 (3)); on my list it
+stays "found, not mended", no more.
