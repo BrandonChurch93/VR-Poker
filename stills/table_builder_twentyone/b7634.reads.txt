@@ -1,0 +1,15 @@
+B7634 (7): THE READS, each named here before it is made.
+The second table builder. Zero starts. NOT CAST by the first
+table.
+ROUND 1, written 4:47:47 AM MT: on cea4e0a2 (the tree of the print)
+ src/scenes/table/onmove.ts l.30 to 76;
+ src/scenes/table/things.ts: name and line number alone of
+            pileUnder, pileUnderAt, pileAt, PILE_TALLY;
+            then l.408 to 420;
+ src/scenes/table/cards.ts: name and line number alone of
+            pathAt, pileUnderAt, pileUnder, layToRest.
+ Of my own: /tmp/b7627.py whole; the first 3 lines of
+ b7474.p3.potcast.cea4e0a2.s2.ticks.txt and of
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt; in the probe
+ /home/user/probes/zz_potcast.print2.test.ts the lines that
+ hold stamp, alone or mvCut.
