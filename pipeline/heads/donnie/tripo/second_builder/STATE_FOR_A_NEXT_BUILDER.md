@@ -5198,3 +5198,26 @@ pinned point (the node named mouth). FORECAST: no seam; no fold
 over 30 degrees; the tiers no further apart than 1.5 times the
 baseline. A STEP = a seam, a fold over 30 degrees, or the tiers
 over 1.5 times the baseline.
+
+## B7440 2 (c): a finer read, its rule pushed before it, 10:33 PM MT Dec 12
+
+The first read (b7440_read.driver.py, ONCE, 7.0 s, exit 0) is
+in b7440_one_read.reads.json. MY MISS: its ball of 4 mm about
+the PATCH's points reached shapes the px do not show (433 folds
+over 30 degrees of 1,478 edges; the PATCH's z runs from 34.7 to
+-126.8 mm). So (c) is read ONCE more, finer, by a second tool,
+b7440_c_finer.driver.py, bound 60 s, run ONCE:
+BODY = PATCH px at column 990 and over (the cheek's side);
+STRIP = the other PATCH px. Under the px = the film points that
+are the nearest point of at least one px of the set. Triangles
+holding at least two such points; folds between those sharing
+an edge; among the points under the px those split in normal
+(over 1 degree) and those split in uv, and where the nearest of
+each lies from the two landmarks and from the set's centre; the
+quantiles of the set's z; the BODY in three bands of equal
+count by z: px, mean normal, folds' median and how many over 30
+degrees, the light's level on A, the man-top's and the bounce's
+share. Baseline: the front cheek's 897 px by the same.
+FORECAST: on the BODY under the px no point split in normal;
+folds over 30 degrees on under 5 percent of its edges; points
+split in uv are there (a seam of the picture passes).
