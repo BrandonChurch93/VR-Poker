@@ -6843,3 +6843,18 @@ Not granted: any start; any change of strength or reach in a file; any line unde
 Nothing named, offered or laid. No bar MET.
 Mail by 5:37 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7645 6: the one read of P3's copy named before it is made (5:07 AM MT Dec 13)
+
+The read: b7645.sheet.py (parsed once; it starts no page) reads my
+git-ignored COPY at the repository's root, deliver/b7412/P3.copy.png
+(never the file inside references/approved), for ONE cut: the place of
+its two boxes (cols 1089 to 1202, rows 266 to 355, 24 px around).
+MISS SAID BEFORE IT: B7645 6 asks the sheet "pushed with the paper"
+with P3's cut on it. B5986 (2) and B6164 (3) stand: NO copy of an
+approved picture in ANY commit. A push cannot be taken back (B7203 3).
+So TWO files are made: the pushed sheet (F0 and F10 cut; P3's place a
+named frame with its two numbers, no px of P3) and the whole sheet with
+P3's cut at the repository's root, deliver/b7645/ (git-ignored, not
+pushed), until the lead says in words that B7645 6 lifts that rule.
+The same tool reads my own scratch stills (A, F0, F10, T, N, H, B2, G4).
