@@ -1,0 +1,42 @@
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; the head's node: {'translation': None, 'rotation': None, 'scale': None, 'matrix': None}; the page's eye [0.0, 1.2, 0.9], aim [-0.7616, 1.225, 0.0725], 70 degrees, forward [0.7972, -0.0277, 0.6031]
+   the middle of parts 1 and 2 at rest: by the file [-0.9, -107.03, 2.65] mm; the print's [-0.9, -107.03, 2.65] mm; apart 0.006 mm
+   the plane x -0.46 mm; heights under the eyes' middle, mm (to set beside read7): upper lip's lower edge -98.83; upper teeth's lowest -107.81; lower teeth's highest -124.97; lower lip's upper edge -124.15
+   the eye stands 1124.9 mm from the aim; in the head's own frame the way to the eye is [-0.1782, 0.005, 0.984]: -10.26 degrees to the side of forward, 0.29 degrees up; 0.6856 px a mm at the aim
+   upper lip's lower edge: depth 1070.51 mm (-54.40 against the aim); column 547.43, row 535.78; the row if it stood at the aim's depth 535.99
+   upper teeth's lowest: depth 1076.95 mm (-47.95 against the aim); column 548.29, row 542.23; the row if it stood at the aim's depth 542.13
+   lower teeth's highest: depth 1088.93 mm (-35.98 against the aim); column 544.04, row 554.29; the row if it stood at the aim's depth 553.83
+   lower lip's upper edge: depth 1082.21 mm (-42.70 against the aim); column 545.77, row 553.83; the row if it stood at the aim's depth 553.30
+   ALONG THE EYE: the teeth shown 6.44 px; the open under them 11.60 px (down to the lower lip; the lower lip's row 553.83, the lower teeth's 554.29); the open over the teeth shown 1.801; with all four at the aim's depth 1.819 (shown 6.14, open 11.17); by file in read7's way 1.818
+   BESIDE THE PX READ (b7365): its ratio 1.197; its teeth a column 6.04 px; its dark a column 7.24 px; the teeth shown less its teeth +0.40 px; the open less its dark +4.37 px
+   (6) part 1 rows in the slab (4 mm each side of the plane): 36; the lowest five, row: x, height under the eyes' middle, z (mm): 18106: 1.96, -107.81, 51.91; 18122: -0.73, -107.62, 52.61; 18146: -2.51, -107.40, 52.83; 18103: 2.33, -107.39, 51.05; 18143: -2.38, -107.35, 52.34
+   (6) part 1: rows 1263; its lowest of all -109.27 mm at x 13.41; lowest by bin of 2 mm of x from -12 (height, rows): -12: -102.31 (2); -10: -99.46 (4); -8: -105.12 (3); -6: -107.51 (5); -4: -107.40 (9); -2: -107.62 (19); 0: -107.81 (3); 2: -107.39 (5); 4: -99.43 (4); 6: nan (0); 8: -102.04 (5); 10: -108.20 (14)
+   (6) the piece: built/piece.film.npz, 282068 B, sha256 85ce9740a96f4816; rows 2295; rows a part {1: 804, 2: 804, 3: 122, 4: 324, 5: 241}; the fit by built/vince.film.json: scale 1.84, origin [-0.001, -0.1108, 0.0506], pitch 0
+       the head's part 1 rows against origin + scale times v: nearest piece row, mm: middle 5.6518, greatest 16.6360; parts of the nearest rows {1: 788, 2: 28, 3: 11, 4: 273, 5: 163}
+       the head's lowest row 18106 (rest [1.958, -109.839, 51.915] mm): nearest piece row 52, part 1, 2.4111 mm away; in the piece's own frame [1.081, 0.701, -0.472] mm
+       in the piece's own frame, its part 1 rows in the same slab: 57; their lowest y 0.078 mm at x -0.831, z -0.970; the lowest of the whole part -0.152 mm
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; the head's node: {'translation': None, 'rotation': None, 'scale': None, 'matrix': None}; the page's eye [0.0, 1.2, 0.9], aim [-0.7625, 1.225, 0.072], 70 degrees, forward [0.7972, -0.0277, 0.6031]
+   the middle of parts 1 and 2 at rest: by the file [-1.0, -107.1, 1.64] mm; the print's [-1.0, -107.1, 1.64] mm; apart 0.006 mm
+   the plane x 0.68 mm; heights under the eyes' middle, mm (to set beside read7): upper lip's lower edge -98.17; upper teeth's lowest -108.79; lower teeth's highest -125.69; lower lip's upper edge -124.13
+   the eye stands 1125.9 mm from the aim; in the head's own frame the way to the eye is [-0.1779, 0.0051, 0.984]: -10.25 degrees to the side of forward, 0.29 degrees up; 0.6850 px a mm at the aim
+   upper lip's lower edge: depth 1070.27 mm (-55.62 against the aim); column 548.49, row 535.27; the row if it stood at the aim's depth 535.50
+   upper teeth's lowest: depth 1076.93 mm (-48.96 against the aim); column 546.98, row 542.87; the row if it stood at the aim's depth 542.75
+   lower teeth's highest: depth 1090.26 mm (-35.63 against the aim); column 544.49, row 554.73; the row if it stood at the aim's depth 554.27
+   lower lip's upper edge: depth 1082.14 mm (-43.74 against the aim); column 546.80, row 553.77; the row if it stood at the aim's depth 553.24
+   ALONG THE EYE: the teeth shown 7.60 px; the open under them 10.90 px (down to the lower lip; the lower lip's row 553.77, the lower teeth's 554.73); the open over the teeth shown 1.433; with all four at the aim's depth 1.448 (shown 7.25, open 10.49); by file in read7's way 1.444
+   BESIDE THE PX READ (b7365): its ratio 0.349; its teeth a column 7.10 px; its dark a column 2.48 px; the teeth shown less its teeth +0.50 px; the open less its dark +8.42 px
+   (6) part 1 rows in the slab (4 mm each side of the plane): 16; the lowest five, row: x, height under the eyes' middle, z (mm): 5857: -0.10, -108.79, 51.57; 5872: -2.11, -108.64, 51.61; 5869: -1.35, -105.08, 49.17; 5854: -1.06, -104.64, 48.86; 5877: -2.27, -99.91, 41.10
+   (6) part 1: rows 441; its lowest of all -108.79 mm at x -0.10; lowest by bin of 2 mm of x from -12 (height, rows): -12: -98.18 (2); -10: nan (0); -8: -86.76 (2); -6: -74.41 (1); -4: -108.64 (5); -2: -108.79 (6); 0: -99.13 (4); 2: -82.26 (1); 4: -87.39 (1); 6: nan (0); 8: -102.40 (4); 10: -108.19 (6)
+   (6) the piece: built/piece.rough.npz, 64548 B, sha256 f0c6d5d66c3f8485; rows 517; rows a part {1: 154, 2: 154, 3: 62, 4: 104, 5: 43}; the fit by built/vince.rough.json: scale 1.84, origin [-0.001, -0.1108, 0.0506], pitch 0
+       the head's part 1 rows against origin + scale times v: nearest piece row, mm: middle 7.4784, greatest 20.7276; parts of the nearest rows {1: 232, 2: 35, 3: 10, 4: 152, 5: 12}
+       the head's lowest row 5857 (rest [-0.095, -110.813, 51.574] mm): nearest piece row 12, part 1, 1.5936 mm away; in the piece's own frame [0.148, 0.154, -0.249] mm
+       in the piece's own frame, its part 1 rows in the same slab: 12; their lowest y 0.078 mm at x -0.133, z -0.456; the lowest of the whole part 0.068 mm
+==== THE ROWS OF THE FORECAST
+(H1) HELD | forecast: the open over the teeth shown along the eye: film 1.82 (1.70 to 1.94); rough 1.45 (1.33 to 1.57) | came: film 1.801; rough 1.433
+(H2) HELD | forecast: NOT near the px read (within 0.15 on both tiers; film 1.197, rough 0.349) | came: film +0.604 from it; rough +1.084 from it; near: False
+(H3) HELD | forecast: the teeth shown, px: film 6.2 (5.6 to 6.8); rough 7.3 (6.7 to 7.9); each within 1 px of the px read's teeth a column | came: film 6.44 (+0.40); rough 7.60 (+0.50)
+(H4) HELD | forecast: the open under the teeth, px: film 11.2 (10.4 to 12.0); rough 10.5 (9.7 to 11.3); over the px read's dark a column by film 4.0 (3.0 to 5.0), rough 8.0 (7.0 to 9.0) | came: film 11.60 (+4.37); rough 10.90 (+8.42)
+(H5) HELD | forecast: the lower lip's edge farther from the eye than the upper teeth's edge: film 5.6 mm (4.6 to 6.6); rough 5.0 (4.0 to 6.0); depth changes the ratio by under 0.03 | came: film 5.25 mm, ratio -0.018; rough 5.22 mm, ratio -0.014
+(H6) HELD | forecast: all four points in columns 497 to 579, rows 525 to 565 on both tiers; the middle of parts 1 and 2 by the file within 0.05 mm of the print's | came: in the box: True; apart film 0.006 mm, rough 0.006 mm
+   (6) part 1's lowest by bin of 2 mm of x, rough less film, mm: -12: +4.13; -10: +nan; -8: +18.37; -6: +33.10; -4: -1.24; -2: -1.17; 0: +8.68; 2: +25.13; 4: +12.05; 6: +nan; 8: -0.36; 10: +0.01
+(H7) FELL | forecast: the rough head's part 1 rows are piece.rough.npz's under the fit (middle under 0.05 mm); the rough's lowest at the piece's height 0 within 0.1 mm; in the piece's frame rough's lowest in the slab 0.53 mm (0.35 to 0.70) under film's | came: middle 7.4784 mm (film's 5.6518); the rough's lowest at piece y 0.154 mm (film's 0.701); rough under film in the piece's frame 0.000 mm, times the scale 0.000 mm; in the head 0.97 mm
+seconds 0.7
