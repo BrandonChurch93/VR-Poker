@@ -1,0 +1,23 @@
+c306_make.sh: c306.gen.mjs fb409f7bb9c3, 296 lines (c218.gen.mjs dbdfa08c5e4b, 296 lines); lines not as c218.gen.mjs: 2; /tmp/wtJ left in it: 0
+   the diff's own line numbers: 6,7c6,7 
+   < import { freePort } from "/tmp/wtJ/tools/lib/page.mjs";
+   < const ROOT = path.resolve("/tmp/wtJ/tests", "..");
+   > import { freePort } from "/tmp/t073/tools/lib/page.mjs";
+   > const ROOT = path.resolve("/tmp/t073/tests", "..");
+   syntax check, timeout 5 node --check c306.gen.mjs: rc 0
+c306.sh e8f540135dfc, 83 lines (c301.sh 8511a4ca79e1, 82); lines not as c301.sh: 15; bash -n: 0; lines that still say C229 or handed in, comments apart: 1
+   > # c306.sh: made from c301.sh by c306_make.sh (B7491 (4)). c306.sh <print limit> <label> <file of npm log names>. The rough tier, then the film tier, on the own heads of the thin tree /tmp/t073, none handed in; wall 338 s. The co
+   > D=/tmp/l99; O=$D/c306.$N.full.txt; NP=/home/user/.npm/_logs; G=$D/c306.gen.mjs; LG=$D/page_$N.log; C=bcbbbe7cec31e2bd19432646fd0917d77837c39b
+   > TR=/tmp/l11/s6650.film.glb; CP=/tmp/t6881/s6650.noSmileLeft.film.glb; SC=/tmp/t073/public/assets/men/donnie-head.rough.glb; SH=6d6ee6fb1cdd
+   > PL(){ pgrep -f 'npx-cli|node_modules/.bin/vitest|node_modules/.bin/vite|wt26/node_modules/vitest|ms-playwright/chromium|vite --port|c165_chain|/tmp/don/|c229.gen.mjs|c301.gen.mjs|c218.gen.mjs|c306.gen.mjs' | wc -l; }
+   > echo "c306 (made from c301.sh by c306_make.sh), THE ONE START of B7491 (4) in the thin tree /tmp/t073 of 07307998 (copies; node_modules a link to /tmp/wt26/node_modules), the own heads of the thin tree and no head handed in (rou
+   > [ -s $G ] && [ "$(sha256sum $G | cut -c1-12)" = "$(cat $D/c306.gen.sha 2>/dev/null)" ] || F="$F; the made tool is not as its sha file says"
+   > [ -s $SC ] && [ "$(sha256sum $SC | cut -c1-12)" = "$SH" ] || F="$F; the thin tree rough head is not $SH"
+   > echo "   the checks: process 0, label unused, the made tool $(cat $D/c306.gen.sha 2>/dev/null), no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's $(wc -l < $D/$N.npmlogs.start.txt) logs as name
+   >      if [ $(( $(date +%s) - T0 )) -gt 338 ]; then echo "PAST THE WALL BOUND of 338 s at $(CK)" > $D/$N.wall; KILL; break; fi
+   >   env -u DONNIE_MOUTHPAGE_FILM -u DONNIE_MOUTHPAGE_ROUGH npm_config_logs_max=1000 C218_OUT=$D/$N node $G >> $LG 2>&1; RC=$?
+   >  echo "THE FILES KEPT: $(for t in rough film; do [ -s $D/$N.$t.json ] && echo -n "$N.$t.json $(wc -c < $D/$N.$t.json) bytes; " || echo -n "$N.$t.json NOT THERE; "; done)"
+   >  echo "THE TOOL'S LINES ($(grep -c '' $LG 2>/dev/null) lines in the log; those that begin [c218], each cut at 700 letters):"
+   >  grep -F '[c218]' $LG | cut -c1-700 | fold -w 190 | sed 's/^/   /'
+   >  echo "   other lines of the log, the first 4: $(grep -vF '[c218]' $LG | sed -n '2,5p' | cut -c1-150 | tr '\n' '|')"
+   > echo "THE FILES AFTER: the standing film $(sha256sum /tmp/s113/base.film.glb | cut -c1-12), trial $(sha256sum $TR | cut -c1-12), copy $(sha256sum $CP | cut -c1-12), the third copy $(sha256sum /tmp/t7102/base.rimNormal.film.glb |
