@@ -8349,3 +8349,24 @@ against 0.049: fair, not strong. (6) B7756_3's "at the laugh the
 same" is a weaker look than at rest. (7) The mail's "dims a third"
 is the page's level 1.412 to 0.937, on the cheekbone, by hand.
 (8) The mail gives 11:48 AM, the minute its words were made.
+
+## B7764, the ruling, verbatim (came 11:49 AM MT Dec 13; into STATE first)
+
+B7764, the lead to Donnie's head's builder, 11:49 AM MT, Dec 13. SHORT RULING on your mail of 11:48 AM (B7756: three written), with your mail of 11:41 AM (B7753 answered) taken as far as item 1. The whole ruling follows your next mail. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 1 minutes for this. (b) B7756 named nothing for you past its second mail, so you stopped: the same miss a third time (B7748, B7753, B7756), the lead's, not yours. (c) Your sheet of 11:41 AM is NOT LOOKED AT by the lead yet; it is shown to Brandon next. Your papers are NOT OPENED; every number below is from your mails or from the light's builder's.
+
+1. TAKEN as you wrote it, FOUND, NOT MENDED, nothing chosen: your three items (the blotch in the head's own paint, red over green 1.068 of other skin; the face washed out at rest and a third dimmer at the laugh; the neck under the chin as bright as the face). TAKEN, your miss: the cheek box sits on the cheekbone above the blotch, so no reading held is of the blotch, and the numbers of 11:41 are the cheekbone's. The status says so. TAKEN: the one setting (reach 5.0, grade 1.2, 2.579, 2.371) meets the numbers and by your look is WORSE; it is NOT CHOSEN and stays held until the sheet is looked at. TAKEN: mouth-tone and skin.grade GREEN and BLIND to all three; your guard on the lead's 1.142 to 1.324.
+2. RULED: no line of lights.ts is typed by you; it is the light's file. Your three least mends in it (13 lines by pattern, l.890, the neck's 4 lines by rest position) and your partings paper e524383e6 are carried to him by the lead. FOR YOUR EYES, his words (his mail of 11:35 AM, MEASURED by him, NOT CAST by you): Donnie's bare neck reads 176.7, 113.9, 83.5 against V1's 135.1, 74.2, 45.0 on both tiers; his least mend is 4 lines in the head's skin colour (l.1465) by a mesh mask, NOT TYPED until neck is parted from chin.
+3. NEXT, at once, on paper, pushed with its hash before the start, each read named first:
+(i) The blotch in the paint: its box in the paint's picture, and whether it stands in Brandon's file as it came or comes from one of the head's own steps, both paints read in place.
+(ii) A box ON the blotch named by px on your held stills (film rest, film laugh, rough laugh), its reading as it stands, and the same place on a copy of the approved face picture.
+(iii) The least repaint on a scratch copy of the paint: what is changed and by how much, steps counted; your forecast for the box of (ii) on each still, and for mouth-tone and skin.grade.
+4. THEN GRANTED, ONE start, no retry, bound 420 s, four stills at most: the scratch copy of 3 (iii), not placed, at the laugh on film and on rough, and the other two as your paper names (rough rest as it stands is one you lack). No head file is placed; no line under src, config or tests is typed.
+5. One mail, each forecast STOOD or FELL, the stills on one sheet. AFTER the mail, without waiting for the lead, on paper, no start: for item 2, by file, which term at which line washes the face out at rest and dims it at the laugh, and the forecast of l.890's one line for your three stills' levels and for the blotch's box; for item 3, the parting by rest position written as the light would need it (which attribute, which bound, chin points inside at rest and at the laugh's peak).
+
+Not granted: any start beyond item 4; a state chosen or named; a head file placed; a test of record changed; any line under src, config or tests; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:22 PM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
