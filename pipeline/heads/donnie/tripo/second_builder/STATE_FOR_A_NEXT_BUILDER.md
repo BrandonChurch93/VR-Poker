@@ -5379,3 +5379,61 @@ THE LEAD'S MISSES: (a) you have waited 5 minutes for this ruling, and you stoppe
 Nothing named, offered or laid.
 Mail by 11:41 PM at the latest, with the start's result against the forecast and the lines of 3; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7477 (4): the forecast, the runs, the tool and the reads' driver, BEFORE the start; 11:12 PM MT Dec 12
+
+GUARD: nothing in B7477 differs from my paper. One word on 4:
+no throwaway copy is made: each run's ONE text is replaced on
+its way to the browser (as in items 291, 293 to 295); no file
+on disk is changed, nothing is left after, nothing under src.
+MY MISS: my paper's (b) asked a run I already HOLD. R1, the
+grade off, is kept still K of item 293 (B7372; all men's grade
+off, the same line as the page's switch). It is NOT run again.
+So the ONE start has TWO runs, one at a time, nothing beside.
+THE RUNS (film, night.later, seed 3, rest tick as still A,
+the seat's view), tool one_start_runs_X_then_Y_one_text_each
+.tool.mjs (the tool of item 294 with a second run of its
+kind; parsed by node --check):
+- X = R2, the head's felt term at 0: lights.ts 1527,
+  uHeadFeltLamp.value.set(...) becomes set(0, 0, 0).
+- Y = R3, no light casts a shadow: lights.ts 1052 and 1063,
+  the text of B7440 (d) (found once in the source; as served
+  NOT TRIED: if it is not found once, the run draws no still
+  and I stop).
+THE MEASURE, per still, on the PATCH and the CHEEK set (made
+from still A): the level and red over green BEFORE the tone
+step (each px carried back through sampler.ts 88 to 106 and
+the look's gain), and the drawn red over green; each over A's.
+A step's SHARE of the level = 1 less the run's level over A's.
+FORECAST, one number each, from my prints (no picture read):
+- R1 (kept K), the grade's share. Level over A's: PATCH 0.468
+  (held 0.42 to 0.52), CHEEK 0.455 (0.40 to 0.51). Red over
+  green before the tone step over A's: 1.283 and 1.290 (1.22
+  to 1.35). Drawn red over green: PATCH 6.38 (5.4 to 7.4),
+  CHEEK 3.58 (3.0 to 4.2).
+- R2 (X), the felt term's share of the level: PATCH 0.03
+  (0.00 to 0.063), CHEEK 0.00 (0.00 to 0.02). Before the tone
+  step red over green within 1 percent of A's on both. Drawn:
+  PATCH 3.74 (3.70 to 3.81), CHEEK 1.94 (1.94 to 1.98).
+- R3 (Y), the shadows' share: the level RISES by 0.00 at the
+  PATCH (-0.01 to +0.05), by 0.02 at the CHEEK (0.00 to
+  +0.10). Before the tone step red over green within 1
+  percent. Drawn: PATCH 3.68 (3.62 to 3.71). It FALLS if the
+  PATCH's level rises over 10 percent (then the patch is
+  partly shade).
+- PATCH over CHEEK before the tone step stays within 3
+  percent of A's in R2 and R3.
+WHAT THEY CANNOT GIVE: the tone step measured (it stays the
+rule run backwards); the sampler's mixing; the wrap; the point
+colours; the lamp's spot, neon and flare apart; whether the
+approved picture holds the patch; a mend. K is all men's
+grade, not Donnie's alone.
+SECONDS for two runs: low 220, high 270, bound 337 (timeout;
+the tool's wall 330; each run stops at 150 s). Process count 0
+before and after; while it runs one page server and one
+browser, one foreground command, poll only. Root at or over
+1,640 MB and memory at or over 3,300 MB before; the tool stops
+under 1,600 MB. If a run ends other than 0 or the bound is
+reached: I stop and say so; no second start.
+READS AFTER: b7477_after.driver.py (parsed by py_compile), on
+kept A, kept K and the two new stills.
