@@ -7392,3 +7392,69 @@ Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
 - (iii) the same two prints and kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt, the hand lines at the touch; src/scenes/men/reach.ts,
   read only: wristAtFirst, elsewhere, liftedAt and what they read of the top's place.
 - (iv) my own paper for kept seconds and memory reads.
+
+## 45.127 B7630 (6): the four answers on paper, zero starts (reads named first at f7a70f2a)
+
+Written at 4:49:32 AM MT (clock read by the command that wrote this line). / free 1894 MB, memory available 7357 MB (MEASURED).
+Processes 0. Nothing typed under src, config or tests. Nothing named, offered or laid. No bar MET. Nothing is asked to be started.
+
+### (i) Does the night's preset change tickHz or puppetStepHz: NO, by file on 0743e0b4
+- src/capture/presets.ts l.70: "night.first": { what, seconds: 20, autoplay: false }. The preset's shape (GamePreset, l.33) has
+  14 fields (what, seconds, memory, reached, seed, autoplay, byHands, ownSeed, decks, moves, picks, record, gag, hands): none is
+  a clock, and the file names tickHz or puppetStepHz nowhere.
+- src/capture/worldtake.ts l.87, l.88: startNight takes `o.config ?? showcase`; the probe (l.55 of kit/notes/b7604/
+  zz_holdread.test.ts.txt) hands it no config. src/core/config.ts l.3 reads config/showcase.json; l.14, l.16 give the clock's
+  tickHz and puppetStepHz from it (60 and 15, config/showcase.json l.640, l.642).
+- Second road: the prints step the hand each 4 ticks. NOT READ: where ctx.clock is built from the config inside the engine.
+
+### (ii) The stack drawn going to the pot alone from 28,625 and landed 520.1 mm off the world's place
+- WHAT DRAWS IT (by file; onmove.ts is the SAME blob cbdfe46ec0a6 on 0743e0b4, 07307998, 796aa9b7 and c3d3f898, MEASURED): the
+  stamp is "ante ... first 28623 ... known 28624 by top up". stepsOnMove (onmove.ts l.38 to l.46) gets no steps of a hand for it
+  (l.42) and, the seat having a giver, takes aloneSteps (l.44; handsteps.ts l.472, l.473): known 28,624 is after first 28,623,
+  so the thing "goes alone from the tick the action was written" to its landing (l.31: the end of its way while path is true).
+  Print: "part goes steps touch 9007199254740991 letGo 9007199254740991 alone true" on 28,625 to 28,648, both trees.
+  Why the giver gives no steps for a payment stamped with the top up: the men's (reach.ts l.1053 on); NOT READ further.
+- THE SAME IS DRAWN ON 0743e0b4: the drawn part, hidden and place are the same on every tick 28,623 to 28,648 in the two prints
+  (MEASURED: 0 lines differ of 26, the fields before "step"): stands hidden true 28,623 to 28,624; goes 28,625 to 28,644; landed
+  from 28,645 at -15.3 749.0 9.5. The wrist is 274.7 mm (28,625) to 719.9 mm (28,644) from the drawn stack on both.
+- WHAT DIFFERS IS THE WORLD: on 0743e0b4 the world sends the stack on the same ticks (p -321.7 934.6 3.5 on 28,630, at rest at
+  -15.3 749.0 9.5 by 28,656); drawn is off the world 108.1 mm at most (28,631) and 0.0 from 28,655. On 796aa9b7 the trial holds
+  the stack at -499.0 940.0 0.0 (money.ts holdStack, stepHeldStacks) while the reader still takes the alone way off the stamp:
+  drawn 520.1 mm off the world, until the stamp is written anew on 28,649. On d8ea58d1 the one line at onmove.ts l.44 shuts
+  the alone way for a held stack (0.0 off the world on counts 2 to 25, 45.113).
+- SAID PLAINLY:
+  (a) drawn 520.1 mm OFF THE WORLD: of my scratch alone (796aa9b7; not on 0743e0b4, not on d8ea58d1).
+  (b) the payment's stack going to the pot ALONE, with no hand at it, while he tops up: on the game at 0743e0b4, by the kept
+      print, drawn and world both. It is the thing the hold was tried for and is on the NOT MET list (Added 45.109). Whether
+      the lead calls it a fault is the lead's; it is not of my scratch.
+  (c) 07307998: NOT KNOWN by a print. By git it differs from 0743e0b4 in src/main.ts alone (2 lines), so every file named
+      here is the same blob; and the probe opens no src/main.ts (45.110), so a probe on 07307998 would read the same files.
+
+### (iii) The wrist at the touch at y 1,049.3 (796aa9b7) and 852.3 (d8ea58d1): what makes the difference
+- The top the stamp carries. 796aa9b7: "top -499.0 940.0 0.0" (in the air at the point). d8ea58d1: "top -397.6 743.0 28.4" (laid
+  on pile 0 by money.ts l.240). The tops differ 197.0 mm in height; the wrists differ 197.0 mm in height (my sums).
+- By file (reach.ts, read only): the wrist at the first touch is put where the grip is wanted for the move's top (wristAtFirst
+  l.677 to l.682, by wantAt and reachAt l.488), given the stamp's height (mvFy) and, for a stack on neither pile, its flat
+  place (elsewhere, l.552, l.553).
+- Flat, the wrists differ more than the tops do (x 156.9 against 101.4; z 88.0 against 28.4): NOT READ why.
+- Wrist to top at the touch: 173.7 mm (28,668) and 157.5 mm (28,660), by the prints.
+
+### (iv) If I would ask one more read
+- NOT 07307998: by (ii)(c) a probe there opens the same blobs as on 0743e0b4 and would settle nothing the files do not.
+- THE ONE: 0743e0b4 with the probe of a32d2b38, seed 3, Vince, 28,527 to 28,790 (ONE process, alone). It would settle the
+  standing NOT DONE "0743e0b4 counts 78 to 167" (my kept print of 0743e0b4 ends at 28,700) and give the base the same lines as
+  the three trial prints, the ZZR lines with them.
+- Each outcome, worded before it:
+  A. no hand_R step over 60 on 28,527 to 28,790 and the stack as-the-world from 28,655 to the end: on this night's span the base
+     has nothing beyond (ii)(b).
+  B. a hand_R step over 60 after 28,700: a finding on 0743e0b4, said with its tick and number; no cause named.
+  C. the stack drawn off the world after 28,700: the same, with tick and number.
+  D. exit not 0, or the bound: nothing settled; mail at once.
+- Seconds 43, low 37, high 52, bound 65: the same probe, seed, man and ticks took 42.93 s and 44.08 s this night.
+- Least memory: I would not start under 5,000 MB available and 1,640 MB on /. Read before and after the four starts of this
+  night: 7,351 to 7,371 MB. What the process itself takes: NOT MEASURED.
+- I do not ask it now; it changes no ruling I know of.
+
+NOT DONE: a second start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1;
+9bb19190 and 07307998 on seed 3; 0743e0b4 counts 78 to 167. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60
+stays FOUND, NOT MENDED.
