@@ -1,0 +1,149 @@
+{
+ "what": "B7669 7: stills read beside P3's own; the sheet",
+ "P3's own (item 322)": {
+  "PATCH": [
+   0.3539,
+   1.7922
+  ],
+  "CHEEK": [
+   0.3963,
+   1.8205
+  ]
+ },
+ "stills": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.1353,
+    "level over P3's": 0.382,
+    "H": 3.6954,
+    "H over P3's": 2.062
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.5597,
+    "level over P3's": 1.412,
+    "H": 1.9404,
+    "H over P3's": 1.066
+   },
+   "patch over cheek": 0.242,
+   "skin clipped": 904,
+   "skin outside both, clipped": 438
+  },
+  "V1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2482,
+    "level over P3's": 0.701,
+    "H": 2.744,
+    "H over P3's": 1.531
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3872,
+    "level over P3's": 0.977,
+    "H": 2.3048,
+    "H over P3's": 1.266
+   },
+   "patch over cheek": 0.641,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  },
+  "R1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2495,
+    "level over P3's": 0.705,
+    "H": 2.352,
+    "H over P3's": 1.312
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3899,
+    "level over P3's": 0.984,
+    "H": 2.0514,
+    "H over P3's": 1.127
+   },
+   "patch over cheek": 0.64,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  },
+  "R2": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2494,
+    "level over P3's": 0.705,
+    "H": 2.0187,
+    "H over P3's": 1.126
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3902,
+    "level over P3's": 0.985,
+    "H": 1.829,
+    "H over P3's": 1.005
+   },
+   "patch over cheek": 0.639,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  }
+ },
+ "P3's patch over cheek": 0.893,
+ "P3's copy read": "ONCE, for reading only: /home/user/workspace/VR-Poker/deliver/b7412/P3.copy.png",
+ "sheet to push": {
+  "path": "b7669_sheet.A_V1_R1_R2.jpg",
+  "bytes": 354303,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "e99bedeb85206bf8ed38f2e0c994ec9fcb8f1947e16f0a15080c0c69eb5ef087",
+  "size": [
+   3092,
+   941
+  ],
+  "holds px of P3": false
+ },
+ "sheet with P3, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg",
+  "bytes": 406569,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "f8e1e3fb7ace61ea6fedd6164c24bc72fad6dfa720b77f9ebf94ec17bd92fa62",
+  "size": [
+   3092,
+   941
+  ],
+  "holds px of P3": true
+ }
+}
