@@ -7551,3 +7551,16 @@ What stands beside it (MEASURED):
 Two ways, worded, NEITHER TAKEN: (a) the start as granted with this probe (5b900c30...), on the lead's word that this one count of 0 is let stand; (b) a probe with the waitingPay read left out as well (l.73 and the "| waits" tail of l.74), a third sha256; then no name it reads counts 0. Forecast and outcomes unchanged either way.
 
 MY SLIP, owned: this name should have been found at 45.129 and at 45.130, where I wrote "every other name it opens stands on 0743e0b4". It does not: waitingPay stands nowhere.
+
+## 45.133 B7644 (5:03 AM): way (a) ruled. The FORECAST of the ONE start, written before it (5:04:23 AM MT)
+
+Reads named before they are made: / free, memory, processes before the start; after it the print itself (the man's ZZW lines, the ZZD, ZZH and ZZR lines) by grep and awk; "waits none" counted on the man's lines; against the kept prints of 0743e0b4 (the other probe, 28,600 to 28,700) and of 796aa9b7 by a second road.
+- What: 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 detached; the one untracked probe tests/zz_holdread.test.ts, sha256 5b900c30e4171bfe758199c6d256f3b106a13304835f63288e19edb62272d131 (checked by the script before the start), copied in and taken out after; seed 3, Vince, 28,527 to 28,790. Script: kit/notes/b7644/run.sh.txt at 12d05ad41646637deb5f992a313c05e95b1a1f46.
+- Count of processes: 1 (one vitest run, alone). Beside it one shell loop reads /proc/meminfo and df -m / each second for the lows; no run, no render, no node; it ends with the run. Processes 0 before and after.
+- Seconds: 43, low 37, high 52. Bound 65 (timeout 65): past it, stopped and mailed. No retry.
+- The lines that carry seconds: the script's own line "exit X seconds S" (the whole command by date), and vitest's "Duration" line (the second road).
+- Floors: ONE read before the start; under 5,000 MB of memory or 1,640 MB on /: not started, mailed. Now: / free 1892 MB, memory 7343 MB, processes 0.
+- Outcomes, B7637 (5), unchanged: A. no hand_R step over 60 and the stack as the world from 28,655 to the end: nothing beyond (ii)(b). B. a hand_R step over 60 after 28,700: a finding on 0743e0b4, tick and number. C. the stack drawn off the world after 28,700: the same. D. exit not 0 or the bound: mailed at once.
+- Not worded by a letter: a step over 60 at or before 28,700, or the stack off the world on 28,655 to 28,700; if printed, said as printed, by tick and number. The first of the man's lines (28,527) carries a step from no place before it (the probe's "was" starts at 0 0 0 only if FROM is the first tick; it is copied each tick from the night's start, so it is a true step): read and said as printed.
+- waitingPay counts 0 on this tree (45.132), let stand by B7644 (4); forecast: "waits none" on 264 of 264 of the man's lines.
+- Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
