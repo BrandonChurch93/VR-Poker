@@ -268,6 +268,8 @@ export interface DrawOptions {
   face?: Face;
   /** False: the laugh is not laid over the action (src/scenes/men/laughover.ts): the action alone, for the tests. */
   laughOver?: false;
+  /** False: a laugh the game's action cut is laid over whole on the cut's own step, as before B7260 (4): for the tests. */
+  laughEase?: false;
 }
 export interface Shown {
   now: Now;
@@ -2612,7 +2614,15 @@ export const joinSal = (options: JoinOptions): BuiltSal => {
             )
           : null;
       // Round the cigar's take and through a sip the trunk is the clip's, as the head is (`look`): his hand is at his mouth where the clip has both.
-      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) } : null;
+      // B7260 (3), (4): a laugh of this row that the game's action CUT is laid on over the going-over's own steps, by its
+      // own curve, not whole on the cut's step (STATED by the faces' owner: seed 9 of night.later, tick 92380, his head
+      // went down 15.11 degrees in that one step, 10.11 of them the laugh laid over). `laidOverOf`'s own rule for "the
+      // laugh he was in"; a laugh the row's beats stopped (no cut) is laid as it was.
+      const easeIn =
+        whole && o.laughEase !== false && s.cut === true && s.before?.action === "laugh" && s.before.since >= s.lineSince
+          ? smoothstep01((Math.floor((Math.floor(safeTick / k) * k - s.actionSince) / k) + 1) / (TRANSITION_BLEND_STEPS + 1))
+          : 1;
+      const laid = whole && look > 0 ? { ...whole, size: whole.size * Math.min(1, look) * easeIn } : null;
       if (laid) {
         // The laugh poses the drawn pose still holds a share of (a going-over out of the laugh).
         const carried: { name: string; step: number; share: number }[] = [];
