@@ -18058,3 +18058,43 @@ on the cheek too); R3, R5, R7, R8 neither, not varied. 6
 (iii): the preset names no light (src/capture/presets.ts 71 to
 76); the values at tick 190 stay NOT READ.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7565 6: the runs' numbers are shares; four roads' files and owners; the still held, written 1:24 AM MT Dec 13: item 311
+B7565 6: by file, zero starts; paper
+B7565_6_ONE_SHORT_PAPER.md at cc459663b. A reading; no mend.
+Nothing MET.
+MISSES: my 1:17 AM mail did not say whose top line 52 is. It
+is men.top strength, the ONE number for all three men's tops
+(lights.ts 1069 to 1073); Donnie's only own number is
+seats.donnie 1.0 (line 42), which scales his top AND his fill.
+No line today changes Donnie's top alone. My mails wrote the
+shares without the word times. The start's record does not
+hold the tree's head hash (it rests on the reflog and the
+status).
+6 (i): the 0, 0.1, 0.2, 0.5 are SHARES: b7550_env.sh and
+b7555_env.sh lines 6 and 9 multiply the top's strength as
+lights.ts 993 set it one call before; in line 52's kind they
+stand for 0, 0.62, 1.24, 3.1. The lamp's level and swing gain
+at tick 190 NOT READ. Held alike by the two records (290 keys
+each, 246 the same, 44 differ: the ruling's name, the share,
+two bytes of the text, seconds, gauges, stills' names and
+hashes); one tool commit; the same head served (db9ba1f1).
+Whether one text draws the same px twice: not tried.
+6 (ii): R1 src/core/sampler.ts 88 to 96, 102 to 106: BUILD
+team (the curve's name, config/look.json 4: quality team). R2
+config/look.json 182 to 186: QUALITY team. R4 config/look.json
+52 (three men's) or 42 (his top and fill both); for his top
+alone a new key and src/world/lights.ts 1073: QUALITY team. R6
+config/look.json 65 to 68 (three men's fill place) through
+lights.ts 987, 988, 1075; for Donnie alone a new key: QUALITY
+team. R6's cost: the patch stops at 1.19 times P3's; the
+cheek's clipped px go 466 to 996 with the top as it ships; the
+top is one number for three men; my place is by hand for one
+view; the rest NOT READ.
+6 (iii): ONE still held of the joined top as it ships: A,
+/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png,
+76ae4be2, written 6:31 PM MT Dec 12 on /tmp/w/j3 at 0743e0b4e,
+no text replaced; in memory scratch, not committed.
+Guard: the ruling's 3 names line 52 Donnie's top; by the file
+it is the three men's.
+- Tally: 816 cells, 185 not held, 5 not judged.

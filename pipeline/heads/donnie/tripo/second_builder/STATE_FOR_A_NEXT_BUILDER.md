@@ -5989,3 +5989,7 @@ Not granted: any start; any line committed outside scratch; any file of another'
 Nothing named, offered or laid. No bar MET.
 Mail by 1:53 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7565 6 answered on paper, 1:24 AM MT Dec 13 (B7565; item 311)
+
+Paper B7565_6_ONE_SHORT_PAPER.md at cc459663b; item 311 in the table's page. Zero starts; no still's px read. Line 52 is the three men's top, not Donnie's alone (my miss, said first). Still A (76ae4be2) is the one still held of the joined top as it ships.
