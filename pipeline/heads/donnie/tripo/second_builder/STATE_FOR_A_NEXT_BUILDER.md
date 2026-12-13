@@ -5953,3 +5953,21 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7555 answered: the ONE start SPENT, 1:17 AM MT Dec 13 (B7555; item 310)
 
 Paper B7555_6_ONE_SHORT_PAPER.md (7fce68161); before paper 15bb64ac6; records b7555_one_start.record.json, b7555_one_read.reads.json; stills /dev/shm/s1/b7555 (X e6f033ca, Y 22afb5ea; not committed). No forecast fell. NO start stands granted. Nothing MET.
+
+## End of turn, 1:17 AM MT Dec 13 (B7555 answered; mail delivered)
+
+By pgrep 0 run. Root free 2138 MB; memory available 5077 MB; /dev/shm used
+2093 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+The ONE start of B7555 is SPENT. NO start stands granted; no read of an
+approved copy; no draw. Stills of the start: /dev/shm/s1/b7555/rest.X
+(e6f033ca: moved fill 0.8, top 0.1) and rest.Y (22afb5ea: top 0.2), not
+committed. B7550's stay in /dev/shm/s1/b7550 (by the record's own
+file hash; the "78e3f4c3" and "1d4a0640" of item 309 are the start's
+printed line's, a second hash of the same stills, not checked which).
+Misses not in the mail (they are in the paper): my rule under-counts
+where many px clip; the six-run table and its caution (at top 0.2 the
+ratio is 1.009 times P3's, both sets still 1.18 to 1.19 times; the rest
+of Donnie NOT READ). Misses in no paper: while the start ran I sent one
+poll with a wrong id (it reached no command; the start was not touched);
+the mail's last line is the short "I stop until ruled."; the reckoning
+ran on the tool's pushed header, before the before paper.
