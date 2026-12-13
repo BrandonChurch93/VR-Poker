@@ -1,0 +1,49 @@
+B7363 (4): FORECAST, PUSHED BEFORE THE ONE START
+The table's second builder, 7:18 PM MT, Dec 12, 2026 (clock read).
+Written before the start; nothing has run. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing is
+called MET; no test of record changes; nothing named, offered
+or laid.
+
+GUARD: B7363 (5) says "the 34 pieces of night.first". My
+paper: the 34 pieces of Sal's pot of night.first, seed 2,
+stamped on tick 15,662 by Dec 9's files. The same thing.
+
+THE START (one, alone, no retry)
+ bash /tmp/b7363.sh 1679c4e3...     (the runner: b7363.sh.txt)
+ On the scratch commit 1679c4e3 (07307998 and the mend's two
+ files), detached, 0 changes. My Dec 9 probe zz_potcast
+ UNCHANGED (sha256 e324b850450fe478a23552925e5b864f07089dad187
+ da61d0250456c015f7a4b) as an untracked tests/zz_potcast.test
+ .ts; taken out again; then home.
+ It runs: ZZ_SEED=2 ZZ_OUT=... ZZ_SUM=... NO_COLOR=1 npx vitest
+          run --project unit tests/zz_potcast.test.ts
+ Bound 350 s (the lead's; 25 percent over my 280). No start
+ under 1,640 MB on the available column or under 2,000 MB free
+ on /; stopped under 1,600 MB available.
+
+THE FORECAST, seed 2, the mend on today's top
+ f1. EXIT 0; Tests 1 passed (1).
+ f2. 220 to 280 s by the wall.
+ f3. The night is Dec 9's: ticks stepped 71,632, over true; 12
+     pots of 2 pieces or more, 200 pieces, each stamped on Dec
+     9's tick. THE LINE MOST LIKELY TO FALL: UNKNOWN by file;
+     world.ts, worldtake.ts and two of the men's files differ.
+ f4. By seat and class, as Dec 9 on 34cd2458:
+      Sal's, written to go alone  1 pot, 34 pieces, late or
+       early 0, the most on one drawn tick 2
+      Donnie's and Vince's own    7 pots, 115 pieces, 0, 1
+      Sal's, pulled in by his hand 4 pots, 51 pieces, late or
+       early 47, the most on one drawn tick 14
+ f5. The seed 2 push (Sal's pot stamped on tick 15,662, 34
+     pieces): the world's first tick off 15,663 to 15,762,
+     drawn 15,666 to 15,762; bar 1: 0; bar 2: 2; bar 3: 0;
+     bar 4's first half: 48.65 mm; steps over 50 mm 0.
+ f6. Least on the available column 5,000 MB or more; free on /
+     less by under 30 MB.
+ A FALL TO BE SAID AT ONCE: the probe not running; a pot of
+ Sal's written to go alone, or of Donnie's or Vince's own,
+ with a late or early piece.
+
+AFTER IT: the probe file removed; the tree's status said; a
+fallen line written before anything further. No second start.
