@@ -1,0 +1,98 @@
+capped: root 2169 MB, /dev/shm 3278 MB, memory 6474 MB free, 10:16:17 PM
+gt16_ways.py | the bound 60 s | at the start root free 2168 MB, memory available 6474 MB (no run with either under 1,640 MB), /dev/shm 3277 MB
+######## (0) THE FILES: rough public/assets/men/vince-head.rough.glb, 3539896 B, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f (the placed rough) | the shapes pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, sha256 ef290497c13af0ffb31ff4a5780939297db345921092233b499272088b7df014, 22 shapes named, of them not zero: 22
+   THE CONTROLS: the band 26 points, 32 sides; over 90 degrees 0 at rest, 1 at the fold's laugh; the greatest 167.0 (unrounded 166.9871) between triangles 4022 and 4023 : HOLDS | the least move of 1776 for under 45 degrees: 0.765 mm, the way (-0.052, 0.958, 0.283), the side then 6.57 : HOLDS | 1776 stands -0.4721 mm across the shared side at rest and 0.7400 at the fold's laugh (plus = on 1870's side) : HOLDS
+######## (1) THE COUNT (B7434 (7)): the head's draw holds 7439 points, 12646 triangles, 68 shapes (kept as a short list: 67; kept whole: 1). Shapes that hold a move for point 1776: 47 of 68 (my Dec 9 forecast: 47 of 68); of them with a move that is not zero: 47
+   the shapes that hold NONE for 1776: eyeBlinkLeft, eyeLookDownLeft, eyeLookInLeft, eyeLookOutLeft, eyeLookUpLeft, eyeSquintLeft, eyeWideLeft, eyeBlinkRight, eyeLookDownRight, eyeLookInRight, eyeLookOutRight, eyeLookUpRight, eyeSquintRight, eyeWideRight, mouthShrugUpper, browDownLeft, browDownRight, browInnerUp, browOuterUpLeft, browOuterUpRight, viseme_sil
+######## (2) EACH OF THE LAUGH'S 22 SHAPES at its weight (mm). The across way is square to the side 1689 - 1767 in 4023's plane AT THE FOLD'S LAUGH, plus = toward 1870: (0.025, -0.998, -0.064); 1776 stands at 0.5563 of the way along the side there.
+   shape | weight | holds a move for 1776 | 1776's own move | 1776 less the side's place, along the across way | the side's place, along it | 1776 across the side with this shape ALONE laid (rest: -0.4721) | with every shape BUT this one (the laugh: 0.7400)
+   eyeBlinkLeft | 0.0572 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeLookDownLeft | 0.0958 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeLookInLeft | 0.1389 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeSquintLeft | 0.5700 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeBlinkRight | 0.0572 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeLookDownRight | 0.0958 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeLookInRight | 0.0301 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   eyeSquintRight | 0.5700 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   jawOpen | 0.3600 | YES | 21.293 | +1.2795 | +17.5224 | 0.8087 | -0.5687
+   mouthSmileLeft | 1.0000 | YES | 1.520 | -0.0692 | -0.9911 | -0.5284 | 0.8075
+   mouthSmileRight | 1.0000 | YES | 1.832 | -0.0159 | -1.2698 | -0.5078 | 0.7472
+   mouthStretchLeft | 0.4500 | YES | 0.385 | -0.0069 | +0.0079 | -0.4706 | 0.7442
+   mouthStretchRight | 0.4500 | YES | 0.555 | -0.0120 | +0.0414 | -0.4814 | 0.7493
+   mouthLowerDownLeft | 0.2000 | YES | 1.141 | -0.0006 | +1.1276 | -0.4789 | 0.7404
+   mouthLowerDownRight | 0.2000 | YES | 1.455 | -0.0063 | +1.4427 | -0.4729 | 0.7462
+   mouthUpperUpLeft | 0.1400 | YES | 0.056 | +0.0023 | -0.0518 | -0.4698 | 0.7378
+   mouthUpperUpRight | 0.1400 | YES | 0.067 | +0.0039 | -0.0627 | -0.4686 | 0.7361
+   browInnerUp | 0.9000 | NO | 0.000 | +0.0000 | +0.0000 | -0.4721 | 0.7400
+   cheekSquintLeft | 0.5000 | YES | 0.148 | +0.0031 | +0.1093 | -0.4694 | 0.7370
+   cheekSquintRight | 0.5000 | YES | 0.178 | +0.0034 | +0.1320 | -0.4685 | 0.7366
+   noseSneerLeft | 0.1100 | YES | 0.068 | +0.0029 | -0.0684 | -0.4691 | 0.7371
+   noseSneerRight | 0.1100 | YES | 0.081 | +0.0051 | -0.0840 | -0.4675 | 0.7348
+   the sum of the fifth column over the shapes: +1.1893 mm (1776 goes from -0.4721 to 0.7400 across the side, a change of +1.2120; the two need not agree: the side turns)
+######## (3) THE TWO WAYS (in memory; nothing written). The move d: 0.765 mm, the way (-0.052, 0.958, 0.283).
+   WAY (i): 13 shapes of the laugh hold a move for 1776; the sum of the squares of their weights 3.1780; each takes at row 1776 (mm at weight 1): cheekSquintLeft 0.120; cheekSquintRight 0.120; jawOpen 0.087; mouthLowerDownLeft 0.048; mouthLowerDownRight 0.048; mouthSmileLeft 0.241; mouthSmileRight 0.241; mouthStretchLeft 0.108; mouthStretchRight 0.108; mouthUpperUpLeft 0.034; mouthUpperUpRight 0.034; noseSneerLeft 0.026; noseSneerRight 0.026
+   WAY (ii), by the rule of gt16_words.txt (the greatest of the fifth column toward 1870): jawOpen (+1.2795; the next: noseSneerRight +0.0051; mouthUpperUpRight +0.0039; cheekSquintRight +0.0034) at weight 0.3600; it takes at row 1776 2.125 mm at weight 1
+######## (4) AND (5) AT EACH FACE OF THE LIST: row A's sum (the band's sides), the side 4022 - 4023, 1776's place across the shared side, and row B's sum taken at that face's own surface. (Row B as worded is the line of the fold's laugh.)
+   the fold's laugh (the spec) | 22 shapes not zero (22 of them shapes of the file) | jawOpen 0.36
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (i): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (ii): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      ROW B AT THE FOLD'S LAUGH, the four greatest: the placed: 1698 55.6; 1776 50.4; 1756 16.5; 1853 15.8 | with d laid: 1698 55.6; 1776 50.4; 1756 16.5; 1853 15.8
+   presets.json faces.rest | 8 shapes not zero (8 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+      way (i): 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+   presets.json faces.laugh | 16 shapes not zero (16 of them shapes of the file) | jawOpen 0.30
+      the placed: sides over 90: 1, the greatest 153.7 (4022, 4023), the side 4022 - 4023 153.74, 1776 stands +0.5080 mm across | stored normals over 20 off this face's own surface: 6, the greatest 117.7, 1776 reads 87.0
+      way (i): 1776 moved 0.748 mm | sides over 90: 0, the greatest 43.3 (4106, 4144), the side 4022 - 4023 18.32, 1776 stands -0.2157 mm across | stored normals over 20 off this face's own surface: 6, the greatest 117.7, 1776 reads 87.0
+      way (ii): 1776 moved 0.637 mm | sides over 90: 0, the greatest 43.3 (4106, 4144), the side 4022 - 4023 41.89, 1776 stands -0.1091 mm across | stored normals over 20 off this face's own surface: 6, the greatest 117.7, 1776 reads 87.0
+   presets.json faces.scowl | 14 shapes not zero (14 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 56.0 (1609, 4110), the side 4022 - 4023 4.30, 1776 stands -0.4281 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.6, 1776 reads 5.9
+      way (i): 1776 moved 0.032 mm | sides over 90: 0, the greatest 56.0 (1609, 4110), the side 4022 - 4023 3.29, 1776 stands -0.4592 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.6, 1776 reads 5.9
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 56.0 (1609, 4110), the side 4022 - 4023 4.30, 1776 stands -0.4281 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.6, 1776 reads 5.9
+   presets.json faces.sideEye | 12 shapes not zero (12 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 56.8 (1609, 4110), the side 4022 - 4023 2.86, 1776 stands -0.4412 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.3, 1776 reads 4.6
+      way (i): 1776 moved 0.048 mm | sides over 90: 0, the greatest 56.8 (1609, 4110), the side 4022 - 4023 1.47, 1776 stands -0.4882 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.3, 1776 reads 4.6
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 56.8 (1609, 4110), the side 4022 - 4023 2.86, 1776 stands -0.4412 mm across | stored normals over 20 off this face's own surface: 0, the greatest 8.3, 1776 reads 4.6
+   presets.json more.smile | 11 shapes not zero (11 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 69.4 (1609, 4110), the side 4022 - 4023 16.19, 1776 stands -0.3553 mm across | stored normals over 20 off this face's own surface: 0, the greatest 15.3, 1776 reads 15.3
+      way (i): 1776 moved 0.506 mm | sides over 90: 0, the greatest 69.4 (1609, 4110), the side 4022 - 4023 13.95, 1776 stands -0.8453 mm across | stored normals over 20 off this face's own surface: 0, the greatest 15.3, 1776 reads 15.3
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 69.4 (1609, 4110), the side 4022 - 4023 16.19, 1776 stands -0.3553 mm across | stored normals over 20 off this face's own surface: 0, the greatest 15.3, 1776 reads 15.3
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | 13 shapes not zero (13 of them shapes of the file) | jawOpen 0.50
+      the placed: sides over 90: 1, the greatest 155.5 (4022, 4023), the side 4022 - 4023 155.45, 1776 stands +1.2276 mm across | stored normals over 20 off this face's own surface: 6, the greatest 96.7, 1776 reads 69.3
+      way (i): 1776 moved 0.710 mm | sides over 90: 1, the greatest 145.2 (4022, 4023), the side 4022 - 4023 145.16, 1776 stands +0.5422 mm across | stored normals over 20 off this face's own surface: 6, the greatest 96.7, 1776 reads 69.3
+      way (ii): 1776 moved 1.062 mm | sides over 90: 1, the greatest 125.2 (4022, 4023), the side 4022 - 4023 125.18, 1776 stands +0.2018 mm across | stored normals over 20 off this face's own surface: 6, the greatest 96.7, 1776 reads 69.3
+   the faces' own laugh (gt11_rows.py OWN) | 16 shapes not zero (16 of them shapes of the file) | jawOpen 0.36
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (i): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (ii): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | 22 shapes not zero (22 of them shapes of the file) | jawOpen 0.36
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (i): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (ii): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+   the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json) | 11 shapes not zero (11 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+      way (i): 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | stored normals over 20 off this face's own surface: 0, the greatest 19.0, 1776 reads 19.0
+   Dec 9's draw, rough close_rest (weights.jsonl) | 6 shapes not zero (6 of them shapes of the file) | jawOpen 0.00
+      the placed: sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across | stored normals over 20 off this face's own surface: 0, the greatest 0.0, 1776 reads 0.0
+      way (i): 1776 moved 0.000 mm | sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across | stored normals over 20 off this face's own surface: 0, the greatest 0.0, 1776 reads 0.0
+      way (ii): 1776 moved 0.000 mm | sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across | stored normals over 20 off this face's own surface: 0, the greatest 0.0, 1776 reads 0.0
+   Dec 9's draw, rough close_laugh (weights.jsonl) | 22 shapes not zero (22 of them shapes of the file) | jawOpen 0.36
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (i): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+      way (ii): 1776 moved 0.765 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 6.57, 1776 stands -0.0058 mm across | stored normals over 20 off this face's own surface: 2, the greatest 55.6, 1776 reads 50.4
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | 13 shapes not zero (13 of them shapes of the file) | jawOpen 0.38
+      the placed: sides over 90: 1, the greatest 142.1 (4022, 4023), the side 4022 - 4023 142.10, 1776 stands +1.0687 mm across | stored normals over 20 off this face's own surface: 6, the greatest 66.5, 1776 reads 54.8
+      way (i): 1776 moved 0.033 mm | sides over 90: 1, the greatest 141.6 (4022, 4023), the side 4022 - 4023 141.63, 1776 stands +1.0375 mm across | stored normals over 20 off this face's own surface: 6, the greatest 66.5, 1776 reads 54.8
+      way (ii): 1776 moved 0.817 mm | sides over 90: 1, the greatest 117.9 (4022, 4023), the side 4022 - 4023 117.94, 1776 stands +0.3039 mm across | stored normals over 20 off this face's own surface: 6, the greatest 66.5, 1776 reads 54.8
+######## THE FORECAST (gt16_words.txt, not reworded):
+   Q1 (the controls): HELD (above).
+   Q2 (47 of 68): 47 of 68 : HELD
+   Q3 (the shape of way (ii) is jawOpen): jawOpen : HELD
+   Q4 (both ways at the fold's laugh: 0 over 90, the greatest 44.9 between 1609 and 4110; at presets' rest nothing differs): the laugh as forecast; presets' rest the same sides under both : HELD
+   Q5 (under each way a face other than the fold's laugh moves 1776 by more than 0.765 mm): way (i) 0 faces, way (ii) 2 faces : FELL
+   Q6 (at no face does the count of sides over 90 rise above the placed's): rises at 0 faces : HELD
+   faces read: 13 of 13
+######## ended in 1.2 s (the bound 60 s) | the tool's peak of memory (ru_maxrss): 60 MB | root free 2168 MB, memory available 6441 MB | nothing was written but this print
+capped: exit 0
