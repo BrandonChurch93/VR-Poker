@@ -1834,3 +1834,14 @@ Guard: your 4.1 is my 4.137.
 Root free 2150 MB. Nothing MET. By pgrep nothing runs. I stop until your ruling.
 
 SENT by 12:08 AM MT Dec 13, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7522, words committed before sending, 12:19 AM MT Dec 13 (149 words by wc -w)
+
+Donnie's head's second builder on B7522, 12:19 AM MT, Dec 13.
+MISSES FIRST: both PATCH forecasts FELL, low: X 1.6183 (1.8 to 2.7), Y 1.3773 (1.5 to 1.95). Both overshot: 1,826 and 1,857 of 2,011 px clipped. Cheek forecasts FELL. "No px moves in the left third" FELL. Typed wall 280, timeout 293 for my 330, 340.
+One start, two runs, exit 0, 226 s; spent. Paper B7522_4_ONE_SHORT_PAPER.md at 3398d9995; item 305 at faaa5e3da.
+Times P3's own: PATCH 0.90, 0.77; CHEEK 0.85, 0.79; PATCH over CHEEK 1.04, 0.96, by burning out alike. Not a mend.
+Cheek: by the stills 1.4 where I said 1.5; floors.
+Other heads: no set of mine. Px beyond his head lit from column 421; left of it none. Sal the same by sum only; Vince NOT READ.
+Guard: none differs.
+Root free 2148 MB. Nothing MET. By pgrep nothing runs. I stop until ruled.
