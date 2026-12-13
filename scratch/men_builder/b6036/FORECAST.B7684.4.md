@@ -1,0 +1,15 @@
+# FORECAST.B7684.4 (men_builder, 7:33 AM MT, Dec 13): the ONE start of B7684 7 (iii), pushed before it
+
+- The start: B7681's words file with ONE block more (mix84) and its one call line after mix76's; prints only; seed 1987, rough, night.first; a throwaway copy tests/zz_men.b7684.test.ts for the run alone, removed at once. One process, bound 84 s. No retry.
+- What the block does: the six poses of mix76 again (the clip's posed step 0 to its posed let-go step, every bone by fifths, as mix.ts l.66 to l.73), each raised by its OWN need: 0.5 mm over what stands under its pad points on its count (the felt's level, or the top of a stack at rest whose footprint holds the point).
+- Lines it adds and no other: 12 lines "B7684 F" (two men x poses 0 to 5) and 2 lines "B7684 FE". Each F line: the wrist's way raised and as mixed; the lowest pad point over the felt; the pad points under the top of a stack at rest counted through the whole body (from the top down, the felt not stopping it) with the thin slab beside it; the need left; the same three not raised.
+- Whole print: 10,456 lines (the 10,442 of B7681 unchanged but for the file's name and the clock, plus 14), 3.58 to 3.63 MB. The controls are B7681's own R2 lines of poses 0 and 5, printed again.
+- Letters: N it threw; J a way over 60.0 or, on poses 1 to 5, a pad point under the top of a stack at rest with the rise; K no J and a pad point under the felt's level on poses 1 to 5; H no J or K and a way over 58.0; G none of these.
+- Outcome: G for both men (85 in 100); J 5, K 3, H 2, N 5.
+- Ways raised: Vince 53.8, 49.0, 41.8, 33.1, 25.0; Donnie 50.9, 47.0, 44.1, 35.7, 28.0; each within 1.0 mm (my SUM of B7681).
+- Lowest pad point over the felt raised: 8.8 (Vince) and 18.6 (Donnie) on pose 0; 0.5 on Vince's poses 1 to 5 and Donnie's 1 and 2; 0.5 to 12.8 on Donnie's 3 to 5. Whole body raised: 0 on every pose. Need left: 0.0 on every pose.
+- Not raised, whole body: Vince 0 on every pose; Donnie over 0 on poses 3, 4, 5 (20 to 242 points).
+- Reds: none. Exit 0. Cost 45 to 70 s. Lowest root 1,700 to 1,718 MB; lowest memory 6,300 to 6,420 MB. Floors: memory 6,300 MB and root 1,640 MB before it; stop under 1,600.
+- Read before this line, small: root 1716 MB, memory's available column 6865 MB, pgrep 0.
+- Limits said before the start: the lowest point at 0.5 and the whole body at 0 follow from the raise's own rule unless a stack at rest is tilted; what the start measures is the ways, the controls and the counts not raised. Poses mixed by me, not drawn by the drawer; no breath, look or reach; the top up's own stacks on their way are not in the set (STATED by the first table, carried in B7684 6: they are drawn at one place in the hand until the let go); S5h lays the mixes one drawn step earlier; a rise of the whole hand, under B7658 (3) and (4).
+- Processes before this line: python3 once (made the words file from my B7681 words file), sed once on it, esbuild once from stdin (parse only, exit 0, not a start), grep and diff on my own files.
