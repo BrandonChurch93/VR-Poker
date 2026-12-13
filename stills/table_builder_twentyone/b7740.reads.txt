@@ -203,3 +203,23 @@ ROUND 5, named at 10:55:35 AM MT, not yet made
  F8 a hand or arm over the pile: NOT FORECAST.
  If the page does not run on the tree: what it printed is said
  and the start stops there; no retry.
+
+ROUND 5a and 5b as made, and 5d named, at 10:56:31 AM MT
+ 5a made: fetch exit 0; FETCH_HEAD is bad9bef0d00b4406 (the
+ commit named, whole hash as in B7742 1); its parent is
+ 07307998cb2e; the difference is src/scenes/table/money.ts
+ alone, 19 lines in, 2 out. His lines NOT READ.
+ 5b made: my two old tools read.
+ A CORRECTION to 5c: /tmp/b7742still.sh is written (from
+ b7728still.sh: the folder, the raws' names, ONE tree, a check
+ that the tree's parent is 07307998). The three no-start tools
+ are written AFTER the start and not before it as 5c said: the
+ start is to be at once (B7742 2). Their rules stand as named.
+ 5d. PARSES before the start (a parse is not a start, B7660 1):
+     bash -n /tmp/b7742still.sh; node --check
+     /home/user/probes/still-strip-pot.mjs; the probe
+     /home/user/probes/zz_donnietake.test.ts through
+     node_modules/.bin/esbuild --loader=ts to /dev/null. If one
+     does not parse the start is not made and I say so.
+ 5e. THE START, alone, once: bash /tmp/b7742still.sh >
+     /home/user/prints/b7742.still.run.txt 2>&1
