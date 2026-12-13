@@ -1,0 +1,61 @@
+{
+ "what": "B7291 (1): a scratch film head; the cheeks' green and blue raised in its one colour picture; red kept",
+ "from": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+  "sha256_8": "db9ba1f1",
+  "bytes": 7731296
+ },
+ "target": 1.12,
+ "foreheadRedOverGreenLinear": 2.4015,
+ "sides": {
+  "cheekHisLeft": {
+   "pointsInTheBox": 102,
+   "pointsWithWeight": 565,
+   "redOverGreenTimesTheForeheadsBefore": 1.3349,
+   "factorOnGreenAndBlue": 1.1919,
+   "redOverGreenTimesTheForeheadsAfter": 1.1196,
+   "meanAsLevelsAfter": [
+    219.7,
+    140.8,
+    136.7
+   ]
+  },
+  "cheekHisRight": {
+   "pointsInTheBox": 119,
+   "pointsWithWeight": 588,
+   "redOverGreenTimesTheForeheadsBefore": 1.2815,
+   "factorOnGreenAndBlue": 1.1442,
+   "redOverGreenTimesTheForeheadsAfter": 1.1217,
+   "meanAsLevelsAfter": [
+    219.8,
+    140.7,
+    135.2
+   ]
+  }
+ },
+ "picture": {
+  "size": [
+   2048,
+   2048
+  ],
+  "texelsWithWeight": 483242,
+  "texelsChanged": 405523,
+  "trianglesWalked": 2738,
+  "redChangedTexels": 0,
+  "greatestRiseInLevels": {
+   "G": 12,
+   "B": 12
+  },
+  "png": {
+   "file": "/dev/shm/s1/b7291/face-colour.SCRATCH_cheeks.png",
+   "bytes": 1754339,
+   "sha256_8": "865c66f7"
+  }
+ },
+ "scratchHead": {
+  "file": "/dev/shm/s1/b7291/donnie-head.film.SCRATCH_cheeks.glb",
+  "bytes": 9485692,
+  "sha256_8": "fbb5e51c",
+  "theOldBinaryChunkStandsUnchangedInIt": true
+ }
+}

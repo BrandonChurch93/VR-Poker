@@ -16286,3 +16286,70 @@ RECORDS: b7274_cheek_patch_cause_by_file.reads.json
 88478c43. Nothing mended, named, offered or laid. No head
 file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7291 (1): the three runs, the counts and the forecast, before the start, written 6:11 PM MT Dec 12: item 281
+Item 281 (B7291 (1)): THE THREE RUNS, THE COUNTS AND THE
+FORECAST, pushed BEFORE the start. pgrep 0.
+ONE START of one tool (three_runs_at_rest_from_the_seat.
+tool.mjs, parsed once by node --check): one page server on
+the join's tree 0743e0b4e (read only), one browser opened
+once, three page loads one after another; film, 1920 x
+1080, night.later seed 3, the eye at 0,1.2,0.9 aimed
+0.79,1.25,0, 70 degrees, the still at the first tick from
+100 with 60 ticks idle (tick 190 in item 277).
+RUN A: the film as it stands; nothing answered otherwise.
+RUN B: the same, the felt's strength at 0: the page's
+answer for /src/world/lights.ts has the one text
+"feltStrength: 0.14" replaced by "feltStrength: 0" on its
+way to the browser. No line of the file is changed. If the
+text is not found exactly once, B draws no still and says
+so.
+RUN C: the same, his film head answered by a SCRATCH head
+under /dev/shm (fbb5e51c, 9,485,692 B; never a head of
+record, not committed): db9ba1f1 with its one colour
+picture's cheeks changed (scratch_film_head_cheek_texels.
+tool.py, parsed once by py_compile; report
+b7291_scratch_film_head_cheek_texels.report.json): green
+and blue in linear light times 1.1919 (his left) and
+1.1442 (his right), red kept, so the cheeks' red over
+green stands at 1.1196 and 1.1217 times the forehead's
+(the approved copy's 1.128, 1.112; target 1.12). Full
+weight in item 279's boxes, falling to 0 at x 0.030 and
+0.105, y -0.075 and -0.010, normal's z 0. 405,523 texels
+changed of 4,194,304; red changed in 0; greatest rise 12
+levels. The old binary chunk stands unchanged in it; the
+new picture is a PNG of the decoded jpeg.
+MISSES AND LIMITS, first: (a) the scratch picture is the
+jpeg as Python reads it; the browser may read the jpeg a
+level off: C against A is counted outside his head to
+show it. (b) Blue is raised with green: the ruling names
+red over green only. (c) Item 276's box was FILLED in
+76ae4be2: a wider box is counted too. (d) Between runs the
+page goes to about:blank and the tool waits for 3,300 MB
+(25 s at most); if it does not come, or under 30 s of the
+wall are left, it stops there and the runs drawn stand.
+THE COUNTS, each run: deep red (R - G at 60 or more, G
+under 100.0, item 276's bound, the same in every run) in
+box 940,1040,520,590 and in the wider box
+900,1090,470,650; the mean colour at the patch's place,
+columns 989 to 1040, rows 533 to 590; px differing: A
+against 76ae4be2; B and C against A, whole and outside
+his head's box 880,1110,400,700.
+FORECAST:
+F1. A equals 76ae4be2 px for px; deep red 2,144.
+F2. B: the term ADDS light in the shade, so at 0 the
+patch's place is DARKER: mean R, G, B each lower than A's
+by 5 or more. Which way the count goes I cannot say (a
+dark red under R - G 60 leaves the rule): between 800 and
+2,400 in the first box.
+F3. C: at the patch's place G rises 6 to 16 levels, B 4
+to 14, R moves under 3; deep red in the first box 400 to
+1,700; under 500 px differ from A outside his head's box.
+F4. 374 s in all (the tool's wall 395, the lead's bound
+400); least memory 1,650 to 1,720 MB; root's least 2,198
+to 2,206 MB. If the wall comes in C, A and B stand.
+F5. The head answered: A and B db9ba1f1, 7,731,296 B; C
+fbb5e51c. In B the text is found once and replaced.
+Nothing mended, named, offered or laid. No head file of
+record, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

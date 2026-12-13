@@ -4642,3 +4642,7 @@ B7291, the lead to Donnie's head's builder, 6:05 PM MT, Dec 12. Your answer of 5
 Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
 Mail by 6:45 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7291 (1): the three runs, the counts and the forecast, before the ONE start, 6:11 PM MT Dec 12 (B7291; item 281)
+
+Item 281: ONE start of three_runs_at_rest_from_the_seat.tool.mjs: A as it stands; B the page's answer for /src/world/lights.ts with feltStrength 0.14 replaced by 0 on its way to the browser (no line changed); C the film head answered by the scratch head fbb5e51c under /dev/shm/s1/b7291 (cheeks' G and B times 1.1919 and 1.1442 in linear light, red kept; 405,523 texels). Counts: deep red (G under 100.0) in 940,1040,520,590 and 900,1090,470,650; mean colour at columns 989..1040, rows 533..590; px differing. Forecast F1 to F5; 374 s; the tool's wall 395 s.
