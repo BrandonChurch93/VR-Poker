@@ -1,0 +1,111 @@
+# sums.b7647.txt: sums by awk over my own print /dev/shm/men_builder-b6106/b7272/depths.b7643.txt (no repo file, no repo process)
+# need = the most any finger's lowest pad point lies under the top over it, plus 0.5 mm, or 0; floor raise = (the push's highest top + 0.5) less the lowest point, or 0; wrist from the state lines, to 1 mm
+Donnie first count 24 step 0 | top 0.0 | lowest point -158.8 | need 0.0 | floor raise 213.7
+Donnie first count 28 step 1 | top 0.0 | lowest point -106.2 | need 0.0 (change 0.0) | floor raise 161.1
+Donnie first count 36 step 2 | top 0.0 | lowest point -6.6 | need 0.0 (change 0.0) | floor raise 61.5
+Donnie first count 44 step 3 | top 0.0 | lowest point 13.0 | need 0.0 (change 0.0) | floor raise 41.9
+Donnie first count 52 step 4 | top 0.0 | lowest point 1.0 | need 0.0 (change 0.0) | floor raise 53.9
+Donnie first count 60 step 5 | top 24.3 | lowest point 1.0 | need 23.9 (change 23.9) | floor raise 53.9
+Donnie first count 64 step 6 | top 24.3 | lowest point 1.0 | need 23.9 (change 0.0) | floor raise 53.9
+Donnie first count 68 step 7 | top 30.3 | lowest point 1.0 | need 29.9 (change 6.0) | floor raise 53.9
+Donnie first count 72 step 8 | top 30.3 | lowest point 1.0 | need 29.9 (change 0.0) | floor raise 53.9
+Donnie first count 76 step 9 | top 36.3 | lowest point 1.0 | need 35.9 (change 6.0) | floor raise 53.9
+Donnie first count 80 step 13 | top 36.3 | lowest point 7.4 | need 29.5 (change -6.4) | floor raise 47.5
+Donnie first count 84 step 15 | top 42.4 | lowest point 14.0 | need 28.8 (change -0.7) | floor raise 40.9
+Donnie first count 88 step 16 | top 48.4 | lowest point 56.2 | need 0.0 (change -28.8) | floor raise 0.0
+Donnie first count 92 step 17 | top 54.4 | lowest point 88.7 | need 0.0 (change 0.0) | floor raise 0.0
+Donnie first count 96 step 18 | top 0.0 | lowest point 67.9 | need 0.0 (change 0.0) | floor raise 0.0
+Donnie first count 100 step 19 | top 0.0 | lowest point 44.6 | need 0.0 (change 0.0) | floor raise 10.3
+Donnie first count 104 step 20 | top 0.0 | lowest point 18.6 | need 0.0 (change 0.0) | floor raise 36.3
+Donnie first count 108 step 0 | top 0.0 | lowest point 23.3 | need 0.0 (change 0.0) | floor raise 31.6
+== Donnie: counts 109 (24 to 132); highest top 54.4, floor 54.9
+   counts with a point under a top 32; counts with need over 0 32; most need 35.9 at count 76
+   need between drawn steps (first to first): largest rise 23.9 at count 60; largest fall -28.8 at count 88; inside a step largest 15.6 at count 56
+   counts with no stack under any point 69; of them lowest point under 10 mm: 24; of them lifted by the floor: 65, most 213.7 at count 24
+   floor raise: most 213.7 at count 24; largest count to count change -52.9 at count 32
+   wrist steps read on 108 counts: as drawn most 54.4 at count 40 (over 60: 0); with need added most 54.4 at count 40 (over 60: 0); with the floor most 51.4 at count 44 (over 60: 0)
+Vince first count 24 step 0 | top 0.0 | lowest point 5.9 | need 0.0 | floor raise 55.0
+Vince first count 28 step 1 | top 0.0 | lowest point 13.0 | need 0.0 (change 0.0) | floor raise 47.9
+Vince first count 32 step 2 | top 0.0 | lowest point 8.5 | need 0.0 (change 0.0) | floor raise 52.4
+Vince first count 40 step 3 | top 12.3 | lowest point 1.0 | need 6.5 (change 6.5) | floor raise 59.9
+Vince first count 44 step 5 | top 18.3 | lowest point 1.0 | need 2.2 (change -4.3) | floor raise 59.9
+Vince first count 48 step 6 | top 18.3 | lowest point 1.0 | need 11.9 (change 9.7) | floor raise 59.9
+Vince first count 52 step 7 | top 18.3 | lowest point 1.0 | need 8.9 (change -3.0) | floor raise 59.9
+Vince first count 56 step 8 | top 24.3 | lowest point 27.7 | need 0.0 (change -8.9) | floor raise 33.2
+Vince first count 60 step 9 | top 0.0 | lowest point 45.4 | need 0.0 (change 0.0) | floor raise 15.5
+Vince first count 64 step 10 | top 0.0 | lowest point 45.4 | need 0.0 (change 0.0) | floor raise 15.5
+Vince first count 68 step 11 | top 0.0 | lowest point 45.4 | need 0.0 (change 0.0) | floor raise 15.5
+Vince first count 72 step 12 | top 36.3 | lowest point 27.7 | need 4.5 (change 4.5) | floor raise 33.2
+Vince first count 76 step 13 | top 36.3 | lowest point 1.0 | need 29.8 (change 25.3) | floor raise 59.9
+Vince first count 80 step 14 | top 36.3 | lowest point 1.0 | need 35.9 (change 6.1) | floor raise 59.9
+Vince first count 84 step 15 | top 42.4 | lowest point 1.0 | need 32.2 (change -3.7) | floor raise 59.9
+Vince first count 88 step 16 | top 42.4 | lowest point 1.0 | need 41.8 (change 9.6) | floor raise 59.9
+Vince first count 92 step 17 | top 48.4 | lowest point 1.0 | need 47.9 (change 6.1) | floor raise 59.9
+Vince first count 96 step 18 | top 48.4 | lowest point 1.0 | need 38.9 (change -9.0) | floor raise 59.9
+Vince first count 100 step 19 | top 0.0 | lowest point 27.7 | need 0.0 (change -38.9) | floor raise 33.2
+Vince first count 104 step 20 | top 0.0 | lowest point 45.4 | need 0.0 (change 0.0) | floor raise 15.5
+Vince first count 108 step 21 | top 0.0 | lowest point 43.1 | need 0.0 (change 0.0) | floor raise 17.8
+Vince first count 112 step 22 | top 54.4 | lowest point 36.6 | need 18.3 (change 18.3) | floor raise 24.3
+Vince first count 116 step 23 | top 54.4 | lowest point 25.6 | need 29.3 (change 11.0) | floor raise 35.3
+Vince first count 120 step 24 | top 54.4 | lowest point 9.7 | need 45.2 (change 15.9) | floor raise 51.2
+Vince first count 124 step 25 | top 60.4 | lowest point 7.5 | need 53.3 (change 8.1) | floor raise 53.4
+Vince first count 128 step 26 | top 60.4 | lowest point 9.6 | need 51.3 (change -2.0) | floor raise 51.3
+Vince first count 132 step 27 | top 0.0 | lowest point 13.0 | need 0.0 (change -51.3) | floor raise 47.9
+Vince first count 136 step 28 | top 0.0 | lowest point 13.0 | need 0.0 (change 0.0) | floor raise 47.9
+Vince first count 140 step 29 | top 0.0 | lowest point 13.3 | need 0.0 (change 0.0) | floor raise 47.6
+Vince first count 144 step 30 | top 0.0 | lowest point 13.3 | need 0.0 (change 0.0) | floor raise 47.6
+Vince first count 148 step 0 | top 0.0 | lowest point 17.0 | need 0.0 (change 0.0) | floor raise 43.9
+== Vince: counts 125 (24 to 148); highest top 60.4, floor 60.9
+   counts with a point under a top 67; counts with need over 0 67; most need 53.3 at count 124
+   need between drawn steps (first to first): largest rise 25.3 at count 76; largest fall -51.3 at count 132; inside a step largest 4.7 at count 36
+   counts with no stack under any point 55; of them lowest point under 10 mm: 8; of them lifted by the floor: 55, most 55.0 at count 24
+   floor raise: most 59.9 at count 40; largest count to count change -26.7 at count 56
+   wrist steps read on 84 counts: as drawn most 54.9 at count 32 (over 60: 0); with need added most 54.9 at count 32 (over 60: 0); with the floor most 54.0 at count 32 (over 60: 0)
+# second sum: counts at or over the felt's level; wrist steps where need changes
+Donnie count 88: need changes -28.8; wrist step as drawn 43.9, with it 40.8
+== Donnie: counts with the lowest point under the felt's level 16; at or over it 93; of those with no stack under any point 53: lowest point under 10 mm on 8; lifted by a floor at 54.9 on 49, most 53.9 at count 48
+   counts where need changes 7, wrist read on 7 of them (wrist read to count 132): largest wrist step with need added 52.3 at count 56 (as drawn 50.9, need change 15.6)
+Vince count 76: need changes 25.3; wrist step as drawn 12.9, with it 26.5
+Vince count 100: need changes -38.9; wrist step as drawn 12.9, with it 39.0
+== Vince: counts with the lowest point under the felt's level 0; at or over it 125; of those with no stack under any point 55: lowest point under 10 mm on 8; lifted by a floor at 60.9 on 55, most 55.0 at count 24
+   counts where need changes 23, wrist read on 17 of them (wrist read to count 108): largest wrist step with need added 53.5 at count 40 (as drawn 53.6, need change 1.8)
+# --- sum.b7647.awk
+BEGIN { FS=" [|] "; c0=0.5 }
+$1 ~ /^B7409 [DV] tick/ { who = ($1 ~ /B7409 D/) ? "Donnie" : "Vince"; cnt=-1; for (i=2;i<=NF;i++) { if ($i ~ /count [0-9]+/) { t=$i; sub(/.*count /,"",t); sub(/ .*/,"",t); cnt=t+0 } if ($i ~ /^wrist /) { t=$i; sub(/^wrist /,"",t); split(t,w,", "); wx[who,cnt]=w[1]; wy[who,cnt]=w[2]; wz[who,cnt]=w[3]; hasw[who,cnt]=1 } } next }
+$1 ~ /^B7643 F/ { split($1,a," "); who=a[3]; split($2,cc," "); cnt=cc[2]+0; split($4,p," "); pt=p[4]+0; if (!((who,cnt) in minP) || pt<minP[who,cnt]) minP[who,cnt]=pt;
+  if ($7 ~ /^point less top/) { split($7,u," "); under=-(u[4]+0); nd=under+c0; if (nd<0) nd=0; if (nd>need[who,cnt]) need[who,cnt]=nd; if (under>0) nin[who,cnt]++ } next }
+$1 ~ /^B7643 H/ { split($1,a," "); who=a[3]; split($2,cc," "); cnt=cc[2]+0; split($3,ss," "); step[who,cnt]=ss[3]; split($4,h," "); H[who,cnt]=h[6]+0; first[who,cnt]=($7 ~ /^FIRST/); if (!(who in lo)) lo[who]=cnt; hi[who]=cnt; if (H[who,cnt]>Hmax[who]) Hmax[who]=H[who,cnt]; next }
+function abs(x) { return x<0?-x:x }
+END { for (wi=1; wi<=2; wi++) { who = wi==1?"Donnie":"Vince"; fl=Hmax[who]+c0; n=0; n0=0; nIn=0; nNeed=0; n0low=0; n0lift=0; mostEmpty=0; maxNeed=0;
+    mr=0; mf=0; mi=0; ms0=0; ms1=0; ms2=0; pf=-1; nw=0; over60_0=0; over60_1=0; over60_2=0; mraise2=0; md2=0;
+    for (c=lo[who]; c<=hi[who]; c++) { n++; nd=need[who,c]+0; r2=fl-minP[who,c]; if (r2<0) r2=0; raise2[c]=r2;
+      if (H[who,c]==0) { n0++; if (minP[who,c]<10) n0low++; if (r2>0) { n0lift++; if (r2>mostEmpty) { mostEmpty=r2; mostEmptyC=c } } }
+      if (nin[who,c]>0) nIn++; if (nd>0) nNeed++; if (nd>maxNeed) { maxNeed=nd; maxNeedC=c } if (r2>mraise2) { mraise2=r2; mraise2C=c }
+      if (c>lo[who]) { dn=nd-(need[who,c-1]+0); d2=r2-raise2[c-1];
+        if (!first[who,c] && abs(dn)>abs(mi)) { mi=dn; miC=c }
+        if (abs(d2)>abs(md2)) { md2=d2; md2C=c }
+        if (hasw[who,c] && hasw[who,c-1]) { nw++; dx=(wx[who,c]-wx[who,c-1])*1000; dy=(wy[who,c]-wy[who,c-1])*1000; dz=(wz[who,c]-wz[who,c-1])*1000;
+          s0=sqrt(dx*dx+dy*dy+dz*dz); s1=sqrt(dx*dx+(dy+dn)*(dy+dn)+dz*dz); s2=sqrt(dx*dx+(dy+d2)*(dy+d2)+dz*dz);
+          if (s0>ms0) { ms0=s0; ms0C=c } if (s1>ms1) { ms1=s1; ms1C=c } if (s2>ms2) { ms2=s2; ms2C=c } if (s0>60) over60_0++; if (s1>60) over60_1++; if (s2>60) over60_2++ } }
+      if (first[who,c]) { if (pf>=0) { d=nd-(need[who,pf]+0); if (d>mr) { mr=d; mrC=c } if (d<mf) { mf=d; mfC=c } printf "%s first count %d step %s | top %.1f | lowest point %.1f | need %.1f (change %.1f) | floor raise %.1f\n", who, c, step[who,c], H[who,c], minP[who,c], nd, d, r2 } else printf "%s first count %d step %s | top %.1f | lowest point %.1f | need %.1f | floor raise %.1f\n", who, c, step[who,c], H[who,c], minP[who,c], nd, r2; pf=c } }
+    printf "== %s: counts %d (%d to %d); highest top %.1f, floor %.1f\n", who, n, lo[who], hi[who], Hmax[who], fl;
+    printf "   counts with a point under a top %d; counts with need over 0 %d; most need %.1f at count %d\n", nIn, nNeed, maxNeed, maxNeedC;
+    printf "   need between drawn steps (first to first): largest rise %.1f at count %d; largest fall %.1f at count %d; inside a step largest %.1f at count %d\n", mr, mrC, mf, mfC, mi, miC;
+    printf "   counts with no stack under any point %d; of them lowest point under 10 mm: %d; of them lifted by the floor: %d, most %.1f at count %d\n", n0, n0low, n0lift, mostEmpty, mostEmptyC;
+    printf "   floor raise: most %.1f at count %d; largest count to count change %.1f at count %d\n", mraise2, mraise2C, md2, md2C;
+    printf "   wrist steps read on %d counts: as drawn most %.1f at count %d (over 60: %d); with need added most %.1f at count %d (over 60: %d); with the floor most %.1f at count %d (over 60: %d)\n", nw, ms0, ms0C, over60_0, ms1, ms1C, over60_1, ms2, ms2C, over60_2 } }
+# --- sum2.b7647.awk
+BEGIN { FS=" [|] "; c0=0.5 }
+$1 ~ /^B7409 [DV] tick/ { who = ($1 ~ /B7409 D/) ? "Donnie" : "Vince"; cnt=-1; for (i=2;i<=NF;i++) { if ($i ~ /count [0-9]+/) { t=$i; sub(/.*count /,"",t); sub(/ .*/,"",t); cnt=t+0 } if ($i ~ /^wrist /) { t=$i; sub(/^wrist /,"",t); split(t,w,", "); wx[who,cnt]=w[1]; wy[who,cnt]=w[2]; wz[who,cnt]=w[3]; hasw[who,cnt]=1 } } next }
+$1 ~ /^B7643 F/ { split($1,a," "); who=a[3]; split($2,cc," "); cnt=cc[2]+0; split($4,p," "); pt=p[4]+0; if (!((who,cnt) in minP) || pt<minP[who,cnt]) minP[who,cnt]=pt;
+  if ($7 ~ /^point less top/) { split($7,u," "); nd=-(u[4]+0)+c0; if (nd<0) nd=0; if (nd>need[who,cnt]) need[who,cnt]=nd } next }
+$1 ~ /^B7643 H/ { split($1,a," "); who=a[3]; split($2,cc," "); cnt=cc[2]+0; split($4,h," "); H[who,cnt]=h[6]+0; if (!(who in lo)) lo[who]=cnt; hi[who]=cnt; if (H[who,cnt]>Hmax[who]) Hmax[who]=H[who,cnt]; next }
+function abs(x) { return x<0?-x:x }
+END { for (wi=1; wi<=2; wi++) { who = wi==1?"Donnie":"Vince"; fl=Hmax[who]+c0; nOn=0; n0=0; n0low=0; n0lift=0; most=0; neg=0; ms=0; nch=0; nwc=0; lastw=-1;
+    for (k=lo[who]; k<=hi[who]; k++) { if (hasw[who,k]) lastw=k; if (minP[who,k]<0) { neg++; continue } nOn++;
+      if (H[who,k]==0) { n0++; r2=fl-minP[who,k]; if (minP[who,k]<10) n0low++; if (r2>0) { n0lift++; if (r2>most) { most=r2; mostC=k } } } }
+    for (k=lo[who]+1; k<=hi[who]; k++) { dn=(need[who,k]+0)-(need[who,k-1]+0); if (dn==0) continue; nch++; if (!(hasw[who,k] && hasw[who,k-1])) continue; nwc++;
+      dx=(wx[who,k]-wx[who,k-1])*1000; dy=(wy[who,k]-wy[who,k-1])*1000; dz=(wz[who,k]-wz[who,k-1])*1000; s0=sqrt(dx*dx+dy*dy+dz*dz); s1=sqrt(dx*dx+(dy+dn)*(dy+dn)+dz*dz);
+      if (s1>ms) { ms=s1; msC=k; ms0=s0; msd=dn } if (abs(dn)>20) printf "%s count %d: need changes %.1f; wrist step as drawn %.1f, with it %.1f\n", who, k, dn, s0, s1 }
+    printf "== %s: counts with the lowest point under the felt's level %d; at or over it %d; of those with no stack under any point %d: lowest point under 10 mm on %d; lifted by a floor at %.1f on %d, most %.1f at count %d\n", who, neg, nOn, n0, n0low, fl, n0lift, most, mostC;
+    printf "   counts where need changes %d, wrist read on %d of them (wrist read to count %d): largest wrist step with need added %.1f at count %d (as drawn %.1f, need change %.1f)\n", nch, nwc, lastw, ms, msC, ms0, msd } }
