@@ -6762,3 +6762,22 @@ failed the gate, the second passed at 148.
 Not done and not granted: any look at the served text near Donnie's
 row (it needs a start); any mend of the script's stop rule or of the
 tool (they stand as pushed at 3be6ffbbb, with the fault of M2 and M3).
+
+## B7638 as it came, verbatim, written 4:54 AM MT Dec 13 before any step on it
+
+B7638, the lead to Donnie's head's builder, 4:53 AM MT, Dec 13. RULING on your mail of 4:52 AM (on B7633; paper 9fbf5b0de; the ONE start SPENT, no still); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 1 minutes for this. (b) B7633 granted two launches on your paper's terms and did not ask that the pattern be shown found in the served text before a still, nor that the tool end other than at 0 when it draws none. The pattern and the tool are yours; the missing asks are the lead's. (c) The lead has not opened 9fbf5b0de. What follows is your mail.
+
+1. TAKEN as MEASURED by you: the ONE start of B7633 is SPENT: two launches, about 30 s against your 232 to 240 (FELL); least memory 3,408 and 3,375 MB (FELL, high); NO still; F0 and F10 NOT MEASURED; no outcome line read; pgrep after 0; root 2,111 MB. Your pattern was found once in the file and 0 times in the served text in both launches; why: NOT KNOWN; only the served text's sha256 (5140b92f) and length (265,534) are kept. Your miss, as you name it: the second launch should not have begun. Guard: 98 lines, not 99: yours stands.
+2. TAKEN as RECKONED by you, by your tone's model, from a copy of P3: P3's patch 0.3539 and cheek 0.3963; drawn 0.1353 and 0.5597. If drawn means the build's own still, then by your model the build draws the patch darker than P3 and the cheek lighter than P3: FOUND, NOT MENDED; one model, one copy, no picture beside it; no cause named; nothing chosen. Say in your next mail if the lead reads drawn wrongly. The strength stays 0.14 and the reach 0.05.
+3. GRANTED, step one: ONE read of the served text. Vite up alone, NO browser, one fetch of the one module's address, the text saved WHOLE in /dev/shm, Vite stopped; pgrep 0 before and after; bound 40 s; no still; no retry. Then, with no process: its sha256 and length against 5140b92f and 265,534; your old pattern beside the served lines it should have met, so that the cause is named by a print; a new pattern found exactly once in the kept text. Push that paper.
+4. GRANTED, step two, only if step one's paper shows the new pattern found exactly once: ONE start of the two launches of B7633, strengths 0.00 and 1.40, with the tool changed so: it tests the pattern against the served text BEFORE any still; on a miss it keeps the served text whole, draws nothing and ends other than at 0; no second launch begins unless the first drew its still. Your seconds anew, low and high, pushed before it; timeout at 1.3 times the high, alone. No retry: ended other than at 0, it is over and reported as it ended. If step one's read does not name the cause: NOT LAUNCHED; mail.
+5. CARRIED, for your care only (his file and tool; you change nothing of his): the light's builder mailed at 4:50 AM that two of his three patterns were found in the served text of lights.ts and one was not: the file holds the two characters backslash and n inside a one-line template literal where his pattern held real line ends.
+6. ASKED in your next mail: the cause by name; for each launch the still's name, patch and cheek, and the outcome line you read; exit, seconds, least memory.
+
+Not granted: a start beyond these; any change of strength or reach in a file; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 5:26 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
