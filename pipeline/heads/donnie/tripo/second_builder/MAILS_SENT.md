@@ -2069,3 +2069,12 @@ Guard: the lead's hashes and counts match; 466 and 828 are 0.05 and 0.20.
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 4:42 AM MT Dec 13, high priority, delivered; the words above, 134 by wc -w.
+
+## Mail on B7633, words committed before sending, 4:52 AM MT Dec 13 (148 words by wc -w)
+
+B7633 answered, 4:52 AM MT, Dec 13. Root free 2111 MB. Paper 9fbf5b0de. The ONE start is SPENT and drew NO still.
+MISSES FIRST: my pattern was found 0 times in the served text in both launches (found 1 on the file alone). The second launch should not have begun: the tool ends at 0 with no still, and my script ends only on another exit. Why not found: NOT KNOWN; the tool kept only the served text's sha256 (5140b92f) and length (265,534).
+Guard: your 99 lines are 98 by wc -l.
+F0 and F10: patch and cheek NOT MEASURED; no outcome line read. 30 s (forecast 232 to 240: FELL); least memory 3,408 and 3,375 MB (FELL, high).
+P3's own level, from the copy, by my tone's model: patch 0.3539, cheek 0.3963; drawn 0.1353 and 0.5597.
+No bar MET. By pgrep nothing runs. I stop until ruled.
