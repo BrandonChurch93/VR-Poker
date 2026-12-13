@@ -185,10 +185,36 @@ try {
     console.log(`NOT STARTED: scratch references/approved gate failed (okCount=${okCount}, status=${manCheck.status})`);
     process.exit(10);
   }
-  console.log(`B7675 START gate=15_OK mem=${memLeast}MB root=${rootLeast}MB shm=${shmLeast}MB`);
+  const startMem = readMemAvailMB();
+  if (startMem < 5600) {
+    console.log(`NOT STARTED: MemAvailable ${startMem}MB < 5600MB gate`);
+    process.exit(10);
+  }
+  console.log(`B7675 START gate=15_OK mem=${startMem}MB root=${rootLeast}MB shm=${shmLeast}MB`);
 
   // Step 1: Film as-is stills (rough as-is already kept at /dev/shm/b7623_out/{v1_base,over_base}.png)
   await drawBatch([shotV1("v1_film_base", "film"), shotOver("over_film_base", "film")], "film_base");
+
+  // Gate (ii) (B7682): new v1_film_base.png must equal kept v1_film_base_kept.png px for px, or stop Outcome D.
+  const pxCheck = execFileSync(
+    "python3",
+    [
+      "-c",
+      `import numpy as np
+from PIL import Image
+a = np.array(Image.open("/dev/shm/b7675_out/v1_film_base.png").convert("RGB"), dtype=np.int16)
+b = np.array(Image.open("/dev/shm/b7675_out/v1_film_base_kept.png").convert("RGB"), dtype=np.int16)
+d = np.abs(a - b)
+diff_px = int((d.max(axis=2) > 0).sum())
+max_diff = int(d.max())
+print(f"PX_GATE diff_px={diff_px} max_diff={max_diff}")
+if diff_px > 0:
+    raise SystemExit(2)
+`,
+    ],
+    { encoding: "utf8" },
+  );
+  console.log(pxCheck.trim());
 
   // Step 2: Apply exact 3 edits in src/world/lights.ts l.1641-1653
   applyLightsEdit();
