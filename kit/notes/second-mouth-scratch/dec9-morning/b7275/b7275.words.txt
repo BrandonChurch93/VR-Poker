@@ -1,0 +1,26 @@
+b7275 words, the second mouth's builder, before any start or read of B7275. Pushed before the runs.
+THE GRANTS (B7275): (1) ONE start: db9ba1f1 (0743e0b4's film head) drawn at the hold in my run tree; no second start on this word; if a file is
+missing I stop and say which. (2) by file only: which film head 07307998 holds for Donnie, whether the three records agree with it there, whether
+the hold's check file stands there; no rebase, no start on it. (3) the row's title may change on scratch only; old and new title in the mail.
+(4) compile the scratch check alone; it draws nothing; exit and seconds. (5) the count of rows 2.000 mm behind a row, by file. (6) the check
+with right 37 and left 36 stays on scratch.
+ONE PROCESS AT A TIME, in this order: the by-file read of 07307998; the one start; its reader; the compile; the count.
+THE START (c277.sh, made from c262.sh by c277.sed; the page tool c229.gen.mjs as pushed, 182aace7dd6c, unchanged): the film tier read ONCE at
+the hold, the file /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (sha256 db9ba1f1825a, read from 0743e0b4 by gh api) handed to the page,
+every shadow on, no light switched, in /tmp/wtJ with bcbbbe7c checked out and put back at 4afd7ee6. lights.ts, materials.ts and config/look.json
+are the same blobs on bcbbbe7c as on 0743e0b4 (MEASURED in Mail 580). The rest of the tree is bcbbbe7c's, not 0743e0b4's: said in the mail.
+ Gates as my paper has them: no start under 1,640 MB memory free or under 3,250 MB disk; the watcher stops under 1,600 MB or under 3,050 MB.
+ TIME: forecast 205 to 215 s (207 to 212 s on the six starts before). THE BOUND: the tool's own wall of 300 s, as on every start before; not
+ lengthened; past it the watcher ends the read from outside and I say so. npm_config_logs_max=1000.
+ FORECAST of the check's number (dark px of the piece under Lum 40 in the box, right / left): right 30 to 45, left 22 to 32; neither 0. The six
+ loop copies of db9ba1f1 are not moved back (0.000 mm) and its fit names no edgeBack, so I forecast the right no lower than the standing film's
+ 38 less 8. Against the limit of record (right 37, left 36): right UNKNOWN which side, left under. I call nothing MET.
+THE READ OF 07307998 (c275.sh as pushed, unchanged; gh api into /tmp/l99 alone; no fetch into my clone): FORECAST: its film head for Donnie is
+ db9ba1f1 again; portraits.json, holds.measured.json and bytes.json agree with it; the hold's check file does not stand there.
+THE COMPILE (c279.sh, new): tsc with no output written, in a folder of my own under /tmp/l99 that holds the scratch check and, beside it, the
+ check as f0e620d0 holds it; src and tools are links into my clone, node_modules a link into the run tree. Nothing is laid in any tree. FORECAST:
+ exit 0, or errors that the unchanged check shows too and none on lines 926, 934, 1112, 1117; 20 to 90 s; bound 170 s.
+THE COUNT (c280.py, new): rows of the standing film's head that stand 2.000 mm (within 0.002) behind another row at their x and y. FORECAST: 6.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
