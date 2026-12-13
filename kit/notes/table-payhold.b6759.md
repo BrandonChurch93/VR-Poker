@@ -8394,3 +8394,8 @@ A sum calls no bar MET. The words of l.91 stay. Nothing named, offered or laid.
 ## 45.237 (12:08:03 PM MT, Dec 13) SLIP SAID: three line numbers of 45.236 set right, read again from the file
 In 45.236: "l.82, to.forEach" is l.85; "potPlace(at0).at (l.89, l.91)" is l.90 and l.91; the header's words "each piece goes to the first place of the heap, from its own on, that is that clear of the two cards and that no piece before it took" are at l.23 to l.24, not l.59 to l.61. The loop that sets the place is l.83 to l.88 as written (next and own at l.83, l.84; at0 at l.86; the while at l.87; next at l.88); push is l.49 to l.56; the bar l.91; the second bar l.94. The finding does not change.
 Nothing named, offered or laid. No bar MET.
+
+## 45.238 (12:08:45 PM MT, Dec 13) the mail of B7766 5's finding SENT 12:08:25 PM, delivered; the clock read alone in its own block before the send
+The mail as sent: kit/notes/b7766/mail.1208.txt (3059 characters by wc -m). B7766 is answered whole: 3 (45.232), 4 (45.233, 45.234), the mail (45.235), 5 (45.236, 45.237). No start is open; no line is typed beyond the seventeen scratch trees; the worktree is 8f1ae744, status 0 lines. I wait on nothing; the beat is kept by hand on this branch, the next by 12:27 PM.
+STATE: agent/blender-table 9b6eac12 not moved (read 12:05 PM). Seventeen scratch trees, none named, offered or laid. Approved 0 lines, 15 OK. The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED. NOT MET list: kit/notes/NOTMET.table.md, nothing taken off, none added since 45.176.
+Nothing named, offered or laid. No bar MET.

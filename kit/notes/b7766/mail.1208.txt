@@ -1,0 +1,32 @@
+DISK: / 1,870 MB free (MEASURED).
+ASKED (B7766 5): by file, what l.91's bar reads and whether any place-seeking that parts the stacks can meet it as worded.
+FOUND: by file, the bar names ONE place for each of the 15 pieces and only a card may move a piece on. A place-seeking that sends one piece on for another stack is RED at l.91. The words stay.
+PAPER (agent/blender-table-trial-payhold0743): aa8f8c9dc7f1e73daa302a3d7844617f93354675, entries 45.236 and 45.237; kit/notes/b7766/sum13.py.txt and sum13.out.txt. No start, nothing typed.
+GUARD: nothing new differs. SLIP of mine: three line numbers in 45.236 set right in 45.237 (below are the right ones).
+
+BY FILE (tests/table.potfree.test.ts, read, not changed):
+Row 1 (l.76): nothing in the ring; the three men push five each on one count (l.49 to l.56).
+WHICH PIECES: all 15 in the order sent (l.85); the first that fails ends the row.
+WHICH NUMBER: the distance across the felt from where the piece WAS SENT (read at l.52, before the table steps) to potPlace(at0) (l.90, l.91); bar under 1e-9 m. It reads x and z alone: no height, no level, no count.
+WHICH RULE: the test's own loop, l.83 to l.88: the greater of the piece's own place and one past the place before; on by one while a stack there is nearer than 3 mm to a card. The header says the same (l.23, l.24). A second bar, l.94: at least one piece at its own place.
+
+THE FINDING, the rest BY SUM, weak:
+1. The bar's 15 places are 0 to 10 and 12 to 15. The reading typed on 8f1ae744 sends 11 of the 15 elsewhere; the sum's number for piece 3 is the print's to the last figure (0.0587022682634499).
+2. At those 15 places 92 of the 105 pairs of outlines cross; in 45 neither holds the other's middle. They cannot be parted across the felt.
+3. They can be parted only by level, and that is set by the order they come to lie in, not by the place: in the order sent 12 pairs at one level; in the order of ends assumed 13; of 200,000 orders drawn the most 26, the fewest 0 (2 orders; 11 levels, 66 mm).
+4. So as worded l.91 can be met with no pair crossing only by leaving the places as today and setting the order the fifteen come to lie in.
+NOT CAST: whether the engine lays those levels in such an order; whether the ways allow it; any heap but these 15; his stack or the keys.
+5. l.91 does not read whether two stacks cross.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat aa8f8c9d, paper branch, by hand, 12:08:04 PM; the loop ended; next by 12:27 PM.
+5. No test of record changed, no build, no start since the three of 12:05 PM, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: aa8f8c9d, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 12:08:25 PM MT. I make no start and type no line; the beat is kept.
+Nothing named, offered or laid. No bar MET.
