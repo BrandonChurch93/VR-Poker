@@ -7684,3 +7684,4 @@ R1. src/scenes/sal/puppet/system.ts and src/scenes/sal/puppet/respond.ts (and ac
 R2. src/scenes/sal/built/index.ts, by rg for registerReach, reach and giver alone (no line of a head read); src/game/game.ts and src/game/events.ts for who pays an ante and who can top up (NOT READ in 45.139 (ii): Sal).
 R3. src/scenes/table/onmove.ts and handsteps.ts once more for what is drawn when the stamp's action comes after the world's way is over (NOT READ in 45.139 (iii) W2).
 The answers go under this heading in a line of their own. No bar MET; nothing named, offered or laid.
+R4, NAMED before it is made (5:32:21 AM MT): src/scenes/men/reach.ts on 07307998, l.795 to l.881 and l.1053 to l.1068, READ ONLY, nothing typed there and nothing sent: whether the giver gives a hand's steps to a push ("ante") that follows a top up (for W2). And my own kept print kit/notes/b7628/c.796aa9b7.s3.Vince.home.txt, its ZZD lines.
