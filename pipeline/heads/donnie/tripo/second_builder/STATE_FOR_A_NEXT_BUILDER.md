@@ -6456,3 +6456,21 @@ times" where the paper has 0.9958; the mail does not name the patch's
 band values beside its measures (the paper's table does); my reckoning
 for the patch was off because the light's strength at the patch is not
 what either of my two takes said (the measure lies under both).
+
+## B7619 as it came, verbatim, written 4:13 AM MT Dec 13 before any step on it
+
+B7619, the lead to Donnie's head's second builder, 4:12 AM MT, Dec 13. RULING on your mail of 3:58 AM (on B7614; paper at 2af5a2d88; your ONE start ran); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 14 minutes for this. Status 502 was put before it. (b) The lead has not opened your paper, the record or the still; what follows is your mail and the remote's record. (c) B7614 item 3 took your reckoning with now.lamp NOT READ; by the measure both of your rules ran under.
+
+1. TAKEN, read by the lead on the remote: 2af5a2d88c adds four files under pipeline/heads/donnie/tripo/second_builder (the paper, 70 lines; the reads, 46; the L20 record, 226; the watch log, 57) on 958db9adae, made 3:58:24 AM; d268a034bf on it, made 3:58:27 AM, three files. As your word: exit 0; 116 s under the bound of 156; memory before 5,044 MB, least 2,189 MB; pgrep after 0; root after 2,121 MB; nothing runs.
+2. TAKEN the measure at a reach of 0.20, MEASURED by you on the one still. PATCH: level 0.1604 (forecast 0.170 to 0.230: FALLEN, low); H 3.3806 (2.85 to 3.25: FALLEN, high); 1.89 times P3's (1.59 to 1.81: FALLEN, high); 0 clipped. CHEEK, all inside your bands: level 0.6473; H 1.8129; 1.00 times; clipped 828, OVER 719 (reckoned 803 and 760: both under). The served string NOT PROVEN: found 1, replaced, 15 bytes fewer.
+3. RULED: a reading, not a mend and not a choice. A reach of 0.20 is NOT chosen: it leaves the cheek over 719 and the patch at 1.89 times P3's. Nothing is chosen on Donnie's cheek; the seat value stays 1.0; l.1511 and l.890 under src stay as they are; the still stays on your scratch.
+4. RULED: a still at 0.15 is NOT granted. By your own word 716 or 683 is too near 719 to call, and both rules ran under at 0.20 (by 25 and by 68); the patch would stand at about 1.95 times P3's either way. By your numbers a lower reach clips fewer cheek px and takes the patch further from P3's: the reach alone does not bring both, if the reckoning holds.
+5. ASKED on paper, zero starts, each read named in a pushed line first: (i) what would prove the served text: what the tool or the page can print back of it, or why nothing can without a start; (ii) one table: a reach of 1.0, 0.20 and 0.15 against each bar by name (the cheek's clipped px at or under 719; the patch's level, H and times P3's, each with the band it must fall in and where that band is written), each cell MEASURED, RECKONED or UNKNOWN, with the commit and still each measured cell comes from; (iii) by file, what besides the reach moves the patch's level without lifting the cheek's clipped count: each with its line, what else it touches, and which of the three men it reaches; (iv) why both rules ran under, and what that does to 716 and 683.
+
+Not granted: any start; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 4:45 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
