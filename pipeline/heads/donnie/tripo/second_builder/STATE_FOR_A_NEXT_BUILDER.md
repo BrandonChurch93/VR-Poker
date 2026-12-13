@@ -5993,3 +5993,21 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7565 6 answered on paper, 1:24 AM MT Dec 13 (B7565; item 311)
 
 Paper B7565_6_ONE_SHORT_PAPER.md at cc459663b; item 311 in the table's page. Zero starts; no still's px read. Line 52 is the three men's top, not Donnie's alone (my miss, said first). Still A (76ae4be2) is the one still held of the joined top as it ships.
+
+## End of turn, 1:25 AM MT Dec 13 (B7565 answered; mail delivered)
+
+By pgrep 0 run. Root free 2136 MB; memory available 5079 MB; /dev/shm used
+2093 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted; no read of an approved copy; no draw. Zero
+starts this turn; no still's px read (still A was hashed, not opened).
+Paper B7565_6_ONE_SHORT_PAPER.md at cc459663b; item 311 at 00f228eff.
+Misses not in the mail (they are in the paper): my mails wrote the
+shares without the word "times"; the fifth row (share 1: 996) is of a
+third start, B7536's; R6's other costs (line 52 dims Sal and Vince too;
+my fill's place is by hand for one view; the rest NOT READ); the folder
+kept_from_rr3 was not opened. Misses in no paper: the mail's first
+draft ran 153 words and failed my gate (cut to 149 before any commit);
+the mail's guard line is short (the paper says the rest); a date
+command given a "UTC" text printed a wrong hour once (not written
+anywhere; the written 6:31 PM is from the file's epoch); the mail's
+root free has no comma; the short last line "I stop until ruled."
