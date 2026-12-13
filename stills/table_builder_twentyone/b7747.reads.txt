@@ -13,3 +13,22 @@ ROUND 1, named at 11:13:19 AM MT, not yet made
      that call it and set n), lines cut to 230 letters.
  1c. at bad9bef0 tests/table.potfree.test.ts l.75 to 100 and
      l.160 to 195 (the rows carried in B7747 1 (iii)).
+
+ROUND 1a and 1b as made, written at 11:14:42 AM MT (1c is made next)
+ 1a made: his lines are money.ts l.15 (footprintHolds taken in)
+ and l.225 to 241 and l.249 at bad9bef0. 1b made: l.150 to 300.
+ROUND 2, named at 11:14:42 AM MT, not yet made (no start)
+ 2a. my own take of the form (first.t14900.bad9bef0.take.json):
+     the data of ONE pot stack, whole, every key (to see
+     whether a toYaw is written).
+ 2b. at bad9bef0 under src/scenes/table (names with KEY left
+     out): a search for toYaw, and a search for startPath in
+     cards.ts (name and line number alone); then in cards.ts
+     the lines of startPath that write the path's data, 70 at
+     most.
+ 2c. at bad9bef0 things.ts: a search for footprintHolds and for
+     the place where a piece on a path comes to rest and takes
+     its height (words: restTop, restingY, layAt, toY; line
+     numbers alone), then 40 lines at most about each of two.
+ 2d. at bad9bef0 money.ts: a search for 'potOf =' and
+     'moneySpotOf =', then 6 lines at most about each.
