@@ -137,3 +137,7 @@ head's file opened or changed. Limit of 32 not changed. No process stopped. No w
 or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the list of
 PAPER_b7445.md; /tmp/b7419's 18 links; the vite of /tmp/wt26. Nothing called MET on scratch. Nothing named,
 placed, offered or laid.
+
+## 6. Added at 12:23 AM MT on B7529 (1): which of the three stands now (the lines above are left as they stand)
+
+Of the three, RESULT_b7002.md's stands now for the folder (/tmp/wt26 is mine by file) and Report 513's stands for the process (who started the vite: NOT READ); RESULT_b7296.md's "is not mine" does not stand.
