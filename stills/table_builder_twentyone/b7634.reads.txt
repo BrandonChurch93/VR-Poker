@@ -18,3 +18,12 @@ ROUND 1 MADE in part (the source lines); my own files next.
 ROUND 2, written 4:48:10 AM MT: on cea4e0a2
  src/scenes/table/cards.ts l.92 to 100 and l.176 to 215;
  src/scenes/table/things.ts l.566 to 632.
+
+ROUND 2 MADE as named.
+ROUND 3, written 4:48:49 AM MT: on cea4e0a2
+ src/scenes/table/things.ts: name and line number alone of
+            standsYet; then the 12 lines from its first line;
+            l.632 to 650;
+ src/scenes/table/cards.ts: name and line number alone of
+            standsYet, stepPaths, layAt; no line printed.
+ And my own files named in round 1, now.
