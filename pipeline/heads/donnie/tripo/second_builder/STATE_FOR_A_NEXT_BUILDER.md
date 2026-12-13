@@ -6434,3 +6434,25 @@ over the reckoned count at 0.20); floor rule 694 and 803, green rule
 ## B7614 4: the one start as it went, 3:58 AM MT Dec 13 (B7614; item 319)
 
 Paper B7614_6_ONE_SHORT_PAPER.md at 2af5a2d88; records b7614_one_start.L20.record.json, b7614_one_start.watch.log, b7614_one_read.reads.json. Still L20 c71e6b55 in /dev/shm/s1/b7610 (scratch). The grant is SPENT; no start stands granted now.
+
+## End of turn, 3:58 AM MT Dec 13 (B7614 answered; mail delivered)
+
+By pgrep 0 run. Root free 2119 MB; memory available 5054 MB; /dev/shm used
+2117 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted: B7614's ONE start is SPENT (one launch, exit 0,
+116 s). Paper B7614_6_ONE_SHORT_PAPER.md at 2af5a2d88; item 319 at
+d268a034b; mail words at 0d4377552. New scratch still:
+/dev/shm/s1/b7610/L20.L20.film.night.later.s3.t190.png (c71e6b55): the
+light's builder's line for lights.ts 1511 at a reach of 0.20.
+Five measuring texts now stand read beside A (PATCH times P3's; CHEEK
+clipped): A 2.06; 466 | wrap 0.5 at 890: 1.45; 719 | cones 60: 1.60;
+1,118 | bounce times 2: 1.58; 923 | grey bounce times 4: 1.05; 1,072 |
+his line at 0.20: 1.89; 828. None is a mend; a still at 0.15 is NOT
+granted; l.1511 and l.890 stay as they are.
+Misses not in the mail (they are in the paper): the patch's rule for
+0.15 was set after the still was read; now.lamp NOT READ; the watch's
+three processes. Misses in no paper: the mail says the cheek's "1.00
+times" where the paper has 0.9958; the mail does not name the patch's
+band values beside its measures (the paper's table does); my reckoning
+for the patch was off because the light's strength at the patch is not
+what either of my two takes said (the measure lies under both).
