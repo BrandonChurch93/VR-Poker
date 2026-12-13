@@ -1,0 +1,246 @@
+B7715 AND B7720: ONE PAPER of the second table builder, 10:16:33 AM MT
+Sunday 13 December. Every number is MEASURED (command named), STATED
+or UNKNOWN. Headset: UNKNOWN against every seconds number. NOT CAST
+by the first table. Nothing is called MET, nothing chosen, named,
+offered or laid. Findings are FOUND, NOT MENDED. The reads file
+b7715.reads.txt (rounds 1 to 13, beside this paper) names each read
+before it was made.
+
+1. MY MISSES
+ a. My mark on the still of B7705 (6): I wrote that the lines point
+    "from outside"; they begin 14 px from the middle (42 at three
+    times), ON the stack (STATED from my own look). The marked
+    copies stay; remade only by the lead's word.
+ b. Two small reads not named first (1987 places against seed 2's
+    for paper A; tests/table.letgo.test.ts l.676-696 line numbers
+    for paper B).
+ c. Round 1 c. of b7715 was left out of its command, made in round 2.
+ d. A first make of the tenth print lacked a guard; made again
+    before any run; the first was never run.
+ e. FALLEN FORECASTS of mine: Q3 (both clauses, both nights); Q4 (two
+    clauses); in round 8 "new with no lander BOTH 2 NEITHER 2" in the
+    landing rows (they give 0) and "the way never over 31.5 mm"
+    (most 63.58); S5 of the still (0.0 px, not 40 to 90); round 11
+    "at 14320 the lander is drawn where its take has it" (it is
+    not); round 12 "no line of the print holds the word card" (6).
+ f. The still of B7720 4: my cut's rule took count 14316 by the take
+    alone; at 14316 AND at 14320 the last lander (the 863.00 one on
+    H) is drawn on its way, not lying. See 6.
+ g. I did not read the available column again in the command that
+    made the still's start; the runner's START lines have it.
+ h. A STATUS mail went after my clock read 10:09:47 AM, under the
+    30-minute rule, beside the ONE mail the lead asked.
+
+2. GUARD
+ B7715 calls my mail "of 9:47 AM": my clock read 9:46:17 before and
+ 9:46:47 after it. B7720 1: hash, parent, one commit, things.ts alone
+ 28 in 3 out: all as my fetch has them. Nothing else found to differ.
+
+3. B7715 3, by python3 /tmp/b7715.py <prefix> on my kept rows
+ (script sha256 8e3a2a3f41b35ba49c6794e83d9908782fd43f0ad90b2f9e5a64
+ eed0cd536140; raws b7715.s2.cross.raw.txt, b7715.s1987.cross.raw.txt;
+ pushed 715d2ff3). RECKONED from rows; each landing taken by itself.
+ (i) The book mended. The two stacks that land again on 1987:
+  stack.Donnie.9 at -69.81,62.20 (803 mm since tick 18,452, lands
+  again at 797 mm at 18,841) and stack.Vince.1 at the same x,z (797
+  since 61,115; 791 at 61,443): each sinks 6 mm in place. Why: NOT
+  READ. Mend: taken out of the book from the tick after the last
+  landing row that counts it (18,839; 61,441). 1987 again: C1, C2,
+  V2, H 390 of 390; V 1,345 twice; a1 80; clear turn 80 of 80; 29
+  pairs (28 taken out or woke, 1 rise; 538 to 4,977 ticks).
+  Seed 2 unchanged: 200; 680; 37; 18 pairs, 206 to 6,339 ticks.
+ (ii) Do the two outlines still CROSS (gap at or under 0)?
+                              seed 2 (37)     1987 (80)
+  at its own turn, a middle held   37             80
+  crossing pairs at its own turn   54            117
+  at its least clear TURN:
+   landings that still cross       37 of 37       80 of 80
+   crossing pairs left             55            120
+   a turn of no crossing at all     0              0
+  at its nearest clear PLACE:
+   landings that still cross        9 of 37       32 of 80
+   crossing pairs left             13             57
+   a free place of no crossing     37 of 37       80 of 80
+ (iii) As the game stands (07307998), pairs at one height whose
+  outlines cross, by kind (from the book; the tenth print below
+  MEASURES the same for seed 2):
+                 seed 2                1987
+  BOTH hold       2 (by a rise)        13 (by a rise)
+  ONE holds      37 (by a landing)     80
+  NEITHER       121 (119 landing,     240 (234 landing, 6 rise)
+                     2 rise)
+  all kinds     160                   333
+  most at one tick 27 at 14,316        27 at 39,175
+  NEITHER most    23 at 14,316         24 at 39,175
+  "holds but does not cross": 0 on both nights.
+
+4. THE TENTH PRINT, seed 2, on 07307998 and on H (13599457)
+ Probe /home/user/probes/zz_potcast.print10.test.ts sha256 a9989420c1
+ 7f821197503cacf7f8058122cd2e88c1a25794d91188b9d96bed80 (the ninth
+ plus 84 lines; pushed ba67429d before any run). In tests for the run
+ alone, taken out again. One process each; bound 590 s; no retry.
+ Start A: bash /tmp/b7715.sh                       (9:59:03-10:02:32)
+ Start B: bash /tmp/b7715.sh 135994577fd929f61d2dcb374ff86ceed16774d0
+                                                  (10:05:17-10:08:52)
+ Then python3 /tmp/b7715t.py <prefix> on the landing rows.
+                                   07307998        H 13599457
+  exit                                0               0
+  seconds by the wall               206             213
+  available column, least MB      6,608           6,523
+  available before / after   7,175 / 7,156   7,177 / 7,150
+  / free, least MB                7,772           7,770
+  ticks of the night             71,492          71,492
+  landing rows                      200             200
+  PAIRS BY KIND  BOTH                 2               0
+                 ONE                 37               0
+                 NEITHER            121               0
+  new with a lander: BOTH/ONE/NEI  0/37/119         0/0/0
+  new with none:     BOTH/ONE/NEI  2/0/2            0/0/0
+  the night's distinct pairs        160               0
+  most at one tick, all kinds        27 (14,316)      0
+   BOTH / ONE / NEITHER          1 / 4 / 23       0 / 0 / 0
+  a middle held, not crossing         0               0
+  heights not to the bit              0               0
+  THE POT'S HEIGHTS
+  tallest of the night, mm       809.00          863.00
+   first at tick                 14,311          14,316
+  most stacks at a landing           34 (14,316)     34 (14,316)
+  levels then                        12              21
+  most stacks at one level            7               3
+  THE LANDER'S MIDDLE FROM ITS HOLDER'S (a stack 6 mm under whose
+  outline holds the lander's middle)
+  landers on the felt (743.00)       12              12
+  landers above 743.00              188             188
+   with 1 / 2 / 3 holders      173 / 14 / 1      88 / 0 / 0
+   with NO holder                     0             100
+  the way, mm: least               3.56            3.56
+               middle             36.29           52.62
+               most               63.58           64.06
+ The pot at tick 14,316, "mm x stacks":
+  07307998: 743x1 749x1 755x1 761x1 767x2 773x3 779x4 785x5 791x5
+   797x7 803x2 809x2.
+  H: 743x1 749x1 755x1 761x1 767x1 773x2 779x1 785x2 791x1 797x1
+   803x2 809x2 815x2 821x2 827x2 833x3 839x2 845x2 851x2 857x2 863x1.
+ The land, rise and ticks prints of 07307998 are the ninth's byte
+ for byte; those of H are not 07307998's.
+ FOUND on H (a tree not mine), NOT MENDED: 100 of 188 landers above
+ the felt lie with no stack 6 mm under that holds their middle.
+ What carries them: NOT READ (the print asks the middle alone).
+ sha256 of the prints (b7715.potcast.<tree>.s2.<name>.txt):
+  07307998 cross
+   a4dd31006480149162be344c5dedf6b1c59218d3aa138312a5ed6b6d1800dbc3
+  07307998 crossland
+   33790179fb774c33ad818d378cbd8a874c90c19f7d397dd52d88d450254b7833
+  13599457 cross
+   9b4450f614368ed5fffc1c61fa59fdb1160118a7223177b1fae6a71d5b435f92
+  13599457 crossland
+   4ca8d172b5ce31eb52ef9f2f2ed5f84b25c5d9a47251944664410605d93f69e1
+
+5. EACH FORECAST
+ Tenth print on 07307998 (ba67429d): T1 STOOD, T2 STOOD, T3 STOOD,
+ T4 STOOD, T5 STOOD, T6 STOOD, T7 STOOD, T8 STOOD.
+ Script on its landing rows (dd0184b5): rows, felt, no lander without
+ a holder, new with the lander, tallest 809 or more: STOOD; new with
+ no lander 2 and 2: FELL; the way never over 31.5 mm: FELL.
+ Tenth print on H (dd0184b5, from the lead's carried words alone;
+ the change not read): H1 STOOD, H2 STOOD, H3 STOOD (0 in each
+ kind), H4 STOOD (863.00; 54 mm over; most at one level 3), H5 first
+ clause STOOD (100 with no holder; I wrote at least 20), second
+ clause no test, H6 STOOD.
+ Still (162dff3b): S1 STOOD, S2 STOOD, S3 STOOD, S4 STOOD, S5 FELL,
+ S6 STOOD. Round 11: first clause STOOD, second FELL. Round 12: FELL.
+ Round 13: STOOD as far as the 6 lines go.
+ B7715 3 (715d2ff3): Q1, Q2, Q5 STOOD; Q3 FELL; Q4 FELL.
+
+6. THE STILLS. Not pushed (B7290 (4)); local paths and sha256.
+ A. B7705 (6) / B7715 7: bash /tmp/b7705still.sh, seed 2,
+  night.first, 07307998, from the seat, rough 2720x1530, counts
+  13,340 and 13,600; EXIT 0, 56 s of 214; available least 5,593 MB.
+  In /home/user/stills/b7705/ :
+  strip.t13340.s2.07307998.rough.png          (plain, whole)
+   f3011927e219bb81191c224d8b6f40930f0430354e6bffd5970d8a9b8d12b09d
+  strip.t13600.s2.07307998.rough.png          (plain, whole)
+   d6e15c5f6f391b002abe8b5bec254402a706966054564ee4508bfadd86651b18
+  pot3.t13340.s2.07307998.rough.plain.png     (the pot, three times)
+   0e51ebf218b2895375b08901c43aaa626468e5799012c91e4a19e5cd59658b54
+  pot3.t13600.s2.07307998.rough.plain.png
+   dba762e48c458fa400e94ff1666a898474c40c858b6ca7b9d2be0b1300d659e0
+  pot3.t13340.s2.07307998.rough.marked.png
+   7f3e192a894b0c325646e1e82daf63611821fda1759f3ae4ab5edfa2a2fd8e73
+  pot3.t13600.s2.07307998.rough.marked.png
+   e31f01c52d18f2d880d9810c41ee0d5e1f1896ba6a0e5fd4f2559c8b2d87bf82
+  whole.t13340.s2.07307998.rough.marked.png
+   47f9a80fdd136b4742942016ab1c13c75de0bf8369576b0b0c3387c2b73bdd5f
+  whole.t13600.s2.07307998.rough.marked.png
+   ec88c7bccfb7630440337bf462cc3e3c131254de0c9188cd1c9f378fe8fa6697
+  Marks: magenta the lander stack.You.8, cyan the lying
+  stack.Donnie.8; no word or number in these.
+ B. B7720 4: ONE start, bash /tmp/b7720still.sh (sha256 53fb2964679c
+  ae00ec293edd4e8335fc5c733fe3baae1f1200d186c1fde65fb6): my kept
+  still tool on 13599457 detached and then 07307998 detached, counts
+  14316 and 14320, no file of either tree changed. 10:11:37 to
+  10:13:21 AM, 104 s of 214; four processes EXIT 0 (8, 44, 8, 41 s);
+  available least 5,449 MB (7,169 at its first START line, 7,165
+  after); / 7,782 and 7,770 MB. No retry.
+  Cut by python3 /tmp/b7720cut.py and python3 /tmp/b7720cut.py 14320
+  (no start). In /home/user/stills/b7720/ :
+  PLAIN, whole:
+  strip.t14316.s2.13599457.rough.png
+   a8e9be501060f3de2a9a1e0bc63d0e2dbbeaabd7ce6c5d8796fc2acba2641719
+  strip.t14316.s2.07307998.rough.png
+   39c69230f762f94b493deb2ff9a4f1cfa86f837959afad9931637fb71f2e2660
+  strip.t14320.s2.13599457.rough.png
+   0d18aac5d82a6758b0131cb794853379e537bba5f1a582d4689488fa7685d373
+  strip.t14320.s2.07307998.rough.png
+   3bbf4594344adb6089270eaf2b030b1bbeaf1471459d681c167cc3df9bed6cea
+  PLAIN, the pot at three times:
+  pot3.t14316.s2.13599457.rough.plain.png
+   43413c30e9a1981bd49a266ed131a25b0a640a4c5d55985a71d9ed79e02c576c
+  pot3.t14316.s2.07307998.rough.plain.png
+   f717322e70505ead9f994dd99b640ca12830e23ff4ee9f219e99508429d84446
+  pot3.t14320.s2.13599457.rough.plain.png
+   1902a151ee814a2504631bf593267f16fa6d3362bb3f2265f3fa007d552435af
+  pot3.t14320.s2.07307998.rough.plain.png
+   a670d3b311e49102d03fefe49280941db4b308befd76ff4092c310f369065f3e
+  MARKED, the two trees side by side, each cell NAMED in a black
+  band above it ("H tree 13599457  seed 2  count N  from the seat"
+  and "joined top 07307998  seed 2  count N  from the seat"), H on
+  the left; a magenta line above where stack.Vince.4 is drawn:
+  pots3.t14316.s2.13599457.beside.07307998.rough.marked.png
+   c5610a0ae4cc0d535cdbad9de0a66312f5aa7fcadec330547826dfd7e6356698
+  pots3.t14320.s2.13599457.beside.07307998.rough.marked.png
+   81557936b45bcd43f0a04c4041f742ac689d6e082ed2d2ab8af7f17e76849bf5
+  WHAT THE PICTURES DO NOT HOLD: at both counts the take has 34 pot
+  stacks (863.00 on 21 levels on H; 809.00 on 12 on 07307998), but
+  the last lander stack.Vince.4 (a call of Vince's begun at 14,276)
+  is DRAWN on its way: at 14316 at (-367.18, 779.87, -61.04) mm on
+  both trees; at 14320 at (-197.54, 811.19, -21.91) on H and
+  (-197.54, 786.32, -21.91) on 07307998; its take p is (83.11,
+  863.00, 42.83) and (83.11, 797.00, 42.83). So the 863.00 stack of
+  H lies in neither picture; the tallest stack lying in H's picture
+  is not above 857.00 by the print's row. Whether each of the other
+  33 is drawn where its take has it: NOT COMPARED.
+  WHAT IT WOULD TAKE for the lander lying: one more start of the
+  same tool at a later count, before the pot is taken away. The
+  count at which it is drawn lying is UNKNOWN to my rows (the next
+  landing row is tick 16,058, a new pot). NOT GRANTED; not made.
+  Lines of a look, STATED from my own look, once each: each cell's
+  name stands in white letters in the band; the magenta line stands
+  at the left of each cell, away from the heap.
+
+7. CAN THE PRINT SAY A POT STACK LIES IN A CARD'S OUTLINE?
+ As pushed: NO, on either tree. Its rows hold stacks alone. Six of
+ its lines hold the word card (l.27 an import of pathEnd from the
+ cards file, l.53, l.119, l.121 comments, l.86 and l.88 find the
+ table's one mesh of cards); none writes a column of the land, cross
+ or crossland rows. What the mesh is used for past l.88: NOT READ.
+ The print was not changed for it.
+
+8. STATE
+ Starts of mine in this stretch: A, B, and the still of B7720 4 (the
+ lead writes the count). No retry of any. No line under src, config
+ or tests changed in any tree; the H tree not changed, moved or
+ pushed to; nothing sent to another builder, an owner, the joiner, a
+ reader or the clerk; nothing inside references/approved opened for
+ writing. Home 7a5b884d, changes 0, zz 0, running 0.
+ MY DEFAULT: I hold.

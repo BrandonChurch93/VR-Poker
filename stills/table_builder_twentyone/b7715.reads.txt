@@ -404,3 +404,12 @@ ROUND 13, named at 10:15:18 AM MT before it is made
       cut to 220 letters (the 6 lines themselves). FORECAST: none of
       them writes a column of a row of the land, cross or crossland
       prints; no card's place is asked against a stack's outline.
+
+ROUND 13 as read, written at 10:16:59 AM MT
+ 13a: the 6 lines: l.27 an import of pathEnd from the cards file;
+  l.53, l.119, l.121 comments; l.86 and l.88 find the table's one
+  mesh of cards. None writes a column of a land, cross or crossland
+  row: FORECAST STOOD as far as these 6 lines go. What the mesh is
+  used for past l.88: NOT READ.
+ The paper b7715.paper.txt is written and goes up with this line;
+ 12c (its sha256 and line count) is made after the push.
