@@ -1,0 +1,16 @@
+K7326 THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+K7326 ONE night in part: night.later seed 9, capture, autoplay true, to tick 92420 in 22918 ms; whole nights walked 0
+K7326 cut 18924: action "idle" cut of a laugh true; row B2.r01 sounds to 18940; size laid by drawn step from the cut: 1.0000 0.7500 0.5000 0.2500 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+K7326 cut 18924: pitch deg by drawn step from two before the cut: -7.40 -2.26 -2.21 -1.39 -0.72 1.30 1.12 1.19 1.48 2.49 4.81 8.29 12.68
+K7326 cut 19784: action "idle" cut of a laugh true; row D1.r03 sounds to 19847; size laid by drawn step from the cut: 1.0000 0.9365 0.8730 0.8095 0.7460 0.6825 0.6190 0.5556 0.4921 0.4286 0.3651
+K7326 cut 19784: pitch deg by drawn step from two before the cut: -2.00 -2.19 -2.25 -1.79 0.92 -0.07 -1.13 5.45 7.13 5.25 4.64 9.24 8.52
+K7326 cut 92380: action "call" cut of a laugh true; row D2.r02 sounds to 92457; size laid by drawn step from the cut: 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+K7326 cut 92380: pitch deg by drawn step from two before the cut: 14.00 3.00 -12.11 -7.54 1.07 -0.09 3.08 6.47 10.04 12.91 12.19 11.96 11.96
+K7326 tick 92380: pitch 3.00 before, -12.11 on the cut: a step of -15.11 deg
+     × pin, the trial's own curve: rough: a laugh the game's action cut is not laid over whole on the cut's step: its size there is 0.05 or under, it grows by 0.20 or under a drawn step, and is whole on the tenth drawn step where the row still sounds (night.later 9, the list read: ticks 18924, 19784, 92380) 6ms
+     × pin, 5.00 is the faces' owner's number as he measured and the trial reads 4.97: rough: on the cut at tick 92380 of night.later 9 the head's pitch moves 5.00 degrees or under in the cut's drawn step 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: size laid on the cut's step, tick 18924: expected 1 to be less than or equal to 0.05
+AssertionError: pitch step on the cut, deg: expected 15.11219206416601 to be less than or equal to 5
+ Test Files  1 failed (1)
+      Tests  2 failed (2)

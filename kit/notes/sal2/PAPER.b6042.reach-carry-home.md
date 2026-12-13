@@ -7203,6 +7203,55 @@ COST of ONE start that sees the row fail on 0743e0b4's man.ts and pass on a6f3a7
 one after the other, RECKONED 80 to 120 s (the scratch read of 5:57 PM: about 40 s a run, its walk 22.9 s); bound
 150 s a run, 300 s the start.
 
+## 104. B7326 / B7331: the two scratch rows as pins, ONE start; where each number comes from; the body's laugh after a cut, by file (6:47 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST. (a) Seconds: forecast 80 to 120 s, MEASURED 56 s (under the forecast). (b) The scratch file's
+head comment says "to tick 92,424"; the walk ends on tick 92,420 MEASURED, as the forecast's words have it. (c) My eye's
+words of section 103 ("back about 0.5 s after") were of tick 92380 alone. On the two idle cuts the size laid with
+a6f3a7a2 never comes back whole: largest 0.1001 after tick 18924 and 0.5055 after tick 19784, as the men's own fall of
+the size (the row ending) meets the ease. As it stood those sizes begin at 1.0000 on the cut and fall.
+(d) B7331: the start HAD BEGUN (6:45:37 PM) when B7331 was read; it ran 56 s, under 150 and under 300.
+
+THE START (forecast fa687c5a pushed first; runner run5.sh; one process). MEASURED, 6:45:38 to 6:46:34 PM, 56 s:
+run 1, 0743e0b4's man.ts (sha256 c8e6dd980766) laid in the working tree: exit 1, 28 s, 1 file, 2 failed of 2;
+run 2, a6f3a7a2 (man.ts sha256 38456244cd11): exit 0, 27 s, 1 file, 2 passed of 2.
+Root 2,110 MB before, low 2,096, 2,110 after; memory's low 6,082 MB. Tree back on ff16c96a, status 0, the scratch file
+out of tests/. Whole nights walked: 0 (ONE night in part, night.later seed 9, the list read, to tick 92,420 of 120,000).
+Command of each run: FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men timeout 150 npx vitest run
+tests/zz.sal2.b7326.scratch.test.ts --project unit. Prints: kit/notes/sal2/prints/b7326/b7326.rows.base.txt, .trial.txt.
+
+ROW 1 (pin, the trial's own curve). Size laid by drawn step from the cut:
+  as it stood  18924: 1.0000 0.7500 0.5000 0.2500 0.0000 ...   19784: 1.0000 0.9365 0.8730 ... 0.3651   92380: 1.0000 x 11
+  a6f3a7a2     18924: 0.0222 0.0676 0.1001 0.0854 0.0000 ...   19784: 0.0222 0.0845 0.1747 0.2766 0.3730 0.4494 0.4952
+               0.5055 0.4812 0.4286 0.3651   92380: 0.0222 0.0902 0.2001 0.3416 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 1.0000
+  As it stood: RED ("size laid on the cut's step, tick 18924: expected 1 to be less than or equal to 0.05").
+  a6f3a7a2: GREEN (largest on a cut 0.0222; largest growth 0.1584; 1.0000 on tick 92416, the row sounding to 92457).
+ROW 2 (pin; 5.00 is the faces' owner's number). Pitch on tick 92376 and 92380:
+  as it stood 3.00, -12.11: a step of -15.11 deg: RED. a6f3a7a2 3.00, -1.97: a step of -4.97 deg: GREEN.
+Both as forecast (T1, T2). T3 (the idle cuts, UNKNOWN before): no growth over 0.20 on a6f3a7a2. Pitch step on the idle
+cuts' own step, read and in no row: 18924: 0.05 deg as it stood, 0.16 a6f3a7a2; 19784: 0.06 as it stood, 0.20 a6f3a7a2.
+Neither row says the head is right; neither is in a file of record; both are scratch.
+
+WHERE EACH NUMBER COMES FROM (B7326 (2)): no approved picture, no reader. 0.05, 0.20 a step, whole on the tenth: the
+trial's own reading and curve (0.0222; 0.1584; TRANSITION_BLEND_STEPS + 1 = 10). 5.00 degrees: the faces' owner's
+number as he measured (STATED, B7253 (1), B7283 (7)); what he takes it from: UNKNOWN to me.
+
+THE BODY'S LAUGH AFTER A CUT, BY FILE (B7326 (5); MEASURED by rg and sed of the files of 0743e0b4 and of a6f3a7a2):
+- Whether and how large: src/scenes/men/laughs.ts (the men's), laughOverOf, lines 168 to 177: line 175 gives size 1 on
+  every drawn step from the row's laugh's start to its stop, then a fall in a line to its end; laidOverOf, line 210, is
+  what a drawer calls (handed on by src/scenes/men/laughover.ts:239). Last commits on the file: 2dd7f246b2, a2493a11ce.
+- Laid on the bones: src/scenes/men/laughover.ts (the men's), TRUNK line 26 (spine_1, spine_2, chest, the shoulders,
+  neck, head). Last commits: dee28196f9, e0df671e0a.
+- Asked for and scaled: src/scenes/sal/built/man.ts (Sal's scene's; mine for this one change by B7260): the call at
+  line 2604 of 0743e0b4 (2606 of a6f3a7a2); the size times min(1, look) at line 2615 of 0743e0b4.
+- THE DROP MY EYE FOUND IS MY OWN LINE'S: a6f3a7a2, man.ts lines 2621 to 2625 (easeIn; size x easeIn). On 0743e0b4
+  the men's line 175 lays the laugh whole from the cut's step (1.0000 MEASURED above) and there is no drop of the
+  body's laugh; that whole size in one step is what moved the head 15.11 deg. So the drop and the one-step fall are the
+  two ends of one number. No mend asked, none made.
+
+AS THEY STAND: a6f3a7a2 scratch, named to no one, not offered, not laid; laughover.ts and laughs.ts untouched; no bar,
+limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, /dev/shm/b7293, /dev/shm/b7312, /dev/shm/b7326.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7532,3 +7581,5 @@ on my tree at rest, ff16c96a). (c) The swing of the clip is not called a fault b
 stays "found, not mended", no more.
 
 ADDED with section 103 (B7312): the strip of both ways is drawn and pushed (two cuts); by my eye the body's laugh drops to little at the cut with a6f3a7a2 while the mouth laughs, and is back about 0.5 s after it; the clip's rocks (20.8 px of the head's bone in one drawn step) stand in both rows. The row's words stand on paper only. a6f3a7a2 stays scratch, named to no one.
+
+ADDED with section 104 (B7326): two scratch rows, both titled pin, read in ONE start of 56 s: red on 0743e0b4's man.ts (size 1.0000 on the cut; 15.11 deg), green on a6f3a7a2 (0.0222; 4.97 deg). Their limits come from the trial's own reading and from the faces' owner's 5.00; from no approved picture and no reader. Found, not mended: the body's laugh dropping at the cut with a6f3a7a2 is my own line's (man.ts 2621 to 2625); on the idle cuts at 18924 and 19784 it does not come back whole (0.1001, 0.5055 at most).
