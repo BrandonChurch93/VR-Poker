@@ -2236,3 +2236,5 @@ setting. Paper 9da3a589a; item b5874d34e. Sheet attached:
  sha256 f7d2a7a2664b8a5a6733c2bf63e77fcf76a419e118f7f6e257da6be9b12d8639.
 Root 2078 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop
 until ruled.
+
+SENT by 9:18 AM MT Dec 13, high priority, delivered; the words above, 134 by wc -w; ONE attachment: the whole sheet (git-ignored).

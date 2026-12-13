@@ -7500,3 +7500,42 @@ Paper B7696_6_THE_TWO_SHADOWS_AND_THE_SHEEN_UNDER_X1.md (9da3a589a).
 The words are in B6356 item 334. The ONE start of B7696 4, 5 is
 SPENT: S1, S2, S3 each ended at 0. No retry made. No start stands
 granted. Nothing chosen. No read of the copy. No bar MET.
+
+## End of turn, 9:18 AM MT Dec 13 (B7696 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2078 MB; memory available 5017 MB; /dev/shm
+used 2159 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper 9da3a589a (the two shadows and the lights' sheen under X1);
+env, start script, pattern print 55388f551; the print e247ec6b5; item
+334 at b5874d34e (its second line wrapped after); mail's words at
+9a4cd7836 (134 by wc -w), sent high priority, delivered, with ONE
+attachment: deliver/b7696/b7696_sheet.A_X1_S1_S2_S3_P3.jpg (sha256
+f7d2a7a2...), git-ignored, in no commit.
+The ONE start of B7696 4, 5 is SPENT: three launches (S1, S2, S3),
+each ended at 0, 324 s, no retry. NO start stands granted. NO read of
+the copy stands granted; the copy was NOT opened. Stills kept:
+/dev/shm/s1/b7696/S<n>.S<n>.film.night.later.s3.t190.png with their
+records, logs and watch.log. Nothing chosen; no file changed under
+src, config, tests or the heads of record.
+Misses in the paper and not in the mail: F1 stood only at its low
+edge (point 0.3196, measured 0.3030); S3 is the LIGHTS' sheen on his
+face material only, the surround's sheen NOT READ; the jsons' "what"
+lines say B7678 and the sheet's json calls the whole sheet "holds px
+of P3: false" (WRONG; the right word is beside it); castShadow false
+is taken as the shadow's strength at 0, NOT measured; S1 turned the
+top's shadow off at EVERY seat; 33 skin px clipped in S1; a setting
+for his face alone is NOT READ.
+Misses in no paper until this line: least memory by launch is by my
+own cut of watch.log at 106 s and 213 s, not by the tool. The tool's
+inner wall was 118 s a launch (the script's timeout 123 less 5): the
+slowest launch took 110.9 s, so 7 s of room; I did not say so before
+the start. That S3's text reached the shader is by its effect alone
+(cheek down 0.0093; 20,193 px moved in his head's box against X1's
+20,172): I read no shader log. The env sources b7678_env.sh and so
+also exports X1's and X2's texts, unused. I opened the WHOLE sheet
+once by eye after it was drawn (it holds the copy's cell as kept):
+a look at my own sheet, not a read of the copy; named here. The
+mail says 9:17 AM, the minute its words were made. Item 334's second
+line was over 76 columns as pushed at b5874d34e and was wrapped
+after. The mail does not say that the third launch was IN within
+three minutes of the ruling; the paper's start section and STATE do.
