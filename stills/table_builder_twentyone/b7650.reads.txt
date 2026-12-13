@@ -92,3 +92,11 @@ ROUND 5, named before it is made (no start): python3
  here as b7650b.py.txt with its forecast W1 to W4; its print
  whole. And the lines of b7622.run.txt and of any b7611 run
  file in /home/user/prints that hold "s by the wall".
+
+ROUND 5, written 5:26:10 AM MT: the read b7650b.py ENDED WITH EXIT 1
+ and printed no count: my cut of its head took out the two
+ import lines. A fault of MY script. Mended by putting the
+ two lines back, nothing else; the forecast W1 to W4 is as
+ pushed; the mended text is pushed here before it is run
+ again. Read from the run files: seed 1987 took 362, 405 and
+ 370 s (b7611) and 394 s (b7622), each MEASURED then.

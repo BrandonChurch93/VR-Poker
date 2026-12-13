@@ -6,6 +6,8 @@
 #  W2. Pieces whose world height changes after the way has ended: between 1 and 8.
 #  W3. Pieces whose last drawn place is off the world's by more than 1 mm (rows my probe ended early): 0 to 8.
 #  W4. The drawn height on E is the last drawn height: 90 in 100 of the pieces or more.
+import sys
+from collections import defaultdict
 from collections import defaultdict
 def load(F):
     pots=[]; cur=None
