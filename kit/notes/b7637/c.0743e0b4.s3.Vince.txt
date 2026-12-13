@@ -1,0 +1,30 @@
+commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 1 (?? tests/zz_holdread.test.ts ); / free 1911 MB; START 4:55:40 AM; available 7365 MB
+COMMAND ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+ ❯ |unit| tests/zz_holdread.test.ts (1 test | 1 failed) 11ms
+     × prints the span 9ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/zz_holdread.test.ts > zz wrist read > prints the span
+TypeError: Cannot set properties of undefined (setting 'Donnie')
+ ❯ tests/zz_holdread.test.ts:36:61
+     34|   it("prints the span", async () => {
+     35|     const t0 = Date.now();
+     36|     (await import("../src/scenes/table/money")).TOPUP_TRIAL.Donnie = {…
+       |                                                             ^
+     37|     (await import("../src/scenes/table/money")).TOPUP_TRIAL.Vince = { …
+     38|     const read = await readTheList();
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed (1)
+   Start at  11:55:41
+   Duration  2.59s (transform 1.87s, setup 0ms, import 2.41s, tests 11ms, environment 0ms)
+
+exit 1 seconds 3.717; / free 1911 MB; END 4:55:44 AM; available 7364 MB
+LOWS in 4 reads a second apart: memory available 7025 MB, / free 1899 MB

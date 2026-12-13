@@ -7487,3 +7487,20 @@ FORECAST:
 - Not worded by a letter: a step over 60 at or before 28,700, or the stack off the world on 28,655 to 28,700. If printed, it is said as printed, by tick and number.
 - How it is read: hand_R steps from the man's lines ("| step S parts"), all 264; the stack from the ZZD lines ("off-world"). Second road: hand_R's places on 28,600 to 28,700 against the kept print of the other probe; steps reckoned again from the places.
 - Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
+
+## 45.130 B7637 (4): the ONE start is SPENT. OUTCOME D: exit 1. A RED, said as a red (4:56:52 AM MT)
+
+MEASURED (print kit/notes/b7637/c.0743e0b4.s3.Vince.txt, 30 lines; lows kit/notes/b7637/c.lows.txt):
+- commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes 1 (the one probe); START 4:55:40 AM, END 4:55:44 AM; ONE process; processes 0 before and after; the probe out, tree clean.
+- exit 1, seconds 3.717 (the script's line); vitest's own "Duration 2.59s". The forecast was 43, low 37: UNDER the low, because it ended at its first line.
+- The red, its line and number: "FAIL |unit| tests/zz_holdread.test.ts > zz wrist read > prints the span / TypeError: Cannot set properties of undefined (setting 'Donnie') / tests/zz_holdread.test.ts:36:61". "Test Files 1 failed (1), Tests 1 failed (1)", "tests 11ms".
+- Lows in 4 reads a second apart: memory available 7,025 MB, / free 1,899 MB. Before 7,365 and 1,911; after 7,364 and 1,911.
+- Not one ZZW, ZZD, ZZH or ZZR line was printed. NOTHING IS SETTLED: no largest hand_R step, no tick. "0743e0b4 counts 78 to 167" stays NOT DONE.
+
+By file (MEASURED, no start): the probe's l.36 and l.37 are "(await import("../src/scenes/table/money")).TOPUP_TRIAL.Donnie = ..." and ".Vince = ...". TOPUP_TRIAL stands 0 times in money.ts on 0743e0b4, 3 times on 796aa9b7 and on d8ea58d1. The probe names TOPUP_TRIAL on those two lines only; every other name it opens stands on 0743e0b4 (45.129).
+
+MY SLIP, owned: read 1 of 45.128 was "does every name the probe opens stand there". I read the ten import lines at the head (l.14 to l.23) and did not read l.36, l.37, which open money.ts inside the test. 45.129 wrote "all ten stand" and the start was made on that. The same slip is in 45.127 (iv), where I named this probe for 0743e0b4. The start of B7637 (4) is spent on my miss. No retry was made.
+
+What a read of 0743e0b4 would take (worded, NOT asked, NOT made): the same probe with l.36 and l.37 left out, as an untracked file under another sha256 (on 0743e0b4 there is no trial to set); ONE process; the forecast and the outcomes A to D of 45.129 unchanged. It needs a start, and none is granted.
+
+NOT MET list: no line added (the red is of my probe on that tree; no finding on the game). Nothing taken off.
