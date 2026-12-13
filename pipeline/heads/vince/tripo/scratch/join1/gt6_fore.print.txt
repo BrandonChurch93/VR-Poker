@@ -1,0 +1,41 @@
+capped: root 2177 MB, /dev/shm 3347 MB, memory 6552 MB free, 6:29:55 PM
+gt6_fore.py | the bound 30 s | at the start root free 2176 MB, memory available 6552 MB (no run with either under 1,640 MB), /dev/shm 3346 MB
+the film box's marks: /dev/shm/join1/f2b_marks.txt | git blob d983a663970f47f6391400cbdf7dd94b8598de2d | xL xR yU yD = (604, 658, 366, 377)
+STILL A, film as it stands (Vince's own top light's shadow 0.55):
+  STILL /dev/shm/join1/gt4_stills/film_placed/vince_film_seat_laugh_t60.png | 1248767 B | sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 47 | 16 to under 32: 195 | 32 to under 48: 32 | 48 and over: 206 | mean of the sum 89.51 | under 32 in all: 242
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 195.48 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 108.18 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 12 | 32 to under 48: 16 | 48 and over: 7 | mean of the sum 39.33 | under 32: 12
+      kind 3+4   (tongue + gums): 76 px | under 16: 2 | 16 to under 32: 70 | 32 to under 48: 3 | 48 and over: 1 | mean of the sum 26.55 | under 32: 72
+      kind 4     (gums): 148 px | under 16: 8 | 16 to under 32: 108 | 32 to under 48: 7 | 48 and over: 25 | mean of the sum 37.16 | under 32: 116
+      kind 5     (mouth_interior): 50 px | under 16: 37 | 16 to under 32: 5 | 32 to under 48: 6 | 48 and over: 2 | mean of the sum 14.65 | under 32: 42
+      the kinds' px add to 480; the opening's px 480: equal
+STILL B, Vince's own top light's shadow off (0):
+  STILL /dev/shm/join1/gt5_stills/film_vinceoff/vince_film_seat_laugh_t60.png | 1250744 B | sha256 2e01572baf2b0f91214112c189aa55702f17fc574c05f94afb7deda88d30bcfc
+    its head file: public/assets/men/vince-head.film.glb | 9989532 B | sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 | 28273 points, 50600 triangles | kinds: 0+5: 148; 1: 2462; 2: 2462; 3: 333; 3+4: 247; 4: 1995; 5: 4016
+    the page's head mesh is the file's by its points' count, its triangle list's length and sum: YES
+    THE OPENING: 480 px | under 16: 39 | 16 to under 32: 25 | 32 to under 48: 198 | 48 and over: 218 | mean of the sum 96.30 | under 32 in all: 64
+      kind 0+5   (skin + mouth_interior): 0 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 0 | mean of the sum nan | under 32: 0
+      kind 1     (teeth_upper): 170 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 170 | mean of the sum 193.43 | under 32: 0
+      kind 2     (teeth_lower): 1 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 0 | 48 and over: 1 | mean of the sum 134.31 | under 32: 0
+      kind 3     (tongue): 35 px | under 16: 0 | 16 to under 32: 0 | 32 to under 48: 23 | 48 and over: 12 | mean of the sum 52.96 | under 32: 0
+      kind 3+4   (tongue + gums): 76 px | under 16: 1 | 16 to under 32: 4 | 32 to under 48: 67 | 48 and over: 4 | mean of the sum 41.31 | under 32: 5
+      kind 4     (gums): 148 px | under 16: 5 | 16 to under 32: 15 | 32 to under 48: 102 | 48 and over: 26 | mean of the sum 49.42 | under 32: 20
+      kind 5     (mouth_interior): 50 px | under 16: 33 | 16 to under 32: 6 | 32 to under 48: 6 | 48 and over: 5 | mean of the sum 18.00 | under 32: 39
+      the kinds' px add to 480; the opening's px 480: equal
+the two maps of kinds are the same px for px: YES
+the curve's own turn: bytes of A made linear and brought back are A's bytes: YES; B's: YES
+  strength 0.55: (a) the opening 480 px, under 16: 47, under 32: 242 | by part: gums 116, tongue and gums 72, lining 42, tongue 12 | (b) my marked film box: 660 px, under luma 32: 209 (31.7 of 100)
+  strength 0.35: (a) the opening 480 px, under 16: 43, under 32: 195 | by part: gums 112, tongue and gums 41, lining 40, tongue 2 | (b) my marked film box: 660 px, under luma 32: 164 (24.8 of 100)
+  strength 0.15: (a) the opening 480 px, under 16: 40, under 32: 75 | by part: gums 27, tongue and gums 8, lining 39, tongue 1 | (b) my marked film box: 660 px, under luma 32: 45 (6.8 of 100)
+  strength 0.00: (a) the opening 480 px, under 16: 39, under 32: 64 | by part: gums 20, tongue and gums 5, lining 39, tongue 0 | (b) my marked film box: 660 px, under luma 32: 34 (5.2 of 100)
+THE READER'S CHECK ON ITSELF (at 0.55: 242; with the shadow off: 64): it gives 242 and 64: HELD
+THE FORECAST (a sum from two stills made linear; not a measure of film; it takes as given that a px's light goes with the strength in a straight line between the two stills, and that the bytes are the sRGB curve of the light):
+    Vince's own top light's shadow at 0.35: 195 px under luma 32 in the opening of 480; the box 24.8 of 100
+    Vince's own top light's shadow at 0.15: 75 px under luma 32 in the opening of 480; the box 6.8 of 100
+ended in 2.5 s. No file was written; nothing was made or drawn.
+capped: exit 0
