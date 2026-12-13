@@ -62,3 +62,7 @@ ROUND 2 NAMED at 7:43:02 AM MT, nothing of it made yet. No start.
  b. by awk on the rise print: the count of rows that rise 11.985
     mm or more in the tick (two steps).
  Y4 the count of b. is 14 to 18.
+
+ROUND 2 MADE by 7:43:07 AM MT: the table of 64 lines made, none
+over 80 letters; its first 3 lines looked at. Y4 STOOD: 16 rows of
+12 mm. No further read; no start.

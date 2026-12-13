@@ -1,0 +1,175 @@
+B7688, PAPER OF THE TABLE'S SECOND BUILDER, written 7:43:56 AM MT, Dec 13.
+ONE start made, as granted in B7688 (5); no retry. NOT CAST by the
+first table. Headset: UNKNOWN. Nothing MET, nothing chosen, nothing
+offered. FOUND, NOT MENDED. No file of record changed; my probe was
+in tests for the run alone and is out. Reads and checks named
+first: b7688.reads.txt (8f47aa73, 7114d6e1).
+
+MY MISSES
+ 1. Y3, a forecast of my script, FELL: 13 steps, I forecast 2 to
+    12. Written and pushed (7114d6e1) before any further read.
+ 2. I named my script's print read whole; I read it through a sed
+    that drops the M1 words and shortens two names.
+GUARD: nothing in B7688 found to differ from my papers. (You have
+my second mail at 7:31 AM; I wrote it at 7:30:44 AM.)
+
+THE START: bash /tmp/b7688.sh (pushed as b7688.sh.txt; 8 lines
+differ from b7679.sh: the seed and the names), seed 1987 on
+07307998 detached, one process, the seventh print unchanged
+(sha256 91e9cd59...f48d). 7:35:48 to 7:41:57 AM MT. EXIT 0; 367 s
+by the wall, Duration 365.51 s (Headset: UNKNOWN). Available
+column 7,166 MB before, 6,505 at the least, 7,164 after; / 7,895
+MB before, 7,867 at the least, 7,891 after. Running 0 before and
+after; home 7a5b884d, 0 changes, zz 0.
+ H1 STOOD: EXIT 0 in 367 s.
+ H2 STOOD: the ticks print's sha256 is cdf2887c...faaaf, that of my
+    kept b7655.potcast.07307998.s1987.ticks.txt.
+ H3 STOOD: 64 risings over 122,309 ticks.
+ H4 STOOD: 64 with a tie.
+ H5 STOOD: risings on the rows of a pot's push: 0.
+ OUTCOME T1 by its letter: on that night too each rising has a tie.
+
+(6) EACH RISING OF THE 1987 NIGHT WITH ITS TIE (the rise print
+b7688.potcast.07307998.s1987.rise.txt, sha256 7794f47a...de60)
+A rising and its tie: as in paper 6467ecd6. 64 risings of 40
+stacks; all 64 have a tie; 16 of the 64 are of 12 mm in the tick
+(two steps; the tie of a second step is not on the print).
+Columns: tick, riser, height was>to in mm, flat place x,z in mm,
+first tie with its place in the list, class (U: neither stack on
+the kept rows of a push; S: its tie rose the tick before).
+   3758 Vince.14   749>755  -15.29,9.50    You.14@103    U
+   3759 Sal.14     755>761  5.32,-24.89    Vince.14@119  S
+   9048 Vince.13   749>761  -15.29,9.50    You.13@102    U
+  14130 Vince.10   749>755  -15.29,9.50    You.10@99     U
+  14131 Vince.14   755>761  5.32,-24.89    Vince.10@115  S
+  16722 You.11     779>785  45.17,-34.63   You.9@98      U
+  17874 Vince.8    785>791  -61.44,27.60   You.12@101    U
+  18131 You.11     785>797  45.17,-34.63   You.7@96      U
+  18285 Vince.8    791>797  -61.44,27.60   Vince.6@111   U
+  18456 You.11     797>803  45.17,-34.63   Donnie.6@79   U
+  18833 Vince.5    791>797  91.74,2.71     You.5@94      U
+  18839 Vince.8    797>809  -61.44,27.60   You.3@92      U
+  30969 Sal.14     749>761  -15.29,9.50    Vince.12@117  U
+  33509 Vince.13   749>761  -15.29,9.50    Donnie.5@78   U
+  35739 Vince.14   779>785  45.17,-34.63   You.1@90      U
+  38420 Vince.14   785>791  45.17,-34.63   Donnie.13@86  U
+  38421 Sal.14     791>797  70.05,-30.41   Vince.14@119  S
+  41196 Vince.4    749>761  -15.29,9.50    Donnie.1@74   U
+  44763 You.3      749>755  -15.29,9.50    Donnie.5@78   U
+  44764 Sal.12     755>761  5.32,-24.89    You.3@92      S
+  48074 You.0      779>785  45.17,-34.63   Donnie.12@85  U
+  49018 Donnie.38  785>791  -61.44,27.60   Donnie.11@84  U
+  49216 You.0      785>791  45.17,-34.63   Donnie.10@83  U
+  49217 Sal.10     791>797  70.05,-30.41   You.0@89      S
+  49218 Donnie.38  791>797  -61.44,27.60   Sal.11@132    U
+  52136 Vince.5    749>755  -15.29,9.50    You.10@99     U
+  52137 Sal.8      755>761  5.32,-24.89    Vince.5@110   S
+  56029 Sal.4      785>791  70.05,-30.41   You.9@98      U
+  60555 Sal.0      773>779  45.17,-34.63   Vince.11@116  U
+  60922 Vince.13   779>785  -61.44,27.60   Vince.5@110   U
+  61104 Sal.0      779>791  45.17,-34.63   Donnie.7@80   U
+  61107 Vince.13   785>791  -61.44,27.60   You.11@100    U
+  61441 Vince.13   791>797  -61.44,27.60   Donnie.9@82   U
+  61442 Sal.16     797>803  -91.76,17.97   Vince.13@118  S
+  63420 Vince.15   749>755  -15.29,9.50    Sal.6@127     U
+  63421 Sal.20     755>761  5.32,-24.89    Vince.15@172  S
+  67127 Sal.38     785>791  70.05,-30.41   Sal.2@123     U
+  68751 Vince.20   749>761  -15.29,9.50    Donnie.4@77   U
+  71577 Sal.31     779>785  45.17,-34.63   Sal.29@186    U
+  72201 Sal.31     785>791  45.17,-34.63   Sal.27@184    U
+  72202 Sal.39     791>797  70.05,-30.41   Sal.31@188    S
+  73879 Vince.39   749>761  -15.29,9.50    Sal.36@193    U
+  78526 Vince.38   779>785  45.17,-34.63   Sal.26@183    U
+  78532 Sal.23     785>791  -61.44,27.60   Sal.21@178    U
+  78905 Vince.38   785>797  45.17,-34.63   Sal.20@177    U
+  78907 Sal.23     791>797  -61.44,27.60   Vince.15@172  U
+  80439 Vince.36   749>761  -15.29,9.50    Sal.8@129     U
+  86467 Vince.32   749>755  -15.29,9.50    Sal.3@124     U
+  86468 Sal.58     755>761  5.32,-24.89    Vince.32@209  S
+  89106 Vince.25   785>791  -61.44,27.60   Vince.3@108   U
+  89198 Vince.25   791>797  -61.44,27.60   Vince.23@200  U
+  90531 Vince.21   749>755  -15.29,9.50    Sal.22@179    U
+  90532 Sal.55     755>761  5.32,-24.89    Vince.21@198  S
+  95302 Vince.59   749>761  -15.29,9.50    Donnie.7@80   U
+  99658 Vince.57   749>761  -15.29,9.50    Sal.58@235    U
+ 102669 Sal.50     779>785  45.17,-34.63   Sal.22@179    U
+ 102894 Sal.50     785>791  45.17,-34.63   Sal.48@225    U
+ 102895 Vince.54   791>797  70.05,-30.41   Sal.50@227    S
+ 104739 Vince.51   749>761  -15.29,9.50    Sal.3@124     U
+ 109307 Vince.52   749>761  -15.29,9.50    Donnie.7@80   U
+ 112957 Vince.49   749>755  -15.29,9.50    Sal.3@124     U
+ 112958 Vince.59   755>761  5.32,-24.89    Vince.49@246  S
+ 117678 Vince.57   785>791  -61.44,27.60   Donnie.6@79   U
+ 119593 Vince.50   749>761  -15.29,9.50    Vince.30@207  U
+ By flat place: 20 at -15.29, 9.50; 15 at 45.17, -34.63; 13 at
+ -61.44, 27.60; 8 at 5.32, -24.89; 6 at 70.05, -30.41; 1 at 91.74,
+ 2.71; 1 at -91.76, 17.97. The first five are the five places of
+ the 21 of seed 2's night.
+ W1, W2, M1, M2 BY RISING, by /tmp/b7688.py (rule and forecast
+ pushed first, 8f47aa73; print b7688.read.raw.txt), RECKONED from
+ the rows; nothing run beyond the start, nothing typed:
+  M1 (the tie asked within 1e-6): DOES NOT END any of the 64: each
+   tie was found with ===, so each pair is the same to the last
+   bit.
+  The 51 of class U: W1 UNKNOWN, W2 UNKNOWN, M2 UNKNOWN. Not one of
+   the 64 has both its stacks on the kept rows of a push; which of
+   the two lay first is on no kept row.
+  The 13 of class S: each has for tie the riser of the tick before
+   and comes of that rising; it stands or ends with it, and that
+   one is of class U: UNKNOWN. All 8 at 5.32, -24.89 are such
+   steps after a rising at -15.29, 9.50; 4 of the 6 at 70.05,
+   -30.41 after one at 45.17, -34.63; the one at -91.76, 17.97
+   after one at -61.44, 27.60 (by hand from the table).
+  So for this night the rows tell W1, W2 and M2 for none.
+ Y1 STOOD (class E 0). Y2 STOOD (class B 0). Y4 STOOD (16 rows of
+ 12 mm, forecast 14 to 18). Y3 FELL (13 steps).
+ What these risings are: NOT READ. On neither night is one of them
+ at a man's pile but the 6 of seed 2 on a push's rows.
+
+THE EIGHTH PRINT, NAMED ON PAPER ONLY; not made, not parsed, not
+run, NOT GRANTED.
+ What it is: the seventh print with this added and nothing else.
+  1. A book the probe keeps each tick for every stack: the tick
+     since which it has lain at rest (no way, no hand, on the
+     table) without a break.
+  2. On each rise row, after the 7 columns of now: the riser's
+     rest-since tick and its turn (yawOf of kinds.ts); for each
+     tie its rest-since tick, its place in mm, its turn; the flat
+     way between the two; whether the riser's outline holds the
+     tie's middle (footprintHolds the other way round); and for
+     both the words the wide print has already (where, owner,
+     spot, pile).
+  3. It writes nothing of the world; footprintHolds adds to the
+     pile's own tally as now.
+ Its start, if ever granted: seed 2 on 07307998 as B7679 (5), bound
+ 590 s, floors as now, no retry; parsed first; the sha256 pushed
+ first.
+ FORECASTS, guesses, none run:
+  E1 EXIT 0 in 185 to 260 s.
+  E2 the ticks print's sha256 is 465f9ca5...119c.
+  E3 27 rise rows, their first 7 columns as on the seventh's.
+  E4 on 48,616, 52,500 and 62,157 the tie's rest-since is the tick
+     before the rising and later than the riser's.
+  E5 of the 19 off the rows that are not steps, the tie is the
+     later to rest in 12 or more.
+  E6 in 12 or more of those 19 the two lie 31.5 mm or more apart
+     flat.
+ WHAT IT WOULD TELL OF THE 21 (19 and their 2 steps), by row:
+  which of the two lay first: so W2 ENDS (the riser lay first) or
+   DOES NOT END (the tie lay first);
+  whether the lander's outline covers the lying one's middle at
+   its height: so M2 ENDS or DOES NOT REACH, and whether it is
+   W1's case;
+  whether the lying one's outline covers the lander's middle: so
+   whether a lander laid one higher (W1) has a rest by the pile's
+   rule;
+  by the words spot and pile, where the two belong.
+ WHAT IT WOULD NOT TELL: where a lander goes under M2; how far a
+ newcomer climbs under W2; the 1987 night's 64 (a start of its
+ own); what the game as joined does in a headset.
+
+STOOD: H1 to H5, Y1, Y2, Y4. FELL: Y3.
+UNKNOWN: W1, W2 and M2 for all 64 of the 1987 night and for 21 of
+the 27 of seed 2's; what the risings at the table's middle are;
+any other seed; the game as joined in a headset.
+N, C and OLD stay scratch.
