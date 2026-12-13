@@ -1,0 +1,23 @@
+B7685, READS OF THE SECOND TABLE BUILDER, named before they are
+made. Dec 13, Mountain Time. NOT CAST by the first table. No start:
+my start of B7679 (5) had ended (7:22:53 AM) when B7685 came.
+
+ROUND 1 NAMED at 7:29:38 AM MT, nothing of it made yet. All on my wide
+print b7679.potcast.07307998.s2.wide.txt (sha256 aa784987...68ee),
+whose column 2 is the thing's place in world.things.list and
+column 19 its height by String(), the shortest form that reads
+back the same number.
+ a. awk -F'\t' '$1>=52495&&$1<=52502&&($3=="stack.Donnie.18"||
+    $3=="stack.Vince.2"){print $1,$2,$3,$7,$9,$19,$20}'
+ b. the same rows' column 19 read by python3 as a float and written
+    by '%.17g' and float.hex() (17 digits and the bits).
+ c. awk -F'\t' '$1==52500&&$4=="stack"{print $2,$3}' | sort -n
+    (the stacks of the wide print on one tick with their places in
+    the list; 34 lines at the most).
+ K1 on every tick of 52,495 to 52,502 Vince.2 is at 107 and
+    Donnie.18 at 145.
+ K2 Donnie.18's height is 0.82700000000000007 by 17 digits on
+    52,495 to 52,499; Vince.2's is that number on 52,499 to 52,502
+    and another on the ticks it is on a way.
+ K3 on 52,500 every stack numbered 0 to 14 is at a place under 137
+    and every stack numbered 15 or more at 137 or over.
