@@ -4893,3 +4893,7 @@ The start of B7372 (5): tool two_runs_bounce_grey_and_grade_off.tool.mjs (parsed
 - FORECAST of G (per px: A and N carried back through the curve, the bounce's part recoloured; no bloom or grain in it): first box 806 beside 2,144, HELD if 506 to 1,106; wider 2,197 beside 4,381, HELD if 1,697 to 2,697; the first box's mean 186.4, 121.5, 103.1 beside A's 193.5, 120.9, 92.2, HELD if green is within 4 of 121.5 and blue within 6 of 103.1 (a move by hue, not by darkness).
 - FORECAST of K (only A's skin px moved): of A's 2,144 still deep red 1,533, HELD if 1,233 to 1,833; median on A's px 108.4, 43.6, 30.3, HELD if green is 32 to 56 and the linear red over green is over A's 3.422 (forecast 5.70).
 - Measure after: face_extents kind deep in the first box (940,1040,520,590) and the wider (900,1090,470,650), the box's mean R, G, B beside each count; a pair of pictures of the first box, A beside G, at drawn size and at three times.
+
+## B7372 4 to 6: the red by file; one start of two runs; forecast HELD; grey bounce 859 beside 2,144, 7:45 PM MT Dec 12 (B7372; item 292)
+
+Item 292 in B6356 and B6551 holds it: misses first; (a) to (d) by file; the forecast (skin's own colour most, 2.5629; curve 1.4355; light 1.2637; grade 0.7742); the start 7:40:39 to 7:44:27 PM, exit 0, 228 s; G 859 / 2,287 with the first box's mean 186.4, 121.6, 103.2; K 4,541 / 9,853 with 152.0, 72.4, 54.2; forecast HELD on all lines; the pair b7372_first_box_A_beside_G.1x.png (f0ff4648) and .3x.png (124d42b0). Nothing MET.

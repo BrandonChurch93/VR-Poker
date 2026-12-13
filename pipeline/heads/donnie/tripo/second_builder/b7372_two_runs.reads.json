@@ -1,0 +1,109 @@
+{
+ "boxes": {
+  "first": [
+   940,
+   1040,
+   520,
+   590
+  ],
+  "wider": [
+   900,
+   1090,
+   470,
+   650
+  ]
+ },
+ "A": {
+  "first": 2144,
+  "wider": 4381,
+  "ofAsStillDeep": 2144,
+  "enterFirst": 0,
+  "firstBoxMean": [
+   193.5,
+   120.9,
+   92.2
+  ],
+  "widerBoxMean": [
+   148.4,
+   100.8,
+   78.4
+  ],
+  "medianOnAs": [
+   162.0,
+   90.0,
+   62.0
+  ],
+  "medianLinearRedOverGreenOnAs": 3.4222
+ },
+ "runs": {
+  "G": {
+   "first": 859,
+   "wider": 2287,
+   "ofAsStillDeep": 859,
+   "enterFirst": 0,
+   "firstBoxMean": [
+    186.4,
+    121.6,
+    103.2
+   ],
+   "widerBoxMean": [
+    145.1,
+    101.3,
+    84.1
+   ],
+   "medianOnAs": [
+    149.0,
+    91.0,
+    78.0
+   ],
+   "medianLinearRedOverGreenOnAs": 2.7634,
+   "file": "rest.G.film.night.later.s3.t190.png",
+   "sha256": "a5081891856b31c5c00c2b0228afadd57ac9fb0c44f19783d3217a7b5fe05e5a",
+   "pxDifferFromA": 653477
+  },
+  "K": {
+   "first": 4541,
+   "wider": 9853,
+   "ofAsStillDeep": 1525,
+   "enterFirst": 3016,
+   "firstBoxMean": [
+    152.0,
+    72.4,
+    54.2
+   ],
+   "widerBoxMean": [
+    127.5,
+    75.3,
+    58.1
+   ],
+   "medianOnAs": [
+    108.0,
+    43.0,
+    30.0
+   ],
+   "medianLinearRedOverGreenOnAs": 5.8004,
+   "file": "rest.K.film.night.later.s3.t190.png",
+   "sha256": "4c7a50196075077fc53b79f64ba18b7a94f266f7cdf9f87c5e9a389d315f0d0c",
+   "pxDifferFromA": 83738
+  }
+ },
+ "pair": {
+  "what": "the first box (px 940..1040 by 520..590): still A on the left, run G on the right, 4 black px between",
+  "1x": [
+   "b7372_first_box_A_beside_G.1x.png",
+   "f0ff46488062a8f8f08049f3b1a86ffff0b5b87f297ba7872f038a9e71e8b266",
+   [
+    206,
+    71
+   ]
+  ],
+  "3x": [
+   "b7372_first_box_A_beside_G.3x.png",
+   "124d42b06bb03d551c1af4c4f218a45238eac0bc3241063c670c76f7937662bd",
+   [
+    618,
+    213
+   ]
+  ]
+ }
+}

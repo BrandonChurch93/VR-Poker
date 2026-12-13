@@ -8473,6 +8473,82 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No head file changed. Nothing mended, named, offered or
   laid.
 - Tally: 816 cells, 185 not held, 5 not judged.
+292. Added 7:45 PM MT Dec 12: B7372 4 to 6: where the red comes from; one start of two runs.
+  MISSES first; FORECAST HELD; grey bounce 859 beside 2,144.
+  Item 292 (B7372 4 to 6): WHERE THE RED COMES FROM, BY FILE;
+  THEN ONE START OF TWO RUNS (GREY BOUNCE; GRADE OFF).
+  MISSES, first:
+  M1. The record's first line ("what") still names B7355's
+  four runs: the tool's copy kept it. Each run's own line
+  names G and K rightly (found 1, replaced, both).
+  M2. One shell line of mine failed (a quoting error in
+  Python) before the tool was written; redone; no start
+  beside it.
+  M3. Memory's least on run G 2,242 MB, under the 2,300 of
+  my earlier paper (K 2,357); over the tool's floor 1,600.
+  M4. The night's lamp level at tick 190 is NOT READ: the
+  bounce's level stands only as 1.176 times it.
+  M5. Run K turns off more than the grade's multiply (the
+  crown's cap and the rough floor hang on the same switch),
+  and for all men. Said before the start.
+  GUARD: the lead's B7372 1 says "wrong counts in your
+  rule". My paper has wrong TICKS in that rule, no count.
+  My paper stands.
+  (a) The lamp-bounce, src/world/lights.ts line 969: a
+  sky-and-ground light, sky #ffe6c2 (linear 1.0000, 0.7913,
+  0.5395; red over green 1.2637), ground #000000. Level:
+  line 1092 from src/world/look.ts line 62: lamp level x
+  2.4 x 0.49 (config/look.json). No place, no reach, no
+  shadow: it lights a face by how far its normal points up.
+  (b) The skin's own colour picture over A's 2,144 px, by
+  the fit of item 288 (a MODEL): 2,011 on skin, 133 left
+  out. Mean texel 209.7, 136.6, 130.8; linear red over
+  green 2.5629.
+  (c) The men's skin grade (lights.ts 1445 to 1465, Donnie's
+  row line 157): texel x 1.92, 2.48, 2.28 under a mask (mean
+  0.9426 there). It takes red AWAY (x 0.7742) and lifts the
+  level 2.2293 times.
+  (d) The red line: R - G >= 60 and G < 100.0; blue not
+  read. For one hue a px counts only in a band of green:
+  linear red over green 3.422: G 76 to 99; 4.845: 51 to 99;
+  under 2.78: never. Darkness alone CAN carry a px over it.
+  A fourth cause, not among the three: the film's curve
+  (ACES, gain 1.13, 0.93, 0.93), x 1.4355 by my sums.
+  FORECAST pushed (becaf2620): the red comes MOST from the
+  skin's own colour (2.5629), then the curve (1.4355), then
+  the light's colour (1.2637); the grade takes away.
+  THE START: 7:40:39 to 7:44:27 PM, exit 0, 228 s of 300
+  (top 240); G drawn at 115.8 s, K at 225.7 s.
+  COUNTS, deep red px, first box / wider; then the first
+  box's mean R, G, B:
+  A (as it stands) 2,144 / 4,381; 193.5, 120.9, 92.2
+  G (grey bounce)    859 / 2,287; 186.4, 121.6, 103.2
+  K (grade off)    4,541 / 9,853; 152.0, 72.4, 54.2
+  Of A's 2,144 still deep red: G 859; K 1,525 (3,016
+  others enter in K). Median on A's px: A 162, 90, 62; G
+  149, 91, 78; K 108, 43, 30. Linear red over green: A
+  3.4222; G 2.7634; K 5.8004.
+  G moves by HUE (green 120.9 to 121.6; blue up 11). K
+  moves by DARKNESS and hue both (green 120.9 to 72.4).
+  FORECAST HELD, all lines: G first box 806 forecast, 859
+  measured; wider 2,197, 2,287; mean 186.4, 121.5, 103.1
+  against 186.4, 121.6, 103.2. K of A's 1,533 forecast,
+  1,525 measured; median 108.4, 43.6, 30.3 against 108,
+  43, 30.
+  So: with a grey bounce 1,285 of 2,144 leave the deep red
+  and 859 stay. The light's colour is the margin, not the
+  most. NOT READ: a grey skin (no run of it; by sums only).
+  THE PAIR, first box, A left, G right (in my folder):
+  b7372_first_box_A_beside_G.1x.png, sha256 f0ff4648, 206
+  by 71; b7372_first_box_A_beside_G.3x.png, 124d42b0, 618
+  by 213.
+  Records: b7372_two_runs.record.json, .reads.json;
+  b7372_reads_by_file_and_forecast.reads.json. Stills in
+  scratch: G a5081891, K 4c7a5019.
+  No head file changed; no source or config line changed.
+  The tool holds the grey's number 0.817487, as a reading
+  at run time only. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
