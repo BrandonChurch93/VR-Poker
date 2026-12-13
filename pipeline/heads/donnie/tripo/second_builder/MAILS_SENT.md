@@ -1549,3 +1549,13 @@ feltStrength 0.14: src/world/lights.ts line 160.
 Guard: my read stands on efd0c78c, not 76ae4be2. Why: by a MODEL only. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 SENT 5:57 PM MT Dec 12, high priority, delivered; nothing attached.
+
+## Mail on B7291, words committed before sending, 6:15 PM MT Dec 12 (149 words by wc -w)
+
+B7291, 6:15 PM MT, Dec 12. MISSES FIRST.
+(1) THE ONE START STOPPED: my stop rule at 31.4 s, memory 1,583 MB (floor 1,600). No still, no count; B and C never loaded; setting the strength at run time NOT SHOWN. Likely MY FAULT: I read git for (4) beside it (96 and 370 MB, measured after); B7255's run alone held 1,683 MB. Rule now: nothing read beside a start.
+I ask the same start again, alone; forecast 374 s; item 281 stands.
+(4) In part: db9ba1f1 (blob 402b8286) is first made at 3022cca13, "Donnie's second mouth for the join", from 54b92e77 (dbbcddf7d). Loop points and left corner NOT READ.
+Guard: "your film head", "commit of yours": no commit of my branch holds 402b8286; my paper stands.
+Items 281, 282 at e9626d254. Root 2,204 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
