@@ -1,0 +1,83 @@
+FILM: the control cf80c7d9a17622e5; the parts still e2b9494865c4ef39
+   (a) columns 544 to 549, the px read's rule: 544: teeth 6 (rows 536 to 541), dark 10; 545: teeth 4 (rows 536 to 539), dark 11; 546: teeth 5 (rows 536 to 540), dark 11; 547: teeth 6 (rows 536 to 541), dark 10; 548: teeth 6 (rows 536 to 541), dark 10; 549: teeth 6 (rows 536 to 541), dark 10
+       teeth px 33; dark px below 62; the dark over the teeth 1.879; the read by file along the eye 1.801; apart +0.078
+   (b), (c) columns 544 to 549, rows 543 to 553: 66 px (by file the upper teeth's lowest at row 542.23, the lower lip's upper edge at 553.83, the lower teeth's highest at 554.29, the upper lip's lower edge at 535.78)
+       Lum under 32: 61 px; mean colour [64.1, 14.2, 10.2]; mean Lum 24.5; by part: {'gums': 51, 'unsorted': 4, 'not changed': 6}
+       Lum 32 to 64: 4 px; mean colour [85.2, 27.5, 20.2]; mean Lum 39.3; by part: {'tongue': 1, 'unsorted': 3}
+       Lum over 64: 1 px; mean colour [113.0, 56.0, 44.0]; mean Lum 67.3; by part: {'unsorted': 1}
+       the px NOT dark (Lum 32 or over): 5; by part: {'tongue': 1, 'unsorted': 4}; all 66 px by part: {'tongue': 1, 'gums': 51, 'unsorted': 8, 'not changed': 6}
+       part tongue: 1 px; mean colour [79.0, 21.0, 15.0]; mean Lum 32.9; under 32: 0
+       part gums: 51 px; mean colour [63.4, 13.9, 10.1]; mean Lum 24.1; under 32: 51
+       part unsorted: 8 px; mean colour [78.8, 25.1, 18.8]; mean Lum 36.1; under 32: 4
+       part not changed: 6 px; mean colour [70.3, 17.2, 12.0]; mean Lum 28.1; under 32: 6
+   the map, rows 534 to 558, columns 544 to 549: Lum then part a px (S skin, 1 upper teeth, 2 lower teeth, T tongue, G gums, L lining, H hair, B brow, ? unsorted, = not changed, . none of parts 1 to 5)
+       534: 159.3S 160.0S 160.0S 159.0S 158.0S 156.0S   mean 158.7
+       535: 153.2S 160.0? 168.5B 130.0S 145.2S 156.2S   mean 152.2
+       536: 205.11 210.71 210.71 207.81 201.11 198.11   mean 205.6
+       537: 211.71 211.71 211.81 211.01 211.01 210.91   mean 211.4
+       538: 211.81 208.11 208.91 211.81 211.81 211.81   mean 210.7
+       539: 209.91 196.01 205.01 208.91 211.01 211.81   mean 207.1
+       540: 207.81 165.4G 194.11 205.81 208.81 209.81   mean 198.6
+       541: 206.81 122.0G 160.4G 197.01 206.01 207.11   mean 183.2
+       542:  34.4G  20.1G  45.1G  68.1G 146.3G 171.7G   mean 80.9
+       543:  28.3G  28.4G  28.4G  28.4G  28.3G  28.3G   mean 28.4
+       544:  28.4G  28.4G  28.3G  28.3G  28.3G  27.6G   mean 28.2
+       545:  25.8G  25.6G  25.8G  25.8G  26.0G  27.0G   mean 26.0
+       546:  22.9G  22.9G  22.7G  22.7G  22.7G  22.7G   mean 22.8
+       547:  22.7G  22.7G  22.7G  22.0G  22.7G  22.7G   mean 22.6
+       548:  21.8G  21.8G  21.8G  22.5G  22.7G  22.7G   mean 22.2
+       549:  21.8G  21.8G  21.8G  22.5G  22.5G  22.7G   mean 22.2
+       550:  21.8G  21.8G  21.8G  21.8G  22.5G  22.5G   mean 22.0
+       551:  21.8G  21.8G  21.8G  22.7?  22.9?  23.9=   mean 22.5
+       552:  25.8?  25.8?  26.7=  27.9=  29.0=  29.1=   mean 27.4
+       553:  67.3?  58.3?  31.9=  32.9?  32.9?  32.9T   mean 42.7
+       554: 114.6S 114.4S 115.7S 101.2? 103.7? 105.1?   mean 109.1
+       555: 132.7S 133.3S 133.4S 133.5S 134.6S 134.7S   mean 133.7
+       556: 135.2S 134.2S 134.2S 135.3S 137.5S 139.4S   mean 135.9
+       557: 135.3S 135.0S 135.0S 136.0S 139.0S 140.8S   mean 136.8
+       558: 133.8S 133.0S 133.8S 134.8S 135.8S 138.6S   mean 135.0
+ROUGH: the plain 9da0ca59754e210a; b6803's own plain 9da0ca59754e210a; px that differ between the two, the whole still: 0; the part stills: 6edb8306fc69d23c, 542f0ddffd06bd53, bd776e11fb0314a5, 3aa85a735de24013, c454323b58b4142d
+   (a) columns 544 to 549, the px read's rule: 544: teeth 7 (rows 536 to 542), dark 0; 545: teeth 8 (rows 535 to 542), dark 0; 546: teeth 7 (rows 535 to 541), dark 1; 547: teeth 7 (rows 536 to 542), dark 0; 548: teeth 7 (rows 536 to 542), dark 0; 549: teeth 7 (rows 536 to 542), dark 0
+       teeth px 43; dark px below 1; the dark over the teeth 0.023; the read by file along the eye 1.433; apart -1.410
+   (b), (c) columns 544 to 549, rows 543 to 553: 66 px (by file the upper teeth's lowest at row 542.87, the lower lip's upper edge at 553.77, the lower teeth's highest at 554.73, the upper lip's lower edge at 535.27)
+       Lum under 32: 0 px; mean colour none; mean Lum nan; by part: {}
+       Lum 32 to 64: 63 px; mean colour [100.3, 29.0, 21.9]; mean Lum 43.6; by part: {'tongue': 3, 'gums': 29, 'none of parts 1 to 5': 31}
+       Lum over 64: 3 px; mean colour [149.3, 78.7, 63.0]; mean Lum 92.6; by part: {'none of parts 1 to 5': 3}
+       the px NOT dark (Lum 32 or over): 66; by part: {'tongue': 3, 'gums': 29, 'none of parts 1 to 5': 34}; all 66 px by part: {'tongue': 3, 'gums': 29, 'none of parts 1 to 5': 34}
+       part tongue: 3 px; mean colour [108.0, 34.0, 24.7]; mean Lum 49.1; under 32: 0
+       part gums: 29 px; mean colour [97.5, 27.1, 21.0]; mean Lum 41.6; under 32: 0
+       part none of parts 1 to 5: 34 px; mean colour [106.3, 34.5, 26.1]; mean Lum 49.2; under 32: 0
+   the map, rows 534 to 558, columns 544 to 549: Lum then part a px (S skin, 1 upper teeth, 2 lower teeth, T tongue, G gums, L lining, H hair, B brow, ? unsorted, = not changed, . none of parts 1 to 5)
+       534: 150.3. 139.8. 142.6. 156.6. 159.6. 158.3.   mean 151.2
+       535:   3.0. 198.11 198.11   2.3.  26.9.  64.4.   mean 82.1
+       536: 202.91 207.91 202.91 156.21 185.01 201.11   mean 192.7
+       537: 207.81 207.81 206.81 209.91 209.91 206.11   mean 208.1
+       538: 206.01 204.81 206.81 206.81 207.81 207.81   mean 206.7
+       539: 198.01 194.91 198.01 200.81 202.91 204.01   mean 199.8
+       540: 185.01 163.21 178.11 185.21 189.01 192.11   mean 182.1
+       541: 174.31 153.41 117.51 173.11 175.11 177.11   mean 161.7
+       542: 150.41 122.61  25.8G 152.81 151.01 148.61   mean 125.2
+       543:  41.7G  41.7G  41.7G  41.7G  41.7G  41.7G   mean 41.7
+       544:  42.4G  42.4G  42.4G  42.4G  41.7G  41.7G   mean 42.1
+       545:  42.4G  41.7G  41.7G  41.7G  41.7G  41.7G   mean 41.8
+       546:  41.7G  41.4G  41.4G  41.4G  41.4G  41.2G   mean 41.4
+       547:  41.4G  41.4G  41.2G  40.5G  40.5G  41.4.   mean 41.1
+       548:  42.4.  42.4.  42.4.  42.4.  42.4.  42.6.   mean 42.4
+       549:  43.6.  43.6.  43.6.  43.6.  43.8.  43.8.   mean 43.7
+       550:  44.8.  44.8.  44.8.  45.0.  45.7.  45.7.   mean 45.1
+       551:  45.9.  45.9.  46.7.  46.9.  46.9.  46.7.   mean 46.5
+       552:  47.2.  47.9.  47.9.  47.9.  47.9.  47.9.   mean 47.8
+       553:  89.9.  95.7.  92.0.  49.3T  49.1T  48.8T   mean 70.8
+       554: 145.6. 139.8. 135.8. 136.6. 147.4. 136.2.   mean 140.2
+       555: 150.4. 151.4. 147.4. 148.2. 148.6. 151.6.   mean 149.6
+       556: 151.2. 151.5. 150.2. 150.0. 150.2. 153.4.   mean 151.1
+       557: 149.0. 147.0. 146.0. 146.0. 148.3. 151.8.   mean 148.0
+       558: 140.9. 140.8. 140.8. 142.8. 142.6. 146.9.   mean 142.5
+==== THE ROWS OF THE FORECAST
+(J1) FELL | forecast: (a) film: teeth px 39 (33 to 45); dark px 51 (40 to 62); ratio 1.30 (1.00 to 1.60) | came: 33; 62; 1.879
+(J2) FELL | forecast: (a) rough: teeth px 46 (40 to 52); dark px 21 (9 to 33); ratio 0.45 (0.20 to 0.75) | came: 43; 1; 0.023
+(J3) FELL | forecast: the middle columns alone do NOT bring the px read within 0.15 of the read by file on either tier | came: film +0.078; rough -1.410
+(J4) FELL | forecast: (b) film of 66 px: under 32: 46 (36 to 58); 32 to 64: 15 (5 to 25); over 64: 5 (0 to 14) | came: {'under 32': 61, '32 to 64': 4, 'over 64': 1}
+(J5) FELL | forecast: (b) rough of 66 px: under 32: 20 (8 to 32); 32 to 64: 30 (16 to 44); over 64: 16 (4 to 30) | came: {'under 32': 0, '32 to 64': 63, 'over 64': 3}
+(J6) FELL | forecast: (c) on both tiers the part that holds the most of the px NOT dark is the gums | came: film unsorted {'tongue': 1, 'unsorted': 4}; rough none of parts 1 to 5 {'tongue': 3, 'gums': 29, 'none of parts 1 to 5': 34}
+seconds 3.1
