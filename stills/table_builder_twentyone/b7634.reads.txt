@@ -50,3 +50,24 @@ THE SCRIPT, written 4:51:37 AM MT: b7634.py.txt, its forecast N1 to
  N5 in its head, pushed here before it is run:
  python3 /tmp/b7634.py b7474.p3.potcast.cea4e0a2.s2.ticks.txt
  b7494.p4.potcast.1679c4e3.s2.ticks.txt, in /home/user/prints.
+
+THE SCRIPT RUN, EXIT 0 (b7634.raw.txt, 105 lines). FORECAST:
+ N1 FELL by one: the world's columns are the same on all
+  14,194 rows both hold, but the end tick is the same for 189
+  pieces, not 190 or more.
+ N2 STOOD (0 of 197 compared). N3 STOOD (6, 6, 185).
+ N4 FELL: stack.You.2 has ONE such stack, not 2 or more; u / 6
+  lies in the range for 6 of 6.
+ N5 FELL: in [P_lo, P_hi] 194 of 197 compared, over P_hi 2,
+  under P_lo 1, not compared 3.
+ Written 4:53:21 AM MT, before any further read.
+ROUND 6, the last: by awk on b7474.p3.potcast.cea4e0a2.s2.ticks
+ .txt, the tick, name, world place, path word of
+  stack.Donnie.18 and stack.Vince.6, ticks 62,149 to 62,158;
+  stack.Sal.9 and stack.Donnie.0, ticks 52,492 to 52,530 where
+  the world height changes, and their last rows.
+ FORECAST: R1 the world lifts Donnie.18 from 821 to 827 on
+  62,157, after its way has ended. R2 the world lowers Sal.9
+  from 845 to 839 after its way has ended. R3 each such tick
+  is the tick, or the tick after, another stack's way ends.
+ And b7622.run.txt whole (8 lines), for the memory read.
