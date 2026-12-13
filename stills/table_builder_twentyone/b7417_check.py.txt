@@ -1,0 +1,39 @@
+import re,json,os
+P='/home/user/prints'; D='/home/user/stills/b7417'; S='1679c4e3'
+T=[15675+9*k for k in range(14)]
+rx=re.compile(r'^  STACK (\S+) tick (\d+): drawn at \(([^)]*)\) mm \| take p \(([^)]*)\) mm where (\S+) spot (\S+) path (\S+) mvKind (\S+) mvSeat (\S+) mvFirst (\S+) mvNth (\S+) mvAlone (\S+) \| px \(([^)]*)\)')
+f=lambda s: tuple(float(x) for x in s.split(','))
+raw=open(f'{P}/b7417.page.{S}.raw.txt').read().split('\n')
+print('STACKS lines',sum(1 for l in raw if l.startswith('STACKS tick')),'; NOT READ lines',sum(1 for l in raw if 'STACK ROWS NOT READ' in l),'; no row',sum(1 for l in raw if 'no row' in l))
+d={}
+for l in raw:
+    m=rx.match(l)
+    if m: d[(int(m.group(2)),m.group(1))]=dict(dr=f(m.group(3)),p=f(m.group(4)),px=f(m.group(13)))
+# which are the 34, and their place of 15662: from the B7369 page on the same tree
+d0={}
+for l in open(f'{P}/b7369.page.{S}.raw.txt'):
+    m=rx.match(l)
+    if m and int(m.group(2))==15662 and m.group(8)=='pot' and m.group(9)=='Sal' and m.group(10)=='15661': d0[m.group(1)]=f(m.group(3))
+night={}; last={}  # a piece's rows in the night's file end some ticks after it rests: after them its last row stands
+for l in open(f'{P}/b7363.1.potcast.1679c4e3.s2.ticks.txt'):
+    c=l.rstrip('\n').split('\t')
+    if c[0].isdigit(): night[(int(c[0]),c[1])]=f(c[4]); last[c[1]]=(int(c[0]),f(c[4]))
+dist=lambda a,b: sum((x-y)**2 for x,y in zip(a,b))**.5
+want=[5,8,11,14,17,20,23,26,29,32,34,34,34,34]
+print(f'rows read {len(d)} ({len(d)/14:.0f} a picture); the 34 by the B7369 page of 15,662 on this tree: {len(d0)}')
+print(' tick   off  list  same? | pieces over 0.01 mm from the 7:18 PM night (largest mm) | px box of the 34 middles | inside the picture | inside the cut box (656,578)-(1542,1139)')
+for k,t in enumerate(T):
+    off=0;n=0;mx=0;q=[];past=0
+    for i,p0 in d0.items():
+        r=d[(t,i)]
+        if dist(r['dr'],p0)>0.005: off+=1
+        nt=night.get((t,i)); past+= nt is None; nt=nt or last[i][1]
+        e=max(abs(a-b) for a,b in zip(nt,r['dr'])); mx=max(mx,e); n+=e>0.0101
+        q.append(r['px'])
+    ins=sum(1 for u,v in q if 0<=u<2720 and 0<=v<1530); inc=sum(1 for u,v in q if 656<=u<1542 and 578<=v<1139)
+    print(f' {t}  {off:>3}  {want[k]:>4}  {"same" if off==want[k] else "DIFFERS"} | {n} ({mx:.2f}; {past} held against their last row) | x {min(u for u,v in q):.0f} to {max(u for u,v in q):.0f}, y {min(v for u,v in q):.0f} to {max(v for u,v in q):.0f} | {ins} | {inc}')
+print('Sal in the takes (the world\'s men slice):')
+for t in T:
+    s=json.load(open(f'{D}/first.t{t}.{S}.take.json'))['slices']['men'][0][1]['Sal']
+    print(' ',t,'action',repr(s.get('action')),'since',s.get('actionSince'),'until',s.get('actionUntil'),'handL',[round(v*1000,1) for v in s['handL']],'handR',[round(v*1000,1) for v in s['handR']])
+sz=[os.path.getsize(f'{D}/strip.t{t}.s2.{S}.rough.png') for t in T]; print('pictures',len(sz),'bytes',min(sz),'to',max(sz),'sum',sum(sz))

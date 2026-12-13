@@ -1,0 +1,160 @@
+B7417: THE STRIP S2, ITS CHECK, AND THE TWO ANSWERS BY FILE
+The table's second builder, 10:01 PM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me by the commands and files named,
+NOT CAST by the first table. Headset: UNKNOWN against every
+number. Nothing is called MET; no test of record changed;
+nothing named, offered or laid. To no reader. No word here on
+how the strip reads.
+
+MY MISSES
+ m1. Forecast line s5 (pieces moving on a picture's own tick)
+     cannot be read from pictures 9 ticks apart: I set a line
+     no picture of this start could hold or fell. NOT READ.
+ m2. My check's first run stopped on a piece with no row in
+     the night's file at 15,702: a piece's rows there end some
+     ticks after it rests. Set right (its last row stands for
+     it) and run again before any number went into a paper.
+ m3. No mail of mine went to the lead after 8:10 PM: I held,
+     as the lead says. None is lost.
+GUARD: B7417's "counts" are my ticks. Nothing else differs.
+
+1. THE START: one, of two processes, one at a time, not cut,
+   no retry.  bash /tmp/b7417.sh  (b7417.sh.txt at f0529133)
+   9:55:11 to 9:58:29 PM, 198 s by the wall of the 270.
+    takes on 1679c4e3   9:55:13 to 9:55:21 PM    8 s  EXIT 0
+    page  on 1679c4e3   9:55:21 to 9:58:28 PM  187 s  EXIT 0
+   Before: 7,188 MB on the available column, 8,472 MB free
+   on /. After: 7,183 MB on the available column, 8,384 MB
+   free on /. Least on the available column: 5,549 MB.
+   After: home 7a5b884d, 0 changes, 0 zz files, nothing
+   running.
+
+2. THE CHECK, by the page's own rows (60 a picture, 14 of 14
+   pictures read). Pieces of the 34 off their drawn place of
+   15,662 (that place from the B7369 page on the same tree):
+    tick    off  list        tick    off  list
+    15,675    5     5  same  15,738   26    26  same
+    15,684    8     8  same  15,747   29    29  same
+    15,693   11    11  same  15,756   32    32  same
+    15,702   14    14  same  15,765   34    34  same
+    15,711   17    17  same  15,774   34    34  same
+    15,720   20    20  same  15,783   34    34  same
+    15,729   23    23  same  15,792   34    34  same
+   No picture's count differs from the list: 14 of 14.
+   Each piece's drawn place in the page against the 7:18 PM
+   night's: 0 pieces over 0.01 mm on each of the 14 ticks,
+   the largest 0.01 mm. (A piece past its last row in the
+   night's file is held against that last row: 1 piece at
+   15,702 rising to 31 at 15,792.)
+   The 34 middles lie inside the picture on 14 of 14, and
+   inside the cut's box on 14 of 14. At 15,783 and 15,792:
+   px x 853 to 932, y 813 to 987.
+   Sal in the takes (the world's own men slice): action idle
+   (since 15,248) on 15,675 to 15,783; on 15,792 "gather the
+   cards", since 15,784. Both hands at (168.9, 790.0, -550.4)
+   and (-171.1, 790.0, -549.6) mm on 14 of 14.
+
+3. THE STRIP (to no reader)
+   stills/table_builder_twentyone/b7417.strip.s2.png
+   12,482 x 967 px, 5,138,202 bytes, sha256
+   4de00f5fc2c9a63d785f6a3f846ecfdb050810662fa6fbb01131f451cc9
+   a57dc
+   Left to right the ticks 15,675 and each 9th to 15,792, the
+   scratch 1679c4e3. Upper row: the picture's box (656, 578)
+   to (1542, 1139) px at drawn size, 886 x 561 px: the pieces
+   and their end place. Lower row, added by me: the box
+   (916, 326) to (1802, 726) px, 886 x 400 px, set about where
+   the takes' two hands of Sal's fall in the picture (px
+   (1485, 546) and (1233, 546)). 6 px of grey between; no
+   label drawn in.
+   STATED from my own look at two of the 14 columns (15,729
+   and 15,792) at drawn size: the lower cuts hold a man's
+   chest and two hands before it, above the felt's far edge;
+   the upper cuts hold the pieces, the player's hand and the
+   game's dark card (on 15,729, not on 15,792).
+   The 14 whole pictures (90,371,567 bytes) are kept on / at
+   /home/user/stills/b7417, not pushed; the floor does not ask
+   their removal.
+
+4. THE FORECAST (68178aac and f0529133), line by line
+   s1 all of it 190 to 215 s                     HELD: 198
+   s2 the counts, 14 of 14                       HELD
+   s3 the end places inside the picture, in the
+      box x 853 to 932, y 813 to 987 to 1 px     HELD
+   s4 Sal's action idle on all 14                FELL: 13 of
+      14; "gather the cards" at 15,792
+      his two hands at those places on all 14    HELD
+   s5 pieces moving on the tick                  NOT READ (m1)
+   s6 the page's drawn place is the night's      HELD
+   s7 two EXIT 0; takes 8 to 10 s (8); page 180
+      to 200 s (187); / less by 85 to 95 MB
+      (88); least available 5,300 or more        HELD
+
+5. B7417 (2), BY FILE, no start. Lines of the scratch
+   1679c4e3, src/scenes/table/.
+   (a) THE FIRST STEP THE LARGEST. handsteps.ts line 247
+   (goTicks: the way takes ceil(2 x way / first step) ticks),
+   line 258 (goAt: the share of the way is 1 - (1 - u)^2, so
+   each step is shorter than the one before by the same
+   amount), line 100 (goFirstStepM: 0.05, the first step,
+   50 mm) and lines 308 and 311 (placeOnMove: a thing that
+   goes alone goes by that form, in 12 ticks or more). The
+   mend's own lines (459 to 469, aloneSteps) set only the tick
+   a piece starts on. MEANT, by the file's own words: line 246
+   "starts at goFirstStepM a tick and slows evenly to a stop:
+   its first step is its longest"; line 99 "its first tick's
+   step is this, in metres (under stepMostM)"; line 90 names
+   the lead's B528 (3) and (5) as the limits' source: STATED
+   by the file, B528 not read by me. By numbers: the form
+   gives each piece's first step in the night's file to
+   2.52 mm at the worst, by my rough count of its way; the
+   rest of that difference UNKNOWN, not chased.
+   (b) THE STEPS OF 6.000 mm STRAIGHT UP. onmove.ts line 31
+   (landingOf: a piece's landing place is the end of the
+   world's path, read anew each tick), cards.ts lines 202 and
+   203 (pathAt: that end stands on the pile that lies under it
+   in the world now), handsteps.ts line 310 (a piece past its
+   ticks is drawn at that landing place). So a piece drawn at
+   its end place before the world's pieces that end under it
+   have come to rest goes up by one stack's height, 6 mm, each
+   time one of them rests. By the night's file: 61 such steps
+   on 29 of the 34 pieces, each of 6.000 mm, 61 of 61 on a
+   tick on which another piece of the pot comes to rest in the
+   world. The last piece is drawn at its end place over the
+   felt on 15,779; in the world it rests on 15,791.
+   MEANT OR A FAULT: cards.ts lines 198 to 201 say why the
+   pile is read each tick (so that a stack does not rise
+   60 mm and more in one tick as it lands): meant for the
+   world's way. That a piece drawn at its end place is then
+   lifted 6 mm a time: no line I read says it is meant. By my
+   paper: FOUND, NOT MENDED. It is no line of the mend's:
+   onmove.ts and cards.ts are the same blobs on 07307998 and
+   1679c4e3 (cbdfe46ec0a6, f5ad17149248). Whether the line
+   draws it: NOT READ.
+
+6. B7417 (4), BY PAPER, no start.
+   (a) B4436 and B4459: I hold no memory of Dec 8 beyond my
+   files. My prints hold no paper of mine under either number,
+   and my stills no folder; the two stand in my prints only
+   inside row titles of tests/table.stackband.test.ts printed
+   by group runs. By my paper: no trace that either was a
+   ruling to me. Whether one was: UNKNOWN.
+   (b) 85da97f37b3e and 26d2d37919df: NOT MINE by my repo's
+   record. My reflog begins Dec 8, 4:53:51 PM MT. It has 32
+   lines that say commit on Dec 8; none is 85da97f3, a9cf055b,
+   0babfc41 or 26d2d379. At 7:47:08 PM I made a scratch commit
+   on the darts; at 7:51:01 and 7:53 PM I moved between it and
+   agent/blender-table. 26d2d379 first stands in my repo at
+   8:31:53 PM Dec 8, as the start of a trial branch of mine;
+   my own commit of 8:33:33 PM reads "TRIAL table: the piles
+   parted, laid over the seat line's 26d2d379". On origin
+   26d2d379 is the tip of agent/blender-table-seat-turn (git
+   ls-remote, 10:00 PM). Who pushed that branch: UNKNOWN to
+   me. Every table commit has the one author, so the author
+   line does not say.
+
+FILES beside this paper: b7417.check.raw.txt, b7417.run.txt,
+b7417.takes.1679c4e3.raw.txt, b7417.page.1679c4e3.raw.txt;
+at f0529133: b7417.forecast.txt, b7417.read.raw.txt,
+b7417_read.py.txt, b7417.sh.txt.
+RED: nothing exited other than 0. Fallen: s4's first half.

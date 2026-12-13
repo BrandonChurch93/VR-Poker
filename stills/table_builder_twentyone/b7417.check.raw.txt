@@ -1,0 +1,33 @@
+STACKS lines 14 ; NOT READ lines 0 ; no row 0
+rows read 840 (60 a picture); the 34 by the B7369 page of 15,662 on this tree: 34
+ tick   off  list  same? | pieces over 0.01 mm from the 7:18 PM night (largest mm) | px box of the 34 middles | inside the picture | inside the cut box (656,578)-(1542,1139)
+ 15675    5     5  same | 0 (0.00; 0 held against their last row) | x 1038 to 1462, y 670 to 879 | 34 | 34
+ 15684    8     8  same | 0 (0.00; 0 held against their last row) | x 893 to 1462, y 678 to 983 | 34 | 34
+ 15693   11    11  same | 0 (0.00; 0 held against their last row) | x 880 to 1462, y 679 to 987 | 34 | 34
+ 15702   14    14  same | 0 (0.00; 1 held against their last row) | x 878 to 1459, y 679 to 987 | 34 | 34
+ 15711   17    17  same | 0 (0.01; 4 held against their last row) | x 877 to 1451, y 690 to 987 | 34 | 34
+ 15720   20    20  same | 0 (0.00; 7 held against their last row) | x 871 to 1430, y 698 to 987 | 34 | 34
+ 15729   23    23  same | 0 (0.00; 10 held against their last row) | x 868 to 1412, y 698 to 987 | 34 | 34
+ 15738   26    26  same | 0 (0.01; 13 held against their last row) | x 866 to 1398, y 712 to 987 | 34 | 34
+ 15747   29    29  same | 0 (0.00; 16 held against their last row) | x 866 to 1398, y 730 to 987 | 34 | 34
+ 15756   32    32  same | 0 (0.01; 19 held against their last row) | x 862 to 1372, y 750 to 987 | 34 | 34
+ 15765   34    34  same | 0 (0.00; 22 held against their last row) | x 857 to 1228, y 802 to 987 | 34 | 34
+ 15774   34    34  same | 0 (0.00; 25 held against their last row) | x 853 to 970, y 813 to 987 | 34 | 34
+ 15783   34    34  same | 0 (0.00; 28 held against their last row) | x 853 to 932, y 813 to 987 | 34 | 34
+ 15792   34    34  same | 0 (0.00; 31 held against their last row) | x 853 to 932, y 813 to 987 | 34 | 34
+Sal in the takes (the world's men slice):
+  15675 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15684 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15693 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15702 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15711 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15720 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15729 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15738 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15747 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15756 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15765 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15774 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15783 action 'idle' since 15248 until 15264 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+  15792 action 'gather the cards' since 15784 until 15892 handL [168.9, 790.0, -550.4] handR [-171.1, 790.0, -549.6]
+pictures 14 bytes 6428446 to 6563289 sum 90371567
