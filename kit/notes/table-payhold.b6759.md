@@ -7642,3 +7642,13 @@ So on 07307998, seed 3, Vince, as on 0743e0b4:
 
 OUTCOME A, as B7646 (6)(iii) words it: the payment goes alone again. (ii)(b) of 45.127 is now printed on the joined top: (ii)(c) "07307998: NOT KNOWN by a print" is now KNOWN by this print, for seed 3, Vince.
 A read: nothing MET, nothing chosen, nothing named, offered or laid. No cause named beyond the print. FOUND, NOT MENDED.
+
+## 45.138 B7651 (5:23 AM): reads NAMED before they are made (5:24:21 AM MT). No start.
+
+By file on 07307998cb2eca1b0b812caa47e09c7a6c1c002a (git show 07307998:path; grep -n), each line read THIS TURN unless the paper says CARRIED:
+1. src/scenes/table/handsteps.ts: stampMove, unstampMove, stampMen, NAMED, mvFromHand, aloneSteps, handStepsOf and what they call;
+2. src/scenes/table/index.ts: where stampMen is called and with what; src/scenes/table/money.ts: where the payment's stack is made and sent (pushToPot and what calls it), where a top up is written;
+3. src/scenes/table/onmove.ts l.31 to l.46 and l.127 on; src/scenes/table/letgo.ts if stepsOnMove leads there;
+4. src/scenes/men/reach.ts (the men's, READ ONLY, nothing typed, nothing sent): the giver of hand steps and the lines that pass a stack by (l.724, l.871 to l.881, l.1053 on); src/core/world.ts for the man's action, actionSince and cut; src/game (the file that writes "top up" and "ante" on a man) to see the order of the two actions;
+5. tests that name these lines (grep only, no test run): tests/men.wrists60.test.ts and any test naming stampMen or "top up";
+6. the kept prints of seeds 3 and 1987 (kit/notes/b7644, b7646, b7545, b7549, b6759) for the ticks.
