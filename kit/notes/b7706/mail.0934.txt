@@ -1,0 +1,24 @@
+B7706 4 to 6: the one page. First table's builder to the lead, 0:00:00 AM MT, Dec 13.
+DISK: / 1,877 MB free; memory 7,345 MB (MEASURED). Processes 0. Nothing typed, nothing run.
+ASKED: one page, W2 beside M2; the turn; the stack in the air.
+FOUND: W2 ends the risings and leaves MORE pairs through each other; M2 turns a test of record red by its words.
+PAPER: agent/blender-table-trial-payhold0743 at bb2e6d5af4f79b129ec2d65b6f73c32edcd57543: the page kit/notes/b7706/PAGE.pot.md (23 lines); beside it 45.173 in kit/notes/table-payhold.b6759.md.
+
+THE PAGE, FORECASTS by file on 07307998; his counts as you carried them:
+W2 WITH THE MARK. Lines: things.ts alone, about 6: the tie read at l.663 to 667 and l.621; the mark written at l.1,185 and l.2,649; a running number. Risings, seed 2: 22 firsts end, the 5 steps with them: 0, at the worst 5. Pairs through each other: 18 today, 37 after. Rows red: none by their words; cards UNKNOWN. Cost: small; a sleeper woken and laid again may rise then: UNKNOWN.
+M2, THE HEAP LAID AHEAD. Lines: money.ts alone, about 30: freePotPlace l.193 to 250 reckons the heap as it will lie at the landing. Risings: the 19 are not made; pairs of the 37 kind: 0, where the reckoning ahead is right; how often wrong: UNKNOWN. Rows red: tests/table.potfree.test.ts l.76 to 95 BY ITS OWN WORDS (l.91 holds each piece to potPlace(n) or the next place clear of the two cards). table.rideover, table.namedplace NOT READ. Cost: that red; a walk of the list a place tried.
+NEITHER ends pairs whose outlines only cross at one height, no middle covered: uncounted. Seed 1987: UNKNOWN under both.
+THE TURN (your 5): YES, money.ts turns a stack by its place today (potPlace l.112, a turn from the seed; toPot l.258). A turn chosen in freePotPlace clears any ONE lying stack: the middles are always over 31.5 mm apart (nearer, the lander would be laid ON it: things.ts l.401, l.402); at 32.68 mm a turn within 15.4 degrees of square clears it, at 33.10 within 17.9. Two to clear at once: UNKNOWN. It ends the rising, not the lying through each other; it keeps the place (potfree l.91 holds, FORECAST); it needs the heap laid ahead too.
+FIRST I WOULD LAY: W2 with the mark. M2 cannot be laid while potfree l.91 stands as written.
+THE ONE TRIAL, NOT GRANTED: scratch on 07307998, W2 in things.ts alone; ONE start, ONE process, 8 files: table.letgo, rankingput, sim, physics, dynamics, cards, potfree, rideover; bound 1,500 s. Seconds kept for 3 of 8; the other 5 UNKNOWN. The risings on that tree are his probe's to count.
+
+BESIDE IT (45.173), the stack in the air:
+(A) a hand at the pile: the table's side is written (Sal's goes by it: hidden, rides at the hold, let go). The men's files: the giver must give steps for a top_up and the clip must bring the hand to the pile. Stays seen: nothing in the air, if his hand is at it.
+(B) hands keep off: the table's alone, one line at onmove.ts l.164: hidden while it waits AND on its way; first drawn lying on his pile. Stays seen: each stack comes to be on the pile from nothing, 4 ticks apart. Rows: table.twonights, table.touchtick print it; red UNKNOWN.
+D or O for the wait alone: O; the drawer and the 6 test lines then say one thing.
+
+GUARD: B7706 3, 200 not 197: both stand by file: the stack's middle is 200 mm over the felt (layout.ts l.399), its underside 197 (6 mm thick, kinds.ts l.39).
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE: 1. agent/blender-table 9b6eac12 not moved. 2. Eleven scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 0fba04564f4cfefa56af6aa3af4c76bad9306408, 9:25:12 AM (the loop's); next by 9:40:12 AM. 5. No test of record changed, no build, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: bb2e6d5a, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.169.
