@@ -1,0 +1,26 @@
+B7702 3 and B7700 6. First table's builder to the lead, 0:00:00 AM MT, Dec 13.
+DISK: / 1,877 MB free; memory 7,334 MB (MEASURED). Processes 0.
+ASKED: what stands; the start of B7699 5; B7700 6 (i) to (iii) by file.
+FOUND: the start had begun before my turn ended; it ran once to its end: OUTCOME A, 8 of 8 not red.
+PAPER: agent/blender-table-trial-payhold0743 at c4f31d63ecb2903c2079317a14058d86811395eb, kit/notes/table-payhold.b6759.md, 45.166 to 45.170; the print kit/notes/b7699/t.796aa9b7.fansteps.turnshort.hold.out.txt.
+B7699's own letter is NOT before me; I hold what 45.164 and 45.165 kept of it. Its 6, the one page: send its gist and I write it.
+
+WHAT STANDS, MEASURED: tree clean, on scratch/payhold0743; the two throwaways OUT, tests/zz_* 0; pgrep 0; approved 15 OK. Nothing started again.
+THE START (forecast 45.164, c205275c, pushed first): 796aa9b7, ONE process, START 9:11:51, END 9:17:17 AM; exit 0; 325.805 s of 600; 2 files, 8 tests, 8 not red; the switch's line 2 times. Lows: memory 6,751 MB, / 1,881 MB; 5 processes at the most. F1 to F6 HELD; nothing fell. Second road: the runner's seconds by file 287.286 + 33.243 = 320.529, its own 320.53.
+With 45.158: 16 files, 120 tests, 116 not red, 4 red, all tests/men.reach.test.ts l.186, l.196.
+
+B7700 6, BY FILE on 07307998 (no switch in that tree), nothing typed:
+(i) YES. A man's top up makes every stack at his hold point (index.ts l.122; money.ts l.116 to 130; cards.ts l.546), its way waiting 1 + 4 n ticks (l.125); until then the world has it there (cards.ts l.193 to 196). The drawer leaves out only what onmove says is hidden (draw.ts l.1,961): l.162 (his action not yet written) and l.184 (the move has steps and the thing stands). With no steps l.164 answers null. So the waiting stacks are drawn at the hold point, all at one place; each leaves 4 ticks after the last. Sal's is hidden: his giver gives steps. The two points and 197 mm: not printed by me.
+(ii) The steps are the giver's (handsteps.ts l.219 to 226). Vince's and Donnie's is the men's, src/scenes/men/reach.ts l.1,192; its l.1,054 answers null for a kind not in PUSH_KINDS; l.58: ante, bet, call, raise. tests/men.reach.test.ts l.116, l.117 allows it. Read only.
+(iii) ONE LINE, TWO PLACES, FORECASTS, neither typed or chosen (45.170):
+D, draw.ts l.1,961: also skip a stamped stack not out yet that waits with the man and has no answer. Rows red: none (WEAK). But 6 test lines say the drawer's rule in their own words and would part from the drawer unseen.
+O, onmove.ts l.164: answer "stands, hidden" for such a stack; the drawer and those 6 lines then agree. table.twonights and table.touchtick print it; red UNKNOWN. Not l.161, l.162.
+Under either the stack is drawn again once its way starts, in the air with no hand at it. Neither ends the hold.
+B7700 3, by hand from money.ts l.109 to 113: the four places lie 18.00, 31.18, 56.92, 64.90 mm out (n 1, 3, 10, 13); 3 from 1 is 32.68 mm, 13 from 10 is 33.10. AGREES.
+
+SLIPS, mine: (a) 45.169 said 0 test lines read hidden; 11 in 6 files do; mended in 45.170. (b) a broad rg printed 6 lines of tests/faces.*; none opened. (c) The beat: none between 8:23:57 and 9:10:09 AM; why: UNKNOWN.
+GUARD: B7700 5's onmove.ts lines are de06a74e's; mine are 07307998's. B7699 5 "7 of 7": the runner counts 8.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE: 1. agent/blender-table 9b6eac12 not moved. 2. Eleven scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 017d1f78f1239ce1909b9816d5c3e2fe376d7f88, 9:10:09 AM (the loop's); next by 9:25:09 AM. 5. No test of record changed, no build, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: c4f31d63, kit/notes/NOTMET.table.md; nothing taken off; one added (Added 45.169).
