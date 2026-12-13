@@ -363,3 +363,33 @@ ROUND 11, named at 10:14:10 AM MT before any of it is made
  FORECAST: at 14316 "drawn at" of stack.Vince.4 is not its take p on
  either tree (it is on its way); at 14320 "drawn at" is its take p
  to 0.01 mm on both trees.
+
+ROUND 11 as read, written at 10:14:57 AM MT
+ 11a: stack.Vince.4 (mvKind call, mvFirst 14276, mvNth 3), mm:
+  H 14316: drawn at (-367.18, 779.87, -61.04); take p (83.11, 863.00,
+  42.83). H 14320: drawn at (-197.54, 811.19, -21.91); take p the
+  same. 07307998 14316: drawn at (-367.18, 779.87, -61.04); take p
+  (83.11, 797.00, 42.83). 07307998 14320: drawn at (-197.54, 786.32,
+  -21.91); take p the same.
+  FORECAST first clause STOOD (at 14316 drawn is not take p).
+  Second clause FELL: at 14320 the lander is still not drawn where
+  its take has it, on either tree. So at NEITHER count of this start
+  does the tallest stack of H lie in the picture: it is on its way.
+  The other 33 pot stacks: not compared (drawn at against take p).
+ 11b: START lines: takes on 13599457 10:11:38 AM 7,169 MB available,
+  7,782 MB on /; page 10:11:46 7,171 and 7,782; takes on 07307998
+  10:12:32 7,177 and 7,770; page 10:12:40 7,172 and 7,770.
+ 11c: python3 /tmp/b7720cut.py 14320 exit 0; box x 1053..1554, y
+  526..861; stack.Vince.4 25.0 px higher up the picture on H, 2.5 px
+  to the side.
+ 11d: looked at once each (lines of a look: STATED from my own look):
+  each cell has its name in white letters in the black band above
+  it; the magenta line stands above where the lander is drawn, at
+  the left of each cell, away from the heap, at both counts.
+ROUND 12, named at 10:14:57 AM MT before any of it is made
+ 12a. grep -c -i 'card' /home/user/probes/zz_potcast.print10.test.ts
+      (a count alone; can the print say a pot stack lies in a card's
+      outline). FORECAST: 0.
+ 12b. ls of /home/user/stills/b7720 (names with KEY left out) and
+      sha256sum of the pictures there (*.png).
+ 12c. sha256sum and wc -l of my own paper once written.

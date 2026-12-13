@@ -1,0 +1,17 @@
+13599457 count 14316: stack rows 60; pot stacks 34; levels 21; highest 863.0; stack.Vince.4 take p (83.11, 863.00, 42.83) mm px (976.2, 698.8)
+13599457 count 14320: stack rows 60; pot stacks 34; levels 21; highest 863.0; stack.Vince.4 take p (83.11, 863.00, 42.83) mm px (1143.3, 684.5)
+07307998 count 14316: stack rows 60; pot stacks 34; levels 12; highest 809.0; stack.Vince.4 take p (83.11, 797.00, 42.83) mm px (976.2, 698.8)
+07307998 count 14320: stack rows 60; pot stacks 34; levels 12; highest 809.0; stack.Vince.4 take p (83.11, 797.00, 42.83) mm px (1145.8, 709.5)
+THE COUNT USED: 14316
+THE BOX (px, the same on both trees): x 884..1554, y 526..861: 670 by 335; at three times 2010 by 1005
+letters: DejaVuSans 44
+WROTE /home/user/stills/b7720/pot3.t14316.s2.13599457.rough.plain.png 2010x1005 sha256 43413c30e9a1981bd49a266ed131a25b0a640a4c5d55985a71d9ed79e02c576c
+PLAIN WHOLE /home/user/stills/b7720/strip.t14316.s2.13599457.rough.png 2720x1530 sha256 a8e9be501060f3de2a9a1e0bc63d0e2dbbeaabd7ce6c5d8796fc2acba2641719
+CELL 1 NAMED: H tree 13599457  seed 2  count 14316  from the seat; its letters 1179 px wide of 2010
+MARK cell 1: stack.Vince.4 middle at (277, 614) px of the side-by-side; the line from y 479 to y 329
+WROTE /home/user/stills/b7720/pot3.t14316.s2.07307998.rough.plain.png 2010x1005 sha256 f717322e70505ead9f994dd99b640ca12830e23ff4ee9f219e99508429d84446
+PLAIN WHOLE /home/user/stills/b7720/strip.t14316.s2.07307998.rough.png 2720x1530 sha256 39c69230f762f94b493deb2ff9a4f1cfa86f837959afad9931637fb71f2e2660
+CELL 2 NAMED: joined top 07307998  seed 2  count 14316  from the seat; its letters 1264 px wide of 2010
+MARK cell 2: stack.Vince.4 middle at (2299, 614) px of the side-by-side; the line from y 479 to y 329
+WROTE /home/user/stills/b7720/pots3.t14316.s2.13599457.beside.07307998.rough.marked.png 4032x1101 sha256 c5610a0ae4cc0d535cdbad9de0a66312f5aa7fcadec330547826dfd7e6356698
+stack.Vince.4 in the whole picture: H px (976.2, 698.8); 07307998 px (976.2, 698.8); H higher up the picture by 0.0 px, to the side by 0.0 px
