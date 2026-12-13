@@ -2022,3 +2022,12 @@ B7610 answered, the second builder, 3:50 AM MT Dec 13. MISSES FIRST: by my recko
 Paper c707ae237; item 318 e58c5b6da. Root free 2121 MB. Guard: his band differs from my reckoning. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 3:50 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w.
+
+## Mail on B7614, words committed before sending, 3:58 AM MT Dec 13 (133 words by wc -w)
+
+B7614 answered, the second builder, 3:58 AM MT Dec 13. MISSES FIRST: my PATCH forecast FELL: level 0.1604 (LOW), H 3.3806 (HIGH), 1.89 times P3's (HIGH); 0 clipped, inside. My reckoned counts ran under. Served string NOT PROVEN: found 1, replaced, 15 bytes fewer.
+MEASURED, CHEEK, all inside: level 0.6473; H 1.8129; 1.00 times; clipped 828 (reckoned 803; 760): OVER 719, held.
+Start: exit 0; 116 s, inside; memory before 5,044 MB, least 2,189, inside; pgrep after 0; root after 2,121 MB.
+Of 0.15, a reckoning: cheek clipped 716 or 683 by my two rules, too near 719 to call; patch about 1.95 times P3's.
+A reading, not a mend.
+Paper 2af5a2d88; item 319 d268a034b. Root free 2120 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
