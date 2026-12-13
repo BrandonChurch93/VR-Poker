@@ -1,0 +1,54 @@
+B7563 (5)(iii): by git log on my tree as it stands (no fetch made for it). 1:19:55 AM MT
+COMMAND: git cat-file -t 0743e0b4; git log -1 0743e0b4; git merge-base --is-ancestor 0743e0b4 07307998
+0743e0b4 = 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 | Z132: merge the first table builder's b263872d (agent/blender-table-trial-salfantip): Sal's fan's way stand
+07307998 = 07307998cb2eca1b0b812caa47e09c7a6c1c002a | Z133: merge the engine's owner's a5da067f6 (scratch/engine-firstload-mount-first): in live mode the page is
+0743e0b4 is an ancestor of 07307998
+blobs at 0743e0b4: onmove cbdfe46e handsteps 11d39dd0; at 07307998: onmove cbdfe46e handsteps 11d39dd0
+
+COMMAND: TZ=America/Boise git log --all --no-merges --date=format-local:'%b %d %-I:%M %p' --format='%h | %an | %ad | %s' ^0743e0b4 -- src/scenes/table/onmove.ts src/scenes/table/handsteps.ts   (then per commit: files of the two it touches; git branch -a --contains)
+EVERY COMMIT, NOT A MERGE, ON ANY REF OF MY TREE, NOT ON 0743e0b4, THAT TOUCHES EITHER FILE:
+cea4e0a2e401 | author Brandon Church | Dec 12 10:36 PM MT | SCRATCH: underYet leaves out ways not on the clock (B7441 5)
+      touches: onmove.ts | on 07307998: no | refs that hold it (1): twentyone/scratch-lastheight-b7441 
+4b34fd8d40fb | author Brandon Church | Dec 12 10:35 PM MT | SCRATCH: a stack's drawn end at its last height (B7441 5)
+      touches: onmove.ts | on 07307998: no | refs that hold it (1): twentyone/scratch-lastheight-b7441 
+1679c4e3fd34 | author Brandon Church | Dec 12 7:06 PM MT | Table: SCRATCH, the first table pot mend on 07307998 (B7346)
+      touches: handsteps.ts | on 07307998: no | refs that hold it (1): twentyone/scratch-lastheight-b7441 
+
+MERGES not on 0743e0b4 that touch either file (git log --all --merges ^0743e0b4 -- the two):
+
+MY REFS (names with twentyone), each: tip | commits not on 0743e0b4 touching either file | not on 07307998 | blob of onmove, handsteps (same as 07307998's?)
+agent/blender-table-trial-vincecorner-twentyone | 1fd89aa0 | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/local-darts-sight | 189c4bd0 | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/local-fan-fourth | 7a5b884d | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/local-fan-narrow | 3eaf5724 | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/local-firsttick | 59f93420 | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/local-pot-third | e34275bb | 0 |  | onmove 39f12634 OTHER, handsteps 11d39dd0 same
+twentyone/scratch-a-b6929-on-0743 | 3bb48983 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a2-b6962-on-0743 | 75d3ae2f | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a2r90-b6970-on-0743 | 0e336246 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a3-b7072-on-a2r90 | 0aee6cdf | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a4-b7082-on-a2r90 | 0ec9a052 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a5-b7098-on-a4 | 20934d6d | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a6-b7108-on-a5 | 13a0411f | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a7-b7132-on-a4 | 58f784af | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a8-b7175-on-0743 | 72216020 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-a9-b7248-on-a8 | 584b454a | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-b-b6922-on-0743 | 225b1c44 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-h-b6912-on-0743 | b6f774e2 | 0 |  | onmove cbdfe46e same, handsteps 11d39dd0 same
+twentyone/scratch-lastheight-b7441 | cea4e0a2 | 3 | cea4e0a2e401 4b34fd8d40fb 1679c4e3fd34  | onmove 13d35dd5 OTHER, handsteps ee91e87f OTHER
+
+NOT ON ANY REF OF MY TREE (pushed from a detached head): 2496666c, on origin's branch twentyone/scratch-orderc-b7546-on-cea4 (git ls-remote origin refs/heads/twentyone/scratch-orderc-b7546-on-cea4: 2496666c380f)
+COMMAND: git log --no-merges ^0743e0b4 2496666c -- the two files
+2496666c380f | author Brandon Church | Dec 13 12:54 AM MT | SCRATCH: order C, a pot's higher stack slides longer (B7546 5) | touches: handsteps.ts onmove.ts 
+cea4e0a2e401 | author Brandon Church | Dec 12 10:36 PM MT | SCRATCH: underYet leaves out ways not on the clock (B7441 5) | touches: onmove.ts 
+4b34fd8d40fb | author Brandon Church | Dec 12 10:35 PM MT | SCRATCH: a stack's drawn end at its last height (B7441 5) | touches: onmove.ts 
+1679c4e3fd34 | author Brandon Church | Dec 12 7:06 PM MT | Table: SCRATCH, the first table pot mend on 07307998 (B7346) | touches: handsteps.ts 
+blobs at 2496666c: onmove 20da6ca2 handsteps 89eef794
+
+THE BLOB 39f12634 OF onmove.ts ON MY local-* BRANCHES: is it a blob of the top's own past? COMMAND: for c in $(git log --format=%H 07307998 -- src/scenes/table/onmove.ts); do git rev-parse --short=8 $c:src/scenes/table/onmove.ts; done
+   yes: commit 13356a1e691f | Table: a cut named on the let-go tick is no cut before the let go (B3021 (1), (2)) has it; it is number 2 back from the top among the commits of the top's past that touch the file
+   commits of 07307998's past that touch onmove.ts: 8
+home twentyone/local-fan-fourth 7a5b884d: ancestor of 07307998? no; merge base with 07307998: ab14c7dc; commits on the top since that base that touch onmove.ts: 1, on home since that base: 0
+refs on my tree: 40; of them remote-tracking: 1; last fetch of any kind: Dec 13 12:23 AM MT
+remote-tracking refs by name:
+origin/agent/blender-table 9b6eac12;

@@ -1,0 +1,50 @@
+NEW b7546.p3.potcast.2496666c.s2.ticks.txt
+OLD b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+
+pot | piece nth | end OLD -> NEW (later by) | its last height mm | the pieces that fit: id nth, end OLD, last height mm, flat mm, ABOVE or under at rest | kind
+15661 | stack.Donnie.4 nth 4 | 15689 -> 15693 (+4) | 773.00 | stack.You.9 nth 3, 15693, 767.00, 7.01, under | UNDER ALONE
+15661 | stack.You.13 nth 24 | 15751 -> 15752 (+1) | 833.00 | stack.You.11 nth 23, 15752, 827.00, 7.62, under | UNDER ALONE
+22653 | stack.Donnie.13 nth 3 | 22677 -> 22678 (+1) | 755.00 | stack.Donnie.1 nth 2, 22678, 749.00, 4.77, under | UNDER ALONE
+28736 | stack.Sal.7 nth 5 | 28807 -> 28810 (+3) | 767.00 | stack.Sal.5 nth 1, 28810, 755.00, 5.91, under; stack.You.13 nth 4, 28810, 761.00, 6.89, under; stack.Vince.13 nth 6, 28810, 773.00, 6.78, ABOVE | MIXED
+28736 | stack.Vince.2 nth 8 | 28805 -> 28806 (+1) | 779.00 | stack.Sal.6 nth 7, 28806, 773.00, 6.58, under | UNDER ALONE
+28736 | stack.Donnie.10 nth 9 | 28809 -> 28810 (+1) | 779.00 | stack.Sal.5 nth 1, 28810, 755.00, 0.96, under; stack.You.13 nth 4, 28810, 761.00, 6.98, under; stack.Vince.13 nth 6, 28810, 773.00, 2.96, under | UNDER ALONE
+28736 | stack.Donnie.5 nth 10 | 28808 -> 28810 (+2) | 785.00 | stack.Sal.5 nth 1, 28810, 755.00, 4.82, under; stack.You.13 nth 4, 28810, 761.00, 9.22, under; stack.Vince.13 nth 6, 28810, 773.00, 7.41, under | UNDER ALONE
+39446 | stack.Vince.12 nth 2 | 39467 -> 39468 (+1) | 803.00 | stack.Sal.7 nth 1, 39468, 797.00, 8.25, under | UNDER ALONE
+39446 | stack.Donnie.1 nth 8 | 39486 -> 39487 (+1) | 827.00 | stack.You.14 nth 7, 39487, 821.00, 6.57, under | UNDER ALONE
+43848 | stack.Sal.11 nth 3 | 43908 -> 43911 (+3) | 755.00 | stack.Sal.2 nth 1, 43911, 749.00, 5.91, under; stack.Donnie.13 nth 8, 43911, 767.00, 4.82, ABOVE | MIXED
+43848 | stack.Sal.3 nth 4 | 43907 -> 43910 (+3) | 761.00 | stack.Donnie.1 nth 2, 43910, 755.00, 6.25, under | UNDER ALONE
+43848 | stack.Donnie.15 nth 5 | 43909 -> 43910 (+1) | 767.00 | stack.Donnie.1 nth 2, 43910, 755.00, 4.77, under | UNDER ALONE
+43848 | stack.Sal.4 nth 6 | 43909 -> 43911 (+2) | 761.00 | stack.Sal.2 nth 1, 43911, 749.00, 6.78, under; stack.Donnie.13 nth 8, 43911, 767.00, 7.41, ABOVE | MIXED
+43848 | stack.Sal.5 nth 7 | 43907 -> 43910 (+3) | 773.00 | stack.Donnie.1 nth 2, 43910, 755.00, 1.26, under | UNDER ALONE
+43848 | stack.You.12 nth 9 | 43908 -> 43911 (+3) | 773.00 | stack.Sal.2 nth 1, 43911, 749.00, 0.88, under; stack.Donnie.13 nth 8, 43911, 767.00, 3.99, under | UNDER ALONE
+43848 | stack.Vince.2 nth 10 | 43909 -> 43911 (+2) | 779.00 | stack.Sal.2 nth 1, 43911, 749.00, 6.89, under; stack.Donnie.13 nth 8, 43911, 767.00, 9.22, under | UNDER ALONE
+43848 | stack.You.13 nth 11 | 43908 -> 43910 (+2) | 779.00 | stack.Donnie.1 nth 2, 43910, 755.00, 5.13, under | UNDER ALONE
+43848 | stack.You.10 nth 12 | 43908 -> 43910 (+2) | 785.00 | stack.Donnie.1 nth 2, 43910, 755.00, 2.58, under | UNDER ALONE
+43848 | stack.Donnie.0 nth 13 | 43910 -> 43911 (+1) | 785.00 | stack.Sal.2 nth 1, 43911, 749.00, 5.63, under; stack.Donnie.13 nth 8, 43911, 767.00, 5.08, under | UNDER ALONE
+48545 | stack.Vince.9 nth 1 | 48564 -> 48566 (+2) | 803.00 | stack.Donnie.20 nth 0, 48566, 797.00, 0.68, under | UNDER ALONE
+48545 | stack.Vince.14 nth 4 | 48575 -> 48579 (+4) | 815.00 | stack.Donnie.17 nth 7, 48579, 821.00, 6.10, ABOVE | ABOVE ALONE
+57687 | stack.You.9 nth 3 | 57757 -> 57760 (+3) | 773.00 | stack.Donnie.6 nth 0, 57760, 761.00, 3.00, under; stack.You.12 nth 15, 57760, 815.00, 1.61, ABOVE; stack.Sal.5 nth 19, 57760, 821.00, 3.91, ABOVE | MIXED
+57687 | stack.Donnie.1 nth 4 | 57756 -> 57760 (+4) | 761.00 | stack.Sal.4 nth 2, 57760, 755.00, 3.26, under; stack.Donnie.5 nth 5, 57760, 767.00, 3.50, ABOVE; stack.Donnie.17 nth 14, 57760, 785.00, 3.96, ABOVE | MIXED
+57687 | stack.Sal.3 nth 6 | 57757 -> 57760 (+3) | 779.00 | stack.Donnie.6 nth 0, 57760, 761.00, 4.38, under; stack.You.12 nth 15, 57760, 815.00, 6.67, ABOVE; stack.Sal.5 nth 19, 57760, 821.00, 8.25, ABOVE | MIXED
+57687 | stack.You.6 nth 8 | 57756 -> 57760 (+4) | 773.00 | stack.Sal.4 nth 2, 57760, 755.00, 4.58, under; stack.Donnie.5 nth 5, 57760, 767.00, 3.89, under; stack.Donnie.17 nth 14, 57760, 785.00, 5.74, ABOVE | MIXED
+57687 | stack.Donnie.15 nth 9 | 57759 -> 57760 (+1) | 779.00 | stack.Sal.4 nth 2, 57760, 755.00, 4.31, under; stack.Donnie.5 nth 5, 57760, 767.00, 7.51, under; stack.Donnie.17 nth 14, 57760, 785.00, 4.18, ABOVE | MIXED
+57687 | stack.Donnie.16 nth 10 | 57758 -> 57764 (+6) | 791.00 | stack.Vince.14 nth 7, 57764, 785.00, 3.22, under | UNDER ALONE
+57687 | stack.Donnie.4 nth 11 | 57763 -> 57764 (+1) | 797.00 | stack.Vince.14 nth 7, 57764, 785.00, 1.76, under | UNDER ALONE
+57687 | stack.Sal.10 nth 12 | 57758 -> 57764 (+6) | 803.00 | stack.Vince.14 nth 7, 57764, 785.00, 2.89, under | UNDER ALONE
+57687 | stack.Donnie.13 nth 13 | 57759 -> 57764 (+5) | 809.00 | stack.Vince.14 nth 7, 57764, 785.00, 2.76, under | UNDER ALONE
+57687 | stack.You.12 nth 15 | 57760 -> 57764 (+4) | 815.00 | stack.Vince.14 nth 7, 57764, 785.00, 4.46, under | UNDER ALONE
+57687 | stack.Donnie.7 nth 16 | 57759 -> 57760 (+1) | 791.00 | stack.Sal.4 nth 2, 57760, 755.00, 5.32, under; stack.Donnie.5 nth 5, 57760, 767.00, 4.68, under; stack.Donnie.17 nth 14, 57760, 785.00, 0.93, under | UNDER ALONE
+57687 | stack.Donnie.9 nth 17 | 57757 -> 57760 (+3) | 797.00 | stack.Sal.4 nth 2, 57760, 755.00, 7.24, under; stack.Donnie.5 nth 5, 57760, 767.00, 1.39, under; stack.Donnie.17 nth 14, 57760, 785.00, 5.12, under | UNDER ALONE
+57687 | stack.Sal.13 nth 18 | 57757 -> 57760 (+3) | 803.00 | stack.Sal.4 nth 2, 57760, 755.00, 1.65, under; stack.Donnie.5 nth 5, 57760, 767.00, 6.37, under; stack.Donnie.17 nth 14, 57760, 785.00, 4.28, under | UNDER ALONE
+57687 | stack.Sal.5 nth 19 | 57760 -> 57764 (+4) | 821.00 | stack.Vince.14 nth 7, 57764, 785.00, 7.13, under | UNDER ALONE
+57687 | stack.Vince.11 nth 20 | 57759 -> 57760 (+1) | 809.00 | stack.Sal.4 nth 2, 57760, 755.00, 4.33, under; stack.Donnie.5 nth 5, 57760, 767.00, 3.66, under; stack.Donnie.17 nth 14, 57760, 785.00, 1.14, under | UNDER ALONE
+57687 | stack.You.10 nth 21 | 57758 -> 57760 (+2) | 815.00 | stack.Sal.4 nth 2, 57760, 755.00, 6.25, under; stack.Donnie.5 nth 5, 57760, 767.00, 0.99, under; stack.Donnie.17 nth 14, 57760, 785.00, 2.78, under | UNDER ALONE
+
+later pieces: 37 | by kind: ABOVE ALONE 1, MIXED 8, UNDER ALONE 28
+   pot at 15661: UNDER ALONE 2
+   pot at 22653: UNDER ALONE 1
+   pot at 28736: MIXED 1, UNDER ALONE 3
+   pot at 39446: UNDER ALONE 2
+   pot at 43848: MIXED 2, UNDER ALONE 8
+   pot at 48545: ABOVE ALONE 1, UNDER ALONE 1
+   pot at 57687: MIXED 5, UNDER ALONE 11

@@ -1,0 +1,43 @@
+# B7563 (5)(i): by file, zero starts. NEW = scratch 2496666c (cea4e0a2 + order C), OLD = cea4e0a2 (B7474's rows).
+# For each piece whose end tick (first drawn at its end place flat) is later in NEW than in OLD: the pieces of the
+# same pot that FIT as the giver of the later end: another piece whose end tick in OLD (its end by its own steps;
+# order C leaves a piece's own steps as they are) is the tick this piece ends on in NEW, and whose last drawn place
+# is within 25 mm flat of this piece's (onmove.ts l.93 to 106 of 2496666c: the latest end among the lower stacks
+# within 25 mm flat). For each: its last height and this piece's, and whether at rest it lies above or under.
+import math, sys
+from collections import defaultdict, Counter
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,nth=int(c[2]))
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            p['info'][a]=dict(Ld=Ld,fin=fin,nth=r[ts[0]]['nth'])
+    return pots
+N=load(sys.argv[1]); O=load(sys.argv[2])
+flat=lambda a,b: math.hypot(a[0]-b[0],a[2]-b[2])
+print('NEW',sys.argv[1]); print('OLD',sys.argv[2]); print()
+print('pot | piece nth | end OLD -> NEW (later by) | its last height mm | the pieces that fit: id nth, end OLD, last height mm, flat mm, ABOVE or under at rest | kind')
+K=Counter(); n=0; perpot=defaultdict(Counter)
+for pn,po in zip(N,O):
+    I=pn['info']; J=po['info']
+    for a in sorted(I,key=lambda x:I[x]['nth']):
+        if not I[a]['Ld']>J[a]['Ld']: continue
+        n+=1; E=I[a]['Ld']; fa=I[a]['fin']
+        fits=[g for g in sorted(I,key=lambda x:I[x]['nth']) if g!=a and J[g]['Ld']==E and flat(I[g]['fin'],fa)<25]
+        ab=[g for g in fits if I[g]['fin'][1]>fa[1]+0.005]; un=[g for g in fits if I[g]['fin'][1]<fa[1]-0.005]; lv=[g for g in fits if g not in ab and g not in un]
+        kind='NO PIECE FITS' if not fits else ('UNDER ALONE' if un and not ab and not lv else ('ABOVE ALONE' if ab and not un and not lv else ('LEVEL' if lv and not ab and not un else 'MIXED')))
+        K[kind]+=1; perpot[pn['first']][kind]+=1
+        print('%d | %s nth %d | %d -> %d (+%d) | %.2f | %s | %s'%(pn['first'],a,I[a]['nth'],J[a]['Ld'],E,E-J[a]['Ld'],fa[1],'; '.join('%s nth %d, %d, %.2f, %.2f, %s'%(g,I[g]['nth'],J[g]['Ld'],I[g]['fin'][1],flat(I[g]['fin'],fa),'ABOVE' if g in ab else ('under' if g in un else 'level')) for g in fits) or '-',kind))
+print()
+print('later pieces: %d | by kind: %s'%(n,', '.join('%s %d'%(k,v) for k,v in sorted(K.items()))))
+for f in sorted(perpot): print('   pot at %d: %s'%(f,', '.join('%s %d'%(k,v) for k,v in sorted(perpot[f].items()))))

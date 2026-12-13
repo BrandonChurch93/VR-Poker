@@ -1,0 +1,141 @@
+B7563 (5): THE OTHER 36 LATER ENDS; WHICH HEIGHT IS READ; WHO
+TYPED IN THE TWO FILES
+The table's second builder. Written 1:22:26 AM MT, Dec 13.
+By file and paper alone. ZERO starts. No line typed under src.
+NOT CAST by the first table. Headset: UNKNOWN. Seed 2 alone.
+Nothing called met. NEW = scratch 2496666c (cea4e0a2 + order
+C), OLD = cea4e0a2 (B7474's rows).
+
+MY MISSES FIRST
+ m1. Carried, by the lead's word: my script's two lines "all
+     200 pieces" in B7553 part (iii) are NOT a count of
+     slides; they take the ride in Sal's hand on 8,548 and the
+     world's own ways on 33,632 and 69,812 for slides.
+ m2. Carried: my B7546 paper gave "about 24 ticks" as a fit by
+     one row; measured on five rows it is 24.00 on each.
+ m3. NEW. 2496666c is on NO ref of my tree: I pushed it from a
+     detached head. "git log --all" on my tree does not see
+     it; I added it by hash.
+ m4. NEW. My tree holds ONE ref of origin's (origin/agent/
+     blender-table). Of other builders' branches git log on my
+     tree says nothing: UNKNOWN. I made no fetch for it.
+ m5. NEW. A read beside onmove.ts l.111 to 116: handsteps.ts
+     l.476 to 504 of 2496666c (moveOf), which l.79 calls. I
+     took it as inside (5)(ii), "by file on 2496666c".
+ GUARD: one name of B7563 differs from my paper. (5)(iii) calls
+ 0743e0b4 "that top". By my paper the joined top is 07307998
+ (Z133); 0743e0b4 (Z132) is its ancestor. The two files are
+ the same on both (onmove.ts blob cbdfe46e, handsteps.ts blob
+ 11d39dd0), so the answer is the same against either. My
+ paper stands. No count differs.
+
+(i) THE OTHER 36 LATER ENDS: IS THE GIVER ABOVE AT REST?
+ MEASURED: python3 /tmp/b7563.py
+   b7546.p3.potcast.2496666c.s2.ticks.txt
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt   (b7563.raw.txt)
+ Rule: a piece FITS as the giver when its end tick in OLD (its
+ end by its own steps) is the tick this piece ends on in NEW,
+ and its last drawn place is within 25 mm flat of this
+ piece's. The read itself is not in the rows.
+ Of the 37 later ends:
+   28  every piece that fits lies UNDER it at rest;
+    8  a piece UNDER it fits AND a piece ABOVE it fits, both
+       at their ends on the same tick: the rows do not tell
+       which gave it;
+    1  the one piece that fits lies ABOVE it (stack.Vince.14
+       of 48,545, B7553 (ii)).
+ So of the OTHER 36: given by a piece above ALONE: 0. Given by
+ a piece under, for sure by the rows: 28. Not told: 8.
+ By pot: 15,661: 2 under. 22,653: 1 under. 28,736: 3 under, 1
+ not told. 39,446: 2 under. 43,848: 8 under, 2 not told.
+ 48,545: 1 under (and the 1 above). 57,687: 11 under, 5 not
+ told.
+ THE 8 NOT TOLD (its last height; the piece above that fits,
+ its last height; a piece under that fits, its last height):
+  28,736 stack.Sal.7     767; Vince.13 773;   You.13 761
+  43,848 stack.Sal.11    755; Donnie.13 767;  Sal.2 749
+  43,848 stack.Sal.4     761; Donnie.13 767;  Sal.2 749
+  57,687 stack.You.9     773; You.12 815, Sal.5 821;
+                                              Donnie.6 761
+  57,687 stack.Donnie.1  761; Donnie.5 767, Donnie.17 785;
+                                              Sal.4 755
+  57,687 stack.Sal.3     779; You.12 815, Sal.5 821;
+                                              Donnie.6 761
+  57,687 stack.You.6     773; Donnie.17 785;  Donnie.5 767
+  57,687 stack.Donnie.15 779; Donnie.17 785;  Donnie.5 767
+ On each of the 8 a piece under it fits, so the later end
+ does not need the piece above; whether the piece above was
+ also read as lower: not told by the rows.
+ The two heights of each of the 28 are in b7563.raw.txt, one
+ line a piece.
+
+(ii) WHICH HEIGHT OF THE OTHER PIECE IS READ (2496666c)
+ onmove.ts l.114 (in stepsOnMove, l.111 to 116) hands this
+ piece's own landing place to lowerEndOf (l.93 to 106).
+  l.98  the other piece's own steps on this tick;
+  l.99  its place: "on ? on.move.to : landingOf(list, g)";
+  l.100 it counts as lower when that place's height is under
+        this piece's landing height by more than 1e-6.
+ on.move.to is itself landingOf (l.79; handsteps.ts l.481,
+ l.495 passes it through). landingOf is l.66 to 70:
+  l.67  the world has no way for it any more: where it LIES
+        IN THE WORLD on this tick;
+  l.68 to 69  else: the END OF ITS WAY IN THE WORLD as read
+        on this tick, raised by underYet (l.40 to 58): the
+        heights of the stacks still on their way that the
+        lines count as coming to lie under it.
+ So it is NOT the other piece's drawn height on that tick. It
+ is its SLIDE'S END HEIGHT AS THE LINES MAKE IT ON THAT TICK,
+ from the list of that tick; this piece's own height in the
+ comparison is made the same way. It is the rest height only
+ if nothing under it changes afterwards. The rows of B7553
+ (i) and (ii) show it change: 833 then 827 for stack.Donnie.18.
+ What pathAt gives at a way's end (cards.ts): NOT READ this
+ turn; onmove.ts's own comment (l.35 to 36) says the world
+ lays each on the pile's top as it arrives: STATED.
+
+(iii) WHO TYPED IN THE TWO FILES SINCE 0743e0b4 (b7563.git.raw.txt)
+ MEASURED: git log --all --no-merges ^0743e0b4 --
+   src/scenes/table/onmove.ts src/scenes/table/handsteps.ts
+   and: git log --no-merges ^0743e0b4 2496666c -- the same.
+ The author field is "Brandon Church" on every commit by the
+ lead's rule and tells no builder. By branch and by my own
+ papers (STATED), all four were typed by me, the second
+ builder:
+  1679c4e3  Dec 12  7:06 PM  handsteps.ts. The first table's
+            pot mend by name (B7346, B7354), typed by me.
+  4b34fd8d  Dec 12 10:35 PM  onmove.ts (last height, B7441).
+  cea4e0a2  Dec 12 10:36 PM  onmove.ts (underYet, B7441).
+  2496666c  Dec 13 12:54 AM  both files (order C, B7546).
+ Branches: the first three on twentyone/scratch-lastheight-
+ b7441 alone (tip cea4e0a2); 2496666c on origin's twentyone/
+ scratch-orderc-b7546-on-cea4 alone. None is on 07307998. No
+ merge since 0743e0b4 touches either file. origin/agent/
+ blender-table (9b6eac12 on my tree; when it was last fetched:
+ UNKNOWN; my tree's last fetch of any kind 12:23 AM) holds no
+ commit past 0743e0b4 that touches either.
+ Anyone else: UNKNOWN from my tree (m4).
+ MY BRANCHES WITH CHANGES TO EITHER FILE NOT ON THAT TOP: two.
+  twentyone/scratch-lastheight-b7441 (cea4e0a2): onmove.ts
+     blob 13d35dd5, handsteps.ts blob ee91e87f.
+  twentyone/scratch-orderc-b7546-on-cea4 (2496666c, origin
+     only): onmove.ts blob 20da6ca2, handsteps.ts blob
+     89eef794.
+ The other 18 of my 20 branches that hold the files (19 on
+ my tree, 1 on origin alone): 0 commits past 0743e0b4 on
+ either file. 12 scratch branches have the
+ top's two blobs. 6 (home twentyone/local-fan-fourth, four
+ other local-*, and agent/blender-table-trial-vincecorner-
+ twentyone) have an OLDER onmove.ts, blob 39f12634: it is a
+ blob of the top's own past (commit 13356a1e); the top has
+ one commit on the file that these lack, and they have none
+ the top lacks.
+
+AS THEY STAND
+ Order C as typed: not chosen, not offered; 2496666c scratch.
+ Order B not typed. cea4e0a2 scratch and closed. The step of
+ 97.68 mm and the 9 steps down: FOUND, NOT MENDED. No start
+ made; no file of record changed; nothing sent to any
+ builder, reader or the clerk.
+ MY DEFAULT: nothing further is started and no line is typed
+ before the lead's word.
