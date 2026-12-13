@@ -141,3 +141,24 @@ running, 0 changes; no retry.
      NOT FORECAST. The lander's carriers: every lander above 743
      mm has one or more; a lander at 743.00 has "felt".
  T8. the available column never under 5,000 MB.
+
+ROUND 7, named at 10:03:04 AM MT before any of it is made
+The start of B7715 (6) is made: bash /tmp/b7715.sh, no word, so on
+07307998; its run file b7715.run.07307998.txt was printed by the same
+command that made the start. No retry.
+Reads now named, all in /home/user/prints, none made yet:
+ 7a. grep -n 'ZZPOT CROSS' b7715.potcast.07307998.s2.sum.txt
+     and the same grep -c on the .raw.txt (the sum line whole).
+ 7b. sha256sum of b7715.potcast.07307998.s2.{land,rise,ticks,cross,
+     crossland,sum,raw,wide}.txt, and of the ninth's kept
+     b7697.potcast.07307998.s2.{land,rise,ticks}.txt (for T2).
+ 7c. wc -l and head -3 of the .cross.txt and of the .crossland.txt,
+     to see how the rows are parted before a count is scripted.
+ 7d. the .crossland.txt rows of ticks 14,307 and 14,316 whole
+     (grep -n '^14307\|^14316'), for the pot's heights (T7).
+ 7e. git fetch -q origin agent/blender-table-trial-h0950; git
+     rev-parse FETCH_HEAD; git rev-parse FETCH_HEAD^; git rev-list
+     --count 07307998..FETCH_HEAD; git diff --numstat 07307998
+     FETCH_HEAD (names and counts alone; no line of it read).
+A count by script over the cross rows is named in round 8 with its
+rule, after 7c shows the parting. T1-T8 are the forecasts (ba67429d).
