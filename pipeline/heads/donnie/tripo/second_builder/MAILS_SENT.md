@@ -2220,3 +2220,19 @@ beee947f9. Root 2082 MB. Nothing chosen. No bar MET. By pgrep nothing runs.
 I stop until ruled.
 
 SENT by 7:58 AM MT Dec 13, high priority, delivered; the words above, 142 by wc -w; no attachment.
+
+## Mail on B7696, words committed before sending, 9:17 AM MT Dec 13 (134 words by wc -w)
+
+B7696 answered, 9:17 AM MT, Dec 13. MISSES FIRST: my paper named line 908
+for the lamp's castShadow; line 1052 resets it each frame, so S2 changed
+1052; said before the start. F4 FELL: S1 moved 31,357 px outside his head.
+ONE start, three launches, 324 s, no retry. PATCH, CHEEK, P/C: X1 0.2817,
+0.3982, 0.707; S1 0.3030, 0.3993, 0.759; S2 as X1; S3 0.2812, 0.3889,
+0.723; P3 0.893. F1, F2, F3, F5 STOOD. The top's shadow lies on the patch
+in part; the lamp's does not; the sheen does not part them. Shadow off
+leaves the patch 0.0524 short. I would take X1's reach, not the shadow
+setting. Paper 9da3a589a; item b5874d34e. Sheet attached:
+/home/user/workspace/VR-Poker/deliver/b7696/b7696_sheet.A_X1_S1_S2_S3_P3.jpg
+ sha256 f7d2a7a2664b8a5a6733c2bf63e77fcf76a419e118f7f6e257da6be9b12d8639.
+Root 2078 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop
+until ruled.
