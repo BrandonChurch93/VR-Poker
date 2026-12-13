@@ -95,6 +95,8 @@ const lowerEndOf = (list: readonly Thing[], t: Thing, to: Vec3): number => {
   for (const g of list) {
     if (!g || g === t || g.kind !== "stack" || !g.data || g.heldBy !== null) continue;
     if (g.data.mvKind !== "pot" || g.data.mvSeat !== t.data.mvSeat || g.data.mvFirst !== t.data.mvFirst) continue;
+    // SCRATCH (the lead's B7599 (4)): ONE condition for one trial, not offered. A stack still on a way of the clock whose way ends after this one's (underYet's order, turned round: a later pathEnd, or the same and later in the list) is passed by.
+    if (g.data.path && !offTheClock(g) && !offTheClock(t) && (pathEnd(g) > pathEnd(t) || (pathEnd(g) === pathEnd(t) && list.indexOf(g) > list.indexOf(t)))) continue;
     const on = ownStepsOnMove(list, g);
     const gTo = on ? on.move.to : landingOf(list, g);
     if (!(gTo[1] < to[1] - 1e-6) || Math.hypot(gTo[0] - to[0], gTo[2] - to[2]) > 0.025) continue;
