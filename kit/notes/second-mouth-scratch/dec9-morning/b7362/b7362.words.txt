@@ -1,0 +1,27 @@
+b7362 words, the second mouth's builder, written before the runs. B7362 (4), (5), (6).
+It calls nothing MET. The limit 37, 36 is STATED by the lead, not a rule of the kit. A count under it on scratch is no MET.
+
+WHAT GOES, one process at a time, each tool pushed before its run:
+ 1. (5) by file, no start: c286.py (as pushed) m1a: A the film head db9ba1f1 (/tmp/l99/rh4), B m1 (d7dfe83a, /tmp/l99/b7348make), rows 2342 2111 1705.
+    FORECAST: the two differ at rest in skin rows near the mouth and in gums and hollow rows; in the shape targets jawOpen differs.
+    Counts: UNKNOWN before the read. db9ba1f1 against the standing film differed at rest in 168 rows, none of them skin.
+ 2. (4) c294_make.sh (new; c293_make.sh with the tool and the places changed) with label m2: the ONE make. The trial's tool copy
+    (/tmp/l99/s6650tool, fit_mouth.py 208ef277, in no commit; run from a copy at /tmp/l99/b7362tool) on 54b92e77 (sha256 657a61c8cad6),
+    film tier, out /tmp/l99/b7362make/m2.film.glb. Most 88 s. It deletes nothing.
+    FORECAST: 40 to 70 s (the top as it was); 20 to 30 MB of /tmp; exits 0 0 0, or a stop at one of the fit's guards: UNKNOWN which.
+    If it exits other than 0: no start, and I mail.
+ 3. Only if the make exits 0 0 0: c282.sh as pushed, label c294q: the ONE start: the scratch check's two film rows at the hold in
+    bcbbbe7c's tree in /tmp/wtJ, the made head handed in by file, npm_config_logs_max=1000, wall 300 s as line 21 has it.
+    FORECAST: 225 to 245 s (the top as it was; the last took 221 s); under 10 MB of root; right 30 to 34, left 27 to 30 against 37, 36
+    at that head's own corners; the line row 0 px of the piece.
+    Gates: memory 1,640 MB to start, stop at 1,600; root 3,250 to start, 3,050 to stop. Its print and rc files do not carry the label.
+ 4. After it, by file: c286.py m2a: A m1, B the new head.
+
+(6) THE STILLS: the scratch check writes no picture (0 lines with png in it). Whether a kept file of mine holds the px at the corners for
+ the standing film is read after the start, by file. A still of the new head needs a draw that the ONE start does not make: if so it is
+ NOT DONE and asked for; nothing is started for it without the lead's word.
+
+No second make. No second start. Nothing named, offered or laid. No head file changed. Nothing deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
