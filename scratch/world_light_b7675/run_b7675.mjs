@@ -176,7 +176,16 @@ function runCmd(cmd, args, label) {
 }
 
 try {
-  console.log(`B7675 START mem=${memLeast}MB root=${rootLeast}MB shm=${shmLeast}MB`);
+  // Pre-launch gate (B7680): all 15 approved pictures must be present in scratch references/approved
+  // and match MANIFEST.sha256 before Vite or Chromium launches, or exit NOT STARTED.
+  const manDir = `${REPO}/references/approved`;
+  const manCheck = spawnSync("sha256sum", ["-c", "MANIFEST.sha256"], { cwd: manDir, encoding: "utf8" });
+  const okCount = (manCheck.stdout || "").split("\n").filter((l) => l.endsWith(": OK")).length;
+  if (manCheck.status !== 0 || okCount !== 15) {
+    console.log(`NOT STARTED: scratch references/approved gate failed (okCount=${okCount}, status=${manCheck.status})`);
+    process.exit(10);
+  }
+  console.log(`B7675 START gate=15_OK mem=${memLeast}MB root=${rootLeast}MB shm=${shmLeast}MB`);
 
   // Step 1: Film as-is stills (rough as-is already kept at /dev/shm/b7623_out/{v1_base,over_base}.png)
   await drawBatch([shotV1("v1_film_base", "film"), shotOver("over_film_base", "film")], "film_base");
