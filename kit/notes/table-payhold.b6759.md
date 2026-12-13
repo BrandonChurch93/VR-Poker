@@ -6836,3 +6836,63 @@ NOT DONE: the start of B7585 6; C3; T1's line; the 14 test files; a test of reco
 Mended in the commit after c8b4f7f7 (45.109): (b) the stamp's lines are handsteps.ts l.432 (the wait) and l.436 (`mvKnown = tick`),
 not l.433 and l.437. (d) last point: "by file it would not see these steps" is taken back: what tests/men.wrists60 reads on
 c3d3f898 with TOPUP_TRIAL empty is NOT READ by me (the hold needs the numbers; the laying on his pile, money.ts l.237 to l.240, does not).
+
+## 45.110 B7590 7 (i) to (iii): by file, zero starts
+
+Written at 2:55:26 AM MT (clock read by the command that wrote this line). / free 1902 MB, memory available 7346 MB (MEASURED).
+Zero starts, zero processes. No bar MET, nothing named. Lines are of c3d3f898 unless said.
+
+### (i) My kept prints of 0743e0b4 on counts 78 to 167 of this play (ticks 28,701 to 28,790): NOTHING
+Searched: every kit/notes/*/*.txt whose head names commit 0743e0b4 and seed 3, and every one whose command names seed 3.
+On 0743e0b4 itself, this play:
+- kit/notes/b6759/n.0743e0b4.s3.Vince.txt: ticks 28,600 to 28,700 (counts -23 to 77). The one print with drawn lines.
+- kit/notes/b6759/b6977.padrow.n.s3.Vince.out.txt: rows of that same print, ticks 28,600 to 28,647.
+- kit/notes/b6759/b6996.y.0743e0b4.s3.s1987.txt: a read of turns, ticks 28,596 to 28,647.
+The other prints of this play are of other trees (37c5b713, 058b0574, dbe7ea21: each differs from 0743e0b4 under src, 4 or 5
+files; 8e8ca908, 6f4e741c, f7018a58: scratch; c3d3f898). None is read as 0743e0b4.
+What n.0743e0b4 has at its end (count 77): the stack at rest at the middle since count 32, "as-the-world", stamp "by top up" cut.
+
+### (ii) Is src/main.ts read on this play's way? NOT by my probe's way
+- I hold both trees. `git diff --stat 0743e0b4 07307998`: src/main.ts, 2 lines added, nothing else (MEASURED now).
+- The two lines (main.ts l.295, l.296 on 07307998): a comment and `if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));`
+  in `start`, before the pictures and the files are fetched.
+- No file under src or tests imports src/main.ts (grep on 07307998: index.html l.84 loads it; tests/main.cameras.test.ts l.33 reads
+  it as text; tests/page.test.ts and tests/tools.page.test.ts serve it). My probe imports src/capture/worldtake and the men's and
+  the table's files: main.ts is not on its way. So by file my prints of 0743e0b4 are 07307998's prints on this play.
+- On the page: the line waits one turn of the browser before the fetches, in mode "live" only; it names no tick, no seed and no
+  thing. Whether it moves what the page draws on a tick is UNKNOWN to me (no page run; not asked).
+
+### (iii) With the one line of 45.109 (c) on the trial
+THE LINE, as words (not typed): src/scenes/table/onmove.ts l.44: a thing whose data has a number "heldSince" is not asked for
+`aloneSteps`.
+WHERE THE STACK IS DRAWN ON COUNTS 2 TO 31, by file: on his pile, -397.6 743.0 28.4, 0.0 mm off the world.
+- Counts 2 to 25: "heldSince" is on the stack (money.ts l.138, from the payment's tick until the push is seen, l.166 to l.169).
+  `stepsOnMove` gives null; `onMoveOf` (onmove.ts l.165, l.166) gives null: drawn where the world has it, and the world has it
+  on his pile (the print of 45.108: one place on counts 0 to 86).
+- Counts 26 to 31: the ante's stamp; "stands" at the same place (as the print of 45.108 has it).
+- ONE THING I CANNOT RULE OUT BY FILE: onmove.ts l.83: with no steps, a tick NAMED by the men's namer later than the move's first
+  still makes it go alone. The namer (src/scenes/men/reach.ts l.1100 to l.1119, read only) answers only when his slice holds late
+  steps for the action the stamp names; for his top up: NOT READ to the end. I hold 8 in 10 that it names none.
+THE WRIST'S LARGEST STEP: STAYS 72.7 mm, over the 60, by file. The line changes the drawing alone: `stepsOnMove` is read
+nowhere under src but onmove.ts (grep), and the men's reach imports the table's handsteps.ts and layout.ts only (reach.ts l.47,
+l.48). The reach takes its stacks by their stamps (reach.ts l.724), which the line does not touch. So the line does not mend the wrist.
+- Read beside it, not to the end, cause UNKNOWN: reach.ts l.700 stretches a way over more steps so that none is over
+  `stepMostM`; l.724 takes a stack for his action on `mvSince === actionSince`, or on the action's first tick with no since. On
+  the ante's first tick 28,648 the stack still carries the top up's stamp; the trial writes the ante's on 28,649 (money.ts l.166).
+
+THE ONE START THAT WOULD READ IT (not granted; ruled on this paper):
+- A scratch commit over c3d3f898 with that ONE line of src/scenes/table/onmove.ts, on a branch of its own, pushed first with its diff.
+- ONE process (count of processes: 1): the probe as pushed at 2d3ecf01, unchanged:
+  ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
+- Seconds: forecast 44, low 37, high 52, bound 65 (from 44.36 s of the same command on c3d3f898). Floors: / 1,640 MB, memory 5,000 MB.
+- tsc is not in it (a second process, 4.52 s on c3d3f898, if wanted).
+FORECAST, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt, each part with what makes it fall:
+ 1. The 435 ZZW lines (the world, his action, hand_R) the same, line for line. FALLS at one line that differs.
+ 2. ZZD on counts 2 to 25: "as-the-world", -397.6 743.0 28.4, off-world 0.0. FALLS at "goes" or "landed" there (then l.83 and the namer).
+ 3. ZZD differs from that print on counts 2 to 26 only (25 lines: 2 to 25, and the step on 26); the other 143 the same.
+ 4. ZZH on counts 2 to 25: "steps none" (24 lines differ); the other 144 the same.
+ 5. "hidden true" and "alone true" on 0 lines.
+ 6. hand_R: 72.7 mm on 28,652, 28,656, 28,660; 22.4 on 28,649; the largest step 72.7. FALLS at any other number.
+ 7. Drawn most off the world: 0.0 on counts 0 to 36; 99.0 in the ride (count 85); 180.7 after the let go (count 95).
+
+NOT DONE: any start; C3; T1's line; the one line above; the 14 test files; a test of record; a build; film. The hold stays FOUND, NOT MENDED.
