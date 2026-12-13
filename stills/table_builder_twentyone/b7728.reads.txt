@@ -238,3 +238,45 @@ ROUND 5a and 5b as made, written at 10:28:55 AM MT
     and pushed here before 5c and 5d.
  N6 STOOD.
  N7 NOT FORECAST; left to the one look of 5c.
+
+ROUND 5c and 5d as made, written at 10:30:05 AM MT
+ 5c. THE ONE LOOK at pots3.t14900.s2.13599457.beside.07307998
+     .rough.marked.png. Each line STATED from my own look:
+     - cell 1 (H tree): the pot is drawn as a pile with stacks at
+       many heights; upper stacks reach out past lower ones; the
+       lower ones are drawn darker. The mark's line ends over a
+       stack at the upper right of the pile.
+     - cell 2 (07307998): the pile is drawn lower; two red card
+       backs are seen behind it, upper left and right; the mark's
+       line ends on a stack at the right of the pile. I take some
+       edges in the middle of the pile to cut one another; that
+       is a look, not a measure.
+     - N7: no hand or arm lies over the pile in either cell; a
+       hand and a glass are at the upper right corner of each.
+     - THE BAND, A FAULT OF MY CUT, FOUND: cell 1's name runs to
+       the cell's edge and meets cell 2's with no space; cell 2's
+       name is cut off after "from the". The cut printed it
+       itself: letters 1179 px and 1264 px wide of 1170.
+ 5d. the JPG copies, exit 0: 9 files, the largest 852,347 bytes
+     (7_b7705_whole_marked_count13340.jpg), each under 1,000,000:
+     FORECAST STOOD. MEASURED: ls -l /home/user/stills/b7728/jpg.
+ROUND 5e, named at 10:30:05 AM MT, not yet made (no start)
+ 5e1. a search of my own tools, name and line number alone:
+      grep -n of /tmp/b7728cut.py for truetype, 'letters', 44,
+      marked.png, 'CELL'; of /tmp/b7728jpg.py for quality, 5_b7728,
+      save. Then sed of the lines so found, of my own two tools
+      only.
+ 5e2. /tmp/b7728cut2.py = /tmp/b7728cut.py with two changes only:
+      the letters' size is the largest at which both names are
+      at most 1130 px wide, and the sheet is written as
+      ...rough.marked2.png (the first sheet is kept). Run:
+      python3 /tmp/b7728cut2.py > b7728.cut2.raw.txt.
+      FORECAST: the two plain PNGs come out with the sha256 of 5b
+      (064a4a20..., 2a8f8dcc...); every count and px line the same
+      as 5b; the size chosen between 30 and 42; marked2 2352 wide.
+ 5e3. JPG 5 made again from marked2 by /tmp/b7728jpg2.py (the jpg
+      tool with that one source changed), the other eight left as
+      they are. FORECAST: under 1,000,000 bytes; the other eight
+      sha256 unchanged.
+ 5e4. one look at marked2. FORECAST: both names whole, a space
+      between them.
