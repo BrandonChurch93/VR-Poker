@@ -5425,3 +5425,67 @@ Bound: 17.5 s for the whole (the type check ended at 10 s, the row at what is le
 I stop and mail; no second try. Gates: / free and memory available each at or over 1,640 MB.
 What I am least sure of, said before: the code and the row were written without being run, so a type error or a red part is
 possible; it would be a red of the trial and not of a test of record.
+
+## 45.85 B7436 (4) the trial's start as read, and (5) by file
+
+### The start (MEASURED; the print is kit/notes/b7436/facts/run.out.txt)
+
+On a99544fb5cf515fa479c0715e8cfeafae53e4acf, 0 changes, / free 1,929 MB, memory available 7,342 MB at the start. ONE start, TWO
+processes in turn, no line changed inside it.
+
+| | forecast (low to high) | MEASURED | |
+|---|---|---|---|
+| the type check | 5 s (4 to 8), exit 0 | 4.316 s, exit 0 | HELD |
+| the row file | 3 s (1.5 to 6), exit 0, 7 of 7 | 1.508 s, exit 0, 6 of 6 green | seconds HELD; the count MISSED: the file has six tests (its seven parts are in six, 1 and 2 in one) |
+| the whole | 8 s (6 to 14), bound 17.5 s | 5.863 s | MISSED low by 0.14 s |
+
+A second road: the two parts sum to 5.824 s of the whole's 5.863 s; `grep -c '^  it('` on the row file at a99544fb gives 6.
+
+What the row holds, with MADE-UP numbers and a man's state set by hand (it shows the table's lines, not a man's hand, no clip, no
+night): each stack of the top up made at its own place by number and none at the table's point; the payment on the top up's tick
+is the top up's stack 0 though his piles stand higher (the lead's B7436 (3), for the trial alone); 0 ticks on which a stack had
+left the man or its place before its named tick, over 461 ticks; the starts written when his top up and his push are seen begun
+are the named ones to the tick; with no puppet every start is today's to the tick; with a man who begins nothing the held stacks
+go on today's clock at the bound; Sal with no numbers tops up at the table's point on today's ticks with nothing held; a stack
+taken back out of the pot is held no more.
+
+What it does NOT hold (limits of the trial, by file):
+- The stamp. The payment's stamp is still written on the payment's tick (cards.ts `startPath`, handsteps.ts `stampMove`), and
+  `stampMen` gives it the action he does within `waitTicks` of that tick (handsteps.ts l.431 to l.437), which in a run is the top
+  up and not the push. The trial holds the world's way only. For the drawn hand the stamp would have to be written anew when the
+  push is seen begun (about 5 lines; not written).
+- The place at the push's touch (45.83 (a) f1, must 2): the payment's stack stays where the top up made it.
+- No test of record was run on a99544fb. With no numbers in the src every line does what it did: READ, not MEASURED on a night.
+
+### (5) C37, by file and by his counts (STATED through the lead); nothing run
+
+The other stacks' starts are start + 1 + n times the step (money.ts l.125, n from 1 to count - 1). For the last to leave by a
+count E, with whole ticks: step = the whole part of (E - start - 1) / (count - 1).
+
+| man, by his counts | start | E | count | step that fits | the last leaves on |
+|---|---|---|---|---|---|
+| Donnie, call.1, from the push's touch first drawn | 60 | 108 (call.1 ends) | 20 | 2 (2.47 by the sum; 3 gives 118) | 99 |
+| Donnie, from step 13 or step 15 of the push | 80 or 84 | 108 | 20 | 1 (1.42 or 1.21) | 100 or 104 |
+| Vince, push-a-bet.3, from the push's touch first drawn | 40 | his clip's end: not in the mail, UNKNOWN | 20 | 2 if his end is 80 or later; 4 only if 118 or later | 79 with 2 |
+
+- The count is the game's (index.ts l.122: the dollars by the stack's worth), so no one step fits every top up: it has to be
+  reckoned from E, the start and the count where the start is written, 4 at the most as today, 1 at the least. When even 1 does
+  not fit (more stacks than ticks left), the rest leave after his hand, or several on one tick: a ruling.
+- Where the table would write it: where the start is written when the tick is named (the trial's `stepHeldStacks`: the delay kept
+  on the stack is today's 1 + 4 n; it would be 1 + step times n). He would give E by seat, action and variant beside the let go.
+  The trial as run names the top up's stacks from his TOP UP's start; C37's way names them from the PUSH: the same line, another key.
+- Another rule that does it with no new step: leave the other stacks on today's clock from the top up's first tick (the last on
+  count 79 for both, by his count) and hold the payment alone. Then the others still leave while his hand is elsewhere (his (a)).
+- With step 2 the stacks leave 30 a second, with 4 as today 15 a second. Rows that read their landing ticks move (RECKONED).
+
+### (5) Stacks whose own tick is past when a must takes the push's place, by file
+
+- Today nothing waits: every way is started on the game's tick (money.ts l.125, l.155) and goes with or without his hand.
+- With the trial's lines (a99544fb): a held stack is named only by an action of his that has numbers and began on the hold's tick
+  less 1 or later. A must with no numbers names nothing, so the stack waits to the bound (`waitMost`), and then goes on today's
+  clock from that tick: the payment at once, the others 1 + 4 n after, each alone from where it was made. A named tick that is
+  already past is taken as the tick it is read on (`Math.max(tick, ...)`): the stack leaves at once, never before.
+- So the bound is what the table does. It has to be longer than his longest wait from the hold to a let go (by his counts 84 for
+  Donnie from the top up's first tick) and is a number to be ruled; made up as 90 in the row. Whether the table can know sooner
+  that the push will not come (his queue): NOT READ; his slice holds no word of what waits (his (b), STATED).
+- Drawn, such a stack is hidden while it stands (onmove.ts l.157, l.184) and then goes alone, as today from the table's point.
