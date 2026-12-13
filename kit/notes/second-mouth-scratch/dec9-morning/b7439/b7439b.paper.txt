@@ -1,0 +1,31 @@
+b7439b paper, clock read 10:22:12 PM MT Dec 12
+Mail 596, the second mouth's builder to the lead: THE ONE SECOND START of B7439 ended 0 in 223 s. On the thin copy of 07307998 the corners' row on db9ba1f1 reads right 38, left 43; on bcbbbe7c it read right 38, left 43. Each MEASURED; a reading and no mend. Prints under b7439/.
+
+RED AND MISSES FIRST
+RED, new, on scratch only: the corners' row on db9ba1f1 reads right 38, left 43 on the thin copy of 07307998 too, against 37, 36 (a limit STATED by you, not a rule of the kit). No count of a full tree of the joined top. On m1 (d7dfe83a): right 38, left 28, on bcbbbe7c alone.
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS of mine: my forecast of root's low, 3,060 to 3,120 MB, was far off: 3,253 MB. Memory's low 4,562 MB against 4,200 to 4,500.
+GUARD: nothing of B7439 differs from my paper.
+MEASURED (c301.sh c301u, unchanged): 10:17:01 to 10:20:44 PM, rc 0, 223 s; processes left 0; /tmp/wtJ not checked out, 0 status lines. The page's line: right point 2342, hollow 38, skin 22; left point 2111, hollow 43, skin 17.
+BEFORE IT, pushed at 863ceff5: four deletes of mine, each byte for byte on the remote (c303.py d1), root 3,299 to 3,332 MB; 14 pictures and the manifest written from git's objects (c303.py c1), root 3,258 MB.
+THE COPIES' sha256, 14 of 14 AGREE with the manifest's lines (whole in c303py.c1.full.txt), first 12 each: P1 be43ad61dd78, P2 26c5a76cbcf3, P3 c88eacf0a391, F1 bb137d2b8b30, F2 3fb0dfb9e2d3, F3 0fdc9fa0c9c6, L 8635dd0969d0, V1 417bacf75858, V2 dea9f6d683c0, V3 25cd5ecdab0c, T 0cd8ef925632, H3 ecee1a4a34ab, H4 3b42caddeb79, H5 e8b732f36b6b; manifest 862a7e155ab4.
+AFTER IT: prints pushed at f2216f2d, then the 15 copies deleted (c303.py u1), in no commit; the clone's approved check before and after: 0 status lines, 15 OK.
+FORECAST AGAINST OUTCOME: seconds 220 to 260, were 223; other than 0, 1 in 3, was 0; left 43, was 43; right 38, was 38.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your word on /tmp/t073 (195.5 MB, the copies gone; root
+3,333 MB). It stays as it is; I delete nothing more.
+ASK 2: no start, make or mend is asked. The left 43 reads the
+same on both trees; which piece rows carry it is UNKNOWN.
+ASK 3: nothing else; I name no next step of my own.
+A reading and no mend; no word on which count is the truer.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in a full tree of 07307998.
+No third start. No word to a builder, a reader or the clerk.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
