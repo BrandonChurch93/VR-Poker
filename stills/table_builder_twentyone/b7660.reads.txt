@@ -164,3 +164,34 @@ The sum (the probe's own rows, no bar): [alone] 1 pot, 34 pieces,
  0; [hand] 11 pots, 166 pieces, (1) 112, (2) 17, (3) 11, largest
  48.59 mm, over 50 mm 0. AHEAD: the laying ahead threw nothing.
 The fallen forecast is written here before any further read.
+
+ROUND 4 b to f MADE (6:24:49 AM MT), but for the titles of f.
+ b. things.ts on 07307998, as read: l.2,691 wakes a sleeper whose
+    underside is off restOf; l.2,626 steps what is awake (stepOne);
+    l.2,333 to 2,336 in stepOne: top = restOf, and where the
+    underside is at or under it and it does not rise, p[1] = top
+    + half; l.2,648 lays to rest by restOf; l.1,191 lays a thing
+    at a way's end by pileUnder; l.685 restOf = ground + pileUnder.
+ c. money.ts l.277 to 316: potTo picks the places and starts the
+    ways (startPath, l.312, 3 ticks apart); it lays no height.
+ d. print5: aheadOf at l.123; the column at l.218 and l.242.
+ e. onmove.ts on 07307998 is 185 lines: stepsOnMove l.38,
+    drawnOnMove l.127, p[1] on l.31 and l.150. draw.ts holds
+    drawnOnMove on l.13, 1,849, 1,960 and onMove to l.1,963.
+ f. files under tests that hold the names: men.followhand,
+    men.moneyhand, men.reach.helpers, scene.sal.b931-gather,
+    scene.sal.body-wholestep, scene.sal.handsteps, table.fansteps,
+    table.handsteps, table.touchlate, table.touchtick,
+    table.turnshort, table.twonights.
+ROUND 5, named before it is made
+ a. b7660 ticks print (07307998, seed 2): on ticks 52,495, 52,496,
+    52,501 to 52,504 the rows of pieces whose world place is
+    within 75 mm in x and in z of Sal.9's (-398.86, 29.82); and
+    on ticks 62,155 to 62,157 those within 75 mm of Donnie.18's
+    (346.37, 10.91): tick, id, world, path, where, list.
+ b. print5 l.116 to 150 (aheadOf, my own rule).
+ c. onmove.ts on 07307998 l.1 to 37 and l.117 to 185.
+ d. draw.ts on 07307998 l.1,845 to 1,856 and l.1,956 to 1,966.
+ e. the titles of f, in the six files table.*, title and line.
+ f. things.ts on 07307998 l.1,150 to 1,185 (the way's end) and
+    l.600 to 639 (pileUnder's head).
