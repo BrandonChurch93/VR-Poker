@@ -1,0 +1,5 @@
+# FORECAST.B7721.3 (men_builder, 10:02 AM MT, Dec 13) — a widening for (iii), said before it is read; no start
+
+Read so far for (iii): my own PAPER.B7698.6.md l.54 to 60 and 76 to 82, PAPER.B7547.1.md l.50 to 84, n.b7712.txt's N2, N3, N4 lines; src/scenes/table/money.ts l.108 to 132; rg of bringStacks, pileAt, pileSlot, moneySpots under src/scenes/table and (names only) tests.
+Named now: src/scenes/table/layout.ts l.380 to 420; rg of REST_CLEAR_M under src/scenes/table and src/scenes/men with 2 lines round; src/scenes/table/money.ts l.50 to 100; rg of holdPointOf under src/scenes/table with the 8 lines after where it is made; src/scenes/table/cards.ts l.100 to 135; tests/men.resthands.test.ts: its it and describe titles and its lines with moneySpots, REST_CLEAR, pile; rg of "top up", top-up with 4 lines round in src/scenes/vince/built/played.ts.
+Forecast: a row of tests/men.resthands.test.ts holds a hand at rest clear of his money's spots by a number in layout.ts; no line holds it clear of a stack on its way. Under 20 s, 0 MB.
