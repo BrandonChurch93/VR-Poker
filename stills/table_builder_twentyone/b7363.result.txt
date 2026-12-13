@@ -1,0 +1,142 @@
+B7363: RESULT. ONE START: THE POTS OF SEED 2 WITH THE MEN
+BUILT, THE MEND ON TODAY'S TOP. THREE FORECAST LINES FELL
+The table's second builder, 7:23 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me, by the commands named, or from a print of mine
+that is named. NOT CAST by the first table. Headset: UNKNOWN
+against every number. Nothing is called MET; no test of record
+changes; nothing named, offered or laid. No picture was made.
+
+FALLEN FIRST (forecast 75bd896a, pushed before the start)
+ f2 FELL: 203 s by the wall; I forecast 220 to 280. Under.
+ f3 FELL: the night is NOT Dec 9's. See below.
+ f4 FELL in its third row by one: Sal's pots pulled in by his
+    hand read 48 late or early pieces; I forecast 47.
+ f1, f5, f6 HELD.
+GUARD: B7363 (5) "the 34 pieces of night.first": my paper has
+the 34 pieces of Sal's pot of night.first, seed 2, stamped on
+tick 15,662. The same thing. Nothing else differs.
+
+THE START (one, alone, no retry, not cut)
+ bash /tmp/b7363.sh 1679c4e3...   (b7363.sh.txt)
+ Tree 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a detached, 0
+ changes; the probe tests/zz_potcast.test.ts untracked beside
+ (sha256 e324b850...7a4b, Dec 9's), no tracked file changed.
+ COMMAND ZZ_SEED=2 ZZ_OUT=... ZZ_SUM=... NO_COLOR=1 npx vitest
+         run --project unit tests/zz_potcast.test.ts
+ START 7:18:36 PM, END 7:21:59 PM: 203 s by the wall of a
+ bound of 350 (vitest's own Duration 201.66 s; Dec 9: 225.36);
+ EXIT 0; Tests 1 passed (1).
+ Prints: b7363.1.potcast.1679c4e3.s2.raw.txt and .sum.txt;
+ the rows tick by tick (.ticks.txt, 304,290 bytes) kept local.
+ Gates read by me: before, 7:18:30 PM, 7,188 MB on the
+ available column, 8,691 MB free on /; after, 7:22:38 PM,
+ 8,691 MB free on /. Least while it ran 6,662 MB on the
+ available column.
+ AFTER IT: the probe file is removed. The tree:
+ twentyone/local-fan-fourth at 7a5b884d, 0 changes, 0 zz
+ files, nothing running.
+
+IS THE NIGHT DEC 9's? NO, not after its second pot.
+ The same 12 pots, by the same seats, of the same pieces each,
+ in the same order. But:
+  ticks stepped to the night's end: 71,492; Dec 9: 71,632.
+  the list read: 772 items, 635 of 657 lines timed; Dec 9:
+   762 items, 627 of 657.
+  the first tick of each pot (mvFirst), today / Dec 9:
+    Sal     8,548 /  8,548      Sal    43,848 / 43,760
+    Sal    15,661 / 15,661      Donnie 48,545 / 48,457
+    Donnie 22,653 / 22,566      Vince  52,447 / 52,359
+    Sal    28,736 / 28,649      Sal    57,687 / 57,741
+    Vince  33,632 / 33,544      Donnie 62,095 / 62,147
+    Vince  39,446 / 39,358      Donnie 69,812 / 69,952
+  Two on Dec 9's tick; six 87 or 88 ticks later; three 52 to
+  140 ticks earlier. Why: UNKNOWN to me; the list's count is
+  the one cause I can name, not proven.
+ THE SEED 2 PUSH ITSELF IS DEC 9's TO THE BYTE: the rows tick
+ by tick of Sal's pot at 15,661 (2,995 rows, ticks 15,662 to
+ 15,798: world place, drawn place, step) have the sha256 of
+ Dec 9's file on 34cd2458, 304,290 bytes both (cmp: the same).
+
+THE POTS BY SEAT AND CLASS, seed 2, today on 1679c4e3 beside
+Dec 9 on 34cd2458 (python3 inline over the PUSH lines)
+                               today              Dec 9
+ Sal's, written to go alone    1 pot, 34 pieces   1, 34
+   late or early               0                  0
+   most on one drawn tick      2                  2
+ Donnie's and Vince's own      7 pots, 115        7, 115
+   late or early               0                  0
+   most on one drawn tick      1                  1
+ Sal's, pulled in by his hand  4 pots, 51         4, 51
+   late or early               48                 47
+   most on one drawn tick      14                 14
+   pairs out of order          11                 11
+ The four of Sal's hand, pieces / late or early, today:
+  4 / 4, 11 / 11, 14 / 13, 22 / 20. Dec 9: 4 / 4, 11 / 10,
+  14 / 13, 22 / 20. The one more is in the pot at 28,736.
+ The probe's own totals today: [alone] 1 pot, 34 pieces, 0, 2,
+ 0 pairs, 48.65 mm; [hand] 11 pots, 166 pieces, 48, 14, 11
+ pairs, 48.59 mm; steps over 50 mm 0 and 0.
+
+THE BARS THIS START READS, on the seed 2 push, the mend's side
+ 1. 0 of 34 late or early. Dec 9: 0.
+ 2. The most on one drawn tick: 2. Dec 9: 2.
+ 3. 0 pairs out of order. Dec 9: 0.
+ 4, first half: the largest drawn step 48.65 mm. Dec 9: 48.65.
+    The line's side on today's top: NOT READ (Dec 9: 48.65,
+    STATED by the words file). 0 steps over 50 mm.
+ The line 07307998 with the men built: NOT READ by this start.
+
+THE TICKS ON WHICH THE 34 PIECES ARE DRAWN OFF (python3 inline
+over the .ticks.txt rows: the first tick a piece's drawn place
+is not its place)
+ The world sends piece k off on tick 15,663 + 3 k: 15,663 to
+ 15,762.
+ With the mend, today: the first piece is drawn off on 15,666,
+ 3 ticks after the world's; the other 33 on the world's own
+ tick: 15,666, 15,669, 15,672, ... 15,762. Two pieces on
+ 15,666, one on each third tick after. The last row of the
+ push is at 15,798.
+ On the line, today's top: NOT READ. By Dec 9's file of the
+ line aef3b018 (b5513, rows written at a change; set against
+ the trial's file of the same road, which reads one tick late
+ for 33 of 34): all 34 are drawn off on tick 15,666. FORECAST
+ for 07307998: the same; the three table files the drawing of
+ a pot's way reads are the same blobs there as on aef3b018.
+
+STRIP S1 LAID AGAIN BY THOSE TICKS (FORECAST, not started)
+ night.first, seed 2, from the seat, rough, the men built; the
+ line 07307998 above, 1679c4e3 below; 14 ticks, each tick,
+ 15,662 to 15,675.
+ What each picture should hold, by the ticks above:
+  15,662 to 15,665  both: the heap whole (4 pictures)
+  15,666            line: all 34 off their place (FORECAST);
+                    mend: 2 off
+  15,667, 15,668    mend: 2 off
+  15,669 to 15,671  mend: 3 off
+  15,672 to 15,674  mend: 4 off
+  15,675            mend: 5 off
+ The window stands as I laid it; no tick is moved.
+ SECONDS: a tree: the takes 9 to 21 s (7 to 16 s MEASURED this
+ morning to tick 12,151; here to 15,675), the page 180 to 200
+ s (12.9 s + 12.46 s a picture); both trees 380 to 440 s in 4
+ processes, one at a time. Bounds I would set: 50 s a takes,
+ 285 s a page, as this morning.
+ On /: 165 to 180 MB less while the 28 whole pictures stand;
+ removed once the cuts are made; cuts at drawn size alone are
+ pushed. Memory: least 5,300 MB or more on the available
+ column.
+ ONE THING NOT KNOWN: the page draws a take of one tick, not
+ the running night. Whether a take in the middle of a push is
+ drawn as the running night draws it is NOT READ for a pot;
+ this morning's strips of given-up cards were made that way.
+ The first check of the strip would be the count of pieces off
+ their place in each picture against the list above.
+
+WHAT THIS SAYS AND DOES NOT SAY
+ It says: with the men built on today's top the mend draws
+ Sal's pot at 15,661 as it drew it on Dec 9, to the byte; the
+ pots of Donnie and Vince read 0 late; every late or early
+ piece is in the four pots Sal pulls in by his hand.
+ It does not say: anything of the line with the men built;
+ seed 1987; bars 4 second half, 5, 6, 7, 9; how it reads to an
+ eye.
