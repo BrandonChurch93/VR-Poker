@@ -107,3 +107,8 @@ ROUND 6, named at 11:36:51 AM MT, before it is made
      git diff --numstat 07307998 cea4e0a2 -- src
      git diff --numstat cea4e0a2 2496666c -- src
  Nothing else is read in this round.
+
+ROUND 6 as made, written at 11:37:39 AM MT
+ 6a made: 07307998 to 1679c4e3: handsteps.ts 14 and 2, money.ts 2
+  and 2. 07307998 to cea4e0a2: those and onmove.ts 41 and 2.
+  cea4e0a2 to 2496666c: handsteps.ts 11 and 2, onmove.ts 32 and 1.

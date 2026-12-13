@@ -1,0 +1,131 @@
+B7757: WHAT STANDS FOUND, NOT MENDED ON THE TABLE: THE FIRST THREE
+The second table's builder, written 11:37:39 AM MT, Dec 13.
+Every number is NOT CAST by the first table and is from my own kept
+papers and prints, each named (MEASURED then, by the command in that
+paper), or by git now (the command given). Headset: UNKNOWN against
+every number of time. Nothing is called met. Nothing is chosen, named,
+offered or laid. No change is proposed inside the first table's form.
+No start, no fetch, no picture, no line typed. "The joined top" is
+07307998. Each read is named in b7757.reads.txt, pushed first.
+
+A. MY MISSES, FIRST
+ 1. A search too wide: tests/ for "pairs" or "cross" named some 280
+    files and told me nothing.
+ 2. I took fb4b3b9c for the trial of a fan's mend. It is not: it is
+    a scratch row of tests (210 lines, tests/table.thenhold.test.ts).
+    No mend of the fan's two faults was ever typed by me.
+ 3. Of my paper b7441 I read l.1 to 135 where I had named the whole.
+ 4. The order below is "the plainest from the seat first by my own
+    look" only for 1: I hold stills of 1 alone. 2 and 3 have no still
+    of mine and are set by their counts, not by a look.
+
+B. GUARD: nothing found in B7757 to differ from my papers.
+
+1. THE POT: STACKS LIE THROUGH ONE ANOTHER AT ONE LEVEL
+ STATED from my own look at my stills of B7728 and B7742 (the joined
+ top's pane): bills of one level pass through each other.
+ MEASURED (paper b7715, the night of seed 2 on the joined top, 200
+ landing rows): 160 pairs crossing in the night; 27 at once, in the
+ pot of 34 (paper 4e5383b3: 27 pairs at count 14,900, 12 levels).
+ BY FILE on the joined top: the heap's places lie nearer than a
+ stack is wide (money.ts l.109 to 113: radius the lesser of 93.5 mm
+ and 18 mm times the root of n; a stack is 134 by 63 mm); a stack's
+ height is read under its MIDDLE alone (things.ts l.416 to 418,
+ l.628 on); the seeking refuses only what the heap did not lay and
+ the two cards. So a stack whose outline crosses another's, its
+ middle not covered, lies at that other's level.
+ THE LEAST MEND BY FILE, counted (git diff --numstat, MEASURED now):
+  a. in the seeking: the first table's form, bad9bef0: 19 lines in,
+     2 out, money.ts alone. Not mine; nothing proposed inside it. As
+     it stands by my one start: 3 pairs, 27 levels.
+  b. in the laying: H, 13599457, a tree not mine: 28 in, 3 out,
+     things.ts alone. By my prints: 0 pairs, 21 levels, 100 of 188
+     landers with no stack under their middle.
+  The fewer lines: a.
+ FORECAST BY TEST:
+  - No row of record counts the pot's crossing pairs: of the 6 test
+    files named for pot, land or heap, potfree holds no such word
+    and table.landing's 13 lines are of gapBetween itself. So no row
+    of record turns from red to green by either mend.
+  - Under a, CARRIED, not mine: potfree l.91 red and l.180 red
+    twice. Under b: UNKNOWN to me; I hold no run of its rows.
+  - By my sums (papers 45451921, 16e44384), the same pot with every
+    level read true: 0 pairs at 22 levels, or 0 pairs at 15 levels
+    by the lowest free place. A sum, not a run.
+
+2. THE POT GOING TO ITS WINNER: STACKS DRAWN AT THEIR END BEFORE
+   THOSE UNDER THEM, RISING 6 MM AT A STEP, TWO DRAWN IN ONE PLACE
+ No still of mine. MEASURED (paper b7441, one start on the joined
+ top, seed 2, Sal's pot at 15,661, 34 pieces): 273 steps of +6.000
+ mm after a piece is drawn at its end place, on 32 of 34 pieces;
+ the rise to the last height 102 mm at the most; 273 pairs of one
+ pile drawn 0.000 mm apart, on 107 ticks (15,681 to 15,787); 34 of
+ 34 pieces in such a pair. A piece is drawn at its end 8 to 108
+ ticks before the world lays it to rest.
+ THE LEAST MEND BY FILE, counted: my scratch cea4e0a2 (typed for
+ B7441; not offered): onmove.ts 41 lines in, 2 out: the height of a
+ way's end takes in the stacks that will lie under it and end
+ before it. Against the joined top cea4e0a2 differs in two more
+ files (git diff --numstat 07307998 cea4e0a2 -- src: handsteps.ts
+ 14 and 2, money.ts 2 and 2, onmove.ts 41 and 2); which side of
+ those two is the newer I have not read again here: UNKNOWN.
+ FORECAST BY TEST: not a forecast but a kept run (paper b7474, ONE
+ start on cea4e0a2): tsc exit 0; 9 files of record, 73 rows, 0 red
+ (table.fansteps, scene.sal.body-wholestep, men.moneyhand,
+ table.twonights, table.touchlate, men.followhand, table.touchtick,
+ table.turnshort, scene.sal.b720-hand-rule). The other files of
+ record were not run: UNKNOWN. By my probe then, on 12 pots and 200
+ pieces: on Sal's pot at 15,661: 0 such steps; left over: 7 steps
+ of +6.000 mm and 16 of another size on 4 of the 11 pots pulled in
+ by a hand (my forecast of 0 FELL then), and 75 pairs where the
+ higher is at its end before the lower. A further scratch of mine
+ (2496666c, order C: 11 and 2 in handsteps.ts, 32 and 1 in
+ onmove.ts more) takes the 75 to 0 and draws ONE step of 97.68 mm
+ where the longest was 48.59 (paper b7546). So the least mend I
+ hold carries faults of its own; it is not chosen.
+
+3. SAL'S FIVE CARDS ON THE WAY DOWN FROM HIS HAND TO HIS ROW: A CARD
+   GOES WHERE HIS FINGERS STAND, AND THE CARDS STAND THROUGH EACH
+   OTHER
+ No still of mine. MEASURED (the probe of B6877, read in paper
+ b6883.way, on 0743e0b4): on ticks 31,057 to 31,062, the five on
+ their way with shares 0.889 to 0.444; in his hand before it
+ (31,050 to 31,055): 0 pairs, 0 fingers. cards.ts and draw.ts are
+ the same on the joined top (git diff --numstat 0743e0b4 07307998
+ -- src/scenes/table/cards.ts src/scenes/table/draw.ts prints no
+ row), so by file the way stands as it was read.
+ BY FILE (line numbers as read on 0743e0b4): the card's middle goes
+ the straight line from hand to row (cards.ts l.1026 to 1033; l.1031
+ is "void holdL": the hand comes in and is not read); the swing of
+ the face comes first, at the hand, where the five are a fan's step
+ apart (qWayTurn, l.992 to 1013).
+ THE LEAST MEND BY FILE: NONE TYPED, so its lines are UNKNOWN. Where
+ it would fall, counted: the place of the way, cards.ts l.1030 and
+ its twin l.1279 (2 lines) with l.1031; when the swing falls,
+ l.1007 to 1012 (6 lines); each card's share, draw.ts l.1859 (1).
+ His fingers opening is not the table's line: Sal's scene's.
+ FORECAST BY TEST (by file then, no run): neither fault has a row
+ of record, so none turns green. 6 test files name the way. A way
+ that is not straight is longer: the largest step is 48.708 mm a
+ tick against table.fansteps' bar of 60 (room 11.292 mm) and the
+ turn is 26 degrees a tick against its bar of 30. More ticks for
+ the way is FAN_WAY_TICKS, which three of Sal's scene's test files
+ read. Whether Vince's or Donnie's cards do the same: UNKNOWN.
+
+C. FURTHER ON MY LIST, NOT YET WRITTEN OUT (each FOUND, NOT MENDED)
+ 4. a piece on its way in drawn through a piece at its end (cea4e0a2
+    by b7474: 58 pairs from under, 205 from over, 5.79 mm the most).
+ 5. the fall-back of the seeking (money.ts l.261 to 264) reads
+    neither the ring's things nor the heap; reached on the form by
+    the first table's run, as carried; on the joined top: UNKNOWN.
+ 6. on scratch trees of mine only: the steps down of 6.000 mm after
+    a rest (9 and 8), the step of 97.68 mm, three pieces whose
+    drawn place is not the world's at the end.
+ 7. on H, not mine: 100 of 188 landers with no stack under the
+    middle. On the form, not mine: the 3 pairs and the red rows.
+
+D. STATE
+ Home 7a5b884d, changes 0, zz 0, nothing running. No file, test,
+ bar or pin of record changed. Nothing sent to anyone but the lead.
+ references/approved: status 0 lines, 15 OK. MY DEFAULT: I go on to
+ 4 and 5 on paper, by file, each read named first.
