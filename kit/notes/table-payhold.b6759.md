@@ -6576,3 +6576,41 @@ a stack one tick into his push by the same lines; how large that step would be: 
 - His (d): on 38868 all four of the top up's stacks are the payment's; none lands on the pile after. Not judged.
 
 NOT DONE: the print on the second play; seeds 2 and 3; C3; T1's line; the 14 test files; a test of record; a build; film.
+
+## 45.105 B7562 5: the probe's diff and the FORECAST of the ONE start on the second play (written and pushed before the start)
+
+Written at 1:24:28 AM MT (clock read by the command that wrote this line). / free 1905 MB, memory available 7358 MB (MEASURED).
+
+MY SLIP in 45.103 and the mail of 1:17 AM: I wrote that his call on seed 2 is "variant 3". My older print
+(kit/notes/b6759/wristread.2.out.txt, the trial 993a2475, l.23) has "Donnie call.2 since 47408 ... drawn
+donnie.action.call.3": variant 2, the clip named call.3. And its l.11: "top up.0 since 47384 ... waits call 2 since 47384".
+
+THE PROBE'S DIFF (the probe's file alone; no line under src): tests/zz_holdread.test.ts l.36, one line changed:
+`letGo: { "top up.0": 0, "call.0": 44 }` becomes `letGo: { "top up.0": 0, "call.0": 44, "call.1": 40, "call.2": 48 }`.
+Kept: kit/notes/b7562/probe.diff.txt and the whole probe beside it (commit b99b60fc). The numbers: the let go step of
+each of his call clips in src/scenes/men/pushsteps.ts l.23 to l.25 (11, 10, 12; read only), times 4 ticks a step. He has
+three call clips and one top up clip (pipeline/blender/donnie/actions.json), so these are all the variants.
+
+THE START: ONE process (count of processes: 1): `ZZ_SEED=2 ZZ_MAN=Donnie ZZ_FROM=47288 ZZ_TO=47530 NO_COLOR=1 timeout 97.5
+npx vitest run tests/zz_holdread.test.ts` on c3d3f898c1349a176f88651d7aa6dd4604c1ee09 with the one untracked probe (taken
+out after). Seconds 66, low 58, high 78, bound 97.5 (25 percent over the high). RECKONED from 53.5 to 55.1 s for 38,980
+ticks and 64 s MEASURED for the older probe to 47,424 on seed 2. Alone, pgrep first; / 1,640 MB or more and memory
+5,000 MB or more, read and said. The span is wide (242 ticks) because the tick is not sure.
+
+FORECAST, each with the print that makes it fall:
+1. THE TOP UP'S TICK: 47,384 ("top up.0 since 47384"). 8 in 10: it is the trial 993a2475's tick, and src/game does not
+   differ. FALLS if his "top up" begins on another tick. If no top up of his is in 47,288 to 47,530, the print shows no
+   held payment and all below falls with it.
+2. HIS CALL'S VARIANT: 2 (clip donnie.action.call.3), since 47,408. FALLS on another variant or tick.
+3. THE PAYMENT: two stacks, stack.Donnie.20 and .21, "call nth 0 of 2" and "nth 1 of 2", first 47,384. This print CAN show
+   on which counts they are drawn and where they lie; they are two here, not four. FALLS on other stacks or another count.
+4. DRAWN, counts from 47,384: "hidden true" on 0 lines. Count 0 "stands"; 1 to 24 "as-the-world"; 25 to 47 "stands";
+   48 to 72 "rides"; from 73 "goes"; then "landed"; then "as-the-world". Steps "touch 47432 letGo 47456 alone false".
+   FALLS on any "hidden true", or a part on another count.
+5. WHERE THEY LIE on counts 0 to 47, drawn 0.0 mm off the world: .20 at 340.4 761.0 9.4, .21 at 345.7 755.0 10.4. The
+   first and third numbers 9 in 10 (pile 0's places); the height 5 in 10 (it is so if pile 0 is empty; 6.0 mm more for
+   each stack that lies there). FALLS on another place.
+6. THE WORLD: leaves pile 0 on counts 74 and 77; at rest from 103 and 106, each within 6 counts. The stamp "first 47408
+   since 47408 known 47408 by call" from the line of 47,409.
+7. Most apart in the ride: under 60 mm. After the let go: between 100 and 300 mm. hand_R's step on 47,409: over 30 mm.
+   Each 6 in 10; the numbers themselves UNKNOWN before the print.
