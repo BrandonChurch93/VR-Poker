@@ -1,0 +1,12 @@
+B7593 (7): THE READS NAMED BEFORE THEY ARE MADE
+The table's second builder. Round 1 written 2:55:14 AM MT, Dec 13, 2026.
+Tree 2496666c380ff8c0d04d80aee21d116714f63caf, by file, no start.
+
+ROUND 1, a search for where names stand (the lines that hold them):
+ git grep -n -E over 2496666c, src/scenes/table/*.ts only, leaving
+ out any name with KEY, for the names: pathEnd, layAt, pileUnder,
+ pileThing, clearAt, liftBy, heldUpStill, liftOverCard, dropUp,
+ lowerEndOf, landingOf, underYet, upFrom, settle, restOf.
+ It prints the lines that hold those names and no others.
+ROUND 2, the line ranges, is pushed under this before a range is
+ printed.
