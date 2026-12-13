@@ -6833,3 +6833,6 @@ Not chosen, not typed. What it leaves: the stack shows on his pile at once on co
   would not see these steps. With numbers for Vince in src it would: 72.7 mm on 28,652, 28,656, 28,660 by this print. No bar is called.
 
 NOT DONE: the start of B7585 6; C3; T1's line; the 14 test files; a test of record; a build; film. The hold stays FOUND, NOT MENDED.
+Mended in the commit after c8b4f7f7 (45.109): (b) the stamp's lines are handsteps.ts l.432 (the wait) and l.436 (`mvKnown = tick`),
+not l.433 and l.437. (d) last point: "by file it would not see these steps" is taken back: what tests/men.wrists60 reads on
+c3d3f898 with TOPUP_TRIAL empty is NOT READ by me (the hold needs the numbers; the laying on his pile, money.ts l.237 to l.240, does not).
