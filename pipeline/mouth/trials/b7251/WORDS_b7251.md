@@ -61,3 +61,19 @@ One look at the sheet at reduced size for its make alone (rows, letters, foot).
 
 - Hand reads before these words: b7118's drawer and chain, b6338's chains and logs, sheet 19's tool and record, the remote's
   branch names, the tip's tree line of Vince's two heads, b6374's print.
+
+## Added 5:05 PM MT, while the film page runs: the rough page's print and ONE look at its close still; before the sheet's tool
+
+- The rough page ended at 41 s, exit 0. (S1) HELD: by the direct ask c1's plain is 9da0ca59754e210a and its lift
+  d5905d1d7876fc28; jawOpen 0.35537 as in the walk; the plain again has the plain's bytes; the colour back true; 419 points.
+- (S3) FELL for the close cell: the lift's bytes ARE the plain's (2c4f14b35ab5317c): 0 px differ. SEEN in one look at the
+  close still at half size: the page's own speech bar ("Heh.") lies over the mouth in that cell. By file, b6374's paint stills
+  of that cell: 0 px painted of each of parts 1 to 5. The miss is mine: b6374's stills held this before I chose the cell.
+- So a close EYE on the mouth was NOT DRAWN by this start, on rough or on film, and the ONE start is spent. The sheet's close
+  rows are instead the seat's own still, its cut of 180 by 112 px (x 448 to 627, y 485 to 596) shown at 4 times, nearest, no
+  filter: by file, no draw. Each such row says so on the sheet. The seat rows: x 180 to 899, y 316 to 763 (720 by 448) at
+  the still's own px. This is not the sheet as ordered in its close rows; the lead rules whether it goes.
+- Forecasts for the sheet's tool: rough: 198 px differ in the whole still, all in both cuts (3,168 px of the close cell);
+  film: 150 to 260 px, all in both cuts; the sheet 1842 by 3076 px, 2 to 6 MB; the tool prints no lot.
+- Faults: the maker's first run was made BEFORE its push and died at its own assert (one line number, 151 for 150; nothing
+  written; out/mk_1.out kept); my detach of the draw's call was mis-written (the "&" outside the brackets); the stage ran on.
