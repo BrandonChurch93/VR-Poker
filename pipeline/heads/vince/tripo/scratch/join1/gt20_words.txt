@@ -1,0 +1,54 @@
+gt20_words.txt -- THE WORDS, FORECASTS AND BOUNDS of the ONE start granted by the lead's B7480 (2)(3)(4) with B7482 (1)(2)(3),
+written before any tool of it exists (clock read 11:13:57 PM MT, Dec 12). The film file, 9,989,532 B (spare 10,468 B), is opened
+for reading only; no byte of it changes. Nothing of a look is said. Nothing here is a bar; nothing is called MET.
+
+I. THE FILM READ (gt20_film.py; one process, through the guard; a read alone: no make, no copy written, nothing written but its print)
+   WHAT: gt18_three.py's own lines unit, band, sides, cross, ang, lay and the 13 faces of the list, on the clone's
+   public/assets/men/vince-head.film.glb. At each face: the band's sides over 90 degrees and the three greatest. The points
+   1776, 1689, 1767, 1870 and the triangles 4022, 4023 are the ROUGH's numbers and are not read on the film.
+   FORECAST:
+   R1 the file is 9,989,532 B with sha256 29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843 (else the tool stops).
+   R2 13 of 13 faces are read.
+   R3 exit 0 in 0.5 to 20 s (LOW 0.5 s, HIGH 20 s, BOUND 25 s = 25 percent over the high); peak under 700 MB; root's free MB unchanged.
+   NOT FORECAST, said before the number: how many points and sides the film's band holds, and how many sides read over 90 at any
+   face. I hold no reading of the film's band; whatever is read is a reading, with no line of mine before it.
+
+II. THE STILLS (gt20_draw.sh: gt13_draw.sh's lines as a new file; no python)
+   THREE RUNS, one after another, nothing beside, each --man Vince --views close,seat --cams (gt13's two cameras) --faces laugh,speak
+   --line C6.21 --ticks 60 --speak C6.07 --speakTick 14 --preset hand.before-draw --w 1280 --h 720:
+     run 1 --tiers rough --head <the clone's placed rough, sha256 cf2fda54...>
+     run 2 --tiers rough --head /dev/shm/join1/gt19/vince-head.rough.glb (the copy, sha256 446df41e..., in no commit)
+     run 3 --tiers film  --head <the clone's placed film, sha256 29570caa...>
+   Four stills a run, twelve in all. No file is laid into /tmp/vh/tip (B7482 (1)). BOUND 675 s for the start, each run stopped at
+   225 s; LOW 150 s, HIGH 540 s.
+   THE SIX-RUN FORM (B7480 (3)), taken ONLY if run 1 does not give its four stills with the laugh's two lines of weights.jsonl
+   naming C6.21 and action laugh and the speak's two naming C6.07: then each run above is two runs (--faces laugh --line C6.21
+   --ticks 60; --faces speak --speak C6.07 --speakTick 14), run 1's folder is kept as it fell, the bound is 1,350 s, each run
+   225 s; LOW 300 s, HIGH 1,080 s. No third form.
+   BEFORE: my approved check; gt15_appr.sh begin (copies from git's objects under /dev/shm, each sha256 beside its manifest line).
+   AFTER, at once, also when a run fails or is cut: gt15_appr.sh end; my approved check.
+   FORECAST:
+   D1 three runs exit 0, four stills each, twelve in all, in 150 to 540 s (or the six-run form as above).
+   D2 WHICH HEAD FILE WAS SERVED: the --head file's sha256 before and after each run is the same and is cf2fda54... (run 1),
+      446df41e... (run 2), 29570caa... (run 3); from the page, foldRead.meshPoints is the same number in runs 1 and 2 and a
+      greater one in run 3.
+   D3 WHAT DIFFERS BETWEEN RUN 1 AND RUN 2 IN EACH STILL (from the page: weights.jsonl's foldRead.fourPx, px of a 1280 by 720
+      still, summed by jq in the wrapper). The make moved one point, 1776, by jawOpen times 3.000 mm along (-0.025, 0.998,
+      0.064) of the head. By Dec 9's draw of the rough (its weights.jsonl) jawOpen is 0.36 at the laugh and 0.3843 at tick 14
+      of C6.07, so 1.080 mm and 1.153 mm. The two cameras stand 1.22 m from their aim; at 13.3 degrees that is 2.53 px a mm,
+      at 70 degrees 0.42 px a mm, if the move lies across the line of sight. HOW FAR 1776 STANDS APART, run 2 against run 1:
+        close laugh  2.0 to 3.4 px      close speak  2.2 to 3.6 px
+        seat  laugh  0.34 to 0.57 px    seat  speak  0.36 to 0.61 px
+      and in each of the four 1776 stands HIGHER on the still in run 2 (its y in px is the smaller). The other three points
+      (1689, 1767, 1870) stand apart by 0.00 to 0.02 px in each still. jawOpen as the page lays it reads 0.30 to 0.42 in all
+      eight stills of runs 1 and 2 and is the same in run 2 as in run 1 still by still.
+      WHERE jawOpen IS 0: none of the twelve stills is drawn at jawOpen 0 (no rest still is in the granted start), so no 0 is
+      forecast for any still; said, not hidden.
+      IF 1776 reads 0.00 px apart in a still where this forecast says it does not, run 2's stills are NOT taken as the copy's.
+      Run 3 (film): the four numbers are the rough's; on the film they name other points; printed, compared with nothing.
+   D4 memory's low 3,000 MB or more; root after not more than 20 MB under before; /dev/shm takes under 100 MB.
+   D5 after: the clone's HEAD as before and its status 0 lines (before too); in /tmp/vh/tip the sha256 of the six head files of
+      the three men, of src/world/lights.ts and of config/look.json the same before and after; no browser left.
+   WHICH APPROVED PICTURES THE DRAWER ASKED: the drawer prints no line for it; unless its log names them, NOT READ.
+   A forecast line that falls is a stop and a mail; no second start. Root and memory at or over 1,640 MB before each run; a run
+   is ended under 1,600 MB.
