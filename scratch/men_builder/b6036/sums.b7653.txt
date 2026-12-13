@@ -1,0 +1,73 @@
+# sums.b7653.txt: awk over my own print lift.b7653.txt (B7653's one start). Output first, then the script.
+== Donnie: counts 109; with a lift over 0: 36; most lift 35.9 at count 76
+   counts by part: AWAY 73, COMING OVER 4, STAYING 28, LEAVING 4 (on the ramp 4, held in the step 0)
+   counts with a pad point inside AS DRAWN: 37; WITH THE LIFT: 37 (cleared by the lift 1; made by the lift 1)
+   with the lift, by part: AWAY 4, COMING OVER 4, STAYING 28, LEAVING 1 (on the ramp 1, held 0)
+   by the stack's kind (counts): at rest 0; a top up's on its way 37; a payment's 0 (a payment's only 0)
+   most points inside on a count 77 at count 73 (STAYING)
+   deepest to a face 3.2 at count 56 (COMING OVER); most under its box's top 6.2 at count 56 (COMING OVER)
+   AWAY: counts 52 53 54 55 | deepest to a face 2.9 (count 52), most under a top 5.5 (count 55)
+   COMING OVER: counts 56 57 58 59 | deepest to a face 3.2 (count 56), most under a top 6.2 (count 56)
+   STAYING: counts 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 | deepest to a face 3.1 (count 64), most under a top 6.1 (count 70)
+   LEAVING: counts 89 | deepest to a face 0.5 (count 89), most under a top 5.9 (count 89)
+   lift's change in a count: largest rise 15.6 at count 56 (COMING OVER); largest fall -14.4 at count 88 (LEAVING on the ramp)
+   wrist steps read 108: as drawn most 54.5 at count 40 (over 60: 0); with the lift's change most 54.5 at count 40 (AWAY; as drawn there 54.5, lift's change 0.0) (over 60: 0)
+   of them with a change of the lift 8: most with it 52.8 at count 56 (as drawn 51.3, change 15.6)
+== Vince: counts 125; with a lift over 0: 80; most lift 53.3 at count 124
+   counts by part: AWAY 45, COMING OVER 11, STAYING 56, LEAVING 13 (on the ramp 12, held in the step 1)
+   counts with a pad point inside AS DRAWN: 83; WITH THE LIFT: 55 (cleared by the lift 28; made by the lift 0)
+   with the lift, by part: AWAY 8, COMING OVER 3, STAYING 40, LEAVING 4 (on the ramp 4, held 0)
+   by the stack's kind (counts): at rest 32; a top up's on its way 43; a payment's 0 (a payment's only 0)
+   most points inside on a count 64 at count 90 (STAYING)
+   deepest to a face 3.1 at count 42 (STAYING); most under its box's top 6.2 at count 42 (STAYING)
+   AWAY: counts 104 105 106 107 108 109 110 111 | deepest to a face 2.5 (count 104), most under a top 6.1 (count 108)
+   COMING OVER: counts 36 37 38 | deepest to a face 2.7 (count 38), most under a top 5.9 (count 38)
+   STAYING: counts 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 | deepest to a face 3.1 (count 42), most under a top 6.2 (count 42)
+   LEAVING: counts 132 133 134 135 | deepest to a face 2.5 (count 132), most under a top 2.7 (count 132)
+   lift's change in a count: largest rise 25.4 at count 76 (STAYING); largest fall -25.6 at count 132 (LEAVING on the ramp)
+   wrist steps read 124: as drawn most 57.8 at count 128 (over 60: 0); with the lift's change most 57.8 at count 128 (STAYING; as drawn there 57.8, lift's change -2.1) (over 60: 0)
+   of them with a change of the lift 24: most with it 57.8 at count 128 (as drawn 57.8, change -2.1)
+== Vince counts 109 to 148: wrist steps 40; with the lift's change most 57.8 at count 128 (STAYING; as drawn 57.8, change -2.1); over 60: with 0, as drawn 0; steps with a change of the lift 7: c112 +18.3: 8.2 to 11.5; c116 +11.0: 13.5 to 6.2; c120 +15.9: 19.3 to 9.1; c124 +8.1: 47.9 to 48.1; c128 -2.1: 57.8 to 57.8; c132 -25.6: 48.8 to 53.6; c136 -25.6: 33.7 to 42.4;
+Donnie AWAY on its way only: 4 counts: 52 53 54 55
+Donnie COMING OVER on its way only: 4 counts: 56 57 58 59
+Donnie LEAVING on its way only: 1 counts: 89
+Donnie STAYING on its way only: 28 counts: 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87
+Vince AWAY at rest only: 8 counts: 104 105 106 107 108 109 110 111
+Vince COMING OVER on its way only: 3 counts: 36 37 38
+Vince LEAVING at rest only: 4 counts: 132 133 134 135
+Vince STAYING both: 20 counts: 44 45 46 47 52 53 54 55 76 77 78 79 84 85 86 87 96 97 98 99
+Vince STAYING on its way only: 20 counts: 40 41 42 43 48 49 50 51 80 81 82 83 88 89 90 91 92 93 94 95
+
+## sum.b7653.awk
+BEGIN { FS=" [|] " }
+function num(s, pre,   t) { t=s; sub(pre,"",t); sub(/ .*/,"",t); return t+0 }
+function grab(s, re,   t) { if (match(s, re)) { t=substr(s,RSTART,RLENGTH); sub(/^[^0-9-]*/,"",t); return t+0 } return 0 }
+/^B7653 M/ { split($1,a," "); who=a[3]; c=num($2,"count "); need=num($4,"need "); lift=num($5,"lift "); part=$6; sub(/^part /,"",part); p=part; sub(/ .*/,"",p); if (part ~ /^COMING/) p="COMING OVER";
+  ch=num($7,"lift's change from the count before "); first=($3 ~ / FIRST$/);
+  ad=num($9,"inside as drawn "); wl=$10; sub(/^inside with the lift /,"",wl); if (wl ~ /^as drawn/) { n=ad; src=$9 } else { n=wl+0; src=$10 }
+  face=grab(src,"deepest to a face [0-9.]+"); under=grab(src,"most under its box's top [0-9.]+");
+  N[who]++; NP[who,p]++; NPF[who,part]++; if (ad>0) AD[who]++; if (lift>0) L[who]++;
+  if (n>0) { IN[who]++; INP[who,p]++; INPF[who,part]++; list[who,p]=list[who,p] " " c; if (n>mostN[who]) { mostN[who]=n; mostNC[who]=c; mostNP[who]=part }
+    if (face>dF[who]) { dF[who]=face; dFC[who]=c; dFP[who]=part; dFW[who]=src } if (under>dU[who]) { dU[who]=under; dUC[who]=c; dUP[who]=part }
+    if (face>dFp[who,p]) { dFp[who,p]=face; dFpC[who,p]=c } if (under>dUp[who,p]) { dUp[who,p]=under; dUpC[who,p]=c }
+    k1=(src ~ /one at rest on a pile [0-9]/); k2=(src ~ /a top up's on its way [0-9]/); k3=(src ~ /a payment's [0-9]/); if (k1) K[who,"at rest"]++; if (k2) K[who,"top up on its way"]++; if (k3) K[who,"payment"]++; if (k3 && !k1 && !k2) K[who,"payment only"]++ }
+  if (ad>0 && n==0) CLR[who]++; if (ad==0 && n>0) NEW[who]++;
+  if ($11 !~ /none/) { s0=num($11,"wrist step as drawn "); s1=num($12,"wrist step with the lift's change "); W[who]++; if (s0>60) O0[who]++; if (s1>60) O1[who]++;
+    if (s0>m0[who]) { m0[who]=s0; m0C[who]=c } if (s1>m1[who]) { m1[who]=s1; m1C[who]=c; m1P[who]=part; m1D[who]=s0; m1H[who]=ch }
+    if (ch!=0) { CH[who]++; if (s1>mc[who]) { mc[who]=s1; mcC[who]=c; mcD[who]=s0; mcH[who]=ch } }
+    if (who=="Vince" && c>=109) { WV++; if (s1>60) OV++; if (s0>60) OV0++; if (s1>mv) { mv=s1; mvC=c; mvD=s0; mvH=ch; mvP=part } if (ch!=0) { CV++; chl=chl sprintf(" c%d %+.1f: %.1f to %.1f;", c, ch, s0, s1) } } }
+  if (ch>rise[who]) { rise[who]=ch; riseC[who]=c; riseP[who]=part } if (ch<fall[who]) { fall[who]=ch; fallC[who]=c; fallP[who]=part }
+  if (lift>mL[who]) { mL[who]=lift; mLC[who]=c } }
+END { for (i=1;i<=2;i++) { who=i==1?"Donnie":"Vince";
+  printf "== %s: counts %d; with a lift over 0: %d; most lift %.1f at count %d\n", who, N[who], L[who], mL[who], mLC[who];
+  printf "   counts by part: AWAY %d, COMING OVER %d, STAYING %d, LEAVING %d (on the ramp %d, held in the step %d)\n", NP[who,"AWAY"], NP[who,"COMING OVER"], NP[who,"STAYING"], NP[who,"LEAVING"], NPF[who,"LEAVING on the ramp"], NPF[who,"LEAVING held in the step"];
+  printf "   counts with a pad point inside AS DRAWN: %d; WITH THE LIFT: %d (cleared by the lift %d; made by the lift %d)\n", AD[who], IN[who], CLR[who], NEW[who];
+  printf "   with the lift, by part: AWAY %d, COMING OVER %d, STAYING %d, LEAVING %d (on the ramp %d, held %d)\n", INP[who,"AWAY"], INP[who,"COMING OVER"], INP[who,"STAYING"], INP[who,"LEAVING"], INPF[who,"LEAVING on the ramp"], INPF[who,"LEAVING held in the step"];
+  printf "   by the stack's kind (counts): at rest %d; a top up's on its way %d; a payment's %d (a payment's only %d)\n", K[who,"at rest"], K[who,"top up on its way"], K[who,"payment"], K[who,"payment only"];
+  printf "   most points inside on a count %d at count %d (%s)\n", mostN[who], mostNC[who], mostNP[who];
+  printf "   deepest to a face %.1f at count %d (%s); most under its box's top %.1f at count %d (%s)\n", dF[who], dFC[who], dFP[who], dU[who], dUC[who], dUP[who];
+  split("AWAY|COMING OVER|STAYING|LEAVING", ps, "|"); for (j=1;j<=4;j++) { p=ps[j]; printf "   %s: counts%s | deepest to a face %.1f (count %d), most under a top %.1f (count %d)\n", p, (list[who,p]==""?" none":list[who,p]), dFp[who,p], dFpC[who,p], dUp[who,p], dUpC[who,p] }
+  printf "   lift's change in a count: largest rise %.1f at count %d (%s); largest fall %.1f at count %d (%s)\n", rise[who], riseC[who], riseP[who], fall[who], fallC[who], fallP[who];
+  printf "   wrist steps read %d: as drawn most %.1f at count %d (over 60: %d); with the lift's change most %.1f at count %d (%s; as drawn there %.1f, lift's change %.1f) (over 60: %d)\n", W[who], m0[who], m0C[who], O0[who]+0, m1[who], m1C[who], m1P[who], m1D[who], m1H[who], O1[who]+0;
+  printf "   of them with a change of the lift %d: most with it %.1f at count %d (as drawn %.1f, change %.1f)\n", CH[who], mc[who], mcC[who], mcD[who], mcH[who] }
+  printf "== Vince counts 109 to 148: wrist steps %d; with the lift's change most %.1f at count %d (%s; as drawn %.1f, change %.1f); over 60: with %d, as drawn %d; steps with a change of the lift %d:%s\n", WV, mv, mvC, mvP, mvD, mvH, OV+0, OV0+0, CV, chl }
