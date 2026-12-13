@@ -1,0 +1,35 @@
+c282, the one start of B7286 (5), the scratch check laid, the hold's film rows alone, label c282p, film db9ba1f1. BEFORE at 6:08:35 PM: memory 7171 MB free; /tmp 3565 MB free; root 3565 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the scratch check baac098d2c43, film db9ba1f1, no lay standing, run tree 4afd7ee6 with 0 status lines, line 24, 4 lines differ from my chain, the wall 300, npm's 42 logs as named, the two start gates: ALL STAND
+THE LAY at 6:08:35 PM: /tmp/lay holds 1 file, sha256 baac098d2c43
+THE CHAIN STARTS at 6:08:35 PM: bash /tmp/l99/c282_chain.sh c282p /tmp/l99/rh4/public__assets__men__donnie-head.film.glb lay
+THE CHAIN ENDED at 6:12:27 PM: rc 0, 232 s
+THE LAY AFTER: /tmp/lay does not stand; moved to c282play/laid.after: 1 file, sha256 baac098d2c43
+NPM'S LOGS: 42 names before, 44 after. NAMES GONE: 0 
+   new 2: 01_08_38 vitest run --project browser tests, logs-max 1000; 01_08_40 vite --port 35811 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0; my test in its tests: not there; pipeline/mouth there: no
+PROCESSES LEFT of the draw's kind: 0
+THE CHAIN'S OWN PRINT (c282p.prog):
+   before the film page draw, film db9ba1f1, lay baac098d2c43 6:08:35 PM memory 7162 disk 3565
+   page film: CAP ended after 231 s; wtJ 4afd7ee6e stray 0 6:12:26 PM   6:12:26 PM memory 7155 disk 3565
+   the watcher: lowest free disk 3420 MB at 6:10:11 PM, lowest free memory 4241 MB at 6:09:08 PM, highest use of /dev/shm 1 MB used at 6:08:35 PM, 214 reads, wall 231 s 6:12:26 PM memory 7153 d
+THE WATCHER: lowest free disk 3420 MB at 6:10:11 PM; lowest free memory 4241 MB at 6:09:08 PM; highest use of /dev/shm 1 MB used at 6:08:35 PM; reads 214; ended by: 
+THE DRAW'S LOG: 70 lines, 20953 bytes; last written 6:12:19 PM (the file's own time); line 1: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b5
+   rows with a mark: 2; skipped rows: 29; lines with 'the trial head /tmp/l99/rh4/public__assets__men__donnie-head.film.glb': 3; vitest's own end: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯| Test Files 1 failed (1)| Tests 1 failed | 1 passed | 29 skipped (31)| Duration 220.21s (transform 152ms, setup 0ms, import 587ms, tests 219|
+   marks and ms by row, this draw: ×219391 ✓2 
+   the rows by name:
+      film, the hold: the px under Lum 40 of the mouth's piece in the box at each  ... 219391 ms
+      film, the hold: the line above the tops of his upper teeth holds no px of th ... 2 ms
+   THE HOLD'S LINES, the film's path written HEAD:
+      [mouthhold] film, HEAD, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 
+      22; under Lum 40: hollow 38, skin 2; dark px of the mouth's piece 38 (mean Lum 10.7); the box's least Lum 5.7
+      [mouthhold] film, HEAD, the hold, the corner at the picture's left: loop point 2111 at px 760.1, 542.7, box x 757 to 766, y 542 to 547; px by the parts' picture: hollow 43, skin 
+      17; under Lum 40: hollow 43; dark px of the mouth's piece 43 (mean Lum 17.5); the box's least Lum 10.9
+      [mouthhold] film, HEAD, the hold, the line above the tooth tops: box x 740 to 932, y 516 to 616; 154 columns with a tooth's top, 83 with a line, 115 px; by the parts' picture: 
+      skin 115; of the mouth's piece 0
+   the reason lines of the log (AssertionError or Error):
+      AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (hollow 38; hollow 43): expected [ 38, 43 ] to deeply equal [ 37, 36 ]
+   THE HOLD'S COUNTS: dark px of the mouth's piece at the picture's right 38, at its left 43; px of the line above the tooth tops 115
+AFTER at 6:12:27 PM: memory 7151 MB free; /tmp 3565 MB free; root 3565 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.

@@ -1,0 +1,19 @@
+FILE /tmp/l99/rh4/public__assets__men__donnie-head.film.glb: sha256 db9ba1f1825a, 7731296 bytes; the head (head) 12499 rows, 11731 marked skin, 768 of the piece. THE LOOP: 92 rows. Row of least x: 2111 at -36.483, -91.235, 17.261 mm; row of most x: 2342 at 37.363, -90.956, 16.639 mm.
+FILE /tmp/s113/base.film.glb: sha256 1b847a62d9b9, 7732964 bytes; the head (head) 12499 rows, 11731 marked skin, 768 of the piece. THE LOOP: 80 rows. Row of least x: 1705 at -35.426, -91.450, 17.559 mm; row of most x: 2342 at 37.363, -90.956, 16.639 mm.
+THE TWO: rows 12499 and 12499. Rows whose place differs between the two (over 0.0005 mm): 168: 11731 (by -0.560, -0.488, -0.223 mm), 11732 (by 0.000, -0.937, 0.000 mm), 11733 (by 0.000, -0.937, 0.000 mm), 11734 (by 0.000, -0.937, 0.000 mm), 11735 (by 0.000, -1.297, 0.000 mm), 11736 (by 0.000, -1.727, 0.000 mm), 11737 (by -0.587, -0.497, -0.157 mm), 11738 (by 0.000, -0.937, 0.000 mm), 11739 (by 0.000, -0.937, 0.000 mm), 11740 (by 0.000, -0.937, 0.000 mm), 11741 (by 0.000, -1.276, 0.000 mm), 11742 (by 0.000, -1.708, 0.000 mm), 11743 (by -0.594, -0.485, -0.080 mm), 11744 (by 0.000, -0.937, 0.000 mm). Rows whose mark (_PART) differs: 0.
+LOOP ROWS OF A (db9ba1f1825a) THAT ARE NO LOOP ROWS OF B (1b847a62d9b9): 12.
+   skin row 1846 at -36.380, -91.551, 16.890 mm; in A the piece rows with it: 12493; in B those piece rows stand from it by: 12493: 0.000, 0.000, -2.000 mm
+   skin row 2111 at -36.483, -91.235, 17.261 mm; in A the piece rows with it: 12497; in B those piece rows stand from it by: 12497: 0.000, 0.000, -2.000 mm
+   skin row 2158 at -35.860, -91.282, 17.570 mm; in A the piece rows with it: 12496; in B those piece rows stand from it by: 12496: 0.000, 0.000, -2.000 mm
+   skin row 2227 at -36.145, -91.007, 17.784 mm; in A the piece rows with it: 12498; in B those piece rows stand from it by: 12498: 0.000, 0.000, -2.000 mm
+   skin row 7687 at -36.380, -91.551, 16.890 mm; in A the piece rows with it: 12493; in B those piece rows stand from it by: 12493: 0.000, 0.000, -2.000 mm
+   skin row 7688 at -35.215, -91.816, 17.146 mm; in A the piece rows with it: 12494; in B those piece rows stand from it by: 12494: 0.000, 0.000, -2.000 mm
+   skin row 7689 at -35.857, -91.281, 17.577 mm; in A the piece rows with it: 12495; in B those piece rows stand from it by: 12495: 0.000, 0.000, -2.000 mm
+   skin row 8150 at -35.860, -91.282, 17.570 mm; in A the piece rows with it: 12496; in B those piece rows stand from it by: 12496: 0.000, 0.000, -2.000 mm
+   skin row 8152 at -35.857, -91.281, 17.577 mm; in A the piece rows with it: 12495; in B those piece rows stand from it by: 12495: 0.000, 0.000, -2.000 mm
+   skin row 8485 at -36.380, -91.551, 16.890 mm; in A the piece rows with it: 12493; in B those piece rows stand from it by: 12493: 0.000, 0.000, -2.000 mm
+   skin row 8486 at -35.857, -91.281, 17.577 mm; in A the piece rows with it: 12495; in B those piece rows stand from it by: 12495: 0.000, 0.000, -2.000 mm
+   skin row 8504 at -35.860, -91.282, 17.570 mm; in A the piece rows with it: 12496; in B those piece rows stand from it by: 12496: 0.000, 0.000, -2.000 mm
+LOOP ROWS OF B (1b847a62d9b9) THAT ARE NO LOOP ROWS OF A (db9ba1f1825a): 0.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

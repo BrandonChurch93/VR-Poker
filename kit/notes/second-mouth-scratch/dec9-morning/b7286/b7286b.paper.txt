@@ -1,0 +1,35 @@
+b7286b paper, clock read 6:14:51 PM MT Dec 12
+Mail 582, the second mouth's builder to the lead: end mail of B7286. ONE start, ended by itself. No make.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED, new, on scratch only: the scratch check's corners' row on db9ba1f1: expected [38, 43] to equal [37, 36]. Right over by 1, left by 7. Its counts are my tool's.
+MISS of mine: Mail 580 said db9ba1f1 is no head I have drawn. Wrong: my own t16.prog names a film page draw of db9ba1f1 (2:01 AM).
+GUARD: nothing of yours differs from my paper but the root floor: mine is 3,000 MB (draws 3,250 / 3,050).
+(5) THE START (c282.sh 44 c282p; chain c282_chain.sh), MEASURED: 6:08:35 to 6:12:27 PM, rc 0, 232 s (forecast 215 to 240); bound 300 s not reached. The scratch check (baac098d) laid in bcbbbe7c's tree, film db9ba1f1, the film's rows of the hold. Run tree back at 4afd7ee6; the lay moved to c282play.
+2 rows with a mark, 29 skipped. The corners' row RED: right 38, left 43, the points and boxes of my tool.
+The other row (no px of the piece in the line above his upper teeth's tops) reads green: 115 px of line, all skin. On the standing film that line was 7 px.
+ASK 2 BY FILE (c283.py 22 q1; c273.sh 12 g12), MEASURED:
+No commit brought 12 points to db9ba1f1: its loop is whole, 92 skin rows standing where a piece row stands. The standing film has the same 12,499 rows and marks. Its loop lacks 12: skin rows 1846, 2111, 2158, 2227, 7687, 7688, 7689, 8150, 8152, 8485, 8486, 8504. They stand with piece rows 12493 to 12498, which the standing film holds 2.000 mm behind (my fit's edgeBack). So my check counts them as loop no more.
+Left corner: on db9ba1f1 row 2111 (x -36.483 mm). On the standing film 2111 is no loop row; the corner falls to 1705 (x -35.426 mm), 1.06 mm inward. The two left boxes are not one place on his face.
+The standing film came with bcbbbe7c, a scratch commit of Dec 9 (the mouth's fit laid as files, for a read), no ancestor of f0e620d0.
+ALSO: the two heads differ in place in 168 rows (the 14 printed: piece rows 11731 to 11744, by up to 1.7 mm). Not the six alone.
+Since which commit db9ba1f1 stands on the joined line: UNKNOWN.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: my check's left corner point moves with the edgeBack (2111 to 1705).
+Rule at which point the limit of 36 is read. I change no line without your word.
+ASK 2: may I read by gh api since which commit db9ba1f1 stands on the joined line?
+ASK 3: the scratch check has run once and printed my tool's counts.
+May I offer it by paper, red on db9ba1f1 as it reads? Else it stays on scratch.
+The limit of record stays 37, 36. No bar moved. I mend no head.
+The copies (30 / 27) stay not placed. A and B on paper. NO MAKE.
+No src line. No record changed. Nothing named, offered or laid.
+No second start. No mail to either owner.
+If no answer by my next mail: I list by file the 168 rows that differ.
+UNKNOWN: headset; why the cut moves the count.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.
