@@ -1,0 +1,31 @@
+b7407.forecast.txt, the second mouth's builder: the paper of B7407 (3). By file, zero starts, nothing run, no tree made. Clock read 9:30:36 PM MT Dec 12 (TZ=America/Boise date); memory free 7175 MB, root 3503 MB (9:28:20 PM).
+Each line MEASURED (the command beside it), READ, FORECAST or NOT READ. It names no value and calls nothing MET.
+
+(i) THE FORECAST FOR ONE START OF THE SCRATCH CHECK IN A TREE OF 07307998
+
+1. SECONDS. The start itself: 219 to 232 s (MEASURED on my four last starts in my run tree: c282p 232, c293q 221, c296m 219, c296s 219). In another tree the first start loads cold: FORECAST 230 to 290 s, top 290 s. The making of the tree is not in these seconds and is NOT MEASURED.
+
+2. MEMORY'S LOW. 4,241 to 4,451 MB free at the lowest in those four starts (MEASURED by the starts' own files, c282p.lowmem 4,241 MB). FORECAST for this start: 4,100 to 4,500 MB, far over my gates (no start under 1,640 MB free, stop at 1,600 MB).
+
+3. HOW THE TREE OF 07307998 WOULD BE MADE IN /tmp, AND ITS SIZE.
+MEASURED: 07307998 is not in my clone (git cat-file -t: no object). A worktree needs a fetch of that line into my clone; I do not do that. So the tree comes by gh api alone, into a new folder of /tmp, with no .git.
+MEASURED: my run tree /tmp/wtJ (4afd7ee6, Dec 7) is 1,213 MB (du -sm), its node_modules a link to /tmp/wt26's.
+MEASURED (c275.sh k14 and k15 by gh api, beside git ls-tree of my run tree): 07307998 is far from my run tree. Of the 34 entries of the root, public and public/assets together 12 hold the same git id; not the same: src, tests, tools, scripts, pipeline, kit, parts, config, audio, sound, public, package.json (3,464 bytes there, 3,209 here), vite.config.ts (21,521, 8,951), index.html, .gitignore. Under public: assets/men, assets/ui, audio, faces, models differ, and public/baked is on 07307998 alone. src: 10 of 13 top entries differ; src/world: lights.ts differs (99,584 bytes there, 69,227 here), materials.ts differs (17,469, 16,482), baked.ts is on 07307998 alone. tests: 126 files differ and 276 are on 07307998 alone (6.4 MB). public/assets/men: 8 of 12 differ (42.6 MB on 07307998).
+ROAD ONE, the whole tree (gh api tarball, unpacked): its size is NOT READ; my run tree, a like tree of an older day with fewer files, is 1,213 MB. FORECAST 1,250 to 1,600 MB. Root would stand at about 1,900 to 2,250 MB of 3,503 MB: UNDER my floor of 3,000 MB. It does not fit. I do not ask for the floor.
+ROAD TWO, a thin tree: only the files whose git id is not my run tree's are written anew, the rest are links to /tmp/wtJ's files (nothing of /tmp/wtJ written). Its size is NOT READ: 49 MB are counted (men 42.6, tests 6.4); src, tools, public/models, public/baked, public/audio, public/faces and assets/ui are not counted. For a start my draws' gate asks 3,250 MB free on root, so the thin tree may hold 253 MB at most. Whether it does: NOT READ; one more read by file (the same list, folder by folder) would count it.
+NOT READ and able to stop either road: package.json differs, so whether /tmp/wt26's node_modules serves 07307998 is unknown (its dependencies not read); whether my scratch check (b7261/world.donnie.mouthpage.test.ts, baac098d2c43, written against my run tree's tests) loads in 07307998's tests folder is unknown. FORECAST: 1 chance in 3 that the first start ends other than 0 with no count.
+
+4. THE LEFT COUNT I EXPECT. In my run tree db9ba1f1 reads right 38, left 43 (c282p). In 07307998's own tree the lights are not the ones of my run tree: lights.ts is 30,357 bytes longer and public/baked is new. I have read no line of either. FORECAST, with little weight: left 43, between 20 and 60; right 38, between 25 and 50. I cannot forecast closer from the files I may read.
+
+5. WHAT EACH OUTCOME WOULD TELL.
+- Left 43 again (right 38): the left's count does not come from my run tree's older src; it stands in the line's own src with db9ba1f1 as it stands.
+- Left 28 or near it (36 or under): in the line's own src db9ba1f1's left is not over your STATED limit; the 43 was a count of my run tree (Dec 7 src) and not of the line.
+- Another count: the tree bears on the count as well as the head; how much of each is then NOT READ.
+IN EVERY OUTCOME: 43 and 28 were both drawn in my run tree. A count of db9ba1f1 in 07307998's tree stands beside no count of m1 there; to set m1 beside it would take a second start of m1 in the same tree. A count is no MET.
+
+(ii) WHAT db9ba1f1 HOLDS THAT m1 DOES NOT (MEASURED, c286.py 14 m1a, Mail 588; A db9ba1f1825a, B d7dfe83a0532)
+Line 1: in the mouth's piece alone: the 6 rows 12493 to 12498 of part 5 stand 2.000 mm further to the front (z) in db9ba1f1 than in m1; the tongue's 162 rows 11731 to 11892 stand 0.683 to 2.813 mm higher (y) at rest; and 182 tongue rows differ in 7 shape targets (largest 2.214 mm, mouthPressRight, row 11790).
+Line 2: nothing else differs: skin 0 of 11,731 rows at rest and in every target, lower teeth 0 of 122, marks 0; 12,499 rows and 67 targets in each. So the left's 43 against 28 lies with those piece rows and not with a skin row; which of them carries it is NOT READ (ASK 2 of Mail 575, the point 12493 alone, would part it).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+The limit 37 and 36 is the lead's STATED one, not a rule of the kit. No start, no tree made, no file changed, nothing deleted.

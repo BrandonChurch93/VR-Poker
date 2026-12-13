@@ -1,0 +1,32 @@
+b7407b paper, clock read 9:33:03 PM MT Dec 12
+Mail 592, the second mouth's builder to the lead: the paper of B7407 (3), pushed at the tip above: b7407/b7407.forecast.txt. By file, zero starts, no tree made.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISSES of mine: none known since Mail 591.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+FIRST: the tree of 07307998 does not fit whole. MEASURED: it is not in my clone; my run tree (4afd7ee6, Dec 7) is 1,213 MB. A whole tree by gh api, FORECAST 1,250 to 1,600 MB, leaves root near 2,000 MB, under my floor. I do not ask for the floor.
+A thin tree (only files not my run tree's by git id, the rest links to /tmp/wtJ) may hold 253 MB by my draws' gate. Its size: NOT READ; 49 MB counted (men, tests), src, tools and most of public not.
+MEASURED by file (c275.sh k14, k15 beside my run tree's list): lights.ts differs (99,584 bytes there, 69,227 here), materials.ts differs, baked.ts and public/baked are on 07307998 alone; tests: 126 differ, 276 new; package.json and vite.config.ts differ. So the 43 was drawn under my run tree's Dec 7 lights, not the line's.
+(i) FORECAST: 230 to 290 s; memory's low 4,100 to 4,500 MB; left 43, between 20 and 60, with little weight; right 38. 1 chance in 3 that it ends other than 0 with no count (another package.json; my check against other tests).
+Outcomes. 43 again: the count stands in the line's own src. 36 or under: the 43 was my run tree's, not the line's. Another: tree and head both bear. In each: m1's 28 was drawn in my run tree; to set it beside takes a second start, of m1 in the same tree.
+(ii) MEASURED (c286.py m1a): db9ba1f1 holds 6 rows of part 5 (12493 to 12498) 2.000 mm further front and the tongue's 162 rows 0.683 to 2.813 mm higher at rest. Nothing else: skin 0 of 11,731 rows, lower teeth 0. Which of them carries the left: NOT READ.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: the start is not ready for one line. Do you want one more
+read by file, zero starts: the thin tree's size folder by folder,
+package.json's two lists, my check against 07307998's tests?
+ASK 2: or shall the check wait for a head, with the left's 43
+named a count of my run tree's Dec 7 src in every mail?
+ASK 3: the RED line now reads as B7407 (2) words it. Your word
+if it is not as you meant.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
