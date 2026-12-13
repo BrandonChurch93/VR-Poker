@@ -1999,3 +1999,13 @@ B7598 answered, the second builder, 3:06 AM MT Dec 13. MISSES FIRST: which proce
 Paper de83a57f0; item 316 4283baae2. Root free 2126 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 3:06 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w.
+
+## Mail on B7603, words committed before sending, 3:15 AM MT Dec 13 (142 words by wc -w)
+
+B7603 answered, the second builder, 3:15 AM MT Dec 13. MISSES FIRST: both clipped floors FELL (1,072 against over 1,077; 923 against over 924). Why B2 took memory before stays NOT KNOWN. I changed my script before the start: no second launch if the first fails.
+Start: both launches exit 0; 234 s; least memory 2,217 and 2,221 MB; the watch names two chrome near 1,150 MB each and node 468.
+Rows: level; H; times P3's; clipped.
+Grey: PATCH 0.4277; 1.8816; 1.05; 0. CHEEK 0.9418; 1.5037; 0.83; 1,072.
+Bounce times 2: PATCH 0.2384; 2.8331; 1.58; 0. CHEEK 0.6939; 1.7529; 0.96; 923.
+All other forecast parts INSIDE. Both burn the cheek: readings, not mends.
+Paper 793114c4d; item 317 96c9a353e. Before: memory 5,078 MB, root 2,125. Root free 2124 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
