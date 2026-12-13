@@ -1,0 +1,51 @@
+# B7650 (8)(iv): a read of ONE kept print of seed 1987, no start, to put a number in the forecast of the start
+# I would name. Run in /home/user/prints: python3 /tmp/b7650b.py b7611.potcast.cea4e0a2.s1987.ticks.txt
+# The body is b7650.py's (the pot's name is taken after the seed's number).
+# FORECAST, written before it is run (I hold no count of this print's pieces in this turn):
+#  W1. Pieces: between 300 and 500; rows both hold = its own rows; another world place 0 (held against itself).
+#  W2. Pieces whose world height changes after the way has ended: between 1 and 8.
+#  W3. Pieces whose last drawn place is off the world's by more than 1 mm (rows my probe ended early): 0 to 8.
+#  W4. The drawn height on E is the last drawn height: 90 in 100 of the pieces or more.
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            cur=dict(name=c[0].split(' ',3)[3],rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,path=c[6])
+    return pots
+A=load(sys.argv[1]); A0={p['name']:p for p in A}
+for F in sys.argv[1:]:
+    X=load(F); n=onE=onT=onTw=finw=0; off=[]; mv=[]; both=dw=0; noT=0
+    for p in X:
+        pa=A0.get(p['name'])
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lw=r[ts[-1]]['w']; n+=1
+            if pa and a in pa['rows']:
+                for t in ts:
+                    if t in pa['rows'][a]:
+                        both+=1
+                        if pa['rows'][a][t]['w']!=r[t]['w']: dw+=1
+            E=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            if abs(r[E]['d'][1]-fin[1])<0.015: onE+=1
+            cand=[t for t in ts if t<=E and r[t]['path']=='path']
+            if cand:
+                T=cand[-1]
+                if abs(r[T]['d'][1]-fin[1])<0.015: onT+=1
+                if abs(r[T]['d'][1]-lw[1])<0.015: onTw+=1
+            else: noT+=1
+            if abs(fin[1]-lw[1])<0.015: finw+=1
+            if abs(fin[0]-lw[0])>1 or abs(fin[2]-lw[2])>1: off.append('%s@%s'%(a.replace('stack.',''),p['name'].split(' at ')[1].split(' ')[0]))
+            we=None
+            for t in ts:
+                if r[t]['path']!='path' and t-1 in r and r[t-1]['path']=='path': we=t
+            if we is not None:
+                ch=[t for t in ts if t>we and t-1 in r and abs(r[t]['w'][1]-r[t-1]['w'][1])>=0.005]
+                if ch: mv.append('%s %d: %.2f to %.2f'%(a.replace('stack.',''),ch[0],r[ch[0]-1]['w'][1],r[ts[-1]]['w'][1]))
+    print('%s | pots %d, pieces %d | rows both hold %d, another world place %d | drawn on E = last drawn %d | drawn on T = last drawn %d | drawn on T = world last %d | no T %d | last drawn = world last %d'%(F.split('potcast.')[1].split('.ticks')[0],len(X),n,both,dw,onE,onT,onTw,noT,finw))
+    print('    last drawn place off the world\'s by more than 1 mm: %d: %s'%(len(off),', '.join(off) or 'none'))
+    print('    world height changes after the way has ended: %d: %s'%(len(mv),'; '.join(mv) or 'none'))

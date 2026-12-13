@@ -78,3 +78,17 @@ ROUND 4, named before it is made, to learn why my probe ends
    each piece of the pot at 28,736 (tick, id, world, drawn,
    path, where), and for stack.Donnie.14 and stack.Sal.4 any
    row of theirs in a LATER pot's lines (first row alone).
+
+ROUND 4 MADE, written 5:25:47 AM MT. A CORRECTION to my paper of
+ B7640: the 3 pieces "whose last drawn place is not the
+ world's" are a cut of MY PROBE, not a finding on a tree. By
+ its l.244 to 246 a piece's rows end when the world has it at
+ rest and the drawn place has not stepped for 8 ticks; these
+ 3 still stood drawn where they lay (onmove.ts l.5 to 6) and
+ the others of their pot go on from tick 28,781. Their E, T
+ and "last drawn height" are no ends.
+ROUND 5, named before it is made (no start): python3
+ /tmp/b7650b.py b7611.potcast.cea4e0a2.s1987.ticks.txt, pushed
+ here as b7650b.py.txt with its forecast W1 to W4; its print
+ whole. And the lines of b7622.run.txt and of any b7611 run
+ file in /home/user/prints that hold "s by the wall".
