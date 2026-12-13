@@ -1,0 +1,23 @@
+commit 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e changes 0; / free 1935 MB; memory available 7368 MB; START 7:49:09 PM
+TYPECHECK exit 0 seconds 4.8602; END 7:49:14 PM
+ ✓ |unit| tests/table.foldfloor.test.ts (5 tests) 40ms
+ Test Files  1 passed (1)
+      Tests  5 passed (5)
+   Duration  301ms (transform 74ms, setup 0ms, import 92ms, tests 40ms, environment 0ms)
+FLOORTEST exit 0 seconds 1.3087; END 7:49:15 PM
+ ✓ |unit| tests/table.fansteps.test.ts (6 tests) 287303ms
+ ✓ |unit| tests/scene.sal.body-wholestep.test.ts (27 tests) 398332ms
+ ✓ |unit| tests/men.moneyhand.test.ts (15 tests) 474817ms
+ ✓ |unit| tests/table.twonights.test.ts (2 tests) 195276ms
+ ✓ |unit| tests/table.touchlate.test.ts (6 tests) 102301ms
+ ✓ |unit| tests/scene.sal.b720-hand-rule.test.ts (5 tests) 45042ms
+ ✓ |unit| tests/table.touchtick.test.ts (5 tests) 43911ms
+ ✓ |unit| tests/scene.sal.handsteps.test.ts (10 tests) 77577ms
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 42157ms
+ ✓ |unit| tests/men.followhand.test.ts (5 tests) 3796ms
+ ✓ |unit| tests/scene.sal.b931-gather.test.ts (6 tests) 37495ms
+ ✓ |unit| tests/table.turnshort.test.ts (2 tests) 34679ms
+ Test Files  12 passed (12)
+      Tests  105 passed (105)
+   Duration  591.46s (transform 6.32s, setup 0ms, import 13.10s, tests 1742.69s, environment 1ms)
+TESTS exit 0 seconds 592.53; / free 1935 MB; memory available 7376 MB; END 7:59:08 PM

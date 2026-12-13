@@ -5020,3 +5020,104 @@ THE 12 FILES: FORECAST 12 green, 0 red; 105 rows passed, 0 failed, 0 marked to f
  For those six the forecast is A GUESS. I name none red.
 Inside the start no line of handsteps.ts, of a test of record or of the new test is changed. No second start.
 A read on scratch calls no bar MET. Nothing is named, offered or laid.
+
+## 45.79 The reading of B7382 (3): the one start on 7bbb89c1, and (5), (6) by paper (Dec 12, 7:49 to 8:01 PM MT)
+
+Print `kit/notes/b7382/facts/c.out.txt.gz`, its summary `kit/notes/b7382/facts/c.summary.txt`. Tree 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e,
+0 changes before and after. One start, three processes one after another, 7:49:09 to 7:59:08 PM. No red. No part ended by its bound.
+
+| part | forecast 45.78 (low to high), bound | MEASURED | read |
+|---|---|---|---|
+| type check | 4.9 s (4.5 to 7), 9 | exit 0, 4.860 s | HELD |
+| the floor's test | 3 s (2 to 10), 13; rows 1 to 5 each green | exit 0, 1.309 s; 5 passed of 5 | rows HELD; seconds MISSED low by 0.69 s |
+| the 12 files | 592 s (560 to 640), 775; 12 green, 105 rows | exit 0, 592.53 s; 12 passed of 12, 105 passed of 105, 0 red | HELD |
+| whole | 600 s (567 to 657), 797 | 598.70 s | HELD |
+
+By file, rows passed: table.fansteps 6, scene.sal.body-wholestep 27, men.moneyhand 15, table.twonights 2, table.touchlate 6,
+scene.sal.b720-hand-rule 5, table.touchtick 5, scene.sal.handsteps 10, table.handsteps 16, men.followhand 5, scene.sal.b931-gather 6,
+table.turnshort 2. Second road: the 12 file lines sum to 105 by `bc`, the same as the runner's "Tests 105 passed (105)".
+The print names the floor's test as a file line with "(5 tests)" and "Tests 5 passed (5)"; it does not print its five rows by name.
+
+What this is and is not: MEASURED on scratch, 12 files of record and the floor's own test on the floor's tree. It calls no bar MET. Not
+run: the other test files of record, a build, the browser tests, film. The floor's test was written by me for my own change.
+Free on / 1,935 MB before and after; memory available 7,368 and 7,376 MB.
+
+### (5a) The card and the hold with the floor, by paper from the prints of 45.77 (zero starts; tool `kit/notes/b7382/tools/gap.py.txt`, print `kit/notes/b7382/facts/gap.out.txt`)
+
+The prints hold no place of a hold in x, y, z. They hold two things: the drawn card's place on each tick on each tree (ZZP), and the
+drawn card's distance to Sal's body's drawn R and L hold (ZZH). As it stood the card rides at the giver's hold plus how it sat in it at
+the touch (handsteps.ts, `inHold`: "It does not jump to the hold."), so the card's place as it stood IS its place by the hold, and the
+floor's lift over it (height with the floor less height as it stood, same card, same tick) is how far the floored card stands off that
+place. MEASURED from the prints:
+
+| fold | rows lifted | deepest row | as it stood, height | with the floor | lift | lift over 10 mm | over 20 | over 30 |
+|---|---|---|---|---|---|---|---|---|
+| A (seed 14, first 5,998) | 149 | card.19 tick 6,040, riding | 700.7 | 740.1 | 39.4 mm | 101 rows | 73 | 41 |
+| B (seed 14, first 11,688) | 137 | card.40 tick 11,728, riding | 701.6 | 741.1 | 39.5 mm | 99 rows | 74 | 42 |
+| D (seed 19, first 13,786) | 130 | card.7 tick 13,828, riding | 701.3 | 740.8 | 39.5 mm | 99 rows | 74 | 41 |
+
+x and z the same on both trees on each of these rows. (45.77's "39.3 mm" is how far under 740.0 the card was; the lift is to the
+floor's own height, 0.1 to 1.1 mm over 740.0: 39.4 to 39.5. The lead's "up to 39.3 mm" differs from this by 0.1 to 0.2 mm; my paper
+stands.) Lifted rows are 4, 5 and 3 more than the rows under 740.0 of 45.77 (145, 132, 127): rows at 740.0 or over as it stood and
+under the floor's own height.
+
+Where his hand is, by the same prints (the body's drawn holds, not the giver's hold):
+
+| fold | deepest row, to R / L hold as it stood | with the floor | all lifted rows, to his nearer hold as it stood | with the floor | rows nearer / farther with the floor |
+|---|---|---|---|---|---|
+| A | 319.2 / 458.8 mm | 303.0 / 448.8 mm | 129.6 to 377.0 mm | 128.0 to 368.4 mm | 149 / 0 |
+| B | 328.1 / 409.1 mm | 310.8 / 397.9 mm | 141.1 to 381.9 mm | 139.1 to 372.4 mm | 137 / 0 |
+| D | 332.8 / 393.9 mm | 315.5 / 382.3 mm | 142.6 to 382.5 mm | 141.8 to 372.9 mm | 130 / 0 |
+
+Read against the question (does the floor trade a card under the felt for a card that stands off the hand):
+- MEASURED: on these three folds the drawn card stood 129.6 mm or more from his nearer drawn hold on every lifted row as it stood, the
+  floor or no floor. The card was off the drawn hand before the floor.
+- MEASURED: with the floor the card is nearer his nearer drawn hold on every lifted row (416 of 416), by up to 16.2, 17.6, 17.7 mm; on
+  none farther. His drawn holds are over the felt on these rows; the lift is toward them.
+- MEASURED: against its own place by the giver's hold the floored card is up to 39.5 mm higher, and over 10 mm higher on 101, 99, 99
+  rows (about two rows of three).
+- UNKNOWN: whether either is seen from the seat (no still; not asked now); which of his hands the giver's hold is on these ticks (the
+  print does not say); the same on the 127 folds not read.
+
+### (5b) The 136 folds by variant (a file holds it: `/dev/shm/b6484/dump.night.list.on0743e0b4.jsonl`; print `kit/notes/b7359/facts/rest.out.txt`)
+
+| variant | folds | read | not read | read: under 740.0 as it stood | the not read, RECKONED |
+|---|---|---|---|---|---|
+| 0 | 40 (39 stamped "fold", seed 10's at 23,637 stamped "idle") | 4 (seeds 3, 19, 19; seed 10's) | 36 | 0 of the 3 stamped "fold"; seed 10's apart | not under: 36 |
+| 1 | 53 | 3 (seeds 8, 14, 19) | 50 | 3 of 3 | under: 50 |
+| 2 | 43 | 2 (seeds 1, 14) | 41 | 2 of 2 | under: 41 |
+| sum | 136 | 9 | 127 | 5 of 8 | under 91, not under 36 |
+
+MEASURED: the counts (the file). RECKONED, not read: "under 91, not under 36", from 5 of 5 folds of variants 1 and 2 and 0 of 3 of
+variant 0 as my papers 45.72 to 45.77 have them. Three read folds of variant 0 are few; a variant-0 fold under the felt is not shut out.
+
+### (6) The top-up stacks and `src/scenes/table/money.ts` line 118, by paper (zero starts, no line changed, nothing sent to the men's builder)
+
+1. Whose file. The table unit's. The joined top 07307998 has it as blob 199d4873, the same as 0743e0b4 and as 7bbb89c1. Line 118 was
+   written in 7a928df2 ("Table unit: money, ...", the table's first commit of the file). On agent/blender-table 9b6eac12 the file is
+   blob d901ebf4; two commits past it are on the joined top (85da97f3, 26d2d379, B4436 (1), Dec 9 02:49 and 02:50; 17 lines in, 1 out):
+   they are not in my branch and not in my papers. Whose those two are: UNKNOWN to me. The line itself is of the first table's line.
+2. The line's own words on the joined top, line 118, inside `bringStacks` (lines 116 to 130):
+   `  const hold = holdPointOf(from);`
+   `holdPointOf` (cards.ts lines 546 to 549): "Where a seat's hand holds the fan when the men's units have not said: in front of his
+   chest, over the rail." = the seat's place + its facing x MAN_HOLD.fromSeatM, at the felt + MAN_HOLD.aboveFeltM. Line 124 makes each
+   stack at that one point (`where: "man"`), line 125 starts its way to its pile after 1 + 4 n ticks (20 stacks: the last after 77).
+3. How it is drawn, by file. (i) With steps of a hand (Sal: sal/built/handsteps.ts lines 276 to 284 answers "top_up"): hidden while it
+   stands (onmove.ts lines 157, 162, 184), then from the touch it rides at the hold + (the set point - the hold at the touch)
+   (handsteps.ts `inHold`, line 284 on 0743e0b4), so it is drawn at the set point on the touch tick and keeps that offset: at the hand
+   only if his hold is at the set point on that tick. (ii) Vince and Donnie: the giver in men/reach.ts (line 1,054) answers only
+   PUSH_KINDS = ante, bet, call, raise (line 58); "top_up" gets null, so the stacks are drawn where the world has them (the set point,
+   then the way to the pile) or go alone from the set point (onmove.ts `stepsOnMove`, lines 42 to 45). That agrees with the fault he found. NOT RUN.
+4. What ONE line. At money.ts line 118 itself: none that I can write. On that tick the man's action for the move is not written yet
+   (the stamp waits for it: handsteps.ts `waitingForHisAction`, line 443), a giver answers only for a written move, and the world's things hold
+   no place of a drawn hand; line 118 can be given another set point, not a hand. The one line of the table's that decides whether a
+   stack with steps is AT the hold is the reader's `inHold` (handsteps.ts line 284 on 0743e0b4 and on the joined top, blob 11d39dd0 on both):
+   `const inHold = (move, steps): Vec3 => (move.kind === "top_up" ? [0, 0, 0] : sub(move.from, steps.holdAt(steps.touch)));`
+   With it, and with his giver answering "top_up" (his file), a top-up stack stays hidden to the touch and is drawn at his hold from
+   the touch to the let go. "While they wait" before the touch they are drawn nowhere (B844 (2)); that stays.
+5. What it could break, in my order: (1) Sal's top up, which rides by the same line today (rows of tests/table.handsteps and
+   tests/scene.sal.handsteps that read a top up's ride, and its landing tick: `landingTickOf` reads `inHold`, so the sound's tick can
+   move); (2) the 20 stacks of one top up would ride at one point, one inside another, unless his hold differs by `nth`; (3) the step
+   from the hold at the let go to the pile is another length: the 60 mm list on nights with a top up; (4) tests/men.moneyhand (15
+   rows) and tests/table.touchtick, touchlate; (5) two nights the same (tests/table.twonights): the reader is the draw's, the world's
+   things do not change, so I forecast no change there. All five: a forecast by file, NOT RUN. Not written, not offered.

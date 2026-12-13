@@ -1,0 +1,15 @@
+FOLD A: rows lifted by the floor 149 (ticks 6029 to 6059); lift over 10 mm on 101 rows, over 20 mm on 73, over 30 mm on 41; the greatest 39.4 mm
+   the deepest row: card.19 tick 6040, part rides: as it stood drawn (-217.8, 700.7, -29.2), with the floor (-217.8, 740.1, -29.2); lift 39.4 mm
+   that row, the drawn card to his body's drawn holds: as it stood R 319.2 L 458.8 mm; with the floor R 303.0 L 448.8 mm
+   over the 149 lifted rows with a hold line: to his nearer drawn hold as it stood 129.6 to 377.0 mm, with the floor 128.0 to 368.4 mm; with the floor nearer on 149 rows, farther on 0, the same on 0; the greatest change nearer 16.2 mm, farther -0.1 mm
+   lifted rows by part of the way: {'rides': 80, 'goes': 69}; rows lifted but not under 740.0 as it stood: 4
+FOLD B: rows lifted by the floor 137 (ticks 11717 to 11745); lift over 10 mm on 99 rows, over 20 mm on 74, over 30 mm on 42; the greatest 39.5 mm
+   the deepest row: card.40 tick 11728, part rides: as it stood drawn (-151.8, 701.6, -29.2), with the floor (-151.8, 741.1, -29.2); lift 39.5 mm
+   that row, the drawn card to his body's drawn holds: as it stood R 328.1 L 409.1 mm; with the floor R 310.8 L 397.9 mm
+   over the 137 lifted rows with a hold line: to his nearer drawn hold as it stood 141.1 to 381.9 mm, with the floor 139.1 to 372.4 mm; with the floor nearer on 137 rows, farther on 0, the same on 0; the greatest change nearer 17.6 mm, farther -0.1 mm
+   lifted rows by part of the way: {'rides': 80, 'goes': 57}; rows lifted but not under 740.0 as it stood: 5
+FOLD D: rows lifted by the floor 130 (ticks 13817 to 13843); lift over 10 mm on 99 rows, over 20 mm on 74, over 30 mm on 41; the greatest 39.5 mm
+   the deepest row: card.7 tick 13828, part rides: as it stood drawn (-129.8, 701.3, -29.2), with the floor (-129.8, 740.8, -29.2); lift 39.5 mm
+   that row, the drawn card to his body's drawn holds: as it stood R 332.8 L 393.9 mm; with the floor R 315.5 L 382.3 mm
+   over the 130 lifted rows with a hold line: to his nearer drawn hold as it stood 142.6 to 382.5 mm, with the floor 141.8 to 372.9 mm; with the floor nearer on 130 rows, farther on 0, the same on 0; the greatest change nearer 17.7 mm, farther -0.2 mm
+   lifted rows by part of the way: {'rides': 80, 'goes': 50}; rows lifted but not under 740.0 as it stood: 3
