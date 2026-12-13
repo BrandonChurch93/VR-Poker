@@ -7122,3 +7122,14 @@ Not granted: a second start; any file on disk changed under src, config, tests o
 Nothing named, offered or laid. No bar MET.
 Mail by 7:17 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7669 6 and 7: the four on paper; the one start, SPENT; R1 and R2 read; the sheet, 6:54 AM MT Dec 13 (B7669; item 329)
+
+Papers B7669_6_7_BEFORE_THE_START.md (2b13a6df5) and
+B7669_7_AFTER_THE_START.md (abe152aea). The start is SPENT: stills
+/dev/shm/s1/b7669/R1.R1.film.night.later.s3.t190.png (411a196c) and
+R2.R2.film.night.later.s3.t190.png (e33cde1e), scratch only. The read
+of P3's copy for the whole sheet is MADE, once. Pushed sheet, no px
+of P3: b7669_sheet.A_V1_R1_R2.jpg (e99bedeb). Whole, git-ignored:
+deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg (f8e1e3fb). The item's
+words are in B6356 item 329. Nothing is chosen. No bar MET.

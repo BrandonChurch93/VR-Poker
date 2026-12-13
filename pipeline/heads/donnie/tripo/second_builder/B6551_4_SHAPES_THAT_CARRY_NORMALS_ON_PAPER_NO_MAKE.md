@@ -18617,3 +18617,45 @@ the lights' colour and the tone; the grade takes red away; the
 term at 0.14 moves it about 0.02.
 Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7669 6 and 7: the four on paper; R1 and R2 drawn; the red eased, the gap not moved, written 6:54 AM MT Dec 13: item 329
+Item 329 (B7669 6, 7): THE FOUR ASKED ON PAPER; THE ONE START,
+R1 THEN R2: V1'S SETTINGS WITH HIS SKIN'S RED EASED BY HIS
+ROW'S GRADE ON THE SERVED COPY. Papers
+B7669_6_7_BEFORE_THE_START.md (2b13a6df5) and
+B7669_7_AFTER_THE_START.md (abe152aea); tools b7669_env.sh,
+b7669_start.sh, b7669_quick.reckon.py, b7669.sheet.py; reads
+b7669_sheet.reads.json. The start is SPENT.
+MISSES, first: the aim's measure (red over green) holds NO
+BLUE: by my eye R2 reads yellow-tan beside P3's pink though
+its number is inside 1.15; blue over green is NOT READ. Patch
+over cheek did NOT move (0.64 against 0.89), as forecast. 'Top
+at half' has NO FIELD: config/look.json 42 scales his top AND
+his fill; my trials halved the top's call alone (lights.ts
+1073). Top at half changes 111,241 px outside his skin (a
+third darker), held since B7649 and not laid until now. The
+eased red is a stand-in over ALL his graded skin, not the
+patch alone; a step at the neck is NOT READ. The first text of
+b7669_env.sh joined three served lines and was replaced before
+the start. The tests that hold his skin's colour were not run.
+MEASURED (PATCH level over P3's 0.3539; patch red over P3's;
+CHEEK over P3's 0.3963; cheek red over P3's; cheek px clipped;
+patch over cheek): V1 0.70; 1.53; 0.98; 1.27; 0; 0.64. R1 (red
+x0.90, green and blue x1.08) 0.705; 1.312; 0.984; 1.127; 0;
+0.64. R2 (red x0.80, green and blue x1.15) 0.705; 1.126;
+0.985; 1.005; 0; 0.64. No px clipped on all his skin. Every
+forecast inside its band; outcomes R1: B, R2: A (no bar), as
+forecast. 222 s (forecast 220 to 240: STOOD); least memory
+2,249 and 2,276 MB; root least 2,088 MB.
+ON PAPER (6 i to iv): the reach lives at src/world/lights.ts
+889 to 891 and the strength at 160, both the quality team's,
+and NO row of tests holds 0.05 or Donnie's 0.14;
+tests/world.lights.test.ts 33, 34, 40 to 47 hold the seats'
+scale; tests/world.skin.grade.test.ts and
+tests/scene.donnie.mouth-tone.test.ts hold what all three
+move. From the seat the patch is 2,011 px (0.097 in 100 of the
+frame); at V1 it tells from the cheek by being darker (step
+12.1; colour alone 2.9, near a just-seen 2.3). A colour in the
+term is NOT a way at V1 (the term is 2 in 100 of the patch).
+Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
