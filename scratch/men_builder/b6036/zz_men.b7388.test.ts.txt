@@ -1,0 +1,104 @@
+// B7388 (4), a read's throwaway copy (the lead's B6248): cut from tests/men.topuprise.test.ts on de06a74e. It reads, it
+// changes no line, it has no bar but the night's own ticks. Removed at once after its one start.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { holdPointOf } from "../src/scenes/table/cards";
+import { TABLE, moneySpots } from "../src/scenes/table/layout";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
+type Tier = "rough" | "film";
+type Side = "L" | "R";
+interface Shown { now?: { name?: string; step?: number }; drawn?: { name?: string; step?: number } }
+interface Drawer { root: THREE.Object3D; drawAt(world: World, tick: number): Shown }
+const file = (man: string, part: string, set: Tier): string => repoPath("public", "assets", "men", `${man}-${part}.${set}.glb`);
+/** Both men joined and seated as tests/men.wrists60.test.ts seats them, with the files of one set; Vince is the one drawn. */
+const seat = async (set: Tier): Promise<{ vince: Drawer; bones: Record<Side, THREE.Object3D>; leave(): void }> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const vb = await parseGlb(file("vince", "body", set)), vh = await parseGlb(file("vince", "head", set));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: set, head: headOf("Vince", set, vh.scene), lines } as never);
+  seatVince(vince, config);
+  const db = await parseGlb(file("donnie", "body", set)), dh = await parseGlb(file("donnie", "head", set));
+  const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", set, dh.scene), lines } as never);
+  seatDonnie(donnie, config);
+  const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+  if (!rv || !rd) throw new Error("a man's reach was not made");
+  const off = [registerReach(rv), registerReach(rd)];
+  const drawer = vince as unknown as Drawer;
+  const found: Partial<Record<Side, THREE.Object3D>> = {};
+  drawer.root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") found.R = o; else if ((o as THREE.Bone).isBone && o.name === "hand_L") found.L = o; });
+  if (!found.L || !found.R) throw new Error("Vince: no bone hand_L or hand_R");
+  return { vince: drawer, bones: found as Record<Side, THREE.Object3D>, leave: () => off.forEach((f) => f()) };
+};
+
+describe("B7388 (4): Vince's right hand's pads on the counts after his top ups, against his two piles", () => {
+  it("rough, seed 1987, ticks 68,336 to 68,420 and 93,680 to 93,790: a read", async () => {
+    await readTheList();
+    const seated = await seat("rough");
+    try {
+      const pads: { s: THREE.SkinnedMesh; i: number }[] = [];
+      seated.vince.root.traverse((o) => {
+        const sk = o as THREE.SkinnedMesh;
+        if (!sk.isSkinnedMesh) return;
+        const si = sk.geometry.getAttribute("skinIndex");
+        const sw = sk.geometry.getAttribute("skinWeight");
+        for (let i = 0; i < si.count; i++) {
+          let b = 0;
+          for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, b)) b = c;
+          if (PAD.test(sk.skeleton.bones[si.getComponent(i, b)]!.name)) pads.push({ s: sk, i });
+        }
+      });
+      const H = holdPointOf("Vince");
+      const piles = moneySpots("Vince").stacks.map((s) => [s.at[0], TABLE.feltY, s.at[1]] as const);
+      console.log(`B7388 the table's point ${H.map((v) => v.toFixed(3)).join(", ")}; piles ${piles.map((p) => p.map((v) => v.toFixed(3)).join(", ")).join(" | ")}; pad points ${pads.length}`);
+      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const q = new THREE.Vector3();
+      const mm = (v: number) => (v * 1000).toFixed(1);
+      const moved: string[] = [];
+      while (!world.game.over && world.tick < 93_790) {
+        night.engine.step(1);
+        const tick = world.tick;
+        const shown = seated.vince.drawAt(world, tick);
+        const s = world.men.Vince;
+        for (const first of [68_312, 93_680]) if (tick === first && (s.action !== "top up" || s.actionSince !== first)) moved.push(`on tick ${first} he is in "${s.action}" since ${s.actionSince}`);
+        const inFirst = tick >= 68_336 && tick <= 68_420, inSecond = tick >= 93_680 && tick <= 93_790;
+        if (!inFirst && !inSecond) continue;
+        seated.vince.root.updateMatrixWorld(true);
+        const seen = new Set<THREE.Skeleton>();
+        let cx = 0, cy = 0, cz = 0, lowY = Infinity;
+        const near = piles.map(() => Infinity), nearFlat = piles.map(() => Infinity);
+        for (const pad of pads) {
+          if (!seen.has(pad.s.skeleton)) { pad.s.skeleton.update(); seen.add(pad.s.skeleton); }
+          pad.s.getVertexPosition(pad.i, q).applyMatrix4(pad.s.matrixWorld);
+          cx += q.x; cy += q.y; cz += q.z;
+          if (q.y < lowY) lowY = q.y;
+          piles.forEach((p, k) => {
+            const d = Math.hypot(q.x - p[0], q.y - p[1], q.z - p[2]), f = Math.hypot(q.x - p[0], q.z - p[2]);
+            if (d < near[k]!) near[k] = d;
+            if (f < nearFlat[k]!) nearFlat[k] = f;
+          });
+        }
+        cx /= pads.length; cy /= pads.length; cz /= pads.length;
+        const list = (world as unknown as { things: { list: { kind: string; owner: string | null; where: string; p: number[]; data: Record<string, unknown> }[] } }).things.list;
+        const his = list.filter((t) => t && t.kind === "stack" && t.owner === "Vince" && t.data.spot === "pile");
+        const waiting = his.filter((t) => t.where === "man").length, onWay = his.filter((t) => t.data.path === true && t.where !== "man").length;
+        const gapH = Math.hypot(cx - H[0], cy - H[1], cz - H[2]);
+        console.log(`B7388 tick ${tick} | ${s.action} since ${s.actionSince} | ${shown.drawn?.name ?? shown.now?.name ?? "?"} step ${shown.drawn?.step ?? shown.now?.step ?? "?"} | mid ${cx.toFixed(3)}, ${cy.toFixed(3)}, ${cz.toFixed(3)} | H ${mm(gapH)} | p0 ${mm(Math.hypot(cx - piles[0]![0], cy - piles[0]![1], cz - piles[0]![2]))} flat ${mm(Math.hypot(cx - piles[0]![0], cz - piles[0]![2]))} near ${mm(near[0]!)} nearflat ${mm(nearFlat[0]!)} | p1 ${mm(Math.hypot(cx - piles[1]![0], cy - piles[1]![1], cz - piles[1]![2]))} flat ${mm(Math.hypot(cx - piles[1]![0], cz - piles[1]![2]))} near ${mm(near[1]!)} nearflat ${mm(nearFlat[1]!)} | low ${mm(lowY - TABLE.feltY)} | stacks ${his.length} waiting ${waiting} onway ${onWay}`);
+      }
+      console.log(`B7388 END stopped on tick ${world.tick}${moved.length ? `; THE NIGHT'S TICKS MOVED: ${moved.join("; ")}` : "; the night's ticks stand"}`);
+      expect(moved, "the night's ticks (his top ups on 68,312 and 93,680)").toEqual([]);
+    } finally {
+      seated.leave();
+    }
+  }, 300_000);
+});
