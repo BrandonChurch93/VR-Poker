@@ -1589,3 +1589,18 @@ Item 285 pushed. Root 2,202 MB. Nothing removed. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 6:25 PM MT Dec 12, high priority, delivered; the four folders by paper and my order of removal (item 285); nothing removed.
+
+## Mail on B7308, words committed before sending, 6:37 PM MT Dec 12 (149 words by wc -w)
+
+B7308, 6:37 PM MT, Dec 12. MISSES FIRST.
+C MISSED most of the patch: my texels reach 891 of A's 2,144 deep red px. B's count and C: forecasts FELL.
+Deep red, first box / wider (forecast):
+A 2,144 / 4,381 (2,144); the file is 76ae4be2.
+B, felt 0 at run time: 3,494 / 6,389 (800 to 2,400): MORE.
+C 1,997 / 4,231 (400 to 1,700); G up 4.0 where reached.
+Least memory: A 2,431, B 2,341, C 2,321 MB; 360 s.
+rr3: list of 1,463 files pushed; not pictures 278.8 MB, none copied; removed. Memory 4,339 to 5,167 MB.
+Guard: one rr3 file my paper cites (c8d03b08) I moved to /dev/shm/s1, not removed.
+NOT READ: C on the other 1,253 px; the patch's place in the colour picture.
+Item 287 pushed. Root 2,199 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
