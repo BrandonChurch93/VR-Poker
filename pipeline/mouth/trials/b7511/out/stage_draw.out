@@ -1,0 +1,38 @@
+the clone: HEAD 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; status [?? pipeline/mouth/proofb29.mjs ] (STATED by these two prints; not MEASURED blob by blob)
+the drawer sha256 bc6a12702a53f8a1; the browser Google Chrome for Testing 159.0.8154.6 
+11:59:20 PM before the film page: root 1937 MB, /dev/shm 1751 MB, load 0.04, memory 4568 MB
+the film head before the page: /dev/shm/c79/public/assets/men/vince-head.film.glb, 9989532 bytes, sha256 29570caa9cfa7558 (read as bytes; not opened)
+node processes before the page: 18990  533598 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock;
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+[103 s] frame 46 asked directly: {"index":46,"tick":92}; action laugh, tick 92, tier film; jawOpen 0.35537 (the walk of b7118: 0.35537)
+[103 s] the listeners for the renderer: {"hungOn":["the head's own call before it is drawn","the scene's own call before it is drawn"],"rootIsScene":true}
+[154 s] 1 the control: 50.9 s; sha256 cf80c7d9a17622e5; {"label":"1 the control","mark":false,"headFeltTagMs":0.4,"rendererHanded":32,"materialsOfTheHead":1,"materials":[{"name":"clay_head","type":"MeshStandardMaterial","version":1,"ownKey":true,"keyLetters":13050,"keyNamesHeadSkinV3Vince":true,"key":"(e,t)=>{j?.(e,t),e.uniforms.uHeadFeltLamp=g,h&&(e.uniforms.uSalRimColor=_),n===`sal`&&(e.uniforms.uSalBrowBandStrength=v),n===`donnie`&&(e.uniforms.uDonnieLowerLidGain=y),C>0&&(e.uniforms.uHeadWrapScale=R),T&&(e.uniforms.uDonnieHairGain=z);let p=[`varying vec3 vHeadFeltWorldPos;`,`varying vec3 vHead","ownCompile":true,"program":{"id":23,"usedTimes":1,"programsHeldByTheMaterial":1,"programsOfTheRenderer":100,"cacheKeyLetters":13290,"cacheKeyNamesHeadSkinV3Vince":true,"fragmentLetters":85159,"holdsTheBlocksMark":true,"holdsVmScale":true,"numberInTheMix":"0.11","timesVmScaleMultiplies":4,"holdsLightsFragmentEndsOwnWords":true,"vertexLetters":21509,"vertexHoldsThePartsTest":true}}]}
+[154 s] the bytes: {"still1AsTheKeptFilmStillOfB7325":true}
+== the multiply's drawer, film: 154 s; cells 1; the head given by route {"file":"/dev/shm/c79/public/assets/men/vince-head.film.glb","bytes":9989532,"sha256":"29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843"}
+  the site built: {"dir":"/dev/shm/c79/out/work/site/p7062.7rjI2S","sha256":"0cfa91055cfc5ca5687d3827beef471b513dd6e78db8d922f6b09b843e5b708f","files":4,"bytes":4917928,"seconds":1.220412597}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":28273,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"film","sceneTier":"film","assets":"film","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}; jawOpen 0.35537; at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"film","sceneTier":"film","assets":"film","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the aim: [-0.7616,1.225,0.0725]; rows a part: {"0":16050,"1":1263,"2":1263,"3":230,"4":1117,"5":2105,"6":6039,"7":206}
+  the cells: [{"key":"1 the control","sha256":"cf80c7d9a17622e5"}]
+  checks: {"headAsks":1,"headSha256":"29570caa9cfa7558","cells":1,"same":{"still1AsTheKeptFilmStillOfB7325":true},"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  sound asks not answered with the tip's bytes: []
+  the page's notes (0): []
+the print: /dev/shm/mi/b7511/draw/print_film.json
+the film page: exit 0 (124: ended from outside at the bound of 293 s; 8: ended from outside, the print written; 7: the drawer's own stop or a failure), 154 s
+12:01:55 AM after the film page: root 1937 MB, /dev/shm 1750 MB, memory 4582 MB; processes of the shell left: 0
+the watch (11 lines):
+11:59:20 PM shell 0, node 2, memory 4566 MB, root 1937 MB, load 0.04
+11:59:35 PM shell 1, node 2, memory 3028 MB, root 1937 MB, load 0.57
+11:59:50 PM shell 1, node 2, memory 1851 MB, root 1937 MB, load 0.74
+12:00:05 AM shell 1, node 2, memory 1915 MB, root 1937 MB, load 1.11
+12:00:20 AM shell 1, node 2, memory 1921 MB, root 1937 MB, load 2.11
+12:00:35 AM shell 1, node 2, memory 1929 MB, root 1937 MB, load 2.53
+12:00:51 AM shell 1, node 2, memory 1924 MB, root 1937 MB, load 2.86
+12:01:06 AM shell 1, node 2, memory 1970 MB, root 1937 MB, load 3.24
+12:01:21 AM shell 1, node 2, memory 1998 MB, root 1937 MB, load 3.41
+12:01:36 AM shell 1, node 2, memory 1993 MB, root 1937 MB, load 3.54
+12:01:51 AM shell 1, node 2, memory 1988 MB, root 1937 MB, load 3.64
+files: 5, png 1, 1460 KB
+cf80c7d9a17622e5  /dev/shm/mi/b7511/draw/film_f46_c1_seat.plain.png
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; the root tree after: status []
