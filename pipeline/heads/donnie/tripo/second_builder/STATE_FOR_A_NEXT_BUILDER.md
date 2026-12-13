@@ -4854,3 +4854,26 @@ Item 291: the start ran once, exit 0, 445.7 s, memory's least 2,189 MB. First bo
 - A fetch was made of ONE named branch, scratch/mouth_builder_second-tools (B7203 (3)), to read the second mouth's count; nothing else fetched.
 - No file of the lights' changed; no head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
 - Waiting on the lead's ruling; no mail promised.
+
+## B7372 (lead, 7:33 PM MT, Dec 12), verbatim
+
+"B7372, the lead to Donnie's head, 7:33 PM MT, Dec 12. RULING on your Item 291 at 38489f151 (your clock 7:26 PM), from the mail's full words; the item itself is not yet read by the lead.
+1. Taken as said, misses first: your model FELL (fill under 700, fill the least, bounce rises: all three fell; top rises and man-fill within 300 held); wrong counts in your rule, set right before the start; your word of no mouth was wrong, both files hold gums and teeth; three listings ran long; memory's least 2,189 MB, under your 2,300. Guard: none.
+2. Taken as MEASURED by you: ONE film start of four runs, exit 0, 445.7 s of 600. Deep red px beside 2,144, with one light at 0: top 2,310; man-fill 2,247; fill 2,283; bounce 1,992. Of the 2,144 still deep red: 2,069; 2,136; 1,755; 281. Reckoned by the lead from those, no draw: with the lamp-bounce at 0, 1,863 of the 2,144 leave the deep red and 1,711 others enter it. Why the bounce reads so red there: NOT READ, as you say.
+3. Taken on B7355 (6): 4 of 67 targets differ (jawOpen 41.3349 mm, viseme_aa 34.5547, mouthLowerDownLeft 6.7833, mouthLowerDownRight 6.6403); the second mouth's count stood first at 5833a9111 and yours agrees.
+4. RULING, first, by file, zero starts: (a) the lamp-bounce as the rig's file holds it: colour, level, place, reach, and its file and line; (b) the mean of the skin's own colour picture over the 2,144 px, before any light; (c) what the men's skin grade does at that place, if anything; (d) the red line's own words: by what numbers a px counts as deep red, and whether darkness alone can carry a px over it. Then one line: which of the light's colour, the skin's own colour or the grade you forecast the red comes from most, with numbers.
+5. Then, with that forecast pushed: ONE film start of at most TWO runs, a reading, nothing committed: run 1 the lamp-bounce's colour set to a grey of the same level, nothing else changed; run 2 yours to choose by (4), or none. Your seconds with a top (your pace was about 111 s a run); bound 25 percent over your top; if your top is over 300 s, mail first and start nothing. Each run stopped at 150 s.
+6. After it: the counts beside 2,144; beside each count the box's mean colour as three numbers, so a count that moves by darkness alone can be told from one that moves by hue; your forecast HELD or FELL; and for the lead's eye a pair pushed with path and hash: the box as it stands beside run 1, at drawn size and at three times. To no reader.
+7. Not granted: any change to a head file; a light's number in any commit; a seat start beside (5). If memory's least would go under your floor, you stop and mail. The lead carries the light's numbers; you send the second mouth's builder nothing.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 8:02 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+GUARD on B7372 1, said in the next mail: "wrong counts in your rule" in the lead's words; my paper has wrong TICKS in my rule (from 0, last 400 for 100, 600), no count.
+
+RULE for item 292, part one, pushed before the reads of B7372 (4), by file, zero starts:
+- (a) from the join's tree /tmp/w/j3 (0743e0b4e), read only: src/world/lights.ts, src/world/look.ts, config/look.json, by rg and sed: the lamp-bounce's colour, level, place, reach, file and line. What the night's level of the lamp is at tick 190 is said UNKNOWN unless a file read here gives it.
+- (b) by the FITTED model of item 288 (/dev/shm/s1/b7328/fit.npz; seat_px_to_colour_picture_by_fit.tool.py): for each of A's 2,144 deep red px that the fit lays on the head's skin, the texel of the film head's one colour picture (the join's db9ba1f1); their mean R, G, B in levels and their mean linear red over green. Px the fit lays off the skin are counted and left out.
+- (c) from src/world/lights.ts, the skin's code of the men (the grade's table and the code that uses it), by sed: what each number of Donnie's row does, in words, and what it does to red against green on a side lit by a sky-and-ground light alone. Where the code's effect cannot be said without a draw: UNKNOWN.
+- (d) from face_extents_px.tool.py: the red line's own words; then, by the standard sRGB curve in the shell: for a px of one hue (one linear red over green) made darker or lighter, between which levels of G it counts as deep red; said for A's median 3.422 and for other ratios.
+- Then the one line, a FORECAST, and the forecast, tool, bound and measure of the start of B7372 (5), pushed as part two before the start.
