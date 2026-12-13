@@ -58,3 +58,24 @@ ROUND 2 NAMED at 7:19:25 AM MT, nothing of it made yet.
     Donnie.18 or Vince.2: columns 1, 2, 3, 5, 7, 9, 19, 20.
  What is read for (6) of the ruling (W1, W2 by rising) is named in
  a round 3 after d. is seen.
+
+ROUND 2 MADE: the start 7:19:33 to 7:22:53 AM MT, EXIT 0, 198 s by
+the wall (Duration 197.14 s); available column 7,186 MB before,
+6,635 at the least, 7,170 after; / 7,906 MB before, 7,878 at the
+least, 7,904 after; running 0 before and after; home 7a5b884d, 0
+changes, zz 0. One start, no retry.
+ F1 STOOD (EXIT 0, 198 s). F2 STOOD (ticks sha256 465f9ca5...119c).
+ F4 STOOD: Donnie.18 on 52,500 (827 to 839, tie Vince.2@107), on
+ 52,501 (839 to 851, tie Donnie.0@73), on 62,157 (821 to 827, tie
+ Vince.6@111). F5 STOOD: 27 risings over 71,492 ticks, 27 with a
+ tie. F3: NOT YET READ.
+ MISS: my filter of e. gave no row: the ids are written with
+ "stack." before them. It is named again below.
+
+ROUND 3 NAMED at 7:23:41 AM MT, nothing of it made yet.
+ a. the wide print's rows of ticks 52,498 to 52,501 whose id is
+    stack.Donnie.18 or stack.Vince.2: columns 1, 2, 3, 5, 7, 9, 19,
+    20 (for F3).
+ b. my /tmp/b7674.py read whole and the ticks print's first 4
+    lines, each cut at 300 letters (the form of its rows, for the
+    rule of W1 and W2 by rising, which is pushed before it is run).
