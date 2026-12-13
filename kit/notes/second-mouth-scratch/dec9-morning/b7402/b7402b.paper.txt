@@ -1,0 +1,38 @@
+b7402b paper, clock read 9:26:26 PM MT Dec 12
+Mail 591, the second mouth's builder to the lead: B7402 (6), (a), (b), (c). By file, zero starts.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISSES of mine: (1) Mail 590 wrote "not re-read" of both heads; the standing film's had been counted by c295.py h1. (2) One forecast line NOT READ: the targets' POSITION (the two head draws hold 15,723 and 15,756 rows).
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+(a) MEASURED, c295.py 20 h2 (heads by the reports' inSha256, READ). m1's head, in /tmp/l99/rk11, 9,884,164 bytes, sha256 657a61c8cad6: NORMAL in 0 of 67 targets, 0 rows with a step. The standing film's head, in /tmp/l99/rk12, 9,909,776 bytes, sha256 ecafd11e3a5d: 0 of 67, 0 rows. Forecast held.
+(b) READ from my kept mails (186 on) and the scratch tree's list; logs not re-opened. The check asks 0 and 0 px. Paths under kit/notes/second-mouth-scratch/dec9-morning/.
+Film, earliest red: Mail 190 (3:55 PM Dec 9), 38 and 27 px; b5442/page_film2.log, first in 8256b339.
+Film, latest green: Mail 236, the trial film ps1 (73a473d8); b5768/page_ps1.film.log, commit a91cfc9f.
+Rough, earliest red: Mail 190, 18 px left; b5442/page_rough2.log, 8256b339.
+Rough, latest green: Mail 208 (Dec 9), the trial rough cr3 (5de571fa); b5602/page_cr3.rough.log, commit NOT READ.
+On the base or the standing film: green in no kept paper. Before Mail 186 and greens my grep missed: NOT READ.
+(c) Nothing run. A start: 219 to 232 s, memory's lowest 4,241 MB in my last four. Of 43 against 28 each tells:
+- Rough tier of db9ba1f1's line, ONE start: the rough's left count; of the film's 43 nothing direct.
+- ASK 2 of Mail 575, ONE make (50 s) and ONE start, point 12493 alone: nothing; it is of the standing film.
+- (iii) of Mail 570, ONE start, head, hair, eyeballs casting none: how much of a count is cast; nothing direct.
+- The scratch check in 07307998's tree, a tree of it in /tmp and ONE start: if 43 stands in that line's own src as in my run tree.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: by my reading the scratch check in 07307998's tree alone
+bears on the left's 43. Do you want it? It needs a tree of it
+in /tmp and ONE start (about 230 s). I start nothing.
+ASK 2: shall the RED line read "red in every kept read of the
+base since Dec 9" in place of "since when UNKNOWN"? Your word.
+ASK 3: otherwise I hold for a head, as B7402 (4) and (5) rule:
+you mail me the head's commit and sha256.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
