@@ -7516,6 +7516,103 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing mended, named, offered or laid. No head file, src
   line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+278. Added 5:46 PM MT Dec 12: B7265 (4): one proposal for the cheek's patch of 2,571 px: the read first, the naming rule, the forecast, then the least change.
+  A proposal only. No read for a count, no make, no start. Nothing mended, named, offered or laid.
+  Item 278 (B7265 (4)): ONE PROPOSAL for the patch of 2,571
+  px on his cheek (spoken E3.04 tick 71, still efd0c78c,
+  columns 1771 to 1856, rows 337 to 390, mean colour 162.4,
+  75.4, 53.6; the forehead's 206.8, 144.8, 113.6). On this
+  item NOTHING is read for a count, made or started: it is a
+  proposal for the lead's word. pgrep 0.
+  MISSES AND LIMITS, first:
+  (a) To name the files I looked up names and numbers in the
+  join's tree 0743e0b4e (listed below). No picture was
+  opened, no count taken, no cause named.
+  (b) My records hold no pose of his head at tick 71, so the
+  patch cannot be tied to its own triangles by file. The
+  read takes each cheek by a box in the head's own frame.
+  (c) The read's sum is a model of the page's sums, not the
+  page's draw: shadow maps, smoke and the lens are left out.
+  (d) If the cause is the page's, the least change is in no
+  head file and is not mine to make.
+  LOOKED UP (names and numbers as the files hold them):
+  - The film head db9ba1f1 draws his face with ONE colour
+  picture, donnie_clay_face-colour.film (a jpeg in the
+  file), material donnie_clay_face: no colour factor, no
+  emissive, roughness 0.72, one normal picture.
+  - src/world/lights.ts multiplies his head's colour by
+  MEN_SKIN_GRADE.donnie.grade 1.92, 2.48, 2.28; adds light
+  in the lamp's colour where the direct light is low
+  (feltStrength 0.14, feltLo 0.20, feltHi 0.64, shadowHi
+  0.24, shadowLo 0.015), aimed from the table's middle at
+  height 0.72; and a wrap of 0.05 on donnie_clay_face.
+  - config/look.json: toneCurve aces, exposure 1.0, then the
+  grade's gain 1.13, 0.93, 0.93 (src/core/sampler.ts: after
+  the curve, c * gain + lift), lift 0, saturation 1.
+  - The neon is #ff3d8c (blue over green). The patch's blue
+  is under its green, so the neon is not my forecast.
+  THE READ FIRST, by file, no start, no browser:
+  R1. From db9ba1f1's colour picture: the mean texel under
+  the triangles of each cheek and of the forehead (boxes in
+  the head's frame, pushed before the read), in linear
+  light; cheek over forehead by channel.
+  R2. From the still efd0c78c, held: the patch and the
+  forehead with the gain and the curve taken back by sum.
+  R3. From the copy of F3 under deliver/b7255, rest view:
+  cheek over forehead, the same way (what it should be).
+  R4. By sum: the cheek's texel lit as the forehead is lit
+  (that light is R2 over R1 at the forehead), dimmed by k =
+  1, 1/2, 1/4, 1/8 and at the best k, through the curve and
+  the gain; each colour, and whether it counts deep red by
+  item 274's rule (R - G at 60 or more, G under 86.9).
+  R5. By sum, his head turned to the table's middle (an
+  approximation): whether the page's low-light term opens on
+  the cheek's normals (feltLo 0.20, feltHi 0.64).
+  THE NAMING RULE (pushed with the boxes before the read):
+  TEXTURE: at k = 1 the cheek already counts deep red.
+  SHADE AND CURVE: not deep red at k = 1; deep red at the
+  best k; that colour within 15 levels of the patch's on
+  every channel.
+  SHADE'S OWN COLOUR: as the last, but off by more than 15
+  levels on a channel: the light in the shade is of another
+  colour than the forehead's; the channel is named.
+  NOT NAMED: anything else.
+  FORECAST OF THE READ:
+  P1. Not TEXTURE: at k = 1 the cheek's G is over 110.
+  P2. SHADE AND CURVE or SHADE'S OWN COLOUR; best k between
+  0.3 and 0.6.
+  P3. In the picture the cheek's red over green stands
+  between 1.0 and 1.5 times the forehead's.
+  P4. BOUND: one tool, parsed once; its run under 60 s; the
+  whole read under 20 minutes; root and memory move under
+  5 MB; no start.
+  THEN THE LEAST CHANGE (none made here; each waits on the
+  lead's word):
+  IF TEXTURE: in a SCRATCH copy of the film head, never the
+  file of record: the cheeks' texels brought to the
+  forehead's red over green (G and B raised, R kept),
+  nothing else. ONE make (bound 90 s) and ONE film start at
+  E3.04 tick 71 (bound 240 s; least memory near 1,690 MB).
+  Forecast: deep red in box 1745,1870,325,400 from 3,142 to
+  under 800 (the hair's rim 307, the mouth 69, the ear 15
+  stay); 0 px differing outside the face. The rough head
+  would need its own; not proposed here.
+  IF SHADE AND CURVE or SHADE'S OWN COLOUR: no head file
+  mends it honestly: a paler texel would be wrong in the
+  lamp's own light. The least change is then ONE number of
+  the page's, on his head alone: feltStrength 0.14 in
+  MEN_SKIN_GRADE.donnie (src/world/lights.ts), if R5 shows
+  the term opens on the cheek. That file is not mine; I
+  change no src line. I would give, from R4, the factor on
+  the shade's light at which the patch leaves deep red, for
+  the lead to hand to the file's owner. Forecast: a factor
+  between 1.5 and 3. Its proof is a start, not asked here.
+  GUARD: B7265 (1) writes "ONE start spent (122.2 s, on
+  76ae4be2)": by my paper 76ae4be2 is the still that start
+  made; the tree is 0743e0b4.
+  Nothing mended, named, offered or laid. No head file, src
+  line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
