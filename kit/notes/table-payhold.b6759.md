@@ -5942,3 +5942,38 @@ What each printed line will read (against the kept print j.0743e0b4.s1987.Donnie
 What makes it fall: exit not 0; not 1 passed; any of the four with a from higher than 800 mm; a from farther than 4.0 mm from
 the spot across the felt; c over 2; any "steps" other than none; any tick hidden other than 38868; a count of lines other than
 in 2; seconds under 48 or over 66; ended by the bound (then I stop and mail at once, no second try).
+
+## 45.92 B7500 (6): the one start as read (MEASURED; the print is kit/notes/b7500/k.c1b279ea.s1987.Donnie.txt)
+
+Written at 11:52:44 PM MT (clock read by the command that wrote this line). / free 1911 MB, memory available 7356 MB (MEASURED).
+
+ONE start of ONE process on c1b279eae9cf4f7304e009c31fada4b57b23ffa2, changes 1 (the one untracked probe), status 0 after.
+START 11:50:44 PM, END 11:51:38 PM (the script's own lines). Exit 0, 1 passed of 1, 54.63 s against 55 forecast (48 to 66; bound
+82, not reached). / free 1,926 MB before and after. Ended by itself; no second start. No test of record was run or changed.
+
+**Outside the forecast, said first:** (1) my line 4 said stack n lies at its from "until 38868 + 3n"; it lies there until
+38869 + 3n (first other place on 38870, 38873, 38876, 38879): one count later than I wrote, and the same ticks on which the
+kept print's stacks leave the point. A slip of my wording, not a change. (2) Not forecast either way: stack 21 is at its last
+place one count earlier than kept (38902 for 38903) and stack 22 four earlier (38905 for 38909); 20 and 23 on the same (38899, 38908).
+
+| forecast line | read | holds |
+|---|---|---|
+| 1 head, exit, END tick 38980 | as forecast | yes |
+| 2 counts ZZW 818, ZZD 694, ZZH 694, no ZZP | 818, 694, 694, 0 | yes |
+| 3 from | stack 20: 340.4 773.0 9.4; 21: 345.7 767.0 10.4; 22: 346.5 761.0 10.0; 23: 341.1 755.0 4.1; none at 497.0 940.0 0.0; top is 20's | yes: across the felt 1.9 to 3.5 mm in x and 2.4 to 3.4 in z from the spot (343.0, 7.0); heights 743 + 6 (c + 3 - n) with c = 2 |
+| 4 drawn | "stands hidden true" on 38868 alone; "as-the-world hidden false" 38869 to 38980; on 38980 at 86.2 791.0 36.3; 0.5 803.0 -93.5; -92.2 797.0 -15.6; 89.3 809.0 -27.7 | yes, heights too; the count of leaving as said above |
+| 5 steps | "steps none" on every tick of the four (0 other) | yes |
+| 6 slide | c is 2: none slides (stack 23 rises to 773.5 on 38879) | yes |
+| 7 Donnie's own lines | 0 lines differ from the kept print, hand_R with them | yes |
+| 8 stack.Donnie.18, stack.Sal.14 | 0 lines differ | yes |
+
+What it shows, and no more:
+- WHERE: with the 10 lines the payment after a top up leaves from pile 0 (15, 21, 27 and 33 mm over the spot: two stacks of his
+  lay there), and from no point in the air.
+- WHEN: as today. The world sends the four on counts 2, 5, 8 and 11 with no steps; his drawn touch is on count 60. Stacks 21 to
+  23 are drawn lying in pile 0 for 3, 6 and 9 counts and all four go to the pot with no hand at them. On 0743e0b4 the same four
+  are drawn in the air at the point on those counts. FOUND, NOT MENDED; the when needs the hold and the stamp (796aa9b7's kind).
+- RECKONED, not measured: from the spot the four middles are 15.4, 21.5, 27.4 and 33.3 mm. Against 45.89's room for Donnie at
+  the touch (19.8) the lowest alone is sure within 30 of his nearest pad point; the three above UNKNOWN. Not read on a hand here.
+- The hand against the stack is NOT read (B7500 7). The print carries the bone's distance as the probe always did; I read none of it.
+- c1b279ea is scratch; nothing is named, offered or laid; no bar MET.
