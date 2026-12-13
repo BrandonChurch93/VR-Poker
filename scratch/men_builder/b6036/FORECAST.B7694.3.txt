@@ -1,0 +1,10 @@
+FORECAST.B7694.3, the men's builder, 7:49 AM MT, Dec 13. Pushed before any of these is opened. Reading only; no start. Tree: my checkout de06a74e (07307998 not in my store, FORECAST.B7694.2).
+MISSES of FORECAST.B7694.2, said as read: R3' printed 12 lines, not 3 to 6 (4 under src/, 8 drafts under tools/table-scratch); R1' 24 stands as a number on l.38 (const GIVEN = 24) and inside NO expect as a literal (forecast 1 to 4).
+Files, the first table's, READ ONLY (the drafts under tools/table-scratch and src/scenes/sal/built/handsteps.ts are NOT opened):
+F1. src/scenes/table/onmove.ts: wc -l; sed -n '100,200p'.
+F2. src/scenes/table/handsteps.ts: wc -l; sed -n '255,320p'.
+F3. src/scenes/table/money.ts: wc -l; sed -n '90,140p'.
+F4. rg -n 'visible|hidden|hide|wait|inHand|held|flight|leaves|onMove|hand' over F1 and F3, and rg -n 'visible|hidden|hide|wait|flight|leaves|onMove' over F2: each line holding a word; then up to 60 lines by sed around a hit that speaks of a stack before it leaves.
+F5. rg -l 'onMove|drawnOnMove|stepsOnMove' src/scenes/table src/scenes/men : the names of files; any further file is named in a pushed line before it is opened.
+Forecast: onmove.ts 180 to 400 lines, handsteps.ts 300 to 600, money.ts 120 to 400; F4 20 to 150 lines; F5 3 to 12 names. The answer forecast (lean): a stack of a hold is NOT drawn before its own leave count (hidden at onmove.ts l.157, one stack drawn in the hand), so a stack waiting at the man's point is not drawn; or UNKNOWN if the files do not say.
+Cost: 0 starts, under 5 s. Processes: wc, sed, rg, git, date.
