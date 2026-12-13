@@ -5339,3 +5339,7 @@ GUARD on B7467 3: 3.2487 is NOT the drawn px at the patch. By
 my paper (item 296) it is the head's own colour picture's
 texel red over green under the FRONT CHEEK's 897 px. The drawn
 px at the patch stand in items 294 and 296. My paper stands.
+
+## B7467 answered: the paper of 4, no start, 11:03 PM MT Dec 12 (B7467; item 299)
+
+See item 299 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7467_4_ONE_SHORT_PAPER.md. By file; no picture opened; no start made; nothing MET.

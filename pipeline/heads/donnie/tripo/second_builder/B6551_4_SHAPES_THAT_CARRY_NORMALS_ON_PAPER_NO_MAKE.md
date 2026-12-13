@@ -17448,3 +17448,57 @@ nearest place, not a ray. Record: b7457_one_read.reads.json.
 No head file, source or config line changed. No start.
 Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7467 4: the steps from the head's picture to the drawn px at the patch, by file, written 11:03 PM MT Dec 12: item 299
+MY MISSES FIRST. (1) B7440's paper named "the rest" of the
+patch's light (0.063) as the lamp's spot, neon and flare; it
+also holds the head's felt term and the wrap, which the
+light's file adds on Donnie's skin. (2) B7440 (b) was read by
+the look's file as asked; the LIGHT'S file holds five steps of
+Donnie's own tied to a place. Read now: none covers the
+patch's skin. (3) Three steps' shares are my MODEL only. (4)
+One print from fit.npz that I did not need (places, no
+picture). (5) The paper's first push carried two wrong line
+numbers (1411, 1423); mended to 1410 and 1424 with this item.
+GUARD: B7467 3 says "If the 3.2487 ... is the drawn px at the
+patch". It is not. My paper stands.
+Paper: B7467_4_ONE_SHORT_PAPER.md. By file; no picture
+opened; no start.
+(a) 3.2487 is the head's OWN colour picture's texel red over
+green under the FRONT CHEEK's 897 px of still A: no drawn px,
+not at the patch. Drawn px, still A: PATCH 3.6954, CHEEK
+1.9404, front cheek 2.8282.
+THE STEPS, in the page's order, red over green PATCH | CHEEK:
+1. The picture's texel (the head's own): 2.5629 | 2.6289.
+READ. Its point colours: NOT READ at the patch.
+2. The grade (the light's: lights.ts 158, 1463, 1465): to
+1.9846 | 2.0355, times 0.774 both. MODEL.
+3. The lights (the light's; strengths the look's): shares of
+the LEVEL measured (item 297); the light's own colour 1.296 |
+1.2585, MODEL. Inside it, NOT READ apart: the wrap (890,
+1511), the shadows taken, the head's felt term (1504),
+Donnie's five place steps (1410 to 1427): four OUTSIDE the
+patch's body; the hair's step's region holds it but its gate
+is SHUT on skin texels.
+4. The sampler's mean of samples (the core's): NOT READ.
+5. The tone step (the core's sampler.ts 88 to 106; numbers
+the look's): 2.5721 to 3.6954, times 1.437 | 2.5616 to
+1.9404, times 0.757. MODEL: A's px carried back through
+those lines.
+THE SUM, PATCH over CHEEK, MODEL: 1.9045 = picture 0.975 x
+grade 1.000 x light's colour 1.030 x tone step 1.897.
+A READING, no finding: the rise is laid by the tone step
+acting on a low level (the patch's light is 0.242 of the
+cheek's), not by a colour of skin or light. The lights'
+shares hold neither the grade nor the tone step.
+(b) ON PAPER, not run: a read by file cannot give the steps'
+shares. It takes ONE START of three runs, one step off each
+(the grade, by the page's own switch; the felt term; no
+light casts a shadow): low 330 s, high 400, bound 500; one
+page server and one browser. Forecasts owed before it.
+(c) F3 would have to show that side (the patch's normal 60
+degrees or less from the view; now about 80), or hold two
+marks near the patch that one rule finds within 12 px.
+No head file, source or config line changed. No start.
+Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

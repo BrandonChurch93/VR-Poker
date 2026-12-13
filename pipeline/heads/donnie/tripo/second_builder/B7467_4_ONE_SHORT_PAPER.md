@@ -81,11 +81,11 @@ PATCH | at CHEEK; where the share stands.
    after it is summed. lights.ts, the light's. Against the patch's
    BODY (item 297: x 0.089 to 0.104 m, y -0.111 to -0.035, centre z
    -0.068):
-   - brow band, y 0.008 to 0.048 (line 1411): OUTSIDE.
-   - forehead knee, y 0.022 to 0.038 (114 to 119): OUTSIDE.
+   - brow band, y 0.008 to 0.048 (line 1410): OUTSIDE.
+   - forehead knee, y 0.022 to 0.038 (114 to 119; code 1420): OUTSIDE.
    - lower lid's shade, x 0.014 to 0.092, y -0.020 to 0.012, z
      -0.012 or more (94 to 108; code 1415): OUTSIDE by y and by z.
-   - lip knee, x under 0.064, y -0.155 to -0.074 (1423): OUTSIDE
+   - lip knee, x under 0.064, y -0.155 to -0.074 (1424): OUTSIDE
      by x.
    - hair's step, where z is behind -0.035 to -0.055 or y over
      0.050 (1427; its gain 1730): the body lies INSIDE its region,
