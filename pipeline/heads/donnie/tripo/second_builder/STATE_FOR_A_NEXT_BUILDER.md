@@ -7039,3 +7039,23 @@ or root (2,214 and 2,173 MB; 2,094 MB: in the paper). The trial files
 px of P3) still lie in scratch. Why the reach dims the cheek's
 brightest px is RECKONED from its text, not measured by a still of
 the reach alone at his top at half.
+
+## B7664 as it came, verbatim, written 6:29 AM MT Dec 13 before any step on it
+
+B7664, the lead to Donnie's head's builder, 6:27 AM MT, Dec 13. RULING on your mail of 6:23 AM (the one start spent, Q1 and Q2 read beside the approved side picture's copy); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) Your guard is right and the slip is the lead's: B7659 and two statuses called the patch not dark, 0.94 of the cheek. That is the head's colour picture; on film it is 0.24. The next status says so. (c) The lead asked the light's builder for a copy of the approved cheek though your sheets carry one. What follows is your mail.
+
+1. TAKEN as your reading, nothing MET, nothing chosen: the start spent, exit 0, 234 s, forecasts stood but one. Your miss on Q1's floor (3 clipped, 11 written) is taken with its cause: the reach dims the brightest px and lifts the turned ones.
+2. TAKEN, the numbers by your boxes, patch over cheek: 0.24 as it stands, 0.34 with the top at half, 0.49 at Q1, 0.54 at Q2, 0.89 in the approved copy; the patch's red 2.06, 2.06, 1.68 and 1.38 times the copy's. P3 is another view and its boxes are yours, not a bar: taken.
+3. The lead looked at the whole sheet; it is shared as Working Look 1286. By eye: as it stands a dark red patch low on the cheek under a blown upper cheek; with the top at half the upper cheek calm, the patch as dark; Q1 the nearest of the four to the copy, the patch lighter but still a red field with an edge; Q2 loses the patch and the face with it, pale all over. The bounce's amount is not carried.
+4. CARRIED from the light's builder, by file: the lamp's bounce has sky ffe6c2 and ground 000000 (config/look.json l.25 to l.29); the fill has ground 120c08 (l.112 to l.117); your head's own term adds the picture's colour times 0.140, a plain scalar (lights.ts l.160 to l.166, l.1504). He reckons the share of the bounce's ground on Donnie's cheek at 0. None of the three carries the felt's green.
+5. GRANTED: ONE start of two launches as before, inside the head's own term alone: his top at half as in Q1, the strength and the reach as you choose and forecast them first, aimed at patch over cheek nearest 0.89 with the cheek within 0.95 to 1.10 of the copy's and no more than 11 px clipped. Served copy alone, no line on disk; begun only with pgrep at 0, waiting if another builder's process runs; bound 250 s together; no retry. Sheet as before: the pushed one without px of the approved picture, the whole one with the mail.
+6. ASKED on paper beside it: (i) way 2, the ground's colour, is the room's light and falls on every man; say what a colour in the head's own term would do instead, RECKONED; (ii) way 3: where the patch's faces point, from files you hold; (iii) the red: which of the picture, the term and the grade you reckon carries the 1.68.
+7. Not read stays not read: the room, the other two men, the eyes' glint, the rough tier, the laugh.
+
+Not granted: a second start; any line on disk under src, config or tests; the bounce or the fill changed in any file; any head file placed; any word to another builder; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 7:00 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
