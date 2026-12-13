@@ -1,0 +1,90 @@
+# B7611 (6): the read of two ticks files of the probe's second print, after the one start. It is b7546.py's parts
+# (a), (b), (c) with its own lines unchanged (l.9 to 77 of that script), and one part more, (e): every drawn step
+# over 50.005 mm of each file by pot, piece and tick, and those NEW has that OLD has not. Part (d) of b7546.py is
+# typed for seed 2's three pots and is left out. python3 /tmp/b7611.py NEW.ticks OLD.ticks, in /home/user/prints.
+# Pots are paired in the order they stand in the files; the first line it prints says how many each file has.
+import math, sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,nth=int(c[2]),path=c[6])
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lay=r[ts[0]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            off=next((t for t in ts if math.dist(r[t]['d'],lay)>0.05),None)
+            p['info'][a]=dict(Ld=Ld,off=off,fin=fin,ts=ts,nth=r[ts[0]]['nth'])
+    return pots
+N=load(sys.argv[1]); O=load(sys.argv[2])
+print('NEW',sys.argv[1]); print('OLD',sys.argv[2]); print('pots NEW %d OLD %d; pieces NEW %d OLD %d'%(len(N),len(O),sum(len(p['rows']) for p in N),sum(len(p['rows']) for p in O)))
+print()
+print('(a) pot | pieces | same ids | same first tick | rows NEW/OLD | rows with another world place | rows with another drawn place | pieces first off on another tick | end later: pieces, ticks in sum, the most | end sooner: pieces | final drawn place another: pieces')
+TL=0;TS=0;TM=0;TSo=0
+for pn,po in zip(N,O):
+    I=pn['info'];J=po['info']; ids=set(I)==set(J)
+    wr=dr=0
+    for a in I:
+        if a not in J: continue
+        for t in pn['rows'][a]:
+            if t in po['rows'][a]:
+                wr+= math.dist(pn['rows'][a][t]['w'],po['rows'][a][t]['w'])>=0.005
+                dr+= math.dist(pn['rows'][a][t]['d'],po['rows'][a][t]['d'])>=0.005
+    offd=sum(1 for a in I if a in J and I[a]['off']!=J[a]['off'])
+    late=[I[a]['Ld']-J[a]['Ld'] for a in I if a in J and I[a]['Ld']>J[a]['Ld']]
+    soon=[a for a in I if a in J and I[a]['Ld']<J[a]['Ld']]
+    find=sum(1 for a in I if a in J and math.dist(I[a]['fin'],J[a]['fin'])>=0.005)
+    TL+=len(late);TS+=sum(late);TM=max([TM]+late);TSo+=len(soon)
+    print('%s | %d | %s | %s | %d/%d | %d | %d | %d | %d, %d, %d | %d | %d'%(pn['name'],len(I),'yes' if ids else 'NO','yes' if pn['first']==po['first'] else 'NO',sum(len(r) for r in pn['rows'].values()),sum(len(r) for r in po['rows'].values()),wr,dr,offd,len(late),sum(late),max(late) if late else 0,len(soon),find))
+    if late: print('      later by ticks: '+', '.join('%s nth %d +%d'%(a,I[a]['nth'],I[a]['Ld']-J[a]['Ld']) for a in sorted(I,key=lambda x:I[x]['nth']) if a in J and I[a]['Ld']>J[a]['Ld']))
+print('ALL: end later: %d pieces, %d ticks in sum, %d the most; end sooner: %d pieces'%(TL,TS,TM,TSo))
+print()
+print('(b) drawn steps over 50 mm, tick to tick, from the drawn places: file | steps over 50.005 mm | the longest mm | where')
+for nm,P in (('NEW',N),('OLD',O)):
+    n=0; big=(0,None)
+    for p in P:
+        for a,r in p['rows'].items():
+            ts=sorted(r)
+            for t in ts:
+                if t-1 in r:
+                    s=math.dist(r[t]['d'],r[t-1]['d'])
+                    if s>50.005: n+=1
+                    if s>big[0]: big=(s,'%s %s tick %d'%(p['name'],a,t))
+    print('%s | %d | %.3f | %s'%(nm,n,big[0],big[1]))
+print()
+print('(c) steps down of 6.000 mm after the end tick: file | n | each')
+S={}
+for nm,P in (('NEW',N),('OLD',O)):
+    L=[]
+    for p in P:
+        for a in sorted(p['info']):
+            r=p['rows'][a]
+            for t in p['info'][a]['ts']:
+                if t-1 in r and t>p['info'][a]['Ld'] and abs((r[t]['d'][1]-r[t-1]['d'][1])+6.0)<0.005: L.append((p['first'],a,t,round(r[t-1]['d'][1],2),round(r[t]['d'][1],2),round(p['info'][a]['fin'][1],2)))
+    S[nm]=L; print('%s | %d'%(nm,len(L)))
+    for x in L: print('      pot at %d | %s | tick %d | drawn %.2f to %.2f mm | last height %.2f'%x)
+print('the same in both files: %s; in NEW only %d; in OLD only %d'%('yes' if S['NEW']==S['OLD'] else 'NO',len(set(S['NEW'])-set(S['OLD'])),len(set(S['OLD'])-set(S['NEW']))))
+print()
+print('(e) each drawn step over 50.005 mm: file | pot first tick | piece | tick | mm')
+E={}
+for nm,P in (('NEW',N),('OLD',O)):
+    L=[]
+    for p in P:
+        for a,r in sorted(p['rows'].items()):
+            for t in sorted(r):
+                if t-1 in r:
+                    s=math.dist(r[t]['d'],r[t-1]['d'])
+                    if s>50.005: L.append((p['first'],a,t,round(s,3)))
+    E[nm]=L
+    for x in L[:60]: print('%s | %d | %s | %d | %.3f'%((nm,)+x))
+    if len(L)>60: print('%s | ... %d more'%(nm,len(L)-60))
+K=lambda L:set((x[0],x[1],x[2]) for x in L)
+print('steps over 50.005 mm: NEW %d, OLD %d; NEW has that OLD has not (pot, piece, tick): %d; OLD has that NEW has not: %d'%(len(E['NEW']),len(E['OLD']),len(K(E['NEW'])-K(E['OLD'])),len(K(E['OLD'])-K(E['NEW']))))
+for x in sorted(K(E['NEW'])-K(E['OLD']))[:40]: print('   NEW only | %d | %s | %d'%x)

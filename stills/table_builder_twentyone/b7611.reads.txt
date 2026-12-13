@@ -15,3 +15,9 @@ ROUND 1, of my own files (not src), to type the one script:
  git worktree list, and the names in /tmp that begin wt or
    scratch (names only).
  A read beyond these is pushed as ROUND 2 before it is made.
+
+ROUND 1 MADE: /tmp/b7599.sh whole; /tmp/b7546.py l.1 to 77 and
+ its print lines; the probe's sha256 and its ZZ_ names (ZZ_ALL
+ 248, ZZ_OUT 7, ZZ_SEED 7, ZZ_SUM 256, ZZ_TICKS 133); 26 names
+ with ".s1987."; one worktree, the home tree.
+ The before-paper is b7611.before.paper.txt, pushed with this.

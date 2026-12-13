@@ -1,0 +1,64 @@
+#!/bin/bash
+# /tmp/b7611.sh  UNDER THE LEAD'S B7611 (6): ONE start (the lead's count) of THREE processes, one at a time, nothing
+# beside them: the probe zz_potcast in its SECOND PRINT (sha256 f84db5f2...bbd0), ZZ_ALL=1 ZZ_SEED=1987, untracked,
+# taken out after each, on the scratch commits cea4e0a2 (OLD), then 2496666c (C), then 5a950737 (N), each detached,
+# unchanged. No type check, no row of record. ONE bound over the three: 1138 s. If one ends other than 0, or gives
+# no pot, NO LATER ONE IS STARTED. No retry. Nothing is changed to make the print run on 1987.
+cd /home/user/workspace/VR-Poker || exit 9
+P=/home/user/prints
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+av() { free -m | awk 'NR==2{print $7}'; }
+dk() { df -m / | tail -1 | awk '{print $4}'; }
+bounded() { # <tag> <raw> <limit s> <command ...>
+  local TAG=$1 RAW=$2 LIMIT=$3; shift 3
+  local A0=$(av) D0=$(dk) T0 LEAST LEASTD WHY="" PID X A D E
+  { echo "HEAD $(git rev-parse HEAD) changes $(git status --short | wc -l) zz $(ls tests | grep -c '^zz_')"; echo "COMMAND $*"; echo "BOUNDS stopped after $LIMIT s (what is left of the lead's 1138 s over the three); stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /"; echo "START $(now) available $A0 MB (the available column), disk $D0 MB free on /"; } > $RAW
+  if [ "$A0" -lt 1640 ] || [ "$D0" -lt 2000 ] || [ "$LIMIT" -lt 1 ]; then echo "NOT STARTED: under a floor or nothing left of the bound" >> $RAW; echo "$TAG NOT STARTED (floor or bound)"; return 3; fi
+  T0=$(date +%s); LEAST=$A0; LEASTD=$D0
+  setsid env "$@" >> $RAW 2>&1 &
+  PID=$!
+  while kill -0 $PID 2>/dev/null; do
+    A=$(av); [ "$A" -lt "$LEAST" ] && LEAST=$A
+    D=$(dk); [ "$D" -lt "$LEASTD" ] && LEASTD=$D
+    E=$(( $(date +%s) - T0 ))
+    if [ "$A" -lt 1600 ]; then WHY="STOPPED BY THE MEMORY BOUND at $E s: $A MB available"; fi
+    if [ "$E" -ge "$LIMIT" ]; then WHY="STOPPED BY THE TIME BOUND at $E s (bound $LIMIT s): NOT REPORTED"; fi
+    if [ -n "$WHY" ]; then kill -TERM -- -$PID 2>/dev/null; sleep 2; kill -KILL -- -$PID 2>/dev/null; break; fi
+    sleep 1
+  done
+  wait $PID; X=$?
+  { [ -n "$WHY" ] && echo "$WHY"; echo "EXIT $X"; echo "END $(now), $(( $(date +%s) - T0 )) s by the wall; available at the least $LEAST MB, now $(av) MB (the available column), read each second; disk at the least $LEASTD MB, now $(dk) MB free on /, read each second"; echo "Headset: UNKNOWN"; } >> $RAW
+  echo "$TAG: ${WHY:+$WHY; }EXIT $X; $(grep -E '^END' $RAW | cut -c1-200) | $(grep -E 'Duration' $RAW | sed 's/^ *//' | cut -c1-40) | $(grep -E 'Test Files |Tests ' $RAW | sed 's/^ *//' | tr '\n' ' ')"
+  return $X
+}
+Q=/home/user/probes/zz_potcast.print2.test.ts
+ALL=1138
+[ "$(git status --short | wc -l)" = 0 ] || { echo "NOT STARTED: the tree has changes"; exit 7; }
+[ "$(pgrep -fc 'still-file|still-strip|flat-file|chrome|vitest|tsc')" = 0 ] || { echo "NOT STARTED: something runs"; exit 6; }
+[ "$(sha256sum $Q | cut -c1-64)" = f84db5f25df5f1918153790b8285d0fb6e9bbf1e0abf0ffa98640293c76abbd0 ] || { echo "NOT STARTED: the probe is not the second print"; exit 5; }
+echo "BEFORE at $(now): memory $(av) MB on the available column (floor 1640), $(dk) MB free on / (floor 2000); running of mine: $(pgrep -fc 'vitest|tsc|chrome')"
+[ "$(av)" -ge 1640 ] && [ "$(dk)" -ge 2000 ] || { echo "NOT STARTED: under a floor"; exit 4; }
+TALL=$(date +%s)
+left() { echo $(( ALL - ( $(date +%s) - TALL ) )); }
+DONE=0
+for H in cea4e0a2e40120d78feac39d937323b3aaa19a4a 2496666c380ff8c0d04d80aee21d116714f63caf 5a950737e7eacff3ee725ec586239aba5d18cd02; do
+  S=$(git rev-parse --short=8 $H)
+  git checkout -q --detach $H || { echo "STOP: no checkout of $S; no later launch"; break; }
+  echo "TREE $(git rev-parse HEAD) at $(now), changes $(git status --short | wc -l)"
+  cp $Q tests/zz_potcast.test.ts
+  R=$P/b7611.potcast.$S.s1987.raw.txt
+  T=$P/b7611.potcast.$S.s1987.ticks.txt
+  rm -f $T $P/b7611.potcast.$S.s1987.sum.txt
+  bounded "second print seed 1987 on $S" $R $(left) ZZ_ALL=1 ZZ_SEED=1987 ZZ_OUT=$T ZZ_SUM=$P/b7611.potcast.$S.s1987.sum.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts; X=$?
+  rm -f tests/zz_potcast.test.ts
+  echo "PROBE $Q sha256 $(sha256sum $Q | cut -c1-64); after: changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc vitest)" >> $R
+  [ "$X" = 0 ] || { echo "STOP: $S ended with EXIT $X; no later launch"; break; }
+  POTS=$(grep -c '^PUSH' $T 2>/dev/null); echo "$S: pots $POTS, lines $(wc -l < $T 2>/dev/null), sha256 $(sha256sum $T | cut -c1-64)"
+  [ "${POTS:-0}" -gt 0 ] || { echo "STOP: the print gave no pot on seed 1987 on $S; no later launch"; break; }
+  DONE=$((DONE+1))
+done
+echo "ALL: $DONE of 3 ended with EXIT 0 and a pot, $(( $(date +%s) - TALL )) s by the wall of $ALL over the three"
+git checkout -q twentyone/local-fan-fourth
+echo "HOME $(git rev-parse HEAD) on $(git rev-parse --abbrev-ref HEAD) at $(now), changes $(git status --short | wc -l), zz $(ls tests | grep -c '^zz_'), running $(pgrep -fc 'vitest|tsc')"
+echo "AFTER at $(now): memory $(av) MB on the available column, $(dk) MB free on /"
+echo ALL DONE

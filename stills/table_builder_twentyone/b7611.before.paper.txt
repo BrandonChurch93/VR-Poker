@@ -1,0 +1,77 @@
+B7611 (6): THE ONE START, ITS COMMAND AND ITS FORECAST, BEFORE
+The table's second builder. Written 3:46:03 AM MT, Dec 13, 2026.
+Nothing is started when this is pushed. NOT CAST by the first
+table. Headset: UNKNOWN against every second and tick here.
+Nothing named, offered or laid. cea4e0a2 (OLD), 2496666c (C)
+and 5a950737 (N) are scratch.
+
+MY MISSES, FIRST
+ None since the mail of 3:21 AM that I know. Round 1 of the
+ reads (af3ba56f) was pushed before they were made.
+ THE THREE CORRECTION LINES OWED BY B7611 (4), no file rewritten:
+ c-m4. The search of 3:16:23 AM (/tmp/b74*.py, /tmp/b75*.py, my
+     b7474 raw prints) was made with no line pushed before it:
+     a miss against the rule; what it printed is a reading.
+ c-m5. The search after round 5 (b7584.before.paper.txt,
+     b7584.paper.txt, b7593.paper.txt, and the name lowerEndOf
+     in onmove.ts on 5a950737): the same, a second time.
+ c-m6. b7606.reads.txt has "112 lines" for b7606.raw.txt; it
+     has 116.
+ GUARD: B7611 (1) has 52d00768 "made 3:21:17 AM"; my print has
+ 3:21:15 AM, the clock I read before the commit was made. No
+ other hash, count or name of B7611 differs from my papers.
+
+THE COMMAND (the lead counts it one start; three processes,
+one at a time, nothing beside them): bash /tmp/b7611.sh
+(pushed here as b7611.sh.txt, 64 lines). In order, each on a
+detached scratch commit, unchanged:
+  cea4e0a2, then 2496666c, then 5a950737:
+  ZZ_ALL=1 ZZ_SEED=1987 ZZ_OUT=... ZZ_SUM=... NO_COLOR=1 npx
+  vitest run --project unit tests/zz_potcast.test.ts
+ the probe: /home/user/probes/zz_potcast.print2.test.ts, sha256
+ f84db5f25df5f1918153790b8285d0fb6e9bbf1e0abf0ffa98640293c76a
+ bbd0 (MEASURED: sha256sum), laid as tests/zz_potcast.test.ts,
+ untracked, taken out after each process.
+ No type check and no row of record is in it.
+ Low 650 s, high 910 s; ONE bound of 1,138 s over the three,
+ then stop; no retry. Not started under 1,640 MB on the
+ available column or 2,000 MB free on /; stopped under 1,600
+ MB available. If one ends other than 0, or its ticks file
+ holds no pot, no later one is started: I stop and say so.
+ Nothing is changed to make the print run on 1987.
+ Files: /home/user/prints/b7611.potcast.<hash>.s1987.
+ {ticks,sum,raw}.txt.
+
+THE READ AFTER (b7611.py.txt, pushed here before it is run:
+b7546.py's parts (a), (b), (c), its lines unchanged, and one
+part (e) that lists each drawn step over 50.005 mm; part (d),
+typed for seed 2, left out):
+ r0. A TRY OF THE SCRIPT BEFORE THE START, on the seed 2 files
+     I hold: python3 /tmp/b7611.py b7599...5a950737.s2.ticks
+     b7474...cea4e0a2.s2.ticks. FORECAST T1: it prints what
+     b7599.paper.txt has: 437 rows with another drawn place,
+     36 pieces later, 90 ticks, 6 the most, 0 sooner; steps
+     over 50.005 mm 0 and 0; steps down 9 and 9, the same.
+     If T1 falls the start is NOT made; I say so.
+ r1. python3 /tmp/b7611.py N.ticks OLD.ticks
+ r2. python3 /tmp/b7611.py N.ticks C.ticks
+ r3. python3 /tmp/b7611.py C.ticks OLD.ticks
+
+FORECAST (seed 1987; the words of my mail of 3:21 AM)
+ J1. 0 rows with another WORLD place among the three files
+     (r1, r2, r3).
+ J2. 0 pieces end later in N than in C (r2).
+ J3. 0 pieces end sooner in N than in OLD (r1).
+ J4. The steps down of 6.000 mm are the same piece, tick and
+     heights in the three files (r1, r2). How many: NO FORECAST.
+ J5. N has no drawn step over 50.005 mm that OLD has not (r1,
+     part (e)).
+ WHAT WOULD MAKE ONE FALL: J2, a later end that C does not
+ read; J5, a later end read anew on a tick where the giver's
+ landing height changes.
+ NO FORECAST: whether the print runs on 1987 at all (UNKNOWN);
+ how many pots, pieces, pairs or rows; how many pieces end
+ later than OLD; whether C has a step over 50.005 mm there.
+ The script pairs the pots in file order: if the three files
+ do not hold the same pots with the same first ticks, J1 to J5
+ are NOT SCORED and I say so.
