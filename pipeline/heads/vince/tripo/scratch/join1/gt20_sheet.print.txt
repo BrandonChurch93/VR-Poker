@@ -1,0 +1,26 @@
+capped: root 2168 MB, /dev/shm 3256 MB, memory 6469 MB free, 11:42:46 PM
+gt20_sheet.py | the bound 10 s | root free at the start: 2167 MB, memory available 6467 MB (no run with either under 1,640 MB), /dev/shm 3255 MB
+the font of the sheet's words: /usr/share/fonts/truetype/dejavu/DejaVuSans.ttf
+######## (0) THE STILLS READ (/dev/shm/join1/gt20_stills; the film's four are not read)
+   rough_placed/vince_rough_close_laugh_t60.png | 968583 B | sha256 9d17824b5f42d369b6c5b1fe97bd9d9e904d2bfef2c57c36409058167e390d2b | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_close_speak_t14.png | 977484 B | sha256 34e40a4f949c9ab9303e034cfd4cbe3abf2fe9354de4431b594cd26e496f5794 | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_seat_laugh_t60.png | 1297961 B | sha256 937691b185f05258a2c272e6c7c58ddf364254775e44f7cb658a9c86a1d1d0d6 | 1280 x 720 px, mode RGBA
+   rough_placed/vince_rough_seat_speak_t14.png | 1295725 B | sha256 83f5335b2bb80334e04e7e690671631e448a483c2bc9f6d2b8f1c3a710dd9da3 | 1280 x 720 px, mode RGBA
+   rough_copy/vince_rough_close_laugh_t60.png | 968502 B | sha256 9a0fe3ae86fd500e7fa779106325a28cd1d9c4d190f8bbdc251b1cd33e1ef74e | 1280 x 720 px, mode RGBA
+   rough_copy/vince_rough_close_speak_t14.png | 977514 B | sha256 97ae83a356e81d189f21de80d685769be0a0da9009ce28126c98f9729b1859dc | 1280 x 720 px, mode RGBA
+   rough_copy/vince_rough_seat_laugh_t60.png | 1297962 B | sha256 779220eb4e9e2026c9a53d77c76ba602041af842310bbbee76709248eeca4f95 | 1280 x 720 px, mode RGBA
+   rough_copy/vince_rough_seat_speak_t14.png | 1295726 B | sha256 569923b3ad9ac7891a8fda725db3abce32663fe17922fd49b9d64676990cfda1 | 1280 x 720 px, mode RGBA
+S1 (8 stills read, each 1280 x 720): 8 read : HELD
+######## (1) THE COUNTS, pair by pair: px that differ between the placed rough's still and the copy's (any channel, any amount). The cut: close x 240..879, y 320..719; seat x 531..730, y 230..429. The box: 41 by 41 px about 1776's place of run 1 (rough_placed/weights.jsonl, rounded). THIS PRINT GOES TO NO READER.
+   close laugh_t60: differ in the whole still     63 of 921600 px; in the cut     63 of 256000 px; outside the cut 0; in the box about (523, 547) 63 of 1681 px; the greatest difference  56 levels; they lie in x 507..541, y 543..545
+   close speak_t14: differ in the whole still     14 of 921600 px; in the cut     14 of 256000 px; outside the cut 0; in the box about (589, 524) 14 of 1681 px; the greatest difference  83 levels; they lie in x 579..595, y 520..522
+   seat  laugh_t60: differ in the whole still      5 of 921600 px; in the cut      5 of 40000 px; outside the cut 0; in the box about (630, 379) 5 of 1681 px; the greatest difference  32 levels; they lie in x 627..631, y 378..378
+   seat  speak_t14: differ in the whole still      1 of 921600 px; in the cut      1 of 40000 px; outside the cut 0; in the box about (641, 375) 1 of 1681 px; the greatest difference  22 levels; they lie in x 639..639, y 374..374
+S3 (each pair differs in 1 px or more in its cut and in its box; none outside its cut; close pairs 10 to 800 px, seat pairs 1 to 60 px): pairs with 0 px in the cut: 0; with 0 px in the box: 0; with a px outside the cut: 0; the counts in the ranges: YES : HELD
+######## (2) THE SHEET
+   /dev/shm/join1/gt20_sheet.png | 776288 B | sha256 b7288b911f229bf704f350061c8a6be60f9c20a594fdef0ab66e89fef7b68130 | 1340 x 1940 px
+   the sheet: 5 bands; bands whose two cuts read the same px for px on the sheet as written: 1; the same-picture band is one of them: YES
+S2 (the sheet written; 5 bands; the same-picture band's two cuts the same px for px; 1340 px wide, 1740 or 1940 px high; 550,000 to 2,000,000 B): HELD
+S4 (the print holds no line of the lot): the key is written to /dev/shm/join1/gt20_sheet.KEY.txt (9 lines), which is never pushed; no band's number stands in this print beside a pair's name : HELD by the tool's text (every print line of this file is in sections (0), (1), (2))
+S5 (exit 0 in 0.4 to 8 s, peak under 400 MB, root's free MB after as before): 0.98 s, peak 167 MB, root 2167 to 2167 MB : HELD (the exit is the guard's line below)
+capped: exit 0
