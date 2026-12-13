@@ -1,0 +1,17 @@
+59a60,62
+>     // B7604 5: three things more, printed once after the last tick (lines "ZZR"); nothing is printed in the span for them.
+>     let topSeen: [number, number, number] | null = null;
+>     let wristSeen: THREE.Vector3 | null = null;
+77a81
+>           if (top && !topSeen && String(d.mvAction) === "ante") topSeen = [top.x, top.y, top.z];
+87a92
+>       if (world.tick === 28647) wristSeen = p.clone();
+88a94,101
+>     }
+>     {
+>       const r = (MAN === "Vince" ? rv : rd) as unknown as { homeWrist: readonly [number, number, number]; lateOf(clip: string, top: readonly [number, number, number] | null): { late: number; wayM: number; first: number; tail: number } | null };
+>       const home = new THREE.Vector3(...r.homeWrist);
+>       console.log(`ZZR homeWrist ${mm(home.x)} ${mm(home.y)} ${mm(home.z)}`);
+>       const l = r.lateOf("vince.action.push-a-bet.2", topSeen);
+>       console.log(`ZZR lateOf vince.action.push-a-bet.2 top ${topSeen ? topSeen.map(mm).join(" ") : "none"} | ${l ? `late ${l.late} wayM ${mm(l.wayM)} first ${l.first} tail ${l.tail}` : "no track"}`);
+>       console.log(`ZZR wrist 28647 ${wristSeen ? `${mm(wristSeen.x)} ${mm(wristSeen.y)} ${mm(wristSeen.z)} | to homeWrist ${mm(wristSeen.distanceTo(home))}` : "not seen"}`);
