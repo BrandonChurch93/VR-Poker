@@ -1,0 +1,31 @@
+DISK: / 1,873 MB free (MEASURED).
+ASKED (B7763 5): by sum, the fill of 34 with up to four on one count under the reading of 3 (i), beside today's rule and the lowest free place.
+FOUND: by sum, with the ends in the order sent: 0 pairs, no piece without a place. With the ends turned round (the last sent ends first): some pieces find none of 97 places and go by today's fall-back; the pairs are theirs.
+PAPER (agent/blender-table-trial-payhold0743): 7b2322fe25f90d59bc995e07d90e04c1b149fa69, kit/notes/b7763/sum10.py.txt and sum10.out.txt. No start, nothing typed.
+GUARD: nothing new differs. SLIP of mine below.
+
+ASSUMED, not the night: 34 stacks, seed 1987, 8 sends of 4 and one of 2; each send finds every earlier send lain; ends inside a send A (as sent) or B (turned round). The night's own sends: UNKNOWN.
+BY SUM, bound 125 mm as it is. Levels, mm | pairs at one level (as they come = after all lie) | on the felt | no place:
+today's rule: A 11, 66 mm | 32 | 1 | 0. B 12, 72 mm | 28 | 1 | 0.
+(i) first free: A 20, 120 mm | 0 | 1 | 0. B 19, 114 mm | 1 | 3 | 1.
+lowest free: A 15, 90 mm | 0 | 3 | 0. B 12, 72 mm | 1 | 3 | 1.
+Bound 145: today's A 11, 29 pairs; (i) A 17 levels, 0, B 15 levels, 4 pairs, 3 no place; lowest A 11, 0, B 13, 0, 0.
+Bound 165: today's A 11, 29 pairs; (i) A 19, 0, B 16, 3 pairs, 2 no place; lowest A 12, 0, B 9, 6 pairs, 4 no place.
+Four on one count with ends A gives the same rows as one on a count.
+Another road: pairs counted again by cut area, the same in all 27 rows.
+
+SLIP SAID: my mail of 11:40:00 AM gave today's rule "pairs 35, 32, 32". Those count a crossing at a level OR HIGHER. At one level alone: 32, 29, 29. Its "first free" rows (22, 25, 33 levels) were the form as typed on bad9bef0 (level or higher); under 3 (i)'s reading they are 20, 17, 19.
+NOT CAST: the night's sends; any other order of ends; a send that finds an earlier one on its way; the keys; his stack; 37 stacks.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Sixteen scratch trees; 13599457, bad9bef0, 7892833d, 944c0163, 1cf87805 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 7b2322fe, paper branch, by hand, 11:58:48 AM; the loop ended; next by 12:18 PM.
+5. No test of record changed, no build, no start since the three of 11:55 AM, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 7b2322fe, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:59:15 AM MT. B7766 received; next its 3 on paper, pushed before a line is typed.
+Nothing named, offered or laid. No bar MET.
