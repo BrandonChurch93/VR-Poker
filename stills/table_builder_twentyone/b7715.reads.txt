@@ -63,3 +63,10 @@ STOOD: Q1 (1987 mended: C1, C2, V2, H 390 of 390; 1,345 twice; 80;
 turn the lander still crosses on 37 of 37 and 80 of 80; no turn
 of no crossing for any). Q4's other clauses (seed 2: ONE 37,
 NEITHER 121; 1987: ONE 80). Q5 (0 on both nights).
+
+ROUND 4 NAMED at 9:55:05 AM MT, nothing of it made yet. No start.
+ For the tenth print (B7715 5), my ninth print
+ /home/user/probes/zz_potcast.print9.test.ts: l.150 to l.160,
+ l.186 to l.210, l.255 to l.292 and l.376 to l.395 (330 letters
+ a line); and /tmp/mk9.py, how the ninth was made of the eighth
+ (its line count and l.1 to its end, 200 letters).
