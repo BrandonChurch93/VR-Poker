@@ -6232,3 +6232,78 @@ A read on scratch: no bar MET, nothing named.
 NOT DONE: seeds 2 and 3; any night but this; a number for "call.0" from the steps (44 by this print; NOT TYPED, not run); (b) 2;
 the 14 test files; a test of record; a build; film. A stray branch of mine, agent/blender-table-trial-payheld0743-x at
 032a64c6, was made by a slip in a push (a copy of the paper branch; not deleted).
+
+## 45.98 B7540 7 and B7541: the lines, by file on 9bb19190 and from the print of 45.97 (zero starts, nothing typed)
+
+Written at 12:45:42 AM MT (clock read by the command that wrote this line). / free 1908 MB, memory available 7354 MB (MEASURED).
+
+Line numbers are of 9bb19190. Its onmove.ts, handsteps.ts, draw.ts, cards.ts and reach.ts are 796aa9b7's (9bb19190 changes
+money.ts alone, below l.222, so money.ts l.146 to l.172 are 796aa9b7's too). Each "by file" below is a read, shown by no start.
+
+### (i) Which line draws the held payment off pile 0 from count 48 while the world's place holds
+
+- DRAWN: draw.ts l.1960 asks `drawnOnMove`, l.1963 to l.1964 draw the stack at the reader's place in place of the world's
+  (`override ? override.p : t.p`). The reader's place is handsteps.ts `placeOnMove`: l.300, from the touch to the let go
+  "it rides at the hold" (`steps.holdAt(tick)` and how it sat in it); l.302 to l.308, after the let go it "goes" from the
+  hold to its landing place and is "landed". The touch and the let go are the giver's: reach.ts l.1066, l.1067
+  (`move.actionSince + (touchStep + late) * k`): 38912 and 38936 on the print. The hold first moves on count 48.
+- WORLD: money.ts l.167, `pathT0 = Math.max(tick, man.actionSince + letGo) + delay`, where `letGo` is l.162, the number
+  the probe wrote ("call.0" 56): 38948 and 3 a stack. Until then cards.ts l.199 (`pathAt`, before pathT0) gives the from place.
+- So there are two let goes for one payment: the giver's (count 68) draws it, my number (count 80) sends the world's.
+  MEASURED on the print: in the ride (44 to 68) drawn is off the world by at most 45.6, 42.7, 42.7, 40.4 mm (count 67);
+  on count 69: 61.4, 65.2, 62.2, 60.9; then to the most of 45.97.
+
+### (ii) Which line hides it on counts 25 to 43
+
+- onmove.ts l.184: `hidden: notOutYet(t) && at.part === "stands"`; draw.ts l.1961 (and l.1850) then skip it.
+- `notOutYet` (onmove.ts l.157) is true by `mvFromHand`, which handsteps.ts l.360 writes when a stack is stamped with
+  `where === "man"`: the 10th line of the trial sets `where` back to "man" before `toPot` stamps it.
+- "stands" is handsteps.ts l.299 (before the touch, 38912), once the stamp is the push's (38893 on the print). On counts 1
+  to 24 the stamp is the top up's action, `stepsOnMove` gives no steps (onmove.ts l.164 gives null) and it is drawn as the world.
+- Count 0: onmove.ts l.162 (the stamp has no action yet; hidden by the same `notOutYet`).
+
+### (iii) Which line moves hand_R by 55.2 mm on count 25 (reach.ts is the men's; read by me, not written)
+
+- reach.ts l.724: a stack's stamp is his action's when `d.mvSince === s.actionSince`. The print: on the line of 38892 the
+  four read "since 38868"; on the line of 38893 "since 38892" (handsteps.ts l.453, `restampFor`, called at money.ts l.166).
+- reach.ts l.761, l.762: with no stack on his move (38892) the push is drawn as one "come into from his top up" (`afterTopUp`,
+  l.870 on); with one (38893 on) by `onMove` and `lateOn`. The change of branch is between the two ticks.
+- The print: on 38892 to 38895 the clip's step is 0 on both prints; hand_R is 698.6 691.1 -209.7 on k on all four, and on
+  the new print 698.6 691.1 -209.7 on 38892 and 653.3 676.6 -181.6 from 38893. So the bone moves with no step of the clip.
+- The line that writes the bone's place from the way: NOT READ (reach.ts has 1,198 lines; read to l.762 and l.1056 to l.1068).
+- Why the stamp is a tick late, by the prints alone: the table's step reads his action a tick after it begins (the stamp of
+  38868 reads "since 38868 known 38868" on the line of 38869 in the same way).
+
+### (iv) Would one change keep drawn and world together?
+
+By file: NO one change that I can show keeps them together on every count. On a move with a hand's steps the drawn place
+is the reader's and the world's place is the path's, two ways by the files (handsteps.ts l.287 to l.295; onmove.ts l.168,
+l.169 look for the world done before the drawn lands). What three changes would do, none typed:
+- C1, the number: "call.0" 44 in the probe's one line (no line under src), or money.ts l.167 reading the steps' own let
+  go (one line under src). The world's place then leaves pile 0 on counts 70, 73, 76, 79 (RECKONED: pathT0 less 38868, and 2).
+  The ride stays apart as now (45.6 at most). After the let go the drawn lands in 9 to 17 counts (78, 82, 86, 78) and the
+  world's way is its own: how far apart: UNKNOWN; my one answer: over 100 mm.
+- C2, `where` left "table" by the trial (it needs road R1's set, two lines of money.ts): no `mvFromHand`, so not hidden on
+  counts 0 and 25 to 43. It does nothing for drawn against world.
+- C3, the reader gives null for a payment the trial held (a mark kept in money.ts and one line in onmove.ts: two lines, two
+  files): drawn IS the world's on every count, so 0 apart; then no hand's steps carry it, and it leaves pile 0 by the
+  world's count. On the print the hold is 6.9 to 11.5 mm from the drawn stack at the touch and 20.0 to 32.6 mm from the from
+  places on count 68.
+THE ONE START I would name (NAMED, NOT GRANTED, nothing typed): C1 by the number alone: 9bb19190 as it is, the probe's one
+line with "call.0" 44, the same print (seed 1987, Donnie, 38860 to 38980), ONE process. Seconds 55, low 48, high 66, bound
+82 (54.30, 54.63, 54.79 MEASURED with this probe). It would read: the count the world's place leaves; the most apart in the
+ride and after the let go; hand_R as now. It would not show them together; it would show by how much they are not.
+
+### B7541: does the limit change an answer here?
+
+No answer of (i) to (iv) rests on B7540 6. My distances are the print's own: drawn place against world's place, and the
+giver's hold against the drawn stack; no pad point is read by my print. His lines (draw.ts l.1960 to l.1965; onmove.ts
+l.157, l.184) are the same lines on my tree. One thing his limit bears on, by file only: on a tree without the hold the
+world sends a payment at once and the reader draws it standing until the touch, so there too drawn and world part, the
+world ahead; with the hold the world is behind. A number for the first: none of mine (my prints of a payment with steps
+on 0743e0b4: none kept with the drawn place).
+
+### Guard
+
+B7540 6 gives Donnie's four as leaving on counts 0, 5, 8, 11 (the men's, his night and counts). My paper has 2, 5, 8, 11 from
+38868 on c1b279ea (45.92). The lead says they are not lined up; my paper stands for my print.
