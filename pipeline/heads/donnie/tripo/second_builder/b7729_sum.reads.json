@@ -1,0 +1,301 @@
+{
+ "what": "B7729 5: X2 by sum; hue from kept stills and by sum; the copy not opened",
+ "chin paint by tier": {
+  "rough": [
+   0.7156,
+   0.3129,
+   0.2863
+  ],
+  "film": [
+   0.7128,
+   0.3106,
+   0.3093
+  ]
+ },
+ "mouth-tone by sum": {
+  "the page's grade": {
+   "rough upper": 0.9701,
+   "rough lower": 1.0192,
+   "film upper": 0.9985,
+   "film lower": 1.0506
+  },
+  "X1": {
+   "rough upper": 0.9451,
+   "rough lower": 0.9929,
+   "film upper": 0.9728,
+   "film lower": 1.0235
+  },
+  "X2": {
+   "rough upper": 0.965,
+   "rough lower": 1.0138,
+   "film upper": 0.9933,
+   "film lower": 1.045
+  }
+ },
+ "X2": [
+  1.728,
+  2.519,
+  2.316
+ ],
+ "X2's fraction of the way back in green and blue": 0.801,
+ "chin's picture lum, rough": {
+  "page": 232.5,
+  "X2": 233.8,
+  "X1": 238.7
+ },
+ "hue": {
+  "A, as the page stands (kept still)": {
+   "PATCH": {
+    "level": 0.1353,
+    "level over P3's": 0.382,
+    "red over green, over P3's": 2.062,
+    "blue over green, over P3's": 0.699,
+    "Lab": [
+     45.62,
+     27.86,
+     28.64
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     29.9,
+     -25.4,
+     15.8
+    ],
+    "picture lum, 8 bit": 101.0
+   },
+   "CHEEK": {
+    "level": 0.5597,
+    "level over P3's": 1.412,
+    "red over green, over P3's": 1.066,
+    "blue over green, over P3's": 0.921,
+    "Lab": [
+     79.22,
+     18.84,
+     24.09
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     9.2,
+     6.9,
+     6.2
+    ],
+    "picture lum, 8 bit": 192.4
+   },
+   "patch over cheek": 0.242,
+   "patch over cheek, picture lum": 0.525
+  },
+  "W, the reach alone (kept still)": {
+   "PATCH": {
+    "level": 0.2802,
+    "level over P3's": 0.792,
+    "red over green, over P3's": 1.442,
+    "blue over green, over P3's": 0.802,
+    "Lab": [
+     64.82,
+     24.76,
+     29.4
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     15.2,
+     -6.2,
+     13.8
+    ],
+    "picture lum, 8 bit": 150.2
+   },
+   "CHEEK": {
+    "level": 0.3956,
+    "level over P3's": 0.998,
+    "red over green, over P3's": 1.247,
+    "blue over green, over P3's": 0.82,
+    "Lab": [
+     73.26,
+     22.79,
+     28.41
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     12.0,
+     0.9,
+     11.9
+    ],
+    "picture lum, 8 bit": 175.8
+   },
+   "patch over cheek": 0.708,
+   "patch over cheek, picture lum": 0.854
+  },
+  "X1 (kept still)": {
+   "PATCH": {
+    "level": 0.2817,
+    "level over P3's": 0.796,
+    "red over green, over P3's": 1.25,
+    "blue over green, over P3's": 0.816,
+    "Lab": [
+     65.02,
+     19.95,
+     27.21
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     10.8,
+     -6.0,
+     9.0
+    ],
+    "picture lum, 8 bit": 151.9
+   },
+   "CHEEK": {
+    "level": 0.3982,
+    "level over P3's": 1.005,
+    "red over green, over P3's": 1.113,
+    "blue over green, over P3's": 0.838,
+    "Lab": [
+     73.59,
+     18.7,
+     26.33
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     8.2,
+     1.2,
+     8.1
+    ],
+    "picture lum, 8 bit": 177.6
+   },
+   "patch over cheek": 0.707,
+   "patch over cheek, picture lum": 0.855
+  },
+  "X1 BY SUM from W (the check)": {
+   "PATCH": {
+    "level": 0.2817,
+    "level over P3's": 0.796,
+    "red over green, over P3's": 1.248,
+    "blue over green, over P3's": 0.816,
+    "Lab": [
+     65.02,
+     19.89,
+     27.2
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     10.8,
+     -6.0,
+     8.9
+    ],
+    "picture lum, 8 bit": 151.9
+   },
+   "CHEEK": {
+    "level": 0.3971,
+    "level over P3's": 1.002,
+    "red over green, over P3's": 1.111,
+    "blue over green, over P3's": 0.838,
+    "Lab": [
+     73.52,
+     18.63,
+     26.29
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     8.1,
+     1.2,
+     8.1
+    ],
+    "picture lum, 8 bit": 177.4
+   },
+   "patch over cheek": 0.709,
+   "patch over cheek, picture lum": 0.856
+  },
+  "W BY SUM from W (the sum's own floor)": {
+   "PATCH": {
+    "level": 0.2802,
+    "level over P3's": 0.792,
+    "red over green, over P3's": 1.442,
+    "blue over green, over P3's": 0.802,
+    "Lab": [
+     64.82,
+     24.76,
+     29.4
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     15.2,
+     -6.2,
+     13.8
+    ],
+    "picture lum, 8 bit": 150.2
+   },
+   "CHEEK": {
+    "level": 0.3956,
+    "level over P3's": 0.998,
+    "red over green, over P3's": 1.247,
+    "blue over green, over P3's": 0.82,
+    "Lab": [
+     73.26,
+     22.79,
+     28.41
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     12.0,
+     0.9,
+     11.9
+    ],
+    "picture lum, 8 bit": 175.8
+   },
+   "patch over cheek": 0.708,
+   "patch over cheek, picture lum": 0.854
+  },
+  "X2 BY SUM from W": {
+   "PATCH": {
+    "level": 0.2712,
+    "level over P3's": 0.766,
+    "red over green, over P3's": 1.33,
+    "blue over green, over P3's": 0.804,
+    "Lab": [
+     64.06,
+     21.76,
+     28.06
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     12.8,
+     -6.9,
+     10.8
+    ],
+    "picture lum, 8 bit": 148.9
+   },
+   "CHEEK": {
+    "level": 0.3824,
+    "level over P3's": 0.965,
+    "red over green, over P3's": 1.173,
+    "blue over green, over P3's": 0.823,
+    "Lab": [
+     72.63,
+     20.37,
+     27.3
+    ],
+    "step to P3's: whole, lightness, colour alone": [
+     9.7,
+     0.3,
+     9.7
+    ],
+    "picture lum, 8 bit": 174.6
+   },
+   "patch over cheek": 0.709,
+   "patch over cheek, picture lum": 0.853
+  }
+ },
+ "red, 8 bit, on skin px where X1's red is 222 to 232": {
+  "px": 6028,
+  "X1's red, mean": 225.5,
+  "W's red: mean, least, most": [
+   231.1,
+   223.0,
+   239.0
+  ],
+  "X2's red by sum: mean, least, most": [
+   224.8,
+   218.0,
+   233.0
+  ],
+  "skin px with red 240 or more: A, W, X1": [
+   2407,
+   856,
+   84
+  ],
+  "skin px": 19720,
+  "most red on skin: A, W, X1": [
+   255.0,
+   251.0,
+   251.0
+  ]
+ }
+}
