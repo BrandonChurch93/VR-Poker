@@ -1,0 +1,46 @@
+diff --git a/src/scenes/table/money.ts b/src/scenes/table/money.ts
+index 199d4873b..b4255b568 100644
+--- a/src/scenes/table/money.ts
++++ b/src/scenes/table/money.ts
+@@ -11,7 +11,7 @@ import { valueAt } from "../../core/random";
+ import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
+ import { footprintOf, gapBetween } from "./landing";
+ import { kindOf, qLying } from "./kinds";
+-import { isLow, layAt, makeThing } from "./things";
++import { footprintHolds, isLow, layAt, makeThing } from "./things";
+ import { holdPointOf, startPath } from "./cards";
+ import { stampTop, type MoveBy } from "./handsteps";
+ import { hyp2 } from "./hyp";
+@@ -222,7 +222,23 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
+     const outline = footprintOf(g);
+     if (isPastTheLine([g.p[0], g.p[2]]) || outline.some((c) => isPastTheLine(c))) notTheHeaps.push(outline);
+   }
+-  if (notTheHeaps.length === 0 && lows.length === 0) return first;
++  // TRIAL FORM (scratch, B7737 4; not laid): the heap's stacks as they lie or will lie, each with its level;
++  // a place is free only where the piece's outline crosses no stack of the heap at its resting level or higher.
++  const heap: { g: Thing; o: Flat[]; lv: number }[] = [];
++  const levelAt = (x: number, z: number): number => 1 + heap.reduce((m, h) => (footprintHolds(h.g, x, z) ? Math.max(m, h.lv) : m), 0);
++  for (const g of things.list) {
++    if (!g || g === t || g.kind !== "stack" || g.heldBy !== null || moneySpotOf(g) !== "pot") continue;
++    const onWay = g.data.path === true;
++    if (!onWay && g.where !== "table") continue;
++    const at: Thing = onWay ? { ...g, p: [Number(g.data.toX), g.p[1], Number(g.data.toZ)], q: qLying(Number(g.data.toYaw) || 0) } : g;
++    if (!Number.isFinite(at.p[0]) || !Number.isFinite(at.p[2])) continue;
++    heap.push({ g: at, o: footprintOf(at), lv: onWay ? levelAt(at.p[0], at.p[2]) : Math.round((g.p[1] - TABLE.feltY) / STACK.size[1] + 0.5) });
++  }
++  const crossesAtItsLevel = (place: { at: Flat; yaw: number }, outline: Flat[]): boolean => {
++    const lv = levelAt(place.at[0], place.at[1]);
++    return heap.some((h) => h.lv >= lv && gapBetween(outline, h.o) <= 0);
++  };
++  if (notTheHeaps.length === 0 && lows.length === 0 && heap.length === 0) return first;
+   const outlineAt = (place: { at: Flat; yaw: number }): Flat[] => footprintOf({ ...t, p: [place.at[0], t.p[1], place.at[1]], q: qLying(place.yaw) });
+   const offTheCards = (outline: Flat[]): boolean => {
+     for (const other of lows) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+@@ -230,6 +246,7 @@ export const freePotPlace = (things: ThingsSlice, t: Thing, n: number): { at: Fl
+   };
+   const free = (place: { at: Flat; yaw: number }): boolean => {
+     const outline = outlineAt(place);
++    if (crossesAtItsLevel(place, outline)) return false;
+     for (const other of notTheHeaps) if (gapBetween(outline, other) < REST_CLEAR_M) return false;
+     return offTheCards(outline);
+   };
