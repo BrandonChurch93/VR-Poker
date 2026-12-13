@@ -1,0 +1,26 @@
+# The hold distances the probe prints (ZZH rows) and the greatest printed step while the five cards ride, the print of 45.62
+# (as it stood) beside the print on f4ea5788 (with the floor). Reads the two prints only.
+import re,sys
+A,B=sys.argv[1],sys.argv[2]
+# usage: hold.py <print as it stood> <print with the floor> [<cards,comma> <touch> <letgo> <window first> <window last>]
+CARDS=sys.argv[3].split(',') if len(sys.argv)>3 else ["card.7","card.21","card.37","card.47","card.48"]
+T0,T1,W0,W1=(int(x) for x in sys.argv[4:8]) if len(sys.argv)>3 else (5724,5752,5700,5800)
+def H(F):
+    d={}
+    for l in open(F):
+        m=re.match(r'ZZH (\S+) tick (\d+): .*?R hold ([\d.]+) mm, to his L hold ([\d.]+) mm',l)
+        if m: d[(m[1],int(m[2]))]=(float(m[3]),float(m[4]))
+    return d
+def P(F):
+    d={}
+    for l in open(F):
+        m=re.match(r'ZZP (\S+) tick (\d+): step ([\d.]+) mm',l)
+        if m: d[(m[1],int(m[2]))]=float(m[3])
+    return d
+ha,hb,pa,pb=H(A),H(B),P(A),P(B); C=CARDS; r=range(T0,T1+1)
+for c in C:
+    f=lambda h,i:(min(h[(c,t)][i] for t in r),max(h[(c,t)][i] for t in r))
+    rs=lambda p:max(p[(c,t)] for t in r if t>T0)
+    df=[t for t in range(W0,W1+1) if ha[(c,t)]!=hb[(c,t)]]
+    print(f"{c} riding {T0} to {T1}: to R hold as it stood {f(ha,0)[0]} to {f(ha,0)[1]}, with the floor {f(hb,0)[0]} to {f(hb,0)[1]} mm; to L hold {f(ha,1)[0]} to {f(ha,1)[1]}, with the floor {f(hb,1)[0]} to {f(hb,1)[1]} mm; greatest step riding {rs(pa)} -> {rs(pb)} mm; at the touch R {ha[(c,T0)][0]} -> {hb[(c,T0)][0]}, L {ha[(c,T0)][1]} -> {hb[(c,T0)][1]}; rows of the window whose hold distance differs {len(df)}, first {min(df)} last {max(df)}")
+for i,n in ((0,'R'),(1,'L')): print('least of all five, riding, to his',n,'hold:',min(ha[(c,t)][i] for c in C for t in r),'->',min(hb[(c,t)][i] for c in C for t in r))
