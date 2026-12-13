@@ -1,0 +1,153 @@
+{
+ "what": "B7536 4: reckoning from A, and the read where stills are given",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "unclipped in A": {
+  "PATCH": 2011,
+  "CHEEK": 1061
+ },
+ "RECKONED": {
+  "a, level per unit of m": {
+   "PATCH": 0.3505,
+   "CHEEK": 0.1806
+  },
+  "m 0.00": {
+   "PATCH": {
+    "clipped": 0,
+    "clipped of those unclipped in A": 0,
+    "left": 2011,
+    "H all": 3.6954,
+    "H unclipped": 3.6954,
+    "level before tone": 0.1353,
+    "H all times P3's": 2.0619
+   },
+   "CHEEK": {
+    "clipped": 374,
+    "clipped of those unclipped in A": 0,
+    "left": 1153,
+    "H all": 1.9404,
+    "H unclipped": 2.0555,
+    "level before tone": 0.5597,
+    "H all times P3's": 1.0659
+   },
+   "PATCH over CHEEK, all": 1.9045,
+   "PATCH over CHEEK, clipped left out": 1.7978
+  },
+  "m 2.00": {
+   "PATCH": {
+    "clipped": 1829,
+    "clipped of those unclipped in A": 1829,
+    "left": 182,
+    "H all": 1.6247,
+    "H unclipped": 1.5862,
+    "level before tone": 0.8149,
+    "H all times P3's": 0.9065
+   },
+   "CHEEK": {
+    "clipped": 1267,
+    "clipped of those unclipped in A": 801,
+    "left": 260,
+    "H all": 1.5692,
+    "H unclipped": 1.7141,
+    "level before tone": 0.8774,
+    "H all times P3's": 0.862
+   },
+   "PATCH over CHEEK, all": 1.0354,
+   "PATCH over CHEEK, clipped left out": 0.9254
+  },
+  "m 3.50": {
+   "PATCH": {
+    "clipped": 2011,
+    "clipped of those unclipped in A": 2011,
+    "left": 0,
+    "H all": 1.3641,
+    "H unclipped": null,
+    "level before tone": 1.2126,
+    "H all times P3's": 0.7611
+   },
+   "CHEEK": {
+    "clipped": 1527,
+    "clipped of those unclipped in A": 1061,
+    "left": 0,
+    "H all": 1.4267,
+    "H unclipped": null,
+    "level before tone": 1.0866,
+    "H all times P3's": 0.7837
+   },
+   "PATCH over CHEEK, all": 0.9561,
+   "PATCH over CHEEK, clipped left out": null
+  },
+  "m 0.80": {
+   "PATCH": {
+    "clipped": 0,
+    "clipped of those unclipped in A": 0,
+    "left": 2011,
+    "H all": 2.1953,
+    "H unclipped": 2.1953,
+    "level before tone": 0.4157,
+    "H all times P3's": 1.2249
+   },
+   "CHEEK": {
+    "clipped": 873,
+    "clipped of those unclipped in A": 407,
+    "left": 654,
+    "H all": 1.7548,
+    "H unclipped": 1.9006,
+    "level before tone": 0.693,
+    "H all times P3's": 0.9639
+   },
+   "PATCH over CHEEK, all": 1.251,
+   "PATCH over CHEEK, clipped left out": 1.1551
+  },
+  "m 1.20": {
+   "PATCH": {
+    "clipped": 246,
+    "clipped of those unclipped in A": 246,
+    "left": 1765,
+    "H all": 1.9234,
+    "H unclipped": 1.8951,
+    "level before tone": 0.5549,
+    "H all times P3's": 1.0732
+   },
+   "CHEEK": {
+    "clipped": 997,
+    "clipped of those unclipped in A": 531,
+    "left": 530,
+    "H all": 1.6821,
+    "H unclipped": 1.8352,
+    "level before tone": 0.7561,
+    "H all times P3's": 0.924
+   },
+   "PATCH over CHEEK, all": 1.1435,
+   "PATCH over CHEEK, clipped left out": 1.0326
+  }
+ },
+ "DRAWN": {
+  "A": {
+   "PATCH": {
+    "clipped": 0,
+    "clipped of those unclipped in A": 0,
+    "left": 2011,
+    "H all": 3.6954,
+    "H unclipped": 3.6954,
+    "level before tone": 0.1353,
+    "H all times P3's": 2.0619
+   },
+   "CHEEK": {
+    "clipped": 466,
+    "clipped of those unclipped in A": 0,
+    "left": 1061,
+    "H all": 1.9404,
+    "H unclipped": 2.0796,
+    "level before tone": 0.5597,
+    "H all times P3's": 1.0659
+   },
+   "PATCH over CHEEK, all": 1.9045,
+   "PATCH over CHEEK, clipped left out": 1.777,
+   "m": 0.0
+  }
+ },
+ "seconds": 1.3
+}
