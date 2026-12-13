@@ -6867,10 +6867,10 @@ THE LINE, as words (not typed): src/scenes/table/onmove.ts l.44: a thing whose d
 `aloneSteps`.
 WHERE THE STACK IS DRAWN ON COUNTS 2 TO 31, by file: on his pile, -397.6 743.0 28.4, 0.0 mm off the world.
 - Counts 2 to 25: "heldSince" is on the stack (money.ts l.138, from the payment's tick until the push is seen, l.166 to l.169).
-  `stepsOnMove` gives null; `onMoveOf` (onmove.ts l.165, l.166) gives null: drawn where the world has it, and the world has it
+  `stepsOnMove` gives null; `onMoveOf` (onmove.ts l.163, l.164) gives null: drawn where the world has it, and the world has it
   on his pile (the print of 45.108: one place on counts 0 to 86).
 - Counts 26 to 31: the ante's stamp; "stands" at the same place (as the print of 45.108 has it).
-- ONE THING I CANNOT RULE OUT BY FILE: onmove.ts l.83: with no steps, a tick NAMED by the men's namer later than the move's first
+- ONE THING I CANNOT RULE OUT BY FILE: onmove.ts l.103: with no steps, a tick NAMED by the men's namer later than the move's first
   still makes it go alone. The namer (src/scenes/men/reach.ts l.1100 to l.1119, read only) answers only when his slice holds late
   steps for the action the stamp names; for his top up: NOT READ to the end. I hold 8 in 10 that it names none.
 THE WRIST'S LARGEST STEP: STAYS 72.7 mm, over the 60, by file. The line changes the drawing alone: `stepsOnMove` is read
@@ -6888,7 +6888,7 @@ THE ONE START THAT WOULD READ IT (not granted; ruled on this paper):
 - tsc is not in it (a second process, 4.52 s on c3d3f898, if wanted).
 FORECAST, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt, each part with what makes it fall:
  1. The 435 ZZW lines (the world, his action, hand_R) the same, line for line. FALLS at one line that differs.
- 2. ZZD on counts 2 to 25: "as-the-world", -397.6 743.0 28.4, off-world 0.0. FALLS at "goes" or "landed" there (then l.83 and the namer).
+ 2. ZZD on counts 2 to 25: "as-the-world", -397.6 743.0 28.4, off-world 0.0. FALLS at "goes" or "landed" there (then l.103 and the namer).
  3. ZZD differs from that print on counts 2 to 26 only (25 lines: 2 to 25, and the step on 26); the other 143 the same.
  4. ZZH on counts 2 to 25: "steps none" (24 lines differ); the other 144 the same.
  5. "hidden true" and "alone true" on 0 lines.
@@ -6896,3 +6896,5 @@ FORECAST, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt, each part with what m
  7. Drawn most off the world: 0.0 on counts 0 to 36; 99.0 in the ride (count 85); 180.7 after the let go (count 95).
 
 NOT DONE: any start; C3; T1's line; the one line above; the 14 test files; a test of record; a build; film. The hold stays FOUND, NOT MENDED.
+
+Mended once after the push of 11fa434e (two line numbers I had not checked by grep): onmove.ts l.163, l.164 where I wrote l.165, l.166; onmove.ts l.103 where I wrote l.83 (twice). Nothing else changed.
