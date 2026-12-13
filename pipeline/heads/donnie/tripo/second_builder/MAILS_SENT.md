@@ -2333,3 +2333,19 @@ MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 10:34 AM MT Dec 13, high priority, delivered; the words above,
 149 by wc -w; no attachment.
+
+## Mail on B7735, words committed before sending, 10:50 AM MT Dec 13
+(148 words by wc -w)
+
+B7735, 10:50 AM MT, root 2056 MB. MISSES: my runner ended the ONE start at
+its second launch: rough's 40 s bound fell under the tool's 30 s rule. Two
+launches, one still, 124 s, no retry; six stills owed; F41 FELL. Sheet
+attached, film at rest only: page (kept), reach alone (kept), X2 (drawn),
+copy's cell from my kept sheet; read unspent. X2 MEASURED: cheek level
+0.972, red 1.172, patch over cheek 0.705; F33, F38, F40 STOOD there,
+unjudged elsewhere. Page's 1.066: read through 466 clipped px. Reach buys
+patch over cheek 0.242 to 0.708; costs red 1.066 to 1.247. One number: no
+kept still; by sum the grade's red at 1.401 holds 1.066, mouth-tone
+unmoved, cheek level 0.884. Guard: at the laugh X1's red (1.277) is under
+the page's (1.324). Papers e0cbec89e, 934bdea8f; item 2a9883467. No bar
+MET. By pgrep nothing runs. I stop until ruled.
