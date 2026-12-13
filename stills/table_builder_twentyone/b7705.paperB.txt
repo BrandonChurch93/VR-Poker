@@ -1,0 +1,127 @@
+B7705, PAPER B OF THE TABLE'S SECOND BUILDER, written 9:49:30 AM MT, Dec
+13: 4 (iv) and (6). Paper A (5fd0f6c0) has 4 (i) to (iii) and the
+1987 night. NOT CAST by the first table. Headset: UNKNOWN. Nothing
+MET, nothing chosen, nothing offered, nothing typed in any tree.
+FOUND, NOT MENDED. No picture is pushed (B7290 (4)).
+
+MY MISSES
+ 1. MY MARK: I wrote in the reads file and in my mail of 9:46 AM
+    that each line points at its stack "from outside". It does not:
+    the line begins 14 px from the stack's middle (42 px at three
+    times) and a stack is wider than that in the picture, so the
+    near part of each line lies ON the stack it marks. STATED from
+    my own look at the two marked pictures of the pot. By the
+    mark's rule each line runs away from the other stack's middle,
+    so nothing is drawn between the two middles (RECKONED). The
+    plain copies hold no mark. MY DEFAULT: the marked copies stay
+    as made; made again only by your word (python, no draw).
+ 2. Paper A's miss 5 of my mail (a small check not named first)
+    stands as said.
+GUARD: nothing in B7705 found to differ from my papers.
+
+4 (iv) BY FILE AT 07307998 (git show, lines named first in round 3;
+searches by git grep -n -o -w over src, tests, scripts, KEY names
+left out):
+ The tally is named in three files alone: src/scenes/table/
+ things.ts, src/scenes/table/letgo.ts, tests/table.letgo.test.ts.
+ UNDER src NO LINE READS the tally's holds or turns:
+  things.ts l.396 adds to holds, l.407 adds to turns (both inside
+  footprintHolds), l.430 is the tally's own line. The other lines
+  of things.ts that name the tally (l.527, 528, 541, 542, 560, 561,
+  581, 583, 586, 608, 630, 631, 1496, 1497) add to walks, things,
+  edgeWalks, edgeThings or sameAsks.
+  letgo.ts l.472 to l.477 and l.485 to l.491 read walks, things,
+  edgeWalks, edgeThings, sameAsks, sameLooks; l.49 the import;
+  l.118 a comment.
+ UNDER tests ONE FILE READS THEM: tests/table.letgo.test.ts
+  l.372 copies the whole tally before a let-go; l.375 takes holds
+  and turns from it after (the difference); l.682 and l.683 set
+  two sums; l.686 and l.687 add them over the let-goes; l.688 and
+  l.690 print them; l.691 and l.692 are the two expects: outlines
+  asked over 2,000, and the turn worked out under half of the
+  outlines asked (line numbers by awk NR on git show, made again
+  while this paper was written; that small read was not named
+  first: a miss). l.766, 782, 783, 833, 845, 847 read things and
+  edgeThings, not the two.
+ UNDER scripts: no line names the tally.
+ SO: my probe's own calls of footprintHolds add to the two counts
+ in the probe's process alone; no line of the game reads them.
+
+(6) THE ONE START OF MY KEPT STILL TOOL, MEASURED by
+bash /tmp/b7705still.sh (pushed as b7705still.sh.txt, sha256
+aa087c15...3b18; my b7417 runner with 16 lines changed and 1
+added; the two probes unchanged: zz_donnietake.test.ts sha256
+282b5db8...0145, still-strip-pot.mjs sha256 ff7cfcaa...0f6d, both
+printed by the runner). Forecasts pushed first (55b9785f).
+ Seed 2, night.first, 07307998 detached, from the seat (the head at
+ the seat's eye, turned to the felt's middle), rough, 2720 by 1530.
+ Ticks 13,340 and 13,600: the pair of tick 13,334, stack.You.8 (the
+ lander) and stack.Donnie.8 (the lying one).
+ 9:46:48 to 9:47:44 AM MT. Two processes, one after the other. The
+ takes: EXIT 0, 8 s by the wall, available at the least 6,722 MB.
+ The page of 2: EXIT 0, 46 s by the wall (drawn in 25.26 s and
+ 12.59 s), available at the least 5,593 MB. 56 s for all; bound 214
+ s. Before: available column 7,172 MB, / 7,832 MB, running 0, 0
+ changes, zz 0. After: 7,177 MB, / 7,819 MB; home 7a5b884d, 0
+ changes, zz 0, running 0. No retry.
+ FORECASTS: S1 STOOD (both EXIT 0; 56 s). S2 STOOD (two takes, two
+ pictures of 2720 by 1530). S3 STOOD: on both ticks stack.You.8 has
+ take p (-70.42, 785.00, -23.44) mm and stack.Donnie.8 (-61.44,
+ 785.00, 27.60) mm, each drawn at its take's place. S4 STOOD: on
+ tick 13,340 the highest of the 16 stacks within 130 mm of the
+ middle is 785.00 mm. S5 STOOD (5,593 MB). S6 STOOD: the box is x
+ 1193 to 1526, y 599 to 861 px, not moved in.
+ NOT FORECAST, READ: the take calls the pot "where table, spot
+ pot"; 16 such stacks on tick 13,340 and 18 on 13,600; on 13,600
+ one of them is higher than the pair (791.00 mm). 60 stacks in each
+ take, each with a row of the mesh.
+ IN THE PICTURE (the page's own print): the lander's middle falls
+ at (1283.8, 710.1) px and the lying one's at (1290.4, 733.9) px on
+ both ticks: 24.7 px apart at drawn size, 74 px at three times.
+ The pot's box is 333 by 262 px of the 2720 by 1530.
+ THE CUT (python3 /tmp/b7705cut.py, no draw; pushed as
+ b7705cut.py.txt, sha256 8ca69fda...5294; its print
+ b7705.cut.raw.txt): the box is the bounds of where the pot's
+ stacks fall on the two ticks and 90 px on every side, the same on
+ both ticks; three times is each pixel made 3 by 3, none made up.
+ THE MARK: two straight lines with a small square at the far end,
+ magenta the lander, cyan the lying one. NO WORD AND NO NUMBER IS
+ DRAWN IN A PICTURE.
+
+THE PICTURES, all in /home/user/stills/b7705/ (sha256 by the page
+and by the cut's own sha256 of each file written):
+ PLAIN, the whole table at drawn size, 2720 by 1530:
+  strip.t13340.s2.07307998.rough.png
+   f3011927e219bb81191c224d8b6f40930f0430354e6bffd5970d8a9b8d12b09d
+  strip.t13600.s2.07307998.rough.png
+   d6e15c5f6f391b002abe8b5bec254402a706966054564ee4508bfadd86651b18
+ PLAIN, the pot at three times, 999 by 786:
+  pot3.t13340.s2.07307998.rough.plain.png
+   0e51ebf218b2895375b08901c43aaa626468e5799012c91e4a19e5cd59658b54
+  pot3.t13600.s2.07307998.rough.plain.png
+   dba762e48c458fa400e94ff1666a898474c40c858b6ca7b9d2be0b1300d659e0
+ MARKED, the pot at three times, 999 by 786:
+  pot3.t13340.s2.07307998.rough.marked.png
+   7f3e192a894b0c325646e1e82daf63611821fda1759f3ae4ab5edfa2a2fd8e73
+  pot3.t13600.s2.07307998.rough.marked.png
+   e31f01c52d18f2d880d9810c41ee0d5e1f1896ba6a0e5fd4f2559c8b2d87bf82
+ MARKED, the whole table, 2720 by 1530:
+  whole.t13340.s2.07307998.rough.marked.png
+   47f9a80fdd136b4742942016ab1c13c75de0bf8369576b0b0c3387c2b73bdd5f
+  whole.t13600.s2.07307998.rough.marked.png
+   ec88c7bccfb7630440337bf462cc3e3c131254de0c9188cd1c9f378fe8fa6697
+ THE TAKES: first.t13340.07307998.take.json sha256 99d9fc21...78b7;
+  first.t13600.07307998.take.json sha256 a2bb2272...5f44.
+ THE PRINTS (pushed): b7705.takes.07307998.raw.txt sha256
+  f2025918...7313; b7705.page.07307998.raw.txt sha256
+  27912e87...3ac4; b7705.cut.raw.txt; b7705.still.run.txt.
+ STATED from my own look at the two marked pictures of the pot (the
+ only two I opened): the near end of each line falls on a stack at
+ the left of the heap, one line on each of two stacks. No word here
+ on how the two show.
+
+UNKNOWN: whether another of the 18 pairs shows more from the seat
+(the one read that tells: its draw; none is granted); a tick in
+seconds; the game as joined in a headset; any other seed. The takes
+are of the night stepped by the probe with the head set by hand,
+not of a played game. N, C and OLD stay scratch.

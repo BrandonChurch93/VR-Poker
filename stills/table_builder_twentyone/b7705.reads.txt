@@ -235,3 +235,13 @@ ROUND 8 NAMED at 9:48:13 AM MT, nothing of it made yet. No start.
     size copy in /tmp (not kept): only whether the two lines
     point at two stacks. STATED from my own look, no word on how
     it shows.
+
+ROUND 8 MADE by 9:48:19 AM MT, and the look at the two marked
+pictures of the pot after it. S2, S3, S4 and S6 STOOD. The take
+calls the pot: where table, spot pot. All in paper B. One fault
+of my mark found by the look and said there.
+While paper B was written one small read was made and not named
+first: the numbers of the lines of tests/table.letgo.test.ts
+l.676 to l.696 that hold the two words (awk NR on git show at
+07307998). A miss; said in paper B. B7715 came at 9:49 AM MT;
+its work is named in b7715.reads.txt.

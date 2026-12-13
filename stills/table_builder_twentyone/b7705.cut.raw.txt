@@ -1,0 +1,19 @@
+TICK 13340: stack rows 60; within 130 mm of the middle 16; what the take calls them: [('table', 'pot')]
+  stack.You.8: drawn at (-70.42, 785.00, -23.44) mm; take p (-70.42, 785.00, -23.44) mm; where table spot pot; px (1283.8, 710.1)
+  stack.Donnie.8: drawn at (-61.44, 785.00, 27.60) mm; take p (-61.44, 785.00, 27.60) mm; where table spot pot; px (1290.4, 733.9)
+  the highest take p of the 16: 785.00 mm; stacks of them higher than 785.00 mm: 0
+TICK 13600: stack rows 60; within 130 mm of the middle 18; what the take calls them: [('table', 'pot')]
+  stack.You.8: drawn at (-70.42, 785.00, -23.44) mm; take p (-70.42, 785.00, -23.44) mm; where table spot pot; px (1283.8, 710.1)
+  stack.Donnie.8: drawn at (-61.44, 785.00, 27.60) mm; take p (-61.44, 785.00, 27.60) mm; where table spot pot; px (1290.4, 733.9)
+  the highest take p of the 18: 791.00 mm; stacks of them higher than 785.00 mm: 1
+THE BOX (px, the same on both ticks): x 1193..1526, y 599..861: 333 by 262; at three times 999 by 786
+TICK 13340: the two middles in the picture 24.7 px apart
+WROTE /home/user/stills/b7705/pot3.t13340.s2.07307998.rough.plain.png 999x786 sha256 0e51ebf218b2895375b08901c43aaa626468e5799012c91e4a19e5cd59658b54
+WROTE /home/user/stills/b7705/pot3.t13340.s2.07307998.rough.marked.png 999x786 sha256 7f3e192a894b0c325646e1e82daf63611821fda1759f3ae4ab5edfa2a2fd8e73
+WROTE /home/user/stills/b7705/whole.t13340.s2.07307998.rough.marked.png 2720x1530 sha256 47f9a80fdd136b4742942016ab1c13c75de0bf8369576b0b0c3387c2b73bdd5f
+PLAIN WHOLE /home/user/stills/b7705/strip.t13340.s2.07307998.rough.png 2720x1530 sha256 f3011927e219bb81191c224d8b6f40930f0430354e6bffd5970d8a9b8d12b09d
+TICK 13600: the two middles in the picture 24.7 px apart
+WROTE /home/user/stills/b7705/pot3.t13600.s2.07307998.rough.plain.png 999x786 sha256 dba762e48c458fa400e94ff1666a898474c40c858b6ca7b9d2be0b1300d659e0
+WROTE /home/user/stills/b7705/pot3.t13600.s2.07307998.rough.marked.png 999x786 sha256 e31f01c52d18f2d880d9810c41ee0d5e1f1896ba6a0e5fd4f2559c8b2d87bf82
+WROTE /home/user/stills/b7705/whole.t13600.s2.07307998.rough.marked.png 2720x1530 sha256 ec88c7bccfb7630440337bf462cc3e3c131254de0c9188cd1c9f378fe8fa6697
+PLAIN WHOLE /home/user/stills/b7705/strip.t13600.s2.07307998.rough.png 2720x1530 sha256 d6e15c5f6f391b002abe8b5bec254402a706966054564ee4508bfadd86651b18
