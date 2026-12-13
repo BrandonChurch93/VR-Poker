@@ -1,0 +1,6 @@
+rough: px that differ between the two kinds: in the whole still 198; in the seat cut 198; in the close cut 198; their box x 497..581, y 518..547
+film: px that differ between the two kinds: in the whole still 162; in the seat cut 162; in the close cut 162; their box x 497..579, y 529..549
+px of the cell that differ between the two kinds, a view: {'rough close': 3168, 'rough seat': 198, 'film close': 2592, 'film seat': 162}
+the sheet: /dev/shm/mi/b7251/vince_laugh_sheet_20.png, 1842 x 3076 px, 1624397 B, sha256 a112c481facde3838adc0e5339c6bf4bbb54bf8375d8f449de34a265284bb488
+the key: /dev/shm/mi/b7251/key_b7251.txt, 8 lines; not printed
+exit 0
