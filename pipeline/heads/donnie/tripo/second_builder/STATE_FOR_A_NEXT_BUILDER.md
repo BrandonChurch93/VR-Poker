@@ -7623,3 +7623,11 @@ film's); the named-tick part of the tool is not trialled; px changed
 outside his head is NOT COUNTABLE for XR, XL, XRL (no kept still as
 the page stands on rough or at the laugh); PATCH and CHEEK at the
 laugh and on rough are the REST's px of film.
+
+## B7704 5: road 1's unknowns, measured, 9:33 AM MT Dec 13 (B7704; item 335)
+
+The words are in B6356 item 335. The ONE start of B7704 4 is
+SPENT: four launches, each ended at 0, 264 s, no retry. Paper
+B7704_5_ROAD_1S_OWN_UNKNOWNS_MEASURED.md at aa2e62b0c. Nothing
+chosen; no file changed under src, config, tests or the heads of
+record; the copy NOT opened. No bar MET.

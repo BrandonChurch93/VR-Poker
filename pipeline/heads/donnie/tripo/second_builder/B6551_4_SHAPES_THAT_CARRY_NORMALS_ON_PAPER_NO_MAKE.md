@@ -18903,3 +18903,63 @@ b7696_sheet.A_X1_S1_S2_S3.jpg, sha256 28bf5bde....
 Nothing is chosen, offered, laid, landed or placed. The copy
 was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7704 5: road 1's unknowns, written 9:33 AM MT Dec 13: item 335
+Item 335 (B7704 4 to 6): ROAD 1'S OWN UNKNOWNS, MEASURED: ONE
+START, FOUR LAUNCHES, NO RETRY. Paper
+B7704_5_ROAD_1S_OWN_UNKNOWNS_MEASURED.md (aa2e62b0c; first
+pushed d8f0ccbb4, one line number mended after); the laugh's
+tick, bounds, F6 to F9, tool and start script 2c8ab4b40; the
+pattern print e2ee0e106; measure and sheet tool 2788b8a80.
+night.later, seed 3, the seat; measuring texts on the served
+copy alone; no file changed.
+MISSES, first: F7 and F8 FELL: at the laugh P/C reads 1.001
+(film) and 0.995 (rough) on the REST's px, which by the sheet
+no longer lie on the same skin (his head tips back): P/C at
+the laugh is NOT MEASURED. No kept still of the page as it
+stands on rough or at the laugh: beside those three launches
+UNKNOWN, and three of the sheet's eight cells are NOT DRAWN.
+On rough the sets are film's rest px on another mesh. My
+bounds took rough's time as film's (21.5 and 21.3 s, not 123
+s). The tool's named-tick part was not trialled before the
+start. The tests were read by grep and by line, not every
+file.
+MEASURED (levels before tone; PATCH, CHEEK, P/C): (i) rough
+rest X1 0.3024, 0.3994, 0.757; (ii) film laugh X1 0.3197,
+0.3194, 1.001; (iii) rough laugh X1 0.3242, 0.3257, 0.995;
+(iv) film rest, the reach 5.0 ALONE with the grade as it
+stands 0.2802, 0.3956, 0.708; kept: X1 film rest 0.2817,
+0.3982, 0.707; as it stands film rest 0.1353, 0.5597, 0.242;
+the copy 0.3539, 0.3963, 0.893. Clipped in the sets 0 in all
+four; skin clipped elsewhere 35, 22, 168, 0. (iv) moved 0 px
+outside his head's box. F6 STOOD, F7 FELL, F8 FELL, F9 STOOD;
+memory's least 2,174 MB, STOOD. The laugh: tick 3671, line
+F1.34, action laugh, by both pages. 264 s in all.
+RECKONED: rough at rest takes the reach as film does with the
+top's shadow off. The reach ALONE carries X1's levels (0.0015
+and 0.0026 apart); R1's grade moves hue only (patch 49.9 to
+53.8, the copy's 53.8; cheek 51.3 to 54.6, the copy's 49.8).
+BY FILE, read only: tests/scene.donnie.mouth-tone.test.ts
+29-31, 45-48 reads the grade from the tree (line 158 moves its
+input; margin UNKNOWN);
+tests/world.donnie.forehead-r240.browser.test.ts 219-221 DRAWS
+him and asks cheek over forehead 0.65 or more (the reach
+lowers the cheek; margin UNKNOWN; the row most at risk);
+tests/world.skin.grade.test.ts 114-127 pins TYPED numbers and
+draws nothing (cannot fail; goes stale). X1 as two lines for
+the lead to carry, not typed: src/world/lights.ts 158 grade
+[1.92, 2.48, 2.28] to [1.728, 2.678, 2.462]; 890
+donnie_clay_face 0.05 to 5.0.
+B7704 6: the copy's side view limits P/C by its LIGHT, not
+much by its view: a direction, not a bar. The sheet by lot for
+blind readers is a PLAN ONLY: it needs the page as it stands
+at three cells (three launches), a tool for the lot, and leave
+to show the copy's cell.
+SHEET: eight cells and the copy's, named in the picture;
+whole, git-ignored:
+deliver/b7704/b7704_sheet.rest_laugh.film_rough.X1_P3.jpg,
+sha256 d6f3fa22...; pushed with no px of P3:
+b7704_sheet.rest_laugh.film_rough.X1.jpg, sha256 4c86684f....
+Nothing is chosen, offered, laid, landed or placed. The copy
+was not opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
