@@ -6511,3 +6511,68 @@ tree clean, nothing untracked. Alone, pgrep first; / 1,640 MB or more and memory
 FORECAST: exit 0, 0 lines of print. Seconds 6, low 4, high 10, bound 12.5 (25 percent over the high; 5, 5.64 and 6 s
 MEASURED on older trial trees). Tree clean after. WHICH PRINT WOULD MAKE IT FALL: any line of an error; an exit not 0;
 seconds outside 4 to 10. On which counts the four are drawn and where they lie: no print is started, so none is forecast.
+
+## 45.104 B7554 6, 7 and 5, and B7558: tsc on c3d3f898 against the forecast of 45.103 (e608ee3e); T1 and the stamp by file
+
+Written at 1:16:34 AM MT (clock read by the command that wrote this line). / free 1905 MB, memory available 7349 MB (MEASURED).
+
+THE START (MEASURED): pgrep 0; one read: / free 1,905 MB, memory 7,371 MB. ONE process, `timeout 12.5 npx tsc --noEmit` on
+c3d3f898c1349a176f88651d7aa6dd4604c1ee09, tree clean. START 1:15:32 AM, END 1:15:36 AM, exit 0, 0 lines, 4.52 s (forecast 6,
+low 4, high 10). / free 1,921 MB after, memory 7,370 MB; tree clean after. NO FALL. The print on the second play: NOT STARTED
+(45.103: the probe's line has no let go for his call's variant there, and the tick is not in my papers). No bar MET.
+
+MY SLIPS in 45.102 and the mail of 1:07 AM: (1) the loop that lays the four is money.ts l.237 to l.240 on 9bb19190 (l.241 is
+the 10th line) and l.238 to l.241 on c3d3f898; I wrote l.237 to l.241 and l.238 to l.242. (2) I gave index.ts l.113 as the
+line that pays the call. l.113 is the keys' match; a move's call is paid at l.108. Which of the two paid on 38868: NOT READ.
+
+### B7554 5 (i): his lines of money.ts on my trees, and T1
+
+His money.ts l.149 to l.158 is `pushToPot` as on 0743e0b4 (the same ten lines there: l.152 `bringStacks` with no `by`, so
+no stamp; l.155 `toPot` for each). On 9bb19190 and on c3d3f898 `pushToPot` is l.216 to l.252: l.219 the same `bringStacks`;
+l.242 to l.249 the sending (l.244 `toPot`, which stamps: cards.ts l.115, handsteps.ts l.347; l.247 `holdStack`).
+T1 as he words it, "a held payment that left from his pile would put a stack on the push's own move":
+- For a payment taken from a top up's stacks that still wait, it IS typed on my trial trees and MEASURED on the two prints:
+  laid on pile 0 (the loop above), held (l.247), and the stamp written anew as the push's on the tick the push is seen begun
+  (money.ts l.166, `restampFor`, handsteps.ts l.448 to l.456: l.450 `mvFirst`, l.453 `mvSince`). The print of 38893 on:
+  "first 38892 since 38892 known 38892 by call", his hand goes in (wrist to top 133.8 mm at the touch, 38912), and the
+  drawn stack is 6.9 to 11.5 mm from his hold at the touch. So the reach takes a stack on the push's move on my trees.
+- For a payment whose stacks l.219 brings (he pulls out more, no top up): they are laid by the same loop (they pass its
+  filter) but NOT held: l.243 asks for a top up's stack. To hold them too: money.ts alone, ONE line changed (l.243 on
+  c3d3f898, `waits` true for a laid one also). NOT TYPED. Not run.
+- Either way the hold works only at a seat with numbers in `TOPUP_TRIAL` (money.ts l.135: empty in src; my probe's one line
+  gives Donnie's). With no numbers the stack goes on today's clock at once (l.156 to l.160). A line of src with numbers: not
+  typed, not asked.
+- No line of reach.ts or of another file of the men's is needed for it, by my reading. src/scenes/men and src/game: 0 lines
+  differ between 0743e0b4 and c3d3f898 (git diff --stat, MEASURED).
+
+### (ii) With it, would the four show all at once, and would hand_R's step on 25 stay?
+
+RECKONED: both stay. The four of 38868 are a top up's stacks; the one line does not reach them. A payment it would newly
+hold would be laid by the same loop on one tick (all at once), and its stamp written anew by l.166, so the reach would find
+a stack one tick into his push by the same lines; how large that step would be: UNKNOWN.
+
+### (iii) The one tick, and the wrist
+
+- src/game/game.ts l.1202 to l.1218, `pay`: "A man who cannot cover it tops up first": l.1204 `while (seat.stacks < stacks)`,
+  l.1208 emits the top up, inside the payment itself. Its callers emit the payment after it (l.451 an ante, l.460 the keys'
+  match, l.618 a move). So every top up of a man is on the tick of a payment of his (read, not run).
+- The wrist, 301.5 mm: the table lays the stacks on the event's tick (index.ts l.348 shows the tick's events) and his "top up"
+  begins on that tick (src/scenes/sal/puppet/respond.ts l.55; the print: "top up.0 since 38868", step 0, hand_R where it was
+  on 38860). No line of the table's waits for a hand before it lays. The reach's own line for that tick: NOT READ.
+
+### B7558: the stamp, on my trees (handsteps.ts is the same file on 796aa9b7, 9bb19190 and c3d3f898)
+
+- handsteps.ts l.406 to l.439 is `stampMen`; l.432 to l.437 read as he says, with one more word: l.432 waits (at most
+  `waitTicks`) only if his action began before `first - 1`; else l.433 to l.437 write at once (l.435 `mvSince`). On 38868 it
+  is written at once as the top up (the print of 38869: "since 38868 known 38868 by top up"). The same numbers as his.
+- reach.ts on my trees is 0743e0b4's: l.501, l.708 to l.734, l.718, l.724, l.729, l.730 are the lines he names; his 1054,
+  1055, 1059 are my 1026, 1027, 1031.
+- His (b), "the push from count 24 finds another since, onMove answers null": so on a tree without money.ts l.166. On mine
+  l.166 writes the push's own start, and the print has the stacks on his move from 38893. Whether `pushAfterTopUp` is
+  drawn on 38892: NOT READ.
+- Which line of the table's sets the push's first count: handsteps.ts l.351 (`stampMove`, `mvFirst` = the tick of the
+  payment's event), and for a payment the trial held l.450 (`restampFor`, the tick the push is seen begun).
+- `waitTicks`: index.ts l.359, `clock.tickHz / clock.puppetStepHz` = 60 / 15 = 4 (config/showcase.json l.640, l.642).
+- His (d): on 38868 all four of the top up's stacks are the payment's; none lands on the pile after. Not judged.
+
+NOT DONE: the print on the second play; seeds 2 and 3; C3; T1's line; the 14 test files; a test of record; a build; film.
