@@ -1,0 +1,103 @@
+B7248 (1): RESULT of the one start, the trial (a9) on four nights
+The table's second builder, 5:07 PM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me from the prints of this start and of
+my earlier starts, by the commands named. NOT CAST by the first
+table. Headset: UNKNOWN against every number.
+
+MISSES AND GUARD
+ m1. The forecast first said 59 way files for seed 3 (f8); the
+     print of (a8) has 63. Mended and pushed again (9428dfac ->
+     1ba309ff) before the start; nothing ran between.
+ m2. (a9) was not type-checked before the start or after: tsc
+     not run, UNKNOWN whether it passes. No test of record run.
+ g1. "ONE start" for four nights: made as ONE start of a four-
+     night form of the probe (zz_tipnot4.test.ts.txt, sha256
+     8a30b117...), not four starts of the one-night form.
+ g2. Base named: (a8) 72216020. The trial: (a9)
+     584b454a73505ce9bbb6c71b6056e48c2c1e4ed2, branch
+     twentyone/scratch-a9-b7248-on-a8 (draw.ts alone, 15 in, 1
+     out). Scratch.
+
+THE START (one, no second, no retry)
+ bash /tmp/b7248.sh a9   START 5:01:11 PM, END 5:05:37 PM
+ COMMAND ZZ_SEEDS=2,3,5,1987 ZZ_MEN=Donnie
+  ZZ_OUT=/home/user/prints/b7248.1.tipnot ZZ_TAG=584b454a
+  NO_COLOR=1 npx vitest run --project unit
+  tests/zz_tipnot4.test.ts
+ Print: b7248.1.tipnot.4nights.584b454a.raw.txt
+ Gates read by me: before, 5:01:06 PM, 7,170 MB on the available
+ column, 9,020 MB free on /; after, 5:05:52 PM, 7,166 MB on the
+ available column, 8,998 MB free on /.
+
+THE FORECAST, LINE BY LINE (seeds 2 | 3 | 5 | 1987): none fell
+ f1 HELD. EXIT 0; Tests 4 passed (4).
+ f2 HELD. 266 s by the wall (forecast 240 to 340; bound 425).
+    A night: 46.0 | 65.5 | 63.8 | 85.6 s.
+ f3 HELD. Least on the available column 6,238 MB (5,900 to
+    6,750).
+ f4 HELD. Free on / 9,008 -> 8,985 MB by the print: 23 less.
+ f5 HELD. Crossings, a kept card's rim through a given-up card
+    or the other way: 2 | 2 | 2 | 4, on 1 | 1 | 1 | 2 ticks,
+    deepest 0.642 | 0.652 | 0.661 | 0.650 mm. The same crossings
+    (tick, rim of, through) as (a8): on (a9) alone 0, on (a8)
+    alone 0, each night.
+    (the top: 245 | 452 | 388 | 514 on 38 | 75 | 66 | 89 ticks,
+    deepest 30.622 | 28.502 | 30.461 | 30.103 mm.)
+ f6 HELD. Largest whole turn of a given-up card in one step:
+    25.824 | 25.936 | 25.824 | 25.824, each on S+4 (the fold).
+    Over 26: 0 of 6,068 lines; over 30: 0. From S+5 on the most
+    is 18.544 | 17.590 | 18.544 | 17.072 (forecast: 18.6 at the
+    most). ((a8): 29.181 | 28.676 | 29.181 | 28.676; the top:
+    18.544 | not read | 18.544 | 17.072.)
+ f7 HELD. Two given-up cards through each other: 0 | 0 | 0 | 2,
+    deepest 0.478 mm on seed 1987, the same as (a8). (top: 25 |
+    39 | 45 | 30.)
+ f8 HELD. Way files 45 | 63 | 67 | 79; lines of kinds T, N, C,
+    A, Q 15,295 | 21,453 | 22,808 | 26,924, differing from
+    (a8)'s one-night prints: 0. Joints and palm through a card
+    of his fan on its way 1789/303 | 2495/421 | 2632/437 |
+    3084/515 on (a8), (a9) and the top alike.
+ f9 HELD. G lines up to S+4 (S-1 to S+4): 154 | 216 | 208 |
+    268, differing from (a8)'s: 0.
+
+FOUND, NOT FORECAST (written as found; no bar on either)
+ u1. The most whole turn of a given-up card by step after S,
+     four nights together, 163 cards:
+       step   S+4    S+5    S+6    S+7   S+11   S+13   S+17
+       (a8) 25.936 22.679 25.334 24.406 29.181 10.692  8.846
+       (a9) 25.936  2.551  4.437 12.051 14.128 17.072 18.544
+     On (a9) no card turns more than 2.551 on S+5 or 4.437 on
+     S+6: between the fold and the spin the card all but stands
+     for two steps. I did not forecast those two steps' size.
+     From S+19 on the two rows are the same.
+ u2. A joint or the palm of his through a card he has given up
+     (the tool's line "a part through a card NOT HIS"):
+       the top 252 | 378 | 380 | 482
+       (a8)    246 | 294 | 351 | 439
+       (a9)    243 | 294 | 351 | 439
+     The same pairs and depths on (a8) and (a9): no | yes | no |
+     no. Not forecast, not asked; I have not read which pairs.
+
+COMMANDS (in /home/user/prints; tools on this branch)
+ python3 b7072.6.table.py.txt <(a8) stem> <(a9) stem> "(a8)"
+  "(a9)"      -> b7248.2.table.seed<N>.txt
+ python3 b7072.6.table.py.txt <top stem> <(a9) stem> "the top"
+  "(a9)"      -> b7248.2.table.top.seed<N>.txt
+ python3 b7161.1.given.py.txt <(a9) stem>
+              -> b7248.3.given.seed<N>.txt
+ f8, f9, u1: b7248.4.compare.py.txt -> b7248.4.compare.out.txt
+ Stems: (a9) b7248.1.tipnot.seed<N>.584b454a; (a8)
+ b7175.4.tipnot.seed2|3.72216020, b7204.5.tipnot.seed5|1987
+ .72216020; top b7226.1.tipnot.seed2.0743e0b4,
+ b7066.1.tipnot.seed3.0743e0b4, b7204.5.tipnot.seed5|1987
+ .0743e0b4.
+
+NOT DONE: no picture of (a9) drawn; no type check; no test of
+record; the kept cards' place off the top not re-read by
+b7161.3.offline (kinds C, A, Q are (a8)'s line for line, f8).
+
+(a8) 72216020 and (a9) 584b454a stay scratch: not offered, not
+joined, nothing laid. Nothing is called MET. No test, record,
+pin or limit is touched. The slowing inside the fold is not
+made. Sheet b7226.2 waits, sent to no reader; the key at
+0be1528a is unread by me.

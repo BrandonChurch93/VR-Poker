@@ -1,0 +1,52 @@
+# b7248.4: (a9) beside (a8), line for line. Run in /home/user/prints:
+#   python3 b7248.4.compare.py.txt
+# f8: lines of kinds T, N, C, A, Q the same; f9: G lines of S+0..S+4
+# the same; u1: the most whole turn of a given-up card by step after S.
+import glob, re, os
+A8 = {"2": "b7175.4.tipnot.seed2.72216020",
+      "3": "b7175.4.tipnot.seed3.72216020",
+      "5": "b7204.5.tipnot.seed5.72216020",
+      "1987": "b7204.5.tipnot.seed1987.72216020"}
+GT = re.compile(r"ZZP G (\d+) (\S+) .* turn (\S+) degrees")
+steps = {"(a8)": {}, "(a9)": {}}
+for seed, stem in A8.items():
+    new = "b7248.1.tipnot.seed%s.584b454a" % seed
+    files = sorted(glob.glob(new + ".donnie.*.out.txt"))
+    kn = kd = gn = gd = missing = 0
+    fold = []; after = []
+    for f in files:
+        g = f.replace(new, stem)
+        if not os.path.exists(g):
+            missing += 1; continue
+        S = int(re.search(r"\.S(\d+)\.out", f)[1])
+        def part(path, name):
+            k = []; gf = {}
+            for l in open(path).read().split("\n"):
+                if re.match(r"ZZP [TNCAQ] ", l): k.append(l)
+                m = GT.match(l)
+                if m:
+                    d = int(m[1]) - S
+                    if d <= 4: gf[(m[1], m[2])] = l
+                    c = steps[name].setdefault(d, [0, 0.0])
+                    c[0] += 1; c[1] = max(c[1], float(m[3]))
+                    if name == "(a9)":
+                        (fold if d <= 4 else after).append(
+                            (float(m[3]), int(m[1]), m[2], d))
+            return k, gf
+        ka, ga = part(f, "(a9)"); kb, gb = part(g, "(a8)")
+        kn += max(len(ka), len(kb))
+        kd += sum(1 for x, y in zip(ka, kb) if x != y) + abs(len(ka) - len(kb))
+        gn += len(gb)
+        gd += sum(1 for k in gb if ga.get(k) != gb[k])
+        gd += sum(1 for k in ga if k not in gb)
+    print("seed", seed, "way files", len(files), "not in (a8)", missing,
+          "| T N C A Q lines", kn, "differ", kd,
+          "| G lines S+0..S+4", gn, "differ", gd)
+    print("   fold most", max(fold), "| S+5 on most", max(after),
+          "| over 26 from S+5 on:", sum(1 for x in after if x[0] > 26),
+          "| over 18.6:", sum(1 for x in after if x[0] > 18.6))
+for name in steps:
+    by = steps[name]
+    print(name, "G lines", sum(c[0] for c in by.values()))
+    print("  step: lines, most:", " ".join(
+        "S+%d:%d,%.3f" % (d, by[d][0], by[d][1]) for d in sorted(by)))
