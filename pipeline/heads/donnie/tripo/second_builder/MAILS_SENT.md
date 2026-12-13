@@ -1535,3 +1535,16 @@ LEAST CHANGE: if TEXTURE, a scratch film head, one make, one start; 3,142 to und
 Guard: 76ae4be2 is the still; the tree 0743e0b4. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 SENT 5:48 PM MT Dec 12, high priority, delivered; nothing attached.
+
+## Mail on B7274, words committed before sending, 5:56 PM MT Dec 12 (148 words by wc -w)
+
+B7274 answered, items 279, 280. Clock 5:56 PM MT; root free 2207 MB. No start, no make.
+MISSES FIRST. Added after the read, under no rule: the forehead's texel in the same shade is deep red at no k, so the cheek's redder texel is needed too. Which cheek: NOT TIED. My factor forecast fell: 1.12.
+CLASS: SHADE AND CURVE, both cheeks.
+Texels, MEASURED, db9ba1f1's picture b0983c35: cheek's red over green 1.335, 1.282 times the forehead's; approved copy 1.128, 1.112.
+Still efd0c78c, MODEL: patch over forehead 0.558, 0.353, 0.350.
+Cheek lit as forehead, MODEL: at k 1 G 125.3; best k 0.515, within 7 levels.
+feltStrength 0.14: src/world/lights.ts line 160.
+(4) 07307998 holds the same film head: blob 402b8286, 7,731,296 B.
+Guard: my read stands on efd0c78c, not 76ae4be2. Why: by a MODEL only. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
