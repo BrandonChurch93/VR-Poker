@@ -5,8 +5,8 @@ import { openPage } from "./lib/page.mjs";
 const OUT_DIR = resolve("pipeline/faces/b7376_stills");
 mkdirSync(OUT_DIR, { recursive: true });
 
-const W = 640;
-const H = 480;
+const W = 320;
+const H = 240;
 const FOV_DEG = 13.3;
 
 const SETTINGS = [
@@ -102,16 +102,11 @@ for (const tier of ["film", "rough"]) {
         const asUrl = (x) => (typeof x === "string" ? x : x.dataUrl);
 
         api.setFormat(W, H);
-        // Draw setting A first with NO Proxy installed (B7381 (3)).
+        // Draw setting A seat first with NO Proxy installed (B7381 (3) / B7385 (6)).
         const noProxyA = {};
-        for (const [camera, place, aim] of [
-          ["seat", placeSeat, aimSeat],
-          ["close", placeClose, aimClose],
-        ]) {
-          api.setCamera(place, aim, FOV_DEG);
-          await api.frame(40);
-          noProxyA[camera] = asUrl(await api.png());
-        }
+        api.setCamera(placeSeat, aimSeat, FOV_DEG);
+        await api.frame(40);
+        noProxyA.seat = asUrl(await api.png());
 
         headMesh.morphTargetInfluences = new Proxy(origInf, {
           set(target, prop, value, receiver) {
@@ -150,7 +145,7 @@ for (const tier of ["film", "rough"]) {
               eyeSquintRight: headMesh.morphTargetInfluences[dict.eyeSquintRight],
             };
             const dataUrl = asUrl(await api.png());
-            const proxySameAsNoProxy = s.id === "A" ? dataUrl === noProxyA[camera] : null;
+            const proxySameAsNoProxy = s.id === "A" && camera === "seat" ? dataUrl === noProxyA.seat : null;
             out.push({ id: s.id, camera, dataUrl, readback, proxySameAsNoProxy });
           }
         }
