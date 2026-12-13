@@ -2238,3 +2238,20 @@ Root 2078 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop
 until ruled.
 
 SENT by 9:18 AM MT Dec 13, high priority, delivered; the words above, 134 by wc -w; ONE attachment: the whole sheet (git-ignored).
+
+## Mail on B7704, words committed before sending, 9:33 AM MT Dec 13 (130 words by wc -w)
+
+B7704 answered, 9:33 AM MT, Dec 13. MISSES FIRST: F7, F8 FELL: at the laugh
+his head tips, the rest's px slip; P/C there NOT MEASURED. As it stands on
+rough and at the laugh: no kept still, UNKNOWN; three cells NOT DRAWN. ONE
+start, four launches, 264 s, no retry. PATCH, CHEEK, P/C: (i) 0.3024,
+0.3994, 0.757; (ii) 0.3197, 0.3194, 1.001; (iii) 0.3242, 0.3257, 0.995;
+(iv) 0.2802, 0.3956, 0.708. F6, F9 STOOD. The reach ALONE carries X1's
+levels; the grade moves hue only. Clipped in sets 0. Tests: forehead-r240
+browser 219-221 draws his cheek, margin UNKNOWN; mouth-tone reads the
+grade. X1: lights.ts 158, 890. Paper aa2e62b0c; item 6ed90fbb1. Sheet
+attached:
+/home/user/workspace/VR-Poker/deliver/b7704/b7704_sheet.rest_laugh.film_roug
+h.X1_P3.jpg sha256
+d6f3fa224d4a36beb77a156c114dd0c4774a1f84ddaa3d2e2d841def8862c61a. Root 2073
+MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
