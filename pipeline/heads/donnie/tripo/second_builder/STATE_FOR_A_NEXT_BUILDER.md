@@ -6513,3 +6513,22 @@ reckoned px (a small shortfall per px, not a class missed); px
 unclipped in both read a drawn level over the reckoned (median over
 1.00) on the CHEEK and under it (under 1.00) on the PATCH. Each line
 is said HELD or FELL by name.
+
+## B7619 5 (iv): the first read as it came, and a second read's rule, 4:17 AM MT Dec 13, before it runs
+
+First read (b7619_one_read.reads.json): CHEEK floor rule: drawn 828,
+reckoned 803, both 799, drawn only 29, reckoned only 4; green rule:
+760, both 756, drawn only 72 (20 of them clipped in A itself), 4. All
+drawn-only px are of the class near; their median reckoned greatest
+channel is 253. Px unclipped in both: median drawn level over
+reckoned 0.998 (near), 0.9825 (far). PATCH: drawn 0.1604, reckoned
+0.2195; median drawn over reckoned 0.9748 (near, 121 px), 0.7352 (far,
+469), 0.7085 (dark, 1,421). Forecast: drawn-only outnumber: HELD;
+within 10 counts: HELD by the median 253; CHEEK median over 1.00:
+FELL (0.998; 0.9825); PATCH under 1.00: HELD.
+Second read, b7619b.driver.py (parsed once), same stills less L20:
+the CHEEK's reckoned count at 0.20 and 0.15 with the edge at 254, 253
+and 252, and with A's own clipped px kept. RULE: a moved edge is used
+for 0.15 only if at 0.20 it reads within 10 of the drawn 828; else it
+is said and not used. The span rule of the reads' line stands; any
+count so won is a RECKONING.

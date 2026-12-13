@@ -1,0 +1,125 @@
+{
+ "what": "B7619 5 (iv): reckoned at 0.20 beside drawn L20, px by px",
+ "sets": {
+  "PATCH floor": {
+   "px": 2011,
+   "drawn clipped": 0,
+   "reckoned clipped": 0,
+   "both": 0,
+   "drawn only": 0,
+   "reckoned only": 0,
+   "class of all px": {
+    "near": 121,
+    "far": 469,
+    "dark": 1421
+   },
+   "class of drawn-only px": {
+    "near": 0,
+    "far": 0,
+    "dark": 0
+   },
+   "drawn-only px clipped in A": 0,
+   "drawn-only px: median of A's greatest channel": null,
+   "drawn-only px: median of reckoned greatest channel": null,
+   "px unclipped in both: median drawn level over reckoned level, by class": {
+    "near": 0.9748,
+    "far": 0.7352,
+    "dark": 0.7085
+   },
+   "px unclipped in both: mean drawn level, mean reckoned level": [
+    0.1604,
+    0.2195
+   ]
+  },
+  "PATCH green": {
+   "px": 2011,
+   "drawn clipped": 0,
+   "reckoned clipped": 0,
+   "both": 0,
+   "drawn only": 0,
+   "reckoned only": 0,
+   "class of all px": {
+    "near": 121,
+    "far": 469,
+    "dark": 1421
+   },
+   "class of drawn-only px": {
+    "near": 0,
+    "far": 0,
+    "dark": 0
+   },
+   "drawn-only px clipped in A": 0,
+   "drawn-only px: median of A's greatest channel": null,
+   "drawn-only px: median of reckoned greatest channel": null,
+   "px unclipped in both: median drawn level over reckoned level, by class": {
+    "near": 0.9748,
+    "far": 0.7352,
+    "dark": 0.7085
+   },
+   "px unclipped in both: mean drawn level, mean reckoned level": [
+    0.1604,
+    0.2195
+   ]
+  },
+  "CHEEK floor": {
+   "px": 1527,
+   "drawn clipped": 828,
+   "reckoned clipped": 803,
+   "both": 799,
+   "drawn only": 29,
+   "reckoned only": 4,
+   "class of all px": {
+    "near": 1320,
+    "far": 207,
+    "dark": 0
+   },
+   "class of drawn-only px": {
+    "near": 29,
+    "far": 0,
+    "dark": 0
+   },
+   "drawn-only px clipped in A": 0,
+   "drawn-only px: median of A's greatest channel": 248.0,
+   "drawn-only px: median of reckoned greatest channel": 253.0,
+   "px unclipped in both: median drawn level over reckoned level, by class": {
+    "near": 0.998,
+    "far": 0.9825,
+    "dark": null
+   },
+   "px unclipped in both: mean drawn level, mean reckoned level": [
+    0.506,
+    0.5165
+   ]
+  },
+  "CHEEK green": {
+   "px": 1527,
+   "drawn clipped": 828,
+   "reckoned clipped": 760,
+   "both": 756,
+   "drawn only": 72,
+   "reckoned only": 4,
+   "class of all px": {
+    "near": 1320,
+    "far": 207,
+    "dark": 0
+   },
+   "class of drawn-only px": {
+    "near": 72,
+    "far": 0,
+    "dark": 0
+   },
+   "drawn-only px clipped in A": 20,
+   "drawn-only px: median of A's greatest channel": 249.0,
+   "drawn-only px: median of reckoned greatest channel": 253.0,
+   "px unclipped in both: median drawn level over reckoned level, by class": {
+    "near": 0.998,
+    "far": 0.9825,
+    "dark": null
+   },
+   "px unclipped in both: mean drawn level, mean reckoned level": [
+    0.506,
+    0.5165
+   ]
+  }
+ }
+}
