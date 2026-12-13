@@ -8270,6 +8270,109 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   MB (run B's, today).
   Nothing mended, named, offered or laid.
 - Tally: 816 cells, 185 not held, 5 not judged.
+290. Added 7:08 PM MT Dec 12: B7349 4 and 6: what stands before an offer; the lights.
+  MISSES first; by paper and by file, no start; a MODEL.
+  Item 290 (B7349 4 and 6): by paper and by file; no start.
+  MISSES, first:
+  M1. One listing ran long again (a record's log printed).
+  M2. (6) is a MODEL by hand from written numbers: no draw.
+  NOT READ: the lamp's level and the bulb's swing at tick
+  190; whether a flare burns then; how the skin's code uses
+  the grade (taken as a plain multiply); the top light's
+  shadow on that cheek.
+  M3. GUARD on B7349 3: taken; I counted no targets.
+  
+  (4) WHAT STANDS BETWEEN THE PAIR fca90539 (ecafd11e) WITH
+  0ede6f9a AND AN OFFER. STATED from NOT_MET_ONE_PAGE.md
+  (written 5:54 AM Dec 10 on this same pair; numbers copied,
+  none read anew), worst first by its own counts:
+  1. ROUGH BROWS: 3,913 of his points over 3 mm.
+  2. FILM BROWS: 709 of his points over 3 mm.
+  3. ROUGH EARS: 339 and 320 (659), greatest 3.83 mm.
+  4. ROUGH HAIRLINE: 29 points, greatest 3.44 mm.
+  5. FILM EARS: 12 and 8 points, greatest 3.41 mm.
+  6. The four rough lids rows.
+  7. Row 1, the upper lip's height in the laugh: 0.874,
+  0.857, 0.831 against 0.9.
+  8 to 12, no count of points on that page, so last: the
+  saw-teeth of row 4; the step m507 and the dip q1; found
+  things not mended (the hard step, triangles of area 0);
+  the older rows (362 rows, 172 red); the rim at the mouth's
+  ends (B6056).
+  Tally today: 816 cells, 185 not held, 5 not judged.
+  ALSO BETWEEN IT AND AN OFFER, not rows: the pair holds NO
+  MOUTH (the fits on it are the second mouth's: 2da45963,
+  c2ba657f, 1b847a62); I hold no seat still of it; how it
+  differs from 54b92e77, target by target, is NOT READ; and
+  B6402 (2) stands: nothing is built on Donnie's head.
+  WHAT I WOULD DO FIRST, by file, no start, no browser:
+  fca90539 against 54b92e77, target by target and point by
+  point (how many of the 67 differ, the greatest mm, where),
+  and which of rows 1 to 7 read the same on both. That says
+  whether the later head is anywhere WORSE than the one the
+  fits stand on; if not, the rows above are no bar to
+  offering it in the older one's place. Then the seat start.
+  
+  (6) WHICH LIGHTS REACH THAT CHEEK AND JAW ON FILM. By
+  file: /tmp/w/j3 (0743e0b4e) src/world/lights.ts lines 904
+  to 1092, config/look.json, src/scenes/room/layout.ts.
+  MODEL point: the cheek's side at 0.835, 1.221, 0.077
+  (item 288's place and mean; the fitted turn, under 4
+  degrees, not applied); his left is the room's +z.
+  THE LIGHTS THE FILE MAKES: lamp (spot, shadow); lamp-wide
+  (strength 0, not added); man-top and man-fill, one pair a
+  man; neon (point); flare (point); fill and lamp-bounce
+  (sky-and-ground lights); the felt's term in the skin.
+  REACH BY THE MODEL:
+  - man-top-donnie: YES. 3.6 degrees off its axis (cone
+    16, full inside 10.4), 1.29 m, from above (y 0.997 of
+    the way to it): grazing on a side that faces +z.
+  - man-fill-donnie: AT THE CONE'S EDGE. 14.6 degrees off
+    axis, cone 14.0: outside by 0.6 at the mean point,
+    less than the model's error. UNKNOWN; from his front.
+  - fill (sky #6a5a4a, ground #120c08, live 1.5): YES,
+    every normal, no shadow.
+  - lamp-bounce (sky #ffe6c2, ground black): YES, every
+    normal that is not straight down, no shadow.
+  - lamp: NO at rest: 65.1 degrees off axis, cone 38.
+  - the other men's four spots: NO: 45.9 to 157.4 degrees.
+  - neon: NO: 2.75 m off, behind his right; reach 1.65 m
+    with the lamp full.
+  - flare: 0 unless a flare burns: NOT READ.
+  WHY THE FILL IS MY FIRST SUSPECT (MODEL): to read R - G
+  >= 60 under G 100 a px needs linear red over green of
+  2.78 or more (3.27 at G 80). The cheek side's texel with
+  the grade under a lamp-coloured light (1.264) gives 2.51;
+  under the fill's sky (1.410) 2.80; under the fill's
+  ground (1.645) 3.26. So by the model only the fill, and
+  most on normals that lean down (the jaw), passes the
+  line. It fits what run B MEASURED: the felt's greener
+  light at 0 RAISED the count 2,144 to 3,494.
+  FORECAST FOR ONE FILM START, NOT GRANTED: the three-run
+  tool, 4 runs, each with ONE text replaced once in the
+  page's answer for /src/world/lights.ts (as run B; no
+  file line changed on any tree): the scale of man-top-
+  donnie 0 (line 1073); of man-fill-donnie 0 (line 1075);
+  fill.intensity 0 (line 1091); bounce.intensity 0 (line
+  1092). Still A (76ae4be2) is held and is not run again.
+  About 480 s (360.2 s was three). Root: under 20 MB (the
+  stills go to /dev/shm). Memory: least about 2,300 MB
+  (2,431, 2,341, 2,321 today, falling run by run); not
+  started under 3,300 MB available; stopped under 1,600.
+  A fifth and sixth run (lamp, neon) would test the NO's:
+  120 s each.
+  WHAT I EXPECT EACH RUN TO READ in the first box (A:
+  2,144), a FORECAST from the model alone:
+  - fill at 0: FALLS MOST, under 700.
+  - man-top-donnie at 0: RISES, over 2,144 (the less red
+    light leaves; the px darken).
+  - lamp-bounce at 0: RISES, over 2,144.
+  - man-fill-donnie at 0: within 300 of 2,144.
+  If the fill at 0 does not fall under 1,400, my model
+  FALLS, and I say so.
+  No file of the lights' is changed. Nothing mended, named,
+  offered or laid.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
