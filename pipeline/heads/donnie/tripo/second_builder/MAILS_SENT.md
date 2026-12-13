@@ -2296,3 +2296,19 @@ chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 10:04 AM MT Dec 13, high priority, delivered; the words above,
 147 by wc -w; no attachment.
+
+## Mail on B7724, words committed before sending, 10:20 AM MT Dec 13
+(149 words by wc -w)
+
+B7724 answered, 10:20 AM MT, Dec 13. 5 (iv): l.158's grade is Donnie's
+alone; l.890 lights no one else; one test reads l.158,
+scene.donnie.mouth-tone; none reads l.890 (forehead test draws it). MISSES:
+forecast a hand sum, one assumed paint; I added --project unit; hue under a
+lesser grade NOT reckoned. Guard: ruling's 07307998; my tree 0743e0b4e; the
+test's files same. ONE start, 6 s, exit 0, no retry. As it stands, then X1:
+rough upper 0.970, 0.945; rough lower 1.019, 0.993; film upper 0.999,
+0.973; film lower 1.051, 1.023; all PASS as it stands. F22 to F27 STOOD;
+F19's band crossed 0.96. The grade (l.158) alone moves it. By sum 0.96
+holds at green 2.546 for 2.678, no room; patch over cheek film rest within
+0.001, else UNKNOWN. Papers 75dfe9b9a, 4662137e0; item fbf3870a6. Root 2062
+MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
