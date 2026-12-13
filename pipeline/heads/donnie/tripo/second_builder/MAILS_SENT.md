@@ -2174,3 +2174,9 @@ SENT by 6:55 AM MT Dec 13, high priority, delivered; the words above, 149 by wc 
 ## Mail on B7673, words committed before sending, 7:09 AM MT Dec 13 (149 words by wc -w)
 
 B7673, 7:09 AM MT. MISSES FIRST. By the three-channel step R2 is nearer the copy than R1 (patch 10.7 against 13.3), against your eye and mine; by hue R2 is yellowest (58.6 degrees; copy 53.8), R1 nearest. Blue is short in every cell (0.78 to 0.84 of the copy's); R1, R2 lifted green and blue alike. No setting reckoned reaches 0.89: top off, the patch is 0.547 of the cheek. Guard: the copy's boxes overlap; without it its ratio is 0.919. My skin-grade row claim was wrong: that row draws nothing. FORECAST: reach 5.0, top whole, dims his skin alone (lights.ts 1511): cheek 0.99, patch over cheek 0.72, 0 px outside changed; flatter; sheen whole. Start named, not granted: X1 that with R1's grade; X2 with blue lifted. Paper ef7d67041; item e92b17aa6. Root free 2090 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT (the mail above) by 7:10 AM MT Dec 13, high priority, delivered; no attachment.
+
+## A mend of that mail, words committed before sending, 7:10 AM MT Dec 13 (65 words by wc -w)
+
+B7673, 7:10 AM MT, a mend of my own mail's word, nothing new. I wrote "by hue ... R1 nearest". That holds on the PATCH alone (R1 53.2 degrees; copy 53.8). On the CHEEK V1 is nearest by hue (51.1; copy 49.8), R1 54.5, R2 58.9. The paper ef7d67041 has it right. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
