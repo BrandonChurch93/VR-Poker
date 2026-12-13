@@ -153,3 +153,17 @@ ROUND 5 NAMED at 7:55:45 AM MT, nothing of it made yet. No start.
 ROUND 5 MADE by 7:55:49 AM MT: the table of 54 lines made, none
 over 80 letters (the longest 79); 10 of its lines looked at. No
 further read; no start.
+
+ROUND 6 NAMED at 7:57:16 AM MT, nothing of it made yet. No start.
+ The paper 46a09e62 says "the tie's covers the riser's on every
+ row" and "the lander's covers the lying riser's middle (22 of
+ 22)". I wrote both from the script's words and did not count
+ them. To check them before the mail:
+ a. /tmp/b7693.py, l.1 to its end (my script, pushed as
+    b7693.py.txt): which of its columns says the tie's outline
+    covers the riser's middle, and how it is reckoned.
+ b. b7693.read.raw.txt l.1 to l.3 and its last line; and a count
+    by awk of its columns 23 to 30 over the 27 rows.
+ FORECAST G1: the script has such a column or the tie is found by
+ that very test; the count is 27 of 27. If G1 falls it is written
+ beside the paper before the mail.
