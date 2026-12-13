@@ -5605,3 +5605,87 @@ No file of src/scenes/table reads a head's file (grep: 0). One file of the table
 (../men/holds). The trial reads numbers only (`TOPUP_TRIAL`, empty). My paper does not differ from (3): where the late steps are
 needed the ask would go to src/scenes/men/latestep.ts (it reads `ManState` and tables, no three.js, by its own head: READ l.1 to
 l.12); money.ts would then import from ../men, which no file of the world's step of the table does today. No line typed.
+
+## 45.88 B7459 (6), by file and from kept prints: Donnie's plan, Vince's as far as it stands, today's count (zero starts, no line typed)
+
+Written at 10:56:55 PM MT (clock read by the command that wrote this line). / free 1913 MB, memory available 7360 MB (MEASURED).
+The men's counts are as B7447 2 and B7459 3 carry them: STATED. Counts are from the top up's first count.
+
+### A MISS OF MINE FIRST: 45.87 (4)(c) said the held payment "is not drawn" on counts 0 to 23. By file that is NOT SO
+
+- draw.ts l.1957 to l.1961 passes over a thing only when it is "away" or the reader says `hidden`; a thing that is "man" is drawn
+  where it is. The reader says hidden only while the part is "stands" (onmove.ts l.184).
+- With the trial's lines (796aa9b7) the held payment's stamp is written with his top up within 4 ticks, as today. From then the
+  reader does not say "stands": his giver answers nothing for a top up (STATED), so the stack is drawn going alone to the pot from
+  the tick the action was written and lies there "landed", or (the action written on the stamp's own first tick) is drawn where the
+  world has it: in the air at the place it was made. Both are in my kept prints of today's lines, below.
+- So on counts 1 or 2 to 23 the trial's lines would draw the payment in the pot, or standing in the air, while the world holds it
+  with the man; on the push seen begun the new stamp makes it "stands" and hidden to the touch. That is a fault of the trial's
+  lines as they stand, by file; no start has shown it and the row does not read the drawing.
+- What would hold "not drawn": `stampMen` passing over a thing that is held (one line), so its stamp stays unwritten and the
+  reader says "stands", hidden, at a seat with a giver (onmove.ts l.160 to l.162). NOT TYPED: no line under src is granted. His
+  reach gives an unwritten stamp of a push's kind to the action he does on that action's first tick (reach.ts l.724): his to say
+  what his top up does with it.
+- tests/table.twonights.test.ts (the bar "no stack stands drawn in the air", 0) would not count the second case: it passes over
+  a stack the reader gives null for (l.97, `!drawn`).
+
+### (c) How many counts the pot's worth holds a stack not drawn TODAY (MEASURED earlier, read now from two kept prints; no start)
+
+| kept print (0743e0b4) | the case | hidden | then drawn |
+|---|---|---|---|
+| kit/notes/b6759/j.0743e0b4.s1987.Donnie.txt | Donnie, seed 1987, tick 38868: a top up and a call of 4 stacks; top up since 38868, call.0 since 38892 | each of the 4 on 1 tick (38868) | from 38869 where the world has it |
+| kit/notes/b6759/n.0743e0b4.s3.Vince.txt | Vince, seed 3, tick 28623: a top up and an ante of 1; top up since 28624, ante.1 since 28648 | 2 ticks (28623, 28624) | goes alone 28625 to 28644, landed from 28645 |
+
+- So TODAY 1 count (Donnie's case) and 2 counts (Vince's case): two cases, not every night; the tier is not in the prints' heads.
+  Today the payment is drawn on its way, or landed, before his push begins (24 counts after the top up, in both prints).
+- With the plan (the payment held to the DRAWN touch) it would be 40 counts for Vince and 60 for Donnie by his counts, if the
+  fault above is mended; as the trial's lines stand it is the 1 or 2 counts and then the wrong drawing above.
+- Tests of record that read `hidden` of a drawn thing (grep on 0743e0b4): tests/table.twonights.test.ts (l.93 the drawn line of
+  every tick, held equal between two playings; l.94 the bar of 0, hidden passed over), tests/table.touchlate.test.ts (l.253,
+  l.381), tests/table.touchtick.test.ts (l.108, l.227), tests/table.handsteps.test.ts (l.163), tests/scene.sal.handsteps.test.ts
+  (l.147, l.209). 14 test files read the pot's worth (`potOf`, `stacksWorth`); none of them is among those five. So by grep NO
+  test of record reads how long the pot's worth holds a stack that is not drawn. (c) needs no start.
+
+### (a) Donnie's plan by the lead's 2 and 4 (RECKONED from his counts; the second road is a small script, same numbers)
+
+Drawn hand: touch 60, let go 80. His drift from the touch's place: 0.0 mm on 60 to 63, 1.4 to 67, 5.2 to 71, 10.2 to 75, 14.3 to
+79, 22.6 to 83, 30.0 to 87, 65.7 from 88. The payment is the top up's stack 0 (B7436 (3)); the others are n = 1 to 19.
+
+| plan | the others leave on | room left for the stack's own offset (30 mm less his drift on its count) |
+|---|---|---|
+| D1: one a count from the drawn touch (l.125's form, step 1) | 62 to 80 (stack n on 61 + n) | n 1, 2: 30.0; n 3 to 6: 28.6; n 7 to 10: 24.8; n 11 to 14: 19.8; n 15 to 18: 15.7; n 19: 7.4 mm |
+| D2: two a count (needs the lead's word: 5 was ruled for Vince) | 62 to 71 | 24.8 mm at the least |
+| D3: all in the first step (7, 6, 6 a count; the same word) | 61 to 63 | 30.0 mm each |
+
+- The room is the worst case (offset and drift added whichever way they point): enough, not needed.
+- With D1 an even step from stack to stack can be 0.39 mm at the most (7.4 by 19; stack 19 binds). So "each at its own place by
+  number" is in effect ONE place, the touch's; or the place of stack n is his hold's place on the count it leaves (offset 0), which
+  needs from him the hold's place on the six steps 60 to 83, not the distance alone.
+- "Leaves on" is the world's start tick: the stack is first away on the count after (cards.ts l.375). Stack 19 starts on 80, the
+  drawn let go's count, and is first away on 81; his drift is 22.6 mm to 83.
+- By 4 the key is the DRAWN touch (60), not the giver's (44). The trial's numbers by seat, action and variant would be the giver's
+  kind of number: the late count turns on how he came in (latestep.ts l.90 `lateAfterTopUp`, l.100 `lateStepAfterTopUp`, l.136
+  `lateDrawn`: names READ, bodies NOT READ). So the table would ask that file (B7447 (3)) on the tick the push is seen begun.
+- The clip: his counts are call.1; my kept print's case is call.0. Other variants: his to say.
+
+### (b) Vince's plan as far as it stands without his millimetres
+
+Drawn hand: first touch 40, let go 60; at the touch's place 40 to 47, moves from 48; back at it 84 to 91; second let go 104; the clip
+ends on 148; 109 to 147 NOT READ. "At the touch's place" is his word, no millimetres: the room on those counts is UNKNOWN, and so
+is how many counts past 47 and around 84 to 91 are inside 30 mm (Donnie's are 28 where 4 are at 0.0).
+
+| plan (by 5: more than one a count inside his runs) | the others leave on | a count | ends |
+|---|---|---|---|
+| V1: all in the first run | 41 to 47 | 3 (21 places for 19) | 47 |
+| V1b: the same by l.125's form (the first on start + 2) | 42 to 46 | 4 | 46 |
+| V2: both runs | 42 to 47, then 85 to 88 | 2 (12, then 7) | 88 |
+
+- Today the last leaves on 79. V1 needs no second run and ends before the hand moves; V2 keeps 7 stacks with the man 38 counts
+  longer than V1. The fewest a count that fits both runs is 2; the first run alone 3.
+- Out by 5: after his hand on today's clock. Not asked: fewer stacks.
+- With another count from the game: stacks a count = the count of others by the counts of the run, rounded up.
+- Open, his: the millimetres; what the second grab holds when the payment is one stack; his hold's place on each count of a run.
+
+### Guard
+
+Nothing in B7459 differs from my papers in a hash, count or name.
