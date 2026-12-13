@@ -1,0 +1,111 @@
+// SCRATCH, sal2, B7343 (3): way A read once; in no commit of a tree, no file of record.
+// ONE night in part (night.later seed 9, the list read, to tick 92,420 of 120,000); no whole night is walked.
+import { readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const CUTS = [18924, 19784, 92380] as const;
+const LEAD = 424, AFTER = 40, BEFORE = 5;
+const OUT = process.env.B7343_OUT ?? "/dev/shm/b7343";
+const P = (s: string) => console.log(`K7343 ${s}`);
+const DEG = 180 / Math.PI;
+type Row = { t: number; action: string; cut: boolean; line: string | null; lineUntil: number; laid: number; pitch: number; head: number | null; chest: number | null; laughSince: number };
+const got: Record<number, Row[]> = {};
+const stood = JSON.parse(readFileSync("/dev/shm/b7326/rows.base.json", "utf8")) as Record<string, { t: number; laid: number; pitch: number }[]>;
+const f = (x: number | null, d = 2) => (x === null ? "-" : x.toFixed(d));
+
+beforeAll(async () => {
+  const read = await readTheList();
+  const s = await joinFromDisk("rough");
+  seatSal(s, config);
+  const night = startNight({ preset: "night.later", seed: 9, mode: "capture", autoplay: true } as never);
+  const w = night.engine.world as any;
+  const e = new THREE.Euler();
+  const chest = s.root.getObjectByName("chest")!;
+  let was: { q: THREE.Quaternion; c: THREE.Quaternion } | null = null;
+  let laughSince = -1;
+  const t0 = Date.now();
+  const last = CUTS[CUTS.length - 1]! + AFTER;
+  while (w.tick < last) {
+    night.engine.step(1);
+    const m = w.men.Sal;
+    if (m.action === "laugh") laughSince = m.actionSince;
+    const c = CUTS.find((x) => w.tick >= x - LEAD && w.tick <= x + AFTER);
+    if (c === undefined) { was = null; continue; }
+    s.drawAt(w as never, w.tick, {} as never);
+    if (w.tick % K !== 0 || w.tick < c - (BEFORE + 1) * K) continue;
+    s.root.updateMatrixWorld(true);
+    const q = s.body.mount.getWorldQuaternion(new THREE.Quaternion());
+    const cq = chest.getWorldQuaternion(new THREE.Quaternion());
+    e.setFromQuaternion(q, "YXZ");
+    if (w.tick >= c - BEFORE * K)
+      (got[c] ??= []).push({ t: w.tick, action: m.action, cut: m.cut === true && m.cutOf?.action === "laugh", line: m.lineId ?? null, lineUntil: m.lineUntil, laid: laidSizeOf(s.root), pitch: e.x * DEG, head: was ? was.q.angleTo(q) * DEG : null, chest: was ? was.c.angleTo(cq) * DEG : null, laughSince });
+    was = { q, c: cq };
+  }
+  P(read.said);
+  P(`ONE night in part: night.later seed 9, capture, autoplay true, to tick ${w.tick} in ${Date.now() - t0} ms; whole nights walked 0`);
+  for (const c of CUTS) {
+    const r = got[c] ?? [];
+    const at = r.find((x) => x.t === c);
+    P(`cut ${c}: action "${at?.action}", cut of a laugh ${at?.cut}; the laugh begun ${at?.laughSince} (${at ? (c - at.laughSince) / K : "-"} drawn steps before the cut); row ${at?.line} sounds to ${at?.lineUntil}`);
+    P(`cut ${c}: size laid from the cut: ${r.filter((x) => x.t >= c).map((x) => f(x.laid, 4)).join(" ")}`);
+    P(`cut ${c}: as it stood (B7326's print):  ${(stood[String(c)] ?? []).filter((x) => x.t >= c).map((x) => f(x.laid, 4)).join(" ")}`);
+    P(`cut ${c}: pitch deg from 5 steps before: ${r.map((x) => f(x.pitch)).join(" ")}`);
+    P(`cut ${c}: head's whole turn a step, deg: ${r.map((x) => f(x.head)).join(" ")}`);
+    P(`cut ${c}: chest's turn a step, deg:      ${r.map((x) => f(x.chest)).join(" ")}`);
+    const a = r.find((x) => x.t === c - K), b = at;
+    if (a && b) P(`cut ${c} ON THE CUT'S STEP: size ${f(b.laid, 4)}; pitch ${f(a.pitch)} to ${f(b.pitch)}, a step of ${f(b.pitch - a.pitch)} deg; head ${f(b.head)} deg; chest ${f(b.chest)} deg`);
+  }
+  writeFileSync(`${OUT}/rows.wayA.json`, JSON.stringify(got));
+}, 45_000);
+
+const from = (c: number) => (got[c] ?? []).filter((x) => x.t >= c);
+
+describe("B7343 way A, scratch bars (pins of way A's own curve by file; from no approved picture and no reader; none says the head is right)", () => {
+  it("pin, way A's own curve: rough: at tick 92380 (cut 4 drawn steps into the laugh) the size laid from the cut's step is 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 and stays 1.0000 to tick 92420, each within 0.0005", () => {
+    const want = [0.5, 0.6584, 0.7999, 0.9098, 0.9778, 1, 1, 1, 1, 1, 1];
+    const r = from(92380);
+    expect(r.length).toBe(want.length);
+    expect(r[0]!.cut, "tick 92380 is an action that cut a laugh").toBe(true);
+    r.forEach((x, i) => expect(Math.abs(x.laid - want[i]!), `size on tick ${x.t}: ${x.laid}`).toBeLessThanOrEqual(0.0005));
+  });
+  it("pin, no drop: rough: at tick 92380 the size laid from the cut's step is never under 0.3416 (the share the pose held on the step before, by file) and on the cut's step is over it by 0.16 or less", () => {
+    const r = from(92380);
+    for (const x of r) expect(x.laid, `size on tick ${x.t}`).toBeGreaterThanOrEqual(0.3416);
+    expect(r[0]!.laid - 0.3416, "growth on the cut's step").toBeLessThanOrEqual(0.16);
+  });
+  it("pin, a laugh whole when cut is laid as it stood: rough: from the cuts at ticks 18924 and 19784 the size laid on each drawn step is within 0.0005 of 0743e0b4's (B7326's print)", () => {
+    for (const c of [18924, 19784]) {
+      const r = from(c), b = (stood[String(c)] ?? []).filter((x) => x.t >= c);
+      expect(r.length).toBe(b.length);
+      r.forEach((x, i) => expect(Math.abs(x.laid - b[i]!.laid), `size on tick ${x.t}: ${x.laid} against ${b[i]!.laid}`).toBeLessThanOrEqual(0.0005));
+    }
+  });
+});
+
+describe("B7326 scratch rows (pins: the limits are the trial's own readings; neither row says the head is right)", () => {
+  it("pin, the trial's own curve: rough: a laugh the game's action cut is not laid over whole on the cut's step: its size there is 0.05 or under, it grows by 0.20 or under a drawn step, and is whole on the tenth drawn step where the row still sounds (night.later 9, the list read: ticks 18924, 19784, 92380)", () => {
+    for (const c of CUTS) {
+      const r = from(c);
+      expect(r.length, `drawn steps read from cut ${c}`).toBe(AFTER / K + 1);
+      expect(r[0]!.cut, `tick ${c} is an action that cut a laugh`).toBe(true);
+      expect(r[0]!.laid, `size laid on the cut's step, tick ${c}`).toBeLessThanOrEqual(0.05);
+      for (let i = 1; i < r.length; i++) expect(r[i]!.laid - r[i - 1]!.laid, `growth of the size on tick ${r[i]!.t}`).toBeLessThanOrEqual(0.2);
+    }
+    const tenth = got[92380]!.find((x) => x.t === 92380 + 9 * K)!;
+    expect(tenth.lineUntil, "the row still sounds on the tenth step").toBeGreaterThan(tenth.t);
+    expect(tenth.laid, "size laid on the tenth drawn step, tick 92416").toBeGreaterThanOrEqual(0.999);
+  });
+  it("pin, 5.00 is the faces' owner's number as he measured and the trial reads 4.97: rough: on the cut at tick 92380 of night.later 9 the head's pitch moves 5.00 degrees or under in the cut's drawn step", () => {
+    const r = got[92380]!;
+    const a = r.find((x) => x.t === 92380 - K)!, b = r.find((x) => x.t === 92380)!;
+    expect(Math.abs(b.pitch - a.pitch), "pitch step on the cut, deg").toBeLessThanOrEqual(5.0);
+  });
+});
