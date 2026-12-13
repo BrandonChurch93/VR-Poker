@@ -149,3 +149,23 @@ ROUND 5 NAMED at 9:43:09 AM MT, nothing of it made yet. No start.
  d. /home/user/probes/strip7204.py and /home/user/stills/cut.py:
     line counts and l.1 to l.40 each (200 letters): whether a cut
     at three times and a mark are made as they stand.
+
+ROUND 5 MADE by 9:43:13 AM MT. The takes' probe (63 lines) takes
+its ticks, a cut tick, a folder and a tag from the runner; the
+night is night.first on seed 2, the head at the seat's eye turned
+to the felt's middle. The page (139 lines) draws each take from
+the seat, rough, at 2720 by 1530, and prints every stack's place
+as drawn and where it falls in the picture (px). KEPT TIMES
+(b7417, 14 ticks to 15,792): the takes 8 s, the page 187 s; 195 s
+in all; available at the least 5,549 MB. strip7204.py and cut.py
+cut boxes from the pictures with no pixel scaled and no mark:
+neither makes a cut at three times or a mark as it stands.
+
+ROUND 6 NAMED at 9:43:57 AM MT, nothing of it made yet. No start.
+ a. /home/user/probes/zz_donnietake.test.ts l.31 to l.63 (what
+    the cut tick does; what a take holds).
+ b. /home/user/probes/still-strip-pot.mjs l.84 to l.139 (the
+    names of the pictures and the stack lines).
+ c. sha256 of the two; the lines 1 to 8 and the first STACK line
+    of /home/user/prints/b7417.page.1679c4e3.raw.txt (300
+    letters).
