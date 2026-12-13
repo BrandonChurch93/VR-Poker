@@ -1,0 +1,579 @@
+1:22:08 AM root 1934 MB
+==== (i) src/scenes/sal/built/man.ts
+-- src/scenes/sal/built/man.ts lines 395 to 445 (the file: 2736 lines)
+395: /** Joins a loaded body and a loaded head. Fails loudly, with the name, when a name of the contract is missing. */
+396: export const joinSal = (options: JoinOptions): BuiltSal => {
+397:   const c = options.config;
+398:   const clock = clockNumbers(c);
+399:   const k = clock.tickHz / clock.puppetStepHz;
+400:   const root = new THREE.Group();
+401:   root.name = "sal.built";
+402:   root.add(options.body);
+403:   const body = bodyOf("Sal", root, { config: c });
+404:   const chest = options.body.getObjectByName(CHEST);
+405:   if (!chest) throw new Error(`built Sal: the body's file holds no bone named ${CHEST}`);
+406:   const bones: THREE.Object3D[] = [];
+407:   options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
+408:   const rest = bones.map((o) => ({ p: o.position.clone(), q: o.quaternion.clone(), s: o.scale.clone() }));
+409:   const clips = clipsOf(options.body, options.animations, clock.puppetStepHz);
+410:   const names: ReadonlySet<string> = new Set(clips.keys());
+411:   const head = options.head;
+412:   const cigar = options.cigar ?? CIGAR;
+413:   mountHead(body, head);
+414:   // VR frustum-culling safety: skinned meshes deform far outside bind-pose bounds (e.g. sal_ring, hands, jacket)
+415:   // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
+416:   // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
+417:   // yield smoothly under his jaw when his head pitches down or his jaw opens (strictly 0 mm at rest).
+418:   const collarYieldMeshes: { mesh: THREE.Mesh; index: number }[] = [];
+419:   root.traverse((o) => {
+420:     const mesh = o as THREE.Mesh;
+421:     if (!mesh.isMesh) return;
+422:     const dict = mesh.morphTargetDictionary;
+423:     if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
+424:       collarYieldMeshes.push({ mesh, index: dict.collarYield });
+425:       mesh.morphTargetInfluences[dict.collarYield] = 0;
+426:     }
+427:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
+428:       mesh.frustumCulled = false;
+429:     } else if (mesh.geometry && !mesh.geometry.boundingSphere) {
+430:       mesh.geometry.computeBoundingSphere();
+431:     }
+432:   });
+433:   const _cyHeadQ = new THREE.Quaternion();
+434:   const _cyChestQ = new THREE.Quaternion();
+435:   const _cyFwd = new THREE.Vector3();
+436:   // Collect the cigar's ember material(s) so puffing flares the glowing red-orange tip.
+437:   const embers: { mat: THREE.MeshStandardMaterial; baseColor: THREE.Color; baseIntensity: number }[] = [];
+438:   if (head.own) {
+439:     head.own.node.traverse((o) => {
+440:       const mesh = o as THREE.Mesh;
+441:       if (!mesh.isMesh || !mesh.material) return;
+442:       const mats = Array.isArray(mesh.material) ? mesh.material : [mesh.material];
+443:       for (const m of mats) {
+444:         if (plainName(m.name) === "clay_ember" && (m as THREE.MeshStandardMaterial).emissive) {
+445:           const std = m as THREE.MeshStandardMaterial;
+-- lines of it that hold traverse, getObjectByName, morph, isSkinnedMesh or frustumCulled: 26
+371:      const node = root.getObjectByName(t.name.slice(0, dot));
+404:  const chest = options.body.getObjectByName(CHEST);
+407:  options.body.traverse((o) => void ((o as THREE.Bone).isBone && bones.push(o)));
+415:  // and morph-target head meshes deform beyond rest vertices; rigid meshes (eyes, cigar) keep valid finite bounds.
+416:  // B1815 (2): collect body meshes carrying the `collarYield` morph target so Sal's collar wings and tie top
+419:  root.traverse((o) => {
+422:    const dict = mesh.morphTargetDictionary;
+423:    if (dict && typeof dict.collarYield === "number" && mesh.morphTargetInfluences) {
+425:      mesh.morphTargetInfluences[dict.collarYield] = 0;
+427:    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh || (mesh.morphTargetInfluences && mesh.morphTargetInfluences.length > 0)) {
+428:      mesh.frustumCulled = false;
+439:    head.own.node.traverse((o) => {
+479:    arm: options.body.getObjectByName(`upper_arm_${side}`) ?? null,
+506:    upper: options.body.getObjectByName(`upper_arm_${side}`) ?? null,
+507:    fore: options.body.getObjectByName(`forearm_${side}`) ?? null,
+508:    hand: options.body.getObjectByName(`hand_${side}`) ?? null,
+692:  const restUpperArmR = options.body.getObjectByName("upper_arm_R") ?? null;
+693:  const restForearmR = options.body.getObjectByName("forearm_R") ?? null;
+694:  const restHandR = options.body.getObjectByName("hand_R") ?? null;
+695:  const restUpperArmL = options.body.getObjectByName("upper_arm_L") ?? null;
+696:  const restForearmL = options.body.getObjectByName("forearm_L") ?? null;
+1720:        if (keptObjs.length === 0) root.traverse((o) => void keptObjs.push(o));
+2644:    // B1815 (2): drive the `collarYield` morph target from Sal's downward head pitch (both world and relative to
+2665:        entry.mesh.morphTargetInfluences![entry.index] = yieldW;
+2701:    root.traverse((o) => {
+2703:      if ((o as THREE.SkinnedMesh).isSkinnedMesh && skel instanceof THREE.Skeleton) {
+==== (ii) the lamp's bounds
+-- src/world/lights.ts lines 895 to 925 (the file: 1816 lines)
+895:   let donnieHairTaggedCount = 0;
+896:   let donnieHairScanCalls = 0;
+897:   const salHandSeen = new WeakSet<THREE.Material>();
+898:   const salJacketSeen = new WeakSet<THREE.Material>();
+899:   let salJacketTagged = false;
+900:   let salHandTaggedCount = 0;
+901:   let salHandScanCalls = 0;
+902:   const uSalHandTint = { value: 0 };
+903:   const group = new THREE.Group();
+904:   group.name = "world.lights";
+905:   const cone = liveLampCone(g.lamp);
+906:   const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+907:   lamp.name = "world.light.lamp";
+908:   lamp.castShadow = true;
+909:   lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+910:   lamp.shadow.bias = g.lamp.shadowBias;
+911:   lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+912:   lamp.shadow.focus = cone.shadowFocus;
+913:   lamp.shadow.radius = g.lamp.shadowRadius;
+914:   lamp.shadow.camera.near = 0.05;
+915:   lamp.shadow.camera.far = g.lamp.reachM;
+916:   const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+917:   wide.name = "world.light.lamp-wide";
+918:   wide.castShadow = false;
+919:   const topShadowCfg = (
+920:     look.lightGroups.lamp.men.top as {
+921:       shadow?: { mapPx: number; bias: number; normalBias: number; radius: number; nearM: number; farM: number; intensity: number };
+922:     }
+923:   ).shadow;
+924:   const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
+925:     const s = new THREE.SpotLight(
+-- lights.ts lines that hold SpotLight, lamp.angle, lamp.distance, lamp.penumbra or mapSize: 13
+723:  top: THREE.SpotLight;
+724:  fill: THREE.SpotLight;
+728:  lamp: THREE.SpotLight;
+730:  wide: THREE.SpotLight;
+906:  const lamp = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, g.lamp.reachM, THREE.MathUtils.degToRad(cone.angleDegrees), cone.softness, 2);
+909:  lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+916:  const wide = new THREE.SpotLight(new THREE.Color(g.lamp.colour), 0, 0, THREE.MathUtils.degToRad(g.lamp.wide.angleDegrees), g.lamp.wide.softness, g.lamp.wide.decay);
+924:  const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
+925:    const s = new THREE.SpotLight(
+936:      s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+978:    spot: THREE.SpotLight,
+1054:    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+1055:      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+-- liveLampCone is written at: src/world/look.ts:161:export const liveLampCone = (lamp: {
+-- src/world/look.ts lines 149 to 206 (the file: 188 lines)
+149:   return Math.min(swing.max, Math.max(swing.min, 1 + swing.perMetre * proj));
+150: };
+151: 
+152: /**
+153:  * The live lamp spot's own cone and shadow focus (Call 207, M119 pt 3): falls back to `angleDegrees`, `softness` and
+154:  * `shadowFocus` when the `live*` keys are absent, so the room bake and smoke keep reading `angleDegrees` and `softness`.
+155:  */
+156: export interface LiveLampCone {
+157:   angleDegrees: number;
+158:   softness: number;
+159:   shadowFocus: number;
+160: }
+161: export const liveLampCone = (lamp: {
+162:   angleDegrees: number;
+163:   softness: number;
+164:   shadowFocus: number;
+165:   liveAngleDegrees?: number;
+166:   liveSoftness?: number;
+167:   liveShadowFocus?: number;
+168: } = look.lightGroups.lamp): LiveLampCone => ({
+169:   angleDegrees: lamp.liveAngleDegrees ?? lamp.angleDegrees,
+170:   softness: lamp.liveSoftness ?? lamp.softness,
+171:   shadowFocus: lamp.liveShadowFocus ?? lamp.shadowFocus,
+172: });
+173: 
+174: /** The grade's numbers, in one place: exposure, tone curve, gain, lift, saturation. Whoever draws the final picture asks here. */
+175: export interface GradeNumbers {
+176:   exposure: number;
+177:   toneCurve: string;
+178:   gain: [number, number, number];
+179:   lift: [number, number, number];
+180:   saturation: number;
+181: }
+182: export const gradeNumbers = (): GradeNumbers => ({
+183:   exposure: look.exposure,
+184:   toneCurve: look.toneCurve,
+185:   gain: [look.grade.gain[0], look.grade.gain[1], look.grade.gain[2]],
+186:   lift: [look.grade.lift[0], look.grade.lift[1], look.grade.lift[2]],
+187:   saturation: look.grade.saturation,
+188: });
+-- config/showcase.json lines that hold the lamp's reach, cone, focus, bias, radius or map: 1
+627:    "reachM": 0.6,
+-- three's own: /dev/shm/c79/node_modules/three/src/lights/SpotLightShadow.js (80 lines)
+1: import { LightShadow } from './LightShadow.js';
+2: import { RAD2DEG } from '../math/MathUtils.js';
+3: import { PerspectiveCamera } from '../cameras/PerspectiveCamera.js';
+10: class SpotLightShadow extends LightShadow {
+12: 	/**
+13: 	 * Constructs a new spot light shadow.
+14: 	 */
+15: 	constructor() {
+17: 		super( new PerspectiveCamera( 50, 1, 0.5, 500 ) );
+19: 		/**
+20: 		 * This flag can be used for type testing.
+21: 		 *
+22: 		 * @type {boolean}
+23: 		 * @readonly
+24: 		 * @default true
+25: 		 */
+26: 		this.isSpotLightShadow = true;
+28: 		/**
+29: 		 * Used to focus the shadow camera. The camera's field of view is set as a
+30: 		 * percentage of the spotlight's field-of-view. Range is `[0, 1]`.
+31: 		 *
+32: 		 * @type {number}
+33: 		 * @default 1
+34: 		 */
+35: 		this.focus = 1;
+37: 		/**
+38: 		 * Texture aspect ratio.
+39: 		 *
+40: 		 * @type {number}
+41: 		 * @default 1
+42: 		 */
+43: 		this.aspect = 1;
+45: 	}
+47: 	updateMatrices( light ) {
+49: 		const camera = this.camera;
+51: 		const fov = RAD2DEG * 2 * light.angle * this.focus;
+52: 		const aspect = ( this.mapSize.width / this.mapSize.height ) * this.aspect;
+53: 		const far = light.distance || camera.far;
+55: 		if ( fov !== camera.fov || aspect !== camera.aspect || far !== camera.far ) {
+57: 			camera.fov = fov;
+58: 			camera.aspect = aspect;
+59: 			camera.far = far;
+60: 			camera.updateProjectionMatrix();
+62: 		}
+64: 		super.updateMatrices( light );
+66: 	}
+68: 	copy( source ) {
+70: 		super.copy( source );
+72: 		this.focus = source.focus;
+74: 		return this;
+76: 	}
+78: }
+80: export { SpotLightShadow };
+==== (iii) tests/table.far.browser.test.ts
+-- tests/table.far.browser.test.ts lines 41 to 256 (the file: 256 lines)
+41:         const shapes: { o: any; mask: number; table: boolean; casts: boolean }[] = [];
+42:         const walk = (o: any, table: boolean, seen: boolean): void => {
+43:           const here = seen && o.visible;
+44:           // The caster hangs beside the table's group and is the table's.
+45:           if (here && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) shapes.push({ o, mask: o.layers.mask, table: table || o.name === "table.caster", casts: !!o.castShadow });
+46:           for (const c of o.children) walk(c, table, here);
+47:         };
+48:         for (const c of all.children) walk(c, c.name === "table", all.visible);
+49:         const draws = (keep: (s: { table: boolean }) => boolean): number => {
+50:           for (const s of shapes) s.o.layers.mask = keep(s) ? s.mask : 0;
+51:           game.still("room.v1", frame);
+52:           return game.stats().calls;
+53:         };
+54:         draws(() => true);
+55:         const whole = draws(() => true);
+56:         const empty = draws(() => false);
+57:         const tableOnly = draws((s) => s.table);
+58:         for (const s of shapes) if (s.table) s.o.castShadow = false;
+59:         const tableNoShadow = draws((s) => s.table);
+60:         for (const s of shapes) {
+61:           s.o.castShadow = s.casts;
+62:           s.o.layers.mask = s.mask;
+63:         }
+64:         // The heads and the lamp's pass (B1067 (2)): what hangs under each man's head mount, as the game drew it.
+65:         const heads = { mounts: 0, headShapes: 0, casting: [] as string[], cigar: 0, cigarCasting: 0 };
+66:         for (const man of ["sal", "vince", "donnie"]) {
+67:           const mount = all.getObjectByName(`${man}_head_mount`);
+68:           if (!mount) continue;
+69:           heads.mounts++;
+70:           const under = (o: any, inCigar: boolean): void => {
+71:             const cigar = inCigar || o.name === "cigar";
+72:             if (o.isMesh && cigar) {
+73:               heads.cigar++;
+74:               if (o.castShadow) heads.cigarCasting++;
+75:             } else if (o.isMesh && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) {
+76:               heads.headShapes++;
+77:               if (o.castShadow) heads.casting.push(`${man} ${o.name}`);
+78:             }
+79:             for (const c of o.children) under(c, cigar);
+80:           };
+81:           under(mount, false);
+82:         }
+83:         return { frame: whole - empty, tableLamp: tableOnly - tableNoShadow, tableMain: tableNoShadow - empty, caster: !!scene.getObjectByName("table.caster"), heads };
+84:         /* eslint-enable @typescript-eslint/no-explicit-any */
+85:       },
+86:       { seed: config.seed, take: TAKE, frame: FRAME },
+87:     )) as Counted;
+88:   } finally {
+89:     await close();
+90:   }
+91: };
+92: 
+93: /** The game as it stands, counted once for the tests that read it. */
+94: let stands: Promise<Counted> | null = null;
+95: const asItStands = (): Promise<Counted> => (stands ??= counted());
+96: 
+97: describe("the seated frame on the rough tier: the table's lamp's pass and the frame's draws (B967)", () => {
+98:   it("as it stands: the table's lamp's pass is 6 draws or fewer and the frame 100 or fewer", async () => {
+99:     const r = await asItStands();
+100:     console.log(`MEASURED rough, ${TAKE} frame ${FRAME}, room.v1, 320 by 180: the frame ${r.frame} draws; the table ${r.tableMain} in the main pass and ${r.tableLamp} in the lamp's pass`);
+101:     expect(r.caster).toBe(true);
+102:     expect(r.tableLamp).toBeLessThanOrEqual(6);
+103:     expect(r.frame).toBeLessThanOrEqual(100);
+104:   }, 180000);
+105: 
+106:   // What the change takes away is held as a difference, not as a total: the frame's total moves with every
+107:   // builder's shapes. MEASURED with the heads of the join 4a1e7ed3: 92 draws as it stands and 105 with both asked
+108:   // off; with Brandon's heads (agent/tripo-heads-in-game ac647ab8, which draw 5 fewer): 87 and 100. The table's
+109:   // lamp's pass 6 and 19 on both: 13 draws.
+110:   it("with both asked off the lamp's pass is over 8 and the frame draws that many more: what the change takes away", async () => {
+111:     const now = await asItStands();
+112:     const r = await counted({ tableOneCaster: "0", tableRestNoShadow: "none" });
+113:     console.log(`MEASURED rough, both asked off: the frame ${r.frame} draws (as it stands ${now.frame}); the table ${r.tableMain} in the main pass and ${r.tableLamp} in the lamp's pass (as it stands ${now.tableLamp})`);
+114:     expect(r.caster).toBe(false);
+115:     expect(r.tableLamp).toBeGreaterThan(8);
+116:     expect(r.tableMain).toBe(now.tableMain);
+117:     expect(r.frame - now.frame).toBe(r.tableLamp - now.tableLamp);
+118:   }, 180000);
+119: });
+120: 
+121: // The lead's ruling B1067 (2), Dec 5, 2026: on rough no head and no eyeball of the three men is in the lamp's
+122: // shadow pass, and Sal's cigar is (src/faces/headcast.ts; with the cigar out too, hand.whole frame 260 changes
+123: // 406 pixels of 1280 by 720). Read on the drawn game: the page of the first test above, and one page more with the heads asked back.
+124: describe("the rough heads and the lamp's pass in the drawn game (B1067 (2))", () => {
+125:   it("no head and no eyeball casts; Sal's cigar casts; asked back with ?headsCast=1 the heads cast and the frame draws more", async () => {
+126:     const r = await asItStands();
+127:     const back = await counted({ headsCast: "1" });
+128:     console.log(`MEASURED rough, ${TAKE} frame ${FRAME}: ${r.heads.mounts} head mounts, ${r.heads.headShapes} head and eyeball shapes, casting: ${r.heads.casting.join(", ") || "none"}; the cigar ${r.heads.cigarCasting} of ${r.heads.cig
+129:     expect(r.heads.mounts).toBe(3);
+130:     expect(r.heads.headShapes).toBeGreaterThanOrEqual(9);
+131:     expect(r.heads.casting).toEqual([]);
+132:     expect(r.heads.cigar).toBeGreaterThan(0);
+133:     expect(r.heads.cigarCasting).toBe(r.heads.cigar);
+134:     expect(back.heads.casting.length).toBeGreaterThanOrEqual(3);
+135:     expect(back.heads.cigarCasting).toBe(back.heads.cigar);
+136:     expect(back.frame).toBeGreaterThan(r.frame);
+137:   }, 180000);
+138: });
+139: 
+140: // The lead's rulings B1765 (2), B1969 and B2032 (1) to (3), Dec 6, 2026: the heads stay out of the lamp's pass
+141: // on rough, and that this loses nothing seen is pinned here. hand.whole from the seat at 1280 by 720, the heads
+142: // in the pass against out in one page. MEASURED on 81685149 (the join's scratch after batch (a)): every tenth
+143: // frame 0 to 3420, 343 of 343 the same bytes both ways. The twelve frames below are the ten that differed on
+144: // earlier heads and the two that bound the first run of them:
+145: //   a06ad906 and main's tip aa7af350: 930 106 px, 940 131, 950 398, 960 678, 970 505 (steps 6, 7, 12, 13, 18);
+146: //     1040 8 px, 1110 6, 1120 195, 2280 12, 3160 54 (steps 11, 16, 13, 11, 5); 920 and 980 the same bytes.
+147: //   83d52402 (batch (a)): 930 106 px, 940 132, 950 409, 960 678, 970 504, 2280 12 (steps 7, 8, 12, 14, 19, 11).
+148: //   81685149 and ac150967 (next19, merged under this commit): the twelve the same bytes, 1 draw more in the pass.
+149: // Three rows of four frames, each with a limit of 120,000 ms (the lead's B2095 (2): the two rows before held
+150: // 360,000 ms between them and the three hold the same, so the split lengthens no limit). MEASURED alone on the
+151: // packer's machine on 4a9d9ac8 (next20's tip): 56,885 ms, 56,687 ms and 54,494 ms, each under half its limit.
+152: // As two rows the eight frames took 84,453 ms on ac150967 and 101,075 ms on 4a9d9ac8, and the four 56,296 ms
+153: // and 56,673 ms, of 180,000. If a head's pose brings a shadow back at one of them the
+154: // row goes red with the pixels that differ and the largest step, and the lead rules again; the bound goes
+155: // upward only with the lead's word.
+156: const HEADS_TAKE = "hand.whole";
+157: const HEADS_FRAMES_A = [920, 930, 940, 950];
+158: const HEADS_FRAMES_B = [960, 970, 980, 2280];
+159: const HEADS_FRAMES_C = [1040, 1110, 1120, 3160];
+160: const HEADS_ROW_LIMIT_MS = 120000;
+161: interface LossRow {
+162:   frame: number;
+163:   shapes: number;
+164:   drawsOut: number;
+165:   drawsIn: number;
+166:   px: number;
+167:   step: number;
+168: }
+169: const headsInAgainstOut = async (frames: number[]): Promise<LossRow[]> => {
+170:   const { page, close } = await openPage({ width: 1280, height: 720, tier: "rough", seed: config.seed, query: { preset: HEADS_TAKE, headsCast: "1" } });
+171:   let rows: LossRow[] = [];
+172:   try {
+173:     rows = (await page.evaluate(
+174:       async ({ seed, take, frames }: { seed: number; take: string; frames: number[] }) => {
+175:         /* eslint-disable @typescript-eslint/no-explicit-any */
+176:         const game = (window as any).vrPoker;
+177:         const made = await game.makeTake({ preset: take, seed });
+178:         await game.loadTake(made.text);
+179:         game.still("room.v1", 0);
+180:         let scene = (window as any).vrPokerWorld.lights.group;
+181:         while (scene.parent) scene = scene.parent;
+182:         const all = scene.getObjectByName("the game");
+183:         const pixels = async (url: string): Promise<Uint8ClampedArray> => {
+184:           const img = new Image();
+185:           await new Promise<void>((res, rej) => {
+186:             img.onload = () => res();
+187:             img.onerror = () => rej(new Error("the picture did not load"));
+188:             img.src = url;
+189:           });
+190:           const c = document.createElement("canvas");
+191:           c.width = img.width;
+192:           c.height = img.height;
+193:           const ctx = c.getContext("2d", { willReadFrequently: true })!;
+194:           ctx.drawImage(img, 0, 0);
+195:           return ctx.getImageData(0, 0, img.width, img.height).data;
+196:         };
+197:         const out: { frame: number; shapes: number; drawsOut: number; drawsIn: number; px: number; step: number }[] = [];
+198:         for (const frame of frames) {
+199:           // The shapes are found again at each frame: the game may swap what hangs under a mount.
+200:           const heads: any[] = [];
+201:           const walk = (o: any, under: boolean): void => {
+202:             const u = under || /^(sal|vince|donnie)_head_mount$/.test(o.name);
+203:             if (u && o.isMesh && o.castShadow && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) heads.push(o);
+204:             for (const c of o.children) walk(c, u);
+205:           };
+206:           walk(all, false);
+207:           for (const o of heads) o.castShadow = false;
+208:           const off = game.still("room.v1", frame) as string;
+209:           const drawsOut = game.stats().calls as number;
+210:           for (const o of heads) o.castShadow = true;
+211:           const on = game.still("room.v1", frame) as string;
+212:           const drawsIn = game.stats().calls as number;
+213:           let px = 0;
+214:           let step = 0;
+215:           if (off !== on) {
+216:             const a = await pixels(off);
+217:             const b = await pixels(on);
+218:             for (let i = 0; i < a.length; i += 4) {
+219:               const d = Math.max(Math.abs(a[i]! - b[i]!), Math.abs(a[i + 1]! - b[i + 1]!), Math.abs(a[i + 2]! - b[i + 2]!));
+220:               if (d > 0) px++;
+221:               if (d > step) step = d;
+222:             }
+223:           }
+224:           out.push({ frame, shapes: heads.length, drawsOut, drawsIn, px, step });
+225:         }
+226:         return out;
+227:         /* eslint-enable @typescript-eslint/no-explicit-any */
+228:       },
+229:       { seed: config.seed, take: HEADS_TAKE, frames },
+230:     )) as LossRow[];
+231:   } finally {
+232:     await close();
+233:   }
+234:   console.log(`MEASURED rough, ${HEADS_TAKE}, room.v1, 1280 by 720, the heads in the lamp's pass against out: ${rows.map((r) => `frame ${r.frame} ${r.px} px, step ${r.step}, ${r.drawsIn} draws against ${r.drawsOut}`).join("; ")}`);
+235:   return rows;
+236: };
+237: const sameBytes = (rows: LossRow[], frames: number[]): void => {
+238:   expect(rows.map((r) => r.frame)).toEqual(frames);
+239:   for (const r of rows) {
+240:     // The reading is a reading only if the heads were switched: three or more shapes, and more draws with them in.
+241:     expect(r.shapes, `frame ${r.frame}: the head and eyeball shapes switched`).toBeGreaterThanOrEqual(3);
+242:     expect(r.drawsIn, `frame ${r.frame}: draws with the heads in the pass`).toBeGreaterThan(r.drawsOut);
+243:     expect(r.px, `frame ${r.frame}: pixels that differ (the largest step ${r.step} of 255)`).toBe(0);
+244:   }
+245: };
+246: describe("what the rough heads out of the lamp's pass lose (B1765 (2), B2032)", () => {
+247:   it(`${HEADS_TAKE} from the seat at 1280 by 720, the heads in the lamp's pass against out: frames ${HEADS_FRAMES_A.join(", ")} are the same bytes`, async () => {
+248:     sameBytes(await headsInAgainstOut(HEADS_FRAMES_A), HEADS_FRAMES_A);
+249:   }, HEADS_ROW_LIMIT_MS);
+250:   it(`the same at the frames ${HEADS_FRAMES_B.join(", ")}: the same bytes`, async () => {
+251:     sameBytes(await headsInAgainstOut(HEADS_FRAMES_B), HEADS_FRAMES_B);
+252:   }, HEADS_ROW_LIMIT_MS);
+253:   it(`the same at the frames ${HEADS_FRAMES_C.join(", ")}, which differed on earlier heads: the same bytes`, async () => {
+254:     sameBytes(await headsInAgainstOut(HEADS_FRAMES_C), HEADS_FRAMES_C);
+255:   }, HEADS_ROW_LIMIT_MS);
+256: });
+==== (iv) tests/table.pack.top-maps.test.ts
+-- tests/table.pack.top-maps.test.ts lines 154 to 170 (the file: 170 lines)
+154:   it("rough: no top light casts and no shape is given a hook, so a headset's draw is as it was", () => {
+155:     const s = standIn();
+156:     s.lights.set(now(1), frame("rough"));
+157:     for (const seat of SEAT_NAMES) expect(s.lights.men[seat].top.castShadow).toBe(false);
+158:     s.scene.traverse((o) => {
+159:       expect(Object.prototype.hasOwnProperty.call(o, "onBeforeShadow"), `${o.name} has no hook before`).toBe(false);
+160:       expect(Object.prototype.hasOwnProperty.call(o, "onAfterShadow"), `${o.name} has no hook after`).toBe(false);
+161:     });
+162:   });
+163: 
+164:   it("film with the lamp out: no top light casts and no shape is given a hook", () => {
+165:     const s = standIn();
+166:     film(s.lights, 0);
+167:     for (const seat of SEAT_NAMES) expect(s.lights.men[seat].top.castShadow).toBe(false);
+168:     s.scene.traverse((o) => expect(Object.prototype.hasOwnProperty.call(o, "onBeforeShadow"), `${o.name} has no hook before`).toBe(false));
+169:   });
+170: });
+==== (v) stats()
+-- lines under src/capture that hold stats, info.render, info.autoReset or info.reset: 10
+src/capture/api.ts:181:  renderer.info.autoReset = false;
+src/capture/api.ts:349:    const r = renderer.info.render;
+src/capture/api.ts:375:    renderer.info.reset();
+src/capture/api.ts:413:    renderer.info.reset();
+src/capture/api.ts:416:    const r = renderer.info.render;
+src/capture/api.ts:457:    renderer.info.reset();
+src/capture/api.ts:987:    stats: () => ({
+src/capture/gamescene.ts:160:        renderer.info.reset();
+src/capture/gamescene.ts:163:        return { draws: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+src/capture/testing/draws.mjs:149:      const stats = await page.evaluate(() => window.vrPoker.stats());
+-- src/capture/api.ts lines 970 to 1002 (the file: 997 lines)
+970:     },
+971:     /** For `npm run budget` only: hides or shows one part of the test scene to learn what it costs. */
+972:     measure: {
+973:       part: (name: string, on: boolean) => stage?.setPart(name, on) ?? false,
+974:       /**
+975:        * For `npm run draws`: the count of draws by part of the game's scene as it was last drawn (one plain
+976:        * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+977:        */
+978:       draws: () => {
+979:         const g = gameScene;
+980:         if (!g || !(night || worldTake)) return null;
+981:         const rows = g.draws(renderer);
+982:         draw(currentTick(), view === "eyes" ? null : view);
+983:         return rows;
+984:       },
+985:     },
+986:     /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
+987:     stats: () => ({
+988:       ...last,
+989:       perSample: { calls: last.samples ? (last.calls - last.samples - 1) / last.samples : 0, triangles: last.samples ? (last.triangles - 2 * (last.samples + 1)) / last.samples : 0 },
+990:       built: stage?.built,
+991:     }),
+992:   };
+993:   return api;
+994: };
+995: 
+996: export type FrameInterface = ReturnType<typeof createStage>;
+997: export { defaultPreset, defaultGamePreset };
+-- three's own: /dev/shm/c79/node_modules/three/src/renderers/WebGLRenderer.js (3776 lines): lines that hold info.reset, autoReset, shadowMap.render, info.update or this.render =
+536:			 * be preferred to reset with a custom pattern. First, set `autoReset` to
+539:			 * renderer.info.autoReset = false;
+543:			 * renderer.info.reset();
+1121:			const infoAutoReset = info.autoReset;
+1129:			info.autoReset = infoAutoReset;
+1613:		this.render = function ( scene, camera ) {
+1706:			if ( this.info.autoReset === true ) this.info.reset();
+1712:			shadowMap.render( shadowsArray, scene, camera );
+3757: * @property {boolean} [autoReset=true] - Whether to automatically reset the info by the renderer or not.
+-- three's own: /dev/shm/c79/node_modules/three/src/renderers/webgl/WebGLInfo.js (73 lines)
+1: import { error } from '../../utils.js';
+3: function WebGLInfo( gl ) {
+5: 	const memory = {
+6: 		geometries: 0,
+7: 		textures: 0
+8: 	};
+10: 	const render = {
+11: 		frame: 0,
+12: 		calls: 0,
+13: 		triangles: 0,
+14: 		points: 0,
+15: 		lines: 0
+16: 	};
+18: 	function update( count, mode, instanceCount ) {
+20: 		render.calls ++;
+22: 		switch ( mode ) {
+24: 			case gl.TRIANGLES:
+25: 				render.triangles += instanceCount * ( count / 3 );
+26: 				break;
+28: 			case gl.LINES:
+29: 				render.lines += instanceCount * ( count / 2 );
+30: 				break;
+32: 			case gl.LINE_STRIP:
+33: 				render.lines += instanceCount * ( count - 1 );
+34: 				break;
+36: 			case gl.LINE_LOOP:
+37: 				render.lines += instanceCount * count;
+38: 				break;
+40: 			case gl.POINTS:
+41: 				render.points += instanceCount * count;
+42: 				break;
+44: 			default:
+45: 				error( 'WebGLInfo: Unknown draw mode:', mode );
+46: 				break;
+48: 		}
+50: 	}
+52: 	function reset() {
+54: 		render.calls = 0;
+55: 		render.triangles = 0;
+56: 		render.points = 0;
+57: 		render.lines = 0;
+59: 	}
+61: 	return {
+62: 		memory: memory,
+63: 		render: render,
+64: 		programs: null,
+65: 		autoReset: true,
+66: 		reset: reset,
+67: 		update: update
+68: 	};
+70: }
+73: export { WebGLInfo };
+-- three's own shadow pass, where it draws: WebGLShadowMap.js lines that hold renderBufferDirect or the walk of the lights:
+158:		for ( let i = 0, il = lights.length; i < il; i ++ ) {
+351:				renderObject( scene, camera, shadow.camera, light, this.type );
+405:		renderer.renderBufferDirect( camera, null, geometry, shadowMaterialVertical, fullScreenMesh, null );
+414:		renderer.renderBufferDirect( camera, null, geometry, shadowMaterialHorizontal, fullScreenMesh, null );
+537:							renderer.renderBufferDirect( shadowCamera, null, geometry, depthMaterial, object, group );
+551:					renderer.renderBufferDirect( shadowCamera, null, geometry, depthMaterial, object, null );
+==== (vi) my own drawer: lines of b7552/ddraw_b7552.mjs that hold frustumCulled: 3
+88:      o.renderOrder = head.renderOrder + 1; o.frustumCulled = false; if (head.isSkinnedMesh) o.bind(head.skeleton, head.bindMatrix); o.visible = false; head.add(o); over[k] = o; }
+148:    const row = { triangles: Math.round(n / 3), range: [g.drawRange.start, Number.isFinite(g.drawRange.count) ? g.drawRange.count : "all"], culled: o.frustumCulled, skinned: o.isSkinnedMesh === true, instances: o.isInstancedMesh ? o.count : null, visible: 
+155:      out.push({ name: o.name, of: own, triangles: n / 3, points: g.attributes.position.count, drawRange: [g.drawRange.start, Number.isFinite(g.drawRange.count) ? g.drawRange.count : "all"], casts: o.castShadow, culled: o.frustumCulled, skinned: o.isSkinne
+==== seconds 1; root 1934 MB
