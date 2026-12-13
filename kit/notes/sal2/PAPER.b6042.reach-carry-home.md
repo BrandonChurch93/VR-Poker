@@ -8125,6 +8125,47 @@ KEPT: /dev/shm/b7442 (WORDS, the scratch file, run13.sh, t.sound13.log, rows.sou
 print, join.*.txt, sound.any.txt) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered;
 a6f3a7a2 closed; B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
 
+## 117. B7448: the side as it stood with the row's sound, on the same 13 counts (ONE start, 28 s of 50, exit 0): 13 of 13 hold against the page as it stood (10:37 PM MT, Dec 12, 2026)
+
+ONE start, ONE process: 10:36:30 to 10:36:58 PM MT, 28 s of 50 (the file 26 s), exit 0, 1 test passed. 0743e0b4's man.ts
+(sha256 c8e6dd980766) laid over the way A tree for the run and put back after (c42eee386727, status 0); the face smooth;
+the row's sound from the sidecar on disk (D2.r02: SOUND LAID); laid on the page's 13 counts alone. Root before 2,095 MB,
+least 2,081, after 2,095; memory least 5,989. Forecast first at bc974c82. The tree is back at rest on ff16c96a, status
+0, no scratch file in tests/. No line under src in any commit; no test of record changed; no page, no draw.
+
+MISSES AND SLIPS FIRST
+(a) None against the forecast: J1, J2, J3, J4 HELD.
+(b) Way A's three bars were NOT read with the sound by this start (said before it): one process holds one man.ts.
+    From the kept print of B7442, by python: bar 1's sizes hold as far as that print goes (to 92404, not to 92420) and
+    bar 2 holds on the cut; bar 3 (cuts at 18924 and 19784) with the sound: NOT READ.
+
+THE 13 COUNTS (MEASURED: python3 /dev/shm/b7448/cmp.b7448.py; prints beside this paper)
+Unit as it stood with the sound against the page as it stood: head, neck, chest within 0.01, 0.00, 0.0001 deg on all
+13; the greatest 0.0075 deg (head, 92392). The unit's world holds Sal's row D2.r02 as speaking 92353 to 92457 on all 13.
+Head's pitch against the room, deg: page as it stood | unit as it stood with sound | way A's unit with sound (B7442)
+ 92368  -1.64 |  -1.64 |  -1.64      92384 -12.53 | -12.53 |  -7.14
+ 92372  -2.00 |  -2.00 |  -2.00      92388 -13.12 | -13.12 |  -9.99
+ 92376  -2.00 |  -2.00 |  -2.00      92392 -16.94 | -16.94 | -15.24
+ 92380 -12.05 | -12.05 |  -4.21      92396 -17.57 | -17.57 | -17.16
+ 92381 -12.10 | -12.10 |  -4.22      92400 -18.41 | -18.41 | -18.41
+ 92382 -12.12 | -12.12 |  -4.22      92404 -19.11 | -19.11 | -19.11
+ 92383 -12.13 | -12.13 |  -4.22
+THE HEAD BONE'S TURN, lay to lay, with the sound, deg: as it stood | way A (head, and the chest's part of it)
+ on the cut, 92376 to 92380: 12.91 (chest 11.97) | 4.76 (chest 2.49): the pages' own 12.91 and 4.76 (section 108)
+ 92384: 0.41 | 3.40;  92388: 0.80 | 3.37;  92392: 11.94 (chest 11.93) | 10.57 (chest 10.18);  92396: 2.28 | 2.95;
+ 92400: 2.57 | 2.76;  92404: 3.16 | 3.16.  Between the steps, 92381 to 92383: 0.40, 0.15, 0.14 on both.
+ Sizes laid: as it stood 1.0000 from the cut on; way A 0.5000 (92380 to 92383), 0.6584, 0.7999, 0.9098, 0.9778,
+ 1.0000, 1.0000 (92404).
+WHAT IS READ AND NO MORE: with the row's sound, the unit is the page on both sides on these 13 counts, this cut, this
+night. With the sound the head's turn on the cut is 12.91 deg as it stood and 4.76 with way A; the greatest step after
+it is on 92392, 11.94 and 10.57, nearly all of it the chest's. The unit's 17.06 and 8.14 (no sound) are not the page's.
+NOT READ: any other cut, night or row; the 13.11 on 18920 and the pins of B7326 with the sound; bar 3; the film; the
+headset. No number here says the head is right.
+
+KEPT: /dev/shm/b7448 (WORDS, the scratch file, run14.sh, t.sound13.stood.log, rows.sound13.stood.json, cmp.b7448.py and
+print, unit.b7448.txt) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed;
+B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8482,3 +8523,5 @@ ADDED with section 115 (B7427): zero starts. From the kept prints the gap betwee
 ADDED with section 116 (B7442): ONE start (28 s of 50, exit 0): with the row's sound laid from the sidecar on disk as the page's loader lays it, way A's unit is the page's head, neck and chest on all 13 counts (0.0081 deg at the most). The unit's numbers of sections 104 to 114 were read with no sound on the row; way A's 8.14 on the cut is 4.76 with the sound. By file 0 of 657 face files hold a sound; 72 of 74 test files that name joinFromDisk never name one; 22 of them name a laugh. As it stood with the sound: NOT READ. Nothing called MET.
 
 CORRECTION to section 116 and its ADDED line (10:32 PM MT, Dec 12): "0.0081 deg" was written before it was read. MEASURED (python3 on /dev/shm/b7442/rows.sound13.wayA.json against the page): the greatest is 0.0053 deg (head, 92376). The sections are left as written; this line stands over them.
+
+ADDED with section 117 (B7448): ONE start (28 s of 50, exit 0): as it stood, with the row's sound, the unit is the page as it stood on all 13 counts (0.0075 deg at the most). With the sound the head's turn on the cut is 12.91 deg as it stood and 4.76 with way A, the pages' own numbers; the greatest step after it, on 92392, is 11.94 and 10.57, nearly all the chest's. The unit's 17.06 and 8.14 were read with no sound and are not the page's. Bar 3, the 13.11 and the pins with the sound: NOT READ. Nothing called MET.
