@@ -1777,3 +1777,12 @@ Item 299 at d1491a09b. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT by 11:04 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7477, words committed before sending, 11:20 PM MT Dec 12 (149 words by wc -w)
+
+B7477 answered, 11:20 PM MT, Dec 12; root free 2158 MB. Item 300 at 6f627fedc.
+MISSES FIRST: seconds 206, under my low 220: FELL. R2's red over green before tone at the PATCH 0.9867: FELL. Unsaid before: 466 of the CHEEK's 1,527 px are clipped; its level is a floor, 1.897 at least. Items 297, 299 named 0.242 "light"; it is px level.
+START: one, two runs (kept K is R1), exit 0. Other forecasts HELD. PATCH over CHEEK drawn: A 1.9045, K 1.9936, X 1.9098, Y 1.9054; before tone 1.00 in all. Shadows hold 0.003 of the patch's level; felt term 0.061.
+3 (a) reckoned from the rule, sampler.ts 88 to 106; levels 0.1353, 0.5597. (b) Read now from kept A. (c) YES; 1.7399 set by eye, not by rule.
+Guard: no throwaway copy. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
