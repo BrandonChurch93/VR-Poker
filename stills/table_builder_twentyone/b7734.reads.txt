@@ -49,3 +49,64 @@ ROUND 3, named at 10:40:32 AM MT, not yet made
      config, grep -n 'seed' (name and line number alone) and at
      most 12 lines about each of at most 3 places found.
  3b. 2e as named in round 2.
+
+ROUND 3 as made, written at 10:41:34 AM MT
+ 3a made in part: random.ts l.1 to 95 and money.ts l.1 to 14
+ read; config comes from src/core/config; its grep not yet made.
+ 3b made: names listed; my probe's seed lines printed (l.60
+ createRandom(config.seed); l.107 SEED from ZZ_SEED; l.161
+ startNight({ preset: "night.first", seed: SEED, ... })).
+ The land rows of the two nights on 07307998 are
+ b7715.potcast.07307998.s2.land.txt and
+ b7705.potcast.07307998.s1987.land.txt.
+ROUND 4, named at 10:41:34 AM MT, not yet made (no start)
+ 4a. src/core/random.ts l.95 to 102 (the end of valueAt);
+     grep -n 'seed' of src/core/config.ts at 07307998 (name and
+     line number alone) and at most 12 lines about each of at
+     most 3 places found.
+ 4b. columns 1 to 5 and 8 of lines 1 to 45 of each of the two
+     land files (their form and the first pot).
+ 4c. A NEW TOOL, /tmp/b7734sum.py, a sum on my kept land rows
+     alone; no draw, no start. ITS RULE:
+     - valueAt and potPlace written again in python from the
+       file (money.ts l.109 to 113, random.ts l.87 on).
+     - STEP 0, the seed: for each pot land row, the k for which
+       potPlace(k) lies within 0.01 mm of the row's place, with
+       seed 1987 and with the night's seed.
+     - a stack is 134 by 6 by 63 mm; the felt 740 mm; a pot ends
+       where the rows' count of the pot lying falls.
+     - THE FILE'S RULE OF HEIGHT (things.ts l.393 to 414, l.640
+       to 671): a lander rests on the top of the highest lying
+       stack whose outline holds its middle, else on the felt.
+     - two stacks CROSS when their outlines share ground (more
+       than 0.001 mm deep) and their middles are less than 6 mm
+       apart in height.
+     - STEP 1, a control: each pot laid in the rows' order at the
+       rows' own places and turns; the sum's height beside the
+       row's; pairs crossing; levels; top over the felt.
+     - STEP 2, HIS FORM as the lead carried it: the n-th lander
+       of a pot tries potPlace(n), then n+1 to n+96 (money.ts
+       l.238 to 242), leaving out a place a stack lies at; a
+       place is free only if its outline crosses no lying stack
+       at its resting level or higher. None free in 96: the
+       first not held, and counted. Then pairs crossing, landers
+       not held at the middle, levels, top over the felt, for
+       each night; the pot of most stacks named apart.
+     - STEP 3: the same with potPlace's 93.50 mm made 113.50 and
+       133.50 mm.
+     NOT IN THE SUM, said beforehand: the two cards, anything the
+     heap did not lay, stacks still on their way (each is laid
+     before the next is placed), the players' hands.
+     FORECASTS:
+     S1 every pot land row of both nights is a potPlace(k) of
+        seed 1987; with seed 2 none of the seed 2 night's is
+        but those at k = 0.
+     S2 control: the sum's height is the row's within 0.01 mm
+        for 95 of 100 rows or more; pairs crossing on the seed 2
+        night 160.
+     S3 his form at 93.50: 0 pairs crossing and 0 landers not
+        held at the middle on both nights; 0 landers with no
+        free place in 96; the seed 2 night's largest pot on 18
+        to 26 levels.
+     S4 at 113.50 and at 133.50 that pot has fewer levels than at
+        93.50.
