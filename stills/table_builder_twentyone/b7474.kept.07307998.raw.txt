@@ -1,0 +1,16 @@
+COMMAND timeout 120 python3 /tmp/b7474_read.py /home/user/prints/b7441.potcast.07307998.s2.ticks.txt
+FILE /home/user/prints/b7441.potcast.07307998.s2.ticks.txt | pots 1
+PUSH seed 2 Sal's pot at 15661 [alone] | pieces 34 | ticks 15662 to 15798 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 273 on 32 pieces; of another size 0 | first drawn at the end at its last height: 2 of 34
+   pairs of one pile both at their end under 6 mm apart in height: 273 on 107 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 152 | the most ticks before: 7 | pieces so standing: 29
+      the higher stack.Donnie.10 on 15684 the lower stack.Donnie.11 on 15685 (1 ticks)
+      the higher stack.Donnie.10 on 15684 the lower stack.Donnie.7 on 15686 (2 ticks)
+      the higher stack.Donnie.10 on 15684 the lower stack.Donnie.9 on 15686 (2 ticks)
+      the higher stack.Donnie.10 on 15684 the lower stack.Vince.11 on 15686 (2 ticks)
+      the higher stack.Donnie.10 on 15684 the lower stack.Vince.7 on 15685 (1 ticks)
+      the higher stack.Donnie.10 on 15684 the lower stack.You.11 on 15686 (2 ticks)
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 44 | ticks with any 7 | of one pile 13 | the largest: 5.98 mm, stack.Donnie.14 on its way through stack.Donnie.6 at its end, on tick 15683; that pair through on 4 ticks (15680 to 15683)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 223 | ticks with any 7 | of one pile 223 | the largest: 6.00 mm, stack.Vince.12 on its way through stack.Donnie.6 at its end, on tick 15680; that pair through on 2 ticks (15680 to 15681)
+ALL POTS OF THE FILE: pieces 34 | steps of +6.000 mm 273, of another size 0 | pairs at one height 273 | pairs higher first 152 | pairs from under 44 | pairs from over 223
+EXIT 0

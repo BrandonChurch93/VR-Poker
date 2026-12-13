@@ -1,0 +1,12 @@
+COMMAND timeout 120 python3 /tmp/b7474_read.py /home/user/prints/b7454.p1.potcast.cea4e0a2.s2.ticks.txt
+FILE /home/user/prints/b7454.p1.potcast.cea4e0a2.s2.ticks.txt | pots 1
+PUSH seed 2 Sal's pot at 15661 [alone] | pieces 34 | ticks 15662 to 15798 | rows with no drawn place 0
+   steps after a piece is drawn at its end place: of +6.000 mm 0 on 0 pieces; of another size 0 | first drawn at the end at its last height: 34 of 34
+   pairs of one pile both at their end under 6 mm apart in height: 0 on 0 ticks
+   pairs of one pile where the higher is drawn at its end before the lower: 2 | the most ticks before: 4 | pieces so standing: 2
+      the higher stack.Donnie.4 on 15689 the lower stack.You.9 on 15693 (4 ticks)
+      the higher stack.You.13 on 15751 the lower stack.You.11 on 15752 (1 ticks)
+   FROM UNDER (a piece on its way, its middle lower, its top above the underside of a piece at its end, their middles under 63 mm apart flat): pairs 5 | ticks with any 13 | of one pile 2 | the largest: 5.79 mm, stack.Donnie.8 on its way through stack.Vince.4 at its end, on tick 15723; that pair through on 1 ticks (15723 to 15723)
+   FROM OVER (its middle at or above the other's, its underside below the top of a piece at its end): pairs 28 | ticks with any 67 | of one pile 26 | the largest: 5.40 mm, stack.You.14 on its way through stack.Vince.10 at its end, on tick 15763; that pair through on 6 ticks (15763 to 15768)
+ALL POTS OF THE FILE: pieces 34 | steps of +6.000 mm 0, of another size 0 | pairs at one height 0 | pairs higher first 2 | pairs from under 5 | pairs from over 28
+EXIT 0
