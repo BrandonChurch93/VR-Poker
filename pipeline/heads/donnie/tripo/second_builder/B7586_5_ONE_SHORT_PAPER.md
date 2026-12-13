@@ -29,7 +29,7 @@ REACH it:
 - grade's red times 0.8: 2.9454; 1.64. Times 0.67: 2.4257; 1.35. (The
   road is closed, B7431 1.)
 - sky fill at 0: 3.8325; 2.14; 0.1166 (14 percent of the level).
-- my moved fill at 0.8, which no file holds: 2.14; 1.19; 0.41.
+- my moved fill at 0.8, which no file holds: 2.1460; 1.20; 0.4113.
 - scratch cheeks (the picture's texels changed): 3.5538; 1.98. A little.
 DO NOT reach it (H 3.68 to 3.72):
 - Donnie's top at 0 (3.6804), Donnie's fill at 0 (3.7114), the seat
@@ -91,7 +91,8 @@ Forecast, the PATCH (0 px clipped in each; falls on over 5):
 - G4: H 1.80 to 1.96 (reckoned 1.8816; 1.05 times P3's), level 0.40 to
   0.46. FALLS outside.
 The cheek's clipped px: B2 over 924, G4 over 1,077 (floors, reckoned);
-FALLS under. W and C: more than 466; FALLS at 466 or under.
+FALLS under. W: more than 466; FALLS at 466 or under. C: 466 or more;
+FALLS under 466.
 What it cannot tell: P3's own light; Sal and Vince; a mend. B2 and G4
 burn the cheek and the room: readings of the level alone.
 Records: b7586_one_read.reads.json, b7586_boxes.reads.json,
