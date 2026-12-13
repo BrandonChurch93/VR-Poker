@@ -1,0 +1,42 @@
+gt20_sheet_paper.txt -- A PAPER for the lead's ruling on a blind sheet of the stills of gt20_draw.print.txt (0cb34581), asked in
+Report 470 (B7480 (5): the sheet's tool is its own ask). Clock read 11:32:17 PM MT, Dec 12. On paper only: no tool exists, nothing
+is run, no file of record is read. It grants itself nothing. Nothing of a look is said; nothing here is a bar; nothing is called MET.
+The film file, 9,989,532 B (spare 10,468 B), is not opened by anything named here.
+
+1. WHAT THERE IS (MEASURED, the pushed print): twelve stills, 1280 by 720, under /dev/shm/join1/gt20_stills/, in no commit:
+   rough_placed (--head cf2fda54), rough_copy (--head 446df41e), film_placed (--head 29570caa); in each: close laugh (C6.21,
+   tick 60), close speak (C6.07, tick 14), seat laugh, seat speak. The cameras are most24.sh's own two (its line 33, read).
+   Between rough_placed and rough_copy one point, 1776, stands apart: 3.02, 3.29, 0.50, 0.55 px; it stands at about (523, 547)
+   and (589, 524) px in the close stills and (630, 378) and (641, 375) px in the seat stills.
+
+2. THE SHEET I WOULD ASK (form A): ONE PNG of 5 bands at drawn size, nothing scaled. Four bands are the four pairs (view x
+   face) of the ROUGH: the placed cut and the copy's cut side by side, THE SIDES SET BY LOT band by band; one band, a pair drawn
+   by lot, shows the same cut twice (which side's cut, by lot). The bands stand in an order drawn by lot. A band carries its
+   number and the letters L and R and nothing else: no tier, no view, no face, no side.
+   THE CUTS, most24_sheet_words.txt's own, fixed there before this draw: close x 240..879, y 320..719 (640 by 400 px); seat
+   x 531..730, y 230..429 (200 by 200 px). By the numbers of 1 above, 1776's place lies inside its cut in all four pairs.
+   THE LOT is the machine's own (random.SystemRandom): no seed in the tool, so the pushed tool does not give the key.
+
+3. THE FILM'S FOUR STILLS: a film cut beside a rough cut is told apart by more than the one point (the tiers differ in their
+   points: 28,273 against 7,439), so a blind band of film against rough does not ask the question of the point alone.
+   Two forms, for your choice; I take neither without your word:
+   form A alone: the film's stills are left off the sheet and go to you named, as a strip, in /dev/shm, attached to a mail to
+     you alone (not pushed: a named strip on a public branch beside the sheet gives the key);
+   form B: four more bands, each of THREE cuts by lot (placed rough, the copy, placed film), lettered L, M, R; nine bands in all
+     with the same-picture band.
+
+4. THE TOOL (gt20_sheet.py; words with forecast and bound pushed first; the tool pushed before its run; by python through the
+   guard alone; ONE start, no draw, no browser): reads the stills named in 1 and nothing else (no head file, no approved
+   picture); writes the sheet, the key gt20_sheet.KEY.txt and its print. Bound 60 s; no start with root or memory under
+   1,640 MB. THE PRINT'S COUNTS, for each rough pair: the px that differ (any channel, any amount) in the whole still, in the
+   cut, and in a box of 41 by 41 px about 1776's place of run 1; the greatest difference in levels; the box the differing px
+   lie in. Counts of px; no word on how anything reads to the eye. The print holds no line of the lot.
+
+5. WHERE THEY WOULD GO, each on your word alone: the print to my scratch branch; the key NEVER pushed, in no print, to you alone
+   in a mail of its own; the sheet alone in a commit under sheets/vince_head_second/ on my branch sheets/vince_head_second; to
+   the clerk by your hand (B7480 (5)), not by mine (B7103 (2)). The readers are to be given the sheet alone.
+   A LIMIT, said before any sheet exists: gt20_draw.print.txt is pushed and public and says where 1776 stands in each still and
+   that it stands higher in the copy's; a reader who has read it is not blind to the side.
+
+6. NOT IN THIS PAPER: a second make; a film make; any line under src; a head file of record, pin file or film file changed;
+   anything named, offered or laid; any word to a reader, the clerk or another builder.
