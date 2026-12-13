@@ -1,0 +1,12 @@
+fe5aba7b seed 10
+ card.38: lay y 740.8, lands y 742.9, floor 740.8; ride ticks lifted 16 of 29; least y now 701.3 -> 740.8; greatest ride step 34.7 -> 34.4 mm; go's way 307.2 -> 305.0 mm, ticks 13 -> 13, first step 45.4 -> 45.1 mm; least y on the go 740.8
+ card.46: lay y 741.1, lands y 742.9, floor 741.1; ride ticks lifted 16 of 29; least y now 701.6 -> 741.1; greatest ride step 34.7 -> 34.4 mm; go's way 370.1 -> 368.3 mm, ticks 15 -> 15, first step 47.7 -> 47.5 mm; least y on the go 741.1
+ card.7: lay y 741.3, lands y 743.1, floor 741.3; ride ticks lifted 16 of 29; least y now 701.9 -> 741.3; greatest ride step 34.7 -> 34.4 mm; go's way 351.6 -> 349.7 mm, ticks 15 -> 14, first step 45.3 -> 48.2 mm; least y on the go 741.3
+ card.8: lay y 741.6, lands y 743.7, floor 741.6; ride ticks lifted 16 of 29; least y now 702.2 -> 741.6; greatest ride step 34.7 -> 34.4 mm; go's way 361.3 -> 359.4 mm, ticks 15 -> 15, first step 46.6 -> 46.3 mm; least y on the go 741.6
+ card.49: lay y 740.1, lands y 743.4, floor 740.1; ride ticks lifted 16 of 29; least y now 700.7 -> 740.1; greatest ride step 34.7 -> 34.4 mm; go's way 426.7 -> 425.0 mm, ticks 18 -> 17, first step 46.1 -> 48.5 mm; least y on the go 740.1
+0743e0b4 seed 8
+ card.7: lay y 741.3, lands y 740.5, floor 740.5; ride ticks lifted 16 of 29; least y now 701.9 -> 740.5; greatest ride step 34.7 -> 34.4 mm; go's way 351.3 -> 349.7 mm, ticks 15 -> 14, first step 45.3 -> 48.2 mm; least y on the go 740.5
+ card.21: lay y 740.1, lands y 740.8, floor 740.1; ride ticks lifted 16 of 29; least y now 700.7 -> 740.1; greatest ride step 34.7 -> 34.4 mm; go's way 426.4 -> 425.0 mm, ticks 18 -> 17, first step 46.1 -> 48.5 mm; least y on the go 740.1
+ card.37: lay y 740.8, lands y 740.1, floor 740.1; ride ticks lifted 16 of 29; least y now 701.3 -> 740.1; greatest ride step 34.7 -> 34.4 mm; go's way 306.9 -> 305.0 mm, ticks 13 -> 13, first step 45.4 -> 45.1 mm; least y on the go 740.1
+ card.47: lay y 741.1, lands y 740.1, floor 740.1; ride ticks lifted 16 of 29; least y now 701.6 -> 740.1; greatest ride step 34.7 -> 34.4 mm; go's way 369.8 -> 368.3 mm, ticks 15 -> 15, first step 47.7 -> 47.5 mm; least y on the go 740.1
+ card.48: lay y 741.6, lands y 741.1, floor 741.1; ride ticks lifted 16 of 29; least y now 702.2 -> 741.1; greatest ride step 34.7 -> 34.4 mm; go's way 361.0 -> 359.4 mm, ticks 15 -> 15, first step 46.5 -> 46.3 mm; least y on the go 741.1

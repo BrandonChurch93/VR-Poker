@@ -4380,3 +4380,59 @@ ONE LINE: the cards ride at the row on the felt where the world has them, carrie
 goes from "cards_low" to "fold_lay" in the clip; that hold is 383 to 448 mm from the row at the touch and goes down
 34.5 mm (39.4 at its lowest), so the cards are drawn under the felt.
 I change nothing in the giver and mail no owner; the lead carries it. Nothing named, offered or laid.
+
+### 45.63 (B7273 (3), (4)): A PROPOSAL BY PAPER, no start, no make: a fold's riding cards at or over the felt's top
+B7273 received 5:48 PM MT. Nothing below is made. Line numbers are 0743e0b4's.
+WHOSE FILE: the reader's, src/scenes/table/handsteps.ts (the table's). Not the giver's.
+WHICH LINES: 283 to 284 (`inHold`), 300 (the ride), 303 (where the go begins), 315 (the same place in `landingTickOf`).
+THE CHANGE: one helper beside `inHold`, and the three lines that now write `add(steps.holdAt(x), inHold(move, steps))`
+call it instead:
+    /** Where the thing is in the hold on a tick, and never lower than the lower of where it lay and where it lands. */
+    const heldAt = (move: Readonly<HandMove>, steps: HandSteps, tick: number): Vec3 => {
+      const p = add(steps.holdAt(tick), inHold(move, steps));
+      const least = Math.min(move.from[1], move.to[1]);
+      return p[1] < least ? [p[0], least, p[2]] : p;
+    };
+By sum 1 file, about 9 lines in, 3 out. No import, no new WeakMap, no line of src/hands, src/shop or Sal's folder.
+WHY THE READER: it is the table's own file and one place for all three men. A floor in the giver would be Sal's
+scene's file and would hold for Sal alone.
+WHAT IT DOES NOT MEND: the cards still ride with no hold of his within about 280 mm; that lies in the giver or the
+clip (handsteps.ts line 68: at the touch the hold is within 30 mm of where the thing lies; the print: 383 to 448 mm).
+WHAT THE LEAST DRAWN y BECOMES, BY SUM from the two prints (kit/notes/b7252/tools/floor.py.txt, facts/floor.out.txt),
+ten cards: each card's floor is the lower of where it lay and where it lands, 740.1 to 741.6 mm; the least drawn y
+becomes 740.1 mm (now 700.7); rows under 740.0: 0 (now 131 and 145). 16 of the 29 ride ticks of each card are lifted.
+x and z are not changed. The greatest ride step goes from 34.7 to 34.4 mm.
+WHAT COULD TURN RED (NOT RUN; none is forecast green or red here):
+(i) the landing tick. The go begins higher, so its way is 1.4 to 2.2 mm shorter; by sum 4 of the 10 cards land one
+    tick sooner (15 to 14 ticks, 18 to 17), and their first step after the let go rises from 45.3 and 46.1 mm to 48.2
+    and 48.5 mm (the bar 60.0; `goFirstStepM` 50). `landingTickOf` is read by onmove.ts for the sound, so those cards'
+    sound moves one tick. Test files that name landingTickOf: scene.sal.handsteps, table.handsteps, table.touchlate,
+    table.touchtick, table.turnshort. Whether a row of the sound's pins those ticks: NOT TRACED.
+(ii) any row with a number pinned on a drawn place of a ride. 13 test files read the drawn place on a move:
+    men.followhand, men.moneyhand, men.reach.helpers, scene.sal.b720-hand-rule, scene.sal.b931-gather,
+    scene.sal.body-wholestep, scene.sal.handsteps, table.fansteps, table.handsteps, table.touchlate, table.touchtick,
+    table.turnshort, table.twonights. The floor holds for every ride of every man whose hold goes lower than both
+    ends. How many such rides the nights of record hold besides Sal's folds: NOT READ.
+(iii) by file, not red: table.handsteps line 69's made-up hold is 20 to 70 mm over where the thing lay (line 39); line
+    122 sets a cut move against an uncut one, both through the same helper.
+(iv) bar 9, if this went with the stamp's two lines: the diff would still name handsteps.ts alone; its other clauses
+    are not touched by sum.
+A NARROWER FORM, if the lead wants the least reach: the same helper with `move.kind === "fold" &&` before the
+compare. It reaches folds alone (of all three men) and takes (ii) away for every other kind of move.
+SECOND ROAD for the sum: the reader's form of the first step after the let go, way x (2t - 1) / t^2, gives for the
+ten cards as they are now 45.4, 47.7, 45.3, 46.6, 46.1 and 45.3, 46.1, 45.4, 47.7, 46.5 mm; the prints' greatest steps
+are the same ten numbers, 10 of 10. The ticks by sum (13 for card.38, 18 for card.49) are the prints' (at rest on
+23,697 and 23,702).
+THE ONE START THAT WOULD READ IT (after a make, which wants the lead's word: one scratch commit on 0743e0b4 with
+that change alone): the probe, seed 8 to tick 5,800, cards 7, 21, 37, 47, 48, as in 45.62. About 19 s (18.9 s
+MEASURED there); bound 23 s. It would read: rows under 740.0 (by sum 0), least drawn y (by sum 740.1), the
+greatest step, and the tick each card is at rest (by sum cards 7 and 21 one tick sooner). It reads no check of
+record; those are the 15 rows of 45.51, each a start of its own.
+(4) THE SECOND TABLE'S TWO TRIALS, read by hash (two fetches, one hash each): 72216020e0bc411bb94adf5055831f0e3708d7e1
+(parent 0743e0b4) and 584b454a73505ce9bbb6c71b6056e48c2c1e4ed2 (parent 72216020). Each changes one file,
+src/scenes/table/draw.ts: 12 in, 1 out at lines 1,844 to 1,864; then 15 in, 1 out at line 1,864. ONE LINE: not the
+same file and not the same lines as mine (handsteps.ts 283 to 315); his lines take the reader's place as the base
+of a riding card's pose and change its turn alone, for Donnie ("Its place is not touched", his own comment), so
+mine would change the y under his pose only where a fold of Donnie's rides lower than both its ends: NOT READ.
+(5) The joiner's 07307998: read as told; not fetched. My papers on 0743e0b4 stand.
+I mail no owner. Nothing named, offered or laid; no src or test of record changed; no make.
