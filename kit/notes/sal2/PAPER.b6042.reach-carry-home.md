@@ -7329,6 +7329,77 @@ F5. Root's low not under 2,085 MB; memory's low not under 3,000 MB.
 AS THEY STAND: a6f3a7a2 closed as not offered, on its branch; the two pins scratch, in no file of record; laughs.ts and
 laughover.ts untouched; nothing named, offered or laid; no bar, limit or test moved; nothing called MET.
 
+## 106. B7343: way A read once (scratch commit ed2cf91d, ONE start, 28 s); each forecast line beside its reading; the lead's bar for the cut's step, by paper (7:01 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) N3's chest FELL by 0.01: 2.49 deg read, 2.5 to 3.5 forecast.
+(b) The block's comment in man.ts is a6f3a7a2's ("over the going-over's own steps") and no longer says what the line
+    does: said in the bars' paper before the commit, not mended (one name in one line was the ruling).
+(c) In the scratch file the second pin of B7326 lost its one print line; its title and its limit are as worded.
+(d) NOT RUN on ed2cf91d: npx tsc --noEmit, the 11 files, the files of my rule, the build (B7343 (4)). The scratch file
+    is run by vitest, which does not check types.
+
+THE COMMIT: ed2cf91d5d9907063c0f0ae34c986706253850b7, agent/sal2-laugh-ease-a-trial, ONE commit over 0743e0b4, one
+file (src/scenes/sal/built/man.ts, 11 lines in, 1 out; sha256 ab55c5bfea4a...); against a6f3a7a2 one name in line 2623
+(s.actionSince to s.before.since). Scratch: not named to anyone, not offered, not laid. Bars and forecast pushed first:
+3db67b40923b9696d9abc916c98f989011422013.
+
+THE START (MEASURED: bash /dev/shm/b7343/run6.sh; timeout 50 npx vitest run tests/zz.sal2.b7343.scratch.test.ts
+--project unit, FACES dirs set): 7:00:10 to 7:00:38 PM, 28 s (the file 27 s), exit 1 as forecast: 1 file, 5 tests,
+3 passed (way A's three bars), 2 failed (the two pins of B7326). Root 2,109 MB before, least 2,095, 2,109 after;
+memory's least 6,093 MB. Whole nights walked 0. Tree back on ff16c96a, status 0, the scratch file out of tests/.
+Print: kit/notes/sal2/prints/b7343/b7343.wayA.txt.
+
+EACH FORECAST LINE BESIDE ITS READING
+N1 exit 1, 3 passed, 2 failed (the pins), 28 to 40 s: exit 1, 3 passed, 2 failed (the pins), 28 s. HELD.
+N2 sizes at 92380 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 then 1.0000: read the same to four places. HELD.
+N3 pitch step on the cut -6.8 to -8.0: -7.22 (3.00 to -4.22). HELD. Chest 2.5 to 3.5: 2.49. FELL by 0.01.
+   Head's whole turn 7.5 to 9.5: 8.14. HELD.
+N4 18924 and 19784 as they stood: sizes the same to four places on all 11 steps of each; pitch steps on the cut 0.05
+   and -0.06 deg. HELD. What it rested on, UNKNOWN before: the laughs were 12 and 16 drawn steps old when cut.
+N5 the laugh cut at 92380 began on 92364, 4 steps before: read so. HELD.
+N6 root's least not under 2,085: 2,095. HELD. Memory's least not under 3,000: 6,093. HELD.
+
+THE THREE CUTS BY NAME (way A, rough)
+- 18924 (idle cut a laugh begun 18876, 12 steps old; row B2.r01 to 18940): size 1.0000 0.7500 0.5000 0.2500 0.0000;
+  on the cut's step pitch 0.05 deg, head 0.97, chest 0.90. As it stood: the same sizes.
+- 19784 (idle cut a laugh begun 19720, 16 steps old; row D1.r03 to 19847): size 1.0000 0.9365 ... 0.3651; on the cut's
+  step pitch -0.06 deg, head 0.06, chest 0.24. As it stood: the same sizes.
+- 92380 (call cut a laugh begun 92364, 4 steps old; row D2.r02 to 92457): size 0.5000 0.6584 0.7999 0.9098 0.9778
+  1.0000 ...; on the cut's step pitch -7.22 deg, head 8.14, chest 2.49. As it stood 1.0000 x 11; -15.11, 17.06, 11.97.
+  a6f3a7a2: 0.0222 ...; -4.97, 5.95, 0.19. After the cut with way A: pitch -4.22 -2.14 4.26 1.61 3.49 6.47 10.04
+  12.91 12.19 11.96 11.96 (largest step +6.40 on 92388; as it stood +8.61 there, a6f3a7a2 +9.46); head's whole turn
+  by step 2.70 6.62 9.73 2.37 4.08 4.82 11.51 2.88 0.93 0.01; chest 3.00 2.06 10.18 0.50 0.33 0.85 11.89 1.38.
+FOUND IN THE SAME PRINT, not forecast, no row: an UNCUT step of a laugh as his own action on this night: tick 18920
+(the step before the cut at 18924; the laugh 11 steps old): head's whole turn 13.11 deg, chest 11.95, pitch +5.14 of
+it; and 11.48 / 10.40 on tick 18904. Which clip that laugh plays is not in the print: UNKNOWN.
+
+THE LEAD'S BAR, BY PAPER (B7343 (6)): "no step of the head on the cut's step larger than the largest step the same
+clip lays uncut on the same night". MY VIEW.
+What it reads by my prints, night.later 9, the head's whole turn (body.mount), rough:
+- the largest uncut step: 11.9 deg (92424, as it stood; 11.6 and 11.5 on 92392, 92408); or 13.11 (tick 18920) if that
+  laugh's clip is the same one: UNKNOWN.
+- as it stood: 17.06 on the cut. RED against 11.9 and against 13.11.
+- way A: 8.14 MEASURED. GREEN.
+- way A': NOT READ; RECKONED about 6 (5.98 with nothing laid, 5.95 a6f3a7a2). GREEN by reckoning.
+- a6f3a7a2, closed: 5.95. GREEN. Nothing laid over: 5.98. GREEN.
+What it leaves unsaid, the pitch first:
+1. THE PITCH. The whole turn mixes the ways a head turns. The cut's step is nearly all pitch (as it stood -15.11 of
+   17.06; way A -7.22 of 8.14); the clip's beats are not (-0.3, +0.8, 0.0 on 92392, 92408, 92424; +5.14 of 13.11 on
+   18920). A cut's step of 11.9 deg all in pitch would read green. Worded in pitch alone it has no clip to stand on:
+   the largest uncut pitch steps of the night are the look's own (-11.00 on 92372 and 92376), the faces' side, and
+   with nothing laid the cut's step is already -5.00.
+2. THE DROP. It reads green on a6f3a7a2 and with nothing laid over: it does not say the body goes on laughing.
+3. THE MEASURE MOVES. All three of Sal's laughs on this night were cut: the uncut steps are those before or after a
+   cut, and they change with the size laid (92392: 11.6 as it stood, 9.73 with way A). On a night with no uncut beat
+   of that clip the bar has nothing to read against. It also makes the clip's rocks (found, not mended, not called a
+   fault) the measure: smaller rocks would tighten it by themselves.
+4. The steps after the cut (way A: pitch +6.40 on 92388, head 9.73 on 92392), the picture at the seat, any eye.
+
+AS THEY STAND: ed2cf91d and a6f3a7a2 scratch, on their branches, named to no one, not offered, not laid (a6f3a7a2
+closed as not offered); the pins and bars scratch, in no file of record, not reworded; laughs.ts and laughover.ts
+untouched; no bar, limit or test of record moved; nothing called MET. KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7662,3 +7733,5 @@ ADDED with section 103 (B7312): the strip of both ways is drawn and pushed (two 
 ADDED with section 104 (B7326): two scratch rows, both titled pin, read in ONE start of 56 s: red on 0743e0b4's man.ts (size 1.0000 on the cut; 15.11 deg), green on a6f3a7a2 (0.0222; 4.97 deg). Their limits come from the trial's own reading and from the faces' owner's 5.00; from no approved picture and no reader. Found, not mended: the body's laugh dropping at the cut with a6f3a7a2 is my own line's (man.ts 2621 to 2625); on the idle cuts at 18924 and 19784 it does not come back whole (0.1001, 0.5055 at most).
 
 ADDED with section 105 (B7338): a6f3a7a2 is CLOSED AS NOT OFFERED by the lead (the moving laugh does not come back whole after two of the three cuts); it stays on its branch. By file the 15.11 deg is the laugh's share going 0.3416 to 1.0000 in one step (the cut came 4 steps into the laugh's 9-step going-in). Way A (my view, on paper, not built): the size after a cut follows the going-in an uncut laugh would have had.
+
+ADDED with section 106 (B7343): way A is made on scratch (ed2cf91d, agent/sal2-laugh-ease-a-trial, one file, not offered) and read once, 28 s: at 92380 the size goes 0.5000 to 1.0000 in six steps, the pitch step on the cut is -7.22 deg, head 8.14, chest 2.49; the idle cuts at 18924 and 19784 are laid as they stood. tsc and the 11 files NOT RUN on it.

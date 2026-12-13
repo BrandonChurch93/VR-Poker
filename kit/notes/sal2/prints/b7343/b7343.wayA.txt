@@ -1,0 +1,33 @@
+K7343 THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+K7343 ONE night in part: night.later seed 9, capture, autoplay true, to tick 92420 in 22685 ms; whole nights walked 0
+K7343 cut 18924: action "idle", cut of a laugh true; the laugh begun 18876 (12 drawn steps before the cut); row B2.r01 sounds to 18940
+K7343 cut 18924: size laid from the cut: 1.0000 0.7500 0.5000 0.2500 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+K7343 cut 18924: as it stood (B7326's print):  1.0000 0.7500 0.5000 0.2500 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000 0.0000
+K7343 cut 18924: pitch deg from 5 steps before: -6.68 -7.16 -7.40 -7.40 -2.26 -2.21 -1.39 -0.72 1.30 1.12 1.19 1.48 2.49 4.81 8.29 12.68
+K7343 cut 18924: head's whole turn a step, deg: 11.48 0.66 0.28 0.00 13.11 0.97 0.90 0.96 4.09 1.92 0.12 0.40 1.14 2.37 3.56 4.74
+K7343 cut 18924: chest's turn a step, deg:      10.40 1.31 0.41 0.00 11.95 0.90 1.67 2.05 4.62 3.38 0.22 0.66 1.72 2.51 2.94 2.21
+K7343 cut 18924 ON THE CUT'S STEP: size 1.0000; pitch -2.26 to -2.21, a step of 0.05 deg; head 0.97 deg; chest 0.90 deg
+K7343 cut 19784: action "idle", cut of a laugh true; the laugh begun 19720 (16 drawn steps before the cut); row D1.r03 sounds to 19847
+K7343 cut 19784: size laid from the cut: 1.0000 0.9365 0.8730 0.8095 0.7460 0.6825 0.6190 0.5556 0.4921 0.4286 0.3651
+K7343 cut 19784: as it stood (B7326's print):  1.0000 0.9365 0.8730 0.8095 0.7460 0.6825 0.6190 0.5556 0.4921 0.4286 0.3651
+K7343 cut 19784: pitch deg from 5 steps before: -2.10 -2.00 -2.00 -2.00 -2.19 -2.25 -1.79 0.92 -0.07 -1.13 5.45 7.13 5.25 4.64 9.24 8.52
+K7343 cut 19784: head's whole turn a step, deg: 0.00 0.10 0.00 0.00 0.19 0.06 0.47 2.71 0.99 1.06 6.58 1.68 1.87 0.61 4.60 0.72
+K7343 cut 19784: chest's turn a step, deg:      0.00 3.24 0.24 0.00 3.24 0.24 1.40 4.23 1.00 1.21 8.88 3.56 0.49 0.25 4.88 0.72
+K7343 cut 19784 ON THE CUT'S STEP: size 1.0000; pitch -2.19 to -2.25, a step of -0.06 deg; head 0.06 deg; chest 0.24 deg
+K7343 cut 92380: action "call", cut of a laugh true; the laugh begun 92364 (4 drawn steps before the cut); row D2.r02 sounds to 92457
+K7343 cut 92380: size laid from the cut: 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+K7343 cut 92380: as it stood (B7326's print):  1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000 1.0000
+K7343 cut 92380: pitch deg from 5 steps before: 30.00 30.00 25.00 14.00 3.00 -4.22 -2.14 4.26 1.61 3.49 6.47 10.04 12.91 12.19 11.96 11.96
+K7343 cut 92380: head's whole turn a step, deg: 0.00 0.33 5.56 11.82 11.99 8.14 2.70 6.62 9.73 2.37 4.08 4.82 11.51 2.88 0.93 0.01
+K7343 cut 92380: chest's turn a step, deg:      0.00 0.00 0.00 2.85 4.15 2.49 3.00 2.06 10.18 0.50 0.33 0.85 11.89 1.38 0.56 0.16
+K7343 cut 92380 ON THE CUT'S STEP: size 0.5000; pitch 3.00 to -4.22, a step of -7.22 deg; head 8.14 deg; chest 2.49 deg
+     ✓ pin, way A's own curve: rough: at tick 92380 (cut 4 drawn steps into the laugh) the size laid from the cut's step is 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000 and stays 1.0000 to tick 92420, each within 0.0005 2ms
+     ✓ pin, no drop: rough: at tick 92380 the size laid from the cut's step is never under 0.3416 (the share the pose held on the step before, by file) and on the cut's step is over it by 0.16 or less 0ms
+     ✓ pin, a laugh whole when cut is laid as it stood: rough: from the cuts at ticks 18924 and 19784 the size laid on each drawn step is within 0.0005 of 0743e0b4's (B7326's print) 1ms
+     × pin, the trial's own curve: rough: a laugh the game's action cut is not laid over whole on the cut's step: its size there is 0.05 or under, it grows by 0.20 or under a drawn step, and is whole on the tenth drawn step where the row still sounds (night.later 9, the list read: ticks 18924, 19784, 92380) 4ms
+     × pin, 5.00 is the faces' owner's number as he measured and the trial reads 4.97: rough: on the cut at tick 92380 of night.later 9 the head's pitch moves 5.00 degrees or under in the cut's drawn step 1ms
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 2 ⎯⎯⎯⎯⎯⎯⎯
+AssertionError: size laid on the cut's step, tick 18924: expected 1 to be less than or equal to 0.05
+AssertionError: pitch step on the cut, deg: expected 7.218359757047308 to be less than or equal to 5
+ Test Files  1 failed (1)
+      Tests  2 failed | 3 passed (5)
