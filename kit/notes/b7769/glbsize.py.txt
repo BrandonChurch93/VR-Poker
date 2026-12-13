@@ -1,0 +1,32 @@
+# Reads the JSON chunk of a GLB alone and prints, for each node whose name or mesh name matches, the height
+# (y extent), width (x) and depth (z) in mm of its POSITION accessors' min/max, through the node's own and its
+# parents' scale and rotation (bounds of the 8 corners). Writes nothing.
+import json, struct, sys, re, itertools
+def mat(n):
+    if 'matrix' in n:
+        m = n['matrix']; return [[m[c*4+r] for c in range(4)] for r in range(4)]
+    t = n.get('translation', [0,0,0]); q = n.get('rotation', [0,0,0,1]); s = n.get('scale', [1,1,1])
+    x,y,z,w = q
+    R = [[1-2*(y*y+z*z), 2*(x*y-z*w), 2*(x*z+y*w)],[2*(x*y+z*w), 1-2*(x*x+z*z), 2*(y*z-x*w)],[2*(x*z-y*w), 2*(y*z+x*w), 1-2*(x*x+y*y)]]
+    return [[R[r][c]*s[c] for c in range(3)] + [t[r]] for r in range(3)] + [[0,0,0,1]]
+def mul(a,b): return [[sum(a[r][k]*b[k][c] for k in range(4)) for c in range(4)] for r in range(4)]
+pat = re.compile(sys.argv[2], re.I)
+for path in sys.argv[1].split(','):
+    f = open(path,'rb'); magic, ver, total = struct.unpack('<4sII', f.read(12)); ln, typ = struct.unpack('<I4s', f.read(8)); j = json.loads(f.read(ln)); f.close()
+    nodes = j.get('nodes', []); parent = {}
+    for i,n in enumerate(nodes):
+        for c in n.get('children', []): parent[c] = i
+    print(path.split('/')[-1], 'nodes', len(nodes), 'meshes', len(j.get('meshes', [])), 'extensions', ','.join(j.get('extensionsUsed', [])) or 'none')
+    for i,n in enumerate(nodes):
+        if 'mesh' not in n: continue
+        m = j['meshes'][n['mesh']]; name = n.get('name','') + ' / ' + m.get('name','')
+        if not pat.search(name): continue
+        M = mat(n); p = i
+        while p in parent: p = parent[p]; M = mul(mat(nodes[p]), M)
+        lo = [1e9]*3; hi = [-1e9]*3
+        for pr in m['primitives']:
+            a = j['accessors'][pr['attributes']['POSITION']]
+            for cx in itertools.product(*zip(a['min'], a['max'])):
+                w = [sum(M[r][c]*cx[c] for c in range(3)) + M[r][3] for r in range(3)]
+                lo = [min(lo[k], w[k]) for k in range(3)]; hi = [max(hi[k], w[k]) for k in range(3)]
+        print('  %-58s tall %6.1f  wide %6.1f  deep %6.1f mm; y from %7.1f to %7.1f' % (name[:58], (hi[1]-lo[1])*1000, (hi[0]-lo[0])*1000, (hi[2]-lo[2])*1000, lo[1]*1000, hi[1]*1000))

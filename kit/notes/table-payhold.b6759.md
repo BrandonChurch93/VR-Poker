@@ -8419,3 +8419,16 @@ READS NOW TO BE MADE, reading only, no line typed, no start, no fetch:
  c. for a man's resting hand: a grep of "hand" with "height", "thick", "rest" over src/scenes/table/*.ts and config/*.json alone. No file of the men's, the hands', the shop's or the heads' is opened; if the height stands only there, it is said UNKNOWN, NOT OPENED.
  d. a grep over tests/*.ts (file names and line numbers, then the lines) of reads of a stack's height: "p[1]", ".p\[1\]", "levels", "level", "height", "tall", "over the felt", joined with "pot", "heap", "stack"; then the lines found, in whichever test files hold them.
 Nothing named, offered or laid. No bar MET.
+
+## 45.242 (12:21:06 PM MT, Dec 13) B7769 4, the reads so far and THE NEXT READS NAMED BEFORE THEY ARE MADE. No start, no line typed
+MADE (named at 45.241 a, c, d): kinds.ts l.37, l.39, l.44 to l.47, l.51 (sizes); a grep of "scale", "kind.size", ".glb" over draw.ts (it printed l.195, l.741, l.742, l.1019, l.1020, l.1073, l.1285, l.1286 and others); the grep c (it printed lines of landing.ts, money.ts, letgo.ts, serve-list.ts and others); the grep d over tests/*.ts, which printed lines of 30 and more test files, the hands' and the men's tests among them (by line, not opened further).
+SLIP SAID: grep d was too wide; a second, narrower grep over tests/*.ts ("pot" or "heap" on one line with "p[1]", ".y", "feltY", "level", "highest", "height", "tall") was made as a part of d: 7 files hold such a line.
+NEXT, reading only:
+ e. src/scenes/table/landing.ts l.48 to l.66 (the resting hands as boxes).
+ f. src/scenes/table/draw.ts l.441 to l.490 (part to mesh names), l.1060 to l.1080 (the scale the loaded props are drawn at), l.735 to l.745.
+ g. public/models/table/table_props.rough.glb and table_props.film.glb: the JSON chunk alone, by kit/notes/b7769/glbsize.py.txt (sha256 db764ac38451e1b08e341ab99819c042610fdc5ae706b412a3c41743f4483e4a; python, writes nothing; no node, no test, no build): the y, x, z extent of the meshes named glass, bottle, ashtray, stack, keys, cigar, lighter. If the files are not in the tree (a partial clone), said so and not fetched.
+ h. tests/men.reach.helpers.ts l.165 to l.180 and a grep of that function's name over tests/*.ts (a line of d: "how far over the felt the highest of the stacks stands"); reading only.
+ i. a grep over tests/table.*.ts and tests/scene.*.ts of 'spot === "pot"', 'spot !== "pot"', "inPot", "potStacks" (file names and counts), then in those files the lines with "p[1]".
+ j. src/scenes/table/money.ts on 8f1ae744 l.338 to l.350 (a line grep c printed).
+ k. a grep of "palm", "knuckle", "HAND\.", "handTall", "handHigh" over src/scenes/table/*.ts and config/*.json for a hand's height.
+Nothing named, offered or laid. No bar MET.
