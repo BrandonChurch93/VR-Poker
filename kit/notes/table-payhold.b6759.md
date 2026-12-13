@@ -7045,3 +7045,13 @@ type no line. What follows is the lead's to rule.
 
 NOT DONE: a second start; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1.
 The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED. No bar MET.
+
+## 45.116 B7609 4: the reads named before they are made
+
+Written at 3:44:15 AM MT (clock read by the command that wrote this line). Zero starts, zero processes.
+READS NAMED (by file only: git show, git grep, git diff on commits I hold; no start, no fetch of his branch, nothing typed):
+- src/scenes/table/onmove.ts: landingOf, underYet (if my tree has it), stepsOnMove, moveOf's caller, placeOnMove's caller, lowerEndOf,
+  drawnOnMove, onMoveOf, notOutYet; on 0743e0b4, 07307998, c3d3f898 and d8ea58d1.
+- src/scenes/table/handsteps.ts: moveOf, stampMen, waitingForHisAction. src/scenes/table/things.ts: pileUnder, layAt, pathAt, pathEnd.
+- src/scenes/table/money.ts: pileAt, bringStacks, stepHeldStacks, pushToPot, and where a top up's stack is made.
+- my kept prints under kit/notes/ of the plays named (seed 3; the ticks 62,126 and 62,138 if I hold any).
