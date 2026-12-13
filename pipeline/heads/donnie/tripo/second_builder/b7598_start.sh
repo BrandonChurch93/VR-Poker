@@ -22,6 +22,8 @@ for R in G4 B2; do
   echo "$R: before its launch: pgrep $N; memory $M MB; root $ROOT MB; $(( $(date +%s) - S0 )) s"
   if [ "$N" != 0 ] || [ "$M" -lt 4900 ] || [ "$ROOT" -lt 1640 ]; then echo "$R: NOT LAUNCHED; it ends here"; break; fi
   timeout 145 node one_start_runs_X_then_Y_one_text_each.tool.mjs /tmp/w/j3 "$OUT/$R" film 140 night.later 3 100 600 60 0,1.2,0.9 0.79,1.25,0 70 "" "$R" > "$OUT/start.$R.log" 2>&1
-  echo "$R: exit $?; $(( $(date +%s) - S0 )) s"
+  E=$?; echo "$R: exit $E; $(( $(date +%s) - S0 )) s"
+  # B7603 3: my paper does not say what the second does when the first stops itself, so the second is NOT BEGUN then.
+  if [ "$E" != 0 ]; then echo "$R: its launch did not end at 0; the next is NOT BEGUN (B7603 3)"; break; fi
 done
 echo "seconds $(( $(date +%s) - S0 )); pgrep after $(np); memory $(mem) MB"

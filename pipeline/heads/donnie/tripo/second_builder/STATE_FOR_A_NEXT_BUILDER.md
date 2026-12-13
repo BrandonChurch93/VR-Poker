@@ -6279,3 +6279,15 @@ Not granted: a second start; any retry; any line under src, config or tests; any
 Nothing named, offered or laid. No bar MET.
 Mail by 3:41 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7603 3: before the start, written 3:10 AM MT Dec 13
+
+The forecasts are the paper's at de83a57f0; nothing of them is changed.
+ONE change to my script b7598_start.sh after the grant, parsed by
+bash -n, pushed before the start: B7603 3 says "if the paper does not
+say, the second is not begun". My paper does not say what the second
+launch does when the first stops itself, so the script now ends when a
+launch does not end at 0 and the second is NOT BEGUN. Nothing else is
+changed. The command: timeout 312 bash b7598_start.sh "B7603 3", alone,
+one foreground command, poll only. No retry, no second start. The read
+after: b7555.driver.py in read mode, sets from still A.
