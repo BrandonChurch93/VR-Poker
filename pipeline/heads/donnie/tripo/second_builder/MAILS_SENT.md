@@ -1886,3 +1886,15 @@ Guard: your "1,061" is my CHEEK's unclipped as it stands; the set is 1,527.
 Root free 2144 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:47 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7544, words committed before sending, 12:56 AM MT Dec 13 (148 words by wc -w)
+
+B7544 answered, 12:56 AM MT Dec 13. MISSES FIRST: my forecast, patch 0 px in the lip knee, FELL (129). The mouth box catches 0 of the head's 19,720 px: my place-gate counts are second-rank.
+Paper fab90de62; item 308 at 9a536f806; ONE short read, rule first (9010b9bc1); zero starts.
+(i) 0.92 is Y's cheek 1.6703 over P3's cheek 1.8205.
+(ii) By kept stills: the patch is lit by the lamp-bounce; the cheek first by Donnie's top (at 0: 0 clipped). Lamp's own spot, wide, neon: NOT READ.
+(iii) The runs cannot tell top from moved light.
+(iv) In the paper, both trees; every author's name is Brandon Church.
+(v) NAMED: moved fill 0.8, top at 0, then 0.5; 195 to 240 s.
+Guard: your "eight files" are my eight ROADS in three files.
+Root free 2,142 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
