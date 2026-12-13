@@ -1,0 +1,43 @@
+gt16_words.txt -- the words, the rule, the forecast and the bound of the ONE read by file granted by the lead's B7434 (5). Written
+after 10:12 PM MT, Dec 12 (clock read 10:12:30 PM), before the tool's file exists. No make, no start, no draw; nothing is written to
+any head file; the tool writes its print alone. The film file, 9,989,532 B (spare 10,468 B), is not opened.
+
+THE READ (gt16_ways.py, bound 60 s, one process alone, through the guard), on the placed rough cf2fda54:
+ (0) The controls of gt14_fold.print.txt (12dada15) read again: 167.0 degrees between triangles 4022 and 4023 at the fold's laugh
+     (the 22 shapes of dark_line.onf4a01da7.json); the least move of 1776 that brings that side under 45 degrees found again by the
+     same search: 0.765 mm, the side then 6.57. That move, a vector d, is the move both ways lay. If a control does not read so, the
+     tool stops there.
+ (1) THE COUNT ASKED IN B7434 (7): of the head's shapes, how many hold a move for point 1776 (a shape kept as a short list holds one
+     if its list names 1776; a shape kept whole holds one if row 1776 is not all zero), beside my Dec 9 forecast of 47 of 68.
+ (2) FOR EACH OF THE LAUGH'S 22 SHAPES at its weight: 1776's own move in mm; 1776's move less the move of the place on the side
+     1689 - 1767 that 1776 stands over at the laugh (the two ends' moves mixed at its share along the side), measured along the
+     ACROSS WAY (in 4023's plane at the laugh, square to the side, plus = toward 1870); the side's own move there along the same way;
+     and, beside, how far across the side 1776 stands with that shape alone laid, and with every shape but that one laid.
+ (3) THE TWO WAYS, in memory, nothing written:
+     WAY (i): every one of the laugh's shapes that holds a move for 1776 takes, at row 1776, d times its weight over the sum of the
+              squares of those weights.
+     WAY (ii): ONE shape takes d over its weight. THE RULE FOR WHICH, fixed here: the shape of (2) whose "1776 less the side's place"
+              along the across way is the greatest toward 1870.
+     Under both the fold's laugh gets d exactly.
+ (4) THE FACES OF THE LIST, fixed here: the fold's laugh (the spec); presets.json's faces rest, laugh, scowl, sideEye and its more,
+     smile; the shapes of row 585 (jawOpen 0.50) and the faces' own laugh as gt11_rows.py lines 25 to 28 hold them; the page's laugh
+     at tick 60 (/tmp/vh/pw/laugh.film.json); the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json); and the three close
+     stills of Dec 9's draw by their own weights (/tmp/vh/foldpoint/draw/make_rough/weights.jsonl: rest, laugh, spoken), where that
+     file gives them. A face whose file does not read as shapes is printed NOT READ, by name.
+     At each face, for the placed file, way (i) and way (ii): row A (the band's sides over 90 degrees, and the greatest with its two
+     triangles), the side 4022 - 4023, how far across the shared side 1776 stands, and 1776's added move in mm.
+ (5) ROW B as rough_fold_point.py's reads() sums it (stored normals of the band against the fold's laugh's own surface, points of one
+     place taken as one), for the placed file and with d laid; and beside, the same sum at each face under each way.
+ NOT SAID by it: anything of a still, of A9 (c), of any test row; no word on a look. The tool's names are not checked (no pyflakes).
+
+FORECAST, guesses, with what each stands on:
+ Q1 the controls of (0) read as written there (gt14_fold.print.txt).
+ Q2 the count of (1) is 47 of 68 (my bars of Dec 9; trusted little, it was a forecast then).
+ Q3 the shape of way (ii) by the rule is jawOpen (1776 drops about 18 mm at the laugh by gt14's places; a guess, trusted little).
+ Q4 under both ways row A at the fold's laugh reads 0 sides over 90 and the greatest 44.9 between triangles 1609 and 4110, and
+    at presets' rest nothing differs from the placed (no shape there moves 1776, or the same sides).
+ Q5 under each way at least one face of the list other than the fold's laugh moves 1776 by MORE than 0.765 mm (row 585's shapes
+    carry jawOpen 0.50 against the laugh's 0.36).
+ Q6 at no face of the list does the count of sides over 90 RISE above the placed's, under either way. Trusted least.
+ Q7 exit 0 in 1 to 30 s; the tool's peak of memory under 300 MB; root's free MB unchanged.
+BOUND: 60 s, the tool's own alarm. No run with root or memory under 1,640 MB; both read before and after.
