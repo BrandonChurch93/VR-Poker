@@ -4961,8 +4961,8 @@ K3 HELD: on the 25 cards, over 545 rows a fold on each tree, the greatest differ
 0.00 mm; the rows whose part of the way differs: 0; the tick each card comes to rest is the same on both, 25 of 25.
 SECOND ROAD (awk on the whole prints, asking no part and no kind of a row): under 740.0 as it stood 145, 132, 0, 127, 0;
 with the floor 0 on each; the lowest 700.7 mm on A, B, D: the same as cmp.py's.
-READ NOW: 9 of Sal's 136 folds (variant 0: 3, counting seed 10's stamped "idle"; variant 1: 3; variant 2: 2; and
-seed 10's). Of the folds read that play variant 1 or 2, each one (5 of 5, seeds 8, 1, 14, 14, 19) goes under as it
+READ NOW: 9 of Sal's 136 folds (stamped "fold": variant 0: 3; variant 1: 3; variant 2: 2; and seed 10's, stamped
+"idle" on 0743e0b4, 131 rows under by 45.67). Of the folds read that play variant 1 or 2, each one (5 of 5, seeds 8, 1, 14, 14, 19) goes under as it
 stood; of the stamped folds of variant 0 read (3: seeds 3, 19, 19), none. NOT READ: 127.
 (6a) THE FLOOR'S OWN TEST, WRITTEN, NOT RUN, NOT TYPE-CHECKED: scratch commit 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e
  on f4ea5788, branch agent/blender-table-trial-foldfloor0743-test, path tests/table.foldfloor.test.ts (110 lines, blob
@@ -4987,3 +4987,5 @@ stood; of the stamped folds of variant 0 read (3: seeds 3, 19, 19), none. NOT RE
  same tree (889276a3). `git merge-tree --write-tree f4ea5788 07307998`: exit 0, NO CONFLICT, tree 98c830b9, in which
  handsteps.ts is f4ea5788's blob (1c32b0b5). So by git the floor would move there with no conflict. NOT MADE, not run there.
 A read on scratch calls no bar MET. Nothing is named, offered or laid.
+
+MENDED in 45.77 (my own slip of words): the tally of the 9 read is 3 + 3 + 2 stamped "fold" and seed 10's beside them; no number of a row is changed.
