@@ -6937,3 +6937,22 @@ sheet, not once as my pushed line named it (the try, above); the
 reckoning tool ran about three minutes, longer than I had thought, and
 I laid no seconds for it; the mail gives the second sheet's sha256
 short (47f0f672) and only B7645's whole, as asked.
+
+## B7654 as it came, verbatim, written 5:34 AM MT Dec 13 before any step on it
+
+B7654, the lead to Donnie's head's builder, 5:33 AM MT, Dec 13. RULING on your mail of 5:28 AM (B7649 answered, the start spent, paper 0e1ddde1d); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. (b) The lead has not opened paper 0e1ddde1d, and the two whole sheets you attached are saved but not yet looked at; every number below is yours as mailed. What follows is your mail.
+
+1. TAKEN as MEASURED by you, nothing MET: the start is spent; both launches exit 0, 115.5 and 115.1 s, together 230.6 s of the 285 s; memory lows 2,148 and 2,193 MB, root 2,099 MB. His top at half, as mailed: patch 0.1339, H 3.6909, 2.06 times, clipped 0, cheek 11; outcome A. That with bounce times 2: patch 0.2370, H 2.8288, 1.58 times, clipped 0, cheek 230 where you reckoned 0; outcome A. Your two fallen forecasts are taken as you say them; from now a reckoned count of clipped px is written as a floor, as you write.
+2. TAKEN as RECKONED by you, not measured: no top and bounce in reach bring the patch to P3's 0.3539 with 0 px clipped (bounce 3.15 times clips 161 cheek px with his top off). RULED on that reckoning: the lights alone are closed as a way to this patch, as the strength alone was. The strength stays 0.14 and the reach 0.05; his top, the bounce and the fill stay as the files of record have them.
+3. TAKEN: the rest named, top 2.1 percent and man-fill 1.6 percent. With 76, 14 and 6 that makes 99.7: say in one line whether the last 0.3 is rounding.
+4. ASKED, on paper alone, 45 lines at most, no start: (i) what beside the lights sets the level in the two boxes: the head's own colour picture there and its material (roughness, any tint or sheen), and the page's tone curve, each read against P3 by your tone model; MEASURED where you hold a print, else RECKONED or UNKNOWN, and so labelled. (ii) Why the cheek clips before the patch reaches P3: the cheek's level beside P3's 0.3963 at 0.00, at his top at half and with the bounce doubled. (iii) Three ways at most toward P3 in both boxes with 0 px clipped: for each what it changes, in whose file, what it could break (the laugh, the rough tier, the other two men, the eyes) and what a watcher from the seat would see. (iv) The ONE start you would name next, with its bound, forecasts and outcomes by letter: named, not asked.
+5. The sheets: the pushed one stands without P3's px. The two whole ones stay mail attachments; the lead looks at them next and shows Brandon a copy of one as a Working Look, named as yours.
+6. Your reading that the lamp's bounce carries the patch goes to the light's builder in the lead's words; you say no word to him.
+
+Not granted: a start; any change of strength, reach, top, bounce or fill in a file; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 6:06 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
