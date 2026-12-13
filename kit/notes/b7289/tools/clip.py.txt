@@ -1,0 +1,36 @@
+# BY SUM, no start (B7289): what the probe's rows become on f4ea5788 for seed 8's five given-up cards, from the print of 45.62
+# (0743e0b4, as it stood). The reader on f4ea5788 gives out the same place with its height no lower than the lower of
+# where the card lay (move.from) and where it lands (move.to); no tick is reckoned from it. So each row is the old row, y clipped.
+# With a second argument (the new print) it sets the two prints side by side, row by row.
+import re,math,sys
+def load(F):
+    P={}
+    for l in open(F):
+        m=re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)",l)
+        if m: P.setdefault(m[1],{})[int(m[2])]=dict(step=float(m[3]),dr=tuple(map(float,m.groups()[3:6])),part=m[10])
+    return P
+cards=("card.7","card.21","card.37","card.47","card.48"); touch,letgo,last=5724,5752,5800
+A=load(sys.argv[1]); B=load(sys.argv[2]) if len(sys.argv)>2 else None
+def stats(c,rows):
+    ts=[t for t in sorted(rows) if touch<=t<=last]
+    onway=[t for t in ts if A[c][t]['part'] in('rides','goes')]
+    lands=max(onway)+1
+    steps={t:math.dist(rows[t],rows[t-1]) for t in ts if t-1 in rows and t>touch}
+    return dict(least=min(rows[t][1] for t in onway),under=sum(1 for t in onway if rows[t][1]<740.0),ride=max(steps[t] for t in onway if A[c][t]['part']=='rides' and t in steps),go=max(steps[t] for t in onway if A[c][t]['part']=='goes'),lands=lands)
+tot=[0,0]
+for c in cards:
+    now={t:A[c][t]['dr'] for t in A[c]}
+    fl=min(now[touch][1],now[last][1])
+    new={t:(p[0],max(p[1],fl),p[2]) if touch<=t<=last else p for t,p in now.items()}
+    s0,s1=stats(c,now),stats(c,new); tot[0]+=s0['under']; tot[1]+=s1['under']
+    print(f"{c}: lay y {now[touch][1]}, at rest y {now[last][1]}, floor {fl}; as it stood: least y {s0['least']}, rows under 740.0 {s0['under']}, greatest step riding {s0['ride']:.1f} going {s0['go']:.1f} mm, at rest from tick {s0['lands']} | BY SUM with the floor: least y {s1['least']}, rows under 740.0 {s1['under']}, greatest step riding {s1['ride']:.1f} going {s1['go']:.1f} mm, at rest from tick {s1['lands']}")
+    if B:
+        got={t:B[c][t]['dr'] for t in B[c]}
+        onway=[t for t in sorted(B[c]) if touch<=t<=last and B[c][t]['part'] in('rides','goes')]
+        g=dict(least=min(got[t][1] for t in onway),under=sum(1 for t in onway if got[t][1]<740.0),lands=max(onway)+1)
+        gs=max(B[c][t]['step'] for t in onway)
+        dxz=max(max(abs(got[t][0]-new[t][0]),abs(got[t][2]-new[t][2])) for t in new if t in got)
+        dy=max(abs(got[t][1]-new[t][1]) for t in new if t in got)
+        part=sum(1 for t in A[c] if t in B[c] and A[c][t]['part']!=B[c][t]['part'])
+        print(f"   READ on the new print: least y {g['least']}, rows under 740.0 {g['under']}, greatest printed step on the way {gs:.1f} mm, at rest from tick {g['lands']}; against the sum over {len([t for t in new if t in got])} rows: greatest difference x or z {dxz:.2f} mm, y {dy:.2f} mm; rows whose part differs {part}")
+print(f"rows under 740.0, the five cards: as it stood {tot[0]}, by sum with the floor {tot[1]}")
