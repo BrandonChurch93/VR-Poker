@@ -1,0 +1,146 @@
+B7454 (2): THE ONE START OF TWO PROCESSES ON THE SCRATCH TIP
+cea4e0a2, AND ITS FORECAST LINE BY LINE
+The table's second builder, 10:53 PM MT, Dec 12, 2026 (clock
+read). Every number MEASURED by me by the commands and files
+named, NOT CAST by the first table. Headset: UNKNOWN against
+every number. A reading on scratch: nothing is called MET, no
+test of record changed, nothing named, offered or laid; cea4e0a2
+stays scratch. To no reader, no owner, no other builder. No word
+here on how anything reads.
+
+MY MISSES
+ m1. My B7441 paper's f6 and my mail of 10:38 PM said the last
+     drawn step would be on 15,788. Set right in the forecast
+     pushed before the start (15,779, give or take 1).
+ m2. I said the three files of p2 hold 14, 3 and 1 rows (18). By
+     vitest's own count they hold 16, 10 and 6 (32). I counted
+     the lines that begin "it(" and no row made in a loop.
+ m3. NOT FORECAST BY ME: the change reaches pots pulled in by a
+     man's hand too. In the probe's sum file the largest drawn
+     step is another number on 4 of the 11 such pots of the
+     night as well as on Sal's (below). My forecast and its c3
+     spoke of Sal's pot alone. The ticks file holds Sal's pot
+     only: what is drawn on those 4 pots is NOT READ beyond that
+     one number each.
+
+GUARD (my paper stands; I say which)
+ The bound of 581 s is the lead's; my paper named none. My paper
+ has no stop on / inside a process: the runner read / each
+ second and printed the least. The lead's "counts" are my ticks.
+
+THE START
+ Forecast pushed before it: 6dcf4e68b1a4a518021d66714db4ee4e3bc1
+ 48d0 (b7454.forecast.txt, 10:47:09 PM). Floors read before:
+ 7,173 MB on memory's available column, 8,267 MB free on /
+ (10:47:12 PM).
+ COMMAND bash /tmp/b7454.sh > /home/user/prints/b7454.run.txt
+ Tree cea4e0a2e40120d78feac39d937323b3aaa19a4a, detached,
+ unchanged, from 10:47:16 PM; home at 10:52:01 PM with 0
+ changes, 0 probes, 0 running. 283 s by the wall of 581 over
+ both. No second start; no type check; no build.
+ p1. the probe zz_potcast, ZZ_SEED=2 (untracked, taken out at
+     once after; in no commit): EXIT 0, 200 s by the wall, 1
+     test passed; least 6,607 MB on the available column, least
+     8,239 MB free on /.
+ p2. NO_COLOR=1 npx vitest run --project unit
+     tests/table.handsteps.test.ts
+     tests/scene.sal.handsteps.test.ts
+     tests/scene.sal.b931-gather.test.ts
+     EXIT 0, 82 s by the wall; 3 files passed, 32 rows passed, 0
+     red: 16 rows (42.6 s), 10 rows (77.9 s), 6 rows (39.1 s) by
+     vitest's own lines; least 6,126 MB on the available column,
+     least 8,240 MB free on /.
+ Ticks file b7454.p1.potcast.cea4e0a2.s2.ticks.txt, 304,286
+ bytes, sha256 d9ded7aaf64c8f85e910327b4235353a7f694f5100bef8ff
+ 3b1649ef1425a497 (split for the line's length).
+ Reads, each EXIT 0: timeout 60 python3 /tmp/b7454_read.py
+ <ticks> (b7454.read.raw.txt); timeout 60 python3
+ /tmp/b7454_off.py <ticks> (b7454.off.raw.txt); timeout 60
+ python3 /tmp/b7454_sum.py (b7454.sum.raw.txt).
+
+WHAT cea4e0a2 DRAWS on the 34 pieces of Sal's pot at 15,661
+(beside it the scratch 1679c4e3's kept night and the joined top
+07307998 of B7441)
+                                  cea4e0a2  1679c4e3  07307998
+ steps of +6.000 mm after a piece
+  is drawn at its end place            0        61       273
+ on pieces, of 34                      0        29        32
+ steps of another size there           0         0         0
+ first drawn at the end at its
+  last height, of 34                  34         5         2
+ rise to the last height, most, mm     0        24       102
+ drawn at the end before the
+  world's rest, ticks              8 to 15   8 to 15  8 to 108
+ pairs of one pile drawn at their
+  end under 6 mm apart in height       0        61       273
+ ticks with such a pair                0        99       107
+ THE COST: pieces drawn at their
+  end over a place of their pile
+  not yet filled                       2         0   not read
+ ticks with any such piece             5         0   not read
+ last drawn height = last world
+  height, of 34                       34        34        34
+ last tick with a drawn step       15,779    15,788   not read
+ largest drawn step, mm             48.55     48.65     48.65
+ THE COST by piece: stack.Donnie.4, drawn at 773 mm, on 15,689
+ to 15,692 (4 ticks), one place under it not filled;
+ stack.You.13, drawn at 833 mm, on 15,751 (1 tick), one place
+ under it not filled.
+ Against the scratch's kept file, row by row (2,995 rows in
+ both): the world's column the same letters on 2,995, the path
+ column on 2,995, the drawn column on 2,227. First tick off its
+ drawn place the same on 34 of 34 pieces. Largest drawn step
+ 48.55 mm, stack.Vince.6 on 15,666 (the scratch: 48.65 mm,
+ stack.Vince.4 on 15,687); steps over 50 mm: 0.
+
+OTHER POTS OF THE NIGHT, BY THE PROBE'S SUM FILE (m3)
+ 100 lines in each file; 11 differ. Of the 12 pots with a line
+ of their own, 5 have another largest drawn step and no other
+ word of their line differs:
+  Sal's pot at 15,661 [alone]:    48.65 -> 48.55 mm
+  Donnie's pot at 22,653 [hand]:  48.37 -> 48.29 mm
+  Vince's pot at 39,446 [hand]:   48.41 -> 48.31 mm
+  Vince's pot at 52,447 [hand]:   48.10 -> 47.86 mm
+  Donnie's pot at 62,095 [hand]:  48.37 -> 47.76 mm
+ The night's totals for the 11 pots pulled in by hand are the
+ same letters in both files: off before the world's tick or
+ more than 4 ticks after 48; the most off on one drawn tick 14;
+ pairs out of the world's order 11; largest drawn step 48.59
+ mm; steps over 50 mm 0. NOT READ: the heights drawn on those
+ pots, tick by tick, with or without the change.
+
+THE FORECAST (6dcf4e68), LINE BY LINE
+ f1  (steps 61 -> 0; other sizes 0)              HELD: 0, 0.
+ f2  (at the last height 5 -> 34 of 34)          HELD: 34.
+ f3  (ticks 99 -> 0; pairs 61 -> 0)              HELD: 0, 0.
+ f4  (the cost: 2 pieces, the two named, 4 ticks
+      and 1 tick, 5 ticks with any)              HELD as named.
+ f5  (first tick off the same on 34 of 34)       HELD: 34.
+ f6  (last drawn step 15,779, give or take 1)    HELD: 15,779.
+ f7  (largest step 47.5 to 50.0 mm, none over
+      50; weakly)                                HELD: 48.55.
+      My share by paper gave 48.63 mm on stack.You.14 at
+      15,750: the size and the piece are not the file's.
+ f8  (world and path columns the same on 2,995;
+      drawn on fewer)                            HELD: 2,227.
+ f9  (last drawn = last world height, 34 of 34)  HELD: 34.
+ f10 (p1 EXIT 0 in 195 to 225 s)                 HELD: 200 s.
+     (p2 EXIT 0 in 40 to 240 s, 0 red)           HELD: 82 s.
+     (p2 18 rows passed)                         FELL: 32 (m2).
+     (both inside 581 s)                         HELD: 283 s.
+ Fell: the count of rows in f10, and nothing else. Not forecast
+ at all: m3.
+
+WHAT THE START DID NOT GIVE (as the forecast's c1 to c7)
+ Whether the change type-checks. The other 9 test files and the
+ helper, the other unit rows, a build. Any night but seed 2.
+ The change alone on the joined top. A reading of p2's three
+ files on 1679c4e3 or 07307998 to lay beside the 32. A picture.
+ The headset. And by m3: what is drawn on the pots pulled in by
+ a man's hand.
+
+AS THEY STAND
+ 07307998 the joined top, unchanged. 1679c4e3 scratch, not
+ offered. cea4e0a2 scratch, not offered. 34cd2458 the first
+ table's by name, not closed. twentyone/local-fan-fourth
+ 7a5b884d at rest, clean. The probe is in no commit.

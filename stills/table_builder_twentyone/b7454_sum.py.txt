@@ -1,0 +1,15 @@
+# B7454: by file. The probe's sum file of the new start against the scratch's kept night's, line by line:
+# which lines differ and, for a pot's own line, which of its words differ.
+import re
+A=open('/home/user/prints/b7363.1.potcast.1679c4e3.s2.sum.txt').read().split('\n')
+B=open('/home/user/prints/b7454.p1.potcast.cea4e0a2.s2.sum.txt').read().split('\n')
+print('lines: the scratch\'s kept night',len(A),'| the new file',len(B),'| lines that differ',sum(1 for a,b in zip(A,B) if a!=b))
+push=[k for k,a in enumerate(A) if a.startswith('ZZPOT PUSH')]
+print('pots with a line of their own (ZZPOT PUSH):',len(push),'| of them with that line not the same:',sum(1 for k in push if A[k]!=B[k]),'| with the line of the largest step under it not the same:',sum(1 for k in push if k+1<len(A) and A[k+1]!=B[k+1]))
+for k in push:
+    if A[k]==B[k] and A[k+1]==B[k+1]: continue
+    head=A[k][:A[k].find(':')]
+    wa=re.split(r'(; )',A[k]); wb=re.split(r'(; )',B[k])
+    d=[(x.strip(),y.strip()) for x,y in zip(wa,wb) if x!=y]
+    la=re.search(r'largest: (\S+) .*?: ([\d.]+) mm on tick (\d+)',A[k+1]); lb=re.search(r'largest: (\S+) .*?: ([\d.]+) mm on tick (\d+)',B[k+1])
+    print(' ',head,'|',re.search(r'\[(\w+)\]',A[k]).group(1),'| words of its line that differ:',d[:4],'| largest step: %s %s mm on %s -> %s %s mm on %s'%(la.group(1),la.group(2),la.group(3),lb.group(1),lb.group(2),lb.group(3)))

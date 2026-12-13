@@ -1,0 +1,9 @@
+COMMAND timeout 60 python3 /tmp/b7454_sum.py
+lines: the scratch's kept night 100 | the new file 100 | lines that differ 11
+pots with a line of their own (ZZPOT PUSH): 12 | of them with that line not the same: 5 | with the line of the largest step under it not the same: 5
+  ZZPOT PUSH seed 2 Sal's pot at 15661 (stamp first seen 15662) | alone | words of its line that differ: [('(4)(5) largest drawn step 48.65 mm, steps over 50 mm 0', '(4)(5) largest drawn step 48.55 mm, steps over 50 mm 0')] | largest step: stack.Vince.4 48.65 mm on 15687 -> stack.Vince.6 48.55 mm on 15666
+  ZZPOT PUSH seed 2 Donnie's pot at 22653 (stamp first seen 22654) | hand | words of its line that differ: [('(4)(5) largest drawn step 48.37 mm, steps over 50 mm 0', '(4)(5) largest drawn step 48.29 mm, steps over 50 mm 0')] | largest step: stack.Sal.8 48.37 mm on 22673 -> stack.Sal.8 48.29 mm on 22673
+  ZZPOT PUSH seed 2 Vince's pot at 39446 (stamp first seen 39447) | hand | words of its line that differ: [('(4)(5) largest drawn step 48.41 mm, steps over 50 mm 0', '(4)(5) largest drawn step 48.31 mm, steps over 50 mm 0')] | largest step: stack.Vince.5 48.41 mm on 39466 -> stack.Sal.7 48.31 mm on 39451
+  ZZPOT PUSH seed 2 Vince's pot at 52447 (stamp first seen 52448) | hand | words of its line that differ: [('(4)(5) largest drawn step 48.10 mm, steps over 50 mm 0', '(4)(5) largest drawn step 47.86 mm, steps over 50 mm 0')] | largest step: stack.Vince.2 48.10 mm on 52470 -> stack.Sal.9 47.86 mm on 52467
+  ZZPOT PUSH seed 2 Donnie's pot at 62095 (stamp first seen 62096) | hand | words of its line that differ: [('(4)(5) largest drawn step 48.37 mm, steps over 50 mm 0', '(4)(5) largest drawn step 47.76 mm, steps over 50 mm 0')] | largest step: stack.Sal.5 48.37 mm on 62124 -> stack.Donnie.38 47.76 mm on 62097
+EXIT 0

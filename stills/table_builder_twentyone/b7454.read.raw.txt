@@ -1,0 +1,63 @@
+COMMAND timeout 60 python3 /tmp/b7454_read.py /home/user/prints/b7454.p1.potcast.cea4e0a2.s2.ticks.txt
+file rows by piece: pieces 34 ticks 15662 to 15798 | rows a piece, least and most: 40 137
+steps in height after a piece is drawn at its end place (x, z): of +6.000 mm 0 on 0 pieces; of any other size 0
+pieces whose height when first drawn at the end place is their last height: 34 of 34
+rise from first drawn at the end to the last height, mm: least 0.000 most 0.000; in steps of 6: [0.0]
+last drawn height = last world height on 34 of 34
+ticks from drawn at the end place to at rest in the world: least 8 most 15 | pieces with a world rest row 34
+piles at the end (end places within 25 mm of one another): 2 | pieces in each: [16, 18]
+  pile of 16: x -273.8 to -266.9, z 340.6 to 347.9 mm; last heights 761 to 851 mm, heights that differ 16
+  pile of 18: x -322.9 to -316.0, z 295.0 to 301.9 mm; last heights 755 to 857 mm, heights that differ 18
+TODAY, as drawn: ticks on which two pieces of one pile, both drawn at their end place (x, z), are less than 6 mm apart in height: 0  | pairs 0
+   the heights apart in those pairs, mm: []
+   pieces in such a pair: 0 of 34 | the most such pairs on one tick: 0 | ticks of the file 137
+WITH THE CHANGE, by arithmetic: pairs in one pile where the lower is drawn at the end after the higher: 2 | pieces that would stand over a place not yet filled: 2 | the longest such, ticks: 4
+   the lower stack.You.9 (last height 767, drawn at its end 15693) after the higher stack.Donnie.4 (last height 773, drawn at its end 15689)
+   the lower stack.You.11 (last height 827, drawn at its end 15752) after the higher stack.You.13 (last height 833, drawn at its end 15751)
+the arithmetic (height first drawn at the end + 6 mm x pieces of its pile at rest in the world after that tick and before its own rest) gives the last height on 5 of 34
+pairs in one pile where the one at rest earlier in the world lies higher at the end: 0
+ticks on which a piece of its pile comes to rest in the world on the same tick as another of that pile: 0
+piece | nth | first drawn at end | at rest in the world | height then mm | last height mm | steps
+  stack.Vince.6 0 15686 15694 761.00 761.00 []
+  stack.Vince.7 1 15685 15696 755.00 755.00 []
+  stack.You.4 2 15689 15700 761.00 761.00 []
+  stack.You.9 3 15693 15703 767.00 767.00 []
+  stack.Donnie.4 4 15689 15704 773.00 773.00 []
+  stack.Donnie.6 5 15692 15707 767.00 767.00 []
+  stack.Donnie.7 6 15701 15712 779.00 779.00 []
+  stack.Vince.11 7 15704 15715 785.00 785.00 []
+  stack.Vince.4 8 15705 15716 791.00 791.00 []
+  stack.Vince.9 9 15705 15719 797.00 797.00 []
+  stack.You.6 10 15711 15722 773.00 773.00 []
+  stack.Donnie.9 11 15716 15726 803.00 803.00 []
+  stack.Sal.10 12 15717 15728 779.00 779.00 []
+  stack.Sal.12 13 15717 15731 809.00 809.00 []
+  stack.Sal.13 14 15725 15736 785.00 785.00 []
+  stack.You.7 15 15727 15738 815.00 815.00 []
+  stack.Donnie.8 16 15726 15740 791.00 791.00 []
+  stack.Vince.14 17 15733 15744 797.00 797.00 []
+  stack.Vince.8 18 15736 15747 803.00 803.00 []
+  stack.You.10 19 15739 15750 809.00 809.00 []
+  stack.You.8 20 15739 15752 815.00 815.00 []
+  stack.Donnie.11 21 15745 15756 821.00 821.00 []
+  stack.Vince.10 22 15747 15758 821.00 821.00 []
+  stack.You.11 23 15752 15762 827.00 827.00 []
+  stack.You.13 24 15751 15764 833.00 833.00 []
+  stack.Donnie.10 25 15756 15767 839.00 839.00 []
+  stack.Donnie.13 26 15759 15770 845.00 845.00 []
+  stack.Sal.14 27 15760 15773 851.00 851.00 []
+  stack.Vince.13 28 15764 15776 857.00 857.00 []
+  stack.You.14 29 15769 15779 827.00 827.00 []
+  stack.Vince.12 30 15770 15782 833.00 833.00 []
+  stack.Donnie.14 31 15774 15785 839.00 839.00 []
+  stack.You.12 32 15776 15788 845.00 845.00 []
+  stack.Donnie.12 33 15779 15791 851.00 851.00 []
+rows: this file 2995 | the scratch's kept file 2995 | in both 2995
+the world mm column the same letters on 2995 of 2995 | the path column the same on 2995 | the drawn mm column the same on 2227
+first tick off its drawn place, pieces by tick: [(15666, 2), (15669, 1), (15672, 1), (15675, 1), (15678, 1), (15681, 1), (15684, 1), (15687, 1), (15690, 1), (15693, 1), (15696, 1), (15699, 1), (15702, 1), (15705, 1), (15708, 1), (15711, 1), (15714, 1), (15717, 1), (15720, 1), (15723, 1), (15726, 1), (15729, 1), (15732, 1), (15735, 1), (15738, 1), (15741, 1), (15744, 1), (15747, 1), (15750, 1), (15753, 1), (15756, 1), (15759, 1), (15762, 1)]
+largest drawn step mm 48.55 ('stack.Vince.6', 15666)
+THE COST, AS DRAWN: pieces drawn at their end place over a place of their pile not yet filled: 2 | ticks with any such piece: 5 (15689 to 15751)
+   stack.Donnie.4: ticks 15689 to 15692, 4 ticks, drawn height 773 mm, places not filled under it at the most 1
+   stack.You.13: ticks 15751 to 15751, 1 ticks, drawn height 833 mm, places not filled under it at the most 1
+last tick with a drawn step over 0.005 mm: 15779
+EXIT 0

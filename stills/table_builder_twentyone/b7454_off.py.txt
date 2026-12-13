@@ -1,0 +1,14 @@
+# B7454: by file. First tick off its drawn place, piece by piece: the new file against the scratch's kept night.
+import sys
+def offs(F):
+    r={}
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].isdigit(): r.setdefault(c[1],[]).append((int(c[0]),tuple(float(v) for v in c[4].split(','))))
+    o={}
+    for i,v in r.items():
+        v.sort(); p0=v[0][1]
+        o[i]=next((t for t,d in v if max(abs(d[k]-p0[k]) for k in range(3))>0.005),None)
+    return o
+a=offs('/home/user/prints/b7363.1.potcast.1679c4e3.s2.ticks.txt'); b=offs(sys.argv[1])
+print('first tick off its drawn place the same as the scratch\'s kept night on',sum(1 for i in a if a[i]==b.get(i)),'of',len(a),'pieces')

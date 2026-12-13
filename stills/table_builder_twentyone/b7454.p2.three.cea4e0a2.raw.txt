@@ -1,0 +1,131 @@
+HEAD cea4e0a2e40120d78feac39d937323b3aaa19a4a changes 0 zz 0
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/table.handsteps.test.ts tests/scene.sal.handsteps.test.ts tests/scene.sal.b931-gather.test.ts
+BOUNDS stopped after 380 s (what is left of the lead's 581 s over both); stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 10:50:38 PM available 7168 MB (the available column), disk 8254 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > film: deal, gather, pull in the pot, push the pot all yield <= 60 mm/tick and 0 left-early from the clips' own keys
+MEASURED Sal HandSteps [deal v0 #0]: touchDist=24.2mm longest=48.5mm dur=1.47s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v1 #10]: touchDist=24.2mm longest=48.5mm dur=2.60s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v2 #19]: touchDist=24.2mm longest=48.3mm dur=2.08s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal the draw v0 #2/3]: touchDist=24.2mm longest=46.7mm dur=2.38s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [dealer draws v0 #1/2]: touchDist=24.2mm longest=45.9mm dur=1.70s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [gather v0 #0/20]: touchDist=145.1mm longest=45.6mm dur=1.20s gap=2.00s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v1]: touchDist=192.8mm longest=43.9mm dur=1.03s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v2]: touchDist=213.2mm longest=47.2mm dur=1.13s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [push the pot v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [slide stacks back v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [take stacks back v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [ante v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=0.50s overrun=+0.58s
+MEASURED Sal HandSteps [ante v1]: touchDist=91.0mm longest=46.0mm dur=1.38s gap=0.50s overrun=+0.88s
+MEASURED Sal HandSteps [ante v2]: touchDist=91.0mm longest=44.9mm dur=1.02s gap=0.50s overrun=+0.52s
+MEASURED Sal HandSteps [bet v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [bet match-keys v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.50s overrun=0.00s
+MEASURED Sal HandSteps [call v0]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [call v1]: touchDist=91.6mm longest=54.6mm dur=1.12s gap=1.00s overrun=+0.12s
+MEASURED Sal HandSteps [call v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [raise v0]: touchDist=91.0mm longest=45.0mm dur=1.05s gap=1.00s overrun=+0.05s
+MEASURED Sal HandSteps [raise v1]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [raise v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [fold v0]: touchDist=412.5mm longest=43.4mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [fold v1]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [fold v2]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [top_up v0]: touchDist=18.6mm longest=52.7mm dur=0.93s gap=1.00s overrun=0.00s
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 41 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.3 mm: card.8, Donnie discard, tick 5939, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 2: pot=9099 hand_ended=9219 (+120) sal="gather the cards" [9220..9328] moves=27 | its own night; the rough man's giver asked beside: 125 moves, 0 answered otherwise
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 45 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 56.7 mm: card.1, Sal discard, tick 7154, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | its own night; the rough man's giver asked beside: 105 moves, 0 answered otherwise
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.9, Donnie fold, tick 8576, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (film, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.3mm | seed 9: pot=10419 hand_ended=10539 (+120) sal="gather the cards" [10540..10648] moves=30 | its own night; the rough man's giver asked beside: 115 moves, 0 answered otherwise
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 2): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 2: pot=9099 hand_ended=9219 (+120) sal="gather the cards" [9220..9328] moves=27 | the film row's night (read once): the rough man's giver answered all 125 moves asked in it as the film man's did
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":299,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal discard":6}.
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8713.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 12 stamped moves of stacks, each with the place of the highest of its move; 6 of them are not the highest themselves.
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 5): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.4mm | seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | its own night, always (B4379 (1)); the film man's giver asked beside: 105 moves, 0 answered otherwise | OWN NIGHT: moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.431748mm, seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27 | BY THE REASONING (the film row's night, 105 moves asked, 0 answered otherwise): moves=27, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.431748mm, seed 5: pot=11943 hand_ended=12063 (+120) sal="gather the cards" [12064..12172] moves=27
+
+stdout | tests/scene.sal.b931-gather.test.ts > B931 (2): Sal gathers the cards with his hand on them (list-read hand.whole seeds 2, 5, 9) > hand.whole rough seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)
+MEASURED B931(2) gather (rough, seed 9): moves=30, idleAtGather=0, noSteps=0, leftEarly=0, over60=0, longest=48.3mm | seed 9: pot=10419 hand_ended=10539 (+120) sal="gather the cards" [10540..10648] moves=30 | the film row's night (read once): the rough man's giver answered all 115 moves asked in it as the film man's did
+
+ ✓ |unit| tests/scene.sal.b931-gather.test.ts (6 tests) 39070ms
+     ✓ hand.whole film seed 2: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  10258ms
+     ✓ hand.whole film seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  10536ms
+     ✓ hand.whole film seed 9: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  7688ms
+     ✓ hand.whole rough seed 5: every gather card rides Sal's hand (0 noSteps, 0 leftEarly, 0 over60)  9373ms
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 48.9 mm, card.9 at tick 8309, Sal gather; 9 cards went alone with a way from a hand on them, their longest step 44.6 mm
+
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 42649ms
+     ✓ seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  10155ms
+     ✓ seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  8360ms
+     ✓ seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  6121ms
+     ✓ with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's  5984ms
+     ✓ hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own  6338ms
+     ✓ night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them  3298ms
+     ✓ night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before  2370ms
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole film seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole rough seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+ ✓ |unit| tests/scene.sal.handsteps.test.ts (10 tests) 77928ms
+     ✓ hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  10498ms
+     ✓ hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  7382ms
+     ✓ hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6362ms
+     ✓ hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6224ms
+     ✓ hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6457ms
+     ✓ hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  5579ms
+     ✓ hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  17211ms
+     ✓ hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  16986ms
+
+ Test Files  3 passed (3)
+      Tests  32 passed (32)
+   Start at  05:50:39
+   Duration  80.90s (transform 5.96s, setup 0ms, import 7.93s, tests 159.65s, environment 0ms)
+
+EXIT 0
+END 10:52:00 PM, 82 s by the wall; available at the least 6126 MB, now 7175 MB (the available column), read each second; disk at the least 8240 MB, now 8254 MB free on /, read each second
+Headset: UNKNOWN

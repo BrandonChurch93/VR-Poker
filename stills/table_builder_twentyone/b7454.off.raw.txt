@@ -1,0 +1,3 @@
+COMMAND timeout 60 python3 /tmp/b7454_off.py /home/user/prints/b7454.p1.potcast.cea4e0a2.s2.ticks.txt
+first tick off its drawn place the same as the scratch's kept night on 34 of 34 pieces
+EXIT 0

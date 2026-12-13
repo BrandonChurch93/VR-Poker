@@ -1,0 +1,6 @@
+TREE cea4e0a2e40120d78feac39d937323b3aaa19a4a at 10:47:16 PM, changes 0
+p1 zz_potcast seed 2 on cea4e0a2: EXIT 0; END 10:50:37 PM, 200 s by the wall; available at the least 6607 MB, now 7181 MB (the available column), read each second; disk at the least 8239 MB, now 8254 MB free on /, read each second | Duration  199.29s (transform 2.30s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+p2 three files on cea4e0a2: EXIT 0; END 10:52:00 PM, 82 s by the wall; available at the least 6126 MB, now 7175 MB (the available column), read each second; disk at the least 8240 MB, now 8254 MB free on /, read each second | Duration  80.90s (transform 5.96s, setup | Test Files  3 passed (3) Tests  32 passed (32) 
+BOTH: p1 EXIT 0, p2 EXIT 0, 283 s by the wall of 581 over both
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 10:52:01 PM, changes 0, zz 0, running 0
+ALL DONE
