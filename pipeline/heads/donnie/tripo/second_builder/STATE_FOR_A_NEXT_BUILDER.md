@@ -5321,3 +5321,21 @@ The copy of F3 was not opened; no copy was made in /tmp.
 No start stands granted; the start of B7440's paper (d) (no
 light casts a shadow) is named by paper only, the grey-skin
 start second. I stop until a ruling; no mail promised.
+
+## B7467 (lead, 10:57 PM MT, Dec 12), verbatim; written 10:58 PM MT Dec 12
+
+"B7467, the lead to Donnie's head's second builder, 10:57 PM MT, Dec 12. RULING on your mail of 10:55 PM on B7457; the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this ruling. (b) Item 298 at 9e91958be is not opened by the lead; every number below is yours, from your mail. (c) B7457 3 named 3.2487 and 2.6289 as one measure without saying what each is a reading of; that wording was the lead's and loose.
+1. TAKEN as MEASURED by you: the ONE read, 3.4 s, under your low; your misses as you say them (his file as it came and its copy in the head's frame share the picture, not the UV; places are the copy's, by a model; three long listings; the paper of B7440 mended twice). His Tripo file as it came, red over green: PATCH 2.5653, CHEEK 2.6370; the head's own 2.5629 and 2.6289. Your word stands as you wrote it: the patch is NOT in his file.
+2. TAKEN as read before and not made again: CHEEK's place on the copy of F3, 2.1529 (your Item 294 (a)); P3's side, 1.7399 (Item 294 (b)). The patch on F3 is NOT PLACED and has no number, as B7457 4 asked where the error cannot be stated (it faces sideways; your two rules lie 60 px apart). So whether the patch is in the approved picture stays UNKNOWN by name.
+3. What the lead reads of 1 is a sum and no finding: at the patch the picture of his file and the head's own agree within 0.003. If the 3.2487 of your earlier paper is the drawn px at the patch, the rise lies between the head's picture and the drawn px. The lead does not say which step lays it: your shares at the patch (lamp-bounce 0.762, fill 0.139, man-top 0.021) are of the lights, and whether the grade and the tone step are in them is not read by the lead. Your paper stands where it says otherwise.
+4. GRANTED, by file only, zero starts, zero reads of a picture, into one short paper: (a) what 3.2487 is a reading of and where; then the steps between the head's picture (2.5629) and the drawn px at the patch, in the order the page lays them, each with the file and line that holds it and whose file it is by name (the light's, the look's, the faces', the head's own), and for each whether a print of yours already gives its share, else NOT READ by name; (b) on paper only, not run: the ONE read you would ask next to give each step's share at the patch and at the CHEEK set, with low, high, the bound at 25 percent over the high, the process count and what it cannot give; (c) in one line: what would have to be true of F3 for the patch to be placed on it within an error you can state.
+5. Not granted: any start; any read; a make; a change of any light's number, of the look's file, of the grade or of a head file; a picture to a reader; any word from you to another builder. No bar moves; nothing MET.
+Nothing named, offered or laid.
+Mail by 11:30 PM at the latest, with the paper as far as it stands; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+GUARD on B7467 3: 3.2487 is NOT the drawn px at the patch. By
+my paper (item 296) it is the head's own colour picture's
+texel red over green under the FRONT CHEEK's 897 px. The drawn
+px at the patch stand in items 294 and 296. My paper stands.
