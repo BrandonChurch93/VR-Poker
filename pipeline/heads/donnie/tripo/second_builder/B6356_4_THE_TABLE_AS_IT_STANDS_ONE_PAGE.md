@@ -9630,6 +9630,48 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   of Donnie, other ticks and views, the light's builder's 12
   gates.
 - Tally: 816 cells, 185 not held, 5 not judged.
+314. Added 2:45 AM MT Dec 13: B7586 5 answered on paper, zero starts: what reaches the
+  patch and the clipped cheek px; the boxes; one start named.
+  B7586 5: by file and from prints held, zero starts; three
+  short reads of kept stills and the fit, rule and forecast
+  pushed first, every forecast held. Paper
+  B7586_5_ONE_SHORT_PAPER.md at 1144170f5. A reading; no mend.
+  Nothing MET.
+  MISSES: the tone step's part stands on my MODEL and reckoning
+  alone; no print has varied it. My box counts stand on my fit:
+  by file its frame IS the shader's (the served head's node has
+  no translation, rotation or scale; lights.ts 1388 reads the
+  raw POSITION), but the fit itself is NOT PROVEN (the mouth box
+  holds 0 of 19,720 skin px). A px in a box is not a px changed.
+  (i) THE PATCH, H (times P3's). REACH: lamp-bounce at 0: 5.4663
+  (it is 76 percent of the patch's level); its sky grey: 3.0635
+  (1.71); grade off: 6.3342 (the grade lowers the patch's H);
+  grade's red times 0.8: 2.9454, times 0.67: 2.4257; sky fill at
+  0: 3.8325 (14 percent of level); my moved fill at 0.8: 2.1460
+  (1.20); scratch cheeks 3.5538. DO NOT: Donnie's top, his fill,
+  the seat, the felt term, shadows (3.68 to 3.72). The level
+  adds up: 0.1350 of 0.1353. NOT READ by a print: the tone step,
+  exposure, gain, wrap, roughness, shape, the other lights, the
+  gates' effect. Reckoned: with the bounce doubled the patch
+  reads 2.8324, at four times 2.0955: the tone's rise is the LOW
+  LEVEL.
+  (ii) THE CHEEK'S CLIPPED PX (466). REACH: top at 0: 0; the
+  seat: 182, 19, 5; bounce at 0: 84; grey sky: 291; grade off:
+  8; red times 0.8: 25, times 0.67: 6; sky fill at 0: 369;
+  scratch cheeks 360; no shadows 476; moved fill 996, 1,187. DO
+  NOT: his fill at 0, the felt term at 0 (466 each).
+  (iii) IN THE BOXES, by the fit: PATCH 2,011: lower lid 15, lip
+  knee 129. Cheek clipped 466: lower lid 115, lip knee 6. Cheek
+  not clipped 1,061: 111, 267. Forehead knee, brow band, mouth
+  box: 0 of each. Whether a block changes them: UNKNOWN.
+  (iv) THE ONE START NAMED, not granted: four runs, one text
+  each: W Donnie's wrap 0.05 to 0.5 (890); C the men's spots'
+  cone to 60 degrees (989); B2 the bounce times 2 (1092); G4 the
+  bounce's sky grey at four times (969). Low 430 s, high 470 s,
+  bound 587; memory's least 2,000 to 2,300 MB. Forecast of the
+  patch: W level over 0.17; C level 0.128 to 0.143; B2 H 2.75 to
+  2.91; G4 H 1.80 to 1.96.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

@@ -6112,3 +6112,7 @@ Not granted: any start; any file changed; any line under src, config or tests; a
 Nothing named, offered or laid. No bar MET.
 Mail by 3:11 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7586 5 answered on paper, 2:45 AM MT Dec 13 (B7586; item 314)
+
+Paper B7586_5_ONE_SHORT_PAPER.md at 1144170f5; item 314 in the table's page. Zero starts; three short reads of kept stills, forecasts held. The patch's level is 76 percent the lamp-bounce's; the seat, the top and his fill do not reach it. One start named (W, C, B2, G4), not granted.
