@@ -5114,3 +5114,7 @@ ln(still A's ratio). FORECAST (b): BLUSH is in the picture
 For 4, by MODEL only: the skin's colour after the grade made
 grey, its level kept: H at the front cheek and over PATCH.
 Seconds: low 3, high 25; bound 60 by timeout. Run ONCE.
+
+## B7431 answered: the paper of 3 and 4, no start, 10:13 PM MT Dec 12 (B7431; item 296)
+
+See item 296 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7431_3_AND_4_ONE_SHORT_PAPER.md. A reading by file; no start made; nothing MET.

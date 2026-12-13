@@ -17301,3 +17301,50 @@ b7423_one_run.record.json.
 No head file, source or config line changed. No second
 start. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7431: the patch over the cheek on three stills; the picture's texels; a start by paper, written 10:13 PM MT Dec 12: item 296
+MY MISSES FIRST. (1) My forecast that BLUSH over CHEEK stays
+the SAME on the three stills FELL (0.910, 0.843 of A's). (2)
+My sets beside the patch split mostly by LEVEL; I did not
+foresee it. (3) I had looked at the pairs before setting the
+rule; the sets are by number on still A.
+GUARD: nothing in B7431 differs from my paper. On 1: my paper
+does not say otherwise; red times alone is closed as a road.
+SET RIGHT: the record's "what" line of the B7423 start now
+opens "B7423 (2)"; the tool takes the ruling's name at run
+time. Pushed at f9c041e94 with the rule, before the read.
+3. ONE read, by file, 3.8 s, exit 0; no start. Paper:
+B7431_3_AND_4_ONE_SHORT_PAPER.md at e59bbf3c9.
+Sets on still A, in the first box, on the fit's skin px:
+PATCH 2,011 px deep red (the cheek's side); of the rest by
+each px's own red over green: BLUSH the highest third, CHEEK
+the lowest third, 1,527 px each.
+(a) H of PATCH over CHEEK: 1.9045 as it stands, 1.6355 at
+red times 0.8, 1.4520 at 0.67. BLUSH over CHEEK: 1.8407,
+1.6747, 1.5511. NOT the same; the grade row is NOT cleared
+by the ruling's test. In green and blue the ratios do not
+move (PATCH green 0.208, 0.206, 0.205 of CHEEK's): the patch
+is a DARK place on all three. Only red falls: the patch's
+red follows the row (0.783, 0.639); the bright cheek's red,
+at the curve's top, less (0.919, 0.847).
+(b) The join's film head's face picture is b0983c35, the
+same as my kept later head's. Texel red over green: PATCH
+2.5629, CHEEK 2.6289, BLUSH 3.0442, front cheek 3.2487.
+PATCH over CHEEK 0.975: the red line's patch is NOT in the
+picture. BLUSH over CHEEK 1.158: the pink IS in the picture,
+by logs 0.24 of the still's ratio. By MODEL, before the
+film's curve PATCH and CHEEK stand level (2.572, 2.562);
+after it 3.695 and 1.940.
+(c) At the front cheek: the bounce times 0.949 MEASURED; the
+curve times 0.896 MODEL; the skin as graded times 1.913
+MODEL (grey skin H 1.4786), NOT MEASURED. Read next: the
+skin's own colour.
+4. BY PAPER, no start granted or made: Donnie's skin made
+grey after the grade by the run switch, still as A; forecast
+H at the front cheek 1.4786 (1.40 to 1.56), PATCH 1.6048,
+deep red 133 (0 to 200); 105 to 130 s, bound 162.
+Map: b7431_first_box_A_beside_the_sets.3x.png 263083c6.
+Record: b7431_one_read.reads.json.
+No head file, source or config line changed. No start.
+Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
