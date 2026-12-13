@@ -1,0 +1,36 @@
+DISK: / 1,869 MB free (MEASURED).
+ASKED (B7769 3): FORM B cast by file and by sum: (i) level, order, ways; (ii) one table; (iii) the fewest lines on paper with a forecast; (iv) what it cannot do.
+FOUND: by file the order can be set by delayTicks without moving a place. By sum FORM B's lines leave pairs: 4 for the fifteen, 25 for the 34, 16 for the keys' 45.
+PAPER (agent/blender-table-trial-payhold0743): 531ca571959b21eb308b078002fb379d63ba08b7, kit/notes/b7769/PAGE.md, sum14.py.txt, sum14.out.txt, formB.diff.txt. No start, no line typed, no eighteenth tree.
+GUARD: no hash, count or name in B7769 differs. Your read (item 2) is right, with two marks: FORM A's 0 pairs is MEASURED for the fifteen alone; FORM B's 11 levels is a sum over orders the table does not make today. SLIP of mine: my 12:06 mail's keys' row "today, 31 by the fall-back, 23 pairs, 12 levels" was 1cf87805's reading at 96, not the joined top's rule; today's rule is in the table below.
+
+(i) BY FILE. LEVEL: a stack is laid when its way is done (cards.ts l.364, l.365); things.ts layAt l.1191 sets it on pileUnder; pileUnderAt reads each flat thing that LIES (l.652) whose footprint holds the stack's MIDDLE (l.668). The outline is not read; a stack on its way holds up nothing.
+ORDER: the end is pathT0 + pathFly + pathSlide (cards.ts l.171); pathT0 = the count + delayTicks (l.135); the place is set apart (l.119). pushToPot gives n * 3 (money.ts l.155).
+THE WAYS: a piece can be put later at will, never sooner than its own way (at least 13 + 17 counts from a pile, l.136, l.137). Only what is on its way can change order. A stack sent with delay 0 is set to "air" at once (l.166); started twice on one count, that must be put back. What the men's hands read of nth and the count: NOT OPENED, UNKNOWN.
+
+(ii) BY SUM, weak. Pairs at one level, levels, mm:
+row | today's rule | FORM A at 400 | FORM B's lines | best order found
+the fifteen | 13, 6, 36 | 0, 8, 48 | 4, 9, 54 | 0, 11, 66
+the 34, ends as sent | 32, 11, 66 | 0, 20, 120 | 25, 13, 78 | 25, 13, 78
+the 34, ends turned round | 28, 12, 72 | 0, 18, 108 | 25, 12, 72 | 25, 12, 72
+the keys' 45 | 29, 13, 78 | 0, 35, 210 | 16, 17, 102 | 7, 19, 114
+Keys' row: today's rule and FORM B send 30 of 45 by the fall-back, 0.0 mm from the keys; FORM A 0, 3.1 mm.
+LEAN ON ASSUMED ENDS: every today's and FORM A number (the fifteen's FORM A agrees with the print MEASURED on 8f1ae744); FORM B's lines for the fifteen and the keys' row, not for the 34. All rows assume each send finds the earlier ones lain.
+
+(iii) ON PAPER, NOT TYPED, NOT TYPE-CHECKED: money.ts alone against 07307998, 40 in, 2 out: each push of 2 to 5 stacks tries every order of its own stacks (at most 120), takes the fewest pairs, and starts again, to the SAME place, each stack whose turn changed.
+FORECAST were it typed: potfree's eight each NOT RED (no place moves; rests on 8 of 8 on 07307998, STATED, not run by me). The counting file's five, pairs; levels: 4; 9. 5; 9. 5; 9. 4; 10. 3; 9.
+
+(iv) FORM B CANNOT: bring the pairs to 0 by its lines; part stacks sent on different counts; keep a stack out of the keys' outline or his stack's (no place moves); put a piece sooner than its own way; order a push of 6 or more. No test of record reads its pairs.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 531ca571, paper branch, by hand, 12:18:27 PM; the loop ended; next by 12:38 PM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 531ca571, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 12:19:03 PM MT. Next, no start: B7769 4, the drawn heights by file.
+Nothing named, offered or laid. No bar MET.

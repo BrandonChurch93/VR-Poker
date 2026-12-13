@@ -8410,3 +8410,12 @@ Nothing named, offered or laid. No bar MET.
 The sum: kit/notes/b7769/sum14.py.txt (82e2a0fbab75ae40f0c6dcf223d44dc82d604ec108b9db4462d391333402b80e), sum14.out.txt (37ccad3def05d581ca22c44fffe019596f8e41c161017926b05574e9a088a7bc). The diff ON PAPER, NOT TYPED, NOT TYPE-CHECKED: kit/notes/b7769/formB.diff.txt (money.ts as on 07307998, 40 in, 2 out). The worktree is 8f1ae744, status 0 lines; no file under src, tests, config or pipeline is changed.
 IN SHORT, by sum: pairs at one level, levels, mm: the fifteen: today 13, 6, 36; FORM A at 400 0, 8, 48; FORM B's lines 4, 9, 54; the best order found 0, 11, 66. The 34: today 32, 11, 66 (28, 12, 72 with the ends turned round); FORM A 0, 20, 120 (0, 18, 108); FORM B 25, 13, 78 (25, 12, 72). The keys' 45: today 29, 13, 78; FORM A 0, 35, 210; FORM B 16, 17, 102; the best found 7, 19, 114; under today's rule and FORM B 30 of the 45 go by the fall-back, 0.0 mm from the keys.
 Nothing named, offered or laid. No bar MET.
+
+## 45.241 (12:19:34 PM MT, Dec 13) the mail of 12:19:03 PM as sent: kit/notes/b7769/mail.1219.txt. B7769 4 begun, on paper, no start. THE READS NAMED BEFORE THEY ARE MADE
+Clock read alone in its own block, then the send. The mail's text is the file, under 4,000 characters.
+READS NOW TO BE MADE, reading only, no line typed, no start, no fetch:
+ a. a grep of "bottle", "glass", "ashtray", "whiskey", "tumbler" (any case) over src/scenes/table/*.ts and config/*.json, file names and line numbers first; it will print lines of whichever of those files hold the words.
+ b. src/scenes/table/kinds.ts: the lines that give the sizes of the bottle, a glass, the ashtray, a chip and a stack; and, where a through-line of a names them, the lines of layout.ts, draw.ts, things.ts or a config file that set a drawn size or scale for those three.
+ c. for a man's resting hand: a grep of "hand" with "height", "thick", "rest" over src/scenes/table/*.ts and config/*.json alone. No file of the men's, the hands', the shop's or the heads' is opened; if the height stands only there, it is said UNKNOWN, NOT OPENED.
+ d. a grep over tests/*.ts (file names and line numbers, then the lines) of reads of a stack's height: "p[1]", ".p\[1\]", "levels", "level", "height", "tall", "over the felt", joined with "pot", "heap", "stack"; then the lines found, in whichever test files hold them.
+Nothing named, offered or laid. No bar MET.
