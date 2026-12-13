@@ -57,7 +57,7 @@ moved place of B7522's start.
 - RECKONED: 21 px (1 percent) clip at m 0.92 to 1.04; 201 px at m 1.16; half
   the patch at m 1.76.
 - At the first clip the patch's level before tone is 0.43 to 0.49 (3.2 to
-  3.6 times as it stands) and it reads 2.04 to 2.16, that is 1.14 to 1.21
+  3.6 times as it stands) and it reads 2.04 to 2.14, that is 1.14 to 1.20
   times P3's own.
 - RECKONED: the patch reads P3's own 1.7922 first at m 1.50, with 564 of its
   2,011 px clipped. At the cheek's level (times 4.137, m 1.22) it reads 1.91
