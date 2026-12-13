@@ -7513,3 +7513,41 @@ B7641 (5) grants ONE start: 0743e0b4, the probe with l.36 and l.37 left out, see
 3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
 Any count of 0: no start; mailed.
 After the start: the print itself (ZZW, ZZD, ZZH, ZZR lines) by grep and awk; against the kept prints of 0743e0b4 (the other probe, 28,600 to 28,700) and of 796aa9b7 by a second road.
+
+## 45.132 B7641 (5): the check of every name. ONE count of 0 (waitingPay). NOT STARTED (5:00:37 AM MT)
+
+The probe: /dev/shm/b7641/zz_holdread.test.ts, 104 lines, sha256 5b900c30e4171bfe758199c6d256f3b106a13304835f63288e19edb62272d131; the old probe (a66220dc...) with l.36 and l.37 left out and nothing else (diff: "36,37d35", 2 lines). Kept as kit/notes/b7641/zz_holdread.test.ts.txt at fb38bdfcd3137773ef12c9e7b9eb04fa3f495fec.
+
+Counts on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (MEASURED: git show 0743e0b4:file | grep -c -w name; a count of LINES that carry the word, not a proof of its meaning). All 104 lines of the probe were read.
+
+Import lines (l.14 to l.23), the name, the file, the count, the line where it is made:
+- startNight, src/capture/worldtake.ts, 2 (l.87). config, src/core/config.ts, 8 (l.10). World, src/core/world.ts, 11 (l.835). headOf, src/faces/head.ts, 2 (l.68).
+- joinDonnie 1 (l.154), seatDonnie 2 (l.726), reachDonnie 2 (l.738), src/scenes/donnie/built/man.ts.
+- registerReach, src/scenes/men/reach.ts, 1 (l.1191).
+- stepsOnMove 3 (l.38), drawnOnMove 3 (l.127), src/scenes/table/onmove.ts.
+- repoPath 6 (l.16), parseGlb 2 (l.42), lineOnDisk 3 (l.52), src/scenes/sal/built/testing.ts.
+- joinVince 1 (l.171), seatVince 3 (l.729), reachVince 2 (l.741), src/scenes/vince/built/man.ts.
+- readTheList, src/sound/testing/listread.ts, 4 (l.83).
+
+Body:
+- l.30, files of the tree: public/assets/men/vince-body.rough.glb, vince-head.rough.glb, donnie-body.rough.glb, donnie-head.rough.glb: each stands on 0743e0b4 (1 each), the same blobs as on 796aa9b7. public/audio/manifest.json (read by readTheList): 1.
+- l.37 said: listread.ts 4.
+- l.40 to l.44 scene 3, animations 3 (testing.ts); joinVince's config 5, body 58, animations 4, tier 3, head 53, lines 4 (vince/built/man.ts); joinDonnie's config 6, body 48, animations 4, head 40, lines 4 (donnie/built/man.ts); headOf's "rough" 8 (head.ts), "Vince" 2 and "Donnie" 2 (src/game/events.ts, ManName 10).
+- l.49 to l.51, l.66 root 28 and 29, drawAt 4 and 4, now 16 and 16, name 39 and 34, step 98 and 89 (vince, donnie man.ts); the bone "hand_R": 1 in vince-body.rough.glb, 1 in donnie-body.rough.glb.
+- l.53, l.54, l.63 preset 48, seed 21, mode 10, autoplay 10, capture 5, engine 22, world 35, step 2 (worldtake.ts); "night.first" 2 (src/capture/presets.ts).
+- l.62, l.72 to l.76 (world.ts) game 35, over 21, tick 145, men 19, things 23, action 39, variant 8, actionSince 10, cut 19, list 10, data 4, id 29, p 16.
+- l.73 **waitingPay: 0** in src/core/world.ts and 0 in every file under src, config and tests of 0743e0b4.
+- l.77 to l.84 (src/scenes/table/handsteps.ts) mvSeat 11, mvKind 5, mvTx 5, mvTy 4, mvTz 4, mvAction 5, mvNth 5, mvOf 4, mvFirst 5, mvSince 9, mvKnown 4, mvCut 7, mvFx 6, mvFy 7, mvFz 6, path 2.
+- l.81 to l.87 (onmove.ts) p 5, part 7, hidden 3, steps 33, touch 14, letGo 12, holdAt 7, alone 16.
+- l.94 to l.98 (reach.ts) homeWrist 2, lateOf 5, late 51, wayM 10, first 82, tail 5; the clip "vince.action.push-a-bet.2": 1 in vince-body.rough.glb.
+
+ONE COUNT OF 0: waitingPay (l.73). By B7641 (5), "Any count of 0: do not start; mail.": NOT STARTED. The start is NOT spent.
+
+What stands beside it (MEASURED):
+- l.73 reads it as "(world.things as unknown as { waitingPay?: ... }).waitingPay ?? []" and the line prints "waits none" when there is none.
+- waitingPay stands 0 times under src and tests on 796aa9b7, d8ea58d1, c3d3f898, 9bb19190 and c1b279ea too. On 796aa9b7 and on d8ea58d1 the old probe ended exit 0 tonight and printed "waits none" on 264 of 264 of the man's lines (kept prints kit/notes/b7628, kit/notes/b7604).
+- / free 1,892 MB, memory 7,341 MB, processes 0.
+
+Two ways, worded, NEITHER TAKEN: (a) the start as granted with this probe (5b900c30...), on the lead's word that this one count of 0 is let stand; (b) a probe with the waitingPay read left out as well (l.73 and the "| waits" tail of l.74), a third sha256; then no name it reads counts 0. Forecast and outcomes unchanged either way.
+
+MY SLIP, owned: this name should have been found at 45.129 and at 45.130, where I wrote "every other name it opens stands on 0743e0b4". It does not: waitingPay stands nowhere.
