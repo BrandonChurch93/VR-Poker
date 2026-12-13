@@ -4707,3 +4707,39 @@ FORECAST LINES:
  G5 / free at or over 1,900 MB and memory available at or over 7,000 MB before each start.
 If a start is ended by its bound or is not exit 0, I stop and mail at once; no second try.
 Nothing here is named, offered or laid; no bar is called MET by a read on scratch.
+
+### 45.71 (B7334): READING. Four starts, variants 0 and 2 on both trees. G2 FELL for variant 0: that fold has no row under
+STARTS (MEASURED), one after another, 6:47:47 to 6:49:40 PM MT; each record names its full commit with the one probe;
+prints kit/notes/b7334/facts (p.*.out.txt.gz; cmp.s3.out.txt, cmp.s1.out.txt); tool kit/notes/b7334/tools/cmp.py.txt.
+| tree | seed, fold's first tick | exit | seconds (forecast; bound) | / free MB | memory MB |
+| 0743e0b4 | 3, 6,578 (variant 0) | 0, 1 passed | 21.985 (21; 26) | 1,943 | 7,416 |
+| 0743e0b4 | 1, 10,094 (variant 2) | 0, 1 passed | 29.940 (32; 40) | 1,943 | 7,420 |
+| f4ea5788 | 3, 6,578 | 0, 1 passed | 21.752 (21; 26) | 1,943 | 7,406 |
+| f4ea5788 | 1, 10,094 | 0, 1 passed | 30.966 (32; 40) | 1,943 | 7,404 |
+G1 HELD. G5 HELD.
+SEED 3, VARIANT 0 (card.23, card.27, card.36, card.43, card.48; touch 6,596, let go 6,636; `Sal "fold".0`):
+ as it stood: rows under 740.0: 0. Each card's least height on its way is where it lay (741.3, 741.1, 740.1, 740.8,
+ 741.6 mm, at the touch tick); on their way the cards are between 740.1 and 831.7 mm. At rest from ticks 6,642, 6,642,
+ 6,644, 6,640, 6,642. Least distance to his nearer hold (the right): 189.2 to 199.2 mm; to the left 292.6 to 323.5.
+ with the floor: THE SAME PRINT, ROW FOR ROW: the 655 card rows and the hold rows of the two prints differ in 0 lines.
+ G2 FELL for this fold: I guessed 100 to 180 rows under; it has 0. The clip of variant 0 carries the cards over the
+ felt; there is nothing under the top for the floor to mend, and the floor moves nothing in it.
+SEED 1, VARIANT 2 (card.7, card.8, card.19, card.23, card.51; touch 10,112, let go 10,140; `Sal "fold".2`):
+ as it stood: rows under 740.0: 28, 29, 29, 31, 28 = 145, on ticks 10,125 to 10,155; least heights 701.3, 701.9,
+ 701.6, 700.7, 702.2 mm at tick 10,136: the deepest 39.3 mm under the felt's top. G2 HELD for this fold.
+ with the floor: rows under 740.0: 0. Least heights 740.1, 740.5, 740.1, 740.1, 740.5 mm. G3 HELD as to the rows.
+ G3's second half, said plainly: card.51's least is 740.5 with its place of lying 741.6 and its last printed row
+ 741.1: 0.6 mm under "the lower of the two" by the print's last row, as card.48 of seed 8 was (45.65).
+ At rest from ticks 10,153, 10,155, 10,155, 10,158, 10,155 on BOTH trees. x and z over the 133 rows of each card:
+ greatest difference 0.00 mm. The height differs on 28, 30, 30, 31, 30 rows, by at most 39.4 mm. The part of the
+ way (rides, goes) differs on 0 rows. G4 HELD (and on seed 3, where no row differs).
+ Greatest printed step on the way: 45.4, 45.3, 47.7, 46.1, 46.5 mm as it stood; 45.1, 45.1, 47.5, 45.9, 46.3 with the
+ floor. Least distance to his nearer hold (the left): 129.5 to 156.9 mm as it stood, 127.9 to 155.6 with the floor;
+ to the right 279.1 to 301.4 and 279.1 to 293.0.
+SECOND ROAD (awk over the prints' rows, not by the part of the way): card rows from the fold's first tick with drawn
+height under 740.0: seed 3: 0 and 0 of 655; seed 1: 145 and 0 of 665; least height 740.1, 740.1, 700.7, 740.1.
+WHAT IS READ NOW, ALL FOLDS: 4 of Sal's 136 (seed 8 and seed 10: variant 1; seed 3: variant 0; seed 1: variant 2);
+132 not read. Under the felt's top as it stood: variant 1 (two folds) and variant 2 (one fold); not variant 0 (one
+fold). With the floor: 0 rows under on the three folds that had them; variant 0's fold the same print.
+ONE FOLD A CLIP IS NOT THE CLIP: the other 38 folds of variant 0 and 42 of variant 2 are not read.
+Nothing is named, offered or laid; f4ea5788 stays scratch; no bar is called MET.
