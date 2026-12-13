@@ -1,0 +1,8 @@
+BEFORE at 5:01:38 AM: memory 7182 MB on the available column (floor 5000 before the start), 7984 MB free on / (floor 2000); running of mine: 0
+TREE cea4e0a2e40120d78feac39d937323b3aaa19a4a at 5:01:38 AM, changes 0
+fourth print seed 2 on cea4e0a2: EXIT 0; END 5:05:01 AM, 202 s by the wall; available at the least 6630 MB, now 7168 MB (the available column), read each second; disk at the least 7957 MB, now 7970 MB free on /, read each second | Duration  201.65s (transform 2.26s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+cea4e0a2: pots 12, lines 14206, sha256 7c0314aab8c89efeae6fea66975e6a6e0a22e9a07d31400eba9845201a861cb5
+ALL: 1 of 1 ended with EXIT 0 and a pot, 204 s by the wall of 590 for the one
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 5:05:02 AM, changes 0, zz 0, running 0
+AFTER at 5:05:02 AM: memory 7155 MB on the available column, 7983 MB free on /
+ALL DONE

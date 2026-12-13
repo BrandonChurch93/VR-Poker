@@ -46,3 +46,28 @@ THE OUTCOMES as ruled in B7640 (6): O1 200 of 200. O2 197, the
  3 being Donnie.18, Vince.4 and Sal.9 (my forecast, S5). O3
  fewer than 197, each piece named with what lay under it. D:
  exit not 0 or the bound: mail at once.
+
+THE ONE START MADE, written 5:05:30 AM MT, before any read of it.
+ From the runner's own lines (b7640.run.txt), MEASURED: EXIT 0;
+ 202 s by the wall (5:01:38 AM to 5:05:01 AM), bound 590 s;
+ least 6,630 MB on the available column, least 7,957 MB free
+ on /, each read each second; 12 pots, 14,206 lines; home
+ tree back on 7a5b884d, changes 0, zz 0, running 0.
+ A FALLEN FORECAST, written before any further read: S1 said
+ 215 to 394 s; it took 202 s. S1 FELL on the seconds (under
+ my range by 13 s); its other halves (EXIT 0, memory at the
+ least 5,000 MB or more) stood. No second start is made.
+ROUND 2, named before it is made:
+ (a) python3 /tmp/b7640.py over the new ticks file and the
+   kept b7474 ticks file, its print whole, into
+   b7640.read.raw.txt.
+ (b) of b7640.potcast.cea4e0a2.s2.raw.txt the lines that hold
+   ZZPOT AHEAD; the sum file whole.
+ (c) of the new ticks file, by awk, the rows of
+   stack.Donnie.18, stack.Vince.4, stack.Vince.6 on ticks
+   62,140 to 62,170 and of stack.Sal.9, stack.Sal.13 on ticks
+   52,490 to 52,510, and any piece the read names as not so,
+   20 ticks each side of its end.
+ (d) on cea4e0a2, name and line number alone, in
+   src/scenes/table/things.ts and cards.ts: pileUnder,
+   pileAt, layAt, standsYet, relay, settle, restOn, dropTo.
