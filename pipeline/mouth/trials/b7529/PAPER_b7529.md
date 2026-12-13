@@ -66,3 +66,9 @@ Of the 3.8 Lum between 29.6 and 25.8, 3.1 went with the head's file on this page
 ## 7. Standing
 
 4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. No line under src pushed. No head's file opened or changed. No second start; no film. No process stopped; /tmp/wt26 and its vite stay as they are (the vite's process seen running before the page, not touched); no tool of mine asks port 4607. No word to another builder or reader. Found, not mended: the list of PAPER_b7445.md; /tmp/b7419 (26 names, 18 links, 16 MB, kept); the vite of /tmp/wt26. Kept, unpushed: the three stills under /dev/shm/mi/b7529/draw. Nothing called MET on scratch. Nothing named, placed, offered or laid.
+
+## 8. Added 12:30 AM MT: two wordings above set right; nothing above is changed
+
+- The order of the pushes, MEASURED: the reader's print out/read34_1.txt was pushed alone in f598c6152; this paper after it in f95a03b53. The head of this paper and the last line of section 6 word that badly; this line stands for both. No fault of order was made.
+- Section 6's letters for the rough head on the rough page, READ again in b7493/out/print_rough.json: fragment 85,820 on two reads and 85,819 on one; vertex 20,788 on all three. Film's page (b7511/out/print_film.json): fragment 85,159, vertex 21,509. As section 6 says, with the one read of 85,819 added.
+- The tip stage's line "film head 5,451,236 B" reads Sal's head, not Vince's (chain_b6232.sh line 12, my own tool, read by hand after the start). Vince's film head was checked by the draw stage: 9,989,532 bytes, sha 29570caa9cfa7558.
