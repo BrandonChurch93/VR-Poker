@@ -2162,3 +2162,5 @@ Red 1.53, 1.49 times.
 On paper: (i) a colour in the term acts on Donnie alone. (ii) The patch's faces: 80 degrees off the seat's eye, past edge-on to his top. (iii) The picture carries the red; the grade takes red away.
 Pushed sheet b7664_sheet.A_T5_Q1_V1_V2.jpg, 4358707c; whole attached, cc5656a7.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 6:39 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w; the whole sheet (with P3's cut, git-ignored) attached.

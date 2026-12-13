@@ -7063,3 +7063,36 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7664 5 and 6: the one start, SPENT; V1 and V2 read; the sheet, 6:39 AM MT Dec 13 (B7664; item 328)
 
 Papers B7664_5_BEFORE_THE_START.md (b87026706) and B7664_5_AFTER_THE_START.md (0ff837930). V1 patch over cheek 0.64, V2 0.65 (P3's 0.89); 0 px clipped. The start is SPENT. Pushed sheet b7664_sheet.A_T5_Q1_V1_V2.jpg (no px of P3).
+
+## End of turn, 6:39 AM MT Dec 13 (B7664 answered; its one start is spent)
+
+By pgrep 0 run. Root free 2096 MB; memory available 5043 MB; /dev/shm
+used 2139 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers b87026706 (before the start, with B7664 6's three on paper)
+and 0ff837930 (after); item 328 at 8c2c45f03; mail's words at
+e6a80a577 (149 by wc -w), sent high priority, delivered, with the
+WHOLE sheet attached: deliver/b7664/b7664_sheet.A_T5_Q1_V1_V2_P3.jpg
+(cc5656a7...), at the repository's root, git-ignored, never in a
+commit. Pushed sheet, no px of P3: b7664_sheet.A_T5_Q1_V1_V2.jpg
+(4358707c...).
+NO start and NO read stands granted now. B7664 5's one start is SPENT:
+stills /dev/shm/s1/b7664/V1.V1.film.night.later.s3.t190.png (6c7f50f0)
+and V2.V2.film.night.later.s3.t190.png (6da17adc), scratch only. The
+read of P3's copy for the whole sheet is MADE, once.
+Misses in the papers and not in the mail: the quick reckoning ran
+before its paper (the second such); by my own eye V1 and V2 are flat
+and the patch is still a red field; the strength's share at reach 1.5
+(0.56 of the term on the patch, 1.22 on the cheek) is RECKONED to the
+shadow gate, not measured apart; the reckoning before the start was
+from means and one angle a box; the patch's normal x and y are not
+held; a colour in the term needs a line under src, not asked; the
+"11 px" I read as the cheek's count; P3 is another view.
+Misses in no paper until this line: one draft of the mail (156 words)
+failed the gate and was not committed; the mail is 149 words, over my
+own draft mark of 143. The mail gives no least memory or root (2,252
+and 2,288 MB; 2,091 MB: in the paper) and not the reckoned 0.26 at
+strength 2.0 for (i). The before paper's (iii) calls the lights'
+colour "times 1.29": that is the remainder (2.55 over 2.00), RECKONED,
+not a reading of a light's colour. Scratch /dev/shm/s1/b7664 holds
+quick.py, quick.json, pat.mjs beside the stills; /dev/shm/s1/b7659try
+still lies.
