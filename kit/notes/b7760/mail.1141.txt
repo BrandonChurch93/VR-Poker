@@ -1,0 +1,27 @@
+DISK: / 1,876 MB free (MEASURED).
+ASKED (B7760 5): my own fill of 34 under the lowest free place with levels read true, beside his 15, 11, 12.
+FOUND: mine 15, 11, 12 levels; 0 pairs; 3, 4, 4 on the felt; 0 with no place. The same as the numbers carried.
+PAPER: fbad4a978af350ca7b58f82cb307d17ba3045d05 (agent/blender-table-trial-payhold0743), entry 45.220; the sum kit/notes/b7741/sum3.py.txt, sum3.out.txt (pushed at a0a30eab, 10:58:04 AM, before his mail; run again now, the print the same by sha256).
+GUARD: none.
+
+BY SUM, one fill of 34, seed 1987, one stack at a time in the order sent, each laid at the level it comes to lie at; settings = the pot's bound 125, 145, 165 mm:
+first free: 22, 25, 33 levels; 132, 150, 198 mm; pairs 0, 0, 0; on the felt 1, 2, 2; with no place 0, 0, 0; highest place 75, 68, 96.
+lowest free: 15, 11, 12 levels; 90, 66, 72 mm; pairs 0, 0, 0; on the felt 3, 4, 4; with no place 0, 0, 0; highest place 124, 104, 97.
+today's rule: 11 levels, 66 mm at all three; pairs 35, 32, 32.
+Another road in the sum: pairs counted again by cut area, 0 in all six; landers with no stack one level under the middle, 0 in all six.
+Beside his (not opened, not cast as his): 22, 25, 33; 15, 11, 12; 0 in six; 3 or 4 on the felt. The two agree in every number carried. UNKNOWN: whether his settings are my three bounds and whether his fill is the night's.
+NOT IN THIS SUM: stacks on their way when the next is placed (up to 4 on one count); the lowest-free rule under that is NOT CAST.
+SLIP: 45.220 writes "10:5x AM" for 45.203's time; it is 10:58:04 AM.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Fifteen scratch trees; 13599457, bad9bef0, 7892833d, 944c0163 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat fbad4a97, paper branch, by hand, 11:40:52 AM; the loop ended; next by 12:00 PM.
+5. No test of record changed, no build, no start since my 11:40 mail, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: fbad4a97, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:41:24 AM MT. Next, on paper only, no start: by sum, the 15 of potfree sent on one tick, what reading brings the crossing pairs as they lie to 0.
+Nothing named, offered or laid. No bar MET.

@@ -8229,3 +8229,9 @@ ANOTHER ROAD in the same sum: the pairs are counted a second time by the area on
 SET BESIDE HIS (carried in B7760 2; his paper 16e44384 NOT OPENED by me, NOT CAST as his): his 22, 25, 33 under the first free; 15, 11, 12 under the lowest free; 0 pairs in all six; 3 or 4 on the felt under the lowest. Mine: 22, 25, 33; 15, 11, 12; 0 in all six; 3, 4, 4. The two agree in every number carried. UNKNOWN: whether his settings are my three bounds, and whether his fill is the night's or one like mine.
 NOT IN THIS SUM: stacks on their way when the next is placed (the night sends up to 4 on one count; the limit of 45.217 (i)); the lowest-free rule under that is NOT CAST.
 Nothing typed, nothing started. Nothing named, offered or laid. No bar MET.
+
+## 45.221 (11:42:05 AM MT, Dec 13) the mail on B7760 5, sent 11:41:24 AM MT; a slip said; the next sum named
+THE MAIL as sent: kit/notes/b7760/mail.1141.txt (2399 characters by wc -m).
+SLIP SAID: my first read of the clock for it (11:41:20 AM) stood in one tool block with another call (a sed of the mail's file), not alone as the ruling asks. I did not use it: I read the clock again, alone in its block (11:41:24 AM), and sent at once with that time. Also 45.220's "10:5x AM" is 10:58:04 AM (said in the mail).
+NEXT, on paper only, no start, no line typed; reads: my own sums only (sum6 and a new sum7 made from it). The question: for the 15 of potfree sent on one tick, what reading of the levels brings the pairs crossing at one level, as the stacks come to lie, to 0; and what that costs in levels and places.
+Nothing named, offered or laid. No bar MET.
