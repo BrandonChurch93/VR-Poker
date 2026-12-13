@@ -6116,3 +6116,30 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7586 5 answered on paper, 2:45 AM MT Dec 13 (B7586; item 314)
 
 Paper B7586_5_ONE_SHORT_PAPER.md at 1144170f5; item 314 in the table's page. Zero starts; three short reads of kept stills, forecasts held. The patch's level is 76 percent the lamp-bounce's; the seat, the top and his fill do not reach it. One start named (W, C, B2, G4), not granted.
+
+## End of turn, 2:46 AM MT Dec 13 (B7586 answered; mail delivered)
+
+By pgrep 0 run. Root free 2130 MB; memory available 5068 MB; /dev/shm used
+2103 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted (the start named in the paper's (iv) is NOT
+granted: W wrap 0.5 at 890, C cone 60 at 989, B2 bounce times 2 at
+1092, G4 grey bounce times 4 at 969; no env file is written for it
+yet). Zero starts this turn; three short reads of kept scratch stills
+and the fit; no approved copy opened; no draw. Paper
+B7586_5_ONE_SHORT_PAPER.md at 1144170f5 (first pushed at 432dd6969, two
+lines set right after); item 314 at cadfd6a0d. Kept stills by term, all
+film, tick 190: b7308 A, B (felt), C (scratch cheeks); b7355 T, F, H, N;
+b7372 G (grey bounce), K (grade off); b7412 X (red 0.8); b7423 X (red
+0.67); b7477 X (felt term 0), Y (no shadows); b7515, b7550, b7555,
+b7577.
+Misses not in the mail (they are in the paper): a px in a box is not a
+px changed, and the lower lid's block needs its gain over 0.0001 (NOT
+READ); the mouth box holds 0 of 19,720 skin px; the forecasts of the
+named start. Misses in no paper: the mail's first draft ran 157 words
+and failed my gate a FOURTH turn running (cut to 149 before any commit);
+the paper's first push held "2.14; 1.19; 0.41" for the moved fill
+(B7555's top 0.2 run's ratio beside B7536's level) and a wrong forecast
+line for C; both set right in the next commit before the item and the
+mail; the paper's percentages (76, 14, 6) were printed before written,
+its "3.05, 3.53, 2.14, 1.98" times P3's were read off the read's print;
+the short last line.
