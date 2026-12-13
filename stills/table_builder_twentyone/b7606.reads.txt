@@ -57,3 +57,10 @@ A MISS, said here and in the paper: at 3:16:23 AM I searched
 ROUND 4, written 3:17:37 AM MT: of my own prints,
  b7599.before.paper.txt and b7599.paper.txt, whole (for the
  words of G1 to G4 and the counts of the B7599 start).
+
+ROUND 4 MADE: lines of the two papers that hold G1 to G4 and
+ the counts; b7599.paper.txt l.53 to 104.
+ROUND 5, written 3:18:20 AM MT: on 5a950737
+ onmove.ts l.38 to 82 (underYet, landingOf, the call at l.79)
+           l.150 to 156 (the call at l.154)
+ Read before in B7593; printed again to word (7)(ii).
