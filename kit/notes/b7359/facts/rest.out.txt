@@ -1,0 +1,8 @@
+Sal fold moves 136 cards 680 ; on seed 1: [10094, 32255, 56558, 65326] ; by variant {0: 40, 1: 53, 2: 43}
+Vince fold moves 182 cards 910 ; on seed 1: [20062, 32057, 41627, 53984, 74534, 85282] ; by variant {0: 60, 1: 58, 2: 64}
+Donnie fold moves 85 cards 425 ; on seed 1: [15242, 21714, 28489, 33953, 38142, 53765, 76800, 99605] ; by variant {0: 27, 1: 29, 2: 29}
+Sal, the rest: 132 folds; by variant {0: 38, 1: 52, 2: 42}
+one process a seed to its last fold + 100 ticks: 24 processes a tree, by sum 6062 s a tree, 12124 s on two; the longest 423 s
+the most under 109 s a tree (top 1.10 times the sum, two trees, under 240 s): 5 folds not yet read in 2 processes a tree, 93.9 s a tree
+  seed 14 to tick 11788 about 37.0 s: folds at [(5998, 'variant 1', 'cards card.10,card.13,card.19,card.39,card.48'), (11688, 'variant 2', 'cards card.3,card.25,card.28,card.40,card.44')]
+  seed 19 to tick 18277 about 56.9 s: folds at [(8243, 'variant 0', 'cards card.11,card.23,card.32,card.39,card.44'), (13786, 'variant 1', 'cards card.7,card.17,card.22,card.36,card.45'), (18177, 'variant 0', 'cards card.8,card.12,card.23,card.35,card.51')]

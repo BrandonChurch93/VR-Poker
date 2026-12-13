@@ -4856,3 +4856,57 @@ Nothing is named, offered or laid.
 
 MENDED in 45.74 (my own slip, found on reading the print again): the px lower read 9.2 and 16.6 at their low ends;
 the print (kit/notes/b7347/facts/strip.print.txt) gives 9.3 and 16.9. No other number is changed.
+
+### 45.75 (B7359 (4), (5)): BY PAPER, NO START. What stands between f4ea5788 and an offer; a forecast for the rest of Sal's folds; Vince's and Donnie's
+THE FORECAST'S TOP IS OVER 240 s, SO BY B7359 (5) NOTHING IS STARTED: see (b).
+(a) WHAT STANDS BETWEEN f4ea57888530ae308c5bc308208d8468d27a2f03 AND AN OFFER, by my own list:
+ 1. THE TESTS OF RECORD ON THAT TREE: NONE RUN. On f4ea5788 I ran no test file, no type check, no build. What I ran
+    there: the probe's rows on three folds (seed 8's, 45.65; seeds 3 and 1, 45.71) and the six stills of 45.74. The 12
+    files of my choosing and a type check ran on af45489e (the floor on fe5aba7b, another base): 105 rows passed, 592.09 s,
+    45.69. The tests tree of f4ea5788 is 0743e0b4's (no line differs); it holds 839 test files; the rest were not run
+    on either floor tree. Seconds for the 12 on f4ea5788: about 592 s by af45489e's; for the whole of record: UNKNOWN.
+ 2. NO TEST OF THE FLOOR ITSELF IS WRITTEN: `overEnds` is named in handsteps.ts alone (3 places), in no test.
+ 3. THE LANDING: MEASURED the same on the two trees on four folds, 20 cards (seeds 8, 10 on af45489e, 3, 1), tick for
+    tick. BY FILE `landingTickOf` (handsteps.ts lines 320 to 325 on f4ea5788) does not call the floor. NOT READ on the
+    other 132 folds. The sound's tick: read with the landing on seeds 8 and 10 alone.
+ 4. BOTH TIERS: every row and every still of the floor is ROUGH. Film: NOT READ, no still, no row.
+ 5. WHAT THE FLOOR CHANGES OUTSIDE A FOLD: BY FILE, NOTHING. `overEnds` gives the place back as it came unless the
+    move's kind is "fold" and the height is under the lower of its two ends; it is called in two places, both in
+    `placeOnMove` (rides, goes). MEASURED: seed 3's print is the same row for row on the two trees; on seeds 1, 8, 10
+    the rows differ in the height alone, at the fold's ticks alone; x and z 0.00 mm apart.
+ 6. WHAT IT DOES NOT MEND (stands in NOTMET): the cards ride 127.9 to 275.6 mm from his nearer hold; while his hold is
+    under the top the card slides flat on the felt and no longer follows the hold's height.
+ 7. THE EYE: three of 31 steps of one fold seen (45.74); 28 steps and 135 folds not seen. No proof from a clean commit
+    in both tiers with its record, as an offer wants.
+ 8. THE BASE: f4ea5788 stands on 0743e0b4. Whether the joined line has moved past 0743e0b4: NOT READ here.
+(b) THE REST OF SAL'S FOLDS, THE PROBE'S ROWS BY FILE, NO STILL (tool kit/notes/b7359/tools/rest.py.txt on my Dec 11
+    dump of the stamps; print kit/notes/b7359/facts/rest.out.txt):
+ THE REST: 132 folds (136 less seed 8's at 5,706, seed 10's at 23,637, seed 3's at 6,578, seed 1's at 10,094): 38 of
+ variant 0, 52 of variant 1, 42 of variant 2; in 24 seeds.
+ PROCESSES: one a seed and a tree, to the seed's last fold and 100 ticks: 24 a tree, 48 on the two trees, one after
+ another. SECONDS by the probe's pace (0.72 s and 3.076 ms a tick; today's four starts were 0.94 to 1.05 of it):
+ about 6,062 s a tree, about 12,124 s on the two (202 minutes); top (1.10 times) about 13,340 s; the longest one
+ process about 423 s (seed 9 to tick 137,219). THE TOP IS OVER 240 s: NO START.
+ ROOT AND MEMORY: / free at or over 1,900 MB (the prints go to /dev/shm, under 1 MB a process); memory available at or
+ over 6,000 MB.
+ ROWS UNDER THE FELT'S TOP (740.0 mm), FORECAST:
+  AS IT STOOD (0743e0b4), A GUESS by one fold read of each clip: each of the 38 of variant 0: 0 rows (seed 3's: 0).
+  Each of the 52 of variant 1 and the 42 of variant 2: 120 to 150 rows of its five cards (seed 8's 145, seed 1's
+  145, seed 10's 131), the deepest 35 to 40 mm under (39.3 on each read). Together 11,300 to 14,100 rows on 94 folds.
+  My guess of 45.70 for variant 0 fell today (I guessed 100 to 180 rows; it had 0): a guess by one fold is weak.
+  WITH THE FLOOR (f4ea5788), A RECKONING by the form of the floor: 0 rows on each of the 132, if each fold's two ends
+  lie at or over 740.0 mm (on the four read they lie at 740.1 to 740.7 mm); x, z and the landing tick as on 0743e0b4.
+ WHAT FITS UNDER A TOP OF 240 s (not started; not what was ruled): two seeds on each tree, FOUR processes: seed 14 to
+ tick 11,788 (folds at 5,998, variant 1, and 11,688, variant 2), about 37 s; seed 19 to tick 18,277 (folds at 8,243,
+ variant 0; 13,786, variant 1; 18,177, variant 0), about 57 s. FIVE folds not yet read, about 188 s on the two trees,
+ top 207 s; bounds 46 s and 71 s a process, 234 s together. It would bring the folds read to 9 of 136.
+(c) VINCE'S AND DONNIE'S FOLDS, BY FILE: THEY DO NOT GO THE SAME WAY. They ride no hold (as 45.67 (6c)).
+ src/scenes/men/reach.ts line 58: PUSH_KINDS is ante, bet, call, raise; line 1,054: their giver answers null for any
+ other kind. So a fold of theirs has no steps: its card goes alone from where it lay to where it lands
+ (onmove.ts line 44; handsteps.ts `aloneSteps` lines 456 to 457), each of x, y, z between the two ends (`goAt`,
+ lines 253 to 257). So by file its height is never under the lower of its ends, and the floor does not move it.
+ NOT READ AS DRAWN: no row and no still of a fold of Vince's or Donnie's is held by me.
+ THE COUNT (my Dec 11 dump, night.first, the list read, on 0743e0b4): on seed 1's night Vince 6 folds (first ticks
+ 20,062, 32,057, 41,627, 53,984, 74,534, 85,282), Donnie 8 (15,242, 21,714, 28,489, 33,953, 38,142, 53,765, 76,800,
+ 99,605), Sal 4. Over the 24 seeds: Vince 182 folds (910 cards), Donnie 85 (425 cards), Sal 136 (680 cards).
+Nothing is named, offered or laid; f4ea5788 stays scratch; no bar is called MET.
