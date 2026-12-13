@@ -1,0 +1,217 @@
+B7740 5 AND B7742: THE SECOND TABLE'S PAPER, written 11:02:54 AM MT, Dec 13
+Every number here is NOT CAST by the first table. Headset: UNKNOWN
+against every ms, s and px number. Nothing is called met. Nothing is
+chosen, named, offered or laid. Findings are FOUND, NOT MENDED.
+MEASURED = I ran it (the command is given); STATED = someone's word.
+
+A. MY MISSES, FIRST
+ 1. B7740 5 (i): after the one fetch FETCH_HEAD was the branch's tip
+    ee908782, not the commit named; 642f62bf was read by its hash.
+ 2. Two reads I named were not made (night.ts l.40 to 72; isLow at a
+    line I guessed: things.ts l.19 to 23 are imports). isLow was named
+    again and read at things.ts l.1648 to 1651.
+ 3. Forecast T3 fell by one: rule LOW, 93.50, the pot of 34 lies on 15
+    levels; I had said 7 to 14.
+ 4. Round 5c said the three no-start tools would be written before the
+    start. They were written after it; the correction was pushed
+    before the start (a060f91f).
+ 5. Forecasts of the start that fell: F4 (levels and height), F5 (the
+    form's pairs), F6 (the felt px). Then P1 fell and P2 fell for two.
+ 6. A fault of my tool b7742pairs2.py: its line "both of one move 3"
+    (and 19 on 07307998) counts two stacks with no mvFirst written as
+    one move. By the fields printed it is 1 of the form's 3 pairs.
+ 7. The takes raw's HEAD line reads "changes 1 zz 1": that is my probe
+    lying in the tree while it ran; after it: changes 0, zz 0.
+ 8. The cut's box (x 1162..1557, y 497..861) is not the box of the px
+    count (x 1164..1554, y 521..861, B7728's, kept so that the three
+    counts are of one box).
+
+B. GUARD: where a ruling and my paper differ, my paper stands
+ 1. B7740 3 says by my sum the form stands about three times today's
+    height. That sum had no cards in it. With the two low cards as the
+    file and his sum have them, my sum gives 22 levels against 11:
+    twice. By the run at count 14900 it is 27 levels against 12.
+ 2. B7742 3 names "the two red backs, the deck" as three things. By my
+    camera tool red back L IS the deck and red back R is the discards
+    (C below): two things.
+ 3. B7742 1: "19 lines in, 2 out", money.ts alone: my print agrees
+    (git diff --stat 07307998 bad9bef0). Nothing else found to differ.
+
+C. B7742: THE ONE START (made once, no retry; no second fetch)
+ Tree bad9bef0d00b440633fa4e9b9d23d6988ac245a7, detached; its parent
+ is 07307998cb2e (git rev-parse bad9bef0^). His lines NOT READ.
+ Command: bash /tmp/b7742still.sh > b7742.still.run.txt 2>&1
+ (takes by my probe zz_donnietake, then the page still-strip-pot.mjs,
+ night.first, seed 2, count 14900, from the seat, rough, 2720x1530).
+ MEASURED by that run's own prints:
+  10:56:36 to 10:57:17 AM MT: 41 s of the bound 214 s. Takes EXIT 0 in
+  8 s; page EXIT 0 in 30 s (drawn in 23.54 s). Run exit 0.
+  Before: 7,163 MB in the available column, 7,729 MB free on /.
+  At the least 5,436 MB (available column, read each second). After:
+  7,196 MB available, 7,710 MB free on /.
+  After: bad9bef0 changes 0; home 7a5b884d, changes 0, zz 0, running 0.
+  The page RAN on the tree: 60 stack rows, error null.
+ C1. THE POT AT 14900 (MEASURED: python3 /tmp/b7742pairs.py and
+     python3 /tmp/b7742cut.py; take files and page rows)
+                      07307998      H 13599457    the form bad9bef0
+  pot stacks              34             34             34
+  drawn at take p      34 of 34       34 of 34       34 of 34
+  levels                  12             21             27
+  highest middle mm     809.00         863.00         899.00
+  top over felt mm       72.00         126.00         162.00
+  on the felt itself       1              1              1
+  pairs crossing          27              0              3
+  with no holder           0             21              0
+  The form's highest is stack.Vince.4, at (1254.0, 594.2) px.
+  The form's stacks at each height, lowest first:
+  1 1 1 1 1 1 1 2 1 1 1 1 1 1 2 2 1 2 1 2 2 2 1 1 1 1 1
+  A pair crossing: middles under 6 mm apart in height and outlines
+  sharing ground more than 0.001 mm deep. No holder: underside over
+  the felt and no pot stack with its top there holds the middle.
+ C2. THE FORM'S THREE PAIRS (MEASURED: python3 /tmp/b7742pairs2.py)
+  stack.Donnie.9 and stack.Donnie.6: both at 857.00 mm, middles 73.39
+   mm apart, sharing 42.54 mm; pathT0 13795 and 13798.
+  stack.Donnie.13 and stack.Donnie.10: both at 785.00 mm, 49.37 mm
+   apart, sharing 38.34 mm; pathT0 11183 and 11186.
+  stack.Sal.12 and stack.You.14: both at 845.00 mm, 34.02 mm apart,
+   sharing 63.00 mm; pathT0 13653 and 13650.
+  In each pair the two were sent 3 counts apart. Why they cross:
+  UNKNOWN (his lines are not read by me). FOUND, NOT MENDED.
+ C3. MY SUM AGAINST THE RUN, the same pot of 34, bound 93.50, cards in:
+  the sum (rule FIRST) 22 levels, 132.00 mm, 0 pairs;
+  the run on bad9bef0  27 levels, 162.00 mm, 3 pairs.
+  So my sum does not carry what the night does. Every sum number in
+  D below is a sum's and has that beside it.
+ C4. BY PX, from the seat (MEASURED: python3 /tmp/b7742hide.py; the
+     three whole stills, each checked by sha256 against its page row)
+  The box x 1164..1554, y 521..861 = 132,600 px.
+                              07307998       H        the form
+  FELT px in the box           36,406     30,551      33,979
+  FELT on 07307998, not here      -       12,042      13,738
+  FELT here, not on 07307998      -        6,187      11,311
+  red back L (the deck), bound x 1317..1357, y 613..630, 738 px:
+   card-back px                  652          0          17
+  red back R (the discards), bound x 1478..1539, y 650..675, 1,612 px:
+   card-back px                  630         23           2
+  FELT: green over the larger of red and blue by 12 or more. Card
+  back: within 25 of (134, 62, 55). By colour alone.
+ C5. MY OWN LOOK at the sheet and the plain cut: STATED from my own
+     look, each line of it.
+  The form's pile stands as a column on the left of the disc that
+  widens to the right near its top. Its top stacks lie across the far
+  rail's line and reach the dark of the man's coat. Neither red back
+  is seen on the form's pane; both are seen on 07307998's; one corner
+  of R is seen on H's. On the left side of the column, stacks stand out
+  past the ones under them. The roll at the left is partly behind the
+  pile on the form and on H. A hand is seen at the upper right over
+  the glass on all three panes; none over the pile. The dotted ring
+  and the pile's shadow are seen on the felt to the right and front.
+ C6. PICTURES (local; two JPG copies go with the mail by B7742 3;
+     none is pushed)
+  /home/user/stills/b7742/strip.t14900.s2.bad9bef0.rough.png, 2720 by
+   1530, 6,579,438 bytes, sha256
+   792f0988a18fc56214e391b0b8ae3a59a42e7583cc7dd5a85b29df14fc708fca
+  /home/user/stills/b7742/jpg/pot3.t14900.s2.bad9bef0.plain.jpg, 1185
+   by 1092 (the cut at three times), 300,614 bytes, sha256
+   7093f1a7016a486d1e6bd5641e3c2a32834ff410d109c29da83956779ad69d60
+  /home/user/stills/b7742/jpg/sheet3.t14900.s2.jpg, 3579 by 1188,
+   951,950 bytes, sha256
+   2d47f709d9a86093c853dbb5f64b34fd65b6217a6e4ea91870386efd9bc2e469
+   Three panes at one size, in this order: joined top 07307998, H
+   tree 13599457, the form bad9bef0; each named in a black band
+   above it (letters DejaVuSans 39, inside each pane's width); no
+   mark and no letter on a picture. The first two panes are my kept
+   stills of B7728; they were not drawn again.
+
+D. B7740 5 (i): WHERE HIS SUM AND MINE PART, BY LINE
+ His: 642f62bf kit/notes/b7726/sum.py.txt (108 lines), sum.out.txt
+ (18), PAGE.h.md (44). Mine: /tmp/b7734sum.py, now /tmp/b7740sum.py.
+ Order of landing: his is ONE FILL of 34 from empty, each taken to
+  land in the order sent, "not the night's order" (sum.py l.3, PAGE
+  l.4). Mine lays every pot of both nights in my rows' order of
+  landing, n = the count landed in that pot. For one pot from empty
+  the two are the same order (m = 0..33).
+ Order of tries: the same: k = m..m+96, held places skipped (his
+  l.65 to 72). THE ONE PARTING FOUND: his skips places not 3 mm off
+  the two low cards (l.59, 60, 68); my B7734 sum had no cards.
+ Rule of height: the same: one level over the highest laid stack
+  that holds the middle (his l.77). His "H" (l.76) uses crossing.
+ A level: his a whole number L, top L x 6 mm; mine a height in mm,
+  levels = the heights that differ. The same thing.
+ Crossing: his counts touching; mine needs 0.001 mm of depth.
+ THE CONTROL (MEASURED: python3 /tmp/b7740sum.py > b7740.sum.raw.txt):
+  with the cards in, one fill of 34, seed 1987, my sum gives his
+  sum.out.txt lines 6 and 10 to the number: no form 11 levels, 66 mm,
+  32 pairs, 23 not the m-th, highest place 42; his form 22 levels,
+  132 mm, 29, highest place 75, none free 0.
+ B7742 4, THE BOUNDS (BY FILE at 07307998): layout.ts l.54
+  potDiscRadius: 0.125. money.ts l.111: radius = min(potDiscRadius -
+  STACK.size[2] / 2, 0.018 x sqrt(n)). His sum.py l.16: min(0.125 -
+  SZ/2, ...). So his 125 is the DISC's radius and is the file's; my
+  93.50 is the bound of a stack's MIDDLE, 125 - 31.50, the same
+  bound. His 145 and 165 are my 113.50 and 133.50. My sum at those
+  (rule FIRST, cards in, the pot of 34): 22 levels 132 mm; 25 levels
+  150 mm; 33 levels 198 mm: his three carried numbers, to the number.
+  The bound takes hold from n = 27: (93.5 / 18) squared is 26.98
+  (MEASURED: python3 -c "print((93.5/18)**2)").
+
+E. B7740 5 (ii): BY SUM on my kept rows (a reading, not a plan chosen)
+ MEASURED: python3 /tmp/b7740sum.py > b7740.sum.raw.txt, on
+ b7715.potcast.07307998.s2.land.txt (12 pots, 200 landers, largest
+ 34) and b7705.potcast.07307998.s1987.land.txt (23 pots, 390,
+ largest 37). Places are seed 1987's. With C3 beside every line.
+ RULE LOW: of the places k = n..n+96 that are free under his form
+ (not held, 3 mm off the two cards, crossing no laid stack at its
+ level or higher), the one whose top rests lowest; ties to lowest k.
+ night      bound   pairs  not   no     largest pot     on the felt
+                    cross  held  place  levels  top mm  pot   all
+ seed 2     93.50     0     0     0      15     90.00    3    36/200
+ seed 2    113.50     0     0     0      11     66.00    4    48/200
+ seed 2    133.50     0     0     0      12     72.00    4    48/200
+ seed 1987  93.50     0     0     0      16     96.00    3    69/390
+ seed 1987 113.50     0     0     0      12     72.00    4    92/390
+ seed 1987 133.50     0     0     0      13     78.00    4    92/390
+ Beside it, RULE FIRST (his form as carried), the same sum:
+ seed 2     93.50     0     0     0      22    132.00    1    12/200
+ seed 2    113.50     0     0     0      25    150.00    2    23/200
+ seed 2    133.50     0     0     0      33    198.00    2    23/200
+ seed 1987  93.50     0     0     0      24    144.00    1    23/390
+ seed 1987 113.50     0     0     0      28    168.00    2    43/390
+ seed 1987 133.50     0     0     0      36    216.00    2    43/390
+ Today's rule, one fill of 34: 11 levels, 66 mm, 32 pairs crossing.
+ Rule LOW's highest place taken: 124 (93.50), 104, 97.
+ Rows with no cards are in the raw.
+
+F. B7740 5 (iii): BY FILE at 07307998
+ REST_CLEAR_M = 0.003 (src/scenes/table/layout.ts l.188).
+ Config's seed: config/showcase.json l.7, "seed": 1987. src/core/
+  config.ts l.3 takes that file in, l.10 hands it out as config.
+  src/main.ts l.87, 88: the night's seed is the address's, else
+  config.seed in a capture, else a drawn one, in a name of its own;
+  config.seed is not written in the lines I read. potPlace reads
+  config.seed (money.ts l.110, 112). So the heap's places are seed
+  1987's on any night (my rows: 200 of 200 and 390 of 390, B7734).
+ The two low cards: isLow at things.ts l.1648 to 1651: kinds
+  ranking_card and house_card. ranking_card: kinds.ts l.52, 105 by
+  0.8 by 145.4 mm, home (0, 161) mm, turned 90 deg (layout.ts l.354 to
+  357). house_card: kinds.ts l.53, 190 by 1 by 125 mm, home (5, 286)
+  mm (layout.ts l.349 to 351). Both on the player's side of the disc.
+ ARE THEY MY TWO RED BACKS: NO (MEASURED: python3 /tmp/b7740cam.py >
+  b7740.cam.raw.txt; a camera fitted to my 60 stack rows of the
+  07307998 page, worst miss 0.07 px, root-mean-square 0.04 px).
+  The low cards fall at (1360.0, 857.2) and (1367.2, 953.3) px.
+  Red back L, middle (1337.0, 621.5) px, lies on the felt at (-28.5,
+  -390.5) mm: 22 playing cards of spot deck at (-27, -367) mm, 23.5
+  mm off. Red back R, (1508.5, 662.5) px, at (167.8, -253.8) mm: 5
+  playing cards of spot discards at (165, -240) mm, 14.1 mm off (10
+  more of spot discards within 60 mm). L is 552.2 mm and R 447.5 mm
+  from the ranking card's middle.
+
+G. STATE AND NEXT
+ Home 7a5b884d, changes 0, zz 0, nothing running. Heartbeat db606526
+ on 7c32f137 at 11:01:36 AM MT. No test of record, bar, pin or file
+ of record changed. No line under src, config or tests in any tree.
+ bad9bef0 not changed, moved or pushed to. Nothing sent to anyone but
+ the lead. references/approved: status 0 lines, 15 OK.
+ RED: nothing of mine is red. Fallen forecasts: T3, F4, F5, F6, P1, P2.
+ MY DEFAULT: I hold.

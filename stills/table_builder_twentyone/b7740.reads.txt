@@ -309,3 +309,11 @@ ROUND 8, named at 11:00:44 AM MT, not yet made (no start)
      /home/user/stills/b7742/jpg/pot3.t14900.s2.bad9bef0.plain
      .jpg. STATED, said in the paper.
  8c. the heartbeat, then the paper b7740.paper.txt.
+
+ROUND 8 as made, written at 11:02:54 AM MT
+ 8a made: potDiscRadius is named at draw.ts l.1205, landing.ts
+ l.393, layout.ts l.54, money.ts l.111; layout.ts l.54 sets it:
+ potDiscRadius: 0.125.
+ 8b made: the two JPG copies looked at with the read tool.
+ 8c: heartbeat db606526 on 7c32f137 at 11:01:36 AM MT; the
+ paper is b7740.paper.txt.
