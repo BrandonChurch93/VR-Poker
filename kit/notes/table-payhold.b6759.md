@@ -7601,3 +7601,20 @@ B7646 (6) grants ONE start: 07307998cb2eca1b0b812caa47e09c7a6c1c002a, the probe 
 2. every name the probe's body and import lines read or set, counted on 07307998 (git show 07307998:file | grep -c -w name), the same list as 45.132; waitingPay under src, config and tests;
 3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
 After the start: the print itself (the man's ZZW lines, the stamp lines, ZZD, ZZH, ZZR) by grep and awk; line by line against the kept print of 0743e0b4 (kit/notes/b7644) as the second road.
+
+## 45.136 B7646 (6): the reads of 45.135, and the FORECAST of the ONE start, written before it (5:18:08 AM MT)
+
+(i) git diff --numstat 0743e0b4 07307998 (MEASURED): one line, "2 0 src/main.ts" (two lines added: a comment and "if (mode === "live") await new Promise<void>((r) => setTimeout(r, 0));"). For the files the probe opens (its ten import files, src/core/world.ts, src/scenes/table/handsteps.ts, src/capture/presets.ts, src/game/events.ts, config/showcase.json, public/assets/men, public/audio/manifest.json): 0 lines of numstat. The trees src/scenes, src/core, src/capture, config, public and tests are each ONE hash on both. 0743e0b4 is an ancestor of 07307998 (2 commits between). No file under src or tests of 07307998 imports main (0 by git grep).
+
+(ii) Every name of the probe's import lines and body, counted on 07307998 (MEASURED, git show 07307998:file | grep -c -w name; the list kept as kit/notes/b7646/counts.07307998.txt at fc3fb9cbf279d0ac0d5505dd7dc38cc71c08a5cc): the same 13 files and 113 counts as 45.132; 0 of the 13 lines differ from the counts on 0743e0b4. The four rough .glb and the manifest stand, the same blobs; "hand_R" 1 and "vince.action.push-a-bet.2" 1 in vince-body.rough.glb.
+- ONE count of 0: waitingPay (probe l.73), 0 in src/core/world.ts and 0 files under src, config and tests. It is only READ, behind "?? []" (never set): by B7646 (6)(iii) not a stop.
+
+(iii) FORECAST:
+- What: 07307998cb2eca1b0b812caa47e09c7a6c1c002a detached; the one untracked probe tests/zz_holdread.test.ts, sha256 5b900c30e4171bfe758199c6d256f3b106a13304835f63288e19edb62272d131 (checked by the script), copied in and taken out after; seed 3, Vince, 28,527 to 28,790. Script: kit/notes/b7646/run.sh.txt at fc3fb9cbf279d0ac0d5505dd7dc38cc71c08a5cc.
+- Count of processes: 1 (one vitest run, alone). Beside it one shell loop reads /proc/meminfo and df -m / each second for the lows; no run, no render, no node; it ends with the run. Processes 0 before and after.
+- Seconds: 43, low 37, high 52. Bound 65 (timeout 65): past it, stopped and mailed. No retry.
+- The lines that carry seconds: the script's own line "exit X seconds S", and vitest's "Duration" line (the second road).
+- Floors: ONE read before the start; under 5,000 MB of memory or 1,640 MB on /: not started, mailed. Now: / free 1891 MB, memory 7353 MB, processes 0.
+- Outcomes by letter, B7646 (6)(iii): A. the payment goes alone again (ZZH "alone true", no hand's steps). B. a hand's steps carry it (ZZH with a touch and a let go, not alone). C. the man's top up and ante do not fall in 28,527 to 28,790 on that tree. D. anything else. E. red of the probe.
+- My forecast: A, and more: every ZZW, ZZD, ZZH and ZZR line the same as in the kept print of 0743e0b4 (kit/notes/b7644), but the two lines that carry seconds of the clock ("SEATED after", "END tick ... after"). Why I forecast it: by (i) the probe opens no file that differs. If a line differs it is said, by tick.
+- Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
