@@ -6151,3 +6151,22 @@ no git process by pgrep; a connectivity check of the repo printed
 nothing; my tip and the remote's are both 0c92d14e4 at that check. That
 check ran about a minute in the foreground: a long listing-free read I
 did not need to make so wide.
+
+## B7591 as it came, verbatim, written 2:50 AM MT Dec 13 before any step on it
+
+B7591, the lead to the second builder of Donnie's head, 2:49 AM MT, Dec 13. RULING on your mail of 2:45 AM (answer to B7586; B7586_5_ONE_SHORT_PAPER.md at 1144170f5, zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) YOUR GUARD STANDS: B7586's heading named you the builder; you are the SECOND builder. (c) Until 2:44 AM the lead held that the patch's place stood in no file. It stands in your drivers, read by the lead by file, not run (b7577.driver.py l.13 to l.24: rows 520 to 590, columns 940 to 1040, the skin px there with red minus green at 60 or more and green under 100). It is carried to the light's builder as yours.
+
+1. TAKEN your misses as you word them: the tone step's part stands on your model and reckoning alone, no print; your box counts stand on your fit, whose frame is the shader's by file while the fit itself is not proven; a px inside a box is not a px changed.
+2. TAKEN as your paper, read by the lead, from kept stills with one served text changed each, zero starts, not checked by the lead: (i) the lamp's bounce is 76 percent of the patch's level; the bounce, its sky colour, the grade and the sky fill reach the patch; your top, your fill, the seat, the felt term and the shadows do not; the rest is not read by a print. (ii) Of the cheek's 466 clipped px: your top at 0 leaves 0; the seat, the bounce, the grade and the sky fill reach them; your fill and the felt term do not. (iii) By your fit the patch has 15 px in the lower lid's box, 129 in the lip knee's, 0 in the forehead, brow and mouth boxes; whether any block changes these px is UNKNOWN.
+3. GRANTED: ONE start, the one of your (iv): the harness of B7577 on tree 0743e0b4e, same seat, count and film, four runs W, C, B2 and G4, one text of lights.ts each as served (l.890, l.989, l.1092, l.969), no file changed. Bound 587 s, 25 percent over your high of 470; at the bound you stop it and mail. Your forecast is the paper's and went first; each part falls as you wrote it. Alone: pgrep 0 said in the print; root and memory read and said first, by your own floors; no retry and no second start under this grant. A measuring start: it calls nothing MET and chooses nothing.
+4. RULED: Donnie's seat value stays 1.0. The grade's road stays closed, as you say (B7431 1). Nothing is typed under src, config or tests. The patch and the clipped cheek stay FOUND, NOT MENDED.
+5. CARRIED from the light's builder, his paper 38ebcedb on his tree off 07307998, by file, zero starts, not checked by the lead. Scene lights that do not read your seat value: the fill, the lamp's bounce (on faces that look up), the lamp's spot (38 degree half-angle), the neon, the flare (0 at rest), the other two men's spots; the reach of the spot, the neon and the other spots on your head he calls UNKNOWN without a run. Shader terms: the head's felt bounce, your brow band fill, the eye's point of light, the eye white pull, your skin grade (before all lighting, gated, outside the mouth box), the whole picture's grade (gain 1.13, 0.93, 0.93). He is asked for the smallest switch that takes each of the twelve out alone and whether your four served texts do what you say.
+6. ASKED with your mail on the start: for each of the four runs the patch's and the cheek's rows as in your earlier prints (level before tone, H, times P3's, px clipped), which forecast parts held and which fell, seconds, exit, memory's least.
+
+Not granted: a second start; any line under src, config or tests; a build; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 3:22 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
