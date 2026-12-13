@@ -8337,3 +8337,8 @@ SLIP SAID: a grep for "footprintOf" over src/scenes/table/*.ts printed line numb
 READ NAMED NOW, reading only, on 1cf87805: src/scenes/table/landing.ts footprintOf (l.318 on) and roundPoly, for the outline of the keys (kinds.ts l.51: a disc, 0.09 by 0.008 by 0.09).
 FOUND BY FILE so far (tests/table.potfree.test.ts, read, not changed): l.181 reads the heap's places 0 to 139 alone and l.183 asks that each piece "was sent to a place of the heap" among those 140; so a piece sent to a place past 139 would be RED at l.183 in l.180's rows.
 Nothing named, offered or laid. No bar MET.
+
+## 45.232 (12:03:56 PM MT, Dec 13) B7766 3 (i), (ii), (iii) ON PAPER, pushed BEFORE a line is typed: kit/notes/b7766/PAGE.md
+The lines: money.ts alone, 4 in, 3 out (kit/notes/b7766/lines.diff.txt): HEAP_TRIES 96 to 400; the fall-back walked twice, first 3 mm off what lies in the ring. The limit 400 with its reason. The forecast J1 to J10, Q1 to Q6. The keys' row by sum. Sums: kit/notes/b7766/sum11.py.txt (dc2ddc0d7535b4b984b1f117db284e9099b5b855409e0d853eec599821cf7bb7), sum11.out.txt (c5339592ccc2834c320ade0583601b24440f627f1370e036f333644ef91f5f18), sum12.py.txt (fddd424b50740d92f12558dda0a4e168b2f3b879745f1dd3b207a1fc184eeb9d), sum12.out.txt (63abcd946722d21352771faf51c16a59701a23e32648a967d0ac853869f3f4bf).
+NOT TYPED yet: the worktree is 1cf87805, status 0 lines.
+Nothing named, offered or laid. No bar MET.

@@ -1,0 +1,49 @@
+T 96: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 3, 0 |  57 | 2 / 2 (2) | 9, 54 mm | 3.7 | none; in all 0
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 3, 30 | 133 | 27 / 27 (27) | 12, 72 mm | 0.0 | none; in all 0
+T 124: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 1, 0 | 114 | 1 / 1 (1) | 11, 66 mm | 3.7 | none; in all 0
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 7, 26 | 167 | 23 / 23 (23) | 16, 96 mm | 0.0 | 19 (Donnie, his 4th, place 143); in all 4
+T 200: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 1, 0 | 114 | 1 / 1 (1) | 11, 66 mm | 3.7 | none; in all 0
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 5, 12 | 242 | 10 / 10 (10) | 22, 132 mm | 0.0 | 11 (Sal, his 1th, place 143); in all 18
+T 300: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 0, 0 | 277 | 0 / 0 (0) | 11, 66 mm | 3.7 | 10 (Sal, his 0th, place 277); in all 1
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 0, 0 | 318 | 0 / 0 (0) | 35, 210 mm | 3.1 | 11 (Sal, his 1th, place 143); in all 30
+T 400: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 0, 0 | 277 | 0 / 0 (0) | 11, 66 mm | 3.7 | 10 (Sal, his 0th, place 277); in all 1
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 0, 0 | 318 | 0 / 0 (0) | 35, 210 mm | 3.1 | 11 (Sal, his 1th, place 143); in all 30
+T 600: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139
+  nothing in the ring    | 0, 0 |  89 | 0 / 0 (0) | 8, 48 mm | 9000.0 | none; in all 0
+  (0, 0.09), his own     | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0, 0.09), taken       | 0, 0 |  67 | 0 / 0 (0) | 11, 66 mm | 6.7 | none; in all 0
+  (0.11, 0.045), his own | 0, 0 | 277 | 0 / 0 (0) | 11, 66 mm | 3.7 | 10 (Sal, his 0th, place 277); in all 1
+  (0.11, 0.045), taken   | 0, 0 |  62 | 0 / 0 (0) | 10, 60 mm | 3.7 | none; in all 0
+  the keys, 45 stacks    | 0, 0 | 318 | 0 / 0 (0) | 35, 210 mm | 3.1 | 11 (Sal, his 1th, place 143); in all 30
+TODAY'S FALL-BACK ALONE (no F1), T 96:
+  nothing in the ring    | by F2 0 | highest 89 | pairs 0 / 0 | levels 8 | least gap 9000.0
+  (0, 0.09), his own     | by F2 0 | highest 67 | pairs 0 / 0 | levels 11 | least gap 6.7
+  (0, 0.09), taken       | by F2 0 | highest 67 | pairs 0 / 0 | levels 11 | least gap 6.7
+  (0.11, 0.045), his own | by F2 2 | highest 52 | pairs 3 / 3 | levels 9 | least gap 0.0
+  (0.11, 0.045), taken   | by F2 0 | highest 62 | pairs 0 / 0 | levels 10 | least gap 3.7
+  the keys, 45 stacks    | by F2 31 | highest 133 | pairs 23 / 23 | levels 12 | least gap 0.0

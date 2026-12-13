@@ -1,0 +1,8 @@
+(0.11, 0.045), his own: the least T with no piece by the fall-back 267 (highest place 277, pairs 0, levels 11); at T 266: by F1 1, by F2 0, pairs 1
+the keys, 45 stacks: the least T with no piece by the fall-back 274 (highest place 318, pairs 0, levels 35); at T 273: by F1 1, by F2 0, pairs 2
+places 0 to 96: 3 mm off the two cards 72; and 3 mm off the keys 10
+places 0 to 139: 3 mm off the two cards 101; and 3 mm off the keys 15
+places 0 to 400: 3 mm off the two cards 275; and 3 mm off the keys 66
+places 0 to 444: 3 mm off the two cards 303; and 3 mm off the keys 73
+the keys' row at T 400: places used [25, 31, 43, 47, 54, 62, 64, 67] ... [293, 306, 318] ; past 96: 35 ; past 139: 30 ; least gap to the keys 3.1 mm
+radius of place n, mm: [91.8, 93.5, 93.5, 93.5]

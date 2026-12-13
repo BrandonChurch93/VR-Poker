@@ -1,0 +1,59 @@
+# B7766 3: a sum of my own, no engine, no vitest, no line of the repo run. The functions are sum9's (kit/notes/b7763/sum9.py.txt).
+# The reading of 3 (i) of B7763 as typed on 1cf87805, with: T = places asked past the n-th (today 96); the fall-back in two steps:
+# F1 the first place not held, 3 mm off the two cards AND 3 mm off what lies in the ring (new); F2 today's (not held, off the cards).
+# Rows as tests/table.potfree sets them: the men push five each on one count (15), ends assumed the n-th of each man, then the list;
+# the keys' row: the keys a 16-sided outline drawn round a circle of 45 mm at the pot's middle, three pushes of 15, each after the last lies.
+import io,contextlib,math,re,sys
+g={}
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/dev/shm/b7760/sum9.py').read().split('# B7763 3 (i)')[0],g)
+place,corners,holds,sat,gap,offcards,clip=(g[k] for k in ('place','corners','holds','sat','gap','offcards','clip'))
+SEED=1987; MEN=("Donnie","Vince","Sal"); ORDER={"Donnie":0,"Vince":2,"Sal":3}
+R=0.045/math.cos(math.pi/16); KEYS=[(R*math.cos(i/16*2*math.pi),R*math.sin(i/16*2*math.pi)) for i in range(16)]
+def run(his=None,taken=False,keys=False,rounds=1,T=96,F1=True):
+    nots=([corners(*his)] if his else [])+([KEYS] if keys else [])
+    lain=[(his,corners(*his),1)] if (his and taken) else []
+    own=[(his,corners(*his),1)] if (his and not taken) else []  # his own stack is counted with the pairs, as the new file counts it
+    held=set(); out=[]; n=len(lain); came=0; f1=f2=0; freeOfRing=None
+    for r in range(rounds):
+        send=[(m,i) for m in MEN for i in range(5)]; key=lambda s:(s[1],ORDER[s[0]]); at={}
+        for pc in send:
+            pick=None; fell=0
+            for k in range(n,n+T+1):
+                if k in held: continue
+                pg=place(SEED,k); po=corners(*pg)
+                if any(gap(po,x)<0.003 for x in nots) or not offcards(po): continue
+                heap=lain[:]; mine=False; cross=False
+                for m in sorted(list(at)+[pc],key=key):
+                    mg,mo=(pg,po) if m==pc else at[m][1:]
+                    lv=1+max([l for (q,qo,l) in heap if holds(q,mg[0],mg[1])],default=0)
+                    if m==pc: mine=True
+                    if mine and any(l==lv and gap(mo,qo)<=0 for (q,qo,l) in heap): cross=True; break
+                    heap.append((mg,mo,lv))
+                if not cross: pick=k; break
+            if pick is None and F1:
+                for k in range(n,n+T+1):
+                    po=corners(*place(SEED,k))
+                    if k not in held and offcards(po) and all(gap(po,x)>=0.003 for x in nots): pick=k; fell=1; f1+=1; break
+            if pick is None:
+                for k in range(n,n+T+1):
+                    if k not in held and offcards(corners(*place(SEED,k))): pick=k; fell=2; f2+=1; break
+            held.add(pick); pg=place(SEED,pick); at[pc]=(pick,pg,corners(*pg)); n+=1
+            out.append((pc,pick,fell,min([gap(at[pc][2],x) for x in nots],default=9)*1000,r))
+        for m in sorted(send,key=key):
+            k,mg,mo=at[m]; lv=1+max([l for (q,qo,l) in lain if holds(q,mg[0],mg[1])],default=0)
+            came+=sum(1 for (q,qo,l) in lain+own if l==lv and sat(mo,qo)); lain.append((mg,mo,lv))
+    lain=lain+own; L=[x[2] for x in lain]
+    after=sum(1 for i in range(len(lain)) for j in range(i) if L[i]==L[j] and sat(lain[i][1],lain[j][1]))
+    cut=sum(1 for i in range(len(lain)) for j in range(i) if L[i]==L[j] and clip(lain[i][1],lain[j][1])>1e-12)
+    return dict(out=out,came=came,after=after,cut=cut,levels=max(x[2] for x in lain if x[0] is not his),f1=f1,f2=f2,hi=max(o[1] for o in out),least=min(o[3] for o in out))
+ROWS=[("nothing in the ring",{}),("(0, 0.09), his own",dict(his=(0.0,0.09,0.0))),("(0, 0.09), taken",dict(his=(0.0,0.09,0.0),taken=True)),
+      ("(0.11, 0.045), his own",dict(his=(0.11,0.045,0.0))),("(0.11, 0.045), taken",dict(his=(0.11,0.045,0.0),taken=True)),("the keys, 45 stacks",dict(keys=True,rounds=3))]
+if __name__=="__main__":
+    for T in (96,124,200,300,400,600):
+        print(f"T {T}: row | by F1, by F2 | highest place | pairs as they come / after (by cut) | levels, mm | least gap to what lies in the ring, mm | first piece past place 139")
+        for tag,kw in ROWS:
+            d=run(T=T,**kw); past=[f"{i} ({o[0][0]}, his {o[0][1]}th, place {o[1]})" for i,o in enumerate(d['out']) if o[1]>139]
+            print(f"  {tag:22} | {d['f1']}, {d['f2']} | {d['hi']:3} | {d['came']} / {d['after']} ({d['cut']}) | {d['levels']}, {d['levels']*6} mm | {d['least']:.1f} | {past[0] if past else 'none'}; in all {len(past)}")
+    print("TODAY'S FALL-BACK ALONE (no F1), T 96:")
+    for tag,kw in ROWS:
+        d=run(T=96,F1=False,**kw); print(f"  {tag:22} | by F2 {d['f2']} | highest {d['hi']} | pairs {d['came']} / {d['after']} | levels {d['levels']} | least gap {d['least']:.1f}")
