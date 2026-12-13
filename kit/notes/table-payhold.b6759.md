@@ -6667,3 +6667,64 @@ words. 107 refs here; 48 descend from 0743e0b4. None of the other builders' bran
 NOT DONE: seed 3; C3; T1's line; the 14 test files; a test of record; a build; film.
 Mended in the commit after f902097a (45.106, handsteps.ts, by a second read of git log): fe5aba7b is on stamp0743 32281fc9
 alone; stampalone0743's commit in the file is 741d931e itself (+2 -2); stampfirst 08915488's is 3370f4c6 (+2 -2). All mine.
+
+## 45.107 B7574 6: why the two lay 12.0 mm under my forecast, by file; and the forecast for the same print on the third play (seed 3), pushed before its start
+
+Written at 2:24:25 AM MT (clock read by the command that wrote this line). / free 1903 MB, memory available 7347 MB (MEASURED).
+Zero starts for this paper. Lines are of c3d3f898c1349a176f88651d7aa6dd4604c1ee09. No bar MET, nothing named.
+
+### (a) The 12.0 mm, by file: NAMED
+
+- THE LINE THAT GIVES A LAID STACK ITS HEIGHT: src/scenes/table/things.ts l.1191, in `layAt` (l.1163):
+  `t.p[1] = Math.min(ROOM.ceiling - halfOf(t), ground.y + pileUnder(things.list, t) + halfOf(t));`
+  It is called for the payment's stacks by the trial's loop, src/scenes/table/money.ts l.237 to l.240: the last of them first, each at
+  `pileAt(seat, 0, k)`.
+- ITS THREE TERMS for a stack on the felt:
+  ground.y = TABLE.feltY (things.ts l.182) = seat.tableHeightM (layout.ts l.36) = 0.74 (config/showcase.json l.624): 740.0 mm.
+  halfOf(t) = half of the kind's second size (things.ts l.155 to l.158); a stack is [0.134, 0.006, 0.063] (kinds.ts l.39): 3.0 mm.
+  pileUnder (things.ts l.420, l.628 to l.670): the top of the highest flat thing that lies under its middle, over the ground; 0 on bare felt.
+- WHAT MY FORECAST TOOK: the heights of seed 1987's print, 761.0 and 755.0 for the two lowest of four. That is pileUnder = 12.0 mm
+  for the first one laid: two stacks of his lying on pile 0 under the payment. I took that number as if it were the pile's own.
+- THE TERM THAT MAKES THE 12.0: pileUnder. On seed 2 it is 0.0 for the first one laid: 740.0 + 0.0 + 3.0 = 743.0, and the next
+  740.0 + 6.0 + 3.0 = 749.0 (the print's two heights). On seed 1987: 740.0 + 12.0 + 3.0 = 755.0, then 761.0, 767.0, 773.0 (the print's four).
+  12.0 = two stacks of 6.0 mm that lay on his pile 0 on seed 1987 and did not on seed 2.
+- BY A SECOND ROAD, the prints' own lines of his older bet:
+  seed 2 (kit/notes/b7562/c.c3d3f898.s2.Donnie.txt, line of 47,384): stack.Donnie.17 went "from 346.9 743.0 5.8" and stack.Donnie.16
+  "from 389.2 743.0 67.3": the bottom stack of each of his two piles. And game.ts l.1204 tops him up only while he has fewer than
+  the call's 2. So his piles were bare.
+  seed 1987 (kit/notes/b7549/, line of 38,868): his older bet took "from 344.0 755.0 6.4" (the third up on pile 0) and "from 390.1
+  749.0 72.0" (the second up on pile 1): two were left on pile 0 and one on pile 1, 3 in all, fewer than the call's 4.
+- NOT READ: the things of his piles themselves on those ticks (my probe prints only stacks that carry a push stamp of his).
+
+### (b) The forecast for seed 3 (the third play): the probe, the numbers, each part with the print that makes it fall
+
+THE CASE (MEASURED before, kit/notes/b6759/n.0743e0b4.s3.Vince.txt, on 0743e0b4): Vince, tick 28,623: a top up and an ante of 1,
+stack.Vince.20, made at -499.0 940.0 0.0; "top up.0 since 28624"; "ante.1 since 28648", clip vince.action.push-a-bet.2.
+THE PROBE'S DIFF (commit 2d3ecf0188471a9c737122712a76f072a6fcd0f8, kit/notes/b7574/probe.diff.txt): ONE line added after l.36 of tests/zz_holdread.test.ts:
+  TOPUP_TRIAL.Vince = { at: [-0.499, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "ante.1": 60 }, waitMost: 90 }
+  -0.499, 0.94, 0: where his stack is made today (the print above). 60: the let go's step 15 of "vince.action.push-a-bet.2"
+  (src/scenes/men/pushsteps.ts l.11, read only) times 4 ticks. No line under src. Donnie's line stays as it was.
+THE START: ONE start of ONE process (count of processes: 1), on c3d3f898 with the one untracked probe:
+  ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
+  Seconds: forecast 43, low 37, high 52, bound 65 (25 percent over the high). From: 68.03 s to tick 47,530 and 53.47 to 55.08 s to
+  38,980 with this probe (1.40 to 1.43 ms a tick), and 42 s and 44.21 s of older probes to 28,740 and 28,700 on this play.
+  Alone, pgrep first; no retry. Floors read before it: / 1,640 MB, memory 5,000 MB.
+
+Counts are from 28,623. Each part FALLS if the print says otherwise.
+1. The top up: the stack's "first 28623"; his line "top up.0 since 28624" (one tick later than the stack, as on 0743e0b4).
+2. His ante: "ante.1 since 28648", clip vince.action.push-a-bet.2.
+3. The payment: ONE stack, stack.Vince.20, "ante nth 0 of 1".
+4. Drawn: "hidden true" on 0 lines. Stands on counts 0 and 1 (two, where Donnie has one: his top up is written a tick later);
+   as-the-world 2 to 25; the stamp "first 28648 since 28648 known 28648 by ante" from the line of 28,649 (count 26); stands 26 to 36;
+   "touch 28660 letGo 28708 alone false"; rides 37 to 85; goes from 86; then landed; then as-the-world.
+5. WHERE IT LIES on counts 0 to 36, by my reading in (a): -397.6 743.0 28.4, drawn 0.0 mm off the world.
+   Height: 740.0 + 0.0 + 3.0: his pile bare, for the game tops him up only when he has fewer than the ante's 1 (game.ts l.1204).
+   A second road for the height: on another scratch tree this stack lay at 743.0 on this play (kit/notes/b6759/b7041.c.s3.Vince.film.out.txt).
+   First and third: pile 0's spot -395.0, 26.0 (layout.ts l.290) and the scatter of place 0, which is no seat's (money.ts l.78 to l.83):
+   Donnie's 340.4, 9.4 less his spot 343.0, 7.0 (layout.ts l.304) = -2.6, 2.4. Each within 0.1.
+   FALLS at any other height; then the term is pileUnder again and something lay on his pile 0.
+6. The world: leaves pile 0 on count 87 (two after the let go, as Donnie's first); at rest from count 117, within 8.
+7. Most apart in the ride: over 38.8 mm (Donnie's), under 250: his clip rides 48 ticks where Donnie's rides 24. After the let go
+   100 to 300 mm. hand_R on the line of 28,649: over 20 mm where 0743e0b4 has 0.0 (I hold this 6 in 10). On 28,648: 54.2 mm as on
+   0743e0b4, within 5.
+The hold stays FOUND, NOT MENDED whatever this print says. NOT DONE: C3; T1's line; the 14 test files; a test of record; a build; film.
