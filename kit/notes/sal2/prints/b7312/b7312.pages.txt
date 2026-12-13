@@ -1,0 +1,19 @@
+== page 1, 0743e0b4's man.ts
+K7312 rough ready 7.9 s; patched 1
+K7312 autoplay true; walked to tick 92356 in 11.0 s (cap 170 s)
+K7312 stills 19 in 97.6 s; last tick 92428
+K7312 AT TICK 92380: Sal {"action":"call","variant":2,"actionSince":92380,"busyUntil":92432,"lookAt":"pot","lineId":"D2.r02","lineSince":92353,"temper":0,"actionUntil":92432,"cut":true,"cutOf":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353},"lineAtStart":"D2.r02","lineSinceAtStart":92353,"before":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353,"span":96},"idlePick":457637,"cards":"held","lineUntil":92457,"lookSince":92380,"lookUntil":92432,"lookVariant":1,"nextBusinessAt":92503,"playerMovedAt":null,"startledAt":null,"lastLineId":"D2.r02","faceLineId":"D2.r02","faceLineSince":92353,"faceLineUntil":92457,"homing":null}
+K7312 THE CUT IS AT TICK 92380 ON THIS PAGE
+== page 2, a6f3a7a2
+K7312 rough ready 6.7 s; patched 1
+K7312 autoplay true; walked to tick 92356 in 10.9 s (cap 170 s)
+K7312 stills 19 in 95.9 s; last tick 92428
+K7312 AT TICK 92380: Sal {"action":"call","variant":2,"actionSince":92380,"busyUntil":92432,"lookAt":"pot","lineId":"D2.r02","lineSince":92353,"temper":0,"actionUntil":92432,"cut":true,"cutOf":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353},"lineAtStart":"D2.r02","lineSinceAtStart":92353,"before":{"action":"laugh","variant":2,"since":92364,"line":"D2.r02","lineSince":92353,"span":96},"idlePick":457637,"cards":"held","lineUntil":92457,"lookSince":92380,"lookUntil":92432,"lookVariant":1,"nextBusinessAt":92503,"playerMovedAt":null,"startledAt":null,"lastLineId":"D2.r02","faceLineId":"D2.r02","faceLineSince":92353,"faceLineUntil":92457,"homing":null}
+K7312 THE CUT IS AT TICK 92380 ON THIS PAGE
+page 1 man.ts sha c8e6dd980766; 0743e0b4's c8e6dd980766
+page 2 man.ts sha 38456244cd11; a6f3a7a2's 38456244cd11
+DONE 0 0 246 s
+B7312 START on a6f3a7a206d30013f0420488254446321fbb1652 | status 0 disk 2115 6:28:57 PM
+B7312 page 1 (0743e0b4's man.ts) EXIT 0, 122 s, low 2109 mem low 4881 | status 0 disk 2115 6:31:00 PM
+B7312 page 2 (a6f3a7a2) EXIT 0, 119 s, low 2109 mem low 4881 | status 0 disk 2115 6:33:02 PM
+B7312 run ends: exits 0 0, 245 s, disk before 2116 low 2109, memory low 4881, HEAD ff16c96a | status 0 disk 2116 6:33:03 PM

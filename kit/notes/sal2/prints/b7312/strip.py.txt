@@ -1,0 +1,32 @@
+# B7312 (3): two cuts from the kept stills; no further draw. Nothing is written into either picture.
+import json,sys,numpy as np
+from PIL import Image
+D='/dev/shm/b7312/D'; T=list(range(92388,92432,4))
+R={w:{r['tick']:r for r in json.load(open(f'{D}/{w}/rows.json'))} for w in ('stood','trial')}
+im={w:{t:np.asarray(Image.open(f'{D}/{w}/t{t}.png').convert('RGB')) for t in range(92356,92432,4)} for w in ('stood','trial')}
+print('K7312 STRIP stills',{w:len(im[w]) for w in im},'size',im['stood'][92388].shape)
+# Sal's box from the bones' px over both ways and all 19 ticks
+names=['head','neck','chest','spine_1','hips','hand_L','hand_R','shoulder_L','shoulder_R','upper_arm_L','upper_arm_R']
+xs=[];ys=[]
+for w in R:
+    for t,r in R[w].items():
+        for n in names:
+            if n in r['px']: xs.append(r['px'][n][0]); ys.append(r['px'][n][1])
+print('K7312 STRIP bones px: x %.0f to %.0f, y %.0f to %.0f; head at 92388 stood %s trial %s'%(min(xs),max(xs),min(ys),max(ys),[round(v,1) for v in R['stood'][92388]['px'].get('head',[0,0])],[round(v,1) for v in R['trial'][92388]['px'].get('head',[0,0])]))
+json.dump({'x':[min(xs),max(xs)],'y':[min(ys),max(ys)]},open(f'{D}/bonebox.json','w'))
+def strip(box,scale,name,gap=6):
+    w=(box[2]-box[0])*scale; h=(box[3]-box[1])*scale
+    S=Image.new('RGB',(len(T)*w+(len(T)-1)*gap, 2*h+gap),(255,255,255))
+    for r,way in enumerate(('stood','trial')):
+        for c,t in enumerate(T):
+            cell=Image.fromarray(im[way][t]).crop(box)
+            if scale!=1: cell=cell.resize((w,h),Image.NEAREST)
+            S.paste(cell,(c*(w+gap),r*(h+gap)))
+    S.save(f'/dev/shm/b7312/{name}',optimize=True); print('K7312 STRIP',name,S.size,'box',box,'scale',scale,'columns: ticks',T[0],'to',T[-1],'left to right; above: 0743e0b4\'s man.ts; below: a6f3a7a2; 6 px of white between cells; nothing written in')
+strip((440,230,880,600),1,'strip.b7312.drawn-size.png')
+strip((490,235,800,545),2,'strip.b7312.sal-twice.png')
+# where the two ways differ, by tick, inside and outside the first box and the column above it
+for t in T:
+    a=im['stood'][t].astype(int); b=im['trial'][t].astype(int); d=np.abs(a-b).max(axis=2)>0
+    inb=d[230:600,440:880].sum(); above=d[0:230,:].sum(); rest=d.sum()-inb-above
+    print('K7312 DIFF tick %d: px differing %d; in the first cut\'s box %d; above y 230 %d; elsewhere %d'%(t,d.sum(),inb,above,rest))

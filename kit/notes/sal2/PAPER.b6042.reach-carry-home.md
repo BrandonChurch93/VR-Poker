@@ -7140,6 +7140,69 @@ at tick 92380 (not there: no strip, said so), then 11 stills, ticks 92388 to 924
 size, as it stood above, with the change below. From: a still about 4.6 s (33 in 153.9 s, B7126), rough ready 6.3 s;
 the page's pace over 92,388 ticks UNKNOWN (Node: 22.9 s). Film is not in that sum.
 
+## 103. B7312: the strip of both ways (ONE start, two rough pages), my eye, and the row's words (6:35 PM MT, Dec 12, 2026)
+
+Forecast pushed first: ae86b893. MEASURED: bash /dev/shm/b7312/run4.sh (prints/b7312/b7312.pages.txt), then python on
+the kept stills (prints/b7312/b7312.strip.txt). ONE start, 6:28:57 to 6:33:03 PM, 246 s of 600: page 1 (0743e0b4's
+man.ts laid in the working tree, sha the same as git's, put back, status 0) exit 0, 122 s; page 2 (a6f3a7a2) exit 0,
+119 s. Root 2,116 MB before, low 2,109, 2,116 after; memory low 4,881 MB. Tree back on ff16c96a, status 0.
+On each page: rough ready 7.9 s and under; the walk to tick 92356 11.0 s; 19 stills, 1280x960, from the seat, 96 to 98 s;
+THE CUT IS AT TICK 92380 ON BOTH PAGES (action call since 92380, cut true, cutOf laugh since 92364, row D2.r02 from
+92353 to 92457).
+
+FALLEN FORECASTS FIRST
+- S6 fell: on tick 92380 the head does not stand lower in the picture as it stood; the head's bone stands 7 px to the
+  side and 2 px higher than with the change (650,428 against 643,430). The 15.11 degrees are a turn about that bone.
+- S5 fell on one tick: on 92412, 21 px differ outside the first cut's box and the band above it. On the seven ticks
+  that differ, 797 to 4,939 px a tick differ above y 230 (over Sal's head). What those px are: NOT LOOKED AT.
+- S1, S2, S3, S4 held: ticks 92416 to 92428 are the same px for px over the whole picture (0 px differ); ticks 92388
+  to 92412 differ (48,429 to 73,189 px). Ticks 92356 to 92376 also 0 px; 92380 71,111 px.
+
+THE TWO CUTS (kit/notes/sal2/strips/): strip.b7312.drawn-size.png (4900 x 746: box x 440-880, y 230-600 of each still,
+no scaling) and strip.b7312.sal-twice.png (6880 x 1246: box x 490-800, y 235-545, each px 2 x 2). In both: 11 columns,
+ticks 92388 to 92428 left to right; above 0743e0b4's man.ts, below a6f3a7a2; 6 px of white between cells; nothing
+written into the picture.
+
+BY NUMBER, the head's bone in the picture, px moved from the drawn step before (92360 to 92428):
+as it stood 0.4 0.4 1.2 1.9 2.7 6.8 0.3 0.3 20.7 1.5 0.2 0.2 20.8 1.6 0.2 0.2 20.8 2.6
+a6f3a7a2    0.4 0.4 1.2 1.9 2.7 0.4 0.6 1.0 6.6 1.0 1.6 1.3 18.1 1.0 0.4 0.2 20.8 2.6
+(the sixth is the cut: 6.8 against 0.4 px; the three of about 20.8 are the clip's rocks on 92392, 92408, 92424; with the
+change 6.6, 18.1, 20.8.) The chest's bone: on the cut 2.7 against 0.3 px; the rocks 7.8, 7.8, 7.9 against 2.5, 6.7, 7.9.
+
+MY EYE (mine alone, no word of it as good or bad; nothing called MET):
+- THE HEAD, as it stood: in the first column it already leans to one side with the chin lifted and the cigar pointing
+  up; it jumps to the other side in column 2 and holds, back in column 6, across again in column 10: three jumps, each
+  in one column (the 20.8 px above).
+- THE HEAD, a6f3a7a2: in the first column it sits near upright, face level, cigar level; over columns 2 to 5 the chin
+  comes up and the lean grows a little each column; the jump of column 2 is small, the jump of column 6 nearly as large
+  as above, column 10 the same as above. From column 8 on the two rows are the same picture.
+- THE TRUNK: above, the shoulders are tilted from the first column and swing with the head; below, the shoulders are
+  near level in column 1 and tilt more column by column. The hands and the things in them are in the same place in both.
+- DOES THE LAUGH ON THE BODY STOP SHORT OF THE SOUND: the mouth is open in the laugh, teeth showing, in every column
+  of both rows. Below, in columns 1 and 2 the head and trunk sit near upright while the mouth laughs, and lean
+  more in each column to 5: to my eye the body's laugh drops to little at the cut and is back by column 6 (about 0.5 s
+  after the cut); above, it does not drop.
+- BOTH ROWS ALIKE, not the change's: a small pale jagged bit at the collar's wing under the chin on his right in
+  several columns; the eyes read pale. Found before (the pale patches, the paler head); not mended.
+- What my eye cannot tell from stills: how the one-step jump on the cut itself reads in motion; the strip begins two
+  steps after it (B7312 (2)); the still of 92380 is kept on both pages and is in no cut.
+
+THE ROW, in words only (in no file of record; B7312 (4)):
+File it would stand in: tests/scene.sal.laugh-cut-ease.test.ts (unit). What it reads: readTheList() once, then
+startNight night.later, seed 9, capture, autoplay true; Sal joined from the disk, rough, seated; on the three cuts of
+that night to tick 92,640 (18924, 19784, 92380: an action that cuts a laugh of his while the laugh's row still sounds)
+the size of the laugh laid over, on the cut's drawn step and each drawn step after while the row sounds.
+ROW 1 (the ease itself): "rough: a laugh the game's action cut is not laid over whole on the cut's step: its size there
+is 0.05 or under, it grows by 0.20 or under a drawn step, and is whole on the tenth drawn step where the row still
+sounds (night.later 9, ticks 18924, 19784, 92380)". The limits come from the change's own curve: 0.0222 on the cut and
+0.158 the largest growth of a step, MEASURED; 0743e0b4 reads 1.000 on the cut and fails.
+ROW 2 (the head, for the lead's ruling whether it stands in my file): "rough: on the cut at tick 92380 of night.later 9
+the head's pitch moves 5.00 degrees or under in the cut's drawn step". The limit is the faces' owner's as he measured
+(B7253, B7283 (7)), not mine; a6f3a7a2 reads 4.97, 0.03 inside it; 0743e0b4 reads 15.11 and fails.
+COST of ONE start that sees the row fail on 0743e0b4's man.ts and pass on a6f3a7a2: two unit runs of one scratch file,
+one after the other, RECKONED 80 to 120 s (the scratch read of 5:57 PM: about 40 s a run, its walk 22.9 s); bound
+150 s a run, 300 s the start.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7467,3 +7530,5 @@ the words toDataURL, readPixels, screenshot and WebGLRenderer stand nowhere in i
 cut; none made. (b) SET RIGHT: section 101 writes src/faces/head.ts:189; on 0743e0b4 the line is 232 (189 is the line
 on my tree at rest, ff16c96a). (c) The swing of the clip is not called a fault by the lead (B7297 (3)); on my list it
 stays "found, not mended", no more.
+
+ADDED with section 103 (B7312): the strip of both ways is drawn and pushed (two cuts); by my eye the body's laugh drops to little at the cut with a6f3a7a2 while the mouth laughs, and is back about 0.5 s after it; the clip's rocks (20.8 px of the head's bone in one drawn step) stand in both rows. The row's words stand on paper only. a6f3a7a2 stays scratch, named to no one.
