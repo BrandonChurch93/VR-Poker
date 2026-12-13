@@ -7982,3 +7982,58 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7735 5, 6: the table; one still, 10:49 AM MT Dec 13 (B7735; item 340)
 
 Item 340: one table of four states (paper e0cbec89e) and the sheet start that my runner ended at its second launch (paper 934bdea8f): one new still, X2 on film at rest, cheek red 1.172 of the copy's. Six stills owed. No bar MET.
+
+## End of turn, 10:51 AM MT Dec 13 (B7735 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2055 MB; memory available 4989 MB; /dev/shm
+used 2188 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7735_5_ONE_TABLE_FOUR_STATES_WHAT_THE_REACH_BUYS_AND_COSTS.md
+at e0cbec89e (before the start; its tool b7735.table.py at 56ab12728,
+the sheet's tool, env and runner at d74c27eb6, each before it was
+run); B7735_6_THE_SHEET_START_ENDED_AT_ITS_SECOND_LAUNCH.md at
+934bdea8f (the sheet's tool sized to the cells that exist at
+436a4871a, before that run). Item 340 at 2a9883467. Mail's words at
+c61e0ad1e (148 by wc -w), sent high priority, delivered, with ONE
+attachment: the whole sheet (git-ignored).
+The ONE start of B7735 6 is SPENT and it was CUT SHORT BY MY RUNNER:
+b7735_start.sh gives a rough launch 40 s, the tool's wall is then 35
+s, and the tool will not load a page with under 30 s left; its server
+took 5.3 s. Two launches begun, one still: X2 on film at rest
+(/dev/shm/s1/b7735/ZF.ZF.film.night.later.s3.t190.png), 117.3 s; 124
+s in all; no retry. A NEXT runner must give rough 50 s; that change
+is NOT made. NO start stands granted. The granted read of the copy
+was NOT spent and I hold it as lapsed with the start: NO read of the
+copy stands granted; the copy was NOT opened.
+OWED, by no grant: six stills (X2 on rough at rest; X2 at the laugh
+on film and rough; the reach alone on rough at rest and at the laugh
+on film and rough). F37, F39, F35, F36 and three parts in four of
+F33, F38, F40 are NOT JUDGED.
+Nothing chosen; nothing typed; no file changed under src, config,
+tests or the heads of record. X1's grade is CLOSED (B7729 4). X2 is
+NOT chosen; the reach is one of three states to be looked at
+(B7735 3).
+Misses in the papers and not in the mail: by sum F37 looks to fall
+at the laugh (0.961, 0.965 under its bands); two gauges of least
+memory (2,135 MB the watch, 2,023 MB the tool); X2's film launch
+took 117.3 s against kept 110.1 to 110.9 s; mouth-tone and forehead
+are per state, not per pose, and the forehead as the page stands
+and under the reach alone is UNKNOWN; the bounce doubled lowers the
+cheek's red only through clipped px and a far brighter cheek; the
+two kept stills at 1.066 or less fail mouth-tone by sum; the red
+number 1.401 would cost the patch's level 0.792 to 0.703.
+Misses in no paper until this line: the mail was drafted four times
+for its count (167, 156, 151, 148 words); only the last was
+committed. The mail says 10:50 AM, the minute its words were made.
+Paper 6's "10:44:40 AM to 10:46:44 AM" is the clock printed before
+the start and that plus the runner's 124 s by my hand: no clock was
+read at its end. Paper 6 does not say that the new still's cheek
+level (0.972) is 0.007 from its sum (0.965), the widest the sum has
+missed (X1's check 0.003). b7735_start.sh's first lines say it is
+b7709's but for the folder, env and runs; it also stops the watch
+and prints least memory at its end. The sized sheet tool was
+trialled once more with a grey tile (/dev/shm/s1/b7735try/full2.jpg)
+before the real sheet; its commit does not say so. Paper 5's
+mouth-tone and forehead rows are carried from papers f9ee1a019,
+75dfe9b9a and 5dbdb530c, not read again this turn. Paper 5's (iii)
+heading runs over two heading lines. The first twelve-cell spec of
+the sheet (d74c27eb6) was written over by the three-cell one.

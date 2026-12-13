@@ -2349,3 +2349,8 @@ kept still; by sum the grade's red at 1.401 holds 1.066, mouth-tone
 unmoved, cheek level 0.884. Guard: at the laugh X1's red (1.277) is under
 the page's (1.324). Papers e0cbec89e, 934bdea8f; item 2a9883467. No bar
 MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 10:51 AM MT Dec 13, high priority, delivered; the words above,
+148 by wc -w; ONE attachment: the whole sheet, git-ignored,
+deliver/b7735/b7735_sheet.film_rest.page_reach_X2_P3.jpg (589,973
+bytes).
