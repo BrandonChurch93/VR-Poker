@@ -2258,7 +2258,7 @@ MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 9:34 AM MT Dec 13, high priority, delivered; the words above, 130 by wc -w; ONE attachment: the whole sheet (git-ignored).
 
-## Mail on B7709, words committed before sending, 9:50 AM MT Dec 13 (137 words by wc -w)
+## Mail on B7709, words committed before sending, 9:50 AM MT Dec 13 (138 words by wc -w; one phrase mended before sending)
 
 B7709 answered, 9:50 AM MT, Dec 13. MISSES FIRST: the boxes ride his skull
 by picture marks, not his skin; rough's bound was 40 s, not 23.7 (the
@@ -2266,7 +2266,7 @@ tool's 30 s rule); the reach's 0.05 was served as 0.050, bytes changed,
 number not; all said before the start. Both tests' numbers under X1:
 UNKNOWN from kept stills. ONE start, three launches, 157 s, no retry. P/C
 as it stands, then X1: film rest 0.242, 0.707; film laugh 0.397, 0.969;
-rough rest 0.241, 0.757; rough laugh 0.408, 0.973. Clipped under X1: 0. F10
+rough rest 0.241, 0.757; rough laugh 0.408, 0.973. Clipped in X1's boxes: 0. F10
 to F14 STOOD. X1: lights.ts 158 grade: [1.92, 2.48, 2.28] to [1.728, 2.678,
 2.462]; 890 donnie_clay_face: 0.05 to 5.0. Papers d910c05a5, 2f81c7d71;
 item 94a0fe892. Sheet attached:
