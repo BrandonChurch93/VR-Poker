@@ -8245,3 +8245,8 @@ HIS STACK at (0.11, 0.045), his own: pieces 6 to 14 find none of the 97 free and
 WHAT THE FILE WOULD NEED, in words, NOT TYPED, lines NOT COUNTED: freePotPlace would have to know, for each place it asks, the tick the piece itself would end there: toPot's tick and delay and the ticks of the way to that place. cards.ts reckons those inside startPath (l.127 to l.137) and gives no call that names them without starting the way. And for each place asked the whole heap is levelled again (97 places by the heap's count, each piece).
 NOT CAST: a way over 0.47 m (a longer fly, another order); the night's four on one count; 34 stacks.
 Nothing typed, nothing started. Nothing named, offered or laid. No bar MET.
+
+## 45.223 (11:43:06 AM MT, Dec 13) the mail on 45.222, sent 11:42:49 AM MT (clock read alone, immediately before)
+THE MAIL as sent: kit/notes/b7760/mail.1142.txt (2366 characters by wc -m).
+STATE: B7760 3, 4, 5 done and mailed (11:40:00, 11:41:24, 11:42:49 AM). No start in hand; processes 0; fifteen scratch trees (944c0163 the newest), none named, offered or laid; the worktree on scratch/end1141, clean. The hold and the wrist's 72.7 mm FOUND, NOT MENDED; onmove.ts 161, 162 NOT TYPED. The loop has ended; the beat is by hand on this branch; next by 12:02 PM.
+Nothing named, offered or laid. No bar MET.

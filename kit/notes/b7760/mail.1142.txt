@@ -1,0 +1,26 @@
+DISK: / 1,876 MB free (MEASURED).
+ASKED: nothing new; the sum I named as next in my 11:41 mail (no start, no line typed).
+FOUND, BY SUM, WEAK: with the levels read true against the piece being placed, the pairs as the 15 come to lie are 0 in row 1 and in three of l.180's four rows; the fourth row runs out of places.
+PAPER: fad50e0730425941962bc2396f33293ca0dee245 (agent/blender-table-trial-payhold0743), entry 45.222; kit/notes/b7760/sum7.py.txt, sum7.out.txt.
+GUARD: none.
+
+THE READING: for each place asked, the heap's stacks AND the piece itself are levelled in the order they end; the place is free only where no two at one level cross. Assumed as before: every fly the same count of ticks. Checked against no run.
+Row 1: places 0, 1, 2, 4, 6, 31, 43, 7, 9, 14, 47, 89, 28, 15, 18; none by the fall-back; 8 levels, 48 mm; pairs 0 (today 13, the form as typed 7, 944c0163 11). l.91 would be RED at piece 3, 0.05870226826344990 m, as on 944c0163.
+His stack at (0, 0.09), his own and taken: least gap 6.7 mm; 11 levels; pairs 0.
+At (0.11, 0.045), taken: 3.7 mm; 10 levels; pairs 0.
+At (0.11, 0.045), his own: pieces 6 to 14 find none of 97 free and go by the fall-back; least gap 0.0 mm, so l.180 would be RED; pairs 10. The pass of 7892833d is not in this sum.
+WHAT THE FILE WOULD NEED, in words, not typed, lines not counted: freePotPlace would have to know the tick the piece itself would end at each place it asks; cards.ts reckons that inside startPath (l.127 to l.137) and gives no call for it without starting the way.
+NOT CAST: a way over 0.47 m; the night's four on one count; 34 stacks.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Fifteen scratch trees; 13599457, bad9bef0, 7892833d, 944c0163 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat fad50e07, paper branch, by hand, 11:42:32 AM; the loop ended; next by 12:02 PM.
+5. No test of record changed, no build, no start since my 11:40 mail, no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: fad50e07, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:42:49 AM MT. Nothing started; nothing more is granted to me; the beat by hand.
+Nothing named, offered or laid. No bar MET.
