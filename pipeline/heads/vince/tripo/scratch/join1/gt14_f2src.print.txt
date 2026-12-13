@@ -1,0 +1,99 @@
+gt14_f2src.sh | the bound 15 s (timeout from outside) | root free 2170 MB | 9:55:39 PM MT
+######## (1) THE HELPER'S OWN LINES that say where it reads (its git blob 761665d0ec4c846fc94ac8d5606ad603f74d2a93):
+6:T=/tmp/vh/tip; A=/dev/shm/vh_appr_t11; G=/tmp/vh/game
+10:  grep -o 'references/approved/[^"]*' $T/config/showcase.json | sort -u > /dev/shm/texel11/appr.list
+11:  while IFS= read -r f; do cp "$G/$f" "$A/$f" && n=$((n + 1)); done < /dev/shm/texel11/appr.list
+13:  echo "copies of approved pictures under $A (deleted at end): $(ls "$A/references/approved" | wc -l) for $(wc -l < /dev/shm/texel11/appr.list) names of the export's config ($n copied); the link $T/references/approved -> $(readlink $T/references/approved)" 
+   the export's name for F2 (config/showcase.json): references/approved/VR Poker - R4 F2 - 2400x1792.png
+######## (2) THE PATH IT READS FOR F2: /tmp/vh/game/references/approved/VR Poker - R4 F2 - 2400x1792.png
+   it is a file | a link: NO | 5576583 B | changed Dec 9 7:09:16 AM MT | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5
+   the checkout: /tmp/vh/game | git top level: /tmp/vh/game | HEAD a47f466e2f4d11cdef65c575f29c4b79b0c02634
+   tracked there (git ls-files -s): 100644 33ec8bc186ee179f71c68d0fd639281b628a777c 0	references/approved/VR Poker - R4 F2 - 2400x1792.png
+   git hash-object of the file: 33ec8bc186ee179f71c68d0fd639281b628a777c
+   git status --short -- references (every line; none = nothing changed, nothing untracked): []
+   git status --short --ignored -- references: []
+   the clone's tree at HEAD for that name (git ls-tree; no file opened): 100644 blob 33ec8bc186ee179f71c68d0fd639281b628a777c	references/approved/VR Poker - R4 F2 - 2400x1792.png
+   the manifest's line for it (from git's object, not the file): 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5  VR Poker - R4 F2 - 2400x1792.png
+   the file's sha256 is the manifest's: YES
+######## (3) EVERY FILE UNDER /tmp/vh/game/references (changed, MT | B | tracked | path), and the sha256 of each that is NOT tracked or is changed on Dec 9:
+   Dec 9 7:09 AM | 1509 B | tracked | /tmp/vh/game/references/approved/MANIFEST.sha256 | sha256 862a7e155ab49a70c169ed2262f1b7c2d59941185bee83d1379d0be18fe95f83
+   Dec 9 7:09 AM | 848505 B | tracked | /tmp/vh/game/references/approved/VR Poker - Approved Pictures Contact Sheet - 3420x1508.jpg | sha256 e907d2f485185ff5052fa8c764349fd36639e3972002f787448ea2b208d7e55d
+   Dec 9 7:09 AM | 5224505 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 F1 - 2400x1792.png | sha256 bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd
+   Dec 9 7:09 AM | 5576583 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 F2 - 2400x1792.png | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5
+   Dec 9 7:09 AM | 6022651 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 F3 - 2400x1792.png | sha256 0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff
+   Dec 9 7:09 AM | 5874262 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 L - 2400x1792.png | sha256 8635dd0969d09e61455648f291f57ab9339c9faf86b8add1461e01c77b073d6e
+   Dec 9 7:09 AM | 4952075 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 P1 - 2400x1792.png | sha256 be43ad61dd789dc2ead66b2336ec576ce2ace726ecea1f661ea752d83631e3be
+   Dec 9 7:09 AM | 5557190 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 P2 - 2400x1792.png | sha256 26c5a76cbcf3074c4bcd048eccad9ec96e2e3049592bc03da42f7d78dded2f2b
+   Dec 9 7:09 AM | 6262977 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 P3 - 2400x1792.png | sha256 c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772
+   Dec 9 7:09 AM | 878916 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 T - 2720x1530.png | sha256 0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881
+   Dec 9 7:09 AM | 6289279 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 V1 - 2720x1530.png | sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26
+   Dec 9 7:09 AM | 6097478 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 V2 - 2720x1530.png | sha256 dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b
+   Dec 9 7:09 AM | 6130978 B | tracked | /tmp/vh/game/references/approved/VR Poker - R4 V3 - 2720x1530.png | sha256 25cd5ecdab0cbc7e4bf72261a8d51e06a0063842c50ce86ca053d62fac5a068d
+   Dec 9 7:09 AM | 5542049 B | tracked | /tmp/vh/game/references/approved/VR Poker - R5 H3 - 2752x1536.png | sha256 ecee1a4a34ab91f352e817c2cc8593360584c4b248711c0f29a4b935b26c8f93
+   Dec 9 7:09 AM | 6258864 B | tracked | /tmp/vh/game/references/approved/VR Poker - R5 H4 - 2752x1536.png | sha256 3b42caddeb79f90cb2234eb50844b6bd126304e2a19c796a44bcfd999311dffb
+   Dec 9 7:09 AM | 6547333 B | tracked | /tmp/vh/game/references/approved/VR Poker - R5 H5 - 2720x1530.png | sha256 e8b732f36b6bd4954348649c949e4b43036e13d01543fe8bd87bf30dba8d8ea5
+   Dec 9 7:09 AM | 81344 B | tracked | /tmp/vh/game/references/drafts/planning/VR Poker - Cut Lines.md | sha256 da1be8887ebdc1088143405aacbd8b956446b61473c652824d11c60b0b76956f
+   Dec 9 7:09 AM | 7965 B | tracked | /tmp/vh/game/references/drafts/planning/VR Poker - Recommendations.md | sha256 924ae3cabf993b0a596184fd81a928683b762e240a9123a8143dd92d24145fc9
+   Dec 9 7:09 AM | 7379465 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 A - 2720x1530.png | sha256 a72e0297c1f5b5f5fc6bd74af134afd25e406efcb3caa64daacb83ba9f6d4c1c
+   Dec 9 7:09 AM | 5497817 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 B - 2720x1530.png | sha256 f62e9eed8199cc1df33fff55eee7d86babf35d6307122cc134df0ab0f821767b
+   Dec 9 7:09 AM | 6414576 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 C - 2720x1530.png | sha256 777be799b4387e63f8729f93be7b7a16e3590d33cd4382876953654270d79e9f
+   Dec 9 7:09 AM | 9013678 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 Contact Sheet - 4000x1862.png | sha256 1e00424b51280f5c476580bd354b8b27ab4aa5ec4cf392a3fc8ad1d313da284d
+   Dec 9 7:09 AM | 7101912 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 D - 2720x1530.png | sha256 7535517e11ce23c7b59027a4b8f990150e40ee76b6904e865430ca300d18509a
+   Dec 9 7:09 AM | 5565524 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 E - 2720x1530.png | sha256 1d81b4d8e09bee37eeda541a13c78910ce691969ef4e7d8bbb872ce06f146f78
+   Dec 9 7:09 AM | 7392982 B | tracked | /tmp/vh/game/references/drafts/round-1/VR Poker - R1 F - 2720x1530.png | sha256 c88fd427d9e077e1eeb17764373dd0c4a1e51c0a5f6958ae3fd2bfceb787d640
+   Dec 9 7:09 AM | 6729712 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C1 - 2720x1530.png | sha256 6b8273aa147d0cf28a60dcfe1627fdf116949a06d886fd2eb614b52dcd137e96
+   Dec 9 7:09 AM | 6621179 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C2 - 2720x1530.png | sha256 518b6ddc0d3df05bccc8e2e1256250a548cc5c0ad1a2540a71375533d7d6f744
+   Dec 9 7:09 AM | 6298635 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C3 - 2720x1530.png | sha256 19eb23a8ad7615e070601439fa1f391759336d9187eb246a965a9281bdbd938f
+   Dec 9 7:09 AM | 6253250 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C4 - 2720x1530.png | sha256 52630bb20cbd9b42c39991141b53cdb38fc6e285f4ddd931c90cf8c88d331f35
+   Dec 9 7:09 AM | 6408428 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C5 - 2720x1530.png | sha256 d09de4355f1de2efc283e32c561f8b5c9fb62f9cd299b8d52fc2beb015d1c1ec
+   Dec 9 7:09 AM | 6494839 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 C6 - 2720x1530.png | sha256 0746d5f0f5711097410f7a784f8e8bfeca2ba9f01697d494cac9158e4eef8ed4
+   Dec 9 7:09 AM | 10299016 B | tracked | /tmp/vh/game/references/drafts/round-2/VR Poker - R2 Contact Sheet - 5320x1862.png | sha256 092bc78f096c89cbef2d39214c00a5248d55a574f0fc1596773b426540f15985
+   Dec 9 7:09 AM | 5462907 B | tracked | /tmp/vh/game/references/drafts/round-3/VR Poker - R3 Contact Sheet - 2680x1862.png | sha256 dbf7f14ebc33cad4350dc16592965ba180616b6c3fb76bcab986bad82eb404f6
+   Dec 9 7:09 AM | 6174946 B | tracked | /tmp/vh/game/references/drafts/round-3/VR Poker - R3 S1 - 2720x1530.png | sha256 36ddf84e6e774e3ca0d99f6affdf1a8ea160c6804c25252f45f92abe5e9f1da1
+   Dec 9 7:09 AM | 6243215 B | tracked | /tmp/vh/game/references/drafts/round-3/VR Poker - R3 S2 - 2720x1530.png | sha256 c3c77716c7383e12c9fa24dece2256cb5acb7a0f24218815fb270023de2c64d8
+   Dec 9 7:09 AM | 5496697 B | tracked | /tmp/vh/game/references/drafts/round-3/VR Poker - R3 S3 - 2720x1530.png | sha256 c291ddb15d9a6629216935cfc0e1f437dc8fef5781aba0ef7412c29d5afec6f7
+   Dec 9 7:09 AM | 5626566 B | tracked | /tmp/vh/game/references/drafts/round-3/VR Poker - R3 S4 - 2720x1530.png | sha256 a02f6b05ac1c3ecd7a4cc7bc54de5233158194b675f71d81c5eb2a528490e667
+   Dec 9 7:09 AM | 3772372 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 Contact Sheet - 3400x1618.png | sha256 416c02a6774662dd86e8ce31daa431ac97a354a16f6f5873d9c00740ccdc9b28
+   Dec 9 7:09 AM | 5224505 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 F1 - 2400x1792.png | sha256 bb137d2b8b30864b535bd3002abfbdac223df0c54fc13c3c3a1e4eae45038dbd
+   Dec 9 7:09 AM | 5576583 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 F2 - 2400x1792.png | sha256 3fb0dfb9e2d3dc1defa93af45a5feadb40d270a36db7d2cba0a33229b8c0a3a5
+   Dec 9 7:09 AM | 6022651 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 F3 - 2400x1792.png | sha256 0fdc9fa0c9c6d4aad9e889a42443198e76d12acf70dc91f5cbd54c634758d4ff
+   Dec 9 7:09 AM | 4427123 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 H1 - 2752x1536.png | sha256 11df73e344bb3a69e8ef1d8decd1c040cdbfb001714ac4a9d2d55858968b79f1
+   Dec 9 7:09 AM | 5847747 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 H2 - 2752x1536.png | sha256 99d7bccc316a24fe06edec38fbacd8909d2bb120c2e8c3558809ca5dc34d24ab
+   Dec 9 7:09 AM | 5874262 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 L - 2400x1792.png | sha256 8635dd0969d09e61455648f291f57ab9339c9faf86b8add1461e01c77b073d6e
+   Dec 9 7:09 AM | 4952075 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 P1 - 2400x1792.png | sha256 be43ad61dd789dc2ead66b2336ec576ce2ace726ecea1f661ea752d83631e3be
+   Dec 9 7:09 AM | 5557190 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 P2 - 2400x1792.png | sha256 26c5a76cbcf3074c4bcd048eccad9ec96e2e3049592bc03da42f7d78dded2f2b
+   Dec 9 7:09 AM | 6262977 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 P3 - 2400x1792.png | sha256 c88eacf0a391995f82546d8a373b283b765ff91efa0211a217b599cb2c074772
+   Dec 9 7:09 AM | 878916 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 T - 2720x1530.png | sha256 0cd8ef9256326a63039f36f6944b3d8a69353be64e3d374fef5b65b41ea98881
+   Dec 9 7:09 AM | 6289279 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 V1 - 2720x1530.png | sha256 417bacf758584efe11e3598a1919837f9cd0b0c473aff39a775e0dc62009cb26
+   Dec 9 7:09 AM | 6097478 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 V2 - 2720x1530.png | sha256 dea9f6d683c0b72750361a240d7eaaf6f1258456d6ac839fc8f92c10dcbf4a4b
+   Dec 9 7:09 AM | 6130978 B | tracked | /tmp/vh/game/references/drafts/round-4/VR Poker - R4 V3 - 2720x1530.png | sha256 25cd5ecdab0cbc7e4bf72261a8d51e06a0063842c50ce86ca053d62fac5a068d
+   Dec 9 7:09 AM | 2502053 B | tracked | /tmp/vh/game/references/drafts/round-5/VR Poker - R5 Contact Sheet - 3144x801.png | sha256 83b840937b021ae36076fb87212e380e593ecf773fcb659c395df122c7ea80fa
+   Dec 9 7:09 AM | 5542049 B | tracked | /tmp/vh/game/references/drafts/round-5/VR Poker - R5 H3 - 2752x1536.png | sha256 ecee1a4a34ab91f352e817c2cc8593360584c4b248711c0f29a4b935b26c8f93
+   Dec 9 7:09 AM | 6258864 B | tracked | /tmp/vh/game/references/drafts/round-5/VR Poker - R5 H4 - 2752x1536.png | sha256 3b42caddeb79f90cb2234eb50844b6bd126304e2a19c796a44bcfd999311dffb
+   Dec 9 7:09 AM | 6547333 B | tracked | /tmp/vh/game/references/drafts/round-5/VR Poker - R5 H5 - 2720x1530.png | sha256 e8b732f36b6bd4954348649c949e4b43036e13d01543fe8bd87bf30dba8d8ea5
+   Dec 9 7:09 AM | 2188425 B | tracked | /tmp/vh/game/references/drafts/round-6/VR Poker - R6 W1 - 1254x1254.png | sha256 f784992a9c243d8fae787af7fbcdcf0688ded47c3340b9b00c3c4cd047b3017b
+   Dec 9 7:09 AM | 2259441 B | tracked | /tmp/vh/game/references/drafts/round-6/VR Poker - R6 W2 - 1254x1254.png | sha256 bac8de0e460edeb2e9f9d0c886284f6b2c5bd2b3d1afabb8c09d2b450f9eea1f
+   Dec 9 7:09 AM | 2108059 B | tracked | /tmp/vh/game/references/drafts/round-6/VR Poker - R6 W3 - 1254x1254.png | sha256 cf89a0a75f55c2240eebedda715f27904185c54371d325313542b7114279914f
+   Dec 9 7:09 AM | 2151475 B | tracked | /tmp/vh/game/references/drafts/round-6/VR Poker - R6 W4 - 1254x1254.png | sha256 970da3985bea63e1191b994338f29c96b468fcdad4d8355ec0156102128a12e3
+   Dec 9 7:09 AM | 1376157 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Back - 1254x1254.png | sha256 6d76fc20e805019edcf07629bcd4caa59c964c0577ea4acde792d434af5aff15
+   Dec 9 7:09 AM | 1881313 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Back Spread - 1254x1254.png | sha256 01189a4ed514c530beeb4536aafd2cd2ebdaba4d0b7b9eeae60dab2cd2b2f400
+   Dec 9 7:09 AM | 1244880 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Little Side - 1254x1254.png | sha256 ecad0ad849d62fdda400544e55385e3a32d1a79da14fde7db5d155db6814c47a
+   Dec 9 7:09 AM | 1381972 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Palm - 1254x1254.png | sha256 43c80b4b62d4f3bc25f3a7a0419d30a1f904e6381d18ec9ea1de1d725fbf69fb
+   Dec 9 7:09 AM | 1660449 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Palm Spread - 1254x1254.png | sha256 a30cee0777223dd85492f55e3b035c2332ae98dcb1b4f62ccdf226e3203f6440
+   Dec 9 7:09 AM | 1248691 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Hand Left Thumb Side - 1254x1254.png | sha256 359ec9b44a825d931ad0d40994781672b532dc54463b559b5fa26045a597e55e
+   Dec 9 7:09 AM | 1961611 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Sleeve Left Back - 1254x1254.png | sha256 d26d0cf964b344385cb80d15691ea16e3424ab61611897d19444644b5227decb
+   Dec 9 7:09 AM | 1711836 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Sleeve Left Little Side - 1254x1254.png | sha256 108f7c6068216d7bb5e7a193d80b03cdf718b321b4fdceb96af2a9d9b4c81087
+   Dec 9 7:09 AM | 1891034 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Sleeve Left Palm - 1254x1254.png | sha256 27c892bcad836e03ac70d2a79cb2008703304901f5f3effad7a033d37578e886
+   Dec 9 7:09 AM | 1762065 B | tracked | /tmp/vh/game/references/drafts/round-7/VR Poker - Tripo Sleeve Left Thumb Side - 1254x1254.png | sha256 f3841e9f7f843cf29f662b8badc07dd6601b69524fbc679cb3c361d85e23a748
+   files in all: 69 | not tracked: 0 | links: 0
+######## (4) MY PAPERS THAT NAME B7256 (file names alone):
+/dev/shm/join1/gt14_f2src.print.txt
+/dev/shm/join1/gt14_f2src.sh
+/dev/shm/join1/gt14_words.txt
+/dev/shm/join1/gt10_paper.txt
+/dev/shm/join1/gt6_paper.txt
+/dev/shm/join1/f2b_count.py
+/dev/shm/join1/f2b_marks.txt
+/dev/shm/join1/f2b_crop.py
+/dev/shm/join1/f2b_words.txt
+######## ended in 5 s | nothing was written
