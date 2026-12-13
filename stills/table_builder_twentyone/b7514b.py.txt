@@ -1,0 +1,32 @@
+# B7514, second by-file print: for the 3 pots of the 9 steps down, every piece that ends within 67 mm flat of
+# a stepping piece's end place: the tick the world lays it to rest, its heights, and tick by tick the world's
+# height of each piece still on its way (the way's end, where it slides after a flight: cards.ts l.221).
+import math, sys
+from collections import defaultdict
+F=sys.argv[1]; pots=[]; cur=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'): cur=dict(name=c[0].replace('PUSH seed 2 ',''),rows=defaultdict(dict)); pots.append(cur); continue
+    if not c[0].isdigit() or cur is None: continue
+    cur['rows'][c[1]][int(c[0])]=dict(d=tuple(float(v) for v in c[4].split(',')),w=tuple(float(v) for v in c[3].split(',')),path=c[6],where=c[10],held=c[11],nth=c[2])
+W={'22653':('stack.Donnie.5',22700,22724),'48545':('stack.Donnie.8',48572,48590),'62095':('stack.Donnie.18',62118,62144)}
+for pot in pots:
+    k=[x for x in W if ' at '+x+' ' in pot['name']]
+    if not k: continue
+    a,t0,t1=W[k[0]]; R=pot['rows']; fin=R[a][max(R[a])]['w']
+    print(pot['name'],'| pieces whose last row is within 67 mm flat of the last place of',a,'(%.1f,%.1f)'%(fin[0],fin[2]))
+    P=[]
+    for x in R:
+        r=R[x]; ts=sorted(r); e=r[ts[-1]]['w']
+        if math.hypot(e[0]-fin[0],e[2]-fin[2])>=67: continue
+        rest=next((t for t in ts if r[t]['path']=='rest'),None)
+        firstoff=next((t for t in ts if t-1 in r and r[t]['w']!=r[t-1]['w']),None)
+        P.append((rest if rest is not None else 10**9,x,e[1],ts[0],ts[-1],firstoff,r[ts[0]]['nth'],r[ts[-1]]['d'][1]))
+    P.sort()
+    for rest,x,y,f,l,fo,nth,dy in P: print('   %-16s nth %-3s rows %d..%d | the world first moves it on %s | at rest in the world from %s | last world height %.2f | last drawn height %.2f'%(x,nth,f,l,fo,rest if rest<10**9 else 'never in its rows',y,dy))
+    print('   tick by tick: the highest top of the pieces above that are at rest in the world (middle + 3.00), then for each still on its way  name world-height/drawn-height/where')
+    for t in range(t0,t1+1):
+        tops=[R[x][max(v for v in R[x] if v<=t)]['w'][1]+3 for r_,x,*_ in P if any(v<=t for v in R[x]) and R[x][max(v for v in R[x] if v<=t)]['path']=='rest']
+        on=['%s %.0f/%.0f/%s'%(x.replace('stack.',''),R[x][t]['w'][1],R[x][t]['d'][1],R[x][t]['where']) for r_,x,*_ in P if t in R[x] and R[x][t]['path']=='path']
+        print('   %d top at rest %s | %s'%(t,('%.0f'%max(tops)) if tops else '-','  '.join(on)))
+    print()

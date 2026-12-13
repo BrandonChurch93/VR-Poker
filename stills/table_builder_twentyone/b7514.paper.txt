@@ -1,0 +1,170 @@
+B7514 (4)(5): TWO READS BY FILE, AND WHAT ORDER B COULD STILL DO
+The table's second builder. Written 12:08:32 AM MT, Dec 13.
+By file alone. Zero starts. No line typed under src. NOT CAST by
+the first table. Headset: UNKNOWN. Seed 2 alone. A reading of
+lines and rows, not a run. Nothing here is called met or not met.
+
+MY MISSES FIRST
+ m1. Beyond the two files granted I read, by file, what pathAt
+     calls and what calls the hand's steps: things.ts (pileAt
+     l.446, pileUnderAt l.628 to 670, footprintHolds l.393),
+     kinds.ts l.39, onmove.ts l.40 to 224 (my own scratch file
+     on cea4e0a2). No start, nothing typed.
+ m2. My first row print looked 67 mm flat about an end place and
+     so missed the pile beside. A stack is a box 134 by 63 mm
+     (kinds.ts l.39): its corner is 74.04 mm from its middle.
+     Widened to 74.1 mm. One python run ended exit 1 on a slip
+     in its own print text; run again, exit 0. Python on a
+     print, no start of the tree.
+ Guard: no hash, count or name of B7514 differs from my paper.
+
+FILES READ (cea4e0a2, git blobs)
+ src/scenes/table/cards.ts      f5ad1714924836c746083e8268e286e8636b02e1
+ src/scenes/table/handsteps.ts  ee91e87f7a99e87b1f07b6e0a1e49b8cdf0433a8
+ROWS READ: b7474.p3.potcast.cea4e0a2.s2.ticks.txt, sha256
+ 2519f6750b6ebd875f4ce26cf25cf86512df9c0bac2cb67a754e04f11d84d38e
+COMMANDS (MEASURED by me, both exit 0):
+ timeout 120 python3 /tmp/b7514.py \
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt > b7514.raw.txt
+ timeout 120 python3 /tmp/b7514b.py \
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt > b7514.raw2.txt
+
+A. WHY THE WAY'S END DOES NOT RISE ON THE 9 ROWS
+ The lines.
+ cards.ts l.202: pile = min(pileAt(list, t, toX, toZ), 1), read
+  from the world each tick; l.203: topY = restY(to) + pile;
+  l.227: the way's end is [toX, topY, toZ]; l.224: a thing that
+  slides after a flight slides AT topY.
+ things.ts l.628 to 670 (pileUnderAt): the pile is the HIGHEST
+  top of the flat things that lie (not held, on the table or
+  floor, not on a way unless it stands yet) and whose outline
+  holds the place.
+  l.658: "if (!(gTop > top)) continue". A thing laid to rest
+  with a top no higher than the top already found adds nothing.
+ onmove.ts l.40 to 57 (underYet, the scratch change): 6 mm for
+  EACH stack still on a clock way that ends earlier and whose
+  end holds this end; the 6 mm goes when that way is over.
+ So the drawn end stays at one height only where each stack
+  counted lands ON the top the way's end stands on. Where the
+  end already stands on a top as high or higher, the stack's
+  6 mm goes and the way's end does not rise: a step down of 6.
+
+ The rows (MEASURED, b7514.raw.txt part (a); mm). The world's
+ height of the stepping piece stands while its flat place still
+ moves, after ticks of an arc: read as l.224's slide at topY.
+ It is the same on the tick before, the tick and the tick after
+ on 9 of 9 rows. "top under" is that height less 3.00.
+  row piece           tick  end  top   the stack come to rest
+                                under  on the tick: its top
+  1  stack.Donnie.5  22708  773  770   stack.Donnie.12  764
+  2  stack.Donnie.5  22711  773  770   stack.Donnie.2   770
+  3  stack.Donnie.5  22720  785  782   stack.Vince.5    776
+  4  stack.Vince.5   22708  773  770   stack.Donnie.12  764
+  5  stack.Vince.5   22711  773  770   stack.Donnie.2   770
+  6  stack.Donnie.8  48582  809  806   stack.Donnie.21  800
+  7  stack.Vince.14  48582  809  806   stack.Donnie.21  800
+  8  stack.Donnie.18 62138  815  812   stack.Donnie.21  800
+  9  stack.You.2     62126  797  794   stack.Donnie.38  794
+ On 9 of 9 the top of the stack come to rest is not higher than
+ the top under: lower by 6 to 12 mm on 6 (rows 1, 3, 4, 6, 7, 8),
+ equal on 3 (rows 2, 5, 9).
+ The pot's piece at rest the tick before with that very top:
+  rows 1, 2, 4, 5: stack.Sal.8, middle 767, at rest from 22702,
+   72.0 and 71.4 mm flat from the end place: the pile BESIDE.
+  row 3: stack.Vince.13, middle 779, at rest from 22717, 73.4 mm
+   flat: the pile beside.
+  rows 6, 7: stack.Vince.9, middle 803, at rest from 48579, 71.4
+   and 71.3 mm flat: the pile beside.
+  row 8: stack.Donnie.20, middle 809, at rest from 62135, 7.5 mm
+   flat: its own pile. The stack come to rest there, Donnie.21,
+   is of the pile beside (69.9 mm flat from the end place).
+  row 9: NONE IN THE ROWS. The pot's rows hold the pot's pieces
+   alone; what holds a top of 794 there before 62126: UNKNOWN.
+ The pieces named "the pile beside" lie 69.9 to 73.4 mm flat
+ from the end place (raw part (a)). That such a stack holds the
+ end place is read from the heights and the 74.04 mm corner; it
+ is NOT computed: the rows have no turn of a stack.
+ No cause is claimed past these lines and rows.
+
+B. WHAT SETS THE TICK A PIECE THAT RIDES A HAND COMES TO ITS END
+ onmove.ts l.197 to 209 (onMoveOf): steps = stepsOnMove, passed
+  through withNamedTouch; lands = landingTickOf(move, steps).
+ handsteps.ts l.315 to 320 (landingTickOf), l.299 to 312
+  (placeOnMove): leaves = the let go (or his action's cut, if
+  before it); end tick = leaves + goTicksBy(place in the hold
+  at leaves, move.to, ...).
+ l.247 (goTicks): max(least, ceil(2 x way / first step)); the
+  first step is 0.05 m (STEPS.goFirstStepM, l.100); least is 1
+  for a piece the hand lets go (l.308, l.319), 12 ticks for one
+  cut before the let go (aloneLeastSeconds 0.2, l.106; 60 ticks
+  a second STATED by the comment at l.91).
+ The let go and the hold are the seat's giver's (handStepsOf
+  l.222: givers.get(move.seat)), or the namer's own where the
+  seat's scene names them (onmove.ts l.119 to 150). move.to is
+  the landing place (onmove.ts l.66, landingOf).
+ So: end tick = the hand's let go + the ticks of a way whose
+ length is from the hold at the let go to the landing place.
+ Pieces let go on one tick end in the order of those lengths.
+ No other piece's tick or height is read by these lines.
+
+5a. CAN ANY LINE HOLD BACK A PIECE THAT RIDES A HAND
+ As the lines stand: NO line holds one back for another piece.
+ The lines through which its end tick can come later:
+  (i) the let go itself: the giver's, or the namer's own
+      (onmove.ts l.130). The seats' scenes' lines, NOT READ,
+      not the table's.
+  (ii) a touch named later than the let go: the piece stands and
+      then goes alone from the named tick (onmove.ts l.149,
+      aloneFrom l.90), in 12 ticks or more. Named by the seat's
+      scene alone.
+  (iii) the go's own ticks (goTicksBy, l.266 to 270). arriveBy
+      (l.268 to 269) only shortens a go; nothing lengthens one.
+  A LATE let go of the namer's does not by itself move the end:
+  onmove.ts l.136 to 139 with l.268 to 269 give end = let go +
+  max(old end - let go, ceil(0.75 x own ticks)), where that is
+  less than the own ticks. While old end - let go is no less
+  than ceil(0.75 x own ticks), the end tick is the one it had.
+  By arithmetic on the lines, not run.
+ So a wait at the end is not in the table's lines today; it
+ would be a new term where l.308 and l.319 call goTicksBy (both
+ must agree), or a later let go from the seat's scene. Not
+ chosen, not typed, not offered.
+
+5b. WHAT ORDER B COULD STILL DO, BY POT (pieces that go alone)
+ Order B as written (the higher LEAVES later) is of the tick a
+ piece that goes alone leaves: handsteps.ts l.467 (aloneSteps),
+ a pot piece that goes alone leaves at
+ max(known, first + nth x 3 + 1).
+ MEASURED (b7514.raw.txt part (b)), the alone column, by pot:
+  Sal's pot at 15,661 [alone]: 34 of 34 pieces say "alone".
+   2 pairs: stack.Donnie.4 would wait 4 ticks, stack.You.13
+   1 tick; 5 ticks in sum (B7506's paper, eacccc04).
+  The 11 hand pots: 0 pieces say "alone" on any row.
+   8,548: 4 pieces; 22,653: 14; 28,736: 11; 33,632: 20;
+   39,446: 17; 43,848: 14; 48,545: 15; 52,447: 11; 57,687: 22;
+   62,095: 12; 69,812: 26 (8 of them with a cut named; no pair
+   of the 73 is on that pot by B7506's table).
+ So l.467 reaches 2 of the 75 pairs (5 of the 90 ticks) and
+ none of the 73 on the hand pots. The 4 pairs on 22,653, 39,446
+ and 48,545, whose pieces first move one by one, are not alone
+ by their rows: the hand's steps draw them (i above).
+
+WHAT THIS PAPER CANNOT GIVE, BY NAME
+ 1. The touch and let go ticks of the pieces of the 73 pairs:
+    the rows have no such column. Whether a pair's two pieces
+    are let go on one tick: UNKNOWN.
+ 2. The givers and the namers (the seats' scenes' files): NOT
+    READ. How a later let go sits with the hand: UNKNOWN.
+ 3. Whether a row of record pins the go's ticks, its first step
+    of 50 mm, or the tick an alone piece leaves: the tests were
+    NOT READ in this turn.
+ 4. What holds the top of 794 under row 9.
+ 5. Whether the pile beside holds the place by the outline as
+    turned: not computed (A).
+ 6. Any night but seed 2. The cost in a picture. The headset.
+
+AS THEY STAND
+ cea4e0a2 scratch and closed, not offered. 1679c4e3 scratch, the
+ first table's trial by name. Order B on paper, not chosen, not
+ typed. No file of record changed. Nothing named, offered or
+ laid. Nothing sent to any builder, owner, joiner or reader.
