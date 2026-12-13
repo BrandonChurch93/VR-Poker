@@ -5853,8 +5853,9 @@ What else it changes, by file:
 - Height. A payment of 4 on an empty pile 0 has its middles 3, 9, 15 and 21 mm over the spot. By 45.89 the first three are
   within 30 mm of Donnie's nearest pad point at the touch by the worst case (room 19.8); the 4th (21.7) and anything higher is
   UNKNOWN. For Vince (room 5.7) not even the first is sure with its scatter (6.4); without the scatter of l.52 the first is 3.0.
-- What lies in pile 0 meanwhile. If the others do NOT wait (today's clock), pile 0's own share lands on counts 17 to 77, on the
-  place the hidden payment holds: either they lie on a thing that is not drawn (a gap under them), or the payment appears at the
+- What lies in pile 0 meanwhile. If the others do NOT wait (today's clock), pile 0's own share leaves the point on counts 17
+  to 77 by l.125 (19 to 79 by the waiting count of his print) and lands some counts later (the way's length NOT READ here), on
+  the place the hidden payment holds: either they lie on a thing that is not drawn (a gap under them), or the payment appears at the
   touch inside them. Which of the two the lying rule gives is NOT READ (kinds.ts l.15 names the rule; its file not opened).
   With 4 it does not arise: nothing lands before the payment has gone.
 - The giver. For a stack in pile 0 his print has the giver's hold 8.0 mm from the stack at the touch (his G line, a stack at
@@ -5872,3 +5873,5 @@ What else it changes, by file:
 ### Guard
 
 B7487 3 (b) (stack.Vince.20 from the table's point) matches my read. Nothing in B7487 differs from my papers in a hash, count or name.
+
+Mended in the commit after 9f7ae6ff: one line of (b) (the others LEAVE the point on 17 to 77; they land later).
