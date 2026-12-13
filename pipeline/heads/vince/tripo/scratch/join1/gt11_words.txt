@@ -1,0 +1,39 @@
+gt11_words.txt -- the words, the forecast and the bound of the ONE make granted by the lead's B7378 (4), and of the reads by file after
+it (B7378 (5)). Written after 7:45 PM MT, Dec 12 (clock read 7:45:19 PM), before any tool of it exists. The film file, 9,989,532 B
+(spare 10,468 B): the placed pair is read only; no byte of it is written. Nothing is committed of the made files; nothing is placed,
+named, offered or laid. No row is reworded, no bar moved; row 540 is not called MET by a sum.
+
+THE MAKE (gt11_make.py, one process through the guard, bound 60 s; it ends itself there): the two placed head files
+(public/assets/men/vince-head.film.glb and .rough.glb of the clone at 85a2bb58) are read; under /dev/shm/join1/gt11/ one copy of each
+is written with the toothpick's outer end drawn back 8.0 mm, as line3_rings.print.txt has it: of the toothpick's 60 rows the 24 rows
+of the two rings nearest the outer end (0.0 and 4.0 mm back) are moved 8.0 mm along the stick's own middle line toward the inner end;
+the other 36 rows stay. Written: those rows' places in the toothpick's own POSITION view (float32, in place) and the three numbers
+of that accessor's min and max that follow from it, in the JSON chunk. THE TEXT RULE, so that no byte is added: each changed number
+is written as the double's own text of its float32 where the min and max text is then no longer than the placed text; else as the
+shortest text that reads back the same float32; the text is filled with spaces to the placed length. If it cannot be done in the
+placed length, NOTHING is written and the tool says so. NOT rewritten, said: the stored normals of the toothpick (the cone between
+the moved ring and the next ring becomes 1.4 mm long with the radius 2.0 to 3.0 mm; its stored normals stay as they are), its
+triangles, its node, its ride, every other mesh, picture and field.
+THE MAKE'S OWN CHECK, printed: each made file against its placed file byte for byte: the same length; the places that differ, and
+whether every one of them lies in the toothpick's POSITION view or in that accessor's min and max text.
+
+FORECAST (not to be reworded; each read HELD or FELL):
+ M1 one process, exit 0, 3 s (low 1 s, high 15 s; bound 60 s); root not more than 20 MB under; /dev/shm takes under 15 MB.
+ M2 both made files keep their bytes: film 9,989,532 B, rough 3,539,896 B; the spare stays 10,468 B.
+ M3 bytes that differ from the placed file lie in the toothpick's POSITION view (at most 288 B of its 720 B) and in the text of its
+    accessor's min and max, and nowhere else, on both files.
+ M4 the made stick on both files: 60 rows; rings at 8.0, 12.0, 13.4, 65.5 and 67.0 mm back from the old outer end, 12 rows each;
+    their radii 0.750, 2.001, 3.000, 3.000, 1.800 mm; length 59.00 mm.
+AFTER THE MAKE, by file, no draw and no page start (the reads' tools pushed before their runs; the row's text as row540_rest.py and
+rows_pair3.py hold it, the laugh at the shapes named in each print):
+ M5 row 540's eight cells (film and rough: laugh, rest, scowl, sideEye) each within 0.06 of F2's share in the length outside the
+    lips. A margin said before the number: film scowl about 0.410 against the low limit 0.408 (gt10_paper_note1.txt).
+ M6 the mail's line as the mail has it: "from the seat the stick 6.37 mm = 2.96 px shorter"; HELD if the made stick's length outside
+    the lips across the picture is 5.9 to 6.9 mm shorter at the laugh and at rest on film. By my note beside gt10_paper.txt its
+    ground fell and I look for it to FALL; beside it, written now: about 7.14 mm = 3.32 px (held if 6.6 to 7.7 mm).
+ M7 the mail's line: the stick outside the lips on the PLACED film about 23.3 px at the laugh (50.01 mm) and 21.8 px at rest
+    (46.95 mm); these are of the placed pair and are read again beside the made pair's.
+ M8 rows 585, 596, 665, 719 and P2 read on the made pair as on the placed pair, number for number.
+WHAT IT WILL NOT SAY: nothing of a px in a still (no draw); the test's own rows are not run; the faces' own pose is read as at
+0743e0b4; how the short cone shades (its normals are not rewritten); nothing of rule (i)'s two readings.
+IF A LINE FALLS: it is mailed as numbers, no mend, no second make.
