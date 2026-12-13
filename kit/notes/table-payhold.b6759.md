@@ -8213,3 +8213,19 @@ THE SUM AGAINST THE PRINT, another road: the print's 15 gaps of each of l.180's 
 NOT READ BY THIS START: the pairs crossing as the 15 come to lie (by sum6 11 with the change, 7 as typed, 13 today): no test of potfree reads it; it stays a sum, WEAK.
 A read on scratch calls no bar MET. No retry, no further start. Nothing named, offered or laid.
 READS NAMED NOW for B7760 5 (after the mail): my own sums only (sum3, sum5, sum6 and kit/notes/b7741/PAGE.4.md); no file under src.
+
+## 45.220 (11:40:52 AM MT, Dec 13) the mail of B7760 5, sent 11:40:00 AM MT (clock read alone, immediately before); then B7760 5 by sum: my own fill of 34, first free and lowest free, levels read true
+THE MAIL as sent: kit/notes/b7760/mail.1140.txt (3,965 characters by wc -m). Before it a read of the remote that writes nothing: agent/blender-table 9b6eac12, not moved.
+B7760 5, BY SUM (my sum3, kit/notes/b7741/sum3.py.txt and sum3.out.txt, pushed at 45.203, a0a30eab895d255a21fea90b695d6d83fd6ef3ef, 10:5x AM, before his mail of 11:33 AM; run again now, the print the same by sha256). ONE fill of 34, seed 1987, one stack at a time in the order sent, each laid at the level it comes to lie at (one over the highest laid stack whose footprint holds its middle), so the levels are read true by the way the sum is made; no stack is on its way when the next is placed. The three settings are the pot's bound at 125, 145, 165 mm.
+  setting | rule        | levels | top mm | pairs crossing at one level | on the felt (level 1) | with no place | highest place
+  125     | first free  | 22     | 132    | 0                           | 1                     | 0             | 75
+  145     | first free  | 25     | 150    | 0                           | 2                     | 0             | 68
+  165     | first free  | 33     | 198    | 0                           | 2                     | 0             | 96
+  125     | lowest free | 15     | 90     | 0                           | 3                     | 0             | 124
+  145     | lowest free | 11     | 66     | 0                           | 4                     | 0             | 104
+  165     | lowest free | 12     | 72     | 0                           | 4                     | 0             | 97
+  (today's rule, for the side: 11 levels, 66 mm at all three; pairs 35, 32, 32 by cut area.)
+ANOTHER ROAD in the same sum: the pairs are counted a second time by the area one outline cuts from the other (0 in all six), and the landers with no stack one level under the middle (0 in all six).
+SET BESIDE HIS (carried in B7760 2; his paper 16e44384 NOT OPENED by me, NOT CAST as his): his 22, 25, 33 under the first free; 15, 11, 12 under the lowest free; 0 pairs in all six; 3 or 4 on the felt under the lowest. Mine: 22, 25, 33; 15, 11, 12; 0 in all six; 3, 4, 4. The two agree in every number carried. UNKNOWN: whether his settings are my three bounds, and whether his fill is the night's or one like mine.
+NOT IN THIS SUM: stacks on their way when the next is placed (the night sends up to 4 on one count; the limit of 45.217 (i)); the lowest-free rule under that is NOT CAST.
+Nothing typed, nothing started. Nothing named, offered or laid. No bar MET.

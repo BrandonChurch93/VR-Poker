@@ -1,0 +1,32 @@
+DISK: / 1,876 MB free (MEASURED).
+ASKED (B7760): 3 (i) the order inside one tick, (ii) the least change and its forecast, (iii) l.91 in words; 4 one start off bad9bef0.
+FOUND: tsc exit 0, 5.729 s; potfree exit 1, 3.054 s, 1 failed of 8, the red l.91 at piece 3 as forecast; H1 to H10 STOOD. No red I did not forecast.
+PAPER (agent/blender-table-trial-payhold0743): 3 and the forecast d0e2e07fb4615b920184286b735fb3cbf66bb848 (kit/notes/b7760/PAGE.3.md), before a line was typed; the starts named b3d35803a0483cd023d38f059430603d44460707; result 631ba8db45e3d8de488c6a221cf3a973843f5367.
+GUARD: none in your hashes or counts.
+
+3 (i) BY FILE the file does say it: stepPaths goes by things.list and lays a stack at once inside the loop (cards.ts l.354, l.365); layAt marks it lying (things.ts l.1184, l.1187) and the next lander reads it (l.652). Of two ending on one count over one place the one EARLIER in the list is laid first. My change rests on it: the sort must keep the list's order among equal pathEnd (the language's stable sort; the build's target NOT READ).
+A LIMIT, by file: the piece being placed has no way yet (toPot l.270, l.271), so heap stacks that end after it (pushToPot l.155: the n-th of a man waits n * 3 ticks) are read without it under them.
+
+3 (ii), 4. TYPED on the fifteenth scratch tree, off bad9bef0: 944c0163dcbc9c8f228ad8a20e1ec834005c8366 (agent/blender-table-trial-end1141), money.ts alone, 6 in, 2 out (numstat): the import of pathEnd; `const coming: Thing[] = [];`; at l.235 `if (onWay) coming.push(at);` and `else heap.push(…)` with the lain stack's own level; after the loop the sort by pathEnd and one loop that pushes each with levelAt.
+MEASURED, 1 process at a time, alive before and after 0:
+tsc (kit/notes/b7760/tc.944c0163.out.txt): exit 0, 5.729 s of 120.
+potfree (kit/notes/b7760/t.944c0163.potfree.out.txt): exit 1, 3.054 s of 60; 1 failed, 7 passed; lows memory 7,079 MB, / 1,874 MB.
+RED: tests/table.potfree.test.ts l.91, piece 3 (stack.Donnie.10), 0.0587022682634499, bar under 1e-9.
+H1 (l.91 RED, piece 3, 0.05870226826344990) STOOD. H2 (60 places) STOOD. H3 (fifteen pushed) STOOD. H4 (the keys) STOOD. H5, H6 (l.180 at (0, 0.09), 6.7 mm) STOOD. H7, H8 (l.180 at (0.11, 0.045), 3.7 mm; RED at 0.0 on bad9bef0) STOOD. H9 (1 of 8, exit 1, under 10 s) STOOD. H10 (tsc exit 0, under 10 s) STOOD.
+Another road: the print's 60 gaps of l.180 are my sum's to 0.1 mm, 60 of 60.
+BY SUM ONLY, WEAK, read by no test of potfree: as the 15 of row 1 come to lie (three men sending on one tick), pairs crossing at one level: today 13, the form as typed 7, with the change 11. NOT 0: the limit above.
+
+3 (iii) in words, not typed: l.91 would read four things. 1 each piece lies at SOME place of the heap's order not before its own, no two at one, each 3 mm off the cards. 2 every place it passed has a reason the test names itself: held, a card, or a crossing with a stack at its level or higher as the stacks come to lie. 3 after all lie, no two pot stacks at one height cross in outline: the line that goes red on a crossing pair. 4 each piece above the felt has a stack one level lower under its middle.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. FIFTEEN scratch trees (944c0163 new); 13599457, bad9bef0, 7892833d not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 631ba8db, paper branch, by hand, 11:39:26 AM; the loop ended, not started again; next by 11:59 AM.
+5. No test of record changed, no build, ONE typecheck and ONE start (granted), no fetch, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 631ba8db, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 11:40:00 AM MT. Next, no start: B7760 5, my own fill of 34 under the lowest free place with levels read true.
+Nothing named, offered or laid. No bar MET.
