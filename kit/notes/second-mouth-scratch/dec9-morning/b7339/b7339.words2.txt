@@ -1,0 +1,15 @@
+b7339 words, second leaf, written after c289.py z1 and z2 and before the next run. By file alone. No start.
+READ SO FAR (c289.py 12 z1, z2): the 198 rows are the same rows in both film heads; they lie at the mouth (x -34.5 to 35.4, y -94.5 to -84.2,
+z 16.7 to 37.2 mm), all within 10 mm of the lip loop, 67 of them loop rows; each stands 0.001 to 1.000 mm from the nearest row of its head
+file at rest; all 4 targets move them. Of the skin rows that differ between the two film heads, 45 (viseme_aa), 47 (jawOpen), 64
+(mouthLowerDownLeft) and 61 (mouthLowerDownRight) are among the 198. The nearest row of X does not tell whose their difference is.
+MISS: my forecast said most or all of the loop's rows are among the 198; 67 of 92 (db9ba1f1) and 67 of 80 (the standing film) are.
+WHAT RUNS NEXT, by file:
+ c290.py (new) p1: X the head of b9939e9f, Y db9ba1f1; p2: X the head of 708fd2123, Y the standing film; the 4 targets named. The 198 rows
+  paired with rows of the head file BY ORDER. FORECAST: if the fit keeps the head's order of skin rows, all 198 are paired, each within
+  1.000 mm of its row at rest, and 0 to 3 of them differ from their row in each target: then the 198 too hold the head file's moves. If the
+  map does not hold (the check on the twinned rows shows many rows that differ): NOT READ, and I say so.
+ c288.py (pushed, unchanged) y4, y5, y6 as the first leaf has them.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+It calls nothing MET.
