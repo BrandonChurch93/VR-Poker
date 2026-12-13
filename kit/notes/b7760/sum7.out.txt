@@ -1,0 +1,7 @@
+ROW 1: places: [0, 1, 2, 4, 6, 31, 43, 7, 9, 14, 47, 89, 28, 15, 18] | by the fall-back: none
+  11 of 15 differ from today's; the first is piece 3 (Donnie.10): place 4 for 3, 0.05870226826344990 m apart
+  AS THEY COME TO LIE: levels 8, 48 mm, pairs crossing at one level 0
+his stack at (0.0, 0.09), his own: least gap 6.7 mm; by the fall-back: none; highest place 67; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+his stack at (0.0, 0.09) taken: least gap 6.7 mm; by the fall-back: none; highest place 67; as they come to lie: levels 11, 66 mm, pairs crossing at one level 0
+his stack at (0.11, 0.045), his own: least gap 0.0 mm; by the fall-back: [6, 7, 8, 9, 10, 11, 12, 13, 14]; highest place 43; as they come to lie: levels 7, 42 mm, pairs crossing at one level 10
+his stack at (0.11, 0.045) taken: least gap 3.7 mm; by the fall-back: none; highest place 62; as they come to lie: levels 10, 60 mm, pairs crossing at one level 0
