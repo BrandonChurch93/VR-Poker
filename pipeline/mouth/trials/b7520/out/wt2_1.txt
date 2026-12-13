@@ -1,0 +1,56 @@
+12:10:48 AM
+==== 4607 IN MY PAPERS AND TOOLS (53 lines by the first reader)
+all: 53; a process table's line (holds 'vite --port 4607'): 28; a longer number (a digit or a point beside 4607): 20; neither: 5
+the lines that are neither:
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7511/PAPER_b7511.md:17:     /tmp/wt26 on port 4607, up 533,598 s (about 6.2 days) at the start. Not started by this trial; whose it
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6315/f3.out:92:0743e0b4:src/core/HANDOVER.md:2500:The moments (seed 2): rest (night.first, tick 0); turn (hand.before-draw, tick 4607, the player's turn);
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6992/STOP_b6992.md:11:- Running: the old vite on port 4607 (pid 18990, since Dec 7), untouched. No browser. Nothing else of mine.
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7296/out/stage_tip.out:1:6:17:26 PM before the scratch clone to the tip: root 1962 MB, /dev/shm 1782 MB, load 0.14, memory 4607 MB
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7296/RESULT_b7296.md:57:A vite process of Dec 7 (port 4607, /tmp/wt26) is not mine and was left.
+by kind of file:      19 json;      3 md;     31 out;
+the files that hold a process table's line, by trial: trials/b6468 trials/b6777 trials/b6803 trials/b6832 trials/b6889 trials/b6907 trials/b6921 trials/b6936 trials/b6956 trials/b6984 trials/b7019 trials/b7251 trials/b7511 
+lines of my tools (sh, mjs, py, js, ts) under pipeline/mouth holding ':4607', 'port 4607', 'port=4607' or 'localhost:4607': 0
+lines of my tools holding 'bypass-lock' or 'strictPort': 0
+==== wt26 IN MY PAPERS AND TOOLS (147 lines by the first reader)
+all: 147 in 90 files; a process table's line: 16; lines with 'cd /tmp/wt26': 65; by kind of file:      13 md;     33 out;     95 sh;      6 ts;
+my tools (sh, mjs, py) that hold 'cd /tmp/wt26' or run in it: 61: trials/b2952.sh trials/b2952u.sh trials/b6308/p5_r2.out trials/chain6v.sh trials/dropdraw.sh trials/fardots.sh trials/fardots2.sh trials/farsamp.sh trials/farwhy.sh trials/gate_sal_abe.sh trials/gate_vince.sh trials/gate_vince_one.sh trials/llsdraw.sh trials/ltfit.sh trials/m88.sh trials/notchfilm.sh trials/q17.sh trials/q2.sh trials/q30.sh trials/q8.sh trials/q8d.sh trials/q8e.sh trials/sal124.sh trials/sal25.sh trials/salpic.sh trials/salrow.sh trials/salrow2.sh trials/salrows.sh trials/saltake.sh trials/saltake2.sh trials/scratch/b1992.sh trials/scratch/gate_sal.sh trials/scratch/sbody.sh trials/scratch/snop.sh trials/scratch/spaint.sh trials/scratch/sprobe.sh trials/scratch/sraw.sh trials/scratch/vring2.sh trials/scratch/vwind.sh trials/sface.sh trials/sface2.sh trials/tmask.sh trials/tnot.sh trials/ttrial.sh trials/vaa.sh trials/vaa2.sh trials/vb29.sh trials/vb29s.sh trials/vb70.sh 
+lines that hold 'worktree add' with wt26, or 'vite' with wt26 and not a process table's line:
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7002/RESULT_b7002.md:31:processes in any of them are the old vite's three, in /tmp/wt26. So by file all eight are mine; none is another
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7296/RESULT_b7296.md:57:A vite process of Dec 7 (port 4607, /tmp/wt26) is not mine and was left.
+the first and last commits of this branch that touch a file under pipeline/mouth holding wt26 (git log -S, this branch):
+     commits: 59
+     the latest: 66db460a4 Dec 13 07:10 UTC Brandon Church
+     the first: 6b8d0d145 Dec 07 04:42 UTC Brandon Church
+==== THE WORK TREE'S OWN RECORD IN THIS REPO (.git/worktrees/wt26; not under /tmp/wt26)
+the record: owner user, modified 2026-12-12 13:40:02.937924880 +0000
+its files: HEAD commondir gitdir index logs refs 
+its HEAD: b09bcdfe52a3adfe6f39c46996284419596c6aed; its log of HEAD: 4 lines
+     first: 0000000000003868d8ba8Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1796585557 +0000
+     first: 3868d8ba8923837976956Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1796589568 +0000	checkout: moving from 3868d8ba8923698fc8ce122e179cd03dc7731033 to 8379769569e83de0ba0a5774015
+     first: 8379769569e8b33904630Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1796598619 +0000	checkout: moving from 8379769569e83de0ba0a577401516910cf81f6b5 to b3390463016da82fed78ab928ad
+     last: 8379769569e8b33904630Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1796598619 +0000	checkout: moving from 8379769569e83de0ba0a577401516910cf81f6b5 to b3390463016da82fed78ab928ad
+     last: b3390463016db09bcdfe5Brandon Church <200545962+BrandonChurch93@users.noreply.github.com> 1796604710 +0000	checkout: moving from b3390463016da82fed78ab928ade6c3a2da2fecf to b09bcdfe52a3adfe6f39c469962
+the times in its log (UTC): first , last Dec 07 00:51:50; names in it:       4 Brandon Church;
+all 8 work trees of this repo:
+     /home/user/workspace/VR-Poker 66db460a4 [agent/mouth-inside-trials]
+     /dev/shm/wtsal                f29e4959a (detached HEAD)
+     /tmp/wt231                    231c197cb (detached HEAD)
+     /tmp/wt26                     b09bcdfe5 (detached HEAD)
+     /tmp/wt31v                    b09bcdfe5 (detached HEAD)
+     /tmp/wtL                      f214057cc (detached HEAD) prunable
+     /tmp/wtfit                    e07e39699 (detached HEAD)
+     /tmp/wtsr1                    7076a4db7 [agent/mouth-inside-fit-b3852]
+==== /tmp/wt26's STATUS BY CODE (no optional locks)
+      9 ??;   8433 D ;
+tracked files in its tip: 14859; is its tip an ancestor of this branch's tip: no; branches of origin that hold it (by the refs here): 33
+what in its tip starts a vite with those flags (git grep in the tip, tools src pipeline package.json):
+     pipeline/faces/player_clip.mjs:42:const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+     pipeline/faces/player_sheet.mjs:56:const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+     src/scenes/donnie/built/bench.shots.mjs:33:const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], {
+     src/scenes/sal/built/bench.shots.mjs:31:const vite = spawn("npx", ["vite", "--port", String(port), "--strictPort"], { cwd: ROOT, stdio: ["ignore", "pipe", "pipe"], detached: true });
+     tools/emulator/hands-play.mjs:54:  server: { host: "127.0.0.1", port, strictPort: true, hmr: false, watch: null },
+     tools/emulator/measure.mjs:71:  server: { host: "127.0.0.1", port, strictPort: true, hmr: false, watch: null },
+     tools/emulator/side-checks.mjs:17:const s = await createServer({ root, logLevel: "error", server: { host: "127.0.0.1", port: 5321, strictPort: true, hmr: false, watch: null }, optimizeDeps: { include: ["three", "iwer"] } });
+the process's start again, set right: lstart Mon Dec  7 02:46:01 2026 by the box's clock (UTC) = Dec 7, 2:46:01 AM MT
+the index of /tmp/wt26 after these reads: modified 2026-12-07 13:18:50.144347812 +0000; /tmp/wt26 itself: modified 2026-12-08 09:22:25.536347812 +0000
+seconds 21
