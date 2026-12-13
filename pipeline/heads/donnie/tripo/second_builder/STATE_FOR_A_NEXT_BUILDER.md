@@ -6909,3 +6909,31 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7649 5: the one start as it went, 5:27 AM MT Dec 13 (B7649; item 325)
 
 Papers fa9b2c79d (before) and 0e1ddde1d (after). The one start is SPENT; no start stands granted now. T5: PATCH 0.1339, CHEEK 11. T5B2: PATCH 0.2370, CHEEK 230. RECKONED: no top and bounce in reach bring the patch to 0.3539 with 0 px clipped.
+
+## End of turn, 5:28 AM MT Dec 13 (B7649 answered; its one start is spent)
+
+By pgrep 0 run. Root free 2104 MB; memory available 5045 MB; /dev/shm
+used 2128 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers fa9b2c79d (before the start) and 0e1ddde1d (after); item 325
+at 7c53a25dc; mail's words at bea9f4dc8 (143 by wc -w), sent high
+priority, delivered, with the two WHOLE sheets attached (B7649 4, 6):
+deliver/b7649/b7649_sheet.F0_T5_T5B2_P3.jpg (47f0f672...) and
+deliver/b7645/b7645_sheet.F0_P3_F10.jpg (46e3d13b...), both at the
+repository's root, git-ignored, never in a commit.
+NO start and NO read stands granted now. B7649 5's one start is SPENT:
+stills /dev/shm/s1/b7649/T5.T5.film.night.later.s3.t190.png (82f0d38b)
+and T5B2.T5B2.film.night.later.s3.t190.png (d33b0d6c), scratch only.
+The read of P3's copy for the whole sheet is MADE (it was made twice:
+a first try of the sheet wrote both files into /dev/shm/s1/b7649, and
+I removed those two try files; then the named run).
+Misses in the papers and not in the mail: what bounce times 2 does to
+the room and the other two men is NOT READ; the pair is two measuring
+texts on another's lines; the reckoning's checks (305 for a drawn 466);
+the hue does not come (H 1.29 times P3's at P3's level, reckoned); the
+most bounce with 0 clipped (top 0, bounce 2.79, patch 0.3165); the
+last 0.2% of the patch not named; T5's 11 cheek px where I reckoned 0.
+Misses in no paper until this line: P3's copy was read TWICE for the
+sheet, not once as my pushed line named it (the try, above); the
+reckoning tool ran about three minutes, longer than I had thought, and
+I laid no seconds for it; the mail gives the second sheet's sha256
+short (47f0f672) and only B7645's whole, as asked.

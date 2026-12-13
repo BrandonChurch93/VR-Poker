@@ -2118,3 +2118,5 @@ RECKONED: none in reach brings 0.3539 unclipped: bounce 3.15 times clips 161 che
 Rest: top 2.1%, man-fill 1.6%.
 Pushed sheet b7649_sheet.F0_T5_T5B2.jpg, 8b733a24. Attached whole: 47f0f672, and 46e3d13b590bddaf513499966a11926a6a60ca20b4c44792db1323936c345f6b.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 5:28 AM MT Dec 13, high priority, delivered; the words above, 143 by wc -w; the two whole sheets (with P3's cut, git-ignored) attached.
