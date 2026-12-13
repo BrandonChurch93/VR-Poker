@@ -7618,3 +7618,27 @@ After the start: the print itself (the man's ZZW lines, the stamp lines, ZZD, ZZ
 - Outcomes by letter, B7646 (6)(iii): A. the payment goes alone again (ZZH "alone true", no hand's steps). B. a hand's steps carry it (ZZH with a touch and a let go, not alone). C. the man's top up and ante do not fall in 28,527 to 28,790 on that tree. D. anything else. E. red of the probe.
 - My forecast: A, and more: every ZZW, ZZD, ZZH and ZZR line the same as in the kept print of 0743e0b4 (kit/notes/b7644), but the two lines that carry seconds of the clock ("SEATED after", "END tick ... after"). Why I forecast it: by (i) the probe opens no file that differs. If a line differs it is said, by tick.
 - Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
+
+## 45.137 B7646 (6): the ONE start is SPENT as granted. Exit 0. OUTCOME A (5:20:01 AM MT)
+
+MEND of 45.136 (ii), my slip in a count: it wrote "113 counts". The list (kit/notes/b7646/counts.07307998.txt) carries 98 counts in 13 files (9, 1, 15, 2, 3, 13, 7, 10, 5, 14, 2, 1, 16). I wrote 113 without counting.
+
+MEASURED (print kit/notes/b7646/c.07307998.s3.Vince.home.txt, 793 lines; lows kit/notes/b7646/c.lows.txt):
+- commit 07307998cb2eca1b0b812caa47e09c7a6c1c002a, changes 1 (the one probe, sha256 5b900c30... checked by the script); START 5:18:18 AM, END 5:19:02 AM; ONE process; processes 0 before and after; the probe out, tree clean. No retry.
+- exit 0; seconds 43.90 (the script's line; forecast 43, low 37, high 52); vitest's own "Duration 42.85s" ("tests 40.07s"). 1 of 1 test passed.
+- Lows in 44 reads a second apart: memory available 6,833 MB, / free 1,894 MB (before 7,362 and 1,908; after 7,358 and 1,908).
+- Lines: 264 of the man (28,527 to 28,790, one a tick, in order), 168 of the stack (stack.Vince.20), 168 ZZD, 168 ZZH, 3 ZZR; 774 ZZ lines in all.
+- "waits none" on 264 of 264 of the man's lines.
+
+Against the kept print of 0743e0b4 (kit/notes/b7644, 774 ZZ lines), line by line (diff): ONE line differs, "ZZW END tick 28790 after 40.1 s" (there 39.6 s), a line that carries seconds of the clock. Every other ZZ line is the same. The forecast named two such lines; the other ("SEATED after 1.3 s") reads the same in both.
+
+So on 07307998, seed 3, Vince, as on 0743e0b4:
+- The payment goes ALONE: ZZH "touch 9007199254740991 letGo 9007199254740991 alone true" on all 166 ticks 28,625 to 28,790 ("steps none" on 28,623, 28,624). No hand's steps on any tick.
+- Drawn "stands", hidden, 28,623 to 28,624; "goes" 28,625 to 28,644; "landed" 28,645 to 28,654; "as-the-world" 28,655 to 28,790. Off the world on 30 ticks, at most 108.1 mm on 28,631; 0.0 from 28,655 to 28,790.
+- The stamp: "since undefined known undefined by undefined" on 28,623 and 28,624; "since 28624 known 28624 by top up" on 28,625 to 28,790 (cut null to 28,648, cut 28648 from 28,649). Never "by ante".
+- His actions: idle.0 to 28,623; top up.0 28,624 to 28,647; ante.1 28,648 to 28,751; idle.0 28,752 to 28,790 (so not outcome C).
+- hand_R: no step over 60 on any of the 264 ticks; largest 57.8 on 28,732 (ante.1, vince.action.push-a-bet.2, step 21); by the second road (from the printed places) 57.87 on 28,732.
+- ZZR: "lateOf vince.action.push-a-bet.2 top none | late 0 wayM 0.0 first 3 tail 2"; "wrist 28647 -721.8 883.3 -43.1 | to homeWrist 258.3".
+
+OUTCOME A, as B7646 (6)(iii) words it: the payment goes alone again. (ii)(b) of 45.127 is now printed on the joined top: (ii)(c) "07307998: NOT KNOWN by a print" is now KNOWN by this print, for seed 3, Vince.
+A read: nothing MET, nothing chosen, nothing named, offered or laid. No cause named beyond the print. FOUND, NOT MENDED.
