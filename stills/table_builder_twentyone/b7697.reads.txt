@@ -15,3 +15,30 @@ ROUND 1 NAMED at 9:08:51 AM MT, nothing of it made yet. No start.
  FORECAST J1 (my word before the read): the kept prints do NOT
  hold a row for each landing in the pot; the ticks print holds
  the ticks of a push alone and the rise print the risings alone.
+
+ROUND 1 MADE by 9:08:55 AM MT. J1 STOOD: the eighth print (365
+lines, read whole) writes a row for a piece of a push of the pot
+(ticks print), for the things near one place on 81 ticks (wide
+print) and for a rising (rise print); none for a landing. So my
+kept prints of the two nights do NOT hold every landing in the
+pot, and B7697 (6) is the case: ONE start of a ninth print.
+
+ROUND 2 NAMED at 9:10:48 AM MT, nothing of it made yet. No start yet.
+ a. the ninth print is made of the eighth by /tmp/mk9.py (exact
+    lines put in place of exact lines, each found once):
+    /home/user/probes/zz_potcast.print9.test.ts. Then: its parse
+    by esbuild; its diff against the eighth, counted and kept as
+    b7697.probe.diff.txt; its sha256; and for each NEW name of
+    mine (turnOf lands potWas landsAll landsFirst potLate potMost
+    potMostTick fresh lying inPot near nearRows firstTick) a
+    search of the EIGHTH print by grep -n -o -w, name and line
+    alone: forecast P9, 0 lines for each (none hides a name of
+    the probe's own). And the word deg in the ninth: forecast its
+    own l.152 and the ticks row's line alone (3 places).
+ b. my runner /tmp/b7693.sh, l.1 to its end, and /tmp/b7697.sh
+    made of it by sed (print8 to print9, b7693 to b7697, one more
+    env word ZZ_LAND_OUT); bash -n; its diff counted.
+ c. a search by git grep -n -o -w footprintHolds over
+    07307998:src/scenes/table/things.ts, name and line alone, to
+    learn where the outline's rule is; its lines are named in the
+    next round before they are read.
