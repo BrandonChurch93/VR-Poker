@@ -73,3 +73,21 @@ ROUND 3 NAMED at 7:04:31 AM MT; nothing below is made before this push.
     footprintHolds, baseY, pileUnder, pileAt, upOf); l.1,905 to
     1,920 (heldUpStill); l.2,496 to 2,575 (changedSince, remember,
     anyChange).
+
+ROUND 3 MADE (a. made).
+
+ROUND 4 NAMED at 7:05:40 AM MT; nothing below is made before this push.
+ a. git grep -n -o -E '"?physicsSubsteps"?: *[0-9]+' 07307998 --
+    config   (the count of substeps a tick; one line as run)
+ b. git grep -n -o -E 'stack: *\{.{0,200}' 07307998 --
+    src/scenes/table/kinds.ts   (the line that opens the stack's
+    kind, up to 200 letters of it: its shape and size)
+ c. my wide print b7670.potcast.07307998.s2.wide.txt: every row on
+    ticks 52,498 and 52,499: tick, list, id, world mm, where, sleep,
+    way, q, and its flat distance to Donnie.18's place.
+    FORECAST L3: on 52,499 one other thing of the print, and one
+    alone, is at 827.00 mm: Vince.2 (list 107), come to rest on that
+    tick. FORECAST L4: the stack's outline, turned as Vince.2 lies,
+    covers Donnie.18's middle 72.7 mm off (so that the tie rule of
+    l.663 to 667 makes Donnie.18, the later of the list, the upper
+    of two at one height). If L4 falls, the first lift is UNKNOWN.
