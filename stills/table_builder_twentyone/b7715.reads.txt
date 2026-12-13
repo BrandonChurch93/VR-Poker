@@ -70,3 +70,14 @@ ROUND 4 NAMED at 9:55:05 AM MT, nothing of it made yet. No start.
  l.186 to l.210, l.255 to l.292 and l.376 to l.395 (330 letters
  a line); and /tmp/mk9.py, how the ninth was made of the eighth
  (its line count and l.1 to its end, 200 letters).
+
+ROUND 4 MADE by 9:55:09 AM MT.
+
+ROUND 5 NAMED at 9:57:17 AM MT, nothing of it made yet. No start.
+ a. THE TENTH PRINT made of the ninth by /tmp/mk10.py (the ninth
+    is not changed) as /home/user/probes/zz_potcast.print10.test.ts;
+    parsed by node_modules/.bin/esbuild (a parse is not a start);
+    its changed lines counted by diff; its sha256.
+ b. my runner /tmp/b7705.sh, l.1 to its end (300 letters), to
+    make the tenth's runner of it; and sha256sum of my kept seed
+    2 prints of the ninth (land, rise, ticks).
