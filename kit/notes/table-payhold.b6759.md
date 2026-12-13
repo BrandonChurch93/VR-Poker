@@ -6006,7 +6006,7 @@ The numbers for Donnie (`TOPUP_TRIAL.Donnie`), none of them in any file today:
   top up). His other pushes' names: NOT READ. The call's let go by the men's print is count 80, so 56 from the push's start
   (RECKONED). The top up's: NOT READ; D1 to D3 turn on it and none is chosen.
 - `waitMost`: over 24 and the let go, so over 80 (45.87 said 84).
-- A road with no number typed: the table's own `handStepsOf(moveOf(t, to))` (handsteps.ts l.219, l.476) asks the giver his
+- A road with no number typed: the table's own `handStepsOf(moveOf(t, to))` (handsteps.ts l.219, and l.476 on 796aa9b7, l.460 on 0743e0b4) asks the giver his
   reach registered (l.120) for the touch and the let go of the stamped move. Whether the giver answers for a move stamped anew
   on the push's first tick: NOT READ (his file).
 
@@ -6062,3 +6062,4 @@ landing count (stacks 21 and 22 landed 1 and 4 counts earlier).
 
 B7516 5 names a standing word of mine to the second table, "mail me each tip". I find no such word in the papers and mails I have
 at hand; whether I gave one earlier is UNKNOWN to me. I send him nothing and ask nothing of him. No hash, count or name differs.
+Mended in the commit after aae2b069: one line number of (a) said for which commit it stands (moveOf: l.476 on 796aa9b7, l.460 on 0743e0b4).
