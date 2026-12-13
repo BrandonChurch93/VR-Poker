@@ -2,7 +2,7 @@
 [
 0,
 0,
-"FILM  THE PAGE AS IT STANDS, at rest. KEPT (B7308)",
+"FILM, AT REST  THE PAGE AS IT STANDS. KEPT (B7308)",
 "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
 "asFilmRest",
 "the page",
@@ -12,7 +12,7 @@
 [
 0,
 1,
-"FILM  THE REACH ALONE, at rest. KEPT (B7704)",
+"FILM, AT REST  THE REACH ALONE. KEPT (B7704)",
 "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
 "x1FilmRest",
 "reach alone",
@@ -22,101 +22,11 @@
 [
 0,
 2,
-"FILM  X2, at rest. DRAWN NOW",
+"FILM, AT REST  X2. DRAWN NOW (B7735)",
 "/dev/shm/s1/b7735/ZF.ZF.film.night.later.s3.t190.png",
 "zFilmRest",
 "X2",
 "film",
 "rest"
-],
-[
-0,
-3,
-"FILM  THE PAGE AS IT STANDS, at the laugh. KEPT (B7709)",
-"/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
-"asFilmLaugh",
-"the page",
-"film",
-"laugh"
-],
-[
-0,
-4,
-"FILM  THE REACH ALONE, at the laugh. DRAWN NOW",
-"/dev/shm/s1/b7735/WL.WL.film.night.later.s3.t3671.png",
-"wFilmLaugh",
-"reach alone",
-"film",
-"laugh"
-],
-[
-0,
-5,
-"FILM  X2, at the laugh (tick 3671). DRAWN NOW",
-"/dev/shm/s1/b7735/ZL.ZL.film.night.later.s3.t3671.png",
-"zFilmLaugh",
-"X2",
-"film",
-"laugh"
-],
-[
-1,
-0,
-"ROUGH  THE PAGE AS IT STANDS, at rest. KEPT (B7709)",
-"/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
-"asRoughRest",
-"the page",
-"rough",
-"rest"
-],
-[
-1,
-1,
-"ROUGH  THE REACH ALONE, at rest. DRAWN NOW",
-"/dev/shm/s1/b7735/WR.WR.rough.night.later.s3.t190.png",
-"wRoughRest",
-"reach alone",
-"rough",
-"rest"
-],
-[
-1,
-2,
-"ROUGH  X2, at rest. DRAWN NOW",
-"/dev/shm/s1/b7735/ZR.ZR.rough.night.later.s3.t190.png",
-"zRoughRest",
-"X2",
-"rough",
-"rest"
-],
-[
-1,
-3,
-"ROUGH  THE PAGE AS IT STANDS, at the laugh. KEPT (B7709)",
-"/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
-"asRoughLaugh",
-"the page",
-"rough",
-"laugh"
-],
-[
-1,
-4,
-"ROUGH  THE REACH ALONE, at the laugh. DRAWN NOW",
-"/dev/shm/s1/b7735/WRL.WRL.rough.night.later.s3.t3671.png",
-"wRoughLaugh",
-"reach alone",
-"rough",
-"laugh"
-],
-[
-1,
-5,
-"ROUGH  X2, at the laugh (tick 3671). DRAWN NOW",
-"/dev/shm/s1/b7735/ZRL.ZRL.rough.night.later.s3.t3671.png",
-"zRoughLaugh",
-"X2",
-"rough",
-"laugh"
 ]
 ]
