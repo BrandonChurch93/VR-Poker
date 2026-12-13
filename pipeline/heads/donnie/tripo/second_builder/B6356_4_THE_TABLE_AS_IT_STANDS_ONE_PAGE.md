@@ -9599,6 +9599,37 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   a still drawn on 07307998c equals still A: NOT READ, not
   tried. Still A stays a still of 0743e0b4e.
 - Tally: 816 cells, 185 not held, 5 not judged.
+313. Added 2:29 AM MT Dec 13: B7577 3: the ONE start of four seats SPENT; a reading:
+  the seat thins the cheek's burn and leaves the patch.
+  B7577 3: the ONE start SPENT, four runs, exit 0, 436.6 s
+  (bound 587), memory's least 2,088 MB; before paper at
+  865158c48; paper B7577_3_ONE_SHORT_PAPER.md at fb554c1cc.
+  seats.donnie at 0.4, 0.6, 0.8, 1.0 where lights.ts 1072 reads
+  it, all else as shipped, fill not moved, tree 0743e0b4e. A
+  reading; no change. Nothing MET.
+  MISSES: two forecasts FELL: seat 0.4 printed 5 clipped px (I
+  said 0); memory's least 2,088 MB (I said 2,100 to 2,450). The
+  seat was set by my harness's replaced text as served, not in a
+  working tree; no file of any tree changed. My tool got one
+  line (named runs); the reckoning's driver stopped once on a
+  missing line.
+  DRAWN, seat: cheek clipped of 1,527; cheek over P3's; cheek's
+  level; patch; patch over P3's. 1.0: 466; 1.0659; 0.5597;
+  3.6954; 2.0619. 0.8: 182; 1.1303; 0.4928; 3.6989; 2.0639. 0.6:
+  19; 1.2118; 0.4238; 3.7004; 2.0647. 0.4: 5; 1.3149; 0.3590;
+  3.6995; 2.0642. All clipped px clip in red alone; the patch 0
+  clipped at every seat.
+  HELD: seat 1.0 at 466, and its still is A's byte for byte
+  (76ae4be2): one text draws the same px twice. Seat 0.8 (150 to
+  300) and 0.6 (0 to 40) held; the patch (3.66 to 3.74) held;
+  seconds held.
+  SAYS: the seat alone thins the cheek's burn (466, 182, 19, 5)
+  and does not end it by 0.4; it does nothing for the patch
+  (2.06 times P3's); the cheek loses level and reads redder
+  against P3's as the seat falls. NOT READ: Sal, Vince, the rest
+  of Donnie, other ticks and views, the light's builder's 12
+  gates.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

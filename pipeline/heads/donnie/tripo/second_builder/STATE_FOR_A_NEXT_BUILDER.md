@@ -6067,3 +6067,7 @@ Not granted: a second start; any line under src; config/look.json committed chan
 Nothing named, offered or laid. No bar MET.
 Mail by 2:50 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7577 3: the one start of four seats spent, 2:29 AM MT Dec 13 (B7577; item 313)
+
+Paper B7577_3_ONE_SHORT_PAPER.md at fb554c1cc; item 313 in the table's page. Seat 1.0, 0.8, 0.6, 0.4: cheek clipped 466, 182, 19, 5; patch 2.06 times P3's at each. Two forecasts fell (seat 0.4's 0; memory's least). S10's still is A's byte for byte. Stills in /dev/shm/s1/b7577, not committed.
