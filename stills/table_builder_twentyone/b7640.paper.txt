@@ -1,0 +1,121 @@
+B7640, THE PAPER OF THE SECOND TABLE BUILDER, written 5:10:38 AM MT
+Every number here is NOT CAST by the first table. Headset: UNKNOWN
+against every second. Nothing is called MET. Nothing is chosen,
+named, offered or laid. All of it is a read on MY SCRATCH TREE
+cea4e0a2, one seed (2): FOUND, NOT MENDED; the game as joined
+UNKNOWN.
+
+MY MISSES, FIRST
+ 1. Round 1: I printed lines of the b7474 raw files, not of the
+    run file I had named, and searched cea4e0a2 for six exports
+    and index.ts lines without naming it first. Kept as readings.
+ 2. My probe took E as I always have (the tick a piece is first
+    drawn at its last drawn place). For 84 of 200 pieces that
+    tick is one of rest, and my probe lays ahead only what is on
+    a way: the granted read "on E" has no height for 84. I had
+    forecast 200 of 200. The fault is in MY probe, not in a tree.
+ 3. Not asked: a SECOND READ of the same print (b7640b.py, no
+    start), its forecast pushed first (a717e947), taking the
+    height on T, the last tick at or before E on a way. And 8
+    ranges of things.ts on cea4e0a2, each named in a pushed line
+    first (7e2e76ba, 1915ecea), for (7)'s "the world's line".
+    You were not told before either. Say if they are not to stand.
+ 4. Fallen forecasts: S1 (202 s, I said 215 to 394), S4, S5, S6,
+    S7 of the first read; T1 in one half of the second. Each
+    written and pushed before the next read.
+
+GUARD, where your ruling differs from my paper
+ a. B7640 (5) has root under 1,640 MB; I held the standing floor
+    of 2,000 MB free on / and 5,000 MB available. Read before:
+    7,182 MB available, 7,984 MB on /.
+ b. B7640 (3) has "twice in 200 pieces". This print has THREE
+    pieces whose world height changes after their way has ended:
+    Donnie.18, Sal.9 and Sal.13 (857.00 on 52,502 to 851.00 on
+    52,506, in the air between). My paper stands on three.
+
+THE ONE START, MEASURED (bash /tmp/b7640.sh; its lines are in
+b7640.run.txt): the one process
+ ZZ_ALL=1 ZZ_SEED=2 npx vitest run --project unit
+   tests/zz_potcast.test.ts
+ on cea4e0a2 detached, the probe print4 untracked (sha256
+ be344902...df3c76), no line under src.
+ EXIT 0. 202 s by the wall, 5:01:38 AM to 5:05:01 AM, of 590.
+ Least memory 6,630 MB on the available column; least 7,957 MB
+ free on /; each read each second by the runner.
+ 12 pots, 200 pieces; the laying ahead threw nothing.
+ The probe out; home tree 7a5b884d, changes 0, zz 0, running 0.
+ No second start. No retry.
+
+THE OUTCOME BY NAME: O3 (fewer than 197).
+ MEASURED by python3 /tmp/b7640.py (first read, on E as granted):
+  a height laid ahead on E: 116 of 200 pieces.
+  it is the last drawn height: 110 of 200 (110 of the 116).
+ MEASURED by python3 /tmp/b7640b.py (second read, on T):
+  a height laid ahead on T: 200 of 200.
+  it is the last drawn height: 194 of 200 (84 of the 84 more).
+  for the 84, it is the world's height where the way ends: 84.
+ The count of 200 is 110 on E and 194 on T. Which of the two
+ is the count you asked: yours to say; I say neither is 197.
+ THE 6 THAT ARE NOT SO (the same 6 in both reads), with what lay
+ under each at its end (from b7640.read.raw.txt):
+  Donnie.18, pot 62,095: laid ahead 821.00, last drawn 827.00.
+   Under: You.2, You.5, Vince.6, Vince.7, Donnie.20, Donnie.21,
+   Donnie.38.
+  Vince.4, pot 62,095: laid ahead 827.00, last drawn 833.00;
+   from tick 62,157 the laying ahead gives 833.00. Under: You.2,
+   You.5, Vince.7, Donnie.18, Donnie.20, Donnie.38 (Vince.6's
+   line is cut in my print of the first 90 lines: see the file).
+  Sal.9, pot 52,447: laid ahead 845.00, last drawn 839.00.
+   Under: You.13, Vince.5, Donnie.18.
+  Donnie.14, pot 28,736: laid ahead 761.00, last drawn 768.94.
+   Under: Vince.12, Sal.4.
+  Sal.4, pot 28,736: laid ahead 755.00, last drawn 774.94.
+   Under: Donnie.14, Vince.12, Sal.6.
+  Donnie.8, pot 57,687: laid ahead 767.00, last drawn 786.94.
+   Under: Donnie.6, You.9, Vince.14, Sal.3.
+ The first 3 are those I forecast (O2's 3). The other 3 I did
+ not forecast: on their last rows the DRAWN place is not the
+ world's place (Donnie.14: world -228.77, 761.00, -262.70 at
+ rest on the table; drawn -33.48, 768.94, 28.02, the same on
+ ticks 28,778 to 28,780; Sal.4 and Donnie.8 alike). For these 3
+ the height laid ahead IS the world's height where the way ends
+ (761.00, 755.00, 767.00). Why the drawn place stays there:
+ UNKNOWN. FOUND, NOT MENDED.
+
+THE MOVES AFTER A REST (7)
+ 1. Donnie.18 (list place 145), pot 62,095. At rest on 62,150 at
+    821.00. Tick of the move: 62,157, 821.00 to 827.00, where
+    table. The thing whose way ended before it: Vince.6 (list
+    place 111): last tick on its way 62,155, at rest on 62,156
+    at 821.00, the same height.
+    The world's line, BY READING things.ts on cea4e0a2, not shown
+    by a print: l.663 to 667, "Two at the very same height: the
+    earlier of the list is the lower" (111 is earlier than 145,
+    so Donnie.18's rest rises by one stack); l.2,691 wakes a
+    sleeper whose underside is off its rest by more than 1e-6.
+    The line that then writes 827.00: UNKNOWN.
+ 2. Sal.9 (list place 130), pot 52,447. At rest on 52,496 at
+    845.00. Ticks of the move: 52,503, 845.00 to 842.99, where
+    air; 52,504, 839.00, where table. The thing whose way ended
+    before it: Sal.13 (list place 134): last tick on its way
+    52,501, at rest on 52,502 at 857.00.
+    The world's line, BY READING, not shown by a print: l.2,674
+    to 2,691: after a change, only sleepers near it are looked
+    at; l.2,691 wakes Sal.9, which then falls. Why it lay 6 mm
+    over its rest from 52,496 to 52,502: UNKNOWN.
+ 3. (not in your ruling) Sal.13: at rest on 52,502 at 857.00;
+    854.99 on 52,504, 850.37 on 52,505, where air; 851.00 on
+    52,506, where table. Before it: Sal.9's fall (52,503 to
+    52,504). The world's line: UNKNOWN beyond l.2,691 as above.
+
+BY GIT ALONE (7), MEASURED:
+ git diff --numstat cea4e0a2 07307998 -- src/scenes/table/cards.ts
+   src/scenes/table/things.ts src/scenes/table/onmove.ts
+ prints one row: 2 41 src/scenes/table/onmove.ts.
+ cards.ts: 0 lines differ. things.ts: 0 lines differ.
+ onmove.ts: 2 lines added, 41 taken out, cea4e0a2 to 07307998.
+
+STANDING: no file of record changed; no bar, pin, limit or test
+changed; no line under src, config or tests; no build; no film;
+nothing inside references/approved; no word to another builder,
+a reader or the clerk. N, C and OLD stay scratch.

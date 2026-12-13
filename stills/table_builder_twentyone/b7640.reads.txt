@@ -138,3 +138,6 @@ ROUND 6, named before it is made: on cea4e0a2,
  src/scenes/table/things.ts l.640 to 675 (the head of what
  holds l.676 to 680) and l.2,681 to 2,712 (what follows the
  waking of a sleeper); each line cut at its 200th letter.
+
+ROUND 6 MADE, written 5:10:38 AM MT. No further read is made for
+ B7640; the paper is b7640.paper.txt.
