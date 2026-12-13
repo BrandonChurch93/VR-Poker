@@ -7695,3 +7695,11 @@ Not granted: a retry or a second start; a fourth launch; X1 served in this start
 Nothing named, offered or laid. No bar MET.
 Mail by 10:11 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7709 7: the table whole, measured, 9:49 AM MT Dec 13 (B7709; item 336)
+
+The words are in B6356 item 336. The ONE start of B7709 6 is
+SPENT: three launches, each ended at 0, 157 s, no retry. Papers
+d910c05a5 (before the start) and 2f81c7d71 (the table). Nothing chosen;
+no file changed under src, config, tests or the heads of record;
+the copy NOT opened. No bar MET.

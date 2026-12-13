@@ -10432,6 +10432,59 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing is chosen, offered, laid, landed or placed. The copy
   was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+336. Added 9:49 AM MT Dec 13: the boxes at the laugh; the page as
+  it stands, three launches (B7709 5 to 7)
+  Item 336 (B7709 5 to 7): THE BOXES AT THE LAUGH, AND THE PAGE
+  AS IT STANDS ON ROUGH AND AT THE LAUGH: ONE START, THREE
+  LAUNCHES, NO RETRY. Papers
+  B7709_5_THE_BOXES_AT_THE_LAUGH_BEFORE_THE_START.md (d910c05a5,
+  pushed before the start) and
+  B7709_7_THE_TABLE_WHOLE_AS_IT_STANDS_AND_X1.md (2f81c7d71);
+  the rule's tool dbb50afd7; the table's tool 3bdf24463; the
+  sheet's tool 1a735fb93. night.later, seed 3, the seat; no file
+  changed.
+  MISSES, first: the boxes ride his SKULL by marks of the
+  picture (SIFT points, one similarity by RANSAC), not his skin:
+  at the laugh the cheek box holds other skin, so P/C there is a
+  reading of those boxes. Rough's bound was 40 s, not the
+  ruling's 23.7 s (the tool does not load with under 30 s left
+  of its wall); said before the start. One served text was
+  changed in bytes (the reach's 0.05 given back as 0.050, or the
+  tool draws nothing); the number is the same; said before the
+  start. Where X1 puts the forehead test's cheek and the mouth-
+  tone test's ratio is UNKNOWN from kept stills.
+  THE RULE: PATCH and CHEEK of film at rest ride ONE similarity
+  of his head's marks, still to still; at rest it gives the
+  boxes back to 0 px on every kept pair (bound named 60 px).
+  Marks moving as one at the laugh: 49 and 50 on film, 48 and 20
+  on rough.
+  MEASURED (levels before tone; PATCH, CHEEK, P/C, clipped px in
+  the sets): as it stands film rest 0.1353, 0.5597, 0.242, 466;
+  film laugh 0.1475, 0.3712, 0.397, 228; rough rest 0.1352,
+  0.5618, 0.241, 485; rough laugh 0.1442, 0.3530, 0.408, 201. X1
+  film rest 0.2817, 0.3982, 0.707, 0; film laugh 0.3107, 0.3205,
+  0.969, 0; rough rest 0.3024, 0.3994, 0.757, 0; rough laugh
+  0.3084, 0.3168, 0.973, 0. The copy 0.3539, 0.3963, 0.893. F10,
+  F11, F12, F13, F14 STOOD. Three launches 23.1, 110.9, 22.0 s,
+  157 s in all; least memory 2,176 MB; each ended at 0; tick
+  3671 named line F1.34, action laugh on both tiers.
+  BY FILE: tests/world.donnie.forehead-r240.browser.test.ts 221
+  asks cheek over forehead 0.65 or more on its own picture (960
+  x 540, hand.before-draw, seed 1987, tick 1200, the still
+  eyes): the page's number and X1's UNKNOWN.
+  tests/scene.donnie.mouth-tone.test.ts 48 asks teeth over chin
+  0.96 or more, the chin being paint times grade: UNKNOWN; by a
+  hand sum with an ASSUMED paint X1's grade lowers it about 3%;
+  line 890 does not reach it.
+  SHEET: eight cells drawn and the copy's, with a strip of the
+  boxes outlined; whole, git-ignored: deliver/b7709/b7709_sheet.
+  rest_laugh.film_rough.asitstands_X1_P3.jpg, sha256
+  931a6232...; pushed with no px of P3:
+  b7709_sheet.rest_laugh.film_rough.asitstands_X1.jpg, sha256
+  39a740d7....
+  Nothing is chosen, offered, laid, landed or placed. The copy
+  was not opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
