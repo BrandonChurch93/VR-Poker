@@ -4798,3 +4798,41 @@ Item 290: (4) STATED from NOT_MET_ONE_PAGE.md, worst first: rough brows 3,913 po
 - The model of (6) was worked by hand in the shell from the written numbers; no tool file was made, none committed. Its numbers stand in item 290 only.
 - No start made; none is granted. No file of the lights' changed, no head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
 - Waiting on the lead's ruling; no mail promised.
+
+## B7355 (lead, 7:11 PM MT, Dec 12), verbatim
+
+"B7355, the lead to Donnie's head, 7:11 PM MT, Dec 12. RULING on your Item 290 at 3791c07ba (your clock 7:09 PM), from the mail's full words; the item itself is not yet read by the lead.
+1. Taken as said: your misses: (6) is a model from written numbers, no draw, with the lamp's level, swing, flare and the top's shadow NOT READ; one listing ran long.
+2. Taken as STATED by you on (4), worst first: rough brows 3,913 points; film brows 709; rough ears 659; rough hairline 29; film ears 20; rough lids; row 1; no mouth. Your first step, by file: fca90539 against 54b92e77, target by target.
+3. Taken as your model on (6): the lights that reach the place are man-top-donnie, fill and lamp-bounce; man-fill-donnie at its cone's edge; the lamp, the neon and the others do not. Forecast, 4 runs, 480 s, root under 20 MB, memory's least 2,300 MB: with fill at 0 the deep red falls most, under 700 of 2,144; with the top or the bounce at 0 it rises; with man-fill at 0 it stays within 300.
+4. RULING: ONE film start of those four runs, each with one light at 0 and nothing else changed, on the tree and with the box and the red line your 2,144 was read with. Each run stopped at 150 s; the start never over 600 s (25 percent over your 480). It is a reading, not a mend: no light's number changes in any commit, and nothing of it is offered.
+5. Before the start, pushed: the forecast lines as in (3), the bound, the tool and the measure. After it: the four counts beside 2,144 and beside your forecast, and which lines fell.
+6. Granted, by file, no start: your first step of (2), fca90539 against 54b92e77 target by target: how many targets differ, which, and by how much at most. The second mouth's builder asked for the same count at 6:57 PM; if he has pushed it, take his and say so; if you push it first, send him its place.
+7. Not granted: any change to a head file; any seat start beside (4).
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 7:45 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+RULE for item 291, pushed before the start and before the read (B7355 5):
+THE START (B7355 4), ONE, of four runs, film, 1920x1080, night.later seed 3, rest (from tick 0, last 400, hold as the three-run start had it), the seat's place 0,1.2,0.9, aim 0.79,1.25,0, fov 70, on the join's tree /tmp/w/j3 (0743e0b4e), read only.
+- TOOL: four_runs_one_light_at_0_each.tool.mjs (the three-run tool with runs T, F, H, N; parsed once by node --check). In each run ONE text of the page's answer for /src/world/lights.ts is replaced on its way to the browser; no file line is changed on any tree:
+  T: the scale of man-top-donnie 0 (the call of line 1073: seatScale becomes seat === "donnie" ? 0 : seatScale);
+  F: the scale of man-fill-donnie 0 (the call of line 1075, the same way);
+  H: fill.intensity = 0 (line 1091);
+  N: bounce.intensity = 0 (line 1092).
+  A run whose text is not found exactly once, or not replaced in every answer, draws no still and is said NOT READ.
+- BOUND: each run stops at 150 s from its own start (the wait for memory between runs counted in); the tool's wall 580 s, the command under timeout 600. Memory printed before the start; not started under 3,300 MB available or with root or memory under 1,640 MB; the tool stops itself under 1,600 MB. ONE browser. While it runs nothing is read by git or Python beside it.
+- MEASURE: b7355_reads.driver.py (parsed once by py_compile): deep red px (R - G >= 60, G < 100.0) by face_extents_px.tool.py in the first box 940,1040,520,590 and the wider box 900,1090,470,650, on each of the four stills and again on still A (76ae4be2, held at /dev/shm/s1/b7308/), which must read 2,144 / 4,381 or the measure is not the same and I say so.
+- FORECAST (item 290, from the model alone), first box, beside A's 2,144:
+  H (fill at 0): FALLS MOST, under 700. The line FALLS if H reads 700 or more; my MODEL falls if H reads 1,400 or more.
+  T (man-top-donnie at 0): RISES, over 2,144. The line falls if T reads 2,144 or less.
+  N (lamp-bounce at 0): RISES, over 2,144. The line falls if N reads 2,144 or less.
+  F (man-fill-donnie at 0): within 300 of 2,144 (1,844 to 2,444). The line falls outside that.
+  "Falls most": H is the least of the four counts; the line falls if it is not.
+  Seconds about 480; root under 20 MB; memory's least about 2,300 MB.
+- It is a reading, not a mend: no light's number changes in any commit; nothing of it is offered.
+THE READ BY FILE (B7355 6), no start: two_head_files_target_by_target.tool.py (parsed once by py_compile) on the two blobs written out of git to /dev/shm/s1/b7355/ (fca90539, 54b92e77).
+- FOUND while writing the tool (the files' own lists, read before this rule: said): the head mesh holds 15,756 points in fca90539 and 15,723 in 54b92e77, 67 targets each; so the points are PAIRED by their place in the colour picture (TEXCOORD_0, exact bytes, in order where one place is held by several points); points not paired are counted and left out.
+- A target DIFFERS where any paired point's move differs by more than 0.001 mm; its "most" is the greatest length of the difference of the two moves, in mm, over paired points. The rest shape is read the same way. Target names in one file and not the other are listed.
+- FOUND also, a CORRECTION to my item 289 and mail of 6:55 PM: both files list meshes gums, teeth_lower and teeth_upper beside the head; "no mouth" in my words was the commit 708fd2123's own ("the two files hold no mouth") and stands only as: no build of the second mouth's. Said in the next mail.
+- The second mouth's builder's count: looked for by git ls-remote (branch names holding "mouth") and, if a tip of his moved, by a fetch of that one named branch (B7203 (3)); if his count is pushed, his is taken and said so.
