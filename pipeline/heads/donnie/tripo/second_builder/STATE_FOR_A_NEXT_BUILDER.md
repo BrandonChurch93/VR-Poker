@@ -6643,3 +6643,7 @@ FORECAST, a reckoning: PATCH R's mean 0.0135 (from the kept means
 the patch's level; over half of the PATCH px read R at or under 0.015
 (gate open); of the CHEEK's 466 clipped px over 400 read D at or over
 0.24 (gate shut). Each line is said HELD or FELL by name.
+
+## B7626 5: the paper as it went, 4:41 AM MT Dec 13 (B7626; item 321)
+
+Paper B7626_5_ONE_SHORT_PAPER.md at 1480b312f; read b7626_one_read.reads.json; tool b7626.driver.py. Zero starts. No start and no read stands granted now.

@@ -18349,3 +18349,41 @@ and 93 to 132 at 0.15. Four carries for 0.15: 683, 695, 716,
 reach as shipped (drawn 0.71 to 0.74 of reckoned).
 Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7626 5: on paper, zero starts, written 4:41 AM MT Dec 13: item 321
+Item 321 (B7626 5): ON PAPER, ZERO STARTS. Paper
+B7626_5_ONE_SHORT_PAPER.md at 1480b312f; read
+b7626_one_read.reads.json; tool b7626.driver.py.
+MISSES, first: the felt light's reach is bounded from kept
+stills, not measured; the patch's own normals NOT READ; P3's
+own level is on no paper of mine (UNKNOWN); blame names one
+author on every line; one listing ran long; now.lamp NOT READ;
+the start's print-back lines are not written; the px numbers
+rest on my tone's model and plain adding.
+(i) Donnie's felt light (lights.ts 1504; his row 157 to 169,
+strength 0.14 at 160): skin colour times the lamp's colour
+times strength times a shadow gate (1 at or under 0.015 of
+direct light, 0 at or over 0.24; 164, 163), the felt's side
+(161, 162), a down cap (165), the mouth's box (168). RECKONED
+from A, T, F, H, N: on the PATCH what is left with fill and
+bounce off is 0.0135 of 0.1353, so the felt light is at most
+10 percent of it; the gate stands open there (1,495 of 2,011
+px at or under 0.015). On the CHEEK all 466 clipped px read
+his top at or over 0.24: gate shut. The same gate is read by
+Sal's brow, Vince's brow, Donnie's brow band and Sal's upper
+lip; the strength at 160 feeds the felt light alone. The
+lamp's colour and the bounce's sky are the same, #ffe6c2. All
+three forecast lines HELD.
+(ii) 0.05: 0.1353; 3.6954; 2.06 | 466 MEASURED (A). 0.20:
+0.1604; 3.3806; 1.89 | 828 MEASURED (L20). 0.15: 0.149 to
+0.153; 3.48 to 3.52; 1.94 to 1.96 | 683 to 719 RECKONED, NOT
+CALLED. P3's own: PATCH H 1.7922, CHEEK H 1.8205, 0 clipped in
+both.
+(iii) Forecast of one start, NOT granted: two launches, his
+feltStrength served at 0.00 then 1.40; 232 to 240 s under
+timeout 312; memory's least 2,150 to 2,330 MB; stop under
+1,600 MB. F0: PATCH 0.122 to 0.135, CHEEK 460 to 466. F10:
+PATCH 0.135 to 0.257, H 2.70 to 3.70, CHEEK 466 to 530. The
+regular expression is found once on the file.
+Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
