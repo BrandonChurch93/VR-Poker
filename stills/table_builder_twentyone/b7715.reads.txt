@@ -296,3 +296,36 @@ ROUND 9, named at 10:09:41 AM MT before any of it is made (for B7720 4)
      whether the pot still lies a few ticks after 14,316.
  9c. the runner, the cut and the still's forecast go up in round 10
      before the still's start.
+
+ROUND 9 as read, and ROUND 10 named, at 10:11:26 AM MT, before the still
+ 9b: after 14,316 the next landing row on both trees is tick 16,058
+ (stack.Donnie.5, a new pot of 743.00x1). When the pot of 14,316 is
+ taken away is not in my rows.
+ 10a. THE STILL'S START (B7720 4), ONE: bash /tmp/b7720still.sh >
+  /home/user/prints/b7720.still.run.txt 2>&1 (goes up as
+  b7720still.sh.txt; parsed by bash -n; made from b7705still.sh,
+  changed only in the folder /home/user/stills/b7720, the counts
+  14316 and 14320, the names of its raws and the two trees one after
+  the other: 13599457 then 07307998). Per tree: the takes probe
+  zz_donnietake in tests for the run alone, then the page of 2. ALL
+  inside 214 s; gate 5,000 MB available, 2,000 MB on /. No file of
+  either tree is changed; the probe is untracked and taken out. No
+  retry. The second count 14320 is drawn in the same start in case
+  the take of 14316 is made before the lander lies.
+ 10b. python3 /tmp/b7720cut.py (goes up as b7720cut.py.txt; parsed;
+  no start): the count used (14316 if the lander lies at 863.00 on H
+  and 797.00 on 07307998 there, else 14320); the pot at three times
+  on each tree, plain; ONE side-by-side with each cell named in a
+  black band above it and the lander stack.Vince.4 marked by a
+  magenta line that begins 45 px above its middle (at one time).
+ 10c. a look of my own at the side-by-side, once, after 10b.
+ FORECAST for the still:
+ S1 four processes EXIT 0; each takes at or under 15 s, each page at
+    or under 60 s; all at or under 150 s of the 214.
+ S2 available never under 5,000 MB.
+ S3 at 14316 the take has 34 pot stacks on both trees; highest
+    863.00 on H and 809.00 on 07307998; 21 and 12 levels.
+ S4 at 14320 the same as at 14316 on both trees.
+ S5 stack.Vince.4 falls higher up the picture on H than on 07307998
+    by 40 to 90 px, and to the side by under 5 px.
+ S6 changes 0, zz 0, running 0 after; home 7a5b884d.
