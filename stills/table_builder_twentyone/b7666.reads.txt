@@ -49,3 +49,17 @@ ROUND 2, named before it is made
  c. print5 l.150 to 300, my own probe, to word the one start.
  d. the clock's ticks a second: a search for tickHz under config
     on 07307998, name, number and line alone.
+
+ROUND 2 MADE (6:43:31 AM MT) but for c.
+ a. names and lines: onmove.ts landingOf 31, 40, 82; moveOf 15,
+    40, 82; placeOnMove 15, 170; landingTickOf 15, 98, 167.
+    handsteps.ts moveOf 47, 365, 460; placeOnMove 12, 296;
+    landingTickOf 312. onmove.ts l.40 and l.82 read:
+    moveOf(t, landingOf(list, t)): the landing is handed in.
+ b. L1: there is none: Donnie.0 has no row after 52,500 in the
+    print. What took its hold from Sal.9: UNKNOWN still.
+ d. config/showcase.json l.640: tickHz 60.
+ROUND 3, named before it is made
+ handsteps.ts on 07307998 l.280 to 330 (placeOnMove,
+ landingTickOf) and l.356 to 400 (moveOf); then print5 l.150 to
+ 300 (round 2 c).
