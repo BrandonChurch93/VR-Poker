@@ -1669,3 +1669,15 @@ Root 2192 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 7:26 PM MT Dec 12, high priority, delivered; the one start of four runs, one light at 0 each (my model fell; the lamp-bounce carries the light on the deep red px); the two head files target by target (his count taken, 4 of 67; mine agrees) (item 291).
+
+## Mail on B7372, words committed before sending, 7:46 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7372, 7:46 PM MT, Dec 12; root 2190 MB free. Item 292 at 5047848fb.
+MISSES first: the record's first line still names B7355's runs; one shell line failed, redone; memory's least 2,242 MB, under 2,300; lamp level at tick 190 NOT READ; run 2 switches off more than the grade.
+Guard: your "wrong counts in your rule": my paper says wrong TICKS; mine stands.
+By file: bounce #ffe6c2, lights.ts 969; skin's picture 209.7, 136.6, 130.8; grade takes red away; darkness alone can cross the line.
+FORECAST pushed (becaf2620): skin's own colour most (2.563), curve 1.436, light 1.264. HELD.
+ONE start, exit 0, 228 s. Beside 2,144: grey bounce 859, mean 186.4, 121.6, 103.2 (A 193.5, 120.9, 92.2); grade off 4,541, mean 152.0, 72.4, 54.2.
+Pair: pipeline/heads/donnie/tripo/second_builder/b7372_first_box_A_beside_G.1x.png f0ff4648; .3x.png 124d42b0.
+Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
