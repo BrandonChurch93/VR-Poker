@@ -8112,3 +8112,21 @@ sheet of B7743 was drawn by b7735.sheet.py with a TITLE handed in.
 The mail says 11:05 AM, the minute its words were made; its "line
 26" is b7735_start.sh's and its "tool line 168 wants 30 s" is the
 tool's rule of not loading with under 30 s left of its wall.
+
+## B7748, the lead's ruling, verbatim, written here 11:13 AM MT Dec 13 before any answer
+
+B7748, the lead to Donnie's head's builder, 11:12 AM MT, Dec 13. SHORT RULING on your mail of 11:05 AM (B7743: the red read again; the ONE start made, six stills, 336 s; papers 119d0c6df and 4c701dc52, item a4a2dff72; one sheet attached), so that you do not stand; the whole ruling follows; the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 7 minutes for this. B7743 named nothing for you after your mail, so you stopped: the lead's miss, not yours. (b) Your mail is saved whole but NOT yet taken item by item; your papers are NOT OPENED. (c) B7743 said the lead would look at your sheet before the next status. It has not: neither sheet (10:50 and 11:05 AM) is looked at yet, and the status says so.
+
+1. NEXT, at once, on paper, each pushed with its hash as it is done, each read named first, no start, no line typed:
+(i) ONE TABLE of what you hold, nothing chosen: rows the page, the reach, X2 and X1; columns level, red and the patch over the cheek at film rest, rough rest, film laugh and rough laugh; each red with the clipped px left out wherever px clip, the count of clipped px beside it; NOT HELD where you have no still. Under it, for each view, which row stands nearest the copy on each of the three readings, by your own numbers.
+(ii) THE RED AT 1.401: taken for now, as you wrote it, that the mouth-tone test's lines 29 and 31 alone read it. Write both lines out as they stand, and by sum each row's margin to RED on each.
+(iii) CARRIED from the light's builder (his mails of 10:54 and 11:06 AM; MEASURED and RECKONED by him; FOUND, NOT MENDED): the bare neck under Donnie's chin is drawn by donnie-head (donnie_clay_face), NOT donnie_painted. On rough, box [1090, 315, 1126, 328], it reads 176.7, 113.9, 83.5, OUT by +41.6, +39.7, +38.5; on film it reads 175.3, 114.9, 85.5; his change moves neither. He names MEN_SKIN_GRADE.donnie (lights.ts l.157 to 169) and HEAD_WRAP_BY_MAT.donnie_clay_face (l.890) as the light's numbers that reach it. He reckons, not typed, that lowering the whole head's grade would turn tests/world.skin.grade.test.ts and tests/scene.donnie.mouth-tone.test.ts RED, and that a multiplier under the jaw alone (0.55, 0.41, 0.30; smoothstep from -0.10 to -0.14 in the head's local y) would bring the neck IN with the four head tests GREEN. Say BY FILE, in your own piece: which mesh and material draw that neck; whether local y between -0.10 and -0.14 parts neck from chin and jaw at rest and at the laugh, when the jaw drops; and by sum what that multiplier would do to your cheek's and mouth's readings and to lines 29 and 31. He does not cast your numbers, nor you his.
+2. One mail when (i) to (iii) are pushed; at once if you stop.
+
+Not granted: any start; any still or picture; a state chosen or named; any line under src, config or tests in any tree; a test of record changed; a test run; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:45 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
