@@ -1,0 +1,61 @@
+== look_1, 6:52 PM
+px that differ: whole still 31772; in the box 1946 of 2,075
+the whole still, the 24 commonest:
+   (248, 8, 16): 20268 px; hue 358, saturation 0.97, value 0.97
+   (232, 216, 216): 5131 px; hue 0, saturation 0.07, value 0.91
+   (248, 16, 16): 2882 px; hue 0, saturation 0.94, value 0.97
+   (248, 144, 32): 689 px; hue 31, saturation 0.87, value 0.97
+   (152, 216, 80): 358 px; hue 88, saturation 0.63, value 0.85
+   (240, 216, 96): 333 px; hue 50, saturation 0.60, value 0.94
+   (232, 208, 208): 110 px; hue 0, saturation 0.10, value 0.91
+   (160, 216, 216): 95 px; hue 180, saturation 0.26, value 0.85
+   (248, 24, 24): 37 px; hue 0, saturation 0.90, value 0.97
+   (248, 0, 16): 37 px; hue 356, saturation 1.00, value 0.97
+   (240, 192, 192): 32 px; hue 0, saturation 0.20, value 0.94
+   (248, 40, 32): 28 px; hue 2, saturation 0.87, value 0.97
+   (224, 200, 200): 26 px; hue 0, saturation 0.11, value 0.88
+   (240, 184, 184): 26 px; hue 0, saturation 0.23, value 0.94
+   (248, 136, 24): 23 px; hue 30, saturation 0.90, value 0.97
+   (224, 208, 208): 22 px; hue 0, saturation 0.07, value 0.88
+   (216, 192, 192): 20 px; hue 0, saturation 0.11, value 0.85
+   (208, 192, 192): 19 px; hue 0, saturation 0.08, value 0.82
+   (248, 112, 104): 19 px; hue 3, saturation 0.58, value 0.97
+   (232, 200, 200): 19 px; hue 0, saturation 0.14, value 0.91
+   (216, 200, 200): 18 px; hue 0, saturation 0.07, value 0.85
+   (176, 160, 160): 17 px; hue 0, saturation 0.09, value 0.69
+   (240, 200, 200): 17 px; hue 0, saturation 0.17, value 0.94
+   (232, 216, 96): 17 px; hue 53, saturation 0.59, value 0.91
+the box, the 30 commonest:
+   (248, 8, 16): 838 px; hue 358, saturation 0.97, value 0.97
+   (152, 216, 80): 358 px; hue 88, saturation 0.63, value 0.85
+   (240, 216, 96): 333 px; hue 50, saturation 0.60, value 0.94
+   (160, 216, 216): 95 px; hue 180, saturation 0.26, value 0.85
+   (232, 216, 96): 17 px; hue 53, saturation 0.59, value 0.91
+   (168, 216, 72): 10 px; hue 80, saturation 0.67, value 0.85
+   (216, 216, 88): 10 px; hue 60, saturation 0.59, value 0.85
+   (176, 216, 88): 10 px; hue 79, saturation 0.59, value 0.85
+   (232, 208, 80): 9 px; hue 51, saturation 0.66, value 0.91
+   (176, 208, 72): 8 px; hue 74, saturation 0.65, value 0.82
+   (192, 216, 88): 8 px; hue 71, saturation 0.59, value 0.85
+   (216, 168, 32): 7 px; hue 44, saturation 0.85, value 0.85
+   (208, 184, 48): 7 px; hue 51, saturation 0.77, value 0.82
+   (248, 80, 16): 7 px; hue 17, saturation 0.94, value 0.97
+   (240, 128, 16): 6 px; hue 30, saturation 0.93, value 0.94
+   (192, 200, 200): 6 px; hue 180, saturation 0.04, value 0.78
+   (216, 192, 56): 6 px; hue 51, saturation 0.74, value 0.85
+   (200, 184, 48): 6 px; hue 54, saturation 0.76, value 0.78
+   (248, 32, 216): 6 px; hue 309, saturation 0.87, value 0.97
+   (208, 184, 184): 5 px; hue 0, saturation 0.12, value 0.82
+   (240, 128, 128): 5 px; hue 0, saturation 0.47, value 0.94
+   (168, 216, 80): 5 px; hue 81, saturation 0.63, value 0.85
+   (168, 216, 216): 5 px; hue 180, saturation 0.22, value 0.85
+   (200, 192, 48): 5 px; hue 57, saturation 0.76, value 0.78
+   (200, 216, 88): 5 px; hue 68, saturation 0.59, value 0.85
+   (240, 200, 72): 5 px; hue 46, saturation 0.70, value 0.94
+   (208, 216, 88): 5 px; hue 64, saturation 0.59, value 0.85
+   (168, 144, 24): 5 px; hue 50, saturation 0.86, value 0.66
+   (184, 200, 200): 4 px; hue 180, saturation 0.08, value 0.78
+   (160, 216, 80): 4 px; hue 85, saturation 0.63, value 0.85
+the box, px that differ by hue in bands of 15 degrees (saturation 0.25 or more): 0: 17, 15: 17, 30: 30, 45: 432, 60: 26, 75: 396, 90: 3, 120: 2, 135: 1, 150: 7, 165: 97, 300: 14, 315: 4, 330: 3, 345: 859
+the box, px that differ with saturation under 0.25: 38
+exit 0
