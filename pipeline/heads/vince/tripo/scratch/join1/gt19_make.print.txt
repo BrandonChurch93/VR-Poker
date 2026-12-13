@@ -1,0 +1,87 @@
+capped: root 2168 MB, /dev/shm 3278 MB, memory 6474 MB free, 11:03:09 PM
+gt19_make.py | the bound 20 s | at the start root free 2167 MB, memory available 6474 MB (no run with either under 1,640 MB), /dev/shm 3277 MB
+######## (0) THE FILES: rough public/assets/men/vince-head.rough.glb, 3539896 B, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f (the placed rough) | the shapes pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, 22 shapes named
+   THE CONTROLS ON THE PLACED FILE: the band 26 points, 32 sides; over 90 degrees 0 at rest, 1 at the fold's laugh; the greatest 167.0 between triangles 4022 and 4023 : HOLDS | 1776 stands -0.4721 mm across at rest and 0.7400 at the fold's laugh : HOLDS | the across way at the fold's laugh (0.025, -0.998, -0.064) : HOLDS | in memory with 3.000 mm the side 4022 - 4023 reads 26.70 at the fold's laugh and 84.95 at Dec 9's close spoken : HOLDS | faces read 13 of 13
+   THE PIN TODAY (shape_pins.json: the pair before 0db74d3a, the mend names no shape, rough points 7439, rough shapes 68): shapes whose sum on the placed rough is the pin's: 68 of 68 : HOLDS
+######## THE PLACED FILE'S OWN ROWS, read before the make
+   the row of line 405 (my lines after the test's 405 to 456; the test's console line is not in the kept log): 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm (point 1874) | jawOpen's greatest step 63.114 mm, 1776's 59.147 mm; 1776 is of the lower lip's skin, not named behind the lips, an end of 2 rim edge(s) | the row as worded (over 20 points, 0 over): holds
+   gt11_rows.py (/dev/shm/join1/gt11_rows.py, blob 6124bd3cfcd9a48f135f1cade6d1152c2c6f8b40): the three lines this tool replaces are found 1, 1 and 1 times (1 each looked for): its two files become ONE file a run, its own alarm is left out (this tool's alarm stands)
+   the row of line 585, the placed: the stick stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along; the row as worded (-0.3 to +0.5): red; its control against the kept log of the placed pair: HOLDS
+   the row of line 719, the placed: rest up 2.34 lo 0.11 past -0.71 at 16.5; scowl up 0.76 lo 0.10 past -0.76 at 16.5; sideEye up 0.11 lo 0.08 past -0.55 at 16.0; smile up 2.22 lo 0.12 past -0.54 at 16.0 | the row as worded: red; its control against the kept log: HOLDS
+   gt11_rows.py printed 12 lines on the placed file; they carry rows 596, 665, 540 and P2, which are not asked: all 12 WITHHELD here, the two rows above said from its own numbers
+######## THE MAKE: jawOpen is target 17 of the head's one primitive, accessor 36, sparse (3469 entries; indices view 53, values view 54); 1776 is entry 1218; its 12 bytes lie from byte 882336 of the file | the amount 3.000 mm along (-0.025, 0.998, 0.064) | 1776's entry (mm): placed (1.1906, -50.3192, -31.0623), made (1.1141, -47.3264, -30.8693); the accessor's min (-10.1911, -54.9734, -44.3234) and max (11.1946, 4.3205, 1.7561) mm are not passed; the JSON chunk is not touched
+######## (1) WRITTEN /dev/shm/join1/gt19/vince-head.rough.glb | 3539896 B (the placed 3539896 B: the same size) | sha256 446df41e6e1dde02296a32348d10154c769b413c32f1960c35b68b3f47d0591d | bytes that differ from the placed file: 9, of them outside 1776's twelve: 0
+######## (2) ROW A ON THE COPY AT THE 13 FACES | the copy's own band: 26 points, 32 sides; its points, its sides, its triangles and its rest places are the placed file's: YES
+   the fold's laugh (the spec) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across | 1776 lies 1.0800 mm from its place on the placed file
+   presets.json faces.rest | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   presets.json faces.laugh | jawOpen 0.3000
+      the placed: sides over 90: 1 | the three greatest: 153.7 (4022, 4023); 43.3 (4106, 4144); 42.1 (1603, 4144) | the side 4022 - 4023 153.74 | 1776 stands +0.5080 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 31.11 | 1776 stands -0.3893 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 31.11 | 1776 stands -0.3893 mm across | 1776 lies 0.9000 mm from its place on the placed file
+   presets.json faces.scowl | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   presets.json faces.sideEye | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   presets.json more.smile | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000
+      the placed: sides over 90: 1 | the three greatest: 155.5 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 155.45 | 1776 stands +1.2276 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 61.9 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 61.87 | 1776 stands -0.2704 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 61.9 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 61.87 | 1776 stands -0.2704 mm across | 1776 lies 1.5000 mm from its place on the placed file
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across | 1776 lies 1.0800 mm from its place on the placed file
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across | 1776 lies 1.0800 mm from its place on the placed file
+   the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json) | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   Dec 9's draw, rough close_rest (weights.jsonl) | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across | 1776 lies 0.0000 mm from its place on the placed file
+   Dec 9's draw, rough close_laugh (weights.jsonl) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across | 1776 lies 1.0800 mm from its place on the placed file
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | jawOpen 0.3843
+      the placed: sides over 90: 1 | the three greatest: 142.1 (4022, 4023); 85.3 (1609, 4110); 54.5 (4051, 4052) | the side 4022 - 4023 142.10 | 1776 stands +1.0687 mm across
+      in memory with 3.000 mm: sides over 90: 0 | the three greatest: 85.3 (1609, 4110); 85.0 (4022, 4023); 54.5 (4051, 4052) | the side 4022 - 4023 84.95 | 1776 stands -0.0635 mm across
+      THE COPY: sides over 90: 0 | the three greatest: 85.3 (1609, 4110); 85.0 (4022, 4023); 54.5 (4051, 4052) | the side 4022 - 4023 84.95 | 1776 stands -0.0635 mm across | 1776 lies 1.1529 mm from its place on the placed file
+######## (3) THE 68 SUMS OF THE COPY AGAINST THE PIN: the pin's: 67 of 68 | not the pin's: jawOpen | in the pin and not in the copy: none | jawOpen: the pin's d56d33016337fe37..., the copy's 66ace7eebbaf4072...
+######## (4) THE ROW OF LINE 405 ON THE COPY: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm (point 1874) | jawOpen's greatest step 63.114 mm, 1776's 56.515 mm; 1776 is of the lower lip's skin, not named behind the lips, an end of 2 rim edge(s) | the row as worded: holds
+      the placed, again: 30 points of the lower lip's fold within 36 mm of the middle, 14 rim edges; 0 stand over 0.5 mm over the rim, the highest 0.45 mm (point 1874) | jawOpen's greatest step 63.114 mm, 1776's 59.147 mm; 1776 is of the lower lip's skin, not named behind the lips, an end of 2 rim edge(s)
+######## (5) THE ROWS OF LINES 585 AND 719 ON THE COPY (gt11_rows.py's own lines; 12 lines printed by it, all WITHHELD as above)
+   the row of line 585, THE COPY: the stick stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along; the row as worded (-0.3 to +0.5): red; its control against the kept log of the placed pair: HOLDS
+      the placed, again: the stick stands -2.46 mm clear of the lower jaw's skin at 10.0 mm along; the row as worded (-0.3 to +0.5): red; its control against the kept log of the placed pair: HOLDS
+   the row of line 719, THE COPY: rest up 2.34 lo 0.11 past -0.71 at 16.5; scowl up 0.76 lo 0.10 past -0.76 at 16.5; sideEye up 0.11 lo 0.08 past -0.55 at 16.0; smile up 2.22 lo 0.12 past -0.54 at 16.0 | the row as worded: red; its control against the kept log: HOLDS
+      the placed, again: rest up 2.34 lo 0.11 past -0.71 at 16.5; scowl up 0.76 lo 0.10 past -0.76 at 16.5; sideEye up 0.11 lo 0.08 past -0.55 at 16.0; smile up 2.22 lo 0.12 past -0.54 at 16.0 | the row as worded: red; its control against the kept log: HOLDS
+######## THE FORECAST (gt19_words.txt, not reworded):
+   M1 (the controls on the placed file, the pin today, the placed rows' controls): HELD (above).
+   M2 (the copy is 3539896 B; from 1 to 12 bytes differ, none outside 1776's twelve): 3539896 B, 9 differ, 0 outside : HELD
+   M3 (the copy's own band is the placed file's): HELD
+   M4 (row A on the copy: 0 sides over 90 at every one of the 13 faces): faces with 1 or more: 0 : HELD
+   M5 (the side 4022 - 4023 on the copy 26.70, 31.11, 61.87 and 84.95, each within 0.03): 26.70 (the fold's laugh (the spec)); 31.11 (presets.json faces.laugh); 61.87 (row 585's shapes); 84.95 (close_speak_t14) : HELD
+   M6 (67 of 68 shapes the pin's; jawOpen alone not): 67 of 68; not the pin's: jawOpen : HELD
+   M7 (row of line 405: the same count of fold points and rim edges; the count over 0.5 mm on the copy not greater): points 30 and 30, rim edges 14 and 14, over 0 (placed) and 0 (the copy) : HELD
+   M8 (row of line 585: the placed control holds; on the copy between -4.00 and -2.40 mm clear): -2.46 : HELD
+   M9 (row of line 719: on the copy the control holds and every number is the placed's to 0.01 mm): the control HOLDS; the greatest difference 0.0000 mm : HELD
+   M10 (exit 0 in 1.5 to 16 s; peak under 400 MB; root's free MB unchanged; /dev/shm less by 3 to 4 MB): 2.37 s, 156 MB, root 2167 MB then 2167 MB, /dev/shm 3277 MB then 3273 MB : HELD (the exit is the guard's line below)
+######## ended in 2.37 s (the bound 20 s) | the tool's peak of memory (ru_maxrss): 156 MB | root free 2167 MB, memory available 6353 MB | written: the copy alone, beside this print; not committed; nothing placed, named, offered or laid
+capped: exit 0
