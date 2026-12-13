@@ -1,0 +1,27 @@
+B7521 (5), words before the reads. The second mouth's builder. Zero starts, no make, nothing typed under any tree.
+By paper and by file alone. Nothing is MET by any of it.
+
+(a) is counted from my own print c307py.f1.full.txt (pushed at 74e8c159): no new run.
+
+THE READS, each by c273.sh UNCHANGED (pushed long since; reads of a git store alone, no fetch, no checkout, timeout 20 s of its own),
+one after another, never two at once, each once, in the git store of /tmp/wtJ (its tree stays as it is):
+ g21  log --format='%h %ad %s' --date=iso --raw --abbrev=12 bcbbbe7c -- pipeline/mouth/fit_mouth.py pipeline/mouth/fit/donnie.json
+      (c): the commits of bcbbbe7c's line that changed either file, with the blob ids before and after, from the log alone.
+ g22  cat-file -p 64c974808f5d      the top's fit_mouth.py (id from my kept list of 07307998): does it read the key edgeBack
+ g23  cat-file -p 8cbb1bf5e537      the top's pipeline/mouth/fit/sal.json (id from the same list)
+ g24  cat-file -p 83ebe5fecf21      the top's pipeline/mouth/fit/vince.json (id from the same list)
+ g25  ls-tree bcbbbe7c pipeline/mouth/fit/      the ids of the same files at bcbbbe7c
+ g26  log --format='%h %ad %s' --date=iso -S'"edgeBack": {' bcbbbe7c -- pipeline/mouth/fit/donnie.json
+ g27 to g35  log --format='%h %ad %s' --date=iso -S'<word>' bcbbbe7c -- pipeline/mouth/fit_mouth.py, the word in turn:
+      upperShiftMmByTier, edgeByTier, "across", lowerRowUpAtJawOpenMmByTier, edgeBackIn, cornerBand, teethLightAfterLift,
+      teethEndsShade, g_side
+Each c273.sh print goes to a file b7521.<label>.out.txt; I then read my own prints.
+
+FORECAST:
+ (a) of the 192 lines none is edgeBack's own code (the key's step stands in both files); the top's fit_mouth.py holds the word
+     edgeBack in at least one line (g22). If it holds none, the mend named needs more than the key and I say so first.
+ (b) Sal's and Vince's json on the top name none of the keys the 192 lines serve. A guess; no paper under it.
+ (c) the top's blob 64c974808f5d stands in g21 as an earlier state of bcbbbe7c's line, and d08275491f22 likewise. How many
+     commits lie between: no forecast. The commit that brought edgeBack is dated Dec 8 (the json's own note says Dec 8).
+ Time: each read under 20 s; all sixteen under 3 minutes.
+ A read that ends other than 0 (a blob not in the store, no fetch allowed) is NOT READ by name; I do not fetch.
