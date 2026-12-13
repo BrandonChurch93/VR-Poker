@@ -8447,3 +8447,7 @@ FORM B's diff on paper (formB.diff.txt) is against the 316, FORM A not in it. Tr
 SLIP SAID: "git diff --stat 07307998 8f1ae744 -- src/scenes/table/money.ts" was run without GIT_NO_LAZY_FETCH=1 and was not named at 45.244 in those words. Both files had been read under the guard before, so nothing it needs was missing; whether git asked the remote for anything: no line of its print says so.
 Tree status 0 lines. No start, no typecheck, no line typed.
 Nothing named, offered or laid. No bar MET.
+
+## 45.246 (12:24:36 PM MT, Dec 13) the mail of 12:24:21 PM as sent: kit/notes/b7769/mail.1224.txt (clock read alone in its own block, then the send). B7769 3 and 4 answered; nothing more is asked. The beat is kept by hand
+Standing: worktree 8f1ae744, status 0 lines; approved 0 lines, 15 OK; agent/blender-table 9b6eac12 as last read at 12:18 PM; no start, no line typed, no eighteenth tree.
+Nothing named, offered or laid. No bar MET.

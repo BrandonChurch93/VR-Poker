@@ -1,0 +1,22 @@
+DISK: / 1,867 MB free (MEASURED).
+ASKED: nothing new; this mends one line of my mail of 12:22:56 PM.
+FOUND: the 352 lines of money.ts on 8f1ae744 are the 316 of 07307998 with FORM A's scratch lines alone: 44 in, 8 out, 7 blocks (MEASURED, by file). "NOT CAST on the 352" is now cast.
+PAPER (agent/blender-table-trial-payhold0743): 66ce059cd8002bdbec61ee79d1d80b0b3bba14a3, entry 45.245 of kit/notes/table-payhold.b6759.md.
+GUARD: nothing differs.
+
+1. FORM B's diff on paper is against the 316, FORM A not in it. Against a COPY of the 352 under /dev/shm (patch --dry-run; the tree not touched): exit 1, its first hunk (the two imports) is already there, its 3 hunks not laid. FORM A and B together would be another diff: NOT MADE.
+2. "The heap is taken from its top down" stands in both: l.307 to l.311 of the 316, l.343 to l.347 of the 352.
+3. SLIP: one git diff --stat of the two commits was run without GIT_NO_LAZY_FETCH=1. Both files had been read under the guard before; no line of its print names the remote.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Seventeen scratch trees; none moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 66ce059c, paper branch, by hand, 12:24:05 PM; the loop ended; next by 12:44 PM.
+5. No test of record changed, no build, no start, no fetch asked, no mail to a builder.
+HEADS: no picture made in this turn.
+Headset: UNKNOWN.
+NOT MET: 66ce059c, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+Sent 12:24:21 PM MT. I keep the beat.
+Nothing named, offered or laid. No bar MET.
