@@ -7703,3 +7703,52 @@ SPENT: three launches, each ended at 0, 157 s, no retry. Papers
 d910c05a5 (before the start) and 2f81c7d71 (the table). Nothing chosen;
 no file changed under src, config, tests or the heads of record;
 the copy NOT opened. No bar MET.
+
+## End of turn, 9:51 AM MT Dec 13 (B7709 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2067 MB; memory available 4988 MB; /dev/shm
+used 2181 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7709_5_THE_BOXES_AT_THE_LAUGH_BEFORE_THE_START.md at
+d910c05a5 (before the start, with env, start script, pattern print
+and the kept reads); B7709_7_THE_TABLE_WHOLE_AS_IT_STANDS_AND_X1.md
+at 2f81c7d71. Tools: the rule dbb50afd7, the table 3bdf24463, the
+sheet 1a735fb93. Item 336 at 94a0fe892. Mail's words at dd4cb5e6c,
+one phrase mended before sending at 06ee91fcd (138 by wc -w), sent
+high priority, delivered, with ONE attachment: deliver/b7709/
+b7709_sheet.rest_laugh.film_rough.asitstands_X1_P3.jpg (sha256
+931a6232...), git-ignored, in no commit.
+The ONE start of B7709 6 is SPENT: three launches (SR, SL, SRL), the
+page as it stands, each ended at 0, 157 s, no retry. NO start stands
+granted. NO read of the copy stands granted; the copy was NOT
+opened. Stills kept: /dev/shm/s1/b7709/ (SR at tick 190; SL and SRL
+at tick 3671) with records, logs, watch.log, masks.npz, table.out.
+Nothing chosen; nothing typed; no file changed under src, config,
+tests or the heads of record. Road 1 is the LEAD's, on paper.
+Misses in the papers and not in the mail: the cheek box at the laugh
+holds other skin than at rest; whether it touches the corner of his
+mouth I cannot tell from the strip; X1's rough laugh rides on 20
+marks of 54; PATCH's outline in the strip is ragged; the sheet's
+clipped count sums the two sets; skin clipped outside the boxes
+under X1 on rough at rest 35 px; under X1 at the laugh P/C reads
+OVER the copy's (0.97 beside 0.893); the mouth-tone hand sum uses a
+paint I ASSUMED.
+Misses in no paper until this line: the mail first said "Clipped
+under X1: 0"; I mended it to "in X1's boxes" BEFORE sending, and
+the words' heading in MAILS_SENT.md ran over 76 columns until this
+commit. B7709 5 (i) asked the marks PRINTED how: the json holds
+their counts, miss, turn, scale and shift, NOT the points
+themselves. The hand sum's weights (0.2126, 0.7152, 0.0722) are
+mine: how paint_tone.py reckons drawnPictureLum is NOT READ. Of the
+forehead test I did not read lines 61 to 79: it replaces a served
+text of its own on the way (its line 81) and WHAT it replaces is
+NOT READ; the lines I name for its picture (13 to 29, 84 to 114) are
+by my prints from 13 and from 80, not counted one by one. The
+pattern print counts in the KEPT served text of B7638, not this
+start's; this start's records say found 1, replaced, in each. The
+film rows at rest are read through the rule from the other page's
+still (X1's to A, A's to X1): 0 px moved. F14's seconds were a
+forecast set over the kept 21.5 and 21.3 s. The sheet's tool was
+trialled once to /dev/shm/s1/b7709try before its real run. I
+opened the WHOLE sheet once by eye. The mail gives P/C alone, not
+PATCH and CHEEK. The mail says 9:50 AM, the minute its words were
+made.

@@ -2258,7 +2258,8 @@ MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 9:34 AM MT Dec 13, high priority, delivered; the words above, 130 by wc -w; ONE attachment: the whole sheet (git-ignored).
 
-## Mail on B7709, words committed before sending, 9:50 AM MT Dec 13 (138 words by wc -w; one phrase mended before sending)
+## Mail on B7709, words committed before sending, 9:50 AM MT Dec 13
+(138 words by wc -w; one phrase mended before sending)
 
 B7709 answered, 9:50 AM MT, Dec 13. MISSES FIRST: the boxes ride his skull
 by picture marks, not his skin; rough's bound was 40 s, not 23.7 (the
@@ -2274,3 +2275,5 @@ item 94a0fe892. Sheet attached:
 h.asitstands_X1_P3.jpg sha256
 931a62321d3b6c7b615136812bc8e0b45e55cc04968751f1a2ccd70c6a9b9ee4. Root 2068
 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 9:51 AM MT Dec 13, high priority, delivered; the words above, 138 by wc -w; ONE attachment: the whole sheet (git-ignored).
