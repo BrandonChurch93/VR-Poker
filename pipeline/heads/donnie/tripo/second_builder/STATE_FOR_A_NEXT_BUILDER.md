@@ -5611,3 +5611,25 @@ without the clip; whether P3's even light is the film's; F3.
 ## B7501 (4) and (5): the read's result against the forecast, 11:43 PM MT Dec 12 (B7501; item 302)
 
 Item 302 holds it. (4) As drawn, still A: PATCH 3.6954 (clipped 0), CHEEK 1.9404 (clipped 466, all in red); over P3's own: PATCH 2.062 times, CHEEK 1.066 times. K 3.534 and 1.745; X 2.073 and 1.068; Y 2.058 and 1.063. The PATCH stands further in every kept still. (5) Six reads on the kept copy of P3 (base; four moves of 1 col and 3 rows; the marks made again from the tip 1055, 298): PATCH over CHEEK 0.979 to 0.992, with and without the CHEEK's px not skin-like: all under 1.10. Forecast of seconds FELL (1.8 under 2); the others HELD. Record b7501_one_read.reads.json. No start and no further read of a copy stands granted.
+
+## End of turn, 11:44 PM MT Dec 12 (B7501 answered; item 302; mail sent)
+
+- Process count by pgrep: 0. Root free 2154 MB; memory available
+  5112 MB; /dev/shm used 2071 MB. The join's tree 0743e0b4e,
+  status 0 lines.
+- NO start stands granted. No further read of P3's or F3's
+  copy stands granted: B7501 5's read is spent.
+- Misses not in the mail: the mail's last line dropped "no
+  mail promised" to pass the 150-word gate (three drafts ran
+  155, 150 and then 147; only the last was committed); the
+  item's first insert stopped on my own check (a wrapped line)
+  and was made again, nothing half-written; one ratio mended
+  before the insert (X's CHEEK over P3's: 1.068, not 1.069).
+  In item 302 and not in the mail: the CHEEK's px not clipped
+  are second-rank (2.0796); the "marks made again" read is
+  reckoned from the record's rounded numbers; K's clipped
+  count 8 against my 60.
+- After midnight the papers' date is Dec 13: ins.py and my
+  headings write "Dec 12" by hand; mend that before the next
+  insert.
+- I stop until the lead's ruling; no mail promised.

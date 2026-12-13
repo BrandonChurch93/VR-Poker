@@ -1807,3 +1807,5 @@ MISSES FIRST: seconds 1.8, under my low 2: FELL. "235" holds for the base box al
 5: six reads (base, four moves, marks made again): PATCH over CHEEK 0.979 to 0.992, with and without px not skin-like; clipped 0: UNDER 1.10 in each.
 Guard: nothing differs. Nothing MET.
 By pgrep nothing runs. I stop until your ruling.
+
+SENT by 11:44 PM MT Dec 12, high priority, delivered; the words above, 147 by wc -w.
