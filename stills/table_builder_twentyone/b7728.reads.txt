@@ -280,3 +280,30 @@ ROUND 5e, named at 10:30:05 AM MT, not yet made (no start)
       sha256 unchanged.
  5e4. one look at marked2. FORECAST: both names whole, a space
       between them.
+
+ROUND 5e as made, written at 10:30:57 AM MT
+ 5e1. made: lines 20, 55, 57, 68, 72, 73 of b7728cut.py and 3, 12,
+      20, 23 of b7728jpg.py; then both tools read whole (75 and
+      23 lines), which is wider than the sed I named: a line of
+      correction, of my own two tools only.
+ 5e2. made, exit 0. Size chosen 39: FORECAST STOOD (30 to 42).
+      Names 1045 px and 1120 px wide of 1170. Every other line
+      the same as 5b (diff of the two raws without the letters,
+      CELL and marked lines: no difference), so the two plain
+      PNGs have the sha256 of 5b: FORECAST STOOD. marked2 is
+      2352 by 1116: FORECAST STOOD.
+ 5e3. made, exit 0: JPG 5 is 546,890 bytes; the other eight
+      sha256 unchanged (sha256sum before and after, diff: line 5
+      alone): FORECAST STOOD.
+ 5e4. the look at marked2, STATED from my own look: both names
+      whole, a space between them: FORECAST STOOD. The picture
+      under the band I take to be as in 5c.
+ The first marked sheet is kept beside marked2; JPG 5 is of
+ marked2.
+ROUND 5f, named at 10:30:57 AM MT, not yet made (no start)
+ 5f. whether the two sheets of B7720 4 have the same fault in
+     their bands: grep -n 'wide of' of my own raws
+     b7720.cut.t14316.raw.txt and b7720.cut.t14320.raw.txt, the
+     lines so found printed. FORECAST: UNKNOWN, none made.
+     No remake of those two sheets whatever it finds; the finding
+     is said.
