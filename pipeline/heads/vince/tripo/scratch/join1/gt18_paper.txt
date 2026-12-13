@@ -1,0 +1,63 @@
+gt18_paper.txt -- THE PAPER of the lead's B7455 (3), by paper alone, on the print gt18_three.print.txt (7a3c9cb3) of the one read by
+file gt18_three.py (1e330d39; exit 0, 0.88 s of 60 s, the scan 0.3 s of it, peak 92 MB). Written after 10:49 PM MT, Dec 12 (clock
+read 10:49:45 PM). No make, no start. Every number is MEASURED in that print unless marked; margins are my subtraction from 90.
+The film file, 9,989,532 B (spare 10,468 B), is not concerned. Nothing of a look is said. Nothing here is called MET.
+
+A. THE THIN MARGIN: WHICH FACE AND WHICH SIDE
+   THE FACE: Dec 9's close spoken, tick 14 of line C6.07 (13 shapes, jawOpen 0.3843), a face of my own list alone.
+   THE SIDE: the one between triangles 4022 (points 1689, 1776, 1767) and 4023 (points 1689, 1767, 1870); 1776 is the corner moved.
+   With 2.835 mm it reads 89.90, a margin of 0.10 degree, with 1776 at -0.0012 mm across. That is the search's own making: 2.835 is
+   the least amount, in steps of 0.005 mm, and this face sets it.
+   THE SAME SIDE AT THE SAME FACE WITH MORE:  3.000 mm 84.95 (margin 5.05) | 3.500 mm 70.19 (margin 19.81) | 4.000 mm 57.09 (32.91).
+   At every other face read, with 2.835 mm, that side has more room: jawOpen alone at 0.4843 80.70 (margin 9.30); jawOpen alone at
+   0.3843 72.76 (17.24); row 585's shapes 69.72 (20.28); presets' laugh 34.75; the four laughs at 0.36 31.36.
+   A SECOND SIDE AT THE SAME FACE, NOT MOVED BY 1776: between triangles 1609 and 4110 it reads 85.3 at the spoken on the PLACED file
+   and the same at every amount: a margin of 4.7 degrees that no amount on 1776 changes. From 3.000 mm up it is the spoken's greatest
+   side. The same side reads 79.6 at presets' rest and at the page's rest still (margin 10.4), placed. No bar of record reads row A
+   at the spoken or at rest; I say the numbers and no more.
+
+B. DOES (b) SHOW WHERE A SIDE TURNS OVER 90?
+   (b) alone: at 3.000, 3.500 and 4.000 mm row A reads 0 sides over 90 at all 13 faces; it shows no turning.
+   With the scan the lead granted in B7456 (2): at each of the 9 faces that carry jawOpen (7 of the list, 2 of jawOpen alone), at
+   every amount from 2.835 to 6.000 mm by 0.005 mm (634 steps a face), NO side of the band reads over 90. So no turning place is
+   shown inside the reach. Whether one lies past 6.000 mm is NOT READ. At 6.000 mm 1776 is moved 2.160 mm at the laughs, 2.306 mm at
+   the spoken, 3.000 mm at row 585's shapes; the greatest side there is 44.9, 85.3 (the side 1609 - 4110 again) and 40.8.
+   What moves the other way as the amount grows is 1776's place across the side: at 4.000 mm it stands -0.7000 mm at the fold's
+   laugh and -0.7697 at row 585's shapes, against -0.4721 at rest on the placed file. A number, not a word on a look.
+   jawOpen LAID ALONE (c): placed, 1 side over 90 at each weight, the side 4022 - 4023 (143.15 at 0.3843, 145.03 at 0.4843); with
+   each of the four amounts, 0 over 90 at both.
+
+C. THE PINS ROW'S RED, ANSWERED BY NAME
+   WHAT LINE 1018 GUARDS, by its own words (test lines 1014 to 1018): "A mend of one shape may not move another unseen". It tells
+   that the corner mend of d561c55a, a mend of jawOpen, also moved skin behind the lips in four other shapes by up to 11.65 mm on film
+   "and no row said so". The row asks that every shape BUT the ones the mend names moves every point as the pair before moved it.
+   WHOSE ROW: by its own name the lead's, B1855 (4)(a); its branch for a fitted mouth names the lead's B4483 (2)(a) and the mouth's
+   builder's fit; its points file names the lead's B5221 (3). Which builder wrote the line is NOT READABLE from my clone: it is
+   shallow, and the line stands at its edge (4a8d41e8, Dec 9) under the one git name every builder uses.
+   THE PIN: shape_pins.json was last written at 18e624e4 (Dec 9), by its subject "from the placed pair ... the mend names no shape".
+   WHAT THE READ GIVES: today, on the placed rough, the sum is the pin's for 68 of 68 shapes, so the plain branch's list is empty
+   today for rough. With the amount at 1776, jawOpen's sum is neither the pin's nor today's; 9 bytes of the entry differ, all inside
+   1776's twelve. The row would list jawOpen and read red.
+   WHAT THE RED MEANS BY THE FILES: not that jawOpen may not be mended, but that the mend was not NAMED. shape_pins.py's own words
+   (lines 2 and 9): "shape_pins.py <folder with a pair> <the pair's commit> [shape a mend names ...]" and "Run after a pair is named,
+   on that pair, with the names of the shapes the next mend is to change". With jawOpen named in the pin the row would pass over
+   jawOpen and go on guarding the other 67. Writing a pin is not mine to do (B6630 (3)) and is not asked here.
+   NOT GIVEN by the read: the row as vitest runs it; its other lines (points past the pin's, the rest places of
+   shape_pins.points.json); the film tier.
+
+D. IF THE LEAD RULES ON A MAKE, WHAT STANDS BEFORE IT, by these papers
+   1. The amount. 2.835 mm leaves 0.10 degree at one face of my list. The least margin of the side 4022 - 4023 over the 15 faces read
+      is, at each amount, the spoken's: 5.05 at 3.000 mm, 19.81 at 3.500 mm, 32.91 at 4.000 mm. At 3.000 mm that side is still the
+      greatest side at row 585's shapes (61.87) and at jawOpen alone (67.34 and 74.91); only at 4.000 mm is it the greatest at no
+      face read. More amount buys nothing for row A's count at the spoken, where the side 1609 - 4110 stands at 85.3 whatever 1776
+      does. If I am asked for one: 3.000 mm, the least of the amounts read that leaves the side 4022 - 4023 more margin at the
+      spoken (5.05) than the side 1609 - 4110 has there on the placed file (4.7). That choice is my reckoning, not a measurement.
+   2. The pins row: red until the pin names jawOpen. Whose hand writes the pin is the lead's to say.
+   3. Row B: not moved by any move of 1776 alone (gt16). Line 8 stays NOT MET with or without a make.
+   4. UNKNOWN and not read: what the rows of lines 405, 585 and 719 read with 1776 moved (they use row 585's shapes); anything of a
+      still; the page's own blend between faces; faces outside those read; the film tier.
+   5. A make would change up to 12 bytes of one entry of jawOpen in a copy of the rough under /dev/shm, bound 60 s. Whether the file
+      keeps its 3,539,896 B depends on whether the words at its head carry jawOpen's least and greatest: UNKNOWN.
+
+E. NOT CLAIMED: nothing of a look, of A9 (c), of any test row as run. Lines 8 and 9 of the NOT MET list stay as they are. Nothing
+   placed, named, offered or laid.
