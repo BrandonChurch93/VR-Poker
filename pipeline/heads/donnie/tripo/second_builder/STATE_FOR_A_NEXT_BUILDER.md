@@ -6621,3 +6621,25 @@ where the gate stands. A new read tool is pushed and parsed, with its
 rule and forecast, before it runs.
 NOT read: P3's or F3's copy; anything in references/approved; any
 paper of the light's builder's.
+
+## B7626 5 (i): the read tool, its rule and forecast, 4:40 AM MT Dec 13, before it runs
+
+b7626.driver.py (parsed once; it runs b7610.driver.py's own lines 14
+to 41 unchanged). Reads A, T, F, H, N and the fit; writes
+b7626_one_read.reads.json. Zero starts. RULE, before tone, by
+luminance: R = H + N - A is what is left of A when the room's fill and
+the lamp's bounce are taken off; the direct light and the felt light
+both lie inside R. D = (A - T) + (A - F) is his own top and man-fill;
+the direct light is at least D. The gate of lights.ts 1504 with 163
+and 164 is 1 at or under 0.015 and 0 at or over 0.24 of the direct
+light: gate(R) is a floor on it, gate(D) a ceiling. All of it rests
+on my tone's model (not proven) and on plain adding (the knees and
+the brow band do not add plainly).
+Read by file so far: the lamp's colour and the bounce's sky are the
+same, #ffe6c2 (config/look.json); the head's felt light is strength
+0.14 (lights.ts 160) on Donnie; blame names one author on every line.
+FORECAST, a reckoning: PATCH R's mean 0.0135 (from the kept means
+0.1166 + 0.0322 - 0.1353), so the felt light is at most 10 percent of
+the patch's level; over half of the PATCH px read R at or under 0.015
+(gate open); of the CHEEK's 466 clipped px over 400 read D at or over
+0.24 (gate shut). Each line is said HELD or FELL by name.
