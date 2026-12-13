@@ -5298,3 +5298,7 @@ F2 each set within 10 percent of the head's own picture's
 (2.5629, 2.6289, 3.0442, 3.2487). F3 hair-painted share on the
 PATCH under 0.05. It falls if PATCH over CHEEK is over 1.10.
 Seconds: low 8, high 40, bound 60. No start, no make.
+
+## B7457 answered: the one read, no start, 10:54 PM MT Dec 12 (B7457; item 298)
+
+See item 298 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md. A read by file; F3's copy not opened; no start made; nothing MET.

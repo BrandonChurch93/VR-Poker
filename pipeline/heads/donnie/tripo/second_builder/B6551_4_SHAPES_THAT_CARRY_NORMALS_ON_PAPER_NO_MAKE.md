@@ -17398,3 +17398,53 @@ Records: b7440_one_read.reads.json, b7440_c_finer.reads.json.
 No head file, source or config line changed. No start.
 Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7457: the colour picture of his Tripo file as it came, at the patch and the cheek; F3, written 10:54 PM MT Dec 12: item 298
+MY MISSES FIRST. (1) The read ran 3.4 s, under my low of 8.
+(2) His file as it came and his file laid in the head's frame
+do NOT hold the same UV or triangles (the framed one is a cut:
+1,575,595 of 2,547,792 points). The numbers stand on the
+SAME PICTURE (both hold it byte for byte: 2501bd29, 4,096
+square) and on the framed file's places and UV, which I did
+not test against the came file's. (3) Not in my mail of
+10:37 PM: three listings ran long, not two; and the paper of
+B7440 was mended in two places at e15785b32. (4) F3 at the
+patch: NOT PLACED, no number (below).
+GUARD: nothing in B7457 differs from my paper. One word: "no
+light casts a shadow" in B7457 1 is the START I named by
+paper, no finding.
+THE ONE READ (rule, forecast and tool at 4833b7f4c before it;
+one process, exit 0, 3.4 s; the came file's sum is as
+SOURCE.sha256 has it, dbde8338). Texel red over green on the
+colour picture of his Tripo file AS IT CAME, by item 296's
+measure, beside the head's own picture's (item 296):
+PATCH (2,011 px)       2.5653   own 2.5629
+CHEEK (1,527 px)       2.6370   own 2.6289
+BLUSH (1,527 px)       3.0656   own 3.0442
+front cheek (897 px)   3.2500   own 3.2487
+PATCH over CHEEK: 0.9728 in his file (0.975 in the head's
+own). Level, PATCH over CHEEK: 0.9527. A px lies 0.27 mm
+(middle; 0.44 at the 90th) from his nearest triangle's
+middle. Hair-painted share on the PATCH 0.031. His file
+carries no point colours. FORECASTS: F1, F2, F3 all HELD.
+READING, no finding: the patch is NOT in his file as it came;
+the head's own picture carries his colour within 0.7 percent
+at all four sets. So the patch comes after the picture: of
+how the head is lit and graded as drawn.
+THE COPY OF F3: NOT OPENED. (i) At the place that answers to
+the CHEEK set: ALREADY READ, item 294 (a): the front cheek's
+box 640..780 by 390..500, H 2.1529. (ii) At the patch: NOT
+PLACED. The patch faces sideways (normal's z 0.173) at head x
+0.086 to 0.104 m; my two rules on paper place that strip on
+F3 about 60 px apart (columns 782 to 839 by the cheek box's
+outer edge; about 720 to 777 by the hand-read width of the
+approved face), and the strip is 25 to 56 px wide. The error
+is as large as the place: no number. (iii) What does answer
+in an approved picture is P3's side box, ALREADY READ, item
+294 (b): H 1.7399, that is 0.808 of F3's front cheek; as
+drawn the side stands 1.301 over the front cheek.
+Limits: the px's places are a MODEL (the fit of B7328);
+nearest place, not a ray. Record: b7457_one_read.reads.json.
+No head file, source or config line changed. No start.
+Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

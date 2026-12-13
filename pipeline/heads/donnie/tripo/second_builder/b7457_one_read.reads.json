@@ -1,0 +1,170 @@
+{
+ "what": "B7457 3: texel red over green on the colour picture of his Tripo file as it came, at the sets of item 296; by file; the copy of F3 NOT opened",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527,
+  "BLUSH": 1527,
+  "frontCheek897": 897
+ },
+ "setsAsItem296": true,
+ "cameFile": {
+  "sha256_8": "dbde8338",
+  "asSOURCE.sha256": true,
+  "meshes": 1,
+  "primitivesWithUvAndMaterial": 1,
+  "used": [
+   0,
+   0
+  ],
+  "points": 2547792,
+  "triangles": 4995584,
+  "hasPointColour": false,
+  "pictureBytesSha8": "2501bd29",
+  "pictureBytes": 2070587,
+  "baseColorFactor": null
+ },
+ "inFrame": {
+  "meshes": 1,
+  "primitivesWithUvAndMaterial": 1,
+  "used": [
+   0,
+   0
+  ],
+  "points": 1575595,
+  "triangles": 3088604,
+  "hasPointColour": false,
+  "pictureBytesSha8": "2501bd29",
+  "pictureBytes": 2070587,
+  "baseColorFactor": null,
+  "sha256_8": "0e612e02"
+ },
+ "same": {
+  "uv": false,
+  "triangles": false,
+  "picturePx": true,
+  "pictureSize": [
+   4096,
+   4096
+  ]
+ },
+ "numbers": {
+  "PATCH": {
+   "px": 2011,
+   "texelMeans": [
+    210.9,
+    137.3,
+    131.5
+   ],
+   "linear": [
+    0.6669,
+    0.26,
+    0.2349
+   ],
+   "texelH": 2.5653,
+   "texelLevel": 0.3447,
+   "texelBlueOverGreen": 0.9036,
+   "mmToHisNearestMiddle": {
+    "median": 0.268,
+    "p90": 0.443,
+    "max": 3.594
+   },
+   "shareHairPainted_lumUnder60": 0.0308,
+   "shareSkinPainted": 0.9493,
+   "differentTrianglesOfHis": 2009
+  },
+  "CHEEK": {
+   "px": 1527,
+   "texelMeans": [
+    219.1,
+    141.4,
+    134.1
+   ],
+   "linear": [
+    0.7119,
+    0.27,
+    0.24
+   ],
+   "texelH": 2.637,
+   "texelLevel": 0.3618,
+   "texelBlueOverGreen": 0.8891,
+   "mmToHisNearestMiddle": {
+    "median": 0.242,
+    "p90": 0.399,
+    "max": 13.456
+   },
+   "shareHairPainted_lumUnder60": 0.0039,
+   "shareSkinPainted": 0.9915,
+   "differentTrianglesOfHis": 1527
+  },
+  "BLUSH": {
+   "px": 1527,
+   "texelMeans": [
+    200.1,
+    119.8,
+    117.2
+   ],
+   "linear": [
+    0.6198,
+    0.2022,
+    0.19
+   ],
+   "texelH": 3.0656,
+   "texelLevel": 0.2901,
+   "texelBlueOverGreen": 0.9398,
+   "mmToHisNearestMiddle": {
+    "median": 0.258,
+    "p90": 0.483,
+    "max": 34.772
+   },
+   "shareHairPainted_lumUnder60": 0.1251,
+   "shareSkinPainted": 0.8631,
+   "differentTrianglesOfHis": 1526
+  },
+  "frontCheek897": {
+   "px": 897,
+   "texelMeans": [
+    219.7,
+    128.8,
+    125.5
+   ],
+   "linear": [
+    0.7134,
+    0.2195,
+    0.2071
+   ],
+   "texelH": 3.25,
+   "texelLevel": 0.3236,
+   "texelBlueOverGreen": 0.9434,
+   "mmToHisNearestMiddle": {
+    "median": 0.225,
+    "p90": 0.371,
+    "max": 1.085
+   },
+   "shareHairPainted_lumUnder60": 0.0,
+   "shareSkinPainted": 1.0,
+   "differentTrianglesOfHis": 897
+  },
+  "PATCH_over_CHEEK": {
+   "texelH": 0.9728,
+   "texelLevel": 0.9527
+  },
+  "overTheHeadsOwnPictureOfItem296": {
+   "PATCH": 1.0009,
+   "CHEEK": 1.0031,
+   "BLUSH": 1.007,
+   "frontCheek897": 1.0004
+  },
+  "forecast": {
+   "F1_patchOverCheek_0.90_to_1.10": true,
+   "F2_each_within_10_percent_of_the_heads_own": {
+    "PATCH": true,
+    "CHEEK": true,
+    "BLUSH": true,
+    "frontCheek897": true
+   },
+   "F3_hairPaintedShareOnPatch_under_0.05": true
+  }
+ },
+ "hisTrianglesNearTheSets": 156062,
+ "seconds": 3.4
+}
