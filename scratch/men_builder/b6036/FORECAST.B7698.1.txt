@@ -1,0 +1,6 @@
+FORECAST.B7698.1, the men's builder, 9:08 AM MT, Dec 13. Pushed before any of these. Reading and writing my own working files only; no start yet.
+Order: B7698 4 and 5. Guard said now: none found yet between B7698 and my paper.
+K1. My own words file out/work/men/b6036/zz_men.b7691.test.ts.txt: sed -n '640,700p' and '818,905p' (the blocks mix84 and mix91 and what they call), rg -n 'const read =|const like =|const seated|PV|PD|recs|keep62|stepPose|poseOf|mixTo' (each line holding a word), to write one new block mix94 after the call line of mix91. python3 once makes zz_men.b7694.test.ts.txt beside it; npx esbuild --loader=ts from stdin parses it (a parse, not a start).
+K2. My kept stills of the top up, reading only: ls and find of names under out/work/men and /dev/shm/men_builder-b6106 holding png, jpg or still (names, sizes, dates); rg -n 'still' over my own papers PAPER.B755*.md, PAPER.B756*.md, PAPER.B758*.md under out/work/men/b6036 (which still is which count). The stills I then open are named in a later pushed line.
+Forecast: K1 150 lines read, 12 to 40 rg lines; K2 2 to 12 stills of the top up found, each named with its tick in a paper of mine; or none found, said NOT FOUND.
+Cost: 0 starts; under 20 s; the new words file about 100 kB. Processes: sed, rg, ls, find, python3, esbuild (parse), git plumbing, date.
