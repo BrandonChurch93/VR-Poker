@@ -1,0 +1,143 @@
+B7354 (5) AND (7): FORECAST BY FILE. THE TOP IS OVER 480 s, SO
+NOTHING IS STARTED
+The table's second builder, 7:16 PM MT, Dec 12, 2026 (clock read).
+By file and by my own prints of Dec 9; nothing has run. Dec 9's
+numbers are MEASURED by me then, NOT CAST by the first table.
+What is forecast is marked FORECAST. Headset: UNKNOWN against
+every number. Nothing is called MET; no test of record changes;
+nothing named, offered or laid.
+
+A MISS FIRST, in my mails of 6:54 PM and 7:08 PM
+ m3. I wrote "the pots that go alone are 1 | 9 ... the other
+     11 | 14 go by a hand", and gave 11 | 14 pots, 166 | 226
+     pieces, 47 | 58 late, 14 | 16 on a tick as "the pots that
+     go by a hand". That is wrong. My Dec 9 probe classes a pot
+     by the world's stamp mvAlone ("written to go alone"), and
+     its other class holds Donnie's and Vince's own pots too,
+     which by the bars' own words go by no hand. By seat, from
+     the same print (b5487.2.potcast.print.txt and
+     b5487.2.potcast.trial.34cd2458.s2.sum.txt, summed now by
+     an inline python3, on the trial 34cd2458, seeds 2 | 1987):
+      Sal's, written to go alone      1 | 9 pots,  34 | 162
+       pieces: late or early 0 | 0, most on one drawn tick 2 | 2
+      Donnie's and Vince's own        7 | 10 pots, 115 | 166
+       pieces: late or early 0 | 0, most on one drawn tick 1 | 1
+      Sal's, pulled in by his hand    4 | 4 pots,  51 | 60
+       pieces: late or early 47 | 58, most on a tick 14 | 16
+     So the pots that go by a hand are 4 | 4, of 51 | 60
+     pieces, and every late or early piece is in them. The
+     mend's own rows (b5513 cmp, bar 7) lie in 6 | 16 pushes.
+ GUARD: B7354 says "counts" where my papers say "ticks"; the
+ same thing. B7354 "the lead's 1,640 MB on root": my paper has
+ 1,640 MB on memory's available column, 2,000 MB on /.
+
+(5) THE DEC 9 READING WITH THE MEN BUILT: WHAT IT IS
+ Two untracked probes, unchanged, one process a tree a seed,
+ the whole night stepped, the three men built rough:
+  zz_potbars (sha256 4c47a23b...cafa): bars 4 second half, 5,
+   6, 7, 9; line and trial compared after by potbars_cmp.py.
+  zz_potcast (sha256 e324b850...7a4b): bars 1 to 3 and bar 4's
+   first half on each push, and every pot by its class.
+ On 07307998 and on 1679c4e3, seeds 2 and 1987: 8 processes.
+ BY FILE, will they run on today's top: every path they bring
+ in is there on 07307998 and every name they take is exported
+ (git cat-file -e; git show | rg). Four of the files differ
+ from the trial's tree: src/core/world.ts, src/capture/
+ worldtake.ts, the donnie and vince built/man.ts. The calls
+ they make are the calls today's probe zz_tipmen makes, which
+ ran on 0743e0b4 today. Whether they run: FORECAST yes.
+
+ SECONDS (Dec 9, vitest's Duration; today's FORECAST is Dec 9
+ times 1.0 to 1.25: the pot test took 32.19 s then, 35 and 36
+ s today)
+                         Dec 9 (trial, line)   today, a tree
+  potbars, seed 2        242.00, 243.40        240 to 300
+  potbars, seed 1987     444.04, 431.88        430 to 550
+  potcast, seed 2        225.36 (trial alone)  220 to 280
+  potcast, seed 1987     388.30 (trial alone)  380 to 480
+  the compare (python3)  seconds               under 20
+ THE WHOLE READING, both trees: 2,540 to 3,220 s (42 to 54
+ minutes). THE TOP, 3,220 s, IS OVER 480 s: by B7354 (6)
+ NOTHING IS STARTED.
+ ROOT: 17.2 MB of rows written on Dec 9 by 6 processes;
+ FORECAST 25 to 40 MB less on / for the 8. Floor 2,000 MB; now
+ 8,699 MB.
+ MEMORY: Dec 9 read no least. Today's probes with the men
+ built read a least of 6,238 to 6,649 MB on the available
+ column. FORECAST least 5,000 MB or more. Floor 1,640 MB; now
+ 7,170 MB.
+
+ WHAT I EXPECT OF EACH BAR (FORECAST; "L = T" is line and
+ trial alike), seeds 2 | 1987
+  First: is today's night with the men built the night of Dec
+  9? UNKNOWN by file. world.ts, worldtake.ts and two of the
+  men's files differ. Every count below leans on it.
+  4, first half, the two pushes: 48.65 against 48.65 mm; 48.39
+     against 48.09 mm, over by 0.30 again, if the night is the
+     same. The line's side would be read, no longer STATED.
+  4, second half (my road): drawn steps over 50 mm L = T, the
+     same steps; the count itself (Dec 9: 1,198 | 2,278, over
+     60 mm 0 | 25) may differ, 768 of the 1,198 were cards and
+     cards.ts, draw.ts, things.ts and queries.ts have changed.
+  5: ways off and back 103 | 265, never back 0 | 1 (the 0.001
+     mm of my printing), L = T.
+  6: both sha256 L = T. The hashes need not be Dec 9's.
+  7: rows that differ all of a pot going by no hand, anything
+     else 0 (Dec 9: 3,012 | 7,993 rows in 6 | 16 pushes).
+  9: printed; mean 1.0 to 1.4 ms a tick over the night on
+     both. Which is the larger: no forecast.
+  The pots by a hand (Sal's 4 | 4, 51 | 60 pieces): L = T, 47
+     | 58 late or early, 14 | 16 on a tick: the mend does not
+     touch them.
+  Donnie's and Vince's own (7 | 10): on the trial 0 late; on
+     the line UNKNOWN: Dec 9 read them on the trial alone.
+ A FALL I WOULD SAY AT ONCE: a probe that does not run; a
+ sha256 of bar 6 that differs L against T; a row of bar 7 that
+ is not a pot's.
+
+ WHAT WOULD FIT UNDER 480 s (named for the lead; not started)
+  a. potcast, seed 2, on 1679c4e3 alone: 220 to 280 s. Gives,
+     for the mend on today's top with the men built: every pot
+     of the night by seat and class (the pots by a hand among
+     them), bars 1 to 3 and bar 4's first half on the seed 2
+     push, and whether the night is Dec 9's. Not the line.
+  b. potcast, seed 2, both trees: 440 to 560 s: the top is
+     over 480.
+  c. potbars, seed 2, both trees (bars 4b, 5, 6, 7, 9 on one
+     night): 480 to 600 s: over.
+  My default if asked: a first, alone.
+
+(7) A STRIP FOR THE EYE: FORECAST, BY FILE, NO START
+ WHICH POT: night.first, seed 2, Sal's pot written to go
+ alone, to You: 34 pieces, stamped on tick 15,662 (mvFirst
+ 15,661). The only such pot of seed 2, and the bars' own seed
+ 2 push. It comes toward the seat.
+ WHICH TICKS, by my Dec 9 files (trial 34cd2458, line
+ aef3b018): the world sends the pieces off on 15,663 to 15,762,
+ one each 3 ticks. On the trial they are drawn off on 15,666 to
+ 15,762, at most 2 on a tick. On the line 33 of the 34 are
+ drawn off on one tick, 15,666 or 15,667 (my count of now reads
+ rows written at a change and may be one tick late); the last
+ drawn change is at 15,788 on both.
+ On today's top the ticks are UNKNOWN until read (a, above,
+ reads them in its first lines). A strip is not started before.
+ THE TOOLS, as for the 14 of this morning: zz_donnietake
+ (seed 2, a list of ticks, the seat's eye turned to the felt's
+ middle), then still-strip-donnie.mjs, seat, rough, the men
+ built; the line above, 1679c4e3 below; cuts at drawn size, no
+ whole picture pushed, no label drawn in.
+ TWO STRIPS OF 14, each two pages:
+  S1. each tick, 15,662 to 15,675: the tick the line's heap
+      leaves whole, beside the mend's first three or four
+      pieces.
+  S2. each 8th tick, 15,662 to 15,766: the whole leaving.
+ COST of one strip, FORECAST by my line of today (12.9 s +
+ 12.46 s a picture; takes 7 to 16 s a tree): a tree 195 to 215
+ s; both trees 390 to 430 s in 4 processes, one at a time.
+ On /: 165 to 180 MB less while the whole pictures stand;
+ they can be removed once the cuts are made. Memory: least
+ 5,300 MB or more on the available column.
+ The whole leaving at each tick (101 pictures a tree): about
+ 1,270 s a tree by the same line, 1.2 to 1.3 GB on /; over 14
+ a page nothing is measured. Not proposed.
+ My default if asked: S1 and S2 after a, one runner each.
