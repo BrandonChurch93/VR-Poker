@@ -1,0 +1,519 @@
+commit 796aa9b7652f2cbfdad916f7e531ca1cb981db65 changes 0 (); / free 1905 MB; START 6:45:08 AM; available 7363 MB
+COMMAND timeout 2400 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/men.moneyhand.test.ts tests/men.reach.test.ts tests/table.twonights.test.ts tests/table.touchlate.test.ts tests/scene.sal.handsteps.test.ts tests/table.touchtick.test.ts tests/table.handsteps.test.ts tests/scene.sal.money-top-landing.test.ts tests/table.cards.test.ts tests/table.potfree.test.ts tests/table.dynamics.test.ts tests/table.answertaken.test.ts tests/men.reach-aftertopup.test.ts tests/table.topuphold.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/men.moneyhand.test.ts > the reader reads nothing of its own making > unlaid, rough, seed 2: no push of the night cuts a sip, and no stack is drawn away before the hand is at it
+MEASURED Vince, rough, seed 2, list read, night over at tick 71492, UNLAID: 27 pushes, the start before them: "idle" 27; 38 stacks with the hand's steps; away before the hand 0 stacks, 0 ticks
+MEASURED Donnie, rough, seed 2, list read, night over at tick 71492, UNLAID: 40 pushes, the start before them: "idle" 39, "top up" 1; 58 stacks with the hand's steps; away before the hand 0 stacks, 0 ticks
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip with the glass in the hand: the drawn stack never leaves before the hand is at it (B2772 (2), B2815; the cuts laid by hand) > rough, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand
+MEASURED Vince, rough, list read, CUTS LAID BY HAND (seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814): 130 pushes laid over a sip at 52 places in turn, 196 stacks with the hand's steps in them.
+  away before the hand (drawn elsewhere than where it lay, no pad yet within 30 mm): 0 stacks, 0 ticks, 0 drawn steps stack by stack (the most for one stack 0); the largest gap 0.0 mm; the nearest pad at the touch at the most 365.9 mm off.
+  printed, no bar (for B2815 (c)): a stack is last drawn moving at the most 188 ticks after his action began; after the engine's own path of it is done in 196 stacks, at the most 152 ticks after.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip with the glass in the hand: the drawn stack never leaves before the hand is at it (B2772 (2), B2815; the cuts laid by hand) > rough, Donnie: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand
+MEASURED Donnie, rough, list read, CUTS LAID BY HAND (seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814): 176 pushes laid over a sip at 68 places in turn, 253 stacks with the hand's steps in them.
+  away before the hand (drawn elsewhere than where it lay, no pad yet within 30 mm): 0 stacks, 0 ticks, 0 drawn steps stack by stack (the most for one stack 0); the largest gap 0.0 mm; the nearest pad at the touch at the most 323.3 mm off.
+  printed, no bar (for B2815 (c)): a stack is last drawn moving at the most 125 ticks after his action began; after the engine's own path of it is done in 253 stacks, at the most 96 ticks after.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip with the glass in the hand: the drawn stack never leaves before the hand is at it (B2772 (2), B2815; the cuts laid by hand) > film, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand
+MEASURED Vince, film, list read, CUTS LAID BY HAND (seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814): 130 pushes laid over a sip at 52 places in turn, 196 stacks with the hand's steps in them.
+  away before the hand (drawn elsewhere than where it lay, no pad yet within 30 mm): 0 stacks, 0 ticks, 0 drawn steps stack by stack (the most for one stack 0); the largest gap 0.0 mm; the nearest pad at the touch at the most 366.4 mm off.
+  printed, no bar (for B2815 (c)): a stack is last drawn moving at the most 188 ticks after his action began; after the engine's own path of it is done in 196 stacks, at the most 152 ticks after.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip with the glass in the hand: the drawn stack never leaves before the hand is at it (B2772 (2), B2815; the cuts laid by hand) > film, Donnie: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand
+MEASURED Donnie, film, list read, CUTS LAID BY HAND (seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814): 176 pushes laid over a sip at 68 places in turn, 253 stacks with the hand's steps in them.
+  away before the hand (drawn elsewhere than where it lay, no pad yet within 30 mm): 0 stacks, 0 ticks, 0 drawn steps stack by stack (the most for one stack 0); the largest gap 0.0 mm; the nearest pad at the touch at the most 323.3 mm off.
+  printed, no bar (for B2815 (c)): a stack is last drawn moving at the most 125 ticks after his action began; after the engine's own path of it is done in 253 stacks, at the most 96 ticks after.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Vince: the engine's ticks are the same laid and as they are; a stack arrives on the clock's tick while the slide left is at least half its own length
+MEASURED Vince, rough, list read, three nights laid against the same three as they are: 196 stacks of the laid pushes; the engine's own path done on another tick in 0, not in the night as it is 0. The hand 48 to 88 ticks late; the slide's own length 8 to 19 ticks; the slide left -80 to -33 ticks; the stack arrives 45 to 86 ticks after the clock's tick (as late as the hand in 0 of 196). Stacks with the slide left at least half its own length: 0, of them not on the clock's tick 0; stacks arriving later than the hand is late: 0. PRINTED, NO BAR HERE (the slide after a late let go is the table's reader's, its whole own length yet): half the slide's own length less the slide left is 41 to 84 ticks; stacks arriving later than that: 194 of 196
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Vince: no stack arrives later than the hand is late, but by 12 ticks less its slide's own length at the most where its move was cut on the clock before the late let go (the lead's B2978 (4)); every stack's lateness printed
+MEASURED Vince, rough, list read, three nights laid: of 196 stacks, arriving later than the hand is late 0, by 2 ticks or more 0; USING THE ALLOWANCE of B2978 (4) (12 ticks less the slide's own length, the move cut on the clock before the late let go) 0 stacks, the most 0 ticks; later than the allowance 0. Stacks by the ticks the arrival is later than the hand is late (under 0: sooner): -21: 1, -18: 1, -4: 34, -3: 103, -2: 57.
+  EVERY STACK, seed, stack, the hand's ticks late / the arrival's ticks late: 2 Vince.14 48/45; 2 Vince.12 76/58; 2 Vince.13 88/86; 2 Vince.10 64/61; 2 Vince.8 56/53; 2 Vince.11 56/53; 2 Vince.4 84/80; 2 Vince.6 84/80; 2 Vince.7 84/81; 2 Vince.9 84/82; 2 Vince.5 84/82; 2 Vince.2 56/53; 2 Vince.3 64/62; 2 Vince.0 88/85; 2 Vince.15 76/73; 2 Vince.16 76/74; 2 Vince.17 76/73; 2 Vince.18 76/74; 2 Donnie.5 48/46; 2 You.11 72/68; 2 Sal.11 72/69; 2 You.14 88/85; 2 Vince.3 68/65; 2 Vince.5 68/65; 2 Vince.2 52/49; 2 Donnie.13 80/77; 2 Sal.11 88/85; 2 Donnie.1 60/56; 2 Sal.12 60/58; 2 Donnie.5 60/58; 2 You.14 88/85; 2 Sal.9 80/78; 2 Vince.5 52/49; 2 Sal.14 52/48; 2 Sal.13 68/65; 2 Donnie.18 88/85; 2 Donnie.19 72/70; 2 Sal.9 48/45; 1987 Vince.14 48/45; 1987 Vince.12 76/72; 1987 Vince.13 88/86; 1987 Vince.10 64/61; 1987 Vince.11 56/54; 1987 Vince.8 84/81; 1987 Vince.9 84/81; 1987 Vince.4 84/81; 1987 Vince.5 84/80; 1987 Vince.6 84/81; 1987 Vince.7 84/81; 1987 Vince.2 56/52; 1987 Vince.3 56/53; 1987 Donnie.11 64/61; 1987 Vince.14 88/85; 1987 You.10 76/72; 1987 Vince.10 48/45; 1987 Vince.11 48/45; 1987 Donnie.13 72/70; 1987 Donnie.14 88/85; 1987 You.9 68/64; 1987 You.13 68/66; 1987 Sal.14 52/50; 1987 Vince.13 80/77; 1987 You.7 88/84; 1987 You.8 88/86; 1987 Vince.9 60/57; 1987 Donnie.8 60/58; 1987 You.5 60/57; 1987 You.6 60/57; 1987 You.12 60/56; 1987 Vince.6 60/57; 1987 Vince.7 60/57; 1987 Vince.4 88/85; 1987 You.3 80/77; 1987 You.4 52/50; 1987 Donnie.9 68/65; 1987 Vince.5 88/86; 1987 Donnie.6 72/70; 1987 You.14 48/45; 1987 You.2 76/73; 1987 Vince.8 76/73; 1987 Donnie.7 88/84; 1987 You.11 88/86; 1987 Vince.0 88/84; 1987 Vince.1 88/86; 1987 Vince.2 88/84; 1987 Vince.3 88/86; 1987 Vince.15 64/62; 1987 Vince.18 56/53; 1987 Vince.19 56/53; 1987 Vince.16 84/81; 1987 Vince.17 84/81; 1987 Vince.39 56/54; 1987 Vince.37 64/61; 1987 Vince.35 88/86; 1987 Vince.38 88/84; 1987 Vince.36 76/73; 1987 Vince.33 48/46; 1987 Vince.31 72/70; 1987 Vince.34 72/68; 1987 Vince.32 88/85; 1987 Vince.29 68/66; 1987 Vince.30 68/65; 1987 Vince.25 52/50; 1987 Vince.26 52/48; 1987 Vince.27 52/50; 1987 Vince.28 52/48; 1987 Vince.23 80/78; 1987 Vince.24 80/76; 1987 Vince.21 88/86; 1987 Vince.59 60/57; 1987 Vince.57 88/85; 1987 Vince.58 80/78; 1987 Vince.55 52/49; 1987 Vince.56 52/49; 1987 Vince.53 68/65; 1987 Vince.54 68/65; 1987 Vince.51 88/85; 1987 Vince.52 72/70; 1987 Vince.49 48/45; 1987 Vince.50 76/74; 3 Vince.14 48/45; 3 Vince.12 76/72; 3 Vince.10 88/84; 3 Vince.13 88/86; 3 Vince.11 64/62; 3 Vince.8 56/52; 3 Vince.6 84/80; 3 Vince.9 84/82; 3 Vince.7 84/82; 3 Vince.4 56/53; 3 Vince.2 64/61; 3 Vince.5 64/61; 3 Vince.3 88/86; 3 Vince.0 76/73; 3 Vince.1 76/73; 3 Vince.15 48/46; 3 Vince.18 72/69; 3 Vince.19 88/85; 3 Vince.16 68/65; 3 Vince.17 68/65; 3 Vince.39 80/78; 3 Vince.37 88/86; 3 Vince.38 88/84; 3 Vince.35 60/58; 3 Vince.36 60/57; 3 Vince.33 88/67; 3 Vince.29 80/78; 3 Vince.31 80/78; 3 Vince.32 80/76; 3 Vince.34 80/76; 3 Vince.30 52/49; 3 Vince.27 68/65; 3 Vince.28 88/85; 3 Vince.23 72/69; 3 Vince.24 72/69; 3 Vince.25 72/69; 3 Vince.26 72/69; 3 Vince.35 48/45; 3 You.2 76/73; 3 You.10 88/85; 3 Vince.20 88/85; 3 You.8 64/60; 3 Vince.30 64/62; 3 Vince.28 56/53; 3 You.9 84/82; 3 Vince.27 84/81; 3 You.4 56/53; 3 Vince.24 56/52; 3 You.6 64/62; 3 Vince.11 64/60; 3 Donnie.14 88/85; 3 Vince.28 76/73; 3 Vince.36 48/45; 3 You.0 72/70; 3 Vince.4 72/69; 3 You.14 88/84; 3 Sal.7 88/86; 3 Sal.8 88/85; 3 Vince.24 88/84; 3 Vince.12 68/65; 3 Vince.14 52/49; 3 Vince.36 52/48; 3 You.16 52/49; 3 You.12 80/76; 3 Vince.4 80/77; 3 You.11 88/86; 3 You.0 60/57; 3 Vince.3 60/58; 3 You.7 60/57; 3 Vince.10 60/57; 3 Vince.13 60/57; 3 Vince.33 60/57; 3 Donnie.12 88/85; 3 You.14 88/85; 3 Vince.38 80/78; 3 Sal.7 52/50
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Vince: no step of his right wrist is over 60 mm on the sip's steps home and the push's own clip
+MEASURED Vince, rough, list read, hand_R, the pushes of three nights laid over a sip (127 with a stack on their own move, 3 without, not read), steps first drawn: on the sip's steps home 2247, over 60 mm 0, the largest 54.7 mm (seed 3 tick 3584, vince.action.sip.1 step 1, his push since 3540 over vince.action.sip.1 cut after step 13: 54.7 mm); on the push's own clip 2131, over 60 mm 0, the largest 57.1 mm (seed 1987 tick 28684, vince.action.push-a-bet.3 step 21, his push since 28532 over vince.action.sip.2 cut after step 33: 57.1 mm, the same step as it is 57.1 mm). The nights as they are: the largest step in a push 57.8 mm.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Vince: his right wrist's step on a step of the push's own clip, where over 60 mm, is no more than 30.0 mm over the same step of the same push as it is
+MEASURED Vince, rough, list read, hand_R, the push's own clip in the pushes laid over a sip: 2131 steps; over 60 mm 0; more than 30.0 mm over the same step as it is: 0
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Vince: while a later start's slice is on over the push's late clip, no step of his right wrist is over 60 mm
+MEASURED Vince, rough, list read, hand_R, drawn while a later start's slice is on over the late clip of a push laid over a sip: 103 steps first drawn, over 60 mm 0, the largest 57.1 mm (seed 1987 tick 102452, vince.action.push-a-bet.3 step 20, his push since 102320 over vince.action.sip.1 cut after step 37: 57.1 mm).
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Donnie: the engine's ticks are the same laid and as they are; a stack arrives on the clock's tick while the slide left is at least half its own length
+MEASURED Donnie, rough, list read, three nights laid against the same three as they are: 253 stacks of the laid pushes; the engine's own path done on another tick in 0, not in the night as it is 0. The hand 24 to 60 ticks late; the slide's own length 10 to 18 ticks; the slide left -50 to -8 ticks; the stack arrives 20 to 58 ticks after the clock's tick (as late as the hand in 0 of 253). Stacks with the slide left at least half its own length: 0, of them not on the clock's tick 0; stacks arriving later than the hand is late: 0. PRINTED, NO BAR HERE (the slide after a late let go is the table's reader's, its whole own length yet): half the slide's own length less the slide left is 16 to 55 ticks; stacks arriving later than that: 247 of 253
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Donnie: no stack arrives later than the hand is late, but by 12 ticks less its slide's own length at the most where its move was cut on the clock before the late let go (the lead's B2978 (4)); every stack's lateness printed
+MEASURED Donnie, rough, list read, three nights laid: of 253 stacks, arriving later than the hand is late 0, by 2 ticks or more 0; USING THE ALLOWANCE of B2978 (4) (12 ticks less the slide's own length, the move cut on the clock before the late let go) 0 stacks, the most 0 ticks; later than the allowance 0. Stacks by the ticks the arrival is later than the hand is late (under 0: sooner): -15: 2, -14: 2, -10: 1, -7: 1, -6: 1, -4: 72, -3: 157, -2: 17.
+  EVERY STACK, seed, stack, the hand's ticks late / the arrival's ticks late: 2 Donnie.14 28/25; 2 Donnie.12 56/53; 2 Donnie.10 56/53; 2 Donnie.13 56/53; 2 Donnie.8 28/24; 2 Donnie.11 28/25; 2 Donnie.4 48/44; 2 Donnie.6 48/44; 2 Donnie.7 48/45; 2 Donnie.9 48/46; 2 Donnie.5 56/53; 2 Donnie.2 28/25; 2 Donnie.3 48/45; 2 Donnie.0 60/57; 2 Donnie.1 60/56; 2 Donnie.5 44/41; 2 Vince.13 36/33; 2 Sal.11 60/57; 2 Vince.5 48/45; 2 Donnie.2 28/25; 2 Sal.8 28/24; 2 Donnie.3 56/52; 2 Donnie.12 56/54; 2 Donnie.13 48/45; 2 Donnie.1 28/24; 2 Sal.9 28/25; 2 Sal.14 56/53; 2 Donnie.0 60/53; 2 You.12 36/32; 2 Donnie.15 44/41; 2 Donnie.18 60/57; 2 Donnie.19 40/37; 2 Donnie.16 36/33; 2 Donnie.17 36/33; 2 Donnie.19 40/37; 2 Donnie.0 36/33; 2 Vince.8 60/57; 2 Donnie.18 60/57; 2 You.10 56/53; 2 Donnie.9 28/24; 2 Donnie.17 52/49; 2 Donnie.5 60/57; 2 Donnie.16 60/56; 2 Donnie.8 32/28; 2 Vince.14 32/30; 2 Vince.4 44/41; 2 Vince.9 56/53; 2 Donnie.20 56/53; 2 Donnie.21 32/29; 2 Donnie.38 32/28; 2 Vince.4 44/41; 2 Donnie.18 60/57; 2 Vince.6 48/45; 2 Sal.5 48/44; 2 You.4 32/29; 2 Vince.7 32/30; 2 Vince.9 32/28; 2 Donnie.20 32/28; 1987 Donnie.14 28/25; 1987 Donnie.12 56/53; 1987 Donnie.10 56/52; 1987 Donnie.13 56/53; 1987 Donnie.11 28/25; 1987 Donnie.8 48/45; 1987 Donnie.6 56/53; 1987 Donnie.9 56/52; 1987 Donnie.11 28/25; 1987 Donnie.14 48/45; 1987 You.13 48/45; 1987 Vince.13 48/44; 1987 Donnie.8 60/58; 1987 You.12 60/56; 1987 Donnie.6 44/41; 1987 Donnie.7 44/41; 1987 Donnie.9 44/40; 1987 You.14 44/40; 1987 Vince.12 36/33; 1987 Donnie.4 60/57; 1987 Donnie.5 48/45; 1987 Donnie.2 28/25; 1987 Donnie.0 56/53; 1987 Donnie.3 56/52; 1987 Donnie.1 48/45; 1987 Donnie.15 28/24; 1987 Donnie.1 56/53; 1987 Vince.12 60/56; 1987 Vince.14 60/57; 1987 Donnie.15 60/56; 1987 Sal.14 36/34; 1987 Donnie.18 36/32; 1987 Donnie.39 60/57; 1987 Donnie.37 40/37; 1987 Donnie.35 36/33; 1987 Donnie.38 36/32; 1987 Donnie.39 56/53; 1987 Donnie.1 40/37; 1987 Vince.13 36/32; 1987 Donnie.12 60/58; 1987 Donnie.38 60/56; 1987 Vince.4 56/52; 1987 Donnie.35 56/53; 1987 Donnie.39 28/25; 1987 Donnie.5 52/49; 1987 You.3 60/57; 1987 Sal.12 60/56; 1987 Donnie.1 32/28; 1987 You.9 32/30; 1987 Donnie.4 44/41; 1987 You.4 56/53; 1987 You.7 32/28; 1987 Vince.11 44/42; 1987 Vince.13 44/40; 1987 Donnie.9 60/56; 1987 Donnie.11 60/58; 1987 Donnie.12 60/56; 1987 Vince.10 60/58; 1987 Donnie.4 48/45; 1987 You.14 32/29; 1987 Donnie.39 32/28; 1987 You.4 60/46; 1987 Sal.2 60/45; 1987 Sal.8 52/49; 1987 You.2 24/20; 1987 Vince.12 52/49; 1987 You.10 52/49; 1987 Sal.3 24/21; 1987 Vince.8 52/49; 1987 You.7 60/56; 1987 Vince.5 60/57; 1987 Donnie.7 40/37; 1987 Vince.11 40/37; 1987 Donnie.6 60/45; 1987 You.11 44/40; 1987 Vince.2 44/41; 1987 Vince.0 32/29; 1987 Vince.1 32/28; 1987 Vince.3 32/28; 1987 Sal.18 32/30; 1987 Donnie.7 56/53; 1987 Sal.3 44/41; 1987 Sal.58 44/41; 1987 Vince.32 32/29; 1987 Sal.8 60/57; 1987 Vince.11 60/57; 1987 Donnie.6 32/28; 1987 Vince.30 32/29; 1987 Donnie.7 48/45; 1987 Vince.59 60/46; 1987 Sal.8 36/33; 1987 Sal.22 36/34; 1987 Vince.32 36/32; 1987 Sal.54 36/33; 1987 Sal.56 40/37; 1987 Vince.11 56/52; 1987 Donnie.6 36/33; 1987 Vince.30 36/33; 1987 Sal.53 40/37; 1987 Vince.28 60/50; 1987 Vince.29 52/49; 1987 You.11 28/25; 1987 Vince.26 28/24; 1987 Donnie.7 56/50; 1987 Sal.51 56/53; 1987 Sal.56 56/53; 1987 Sal.53 28/25; 1987 Vince.57 28/24; 1987 Vince.29 48/45; 1987 Vince.52 56/52; 3 Donnie.14 28/25; 3 Donnie.12 56/53; 3 Donnie.10 56/53; 3 Donnie.13 56/53; 3 Donnie.14 28/25; 3 You.14 48/44; 3 Vince.14 56/53; 3 Sal.12 56/53; 3 Donnie.14 28/25; 3 Vince.11 48/45; 3 You.12 60/57; 3 Sal.13 60/56; 3 You.13 44/41; 3 Donnie.14 36/32; 3 Sal.11 60/57; 3 You.10 48/44; 3 Vince.7 48/45; 3 Vince.5 28/24; 3 Vince.11 28/25; 3 Vince.2 56/53; 3 You.12 48/44; 3 Sal.9 28/25; 3 Vince.4 56/53; 3 Sal.6 56/53; 3 Vince.2 60/57; 3 You.11 36/32; 3 You.2 44/41; 3 Vince.15 60/57; 3 You.12 40/37; 3 Vince.18 40/37; 3 You.2 36/33; 3 You.3 56/52; 3 You.12 40/36; 3 Vince.2 40/37; 3 Sal.5 36/34; 3 Vince.18 36/32; 3 Vince.35 60/57; 3 You.9 56/52; 3 Vince.20 28/25; 3 You.8 52/49; 3 Vince.15 52/49; 3 You.13 60/57; 3 Sal.9 60/56; 3 Vince.0 32/29; 3 Vince.16 44/41; 3 Vince.3 56/53; 3 Sal.6 56/53; 3 Vince.17 32/29; 3 Vince.19 32/28; 3 Vince.4 44/41; 3 Sal.7 60/57; 3 Sal.8 48/44; 3 You.14 32/30; 3 Sal.13 32/28; 3 Vince.8 60/58; 3 Sal.12 60/58; 3 Vince.14 52/49; 3 Vince.9 24/21; 3 Vince.6 52/48; 3 Sal.10 52/49; 3 Donnie.13 52/49; 3 Sal.14 52/48; 3 Vince.12 24/21; 3 Donnie.12 52/49; 3 Vince.13 52/48; 3 Donnie.10 60/56; 3 Vince.10 60/57; 3 Donnie.8 40/36; 3 Donnie.11 40/37; 3 Donnie.9 40/37; 3 Donnie.6 60/57; 3 Donnie.7 60/56; 3 Donnie.4 44/41; 3 Donnie.2 32/28; 3 Donnie.5 32/29; 3 Donnie.3 56/53; 3 Donnie.0 44/41; 3 Donnie.1 32/29; 3 Donnie.15 60/57; 3 Donnie.16 60/56; 3 Donnie.3 32/29; 3 You.10 48/45; 3 You.11 60/56; 3 Sal.0 36/33; 3 Vince.32 36/33
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Donnie: no step of his right wrist is over 60 mm on the sip's steps home and the push's own clip
+MEASURED Donnie, rough, list read, hand_R, the pushes of three nights laid over a sip (173 with a stack on their own move, 3 without, not read), steps first drawn: on the sip's steps home 1977, over 60 mm 0, the largest 51.5 mm (seed 2 tick 16032, donnie.action.sip.2 step 21, his push since 16028 over donnie.action.sip.2 cut after step 19: 51.5 mm); on the push's own clip 2503, over 60 mm 0, the largest 52.6 mm (seed 1987 tick 80220, donnie.action.push-a-bet.2 step 0, his push since 80196 over donnie.action.sip.2 cut after step 27: 52.6 mm, the same step as it is 52.8 mm). The nights as they are: the largest step in a push 58.8 mm.
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Donnie: his right wrist's step on a step of the push's own clip, where over 60 mm, is no more than 30.0 mm over the same step of the same push as it is
+MEASURED Donnie, rough, list read, hand_R, the push's own clip in the pushes laid over a sip: 2503 steps; over 60 mm 0; more than 30.0 mm over the same step as it is: 0
+
+stdout | tests/men.moneyhand.test.ts > a push that cuts a sip: only the drawn stack waits, and no jump is bought with it (B2813 (2)(c), (d); rough, the cuts laid by hand) > Donnie: while a later start's slice is on over the push's late clip, no step of his right wrist is over 60 mm
+MEASURED Donnie, rough, list read, hand_R, drawn while a later start's slice is on over the late clip of a push laid over a sip: 214 steps first drawn, over 60 mm 0, the largest 54.4 mm (seed 1987 tick 98628, donnie.action.lean-back.3 step 3, his push since 98532 over donnie.action.sip.3 cut after step 29: 54.4 mm).
+
+ ✓ |unit| tests/men.moneyhand.test.ts (15 tests) 462814ms
+     ✓ unlaid, rough, seed 2: no push of the night cuts a sip, and no stack is drawn away before the hand is at it  30914ms
+     ✓ rough, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand  150911ms
+     ✓ film, Vince: three whole nights of the page (night.first, seeds 2, 1987, 3), every push of his laid over a sip by hand  150982ms
+     ✓ Vince: the engine's ticks are the same laid and as they are; a stack arrives on the clock's tick while the slide left is at least half its own length  129955ms
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: three whole nights of the page (night.first, seeds 2, 1987, 3)
+three whole nights, rough, list read: seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814
+Vince: stacks on a push 205; with the hand's steps and seen at the touch 201; sent alone by the table 3; no steps 1 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 28.0 mm (over 30: 0), the giver's hold to it most 20.4 mm
+  from the touch to the let go: nearest pad most 28.0 mm (over 30: 0), the giver's hold most 20.4 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 59.0 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.1 mm; last step in the hand that was not nought most 59.0 mm; first alone longer than the step on the last tick in the hand 0 of 201, longer than the last step in the hand that was not nought 0 of 201
+  alone it goes 188.6 to 466.7 mm, median 322.0 mm, in at most 19 ticks
+  drawn at the touch: call.1@3 x25, call.2@3 x28, call.3@4 x33, push-a-bet.1@3 x27, push-a-bet.2@3 x20, push-a-bet.3@15 x2, push-a-bet.3@3 x15, raise.1@17 x7, raise.1@3 x8, raise.2@3 x14, raise.3@9 x22
+Donnie: stacks on a push 268; with the hand's steps and seen at the touch 258; sent alone by the table 4; no steps 6 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 18.9 mm (over 30: 0), the giver's hold to it most 17.6 mm
+  from the touch to the let go: nearest pad most 20.0 mm (over 30: 0), the giver's hold most 17.6 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 258, longer than the last step in the hand that was not nought 0 of 258
+  alone it goes 233.6 to 438.9 mm, median 347.8 mm, in at most 18 ticks
+  drawn at the touch: call.1@5 x20, call.2@4 x18, call.3@6 x21, push-a-bet.1@5 x60, push-a-bet.2@4 x53, push-a-bet.3@6 x54, raise.1@5 x10, raise.2@5 x8, raise.3@4 x14
+pierces while the hand has a stack 0 of 9433 drawings; at other times of a push clip 0 of 19714
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 57.1 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 54.5 mm
+Vince: ways in to the first touch 129, wrist steps 611, over 60 mm 0; longest step 54.6 mm (seed 1987 tick 68336 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 1, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 1.3 mm; first steps not seen 0
+Donnie: ways in to the first touch 176, wrist steps 1056, over 60 mm 0; longest step 54.5 mm (seed 1987 tick 38892 donnie.action.call.1, his action "call"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 2, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 3.5 mm; first steps not seen 0
+no steps, by the table's count: [[["Donnie call",2]],[["Donnie call",4],["Vince ante",1],["Vince call",2]],[["Vince ante",1],["Donnie raise",4]]]
+THE FIRST TICK Vince, three whole nights, rough: pushes with stacks of their own 128 (27, 52, 49 by seed); the stamp lies on the action's first tick in 128 (27, 52, 49), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+THE FIRST TICK Donnie, three whole nights, rough: pushes with stacks of their own 174 (39, 73, 62 by seed); the stamp lies on the action's first tick in 174 (39, 73, 62), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed)
+THE FIRST TICK, rough, three whole nights, pushes whose first share is drawn a tick after the action's first tick, by seed (2, 1987, 3): Vince 0, 0, 0 of 27, 52, 49; Donnie 0, 0, 0 of 39, 73, 62
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+hand.whole, rough, list read: seed 2 not over at tick 8918; seed 5 not over at tick 8918; seed 9 not over at tick 8918
+Vince: stacks on a push 5; with the hand's steps and seen at the touch 5; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 12.5 mm (over 30: 0), the giver's hold to it most 10.3 mm
+  from the touch to the let go: nearest pad most 12.5 mm (over 30: 0), the giver's hold most 10.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 57.7 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 46.9 mm; last step in the hand that was not nought most 57.7 mm; first alone longer than the step on the last tick in the hand 0 of 5, longer than the last step in the hand that was not nought 0 of 5
+  alone it goes 227.9 to 364.0 mm, median 364.0 mm, in at most 15 ticks
+  drawn at the touch: call.2@3 x2, push-a-bet.2@3 x1, push-a-bet.3@3 x2
+Donnie: stacks on a push 8; with the hand's steps and seen at the touch 8; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 7.8 mm (over 30: 0), the giver's hold to it most 6.3 mm
+  from the touch to the let go: nearest pad most 9.1 mm (over 30: 0), the giver's hold most 6.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.1 mm; last step in the hand that was not nought most 54.5 mm; first alone longer than the step on the last tick in the hand 0 of 8, longer than the last step in the hand that was not nought 0 of 8
+  alone it goes 326.4 to 421.1 mm, median 380.8 mm, in at most 17 ticks
+  drawn at the touch: call.2@4 x2, push-a-bet.2@4 x3, push-a-bet.3@6 x3
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 55.7 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 49.2 mm
+Vince: ways in to the first touch 4, wrist steps 16, over 60 mm 0; longest step 55.4 mm (seed 5 tick 3540 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 2.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 7, wrist steps 39, over 60 mm 0; longest step 42.5 mm (seed 9 tick 3512 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.1 mm; first steps not seen 0
+no steps, by the table's count: [[],[],[]]
+THE FIRST TICK Vince, hand.whole, rough: pushes with stacks of their own 4 (1, 1, 2 by seed); the stamp lies on the action's first tick in 4 (1, 1, 2), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+THE FIRST TICK Donnie, hand.whole, rough: pushes with stacks of their own 7 (2, 4, 1 by seed); the stamp lies on the action's first tick in 7 (2, 4, 1), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+rule (a), rough: the count of late steps by clip
+vince.action.call.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.call.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.call.3: first touch on step 4, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 1
+vince.action.push-a-bet.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.push-a-bet.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.push-a-bet.3: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 2
+vince.action.raise.3: first touch on step 9, the last 2 steps stand; a stack on the felt: way 182.1 mm, late 0; a stack 200 mm up at his hand's place: way 290.9 mm, late 0
+donnie.action.call.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.call.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.call.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.push-a-bet.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.2: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+donnie.action.raise.3: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.5 mm, late 0; a stack 200 mm up at his hand's place: way 227.6 mm, late 0
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > film: three whole nights of the page (night.first, seeds 2, 1987, 3)
+three whole nights, film, list read: seed 2 over at tick 71492; seed 1987 over at tick 122309; seed 3 over at tick 101814
+Vince: stacks on a push 205; with the hand's steps and seen at the touch 201; sent alone by the table 3; no steps 1 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 27.7 mm (over 30: 0), the giver's hold to it most 20.0 mm
+  from the touch to the let go: nearest pad most 27.7 mm (over 30: 0), the giver's hold most 20.0 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 58.5 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.2 mm; last step in the hand that was not nought most 58.5 mm; first alone longer than the step on the last tick in the hand 0 of 201, longer than the last step in the hand that was not nought 0 of 201
+  alone it goes 192.1 to 467.7 mm, median 324.6 mm, in at most 19 ticks
+  drawn at the touch: call.1@3 x25, call.2@3 x28, call.3@4 x33, push-a-bet.1@3 x27, push-a-bet.2@3 x20, push-a-bet.3@15 x2, push-a-bet.3@3 x15, raise.1@17 x7, raise.1@3 x8, raise.2@3 x14, raise.3@9 x22
+Donnie: stacks on a push 268; with the hand's steps and seen at the touch 258; sent alone by the table 4; no steps 6 (his action at the move: top up); touch not seen 0
+  at the touch: nearest pad to the stack most 19.0 mm (over 30: 0), the giver's hold to it most 17.6 mm
+  from the touch to the let go: nearest pad most 20.0 mm (over 30: 0), the giver's hold most 17.6 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.6 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.5 mm; last step in the hand that was not nought most 54.6 mm; first alone longer than the step on the last tick in the hand 0 of 258, longer than the last step in the hand that was not nought 0 of 258
+  alone it goes 233.8 to 438.9 mm, median 347.8 mm, in at most 18 ticks
+  drawn at the touch: call.1@5 x20, call.2@4 x18, call.3@6 x21, push-a-bet.1@5 x60, push-a-bet.2@4 x53, push-a-bet.3@6 x54, raise.1@5 x10, raise.2@5 x8, raise.3@4 x14
+pierces while the hand has a stack 0 of 9433 drawings; at other times of a push clip 0 of 19714
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 57.1 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 54.5 mm
+Vince: ways in to the first touch 129, wrist steps 611, over 60 mm 0; longest step 54.5 mm (seed 1987 tick 68336 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 1, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 1.3 mm; first steps not seen 0
+Donnie: ways in to the first touch 176, wrist steps 1056, over 60 mm 0; longest step 54.5 mm (seed 1987 tick 38892 donnie.action.call.1, his action "call"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 2, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 3.5 mm; first steps not seen 0
+no steps, by the table's count: [[["Donnie call",2]],[["Donnie call",4],["Vince ante",1],["Vince call",2]],[["Vince ante",1],["Donnie raise",4]]]
+THE FIRST TICK Vince, three whole nights, film: pushes with stacks of their own 128 (27, 52, 49 by seed); the stamp lies on the action's first tick in 128 (27, 52, 49), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+THE FIRST TICK Donnie, three whole nights, film: pushes with stacks of their own 174 (39, 73, 62 by seed); the stamp lies on the action's first tick in 174 (39, 73, 62), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > film: on every push of the three whole nights the way's first share is drawn on the action's first tick (B3307 (3); it was NOT MET until the table's ec77ab23 showed a man's push on the game's own tick: a tick later on 9, 11, 14 of Vince's pushes and 8, 17, 13 of Donnie's by seed)
+THE FIRST TICK, film, three whole nights, pushes whose first share is drawn a tick after the action's first tick, by seed (2, 1987, 3): Vince 0, 0, 0 of 27, 52, 49; Donnie 0, 0, 0 of 39, 73, 62
+
+stdout | tests/men.reach.test.ts > Vince's and Donnie's hands are at the stacks they put in the pot (B795 (1)) > film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same
+hand.whole, film, list read: seed 2 not over at tick 8918; seed 5 not over at tick 8918; seed 9 not over at tick 8918
+Vince: stacks on a push 5; with the hand's steps and seen at the touch 5; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 11.9 mm (over 30: 0), the giver's hold to it most 10.2 mm
+  from the touch to the let go: nearest pad most 11.9 mm (over 30: 0), the giver's hold most 10.2 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 57.1 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 47.0 mm; last step in the hand that was not nought most 57.1 mm; first alone longer than the step on the last tick in the hand 0 of 5, longer than the last step in the hand that was not nought 0 of 5
+  alone it goes 231.1 to 364.6 mm, median 364.6 mm, in at most 15 ticks
+  drawn at the touch: call.2@3 x2, push-a-bet.2@3 x1, push-a-bet.3@3 x2
+Donnie: stacks on a push 8; with the hand's steps and seen at the touch 8; sent alone by the table 0; no steps 0; touch not seen 0
+  at the touch: nearest pad to the stack most 7.9 mm (over 30: 0), the giver's hold to it most 6.3 mm
+  from the touch to the let go: nearest pad most 9.3 mm (over 30: 0), the giver's hold most 6.3 mm; drawn elsewhere before the touch 0
+  the stack's longest step in a tick 54.6 mm (stacks with one over 60: 0)
+  at the let go: first step alone most 48.1 mm; last step in the hand that was not nought most 54.6 mm; first alone longer than the step on the last tick in the hand 0 of 8, longer than the last step in the hand that was not nought 0 of 8
+  alone it goes 326.6 to 421.1 mm, median 380.9 mm, in at most 17 ticks
+  drawn at the touch: call.2@4 x2, push-a-bet.2@4 x3, push-a-bet.3@6 x3
+pierces while the hand has a stack 0 of 331 drawings; at other times of a push clip 0 of 721
+Vince: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 55.8 mm
+Donnie: drawings with a pad's point under the felt while the hand has a stack 0; the wrist's longest step in a tick through push clips 49.2 mm
+Vince: ways in to the first touch 4, wrist steps 16, over 60 mm 0; longest step 55.3 mm (seed 5 tick 3540 vince.action.push-a-bet.3, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 2.0 mm; first steps not seen 0
+Donnie: ways in to the first touch 7, wrist steps 39, over 60 mm 0; longest step 42.6 mm (seed 9 tick 3512 donnie.action.push-a-bet.2, his action "ante"); ways whose stacks carry another action than his (no reach yet, B843 (3)) 0, their steps over 60 mm 0; ways too long for the clip's steps to its touch at 60 mm a step 0; the furthest a step is over its way's even step 0.1 mm; first steps not seen 0
+no steps, by the table's count: [[],[],[]]
+THE FIRST TICK Vince, hand.whole, film: pushes with stacks of their own 4 (1, 1, 2 by seed); the stamp lies on the action's first tick in 4 (1, 1, 2), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+THE FIRST TICK Donnie, hand.whole, film: pushes with stacks of their own 7 (2, 4, 1 by seed); the stamp lies on the action's first tick in 7 (2, 4, 1), the first share drawn a tick later in 0 of them; no stamp on the first tick in 0 (0, 0, 0), the first share a tick later in 0 of them, PRINTED, NO BAR
+rule (a), film: the count of late steps by clip
+vince.action.call.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.call.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.call.3: first touch on step 4, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 1
+vince.action.push-a-bet.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.push-a-bet.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.push-a-bet.3: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.1: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.2: first touch on step 3, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 2
+vince.action.raise.3: first touch on step 9, the last 2 steps stand; a stack on the felt: way 181.4 mm, late 0; a stack 200 mm up at his hand's place: way 291.4 mm, late 0
+donnie.action.call.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.call.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.call.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.2: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.push-a-bet.3: first touch on step 6, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.1: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.2: first touch on step 5, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+donnie.action.raise.3: first touch on step 4, the last 1 steps stand; a stack on the felt: way 200.7 mm, late 0; a stack 200 mm up at his hand's place: way 227.7 mm, late 0
+
+ ✓ |unit| tests/men.reach.test.ts (10 tests) 314631ms
+     ✓ rough: three whole nights of the page (night.first, seeds 2, 1987, 3)  130383ms
+     ✓ rough: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  24362ms
+     ✓ film: three whole nights of the page (night.first, seeds 2, 1987, 3)  137084ms
+     ✓ film: Sal's B720 set (hand.whole, seeds 2, 5, 9), and the giver asked twice answers the same  22789ms
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED film, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1183 moves with steps; night two seed 5 97596 ticks, 1750 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED film, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie call by \"top up\"":2,"Donnie top_up by \"top up\"":18}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED rough, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1183 moves with steps; night two seed 5 97596 ticks, 1750 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED rough, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie call by \"top up\"":2,"Donnie top_up by \"top up\"":18}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+ ✓ |unit| tests/table.twonights.test.ts (2 tests) 195118ms
+     ✓ film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  97243ms
+     ✓ rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  96951ms
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > his rest begins at the end of the push's own clock, before the late hand is at the stack: with the drawn clip not cut the stack stands until the named tick, rides the late hold to the late let go and lands; it does not go alone
+MEASURED one stack on a push of 0.49 m, the giver's touch 8 ticks in and its let go 24, the namer answering the hand late with cutAt null:
+  late 16, the table's cut 30: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 12: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 24: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut 29: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 16, the table's cut none: named 24, let go 40; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 30: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 36: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 48: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut 53: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 40, the table's cut none: named 48, let go 64; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 30: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 56: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 68: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut 73: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 60, the table's cut none: named 68, let go 84; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 30: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 84: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 96: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut 101: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+  late 88, the table's cut none: named 96, let go 112; away at or before the named tick 0; rode 17 ticks, off the late hold on 0; longest step 50.0 mm; landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > the drawn clip is cut (a second start): before the late hand is at the stack it goes alone from the named tick and never rides; while it rides it goes alone from where it is at the cut; and the table's own cut is not read when the namer says its own
+MEASURED the same stack, the hand 40 ticks late, the namer saying the tick the drawn clip is cut:
+  the drawn clip cut 28 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 28 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 47 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 47 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 0, off the hold 0; ticks lifted with no hand 0; longest step 47.6 mm; landed true
+  the drawn clip cut 54 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 7, off the hold 0; ticks lifted with no hand 0; longest step 48.1 mm; landed true
+  the drawn clip cut 54 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 7, off the hold 0; ticks lifted with no hand 0; longest step 48.1 mm; landed true
+  the drawn clip cut 67 (named 48, let go 64), the table's cut none: away at or before the named tick 0; rode 17, off the hold 0; ticks lifted with no hand 0; longest step 50.0 mm; landed true
+  the drawn clip cut 67 (named 48, let go 64), the table's cut 30: away at or before the named tick 0; rode 17, off the hold 0; ticks lifted with no hand 0; longest step 50.0 mm; landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > an object with the touch alone is the plain tick: the same places on every tick, to the last bit; and what cannot be (a let go before the touch, a hold that is no place) goes alone from the named tick
+MEASURED an object with the touch alone against the plain tick: 16032 ticks, 0 differ.
+  a hold that is no place: places that are no place 0, away at or before the named tick 0, ticks lifted 0, longest step 47.6 mm, landed true
+  no let go of its own and the giver's before the named tick: places that are no place 0, away at or before the named tick 0, ticks lifted 0, longest step 47.6 mm, landed true
+
+stdout | tests/table.touchlate.test.ts > the namer says the late let go, the late hold and where the drawn clip is cut (B2817, 1) > hand.whole, seed 2, the made-up giver at the three seats, every move of a stack drawn late by 16, 40 or 72 ticks in turn with the drawn clip not cut: no stack is away before its named tick, each rides its late hold, no step is over 60 mm, and the chips and the game are as with no namer on every tick
+MEASURED hand.whole, seed 2, each move of a stack drawn 16, 40 or 72 ticks late in turn, cutAt null: 5 moves with steps, 1 of them cut by the table's own reading at or before the late let go; 218 stack-ticks at or before the named tick, away from where it lay on 0; 80 stack-ticks of the late ride, off the late hold on 0; steps over 60 mm 0, longest 50.0 mm; stacks not where the world has them on the last tick 0; the chips and the game differ from the night with no namer on 0 of 6840 ticks.
+
+stdout | tests/table.touchlate.test.ts > the arrival after a late let go (B2813 (2)(c), B2901 (3)) > a stack let go late by 1 to 72 ticks comes to rest on the clock's tick while that leaves the slide the least share of its own length or more, else after the least share of it; the first step of the slide is its longest and 50 mm or less, the steps never grow, the last is under 15 mm; not late, it is the slide as it was to the last bit
+MEASURED a stack of Vince's, the made-up giver (a way of 249 mm after the let go, its own slide 10 ticks, first step 47.4 mm, last 2.5 mm):
+  late 1: the slide 9 ticks (its own 10, the least 8); at rest 0 ticks after the clock's tick, 1 sooner than a slide of its own length; first step 50.0 mm, last 3.8 mm, steps that grow 0
+  late 2: the slide 8 ticks (its own 10, the least 8); at rest 0 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 3: the slide 8 ticks (its own 10, the least 8); at rest 1 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 4: the slide 8 ticks (its own 10, the least 8); at rest 2 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 8: the slide 8 ticks (its own 10, the least 8); at rest 6 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 16: the slide 8 ticks (its own 10, the least 8); at rest 14 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 40: the slide 8 ticks (its own 10, the least 8); at rest 38 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+  late 72: the slide 8 ticks (its own 10, the least 8); at rest 70 ticks after the clock's tick, 2 sooner than a slide of its own length; first step 50.0 mm, last 7.6 mm, steps that grow 0
+
+stdout | tests/table.touchlate.test.ts > the arrival after a late let go (B2813 (2)(c), B2901 (3)) > night.first played to its end, seeds 2, 1987 and 3, the made-up giver at the three seats, every move of a stack let go 24, 40, 60 or 72 ticks late in turn: each slide is its least share or what the clock leaves, never its own length; no step of a slide is over 50 mm; no stack is at rest later than its hand is late
+MEASURED three nights, each move of a stack let go 24, 40, 60 or 72 ticks late in turn (the made-up giver; no man's own hand is read here):
+  seed 2, 67059 ticks: 330 moves of a stack with steps, 117 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 330 read to their rest, 2 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 15 ticks, the slide as drawn 5 to 12 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 12.6 mm
+  seed 1987, 113921 ticks: 607 moves of a stack with steps, 278 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 607 read to their rest, 3 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 15 ticks, the slide as drawn 5 to 12 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 12.3 mm
+  seed 3, 96413 ticks: 565 moves of a stack with steps, 211 of them with his next action begun at or before the late let go (the drawn clip is said not cut: they ride on), 565 read to their rest, 2 of them with a landing place that moved on the tick of the rest so that the slide's own length changed; the slide's own length 6 to 15 ticks, the slide as drawn 5 to 12 ticks, 1 to 3 ticks sooner than its own length; at rest 21 to 71 ticks after the clock's tick (the hand 24 to 72 late); as late as the hand 0, later than the hand 0; the longest step of a slide 50.0 mm, the longest last step 11.7 mm
+
+ ✓ |unit| tests/table.touchlate.test.ts (6 tests) 101019ms
+     ✓ hand.whole, seed 2, the made-up giver at the three seats, every move of a stack drawn late by 16, 40 or 72 ticks in turn with the drawn clip not cut: no stack is away before its named tick, each rides its late hold, no step is over 60 mm, and the chips and the game are as with no namer on every tick  16648ms
+     ✓ night.first played to its end, seeds 2, 1987 and 3, the made-up giver at the three seats, every move of a stack let go 24, 40, 60 or 72 ticks late in turn: each slide is its least share or what the clock leaves, never its own length; no step of a slide is over 50 mm; no stack is at rest later than its hand is late  84122ms
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > film: deal, gather, pull in the pot, push the pot all yield <= 60 mm/tick and 0 left-early from the clips' own keys
+MEASURED Sal HandSteps [deal v0 #0]: touchDist=24.2mm longest=48.5mm dur=1.47s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v1 #10]: touchDist=24.2mm longest=48.5mm dur=2.60s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal v2 #19]: touchDist=24.2mm longest=48.3mm dur=2.08s gap=5.00s overrun=0.00s
+MEASURED Sal HandSteps [deal the draw v0 #2/3]: touchDist=24.2mm longest=46.7mm dur=2.38s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [dealer draws v0 #1/2]: touchDist=24.2mm longest=45.9mm dur=1.70s gap=3.50s overrun=0.00s
+MEASURED Sal HandSteps [gather v0 #0/20]: touchDist=145.1mm longest=45.6mm dur=1.20s gap=2.00s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v1]: touchDist=192.8mm longest=43.9mm dur=1.03s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [pull in the pot v2]: touchDist=213.2mm longest=47.2mm dur=1.13s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [push the pot v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [slide stacks back v0]: touchDist=219.2mm longest=48.0mm dur=1.30s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [take stacks back v0]: touchDist=213.2mm longest=47.2mm dur=1.20s gap=2.50s overrun=0.00s
+MEASURED Sal HandSteps [ante v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=0.50s overrun=+0.58s
+MEASURED Sal HandSteps [ante v1]: touchDist=91.0mm longest=46.0mm dur=1.38s gap=0.50s overrun=+0.88s
+MEASURED Sal HandSteps [ante v2]: touchDist=91.0mm longest=44.9mm dur=1.02s gap=0.50s overrun=+0.52s
+MEASURED Sal HandSteps [bet v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [bet match-keys v0]: touchDist=91.0mm longest=44.9mm dur=1.08s gap=1.50s overrun=0.00s
+MEASURED Sal HandSteps [call v0]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [call v1]: touchDist=91.6mm longest=54.6mm dur=1.12s gap=1.00s overrun=+0.12s
+MEASURED Sal HandSteps [call v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [raise v0]: touchDist=91.0mm longest=45.0mm dur=1.05s gap=1.00s overrun=+0.05s
+MEASURED Sal HandSteps [raise v1]: touchDist=91.0mm longest=46.1mm dur=0.98s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [raise v2]: touchDist=91.0mm longest=46.0mm dur=1.18s gap=1.00s overrun=+0.18s
+MEASURED Sal HandSteps [fold v0]: touchDist=412.5mm longest=43.4mm dur=1.08s gap=1.00s overrun=+0.08s
+MEASURED Sal HandSteps [fold v1]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [fold v2]: touchDist=412.5mm longest=41.2mm dur=0.87s gap=1.00s overrun=0.00s
+MEASURED Sal HandSteps [top_up v0]: touchDist=18.6mm longest=52.7mm dur=0.93s gap=1.00s overrun=0.00s
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole film seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 2): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=26.7mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 5): moves=27, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=28.8mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60
+MEASURED Sal deal (hand.whole rough seed 9): moves=30, noSteps=0, leftEarly=0, over30AtTouch=0, over60=0, longest=49.2mm, maxTouch=29.1mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole film seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+stdout | tests/scene.sal.handsteps.test.ts > B572 (2): Sal HandSteps giver (deal, gather, pot) > hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60
+MEASURED Sal play moves (hand.whole rough seeds 2,5,9): moves=8 (ante=3, call=3, raise=2), noSteps=0, leftEarly=0, over60=0, longest=54.6mm
+
+ ✓ |unit| tests/scene.sal.handsteps.test.ts (10 tests) 74058ms
+     ✓ hand.whole film seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  7975ms
+     ✓ hand.whole film seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  7008ms
+     ✓ hand.whole film seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6029ms
+     ✓ hand.whole rough seed 2: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6230ms
+     ✓ hand.whole rough seed 5: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  6309ms
+     ✓ hand.whole rough seed 9: Sal's deal moves have 0 noSteps, 0 leftEarly, 0 over30AtTouch, 0 over60  5847ms
+     ✓ hand.whole film seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  16954ms
+     ✓ hand.whole rough seeds 2, 5, 9: Sal's ante, bet, call, raise, fold, top_up have 0 noSteps, 0 leftEarly, 0 over60  16785ms
+stdout | tests/table.touchtick.test.ts > no touch tick given: the draw is as it was (B2817, 1) > hand.whole, seed 2, the made-up giver at the three seats: with a namer that names nothing every stamped thing is drawn where it is with no namer, on every tick, to the last bit
+MEASURED hand.whole, seed 2, the made-up giver: 41 moves, 48761 thing-ticks drawn with no namer and 48761 with a namer that names nothing (asked 5999 times); 0 differ.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > one stack on one move, the tick named from 5 ticks before the giver's touch to 72 ticks after it: named at or before the tick it first moves, the draw is as it was; named later, the stack is where it lay up to and on the named tick, no step is over 60 mm, and it ends at its landing place
+MEASURED one stack on one move of 0.49 m, the giver's touch 8 ticks in and its let go 24 ticks in:
+  cut none, giver: first moves 8 ticks in; 2 named ticks change nothing, 9 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut none, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 3, giver: first moves 3 ticks in; 1 named ticks change nothing, 10 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 3, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+  cut 12, giver: first moves 8 ticks in; 2 named ticks change nothing, 9 later: away before or on the named tick 0, longest step 47.8 mm, not landed 0
+  cut 12, no giver: first moves never ticks in; 0 named ticks change nothing, 11 later: away before or on the named tick 0, longest step 47.6 mm, not landed 0
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 2, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone; and the chips and the game are the same on every tick as with no namer, and every thing on each tenth
+MEASURED hand.whole, seed 2, the made-up giver and a made-up namer: 5 moves of stacks, 4 of them with a tick named (by ticks after the giver's touch: {"0":1,"8":1,"20":1,"72":1,"null":1}); 126 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 47.7 mm: stack.Donnie.12, Donnie call, tick 5763, goes); the namer was asked {"stack":5999}; of 6840 ticks the chips and the game (and, on each tenth tick and the last, every thing) differ from the night with no namer on 0.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 5, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone
+MEASURED hand.whole, seed 5, the made-up giver and a made-up namer: 9 moves of stacks, 7 of them with a tick named (by ticks after the giver's touch: {"0":2,"8":2,"20":2,"72":1,"null":2}); 181 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 48.0 mm: stack.Donnie.11, Donnie bet, tick 7553, goes); the namer was asked {"stack":10770}.
+
+stdout | tests/table.touchtick.test.ts > a touch tick given: the stack's first moved step is at or after it (B2817, 1) > hand.whole, seed 9, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone
+MEASURED hand.whole, seed 9, the made-up giver and a made-up namer: 7 moves of stacks, 5 of them with a tick named (by ticks after the giver's touch: {"0":2,"8":1,"20":1,"72":1,"null":2}); 145 stack-ticks at or before a named tick, the stack away from where it lay on 0; the first step away is at most 1 ticks after the named tick; steps over 60 mm within a move 0 (the longest 48.0 mm: stack.Vince.12, Vince call, tick 8369, goes); the namer was asked {"stack":4893}.
+
+ ✓ |unit| tests/table.touchtick.test.ts (5 tests) 41699ms
+     ✓ hand.whole, seed 2, the made-up giver at the three seats: with a namer that names nothing every stamped thing is drawn where it is with no namer, on every tick, to the last bit  14003ms
+     ✓ hand.whole, seed 2, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone; and the chips and the game are the same on every tick as with no namer, and every thing on each tenth  14961ms
+     ✓ hand.whole, seed 5, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone  6703ms
+     ✓ hand.whole, seed 9, the made-up giver, each move of chips named 0, 8, 20 or 72 ticks after the giver's touch or not at all: no stack is away from where it lay at or before its named tick, no step in a move is over 60 mm, and the namer is asked for stacks alone  5872ms
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 2, made-up giver): 41 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Vince fold card":5,"Sal call stack":1,"Donnie call stack":1,"Donnie discard card":1,"Sal discard card":3}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 59.3 mm: card.8, Donnie discard, tick 5939, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 5, made-up giver): 45 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":27,"Donnie bet stack":3,"Vince fold card":5,"Sal raise stack":2,"Donnie call stack":1,"Donnie discard card":3,"Sal discard card":1}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 56.7 mm: card.1, Sal discard, tick 7154, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick
+Hand steps, MEASURED (hand.whole, seed 9, made-up giver): 49 moves {"Donnie ante stack":1,"Vince ante stack":1,"Sal ante stack":1,"Sal deal card":30,"Donnie discard card":1,"Vince discard card":3,"Sal discard card":3,"Vince call stack":2,"Sal call stack":2,"Donnie fold card":5}; left early 0; over 30 mm at the touch 0 (farthest 20.0 mm); over 60 mm in a tick 0 (longest 50.0 mm: card.9, Donnie fold, tick 8576, stands); a move begun before the one before had landed 0, of them a step over 60 mm 0; no steps {}.
+
+stdout | tests/table.handsteps.test.ts > hand.whole with a made-up giver for the three men: every move of chips or cards by a man's hand, as drawn > with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's
+Hand steps, MEASURED (hand.whole, seed 2, no giver): drawn elsewhere than the world has it 0; no steps {"Donnie ante":1,"Vince ante":1,"Sal ante":1,"Sal deal":299,"Vince fold":11,"Sal call":1,"Donnie call":1,"Donnie discard":1,"Sal discard":6}.
+
+stdout | tests/table.handsteps.test.ts > every thing of one move carries the place of the highest of them (HandMove.top) > hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own
+The window, MEASURED (hand.whole, seed 2): the preset's 6840 ticks and 300 more, to tick 9005; the pot first read on a hand's move at tick 8713.
+Top of a move, MEASURED (hand.whole, seed 2, made-up giver): 12 stamped moves of stacks, each with the place of the highest of its move; 6 of them are not the highest themselves.
+
+stdout | tests/table.handsteps.test.ts > a card that goes alone with a way from a man's hand still on it (HandMove.ride) > night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them
+A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): steps of a card as drawn over 60 mm 0; the longest 48.9 mm, card.9 at tick 8309, Sal gather; 9 cards went alone with a way from a hand on them, their longest step 44.6 mm
+
+stdout | tests/table.handsteps.test.ts > a man's push is stamped on the tick the game says it > night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before
+A man's push stamped on the game's own tick, MEASURED (night.first, seed 2, 14,000 ticks): pushes by Vince or Donnie with stacks of their own 11; stamped at the end of the tick the game said them 11
+
+ ✓ |unit| tests/table.handsteps.test.ts (16 tests) 37906ms
+     ✓ seed 2: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  7933ms
+     ✓ seed 5: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  6890ms
+     ✓ seed 9: nothing leaves before the hand is at it; within 30 mm of the hold at the touch; no step over 60 mm in a tick  5779ms
+     ✓ with no giver the things move as before: every move is counted by seat and kind, and the drawing is the world's  5773ms
+     ✓ hand.whole, seed 2: every stamped stack's move has a top that is the place some stack of that move left, none lower than its own  5913ms
+     ✓ night.first, seed 2, givers with no answer at the three seats: no card as drawn but a dealt one steps over 60 mm in a tick; some go alone with a way from the hand on them  3189ms
+     ✓ night.first, seed 2, 14,000 ticks: every push by Vince or Donnie with stacks of its own has its stacks stamped at the end of the game's own tick, and the stamp's first tick is the tick after, as before  2410ms
+ ✓ |unit| tests/table.dynamics.test.ts (9 tests) 37850ms
+     ✓ [film] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  4395ms
+     ✓ [film] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  2587ms
+     ✓ [film] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  2512ms
+     ✓ [film] two-run bit-exact determinism across a 5-hand sequence  6619ms
+     ✓ [rough] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  1734ms
+     ✓ [rough] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  495ms
+     ✓ [rough] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  491ms
+     ✓ [rough] two-run bit-exact determinism across a 5-hand sequence  2539ms
+     ✓ real engine 5-hand night (`startNight`, seed 2): zero transform/seating/rail/mesh anomalies on film & rough  16476ms
+stdout | tests/table.cards.test.ts > money > a pushed stack drags over the felt and stops like paper
+MEASURED a pushed stack: dragged 130.6 mm with a hand that went 166.7 mm, slid on 5.6 mm in 8 ticks after the hand stopped, its outline never nearer than 47.0 mm to a card
+
+stdout | tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it
+MEASURED sip.1 grab 12, back 45: cut at step 28, the fan stays flat 25 steps (carried 16 + blend 9); cut at step 10: 9 steps
+
+ ✓ |unit| tests/table.cards.test.ts (16 tests) 20234ms
+     ✓ 1,000 scripted deals leave exactly 52 cards in the game  19618ms
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 1987: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 1987 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 2: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 2 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 5: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 5 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 9: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 9 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+ ✓ |unit| tests/table.answertaken.test.ts (4 tests) 4137ms
+     ✓ seed 1987: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  1356ms
+     ✓ seed 2: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  932ms
+     ✓ seed 5: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  892ms
+     ✓ seed 9: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  955ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+[potfree] 15 pieces from the heap's place 0 on: 11 went to their own place potPlace(n), 4 to a later one
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 44.6, stack.Vince.14 56.7, stack.Vince.12 13.9, stack.Vince.13 94.9, stack.Vince.10 14.4, stack.Vince.11 37.2, stack.Sal.14 78.9, stack.Sal.12 102.2, stack.Sal.13 43.4, stack.Sal.10 17.0, stack.Sal.11 100.4
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 36.7, stack.Donnie.11 3.7, stack.Vince.14 46.6, stack.Vince.12 33.0, stack.Vince.13 6.7, stack.Vince.10 30.5, stack.Vince.11 37.0, stack.Sal.14 13.0, stack.Sal.12 71.3, stack.Sal.13 67.6, stack.Sal.10 59.4, stack.Sal.11 25.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 33.0, stack.Vince.12 6.7, stack.Vince.13 30.5, stack.Vince.10 37.0, stack.Vince.11 13.0, stack.Sal.14 71.3, stack.Sal.12 67.6, stack.Sal.13 59.4, stack.Sal.10 25.0, stack.Sal.11 76.4
+
+ ✓ |unit| tests/table.potfree.test.ts (8 tests) 392ms
+ ✓ |unit| tests/table.topuphold.test.ts (7 tests) 28ms
+stdout | tests/men.reach-aftertopup.test.ts > a push with no stack on its move, begun as a cut over his top up (B1949 (2), B2010 (4)) > Vince, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own
+MEASURED Vince rough: 9 push clips x 1 top-up clips, 234 cases, 179 with a late touch; not home on the last step: 0 (the furthest 0.0 mm, none); steps going back: 0; steps after the touch over the most: 0; the longest step after the touch 57.8 mm (vince.action.call.1 from vince.action.top-up-his-money.1 step 0, the clip's steps 16 -> 17)
+
+stdout | tests/men.reach-aftertopup.test.ts > a push with no stack on its move, begun as a cut over his top up (B1949 (2), B2010 (4)) > Donnie, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own
+MEASURED Donnie rough: 9 push clips x 1 top-up clips, 189 cases, 181 with a late touch; not home on the last step: 0 (the furthest 0.0 mm, none); steps going back: 0; steps after the touch over the most: 0; the longest step after the touch 51.4 mm (donnie.action.raise.1 from donnie.action.top-up-his-money.1 step 0, the clip's steps 20 -> 21)
+
+ ✓ |unit| tests/men.reach-aftertopup.test.ts (2 tests) 1434ms
+     ✓ Vince, rough: every push clip from every step of every top-up clip: the way home is drawn whole and no step of it is longer than the reach's most or the clip's own  1350ms
+stdout | tests/scene.sal.money-top-landing.test.ts > the top the lift over his money reads where stacks on a way come to stand (B5529 (1)) > row 1, the eight stacks of seed 1987's top up at tick 81,756: the top moves in no tick by more than the tallest's height over its path's ticks, and never goes down
+the top's largest move in one tick: 1.77 mm at tick 81810 (bar 1.77 mm); ticks it went down: 0; at 81,788 35.00 mm, at 81,789 35.00 mm over the felt
+
+ ✓ |unit| tests/scene.sal.money-top-landing.test.ts (2 tests) 6ms
+
+ Test Files  14 passed (14)
+      Tests  112 passed (112)
+   Start at  13:45:09
+   Duration  1300.83s (transform 2.52s, setup 0ms, import 7.05s, tests 1291.32s, environment 1ms)
+
+exit 0 seconds 1301.87; / free 1904 MB; END 7:06:50 AM; available 7370 MB
+LOWS in 1282 reads a second apart: memory available 6386 MB, / free 1888 MB, vitest processes at once the most 5
