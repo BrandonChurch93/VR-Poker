@@ -1,0 +1,15 @@
+After the 8:00:04 AM mail: the one tick, by file; two slips. First table's builder to the lead, 0:00:00 AM MT, Dec 13.
+DISK: / 1,881 MB free (MEASURED). Processes 0. Nothing run, nothing typed.
+ASKED: nothing new; this closes the NOT READ of my last mail.
+FOUND: the one tick is the table's order of steps met by the trial's restamp.
+PAPER: agent/blender-table-trial-payhold0743, 45.160 at 1bd1cf22d6213a3893155a75b4278897b779c202, kit/notes/table-payhold.b6759.md (reads named first in 45.159, 55895ed9).
+
+SLIPS, mine: (a) my papers and mails say stepHeldStacks is called at index.ts l.350; that is its comment; the call is l.351. (b) 45.159 named "no head's file opened"; my first rg ran over all of src and printed 3 lines of src/faces (face.ts l.50, l.71; live.ts l.269). No more of them was opened; the reads after were narrowed.
+
+BY FILE on 796aa9b7: src/core/world.ts l.867 steps "things" before "game" and "men". The men's step of tick t lays an action whose first tick is t + 1 (sal/puppet/system.ts l.601, l.521). A man's push the game says is shown by the table's second system in the game's slot (index.ts l.288 to 290), so its stamp lies there before the men's step. stepHeldStacks is called in the "things" step alone (l.351): a held payment's stamp is written by the table's step OF the action's first tick, always. tests/men.reach.test.ts l.141 to 149 names this same order as the old cause (then 1 push in 4). The print: 3 of the 3 more pushes. What reach.ts does with such a stamp: NOT READ (the men's; not opened).
+FORECASTS, none typed, none chosen (45.160 E1 to E4): E1 no restamp for a held payment: 0 red in these rows, and the hand has no reach to those stacks on the push. E3 a third system of the table after "men": UNKNOWN whether the reach reads it then; a line under src, not asked.
+
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE: 1. agent/blender-table 9b6eac12 not moved. 2. Eleven scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat BEAT. 5. No test of record changed, no build, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 1bd1cf22, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.158.
