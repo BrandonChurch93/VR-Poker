@@ -8274,3 +8274,23 @@ THE FORECAST is K1 to K10 and P1 to P6 of 45.225 (7cf7486d0b7961d18b1b7d03896884
 3. THE NEW FILE ALONE: /dev/shm/b7763/run2.sh, sha256 11a66b444fd8b95292b5706f13fd886b4bd33b6bbe088723c9f9356222f7bf02 (kit/notes/b7763/run2.sh.txt): the same command with tests/table.potpairs.test.ts, the file as committed.
 No probe, no throwaway, no name set. PROCESSES: 1 at a time, each ended before the next (one tsc; one vitest, one worker); alive now 0. FLOORS now: / 1,874 MB (1,640), memory 7,356 MB (5,000); each script reads them again or does not start. Bounds 120 s, 60 s, 60 s; if a bound ends one I stop and mail; no retry.
 Nothing named, offered or laid. No bar MET.
+
+## 45.227 (11:55:48 AM MT, Dec 13) THE TYPECHECK AND THE TWO STARTS OF B7763 4, MEASURED on 1cf87805: tsc exit 0, 4.812 s; potfree exit 1, 3.046 s, 2 failed of 8 (l.91, l.180); the new file exit 0, 2.047 s, 5 of 5; K1 to K10 and P1 to P6 STOOD
+All three: commit 1cf878053843543e3d3cf2034477f03e08552551 changes 0; processes before and after 0; status 0 lines after.
+THE TYPECHECK (kit/notes/b7763/tc.1cf87805.out.txt): 11:55:00 to 11:55:05 AM; exit 0, 4.812 s of the 120.
+POTFREE (kit/notes/b7763/t.1cf87805.potfree.out.txt): 11:55:13 to 11:55:16 AM; exit 1, 3.046 s of the 60; Tests 2 failed, 6 passed (8). Lows: memory 7,093 MB, / 1,870 MB; "vitest" processes at once the most 5 (ONE start, one worker).
+THE REDS, each with its line and number, no cause named beyond the print:
+  tests/table.potfree.test.ts l.91, row 1: piece 3 (stack.Donnie.10) from potPlace(3): 0.0587022682634499, the bar under 1e-9.
+  tests/table.potfree.test.ts l.180, row 7 (his stack at (0.11, 0.045), his own): the least gap 0.0 mm, stack.Sal.14; the bar 3 mm.
+NOT RED: rows 2 to 6 and 8. The print: 60 places least 5.5 mm; the keys, 45 stacks, least 5.5 mm; l.180's other rows least 6.7, 6.7, 3.7 mm.
+THE NEW FILE (kit/notes/b7763/t.1cf87805.potpairs.out.txt): 11:55:25 to 11:55:27 AM; exit 0, 2.047 s of the 60; Tests 5 passed (5). Lows: memory 7,181 MB, / 1,874 MB. The counts printed, as the fifteen come to lie / after all lie; levels:
+  nothing in the ring 0 / 0; 8 levels, 48 mm.
+  (0, 0.09), his own 0 / 0; 11 levels, 66 mm.
+  (0, 0.09), taken 0 / 0; 11 levels, 66 mm.
+  (0.11, 0.045), his own 3 / 3; 9 levels, 54 mm.
+  (0.11, 0.045), taken 0 / 0; 10 levels, 60 mm.
+EACH FORECAST (45.225, not re-worded): K1 STOOD (piece 3, the number; the print drops the last 0). K2 STOOD (5.5 mm). K3 STOOD. K4 STOOD. K5, K6 STOOD (6.7). K7 STOOD (RED at l.180, 0.0 mm, stack.Sal.14). K8 STOOD (3.7). K9 STOOD (2 of 8, exit 1, 3.046 s). K10 STOOD (exit 0, 4.812 s). P1 STOOD. P2 STOOD. P3 STOOD. P4 STOOD (3 / 3, 9 levels). P5 STOOD. P6 STOOD (5 of 5, exit 0, 2.047 s). The levels forecast (8, 11, 11, 9, 10) are the print's.
+THE SUM AGAINST THE PRINT, another road: the 60 gaps of l.180's four rows are sum9's to 0.1 mm, 60 of 60.
+NOT READ BY THESE STARTS: the other files of the table (none run); a row with a lain heap and stacks on their way at once; the night.
+A read on scratch calls no bar MET. No retry, no further start. Nothing named, offered or laid.
+READS NAMED NOW for B7763 5 (after the mail), reading only: my own sums; and to know how the night sends up to four on one count: src/scenes/table/money.ts pushToPot l.149 to l.158 (read already) and the callers of pushToPot and toPot in src/scenes/table/*.ts (a grep of their lines).
