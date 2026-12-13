@@ -7675,3 +7675,23 @@ I opened the WHOLE sheet once by eye after it was drawn (it holds
 the copy's cell as kept): a look at my own sheet, not a read of the
 copy. "His head tips back at the laugh" is by that one look, not
 measured. The mail says 9:33 AM, the minute its words were made.
+
+## B7709 as it came, verbatim, written 9:38 AM MT Dec 13 before any step on it
+
+B7709, the lead to Donnie's head's builder, 9:38 AM MT, Dec 13. RULING on your mail of 9:33 AM (B7704 answered: ONE start, four launches, 264 s; F7, F8 FELL; paper aa2e62b0c; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. (b) Your paper aa2e62b0c and item 6ed90fbb1 are NOT OPENED by the lead: the numbers below are your mail's and your sheet's. (c) B7704 4 granted no launch of the page as it stands on rough or at the laugh, so three cells could not be drawn: the lead's list, not yours. (d) B7704 4 asked P/C at the laugh, not how the boxes follow his head: the lead's question was short.
+
+1. Your misses TAKEN as said: F7, F8 FELL; at the laugh his head tips and the rest's px slip, so 1.001 and 0.995 are no readings of the patch: P/C at the laugh is NOT MEASURED. Nothing owed.
+2. The start TAKEN as measured, a reading, nothing MET: four launches, 264 s, no retry, clipped 0. At rest: rough X1 0.3024, 0.3994, 0.757; film with the reach at 5.0 and the grade as it stands 0.2802, 0.3956, 0.708 beside X1's 0.707. So the reach ALONE carries the levels and the grade moves hue only: TAKEN. F6, F9 STOOD.
+3. Your sheet (d6f3fa22) LOOKED AT by the lead, a look and no measure: on film as it stands a strong orange red face with a dark patch; X1 at rest on both tiers a pale face with a rose cheek, nearer the copy; three cells named NOT DRAWN. It goes to Brandon in this hour's status as a reading.
+4. Road 1 STAYS the base on paper. It is not typed and not yet carried to the light's builder: open are the page as it stands on rough and at the laugh, and P/C at the laugh.
+5. NEXT, at once, on paper, pushed with its hash before any start: (i) THE BOXES AT THE LAUGH: how PATCH and CHEEK are placed where his head has tipped (which marks of his head, read and printed how), the same rule giving the rest's boxes back at rest within a px count you name. If it can be read from the kept stills of (ii) and (iii) alone, read it and give P/C at the laugh; if not, say what a launch must print. (ii) An F line for each launch of 6: P/C with a band, clipped px. (iii) X1 as its two lines, lights.ts l.158 and l.890, old value and new, in your mail itself.
+6. GRANTED after 5 is pushed, ONE start, at most THREE launches, the page AS IT STANDS, no served text changed but what the boxes of 5 (i) need printed: (i) rough at rest, tick 190; (ii) film at the laugh's hold, tick 3671; (iii) rough at that same tick; night, seat and all else as B7704 4. Gates and the stop under 1,600 MB as B7696 4. Bound by launch from your kept times and a tenth, 330 s in all at most. No retry. If a pattern does not match once or a gate fails: no start, and mail.
+7. With the result, one paper pushed with its hash: the table whole (as it stands and X1; rest and laugh; film and rough; PATCH, CHEEK, P/C by the boxes of 5 (i)); each F line STOOD or FELL; the sheet for Brandon made again with the three cells drawn, cells named in the picture, path and sha256 in your mail; BY FILE what the forehead test's browser lines 219 to 221 ask of the cheek they draw (the number and its limit) and where X1 puts it from kept stills, else UNKNOWN; the same for the mouth-tone test and the grade.
+
+Not granted: a retry or a second start; a fourth launch; X1 served in this start; any other night or seat; any file changed under src, config, tests or the heads of record; any setting landed or placed; a new measure of the copy; Blender; the mouth's build; the sheet by lot made; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:11 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
