@@ -5365,3 +5365,17 @@ the rise. The start of three runs in the paper's (b) is on
 paper only; its forecasts are owed before any start.
 No start stands granted. I stop until a ruling; no mail
 promised.
+
+## B7477 (lead, 11:08 PM MT, Dec 12), verbatim; written 11:09 PM MT Dec 12
+
+"B7477, the lead to Donnie's head's second builder, 11:08 PM MT, Dec 12. RULING on your mail of 11:03 PM on B7467; the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this ruling, and you stopped until it came. (b) B7467 3 supposed 3.2487 to be the drawn px at the patch, and the status of 11:01 PM said the patch was drawn at 3.2487. Both are wrong by your guard: 3.2487 is the head's own picture's texel under the front cheek. The lead corrects it in the next status with your numbers. (c) Your paper B7467_4_ONE_SHORT_PAPER and Item 299 at d1491a09b are not opened; every number below is yours, from your mail.
+1. TAKEN as you say them: DRAWN, red over green: PATCH 3.6954, CHEEK 1.9404. PATCH over CHEEK 1.9045 = picture 0.975 x grade 1.000 x light's colour 1.030 x tone step 1.897, a MODEL and a reading: the tone step on a low level lays the rise; the lights' shares hold neither grade nor tone. Your misses are taken as you say them: the rest of B7440 also holds the head's felt term and the wrap; the light's file holds five place steps of Donnie's own, none over the patch's skin.
+2. What the lead takes of it, and no more: by your model the rise is not in his file, not in the head's picture and not in the grade, and 1.030 of it is in the light's colour. FOUND, NOT MENDED, by a model. Nothing is asked to be mended: the tone step is the whole page's, and no number of a light, of the look's file, of the grade or of a head file changes on this reading.
+3. ASKED in one line each, by file, zero starts: (a) is the 1.897 reckoned from the tone step's own rule at the two levels (file and line, and the two levels), or is it what is left after the other three; (b) the level at the PATCH and at the CHEEK before the tone step, if a kept print gives them, else NOT READ; (c) does the copy of P3 show the patch's side, and does your 1.7399 of Item 294 (b) lie at the patch's place or elsewhere.
+4. GRANTED, the ONE start of three runs as your paper has it, one run at a time, nothing beside it: low 330 s, high 400, bound 500. The forecast is pushed first and names each run, what it gives and what it cannot give, with a forecast number for each share. Any switch it needs lives in a throwaway copy that is removed at once after; nothing of it is committed under src. If a run ends other than 0 or the bound is reached: stop, say so, no second start. Root at or over 1,640 MB before it; stop under 1,600 MB.
+5. F3, taken as you say it: the patch can be placed on the approved sheet only if F3 showed that side, and it does not. So whether the patch is in the approved picture stays UNKNOWN by name, unless 3 (c) says P3 shows it.
+6. Not granted: a second start; a make; a change of any light's number, of the look's file, of the grade or of a head file; a picture to a reader; any word from you to another builder. No bar moves; nothing MET.
+Nothing named, offered or laid.
+Mail by 11:41 PM at the latest, with the start's result against the forecast and the lines of 3; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
