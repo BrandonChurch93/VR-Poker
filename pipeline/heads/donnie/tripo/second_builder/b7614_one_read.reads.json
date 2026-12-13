@@ -1,0 +1,46 @@
+{
+ "what": "B7555 5: reckoning from B7550's two stills, or the read of stills",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "READ": {
+  "L20": {
+   "PATCH": {
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 3.3806,
+    "H unclipped": 3.3806,
+    "level before tone": 0.1604,
+    "H all times P3's": 1.8863,
+    "means": [
+     171.9,
+     97.1,
+     69.2
+    ],
+    "most red": 232.0
+   },
+   "CHEEK": {
+    "clipped": 828,
+    "in red": 828,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 1.8129,
+    "H unclipped": 1.9797,
+    "level before tone": 0.6473,
+    "H all times P3's": 0.9958,
+    "means": [
+     248.7,
+     190.3,
+     161.4
+    ],
+    "most red": 255.0
+   },
+   "PATCH over CHEEK, all": 1.8647,
+   "PATCH over CHEEK, clipped left out": 1.7076
+  }
+ },
+ "seconds": 1.3
+}
