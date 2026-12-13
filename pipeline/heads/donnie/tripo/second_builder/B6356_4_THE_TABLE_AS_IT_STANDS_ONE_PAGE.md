@@ -8003,6 +8003,45 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   run's least at about 2,300 MB).
   Nothing removed, mended, named, offered or laid.
 - Tally: 816 cells, 185 not held, 5 not judged.
+286. Added 6:27 PM MT Dec 12: B7308 2 to 5: the rule of the pass over rr3, the removal and the start's forecast, before the pass.
+  Pushed before the pass. Nothing removed yet.
+  Item 286 (B7308 2 to 5): THE RULE OF THE PASS OVER rr3,
+  THE REMOVAL AND THE START'S FORECAST, pushed BEFORE the
+  pass. pgrep 0. Nothing removed yet.
+  THE PASS (list_a_folder_by_path_bytes_sha256.tool.py,
+  parsed once by py_compile; no start): every file of
+  /dev/shm/rr3 by path, bytes and sha256 into
+  b7308_rr3_every_file_by_path_bytes_sha256.tsv, pushed
+  with the next item. The files are not pushed.
+  MY RULE FOR "NOT A PICTURE": a picture is a file ending
+  .png .jpg .jpeg .webp .gif .bmp .exr .hdr; EVERY other
+  file is not a picture (a head file .glb too, if one lies
+  there). Their MB together, by the files' bytes, against
+  the lead's 60 MB: under it, each is copied with its path
+  to /tmp/w/s1_rr3_not_pictures on root and hashed again
+  there; at 60 MB or more none is copied and I say the MB
+  by ending.
+  THEN: rr3 removed from /dev/shm (rm -rf of that one
+  folder; x, f, t and all else untouched); memory's
+  available column and root read and said.
+  THEN the ONE start, alone, as items 281 and 283 have it
+  (the tool 44ddc4aa, the scratch head fbb5e51c, the wall
+  440 s; files under /dev/shm/s1/b7308); gates as before:
+  3,300 MB of memory available, 1,640 MB of root.
+  FORECAST:
+  F7. rr3: 1,463 files, 830 MB (the paper of 1:51 PM);
+  most MB are pictures; not pictures under 60 MB (a guess:
+  I have no paper on its endings).
+  F8. After the removal memory's available column stands
+  at 5,150 to 5,260 MB idle (4,340 now); root within 70 MB
+  of 2,201 MB (the copy).
+  F9. The start: 374 s; least memory 2,350 to 2,560 MB in
+  run A (two stopped starts were at 1,592 and 1,583 MB and
+  may have been falling yet), B and C within 100 MB of A's.
+  F1, F2, F3, F5 as item 281.
+  Nothing mended, named, offered or laid. No head file of
+  record, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

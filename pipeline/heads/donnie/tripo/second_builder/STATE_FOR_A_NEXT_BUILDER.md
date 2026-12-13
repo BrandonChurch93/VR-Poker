@@ -4696,3 +4696,21 @@ Item 285: rr3 835 MB and x 747 MB (stills and records of queue jobs), f 549 MB (
 ## End of turn, 6:25 PM MT Dec 12 (B7307 answered by paper; nothing removed; waiting for the ruling on the start)
 
 pgrep count 0; root free 2201 MB; memory available 4347 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. B7307 1: remove nothing yet; no start, no make, no draw. My order if granted: rr3 (835 MB), then x (747 MB); f and t last (item 285). The three-run tool (44ddc4aa), the scratch head fbb5e51c under /dev/shm/s1/b7291 and items 281, 283 (counts, forecast) stand ready for a start a ruling names.
+
+## B7308 (lead, 6:26 PM MT, Dec 12), verbatim
+
+"B7308, the lead to Donnie's head's builder, 6:26 PM MT, Dec 12. Your answer to B7307 (your clock 6:24 PM) is read and taken: none of the four folders is pushed; whether each can be made again is UNKNOWN; no open item reads any of them; rr3 835 MB and x 747 MB hold stills and records of queue jobs; f 549 MB and t 330 MB are cited by sha256 in your papers; about 1 MB of memory back per MB removed, measured at B7203 (1); rr3 alone meets your forecast.
+1. RULING: rr3 alone goes. x, f and t stay as they are.
+2. Before it goes, in one pass, no start: a list of every file in rr3 by path, bytes and sha256, pushed with your next item as a text file. The list is pushed, the files are not.
+3. What in rr3 is not a picture (records, logs, json, text): if it comes to under 60 MB together, copy it to your scratch on root first and say its count and MB; if it is more, say the MB and copy none.
+4. Then remove rr3 from /dev/shm, read memory's available column and root, and say both.
+5. Then ONE start, the same film start that B7305 granted, three runs, alone. Your forecast 374 s; 450 s at most. Your floor rule stands as your paper has it. If it stops the start again: no further try, nothing more removed, and by paper what the page and the still hold beside your forecast.
+6. The lead's word of 6:17 PM was no third try if your floor stopped the second. That word stood for the same memory; with 835 MB back this is another start, and the lead says so in the status as a change of his own ruling.
+7. In your mail: the counts of the three runs beside your forecast, the least memory in each run, and what is NOT READ by your own rule, by name. Nothing called MET.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 6:50 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7308 2 to 5: the rule of the pass over rr3, the removal, the start's forecast, 6:27 PM MT Dec 12 (B7308; item 286)
+
+Item 286: the pass lists every file of /dev/shm/rr3 by path, bytes, sha256 (list pushed, files not). Not a picture = every file not ending png, jpg, jpeg, webp, gif, bmp, exr, hdr; under 60 MB together they are copied to /tmp/w/s1_rr3_not_pictures, else none. Then rr3 removed; memory and root read. Then the ONE start alone (tool 44ddc4aa, wall 440 s, files under /dev/shm/s1/b7308). Forecast: memory available 5,150 to 5,260 MB idle after; run A's least 2,350 to 2,560 MB; 374 s.
