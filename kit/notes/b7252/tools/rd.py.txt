@@ -1,0 +1,45 @@
+import re,sys,collections
+F=sys.argv[1]
+P=collections.defaultdict(dict)
+for l in open(F):
+    m=re.match(r'ZZH (\S+) tick (\d+): Sal "([^"]*)"\.(\d+) since (\d+) until (\d+); the drawn card to Sal\'s R hold ([\d.]+) mm, to his L hold ([\d.]+) mm; where (\w+), spot (\w+), path (\w+); giver\'s steps (.*)',l)
+    if m:
+        d=P[m[1]].setdefault(int(m[2]),{}); d.update(act=m[3],var=m[4],since=int(m[5]),R=float(m[7]),L=float(m[8]),where=m[9],spot=m[10],gs=m[12].strip())
+        continue
+    m=re.match(r'ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)(.*?); steps (.*?); stamp (.*?); fan',l)
+    if m:
+        d=P[m[1]].setdefault(int(m[2]),{}); d.update(step=float(m[3]),dr=(float(m[4]),float(m[5]),float(m[6])),w=(float(m[7]),float(m[8]),float(m[9])),part=m[10],steps=m[12],stamp=m[13])
+def dist(a,b): return sum((x-y)**2 for x,y in zip(a,b))**.5
+for i in sorted(P):
+    T=sorted(P[i]); 
+    print("==",i,"ticks",T[0],"-",T[-1],len(T))
+    # part runs
+    runs=[];
+    for t in T:
+        p=P[i][t].get('part')
+        if runs and runs[-1][0]==p and runs[-1][2]==t-1: runs[-1][2]=t
+        else: runs.append([p,t,t])
+    print(" parts:", "; ".join(f"{p} {a}-{b}" for p,a,b in runs))
+    acts=[]
+    for t in T:
+        a=P[i][t]['act']
+        if not acts or acts[-1][0]!=a: acts.append([a,t])
+    print(" Sal:", "; ".join(f"{a} from {t}" for a,t in acts))
+    st=[]
+    for t in T:
+        s=P[i][t]['steps']
+        if not st or st[-1][0]!=s: st.append([s,t])
+    print(" steps:", "; ".join(f"[{s}] from {t}" for s,t in st))
+    sm=[]
+    for t in T:
+        s=P[i][t]['stamp']
+        if not sm or sm[-1][0]!=s: sm.append([s,t])
+    print(" stamp:", "; ".join(f"[{s}] from {t}" for s,t in sm))
+    mx=max(T,key=lambda t:P[i][t]['step']); print(f" greatest step {P[i][mx]['step']} mm at {mx} ({P[i][mx]['part']})")
+    for p,a,b in runs:
+        tt=[t for t in T if a<=t<=b]; m2=max(tt,key=lambda t:P[i][t]['step']); 
+        ys=min(tt,key=lambda t:P[i][t]['dr'][1])
+        print(f"  {p} {a}-{b}: greatest step {P[i][m2]['step']} at {m2}; R {min(P[i][t]['R'] for t in tt)}..{max(P[i][t]['R'] for t in tt)}; L {min(P[i][t]['L'] for t in tt)}..{max(P[i][t]['L'] for t in tt)}; least drawn y {P[i][ys]['dr'][1]} at {ys}; drawn-to-world {dist(P[i][a]['dr'],P[i][a]['w']):.1f} -> {dist(P[i][b]['dr'],P[i][b]['w']):.1f}")
+    for t in [int(x) for x in sys.argv[2:]]:
+        if t in P[i]:
+            d=P[i][t]; print(f"  @{t}: {d['part']} step {d['step']} drawn {d['dr']} R {d['R']} L {d['L']} where {d['where']} Sal {d['act']} to-world {dist(d['dr'],d['w']):.1f}")
