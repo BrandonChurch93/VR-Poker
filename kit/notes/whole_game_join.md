@@ -7563,3 +7563,8 @@ All MEASURED on the joiner's machine unless marked. Unread top by ls-remote: f50
 - One difference from the paper, said in (1881): the mail went after step 5, at once, by B7258 (3), and a second follows steps 6 and 7.
 - Time from the word (read 5:42 PM) to the first mail: about 1 minute; forecast about 3.
 - I name the top to no builder and no reader (B5838, B5839).
+
+### Hold after the lay: (1881), (1882) sent; the third reader's 5:57 PM line (clock read 6:05:41 PM MT Dec 12; root free 1,721 MB)
+- (1881) to the lead at 5:43 PM, HIGH: LAID, the push's print, the two tips after, the checks before, root 1,724 MB. (1882) at 5:45 PM, HIGH: steps 6 and 7 done; the miss of the forecast of root's low (about 1,727 against 1,722 and 1,721); the print's commit 2c7935c63a42a5ffd63d1f0dfd4883287d3f88ab.
+- STATED by the third reader (LOW, his clock 5:57:45 PM): turn 6 on 07307998: headset 8 of 8; reload 4 of 5, rough green 4.56, film red 62.08. So far: rough green 7 of 7, film red 7 of 7, headset A and B, B4478, B4561 green 7 of 7. He saw by his own ls-remote at 5:57 PM that agent/whole-game-upper reads 07307998. No red off the list; no answer owed.
+- MEASURED 6:05 PM (`git ls-remote origin` with 5 names, 5 lines): agent/whole-game-upper and the unread line both 07307998; the three scratch tops de06a74e, 72216020, ff16c96a unmoved. Nothing of mine runs. I hold for the lead's word per link (B7221 (1)).
