@@ -6728,3 +6728,47 @@ Counts are from 28,623. Each part FALLS if the print says otherwise.
    100 to 300 mm. hand_R on the line of 28,649: over 20 mm where 0743e0b4 has 0.0 (I hold this 6 in 10). On 28,648: 54.2 mm as on
    0743e0b4, within 5.
 The hold stays FOUND, NOT MENDED whatever this print says. NOT DONE: C3; T1's line; the 14 test files; a test of record; a build; film.
+
+## 45.108 B7574 7: the ONE start on the third play (seed 3) against the forecast of 45.107 (3181b714): TWO FALLS
+
+Written at 2:27:13 AM MT (clock read by the command that wrote this line). / free 1903 MB, memory available 7359 MB (MEASURED).
+Mended, 45.107: "vince.action.push-a-bet.2" is src/scenes/men/pushsteps.ts l.12, not l.11. The number 60 stands.
+
+THE START (MEASURED): pgrep 0; one read: / free 1,920 MB, memory 7,348 MB. ONE start of ONE process on c3d3f898 with the one
+untracked probe (taken out after; tree clean): START 2:24:50 AM, END 2:25:34 AM (the script's clock), exit 0, 1 passed, 44.36 s
+(forecast 43, low 37, high 52, bound 65). / free 1,920 MB after, memory 7,359 MB. Print: kit/notes/b7574/c.c3d3f898.s3.Vince.txt
+(435, 168 and 168 lines); read by kit/notes/b7574/read.py.txt. No bar MET, nothing named. "Drawn" is the reader's place; no picture.
+
+### The falls (counts from 28,623)
+
+FALL 1, part 4: on counts 2 to 25 I forecast "as-the-world". The print: "goes" on counts 2 to 16 and "landed" on 17 to 25, with
+"steps touch 9007199254740991 letGo 9007199254740991 alone true". The stack is drawn going alone to the middle and lying there
+(-15.3 749.0 9.5) while the world keeps it on his pile; on count 26 it is drawn on his pile again ("stands").
+FALL 2, part 5: "drawn 0.0 mm off the world on counts 0 to 36" holds on counts 0, 1 and 26 to 36 only. On 2 to 25 the drawn place
+is up to 382.8 mm off the world (counts 17 to 25).
+THE LINE, by file: src/scenes/table/handsteps.ts l.472 to l.473, `aloneSteps`: `known > move.first` gives a move that goes
+alone; asked at src/scenes/table/onmove.ts l.44. His top up is written at 28,624, the stack's first is 28,623: later, so alone.
+Donnie's top up is written on the stack's own first tick on both of his plays: not alone, "as-the-world". The line is on 0743e0b4
+too (l.456 there; the two files differ from it by handsteps.ts +16 -0 only). I did not read it for the forecast: my miss.
+NOT READ: what 0743e0b4 or 9bb19190 draw on these counts by this probe (on 0743e0b4 the world itself went to the middle then).
+
+### HELD
+
+| forecast | print |
+|---|---|
+| 1. stack's "first 28623"; "top up.0 since 28624" | the same; clip vince.action.top-up-his-money.1 |
+| 2. "ante.1 since 28648", vince.action.push-a-bet.2 | the same; idle from 28,752 |
+| 3. ONE stack, stack.Vince.20, "ante nth 0 of 1" | the same; no other stack in the print |
+| 4. the rest: "hidden true" 0 lines; stands 0 and 1; the stamp "first 28648 since 28648 known 28648 by ante" from the line of 28,649; stands 26 to 36; "touch 28660 letGo 28708 alone false"; rides 37 to 85; goes from 86 | the same; landed from 100; as-the-world from 123 |
+| 5. the world's place: -397.6 743.0 28.4 | -397.6 743.0 28.4 on all of counts 0 to 36 (and 37 to 86) |
+| 6. leaves pile 0 on 87; at rest from 117, within 8 | 87; 123 (end -15.3 749.0 9.5) |
+| 7. ride over 38.8 and under 250 mm; after the let go 100 to 300; hand_R on 28,649 over 20 mm; on 28,648 54.2 | 99.0 mm (count 85); 180.7 mm (count 95); 22.4 mm (parts 13.3 -1.5 18.0); 54.2 mm |
+So the height by the reading of 45.107 (a) held: 743.0.
+
+### More that the print has
+- hand_R steps 72.7 mm on 28,652, 28,656 and 28,660 (counts 29, 33, 37; parts 61.5 -7.9 38.0 on the first). On 0743e0b4 the same
+  ticks have 52.1, 53.7 and 52.5 mm (kit/notes/b6759/n.0743e0b4.s3.Vince.txt). The largest step of the span is 72.7 mm.
+- His wrist is 289.0 mm from the stack on 28,623. His hold is 5.9 mm from the drawn stack at the touch and at the let go.
+- The last count the drawn place is over 1 mm off the world: 121.
+
+The hold stays FOUND, NOT MENDED. NOT DONE: C3; T1's line; the 14 test files; a test of record; a build; film.
