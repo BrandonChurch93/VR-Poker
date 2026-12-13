@@ -6097,3 +6097,46 @@ Donnie's numbers as the one line in the probe would write them (NOT TYPED):
 | `waitMost` | 90 | a choice of mine, over 80 (RECKONED) |
 
 Mended in the commit after 593e6958: one sentence of 45.94 made plain (no number or line changed).
+
+## 45.95 B7528 2: the road, by one read of every line that reads data.path on 796aa9b7 (zero starts; written before a line is typed)
+
+Written at 12:28:01 AM MT (clock read by the command that wrote this line). / free 1909 MB, memory available 7354 MB (MEASURED).
+
+THE ROAD: R2. The reason: R2 differs from R1 only inside `pushToPot` itself, between the last of the 10 lines and each
+stack's own `startPath` (which writes `path = true` on both roads, cards.ts l.139). In that span four lines that read
+`data.path` can run, and none of them moves the stack, draws it, takes a hold off it or stamps it.
+
+The grep: `(data\??|\bd)\.path\b` under src on 796aa9b7: 84 lines in 24 files (MEASURED). 13 write only, 1 writes and reads
+(bought.ts l.452), 2 are comments (cards.ts l.246, letgo.ts l.2581): 69 lines read. (My first grep, `data\.path`, gave 58
+lines and missed `data?.path` and `d.path`: 26 lines more.)
+
+### In the span where R2 differs (inside pushToPot; no step, no draw and no physics runs there)
+
+| line | reader | what it does with the laid stack (where "man", spot "pile", path true by R2) |
+|---|---|---|
+| money.ts l.146 | `waitingTopUp` | gives its number in the top up: the answer the hold asks for |
+| money.ts l.297 | `freePotPlace`, through `toPot` of a stack before it | not the pot's yet, so `continue`: it holds no heap place and bars none. On R1 (path false) the next line, l.301 `where !== "table"`, passes over it the same |
+| money.ts l.292 | `freePotPlace`, the low kinds | a stack is not a low kind: not reached |
+| cards.ts l.119 | `startPath`, its own | path true but a stack has no `fanDx`: nothing dropped |
+
+`stampMove`, `dropHomeWay`, `dropStackHold`, `holdStack`, `stampTop` read no `data.path` (handsteps.ts: 0 lines by the grep).
+The stamp is written by `startPath` whatever `path` is. So none moves it, draws it as moving, takes its hold off or stamps it: R2.
+
+### On the counts it waits (the SAME stack on both roads: where "man", spot "pot", path true, pathT0 ahead, heldSince set)
+
+| readers | what each does with it |
+|---|---|
+| cards.ts l.361 `stepPaths` | before pathT0 `pathAt` gives `from` (l.199; `waitX` is deleted by a way with no start point, l.152) and its own q: it writes the place it lies at. Not moved; `where` stays "man" |
+| warm.ts l.73 | the warm up's loop of `stepPaths`: not on a night's tick |
+| draw.ts l.1968; onmove.ts l.31, l.168 | not "at rest" (where "man"), so drawn by the reader each frame; l.31 and l.168 read where and whether it lands. What is drawn is the stamp's, not `path`'s (see the forecast, 45.96) |
+| things.ts l.169, 171, 532, 600, 614, 647, 652, 1504, 1659, 2512; letgo.ts l.2342, 2381, 2434, 2574, 2675; takeoff.ts l.133, 265; peanut.ts l.56, 133; queries.ts l.98, 147; hands/table-port.ts l.71, 209, 227, 296, 389; shop/cap.ts l.112, draw3d.ts l.2443, takeoff.ts l.146; bought.ts l.393 | a thing on a path is no ground, not free, not at rest, not to be taken: each passes over it (or, table-port l.227, l.296 and queries l.147, ask `where === "air"`, which it is not). None moves it |
+| landing.ts l.881 `asCounted` | counts it where it WILL stop (its heap place), not on pile 0 |
+| landing.ts l.1189 | asks `where === "away"`: not reached |
+| money.ts l.297 (another seat's payment) | the pot's and on a way: holds its heap place (`toX`, `toZ`), as any payment on its way |
+| sal/built/moneyway.ts l.59 `moneyOnWay` | `tick < pathT0`: passed over while it waits |
+| sal/built/serve.ts l.277, sal/puppet/system.ts l.135, men/lookhold.ts l.106, capture/pagewords.ts l.23, ui/system.ts l.685; cards.ts l.513, 753, 766, 1084, 1092, 1120, 1163, 1184, 1229, 1267; draw.ts l.1838; index.ts l.146, 155, 255; letgo.ts l.621, 2421; queries.ts l.153, 218; ahead.ts l.49; table-port.ts l.69, 194; bought.ts l.452 | cards alone, or a way of another kind (`goN`, `homeN`, `takeSince`, `bought`), or a thing in a hand: not reached by this stack. Read by the line's own condition, not each function to its end |
+
+FOUND beside the road, the same on R1 and R2 and on c1b279ea (there for counts 0 to 11, here for the whole wait): the ground
+and landing readers pass over the four while they lie on pile 0, so a thing laid or landing on Donnie's pile 0 in those
+counts would be laid as if they were not there. Whether anything is on this night: UNKNOWN by file.
+Not read: the 26 files under tests that name `data.path`; the functions above past their own condition.
