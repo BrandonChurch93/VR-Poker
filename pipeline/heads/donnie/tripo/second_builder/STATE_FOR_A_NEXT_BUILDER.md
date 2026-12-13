@@ -6474,3 +6474,27 @@ Not granted: any start; any line under src, config or tests; a build; film; any 
 Nothing named, offered or laid. No bar MET.
 Mail by 4:45 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7619 5: the reads named before any is made, 4:14 AM MT Dec 13
+
+Zero starts. No browser, no server, no build. The reads, each by file:
+(a) my own tool one_start_runs_X_then_Y_one_text_each.tool.mjs, my own
+b7610_env.sh and my own record b7614_one_start.L20.record.json: what
+the tool keeps of the served text and what it could print back.
+(b) the join's tree /tmp/w/j3 at 0743e0b4e, read only:
+src/world/lights.ts, src/world/look.ts, config/look.json, and a search
+under src for the names those lines use: what besides the reach
+reaches the patch, with its line.
+(c) my own papers and STATE: where the 719 and the patch's bands are
+written.
+(d) my scratch stills A (/dev/shm/s1/b7308, 76ae4be2) and L20
+(/dev/shm/s1/b7610, c71e6b55) with the fit /dev/shm/s1/b7328/fit.npz
+and my own b7610.driver.py reads: where, px by px, the reckoning at
+0.20 ran under the measure. If a new read tool is needed it is pushed
+and parsed before it runs.
+NOT read: P3's or F3's copy; anything in references/approved; any
+paper of the light's builder's. Rule for 716 and 683, set here before
+any read: the under-run at 0.20 is carried to 0.15 two ways, as a
+ratio (already in 716 and 683) and as a plain count added to the
+reckoned 694 and 627; the span of the four is what stands, and if 719
+lies inside the span it is NOT CALLED.
