@@ -1,0 +1,79 @@
+capped: root 2169 MB, /dev/shm 3278 MB, memory 6474 MB free, 10:36:08 PM
+gt17_min.py | the bound 60 s | at the start root free 2168 MB, memory available 6474 MB (no run with either under 1,640 MB), /dev/shm 3277 MB
+######## (0) THE FILES: rough public/assets/men/vince-head.rough.glb, 3539896 B, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f (the placed rough) | the shapes pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, sha256 ef290497c13af0ffb31ff4a5780939297db345921092233b499272088b7df014, 22 shapes named
+   THE CONTROLS: the band 26 points, 32 sides; over 90 degrees 0 at rest, 1 at the fold's laugh; the greatest 167.0 (unrounded 166.9871) between triangles 4022 and 4023 : HOLDS | 1776 stands -0.4721 mm across the shared side at rest and 0.7400 at the fold's laugh (plus = on 1870's side) : HOLDS | the across way at the fold's laugh (0.025, -0.998, -0.064) : HOLDS
+   THE WAY u (the across way turned about, away from 1870; fixed for every face): (-0.0255, 0.9976, 0.0643) | points of the head's draw that stand at 1776's place: 1 (1776 alone is moved) | jawOpen's own move of 1776 at weight 1: 59.147 mm
+######## (1) THE AMOUNT. Faces read: 13 of 13; of them carrying jawOpen (weight over 0): 7: the fold's laugh (the spec) 0.3600; presets.json faces.laugh 0.3000; row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) 0.5000; the faces' own laugh (gt11_rows.py OWN) 0.3600; the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) 0.3600; Dec 9's draw, rough close_laugh (weights.jsonl) 0.3600; Dec 9's draw, rough close_speak_t14 (weights.jsonl) 0.3843
+   the search: a from 0.005 mm by steps of 0.005 mm to the reach of 6.000 mm, along u
+   the fold's laugh (the spec) | jawOpen 0.3600 | the placed: the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | its own least a: 2.060 mm (1776 then moved 0.742 mm) | 90 or over again at: not inside the reach
+   presets.json faces.laugh | jawOpen 0.3000 | the placed: the side 4022 - 4023 153.74, 1776 stands +0.5080 mm across | its own least a: 1.700 mm (1776 then moved 0.510 mm) | 90 or over again at: not inside the reach
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000 | the placed: the side 4022 - 4023 155.45, 1776 stands +1.2276 mm across | its own least a: 2.460 mm (1776 then moved 1.230 mm) | 90 or over again at: not inside the reach
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600 | the placed: the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | its own least a: 2.060 mm (1776 then moved 0.742 mm) | 90 or over again at: not inside the reach
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600 | the placed: the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | its own least a: 2.060 mm (1776 then moved 0.742 mm) | 90 or over again at: not inside the reach
+   Dec 9's draw, rough close_laugh (weights.jsonl) | jawOpen 0.3600 | the placed: the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | its own least a: 2.060 mm (1776 then moved 0.742 mm) | 90 or over again at: not inside the reach
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | jawOpen 0.3843 | the placed: the side 4022 - 4023 142.10, 1776 stands +1.0687 mm across | its own least a: 2.835 mm (1776 then moved 1.089 mm) | 90 or over again at: not inside the reach
+   THE AMOUNT: 2.835 mm at weight 1 (the least a at which the side reads under 90 at every one of the 7 faces) | set by: Dec 9's draw, rough close_speak_t14 (weights.jsonl) | some face reads 90 or over again at: no a inside the reach
+######## (2) WITH THE AMOUNT 2.835 mm, AT EACH FACE: row A (the band's sides), the side 4022 - 4023, 1776's added move, 1776's place across the shared side in that face's own frame
+   the fold's laugh (the spec) | jawOpen 0.3600
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across
+      with the amount: 1776 moved 1.021 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 31.36, 1776 stands -0.2806 mm across
+   presets.json faces.rest | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | every side of the band reads as placed
+   presets.json faces.laugh | jawOpen 0.3000
+      the placed: sides over 90: 1, the greatest 153.7 (4022, 4023), the side 4022 - 4023 153.74, 1776 stands +0.5080 mm across
+      with the amount: 1776 moved 0.850 mm | sides over 90: 0, the greatest 43.3 (4106, 4144), the side 4022 - 4023 34.75, 1776 stands -0.3399 mm across
+   presets.json faces.scowl | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 56.0 (1609, 4110), the side 4022 - 4023 4.30, 1776 stands -0.4281 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 56.0 (1609, 4110), the side 4022 - 4023 4.30, 1776 stands -0.4281 mm across | every side of the band reads as placed
+   presets.json faces.sideEye | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 56.8 (1609, 4110), the side 4022 - 4023 2.86, 1776 stands -0.4412 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 56.8 (1609, 4110), the side 4022 - 4023 2.86, 1776 stands -0.4412 mm across | every side of the band reads as placed
+   presets.json more.smile | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 69.4 (1609, 4110), the side 4022 - 4023 16.19, 1776 stands -0.3553 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 69.4 (1609, 4110), the side 4022 - 4023 16.19, 1776 stands -0.3553 mm across | every side of the band reads as placed
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000
+      the placed: sides over 90: 1, the greatest 155.5 (4022, 4023), the side 4022 - 4023 155.45, 1776 stands +1.2276 mm across
+      with the amount: 1776 moved 1.417 mm | sides over 90: 0, the greatest 69.7 (4022, 4023), the side 4022 - 4023 69.72, 1776 stands -0.1880 mm across
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across
+      with the amount: 1776 moved 1.021 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 31.36, 1776 stands -0.2806 mm across
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across
+      with the amount: 1776 moved 1.021 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 31.36, 1776 stands -0.2806 mm across
+   the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json) | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 79.6 (1609, 4110), the side 4022 - 4023 20.21, 1776 stands -0.3149 mm across | every side of the band reads as placed
+   Dec 9's draw, rough close_rest (weights.jsonl) | jawOpen 0.0000
+      the placed: sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across
+      with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across | every side of the band reads as placed
+   Dec 9's draw, rough close_laugh (weights.jsonl) | jawOpen 0.3600
+      the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across
+      with the amount: 1776 moved 1.021 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 31.36, 1776 stands -0.2806 mm across
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | jawOpen 0.3843
+      the placed: sides over 90: 1, the greatest 142.1 (4022, 4023), the side 4022 - 4023 142.10, 1776 stands +1.0687 mm across
+      with the amount: 1776 moved 1.089 mm | sides over 90: 0, the greatest 89.9 (4022, 4023), the side 4022 - 4023 89.90, 1776 stands -0.0012 mm across
+######## (3) THE LAUGH'S RISE BY TENTHS (every weight of the faces' own laugh times t; my reckoning of a rise from no shape laid; the page's own blend is NOT READ)
+   t 0.0 | jawOpen 0.0000 | the placed: sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across | with the amount: 1776 moved 0.000 mm | sides over 90: 0, the greatest 48.1 (4051, 4052), the side 4022 - 4023 6.26, 1776 stands -0.4721 mm across
+   t 0.1 | jawOpen 0.0360 | the placed: sides over 90: 0, the greatest 46.5 (4051, 4052), the side 4022 - 4023 10.17, 1776 stands -0.3483 mm across | with the amount: 1776 moved 0.102 mm | sides over 90: 0, the greatest 46.5 (4051, 4052), the side 4022 - 4023 8.04, 1776 stands -0.4499 mm across
+   t 0.2 | jawOpen 0.0720 | the placed: sides over 90: 0, the greatest 45.1 (4051, 4052), the side 4022 - 4023 18.12, 1776 stands -0.2252 mm across | with the amount: 1776 moved 0.204 mm | sides over 90: 0, the greatest 45.1 (4051, 4052), the side 4022 - 4023 9.98, 1776 stands -0.4286 mm across
+   t 0.3 | jawOpen 0.1080 | the placed: sides over 90: 0, the greatest 43.8 (4051, 4052), the side 4022 - 4023 39.71, 1776 stands -0.1027 mm across | with the amount: 1776 moved 0.306 mm | sides over 90: 0, the greatest 43.8 (4051, 4052), the side 4022 - 4023 12.08, 1776 stands -0.4081 mm across
+   t 0.4 | jawOpen 0.1440 | the placed: sides over 90: 1, the greatest 101.2 (4022, 4023), the side 4022 - 4023 101.20, 1776 stands +0.0192 mm across | with the amount: 1776 moved 0.408 mm | sides over 90: 0, the greatest 43.9 (1609, 4110), the side 4022 - 4023 14.34, 1776 stands -0.3883 mm across
+   t 0.5 | jawOpen 0.1800 | the placed: sides over 90: 1, the greatest 142.2 (4022, 4023), the side 4022 - 4023 142.17, 1776 stands +0.1406 mm across | with the amount: 1776 moved 0.510 mm | sides over 90: 0, the greatest 44.1 (1609, 4110), the side 4022 - 4023 16.77, 1776 stands -0.3692 mm across
+   t 0.6 | jawOpen 0.2160 | the placed: sides over 90: 1, the greatest 155.1 (4022, 4023), the side 4022 - 4023 155.10, 1776 stands +0.2614 mm across | with the amount: 1776 moved 0.612 mm | sides over 90: 0, the greatest 44.3 (1609, 4110), the side 4022 - 4023 19.36, 1776 stands -0.3506 mm across
+   t 0.7 | jawOpen 0.2520 | the placed: sides over 90: 1, the greatest 160.7 (4022, 4023), the side 4022 - 4023 160.70, 1776 stands +0.3817 mm across | with the amount: 1776 moved 0.714 mm | sides over 90: 0, the greatest 44.4 (1609, 4110), the side 4022 - 4023 22.13, 1776 stands -0.3325 mm across
+   t 0.8 | jawOpen 0.2880 | the placed: sides over 90: 1, the greatest 163.8 (4022, 4023), the side 4022 - 4023 163.77, 1776 stands +0.5015 mm across | with the amount: 1776 moved 0.816 mm | sides over 90: 0, the greatest 44.6 (1609, 4110), the side 4022 - 4023 25.05, 1776 stands -0.3148 mm across
+   t 0.9 | jawOpen 0.3240 | the placed: sides over 90: 1, the greatest 165.7 (4022, 4023), the side 4022 - 4023 165.68, 1776 stands +0.6209 mm across | with the amount: 1776 moved 0.919 mm | sides over 90: 0, the greatest 44.8 (1609, 4110), the side 4022 - 4023 28.13, 1776 stands -0.2976 mm across
+   t 1.0 | jawOpen 0.3600 | the placed: sides over 90: 1, the greatest 167.0 (4022, 4023), the side 4022 - 4023 166.99, 1776 stands +0.7400 mm across | with the amount: 1776 moved 1.021 mm | sides over 90: 0, the greatest 44.9 (1609, 4110), the side 4022 - 4023 31.36, 1776 stands -0.2806 mm across
+######## (4) BESIDE, no part of the order's sum: the same search along the way of gt16's move d as printed there, (-0.052, 0.958, 0.283) made a unit: the amount 2.970 mm at weight 1, set by: Dec 9's draw, rough close_speak_t14 (weights.jsonl); 90 or over again at: no a inside the reach
+######## THE FORECAST (gt17_words.txt, not reworded):
+   R1 (the controls): HELD (above).
+   R2 (seven of the 13 faces carry jawOpen): 7 of 13 read : HELD
+   R3 (an amount inside the reach, from 2.700 to 3.200 mm): 2.835 mm : HELD
+   R4 (the face that sets it is Dec 9's close spoken at tick 14): Dec 9's draw, rough close_speak_t14 (weights.jsonl) : HELD
+   R5 (with the amount row A reads 0 over 90 at every one of the 13 faces): 1 or more at 0 faces : HELD
+   R6 (at the six faces without jawOpen nothing differs from the placed): faces without jawOpen 6, differing 0 : HELD
+   R7 (on the rise with the amount: never on 1870's side; never further than 0.800 mm on the other; row A's count 0 at every tenth): on 1870's side at t none | further than 0.800 mm at t none | row A's count not 0 at t none | the least and greatest place across: -0.4721, -0.2806 : HELD
+   R8 (exit 0 in 1 to 30 s; peak under 300 MB; root's free MB unchanged): 1.0 s, 54 MB, root 2168 MB then 2168 MB : HELD (the exit is the guard's line below)
+######## ended in 1.0 s (the bound 60 s) | the tool's peak of memory (ru_maxrss): 54 MB | root free 2168 MB, memory available 6445 MB | nothing was written but this print
+capped: exit 0
