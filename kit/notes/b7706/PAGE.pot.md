@@ -21,3 +21,45 @@ B7706 5, COULD money.ts TURN A STACK BY ITS PLACE: YES, by file it does so today
 WHICH I WOULD LAY FIRST: W2 with the mark. Ground: it is the table's own file alone, no test of record is red by its words, and it ends the rising wherever two flat things tie, not in the pot alone. What it costs in sight is said above and is the lead's to weigh: 19 more pairs a night lie through each other at rest. M2 cannot be laid while tests/table.potfree l.91 stands as written.
 
 THE ONE SCRATCH TRIAL I WOULD ASK, NOT GRANTED: a scratch tree on 07307998 with W2's lines typed in things.ts alone; ONE start, ONE process: tests/table.letgo, table.rankingput, table.sim, table.physics, table.dynamics, table.cards, table.potfree, table.rideover (8 files). Kept seconds for 3 of the 8 (table.dynamics 37.0 and 37.9 s, table.cards 20.2 and 20.4, table.potfree 0.4); for the other 5 I hold none: UNKNOWN. Bound 1,500 s. It counts rows; the count of risings on that tree is the second table's probe, his to run, the lead carries.
+
+---
+ADDED FOR B7710 (9:38 AM) 3, 4, 6: THE THIRD WAY, H. Forecasts by file on 07307998cb2eca1b0b812caa47e09c7a6c1c002a. Nothing typed, nothing run, nothing MET. Counts of landings and risings are the second table's, carried by the lead, not seen by me.
+
+H AS WORDED (a height set at the landing, place and turn as today) CANNOT BE WRITTEN TO STAY, in two lines:
+1. The height of a lying thing is not kept, it is read: things.ts l.1,191 (layAt) lays at ground + pileUnder, and pileUnderAt l.669 counts a lying thing only if it holds the lander's MIDDLE (footprintHolds, l.393 to l.415).
+2. A stack laid higher than that is woken at the next change near it (things.ts l.2,691: underside against restOf by more than 1e-6) and settlePiles (l.676 to l.682) lays it at restOf again: it drops.
+
+H AS A RULE CAN BE WRITTEN (called H below): for a pot stack over pot stacks, "lies under it" means the outlines cross, not that the middle is held. Then the landing reads the height by itself (cards.ts l.202 pathAt and things.ts l.1,191 both ask pileUnderAt with all heights read), and the wake pass and settlePiles read the same rule, so it stays. No heap laid ahead is needed; money.ts gets no line; potPlace and the turn stay.
+
+(i) LINES AND FILES, src/scenes/table/things.ts alone, FORECAST:
+- l.669: where self and g are both stacks with spot pot, the test is gapBetween(outline of self at x, z with the turn it will lie in, footprintOf(g)) <= 0 in place of footprintHolds. gapBetween is landing.ts l.215, footprintOf l.318 (footprintOf reads the thing where it is; an outline at a given place and turn needs lines of its own). things.ts reads no line of landing.ts today that I found; whether a ring of imports would be made: UNKNOWN.
+- pileAhead (l.580 to l.627), the twin with its kept list: the same test where its list is made (l.580 to l.611 not read line by line this turn).
+- FAR, l.391, 0.13 m on each axis: two outlines can cross with middles to 148.07 mm apart (2 x 74.04, corner to corner), so a pair farther than 130 mm on an axis is still not read unless a line there changes. Said as a bound of H, or one more line.
+- Unchanged, they follow the rule: the tie rule l.663 to l.667 and l.621, restOf l.685, heldUpStill l.1,910 to l.1,921, the wake pass l.2,691, settlePiles, cards.ts l.202 to l.226.
+
+(ii) WHAT IT ENDS, FORECAST: a lander is laid over every lying pot stack its outline crosses (within FAR), so no landing leaves the lander at one height with a stack it crosses. The 37 kind: 0 from landings (19 risings and 18 through each other, his counts). Outlines that only cross at one height: 0 from landings. Of his 27 risings on seed 2: the ones a landing gives end; the 5 he calls steps (ticks 3,808; 23,867; 48,617; 48,618; 52,501): UNKNOWN, I have not seen their cause. Pairs made when stacks come DOWN after one under them is taken: UNKNOWN. 1987's 64: UNKNOWN.
+
+(iii) ROWS RED BY THEIR OWN WORDS, FORECAST:
+- tests/table.slideback.test.ts l.449: "the pile's tops over the felt, mm" toEqual([6, 12, 12, 18]). The row lays seed 2's first pot, four stacks with spot pot, by layAt (l.431 to l.441); its own note at l.104 to l.105 says two of them lie on a third and in one another by 61.5 mm. Under H those two cannot share 12 mm: RED. This is the row that pins today's lay.
+- tests/table.potfree.test.ts l.91: reads the place on the felt only; H keeps place and turn: not red by its words. l.175 ("his stack moved", height in the sum): the pieces keep 3 mm from his stack's outline (l.180), so no outline crosses it: not red, FORECAST.
+- tests/table.dynamics.test.ts l.525 (pot stack inside the pot's disc): flat place only: not red.
+- tests/table.rankingput.test.ts l.394 to l.399: heights read and printed, not held.
+- tests/table.rideover.test.ts l.339, l.484 and tests/scene.sal.money-top-landing.test.ts l.48 to l.50: their stacks are not the pot's: not touched by words. tests/table.cards.test.ts l.368 ("it stayed on the felt"): its lay not read by me, UNKNOWN.
+- Found by grep in the 8 files of tests/table.* that read the pot (answertaken, cards, dynamics, layout, namedplace, potfree, slideback, tier-and-engine): no other row that holds a height or a count of heights of a pot stack, by one grep (an expect with p[1], baseY or height on its own line); a row that reads a height on another line is not caught. Rows that hold a rise per tick: not searched this turn, UNKNOWN.
+- tests/table.slideback.test.ts l.106 counts the pot's pairs apart (potPairs) and prints them at l.121; it holds no number of them.
+
+(iv) THE MOST A LANDER HANGS OVER AIR: today the lander's middle lies within the holder's outline, at most 74.04 mm from the holder's middle. Under H a corner's touch is a crossing: the lander's middle can lie to 148.07 mm from the holder's middle (130 mm on an axis with FAR as it is), with all of its box but the corner over air. On how many of the 200 landings: kept rows cannot say: UNKNOWN. Only this is known by his count: in the 37 the lying stack's middle is under the lander.
+
+(v) WOULD THE RIDE-OVER OR THE TIE RULE LIFT OR DROP A STACK AGAIN, FORECAST:
+- The tie rule (l.663 to l.667) acts only on two at the very same height that the rule reads as under one another. After H no landing makes such a pair. A pair that lies so before H's first landing (the pot of slideback l.431 to l.441 is one), or one made when two come down in one tick, gives one rising of 6 mm at its next wake. settlePiles lays the lower first, so I forecast none from a come-down; not proven.
+- A drop: when a stack under is taken (money.ts l.277 potTo; takeWhereItLies), what lay on it comes down, as today.
+- The ride-over (liftOverCard l.1,922 on) reads lying cards; freePotPlace keeps the pot's pieces 3 mm from the two cards (potfree l.114, l.124): not changed by H.
+
+(vi) WHAT IT COSTS IN THE POT'S LOOK, by file:
+- kinds.ts l.39: the box is 134 x 6 x 63 mm. money.ts l.109 to l.113: middles lie at most 93.5 mm out. Any two middles nearer than 63 mm cross at every turn. So most landers cross the top stack and go over it: the pot grows toward one column. Today 12 heights for 34 stacks (his print); under H between 12 and 34 heights (72 to 204 mm): the number is UNKNOWN without a trial.
+- Stacks lie on corners with air under them ((iv)).
+- cards.ts l.224: a sliding lander climbs to its height over the second half of its way; the higher the pot, the more it climbs a tick: UNKNOWN against the 60 mm.
+
+ITEM 4, WHAT THE ONE PRINT MUST ADD (the count stays his probe's): at each landing, over the lying pot stacks (where table, spot pot, not held, no way): for every pair with the same height of the middle (the tie rule reads ===): crossing if gapBetween(footprintOf(a), footprintOf(b)) <= 0 (landing.ts l.215, l.318). Each crossing pair in one of three kinds: each holds the other's middle; one holds the other's; neither ("only cross"). Printed: new pairs at that landing by kind, and whether the lander is one of the two; the night's sum of distinct pairs by kind; the most at one tick. tests/table.slideback.test.ts l.87 to l.106 already reckons such pairs at a row's end (overlapOf, deeper than 0.01 mm): the same reckoning at each landing is another road to the same count.
+
+ITEM 6, THE TRIAL I WOULD ASK FIRST WITH H BESIDE W2, NOT GRANTED: H, before W2. Ground: W2 is not carried forward by the lead's ruling, and H has a row of record against it (slideback l.449) that a trial can show red or not before anything else is weighed. A scratch tree on 07307998 with H's lines in things.ts alone; ONE start, ONE process (one vitest, one worker, as the start of 9:11:51 AM); 4 files: tests/table.slideback, table.potfree, table.cards, table.dynamics. Forecast: slideback l.449 RED, the rest not red. Bound 300 s. Seconds kept: table.potfree 0.4 s, table.cards 20.2 and 20.4 s, table.dynamics 37.0 and 37.9 s; table.slideback none kept. With l.449 red H cannot be laid while no test of record is changed: it then stands where M2 stands with potfree l.91.
