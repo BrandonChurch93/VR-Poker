@@ -1,0 +1,425 @@
+{
+ "what": "B7748 1 (i): one table of what is held; nothing chosen",
+ "the copy's patch over cheek": 0.893,
+ "cells": {
+  "the page, film rest": {
+   "level": 1.412,
+   "red, all px": 1.066,
+   "red, clipped left out": 1.142,
+   "level, clipped left out": 1.194,
+   "clipped px, cheek": 466,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.242,
+   "how": "MEASURED from a kept still"
+  },
+  "the page, rough rest": {
+   "level": 1.418,
+   "red, all px": 1.064,
+   "red, clipped left out": 1.145,
+   "level, clipped left out": 1.189,
+   "clipped px, cheek": 485,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.241,
+   "how": "MEASURED from a kept still"
+  },
+  "the page, film laugh": {
+   "level": 0.937,
+   "red, all px": 1.324,
+   "red, clipped left out": 1.461,
+   "level, clipped left out": 0.775,
+   "clipped px, cheek": 226,
+   "clipped px, patch": 2,
+   "patch over cheek": 0.397,
+   "how": "MEASURED from a kept still"
+  },
+  "the page, rough laugh": {
+   "level": 0.891,
+   "red, all px": 1.358,
+   "red, clipped left out": 1.493,
+   "level, clipped left out": 0.746,
+   "clipped px, cheek": 195,
+   "clipped px, patch": 6,
+   "patch over cheek": 0.408,
+   "how": "MEASURED from a kept still"
+  },
+  "the reach, film rest": {
+   "level": 0.998,
+   "red, all px": 1.247,
+   "red, clipped left out": 1.247,
+   "level, clipped left out": 0.998,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.708,
+   "how": "MEASURED from a kept still"
+  },
+  "the reach, rough rest": {
+   "level": 1.001,
+   "red, all px": 1.246,
+   "red, clipped left out": 1.246,
+   "level, clipped left out": 1.001,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.758,
+   "how": "MEASURED from a kept still"
+  },
+  "the reach, film laugh": {
+   "level": 0.808,
+   "red, all px": 1.437,
+   "red, clipped left out": 1.437,
+   "level, clipped left out": 0.808,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.933,
+   "how": "MEASURED from a kept still"
+  },
+  "the reach, rough laugh": {
+   "level": 0.788,
+   "red, all px": 1.464,
+   "red, clipped left out": 1.464,
+   "level, clipped left out": 0.788,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.988,
+   "how": "MEASURED from a kept still"
+  },
+  "X2, film rest": {
+   "level": 0.972,
+   "red, all px": 1.172,
+   "red, clipped left out": 1.172,
+   "level, clipped left out": 0.972,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.705,
+   "how": "MEASURED from a kept still"
+  },
+  "X2, rough rest": {
+   "level": 0.975,
+   "red, all px": 1.17,
+   "red, clipped left out": 1.17,
+   "level, clipped left out": 0.975,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.755,
+   "how": "MEASURED from a kept still"
+  },
+  "X2, film laugh": {
+   "level": 0.785,
+   "red, all px": 1.348,
+   "red, clipped left out": 1.348,
+   "level, clipped left out": 0.785,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.952,
+   "how": "MEASURED from a kept still"
+  },
+  "X2, rough laugh": {
+   "level": 0.772,
+   "red, all px": 1.389,
+   "red, clipped left out": 1.389,
+   "level, clipped left out": 0.772,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.972,
+   "how": "MEASURED from a kept still"
+  },
+  "X1 (CLOSED), film rest": {
+   "level": 1.005,
+   "red, all px": 1.113,
+   "red, clipped left out": 1.113,
+   "level, clipped left out": 1.005,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.707,
+   "how": "MEASURED from a kept still"
+  },
+  "X1 (CLOSED), rough rest": {
+   "level": 1.008,
+   "red, all px": 1.112,
+   "red, clipped left out": 1.112,
+   "level, clipped left out": 1.008,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.757,
+   "how": "MEASURED from a kept still"
+  },
+  "X1 (CLOSED), film laugh": {
+   "level": 0.809,
+   "red, all px": 1.277,
+   "red, clipped left out": 1.277,
+   "level, clipped left out": 0.809,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.969,
+   "how": "MEASURED from a kept still"
+  },
+  "X1 (CLOSED), rough laugh": {
+   "level": 0.799,
+   "red, all px": 1.296,
+   "red, clipped left out": 1.296,
+   "level, clipped left out": 0.799,
+   "clipped px, cheek": 0,
+   "clipped px, patch": 0,
+   "patch over cheek": 0.973,
+   "how": "MEASURED from a kept still"
+  }
+ },
+ "nearest": {
+  "film rest": {
+   "level": [
+    [
+     "the reach",
+     0.002
+    ],
+    [
+     "X1 (CLOSED)",
+     0.005
+    ],
+    [
+     "X2",
+     0.028
+    ],
+    [
+     "the page",
+     0.412
+    ]
+   ],
+   "red, clipped left out": [
+    [
+     "X1 (CLOSED)",
+     0.113
+    ],
+    [
+     "the page",
+     0.142
+    ],
+    [
+     "X2",
+     0.172
+    ],
+    [
+     "the reach",
+     0.247
+    ]
+   ],
+   "patch over cheek": [
+    [
+     "the reach",
+     0.185
+    ],
+    [
+     "X1 (CLOSED)",
+     0.186
+    ],
+    [
+     "X2",
+     0.188
+    ],
+    [
+     "the page",
+     0.651
+    ]
+   ]
+  },
+  "rough rest": {
+   "level": [
+    [
+     "the reach",
+     0.001
+    ],
+    [
+     "X1 (CLOSED)",
+     0.008
+    ],
+    [
+     "X2",
+     0.025
+    ],
+    [
+     "the page",
+     0.418
+    ]
+   ],
+   "red, clipped left out": [
+    [
+     "X1 (CLOSED)",
+     0.112
+    ],
+    [
+     "the page",
+     0.145
+    ],
+    [
+     "X2",
+     0.17
+    ],
+    [
+     "the reach",
+     0.246
+    ]
+   ],
+   "patch over cheek": [
+    [
+     "the reach",
+     0.135
+    ],
+    [
+     "X1 (CLOSED)",
+     0.136
+    ],
+    [
+     "X2",
+     0.138
+    ],
+    [
+     "the page",
+     0.652
+    ]
+   ]
+  },
+  "film laugh": {
+   "level": [
+    [
+     "the page",
+     0.063
+    ],
+    [
+     "X1 (CLOSED)",
+     0.191
+    ],
+    [
+     "the reach",
+     0.192
+    ],
+    [
+     "X2",
+     0.215
+    ]
+   ],
+   "red, clipped left out": [
+    [
+     "X1 (CLOSED)",
+     0.277
+    ],
+    [
+     "X2",
+     0.348
+    ],
+    [
+     "the reach",
+     0.437
+    ],
+    [
+     "the page",
+     0.461
+    ]
+   ],
+   "patch over cheek": [
+    [
+     "the reach",
+     0.04
+    ],
+    [
+     "X2",
+     0.059
+    ],
+    [
+     "X1 (CLOSED)",
+     0.076
+    ],
+    [
+     "the page",
+     0.496
+    ]
+   ]
+  },
+  "rough laugh": {
+   "level": [
+    [
+     "the page",
+     0.109
+    ],
+    [
+     "X1 (CLOSED)",
+     0.201
+    ],
+    [
+     "the reach",
+     0.212
+    ],
+    [
+     "X2",
+     0.228
+    ]
+   ],
+   "red, clipped left out": [
+    [
+     "X1 (CLOSED)",
+     0.296
+    ],
+    [
+     "X2",
+     0.389
+    ],
+    [
+     "the reach",
+     0.464
+    ],
+    [
+     "the page",
+     0.493
+    ]
+   ],
+   "patch over cheek": [
+    [
+     "X2",
+     0.079
+    ],
+    [
+     "X1 (CLOSED)",
+     0.08
+    ],
+    [
+     "the reach",
+     0.095
+    ],
+    [
+     "the page",
+     0.485
+    ]
+   ]
+  }
+ },
+ "patch over cheek with M": {
+  "page": [
+   0.242,
+   0.241
+  ],
+  "reach": [
+   0.709,
+   0.71
+  ],
+  "X2": [
+   0.705,
+   0.707
+  ],
+  "X1": [
+   0.707,
+   0.71
+  ]
+ },
+ "the named box in my fit (film at rest)": {
+  "the fit's box in the still (x0, x1, y0, y1)": [
+   860,
+   1130,
+   380,
+   720
+  ],
+  "the named box": [
+   1090,
+   315,
+   1126,
+   328
+  ],
+  "inside the fit": false
+ }
+}
