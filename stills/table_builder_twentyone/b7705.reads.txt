@@ -128,3 +128,24 @@ ROUND 4 NAMED at 9:42:29 AM MT, nothing of it made yet. No start.
     l.45 each, if they are there; /tmp/b7417.sh, l.1 to its end
     (120 lines at most), if it is there: what my kept still tool
     takes and draws as it stands (B7705 6).
+
+ROUND 4 MADE by 9:42:33 AM MT. My kept still tool is the runner
+/tmp/b7417.sh (66 lines): two processes one after the other, the
+takes by tick (the probe zz_donnietake.test.ts, bound 50 s) and
+the page that draws them from the seat, rough
+(still-strip-pot.mjs, bound 285 s); it stands on the scratch
+1679c4e3 and on ticks 15,675 to 15,792.
+
+ROUND 5 NAMED at 9:43:09 AM MT, nothing of it made yet. No start.
+ a. /home/user/probes/zz_donnietake.test.ts: its line count; the
+    lines that name ZZ_ or process.env (number and line, 200
+    letters); l.1 to l.30.
+ b. /home/user/probes/still-strip-pot.mjs: its line count; l.1 to
+    l.14; the lines that name flag(, crop, pot, mark, px or
+    writeFileSync (number and line, 200 letters, 60 at most).
+ c. the lines START, END, EXIT, COMMAND, STOPPED of
+    /home/user/prints/b7417.takes.1679c4e3.raw.txt and
+    b7417.page.1679c4e3.raw.txt (300 letters): the kept times.
+ d. /home/user/probes/strip7204.py and /home/user/stills/cut.py:
+    line counts and l.1 to l.40 each (200 letters): whether a cut
+    at three times and a mark are made as they stand.
