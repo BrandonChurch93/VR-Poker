@@ -18,7 +18,7 @@ import { DEAL_GAP_SECONDS, beginShowTurn, cardId, cardsAt, cardsOf, dealCard, de
 // The dealer's marks and the place of his hand, as the page draws him (the men's slice is the engine's owner's too).
 import { CHARACTERS, marksOf } from "../sal/puppet/api";
 import { poseOf } from "../sal/puppet/pose";
-import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, takeWhereItLies, toPot } from "./money";
+import { breakRoll, bringStacks, potOf, potTo, pushToPot, stacksWorth, stepHeldStacks, takeWhereItLies, toPot } from "./money";
 import { FAN_ID, bringBackStrays, carry, fanRowOutline, freePlaceNear, heldPoseOf, gripPointOf, gripPoseOf, hold, homeOf, pastTheLine, pushWith, readKnock, readStruck, release, releaseTo, knockAt, putAtSeat, throwOf } from "./queries";
 import { sendRefusedHome, stepGoWays, stepLetGoRest } from "./letgo";
 // The one place of "no second knock from the same hand inside this time" is the hands unit's own number.
@@ -347,6 +347,8 @@ export const system: System = {
     }
     for (let i = from; i < world.game.happenings.length; i++) show(world, world.game.happenings[i]!, safeTick, clock);
     dealWaiting(world, safeTick, clock);
+    // SCRATCH TRIAL (B7436 (4)): the stacks the trial holds with a man (money.ts, TOPUP_TRIAL); with no numbers it holds none.
+    stepHeldStacks(things, world.men, safeTick);
     syncSalFan(world, safeTick);
     // The shop's serve of the tick before (the shop steps after the things too): a bought thing is made
     // when it begins to slide, and what the shop sent away is taken away (bought.ts; ruling B357).

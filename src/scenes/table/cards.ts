@@ -97,6 +97,10 @@ export const PATH = {
  * with `slideOnly`), lands `slideM` short and slides on, slowing, to stop exactly there. The whole path is a
  * closed form of the tick (pathAt), so the thing cannot pass through the table whatever the step is.
  */
+/** SCRATCH TRIAL (B7436 (4), Dec 12, 2026; money.ts, TOPUP_TRIAL): a new way takes the trial's hold off a stack. */
+export const dropStackHold = (t: Thing) => {
+  if ("heldSince" in t.data) for (const key of ["heldSince", "heldSeat", "heldDelay", "heldFor", "heldWhere"]) delete t.data[key];
+};
 export const startPath = (
   t: Thing,
   to: [number, number],
@@ -115,6 +119,7 @@ export const startPath = (
   if (t.data.path && "fanDx" in t.data) dropWay(t);
   // A thing on its way home from the player's hand (`startHomeWay`) that is put on a path goes on from where it is.
   dropHomeWay(t);
+  dropStackHold(t);
   const safeDelay = Number.isFinite(options.delayTicks ?? 0) ? (options.delayTicks ?? 0) : 0;
   const safeTo: [number, number] = [Number.isFinite(to[0]) ? to[0] : 0, Number.isFinite(to[1]) ? to[1] : 0];
   // Where the way starts: where the thing is, or the point given (a dealt card that leaves the dealer's hand).

@@ -4,15 +4,15 @@
 // times gravity, so from a hand's push it stops within a few centimetres. Money moved by the game (a man's
 // bet, the pot to the winner) goes along a computed path, as a dealt card does.
 import type { ClockNumbers } from "../../core/tick";
-import type { Quat, Thing, ThingsSlice } from "../../core/world";
-import type { SeatName } from "../../game/events";
+import type { ManState, Quat, Thing, ThingsSlice, Vec3 } from "../../core/world";
+import type { ManName, SeatName } from "../../game/events";
 import { config } from "../../core/config";
 import { valueAt } from "../../core/random";
 import { LINE, REST_CLEAR_M, SEATS, TABLE, moneySpots, type Flat } from "./layout";
 import { footprintOf, gapBetween } from "./landing";
 import { kindOf, qLying } from "./kinds";
 import { isLow, layAt, makeThing } from "./things";
-import { holdPointOf, startPath } from "./cards";
+import { dropStackHold, holdPointOf, startPath } from "./cards";
 import { stampTop, type MoveBy } from "./handsteps";
 import { hyp2 } from "./hyp";
 
@@ -112,17 +112,81 @@ export const potPlace = (n: number): { at: Flat; yaw: number } => {
   return { at: [Math.cos(angle) * radius, Math.sin(angle) * radius], yaw: valueAt(config.seed, n, 12) * Math.PI * 2 };
 };
 
+/**
+ * SCRATCH TRIAL (the lead's B7436 (4), Dec 12, 2026). Nothing is named by it and no bar reads it. With no
+ * numbers for a seat (as it stands here: none for any seat) every line below does what it did before.
+ * With numbers for a seat: the stacks of his top up are made each at its own place by number and not at
+ * `holdPointOf`; they are HELD with him until his "top up" is seen begun in `world.men` and leave from its
+ * let go on; a payment taken from stacks that still wait with him is held until his push is seen begun and
+ * leaves on that push's let go. A held stack whose tick is not named in `waitMost` ticks goes on today's clock
+ * from then; with no puppet at the seat it goes on today's clock at once. The world reads the man's state
+ * (action, variant, actionSince), as the waiting deal does (index.ts, `dealWaiting`), never a drawn hand.
+ */
+export interface TopUpTrial {
+  /** Where the top up's stack 0 is made, in the room, in metres. */
+  at: Vec3;
+  /** Stack n is made at `at` and n times this. */
+  step: Vec3;
+  /** The ticks from the start of an action of his to its let go, by the action's name, a dot and its variant. */
+  letGo: Record<string, number>;
+  /** A held stack goes on today's clock when it has waited this many ticks unnamed. */
+  waitMost: number;
+}
+export const TOPUP_TRIAL: Partial<Record<SeatName, TopUpTrial>> = {};
+const TOP_UP_ACTION = "top up";
+const holdStack = (t: Thing, seat: SeatName, tick: number, delay: number, what: "top_up" | "push") => {
+  t.data.heldSince = tick;
+  t.data.heldSeat = seat;
+  t.data.heldDelay = delay;
+  t.data.heldFor = what;
+  t.data.heldWhere = t.where;
+  t.where = "man";
+};
+/** A stack of a top up of the trial that still waits with the man: its number in the top up, else -1. */
+const waitingTopUp = (t: Thing): number => (typeof t.data.topUpN === "number" && t.where === "man" && t.data.path === true ? Number(t.data.topUpN) : -1);
+/** The trial's waiting step, each tick after the tick's ways are started and before the paths are stepped. */
+export const stepHeldStacks = (things: ThingsSlice, men: Readonly<Partial<Record<ManName, ManState>>>, tick: number) => {
+  for (const t of things.list) {
+    if (!t || !t.data || typeof t.data.heldSince !== "number") continue;
+    const since = Number(t.data.heldSince);
+    const delay = Number(t.data.heldDelay);
+    const numbers = TOPUP_TRIAL[t.data.heldSeat as SeatName];
+    const man = men[t.data.heldSeat as ManName];
+    // No numbers or no puppet at the seat: today's clock, as the way was started.
+    if (!numbers || !man || man.from.length === 0) {
+      if (typeof t.data.heldWhere === "string" && tick === since) t.where = t.data.heldWhere as Thing["where"];
+      dropStackHold(t);
+      continue;
+    }
+    const letGo = numbers.letGo[`${man.action}.${man.variant}`];
+    const his = man.actionSince >= since - 1 && typeof letGo === "number" && (t.data.heldFor === "top_up") === (man.action === TOP_UP_ACTION);
+    if (his) {
+      t.data.pathT0 = Math.max(tick, man.actionSince + letGo) + delay;
+      dropStackHold(t);
+    } else if (tick - since >= numbers.waitMost) {
+      t.data.pathT0 = tick + delay;
+      dropStackHold(t);
+    } else t.data.pathT0 = tick + 1 + delay;
+  }
+};
+
 /** New stacks for a seat, brought into the world through its own hand (a man pulls out more money; Sal breaks a roll). */
 export const bringStacks = (things: ThingsSlice, seat: SeatName, from: SeatName, count: number, tick: number, clock: ClockNumbers, by?: Pick<MoveBy, "seat" | "kind">): Thing[] => {
   const out: Thing[] = [];
   const hold = holdPointOf(from);
+  const trial = by?.kind === "top_up" ? TOPUP_TRIAL[seat] : undefined;
   for (let n = 0; n < count; n++) {
     const pile = nextPile(things, seat);
     const made = things.made[`stack.${seat}`] ?? 0;
     things.made[`stack.${seat}`] = made + 1;
     const spot = pileAt(seat, pile, made);
-    const t = makeThing(things, "stack", [hold[0], hold[1], hold[2]], { id: `stack.${seat}.${made}`, owner: seat, where: "man", data: { spot: "pile", pile } });
+    const at: Vec3 = trial ? [trial.at[0] + trial.step[0] * n, trial.at[1] + trial.step[1] * n, trial.at[2] + trial.step[2] * n] : [hold[0], hold[1], hold[2]];
+    const t = makeThing(things, "stack", at, { id: `stack.${seat}.${made}`, owner: seat, where: "man", data: { spot: "pile", pile } });
     startPath(t, spot.at, qLying(spot.yaw), tick, clock, { delayTicks: 1 + n * 4, waitsWith: "man", ...(by ? { by: { ...by, nth: n, of: count } } : {}) });
+    if (trial) {
+      t.data.topUpN = n;
+      holdStack(t, seat, tick, 1 + n * 4, "top_up");
+    }
     out.push(t);
   }
   if (by) stampTop(out);
@@ -151,8 +215,25 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   while (loose().length < stacks && moneyOf(things, seat).some((t) => t.kind === "roll")) breakRoll(things, seat, tick, clock);
   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
   // From the top of the piles down: the highest first.
-  const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
-  take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
+  // SCRATCH TRIAL (the lead's B7436 (3), for the trial alone): after a top up of the trial the payment is paid
+  // from the top up's own stacks that still wait with him first, the lowest number first; then by height as before.
+  const take = loose()
+    .sort((a, b) => {
+      const wa = waitingTopUp(a);
+      const wb = waitingTopUp(b);
+      if (wa >= 0 && wb >= 0 && wa !== wb) return wa - wb;
+      if ((wa >= 0) !== (wb >= 0)) return wa >= 0 ? -1 : 1;
+      return b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1);
+    })
+    .slice(0, stacks);
+  take.forEach((t, n) => {
+    const waits = waitingTopUp(t) >= 0;
+    toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined);
+    if (waits) {
+      delete t.data.topUpN;
+      holdStack(t, seat, tick, n * 3, "push");
+    }
+  });
   if (by) stampTop(take);
   return take;
 };
