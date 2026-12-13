@@ -8282,6 +8282,65 @@ KEPT: /dev/shm/b7466 (WORDS, the scratch file, the copy, run16.sh, t.headstep.lo
 prints) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET;
 nothing called MET. Nothing named, offered or laid; no word to another builder.
 
+## 120. B7476: B1's tick on nights 14 and 27, sound null and sound laid (ONE start, 33 s of 61, exit 0, 4 passed): 32.3 and 32.8 mm both ways, and no sounded row is asked of Sal there; which clip on 18920; which term makes B1's numbers (11:14 PM MT, Dec 12, 2026)
+
+ONE start, ONE process: 11:12:18 to 11:12:51 PM MT, 33 s of 61 (the file 31 s; my low 34, high 49), exit 0, 4 tests
+passed (the file asserts nothing). Forecast first at f3022403. B1's own tree as B1 was read: d13ae142 (man.ts
+a3afe314dc6d) with src/scenes/table/keysend.ts of 7ed25e2f laid in the working tree for the run and put back after
+(sha 2f18a103d45e; status 0 after; no line of it mine; in no commit). The probe that printed B1's numbers on Dec 11
+(zz.b6380.d), its walk and reading unchanged, rough, each night read twice one after the other, a fresh join and night
+each. Root before 2,094 MB, least 2,080, after 2,094; memory least 5,962. Tree at rest on ff16c96a, status 0, no
+scratch file in tests/. No test of record changed or run; no page.
+
+MISSES AND SLIPS FIRST
+(a) N3 FELL: I gave 1 in 2 that a row with a laid sound speaks on B1's tick. None of Sal's does: from keys_lost to 14
+    ticks past the action's first tick the sounded lines were asked ONE row, A10.13, which is not a row the loader
+    gives a sound. Who speaks on the first tick: Donnie, F1.31 (night 14) and F1.32 (night 27); Sal's own row: none.
+    So "with the sound laid" here is a read in which the sound had nothing of Sal's to lay. Said plainly: the two
+    columns are the same because no sounded row of his is there, not because a sound was tried against the hold.
+(b) (ii) 92424 with the sound and (iii) the records' second read were NOT in this start, said before it: they read
+    164a8e49's tree, B1 reads d13ae142's, and one process holds one tree. NOT READ, both.
+(c) The seconds: 33, one under my low of 34.
+(d) N1, N2, N4 HELD.
+
+B1'S TICK (MEASURED: /dev/shm/b7476/t.b1.log; python3 on rows.b1.json; prints beside this paper)
+The right hold's step on the action's first tick, mm: sound null | sound laid
+  night 14, tick 29472: 32.287 | 32.287   (Dec 11: 32.3)     chest turns 2.14 deg on that tick, both
+  night 27, tick 29700: 32.753 | 32.753   (Dec 11: 32.8)     chest turns 2.39 deg, both
+Over the 19 ticks printed a night (ages -4 to 14): the hold's step, the head's turn and the chest's turn are 0.0000
+apart, sound laid against sound null. B1 by its letter: over 30 on both nights, both ways. NOT MET stands; with the
+sound it is now MEASURED on nights 14 and 27 with the limit of (a). Nights 11 and 16 with the sound: NOT READ.
+
+B7476 (5)(a), BY FILE AND KEPT PRINT, ZERO STARTS: WHICH CLIP LAYS THE KEY ON 18920
+- No print of mine holds the variant of the laugh begun 18876. NOT READ, as before.
+- RECKONED sal.action.laugh.3, from two prints: (1) by file (prints/b7260/b7293.clip.txt, section 105): laugh.3's
+  trunk (spine_1 x spine_2 x chest, key to key) turns 11.9 deg three times, on drawn steps 7, 11, 15 (1.4 + 3.9 + 6.5
+  by bone), and 0.9 between; that is the key in the glb, rough and film alike. (2) on the night (B7458's print): the
+  chest turns 10.40 on 18904 (his 7th step), 1.31, 0.41, 0.00, then 11.95 on 18920 (his 11th): that shape.
+- NOT laugh.2, by print: at rest (B7466, B2.r01 seed 5) laugh.2's steps over 5 deg are its 3rd, 4th, 5th and 9th
+  (5.39, 8.55, 5.50, 7.00); its 7th and 11th are under 5.
+- laugh.1's keys by file: NOT READ (the kept print holds its key count, 24, and no turns).
+
+B7476 (5)(b), BY FILE AND KEPT PRINT: WHICH TERM MAKES B1'S 32.3 AND 32.8 (section 53.5, MEASURED Dec 11; nothing new)
+- The look's shoulders' yaw laid on the chest: yawOnTop(chest, face.shoulders.yaw + takeYaw), man.ts:2355 of d13ae142.
+  faceAt is asked stepped, so the yaw changes on every fourth tick alone; the keys' first tick is such a tick on both
+  nights, and four ticks' turn of the shoulders (-2.13 and -2.15 deg) falls on it. It carries 26.6 and 25.1 mm of the
+  hold; the arm's own going is 6.7 and 8.5 mm; they point nearly one way: 32.3 and 32.8 drawn.
+- The look is the look at the pot begun 40 ticks before; on nights 11 and 16 its shoulders' yaw is 0.00 and B1 reads
+  6.8 and 9.0. It is not the keys' part (the same is drawn with no keys on the table) and not the sound.
+ON PAPER ONLY, what would bring them to 30 or under with the bar as it is (section 53.6; nothing typed, nothing built):
+- WAY B: on the keys' first tick the yaw on top is kept as on the tick before, and from there goes to the look's yaw
+  by the tick's own turn. RECKONED 7.7 and 6.4 mm. It needs one kept number in the man's state: against live.ts's rule
+  that a frame drawn alone equals the frame in a run, unless the engine writes it into his slice: not mine.
+- WAY A: the chest's yaw asked at the tick itself (unstepped) on the part's ticks. Alone it does NOT take the first
+  tick's step (the tick before still reads the grid); only if the three ticks before are asked so too: RECKONED at
+  most 15.2 and 13.0 mm. A part's start is not known three ticks ahead by the drawing.
+- Both UNKNOWN until built; both touch the look's pacing, which is the faces' side and not opened.
+
+KEPT: /dev/shm/b7476 (WORDS, the scratch file, run17.sh, t.b1.log, rows.b1.json, cmp and unit prints,
+keys-part.6a69.ts) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; d13ae142 scratch;
+B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8645,3 +8704,5 @@ ADDED with section 117 (B7448): ONE start (28 s of 50, exit 0): as it stood, wit
 ADDED with section 118 (B7458): ONE start (31 s of 55, exit 0, 4 passed), both sides in one process with the rows' sound: way A's three bars are green with the sound and every size is the same as with the sound null (0.000000 apart, both sides, all three cuts). What moved with the sound is the head: on the cut 12.91 | 4.76 (null 17.06 | 8.14). Withdrawn as measures of the page: 17.06, 8.14, my -15.11, -7.22, 10.11, 13.11, 11.6, 11.5, 11.9, a6f3a7a2's 5.95 and -4.97, and my cut-step proposal's numbers. Found with the sound on both sides alike, not chased: 12.97 deg on 18920, 11.03 on 92408. Nothing called MET.
 
 ADDED with section 119 (B7466): ONE start (18 s of 42, exit 0, 5 passed): the 0.30 rad bars of scene.sal.laugh-stop-headstep (F1.04) and men.laughstop-headstep (B2.r01), read as it stood and on way A, sound null and sound laid: 20 of 20 green; the most 0.1869, 0.2055 (0.2070 with sound), 0.2370 rad; way A is as it stood on every step. M4 fell (the sound moves the most by 0.0015 rad at the most). 92424 not read (my time reckoning was high). The 11.03 on 92408 is laugh.3's own rock on its 11th step laid over (chest 11.89); the 12.97 on 18920 is the body's clip key (chest 11.95), which clip NOT READ; the chest does not move with the sound (0.0000 deg on 48 steps). B1 names no head and no sound; its mm were read with the sound null; with the sound NOT READ. Nothing called MET.
+
+ADDED with section 120 (B7476): ONE start (33 s of 61, exit 0): B1's tick on its own tree (d13ae142 + keysend.ts of 7ed25e2f in the working tree), nights 14 and 27: 32.287 and 32.753 mm with the sound null and with the sound laid, 0.0000 apart on 19 ticks a night; N3 fell: no sounded row of Sal's is asked there (A10.13 alone; Donnie's F1.31, F1.32 speak), so the sound had nothing of his to lay. B1 NOT MET stands. 92424 and the records' second read NOT READ (another tree). The clip on 18920: variant NOT READ; RECKONED laugh.3 by its keys by file (11.9 deg on steps 7, 11, 15) and the night's shape; not laugh.2 by print. B1's term: the look's shoulders' yaw on the face's grid laid on the chest (26.6, 25.1 mm), section 53.5; ways A and B on paper only. Nothing called MET.
