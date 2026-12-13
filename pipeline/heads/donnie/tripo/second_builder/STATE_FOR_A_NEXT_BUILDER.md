@@ -5764,3 +5764,7 @@ Not granted: a second start; any draw beyond the two runs; any line under src; a
 Nothing named, offered or laid. Nothing MET.
 Mail by 12:42 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7522 3 and 4: the one start run and read, 12:18 AM MT Dec 13 (B7522; item 305)
+
+One start, two runs, exit 0, 226 s. Paper B7522_4_ONE_SHORT_PAPER.md at 3398d9995; forecast at 47f4075b6. Both patch forecasts FELL low; both strengths overshot into the clip. Item 305 holds the line. The granted start is SPENT. No road chosen; the patch FOUND, NOT MENDED.

@@ -17833,3 +17833,40 @@ R10, a line each in the paper. R6 is left, NOT chosen: its
 drawn ratio is not known.
 The patch stays FOUND, NOT MENDED. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7522 3 and 4: the one start and its read, written 12:18 AM MT Dec 13: item 305
+MY MISSES FIRST. (1) Both forecasts of the PATCH FELL, low: X
+1.6183 (forecast 1.8 to 2.7), Y 1.3773 (1.5 to 1.95). The
+light laid about twice my hand sum: the patch's level before
+tone times 6.04 (X) and 9.00 (Y), floors. (2) Both strengths
+OVERSHOT: 1,826 and 1,857 of the PATCH's 2,011 px clipped in
+red; neither still shows the road at its aim. (3) CHEEK
+forecasts FELL: 1.5557 and 1.4321 (1.6 to 1.9). (4) "No px of
+the left third moves" FELL: 24,348 (X) and 25,550 (Y) px by 3
+levels or more. (5) Wall 280 and timeout 293 typed for my
+paper's 330 and 340, by B7522 3's bound; said before the start
+(47f4075b6). (6) No set of px for Sal's or Vince's head.
+B7522 3: ONE start, two runs, exit 0, 226 s (195 to 235:
+HELD); memory's least 2,242 MB (HELD); no retry. Donnie's own
+fill moved as served to 0.79, 1.25, 0.8, aimed 0.79, 1.25, 0,
+times 2 (X) and 3.5 (Y). No line under src. One read tool, 2.3
+s, over X, Y and kept A, F. Paper B7522_4_ONE_SHORT_PAPER.md
+at 3398d9995.
+As drawn, red over green (times P3's own): A PATCH 3.6954
+(2.06), CHEEK 1.9404 (1.07), ratio 1.9045. X 1.6183 (0.90),
+1.5557 (0.85), 1.0402. Y 1.3773 (0.77), 1.4321 (0.79), 0.9617.
+The ratios HELD in my bands, but by two places burning out
+alike. Not a mend.
+The cheek against 1.5 by hand: it got 0.50 (X) and 0.53 (Y) of
+what the patch got (by hand 0.70; floors); at the patch's
+times 4.137 that is about times 1.38 to 1.40. By hand the aim
+wants his fill times 1.25 to 1.4 there: NOT DRAWN.
+What else moved: px outside the head's box in columns 421 to
+1165, rows 368 to 963; left of column 421 none, even by 1
+level. Control F: his fill as it stands moves nothing left of
+column 776. What the lit px left of his head are, NOT READ.
+Sal's head the same IF my sum (column 283) is right; Vince NOT
+READ.
+No road chosen. The patch stays FOUND, NOT MENDED. Nothing
+MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
