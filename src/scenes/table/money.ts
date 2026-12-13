@@ -152,6 +152,16 @@ export const pushToPot = (things: ThingsSlice, seat: SeatName, stacks: number, t
   if (loose().length < stacks) bringStacks(things, seat, seat, stacks - loose().length, tick, clock);
   // From the top of the piles down: the highest first.
   const take = loose().sort((a, b) => b.p[1] - a.p[1] || (a.id < b.id ? -1 : 1)).slice(0, stacks);
+  // SCRATCH TRIAL (the lead's B7500 (5), Dec 12, 2026). Nothing is named by it and no bar reads it. A stack of the
+  // payment that is not out yet (made at his hand's place in the air, by a top up or by the line above, and still
+  // waiting there) is laid on his first pile before its way starts, the first to go on top, and stays his hand's
+  // (`where` "man", so the stamp marks it `mvFromHand` as before). Its way and its stamp begin at the pile.
+  const notOut = take.filter((t) => t.where === "man" && t.data.path === true && t.data.spot === "pile");
+  for (let k = notOut.length - 1; k >= 0; k--) {
+    const spot = pileAt(seat, 0, k);
+    layAt(things, notOut[k], spot.at[0], spot.at[1], qLying(spot.yaw));
+  }
+  for (const t of notOut) t.where = "man";
   take.forEach((t, n) => toPot(things, t, tick, clock, n * 3, by ? { ...by, nth: n, of: take.length } : undefined));
   if (by) stampTop(take);
   return take;
