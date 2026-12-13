@@ -6170,3 +6170,16 @@ Not granted: a second start; any line under src, config or tests; a build; any w
 Nothing named, offered or laid. No bar MET.
 Mail by 3:22 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7591 3: before the start, written 2:51 AM MT Dec 13
+
+The forecast is the paper's (B7586_5_ONE_SHORT_PAPER.md (iv), pushed at
+1144170f5 before the grant); nothing of it is changed here. The four
+texts are in b7591_env.sh (parsed by bash -n; each found exactly once in
+the join's tree's lights.ts by file; the tool checks the served text and
+draws no still where a text is not found once). W: the regular
+expression takes "0.05" or ".05" in case the served text drops the zero.
+Bound 587 s (timeout 587, the tool's wall 575); at the bound I stop and
+mail. ONE start, no retry, no second start. The read after it: my
+b7555.driver.py in read mode, sets from still A (PATCH 2,011 px, CHEEK
+1,527), the four new stills; no approved copy opened.
