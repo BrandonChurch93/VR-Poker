@@ -1,0 +1,28 @@
+G2 | pots 12 (kept 12) | pieces 200 | rows both hold 14194, another world place 0
+G3 | pieces whose world height changes after the way has ended: 3
+     Sal.9 of Vince's pot at 52447 [hand] | way ended 52496 | tick 52503: 845.00, last 839.00
+     Sal.13 of Vince's pot at 52447 [hand] | way ended 52502 | tick 52504: 857.00, last 851.00
+     Donnie.18 of Donnie's pot at 62095 [hand] | way ended 62150 | tick 62157: 821.00, last 827.00
+G4 | pieces with a T 200 of 200 | the height laid ahead on T is the world's last height: 197 of 200 | is the last drawn height: 197 of 200
+G5 | pieces that end drawn off the world's place by more than 1 mm: 0 | last drawn height = world's last height: 200 of 200
+     none
+THE PIECES THAT ARE NOT SO ON G4:
+  Vince's pot at 52447 [hand] | stack.Sal.9 | E 52466, T 52466, way ends 52496 | laid ahead on T 845.00 | world last 839.00 | last drawn 839.00
+      under it at the end: You.13 at 833.00
+      under it at the end: Vince.5 at 821.00
+      under it at the end: Donnie.18 at 827.00
+  Donnie's pot at 62095 [hand] | stack.Vince.4 | E 62110, T 62110, way ends 62159 | laid ahead on T 827.00 | world last 833.00 | last drawn 833.00
+      under it at the end: You.2 at 797.00
+      under it at the end: You.5 at 803.00
+      under it at the end: Vince.7 at 815.00
+      under it at the end: Donnie.18 at 827.00
+      under it at the end: Donnie.20 at 809.00
+      under it at the end: Donnie.38 at 791.00
+  Donnie's pot at 62095 [hand] | stack.Donnie.18 | E 62111, T 62111, way ends 62150 | laid ahead on T 821.00 | world last 827.00 | last drawn 827.00
+      under it at the end: You.2 at 797.00
+      under it at the end: You.5 at 803.00
+      under it at the end: Vince.6 at 821.00
+      under it at the end: Vince.7 at 815.00
+      under it at the end: Donnie.20 at 809.00
+      under it at the end: Donnie.21 at 797.00
+      under it at the end: Donnie.38 at 791.00

@@ -138,3 +138,29 @@ ROUND 4, named before it is made
     names under tests on 07307998 that hold onmove, stepsOnMove
     or aloneSteps (names with KEY left out), then in those files
     the titles of their rows, title and line number alone.
+
+ROUND 4 a MADE (6:23:35 AM MT). b7660.read.raw.txt is pushed whole.
+ The script ended at 0, nothing on its error side.
+ print5 sha256 after, by the runner's PROBE line and by sha256sum:
+ ab763dc18ab6c4e600fefc34c1892952c8894a3bd9ee74bd45bcc986313a81bf
+ (the same as before; after: changes 0, zz 0, running 0).
+G2 STOOD: 12 pots, 200 pieces; rows both hold 14,194, another
+ world place on 0.
+G3 STOOD: 3 pieces, the 3 RECKONED, on the same counts and
+ heights: Sal.9 at 52,503 (845.00, last 839.00); Sal.13 at
+ 52,504 (857.00, last 851.00); Donnie.18 at 62,157 (821.00, last
+ 827.00). No other. Outcome by its name: R1.
+G4: THE COUNTS STOOD (a T on 200 of 200; the world's last height
+ on 197 of 200). THE NAMES FELL: not so are Sal.9 (laid ahead on
+ T 845.00, last 839.00), Vince.4 (827.00, last 833.00) and
+ Donnie.18 (821.00, last 827.00), and not Sal.13. My ground fell
+ with it: T does not fall later on 07307998 (Sal.9: T 52,466
+ here, 52,484 on cea4e0a2). Not forecast: the height laid ahead
+ on T is the last drawn height on 197 of 200.
+G5 STOOD: 0 pieces end drawn off the world's place by more than
+ 1 mm; last drawn height = world's last height on 200 of 200.
+The sum (the probe's own rows, no bar): [alone] 1 pot, 34 pieces,
+ (1) 32, (2) 34, (3) 0, largest drawn step 48.65 mm, over 50 mm
+ 0; [hand] 11 pots, 166 pieces, (1) 112, (2) 17, (3) 11, largest
+ 48.59 mm, over 50 mm 0. AHEAD: the laying ahead threw nothing.
+The fallen forecast is written here before any further read.
