@@ -1,0 +1,24 @@
+B7421 (2), (3), the second mouth's builder: words BEFORE the thin tree is counted and made. Clock read 9:57 PM MT, Dec 12. Root 3,496 MB, memory 7,194 MB.
+
+WHERE MY SUM DIFFERS FROM THE RULING'S (your (3): "if your own sum differs, yours stands"):
+  The 33.2 MB is the 68 files that are not bcbbbe7c's. A tree of COPIES must hold every file the page loads, not those 68 alone, since it
+  shares no file with /tmp/wtJ. By 07307998's list (c299.py's): root files 0.2 MB, config 0.1, tools 4.3, src 9.2, parts 0.7, sound 0.2,
+  script 0.8, scripts 0.0, public/assets 51.1, public/models 51.8, public/baked 23.9, public/faces 3.1: 145.4 MB.
+  public/audio is 92.7 MB in 3,163 files. With it the tree is 238 MB and root would stand near 3,250 MB, my start gate; so public/audio
+  is NOT copied first. After the make I read the tree's src for what the page asks of public/audio at the hold (c292.py) and say what I find.
+  NOT copied at all: pipeline (4,240.6 MB), audio (630.5), references (308.2; never handed to a tool), kit, out, tests (the page tool
+  takes only the root's path from "tests").
+  Root's low by my sum: 3,496 - about 155 (the tree and its folders) = about 3,340 MB at the start; the earlier starts dipped 143 MB;
+  low 3,150 to 3,230 MB. Over my stop of 3,050 MB and my floor of 3,000 MB. The lead's 3,247 to 3,307 MB does not stand by my sum.
+
+THE TOOLS (pushed with these words before any run):
+  c302.py: the tree by copies. count first (writes nothing), then make. Each file's bytes: from the object store of /tmp/wtJ's clone by git id
+  (git cat-file, no checkout, the work tree not read), or from the remote by gh api where the store does not hold the id. Each file's git id
+  counted again from the bytes written. Target /tmp/t073. It stops before a write that would leave root under 3,260 MB.
+  node_modules: ONE symbolic link /tmp/t073/node_modules to /tmp/wt26/node_modules, as /tmp/wtJ's own is. A copy of node_modules does not fit.
+  vite keeps its cache under node_modules/.vite, so under /tmp/wt26, as in every draw of mine; it may be rebuilt there for this tree.
+  c301_make.sh: makes c301.gen.mjs (my page tool, /tmp/wtJ to /tmp/t073 in two lines) and c301.sh (c296.sh with no checkout, wall 325 s).
+
+FORECAST of the count and the make: under 120 s; 1,635 files without public/audio; 9 in 10 of them in the object store;
+  under 200 read from the remote; written 145 to 160 MB; root after 3,330 to 3,350 MB. FAILED 0.
+The start's own forecast is pushed after the make and before the start.
