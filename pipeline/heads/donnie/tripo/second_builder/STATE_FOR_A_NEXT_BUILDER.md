@@ -6692,3 +6692,48 @@ Not granted: a second start; a third launch; any line under src, config or tests
 Nothing named, offered or laid. No bar MET.
 Mail by 5:19 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7633 5: the tool, the forecast and each outcome's line, 4:49 AM MT Dec 13, before the start
+
+Guard: the reads file of 1480b312f has 98 lines by wc -l (no last
+newline; git counts 99). All else in B7633 matches my record.
+TOOL, pushed and parsed before the start: the tool
+one_start_runs_X_then_Y_one_text_each.tool.mjs with the print back
+added (node --check: parsed); b7633_env.sh and b7633_start.sh (bash
+-n); the read b7633.driver.py (py_compile). On the FILE the pattern
+is found once for F0 and for F10 and gives "feltStrength: 0.00" and
+"feltStrength: 1.40"; on the served text: not known until the start;
+if not found exactly once no still is drawn and the start is over.
+Each launch has a wall of 140 s and a timeout of 145 s, inside the
+150 s of the grant (as B7603's two launches ran).
+Run as: timeout 312 bash b7633_start.sh "B7633". Stills to
+/dev/shm/s1/b7633 (scratch, not committed).
+FORECAST, as it stands in B7626_5_ONE_SHORT_PAPER.md (1480b312f), a
+reckoning: 232 to 240 s; memory's least 2,150 to 2,330 MB in each
+launch. F0: PATCH level 0.122 to 0.135, H 3.69 to 3.95; CHEEK 460 to
+466. F10: PATCH level 0.135 to 0.257, H 2.70 to 3.70 (1.51 to 2.06
+times P3's), 0 clipped; CHEEK 466 to 530. Print back: found 1 in
+each; Donnie's line reads 0.000, then 1.400; Sal's 0.190 and Vince's
+mix(0.806, 0.533, ...) in both.
+EACH OUTCOME WITH ITS LINE (numbers set here, before the start):
+O1. F0's PATCH level at 0.134 or over: the felt light does not reach
+the patch; no strength of it moves the patch; F10 will read as A.
+O2. F0's PATCH level under 0.134: it reaches; its share is A less F0.
+O3. F0's CHEEK under 466: the felt light is part of the clip as
+shipped (my gate reading FELL).
+O4. F10's CHEEK at or under 476: the gate holds at ten times; this
+term moves the patch without the cheek's count.
+O5. F10's CHEEK over 476: the gate leaks at strength; one more light
+that moves both (477 to 530 inside my band; over 530 the band FELL).
+O6. F10's PATCH level off A plus 9 times (A less F0) by over a tenth
+of that number: my plain adding FELL.
+O7. Clipped px over all his fitted skin (904 of 19,720 on A): read on
+F0 and F10 and said; no forecast.
+ONE MORE READ, named here, on paper, no start (B7633 7): P3's own
+level on its own two boxes of b7501's reads (PATCH cols 1123 to 1202,
+rows 291 to 352; CHEEK cols 1089 to 1150, rows 266 to 355), from my
+git-ignored COPY deliver/b7412/P3.copy.png (never the file inside
+references/approved), by b7633.driver.py. Check set first: the copy
+must read H 1.7922 and 1.8205 and 0 clipped on 4,960 and 5,580 px,
+else the level is not said. The level rests on my tone's model; P3
+may not be drawn through that tone: said with it.

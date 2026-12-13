@@ -1,3 +1,6 @@
+// B7633 5: PRINT BACK added (no other change): (1) in the route, the matched span before and after and the sha256 of both
+// served texts; (2) from the page, the felt light's own line out of each head's compiled fragment text, kept by a wrap of
+// shaderSource set before the page loads (record: runs.<R>.zero.answers and runs.<R>.feltLines).
 // B7477 (4): the tool of B7412 (5) with a second run Y of the same kind (RUN_Y_RE, RUN_Y_TO, RUN_Y_WHAT): ONE START, runs X then Y,
 // one at a time, each replacing ONE text of src/world/lights.ts on its way to the browser. No file is changed; no copy is made.
 // (first made for B7412 (5); the ruling's name is given at run time by RUN_X_RULING) ONE START OF ONE RUN AT REST FROM THE SEAT, A READING: run X replaces one text of src/world/lights.ts as
@@ -112,6 +115,17 @@ try {
   const opened = await Promise.race([launch({ width: W, height: H }), stopped]);
   closers.push(opened.close);
   const { page } = opened;
+  await page.addInitScript(() => {
+    const keep = (window.__feltKept = []);
+    for (const C of [window.WebGLRenderingContext, window.WebGL2RenderingContext]) {
+      if (!C) continue;
+      const o = C.prototype.shaderSource;
+      C.prototype.shaderSource = function (s, src) {
+        try { if (typeof src === "string" && src.includes("hfShadow * hfFelt")) keep.push(src); } catch (e) { /* kept nothing */ }
+        return o.call(this, s, src);
+      };
+    }
+  });
   let runName = "";
   page.on("response", (res) => {
     const u = res.url();
@@ -156,7 +170,7 @@ try {
         const text = await res.text();
         const found = text.match(new RegExp(Z.re.source, "g")) ?? [];
         const body = found.length === 1 ? text.replace(Z.re, Z.to) : text;
-        rr.zero.answers.push({ url: route.request().url().replace(/^https?:\/\/[^/]+/, ""), status: res.status(), found: found.length, replaced: found.length === 1 && body !== text, bytesBefore: text.length, bytesAfter: body.length });
+        rr.zero.answers.push({ url: route.request().url().replace(/^https?:\/\/[^/]+/, ""), status: res.status(), found: found.length, replaced: found.length === 1 && body !== text, bytesBefore: text.length, bytesAfter: body.length, sha256Before: createHash("sha256").update(text).digest("hex"), sha256After: createHash("sha256").update(body).digest("hex"), spanBefore: found.length === 1 ? found[0] : null, spanAfter: found.length === 1 ? found[0].replace(Z.re, Z.to) : null });
         await route.fulfill({ response: res, body });
       });
       const runStop = new Promise((_, rej) => (runTimer = setTimeout(() => rej(new Error(`run ${R}: stopped at ${RUN_STOP} s from its start`)), Math.max(1, RUN_STOP - (secs() - rr.startedSeconds)) * 1000)));
@@ -213,6 +227,18 @@ try {
       const file = `${prefix}.${R}.${TIER}.${preset}.s${seed}.t${night.tick}.png`;
       writeFileSync(file, png);
       st.file = { file, bytes: png.length, sha256: sha8(png), tickAfter: (await slice(page)).tick };
+      rr.feltLines = await page.evaluate(() => {
+        const out = {};
+        for (const src of window.__feltKept ?? []) {
+          const who = src.includes("uDonnieLowerLidGain") ? "donnie" : src.includes("uSalBrowBandStrength") ? "sal" : src.includes("vbY") ? "vince" : "other";
+          const i = src.indexOf("diffuseColor.rgb * (uHeadFeltLamp * ");
+          const j = i < 0 ? -1 : src.indexOf(" * (hfShadow * hfFelt", i);
+          const line = i < 0 || j < 0 ? "(the line is not found)" : src.slice(i, j + 21).slice(0, 220);
+          const k = who + " | " + line;
+          out[k] = (out[k] ?? 0) + 1;
+        }
+        return { kept: (window.__feltKept ?? []).length, lines: out };
+      }).catch((e) => ({ failed: String(e && e.message ? e.message : e).slice(0, 300) }));
       st.drawnSeconds = secs();
       rr.drawnSeconds = st.drawnSeconds;
       gauge(`${R} tick ${night.tick} drawn`);
