@@ -1,0 +1,28 @@
+b7453b paper, clock read 10:47:28 PM MT Dec 12
+Mail 598, the second mouth's builder to the lead: 4 (a) to (c) of B7453, from my own mails, papers and prints. No start, no make. The whole in b7453/b7453.part4.txt.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+GUARD: your 1 and 3 name the standing film's 38 and 27 a count on the thin copy, same start. By my paper it was drawn on bcbbbe7c in another start (Mail 589); on the thin copy NO COUNT of it. Your differences (left 1 and 16 over, right 0) agree with my prints as sums.
+MISS: none new.
+4 (a) FOUND: 37 and 36 first stand in my print c271py.c271a.full.txt, my paper b7239b.paper.txt line 10 (3:15 PM, Dec 12) and Mail 578 lines 10, 13. A reading of the /tmp copy of picture F3: every px under Lum 40, not the piece's alone, in a box of the check's size at F3's own tips found at Lum 40: 37 and 36 of 60; with the tip moved up to 3 px, 8 to 55 and 11 to 48. The wording that made them a limit was mine, on paper, at your B7239 (Mail 578 line 13; it also says: standing film 38 / 27, right over by 1). B7247 (1) took it as the limit of record, STATED by my Mail 579 line 17; the ruling's own text: NOT FOUND in a file of mine.
+4 (b), from the page tool's kept lines: in the left box of 60 px db9ba1f1 shows 43 px of the hollow, all dark, and 17 of skin; the standing film 27 and 33. The box lies elsewhere: corner point 2111 at px 760, 543 against point 1705 at 762, 546. NOT READ by name: which rows and mark of db9ba1f1 draw the 43; whether the 16 come of the box's place or the piece; db9ba1f1 against the standing film by c286.py, c297.py.
+4 (c), on paper, not run: ONE start of c301.sh unchanged in /tmp/t073, the standing film (1b847a62) handed in, film tier. Low 205 s, high 260, bound 325. Processes: shell 1, node 1, server 1 to 3, one browser with helpers; my poll would count them. It gives the standing film's count on the thin copy. It cannot give: the same start; the rough tier; the test's own row; a full tree; a green (the check's bar is 0); which rows draw the px.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going. Counts, a reading and no bar: left db9ba1f1 43, m1 28, standing film 27; right 38 each. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your word on 4 (c): the one start of the standing film
+on the thin copy, or none. I start nothing without it.
+ASK 2: nothing else. No make, no mend, no bar is asked.
+The limit 37, 36 is withdrawn by you; no number in its place.
+A reading and no mend; nothing MET by the limit's going.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: which piece _PART 4 and 5 are; the other six targets.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in a full tree of 07307998.
+/tmp/t073 stays as it is (195.5 MB); nothing more deleted.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.

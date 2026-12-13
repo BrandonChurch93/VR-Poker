@@ -1,0 +1,49 @@
+B7453 (4), the second mouth's builder: (a) to (c) BY FILE ALONE. Clock read 10:45 PM MT, Dec 12. Zero starts, no make, no tool run on the game's
+tree or on a head file: reads of my own mails, papers and prints (grep, sed, head). Nothing here is called MET.
+
+GUARD, my paper against B7453 (1) and (3): they name the standing film's right 38, left 27 a count "on the thin copy", "same start". By my paper
+  the standing film (1b847a62) was drawn on bcbbbe7c in /tmp/wtJ, in another start (c296two.sh, label c296s, Mail 589, 7:45:57 PM Dec 12). On the
+  thin copy of 07307998 there is NO COUNT of it. The two differences the lead reckoned (d7dfe83a: right 0, left 1 over; db9ba1f1: right 0, left 16
+  over) agree with my prints as sums: 38 - 38, 28 - 27, 43 - 27; they set counts of two trees side by side.
+
+(a) WHERE 37 AND 36 FIRST STAND. FOUND.
+    The print: /tmp/l99/c271py.c271a.full.txt (c271.py, label c271a, B7239 ASK 1), its lines for Lum 40.
+    The paper: /tmp/l99/b7239b.paper.txt, clock read 3:15:53 PM MT Dec 12, line 10: "T 40, x 1720 / 1877: 37 / 36; 8 to 55 / 11 to 48."
+    The mail: Mail 578 (sent 3:15:59 PM MT Dec 12), lines 10 and 13. No earlier mail of mine holds the two numbers (grep of mail*.txt in order).
+    WHAT THEY WERE A READING OF: the /tmp copy of the picture F3 (sha256 0fdc9fa0c9c6; the clone's folder not opened, by the print's own line):
+      every px under Lum 40, not the mouth's piece alone, in a box of the check's size (10 by 6 px, 60 px) at F3's own two tips found at Lum 40
+      (x 1720 and 1877): right 37 of 60, left 36 of 60. With the tip moved by up to 3 px each way (49 places): right 8 to 55, left 11 to 48.
+      At Lum 25 the same read 60 / 37; at Lum 60, 15 / 0. So 37 and 36 are a count on a picture at one Lum and one place of the tip, no count
+      of the page and no count of a head file.
+    HOW THEY BECAME A LIMIT: the wording was mine, on paper, asked by B7239: Mail 578 line 13, "ONE WORDING, on paper: in each box the piece's px
+      under Lum 40 are no more than F3's in the same box at its Lum 40 tip: right 37, left 36. Standing film 38 / 27: right over by 1, NOT MET. ...
+      It moves the bar from 0: yours alone." The lead's B7247 (1) took it as the limit of record: STATED by my Mail 579 line 17 ("B7247 (1), (2),
+      (5) taken: the limit of record is right 37, left 36"). The ruling's own text stands in no file of mine: NOT FOUND by file.
+
+(b) WHAT IN db9ba1f1 GIVES THE LEFT ITS 16 OVER, by part, from prints I already hold (the page tool's own lines; no new read):
+    db9ba1f1 on the thin copy (page_c301u.log): left corner point 2111 at px 760.1, 542.7; box x 757 to 766, y 542 to 547; hollow 43, skin 17;
+      dark px of the mouth's piece 43. Loop points 92.
+    the standing film on bcbbbe7c (page_c296s.log): left corner point 1705 at px 762.1, 545.9; box x 759 to 768, y 545 to 550; hollow 27,
+      skin 33; dark px of the mouth's piece 27. Loop points 80.
+    m1 on the thin copy (page_c301v.log): left corner point 1705 at px 762.4, 550.5; box x 759 to 768, y 549 to 554; hollow 29, skin 31; dark 28.
+    The right, all three: point 2342 at px 912.1, 540.5; box x 906 to 915, y 540 to 545; hollow 38, skin 22; dark 38.
+    WHAT THE PRINTS SAY: of the left box's 60 px, db9ba1f1 shows 43 px of the part the page calls hollow and 17 of skin, where the standing film
+      shows 27 and 33; all 43 are dark. And the box is laid at another corner point on db9ba1f1 (2111, not 1705), 2 px to the left and 3 px up.
+    NOT READ, by name: which rows and which mark (_PART) of db9ba1f1 draw the 43 px; whether the 16 come of the box's other place or of the
+      piece's shape; db9ba1f1 against the standing film by c286.py (rows by part) and by c297.py (the corners' patches): neither was run.
+
+(c) ON PAPER ONLY, NOT RUN: THE ONE START I WOULD ASK NEXT for the hold's first check.
+    WHAT: c301.sh unchanged (sha256 8511a4ca79e1), in /tmp/t073, film tier, the hold, the standing film handed in (/tmp/s113/base.film.glb,
+      sha256 1b847a62d9b9); the copies of the 14 pictures and the manifest made from git's objects and deleted after, as in the last two starts.
+    WHY THIS ONE: the reading that now stands in the limit's place is each head beside the standing film on the same tree by the same tool; the
+      standing film's count on the thin copy is the one of the three that does not exist.
+    SECONDS: low 205, high 260, bound 325 (25 percent over the high; it is the tool's own wall, so the tool stays unchanged). The last four
+      film reads took 209, 223, 219 and 219 s.
+    PROCESSES: the tool's shell 1, node 1, the page's server 1 to 3, one browser with its helpers; the tool keeps no count of them. My poll
+      would count them from outside while it runs (pgrep), which the last starts did not do.
+    FORECAST if granted: right 38, left 27 (3 chances in 4 each); root's low 3,250 to 3,256 MB; memory's low 4,450 to 4,650 MB.
+    WHAT IT CANNOT GIVE: the same start as the other two (it is a third start by the same tool on the same tree); the rough tier's first row
+      (c301.sh reads the film tier alone; a rough read in the thin copy needs a tool made anew; the rough tier of db9ba1f1 stays NOT DONE);
+      the test's own row (my page tool is made from my test's read of the hold; it is no vitest and lays no test); a count in a full tree of
+      07307998; a green: the check's own bar is 0 by my Mail 578 line 13, and 38 and 27 stay red against it; which rows draw the px; since when
+      the check is red; anything of a headset.
