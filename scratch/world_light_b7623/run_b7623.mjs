@@ -66,7 +66,7 @@ const server = await createServer({
   root: TREE,
   cacheDir: `${OUT}/vite`,
   logLevel: "warn",
-  server: { port: 5199, strictPort: true, host: "127.0.0.1" },
+  server: { port: 5199, strictPort: true, host: "127.0.0.1", fs: { allow: [TREE, "/home/user/workspace/VR-Poker"] } },
 });
 await server.listen();
 console.log(`B7623 server up ${sec()}s | memBefore=${memBefore}MB rootBefore=${rootBefore}MB`);
