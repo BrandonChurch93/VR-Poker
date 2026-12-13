@@ -1,0 +1,142 @@
+B7441: THE ONE START ON THE JOINED TOP (4) AND THE CHANGE TYPED,
+NOT RUN, WITH THE START THAT WOULD TRY IT (5)
+The table's second builder, 10:37 PM MT, Dec 12, 2026 (clock
+read). Every number MEASURED by me by the commands and files
+named, NOT CAST by the first table. Headset: UNKNOWN against
+every number. Nothing is called MET; no test of record changed;
+nothing named, offered or laid. To no reader, no owner, no other
+builder. No word here on how anything reads.
+
+MY MISSES
+ m1. My B7428 paper said "about 12 lines". The typed change is
+     41 lines added and 2 taken out of onmove.ts (1 import, 14
+     of comment, 1 blank, 25 of code). My count was short.
+ m2. My first typing (4b34fd8d) set a way stepped by its own
+     count (a home way, a go way, a way in Sal's hand: cards.ts
+     l.354 to l.362) against the clock's tick. Found by file
+     before any start; a second commit (cea4e0a2) leaves such a
+     stack out, as the joined top does. No forced push.
+ m3. My B7428 paper's "NOT KNOWN" on top ups is narrowed by
+     file: waitsWith sets only where the thing is said to be
+     (cards.ts l.166); the way's first tick is set once at the
+     start (l.135). So their order does not move while they
+     wait. READ; not run.
+
+GUARD (my paper stands; I say which)
+ The lead's "13 test files" are in my paper 12 test files and 1
+ helper (tests/men.reach.helpers.ts). The bound of 281 s is the
+ lead's and was the runner's. The lead's "counts" are my ticks.
+
+(4) THE ONE START, ONE PROCESS, ON 07307998 UNCHANGED
+ Forecast pushed before it: c8392c437b5dd83245206264f54b4ac4f39
+ a362f (b7441.forecast.txt). Floors read before: 7,177 MB on
+ memory's available column, 8,276 MB free on / (10:30:31 PM).
+ COMMAND bash /tmp/b7441.sh > /home/user/prints/b7441.run.txt
+ (ZZ_SEED=2 ... npx vitest run --project unit
+ tests/zz_potcast.test.ts, the probe untracked, taken out again)
+ 10:30:37 PM to 10:34:00 PM: 202 s by the wall of 281, EXIT 0,
+ 1 test passed; least available 6,664 MB; after it 7,157 MB and
+ 8,275 MB free on /; tree home, 0 changes, 0 probes, 0 running.
+ File b7441.potcast.07307998.s2.ticks.txt, 308,100 bytes, sha256
+ 15199a033e5e1acabc9fcf1579c9bf8b3b948c7f694cc68c431b7decbaba66
+ d2 (split for the line's length). Read: timeout 60 python3
+ /tmp/b7441_read.py <that file>, EXIT 0 (b7441.read.raw.txt).
+ WHAT THE JOINED TOP DRAWS on the 34 pieces of Sal's pot at
+ 15,661 (the scratch 1679c4e3 beside it, from B7428):
+                                          joined top   scratch
+  steps of +6.000 mm after a piece is
+   drawn at its end place                    273          61
+  on pieces                               32 of 34    29 of 34
+  steps of another size there                  0           0
+  first drawn at the end at last height    2 of 34     5 of 34
+  rise to the last height, most, mm          102          24
+  drawn at the end before the world's
+   rest, ticks, least to most             8 to 108     8 to 15
+  pairs of one pile drawn 0.000 mm apart     273          61
+  pieces in such a pair                   34 of 34    34 of 34
+  most such pairs on one tick                273          10
+  ticks with such a pair                     107          99
+   from, to                         15,681-15,787 15,689-15,787
+  first tick off the drawn place    15,666 on 34   2, then one
+                                                  each 3rd tick
+  largest drawn step, mm                   48.65       48.65
+ The world mm column and the path column are the same letters as
+ the scratch's kept file on 2,995 of 2,995 rows; the drawn mm
+ column on 843 of 2,995.
+ FORECAST: j1 HELD (273 on 32). j2 HELD (273 pairs, 34 of 34,
+ 273 at most, 107 ticks in 103 to 108, the last 15,787). j3
+ HELD (2). j4 HELD. j5 HELD (2,995 rows, world the same). j6
+ HELD (48.65). j7 HELD (202 s, EXIT 0). None fell.
+
+(5) THE CHANGE, TYPED AND PUSHED, NOT RUN, NOT TYPE-CHECKED
+ Branch twentyone/scratch-lastheight-b7441 cut from 1679c4e3:
+  4b34fd8d40fb39175631ef3dcce7d875e298b325 (the change) and on
+  it cea4e0a2e40120d78feac39d937323b3aaa19a4a (m2), the tip.
+ One file: src/scenes/table/onmove.ts, 41 lines in, 2 out
+ (b7441.5.change.diff.txt). No other line under src; against
+ 07307998 the three files handsteps.ts, money.ts (the mend's)
+ and onmove.ts differ. Scratch: not offered, to no reader.
+ What it types: an import of footprintHolds and halfOf from
+ ./things; offTheClock; underYet (for a stack on a way of the
+ clock's: the height of each other such stack whose end, by
+ footprintHolds asked of it laid at its end, holds this one's
+ end and whose way ends before this one's; a tie by the list's
+ order); landingOf adds underYet to the height of the way's end.
+ NOT KNOWN of it, said before any start: whether it compiles
+ (no type check is granted and vitest checks no types); whether
+ the world lays stacks to rest in the order of pathEnd on every
+ night (it does on this pot: 0 pairs out of order, 0 ties).
+
+ THE ONE START THAT WOULD TRY IT (named; the lead rules it)
+ ONE start of TWO processes, one at a time, on cea4e0a2 alone:
+  p1. the probe zz_potcast, ZZ_SEED=2, as in (4), untracked and
+      taken out again. Seconds: low 195, high 225 (203 s and
+      202 s MEASURED on 1679c4e3 and 07307998).
+  p2. NO_COLOR=1 npx vitest run --project unit
+      tests/table.handsteps.test.ts
+      tests/scene.sal.handsteps.test.ts
+      tests/scene.sal.b931-gather.test.ts
+      the three of the 12 files in which the pot is named (by
+      git grep: 3, 5 and 1 places); 14, 3 and 1 rows by my count
+      of "it(" lines. Seconds: I hold NO kept reading of these
+      three files; low 40, high 240 is a guess with no reading
+      under it, and I say so. The other 9 files and the helper
+      are not in this start: a green of 3 says nothing of them.
+  Both together: low 235 s, high 465 s; bound the lead's to set.
+  A red in p2 goes by B7114 (3): no retry, named by file.
+ THE PROBE'S FORECAST on the 34 pieces (as B7428's f1 to f8):
+  f1. +6.000 mm steps after drawn at the end: 61 -> 0.
+  f2. first drawn at the end at its last height: 5 -> 34 of 34.
+  f3. ticks with two of a pile 0.000 mm apart: 99 -> 0.
+  f4. THE COST: 2 pieces drawn at their end over a lower piece
+      not yet drawn there: stack.Donnie.4 (773 mm) over
+      stack.You.9 (767 mm) on 15,689 to 15,692, 4 ticks;
+      stack.You.13 (833 mm) over stack.You.11 (827 mm) on
+      15,751, 1 tick. If landing ticks move by 1: 1 to 3 pieces,
+      at most 5 ticks.
+  f5. first tick off: the same as the scratch on 34 of 34.
+  f6. last drawn step 15,788, give or take 1.
+  f7. largest step 48.65 mm, give or take 0.5; none over 50.
+  f8. the world's column the same on 2,995 of 2,995 rows.
+  f9. p2: 0 red, held weakly. If the scratch does not compile
+      under vitest's own reading, p1 and p2 both end red at once.
+  It falls if: the world's order of rest is not pathEnd's; the
+  slide's ticks move by more than 1 with the higher end; a way
+  not on the clock is in the pile.
+ HOW A STRIP WOULD SHOW THE COST AT DRAWN SIZE (not asked here;
+ it would be a start of its own): the scratch cea4e0a2 alone;
+ the takes, then one page; ticks 15,687 to 15,694 each tick (8
+ pictures) and 15,750 to 15,752 (3 pictures), 11 in all; one
+ row, cut about the two end piles at drawn size, no label drawn
+ in. In the whole picture of 2,720 x 1,530 a stack's height (6
+ mm) at those piles is 7.9 to 8.3 px (from the px rows of
+ B7417's page on 15,792), so the cost is an empty band about 8
+ px high under one stack on 4 pictures and on 1. Seconds by
+ B7417's page (187 s for 14 pictures) and takes (8 s): low 150,
+ high 175, two processes one at a time.
+
+AS THEY STAND
+ 07307998 the joined top, unchanged; the probe is in no commit.
+ 1679c4e3 scratch, not offered. cea4e0a2 scratch, not offered,
+ not run. 34cd2458 the first table's by name, not closed.
+ twentyone/local-fan-fourth 7a5b884d at rest, clean.

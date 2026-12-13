@@ -1,0 +1,4 @@
+TREE 07307998cb2eca1b0b812caa47e09c7a6c1c002a at 10:30:37 PM, changes 0
+zz_potcast seed 2 on 07307998: EXIT 0; END 10:34:00 PM, 202 s by the wall; available at the least 6664 MB, now 7173 MB (the avail | Duration  200.77s (transform 2.20s, setu | Tests  1 passed (1)
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 10:34:00 PM, changes 0, zz 0, running 0
+ALL DONE

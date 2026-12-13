@@ -1,0 +1,209 @@
+COMMAND timeout 60 python3 /tmp/b7441_read.py /home/user/prints/b7441.potcast.07307998.s2.ticks.txt
+file rows by piece: pieces 34 ticks 15662 to 15798 | rows a piece, least and most: 40 137
+steps in height after a piece is drawn at its end place (x, z): of +6.000 mm 273 on 32 pieces; of any other size 0
+pieces whose height when first drawn at the end place is their last height: 2 of 34
+rise from first drawn at the end to the last height, mm: least 0.000 most 102.000; in steps of 6: [0.0, 1.0, 2.0, 3.0, 4.0, 5.0, 6.0, 7.0, 8.0, 9.0, 10.0, 11.0, 12.0, 13.0, 14.0, 15.0, 16.0, 17.0]
+last drawn height = last world height on 34 of 34
+ticks from drawn at the end place to at rest in the world: least 8 most 108 | pieces with a world rest row 34
+piles at the end (end places within 25 mm of one another): 2 | pieces in each: [16, 18]
+  pile of 16: x -273.8 to -266.9, z 340.6 to 347.9 mm; last heights 761 to 851 mm, heights that differ 16
+  pile of 18: x -322.9 to -316.0, z 295.0 to 301.9 mm; last heights 755 to 857 mm, heights that differ 18
+TODAY, as drawn: ticks on which two pieces of one pile, both drawn at their end place (x, z), are less than 6 mm apart in height: 107 (15681 to 15787) | pairs 273
+   the heights apart in those pairs, mm: [0.0]
+   pieces in such a pair: 34 of 34 | the most such pairs on one tick: 273 | ticks of the file 137
+WITH THE CHANGE, by arithmetic: pairs in one pile where the lower is drawn at the end after the higher: 152 | pieces that would stand over a place not yet filled: 29 | the longest such, ticks: 7
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Donnie.6 (last height 767, drawn at its end 15680)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.You.6 (last height 773, drawn at its end 15684)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Sal.10 (last height 779, drawn at its end 15684)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Donnie.8 (last height 791, drawn at its end 15681)
+   the lower stack.You.6 (last height 773, drawn at its end 15684) after the higher stack.Donnie.8 (last height 791, drawn at its end 15681)
+   the lower stack.Sal.10 (last height 779, drawn at its end 15684) after the higher stack.Donnie.8 (last height 791, drawn at its end 15681)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Donnie.8 (last height 791, drawn at its end 15681)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Vince.14 (last height 797, drawn at its end 15685)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Vince.14 (last height 797, drawn at its end 15685)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Vince.8 (last height 803, drawn at its end 15685)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Vince.8 (last height 803, drawn at its end 15685)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.You.10 (last height 809, drawn at its end 15685)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.You.10 (last height 809, drawn at its end 15685)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.You.6 (last height 773, drawn at its end 15684) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.Sal.10 (last height 779, drawn at its end 15684) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.You.8 (last height 815, drawn at its end 15682)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Vince.10 (last height 821, drawn at its end 15684)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Vince.10 (last height 821, drawn at its end 15684)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.Vince.10 (last height 821, drawn at its end 15684)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.Vince.10 (last height 821, drawn at its end 15684)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.Vince.10 (last height 821, drawn at its end 15684)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.You.14 (last height 827, drawn at its end 15684)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.You.14 (last height 827, drawn at its end 15684)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.You.14 (last height 827, drawn at its end 15684)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.You.14 (last height 827, drawn at its end 15684)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.You.14 (last height 827, drawn at its end 15684)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.You.6 (last height 773, drawn at its end 15684) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Sal.10 (last height 779, drawn at its end 15684) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.10 (last height 821, drawn at its end 15684) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.You.14 (last height 827, drawn at its end 15684) after the higher stack.Vince.12 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Donnie.14 (last height 839, drawn at its end 15684)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Donnie.14 (last height 839, drawn at its end 15684)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.Donnie.14 (last height 839, drawn at its end 15684)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.Donnie.14 (last height 839, drawn at its end 15684)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.Donnie.14 (last height 839, drawn at its end 15684)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.You.6 (last height 773, drawn at its end 15684) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Sal.10 (last height 779, drawn at its end 15684) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Vince.10 (last height 821, drawn at its end 15684) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.You.14 (last height 827, drawn at its end 15684) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Donnie.14 (last height 839, drawn at its end 15684) after the higher stack.You.12 (last height 845, drawn at its end 15682)
+   the lower stack.Vince.6 (last height 761, drawn at its end 15686) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.You.6 (last height 773, drawn at its end 15684) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Sal.10 (last height 779, drawn at its end 15684) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Sal.13 (last height 785, drawn at its end 15686) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Vince.14 (last height 797, drawn at its end 15685) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Vince.8 (last height 803, drawn at its end 15685) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.You.10 (last height 809, drawn at its end 15685) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Vince.10 (last height 821, drawn at its end 15684) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.You.14 (last height 827, drawn at its end 15684) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Donnie.14 (last height 839, drawn at its end 15684) after the higher stack.Donnie.12 (last height 851, drawn at its end 15683)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Donnie.4 (last height 773, drawn at its end 15680)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Donnie.4 (last height 773, drawn at its end 15680)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.4 (last height 773, drawn at its end 15680)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.7 (last height 779, drawn at its end 15686)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Vince.11 (last height 785, drawn at its end 15686)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Vince.4 (last height 791, drawn at its end 15684)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Vince.4 (last height 791, drawn at its end 15684)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Vince.4 (last height 791, drawn at its end 15684)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Vince.4 (last height 791, drawn at its end 15684)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Vince.4 (last height 791, drawn at its end 15684)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.Vince.4 (last height 791, drawn at its end 15684) after the higher stack.Vince.9 (last height 797, drawn at its end 15681)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.9 (last height 803, drawn at its end 15686)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.Vince.4 (last height 791, drawn at its end 15684) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Sal.12 (last height 809, drawn at its end 15681)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.You.7 (last height 815, drawn at its end 15685)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.You.7 (last height 815, drawn at its end 15685)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.You.7 (last height 815, drawn at its end 15685)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.You.7 (last height 815, drawn at its end 15685)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.You.7 (last height 815, drawn at its end 15685)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Donnie.11 (last height 821, drawn at its end 15685)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.11 (last height 821, drawn at its end 15685)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Donnie.11 (last height 821, drawn at its end 15685)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Donnie.11 (last height 821, drawn at its end 15685)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Donnie.11 (last height 821, drawn at its end 15685)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.You.11 (last height 827, drawn at its end 15686)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.4 (last height 791, drawn at its end 15684) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.You.7 (last height 815, drawn at its end 15685) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Donnie.11 (last height 821, drawn at its end 15685) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.You.11 (last height 827, drawn at its end 15686) after the higher stack.You.13 (last height 833, drawn at its end 15682)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.You.7 (last height 815, drawn at its end 15685) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.Donnie.11 (last height 821, drawn at its end 15685) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.You.11 (last height 827, drawn at its end 15686) after the higher stack.Donnie.10 (last height 839, drawn at its end 15684)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.You.7 (last height 815, drawn at its end 15685) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.Donnie.11 (last height 821, drawn at its end 15685) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.You.11 (last height 827, drawn at its end 15686) after the higher stack.Donnie.13 (last height 845, drawn at its end 15684)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Vince.4 (last height 791, drawn at its end 15684) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.You.7 (last height 815, drawn at its end 15685) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Donnie.11 (last height 821, drawn at its end 15685) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.You.11 (last height 827, drawn at its end 15686) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.You.13 (last height 833, drawn at its end 15682) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Donnie.10 (last height 839, drawn at its end 15684) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Donnie.13 (last height 845, drawn at its end 15684) after the higher stack.Sal.14 (last height 851, drawn at its end 15681)
+   the lower stack.Vince.7 (last height 755, drawn at its end 15685) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.You.4 (last height 761, drawn at its end 15686) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.You.9 (last height 767, drawn at its end 15687) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Donnie.7 (last height 779, drawn at its end 15686) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Vince.11 (last height 785, drawn at its end 15686) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Vince.4 (last height 791, drawn at its end 15684) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Donnie.9 (last height 803, drawn at its end 15686) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.You.7 (last height 815, drawn at its end 15685) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Donnie.11 (last height 821, drawn at its end 15685) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.You.11 (last height 827, drawn at its end 15686) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Donnie.10 (last height 839, drawn at its end 15684) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+   the lower stack.Donnie.13 (last height 845, drawn at its end 15684) after the higher stack.Vince.13 (last height 857, drawn at its end 15682)
+the arithmetic (height first drawn at the end + 6 mm x pieces of its pile at rest in the world after that tick and before its own rest) gives the last height on 34 of 34
+pairs in one pile where the one at rest earlier in the world lies higher at the end: 0
+ticks on which a piece of its pile comes to rest in the world on the same tick as another of that pile: 0
+piece | nth | first drawn at end | at rest in the world | height then mm | last height mm | steps
+  stack.Vince.6 0 15686 15694 761.00 761.00 []
+  stack.Vince.7 1 15685 15696 755.00 755.00 []
+  stack.You.4 2 15686 15700 755.00 761.00 [(15696, 6.0)]
+  stack.You.9 3 15687 15703 755.00 767.00 [(15696, 6.0), (15700, 6.0)]
+  stack.Donnie.4 4 15680 15704 755.00 773.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0)]
+  stack.Donnie.6 5 15680 15707 761.00 767.00 [(15694, 6.0)]
+  stack.Donnie.7 6 15686 15712 755.00 779.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0)]
+  stack.Vince.11 7 15686 15715 755.00 785.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0)]
+  stack.Vince.4 8 15684 15716 755.00 791.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0)]
+  stack.Vince.9 9 15681 15719 755.00 797.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0)]
+  stack.You.6 10 15684 15722 761.00 773.00 [(15694, 6.0), (15707, 6.0)]
+  stack.Donnie.9 11 15686 15726 755.00 803.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0)]
+  stack.Sal.10 12 15684 15728 761.00 779.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0)]
+  stack.Sal.12 13 15681 15731 755.00 809.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0)]
+  stack.Sal.13 14 15686 15736 761.00 785.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0)]
+  stack.You.7 15 15685 15738 755.00 815.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0)]
+  stack.Donnie.8 16 15681 15740 761.00 791.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0)]
+  stack.Vince.14 17 15685 15744 761.00 797.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0)]
+  stack.Vince.8 18 15685 15747 761.00 803.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0)]
+  stack.You.10 19 15685 15750 761.00 809.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0)]
+  stack.You.8 20 15682 15752 761.00 815.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0)]
+  stack.Donnie.11 21 15685 15756 755.00 821.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0)]
+  stack.Vince.10 22 15684 15758 761.00 821.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0)]
+  stack.You.11 23 15686 15762 755.00 827.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0)]
+  stack.You.13 24 15682 15764 755.00 833.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0), (15762, 6.0)]
+  stack.Donnie.10 25 15684 15767 755.00 839.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0), (15762, 6.0), (15764, 6.0)]
+  stack.Donnie.13 26 15684 15770 755.00 845.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0), (15762, 6.0), (15764, 6.0), (15767, 6.0)]
+  stack.Sal.14 27 15681 15773 755.00 851.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0), (15762, 6.0), (15764, 6.0), (15767, 6.0), (15770, 6.0)]
+  stack.Vince.13 28 15682 15776 755.00 857.00 [(15696, 6.0), (15700, 6.0), (15703, 6.0), (15704, 6.0), (15712, 6.0), (15715, 6.0), (15716, 6.0), (15719, 6.0), (15726, 6.0), (15731, 6.0), (15738, 6.0), (15756, 6.0), (15762, 6.0), (15764, 6.0), (15767, 6.0), (15770, 6.0), (15773, 6.0)]
+  stack.You.14 29 15684 15779 761.00 827.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0), (15758, 6.0)]
+  stack.Vince.12 30 15682 15782 761.00 833.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0), (15758, 6.0), (15779, 6.0)]
+  stack.Donnie.14 31 15684 15785 761.00 839.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0), (15758, 6.0), (15779, 6.0), (15782, 6.0)]
+  stack.You.12 32 15682 15788 761.00 845.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0), (15758, 6.0), (15779, 6.0), (15782, 6.0), (15785, 6.0)]
+  stack.Donnie.12 33 15683 15791 761.00 851.00 [(15694, 6.0), (15707, 6.0), (15722, 6.0), (15728, 6.0), (15736, 6.0), (15740, 6.0), (15744, 6.0), (15747, 6.0), (15750, 6.0), (15752, 6.0), (15758, 6.0), (15779, 6.0), (15782, 6.0), (15785, 6.0), (15788, 6.0)]
+rows: this file 2995 | the scratch's kept file 2995 | in both 2995
+the world mm column the same letters on 2995 of 2995 | the path column the same on 2995 | the drawn mm column the same on 843
+first tick off its drawn place, pieces by tick: [(15666, 34)]
+largest drawn step mm 48.65 ('stack.Vince.4', 15666)
+EXIT 0
