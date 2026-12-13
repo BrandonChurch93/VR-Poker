@@ -6980,3 +6980,28 @@ NOT DONE: any second start; C3; T1's line; the 14 test files; a test of record; 
 The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED, cause UNKNOWN. No bar MET.
 
 Mended once after the push of cdbb9238: reach.ts l.1122 (lateOf) where I wrote l.1128. Nothing else changed.
+
+## 45.114 B7604 5: the forecast of the read of the wrist's cause, pushed before the start
+
+Written at 3:12:35 AM MT (clock read by the command that wrote this line). / free 1900 MB, memory available 7354 MB (MEASURED; read again by the script before the start).
+- Commit: d8ea58d1954d18f86c5b3f5d714d0c3cc4a5cd51 (scratch), unchanged; no line under src.
+- A NEW PROBE (kit/notes/b7604/zz_holdread.test.ts.txt; its diff to the probe of 2d3ecf01: kit/notes/b7604/probe.diff.txt, 13
+  lines added, 0 taken out). It prints nothing more in the span; after the last tick it prints three lines "ZZR":
+  the reach's homeWrist; lateOf of vince.action.push-a-bet.2 with the top of the stack's stamp when its action is "ante"
+  (late, wayM, first, tail); the wrist (hand_R, the bone the reach calls its hand: reach.ts l.378, l.471) on 28,647 and its
+  distance to homeWrist.
+- ONE start, ONE process (count of processes: 1), alone, no retry: the same command,
+  ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts
+  Script: kit/notes/b7604/run.sh.txt. Forecast 44 s, low 37, high 52, bound 65 (then it is stopped by its timeout).
+  Floors: / 1,640 MB, memory 5,000 MB; under either, no start.
+THE FORECAST, against kit/notes/b7597/c.d8ea58d1.s3.Vince.txt:
+ LINES THAT CARRY SECONDS (not forecast the same): "ZZW SEATED after N s", "ZZW END tick 28790 after N s", and vitest's own
+ lines (the two with ms, "Start at", "Duration") and my script's lines (commit, exit). 
+ A. The other 433 ZZW lines, the 168 ZZD lines and the 168 ZZH lines the same, line for line. FALLS at one that differs.
+ B. Three ZZR lines, no "none", no "no track", no "not seen". FALLS at fewer or at one of those words.
+ C. lateOf: late 0. FALLS if not 0.
+ D. lateOf: wayM 205.0 mm or less. FALLS if over.
+ E. The wrist on 28,647 is -721.8 883.3 -43.1 (as the print has it) and lies 80.0 mm or more from homeWrist: HOLDS.
+    FALLS if within 20.0 mm. Between 20.0 and 80.0: neither held nor fallen, said as such.
+ With C, D and E held, my 7 in 10 of 45.113 (the way is measured from home and the hand does not begin this ante at home) is READ
+ as far as these three numbers go; it is a read of a cause, not a mend.
