@@ -1,0 +1,20 @@
+ROUGH's plain at c1: px of exactly 0, 0, 0: the whole still 10694, the box 2; px whose greatest channel is 2 or under: the whole still 20463, the box 41; 5 or under in the box 107
+   by this tier's own mask: {'lining': 2}; of them, px that leave 0, 0, 0 in the lift's still: 1 of 2; in the lift's still the box holds 1 px of 0, 0, 0
+   places (x, y), part, what the lift's still reads there: (498, 531) lining [0, 0, 0]; (579, 532) lining [68, 16, 12]
+   px of 0, 0, 0 outside the box: 10692; x 267 to 1054, y 463 to 1062; within 40 px of the box: 0
+FILM's control at c1: px of exactly 0, 0, 0: the whole still 9681, the box 0; px whose greatest channel is 2 or under: the whole still 19072, the box 85; 5 or under in the box 95
+   by this tier's own mask: {}; of them, px that leave 0, 0, 0 in the lift's still: 0 of 0; in the lift's still the box holds 0 px of 0, 0, 0
+   places (x, y), part, what the lift's still reads there: 
+   px of 0, 0, 0 outside the box: 9681; x 269 to 1054, y 463 to 1062; within 40 px of the box: 0
+(E1) HELD | forecast: rough: 2 px of 0, 0, 0 in the box, at (498, 531) and (579, 532), both the lining's | came: [(498, 531), (579, 532)], {'lining': 2}
+(E2) HELD | forecast: film: 3 px of 0, 0, 0 in the box (low 0, high 20) | came: 0
+(E3) HELD | forecast: film's px of 0, 0, 0 are the lining's or unsorted; 0 on the gums | came: {}
+(E5) HELD | forecast: the lift: on rough (579, 532) leaves 0, 0, 0 and (498, 531) does not; on film at least half leave | came: rough {(498, 531): False, (579, 532): True}; film 0 of 0
+My COPY of F2, the crop 290 by 168 at its own size: px of exactly 0, 0, 0: 0; greatest channel 2 or under: 0; 5 or under: 0; 10 or under: 3; its darkest px [9, 0, 0]. The opening's box 189 by 61: 0, 0, 0: 0; 5 or under: 0; 10 or under: 3; darkest [9, 0, 0]; least Lum 1.9
+(E4) HELD | forecast: the copy: 0 px of 0, 0, 0 in the crop (low 0, high 5); its darkest px's greatest channel 3 or over | came: 0; darkest [9, 0, 0]
+BESIDE IT: the px under Lum 32 below the upper teeth against the teeth's px, a column (the copy in its 27 rows; the stills in rows 529 to 565, columns 497 to 579)
+   the copy at 83 by 27: columns with teeth 61; teeth px 346, middle a column 6; px under Lum 32 below them 347, middle a column 6; the dark over the teeth, the sums 1.003; the middle of the columns' own ratios 1.000; columns with no dark below 1
+   film's control: columns with teeth 68; teeth px 411, middle a column 6; px under Lum 32 below them 492, middle a column 8; the dark over the teeth, the sums 1.197; the middle of the columns' own ratios 1.286; columns with no dark below 7
+   rough's plain: columns with teeth 69; teeth px 490, middle a column 7; px under Lum 32 below them 171, middle a column 2; the dark over the teeth, the sums 0.349; the middle of the columns' own ratios 0.286; columns with no dark below 11
+(E6) HELD | forecast: the dark over the teeth: the copy 1.1, film 1.1 (low 0.9, high 1.4); they differ by under 0.3 | came: the copy 1.003; film 1.197; rough 0.349
+seconds 3.7
