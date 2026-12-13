@@ -1,0 +1,28 @@
+B7446, the second mouth's builder: words and forecast BEFORE the copies, the start and the reads by file. Clock read 10:30 PM MT, Dec 12.
+
+PART 3, ONE start: the same count by the same tool unchanged (c301.sh, sha256 8511a4ca79e1, pushed; label c301v), in /tmp/t073, no checkout
+  of /tmp/wtJ. The head handed in: m1, /tmp/l99/b7348make/m1.film.glb, sha256 d7dfe83a0532, 7,731,212 bytes (MEASURED, sha256sum, stat).
+  m1 stands in the thin copy without a change to the tool: c301.sh takes the head and its sha256 as its fourth and fifth words (MEASURED by
+  reading its lines 24 to 44); the tree's own film head stays db9ba1f1825a and the tool checks that. m1 stays in /tmp, in no commit.
+THE COPIES first, as B7439 (4), (7): python3 -B c303.py 24 c2 copy /tmp/l99/c299py.w1.tree.json /tmp/wtJ /tmp/t073 (the tool unchanged, pushed at
+  ed3b5dc6): the 14 pictures and the manifest written new from git's objects by git id; no file inside the clone's approved folder is opened
+  or handed to a tool. No start if a sha256 differs from the manifest's line or root stands under 3,250 MB. Root now 3,333 MB; forecast after 3,258 MB.
+  AFTER the start has ended and its prints are pushed, these 15 copies are deleted by c303.py uncopy (label u2), each named here first, all under
+  /tmp/t073/references/approved: MANIFEST.sha256; VR Poker - R4 F1, F2, F3, L, P1, P2, P3 - 2400x1792.png; VR Poker - R4 T, V1, V2, V3 -
+  2720x1530.png; VR Poker - R5 H3, H4 - 2752x1536.png; VR Poker - R5 H5 - 2720x1530.png; then the two empty folders. In no commit.
+  The approved check on the clone before and after: 0 status lines, 15 OK.
+PROCESSES: one start. Under it: the tool's shell, 1; node c301.gen.mjs, 1; the page's server (vite with its npm parent), 1 to 3; one browser with
+  its helper processes, a count the last start's print did not keep (5 to 9 by my guess, STATED). Left when it ends: 0.
+FORECAST:
+  seconds: 215 to 235 (the last three starts: 219 to 232, and 223); your low 220, high 260; bound 325.
+  right: 38; 3 chances in 4 exactly 38.   left: 28; 3 chances in 4 exactly 28, else 26 to 30.
+    (m1 read right 38, left 28 on bcbbbe7c; db9ba1f1 read the same on both trees.)
+  root's low, by my new measure: the last start took 6 MB (3,259 to 3,253): 3,248 to 3,256 MB. The tool ends it under 3,050 MB.
+  memory's low: 4,450 to 4,650 MB (the last: 4,562). Stop at 1,600 MB.
+  ends other than 0: 1 chance in 8. What could end it: the head handed in read otherwise by the page than db9ba1f1 was; the wall of 325 s.
+PART 4, by file, zero starts, AFTER the start, each script under 60 s:
+  (a) python3 -B c286.py 40 dm1 A B and python3 -B c295.py 40 dm2 A B (both unchanged, pushed), A = /tmp/l99/rh4/public__assets__men__donnie-head.film.glb
+      (db9ba1f1825a), B = m1: the rows whose place at rest differs, by part; the shape targets that differ, by part; what one file holds that the
+      other lacks. FORECAST: UNKNOWN to me which parts differ; the two files differ by 84 bytes in size.
+  (b) one line from my kept mails: what the standing film reads right and left, and the mail that holds it. No start; a grep of my own mails.
+The limit 37, 36 is STATED by the lead, not a rule of the kit. A count from this start is a count on a thin copy: a reading and no mend.
