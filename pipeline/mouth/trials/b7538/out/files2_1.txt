@@ -1,0 +1,186 @@
+12:42:43 AM root 1936 MB
+==== A. lights.ts 919 to 947
+919:   const topShadowCfg = (
+920:     look.lightGroups.lamp.men.top as {
+921:       shadow?: { mapPx: number; bias: number; normalBias: number; radius: number; nearM: number; farM: number; intensity: number };
+922:     }
+923:   ).shadow;
+924:   const makeMenSpot = (name: string, spec: MenSpotSpec, withShadow = false): THREE.SpotLight => {
+925:     const s = new THREE.SpotLight(
+926:       new THREE.Color(g.lamp.colour),
+927:       0,
+928:       0,
+929:       THREE.MathUtils.degToRad(spec.angleDegrees),
+930:       spec.softness,
+931:       spec.decay,
+932:     );
+933:     s.name = name;
+934:     s.castShadow = false;
+935:     if (withShadow && topShadowCfg) {
+936:       s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+937:       s.shadow.bias = topShadowCfg.bias;
+938:       s.shadow.normalBias = topShadowCfg.normalBias;
+939:       s.shadow.radius = topShadowCfg.radius;
+940:       s.shadow.intensity = topShadowCfg.intensity;
+941:       s.shadow.camera.near = topShadowCfg.nearM;
+942:       s.shadow.camera.far = topShadowCfg.farM;
+943:     }
+944:     group.add(s, s.target);
+945:     return s;
+946:   };
+947:   const initMen = menRigConfig();
+==== B. lights.ts 985 to 1030
+985:     scale: number,
+986:   ): void => {
+987:     spot.position.set(restX + ux * spec.dr, restY + spec.dy, restZ + uz * spec.dr);
+988:     spot.target.position.set(restX + ux * spec.tr, spec.ty, restZ + uz * spec.tr);
+989:     spot.angle = THREE.MathUtils.degToRad(spec.angleDegrees);
+990:     spot.penumbra = spec.softness;
+991:     spot.decay = spec.decay;
+992:     spot.distance = 0;
+993:     spot.intensity = spec.strength * scale;
+994:   };
+995:   // What each man's top light's shadow map holds (the lead's B2425 (2), Dec 7, 2026): his own head and body and
+996:   // the things on the table (`table`'s `every <kind>` shapes: his glass at his lips shades him), and nothing else.
+997:   // three walks every caster for every casting light and culls by the eye's layers, so the others are left out of
+998:   // a top map in the shape's own shadow hooks, as the far table's caster does it (src/scenes/table/farcast.ts):
+999:   // after the shape's own hook before, the range is set past its end when the shadow camera is another man's top
+1000:   // light's (three then makes no draw), and put back before the shape's own hook after. The lamp's map and the
+1001:   // eye's own culling are not touched. Only asked for while the top lights cast (film, the lamp on).
+1002:   const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+1003:   const topMapHook = new WeakMap<THREE.Object3D, THREE.Object3D["onBeforeShadow"]>();
+1004:   const holdTopMaps = (): void => {
+1005:     let rootObj: THREE.Object3D = parent;
+1006:     while (rootObj.parent) rootObj = rootObj.parent;
+1007:     rootObj.traverse((o) => {
+1008:       if (!(o as THREE.Mesh).isMesh && !(o as THREE.Points).isPoints && !(o as THREE.Line).isLine) return;
+1009:       if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+1010:       let own: SeatName | null = null;
+1011:       for (let cur: THREE.Object3D | null = o; cur && own === null; cur = cur.parent) {
+1012:         if (cur.name.startsWith("every ") && cur.parent?.name === "table") return;
+1013:         own = SEAT_NAMES.find((seat) => cur!.name === `${seat}.built`) ?? null;
+1014:       }
+1015:       const before = o.onBeforeShadow;
+1016:       const after = o.onAfterShadow;
+1017:       let kept: [THREE.BufferGeometry, number, number] | null = null;
+1018:       const hook: THREE.Object3D["onBeforeShadow"] = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+1019:         before.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+1020:         const seat = topMapSeat.get(shadowCamera);
+1021:         if (seat === undefined || seat === own) return;
+1022:         kept = [geometry, geometry.drawRange.start, geometry.drawRange.count];
+1023:         geometry.setDrawRange((geometry.index ? geometry.index.count : geometry.attributes.position.count) + 3, 0);
+1024:       };
+1025:       o.onBeforeShadow = hook;
+1026:       o.onAfterShadow = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+1027:         if (kept) {
+1028:           kept[0].setDrawRange(kept[1], kept[2]);
+1029:           kept = null;
+1030:         }
+==== C. lights.ts: holdTopMaps and the hook, by name
+1002:  const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+1003:  const topMapHook = new WeakMap<THREE.Object3D, THREE.Object3D["onBeforeShadow"]>();
+1004:  const holdTopMaps = (): void => {
+1009:      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+1015:      const before = o.onBeforeShadow;
+1016:      const after = o.onAfterShadow;
+1018:      const hook: THREE.Object3D["onBeforeShadow"] = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+1020:        const seat = topMapSeat.get(shadowCamera);
+1025:      o.onBeforeShadow = hook;
+1026:      o.onAfterShadow = function (this: THREE.Object3D, renderer, object, camera, shadowCamera, geometry, depthMaterial, group) {
+1033:      topMapHook.set(o, hook);
+1077:    if (menCast) holdTopMaps();
+==== D. config/look.json 50 to 63
+50:           "softness": 0.35,
+51:           "decay": 0,
+52:           "strength": 6.2,
+53:           "shadow": {
+54:             "mapPx": 512,
+55:             "bias": -0.0008,
+56:             "normalBias": 0.024,
+57:             "radius": 2.0,
+58:             "nearM": 0.4,
+59:             "farM": 1.65,
+60:             "intensity": 0.55,
+61:             "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear without closing Sal's eye sockets into dark bands."
+62:           }
+63:         },
+==== E. config/showcase.json 1347 to 1382
+1347:       "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones",
+1348:       "shares": {
+1349:         "note": "Each owner's share of the rough frame's drawCalls and triangles (the lead's ruling B373 and its corrections, Dec 4, 2026). Both passes are counted: the main pass and the lamp's shadow pass, as the renderer counts them. Measured by pipeline/look/bench/whole_game_join1/drawlines.mjs at the seat view room.v1, preset hand.before-draw, frame 33; that command prints each owner against its share and exits 1 when one is over. The draws sum to 100 and the triangles to 199,100. In the shadow pass a share is spent only on shapes whose shadow a viewer would miss: bodies, heads, hands, the things on the felt as one merged or instanced line each, a fan of held cards as one line; the men's glasses and the house card cast none.",
+1350:         "room": {
+1351:           "draws": 20,
+1352:           "triangles": 40000
+1353:         },
+1354:         "table": {
+1355:           "draws": 20,
+1356:           "triangles": 45000,
+1357:           "note": "with everything it draws on the felt"
+1358:         },
+1359:         "eachMan": {
+1360:           "draws": 12,
+1361:           "triangles": 25000,
+1362:           "note": "36 draws and 75,000 triangles for the three. Inside a man's 12: the head group 4, the body 2 and 1 in the shadow pass, the held cards 1 and 1 in the shadow pass, the glass 1, and 2 spare.",
+1363:           "head": {
+1364:             "draws": 4,
+1365:             "triangles": 14000,
+1366:             "note": "skin, hair, eyes, teeth, tongue, cigar or toothpick"
+1367:           },
+1368:           "body": {
+1369:             "mainDraws": 2,
+1370:             "shadowDraws": 1,
+1371:             "triangles": 10000
+1372:           },
+1373:           "heldCards": {
+1374:             "mainDraws": 1,
+1375:             "shadowDraws": 1
+1376:           },
+1377:           "glass": {
+1378:             "mainDraws": 1,
+1379:             "shadowDraws": 0
+1380:           },
+1381:           "heldCardsAndGlass": {
+1382:             "triangles": 1000
+==== F. three.js: how the loop is unrolled, and the letters of one more turn of the spot lights' loop of shadowmap_vertex
+280:const unrollLoopPattern = /#pragma unroll_loop_start\s+for\s*\(\s*int\s+i\s*=\s*(\d+)\s*;\s*i\s*<\s*(\d+)\s*;\s*i\s*\+\+\s*\)\s*{([\s\S]+?)}\s+#pragma unroll_loop_end/g;
+284:	return string.replace( unrollLoopPattern, loopReplacer );
+288:function loopReplacer( match, start, end, snippet ) {
+296:			.replace( /UNROLLED_LOOP_INDEX/g, i );
+loops in the chunk: 3: ['NUM_DIR_LIGHT_SHADOWS', 'NUM_POINT_LIGHT_SHADOWS', 'NUM_SPOT_LIGHT_COORDS']
+the spot loop's turn 0: 276 letters as the file has it
+the spot loop's turn 1: 276 letters as the file has it
+the spot loop's turn 3: 276 letters as the file has it
+the spot loop's turn 9: 276 letters as the file has it
+the spot loop's turn 10: 280 letters as the file has it
+turn 1 with NUM_SPOT_LIGHT_SHADOWS written as one digit: 255 letters; lines 9; lines not blank 5
+216:	const numSpotLightCoords = parameters.numSpotLightShadows + parameters.numSpotLightMaps - parameters.numSpotLightShadowsWithMaps;
+222:		.replace( /NUM_SPOT_LIGHT_COORDS/g, numSpotLightCoords )
+227:		.replace( /NUM_SPOT_LIGHT_SHADOWS_WITH_MAPS/g, parameters.numSpotLightShadowsWithMaps )
+228:		.replace( /NUM_SPOT_LIGHT_SHADOWS/g, parameters.numSpotLightShadows )
+==== G. three.js: when a light's map is drawn (WebGLShadowMap.js)
+37:	let _frustum = new Frustum();
+86:	this.autoUpdate = true;
+87:	this.needsUpdate = false;
+95:		if ( scope.autoUpdate === false && scope.needsUpdate === false ) return;
+142:						object.material.forEach( mat => mat.needsUpdate = true );
+146:						object.material.needsUpdate = true;
+170:			if ( shadow.autoUpdate === false && shadow.needsUpdate === false ) continue;
+341:					shadow._frustum.setFromProjectionMatrix( _projScreenMatrix, camera.coordinateSystem, camera.reversedDepth );
+349:				_frustum = shadow.getFrustum();
+363:			shadow.needsUpdate = false;
+369:		scope.needsUpdate = false;
+384:			shadowMaterialVertical.needsUpdate = true;
+385:			shadowMaterialHorizontal.needsUpdate = true;
+515:			if ( ( object.castShadow || ( object.receiveShadow && type === VSMShadowMap ) ) && ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) ) {
+==== H. src: samples a frame by tier
+360:     // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+361:     // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+362:     const drawWorld: World =
+363:       named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+364:         ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+365:         : world;
+366:     const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+367:     const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+368:     const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+369:     g.draw(drawWorld, { ...info, wristsBefore: game.wristsBefore });
+370:     // The plates of the page's words this frame is drawn with, read from the scene (info().plates; B1730 (1)).
