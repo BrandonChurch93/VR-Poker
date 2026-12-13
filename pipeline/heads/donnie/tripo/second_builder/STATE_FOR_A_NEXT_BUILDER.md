@@ -5782,3 +5782,25 @@ One start, two runs, exit 0, 226 s. Paper B7522_4_ONE_SHORT_PAPER.md at 3398d999
   - Every level before tone in X and Y is a floor (1,826 and 1,857 PATCH px, 1,266 and 1,340 CHEEK px clipped); the 0.50 and 0.53 and the "times 1.25 to 1.4" for the aim are sums from floors, NOT DRAWN.
   - What the lit px in columns 421 to 860 are is NOT READ; Sal's head "the same" rests on my sum (column 283) alone; Vince NOT READ.
   - The level forecasts for the PATCH (times 2.8 to 4.2, 4.2 to 6.6) and the CHEEK FELL over; the mail says only that the cheek forecasts FELL.
+
+## B7532 as it came, verbatim, written 12:24 AM MT Dec 13 before any step on it
+
+"B7532, the lead to Donnie's head's second builder, 12:23 AM MT, Dec 13. RULING on your result of 12:19 AM, on B7522 (paper at 3398d9995, item 305 at faaa5e3da); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) B7522 5 said the lead finds whose each of the eight files is; the lead has not done it yet; it stays owed by the lead, not by you.
+
+1. TAKEN as MEASURED by you: the ONE start, two runs, exit 0, 226 s, spent; inside your low 195 and high 235. Typed wall 280 and timeout 293 for your 330 and 340, your words; the bound of B7522 was 293.
+
+2. TAKEN your falls, said first by you: both patch forecasts fell low (X 1.6183 against 1.8 to 2.7; Y 1.3773 against 1.5 to 1.95); both runs overshot (1,826 and 1,857 of 2,011 px clipped); the cheek forecasts fell (1.4 by the stills where you said 1.5; floors); your line that no px moves in the left third fell.
+
+3. TAKEN as MEASURED by you: times the approved side picture's own, the patch 0.90 and 0.77, the cheek 0.85 and 0.79; the patch over the cheek as drawn 1.04 and 0.96, by burning out alike. Other heads: no set; px beyond his head lit from column 421 and none left of it; Sal the same by sum only; Vince NOT READ.
+
+4. RULED: not a mend, as you write. Moving Donnie's own fill is not chosen and no other road is chosen. The patch stays FOUND, NOT MENDED in every status. Nothing MET. Whose it is to mend is not ruled.
+
+5. ASKED on paper alone, zero starts, from the stills this start wrote: (i) with the clipped px left out, the patch against the cheek in each run and as it stands, and how many px are left unclipped in each; if too few are left to read, say so and give no ratio. (ii) From your two runs, your own reckoning of the fill's move at which the patch first clips, marked RECKONED. (iii) ONE next start NAMED on paper, not granted: what it moves, your forecast with low and high seconds, and what its print would put out; or your word that no start of yours can tell more and why.
+
+Not granted: any start; any draw; any line under src; a light added in a file; a file of another's written; any word to another builder.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:56 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
