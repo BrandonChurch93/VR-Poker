@@ -7736,6 +7736,81 @@ AS THEY STAND: 164a8e49 scratch, named to no one, not offered, not laid; a6f3a7a
 reworded; B1 NOT MET; row (i) green on nights 3 and 7 alone; no film still; nothing called MET.
 KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361, b7373, b7380.
 
+## 112. B7389: the unit read of the bones on every count 92371 to 92400 (ONE start, 57 s of 94, exits 0 0); the unit's head is NOT the page's head (8:05 PM MT, Dec 12, 2026)
+
+Forecast first: WORDS.b7389-unit-read-forecast.md at cd6c8691c8b160fd56753dcfdbf2205e5511baed (read back SAME). Prints:
+prints/b7389/unit.b7389.txt (both runs), cmp.b7389.txt (set beside the page's print), the scratch file and run10.sh.
+
+THE START (MEASURED: bash /dev/shm/b7389/run10.sh). 8:01:13 to 8:02:10 PM, 57 s of 94; run 1 (0743e0b4's man.ts,
+c8e6dd980766) 28 s exit 0; run 2 (164a8e49, c42eee386727) 27 s exit 0; each 1 passed of 1 (a scratch file, no row of
+record). Root before 2,098 MB, least 2,084, after 2,098; memory least 5,977 MB. Tree at rest on ff16c96a, status 0.
+The head bone is body.mount's parent ("sal_head_mount" under "head"): their turns are the same number on every count.
+
+MISS, FIRST. The start I named does not read the head the page drew. Chest: unit and page are the same bone to 0.00
+deg on every count held. Head and neck are not: the same bone on the same count, page against unit, deg apart
+(the same on both sides, as it stood and way A):
+  92372 head 16.00 neck 6.40 | 92376 5.00, 2.00 | 92380 0.53, 0.21 | 92381 0.13, 0.05 | 92382 0.01, 0.01 |
+  92383 0.17, 0.07 | 92384 5.01, 2.01 | 92388 14.32, 5.74 | 92392 16.86, 6.76 | 92396 20.69, 8.29 | 92400 24.91, 9.97
+The page's own line lays the puppet as the unit does (src/scenes/sal/built/index.ts line 97: man.drawAt(world,
+frame.tick), no options: MEASURED by file). What differs between the two that I can name: the unit laid the puppet
+on every count for 424 counts before; the page laid it on the 13 counts it drew a still and on no count before
+92368. Whether that is the cause: NOT READ (the face's player is the faces' side, not opened). So:
+  - every head and neck in the strips, the sheet and the clip of B7361, B7370 and B7375, and the 12.91 | 4.76 of
+    sections 108 to 111, is the head of a page that laid the puppet on those few counts alone;
+  - which head the game lays at the seat (a film at 30 a second, the game on every frame): UNKNOWN; RECKONED nearer
+    the unit's, as both lay the puppet without a break.
+THE ONE START THAT WOULD PART IT, named, not started: this unit read once more, the puppet laid ONLY on the page's 13
+counts (92368 to 92404 by 4, and 92381, 92382, 92383) and on none before; if the head then is the page's to 0.05
+deg it is the counts laid. One side is enough (the gap is the same on both): low 28 s, high 40 s.
+
+THE TABLE (unit, MEASURED). Turn in ONE count, deg: head bone, neck bone (as it stood | way A). On every count
+that is not a puppet step the head, neck, chest and body.mount turn 0.00 to 0.01 (most 0.0095 as it stood, 0.0070
+way A, head, 92395).
+  92372  11.82, 6.34 | 11.82, 6.34      (chest 2.85 | 2.85)
+  92376  11.99, 7.15 | 11.99, 7.15      (chest 4.15 | 4.15)
+  92380  17.06, 13.96 | 8.14, 4.65      (chest 11.97 | 2.49)   the cut
+  92384  4.60, 1.84 | 2.70, 1.68        (chest 0.00 | 3.00)
+  92388  8.67, 3.87 | 6.62, 1.99        (chest 0.67 | 2.06)
+  92392  11.58, 11.81 | 9.73, 10.01     (chest 11.93 | 10.18)  the clip's beat
+  92396  3.47, 2.33 | 2.37, 1.15        (chest 1.67 | 0.50)
+  92400  4.36, 2.10 | 4.08, 1.79        (chest 0.71 | 0.33)
+  body.mount's pitch on those steps: 14.00, 3.00, -12.11, -7.54, 1.07, -0.09, 3.08, 6.47 | 14.00, 3.00, -4.22, -2.14,
+  4.26, 1.61, 3.49, 6.47. Size laid: 1.0000 from the cut | 0.5000 0.6584 0.7999 0.9098 0.9778 1.0000.
+GREATEST TURN IN ONE COUNT, 92372 to 92400: as it stood head 17.06, neck 13.96, both on 92380 (the cut); way A head
+11.99 on 92376 (the laugh's own step before the cut, the same on both sides), neck 10.01 on 92392. From the cut on
+(92380 to 92400): way A head 9.73, neck 10.01, both on 92392 (the clip's beat); on the cut itself 8.14, 4.65.
+
+FORECAST, line by line.
+U1 FELL, as the risk said in part: the unit gives 0.00 on 92381 to 92383 where the page gave 0.40, 0.15, 0.14 (head)
+   and 0.16, 0.06, 0.06 (neck); on 92384 the unit gives 4.60, 1.84 | 2.70, 1.68 where the page gave 0.41, 0.17 | 3.40, 3.16.
+U2 FELL: 17.06 | 8.14 (forecast 12.2 to 12.91 | 4.1 to 4.76).
+U3 as it stood HELD (11.58); way A FELL (9.73, under 9.9).
+U4 at 92380 FELL on both (13.96 | 4.65); at 92392 HELD on both (11.81 | 10.01).
+U5 as it stood HELD (head and neck on 92380); way A neck HELD (92392); way A head FELL (11.99 on 92376, before the cut;
+   from the cut on it is 92392 as forecast).
+U6 HELD (chest 0.00 on every count that is not a step). U7 HELD (most 0.0095 deg).
+U8 HELD: four counts to 92380 17.06 | 8.14; in the one count 17.06 | 8.14; between the steps body.mount turns 0.00 to 0.01.
+U9 chest HELD on every count; head and neck FELL (to 92380 the page 12.91, 12.19 | 4.76, 3.02, the unit 17.06, 13.96 | 8.14, 4.65).
+U10 HELD: exits 0 0; 57 s; 28 s and 27 s.
+
+B7389 (7), by file and reading alone (MEASURED: git grep on 164a8e49's tests/faces.* and tests/men.laugh*): NO row
+there holds 5.00 or 11.00 on the pitch. The rows that read a head's step are the four of the 0.30 rad.
+tests/faces.sal-laugh-pitch-ease.test.ts (BAR_RAD = 0.30, line 17) has two rows: night.first seed 3, ticks 76532 to
+76640, and a laugh made by hand with cutTick null (line 94): neither reads a step where the game's action cut a
+laugh (RECKONED by title and line; not run). The faces' owner's 14 rows are in no tree of mine and no branch named
+agent/faces* is on the remote: where they are is UNKNOWN to me; whether one reads a cut's step: NOT READ. The 5.00 I
+hold is his number as he measured (B7283 (7)) and the lead's B7361 (7) (the pitch cap's last ease step), and my own
+scratch pin of B7326. Way A's pitch step on the cut by this read: 3.00 to -4.22, 7.22 deg; body.mount 8.14 deg
+(0.142 rad), under the 0.30 rad.
+
+For the limit's ruling, by this read (body.mount, a puppet step): the cut 17.06 as it stood, 8.14 way A; the laugh's
+own steps with no cut just before it 11.82 and 11.99; the night's largest with no cut 13.11 (18920).
+
+KEPT: /dev/shm/b7389 (the scratch file, run10.sh, t.stood.log, t.wayA.log, rows.stood.json, rows.wayA.json, cmp.py,
+cmp.txt, man.wayA.ts and faces.sal-laugh-pitch-ease.test.ts.txt, copies for reading). Nothing deleted.
+As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; no film still; nothing called MET.
+Nothing named, offered or laid. No code, no page, no draw.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8081,3 +8156,5 @@ ADDED with section 109 (B7370): a second strip, ticks 92376, 92380, 92384, by py
 ADDED with section 110 (B7375): the motion over the cut on 92380 on rough, ONE start, 200 s, exits 0 0: two pages of 13 stills; one clip of the ten steps each held four counts, at 60 and at 15 a second, and a sheet of the ten steps, for the lead alone. Found: on the counts between the body's steps the head turns a little (0.40, 0.15, 0.14 deg, the same on both sides) and smoke drifts; the clip leaves those counts out. How the cut reads at the seat stays UNKNOWN. Nothing called MET.
 
 ADDED with section 111 (B7380): by the kept print the head bone's greatest turn over four counts is 12.91 deg as it stood (92380, the cut) and 10.57 deg way A (92392, the clip's beat); in one count the print holds 92381 to 92384 alone (0.41 and 3.40 on 92384). A limit for a puppet step there is (0.30 rad of body.mount; as it stood under it by 0.13 deg); for one count none found. The 30 and 386 px are the chin's edge and the neck in the collar's opening. Way A's next step is on paper only. Nothing called MET.
+
+ADDED with section 112 (B7389): a unit read on every count (57 s, exits 0 0). In the unit the head turns only on the puppet's steps: on the cut 17.06 deg as it stood and 8.14 way A (neck 13.96 and 4.65); way A's greatest from the cut on is 9.73 on 92392. FOUND: the unit's head and neck are not the page's (up to 24.91 deg apart on the same count, chest 0.00 apart); the page had laid the puppet on 13 counts alone; cause NOT READ; which the seat sees UNKNOWN. No faces' row in my tree holds 5.00 on the pitch. Nothing called MET.

@@ -1,0 +1,22 @@
+import json, math
+P=lambda s: print('K7389c '+s)
+ang=lambda a,b: 2*math.degrees(math.acos(min(1,abs(sum(x*y for x,y in zip(a,b))))))
+U={w:{r['t']:r for r in json.load(open(f'/dev/shm/b7389/rows.{w}.json'))} for w in ('stood','wayA')}
+G={w:{r['tick']:r for r in json.load(open(f'/dev/shm/b7373/D/{w}/rows.json'))} for w in ('stood','wayA')}
+T=[t for t in sorted(G['stood']) if 92372<=t<=92400]
+P('count | span | bone | as it stood: page, unit, unit less page | way A: page, unit, unit less page (deg)')
+for i in range(1,len(T)):
+    a,b=T[i-1],T[i]
+    for bn in ('head','neck','chest'):
+        row=[]
+        for w in ('stood','wayA'):
+            pg=ang(G[w][a]['q'][bn],G[w][b]['q'][bn]); un=ang(U[w][a]['q'][bn],U[w][b]['q'][bn]); row+=[pg,un,un-pg]
+        P('%d | %d | %s | %.2f %.2f %+.2f | %.2f %.2f %+.2f'%(b,b-a,bn,*row))
+# the bone itself, page against unit, on the same count: how far apart the two hold the same bone
+for w in ('stood','wayA'):
+    P('%s: the same bone on the same count, page against unit, deg apart: '%w+' | '.join('%d head %.2f neck %.2f chest %.2f'%(t,*[ang(G[w][t]['q'][bn],U[w][t]['q'][bn]) for bn in ('head','neck','chest')]) for t in T))
+for w in ('stood','wayA'):
+    m=max((ang(U[w][t-1]['q'][bn],U[w][t]['q'][bn]),t,bn) for t in range(92372,92401) if t%4 for bn in ('head','neck','chest','mount'))
+    P('%s unit: the greatest turn on a count that is not a puppet step: %.4f deg (%s, %d)'%(w,*[m[0],m[2],m[1]]))
+    for bn in ('head','neck'):
+        m=max((ang(U[w][t-1]['q'][bn],U[w][t]['q'][bn]),t) for t in range(92380,92401)); P('%s unit: greatest one-count turn from the cut on (92380 to 92400), %s: %.2f on %d'%(w,bn,*m))

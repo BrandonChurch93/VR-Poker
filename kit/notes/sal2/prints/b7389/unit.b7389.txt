@@ -1,0 +1,88 @@
+stood the body's mesh "sal_body"; bones found: head "head" bone, neck "neck" bone, chest "chest" bone, mount "sal_head_mount" Object3D; the mount's parent "head"
+stood THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+stood ONE night in part: night.later seed 9, capture, autoplay true, to tick 92400 in 23211 ms; whole nights walked 0; counts read 30 (92371 to 92400)
+stood count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn in this ONE count, deg: head bone, neck bone, chest bone, body.mount
+stood 92372 S | laugh | 0.0000 | 14.00 | 11.82 6.34 2.85 11.82
+stood 92373   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+stood 92374   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+stood 92375   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+stood 92376 S | laugh | 0.0000 | 3.00 | 11.99 7.15 4.15 11.99
+stood 92377   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+stood 92378   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+stood 92379   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+stood 92380 S | call* | 1.0000 | -12.11 | 17.06 13.96 11.97 17.06
+stood 92381   | call* | 1.0000 | -12.11 | 0.00 0.00 0.00 0.00
+stood 92382   | call* | 1.0000 | -12.11 | 0.00 0.00 0.00 0.00
+stood 92383   | call* | 1.0000 | -12.11 | 0.00 0.00 0.00 0.00
+stood 92384 S | call* | 1.0000 | -7.54 | 4.60 1.84 0.00 4.60
+stood 92385   | call* | 1.0000 | -7.54 | 0.00 0.00 0.00 0.00
+stood 92386   | call* | 1.0000 | -7.54 | 0.00 0.00 0.00 0.00
+stood 92387   | call* | 1.0000 | -7.54 | 0.00 0.00 0.00 0.00
+stood 92388 S | call* | 1.0000 | 1.07 | 8.67 3.87 0.67 8.67
+stood 92389   | call* | 1.0000 | 1.07 | 0.00 0.00 0.00 0.00
+stood 92390   | call* | 1.0000 | 1.07 | 0.00 0.00 0.00 0.00
+stood 92391   | call* | 1.0000 | 1.07 | 0.00 0.00 0.00 0.00
+stood 92392 S | call* | 1.0000 | -0.09 | 11.58 11.81 11.93 11.58
+stood 92393   | call* | 1.0000 | -0.09 | 0.01 0.00 0.00 0.01
+stood 92394   | call* | 1.0000 | -0.09 | 0.01 0.00 0.00 0.01
+stood 92395   | call* | 1.0000 | -0.09 | 0.01 0.00 0.00 0.01
+stood 92396 S | call* | 1.0000 | 3.08 | 3.47 2.33 1.67 3.47
+stood 92397   | call* | 1.0000 | 3.08 | 0.00 0.00 0.00 0.00
+stood 92398   | call* | 1.0000 | 3.08 | 0.00 0.00 0.00 0.00
+stood 92399   | call* | 1.0000 | 3.08 | 0.00 0.00 0.00 0.00
+stood 92400 S | call* | 1.0000 | 6.47 | 4.36 2.10 0.71 4.36
+stood GREATEST turn in one count, head: 17.06 deg on 92380
+stood GREATEST turn in one count, neck: 13.96 deg on 92380
+stood GREATEST turn in one count, chest: 11.97 deg on 92380
+stood GREATEST turn in one count, mount: 17.06 deg on 92380
+stood FOUR counts to 92376: head 11.99, neck 7.15, chest 4.15, mount 11.99; pitch 14.00 to 3.00
+stood FOUR counts to 92380: head 17.06, neck 13.96, chest 11.97, mount 17.06; pitch 3.00 to -12.11
+stood FOUR counts to 92384: head 4.60, neck 1.84, chest 0.00, mount 4.60; pitch -12.11 to -7.54
+stood FOUR counts to 92388: head 8.67, neck 3.87, chest 0.67, mount 8.67; pitch -7.54 to 1.07
+stood FOUR counts to 92392: head 11.58, neck 11.81, chest 11.93, mount 11.58; pitch 1.07 to -0.09
+stood FOUR counts to 92396: head 3.47, neck 2.33, chest 1.67, mount 3.47; pitch -0.09 to 3.08
+stood FOUR counts to 92400: head 4.36, neck 2.10, chest 0.71, mount 4.36; pitch 3.08 to 6.47
+wayA the body's mesh "sal_body"; bones found: head "head" bone, neck "neck" bone, chest "chest" bone, mount "sal_head_mount" Object3D; the mount's parent "head"
+wayA THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+wayA ONE night in part: night.later seed 9, capture, autoplay true, to tick 92400 in 22875 ms; whole nights walked 0; counts read 30 (92371 to 92400)
+wayA count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn in this ONE count, deg: head bone, neck bone, chest bone, body.mount
+wayA 92372 S | laugh | 0.0000 | 14.00 | 11.82 6.34 2.85 11.82
+wayA 92373   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+wayA 92374   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+wayA 92375   | laugh | 0.0000 | 14.00 | 0.00 0.00 0.00 0.00
+wayA 92376 S | laugh | 0.0000 | 3.00 | 11.99 7.15 4.15 11.99
+wayA 92377   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+wayA 92378   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+wayA 92379   | laugh | 0.0000 | 3.00 | 0.01 0.00 0.00 0.01
+wayA 92380 S | call* | 0.5000 | -4.22 | 8.14 4.65 2.49 8.14
+wayA 92381   | call* | 0.5000 | -4.22 | 0.00 0.00 0.00 0.00
+wayA 92382   | call* | 0.5000 | -4.22 | 0.00 0.00 0.00 0.00
+wayA 92383   | call* | 0.5000 | -4.22 | 0.00 0.00 0.00 0.00
+wayA 92384 S | call* | 0.6584 | -2.14 | 2.70 1.68 3.00 2.70
+wayA 92385   | call* | 0.6584 | -2.14 | 0.00 0.00 0.00 0.00
+wayA 92386   | call* | 0.6584 | -2.14 | 0.00 0.00 0.00 0.00
+wayA 92387   | call* | 0.6584 | -2.14 | 0.00 0.00 0.00 0.00
+wayA 92388 S | call* | 0.7999 | 4.26 | 6.62 1.99 2.06 6.62
+wayA 92389   | call* | 0.7999 | 4.26 | 0.00 0.00 0.00 0.00
+wayA 92390   | call* | 0.7999 | 4.26 | 0.00 0.00 0.00 0.00
+wayA 92391   | call* | 0.7999 | 4.26 | 0.00 0.00 0.00 0.00
+wayA 92392 S | call* | 0.9098 | 1.61 | 9.73 10.01 10.18 9.73
+wayA 92393   | call* | 0.9098 | 1.61 | 0.01 0.00 0.00 0.01
+wayA 92394   | call* | 0.9098 | 1.61 | 0.01 0.00 0.00 0.01
+wayA 92395   | call* | 0.9098 | 1.61 | 0.01 0.00 0.00 0.01
+wayA 92396 S | call* | 0.9778 | 3.49 | 2.37 1.15 0.50 2.37
+wayA 92397   | call* | 0.9778 | 3.49 | 0.00 0.00 0.00 0.00
+wayA 92398   | call* | 0.9778 | 3.49 | 0.00 0.00 0.00 0.00
+wayA 92399   | call* | 0.9778 | 3.49 | 0.00 0.00 0.00 0.00
+wayA 92400 S | call* | 1.0000 | 6.47 | 4.08 1.79 0.33 4.08
+wayA GREATEST turn in one count, head: 11.99 deg on 92376
+wayA GREATEST turn in one count, neck: 10.01 deg on 92392
+wayA GREATEST turn in one count, chest: 10.18 deg on 92392
+wayA GREATEST turn in one count, mount: 11.99 deg on 92376
+wayA FOUR counts to 92376: head 11.99, neck 7.15, chest 4.15, mount 11.99; pitch 14.00 to 3.00
+wayA FOUR counts to 92380: head 8.14, neck 4.65, chest 2.49, mount 8.14; pitch 3.00 to -4.22
+wayA FOUR counts to 92384: head 2.70, neck 1.68, chest 3.00, mount 2.70; pitch -4.22 to -2.14
+wayA FOUR counts to 92388: head 6.62, neck 1.99, chest 2.06, mount 6.62; pitch -2.14 to 4.26
+wayA FOUR counts to 92392: head 9.73, neck 10.01, chest 10.18, mount 9.73; pitch 4.26 to 1.61
+wayA FOUR counts to 92396: head 2.37, neck 1.15, chest 0.50, mount 2.37; pitch 1.61 to 3.49
+wayA FOUR counts to 92400: head 4.08, neck 1.79, chest 0.33, mount 4.08; pitch 3.49 to 6.47
