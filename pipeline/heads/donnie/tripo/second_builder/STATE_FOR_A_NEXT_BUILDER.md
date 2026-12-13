@@ -5441,3 +5441,21 @@ kept A, kept K and the two new stills.
 ## B7477: the start's result against the forecast, and the lines of 3, 11:18 PM MT Dec 12 (B7477; item 300)
 
 Item 300 holds it. One start, two runs (X felt term at 0, Y no shadows), exit 0, 206 s (forecast low 220: FELL under). Kept K is R1. PATCH over CHEEK drawn stands in A, K, X, Y: 1.9045, 1.9936, 1.9098, 1.9054; before the tone step 1.00 in all four. Shadows hold 0.003 of the patch's level; felt term 0.061. R2's red over green before the tone step at the PATCH 0.9867: FELL. 466 of the CHEEK's 1,527 px are clipped in red: its level before the tone step is a floor. Records: b7477_after.reads.json, b7477_one_start.record.json. No second start stands granted.
+
+## End of turn, 11:20 PM MT Dec 12 (B7477 answered; item 300; mail sent)
+
+- Process count by pgrep: 0. Root free 2157 MB; memory available
+  5105 MB; /dev/shm used 2071 MB. The join's tree 0743e0b4e,
+  status 0 lines.
+- NO start stands granted: B7477 4 granted ONE and it is spent
+  (two runs, exit 0, 206 s). No second start.
+- Scratch, not committed: /dev/shm/s1/b7477/ (stills X and Y,
+  record, start.out), /dev/shm/s1/clip.py (the count of
+  clipped px; a read of my own kept still A, no start).
+- Misses not in the mail (they are in item 300): my paper's
+  (b) asked a run I already held (K); the record's first line
+  says "one start of one run"; an earlier rule block cited
+  item 275 for item 274; the mail's first three drafts ran
+  over 150 words and were not committed (gate held).
+- Clipped px in K, X, Y: NOT COUNTED.
+- I stop until the lead's ruling; no mail promised.

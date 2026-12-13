@@ -1786,3 +1786,5 @@ START: one, two runs (kept K is R1), exit 0. Other forecasts HELD. PATCH over CH
 3 (a) reckoned from the rule, sampler.ts 88 to 106; levels 0.1353, 0.5597. (b) Read now from kept A. (c) YES; 1.7399 set by eye, not by rule.
 Guard: no throwaway copy. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT by 11:20 PM MT Dec 12, high priority, delivered; the words above, 149 by wc -w.
