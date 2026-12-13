@@ -2,7 +2,7 @@
 # it is run. It starts nothing, runs no test, types no line, opens no approved picture and writes only its json.
 # usage: python3 -B b7772.sum.py <fit.npz> <out.json> A=<still A> TREE=<tree> SCR=<dir of scratch heads> MASKS=<npz> COPYNUM=level,red
 #        CELL.<name>=<as it stood>|<with the repaint>|<mask key as>|<mask key new>|<forecast red> ...
-import io, os, sys, json, hashlib
+import io, os, sys, json, math, hashlib  # math: left out at the first run, which stopped at the first hop (NameError) with no json written
 here = os.path.dirname(os.path.abspath(__file__))
 src = open(os.path.join(here, "b7610.driver.py")).read().split("\n"); exec("\n".join(src[13:41]))
 import cv2
