@@ -1,0 +1,42 @@
+b7316 road, ON PAPER ONLY (B7316 (6)), the second mouth's builder. No start. Nothing of it is granted, offered, laid or named. It calls nothing MET.
+
+1. THE THREE /tmp FILES (in no commit; not placed; not offered), by my page tool at the hold, right / left, not by the scratch check:
+ the trial 6a754a5a16ac (/tmp/l11/s6650.film.glb) 31 / 27; the third copy e7d3b2f24be6 (/tmp/t7102) 30 / 27; the fourth copy 1acd18b78820
+ (/tmp/t7208) 30 / 27. Corner rows 2342 and 1705 on the third and the fourth (c263.py 40 c262p). MEASURED earlier; not drawn again for this paper.
+ WHICH I WOULD COMMIT TO SCRATCH FIRST: the fourth copy 1acd18b78820. Why: it is the last made of the three and reads the lowest right count
+ (30, with the third). How the third and the fourth differ from one another is on my earlier paper (b7208/b7208b.paper.txt at 2f28c6dc) and
+ is NOT re-read today. A commit to scratch gives the file a commit and a blob id; it places nothing and offers nothing.
+
+2. WHAT STANDS BETWEEN SUCH A HEAD AND AN OFFER, nearest first
+ (a) THE HEAD BENEATH. All three are made on the head of bcbbbe7c (a scratch commit of Dec 9). The joined line's film head db9ba1f1 is made on
+  54b92e77 (Dec 7). Between db9ba1f1 and the standing film 1b847a62 no skin row differs at rest, but the skin differs in 4 shape targets
+  (c287.py 30 x1): viseme_aa 213 skin rows up to 12.118 mm; jawOpen 213 up to 7.362 mm; mouthLowerDownLeft 94 up to 6.783 mm;
+  mouthLowerDownRight 98 up to 6.640 mm. Whose that change is, the head's builder's or my fit's: UNKNOWN by today's read. If it is the head's,
+  a film head for the joined line must be MADE anew by my fit on the joined line's head; its counts are then not the 30 / 27 of a /tmp file.
+  A make is not granted.
+ (b) THE FIT'S FILES. The joined line holds fit_mouth.py 64c97480 and fit/donnie.json d0827549 (Dec 7; no edgeBack). The /tmp heads come of
+  my later fit (edgeBack and after), of which nothing has joined (B6133). An offer carries the fit's files, the head they make and the records
+  that name the head's bytes (pipeline/mouth/built/bytes.json is on my road; holds.measured.json and portraits.json are not mine).
+ (c) THE CHECK. The scratch check has read none of the three (my page tool alone has). ONE start reads its two film rows on one head. The
+  rough tier is numbers only, NOT JUDGED (B7316 (2)). The check stands on no tree of the joined line; whether it loads there: UNKNOWN.
+ (d) THE STANDING REDS, unchanged by any of this: the hold's first check on both tiers; rows 7 and 8.
+ (e) TWO READERS and the lead's word (nothing lands without two readers; B6133: no push to agent/mouth-inside, no join, no placing).
+
+3. WHAT THE 22 TARGETS MEAN FOR THE FACES' FIT IF THE FILM HEAD CHANGES (the faces' files are not mine; I change none)
+ src/faces/live.ts of 07307998 (sha256 b6e2ac608cd8), in Donnie's 6 blocks (lines 120, 431, 891 to 932, 986, 1030 to 1035, 1064 to 1075),
+ names 8 of the 22 as whole words: jawOpen, mouthSmileLeft, mouthSmileRight, mouthFrownLeft, mouthFrownRight, mouthPressRight,
+ mouthLowerDownLeft, mouthLowerDownRight. In 3 of the 8 the SKIN differs between the two heads: jawOpen (7.362 mm), mouthLowerDownLeft
+ (6.783 mm), mouthLowerDownRight (6.640 mm). So with the standing film's head (or a head made like it) in db9ba1f1's place, each face of
+ Donnie's that sets jawOpen or mouthLowerDown draws other lips with the same numbers of the faces' file: the faces' owner would have to read
+ his fit again. In the other 5 of the 8 the piece alone differs (1 to 22 rows, 0.85 to 2.214 mm): the skin draws as before.
+ The 13 visemes that differ are not in live.ts as whole words (a name built there from pieces is not found by my read): 12 differ in the
+ piece alone, under 0.23 mm; viseme_aa differs on skin up to 12.118 mm. Who sets the visemes at run time: not read by me. UNKNOWN.
+
+4. THE COST OF ONE START (not granted): the scratch check's two film rows on one head handed in by file, in bcbbbe7c's tree in /tmp/wtJ, by
+ c282.sh as it stands (pushed), -t "film, the hold". FORECAST 225 to 245 s (c282p took 232 s; c277p 219 s). BOUND 300 s, as B7286 (5) had it;
+ no timeout lengthened. Gates: no start under 1,640 MB of memory free (stop at 1,600); root 3,250 MB to start, 3,050 to stop. Root stood at
+ 3,565 MB after c282p (df -m). The page start carries npm_config_logs_max=1000. A forecast is pushed before it (B7117).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.

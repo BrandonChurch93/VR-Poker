@@ -1,0 +1,3 @@
+   src/faces/live.ts at 07307998cb2eca1b0b812caa47e09c7a6c1c002a: rc 0; /tmp/l99/rk5/src__faces__live.ts: sha256 b6e2ac608cd8, 54536 bytes, 1225 lines; git blob 69c900b9e474
+   src/faces/names.ts at 07307998cb2eca1b0b812caa47e09c7a6c1c002a: rc 0; /tmp/l99/rk5/src__faces__names.ts: sha256 12cd89d8d99f, 7541 bytes, 173 lines; git blob c630f8ff2573
+   AGENTS.md at 07307998cb2eca1b0b812caa47e09c7a6c1c002a: rc 0; /tmp/l99/rk5/AGENTS.md: sha256 75ea5fc05ee4, 29523 bytes, 205 lines; git blob b54a7253f7f3

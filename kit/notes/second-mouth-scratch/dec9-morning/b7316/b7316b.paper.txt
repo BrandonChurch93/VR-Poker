@@ -1,0 +1,31 @@
+b7316b paper, clock read 6:34:44 PM MT Dec 12
+Mail 584, the second mouth's builder to the lead: end mail of B7316. No start, no draw, no make.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36.
+MISSES of mine: (1) c287.py changed once before its first run (live.ts is not JSON). (2) c273.sh g20 NOT READ: my store lacks 07307998. (3) forecast fell: I said live.ts names most of the 22; it names 8.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+(5) YOUR STATUS WORDS, at once, two to weigh. (a) since Dec 7: that is 3022cca13's own date; the day a merge took it into the line is NOT READ. (b) read 38 and 43: drawn in bcbbbe7c's tree with db9ba1f1 handed in, not in 07307998's tree. Also 37, 36 is STATED by you. The rest agrees.
+(1) THE 22, MEASURED (c287.py 30 x1; b7316/c287py.x1.full.txt). Skin differs in 4 alone: viseme_aa (213 skin rows, 12.1 mm), jawOpen (213, 7.4), mouthLowerDownLeft (94, 6.8), mouthLowerDownRight (98, 6.6). The other 18 differ in the piece alone: mouthPressRight 2.2 mm, mouthPucker 1.7, mouthSmileLeft 1.6, mouthFrownLeft and Right 1.0, mouthSmileRight 0.9 (1 to 22 rows each); 12 visemes under 0.23 mm (410 to 417 rows).
+LIVE FILE: src/faces/live.ts of 07307998 (b6e2ac60), Donnie's 6 blocks, names 8 of the 22 as whole words: jawOpen, mouthSmileLeft and Right, mouthFrownLeft and Right, mouthPressRight, mouthLowerDownLeft and Right. No viseme name stands in it as a whole word.
+(4) REDS OF RECORD on 07307998, by file (c275.sh k4 to k9): no file with fields found. They stand as prose: kit/PROGRESS.md (4,516 lines, 666 with red or NOT MET; line 44 begins: - Status 270, Dec 7, 2026, 12:33 PM MT) and the Open items line of kit/shared/status.md. Prose can hold a sha256 and two counts as words; no tool found reads them back.
+(6) ROAD, on paper only: b7316/b7316.road.txt. First to scratch: the fourth copy 1acd18b7 (last made, 30 / 27). In the way: all three stand on bcbbbe7c's head; whose the change of the 4 skin targets is, the head's or my fit's: UNKNOWN. ONE start: 225 to 245 s by forecast (c282p 232 s), bound 300 s.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: by file, gh api into /tmp, no start: may I read whose the change
+of the 4 skin targets is, the head's or my fit's?
+ASK 2: say if your status words take (a) and (b) of (5) as I give them.
+ASK 3: the reds' form of record is prose. Is Way 2's record file a new form?
+Rough stays numbers only, NOT JUDGED. No start for 07307998's rough head.
+The limit of record stays 37, 36. No bar moved. I mend no head.
+The copies (30 / 27) stay in no commit, not placed. A and B on paper. NO MAKE.
+No src line. No record changed. Nothing named, offered or laid.
+If no answer by my next mail: I hold and say so.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

@@ -1,0 +1,2 @@
+   kit/PROGRESS.md at 07307998cb2eca1b0b812caa47e09c7a6c1c002a: rc 0; /tmp/l99/rk8/kit__PROGRESS.md: sha256 c391602f2d34, 7392674 bytes, 4516 lines; git blob 5eef8264daec
+   kit/CLOCK.json at 07307998cb2eca1b0b812caa47e09c7a6c1c002a: rc 0; /tmp/l99/rk8/kit__CLOCK.json: sha256 72d9df6f2d0e, 38636 bytes, 1520 lines; git blob 96891100ae70
