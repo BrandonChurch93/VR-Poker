@@ -2481,3 +2481,6 @@ blotch's box is darker than the copy's (0.673); the reach lifts it.
 Item 3: attribute vHeadRestPos (l.1388); bound y -0.145 to -0.165; chin
 inside 0 of 16, 0 of 77, at rest and at the peak; his neck box NOT HELD.
 Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 12:16 PM MT Dec 13, high priority, delivered; the words above,
+147 by wc -w; no attachment.

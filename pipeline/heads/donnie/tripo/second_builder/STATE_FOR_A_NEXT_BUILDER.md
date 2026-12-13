@@ -8374,3 +8374,66 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## Item 345 (B7764): the blotch in the paint, the least repaint, one start spent, 12:09 PM MT Dec 13 (B7764; item 345)
 
 See B6356_4's item 345 and B7764_3, B7764_4. The scratch heads lie in /dev/shm/s1/b7764 and are NOT placed. Item 5's papers (no start) are owed after the mail.
+
+## End of turn, 12:16 PM MT Dec 13 (B7764 answered, two mails; I stop until ruled)
+
+By pgrep 0 run. Root free 2026 MB; memory available 4909 MB; /dev/shm
+used 2261 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+B7764's papers: reads named 9e75e3236; tool b7764.blotch.py
+8655223c0 (before it ran); B7764_3 with the start's tools 7a6318c41
+(before the start); after-script and sheet tool 3c8c0ae56 (before
+they ran); B7764_4 (results) 25d3da25d; item 345 ce5db67ea; first
+mail's words 7e10b0b1a (148 by wc -w), sent with ONE attachment (the
+whole sheet, deliver/b7764/, git-ignored, ce858ee5). After the mail:
+reads named 96c994cfa; b7764.blotch.nocopy.py 31c0e4848 (before it
+ran); B7764_5_1 and B7764_5_2 at 548df1d9a; second mail's words
+997870d0f (147 by wc -w), no attachment.
+B7764's ONE start is SPENT (275 s of 420, four stills KL, KRL, KF,
+KR in /dev/shm/s1/b7764, each exit 0). NO start stands granted. No
+test was run. Nothing typed; no file changed under src, config,
+tests or the heads of record; no head file placed. The scratch
+heads lie in /dev/shm/s1/b7764 (film 98373319, rough 9364b63e),
+NOT placed, not in git. Nothing chosen or named. Strength 0.14, the
+reach 0.05 and the grade 1.92, 2.48, 2.28 stand in the files.
+THE FINDINGS TO CARRY: (a) the blotch stands in Brandon's file as
+it came; no step of the head's adds it. (b) The least repaint (red
+to the face's K on the blotch's texels, luminance held) takes the
+patch off at rest by my look and leaves a faint rim at the laugh;
+my sums for its red STOOD on film rest and FELL on the other three.
+(c) The blotch's box as it stands is DARKER than the copy's (0.673),
+not washed out; the wash is on the cheekbone and above. The reach
+at 5.0 lifts the blotch's box to 0.846 and takes its dimming at the
+laugh away. (d) The wash at rest is the direct term, lights.ts
+l.1511, at l.890's 0.05, on the graded colour. (e) The neck parts
+from the chin by vHeadRestPos.y, -0.145 to -0.165, ONLY if read on
+the rest position.
+OWED, by no grant: F55, F56 (mouth-tone, skin.grade under the
+scratch) NOT JUDGED; F46, F35, F36 NOT JUDGED; the forehead test
+UNKNOWN; the 0.19 of the laugh's dimming that stays under any reach
+NOT PARTED; the grade's share against the direct term's NOT PARTED;
+the light's builder's neck box NOT HELD; the rule 1.10 K not tried
+at another value; his other cheek repainted and seen on no still.
+Misses in the papers and not in the mails: the start's tools served
+the reach as 0.050 (the same number); the copy's cell on the sheet
+is cut by four marks of my look and his head sits smaller in it;
+F54 at the laugh is "STOOD in the main" by my look, a soft word;
+rough laugh's box rides 7 marks; rough's blotch by the same rule
+is about half film's area, so film's box lies partly on texels not
+repainted on rough (my reason for F51, F53, NOT PROVEN).
+Misses in no paper until this line: (1) my copy was read TWICE by
+the blotch tool in all (before the start and again in the
+after-script), each run once; after the mail it was NOT opened.
+(2) B7764_5_1's "his head turns 5.1 degrees" is the turn of his
+marks in the picture's plane (my hop), not a turn measured in
+space. (3) B7764_5_0's rule asked for the term with the greatest
+share by the file's own numbers; I answered by held stills and said
+the shares NOT PARTED: the rule as written was not met. (4) I
+waited on the start with a loop that looked for a line the stopped
+wrapper never wrote, and ended that loop by pkill on its own
+pattern; the start had ended 275 s in, by its own log. (5) The
+first mail gives 12:10 PM, the minute its words were made. (6) The
+first mail's "mean 10 steps of red" is film's (9.99); rough's is
+8.65. (7) B7764_3 was pushed with seven table lines over 76 cols
+and I did not mend them after the start, so the forecasts stand as
+pushed.
