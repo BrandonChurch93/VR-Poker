@@ -1,0 +1,8 @@
+c296two, the ONE start of B7368 (5), two processes one after the other. start 7:35:50 PM memory 7173 root 3505
+A (c296m, m1 d7dfe83a0532): exit 0, 219 s, ended 7:39:29 PM; its answer there
+   A: the picture's right: point 2342, dark px of the piece 38, least Lum 5.7; the picture's left: point 1705, dark px of the piece 28, least Lum 16.1; loop points 80; ms 210281
+B (c296s, the standing film 1b847a62d9b9): exit 0, 219 s, ended 7:43:08 PM; its answer there
+   B: the picture's right: point 2342, dark px of the piece 38, least Lum 7.5; the picture's left: point 1705, dark px of the piece 27, least Lum 15.6; loop points 80; ms 208366
+THE TWO: exits 0 0; 438 s of most 587 s; end 7:43:08 PM memory 7147 root 3505; run tree 4afd7ee6 with 0 status lines; /tmp/lay 0; processes left 0
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+No test laid. No head file changed. Nothing deleted. It names no value and calls nothing MET.

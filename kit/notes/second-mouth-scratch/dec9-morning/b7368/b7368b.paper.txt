@@ -1,0 +1,32 @@
+b7368b paper, clock read 7:45:51 PM MT Dec 12
+Mail 589, the second mouth's builder to the lead: the end mail of B7368. The ONE start ran, exits 0 0. All MEASURED by me unless marked.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISSES of mine: none known since Mail 588.
+GUARD: your "13,409,779 bytes" differs from my paper: head.scratch.glb is 9,957,220 bytes (c295.py 20 h1); 13409779 begins its sha256. My paper stands.
+(4) BY FILE, no start, c295.py 20 h1, fca90539 (A) against head.scratch.glb (B): B holds NORMAL in all 67 targets of the head draw (798 rows with a step); A in none. Nothing else differs: the head draw's 4 attributes, the targets' POSITION, faces, images, materials.
+WHO, c275.sh 9 k13: commit 7fd82c7c, top of no branch, words "Donnie head (second): SCRATCH: film b6609 normals; NOT TO LAY": the head's second builder, by the commit's words; who typed it UNKNOWN. From what: its parent's tree NOT READ.
+ONE LINE: making the shapes' normals is a step of the head's builder's make, not mine (READ: file, commit words); my fit carries what the head hands in (its report's shapesNormalsKept, 798 points, the head's 798 rows); my fit's code NOT RE-READ.
+(5) THE ONE START, c296two.sh 14 c296m c296s, 7:35:50 to 7:43:08 PM: exits 0 0; 438 s (219, 219) against my 430 to 470, top 470, bound 587: held.
+THE CORNERS' ROW, right / left: db9ba1f1 38 / 43; m1 38 / 28 (forecast 38 / 28, held); standing film 38 / 27 (forecast 38 / 27, held); trial 31 / 27; copies 30 / 27. The middle two drawn now by my page tool. A count is no MET.
+(6) THE STILLS, c297.py 12 s1, at the hold: m1 the left half, the standing film the right half. Greys of my page tool's Lum, 91 by 61 px, each 8 by 8: NOT colours. At the tip above: b7368/stills/corner.right.png sha256 30efdc7235d3; b7368/stills/corner.left.png sha256 061d32c48edd. To no reader. STATED from my own look at corner.left.png alone: both halves are drawn, not blank, and differ. Nothing said of a look.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: the two stills wait for your eye. Your word on them, or on
+what else you want drawn at the corners?
+ASK 2: m1's right is 38 against your 37, as the standing film's and
+db9ba1f1's. On 54b92e77 I know no step of mine that lowers it; the
+trial's 31 came with its head (read, not drawn). Do I hold for a head?
+ASK 3: by file, no start: may I read my fit's lines that write
+shapesNormalsKept, to say MEASURED that it carries and makes none?
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock. If no answer: I hold.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

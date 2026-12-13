@@ -1,0 +1,9 @@
+A /tmp/l99/c296m.second.json: head /tmp/l99/b7348make/m1.film.glb; loop points 80. B /tmp/l99/c296s.second.json: head /tmp/s113/base.film.glb; loop points 80.
+THE CORNER AT THE PICTURE'S RIGHT: /tmp/l99/b7368stills/corner.right.png, sha256 30efdc7235d3, 12650 bytes, 1472 by 488 px (each px of the page 8 by 8).
+   A, on the left: corner point at px 912.1, 540.5; the patch x 867 to 957, y 511 to 571; px under Lum 40 in the patch: 1974 of 5551; the check's own: point 2342, box [906, 540, 915, 545], dark px of the piece 38.
+   B, on the right: corner point at px 912.1, 540.5; the patch x 867 to 957, y 511 to 571; px under Lum 40 in the patch: 1954 of 5551; the check's own: point 2342, box [906, 540, 915, 545], dark px of the piece 38.
+THE CORNER AT THE PICTURE'S LEFT: /tmp/l99/b7368stills/corner.left.png, sha256 061d32c48edd, 14790 bytes, 1472 by 488 px (each px of the page 8 by 8).
+   A, on the left: corner point at px 762.4, 550.5; the patch x 717 to 807, y 520 to 580; px under Lum 40 in the patch: 1583 of 5551; the check's own: point 1705, box [759, 549, 768, 554], dark px of the piece 28.
+   B, on the right: corner point at px 762.1, 545.9; the patch x 717 to 807, y 516 to 576; px under Lum 40 in the patch: 1689 of 5551; the check's own: point 1705, box [759, 545, 768, 550], dark px of the piece 27.
+The stills are greys of the page's Lum, not its colours. Nothing is said of a look. COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's.
+No start. No head file changed. Nothing deleted. It names no value and calls nothing MET.

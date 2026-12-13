@@ -1,0 +1,22 @@
+c296, one process of the one start of B7368 (5), the head handed in (1b847a62d9b9), the page as it stands, my tool that reads the page at the hold on the film tier, the head handed in alone, no light switched, handed to the page, label c296s. BEFORE at 7:39:29 PM: memory 7146 MB free; /tmp 3505 MB free; root 3505 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the made tool 182aace7dd6c, no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's 47 logs as named, the two start gates:  all hold
+THE READ STARTS at 7:39:33 PM on tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621
+THE READ ENDED at 7:43:02 PM: rc 0, 212 s; status lines of the run tree at the draw's tree: 0
+the run tree put back by checkout: rc 0
+ENDED FROM OUTSIDE: (none, if nothing stands before this bracket)
+NPM'S LOGS: 47 names before, 48 after. NAMES GONE: 0 
+   new 1: 02_39_34 exec -- vite --port 33989 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0
+PROCESSES LEFT of the draw's kind: 0
+THE WATCHER: lowest free disk 3360 MB at 7:41:06 PM; lowest free memory 4408 MB at 7:39:57 PM; highest use of /dev/shm 1 MB used at 7:39:30 PM; reads 202
+THE FILES KEPT: c296s.second.json 64416 bytes; 
+THE TOOL'S LINES (2 lines in the log; those that begin [c229], each cut at 700 letters):
+   [c229] second, film tier, the trial head /tmp/s113/base.film.glb: read in 208367 ms; loop points 80; shapes set 17; the picture's right: point 2342 at px 912.1, 540.5, box x 906 to 915, y 54
+   0 to 545; hollow 38, skin 22; dark px of the mouth's piece 38 | the picture's left: point 1705 at px 762.1, 545.9, box x 759 to 768, y 545 to 550; hollow 27, skin 33; dark px of the mouth's 
+   piece 27
+   other lines of the log, the first 4: 
+THE FILES AFTER: the standing film 1b847a62d9b9, trial 6a754a5a16ac, copy 561730da1fec, the third copy e7d3b2f24be6, the file handed in 1b847a62d9b9
+AFTER at 7:43:08 PM: memory 7150 MB free; /tmp 3505 MB free; root 3505 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
