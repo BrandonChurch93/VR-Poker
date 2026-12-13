@@ -1,0 +1,79 @@
+LANDINGS in the pot: 200, ticks 3540 to 68732
+COUNTS: a1 37 a2 0 a1a2 0 b1 188 b2 188 c1 0 c2 0 near1 0 none 12 U 18
+T: 19 of 19
+WORDS: table|-|pot|-1 200
+HALF mm: 3.00 200
+HEIGHTS mm: 743.00 12 ; 749.00 24 ; 755.00 12 ; 761.00 8 ; 767.00 26 ; 773.00 37 ; 779.00 33 ; 785.00 19 ; 791.00 16 ; 797.00 7 ; 803.00 4 ; 809.00 2
+PLACES: 34
+ -15.29,9.50 12
+ 0.00,0.00 12
+ 10.72,29.28 12
+ 5.32,-24.89 12
+ -33.19,29.03 11
+ -35.27,-7.21 11
+ -53.97,-1.69 11
+ -9.11,-46.74 11
+ 35.54,-18.90 11
+ 45.17,-34.63 11
+ 46.54,20.65 11
+ -30.23,-54.54 9
+ -61.44,27.60 8
+ 64.44,-7.72 8
+ 22.64,-65.93 6
+ -70.42,-23.44 5
+ 70.05,-30.41 5
+ -38.53,-70.68 4
+ -84.40,2.23 4
+ 81.14,14.84 4
+ -57.86,-68.94 3
+ 23.65,-83.02 3
+ -69.81,62.20 2
+ -91.76,17.97 2
+ 21.41,-91.01 2
+ 91.74,2.71 2
+ -17.42,-91.86 1
+ -60.60,-71.20 1
+ -92.20,-15.56 1
+ 0.55,-93.50 1
+ 83.11,42.83 1
+ 83.74,-41.60 1
+ 86.17,36.28 1
+ 89.30,-27.70 1
+ROWS with a1, a2, c1 or c2: 37
+3806 You.14 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Donnie.14 since 3540 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Vince.14 since 3570 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Sal.14 since 3600 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no
+9182 You.12 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Donnie.12 since 8878 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Donnie.14 since 8938 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Vince.12 since 8908 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes
+13132 Donnie.11 at 64.44,779.00,-7.72 turn 104.949 pot 13 a1 b1 b2 | Donnie.10 since 11217 at 46.54,773.00,20.65 way 33.55 lander yes lying yes sameH no ; You.10 since 11743 at 45.17,779.00,-34.63 way 33.10 lander yes lying no sameH yes ; You.14 since 11054 at 35.54,767.00,-18.90 way 30.99 lander yes lying yes sameH no
+13334 You.8 at -70.42,785.00,-23.44 turn 99.452 pot 16 a1 b1 b2 U | Donnie.8 since 13135 at -61.44,785.00,27.60 way 51.82 lander yes lying no sameH yes ; Donnie.13 since 11214 at -9.11,773.00,-46.74 way 65.58 lander no lying yes sameH no ; You.13 since 11739 at -53.97,779.00,-1.69 way 27.27 lander yes lying yes sameH no ; Sal.14 since 11057 at -33.19,773.00,29.03 way 64.33 lander yes lying yes sameH no
+13682 Vince.14 at 81.14,785.00,14.84 turn 108.135 pot 19 a1 b1 b2 U | Donnie.11 since 13132 at 64.44,779.00,-7.72 way 28.07 lander yes lying yes sameH no ; You.10 since 11743 at 45.17,785.00,-34.63 way 61.17 lander yes lying no sameH yes ; You.14 since 11054 at 35.54,767.00,-18.90 way 56.73 lander no lying yes sameH no ; Vince.11 since 13534 at 70.05,791.00,-30.41 way 46.59 lander yes lying no sameH no
+13826 Donnie.9 at 91.74,791.00,2.71 turn -4.930 pot 23 a1 b1 b2 | Donnie.10 since 11217 at 46.54,773.00,20.65 way 48.63 lander yes lying no sameH no ; Donnie.11 since 13132 at 64.44,779.00,-7.72 way 29.23 lander yes lying yes sameH no ; You.14 since 11054 at 35.54,767.00,-18.90 way 60.22 lander yes lying yes sameH no ; Vince.11 since 13534 at 70.05,791.00,-30.41 way 39.59 lander yes lying no sameH yes ; Vince.14 since 13682 at 81.14,785.00,14.84 way 16.11 lander yes lying yes sameH no
+14108 You.7 at 86.17,791.00,36.28 turn 114.334 pot 29 a1 b1 b2 U | Donnie.9 since 13826 at 91.74,791.00,2.71 way 34.02 lander yes lying no sameH yes ; Donnie.10 since 11217 at 46.54,773.00,20.65 way 42.61 lander yes lying yes sameH no ; Donnie.11 since 13132 at 64.44,779.00,-7.72 way 49.08 lander yes lying yes sameH no ; Vince.14 since 13682 at 81.14,785.00,14.84 way 22.02 lander yes lying yes sameH no
+14307 Vince.9 at -92.20,797.00,-15.56 turn 130.590 pot 31 a1 b1 b2 U | Donnie.4 since 13835 at -91.76,797.00,17.97 way 33.54 lander yes lying no sameH yes ; Donnie.8 since 13135 at -61.44,785.00,27.60 way 53.00 lander yes lying no sameH no ; You.8 since 13334 at -70.42,785.00,-23.44 way 23.16 lander yes lying yes sameH no ; You.13 since 11739 at -53.97,779.00,-1.69 way 40.66 lander yes lying yes sameH no ; Sal.12 since 13684 at -84.40,791.00,2.23 way 19.43 lander yes lying yes sameH no
+16315 Vince.13 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 U | Donnie.5 since 16058 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Vince.5 since 16088 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Sal.11 since 16118 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no
+20980 Donnie.13 at 64.44,773.00,-7.72 turn 104.949 pot 13 a1 b1 b2 U | Donnie.0 since 20731 at 45.17,773.00,-34.63 way 33.10 lander yes lying no sameH yes ; Donnie.3 since 18184 at 46.54,767.00,20.65 way 33.55 lander yes lying yes sameH no ; Donnie.12 since 17680 at 35.54,761.00,-18.90 way 30.99 lander yes lying yes sameH no
+23865 Donnie.10 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Donnie.5 since 23118 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Vince.2 since 23148 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Sal.6 since 23178 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no
+29273 You.11 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Donnie.5 since 29126 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Vince.3 since 29096 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Sal.11 since 29066 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no
+32211 Vince.15 at 64.44,779.00,-7.72 turn 104.949 pot 14 a1 b1 b2 U | Donnie.2 since 31878 at 46.54,773.00,20.65 way 33.55 lander yes lying yes sameH no ; Donnie.11 since 32059 at 45.17,779.00,-34.63 way 33.10 lander yes lying no sameH yes ; You.14 since 30464 at 35.54,767.00,-18.90 way 30.99 lander yes lying yes sameH no
+32216 Vince.17 at 22.64,779.00,-65.93 turn -63.100 pot 15 a1 b1 b2 U | Donnie.5 since 29126 at 5.32,755.00,-24.89 way 44.55 lander no lying yes sameH no ; Donnie.10 since 30684 at -9.11,773.00,-46.74 way 37.11 lander no lying yes sameH no ; Donnie.11 since 32059 at 45.17,779.00,-34.63 way 38.56 lander yes lying no sameH yes ; You.14 since 30464 at 35.54,767.00,-18.90 way 48.77 lander yes lying yes sameH no
+32217 Vince.18 at -70.42,785.00,-23.44 turn 99.452 pot 16 a1 b1 b2 U | Donnie.10 since 30684 at -9.11,773.00,-46.74 way 65.58 lander no lying yes sameH no ; Vince.0 since 30619 at -33.19,773.00,29.03 way 64.33 lander yes lying yes sameH no ; Sal.8 since 31881 at -53.97,779.00,-1.69 way 27.27 lander yes lying yes sameH no ; Vince.16 since 32211 at -61.44,785.00,27.60 way 51.82 lander yes lying no sameH yes
+32749 You.7 at 81.14,785.00,14.84 turn 108.135 pot 19 a1 b1 b2 U | Donnie.11 since 32059 at 45.17,779.00,-34.63 way 61.17 lander yes lying no sameH no ; Donnie.12 since 32441 at 70.05,785.00,-30.41 way 46.59 lander yes lying no sameH yes ; You.14 since 30464 at 35.54,767.00,-18.90 way 56.73 lander no lying yes sameH no ; Vince.15 since 32211 at 64.44,779.00,-7.72 way 28.07 lander yes lying yes sameH no
+34264 Sal.12 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 U | Donnie.5 since 34015 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Donnie.13 since 33985 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Vince.2 since 34045 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no
+37022 You.14 at 64.44,773.00,-7.72 turn 104.949 pot 13 a1 b1 b2 | You.11 since 36503 at 46.54,767.00,20.65 way 33.55 lander yes lying yes sameH no ; Sal.7 since 36710 at 45.17,773.00,-34.63 way 33.10 lander yes lying no sameH yes ; Sal.9 since 35898 at 35.54,761.00,-18.90 way 30.99 lander yes lying yes sameH no
+38149 Vince.12 at -70.42,779.00,-23.44 turn 99.452 pot 16 a1 b1 b2 U | Donnie.1 since 35901 at -33.19,767.00,29.03 way 64.33 lander yes lying yes sameH no ; Vince.3 since 37977 at -61.44,779.00,27.60 way 51.82 lander yes lying no sameH yes ; Vince.13 since 36707 at -53.97,773.00,-1.69 way 27.27 lander yes lying yes sameH no ; Sal.11 since 36500 at -9.11,767.00,-46.74 way 65.58 lander no lying yes sameH no
+40032 You.10 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Donnie.0 since 39779 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; You.13 since 39836 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Vince.2 since 39806 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes
+43278 Donnie.1 at 64.44,779.00,-7.72 turn 104.949 pot 13 a1 b1 b2 | Donnie.13 since 41500 at 35.54,767.00,-18.90 way 30.99 lander yes lying yes sameH no ; Sal.2 since 42921 at 45.17,779.00,-34.63 way 33.10 lander yes lying no sameH yes ; Donnie.15 since 41724 at 46.54,773.00,20.65 way 33.55 lander yes lying yes sameH no
+44503 Donnie.9 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 U | Donnie.0 since 44261 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Donnie.5 since 44231 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Donnie.18 since 44201 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no
+47184 Vince.4 at 64.44,773.00,-7.72 turn 104.949 pot 13 a1 b1 b2 | Vince.8 since 45681 at 35.54,761.00,-18.90 way 30.99 lander yes lying yes sameH no ; Vince.9 since 47178 at 45.17,773.00,-34.63 way 33.10 lander yes lying no sameH yes ; Donnie.17 since 46923 at 46.54,767.00,20.65 way 33.55 lander yes lying yes sameH no
+49126 Sal.13 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 U | You.14 since 48905 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes ; Vince.2 since 48935 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Donnie.19 since 48875 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no
+53045 Vince.11 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | You.10 since 52777 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Sal.5 since 52837 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Sal.13 since 52807 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes
+56224 Donnie.4 at 64.44,779.00,-7.72 turn 104.949 pot 13 a1 b1 b2 | Donnie.5 since 55941 at 45.17,779.00,-34.63 way 33.10 lander yes lying no sameH yes ; Donnie.7 since 54204 at 35.54,767.00,-18.90 way 30.99 lander yes lying yes sameH no ; Donnie.17 since 54679 at 46.54,773.00,20.65 way 33.55 lander yes lying yes sameH no
+56310 Sal.3 at -70.42,785.00,-23.44 turn 99.452 pot 16 a1 b1 b2 U | Donnie.13 since 54480 at -9.11,773.00,-46.74 way 65.58 lander no lying yes sameH no ; You.6 since 56226 at -61.44,785.00,27.60 way 51.82 lander yes lying no sameH yes ; You.12 since 54477 at -33.19,773.00,29.03 way 64.33 lander yes lying yes sameH no ; Sal.10 since 54900 at -53.97,779.00,-1.69 way 27.27 lander yes lying yes sameH no
+56456 Vince.14 at 81.14,785.00,14.84 turn 108.135 pot 19 a1 b1 b2 U | Donnie.4 since 56224 at 64.44,779.00,-7.72 way 28.07 lander yes lying yes sameH no ; Donnie.5 since 55941 at 45.17,785.00,-34.63 way 61.17 lander yes lying no sameH yes ; Donnie.7 since 54204 at 35.54,767.00,-18.90 way 56.73 lander no lying yes sameH no ; Sal.4 since 56313 at 70.05,791.00,-30.41 way 46.59 lander yes lying no sameH no
+58328 Vince.6 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | Vince.4 since 58040 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Sal.5 since 58100 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Donnie.18 since 58070 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes
+62785 You.3 at 10.72,749.00,29.28 turn 127.600 pot 4 a1 b1 b2 | You.10 since 62485 at 5.32,755.00,-24.89 way 54.44 lander yes lying no sameH no ; Vince.4 since 62425 at 0.00,743.00,0.00 way 31.18 lander yes lying yes sameH no ; Donnie.19 since 62455 at -15.29,749.00,9.50 way 32.67 lander yes lying no sameH yes
+67913 You.17 at 64.44,779.00,-7.72 turn 104.949 pot 13 a1 b1 b2 U | You.0 since 66022 at 35.54,767.00,-18.90 way 30.99 lander yes lying yes sameH no ; Vince.6 since 67710 at 46.54,773.00,20.65 way 33.55 lander yes lying yes sameH no ; You.15 since 67906 at 45.17,779.00,-34.63 way 33.10 lander yes lying no sameH yes
+68118 Donnie.13 at 22.64,779.00,-65.93 turn -63.100 pot 15 a1 b1 b2 | You.0 since 66022 at 35.54,767.00,-18.90 way 48.77 lander yes lying yes sameH no ; You.10 since 62485 at 5.32,755.00,-24.89 way 44.55 lander no lying yes sameH no ; You.12 since 66419 at -9.11,773.00,-46.74 way 37.11 lander no lying yes sameH no ; You.15 since 67906 at 45.17,779.00,-34.63 way 38.56 lander yes lying no sameH yes
+68121 Vince.11 at -70.42,785.00,-23.44 turn 99.452 pot 16 a1 b1 b2 | You.12 since 66419 at -9.11,773.00,-46.74 way 65.58 lander no lying yes sameH no ; Sal.5 since 67713 at -53.97,779.00,-1.69 way 27.27 lander yes lying yes sameH no ; Sal.9 since 66223 at -33.19,773.00,29.03 way 64.33 lander yes lying yes sameH no ; You.18 since 67917 at -61.44,785.00,27.60 way 51.82 lander yes lying no sameH yes
+68199 Vince.7 at 81.14,785.00,14.84 turn 108.135 pot 19 a1 b1 b2 | You.0 since 66022 at 35.54,767.00,-18.90 way 56.73 lander no lying yes sameH no ; Sal.10 since 68124 at 70.05,791.00,-30.41 way 46.59 lander yes lying no sameH no ; You.15 since 67906 at 45.17,785.00,-34.63 way 61.17 lander yes lying no sameH yes ; You.17 since 67913 at 64.44,779.00,-7.72 way 28.07 lander yes lying yes sameH no
+68202 Donnie.20 at -84.40,791.00,2.23 turn 131.429 pot 20 a1 b1 b2 | Vince.11 since 68121 at -70.42,785.00,-23.44 way 29.23 lander yes lying yes sameH no ; Sal.5 since 67713 at -53.97,779.00,-1.69 way 30.68 lander yes lying yes sameH no ; Sal.9 since 66223 at -33.19,773.00,29.03 way 57.79 lander yes lying yes sameH no ; You.18 since 67917 at -61.44,791.00,27.60 way 34.21 lander yes lying no sameH yes
+68524 You.19 at 91.74,791.00,2.71 turn -4.930 pot 23 a1 b1 b2 U | You.0 since 66022 at 35.54,767.00,-18.90 way 60.22 lander yes lying yes sameH no ; Vince.6 since 67710 at 46.54,773.00,20.65 way 48.63 lander yes lying no sameH no ; Vince.7 since 68199 at 81.14,785.00,14.84 way 16.11 lander yes lying yes sameH no ; Sal.10 since 68124 at 70.05,791.00,-30.41 way 39.59 lander yes lying no sameH yes ; You.17 since 67913 at 64.44,779.00,-7.72 way 29.23 lander yes lying yes sameH no
+68729 Donnie.4 at 21.41,797.00,-91.01 turn -61.879 pot 25 a1 b1 b2 | Donnie.13 since 68118 at 22.64,779.00,-65.93 way 25.11 lander yes lying yes sameH no ; You.4 since 68205 at 23.65,791.00,-83.02 way 8.30 lander yes lying yes sameH no ; You.12 since 66419 at -9.11,773.00,-46.74 way 53.78 lander no lying yes sameH no ; Sal.13 since 68127 at -38.53,785.00,-70.68 way 63.30 lander no lying yes sameH no ; You.15 since 67906 at 45.17,797.00,-34.63 way 61.18 lander yes lying no sameH yes

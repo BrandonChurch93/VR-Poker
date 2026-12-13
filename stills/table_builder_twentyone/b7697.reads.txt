@@ -76,3 +76,34 @@ ROUND 3 NAMED at 9:12:22 AM MT, nothing of it made yet.
     RISES and COST of the sum print; the land print's count of
     lines and l.1 to l.3; then the script of a., run as its
     l.16 says, its output read whole.
+
+ROUND 3 MADE by 9:16:15 AM MT. THE ONE START IS MADE; no retry.
+ a. ast parse ok. b. things.ts l.380 to l.432 read (the outline's
+    rule is l.392 to l.414). c. the start: 9:12:37 to 9:16:09 AM;
+    EXIT 0; 210 s by the wall, Duration 207.98 s; available
+    column 7,173 MB before, 6,548 least, 7,145 after; / 7,863
+    before, 7,836 least, 7,861 after; running 0 before and after;
+    home 7a5b884d, 0 changes, zz 0. d. made: six sha256, the
+    three lines of the sum print, the land print (201 lines), the
+    script (exit 0, 79 lines, read whole).
+ L1 STOOD (210 s). L2 STOOD (ticks 465f9ca5...119c). L3 STOOD
+ (wide aa784987...68ee; rise 69b7098d...38de). L4 STOOD (19 of
+ 19). L5 STOOD (0). L6 STOOD in its first clause (a1 37) and FELL
+ in its second: U is 18, I forecast 10 or fewer. Written here
+ before any further read. L7 STOOD (a2 0). L8 STOOD (34, first at
+ tick 14,316). L9 STOOD (200 landings; 34 places).
+
+ROUND 4 NAMED at 9:17:18 AM MT, nothing of it made yet. No start.
+ a. a python3 line over my land print and rise print: for each
+    of the 37 a1 landings, the lander's place in the list against
+    its a1 near one's, beside whether that near one rises on the
+    next tick; and the a1 landings counted by the lander's flat
+    place against all landings at that place, and by the column
+    "pot lying now". FORECAST K1: in the 19 with a rising the
+    lander is the earlier of the list; in the 18 without (U) it
+    is the later. K2: the a1 landings are at 10 places, and at 7
+    of them every landing is a1.
+ b. a search by git grep -n -o -w for the words stack, shape and
+    size over 07307998:src/scenes/table/kinds.ts, name and line
+    alone (60 lines at most), to learn where a stack's outline is
+    sized; its lines are named in the next round before the read.
