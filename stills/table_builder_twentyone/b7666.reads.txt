@@ -23,3 +23,29 @@ ROUND 1, named before it is made (a read script on kept prints)
     for at least 90 in 100 of those not so.
  M4 both: ticks from E to R: the middle one between 10 and 60;
     the most under 150.
+
+ROUND 1 MADE (6:43:09 AM MT). b7666.read.raw.txt is pushed whole.
+ The script ended at 0, nothing on its error side.
+ M1 STOOD: seed 2: 98 of 200; more than 12 mm 73; more than
+    30 mm 35 (more than 6 mm 86; more than 60 mm 12; most 102).
+ M2 FELL in its first count: seed 1987: 239 of 388 are not so
+    (forecast 150 to 230). The rest STOOD: each with its last
+    height above that on E; more than 12 mm 173; more than 30 mm
+    97 (more than 6 mm 205; more than 60 mm 29; most 102.00 mm).
+ M3 STOOD: +6.00 mm on 492 of 509 changes (seed 2) and 1,297 of
+    1,300 (seed 1987); the world's piece is still on its way on E
+    for 98 of 98 and 239 of 239.
+ M4 STOOD: ticks from E to R: the middle one 33 and 33; the most
+    105 and 117; the least 1 and 1.
+ The fallen count is written here before any further read.
+ROUND 2, named before it is made
+ a. handsteps.ts and onmove.ts on 07307998: a search for the
+    names moveOf, placeOnMove, landingOf, landingTickOf, name and
+    line number alone; onmove.ts l.38 to 116.
+ b. b7660 ticks print: Donnie.0's first row after 52,500 (tick,
+    world place, way) and the pot it stands under. FORECAST L1:
+    it begins at another place than (-397.32, 839.00, 23.53), or
+    there is none (then UNKNOWN).
+ c. print5 l.150 to 300, my own probe, to word the one start.
+ d. the clock's ticks a second: a search for tickHz under config
+    on 07307998, name, number and line alone.

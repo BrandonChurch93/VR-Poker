@@ -1,0 +1,16 @@
+PRINT b7660.potcast.07307998.s2.ticks.txt
+ pieces 200 | not at the last drawn height on E: 98 | last above on E: 98, below: 0
+ by more than 6 mm: 86 | more than 12 mm: 73 | more than 30 mm: 35 | more than 60 mm: 12 | the most: 102.00 mm | the middle one: 24.00 mm
+ ticks from E to R: the least 1, the middle one 33, the most 105 | up to 10: 6, 11 to 30: 40, 31 to 60: 38, over 60: 14
+ height changes between E and R: 509, of them +6.00 mm: 492 | others (mm: count): {18.0: 6, 12.0: 6, -2.0: 2, -4.0: 1, -4.6: 1, 0.6: 1}
+ changes a piece: the middle one 4, the most 17 | world still on its way on E: 98 of 98 | drawn height on E = world height on E: 12 | drawn leaves the flat place after E: 0
+ pots with one not so or more: 8 of 12
+ the most: Vince.13 of Sal's pot at 15661 [alone] | 102.00 mm | E 15682, R 15773 | changes (ticks after E:mm): 14:+6.00 18:+6.00 21:+6.00 22:+6.00 30:+6.00 33:+6.00 34:+6.00 37:+6.00 44:+6.00 49:+6.00 56:+6.00 74:+6.00 80:+6.00 82:+6.00 85:+6.00 88:+6.00 91:+6.00
+PRINT b7655.potcast.07307998.s1987.ticks.txt
+ pieces 388 | not at the last drawn height on E: 239 | last above on E: 239, below: 0
+ by more than 6 mm: 205 | more than 12 mm: 173 | more than 30 mm: 97 | more than 60 mm: 29 | the most: 102.00 mm | the middle one: 24.00 mm
+ ticks from E to R: the least 1, the middle one 33, the most 117 | up to 10: 15, 11 to 30: 95, 31 to 60: 88, over 60: 41
+ height changes between E and R: 1300, of them +6.00 mm: 1297 | others (mm: count): {12.0: 2, 18.0: 1}
+ changes a piece: the middle one 4, the most 17 | world still on its way on E: 239 of 239 | drawn height on E = world height on E: 29 | drawn leaves the flat place after E: 0
+ pots with one not so or more: 18 of 23
+ the most: Donnie.4 of Donnie's pot at 62750 [hand] | 102.00 mm | E 62766, R 62883 | changes (ticks after E:mm): 21:+6.00 24:+6.00 27:+6.00 33:+6.00 36:+6.00 39:+6.00 48:+6.00 51:+6.00 69:+6.00 75:+6.00 87:+6.00 93:+6.00 96:+6.00 99:+6.00 105:+6.00 111:+6.00 117:+6.00
