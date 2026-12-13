@@ -1,0 +1,13 @@
+FORECAST.B7698.3 (also B7701 4), the men's builder, 9:15 AM MT, Dec 13. Pushed and read back before the reads it names. No start is in it.
+THE START of B7698 4 is done: exit 0, 56.967 s, 1 row green, 0 red, 10,819 lines; its STOOD and FELL go on the paper.
+A. STILLS, reading only, my own kept files under /dev/shm/men_builder-b6106 (found by the search K2 of FORECAST.B7698.1; none under references/approved): b7335/view.de06a74e.t68316.jpg, .t68320.jpg, .t68324.jpg, view.de06a74e.crops.jpg, view.seat.rough.jpg, view.tight.jpg; b7350/view.whole.0743.t68320.jpg, view.box.jpg; b7551/crop.t38936.close-donnie.jpg, crop.t38936.seat-donnie.jpg, crop.t68404.close-vince.jpg, crop.t68404.seat-vince.jpg; b7205/still.0743e0b4.rough.t68312.png, .t68320.png, .t68335.png and b7335/still.de06a74e.rough.t68316.png, .t68320.png, .t68324.png (the last six only by a small crop made under /dev/shm by python3 with PIL, if it is there; else NOT READ). Counts: 68,312 = 0; 68,316 = 4; 68,320 = 8; 68,324 = 12; 68,335 = 23; 68,404 = 92; Donnie's 38,936 = 68.
+   Forecast: a stack in the air at Vince's point is SEEN on one or more of counts 4, 8, 12, 23 (55 in 100); on count 0 NOT SEEN (hidden); on count 92 none waits. Donnie's close crop at count 68: SEEN 40 in 100.
+B. B7701 4, BY FILE, no start, no fetch:
+   - git cat-file -t 796aa9b7 (my store only). Forecast: not there (80 in 100); then the reads are on de06a74e and said so.
+   - rg --files for reach.ts, money.ts, world.ts, handsteps.ts, index.ts under src; wc -l of each.
+   - src/scenes/men/reach.ts: the whole file; rg words mvFirst, mvSince, stamp, since, begun, first, tick, payment, held.
+   - rg TOPUP_TRIAL, mvFirst, mvSince, stepHeldStacks under src and tests (file names and lines).
+   - money.ts l.100 to l.200; handsteps.ts l.436 to l.456; world.ts l.855 to l.875; the things' index.ts l.340 to l.356; src/scenes/sal/puppet/system.ts l.515 to l.525 and l.595 to l.605; tests/men.reach.test.ts l.135 to l.200.
+   - my own words file out/work/men/b6036/zz_men.b7694.test.ts.txt: rg words where, hold, 0.94 (where my two points of 7:59 AM were printed from).
+   Forecast: reach.ts reads the stamp by the name mvFirst or mvSince (60 in 100); TOPUP_TRIAL stands in money.ts on de06a74e (50 in 100); if it stands, set in my mix UNKNOWN; E3 answer by file alone UNKNOWN (55 in 100).
+   A widening, if a named line leads to another, is said in the mail.
