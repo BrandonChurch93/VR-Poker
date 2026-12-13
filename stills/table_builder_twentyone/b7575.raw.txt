@@ -1,0 +1,90 @@
+pot rows: pieces 12, ticks 62096 to 62166
+stack.Donnie.18: rest place 346.37,827.00,10.91 mm; first moved 62121; rest from 62150; nth 8
+pieces whose rest place is within 400 mm flat of it: 11
+id	flat mm	rest height mm	first moved	rest from	nth	state on 62125	state on 62126
+stack.You.2	0.31	797.00	62100	62129	1	path/air y 797.00	path/air y 797.00
+stack.You.5	1.41	803.00	62103	62132	2	path/air y 791.00	path/air y 791.00
+stack.Vince.4	3.03	833.00	62130	62159	11	path/table y 743.00	path/table y 743.00
+stack.Vince.7	7.35	815.00	62112	62141	5	path/air y 791.00	path/air y 791.00
+stack.Donnie.20	7.46	809.00	62106	62135	3	path/air y 791.00	path/air y 791.00
+stack.Donnie.38	7.79	791.00	62097	62126	0	path/air y 791.00	rest/table y 791.00
+stack.Donnie.21	69.95	797.00	62109	62138	4	path/air y 797.00	path/air y 797.00
+stack.Vince.6	71.95	821.00	62127	62156	10	path/table y 749.00	path/table y 749.00
+stack.You.4	74.43	809.00	62118	62147	7	path/air y 853.26	path/air y 848.79
+stack.Vince.9	76.14	803.00	62115	62144	6	path/air y 825.66	path/air y 812.84
+stack.Sal.5	76.33	815.00	62124	62153	9	path/air y 796.70	path/air y 812.74
+pieces of the pot whose path/where/heldBy column differs between 62125 and 62126:
+  stack.Donnie.38	path/air/- -> rest/table/-	world on 62126 340.20,791.00,6.16	rest place flat mm from stack.Donnie.18's: 7.79
+  count 1
+tick: pieces that go from path to rest on that tick (id, world height mm, flat mm of its place from stack.Donnie.18's rest place)
+62119	me drawn y 761.00	-
+62120	me drawn y 761.00	-
+62121	me drawn y 766.88	-
+62122	me drawn y 772.50	-
+62123	me drawn y 777.88	-
+62124	me drawn y 783.00	-
+62125	me drawn y 787.87	-
+62126	me drawn y 803.24	stack.Donnie.38 791.00 7.79
+62127	me drawn y 808.23	-
+62128	me drawn y 812.63	-
+62129	me drawn y 816.44	stack.You.2 797.00 0.31
+62130	me drawn y 819.67	-
+62131	me drawn y 822.31	-
+62132	me drawn y 824.36	stack.You.5 803.00 1.41
+62133	me drawn y 825.83	-
+62134	me drawn y 826.71	-
+62135	me drawn y 827.00	stack.Donnie.20 809.00 7.46
+62136	me drawn y 827.00	-
+62137	me drawn y 827.00	-
+62138	me drawn y 821.00	stack.Donnie.21 797.00 69.95
+62139	me drawn y 821.00	-
+62140	me drawn y 821.00	-
+62141	me drawn y 821.00	stack.Vince.7 815.00 7.35
+62142	me drawn y 821.00	-
+62143	me drawn y 821.00	-
+62144	me drawn y 821.00	stack.Vince.9 803.00 76.14
+62145	me drawn y 821.00	-
+62146	me drawn y 821.00	-
+stack.Donnie.18's world way: from -15.29,761.00,9.50 on 62120; far 361.66 mm; slideM 70 mm; arc 63.40 mm; first flat step 22.440 mm so fly = 13 ticks; rest from 62150 (fly + slide = 30)
+tick	n	world y mm	topY by the lines mm	drawn y mm
+62121	1	781.78	797.05	766.88	flight
+62122	2	799.55	796.99	772.50	flight
+62123	3	814.32	796.98	777.88	flight
+62124	4	826.10	797.01	783.00	flight
+62125	5	834.87	797.00	787.87	flight
+62126	6	840.64	797.00	803.24	flight
+62127	7	843.41	797.00	808.23	flight
+62128	8	843.18	797.00	812.63	flight
+62129	9	844.10	803.00	816.44	flight
+62130	10	838.32	802.99	819.67	flight
+62131	11	829.55	803.00	822.31	flight
+62132	12	823.31	808.99	824.36	flight
+62133	13	809.00	809.00	825.83	slide or rest: the height itself
+62134	14	809.00	809.00	826.71	slide or rest: the height itself
+62135	15	809.00	809.00	827.00	slide or rest: the height itself
+62136	16	815.00	815.00	827.00	slide or rest: the height itself
+62137	17	815.00	815.00	827.00	slide or rest: the height itself
+62138	18	815.00	815.00	821.00	slide or rest: the height itself
+62139	19	815.00	815.00	821.00	slide or rest: the height itself
+62140	20	815.00	815.00	821.00	slide or rest: the height itself
+62141	21	821.00	821.00	821.00	slide or rest: the height itself
+62142	22	821.00	821.00	821.00	slide or rest: the height itself
+62143	23	821.00	821.00	821.00	slide or rest: the height itself
+62144	24	821.00	821.00	821.00	slide or rest: the height itself
+62145	25	821.00	821.00	821.00	slide or rest: the height itself
+62146	26	821.00	821.00	821.00	slide or rest: the height itself
+62147	27	821.00	821.00	821.00	slide or rest: the height itself
+62148	28	821.00	821.00	821.00	slide or rest: the height itself
+62149	29	821.00	821.00	821.00	slide or rest: the height itself
+62150	30	821.00	821.00	821.00	slide or rest: the height itself
+world height on each tick of the five pieces that rest within 8 mm of it (r = at rest):
+  stack.Donnie.38: 118:791 119:791 120:791 121:791 122:791 123:791 124:791 125:791 126:791r 127:791r 128:791r 129:791r 130:791r 131:791r 132:791r 133:791r
+  stack.You.2: 118:797 119:797 120:797 121:797 122:797 123:797 124:797 125:797 126:797 127:797 128:797 129:797r 130:797r 131:797r 132:797r 133:797r 134:797r 135:797r 136:797r
+  stack.You.5: 118:791 119:791 120:791 121:791 122:791 123:791 124:791 125:791 126:791 127:797 128:797 129:803 130:803 131:803 132:803r 133:803r 134:803r 135:803r 136:803r 137:803r 138:803r 139:803r
+  stack.Donnie.20: 118:791 119:791 120:791 121:791 122:791 123:791 124:791 125:791 126:791 127:797 128:797 129:803 130:803 131:803 132:809 133:809 134:809 135:809r 136:809r 137:809r 138:809r 139:809r 140:809r 141:809r 142:809r
+  stack.Vince.7: 118:845 119:843 120:839 121:831 122:821 123:807 124:791 125:791 126:791 127:797 128:797 129:803 130:803 131:803 132:809 133:809 134:809 135:809 136:815 137:815 138:815 139:815 140:815 141:815r 142:815r
+state of all pieces of the pot on 62125: Donnie.18 path/air; Donnie.20 path/air; Donnie.21 path/air; Donnie.38 path/air; Sal.5 path/air; Vince.4 path/table; Vince.6 path/table; Vince.7 path/air; Vince.9 path/air; You.2 path/air; You.4 path/air; You.5 path/air
+all pots: pieces that go from path to rest 200; of them the height on the landing tick differs from the height on the pot's last row: 3
+  Vince's pot at 52447 [hand] | stack.Sal.9 | lands 52496 at 845.00 | last row 52512 at 839.00
+  Vince's pot at 52447 [hand] | stack.Sal.13 | lands 52502 at 857.00 | last row 52514 at 851.00
+  Donnie's pot at 62095 [hand] | stack.Donnie.18 | lands 62150 at 821.00 | last row 62165 at 827.00

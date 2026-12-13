@@ -1,0 +1,110 @@
+# B7575 (6)(ii), from rows already printed: around the step of 97.68 mm
+# on tick 62,126 (stack.Donnie.18, Donnie's pot at 62,095, seed 2).
+# usage: python3 /tmp/b7575.py <ticks file> [near mm]
+import sys, math
+f = sys.argv[1]; NEAR = float(sys.argv[2]) if len(sys.argv) > 2 else 60.0
+POT = "Donnie's pot at 62095"; ME = "stack.Donnie.18"
+rows = {}; on = False
+for line in open(f):
+    if line.startswith("PUSH"):
+        on = POT in line; continue
+    if not on: continue
+    c = line.rstrip("\n").split("\t")
+    if len(c) < 12: continue
+    tick = int(c[0]); w = tuple(float(v) for v in c[3].split(","))
+    d = tuple(float(v) for v in c[4].split(","))
+    rows.setdefault(c[1], []).append((tick, w, d, c[6], c[10], c[11], c[2]))
+ticks = sorted({r[0] for v in rows.values() for r in v})
+print("pot rows: pieces %d, ticks %d to %d" % (len(rows), ticks[0], ticks[-1]))
+def land(v):  # first tick whose path column says rest, after a path row
+    seen = False
+    for r in v:
+        if r[3] == "path": seen = True
+        elif seen and r[3] == "rest": return r[0]
+    return None
+def start(v):
+    for i in range(1, len(v)):
+        if v[i][1] != v[i-1][1]: return v[i][0]
+    return None
+me = rows[ME]; P = me[-1][1]; LM = land(me)
+print("%s: rest place %.2f,%.2f,%.2f mm; first moved %s; rest from %s; nth %s" % (ME, P[0], P[1], P[2], start(me), LM, me[0][6]))
+near = []
+for k, v in rows.items():
+    if k == ME: continue
+    e = v[-1][1]; far = math.hypot(e[0]-P[0], e[2]-P[2])
+    if far <= NEAR: near.append((far, k))
+near.sort()
+print("pieces whose rest place is within %.0f mm flat of it: %d" % (NEAR, len(near)))
+print("id\tflat mm\trest height mm\tfirst moved\trest from\tnth\tstate on 62125\tstate on 62126")
+def at(v, t):
+    for r in v:
+        if r[0] == t: return r
+for far, k in near:
+    v = rows[k]; a = at(v, 62125); b = at(v, 62126)
+    s = lambda r: "-" if r is None else "%s/%s y %.2f" % (r[3], r[4], r[1][1])
+    print("%s\t%.2f\t%.2f\t%s\t%s\t%s\t%s\t%s" % (k, far, v[-1][1][1], start(v), land(v), v[0][6], s(a), s(b)))
+# what changed between 62,125 and 62,126, any piece of the pot
+print("pieces of the pot whose path/where/heldBy column differs between 62125 and 62126:")
+n = 0
+for k, v in sorted(rows.items()):
+    a = at(v, 62125); b = at(v, 62126)
+    if a and b and (a[3], a[4], a[5]) != (b[3], b[4], b[5]):
+        e = v[-1][1]; n += 1
+        print("  %s\t%s/%s/%s -> %s/%s/%s\tworld on 62126 %.2f,%.2f,%.2f\trest place flat mm from %s's: %.2f" % (k, a[3], a[4], a[5], b[3], b[4], b[5], b[1][0], b[1][1], b[1][2], ME, math.hypot(e[0]-P[0], e[2]-P[2])))
+print("  count %d" % n)
+# the same for each tick 62,119 to 62,146: who went to rest on that tick
+print("tick: pieces that go from path to rest on that tick (id, world height mm, flat mm of its place from %s's rest place)" % ME)
+for t in range(62119, 62147):
+    out = []
+    for k, v in sorted(rows.items()):
+        a = at(v, t-1); b = at(v, t)
+        if a and b and a[3] == "path" and b[3] == "rest":
+            out.append("%s %.2f %.2f" % (k, b[1][1], math.hypot(b[1][0]-P[0], b[1][2]-P[2])))
+    r = at(me, t)
+    print("%d\tme drawn y %.2f\t%s" % (t, r[2][1], "; ".join(out) if out else "-"))
+# ---- topY of ME on each tick of its world way, from its world rows and
+# the lines of cards.ts (2496666c): l.127 far, l.131 slideM, l.136 fly,
+# l.156 arc, l.208 endY, l.211 the flight's height, l.224 the slide's.
+# In flight: y = fromY + (endY - fromY)*s + arc*4*s*(1-s), s = n/fly,
+# so endY = fromY + (y - fromY - arc*4*s*(1-s))/s. (The max with restY in
+# l.211 is taken as not biting: said in the paper.)
+t0 = start(me) - 1; A = at(me, t0)[1]
+far = math.hypot(P[0]-A[0], P[2]-A[2]) / 1000.0
+slideM = min(0.07, far*0.4); arc = 0.12*far + 0.02
+x1 = at(me, t0+1)[1]; stepx = math.hypot(x1[0]-A[0], x1[2]-A[2]) / 1000.0
+fly = round((far - slideM) / stepx)
+print("%s's world way: from %.2f,%.2f,%.2f on %d; far %.2f mm; slideM %.0f mm; arc %.2f mm; first flat step %.3f mm so fly = %d ticks; rest from %s (fly + slide = %d)" % (ME, A[0], A[1], A[2], t0, far*1000, slideM*1000, arc*1000, stepx*1000, fly, LM, LM - t0))
+print("tick\tn\tworld y mm\ttopY by the lines mm\tdrawn y mm")
+for t in range(t0+1, LM+1):
+    r = at(me, t); n = t - t0; y = r[1][1]
+    if n < fly:
+        s = n / fly; endY = A[1] + (y - A[1] - arc*1000*4*s*(1-s)) / s; how = "flight"
+    else:
+        endY = y; how = "slide or rest: the height itself"
+    print("%d\t%d\t%.2f\t%.2f\t%.2f\t%s" % (t, n, y, endY, r[2][1], how))
+print("world height on each tick of the five pieces that rest within 8 mm of it (r = at rest):")
+for k in ["stack.Donnie.38", "stack.You.2", "stack.You.5", "stack.Donnie.20", "stack.Vince.7"]:
+    print("  " + k + ": " + " ".join("%d:%.0f%s" % (r[0]-62000, r[1][1], "r" if r[3]=="rest" else "") for r in rows[k] if 62118 <= r[0] <= 62142))
+print("state of all pieces of the pot on 62125: " + "; ".join("%s %s/%s" % (k.replace("stack.",""), at(v,62125)[3], at(v,62125)[4]) for k, v in sorted(rows.items())))
+# ---- every pot of the file: pieces whose world height on the tick they
+# come to rest differs from their world height on the pot's last row.
+pots = []; cur = None
+for line in open(f):
+    if line.startswith("PUSH"):
+        cur = (line.split("\t")[0], {}); pots.append(cur); continue
+    c = line.rstrip("\n").split("\t")
+    if cur is None or len(c) < 12: continue
+    cur[1].setdefault(c[1], []).append((int(c[0]), float(c[3].split(",")[1]), c[6]))
+tot = 0; dif = 0; out = []
+for name, pr in pots:
+    for k, v in pr.items():
+        seen = False; first = None
+        for r in v:
+            if r[2] == "path": seen = True
+            elif seen and r[2] == "rest": first = r; break
+        if first is None: continue
+        tot += 1
+        if abs(first[1] - v[-1][1]) > 1e-6:
+            dif += 1; out.append("  %s | %s | lands %d at %.2f | last row %d at %.2f" % (name.replace("PUSH seed 2 ", ""), k, first[0], first[1], v[-1][0], v[-1][1]))
+print("all pots: pieces that go from path to rest %d; of them the height on the landing tick differs from the height on the pot's last row: %d" % (tot, dif))
+for o in out: print(o)
