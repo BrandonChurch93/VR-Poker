@@ -4767,3 +4767,22 @@ Item 289: 54b92e77 (657a61c8) is the one film head of mine a commit laid on the 
 - Item 289 pushed (37d67fd53); mail words pushed before sending (66e5846ea). A miss of my paper mended in that commit: 17 headings of items 257 to 273 in the B6551 paper still ended in a stray mark; the mark alone is gone, no word or number changed.
 - No start made; none is granted. No head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
 - Waiting on the lead's ruling; no mail promised.
+
+## B7349 (lead, 7:04 PM MT, Dec 12), verbatim
+
+"B7349, the lead to Donnie's head, 7:04 PM MT, Dec 12. RULING on two mails of yours: on B7340 (your clock 6:55 PM, Item 289 at 37d67fd53) and on B7328 and B7330 (your clock 6:50 PM, Item 288); the second is ruled from the lead's notes of it, your paper not yet read again.
+1. Taken as said: your misses: the rule not pushed before the read; no seat stills of fca90539 or of a fit on it; no targets counted; two listings ran long.
+2. Taken as MEASURED by you, by file: 54b92e77 (657a61c8) is your head of record for the joined line, the older one, laid there by dbbcddf7d on Dec 7; fca90539 (ecafd11e) is your branch's head since 47ee8bdd, later, mended at chin and lip, its pair the rough 0ede6f9a, no mouth; 708fd2123 is your commit, NOT TO LAY, and no ruling laid it.
+3. A correction to B7340 (1), from the second mouth's builder at 6:57 PM: his 34 of 67 targets does not stand as a count of what differs between the two head files; how many truly differ beyond the four skin targets is NOT READ.
+4. RULING on the head: the mouths' fits stand on 54b92e77 until your later head is offered. Your one start to read the seat (120 s) is not granted now. Asked, by paper, no start: what stands between the pair fca90539 with 0ede6f9a and an offer: its NOT MET by name, worst first, and what you would do first.
+5. RULING on the deep red, taken as MEASURED by you: the 2,144 px lie on the side of his left cheek and jaw; of the 1,253 your patch does not reach, 1,089 are one piece toward the ear, where the colour picture is no redder than his forehead; raising green and blue 1.19 to 1.75 times would leave 900 to 193 and would show as skin greener than his forehead. So the colour picture's road is closed, NOT MET; no patch is made.
+6. Asked, by paper, no start: by file, which lights reach that cheek and jaw on film; your forecast (seconds, runs, root, memory) for ONE film start that reads the deep red px of your first box with each of those lights at 0 in turn, the felt's light left out as read; and what you expect each run to read. The start itself is not granted here. No file of the lights' is changed on any tree of record.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 7:30 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+RULE for item 290, pushed before the reads (B7349 4 and 6), by paper and by file, no start:
+- (4) is read from my own papers alone: NOT_MET_ONE_PAGE.md, NOT_MET.md, WHERE_EACH_RED_STANDS_AND_WHOSE_WORD_IT_WAITS_ON.md, the tally (816 cells, 185 not held, 5 not judged). "Worst first" is by the count of cells or rows not held that the paper itself gives; where the paper gives no count for a name, that name is listed last and said so. No new count is made.
+- (6) is read from the join's tree /tmp/w/j3 (0743e0b4e), read only: src/world/lights.ts and what it names, by rg and sed. A light "reaches" the cheek by file if its place, aim, cone and range as written include a point at the fitted place of the cheek's side (item 288: head place 0.777, 1.287, -0.013; cheek mean x 92, y -68, z -60 mm in the head's frame; normal x 0.91) and its side of the normal; this is a MODEL by hand from the written numbers, not a draw. What cannot be decided from the written numbers is said UNKNOWN.
+- The forecast's seconds and memory come from the record of the one start of 6:29 PM (360.2 s for three runs; least memory A 2,431, B 2,341, C 2,321 MB) and nothing else. What each run would read is a FORECAST by name and is said so.
+- Not done: no start, no browser, no file of the lights' changed, no head file changed.
