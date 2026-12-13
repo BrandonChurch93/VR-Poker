@@ -132,3 +132,9 @@ ROUND 5, named before it is made, for the world's line that
  pileUnder: l.676 to 692, l.1,184 to 1,196, l.1,376 to 1,388,
  l.1,906 to 1,938, l.2,550 to 2,578, l.2,666 to 2,680; each
  line cut at its 200th letter.
+
+ROUND 5 MADE, written 5:09:03 AM MT.
+ROUND 6, named before it is made: on cea4e0a2,
+ src/scenes/table/things.ts l.640 to 675 (the head of what
+ holds l.676 to 680) and l.2,681 to 2,712 (what follows the
+ waking of a sleeper); each line cut at its 200th letter.
