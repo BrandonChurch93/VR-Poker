@@ -1,0 +1,44 @@
+X /tmp/h6640/head.scratch.glb: sha256 134097792795, git blob 7908133e, 9957220 bytes; its draw with shape targets and the most rows: 15756 rows, 67 shape targets, no _PART; draws with shape targets in the file: 3.
+Y /tmp/l11/s6650.film.glb: sha256 6a754a5a16ac, git blob 3820ba8b, 7797240 bytes; its draw with shape targets and the most rows: 12499 rows, 67 shape targets, _PART held: part 0: 11731, part 3: 122, part 4: 324, part 5: 322; draws with shape targets in the file: 3.
+ROWS OF Y UNDER READ (its skin, _PART 0): 11731. With a twin in X at the same place at rest: 11533; with none: 198. Rows of Y whose place holds more than one row of X: 2639 (the most at one place: 12).
+SHAPE TARGETS BY NAME: in both 67; in X alone 0 (none); in Y alone 0 (none).
+THE TARGETS ASKED:
+   TARGET viseme_aa: twinned rows whose move differs 0 of 11533; greatest difference 0.0001 mm (row 9387 of Y, row 13110 of X); the target's own greatest move on the twinned rows: X 37.864 mm, Y 37.864 mm.
+   TARGET jawOpen: twinned rows whose move differs 3 of 11533; greatest difference 0.0015 mm (row 9358 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 51.773 mm, Y 51.773 mm.
+   TARGET mouthLowerDownLeft: twinned rows whose move differs 0 of 11533; greatest difference 0.0000 mm (row 0 of Y, row 0 of X); the target's own greatest move on the twinned rows: X 6.781 mm, Y 6.781 mm.
+   TARGET mouthLowerDownRight: twinned rows whose move differs 0 of 11533; greatest difference 0.0000 mm (row 0 of Y, row 0 of X); the target's own greatest move on the twinned rows: X 6.772 mm, Y 6.772 mm.
+OVER ALL 67 TARGETS HELD BY BOTH: targets in which some twinned row differs: 31. Greatest first:
+   TARGET eyeLookOutRight: twinned rows whose move differs 127 of 11533; greatest difference 2.4404 mm (row 9484 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 4.336 mm, Y 4.336 mm.
+   TARGET eyeLookOutLeft: twinned rows whose move differs 148 of 11533; greatest difference 2.0414 mm (row 9068 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 4.496 mm, Y 4.496 mm.
+   TARGET eyeLookInRight: twinned rows whose move differs 139 of 11533; greatest difference 1.8081 mm (row 9484 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 4.335 mm, Y 4.335 mm.
+   TARGET eyeBlinkLeft: twinned rows whose move differs 158 of 11533; greatest difference 1.7236 mm (row 9121 of Y, row 12662 of X); the target's own greatest move on the twinned rows: X 12.180 mm, Y 12.180 mm.
+   TARGET eyeLookInLeft: twinned rows whose move differs 153 of 11533; greatest difference 1.3603 mm (row 9068 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 4.133 mm, Y 4.133 mm.
+   TARGET eyeBlinkRight: twinned rows whose move differs 135 of 11533; greatest difference 1.1669 mm (row 9530 of Y, row 13087 of X); the target's own greatest move on the twinned rows: X 12.665 mm, Y 12.665 mm.
+   TARGET cheekSquintLeft: twinned rows whose move differs 231 of 11533; greatest difference 0.9744 mm (row 9121 of Y, row 12662 of X); the target's own greatest move on the twinned rows: X 15.585 mm, Y 15.585 mm.
+   TARGET browDownRight: twinned rows whose move differs 97 of 11533; greatest difference 0.8552 mm (row 9530 of Y, row 13087 of X); the target's own greatest move on the twinned rows: X 19.414 mm, Y 19.414 mm.
+   TARGET cheekSquintRight: twinned rows whose move differs 195 of 11533; greatest difference 0.7785 mm (row 9530 of Y, row 13087 of X); the target's own greatest move on the twinned rows: X 16.420 mm, Y 16.420 mm.
+   TARGET mouthSmileRight: twinned rows whose move differs 35 of 11533; greatest difference 0.4297 mm (row 9358 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 24.257 mm, Y 24.257 mm.
+   TARGET eyeLookDownRight: twinned rows whose move differs 91 of 11533; greatest difference 0.4219 mm (row 9484 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 10.143 mm, Y 10.143 mm.
+   TARGET eyeLookDownLeft: twinned rows whose move differs 116 of 11533; greatest difference 0.3938 mm (row 9068 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 12.070 mm, Y 12.070 mm.
+   TARGET browDownLeft: twinned rows whose move differs 17 of 11533; greatest difference 0.3883 mm (row 9116 of Y, row 12667 of X); the target's own greatest move on the twinned rows: X 19.754 mm, Y 19.754 mm.
+   TARGET mouthSmileLeft: twinned rows whose move differs 70 of 11533; greatest difference 0.3629 mm (row 8930 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 24.235 mm, Y 24.235 mm.
+   TARGET eyeSquintRight: twinned rows whose move differs 53 of 11533; greatest difference 0.3006 mm (row 9503 of Y, row 13110 of X); the target's own greatest move on the twinned rows: X 9.538 mm, Y 9.538 mm.
+   TARGET browOuterUpRight: twinned rows whose move differs 86 of 11533; greatest difference 0.2281 mm (row 9484 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 23.531 mm, Y 23.531 mm.
+   TARGET browOuterUpLeft: twinned rows whose move differs 117 of 11533; greatest difference 0.2203 mm (row 9068 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 21.659 mm, Y 21.659 mm.
+   TARGET eyeSquintLeft: twinned rows whose move differs 64 of 11533; greatest difference 0.2100 mm (row 8947 of Y, row 12687 of X); the target's own greatest move on the twinned rows: X 9.131 mm, Y 9.131 mm.
+   TARGET eyeWideRight: twinned rows whose move differs 69 of 11533; greatest difference 0.1952 mm (row 9484 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 3.668 mm, Y 3.668 mm.
+   TARGET eyeWideLeft: twinned rows whose move differs 108 of 11533; greatest difference 0.1824 mm (row 9068 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 4.112 mm, Y 4.112 mm.
+   TARGET eyeLookUpRight: twinned rows whose move differs 68 of 11533; greatest difference 0.1656 mm (row 9435 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 3.564 mm, Y 3.564 mm.
+   TARGET eyeLookUpLeft: twinned rows whose move differs 70 of 11533; greatest difference 0.1541 mm (row 9011 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 4.057 mm, Y 4.057 mm.
+   TARGET noseSneerLeft: twinned rows whose move differs 28 of 11533; greatest difference 0.0468 mm (row 8902 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 23.873 mm, Y 23.873 mm.
+   TARGET viseme_I: twinned rows whose move differs 31 of 11533; greatest difference 0.0357 mm (row 8933 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 15.737 mm, Y 15.737 mm.
+   TARGET browInnerUp: twinned rows whose move differs 197 of 11533; greatest difference 0.0354 mm (row 9111 of Y, row 12674 of X); the target's own greatest move on the twinned rows: X 13.638 mm, Y 13.638 mm.
+   TARGET noseSneerRight: twinned rows whose move differs 17 of 11533; greatest difference 0.0216 mm (row 9449 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 23.161 mm, Y 23.161 mm.
+   TARGET viseme_E: twinned rows whose move differs 13 of 11533; greatest difference 0.0140 mm (row 9012 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 18.042 mm, Y 18.042 mm.
+   TARGET viseme_SS: twinned rows whose move differs 12 of 11533; greatest difference 0.0103 mm (row 8959 of Y, row 12687 of X); the target's own greatest move on the twinned rows: X 12.299 mm, Y 12.299 mm.
+   TARGET mouthUpperUpLeft: twinned rows whose move differs 10 of 11533; greatest difference 0.0040 mm (row 8934 of Y, row 12652 of X); the target's own greatest move on the twinned rows: X 16.579 mm, Y 16.579 mm.
+   TARGET jawOpen: twinned rows whose move differs 3 of 11533; greatest difference 0.0015 mm (row 9358 of Y, row 13074 of X); the target's own greatest move on the twinned rows: X 51.773 mm, Y 51.773 mm.
+   TARGET mouthUpperUpRight: twinned rows whose move differs 1 of 11533; greatest difference 0.0010 mm (row 9387 of Y, row 13110 of X); the target's own greatest move on the twinned rows: X 15.993 mm, Y 15.993 mm.
+TARGETS IN WHICH NO TWINNED ROW DIFFERS: 36.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

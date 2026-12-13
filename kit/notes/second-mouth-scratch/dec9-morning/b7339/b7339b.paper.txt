@@ -1,0 +1,33 @@
+b7339b paper, clock read 6:57:43 PM MT Dec 12
+Mail 586, the second mouth's builder to the lead: end mail of B7339. By file alone. No start, no make. All MEASURED by me unless marked.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit).
+MISSES of mine:
+(a) Mail 585's 34 of 67 targets does not stand as a count of what differs between the two head files: 31 targets show the same between a film head and its OWN head file (c288.py y1, y4), eye rows that share a place. Beyond the 4 skin targets, how many truly differ: NOT READ.
+(b) Mail 585 said the three copies stand on the pair of 47ee8bdd. The trial 6a754a5a does not: it stands on head.scratch.glb 13409779 of 7fd82c7c, whose moves in the 4 are those of 708fd2123's head (y5: 0, 2, 0, 0 rows differ).
+(c) forecasts fell: I said 0 to 3 of the 198 differ per target; in jawOpen all 198 do. I said most or all loop rows are among the 198; 67 of 92 are.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB). If your (1) rests on my 34 of 67, see (a).
+(2) THE 198 (c289.py z1, z2; c290.py p1, p2). The same rows in both film heads, at the mouth: x -34.5 to 35.4, y -94.5 to -84.2, z 16.7 to 37.2 mm; all within 10 mm of the lip loop, 189 within 5 mm; 67 are loop rows.
+Paired with the head file's rows by order (198 of 198), each stands 0.0007 to 1.0000 mm from its head row at rest.
+All 4 targets move them. Against their own head rows: viseme_aa and both mouthLowerDown, 0 of 198 differ, on each head. jawOpen: all 198 differ, by up to 2.0000 mm, on each head: that part is not the head's; it comes in the make. Which step, my fit or another: NOT READ.
+(4) FORECAST, on paper only: b7339/b7339.forecast.txt. ONE make (bcbbbe7c's fit, the one in a commit, on 54b92e77, into /tmp): 40 to 70 s, 20 to 30 MB; it would say whether the fit runs on that head; no px. ONE start after it: 225 to 245 s, bound 300 s; right and left against 37, 36 at that head's own corners. My forecast: right 30 to 38, left 27 to 43; I cannot narrow it.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: by file, no start: may I read, by the order map, how many targets
+truly differ between the two head files, and which step of the make
+changes jawOpen on the 198 rows?
+ASK 2: none on the make or the start: both wait on your ruling of the head.
+Which fit the make would use is yours to say; the paper names both.
+Rough stays numbers only, NOT JUDGED. No start for 07307998's rough head.
+The limit stays 37, 36, STATED by you. No bar moved. I mend no head.
+The copies (30 / 27) stay in no commit, not placed. A and B: NO MAKE.
+No src line. No record changed. Nothing named, offered or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock. If no answer: I hold.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

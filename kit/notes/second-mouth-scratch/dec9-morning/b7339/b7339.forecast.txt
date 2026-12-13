@@ -1,0 +1,42 @@
+b7339 forecast, ON PAPER ONLY (B7339 (4)), the second mouth's builder. Neither the make nor the start is started, granted or asked by it.
+Nothing offered, laid or named. It calls nothing MET. The limit 37, 36 is STATED by the lead (B7247 (1)); it is not a rule of the kit.
+Both wait on the lead's ruling of which head file Donnie's joined line carries (B7339 (3)). Until then no make.
+
+1. THE ONE MAKE (not started)
+ WHAT: my fit as it stands, on the head file of b9939e9f (git blob 54b92e77, sha256 657a61c8cad6; /tmp/l99/rk11, read by gh api), film tier,
+  into /tmp alone. No file of the clone or of any branch is touched. No head file is changed: a new file is written.
+ WHICH FIT: two states of my fit exist. The one in a commit is bcbbbe7c's (scratch; the standing film's; /tmp/s113/mouth). The other is the
+  tool copy /tmp/l99/s6650tool (kept; in no commit; fit/donnie.json 6f35b0bf; the trial 6a754a5a16ac was made by it on
+  /tmp/h6640/head.scratch.glb). My choice on paper: bcbbbe7c's, because it is the one in a commit and so is "the fit as it stands".
+  The lead may say the other: on the other head file the tool copy's head reads 31 / 27 where bcbbbe7c's fit reads 38 / 27.
+ BY WHICH ROAD: the steps of /tmp/l11/l11_make.sh (make_piece.py, fit_mouth.py, teeth_nodes.py; teeth_nodes.py and make_piece.py are not
+  mine: run as they stand in the copy, no line changed), in a NEW make tool that deletes nothing (l11_make.sh removes the raw file; the new
+  one keeps it), pushed before its run, with a new label so no kept file is written over.
+ SECONDS: 40 to 70 s by forecast. The last make of this road (eb1, Dec 11) took 46 s by its own clocks (8:37:51 to 8:38:37 PM,
+  /tmp/l99/b6727.make.out). The steps' own bounds stand: 120 s, 280 s, 60 s; none is lengthened.
+ MB: 20 to 30 MB of /tmp by forecast (eb1 took 16 MB with the raw file removed; the raw file is about 8 MB). Memory: UNKNOWN at its
+  highest; gate 1,640 MB free to start. Root gate 3,250 MB to start, 3,050 to stop; root stood at 3,538 MB at 6:48 PM.
+ WHAT IT WOULD SAY: (a) whether my fit as it stands runs to rc 0 on 54b92e77 at all, or stops at one of its guards: UNKNOWN before it.
+  (b) by its report and by file (c283.py, c280.py, c286.py, c290.py, all pushed): the lip loop's count as the check counts it, the rows
+  held 2.000 mm back, the rows that differ from db9ba1f1 at rest and in the targets. (c) its sha256, so a start has a file to name.
+ WHAT IT WOULD NOT SAY: nothing of px at the corners; nothing of the rough tier; nothing of the faces.
+
+2. THE ONE START AFTER IT (not started)
+ WHAT: c282.sh as it stands (pushed): the scratch check's two film rows at the hold, in bcbbbe7c's tree in /tmp/wtJ, the made head handed in
+  by file, -t "film, the hold", npm_config_logs_max=1000. One process.
+ SECONDS: 225 to 245 s by forecast (c282p took 232 s, c277p 219 s). BOUND 300 s, as B7286 (5) had it. No timeout lengthened.
+ MB: under 10 MB of root by forecast (root read before and after). Memory gate 1,640 MB free to start, stop at 1,600.
+ WHAT IT WOULD SAY: the px of the mouth's piece under Lum 40 in the box at each corner, right and left, at that head's own corners, against
+  37, 36 (STATED by the lead); and the line row (px of the piece in the line above the upper teeth's tops, bar 0).
+  MY FORECAST OF THE COUNTS: right 30 to 38, left 27 to 43. No narrower: db9ba1f1 (that head file, my fit of Dec 7) reads 38 / 43; the trial
+  (the other head's moves, my last fit) reads 31 / 27; the two causes are not parted by any read I hold. Whether the hold sets jawOpen,
+  viseme_aa or mouthLowerDown is UNKNOWN (it sets 17 shapes; their names are not in my kept answers).
+ WHAT IT WOULD NOT SAY: nothing of 07307998's tree (the draw is made by bcbbbe7c's src); nothing of the rough tier (numbers only, NOT
+  JUDGED, B7316 (2)); nothing of the hold's first check or of rows 7 and 8, which stay red by name.
+
+3. AFTER BOTH, IF EVER GRANTED: a head at or under 37, 36 by that start is still no offer: two readers, the fit's files and the record of
+ bytes with it, and the lead's word stand between (b7316/b7316.road.txt at dc181939).
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.

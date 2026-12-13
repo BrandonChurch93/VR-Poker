@@ -1,0 +1,11 @@
+X (the head file) /tmp/l99/rk12/public__assets__men__donnie-head.film.glb: sha256 ecafd11e3a5d, 15756 rows. Y (the film head) /tmp/s113/base.film.glb: sha256 1b847a62d9b9, 12499 rows.
+TWINNED SKIN ROWS: 11533; rows with no twin: 198; twinned rows whose row of X does not rise above the row before: 0. X's rows used run from 0 to 15716.
+THE CHECK ON THE MAP, the twinned rows against their rows of X: viseme_aa: 0 rows differ, greatest 0.0000 mm; jawOpen: 1 rows differ, greatest 0.0012 mm; mouthLowerDownLeft: 0 rows differ, greatest 0.0000 mm; mouthLowerDownRight: 0 rows differ, greatest 0.0000 mm.
+ROWS WITH NO TWIN PAIRED BY ORDER: 198 of 198; not paired (the rows of X between do not stand as far apart): 0.
+THE PAIRED ROWS FROM THEIR ROWS OF X AT REST: least 0.0007, middle 0.6599, greatest 1.0000 mm; over 1.001 mm: 0 rows.
+   TARGET viseme_aa: paired rows whose move differs from their row of X: 0 of 198; greatest 0.0000 mm (row 1322 of Y, row 1322 of X; that row's own move in Y 29.6155 mm, in X 29.6155 mm).
+   TARGET jawOpen: paired rows whose move differs from their row of X: 198 of 198; greatest 2.0000 mm (row 1599 of Y, row 1599 of X; that row's own move in Y 44.0930 mm, in X 42.2549 mm).
+   TARGET mouthLowerDownLeft: paired rows whose move differs from their row of X: 0 of 198; greatest 0.0000 mm (row 1322 of Y, row 1322 of X; that row's own move in Y 4.9028 mm, in X 4.9028 mm).
+   TARGET mouthLowerDownRight: paired rows whose move differs from their row of X: 0 of 198; greatest 0.0000 mm (row 1322 of Y, row 1322 of X; that row's own move in Y 5.8459 mm, in X 5.8459 mm).
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.
