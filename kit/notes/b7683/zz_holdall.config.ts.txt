@@ -1,0 +1,6 @@
+// THROWAWAY (B7683 6 (ii), Dec 13, 2026), for ONE run alone, untracked, taken out after. vite.config.ts as it
+// stands, not touched, and one setup file before every test file (tests/zz_holdall.setup.ts).
+import { resolve } from "node:path";
+import { mergeConfig } from "vite";
+import base from "../vite.config";
+export default mergeConfig(base as never, { test: { setupFiles: [resolve(process.cwd(), "tests/zz_holdall.setup.ts")] } } as never);

@@ -1,0 +1,11 @@
+// THROWAWAY (B7683 6 (ii), Dec 13, 2026), for ONE run alone, untracked, taken out after. Not a test of record.
+// Before the tests of every test file it sets the scratch trial's switch (src/scenes/table/money.ts l.135, TOPUP_TRIAL)
+// with the numbers of the old probe a66220dc, l.36 and l.37, to the letter. The import is made here, after the
+// test file's own imports, so no file's order of imports is changed.
+import { beforeAll } from "vitest";
+beforeAll(async () => {
+  const { TOPUP_TRIAL } = await import("../src/scenes/table/money");
+  TOPUP_TRIAL.Donnie = { at: [0.497, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "call.0": 44, "call.1": 40, "call.2": 48 }, waitMost: 90 };
+  TOPUP_TRIAL.Vince = { at: [-0.499, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "ante.1": 60 }, waitMost: 90 };
+  console.log(`zz_holdall: the switch is set for ${Object.keys(TOPUP_TRIAL).sort().join(", ")}`);
+});
