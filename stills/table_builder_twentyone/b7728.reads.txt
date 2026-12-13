@@ -128,3 +128,49 @@ ROUND 3, named at 10:23:55 AM MT, none made yet
  3e. git grep -n -E 'tickHz *[:=] *[0-9]|TICK_HZ *=' 07307998 -- src
      config ':!*KEY*' | cut -d: -f2,3, a count; then the first such
      line under src/core or config read alone, cut to 120 letters.
+
+ROUND 3 as read, written at 10:25:13 AM MT
+ 3a (money.ts at 07307998): l.109-113 potPlace(n): "a loose heap
+  inside T's pale disc": angle n x 2.399963 + a seeded 0.6, radius
+  min(LINE.potDiscRadius - STACK.size[2] / 2, 0.018 x sqrt(n)). So
+  the pot's bound for a piece's MIDDLE is LINE.potDiscRadius less
+  half a stack's short side. l.199 freePotPlace(things, t, n): the
+  n-th heap place when "what the heap did not lay" leaves it free,
+  else the next free of HEAP_TRIES = 96 (l.162); free = the piece's
+  outline REST_CLEAR_M clear of things in the ring that are not the
+  heap's and of the ranking and house cards (l.163-195). A piece of
+  the heap holds only its own place (HEAP_AT_M = 1e-6, l.160): the
+  outlines of the heap's own lying pieces are not read.
+ 3b: 37 and 80 lines, each with a place: STOOD. The way from where
+  the lander lies to its nearest free place of no crossing, mm:
+  seed 2 least 17.38, middle 43.91, most 106.84; 1987 least 13.63,
+  middle 43.91, most 79.54. "least 20 mm or more": FELL (17.38 and
+  13.63). "most 250 or less": STOOD. The place from the felt's
+  middle: seed 2 44.09 to 93.50 (middle 76.37); 1987 44.09 to 93.50
+  (middle 93.50); the farthest lander today 93.50 on both: "no place
+  farther than the farthest lander today": STOOD. At that place the
+  lander would lie HIGHER than it lies today on 37 of 37 and 80 of
+  80 (heights there 761.00 to 809.00 on seed 2, to 815.00 on 1987).
+ 3c: FORECAST STOOD in both clauses. Stamped pot stacks drawn at
+  their take p, the soonest after mvFirst: 97 ticks (two stacks of a
+  call of Vince's, nth 0 and 1, at count 13600); 239 (a bet of 2);
+  521 (a raise of 4). Not drawn at 40 and 44 ticks after (the call
+  of 4 of mvFirst 14276).
+ 3d: rise rows with a tick in 14317..15661: 0 on 07307998, 0 on H.
+ 3e: 5 lines, none under src/core or config (capture/testing/
+  owncuts.ts 23; hands/system.ts 368; scenes/table/queries.ts 807;
+  ui/cards.ts 1059; world/smoke.ts 22): none read. tickHz: NOT READ.
+
+ROUND 4, named at 10:25:13 AM MT, none made yet
+ 4a. git grep -n 'potDiscRadius' 07307998 -- src config ':!*KEY*' |
+     cut -d: -f2,3, a count; then the one line that gives its value
+     (the first of them with a number after a colon or an equals),
+     read alone, cut to 140 letters; then python3 /tmp/b7728b.py
+     <that bound less 31.5, in mm>.
+     FORECAST: 0.125 m, so the bound for a middle is 93.50 mm and 0
+     places and 0 landers today lie beyond it on either night.
+ 4b. my own probes (the still tool takes ONE count now): grep -n -E
+     'ZZ_TICKS|--takes|takes\b' /home/user/probes/zz_donnietake
+     .test.ts and /home/user/probes/still-strip-pot.mjs, the lines
+     themselves cut to 170 letters, at most 16 lines each.
+     FORECAST: both split their list on commas and take a list of 1.
