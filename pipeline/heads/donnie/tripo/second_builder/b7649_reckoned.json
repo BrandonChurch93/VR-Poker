@@ -1,0 +1,230 @@
+{
+ "what": "B7649 6: RECKONED: top and bounce for PATCH at P3's 0.3539",
+ "checks": {
+  "A drawn 0.1353, 0, 466, 904": {
+   "top": 1,
+   "bounce": 1,
+   "PATCH": {
+    "level": 0.1354,
+    "clipped": 0,
+    "H": 3.6956,
+    "greatest channel, of 255": 203.0
+   },
+   "CHEEK": {
+    "level": 0.5454,
+    "clipped": 305,
+    "H": 1.9698,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 702
+  },
+  "B2 drawn 0.2384, 0, 923, 1675": {
+   "top": 1,
+   "bounce": 2,
+   "PATCH": {
+    "level": 0.2384,
+    "clipped": 0,
+    "H": 2.8329,
+    "greatest channel, of 255": 230.0
+   },
+   "CHEEK": {
+    "level": 0.6948,
+    "clipped": 862,
+    "H": 1.774,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 1563
+  },
+  "N drawn 0.0322, 0, 84, 291": {
+   "top": 1,
+   "bounce": 0,
+   "PATCH": {
+    "level": 0.0323,
+    "clipped": 0,
+    "H": 5.4514,
+    "greatest channel, of 255": 194.3
+   },
+   "CHEEK": {
+    "level": 0.396,
+    "clipped": 69,
+    "H": 2.2651,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 280
+  }
+ },
+ "for P3's level": [
+  {
+   "top": 0,
+   "bounce": 3.148,
+   "PATCH": {
+    "level": 0.3539,
+    "clipped": 0,
+    "H": 2.3116,
+    "greatest channel, of 255": 246.6
+   },
+   "CHEEK": {
+    "level": 0.5631,
+    "clipped": 161,
+    "H": 1.9353,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 229
+  },
+  {
+   "top": 0.25,
+   "bounce": 3.141,
+   "PATCH": {
+    "level": 0.3539,
+    "clipped": 0,
+    "H": 2.3164,
+    "greatest channel, of 255": 246.6
+   },
+   "CHEEK": {
+    "level": 0.6379,
+    "clipped": 679,
+    "H": 1.8364,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 1198
+  },
+  {
+   "top": 0.5,
+   "bounce": 3.134,
+   "PATCH": {
+    "level": 0.3539,
+    "clipped": 0,
+    "H": 2.3209,
+    "greatest channel, of 255": 246.5
+   },
+   "CHEEK": {
+    "level": 0.7127,
+    "clipped": 922,
+    "H": 1.7489,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 1859
+  },
+  {
+   "top": 0.75,
+   "bounce": 3.127,
+   "PATCH": {
+    "level": 0.3539,
+    "clipped": 0,
+    "H": 2.3249,
+    "greatest channel, of 255": 246.4
+   },
+   "CHEEK": {
+    "level": 0.7874,
+    "clipped": 1050,
+    "H": 1.6774,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 2224
+  },
+  {
+   "top": 1,
+   "bounce": 3.12,
+   "PATCH": {
+    "level": 0.3539,
+    "clipped": 0,
+    "H": 2.3285,
+    "greatest channel, of 255": 246.4
+   },
+   "CHEEK": {
+    "level": 0.8622,
+    "clipped": 1141,
+    "H": 1.6194,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 2574
+  }
+ ],
+ "most bounce with 0 clipped in both sets": [
+  {
+   "top": 0,
+   "bounce": 2.785,
+   "PATCH": {
+    "level": 0.3165,
+    "clipped": 0,
+    "H": 2.439,
+    "greatest channel, of 255": 242.7
+   },
+   "CHEEK": {
+    "level": 0.5089,
+    "clipped": 0,
+    "H": 2.0225,
+    "greatest channel, of 255": 254.0
+   },
+   "skin clipped": 7
+  },
+  {
+   "top": 0.25,
+   "bounce": 2.377,
+   "PATCH": {
+    "level": 0.2751,
+    "clipped": 0,
+    "H": 2.6194,
+    "greatest channel, of 255": 236.9
+   },
+   "CHEEK": {
+    "level": 0.5237,
+    "clipped": 0,
+    "H": 2.0,
+    "greatest channel, of 255": 254.0
+   },
+   "skin clipped": 9
+  },
+  {
+   "top": 0.5,
+   "bounce": 0.0,
+   "PATCH": {
+    "level": 0.0308,
+    "clipped": 0,
+    "H": 5.507,
+    "greatest channel, of 255": 177.4
+   },
+   "CHEEK": {
+    "level": 0.2444,
+    "clipped": 9,
+    "H": 2.8751,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 39
+  },
+  {
+   "top": 0.75,
+   "bounce": 0.0,
+   "PATCH": {
+    "level": 0.0316,
+    "clipped": 0,
+    "H": 5.491,
+    "greatest channel, of 255": 186.4
+   },
+   "CHEEK": {
+    "level": 0.3202,
+    "clipped": 20,
+    "H": 2.5078,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 140
+  },
+  {
+   "top": 1,
+   "bounce": 0.0,
+   "PATCH": {
+    "level": 0.0323,
+    "clipped": 0,
+    "H": 5.4514,
+    "greatest channel, of 255": 194.3
+   },
+   "CHEEK": {
+    "level": 0.396,
+    "clipped": 69,
+    "H": 2.2651,
+    "greatest channel, of 255": 255.0
+   },
+   "skin clipped": 280
+  }
+ ]
+}

@@ -1,0 +1,161 @@
+{
+ "what": "B7649 6: stills read; the sheet",
+ "stills": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.1353,
+    "H": 3.6954,
+    "linear means": [
+     0.36067,
+     0.0976,
+     0.04735
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.5597,
+    "H": 1.9404,
+    "linear means": [
+     0.91246,
+     0.47023,
+     0.3162
+    ]
+   },
+   "skin clipped": 904,
+   "skin outside both, clipped": 438
+  },
+  "F0": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.127,
+    "H": 3.715,
+    "linear means": [
+     0.33306,
+     0.08965,
+     0.04309
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.5553,
+    "H": 1.9452,
+    "linear means": [
+     0.90569,
+     0.46562,
+     0.3131
+    ]
+   },
+   "skin clipped": 904,
+   "skin outside both, clipped": 438
+  },
+  "T5": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.1339,
+    "H": 3.6909,
+    "linear means": [
+     0.35611,
+     0.09648,
+     0.04667
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 11,
+    "in red": 11,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3938,
+    "H": 2.2855,
+    "linear means": [
+     0.82332,
+     0.36023,
+     0.21609
+    ]
+   },
+   "skin clipped": 72,
+   "skin outside both, clipped": 61
+  },
+  "T5B2": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.237,
+    "H": 2.8288,
+    "linear means": [
+     0.60376,
+     0.21343,
+     0.11332
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 230,
+    "in red": 230,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.5432,
+    "H": 1.9721,
+    "linear means": [
+     0.92422,
+     0.46864,
+     0.30936
+    ]
+   },
+   "skin clipped": 563,
+   "skin outside both, clipped": 333
+  }
+ },
+ "sets": {
+  "PATCH px": 2011,
+  "CHEEK px": 1527,
+  "skin px": 19720,
+  "PATCH inside skin": 2011,
+  "CHEEK inside skin": 1527,
+  "skin outside both": 16182
+ },
+ "sheet to push": {
+  "path": "b7649_sheet.F0_T5_T5B2.jpg",
+  "bytes": 41612,
+  "sha256": "8b733a24b118933777b63ca46c9105ee1e58c8828e02242215c42538d52ca291",
+  "size": [
+   910,
+   194
+  ],
+  "holds px of P3": false
+ },
+ "sheet with P3, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7649/b7649_sheet.F0_T5_T5B2_P3.jpg",
+  "bytes": 42225,
+  "sha256": "47f0f672408d2f050d8b078c46cc1fabd4ebdb6134b414f2c2c4fa6dd36c480d",
+  "size": [
+   910,
+   194
+  ],
+  "holds px of P3": true
+ }
+}
