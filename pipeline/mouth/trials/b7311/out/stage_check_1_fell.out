@@ -1,0 +1,16 @@
+bash -n of this chain as pushed (sha256 eb6c7363221c1288): exit 0
+node:internal/modules/cjs/loader:1210
+  throw err;
+  ^
+
+Error: Cannot find module '/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7311/fdraw_b7311.mjs'
+    at Module._resolveFilename (node:internal/modules/cjs/loader:1207:15)
+    at node:internal/main/check_syntax:33:20 {
+  code: 'MODULE_NOT_FOUND',
+  requireStack: []
+}
+
+Node.js v20.20.2
+sha256sum: /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7311/fdraw_b7311.mjs: No such file or directory
+pipeline/mouth/trials/b7311/chain_b7311.sh: line 23: /home/user/workspace/VR-Poker/pipeline/mouth/trials/b7311/fdraw_b7311.mjs: No such file or directory
+node --check of the drawer as pushed (sha256 ,  lines): exit 1
