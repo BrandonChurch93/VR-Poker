@@ -1,0 +1,89 @@
+==== (a) the 9 meshes as the page held them before OFF (my print of b7552, key nine)
+   sal.built | head: casts False, culled by its box False, skinned False, shapes 70, triangles 11709
+   sal.built | eyeball_L: casts False, culled by its box True, skinned False, shapes 0, triangles 428
+   sal.built | eyeball_R: casts False, culled by its box True, skinned False, shapes 0, triangles 428
+   vince.built | head: casts False, culled by its box True, skinned False, shapes 68, triangles 12646
+   vince.built | eyeball_L: casts False, culled by its box True, skinned False, shapes 0, triangles 408
+   vince.built | eyeball_R: casts False, culled by its box True, skinned False, shapes 0, triangles 408
+   donnie.built | eyeball_L: casts False, culled by its box True, skinned False, shapes 0, triangles 216
+   donnie.built | eyeball_R: casts False, culled by its box True, skinned False, shapes 0, triangles 216
+   donnie.built | head: casts False, culled by its box True, skinned False, shapes 57, triangles 11840
+==== every mesh that casts after OFF: 19
+   donnie.built|donnie_body: culled by its box False, skinned True, triangles 8362, range [0, 20892], instances None, visible True
+   sal.built|cigar: culled by its box True, skinned False, triangles 520, range [0, 'all'], instances None, visible True
+   sal.built|cigar_3: culled by its box True, skinned False, triangles 224, range [0, 'all'], instances None, visible True
+   sal.built|sal_jacket: culled by its box False, skinned True, triangles 3071, range [0, 4245], instances None, visible True
+   table|every beer_bottle: culled by its box False, skinned False, triangles 364, range [0, 'all'], instances 0, visible False
+   table|every bill: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every camera: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every cigar: culled by its box False, skinned False, triangles 100, range [0, 'all'], instances 0, visible False
+   table|every firecracker: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every firecrackers: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every house_card: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 1, visible False
+   table|every peanut: culled by its box False, skinned False, triangles 100, range [0, 'all'], instances 0, visible False
+   table|every print: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every quarter: culled by its box False, skinned False, triangles 80, range [0, 'all'], instances 0, visible False
+   table|every quarters: culled by its box False, skinned False, triangles 80, range [0, 'all'], instances 0, visible False
+   the game>left_hand_rig|left_hand: culled by its box False, skinned True, triangles 14774, range [0, 30360], instances None, visible True
+   the game>right_hand_rig|right_hand: culled by its box False, skinned True, triangles 14300, range [0, 28932], instances None, visible True
+   the game>the game|table.caster: culled by its box False, skinned False, triangles 32930, range [98793, 0], instances None, visible True
+   vince.built|vince_body: culled by its box False, skinned True, triangles 6456, range [0, 14868], instances None, visible True
+==== every mesh that casts after ON: 28
+   donnie.built|donnie_body: culled by its box False, skinned True, triangles 8362, range [0, 20892], instances None, visible True
+   donnie.built|eyeball_L: culled by its box True, skinned False, triangles 216, range [0, 'all'], instances None, visible True
+   donnie.built|eyeball_R: culled by its box True, skinned False, triangles 216, range [0, 'all'], instances None, visible True
+   donnie.built|head: culled by its box True, skinned False, triangles 11840, range [0, 'all'], instances None, visible True
+   sal.built|cigar: culled by its box True, skinned False, triangles 520, range [0, 'all'], instances None, visible True
+   sal.built|cigar_3: culled by its box True, skinned False, triangles 224, range [0, 'all'], instances None, visible True
+   sal.built|eyeball_L: culled by its box True, skinned False, triangles 428, range [0, 'all'], instances None, visible True
+   sal.built|eyeball_R: culled by its box True, skinned False, triangles 428, range [0, 'all'], instances None, visible True
+   sal.built|head: culled by its box False, skinned False, triangles 11709, range [0, 'all'], instances None, visible True
+   sal.built|sal_jacket: culled by its box False, skinned True, triangles 3071, range [0, 4245], instances None, visible True
+   table|every beer_bottle: culled by its box False, skinned False, triangles 364, range [0, 'all'], instances 0, visible False
+   table|every bill: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every camera: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every cigar: culled by its box False, skinned False, triangles 100, range [0, 'all'], instances 0, visible False
+   table|every firecracker: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every firecrackers: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every house_card: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 1, visible False
+   table|every peanut: culled by its box False, skinned False, triangles 100, range [0, 'all'], instances 0, visible False
+   table|every print: culled by its box False, skinned False, triangles 12, range [0, 'all'], instances 0, visible False
+   table|every quarter: culled by its box False, skinned False, triangles 80, range [0, 'all'], instances 0, visible False
+   table|every quarters: culled by its box False, skinned False, triangles 80, range [0, 'all'], instances 0, visible False
+   the game>left_hand_rig|left_hand: culled by its box False, skinned True, triangles 14774, range [0, 30360], instances None, visible True
+   the game>right_hand_rig|right_hand: culled by its box False, skinned True, triangles 14300, range [0, 28932], instances None, visible True
+   the game>the game|table.caster: culled by its box False, skinned False, triangles 32930, range [98793, 0], instances None, visible True
+   vince.built|eyeball_L: culled by its box True, skinned False, triangles 408, range [0, 'all'], instances None, visible True
+   vince.built|eyeball_R: culled by its box True, skinned False, triangles 408, range [0, 'all'], instances None, visible True
+   vince.built|head: culled by its box True, skinned False, triangles 12646, range [0, 'all'], instances None, visible True
+   vince.built|vince_body: culled by its box False, skinned True, triangles 6456, range [0, 14868], instances None, visible True
+==== ON: the 9 by map: asked or not (a mesh not asked made no call of its hook in that map)
+   sal.built | head (culled by its box False): lamp: asked 1, drawn 1; man-top-sal: asked 1, drawn 1; man-top-vince: asked 1, drawn 0; man-top-donnie: asked 1, drawn 0
+   sal.built | eyeball_L (culled by its box True): lamp: not asked; man-top-sal: asked 1, drawn 1; man-top-vince: not asked; man-top-donnie: not asked
+   sal.built | eyeball_R (culled by its box True): lamp: not asked; man-top-sal: asked 1, drawn 1; man-top-vince: not asked; man-top-donnie: not asked
+   vince.built | head (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: asked 1, drawn 1; man-top-donnie: not asked
+   vince.built | eyeball_L (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: asked 1, drawn 1; man-top-donnie: not asked
+   vince.built | eyeball_R (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: asked 1, drawn 1; man-top-donnie: not asked
+   donnie.built | eyeball_L (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: not asked; man-top-donnie: asked 1, drawn 1
+   donnie.built | eyeball_R (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: not asked; man-top-donnie: asked 1, drawn 1
+   donnie.built | head (culled by its box True): lamp: not asked; man-top-sal: not asked; man-top-vince: not asked; man-top-donnie: asked 1, drawn 1
+==== (d) the px that differ between ON and HEADS ALONE
+   px that differ: 949; columns 375 to 1011, rows 675 to 888
+   of them, HEADS ALONE lighter than ON: 946; darker: 3; the same Lum: 0; mean Lum ON 113.15, HEADS ALONE 115.55, OFF 115.55
+   of them, HEADS ALONE holds OFF's bytes: 949; ON holds OFF's bytes: 0
+   over the whole still, ON against OFF: px that differ 20375; columns 375 to 1011, rows 431 to 888
+   over the whole still, HEADS ALONE against OFF: px that differ 19426; columns 425 to 617, rows 431 to 833
+   groups (px within 6 px of each other): 12
+      group 1: px 345; columns 742 to 792, rows 780 to 840; Lum ON 138.7, HEADS ALONE 140.0, OFF 140.0; greatest difference 6; mean colour at HEADS ALONE (202, 125, 101); HEADS ALONE as OFF at 345
+      group 2: px 206; columns 738 to 760, rows 760 to 793; Lum ON 121.1, HEADS ALONE 122.2, OFF 122.2; greatest difference 3; mean colour at HEADS ALONE (183, 108, 84); HEADS ALONE as OFF at 206
+      group 3: px 179; columns 1000 to 1011, rows 695 to 728; Lum ON 43.5, HEADS ALONE 48.2, OFF 48.2; greatest difference 13; mean colour at HEADS ALONE (79, 40, 41); HEADS ALONE as OFF at 179
+      group 4: px 146; columns 702 to 721, rows 744 to 784; Lum ON 162.0, HEADS ALONE 165.1, OFF 165.1; greatest difference 13; mean colour at HEADS ALONE (225, 151, 126); HEADS ALONE as OFF at 146
+      group 5: px 27; columns 646 to 651, rows 707 to 719; Lum ON 5.3, HEADS ALONE 5.7, OFF 5.7; greatest difference 1; mean colour at HEADS ALONE (10, 5, 2); HEADS ALONE as OFF at 27
+      group 6: px 27; columns 375 to 402, rows 827 to 842; Lum ON 20.1, HEADS ALONE 26.0, OFF 26.0; greatest difference 15; mean colour at HEADS ALONE (38, 24, 15); HEADS ALONE as OFF at 27
+      group 7: px 7; columns 674 to 691, rows 765 to 771; Lum ON 130.3, HEADS ALONE 146.4, OFF 146.4; greatest difference 20; mean colour at HEADS ALONE (207, 133, 106); HEADS ALONE as OFF at 7
+      group 8: px 5; columns 628 to 629, rows 875 to 877; Lum ON 172.2, HEADS ALONE 173.5, OFF 173.5; greatest difference 2; mean colour at HEADS ALONE (231, 160, 134); HEADS ALONE as OFF at 5
+      group 9: px 3; columns 697 to 699, rows 800 to 807; Lum ON 42.3, HEADS ALONE 50.5, OFF 50.5; greatest difference 16; mean colour at HEADS ALONE (71, 47, 25); HEADS ALONE as OFF at 3
+      group 10: px 2; columns 693 to 694, rows 786 to 789; Lum ON 105.5, HEADS ALONE 111.1, OFF 111.1; greatest difference 7; mean colour at HEADS ALONE (148, 105, 63); HEADS ALONE as OFF at 2
+      group 11: px 1; columns 412 to 412, rows 675 to 675; Lum ON 174.2, HEADS ALONE 178.1, OFF 178.1; greatest difference 4; mean colour at HEADS ALONE (206, 173, 147); HEADS ALONE as OFF at 1
+      group 12: px 1; columns 614 to 614, rows 888 to 888; Lum ON 166.1, HEADS ALONE 167.9, OFF 167.9; greatest difference 2; mean colour at HEADS ALONE (228, 154, 128); HEADS ALONE as OFF at 1
+   which mesh lies under a px: NOT READ by this reader; the stills hold colours, not names

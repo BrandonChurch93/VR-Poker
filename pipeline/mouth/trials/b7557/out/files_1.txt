@@ -1,0 +1,653 @@
+1:13:38 AM root 1934 MB
+==== A. three's own shadow pass: /dev/shm/c79/node_modules/three/src/renderers/webgl/WebGLShadowMap.js (600 lines; three "version":"0.185.0")
+86:	this.autoUpdate = true;
+87:	this.needsUpdate = false;
+95:		if ( scope.autoUpdate === false && scope.needsUpdate === false ) return;
+142:						object.material.forEach( mat => mat.needsUpdate = true );
+146:						object.material.needsUpdate = true;
+170:			if ( shadow.autoUpdate === false && shadow.needsUpdate === false ) continue;
+341:					shadow._frustum.setFromProjectionMatrix( _projScreenMatrix, camera.coordinateSystem, camera.reversedDepth );
+363:			shadow.needsUpdate = false;
+369:		scope.needsUpdate = false;
+384:			shadowMaterialVertical.needsUpdate = true;
+385:			shadowMaterialHorizontal.needsUpdate = true;
+507:	function renderObject( object, camera, shadowCamera, light, type ) {
+511:		const visible = object.layers.test( camera.layers );
+515:			if ( ( object.castShadow || ( object.receiveShadow && type === VSMShadowMap ) ) && ( ! object.frustumCulled || _frustum.intersectsObject( object ) ) ) {
+535:							object.onBeforeShadow( renderer, object, camera, shadowCamera, geometry, depthMaterial, group );
+549:					object.onBeforeShadow( renderer, object, camera, shadowCamera, geometry, depthMaterial, null );
+==== B. src on the pair: lines that hold frustumCulled: 31; in src/faces, src/scenes/sal, vince, donnie, men, src/join*, src/world:
+src/scenes/donnie/built/load.ts:75:    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+src/scenes/sal/built/load.ts:58:    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+src/scenes/sal/built/man.ts:428:      mesh.frustumCulled = false;
+src/scenes/vince/built/load.ts:67:    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+src/world/smoke.ts:215:  sheets.frustumCulled = false;
+src/world/smoke.ts:248:  threads.frustumCulled = false;
+-- lines in src/faces that hold SkinnedMesh, bind( or skeleton: 2
+src/faces/strand-tile.ts:61:  const prevKey = mat.customProgramCacheKey ? mat.customProgramCacheKey.bind(mat) : () => "";
+src/faces/viewer.page.ts:49:  const render = page.render.bind(page);
+-- lines in src that set a layer on a mesh or a light: 2
+src/capture/gamescene.ts:148:          shapes.push({ object: o, key: `${part}\n${mark}`, part, mark, mask: o.layers.mask, material: drawn.material });
+src/capture/gamescene.ts:157:        for (const s of shapes) s.object.layers.mask = key === null || s.key === key ? s.mask : 0;
+-- src/scenes/vince/built/load.ts lines 46 to 68 (the file: 70 lines)
+46:   }
+47:   const man = joinVince({ config: o.config, body: gltf.scene, animations: gltf.animations, tier: o.tier, head, lines, stepped: o.stepped });
+48:   man.root.userData.set = headSetOf(o.tier);
+49:   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+50:   man.root.traverse((x) => {
+51:     const mesh = x as THREE.Mesh;
+52:     if (!mesh.isMesh) return;
+53:     // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+54:     // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+55:     // rough glass says so too (puppet/props.ts).
+56:     mesh.castShadow = mesh.userData.castShadow !== false;
+57:     // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+58:     // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+59:     const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+60:     if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+61:       const geometry = mesh.geometry;
+62:       geometry.setDrawRange(0, set.start);
+63:       mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+64:       mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+65:     }
+66:     mesh.receiveShadow = true;
+67:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+68:   });
+-- src/scenes/sal/built/load.ts lines 56 to 60 (the file: 61 lines)
+56:     }
+57:     mesh.receiveShadow = true;
+58:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+59:   });
+60:   return man;
+-- the lamp's map's own bounds: src/world/lights.ts lines that set the lamp's shadow camera, angle or reach: 
+11:  liveLampCone,
+905:  const cone = liveLampCone(g.lamp);
+910:  lamp.shadow.bias = g.lamp.shadowBias;
+911:  lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+912:  lamp.shadow.focus = cone.shadowFocus;
+913:  lamp.shadow.radius = g.lamp.shadowRadius;
+914:  lamp.shadow.camera.near = 0.05;
+915:  lamp.shadow.camera.far = g.lamp.reachM;
+==== C. the five tests
+-- tests/table.wholehand.browser.test.ts lines 1 to 60 (the file: 113 lines)
+1: // The whole hand is the bar (the lead's ruling B1045 (4), Dec 5, 2026): on the rough tier, from the seat, every
+2: // 10th frame of hand.whole is 100 draws or fewer and 200,000 triangles or fewer (config/showcase.json,
+3: // budgets.rough). Not frame 33 of hand.before-draw alone: tests/table.far.browser.test.ts holds that one.
+4: // Written by the table's packer; it counts the whole frame, every builder's shapes in it.
+5: //
+6: // The counts are the renderer's own for one drawing (vrPoker.stats().calls and .triangles), less the drawing with
+7: // no shape of the game shown (MEASURED 1 draw and 2 triangles: the frame's own), as
+8: // pipeline/look/bench/table_pack/ledger_scan.mjs and far_count.mjs take them. The picture is small because the
+9: // count does not depend on its size.
+10: //
+11: // One page for the file, opened by the first part. MEASURED on the workspace machine, Dec 5, 2026: the page's first
+12: // drawing 21.6 s with two other drawings running beside it, each drawing after it 1.3 to 2.1 s wherever in the
+13: // take it is (a far jump costs no more than the next frame: stepping the take with nothing drawn is 0.2 to 0.5 ms
+14: // a tick). With three other drawings beside it the first 49 frames with the page's opening took 171 s and 49
+15: // frames after it 75 to 94 s. So the 343 frames are taken in 7 parts, each under the 180 s the lead gave this
+16: // builder's browser file (B978): the first, which opens the page, reads 19 frames; the other six read 54 each.
+17: // MEASURED in this form with nothing else drawing on the machine, 4:11 PM MT: 7 of 7 in 163.9 s; the first part
+18: // 34.8 s, the other six 21.1 to 21.9 s each.
+19: // MEASURED on the join 4cbb5116 with this branch in it (the heads out of the lamp's pass, B1067 (2)): most draws
+20: // 99 (frames 260 and 910), most triangles 182,911 (the same two frames); no frame over.
+21: //
+22: // Opens the page (headless Chromium): the file belongs in the `browser` list of vite.config.ts.
+23: import { afterAll, describe, expect, it } from "vitest";
+24: import { config } from "../src/core/config";
+25: // @ts-expect-error plain JavaScript helper command
+26: import { openPage } from "../tools/lib/page.mjs";
+27: 
+28: const TAKE = "hand.whole";
+29: const STEP = 10;
+30: const PARTS = 7;
+31: /** The frames the first part reads: it opens the page too. */
+32: const FIRST = 19;
+33: const BUDGET = config.budgets.rough;
+34: 
+35: interface Opened {
+36:   page: { evaluate: (f: unknown, a?: unknown) => Promise<unknown> };
+37:   close: () => Promise<void>;
+38:   frames: number;
+39:   empty: [number, number];
+40: }
+41: /** One row a frame drawn: the frame, its draws, its triangles (the empty frame's taken off). */
+42: type Row = [number, number, number];
+43: 
+44: let opened: Promise<Opened> | null = null;
+45: const thePage = (): Promise<Opened> =>
+46:   (opened ??= (async () => {
+47:     const { page, close } = await openPage({ width: 160, height: 90, tier: "rough", seed: config.seed, query: { preset: TAKE } });
+48:     const first = (await page.evaluate(
+49:       async ({ seed, take }: { seed: number; take: string }) => {
+50:         /* eslint-disable @typescript-eslint/no-explicit-any */
+51:         const game = (window as any).vrPoker;
+52:         const made = await game.makeTake({ preset: take, seed });
+53:         await game.loadTake(made.text);
+54:         game.still("room.v1", 0);
+55:         let scene = (window as any).vrPokerWorld.lights.group;
+56:         while (scene.parent) scene = scene.parent;
+57:         const all = scene.getObjectByName("the game");
+58:         // The frame's own count: the same drawing with the game not shown.
+59:         all.visible = false;
+60:         game.still("room.v1", 0);
+-- tests/table.wholehand.browser.test.ts lines 61 to 114 (the file: 113 lines)
+61:         const none = game.stats();
+62:         all.visible = true;
+63:         (window as any).__wholeHandEmpty = [none.calls, none.triangles];
+64:         return { frames: game.info().take.frames as number, empty: [none.calls, none.triangles] };
+65:         /* eslint-enable @typescript-eslint/no-explicit-any */
+66:       },
+67:       { seed: config.seed, take: TAKE },
+68:     )) as { frames: number; empty: [number, number] };
+69:     return { page, close, ...first };
+70:   })());
+71: 
+72: const drawn = async (page: Opened["page"], frames: number[]): Promise<Row[]> =>
+73:   (await page.evaluate((list: number[]) => {
+74:     /* eslint-disable @typescript-eslint/no-explicit-any */
+75:     const game = (window as any).vrPoker;
+76:     const none = (window as any).__wholeHandEmpty as [number, number];
+77:     return list.map((f) => {
+78:       game.still("room.v1", f);
+79:       const s = game.stats();
+80:       return [f, s.calls - none[0], s.triangles - none[1]];
+81:     });
+82:     /* eslint-enable @typescript-eslint/no-explicit-any */
+83:   }, frames)) as Row[];
+84: 
+85: describe(`the rough frame over the whole hand (B1045 (4)): every ${STEP}th frame of ${TAKE}, ${BUDGET.drawCalls} draws or fewer and ${BUDGET.triangles} triangles or fewer`, () => {
+86:   afterAll(async () => {
+87:     if (opened) await (await opened).close();
+88:   });
+89: 
+90:   for (let part = 0; part < PARTS; part++) {
+91:     it(`part ${part + 1} of ${PARTS}`, async () => {
+92:       const p = await thePage();
+93:       const all: number[] = [];
+94:       for (let f = 0; f < p.frames; f += STEP) all.push(f);
+95:       const size = Math.ceil((all.length - FIRST) / (PARTS - 1));
+96:       const mine = part === 0 ? all.slice(0, FIRST) : all.slice(FIRST + (part - 1) * size, FIRST + part * size);
+97:       const rows = await drawn(p.page, mine);
+98:       const most = (i: 1 | 2) => rows.reduce((m, row) => (row[i] > m[i] ? row : m), rows[0]!);
+99:       const overDraws = rows.filter((row) => row[1] > BUDGET.drawCalls);
+100:       const overTriangles = rows.filter((row) => row[2] > BUDGET.triangles);
+101:       console.log(
+102:         `MEASURED rough, ${TAKE} (${p.frames} frames), frames ${mine[0]} to ${mine[mine.length - 1]} by ${STEP} (${rows.length} drawn), the empty frame ${p.empty[0]} draws and ${p.empty[1]} triangles taken off: ` +
+103:           `most draws ${most(1)[1]} at frame ${most(1)[0]}, most triangles ${most(2)[2]} at frame ${most(2)[0]}; ` +
+104:           `over ${BUDGET.drawCalls} draws at ${overDraws.map((row) => `${row[0]} (${row[1]})`).join(", ") || "no frame"}; ` +
+105:           `over ${BUDGET.triangles} triangles at ${overTriangles.map((row) => `${row[0]} (${row[2]})`).join(", ") || "no frame"}`,
+106:       );
+107:       expect(rows.length).toBe(mine.length);
+108:       expect(mine.length).toBeGreaterThan(0);
+109:       expect(overDraws.map((row) => `frame ${row[0]}: ${row[1]} draws`), `frames over ${BUDGET.drawCalls} draws`).toEqual([]);
+110:       expect(overTriangles.map((row) => `frame ${row[0]}: ${row[2]} triangles`), `frames over ${BUDGET.triangles} triangles`).toEqual([]);
+111:     }, 180000);
+112:   }
+113: });
+-- tests/shop.flaredraws.browser.test.ts lines 1 to 40 (the file: 97 lines)
+1: // THE STRUCK FLARE'S DRAWS ON THE ROUGH TIER, COUNTED BY THE RENDERER (the lead's B4000 (2a), Dec 8, 2026).
+2: //
+3: // The rough frame has a cap of 100 draws and the shop a share of 10 of them (config/showcase.json, budgets.rough:
+4: // drawCalls, shares.shop.draws). The road flare is a bought thing that burns for 20 seconds and smokes after;
+5: // each of its sparks, puffs and sheets of haze was a shape and a draw of its own. This file opens the page in the
+6: // real browser on the rough tier, has the flare struck (the take gag.use.flare.strike: struck at tick 350, it
+7: // burns to tick 1550), and at ticks 380, 670, 950, 1550 and 1800 draws the frame from the seat (room.v1) and
+8: // reads the renderer's own count of draws.
+9: //
+10: // HOW IT COUNTS, as the shop's print of Dec 8, 2026 counted (Mail 82):
+11: //   the frame's draws  = the renderer's count of the frame, less the frame's own (the count of the same frame
+12: //                        drawn with no shape of the game seen: what the page draws to put the picture up);
+13: //   the shop's draws   = the renderer's count of the frame, less its count of the same frame drawn with every
+14: //                        shape under a group whose name starts "shop." not seen.
+15: // Both passes are in the renderer's count: the main pass and the lamp's shadow pass.
+16: //
+17: // In the workspace's headless browser (a desktop browser drawing in software, NOT a headset), at 320 by 180: the
+18: // renderer's draws of a frame do not move with its size (tests/join.drawlines says so with its numbers).
+19: // No bar is made here: 100 and 10 are read from config/showcase.json.
+20: import { afterAll, beforeAll, describe, expect, it } from "vitest";
+21: // @ts-expect-error plain JavaScript helpers shared with the tools
+22: import { openPage } from "../tools/lib/page.mjs";
+23: import { config } from "../src/core/config";
+24: 
+25: const TAKE = "gag.use.flare.strike";
+26: /** The ticks the lead named (B4000, 2a). A still is asked for by its frame: two ticks a frame. */
+27: const TICKS = [380, 670, 950, 1550, 1800] as const;
+28: const FRAME_CAP = config.budgets.rough.drawCalls;
+29: const SHOP_SHARE = config.budgets.rough.shares.shop.draws;
+30: 
+31: interface Counted { tick: number; renderer: number; framesOwn: number; withoutShop: number; frame: number; shop: number; shopShapes: number; flare: number }
+32: 
+33: describe("the struck flare on the rough tier: the shop's draws and the frame's, by the renderer's count (B4000 (2a))", () => {
+34:   let counted: Counted[] = [];
+35:   let closePage: (() => Promise<void>) | undefined;
+36:   beforeAll(async () => {
+37:     const { page, close } = await openPage({ width: 320, height: 180, tier: "rough", seed: config.seed, query: { preset: TAKE } });
+38:     closePage = close;
+39:     counted = (await page.evaluate(
+40:       async ({ seed, take, ticks, ticksAFrame }: { seed: number; take: string; ticks: number[]; ticksAFrame: number }) => {
+-- tests/shop.flaredraws.browser.test.ts lines 41 to 98 (the file: 97 lines)
+41:         /* eslint-disable @typescript-eslint/no-explicit-any */
+42:         const w = window as any;
+43:         const v = w.vrPoker;
+44:         const made = await v.makeTake({ preset: take, seed });
+45:         await v.loadTake(made.text);
+46:         const VIEW = "room.v1";
+47:         v.still(VIEW, ticks[0] / ticksAFrame);
+48:         let scene = w.vrPokerWorld.lights.group;
+49:         while (scene.parent) scene = scene.parent;
+50:         const game = scene.getObjectByName("the game");
+51:         const out: any[] = [];
+52:         for (const tick of ticks) {
+53:           const frame = tick / ticksAFrame;
+54:           v.still(VIEW, frame);
+55:           const all: { o: any; mask: number; shop: boolean; flare: boolean }[] = [];
+56:           const walk = (o: any, path: string[], seen: boolean): void => {
+57:             const here = seen && o.visible;
+58:             const p = [...path, String(o.name ?? "")];
+59:             if (here && (o.isMesh || o.isPoints || o.isLine || o.isSprite)) all.push({ o, mask: o.layers.mask, shop: p.some((x) => x.startsWith("shop.")), flare: p.some((x) => x.startsWith("shop.flare")) });
+60:             for (const c of o.children) walk(c, p, here);
+61:           };
+62:           for (const c of game.children) walk(c, [], game.visible);
+63:           const draws = (keep: (s: { shop: boolean }) => boolean): number => {
+64:             for (const s of all) s.o.layers.mask = keep(s) ? s.mask : 0;
+65:             v.still(VIEW, frame);
+66:             return v.stats().calls as number;
+67:           };
+68:           const renderer = draws(() => true);
+69:           const withoutShop = draws((s) => !s.shop);
+70:           const framesOwn = draws(() => false);
+71:           draws(() => true);
+72:           out.push({ tick, renderer, framesOwn, withoutShop, frame: renderer - framesOwn, shop: renderer - withoutShop, shopShapes: all.filter((s) => s.shop).length, flare: all.filter((s) => s.flare).length });
+73:         }
+74:         return out;
+75:         /* eslint-enable @typescript-eslint/no-explicit-any */
+76:       },
+77:       { seed: config.seed, take: TAKE, ticks: [...TICKS], ticksAFrame: config.clock.tickHz / config.clock.captureFps },
+78:     )) as Counted[];
+79:     for (const c of counted) console.log(`MEASURED rough 320x180, ${TAKE}, tick ${c.tick}: the renderer counts ${c.renderer} draws (the frame's own ${c.framesOwn}, without the shop's shapes ${c.withoutShop}); the frame ${c.frame} agains
+80:   }, 240_000);
+81:   afterAll(async () => { await closePage?.(); });
+82: 
+83:   it("the five ticks were counted, and the flare is drawn at each", () => {
+84:     expect(counted.map((c) => c.tick)).toEqual([...TICKS]);
+85:     for (const c of counted) expect(c.flare, `tick ${c.tick}: no shape of the flare is seen`).toBeGreaterThan(0);
+86:   });
+87:   for (const tick of TICKS) {
+88:     it(`tick ${tick}: the shop draws no more than its share of ${SHOP_SHARE}`, () => {
+89:       const c = counted.find((x) => x.tick === tick) as Counted;
+90:       expect(c.shop, `tick ${tick}: the shop's draws`).toBeLessThanOrEqual(SHOP_SHARE);
+91:     });
+92:     it(`tick ${tick}: the frame draws no more than its cap of ${FRAME_CAP}`, () => {
+93:       const c = counted.find((x) => x.tick === tick) as Counted;
+94:       expect(c.frame, `tick ${tick}: the frame's draws`).toBeLessThanOrEqual(FRAME_CAP);
+95:     });
+96:   }
+97: });
+-- tests/room.audio-and-perf.test.ts lines 486 to 516 (the file: 593 lines)
+486:     const afterResetEv = copied.sound.events.length;
+487:     copied.game.happenings = [];
+488:     copied.tick = baseTick + 4;
+489:     stepRoom(copied, makeInputs([PRESS.chain], baseTick + 4), baseTick + 4, ctx, "all");
+490:     expect(copied.room.lamp.on).toBe(!copiedOnBefore);
+491:     expect(copied.sound.events.slice(afterResetEv).some((e) => e.id === SOUND.lampChain)).toBe(true);
+492:   });
+493: 
+494:   it("allocates zero new Geometry/Material/Texture resources and keeps mesh count constant across 1,000 ticks on rough, film, and blockout", async () => {
+495:     const TICKS = 1000;
+496:     const CHECKPOINTS = new Set([0, 250, 500, 750, TICKS - 1]);
+497: 
+498:     for (const tier of TIERS) {
+499:       const stage = makeStage(tier);
+500:       const ctx = makeCtx(config.seed);
+501:       const shapes = await shapesOf(tier);
+502:       const light = { record: recordOf(tier), map: new THREE.Texture() };
+503:       const drawing = buildRoomShapes(stage, ctx, shapes, light);
+504:       const world = emptyWorld(config, config.seed);
+505:       initRoom(world, ctx);
+506: 
+507:       // Draw initial frame and capture baseline GPU resource UUIDs, draw-call count, and Three.js monotonic ID counters
+508:       drawing.draw(world, makeFrame(tier, 0, 0));
+509:       const baseline = snapshotSceneResources([stage.root, stage.scene]);
+510:       expect(baseline.geometries.size, `${tier}: baseline geometries > 0`).toBeGreaterThan(0);
+511:       expect(baseline.materials.size, `${tier}: baseline materials > 0`).toBeGreaterThan(0);
+512:       expect(baseline.drawCalls, `${tier}: baseline drawCalls > 0`).toBeGreaterThan(0);
+513:       // Bounded draw-call ceiling for room unit
+514:       expect(baseline.drawCalls, `${tier}: drawCalls bounded`).toBeLessThanOrEqual(tier === "rough" ? 120 : 180);
+515: 
+516:       const geoBefore = new THREE.BufferGeometry();
+-- tests/room.audio-and-perf.test.ts lines 560 to 578 (the file: 593 lines)
+560:       texAfter.dispose();
+561: 
+562:       drawing.dispose();
+563:     }
+564: 
+565:     // Also verify blockout buildRoom() over 1,000 ticks
+566:     const blockStage = makeStage("rough");
+567:     const blockCtx = makeCtx(config.seed);
+568:     const blockDrawing = buildRoom(blockStage, blockCtx);
+569:     const blockWorld = emptyWorld(config, config.seed);
+570:     initRoom(blockWorld, blockCtx);
+571: 
+572:     blockDrawing.draw(blockWorld, makeFrame("rough", 0, 0));
+573:     const blockBase = snapshotSceneResources([blockStage.root, blockStage.scene]);
+574:     expect(blockBase.drawCalls).toBeGreaterThan(0);
+575:     expect(blockBase.drawCalls).toBeLessThanOrEqual(120);
+576: 
+577:     for (let t = 0; t < TICKS; t++) {
+578:       blockWorld.tick = t;
+-- tests/room.audio-and-perf.test.ts: how it counts
+180:  drawCalls: number;
+183:const snapshotSceneResources = (roots: readonly THREE.Object3D[]): ResourceSnapshot => {
+187:  let drawCalls = 0;
+209:        if (renderable.visible) drawCalls += 1;
+222:  return { geometries, materials, textures, drawCalls };
+512:      expect(baseline.drawCalls, `${tier}: baseline drawCalls > 0`).toBeGreaterThan(0);
+514:      expect(baseline.drawCalls, `${tier}: drawCalls bounded`).toBeLessThanOrEqual(tier === "rough" ? 120 : 180);
+545:          expect(snap.drawCalls, `${tier} tick ${t}: constant drawCalls`).toBe(baseline.drawCalls);
+574:    expect(blockBase.drawCalls).toBeGreaterThan(0);
+575:    expect(blockBase.drawCalls).toBeLessThanOrEqual(120);
+587:        expect(snap.drawCalls, `blockout tick ${t}: constant drawCalls`).toBe(blockBase.drawCalls);
+-- tests/table.pack.top-maps.test.ts lines 1 to 40 (the file: 170 lines)
+1: // What each man's top light's shadow map holds (the lead's B2425 (2), Dec 7, 2026). On the film tier the three
+2: // men's top lights cast, each into a 512 px map of its own (B588). Before this row every caster that is not culled
+3: // was drawn into all three: on film frame 1500 each top map took 62 to 68 draws and 490,417 to 540,342 triangles a
+4: // pass, of which 49 to 53 draws and 390,514 to 464,063 triangles were not its own man's, and left out together
+5: // they moved 0 px (MEASURED with caster_maps.mjs, kept on agent/table-pack in pipeline/look/bench/table_pack/).
+6: // What moved a px for a man in his own map on the 13 frames read (hand.whole 256, 802, 840, 902, 1196, 1884, 2612,
+7: // 3040, 3174, 3310; shop.whiskey_bottle 60, 116, 128) was his own head and body, and the things on the table
+8: // (Donnie's sip, frame 1884, 1,266 px; frame 2612, 752 px; frame 3040, 776 px for Donnie and 37 px for Vince).
+9: // So: a top light's map holds its own man's head and body and the things on the table, and nothing else. The lamp's
+10: // map holds what it held. Nothing is hooked on the rough tier, where no top light casts, so a headset's draw is as it
+11: // was.
+12: //
+13: // Checked here without a browser, on a stand-in of the game's scene that carries the game's own names
+14: // (`sal.built`, `vince.built`, `donnie.built`; `table` and its `every <kind>` shapes), with the shadow pass's own
+15: // steps for one shape: its onBeforeShadow, three's rule for whether the range is drawn, its onAfterShadow.
+16: import * as THREE from "three";
+17: import { describe, expect, it } from "vitest";
+18: import type { FrameInfo } from "../src/core/world";
+19: import { buildLights, SEAT_NAMES, type LightsNow, type WorldLights } from "../src/world";
+20: 
+21: const frame = (tier: "rough" | "film"): FrameInfo => ({ tick: 0, shutter: 0, next: null, frame: -1, seed: 1987, tier, diagnostic: "none", captions: false });
+22: const now = (lamp: number): LightsNow => ({ lamp, neon: 1, bulb: [0, 1.61, 0], pivot: [0, 2.4, 0] });
+23: 
+24: const shape = (name: string, under: THREE.Object3D, casts = true): THREE.Mesh => {
+25:   const m = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.1, 0.1), new THREE.MeshBasicMaterial());
+26:   m.name = name;
+27:   m.castShadow = casts;
+28:   under.add(m);
+29:   return m;
+30: };
+31: const under = (name: string, parent: THREE.Object3D): THREE.Group => {
+32:   const g = new THREE.Group();
+33:   g.name = name;
+34:   parent.add(g);
+35:   return g;
+36: };
+37: 
+38: /** The game's scene as far as its names go: three men, the hands, the table, the things on it, the room. */
+39: const standIn = () => {
+40:   const scene = new THREE.Scene();
+-- tests/table.pack.top-maps.test.ts lines 41 to 110 (the file: 170 lines)
+41:   const game = under("the game", scene);
+42:   const own: Record<string, THREE.Mesh[]> = {};
+43:   for (const seat of SEAT_NAMES) {
+44:     const man = under(`${seat}.built`, under(`scene.${seat}`, game));
+45:     const body = shape(`${seat}_jacket`, under("rig", man));
+46:     const head = shape(`${seat}_head`, under(`${seat}_head_mount`, under("rig", man)));
+47:     own[seat] = [body, head];
+48:   }
+49:   const hands = [shape("left_hand_clay", under("hands.built.left", game)), shape("right_hand_clay", under("hands.built.right", game))];
+50:   const table = under("table", game);
+51:   const tableShapes = [shape("tablefelt", under("Scene", table)), shape("tablerail", under("Scene", table))];
+52:   const things = [shape("every glass", table), shape("every card", table), shape("every chip", table)];
+53:   const farCaster = shape("table.caster", game);
+54:   const room = shape("wall", under("room", scene), false);
+55:   const lights = buildLights(scene, [1.2, 2.0, -1.9]);
+56:   return { scene, game, own, hands, table, tableShapes, things, farCaster, room, lights };
+57: };
+58: 
+59: const eye = new THREE.PerspectiveCamera();
+60: const depth = new THREE.MeshDepthMaterial();
+61: // three's types name the hooks' second argument a scene; the shadow pass hands the shape itself.
+62: const asGiven = (m: THREE.Mesh) => [null as unknown as THREE.WebGLRenderer, m as unknown as THREE.Scene, eye, m.geometry, depth, null as unknown as THREE.Group] as const;
+63: const before = (m: THREE.Mesh, light: THREE.SpotLight): void => { const [r, o, c, g, d, n] = asGiven(m); m.onBeforeShadow(r, o, c, light.shadow.camera, g, d, n); };
+64: const after = (m: THREE.Mesh, light: THREE.SpotLight): void => { const [r, o, c, g, d, n] = asGiven(m); m.onAfterShadow(r, o, c, light.shadow.camera, g, d, n); };
+65: const range = (m: THREE.Mesh): [number, number] => [m.geometry.drawRange.start, m.geometry.drawRange.count];
+66: 
+67: /** three's own rule for one draw (WebGLRenderer.renderBufferDirect): the range, cut to the index, drawn unless it is under 0 or without end. */
+68: const drawn = (g: THREE.BufferGeometry): boolean => {
+69:   const end = g.index ? g.index.count : g.attributes.position.count;
+70:   const count = Math.min(g.drawRange.start + g.drawRange.count, end) - Math.max(g.drawRange.start, 0);
+71:   return !(count < 0 || count === Infinity);
+72: };
+73: 
+74: /** The shapes one light's shadow pass draws, as three walks them: every seen caster, its hook before, the draw, its hook after. */
+75: const drawsInto = (scene: THREE.Object3D, light: THREE.SpotLight): string[] => {
+76:   const names: string[] = [];
+77:   scene.traverse((o) => {
+78:     const m = o as THREE.Mesh;
+79:     if (!m.isMesh || !m.castShadow || !m.visible) return;
+80:     const was = range(m);
+81:     before(m, light);
+82:     if (drawn(m.geometry)) names.push(m.name);
+83:     after(m, light);
+84:     expect(range(m), `${m.name}: its range after ${light.name}'s pass is its range before`).toEqual(was);
+85:   });
+86:   return names.sort();
+87: };
+88: const names = (list: THREE.Mesh[]): string[] => list.map((m) => m.name).sort();
+89: const film = (lights: WorldLights, lamp = 1): void => lights.set(now(lamp), frame("film"));
+90: 
+91: describe("what each man's top light's shadow map holds (B2425 (2))", () => {
+92:   it("film: each top map holds its own man's head and body and the things on the table, 5 draws here and not 14", () => {
+93:     const s = standIn();
+94:     film(s.lights);
+95:     const all = [...SEAT_NAMES.flatMap((seat) => s.own[seat]), ...s.hands, ...s.tableShapes, ...s.things, s.farCaster];
+96:     expect(all.length).toBe(14);
+97:     for (const seat of SEAT_NAMES) {
+98:       expect(s.lights.men[seat].top.castShadow, `${seat}'s top light casts on film`).toBe(true);
+99:       const into = drawsInto(s.scene, s.lights.men[seat].top);
+100:       expect(into, `${seat}'s top map`).toEqual(names([...s.own[seat], ...s.things]));
+101:       expect(into.length, `${seat}'s top map, draws`).toBe(5);
+102:     }
+103:   });
+104: 
+105:   it("film: the lamp's map holds every caster, as it did", () => {
+106:     const s = standIn();
+107:     film(s.lights);
+108:     expect(drawsInto(s.scene, s.lights.lamp).length).toBe(14);
+109:     expect(drawsInto(s.scene, s.lights.lamp)).not.toContain("wall");
+110:   });
+-- tests/table.pack.top-maps.test.ts lines 111 to 155 (the file: 170 lines)
+111: 
+112:   it("a shape's own shadow hooks still run: its own range is what its own man's top map and the lamp's map draw, and its own hook has the last word after", () => {
+113:     const s = standIn();
+114:     // As the men's shadow sets and the far table's caster do it: a range of its own for the shadow pass, another after.
+115:     const body = s.own.sal[0];
+116:     const calls: string[] = [];
+117:     body.onBeforeShadow = () => { calls.push("before"); body.geometry.setDrawRange(6, 12); };
+118:     body.onAfterShadow = () => { calls.push("after"); body.geometry.setDrawRange(0, 6); };
+119:     body.geometry.setDrawRange(0, 6);
+120:     film(s.lights);
+121:     const seen: Record<string, [number, number] | null> = {};
+122:     for (const light of [s.lights.lamp, s.lights.men.sal.top, s.lights.men.vince.top, s.lights.men.donnie.top]) {
+123:       before(body, light);
+124:       seen[light.name] = drawn(body.geometry) ? range(body) : null;
+125:       after(body, light);
+126:       expect(range(body), `after ${light.name}'s pass`).toEqual([0, 6]);
+127:     }
+128:     expect(seen).toEqual({
+129:       "world.light.lamp": [6, 12],
+130:       "world.light.man-top-sal": [6, 12],
+131:       "world.light.man-top-vince": null,
+132:       "world.light.man-top-donnie": null,
+133:     });
+134:     expect(calls).toEqual(["before", "after", "before", "after", "before", "after", "before", "after"]);
+135:   });
+136: 
+137:   it("a shape that comes later, and a shape whose hook is set anew later, are held from the next set() on", () => {
+138:     const s = standIn();
+139:     film(s.lights);
+140:     const late = shape("left_sleeve", s.game);
+141:     const hand = s.hands[0];
+142:     hand.onBeforeShadow = () => hand.geometry.setDrawRange(0, 6);
+143:     hand.onAfterShadow = () => hand.geometry.setDrawRange(0, Infinity);
+144:     film(s.lights);
+145:     for (const seat of SEAT_NAMES) {
+146:       const into = drawsInto(s.scene, s.lights.men[seat].top);
+147:       expect(into, `${seat}'s top map`).not.toContain(late.name);
+148:       expect(into, `${seat}'s top map`).not.toContain(hand.name);
+149:       expect(into.length, `${seat}'s top map, draws`).toBe(5);
+150:     }
+151:     expect(drawsInto(s.scene, s.lights.lamp).length).toBe(15);
+152:   });
+153: 
+154:   it("rough: no top light casts and no shape is given a hook, so a headset's draw is as it was", () => {
+155:     const s = standIn();
+-- tests/table.far.test.ts lines 60 to 128 (the file: 205 lines)
+60:   // The stage's root: the table's group and, beside it, the caster.
+61:   return { root, world, draw, dispose: drawer.disposeTable };
+62: };
+63: 
+64: const shown = (o: THREE.Object3D): boolean => {
+65:   for (let x: THREE.Object3D | null = o; x; x = x.parent) if (!x.visible) return false;
+66:   return true;
+67: };
+68: /** The shapes the lamp's pass would draw, by name, once for each material of a shape. */
+69: const lampDraws = (root: THREE.Object3D): string[] => {
+70:   const out: string[] = [];
+71:   root.traverse((o) => {
+72:     const m = o as THREE.Mesh;
+73:     if (!m.isMesh || !m.castShadow || !shown(m)) return;
+74:     const n = Array.isArray(m.material) ? Math.max(1, m.geometry.groups.length || m.material.length) : 1;
+75:     for (let i = 0; i < n; i++) out.push(m.name);
+76:   });
+77:   return out.sort();
+78: };
+79: /** The triangles the caster holds on this frame: its draw range inside the lamp's pass. */
+80: const casterTriangles = (root: THREE.Object3D): number => {
+81:   const c = root.getObjectByName("table.caster") as THREE.Mesh;
+82:   (c.onBeforeShadow as unknown as () => void)();
+83:   const n = c.geometry.drawRange.count / 3;
+84:   (c.onAfterShadow as unknown as () => void)();
+85:   return n;
+86: };
+87: const thingOf = (world: World, kind: string) => world.things.list.find((t) => t && typeof t === "object" && t.kind === kind)!;
+88: 
+89: let dispose: (() => void) | null = null;
+90: afterEach(() => {
+91:   dispose?.();
+92:   dispose = null;
+93:   vi.restoreAllMocks();
+94:   vi.unstubAllGlobals();
+95: });
+96: 
+97: describe("the table's lamp's pass on the rough tier (B886, B967)", () => {
+98:   it("as it stands: 6 draws or fewer, one of them the caster, and the six kinds of B967 and B1045 cast nothing at rest", async () => {
+99:     const t = await built("rough");
+100:     dispose = t.dispose;
+101:     const draws = lampDraws(t.root);
+102:     console.log(`MEASURED rough, picture T at rest, no page: the lamp's pass of the table ${draws.length} draws: ${draws.join(", ")}; the caster ${casterTriangles(t.root)} triangles`);
+103:     expect(draws.length).toBeLessThanOrEqual(6);
+104:     expect(draws).toContain("table.caster");
+105:     for (const kind of REST_KINDS) expect(draws, `every ${kind} at rest`).not.toContain(`every ${kind}`);
+106:     // The keys and the lighter keep their shadow (B967, 2b). Since B1295 (2), step (b), it is drawn by the caster
+107:     // while they lie at rest (tests/table.restcast.test.ts); before, each was a draw of its own here.
+108:     for (const kind of ["keys", "lighter"]) {
+109:       const shape = t.root.getObjectByName(`every ${kind}`) as THREE.Mesh;
+110:       expect(shape.castShadow || shape.userData.castsThrough === "table.caster", `the ${kind} keep their shadow, their own or the caster's`).toBe(true);
+111:     }
+112:     const caster = t.root.getObjectByName("table.caster") as THREE.Mesh;
+113:     // Outside the lamp's pass the caster's draw range is past the end of its index: the main pass makes no draw of it.
+114:     expect(caster.geometry.drawRange.start).toBeGreaterThan((caster.geometry.index as THREE.BufferAttribute).count);
+115:     expect(caster.geometry.drawRange.count).toBe(0);
+116:     expect(casterTriangles(t.root)).toBeGreaterThan(5000);
+117:   });
+118: 
+119:   it("with both asked off (?tableOneCaster=0&tableRestNoShadow=none) it is more than 8: the count before the change", async () => {
+120:     const t = await built("rough", "?tableOneCaster=0&tableRestNoShadow=none");
+121:     dispose = t.dispose;
+122:     const draws = lampDraws(t.root);
+123:     console.log(`MEASURED rough, both asked off: the lamp's pass of the table ${draws.length} draws`);
+124:     expect(draws.length).toBeGreaterThan(8);
+125:     expect(t.root.getObjectByName("table.caster")).toBeUndefined();
+126:     for (const kind of REST_KINDS) expect(draws).toContain(`every ${kind}`);
+127:   });
+128: 
+-- tests/table.far.browser.test.ts lines 1 to 40 (the file: 256 lines)
+1: // The seated frame's draws on the rough tier (the lead's ruling B967 (5)(i), Dec 5, 2026): on hand.before-draw,
+2: // frame 33, the table draws 6 times or fewer into the lamp's shadow picture (8 before B1045 (1) took the peanut
+3: // bowls and the cigar box at rest out of it) and the whole frame is 100 draws or fewer. MEASURED on the join
+4: // 4a1e7ed3 before the change: 19 and 106 (the budget is 100).
+5: //
+6: // The counts are the renderer's own (vrPoker.stats().calls for one drawing), as
+7: // pipeline/look/bench/table_pack/far_count.mjs takes them: the frame is the drawing with every shape of the game
+8: // shown, less the drawing with none shown; the table's lamp's pass is the drawing with only the table's shapes,
+9: // less the same with none of them casting.
+10: //
+11: // Opens the page (headless Chromium): the file belongs in the `browser` list of vite.config.ts.
+12: import { describe, expect, it } from "vitest";
+13: import { config } from "../src/core/config";
+14: // @ts-expect-error plain JavaScript helper command
+15: import { openPage } from "../tools/lib/page.mjs";
+16: 
+17: interface Counted {
+18:   frame: number;
+19:   tableLamp: number;
+20:   tableMain: number;
+21:   caster: boolean;
+22:   /** Under the three men's head mounts: the mounts found, the head and eyeball shapes that cast, and the cigar's shapes and how many of them cast. */
+23:   heads: { mounts: number; headShapes: number; casting: string[]; cigar: number; cigarCasting: number };
+24: }
+25: const TAKE = "hand.before-draw";
+26: const FRAME = 33;
+27: 
+28: const counted = async (query: Record<string, string> = {}): Promise<Counted> => {
+29:   const { page, close } = await openPage({ width: 320, height: 180, tier: "rough", seed: config.seed, query: { preset: TAKE, ...query } });
+30:   try {
+31:     return (await page.evaluate(
+32:       async ({ seed, take, frame }: { seed: number; take: string; frame: number }) => {
+33:         /* eslint-disable @typescript-eslint/no-explicit-any */
+34:         const game = (window as any).vrPoker;
+35:         const made = await game.makeTake({ preset: take, seed });
+36:         await game.loadTake(made.text);
+37:         game.still("room.v1", frame);
+38:         let scene = (window as any).vrPokerWorld.lights.group;
+39:         while (scene.parent) scene = scene.parent;
+40:         const all = scene.getObjectByName("the game");
+==== D. the line fatal: not a git repository
+-- /tmp/b7419: names 26: AGENTS.md ASSETS.md CREDITS.md FILMING.md README.md audio config index.html kit node_modules out package-lock.json package.json parts pipeline public references script scripts sound src tests tools tsconfig.json vercel.json vite.config.ts ; a .git there: no; in /tmp: no
+-- git words in the pair's vite.config.ts, tools/lib, package.json:
+tools/lib/diststamp.mjs:22:  execFileSync("git", args, { cwd: root, encoding: "utf8", maxBuffer: 256 * 1024 * 1024, stdio: ["ignore", "pipe", "ignore"] });
+tools/lib/gate2.mjs:110: * `changed` is what `git status --porcelain` names now; a record made with uncommitted changes counts as
+tools/lib/paths.mjs:31:    return execFileSync("git", args, { cwd: root, encoding: "utf8" }).trim();
+-- tools/lib/page.mjs: lines that start a process or name a folder for it:
+4:import { createServer as netServer } from "node:net";
+5:import { statfsSync, writeFileSync } from "node:fs";
+6:import { browserVersion } from "./browser.mjs";
+7:import { frozenSite, openSite } from "./frozen.mjs";
+8:import { root, config, commit, dirty, machine, mountainTime, agentName } from "./paths.mjs";
+9:import { sha256File } from "./facts.mjs";
+10:import { at } from "./paths.mjs";
+34:  const m = /^(\d+)x(\d+)$/.exec(String(text));
+-- the line in my pushed logs:
+   b7419: 1 files, 1 lines
+   b7493: 1 files, 1 lines
+   b7505: 0 files, 0 lines
+   b7511: 0 files, 0 lines
+   b7520: 0 files, 0 lines
+   b7529: 1 files, 1 lines
+   b7543: 1 files, 1 lines
+   b7552: 1 files, 1 lines
+-- round it in b7552/out/stage_draw.out:
+7-the rough head before the page: /dev/shm/mi/b6374/draw/vince_tip.rough.glb, 3539896 bytes, sha256 cf2fda54cd2315dc (read as bytes; not opened; given to the rough page by route)
+8-node processes before the page: 18990  537597 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock;
+9- WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+10:fatal: not a git repository (or any of the parent directories): .git
+11-[26 s] frame 46 asked directly: {"index":46,"tick":92}; action laugh, tick 92, tier rough; jawOpen 0.35537 (the walk of b7118: 0.35537)
+12-[26 s] the listeners for the renderer: {"hungOn":["the head's own call before it is drawn","the scene's own call before it is drawn"],"rootIsScene":true}
+-- where the chain stands when it starts the drawer:
+23:draw) cd $C
+36:timeout -k 15 112 node $D --pagelib $K/tools/lib/page.mjs
+==== seconds 3; root 1934 MB
