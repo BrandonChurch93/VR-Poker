@@ -5595,8 +5595,9 @@ ONE start of TWO processes in turn on 796aa9b7652f2cbfdad916f7e531ca1cb981db65, 
 - On the tick the push is seen begun (count 24 or 25): the start is written as the push's start and its let go, and the stamp anew.
 - If no push comes: at the bound (`waitMost`) it goes on today's clock, alone. The bound counts from the game's tick and must be
   over 24 and the push's let go: by his counts 60 for Vince and 84 for Donnie.
-- So for 40 counts (Vince) or 60 and more (Donnie) the pot's worth holds a stack that is not drawn on the table; today that is 0 to
-  4 counts. Which rows of record read that: NOT READ.
+- So for 40 counts (Vince) or 60 and more (Donnie), to his touch by his counts, the pot's worth holds a stack that is not drawn on
+  the table. How many counts that is today: NOT READ (mended: this line first said "0 to 4 counts", which I had not read). Which
+  rows of record read that: NOT READ.
 
 ### B7447 (3), by file
 
