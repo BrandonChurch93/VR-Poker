@@ -1,0 +1,122 @@
+capped: root 2169 MB, /dev/shm 3278 MB, memory 6466 MB free, 10:49:16 PM
+gt18_three.py | the bound 60 s | the scan ON (the word scan is on the command line) | at the start root free 2168 MB, memory available 6466 MB (no run with either under 1,640 MB), /dev/shm 3277 MB
+######## (0) THE FILES: rough public/assets/men/vince-head.rough.glb, 3539896 B, sha256 cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f (the placed rough) | the shapes pipeline/heads/vince/tripo/scratch/dark_line.onf4a01da7.json, 22 shapes named
+   THE CONTROLS: the band 26 points, 32 sides; over 90 degrees 0 at rest, 1 at the fold's laugh; the greatest 167.0 between triangles 4022 and 4023 : HOLDS | 1776 stands -0.4721 mm across at rest and 0.7400 at the fold's laugh : HOLDS | the across way at the fold's laugh (0.025, -0.998, -0.064) : HOLDS | with the amount 2.835 mm the side 4022 - 4023 reads 31.36 at the fold's laugh and 89.90 at Dec 9's close spoken : HOLDS | faces read 13 of 13
+######## (a) THE PINS BAR'S SUM (test row of line 1018, plain branch; shape_pins.py's own sum, cut to 12 bytes times the pin's points)
+   the pin shape_pins.json: the pair before 0db74d3a, the mend names no shape, rough points 7439, rough shapes 68 | the placed rough's head: 7439 points, 68 shapes | jawOpen's moves by mouth_read against lip_teeth_row's, the greatest difference 0
+   TODAY: shapes whose sum on the placed rough is the pin's: 68 of 68 | not the pin's: none | in the pin and not in the file: none
+   jawOpen: the pin's sum d56d33016337fe37... | today's d56d33016337fe37... : THE PIN'S | with the amount 2.835 mm at 1776: de65086ed878b2f3... : NOT the pin's, NOT today's | bytes of the entry that differ: 9, of them outside 1776's twelve: 0 | 1776's entry (mm) today (1.1906, -50.3192, -31.0623), with the amount (1.1183, -47.4910, -30.8799)
+######## (b) ROW A AT 3.000, 3.500 AND 4.000 mm, 2.835 beside, AT THE 13 FACES (the band's sides; summed in 8-byte floats)
+   the fold's laugh (the spec) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      with 2.835 mm: 1776 moved 1.021 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 31.36 | 1776 stands -0.2806 mm across
+      with 3.000 mm: 1776 moved 1.080 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      with 3.500 mm: 1776 moved 1.260 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 18.20 | 1776 stands -0.5200 mm across
+      with 4.000 mm: 1776 moved 1.440 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 13.73 | 1776 stands -0.7000 mm across
+   presets.json faces.rest | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+   presets.json faces.laugh | jawOpen 0.3000
+      the placed: sides over 90: 1 | the three greatest: 153.7 (4022, 4023); 43.3 (4106, 4144); 42.1 (1603, 4144) | the side 4022 - 4023 153.74 | 1776 stands +0.5080 mm across
+      with 2.835 mm: 1776 moved 0.850 mm | sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 34.75 | 1776 stands -0.3399 mm across
+      with 3.000 mm: 1776 moved 0.900 mm | sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 31.11 | 1776 stands -0.3893 mm across
+      with 3.500 mm: 1776 moved 1.050 mm | sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 23.32 | 1776 stands -0.5388 mm across
+      with 4.000 mm: 1776 moved 1.200 mm | sides over 90: 0 | the three greatest: 43.3 (4106, 4144); 42.1 (1603, 4144); 37.5 (4143, 4144) | the side 4022 - 4023 18.45 | 1776 stands -0.6884 mm across
+   presets.json faces.scowl | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.0 (1609, 4110); 52.3 (4051, 4052); 48.6 (4041, 4047) | the side 4022 - 4023 4.30 | 1776 stands -0.4281 mm across
+   presets.json faces.sideEye | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 56.8 (1609, 4110); 51.6 (4106, 4144); 50.1 (4051, 4052) | the side 4022 - 4023 2.86 | 1776 stands -0.4412 mm across
+   presets.json more.smile | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 69.4 (1609, 4110); 51.1 (4106, 4144); 46.5 (4051, 4052) | the side 4022 - 4023 16.19 | 1776 stands -0.3553 mm across
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000
+      the placed: sides over 90: 1 | the three greatest: 155.5 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 155.45 | 1776 stands +1.2276 mm across
+      with 2.835 mm: 1776 moved 1.417 mm | sides over 90: 0 | the three greatest: 69.7 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 69.72 | 1776 stands -0.1880 mm across
+      with 3.000 mm: 1776 moved 1.500 mm | sides over 90: 0 | the three greatest: 61.9 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 61.87 | 1776 stands -0.2704 mm across
+      with 3.500 mm: 1776 moved 1.750 mm | sides over 90: 0 | the three greatest: 43.7 (4022, 4023); 40.8 (4106, 4144); 40.6 (1603, 4144) | the side 4022 - 4023 43.67 | 1776 stands -0.5200 mm across
+      with 4.000 mm: 1776 moved 2.000 mm | sides over 90: 0 | the three greatest: 40.8 (4106, 4144); 40.6 (1603, 4144); 40.4 (1609, 4110) | the side 4022 - 4023 32.34 | 1776 stands -0.7697 mm across
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      with 2.835 mm: 1776 moved 1.021 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 31.36 | 1776 stands -0.2806 mm across
+      with 3.000 mm: 1776 moved 1.080 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      with 3.500 mm: 1776 moved 1.260 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 18.20 | 1776 stands -0.5200 mm across
+      with 4.000 mm: 1776 moved 1.440 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 13.73 | 1776 stands -0.7000 mm across
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      with 2.835 mm: 1776 moved 1.021 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 31.36 | 1776 stands -0.2806 mm across
+      with 3.000 mm: 1776 moved 1.080 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      with 3.500 mm: 1776 moved 1.260 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 18.20 | 1776 stands -0.5200 mm across
+      with 4.000 mm: 1776 moved 1.440 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 13.73 | 1776 stands -0.7000 mm across
+   the page's rest still (/tmp/vh/joinrest/L_C_film/restb.film.json) | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 79.6 (1609, 4110); 54.4 (4051, 4052); 51.1 (4106, 4144) | the side 4022 - 4023 20.21 | 1776 stands -0.3149 mm across
+   Dec 9's draw, rough close_rest (weights.jsonl) | jawOpen 0.0000
+      the placed: sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      with 2.835 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      with 3.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      with 3.500 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+      with 4.000 mm: 1776 moved 0.000 mm | sides over 90: 0 | the three greatest: 48.1 (4051, 4052); 44.3 (4041, 4047); 44.2 (4106, 4144) | the side 4022 - 4023 6.26 | 1776 stands -0.4721 mm across
+   Dec 9's draw, rough close_laugh (weights.jsonl) | jawOpen 0.3600
+      the placed: sides over 90: 1 | the three greatest: 167.0 (4022, 4023); 44.9 (1609, 4110); 42.0 (4106, 4144) | the side 4022 - 4023 166.99 | 1776 stands +0.7400 mm across
+      with 2.835 mm: 1776 moved 1.021 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 31.36 | 1776 stands -0.2806 mm across
+      with 3.000 mm: 1776 moved 1.080 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 26.70 | 1776 stands -0.3400 mm across
+      with 3.500 mm: 1776 moved 1.260 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 18.20 | 1776 stands -0.5200 mm across
+      with 4.000 mm: 1776 moved 1.440 mm | sides over 90: 0 | the three greatest: 44.9 (1609, 4110); 42.0 (4106, 4144); 39.9 (1603, 4144) | the side 4022 - 4023 13.73 | 1776 stands -0.7000 mm across
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | jawOpen 0.3843
+      the placed: sides over 90: 1 | the three greatest: 142.1 (4022, 4023); 85.3 (1609, 4110); 54.5 (4051, 4052) | the side 4022 - 4023 142.10 | 1776 stands +1.0687 mm across
+      with 2.835 mm: 1776 moved 1.089 mm | sides over 90: 0 | the three greatest: 89.9 (4022, 4023); 85.3 (1609, 4110); 54.5 (4051, 4052) | the side 4022 - 4023 89.90 | 1776 stands -0.0012 mm across
+      with 3.000 mm: 1776 moved 1.153 mm | sides over 90: 0 | the three greatest: 85.3 (1609, 4110); 85.0 (4022, 4023); 54.5 (4051, 4052) | the side 4022 - 4023 84.95 | 1776 stands -0.0635 mm across
+      with 3.500 mm: 1776 moved 1.345 mm | sides over 90: 0 | the three greatest: 85.3 (1609, 4110); 70.2 (4022, 4023); 54.5 (4051, 4052) | the side 4022 - 4023 70.19 | 1776 stands -0.2522 mm across
+      with 4.000 mm: 1776 moved 1.537 mm | sides over 90: 0 | the three greatest: 85.3 (1609, 4110); 57.1 (4022, 4023); 54.5 (4051, 4052) | the side 4022 - 4023 57.09 | 1776 stands -0.4409 mm across
+######## (c) jawOpen LAID ALONE at 0.3843 and at 0.4843: the same reading
+   jawOpen laid alone at 0.3843 | jawOpen 0.3843
+      the placed: sides over 90: 1 | the three greatest: 143.2 (4022, 4023); 50.1 (1609, 4110); 44.8 (4051, 4052) | the side 4022 - 4023 143.15 | 1776 stands +0.8904 mm across
+      with 2.835 mm: 1776 moved 1.089 mm | sides over 90: 0 | the three greatest: 72.8 (4022, 4023); 50.1 (1609, 4110); 44.8 (4051, 4052) | the side 4022 - 4023 72.76 | 1776 stands -0.1864 mm across
+      with 3.000 mm: 1776 moved 1.153 mm | sides over 90: 0 | the three greatest: 67.3 (4022, 4023); 50.1 (1609, 4110); 44.8 (4051, 4052) | the side 4022 - 4023 67.34 | 1776 stands -0.2491 mm across
+      with 3.500 mm: 1776 moved 1.345 mm | sides over 90: 0 | the three greatest: 53.1 (4022, 4023); 50.1 (1609, 4110); 44.8 (4051, 4052) | the side 4022 - 4023 53.11 | 1776 stands -0.4390 mm across
+      with 4.000 mm: 1776 moved 1.537 mm | sides over 90: 0 | the three greatest: 50.1 (1609, 4110); 44.8 (4051, 4052); 42.7 (4041, 4047) | the side 4022 - 4023 42.35 | 1776 stands -0.6289 mm across
+   jawOpen laid alone at 0.4843 | jawOpen 0.4843
+      the placed: sides over 90: 1 | the three greatest: 145.0 (4022, 4023); 51.1 (1609, 4110); 44.0 (4051, 4052) | the side 4022 - 4023 145.03 | 1776 stands +1.2169 mm across
+      with 2.835 mm: 1776 moved 1.373 mm | sides over 90: 0 | the three greatest: 80.7 (4022, 4023); 51.1 (1609, 4110); 44.0 (4051, 4052) | the side 4022 - 4023 80.70 | 1776 stands -0.1232 mm across
+      with 3.000 mm: 1776 moved 1.453 mm | sides over 90: 0 | the three greatest: 74.9 (4022, 4023); 51.1 (1609, 4110); 44.0 (4051, 4052) | the side 4022 - 4023 74.91 | 1776 stands -0.2012 mm across
+      with 3.500 mm: 1776 moved 1.695 mm | sides over 90: 0 | the three greatest: 59.0 (4022, 4023); 51.1 (1609, 4110); 44.0 (4051, 4052) | the side 4022 - 4023 59.01 | 1776 stands -0.4375 mm across
+      with 4.000 mm: 1776 moved 1.937 mm | sides over 90: 0 | the three greatest: 51.1 (1609, 4110); 46.5 (4022, 4023); 44.0 (4051, 4052) | the side 4022 - 4023 46.54 | 1776 stands -0.6738 mm across
+######## (d) THE SCAN (B7456 (2)): the amount from 2.835 to 6.000 mm by 0.005 mm (634 steps a face) at the 9 faces that carry jawOpen; the quick sum of the band's 32 sides against the whole one at the fold's laugh, the greatest difference 0 degrees
+   the fold's laugh (the spec) | jawOpen 0.3600 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 44.9 (1609, 4110), 1776 then moved 2.160 mm
+   presets.json faces.laugh | jawOpen 0.3000 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 43.3 (4106, 4144), 1776 then moved 1.800 mm
+   row 585's shapes (jawOpen 0.50; gt11_rows.py LJ050) | jawOpen 0.5000 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 40.8 (4106, 4144), 1776 then moved 3.000 mm
+   the faces' own laugh (gt11_rows.py OWN) | jawOpen 0.3600 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 44.9 (1609, 4110), 1776 then moved 2.160 mm
+   the page's laugh at tick 60 (/tmp/vh/pw/laugh.film.json) | jawOpen 0.3600 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 44.9 (1609, 4110), 1776 then moved 2.160 mm
+   Dec 9's draw, rough close_laugh (weights.jsonl) | jawOpen 0.3600 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 44.9 (1609, 4110), 1776 then moved 2.160 mm
+   Dec 9's draw, rough close_speak_t14 (weights.jsonl) | jawOpen 0.3843 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 85.3 (1609, 4110), 1776 then moved 2.306 mm
+   jawOpen laid alone at 0.3843 | jawOpen 0.3843 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 50.1 (1609, 4110), 1776 then moved 2.306 mm
+   jawOpen laid alone at 0.4843 | jawOpen 0.4843 | no side of the band reads over 90 at any amount from 2.835 to 6.000 mm; at 6.000 mm the greatest is 51.1 (1609, 4110), 1776 then moved 2.906 mm
+   the scan's own seconds: 0.3 (my forecast: under 10 of the 60) : HELD
+######## THE FORECAST (gt18_words.txt with gt18_words_note1.txt, not reworded):
+   S1 (the controls): HELD (above).
+   S2 (the pin holds 68 shapes for rough; today's sum is the pin's for all 68): 68 of 68 : HELD
+   S3 (with the amount jawOpen's sum is neither the pin's nor today's; from 1 to 12 bytes differ): neither : HELD
+   S4 (at 3.000, 3.500 and 4.000 mm row A reads 0 over 90 at every one of the 13 faces): 1 or more at 0 readings : HELD
+   S5 (at Dec 9's close spoken the side 4022 - 4023 reads 80 to 88 at 3.000, 62 to 76 at 3.500, 50 to 66 at 4.000): 84.95 at 3.000; 70.19 at 3.500; 57.09 at 4.000 : HELD
+   S6 (jawOpen alone, placed: 1 side over 90 at each weight, the side 4022 - 4023; with each of the four amounts 0 over 90 at both): the placed as forecast; with the amounts 0 at every reading : HELD
+   S7 (at none of the 9 faces does a side read over 90 at any amount from 2.835 to 4.000 mm): faces scanned 9; turning at or under 4.000: 0 : HELD
+   S8 (exit 0 in 0.5 to 30 s; peak under 300 MB; root's free MB unchanged): 0.88 s, 92 MB, root 2168 MB then 2168 MB : HELD (the exit is the guard's line below)
+######## ended in 0.88 s (the bound 60 s) | the tool's peak of memory (ru_maxrss): 92 MB | root free 2168 MB, memory available 6410 MB | nothing was written but this print
+capped: exit 0
