@@ -1762,3 +1762,5 @@ ONE read. His Tripo file as it came, texel red over green: PATCH 2.5653, CHEEK 2
 F3's copy NOT opened. CHEEK's place: already read, item 294 (a), 2.1529. The patch on F3: NOT PLACED, no number: it faces sideways; my two rules place it 60 px apart. P3's side, item 294 (b): 1.7399.
 Item 298 at 9e91958be. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT by 10:55 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.

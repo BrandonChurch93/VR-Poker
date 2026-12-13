@@ -5302,3 +5302,22 @@ Seconds: low 8, high 40, bound 60. No start, no make.
 ## B7457 answered: the one read, no start, 10:54 PM MT Dec 12 (B7457; item 298)
 
 See item 298 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md. A read by file; F3's copy not opened; no start made; nothing MET.
+
+## End of turn, 10:55 PM MT Dec 12 (B7457 answered; item 298; mail sent)
+
+pgrep count 0; root free 2161 MB; memory available 5107 MB;
+/dev/shm used 2066 MB; join's tree head 0743e0b4e, status 0 lines.
+The mail on B7457 is sent (148 words; its words pushed first
+at fdf7d006c). The one read ran once (3.4 s, exit 0); record
+b7457_one_read.reads.json; item 298 at 9e91958be.
+MY MISSES, not in the mail: (1) my rule block of B7457 names
+item 275 for the hand-read width of the approved face (358
+px); it stands in item 274. (2) "his file laid in the head's
+frame" is /tmp/tripo/his.inframe.glb (0e612e02), a cut of his
+file made on 8 Dec; its UV was not tested against the came
+file's (the point counts differ); only the picture's bytes
+are the same (2501bd29).
+The copy of F3 was not opened; no copy was made in /tmp.
+No start stands granted; the start of B7440's paper (d) (no
+light casts a shadow) is named by paper only, the grey-skin
+start second. I stop until a ruling; no mail promised.
