@@ -8192,7 +8192,6 @@ the skin's own colour only. Paper (i)'s level column is of ALL px;
 the page's level with its clipped px left out is in
 b7748_table.reads.json for all four views and in the paper for film
 at rest alone. The tree's pipeline/mouth/__pycache__ (git-ignored)
-was there before this turn; my reads ran with -B. This note's
-heading line of item 342 in STATE runs over 76 columns. The mail
+was there before this turn; my reads ran with -B. The mail
 says 11:21 AM, the minute its words were made; its "no grade turns
 it RED" is of tests/world.skin.grade.test.ts alone.
