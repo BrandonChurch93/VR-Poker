@@ -7196,3 +7196,11 @@ V1, R1, R2 on /dev/shm. No start; no browser; nothing under src,
 config, tests or the heads changed. Rule: P3's two boxes are those
 of b7501's reads, unchanged; they overlap, so the cheek is given
 both ways. The reach part is RECKONED from three points: a FORECAST.
+
+## B7673 6: the five on paper, no start; one read of P3's copy MADE, 7:09 AM MT Dec 13 (B7673; item 330)
+
+Paper B7673_6_THE_FIVE_ON_PAPER_NO_START.md (ef7d67041). Reads
+b7673_measure.reads.json (4e29cc3b), b7673_reach.reckon.json
+(70115fdd). The one read of P3's copy granted by B7673 6 (i) is MADE.
+A start is NAMED (X1, X2), NOT granted. The item's words are in B6356
+item 330. Nothing is chosen. No bar MET.

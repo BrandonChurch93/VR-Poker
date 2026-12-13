@@ -10126,6 +10126,52 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   term is NOT a way at V1 (the term is 2 in 100 of the patch).
   Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+330. Added 7:09 AM MT Dec 13: B7673 6: the five asked on paper, no start: a three-channel
+  measure beside P3's own; the head-alone way; a start named.
+  Item 330 (B7673 6): THE FIVE ASKED, ON PAPER; NO START. Paper
+  B7673_6_THE_FIVE_ON_PAPER_NO_START.md (ef7d67041); tools
+  b7673.measure.py, b7673_reach.reckon.py; reads
+  b7673_measure.reads.json, b7673_reach.reckon.json. ONE read of
+  my COPY of P3, made.
+  MISSES, first: by the three-channel step R2 is NEARER P3 than
+  R1 (patch 10.7 against 13.3; cheek 6.1 against 8.6), against
+  the eye; by hue R2 is the yellowest (58.6, 58.9 degrees; P3
+  53.8, 49.8) and R1 the nearest on the patch (53.2); the step
+  falls at R2 because its colour is weaker. BLUE IS SHORT in
+  every cell (blue over green 0.78 to 0.84 of P3's at V1, R1,
+  R2): R1 and R2 lifted green and blue alike and could not mend
+  it. No way reckoned reaches patch over cheek 0.89 by a setting
+  alone inside the cheek's range. The first tool's reach part
+  was not physical and is not used. P3's two boxes OVERLAP:
+  without the overlap P3's patch over cheek is 0.919. My B7669
+  paper wrongly said the skin-grade row holds what the settings
+  move: it draws nothing. The term's sums at reach 6 and the
+  paint's 1.24 are hand sums from the reckoning's numbers; the
+  mouth-tone row's lines are 28 to 48.
+  MEASURED: P3's patch red over green 1.79, blue over green
+  0.694, chroma 24.7, hue 53.8; cheek 1.82, 0.731, 24.5, 49.8;
+  P3's step from patch to cheek 2.2 (lightness -1.4), ours 11.3
+  at V1, R1, R2, all lightness. Step to P3's (whole; lightness;
+  colour alone), patch: A 29.9; -25.4; 15.8. V1 17.4; -9.2;
+  14.8. R1 13.3; -9.0; 9.8. R2 10.7; -9.0; 5.7. Cheek: A 9.2;
+  +6.9; 6.2. V1 12.5; +0.4; 12.5. R1 8.6; +0.7; 8.5. R2 6.1;
+  +0.9; 6.0.
+  RECKONED (a forecast): every direct light on his skin passes
+  lights.ts 1511, whose divisor dims his skin alone. The reach
+  at 5.0 with the top's call WHOLE gives cheek 0.99 of P3's,
+  patch 0.795, patch over cheek 0.72, and 0 px outside his head
+  changed; it is flatter than V1 and his sheen keeps the whole
+  top. Patch over cheek by the reach peaks near 0.72 (reach 3 to
+  5) and falls. With the top off the patch is 0.547 of the
+  cheek. The skin-grade row (tests/world.skin.grade.test.ts 114
+  to 127) compares two written tables and would hold at
+  anything; the mouth-tone row moves only if a grade lands in
+  his row: NOT READ.
+  NAMED, not granted: one start, X1 (reach 5.0, top whole, R1's
+  grade) and X2 (X1 with grade 1.584, 2.728, 2.964,
+  interpolated); F lines and outcomes in the paper. Nothing is
+  chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
