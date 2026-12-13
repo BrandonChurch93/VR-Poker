@@ -1,0 +1,187 @@
+B7734 6: PAPER OF THE SECOND TABLE'S BUILDER, written 10:47:51 AM MT
+Reading only. No start was made. No file of any tree changed.
+Every number here: NOT CAST by the first table. Headset: UNKNOWN.
+Nothing is called MET. Nothing is chosen, named, offered or laid.
+Findings are FOUND, NOT MENDED. Each read and tool was named in
+b7734.reads.txt and pushed before it was made.
+
+MY MISSES FIRST
+ - A WRONG LINE NUMBER IN MY B7728 PAPER (its line 84): I wrote
+   money.ts l.199 for freePotPlace. By file it is made at l.193
+   (MEASURED: grep -n -F 'export const freePotPlace' of git show
+   07307998:src/scenes/table/money.ts). HEAP_AT_M is at l.161
+   and HEAP_TRIES at l.163; I had written l.160 and l.162. The
+   lead's "l.193 to 235" is the file's; my paper was wrong there.
+ - Five forecasts of mine fell, each written and pushed before
+   the next step: S2 (both halves), S3 (its levels), V1, V2, W3
+   (its second half). They are given below where they belong.
+ - My first tool on the stills had a colour rule too wide (V1,
+   V2); a second, tighter, was named and made.
+ - A search of mine was made too wide ('seed:' under src: 268
+   names with line numbers printed).
+ - I named a read of two of my own tools (round 2d) and did not
+   make it; the sum was written new.
+GUARD: other than the line number above, where the lead's is the
+file's and mine was wrong, I found no hash, count or name in
+B7734 that differs from my own papers.
+
+(i) BY FILE: freePotPlace, money.ts at 07307998, l.193 to 249
+ READ: money.ts l.96 to 125 and l.155 to 262; things.ts l.385 to
+ 440 and l.596 to 720; queries.ts l.880 to 905; src/core/random.ts
+ l.1 to 102 (read only); money.ts l.1 to 14.
+ WHAT IT READS (l.203 to 224): every thing of things.list but the
+ piece itself, a playing card, and a thing in a hand (l.204).
+  - a low kind (the comment: the ranking card and the house card)
+    at rest on the table: its outline is kept in lows (l.207-208).
+  - money of the pot on its way: the place it goes to is HELD
+    (l.213-214). Its outline is not kept.
+  - money of the pot at rest at a heap place (within HEAP_AT_M of
+    a potPlace(0 .. n+96), l.199-201): that place is HELD
+    (l.218-219). Its outline is not kept.
+  - every other thing at rest on the table with its middle or a
+    corner past the line: its outline is kept in notTheHeaps
+    (l.222-223).
+  With no such thing and no low card it gives potPlace(n) at once
+  (l.225) and asks nothing more.
+ FREE (l.231-235): the piece's outline at the place, turned as it
+ will lie, is REST_CLEAR_M or more from each outline in
+ notTheHeaps and from each low card. REST_CLEAR_M's value: NOT
+ READ. No outline of a heap stack is asked: BY FILE a heap stack
+ bars only the one place it lies at or goes to.
+ THE ORDER OF TRIES:
+  1. the n-th place, if not held and free (l.238);
+  2. k = n+1, n+2, ... n+96, rising, the first not held and free
+     (l.239-242; HEAP_TRIES 96, l.163);
+  3. none: k = n ... n+96, rising, the first not held and clear
+     of the two cards (l.244-247);
+  4. else the n-th (l.248).
+  n is potOf(things).length when toPot is asked (l.253-254).
+ THE SEED OF THE HEAP'S PLACES:
+  BY FILE: potPlace(n) (l.109-113) takes config.seed for its
+  angle (l.110) and its turn (l.112), through valueAt
+  (src/core/random.ts l.87-97), which depends on the seed and the
+  whole numbers given alone. config comes from src/core/config
+  (money.ts l.9). src/core/config.ts holds no line with 'seed':
+  where its value is set is NOT READ, UNKNOWN by file.
+  BY MY ROWS (MEASURED: python3 /tmp/b7734sum.py >
+  b7734.sum.raw.txt, STEP 0; valueAt and potPlace written again
+  in python from the file): with seed 1987, 200 of 200 pot land
+  rows of the seed 2 night and 390 of 390 of the seed 1987 night
+  lie within 0.01 mm of a potPlace(k), each with that place's
+  turn within 0.01 deg. With seed 2: 12 of 200, all at k = 0 (the
+  middle, the same for any seed), and 0 turns.
+  SO: on both nights the heap's places are those of seed 1987,
+  not the night's. Forecast S1 STOOD. His reckoning and my rows
+  say the same.
+  ALSO FOUND by the rows: 123 of 200 and 237 of 390 lie at the
+  place of their own count in the rows; the others lie further
+  on, by 9 places at the most. (The file's own n at toPot my
+  rows do not hold.)
+
+(ii) BY SUM ON MY KEPT LAND ROWS, in the night's order of landing
+ MEASURED: python3 /tmp/b7734sum.py > b7734.sum.raw.txt (sha256 of
+ the tool 3c71995a3118a3156299104ead951bc383bbf77172c62cbca5c4757
+ 7aeff5c70). Rows: b7715.potcast.07307998.s2.land.txt (200 pot
+ land rows, 12 pots, the largest of 34) and
+ b7705.potcast.07307998.s1987.land.txt (390, 23 pots, the largest
+ of 37). A stack 134 by 6 by 63 mm; the felt at 740 mm.
+ THE SUM'S RULES: height by the file (things.ts l.393-414,
+ l.640-671): on the top of the highest lying stack whose outline
+ holds the lander's middle, else on the felt. Two stacks CROSS
+ when their outlines share ground and their middles are less than
+ 6 mm apart in height.
+ NOT IN THE SUM: the two cards, anything the heap did not lay,
+ stacks still on their way, the hands, the file's own n.
+ THE CONTROL, today's places as the rows have them:
+  - the rule's height is the row's own for 179 of 200 (seed 2)
+    and 334 of 390 (seed 1987). The others: 21 rows 6.0 mm
+    higher than the rule (seed 2); 53 rows 6.0 mm higher, 1 row
+    12.0 mm higher, 2 rows 12.0 mm lower (seed 1987). What held
+    those the land rows do not say; my tenth print, which read
+    the world, found 0 landers with no holder on 07307998, and
+    that print stands. Forecast S2 FELL (190 or more of 200).
+  - with the rule's heights all through: the largest pot of each
+    night on 11 levels, top 66.00 mm over the felt; pairs
+    crossing 151 (seed 2), 304 (seed 1987). His sum for today:
+    11 levels, 66 mm: THE SAME.
+  - with the rows' own heights: seed 2, the pot of 34: 11 levels
+    (heights at landing), top 72.00 mm; pairs crossing 146 (my
+    tenth print counted 160 by the world: S2's second half
+    FELL). Seed 1987: pairs 285; the highest top 78.00 mm (a pot
+    of 34). My print at 14900 has 12 levels where the land rows
+    have 11: a stack lies at another height then than at its
+    landing; which one: NOT LOOKED UP.
+ HIS FORM AS THE LEAD CARRIED IT (the n-th lander tries
+ potPlace(n), then n+1 to n+96, a held place left out; a place is
+ free only if its outline crosses no lying stack at its resting
+ level or higher; height by the file's rule):
+                          seed 2 night      seed 1987 night
+  bound 93.50 mm
+   pairs crossing            0                 0
+   not held at the middle    0                 0
+   no free place in 96       0                 0
+   went on past the n-th   164 of 200        321 of 390
+   the most k - n           44                44
+   largest pot             34: 33 levels,    37: 36 levels,
+                           top 198.00 mm     top 216.00 mm
+  bound 113.50 mm (grown by 20)
+   pairs, not held, none     0, 0, 0           0, 0, 0
+   went on; most k - n     162; 35           317; 35
+   largest pot             34: 23 levels,    37: 25 levels,
+                           top 138.00 mm     top 150.00 mm
+  bound 133.50 mm (grown by 40)
+   pairs, not held, none     0, 0, 0           0, 0, 0
+   went on; most k - n     164; 46           321; 46
+   largest pot             34: 28 levels,    37: 28 levels,
+                           top 168.00 mm     top 168.00 mm
+  The tops of the pot of 34 at 93.50, in the order laid, mm over
+  the felt: 6 12 18 24 30 36 42 48 54 60 66 72 78 84 90 96 102
+  108 114 120 126 132 138 66 144 150 156 162 168 174 180 186 192
+  198. All but one lander comes to rest one level over the one
+  before it.
+ BESIDE HIS (one fill of 34, in the order sent): his 0 pairs,
+ mine 0; his every lander held, mine 0 not held; HIS 22 LEVELS
+ AND 132 mm, MINE 33 LEVELS AND 198.00 mm. Why they differ:
+ UNKNOWN to me. What my sum does not hold is listed above; his
+ sum I have not seen. Forecast S3 FELL on this (18 to 26
+ levels). Forecast S4 STOOD (23 and 28, fewer than 33); the
+ levels do not fall as the bound grows from 113.50 to 133.50.
+
+(iii) FROM MY KEPT STILLS AT 14900, BY PX
+ The two whole plain stills of B7728 5 (sha256 de89706e... on H,
+ 91185cc6... on 07307998, checked by the tools against the cut's
+ print). The box of B7728: x 1164..1554, y 521..861, 132,600 px.
+ MEASURED: python3 /tmp/b7734hide.py > b7734.hide.raw.txt;
+ python3 /tmp/b7734hide2.py > b7734.hide2.raw.txt.
+  - px that differ between the two stills (a channel more than 8
+    apart): 58,139, within x 1164..1553, y 585..834.
+  - FELT (green over red and blue by 12 or more): H 30,551 px;
+    07307998 36,406 px. FELT on 07307998 that is not FELT on H:
+    12,042 px; the other way 6,187 px. V3 STOOD.
+  - THE TWO RED CARD BACKS of my look of B7728 (colour (134, 62,
+    55) at (1336, 622) and (1510, 663) on 07307998; H has (251,
+    220, 195) at both, a paper colour):
+    bound L, x 1317..1357, y 613..630, 738 px: card-back px
+     07307998 652, H 0; paper px 07307998 22, H 738. W1 STOOD.
+    bound R, x 1478..1539, y 650..675, 1,612 px: card-back px
+     07307998 630, H 23; paper px 478 and 1,433; felt px 140 and
+     28. W2 STOOD.
+  - the dark band at the top of the box (y 521..640, bound L left
+    out): 390 px dark on 07307998 are paper on H, within x
+    1201..1534, y 586..636; the other way 363 px, within x
+    1209..1378, y 632..640. W3's second half FELL (under 50).
+    What the dark colour is there is told by colour alone.
+ BY NAME: my page rows name 60 stacks and 5 playing cards
+ (card.13, .31, .34, .38, .48, spot row, in the picture at x
+ 1606 to 1624 px, outside the box). The two red backs are NOT
+ NAMED by my rows: their names are UNKNOWN to me. Whether the H
+ pile hides a pot stack that the 07307998 pile shows: NOT
+ MEASURED (my rows give each stack's middle in px, not its
+ outline).
+ SO, by px: from the seat the H pile covers both red card backs
+ (652 of 652 px of the one, 607 of 630 px of the other) and
+ 12,042 px of felt that the 07307998 pile leaves in sight, and
+ leaves in sight 6,187 px of felt that the 07307998 pile covers.
+
+HELD (B7734 7): no start before the lead's word with the hash of
+the first table's scratch tree.

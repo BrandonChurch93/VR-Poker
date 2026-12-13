@@ -213,3 +213,14 @@ ROUND 7, named at 10:46:46 AM MT, not yet made (no start)
  7b. a search of my own paper b7728.paper.txt: grep -n
      'freePotPlace', the lines so found printed (whether it
      names l.199 where the file has another line).
+
+ROUND 7 as made, written at 10:47:51 AM MT
+ 7a made: freePotPlace l.193; const free l.231; const held l.237;
+ offTheCards l.227; HEAP_TRIES l.163; HEAP_AT_M l.161; n l.253;
+ notTheHeaps.push l.223; lows.push l.208; heapAt.push l.214 and
+ l.219; return first l.225, 238, 248. (For the search the file
+ was written to /tmp/money.07307998.txt and taken away again.)
+ 7b made: my B7728 paper, line 84, names l.199 for freePotPlace:
+ wrong by 6 lines; said first in b7734.paper.txt.
+ The paper b7734.paper.txt is written from the raws named above;
+ no further read was made for it.
