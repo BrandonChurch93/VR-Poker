@@ -96,3 +96,45 @@ ROUND 3, named before it is made (things.ts on 07307998, (5)(i))
    src/scenes/table/things.ts src/scenes/table/money.ts
  (name and line number alone), before the start; nothing beside
  the start while it runs.
+
+ROUND 3 MADE before the start: the search's names and lines in
+ things.ts: restOf( 678 687 2333 2633 2648 2691; pileUnder( 685
+ 1191 1383 1916 1932; .p[1] = 679 1191 1547 1883 2336 2459 2477
+ 2648 2821; .p[1] += 1947; wake( 2446 2447 2464 2601 2683 2691
+ 2843; supportOf( 2709; liftOverCard( 679 1192 2669;
+ heldUpStill( 2691. In money.ts: none of them.
+
+AFTER THE START (written 6:23:06 AM MT, before any read of its print)
+The runner's own lines (b7660.run.txt, pushed here):
+ gates read by me at 6:19:07 AM: 7,176 MB available column,
+ 7,944 MB on /, running 0.
+ EXIT 0; END 6:22:35 AM; 206 s by the wall (the tool's own word:
+ Duration 203.92s); 1 file passed, 1 test passed; bound 590 s.
+ before: 7171 MB available column, 7944 MB on /, running 0.
+ least 6632 MB available column, least 7915 MB on /, each second.
+ after: 7163 MB available column, 7943 MB on /, running 0.
+ pots 12, lines 14314, print sha256
+ 465f9ca5970b04e417c74d841d4fbbef7817ce2963592aa105d1c3c93e16119c
+ HOME 7a5b884d on twentyone/local-fan-fourth, changes 0, zz 0.
+ Not D. No retry is owed or made.
+G1 (EXIT 0 in 180 to 260 s): STOOD, 206 s. Headset: UNKNOWN.
+G2 to G5: not yet read.
+ROUND 4, named before it is made
+ a. in /home/user/prints:
+    python3 /tmp/b7655.py b7660.potcast.07307998.s2.ticks.txt \
+     b7640.potcast.cea4e0a2.s2.ticks.txt > b7660.read.raw.txt
+    and b7660.read.raw.txt whole; the line PROBE of the raw file
+    b7660.potcast.07307998.s2.raw.txt; sha256sum of print5;
+    the lines ZZPOT TOTAL and ZZPOT AHEAD of the sum file.
+ b. things.ts on 07307998: l.1,186 to 1,194; l.1,378 to 1,386;
+    l.1,905 to 1,950; l.2,326 to 2,340; l.2,440 to 2,480;
+    l.2,596 to 2,659.
+ c. money.ts on 07307998: l.270 to 330 (potTo).
+ d. print5: the lines that hold the word ahead, each cut at 200.
+ e. onmove.ts and draw.ts on 07307998: a search for
+    'export (const|function) [A-Za-z]+' and for 'p\[1\]', name
+    and line number alone; ranges are named in a later round.
+ f. the rows of record that hold the drawing of a move: file
+    names under tests on 07307998 that hold onmove, stepsOnMove
+    or aloneSteps (names with KEY left out), then in those files
+    the titles of their rows, title and line number alone.
