@@ -1,0 +1,10 @@
+c294_make, the ONE make of B7362 (4), label m2. start 7:19:08 PM disk 3521 root 3521 memory 7174
+the tool's copy /tmp/l99/b7362tool: 0 files differ from /tmp/l99/s6650tool; fit/donnie.json 6f35b0bf; fit_mouth.py 208ef277; make_piece.py d522b103; teeth_nodes.py 6357fe4c; in 657a61c8cad6; from b9939e9f8932e40a0b189be4f89512ab22c40652
+make_piece exit 0 (bound 88 s; 1 s gone); piece.film.npz 85ce9740, the kept tool's 85ce9740
+fit exit 0 (bound 87 s; 49 s gone)
+nodes exit 0 (bound 39 s; 50 s gone)
+THE MAKE: exits 0 0 0; 50 s of most 88 s; end 7:19:58 PM disk 3505 root 3505 memory 7162
+MADE: /tmp/l99/b7362make/m2.film.glb sha256 d7dfe83a0532, 7731212 bytes; the raw file kept, 7759476 bytes
+AFTER: the kept tool /tmp/l99/s6650tool as it was (11a4a5b4fa7f); the head in 657a61c8cad6; processes left 0; files in /tmp/l99/b7362make: 7, 15 MB; the copy 2 MB
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+No draw. Nothing in the clone touched. No head file changed. Nothing deleted. It names no value and calls nothing MET.

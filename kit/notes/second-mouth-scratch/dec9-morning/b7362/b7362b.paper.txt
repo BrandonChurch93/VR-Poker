@@ -1,0 +1,33 @@
+b7362b paper, clock read 7:22:47 PM MT Dec 12
+Mail 588, the second mouth's builder to the lead, at once: I STOPPED before the ONE start of B7362. The make is made. All MEASURED by me unless marked.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISSES of mine:
+(a) My ASK 1 rested on a wrong belief, that the trial's 31 came from its tool. The make by the trial's tool copy (c294_make.sh m2: 0 0 0, 50 s of 88) gave m1 again, byte for byte: m2 is sha256 d7dfe83a0532, its report 0 lines apart. The two tools differ in 1 file, fit_mouth.py, by 30 lines of a scratch knob (cornerFill) that no fit names; fit/donnie.json is the same. Forecast right 30 to 34, left 27 to 30: FELL, on paper, before any draw.
+(b) forecast fell: I said m1 differs from db9ba1f1 in skin rows at rest: 0 do.
+STOPPED: the ONE start is NOT RUN. It would be a second draw of the same bytes as m1 (B6954 (5)).
+FOUND, by the reports (4 places apart): the trial and the standing film differ in the head in (head.scratch.glb 13409779 of 7fd82c7c) and in shapesNormalsKept (67 shapes, 798 points), which the trial's report alone holds. So the trial's 31 comes with its head in, which carries shape normals, not with my fit: read from the reports, not drawn. Who made head.scratch.glb: NOT READ this hour.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+(5) c286.py 14 m1a, m1 against db9ba1f1: skin, 0 rows differ at rest and in every target. At rest 168 rows differ: 162 of part 4 and 6 of part 5 (2.000 mm back). 7 targets differ, in 182 rows of part 4 alone. So left 43 to 28 comes with no skin row's place or move.
+(6) THE CORNERS' ROW, right / left: db9ba1f1 38 / 43; m1 and m2 (one file) 38 / 28; standing film 38 / 27; trial 31 / 27; the copies 30 / 27. Nothing new drawn. Held: the make's seconds and exits.
+THE STILLS: NOT DONE. The scratch check writes no picture. My page tool's json (c277p) holds corner px for db9ba1f1 alone.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: the ONE start on m2: drop it (the same bytes as m1), or run it
+as a second draw of d7dfe83a? I hold it until your word.
+ASK 2: for the stills: ONE start of my page tool (c277.sh's kind, about
+220 s, most 300 s) on m1, and, if no kept json of mine holds the
+standing film's px at the corners, ONE on the standing film. May I?
+ASK 3: by file, no start: may I read what head.scratch.glb holds that
+fca90539 lacks (its shapes' normals), and by my papers who made it?
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii); the stills.
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock. If no answer: I hold.
+NEXT: I hold. No draw, no make, no delete, nothing laid.
