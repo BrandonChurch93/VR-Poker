@@ -7133,3 +7133,36 @@ of P3's copy for the whole sheet is MADE, once. Pushed sheet, no px
 of P3: b7669_sheet.A_V1_R1_R2.jpg (e99bedeb). Whole, git-ignored:
 deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg (f8e1e3fb). The item's
 words are in B6356 item 329. Nothing is chosen. No bar MET.
+
+## End of turn, 6:55 AM MT Dec 13 (B7669 answered; its one start is spent)
+
+By pgrep 0 run. Root free 2092 MB; memory available 5026 MB; /dev/shm
+used 2145 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers 2b13a6df5 (the four asked, and before the start) and
+abe152aea (after); item 329 at 840a65ec6; mail's words at 93865637a
+(149 by wc -w), sent high priority, delivered, with the WHOLE sheet
+attached: deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg (f8e1e3fb...),
+at the repository's root, git-ignored, never in a commit. Pushed
+sheet, no px of P3: b7669_sheet.A_V1_R1_R2.jpg (e99bedeb...).
+NO start and NO read stands granted now. B7669 7's one start is
+SPENT: stills /dev/shm/s1/b7669/R1.R1.film.night.later.s3.t190.png
+(411a196c) and R2.R2.film.night.later.s3.t190.png (e33cde1e), scratch
+only. The read of P3's copy for the whole sheet is MADE, once.
+Misses in the papers and not in the mail: the patch is still 0.70 of
+P3's level; a step at the neck is NOT READ; the two rows of tests
+that hold his skin's colour were not run on R1 or R2; a colour in the
+term is not a way at V1; in the picture itself eased red could drop
+px out of the grade's mask (FORECAST, not tried); least memory 2,249
+and 2,276 MB, root least 2,088 MB; the first text of b7669_env.sh
+joined three served lines and was replaced before the start.
+Misses in no paper until this line: the BEFORE paper says the pattern
+print ran after its tool was pushed: WRONG for the print. The script
+that printed (/dev/shm/s1/b7669_pat.mjs) is scratch and was never
+pushed; only the env it reads and the start's tool were. Its first
+run threw (the joined lines) and left an empty json, replaced before
+the paper. Blue over green COULD be read on my kept stills (A, V1,
+R1, R2) with no start; I did not, for the clock; only P3's needs a
+read not granted. "Yellow-tan" is my eye alone. The seat-size "can
+it be told" of 6 (iii) is answered by a colour-step number and my
+eye, not by a reader. The mail is 149 words, over my own draft mark
+of 143. Scratch /dev/shm/s1/b7669try and b7659try still lie.
