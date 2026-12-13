@@ -51,3 +51,12 @@ ROUND 3, written 4:38:59 AM MT: on 5a950737
             onmove, drawThings, pile, holds, it, test.
  src/scenes/table, name and line number alone: the files that
             hold drawnOnMove (git grep -l -w).
+
+ROUND 3 MADE as named.
+ROUND 4, written 4:39:35 AM MT: on 5a950737, under src/scenes/table:
+ the lines of cards.ts that hold the name drawnOnMove, whole;
+ the files and lines that import from onmove (name and line
+ number alone); the names PILE_TALLY in things.ts l.390 to 400
+ (the lines, whole).
+ Of my prints (named in round 1): b7441.paper.txt l.40 to 60
+ and l.104 to 112.
