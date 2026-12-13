@@ -7260,3 +7260,6 @@ Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
   actionSince) if the table's lines send me there; the kept print kit/notes/b6759/n.0743e0b4.s3.Vince.txt, stamp lines 28,623 to 28,664.
 - (iii) my own paper for kept seconds of the SAME print (probe of 2d3ecf01 or of a32d2b38, seed 3, Vince, 28,527 to 28,790);
   git diff --stat among 0743e0b4, 796aa9b7, 9bb19190, c3d3f898, d8ea58d1 on src; one read of df -m / and free -m.
+- (named after the first three, before it is read) for (iii): the probe kit/notes/b7604/zz_holdread.test.ts.txt, what it imports and
+  writes into TOPUP_TRIAL, against src/scenes/table/money.ts and index.ts of 796aa9b7 and 9bb19190 by git show and grep; index.ts
+  of 0743e0b4 where stampMen is called.
