@@ -56,3 +56,43 @@ ROUND 2, named before it is made: THE READ SCRIPT TRIED on the
      the last drawn height 194 of 200; not so: Sal.9, Sal.13,
      Donnie.18. (My B7640 paper's names stand where they differ.)
   C4 G5 names the 3 that print4 cut: Donnie.14, Sal.4, Donnie.8.
+
+ROUND 2 MADE (6:18:44 AM MT); b7660.try.raw.txt is pushed whole.
+ C1 STOOD (12 pots, 200 pieces, 14,194 rows, 0). C2 STOOD.
+ C4 STOOD. C3: the counts STOOD (200, 197, 194); THE NAMES FELL:
+ not so on G4 in that print are Sal.9, Vince.4 and Donnie.18,
+ as my B7640 paper has them, and not Sal.13. Written here before
+ any start. diff of the two runners: 7 lines changed.
+ Round 1 d made in part: things.ts l.640 to 700, l.2,660 to 2,725.
+
+BEFORE THE ONE START OF B7660 (4): seed 2 on 07307998 detached,
+ no line of mine under src, ZZ_ALL=1, one process (npx vitest run
+ --project unit tests/zz_potcast.test.ts), print5 not a byte
+ changed (sha256 ab763dc1...81bf, checked by the runner before,
+ printed by it after), runner /tmp/b7660.sh, read /tmp/b7655.py
+ against kept b7640 of cea4e0a2 (seed 2). Bound 590 s. No retry.
+FORECAST
+ G1 EXIT 0 in 180 to 260 s (seed 2 on cea4e0a2 took 202 s).
+ G2 12 pots, 200 pieces; the world's place as in kept b7640 on
+    every row both hold (another world place: 0).
+ G3 3 pieces whose world height changes after their way ended,
+    as RECKONED: Sal.9 at 52,503 (845.00, last 839.00), Sal.13 at
+    52,504 (857.00, last 851.00), Donnie.18 at 62,157 (821.00,
+    last 827.00), all three of the pots at 52,447 and 62,095.
+ G4 a T on 200 of 200; the height laid ahead on T is the world's
+    last height on 197 of 200; not so: Sal.9, Sal.13, Donnie.18
+    (07307998 draws later than cea4e0a2, so T falls later).
+ G5 drawn = world on every piece that ends: 0 pieces end drawn
+    off the world's place by more than 1 mm; last drawn height =
+    world's last height on 200 of 200.
+OUTCOMES, by name, on G3 (the reckoning tried)
+ R1 the same 3 moves on the same counts and heights, no other.
+ R2 moves after a rest that are not those 3 alone, each named.
+ R3 0 moves after a rest.
+ D  ended other than at 0, or at the bound: over, mailed at once.
+ROUND 3, named before it is made (things.ts on 07307998, (5)(i))
+ git grep -n -o -E 'supportOf\(|restOf\(|pileUnder\(|wake\(|
+   \.p\[1\] [-+]?= |liftOverCard\(|heldUpStill\(' 07307998 --
+   src/scenes/table/things.ts src/scenes/table/money.ts
+ (name and line number alone), before the start; nothing beside
+ the start while it runs.
