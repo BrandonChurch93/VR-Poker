@@ -6295,3 +6295,28 @@ after: b7555.driver.py in read mode, sets from still A.
 ## B7603 3: the one start as it went, 3:15 AM MT Dec 13 (B7603; item 317)
 
 Paper B7603_4_ONE_SHORT_PAPER.md at 793114c4d; records b7603_one_start.G4.record.json, b7603_one_start.B2.record.json, b7603_one_start.watch.log, b7603_one_read.reads.json. Stills G4 a40411df, B2 29a181f7 in /dev/shm/s1/b7598 (scratch). The grant is SPENT; no start stands granted now.
+
+## End of turn, 3:16 AM MT Dec 13 (B7603 answered; mail delivered)
+
+By pgrep 0 run. Root free 2124 MB; memory available 5043 MB; /dev/shm used
+2114 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted: B7603's ONE start is SPENT (two launches, both
+at 0, 234 s). Paper B7603_4_ONE_SHORT_PAPER.md at 793114c4d; item 317 at
+96c9a353e; mail words at 4750d1ecb. New scratch stills in
+/dev/shm/s1/b7598: G4.G4.film.night.later.s3.t190.png (a40411df, grey
+bounce times 4), B2.B2.film.night.later.s3.t190.png (29a181f7, bounce
+times 2). The script b7598_start.sh works as written (the stills' names
+are prefix then run name, as I guessed); its watch works and its
+background loop ended with it (pgrep of the script after: 0).
+All four measuring texts are now read: wrap 0.5 (1.45 times P3's on the
+patch), cones 60 (1.60), bounce times 2 (1.58), grey bounce times 4
+(1.05). Each lifts the patch's level and lowers its H; each burns more
+of the cheek (719; 1,118; 923; 1,072 px against 466).
+Misses not in the mail (they are in the paper): the grey's 1.05 is a
+reading of the level, not a look; the guard's note that my paper did
+not say what the second launch does when the first stops. Misses in no
+paper: the paper's heading line is 78 columns, over my 76; the mail says
+"node 468" where the first launch's node was 457; the mail's "if the
+first fails" stands for "does not end at 0"; my rule "reckoned clip
+counts under-count" is now wrong both ways and should read "reckoned
+clip counts are not bounds".
