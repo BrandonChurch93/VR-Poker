@@ -1,0 +1,12 @@
+A /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (sha256 db9ba1f1825a): 12499 rows, 67 shape targets. B /tmp/s113/base.film.glb (sha256 1b847a62d9b9): 12499 rows, 67 shape targets.
+AT REST: rows whose place differs: 168. Rows whose mark differs: 0. By part:
+   skin (11731 rows in all): 0 differ.
+   lower teeth (122 rows in all): 0 differ.
+   tongue (324 rows in all): 162 differ; largest distance 2.813 mm at row 11801 (B from A by 0.000, -2.813, 0.000 mm); least 0.683 mm; rows: 11731 to 11892
+   part 5 (322 rows in all): 6 differ; largest distance 2.000 mm at row 12493 (B from A by 0.000, 0.000, -2.000 mm); least 2.000 mm; rows: 12493 to 12498
+SHAPE TARGETS: 67 in each, the same names. Targets in which the two differ: 22. Largest difference 16.989 mm (viseme_aa, row 12177). Rows that differ in some target: 914; by part: skin 356 (largest 12.118 mm); lower teeth 122 (largest 0.506 mm); tongue 188 (largest 2.214 mm); part 5 248 (largest 16.989 mm)
+   ROW 1705 (skin): at rest B stands from A by 0.0000 mm; its largest difference over the shape targets 6.0313 mm; at rest in A at -35.426, -91.450, 17.559 mm.
+   ROW 2111 (skin): at rest B stands from A by 0.0000 mm; its largest difference over the shape targets 9.5090 mm; at rest in A at -36.483, -91.235, 17.261 mm.
+   ROW 2342 (skin): at rest B stands from A by 0.0000 mm; its largest difference over the shape targets 10.5549 mm; at rest in A at 37.363, -90.956, 16.639 mm.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

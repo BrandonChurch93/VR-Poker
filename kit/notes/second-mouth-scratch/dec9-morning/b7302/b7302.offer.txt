@@ -1,0 +1,49 @@
+b7302 offer, ON PAPER ONLY (B7302 (8)), the second mouth's builder. Not offered to a reader, not laid, not joined. No line of the check changes by it.
+THE CHECK: b7261/world.donnie.mouthpage.test.ts at 29fa5355 on scratch/mouth_builder_second-tools (sha256 baac098d2c43): the check as f0e620d0
+holds it (c030376fbaa1) with 4 lines changed: 926 (comment), 934 (the limit 37, 36), 1112 (the row's title), 1117 (each corner no more than its limit).
+
+1. ITS ROWS OF THE HOLD (two per tier; a run picks them by -t "film, the hold" or -t "rough, the hold")
+ ROW A, the corners: "<tier>, the hold: the px under Lum 40 of the mouth's piece in the box at each corner of his mouth are no more than the
+  approved F3's own in that box (10 x 6 px from the lip loop's corner point; right no more than 37, left no more than 36; B7247 (1))".
+  LIMIT: right 37, left 36, the lead's limit of record (B7247 (1)). No swing taken off. It also asks: shapes set over 0; the loop 8 rows or more.
+  WHERE: each head's own corner (B7302 (5)): the loop's row of most x (the picture's right) and of least x (the picture's left) on the head
+  under read. No row number is carried from one head to another.
+ ROW B, the line: "<tier>, the hold: the line above the tops of his upper teeth holds no px of the mouth's piece (the 4 px right above each
+  tooth's top under Lum 40; bar 0; the line's px on his skin printed with no bar)". LIMIT: 0 px of the piece; over 60 columns with a tooth's top.
+  Unchanged from f0e620d0's check.
+
+2. WHAT EACH ROW READS, ON WHICH HEAD FILE
+ FILM, db9ba1f1825a (the film head of 0743e0b4 and 07307998; on the joined line since 3022cca13, by c285.sh 12 u1):
+  ROW A RED: right 38 over 37, left 43 over 36; rows 2342 and 2111. MEASURED by the check itself (c282.sh 44 c282p, in bcbbbe7c's tree) and by
+  my page tool (c277.sh 40 c277p). ROW B green: 0 px of the piece; 115 px of line, all skin (no bar on skin). MEASURED, c282.sh 44 c282p.
+ FILM, 1b847a62d9b9 (the standing film; the film head of bcbbbe7c, a scratch commit, no ancestor of f0e620d0):
+  ROW A by my page tool: right 38, left 27; rows 2342 and 1705: it WOULD read red at the right by 1. By the scratch check: NOT RUN.
+  ROW B: green on the kept test's draw (c213.sh, label c213b): 7 px of line on skin. By the scratch check: NOT RUN.
+ FILM, three /tmp files of mine, in no commit, not placed, not offered: the trial 6a754a5a16ac 31 / 27; the third copy e7d3b2f24be6 30 / 27;
+  the fourth copy 1acd18b78820 30 / 27 (rows 2342 and 1705). By my page tool: not over. By the scratch check: NOT RUN.
+ ROUGH, 695d329a6621 (the rough head of bcbbbe7c's tree): by my paper 0 / 18: not over 37, 36. By the scratch check: NOT RUN.
+ ROUGH, the rough head of 07307998 (blob f233a81f): NOT DRAWN. UNKNOWN.
+ Whether the rough tier takes F3's limit is the lead's to rule: the scratch check reads both tiers against 37, 36.
+ The file's other 29 rows: as f0e620d0 holds them; not in this offer; not run by me in 07307998's tree.
+
+3. WHERE IT STANDS AND WHAT IS NOT SHOWN
+ The check's file stands on neither 0743e0b4 nor 07307998 (404 by gh api). The scratch check has run ONCE, in bcbbbe7c's tree, 232 s for the
+ film's two rows. It compiles against f0e620d0's src (c279.sh 24 t1; c281.sh 24 t2 with a control). Whether it loads in 07307998's tree: UNKNOWN.
+ Its print line ([mouthhold] ...) names the head as "the trial head <path>" when a file is handed in; it does not print the head's sha256.
+
+4. HOW THE RED ON db9ba1f1 WOULD BE CARRIED BY NAME, so that a whole read tells a new red from this one. Nothing of this is done.
+ WAY 1, no line changes. The row stays plainly red. The status names the red by four things: the row's title (ROW A, film); the head file's
+  sha256 (db9ba1f1825a, read by sha256sum before the run); the reason line as vitest prints it, "expected [ 38, 43 ] to deeply equal [ 37, 36 ]";
+  the ruling (B7302 (5)). A whole read holds a NEW red if any other row is red, or this row's reason line holds other counts than 38, 43, or the
+  head under read has another sha256. Weak side: a reader or a reading tool must compare; the whole read's count of red rows stays 1.
+ WAY 2, needs the lead's word (lines of the check would change and one file would be added). A record file beside the check, one entry:
+  row A, film, head sha256 db9ba1f1825a, right 38, left 43, B7302 (5). The row reads the sha256 of the head it was served. It stays RED whenever
+  a corner is over its limit: nothing turns green, no bar moves, no expected-fail mark. Only its reason line changes: it begins
+  "KNOWN RED of record" when the sha256 and both counts are the record's, and "NEW RED" in every other red case. A whole read then tells it
+  by text: lines that begin NEW RED must be 0; lines that begin KNOWN RED must be the record's entries and no more.
+ WAY 3, an expected-fail mark on the row: NOT offered by me. It would count a red as a pass.
+ MY WORD ON PAPER: Way 1 now; Way 2 if the lead wants the whole read to tell it without a reader's compare.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
+It calls nothing MET.

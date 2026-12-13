@@ -1,0 +1,18 @@
+COMMITS ON THE LINE OF 07307998cb2eca1b0b812caa47e09c7a6c1c002a THAT CHANGED public/assets/men/donnie-head.film.glb, newest first:
+   3022cca13 | 2026-12-07T22:43:46Z | parents b9939e9f8 | mouth: Donnie's second mouth for the join (the files of ca0c64e49 of agent/mouth-inside on b9939e9f)
+   dbbcddf7d | 2026-12-07T11:48:40Z | parents b8784816a | head (Donnie): the two head files alone on the join's tip b8784816, for the joiner (his word of 4:47 AM MT)
+   cd4c894d1 | 2026-12-06T21:04:31Z | parents be45b0d19 | Merge 29 (B1802): Sal a5cfb472 (3984bf4f heads), Vince a291090d (900bb6f7 pair + men:holds), Donnie 20fb5d52 (iris ring 6x), portraits redrawn
+   837976956 | 2026-12-06T19:21:29Z | parents 3868d8ba8 | Merge 27 (scratch): Donnie pair 80470bfa (iris disc + rough eyeLookDownRight fix)
+   689e5c5b0 | 2026-12-06T18:08:44Z | parents 00380d25e | Merge 26: Vince 69630091 (lower-lip fold) + Donnie 12e3c340/9e58ce90 (chin + rough positions-alone)
+   8e004e3f1 | 2026-12-06T08:40:52Z | parents 3c156fc53 | Merge 15: B1371 Sal smile brow bar & mix, Sal 6514a388a, Donnie 86a2d7839
+   5a4a60019 | 2026-12-06T06:55:15Z | parents 283224256 | Merge 10: Sal 4b72fb8a (94534cf2 lips + B1336(3) bound rough ear), Donnie 368d2233 (one-sided skin), drop Sal smile it.fails
+   0596fc2e5 | 2026-12-06T06:16:24Z | parents f9299b355 9b87ea133 | Merge 9: sound 9b87ea13, Sal b3af6b85 + cheekSquint 0.6, Donnie 59a92450, Bar (b) test, Sal 94 rows re-baked
+   c05cb12fa | 2026-12-06T04:51:24Z | parents e8f72fa8e | Merge 7 (B1300 (1) / B1303 (3)): Sal 5a3e7e62 + Donnie 3d07821d; remove Sal (3) & Donnie (2 remaining) it.fails marks
+   406cd3013 | 2026-12-06T04:12:45Z | parents 048b3f94e | B1285 (3): Merge 6 heads (Sal 49bc8ff0, Donnie f0bc1019; Vince held at Merge 5)
+   2a4d43b1e | 2026-12-06T02:15:12Z | parents 5c11768fe | Merge 4 (B1232/B1241) + B1231 F2/F3/Sal sheet bars & Place 2 rough cast
+   d892edf07 | 2026-12-06T00:25:28Z | parents bfece1cb1 | Merge Sal c615e46b and Donnie 80c566f2 heads + holds + rest proofs (B1189 (2))
+   9969ad3d0 | 2026-12-05T23:47:06Z | parents 28ac30b5f | Integrate Tripo heads (Sal 2037e4b00, Vince a43e6c45b, Donnie cba019604) into game
+   83ae49198 | 2026-12-05T11:29:21Z | parents de683f0b5 | Donnie's head: the two files of 997bbba8 (agent/head-donnie): the film file of 8af56a3e (the blink covers the eye, the eye's corners), the rough file in 4 draws with its skin named as the film file names it and the word on which mesh casts on each glTF mesh (B624)
+   83cba7ffc | 2026-12-05T07:40:32Z | parents 6dd0f7f94 | Men's heads: Donnie's files at b60e7983 and Vince's at 233d9335 taken by file; a test counts what each head casts; neck.mjs
+   92c109be3 | 2026-12-05T07:11:37Z | parents 123a99868 | Vince's and Donnie's built heads on their bodies (B480, B497)
+rc of the read: 0

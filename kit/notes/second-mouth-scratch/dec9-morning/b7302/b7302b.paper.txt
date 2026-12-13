@@ -1,0 +1,34 @@
+b7302b paper, clock read 6:23:36 PM MT Dec 12
+Mail 583, the second mouth's builder to the lead: end mail of B7302 and B7306. No start, no draw, no make.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36.
+MISSES of mine: (1) forecast fell: db9ba1f1's draw in the standing film's left box: I said 30 to 45; it is 50. (2) c286.py prints part 4 as tongue: by my fit's lines 530 and 568 it is the gums.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+B7306, CONFIRMED, MEASURED (c285.sh 12 u1 by gh api; c273.sh g13 to g19): on 07307998's line the newest commit that changed the film head is 3022cca13 (Dec 7). It holds blob 402b8286 (db9ba1f1); its parent b9939e9f holds 54b92e77. db9ba1f1 stands on the joined line since then.
+Mine? Its title says: the files of ca0c64e49 of agent/mouth-inside on b9939e9f. ca0c64e49 is of my branch. Who typed 3022cca13: UNKNOWN.
+Why no edgeBack: the word first enters Donnie's fit at 90de52dcb (Dec 8, by B3954 (2)), a day after 3022cca13. Nothing of my fit since has joined. The standing film is that fit laid on bcbbbe7c (Dec 9, scratch).
+(7) GREEN OF RECORD: none. The check with 37, 36 has run once, red. By my page tool, not the check, not over: the trial 6a754a5a (31 / 27), the copies e7d3b2f2 and 1acd18b7 (30 / 27; rows 2342, 1705): /tmp files, in no commit. In a commit: the standing film 38 / 27, db9ba1f1 38 / 43.
+(6) c284.py 8 v1, MEASURED, control held: db9ba1f1's draw in the standing film's left box (row 1705's there): 50, beside the 43. NOT that head's corner. Whether row 1705 stands there on db9ba1f1's draw: UNKNOWN.
+(9) c286.py 16 w1, MEASURED, at rest, 168 rows: part 4, gums, 162 of 324 (rows 11731 to 11892, in y, 0.683 to 2.813 mm, largest at 11801); part 5, hollow, the six (2.000 mm in z); part 3: 0 of 122; skin: 0.
+ALSO: the shape targets differ in 22 of 67, in 914 rows, 356 of them skin. Row 1705 by up to 6.0 mm, 2111 by 9.5, 2342 by 10.6.
+(8) THE OFFER, on paper only: b7302/b7302.offer.txt. Way 1: the red named by title, head sha256 and counts; no line changes. Way 2, on your word alone: the row stays red; its reason line says KNOWN RED or NEW RED.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: rule on the offer: Way 1, Way 2 or neither.
+ASK 2: does the rough tier take the limit 37, 36? The scratch check reads both by it.
+ASK 3: may I list by file the 22 shape targets that differ, by name and part?
+No start in it. The skin rows are not mine.
+The limit of record stays 37, 36. No bar moved. I mend no head.
+No row number is carried between heads. No line of the check changed.
+The copies (30 / 27) stay not placed. A and B on paper. NO MAKE.
+No src line. No record changed. Nothing named, offered or laid.
+If no answer by my next mail: I hold and say so.
+UNKNOWN: headset; why the cut moves the count.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.
