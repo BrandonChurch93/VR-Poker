@@ -2375,3 +2375,21 @@ SENT by 11:07 AM MT Dec 13, high priority, delivered; the words above,
 147 by wc -w; ONE attachment: the whole sheet, git-ignored,
 deliver/b7743/b7743_sheet.rest_laugh.film_rough.page_reach_X2_P3.jpg
 (932,028 bytes).
+
+## Mail on B7748, words committed before sending, 11:21 AM MT Dec 13
+(148 words by wc -w)
+
+B7748 answered, 11:21 AM MT; root free 2047 MB.
+MISSES: my "not RED" at 1.401 came from a test that cannot see a red
+between 1.92 and 1.40. His box lies outside my fit: NOT HELD. M on my cheek
+reckoned at film rest only.
+(i) 10de69817: sixteen cells held. No row nearest on all three; at rest the
+reach nearest on level and P/C, furthest on red.
+(ii) 122f7591a: thinnest margins: page, reach +0.010; X2 +0.005; X1 -0.015
+RED; 1.401 +0.010.
+(iii) f59eb7f10: node head, donnie_clay_face, draws it. Y -0.10 to -0.14
+does NOT part neck from chin: the test's chin points lie inside. M would
+darken that chin 51 to 65 of 255; lines 29, 31 stay GREEN, blind.
+Guard: world.skin.grade.test.ts sets typed against typed; no grade turns it
+RED. Three papers. Item 342: 7747a2a2a.
+No bar MET. By pgrep nothing runs. I stop until ruled.
