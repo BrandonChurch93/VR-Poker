@@ -1720,3 +1720,5 @@ Guard: your "721 stay"; my paper: 721 is the count, 673 stay.
 (3) Not blind; by a pushed script.
 Item 295 at 743b4b306. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 10:05 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
