@@ -4580,3 +4580,5 @@ two ends, and the floor does not reach it. So what 45.64 named as able to move (
 file not able to move by the floor. NOT RUN.
 NOT READ: the other 134 folds less this one (133); the seat's px; any check of record; a type check; a build.
 A read on scratch calls no bar MET. af45489e, f4ea5788, fe5aba7b, 741d931e: scratch, not named, not offered, not laid.
+A WRONG CITE IN 45.67 (6)(a), set right here: the seconds are those of 45.51's rows (the 15 starts on fe5aba7b), not
+of "45.52 to 45.54". The numbers are as written.
