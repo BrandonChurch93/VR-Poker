@@ -1,0 +1,31 @@
+X = 07307998 by its list /tmp/l99/c299py.w1.tree.json (21433 blobs); Y = bcbbbe7cec31e2bd19432646fd0917d77837c39b in the store of /tmp/wtJ (no fetch). Thin tree of X: /tmp/t073.
+FILES THAT DIFFER between X and Y by git id: 2 of 2. FORECAST (b7504.paper.txt): at least one.
+pipeline/mouth/fit_mouth.py: at X id 64c974808f5d (the clone store, id counted from the bytes AGREES); at Y id 0c67b618e4a6 (the clone store, id counted from the bytes AGREES).
+   pipeline/mouth/fit_mouth.py DIFFERS: Y 1659 lines, X 1471 lines; 13 places; lines of Y not in X: 192; lines of X not in Y: 4.
+   places (Y lines / X lines): 571 to 578 / after 570; 598 to 600 / 590 to 590; 603 to 603 / after 592; 614 to 648 / 603 to 603; 651 to 651 / after 605; 653 to 701 / after 606; 800 to 806 / 705 to 705; 1185 to 1204 / after 1083; 1279 to 1298 / after 1157; 1408 to 1423 / after 1266; 1435 to 1441 / 1278 to 1278; 1458 to 1475 / aft
+pipeline/mouth/fit/donnie.json: at X id d08275491f22 (the clone store, id counted from the bytes AGREES); at Y id 0e59bdb17326 (the clone store, id counted from the bytes AGREES).
+   pipeline/mouth/fit/donnie.json DIFFERS: Y 358 lines, X 291 lines; 6 places; lines of Y not in X: 68; lines of X not in Y: 1.
+   places (Y lines / X lines): 164 to 166 / after 163; 189 to 200 / after 185; 209 to 211 / after 193; 289 to 297 / after 270; 300 to 315 / 273 to 273; 329 to 353 / after 286
+   fit_mouth.py Y 571:     # upperShiftMmByTier {tier: [x, y, z]}: on that tier alone the upper row and its gum go that much further, the
+   fit_mouth.py Y 572:     # piece's own millimetres, on top of upperShiftMm (B4178 (4)(ii): a head whose film lip stands lower over the row
+   fit_mouth.py Y 573:     # than its rough lip does). The scale of `upperRow` is taken about the biting edge where both shifts leave it.
+   fit_mouth.py Y 574:     # A fit without the knob, or a tier it does not name, is left byte for byte as it was.
+   fit_mouth.py Y 575:     ust = (fit.get("upperShiftMmByTier") or {}).get(a.tier)
+   fit_mouth.py Y 576:     if ust is not None:
+   fit_mouth.py Y 577:         V[upper_rows] += np.array(ust, float)
+   fit_mouth.py Y 578:         report["upperShiftMmByTier"] = {a.tier: list(ust)}
+   fit_mouth.py Y 598:         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float); ends_back = None
+   fit_mouth.py Y 599:         if ust is not None:
+   fit_mouth.py Y 600:             sh = sh + np.array(ust, float)
+   fit_mouth.py X 590:         sh = np.array(fit.get("upperShiftMm", [0, 0, 0]), float)
+   fit_mouth.py Y 603:         y_base = V[:, 1].copy()                                  # the heights before the roots' and the ends' knobs, for `edgeByTier` alone
+   fit_mouth.py Y 614:             kx = np.full(int(upper_rows.sum()), float(rb["k"]))
+   fit_mouth.py Y 615:             # "across" {"fromMm": x0, "toMm": x1}: the roots' k holds from the row's middle out to x0 (the piece's millimetres from
+   fit_mouth.py Y 616:             # its middle line, after `x`), and rises evenly to `y` at x1 and beyond: toward the row's ends, where this head's lip
+   fit_mouth.py Y 617:             # lifts higher over the teeth than at the middle, the roots stand as tall as without the knob, so that the gum above
+   fit_mouth.py Y 618:             # them stays behind the lip (B2941 (3)(b), (4)(a)). A tier's knob without "across" is left byte for byte as it was.
+   fit_mouth.py Y 619:             ac = rb.get("across")
+   fit_mouth.py Y 620:             if ac:
+   fit_mouth.py Y 621:                 x0 = float(ac["fromMm"]); x1 = float(ac["toMm"]); t_ = np.clip((np.abs(V[upper_rows, 0]) - x0) / max(1e-9, x1 - x0), 0.0, 1.0)
+   fit_mouth.py Y 622:                 kx = kx + (ky - kx) * t_
+c307.py: 243 lines left out of this print; all 273 lines in /tmp/l99/c307py.f1.full.txt; exit 0

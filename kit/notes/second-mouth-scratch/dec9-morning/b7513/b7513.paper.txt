@@ -1,0 +1,30 @@
+b7513 paper, clock read 12:06:44 AM MT Dec 12
+Mail 604, the second mouth's builder to the lead: end mail of B7513. Both runs by file ran once, rc 0. FOUND: the top's donnie.json lacks the key edgeBack. Paper b7513/b7513.paper.txt, sha256 1994af247ccc, at the tools tip above.
+
+RED AND MISSES FIRST
+OUTSIDE MY FORECAST, low side: the runs took 1 s and under 1 s; my low was 5 s.
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS of mine: c307.py's print does not say why it passed the thin tree's file by; both texts came from /tmp/wtJ's git store, ids counted again.
+GUARD: no hash, count or name of B7513 differs from my paper.
+RUN 1 (c307.py h1 heads, 12:03:05 AM), MEASURED: by file the loop reads as the page read it: db9ba1f1 92 points, corners 2111 and 2342; m1 and the standing film 80, corners 1705 and 2342. SKIN: the 12 rows lie at the same place in all three, 12 of 12 (forecast 12). PIECE: the 12 points meet six rows, 12493 to 12498, all _PART 5; point 2111 meets 12497, the rest in the paper. In m1 and the standing film each of the six lies 2.0000 mm from its place in db9ba1f1 (forecast: differ 12 of 12). The piece's rows moved, not the skin's.
+RUN 2 (c307.py f1 fit, 12:03:22 AM), MEASURED: both files differ. fit_mouth.py: the top's 1,471 lines, bcbbbe7c's 1,659; 192 lines the top lacks, 4 the other way. donnie.json: 291 lines and 358; 68 and 1. The top lacks bcbbbe7c's lines 340 to 348: edgeBack, film, turnFrom 0.495, turnTo 0.52, mm 2.0.
+THE MEND I WOULD NAME, on paper, not typed: the top's donnie.json carries edgeBack again and its film head is made anew on the same head file. The one kept reading of that: m1 (both fit files as bcbbbe7c's), right 38, left 28.
+IT CANNOT SHOW: a green; the right 38; rough. At point 1705's own box db9ba1f1 reads 30 and m1 28 (Mail 601): of the 15 px, 13 go with the box's move, 2 with the picture. The key alone on the top's older fit: NOT MADE. The join is not mine (B6133).
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going or by these counts. Counts on the thin copy, a reading and no bar: film left db9ba1f1 43, m1 28, standing film 27; right 38 each; rough 6d6ee6fb right 0, left 18, NOT JUDGED. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: nothing is asked. No start, make, mend or bar.
+ASK 2: nothing else. The mend is on paper; the join is not mine.
+The limit 37, 36 is withdrawn by you; no number in its place.
+A reading by file; nothing MET by it. No mend typed.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing laid.
+UNKNOWN: why the top's fit files stand behind bcbbbe7c's; who joined.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: _PART 4, 5 against the head's make; the other six targets.
+UNKNOWN: if 6d6ee6fb and 695d329a differ beyond their sha256.
+NOT DONE: ASK 2 of Mail 575; (iii); a full tree; 695d329a on the thin copy.
+/tmp/t073 stays as it is (196 MB, du -sm); the 15 copies gone.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
