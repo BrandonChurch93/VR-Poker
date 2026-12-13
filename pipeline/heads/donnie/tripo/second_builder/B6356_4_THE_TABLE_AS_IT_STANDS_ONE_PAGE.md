@@ -9262,6 +9262,44 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   WHAT IT CANNOT GIVE: two roads together; a light's colour in a
   level road; another seat, man or tier; a choice. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+304. Added 12:06 AM MT Dec 13: B7515 4, by paper alone: the ten roads by file,
+  R6 beyond the patch, one start named, roads not taken.
+  MY MISSES FIRST. (1) B7508's paper said of R6 "which numbers
+  aim it NOT READ". Read now: there is NO sideways number; the
+  men's spots lie on each seat's own line (lights.ts 977 to
+  994), and dr, tr, dy, ty are shared by the three men. So R6
+  needs a line of the light's file. (2) The R6 model moved the
+  PATCH's px alone and laid no light; beyond the patch it shows
+  nothing. (3) nx is in the head's own file frame; how it lies
+  in the room NOT READ. (4) Which builder a file is, UNKNOWN by
+  file. (5) The named start NOT TRIED.
+  B7515 4, by paper alone: zero starts, no draw, no tool over a
+  still. Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95.
+  (a) Ten roads by file: R1 src/core/sampler.ts; R2, R3
+  config/look.json; R4 look.json and lights.ts; R5 lights.ts
+  969; R6 lights.ts; R7 lights.ts 157, 158 (closed, B7431 1); R8
+  lights.ts 1410 to 1427; R9 and R10 head files of mine (R9
+  closed NOT MET). Eight not mine, two mine.
+  (b) R6 beyond the patch. MODEL: PATCH 1.9142 with the CHEEK
+  held; nothing else. By hand: a light square on the patch lays
+  about 0.70 as much on the cheek (nx 0.641 over 0.914): cheek
+  level 0.5597 to about 0.86, more red clip, so the drawn ratio
+  would not be the model's 0.9865. By file: the fill casts no
+  shadow, cone 14 degrees, no fade with range; from the seat's
+  side Sal and Vince lie outside the cone by a sum (seats'
+  distance NOT READ); from behind him Vince's face would lie in
+  it.
+  (c) ONE start named, not started: two runs, the kept two-run
+  tool, Donnie's own fill moved to the seat's side of his head
+  as served, times 2 (X) and times 3.5 (Y); no light added, no
+  line under src. Low 195, high 235, bound 330 (340 by timeout).
+  Forecast by hand: X PATCH 1.8 to 2.7; Y 1.5 to 1.95; CHEEK
+  below 1.9404.
+  (d) Not taken, my reading: R1, R2, R3, R4, R5, R7, R8, R9,
+  R10, a line each in the paper. R6 is left, NOT chosen: its
+  drawn ratio is not known.
+  The patch stays FOUND, NOT MENDED. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

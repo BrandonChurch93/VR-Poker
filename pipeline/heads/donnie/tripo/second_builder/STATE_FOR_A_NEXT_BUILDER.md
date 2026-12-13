@@ -5725,3 +5725,7 @@ Not granted: any start; any draw; any line under src; a light added; any word to
 Nothing named, offered or laid. Nothing MET.
 Mail by 12:32 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7515 4: the second roads' paper pushed, 12:06 AM MT Dec 13 (B7515; item 304)
+
+Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; by paper alone, zero starts. R6 needs a line of the light's file (no sideways number; the men's specs are shared). One start named, not started. Item 304 holds the line. No road chosen; the patch FOUND, NOT MENDED.
