@@ -1,0 +1,20 @@
+B7693, READS AND CHECKS OF THE SECOND TABLE BUILDER, named before
+they are made. Dec 13, Mountain Time. NOT CAST by the first table.
+
+ROUND 1 NAMED at 7:48:19 AM MT, nothing of it made yet. No start in it.
+ a. my probe /home/user/probes/zz_potcast.print7.test.ts read at
+    l.20 to 40, l.176 to 260 and l.336 to 346, each line cut at
+    260 letters (to add the eighth print's lines).
+ b. src/scenes/table/kinds.ts on 07307998 l.160 to 172 (yawOf, how
+    it is asked; read once under B7674 at l.166 to 170).
+ c. the eighth print made as a copy of the seventh with the lines
+    named in b7688.paper.txt added and nothing else:
+    /home/user/probes/zz_potcast.print8.test.ts; its diff against
+    the seventh kept as b7693.probe.diff.txt and read whole; parsed
+    by node_modules/.bin/esbuild <it> --log-level=warning
+    > /dev/null; its sha256.
+    P8 the parse gives exit 0 and no line on its error side.
+ d. /tmp/b7693.sh made of /tmp/b7679.sh by sed (the probe's path,
+    sha256 and word, the names b7679 to b7693, the head line);
+    bash -n; read by its diff.
+ The start is named in round 2, after the sha256 is pushed.
