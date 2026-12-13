@@ -78,3 +78,7 @@ ROUND 6 MADE: b7584.paper.txt l.56 to 106; the last 8 lines of
  b7606.raw.txt (it has 116 lines, not 112 as written above).
 ROUND 7, written 3:20:43 AM MT: of my own prints, b7593.paper.txt,
  whole (for the 9 steps down as that paper lists them).
+
+ROUND 7 MADE: lines of b7593.paper.txt found by a search for
+ the steps down (l.48 to 55 used). No further read. The paper
+ is b7606.paper.txt, pushed with this line.
