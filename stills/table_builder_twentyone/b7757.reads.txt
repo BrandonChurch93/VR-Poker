@@ -127,3 +127,7 @@ ROUND 7, named at 11:38:07 AM MT, before any of it is made
  7c. git, numbers alone: git diff --numstat 07307998 bad9bef0 --
      tests (do the rows of potfree differ between the two).
  Nothing else is read in this round.
+
+ROUND 7 as made, written at 11:38:53 AM MT
+ 7a, 7b, 7c made as named. 7c prints no row: the tests are the same
+  on 07307998 and bad9bef0.

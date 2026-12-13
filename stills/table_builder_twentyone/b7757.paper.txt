@@ -129,3 +129,47 @@ D. STATE
  bar or pin of record changed. Nothing sent to anyone but the lead.
  references/approved: status 0 lines, 15 OK. MY DEFAULT: I go on to
  4 and 5 on paper, by file, each read named first.
+
+E. ADDED 11:38:53 AM MT. Nothing above this line is reworded.
+ CORRECTION to 1's forecast: I had read 8 of table.landing's 13
+ lines when I wrote that they "are of gapBetween itself". All 13
+ are read now: l.1 and 28 are the file's head (where a thing Sal
+ sends comes to rest), l.307 to 416 gapBetween's rows, l.461 to 473
+ hullOf's. None counts the pot's pairs. The three hands files the
+ search named are not read: UNKNOWN.
+ ADDED to 1's forecast, BY FILE (joined top; the tests are the same
+ on bad9bef0: git diff --numstat 07307998 bad9bef0 -- tests prints
+ no row):
+  - potfree l.76 to 95 holds the seeking's own rule in its title
+    ("each piece goes to potPlace(n), or from there on to the first
+    place clear of the two low cards that no piece before it
+    took"). So ANY mend in the seeking that passes over a place for
+    a stack of the heap turns l.91 red; the row states the rule,
+    and a row of record is changed only by the lead's word.
+  - a mend in the laying alone (things.ts) leaves untouched what
+    potfree reads (where each piece is SENT): by file l.91 and
+    l.180 stay as they are. Held weakly: no run.
+ 5. THE FALL-BACK OF THE SEEKING (joined top money.ts l.243 to 247;
+    the form's l.261 to 264 are the same lines)
+  BY FILE: when none of the 97 places is free of what the heap did
+  not lay, the piece goes to the first place no piece holds and
+  that is clear of the two cards, whatever else lies there. The
+  file's own comment (l.186 to 191) and the row potfree l.133 to
+  161 say when: the keys staked in the heap's middle, the men
+  pushing 45 stacks. That row holds the cards alone (3 mm); it
+  does not read a stack against the keys. So by file, with the
+  keys staked, stacks are sent into the keys' outline. How many,
+  and how it is drawn from the seat: UNKNOWN (no run, no still of
+  mine; the row prints its own count in its log, which I hold not).
+  On the form the same lines were reached with one stack of the
+  player's in the ring (CARRIED, the first table's run).
+  THE LEAST MEND BY FILE: none typed; its lines UNKNOWN. Where it
+  would fall: l.243 to 247, 5 lines, which today read "held" and
+  the two cards and not the list of l.223.
+  FORECAST BY TEST, by file, no run: potfree l.133 to 161 reads the
+  cards alone and would stay as it is while the cards are kept
+  clear; potfree l.163 to 187 (the player's stack in the ring) are
+  not reached by the fall-back on the joined top if they are green
+  there (STATED by carrying: the reds are on the form). Whether a
+  place can be had at all with the keys in the middle: UNKNOWN; the
+  comment says their outline bars most of the heap's places.
