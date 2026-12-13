@@ -1,0 +1,6 @@
+BOUND L x 1317..1357, y 613..630: 738 px. CARD BACK (25): 07307998 652, H 0. PAPER: 07307998 22, H 738. FELT: 07307998 0, H 0
+BOUND R x 1478..1539, y 650..675: 1612 px. CARD BACK (25): 07307998 630, H 23. PAPER: 07307998 478, H 1433. FELT: 07307998 140, H 28
+THE BAND y 521..640, bound L left out: dark (45) on 07307998 and PAPER on H: 390 px; their bound x 1201..1534, y 586..636
+THE BAND the other way: dark (45) on H and PAPER on 07307998: 363 px; their bound x 1209..1378, y 632..640
+PAPER on H: the highest row of the box with 20 PAPER px or more: y 521
+PAPER on 07307998: the highest row of the box with 20 PAPER px or more: y 521

@@ -1,0 +1,32 @@
+# b7734hide2.py: the second tool on my two kept whole stills at 14900 (B7734 6 (iii)). No draw, no start.
+# Rule and forecasts: b7734.reads.txt, round 6a, pushed first.
+import hashlib, sys, re
+import numpy as np
+from PIL import Image
+D = "/home/user/stills/b7728"; X0, X1, Y0, Y1 = 1164, 1554, 521, 861
+want = {}
+for l in open("/home/user/prints/b7728.cut.raw.txt"):
+    m = re.match(r"PLAIN WHOLE (\S+) \d+x\d+ sha256 (\w+)", l)
+    if m: want[m.group(1)] = m.group(2)
+pic = {}
+for s in ("13599457", "07307998"):
+    f = f"{D}/strip.t14900.s2.{s}.rough.png"; h = hashlib.sha256(open(f, "rb").read()).hexdigest()
+    if want.get(f) != h: sys.exit(f"{s}: the still is not the one the cut printed")
+    pic[s] = np.asarray(Image.open(f).convert("RGB")).astype(int)
+H, J = pic["13599457"], pic["07307998"]; C = np.array([134, 62, 55])
+def felt(a): return (a[..., 1] - np.maximum(a[..., 0], a[..., 2])) >= 12
+def paper(a): return (a[..., 0] >= 150) & (a[..., 1] >= 120) & (a[..., 2] >= 80) & (a[..., 0] - a[..., 2] >= 20) & ~felt(a)
+def tight(a): return np.abs(a - C).max(axis=2) <= 25
+def wide(a): return np.abs(a - C).max(axis=2) <= 45
+for name, (a, b, c, d) in (("L", (1317, 1357, 613, 630)), ("R", (1478, 1539, 650, 675))):
+    h, j = H[c:d + 1, a:b + 1], J[c:d + 1, a:b + 1]; n = h.shape[0] * h.shape[1]
+    print(f"BOUND {name} x {a}..{b}, y {c}..{d}: {n} px. CARD BACK (25): 07307998 {int(tight(j).sum())}, H {int(tight(h).sum())}. PAPER: 07307998 {int(paper(j).sum())}, H {int(paper(h).sum())}. FELT: 07307998 {int(felt(j).sum())}, H {int(felt(h).sum())}")
+h, j = H[521:641, X0:X1], J[521:641, X0:X1]
+keep = np.ones(h.shape[:2], bool); keep[613 - 521:631 - 521, 1317 - X0:1358 - X0] = False
+m = wide(j) & paper(h) & keep; ys, xs = np.nonzero(m)
+print(f"THE BAND y 521..640, bound L left out: dark (45) on 07307998 and PAPER on H: {int(m.sum())} px" + (f"; their bound x {X0 + xs.min()}..{X0 + xs.max()}, y {521 + ys.min()}..{521 + ys.max()}" if m.sum() else ""))
+m2 = wide(h) & paper(j) & keep; ys, xs = np.nonzero(m2)
+print(f"THE BAND the other way: dark (45) on H and PAPER on 07307998: {int(m2.sum())} px" + (f"; their bound x {X0 + xs.min()}..{X0 + xs.max()}, y {521 + ys.min()}..{521 + ys.max()}" if m2.sum() else ""))
+for s, a in (("H", H), ("07307998", J)):
+    p = paper(a[Y0:Y1, X0:X1]); rows = np.nonzero(p.sum(axis=1) >= 20)[0]
+    print(f"PAPER on {s}: the highest row of the box with 20 PAPER px or more: y {Y0 + rows.min()}")

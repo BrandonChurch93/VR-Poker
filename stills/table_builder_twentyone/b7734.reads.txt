@@ -191,3 +191,25 @@ ROUND 6, named at 10:45:17 AM MT, not yet made (no start)
      W2 bound R: H has fewer than half of 07307998's.
      W3 the band: 300 to 900 px of the dark colour on 07307998
         are PAPER on H; the other way under 50.
+
+ROUND 6 as made, written at 10:46:46 AM MT
+ 6a made: /tmp/b7734hide2.py written, parsed, run once:
+ python3 /tmp/b7734hide2.py > b7734.hide2.raw.txt, exit 0.
+ W1 STOOD: bound L, CARD BACK px 07307998 652, H 0.
+ W2 STOOD: bound R, CARD BACK px 07307998 630, H 23.
+ W3 FELL IN ITS SECOND HALF: 390 px dark on 07307998 are PAPER
+    on H (forecast 300 to 900: stood); the other way 363
+    (forecast under 50: FELL). Written and pushed here before
+    any further read.
+ The tool's last two lines (the highest row with 20 PAPER px: y
+ 521 on both) say nothing of the pile: my PAPER rule takes
+ something at the box's top. Not forecast, not used.
+ROUND 7, named at 10:46:46 AM MT, not yet made (no start)
+ 7a. the line numbers alone, in money.ts at 07307998, of:
+     'export const freePotPlace', 'const free =', 'const held',
+     'const offTheCards', 'HEAP_TRIES =', 'HEAP_AT_M =',
+     'const n = potOf', 'notTheHeaps.push', 'lows.push',
+     'heapAt.push', 'return first'.
+ 7b. a search of my own paper b7728.paper.txt: grep -n
+     'freePotPlace', the lines so found printed (whether it
+     names l.199 where the file has another line).
