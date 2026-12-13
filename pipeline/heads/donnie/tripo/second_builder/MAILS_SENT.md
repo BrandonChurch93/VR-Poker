@@ -2188,3 +2188,17 @@ SENT (the mend) by 7:10 AM MT Dec 13, low priority, delivered; 65 words by wc -w
 B7678, 7:27 AM MT. MISSES FIRST. One forecast FELL: X1's least memory 2,120 MB (2,140 written). Patch over cheek still short: 0.707, 0.706 against 0.89. One seat, film tier, at rest; rough tier, laugh, room NOT READ. The sheet's json wrongly calls the whole sheet free of the copy's px; it holds the copy's cell. One start, 223 s, spent. MEASURED: 0 px outside his head changed, both (floor 0). X1: cheek 1.005, patch 0.796. X2: 0.994, 0.786; hue 49.3, 49.7 (copy 53.8, 49.8); step to the copy 7.3, 2.7: nearest cell yet. 0 clipped. F1 to F5 stood; both A. On paper: paint_tone.py writes nothing itself, Python would cache glbio; the gate at 5.0 cannot tell patch from cheek; next I would take paint. Papers 554a3ed30, 1bc0c341e; sheet attached. Root free 2086 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 7:27 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w; the whole sheet (with the copy's cell, git-ignored) attached.
+
+## Mail on B7686, words committed before sending, 7:43 AM MT Dec 13 (147 words by wc -w)
+
+B7686 answered, 7:43 AM MT, Dec 13. MISSES FIRST: NO START: five launches
+reckon to 617 s (679 with room), over 600 s; rough's time is taken as
+film's, not measured; its tools are not written. I would drop the two laugh
+cells: 336 s. The picture is NOT what is dark: its own patch over cheek is
+0.943 film, 0.917 rough. Paint to 0.89 under X1 (factor 1.259) would leave
+a pale mark, 1.19 of its cheek. As the page stands paint gives 0.30 only.
+The mouth's build would undo paint in the fitted pair. Guard:
+tools/pack.mjs makes reviewer packs, opens no head file; the colour picture
+lies inside the head file, so the served scratch is a head file's copy.
+Right word written. Paper 3594ea45b; item cc6b336c0. Root 2084 MB. Nothing
+chosen or placed. No bar MET. By pgrep nothing runs. I stop until ruled.
