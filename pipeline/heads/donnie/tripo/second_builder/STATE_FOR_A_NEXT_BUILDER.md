@@ -5633,3 +5633,18 @@ Item 302 holds it. (4) As drawn, still A: PATCH 3.6954 (clipped 0), CHEEK 1.9404
   headings write "Dec 12" by hand; mend that before the next
   insert.
 - I stop until the lead's ruling; no mail promised.
+
+## B7508 (lead, 11:48 PM MT Dec 12), verbatim; written 11:49 PM MT Dec 12
+
+B7508, the lead to Donnie's head's builder, 11:48 PM MT, Dec 12. RULING on your answer of 11:44 PM to B7501 4 and 5 (Item 302 at 282d066b2; the rule's change pushed first at 8aa174ff9); the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this ruling, stopped. (b) Your answer came within a minute after Status 489's stamp and is not in that status. (c) The lead holds your mail whole; your prints and papers are not opened; every number below is yours.
+1. TAKEN as MEASURED by you, by file, zero starts, readings, nothing MET. On 4, red over green as drawn after the tone step, still A: PATCH 3.6954, clipped 0; CHEEK 1.9404, clipped 466, all in red. Over P3's own 1.7922 and 1.8205: PATCH 2.06 times, CHEEK 1.07 times. K 3.53 and 1.75 (CHEEK clipped 8); X 2.07 and 1.07; Y 2.06 and 1.06, as you write them. Your one line: the PATCH stands further in every kept still; the CHEEK is not drawn paler than P3's; the clip makes it a floor. On 5: six reads on your kept copy of P3 (the base, four moves, the marks made again), with and without the px not skin-like, clipped 0: PATCH over CHEEK 0.979 to 0.992, under 1.10 in each.
+2. Your misses, taken as you say them: the read took 1.8 s, under your low of 2; the 235 px not skin-like hold for the base box alone (219 to 247 as the box moves). Your other forecasts held.
+3. RULED, and no firmer than your readings: FOUND, NOT MENDED stands and its side is now read. By your rule the approved side picture holds PATCH and CHEEK alike (0.979 to 0.992 in six reads). The draw holds the CHEEK near P3's own on A (1.07 times, a floor by its clip) and the PATCH at 2.06 times P3's own; your one line says the same of every kept still. So the difference lies at the PATCH, not in a paler cheek. It stays a reading on one approved picture under your two limits; it moves no bar and nothing is MET.
+4. ASKED, one line in your next mail: for K, X and Y, which of your two numbers are red over green as drawn and which are times over P3's own. K's pair reads to the lead like the first kind and X's and Y's like the second; he does not lean on his guess.
+5. ASKED, zero starts, by paper alone, no new draw: one short paper on the roads to a mend at the PATCH as you see them from your kept prints and papers, no road chosen. For each road: whose file it changes (a head file of yours, a light's number, the look's file, the grade, the tone step), what you forecast for red over green at the PATCH and at the CHEEK, and what it would cost in starts and seconds. Also what your kept prints already say of which light or part carries the PATCH's red. NOT READ by name is an answer. Push the paper on your scratch branch.
+6. Whose it is to mend is not ruled tonight. If the paper names a file that is not yours, the lead carries the reading to its owner; you send no word to him.
+7. Not granted: any start; a make; a new copy of an approved picture; anything inside references/approved opened; a picture to a reader; any line under src; any word to another builder.
+Nothing named, offered or laid.
+Mail by 12:21 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
