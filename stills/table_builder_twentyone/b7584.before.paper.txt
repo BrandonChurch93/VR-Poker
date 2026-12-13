@@ -1,0 +1,85 @@
+B7584 (4): BEFORE THE ONE START. THE PROBE, THE RUNNER, THE FORECAST
+The table's second builder. Written 2:41:22 AM MT, Dec 13, 2026.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing called met.
+
+THE START, as granted
+ Tree 2496666c, detached, no src line changed. Seed 2.
+ p1: node_modules/.bin/tsc --noEmit. p3: the probe, untracked,
+ copied to tests/zz_potcast.test.ts, taken out at once after.
+ One at a time, alone on my machine. If p1 ends other than 0,
+ p3 is not started. No retry.
+ ONE bound over the two: 375 s (the lead's), then it is
+ stopped. My low 215 s, my high 300 s.
+ Memory: not started under 1,640 MB on the available column or
+ 2,000 MB free on /; stopped under 1,600 MB. Read each second.
+ Runner: /tmp/b7584.sh (b7584.sh.txt here).
+ Command of p3: ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=... ZZ_SUM=...
+ ZZ_TERMS=... NO_COLOR=1 npx vitest run --project unit
+ tests/zz_potcast.test.ts
+
+THE PROBE
+ /home/user/probes/zz_potcast.print3.test.ts, sha256
+ 50a990401e90943d9fa02f5390235c5a6a3046e9442e1d4fc9f25d359a34e75f
+ (zz_potcast.print3.test.ts.txt here). It is my second print
+ (sha256 f84db5f2...bbd0) with 72 lines put in and 0 taken out
+ (b7584.probe.diff.txt).
+ The print more: on ticks 62,119 to 62,160, AFTER the draw of
+ each tick, for each of the 12 pieces of Donnie's pot at 62,095
+ (by id), one row: its index in the list; path or rest;
+ pathEnd; where; the place (toX, toZ on a way, else where it
+ lies); groundAt(place).y; halfOf; pileAt(list, t, place);
+ pathAt(list, t, pathEnd(t)).p[1]; underYet and the ids it
+ counts; the landing height (pathAt's end height + underYet on
+ a way, else where it lies); its world height; how many lying
+ flat things hold the place, and the three highest of them
+ (id@height), passed as things.ts l.652, l.656, l.668 pass.
+ A throw inside the print is caught and written as a row.
+
+ITS WEAK PLACES, said before
+ 1. underYet is not exported (onmove.ts l.40). The probe
+    carries ITS OWN COPY of onmove.ts l.39 to 58 of 2496666c.
+    The copy's "fin" is cards.ts l.173 to 176; onmove.ts's own
+    fin was not read again. It bears on toYaw alone (l.55).
+ 2. What lowerEndOf itself read (onmove.ts l.99: on.move.to, or
+    landingOf) is NOT printed: the print makes the landing
+    height as l.66 to 70 make it, on the list after the draw.
+ 3. The probe calls pileAt, pathAt and footprintHolds after
+    each draw on 42 ticks. By file they write PILE_TALLY and
+    pileThing alone (things.ts l.396, l.630 to 635); pileThing
+    is read only straight after a pileUnder (l.1917, l.1933).
+    CHECK C1 below is there to catch it if that is not so.
+
+THE FORECAST: F1 to F4 AS PUSHED at 17fc8aae, no word changed
+ F1. stack.Donnie.18: ground + half 743.00 on every tick;
+     pile 54.00 mm on 62,121 to 62,128. FALLS if either
+     number differs on any of those ticks.
+ F2. stack.Donnie.18: underYet 36.00 mm on 62,121 to 62,125
+     (stack.Donnie.38, You.2, You.5, Donnie.20, Vince.7,
+     Donnie.21), 30.00 mm on 62,126 (the same without
+     stack.Donnie.38). FALLS on another number or another id.
+ F3. The thing that gives the pile of 54 mm under its place
+     on 62,125 is none of the pot's 12 and lies at 791.00.
+     FALLS if it is one of the 12 or lies at another height.
+ F4. The least sure. stack.Vince.4's landing height by the
+     lines: 827.00 on 62,125 (pile 48, underYet 36) and
+     827.00 on 62,126 (pile 54, underYet 30). FALLS on any
+     other pair of numbers.
+ Read since they were pushed, under B7584 (5), and changing no
+ word of them: kinds.ts l.39, a stack is a flat box of 134 by
+ 6 by 63 mm (half 3 mm; its corner 74.04 mm from its middle,
+ the circle inside it 31.5 mm).
+
+ONE CHECK PUT BESIDE THEM, new on this paper
+ C1. The ticks file of this start is, byte for byte, the ticks
+     file of B7546's start (same tree, same seed, the second
+     print's rows unchanged in the third). MEASURED after by
+     sha256sum of the two. If it is not, the print more
+     changed the night or the night does not repeat, and the
+     terms are read with that said first.
+
+WHERE EACH IS READ
+ The terms file b7584.p3.potcast.2496666c.s2.terms.txt, tab
+ columns: tick, id, list index, path, pathEnd, where, held,
+ place, ground, half, pileAt, pathAt end height, underYet,
+ ids, landing height, world height, count lying, the three
+ highest.

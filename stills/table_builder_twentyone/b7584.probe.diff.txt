@@ -1,0 +1,77 @@
+27a28,30
+> import { pathAt, pathEnd } from "../src/scenes/table/cards";
+> import { hasKind, kindOf, qLying } from "../src/scenes/table/kinds";
+> import { footprintHolds, groundAt, halfOf, pileAt, standsYet } from "../src/scenes/table/things";
+113a117,180
+> // ---- THE THIRD PRINT (the lead's B7584 (4)): the terms of the landing height, by the file's own exports and BY A COPY
+> // of onmove.ts l.39 to 58 of 2496666c (underYet is not exported). `finC` is cards.ts l.173 to 176.
+> const TERM_IDS = ["stack.Donnie.18", "stack.Donnie.20", "stack.Donnie.21", "stack.Donnie.38", "stack.Sal.5", "stack.Vince.4", "stack.Vince.6", "stack.Vince.7", "stack.Vince.9", "stack.You.2", "stack.You.4", "stack.You.5"];
+> const TERM_FROM = 62119;
+> const TERM_TO = 62160;
+> const finC = (v: unknown, fallback = 0): number => {
+>   const n = Number(v);
+>   return Number.isFinite(n) ? n : fallback;
+> };
+> const offTheClockC = (t: Thing): boolean => typeof t.data.homeN === "number" || typeof t.data.goN === "number" || typeof t.data.takeSince === "number";
+> const underYetC = (list: readonly Thing[], t: Thing): { add: number; ids: string[] } => {
+>   const ids: string[] = [];
+>   if (t.kind !== "stack" || !t.data.path || offTheClockC(t)) return { add: 0, ids };
+>   const end = pathEnd(t);
+>   const x = Number(t.data.toX);
+>   const z = Number(t.data.toZ);
+>   const at = list.indexOf(t);
+>   let add = 0;
+>   for (let i = 0; i < list.length; i++) {
+>     const g = list[i];
+>     if (!g || g === t || g.kind !== "stack" || !g.data?.path || g.heldBy !== null || offTheClockC(g)) continue;
+>     const gEnd = pathEnd(g);
+>     if (!(gEnd < end || (gEnd === end && i < at))) continue;
+>     const gx = Number(g.data.toX);
+>     const gz = Number(g.data.toZ);
+>     if (!Number.isFinite(gx) || !Number.isFinite(gz)) continue;
+>     if (footprintHolds({ ...g, p: [gx, g.p[1], gz] as [number, number, number], q: qLying(finC(g.data.toYaw, 0), true) } as Thing, x, z)) { add += halfOf(g) * 2; ids.push(g.id); }
+>   }
+>   return { add, ids };
+> };
+> /** The lying flat things whose foot holds the place, as things.ts l.652, l.656 and l.668 pass them; highest first. */
+> const lyingAtC = (list: readonly Thing[], self: Thing, x: number, z: number): string[] => {
+>   const got: { id: string; y: number }[] = [];
+>   for (const g of list) {
+>     if (!g || g === self || !Array.isArray(g.p) || !Number.isFinite(g.p[0]) || !Number.isFinite(g.p[1]) || !Number.isFinite(g.p[2])) continue;
+>     if (g.heldBy !== null || (g.data?.path && !standsYet(g)) || (g.where !== "table" && g.where !== "floor")) continue;
+>     if (!hasKind(g.kind) || !kindOf(g.kind).flat) continue;
+>     if (footprintHolds(g, x, z)) got.push({ id: g.id, y: g.p[1] });
+>   }
+>   got.sort((a, b) => b.y - a.y);
+>   return got.map((g) => `${g.id}@${(g.y * 1000).toFixed(2)}`);
+> };
+> const m2 = (x: number) => (x * 1000).toFixed(2);
+> const termRows = (world: World): string[] => {
+>   const list = world.things.list as Thing[];
+>   const rows: string[] = [];
+>   for (const id of TERM_IDS) {
+>     const t = list.find((g) => g.id === id);
+>     if (!t) { rows.push(`${world.tick}\t${id}\tNOT IN THE LIST`); continue; }
+>     const onWay = Boolean(t.data.path);
+>     const x = onWay ? Number(t.data.toX) : t.p[0];
+>     const z = onWay ? Number(t.data.toZ) : t.p[2];
+>     const ground = groundAt(x, z).y;
+>     const half = halfOf(t);
+>     const pile = pileAt(list, t, x, z);
+>     const endY = onWay ? pathAt(list, t, pathEnd(t)).p[1] : t.p[1];
+>     const uy = underYetC(list, t);
+>     const landing = onWay ? endY + uy.add : t.p[1];
+>     const lying = lyingAtC(list, t, x, z);
+>     rows.push([world.tick, id, list.indexOf(t), onWay ? "path" : "rest", onWay ? pathEnd(t) : "-", t.where, t.heldBy === null ? "-" : "held", `${m2(x)},${m2(z)}`, m2(ground), m2(half), m2(pile), m2(endY), m2(uy.add), uy.ids.map((s) => s.replace("stack.", "")).join(" ") || "-", m2(landing), m2(t.p[1]), lying.length, lying.slice(0, 3).map((s) => s.replace("stack.", "")).join(" ") || "-"].join("\t"));
+>   }
+>   return rows;
+> };
+> 
+131a199
+>       const terms: string[] = ["tick\tid\tlist index\tpath\tpathEnd\twhere\theld\tplace x,z mm\tground mm\thalf mm\tpileAt mm\tpathAt end height mm\tunderYet (copy) mm\tids underYet counts\tlanding height mm\tworld height mm\tlying flat things that hold the place\tthe three highest of them"];
+137a206,208
+>         if (tick >= TERM_FROM && tick <= TERM_TO) {
+>           try { terms.push(...termRows(world)); } catch (e) { terms.push(`${tick}\tTHE PRINT THREW: ${String(e)}`); }
+>         }
+255a327
+>       if (process.env.ZZ_TERMS) writeFileSync(process.env.ZZ_TERMS, terms.join("\n") + "\n");
