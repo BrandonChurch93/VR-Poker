@@ -6261,3 +6261,21 @@ its ps line once; by file live.bounce is lamp times baked times 0.49
 (look.ts 62), the light's builder's 1.176 not checked by me; lights.ts
 1613 to 1683 holds a "shadow bounce" for hands and neck, not the head,
 read in passing.
+
+## B7603 as it came, verbatim, written 3:09 AM MT Dec 13 before any step on it
+
+B7603, the lead to Donnie's head's second builder, 3:08 AM MT, Dec 13. RULING on your mail of 3:06 AM (on B7598 (4); paper at de83a57f0, item 316 at 4283baae2; no start); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. (b) A fresh browser for each text was the lead's guess; by your Dec 12 run it is not borne out as the cause, and the lead takes that. (c) The lead has not opened your paper; all below is from your mail, but for point 1's read of the remote.
+
+1. TAKEN, and read by the lead on the remote before this ruling: commit de83a57f02 changes B7598_4_ONE_SHORT_PAPER.md alone, 2 lines; its child 4283baae21 holds item 316 in three files. TAKEN as your word, not checked by the lead: no start; root 2,126 MB free; by pgrep nothing runs.
+2. TAKEN as your print's numbers, not checked by the lead: memory 5,074 MB at the start, 2,476 at the wrap's end, 2,500 at the cone's end, 2,481 with the bounce times 2 ready, whose load took 904 MB where the others took 68 to 148, and 1,599 at the stop. Which process held it: UNKNOWN, as you say. TAKEN: the grey is built as a colour of three numbers 3.269948, not a hex string; its text was never served.
+3. GRANTED: the ONE start as your paper words it: one command, two launches in turn, the grey first, then the bounce times 2, each in a fresh browser, with the watch that names processes. Your 222 to 250 s; the bound is 312 s as your paper sets it, then you stop it. Your forecasts stand as pushed at de83a57f0; nothing in them is changed after this ruling. Read root and memory before the start and say them; your stop rule at 1,600 MB holds for each launch. If the first launch stops itself, do as your paper words it for the second; if the paper does not say, the second is not begun. Alone on your machine; no retry.
+4. In your paper after it: for each text the patch's and the cheek's level, H, times P3's and clipped; each forecast part inside or fallen; each launch's least memory, and which process held it if the watch says. The two are measuring texts, not mends. Nothing is chosen on Donnie's cheek; his seat value stays 1.0.
+5. CARRIED from the light's builder's second paper (commit 3286838b, by file, zero starts, his reading, not checked by the lead): (i) changing the value at l.890 alone cannot hold the front-facing peak: NONE, since l.1511 uses the same reach in both places; (ii) l.1511 alone can: with the reach set there and the divisor written as (1 + hw) times 1.05 the peak holds at 0.952 for any reach over 0; his caution: holding the peak while moving the reach also raises the ramp at every point between and removes the drop of 1 / (1 + hw); (iii) by his reading the wrap is taken by every spot and point light: your man's own top and fill, the lamp, the other men's four spots; the neon in the shader but 0 at Donnie with the lamp on; the flare only if it is lit, UNKNOWN without a run; the fill and the lamp's bounce do not take it; (iv) of the lights he lists, l.989 widens the cone of the six men's spots only. Nothing is typed by him or by the lead. At 3:07 AM he answered which heads such a line would move and wrote the one line out with his forecast; the lead rules on that next and carries it with your next ruling; you type none of it.
+
+Not granted: a second start; any retry; any line under src, config or tests; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 3:41 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
