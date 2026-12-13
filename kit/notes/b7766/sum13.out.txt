@@ -1,0 +1,6 @@
+the bar's places for pieces 0 to 14: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]
+of the 105 pairs of those 15 outlines: 92 cross; in 45 of them neither holds the other's middle; farthest middle 69.7 mm
+laid in the order sent: pairs at one level 12, levels 7
+laid in the order of the ends assumed (the n-th of each man, then the list): pairs 13, levels 6
+of 200000 orders drawn (seed 1987) and then swaps of two: the fewest pairs found 0 (levels 11), the most 26; orders drawn with 0 pairs: 2; one of them, pieces in the order they lie: [5, 13, 8, 9, 4, 12, 6, 3, 1, 2, 0, 11, 7, 14, 10]
+the reading as typed on 8f1ae744, by sum: [0, 1, 2, 4, 6, 31, 43, 7, 9, 14, 47, 89, 28, 15, 18] ; pieces not at the bar's place: [3, 4, 5, 6, 8, 9, 10, 11, 12, 13, 14] ; the first, piece 3 at 0.0587022682634499 m from the bar's

@@ -1,0 +1,40 @@
+# B7766 5: l.91's bar by sum. sum11's functions. No engine, no vitest, no line of the repo run.
+import io,contextlib,math,random
+g={}
+with contextlib.redirect_stdout(io.StringIO()): exec(open('/dev/shm/b7766/sum11.py').read().replace('if __name__=="__main__":','if False:'),g)
+run,place,corners,holds,sat,offcards,SEED=(g[k] for k in ('run','place','corners','holds','sat','offcards','SEED'))
+# the bar's places, as tests/table.potfree.test.ts l.82 to l.91 reckons them: from its own place on, past the last taken, the first 3 mm off the two cards
+bar=[]; nxt=0
+for k in range(15):
+    a=max(nxt,k)
+    while not offcards(corners(*place(SEED,a))): a+=1
+    nxt=a+1; bar.append(a)
+print("the bar's places for pieces 0 to 14:",bar)
+G=[place(SEED,a) for a in bar]; O=[corners(*x) for x in G]
+X=[[i!=j and sat(O[i],O[j]) for j in range(15)] for i in range(15)]
+H=[[i!=j and holds(G[j],G[i][0],G[i][1]) for j in range(15)] for i in range(15)]  # H[i][j]: j's footprint holds i's middle
+print("of the 105 pairs of those 15 outlines:",sum(X[i][j] for i in range(15) for j in range(i)),"cross; in",sum(1 for i in range(15) for j in range(i) if X[i][j] and not H[i][j] and not H[j][i]),"of them neither holds the other's middle; farthest middle %.1f mm"%max(math.hypot(x[0],x[1])*1000 for x in G))
+def pairs(order):
+    L={}; p=0
+    for i in order:
+        lv=1+max([L[j] for j in L if H[i][j]],default=0)
+        p+=sum(1 for j in L if L[j]==lv and X[i][j]); L[i]=lv
+    return p,max(L.values())
+sent=list(range(15)); ends=sorted(sent,key=lambda i:(i%5,i//5))
+print("laid in the order sent: pairs at one level %d, levels %d"%pairs(sent)); print("laid in the order of the ends assumed (the n-th of each man, then the list): pairs %d, levels %d"%pairs(ends))
+random.seed(1987); best=(99,None); worst=0; N=200000; zero=0
+for _ in range(N):
+    o=sent[:]; random.shuffle(o); p,l=pairs(o); worst=max(worst,p)
+    zero+=(p==0)
+    if p<best[0]: best=(p,o,l)
+# from the best found, swaps of two until no swap lowers it
+o=best[1][:]; p=best[0]; better=True
+while better:
+    better=False
+    for a in range(15):
+        for b in range(a):
+            q=o[:]; q[a],q[b]=q[b],q[a]; pq,_=pairs(q)
+            if pq<p: o,p,better=q,pq,True
+print(f"of {N} orders drawn (seed 1987) and then swaps of two: the fewest pairs found {p} (levels {pairs(o)[1]}), the most {worst}; orders drawn with 0 pairs: {zero}; one of them, pieces in the order they lie: {o}")
+d=run(T=400); mine=[x[1] for x in d['out']]
+print("the reading as typed on 8f1ae744, by sum:",mine,"; pieces not at the bar's place:",[i for i in range(15) if mine[i]!=bar[i]],"; the first, piece",next(i for i in range(15) if mine[i]!=bar[i]),"at %.16f m from the bar's"%math.hypot(*(place(SEED,mine[3])[i]-place(SEED,bar[3])[i] for i in (0,1))))
