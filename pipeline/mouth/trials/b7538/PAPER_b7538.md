@@ -84,3 +84,7 @@ The ONE start: ONE rough page from /tmp/b7419 as kept (its one line 1068, no new
 ## 7. Standing
 
 4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named. Nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No start. No line under src. No head's file opened or changed. No process stopped; /tmp/wt26 and its vite as they are; no tool of mine asks port 4607. No word to another builder or reader. Found, not mended: the list of PAPER_b7445.md; /tmp/b7419 (18 links, kept); the vite of /tmp/wt26. Nothing named for placing, placed, offered or laid.
+
+## 8. Added 12:44 AM MT: one wording set right; nothing above is changed
+
+- Section 2 says my prints hold the triangles of 1 of the 9 meshes. What was read: the three page prints (b7493, b7511, b7529) hold the head's alone; of my papers the reader printed 14 lines and no more, and none of the 14 names an eyeball. Whether another paper of mine holds an eyeball's triangles: NOT READ.
