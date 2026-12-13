@@ -1,0 +1,42 @@
+# b7740cam.py: a camera fitted from my page rows, to place my two red backs and the two low cards (B7740 5 (iii)).
+# No draw, no start. Rule and forecasts: b7740.reads.txt, round 3c, pushed before this was written.
+import re, json, math
+import numpy as np
+pts = []
+for l in open("/home/user/prints/b7728.page.07307998.raw.txt"):
+    m = re.match(r"\s*STACK (\S+) tick \d+: drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm .*px \(([-\d.]+), ([-\d.]+)\)", l)
+    if m: pts.append((m.group(1),) + tuple(float(m.group(i)) for i in range(2, 7)))
+print(f"STACK rows read: {len(pts)}")
+A = []
+for _, X, Y, Z, u, v in pts:
+    X, Y, Z = X / 1000, Y / 1000, Z / 1000
+    A.append([X, Y, Z, 1, 0, 0, 0, 0, -u * X, -u * Y, -u * Z, -u]); A.append([0, 0, 0, 0, X, Y, Z, 1, -v * X, -v * Y, -v * Z, -v])
+P = np.linalg.svd(np.array(A))[2][-1].reshape(3, 4)
+def proj(X, Y, Z):
+    w = P @ np.array([X / 1000, Y / 1000, Z / 1000, 1.0]); return w[0] / w[2], w[1] / w[2]
+miss = [math.hypot(proj(X, Y, Z)[0] - u, proj(X, Y, Z)[1] - v) for _, X, Y, Z, u, v in pts]
+print(f"THE FIT: worst miss {max(miss):.2f} px, root-mean-square {math.sqrt(sum(d * d for d in miss) / len(miss)):.2f} px, over {len(miss)} rows")
+def back(u, v, Y):
+    # X, Z in mm on the plane of height Y mm
+    y = Y / 1000; a = np.array([[P[0, 0] - u * P[2, 0], P[0, 2] - u * P[2, 2]], [P[1, 0] - v * P[2, 0], P[1, 2] - v * P[2, 2]]])
+    b = -np.array([(P[0, 1] - u * P[2, 1]) * y + P[0, 3] - u * P[2, 3], (P[1, 1] - v * P[2, 1]) * y + P[1, 3] - v * P[2, 3]])
+    s = np.linalg.solve(a, b); return s[0] * 1000, s[1] * 1000
+d = json.load(open("/home/user/stills/b7728/first.t14900.07307998.take.json"))
+print(f"THE TAKE: startTick {d['startTick']}, seed {d['seed']}, preset {d['preset']}")
+things = d["slices"]["things"][0][1]["list"]; print(f"things in the take: {len(things)}")
+LOW = {"ranking_card": (0.0, 161.0), "house_card": (5.0, 286.0)}
+for t in things:
+    if t and t.get("kind") in LOW:
+        x, y, z = (v * 1000 for v in t["p"]); u, v = proj(x, y, z); hx, hz = LOW[t["kind"]]
+        print(f"LOW CARD {t['id']} kind {t['kind']} where {t.get('where')} heldBy {t.get('heldBy')}: in the take at ({x:.2f}, {y:.2f}, {z:.2f}) mm; its home by file ({hx:.0f}, {hz:.0f}); in the picture at ({u:.1f}, {v:.1f}) px")
+for name, (u, v) in (("L", (1337.0, 621.5)), ("R", (1508.5, 662.5))):
+    x, z = back(u, v, 740.15); print(f"RED BACK {name}, middle ({u}, {v}) px: on the felt at ({x:.1f}, {z:.1f}) mm; from the ranking card's middle {math.hypot(x - 0, z - 161):.1f} mm, from the house card's {math.hypot(x - 5, z - 286):.1f} mm")
+    near = []
+    for t in things:
+        if not t or "p" not in t: continue
+        dd = math.hypot(t["p"][0] * 1000 - x, t["p"][2] * 1000 - z)
+        if dd <= 60: near.append((dd, t))
+    for dd, t in sorted(near, key=lambda a: a[0]):
+        uu, vv = proj(*(c * 1000 for c in t["p"]))
+        print(f"   within 60 mm: {t['id']} kind {t['kind']} where {t.get('where')} heldBy {t.get('heldBy')} spot {t.get('data', {}).get('spot')} at ({t['p'][0] * 1000:.2f}, {t['p'][1] * 1000:.2f}, {t['p'][2] * 1000:.2f}) mm, {dd:.1f} mm off; in the picture at ({uu:.1f}, {vv:.1f}) px")
+    if not near: print("   within 60 mm: nothing")

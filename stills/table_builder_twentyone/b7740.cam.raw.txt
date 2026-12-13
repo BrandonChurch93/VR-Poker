@@ -1,0 +1,45 @@
+STACK rows read: 60
+THE FIT: worst miss 0.07 px, root-mean-square 0.04 px, over 60 rows
+THE TAKE: startTick 14900, seed 2, preset night.first
+things in the take: 137
+LOW CARD house_card kind house_card where table heldBy None: in the take at (5.00, 740.50, 286.00) mm; its home by file (5, 286); in the picture at (1367.2, 953.3) px
+LOW CARD ranking_card kind ranking_card where table heldBy None: in the take at (0.00, 740.40, 161.00) mm; its home by file (0, 161); in the picture at (1360.0, 857.2) px
+RED BACK L, middle (1337.0, 621.5) px: on the felt at (-28.5, -390.5) mm; from the ranking card's middle 552.2 mm, from the house card's 677.3 mm
+   within 60 mm: card.6 kind card where table heldBy None spot deck at (-27.00, 740.15, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 628.0) px
+   within 60 mm: card.7 kind card where table heldBy None spot deck at (-27.00, 740.45, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 627.8) px
+   within 60 mm: card.8 kind card where table heldBy None spot deck at (-27.00, 742.55, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 626.2) px
+   within 60 mm: card.12 kind card where table heldBy None spot deck at (-27.00, 745.85, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 623.6) px
+   within 60 mm: card.17 kind card where table heldBy None spot deck at (-27.00, 742.85, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 625.9) px
+   within 60 mm: card.19 kind card where table heldBy None spot deck at (-27.00, 740.75, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 627.5) px
+   within 60 mm: card.20 kind card where table heldBy None spot deck at (-27.00, 743.15, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 625.7) px
+   within 60 mm: card.22 kind card where table heldBy None spot deck at (-27.00, 743.45, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 625.5) px
+   within 60 mm: card.23 kind card where table heldBy None spot deck at (-27.00, 741.05, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 627.3) px
+   within 60 mm: card.25 kind card where table heldBy None spot deck at (-27.00, 743.75, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 625.2) px
+   within 60 mm: card.26 kind card where table heldBy None spot deck at (-27.00, 744.05, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 625.0) px
+   within 60 mm: card.28 kind card where table heldBy None spot deck at (-27.00, 741.35, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 627.1) px
+   within 60 mm: card.30 kind card where table heldBy None spot deck at (-27.00, 741.65, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 626.9) px
+   within 60 mm: card.32 kind card where table heldBy None spot deck at (-27.00, 744.35, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 624.8) px
+   within 60 mm: card.33 kind card where table heldBy None spot deck at (-27.00, 741.95, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 626.6) px
+   within 60 mm: card.35 kind card where table heldBy None spot deck at (-27.00, 744.95, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 624.3) px
+   within 60 mm: card.36 kind card where table heldBy None spot deck at (-27.00, 746.15, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 623.4) px
+   within 60 mm: card.39 kind card where table heldBy None spot deck at (-27.00, 745.55, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 623.8) px
+   within 60 mm: card.41 kind card where table heldBy None spot deck at (-27.00, 742.25, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 626.4) px
+   within 60 mm: card.46 kind card where table heldBy None spot deck at (-27.00, 744.65, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 624.5) px
+   within 60 mm: card.49 kind card where table heldBy None spot deck at (-27.00, 745.25, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 624.1) px
+   within 60 mm: card.50 kind card where table heldBy None spot deck at (-27.00, 746.45, -367.00) mm, 23.5 mm off; in the picture at (1337.9, 623.1) px
+RED BACK R, middle (1508.5, 662.5) px: on the felt at (167.8, -253.8) mm; from the ranking card's middle 447.5 mm, from the house card's 563.8 mm
+   within 60 mm: card.2 kind card where table heldBy None spot discards at (165.00, 741.65, -240.00) mm, 14.1 mm off; in the picture at (1507.5, 665.8) px
+   within 60 mm: card.11 kind card where table heldBy None spot discards at (165.00, 740.15, -240.00) mm, 14.1 mm off; in the picture at (1507.5, 667.1) px
+   within 60 mm: card.24 kind card where table heldBy None spot discards at (165.00, 743.75, -240.00) mm, 14.1 mm off; in the picture at (1507.6, 664.1) px
+   within 60 mm: card.27 kind card where table heldBy None spot discards at (165.00, 741.05, -240.00) mm, 14.1 mm off; in the picture at (1507.5, 666.3) px
+   within 60 mm: card.37 kind card where table heldBy None spot discards at (165.00, 742.55, -240.00) mm, 14.1 mm off; in the picture at (1507.6, 665.1) px
+   within 60 mm: card.4 kind card where table heldBy None spot discards at (120.00, 742.55, -225.00) mm, 55.8 mm off; in the picture at (1468.5, 670.2) px
+   within 60 mm: card.9 kind card where table heldBy None spot discards at (120.00, 741.05, -225.00) mm, 55.8 mm off; in the picture at (1468.5, 671.4) px
+   within 60 mm: card.10 kind card where table heldBy None spot discards at (120.00, 741.95, -225.00) mm, 55.8 mm off; in the picture at (1468.5, 670.7) px
+   within 60 mm: card.15 kind card where table heldBy None spot discards at (120.00, 740.45, -225.00) mm, 55.8 mm off; in the picture at (1468.4, 671.9) px
+   within 60 mm: card.21 kind card where table heldBy None spot discards at (120.00, 743.15, -225.00) mm, 55.8 mm off; in the picture at (1468.5, 669.7) px
+   within 60 mm: card.1 kind card where table heldBy None spot discards at (145.00, 741.35, -200.00) mm, 58.5 mm off; in the picture at (1493.5, 679.9) px
+   within 60 mm: card.5 kind card where table heldBy None spot discards at (145.00, 742.25, -200.00) mm, 58.5 mm off; in the picture at (1493.6, 679.2) px
+   within 60 mm: card.16 kind card where table heldBy None spot discards at (145.00, 740.75, -200.00) mm, 58.5 mm off; in the picture at (1493.5, 680.4) px
+   within 60 mm: card.18 kind card where table heldBy None spot discards at (145.00, 742.85, -200.00) mm, 58.5 mm off; in the picture at (1493.6, 678.6) px
+   within 60 mm: card.43 kind card where table heldBy None spot discards at (145.00, 743.45, -200.00) mm, 58.5 mm off; in the picture at (1493.6, 678.1) px

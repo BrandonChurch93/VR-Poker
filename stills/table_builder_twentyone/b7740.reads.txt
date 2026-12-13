@@ -130,3 +130,76 @@ ROUND 4, named at 10:53:58 AM MT, not yet made (no start)
      slices.things (its length, its first entry's keys, and one
      thing of it), 900 letters at most.
  4c. the tool of 3c, as named there.
+
+ROUND 4 as made, written at 10:55:35 AM MT
+ 4a made: isLow is made at things.ts l.1651 (l.1648 to 1651 read:
+ kind ranking_card or house_card). 4b made: the take's things
+ are slices.things[0][1].list, 137 things, each with id, kind,
+ p in metres, q, where, heldBy, data.
+ 4c made: /tmp/b7740cam.py written, parsed, run once:
+ python3 /tmp/b7740cam.py > b7740.cam.raw.txt, exit 0.
+ C1 STOOD: worst miss 0.07 px, root-mean-square 0.04 px, 60 rows.
+ C2 STOOD: the ranking card's middle at (1360.0, 857.2) px.
+ C3 STOOD: red back L on the felt at (-28.5, -390.5) mm, 552.2
+    and 677.3 mm from the two low cards; R at (167.8, -253.8)
+    mm, 447.5 and 563.8 mm.
+ C4 STOOD: L has 22 playing cards of spot deck 23.5 mm off (at
+    (-27, -367) mm); R has 5 of spot discards 14.1 mm off (at
+    (165, -240) mm).
+
+B7742 CAME AT 10:54 AM MT: ONE start on bad9bef0, before the
+rest of B7740 5. What follows is for it.
+ROUND 5, named at 10:55:35 AM MT, not yet made
+ 5a. THE ONE FETCH (B7742 2): git fetch origin
+     agent/blender-table-trial-form1048, nothing merged. Then
+     checks: git rev-parse FETCH_HEAD; the parent of
+     bad9bef0d00b440633fa4e9b9d23d6988ac245a7; git diff --stat
+     07307998 bad9bef0 (names and counts alone; I do not read
+     his lines).
+ 5b. my own tools read whole, to make the new ones from them:
+     /tmp/b7728still.sh, /tmp/b7728cut2.py.
+ 5c. NEW TOOLS, written and parsed before the start, the start
+     itself made alone:
+     - /tmp/b7742still.sh: b7728still.sh for ONE tree, bad9bef0
+       detached, takes then page, count 14900, seed 2, from the
+       seat, into /home/user/stills/b7742, raws
+       b7742.takes.bad9bef0.raw.txt and b7742.page.bad9bef0
+       .raw.txt; bound 214 s for all; gates as in B7728 5 (not
+       started under 5,000 MB in the available column or 2,000
+       MB on /); the tree left as it was; home put back.
+     - /tmp/b7742pairs.py (no start): from the take file of each
+       of the three trees at 14900 (mine of B7728 for 07307998
+       and H; the new one): the pot's stacks lying on the table,
+       their turn from q; pairs crossing (outlines share ground
+       more than 0.001 mm deep, middles under 6 mm apart in
+       height); stacks with no holder (underside over the felt
+       and no pot stack whose top is at that underside holds the
+       middle); levels; the highest; stacks on the felt.
+     - /tmp/b7742hide.py (no start): on the three whole stills,
+       in the box of B7728 (x 1164..1554, y 521..861): FELT px
+       (the rule of b7734hide.py); card-back px (25 about (134,
+       62, 55)) in bound L (the deck by my 4c) and in bound R
+       (the discards by my 4c).
+     - /tmp/b7742cut.py (no start): the pot of the new still cut
+       plain; one sheet of three panes at one size, 07307998, H
+       and the form, each named in a black band above it, the
+       letters made to fit; no mark, no letter on the picture.
+       One box for all three, from the px of all three trees'
+       pot stacks. Then JPG copies under 1,000,000 bytes.
+ FORECASTS FOR THE START (the form tree bad9bef0 at 14900):
+ F1 takes EXIT 0 in 15 s or less; page EXIT 0 in 60 s or less;
+    all in 90 s or less of the bound 214 s.
+ F2 available never under 5,000 MB.
+ F3 34 pot stacks; all 34 drawn within 0.01 mm of their take p.
+ F4 20 to 24 levels; the highest middle 857.00 to 881.00 mm
+    (my sum with the cards: 22 levels, 869.00).
+ F5 by the takes: the form 0 pairs crossing, 0 with no holder;
+    07307998 20 to 40 pairs, 0 with no holder; H 0 pairs, 15 to
+    25 with no holder.
+ F6 by px on the form: FELT px in the box under 33,000; bound L
+    card-back px 100 or fewer; bound R under 315.
+ F7 after: bad9bef0 changes 0; home 7a5b884d, changes 0, zz 0,
+    running 0.
+ F8 a hand or arm over the pile: NOT FORECAST.
+ If the page does not run on the tree: what it printed is said
+ and the start stops there; no retry.
