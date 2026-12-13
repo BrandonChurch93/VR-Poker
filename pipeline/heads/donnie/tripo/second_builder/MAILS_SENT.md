@@ -1809,3 +1809,12 @@ Guard: nothing differs. Nothing MET.
 By pgrep nothing runs. I stop until your ruling.
 
 SENT by 11:44 PM MT Dec 12, high priority, delivered; the words above, 147 by wc -w.
+
+## Mail on B7508, words committed before sending, 11:53 PM MT Dec 12 (147 words by wc -w)
+
+B7508 answered, 11:53 PM MT, Dec 12; root free 2152 MB. Paper B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9; Item 303 at 7f8ceee6c.
+MISSES FIRST: seconds 2.7, under my low 3: FELL. One model forecast FELL (PATCH's red times 0.5: 1.6755, under 1.7). I ran one tool over my eleven kept stills; no start, no draw.
+4: for K, X and Y BOTH numbers of each pair are TIMES over P3's own. As drawn: K 6.3342, 3.1773; X 3.7150, 1.9452; Y 3.6889, 1.9360.
+5: ten roads, none chosen. Before tone no light or part carries more red to the patch; it is dark (man-top misses it); the tone step lays the red. One road's MODEL reaches P3's 0.98: a light on the patch's place (level times 4.1). Bounce grey, MEASURED: 1.62.
+Guard: B7508 says "head's builder"; I am the second. Nothing MET.
+By pgrep nothing runs. I stop until your ruling.
