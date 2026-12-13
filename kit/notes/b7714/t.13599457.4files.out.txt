@@ -1,0 +1,155 @@
+commit 135994577fd929f61d2dcb374ff86ceed16774d0 changes 0; / free 1893 MB; START 9:52:45 AM; available 7357 MB; processes before 0
+COMMAND timeout 300 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.slideback.test.ts tests/table.potfree.test.ts tests/table.cards.test.ts tests/table.dynamics.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |unit| tests/table.dynamics.test.ts (9 tests) 36662ms
+     ✓ [film] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  4150ms
+     ✓ [film] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  2439ms
+     ✓ [film] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  2414ms
+     ✓ [film] two-run bit-exact determinism across a 5-hand sequence  6443ms
+     ✓ [rough] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  1657ms
+     ✓ [rough] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  557ms
+     ✓ [rough] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  460ms
+     ✓ [rough] two-run bit-exact determinism across a 5-hand sequence  2481ms
+     ✓ real engine 5-hand night (`startNight`, seed 2): zero transform/seating/rail/mesh anomalies on film & rough  16059ms
+stdout | tests/table.cards.test.ts > money > a pushed stack drags over the felt and stops like paper
+MEASURED a pushed stack: dragged 130.6 mm with a hand that went 166.7 mm, slid on 5.6 mm in 8 ticks after the hand stopped, its outline never nearer than 47.0 mm to a card
+
+stdout | tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it
+MEASURED sip.1 grab 12, back 45: cut at step 28, the fan stays flat 25 steps (carried 16 + blend 9); cut at step 10: 9 steps
+
+ ✓ |unit| tests/table.cards.test.ts (16 tests) 21472ms
+     ✓ 1,000 scripted deals leave exactly 52 cards in the game  20913ms
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a free way: the stack lies at the place asked for, turned as it lay, no step over 50 mm
+MEASURED free way 427.2 mm: 13 ticks, longest step 49.2 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a glass, a die and a pile of a man's stacks between, each alone: it comes over it by the lifted way and arrives, 2 mm clear on every tick, and the thing is not moved (B1396 4)
+MEASURED a standing thing between, the lifted way:
+  glass: arrives in 20 ticks, underside 95.0 mm over the felt at the highest, least gap 10.0 mm (glass.between), longest step 47.8 mm, the glass moved 0.000 mm
+  die: arrives in 16 ticks, underside 26.0 mm over the felt at the highest, least gap 10.0 mm (die.between), longest step 46.8 mm, the die moved 0.000 mm
+  pile: arrives in 15 ticks, underside 22.0 mm over the felt at the highest, least gap 10.0 mm (stack.Vince.b), longest step 49.3 mm, the pile moved 0.000 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a thing it lies against at the start does not let it come nearer another: 1 mm from a die, a glass 12 mm ahead; it goes up beside the die and over the glass
+MEASURED 1 mm from a die, a glass 12 mm ahead, the lifted way: least gap to the glass 10.0 mm, to the die 1.0 mm, longest step 49.0 mm, arrives
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card and the ranking card lying between: it rides over them and arrives; neither is moved; asked to end over the ranking card it ends clear of it
+MEASURED over a card and the ranking card: highest underside 0.80 mm over the felt; asked on to the ranking card it lies 6.0 mm clear of it
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > asked to go round: it goes round a glass on the felt and arrives, 2 mm clear on every tick; with no way round it comes over by the lifted way
+MEASURED round a glass: 15 ticks, least gap 5.2 mm, longest step 49.0 mm
+MEASURED over a wall of dice: 16 ticks, least gap 10.0 mm (die.wall.15), longest step 46.8 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4)
+MEASURED a way asked round a wall of 35 dice, none found: 4398 points held against what stands (cells of the grid and samples of legs), 9243 times a thing was held against a point, 2.10 a point; 35 things stand that are not flat
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before
+MEASURED a place it may not be set down on: a glass on it, stopped 275.0 mm short by glass.between; over the ranking card, stopped 265.0 mm short by die.between
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)
+MEASURED the table as laid, seed 1987, 7 places past the line by 3 waiting places:
+  stack, straight only: 21 of 21 arrive (20 by the lifted way); least gap to a standing thing 10.0 mm (roll.Vince.0), longest step 49.7 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  stack, asked to go round: 21 of 21 arrive (20 by the lifted way, 0 by a way round); least gap to a standing thing 10.0 mm (roll.Vince.0), longest step 49.7 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  card, straight only: 21 of 21 arrive (16 by the lifted way); least gap to a standing thing 7.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  card, asked to go round: 21 of 21 arrive (0 by the lifted way, 16 by a way round); least gap to a standing thing 3.9 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  keys, straight only: 21 of 21 arrive (15 by the lifted way); least gap to a standing thing 3.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  keys, asked to go round: 21 of 21 arrive (0 by the lifted way, 15 by a way round); least gap to a standing thing 3.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+
+stdout | tests/table.slideback.test.ts
+MEASURED over every world of this file at its row's end: 0 pairs at rest in one another at their own height but these, counted apart: 3402 of a man's own two piles as the table lays them, 0 of the pot's own stacks as a night laid them
+
+ ❯ |unit| tests/table.slideback.test.ts (12 tests | 1 failed) 2611ms
+     ✓ a free way: the stack lies at the place asked for, turned as it lay, no step over 50 mm 243ms
+     ✓ a glass, a die and a pile of a man's stacks between, each alone: it comes over it by the lifted way and arrives, 2 mm clear on every tick, and the thing is not moved (B1396 4) 26ms
+     ✓ a thing it lies against at the start does not let it come nearer another: 1 mm from a die, a glass 12 mm ahead; it goes up beside the die and over the glass 13ms
+     ✓ a card and the ranking card lying between: it rides over them and arrives; neither is moved; asked to end over the ranking card it ends clear of it 7ms
+     ✓ the player's card and the keys slide the same way; a card rides over a bill 13ms
+     ✓ no part of it goes out over the felt's edge 9ms
+     ✓ asked to go round: it goes round a glass on the felt and arrives, 2 mm clear on every tick; with no way round it comes over by the lifted way 37ms
+     ✓ asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4) 18ms
+     ✓ a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before 12ms
+     × a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay 13ms
+     ✓ what it does not take, and what holds a thing where it lies 17ms
+     ✓ on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)  2200ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+[potfree] 15 pieces from the heap's place 0 on: 11 went to their own place potPlace(n), 4 to a later one
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 44.6, stack.Vince.14 56.7, stack.Vince.12 13.9, stack.Vince.13 94.9, stack.Vince.10 14.4, stack.Vince.11 37.2, stack.Sal.14 78.9, stack.Sal.12 102.2, stack.Sal.13 43.4, stack.Sal.10 17.0, stack.Sal.11 100.4
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 52.2, stack.Vince.14 50.4, stack.Vince.12 14.4, stack.Vince.13 17.4, stack.Vince.10 89.1, stack.Vince.11 68.2, stack.Sal.14 88.1, stack.Sal.12 26.2, stack.Sal.13 75.6, stack.Sal.10 30.5, stack.Sal.11 58.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 36.7, stack.Donnie.11 3.7, stack.Vince.14 46.6, stack.Vince.12 33.0, stack.Vince.13 6.7, stack.Vince.10 30.5, stack.Vince.11 37.0, stack.Sal.14 13.0, stack.Sal.12 71.3, stack.Sal.13 67.6, stack.Sal.10 59.4, stack.Sal.11 25.0
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 33.0, stack.Vince.12 6.7, stack.Vince.13 30.5, stack.Vince.10 37.0, stack.Vince.11 13.0, stack.Sal.14 71.3, stack.Sal.12 67.6, stack.Sal.13 59.4, stack.Sal.10 25.0, stack.Sal.11 76.4
+
+ ✓ |unit| tests/table.potfree.test.ts (8 tests) 478ms
+     ✓ with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took  339ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay
+AssertionError: the pile's tops over the felt, mm: expected [ 6, 12, 18, 24 ] to deeply equal [ 6, 12, 12, 18 ]
+
+- Expected
++ Received
+
+  [
+    6,
+    12,
+-   12,
+    18,
++   24,
+  ]
+
+ ❯ tests/table.slideback.test.ts:449:123
+    447|     for (let i = 0; i < 20; i++) made.step();
+    448|     const feltTop = TABLE.feltY + halfOf(card);
+    449|     expect(stacks.map((g) => Math.round((g.p[1] + halfOf(g) - TABLE.fe…
+       |                                                                                                                           ^
+    450|     expect((card.p[1] - feltTop) * 1000, "the card lies on the felt, m…
+    451|     const over = stacks.filter((g) => gapBetween(footprintOf(card), fo…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/2]⎯
+
+ FAIL  |unit| tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay
+AssertionError: pairs at rest with their outlines in one another at their own height (B1461, 2): expected [ Array(1) ] to deeply equal []
+
+- Expected
++ Received
+
+- []
++ [
++   "stack.Donnie.14 in card.11 by 25.71 mm",
++ ]
+
+ ❯ tests/table.slideback.test.ts:118:100
+    116|     pairs = pairs.concat(pairsInOneAnother(m.things));
+    117|   }
+    118|   expect(pairs, "pairs at rest with their outlines in one another at t…
+       |                                                                                                    ^
+    119| });
+    120| afterAll(() => {
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/2]⎯
+
+
+ Test Files  1 failed | 3 passed (4)
+      Tests  1 failed | 44 passed (45)
+   Start at  16:52:46
+   Duration  64.72s (transform 1.99s, setup 0ms, import 2.83s, tests 61.22s, environment 0ms)
+
+exit 1 seconds 66.1175; / free 1893 MB; END 9:53:51 AM; available 7344 MB
+LOWS in 65 reads a second apart: memory available 6837 MB, / free 1879 MB, vitest processes at once the most 5

@@ -7946,3 +7946,12 @@ F5. SECONDS (the lines that carry seconds): table.potfree near 0.4 s; table.card
 F6. PROCESSES: one vitest, one worker; by the loop's pgrep of "vitest" at most 5 lines at once (the start of 9:11:51 AM read 5 at the most).
 F7. LOWS: memory never under 5,000 MB; / never under 1,640 MB.
 A red I did not forecast: mailed first, with its file, line and what the line asks. l.449 stays as written; no test of record is changed.
+
+## 45.180 THE ONE START OF H, MEASURED (B7714 4). Tree 135994577fd929f61d2dcb374ff86ceed16774d0, changes 0. START 9:52:45 AM, END 9:53:51 AM MT; exit 1; 66.1175 s (bound 300 s not reached); no retry. Kept whole: kit/notes/b7714/t.13599457.4files.out.txt, t.lows.txt.
+COUNTS: 4 files, 45 tests, 44 not red, 1 red (in tests/table.slideback.test.ts, 11 of its 12 not red). pgrep before 0, after 0; tree status 0 after.
+RED 1, FORECAST (F2 held): tests/table.slideback.test.ts l.449, "the pile's tops over the felt, mm": it asks [6, 12, 12, 18], it got [6, 12, 18, 24].
+RED 2, NOT FORECAST (F3 fell by a line; no other ROW is red): the same file's afterEach, l.118, "pairs at rest with their outlines in one another at their own height (B1461, 2)": it asks [], it got ["stack.Donnie.14 in card.11 by 25.71 mm"]. The print shows it after the same row, which threw at l.449; the row's lines after l.449 did not run. Whether l.118 is red when l.449 holds: UNKNOWN; no cause named beyond that.
+The file's own print (l.121): "0 pairs ... but these, counted apart: 3402 of a man's own two piles as the table lays them, 0 of the pot's own stacks as a night laid them".
+SECONDS by file (vitest's own): table.dynamics 36.662 s (9 tests); table.cards 21.472 s (16); table.slideback 2.611 s (12, 1 red); table.potfree 0.478 s (8). Vitest's duration 64.72 s.
+FORECAST AGAINST PRINT: F1 held (exit 1). F2 held to the four numbers. F3 fell by one line (l.118). F4 held (potfree, cards, dynamics: no row red). F5 held (0.478; 21.472; 36.662 s); slideback now 2.611 s. F6 held (5 at the most by the loop's pgrep). F7 held (lows in 65 reads: memory 6,837 MB, / 1,879 MB).
+l.449 and l.118 stay as written. No test of record changed. Nothing named, offered or laid; no bar MET. A read on scratch calls no bar MET.
