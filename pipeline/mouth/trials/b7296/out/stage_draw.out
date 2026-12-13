@@ -1,0 +1,28 @@
+the drawer sha256 74c0240595f2a6a9; the browser Google Chrome for Testing 159.0.8154.6 
+6:17:33 PM before the rough page: root 1962 MB, /dev/shm 1782 MB, load 0.13, memory 4608 MB
+ WARN  inlineDynamicImports option is deprecated, please use codeSplitting: false instead.
+[24 s] frame 46 asked directly: {"index":46,"tick":92}; action laugh, tick 92, tier rough; jawOpen 0.35537 (the walk of b7118: 0.35537)
+[28 s] c1_seat plain: 4.4 s; sha256 9da0ca59754e210a
+[31 s] c1_seat 36, 9, 9: 2.9 s; sha256 7eb9e9ba88f82d85; points set 419; set to [36,9,9,255]; the colour back true; error none
+[34 s] c1_seat 63, 16, 16: 2.8 s; sha256 3109a5731784021d; points set 419; set to [63,16,16,255]; the colour back true; error none
+[37 s] c1_seat 89, 22, 22: 2.9 s; sha256 3d0e3dae969d9240; points set 419; set to [89,22,22,255]; the colour back true; error none
+[40 s] c1_seat plain again: its bytes are the plain's: true
+== the lift's drawer, rough: 40 s; cells 3; the head given by route {"file":"/dev/shm/mi/b6374/draw/vince_tip.rough.glb","bytes":3539896,"sha256":"cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"}
+  the take: {"sha256":"ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40","ticks":1200,"loaded":{"preset":"night.first","seed":1987,"ticks":1200,"frames":601}}
+  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":7439,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+  frame given {"index":46,"tick":92}; at the frame: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}; jawOpen 0.35537; at the end: {"infoPreset":"night.first","worldPreset":"night.first","tier":"rough","sceneTier":"rough","assets":"rough","worldTick":92,"action":"laugh","variant":1,"actionSince":4,"actionUntil":104,"lineId":"C6.21","lastLineId":"C6.21","speaking":[{"lineId":"C6.21","speaker":"Vince","startTick":0,"endTick":235}]}
+  the aim: [-0.7625,1.225,0.072]; rows a part: {"0":4203,"1":441,"2":441,"3":57,"4":322,"5":419,"6":1496,"7":60}
+  the cells: [{"key":"c1_seat 36 9 9","plain":"9da0ca59754e210a","lift":"7eb9e9ba88f82d85","same":false,"pointsSet":419,"setTo":[36,9,9,255],"coloursOfPart5":{"10 2 2 255":419},"back":true},{"key":"c1_seat 63 16 16","plain":"9da0ca59754e210a","lift":"3109a5731784021d","same":false,"pointsSet":419,"setTo":[63,16,16,255],"coloursOfPart5":{"10 2 2 255":419},"back":true},{"key":"c1_seat 89 22 22","plain":"9da0ca59754e210a","lift":"3d0e3dae969d9240","same":false,"pointsSet":419,"setTo":[89,22,22,255],"coloursOfPart5":{"10 2 2 255":419},"back":true}]
+  checks: {"headAsks":1,"headSha256":"cf2fda54cd2315dc","cells":3,"coloursBack":true,"plainAgainTheSame":true,"soundAsks":38,"soundWithTheTipsBytes":38,"notesThatAreErrors":0}
+  sound asks not answered with the tip's bytes: []
+  the page's notes (0): []
+the print: /dev/shm/mi/b7296/draw/print_rough.json
+the rough page: exit 0 (124: ended from outside at the bound of 60 s; 8: ended from outside, the print written; 7: the drawer's own stop or a failure), 40 s
+6:18:13 PM after the rough page: root 1962 MB, /dev/shm 1775 MB, memory 4592 MB; processes of the shell left: 0
+files: 8, png 5, 8 MB
+7eb9e9ba88f82d85  /dev/shm/mi/b7296/draw/rough_f46_c1_seat.c36_9_9.png
+3109a5731784021d  /dev/shm/mi/b7296/draw/rough_f46_c1_seat.c63_16_16.png
+3d0e3dae969d9240  /dev/shm/mi/b7296/draw/rough_f46_c1_seat.c89_22_22.png
+9da0ca59754e210a  /dev/shm/mi/b7296/draw/rough_f46_c1_seat.plain.png
+9da0ca59754e210a  /dev/shm/mi/b7296/draw/rough_f46_c1_seat.plain_again.png
+the clone after: status [?? pipeline/mouth/proofb29.mjs ]; the root tree after: status []
