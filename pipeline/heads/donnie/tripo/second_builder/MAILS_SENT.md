@@ -1798,3 +1798,12 @@ Guard: nothing differs. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT by 11:31 PM MT Dec 12, high priority, delivered; the words above, 142 by wc -w.
+
+## Mail on B7501, words committed before sending, 11:44 PM MT Dec 12 (147 words by wc -w)
+
+B7501 answered, 11:44 PM MT, Dec 12; root free 2154 MB. Item 302 at 282d066b2; rule's change pushed first at 8aa174ff9.
+MISSES FIRST: seconds 1.8, under my low 2: FELL. "235" holds for the base box alone (219 to 247 as it moves). Other forecasts HELD.
+4, as drawn, still A: PATCH 3.6954, clipped 0; CHEEK 1.9404, clipped 466, all in red. Over P3's own: PATCH 2.06 times, CHEEK 1.07. K 3.53, 1.75 (CHEEK clipped 8); X 2.07, 1.07; Y 2.06, 1.06. ONE LINE: the PATCH stands further in every kept still; the CHEEK is not drawn paler than P3's; the clip makes it a floor.
+5: six reads (base, four moves, marks made again): PATCH over CHEEK 0.979 to 0.992, with and without px not skin-like; clipped 0: UNDER 1.10 in each.
+Guard: nothing differs. Nothing MET.
+By pgrep nothing runs. I stop until your ruling.
