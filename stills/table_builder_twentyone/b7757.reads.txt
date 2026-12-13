@@ -1,0 +1,18 @@
+B7757: WHAT STANDS FOUND, NOT MENDED ON THE TABLE: READS, EACH NAMED
+BEFORE IT IS MADE. The second table. No start, no fetch, no picture,
+no line typed under src, config or tests. Files with KEY in the name
+are left out of every search and listing.
+
+A CORRECTION, FIRST, written at 11:32:19 AM MT: my paper on B7752 (commit
+ 16e44384, A 4) says the read of money.ts l.199 was made "at 11:33
+ AM". That time was not read off a clock; it was typed. The read was
+ made after the paper's own written-at time (its first line) and
+ before 11:31:56 AM MT, the clock read after the push.
+
+ROUND 1, named at 11:32:19 AM MT, before any of it is made
+ 1a. a search of my own prints, /home/user/prints (names with KEY
+     left out), for the files that hold "NOT MENDED": names alone;
+     then in each, the line numbers alone.
+ 1b. then the lines so found, by number, with up to 6 lines after
+     each, in my own papers only.
+ Nothing else is read in this round.
