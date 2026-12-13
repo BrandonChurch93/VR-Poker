@@ -1,0 +1,16 @@
+gt18_words_note1.txt -- DATED NOTE beside gt18_words.txt (f2d8b48c), which is not reworded. Written after 10:46 PM MT, Dec 12 (clock
+read 10:46:38 PM), after the lead's B7456 and before the tool's file exists.
+
+1. MY WORDS WENT PAST MY OWN ASK. Part (d) of gt18_words.txt says the amount is stepped "from 0.005 to 6.000 mm" and prints "the least
+   amount at which row A's count is 0". My ask of 10:45 PM, and the lead's YES in B7456 (2), say: from 2.835 to 6.000 mm by 0.005 mm,
+   and for each face that carries jawOpen the first amount at which any side of the band turns over 90, and which side.
+   THE TOOL KEEPS TO THE GRANT: the scan runs from 2.835 to 6.000 mm. The least amount at which row A's count is 0 is NOT summed.
+   A face at which a side already reads over 90 at 2.835 mm is printed so, with that side, and is stepped no further.
+   The faces of the scan: the 7 of the list that carry jawOpen and the 2 of part (c), which carry jawOpen alone.
+2. S7 so reads, and is not otherwise changed: at none of the 9 faces does a side read over 90 at any amount from 2.835 to 4.000 mm.
+   Past 4.000 I forecast nothing. It FALLS if one does.
+3. THE SCAN'S SHARE OF THE BOUND (B7456 (2)): I forecast under 10 s of the 60 for the scan, and the tool prints the scan's own
+   seconds. Sized before the run: 9 faces times 634 steps is 5,706 readings of the band's 32 sides. The bound stays 60 s for the whole
+   process. Each face is printed as it ends; if the bound stops the tool, it names the faces not reached as NOT READ.
+   This line FALLS if the scan takes 10 s or more.
+4. The names check of B7444 (4) runs once on gt18_three.py alone before the read (B7456 (1)), through the guard, bound 5 s.
