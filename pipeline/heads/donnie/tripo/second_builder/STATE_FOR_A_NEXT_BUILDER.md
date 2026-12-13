@@ -7096,3 +7096,9 @@ colour "times 1.29": that is the remainder (2.55 over 2.00), RECKONED,
 not a reading of a light's colour. Scratch /dev/shm/s1/b7664 holds
 quick.py, quick.json, pat.mjs beside the stills; /dev/shm/s1/b7659try
 still lies.
+
+Set right, 6:40 AM MT Dec 13: the end note above says the before paper's (iii)
+calls the lights' colour "times 1.29". It does not: the paper says
+only that the lights' warm colour puts the red back, to 2.55 before
+tone. The 1.29 (2.55 over 2.00) is my remainder, in no paper but
+these two notes; RECKONED, not a reading of a light's colour.
