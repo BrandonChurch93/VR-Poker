@@ -1,0 +1,40 @@
+{
+ "X1": {
+  "pattern": "(donnie:\\s*\\{\\s*grade:\\s*\\[\\s*)1\\.92(,\\s*)2\\.48(,\\s*)2\\.28(\\s*\\],\\s*roughMin:\\s*0?\\.91,\\s*feltStrength:\\s*0?\\.14\\b[\\s\\S]*?donnie_clay_face:)\\s*0?\\.05\\b",
+  "to": "$11.728$22.678$32.462$4 5.0",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ },
+ "X2": {
+  "pattern": "(donnie:\\s*\\{\\s*grade:\\s*\\[\\s*)1\\.92(,\\s*)2\\.48(,\\s*)2\\.28(\\s*\\],\\s*roughMin:\\s*0?\\.91,\\s*feltStrength:\\s*0?\\.14\\b[\\s\\S]*?donnie_clay_face:)\\s*0?\\.05\\b",
+  "to": "$11.584$22.728$32.964$4 5.0",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774
+  ],
+  "as changed": [
+   "1.584,",
+   "2.728,",
+   "2.964",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };"
+  ],
+  "line count kept": true
+ }
+}
