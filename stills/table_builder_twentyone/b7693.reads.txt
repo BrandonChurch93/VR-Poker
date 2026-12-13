@@ -61,3 +61,29 @@ ROUND 2 NAMED at 7:49:49 AM MT, nothing of it made yet.
     python3 /tmp/b7693.py b7693.potcast.07307998.s2.rise.txt \
       > b7693.read.raw.txt
     and its print read whole (28 lines forecast), through no sed.
+
+ROUND 2, THE START MADE: 7:49:57 to 7:53:23 AM MT, EXIT 0, 203 s
+by the wall (Duration 201.20 s); available column 7,181 MB before,
+6,634 at the least, 7,166 after; / 7,883 MB before, 7,855 at the
+least, 7,881 after; running 0 before and after; home 7a5b884d, 0
+changes, zz 0. One start, no retry. 12 pots, 14,314 lines.
+ E1 STOOD (EXIT 0, 203 s).
+ E2 FELL: the ticks print's sha256 is c4fd19b5c6abdc801632c431a95a
+ a1b010eb47716739a5a3214b54e85efebbd4, not 465f9ca5...119c. Its
+ count of lines is the same (14,314) and its pots the same (12).
+ Why: UNKNOWN. Written here before any further read. Until b.
+ below is read, whether the eighth print left the night as it was
+ is UNKNOWN, and nothing of its rise print is taken as the night
+ of the seventh's.
+
+ROUND 3 NAMED at 7:53:52 AM MT, nothing of it made yet. No start.
+ a. round 2's b., c. and d. as named there, still to be made.
+ b. the two ticks prints (b7679 and b7693, seed 2) held line by
+    line by awk: the count of lines that differ, the count by
+    column of the fields that differ, and the first 3 pairs that
+    differ, cut at 300 letters.
+ c. the two wide prints held line by line: the count of lines that
+    differ and the count by column. The two sum prints: the count
+    of lines that differ and the first 3 pairs, cut at 300.
+ D1 the lines that differ, differ in no column of the world (world
+    mm, path, where, heldBy, end, list): the night is the same.
