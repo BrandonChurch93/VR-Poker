@@ -1617,3 +1617,14 @@ Rule not pushed before this read. Where a px reads is a fitted MODEL: it names 3
 Guard: G up 4.0 is my paper's. Run B was made as named.
 Item 288. Root 2,198 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+## Mail on B7328 and B7330, the last line changed for B7340 (received 6:50 PM), words committed before sending, 6:50 PM MT Dec 12 (147 words by wc -w); THIS is the mail sent
+
+B7328, B7330, 6:50 PM MT, Dec 12. MISSES FIRST.
+Rule not pushed before this read. Where a px reads is a fitted MODEL: it names 3,005 of 3,544 px C changed.
+(a) A's 2,144 px read on the SIDE of his left cheek, jaw; texels 1.07 times the forehead's red over green. Not reached, 1,253: 18 pieces, one of 1,089 px toward the ear, texels 0.97: no redder than his forehead.
+(b) Of 891, 147 left; 744 want 9.0 levels of G more.
+(c) FORECAST: green and blue times 1.19 leaves 900; 1.5, 398; 1.75, 193; floor 132. That skin would stand at 0.90, 0.71, 0.61 against the approved 1.12: greener than his forehead; it would show.
+Guard: G up 4.0 is my paper's. Run B was made as named.
+Item 288. Root 2,198 MB. Nothing MET.
+By pgrep nothing runs. B7340's answer follows by 7:20 PM.
