@@ -6183,3 +6183,7 @@ Bound 587 s (timeout 587, the tool's wall 575); at the bound I stop and
 mail. ONE start, no retry, no second start. The read after it: my
 b7555.driver.py in read mode, sets from still A (PATCH 2,011 px, CHEEK
 1,527), the four new stills; no approved copy opened.
+
+## B7591 3: the one start as it went, 2:57 AM MT Dec 13 (B7591; item 315)
+
+Paper B7591_6_ONE_SHORT_PAPER.md at 2aedc31cb; records b7591_one_start.record.json, b7591_one_read.reads.json; texts b7591_env.sh. Stopped at 263.5 s, exit 3, memory 1,599 MB in B2. Stills W f450282f, C 4379f307 in /dev/shm/s1/b7591 (scratch). No start stands granted now.

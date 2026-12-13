@@ -9672,6 +9672,28 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   patch: W level over 0.17; C level 0.128 to 0.143; B2 H 2.75 to
   2.91; G4 H 1.80 to 1.96.
 - Tally: 816 cells, 185 not held, 5 not judged.
+315. Added 2:57 AM MT Dec 13: B7591 3, the one start: stopped by my stop rule in B2;
+  W and C read, B2 and G4 NOT READ.
+  B7591 3, the ONE start (paper B7591_6_ONE_SHORT_PAPER.md at
+  2aedc31cb): the harness of B7577, four runs asked, one served
+  text of lights.ts each. IT STOPPED ITSELF at 263.5 s, exit 3,
+  by my stop rule (memory available 1,599 MB, under 1,600) in
+  run B2; B2 (bounce times 2) and G4 (grey bounce times 4) drew
+  NO still and are NOT READ. Why B2 took the memory is NOT
+  KNOWN. No retry, no second start.
+  Read, sets from still A. As it stands: PATCH level 0.1353, H
+  3.6954, 2.0619 times P3's, 0 clipped; CHEEK 0.5597, 1.9404,
+  1.0659, 466. W (Donnie's wrap 0.5, line 890): PATCH 0.2753,
+  2.5932, 1.4469, 0; CHEEK 0.6225, 1.8537, 1.0182, 719. C (men's
+  cones 60 degrees, line 989): PATCH 0.2289, 2.8750, 1.6042, 2;
+  CHEEK 1.0454, 1.4772, 0.8114, 1,118.
+  Forecast: W's four parts HELD. C's PATCH level (0.128 to
+  0.143) and H (3.60 to 3.80) FELL: a wider cone lifts the patch
+  1.69 times. Seconds (430 to 470) FELL; memory's least (2,000
+  to 2,300 MB) FELL. W widens the wrap for every direct light on
+  his head; C widens all three men's spots: neither names which
+  light. Nothing mended; no bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
