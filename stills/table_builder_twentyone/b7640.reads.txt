@@ -94,3 +94,19 @@ ROUND 3, named before it is made:
  (b) b7640.read.raw.txt lines 91 to 135 (the first 90 lines
    are printed already, each cut at 230 letters), and the
    6 pieces' lines whole.
+
+ROUND 3 MADE, written 5:07:12 AM MT. What it gives: my E is the tick
+ a piece is first drawn at its last drawn place; for 84 pieces
+ that is a tick on which its path word already reads rest.
+ROUND 4, named before it is made (NO start; the same print):
+ (a) python3 /tmp/b7640b.py b7640.potcast.cea4e0a2.s2.ticks.txt
+   pushed here as b7640b.py.txt with its forecast T1 to T4:
+   the height laid ahead read on T, the last tick at or
+   before E on which the piece is on a way. T1 200 of 200
+   have a T. T2 194 of 200 (84 of the 84). T3 the 6 are
+   those of the first read. T4 84 of 84. Its print whole.
+ (b) round 2 (c) as named (rows of the new ticks file), with
+   Sal.13 and You.14 added for ticks 52,490 to 52,510.
+ (c) round 2 (d) as named, and on cea4e0a2 in
+   src/scenes/table/things.ts every "function NAME" with its
+   line number alone (git grep -n -o -E).
