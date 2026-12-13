@@ -1,0 +1,51 @@
+gt5_words.txt -- the words, the forecast and the bound of the ONE film start ruled by the lead's B7287 (2) (on my Report 451). Written
+after 6:07 PM MT, Dec 12 (clock read 6:07:25 PM), before any tool of it exists. The film file, 9,989,532 B (spare 10,468 B), is read
+only: the placed file, no copy, no file changed. Nothing is placed, named, offered or laid.
+
+THE QUESTION. MEASURED before (gt4_px.print.txt 3a6fbf1f): from the seat at the laugh the film mouth's opening of 480 px holds 242 px
+under luma 32 as placed, 64 with the three men's top lights' shadows off, 242 with the lamp's shadow off. Which of the three top
+lights (world.light.man-top-sal, -vince, -donnie) carries it is NOT READ.
+
+THE START. ONE film start, three runs one after another, the same pose by its source: the game's own face code, the action laugh, the
+line C6.21, tick 60, preset hand.before-draw, the close view and the seat, 1280 by 720, the export /tmp/vh/tip my held stills were
+drawn on (lights.ts blob 100e9233f64047534d45888269ca2980d3b27735), the placed film file served by the drawer's --head.
+ run 1  Sal's top light's shadow switched off (world.light.man-top-sal); the other two and the lamp's as they stand.
+ run 2  Vince's top light's shadow switched off (world.light.man-top-vince); the other two and the lamp's as they stand.
+ run 3  Donnie's top light's shadow switched off (world.light.man-top-donnie); the other two and the lamp's as they stand.
+No run of film as it stands is in this start (the ruling names three runs): the film as it stands is my held still of gt4's run 1
+(gt4_stills/film_placed, byte for byte gt2_stills/film_placed), drawn three times to the same bytes so far (gt2, gt3, gt4).
+THE SWITCH: as in shade_draw.mjs, in the running page alone, after the page is ready and stepped and before any still, before every
+draw of the scene that holds vince_head: the ONE named light's own shadow strength (three's light.shadow.intensity) is set to 0. No
+file, no mesh, no material, no cast flag is touched. READ BACK: after each still of every run, every light of the scene that casts
+is written with its name, its strength, its shadow's strength and its shadow picture's px, to <out>/shade.jsonl; a run whose named
+light does not read 0 there ends in an error.
+
+THE TWO MEASURES, as before and no new one, both from the seat still of each run:
+ (a) px under luma 32 in the opening by the map rule of openwho.py as gt4_px.py holds it (the opening 480 px on film);
+ (b) the share under luma 32 in my marked film box, columns 604 to 658, rows 366 to 377 (f2b_marks.txt, d907d365; no mark moved),
+     beside what is held: the approved face's copy 23.4, film 31.7, rough 6.1, the three top lights' shadows off 5.2, of 100.
+ The close view's count (a) is printed beside. No limit is set by either; nothing is called MET, a fault or a cure.
+
+CONTROLS. K1 three runs exit 0, two stills each. K3 read back from shade.jsonl in every still: the ONE named top light 0, the other
+two top lights 0.55 and the lamp 1 (as gt4's run 1 read them). K4 ticks, action, line and weights of the three runs are those of
+gt4's run 1; the map of kinds px for px that of gt4's run 1; the head's meshes' cast flags as in gt4's run 1. K5 said for each run
+in two parts, so that it is not read as more than it is: px that differ from the held still of film as it stands INSIDE the
+opening, and px that differ OUTSIDE it; a run with 0 and 0 is NOT READ (the switch did not reach the picture). K6 after: clone HEAD
+and status as before, the export's lights.ts and drawer and the placed file as before, no browser left.
+
+FORECAST, written before any tool exists. By file (lights.ts l.995 to l.1001 of the export, a comment: each man's top light's shadow
+picture holds his own head and body and the things on the table, and nothing else), I expect Vince's own top light:
+ Q1 run 1 (Sal's off): 242 under 32 in the opening (held if 232 to 252); the box 31.7 of 100 (held if 30.0 to 33.4).
+ Q2 run 2 (Vince's off): 64 under 32 in the opening (held if 54 to 74); the box 5.2 of 100 (held if 3.5 to 6.9).
+ Q3 run 3 (Donnie's off): 242 under 32 in the opening (held if 232 to 252); the box 31.7 of 100 (held if 30.0 to 33.4).
+ Q4 the map of kinds, the ticks and the weights as in gt4's run 1 in all three runs; the shadows' strengths read back as switched.
+ Q5 each run 150 s or less; memory's low 3,000 MB or more; root not more than 20 MB under.
+THE LINE FOR THE CAUSE, written before the number: the ONE light whose switched-off run reads 130 or fewer under 32 in the opening
+carries the larger part of the head's own shadow in the film mouth at this pose from the seat; if no run or more than one run
+reads 130 or fewer: "NOT TOLD among the three; they act together". One pose, one seat, one export of the page.
+
+BOUND. The start 600 s (the lead's B7287 (2)); each run stopped from outside at 190 s (three times 190 s is under the start's
+bound). No start with root or memory under 1,640 MB; a run is ended under 1,600 MB of either. If a run ends by its bound or in an
+error: stop and mail; no second start. A forecast line that falls is a stop and a mail.
+ORDER. This file; then the drawer (one_draw.mjs: shade_draw.mjs with three more flags), the wrapper (gt5_draw.sh) and the count
+(gt5_px.py), each pushed before the start; the start alone; prints pushed; one end mail, misses first.
