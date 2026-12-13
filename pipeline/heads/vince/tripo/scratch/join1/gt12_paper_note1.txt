@@ -1,0 +1,22 @@
+gt12_paper_note1.txt -- dated note beside gt12_paper.txt (which stays as pushed), written after the clock read 7:53:47 PM MT,
+Saturday December 12, by /root/vince_head_second. Paper alone: read again, nothing started. It answers the UNKNOWN of part C
+("why form E was not made") and corrects one line of part C that said too little.
+
+WHAT PART C SAID TOO LITTLE. It says "Line 8 stays NOT MET (77.47 degrees against 75.0 on that print)". By the same print
+(fold2c_paper_E.print.txt, lines 12 and 53, 54) line 8's row B reads on the PLACED film (81 points, median 16.7, over 10: 60,
+over 20: 25, greatest 66.4) and on form E (81, 16.5, 61, 26, 77.5; greatest unrounded 77.4665 at point 5982, against 75.0:
++2.4665). So form E does not leave line 8 where it stands: its greatest goes from 66.4 to 77.5 degrees and crosses 75.0, its
+count over 10 from 60 to 61, its count over 20 from 25 to 26. This belongs first under "what it could break", as MEASURED on
+paper, not as NOT READ.
+
+WHY FORM E WAS NOT MADE (from fold2c_close_words.txt, fold2c_formR_note1.txt and note2.txt of Dec 11, read again now):
+ - Form C (the made scratch file of that trial; fold 0 of 134 over, highest 0.48 mm) was closed, not placed, by the lead's
+   B6325 (1), as fold2c_formR_note1.txt has it. Forms D and E were read on paper alone under B6319 (5); my words before them
+   say "no build of either is made before the lead's word".
+ - The ONE further form of B6325 (4) was a rule that sought both ends: point 5982 at 66.33 degrees or under and point 6009 at
+   19.90 or under. It ran 40 steps and 161 states and DID NOT REACH both (5982 stood at 66.4486, 6009 at 20.6975); nothing was
+   laid; that one form is spent. That no state inside the bounds reaches both is NOT shown (note 2).
+ - "I build no second form and no hand-reckoned form without the lead's word (B6339 (1))" stands on that note.
+So the ground against the step of part C is larger than part C says: on my paper no form holds the fold at 0 of 134 AND line
+8's greatest at or under the placed film's. Form E buys P1 on film at the cost of line 8's greatest. A step for P1 that does
+not pay that cost is not on my paper: UNKNOWN.
