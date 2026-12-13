@@ -4650,3 +4650,7 @@ Item 281: ONE start of three_runs_at_rest_from_the_seat.tool.mjs: A as it stands
 ## B7291 (1), (4): the ONE start STOPPED under the stop rule; (4) in part, 6:14 PM MT Dec 12 (B7291; item 282)
 
 Item 282: start of 6:12 PM stopped at 31.4 s, memory available 1,583 MB under 1,600; exit 3; no still in A, B and C never loaded; no count. Likely my fault: git reads for (4) beside the start (96 and 370 MB measured after); B7255's run alone had 1,683 MB least. Rule from here: nothing read by git or Python while a start runs. (4) in part: db9ba1f1 = blob 402b8286, first made on the joined line at 3022cca13 (the second mouth's files of ca0c64e49) from 54b92e77 (dbbcddf7d); no commit of my branch holds it; loop points NOT READ.
+
+## End of turn, 6:15 PM MT Dec 12 (B7291 answered in part; the one start STOPPED; waiting for a ruling)
+
+pgrep count 0; root free 2204 MB; memory available 4337 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. The one start of B7291 (1) stopped at 31.4 s under the stop rule (items 281, 282); NO further start without a ruling that names it. While a start runs: nothing read by git or Python beside it. Scratch head and tool stay; (4) loop points NOT READ.
