@@ -6063,3 +6063,36 @@ landing count (stacks 21 and 22 landed 1 and 4 counts earlier).
 B7516 5 names a standing word of mine to the second table, "mail me each tip". I find no such word in the papers and mails I have
 at hand; whether I gave one earlier is UNKNOWN to me. I send him nothing and ask nothing of him. No hash, count or name differs.
 Mended in the commit after aae2b069: one line number of (a) said for which commit it stands (moveOf: l.476 on 796aa9b7, l.460 on 0743e0b4).
+
+## 45.94 B7524 3 (i): the 10 lines do NOT carry into 796aa9b7 as they stand (by file; I stop here; nothing typed, zero starts)
+
+Written at 12:13:54 AM MT (clock read by the command that wrote this line). / free 1910 MB, memory available 7356 MB (MEASURED).
+
+- As text they go in whole between l.231 (the end of `take`) and l.232 (`take.forEach`) of money.ts on 796aa9b7.
+- As lines that work they do not. `layAt` writes `t.data.path = false` (things.ts l.1184), and my 10 lines set `where` back
+  to "man" but not `path`. On 796aa9b7 the payment is HELD only if `waitingTopUp(t) >= 0` when its turn comes (money.ts l.233),
+  and `waitingTopUp` asks `t.data.path === true` (l.146). After the laying it is false, so `waits` is false for each of the
+  four, `holdStack` (l.237) is not called, and `toPot`'s `startPath` has taken the top up's hold off (cards.ts l.122).
+- So with the 10 lines as they stand on 796aa9b7 the payment is laid on pile 0 and NOT held: it would leave on counts 0 to 9 as
+  on c1b279ea, and the start would not read the hold. Shown by no start; by file alone.
+- The smallest change I see, NOT TYPED, not granted: l.233 asks before the laying. One line more after the 10
+  (`const held = new Set(notOut.filter(...))` is not it: the laying is done by then); so: one line BEFORE the 10 lines,
+  `const waiting = new Set(take.filter((t) => waitingTopUp(t) >= 0));`, and l.233 changed to `const waits = waiting.has(t);`.
+  That is one line added and one line of 796aa9b7 changed beyond the 10. Another road: the 10 lines' last line also writes
+  `t.data.path = true` (one line of the 10 changed, none of 796aa9b7); then l.233 reads as before.
+- By the lead's 3 (i), "no default": I type neither. No scratch branch is made. (ii) and (iii) are not begun.
+
+### B7524 4, as far as it stands without the start
+
+The three counts: the wider grep (top up, man_tops_up, bringStacks) finds 20 test files. My narrow six are six of those 20; the
+other 14 are the rest of the 20. The three files that call `pushToPot` (table.answertaken, table.cards, table.potfree) are not
+among the 20. So the nine read are 6 + 3, the 20 are 6 + 14, and 23 files are named in all; 9 read, 14 not (one head read).
+
+Donnie's numbers as the one line in the probe would write them (NOT TYPED):
+| number | value | mark |
+|---|---|---|
+| `at` | 0.497, 0.940, 0.000 | MEASURED (my kept print: "from 497.0 940.0 0.0"; the point of cards.ts l.546) |
+| `step` | 0, 0, 0 | a choice of mine for the trial, no measurement: the place stays today's |
+| `letGo["top up.0"]` | 0 | a choice of mine: the others go on today's clock; the top up's own let go NOT READ |
+| `letGo["call.0"]` | 56 | RECKONED: the men's drawn let go, count 80 (MEASURED by him, STATED to me), less 24 (MEASURED on my prints: the call since 38892, the top up since 38868) |
+| `waitMost` | 90 | a choice of mine, over 80 (RECKONED) |
