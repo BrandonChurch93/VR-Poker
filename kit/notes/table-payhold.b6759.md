@@ -7997,3 +7997,11 @@ A DIFFERENCE SAID (the Guard): B7714 6 carried the men's counts "Vince's 19 on c
 ## 45.188 The mail for B7723 5, 6, 7 SENT 10:07:09 AM MT (the clock read alone right before); 3,869 characters by wc -m on the kept text (kit/notes/b7723/mail.1007.txt, the clock's place held by a mark of the same length). Paper named in it: f66aecbd30d70e53b989ac77a9b326fd043db34d.
 SLIP SAID in the mail: kit/notes/b7723/PAGE.cost.md says pushToPot takes the highest first at money.ts l.155 and names l.151 to l.156; on the file pushToPot is l.149 to l.158 and the line that sorts by height is l.154.
 The worktree stands on scratch/h0950 13599457, clean; the throwaway is gone from the tree (status 0). I stand on the lead's next word; the beat is the loop's (beat 13 686b32b8 9:55:17 AM; next due 10:10:17 AM).
+
+## 45.189 B7726 (10:15 AM MT) received: 5 (i) to (iv) on paper, reading only, no start, nothing typed; mail by 10:48 AM. READS NAMED BEFORE THEY ARE MADE (all on trees I hold; no fetch of another's branch; no run of the engine):
+- git diff 07307998..13599457 -- src/scenes/table/things.ts (H's 28 lines in, 3 out).
+- src/scenes/table/things.ts on 13599457: footprintHolds, bothOfPot, outlinesCross, pileAhead, pileUnderAt, settlePiles, restOf, layAt, the wake pass.
+- src/scenes/table/money.ts (potPlace, bringStacks, pushToPot, toPot, potTo), cards.ts (pathAt, the way's end, holdPointOf), layout.ts (the pot's place, MAN_HOLD, the seat, the eye), kinds.ts (stack), landing.ts (footprintOf, gapBetween), queries.ts.
+- grep by word only (no opening of a head's file, no line of src/hands or src/shop read beyond a grep of a name's count) for the hand's height on its way to the pot and the seat's eye: src/scenes/table, config (not look.json's values changed; read only), tests.
+- tests/table.{letgo,rankingput,sim,physics,rideover,namedplace,twonights,fansteps,turnshort,tier-and-engine,answertaken,layout}*.test.ts and the hands' and men's night tests: grep -n for the lines that ask a pot's heights, tops, levels or pairs.
+- a python sum of my own over numbers read from those files (no engine, no vitest, no node of the repo's code).
