@@ -7978,3 +7978,7 @@ Not granted: a retry or a second start; a test run; any file changed under src, 
 Nothing named, offered or laid. No bar MET.
 Mail by 11:11 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7735 5, 6: the table; one still, 10:49 AM MT Dec 13 (B7735; item 340)
+
+Item 340: one table of four states (paper e0cbec89e) and the sheet start that my runner ended at its second launch (paper 934bdea8f): one new still, X2 on film at rest, cheek red 1.172 of the copy's. Six stills owed. No bar MET.

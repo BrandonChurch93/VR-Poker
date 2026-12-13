@@ -19145,3 +19145,44 @@ X2 is a trial by sum on paper. Nothing is chosen, typed,
 offered, laid, landed or placed. The copy was not opened. No
 bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7735: table, one still, written 10:49 AM MT Dec 13: item 340
+Item 340 (B7735 5, 6): ONE TABLE OF FOUR STATES, AND THE SHEET
+START THAT ENDED AT ITS SECOND LAUNCH. Papers
+B7735_5_ONE_TABLE_FOUR_STATES_WHAT_THE_REACH_BUYS_AND_COSTS.md
+(e0cbec89e, pushed before the start) and
+B7735_6_THE_SHEET_START_ENDED_AT_ITS_SECOND_LAUNCH.md
+(934bdea8f).
+MISSES, first: my runner ended the start. A rough launch had
+40 s, the tool's wall 35 s; the tool will not load with under
+30 s left; its server took 5.3 s to come up. Of seven launches
+two were begun, one drew a still (X2 on film at rest, 117.3
+s); 124 s in all; no retry. The grant is spent; six stills
+stay owed. The page's cheek red at rest (1.066) is read
+through 466 clipped px and may read low. F37's bands were X1's
+carried over: by sum the reach alone at the laugh reads 0.961
+and 0.965, under them.
+MEASURED, film at rest, each over the copy's (cheek level,
+cheek red, patch over cheek): the page 1.412, 1.066, 0.242;
+the reach alone 0.998, 1.247, 0.708; X2 from its new still
+0.972, 1.172, 0.705; X1 (closed) 1.005, 1.113, 0.707. X2 does
+not ease his cheek's red below the page's. At the laugh the
+page's own cheek red is 1.324 (film) and 1.358 (rough), and
+X1's is lower there (1.277, 1.296).
+THE REACH BUYS, film at rest: patch over cheek 0.242 to 0.708
+(the copy's 0.893), cheek level 1.412 to 0.998 of the copy's,
+clipped px 466 to 0. IT COSTS: cheek red 1.066 to 1.247.
+ONE NUMBER: from kept stills none brings his cheek's red under
+the reach to 1.066 with mouth-tone at 0.965. By sum alone, the
+grade's red number 1.92 down to 1.401 would (mouth-tone
+unmoved, the chin's red being cut at 1), at a cheek level of
+0.884 of the copy's: a sum, not drawn, not offered.
+FORECASTS: F33, F38, F40 STOOD for film at rest and are NOT
+JUDGED elsewhere; F41 FELL; F35, F36, F37, F39 NOT JUDGED. The
+sheet (film at rest: the page, the reach alone, X2, the copy's
+cell cut from my kept sheet; the copy not opened, the granted
+read unspent) rode the mail; a copy with no px of the copy is
+pushed.
+Nothing is chosen, typed, offered, laid, landed or placed. No
+bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
