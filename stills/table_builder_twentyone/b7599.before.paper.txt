@@ -1,0 +1,59 @@
+B7599 (4): BEFORE THE ONE START. THE SCRATCH LINE, THE FORECAST,
+THE RUNNER AND THE READ, PUSHED FIRST
+The table's second builder. Written 3:03:26 AM MT, Dec 13, 2026.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing called met.
+
+THE FORECAST IN ONE LINE: b7593.paper.txt (commit 35ae6f55, sha256
+05f6a5a5...7460) holds G1 to G4, what has no forecast and what
+would make G2 fall, all of them; no word of them is changed.
+
+THE SCRATCH COMMIT (typed, not type-checked, not run)
+ 5a950737e7eacff3ee725ec586239aba5d18cd02, parent 2496666c, on
+ origin's twentyone/scratch-passlater-b7599-on-2496 alone; made
+ from the objects, my tree not touched. One file, 2 lines more,
+ 0 taken out (b7599.scratch.diff.txt): in lowerEndOf, after
+ the line of the stamp (l.97), one comment and one condition:
+   if g is on a way, g is not off the clock, this stack is not
+   off the clock, and pathEnd(g) > pathEnd(this), or the two
+   are the same and g is later in the list: passed by.
+ Scratch: not named, not offered, not laid.
+ WEAK PLACES OF THE LINE AS TYPED
+  1. For a stack that has landed, pathEnd reads the numbers its
+     way left on it. That layAt leaves them: NOT READ (l.1,184
+     sets path false; no line seen that takes them off). If they
+     are gone pathEnd is no number and no stack is passed by for
+     it: as order C as typed.
+  2. list.indexOf is asked only on the same pathEnd.
+  3. The condition stands before ownStepsOnMove, so a stack
+     passed by costs no steps. No other line is changed.
+
+THE START (B7599 (4)): /tmp/b7599.sh (pushed as b7599.sh.txt)
+ The runner of B7584 with the tree and the names changed, no
+ other line. Tree 5a950737, detached, seed 2: tsc --noEmit, then
+ the one untracked probe /home/user/probes/zz_potcast.print3.
+ test.ts (sha256 50a990401e90943d9fa02f5390235c5a6a3046e9442e1d
+ 4fc9f25d359a34e75f, as pushed in 21b8af49), taken out after.
+ Low 215 s, high 300 s; ONE bound over the two of 375 s, then
+ stopped. Not started under 1,640 MB on the available column or
+ 2,000 MB free on /; stopped under 1,600 MB available. Alone.
+ No retry and no second start, whatever it prints.
+
+THE READ, NAMED BEFORE THE START (N = the new files of b7599)
+ r1. sha256sum and cmp of N's terms file against B7584's
+     (fdeb696e...84b0): G1.
+ r2. python3 /tmp/b7584.py N.terms N.ticks
+     b7474.p3.potcast.cea4e0a2.s2.ticks.txt: stack.Donnie.18 on
+     62,121 to 62,126 against OLD: G2, G3.
+ r3. python3 /tmp/b7546.py N.ticks b7474...cea4e0a2.s2.ticks.txt:
+     per pot the rows that differ from OLD, the ends later, the
+     steps over 50 mm, the 9 steps down: G4, and (6)'s count.
+ r4. python3 /tmp/b7546.py N.ticks
+     b7584.p3.potcast.2496666c.s2.ticks.txt: the same against
+     order C as typed: the rows of the other pots that change.
+ r5. cmp of N's ticks file against OLD's and against B7584's.
+ stack.Vince.14 of 48,545: the terms hold no row of that pot,
+ so "passed by" can be said only from its slide's ticks in r3
+ (17 in OLD, 21 in order C as typed); that is a reading from
+ rows, STATED, not the condition seen.
+ Both scripts are as pushed before (b7546.py.txt, b7584.py.txt);
+ no line of either is changed.
