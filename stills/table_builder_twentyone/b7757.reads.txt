@@ -112,3 +112,18 @@ ROUND 6 as made, written at 11:37:39 AM MT
  6a made: 07307998 to 1679c4e3: handsteps.ts 14 and 2, money.ts 2
   and 2. 07307998 to cea4e0a2: those and onmove.ts 41 and 2.
   cea4e0a2 to 2496666c: handsteps.ts 11 and 2, onmove.ts 32 and 1.
+
+A CORRECTION, written at 11:38:07 AM MT: my paper 4eba7277, 1, says
+ table.landing's 13 lines "are of gapBetween itself". I read 8 of
+ the 13 (l.307 to 416); l.1, 28, 461, 467, 473 were not read, nor
+ the three hands files the search named. Read next.
+
+ROUND 7, named at 11:38:07 AM MT, before any of it is made
+ 7a. on 07307998: tests/table.landing.test.ts l.1 to 30 and l.455
+     to 475.
+ 7b. on 07307998, for 5 of my list (the fall-back):
+     src/scenes/table/money.ts l.186 to 250;
+     tests/table.potfree.test.ts l.76 to 162.
+ 7c. git, numbers alone: git diff --numstat 07307998 bad9bef0 --
+     tests (do the rows of potfree differ between the two).
+ Nothing else is read in this round.
