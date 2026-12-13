@@ -5691,3 +5691,114 @@ is how many counts past 47 and around 84 to 91 are inside 30 mm (Donnie's are 28
 Nothing in B7459 differs from my papers in a hash, count or name.
 
 Mended in the commit after 52cee2a6: four line numbers of this section, checked by grep (twonights l.89 and l.90, onmove.ts l.161 and l.162, cards.ts l.370).
+
+## 45.89 B7471 (7), by file: Donnie's rooms on the nearest pad point, Vince's with his millimetres, the reading for the fault, the stack's size (zero starts, no line typed)
+
+Written at 11:12:32 PM MT (clock read by the command that wrote this line). / free 1913 MB, memory available 7368 MB (MEASURED).
+The men's numbers are from his print scratch/men_builder/b6036/hand.b7452.txt (blob 282c7f23 at 8e9b0266, READ by file by
+the lead's B7471 5): MEASURED by him, RECKONED on by me. One run, rough, seed 1987. Counts are from the top up's first count.
+Tools and their prints: kit/notes/b7471/ (commit 0d316864), two small scripts, bound 5 s each, no start.
+
+### A MISS OF MINE FIRST: 45.88 counted 19 others for Donnie; in this case they are 16
+
+- His print's lines read "stacks 19 waiting 16" on count 0, and the waiting count falls by one on 19, 23, ... 79 (16 times).
+  My kept print of the same tick (kit/notes/b6759/j.0743e0b4.s1987.Donnie.txt) has the call as 4 stacks (stack.Donnie.20 to 23).
+  So here the payment is 4 and the others 16; 45.88's "stack 0 and n = 1 to 19" is the case of a payment of ONE (Vince's ante).
+  Which 19 his head counts is NOT READ. Both counts are reckoned below.
+
+### (a) Donnie: the room by the lead's 4 and 5 (hold = the nearest pad point of the drawn hand on the drawn count)
+
+The print gives, by count, the distance from the pads' middle and from the nearest pad point to the SPOT of each pile on the
+felt (pile 0 at 0.343, 0.740, 0.007; pile 1 at 0.388, 0.740, 0.070). Room = 30 mm less the nearest pad point's distance.
+
+| counts | drawn step | pads' middle to pile 0, pile 1 | nearest pad point to pile 0, pile 1 | room pile 0, pile 1 |
+|---|---|---|---|---|
+| 56 to 59 | call.1 step 4 | 68.4, 60.5 | 30.8, 35.1 | none, none |
+| 60 to 63 | 5 | 39.1, 41.1 | 10.2, 12.8 | 19.8, 17.2 |
+| 64 to 67 | 6 | 38.4, 42.0 | 11.1, 13.9 | 18.9, 16.1 |
+| 68 to 71 | 7 | 37.3, 44.1 | 11.3, 17.2 | 18.7, 12.8 |
+| 72 to 75 | 8 | 36.5, 47.1 | 12.5, 19.4 | 17.5, 10.6 |
+| 76 to 79 | 9 | 36.2, 50.0 | 14.2, 18.3 | 15.8, 11.7 |
+| 80 to 83 | 13 | 41.3, 56.0 | 21.9, 22.5 | 8.1, 7.5 |
+| 84 to 87 | 15 | 52.5, 56.5 | 26.2, 30.5 | 3.8, none |
+| 88 to 91 | 16 | 94.9, 69.3 | 57.6, 65.1 | none, none |
+
+- Within 30 mm by the nearest pad point: pile 0 on 60 to 87 (28 counts), pile 1 on 60 to 83 (24 counts). By the pads' middle:
+  on no count (least 36.2 and 41.1).
+- The least room of each plan (pile 0, pile 1):
+
+| plan | 16 others (this case) | 19 others (a payment of one) |
+|---|---|---|
+| D1, one a count from 62 | 62 to 77: 15.8, 10.6 | 62 to 80: 8.1, 7.5 |
+| D2, two a count from 62 | 62 to 69: 18.7, 12.8 | 62 to 71: 18.7, 12.8 |
+| D3, all on 61 to 63 | 19.8, 17.2 | 19.8, 17.2 |
+
+- 45.88's rooms (30.0, 24.8 and 7.4) were on the pads' middle's travel from its own place; by 5 they are replaced by these.
+- The room is from the pile's SPOT ON THE FELT. A stack's own place is not the spot: see (d). No still has shown either point.
+
+### (b) Vince, with his millimetres
+
+| counts (each also on its second pass) | pads' middle to pile 0, pile 1 | nearest pad point to pile 0, pile 1 | room pile 0, pile 1 |
+|---|---|---|---|
+| 36 to 39 | 80.4, 154.6 | 39.6, 89.1 | none, none |
+| 40 to 47, and 84 to 91 | 20.1, 85.1 | 24.3, 34.9 | 5.7, none |
+| 48 to 51, and 80 to 83, 92 to 95 | 24.4, 74.5 | 31.6, 20.3 | none, 9.7 |
+| 52 to 55, and 76 to 79, 96 to 99 | 60.7, 65.5 | 68.8, 22.2 | none, 7.8 |
+| 56 to 59, and 72 to 75, 100 to 103 | 102.0, 82.8 | 74.5, 64.5 | none, none |
+
+- Within 30 mm by the nearest pad point: pile 0 on 40 to 47 and 84 to 91 (16 counts); pile 1 on 48 to 55, 76 to 83 and 92 to 99
+  (24 counts), never on a count where pile 0 is. By the pads' middle: pile 0 on 40 to 51 and 80 to 95 (28 counts); pile 1 never.
+- V1 (all on 41 to 47, 3 a count), V1b (42 to 46, 4 a count) and V2 (42 to 47, then 85 to 88, 2 a count): each holds for a stack
+  whose own place is pile 0's, with 5.7 mm of room; for a stack of pile 1 none of them holds (34.9 mm on those counts).
+- Today a top up lays its stacks on the lower of the two piles in turn (money.ts l.54 to l.60, l.120): about half are pile 1's.
+- What the print would allow, as arithmetic, NOT chosen and not asked: pile 1's stacks on 48 to 55 (2 a count fits 16), where his
+  drawn hand is leaving the touch's place for the pot's side. Whether a hand going away is "under his hand" is the lead's to rule.
+- His second pile outside the 30 at both touches: found, not mended, his to say (the lead's 6).
+
+### (c) The reading that would see the fault of 45.88 (a reading, not a bar; it needs a start, none is asked here)
+
+- Which thing: each stack the world holds with the man (trial 796aa9b7: `t.data.heldSince` is set; cards.ts l.102, money.ts
+  l.137 to l.141). In the kept case: stack.Donnie.20 to 23, seed 1987, top up since tick 38868, rough.
+- Which counts: every tick from the top up's first count to the drawn touch (0 to 60 for Donnie, 0 to 40 for Vince).
+- What is printed, per thing and tick, in the form of my kept print's lines (ZZW and ZZD of j.0743e0b4.s1987.Donnie.txt): the
+  world's place and whether the world holds it; the reader's part ("stands", "air", "landed", as the world) and `hidden`; the
+  drawn place and its distance from the world's place.
+- What it would show: the count of thing-ticks that are HELD by the world and NOT hidden. By file, with 796aa9b7 as it stands:
+  each held stack on counts 1 or 2 to 23, either drawn away from the world's place (toward or in the pot) or drawn at the world's
+  place, 200 mm over the felt at (0.497, 0.940, 0.000). With the one line in stampMen: 0. Today's lines hold nothing, so the
+  count is 0 of 0 there. No number is forecast beyond that; the tool's own text among my kept tools is NOT CHECKED in this turn.
+
+### (d) The banded stack's size as drawn, and the 30 mm against it
+
+- Size: 134 mm long, 63 mm wide, 6 mm thick (src/scenes/table/kinds.ts l.38, l.39, `[0.134, 0.006, 0.063]`). Drawn on rough
+  as a box of that size (draw.ts l.1285, l.1286); layout.ts l.208 says "each stack 0.134 by 0.063 m as drawn". The built model's
+  own outline on film is NOT READ.
+- A stack's place is its MIDDLE. From its middle its long side is 31.5 mm away and its end 67 mm: a pad point resting on the
+  rim of a stack can be more than 30 mm from that stack's own place.
+- In a pile: each stack lies within 4 mm of the spot each way across the felt (money.ts l.52, l.78 to l.83), 5.7 mm at the most,
+  and its middle is 3 mm over the felt for the lowest and 6 mm more for each one over it (READ in the prints: middles at 749,
+  755, 761 over a felt at 740).
+
+| stack in its pile, from the felt | its middle over the spot | farthest from the spot (with the scatter) |
+|---|---|---|
+| 1st | 3 mm | 6.4 mm |
+| 2nd | 9 | 10.6 |
+| 3rd | 15 | 16.0 |
+| 4th | 21 | 21.7 |
+| 8th (16 others, two piles) | 45 | 45.4 |
+| 10th (19 others) | 57 | 57.3 |
+
+- So set against the rooms of (a), by the worst case (the two distances added): D3 holds for the three lowest of each pile; D2
+  for three of pile 0 and two of pile 1; D1 with 19 others for the lowest only on its last count. For Vince (room 5.7) not even
+  the lowest stack is sure with its full scatter (6.4).
+- For every stack above those it is UNKNOWN, not "outside": the print measures his hand against the spot on the felt, and
+  another pad point may be nearer to a place higher up. No print reads his hand against a place over the spot. His lowest pad
+  is 1.0 mm over the felt on counts 48 to 79 (Donnie).
+- Today's order lays the lowest first, and the room falls with the count: in D1 the highest stacks leave on the smallest room.
+- Whether his piles are empty when the top up begins is NOT READ; if they are not, every height above is more.
+- Needed to settle it, his to print: the nearest pad point's distance to a place 3, 9, 15 ... mm over each spot, by count.
+
+### Guard
+
+B7471 3 (b) and 6 match the print as I read it. Nothing differs from my papers in a hash or a name. One count differs from my
+own paper 45.88 (19 others for Donnie): mine was the miss, said above.
