@@ -6905,3 +6905,7 @@ Not granted: a second start; any change of strength, reach, top, bounce or fill 
 Nothing named, offered or laid. No bar MET.
 Mail by 5:51 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7649 5: the one start as it went, 5:27 AM MT Dec 13 (B7649; item 325)
+
+Papers fa9b2c79d (before) and 0e1ddde1d (after). The one start is SPENT; no start stands granted now. T5: PATCH 0.1339, CHEEK 11. T5B2: PATCH 0.2370, CHEEK 230. RECKONED: no top and bounce in reach bring the patch to 0.3539 with 0 px clipped.

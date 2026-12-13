@@ -18479,3 +18479,36 @@ kept served text; reckoned T5B2 PATCH 0.2370, CHEEK 0 clipped;
 outcomes N1 to N6 in the paper.
 Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7649 5 and 6: the pair drawn; top and bounce reckoned, written 5:27 AM MT Dec 13: item 325
+Item 325 (B7649 5 and 6): THE PAIR DRAWN: HIS TOP AT HALF,
+THEN THAT WITH BOUNCE TIMES 2. Papers
+B7649_5_BEFORE_THE_START.md at fa9b2c79d and
+B7649_6_ONE_SHORT_PAPER.md at 0e1ddde1d; records
+b7649_one_start.reads.json, b7649_one_start.T5.record.json,
+b7649_one_start.T5B2.record.json, b7649_one_start.watch.log,
+b7649_reckoned.json, b7649_patterns.print.json; sheet
+b7649_sheet.F0_T5_T5B2.jpg (sha256 8b733a24, no px of P3).
+MISSES, first: T5B2's CHEEK clips 230 px where I reckoned 0
+and banded 0 to 200 (FELL); T5's least memory 2,148 MB against
+2,150 (FELL by 2); my reckoned counts run under at the clip's
+edge (305 for a drawn 466), so they are floors; what bounce
+times 2 does to the room and the other men is NOT READ; the
+pair is two measuring texts on another's lines, not a mend.
+THE START, SPENT: both exit 0; 115.5 and 115.1 s (231 s
+whole); least memory 2,148 and 2,193 MB; least root 2,099 MB.
+MEASURED: T5 PATCH 0.1339, H 3.6909 (2.06 times P3's), 0
+clipped, CHEEK 11 (level 0.3938, P3's 0.3963); T5B2 PATCH
+0.2370, H 2.8288 (1.58 times), 0 clipped, CHEEK 230. Outcome A
+for both: a pair lifts the patch while the cheek's count
+falls; 'move together' holds for one light, not for two.
+RECKONED: NONE in reach brings the patch to P3's 0.3539 with 0
+px clipped: the bounce needed is 3.12 to 3.15 times the
+shipped, and the cheek then clips 161 px at least with his top
+OFF (1,141 with it shipped). Most with 0 clipped: top 0,
+bounce 2.79, PATCH 0.3165 (0.89 of P3's). The hue does not
+come (H 1.29 times P3's at that level).
+The rest of the patch's shares: his top 2.1%, his man-fill
+1.6%; 0.2% not named. A read; nothing is chosen, offered or
+laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
