@@ -6591,3 +6591,33 @@ Not granted: any start; any line under src, config or tests; a build; film; any 
 Nothing named, offered or laid. No bar MET.
 Mail by 5:09 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7626 5: the reads named before any is made, 4:38 AM MT Dec 13
+
+Zero starts. No browser, no server, no build. Guard read first: the
+lead's hashes, counts and names in B7626 1 match my record (275 lines,
+two files; 78 lines, three files). 466 is the standing reach 0.05 and
+828 is 0.20: as the lead reads them.
+The reads, each by file:
+(a) the join's tree /tmp/w/j3 at 0743e0b4e, read only:
+src/world/lights.ts (the head's felt light: its table rows, how a
+head's material is taken in, its varyings, every reader of its gate,
+the body's like gate), src/world/look.ts and config/look.json (the
+lamp's colour and levels, the bounce's colours), a search under src
+for those names, and git blame and git log of that tree for
+lights.ts 157 to 169 and 1504 (who typed them; whose file).
+(b) my own papers and records for P3's own numbers. P3's copy is NOT
+read.
+(c) my own tool one_start_runs_X_then_Y_one_text_each.tool.mjs and my
+start scripts b7598_start.sh and b7610_start.sh: what a start of two
+launches would take and print back. One regular expression is tried
+on the FILE lights.ts (not on a served text) for how many times it is
+found.
+(d) my kept scratch stills A (b7308), T, F, H, N (b7355), the fit
+/dev/shm/s1/b7328/fit.npz and my own fit's tool and record: px by px
+on PATCH and CHEEK, what is left for the direct light and the felt
+light when the room's fill and the lamp's bounce are taken off, and
+where the gate stands. A new read tool is pushed and parsed, with its
+rule and forecast, before it runs.
+NOT read: P3's or F3's copy; anything in references/approved; any
+paper of the light's builder's.
