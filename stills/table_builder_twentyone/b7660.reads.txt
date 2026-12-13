@@ -233,3 +233,11 @@ ROUND 6, named before it is made
     (pushed here as b7660e.py.txt): how many pieces are drawn on
     E at their last drawn height. FORECAST J1: 100 to 116 of 200
     (1679c4e3 gave 108 of 200 in my B7640 paper).
+
+ROUND 6 MADE (6:27:52 AM MT).
+ K1 STOOD in its second half: Donnie.0's rows end on 52,500, at
+ rest at 839.00, its place unchanged from 52,493. What took its
+ hold from Sal.9 by 52,503: UNKNOWN (not in the print).
+ J1 STOOD: 102 of 200 are drawn on E at their last drawn height;
+ 98 are not, by 6 to 102 mm (last less on E, each above 0).
+No further read is named.

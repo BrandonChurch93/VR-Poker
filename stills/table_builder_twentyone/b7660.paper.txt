@@ -1,0 +1,99 @@
+B7660, the second table builder's paper, written 6:27:52 AM MT
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET.
+Nothing chosen. Nothing offered. No file of record changed.
+
+MY MISSES FIRST
+ 1. Two forecasts fell in their names (counts stood): C3 on the
+    try, G4 on the start. I named Sal.13 where the prints have
+    Vince.4, the second time minutes after the try had shown it.
+ 2. Round 4 f named titles "title and line alone"; I ran a count
+    of rows and a search of titles by 7 words, not named first.
+ 3. The search of round 3 is written folded in the reads file;
+    it was run on one line.
+GUARD: B7660 (2) puts "388 of 388 ... end drawn on the world's
+ place" under P1. My paper 8278c11c stands: P1 is G4, the height
+ laid ahead on T = the world's last height, 388 of 388; that all
+ end drawn on the world's place is G5 (0 off). My mail was
+ written 5:44:43 AM.
+
+(4) THE ONE START: seed 2, 07307998 detached, no line of mine
+ under src, ZZ_ALL=1, one process, print5 not a byte changed
+ (sha256 ab763dc1...81bf before, and after by the runner and by
+ sha256sum). Parsed first: esbuild, exit 0 (F0 stood).
+ MEASURED by /tmp/b7660.sh (b7660.sh.txt; b7660.run.txt):
+ EXIT 0; 206 s by the wall of 590; 1 test passed; no retry.
+ before 7,171 MB available column, 7,944 MB on /, running 0;
+ least 6,632 MB available column, least 7,915 MB on /;
+ after 7,163 MB available column, 7,943 MB on /, running 0.
+ Home 7a5b884d, probe out, git status 0 lines, tests/zz_* 0.
+ MEASURED by python3 /tmp/b7655.py on the print and kept b7640
+ of cea4e0a2 (b7660.read.raw.txt, whole):
+ G1 STOOD (206 s in 180 to 260). G2 STOOD: 12 pots, 200 pieces,
+ 0 of 14,194 rows both hold have another world place.
+ G3 STOOD, outcome R1: the 3 RECKONED moves and no other: Sal.9
+ at 52,503 (845 to 839 mm), Sal.13 at 52,504 (857 to 851 mm),
+ Donnie.18 at 62,157 (821 to 827 mm).
+ G4: counts STOOD (a T on 200 of 200; world's last height on 197
+ of 200); NAMES FELL: not so are Sal.9, Vince.4, Donnie.18.
+ G5 STOOD: 0 pieces end drawn off the world's place; last drawn
+ height = world's last height on 200 of 200.
+ Also MEASURED (python3 /tmp/b7660e.py, J1 stood): 102 of 200 are
+ drawn on E at their last drawn height; 98 are not (6 to 102 mm).
+
+(5)(i) BY READING things.ts on 07307998 (RECKONED, not traced)
+ The line that writes 827: l.2,336 in stepOne, p[1] = top + half
+ with top = restOf (l.2,333), run from stepFreeThings l.2,626.
+ Before it, l.2,691 wakes the sleeper whose underside is off
+ restOf; l.2,648 lays it to rest. Why restOf changed: l.622 and
+ l.663 to 667, of two at one height the earlier of the list is
+ the lower. Vince.6 (place 111) came to rest at 821.00 on 62,156
+ beside Donnie.18 (place 145) lying at 821.00; a way's end lays a
+ stack by its middle alone (layAt l.1,180 to 1,191).
+ Sal.9 and Sal.13 fall by the same l.2,691 and l.2,336; what took
+ Donnie.0's hold (839.00) from under Sal.9: UNKNOWN.
+(5)(ii) WAYS TO END SUCH A MOVE, worded, none chosen
+ W1 at the way's end (things.ts layAt): a stack whose footprint
+    covers the middle of a lying stack at its own height is laid
+    one stack higher. Could break: pile heights of record
+    (table.twonights; rows that read pile tops). Seen: the
+    newcomer lands 6 mm higher; nothing that lies moves.
+ W2 the rule of two at one height (l.622, l.663): the one that
+    lay first stays the lower. Could break: the cards' row the
+    rule was written for. Seen: the newcomer hops 6 mm the tick
+    after it lands; a move after a rest is still there.
+ W3 the drawing alone (onmove.ts, draw.ts; the first's): a lying
+    thing whose world height changes is drawn there over some
+    ticks. Could break: rows that hold drawn = world at rest;
+    onmove.ts l.9 (nothing kept between drawings). Seen: a 6 mm
+    rise or sink over a short time; covers all 3 whatever the
+    cause.
+ W4 the piles' places (money.ts l.297 to 300, pileAt): no stack's
+    footprint over another's middle at one height. Could break:
+    pile places of record, the men's reaches. Seen: the heap lies
+    otherwise. Its reach to Sal.9 and Sal.13: UNKNOWN.
+ W5 none: on that night 3 of 200 stacks change height by 6 mm
+    after lying; on the 1987 night 0 of 388.
+(5)(iii) THE HEIGHT LAID AHEAD AS print5 READS IT, worded
+ Where: onmove.ts l.30 to 31, landingOf (the first's file): today
+ the way's end by pathAt with the list as it lies on this tick.
+ It would take the height from a laying ahead: every stack on a
+ way of the clock, in no hand, laid on a copy of the list in the
+ world's order (way's end tick, then list), each on the highest
+ top under its middle (print5 l.123 to 145, with pileAt and
+ groundAt of things.ts), made once a tick. Its cost in ms:
+ UNKNOWN. Whether handsteps.ts (moveOf, placeOnMove) takes its
+ height from landingOf: NOT READ, UNKNOWN.
+ By the prints it gives the last drawn height on T on 197 of 200
+ (seed 2) and 388 of 388 (seed 1987), where 102 of 200 are so
+ today on E. It does not give the 3 above.
+ Rows of record it could break, by file (none run, which would
+ fall UNKNOWN): tests/table.handsteps.test.ts (14 rows; l.69 "the
+ reader: stands until the touch, rides at the hold, goes on with
+ no step over 60 mm, lands on the tick..."), table.fansteps (6),
+ table.touchlate (6), table.touchtick (3), table.turnshort (1),
+ table.twonights (1); and, titles NOT READ: men.followhand,
+ men.moneyhand, scene.sal.b931-gather, scene.sal.body-wholestep,
+ scene.sal.handsteps.
+
+STANDING: N, C and OLD stay scratch. The game as joined in a
+ headset: UNKNOWN. MY DEFAULT: I hold.
