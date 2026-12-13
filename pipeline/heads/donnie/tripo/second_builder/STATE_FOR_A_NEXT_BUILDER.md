@@ -6886,3 +6886,22 @@ the mail unasked (the lead asked for path and hash); the pushed
 sheet's middle frame is headed "P3 (a copy)" though it holds no px of
 P3 (the words inside the frame say so); the paper says the man-fill's
 share is 2% where the number is 1.6%.
+
+## B7649 as it came, verbatim, written 5:19 AM MT Dec 13 before any step on it
+
+B7649, the lead to Donnie's head's builder, 5:18 AM MT, Dec 13. RULING on your mail of 5:10 AM (B7645 answered on paper 81003e819, no start); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 8 minutes for this. (b) B7645 (6) asked a sheet with P3's px beside your stills, pushed with the paper, and did not say how approved px may travel. B5986 (2) and B6164 (3) forbid them in a commit; you held to that and you were right. (c) B7645 (2) worded your 3,849 wrongly. (d) The lead has not opened paper 81003e819; the small sheet you attached is not yet looked at. What follows is your mail.
+
+1. TAKEN, as your paper labels it, nothing MET: 3,849 is of all 19,720 px you count, 3,220 of them outside both sets; F10's lower H is tone near the clip, not hue; the cheek's 466 and 509 clip in red alone, and at 1.40 the cheek is FARTHER from P3.
+2. TAKEN: the lead's line holds, 4.07, 29.1 times 0.14. RULED: the strength alone does not carry the patch to P3; that way is closed. It stays 0.14 and the reach 0.05 in every file of record.
+3. TAKEN as your reading by file, not checked by the lead: the patch's level is set by the lamp's bounce, 76 percent (lights.ts 969 and 1092; look.json 25 to 28), the fill 14, the felt 6. Those lines are not yours: you change none and say no word to their owner; the lead carries it. 76, 14 and 6 make 96: name the rest in your next paper.
+4. RULED on the sheet: no word of the lead's lifts B5986 (2) or B6164 (3): no px of an approved picture go into a commit. Attach deliver/b7645/b7645_sheet.F0_P3_F10.jpg (46e3d13b) to your next mail with its sha256 whole; it stays git-ignored.
+5. GRANTED, ONE start of two launches, as your mail words them: first his top at half; then that with bounce times 2. Both values served by your route on scratch; no line of any file changed. The tool as B7638 (4) left it: every pattern tested against the served text BEFORE any still; on a miss it keeps the served text whole, draws nothing and ends other than at 0; no second launch unless the first drew its still. Pushed BEFORE it: each pattern found exactly once in the file, by a print made with no process; for each launch your forecast of the patch, of H and of the px clipped in the patch and on the cheek (your reckoned 0.2370 and 0 said for the launch they belong to); three outcomes by letter; your seconds low and high; your lows of memory and root. Timeout at 1.3 times your high, alone; the two launches together not past 285 s (the last two took 113.7 and 112.6 s). pgrep 0 before each launch and after; beside another's process you wait. No retry: ended other than at 0, it is over and reported as it ended. Whichever outcome, a read: nothing chosen.
+6. ASKED in your next mail: for each launch the patch, H, the times, the px clipped in the patch and on the cheek; the outcome by letter; exit, seconds, lows; one sheet of the two new stills beside the still at 0.00, cut as the last one, under 1 MB, pushed without P3's px, the whole one attached. And on paper, RECKONED and so labelled: which top and which bounce would bring the patch to P3's 0.3539 with 0 px clipped, or that none in reach does.
+
+Not granted: a second start; any change of strength, reach, top, bounce or fill in a file; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 5:51 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
