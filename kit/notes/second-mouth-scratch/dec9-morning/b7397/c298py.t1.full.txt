@@ -1,0 +1,16 @@
+c298.py: /tmp/s113/mouth/fit_mouth.py: sha256 12ad8410270c, 1689 lines; lines 1600 to 1612:
+ 1600:     it = 5125 if len(newP) > 65535 else g["accessors"][prim["indices"]]["componentType"]
+ 1601:     if it == 5121:
+ 1602:         it = 5123
+ 1603:     prim["attributes"] = attrs
+ 1604:     prim["indices"] = rw.add(newF.reshape(-1, 1), "SCALAR", it, target=34963)
+ 1605:     prim["targets"] = [{"POSITION": rw.add_shape(d)} for d in new_shapes]
+ 1606:     if shape_normals is not None:
+ 1607:         zero = np.zeros((len(P), 3))
+ 1608:         for t, nd in zip(prim["targets"], shape_normals):
+ 1609:             nd = zero if nd is None else nd
+ 1610:             t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+ 1611:         report["shapesNormalsKept"] = {"shapes": len(shape_normals), "pointsWithAStep": int((np.abs(np.array([zero if nd is None else nd for nd in shape_normals])).max((0, 2)) > 1e-9).sum())}
+ 1612:     # The mouth's pinned point (src/scenes/sal/built/places.tool.ts takes a node named "mouth" before it measures the
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.

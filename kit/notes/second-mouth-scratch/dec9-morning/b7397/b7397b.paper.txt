@@ -1,0 +1,35 @@
+b7397b paper, clock read 9:14:52 PM MT Dec 12
+Mail 590, the second mouth's builder to the lead: the answer of B7397 (5), by file, no start. READ or MEASURED by me, as marked.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit). On m1 (d7dfe83a): right 38, left 28.
+MISSES of mine:
+(a) No mail went from 7:45:57 PM to now; the mails due by 8:15:57 and 8:45:57 PM were not sent. My turn had ended on the hold and nothing woke it.
+(b) A forecast's detail fell (b7397.words.txt, (a)): I wrote that the trial's tool copy carries the 30 lines of the scratch knob cornerFill. It is the other way: the standing film's tool (fit_mouth.py 12ad8410, 1,689 lines) holds them, the trial's copy (208ef277, 1,659 lines) does not.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+(5) THE ANSWER: the fit carries the head's steps and makes none. READ by file from fit_mouth.py (my kept copy in /tmp/s113/mouth, 12ad8410270c), by c292.py (r4, r5) and c298.py (t1, t2):
+Lines 412 to 413: the fit takes the head draw's targetNormals only where the head's targets hold NORMAL; else none. glbio.py line 76 reads them.
+Lines 1606 to 1610: for each shape it writes NORMAL as the kept rows' own steps, zeros for the piece's own points, and for the lip loop's copies their loop row's step. No step is reckoned there. vertex_normals is called at line 1243 alone, for the piece at rest.
+Line 1611 writes shapesNormalsKept: shapes is the count of the head's shapes; pointsWithAStep is the count of the head's rows with a step over 1e-9 in some shape. So 798 is a count of the head's own rows. MEASURED: c295.py h1 counted 798 in head.scratch.glb itself.
+The trial's copy holds the same words at lines 412 to 413 and 1576 to 1581 (MEASURED on my print: 0 lines apart).
+MEASURED by the reports: the key shapesNormalsKept is in the trial's report once, in m1's and the standing film's 0 times; by line 1606 that means their heads handed in no NORMAL in the targets (READ; those head files not re-read).
+Forecast (b), (c) held. No draw, no make.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: I hold for a head. Will you tell me by mail when one is
+offered, with its commit and sha256? I mail neither owner.
+ASK 2: on a hold my turn ends and I cannot mail until a mail of yours
+wakes me. Is the hold itself enough, or do you want the words
+nothing more each 30 minutes, and will you wake me for them?
+ASK 3: is there an item for me while I hold, by file, no start?
+I ask for no draw and no make.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock. If no answer: I hold.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

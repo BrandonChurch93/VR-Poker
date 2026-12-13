@@ -1,0 +1,90 @@
+c292.py, pattern shapesNormalsKept|ormal|NORMAL
+FILE /tmp/s113/mouth/fit_mouth.py: sha256 12ad8410, 1689 lines, 45 lines hold the pattern.
+FILE /tmp/l99/s6650tool/fit_mouth.py: sha256 208ef277, 1659 lines, 40 lines hold the pattern.
+   fit_mouth.py:42: def vertex_normals(P, F):
+   fit_mouth.py:59: normal picture too, and where every point of a piece has the same uv the bend's direction
+   fit_mouth.py:60: is noise (the uv's slope across a pixel is 0 over 0): a texel whose normal is not flat
+   fit_mouth.py:62: hint's, the one whose normal picture is flattest."""
+   fit_mouth.py:74: # anywhere in the picture: even over 9 texels, the normal flat, and of those the palest
+   fit_mouth.py:77: if "normalTexture" in mat:
+   fit_mouth.py:78: nm = pic(mat["normalTexture"]["index"])
+   fit_mouth.py:89: elif moved and "normalTexture" in mat:
+   fit_mouth.py:90: nm = pic(mat["normalTexture"]["index"])
+   fit_mouth.py:94: out["hintNormalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+   fit_mouth.py:110: out["normalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+   fit_mouth.py:410: # a head whose shapes carry steps of the normals too (Donnie's rough, 900b8e93 on): the kept points keep theirs,
+   fit_mouth.py:411: # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+   fit_mouth.py:412: assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+   fit_mouth.py:413: shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+   fit_mouth.py:1075: X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
+   fit_mouth.py:1242: # normals: the piece's own from its triangles; the loop's copies keep the skin's
+   fit_mouth.py:1243: pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
+   fit_mouth.py:1246: # With `oneLight` the normals of the named parts (default the hollow, 5) are turned by `share` toward one
+   fit_mouth.py:1251: loopN = A["NORMAL"][loop_rows].astype(float)
+   fit_mouth.py:1262: # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
+   fit_mouth.py:1264: # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
+   fit_mouth.py:1266: nu = fit.get("normalsUp")
+   fit_mouth.py:1278: report["normalsUp"] = said
+   fit_mouth.py:1279: # cornerBand {tier: {"turns": w, "fade": f, "normalShare": s, "colourTimes": g, "rings": [1]}} (B4443, the hold's corner pits; off unless
+   fit_mouth.py:1281: # loop's copies to ring 1. The copies carry the skin's own normals, which at a corner face down and away from the room's light, so the
+   fit_mouth.py:1283: # `turns` of a corner (and falling to nothing over `fade` more) the copies' normals are turned by `normalShare` toward oneLight's
+   fit_mouth.py:1295: s_ = float(cb.get("normalShare", 0.0)) * cb_wl
+   fit_mouth.py:1298: report["cornerBand"] = {"turns": cb_w, "fade": cb_f, "normalShare": float(cb.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).sum()), "ofLoopCopies": int(L)}
+   fit_mouth.py:1299: # SCRATCH cornerFill {tier: {"turns": w, "fade": f, "linear": [r, g, b], "normalShare": s}} (B5485 (4), a trial's knob in a scratch copy of the tool; off
+   fit_mouth.py:1302: # linear, before the texel), and the copies' normals are turned by `normalShare` toward oneLight's direction, as the hollow's are. Positions are not touched.
+   fit_mouth.py:1312: if not cf.get("copies", True): cf_wl = cf_wl * 0.0   # "copies": false leaves the lip loop's copies as they are (colour and normal); true unless named
+   fit_mouth.py:1315: s_ = float(cf.get("normalShare", 0.0)) * cf_wl
+   fit_mouth.py:1318: report["cornerFill"] = {"turns": cf_w, "fade": cf_f, "at": [float(x) for x in cf.get("at", [0.0, 0.5])], "copies": bool(cf.get("copies", True)), "normalShare": float(cf.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).su
+   fit_mouth.py:1319: newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   fit_mouth.py:1363: # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
+   fit_mouth.py:1364: # faces the front, from nothing at `from` to `gain` at `to` (the normal's z in the head's frame, at rest).
+   fit_mouth.py:1368: # `sides` (0: off) shades the cheeks' walls the same way by how far the normal faces across the mouth: the room's
+   fit_mouth.py:1563: elif k == "NORMAL":
+   fit_mouth.py:1591: if old_types.get("COLOR_0", {}).get("normalized") and report["colourOverOne"]:
+   fit_mouth.py:1599: attrs[k] = rw.add(arr, o["type"], o["componentType"], normalized=bool(o.get("normalized")), target=34962, minmax=(k == "POSITION"))
+   fit_mouth.py:1606: if shape_normals is not None:
+   fit_mouth.py:1608: for t, nd in zip(prim["targets"], shape_normals):
+   fit_mouth.py:1610: t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   fit_mouth.py:1611: report["shapesNormalsKept"] = {"shapes": len(shape_normals), "pointsWithAStep": int((np.abs(np.array([zero if nd is None else nd for nd in shape_normals])).max((0, 2)) > 1e-9).sum())}
+   fit_mouth.py:42: def vertex_normals(P, F):
+   fit_mouth.py:59: normal picture too, and where every point of a piece has the same uv the bend's direction
+   fit_mouth.py:60: is noise (the uv's slope across a pixel is 0 over 0): a texel whose normal is not flat
+   fit_mouth.py:62: hint's, the one whose normal picture is flattest."""
+   fit_mouth.py:74: # anywhere in the picture: even over 9 texels, the normal flat, and of those the palest
+   fit_mouth.py:77: if "normalTexture" in mat:
+   fit_mouth.py:78: nm = pic(mat["normalTexture"]["index"])
+   fit_mouth.py:89: elif moved and "normalTexture" in mat:
+   fit_mouth.py:90: nm = pic(mat["normalTexture"]["index"])
+   fit_mouth.py:94: out["hintNormalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+   fit_mouth.py:110: out["normalBend"] = round(float(at(bend, uv[0], uv[1])), 3)
+   fit_mouth.py:410: # a head whose shapes carry steps of the normals too (Donnie's rough, 900b8e93 on): the kept points keep theirs,
+   fit_mouth.py:411: # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+   fit_mouth.py:412: assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+   fit_mouth.py:413: shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+   fit_mouth.py:1075: X = newP[n_old:n_old + n_new].astype(float)          # the piece's points as they stand now (normals, colour)
+   fit_mouth.py:1242: # normals: the piece's own from its triangles; the loop's copies keep the skin's
+   fit_mouth.py:1243: pn = vertex_normals(np.concatenate([X, Qc]), np.concatenate([PF, band]))
+   fit_mouth.py:1246: # With `oneLight` the normals of the named parts (default the hollow, 5) are turned by `share` toward one
+   fit_mouth.py:1251: loopN = A["NORMAL"][loop_rows].astype(float)
+   fit_mouth.py:1262: # normalsUp (B1738 (3)): the upper row hangs with its faces to the front and down, away from the room's light,
+   fit_mouth.py:1264: # two rows' stored colours differ by 2 levels). `normalsUp` {part: degrees} turns the named part's normals about
+   fit_mouth.py:1266: nu = fit.get("normalsUp")
+   fit_mouth.py:1278: report["normalsUp"] = said
+   fit_mouth.py:1279: # cornerBand {tier: {"turns": w, "fade": f, "normalShare": s, "colourTimes": g, "rings": [1]}} (B4443, the hold's corner pits; off unless
+   fit_mouth.py:1281: # loop's copies to ring 1. The copies carry the skin's own normals, which at a corner face down and away from the room's light, so the
+   fit_mouth.py:1283: # `turns` of a corner (and falling to nothing over `fade` more) the copies' normals are turned by `normalShare` toward oneLight's
+   fit_mouth.py:1295: s_ = float(cb.get("normalShare", 0.0)) * cb_wl
+   fit_mouth.py:1298: report["cornerBand"] = {"turns": cb_w, "fade": cb_f, "normalShare": float(cb.get("normalShare", 0.0)), "loopCopiesTurned": int((s_ > 0).sum()), "ofLoopCopies": int(L)}
+   fit_mouth.py:1299: newN = np.concatenate([A["NORMAL"][used_rows], pn[:n_new], loopN])
+   fit_mouth.py:1343: # is drawn in colour: a point of the hollow (the lip loop's copies with it) is darkened by how far its own normal
+   fit_mouth.py:1344: # faces the front, from nothing at `from` to `gain` at `to` (the normal's z in the head's frame, at rest).
+   fit_mouth.py:1348: # `sides` (0: off) shades the cheeks' walls the same way by how far the normal faces across the mouth: the room's
+   fit_mouth.py:1533: elif k == "NORMAL":
+   fit_mouth.py:1561: if old_types.get("COLOR_0", {}).get("normalized") and report["colourOverOne"]:
+   fit_mouth.py:1569: attrs[k] = rw.add(arr, o["type"], o["componentType"], normalized=bool(o.get("normalized")), target=34962, minmax=(k == "POSITION"))
+   fit_mouth.py:1576: if shape_normals is not None:
+   fit_mouth.py:1578: for t, nd in zip(prim["targets"], shape_normals):
+   fit_mouth.py:1580: t["NORMAL"] = rw.add_shape(np.concatenate([nd[used_rows], np.zeros((n_new, 3)), nd[loop_rows]]))
+   fit_mouth.py:1581: report["shapesNormalsKept"] = {"shapes": len(shape_normals), "pointsWithAStep": int((np.abs(np.array([zero if nd is None else nd for nd in shape_normals])).max((0, 2)) > 1e-9).sum())}
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

@@ -1,0 +1,10 @@
+c298.py: /tmp/s113/mouth/fit_mouth.py: sha256 12ad8410270c, 1689 lines; lines 408 to 414:
+  408:         A["_PART"] = np.zeros((len(P), 1))
+  409:     part = np.round(A["_PART"][:, 0]).astype(int)
+  410:     # a head whose shapes carry steps of the normals too (Donnie's rough, 900b8e93 on): the kept points keep theirs,
+  411:     # the lip loop's copies take their loop point's, the piece's own points have none (their normals do not turn)
+  412:     assert draw["targetKeys"] in (["POSITION"], [], ["NORMAL", "POSITION"]), draw["targetKeys"]
+  413:     shape_normals = draw["targetNormals"] if "NORMAL" in draw["targetKeys"] else None
+  414:     rw = glbio.Rewriter(g, bin_)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read only. No start. No file changed. Nothing deleted. It names no value and calls nothing MET.
