@@ -1,0 +1,9 @@
+A /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (sha256 db9ba1f1825a): 12499 rows, 67 shape targets. B /tmp/l99/b7348make/m1.film.glb (sha256 d7dfe83a0532): 12499 rows, 67 shape targets.
+AT REST: rows whose place differs: 168. Rows whose mark differs: 0. By part:
+   skin (11731 rows in all): 0 differ.
+   lower teeth (122 rows in all): 0 differ.
+   tongue (324 rows in all): 162 differ; largest distance 2.813 mm at row 11801 (B from A by 0.000, -2.813, 0.000 mm); least 0.683 mm; rows: 11731 to 11892
+   part 5 (322 rows in all): 6 differ; largest distance 2.000 mm at row 12493 (B from A by 0.000, 0.000, -2.000 mm); least 2.000 mm; rows: 12493 to 12498
+SHAPE TARGETS: 67 in each, the same names. Targets in which the two differ: 7. Largest difference 2.214 mm (mouthPressRight, row 11790). Rows that differ in some target: 182; by part: tongue 182 (largest 2.214 mm)
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

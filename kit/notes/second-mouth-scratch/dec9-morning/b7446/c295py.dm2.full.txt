@@ -1,0 +1,18 @@
+A /tmp/l99/rh4/public__assets__men__donnie-head.film.glb: sha256 db9ba1f1825a, 7731296 bytes; JSON 43920 bytes, BIN 7687348 bytes; meshes 6, materials 4, textures 4, images 4, accessors 117, bufferViews 190, nodes 8, skins 0, animations 0; extensions used: KHR_materials_clearcoat
+B /tmp/l99/b7348make/m1.film.glb: sha256 d7dfe83a0532, 7731212 bytes; JSON 43920 bytes, BIN 7687264 bytes; meshes 6, materials 4, textures 4, images 4, accessors 117, bufferViews 190, nodes 8, skins 0, animations 0; extensions used: KHR_materials_clearcoat
+IMAGES: A: image/jpeg 67309 bytes 2b3010c2; image/jpeg 474638 bytes 292d7e88; image/jpeg 469482 bytes b0983c35; image/jpeg 1289411 bytes 16a9c32f. B: image/jpeg 67309 bytes 2b3010c2; image/jpeg 474638 bytes 292d7e88; image/jpeg 469482 bytes b0983c35; image/jpeg 1289411 bytes 16a9c32f. The same.
+MATERIALS as written: the same. Meshes' draws (rows of each): A 434 434 10542 12499 804 804; B 434 434 10542 12499 804 804.
+A, THE HEAD DRAW: 12499 rows; attributes: COLOR_0, NORMAL, POSITION, TEXCOORD_0, _PART; 67 targets; keys the targets carry: POSITION in 67; extras of the draw: none; of the mesh: mouthInside, targetNames
+B, THE HEAD DRAW: 12499 rows; attributes: COLOR_0, NORMAL, POSITION, TEXCOORD_0, _PART; 67 targets; keys the targets carry: POSITION in 67; extras of the draw: none; of the mesh: mouthInside, targetNames
+A, THE SHAPES' NORMALS: targets with NORMAL: 0; rows with a normal step in some target: 0; the largest step 0.0000.
+B, THE SHAPES' NORMALS: targets with NORMAL: 0; rows with a normal step in some target: 0; the largest step 0.0000.
+ATTRIBUTES only in A: none; only in B: none.
+   COLOR_0: rows that differ (row n against row n, over 1e-6): 0 of 12499; the largest difference 0.000000.
+   NORMAL: rows that differ (row n against row n, over 1e-6): 157 of 12499; the largest difference 1.747842.
+   POSITION: rows that differ (row n against row n, over 1e-6): 168 of 12499; the largest difference 0.002813.
+   TEXCOORD_0: rows that differ (row n against row n, over 1e-6): 0 of 12499; the largest difference 0.000000.
+   _PART: rows that differ (row n against row n, over 1e-6): 0 of 12499; the largest difference 0.000000.
+   THE TARGETS' POSITION, row n against row n: targets that differ (over 0.0005 mm): 7 of 67. The targets' names: the same.
+   THE FACES: A 66999 corners, B 66999; the same.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

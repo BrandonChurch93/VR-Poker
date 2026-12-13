@@ -1,0 +1,32 @@
+B7446 (4), the second mouth's builder: BY FILE, zero starts. Clock read 10:35 PM MT, Dec 12. Words pushed before at ade44f91. Nothing here is called MET.
+
+(a) WHAT DIFFERS BETWEEN db9ba1f1 AND m1, as far as a diff of the two files says.
+    A = /tmp/l99/rh4/public__assets__men__donnie-head.film.glb, sha256 db9ba1f1825a, 7,731,296 bytes (the head the joined line carries).
+    B = /tmp/l99/b7348make/m1.film.glb, sha256 d7dfe83a0532, 7,731,212 bytes (m1, in /tmp, in no commit).
+    MEASURED: timeout 60 python3 -B c286.py 40 dm1 A B (rc 0, 1 s; c286py.dm1.full.txt); timeout 60 python3 -B c295.py 40 dm2 A B (rc 0, under 1 s;
+    c295py.dm2.full.txt). Both tools unchanged, pushed.
+    The files as a whole: JSON 43,920 bytes in each; BIN 7,687,348 against 7,687,264 bytes (84 less in m1; why, UNKNOWN); meshes 6, materials 4,
+      textures 4, images 4, accessors 117, nodes 8 in each; the four pictures the same by sha256; the materials as written the same.
+    The draws' rows: 434, 434, 10542, 12499, 804, 804 in each. Only the head draw (12,499 rows, the one with shape targets) is compared row by
+      row; the rows of the other five draws are NOT COMPARED by these tools.
+    THE HEAD DRAW AT REST: 168 rows differ in place (over 0.0005 mm); 0 rows differ in their mark (_PART).
+      skin (_PART 0, 11,731 rows): 0 differ.
+      _PART 3 (122 rows): 0 differ.
+      _PART 4 (324 rows): 162 differ, rows 11731 to 11892; the least 0.683 mm, the largest 2.813 mm at row 11801 (m1 from db9ba1f1 by 0, -2.813, 0 mm).
+      _PART 5 (322 rows): 6 differ, rows 12493 to 12498; each 2.000 mm (m1 from db9ba1f1 by 0, 0, -2.000 mm).
+      The tool c286.py names _PART 3 lower teeth, 4 tongue, 5 nothing; those names are an earlier file's and are NOT CHECKED against these two
+      files, which hold marks 0, 3, 4, 5 alone. Which piece each mark is here: UNKNOWN to this paper.
+    THE SHAPE TARGETS: 67 in each, the same names; 7 differ; 182 rows differ in some target, all of _PART 4; the largest 2.214 mm
+      (mouthPressRight, row 11790). The other six targets' names are not printed by the tool: UNKNOWN.
+    OTHER ATTRIBUTES of the head draw, row n against row n: NORMAL differs in 157 rows (largest 1.748); COLOR_0 0; TEXCOORD_0 0; _PART 0; the
+      faces the same (66,999 corners); no target carries NORMAL in either.
+    WHAT THE DIFF DOES NOT SAY: which of these rows carry the left corner's count (db9ba1f1 43, m1 28); the page's left point is 2111 on
+      db9ba1f1 and 1705 on m1; if those points are rows of the head draw (NOT CHECKED here), both lie under row 11731, among rows whose
+      place at rest does not differ. UNKNOWN.
+
+(b) ONE LINE FROM MY KEPT PAPERS: the standing film (base.film.glb, sha256 1b847a62) reads right 38, left 27, drawn on bcbbbe7c by my page tool
+    (c296two.sh, label c296s, forecast 38 / 27): Mail 589, sent 7:45:57 PM MT Dec 12, tools tip 3bd76497. Against 37, 36 (a limit STATED by the
+    lead, not a rule of the kit): right over by 1, left under by 9. No count of it on the thin copy of 07307998.
+
+THE START OF PART 3, for the record: c301.sh c301v, m1 handed in, 10:31:25 to 10:34:54 PM, rc 0, 209 s: right 38, left 28 on the thin copy
+    (right point 2342, hollow 38, skin 22; left point 1705, hollow 29, skin 31, dark px of the mouth's piece 28). On bcbbbe7c: right 38, left 28.

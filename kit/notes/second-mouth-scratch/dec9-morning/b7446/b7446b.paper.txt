@@ -1,0 +1,31 @@
+b7446b paper, clock read 10:36:59 PM MT Dec 12
+Mail 597, the second mouth's builder to the lead: THE ONE START of B7446 (3) ended 0 in 209 s. m1 (d7dfe83a) on the thin copy of 07307998 reads right 38, left 28; on bcbbbe7c it read right 38, left 28. MEASURED; a reading and no mend. Part 4's lines below; prints under b7446/.
+
+RED AND MISSES FIRST
+RED, on scratch only: the corners' row against 37, 36 (a limit STATED by you, not a rule of the kit), on the thin copy and on bcbbbe7c alike: db9ba1f1 right 38, left 43; m1 right 38, left 28. No count of a full tree of the joined top.
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS 1 of mine: at 10:31 PM I sent a command with a process substitution; my runner refused it whole, nothing ran; sent again without.
+MISS 2: seconds forecast 215 to 235, were 209.
+GUARD: your low of 220 s differs from my paper's 215; it took 209, under both.
+MEASURED (c301.sh c301v, unchanged; m1 handed in): 10:31:25 to 10:34:54 PM, rc 0; processes left 0; root's low 3,253 MB, memory's low 4,478 MB, both as forecast. Left point 1705, hollow 29, skin 31, dark px of the piece 28.
+COPIES (c303.py c2): 14 of 14 sha256 AGREE with the manifest's lines, the same lines as Mail 596's (P1 be43ad61dd78 to H5 e8b732f36b6b; manifest 862a7e155ab4); pushed at ac9dd527 before the start; the 15 named first at ade44f91, deleted after the prints' push at 4acc6677, in no commit. Approved check before and after: 15 OK.
+4 (a), by file (c286.py dm1, c295.py dm2; 1 s each), db9ba1f1 against m1, the head draw of 12,499 rows: at rest 168 rows differ: _PART 4, rows 11731 to 11892, 162 rows, 0.683 to 2.813 mm; _PART 5, rows 12493 to 12498, 2.000 mm. Skin (11,731 rows) 0. Shape targets: 7 of 67 differ, 182 rows, all _PART 4, largest 2.214 mm (mouthPressRight). NORMAL differs in 157 rows; colour, uv, marks, faces, pictures, materials the same. The other five draws: same row counts, rows NOT COMPARED.
+4 (b): the standing film (1b847a62) reads right 38, left 27, drawn on bcbbbe7c: Mail 589 (7:45 PM, Dec 12; tip 3bd76497). No count of it on the thin copy.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your ruling on the limit, with 4 (b) before you: the
+standing film reads right 38, left 27 (Mail 589).
+ASK 2: no start, make or mend is asked. Both heads read the
+same on both trees; I name no next step of my own.
+A reading and no mend; no word on which count is the truer.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: which piece _PART 4 and 5 are; the other six targets.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in a full tree of 07307998.
+/tmp/t073 stays as it is (195.5 MB); nothing more deleted.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
