@@ -4912,3 +4912,29 @@ THE FORECAST'S TOP IS OVER 240 s, SO BY B7359 (5) NOTHING IS STARTED: see (b).
 Nothing is named, offered or laid; f4ea5788 stays scratch; no bar is called MET.
 
 MENDED in 45.75 (my own slip): the four starts of 45.71 were 0.93 to 1.03 of the pace's reckoning (29.940 of 32.16 s; 21.985 of 21.33 s), not 0.94 to 1.05. No other number is changed.
+
+### 45.76 (B7367 (3), (4)): FORECAST before ONE start of FOUR processes, pushed first: five folds of Sal's not yet read
+FOUR PROCESSES, one after another, nothing beside one; the probe zz_listmen (sha256 9181fbc6...), rough, night.first, the
+list read, by /dev/shm/b7207/p3.sh as in 45.70; the rows by file, no still:
+ 1. 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, seed 14, to tick 11,788, windows 5,990 to 6,098 and 11,680 to 11,788
+ 2. 0743e0b4, seed 19, to tick 18,277, windows 8,235 to 8,343, 13,778 to 13,886 and 18,169 to 18,277
+ 3. f4ea57888530ae308c5bc308208d8468d27a2f03 (scratch: the floor on 0743e0b4), seed 14, as 1
+ 4. f4ea5788, seed 19, as 2
+SECONDS: seed 14 about 37 s, bound 46 s; seed 19 about 57 s, bound 71 s. Together about 188 s; top 207 s; by the bounds
+234 s (under the lead's 258; mine stands). / free at or over 1,900 MB, memory available at or over 6,000 MB before each.
+THE FIVE FOLDS, BY FILE (Dec 11 dump), and THE ROWS UNDER 740.0 mm I FORECAST (a row is one card on one tick):
+| fold | seed, first tick | clip | his action since, cut (from first) | as it stood: low to high | with the floor |
+| A | 14, 5,998 | variant 1 | +2, +50 | 120 to 150 | 0 |
+| B | 14, 11,688 | variant 2 | +0, +48 | 120 to 150 | 0 |
+| C | 19, 8,243 | variant 0 | +1, +49 | 0 to 0 | 0 |
+| D | 19, 13,786 | variant 1 | +2, +50 | 120 to 150 | 0 |
+| E | 19, 18,177 | variant 0 | +3, +39 | 0 to 0 | 0 |
+Cards: A card.10, 13, 19, 39, 48; B card.3, 25, 28, 40, 44; C card.11, 23, 32, 39, 44; D card.7, 17, 22, 36, 45;
+E card.8, 12, 23, 35, 51.
+THE FORECAST UNDER TEST is my guess of 45.75: 120 to 150 rows a fold on variants 1 and 2 (A, B, D), and 0 on variant 0
+(C, E). It rests on one fold read of each clip (seed 8's 145 rows, seed 1's 145, seed 3's 0). HELD or FELL is said
+fold by fold. E's action is cut 11 ticks sooner than any fold read: its cards leave the hold sooner; still 0 by guess.
+ALSO FORECAST: K1 each process exit 0, 1 passed, inside its bound. K2 with the floor 0 rows under 740.0 on each of the
+five (a reckoning by the floor's form). K3 on the 25 cards x and z are the same on the two trees on every row, and the
+tick each card comes to rest is the same. K4 the deepest row as it stood on A, B, D: 35 to 40 mm under.
+A read on scratch calls no bar MET. Nothing is named, offered or laid.
