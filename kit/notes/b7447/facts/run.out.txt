@@ -1,0 +1,17 @@
+commit 796aa9b7652f2cbfdad916f7e531ca1cb981db65 changes 0; / free 1928 MB; memory available 7374 MB; START 10:36:24 PM
+COMMAND NO_COLOR=1 timeout 10 npx tsc --noEmit
+TYPECHECK exit 0 seconds 4.9131; END 10:36:29 PM
+COMMAND NO_COLOR=1 timeout 12.58 npx vitest run tests/table.topuphold.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+ ✓ |unit| tests/table.topuphold.test.ts (7 tests) 28ms
+
+ Test Files  1 passed (1)
+      Tests  7 passed (7)
+   Start at  05:36:30
+   Duration  456ms (transform 219ms, setup 0ms, import 269ms, tests 28ms, environment 0ms)
+
+ROW exit 0 seconds 1.3079; END 10:36:31 PM
+WHOLE seconds 6.2416; / free 1928 MB; memory available 7366 MB
+status 0

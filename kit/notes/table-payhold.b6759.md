@@ -5520,3 +5520,87 @@ the whole under 5.5 s or over 14 s; the whole ended by its bound (then I stop an
 The lines of the new test I am least sure of, none run: that before the push the stamp reads "top up" with the start of the top up
 (it rests on `stampMen` waiting 4 ticks, 60 by 15); that the top up's stacks are cut on the push's first tick; that for a man who
 begins nothing the stamp is written 4 ticks after the payment with "rest". A red there is a red of the row and is said as one.
+
+## 45.87 B7447 (5) the start as read, and B7447 (4) by file (the two windows)
+
+Written at 10:37:28 PM MT (clock read by the command that wrote this line). / free 1914 MB, memory available 7361 MB (MEASURED).
+
+### (5) The start (MEASURED; the print is kit/notes/b7447/facts/run.out.txt)
+
+ONE start of TWO processes in turn on 796aa9b7652f2cbfdad916f7e531ca1cb981db65, 0 changes, no line changed inside it; started
+10:36:24 PM by the print; / free 1,928 MB and memory available 7,374 MB at the start.
+
+| part | forecast (low to high) | MEASURED | |
+|---|---|---|---|
+| type check | 4.5 s (4 to 8), exit 0 | 4.913 s, exit 0 | HELD |
+| the row | 1.6 s (1.3 to 6), exit 0, 7 of 7 | 1.308 s, exit 0, 7 of 7 green | HELD (over the low by 0.008 s) |
+| whole | 6.1 s (5.5 to 14); bound 17.5 s | 6.242 s | HELD |
+
+- SECOND ROAD: the parts sum to 6.221 s of 6.242 s; `grep -c '^  it('` on the row file gives 7.
+- The three lines of the new test I was least sure of are green with the rest.
+- What the new test holds, in made-up numbers and a man's state set by hand (the row says so in its own words): the payment's
+  stamp has "top up" and the top up's start until the tick before his push is seen begun; from the tick the push is seen begun
+  to its let go (37 ticks) it has "push a bet", variant 3, the push's start, that tick as its first tick and as the tick it was
+  written, and no cut; a reader of the stamp (`moveOf`) is given the push, the kind "ante" and the place the top up made it; the
+  top up's other stacks keep the top up's stamp, first tick the game's, cut on the push's first tick as today; for a man who
+  begins nothing the payment's stamp keeps the payment's tick and is written 4 ticks after it with "rest".
+- NOT held by it: his hand; a night; what his giver answers to that stamp; the place at the push's touch; the push's own first
+  tick (the stamp is the push's one tick after: the table sees his action a tick late, reach.ts l.719 to l.724, READ).
+- No test of record was run or changed. 796aa9b7 is scratch; nothing is named by it; no bar MET.
+
+### (4) (a) Which end my rule means; may a stack leave from under no hand
+
+- My rule in 45.85 took E as the CLIP'S END (count 108 for Donnie's call.1), in C37's words as they reached me ("ends on count
+  108 ... after his hand went home"). I had no count for when his hand leaves the place. By his print as B7447 2 (a) carries it
+  (STATED) the pads' middle is 65.7 mm off on count 88 and home on 104. So my end is past his hand: with my step of 2 the stacks
+  leave on 63, 65, ... 99, and 6 of the 19 leave after 87 (89 to 99), 8 after 83. My end was the wrong one for "under his hand".
+- By file, may a stack leave from under no hand: the table's own rule says a thing moves when the hand that moves it is at it
+  (handsteps.ts l.1, the lead's B528 and B572), and a giver's touch is "within `STEPS.touchMostM`" (0.03 m) of where the thing
+  lay (l.68, l.95). The reader itself does not test the 30 mm: it rides the thing as it sat from the hold at the touch (`inHold`,
+  "It does not jump to the hold"). With no steps a thing goes alone and is counted (`noSteps`). So the files let it and count it;
+  the rule they are written for says no. A stack of a top up is hidden until it leaves (onmove.ts l.157), so one that leaves from
+  under no hand is drawn appearing in the air. Whether that is allowed is a ruling; by the rule at the file's head I read no.
+- One thing more by file, to both windows: his distances are of the pads' middle from ITS place at the touch, one place. The plan
+  makes stack n at its own place by number (45.83 (b) step 4). A stack is under his hand only if its own place is within 30 mm
+  of the hold on the count it leaves: the stack's offset and his drift together. By his counts with a step of 1 the room left for
+  the offset is 30.0 mm on count 62, 28.6 to 67, 24.8 to 71, 19.8 to 75, 15.7 to 79 and 7.4 mm on count 80 (RECKONED from his
+  numbers). The row's made-up step from stack to stack is 22 mm, which would not fit past the first: his numbers must say it.
+
+### (4) (b) The step for each man by each window (RECKONED; starts are start + 1 + n times the step, n from 1 to 19)
+
+| man | window | from | to | step that fits | the others leave on | under his hand, of 19 |
+|---|---|---|---|---|---|---|
+| Donnie, call.1 | mine: the touch to the clip's end | 60 | 108 | 2 (2.47) | 63 to 99 | 13 to count 87; 11 to count 83 |
+| Donnie, call.1 | his: within about 30 mm | 60 | 87 | 1 (1.37); 2 does not fit | 62 to 80 | 19 |
+| Donnie, call.1 | the table's 30 mm with his 30.0 left out | 60 | 83 | 1 (1.16) | 62 to 80 | 19 |
+| Vince, push-a-bet.3 | mine: to the print's end (the clip's end NOT READ) | 40 | 108 or later | 3 (3.53); 4 from an end of 117 | 44 to 98 | 4 (on 44, 47, 86, 89) |
+| Vince, push-a-bet.3 | his: at the touch's place, two grabs | 40 and 84 | 47 and 91 | none | | at 1 a count: 6 on 42 to 47, then 6 or 7 on 85 or 86 to 91: 12 or 13 of 19 |
+
+- He reckons Donnie's nineteen on 61 to 80; by l.125's own form (start + 1 + n, n from 1) I get 62 to 80. One count's difference
+  at the first stack; the last is the same.
+- Vince by the hand's window: no whole step from one start fits, since the hand is away on 48 to 83. From one start, a step of 1
+  puts 6 under his hand, 2 puts 3, 3 puts 4, 4 puts 3. Split over the two grabs at one a count, 12 or 13 fit and 6 or 7 do not.
+  So for Vince the rule cannot be a step alone: it needs the two runs of counts from him, and a ruling for the stacks over (two
+  on a count, or after his hand on today's clock, or fewer stacks to a top up). The count is the game's (index.ts l.122).
+- His print gives Vince no millimetres by count ("at the touch's place", "moves from 48"); the 30 mm window for Vince is UNKNOWN.
+
+### (4) (c) Counts 0 to 23, when the push is not yet in `world.men` (by the lines of 796aa9b7; with numbers for the seat)
+
+- The top up's own stacks: his top up is in `world.men`, so their starts are written from the top up's start and its let go, and
+  they are held no more. (C37 keys them to the push instead: then they wait as the payment does, below.)
+- The payment's stack: no action of his names it (`stepHeldStacks` takes only an action that is not the top up and has a let go
+  number). It is the pot's from the game's tick (the pot's worth counts it), it is "man" where the top up made it, it is not drawn
+  (onmove.ts l.157), it cannot be taken and nothing lands on it; its start is pushed on one tick each tick. Its stamp has the top
+  up's action. An action with no numbers between (an idle) names nothing.
+- On the tick the push is seen begun (count 24 or 25): the start is written as the push's start and its let go, and the stamp anew.
+- If no push comes: at the bound (`waitMost`) it goes on today's clock, alone. The bound counts from the game's tick and must be
+  over 24 and the push's let go: by his counts 60 for Vince and 84 for Donnie.
+- So for 40 counts (Vince) or 60 and more (Donnie) the pot's worth holds a stack that is not drawn on the table; today that is 0 to
+  4 counts. Which rows of record read that: NOT READ.
+
+### B7447 (3), by file
+
+No file of src/scenes/table reads a head's file (grep: 0). One file of the table's imports from src/scenes/men today: draw.ts l.17
+(../men/holds). The trial reads numbers only (`TOPUP_TRIAL`, empty). My paper does not differ from (3): where the late steps are
+needed the ask would go to src/scenes/men/latestep.ts (it reads `ManState` and tables, no three.js, by its own head: READ l.1 to
+l.12); money.ts would then import from ../men, which no file of the world's step of the table does today. No line typed.
