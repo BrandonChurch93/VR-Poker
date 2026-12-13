@@ -7461,3 +7461,11 @@ stays FOUND, NOT MENDED.
 
 MEND of 45.127 (ii)(b), my slip in a name: the NOT MET line that says a payment after a top up goes with no hand at it is
 "Added 45.92" (seed 1987, Donnie), not "Added 45.109". For seed 3 a line is added now ("Added 45.127").
+
+## 45.128 B7637 (4:53 AM): reads NAMED before they are made (4:54:09 AM MT)
+
+B7637 (4) grants ONE start: 0743e0b4 with the probe of a32d2b38, seed 3, Vince, 28,527 to 28,790, ONE process, alone. Before the forecast, by file and no start:
+1. the probe's import lines (/dev/shm/b7604/zz_holdread.test.ts, sha256 a66220dc...) against the files of 0743e0b4 by git show and git ls-tree: does every name it opens stand there;
+2. the head of the kept print kit/notes/b6759/n.0743e0b4.s3.Vince.txt: which probe and command made it;
+3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
+After the start: the print itself (ZZR, ZZH, ZZW, ZZD lines), by grep and awk; against the kept prints of 0743e0b4 (28,600 to 28,700) and 796aa9b7 by a second road.
