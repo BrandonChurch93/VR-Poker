@@ -1,0 +1,8 @@
+TREE cea4e0a2e40120d78feac39d937323b3aaa19a4a at 11:11:09 PM, changes 0
+p1 type check on cea4e0a2: EXIT 0; END 11:11:16 PM, 7 s by the wall; available at the least 5730 MB, now 7181 MB (the available column), read each second; disk at the least 8237 MB, now 8237 MB free on /, read each second |  | 
+p2 nine files on cea4e0a2: EXIT 0; END 11:20:48 PM, 572 s by the wall; available at the least 5495 MB, now 7171 MB (the available column), read each second; disk at the least 8221 MB, now 8237 MB free on /, read each second | Duration  569.73s (transform 6.40s, setu | Test Files  9 passed (9) Tests  73 passed (73) 
+BEAT 54e2d946fdb00c33664d670921f9d3bac88319c1 on d8c49f092f1c7aa4b551967267352b64239addd0 at 11:20:51 PM
+p3 zz_potcast second print seed 2 on cea4e0a2: EXIT 0; END 11:24:18 PM, 204 s by the wall; available at the least 6645 MB, now 7166 MB (the available column), read each second; disk at the least 8214 MB, now 8228 MB free on /, read each second | Duration  201.84s (transform 2.28s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+ALL THREE: p1 EXIT 0, p2 EXIT 0, p3 EXIT 0, 789 s by the wall of 1444 over the three
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 11:24:19 PM, changes 0, zz 0, running 0
+ALL DONE

@@ -1,0 +1,143 @@
+B7474: THE ONE START OF THREE PROCESSES ON THE SCRATCH cea4e0a2,
+AGAINST THE FORECAST c7a6824e
+The table's second builder, 11:25 PM MT, Dec 12, 2026 (clock
+read). Every number MEASURED by me by the command named, or
+STATED as marked. NOT CAST by the first table. Headset: UNKNOWN
+against every second here. Nothing called MET; nothing named,
+offered or laid; no line under src typed.
+
+MY MISSES FIRST
+ m1. Forecast line g6 FELL. I wrote that on the 11 pots pulled
+     in by a hand the steps of +6.000 mm after the end place
+     would be 0, of another size 0, and pairs of a pile at one
+     height 0. MEASURED: 7 steps of +6.000 mm on 4 of the 11
+     pots, 16 of another size on those same 4, and 7 pairs at
+     one height on 3 of them. Written here before any further
+     start (B6974 (5)); no further start is made.
+ m2. The read counts the steps "of another size" and does not
+     print their sizes: NOT READ.
+ m3. (Written in the forecast.) My B7464 paper read two pairs
+     only; the new read finds more on every tree.
+
+GUARD
+ Nothing in B7474 differs from my paper. Floors taken: 1,640 MB
+ on memory's available column, 2,000 MB free on /, stop under
+ 1,600 MB. The lead's "counts" are my ticks.
+
+THE START (COMMAND bash /tmp/b7474.sh; b7474.run.txt)
+ ONE start, 11:11:09 PM to 11:24:19 PM; 789 s by the wall of
+ the bound 1,444 s. Tree cea4e0a2e40120d78feac39d937323b3aaa19a
+ 4a (split for the line), changes 0; then home 7a5b884d,
+ changes 0, zz 0, running 0. Nothing beside them. One heartbeat
+ between p2 and p3 with nothing running.
+            exit  wall s   least available MB   least MB on /
+ p1 tsc        0       7                5,730           8,237
+ p2 9 files    0     572                5,495           8,221
+ p3 probe      0     204                6,645           8,214
+ (available: the available column, read each second.)
+ p1 node_modules/.bin/tsc --noEmit: EXIT 0, no line of fault.
+ p2 NO_COLOR=1 npx vitest run --project unit <the 9 files>:
+    Test Files 9 passed (9), Tests 73 passed (73), 569.73 s by
+    its own clock. RED ROWS: NONE. By file, rows and ms by the
+    runner's own line (the files run side by side):
+     table.fansteps             6   291,545
+     scene.sal.body-wholestep  27   408,462
+     men.moneyhand             15   487,537
+     table.twonights            2   208,548
+     table.touchlate            6   106,936
+     men.followhand             5     3,630
+     table.touchtick            5    46,470
+     table.turnshort            2    37,235
+     scene.sal.b720-hand-rule   5    45,324
+ p3 ZZ_ALL=1 ZZ_SEED=2 ... tests/zz_potcast.test.ts (the second
+    print, blob 53e81c37): 1 passed (1), 201.84 s by its own
+    clock; the probe taken out of the tree at once after.
+
+THE READ (COMMAND timeout 120 python3 /tmp/b7474_read.py
+/home/user/prints/b7474.p3.potcast.cea4e0a2.s2.ticks.txt; EXIT
+0; b7474.read.raw.txt). 12 pots, 200 pieces, 14,206 lines.
+* = Sal's pot where pieces go alone; the rest are pulled in by
+a hand. "+6" = steps of +6.000 mm after a piece is first drawn
+at its end place; "oth" = such steps of another size; "one" =
+pairs of one pile both at their end under 6 mm apart in height;
+"hf" = pairs of one pile, the higher at its end before the
+lower.
+ pot at   whose   pcs   +6  oth  one   hf
+  8,548   Sal       4    0    0    0    0
+ 15,661   Sal*     34    0    0    0    2
+ 22,653   Donnie   14    1    5    0    1
+ 28,736   Sal      11    0    0    0   10
+ 33,632   Vince    20    0    0    0    0
+ 39,446   Vince    17    0    0    0    2
+ 43,848   Sal      14    0    0    0   17
+ 48,545   Donnie   15    1    2    2    1
+ 52,447   Vince    11    3    7    4    0
+ 57,687   Sal      22    0    0    0   42
+ 62,095   Donnie   12    2    2    1    0
+ 69,812   Donnie   26    0    0    0    0
+ all 12            200    7   16    7   75
+ the 11 by a hand  166    7   16    7   73
+
+THE LEAD'S (5): A PIECE ON ITS WAY IN, ITS TOP ABOVE THE
+UNDERSIDE OF A PIECE AT ITS END (FROM UNDER), middles under
+63 mm apart flat; and the other side (FROM OVER: its underside
+below the top of a piece at its end). "prs" pairs, "tks" ticks
+of the pot with any such pair, "mm" the largest, "on" the tick
+of the largest, "n" the ticks that largest pair is so drawn.
+            FROM UNDER                 FROM OVER
+ pot at   prs tks   mm      on  n    prs tks   mm      on  n
+  8,548     0   0    -       -  -      1   1 0.49   8,609  1
+ 15,661*    5  13 5.79  15,723  1     28  67 5.40  15,763  6
+ 22,653     1   1 0.07  22,677  1      3  12 2.53  22,694  6
+ 28,736     3   5 2.54  28,805  1      4   5 3.04  28,805  1
+ 33,632     0   0    -       -  -     21  15 6.00  33,681  1
+ 39,446     3   4 5.34  39,505  1     19  42 5.76  39,468  6
+ 43,848     3   4 2.59  43,908  3      6   4 1.39  43,907  1
+ 48,545    14  16 5.79  48,592  1     27  35 5.98  48,575  6
+ 52,447    13  12 5.76  52,474  3     23  28 6.00  52,466  3
+ 57,687     4   5 5.59  57,760  1      9   8 2.73  57,758  5
+ 62,095    12  15 5.65  62,128  2     24  29 6.00  62,115  4
+ 69,812     0   0    -       -  -     40  42 6.00  69,870  3
+ all 12    58                        205
+ by a hand 53                        177
+ The largest FROM UNDER on any pot: 5.79 mm, twice: Sal's pot
+ at 15,661 (stack.Donnie.8 through stack.Vince.4, tick 15,723)
+ and Donnie's at 48,545 (stack.Donnie.5 through stack.Donnie.8,
+ tick 48,592); 1 tick each. The pieces of each pair are named
+ in b7474.read.raw.txt. FOUND, NOT MENDED, no bar named.
+ The pairs of order B's kind ("hf", 75 on 8 of the 12 pots; 73
+ on 6 of the 11 pulled in by a hand; the most ticks before: 6,
+ on Sal's pot at 57,687, 42 pairs on 16 pieces).
+
+THE FORECAST, LINE BY LINE (c7a6824e, b7474.forecast.txt)
+ g1. p1 EXIT 0 in 5 to 30 s: 7 s, EXIT 0. STOOD.
+ g2. p2 9 files, 0 red, EXIT 0, 320 to 900 s: 9 files, 73
+     rows, 0 red, 572 s. STOOD.
+ g3. p3 EXIT 0 in 195 to 225 s, 1 test: 204 s. STOOD.
+ g4. 12 pots, 200 pieces, 34 and 166: so. STOOD.
+ g5. Sal's pot the same letters as B7454's kept file: cmp of
+     the two blocks (2,996 lines each with the head line) finds
+     no difference; the read of it the same on every line; the
+     sum file sha256 4f6b9352...9bf1 in both. STOOD.
+ g6. FELL (m1 above).
+ g7. No forecast was made; the numbers are the table above.
+ g8. 520 to 1,155 s: 789 s. STOOD.
+
+WHAT THIS START CANNOT GIVE
+ - The 11 pots pulled in by a hand WITHOUT the change (p4 on
+   1679c4e3 not granted): so whether the 7 steps of +6.000 mm,
+   the 16 other steps, the 7 pairs at one height and the pairs
+   through one another on them are there without it, made by
+   it or lessened by it: NOT KNOWN. Only Sal's pot at 15,661
+   has rows on all three trees.
+ - The sizes of the 16 other steps (m2). Why the 4 pots step.
+ - Pairs through one another with middles 63 mm or more apart
+   flat (the rows hold no turn of a stack).
+ - Any night but seed 2. The change alone on the joined top.
+ - The rest of the unit rows; a build; a picture; the headset.
+
+AS THEY STAND
+ cea4e0a2 scratch, closed, not offered. 1679c4e3 scratch, the
+ first table's trial by name. 34cd2458 the first table's, not
+ closed. Order B: on paper, not typed. No file of record
+ changed. Home 7a5b884d at rest.
