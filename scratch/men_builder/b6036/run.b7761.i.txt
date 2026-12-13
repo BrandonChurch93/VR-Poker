@@ -1,0 +1,40 @@
+
+[1m[30m[46m RUN [49m[39m[22m [36mv4.1.12 [39m[90m/home/user/workspace/VR-Poker[39m
+
+ [31m❯[39m [30m[42m unit [49m[39m tests/men.sheenbyskin.test.ts [2m([22m[2m1 test[22m[2m | [22m[31m1 failed[39m[2m)[22m[32m 14[2mms[22m[39m
+[31m     [31m×[31m carries the typed factors into the cache key and the shader text[39m[32m 13[2mms[22m[39m
+
+[31m⎯⎯⎯⎯⎯⎯⎯[39m[1m[41m Failed Tests 1 [49m[22m[31m⎯⎯⎯⎯⎯⎯⎯[39m
+
+[41m[1m FAIL [22m[49m [30m[42m unit [49m[39m tests/men.sheenbyskin.test.ts[2m > [22mDonnie's painted rough material: the sheen factor on his skin (scratch)[2m > [22mcarries the typed factors into the cache key and the shader text
+[31m[1mAssertionError[22m: expected '(shader, renderer) => {\n\t\tbefore.c…' to be 'onBeforeCompile( /* shaderobject, ren…' // Object.is equality[39m
+
+[32m- Expected[39m
+[31m+ Received[39m
+
+[32m- [7monBeforeCompile( /* shaderobject, renderer */ ) {[27m}|donnie.sheenBySkin.1:1:1[39m
+[31m+ (shader, renderer) => {[39m
+[31m+ 		before.call(m, shader, renderer);[39m
+[31m+ 		shader.fragmentShader = shader.fragmentShader.replace("#include <lights_physical_fragment>", `#include <lights_physical_fragment>[39m
+[31m+ #if defined( USE_SHEEN ) && ( defined( USE_COLOR ) || defined( USE_COLOR_ALPHA ) )[39m
+[31m+   material.sheenColor *= mix(${PAINTED_SHEEN.cloth.toFixed(4)}, ${PAINTED_SHEEN.skin.toFixed(4)}, smoothstep(0.54, 0.60, vColor.r) * smoothstep(0.20, 0.25, vColor.r - vColor.g) * smoothstep(0.30, 0.36, vColor.r - vColor.b));[39m
+[31m+ #endif`);[39m
+[31m+ [7m	[27m}|donnie.sheenBySkin.1:1:1[39m
+
+[36m [2m❯[22m tests/men.sheenbyskin.test.ts:[2m11:39[22m[39m
+    [90m  9|[39m     wearWorld(new THREE.Mesh(new THREE.BufferGeometry(), m), "rough", …
+    [90m 10|[39m     [34mexpect[39m([33mPAINTED_SHEEN[39m)[33m.[39m[34mtoEqual[39m({ skin[33m:[39m [34m1[39m[33m,[39m cloth[33m:[39m [34m1[39m })[33m;[39m
+    [90m 11|[39m     expect(m.customProgramCacheKey()).toBe(`${keyBefore}|donnie.sheenB…
+    [90m   |[39m                                       [31m^[39m
+    [90m 12|[39m     const shader = { fragmentShader: "#include <lights_physical_fragme…
+    [90m 13|[39m     m[33m.[39m[34monBeforeCompile[39m(shader [35mas[39m never[33m,[39m {} [35mas[39m never)[33m;[39m
+
+[31m[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯[22m[39m
+
+
+[2m Test Files [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m      Tests [22m [1m[31m1 failed[39m[22m[90m (1)[39m
+[2m   Start at [22m 18:56:50
+[2m   Duration [22m 501ms[2m (transform 136ms, setup 0ms, import 233ms, tests 14ms, environment 0ms)[22m
+
+exit 1
