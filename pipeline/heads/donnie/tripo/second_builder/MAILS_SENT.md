@@ -2131,3 +2131,5 @@ The 0.3: mostly rounding; unrounded, 99.9.
 (iii) Reach up with top down; the bounce's ground colour; the head's shape. None a mend.
 (iv) Named, not asked: reach 0.5 with top at half, then bounce doubled; reckoned patch 0.307, cheek floor 230.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 5:39 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w; no attachment.

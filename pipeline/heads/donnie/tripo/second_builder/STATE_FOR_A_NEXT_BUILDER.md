@@ -6960,3 +6960,29 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7654 4: on paper alone, no start, 5:37 AM MT Dec 13 (B7654; item 326)
 
 Paper B7654_4_ONE_SHORT_PAPER.md at 403f54565 (45 lines). No start. The picture is not dark at the patch; the grade doubles both boxes alike; the gap is between the boxes. A start is NAMED, not granted: Q1 then Q2 (b7654_env.sh).
+
+## End of turn, 5:39 AM MT Dec 13 (B7654 answered on paper; no start)
+
+By pgrep 0 run. Root free 2102 MB; memory available 5041 MB; /dev/shm
+used 2128 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper B7654_4_ONE_SHORT_PAPER.md at 403f54565 (45 lines; first pushed
+at 46 at 7df012d23); item 326 at 721b4215b; mail's words at 8742ad328
+(149 by wc -w), sent high priority, delivered, no attachment.
+NO start and NO read stands granted now. The start in (iv) is NAMED,
+not asked and not granted: Q1 then Q2, texts in b7654_env.sh, each
+found once in the file and in the kept served text
+(b7654_patterns.print.json). Nothing runs on them until ruled.
+Misses in the paper and not in the mail: (i)'s numbers are prints I
+held (items 293, 296, 320) and had not laid beside the lights; no
+print of roughness or sheen changed; which direct light the reach's
+gain is, is not known; the patch's up-facing share is not held, so
+whether the bounce's ground reaches the patch is not known.
+Misses in no paper until this line: B7649_5_BEFORE_THE_START.md line 7
+writes the fill 13.8 and the sum 99.8; b7440_one_read.reads.json
+prints 0.139, so 99.9 (the mail says it; that paper is not changed).
+The mail is 149 words, over my own draft mark of 143 and under the 150
+gate. Two drafts of the mail (166 and 150 words) failed the gate and
+were not committed. Item 326's index line, its B6551 heading and its
+STATE body run past 76 columns, as item 325's do (ins.py does not
+wrap them). The paper's W1 and (iv) take the reach's gain as his
+top's: a reckoning on a thing NOT KNOWN, and its floors are floors.
