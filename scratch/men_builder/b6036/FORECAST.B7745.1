@@ -1,0 +1,13 @@
+FORECAST.B7745.1, the men's builder, 11:14 AM MT, Dec 13. Pushed before any read for B7745 (6) and before anything of (7). Reading only here; no start; nothing typed.
+C79 (owed by B6670): in PAPER.B7738.8 "images|samplers: 49 lines" is 56 and "a count of materials: 35 lines" is 34 (counted by eye from my prints); in PAPER.B7738.5 the third python3 run (X2) was not timed or weighed: UNKNOWN, not 25 MB.
+READS, each by name:
+(i) src/world/lights.ts: rg -n 'injectBlockOnce|injectDeclsOnce|MEN_HAND_SPECS|menHandsSeen' (cut 200, head 90); rg -n 'injectBlockOnce|injectDeclsOnce' src/world (other files, head 20) to find where the two are made; sed of the lines that make injectBlockOnce and injectDeclsOnce (40 lines at most each); sed l.1700 to 1775 (the hand's pass, which the light puts at l.1752 to 1757), cut 300. node_modules/three/src/renderers/shaders/ShaderLib/meshphysical.glsl.js: rg -n '#include' (the order of the chunks in the fragment's main).
+(ii) node_modules/three/src/renderers/webgl/WebGLShadowMap.js: wc -l; rg -n 'onBeforeShadow|onAfterShadow|getDepthMaterial|renderBufferDirect|setRenderTarget|customDepthMaterial|castShadow|drawRange' (cut 200); sed of 30 lines round renderObject. node_modules/three/src/renderers/WebGLRenderer.js: rg -n 'drawRange|onBeforeShadow|onAfterShadow|shadowMap.render' (cut 200, head 40). rg -n 'setDrawRange|onBeforeShadow|onAfterShadow|drawRange' src (cut 200, head 40): every place of ours that sets a range.
+(iii) Kept seconds: rg -l 'scene\.donnie\.body\.test|world\.body\.skin\.test' in /dev/shm/men_builder-b6106, out/work/men, kit/PROGRESS.md, pipeline/look/bench (names, head 40); then rg -n of the same words in the files it names (cut 220, head 60) and the lines beside a hit that carry a duration.
+(7, a read only) git cat-file -t on 07307998 and 0743e0b4; git ls-remote origin piped to rg '^07307998|refs/heads/main$' (lines). No fetch (B6354).
+FORECAST:
+F1. l.879 reads AFTER l.1669: YES (three's main puts color_fragment before lights_fragment_end; the hand's pass is at lights_fragment_end as the light says).
+F2. NO: a corner drawn only in the shadow set reaches no px of the colour page by its own colour; it reaches the page only as the shadow it casts (the shadow pass draws depth into the lamp's shadow map with three's depth material).
+F3. Kept seconds: UNKNOWN before the read whether a kept run names either file.
+F4. 07307998 is NOT in my store (as my papers carry it); 0743e0b4 is.
+Cost: under 3 s in all, no MB but this branch's objects.
