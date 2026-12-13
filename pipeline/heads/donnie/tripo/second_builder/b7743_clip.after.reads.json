@@ -1,0 +1,593 @@
+{
+ "what": "B7743 3 (ii): red and level over the copy's, all px and with the clipped px left out",
+ "cells": [
+  {
+   "name": "THE PAGE AS IT STANDS, at rest film rest",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sets": "asFilmRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     2.062,
+     0.382
+    ],
+    "clipped left out: red, level": [
+     2.062,
+     0.382
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     2.062,
+     0.382
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 466,
+    "of them in red, green, blue": [
+     466,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.066,
+     1.412
+    ],
+    "clipped left out: red, level": [
+     1.142,
+     1.194
+    ],
+    "px at 250 or over": 773,
+    "250 or over left out: red, level": [
+     1.182,
+     1.069
+    ]
+   }
+  },
+  {
+   "name": "THE REACH ALONE, at rest film rest",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.442,
+     0.792
+    ],
+    "clipped left out: red, level": [
+     1.442,
+     0.792
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.442,
+     0.792
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.247,
+     0.998
+    ],
+    "clipped left out: red, level": [
+     1.247,
+     0.998
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.247,
+     0.998
+    ]
+   }
+  },
+  {
+   "name": "X2, at rest film rest",
+   "still": "/dev/shm/s1/b7735/ZF.ZF.film.night.later.s3.t190.png",
+   "sets": "zFilmRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.332,
+     0.767
+    ],
+    "clipped left out: red, level": [
+     1.332,
+     0.767
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.332,
+     0.767
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.172,
+     0.972
+    ],
+    "clipped left out: red, level": [
+     1.172,
+     0.972
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.172,
+     0.972
+    ]
+   }
+  },
+  {
+   "name": "THE PAGE AS IT STANDS, at the laugh film laugh",
+   "still": "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+   "sets": "asFilmLaugh",
+   "PATCH": {
+    "px": 1923,
+    "clipped (a channel at 254 or over)": 2,
+    "of them in red, green, blue": [
+     2,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.832,
+     0.417
+    ],
+    "clipped left out: red, level": [
+     1.835,
+     0.416
+    ],
+    "px at 250 or over": 5,
+    "250 or over left out: red, level": [
+     1.842,
+     0.413
+    ]
+   },
+   "CHEEK": {
+    "px": 1465,
+    "clipped (a channel at 254 or over)": 226,
+    "of them in red, green, blue": [
+     226,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.324,
+     0.937
+    ],
+    "clipped left out: red, level": [
+     1.461,
+     0.775
+    ],
+    "px at 250 or over": 339,
+    "250 or over left out: red, level": [
+     1.526,
+     0.712
+    ]
+   }
+  },
+  {
+   "name": "THE REACH ALONE, at the laugh film laugh",
+   "still": "/dev/shm/s1/b7743/WL.WL.film.night.later.s3.t3671.png",
+   "sets": "wFilmLaugh",
+   "PATCH": {
+    "px": 1978,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.355,
+     0.844
+    ],
+    "clipped left out: red, level": [
+     1.355,
+     0.844
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.355,
+     0.844
+    ]
+   },
+   "CHEEK": {
+    "px": 1504,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.437,
+     0.808
+    ],
+    "clipped left out: red, level": [
+     1.437,
+     0.808
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.437,
+     0.808
+    ]
+   }
+  },
+  {
+   "name": "X2, at the laugh (tick 3671) film laugh",
+   "still": "/dev/shm/s1/b7743/ZL.ZL.film.night.later.s3.t3671.png",
+   "sets": "zFilmLaugh",
+   "PATCH": {
+    "px": 1938,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.252,
+     0.837
+    ],
+    "clipped left out: red, level": [
+     1.252,
+     0.837
+    ],
+    "px at 250 or over": 1,
+    "250 or over left out: red, level": [
+     1.253,
+     0.835
+    ]
+   },
+   "CHEEK": {
+    "px": 1473,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.348,
+     0.785
+    ],
+    "clipped left out: red, level": [
+     1.348,
+     0.785
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.348,
+     0.785
+    ]
+   }
+  },
+  {
+   "name": "THE PAGE AS IT STANDS, at rest rough rest",
+   "still": "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   "sets": "asRoughRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     2.056,
+     0.382
+    ],
+    "clipped left out: red, level": [
+     2.056,
+     0.382
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     2.056,
+     0.382
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 485,
+    "of them in red, green, blue": [
+     485,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.064,
+     1.418
+    ],
+    "clipped left out: red, level": [
+     1.145,
+     1.189
+    ],
+    "px at 250 or over": 794,
+    "250 or over left out: red, level": [
+     1.188,
+     1.057
+    ]
+   }
+  },
+  {
+   "name": "THE REACH ALONE, at rest rough rest",
+   "still": "/dev/shm/s1/b7743/WR.WR.rough.night.later.s3.t190.png",
+   "sets": "wRoughRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.396,
+     0.85
+    ],
+    "clipped left out: red, level": [
+     1.396,
+     0.85
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.396,
+     0.85
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.246,
+     1.001
+    ],
+    "clipped left out: red, level": [
+     1.246,
+     1.001
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.246,
+     1.001
+    ]
+   }
+  },
+  {
+   "name": "X2, at rest rough rest",
+   "still": "/dev/shm/s1/b7743/ZR.ZR.rough.night.later.s3.t190.png",
+   "sets": "zRoughRest",
+   "PATCH": {
+    "px": 2011,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.293,
+     0.824
+    ],
+    "clipped left out: red, level": [
+     1.293,
+     0.824
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.293,
+     0.824
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.17,
+     0.975
+    ],
+    "clipped left out: red, level": [
+     1.17,
+     0.975
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.17,
+     0.975
+    ]
+   }
+  },
+  {
+   "name": "THE PAGE AS IT STANDS, at the laugh rough laugh",
+   "still": "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   "sets": "asRoughLaugh",
+   "PATCH": {
+    "px": 1954,
+    "clipped (a channel at 254 or over)": 6,
+    "of them in red, green, blue": [
+     6,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.855,
+     0.407
+    ],
+    "clipped left out: red, level": [
+     1.87,
+     0.402
+    ],
+    "px at 250 or over": 10,
+    "250 or over left out: red, level": [
+     1.875,
+     0.4
+    ]
+   },
+   "CHEEK": {
+    "px": 1479,
+    "clipped (a channel at 254 or over)": 195,
+    "of them in red, green, blue": [
+     195,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.358,
+     0.891
+    ],
+    "clipped left out: red, level": [
+     1.493,
+     0.746
+    ],
+    "px at 250 or over": 300,
+    "250 or over left out: red, level": [
+     1.563,
+     0.683
+    ]
+   }
+  },
+  {
+   "name": "THE REACH ALONE, at the laugh rough laugh",
+   "still": "/dev/shm/s1/b7743/WRL.WRL.rough.night.later.s3.t3671.png",
+   "sets": "wRoughLaugh",
+   "PATCH": {
+    "px": 1910,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.342,
+     0.872
+    ],
+    "clipped left out: red, level": [
+     1.342,
+     0.872
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.342,
+     0.872
+    ]
+   },
+   "CHEEK": {
+    "px": 1453,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.464,
+     0.788
+    ],
+    "clipped left out: red, level": [
+     1.464,
+     0.788
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.464,
+     0.788
+    ]
+   }
+  },
+  {
+   "name": "X2, at the laugh (tick 3671) rough laugh",
+   "still": "/dev/shm/s1/b7743/ZRL.ZRL.rough.night.later.s3.t3671.png",
+   "sets": "zRoughLaugh",
+   "PATCH": {
+    "px": 1919,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.245,
+     0.84
+    ],
+    "clipped left out: red, level": [
+     1.245,
+     0.84
+    ],
+    "px at 250 or over": 0,
+    "250 or over left out: red, level": [
+     1.245,
+     0.84
+    ]
+   },
+   "CHEEK": {
+    "px": 1461,
+    "clipped (a channel at 254 or over)": 0,
+    "of them in red, green, blue": [
+     0,
+     0,
+     0
+    ],
+    "all px: red, level": [
+     1.389,
+     0.772
+    ],
+    "clipped left out: red, level": [
+     1.389,
+     0.772
+    ],
+    "px at 250 or over": 2,
+    "250 or over left out: red, level": [
+     1.391,
+     0.768
+    ]
+   }
+  }
+ ]
+}
