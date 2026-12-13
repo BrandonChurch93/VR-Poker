@@ -1,0 +1,70 @@
+// SCRATCH, sal2, B7422 (1): the unit read with the FACE SMOOTH (joinFromDisk("rough", { stepped: false })), ONE side
+// (way A, 164a8e49 as it is); no draw of a picture, no page; in no commit of a tree, no file of record.
+// night.later seed 9, the list read, walked to tick 92,404. The puppet is laid ONLY on the page's 13 counts
+// (B7375's list) and on none before; the bones are read on each. No tail: the start is as granted and no wider.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const LAID = [92368, 92372, 92376, 92380, 92381, 92382, 92383, 92384, 92388, 92392, 92396, 92400, 92404];
+const OUT = process.env.B7422_OUT ?? "/dev/shm/b7422";
+const P = (s: string) => console.log(`K7422 ${s}`);
+const DEG = 180 / Math.PI;
+const NAMES = ["head", "neck", "chest", "mount"] as const;
+type Row = { t: number; lay: number; action: string; cut: boolean; laid: number; pitch: number; q: Record<string, number[]> };
+const got: Row[] = [];
+const f = (x: number, d = 2) => x.toFixed(d);
+const ang = (a: number[], b: number[]) => 2 * Math.acos(Math.min(1, Math.abs(a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]! + a[3]! * b[3]!))) * DEG;
+
+beforeAll(async () => {
+  const read = await readTheList();
+  const s = await joinFromDisk("rough", { stepped: false });
+  seatSal(s, config);
+  const night = startNight({ preset: "night.later", seed: 9, mode: "capture", autoplay: true } as never);
+  const w = night.engine.world as any;
+  const e = new THREE.Euler();
+  let body: any = null;
+  s.root.traverse((o: any) => { if (!body && o.isSkinnedMesh && /sal_body/.test(o.name)) body = o; });
+  const bone: Record<string, THREE.Object3D> = { mount: s.body.mount };
+  if (body) for (const b of body.skeleton.bones) if (["head", "neck", "chest"].includes(b.name)) bone[b.name] = b;
+  let lays = 0;
+  const layAndRead = (lay: number) => {
+    s.drawAt(w as never, w.tick);
+    lays++;
+    s.root.updateMatrixWorld(true);
+    const m = w.men.Sal;
+    const q: Record<string, number[]> = {};
+    for (const n of NAMES) q[n] = bone[n]!.getWorldQuaternion(new THREE.Quaternion()).toArray();
+    e.setFromQuaternion(s.body.mount.getWorldQuaternion(new THREE.Quaternion()), "YXZ");
+    got.push({ t: w.tick, lay, action: m.action, cut: m.cut === true && m.cutOf?.action === "laugh", laid: laidSizeOf(s.root), pitch: e.x * DEG, q });
+  };
+  const t0 = Date.now();
+  const last = LAID[LAID.length - 1]!;
+  while (w.tick < last) {
+    night.engine.step(1);
+    if (LAID.includes(w.tick)) layAndRead(0);
+  }
+  P(read.said);
+  P(`ONE night in part: night.later seed 9, capture, autoplay true, to tick ${w.tick} in ${Date.now() - t0} ms; whole nights walked 0; the face SMOOTH (man.stepped ${s.stepped}); the puppet laid ${lays} times in all: once on each of ${LAID.length} counts (${LAID[0]} to ${last}), none before`);
+  P("count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn since the lay before, deg: head bone, neck bone, chest bone, body.mount");
+  const first = got.filter((x) => x.lay === 0);
+  for (let i = 0; i < first.length; i++) {
+    const b = first[i]!, a = first[i - 1];
+    P(`${b.t} | ${b.action}${b.cut ? "*" : ""} | ${f(b.laid, 4)} | ${f(b.pitch)} | ${a ? NAMES.map((n) => f(ang(a.q[n]!, b.q[n]!))).join(" ") : "- - - -"}`);
+  }
+  writeFileSync(`${OUT}/rows.smooth13.wayA.json`, JSON.stringify(got));
+}, 40_000);
+
+describe("B7422 scratch read (no bar, no pin: it reads and prints)", () => {
+  it("the read holds the 13 counts", () => {
+    expect(got.filter((x) => x.lay === 0).map((x) => x.t)).toEqual(LAID);
+    expect(got.length).toBe(LAID.length);
+    expect(got.find((x) => x.t === 92380)!.cut).toBe(true);
+  });
+});
