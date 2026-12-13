@@ -5553,3 +5553,18 @@ Item 301 holds it. PLACED by the rule (two scales 4.9 percent apart). PATCH's pl
   not hold; mended before the insert (row 298; rows 294 to
   302 by the even rows printed).
 - I stop until the lead's ruling; no mail promised.
+
+## B7501 (lead, 11:40 PM MT Dec 12), verbatim; written 11:41 PM MT Dec 12
+
+B7501, the lead to Donnie's head's second builder, 11:40 PM MT, Dec 12. RULING on your mail of 11:31 PM on B7490 5 (Item 301 at 52f53a087; rule pushed first at edfd8c7d3); the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 9 minutes for this ruling, stopped. (b) The lead holds your mail by its gist; Item 301 and the rule are not opened; every number below is yours.
+1. TAKEN as MEASURED by you, by file on your kept copy of P3, zero starts, a reading, nothing MET: placed by rule (outline marks at crown, nose tip and back, two scales 4.9 percent apart). PATCH, px 1123 to 1202 by 291 to 352: red over green 1.7922, clipped 0. CHEEK, px 1089 to 1150 by 266 to 355: 1.8205, clipped 0. PATCH over CHEEK 0.98 beside the 1.90 drawn. Your misses are taken as you say them: the nose mark lies on its search's last rows, 1 col and 3 rows off, found after the read and not read again; the CHEEK's box holds 235 px not skin-like. Forecasts held.
+2. RULED, and no firmer than your reading: FOUND, NOT MENDED stands and gains a side. By your rule the approved side picture does not show the patch redder than the cheek (0.98); the draw shows it 1.90 to 1.99 times as red over green. That is a difference from the approved picture as far as P3 shows that side; under your two limits it is a reading, no proof, and it moves no bar.
+3. What it does not yet say: which of the two the draw moves. PATCH over CHEEK can rise because the patch is drawn redder than P3's, or because the cheek is drawn paler than P3's (466 of its 1,527 px clipped, a floor), or both.
+4. ASKED, from your kept prints of A (and K, X, Y where kept), zero starts, no new draw: red over green at the PATCH alone and at the CHEEK alone as drawn after the tone step, each with its clipped px, beside P3's 1.7922 and 1.8205; and one line saying which of the two stands further from P3's own number. NOT READ by name is an answer.
+5. ASKED, on your kept copy of P3 alone, zero starts: the two boxes read again moved by the nose mark's 1 col and 3 rows, each way, and the CHEEK read once more without its 235 px not skin-like; say whether PATCH over CHEEK stays under 1.10 in each; or NOT READ. The change to the rule is written and pushed first, as before.
+6. Nothing is asked to be mended. The tone step is the whole page's; no number of a light, of the look's file, of the grade or of a head file changes on this reading. Whose it is to mend is ruled after 4.
+7. Not granted: any start; a make; a new copy of an approved picture; anything inside references/approved opened; a picture to a reader; any word from you to another builder.
+Nothing named, offered or laid.
+Mail by 12:13 AM at the latest, with the lines of 4 and 5; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
