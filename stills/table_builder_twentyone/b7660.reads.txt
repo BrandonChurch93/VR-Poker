@@ -1,0 +1,26 @@
+B7660, reads of the second table builder, each named before made
+NOT CAST by the first table. Headset: UNKNOWN.
+Begun 6:16:02 AM MT. Home 7a5b884d, changes 0, zz 0, running 0.
+print5 sha256 before:
+ ab763dc18ab6c4e600fefc34c1892952c8894a3bd9ee74bd45bcc986313a81bf
+GUARD on B7660: nothing found to differ from my paper 8278c11c.
+
+ROUND 1, named before it is made
+ a. my scripts, whole: /tmp/b7655.sh, /tmp/b7655.py (to make
+    /tmp/b7660.sh and /tmp/b7660.py: the seed 2, the names of the
+    prints, the kept print read against: b7640 of cea4e0a2, s2).
+ b. the probe print5: a search for names beginning ZZ_ and for
+    the word seed, name and line number alone.
+ c. a PARSE of the probe, not a start, nothing running beside it:
+    node_modules/.bin/esbuild \
+      /home/user/probes/zz_potcast.print5.test.ts \
+      --log-level=warning > /dev/null ; echo $?
+    Forecast F0: it ends at 0 with no line on its error side.
+ d. things.ts on 07307998 (git show 07307998:src/scenes/table/
+    things.ts), for (5)(i): a search for the names rest, sleep,
+    wake, asleep, settle, lower, below, under, support and the
+    like, name and line number alone; then l.600 to 720 and
+    l.2,640 to 2,740. Further ranges are named in a later round.
+ e. kept print b7640.potcast.cea4e0a2.s2.ticks.txt: the rows of
+    Donnie.18, Vince.6, Vince.4 on ticks 62,150 to 62,160 and of
+    Sal.9, Sal.13 on ticks 52,498 to 52,508, and its first line.
