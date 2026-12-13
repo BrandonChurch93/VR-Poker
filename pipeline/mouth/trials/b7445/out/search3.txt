@@ -1,0 +1,33 @@
+== search 3: what the page gives of draws, triangles and time: renderer.info|info.render|\.calls|triangles|performance.now|drawMs|frameMs in src/capture and tools/lib/page.mjs on the pair
+src/capture/api.ts:181:  renderer.info.autoReset = false;
+src/capture/api.ts:349:    const r = renderer.info.render;
+src/capture/api.ts:350:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+src/capture/api.ts:375:    renderer.info.reset();
+src/capture/api.ts:413:    renderer.info.reset();
+src/capture/api.ts:416:    const r = renderer.info.render;
+src/capture/api.ts:417:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples: 1, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+src/capture/api.ts:457:    renderer.info.reset();
+src/capture/api.ts:552:          const drawStart = performance.now();
+src/capture/api.ts:585:            const drawEnd = performance.now();
+src/capture/api.ts:586:            const drawMs = drawEnd - drawStart;
+src/capture/api.ts:587:            const frameMs = lastLiveDrawEnd === null ? drawMs : Math.max(drawMs, drawEnd - lastLiveDrawEnd);
+src/capture/api.ts:589:            if (fenceGate.record(frameMs)) {
+src/capture/api.ts:594:          if (firstTick) before = Math.max(ms, performance.now());
+src/capture/api.ts:805:      if (last.calls === 0) throw new Error(`still(): frame ${frameIndex} is not drawn: its draw made 0 draw calls. No picture is returned.`);
+src/capture/api.ts:924:        ...(headset?.counts() ?? { frames: 0, seated: 0 }),
+src/capture/api.ts:989:      perSample: { calls: last.samples ? (last.calls - last.samples - 1) / last.samples : 0, triangles: last.samples ? (last.triangles - 2 * (last.samples + 1)) / last.samples : 0 },
+src/capture/fencegate.ts:19:  record(frameMs: number): boolean;
+src/capture/fencegate.ts:37:    record: (frameMs: number) => {
+src/capture/fencegate.ts:38:      if (!Number.isFinite(frameMs) || frameMs < 0) return on;
+src/capture/fencegate.ts:39:      samples.push(frameMs);
+src/capture/fencegate.ts:40:      sum += frameMs;
+src/capture/gamescene.ts:160:        renderer.info.reset();
+src/capture/gamescene.ts:163:        return { draws: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+src/capture/gamescene.ts:175:        out.push({ part: row.part, mark: row.mark, shapes: row.shapes, materials: row.wears.size, draws: cost.draws, triangles: cost.triangles });
+src/capture/gamescene.ts:182:      out.push({ part: "the whole scene", mark: "", shapes: shapes.length, materials: all.size, draws: whole.draws, triangles: whole.triangles });
+src/capture/headset.ts:29:  counts(): { frames: number; seated: number };
+src/capture/testing/draws.mjs:154:          out.moments[moment] = { ...at, page: { draws: stats.perSample.calls, triangles: stats.perSample.triangles, samples: stats.samples }, rows: [] };
+src/capture/testing/draws.mjs:157:        out.moments[moment] = { ...at, page: { draws: stats.perSample.calls, triangles: stats.perSample.triangles, samples: stats.samples }, rows };
+src/capture/testing/draws.mjs:188:    console.log(`\n${moment}: tick ${m.tick}${m.actor ? `, the game waits on ${m.actor} for ${m.what}` : ""}, ${m.things} things on show${m.cardsInAHand + m.cardsInTheAir + m.cardsFaceUp + m.cardsFaceDown > 0 ? ` (cards: ${m.
+src/capture/testing/draws.mjs:192:      (p.shapes += r.shapes), (p.draws += r.draws), (p.triangles += r.triangles);
+src/capture/testing/draws.mjs:196:    for (const r of m.rows) console.log(`  ${(r.mark ? `${r.part} / ${r.mark}` : r.part).slice(0, 60).padEnd(62)}${String(r.shapes).padStart(6)}${String(r.draws).padStart(8)}${String(r.materials).padStart(8)}${String(r.triang

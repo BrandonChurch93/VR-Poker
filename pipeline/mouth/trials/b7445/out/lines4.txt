@@ -1,0 +1,29 @@
+== src/capture/api.ts on the pair (blob 46b5cf55): 343 to 351, 976 to 992
+343: return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
+344: };
+345: const count = (samples: number, sync = true) => {
+346: // Reading one pixel back makes the call wait until the frame is really drawn.
+347: // B2523 (3): omitted on live animation-loop frames alone; capture frames and still() keep it.
+348: if (sync) gl.readPixels(0, 0, 1, 1, gl.RGBA, gl.UNSIGNED_BYTE, new Uint8Array(4));
+349: const r = renderer.info.render;
+350: last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 0 };
+351: };
+...
+976: * drawing a row, no samples and no lens), then the picture is drawn again as it was. Null with no game.
+977: */
+978: draws: () => {
+979: const g = gameScene;
+980: if (!g || !(night || worldTake)) return null;
+981: const rows = g.draws(renderer);
+982: draw(currentTick(), view === "eyes" ? null : view);
+983: return rows;
+984: },
+985: },
+986: /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
+987: stats: () => ({
+988: ...last,
+989: perSample: { calls: last.samples ? (last.calls - last.samples - 1) / last.samples : 0, triangles: last.samples ? (last.triangles - 2 * (last.samples + 1)) / last.samples : 0 },
+990: built: stage?.built,
+991: }),
+992: };
+...

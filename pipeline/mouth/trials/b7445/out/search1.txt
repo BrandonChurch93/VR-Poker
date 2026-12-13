@@ -1,0 +1,23 @@
+== search 1: mouthBox|MouthBox|mouthOn|MouthKeep|uMouth|vMouth|aPart|inside|0\.11 in lights.ts on the pair (blob 100e9233), by rg -n
+5:// Every number is config/look.json's. Nothing random: where the bulb is drawn inside the shutter comes from the frame.
+51:  readonly mouthBox: readonly [number, number, number, number, number, number];
+139:    mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
+155:    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+168:    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+808: * builder's piece carries its own hollow shade, so the game's Vince mouth-inside
+1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+1348:          // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+1350:          const vinceMouthOn =
+1355:          const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+1364:            `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" 
+1381:              ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1388:              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorldPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(ma
+1436:              ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1454:                  "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+1455:                  ...(vinceMouthOn
+1457:                        "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+1460:                        "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+1463:                        "  float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+1474:                        "    float lcMask = lcX * lcY * lcZ * lcDark * lcRed * (1.0 - sgMouthKeep);",
+1493:            const vinceMouthSnippet = vinceMouthOn
+1494:              ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirect

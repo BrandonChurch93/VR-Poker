@@ -1,0 +1,33 @@
+== lights.ts on the pair 141 to 156 and the grade's numbers (rg -n 'gr, gg, gb|skinGrade|grade:')
+141: vince: {
+142: // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+143: grade: [0.38, 0.84, 1.11],
+144: roughMin: 0.95,
+145: feltStrength: 0.419,
+146: feltStrengthFilm: 0.533,
+147: feltLo: -0.24,
+148: feltHi: 0.52,
+149: shadowHi: 0.36,
+150: shadowLo: 0.02,
+151: downCap: 0.42,
+152: pitchFade: 0.85,
+153: crownSoftCap: 0,
+154: feltFloor: 0.55,
+155: mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+156: },
+29: * Unified per-man skin grade and felt-bounce table (B1269 (2)/(3), B1281 (2), B1292 (1)/(2)).
+32: * are masked out so they remain at their ungraded base.
+35:  readonly grade: readonly [number, number, number];
+129:    grade: [1.56, 1.82, 1.72],
+143:    grade: [0.38, 0.84, 1.11],
+158:    grade: [1.92, 2.48, 2.28],
+174:  readonly grade: readonly [number, number, number];
+189: * B1332 (3): carries the men's skin grade to their hands and necks on both tiers
+195:    grade: [1.58, 2.26, 2.50],
+205:    grade: [0.71, 0.79, 1.05],
+215:    grade: [0.65, 0.72, 0.76],
+763:/** B1332 (2) / B2089 (3): Unified player-hand skin grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+== b7398's reader: how it names the head's frame (rg -n 'eyes|middle|frame' read10_b7398.py)
+77:        px = [(x, y) for y in range(543, 554) for x in range(C0, C1 + 1) if MASK[t][y][x - C0] == '.']; print(f"   THE {len(px)} PX the mask calls none of parts 1 to 5 in rows 543 to 553 (column, row): the draw; the triangle; its three rows; their parts; depth along the eye's axis mm; the hit's height under the eyes' middle and forward z in the head's frame, mm; rows on the skin's edge to the lining; the nearest o
+88:        print(f"   the head's rows that stand along them ({len(rows)} rows; row: px it serves, part, place at the laugh x, height under the eyes' middle, z in mm): " + '; '.join(f"{r}: {c}, {int(hpart[r])}, {HX[r, 0] * 1e3:.2f}, {(HX[r, 1] - em[1]) * 1e3:.2f}, {HX[r, 2] * 1e3:.2f}" for r, c in sorted(rows.items())))
+89:        if zs: print(f"   the skin hits: depth along the eye's axis against read7's lower lip's upper edge ({LIPZ * 1e3:.2f} mm): deeper by 3 mm or more on {deep} of {skin}; their height under the eyes' middle {min(hs) * 1e3:.2f} to {max(hs) * 1e3:.2f} mm (read7: the lower lip's upper edge -124.13, the upper teeth's lowest -108.79); their z {min(zs) * 1e3:.2f} to {max(zs) * 1e3:.2f} mm (read7: the lower lip's edge

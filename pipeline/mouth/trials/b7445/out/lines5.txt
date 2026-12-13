@@ -1,0 +1,24 @@
+== tools/lib/browser.mjs on the pair (blob 923214a7): 5 to 14
+5: import { findBrowser } from "./paths.mjs";
+6:
+7: export const browserArgs = [
+8: "--use-gl=angle",
+9: "--use-angle=swiftshader",
+10: "--enable-unsafe-swiftshader",
+11: "--ignore-gpu-blocklist",
+12: "--enable-webgl",
+13: "--disable-gpu-vsync",
+14: "--disable-frame-rate-limit",
+== search 4: a budget of record for rough's draws or triangles, by name only: rg over the pair's tests' names
+tests/config.test.ts:92:  it("budgets.site.largestFileMb not equal to repo.hostedFileMaxMb", () => {
+tests/config.test.ts:93:    failsWith(changed((c) => (c.budgets.site.largestFileMb = 20)), facts, /largestFileMb 20 is not equal to repo\.hostedFileMaxMb 10/);
+tests/faces.shapes-left-out.test.ts:4:// config/showcase.json, faces.budgets.rough.shapesLeftOut is ONE list for all three men. A name may be on it only
+tests/faces.shapes-left-out.test.ts:23:const LEFT_OUT: readonly string[] = config.faces.budgets.rough.shapesLeftOut;
+tests/faces.shapes-left-out.test.ts:130:    expect(config.faces.budgets.rough.shapes).toBe("every shape name its film file carries but the names in shapesLeftO
+tests/hands.clearance-and-parity.test.ts:5:// 3. Film vs rough rig bone-transform, tip-position, and draw-call budget parity across all 7 canonical poses.
+tests/hands.clearance-and-parity.test.ts:407:    const expectedBudget: Record<HandSide, { drawCalls: number; materials: number; bones: number }> = {
+tests/hands.clearance-and-parity.test.ts:426:        const exp = expectedBudget[side];
+tests/hands.pbr-and-budget.test.ts:15:// 4. Film/rough tier budget, parity, SkinnedMesh `frustumCulled === false`, and shadow flags
+tests/hands.pbr-and-budget.test.ts:257:describe("Player Hands PBR Material Bounds, Texture ColorSpace, ?lamp=0 Emissive & Tier Budget Audit", () => {
+tests/hands.pbr-and-budget.test.ts:419:  it("enforces film/rough tier budgets, per-mesh rough <= film parity, manifest accuracy, and hosted file size caps", as
+tests/hands.pbr-and-budget.test.ts:425:    const maxFileBytes = config.budgets.site.largestFileMb * 1024 * 1024;

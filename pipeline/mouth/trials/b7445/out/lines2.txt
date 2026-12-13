@@ -1,0 +1,45 @@
+== lights.ts on the pair: 1438 to 1449, 1459 to 1488 (long lines whole)
+1438: "varying vec3 vHeadFeltWorldNormal;",
+1439: "varying float vHeadFeltBackPitch;",
+1440: "varying float vHeadFeltObjNormalY;",
+1441: "varying float vHeadOriginWorldX;",
+1442: "varying vec3 vHeadRestPos;",
+1443: ];
+1444: let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", headFDecls);
+1445: if (skinGradeOn) {
+1446: fs = injectBlockOnce(
+1447: fs,
+1448: "#include <color_fragment>",
+1449: "world.lights:headSkinGrade",
+...
+1459: " float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+1460: " float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+1461: ]
+1462: : [
+1463: " float sgMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b) * (1.0 - sgMouthKeep);",
+1464: ]),
+1465: ` diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(${gr.toFixed(4)}, ${gg.toFixed(4)}, ${gb.toFixed(4)}), sgMask);`,
+1466: ...(vinceRoughLidCreaseOn
+1467: ? [
+1468: " {",
+1469: " float lcX = smoothstep(0.008, 0.014, abs(vHeadRestPos.x)) * (1.0 - smoothstep(0.054, 0.062, abs(vHeadRestPos.x)));",
+1470: " float lcY = smoothstep(-0.026, -0.018, vHeadRestPos.y) * (1.0 - smoothstep(0.026, 0.034, vHeadRestPos.y));",
+1471: " float lcZ = smoothstep(0.010, 0.018, vHeadRestPos.z);",
+1472: " float lcDark = 1.0 - smoothstep(0.14, 0.22, sgL);",
+1473: " float lcRed = smoothstep(0.25, 0.55, (diffuseColor.r - diffuseColor.g) / max(diffuseColor.r, 0.001));",
+1474: " float lcMask = lcX * lcY * lcZ * lcDark * lcRed * (1.0 - sgMouthKeep);",
+1475: " diffuseColor.r = mix(diffuseColor.r, min(diffuseColor.r, diffuseColor.g * 1.05), lcMask);",
+1476: " }",
+1477: ]
+1478: : []),
+1479: "}",
+1480: ].join("\n"),
+1481: );
+1482: fs = injectBlockOnce(
+1483: fs,
+1484: "#include <roughnessmap_fragment>",
+1485: "world.lights:headSkinRough",
+1486: `roughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
+1487: );
+1488: }
+...

@@ -1,0 +1,33 @@
+== search 2: mouthInside|headHasOwnMouthShade in my pushed prints and papers under pipeline/mouth/trials (rg -n, files and first hits), and in src on the pair
+pipeline/mouth/trials/scratch/dfan.py:1
+pipeline/mouth/trials/scratch/diag.py:1
+pipeline/mouth/trials/scratch/dthru.py:1
+pipeline/mouth/trials/scratch/fit_mouth.full.py:1
+pipeline/mouth/trials/scratch/fit_mouth.withK.py:1
+pipeline/mouth/trials/scratch/gumout.py:1
+pipeline/mouth/trials/scratch/movelow.py:1
+pipeline/mouth/trials/scratch/neckroom.py:1
+pipeline/mouth/trials/scratch/pieceout2.py:1
+pipeline/mouth/trials/scratch/ray1.py:1
+pipeline/mouth/trials/scratch/rows.py:1
+pipeline/mouth/trials/scratch/seethru.py:1
+pipeline/mouth/trials/scratch/shellcut.py:1
+pipeline/mouth/trials/scratch/shelledge.py:1
+pipeline/mouth/trials/scratch/shellhair.py:1
+pipeline/mouth/trials/scratch/shellin.py:1
+pipeline/mouth/trials/scratch/shellseen.py:1
+pipeline/mouth/trials/scratch/shellskin.py:1
+pipeline/mouth/trials/scratch/teethpaint.py:1
+pipeline/mouth/trials/scratch/thin.py:1
+pipeline/mouth/trials/scratch/trithru.py:1
+pipeline/mouth/trials/scratch/turned.py:1
+pipeline/mouth/trials/scratch/where.py:2
+pipeline/mouth/trials/scratch/widest.py:1
+pipeline/mouth/trials/scratch/zoom.py:1
+-- src on the pair:
+pipeline/mouth/fit_mouth.py:1415:    draw["mesh"].setdefault("extras", {})["mouthInside"] = {"by": "pipeline/mouth/fit_mouth.py", "triangles": int(len(PF) + len(band) - n_left), "points": int(n_add), "loopPoints": int(L
+src/world/lights.ts:806: * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+src/world/lights.ts:811:export const headHasOwnMouthShade = (head: THREE.Object3D): boolean =>
+src/world/lights.ts:812:  Boolean(head.userData?.mouthInside || head.parent?.userData?.mouthInside);
+src/world/lights.ts:1349:          // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+src/world/lights.ts:1352:            !headHasOwnMouthShade(m) &&
