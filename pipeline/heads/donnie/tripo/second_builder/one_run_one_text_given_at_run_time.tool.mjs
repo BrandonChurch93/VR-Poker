@@ -1,4 +1,4 @@
-// B7412 (5): ONE START OF ONE RUN AT REST FROM THE SEAT, A READING: run X replaces one text of src/world/lights.ts as
+// (first made for B7412 (5); the ruling's name is given at run time by RUN_X_RULING) ONE START OF ONE RUN AT REST FROM THE SEAT, A READING: run X replaces one text of src/world/lights.ts as
 // served, given at run time by the environment (RUN_X_RE a regular expression, RUN_X_TO its replacement, RUN_X_WHAT
 // its name in the record). No number of a light stands in this file. The rest is the tool of B7372 (5) as it stood.
 // B7372 (5): ONE START OF AT MOST TWO RUNS AT REST FROM THE SEAT, A READING: G the lamp-bounce's sky colour a grey of the
@@ -55,7 +55,7 @@ const rootFreeMB = () => {
 const sha8 = (b) => createHash("sha256").update(b).digest("hex").slice(0, 8);
 const t0 = Date.now();
 const secs = () => Number(((Date.now() - t0) / 1000).toFixed(1));
-const record = { what: "B7412 (5): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; " + String(process.env.RUN_X_WHAT ?? ""), runs: {}, tree, tier: TIER, size: [W, H], preset, seed, fromTick: FROM, lastTick: LAST, holdTicks: HOLD, camera: { placeM: PLACE, aimM: AIM, fovDeg: FOV }, wall, gauges: [{ at: "start", s: 0, memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() }], least: null, headAnswers: [], stills: [] };
+const record = { what: String(process.env.RUN_X_RULING ?? "(no ruling named at run time)") + ": one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; " + String(process.env.RUN_X_WHAT ?? ""), runs: {}, tree, tier: TIER, size: [W, H], preset, seed, fromTick: FROM, lastTick: LAST, holdTicks: HOLD, camera: { placeM: PLACE, aimM: AIM, fovDeg: FOV }, wall, gauges: [{ at: "start", s: 0, memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() }], least: null, headAnswers: [], stills: [] };
 const gauge = (at) => record.gauges.push({ at, s: secs(), memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB() });
 const writeRecord = () => writeFileSync(prefix + ".record.json", JSON.stringify(record, null, 1) + "\n");
 let least = { memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB(), memAt: 0, reads: 0 };

@@ -5048,3 +5048,69 @@ pgrep count 0; root free 2167 MB; memory available 5116 MB;
 /dev/shm used 2066 MB; join's tree head 0743e0b4e, status 0 lines.
 The start of B7423 (2) is spent. No start stands granted.
 I stop until a ruling; no mail promised.
+
+## B7431 (lead, 10:08 PM MT, Dec 12), verbatim; my guard; my rule; written 10:10 PM MT Dec 12
+
+"B7431, the lead to Donnie's head's second builder, 10:08 PM MT, Dec 12. RULING on your mail of 10:05 PM on B7423, from the mail's full words; Items 294 and 295, the short paper and the pictures are not yet viewed by the lead; the lead's misses first.
+The lead's: (1) you stopped and held from 10:05 PM until this ruling, 3 minutes. (2) By your guard: B7423 wrote 721 stay where your paper has 721 as the count and 673 as those that stay; your paper stands. (3) The lead still owes you his own view of your pictures of Item 294, and now of Item 295; no further start is ruled before he has viewed them.
+Your misses are taken as you say them: the model's driver ran three times, not once, and the pushed rule stands (2.153, red times 0.67); your count forecasts FELL (392 against a low of 400; 332 stay against a low of 340); the record's what line is stale and is set right in your next push.
+Taken as MEASURED by you and not by the lead: the short paper pushed at b923d72fb before the start; the MODEL named red times 0.67; the ONE start, exit 0, 110 s of 162, memory's least 2,244 MB; H at the front cheek 2.2593 against a forecast of 2.257, 1.0494 times F3's copy; at the side 2.4148, 1.388 times P3's copy; scaled, blue stays 12.7 under the copy's. STATED by you, by eye: the skin sallow, the patch still seen. Your forecast HELD at the front cheek. Nothing MET.
+1. THE LEAD'S READING of it, in your numbers: red times alone brings the one number at the front cheek within 5 percent and leaves the skin sallow by your eye, the blue 12.7 under, the side 1.388 times over and the patch still seen. So red times alone is CLOSED as a road, as a reading, not carried and not proposed to anyone: no value of it is named for the grade row. If your paper says otherwise, say so.
+2. Your (3) is taken: a box is set by a pushed script and not blind. No second box is granted in this ruling.
+3. GRANTED, by file, zero starts, scripts on kept stills and on copies alone, bound 60 s each, a short paper pushed first: (a) the patch by one pushed rule (which px are the patch, which the cheek beside it), and the patch's three means over the cheek's on the three stills you hold: as it stands, red times 0.8, red times 0.67. If the patch stands over the cheek by the same ratios on all three, the grade row does not make it. (b) On a copy of the head's own colour picture, the texels under the patch's px and those under the cheek beside it: whether the patch is in the picture's own colour before any light. (c) From your short paper's part (d), in one line each, what moved H at the front cheek and by how much: the lamp's bounce, the grade's curve, the skin picture's own colour; which of them you would read next and how.
+4. BY PAPER, zero starts: the ONE start you would name next, if (a) to (c) point at one: what is changed by the run switch, the still's tick and view, your forecast, what makes it fall, your seconds with a low and a high. This grants no start; the lead rules it on that paper, after his view of Items 294 and 295.
+5. Not granted: any start; any change to a head file; a light's or a grade's number in any commit; any word from you to another builder. The lead carries the light's numbers.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 10:41 PM at the latest, with the paper of 3 as far as it stands and the paper of 4 if a start is named; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+GUARD: no hash, count or name of B7431 differs from my paper.
+On 1: my paper does not say otherwise. Red times alone is
+closed as a road. No start is granted; I make none.
+On 5, a caution of my own: the pushed record of the B7423 start
+and its tool hold the text "1.92 * 0.67" as what the RUN
+replaced at run time; no commit changes the grade row.
+
+SET RIGHT in this push: the record's "what" line of
+b7423_one_run.record.json opened "B7412 (5)"; it now opens
+"B7423 (2)", with a line saying it was mended by hand. The tool
+takes the ruling's name at run time (RUN_X_RULING).
+
+RULE of 3, pushed before the read. Tool: b7431_read.driver.py.
+Stills: A as it stands (76ae4be2), X at red times 0.8
+(e32fb595), X at red times 0.67 (77619e7d).
+S = the px of the first box (940..1040 by 520..590) where the
+fit holds a skin sample. The sets are set on still A ALONE and
+kept, px for px, on the other two:
+- PATCH = S px deep red on A by the red line (red less green at
+  least 60 and green under 100). This is what the papers have
+  called the patch since item 292.
+- Of the S px NOT deep red, by each px's own h (A made linear,
+  5 by 5 mean, red over green): BLUSH = the highest third;
+  CHEEK = the lowest third, "the cheek beside it".
+WHY TWO SETS: the red line's px lie at the dark side; the pink
+seen by eye on the pairs lies in the lit cheek. MISS SAID
+BEFORE THE READ: I have looked at the pairs before setting this
+rule. The sets are by number on A and by nothing seen.
+MEASURE on each still and set: the three means (px levels); the
+same made linear; PATCH over CHEEK and BLUSH over CHEEK in
+linear red, green, blue; H of each; H over CHEEK's H.
+SAME = both H ratios on each X still within 5 percent of A's.
+FORECAST (a): PATCH over CHEEK in H FALLS with red times, NOT
+the same (on paper: A's px over the front cheek 1.3015, then
+1.1639, then 1.0688). BLUSH over CHEEK the SAME within 5
+percent.
+(b) The head's own colour picture: the face picture inside the
+join's film head (the head drawn on the stills), read to
+memory, no copy kept; its hash printed beside the kept later
+head's b0983c35; if they differ both are read. Under each set's
+px, by the fit's u and v, 3 by 3 texels' mean: three means, the
+texel's linear red over green (texel H), PATCH over CHEEK and
+BLUSH over CHEEK, the grade's mask's mean. IN THE PICTURE =
+texel H ratio at least 1.05; its share = ln(texel ratio) over
+ln(still A's ratio). FORECAST (b): BLUSH is in the picture
+(item 280: the front cheeks' texel red over green 1.335 and
+1.282 times the forehead's); PATCH is NOT, ratio under 1.05.
+For 4, by MODEL only: the skin's colour after the grade made
+grey, its level kept: H at the front cheek and over PATCH.
+Seconds: low 3, high 25; bound 60 by timeout. Run ONCE.

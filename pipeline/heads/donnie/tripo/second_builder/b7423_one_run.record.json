@@ -1,5 +1,5 @@
 {
- "what": "B7412 (5): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; Donnie's row of the men's skin grade: the red becomes itself times 0.67; green and blue as they stand",
+ "what": "B7423 (2): one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; Donnie's row of the men's skin grade: the red becomes itself times 0.67; green and blue as they stand",
  "runs": {
   "X": {
    "startedSeconds": 2.6,
@@ -222,5 +222,6 @@
   }
  ],
  "seconds": 110.1,
- "stopRule": null
+ "stopRule": null,
+ "whatLineMendedByHand": "B7431: the what line opened 'B7412 (5)' as the tool wrote it; the run was B7423 (2); nothing else in this record is changed"
 }
