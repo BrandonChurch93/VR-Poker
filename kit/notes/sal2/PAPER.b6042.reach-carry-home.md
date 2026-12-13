@@ -8385,6 +8385,55 @@ THE VARIANT ON 18920
 KEPT: /dev/shm/b7488 (WORDS, read.py, clip.b7488.txt) and all before. Nothing deleted. Nothing typed under src; no
 start; no test run. As they stand: 164a8e49 and d13ae142 scratch, not offered; B1 NOT MET; nothing called MET.
 
+## 122. B7497: Way B as one trial on scratch, read from the state with no kept number (ONE start, 37 s of 150, exit 0, 5 passed): B1's tick 7.1 and 7.7 mm on nights 14 and 27; the steps after it grow (11:45 PM MT, Dec 12, 2026)
+
+ONE start, ONE process, no retry: 11:43:58 to 11:44:35 PM MT, 37 s of 150 (the files 34 s), exit 0, 5 tests passed.
+Forecast and the default first at cb98f088. The trial: 9041125b3d98b9e6838cdf6261556d9050faad0d on
+agent/sal2-keys-yaw-kept-trial (scratch, not offered, not named), parent d13ae142, man.ts alone (25 lines in, 4 out;
+sha cbd1bd3f1087), with src/scenes/table/keysend.ts of 7ed25e2f laid in the working tree for the run and put back.
+Root before 2,093 MB, least 2,079, after 2,093; memory least 6,010. Tree at rest on ff16c96a, status 0, no scratch
+file under tests, no process. npx tsc NOT RUN; no other file of record run.
+
+MISSES AND WHAT FELL OUTSIDE THE FORECAST, FIRST
+(a) THE TRIAL IS LESS THAN THE GRANT'S LETTER, by my default, said before the start: no field on ManState, no writer
+    in the puppet. Found by file: the look's shoulders' yaw is read against a seat taken from his eyes on the rig
+    (live.ts 664; man.ts 2048 to 2056), and the puppet system holds no rig, so it cannot write that yaw as drawn. The
+    reader alone asks the faces' turnAt for the grid's yaw on the part's first tick and the tick before, from the
+    state. If the lead holds this is not Way B, the trial and its numbers are set aside.
+(b) NOT FORECAST: the step at age 8 grows by 7.0 mm on both nights: 57.5 to 64.5 mm (night 14), 47.7 to 54.7 (27).
+    On night 14 it goes from under 60 mm to over. I forecast age 4 alone.
+(c) FORECAST AND SO: the step at age 4 grows: 74.5 to 79.0 mm (night 14), 82.4 to 85.7 (27). The greatest step on
+    any printed tick is larger on the trial on both nights. The kept yaw is not taken away; it is moved onto the
+    next steps, which were already the largest.
+(d) 37 s is under my low of 40.
+(e) The kept yaw eases out over 8 whole steps (to age 32); the probe prints to age 14. Ages 15 to 32 and the part's
+    end: NOT READ.
+(f) W1, W2, W3, W4 HELD; W5 held but for (d).
+
+THE READ (MEASURED: bash /dev/shm/b7497/run18.sh; python3 on rows.b1.json of b7476 and b7497; prints beside this paper)
+The right hold's step, mm, d13ae142 | the trial (sound null; sound laid is 0.0000 apart on every printed tick):
+  age    night 14          night 27
+   -4    14.7 | 14.7       15.3 | 15.3
+   -1     0.0 |  0.0        2.8 |  2.8
+    0    32.3 |  7.1       32.8 |  7.7      B1's tick
+    4    74.5 | 79.0       82.4 | 85.7
+    8    57.5 | 64.5       47.7 | 54.7
+   12    32.0 | 31.1       15.1 | 16.2
+The chest's turn on B1's tick: 2.14 to 0.27 deg (14), 2.39 to 0.31 (27); the head's: 2.99 to 0.91, 3.09 to 0.88.
+Off-step ticks with a hold's step over 0.05 mm: 8 and 8 (night 14), 4 and 4 (27): the trial adds none.
+tests/scene.sal.slice-keys.test.ts: GREEN, 1 of 1 (1.2 s); no key is written, so it could not have turned.
+B1 BY ITS LETTER on the trial: 7.1 and 7.7 mm against 30 on nights 14 and 27. Nights 11 and 16 on the trial: NOT READ.
+I do not say MET: it is scratch, two nights of four, unit alone, rough alone, no eye on it.
+
+LEFT OPEN, BY NAME (each as in the forecast): body-wholestep NOT RUN (399.5 s by kept print); the gaze sum (his head
+rides his chest: turned by the kept yaw for 8 steps with his eyes aimed as if it were not there); the five faces
+tests, headsum, headdrawn, cross-man parity, eye stops NOT RUN; a look begun on or inside the part (as before, and
+what is still kept falls in one step); a face handed in by the caller (nothing changes); tsc; the film; the page.
+
+KEPT: /dev/shm/b7497 (f/, man.wayB.ts, WORDS, run18.sh, t.b1.log, rows.b1.json, cmp and unit prints, trial.sha) and
+all before. Nothing deleted. As they stand: 9041125b, 164a8e49, d13ae142 scratch, not offered; B1 NOT MET on the
+record, not reworded, the 30 not moved; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8752,3 +8801,5 @@ ADDED with section 119 (B7466): ONE start (18 s of 42, exit 0, 5 passed): the 0.
 ADDED with section 120 (B7476): ONE start (33 s of 61, exit 0): B1's tick on its own tree (d13ae142 + keysend.ts of 7ed25e2f in the working tree), nights 14 and 27: 32.287 and 32.753 mm with the sound null and with the sound laid, 0.0000 apart on 19 ticks a night; N3 fell: no sounded row of Sal's is asked there (A10.13 alone; Donnie's F1.31, F1.32 speak), so the sound had nothing of his to lay. B1 NOT MET stands. 92424 and the records' second read NOT READ (another tree). The clip on 18920: variant NOT READ; RECKONED laugh.3 by its keys by file (11.9 deg on steps 7, 11, 15) and the night's shape; not laugh.2 by print. B1's term: the look's shoulders' yaw on the face's grid laid on the chest (26.6, 25.1 mm), section 53.5; ways A and B on paper only. Nothing called MET.
 
 ADDED with section 121 (B7488 (6)): zero starts; laugh.1's keys by file: 5 deg or more on drawn steps 2 (16.5), 3 (7.3), 21 (11.3), 25 (10.8); step 7 0.2; step 11 no key. Three laugh clips in the glb and no more. The laugh cut at 18924 began 18876 (kept print), so 18904 and 18920 are steps 7 and 11: laugh.3 alone has keys there. MISSES OF MINE: section 107 held all this since B7344; my "NOT READ" lines of sections 119 and 120 were wrong against it; "not laugh.2 by print" withdrawn (those were head turns under a laid-over laugh), it stands by file. The clip's printed name on that tick and the picker's lines: NOT READ.
+
+ADDED with section 122 (B7497): Way B as one trial on scratch (9041125b over d13ae142, man.ts alone, NO kept number: the puppet holds no rig to write the drawn yaw; my default, less than the grant's letter). ONE start, 37 s of 150, exit 0, 5 passed: B1's tick 32.3 to 7.1 mm (night 14) and 32.8 to 7.7 (27); the steps after grow: age 4 74.5 to 79.0 and 82.4 to 85.7, age 8 57.5 to 64.5 and 47.7 to 54.7 (not forecast). slice-keys green. body-wholestep, the faces' tests, tsc NOT RUN; ages 15 to 32 NOT READ. Not offered; MET not said; B1 NOT MET on the record.

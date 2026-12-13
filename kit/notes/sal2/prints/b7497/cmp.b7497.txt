@@ -1,0 +1,29 @@
+night 14, first tick 29472 (as it stood since 29472): trial sound laid against null, greatest apart of the hold's step 0.0000 mm
+  age | hold step mm d13ae142, trial | chest turn deg d13ae142, trial | head turn deg d13ae142, trial
+   -4 |   14.7   14.7 |  1.62  1.62 |  4.79  4.79
+   -3 |    1.6    1.6 |  0.00  0.00 |  0.00  0.00
+   -1 |    0.0    0.0 |  0.00  0.00 |  0.00  0.00
+    0 |   32.3    7.1 |  2.14  0.27 |  2.99  0.91
+    1 |    1.6    1.6 |  0.00  0.00 |  0.00  0.00
+    2 |    1.6    1.6 |  0.00  0.00 |  0.00  0.00
+    3 |    1.6    1.6 |  0.00  0.00 |  0.00  0.00
+    4 |   74.5   79.0 |  7.98  7.98 |  0.02  0.09
+    5 |    0.3    0.3 |  0.00  0.00 |  0.00  0.00
+    6 |    0.3    0.3 |  0.00  0.00 |  0.00  0.00
+    8 |   57.5   64.5 | 12.50 12.44 | 12.23 12.17
+   12 |   32.0   31.1 |  3.99  4.31 |  3.99  4.30
+   13 |    0.7    0.7 |  0.00  0.00 |  0.00  0.00
+   14 |    1.3    1.3 |  0.00  0.00 |  0.00  0.00
+  greatest hold step on any printed tick: d13ae142 74.5 mm, trial 79.0 mm; off-step ticks (age not a multiple of 4) with a hold step over 0.05 mm: d13ae142 8, trial 8
+night 27, first tick 29700 (as it stood since 29700): trial sound laid against null, greatest apart of the hold's step 0.0000 mm
+  age | hold step mm d13ae142, trial | chest turn deg d13ae142, trial | head turn deg d13ae142, trial
+   -4 |   15.3   15.3 |  1.63  1.63 |  4.83  4.83
+   -3 |    2.6    2.6 |  0.00  0.00 |  0.01  0.01
+   -2 |    0.1    0.1 |  0.00  0.00 |  0.01  0.01
+   -1 |    2.8    2.8 |  0.00  0.00 |  0.01  0.01
+    0 |   32.8    7.7 |  2.39  0.31 |  3.09  0.88
+    4 |   82.4   85.7 |  8.01  8.02 |  0.67  0.73
+    8 |   47.7   54.7 | 12.36 12.33 | 11.87 11.84
+    9 |    2.3    2.3 |  0.00  0.00 |  0.01  0.01
+   12 |   15.1   16.2 |  4.13  4.51 |  3.30  3.67
+  greatest hold step on any printed tick: d13ae142 82.4 mm, trial 85.7 mm; off-step ticks (age not a multiple of 4) with a hold step over 0.05 mm: d13ae142 4, trial 4
