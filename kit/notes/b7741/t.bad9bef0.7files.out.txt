@@ -1,0 +1,455 @@
+commit bad9bef0d00b440633fa4e9b9d23d6988ac245a7 changes 0; / free 1885 MB; START 10:55:37 AM; available 7345 MB; processes before 0
+COMMAND timeout 400 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.potfree.test.ts tests/table.slideback.test.ts tests/table.cards.test.ts tests/table.dynamics.test.ts tests/table.answertaken.test.ts tests/table.twonights.test.ts tests/table.namedplace.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a free way: the stack lies at the place asked for, turned as it lay, no step over 50 mm
+MEASURED free way 427.2 mm: 13 ticks, longest step 49.2 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a glass, a die and a pile of a man's stacks between, each alone: it comes over it by the lifted way and arrives, 2 mm clear on every tick, and the thing is not moved (B1396 4)
+MEASURED a standing thing between, the lifted way:
+  glass: arrives in 20 ticks, underside 95.0 mm over the felt at the highest, least gap 10.0 mm (glass.between), longest step 47.8 mm, the glass moved 0.000 mm
+  die: arrives in 16 ticks, underside 26.0 mm over the felt at the highest, least gap 10.0 mm (die.between), longest step 46.8 mm, the die moved 0.000 mm
+  pile: arrives in 15 ticks, underside 22.0 mm over the felt at the highest, least gap 10.0 mm (stack.Vince.b), longest step 49.3 mm, the pile moved 0.000 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a thing it lies against at the start does not let it come nearer another: 1 mm from a die, a glass 12 mm ahead; it goes up beside the die and over the glass
+MEASURED 1 mm from a die, a glass 12 mm ahead, the lifted way: least gap to the glass 10.0 mm, to the die 1.0 mm, longest step 49.0 mm, arrives
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card and the ranking card lying between: it rides over them and arrives; neither is moved; asked to end over the ranking card it ends clear of it
+MEASURED over a card and the ranking card: highest underside 0.80 mm over the felt; asked on to the ranking card it lies 6.0 mm clear of it
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > asked to go round: it goes round a glass on the felt and arrives, 2 mm clear on every tick; with no way round it comes over by the lifted way
+MEASURED round a glass: 15 ticks, least gap 5.2 mm, longest step 49.0 mm
+MEASURED over a wall of dice: 16 ticks, least gap 10.0 mm (die.wall.15), longest step 46.8 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > asked to go round a wall of dice: a point of the way's search is held against fewer than a fifth of the things that stand (B2029, 4)
+MEASURED a way asked round a wall of 35 dice, none found: 4398 points held against what stands (cells of the grid and samples of legs), 9243 times a thing was held against a point, 2.10 a point; 35 things stand that are not flat
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a place asked for that it may not be set down on (a glass stands there, or it lies over the ranking card): no lifted way; it stops short as before
+MEASURED a place it may not be set down on: a glass on it, stopped 275.0 mm short by glass.between; over the ranking card, stopped 265.0 mm short by die.between
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > a card that lies on the felt with its edge over a pile's (the pot's three stacks, 18 mm high, as the hands' case left it) asked back past the pile: it does not climb it; it lies on the felt, no nearer the pile than it lay
+MEASURED a card with its edge over the pot's pile (stack.Donnie.14, stack.Vince.14, stack.Sal.14), asked back past it: stopped by stack.Donnie.14, 28.7 mm from where it lay, 1 ticks; highest over the felt 0.00 mm; its middle nearer a stack it lay over by 0.000 mm; the pile moved 0.000 mm; laid under the top stack's overhang: stopped by stack.Sal.14, highest over the felt 0.00 mm
+
+stdout | tests/table.slideback.test.ts > the slide played backward: a thing of the player's comes back over the felt to where the hand waits (letgo.ts, B1366 2) > on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)
+MEASURED the table as laid, seed 1987, 7 places past the line by 3 waiting places:
+  stack, straight only: 21 of 21 arrive (20 by the lifted way); least gap to a standing thing 10.0 mm (roll.Vince.0), longest step 49.7 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  stack, asked to go round: 21 of 21 arrive (20 by the lifted way, 0 by a way round); least gap to a standing thing 10.0 mm (roll.Vince.0), longest step 49.7 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  card, straight only: 21 of 21 arrive (16 by the lifted way); least gap to a standing thing 7.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  card, asked to go round: 21 of 21 arrive (0 by the lifted way, 16 by a way round); least gap to a standing thing 3.9 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  keys, straight only: 21 of 21 arrive (15 by the lifted way); least gap to a standing thing 3.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+  keys, asked to go round: 21 of 21 arrive (0 by the lifted way, 15 by a way round); least gap to a standing thing 3.1 mm (ashtray), longest step 49.9 mm, another thing moved 0.000 mm at the most; stopped by: nothing
+
+stdout | tests/table.slideback.test.ts
+MEASURED over every world of this file at its row's end: 0 pairs at rest in one another at their own height but these, counted apart: 3402 of a man's own two piles as the table lays them, 1 of the pot's own stacks as a night laid them
+
+ ✓ |unit| tests/table.slideback.test.ts (12 tests) 2508ms
+     ✓ on the table as it is laid: a stack, a card and the keys of the player's past his line, asked back to three places before his seat: 21 of 21 arrive, nothing else moved over 0.5 mm, 2 mm clear on every tick, no step over 50 mm (B1396 4)  2106ms
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED film, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1183 moves with steps; night two seed 5 97596 ticks, 1750 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED film, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie call by \"top up\"":2,"Donnie top_up by \"top up\"":18}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED film, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+stdout | tests/table.twonights.test.ts > two nights in one process, both tiers (B844 1); no stack stands drawn in the air (B844 2) > rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up
+MEASURED rough, the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.): night one seed 2 71492 ticks, 1183 moves with steps; night two seed 5 97596 ticks, 1750 moves with steps. Moves of the two nights with the same thing and first tick 3, of them with other steps 1. Night two after night one against night two alone: moves whose steps differ 0; ticks whose drawn places differ 0 of 97596.
+MEASURED rough, night one: stacks made at a man's hand for a push of his 25 {"Vince raise by \"raise\"":4,"Donnie call by \"call\"":1,"Donnie call by \"top up\"":2,"Donnie top_up by \"top up\"":18}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two after it: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+MEASURED rough, night two alone: stacks made at a man's hand for a push of his 25 {"Sal raise by \"raise\"":4,"Vince call by \"call\"":1,"Vince call by \"top up\"":5,"Vince top_up by \"top up\"":15}; stack-ticks drawn standing over 2 mm up 0; the highest foot of a standing stack over what is under it 0.00 mm.
+
+ ✓ |unit| tests/table.twonights.test.ts (2 tests) 198300ms
+     ✓ film: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  99994ms
+     ✓ rough: night two (seed 5) played after night one (seed 2) has the steps and the drawn places of night two played alone; 0 stacks stand drawn over 2 mm up  97480ms
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead
+MEASURED seed 1987, the place named being the table's answer: 24 let-goes; from the named place at rest the worst 0.00 mm (a stack asked (0.0000, 0.0500) named (0.0000, 0.0500) rests (0.0000, 0.0500)); ticks with the outline off the felt 0; through a standing thing 0; through a lying thing on the way 0; let-goes that come straight down among lying things 0 (); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.424 ms, the worst 2.077 ms; ticks from the let-go to the rest: the most 17
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it
+MEASURED seed 1987, the place named with no call: 24 let-goes, 9 of them at a place the table answers elsewhere; from the table's answer at rest the worst 0.00 mm; from the named place the farthest 104.0 mm (the keys named (0.0000, 0.1610) rests (-0.0105, 0.0575)); through a standing thing 0, a lying thing on the way 0; falls played ahead 0
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987: a stack and a card named the middle of a stack of each man's money (the place named bare) do not come down inside a pile (B1951, 4)
+MEASURED seed 1987, a stack and a card named the middle of a man's stack: 12 let-goes (3 men, 2 stacks each); at rest the least gap to a man's pile 5.01 mm (a card named (0.3888, 0.0729) rests (0.2689, 0.0769), stack.Donnie.14); inside a pile (gap 0) 0; let-goes that come straight down lower than a lying thing's top 0; through a lying thing on the way 0; through a standing thing 0; from the let-go's answer at rest the worst 0.00 mm; from the named place the farthest 158.0 mm (a stack named (-0.3492, 0.0909) rests (-0.1920, 0.0750)); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.599 ms, the worst 1.047 ms
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 1987, the let-go's answer beside the nearest free place of a 5 mm grid (6210 places of the grid asked):
+a stack named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a stack named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a stack named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a stack named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a stack named (-0.2000, 0.1000): the answer (-0.1917, 0.0743) 27.0 mm off; the grid's nearest free place (-0.1900, 0.0750) 26.9 mm off
+a stack named (0.2500, -0.0200): the answer (0.2339, -0.0146) 17.0 mm off; the grid's nearest free place (0.2300, -0.0200) 20.0 mm off
+a stack named (0.0000, 0.1610): the answer (-0.0000, 0.0720) 89.0 mm off; the grid's nearest free place (0.0000, 0.0700) 91.0 mm off
+a stack named (-0.3000, -0.1000): the answer (-0.2780, -0.1000) 22.0 mm off; the grid's nearest free place (-0.2750, -0.1000) 25.0 mm off
+a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+a stack named (-0.3000, -0.3300): the answer (-0.3761, -0.2321) 124.0 mm off; the grid's nearest free place (-0.3750, -0.2250) 129.0 mm off
+a stack named (0.3000, -0.3300): the answer (0.3130, -0.3135) 21.0 mm off; the grid's nearest free place (0.3100, -0.3100) 22.4 mm off
+the answer farthest from its named place: a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 1987, the let-go's answer beside the nearest free place of a 5 mm grid (5429 places of the grid asked):
+a card named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a card named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a card named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a card named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a card named (-0.2000, 0.1000): the answer (-0.2070, 0.0657) 35.0 mm off; the grid's nearest free place (-0.2000, 0.0650) 35.0 mm off
+a card named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+a card named (0.0000, 0.1610): the answer (-0.0139, 0.0589) 103.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+a card named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+a card named (-0.3000, -0.3300): the answer (-0.3428, -0.2385) 101.0 mm off; the grid's nearest free place (-0.3450, -0.2350) 105.1 mm off
+a card named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 1987, the let-go's answer beside the nearest free place of a 5 mm grid (5639 places of the grid asked):
+the keys named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+the keys named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+the keys named (0.1500, 0.0600): the answer (0.1481, 0.0605) 2.0 mm off; the grid's nearest free place (0.1500, 0.0550) 5.0 mm off
+the keys named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+the keys named (-0.2000, 0.1000): the answer (-0.2220, 0.0796) 30.0 mm off; the grid's nearest free place (-0.2100, 0.0700) 31.6 mm off
+the keys named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+the keys named (0.0000, 0.1610): the answer (-0.0105, 0.0575) 104.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+the keys named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+the keys named (-0.3000, -0.3300): the answer (-0.3499, -0.2376) 105.0 mm off; the grid's nearest free place (-0.3500, -0.2350) 107.4 mm off
+the keys named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead
+MEASURED seed 2, the place named being the table's answer: 24 let-goes; from the named place at rest the worst 0.00 mm (a stack asked (0.0000, 0.0500) named (0.0000, 0.0500) rests (0.0000, 0.0500)); ticks with the outline off the felt 0; through a standing thing 0; through a lying thing on the way 0; let-goes that come straight down among lying things 0 (); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.271 ms, the worst 0.726 ms; ticks from the let-go to the rest: the most 17
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it
+MEASURED seed 2, the place named with no call: 24 let-goes, 9 of them at a place the table answers elsewhere; from the table's answer at rest the worst 0.00 mm; from the named place the farthest 104.0 mm (the keys named (0.0000, 0.1610) rests (-0.0105, 0.0575)); through a standing thing 0, a lying thing on the way 0; falls played ahead 0
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2: a stack and a card named the middle of a stack of each man's money (the place named bare) do not come down inside a pile (B1951, 4)
+MEASURED seed 2, a stack and a card named the middle of a man's stack: 12 let-goes (3 men, 2 stacks each); at rest the least gap to a man's pile 5.01 mm (a card named (0.3888, 0.0729) rests (0.2689, 0.0769), stack.Donnie.14); inside a pile (gap 0) 0; let-goes that come straight down lower than a lying thing's top 0; through a lying thing on the way 0; through a standing thing 0; from the let-go's answer at rest the worst 0.00 mm; from the named place the farthest 158.0 mm (a stack named (-0.3492, 0.0909) rests (-0.1920, 0.0750)); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.609 ms, the worst 1.063 ms
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 2, the let-go's answer beside the nearest free place of a 5 mm grid (6210 places of the grid asked):
+a stack named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a stack named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a stack named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a stack named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a stack named (-0.2000, 0.1000): the answer (-0.1917, 0.0743) 27.0 mm off; the grid's nearest free place (-0.1900, 0.0750) 26.9 mm off
+a stack named (0.2500, -0.0200): the answer (0.2339, -0.0146) 17.0 mm off; the grid's nearest free place (0.2300, -0.0200) 20.0 mm off
+a stack named (0.0000, 0.1610): the answer (-0.0000, 0.0720) 89.0 mm off; the grid's nearest free place (0.0000, 0.0700) 91.0 mm off
+a stack named (-0.3000, -0.1000): the answer (-0.2780, -0.1000) 22.0 mm off; the grid's nearest free place (-0.2750, -0.1000) 25.0 mm off
+a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+a stack named (-0.3000, -0.3300): the answer (-0.3761, -0.2321) 124.0 mm off; the grid's nearest free place (-0.3750, -0.2250) 129.0 mm off
+a stack named (0.3000, -0.3300): the answer (0.3130, -0.3135) 21.0 mm off; the grid's nearest free place (0.3100, -0.3100) 22.4 mm off
+the answer farthest from its named place: a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 2, the let-go's answer beside the nearest free place of a 5 mm grid (5429 places of the grid asked):
+a card named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a card named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a card named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a card named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a card named (-0.2000, 0.1000): the answer (-0.2070, 0.0657) 35.0 mm off; the grid's nearest free place (-0.2000, 0.0650) 35.0 mm off
+a card named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+a card named (0.0000, 0.1610): the answer (-0.0139, 0.0589) 103.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+a card named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+a card named (-0.3000, -0.3300): the answer (-0.3428, -0.2385) 101.0 mm off; the grid's nearest free place (-0.3450, -0.2350) 105.1 mm off
+a card named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 2, the let-go's answer beside the nearest free place of a 5 mm grid (5639 places of the grid asked):
+the keys named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+the keys named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+the keys named (0.1500, 0.0600): the answer (0.1481, 0.0605) 2.0 mm off; the grid's nearest free place (0.1500, 0.0550) 5.0 mm off
+the keys named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+the keys named (-0.2000, 0.1000): the answer (-0.2220, 0.0796) 30.0 mm off; the grid's nearest free place (-0.2100, 0.0700) 31.6 mm off
+the keys named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+the keys named (0.0000, 0.1610): the answer (-0.0105, 0.0575) 104.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+the keys named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+the keys named (-0.3000, -0.3300): the answer (-0.3499, -0.2376) 105.0 mm off; the grid's nearest free place (-0.3500, -0.2350) 107.4 mm off
+the keys named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead
+MEASURED seed 5, the place named being the table's answer: 24 let-goes; from the named place at rest the worst 0.00 mm (a stack asked (0.0000, 0.0500) named (0.0000, 0.0500) rests (0.0000, 0.0500)); ticks with the outline off the felt 0; through a standing thing 0; through a lying thing on the way 0; let-goes that come straight down among lying things 0 (); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.283 ms, the worst 0.371 ms; ticks from the let-go to the rest: the most 17
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it
+MEASURED seed 5, the place named with no call: 24 let-goes, 9 of them at a place the table answers elsewhere; from the table's answer at rest the worst 0.00 mm; from the named place the farthest 104.0 mm (the keys named (0.0000, 0.1610) rests (-0.0105, 0.0575)); through a standing thing 0, a lying thing on the way 0; falls played ahead 0
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5: a stack and a card named the middle of a stack of each man's money (the place named bare) do not come down inside a pile (B1951, 4)
+MEASURED seed 5, a stack and a card named the middle of a man's stack: 12 let-goes (3 men, 2 stacks each); at rest the least gap to a man's pile 5.01 mm (a card named (0.3888, 0.0729) rests (0.2689, 0.0769), stack.Donnie.14); inside a pile (gap 0) 0; let-goes that come straight down lower than a lying thing's top 0; through a lying thing on the way 0; through a standing thing 0; from the let-go's answer at rest the worst 0.00 mm; from the named place the farthest 158.0 mm (a stack named (-0.3492, 0.0909) rests (-0.1920, 0.0750)); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.589 ms, the worst 1.005 ms
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 5, the let-go's answer beside the nearest free place of a 5 mm grid (6210 places of the grid asked):
+a stack named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a stack named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a stack named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a stack named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a stack named (-0.2000, 0.1000): the answer (-0.1917, 0.0743) 27.0 mm off; the grid's nearest free place (-0.1900, 0.0750) 26.9 mm off
+a stack named (0.2500, -0.0200): the answer (0.2339, -0.0146) 17.0 mm off; the grid's nearest free place (0.2300, -0.0200) 20.0 mm off
+a stack named (0.0000, 0.1610): the answer (-0.0000, 0.0720) 89.0 mm off; the grid's nearest free place (0.0000, 0.0700) 91.0 mm off
+a stack named (-0.3000, -0.1000): the answer (-0.2780, -0.1000) 22.0 mm off; the grid's nearest free place (-0.2750, -0.1000) 25.0 mm off
+a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+a stack named (-0.3000, -0.3300): the answer (-0.3761, -0.2321) 124.0 mm off; the grid's nearest free place (-0.3750, -0.2250) 129.0 mm off
+a stack named (0.3000, -0.3300): the answer (0.3130, -0.3135) 21.0 mm off; the grid's nearest free place (0.3100, -0.3100) 22.4 mm off
+the answer farthest from its named place: a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 5, the let-go's answer beside the nearest free place of a 5 mm grid (5429 places of the grid asked):
+a card named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a card named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a card named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a card named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a card named (-0.2000, 0.1000): the answer (-0.2070, 0.0657) 35.0 mm off; the grid's nearest free place (-0.2000, 0.0650) 35.0 mm off
+a card named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+a card named (0.0000, 0.1610): the answer (-0.0139, 0.0589) 103.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+a card named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+a card named (-0.3000, -0.3300): the answer (-0.3428, -0.2385) 101.0 mm off; the grid's nearest free place (-0.3450, -0.2350) 105.1 mm off
+a card named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 5, the let-go's answer beside the nearest free place of a 5 mm grid (5639 places of the grid asked):
+the keys named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+the keys named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+the keys named (0.1500, 0.0600): the answer (0.1481, 0.0605) 2.0 mm off; the grid's nearest free place (0.1500, 0.0550) 5.0 mm off
+the keys named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+the keys named (-0.2000, 0.1000): the answer (-0.2220, 0.0796) 30.0 mm off; the grid's nearest free place (-0.2100, 0.0700) 31.6 mm off
+the keys named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+the keys named (0.0000, 0.1610): the answer (-0.0105, 0.0575) 104.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+the keys named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+the keys named (-0.3000, -0.3300): the answer (-0.3499, -0.2376) 105.0 mm off; the grid's nearest free place (-0.3500, -0.2350) 107.4 mm off
+the keys named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead
+MEASURED seed 9, the place named being the table's answer: 24 let-goes; from the named place at rest the worst 0.00 mm (a stack asked (0.0000, 0.0500) named (0.0000, 0.0500) rests (0.0000, 0.0500)); ticks with the outline off the felt 0; through a standing thing 0; through a lying thing on the way 0; let-goes that come straight down among lying things 0 (); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.264 ms, the worst 0.401 ms; ticks from the let-go to the rest: the most 17
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it
+MEASURED seed 9, the place named with no call: 24 let-goes, 9 of them at a place the table answers elsewhere; from the table's answer at rest the worst 0.00 mm; from the named place the farthest 104.0 mm (the keys named (0.0000, 0.1610) rests (-0.0105, 0.0575)); through a standing thing 0, a lying thing on the way 0; falls played ahead 0
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9: a stack and a card named the middle of a stack of each man's money (the place named bare) do not come down inside a pile (B1951, 4)
+MEASURED seed 9, a stack and a card named the middle of a man's stack: 12 let-goes (3 men, 2 stacks each); at rest the least gap to a man's pile 5.01 mm (a card named (0.3888, 0.0729) rests (0.2689, 0.0769), stack.Donnie.14); inside a pile (gap 0) 0; let-goes that come straight down lower than a lying thing's top 0; through a lying thing on the way 0; through a standing thing 0; from the let-go's answer at rest the worst 0.00 mm; from the named place the farthest 158.0 mm (a stack named (-0.3492, 0.0909) rests (-0.1920, 0.0750)); falls played ahead 0, rests asked 0; the table's step on the tick of the let-go (Node, this machine; Headset: UNKNOWN): the middle 0.612 ms, the worst 1.476 ms
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 9, the let-go's answer beside the nearest free place of a 5 mm grid (6210 places of the grid asked):
+a stack named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a stack named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a stack named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a stack named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a stack named (-0.2000, 0.1000): the answer (-0.1917, 0.0743) 27.0 mm off; the grid's nearest free place (-0.1900, 0.0750) 26.9 mm off
+a stack named (0.2500, -0.0200): the answer (0.2339, -0.0146) 17.0 mm off; the grid's nearest free place (0.2300, -0.0200) 20.0 mm off
+a stack named (0.0000, 0.1610): the answer (-0.0000, 0.0720) 89.0 mm off; the grid's nearest free place (0.0000, 0.0700) 91.0 mm off
+a stack named (-0.3000, -0.1000): the answer (-0.2780, -0.1000) 22.0 mm off; the grid's nearest free place (-0.2750, -0.1000) 25.0 mm off
+a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+a stack named (-0.3000, -0.3300): the answer (-0.3761, -0.2321) 124.0 mm off; the grid's nearest free place (-0.3750, -0.2250) 129.0 mm off
+a stack named (0.3000, -0.3300): the answer (0.3130, -0.3135) 21.0 mm off; the grid's nearest free place (0.3100, -0.3100) 22.4 mm off
+the answer farthest from its named place: a stack named (0.4400, 0.0000): the answer (0.2874, -0.1010) 183.0 mm off; the grid's nearest free place (0.2850, -0.1050) 187.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 9, the let-go's answer beside the nearest free place of a 5 mm grid (5429 places of the grid asked):
+a card named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+a card named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+a card named (0.1500, 0.0600): the answer (0.1500, 0.0600) 0.0 mm off; the grid's nearest free place (0.1500, 0.0600) 0.0 mm off
+a card named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+a card named (-0.2000, 0.1000): the answer (-0.2070, 0.0657) 35.0 mm off; the grid's nearest free place (-0.2000, 0.0650) 35.0 mm off
+a card named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+a card named (0.0000, 0.1610): the answer (-0.0139, 0.0589) 103.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+a card named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+a card named (-0.3000, -0.3300): the answer (-0.3428, -0.2385) 101.0 mm off; the grid's nearest free place (-0.3450, -0.2350) 105.1 mm off
+a card named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: a card named (0.4400, 0.0000): the answer (0.3204, -0.1137) 165.0 mm off; the grid's nearest free place (0.3200, -0.1150) 166.2 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places
+MEASURED seed 9, the let-go's answer beside the nearest free place of a 5 mm grid (5639 places of the grid asked):
+the keys named (0.0000, 0.0500): the answer (0.0000, 0.0500) 0.0 mm off; the grid's nearest free place (0.0000, 0.0500) 0.0 mm off
+the keys named (-0.1200, 0.0200): the answer (-0.1200, 0.0200) 0.0 mm off; the grid's nearest free place (-0.1200, 0.0200) 0.0 mm off
+the keys named (0.1500, 0.0600): the answer (0.1481, 0.0605) 2.0 mm off; the grid's nearest free place (0.1500, 0.0550) 5.0 mm off
+the keys named (0.0500, -0.0800): the answer (0.0500, -0.0800) 0.0 mm off; the grid's nearest free place (0.0500, -0.0800) 0.0 mm off
+the keys named (-0.2000, 0.1000): the answer (-0.2220, 0.0796) 30.0 mm off; the grid's nearest free place (-0.2100, 0.0700) 31.6 mm off
+the keys named (0.2500, -0.0200): the answer (0.2500, -0.0200) 0.0 mm off; the grid's nearest free place (0.2500, -0.0200) 0.0 mm off
+the keys named (0.0000, 0.1610): the answer (-0.0105, 0.0575) 104.0 mm off; the grid's nearest free place (0.0000, 0.0550) 106.0 mm off
+the keys named (-0.3000, -0.1000): the answer (-0.3000, -0.1000) 0.0 mm off; the grid's nearest free place (-0.3000, -0.1000) 0.0 mm off
+the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+the keys named (-0.3000, -0.3300): the answer (-0.3499, -0.2376) 105.0 mm off; the grid's nearest free place (-0.3500, -0.2350) 107.4 mm off
+the keys named (0.3000, -0.3300): the answer (0.3000, -0.3300) 0.0 mm off; the grid's nearest free place (0.3000, -0.3300) 0.0 mm off
+the answer farthest from its named place: the keys named (0.4400, 0.0000): the answer (0.3111, -0.1139) 172.0 mm off; the grid's nearest free place (0.3100, -0.1150) 173.6 mm off
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 1987: a card named on the pot's money rests flat on the felt and clear of the pot; 0 of the tested places 12 mm high (B1972, 3)
+MEASURED seed 1987, a card named on the pot's money after an ante of one stack a seat: 7 let-goes; at rest the least gap to the pot's money 5.07 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531), stack.You.0); the highest underside over the felt 0.00 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531)); over 1 mm high 0; the least gap to a man's pile 150.16 mm; from the named place the farthest 102.0 mm; from the let-go's answer the worst 0.00 mm
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 2: a card named on the pot's money rests flat on the felt and clear of the pot; 0 of the tested places 12 mm high (B1972, 3)
+MEASURED seed 2, a card named on the pot's money after an ante of one stack a seat: 7 let-goes; at rest the least gap to the pot's money 5.07 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531), stack.You.0); the highest underside over the felt 0.00 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531)); over 1 mm high 0; the least gap to a man's pile 150.16 mm; from the named place the farthest 102.0 mm; from the let-go's answer the worst 0.00 mm
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 5: a card named on the pot's money rests flat on the felt and clear of the pot; 0 of the tested places 12 mm high (B1972, 3)
+MEASURED seed 5, a card named on the pot's money after an ante of one stack a seat: 7 let-goes; at rest the least gap to the pot's money 5.07 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531), stack.You.0); the highest underside over the felt 0.00 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531)); over 1 mm high 0; the least gap to a man's pile 150.16 mm; from the named place the farthest 102.0 mm; from the let-go's answer the worst 0.00 mm
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > seed 9: a card named on the pot's money rests flat on the felt and clear of the pot; 0 of the tested places 12 mm high (B1972, 3)
+MEASURED seed 9, a card named on the pot's money after an ante of one stack a seat: 7 let-goes; at rest the least gap to the pot's money 5.07 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531), stack.You.0); the highest underside over the felt 0.00 mm (named (0.0000, 0.0000) rests (0.0702, 0.0531)); over 1 mm high 0; the least gap to a man's pile 150.16 mm; from the named place the farthest 102.0 mm; from the let-go's answer the worst 0.00 mm
+
+stdout | tests/table.namedplace.test.ts > a thing let go with a named place is brought there (the lead's B1908, 2) > the count counts: the keys let go with no place named have their fall played ahead inside the tick
+MEASURED the keys let go at the stroke's speed with no place named: 1 falls played ahead, 0 rests asked; at rest (0.0000, -0.2596), 309.6 mm from the place that was not named
+
+ ✓ |unit| tests/table.namedplace.test.ts (30 tests) 36246ms
+     ✓ seed 1987: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead  810ms
+     ✓ seed 1987: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it  369ms
+     ✓ seed 1987, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2180ms
+     ✓ seed 1987, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2006ms
+     ✓ seed 1987, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  3769ms
+     ✓ seed 2: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead  375ms
+     ✓ seed 2: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it  344ms
+     ✓ seed 2, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2173ms
+     ✓ seed 2, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2009ms
+     ✓ seed 2, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  3553ms
+     ✓ seed 5: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead  346ms
+     ✓ seed 5: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it  338ms
+     ✓ seed 5, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2182ms
+     ✓ seed 5, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2023ms
+     ✓ seed 5, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  3574ms
+     ✓ seed 9: a stack, a card and the keys, the place named being the table's own answer: each rests within 10 mm of it, its way over the felt and through nothing, no fall played ahead  347ms
+     ✓ seed 9: the place named with no call (the made-up player's way): each rests within 10 mm of the table's answer for it  426ms
+     ✓ seed 9, a stack: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2066ms
+     ✓ seed 9, a card: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  2077ms
+     ✓ seed 9, the keys: the let-go's answer lies no more than 10 mm farther from the named place than the nearest free place of a 5 mm grid, at 11 places  3726ms
+ ✓ |unit| tests/table.dynamics.test.ts (9 tests) 37138ms
+     ✓ [film] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  4257ms
+     ✓ [film] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  2487ms
+     ✓ [film] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  2471ms
+     ✓ [film] two-run bit-exact determinism across a 5-hand sequence  6441ms
+     ✓ [rough] 5-hand lifecycle (ante -> deal -> draw -> bet/raise/fold -> showdown -> pot pull -> reset): cards, stacks, bills, and mesh stability  1712ms
+     ✓ [rough] whiskey glasses & liquid meshes (Sal, Donnie, Vince, You): seating, upright leveling, spill/empty/visibility, and disposal  477ms
+     ✓ [rough] GLB-backed whiskey glass & liquid renderOrder/baseLift and disposal  469ms
+     ✓ [rough] two-run bit-exact determinism across a 5-hand sequence  2438ms
+     ✓ real engine 5-hand night (`startNight`, seed 2): zero transform/seating/rail/mesh anomalies on film & rough  16385ms
+stdout | tests/table.cards.test.ts > money > a pushed stack drags over the felt and stops like paper
+MEASURED a pushed stack: dragged 130.6 mm with a hand that went 166.7 mm, slid on 5.6 mm in 8 ticks after the hand stopped, its outline never nearer than 47.0 mm to a card
+
+stdout | tests/table.cards.test.ts > Sal's fan lies flat while his hands are at other work > after a sip cut with the glass in his hand, for the steps he carries it home and the blend after; not after a sip cut before he took it
+MEASURED sip.1 grab 12, back 45: cut at step 28, the fan stays flat 25 steps (carried 16 + blend 9); cut at step 10: 9 steps
+
+ ✓ |unit| tests/table.cards.test.ts (16 tests) 21669ms
+     ✓ 1,000 scripted deals leave exactly 52 cards in the game  21125ms
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 1987: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 1987 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 2: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 2 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 5: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 5 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+stdout | tests/table.answertaken.test.ts > the let-go takes every place the call answers (the lead's B1849, 2) > seed 9: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)
+MEASURED seed 9 (Node; Headset: UNKNOWN):
+glass.You: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+whiskey_bottle: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+keys: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+ashtray: 61 asked, 0 with no answer, 59 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+lighter: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+dice.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+roll.You.0: 61 asked, 0 with no answer, 61 answered places, 0 refused (the farthest it lay from an answer 0.0 mm), 0 in a pile
+
+ ✓ |unit| tests/table.answertaken.test.ts (4 tests) 4106ms
+     ✓ seed 1987: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  1355ms
+     ✓ seed 2: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  923ms
+     ✓ seed 5: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  956ms
+     ✓ seed 9: each thing that is not flat, let go at each place the three-argument call answers over the felt, lies there and in no pile (0 refused, 0 in a pile)  871ms
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 13.9, stack.Vince.14 94.9, stack.Vince.12 37.2, stack.Vince.13 102.2, stack.Vince.10 100.4, stack.Vince.11 62.8, stack.Sal.14 118.2, stack.Sal.12 125.6, stack.Sal.13 128.0, stack.Sal.10 120.7, stack.Sal.11 138.7
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 10.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 50.4, stack.Vince.14 17.4, stack.Vince.12 30.5, stack.Vince.13 57.0, stack.Vince.10 93.1, stack.Vince.11 46.7, stack.Sal.14 95.0, stack.Sal.12 68.2, stack.Sal.13 75.6, stack.Sal.10 78.0, stack.Sal.11 70.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 50.4, stack.Vince.14 17.4, stack.Vince.12 30.5, stack.Vince.13 57.0, stack.Vince.10 93.1, stack.Vince.11 46.7, stack.Sal.14 95.0, stack.Sal.12 68.2, stack.Sal.13 75.6, stack.Sal.10 78.0, stack.Sal.11 70.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 0.0, stack.Vince.12 6.7, stack.Vince.13 13.0, stack.Vince.10 0.0, stack.Vince.11 33.0, stack.Sal.14 37.0, stack.Sal.12 40.6, stack.Sal.13 64.9, stack.Sal.10 47.3, stack.Sal.11 60.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 37.0, stack.Vince.14 46.6, stack.Vince.12 0.0, stack.Vince.13 33.0, stack.Vince.10 71.3, stack.Vince.11 59.4, stack.Sal.14 67.7, stack.Sal.12 64.9, stack.Sal.13 99.3, stack.Sal.10 70.9, stack.Sal.11 67.2
+
+ ❯ |unit| tests/table.potfree.test.ts (8 tests | 3 failed) 425ms
+     × with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took 263ms
+     ✓ no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack 18ms
+     ✓ the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place 19ms
+     ✓ with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks 67ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) 15ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies 13ms
+     × no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) 14ms
+     × no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 3 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+AssertionError: piece 4 (stack.Donnie.11) from potPlace(4): expected 0.03629091841339233 to be less than 1e-9
+ ❯ tests/table.potfree.test.ts:91:115
+     89|       if (at0 === n0 + k) own++;
+     90|       const place = potPlace(at0).at;
+     91|       expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${…
+       |                                                                                                                   ^
+     92|     });
+     93|     console.log(`[potfree] 15 pieces from the heap's place ${n0} on: $…
+ ❯ tests/table.potfree.test.ts:85:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/3]⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+AssertionError: the least gap from a piece's outline to his stack's, metres (stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 0.0, stack.Vince.12 6.7, stack.Vince.13 13.0, stack.Vince.10 0.0, stack.Vince.11 33.0, stack.Sal.14 37.0, stack.Sal.12 40.6, stack.Sal.13 64.9, stack.Sal.10 47.3, stack.Sal.11 60.9): expected 0 to be greater than or equal to 0.002999999
+ ❯ tests/table.potfree.test.ts:180:106
+    178|       const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(…
+    179|       console.log(`[potfree] ${taken ? "taken where it lies" : "his ow…
+    180|       expect(Math.min(...gaps), `the least gap from a piece's outline …
+       |                                                                                                          ^
+    181|       // each piece was sent to a place of the heap, and no two to one…
+    182|       const places = Array.from({ length: 140 }, (_, i) => potPlace(i)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/3]⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+AssertionError: the least gap from a piece's outline to his stack's, metres (stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 37.0, stack.Vince.14 46.6, stack.Vince.12 0.0, stack.Vince.13 33.0, stack.Vince.10 71.3, stack.Vince.11 59.4, stack.Sal.14 67.7, stack.Sal.12 64.9, stack.Sal.13 99.3, stack.Sal.10 70.9, stack.Sal.11 67.2): expected 0 to be greater than or equal to 0.002999999
+ ❯ tests/table.potfree.test.ts:180:106
+    178|       const said = sent.map((t, k) => `${t.id} ${mm(gaps[k]!)}`).join(…
+    179|       console.log(`[potfree] ${taken ? "taken where it lies" : "his ow…
+    180|       expect(Math.min(...gaps), `the least gap from a piece's outline …
+       |                                                                                                          ^
+    181|       // each piece was sent to a place of the heap, and no two to one…
+    182|       const places = Array.from({ length: 140 }, (_, i) => potPlace(i)…
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[3/3]⎯
+
+
+ Test Files  1 failed | 6 passed (7)
+      Tests  3 failed | 78 passed (81)
+   Start at  17:55:39
+   Duration  305.54s (transform 2.34s, setup 0ms, import 3.95s, tests 300.39s, environment 1ms)
+
+exit 1 seconds 307.529; / free 1884 MB; END 11:00:46 AM; available 7351 MB
+LOWS in 303 reads a second apart: memory available 6643 MB, / free 1869 MB, vitest processes at once the most 5

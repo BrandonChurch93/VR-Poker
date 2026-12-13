@@ -8083,3 +8083,20 @@ Nothing named, offered or laid. No bar MET.
 ## 45.203 (10:58:04 AM MT, Dec 13) B7741 4 by sum: kit/notes/b7741/PAGE.4.md (sum3.py.txt, sum3.out.txt)
 Lowest of the free, seed 1987, one fill: 34 stacks 90 mm (bound 125), 66 (145), 72 (165); 37 stacks 96, 72, 78 mm; today's rule 66 mm in each; the form 132, 150, 198 and 144, 168, 216. The deck's middle seen in 5 of 6 (hidden for 37 at 125). Check by cut area: 0 crossing pairs, 0 landers unheld, 12 rows. Lines: money.ts alone, 8 in, 5 out by my count; not typed. The run of 45.201 still goes as this is pushed.
 Nothing named, offered or laid. No bar MET.
+
+## 45.204 (11:01:33 AM MT, Dec 13) THE ONE START ENDED: exit 1, 307.529 s; A RED I DID NOT FORECAST: tests/table.potfree.test.ts l.180, two rows
+THE PRINT (kit/notes/b7741/t.bad9bef0.7files.out.txt, 455 lines, sha256 a003bc19b9a54e5e…): commit bad9bef0d00b440633fa4e9b9d23d6988ac245a7 changes 0; START 10:55:37 AM, END 11:00:46 AM; exit 1, 307.529 s of the 400; Test Files 1 failed, 6 passed (7); Tests 3 failed, 78 passed (81). LOWS in 303 reads: memory 6,643 MB, / 1,869 MB free; processes matching "vitest" at once the most 5 (ONE start, one worker; the wrapper, npx and node's own are among the 5; none a render). After: status 0 lines, processes 0, / 1,884 MB free.
+BY FILE: slideback 12 tests 2.508 s; twonights 2 tests 198.300 s; namedplace 30 tests 36.246 s (its seconds were UNKNOWN before); dynamics 9 tests 37.138 s; cards 16 tests 21.669 s; answertaken 4 tests 4.106 s; potfree 8 tests, 3 failed, 0.425 s.
+THE REDS, each with its line and number, no cause named beyond the print:
+- R1 tests/table.potfree.test.ts l.91 (row "with nothing of the player's in the ring each piece goes to potPlace(n) ..."): piece 4 (stack.Donnie.11) from potPlace(4): 0.03629091841339233, the bar under 1e-9.
+- R2 tests/table.potfree.test.ts l.180 (row "no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)"): the least gap 0, the bar 0.003 less 1e-9 at the least; the print's list has stack.Vince.14 0.0 and stack.Vince.10 0.0 mm.
+- R3 tests/table.potfree.test.ts l.180 (the same place, "... and is the pot's where it lies"): the least gap 0; the print's list has stack.Vince.12 0.0 mm.
+The two rows of l.180 at (0, 0.09) are not red. Lines after l.91 and l.180 in the three red rows (l.94; l.181 to l.185): NOT REACHED.
+EACH FORECAST (45.200, not re-worded):
+- F1 potfree l.91 RED: STOOD. Its detail from my sum (the first to differ is piece 2, seed 7) FELL: the print's first is piece 4.
+- F2 potfree every other line NOT RED: FELL at l.180, in 2 of its 4 rows. The line HOLDS A RULE (B1829 (1): no man's stack into the player's stack in the ring, 3 mm); it pins no found fault. 5 of potfree's 8 rows are not red.
+- F3 slideback NOT RED (l.449, l.118): STOOD. F4 cards: STOOD. F5 dynamics (l.525): STOOD.
+- F6 answertaken l.124, l.154 NOT RED, WEAK: STOOD. F7 twonights l.181 NOT RED, WEAK: STOOD. F8 namedplace l.110, l.376 NOT RED: STOOD.
+- F9 it loads: STOOD. F10 exit 1: STOOD (by two lines, not the one forecast).
+So 9 of 10 STOOD and F2 FELL. The form as typed on bad9bef0 breaks a rule the tree of record keeps (l.180 is not red on 07307998: STATED by the kept runs, not run again now). What in the 19 lines lets a piece lie at gap 0 to his stack: NOT READ; no cause named.
+A read on scratch calls no bar MET. No retry, no second start. Nothing named, offered or laid. No bar MET.
