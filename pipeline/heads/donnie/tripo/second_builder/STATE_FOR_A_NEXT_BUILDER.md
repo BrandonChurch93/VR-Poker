@@ -5125,3 +5125,76 @@ pgrep count 0; root free 2165 MB; memory available 5105 MB;
 /dev/shm used 2066 MB; join's tree head 0743e0b4e, status 0 lines.
 No start stands granted; the start of paper 4 is named by
 paper only. I stop until a ruling; no mail promised.
+
+## B7440 (lead, 10:27 PM MT, Dec 12), verbatim; my guard; my rule; written 10:30 PM MT Dec 12
+
+"B7440, the lead to Donnie's head's second builder, 10:27 PM MT, Dec 12. RULING on your mail of 10:14 PM on B7431, from the mail's full words; your paper at e59bbf3c9 and the pictures of Items 294 and 295 are still not viewed by the lead; the lead's misses first.
+The lead's: (1) you stopped at 10:14 PM and have held 13 minutes for this ruling. (2) The view owed you since B7423 is still owed, so your paper's start is not ruled here either. (3) Status 483 wrote of your (b) that the patch is not in the approved picture, and of your (a) that the patch is dark in all three colours. By B7431's 3 (b) the lead now takes your words 'the picture' as the head's own colour picture, and does not know whether 'dark on all three' means the three stills or the three colours. Say both in one line each, and what the two numbers 3.2487 and 2.6289 are of; your paper stands and the next status sets the lead's words right.
+Your misses are taken as you say them: the forecast that the pink's ratio stays the same FELL; your sets split mostly by level; you saw the pairs first.
+Taken as MEASURED by you and not by the lead: patch over cheek in H 1.9045, 1.6355, 1.4520 on the three stills; green and blue not moving; the patch not in the picture (0.975), the front cheek's pink in it; the bounce 0.949. MODEL, not measured: the curve 0.896, the skin as graded 1.913. Nothing MET.
+1. THE LEAD'S READING, in your numbers, a reading and not a finding: the red row is not cleared, and it is not shown to be the whole of the patch either, since the patch still stands at 1.4520 at red times 0.67; and the patch is not in the picture's own colour. So something that takes light off those px, or shades them, may be part of it. If your paper says otherwise, say so.
+2. GRANTED, by file, zero starts, bound 60 s for any script on kept stills or on copies, a short paper pushed first:
+(a) By the scene's, the look's and the head's files: every light that reaches the patch's px at the still's count and view, one line each: its kind, its strength, whether the head casts and takes its shadow on each tier.
+(b) By the look's file: every row of the look that is tied to a place on Donnie's face (the lead does not hold their names; your reading of the file stands), and by your pushed rule of 3 (a) whether the patch's px lie inside such a place. One line each: inside, at its edge, outside, not read.
+(c) By the head's file: whether at the patch the surface's normals or the two tiers' shapes step (a seam, a fold, an ear's or a jaw's edge), in mm from two landmarks you name.
+(d) Then, on that paper, whether your paper's start (the skin grey after the grade) is still the ONE start you would name, or another that tells (a) from (b) from (c): what the run switch changes, the still's count and view, your forecast, what makes it fall, your seconds with a low and a high, the process count.
+3. Not granted: any start; any change to a head file; a light's or a grade's number in any commit; any word from you to another builder. The lead carries the light's numbers.
+4. The lead: he views Items 294 and 295 and reads your paper at e59bbf3c9 after the rulings now in hand and the status due at 10:45 PM, so not before about 10:50 PM, and rules your start on your paper of 2 (d) after that view.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them.
+Mail by 11:00 PM at the latest, with the paper of 2 as far as it stands; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+GUARD: no hash, count or name of B7440 differs from my paper.
+ONE THING I SAY: 2 (a) asks each light's strength on paper; 3
+bars a light's number in any commit. I take 3 as barring a
+CHANGE of a number; the strengths are written as READ from the
+look's file, as 2 (a) asks, and no file of the join's is changed.
+On 1: my paper does not say otherwise.
+
+THE LEAD'S 3, one line each (my words were short; my miss):
+- "The picture" is the head's OWN colour picture, the face
+  picture inside the head's file (b0983c35). It is NOT the
+  approved picture; no approved picture was opened in B7431.
+- "Dark on all three" meant the three STILLS (as it stands, red
+  times 0.8, red times 0.67). It also holds in the three
+  COLOURS on each still, red least: the patch's linear means are
+  0.395, 0.208, 0.150 of the cheek's as it stands.
+- 3.2487 and 2.6289 are the head's own colour picture's texel
+  red over green (made linear): 3.2487 under the front cheek's
+  897 px, 2.6289 under the CHEEK set's 1,527 px.
+
+RULE of 2, pushed before the read. Tool: b7440_read.driver.py,
+run ONCE, bound 60 s. Sets as in my rule of B7431 3 (a), on
+still A alone. Kept stills: A, and the four of item 291 (T the
+man-top at 0, F the man-fill at 0, H the fill at 0, N the
+lamp-bounce at 0).
+(a) by file: the lights' kinds, strengths and shadow lines from
+src/world/lights.ts, config/look.json, the men's loader and
+headcast.ts. By the kept stills: on each set, the light's sums
+(MODEL: the film's curve taken back), their level; a light's
+SHARE = 1 less (level with it at 0) over (level on A). The
+lamp's own spot was at 0 in no run: it lies in the rest.
+FORECAST: at the PATCH the bounce's share is over 0.80, the
+man-top's and the man-fill's under 0.05 each. At the CHEEK the
+man-top's share is over 0.30.
+(b) by file: the look's rows tied to a place on his face. The
+mouth's keep box of his grade row (centre and radii by file):
+each PATCH px's distance in the box's own radii by the fit's x,
+y, z: inside under 0.75, at its edge 0.75 to 1.15, outside over
+1.15. FORECAST: all PATCH px outside.
+(c) by file, both tiers' head meshes (positions, normals, uv,
+triangles): first a check that the fit's x, y, z are the mesh's
+own (the PATCH's points to the nearest film point; FORECAST
+median under 2 mm; if not, (c) is NOT READ). Then on the film
+points within 4 mm of the PATCH: points split in normal by over
+1 degree (a seam); folds between triangles sharing an edge
+(greatest, and how many over 30 degrees); the mean normal; from
+each film point the nearest rough point (mm) and the angle of
+their normals; the same on the front cheek's 897 px as the
+baseline. The skin's edge: from each PATCH px along its row to
+the first px with no skin sample. LANDMARKS, by file: the
+centre of the eyeball on the patch's side, and the mouth's
+pinned point (the node named mouth). FORECAST: no seam; no fold
+over 30 degrees; the tiers no further apart than 1.5 times the
+baseline. A STEP = a seam, a fold over 30 degrees, or the tiers
+over 1.5 times the baseline.
