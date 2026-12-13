@@ -1,0 +1,11 @@
+--- /home/user/probes/zz_potcast.print4.test.ts	2026-12-13 11:59:53.660150606 +0000
++++ /home/user/probes/zz_potcast.print5.test.ts	2026-12-13 12:35:34.852150606 +0000
+@@ -241,7 +241,7 @@
+             if (!at) piece.undrawn += 1;
+             push.rows.push(`${tick}\t${t.id}\t${piece.nth}\t${mm(w)}\t${mm(at)}\t${step < 0 ? "-" : (step * 1000).toFixed(3)}\t${t.data.path ? "path" : "rest"}\t${stamped ? "stamped" : "nostamp"}\t${t.data.mvAlone === true ? "alone" : "-"}\t${String(t.data.mvCut)}\t${t.where}\t${t.heldBy === null ? "-" : String(t.heldBy)}\t${deg(yawOf(t.q))}\t${t.data.path ? deg(t.data.toYaw) : "-"}\t${t.data.path && Number.isFinite(pathEnd(t)) ? String(pathEnd(t)) : "-"}\t${listAt.has(t.id) ? String(listAt.get(t.id)) : "-"}\t${ahead.has(t.id) ? (ahead.get(t.id)! * 1000).toFixed(2) : "-"}`);
+             piece.wasD = at;
+-            if (piece.worldOff >= 0 && piece.drawnOff >= 0 && !t.data.path && step >= 0 && step < 1e-9) piece.still += 1;
++            if (piece.worldOff >= 0 && piece.drawnOff >= 0 && !t.data.path && step >= 0 && step < 1e-9 && at !== null && far(at, w) < 1e-3) piece.still += 1;
+             else piece.still = 0;
+             if (piece.still >= 8) piece.done = true;
+             else if (tick - push.seen > 3000) { piece.done = true; push.capped = true; }

@@ -1,0 +1,70 @@
+# B7655 (4): the read of the ONE start: the fifth print (seed 1987, 07307998), beside the kept print of cea4e0a2.
+# Run in /home/user/prints:
+#   python3 /tmp/b7655.py b7655.potcast.07307998.s1987.ticks.txt b7611.potcast.cea4e0a2.s1987.ticks.txt
+# E = the tick a piece is first drawn at its last drawn place, flat. T = the last tick at or before E on which the
+# piece is on a way and has a height laid ahead (as b7640b.py). Heights are equal within 0.015 mm.
+# FORECAST, as mailed at 5:27 AM and granted in B7655 (4), written before the start:
+#  G1. EXIT 0 in 340 to 470 s (bound 590 s).
+#  G2. 23 pots, 388 pieces; the world's place as in the kept print b7611 of cea4e0a2 on every row both hold.
+#  G3. 0 pieces whose world height changes after their way has ended.
+#  G4. The height laid ahead on T is the world's last height: 388 of 388.
+#  G5. 0 pieces end drawn off the world's place (by more than 1 mm).
+# OUTCOMES (on G4): P1 388 of 388. P2 385 to 387, each named with what lay under it. P3 fewer than 385.
+#  D exit not 0 or the bound: mail at once.
+import math, sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            cur=dict(name=c[0].split(' ',3)[3],rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        x=dict(d=d,w=w,path=c[6],ah=None,yaw=None)
+        if len(c)>=17: x['ah']=(float(c[16]) if c[16]!='-' else None); x['yaw']=c[12]
+        cur['rows'][c[1]][int(c[0])]=x
+    return pots
+def holds(g,yawdeg,x,z):
+    try: yaw=math.radians(float(yawdeg))
+    except (TypeError,ValueError): return None
+    dx=x-g[0]; dz=z-g[2]; c=math.cos(yaw); s=math.sin(yaw)
+    return abs(dx*c-dz*s)<=67.0 and abs(dx*s+dz*c)<=31.5
+N=load(sys.argv[1]); K={p['name']:p for p in load(sys.argv[2])}
+n=hasT=eqW=eqD=finw=both=dw=capped=0; off=[]; mv=[]; bad=[]; gap=defaultdict(int)
+for p in N:
+    pk=K.get(p['name'])
+    for a,r in p['rows'].items():
+        ts=sorted(r); fin=r[ts[-1]]['d']; lw=r[ts[-1]]['w']; n+=1
+        if pk and a in pk['rows']:
+            for t in ts:
+                if t in pk['rows'][a]:
+                    both+=1
+                    if pk['rows'][a][t]['w']!=r[t]['w']: dw+=1
+        if abs(fin[1]-lw[1])<0.015: finw+=1
+        if abs(fin[0]-lw[0])>1 or abs(fin[2]-lw[2])>1: off.append('%s of %s (rows %d)'%(a.replace('stack.',''),p['name'],len(ts)))
+        we=None
+        for t in ts:
+            if r[t]['path']!='path' and t-1 in r and r[t-1]['path']=='path': we=t
+        if we is not None:
+            ch=[t for t in ts if t>we and t-1 in r and abs(r[t]['w'][1]-r[t-1]['w'][1])>=0.005]
+            if ch: mv.append('%s of %s | way ended %d | tick %d: %.2f, last %.2f'%(a.replace('stack.',''),p['name'],we,ch[0],r[ch[0]-1]['w'][1],lw[1]))
+        E=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+        cand=[t for t in ts if t<=E and r[t]['path']=='path' and r[t]['ah'] is not None]
+        if not cand:
+            bad.append('  NO T | %s | %s | E %d | world last %.2f'%(p['name'],a,E,lw[1])); continue
+        T=cand[-1]; A=r[T]['ah']; hasT+=1; gap[min(E-T,50)]+=1
+        if abs(A-fin[1])<0.015: eqD+=1
+        if abs(A-lw[1])<0.015: eqW+=1
+        else:
+            bad.append('  %s | %s | E %d, T %d, way ends %s | laid ahead on T %.2f | world last %.2f | last drawn %.2f'%(p['name'],a,E,T,we,A,lw[1],fin[1]))
+            for b,rb in p['rows'].items():
+                if b==a: continue
+                tb=sorted(rb); wb=rb[tb[-1]]['w']
+                if wb[1]<lw[1]-0.015 and holds(wb,rb[tb[-1]]['yaw'],lw[0],lw[2]): bad.append('      under it at the end: %s at %.2f'%(b.replace('stack.',''),wb[1]))
+print('G2 | pots %d (kept %d) | pieces %d | rows both hold %d, another world place %d'%(len(N),len(K),n,both,dw))
+print('G3 | pieces whose world height changes after the way has ended: %d'%len(mv)); print('\n'.join('     '+m for m in mv) or '     none')
+print('G4 | pieces with a T %d of %d | the height laid ahead on T is the world\'s last height: %d of %d | is the last drawn height: %d of %d'%(hasT,n,eqW,n,eqD,n))
+print('G5 | pieces that end drawn off the world\'s place by more than 1 mm: %d | last drawn height = world\'s last height: %d of %d'%(len(off),finw,n)); print('\n'.join('     '+m for m in off) or '     none')
+print('THE PIECES THAT ARE NOT SO ON G4:'); print('\n'.join(bad) or '  none')

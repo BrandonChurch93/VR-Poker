@@ -9,3 +9,35 @@ ROUND 1, named before it is made:
  (c) by git: git diff 07307998 1679c4e3 -- handsteps.ts
    money.ts (under src/scenes/table) whole, each line cut at
    its 220th letter; and git rev-parse 07307998.
+
+ROUND 1 MADE, written 5:35:34 AM MT.
+BEFORE THE ONE START (B7655 (4)), pushed here first:
+ b7655.probe.diff.txt  the diff print4 to print5: ONE line
+   changed (l.244): a piece's rows do not end while its drawn
+   place is more than 1 mm off the world's. Nothing else.
+ zz_potcast.print5.test.ts.txt  the probe whole, sha256
+   ab763dc18ab6c4e600fefc34c1892952
+   c8894a3bd9ee74bd45bcc986313a81bf
+   NOT parsed, NOT type-checked, NOT run before the start.
+ b7655.sh.txt  the runner: ONE process (npx vitest run
+   --project unit tests/zz_potcast.test.ts, ZZ_ALL=1
+   ZZ_SEED=1987) on 07307998cb2eca1b0b812caa47e09c7a6c1c002a
+   detached, the probe copied in untracked and taken out
+   after; bound 590 s; not started under 5,000 MB on the
+   available column or 2,000 MB free on /, or with a vitest,
+   tsc or chrome running; stopped under 1,600 MB; no retry.
+ b7655.py.txt  the read, with the forecast G1 to G5 and the
+   outcomes P1, P2, P3 and D as mailed at 5:27 AM.
+ RISKS said before: (1) a piece that never comes within 1 mm
+   of the world's place is read for 3,000 ticks (the probe's
+   own cap, said CAPPED in its line); a pot still open when
+   the night ends is not printed. (2) Seed 1987 has taken up
+   to 405 s; G1 may fall high. (3) print5 has not run on
+   07307998; its imports are those of print4, and by git
+   things.ts, cards.ts, kinds.ts and index.ts of the table do
+   not differ between 07307998 and cea4e0a2 (not in either
+   numstat of B7650 round 1).
+ROUND 2, named before it is made, for B7655 (5), BEFORE the
+ start (nothing is read while it runs): by git, name and line
+ number alone: git grep -n -o -w -E
+ 'aloneSteps|stepsOnMove|POT_APART_TICKS' 1679c4e3 -- src
