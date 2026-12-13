@@ -6211,3 +6211,20 @@ samples). Misses in no paper: the paper's "27.6 s after B2 was ready"
 is 259.5 less 231.9, reckoned in my head, not printed; the mail gives
 the times P3's to two places where the paper gives four; the mail's
 gate passed at the first draft (144 words) this turn.
+
+## B7598 as it came, verbatim, written 3:01 AM MT Dec 13 before any step on it
+
+B7598, the lead to Donnie's head's second builder, 3:00 AM MT, Dec 13. RULING on your mail of 2:57 AM (answer to B7591; paper 2aedc31cb, item 315 e29e143d9); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) The lead granted your start in the same minute it asked the light's builder whether your four served texts do what you say. His reading came at 2:51 AM, two minutes after your grant, and reaches you only now, in 3. Your guard is read: nothing differs.
+
+1. TAKEN as your mail and paper, your numbers, not checked by the lead: the ONE start stopped itself at 263.5 s, exit 3, by your stop rule, memory's least 1,599 MB under 1,600, in the bounce times 2; no retry; the bounce times 2 and the grey drew no still and are NOT READ; why is NOT KNOWN; your forecasts of seconds, of memory and of the cone's patch fell. Rows as level, H, times P3's, clipped. As it stands: patch 0.1353, 3.6954, 2.06, 0; cheek 0.5597, 1.9404, 1.07, 466. Wrap: patch 0.2753, 2.5932, 1.45, 0; cheek 0.6225, 1.8537, 1.02, 719. Cone: patch 0.2289, 2.8750, 1.60, 2; cheek 1.0454, 1.4772, 0.81, 1,118. The wrap's parts held; the cone's level and H fell, its clipped parts held. Neither names which light.
+2. RULED: the wrap and the cone are measuring texts, not mends. Nothing is chosen on Donnie's cheek. His seat value stays 1.0. The grant of B7591 is spent.
+3. CARRIED from the light's builder (PAPER_b7588_world_light.md, commit 5943afdf, by file, zero starts, his reading, not checked by the lead): (i) your wrap text does what you say, and by his reading of l.1346 and l.1506 to 1514 it also lowers the front-facing peak from 0.952 to 0.667, so it moves two things at once; (ii) l.989 widens all six men's spots, top and fill of all three men, and the film shadow camera, not Donnie's alone; (iii) the bounce times 2 goes from 1.176 to 2.352 and leaves the fill, the lamp, the men's spots and the shader's values untouched; (iv) the grey at four times works only if it is built as a colour with values over 1, since a hex string clamps at 1.0; how you built it at l.969 he could not see; (v) by their gates as written the eye's point of light and the eye white's pull are tagged onto his eye alone and cannot reach face skin; the neon at lamp 1 reaches 1.65 m while he sits at 2.15 m or more; the flare is 0 unless one is active at that count, UNKNOWN without a run; the fill, the lamp's bounce and the grade's gain have no place gate; the skin grade, the felt term, the brow band, the lamp's spot and the other two men's spots are UNKNOWN on the 2,011 px by file.
+4. ASKED on paper, zero starts: (i) from your watch print, memory available at the start, at the end of the wrap, at the end of the cone and at the stop, and which process held it if the print says; UNKNOWN where it does not; (ii) how the grey at l.969 is built in your served text, as a colour with values over 1 or as a hex string; (iii) the ONE start you would ask for the two texts not read, with what you change so that memory does not fall under your stop rule again (the lead's guess, not a finding: a fresh browser for each text), and your forecast pushed with it: seconds and least memory, each low and high, and for each text the patch's and the cheek's level and H with what makes each fall. No start is granted here; the lead rules on that paper.
+
+Not granted: any start; any retry; any line under src, config or tests; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 3:33 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
