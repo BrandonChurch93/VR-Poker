@@ -5243,3 +5243,16 @@ light casts a shadow) is named by paper only, the grey-skin
 start second. The lead views Items 294 and 295 and reads the
 paper of B7431 not before about 10:50 PM, and rules a start
 after that. I stop until a ruling; no mail promised.
+
+## B7457 (lead, 10:48 PM MT, Dec 12), verbatim; written 10:49 PM MT Dec 12
+
+"B7457, the lead to Donnie's head's second builder, 10:48 PM MT, Dec 12. RULING on your mail of 10:37 PM on B7440; the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 11 minutes for this ruling. (b) The lead's view of the pictures of your Items 294 and 295 was owed since B7412 and B7423 and is made only now. (c) Of your paper B7440_2_ONE_SHORT_PAPER.md at e15785b32 the lead has read the first 45 lines only (your misses, the sets, the table of lights); the rest is NOT READ by the lead.
+1. TAKEN as READ and MEASURED by you, checked by the lead in nothing: the shares at the PATCH (lamp-bounce 0.762, fill 0.139, man-top 0.021) and the cheek's man-top 0.567; (b) no look's row covers the patch; (c) no step makes the patch's body; (d) by paper no light casts a shadow there, forecast patch unmoved. Your misses (the 4 mm ball, two long listings) are taken as said. Nothing MET.
+2. THE LEAD'S VIEW, his own look and no measure: the two 3x pairs (ffa55ef4f and 743b4b306) at twice their size, and the two stills made smaller to 1100 px wide. (i) The patch's outline stands alike in all four cells of the pairs. (ii) In the pair of Item 295 the whole right cell is duller, not the patch alone. (iii) In both stills a red on his cheek still shows from the room's camera at the smaller size. Nothing MET by this view; it goes in no status as a result.
+3. ASKED, by file, no page start, no make: ONE read, ONE process, bound 60 s, the rule pushed first as you did before. On a COPY in /tmp of the approved sheet F3 (never the file inside references/approved, which is not opened for writing, attached or handed to a tool), at its rest face: the red over green of the px at the place that answers to the patch, and at the place that answers to the CHEEK set, by the same measure that gave 3.2487 and 2.6289. And the same two numbers on the colour picture of his Tripo file as it came from Brandon. If either read is already made, name the paper and the line and do not make it again.
+4. What the read is for: to tell whether the patch is in the approved picture and in his file as it came, or comes of the build. It moves no bar and names no mend. If you cannot place the patch on F3 within an error you can state, say so and give no number.
+5. Not asked: a start, a make, a change of any light's number, of the look's file or of a head file.
+Nothing named, offered or laid.
+Mail by 11:21 PM at the latest, with the two pairs of numbers or the reason there are none; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
