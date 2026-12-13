@@ -4682,3 +4682,28 @@ every move that is not a fold are as they were. What it gives up: for the ticks 
 longer follows the hand's height; it slides flat on the felt. What it does not mend: the cards still ride 275.6 mm or
 more from his nearer hand; that stays a found fault. Not read: the picture from the seat, the other 134 folds, and
 the two fold clips (variants 0 and 2) that neither read fold plays.
+
+### 45.70 (B7334 (2)): FORECAST before four starts, pushed first. The least sample of 45.69 (5b): variants 0 and 2
+FOUR STARTS, one after another, nothing beside one; the probe zz_listmen (sha256 9181fbc6...), rough, night.first, the
+list read, by /dev/shm/b7207/p3.sh as in 45.62 and 45.65:
+ 1. 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, seed 3, card.23, card.27, card.36, card.43, card.48, ticks 6,570 to 6,700
+ 2. 0743e0b4, seed 1, card.7, card.8, card.19, card.23, card.51, ticks 10,088 to 10,220
+ 3. f4ea57888530ae308c5bc308208d8468d27a2f03 (scratch: the floor on 0743e0b4), seed 3, as 1
+ 4. f4ea5788, seed 1, as 2
+The folds, BY FILE (Dec 11 dump): seed 3's first tick 6,578, variant 0; seed 1's first tick 10,094, variant 2; each of 5
+cards, each stamped "fold" on 0743e0b4, his action since first + 2, cut first + 50, as seed 8's.
+SECONDS: by the probe's pace (0.72 s and 3.076 ms a tick): seed 3 about 21 s, bound 26 s; seed 1 about 32 s, bound
+40 s. About 106 s in the four; 132 s by the bounds.
+FORECAST LINES:
+ G1 each start exit 0, 1 passed, inside its bound.
+ G2 AS IT STOOD (0743e0b4): A GUESS, not a reckoning: I hold no read by file of how low his left hold goes in the
+    clips of variants 0 and 2. By variant 1 alone (145 and 131 rows; least 700.7 mm): each of the two folds has rows
+    under the felt's top (740.0 mm): between 100 and 180 rows over its five cards, the deepest between 30 and 45 mm
+    under. If a fold has 0 rows under, the line falls and I say so: then that clip had no fault for the floor to mend.
+ G3 WITH THE FLOOR (f4ea5788): 0 rows under 740.0 on each fold; each card's least height on its way no lower than the
+    lower of where it lay and where it comes to rest (740.1 to 741.6 mm by the two folds read).
+ G4 the tick each card comes to rest is the same on the two trees, card by card; x and z of every row printed are
+    the same on the two trees (0.0 mm as printed).
+ G5 / free at or over 1,900 MB and memory available at or over 7,000 MB before each start.
+If a start is ended by its bound or is not exit 0, I stop and mail at once; no second try.
+Nothing here is named, offered or laid; no bar is called MET by a read on scratch.
