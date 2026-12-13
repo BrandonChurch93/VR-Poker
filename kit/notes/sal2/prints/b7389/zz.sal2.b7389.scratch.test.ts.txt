@@ -1,0 +1,78 @@
+// SCRATCH, sal2, B7389 (4): a unit read, no draw of a picture and no page; in no commit of a tree, no file of record.
+// ONE night in part (night.later seed 9, the list read, to tick 92,400 of 120,000); the bones read on EVERY count 92371 to 92400.
+// The walk is B7343's form (the puppet laid on every count within 424 counts before each of the night's three cuts).
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const CUTS = [18924, 19784, 92380] as const;
+const LEAD = 424, AFTER = 40;
+const FROM = 92371, TO = 92400;
+const OUT = process.env.B7389_OUT ?? "/dev/shm/b7389";
+const SIDE = process.env.B7389_SIDE ?? "side";
+const P = (s: string) => console.log(`K7389 ${SIDE} ${s}`);
+const DEG = 180 / Math.PI;
+const NAMES = ["head", "neck", "chest", "mount"] as const;
+type Row = { t: number; action: string; cut: boolean; laid: number; pitch: number; q: Record<string, number[]> };
+const got: Row[] = [];
+const f = (x: number, d = 2) => x.toFixed(d);
+
+beforeAll(async () => {
+  const read = await readTheList();
+  const s = await joinFromDisk("rough");
+  seatSal(s, config);
+  const night = startNight({ preset: "night.later", seed: 9, mode: "capture", autoplay: true } as never);
+  const w = night.engine.world as any;
+  const e = new THREE.Euler();
+  let body: any = null;
+  s.root.traverse((o: any) => { if (!body && o.isSkinnedMesh && /sal_body/.test(o.name)) body = o; });
+  const bone: Record<string, THREE.Object3D> = { mount: s.body.mount };
+  if (body) for (const b of body.skeleton.bones) if (["head", "neck", "chest"].includes(b.name)) bone[b.name] = b;
+  P(`the body's mesh "${body?.name}"; bones found: ${NAMES.map((n) => `${n} ${bone[n] ? `"${bone[n]!.name}" ${(bone[n] as any).isBone ? "bone" : bone[n]!.type}` : "NONE"}`).join(", ")}; the mount's parent "${s.body.mount.parent?.name}"`);
+  const t0 = Date.now();
+  while (w.tick < TO) {
+    night.engine.step(1);
+    const c = CUTS.find((x) => w.tick >= x - LEAD && w.tick <= x + AFTER);
+    if (c === undefined) continue;
+    s.drawAt(w as never, w.tick, {} as never);
+    if (w.tick < FROM) continue;
+    s.root.updateMatrixWorld(true);
+    const m = w.men.Sal;
+    const q: Record<string, number[]> = {};
+    for (const n of NAMES) if (bone[n]) q[n] = bone[n]!.getWorldQuaternion(new THREE.Quaternion()).toArray();
+    e.setFromQuaternion(s.body.mount.getWorldQuaternion(new THREE.Quaternion()), "YXZ");
+    got.push({ t: w.tick, action: m.action, cut: m.cut === true && m.cutOf?.action === "laugh", laid: laidSizeOf(s.root), pitch: e.x * DEG, q });
+  }
+  P(read.said);
+  P(`ONE night in part: night.later seed 9, capture, autoplay true, to tick ${w.tick} in ${Date.now() - t0} ms; whole nights walked 0; counts read ${got.length} (${got[0]?.t} to ${got[got.length - 1]?.t})`);
+  const ang = (a: number[], b: number[]) => 2 * Math.acos(Math.min(1, Math.abs(a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]! + a[3]! * b[3]!))) * DEG;
+  P("count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn in this ONE count, deg: head bone, neck bone, chest bone, body.mount");
+  const best: Record<string, [number, number]> = {};
+  for (let i = 1; i < got.length; i++) {
+    const a = got[i - 1]!, b = got[i]!;
+    const v = NAMES.map((n) => (a.q[n] && b.q[n] ? ang(a.q[n]!, b.q[n]!) : NaN));
+    NAMES.forEach((n, j) => { if (!(n in best) || v[j]! > best[n]![0]) best[n] = [v[j]!, b.t]; });
+    P(`${b.t}${b.t % K === 0 ? " S" : "  "} | ${b.action}${b.cut ? "*" : ""} | ${f(b.laid, 4)} | ${f(b.pitch)} | ${v.map((x) => f(x)).join(" ")}`);
+  }
+  for (const n of NAMES) P(`GREATEST turn in one count, ${n}: ${f(best[n]![0])} deg on ${best[n]![1]}`);
+  const at = (t: number) => got.find((x) => x.t === t)!;
+  for (const t of [92376, 92380, 92384, 92388, 92392, 92396, 92400]) {
+    const a = at(t - K), b = at(t);
+    if (a && b) P(`FOUR counts to ${t}: ${NAMES.map((n) => `${n} ${f(ang(a.q[n]!, b.q[n]!))}`).join(", ")}; pitch ${f(a.pitch)} to ${f(b.pitch)}`);
+  }
+  writeFileSync(`${OUT}/rows.${SIDE}.json`, JSON.stringify(got));
+}, 45_000);
+
+describe("B7389 scratch read (no bar, no pin: it reads and prints)", () => {
+  it("the read holds every count from 92371 to 92400", () => {
+    expect(got.length).toBe(TO - FROM + 1);
+    expect(got.find((x) => x.t === 92380)!.cut).toBe(true);
+  });
+});
