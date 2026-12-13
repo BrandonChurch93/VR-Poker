@@ -1,0 +1,17 @@
+B7715, THE READS OF THE TABLE'S SECOND BUILDER, each named here
+and pushed before it is made. NOT CAST by the first table.
+Headset: UNKNOWN. Nothing typed in any tree.
+GUARD: B7715 calls my mail "of 9:47 AM"; my clock read 9:46:17 AM
+before it and 9:46:47 AM after it. My paper stands.
+
+ROUND 1 NAMED at 9:50:33 AM MT, nothing of it made yet. No start.
+ a. my own script /tmp/b7705.py: its line count and l.1 to its
+    end (220 letters a line), to mend its book (B7715 3 (i)) and
+    to add the crossing of two outlines (3 (ii), (iii)).
+ b. the first 3 lines and the line count of my kept prints
+    b7697.potcast.07307998.s2.land.txt, .rise.txt, .ticks.txt and
+    the three of s1987 (400 letters a line).
+ c. my ninth print /home/user/probes/zz_potcast.print9.test.ts:
+    the numbers of the lines that hold LAND, ZZ_, footprintHolds,
+    turnOf, console.log or writeFileSync (number and 160
+    letters), for the tenth print (B7715 5).
