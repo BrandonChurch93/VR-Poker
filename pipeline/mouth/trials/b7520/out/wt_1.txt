@@ -1,0 +1,80 @@
+12:09:42 AM (UTC Dec 13 07:09:42); me: user uid 2000
+==== THE PROCESS
+pid ppid user lstart(box clock) etimes stat: 18990 18985 user     Mon Dec  7 02:46:01 2026  534221 SNl
+the box's clock zone: UTC +0000; the start in MT: Dec 7, 2:46:01 AM
+command line: node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock 
+working folder: /tmp/wt26; exe: /usr/local/bin/node
+the parents:
+     18990 18985 user      534221 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     18985 18698 user      534221 sh -c vite --port 4607 --strictPort --bypass-lock
+     18698     1 user      534221 npm exec vite --port 4607 --strictPort --bypass-lock
+         1     0 root      609508 /sbin/init
+its children: 
+other processes whose command line holds wt26: 
+listening on 4607 (ss -ltnp): LISTEN 0 511 127.0.0.1:4607 0.0.0.0:* users:(("node",pid=18990,fd=19));
+open sockets joined to 4607 now (ss -tn): 0
+==== THE FOLDER
+owner user, kind directory, made/changed 2026-12-08 09:22:25.536347812 +0000, modified 2026-12-08 09:22:25.536347812 +0000
+top of the folder (30 names): .git .gitignore .tools .vercelignore AGENTS.md ASSETS.md CREDITS.md FILMING.md README.md audio config index.html kit node_modules out package-lock.json package.json parts pipeline public references script scripts sound src tests tools tsconfig.json vercel.json vite.config.ts 
+.git is: regular file; gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wt26
+git folder: /home/user/workspace/VR-Poker/.git/worktrees/wt26; the repo it hangs from: /home/user/workspace/VR-Poker/.git; top: /tmp/wt26
+branch: HEAD; tip: b09bcdfe52a3adfe6f39c46996284419596c6aed
+tip's own line: b09bcdfe5 Dec 06 23:59 UTC Brandon Church | faces: Sal quarter floor at cards + row (B1883 (3)-(4), merge 31)
+status lines: 8442 (1 s; no optional locks); the first 12:
+     D  "audio/music/source/Apero Hour.mp3"
+     D  "audio/music/source/In Your Arms.mp3"
+     D  "audio/music/source/Last Kiss Goodnight.mp3"
+     D  "audio/music/source/Niles Blues.mp3"
+     D  "audio/music/source/Two Finger Johnny.mp3"
+     D  audio/sfx/cuts/ball.floor.piece1.wav
+     D  audio/sfx/cuts/ball.floor.piece2.wav
+     D  audio/sfx/cuts/ball.floor.piece3.wav
+     D  audio/sfx/cuts/ball.floor.piece4.wav
+     D  audio/sfx/cuts/ball.head.piece1.wav
+     D  audio/sfx/cuts/ball.head.piece2.wav
+     D  audio/sfx/cuts/ball.table.piece1.wav
+work trees of that repo holding wt26: /tmp/wt26                     b09bcdfe5 (detached HEAD);; work trees in all: 8
+the folder's index after these reads: modified 2026-12-07 13:18:50.144347812 +0000
+==== MY PAPERS AND TOOLS
+lines under pipeline/mouth holding 4607: 53; in files: 32
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6984/out/stage_d_ps.out:3:18990  472742  0.0 334844 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6984/out/stage_d_ps.out:7:18698  472743  0.0 21576 npm exec vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6907/out/stage_d_ps.out:3:18990  457793  0.0 339740 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6907/out/stage_d_ps.out:7:18698  457794  0.0 21576 npm exec vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6631/out/draw/probe.json:249:    1.24607184,
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6631/out/draw/print.json:883:     1.24607184,
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6889/out/stage_d_ps.out:3:18990  455943  0.0 339740 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6889/out/stage_d_ps.out:7:18698  455944  0.0 21576 npm exec vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6936/out/stage_d_ps.out:3:18990  464539  0.0 339740 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6936/out/stage_d_ps.out:7:18698  464539  0.0 21576 npm exec vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6468/du2.out:11:18698 /tmp/wt26 | npm exec vite --port 4607 --strictPort --bypass-lock                
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6468/du2.out:12:18985 /tmp/wt26 | sh -c vite --port 4607 --strictPort --bypass-lock 
+lines under pipeline/mouth holding wt26: 147; in files: 90
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/saltake.sh:4:# with the line on night.later, loadTake, frame, setCamera, still; the row's own sound, nothing replaced), on the page over merge 31 (/tmp/wt26), views front
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/saltake.sh:11:    /tmp/mi/slot.sh bash -c "cd /tmp/wt26 && node pipeline/mouth/proof.mjs --man Sal --tiers $t --views front,seat --take $L --frames $F --head $D/sal-head.$t.glb --out $O/$l > $O/log.$l.$t.$L.t
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6984/out/stage_d_ps.out:3:18990  472742  0.0 334844 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/b6907/out/stage_d_ps.out:3:18990  457793  0.0 339740 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/sbody.sh:3:# sbody.sh <tier> <fit dir> <blue body|-> <stills dir> <flag> <views> <faces...>: Sal over merge 30 (/tmp/wt26), a baked face, with or without a body painted blue
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/sbody.sh:4:cd /tmp/wt26; W=/home/user/workspace/VR-Poker; t=$1; D=$2; BODY=$3; O=$4; flag=$5; V=$6; shift 6; B=$D/probe; mkdir -p $O $B
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/vring2.sh:3:# vring2.sh <name> <wallsIn json for rough>: Vince rough, fit H on a291090d plus wallsIn; green probe at frontNear, widest speech, over merge 31 (/tmp/wt26)
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/vring2.sh:11:cd /tmp/wt26; node pipeline/mouth/proof.mjs --man Vince --tiers rough --views frontNear --serve $D/probe.aaWidest.glb --as aaWidestprobe --out $O > $O/log.txt 2>&1 || echo FAILED
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/snop.sh:4:cd /tmp/wt26; W=/home/user/workspace/VR-Poker; t=$1; D=$2; O=$3; flag=$4; shift 4; B=$D/probe; mkdir -p $O $B
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/spaint.sh:3:# spaint.sh <tier> <fit dir> <stills dir> <flag> <faces...>: Sal over merge 30 (/tmp/wt26): the piece painted magenta, plain, and with the green probe
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/spaint.sh:4:cd /tmp/wt26; W=/home/user/workspace/VR-Poker; t=$1; D=$2; O=$3; flag=$4; shift 4; B=$D/probe; mkdir -p $O $B
+     /home/user/workspace/VR-Poker/pipeline/mouth/trials/scratch/sprobe.sh:3:# sprobe.sh <tier> <fit dir> <stills dir> <flag> <faces...>: Sal over merge 30 (/tmp/wt26): the green probe from the seat (26.3 degrees) and the front (13.3 degrees)
+text files under /dev/shm/mi holding 4607 or wt26 (txt, out, json, sh, mjs, py, md): 39
+     /dev/shm/mi/b7511/stage_draw.out
+     /dev/shm/mi/b7296/stage_tip.out
+     /dev/shm/mi/b7251/stage_ps.out
+     /dev/shm/mi/b7118/draw/print.json
+     /dev/shm/mi/b7101/draw/print.json
+     /dev/shm/mi/b7058/draw/print.json
+     /dev/shm/mi/b7019/stage_d_ps.out
+     /dev/shm/mi/b6984/stage_d_ps.out
+     /dev/shm/mi/b7002/revlist_reflog.txt
+     /dev/shm/mi/b7002/reached.txt
+     /dev/shm/mi/b7002/revlist_all.txt
+     /dev/shm/mi/b7002/pack_objects.txt
+lines in this branch's log (all its commits' messages) holding 4607 or wt26: 0
+other folders /tmp/wt*: 6: /tmp/wt231 /tmp/wt26 /tmp/wt31v /tmp/wtfit /tmp/wtg30 /tmp/wtsr1 
+seconds 10
