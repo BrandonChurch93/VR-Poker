@@ -6797,3 +6797,30 @@ beside the served lines of Donnie's row, and a new pattern counted.
 ## B7638 3 and 4: the read and the one start as they went, 5:02 AM MT Dec 13 (B7638; item 323)
 
 Papers B7638_3_ONE_SHORT_PAPER.md (f7f76bce3) and B7638_6_ONE_SHORT_PAPER.md (88d4abb92). The read and the one start are both SPENT; no start and no read stands granted now. F0: PATCH 0.1270, CHEEK 466. F10: PATCH 0.2050 (120 clipped), CHEEK 509.
+
+## End of turn, 5:02 AM MT Dec 13 (B7638 answered; its read and its start are spent)
+
+By pgrep 0 run. Root free 2108 MB; memory available 5059 MB; /dev/shm
+used 2123 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers f7f76bce3 (step one) and 88d4abb92 (step two); item 323 at
+ea7b4684b; mail's words at d8cbe5763 (141 by wc -w), sent high
+priority, delivered.
+NO start and NO read stands granted now. B7638 3's one read of the
+served text is MADE (kept whole, not committed, at
+/dev/shm/s1/b7638/served.lights.ts.txt). B7638 4's one start is SPENT:
+stills /dev/shm/s1/b7638/F0.F0.film.night.later.s3.t190.png (e2e7c8b0)
+and F10.F10.film.night.later.s3.t190.png (f9e9f36d), scratch only.
+Misses in the papers and not in the mail: the page's print back kept
+two felt lines, not Vince's (why NOT KNOWN); the tool's test stands
+after the page begins to load, so a miss still opens one browser; the
+watch's least memory 2,226 MB; the two headings over 76 columns; the
+whole start's 227 s (the mail gives each launch's seconds); F0 and F10
+at 0.36 and 0.58 of P3's own patch level.
+Misses in no paper until this line: the step that committed the
+mail's words printed "stopped background processes this command left
+running" (the push's helper, by my reading; the push is checked
+below); the mail does not name B7638 5's carried line (step one's
+paper does).
+For a next builder: a pattern for a served text is written from the
+KEPT served text, never from the file; the new pattern is in
+b7638_env.sh. Strength 0.14 and reach 0.05 stand; nothing is chosen.

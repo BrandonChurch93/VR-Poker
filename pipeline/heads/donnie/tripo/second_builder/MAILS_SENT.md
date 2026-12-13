@@ -2090,3 +2090,5 @@ F0, still e2e7c8b0: patch 0.1270, H 3.7150, 2.07 times, 0 clipped; cheek 466. O1
 F10, still f9e9f36d: patch 0.2050, 2.8960, 1.62 times; cheek 509. O4 FELL, O5 STOOD (the gate leaks at ten times), O6 STOOD.
 You read "drawn" rightly. FOUND, NOT MENDED.
 No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 5:02 AM MT Dec 13, high priority, delivered; the words above, 141 by wc -w.
