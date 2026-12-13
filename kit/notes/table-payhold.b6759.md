@@ -7142,3 +7142,55 @@ Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
 - (ii) by file on c3d3f898 and d8ea58d1: src/scenes/table/money.ts l.130 to l.170 and l.216 to l.252; things.ts l.1163 to l.1195;
   handsteps.ts l.355 to l.365; git log and git show of the commits that typed money.ts l.235 to l.241 on my scratch trees
   (which commit, its message); my own paper kit/notes/table-payhold.b6759.md, the parts that speak of B7500 (5) and of the trial.
+
+## 45.119 B7616 (7): the two answers on paper, zero starts (reads named first at 7940c33f)
+
+Written at 3:57:57 AM MT (clock read by the command that wrote this line). / free 1898 MB, memory available 7363 MB (MEASURED).
+Processes 0. Nothing typed under src, config or tests. Nothing named, offered or laid. No bar MET.
+
+### (i) first, late and the step he came in at on the push of tick 28,647 (prints of d8ea58d1, seed 3, Vince)
+Both kept prints (kit/notes/b7597/c.d8ea58d1.s3.Vince.txt, kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt) give the same hand lines.
+- first: 3. Print: "ZZR lateOf vince.action.push-a-bet.2 ... | late 0 wayM 182.1 first 3 tail 2". By file it is the clip's own
+  step of the first touch (reach.ts l.1122 to l.1124: track.pairs[0][0]); the way in has first + 1 = 4 steps (l.687).
+- late: 0. The same print line. Second road, my sum by reach.ts l.700 with the table's 0.06 (handsteps.ts l.93) and startM 0.035
+  (reach.ts l.98): ceil((182.1 + 35) / 60) - 4 = 4 - 4 = 0. The touch: 28,648 + 3 x 4 = 28,660, as the print has it.
+- the step he came in at: 0. Print: "ZZW 28648 Vince ante.1 since 28648 cut | drawn vince.action.push-a-bet.2 step 0"; on 28,647
+  the drawn clip is vince.action.top-up-his-money.1 step 5. Step 0 is drawn on 28,648 to 28,651, step 1 on 28,652, step 2 on
+  28,656, step 3 on 28,660.
+- the hand's way by the print (hand_R, mm): 28,647 -721.8 883.3 -43.1; 28,648 -672.9 876.8 -20.7 (step 54.2); 28,649
+  -659.6 875.3 -2.7 (step 22.4); 28,652, 28,656, 28,660 step 72.7 each; touch -475.1 852.3 111.2.
+- set beside each other (my sums on the print's places): 28,647 to the touch, straight: 292.6; in 4: 73.16 (his 73.2).
+  What was drawn: step 0 took 74.6 straight (28,647 to 28,649; two ticks, 54.2 and 22.4), steps 1 to 3 took 72.68 each
+  (28,649 to the touch, straight: 218.0, in 3; the print's 72.7). 74.6 + 218.0 = 292.6. So his 73.2 is the mean of the four
+  steps as drawn (74.6, 72.7, 72.7, 72.7); the 72.7 is an equal third of what was left after step 0. Both come from the same
+  292.6 mm in 4 steps with late 0. By tick the largest is 72.7 (three times); 54.2 and 22.4 are under 60.
+- why step 0 is drawn in two ticks: on 28,648 the stack's stamp still reads "since 28624 ... by top up", on 28,649 "since 28648
+  ... by ante" (the print's ZZW stack lines). That the 22.4 is the reach taking the stack on 28,649 (reach.ts l.724): my reading
+  of 45.113, NOT A READ of this print beyond the two stamps.
+- UNKNOWN: what late he would have been given had the way been counted from 28,647's wrist; my sum by l.700 is 2 (6 steps,
+  48.8 mm a step if equal). Not run, not his word.
+
+### (ii) money.ts l.233 to l.241 on c3d3f898 and d8ea58d1: which the trial's own paper meant
+MY SLIP: 45.117 wrote "Which was meant: UNKNOWN". My own paper 45.101 had it already. It is known.
+- THE WORDS (l.233 to l.236, "stays his hand's (where man, so the stamp marks it mvFromHand as before)") are the trial of
+  B7500 (5): paper 45.91, scratch c1b279ea ("laid on pile 0 by layAt before toPot ... and where is set back to man"), carried
+  into 9bb19190 with a tenth line after the laying: `for (const t of notOut) { t.where = "man"; t.data.path = true; }`
+  (MEASURED: git diff 9bb19190 c3d3f898, money.ts, that line out at 9bb19190's l.241). On 9bb19190 words and lines agree.
+- L.240 WITH NOTHING AFTER IT is the trial of B7549 (7) (C2): paper 45.101, scratch c3d3f898, whose message is "the payment laid
+  on his first pile stays the table's (three lines of money.ts over 9bb19190)": the tenth line taken out, l.232 added, l.243
+  changed. 45.101 says: "The comment of the 10 lines still says stays his hand's ..., which the lines no longer do: left, not a
+  fourth line." So on c3d3f898 and d8ea58d1 the LINE is what that tree's paper meant; the words are 9bb19190's, left behind.
+- The one change each way, in words, nothing typed:
+  A. the lines to the words: put the tenth line back after l.241 (where "man", path true). It would move: the stamp marks
+     mvFromHand (handsteps.ts l.360), notOutYet true (onmove.ts l.157), hidden true wherever the part is "stands" or it waits
+     (l.162, l.184). MEASURED on 9bb19190 by the kept print of seed 1987, Donnie (kit/notes/b7545/n.9bb19190.c44.s1987.Donnie.txt
+     against kit/notes/b7549/c.c3d3f898.c44.s1987.Donnie.txt): "hidden true" on 80 lines (count 0 and 25 to 43, four stacks)
+     against 0; the places and every other line the same. On seed 3: NOT MEASURED (9bb19190 was not run there); with d8ea58d1's
+     line the part is "stands" on counts 0, 1 and 26 to 36, so by file it would be hidden on those and shown on 2 to 25:
+     my reasoning, NOT A READ. It is C1 again, which the lead has not chosen.
+  B. the words to the lines: l.235, l.236 re-worded to say it stays the table's (where "table", path false, no mvFromHand).
+     It would move no number and no drawn place: a comment alone. It is still a line under src.
+- Neither puts a hand at the stack on count 0. I choose none and type none.
+
+NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 9bb19190 on
+seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
