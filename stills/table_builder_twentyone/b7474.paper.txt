@@ -16,6 +16,10 @@ MY MISSES FIRST
      start (B6974 (5)); no further start is made.
  m2. The read counts the steps "of another size" and does not
      print their sizes: NOT READ.
+ m4. The first print of this paper (commit ab497755) said the
+     pairs "hf" stand on 8 of the 12 pots. The table says 7
+     (and 6 of the 11 by a hand). Corrected in this print at
+     11:26 PM MT; no other letter changed.
  m3. (Written in the forecast.) My B7464 paper read two pairs
      only; the new read finds more on every tree.
 
@@ -105,7 +109,7 @@ of the largest, "n" the ticks that largest pair is so drawn.
  and Donnie's at 48,545 (stack.Donnie.5 through stack.Donnie.8,
  tick 48,592); 1 tick each. The pieces of each pair are named
  in b7474.read.raw.txt. FOUND, NOT MENDED, no bar named.
- The pairs of order B's kind ("hf", 75 on 8 of the 12 pots; 73
+ The pairs of order B's kind ("hf", 75 on 7 of the 12 pots; 73
  on 6 of the 11 pulled in by a hand; the most ticks before: 6,
  on Sal's pot at 57,687, 42 pairs on 16 pieces).
 
