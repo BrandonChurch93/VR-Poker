@@ -1,0 +1,36 @@
+the weights at frame 46: rough (b7296's page) 22: {'eyeBlinkLeft': 0.1374, 'eyeLookOutLeft': 0.7031, 'eyeLookUpLeft': 0.1559, 'eyeSquintLeft': 0.5674, 'eyeBlinkRight': 0.1374, 'eyeLookInRight': 0.63, 'eyeLookUpRight': 0.1559, 'eyeSquintRight': 0.5674, 'jawOpen': 0.3554, 'mouthSmileLeft': 1, 'mouthSmileRight': 1, 'mouthStretchLeft': 0.45, 'mouthStretchRight': 0.45, 'mouthLowerDownLeft': 0.1974, 'mouthLowerDownRight': 0.1974, 'mouthUpperUpLeft': 0.1382, 'mouthUpperUpRight': 0.1382, 'browInnerUp': 0.9, 'cheekSquintLeft': 0.4977, 'cheekSquintRight': 0.4977, 'noseSneerLeft': 0.11, 'noseSneerRight': 0.11}
+   film (b7311's film page) 22; the same as rough's: True; where they differ: {}
+(G3) HELD | forecast: the film page read back the same 22 weights as the rough page | came: True; film's from b7311's film page
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; rows 28273, triangles 50600, shapes 68; weights with no shape of that name: []; the eyeball nodes [0.04781, -0.00133, 0.00427] and [-0.05284, -0.00272, 0.00131]: IOD 100.70 mm; their middle [-0.00252, -0.00202, 0.00279]
+   AT REST (every weight 0): the plane x -0.87 mm; the rim crosses it 2 times; the rim's gap 0.54 mm (0.0054 IOD); the lips' gap (upper lip's lowest less lower lip's highest within 12 mm) -11.79 mm (-0.1171 IOD)
+   AT THE LAUGH: the plane x -0.46 mm; the rim crosses it 2 times; cut points within 12 mm: upper 38, lower 22; teeth rows in the slab: upper 36, lower 30
+   heights under the eyes' middle, mm: upper lip's lower edge -98.83 (the rim's -97.45); upper teeth's lowest -107.81; lower teeth's highest -124.97; lower lip's upper edge -124.15 (the rim's -124.15); forward (z), mm: upper lip 57.98, upper teeth 51.91, lower teeth 39.18, lower lip 46.22
+   THE LIPS' GAP at the middle 25.33 mm (0.2515 IOD); the rim's gap 26.70 mm (0.2652 IOD); in 3D between the two edge points 27.92 mm
+   the upper teeth shown under the upper lip 8.99 mm (0.0892 IOD); from the upper teeth's edge down to the lower lip's edge 16.34 mm (0.1623 IOD); down to the lower teeth's highest 17.15 mm (0.1703 IOD); the lower teeth over the lower lip's edge -0.81 mm (-0.0081 IOD); the open under the teeth over the teeth shown 1.818
+   split of the height of the upper lip's edge, mm: rest -102.67; jawOpen -1.43; mouthLowerDown 0.00; mouthUpperUp 1.77; mouthSmile 2.43; mouthStretch -0.39; the others 1.47; sum -98.83
+   split of the height of the lower lip's edge, mm: rest -104.49; jawOpen -19.51; mouthLowerDown -3.15; mouthUpperUp 0.08; mouthSmile 2.50; mouthStretch 0.37; the others 0.05; sum -124.15
+   split of the height of the upper teeth's lowest, mm: rest -107.81; jawOpen 0.00; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00; sum -107.81
+   split of the height of the lower teeth's highest, mm: rest -105.87; jawOpen -19.10; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00; sum -124.97
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; rows 7439, triangles 12646, shapes 68; weights with no shape of that name: []; the eyeball nodes [0.04781, -0.00133, 0.00427] and [-0.05284, -0.00272, 0.00131]: IOD 100.70 mm; their middle [-0.00252, -0.00202, 0.00279]
+   AT REST (every weight 0): the plane x 0.07 mm; the rim crosses it 2 times; the rim's gap 0.66 mm (0.0065 IOD); the lips' gap (upper lip's lowest less lower lip's highest within 12 mm) -11.67 mm (-0.1159 IOD)
+   AT THE LAUGH: the plane x 0.68 mm; the rim crosses it 2 times; cut points within 12 mm: upper 18, lower 11; teeth rows in the slab: upper 16, lower 11
+   heights under the eyes' middle, mm: upper lip's lower edge -98.17 (the rim's -95.81); upper teeth's lowest -108.79; lower teeth's highest -125.69; lower lip's upper edge -124.13 (the rim's -124.18); forward (z), mm: upper lip 58.43, upper teeth 51.57, lower teeth 37.95, lower lip 46.49
+   THE LIPS' GAP at the middle 25.96 mm (0.2578 IOD); the rim's gap 28.37 mm (0.2817 IOD); in 3D between the two edge points 28.57 mm
+   the upper teeth shown under the upper lip 10.62 mm (0.1055 IOD); from the upper teeth's edge down to the lower lip's edge 15.34 mm (0.1523 IOD); down to the lower teeth's highest 16.91 mm (0.1679 IOD); the lower teeth over the lower lip's edge -1.57 mm (-0.0155 IOD); the open under the teeth over the teeth shown 1.444
+   split of the height of the upper lip's edge, mm: rest -100.52; jawOpen -1.42; mouthLowerDown 0.00; mouthUpperUp 1.80; mouthSmile 1.14; mouthStretch -0.59; the others 1.42; sum -98.17
+   split of the height of the lower lip's edge, mm: rest -105.08; jawOpen -18.13; mouthLowerDown -3.80; mouthUpperUp 0.08; mouthSmile 2.46; mouthStretch 0.33; the others 0.02; sum -124.13
+   split of the height of the upper teeth's lowest, mm: rest -108.79; jawOpen 0.00; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00; sum -108.79
+   split of the height of the lower teeth's highest, mm: rest -106.60; jawOpen -19.09; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00; sum -125.69
+==== FILM LESS ROUGH: the lips' gap -0.63 mm; in IOD -0.0063 (film 0.2515, rough 0.2578); the rim's gap -1.66 mm; at rest the lips' gap film -11.79 mm, rough -11.67 mm
+(G1) FELL | forecast: the lips' gap, film less rough: 2.8 mm (1.4 to 4.2); 0.028 IOD (0.014 to 0.042) | came: -0.63 mm; -0.0063 IOD
+   the difference split, mm (the upper edge's term less the lower edge's, film less rough): rest -2.74; jawOpen 1.37; mouthLowerDown -0.65; mouthUpperUp -0.03; mouthSmile 1.25; mouthStretch 0.16; the others 0.01; their sum -0.63
+   the upper lip's edge, film less rough, mm: height -0.66; by term: rest -2.15; jawOpen -0.01; mouthLowerDown 0.00; mouthUpperUp -0.03; mouthSmile 1.29; mouthStretch 0.20; the others 0.04
+   the lower lip's edge, film less rough, mm: height -0.03; by term: rest 0.59; jawOpen -1.38; mouthLowerDown 0.65; mouthUpperUp -0.00; mouthSmile 0.04; mouthStretch 0.04; the others 0.03
+   the upper teeth's lowest, film less rough, mm: height 0.97; by term: rest 0.97; jawOpen 0.00; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00
+   the lower teeth's highest, film less rough, mm: height 0.73; by term: rest 0.73; jawOpen -0.00; mouthLowerDown 0.00; mouthUpperUp 0.00; mouthSmile 0.00; mouthStretch 0.00; the others 0.00
+   the greatest term of the difference: rest (-2.74 mm of -0.63)
+(G2) FELL | forecast: the rest's term is over half of the difference; jawOpen's term under a quarter of it | came: rest 4.34 of it; jawOpen -2.17 of it
+(G4) HELD | forecast: IOD by the files: 100.7 mm on rough; film within 0.5 mm of it | came: rough 100.70 mm; film 100.70 mm
+(G5) FELL | forecast: the upper teeth's lowest and the lower teeth's highest stand within 0.5 mm of the same height on both tiers | came: upper 0.97 mm; lower 0.73 mm
+(G6) HELD | forecast: the open under the teeth over the teeth shown: film over rough | came: film 1.818; rough 1.444
+seconds 0.5
