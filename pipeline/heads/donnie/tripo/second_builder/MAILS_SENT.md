@@ -1572,3 +1572,5 @@ FORECAST: with rr3 removed by your word, least about 2,300 MB; three runs, 374 s
 Guard: none.
 Item 284 pushed. Root 2,203 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 6:21 PM MT Dec 12, high priority, delivered; the start of B7305 (3), alone, stopped again under the stop rule, no still; what holds the memory said by paper (item 284).

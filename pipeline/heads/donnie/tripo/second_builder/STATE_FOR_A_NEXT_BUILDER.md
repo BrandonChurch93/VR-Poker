@@ -4674,3 +4674,7 @@ Item 283: the three runs, counts and F1, F2, F3, F5 as item 281. The tool reads 
 ## B7305 (3), (4): the start STOPPED AGAIN, alone; what holds the memory, 6:20 PM MT Dec 12 (B7305; item 284)
 
 Item 284: start of 6:17 PM alone stopped at 29.5 s, memory available 1,592 MB; run A's least 1,592; B, C never loaded; no still, no count; no third try. Item 282's cause (my git reads) FELL. Memory: 7,957 MB, no swap; /dev/shm holds 2,840 MB (my scratch: rr3 835, x 747, f 549, t 330, g 121); the page loaded holds 1,676 MB; the still 1,067 MB more within 14 s (its named targets under 120 MB by file; the rest NOT READ). One run alone is NOT SHOWN to hold 1,600 MB. Room comes only from /dev/shm, by the lead's word (B7200 (2)(e)).
+
+## End of turn, 6:21 PM MT Dec 12 (B7305 answered; the start STOPPED AGAIN, alone; no third try; waiting for a ruling)
+
+pgrep count 0; root free 2202 MB; memory available 4337 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. Both starts of the three runs stopped in run A under the 1,600 MB stop rule (items 282, 284); NO start without a ruling that names it. /dev/shm (my old scratch, 2,840 MB) is what holds the room; nothing removed without the lead's word (B7200 (2)(e)). While a start runs: nothing read beside it. (4) of B7291 is closed for me (B7305 (2)).
