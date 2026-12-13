@@ -2315,3 +2315,18 @@ MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 10:20 AM MT Dec 13, high priority, delivered; the words above,
 149 by wc -w; no attachment.
+
+## Mail on B7729, words committed before sending, 10:34 AM MT Dec 13
+(149 words by wc -w)
+
+B7729 answered, 10:34 AM MT, Dec 13. MISSES FIRST: on his cheek the page as
+it stands is LESS red against the copy (1.066) than the reach alone
+(1.247), X2 (1.173 by sum) or X1 (1.113), film rest; no paper of mine said
+so. X2's rule is mine; rough upper sits AT 0.965; X2 dims his cheek (0.965
+of the copy's level). X2: reach 5.0, grade 1.728, 2.519, 2.316. ONE start,
+134 s, exit 0, least memory 2,139 MB, no retry; 2 reads handed X2, 0 not.
+Under X2 forehead rough 0.00%, 0.976, 0.949; film 0.00%, 0.969, 0.945;
+PASS. Mouth-tone 0.965, 1.014, 0.993, 1.045; PASS. F28 to F32, F34 STOOD;
+F33, F35 to F37 NOT JUDGED. Sheet: seven launches, 464 s, 2,174 MB, one
+read of the copy. Papers 5226914f3, 5dbdb530c; item f1cced3b1. Root 2060
+MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
