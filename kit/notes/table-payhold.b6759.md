@@ -7504,3 +7504,12 @@ MY SLIP, owned: read 1 of 45.128 was "does every name the probe opens stand ther
 What a read of 0743e0b4 would take (worded, NOT asked, NOT made): the same probe with l.36 and l.37 left out, as an untracked file under another sha256 (on 0743e0b4 there is no trial to set); ONE process; the forecast and the outcomes A to D of 45.129 unchanged. It needs a start, and none is granted.
 
 NOT MET list: no line added (the red is of my probe on that tree; no finding on the game). Nothing taken off.
+
+## 45.131 B7641 (4:58 AM): reads NAMED before they are made (4:58:29 AM MT)
+
+B7641 (5) grants ONE start: 0743e0b4, the probe with l.36 and l.37 left out, seed 3, Vince, 28,527 to 28,790. Before the forecast, by file and no launch:
+1. the whole probe, all its lines (/dev/shm/b7604/zz_holdread.test.ts), read line by line; the new probe made in /dev/shm/b7641 by leaving l.36 and l.37 out; its sha256; its diff against the old (2 lines);
+2. for EVERY name the probe reads or sets on a file of the tree, in its import lines and in its body: the file on 0743e0b4 (by git show 0743e0b4:path, and the files those names lead to) and the count of times the name stands there (grep -c, and grep -n for the line where it is made);
+3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
+Any count of 0: no start; mailed.
+After the start: the print itself (ZZW, ZZD, ZZH, ZZR lines) by grep and awk; against the kept prints of 0743e0b4 (the other probe, 28,600 to 28,700) and of 796aa9b7 by a second road.
