@@ -1,0 +1,48 @@
+the maps of b7390 (out/read9_1.txt): rows of rough's map 25, of film's 25; the mark of each px is its token's last letter ('.' no part of 1 to 5)
+      row: rough's map | film's own map  (columns 544 to 549)
+      543: G G G G G G | G G G G G G
+      544: G G G G G G | G G G G G G
+      545: G G G G G G | G G G G G G
+      546: G G G G G G | G G G G G G
+      547: G G G G G . | G G G G G G
+      548: . . . . . . | G G G G G G
+      549: . . . . . . | G G G G G G
+      550: . . . . . . | G G G G G G
+      551: . . . . . . | G G G ? ? =
+      552: . . . . . . | ? ? = = = =
+      553: . . . T T T | ? ? = ? ? T
+all 66 px: rough's map: '.' 34, 'G' 29, 'T' 3; film's own map: '=' 6, '?' 8, 'G' 51, 'T' 1
+the 34 px (rough's no part): on film's own map: '=' 6, '?' 6, 'G' 22; of no part on both maps: 0 of 34; film's own no-part px of the 66: 0; of them not among the 34: 0
+still 1 (film head on rough): sha256 5296ff6a1fe61bad
+still 2 (film head on rough, shadow): sha256 2d010fae4a4f3dc5
+kept rough head: sha256 9da0ca59754e210a
+kept rough head, shadow: sha256 88500a4f796997e1
+kept film: sha256 cf80c7d9a17622e5
+==== Lum by set of px
+the 34 (rough's no part): 34 px: still 1 (film head on rough) 44.6; still 2 (film head on rough, shadow) 26.5; kept rough head 49.2; kept rough head, shadow 29.6; kept film 25.8
+film's own no part of the 66: 0 px: still 1 (film head on rough) nan; still 2 (film head on rough, shadow) nan; kept rough head nan; kept rough head, shadow nan; kept film nan
+no part on both maps: 0 px: still 1 (film head on rough) nan; still 2 (film head on rough, shadow) nan; kept rough head nan; kept rough head, shadow nan; kept film nan
+the 34 that are a part on film's map: 34 px: still 1 (film head on rough) 44.6; still 2 (film head on rough, shadow) 26.5; kept rough head 49.2; kept rough head, shadow 29.6; kept film 25.8
+==== still 2 against the kept film still, px by px ('=' the same bytes, 'x' not; the letter is film's own map)
+      543: =G =G =G xG =G =G
+      544: =G =G =G =G xG =G
+      545: xG =G xG =G =G xG
+      546: =G =G =G =G =G =G
+      547: =G =G =G =G xG =G
+      548: =G =G =G =G =G =G
+      549: =G =G xG =G =G =G
+      550: =G =G =G =G =G =G
+      551: =G =G =G x? x? ==
+      552: =? =? x= x= x= ==
+      553: x? x? x= =? x? xT
+film's map '=': 6 px; same bytes as film 2; Lum still 2 28.2, film 28.1, rough head with shadow 36.4
+film's map '?': 8 px; same bytes as film 3; Lum still 2 39.1, film 36.1, rough head with shadow 39.8
+film's map 'G': 51 px; same bytes as film 44; Lum still 2 24.1, film 24.1, rough head with shadow 25.4
+film's map 'T': 1 px; same bytes as film 0; Lum still 2 33.8, film 32.9, rough head with shadow 33.6
+the 34: same bytes as film 25; as the rough head with the shadow 1
+==== the window columns 497 to 597, rows 498 to 598 (101 by 101 px): mean of |Lum a - Lum b| with b moved by (dx, dy), -3 to 3
+still 2 against the film still: least 1.58 at (dx 0, dy 0); next 5.25 at (-1, 0); at (0, 0) 1.58
+still 2 against the rough head with the shadow: least 7.49 at (dx 0, dy 0); next 9.23 at (-1, 0); at (0, 0) 7.49
+still 1 against the rough head as it stands: least 7.87 at (dx 0, dy 0); next 9.76 at (1, 0); at (0, 0) 7.87
+the rough head with the shadow against the film still: least 7.74 at (dx 0, dy 0); next 9.24 at (-1, 0); at (0, 0) 7.74
+seconds 0.5

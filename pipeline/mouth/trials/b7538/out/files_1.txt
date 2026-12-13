@@ -1,0 +1,429 @@
+12:41:07 AM root 1936 MB
+==== A. src/world/lights.ts on the pair: lines on shadows (1816 lines)
+665:    mat.needsUpdate = true;
+908:  lamp.castShadow = true;
+909:  lamp.shadow.mapSize.set(g.lamp.shadowMapPx, g.lamp.shadowMapPx);
+910:  lamp.shadow.bias = g.lamp.shadowBias;
+911:  lamp.shadow.normalBias = g.lamp.shadowNormalBias;
+913:  lamp.shadow.radius = g.lamp.shadowRadius;
+914:  lamp.shadow.camera.near = 0.05;
+915:  lamp.shadow.camera.far = g.lamp.reachM;
+918:  wide.castShadow = false;
+919:  const topShadowCfg = (
+934:    s.castShadow = false;
+935:    if (withShadow && topShadowCfg) {
+936:      s.shadow.mapSize.set(topShadowCfg.mapPx, topShadowCfg.mapPx);
+937:      s.shadow.bias = topShadowCfg.bias;
+938:      s.shadow.normalBias = topShadowCfg.normalBias;
+939:      s.shadow.radius = topShadowCfg.radius;
+940:      s.shadow.intensity = topShadowCfg.intensity;
+941:      s.shadow.camera.near = topShadowCfg.nearM;
+942:      s.shadow.camera.far = topShadowCfg.farM;
+1002:  const topMapSeat = new Map<THREE.Camera, SeatName>(SEAT_NAMES.map((seat) => [men[seat].top.shadow.camera, seat]));
+1009:      if (!o.castShadow || topMapHook.get(o) === o.onBeforeShadow) return;
+1052:    lamp.castShadow = live.lamp > 0;
+1053:    const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+1054:    if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+1055:      lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+1056:      if (lamp.shadow.map) {
+1057:        lamp.shadow.map.dispose();
+1058:        lamp.shadow.map = null;
+1068:    const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
+1074:      men[seat].top.castShadow = menCast;
+1077:    if (menCast) holdTopMaps();
+1302:          mat.needsUpdate = true;
+1517:          mat.needsUpdate = true;
+1590:          mat.needsUpdate = true;
+1687:          mat.needsUpdate = true;
+1725:          mat.needsUpdate = true;
+1760:          mat.needsUpdate = true;
+1809:          mat.needsUpdate = true;
+==== B. lights.ts 1040 to 1076
+1040:     const dz = now.bulb[2] - now.pivot[2];
+1041:     const pendulumLen = Math.hypot(dx, dy, dz);
+1042:     down.set(dx, dy, dz).normalize();
+1043:     // The bulb is a small ball, not a point: each sample of a frame lights from another spot of it, so the edge of
+1044:     // a shadow is soft once the samples are added. The spot is a function of where the sample sits in the shutter.
+1045:     const turn = frame.shutter * Math.PI * 2 * 5;
+1046:     const out = g.lamp.sourceRadiusM * Math.sqrt((frame.shutter * 7.31) % 1);
+1047:     side.set(1, 0, 0).addScaledVector(down, -down.x).normalize();
+1048:     other.crossVectors(down, side);
+1049:     lamp.position.set(now.bulb[0], now.bulb[1], now.bulb[2]).addScaledVector(side, Math.cos(turn) * out).addScaledVector(other, Math.sin(turn) * out);
+1050:     lamp.target.position.copy(lamp.position).add(down);
+1051:     lamp.intensity = live.lamp;
+1052:     lamp.castShadow = live.lamp > 0;
+1053:     const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+1054:     if (lamp.shadow.mapSize.width !== lampShadowPx || lamp.shadow.mapSize.height !== lampShadowPx) {
+1055:       lamp.shadow.mapSize.set(lampShadowPx, lampShadowPx);
+1056:       if (lamp.shadow.map) {
+1057:         lamp.shadow.map.dispose();
+1058:         lamp.shadow.map = null;
+1059:       }
+1060:     }
+1061:     wide.position.copy(lamp.position);
+1062:     wide.target.position.copy(lamp.target.position);
+1063:     wide.intensity = live.wide;
+1064:     const restX = now.pivot[0];
+1065:     const restY = now.pivot[1] - pendulumLen;
+1066:     const restZ = now.pivot[2];
+1067:     const menCfg = menRigConfig();
+1068:     const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
+1069:     for (const seat of SEAT_NAMES) {
+1070:       const [ux, uz] = SEAT_DIRECTIONS[seat];
+1071:       const swingGain = menSwingGain(now.bulb, now.pivot, seat, menCfg.swing);
+1072:       const seatScale = now.lamp * menCfg.seats[seat] * swingGain;
+1073:       placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, seatScale);
+1074:       men[seat].top.castShadow = menCast;
+1075:       placeMenSpot(men[seat].fill, menCfg.fill, restX, restY, restZ, ux, uz, seatScale);
+1076:     }
+==== C. config: lines on shadows
+config/look.json:15:      "liveShadowFocus": 0.95,
+config/look.json:17:      "liveNote": "The live spot's own cone, shadow focus, and live scale (M144 pt 2 table lock, moved into game code in Call 242 / M151 pt 2b): 38 deg, softness 0.22, shadowFocus 
+config/look.json:18:      "shadowMapPx": 2048,
+config/look.json:23:      "shadowBias": -0.0002,
+config/look.json:24:      "shadowRadius": 1.5,
+config/look.json:36:        "note": "Replaced by lightGroups.lamp.men (M144 pt 2 / Call 242 M151 pt 2); kept at strength 0 so the legacy 89 deg unshadowed spill stays OFF and is omitted from the produ
+config/look.json:53:          "shadow": {
+config/look.json:61:            "note": "B588 (1): dedicated 512 shadow map on men.<who>.top for film tier only (rough stays unshadowed at +0 draws); intensity 0.55 keeps brow/nose/fringe shade clear 
+config/look.json:80:        "note": "The men's light rig (Trial L6c carried forward in M151 pt 2, moved into game code in Call 242): two non-shadow SpotLights per seat (steep overhead crown `top` + ba
+config/look.json:94:      "shadowNormalBias": 0.012,
+config/look.json:95:      "shadowFocus": 0.7,
+config/look.json:119:    "note": "Each group has one number, `baked`, that sets both how strong its baked light is on the room and how strong its live light is on what moves (live = baked times candel
+config/look.json:205:      "note": "How the lamp's group of the room's light map is baked and mixed (pipeline/blender/room/bake_light.py, mix_light.py; its README, The lamp's group in parts). The grou
+config/showcase.json:1349:        "note": "Each owner's share of the rough frame's drawCalls and triangles (the lead's ruling B373 and its corrections, Dec 4, 2026). Both passes are counted: the main 
+config/showcase.json:1362:          "note": "36 draws and 75,000 triangles for the three. Inside a man's 12: the head group 4, the body 2 and 1 in the shadow pass, the held cards 1 and 1 in the shadow
+config/showcase.json:1370:            "shadowDraws": 1,
+config/showcase.json:1375:            "shadowDraws": 1
+config/showcase.json:1379:            "shadowDraws": 0
+==== D. src: the renderer's shadow words
+src/capture/api.ts:179:  renderer.shadowMap.enabled = true;
+src/capture/api.ts:180:  renderer.shadowMap.type = THREE.PCFShadowMap;
+src/scenes/donnie/built/bench.page.ts:24:renderer.shadowMap.enabled = true;
+src/scenes/donnie/built/bench.page.ts:25:renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+src/scenes/sal/built/bench.page.ts:29:renderer.shadowMap.enabled = true;
+src/scenes/sal/built/bench.page.ts:30:renderer.shadowMap.type = THREE.PCFShadowMap;
+==== E. src: lines that set castShadow: 106
+src/faces/headcast.ts:40:// `mesh.castShadow = mesh.userData.castShadow !== false`; this sets `userData.castShadow = false` (and
+src/faces/headcast.ts:41:// `castShadow = false`) on the shapes named below, in the head's own loaded scene, before it is hung on the body.
+src/faces/headcast.ts:71:    mesh.castShadow = false;
+src/faces/headcast.ts:72:    mesh.userData.castShadow = false;
+src/hands/clay-pose.ts:208:      mesh.castShadow = smallShadows || !SMALL_PARTS.test(mesh.name);
+src/hands/draw.ts:52:    m.castShadow = true;
+src/hands/draw.ts:61:    m.castShadow = true;
+src/hands/draw.ts:72:  palm.castShadow = true;
+src/hands/draw.ts:91:    watch.castShadow = true;
+src/scenes/donnie/built/load.ts:64:    mesh.castShadow = mesh.userData.castShadow !== false;
+src/scenes/donnie/built/props.ts:176:  cards.castShadow = true;
+src/scenes/donnie/built/props.ts:230:  base.castShadow = true;
+src/scenes/donnie/built/props.ts:236:  wall.castShadow = true;
+src/scenes/donnie/built/props.ts:363:  mesh.castShadow = false;
+src/scenes/donnie/built/props.ts:364:  mesh.userData.castShadow = false;
+src/scenes/phase0/scene.ts:39:      mesh.castShadow = true;
+src/scenes/phase0/scene.ts:227:  chips.castShadow = true;
+src/scenes/phase0/scene.ts:247:  thrownChip.castShadow = true;
+src/scenes/phase0/scene.ts:298:      mesh.castShadow = true;
+src/scenes/phase0/scene.ts:356:  lamp.castShadow = true;
+src/scenes/phase0/scene.ts:366:  for (const o of lampRig.children) if ((o as THREE.Mesh).isMesh) o.castShadow = false;
+src/scenes/phase0/scene.ts:491:      else if (part === "shadows") lamp.castShadow = on;
+src/scenes/sal/built/load.ts:49:    mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? fileCasts && mesh.name !== "sal_body" : fileCasts;
+src/scenes/sal/puppet/draw.ts:41:    m.castShadow = lit;
+src/scenes/table/draw.ts:196:    out.castShadow = node.castShadow;
+src/scenes/table/draw.ts:537:  if (typeof userData?.castShadow === "boolean") return userData.castShadow;
+src/scenes/table/draw.ts:1026:        obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
+src/scenes/table/draw.ts:1087:            c.castShadow = !isTransparent;
+src/scenes/table/draw.ts:1091:              c.castShadow = true;
+src/scenes/table/draw.ts:1406:          m.mesh.castShadow = false;
+src/scenes/table/draw.ts:1413:          m.mesh.castShadow = cover !== undefined;
+src/scenes/table/draw.ts:1420:          m.mesh.castShadow = castsOnTier(name, stage.tier);
+src/scenes/table/draw.ts:1455:          mesh.castShadow = castsOnTier(t.kind, stage.tier);
+src/scenes/table/draw.ts:1586:    face.castShadow = false;
+src/scenes/table/draw.ts:1659:  carriedLiquid.castShadow = false;
+src/scenes/table/draw.ts:2128:        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
+src/scenes/table/farcast.ts:128:  mesh.castShadow = true;
+src/scenes/table/farcast.ts:186:        m.castShadow = was;
+src/scenes/table/farcast.ts:193:      m.castShadow = false;
+src/scenes/vince/built/load.ts:56:    mesh.castShadow = mesh.userData.castShadow !== false;
+==== F. src/faces/headcast.ts on the pair
+1: // On the rough tier a man's head and his two eyeballs draw nothing into the lamp's shadow picture (the lead's
+2: // rulings B1045 (2), B1067 (2) and B1078 (1), Dec 5, 2026; B1765 (1), B1969 and B2032 (1), Dec 6, 2026: they
+3: // stay out, and this file says what that saves and what it loses). Written by the table's packer, who counted
+4: // the frame.
+5: //
+6: // MEASURED on the rough tier of 81685149 (the join's scratch after batch (a): Brandon's heads with the faces'
+7: // merges 29 to 31), hand.whole from the seat (room.v1) at 1280 by 720, every tenth frame 0 to 3420, the five
+8: // shapes that would cast (Sal's head and his two eyeballs, Vince's head, Donnie's head) out of the pass
+9: // against in, both drawn in one page:
+10: //
+11: // What it saves: 1 draw and 12,366 triangles a frame in the lamp's pass at 342 of the 343 frames; 2 draws and
+12: // 25,012 triangles at frame 2220.
+13: //
+14: // What it loses: nothing that was seen. 343 of 343 frames are the same bytes both ways. A control on the same
+15: // tree with the same tool: Sal's cigar's two shapes out of the pass at frame 260 change 423 pixels (largest
+16: // step 26 of 255), so the pass is live and the switch works. Not read: the frames between the tens, another
+17: // take, another seat.
+18: //
+19: // It was not always so, and a head's pose can bring it back. On a06ad906 (the heads' merge 20; main's tip
+20: // aa7af350 reads the same) 316 of the 343 frames were read and 10 differed: Sal's own head's shadow on his
+21: // face, his hands and his body's front while he leans over the table. The pixels that differ of 921,600 and
+22: // the largest step of 255 on a channel: frame 930 106 and 6; 940 131 and 7; 950 398 and 12; 960 678 and 13;
+23: // 970 505 and 18; 1040 8 and 11; 1110 6 and 16; 1120 195 and 13; 2280 12 and 11; 3160 54 and 5. On 83d52402
+24: // (batch (a)) frame 970 read 504 and 19. What changed between those trees and 81685149 is not traced.
+25: // So the twelve frames 920 to 980, 1040, 1110, 1120, 2280 and 3160 are pinned at the same bytes by three rows
+26: // of tests/table.far.browser.test.ts (B1765 (2), B2032 (2), (3), B2095 (2)): if a head's pose brings the loss back, a row
+27: // goes red and the lead rules again. On ac150967 (next19, merged under this commit) the twelve read the same
+28: // bytes; its other 331 frames are not read.
+29: //
+30: // Before Brandon's heads, on the heads of the join 62613079, the same reading gave the same bytes on all 343
+31: // frames; that is why the heads went out (the lamp hangs over the table's middle and the men sit round it).
+32: // The readings and their tools: pipeline/look/bench/table_pack/B1067.md on agent/table-pack.
+33: //
+34: // What stays: the thing a head's file carries for the mouth (Sal's `cigar`, Vince's `toothpick`) and Donnie's
+35: // `mouth` keep what their file and their loader say. Sal's cigar must cast: see the control above (and on the
+36: // join 62613079, hand.whole frame 260, 406 pixels of 1280 by 720 changed with the cigar out too, largest step
+37: // 88 of 255).
+38: //
+39: // How: the mark the men's loaders already read. Each of src/scenes/<man>/built/load.ts sets
+40: // `mesh.castShadow = mesh.userData.castShadow !== false`; this sets `userData.castShadow = false` (and
+41: // `castShadow = false`) on the shapes named below, in the head's own loaded scene, before it is hung on the body.
+42: //
+43: // The film tier is not touched: there each man's own top light casts too (src/world/lights.ts) and the heads'
+44: // shadows are seen (MEASURED on film on the join 62613079, hand.before-draw 33 at 1280 by 720: 53,922 pixels
+45: // change with them out).
+46: //
+47: // Back in for a measure: ?headsCast=1 on the page, or VITE_HEADS_CAST=1 when the page is built.
+48: import type * as THREE from "three";
+49: 
+50: const asked = (query: string, env: string): string | null => {
+51:   if (typeof window === "undefined") return null;
+52:   return new URLSearchParams(window.location?.search ?? "").get(query) ?? (import.meta as unknown as { env?: Record<string, string | undefined> }).env?.[env] ?? null;
+53: };
+54: 
+55: /** True: the rough heads cast as their files say (for a measure). */
+56: export const HEADS_CAST = asked("headsCast", "VITE_HEADS_CAST") === "1";
+57: 
+58: /** The shapes of a head's file that leave the lamp's pass on rough: the head and the eyeballs (a file may cut an eyeball in parts: `eyeball_L_1`). */
+59: export const isHeadOrEye = (name: string): boolean => name === "head" || /^eyeball_[LR](_\d+)?$/.test(name);
+60: 
+61: /**
+62:  * Marks the head and the eyeballs of a head's loaded scene as casting nothing, for the rough tier; any other tier
+63:  * and `cast: true` change nothing. Gives the names it marked.
+64:  */
+65: export const roughHeadCastsNone = (headScene: THREE.Object3D, tier: string, cast: boolean = HEADS_CAST): string[] => {
+66:   const marked: string[] = [];
+67:   if (tier !== "rough" || cast) return marked;
+68:   headScene.traverse((o) => {
+69:     const mesh = o as THREE.Mesh;
+70:     if (!mesh.isMesh || !isHeadOrEye(mesh.name)) return;
+71:     mesh.castShadow = false;
+72:     mesh.userData.castShadow = false;
+73:     marked.push(mesh.name);
+74:   });
+75:   return marked;
+76: };
+==== G. three.js of the clone:   "version": "0.185.0",
+-- shadowmap_vertex: 1913 bytes, 78 lines
+1: export default /* glsl */`
+2: 
+3: #if ( defined( USE_SHADOWMAP ) && ( NUM_DIR_LIGHT_SHADOWS > 0 || NUM_POINT_LIGHT_SHADOWS > 0 ) ) || ( NUM_SPOT_LIGHT_COORDS > 0 )
+4: 
+5: 	#ifdef HAS_NORMAL
+6: 
+7: 		// Offsetting the position used for querying occlusion along the world normal can be used to reduce shadow acne.
+8: 
+9: 		vec3 shadowWorldNormal = transformNormalByInverseViewMatrix( transformedNormal, viewMatrix );
+10: 
+11: 	#else
+12: 
+13: 		vec3 shadowWorldNormal = vec3( 0.0 ); // fallback, see #21483
+14: 
+15: 	#endif
+16: 
+17: 	vec4 shadowWorldPosition;
+18: 
+19: #endif
+20: 
+21: #if defined( USE_SHADOWMAP )
+22: 
+23: 	#if NUM_DIR_LIGHT_SHADOWS > 0
+24: 
+25: 		#pragma unroll_loop_start
+26: 		for ( int i = 0; i < NUM_DIR_LIGHT_SHADOWS; i ++ ) {
+27: 
+28: 			shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * directionalLightShadows[ i ].shadowNormalBias, 0 );
+29: 			vDirectionalShadowCoord[ i ] = directionalShadowMatrix[ i ] * shadowWorldPosition;
+30: 
+31: 		}
+32: 		#pragma unroll_loop_end
+33: 
+34: 	#endif
+35: 
+36: 	#if NUM_POINT_LIGHT_SHADOWS > 0
+37: 
+38: 		#pragma unroll_loop_start
+39: 		for ( int i = 0; i < NUM_POINT_LIGHT_SHADOWS; i ++ ) {
+40: 
+41: 			shadowWorldPosition = worldPosition + vec4( shadowWorldNormal * pointLightShadows[ i ].shadowNormalBias, 0 );
+42: 			vPointShadowCoord[ i ] = pointShadowMatrix[ i ] * shadowWorldPosition;
+43: 
+44: 		}
+45: 		#pragma unroll_loop_end
+46: 
+47: 	#endif
+48: 
+49: 	/*
+50: 	#if NUM_RECT_AREA_LIGHTS > 0
+51: 
+52: 		// TODO (abelnation): update vAreaShadowCoord with area light info
+53: 
+54: 	#endif
+55: 	*/
+56: 
+57: #endif
+58: 
+59: // spot lights can be evaluated without active shadow mapping (when SpotLight.map is used)
+60: 
+61: #if NUM_SPOT_LIGHT_COORDS > 0
+62: 
+63: 	#pragma unroll_loop_start
+64: 	for ( int i = 0; i < NUM_SPOT_LIGHT_COORDS; i ++ ) {
+65: 
+66: 		shadowWorldPosition = worldPosition;
+67: 		#if ( defined( USE_SHADOWMAP ) && UNROLLED_LOOP_INDEX < NUM_SPOT_LIGHT_SHADOWS )
+68: 			shadowWorldPosition.xyz += shadowWorldNormal * spotLightShadows[ i ].shadowNormalBias;
+69: 		#endif
+70: 		vSpotLightCoord[ i ] = spotLightMatrix[ i ] * shadowWorldPosition;
+71: 
+72: 	}
+73: 	#pragma unroll_loop_end
+74: 
+75: #endif
+76: 
+77: 
+78: `;
+-- shadowmap_pars_vertex: 1446 bytes, 71 lines
+1: export default /* glsl */`
+2: 
+3: #if NUM_SPOT_LIGHT_COORDS > 0
+4: 
+5: 	uniform mat4 spotLightMatrix[ NUM_SPOT_LIGHT_COORDS ];
+6: 	varying vec4 vSpotLightCoord[ NUM_SPOT_LIGHT_COORDS ];
+7: 
+8: #endif
+9: 
+10: #ifdef USE_SHADOWMAP
+11: 
+12: 	#if NUM_DIR_LIGHT_SHADOWS > 0
+13: 
+14: 		uniform mat4 directionalShadowMatrix[ NUM_DIR_LIGHT_SHADOWS ];
+15: 		varying vec4 vDirectionalShadowCoord[ NUM_DIR_LIGHT_SHADOWS ];
+16: 
+17: 		struct DirectionalLightShadow {
+18: 			float shadowIntensity;
+19: 			float shadowBias;
+20: 			float shadowNormalBias;
+21: 			float shadowRadius;
+22: 			vec2 shadowMapSize;
+23: 		};
+24: 
+25: 		uniform DirectionalLightShadow directionalLightShadows[ NUM_DIR_LIGHT_SHADOWS ];
+26: 
+27: 	#endif
+28: 
+29: 	#if NUM_SPOT_LIGHT_SHADOWS > 0
+30: 
+31: 		struct SpotLightShadow {
+32: 			float shadowIntensity;
+33: 			float shadowBias;
+34: 			float shadowNormalBias;
+35: 			float shadowRadius;
+36: 			vec2 shadowMapSize;
+37: 		};
+38: 
+39: 		uniform SpotLightShadow spotLightShadows[ NUM_SPOT_LIGHT_SHADOWS ];
+40: 
+41: 	#endif
+42: 
+43: 	#if NUM_POINT_LIGHT_SHADOWS > 0
+44: 
+45: 		uniform mat4 pointShadowMatrix[ NUM_POINT_LIGHT_SHADOWS ];
+46: 		varying vec4 vPointShadowCoord[ NUM_POINT_LIGHT_SHADOWS ];
+47: 
+48: 		struct PointLightShadow {
+49: 			float shadowIntensity;
+50: 			float shadowBias;
+51: 			float shadowNormalBias;
+52: 			float shadowRadius;
+53: 			vec2 shadowMapSize;
+54: 			float shadowCameraNear;
+55: 			float shadowCameraFar;
+56: 		};
+57: 
+58: 		uniform PointLightShadow pointLightShadows[ NUM_POINT_LIGHT_SHADOWS ];
+59: 
+60: 	#endif
+61: 
+62: 	/*
+63: 	#if NUM_RECT_AREA_LIGHTS > 0
+64: 
+65: 		// TODO (abelnation): uniforms for area light shadows
+66: 
+67: 	#endif
+68: 	*/
+69: 
+70: #endif
+71: `;
+-- how shapes are stored: WebGLMorphtargets.js
+2:import { DataArrayTexture } from '../../textures/DataArrayTexture.js';
+18:		const morphTargetsCount = ( morphAttribute !== undefined ) ? morphAttribute.length : 0;
+22:		if ( entry === undefined || entry.count !== morphTargetsCount ) {
+34:			let vertexDataCount = 0;
+36:			if ( hasMorphPosition === true ) vertexDataCount = 1;
+37:			if ( hasMorphNormals === true ) vertexDataCount = 2;
+38:			if ( hasMorphColors === true ) vertexDataCount = 3;
+40:			let width = geometry.attributes.position.count * vertexDataCount;
+41:			let height = 1;
+43:			if ( width > capabilities.maxTextureSize ) {
+45:				height = Math.ceil( width / capabilities.maxTextureSize );
+46:				width = capabilities.maxTextureSize;
+50:			const buffer = new Float32Array( width * height * 4 * morphTargetsCount );
+52:			const texture = new DataArrayTexture( buffer, width, height, morphTargetsCount );
+58:			const vertexDataStride = vertexDataCount * 4;
+60:			for ( let i = 0; i < morphTargetsCount; i ++ ) {
+66:				const offset = width * height * 4 * i;
+110:				count: morphTargetsCount,
+112:				size: new Vector2( width, height )
+==== H. head files: bytes by the pair's tree
+100644 blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555 2760148	public/assets/men/donnie-body.film.glb
+100644 blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e 1644264	public/assets/men/donnie-body.rough.glb
+100644 blob 402b828690d96d0d546b286cb39d9f9613a9eca1 7731296	public/assets/men/donnie-head.film.glb
+100644 blob f233a81f8c031ed720a31f012683bf6abed9f39f 3489212	public/assets/men/donnie-head.rough.glb
+100644 blob 6677ab79ec050b6ec5f2879f6bb0320cc1967659 6702452	public/assets/men/sal-body.film.glb
+100644 blob b0e8492d3daf48e93a7a797ca216e535fb0501ab 4391100	public/assets/men/sal-body.rough.glb
+100644 blob b069756197ec8d64b9c097c6580904c717657c3b 5451236	public/assets/men/sal-head.film.glb
+100644 blob f7e0655d1d6983b9ea745dc621edba57651bef6f 3397200	public/assets/men/sal-head.rough.glb
+100644 blob e6fdb2a63424cd57b013f6b403be5fbf3333b530 1949620	public/assets/men/vince-body.film.glb
+100644 blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53 1365800	public/assets/men/vince-body.rough.glb
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	public/assets/men/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	public/assets/men/vince-head.rough.glb
+-- by stat: /dev/shm/mi/b6374/draw/vince_tip.rough.glb 3539896 B; sha256 cf2fda54cd2315dc
+-- on disk in the clone now (work tree d3a519d4e): /dev/shm/c79/public/assets/men/vince-head.film.glb 9989532 B;/dev/shm/c79/public/assets/men/vince-head.rough.glb 3539896 B;
+==== I. my prints: points, triangles, shapes, draws
+-- b7493/out/print_rough.json:  1 "points": 7439; 1 "shapes": 68; 1 "trianglesOfMixedParts": 451; 1 "trianglesOfTheHead": 12646;
+-- b7511/out/print_film.json:  1 "points": 28273; 1 "shapes": 68; 1 "trianglesOfMixedParts": 885; 1 "trianglesOfTheHead": 50600;
+-- b7529/out/print_rough.json:  1 "points": 28273; 1 "shapes": 68; 1 "trianglesOfMixedParts": 885; 1 "trianglesOfTheHead": 50600;
+-- lines of my papers that hold triangles: 213 papers
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5796/RESULT_tri.md:38:- File B does NOT have the line and does NOT have the triangle: its 28,273 rows, 50,600 triangles hold 4,104 lining triangles and none on those
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5796/RESULT_triA.md:11:  mouth_interior 5, hair 6, brow 7); NO "skinBehindTheLips" note. 27,670 rows, 50,600 triangles; the mouth's inside 11,515 triangles, the seam
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5796/RESULT_triA.md:12:  148, lining 4,104. (File B: 28,273 rows, 50,600 triangles, inside 11,515, the seam 148, lining 4,104: the same counts of triangles, 603 rows
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5911/RESULT_b5911.md:13:## (3) The one lay (both_B.out; checks MET: sha256 e46e8164da9b7d0c; 28,273 rows, 50,600 triangles, 11,515 / 148 / 4,104; not cut by the box)
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b5911/WORDS_b5911.md:19:- the head laid has 28,273 rows, 50,600 triangles, 11,515 of the mouth's inside, 148 of the seam, 4,104 lining (tri102.out);
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6338/RESULT_b6338_5.md:16:- MEASURED: NOT the same mouth by the rule written before. The tip's head: 28,273 rows, 50,600 triangles; rows a part 1 to 5: 1,263 / 1,263 / 230 /
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6338/RESULT_b6338_5.md:21:  (28,273 rows, 50,600 triangles), whose sha256 there is e46e8164, not 29570caa: whether the tip's mesh is file B's is UNKNOWN.
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6379/RESULT_b6379.md:8:- The stills: read K's five (the tip's own Vince rough head cf2fda54, 3,539,896 B, 7,439 rows, 12,646 triangles; tip 0743e0b4; drawk.sh's call).
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6522/WORDS_b6522.md:10:  9,989,532 B, sha256 29570caa9cfa7558... (the hash Report 395 gave for it). Mesh "head": 28,273 rows, 50,600 triangles, 68 shapes,
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6596/RESULT_b6596.md:43:The head: 12,646 triangles, of which 6,795 are wholly skin and 451 hold corners of more than one part; the matrix's
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6724/NEXT_b6750.md:16:- b6697, MEASURED: the head is drawn once (one call, 12,646 triangles).
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6754/CHOICE_b6766.md:82:  - 37,938 to 37,926 index numbers (12,646 to 12,642 triangles; 12 numbers, 24 bytes)
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b6956/RESULT_b6956.md:40:  1.108955 m. Faces whose facing differs between the GPU's corners and the lay: 0 of 12,646.
+/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7101/RESULT_b7101.md:33:| (Y1) | plain f36f01080fceefe5; face-out still a1b3b1f489d6757c; the read still's bytes are that still's; 1 triangle left out; back = plain | HELD: all as forecast; left out 1, kept 
+==== seconds 2; root 1936 MB
