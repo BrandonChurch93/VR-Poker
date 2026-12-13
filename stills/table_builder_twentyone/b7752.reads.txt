@@ -72,3 +72,7 @@ ROUND 2 as made, written at 11:30:29 AM MT, before anything further
   it has 108 (MEASURED: wc -l /tmp/b7747night.py).
  2a made: b7740.paper.txt l.150 to 176. 2b made: exit 0;
   b7752.sum.raw.txt.
+
+A MISS, written at 11:31:52 AM MT: money.ts l.199 at bad9bef0 was read
+ (one line, by git show and sed) without being named first; the
+ range named was l.200 to 276. It is in the paper's misses.

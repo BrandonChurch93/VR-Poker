@@ -1,0 +1,154 @@
+B7752 3 (i) TO (iv): THE SECOND TABLE'S PAPER, written 11:31:35 AM MT, Dec 13
+Every number here is NOT CAST by the first table. Headset: UNKNOWN
+against every number of time. Nothing is called met. Nothing is chosen,
+named, offered or laid. Findings are FOUND, NOT MENDED. No start, no
+fetch, no picture, no line typed under src, config or tests. No change
+is proposed in the first table's lines.
+MEASURED = I ran it (the command is given); STATED = someone's word;
+BY FILE = lines of bad9bef0d00b440633fa4e9b9d23d6988ac245a7 as I read
+them, each read named in b7752.reads.txt and pushed before it was made.
+
+A. MY MISSES, FIRST
+ 1. Forecast F2 fell. I forecast 16, 12, 13 levels for rule LOW with
+    levels read true; it gives 15, 11, 12. I misread my own table of
+    11:03 AM: its "seed 2" and "seed 1987" are two nights, not two
+    seeds of the places. Written and pushed (b476fe45) before
+    anything further.
+ 2. "Round 1 as made" gave my night tool 114 lines; it has 108.
+ 3. My paper of 11:22 AM, F, says the night-laid sum on LOW "has
+    nothing to check it against". Now two sums of mine agree on LOW
+    with levels read true (C); neither is checked against a run.
+ 4. A read not named first: money.ts l.199 at bad9bef0, one line
+    above the range I named (l.200 to 276), read at 11:33 AM to see
+    where placeOfHeap begins.
+
+B. GUARD: nothing found in B7752 or B7757 to differ from my papers.
+ B7752 1 (a) 72, 126, 162 mm are my paper 4e5383b3 l.61.
+
+C. (i) RULE LOW, LAID AS THE NIGHT SENDS, LEVELS READ TRUE, BY SUM
+ MEASURED: python3 /tmp/b7752sum.py > b7752.sum.raw.txt (the pot of
+ 34 of my take at 14900; order, counts of seeking and each path's
+ length from the take; a stack on its way read at the level it comes
+ to lie at; of the free places the one whose level is lowest, ties to
+ the lowest k; cards in; places of seed 1987).
+  bound    levels   top over felt   pairs   on the felt   no place
+   93.50     15       90.00 mm        0         3            0
+  113.50     11       66.00 mm        0         4            0
+  133.50     12       72.00 mm        0         4            0
+ These are the one-at-a-time rows of my paper of 11:03 AM for this
+ night, to the number. The same holds for rule FIRST (22, 25, 33
+ levels, 0 pairs). So in this pot, with levels read true, sending
+ several on one count changes nothing: the one-at-a-time sum and the
+ night-laid sum are one.
+ Beside it, from the same run, as before: LOW with levels read as
+ l.235 reads them: 14, 12, 13 levels with 3, 3, 2 pairs.
+ The limits of it: one pot of one night; no stack sought later ended
+ before one sought earlier in this pot (0 such pairs), and the sum
+ rests on that; the paths' lengths are the take's, kept though the
+ places differ.
+
+D. (ii) BY FILE: WHAT IS HELD AT THE COUNT OF A SEEKING
+ The level a stack on its way will lie at is, by the file, one more
+ than the highest flat thing that LIES over its to-place's middle on
+ the tick it arrives (cards.ts l.202, 203, 227; things.ts l.446 and
+ l.600 to 603).
+ WHAT THE FILE HOLDS at the seeking, in things.list:
+  1. for each pot stack on its way: its to-place (data.toX, toZ:
+     cards.ts l.154, 155) and its turn there (toYaw, l.158). His
+     l.233 reads these.
+  2. for each: the count it ends on: pathT0 + pathFly + pathSlide
+     (cards.ts l.135 to 137). Held; read by none of his lines.
+  3. every stack that lies, with its place, turn and height (his
+     l.235 takes the level from the height).
+  4. the rule that answers "does g cover this point": footprintHolds
+     (things.ts l.393 to 414), which his l.228 uses.
+  So the to-place, the holders that lie and the holders on their way
+  with their ending counts are all held. In my pot of 34 that was
+  enough at every seeking: the level each of the 34 came to lie at
+  in the take is one more than the highest holder of its place
+  among the stacks sought before it: 34 of 34 (MEASURED: the same
+  command, the check printed beside rule FIRST at 93.50).
+ WHAT THE LINES AS TYPED LACK, though the file holds it:
+  5. an order by ending. l.229 takes the stacks in the list's order;
+     l.235 gives a stack on its way the level over what is in the
+     heap so far. A holder later in the list is missed (17 of 30
+     readings in my pot were lower than true, 2 higher).
+ WHAT THE FILE DOES NOT HOLD at a seeking, by its nature:
+  6. a stack sought LATER that ends EARLIER under the same place (a
+     shorter path): not yet sent. In my pot: 0.
+  7. a holder that leaves before the arrival: the pot taken or paid
+     (things.ts l.169: a thing Sal has touched stands until lifted).
+  8. what is not of the heap: l.230 takes the pot's STACKS alone,
+     but the arrival counts any flat thing lying under the middle
+     (things.ts l.600 to 603): a roll of the pot, a card, a stack
+     that is not the pot's. In my pot: 0 rolls, none such.
+  9. two that end on one count over one place: which the step lays
+     first. UNKNOWN to me: I have not read the step's order.
+ 10. the piece being placed has no path yet (l.276 comes after the
+     place is chosen), so its own ending count is not known while
+     its place is sought.
+
+E. (iii) DOES ITEM 2 AGREE WITH MY (iii), BY FILE
+ YES on the way; and it fills what I wrote UNKNOWN in part.
+  Mine (paper 45451921, E): a piece that lies at 0.0 mm from the
+  player's stack did not come through free(); by file it came by the
+  fall-back, l.261 to 264, or l.265. His, as carried: pieces 5, 8, 9
+  and 5, 6, 7 go by the fall-back. The same way.
+  Mine: why none of 97 is free there: UNKNOWN. His, as carried, for
+  piece 5: 94 cross a heap stack (l.249), 33 are within 3 mm of the
+  player's stack (l.250), 27 of a card (l.251). By file those are
+  the three refusals of free() (l.247 to 252) and no fourth exists,
+  so his three counts are the right three to give; 94 alone is not
+  97, so l.249 does it only together with l.250 or l.251.
+  What stays UNKNOWN by my paper: whether the 94 would be fewer with
+  levels read true. By file l.249 refuses by level alone (l.238,
+  239), and for piece 5 every one of the heap's stacks is on its way
+  (all 15 are sent on ONE count, potfree l.51), so every level in
+  that heap is a reading of l.235. In my pot the fall-back was never
+  reached, as typed or read true (0 of 34 with no place, each bound).
+  His (0, 0.09) rows find a place for all 15 with the same 15 on one
+  count; so the count alone does not empty the 97.
+ I do not cast his numbers.
+
+F. (iv) BY COUNT: THE WORK OF ONE SEEKING
+ MEASURED: the same command, part B: rule FIRST as typed at 93.50,
+ the places being the take's (34 of 34). H = heap stacks at the
+ seeking (l.229 to 236). P = places of which free() is asked (l.255,
+ 258; a held place is passed over first by l.254). P x H = the
+ footprintHolds asked by l.238 (the whole heap for each place).
+ MY POT OF 34:
+                      sum of 34   most at one   least   mean
+  P                      314          25           1      9.2
+  H                      561          33           0     16.5
+  P x H                6,239         775           0    183.5
+  gapBetween (l.239)     814         106           0     23.9
+  l.235's own reads      320          64           0      9.4
+  held, passed over      150          12           0      4.4
+  The most at one seeking: n 31, k 67: 25 places times 31 stacks.
+  On ONE count the most: count 13795, 4 seekings: P 84, P x H 1,986,
+  gapBetween 196. The 34 fall on 18 counts.
+  gapBetween is far under P x H because l.239 asks it only of stacks
+  at the place's level or higher and stops at the first that crosses.
+ THE ROW OF 15, BY FILE ONLY (I hold no take of it; not a sum):
+  15 seekings on ONE count (potfree l.51). Piece j of 0 to 14 has
+  H = j, or j + 1 where the player's stack is the pot's (l.170), plus
+  whatever the pot held before the push (UNKNOWN to me).
+  A piece with a free place at k asks P = k - n + 1 less those held.
+  A piece with none asks free() of all 97 less those held, so P x H
+  is at most 97 x j: piece 5: 485; piece 8: 776; piece 9: 873. Then
+  the fall-back walks up to 97 more places without reading the heap
+  (l.261 to 264).
+  The upper bound for the 15 on the one count: 97 x (0 + 1 + .. +
+  14) = 10,185, or 97 x (1 + .. + 15) = 11,640 where his stack is
+  the pot's. Against my pot's most on one count: 1,986.
+ Not counted in either: the walk of the whole list at each seeking
+ (l.203 to 224, l.229 to 236) and placeOfHeap's places (l.199, 200).
+ What a count costs in time: Headset: UNKNOWN.
+
+G. STATE AND NEXT
+ Home 7a5b884d, changes 0, zz 0, nothing running. Heartbeat 290084ea
+ on afb60c8f at 11:30:34 AM MT. No test, bar, pin or file of record
+ changed. bad9bef0 not changed, moved or pushed to. Nothing sent to
+ anyone but the lead. references/approved: status 0 lines, 15 OK.
+ RED: nothing of mine is red. Fallen forecast: F2.
+ NEXT: B7757, begun after the mail on this paper.
