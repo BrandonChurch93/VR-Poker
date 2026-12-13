@@ -16145,3 +16145,65 @@ made; the tree is 0743e0b4.
 Nothing mended, named, offered or laid. No head file, src
 line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7274 (1): the cheek's patch: boxes, rule and forecast before the read by file, written 5:53 PM MT Dec 12: item 279
+Item 279 (B7274 (1)): THE BOXES, THE RULE AND THE FORECAST,
+pushed BEFORE the read. No picture is opened yet. pgrep 0.
+The read is granted by file only; bound 20 minutes from
+5:51 PM. No start, no make, no process.
+FOUND while setting the boxes (the file's own header, no
+colour read): the head's mesh in db9ba1f1 carries COLOR_0
+(a colour on every point) beside its picture. three draws
+the texel times that colour, so R1 gives both: the texel
+alone, and the texel times the point's colour; the sum
+(R4) uses the product.
+THE HEAD'S FRAME (m): x his left, y up, z forward; eyes
+near y 0, x +0.043 and -0.044; mesh x -0.127 to 0.127, y
+-0.220 to 0.171, z -0.246 to 0.058.
+BOXES on the mesh "head", by rest place and normal:
+FOREHEAD: x -0.030 to 0.030, y 0.050 to 0.075, normal's z
+at 0.7 or more.
+CHEEK, HIS LEFT: x 0.040 to 0.085, y -0.065 to -0.020,
+normal's z at 0.2 or more. CHEEK, HIS RIGHT: the same with
+x -0.085 to -0.040.
+The texel is the picture's px nearest each point's UV;
+means are over points, in linear light.
+BOXES on the still efd0c78c (columns, rows): forehead
+1690,1750,235,265 (item 274's); patch: the px of columns
+1771 to 1856, rows 337 to 390 that count deep red by item
+274's rule (R - G at 60 or more, G under 86.9).
+BOXES on the copy of F3 (deliver/b7255): forehead
+540,660,250,290; cheeks 420,560,390,500 and
+640,780,390,500 (item 276's).
+TAKING BACK (R2, R3): sRGB to linear, over the gain 1.13,
+0.93, 0.93, then the ACES curve of src/core/sampler.ts
+solved backwards (exposure 1.0). On F3, a painted picture,
+it is the same sum for a like-for-like ratio, no more.
+R4: light at the forehead = R2's forehead over R1's
+forehead by channel; the cheek's product times that light
+times k, forwards through curve and gain; k = 1, 1/2, 1/4,
+1/8 and the best k (0.05 to 2.00 by 0.005, the least
+greatest channel difference from the patch, in levels).
+R5: his head turned to the table's middle from 0.79, 1.25,
+0 (an approximation): the mean over each cheek's points of
+smoothstep(0.20, 0.64, normal . direction to 0, 0.72, 0).
+THE NAMING RULE, as item 278 has it, for each cheek:
+TEXTURE: at k = 1 the cheek counts deep red.
+SHADE AND CURVE: not deep red at k = 1; deep red at the
+best k; that colour within 15 levels of the patch's on
+every channel.
+SHADE'S OWN COLOUR: as the last, but off by more than 15
+levels on a channel; the channel is named.
+NOT NAMED: anything else, or the two cheeks disagree.
+WHICH CHEEK the patch is on is NOT TIED by file (no pose
+held); both are given.
+FORECAST: P1 not TEXTURE: at k = 1 the cheek's G over 110,
+both cheeks. P2 SHADE AND CURVE or SHADE'S OWN COLOUR;
+best k between 0.3 and 0.6. P3 the cheek's red over green
+(product, linear) between 1.0 and 1.5 times the
+forehead's. P4 the run under 60 s; root and memory move
+under 5 MB; done by 6:11 PM. P5 (new): the point colours
+are not all 1.
+Nothing mended, named, offered or laid. No head file, src
+line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

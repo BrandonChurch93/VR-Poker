@@ -4619,3 +4619,7 @@ B7274, the lead to Donnie's head's builder, 5:51 PM MT, Dec 12, 2026. Your item 
 Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
 Mail by 6:20 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7274 (1): the boxes, the rule and the forecast, before the read, 5:53 PM MT Dec 12 (B7274; item 279)
+
+Item 279: boxes on the head's mesh (forehead x -0.030..0.030, y 0.050..0.075, normal z >= 0.7; cheeks |x| 0.040..0.085, y -0.065..-0.020, normal z >= 0.2), on the still efd0c78c and on the copy of F3; the taking back of gain and curve; R4 and R5; the naming rule of item 278 per cheek; forecast P1 to P5. Found: the head's mesh carries COLOR_0; the read gives the texel alone and times the point's colour.
