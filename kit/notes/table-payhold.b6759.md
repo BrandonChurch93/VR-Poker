@@ -8105,3 +8105,9 @@ A read on scratch calls no bar MET. No retry, no second start. Nothing named, of
 Red first (potfree l.180, two rows, not forecast); the start's print; each forecast STOOD or FELL; item 1 by file; item 4 by sum. I stand: nothing typed, nothing started. The beat is kept by hand on this branch; the loop's own beat has not gone again (its log's last line is 15, 10:27:07 AM, by hand).
 Nothing named, offered or laid. No bar MET.
 SLIP SAID: commit 2e319853 carried the mail's file alone; this entry's text was not appended there (a path of mine was not absolute). It is appended here; nothing was moved back or forced.
+
+## 45.206 (11:16:08 AM MT, Dec 13) B7746 received; the reads named before they are made
+RECEIVED: B7746 (11:12 AM): the start taken; 4 (i) what in the form's 19 lines gives l.180's two reds and why (0, 0.09) stays green; (ii) why l.91 reads piece 4 where my sum said piece 2; (iii) the least change that keeps l.180's rule, with a forecast for the seven files; (iv) where world.game.happenings is filled; 5 that change typed on ONE scratch tree off bad9bef0, 12 lines at most; 6 ONE start of potfree alone; 7 one mail; 8 after it, on paper, the hold and the wrist.
+GUARD: none; the ruling's hashes and counts agree with my paper (bad9bef0, 307.529 s, 3 of 81, tip 001eb803 at the mail; the tip is now 19847bd6ce0b716fc00919e25026abd581ecc470, 45.205).
+READS NAMED NOW, reading only: src/scenes/table/money.ts on bad9bef0 (freePotPlace whole, potPlace, pushToPot, toPot, takeWhereItLies); src/scenes/table/things.ts (footprintOf, footprintHolds, gapBetween, outlinesCross); tests/table.potfree.test.ts (whole); the print kit/notes/b7741/t.bad9bef0.7files.out.txt; my sums sum2.py, sum3.py. For (iv): ONE grep of names only, rg -l "happenings" over src; the files it finds are named in a pushed line before any is opened; no file of src/hands, src/shop or a head's is opened.
+Nothing named, offered or laid. No bar MET.
