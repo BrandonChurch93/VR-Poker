@@ -6075,8 +6075,7 @@ Written at 12:13:54 AM MT (clock read by the command that wrote this line). / fr
   four, `holdStack` (l.237) is not called, and `toPot`'s `startPath` has taken the top up's hold off (cards.ts l.122).
 - So with the 10 lines as they stand on 796aa9b7 the payment is laid on pile 0 and NOT held: it would leave on counts 0 to 9 as
   on c1b279ea, and the start would not read the hold. Shown by no start; by file alone.
-- The smallest change I see, NOT TYPED, not granted: l.233 asks before the laying. One line more after the 10
-  (`const held = new Set(notOut.filter(...))` is not it: the laying is done by then); so: one line BEFORE the 10 lines,
+- The smallest change I see, NOT TYPED, not granted: what l.233 asks is asked before the laying: one line BEFORE the 10 lines,
   `const waiting = new Set(take.filter((t) => waitingTopUp(t) >= 0));`, and l.233 changed to `const waits = waiting.has(t);`.
   That is one line added and one line of 796aa9b7 changed beyond the 10. Another road: the 10 lines' last line also writes
   `t.data.path = true` (one line of the 10 changed, none of 796aa9b7); then l.233 reads as before.
@@ -6096,3 +6095,5 @@ Donnie's numbers as the one line in the probe would write them (NOT TYPED):
 | `letGo["top up.0"]` | 0 | a choice of mine: the others go on today's clock; the top up's own let go NOT READ |
 | `letGo["call.0"]` | 56 | RECKONED: the men's drawn let go, count 80 (MEASURED by him, STATED to me), less 24 (MEASURED on my prints: the call since 38892, the top up since 38868) |
 | `waitMost` | 90 | a choice of mine, over 80 (RECKONED) |
+
+Mended in the commit after 593e6958: one sentence of 45.94 made plain (no number or line changed).
