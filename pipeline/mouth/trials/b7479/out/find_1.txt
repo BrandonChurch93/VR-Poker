@@ -1,0 +1,259 @@
+find_b7479.sh; clock 11:11:01 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+==== 1 captionsForView and cameraSeatView: made and called; pattern: captionsForView|cameraSeatView|seatView
+exit of the search 0; hit lines 12; files 6; error lines 0
+-- lines, tests and .md left out (at most 30, each cut at 250):
+src/capture/api.ts:36:import { captionsForView } from "../ui/system";
+src/capture/api.ts:39:const cameraSeatView = (camera: THREE.PerspectiveCamera): SeatView => {
+src/capture/api.ts:364:        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+src/capture/views.ts:42: * the caption placer (src/ui/placer.ts, seatView): the camera's UPRIGHT angle in degrees, as three.js takes it.
+src/game/game.ts:1279:    const seatView = (name: SeatName): SeatView => {
+src/game/game.ts:1332:      seats: { Donnie: seatView("Donnie"), You: seatView("You"), Vince: seatView("Vince"), Sal: seatView("Sal") },
+src/ui/placer.ts:1440:export const seatView = (eye: Vec3, q: Quat, c: ShowcaseConfig = config): SeatView => {
+src/ui/placer.ts:1476:  if (turned) return seatView(head.p, head.q, c);
+src/ui/placer.ts:1477:  return seatView(head.p, _defaultRoomQ, c);
+src/ui/system.ts:1708:export const captionsForView = (
+src/ui/words3d.harness.ts:10:import { seatView } from "./placer";
+src/ui/words3d.harness.ts:58:  const view0 = seatView([0, 0, 0], [0, 0, 0, 1]);
+==== 2 where a caption gets its place; pattern: place: |\.place\b|placeCaption|captionPlace|heldDegrees|placeOf\(
+exit of the search 0; hit lines 48; files 2; error lines 0
+-- lines, tests and .md left out (at most 40, each cut at 250):
+src/ui/placer.ts:606:// Reusable scratch buffers for placeCaption's grid memoization (zero per-call allocation).
+src/ui/placer.ts:646:let placeCaptionCallCount = 0;
+src/ui/placer.ts:647:/** Number of times `placeCaption` has run since the last reset (diagnostic counter for B447). */
+src/ui/placer.ts:648:export const placeCaptionCalls = (): number => placeCaptionCallCount;
+src/ui/placer.ts:649:/** Resets the `placeCaption` call counter (diagnostic helper for B447). */
+src/ui/placer.ts:651:  placeCaptionCallCount = 0;
+src/ui/placer.ts:656: * free place is taken, a place lower down before one higher up. A caption is always given a place: when
+src/ui/placer.ts:661:export const placeCaption = (input: PlacerInput, c: ShowcaseConfig = config): Placement => {
+src/ui/placer.ts:662:  placeCaptionCallCount++;
+src/ui/placer.ts:708:  const heldDegrees = input.ignoreHeldMargin ? 0 : c.captions.heldDegrees;
+src/ui/placer.ts:710:    heldDegrees > 0
+src/ui/placer.ts:713:          fovXDegrees: Math.max(1, view.fovXDegrees - 2 * heldDegrees),
+src/ui/placer.ts:714:          fovYDegrees: Math.max(1, view.fovYDegrees - 2 * heldDegrees),
+src/ui/placer.ts:1302:    // No free place: the one that covers least. Every place of the same grid is weighed by what the card
+src/ui/placer.ts:1437: * eyesFovDegrees (src/capture/views.ts, the one place: formats.seatFovDegrees, 70) and its width follows from
+src/ui/placer.ts:1514:    const p1 = placeCaption(base, c);
+src/ui/placer.ts:1516:    const p2 = placeCaption({ ...base, lastPlace: { p: p1.p } }, c);
+src/ui/placer.ts:1518:    if (i < 5) placeCaption({ ...base, faces: [{ min: [-2, 0, -2], max: [2, 2.5, 0.4] }] }, c);
+src/ui/system.ts:20:import { boxOfPlacement, eyesView, eyesViewInto, overlaps, placeCaption, rectOfBox, rectOfPlacement, stillGood, stillInView, turn, turnedTo, warmupPlacer, type Box, type Placement, type PlacerInput, type SeatView } from "./placer"
+src/ui/system.ts:582: * so `placeCaption` stays fast while covering every step of every action a man is in or
+src/ui/system.ts:735:  preplaced: Map<string, { lineId: string; firstPartTick: number; place: Placement; eyeP: Vec3; eyeQ: Quat; prevP: Vec3 | null; actionsKey: string }>;
+src/ui/system.ts:737:  readySlot: Map<ManName, { place: Placement; tick: number; eyeP: Vec3; eyeQ: Quat }>;
+src/ui/system.ts:867:      placeCaption(
+src/ui/system.ts:1077:      const place = old?.place ?? null;
+src/ui/system.ts:1091:        if (!a.caption.place || !stillInView(eyes, a.caption.place)) {
+src/ui/system.ts:1195:        const clearOfSteppedAndDrawnFaces = (place: NonNullable<Caption["place"]>): boolean => {
+src/ui/system.ts:1206:        const clearOfHardNoMargin = (place: NonNullable<Caption["place"]>, allowSoft: boolean): boolean => {
+src/ui/system.ts:1230:          const old = d.caption.place;
+src/ui/system.ts:1238:            d.caption.place = null;
+src/ui/system.ts:1242:          if (!d.caption.place) {
+src/ui/system.ts:1257:              if (preMatchesPrev && eyeDist < 0.04 && qDot > 0.995 && stillInView(eyes, pre.place)) {
+src/ui/system.ts:1258:                const pr = rectOfBox(eyes, boxOfPlacement(pre.place));
+src/ui/system.ts:1283:                if (!blocked) found = pre.place;
+src/ui/system.ts:1292:                  Math.hypot(slot.place.p[0] - prevSpk.p[0], slot.place.p[1] - prevSpk.p[1], slot.place.p[2] - prevSpk.p[2]) < 0.01);
+src/ui/system.ts:1298:                  const capM = slot.place.heightM / 5.8;
+src/ui/system.ts:1300:                    ...slot.place,
+src/ui/system.ts:1348:              found = placeCaption(
+src/ui/system.ts:1443:            d.caption.place = {
+src/ui/system.ts:1451:            const placedBox = boxOfPlacement(d.caption.place);
+src/ui/system.ts:1461:          if (!cap.place) continue;
+==== 3 the clock: ticks a second, ticks a frame; pattern: ticksPerSecond|tickHz|ticksPerFrame|"ticks"|stepsPerSecond|"fps"|"hz"
+exit of the search 0; hit lines 52; files 19; error lines 0
+-- lines, tests and .md left out (at most 25, each cut at 250):
+config/showcase.json:291:      "fps": 30
+config/showcase.json:640:    "tickHz": 60,
+config/showcase.json:645:    "note": "The men's bodies change pose puppetStepHz times a second, like stop-motion puppets shot on twos. Rule checked at startup: tickHz divides evenly by captureFps, and captureFps divides evenly by puppetStepHz and by 
+src/capture/api.ts:12:import { TickClock, tickOfFrame, ticksPerFrame } from "../core/tick";
+src/capture/api.ts:275:  const framesOf = (ticks: number) => Math.floor(ticks / ticksPerFrame(clock)) + 1;
+src/capture/api.ts:281:  const liveLoopTicks = Math.round(8 * clock.tickHz);
+src/capture/api.ts:373:    const turn = Math.max(0, Math.floor(world.tick / ticksPerFrame(clock)));
+src/capture/api.ts:425:      const frame = worldTake ? Math.floor(tick / ticksPerFrame(clock)) : o.mode === "capture" ? Math.floor(game.world.tick / ticksPerFrame(clock)) : -1;
+src/capture/api.ts:454:    const open = look.shutterFraction * ticksPerFrame(clock);
+src/capture/api.ts:455:    const frame = Math.floor(whole / ticksPerFrame(clock));
+src/capture/api.ts:672:      tickHz: clock.tickHz,
+src/capture/api.ts:765:      return { preset: take.preset, seed: take.seed, ticks: take.ticks, frames: Math.floor(take.ticks / ticksPerFrame(clock)) + 1 };
+src/capture/api.ts:788:      if (loaded && Number.isInteger(index)) frameIndex = Math.min(Math.max(index as number, 0), Math.floor(loaded.ticks / ticksPerFrame(clock)));
+src/capture/api.ts:965:        ticks: inputs?.ticks ?? Math.round(presets[name].seconds * clock.tickHz),
+src/capture/focus.ts:229:  tickHz: number,
+src/capture/focus.ts:233:  const rate = 1 / Math.max(1, Math.round(0.2 * tickHz));
+src/capture/take.ts:41:  clock: { tickHz: number; physicsSubsteps: number; captureFps: number; puppetStepHz: number; faceStepHz: number };
+src/capture/testing/cigarscan.ts:17:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/drawwait.ts:78:  const hz = config.clock.tickHz;
+src/capture/testing/drawwait.ts:88:  const hz = config.clock.tickHz;
+src/capture/testing/handseconds.ts:38:  const hz = config.clock.tickHz;
+src/capture/testing/handseconds.ts:47:  `seed ${n.seed}: ${n.hands} hands, last tick ${n.lastTick} (${round1(n.lastTick / config.clock.tickHz / 60)} min); a hand takes mean ${round1(n.mean)} s, shortest ${round1(n.shortest)} s, longest ${round1(n.lon
+src/capture/testing/looktick.ts:28:const k = config.clock.tickHz / config.clock.puppetStepHz;
+src/capture/testing/looktick.ts:37:  const end = review ? first + 160 * config.clock.tickHz : MOST_TICKS;
+src/capture/testing/owncuts.ts:16:const k = config.clock.tickHz / config.clock.puppetStepHz;
+==== 4 how a caption begins and ends; pattern: captions\.push|captions: \[|captions = |lingerTicks|holdTicks|caption.*(until|ends|from|since)
+exit of the search 0; hit lines 13; files 4; error lines 0
+-- lines, tests and .md left out (at most 40, each cut at 250):
+src/core/world.ts:1063:    ui: { captionsOn: c.captions.on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null },
+src/talk/captions.ts:336: * over the line's time by characters. The caption ends on the same tick.
+src/talk/index.ts:6:export { captionParts, endOfWordTick, hasCaption, silentSeconds, useWordTimes, wordTimesOf, type CaptionPart, type WordTime } from "./captions";
+src/ui/system.ts:17:import { captionParts, type CaptionPart } from "../talk/captions";
+src/ui/system.ts:19:import { captionSize, handNameSize } from "./cards";
+src/ui/system.ts:377:/** The rows of a caption, parted from its text. */
+src/ui/system.ts:380:/** Cached caption parts and max plate size per spoken line (depends only on lineId, startTick, endTick, and config). */
+src/ui/system.ts:798:    world.ui = { captionsOn: on, captions: [], helpOpen: false, handName: null, watchUp: false, screen: "page", helpSince: 0, hold: null };
+src/ui/system.ts:899:      ui: { ...world.ui, captionsOn: true, captions: [] },
+src/ui/system.ts:909:        warmWorld.ui.captions = [];
+src/ui/system.ts:1080:        caption: { lineId: line.lineId, speaker: line.speaker, text, fromTick: part.startTick, toTick: part.endTick, place },
+src/ui/system.ts:1244:            const lineKey = `${d.caption.lineId}@${d.caption.fromTick}`;
+src/ui/system.ts:1477:  u.captions = now;
+==== 5 the row C6.21 in the night's files; pattern: C6\.21
+exit of the search 0; hit lines 13; files 11; error lines 0
+-- lines, tests and .md left out (at most 30, each cut at 250):
+config/showcase.json:366:        "note": "kit/addenda/009, section 5 (M24); Decision B39 (the lead, Dec 2, 2026, 3:57 AM MT): spellings that are the same word said, and the wordless syllables, for the speech-to-text check of the voice files. Read by 
+script/lines.json:6259:  "id": "C6.21",
+script/make_moments.py:168:    "the first time only. Vince never laughs. This is the one time.": A,   # C6.21 is a once-a-night line
+script/moments.json:5910:     "id": "C6.21",
+script/review_set.json:148:    "C6.21",
+src/capture/plates.ts:33:  /** The sheet's own name, `ui.caption.<man>`. The page uses its sheets in order, so the name is the sheet's place in that order and NOT the speaker (MEASURED: Vince's row C6.21 is drawn on `ui.caption.Sal`). */
+src/talk/engine.ts:685:    if (id === "C6.21") n.vinceLaughedHand = hand;
+src/talk/starting-rules.json:78: "E5.m03": "Vince laughed earlier tonight (line C6.21 was said): at a calm table in a later hand",
+src/talk/triggers.ts:430:  row("E5.m03", ["talk.calm"], "Vince laughed earlier tonight (line C6.21 was said): at a calm table in a later hand", (c) => !!c.n.vinceLaughedHand && c.hand > c.n.vinceLaughedHand && !c.started("E5.m03") && { as: "exchange"
+==== 6 MY KEPT PRINTS: keys of print_rough.json and the lines of words
+-- /dev/shm/mi/b7419/draw/print_rough.json: 16634 bytes
+5:  "line": "C6.21"
+42:   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+50:   "frame": 46
+69:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+185:    "worldTick": 92
+187:    "action": "laugh"
+191:    "actionSince": 4
+195:    "lineId": "C6.21"
+199:    "speaking": [
+201:      "lineId": "C6.21"
+203:      "speaker": "Vince"
+216:   "frame": 46
+235:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+351:    "worldTick": 92
+353:    "action": "laugh"
+357:    "actionSince": 4
+361:    "lineId": "C6.21"
+365:    "speaking": [
+367:      "lineId": "C6.21"
+369:      "speaker": "Vince"
+382:   "frame": 46
+401:   "sha256": "88500a4f796997e16b4c5c783c480cc07770c38e42658e1bab9c0c111b0d6bd8"
+517:    "worldTick": 92
+519:    "action": "laugh"
+523:    "actionSince": 4
+527:    "lineId": "C6.21"
+531:    "speaking": [
+533:      "lineId": "C6.21"
+535:      "speaker": "Vince"
+548:   "frame": 46
+567:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+683:    "worldTick": 92
+685:    "action": "laugh"
+689:    "actionSince": 4
+693:    "lineId": "C6.21"
+697:    "speaking": [
+699:      "lineId": "C6.21"
+701:      "speaker": "Vince"
+713:  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40"
+715:  "ticks": 1200
+717:  "loaded": {
+722:   "ticks": 1200
+744: "frame": {
+745:  "index": 46
+747:  "tick": 92
+761:  "worldTick": 92
+763:  "action": "laugh"
+767:  "actionSince": 4
+771:  "lineId": "C6.21"
+775:  "speaking": [
+777:    "lineId": "C6.21"
+779:    "speaker": "Vince"
+900:  "index": 46
+902:  "tick": 92
+908:  "frame": {
+909:   "index": 46
+911:   "tick": 92
+918:  "frame": {
+919:   "index": 46
+921:   "tick": 92
+944:  "worldTick": 92
+946:  "action": "laugh"
+950:  "actionSince": 4
+954:  "lineId": "C6.21"
+958:  "speaking": [
+960:    "lineId": "C6.21"
+962:    "speaker": "Vince"
+977:   "path": "/audio/opus/voice/B2.r01.json"
+979:   "answered": "the tip's bytes
+984:   "path": "/audio/opus/voice/D1.r01.json"
+-- /dev/shm/mi/b7430/draw/print_rough.json: 21027 bytes
+5:  "line": "C6.21"
+42:   "sha256": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f"
+50:   "frame": 46
+69:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+277:    "worldTick": 92
+279:    "action": "laugh"
+283:    "actionSince": 4
+287:    "lineId": "C6.21"
+291:    "speaking": [
+293:      "lineId": "C6.21"
+295:      "speaker": "Vince"
+309:   "frame": 46
+328:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+536:    "worldTick": 92
+538:    "action": "laugh"
+542:    "actionSince": 4
+546:    "lineId": "C6.21"
+550:    "speaking": [
+552:      "lineId": "C6.21"
+554:      "speaker": "Vince"
+568:   "frame": 46
+587:   "sha256": "95a79a043256a3f8dcda708078e11249779272a1818d6eb3eb0cb58257ceede8"
+807:    "worldTick": 92
+809:    "action": "laugh"
+813:    "actionSince": 4
+817:    "lineId": "C6.21"
+821:    "speaking": [
+823:      "lineId": "C6.21"
+825:      "speaker": "Vince"
+838:   "frame": 46
+857:   "sha256": "9da0ca59754e210afed7c0c411daaa2733a1794e05a5880fac7627c6e388ab18"
+1077:    "worldTick": 92
+1079:    "action": "laugh"
+1083:    "actionSince": 4
+1087:    "lineId": "C6.21"
+1091:    "speaking": [
+1093:      "lineId": "C6.21"
+1095:      "speaker": "Vince"
+1107:  "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40"
+1109:  "ticks": 1200
+1111:  "loaded": {
+1116:   "ticks": 1200
+1138: "frame": {
+1139:  "index": 46
+1141:  "tick": 92
+1155:  "worldTick": 92
+1157:  "action": "laugh"
+1161:  "actionSince": 4
+1165:  "lineId": "C6.21"
+1169:  "speaking": [
+1171:    "lineId": "C6.21"
+1173:    "speaker": "Vince"
+1300:  "frame": {
+1301:   "index": 46
+1303:   "tick": 92
+1314:  "frame": {
+1315:   "index": 46
+1317:   "tick": 92
+1328:  "frame": {
+1329:   "index": 46
+1331:   "tick": 92
+1354:  "worldTick": 92
+1356:  "action": "laugh"
+1360:  "actionSince": 4
+1364:  "lineId": "C6.21"
+1368:  "speaking": [
+1370:    "lineId": "C6.21"
+1372:    "speaker": "Vince"
+1387:   "path": "/audio/opus/voice/B2.r01.json"
+1389:   "answered": "the tip's bytes
+seconds .3888
