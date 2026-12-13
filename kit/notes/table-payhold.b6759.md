@@ -7379,3 +7379,16 @@ NOT DONE: a second start; any line; C3; T1's line; the 14 test files; a test of 
 
 MEND of 45.125, my wording: "lying there 24 ticks" is wrong as written. By the print the stack is drawn going 20 ticks
 (28,625 to 28,644) and drawn landed 4 ticks (28,645 to 28,648): 24 ticks drawn off the world in all.
+
+## 45.126 B7630 (6): the reads, named before they are made (4:47:15 AM MT, Dec 13)
+Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
+- (i) by file on 0743e0b4: src/capture/worldtake.ts (startNight, the preset "night.first"), the preset's own file wherever
+  worldtake reads it, src/core/config.ts, config/showcase.json near l.640; grep of tickHz and puppetStepHz under src/capture,
+  src/core and config; the probe kit/notes/b7604/zz_holdread.test.ts.txt where it starts the night.
+- (ii) the prints kit/notes/b7628/c.796aa9b7.s3.Vince.home.txt and kit/notes/b6759/n.0743e0b4.s3.Vince.txt, ZZD, ZZH and ZZW stack
+  lines on 28,623 to 28,670; by file on 796aa9b7 and 0743e0b4: src/scenes/table/onmove.ts (whole), handsteps.ts (aloneSteps,
+  moveOf, namedTouchOf, waitingForHisAction), money.ts (pushToPot, toPot, stepHeldStacks), cards.ts where a path's start is
+  read; git diff --stat 0743e0b4 796aa9b7 and 0743e0b4 07307998 on src.
+- (iii) the same two prints and kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt, the hand lines at the touch; src/scenes/men/reach.ts,
+  read only: wristAtFirst, elsewhere, liftedAt and what they read of the top's place.
+- (iv) my own paper for kept seconds and memory reads.
