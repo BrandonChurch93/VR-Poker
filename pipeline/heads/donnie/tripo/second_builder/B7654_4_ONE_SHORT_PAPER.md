@@ -11,10 +11,9 @@ the last 0.1 is under my rounding, not told from a light never set to 0.
   0.3622, 2.63. The patch is 0.94 of the cheek IN THE PICTURE: it is not
   painted dark. It is painted RED: 2.6 against P3's drawn 1.79 to 1.82.
 - The skin grade (lights.ts 158, 1343, 1465: colour times 1.92, 2.48,
-  2.28; its mask 0.94 on PATCH, 0.99 on CHEEK). MEASURED, still K, grade
-  off: PATCH 0.0637, CHEEK 0.2775. It doubles both alike (2.12, 2.02):
-  patch over cheek 0.23 off, 0.24 on. RECKONED: graded red 1.23 and
-  1.36, OVER white.
+  2.28; mask 0.94 PATCH, 0.99 CHEEK). MEASURED, still K, grade off: PATCH
+  0.0637, CHEEK 0.2775: it doubles both alike; patch over cheek 0.23
+  off, 0.24 on. RECKONED: graded red 1.23 and 1.36, OVER white.
 - Roughness: floor 0.91 (lights.ts 159, 1486). Sheen, tint: UNKNOWN (M3).
 - Shape, MEASURED: PATCH's faces turn from the seat (front share 0.17;
   CHEEK 0.63), so the top and the lamp's spot pass it.
