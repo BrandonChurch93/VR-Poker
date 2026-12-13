@@ -10263,8 +10263,9 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing is chosen, offered, laid, landed or placed. The copy
   was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
-333. Added 7:57 AM MT Dec 13: B7692 4: by parts, the four roads, the one start I would ask; reading only, NO START;
-  the patch is the side plane: it lives on the bounce; the top's shadow on it UNKNOWN.
+333. Added 7:57 AM MT Dec 13: B7692 4: by parts, the four roads,
+  the one start I would ask; reading only, NO START; the patch is the
+  side plane: it lives on the bounce; the top's shadow on it UNKNOWN.
   Item 333 (B7692 4): BY PARTS, THE FOUR ROADS, AND THE ONE
   START I WOULD ASK; READING ONLY, NO START. Paper
   B7692_4_BY_PARTS_THE_ROADS_AND_THE_NEXT_START.md (f58da9fc7);
