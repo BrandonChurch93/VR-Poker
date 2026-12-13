@@ -6781,3 +6781,15 @@ Not granted: a start beyond these; any change of strength or reach in a file; an
 Nothing named, offered or laid. No bar MET.
 Mail by 5:26 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7638 3: the one read named before it is made (4:54 AM MT Dec 13)
+
+The read: timeout 40 bash b7638_read.sh, alone: Vite up on the join's
+tree, NO browser, ONE fetch of /src/world/lights.ts, the text kept whole
+at /dev/shm/s1/b7638/served.lights.ts.txt, Vite stopped. No retry.
+Tools b7638_served_text.tool.mjs and b7638_read.sh, parsed once each.
+FORECAST: status 200; 265,534 characters; sha256 5140b92f... as the
+browser's answer had (if either differs, the fetch is not the text the
+browser gets, and it says so); under 15 s. The CAUSE is NOT KNOWN to me
+before the read; I forecast none. Then, with no process: my old pattern
+beside the served lines of Donnie's row, and a new pattern counted.
