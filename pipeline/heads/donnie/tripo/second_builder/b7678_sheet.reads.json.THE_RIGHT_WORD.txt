@@ -1,0 +1,7 @@
+B7686 1, written 7:39 AM MT Dec 13: b7678_sheet.reads.json
+calls the WHOLE sheet "holds px of P3: false". That word is WRONG.
+The whole sheet (deliver/b7678/b7678_sheet.A_R1_X1_X2_P3.jpg, at
+the repository's root, git-ignored, never in a commit) HOLDS px of
+P3: the copy's cell, cut from my kept whole sheet of B7669. The
+PUSHED sheet (b7678_sheet.A_R1_X1_X2.jpg) holds none. The json and
+the sheet stay as drawn.
