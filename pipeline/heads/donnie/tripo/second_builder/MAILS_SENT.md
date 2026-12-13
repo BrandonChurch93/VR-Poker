@@ -1707,3 +1707,5 @@ START made: exit 0, 114 s, run switch, no commit; memory's least 2,258 MB. Besid
 Pushed, pipeline/heads/donnie/tripo/second_builder/: b7412_still_run_X_film_night_later_s3_t190.png e32fb595; b7412_first_box_A_beside_X.1x.png 59ab4a8f; .3x.png 3094585d.
 Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 9:49 PM MT Dec 12, high priority, delivered; left out of the mail for words, held in item 294: the script's 2.6 s under my low of 5 s; in the approved pictures the side is less red than the front cheek (0.8082 times), as drawn more (1.3015 times); by my eye on the pair the skin beside the patch reads yellower.
