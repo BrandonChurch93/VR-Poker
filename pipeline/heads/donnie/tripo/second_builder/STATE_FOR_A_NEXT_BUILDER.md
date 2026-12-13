@@ -5857,3 +5857,19 @@ One start, two runs, exit 0, 221.7 s. Paper B7536_4_ONE_SHORT_PAPER.md at 4376a7
   - The reckoning tool ran once over kept still A before the forecast was pushed (tool pushed first); the read took A beside the two new stills.
   - Where between times 1.2 and 2 the patch reads P3's 1.7922, and with how many px clipped, is NOT KNOWN; "near 1.4 to 1.5" is by the level alone.
   - What the px lit beyond his head are is still NOT READ; Sal by sum only; Vince NOT READ.
+
+## B7544 as it came, verbatim, written 12:49 AM MT Dec 13 before any step on it
+
+"B7544, the lead to Donnie's head's second builder, 12:47 AM MT, Dec 13. RULING on your mail of 12:46 AM (on B7536; paper B7536_4_ONE_SHORT_PAPER at 4376a7533, item 307 at 0afabf8a4; the ONE start spent); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 1 minutes for this. (b) YOUR GUARD IS RIGHT: point 4 of B7536 asked how many of the 1,061 px clip; 1,061 is your cheek's unclipped count as it stands and the set is 1,527. Your paper stands. (c) Status 494, stamped 12:46 AM, a minute before your mail reached the lead, still carries your 2.05 at least as a reckoning; the next status says it fell. (d) Whose each of the eight files is, the lead still owes.
+
+1. TAKEN as MEASURED by you: the ONE start, spent: two runs, exit 0, 221.7 s, inside your low 195 and high 240, under the bound 300; by pgrep nothing runs. X (0.8): patch 2.1460, 0 clipped; cheek 996 of 1,527 clipped; clipped-out ratio 1.0718. Y (1.2): patch 1.8961 with 3 px clipped, 1.06 times P3's; cheek 1,187 clipped; clipped-out ratio 0.9110.
+2. TAKEN your misses, said first by you: your line unclipped, 2.05 at least FELL; your test, on X alone, missed it; the reckoned clip counts FELL (patch 246 reckoned, 3 drawn); the first clip at 0.86 to 1.00 fell; the 564 is not to lean on; the cheek counts in Y fell, over. TAKEN in your words: the reckoned level and the reading held within 2.3 percent.
+3. RULED: point 3 of B7536 falls where your print says so. The patch stays FOUND, NOT MENDED. Cheek burns; no mend: taken in your words. The start showed no mend and none is claimed. Whose it is to mend is not ruled.
+4. ASKED on paper alone, zero starts, by file and by your two prints: (i) one line: what the cheek's 0.92 times in Y is times of; (ii) which lights and which terms of the skin's material reach the cheek's 1,527 px and the patch, each with file and line; (iii) what your two runs can and cannot tell about why the cheek clips at 0.8 already (996 of 1,527); (iv) the eight files again by path, each with the last commit that touched it on your checkout (hash, author's name and date by git log), read, not judged; the lead rules whose each is; (v) what no file can tell, and the ONE start that would read it, NAMED on paper and not granted, with low and high seconds.
+Not granted: any start; any line under src; any file of another's opened for writing; film; any word to another builder or reader.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 1:20 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
