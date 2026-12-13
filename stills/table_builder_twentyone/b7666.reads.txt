@@ -63,3 +63,13 @@ ROUND 3, named before it is made
  handsteps.ts on 07307998 l.280 to 330 (placeOnMove,
  landingTickOf) and l.356 to 400 (moveOf); then print5 l.150 to
  300 (round 2 c).
+
+ROUND 3 MADE in part (6:43:57 AM MT): handsteps.ts l.280 to 330 and
+ l.356 to 400. placeOnMove l.296 to 309: it stands at move.from,
+ rides at the hold, goes to move.to, and once landed is at
+ move.to, all three numbers (l.307). landingTickOf l.312 to 317
+ reads move.to too. l.365 holds moveOf in a comment alone; its
+ own lines are not in the range I named.
+ROUND 4, named before it is made
+ handsteps.ts on 07307998 l.452 to 490 (moveOf at l.460); then
+ print5 l.150 to 300 (round 2 c, not yet made).
