@@ -36,3 +36,50 @@ ROUND 1, named at 10:21:18 AM MT, none made yet
      field names of one stack in it (names alone, no values but the
      tick). FORECAST: a stack holds mvFirst, mvNth, mvKind, mvSeat.
  The line ranges of source to read come in round 2, after 1c.
+
+ROUND 1 as read, written at 10:22:16 AM MT
+ 1a: my raws hold, for each a1 landing, a line that ends "nearest
+  free place of no crossing: x,z (N mm off, h H)". A "place" there
+  is an x,z at which some stack landed that night and where no stack
+  of the book lies then: the night's own places alone.
+ 1b: the ticks prints hold rows only under headings "PUSH seed 2
+  <name>'s pot at <tick> [hand]": tick, id, nth, world mm, drawn mm,
+  step, path ... (14,314 lines on 07307998, 14,291 on H).
+ 1c: mvFirst|mvNth under src: men/latestep.ts 124; men/reach.ts 721,
+  724, 727; table/handsteps.ts 321, 338, 351, 352, 372, 409, 470,
+  471 (and 71 lines under tools/table-scratch, not read).
+  The free-place words under src/scenes/table: 32 lines: index.ts
+  22, 27, 324, 325, 449; landing.ts 456; layout.ts 208, 227;
+  letgo.ts 673, 683, 789, 870, 876, 1280, 2707, 2717, 2722;
+  queries.ts 325, 438, 439, 450, 452, 453, 580, 612, 615, 628, 677;
+  warm.ts 6, 32, 90, 116. The pot-bound words: index.ts 168; warm.ts
+  52, 71. In my page probe "drawn at|mvFirst|mvNth": l.112, 123,
+  127; in my takes probe: none.
+ 1d: FORECAST STOOD. On each tree at each count 34 pot stacks, 30
+  drawn at their take p, 4 not: stack.Vince.9 (mvNth 0), .6 (1), .7
+  (2), .4 (3), all of Vince's call, mvFirst 14276. Off by, mm, at
+  14316 and 14320: Vince.9 187.16, 46.79; Vince.7 263.70, 117.20;
+  Vince.6 456.59, 284.58; Vince.4 450.29, 280.65 (the same on both
+  trees). So (ii) at 14316 and 14320 is MEASURED from my raws: 30 of
+  the 34 are drawn where their take has them, 3 others are not.
+ 1e: FORECAST STOOD (mvFirst, mvNth, mvKind, mvSeat are fields; also
+  pathT0, pathFly, pathSlide, pathThen, rest, mvSince).
+
+ROUND 2, named at 10:22:16 AM MT, none made yet
+ 2a. git show 07307998:src/scenes/table/handsteps.ts | sed -n
+     '300,480p' (how long a lander's flight is drawn).
+ 2b. grep -n '^PUSH' in the two ticks prints, cut to 120 letters
+     (the count at which each pot is taken away).
+ 2c. git show 07307998:<file> | sed -n, cut to 170 letters, of:
+     src/scenes/table/queries.ts 430-456, 574-632, 672-680;
+     src/scenes/table/letgo.ts 668-686, 786-791, 866-878, 1277-1282,
+      2702-2724;
+     src/scenes/table/landing.ts 452-458;
+     src/scenes/table/layout.ts 204-229;
+     src/scenes/table/index.ts 20-28, 164-170, 322-326, 447-450;
+     src/scenes/table/warm.ts 4-7, 30-33, 48-73, 88-91, 114-117.
+ 2d. /home/user/probes/still-strip-pot.mjs l.104-128 (my own probe:
+     how the page finds "drawn at").
+ 2e. git grep -n -E "pileAt|potPlace|potSpot|potAt" 07307998 --
+     src/scenes/table ':!*KEY*' | cut -d: -f2,3 (where a pot
+     lander's place is made), with a count.
