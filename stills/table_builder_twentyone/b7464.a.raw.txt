@@ -1,0 +1,31 @@
+COMMAND timeout 60 python3 /tmp/b7464_a.py
+stack.Donnie.4: nth 4 of the pot; pile of 18 (lowest last height 755 mm); first off its place 15675; first drawn at its end 15689 at 773.00 mm; at rest in the world 15704; last height 773.00 mm
+  the place under it: 764 to 770 mm, the last place of stack.You.9: nth 3; first off its place 15672; first drawn at its end 15693; at rest in the world 15703
+  the tick the place fills: 15693, 4 ticks after stack.Donnie.4 is first drawn at its end
+  tick | stack.Donnie.4 drawn x,y,z mm, at its end? | stack.You.9 drawn x,y,z mm, mm from its end (flat), at its end? | pieces of the pile drawn at their end, their drawn heights mm | the highest of them under stack.Donnie.4 | open under it, mm
+  15686 | -313.09,773.96,284.43 no | -278.49,770.64,267.09, 53.6, no | 1: 755 | 755 | -
+  15687 | -318.22,773.43,290.60 no | -289.32,769.68,276.31, 39.4, no | 1: 755 | 755 | -
+  15688 | -321.29,773.11,294.30 no | -298.48,768.86,284.12, 27.4, no | 1: 755 | 755 | -
+  15689 | -322.32,773.00,295.53 yes | -305.97,768.19,290.50, 17.5, no | 2: 755 761 | 761 | 6.00
+  15690 | -322.32,773.00,295.53 yes | -311.80,767.67,295.47, 9.9, no | 2: 755 761 | 761 | 6.00
+  15691 | -322.32,773.00,295.53 yes | -315.97,767.30,299.02, 4.4, no | 2: 755 761 | 761 | 6.00
+  15692 | -322.32,773.00,295.53 yes | -318.46,767.07,301.15, 1.1, no | 2: 755 761 | 761 | 6.00
+  15693 | -322.32,773.00,295.53 yes | -319.30,767.00,301.86, 0.0, yes | 3: 755 761 767 | 767 | 0.00
+  15694 | -322.32,773.00,295.53 yes | -319.30,767.00,301.86, 0.0, yes | 3: 755 761 767 | 767 | 0.00
+  15695 | -322.32,773.00,295.53 yes | -319.30,767.00,301.86, 0.0, yes | 3: 755 761 767 | 767 | 0.00
+stack.You.13: nth 24 of the pot; pile of 18 (lowest last height 755 mm); first off its place 15735; first drawn at its end 15751 at 833.00 mm; at rest in the world 15764; last height 833.00 mm
+  the place under it: 824 to 830 mm, the last place of stack.You.11: nth 23; first off its place 15732; first drawn at its end 15752; at rest in the world 15762
+  the tick the place fills: 15752, 1 ticks after stack.You.13 is first drawn at its end
+  tick | stack.You.13 drawn x,y,z mm, at its end? | stack.You.11 drawn x,y,z mm, mm from its end (flat), at its end? | pieces of the pile drawn at their end, their drawn heights mm | the highest of them under stack.You.13 | open under it, mm
+  15748 | -313.25,831.32,286.85 no | -304.33,825.26,288.56, 18.2, no | 12: 755 761 767 773 779 785 791 797 803 809 815 821 | 821 | -
+  15749 | -317.88,832.25,292.00 no | -309.71,826.02,294.40, 10.2, no | 12: 755 761 767 773 779 785 791 797 803 809 815 821 | 821 | -
+  15750 | -320.66,832.81,295.09 no | -313.56,826.56,298.57, 4.5, no | 12: 755 761 767 773 779 785 791 797 803 809 815 821 | 821 | -
+  15751 | -321.58,833.00,296.12 yes | -315.87,826.89,301.07, 1.1, no | 12: 755 761 767 773 779 785 791 797 803 809 815 821 | 821 | 6.00
+  15752 | -321.58,833.00,296.12 yes | -316.63,827.00,301.91, 0.0, yes | 13: 755 761 767 773 779 785 791 797 803 809 815 821 827 | 827 | 0.00
+  15753 | -321.58,833.00,296.12 yes | -316.63,827.00,301.91, 0.0, yes | 13: 755 761 767 773 779 785 791 797 803 809 815 821 827 | 827 | 0.00
+  15754 | -321.58,833.00,296.12 yes | -316.63,827.00,301.91, 0.0, yes | 13: 755 761 767 773 779 785 791 797 803 809 815 821 827 | 827 | 0.00
+out of order as drawn: the higher stack.Donnie.4 at its end on 15689, the lower stack.You.9 on 15693 (4 ticks); the world rests them on 15704 and 15703
+out of order as drawn: the higher stack.You.13 at its end on 15751, the lower stack.You.11 on 15752 (1 ticks); the world rests them on 15764 and 15762
+pairs of one pile where the higher is drawn at its end before the lower: 2
+ticks of a piece's drawn slide (first off its place to first drawn at its end, both counted): least 15 most 22
+EXIT 0

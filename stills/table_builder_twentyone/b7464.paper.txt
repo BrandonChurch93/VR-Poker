@@ -1,0 +1,179 @@
+B7464 (4): BY FILE ONLY, ZERO STARTS. (a) THE TWO PIECES OF THE
+COST TICK BY TICK; (b) THE ONE START I WOULD ASK NEXT, ON PAPER;
+(c) WHAT A STRIP OF THE COST'S TICKS FROM THE SEAT WOULD NEED
+The table's second builder, 10:59 PM MT, Dec 12, 2026 (clock
+read). No start was made and no line typed under src. Every
+number MEASURED by me on kept files by the commands named, READ
+in a file named, or a forecast said as one. NOT CAST by the
+first table. Headset: UNKNOWN against every number. Nothing
+called MET; nothing named, offered or laid. cea4e0a2 stays
+scratch and closed. No word here on how anything reads.
+
+MY MISS
+ m1. My papers called the place under each of the two pieces
+     "not yet filled". That is true of a piece drawn AT ITS END
+     there. I did not say that the piece meant for the place is
+     already drawn on its way into it on every one of the 5
+     ticks, 17.5 mm to 1.1 mm (flat) from its end (below).
+
+GUARD (my paper stands; I say which)
+ Nothing in B7464 differs from my paper. The lead's "counts" are
+ my ticks; my floors are 1,640 MB on memory's available column
+ and 2,000 MB free on /.
+
+(a) THE TWO PIECES, TICK BY TICK (cea4e0a2, seed 2, Sal's pot)
+ COMMAND timeout 60 python3 /tmp/b7464_a.py, EXIT 0, on the
+ kept file b7454.p1.potcast.cea4e0a2.s2.ticks.txt (sha256
+ d9ded7aa...a497); whole in b7464.a.raw.txt. Heights are the
+ file's drawn y of a stack, mm. A stack is 134 by 63 mm and 6
+ mm thick (kinds.ts l.39, READ). Both pieces are of the pile of
+ 18, lowest last height 755 mm.
+ 1. stack.Donnie.4, the pot's nth 4: first off its place 15,675;
+    first drawn at its end 15,689 at 773.00 mm, its last height;
+    the world rests it 15,704.
+    The place under it is the last place of stack.You.9, nth 3,
+    at 767 mm: first off 15,672; first drawn at its end 15,693;
+    the world rests it 15,703. THE PLACE FILLS ON 15,693, 4
+    ticks after stack.Donnie.4 is first drawn at its end.
+     tick    Donnie.4     at    You.9     You.9 mm    drawn at
+             drawn mm    end?   drawn mm  from its   their end
+                                           end, flat  under it
+     15,688   773.11     no     768.86      27.4     755
+     15,689   773.00     yes    768.19      17.5     755 761
+     15,690   773.00     yes    767.67       9.9     755 761
+     15,691   773.00     yes    767.30       4.4     755 761
+     15,692   773.00     yes    767.07       1.1     755 761
+     15,693   773.00     yes    767.00       0.0     755 761 767
+    Between the highest piece drawn at its end under it (761)
+    and it: 6.00 mm on 15,689 to 15,692, 0.00 mm from 15,693.
+    By arithmetic on those rows: the top of stack.You.9 as drawn
+    on its way (its height + 3 mm) is 1.19, 0.67, 0.30 and 0.07
+    mm above the underside of stack.Donnie.4 (770.00 mm) on the
+    four ticks. FOUND, NOT MENDED; no bar named.
+ 2. stack.You.13, nth 24: first off 15,735; first drawn at its
+    end 15,751 at 833.00 mm, its last height; the world rests it
+    15,764. The place under it is the last place of
+    stack.You.11, nth 23, at 827 mm: first off 15,732; first
+    drawn at its end 15,752; the world rests it 15,762. THE
+    PLACE FILLS ON 15,752, 1 tick after.
+     15,750   832.81     no     826.56       4.5     755 to 821
+     15,751   833.00     yes    826.89       1.1     755 to 821
+     15,752   833.00     yes    827.00       0.0     755 to 827
+    Between the highest drawn at its end under it (821) and it:
+    6.00 mm on 15,751, 0.00 mm from 15,752. The top of
+    stack.You.11 on 15,751 is 0.11 mm under its underside.
+ Pairs of one pile where the higher is drawn at its end before
+ the lower: 2 on this pot, these two. A piece's drawn slide is
+ 15 to 22 ticks, first off to first at its end.
+ NOT READ: the same count of a piece on its way drawn through
+ one at its end, on other pairs, on 1679c4e3 or on 07307998.
+
+ WHETHER ANOTHER ORDER OF DRAWING WOULD TAKE THE COST AWAY
+ READ in onmove.ts and handsteps.ts at cea4e0a2; nothing typed;
+ nothing run. What each order would draw is by paper.
+ Why the two orders differ (READ): the height is by the world's
+ order (onmove.ts l.40 to l.57, underYet: the way's end tick,
+ l.51). The tick a piece is drawn at its end is its own slide's
+ (l.206, landingTickOf): it leaves on first + 3 x nth + 1
+ (handsteps.ts l.467) and slides max(12, ceil(2 x way / 50 mm))
+ ticks (l.247, l.308), by the length of its own way. A piece
+ that leaves 3 ticks later and slides 4 or more ticks fewer is
+ drawn at its end first: here 7 ticks fewer and 4 fewer.
+ A. The height by the drawn order of arriving. NOT taken away,
+    by paper: each of the two pairs would be drawn at one
+    another's last height until the world rests them, and then
+    each is drawn where the world has it (l.208): 2 steps of 6
+    mm a pair. And the count turns on itself: a piece's tick of
+    arriving is from its landing height, which is from the
+    count.
+ B. The higher piece leaves later, so that it is drawn at its
+    end no sooner than the lower (a later leave is the move's
+    cutAt, as aloneFrom, l.90, sets one today). TAKEN AWAY, by
+    paper, on this pot; the price: stack.Donnie.4 stands 4
+    ticks longer where it lay and stack.You.13 1 tick, so the
+    pieces are no longer drawn off one each 3rd tick (f5 of my
+    forecast would fall on 2 of 34). By the file no new pair
+    comes of it here: the next higher pieces of that pile are
+    first drawn at their end after 15,700 and on 15,756. A
+    slower slide in place of a later leave is not onmove.ts's:
+    the slide's ticks are handsteps.ts l.247.
+ C. The higher piece drawn one place lower until the lower is
+    drawn at its end, then up 6 mm. NOT taken away, by paper: a
+    step of 6 mm on each of the 2 pieces (2 steps where the
+    scratch has 61). It needs the tick in landingOf (l.66),
+    which has none today.
+ NOT READ: any of A, B, C on another night or another pot; what
+ B or C costs a drawing in time (each needs the arriving tick
+ of every lower stack of its pile).
+
+(b) THE ONE START I WOULD ASK NEXT (on paper; not run)
+ ONE start of FOUR processes, one at a time, git only between
+ them (a heartbeat on the beat branch between two of them):
+  p1. on cea4e0a2: node_modules/.bin/tsc --noEmit (the type
+      check). Kept readings on other trees: 5 to 7 s on 7
+      starts and once 29.0 s. Low 5 s, high 30 s.
+  p2. on cea4e0a2: NO_COLOR=1 npx vitest run --project unit
+      with the other 9 test files: men.followhand,
+      men.moneyhand, scene.sal.body-wholestep,
+      scene.sal.b720-hand-rule, table.fansteps, table.touchlate,
+      table.touchtick, table.turnshort, table.twonights. The
+      helper tests/men.reach.helpers.ts is no test file: of
+      the nine, the two men.* files load it (READ: 1 and 2
+      lines name it).
+      Kept seconds a file, from groups on other trees: fansteps
+      281 to 314, touchlate 99 to 103, touchtick 40 to 42,
+      twonights 188 to 193. For the other 5 files I hold NO
+      reading. Low 320 s, high 900 s: a guess, said as one.
+      On 4 cores vitest runs files side by side: ONE vitest,
+      more than one worker under it.
+  p3. on cea4e0a2: the probe zz_potcast, seed 2, in a SECOND
+      PRINT: its l.248 writes rows only for a pot with a piece
+      that goes alone, so one line of the probe (mine, untracked,
+      outside the tree) would be changed to write every pot's
+      rows; typed only on the lead's word. Low 195, high 225 s.
+  p4. on 1679c4e3: the same second print. Low 195, high 225 s.
+      Without it the 4 pots are read with the change only: I
+      hold no rows of them without it.
+ Low 715 s, high 1,380 s; bound at 25 percent over the high:
+ 1,725 s. If a process ends other than 0 the next is not
+ started. Floors read before each process; memory and / read
+ each second.
+ WHAT IT CANNOT GIVE: whose a red in p2 is (no reading of the 9
+ files on 1679c4e3 beside it; kept greens are of other trees);
+ any night but seed 2; the change alone on the joined top; a
+ picture; the headset; the rest of the unit rows; a build.
+ A SMALLER ONE, if the lead would rather: p1, p2, p3 only: low
+ 520 s, high 1,155 s, bound 1,444 s; it cannot say what the
+ change changed on the 4 pots, only what is drawn with it.
+
+(c) WHAT A STRIP OF THE COST'S TICKS FROM THE SEAT WOULD NEED
+ (on paper; a start of its own, not asked here)
+ Tree: cea4e0a2 alone. Tier: rough. Every reading of this pot
+ by me is on rough (the probe, strips S1 and S2), and my kept
+ seconds are rough's; on film: NOT READ. Format seatStill,
+ 2,720 x 1,530, from the player's eyes, as S2.
+ Ticks, each tick, none left out: 15,688 to 15,693 (the tick
+ before, the 4 of the cost, the tick the place fills) and
+ 15,750 to 15,752 (before, the 1, filled). 9 stills at the
+ least. With one tick more before and after the first run
+ (15,687 to 15,694): 11, as my B7441 paper had it.
+ Two processes, one at a time: the takes (the probe
+ zz_donnietake with those ticks, 8 s kept for 14) and one page
+ (still-strip-pot.mjs, 187 s kept for 14 pictures, 6.5 s of it
+ the page's load). For 9: low 125 s, high 150 s. For 11: low
+ 150 s, high 175 s. Bound at 25 percent over: 188 s and 219 s.
+ On the sheet: one row, cuts at drawn size about the pile of
+ 18, no label drawn in; whole pictures kept on / and not pushed
+ (B7290 (4)), about 6.5 MB each. At those piles 6 mm is 7.9 to
+ 8.3 px in the whole picture (B7417's page). To no reader; the
+ lead views it first (B7417 (5)).
+ WHAT IT CANNOT GIVE: the headset; the film tier; the row of
+ 1679c4e3 on the same ticks to lay beside it (a second page on
+ another tree: 9 or 11 stills more, about as many seconds
+ again); motion between two ticks.
+
+AS THEY STAND
+ 07307998 the joined top, unchanged. 1679c4e3 scratch, not
+ offered. cea4e0a2 scratch, not offered, closed. 34cd2458 the
+ first table's by name, not closed. twentyone/local-fan-fourth
+ 7a5b884d at rest, clean. Nothing started; nothing typed.

@@ -1,0 +1,45 @@
+# B7464 (4)(a): by file, no start. The ticks file of B7454's p1 (cea4e0a2). The two pieces of the cost, tick by tick:
+# the drawn height, the place under it, and the tick that place fills.
+import math
+from collections import defaultdict
+F='/home/user/prints/b7454.p1.potcast.cea4e0a2.s2.ticks.txt'
+rows=defaultdict(dict)
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    rows[c[1]][int(c[0])]=dict(nth=int(c[2]),w=tuple(float(v) for v in c[3].split(',')),d=tuple(float(v) for v in c[4].split(',')),path=c[6])
+ids=sorted(rows)
+info={}
+for i in ids:
+    r=rows[i]; ts=sorted(r); fin=r[ts[-1]]['d']
+    Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+    Lw=next((t for t in ts if r[t]['path']=='rest'),None)
+    off=next((t for t in ts if math.dist(r[t]['d'],r[ts[0]]['d'])>0.005),None)
+    info[i]=dict(Ld=Ld,Lw=Lw,fin=fin,nth=r[ts[0]]['nth'],off=off)
+def pile(i): return [j for j in ids if math.hypot(info[j]['fin'][0]-info[i]['fin'][0],info[j]['fin'][2]-info[i]['fin'][2])<25]
+def at(i,t):
+    r=rows[i]; ts=sorted(r); return r[t] if t in r else (r[ts[-1]] if t>ts[-1] else r[ts[0]])
+for X,(a,b) in (('stack.Donnie.4',(15686,15695)),('stack.You.13',(15748,15754))):
+    v=pile(X); x=info[X]; base=min(info[j]['fin'][1] for j in v)
+    L=next(j for j in v if abs(info[j]['fin'][1]-(x['fin'][1]-6.0))<0.005)
+    l=info[L]
+    print('%s: nth %d of the pot; pile of %d (lowest last height %.0f mm); first off its place %d; first drawn at its end %d at %.2f mm; at rest in the world %d; last height %.2f mm'%(X,x['nth'],len(v),base,x['off'],x['Ld'],at(X,x['Ld'])['d'][1],x['Lw'],x['fin'][1]))
+    print('  the place under it: %.0f to %.0f mm, the last place of %s: nth %d; first off its place %d; first drawn at its end %d; at rest in the world %d'%(l['fin'][1]-3,l['fin'][1]+3,L,l['nth'],l['off'],l['Ld'],l['Lw']))
+    print('  the tick the place fills: %d, %d ticks after %s is first drawn at its end'%(l['Ld'],l['Ld']-x['Ld'],X))
+    print('  tick | %s drawn x,y,z mm, at its end? | %s drawn x,y,z mm, mm from its end (flat), at its end? | pieces of the pile drawn at their end, their drawn heights mm | the highest of them under %s | open under it, mm'%(X,L,X))
+    for t in range(a,b+1):
+        dx=at(X,t)['d']; dl=at(L,t)['d']
+        there=sorted((at(j,t)['d'][1],j) for j in v if t>=info[j]['Ld'] and j!=X)
+        xin=t>=x['Ld']; lin=t>=l['Ld']
+        under=[h for h,j in there if h<dx[1]-0.005]
+        top=max(under) if under else None
+        gap=(dx[1]-3.0)-(top+3.0) if (xin and top is not None) else None
+        print('  %d | %.2f,%.2f,%.2f %s | %.2f,%.2f,%.2f, %.1f, %s | %d: %s | %s | %s'%(t,dx[0],dx[1],dx[2],'yes' if xin else 'no',dl[0],dl[1],dl[2],math.hypot(dl[0]-l['fin'][0],dl[2]-l['fin'][2]),'yes' if lin else 'no',len(there),' '.join('%.0f'%h for h,j in there),('%.0f'%top) if top is not None else '-',('%.2f'%gap) if gap is not None else '-'))
+# every pair of one pile whose drawn order of arriving is not the world's order of rest
+n=0
+for i in ids:
+    for j in pile(i):
+        if info[j]['fin'][1]<info[i]['fin'][1] and info[j]['Ld']>info[i]['Ld']: n+=1; print('out of order as drawn: the higher %s at its end on %d, the lower %s on %d (%d ticks); the world rests them on %d and %d'%(i,info[i]['Ld'],j,info[j]['Ld'],info[j]['Ld']-info[i]['Ld'],info[i]['Lw'],info[j]['Lw']))
+print('pairs of one pile where the higher is drawn at its end before the lower:',n)
+sl=[(info[i]['Ld']-info[i]['off']+1) for i in ids]
+print('ticks of a piece\'s drawn slide (first off its place to first drawn at its end, both counted): least',min(sl),'most',max(sl))
