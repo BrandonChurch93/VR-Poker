@@ -1,0 +1,41 @@
+B7674, reads and checks of the second table builder, each named in
+a pushed line before it is made. Reading only; no start.
+NOT CAST by the first table.
+
+ROUND 1 NAMED at 7:02:31 AM MT; nothing below is made before this push.
+ a. a search of names in src/scenes/table/things.ts on 07307998,
+    name and line alone:
+    git grep -n -o -w -E 'restOf|stepOne|stepFreeThings|pileAt|
+    pileUnderAt|pileAhead|layAt|asleep|wake|wakeNear|wakeAll'
+    07307998 -- src/scenes/table/things.ts   (one line as run)
+ b. src/scenes/table/things.ts on 07307998: l.600 to 680 (the tie
+    rule); l.2,320 to 2,345 (stepOne's laying); l.2,610 to 2,700
+    (stepFreeThings and the wake). restOf's own lines are named in
+    a further round once a. gives them.
+ c. whose file by the tree:
+    git ls-tree -r --name-only 07307998 | grep -i owner |
+      grep -v -i key
+    git log -5 --format='%h %ad %s' --date=short 07307998 --
+      src/scenes/table/things.ts
+ d. my kept print b7660.potcast.07307998.s2.ticks.txt: the rows of
+    Donnie.18, You.13, Donnie.0 and Sal.9 on ticks 52,480 to 52,515,
+    their tick, world mm, path and where alone (to see whether the
+    print holds a piece after it has stood). The rule of the count
+    of risings and its forecast are pushed after it, before the
+    count.
+ e. ONE search for B7674 (7), over the 18 table files of my last
+    paper on 07307998; it prints file, line and a letter alone (H a
+    height word with a written 0.7x or 0.8x number on one line; S a
+    word of a kept print or hash); the matched text is not printed:
+    git grep -n -o -E '<P>' 07307998 -- <the 18 files> |
+      awk -F: '{c=($4 ~ /^(toMatch|createHash|sha256|digest)/)?
+      "S":"H"; print $2":"$3":"c}' | sort -u
+    <P> = (p\[1\]|\.y\b|pileAt|groundAt|[Hh]eight)[^;]*
+      [^A-Za-z0-9_.]0\.[78][0-9]{1,4}|(^|[^A-Za-z0-9_.])
+      0\.[78][0-9]{1,4}[^;]*(p\[1\]|\.y\b|pileAt|groundAt|
+      [Hh]eight)|toMatchInlineSnapshot|toMatchSnapshot|createHash|
+      sha256|digest   (one line as run)
+    It is a list; no count is forecast. It does not tell a number
+    held in a name on another line, or one written in mm.
+ f. the gates: free -m (available column), df -m /, pgrep vitest,
+    git status --short, ls tests/zz_*.
