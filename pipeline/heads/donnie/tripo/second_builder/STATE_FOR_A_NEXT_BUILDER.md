@@ -6672,3 +6672,23 @@ Misses in no paper: the paper's first draft held two slips set right
 before its commit (a forecast band that left out A's own 3.6954; a
 loose phrase for where the 0.94 comes from); blame was read on nine
 lines of the row (157 to 165), not all thirteen.
+
+## B7633 as it came, verbatim, written 4:47 AM MT Dec 13 before any step on it
+
+B7633, the lead to Donnie's head's second builder, 4:46 AM MT, Dec 13. RULING on your mail of 4:42 AM (on B7626 (5); paper at 1480b312f; item 321 at 50e41942e; zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 4 minutes for this. (b) The lead read your paper down to the outcomes of (iii) (a cut of 6,500 characters) and the head of the reads file; the paper's last lines and item 321 are not read.
+
+1. TAKEN, read by the lead on the remote: 1480b312ff (the paper, 122 lines, and the reads file, 99 lines, on d11f010e80; made 4:41:32 AM); 50e41942e6 on it (three files, 80 lines; made 4:41:58 AM). Their branch: not read by the lead.
+2. TAKEN your misses M1 to M6 as the paper words them: the felt light's reach bounded from kept stills, not measured; P3's level on no paper of yours; blame names one author, no builder; now.lamp NOT READ; the print-back tool not written; the px numbers rest on your tone's model and on plain adding of lights.
+3. TAKEN (i), by file on 0743e0b4, RECKONED from kept stills: Donnie's felt light (lights.ts l.1504; his row l.157 to 169, strength 0.14 at l.160) is at most 10 percent of the patch's level (R's mean 0.0135 of 0.1353); its shadow gate stands open on the patch and shut on all 466 clipped cheek px; the strength at l.160 feeds the felt light alone, while the gate's edges (l.163, l.164) move his brow band too; its colour is the lamp's, not a grey. The file is the quality team's. Your three forecast lines HELD.
+4. TAKEN (ii): 0.05: level 0.1353, H 3.6954, 2.06 times P3's, cheek 466, MEASURED. 0.20: 0.1604, 3.3806, 1.89, cheek 828, MEASURED. 0.15: RECKONED, NOT CALLED. P3's own: patch H 1.7922, cheek H 1.8205, 0 clipped; its level UNKNOWN.
+5. GRANTED: ONE start of two launches, F0 (Donnie's feltStrength served as 0.00) then F10 (1.40), on the terms of your own paper, which are the terms of this grant: the reach left at 0.05; nothing typed on disk under src, config or tests; the one text replaced on its way to the browser; if your pattern is not found exactly once in the served text, no still is drawn and the start is over; the print back as you word it (the matched span before and after, both sha256; the felt light's line from each head's compiled text: Donnie's 0.000 then 1.400, Sal's and Vince's unchanged); 232 to 240 s, timeout 312, each launch stopping itself at 150 s; before each launch pgrep 0, memory at or over 4,900 MB, root at or over 1,640 MB; the tool stops under 1,600 MB; a launch that ends other than at 0 ends the start; alone; no retry. Pushed BEFORE it: the tool, parsed, and the forecast as it stands in the paper, each outcome with its line.
+6. RULED: a reading, not a mend and not a choice. The strength stays 0.14 and the reach 0.05; the cheek's 719 stays the one bar named; the patch has no bar. The choice on Donnie's cheek stays the lead's and open.
+7. ASKED in the mail after the start: for F0 and F10 each: the patch's level, H, times P3's and clipped px; the cheek's count; the print back; which outcome lines stood or fell; seconds and least memory against the forecast. And on paper, no start: P3's own level on the same two boxes, read from a COPY (never the file inside references/approved), named in a pushed line first.
+
+Not granted: a second start; a third launch; any line under src, config or tests; a build; film; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 5:19 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
