@@ -1,0 +1,877 @@
+{
+ "what": "B7508 (5): kept stills alone; part 1 MEASURED, part 2 a MODEL on still A",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "P3": {
+  "PATCH": 1.7922,
+  "CHEEK": 1.8205
+ },
+ "measured": {
+  "A": {
+   "PATCH": {
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "H": 3.6954,
+    "clippedPx": 0,
+    "overP3": 2.0619
+   },
+   "CHEEK": {
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "H": 1.9404,
+    "clippedPx": 466,
+    "overP3": 1.0659
+   },
+   "PATCH_over_CHEEK": 1.9045
+  },
+  "T": {
+   "PATCH": {
+    "means": [
+     157.7,
+     85.4,
+     59.5
+    ],
+    "H": 3.6804,
+    "clippedPx": 0,
+    "overP3": 2.0536
+   },
+   "CHEEK": {
+    "means": [
+     206.8,
+     126.2,
+     92.9
+    ],
+    "H": 2.9363,
+    "clippedPx": 0,
+    "overP3": 1.6129
+   },
+   "PATCH_over_CHEEK": 1.2534
+  },
+  "F": {
+   "PATCH": {
+    "means": [
+     159.4,
+     86.1,
+     60.1
+    ],
+    "H": 3.7114,
+    "clippedPx": 0,
+    "overP3": 2.0709
+   },
+   "CHEEK": {
+    "means": [
+     242.4,
+     178.6,
+     148.0
+    ],
+    "H": 1.9525,
+    "clippedPx": 466,
+    "overP3": 1.0725
+   },
+   "PATCH_over_CHEEK": 1.9008
+  },
+  "H": {
+   "PATCH": {
+    "means": [
+     147.8,
+     78.4,
+     54.2
+    ],
+    "H": 3.8325,
+    "clippedPx": 0,
+    "overP3": 2.1384
+   },
+   "CHEEK": {
+    "means": [
+     242.7,
+     178.2,
+     147.1
+    ],
+    "H": 1.9759,
+    "clippedPx": 369,
+    "overP3": 1.0854
+   },
+   "PATCH_over_CHEEK": 1.9396
+  },
+  "N": {
+   "PATCH": {
+    "means": [
+     59.3,
+     22.8,
+     13.6
+    ],
+    "H": 5.4663,
+    "clippedPx": 0,
+    "overP3": 3.0501
+   },
+   "CHEEK": {
+    "means": [
+     230.1,
+     159.2,
+     126.6
+    ],
+    "H": 2.2211,
+    "clippedPx": 84,
+    "overP3": 1.22
+   },
+   "PATCH_over_CHEEK": 2.4611
+  },
+  "G": {
+   "PATCH": {
+    "means": [
+     149.4,
+     88.4,
+     75.4
+    ],
+    "H": 3.0635,
+    "clippedPx": 0,
+    "overP3": 1.7094
+   },
+   "CHEEK": {
+    "means": [
+     242.0,
+     181.5,
+     157.7
+    ],
+    "H": 1.8913,
+    "clippedPx": 291,
+    "overP3": 1.0389
+   },
+   "PATCH_over_CHEEK": 1.6198
+  },
+  "K": {
+   "PATCH": {
+    "means": [
+     109.2,
+     43.0,
+     30.5
+    ],
+    "H": 6.3342,
+    "clippedPx": 0,
+    "overP3": 3.5343
+   },
+   "CHEEK": {
+    "means": [
+     220.7,
+     129.4,
+     100.8
+    ],
+    "H": 3.1773,
+    "clippedPx": 8,
+    "overP3": 1.7453
+   },
+   "PATCH_over_CHEEK": 1.9936
+  },
+  "R80": {
+   "PATCH": {
+    "means": [
+     144.0,
+     86.5,
+     60.2
+    ],
+    "H": 2.9454,
+    "clippedPx": 0,
+    "overP3": 1.6435
+   },
+   "CHEEK": {
+    "means": [
+     235.4,
+     180.4,
+     149.7
+    ],
+    "H": 1.8009,
+    "clippedPx": 25,
+    "overP3": 0.9892
+   },
+   "PATCH_over_CHEEK": 1.6355
+  },
+  "R67": {
+   "PATCH": {
+    "means": [
+     131.1,
+     86.1,
+     59.6
+    ],
+    "H": 2.4257,
+    "clippedPx": 0,
+    "overP3": 1.3535
+   },
+   "CHEEK": {
+    "means": [
+     226.8,
+     179.9,
+     149.2
+    ],
+    "H": 1.6706,
+    "clippedPx": 6,
+    "overP3": 0.9177
+   },
+   "PATCH_over_CHEEK": 1.452
+  },
+  "Xfelt": {
+   "PATCH": {
+    "means": [
+     155.2,
+     83.2,
+     57.8
+    ],
+    "H": 3.715,
+    "clippedPx": 0,
+    "overP3": 2.0729
+   },
+   "CHEEK": {
+    "means": [
+     243.6,
+     180.1,
+     149.4
+    ],
+    "H": 1.9452,
+    "clippedPx": 466,
+    "overP3": 1.0685
+   },
+   "PATCH_over_CHEEK": 1.9098
+  },
+  "Y": {
+   "PATCH": {
+    "means": [
+     161.0,
+     87.4,
+     61.1
+    ],
+    "H": 3.6889,
+    "clippedPx": 0,
+    "overP3": 2.0583
+   },
+   "CHEEK": {
+    "means": [
+     244.7,
+     181.5,
+     150.8
+    ],
+    "H": 1.936,
+    "clippedPx": 476,
+    "overP3": 1.0634
+   },
+   "PATCH_over_CHEEK": 1.9054
+  }
+ },
+ "model": {
+  "A again by the model (must give 3.6954 and 1.9404)": {
+   "PATCH": {
+    "H": 3.6954,
+    "clippedPx": 0,
+    "overP3": 2.0619,
+    "meanLinear": [
+     0.3607,
+     0.0976,
+     0.0474
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.9045
+  },
+  "look: gain 1, 1, 1": {
+   "PATCH": {
+    "H": 3.0414,
+    "clippedPx": 0,
+    "overP3": 1.697,
+    "meanLinear": [
+     0.3192,
+     0.1049,
+     0.0509
+    ]
+   },
+   "CHEEK": {
+    "H": 1.597,
+    "clippedPx": 0,
+    "overP3": 0.8772,
+    "meanLinear": [
+     0.8075,
+     0.5056,
+     0.34
+    ]
+   },
+   "PATCH_over_CHEEK": 1.9044
+  },
+  "look: gain 1.065, 0.965, 0.965 (half)": {
+   "PATCH": {
+    "H": 3.3566,
+    "clippedPx": 0,
+    "overP3": 1.8729,
+    "meanLinear": [
+     0.3399,
+     0.1013,
+     0.0491
+    ]
+   },
+   "CHEEK": {
+    "H": 1.7625,
+    "clippedPx": 0,
+    "overP3": 0.9681,
+    "meanLinear": [
+     0.86,
+     0.4879,
+     0.3281
+    ]
+   },
+   "PATCH_over_CHEEK": 1.9045
+  },
+  "look: exposure 1.5": {
+   "PATCH": {
+    "H": 3.1047,
+    "clippedPx": 0,
+    "overP3": 1.7323,
+    "meanLinear": [
+     0.5391,
+     0.1737,
+     0.0892
+    ]
+   },
+   "CHEEK": {
+    "H": 1.6375,
+    "clippedPx": 1040,
+    "overP3": 0.8995,
+    "meanLinear": [
+     0.9735,
+     0.5945,
+     0.4451
+    ]
+   },
+   "PATCH_over_CHEEK": 1.896
+  },
+  "look: exposure 2.0": {
+   "PATCH": {
+    "H": 2.6983,
+    "clippedPx": 0,
+    "overP3": 1.5056,
+    "meanLinear": [
+     0.67,
+     0.2483,
+     0.1358
+    ]
+   },
+   "CHEEK": {
+    "H": 1.4799,
+    "clippedPx": 1276,
+    "overP3": 0.8129,
+    "meanLinear": [
+     0.9925,
+     0.6706,
+     0.5361
+    ]
+   },
+   "PATCH_over_CHEEK": 1.8233
+  },
+  "look: exposure 3.0": {
+   "PATCH": {
+    "H": 2.213,
+    "clippedPx": 48,
+    "overP3": 1.2348,
+    "meanLinear": [
+     0.832,
+     0.376,
+     0.2302
+    ]
+   },
+   "CHEEK": {
+    "H": 1.3222,
+    "clippedPx": 1521,
+    "overP3": 0.7263,
+    "meanLinear": [
+     0.9999,
+     0.7562,
+     0.6506
+    ]
+   },
+   "PATCH_over_CHEEK": 1.6737
+  },
+  "tone step: no curve, the gain kept": {
+   "PATCH": {
+    "H": 3.1252,
+    "clippedPx": 0,
+    "overP3": 1.7438,
+    "meanLinear": [
+     0.3018,
+     0.0966,
+     0.055
+    ]
+   },
+   "CHEEK": {
+    "H": 2.3367,
+    "clippedPx": 1089,
+    "overP3": 1.2835,
+    "meanLinear": [
+     0.9353,
+     0.4003,
+     0.2252
+    ]
+   },
+   "PATCH_over_CHEEK": 1.3374
+  },
+  "tone step: no curve, gain 1, 1, 1": {
+   "PATCH": {
+    "H": 2.5721,
+    "clippedPx": 0,
+    "overP3": 1.4352,
+    "meanLinear": [
+     0.2671,
+     0.1038,
+     0.0591
+    ]
+   },
+   "CHEEK": {
+    "H": 2.1035,
+    "clippedPx": 989,
+    "overP3": 1.1555,
+    "meanLinear": [
+     0.9054,
+     0.4304,
+     0.2422
+    ]
+   },
+   "PATCH_over_CHEEK": 1.2228
+  },
+  "tone step: the curve on the luma alone, the gain kept": {
+   "PATCH": {
+    "H": 3.1275,
+    "clippedPx": 0,
+    "overP3": 1.7451,
+    "meanLinear": [
+     0.3266,
+     0.1044,
+     0.0594
+    ]
+   },
+   "CHEEK": {
+    "H": 2.3778,
+    "clippedPx": 1254,
+    "overP3": 1.3061,
+    "meanLinear": [
+     0.9762,
+     0.4105,
+     0.231
+    ]
+   },
+   "PATCH_over_CHEEK": 1.3153
+  },
+  "a light's level: lamp-bounce times 1.5 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.2263,
+    "clippedPx": 0,
+    "overP3": 1.8002,
+    "meanLinear": [
+     0.5012,
+     0.1554,
+     0.0786
+    ]
+   },
+   "CHEEK": {
+    "H": 1.8382,
+    "clippedPx": 683,
+    "overP3": 1.0097,
+    "meanLinear": [
+     0.9381,
+     0.5103,
+     0.3553
+    ]
+   },
+   "PATCH_over_CHEEK": 1.7551
+  },
+  "a light's level: lamp-bounce times 2.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 2.8728,
+    "clippedPx": 0,
+    "overP3": 1.6029,
+    "meanLinear": [
+     0.6131,
+     0.2134,
+     0.1133
+    ]
+   },
+   "CHEEK": {
+    "H": 1.7529,
+    "clippedPx": 874,
+    "overP3": 0.9629,
+    "meanLinear": [
+     0.9552,
+     0.5449,
+     0.3909
+    ]
+   },
+   "PATCH_over_CHEEK": 1.6389
+  },
+  "a light's level: fill times 2.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.5096,
+    "clippedPx": 0,
+    "overP3": 1.9583,
+    "meanLinear": [
+     0.4153,
+     0.1183,
+     0.0582
+    ]
+   },
+   "CHEEK": {
+    "H": 1.904,
+    "clippedPx": 510,
+    "overP3": 1.0459,
+    "meanLinear": [
+     0.9222,
+     0.4844,
+     0.3297
+    ]
+   },
+   "PATCH_over_CHEEK": 1.8433
+  },
+  "a light's level: fill times 4.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.1884,
+    "clippedPx": 0,
+    "overP3": 1.779,
+    "meanLinear": [
+     0.513,
+     0.1609,
+     0.0818
+    ]
+   },
+   "CHEEK": {
+    "H": 1.8375,
+    "clippedPx": 688,
+    "overP3": 1.0093,
+    "meanLinear": [
+     0.9382,
+     0.5106,
+     0.3556
+    ]
+   },
+   "PATCH_over_CHEEK": 1.7352
+  },
+  "a light's level: man-fill times 4.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.6293,
+    "clippedPx": 0,
+    "overP3": 2.0251,
+    "meanLinear": [
+     0.3799,
+     0.1047,
+     0.051
+    ]
+   },
+   "CHEEK": {
+    "H": 1.8969,
+    "clippedPx": 549,
+    "overP3": 1.042,
+    "meanLinear": [
+     0.924,
+     0.4871,
+     0.3324
+    ]
+   },
+   "PATCH_over_CHEEK": 1.9133
+  },
+  "a light's level: man-fill times 10.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.5032,
+    "clippedPx": 0,
+    "overP3": 1.9547,
+    "meanLinear": [
+     0.4172,
+     0.1191,
+     0.0586
+    ]
+   },
+   "CHEEK": {
+    "H": 1.8191,
+    "clippedPx": 716,
+    "overP3": 0.9992,
+    "meanLinear": [
+     0.9422,
+     0.518,
+     0.363
+    ]
+   },
+   "PATCH_over_CHEEK": 1.9258
+  },
+  "a light's level: felt term times 3.0 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.5306,
+    "clippedPx": 0,
+    "overP3": 1.97,
+    "meanLinear": [
+     0.409,
+     0.1159,
+     0.0569
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9273,
+    "clippedPx": 466,
+    "overP3": 1.0587,
+    "meanLinear": [
+     0.916,
+     0.4753,
+     0.321
+    ]
+   },
+   "PATCH_over_CHEEK": 1.8319
+  },
+  "a light's level: man-top times 0.5 (level only, its colour not modelled)": {
+   "PATCH": {
+    "H": 3.7102,
+    "clippedPx": 0,
+    "overP3": 2.0702,
+    "meanLinear": [
+     0.3564,
+     0.0961,
+     0.0466
+    ]
+   },
+   "CHEEK": {
+    "H": 2.2299,
+    "clippedPx": 0,
+    "overP3": 1.2249,
+    "meanLinear": [
+     0.8081,
+     0.3624,
+     0.2218
+    ]
+   },
+   "PATCH_over_CHEEK": 1.6638
+  },
+  "the PATCH's level alone times 1.500 (a light on the patch's place)": {
+   "PATCH": {
+    "H": 3.1047,
+    "clippedPx": 0,
+    "overP3": 1.7323,
+    "meanLinear": [
+     0.5391,
+     0.1737,
+     0.0892
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.6
+  },
+  "the PATCH's level alone times 2.000 (a light on the patch's place)": {
+   "PATCH": {
+    "H": 2.6983,
+    "clippedPx": 0,
+    "overP3": 1.5056,
+    "meanLinear": [
+     0.67,
+     0.2483,
+     0.1358
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.3906
+  },
+  "the PATCH's level alone times 3.000 (a light on the patch's place)": {
+   "PATCH": {
+    "H": 2.213,
+    "clippedPx": 48,
+    "overP3": 1.2348,
+    "meanLinear": [
+     0.832,
+     0.376,
+     0.2302
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.1405
+  },
+  "the PATCH's level alone times 4.137 (a light on the patch's place)": {
+   "PATCH": {
+    "H": 1.9142,
+    "clippedPx": 274,
+    "overP3": 1.0681,
+    "meanLinear": [
+     0.9259,
+     0.4837,
+     0.3266
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 0.9865
+  },
+  "the PATCH's red alone times 0.9 (the head's picture or a place step)": {
+   "PATCH": {
+    "H": 3.3173,
+    "clippedPx": 0,
+    "overP3": 1.851,
+    "meanLinear": [
+     0.3209,
+     0.0967,
+     0.0467
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.7096
+  },
+  "the PATCH's red alone times 0.8 (the head's picture or a place step)": {
+   "PATCH": {
+    "H": 2.9222,
+    "clippedPx": 0,
+    "overP3": 1.6305,
+    "meanLinear": [
+     0.2803,
+     0.0959,
+     0.046
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.506
+  },
+  "the PATCH's red alone times 0.7 (the head's picture or a place step)": {
+   "PATCH": {
+    "H": 2.5138,
+    "clippedPx": 0,
+    "overP3": 1.4026,
+    "meanLinear": [
+     0.2392,
+     0.0951,
+     0.0454
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.2955
+  },
+  "the PATCH's red alone times 0.6 (the head's picture or a place step)": {
+   "PATCH": {
+    "H": 2.0964,
+    "clippedPx": 0,
+    "overP3": 1.1697,
+    "meanLinear": [
+     0.1979,
+     0.0944,
+     0.0447
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 1.0804
+  },
+  "the PATCH's red alone times 0.5 (the head's picture or a place step)": {
+   "PATCH": {
+    "H": 1.6755,
+    "clippedPx": 0,
+    "overP3": 0.9349,
+    "meanLinear": [
+     0.1569,
+     0.0936,
+     0.0441
+    ]
+   },
+   "CHEEK": {
+    "H": 1.9404,
+    "clippedPx": 374,
+    "overP3": 1.0659,
+    "meanLinear": [
+     0.9125,
+     0.4702,
+     0.3162
+    ]
+   },
+   "PATCH_over_CHEEK": 0.8635
+  }
+ },
+ "beforeTheToneStep_A": {
+  "PATCH": {
+   "level": 0.1353,
+   "H": 2.5721
+  },
+  "CHEEK": {
+   "level": 0.5597,
+   "H": 2.5616
+  }
+ },
+ "seconds": 2.7
+}
