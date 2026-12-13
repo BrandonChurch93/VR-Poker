@@ -114,3 +114,21 @@ ROUND 6 NAMED at 7:07:05 AM MT; nothing below is made before this push.
     l.393 to 414) with the size and the turn read in a., for the
     pairs Vince.2 over Donnie.18's middle and Donnie.18 over
     Vince.2's middle, from the rows of 52,499. L4 is its forecast.
+
+ROUND 6 MADE (a. and b. made). The stack is a box 134 by 6 by 63 mm
+ (kinds.ts l.39); yawOf l.166 to 170. L4 STOOD by the reckoning:
+ Vince.2's outline covers Donnie.18's middle (in Vince.2's own
+ frame 65.98 mm of 67.0 along, 30.45 mm of 31.5 across); Donnie.18's
+ does not cover Vince.2's (54.80 along, 47.72 of 31.5 across).
+
+ROUND 7 NAMED at 7:08:56 AM MT; nothing below is made before this push.
+ a. my paper /home/user/prints/b7660.paper.txt: its lines that word
+    W1 to W5 (grep -n -E 'W[1-5]').
+ b. a seventh print of my probe, made outside the tree from the
+    sixth by python3 (/home/user/probes/zz_potcast.print7.test.ts):
+    its diff to the sixth, its sha256, and its parse, which is not
+    a start: node_modules/.bin/esbuild <print7>
+    --log-level=warning > /dev/null. FORECAST F7: the parse ends
+    with exit 0 and 0 lines on its error side. No start is made.
+ c. wc -l and awk 'length>80' over the paper and this file; the
+    gates as in round 1 f.
