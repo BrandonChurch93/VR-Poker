@@ -5256,3 +5256,45 @@ THE LEAD'S MISSES: (a) you have waited 11 minutes for this ruling. (b) The lead'
 Nothing named, offered or laid.
 Mail by 11:21 PM at the latest, with the two pairs of numbers or the reason there are none; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7457: my guard, what is already read, the rule and the forecast, BEFORE the read; 10:53 PM MT Dec 12
+
+GUARD: nothing in B7457 differs from my paper (ffa55ef4f is
+item 294's commit, 743b4b306 item 295's). One word: "by paper
+no light casts a shadow there" in B7457 1 is the START I named
+(a run with no light casting), no finding; no run was made.
+ALREADY READ, not made again: the copy of F3 at the place that
+answers to the CHEEK set: item 294 (a), the front cheek's box
+640..780 by 390..500, H 2.1529 (the CHEEK set's middle lies at
+head x 0.056, y -0.038, inside item 279's mesh box of that
+cheek; the set is wider than the box).
+F3 AT THE PATCH: NOT PLACED, NO NUMBER (B7457 4). The patch
+faces sideways (normal's z 0.173 mean) at head x 0.086 to
+0.104 m (10th to 90th). My two rules on paper place that strip
+on F3 some 60 px apart: by the outer edge of the front cheek's
+box (item 276's, set by eye) at columns 782 to 839; by the
+hand-read width of the approved rest face (358 px, item 275)
+at about 720 to 777. The strip is 25 to 56 px wide. The error
+is as large as the place. Said before in item 293. The copy
+of F3 is NOT opened. What does answer in an approved picture
+is P3's side box, item 294 (b): H 1.7399; not read again.
+THE ONE READ (B7457 3), tool b7457_read.driver.py, one
+process, timeout 60: on the colour picture of his Tripo file
+AS IT CAME (/tmp/tripo/donnie_head_tripo_5b6fceb5.glb, its sum
+tested against SOURCE.sha256), the texel red over green by
+item 296's measure (3 by 3 texel mean, made linear, mean over
+the set's px, mean red over mean green) at PATCH, CHEEK,
+BLUSH and the front cheek's 897 px. A px's place on his file:
+his nearest triangle's middle to the px's place in the head's
+frame (fit.npz, a MODEL of B7328), his places from
+/tmp/tripo/his.inframe.glb (his file laid into the head's
+frame by the hair's builder's tool, 8 Dec). NO NUMBER unless
+the two files hold the same picture or the same UV and
+triangles. Limits: the fit is a model; nearest place, not a
+ray; the file's point colours, if any, not counted.
+FORECAST: F1 the patch is NOT in his file: PATCH over CHEEK in
+texel H 0.90 to 1.10 (the head's own picture gave 0.975).
+F2 each set within 10 percent of the head's own picture's
+(2.5629, 2.6289, 3.0442, 3.2487). F3 hair-painted share on the
+PATCH under 0.05. It falls if PATCH over CHEEK is over 1.10.
+Seconds: low 8, high 40, bound 60. No start, no make.
