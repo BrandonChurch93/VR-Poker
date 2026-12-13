@@ -1,0 +1,8 @@
+G2 | pots 23 (kept 23) | pieces 388 | rows both hold 27494, another world place 0
+G3 | pieces whose world height changes after the way has ended: 0
+     none
+G4 | pieces with a T 388 of 388 | the height laid ahead on T is the world's last height: 388 of 388 | is the last drawn height: 388 of 388
+G5 | pieces that end drawn off the world's place by more than 1 mm: 0 | last drawn height = world's last height: 388 of 388
+     none
+THE PIECES THAT ARE NOT SO ON G4:
+  none

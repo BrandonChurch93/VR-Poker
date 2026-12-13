@@ -65,3 +65,28 @@ ROUND 3, named before it is made (in /home/user/prints):
  or CAPPED, and a count of lines by their first word;
  git status --short and ls tests/zz_* in the home tree (0 owed).
 Now: 7191 MB on the available column, 7953 MB free on /.
+
+ROUND 3 MADE (5:43:04 AM MT). b7655.read.raw.txt is pushed here whole.
+ The script ended at 0 with 8 lines and nothing on its error side.
+G2 (23 pots, 388 pieces, world's place as kept b7611 of cea4e0a2):
+ STOOD. pots 23, pieces 388, rows both hold 27,494, another world
+ place on 0 of them.
+G3 (0 pieces whose world height changes after the way ended):
+ STOOD. 0.
+G4 (height laid ahead on T = world's last height, 388 of 388):
+ STOOD. 388 of 388 have a T; 388 of 388 equal the world's last
+ height; 388 of 388 equal the last drawn height.
+G5 (0 pieces end drawn off the world's place by more than 1 mm):
+ STOOD. 0.
+Outcome by its name as mailed: P1. Nothing chosen, nothing MET.
+No forecast fell in this round.
+ROUND 4, named before it is made (in /home/user/prints):
+ b7655.potcast.07307998.s1987.sum.txt whole;
+ b7655.potcast.07307998.s1987.raw.txt: a count of lines by their
+ first two words, and the lines holding CAPPED;
+ in both ticks prints (b7655 of 07307998, b7611 of cea4e0a2), for
+ Sal.10 of pot 25,057 and Sal.47 of pot 104,125 (the 2 my print4
+ cut): the count of rows, the last row's tick, world mm, drawn mm;
+ wc -l of both ticks prints.
+ Forecast H1: no line holds CAPPED. H2: each of the 2 has more
+ rows in b7655 than in b7611 and ends drawn = world within 1 mm.
