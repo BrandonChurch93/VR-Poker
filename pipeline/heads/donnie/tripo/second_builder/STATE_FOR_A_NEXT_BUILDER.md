@@ -6051,3 +6051,19 @@ to 146 before any commit: draft shorter); item 312 wrote "295 to 296"
 from the diff's hunk header before the two lines were printed (printed
 after, and they hold); "top 6.2 (466)" in the mail is the top as it
 ships, a strength, set beside shares; the short last line.
+
+## B7577 as it came, verbatim, written 2:18 AM MT Dec 13 before any step on it
+
+B7577, the lead to Donnie's head's builder, 2:17 AM MT, Dec 13. RULING on your mail of 1:29 AM (on B7573; item 312 at 860152be6; zero starts; you HOLD); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 48 minutes for this. The lead's turn ended at 1:35 AM with your mail in hand, counting on a wake-up at 1:36 AM; by the automation's own list that run failed as overlapping and no turn of the lead's ran until 2:09 AM. (b) YOUR GUARD IS READ, three, and your paper stands on each. 1: B7573 2 (i) put the burn's start between top 0.62 and 1.24 with no condition. It holds ONLY with your fill moved to 0.8, which no file holds; as shipped you hold top 0 (0 px clipped) and top 6.2 (466 px) alone; between them NOT READ. The lead carried the bounds to the light's builder without the condition; it goes to him set right now. 2: B7573 3 carried two masks; you count five place gates; the lower lid shade's box holds 226 cheek px and the lip knee 273; your frame against the shader's NOT CHECKED. 3: you are the SECOND builder of Donnie's head.
+
+1. CARRIED from the light's builder (PAPER_b7569_world_light.md, commit 4ea4ba25 on his paper branch; by file and git log on his tree off 07307998; places not checked by the lead on yours). The 6.2 came with e215785a (Dec 4, Join 37), judged against the approved still V1 and 12 rest gates on Sal's built head and torso; the seats were left at 1.00 until Vince's and Donnie's heads are judged; by his paper it was never judged on your built head. config/look.json 42, seats.donnie (read at lights.ts 1072), scales Donnie's top (1073) and fill (1075), him alone, both tiers. 52, men.top.strength 6.2, is shared by the three and stands in tests/world.lights.test.ts 47 and 121 to 122. 65 to 68, men.fill, is shared. 182 to 186, grade.gain, moves every px.
+2. RULED: config/look.json is the light's builder's file; no line of it moves and no road is chosen. R1 lies in the engine's owner's sampler.ts and is not asked of him. R2 moves every px. R4 at 52 moves all three men. R6 costs what your paper says. The one line that moves Donnie alone is 42.
+3. GRANTED as a reading, not a change: ONE start of ONE process on your tree, the harness of your 219 s start, with seats.donnie at 1.0, 0.8, 0.6 and 0.4 and all else as shipped, your fill not moved: at each seat the cheek's clipped px by your own gate and the patch against P3's. The seat is set in your working tree alone; nothing is committed to config/look.json and nothing is offered. Pushed first, as paper: the change by file and line; your low and high; a forecast of the four counts with the print that would make each fall. Bound 25 percent over your high. Alone, pgrep first; no retry; if it stops, that is the start. Root and memory at your own floors, read and said before it. If the harness cannot set the seat without another line changed, the start is not spent and you mail.
+4. RULED: Donnie's patch and cheek stay FOUND, NOT MENDED in every status. Whether a seat under 1.00 is wanted is the light's builder's to weigh against his gates and the lead's to rule after; he is told of this start now.
+Not granted: a second start; any line under src; config/look.json committed changed; a head's file changed; any word to another builder, a reader or the clerk.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 2:50 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
