@@ -91,8 +91,8 @@ print(f"WROTE_SCRATCH_GLB {dst} bytes={len(out)} changed={changed}")
 }
 
 const CAM_OVER = { place: [0.17, 0.93, 0.12], aim: [0.385, 0.785, 0.01], fov: 50 };
+// B7759 Item 3: Still 1 (v1_film_chg_b7751) IS HELD; draw Stills 2 and 3 only.
 const SHOTS = [
-  { name: "v1_film_chg_b7751", tier: "film", w: 1280, h: 720, preset: "hand.before-draw", seed: 1987, tick: 33, autoplay: false, cam: null, view: "room.v1", captionsOff: false },
   { name: "over_film_chg_b7751", tier: "film", w: 2720, h: 1530, preset: "night.first", seed: 1987, tick: 38936, autoplay: true, cam: CAM_OVER, view: "eyes", captionsOff: true },
   { name: "v1_rough_chg_b7751", tier: "rough", w: 1280, h: 720, preset: "hand.before-draw", seed: 1987, tick: 33, autoplay: false, cam: null, view: "room.v1", captionsOff: false },
 ];
@@ -128,13 +128,12 @@ async function drawAll(glbBuf, port) {
         preset: shot.preset,
         seed: String(shot.seed),
       });
-      if (shot.autoplay) q.set("autoplay", "1");
-      if (shot.captionsOff) q.set("captions", "0");
       const tShot = Date.now();
       await page.goto(`http://127.0.0.1:${port}/?${q}`, { waitUntil: "load", timeout: 120000 });
       await page.waitForFunction(() => window.vrPoker && window.vrPoker.ready, null, { timeout: 120000 });
       await page.evaluate(() => window.vrPoker.ready);
 
+      if (shot.autoplay) await page.evaluate(() => window.vrPoker.setAutoplay(true));
       let at = await page.evaluate(() => window.vrPoker.state().tick);
       while (at < shot.tick) {
         const n = Math.min(4000, shot.tick - at);
@@ -143,12 +142,12 @@ async function drawAll(glbBuf, port) {
           return window.vrPoker.state().tick;
         }, n);
       }
-      if (shot.cam) {
-        await page.evaluate((c) => window.vrPoker.camera(c), shot.cam);
-      }
+      if (shot.captionsOff) await page.evaluate(() => window.vrPoker.setCaptions(false));
+      if (shot.cam) await page.evaluate((c) => window.vrPoker.setCamera(c.place, c.aim, c.fov), shot.cam);
       const dataUrl = await page.evaluate((v) => window.vrPoker.still(v), shot.view);
       const png = Buffer.from(dataUrl.split(",")[1], "base64");
       writeFileSync(`${OUT}/${shot.name}.png`, png);
+      if (shot.captionsOff) await page.evaluate(() => window.vrPoker.setCaptions(true));
       const afterTick = await page.evaluate(() => window.vrPoker.state().tick);
       const { m, r, s } = checkFloors();
       console.log(
