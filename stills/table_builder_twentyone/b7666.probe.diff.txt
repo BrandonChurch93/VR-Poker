@@ -1,0 +1,32 @@
+172a173,180
+>       // THE SIXTH PRINT (named under the lead's B7666 (7), not granted): the cost of the laying ahead and of the
+>       // draw, a tick, by the box's own clock; and, on the ticks ZZ_WIDE names (from,to,x m,z m,half-width m), every
+>       // thing of the list that near the place, as the world has it. Nothing of the world is written.
+>       const WIDE = (process.env.ZZ_WIDE ?? "").split(",").map(Number);
+>       const wide: string[] = [];
+>       const aheadMs: number[] = [];
+>       const aheadWays: number[] = [];
+>       let drawMs = 0;
+175c183
+<         scene.draw(world, SEED);
+---
+>         { const d0 = performance.now(); scene.draw(world, SEED); drawMs += performance.now() - d0; }
+217a226
+>         const a0 = performance.now();
+218a228,235
+>         if (open.size > 0) { aheadMs.push(performance.now() - a0); aheadWays.push(ahead.size); }
+>         if (WIDE.length === 5 && WIDE.every(Number.isFinite) && tick >= WIDE[0]! && tick <= WIDE[1]!) {
+>           (world.things.list as Thing[]).forEach((g, k) => {
+>             if (!g || !Array.isArray(g.p) || Math.abs(g.p[0] - WIDE[2]!) > WIDE[4]! || Math.abs(g.p[2] - WIDE[3]!) > WIDE[4]!) return;
+>             const d = (g.data ?? {}) as Record<string, unknown>;
+>             wide.push([tick, k, g.id, g.kind, mm([g.p[0], g.p[1], g.p[2]]), g.where, g.asleep ? "asleep" : "awake", g.heldBy === null ? "-" : String(g.heldBy), d.path ? "path" : "rest", String(g.owner ?? "-"), String(d.spot ?? "-"), String(d.pile ?? "-"), String(d.mvKind ?? "-"), String(d.mvFirst ?? "-"), String(d.takeSince ?? "-"), String(d.homeN ?? "-"), String(d.goN ?? "-"), Array.isArray(g.q) ? g.q.map((x) => Number(x).toFixed(4)).join(",") : "-"].join("\t"));
+>           });
+>         }
+298a316,322
+>       {
+>         const srt = [...aheadMs].sort((a, b) => a - b);
+>         const sum = (v: number[]) => v.reduce((a, b) => a + b, 0);
+>         const at = (q: number) => (srt.length ? srt[Math.min(srt.length - 1, Math.floor(srt.length * q))]! : 0);
+>         say(`ZZPOT COST: the laying ahead on ${srt.length} ticks with a pot open: mean ${(sum(srt) / Math.max(1, srt.length)).toFixed(4)} ms, the middle ${at(0.5).toFixed(4)} ms, 95 in 100 at or under ${at(0.95).toFixed(4)} ms, the most ${at(1).toFixed(4)} ms; stacks laid a tick: mean ${(sum(aheadWays) / Math.max(1, aheadWays.length)).toFixed(2)}, the most ${aheadWays.length ? Math.max(...aheadWays) : 0}; the draw: mean ${(drawMs / Math.max(1, ticks)).toFixed(4)} ms a tick over ${ticks} ticks. Headset: UNKNOWN`);
+>         if (process.env.ZZ_WIDE_OUT) writeFileSync(process.env.ZZ_WIDE_OUT, "tick\tlist\tid\tkind\tworld mm\twhere\tsleep\theldBy\tway\towner\tspot\tpile\tmvKind\tmvFirst\ttakeSince\thomeN\tgoN\tq\n" + wide.join("\n") + "\n");
+>       }

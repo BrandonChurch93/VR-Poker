@@ -1,0 +1,95 @@
+B7666, the second table builder's paper, written 6:46:20 AM MT
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET.
+Nothing chosen. Nothing offered. No start. No file of record
+changed; no file under tests, src or config written.
+
+MY MISSES FIRST
+ 1. M2 fell in its first count: I forecast 150 to 230 of 388; the
+    print has 239. Written and pushed before the next read.
+ 2. I named handsteps.ts l.356 to 400 for moveOf; its lines are
+    l.460 to 482. A further round was named for them.
+ 3. Beside the parse of print6 I searched it for the line that
+    makes mm (l.113), a check not named in a pushed line first.
+GUARD: nothing in B7666 found to differ from my paper 0d9d0e3c
+ but the time of my mail (written 6:28:24 AM).
+
+(6)(i)(ii) MEASURED by python3 /tmp/b7666.py on the two kept
+ prints of print5 on 07307998 (b7666.py.txt; b7666.read.raw.txt)
+                                   seed 2      seed 1987
+ pieces                            200         388
+ not at their last height on E     98          239
+  each lower on E than at the end  98 of 98    239 of 239
+  by more than 6 mm                86          205
+  by more than 12 mm               73          173
+  by more than 30 mm               35          97
+  by more than 60 mm               12          29
+  the most / the middle one, mm    102 / 24    102 / 24
+ ticks from E to the last height
+  least / middle / most            1/33/105    1/33/117
+  up to 10 / 11-30 / 31-60 / over  6/40/38/14  15/95/88/41
+ height changes on the way up      509         1,300
+  of them +6.00 mm                 492         1,297
+  a piece: middle / most           4 / 17      4 / 17
+ world's piece still on its way    98 of 98    239 of 239
+ pots with one such or more        8 of 12     18 of 23
+ M1, M3, M4 STOOD; M2 fell in one count (above).
+ The clock: 60 ticks a second (config/showcase.json l.640), so
+ 33 ticks are 0.55 s and 117 ticks 1.95 s, RECKONED by division.
+ A watcher from the seat, RECKONED from the rows, by a look
+ UNKNOWN: a stack is drawn set down at its place in the winner's
+ piles while the world's own stack is still on its way; it is
+ drawn lower than it will lie and then steps up one stack's
+ height (6 mm) at a time, 4 times in the middle case and up to
+ 17 (102 mm), over 0.55 s in the middle case and up to 1.95 s.
+ Whether two are drawn in one place at one height: NOT READ.
+(6)(iii) BY READING handsteps.ts and onmove.ts on 07307998
+ moveOf (handsteps.ts l.460 to 482) reads no height: its landing
+ place is handed in (l.474). It is handed landingOf's: onmove.ts
+ l.40 and l.82, moveOf(t, landingOf(list, t)). placeOnMove
+ (l.296 to 309) goes to and lands at move.to (l.305 to 308);
+ landingTickOf (l.312 to 317) reads move.to too. So: yes, both
+ take their height from landingOf, through moveOf, and from no
+ other place; the laying ahead would be in landingOf alone
+ (onmove.ts l.30 to 31).
+(6)(iv) W1 AND Sal.9, Sal.13: UNKNOWN. RECKONED so far: Sal.9
+ fell from 845 to 839 where Donnie.0 lay at 839.00 under it, so a
+ thing ceased to hold it; that is not two laid at one height, and
+ W1 as worded would not reach it. Donnie.0 has no row after
+ 52,500 in the print (L1). What would tell: the start named below.
+(6)(v) WHOSE FILE (all under src/scenes/table/, whose one owner
+ is the first table's builder: STATED, the lead's B7575 (3))
+ W1 things.ts (layAt). W2 things.ts (pileAhead, pileUnderAt).
+ W3 onmove.ts and draw.ts. W4 money.ts (potTo, pileAt's use).
+ The laying ahead: onmove.ts (landingOf), reading pileAt and
+ groundAt of things.ts. The rows' files: owners NOT READ.
+(5) AGAINST THE LEAN, as asked, no choice of mine: W1 changes the
+ world, so every later height of that night may differ and rows
+ that hold a night could fall; it acts at a way's end alone, and
+ a stack that comes to rest by the step (l.2,648) is not reached.
+ The laying ahead changes the drawing alone and leaves the 3.
+
+(7) ONE START NAMED, NOT GRANTED, not made
+ seed 2 on 07307998 detached, no line of mine under src,
+ ZZ_ALL=1, one process (npx vitest run --project unit
+ tests/zz_potcast.test.ts), the probe print6 (sha256
+ 58182280...71c1; diff of 25 lines in, 1 out to print5, pushed;
+ PARSED: esbuild exit 0), ZZ_WIDE=52440,52520,-0.39886,0.02982,
+ 0.075 with ZZ_WIDE_OUT, the runner b7660.sh by sed. Bound 590 s;
+ not under 5,000 MB available column or 2,000 MB on /; no retry.
+ It carries both: every thing of the list within 75 mm of Sal.9's
+ place on ticks 52,440 to 52,520 (place in the list, height,
+ where, asleep, held, way, pile), and the cost of the laying
+ ahead and of the draw in ms a tick by the box's clock.
+ FORECAST N1 EXIT 0 in 185 to 260 s.
+  N2 the ticks print has the sha256 of b7660's (465f9ca5...119c).
+  N3 on 52,503 Donnie.0 does not lie at (-397.32, 839.00, 23.53):
+     it is on a way, in a hand or elsewhere.
+  N4 the laying ahead: mean under 0.5 ms a tick, the most under
+     5 ms (no ground but a count of its walks; Headset: UNKNOWN).
+ OUTCOMES Q1 the wide print names what ceased to hold Sal.9.
+  Q2 it does not: the rows are given and the cause stays UNKNOWN.
+  D ended other than at 0, or at the bound: over, mailed at once.
+ Not parsed for: a fault while it runs (a parse does not run it).
+
+STANDING: N, C and OLD stay scratch. The game as joined in a
+ headset: UNKNOWN. MY DEFAULT: I hold.

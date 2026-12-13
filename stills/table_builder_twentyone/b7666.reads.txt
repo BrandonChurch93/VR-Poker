@@ -94,3 +94,12 @@ ROUND 5, named before it is made (no start; nothing under tests)
     Forecast F6: exit 0, no line on its error side.
  c. diff of print5 and print6, whole, pushed as
     b7666.probe.diff.txt; sha256sum of both.
+
+ROUND 5 MADE (6:46:20 AM MT). F6 STOOD: the parse of print6 ended at
+ 0 with no line on its error side. The diff (25 lines in, 1 out)
+ is b7666.probe.diff.txt; print6 is zz_potcast.print6.test.ts.txt.
+ print5 sha256 ab763dc1...81bf, unchanged; print6 sha256
+ 58182280b61bd28a38efc91b33d338c87fb5a93af9644a88cd4b2fab861971c1
+ A MISS: beside the parse I searched print6 for the line that
+ makes mm (l.113), a check not named first.
+No further read is named. No start was made.
