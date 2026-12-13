@@ -48,6 +48,7 @@ const gauge = (at) => record.gauges.push({ at, s: secs(), memAvailableMB: memAva
 const writeRecord = () => writeFileSync(prefix + ".record.json", JSON.stringify(record, null, 1) + "\n");
 let least = { memAvailableMB: memAvailMB(), rootFreeMB: rootFreeMB(), memAt: 0, reads: 0 };
 let stopRule = null;
+let currentRun = null; // B7305 (3): the least memory available of each run, read by the same watch
 let rejectStop = null;
 const stopped = new Promise((_, rej) => (rejectStop = rej));
 stopped.catch(() => {});
@@ -60,6 +61,10 @@ const watch = setInterval(() => {
     least.memAt = secs();
   }
   if (r < least.rootFreeMB) least.rootFreeMB = r;
+  if (currentRun && m < (currentRun.leastMemAvailableMB ?? Infinity)) {
+    currentRun.leastMemAvailableMB = m;
+    currentRun.leastMemAt = secs();
+  }
   if (!stopRule && (m < 1600 || r < 1600)) {
     stopRule = `stop rule at ${secs()} s: memory available ${m} MB, root ${r} MB`;
     rejectStop(new Error(stopRule));
@@ -104,6 +109,7 @@ try {
   for (const R of RUNS) {
     runName = R;
     const rr = (record.runs[R] = { startedSeconds: secs() });
+    currentRun = rr;
     writeRecord();
     try {
       if (R !== RUNS[0]) {

@@ -16406,3 +16406,32 @@ Nothing mended, named, offered or laid. No head file of
 record, src line, test or limit is changed. The scratch
 head stays under /dev/shm/s1/b7291, not committed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7305 (3): the same start again, alone; what differs from item 281, before the start, written 6:17 PM MT Dec 12: item 283
+Item 283 (B7305 (3)): THE SAME START AGAIN, ALONE; what
+differs from item 281, pushed BEFORE the start. pgrep 0.
+The three runs, the counts and F1, F2, F3, F5 stand as
+item 281 has them. What differs:
+(a) The tool reads the least memory available of EACH run
+by its one watch (three lines added; parsed once again by
+node --check). Run A's least takes in the browser's
+opening; a run's least is read from its load to the next
+run's load.
+(b) The tool's wall is 440 s (the lead's bound 450 s).
+(c) Its files go under /dev/shm/s1/b7305; the stopped
+start's record of item 282 stands untouched.
+(d) NOTHING of mine runs or reads beside it: one command
+holds the start in the foreground; I read nothing, not
+the record, until it has ended.
+FORECAST:
+F4'. 374 s in all. Least memory: run A 1,650 to 1,720 MB
+(B7255's run alone: 1,683 MB at 33.2 s); runs B and C
+within 60 MB of A's, if the page gives its memory back at
+about:blank (NOT KNOWN: no second load in one browser has
+been made by me). Root's least 2,196 to 2,204 MB.
+F6. If the rule stops it: the runs drawn before stand,
+there is no third try, and I say by paper what holds the
+memory (B7305 (4)).
+Nothing mended, named, offered or laid. No head file of
+record, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

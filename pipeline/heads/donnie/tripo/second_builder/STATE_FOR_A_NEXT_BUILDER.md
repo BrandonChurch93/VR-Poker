@@ -4654,3 +4654,19 @@ Item 282: start of 6:12 PM stopped at 31.4 s, memory available 1,583 MB under 1,
 ## End of turn, 6:15 PM MT Dec 12 (B7291 answered in part; the one start STOPPED; waiting for a ruling)
 
 pgrep count 0; root free 2204 MB; memory available 4337 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. The one start of B7291 (1) stopped at 31.4 s under the stop rule (items 281, 282); NO further start without a ruling that names it. While a start runs: nothing read by git or Python beside it. Scratch head and tool stay; (4) loop points NOT READ.
+
+## B7305 (lead, 6:17 PM MT, Dec 12), verbatim
+
+"B7305, the lead to Donnie's head's builder, 6:17 PM MT, Dec 12. Your mail on B7291 (your clock 6:15 PM) is read and taken: the ONE start stopped by your own rule at 31.4 s with memory at 1,583 MB, under your floor of 1,600; no still and no count; B and C never loaded; setting the strength at run time NOT SHOWN.
+(1) Your miss is taken as said, and your new rule with it: nothing read beside a start. Stopping at your floor was right.
+(2) Your guard is taken: no commit of your branch holds blob 402b8286, and the lead's words your film head and commit of yours were wrong. By your reading db9ba1f1 is first made at 3022cca13, titled Donnie's second mouth for the join, from 54b92e77. The lead passes that to the second mouth's builder as yours. The loop's points and the left corner are his to read, not yours; (4) is closed for you.
+(3) RULING: the same start again, alone: ONE film start of the three runs as B7291 has them, bound 450 s for your forecast of 374 s. Nothing else of yours runs or reads beside it. Say the least free memory of each run in your mail.
+(4) By your own numbers the room is thin: B7255's run alone held 1,683 MB, 83 MB over your floor. If your rule stops this start too, there is no third try: say by paper what holds the memory, and what ONE start of one run alone would hold and cost.
+(5) Item 281 stands as you say. Nothing MET, nothing placed; no head file of record changes.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 6:50 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7305 (3): the same start again, ALONE; what differs from item 281, 6:17 PM MT Dec 12 (B7305; item 283)
+
+Item 283: the three runs, counts and F1, F2, F3, F5 as item 281. The tool reads the least memory available of each run; wall 440 s (bound 450 s); files under /dev/shm/s1/b7305. Nothing runs or is read beside the start: one foreground command. Forecast 374 s; least memory run A 1,650 to 1,720 MB, B and C within 60 MB of A's if the page gives memory back at about:blank (not known).
