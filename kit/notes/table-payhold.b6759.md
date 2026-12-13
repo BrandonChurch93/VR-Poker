@@ -6140,3 +6140,47 @@ FOUND beside the road, the same on R1 and R2 and on c1b279ea (there for counts 0
 and landing readers pass over the four while they lie on pile 0, so a thing laid or landing on Donnie's pile 0 in those
 counts would be laid as if they were not there. Whether anything is on this night: UNKNOWN by file.
 Not read: the 26 files under tests that name `data.path`; the functions above past their own condition.
+
+## 45.96 B7528 3 (i) typed and 3 (ii) the forecast, pushed BEFORE the one start
+
+Written at 12:29:47 AM MT (clock read by the command that wrote this line). / free 1909 MB, memory available 7363 MB (MEASURED).
+
+TYPED (i): scratch 9bb19190b35a0f4f191993523e1413cd3897c5dd on agent/blender-table-trial-payheld0743, parent 796aa9b7:
+money.ts alone, 10 lines added, 0 taken (MEASURED by git diff --stat). They are c1b279ea's 10 with the last changed to
+`for (const t of notOut) { t.where = "man"; t.data.path = true; }`. No test of record touched. Not type checked, no build.
+THE PROBE'S ONE LINE (untracked, kit/notes/b7528/probe.oneline.diff.txt at 786648154661ed686657e03a96d2571060c7381b):
+`TOPUP_TRIAL.Donnie = { at: [0.497, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "call.0": 56 }, waitMost: 90 }`
+(at MEASURED on my kept print; step and "top up.0" and waitMost my choices; "call.0" RECKONED 80 less 24).
+
+THE START: ONE start of ONE process (the count of processes: 1), kit/notes/b7528/run.sh.txt at 786648154661ed686657e03a96d2571060c7381b:
+`ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts`
+on 9bb19190 with the one probe. Seconds: 55, low 48, high 66, bound 82. Alone, no retry.
+
+READ BY FILE BEFORE THE START: is `holdStack` called at the payment's turn? YES, for each of the four, if the top up and
+the call come on one tick as on the kept prints (38868): `waitingTopUp` (l.146) asks `topUpN` a number (written by
+`bringStacks` l.190 when the seat has numbers: the probe's line), `where === "man"` (the 10th line) and `path === true`
+(the 10th line, R2); then l.233 is true and l.247 calls `holdStack(t, seat, tick, n * 3, "push")` after `toPot`.
+(Line numbers on 9bb19190: 796aa9b7's l.233 and l.237 are 10 lower there. RECKONED, not opened again.)
+
+FORECAST, each one answer (counts are from 38868):
+1. Exit 0, 1 passed. Lines: ZZW 818, ZZD 694, ZZH 694, as on the kept print k (c1b279ea).
+2. Before 38868: every line as on k. On 38868: the four laid as on k (from 340.4 773.0 9.4; 345.7 767.0 10.4;
+   346.5 761.0 10.0; 341.1 755.0 4.1), "stands hidden true", stamp `call`, since undefined.
+3. Counts 1 to 24 (38869 to 38892): the stamp "by top up since 38868", "steps none", drawn "as-the-world hidden false",
+   p and dp at the from place, off-from 0.0: the four lie on pile 0 and are drawn there.
+4. The stamp is written anew as the push's on 38893 ("by call since 38892 known 38893 cut null", first 38893), not on
+   38892: the stamp of 38868 got its action on 38869, so the table reads his action a tick late. If it shows on 38892 I am a tick out.
+5. The steps are the push's from that tick: "touch 38928 letGo 38948 alone false" (the men's counts 60 and 80, STATED to me),
+   the same for the four. Whether a later stack has later steps: UNKNOWN by file.
+6. Counts 25 to 59: drawn "stands hidden true": the four are NOT DRAWN on pile 0 for 35 counts. By file: onmove.ts
+   `notOutYet` (l.157) is true for `mvFromHand`, and the last line of `onMoveOf` hides it while it "stands". This is the
+   thing (b) 2 would touch; it is NOT TYPED. I forecast it as a fall.
+7. Counts 60 to 79: drawn "rides", hidden false, at the giver's hold; ZZH prints a hold.
+8. The world's place leaves pile 0 on counts 82, 85, 88, 91 (pathT0 = 38948 + 3n; on k the place left 2 counts after
+   pathT0). The DRAWN place leaves pile 0 on count 60 (the touch). "My 80, and 3 a stack" was the pathT0; by the
+   print's reading it is 82, 85, 88, 91.
+9. The pot places are as on k; each lands 80 counts later than on k, or after 38980 (then not in the print).
+10. hand_R on count 24 (38892): step 51.8 mm (parts 0.0 51.8 0.0), as on k: the call's clip begins cut there on both.
+    On count 25 (38893), where the new stamp is first read: UNKNOWN by file (reach.ts is the men's, not read); my one
+    answer: under 30 mm. Donnie's own lines differ from k from 38893 on; how many: UNKNOWN; my one answer: 56 or more.
+11. No stack of Donnie's other than the four changes against k. UNKNOWN by file.
