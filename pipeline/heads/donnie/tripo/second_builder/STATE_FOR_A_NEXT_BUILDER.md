@@ -6291,3 +6291,7 @@ launch does not end at 0 and the second is NOT BEGUN. Nothing else is
 changed. The command: timeout 312 bash b7598_start.sh "B7603 3", alone,
 one foreground command, poll only. No retry, no second start. The read
 after: b7555.driver.py in read mode, sets from still A.
+
+## B7603 3: the one start as it went, 3:15 AM MT Dec 13 (B7603; item 317)
+
+Paper B7603_4_ONE_SHORT_PAPER.md at 793114c4d; records b7603_one_start.G4.record.json, b7603_one_start.B2.record.json, b7603_one_start.watch.log, b7603_one_read.reads.json. Stills G4 a40411df, B2 29a181f7 in /dev/shm/s1/b7598 (scratch). The grant is SPENT; no start stands granted now.

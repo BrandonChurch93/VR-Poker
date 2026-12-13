@@ -9717,6 +9717,27 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   B2: PATCH 0.22 to 0.26, 2.75 to 2.91; CHEEK 0.66 to 0.76, 1.67
   to 1.82, clipped over 924. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+317. Added 3:15 AM MT Dec 13: B7603 3, the one start, two launches: both at 0;
+  G4 and B2 read; both clipped floors fell.
+  B7603 3, the ONE start, two launches in turn (paper
+  B7603_4_ONE_SHORT_PAPER.md at 793114c4d): both ended at 0; 234
+  s; least memory 2,217 MB (grey) and 2,221 MB (bounce times 2);
+  the watch names two chrome processes of about 1,150 MB each
+  and node at 457 to 468 MB. Why B2 took the memory in B7591's
+  start stays NOT KNOWN; the text itself is not it.
+  Read, sets from still A. As it stands: PATCH level 0.1353, H
+  3.6954, 2.0619 times P3's, 0 clipped; CHEEK 0.5597, 1.9404,
+  1.0659, 466. G4 (grey bounce times 4, line 969): PATCH 0.4277,
+  1.8816, 1.0499, 0; CHEEK 0.9418, 1.5037, 0.8260, 1,072. B2
+  (bounce times 2, line 1092): PATCH 0.2384, 2.8331, 1.5808, 0;
+  CHEEK 0.6939, 1.7529, 0.9629, 923.
+  Forecast: seconds, memory, both PATCH levels and H, both CHEEK
+  levels and H INSIDE; both CHEEK clipped floors FELL (1,072
+  against over 1,077; 923 against over 924): my reckoned counts
+  are not floors. The reckoning of B7586 holds in a print on the
+  patch (reckoned H 1.8816 and 2.8324). Measuring texts, not
+  mends; both burn the cheek. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
