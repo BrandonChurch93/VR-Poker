@@ -7249,3 +7249,14 @@ NO on 28,647 and NO on 28,648; YES from 28,649. MEASURED on the kept prints (the
 
 NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 9bb19190 and
 796aa9b7 on seed 3; 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
+
+## 45.122 B7624 (8): the reads, named before they are made (4:26:14 AM MT, Dec 13)
+Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
+- (i) by file on d8ea58d1 (and c3d3f898, the same blobs but onmove.ts): src/scenes/table/handsteps.ts l.330 to l.460 (STAMP_KEYS,
+  the stamps' writing, the waits at l.416 to l.438, restampFor l.448 to l.456); money.ts l.130 to l.170 (the hold's steps, where
+  restampFor is called); git diff 0743e0b4 d8ea58d1 on handsteps.ts; the ZZW stamp lines of the kept prints on 28,623 to 28,650.
+- (ii) by file on 0743e0b4: handsteps.ts, the same part (its own line numbers said), and where the stamp of the payment is laid
+  (money.ts pushToPot, toPot; stampTop); src/scenes/men, read only, only where it says when his action begins (the man's
+  actionSince) if the table's lines send me there; the kept print kit/notes/b6759/n.0743e0b4.s3.Vince.txt, stamp lines 28,623 to 28,664.
+- (iii) my own paper for kept seconds of the SAME print (probe of 2d3ecf01 or of a32d2b38, seed 3, Vince, 28,527 to 28,790);
+  git diff --stat among 0743e0b4, 796aa9b7, 9bb19190, c3d3f898, d8ea58d1 on src; one read of df -m / and free -m.
