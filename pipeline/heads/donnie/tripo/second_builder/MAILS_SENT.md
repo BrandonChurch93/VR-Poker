@@ -1683,3 +1683,14 @@ Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 7:47 PM MT Dec 12, high priority, delivered; the mail's "curve 1.436" is the paper's 1.4355 (3.6003 over 2.5081), a rounding of mine.
+
+## Mail on B7387, words committed before sending, 8:05 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7387, 8:05 PM MT, Dec 12; root 2188 MB free. Item 293 at 040bd9265.
+MISSES first: my forecast of the match FELL: 2 of A's 2,011 deep red px lie in the front cheek's box; the rest on the SIDE of his face, edge-on in F3. The copy was NOT OPENED; (a) NOT READ, (c) NOT ANSWERED.
+Guard: 2,300 is my forecast, no floor.
+(b) H, linear mean red over mean green, A's 2,144 px: A 3.681, grey bounce 3.052, grade off 6.321. Curve taken back (MODEL): lit front cheek 3.157, deep red side 2.566: the side counts by darkness.
+(7) Donnie's grade row, red times 0.8; the light's file. MODEL: 679 of 2,144 stay.
+(8) The least comes 12.5 to 21.1 s after ready, not at the still.
+Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
