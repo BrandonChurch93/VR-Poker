@@ -1,0 +1,61 @@
+# B7525 (4)(ii)(iii): by file, zero starts. Rows of the probe's second print, seed 2, cea4e0a2 (ZZ_ALL=1).
+# (a) per pot: is each piece first drawn off where it lay on  first + 3 x nth + 2  (what handsteps.ts l.467 gives a
+#     pot piece that goes alone: cut on first + 3 x nth + 1, first off the tick after), and is its go, from that cut
+#     to the first tick it is drawn at its end place flat, max(12, ceil(2 x way / 50 mm)) ticks (l.247, l.308)?
+# (b) row 9: what the rows hold about the top of 794 mm under stack.You.2's end place before tick 62,126.
+import math, sys
+from collections import defaultdict
+F=sys.argv[1]; pots=[]; cur=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'):
+        nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+    if not c[0].isdigit() or cur is None: continue
+    try: d=tuple(float(v) for v in c[4].split(','))
+    except ValueError: continue
+    cur['rows'][c[1]][int(c[0])]=dict(d=d,w=tuple(float(v) for v in c[3].split(',')),path=c[6],alone=c[8],nth=int(c[2]))
+far=lambda a,b: math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))
+print('FILE',F)
+print('(a) POT BY POT: THE TICK A PIECE IS FIRST DRAWN OFF, AND THE TICKS OF ITS GO')
+print('pot | pieces | stamp says alone | nth>=1 first off on first+3nth+2 | nth 0 first off, less first | go ticks = max(12, ceil(2 way/50 mm)) | within 1 | go ticks least..most | first drawn step mm least..most | pieces first off on how many different ticks')
+T=defaultdict(int)
+for pot in pots:
+    R=pot['rows']; f=pot['first']; n=0; okoff=0; nth1=0; okgo=0; near=0; fs=[]; gos=[]; offs=set(); al=0; n0=[]
+    for a,r in R.items():
+        ts=sorted(r); lay=r[ts[0]]['d']; nth=r[ts[0]]['nth']; fin=r[ts[-1]]['d']
+        off=next((t for t in ts if far(r[t]['d'],lay)>0.05),None)
+        if off is None: continue
+        n+=1; offs.add(off); al+=any(x['alone']=='alone' for x in r.values())
+        if nth>=1:
+            nth1+=1; okoff+= off==f+3*nth+2
+        else: n0.append(off-f)
+        Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+        cut=off-1; go=Ld-cut; way=far(lay,r[Ld]['d'])/1000.0; pred=max(12,math.ceil(2*way/0.05-1e-9))
+        okgo+= go==pred; near+= abs(go-pred)<=1; gos.append(go)
+        if off-1 in r: fs.append(far(r[off]['d'],r[off-1]['d']))
+    print('%s | %d | %d | %d of %d | %s | %d of %d | %d of %d | %d..%d | %.1f..%.1f | %d'%(pot['name'],n,al,okoff,nth1,','.join(str(x) for x in n0),okgo,n,near,n,min(gos),max(gos),min(fs),max(fs),len(offs)))
+    pot['okoff']=(okoff,nth1); pot['okgo']=(okgo,n)
+print()
+print('(b) ROW 9: THE TOP OF 794 mm UNDER THE END PLACE OF stack.You.2 (Donnie\'s pot at 62095) BEFORE TICK 62126')
+P=[p for p in pots if p['first']==62095][0]; R=P['rows']
+end={a:R[a][max(R[a])]['w'] for a in R}
+e2=end['stack.You.2']
+print('the end place of stack.You.2 (its last row, the world\'s): (%.1f, %.2f, %.1f)'%e2)
+print('tick 62120, each piece of the pot on its way (path), the world\'s height of it, its own end place flat, and how far flat that end is from the end of stack.You.2:')
+for a in sorted(R,key=lambda a:R[a][min(R[a])]['nth']):
+    if 62120 in R[a] and R[a][62120]['path']=='path' and R[a][62120]['w']!=R[a][min(R[a])]['w']:
+        print('   nth %2d %-16s world height %.2f | end (%.1f, %.1f) | %.1f mm from the end of stack.You.2 | its last height %.2f'%(R[a][62120]['nth'],a,R[a][62120]['w'][1],end[a][0],end[a][2],math.hypot(end[a][0]-e2[0],end[a][2]-e2[2]),end[a][1]))
+print('the pieces of this pot that end 60 mm or more flat from the end of stack.You.2 (the pile beside), by the tick the world rests them:')
+for a in sorted(R,key=lambda a:next((t for t in sorted(R[a]) if R[a][t]['path']=='rest'),10**9)):
+    dd=math.hypot(end[a][0]-e2[0],end[a][2]-e2[2])
+    if dd>=60: print('   %-16s at rest from %s | last place (%.1f, %.2f, %.1f) | %.1f mm flat from the end of stack.You.2; top under it when it rests %.2f'%(a,next((t for t in sorted(R[a]) if R[a][t]['path']=='rest'),'-'),end[a][0],end[a][1],end[a][2],dd,end[a][1]-3))
+print('every thing in the rows of an EARLIER pot of this file whose last row there is within 74.1 mm flat of that end place (it may have been moved since; the rows of a pot stop when the pot is done):')
+k=0
+for pot in pots:
+    if pot['first']>=62095: continue
+    for a,r in pot['rows'].items():
+        if a in R: continue
+        t=max(r); w=r[t]['w']; dd=math.hypot(w[0]-e2[0],w[2]-e2[2])
+        if dd<74.1:
+            k+=1; print('   %-16s last row tick %d of %s | (%.1f, %.2f, %.1f) | %.1f mm flat | top %.2f'%(a,t,pot['name'],w[0],w[1],w[2],dd,w[1]+3))
+print('   count:',k)

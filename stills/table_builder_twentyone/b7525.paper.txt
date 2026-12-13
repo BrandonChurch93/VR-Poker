@@ -1,0 +1,252 @@
+B7525 (4): TESTS THAT PIN THE GO, ROW 9, ORDER B BY LINE, THE TIP
+The table's second builder. Written 12:29:32 AM MT, Dec 13.
+By file and paper alone. Zero starts. No line typed under src.
+NOT CAST by the first table. Headset: UNKNOWN. Seed 2 alone. A
+reading of lines and rows, not a run. Nothing called met.
+
+MY MISSES FIRST
+ m1. A BLIND KEY WAS OPENED BY A SEARCH OF MINE. At about 12:22
+     AM (from my notes; no clock was read on it), in
+     /home/user/prints, I ran grep -l -i 'order B' *.txt. One
+     file it named was b5138.fanstrip.sheet.KEY.local.txt. What
+     reached me: its name, and that it holds the letters
+     "order b" in some case. No line of it was printed. The
+     rule is never to read it; the search read it. Every search
+     since leaves out every name with KEY in it.
+ m2. MY B7514 PAPER 5b DOES NOT STAND AS WRITTEN. I wrote that
+     the pieces of the 11 pots "by a hand" are not alone by
+     their rows, and that order B reaches 2 of the 75 pairs.
+     The rows' column "alone" is the stamp's word mvAlone (my
+     probe, l.199), and the probe's class [hand] is "no piece's
+     stamp says alone" (l.217 to 218). It is not the road the
+     piece is drawn by. Read now by the ticks (part ii below):
+     on 5 of those 11 pots every piece is drawn by the counts
+     of the road that goes alone. So by this reading order B
+     reaches 6 of the 75 pairs, not 2. The same naming ([hand],
+     "the 11 by a hand") stands in my B7506 print and in my
+     papers from B7474 on: it means no more than that no stamp
+     says alone.
+ m3. One number of my row print was wrong by 3 mm (a top under
+     a stack written as its middle less 6); mended and printed
+     again before anything was pushed.
+ m4. READS. I do not hold the wording of my mail of 12:20 AM,
+     only a note that it named my B7464 and B7494 papers, the
+     sum file and the tests. Read besides, and whether named
+     there UNKNOWN: my probe's file (l.160 to 222), my B7506
+     raw print (the waits), my B7474 runner (the commands), my
+     reading copies of onmove.ts and handsteps.ts (the lines
+     cited here), my two B7514 raw prints (row 9's lines).
+ GUARD, where B7525 differs from my paper: (1) "order B reaches
+ 2 of 75 pairs" and 4 (iii) "the 73 pairs it does not reach":
+ by m2 my paper now says 6 reached and 69 not reached.
+
+COMMANDS (MEASURED by me, exit 0; the greps whole in the
+second raw print)
+ timeout 120 python3 /tmp/b7525.py \
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt > b7525.raw.txt
+ git grep -n -E '<ten names>' cea4e0a2 -- tests, and git show of
+   3 test files with grep -n: b7525.i.raw.txt
+ Rows: b7474.p3.potcast.cea4e0a2.s2.ticks.txt, sha256
+ 2519f6750b6ebd875f4ce26cf25cf86512df9c0bac2cb67a754e04f11d84d38e
+ tests/ of the joined top 07307998 and of cea4e0a2: git diff
+ --stat between them on tests prints 0 lines: the same tests.
+
+(i) WHICH TESTS OF RECORD PIN THE GO (file:line)
+ THE GO'S TICKS. No test holds a count of ticks of its own for
+ a piece a hand lets go; each reads the count from landingTickOf
+ and pins what stands about it:
+  tests/table.handsteps.test.ts:94   cut before the hand: from
+     the cut to the landing ceil(0.2 s x tickHz) ticks or more.
+  tests/table.handsteps.test.ts:121  cut on the let-go tick:
+     the slide is its own length; :119 that length under the
+     least.
+  tests/table.handsteps.test.ts:124  late let go: ceil(0.75 x
+     own); :125, :127, :128 the same road with a cut.
+  tests/table.touchlate.test.ts:317  the stack rests on
+     landingTickOf's tick; :318 its own slide 8 ticks or more.
+  tests/table.touchlate.test.ts:332  late by 1 to 72 ticks (8
+     values, l.321): the slide is max(own - late, least); :333
+     ticks after the clock's tick are max(0, late - (own -
+     least)).
+  tests/table.touchlate.test.ts:425 to 427  three nights: 0
+     slides that are neither what the clock leaves nor the
+     least share; 0 stacks at rest later than the hand is late;
+     0 as late as the hand.
+  tests/men.moneyhand.test.ts:408 (the lead's B2978 (4)): red
+     where a stack arrives later than the hand is late by more
+     than the allowance: the least slide (l.366; "12 ticks" is
+     its comment's word, STATED) less the slide's own length
+     where the move was cut before the late let go, else 0.
+     Whether pot pieces are among its stacks: NOT READ.
+  tests/table.touchtick.test.ts:146  with no tick named, the
+     places are placeOnMove's to the last bit.
+ THE FIRST STEP OF 50 mm. Pinned as a MOST, nowhere as a least
+ for a piece a hand lets go:
+  tests/table.touchlate.test.ts:334  first step 50 mm or less;
+     :335 it is the longest; :428 three nights, the longest
+     step of a slide 50 mm or less.
+  tests/table.handsteps.test.ts:389, :390  a made-up move that
+     goes alone: first step over 40 mm and 50 mm or less;
+     :404 with a way from a hand on it; :405, :410.
+  tests/table.handsteps.test.ts:84, :85  the reader's longest
+     step 60 mm or less and over 10 mm.
+  tests/men.reach.test.ts:62, :63  the reach's shove between
+     50 and 60 mm.
+ THE TICK AN ALONE PIECE LEAVES (handsteps.ts l.467). NOT FOUND.
+  aloneSteps is named in one test, table.handsteps.test.ts:386,
+  on a made-up "ante" move (l.50), nth 0: the pot's half of
+  l.467 is not reached there. POT_APART_TICKS and B5402: 0
+  lines in tests.
+  LIMIT: tests that read drawn places through a whole night
+  (men.moneyhand, men.reach.helpers, scene.sal.b931-gather,
+  scene.sal.handsteps, table.twonights) were NOT READ whole; one
+  of them may pin it without naming it.
+
+(ii) WHAT HOLDS THE TOP OF 794 UNDER ROW 9
+ Row 9 (b7525.rows.txt): stack.You.2, nth 1 of Donnie's pot at
+ 62,095, is drawn at 803.00 from tick 62,115 and at 797.00
+ from 62,126, the tick stack.Donnie.38 (nth 0) comes to rest
+ at 791.00. The world has stack.You.2 at 797.00 on every row
+ from 62,112 to 62,130: on a top of 794 before any piece of
+ the pot is at rest under its end.
+ MEASURED (b7525.raw.txt part (b)). On tick 62,120 four pieces
+ of the pot slide toward ends within 7.5 mm of one another:
+ stack.You.2 at 797.00; stack.Donnie.38, stack.You.5 and
+ stack.Donnie.20 at 791.00. The end of stack.You.5 is 1.1 mm
+ flat from the end of stack.You.2, and on that tick the world
+ has it at 791.00: on a top of 788, not 794. It is at 797.00
+ on 62,127 and 62,128 and at 803.00 from 62,129: it rises as
+ the pieces under its end come to rest, not while they slide.
+ The pile beside: its first piece of this pot, stack.Donnie.21,
+ comes to rest at 797.00 on tick 62,138, 70.3 mm flat from the
+ end of stack.You.2: the top under it is 794.00.
+ So the top of 794 is the height of the top of the pile BESIDE
+ as it lay before this pot came, and by the heights it holds
+ the end of stack.You.2 and not an end 1.1 mm from it (a
+ stack's corner is 74.04 mm from its middle; the rows have no
+ turn). The thing itself is no piece of this pot: my probe
+ writes rows for the pot's pieces alone (l.167). ITS NAME: NOT
+ FOUND. Of 21 things whose last row in an earlier pot of the
+ file lies within 74.1 mm flat of that end, 0 have a top of
+ 794 (746 to 848), and those rows are 13,498 ticks older than
+ tick 62,120 or more.
+
+ THE ROAD OF THE PIECES, POT BY POT (part (a); m2 rests on it)
+ "off" = pieces of nth 1 or more first drawn off where they lay
+ on first + 3 x nth + 2, which is what handsteps.ts l.467 gives
+ a pot piece that goes alone (cut on first + 3 x nth + 1). "go"
+ = pieces whose ticks from that cut to their end place are
+ max(12, ceil(2 x way / 50 mm)) (l.247, l.308).
+  pot      pieces  stamp   off      go      first step  ticks
+                   alone                    mm          off on
+  Sal 8,548    4    0     0 of 3   0 of 4   37.9         1
+  Sal 15,661  34   34    33 of 33 34 of 34  45.2-48.5   33
+  Don 22,653  14    0    13 of 13 14 of 14  44.5-48.3   14
+  Sal 28,736  11    0     0 of 10  0 of 11   1.0-30.9    2
+  Vin 33,632  20    0    19 of 19  0 of 20  20.5-36.5   20
+  Vin 39,446  17    0    16 of 16 17 of 17  45.0-48.3   17
+  Sal 43,848  14    0     0 of 13  0 of 14  37.9         1
+  Don 48,545  15    0    14 of 14 15 of 15  45.1-48.6   15
+  Vin 52,447  11    0    10 of 10 11 of 11  45.4-47.9   11
+  Sal 57,687  22    0     1 of 21  0 of 22   1.0-30.9    2
+  Don 62,095  12    0    11 of 11 12 of 12  45.0-47.8   12
+  Don 69,812  26    0    25 of 25  0 of 26  20.8-38.6   26
+ Read: on 6 pots (15,661 and Donnie's 22,653, 48,545, 62,095,
+ Vince's 39,446, 52,447; 103 pieces) every piece has both
+ counts of the road that goes alone. By the lines that road is
+ open with no stamp saying alone: onmove.ts l.81 to 84, where
+ handStepsOf gives no steps and the seat has a giver, hands
+ the move to aloneSteps. Whether none were given on these 5
+ pots, and why: NOT READ (the givers' files). On Sal's 4 pots
+ (51 pieces) the pieces are first drawn off on 1 or 2 ticks,
+ together: the road of his hand, by this reading. On Vince's
+ 33,632 and Donnie's 69,812 (46 pieces) the pieces leave by
+ l.467's ticks but every go is 30 ticks: which road: UNKNOWN.
+ The 9 steps down are all on Donnie's 22,653, 48,545, 62,095.
+
+(iii) ORDER B: WHAT IT WOULD CHANGE, WHAT IT LEAVES, ONE START
+ Order B as I wrote it in B7464: the higher piece LEAVES later,
+ so that it is drawn at its end no sooner than the lower.
+ WHAT IT WOULD CHANGE, by file and line (nothing typed):
+  src/scenes/table/onmove.ts, stepsOnMove l.77 to 85, at l.83
+  to 84 where a move that goes alone is given back: the move's
+  cutAt (handsteps.ts l.467 sets it) made later for a stack of
+  a pot, to the first tick from which its go (l.247) ends no
+  sooner than the drawn end of every lower stack of its pile.
+  The lower stacks of its pile: those underYet's loop counts
+  (l.47 to 56) and those at rest under its end. The drawn end
+  of each is landingTickOf of its own move (handsteps.ts
+  l.315), which may itself be made later: it goes down the
+  pile. No line of handsteps.ts, cards.ts or things.ts.
+  In the picture: a waiting piece stands that many ticks longer
+  where it lay while the world's place of it goes on.
+  What it costs a drawing in time: UNKNOWN.
+ WHAT IT REACHES, by the reading above and B7506's waits:
+  15,661: 2 pairs; stack.Donnie.4 4 ticks, stack.You.13 1.
+  22,653: 1 pair; stack.Donnie.13 1 tick.
+  39,446: 2 pairs; stack.Donnie.1 1, stack.Vince.12 1.
+  48,545: 1 pair; stack.Vince.9 2 ticks.
+  In sum 6 of the 75 pairs, 6 pieces, 10 of the 90 ticks.
+ WHAT IT LEAVES: 69 pairs, 30 pieces, 80 ticks, all on Sal's
+  three pots whose pieces ride his hand: 28,736 (10 pairs, 4
+  pieces, 7 ticks), 43,848 (17, 10, 22), 57,687 (42, 16, 51).
+  For those only the lines of my B7514 paper 5a remain.
+ THE ONE START THAT WOULD READ IT (on paper; not asked to run)
+  Tree: cea4e0a2 and ONE commit of mine on it, order B typed in
+  onmove.ts alone; scratch, detached, unchanged; then home. The
+  diff would go to the lead by paper before any start.
+  ONE start of THREE processes, one at a time, nothing beside:
+   p1 node_modules/.bin/tsc --noEmit. Kept: 7 s. Low 5 s,
+      high 30 s.
+   p2 NO_COLOR=1 npx vitest run --project unit, the other 9
+      test files of B7474. Kept: 572 s. Low 500 s, high 700 s.
+   p3 the probe's second print (blob 53e81c37), ZZ_ALL=1
+      ZZ_SEED=2, untracked, taken out at once. Kept: 200, 204,
+      207 s. Low 195 s, high 225 s.
+  Bound: 1,194 s over the three (25 percent over the highs'
+  955 s). No process under 1,640 MB on the available column or
+  2,000 MB free on /; stopped under 1,600 MB. No retry.
+  Forecast, to be pushed before the start:
+   o1 p1 exit 0.
+   o2 p2 9 files, 73 rows, 0 red. Held weakly: (i) found no
+      row that pins the leave tick, but files among the 9 read
+      whole nights and were NOT READ whole.
+   o3 p3 exit 0; 12 pots, 200 pieces, the pots' ticks the same.
+   o4 pairs with the higher at its end first: 69; pot by pot
+      0, 0, 0, 10, 0, 0, 17, 0, 0, 42, 0, 0. It falls if
+      15,661 or a pot of Donnie's or Vince's holds one.
+   o5 pieces on the 6 pots of the alone road first drawn off
+      later than in B7474's rows: 6, by 4, 1, 1, 1, 1 and 2
+      ticks; 10 in sum. Held weakly: more if a wait pushes the
+      piece above it.
+   o6 Sal's four pots, 33,632 and 69,812: every count as in
+      B7474's print.
+   o7 the 9 steps down of 6.000 mm: NO FORECAST (UNKNOWN). Two
+      of the six waiting pieces are on pots that hold such
+      steps (22,653 and 48,545).
+
+(iv) THE WORD THAT THE FIRST TABLE IS MAILED EACH TIP
+ NOT FOUND, in either direction (he mails me, or I mail him).
+ Searched, KEY files left out: 2,853 files of /home/user/prints
+ by grep for "standing word", "each tip", "heartbeat tip"; the
+ 305 commit messages of my stills branch; my probes' folder
+ and the other folders I searched then (their names not kept).
+ 0 hits. What I hold is a summary of my earlier turns, a
+ paraphrase and not a transcript: it lists the tip mails among
+ "the first table's standing rules" that I kept, and says I
+ sent them after turns up to 11:36 PM, Dec 12. It names no
+ mail and no time for the word itself. Who first said it, and
+ when: UNKNOWN to me. I do not claim he gave it.
+
+WHAT THIS PAPER CANNOT GIVE
+ The name of the thing under row 9. Why 5 pots' pieces get no
+ steps from their giver. The road on 33,632 and 69,812. Whether
+ a whole-night test pins the leave tick. What order B draws:
+ not typed, not run. Any night but seed 2. The headset.
+
+AS THEY STAND
+ cea4e0a2 scratch and closed, not offered. 1679c4e3 scratch, the
+ first table's trial by name. Order B on paper, not chosen, not
+ typed. The 9 steps down FOUND, NOT MENDED. No file of record
+ changed. Nothing named, offered or laid. Nothing sent to any
+ builder, owner, joiner or reader.

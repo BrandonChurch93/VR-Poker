@@ -1,0 +1,56 @@
+FILE b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+(a) POT BY POT: THE TICK A PIECE IS FIRST DRAWN OFF, AND THE TICKS OF ITS GO
+pot | pieces | stamp says alone | nth>=1 first off on first+3nth+2 | nth 0 first off, less first | go ticks = max(12, ceil(2 way/50 mm)) | within 1 | go ticks least..most | first drawn step mm least..most | pieces first off on how many different ticks
+Sal's pot at 8548 [hand] | 4 | 0 | 0 of 3 | 37 | 0 of 4 | 0 of 4 | 24..26 | 37.9..37.9 | 1
+Sal's pot at 15661 [alone] | 34 | 34 | 33 of 33 | 5 | 34 of 34 | 34 of 34 | 15..22 | 45.2..48.5 | 33
+Donnie's pot at 22653 [hand] | 14 | 0 | 13 of 13 | 4 | 14 of 14 | 14 of 14 | 13..19 | 44.5..48.3 | 14
+Sal's pot at 28736 [hand] | 11 | 0 | 0 of 10 | 25 | 0 of 11 | 0 of 11 | 4..47 | 1.0..30.9 | 2
+Vince's pot at 33632 [hand] | 20 | 0 | 19 of 19 | 2 | 0 of 20 | 0 of 20 | 30..30 | 20.5..36.5 | 20
+Vince's pot at 39446 [hand] | 17 | 0 | 16 of 16 | 3 | 17 of 17 | 17 of 17 | 12..19 | 45.0..48.3 | 17
+Sal's pot at 43848 [hand] | 14 | 0 | 0 of 13 | 37 | 0 of 14 | 0 of 14 | 21..27 | 37.9..37.9 | 1
+Donnie's pot at 48545 [hand] | 15 | 0 | 14 of 14 | 4 | 15 of 15 | 15 of 15 | 12..18 | 45.1..48.6 | 15
+Vince's pot at 52447 [hand] | 11 | 0 | 10 of 10 | 2 | 11 of 11 | 11 of 11 | 14..18 | 45.4..47.9 | 11
+Sal's pot at 57687 [hand] | 22 | 0 | 1 of 21 | 46 | 0 of 22 | 0 of 22 | 4..48 | 1.0..30.9 | 2
+Donnie's pot at 62095 [hand] | 12 | 0 | 11 of 11 | 2 | 12 of 12 | 12 of 12 | 13..18 | 45.0..47.8 | 12
+Donnie's pot at 69812 [hand] | 26 | 0 | 25 of 25 | 2 | 0 of 26 | 0 of 26 | 30..30 | 20.8..38.6 | 26
+
+(b) ROW 9: THE TOP OF 794 mm UNDER THE END PLACE OF stack.You.2 (Donnie's pot at 62095) BEFORE TICK 62126
+the end place of stack.You.2 (its last row, the world's): (346.2, 797.00, 10.6)
+tick 62120, each piece of the pot on its way (path), the world's height of it, its own end place flat, and how far flat that end is from the end of stack.You.2:
+   nth  0 stack.Donnie.38  world height 791.00 | end (340.2, 6.2) | 7.5 mm from the end of stack.You.2 | its last height 791.00
+   nth  1 stack.You.2      world height 797.00 | end (346.2, 10.6) | 0.0 mm from the end of stack.You.2 | its last height 797.00
+   nth  2 stack.You.5      world height 791.00 | end (345.2, 10.1) | 1.1 mm from the end of stack.You.2 | its last height 803.00
+   nth  3 stack.Donnie.20  world height 791.00 | end (340.9, 5.8) | 7.2 mm from the end of stack.You.2 | its last height 809.00
+   nth  4 stack.Donnie.21  world height 812.61 | end (389.1, 66.3) | 70.3 mm from the end of stack.You.2 | its last height 797.00
+   nth  5 stack.Vince.7    world height 838.58 | end (339.0, 10.6) | 7.2 mm from the end of stack.You.2 | its last height 815.00
+   nth  6 stack.Vince.9    world height 844.37 | end (389.5, 73.6) | 76.4 mm from the end of stack.You.2 | its last height 803.00
+   nth  7 stack.You.4      world height 824.77 | end (387.3, 73.1) | 74.7 mm from the end of stack.You.2 | its last height 809.00
+the pieces of this pot that end 60 mm or more flat from the end of stack.You.2 (the pile beside), by the tick the world rests them:
+   stack.Donnie.21  at rest from 62138 | last place (389.1, 797.00, 66.3) | 70.3 mm flat from the end of stack.You.2; top under it when it rests 794.00
+   stack.Vince.9    at rest from 62144 | last place (389.5, 803.00, 73.6) | 76.4 mm flat from the end of stack.You.2; top under it when it rests 800.00
+   stack.You.4      at rest from 62147 | last place (387.3, 809.00, 73.1) | 74.7 mm flat from the end of stack.You.2; top under it when it rests 806.00
+   stack.Sal.5      at rest from 62153 | last place (390.2, 815.00, 73.4) | 76.6 mm flat from the end of stack.You.2; top under it when it rests 812.00
+   stack.Vince.6    at rest from 62156 | last place (390.1, 821.00, 68.0) | 72.3 mm flat from the end of stack.You.2; top under it when it rests 818.00
+every thing in the rows of an EARLIER pot of this file whose last row there is within 74.1 mm flat of that end place (it may have been moved since; the rows of a pot stop when the pot is done):
+   stack.Donnie.0   last row tick 22694 of Donnie's pot at 22653 [hand] | (342.0, 743.00, 4.5) | 7.5 mm flat | top 746.00
+   stack.Donnie.1   last row tick 22697 of Donnie's pot at 22653 [hand] | (389.2, 749.00, 67.3) | 71.1 mm flat | top 752.00
+   stack.Donnie.2   last row tick 22718 of Donnie's pot at 22653 [hand] | (342.6, 767.00, 3.7) | 7.9 mm flat | top 770.00
+   stack.Donnie.5   last row tick 22730 of Donnie's pot at 22653 [hand] | (345.7, 785.00, 8.7) | 2.0 mm flat | top 788.00
+   stack.Donnie.12  last row tick 22715 of Donnie's pot at 22653 [hand] | (346.9, 761.00, 5.8) | 4.9 mm flat | top 764.00
+   stack.Vince.5    last row tick 22727 of Donnie's pot at 22653 [hand] | (345.5, 773.00, 9.6) | 1.3 mm flat | top 776.00
+   stack.Vince.13   last row tick 22724 of Donnie's pot at 22653 [hand] | (391.5, 779.00, 66.1) | 71.6 mm flat | top 782.00
+   stack.Sal.8      last row tick 22709 of Donnie's pot at 22653 [hand] | (388.1, 767.00, 66.9) | 70.1 mm flat | top 770.00
+   stack.Sal.9      last row tick 22712 of Donnie's pot at 22653 [hand] | (339.1, 755.00, 10.8) | 7.1 mm flat | top 758.00
+   stack.Sal.11     last row tick 22721 of Donnie's pot at 22653 [hand] | (384.1, 773.00, 70.8) | 71.1 mm flat | top 776.00
+   stack.Sal.14     last row tick 22703 of Donnie's pot at 22653 [hand] | (339.5, 749.00, 6.0) | 8.2 mm flat | top 752.00
+   stack.Donnie.0   last row tick 48616 of Donnie's pot at 48545 [hand] | (346.4, 845.00, 10.9) | 0.3 mm flat | top 848.00
+   stack.Donnie.5   last row tick 48619 of Donnie's pot at 48545 [hand] | (385.1, 821.00, 71.7) | 72.3 mm flat | top 824.00
+   stack.Donnie.8   last row tick 48592 of Donnie's pot at 48545 [hand] | (343.7, 809.00, 10.9) | 2.5 mm flat | top 812.00
+   stack.Donnie.9   last row tick 48622 of Donnie's pot at 48545 [hand] | (385.2, 827.00, 68.1) | 69.4 mm flat | top 830.00
+   stack.You.10     last row tick 48607 of Donnie's pot at 48545 [hand] | (345.1, 827.00, 8.1) | 2.8 mm flat | top 830.00
+   stack.Vince.8    last row tick 48613 of Donnie's pot at 48545 [hand] | (344.5, 839.00, 9.9) | 1.9 mm flat | top 842.00
+   stack.Vince.14   last row tick 48595 of Donnie's pot at 48545 [hand] | (344.8, 815.00, 10.2) | 1.5 mm flat | top 818.00
+   stack.Donnie.16  last row tick 48601 of Donnie's pot at 48545 [hand] | (384.8, 815.00, 70.3) | 71.0 mm flat | top 818.00
+   stack.Donnie.17  last row tick 48604 of Donnie's pot at 48545 [hand] | (341.4, 821.00, 5.1) | 7.3 mm flat | top 824.00
+   stack.Donnie.19  last row tick 48610 of Donnie's pot at 48545 [hand] | (340.2, 833.00, 10.2) | 6.0 mm flat | top 836.00
+   count: 21

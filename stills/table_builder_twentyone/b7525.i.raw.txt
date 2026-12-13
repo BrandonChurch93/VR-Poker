@@ -1,0 +1,119 @@
+COMMAND git grep -n -E 'goFirstStepM|goTicks|landingTickOf|placeOnMove|aloneSteps|aloneLeastSeconds|POT_APART_TICKS|stepMostM|lateLeastShare|goLeastFirstStepM' cea4e0a2e40120d78feac39d937323b3aaa19a4a -- tests
+tests/men.moneyhand.test.ts:312:// (src/scenes/table/handsteps.ts, aloneLeastSeconds), which can be longer than the giver's own slide.
+tests/men.moneyhand.test.ts:321:// (STEPS.aloneLeastSeconds x the clock's ticks a second, rounded up), not written here a second time. (d): his right
+tests/men.moneyhand.test.ts:366:const ALONE_LEAST_TICKS = Math.ceil(TABLE_STEPS.aloneLeastSeconds * config.clock.tickHz);
+tests/men.reach-aftertopup.test.ts:17://     `REACH.stepMostM` (the reach's own most a step, 60 mm), or than the clip's own longest step after its
+tests/men.reach-aftertopup.test.ts:73:        const most = Math.max(REACH.stepMostM, own) + 1e-6;
+tests/men.reach.test.ts:62:    expect(REACH.shoveM).toBeLessThanOrEqual(STEPS.stepMostM);
+tests/men.reach.test.ts:63:    expect(REACH.shoveM).toBeGreaterThanOrEqual(STEPS.goFirstStepM);
+tests/men.wrists60.test.ts:12:// for a hand's way: B843 (2), B890 (3), src/scenes/men/reach.ts `stepMostM`).
+tests/scene.sal.b720-hand-rule.test.ts:24:  placeOnMove,
+tests/scene.sal.b720-hand-rule.test.ts:108:      let prev = placeOnMove(mv, steps, mv.first, tickHz).p;
+tests/scene.sal.b720-hand-rule.test.ts:111:        const cur = placeOnMove(mv, steps, tick, tickHz);
+tests/scene.sal.b720-hand-rule.test.ts:116:            if (stepM > STEPS.stepMostM + 1e-6) overStepBarTicks++;
+tests/scene.sal.b931-gather.test.ts:124:          if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+tests/scene.sal.handsteps.test.ts:10:import { STEPS, forgetNoSteps, handStepsOf, landingTickOf, noSteps, placeOnMove, type HandMove } from "../src/scenes/table/handsteps";
+tests/scene.sal.handsteps.test.ts:44:  const lands = landingTickOf(move, s, clock.tickHz);
+tests/scene.sal.handsteps.test.ts:45:  let prev = placeOnMove(move, s, move.first, clock.tickHz).p;
+tests/scene.sal.handsteps.test.ts:49:    const at = placeOnMove(move, s, t, clock.tickHz);
+tests/scene.sal.handsteps.test.ts:115:        expect(m.longestMm, `${tier} ${c.label}`).toBeLessThanOrEqual(STEPS.stepMostM * 1000 + 1e-6);
+tests/scene.sal.handsteps.test.ts:167:              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+tests/scene.sal.handsteps.test.ts:226:              if (stepMm > STEPS.stepMostM * 1000 + 1e-6) over60++;
+tests/table.handsteps.test.ts:20:import { STEPS, aloneSteps, forgetNoSteps, handStepsOf, landingTickOf, moveOf, noSteps, placeOnMove, registerHandSteps, stampMen, stampMove, stampTop, type HandMove, t
+tests/table.handsteps.test.ts:72:    const lands = landingTickOf(move, steps, clock.tickHz);
+tests/table.handsteps.test.ts:73:    let was = placeOnMove(move, steps, move.first, clock.tickHz).p;
+tests/table.handsteps.test.ts:76:      const at = placeOnMove(move, steps, tick, clock.tickHz);
+tests/table.handsteps.test.ts:84:    expect(longest).toBeLessThanOrEqual(STEPS.stepMostM);
+tests/table.handsteps.test.ts:93:      const lands = landingTickOf(move, steps, clock.tickHz);
+tests/table.handsteps.test.ts:94:      expect(lands - cutAt).toBeGreaterThanOrEqual(Math.ceil(STEPS.aloneLeastSeconds * clock.tickHz));
+tests/table.handsteps.test.ts:95:      let was = placeOnMove(move, steps, move.first, clock.tickHz).p;
+tests/table.handsteps.test.ts:98:        const at = placeOnMove(move, steps, tick, clock.tickHz);
+tests/table.handsteps.test.ts:105:      expect(longest).toBeLessThanOrEqual(STEPS.stepMostM);
+tests/table.handsteps.test.ts:115:    const least = Math.ceil(STEPS.aloneLeastSeconds * clock.tickHz);
+tests/table.handsteps.test.ts:118:    const own = landingTickOf(uncut, steps, clock.tickHz) - steps.letGo;
+tests/table.handsteps.test.ts:121:    expect(landingTickOf(move, steps, clock.tickHz) - steps.letGo, "the slide after a cut on the let-go tick, in ticks").toBe(own);
+tests/table.handsteps.test.ts:122:    for (let tick = move.first; tick <= steps.letGo + least; tick++) expect(placeOnMove(move, steps, tick, clock.tickHz), `tick ${tick}`).toEqual(placeOnMove(uncut, s
+tests/table.handsteps.test.ts:124:    expect(landingTickOf(uncut, late, clock.tickHz) - steps.letGo).toBe(Math.ceil(own * STEPS.lateLeastShare));
+tests/table.handsteps.test.ts:125:    expect(landingTickOf(move, late, clock.tickHz), "after a late let go").toBe(landingTickOf(uncut, late, clock.tickHz));
+tests/table.handsteps.test.ts:127:    expect(landingTickOf(sooner, steps, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+tests/table.handsteps.test.ts:128:    expect(landingTickOf(sooner, late, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+tests/table.handsteps.test.ts:170:          if (s.at && at && far(s.at, at) > STEPS.stepMostM + 1e-9) r.overtakenOver60++;
+tests/table.handsteps.test.ts:207:        if (step > STEPS.stepMostM + 1e-9 && !s.over) {
+tests/table.handsteps.test.ts:274:    let was = placeOnMove(on!.move, on!.steps, 1000 + WAIT, clock.tickHz).p;
+tests/table.handsteps.test.ts:276:      const at = placeOnMove(on!.move, on!.steps, tick, clock.tickHz).p;
+tests/table.handsteps.test.ts:277:      expect(far(was, at), `tick ${tick}`).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.handsteps.test.ts:386:    const alone = aloneSteps(plain, 101)!;
+tests/table.handsteps.test.ts:387:    const firstStep = (move: HandMove): number => far(placeOnMove(move, alone.steps, 101, clock.tickHz).p, placeOnMove(move, alone.steps, 102, clock.tickHz).p);
+tests/table.handsteps.test.ts:390:    expect(before).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.handsteps.test.ts:393:      const most = Math.max(STEPS.goLeastFirstStepM, STEPS.goFirstStepM - ride);
+tests/table.handsteps.test.ts:394:      const lands = landingTickOf(move, alone.steps, clock.tickHz);
+tests/table.handsteps.test.ts:396:      let was = placeOnMove(move, alone.steps, 101, clock.tickHz).p;
+tests/table.handsteps.test.ts:398:        const at = placeOnMove(move, alone.steps, tick, clock.tickHz);
+tests/table.handsteps.test.ts:405:      expect(lands, `ride ${ride}`).toBeGreaterThan(landingTickOf(alone.move, alone.steps, clock.tickHz));
+tests/table.handsteps.test.ts:410:    expect(landingTickOf({ ...held, ride: 0.0196 }, steps, clock.tickHz)).toBe(landingTickOf(held, steps, clock.tickHz));
+tests/table.handsteps.test.ts:443:        if (step > STEPS.stepMostM) over += 1;
+tests/table.handsteps.test.ts:451:    console.log(`A card alone with a way from the hand, MEASURED (night.first, seed 2, 14,000 ticks, givers with no answer at the three seats, dealt cards left out): 
+tests/table.touchlate.test.ts:20:import { STEPS, forgetNoSteps, landingTickOf, registerHandSteps, registerTouchTick, type HandMove, type StepsGiver, type TouchNamer } from "../src/scenes/table/handste
+tests/table.touchlate.test.ts:127:        expect(r.longest, "the longest step in a tick, metres").toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchlate.test.ts:154:        expect(r.longest).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchlate.test.ts:199:      expect(longest).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchlate.test.ts:206:    expect(r.longest).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchlate.test.ts:265:            if (step > STEPS.stepMostM * 1000 + 1e-6) r.over60++;
+tests/table.touchlate.test.ts:296:// So the least is a share of its own length between the two (STEPS.lateLeastShare).
+tests/table.touchlate.test.ts:316:    const least = Math.ceil(own * STEPS.lateLeastShare);
+tests/table.touchlate.test.ts:317:    expect(clockRests).toBe(landingTickOf(move, s, clock.tickHz));
+tests/table.touchlate.test.ts:334:      expect(first, `late ${late}: the first step`).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.touchlate.test.ts:374:            const clockRests = landingTickOf(on.move.cutAt === null ? on.move : { ...on.move, cutAt: null }, on.steps, clock.tickHz);
+tests/table.touchlate.test.ts:387:            const rests = landingTickOf(on.move.cutAt === null ? on.move : { ...on.move, cutAt: null }, on.steps, clock.tickHz);
+tests/table.touchlate.test.ts:417:      const leastOf = (m: Seen, own: number) => Math.max(m.clockRests - m.own + own - m.letGo, Math.ceil(own * STEPS.lateLeastShare));
+tests/table.touchlate.test.ts:428:        expect(longest, `seed ${seed}: the longest step of a slide`).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.touchtick.test.ts:31:import { STEPS, forgetNoSteps, landingTickOf, placeOnMove, registerHandSteps, registerTouchTick, type HandMove, type StepsGiver, type TouchNamer } from "../src/scenes/
+tests/table.touchtick.test.ts:146:        if (steps) expect(plain.map((p) => p.join(","))).toEqual(plain.map((_, i) => (FIRST + i >= landingTickOf(move, steps, clock.tickHz) ? TO : placeOnMove(move, s
+tests/table.touchtick.test.ts:178:        expect(longest, "the longest step in a tick, metres").toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchtick.test.ts:263:          if (step > STEPS.stepMostM + 1e-9) r.over60++;
+tests/table.turnshort.test.ts:37:import { forgetNoSteps, landingTickOf, registerHandSteps, type StepsGiver } from "../src/scenes/table/handsteps";
+tests/table.turnshort.test.ts:133:            const lands = landingTickOf(on.move, on.steps, clock.tickHz);
+
+COMMAND git grep -c -E 'POT_APART_TICKS|B5402' cea4e0a2e40120d78feac39d937323b3aaa19a4a -- tests   (lines: 0)
+COMMAND git diff --stat 07307998cb2eca1b0b812caa47e09c7a6c1c002a cea4e0a2e40120d78feac39d937323b3aaa19a4a -- tests   (lines: 0)
+
+THE EXPECT LINES READ (file:line)
+tests/table.touchlate.test.ts:196:      expect(notFinite).toBe(0);
+tests/table.touchlate.test.ts:199:      expect(longest).toBeLessThanOrEqual(STEPS.stepMostM + 1e-9);
+tests/table.touchlate.test.ts:317:    expect(clockRests).toBe(landingTickOf(move, s, clock.tickHz));
+tests/table.touchlate.test.ts:318:    expect(own, "the slide's own length, in ticks").toBeGreaterThanOrEqual(8);
+tests/table.touchlate.test.ts:332:      expect(n, `late ${late}: the slide's ticks`).toBe(want);
+tests/table.touchlate.test.ts:333:      expect(r.rests - clockRests, `late ${late}: ticks after the clock's tick`).toBe(Math.max(0, late - (own - least)));
+tests/table.touchlate.test.ts:334:      expect(first, `late ${late}: the first step`).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.touchlate.test.ts:335:      expect(Math.max(...r.steps), `late ${late}: the longest step`).toBe(first);
+tests/table.touchlate.test.ts:336:      expect(grows, `late ${late}: steps longer than the one before`).toBe(0);
+tests/table.touchlate.test.ts:337:      expect(last, `late ${late}: the last step before it rests`).toBeLessThan(0.015);
+tests/table.touchlate.test.ts:425:        expect(notLeast, `seed ${seed}: slides that are neither what the clock leaves nor the least share`).toBe(0);
+tests/table.touchlate.test.ts:426:        expect(laterThanHand, `seed ${seed}: stacks at rest later than the hand is late`).toBe(0);
+tests/table.touchlate.test.ts:427:        expect(asLateAsHand, `seed ${seed}: stacks at rest as late as the hand (a slide of its own length)`).toBe(0);
+tests/table.touchlate.test.ts:428:        expect(longest, `seed ${seed}: the longest step of a slide`).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.handsteps.test.ts:56:    expect(noSteps.get("Vince ante")).toBe(1);
+tests/table.handsteps.test.ts:66:    expect(noSteps.get("Vince ante")).toBe(2);
+tests/table.handsteps.test.ts:84:    expect(longest).toBeLessThanOrEqual(STEPS.stepMostM);
+tests/table.handsteps.test.ts:85:    expect(longest).toBeGreaterThan(0.01);
+tests/table.handsteps.test.ts:94:      expect(lands - cutAt).toBeGreaterThanOrEqual(Math.ceil(STEPS.aloneLeastSeconds * clock.tickHz));
+tests/table.handsteps.test.ts:105:      expect(longest).toBeLessThanOrEqual(STEPS.stepMostM);
+tests/table.handsteps.test.ts:119:    expect(own).toBeLessThan(least);
+tests/table.handsteps.test.ts:121:    expect(landingTickOf(move, steps, clock.tickHz) - steps.letGo, "the slide after a cut on the let-go tick, in ticks").toBe(own);
+tests/table.handsteps.test.ts:124:    expect(landingTickOf(uncut, late, clock.tickHz) - steps.letGo).toBe(Math.ceil(own * STEPS.lateLeastShare));
+tests/table.handsteps.test.ts:125:    expect(landingTickOf(move, late, clock.tickHz), "after a late let go").toBe(landingTickOf(uncut, late, clock.tickHz));
+tests/table.handsteps.test.ts:127:    expect(landingTickOf(sooner, steps, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+tests/table.handsteps.test.ts:128:    expect(landingTickOf(sooner, late, clock.tickHz) - (steps.letGo - 1)).toBeGreaterThanOrEqual(least);
+tests/table.handsteps.test.ts:272:    expect(noSteps.get("Sal gather"), "and is counted as a move with no steps").toBe(1);
+tests/table.handsteps.test.ts:371:      expect(owner, `${key}: no stack of its move left from its top`).toBe(true);
+tests/table.handsteps.test.ts:389:    expect(before).toBeGreaterThan(0.04);
+tests/table.handsteps.test.ts:390:    expect(before).toBeLessThanOrEqual(STEPS.goFirstStepM + 1e-9);
+tests/table.handsteps.test.ts:404:      expect(longest, `ride ${ride}`).toBeLessThanOrEqual(most + 1e-9);
+tests/table.handsteps.test.ts:405:      expect(lands, `ride ${ride}`).toBeGreaterThan(landingTickOf(alone.move, alone.steps, clock.tickHz));
+tests/table.handsteps.test.ts:410:    expect(landingTickOf({ ...held, ride: 0.0196 }, steps, clock.tickHz)).toBe(landingTickOf(held, steps, clock.tickHz));
+tests/men.moneyhand.test.ts:258:        expect(n.pushes[who], `${who}: pushes in the night`).toBeGreaterThan(0);
+tests/men.moneyhand.test.ts:260:        expect(n.startsBefore[who]["sip"] ?? 0, `${who}: pushes of the night that cut a sip`).toBe(0);
+tests/men.moneyhand.test.ts:381:        expect(n.endTick, `seed ${n.seed}: the night's last tick, laid against as it is`).toBe(u.endTick);
+tests/men.moneyhand.test.ts:408:            if (arr - late > allowance) red.push(`${where}: ${arr - late} ticks later than the hand is late, the allowance ${allowance} (${cutBefore ? `${ALONE_LEAST_TICKS} less 
+
+COMMAND (the expect lines above) for f in table.touchlate table.handsteps men.moneyhand; do git show cea4e0a2e40120d78feac39d937323b3aaa19a4a:tests/$f.test.ts | grep -n -E 'expect\((n|own|clockRests|first|last|grows|notLeast|laterThanHand|asLateAsHand|longest|before|lands|r\.rests - clockRests|Math\.max\(\.\.\.r\.steps\)|landingTickOf)|red\.push|expect\(red' | sed "s/^/tests\/$f.test.ts:/"; done
