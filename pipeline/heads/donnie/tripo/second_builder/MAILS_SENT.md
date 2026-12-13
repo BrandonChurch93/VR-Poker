@@ -1548,3 +1548,4 @@ feltStrength 0.14: src/world/lights.ts line 160.
 (4) 07307998 holds the same film head: blob 402b8286, 7,731,296 B.
 Guard: my read stands on efd0c78c, not 76ae4be2. Why: by a MODEL only. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+SENT 5:57 PM MT Dec 12, high priority, delivered; nothing attached.
