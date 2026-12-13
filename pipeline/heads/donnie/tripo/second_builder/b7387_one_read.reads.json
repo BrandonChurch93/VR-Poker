@@ -1,0 +1,278 @@
+{
+ "match": {
+  "deepRedSkinPxOfA": 2011,
+  "ofThoseInHisLeftMeshBoxByXY": 2,
+  "withTheNormalToo": 2,
+  "inHisRightMeshBoxByXY": 0,
+  "share": 0.001,
+  "headXofAs_p10_50_90": [
+   0.0858,
+   0.0973,
+   0.1037
+  ],
+  "headYofAs_p10_50_90": [
+   -0.1043,
+   -0.0649,
+   -0.0385
+  ],
+  "headNormalZofAs_p10_50_90": [
+   -0.0745,
+   0.1445,
+   0.5255
+  ],
+  "likePart": {
+   "rule": "x, y and normal",
+   "px": 897,
+   "ofThemDeepRedInA": 2,
+   "inTheFirstBox": 897
+  },
+  "stands": false
+ },
+ "b": {
+  "rule": "H = mean over the box of px made linear by the sRGB curve; mean red over mean green",
+  "stills": {
+   "A as it stands": {
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      226.3,
+      137.9,
+      108.7
+     ],
+     "H": 2.8282,
+     "deepRedPx": 2,
+     "curveTakenBack_redOverGreen_MODEL": 3.157
+    },
+    "firstBoxWhole": {
+     "px": 7171,
+     "meanLevels": [
+      193.5,
+      120.9,
+      92.2
+     ],
+     "H": 2.5982,
+     "deepRedPx": 2144,
+     "curveTakenBack_redOverGreen_MODEL": 2.6371
+    },
+    "As2144px": {
+     "px": 2144,
+     "meanLevels": [
+      161.0,
+      87.5,
+      61.2
+     ],
+     "H": 3.6808,
+     "deepRedPx": 2144,
+     "curveTakenBack_redOverGreen_MODEL": 2.5656
+    }
+   },
+   "G grey bounce": {
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      221.1,
+      138.1,
+      118.2
+     ],
+     "H": 2.684,
+     "deepRedPx": 1,
+     "curveTakenBack_redOverGreen_MODEL": 2.9176
+    },
+    "firstBoxWhole": {
+     "px": 7171,
+     "meanLevels": [
+      186.4,
+      121.6,
+      103.2
+     ],
+     "H": 2.3999,
+     "deepRedPx": 859,
+     "curveTakenBack_redOverGreen_MODEL": 2.4152
+    },
+    "As2144px": {
+     "px": 2144,
+     "meanLevels": [
+      149.5,
+      88.6,
+      75.6
+     ],
+     "H": 3.0516,
+     "deepRedPx": 859,
+     "curveTakenBack_redOverGreen_MODEL": 2.1606
+    }
+   },
+   "K grade off": {
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      185.8,
+      83.4,
+      64.7
+     ],
+     "H": 4.9339,
+     "deepRedPx": 581,
+     "curveTakenBack_redOverGreen_MODEL": 3.9975
+    },
+    "firstBoxWhole": {
+     "px": 7171,
+     "meanLevels": [
+      152.0,
+      72.4,
+      54.2
+     ],
+     "H": 4.205,
+     "deepRedPx": 4541,
+     "curveTakenBack_redOverGreen_MODEL": 3.3629
+    },
+    "As2144px": {
+     "px": 2144,
+     "meanLevels": [
+      109.2,
+      43.1,
+      30.5
+     ],
+     "H": 6.3214,
+     "deepRedPx": 1525,
+     "curveTakenBack_redOverGreen_MODEL": 3.2731
+    }
+   }
+  }
+ },
+ "a": "THE MATCH DOES NOT STAND BY MY RULE: the copy is not opened; (a) and (c) not read",
+ "skinsRedTimesF_MODEL": {
+  "note": "only px on skin by the fit are moved (the fit's region 860..1130 by 380..720); the rest stand as in A",
+  "f": {
+   "0.9": {
+    "ofAs2144StayDeepRed": 1256,
+    "firstBoxDeepRed": 1311,
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      219.7,
+      137.0,
+      108.0
+     ],
+     "H": 2.6883,
+     "deepRedPx": 10,
+     "curveTakenBack_redOverGreen_MODEL": 2.8413
+    },
+    "firstBoxMean": [
+     187.0,
+     120.4,
+     91.7
+    ]
+   },
+   "0.8": {
+    "ofAs2144StayDeepRed": 679,
+    "firstBoxDeepRed": 737,
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      212.0,
+      136.1,
+      107.2
+     ],
+     "H": 2.5222,
+     "deepRedPx": 29,
+     "curveTakenBack_redOverGreen_MODEL": 2.5256
+    },
+    "firstBoxMean": [
+     179.8,
+     119.8,
+     91.2
+    ]
+   },
+   "0.7": {
+    "ofAs2144StayDeepRed": 432,
+    "firstBoxDeepRed": 509,
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      203.0,
+      135.3,
+      106.5
+     ],
+     "H": 2.3263,
+     "deepRedPx": 53,
+     "curveTakenBack_redOverGreen_MODEL": 2.2099
+    },
+    "firstBoxMean": [
+     171.4,
+     119.4,
+     90.6
+    ]
+   },
+   "0.6": {
+    "ofAs2144StayDeepRed": 202,
+    "firstBoxDeepRed": 288,
+    "likePart": {
+     "px": 897,
+     "meanLevels": [
+      192.3,
+      134.5,
+      105.7
+     ],
+     "H": 2.097,
+     "deepRedPx": 78,
+     "curveTakenBack_redOverGreen_MODEL": 1.8942
+    },
+    "firstBoxMean": [
+     161.8,
+     118.9,
+     90.1
+    ]
+   }
+  }
+ },
+ "memory": {
+  "T": {
+   "atReadyMB": 3516,
+   "leastMB": 2412,
+   "leastSecondsAfterReady": 21.1,
+   "underReadyMB": 1104,
+   "atTheStillMB": 2537,
+   "stillSecondsAfterReady": 97.6
+  },
+  "F": {
+   "atReadyMB": 3418,
+   "leastMB": 2418,
+   "leastSecondsAfterReady": 12.5,
+   "underReadyMB": 1000,
+   "atTheStillMB": 2558,
+   "stillSecondsAfterReady": 98.1
+  },
+  "H": {
+   "atReadyMB": 3360,
+   "leastMB": 2226,
+   "leastSecondsAfterReady": 12.8,
+   "underReadyMB": 1134,
+   "atTheStillMB": 2425,
+   "stillSecondsAfterReady": 98.5
+  },
+  "N": {
+   "atReadyMB": 3308,
+   "leastMB": 2189,
+   "leastSecondsAfterReady": 13.1,
+   "underReadyMB": 1119,
+   "atTheStillMB": 2368,
+   "stillSecondsAfterReady": 97.8
+  },
+  "G": {
+   "atReadyMB": 3445,
+   "leastMB": 2242,
+   "leastSecondsAfterReady": 12.6,
+   "underReadyMB": 1203,
+   "atTheStillMB": 2503,
+   "stillSecondsAfterReady": 98.7
+  },
+  "K": {
+   "atReadyMB": 3416,
+   "leastMB": 2357,
+   "leastSecondsAfterReady": 20.4,
+   "underReadyMB": 1059,
+   "atTheStillMB": 2451,
+   "stillSecondsAfterReady": 99.3
+  }
+ },
+ "seconds": 0.9
+}

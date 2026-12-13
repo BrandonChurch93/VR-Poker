@@ -4930,3 +4930,7 @@ RULE for item 293, pushed before the ONE read (B7387 6), no page start:
 - For (8): from the two starts' records, each run's memory at ready, its least and how long after ready.
 - FORECAST: at least half of A's px lie in the mesh box (HELD if so); H of the approved box 2.0 to 2.4 (item 280's means 174.6, 122.4, 109.1 on paper); H on the like part A 3.0 to 3.8, G 2.5 to 3.1, K 4.5 to 6.5; NEAREST the approved: G; none within 10 percent of it.
 - Seconds: low 2 s, high 12 s; bound 15 s (25 percent over), by timeout; one run.
+
+## B7387 6 to 8: the one read; the match does NOT stand (2 of 2,011), the copy not opened; H; one change by paper; memory, 8:04 PM MT Dec 12 (B7387; item 293)
+
+Item 293 in B6356 and B6551 holds it: misses first (my forecast of the match FELL: A's deep red px lie on the side of his face, x 0.0858 to 0.1037, outside item 279's mesh box; (a) NOT READ, (c) NOT ANSWERED by the rule); H on the front cheek (897 px) A 2.8282, G 2.6840, K 4.9339; on A's 2,144 px 3.6808, 3.0516, 6.3214; by paper only against item 280's approved means 2.1762: G nearest at 1.31 times; the one change by paper: Donnie's row of the grade, red times 0.8, the light's file (MODEL: 679 of 2,144 stay); memory: the least comes 12.5 to 21.1 s after ready, not at the still; 2,300 was a forecast, no floor. Record b7387_one_read.reads.json. Nothing MET.

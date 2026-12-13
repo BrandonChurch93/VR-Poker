@@ -17082,3 +17082,93 @@ No head file changed; no source or config line changed.
 The tool holds the grey's number 0.817487, as a reading
 at run time only. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7387 6 to 8: the one read by file; the match does not stand and the approved copy was not opened; H of the three stills; one change by paper; the memory's line, written 8:04 PM MT Dec 12: item 293
+Item 293 (B7387 6 to 8): THE ONE READ; THE MATCH DOES NOT
+STAND, SO THE APPROVED COPY WAS NOT OPENED; H OF THE THREE
+STILLS; ONE CHANGE BY PAPER; THE MEMORY'S LINE.
+MISSES, first:
+M1. MY FORECAST OF THE MATCH FELL. I forecast that at
+least half of A's deep red skin px lie in item 279's
+mesh box of his left cheek. 2 of 2,011 do.
+M2. So (a) is NOT READ and (c) is NOT ANSWERED by the
+measure's rule. The copy of F3 was not opened.
+M3. My forecast of H on the like part for A (3.0 to 3.8)
+FELL: 2.8282. G (2.5 to 3.1) held: 2.6840. K (4.5 to
+6.5) held: 4.9339.
+M4. The script ran in 0.9 s, under my low of 2 s.
+GUARD: B7387 1 and 8 say "your 2,300" and "your floor".
+In my paper 2,300 MB is a FORECAST of the least, no
+floor. My floors: 1,640 MB before a start; the tool
+stops under 1,600. No start went under a floor.
+THE MATCH (rule pushed at 8cc410dea before the read):
+A's deep red px lie on the SIDE of his face: by the fit
+their place across the head is 0.0858 to 0.1037 m (10th
+to 90th of 100; middle 0.0973), outside the mesh box's
+0.040 to 0.085; the normal's z is 0.1445 at the middle:
+they face sideways. A front view such as F3 shows that
+part edge-on. No box of F3 answers to them that I would
+stand behind.
+What does answer: 897 px of my first box lie in the mesh
+box (the FRONT of the cheek). Only 2 of them are deep
+red. Item 280 holds the approved box of that part on
+paper (640..780 by 390..500): mean 174.6, 122.4, 109.1.
+(b) H: px made linear by the sRGB curve, the mean over
+the box, mean red over mean green. Scaling every px's
+light leaves H as it is. Beside it, a MODEL: the same
+after the film's gain and curve are taken back (m).
+                 front cheek    first box    A's 2,144
+                 897 px         7,171 px     px
+A as it stands   2.8282         2.5982       3.6808
+G grey bounce    2.6840         2.3999       3.0516
+K grade off      4.9339         4.2050       6.3214
+m, A             3.1570         2.6371       2.5656
+m, G             2.9176         2.4152       2.1606
+m, K             3.9975         3.3629       3.2731
+Mean levels, front cheek: A 226.3, 137.9, 108.7; G
+221.1, 138.1, 118.2; K 185.8, 83.4, 64.7.
+READ FROM THESE: by m the lit front of the cheek is
+REDDER in the light's sums (3.1570) than the deep red
+side (2.5656). The side counts because it is DARK
+(green 87.5 against 137.9), as the lead's (5) reads it.
+K is redder by hue as well (m 3.27 against 2.57), not
+by darkness alone.
+(c) BY PAPER ONLY, not the rule's order, not this read:
+red over green of the linear of the MEAN levels, front
+cheek: approved (item 280) 2.1762; A 3.0061; G 2.8434;
+K 5.6073. Nearest the approved: G; A is 1.38 times it,
+G 1.31 times, K 2.58 times. None is near.
+(7) THE ONE CHANGE, by paper, nothing made:
+1. Donnie's row of the men's skin grade: its red times
+0.8. The light's file (src/world/lights.ts line 157),
+not mine to change. Why not the head's picture: the red
+is all over the skin (forehead 2.40, cheek 2.56), not a
+patch; the whole picture would need remaking.
+2. Forecast, a MODEL (the per px sums of item 292): of
+the 2,144, 679 stay deep red; first box 737 (grey
+bounce: 859); H on the front cheek 2.5222 from 2.8282;
+first box's mean 179.8, 119.8, 91.2.
+3. It does not reach the approved front cheek: by the
+paper sum 2.67 against 2.18. Times 0.7: 432 stay, H
+2.3263. Times 0.6: 202 stay, H 2.0970.
+4. Seconds: one film run from the seat to read it, low
+110 s, high 150 s.
+5. Could break: other faces none (his row alone); the
+rough tier NOT READ (whether the row serves it); the
+rest still: the whole face less red and dimmer (first
+box red 193.5 to 179.8), the lips kept by the mouth's
+keep so they stand out more; a step at the neck NOT READ.
+(8) MEMORY, by the two starts' records: in all six runs
+the least came 12.5 to 21.1 s after the page was ready,
+1,000 to 1,203 MB under the ready page, and not at the
+still (97.6 to 99.3 s after ready; 2,368 to 2,558 MB
+then). The film's first drawn ticks take it; WHICH part
+of the page is NOT READ. In the four-run start the ready
+page itself fell run by run (3,516, 3,418, 3,360, 3,308
+MB), which carried H and N under 2,300; G went under by
+its own dip, the largest (1,203). My 2,300 was the
+middle of what I had seen, with no margin: under it in
+3 of 6 runs. For a next start I would forecast 2,100.
+Record: b7387_one_read.reads.json. No page start. No
+head file, source or config line changed. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
