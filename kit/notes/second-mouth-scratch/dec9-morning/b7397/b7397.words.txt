@@ -1,0 +1,20 @@
+b7397.words.txt, the second mouth's builder, words and forecast before the read of B7397 (5). Clock read 9:11:50 PM MT Dec 12 (TZ=America/Boise date); memory free 7185 MB, root 3504 MB.
+
+WHAT IS GRANTED (B7397 (5)): by file, no start: read my fit's lines that write shapesNormalsKept and say, MEASURED or READ, whether the fit carries the head's 798 rows and makes none; name the file and the lines.
+NOT GRANTED: a draw, a make, a head mend, a src line, a delete, a reader. None is done.
+
+WHAT I RUN, one process at a time, each by a tool pushed before its run:
+1. c292.py (pushed, unchanged) with label r4, pattern "shapesNormalsKept|ormal|NORMAL", on the two kept copies of my fit:
+   /tmp/s113/mouth/fit_mouth.py (sha256 12ad8410270c, the standing film's tool, bcbbbe7c's) and
+   /tmp/l99/s6650tool/fit_mouth.py (sha256 208ef277b4a2, the trial's tool copy).
+2. If the lines around the hits are needed whole: c298.py <limit> <label> <file> <from> <to> (a line range of one file with its numbers; read only), pushed before its run.
+No start of a page, no make, no draw. No file changed. Nothing deleted.
+
+FORECAST, on paper before the read:
+(a) shapesNormalsKept is written in fit_mouth.py alone, in 2 to 6 lines of each copy, at the same line numbers or 30 lines apart (the trial's copy carries 30 lines of the scratch knob cornerFill).
+(b) The fit reads NORMAL of the head's targets where the head holds it and writes it on for the head draw's rows; "pointsWithAStep" is a count of rows whose normal step is not zero in some target. It computes no normal step of a shape from the positions.
+(c) Where the head holds no NORMAL in its targets (54b92e77, fca90539) the fit writes none and the report's count is 0 or the key is absent.
+If (b) falls, that is: the fit makes shape normals itself, I say so first in the mail.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+The limit 37 and 36 is the lead's STATED one, not a rule of the kit. It names no value and calls nothing MET.
