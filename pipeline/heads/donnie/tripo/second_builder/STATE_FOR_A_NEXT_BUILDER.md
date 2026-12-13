@@ -5568,3 +5568,42 @@ THE LEAD'S MISSES: (a) you have waited 9 minutes for this ruling, stopped. (b) T
 Nothing named, offered or laid.
 Mail by 12:13 AM at the latest, with the lines of 4 and 5; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7501 (4) and (5): the rule's change, the forecast and the tool, BEFORE the read; 11:42 PM MT Dec 12
+
+GUARD: nothing in B7501 differs from my paper.
+Tool b7501_read.driver.py (parsed by py_compile); one run; no
+start; no new draw; nothing inside references/approved opened;
+no new copy.
+(4) From kept stills A, K (the grade off), X (the felt term at
+0), Y (no shadows): on the sets of item 296 (from still A),
+PATCH alone and CHEEK alone, as drawn: the mean, red over
+green (px made linear, the mean, mean red over mean green),
+the clipped px (any channel at 254 or over; red and green
+apart). Second-rank beside it: red over green of the px NOT
+clipped. Then each beside P3's 1.7922 and 1.8205.
+(5) THE CHANGE TO THE RULE of edfd8c7d3, on my kept copy of P3
+alone. The boxes of item 301 (the mean scale's) are read:
+- as they were (base; it must give 1.7922 and 1.8205 again);
+- moved by the nose mark's 1 col and 3 rows, each way: -1 col
+  +3 rows (toward the tip), +1 col -3 rows, and the two mixed
+  ways (-1 -3, +1 +3); the box's size unchanged;
+- once with the rule's marks made again from the tip at col
+  1055, row 298 (crown 97, back 1354 as they were): both
+  scales made again, the mean scale's boxes, from the
+  record's numbers (rounded to 0.1 mm).
+In each: PATCH, CHEEK, and the CHEEK without its px that are
+not skin-like (red over green over blue, red at 120 or over),
+each with its clipped px; PATCH over CHEEK three ways (all px;
+CHEEK skin-like only; both skin-like only). "Under 1.10" holds
+for a read only if all three are.
+FORECAST. (4): PATCH clipped 0 in A, K, X, Y; CHEEK clipped A
+466 (known), K 60 (held 0 to 200), X 450 (380 to 480), Y 475
+(455 to 520); no green clipped anywhere. The CHEEK's px not
+clipped: red over green 2.05 in A (held 1.95 to 2.25). (5):
+base the same; every read PATCH 1.78 to 1.81, CHEEK 1.80 to
+1.84, CHEEK skin-like within 0.01 of its all-px number; PATCH
+over CHEEK 0.97 to 1.00 in all; all under 1.10; clipped 0.
+Seconds: low 2, high 10, bound 60.
+WHAT IT CANNOT GIVE: what the page would draw at the CHEEK
+without the clip; whether P3's even light is the film's; F3.
