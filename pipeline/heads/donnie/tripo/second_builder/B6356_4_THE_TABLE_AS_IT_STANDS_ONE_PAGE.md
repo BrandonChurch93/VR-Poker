@@ -10698,6 +10698,49 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   sheet) rode the mail; a copy with no px of the copy is pushed.
   Nothing is chosen, named, typed, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+342. Added 11:20 AM MT Dec 13: one table; lines 29, 31; the neck
+  by file
+  Item 342 (B7748 1 (i) to (iii)): ONE TABLE OF WHAT IS HELD;
+  THE RED AT 1.401 AND LINES 29 AND 31; THE NECK UNDER THE CHIN
+  BY FILE. Papers
+  B7748_1i_ONE_TABLE_OF_WHAT_IS_HELD_NOTHING_CHOSEN.md
+  (10de69817), B7748_1ii_THE_RED_AT_1401_LINES_29_AND_31_AND_EAC
+  H_ROWS_MARGIN.md (122f7591a), B7748_1iii_THE_NECK_UNDER_THE_CH
+  IN_BY_FILE_AND_THE_MULTIPLIER_BY_SUM.md (f59eb7f10). Tools
+  b7748.neck.py (8572e7c0a) and b7748.table.py (8e1b502f9), each
+  pushed before it ran. No start, no still, no test run, no line
+  typed, no copy opened.
+  (i) All 16 cells HELD. No row is nearest the copy on all three
+  readings in any view. At rest the reach is nearest on level
+  and on patch over cheek and furthest on red; X1 (CLOSED) is
+  nearest on red; of the open rows the page is nearest on red
+  (clipped px left out) and furthest on the other two. At the
+  laugh the page is nearest on level and furthest on red and on
+  patch over cheek.
+  (ii) Line 48's margin (ratio less 0.96; rough upper, rough
+  lower, film upper, film lower), by sum: the page and the reach
+  +0.010, +0.059, +0.039, +0.091; X2 +0.005, +0.054, +0.033,
+  +0.085; X1 -0.015 (RED), +0.033, +0.013, +0.063; the red at
+  1.401: +0.010, +0.059, +0.040, +0.092. The test cannot tell
+  the reach from the page, nor a red of 1.92 from one of 1.401
+  (the chin's red is cut at 1 down to about 1.40).
+  (iii) BY FILE the node head, material donnie_clay_face, draws
+  the skin under the chin (324 skin points under y -0.14 on
+  rough, 596 on film). Local y from -0.10 to -0.14 does NOT part
+  neck from chin: the mouth-tone test's own chin points lie
+  wholly inside it (w median 0.83 rough, 0.94 film), and half to
+  six in ten of the band's points face front. The jaw drops by
+  the shape jawOpen (chin points by about 0.036 to 0.038 at 1);
+  on rest y the weight rides the skin, on dropped y every chin
+  point stands at w 1. By sum the multiplier would drop the
+  chin's picture lum by 51 to 65 and put the teeth at 1.23 to
+  1.46 of the chin; lines 29 and 31 would not see it (GREEN, and
+  blind). My cheek at film rest: level down 0.010 to 0.012, red
+  up 0.005 to 0.010, patch over cheek within 0.003. The light's
+  builder's box is outside my fit: NOT HELD; none of his numbers
+  is cast.
+  Nothing is chosen, named, typed, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

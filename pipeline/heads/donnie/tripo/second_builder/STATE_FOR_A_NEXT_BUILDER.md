@@ -8130,3 +8130,12 @@ Not granted: any start; any still or picture; a state chosen or named; any line 
 Nothing named, offered or laid. No bar MET.
 Mail by 11:45 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7748 1 (i) to (iii) on paper, 11:20 AM MT Dec 13 (B7748; item 342)
+
+Papers at 10de69817, 122f7591a, f59eb7f10 (tools 8572e7c0a, 8e1b502f9 before
+they ran). No start, no still, no test run, no line typed. The
+neck under the chin is the node head's, donnie_clay_face; y from
+-0.10 to -0.14 does not part it from the chin's front, which the
+mouth-tone test reads; the multiplier as carried would darken that
+chin by 51 to 65 of 255 by sum, unseen by lines 29 and 31.
