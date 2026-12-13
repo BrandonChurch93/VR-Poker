@@ -7333,3 +7333,46 @@ NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of recor
 - A red I do not forecast is mailed first: exit not 0, or the bound, is D.
 - (5) THE READ NAMED, made after the start is over: src/scenes/table/index.ts of 0743e0b4 near l.357 (stampMen's call) and where
   `clock` comes from; config (the file that holds tickHz and puppetStepHz), read only.
+
+## 45.125 B7628 (4), (5): the ONE start on 796aa9b7 against the forecast of 45.123 (729dbbfd) and 45.124 (2f5f0475); waitTicks
+
+Written at 4:39:15 AM MT (clock read by the command that wrote this line). / free 1895 MB, memory available 7359 MB (MEASURED).
+
+THE START (MEASURED): pgrep 0 before it; one read: / free 1,913 MB, memory 7,351 MB. ONE start of ONE process on
+796aa9b7652f2cbfdad916f7e531ca1cb981db65 with the one untracked probe (taken out after; tree clean; back on the paper branch).
+START 4:37:15 AM, END 4:37:59 AM (the script's clock), exit 0, 1 test passed of 1, 44.08 s (forecast 43, low 37, high 52,
+bound 65). No retry. / free 1,913 MB after, memory 7,371 MB. The forecast's commit 2f5f0475 was pushed before the start
+(its line is stamped 4:37:06 AM). Print: kit/notes/b7628/c.796aa9b7.s3.Vince.home.txt (792 lines; 435 ZZW, 168 ZZD, 168 ZZH,
+3 ZZR). A read on scratch: no bar MET, nothing named, offered or laid, no change chosen, no line typed.
+
+### Against the forecast: OUTCOME B. No fall.
+- The stamp turns: 28,648 "ante nth 0 of 1 first 28623 since 28624 known 28624 by top up cut null"; 28,649 "first 28648 since
+  28648 known 28648 by ante cut null"; from and top -499.0 940.0 0.0 on both (no laying: the stack is at the point in the air).
+- hand_R on the push, by tick (the print's "step"): 28,648 54.2 (to -672.9 876.8 -20.7: as forecast); 28,649 48.4; 28,652 33.0;
+  28,656 33.1; 28,660 33.2; 28,664 33.3; 28,668 33.4 (the touch, wrist -632.0 1049.3 23.2); then 22.3 to 24.3 to 28,696.
+  NONE over 60. The largest hand_R step in the whole print (28,527 to 28,790) is 57.8 on 28,740.
+- Second road (my sums on the printed places): 28,648 to 28,649 48.42; 28,649 to 28,652 32.9.
+- ZZR: "lateOf vince.action.push-a-bet.2 top -499.0 940.0 0.0 | late 2 wayM 290.9 first 3 tail 2". Second road by reach.ts l.700:
+  ceil((290.9 + 35) / 60) - 4 = 6 - 4 = 2; touch 28,648 + (3 + 2) x 4 = 28,668, as the ZZH lines have it (letGo 28,716).
+- So B, as worded: the stamp turns and no step is over 60: on this push the over 60 needs the laid place as well. With the top
+  in the air the home count is 290.9 mm and gives late 2; with the top laid on the pile it is 182.1 mm and gives late 0
+  (45.115) while the hand is 258.3 mm from home. That is the two prints side by side; no cause beyond them.
+- Seconds: 44.08, inside 37 to 52. The two lines of seconds: "SEATED after 1.3 s", "END tick 28790 after 40.0 s".
+
+### ALSO PRINTED on 796aa9b7, not forecast (I forecast nothing of the drawn stack on this tree)
+- The drawn stack (ZZD): stands hidden true 28,623 to 28,624; GOES, hidden false, 28,625 to 28,644; landed 28,645 to 28,648 at
+  -15.3 749.0 9.5, 520.1 mm off the world, which holds it at -499.0 940.0 0.0; stands hidden true 28,649 to 28,667 back at
+  -499.0 940.0 0.0 (the drawn place steps 520.1 mm on 28,649, hidden); rides 28,668 to 28,716; goes to 28,726; landed to
+  28,739; as-the-world from 28,740. So on this tree the stack is drawn going to the pot alone and lying there 24 ticks while
+  the world holds it, then is drawn again from his hand. The one line of d8ea58d1 (onmove.ts l.44) is not on this tree.
+- The wrist at the touch is at y 1,049.3 mm (28,668); on d8ea58d1 it is at 852.3.
+
+### (5) waitTicks: its number and where it is passed (by file on 0743e0b4)
+- 4. index.ts l.357: `stampMen(things.list, world.men, safeTick, clock.tickHz, clock.tickHz / clock.puppetStepHz)`; clock is
+  ctx.clock (l.330); config/showcase.json l.640 "tickHz": 60, l.642 "puppetStepHz": 15 (src/core/config.ts l.14, l.16): 60 / 15.
+- Second road: every print of this night steps the hand each 4 ticks (28,624, 28,628, ... ). Whether the night's preset
+  changes the clock: NOT READ; the prints agree with 4.
+- So on 0743e0b4 the payment's stamp could wait 3 ticks more at most (tick - first < 4); the ante began 25 after.
+
+NOT DONE: a second start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1;
+9bb19190 and 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
