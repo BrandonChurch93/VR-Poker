@@ -1,0 +1,32 @@
+== read_1, 6:35 PM; the reader as pushed at bec1f8d50
+PART 1. the box x 497..579, y 529..553, 2,075 px; film, c1, frame 46. px (share) under Lum 12 | Lum 32 | luma 12 | luma 32; px that differ from the plain in the whole still
+   the approved copy (b7288, of 2,241 px): 86 (0.038) | 435 (0.194) | 63 (0.028) | 400 (0.178)
+   the build 10, 2, 2 (the control): sha256 cf80c7d9a17622e5 | 123 (0.059) | 571 (0.275) | 102 (0.049) | 506 (0.244) | differ 0
+(F0) HELD | forecast: the control has cf80c7d9a17622e5; 123 under Lum 12, 571 under Lum 32 (102, 506 by luma) | came: cf80c7d9a17622e5; [123, 571, 102, 506]
+   63, 16, 16: sha256 6f11d12fceb201fa | 120 (0.058) | 568 (0.274) | 98 (0.047) | 503 (0.242) | differ 158
+   89, 22, 22: sha256 f10df99bcd3cd7f4 | 115 (0.055) | 568 (0.274) | 53 (0.026) | 502 (0.242) | differ 160
+   the lift 115, 29, 29 (b7251): sha256 0e37c7b324c90f47 | 64 (0.031) | 566 (0.273) | 4 (0.002) | 500 (0.241) | differ 162
+(F2) FELL | forecast: under Lum 12: 63, 16, 16: 100 to 120; 89, 22, 22: 72 to 100 | came: 120; 115
+(F3) FELL | forecast: under luma 12: 45 to 80; 6 to 30 | came: 98; 53
+(F4) HELD | forecast: under Lum 32 and luma 32 no count more than 10 px from the build's (571; 506) | came: 568, 503; 568, 502
+(F5) HELD | forecast: each count under 12 falls or stays (build, 63, 89, lift) | came: Lum 12: [123, 120, 115, 64]; luma 12: [102, 98, 53, 4]
+nearest the copy under Lum 12: by px the lift 115, 29, 29 (b7251), by share the lift 115, 29, 29 (b7251); under luma 12: by px 89, 22, 22, by share 89, 22, 22 (a count, not a choice)
+PART 2. rough's part mask (b6803/draw2, c1, frame 46): whole-still px a part {'upper teeth': 490, 'lower teeth': 0, 'tongue': 19, 'gums': 308, 'lining': 155}; px in more than one part 31; in the box {'upper teeth': 490, 'lower teeth': 0, 'tongue': 19, 'gums': 308, 'lining': 155}, none of these 1134
+(F6) HELD | forecast: whole-still px a part are b6803's 490, 0, 19, 308, 155; b6803's plain has rough's 9da0ca59754e210a | came: [490, 0, 19, 308, 155]; 9da0ca59754e210a
+   px of the box by rough's mask: all | upper teeth | lower teeth | tongue | gums | lining | none of these
+   ROUGH's plain (its own mask; exact), under Lum 32: 277 | 0 | 0 | 4 | 132 | 142 | 9
+   ROUGH's plain (its own mask; exact), under Lum 12: 173 | 0 | 0 | 0 | 43 | 133 | 2
+   ROUGH's plain (its own mask; exact), under luma 32: 257 | 0 | 0 | 1 | 121 | 142 | 3
+   ROUGH's plain (its own mask; exact), under luma 12: 144 | 0 | 0 | 0 | 14 | 131 | 2
+   FILM's plain (way (a): rough's mask laid on it; near, not film's own), under Lum 32: 571 | 3 | 0 | 11 | 226 | 112 | 227
+   FILM's plain (way (a): rough's mask laid on it; near, not film's own), under Lum 12: 123 | 2 | 0 | 0 | 24 | 101 | 0
+   FILM's plain (way (a): rough's mask laid on it; near, not film's own), under luma 32: 506 | 3 | 0 | 6 | 197 | 112 | 196
+   FILM's plain (way (a): rough's mask laid on it; near, not film's own), under luma 12: 102 | 2 | 0 | 0 | 3 | 98 | 0
+(F7) HELD | forecast: way (a), film's px under Lum 32: lining 100 to 155; gums 180 to 308; tongue 0 to 19; upper teeth 0 to 60; none of these 100 to 300 | came: all 571: lining 112; gums 226; tongue 11; upper teeth 3; lower teeth 0; none 227
+   way (b), film's own: px of the box whose bytes differ from film's plain | of them under Lum 32 in the plain | under Lum 12 in the plain | of the Lum 32 ones, lining by rough's mask | gums | tongue
+   63, 16, 16: 158 | 109 | 100 | 107 | 3 | 0
+   89, 22, 22: 160 | 109 | 100 | 107 | 3 | 0
+   the lift 115, 29, 29 (b7251): 162 | 109 | 100 | 107 | 3 | 0
+(F8) HELD | forecast: way (b), film's px under Lum 32 that differ in film's lift still: 100 to 250 | came: 109 of 571
+   the same on ROUGH (b7251's rough lift beside rough's plain): differ in the box 192; of them under Lum 32 144 of 277; of the differing px, lining by rough's mask 154, gums 9
+exit 0
