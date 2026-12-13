@@ -1,0 +1,99 @@
+B7267 (4), (5): RESULT. Type check, one drawing, one sheet by lot
+The table's second builder, 5:53 PM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me by the commands named, but for the
+one line marked STATED. NOT CAST by the first table.
+Headset: UNKNOWN against every number.
+
+MISSES
+ m1. u1 of my 5:08 PM mail said "two steps". Card by card it is
+     THREE for most (below, u1). Mailed 5:45 PM.
+ m2. A forecast line fell: p3, in one step of its four. I said
+     (a9)'s picture differs from the top's on 12143 to 12146;
+     on 12146 it IS the top's (0 pixels). Written and pushed
+     (b7267.fallen.txt, stills f41c4be3) before the sheet. I
+     had taken "the turn into the step differs" for "the pose
+     differs".
+ m3. In commit f41c4be3 I pushed the 14 whole pictures of (a9)
+     (2,720 x 1,530 px, about 90 MB together). My earlier turns
+     pushed sheets and not whole pictures (64 png, 66 MB on the
+     branch before). It is not taken back: no forced push.
+
+GUARD (my paper stands)
+ g1. "ONE start to draw (a9)": a drawing is two processes on my
+     paper, the takes and then the page; made as one call of
+     the runner, one after the other. With the type check:
+     three processes this turn, never two at once.
+ g2. "1,640 MB free on root": on my paper that floor is on the
+     available column of memory (stop 1,600); / has 2,000 MB.
+
+(4) THE TYPE CHECK of (a9) 584b454a, one line:
+ node_modules/.bin/tsc --noEmit, 5:45:11 PM, EXIT 0, nothing
+ printed by tsc, 6 s by the wall, least 5,883 MB on the
+ available column. No test of record.
+ Print: b7267.1.tsc.584b454a.raw.txt
+
+(4) THE DRAWING: bash /tmp/b7267.sh draw, 5:45:35 to 5:48:48 PM
+ takes (zz_donnietake, steps 12138 to 12151): EXIT 0, Tests 1
+  passed (1), 7 s, least 6,715 MB on the available column.
+ page (still-strip-donnie.mjs, 14 pictures, the player's seat,
+  rough tier, 2,720 x 1,530 px): EXIT 0, 186 s by the wall
+  (bound 285), least 5,603 MB on the available column, / less
+  by 90 MB (8,967 -> 8,877).
+ Gates read by me: before, 5:45:34 PM, 7,179 MB available
+ column, 8,980 MB on /; after, 5:48:54 PM, 7,174 MB available
+ column, 8,890 MB on /.
+ Forecast: t1, t2, d1, d2, p1, p2 HELD; p3 FELL (m2).
+
+THE PICTURES, pixel by pixel (python3 b7267.3.differ.py.txt)
+  step        (a9) from (a8)   (a9) from the top
+  12138..42   0 on each        6,890 to 11,912
+  12143 S+5   6,935            9,490
+  12144 S+6   6,573            7,838
+  12145 S+7   6,457            2,760
+  12146..51   6,073 to 4,151   0 on each
+ Every pixel that differs between any two of the three trees
+ on the 14 steps lies in x 1496..2105, y 619..797.
+
+u1, card by card (python3 b7267.6.stand.py.txt; four nights,
+163 given-up cards): steps in a row from S+5 with a whole turn
+under 3.0 degrees on (a9): 1 step 5 cards; 2 steps 42; 3 steps
+98; 4 steps 4; 6 steps 1; 8 steps 11; 9 steps 2. The 12 of the
+13 long ones that the top's prints hold have 0 such steps on
+the top: there the card turns 13.3, 13.3, 7.4 on S+5 to S+7
+and then 0.6 a step on S+8 to S+12 by its own rule; (a9) has
+0.0, 0.0, 0.2 on S+5 to S+7 and then the same 0.6. (Seed 3's
+top print holds no such lines: 2 cards not compared.)
+
+(5) u1 FROM THE SEAT, one line, STATED from my own look at the
+ steps 12141 to 12147 of the three trees side by side: on
+ (a9) the three given-up cards keep nearly one tilt on 12143,
+ 12144 and 12145 while they go on toward the pile by the top's
+ own places; whether that reads as a catch in motion I cannot
+ tell from stills: UNKNOWN.
+
+(5) THE SHEET BY LOT (no start; tool lot7267.py.txt, run once)
+ b7267.5.sheet.bylot.1x.png, 5,766 x 3,308 px, sha256
+ 1b3b0191545d582c3ea83f702be429c5f1e965f9eb7e7a48a0420f734a3c5cf0
+ Three bands, their order by lot: steps 12138 to 12144, the
+ three trees one over the other in an order by lot; steps
+ 12145 to 12151, the same by a lot of its own; one row shown
+ twice (which steps and which tree by lot). A cell is the box
+ x 1396..2205, y 519..897 of a picture at drawn size, 810 x
+ 379 px (the box of sheet b7226.2); 56 cells, read back equal
+ to their picture's box: 56 of 56. No label, word or mark in
+ it. By the pixels above, two of the three rows of a band are
+ the same picture on 5 of the 7 steps (12138 to 12142) and on
+ 6 of the 7 (12146 to 12151): a reader should be told so or
+ not, as the lead rules.
+ THE KEY: written by the tool, unread by me; branch
+ twentyone/key-b7267, commit
+ fc3fca4630d72f1547f7cfa3206a63bea446b1a7, keys/b7267.5.key.txt.
+ It is on no other branch and in no mail. Sent to no reader.
+
+NOT DONE: no test of record on (a9); u2 (which pairs differ)
+not read; why one card has 6 steps not read.
+
+(a8) 72216020 and (a9) 584b454a stay scratch: not named, not
+offered, not joined, nothing laid. Nothing is called MET. No
+test, record, pin or limit is touched. Sheet b7226.2 waits as
+it is; its key at 0be1528a is unread by me.

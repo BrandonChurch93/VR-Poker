@@ -1,0 +1,3 @@
+OUT /home/user/stills/b7267/b7267.5.sheet.bylot.1x.png 5766x3308 px sha256 1b3b0191545d582c3ea83f702be429c5f1e965f9eb7e7a48a0420f734a3c5cf0
+BOX x 1396..2205, y 519..897: a cell 810 x 379 px; cells laid 56; read back equal to their picture's box: 56 of 56
+KEY written to /home/user/keys/b7267.5.key.txt: lines 22, over 72 characters 3 (counted, not shown)

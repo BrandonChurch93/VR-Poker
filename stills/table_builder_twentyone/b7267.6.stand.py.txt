@@ -1,0 +1,43 @@
+# B7267: card by card on (a9), the steps in a row from S+5 with a whole
+# turn under 3.0 degrees, four nights; and for the cards with 6 or more
+# such steps, the same count on the top and on (a8). No start.
+#   python3 b7267.6.stand.py.txt
+import glob, re, collections
+A9 = {k: "b7248.1.tipnot.seed%s.584b454a" % k for k in ("2", "3", "5", "1987")}
+A8 = {"2": "b7175.4.tipnot.seed2.72216020", "3": "b7175.4.tipnot.seed3.72216020",
+      "5": "b7204.5.tipnot.seed5.72216020", "1987": "b7204.5.tipnot.seed1987.72216020"}
+TOP = {"2": "b7226.1.tipnot.seed2.0743e0b4", "5": "b7204.5.tipnot.seed5.0743e0b4",
+       "1987": "b7204.5.tipnot.seed1987.0743e0b4"}   # seed 3's top print has no G lines
+GT = re.compile(r"ZZP G (\d+) (\S+) .* turn (\S+) degrees")
+def turns(path, S):
+    d = {}
+    for l in open(path):
+        m = GT.match(l)
+        if m: d.setdefault(m[2], {})[int(m[1]) - S] = float(m[3])
+    return d
+def run(t, lim=3.0):
+    n = 0; k = 5
+    while k in t and t[k] < lim: n += 1; k += 1
+    return n
+hist = collections.Counter(); long_ = []
+for seed, stem in A9.items():
+    for f in sorted(glob.glob(stem + ".donnie.down.S*.out.txt")):
+        S = int(re.search(r"\.S(\d+)\.out", f)[1]); d = turns(f, S)
+        d8 = turns(f.replace(stem, A8[seed]), S)
+        dt = turns(f.replace(stem, TOP[seed]), S) if seed in TOP else {}
+        for c, t in d.items():
+            if 0 not in t: continue
+            n = run(t); hist[n] += 1
+            if n >= 6:
+                long_.append((seed, S, c, n, run(d8[c]),
+                              run(dt[c]) if c in dt else "-",
+                              " ".join("%.1f" % t[k] for k in range(5, 15) if k in t),
+                              " ".join("%.1f" % dt[c][k] for k in range(5, 15) if k in dt[c]) if c in dt else "-"))
+print("(a9), steps in a row from S+5 under 3.0 degrees -> cards:",
+      sorted(hist.items()), "of", sum(hist.values()))
+print("cards with 6 or more: seed, S, card, steps on (a9), on (a8), on the top")
+for r in long_:
+    print("  seed %s S %d %s: (a9) %d, (a8) %d, top %s" % r[:6])
+    print("     (a9) S+5..S+14: %s" % r[6]); print("     top  S+5..S+14: %s" % r[7])
+print("MEASURED by the second table's builder from the probe's prints.")
+print("NOT CAST by the first table. Headset: UNKNOWN.")
