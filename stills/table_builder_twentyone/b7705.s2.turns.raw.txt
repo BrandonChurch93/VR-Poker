@@ -1,0 +1,97 @@
+NIGHT b7697.potcast.07307998.s2: land rows 200; C1 200; C2 200; V2 200; H 200; near ones 680, V lander 680, V lying 680, not of the pot 0; landed again while in the book 0
+PLACES 34; places with more than one turn 0
+(i) a1 landings 37; with a clear turn 37; NONE 0; clear at its own turn (should be 0) 0
+ 3806 You.14 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 9182 You.12 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 13132 Donnie.11 at 64.44,-7.72 h 779.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 13334 You.8 at -70.42,-23.44 h 785.00 turn 99.452 (99.5 of 180) lying at its height 2 | clear turns: 137.5 to 62.5 | off 37.0
+ 13682 Vince.14 at 81.14,14.84 h 785.00 turn 108.135 (108.1 of 180) lying at its height 4 | clear turns: 157.1 to 95.0 | off 13.1
+ 13826 Donnie.9 at 91.74,2.71 h 791.00 turn -4.930 (175.1 of 180) lying at its height 4 | clear turns: 176.0 to 70.5 | off 0.9
+ 14108 You.7 at 86.17,36.28 h 791.00 turn 114.334 (114.3 of 180) lying at its height 4 | clear turns: 148.4 to 12.8 | off 34.1
+ 14307 Vince.9 at -92.20,-15.56 h 797.00 turn 130.590 (130.6 of 180) lying at its height 5 | clear turns: 160.7 to 20.8 | off 30.1
+ 16315 Vince.13 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 20980 Donnie.13 at 64.44,-7.72 h 773.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 23865 Donnie.10 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 29273 You.11 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 32211 Vince.15 at 64.44,-7.72 h 779.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 32216 Vince.17 at 22.64,-65.93 h 779.00 turn -63.100 (116.9 of 180) lying at its height 4 | clear turns: 47.8 to 70.9 | off 46.0
+ 32217 Vince.18 at -70.42,-23.44 h 785.00 turn 99.452 (99.5 of 180) lying at its height 1 | clear turns: 137.5 to 62.5 | off 37.0
+ 32749 You.7 at 81.14,14.84 h 785.00 turn 108.135 (108.1 of 180) lying at its height 4 | clear turns: 146.4 to 61.2 | off 38.3
+ 34264 Sal.12 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 37022 You.14 at 64.44,-7.72 h 773.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 38149 Vince.12 at -70.42,-23.44 h 779.00 turn 99.452 (99.5 of 180) lying at its height 2 | clear turns: 137.5 to 62.5 | off 37.0
+ 40032 You.10 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 43278 Donnie.1 at 64.44,-7.72 h 779.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 44503 Donnie.9 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 47184 Vince.4 at 64.44,-7.72 h 773.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 49126 Sal.13 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 53045 Vince.11 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 56224 Donnie.4 at 64.44,-7.72 h 779.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 56310 Sal.3 at -70.42,-23.44 h 785.00 turn 99.452 (99.5 of 180) lying at its height 2 | clear turns: 137.5 to 62.5 | off 37.0
+ 56456 Vince.14 at 81.14,14.84 h 785.00 turn 108.135 (108.1 of 180) lying at its height 4 | clear turns: 157.1 to 95.0 | off 13.1
+ 58328 Vince.6 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 62785 You.3 at 10.72,29.28 h 749.00 turn 127.600 (127.6 of 180) lying at its height 1 | clear turns: 37.4 to 68.1 | off 59.5
+ 67913 You.17 at 64.44,-7.72 h 779.00 turn 104.949 (104.9 of 180) lying at its height 3 | clear turns: 17.8 to 53.4 | off 51.5
+ 68118 Donnie.13 at 22.64,-65.93 h 779.00 turn -63.100 (116.9 of 180) lying at its height 4 | clear turns: 47.8 to 70.9 | off 46.0
+ 68121 Vince.11 at -70.42,-23.44 h 785.00 turn 99.452 (99.5 of 180) lying at its height 2 | clear turns: 137.5 to 62.5 | off 37.0
+ 68199 Vince.7 at 81.14,14.84 h 785.00 turn 108.135 (108.1 of 180) lying at its height 3 | clear turns: 157.1 to 95.0 | off 13.1
+ 68202 Donnie.20 at -84.40,2.23 h 791.00 turn 131.429 (131.4 of 180) lying at its height 2 | clear turns: 19.2 to 65.1 | off 66.3
+ 68524 You.19 at 91.74,2.71 h 791.00 turn -4.930 (175.1 of 180) lying at its height 4 | clear turns: 176.0 to 70.5 | off 0.9
+ 68729 Donnie.4 at 21.41,-91.01 h 797.00 turn -61.879 (118.1 of 180) lying at its height 2 | clear turns: 143.9 to 81.8 | off 25.8
+(ii) a1 landings with no free place that clears: 0
+ 3806 You.14 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 9182 You.12 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 13132 Donnie.11 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 785.00 | any: 70.05,-30.41 23.37 mm off h 785.00
+ 13334 You.8 at -70.42,-23.44 | free: -91.76,17.97 46.59 mm off h 791.00 | any: -53.97,-1.69 27.27 mm off h 791.00 (a stack lies there)
+ 13682 Vince.14 at 81.14,14.84 | free: 91.74,2.71 16.11 mm off h 785.00 | any: 91.74,2.71 16.11 mm off h 785.00
+ 13826 Donnie.9 at 91.74,2.71 | free: 89.30,-27.70 30.51 mm off h 797.00 | any: 64.44,-7.72 29.22 mm off h 797.00 (a stack lies there)
+ 14108 You.7 at 86.17,36.28 | free: 83.11,42.83 7.23 mm off h 791.00 | any: 83.11,42.83 7.23 mm off h 791.00
+ 14307 Vince.9 at -92.20,-15.56 | free: -17.42,-91.86 106.84 mm off h 809.00 | any: -84.40,2.23 19.42 mm off h 803.00 (a stack lies there)
+ 16315 Vince.13 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 20980 Donnie.13 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 779.00 | any: 70.05,-30.41 23.37 mm off h 779.00
+ 23865 Donnie.10 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 29273 You.11 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 32211 Vince.15 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 785.00 | any: 70.05,-30.41 23.37 mm off h 785.00
+ 32216 Vince.17 at 22.64,-65.93 | free: 23.65,-83.02 17.12 mm off h 779.00 | any: 23.65,-83.02 17.12 mm off h 779.00
+ 32217 Vince.18 at -70.42,-23.44 | free: -91.76,17.97 46.59 mm off h 791.00 | any: -53.97,-1.69 27.27 mm off h 791.00 (a stack lies there)
+ 32749 You.7 at 81.14,14.84 | free: 86.17,36.28 22.02 mm off h 785.00 | any: 86.17,36.28 22.02 mm off h 785.00
+ 34264 Sal.12 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 37022 You.14 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 779.00 | any: 70.05,-30.41 23.37 mm off h 779.00
+ 38149 Vince.12 at -70.42,-23.44 | free: -91.76,17.97 46.59 mm off h 785.00 | any: -53.97,-1.69 27.27 mm off h 785.00 (a stack lies there)
+ 40032 You.10 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 43278 Donnie.1 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 785.00 | any: 70.05,-30.41 23.37 mm off h 785.00
+ 44503 Donnie.9 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 47184 Vince.4 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 779.00 | any: 70.05,-30.41 23.37 mm off h 779.00
+ 49126 Sal.13 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 53045 Vince.11 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 56224 Donnie.4 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 785.00 | any: 70.05,-30.41 23.37 mm off h 785.00
+ 56310 Sal.3 at -70.42,-23.44 | free: -91.76,17.97 46.59 mm off h 791.00 | any: -53.97,-1.69 27.27 mm off h 791.00 (a stack lies there)
+ 56456 Vince.14 at 81.14,14.84 | free: 91.74,2.71 16.11 mm off h 785.00 | any: 91.74,2.71 16.11 mm off h 785.00
+ 58328 Vince.6 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 62785 You.3 at 10.72,29.28 | free: -33.19,29.03 43.91 mm off h 761.00 | any: 0.00,0.00 31.18 mm off h 761.00 (a stack lies there)
+ 67913 You.17 at 64.44,-7.72 | free: 70.05,-30.41 23.37 mm off h 785.00 | any: 70.05,-30.41 23.37 mm off h 785.00
+ 68118 Donnie.13 at 22.64,-65.93 | free: 23.65,-83.02 17.12 mm off h 779.00 | any: 23.65,-83.02 17.12 mm off h 779.00
+ 68121 Vince.11 at -70.42,-23.44 | free: -91.76,17.97 46.59 mm off h 791.00 | any: -53.97,-1.69 27.27 mm off h 791.00 (a stack lies there)
+ 68199 Vince.7 at 81.14,14.84 | free: 91.74,2.71 16.11 mm off h 785.00 | any: 91.74,2.71 16.11 mm off h 785.00
+ 68202 Donnie.20 at -84.40,2.23 | free: -91.76,17.97 17.38 mm off h 797.00 | any: -91.76,17.97 17.38 mm off h 797.00
+ 68524 You.19 at 91.74,2.71 | free: 89.30,-27.70 30.51 mm off h 803.00 | any: 89.30,-27.70 30.51 mm off h 803.00
+ 68729 Donnie.4 at 21.41,-91.01 | free: 0.55,-93.50 21.01 mm off h 797.00 | any: 23.65,-83.02 8.30 mm off h 797.00 (a stack lies there)
+(iii) PAIRS 18
+ 13334 You.8 at -70.42,-23.44 turn 99.452 over Donnie.8 at -61.44,27.60 turn -134.343 (since 13135) h 785.00 way 51.82 | pot 16, highest then 785.00 | end 15662 (taken out), 2328 ticks | covered 13684, bare 350 ticks
+ 13682 Vince.14 at 81.14,14.84 turn 108.135 over You.10 at 45.17,-34.63 turn 34.940 (since 11743) h 785.00 way 61.17 | pot 19, highest then 791.00 | end 15662 (taken out), 1980 ticks | covered 13826, bare 144 ticks
+ 14108 You.7 at 86.17,36.28 turn 114.334 over Donnie.9 at 91.74,2.71 turn -4.930 (since 13826) h 791.00 way 34.02 | pot 29, highest then 803.00 | end 15662 (taken out), 1554 ticks | covered 14311, bare 203 ticks
+ 14307 Vince.9 at -92.20,-15.56 turn 130.590 over Donnie.4 at -91.76,17.97 turn 170.025 (since 13835) h 797.00 way 33.54 | pot 31, highest then 803.00 | end 15662 (taken out), 1355 ticks | covered -, bare 1355 ticks
+ 16315 Vince.13 at 10.72,29.28 turn 127.600 over Vince.5 at -15.29,9.50 turn -136.129 (since 16088) h 749.00 way 32.67 | pot 4, highest then 755.00 | end 22654 (taken out), 6339 ticks | covered 17345, bare 1030 ticks
+ 20980 Donnie.13 at 64.44,-7.72 turn 104.949 over Donnie.0 at 45.17,-34.63 turn 34.940 (since 20731) h 773.00 way 33.10 | pot 13, highest then 773.00 | end 22654 (taken out), 1674 ticks | covered -, bare 1674 ticks
+ 32211 Vince.15 at 64.44,-7.72 turn 104.949 over Donnie.11 at 45.17,-34.63 turn 34.940 (since 32059) h 779.00 way 33.10 | pot 14, highest then 785.00 | end 33633 (taken out), 1422 ticks | covered 32441, bare 230 ticks
+ 32216 Vince.17 at 22.64,-65.93 turn -63.100 over Donnie.11 at 45.17,-34.63 turn 34.940 (since 32059) h 779.00 way 38.56 | pot 15, highest then 785.00 | end 33633 (taken out), 1417 ticks | covered 32441, bare 225 ticks
+ 32217 Vince.18 at -70.42,-23.44 turn 99.452 over Vince.16 at -61.44,27.60 turn -134.343 (since 32211) h 785.00 way 51.82 | pot 16, highest then 785.00 | end 33633 (taken out), 1416 ticks | covered 32751, bare 534 ticks
+ 32749 You.7 at 81.14,14.84 turn 108.135 over Donnie.12 at 70.05,-30.41 turn 49.839 (since 32441) h 785.00 way 46.59 | pot 19, highest then 785.00 | end 33633 (taken out), 884 ticks | covered -, bare 884 ticks
+ 34264 Sal.12 at 10.72,29.28 turn 127.600 over Donnie.5 at -15.29,9.50 turn -136.129 (since 34015) h 749.00 way 32.67 | pot 4, highest then 755.00 | end 39447 (taken out), 5183 ticks | covered 35713, bare 1449 ticks
+ 38149 Vince.12 at -70.42,-23.44 turn 99.452 over Vince.3 at -61.44,27.60 turn -134.343 (since 37977) h 779.00 way 51.82 | pot 16, highest then 779.00 | end 39447 (taken out), 1298 ticks | covered -, bare 1298 ticks
+ 44503 Donnie.9 at 10.72,29.28 turn 127.600 over Donnie.5 at -15.29,9.50 turn -136.129 (since 44231) h 749.00 way 32.67 | pot 4, highest then 755.00 | end 48546 (taken out), 4043 ticks | covered 45304, bare 801 ticks
+ 49126 Sal.13 at 10.72,29.28 turn 127.600 over You.14 at -15.29,9.50 turn -136.129 (since 48905) h 749.00 way 32.67 | pot 4, highest then 755.00 | end 52448 (taken out), 3322 ticks | covered 50113, bare 987 ticks
+ 56310 Sal.3 at -70.42,-23.44 turn 99.452 over You.6 at -61.44,27.60 turn -134.343 (since 56226) h 785.00 way 51.82 | pot 16, highest then 785.00 | end 57688 (taken out), 1378 ticks | covered 56459, bare 149 ticks
+ 56456 Vince.14 at 81.14,14.84 turn 108.135 over Donnie.5 at 45.17,-34.63 turn 34.940 (since 55941) h 785.00 way 61.17 | pot 19, highest then 791.00 | end 57688 (taken out), 1232 ticks | covered -, bare 1232 ticks
+ 67913 You.17 at 64.44,-7.72 turn 104.949 over You.15 at 45.17,-34.63 turn 34.940 (since 67906) h 779.00 way 33.10 | pot 13, highest then 779.00 | end 68119 (rise), 206 ticks | covered -, bare 206 ticks
+ 68524 You.19 at 91.74,2.71 turn -4.930 over Sal.10 at 70.05,-30.41 turn 49.839 (since 68124) h 791.00 way 39.59 | pot 23, highest then 797.00 | end 69813 (taken out), 1289 ticks | covered -, bare 1289 ticks

@@ -30,3 +30,26 @@ N5 and M1 to M8 (python3's ast parse ok). Both pushed here as
  f. for B7705 (6): the names alone, by ls, in /tmp, /home/user
     and the home tree's scripts, tools and tests that hold
     "still" or "flat" (names with KEY left out).
+
+ROUND 1 MADE in part by 9:38:22 AM MT. A MISS: the line above
+says the runner differs in 5 lines; the count was 7 (I wrote the
+number before I read the count).
+ a. THE START IS MADE; no retry: 9:31:43 to 9:38:02 AM; EXIT 0;
+    377 s by the wall, Duration 375.06 s; available column 7,179
+    MB before, 6,593 least, 7,172 after; / 7,853 before, 7,825
+    least, 7,849 after; running 0 before and after; home
+    7a5b884d, 0 changes, zz 0.
+ b. made. c. made (exit 0). d. made on both nights (exit 0); the
+    seed 2 output read whole (97 lines); the 1987 output is read
+    next.
+ M1 STOOD (377 s). M2 STOOD (ticks cdf2887c...aaaf; rise's 7
+ columns 7794f47a...de60). M3 STOOD (64, 64). M4 STOOD (0). M5
+ STOOD (36, first at tick 61,640). M6 STOOD (390 landings, 36
+ places). M7 STOOD (a1 80; a2 0). M8 STOOD (T 51 of 51).
+ Seed 2: N1 STOOD (C1, C2, V2, H each 200 of 200). N2 STOOD (680
+ of 680, twice). N3 STOOD (a clear turn for 37 of 37; NONE 0). N5
+ STOOD (37 of 37). N4 FELL in one clause: 18 pairs, the shortest
+ 206 ticks, but ONE ends by a rise and not by a taking out (the
+ pair of 67,913: its lying stack rises on 68,119). Written here
+ before any further read.
+ Still to make of round 1: d's 1987 output, e and f.
