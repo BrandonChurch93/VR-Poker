@@ -1,0 +1,65 @@
+{
+ "what": "B7633 7: stills read on PATCH and CHEEK; P3's own level from a copy",
+ "stills": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.1353,
+    "H": 3.6954,
+    "times P3's": 2.0619
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "level": 0.5597,
+    "H": 1.9404,
+    "times P3's": 1.0659
+   },
+   "all fitted skin px, clipped": [
+    904,
+    19720
+   ]
+  },
+  "F0": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.127,
+    "H": 3.715,
+    "times P3's": 2.0729
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "level": 0.5553,
+    "H": 1.9452,
+    "times P3's": 1.0685
+   },
+   "all fitted skin px, clipped": [
+    904,
+    19720
+   ]
+  },
+  "F10": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 120,
+    "level": 0.205,
+    "H": 2.896,
+    "times P3's": 1.6159
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 509,
+    "level": 0.5941,
+    "H": 1.8916,
+    "times P3's": 1.0391
+   },
+   "all fitted skin px, clipped": [
+    3849,
+    19720
+   ]
+  }
+ }
+}
