@@ -1871,3 +1871,5 @@ Paper B7532_5_ONE_SHORT_PAPER.md at 13912502b; item 306 at 8e2c2f9a8. Zero start
 (iii) Named, not asked for: the same start at times 0.8 and 1.2; low 195, high 240; tests the reckoning, shows no mend.
 Guard: B7532 2 joins two: cheek forecasts fell as drawn; 1.5 against 1.4 is my hand sum, band held.
 Root free 2146 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 12:28 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.

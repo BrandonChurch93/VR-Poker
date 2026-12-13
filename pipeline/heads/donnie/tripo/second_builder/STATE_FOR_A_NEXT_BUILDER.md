@@ -5808,3 +5808,16 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7532 5: the read done, the paper pushed, 12:27 AM MT Dec 13 (B7532; item 306)
 
 Zero starts. Paper B7532_5_ONE_SHORT_PAPER.md at 13912502b; rule and forecast at 22c7bbe5b. RECKONED: no strength of the moved fill brings the patch to P3's reading unclipped. One next start NAMED only (times 0.8 and 1.2), not granted. Item 306 holds the line. No road chosen; the patch FOUND, NOT MENDED.
+
+## End of turn, 12:28 AM MT Dec 13 (B7532 answered; item 306; zero starts; mail sent)
+
+- By pgrep 0 run. Root free 2146 MB; memory available 5080 MB; /dev/shm used 2077 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+- Rule, forecast and tool first at 22c7bbe5b; paper B7532_5_ONE_SHORT_PAPER.md at 13912502b (first push 5db0b7c8b, two numbers mended); item 306 at 8e2c2f9a8; mail's words at 837f8914c, sent 12:28 AM MT.
+- NO start stands granted. The start named in the paper's (iii) (the same start at times 0.8 and 1.2) is NAMED ONLY, not granted, not asked for. NO read of P3's or F3's copy stands granted.
+- No road is chosen; moving Donnie's own fill is not chosen (B7532 4); whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED. No bar MET.
+- Misses not in the mail (they are in item 306 or the paper):
+  - The paper's first push read 2.16 and 1.21 at the first clip; mended to 2.14 and 1.20 before the item and the mail. The mail's "2.05 at least, 1.15 times" is the reckoning weighted by nx at its last m with no px clipped (2.0549); the same-level reckoning gives 2.1611 there.
+  - Three mail drafts ran 157, 151 and 149 words; the gate held the first two back. Ending line "I stop until ruled."
+  - The reckoning was set on X's clipped count alone; its two checks lie deep in the clip; between m 0 and m 2 nothing was drawn. It overcounts at m 3.5 (2,011 or 1,983 where Y drew 1,857).
+  - Half the patch clips at m 1.76 (forecast 0.8 to 1.5 FELL); the mail says only "first clip".
+  - The read took kept still A beside the start's two stills (said before the read).
