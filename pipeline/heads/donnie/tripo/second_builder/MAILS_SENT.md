@@ -2057,3 +2057,13 @@ Guard: no reach of 1.0 on my paper: as it stands 0.05 (l.890); 1.0 is the seat v
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 4:22 AM MT Dec 13, high priority, delivered; the second words above (those with "No bar MET."), 149 by wc -w. The first words (147) were NOT sent.
+
+## Mail on B7626, words committed before sending, 4:42 AM MT Dec 13 (134 words by wc -w)
+
+B7626 answered, 4:42 AM MT, Dec 13. Root free 2113 MB. Paper 1480b312f; item 321 50e41942e. Zero starts.
+MISSES FIRST: the felt light's reach is bounded from kept stills, not measured; P3's level is on no paper of mine; blame names no builder; now.lamp NOT READ.
+Guard: the lead's hashes and counts match; 466 and 828 are 0.05 and 0.20.
+(i) Donnie's felt light (l.160, strength 0.14): at most 10 percent of the patch's level; its gate stands open on the patch and shut on all 466 clipped cheek px. Its colour is the bounce's.
+(ii) Three lines in the paper; 0.15 RECKONED, NOT CALLED.
+(iii) Forecast: two launches, strengths 0.00 and 1.40; 232 to 240 s; least memory 2,150 to 2,330 MB.
+No bar MET. By pgrep nothing runs. I stop until ruled.
