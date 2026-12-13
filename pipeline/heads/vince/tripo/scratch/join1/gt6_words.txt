@@ -1,0 +1,20 @@
+gt6_words.txt -- the words and the rule of ONE read-only reader granted by the lead's B7315 (on my one line of 6:27 PM, for B7313 (3)).
+Written after 6:28 PM MT, Dec 12 (clock read 6:28:44 PM), before the reader exists. No draw, no start, no file of the tree written.
+The film file, 9,989,532 B (spare 10,468 B), is read only (for the map of kinds). Nothing is placed, named, offered or laid.
+
+WHAT IT READS: my two held seat stills of film at the laugh (the game's own face code, line C6.21, tick 60, the seat, 1280 by 720):
+ A  film as it stands, Vince's own top light's shadow at 0.55: /dev/shm/join1/gt4_stills/film_placed/vince_film_seat_laugh_t60.png
+ B  Vince's own top light's shadow off (0):                   /dev/shm/join1/gt5_stills/film_vinceoff/vince_film_seat_laugh_t60.png
+THE RULE, in one line: for a strength s, each px's three channels are made linear (the sRGB curve), laid on the straight line
+from B (s = 0) to A (s = 0.55) at s, brought back by the same curve to whole bytes, and counted as gt5_px.py counts.
+WHAT THE RULE TAKES AS GIVEN: that a px's light goes with the strength in a straight line between my two stills; that the picture's
+bytes are the sRGB curve of the light (what the page does to the light before the bytes, its tone curve, is NOT READ and is not in
+the rule); that nothing else in the picture moves with the strength.
+THE TWO STRENGTHS, named before the reader exists: 0.35 and 0.15.
+WHAT IT COUNTS, at 0.55, 0.35, 0.15 and 0: (a) px under luma 32 in the opening (480 px) by the map rule, with the parts; (b) the
+share under luma 32 in my marked film box (columns 604 to 658, rows 366 to 377; f2b_marks.txt, no mark moved).
+THE READER'S CHECK ON ITSELF (B7315 (3)): at 0.55 it must give 242 in the opening and with the shadow off 64. If it gives other
+numbers, both are said and NO forecast is given from it.
+WHAT ITS COUNTS ARE: a FORECAST, a sum from two stills made linear; not a measure of film. No limit is set by it; nothing is called
+MET, a fault or a cure. My guess before the reader, by a hand SUM on the bands' middles: about 170 at 0.35 and about 85 at 0.15.
+BOUND 30 s. ORDER: this file pushed; then the reader (gt6_fore.py) pushed; then its one run through my guard; its print pushed.
