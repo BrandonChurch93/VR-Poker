@@ -1,0 +1,4 @@
+capped: root 2168 MB, /dev/shm 3278 MB, memory 6475 MB free, 11:02:58 PM
+/dev/shm/join1/gt19_make.py: names read 298, names bound in the file 280; names read and bound NOWHERE: 0
+ended in 0.02 s (the bound 5 s); nothing written, nothing of the file run
+capped: exit 0
