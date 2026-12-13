@@ -212,3 +212,26 @@ python3 /tmp/b7705cut.py; its rule is at its head.
  NOT FORECAST: what the take calls the pot; how the two show.
  The pictures stay at a local path (B7290 (4)): path and sha256
  go in the mail and the paper; no picture is pushed.
+
+ROUND 7, THE START MADE: bash /tmp/b7705still.sh, 9:46:48 to
+9:47:44 AM MT. Runner's exit 0. The takes: EXIT 0, 8 s by the
+wall, available at the least 6,722 MB. The page of 2: EXIT 0, 46
+s by the wall, available at the least 5,593 MB. 56 s for all
+(Headset: UNKNOWN). Before: available column 7,172 MB, / 7,832
+MB, running 0, 0 changes, zz 0. After: 7,177 MB, / 7,819 MB; home
+7a5b884d, 0 changes, zz 0, running 0. No retry. S1 STOOD (56 s,
+both EXIT 0). S5 STOOD (5,593 MB at the least). The rest is not
+read yet.
+
+ROUND 8 NAMED at 9:48:13 AM MT, nothing of it made yet. No start.
+ a. the lines HEAD, START, END, EXIT, PROBE, NOTE, TAKE, STACKS,
+    ZZT TAKE of /home/user/prints/b7705.takes.07307998.raw.txt
+    and b7705.page.07307998.raw.txt (260 letters); their sha256.
+ b. python3 /tmp/b7705cut.py, kept as
+    /home/user/prints/b7705.cut.raw.txt; the names and sizes in
+    /home/user/stills/b7705.
+ c. a look of my own at the two marked pictures of the pot at
+    three times and, if those are too large to open, at a half-
+    size copy in /tmp (not kept): only whether the two lines
+    point at two stacks. STATED from my own look, no word on how
+    it shows.
