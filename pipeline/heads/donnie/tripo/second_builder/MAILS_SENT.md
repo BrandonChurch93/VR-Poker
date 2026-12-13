@@ -1628,3 +1628,5 @@ Rule not pushed before this read. Where a px reads is a fitted MODEL: it names 3
 Guard: G up 4.0 is my paper's. Run B was made as named.
 Item 288. Root 2,198 MB. Nothing MET.
 By pgrep nothing runs. B7340's answer follows by 7:20 PM.
+
+SENT 6:51 PM MT Dec 12, high priority, delivered; where the deep red reads in the colour picture (a fitted model), C's 891 px, a forecast (item 288); B7340's answer follows.

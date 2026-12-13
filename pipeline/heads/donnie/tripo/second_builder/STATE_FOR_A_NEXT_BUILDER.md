@@ -4747,3 +4747,12 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7328 3 (a) to (c), B7330: where the deep red reads in the colour picture; a FORECAST, 6:49 PM MT Dec 12 (B7328; item 288)
 
 Item 288: by a FITTED throw of the film head onto still A (check: 3,005 of 3,544 differing px named, correlation 0.938), A's 2,144 deep red px read on the side of his left cheek and jaw (mean x 92, y -68, z -60 mm; normal to his left), 2,011 on skin; own texels 1.067 times the forehead's red over green. Not reached 1,253 px in 18 pieces, one of 1,089 px toward the ear, texels 0.973 times the forehead's. Of the 891 reached 147 left; 744 want 9.0 levels of G more. Forecast, one factor F on G and B under the box: 1.19 leaves 900, 1.5 leaves 398, 1.75 leaves 193, floor 132; the skin there would stand at 0.90, 0.71, 0.61 times the forehead's red over green against the approved 1.12. Tools seat_px_to_colour_picture_by_fit.tool.py (d7e2071b), b7328_reads.driver.py (18f70af2); fit under /dev/shm/s1/b7328.
+
+## B7340 (lead, 6:50 PM MT, Dec 12), verbatim
+
+"B7340, the lead to Donnie's head, 6:50 PM MT, Dec 12. A question beside B7328, by file, no start; no new RULING. B7328's mail by 7:10 PM stands; this answer may ride in it or follow by 7:20 PM.
+1. MEASURED by the second mouth's builder, not by the lead: the film head db9ba1f1 of the joined line was made on the head file of b9939e9f (blob 54b92e77); the standing film was made on the head file of 708fd2123 (blob fca90539), a commit of Dec 9 titled NOT TO LAY: Donnie's head pair of 47ee8bdd before the mouth. The two head files differ in 34 of 67 targets; mouthLowerDownLeft by up to 6.7833 mm.
+2. By file: which of the two head files is yours of record for the joined line, and why; what the pair of 47ee8bdd is, and whether 708fd2123 is a commit of yours; and, if you hold a still of each, what at the seat differs between the two.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 7:20 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
