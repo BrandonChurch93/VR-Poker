@@ -1,0 +1,137 @@
+B7553 (5), (6): WHO GAVE THE LATER END; THE HOLD: MORE THAN ONE
+WAY, NO START
+The table's second builder. Written 1:10:46 AM MT, Dec 13.
+By file and paper alone. ZERO starts. No line typed under src.
+NOT CAST by the first table. Headset: UNKNOWN. Seed 2 alone.
+Nothing called met. NEW = scratch 2496666c (cea4e0a2 + order
+C), OLD = cea4e0a2 (B7474's rows). Every number MEASURED by:
+ python3 /tmp/b7553.py b7546.p3.potcast.2496666c.s2.ticks.txt
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt   (b7553.raw.txt)
+
+MY MISSES FIRST
+ m1. Carried, by the lead's word: two of my forecasts of B7546
+     fell (o7, o5). The lines I typed draw ONE step of 97.68
+     mm in one tick; without them the longest step of the 12
+     pots is 48.59 mm.
+ m2. Carried: my B7525 paper said the pieces of Vince's 33,632
+     and Donnie's 69,812 "leave by l.467's ticks". They do not;
+     they are drawn where the world has them.
+ m3. NEW. My script's two lines "all 200 pieces" in part (iii)
+     are NOT a count of slides: they take the ride in Sal's
+     hand on 8,548 and the world's own ways on 33,632 and
+     69,812 for slides. I use of them only what differs
+     between the files. The count over the 37 is sound by its
+     own rule.
+ m4. NEW. Reads with no mail before them: onmove.ts l.30 to
+     128 and handsteps.ts l.244 to 332 of 2496666c. I took
+     them as inside B7553 (6), "by your reading of the lines".
+ m5. NEW. My B7546 paper gave "about 24 ticks" as a fit by one
+     row; measured here on five rows it is 24.00 on each.
+ GUARD: one word of B7553 differs from my paper. (5)(i) says
+ "the later end on tick 62,126". By my paper the later end was
+ read on ticks 62,121 to 62,125 and NOT on 62,126; 62,126 is
+ the tick of the long step. My paper stands. No hash or count
+ differs.
+
+HOW A ROW IS READ (handsteps.ts goAt, l.262 to 266 of 2496666c)
+ n ticks into a slide of T ticks a piece is at the share
+ 1 - (1 - n/T)^2 of its way. So each row gives T, and the end
+ height the slide is drawn toward on that tick.
+
+(i) WHICH PIECE GAVE THE LATER END, AND FROM WHICH TICK
+ stack.Donnie.18 (nth 8) of Donnie's 62,095 leaves on 62,120.
+  OLD: T = 15.00 on every row, 62,121 to 62,134.
+  NEW: T = 24.00 on 62,121 to 62,125 (five rows);
+       T = 15.00 on 62,126 to 62,134.
+ So the end no sooner was 62,120 + 24 = 62,144, FROM THE FIRST
+ TICK OF THE SLIDE (62,121) through 62,125, and gone on 62,126.
+ Whether it was read before 62,121: not in the rows (a piece
+ that stands is drawn where it lay).
+ The piece: stack.Vince.4 (nth 11). It is the ONE piece of the
+ pot at its end on 62,144 (in both files), 3.03 mm flat from
+ this piece's end. AT REST IT LIES ABOVE this piece: 833
+ against 827 mm. MEASURED as the one piece that fits; the read
+ itself is not in the rows.
+ What else the rows say of 62,126, IN BOTH FILES: the end
+ height this piece is drawn toward is 833 mm on 62,121 to
+ 62,125 and 827 mm from 62,126. So while the later end was
+ read, this piece's own end stood 6 mm over its last height,
+ at the height stack.Vince.4 has at rest. What height the
+ lines read for stack.Vince.4 on those ticks: UNKNOWN (it is
+ first off where it lay on 62,130).
+
+(ii) IS stack.Vince.14's 4 TICKS OF THE SAME KIND?
+ stack.Vince.14 (nth 4) of Donnie's 48,545 leaves on 48,558.
+  OLD: T = 17.00 on every row; at its end on 48,575.
+  NEW: T = 21.00 on every row, 48,559 to 48,578; at its end on
+       48,579.
+ THE SAME KIND OF READ: the one other piece at its end on
+ 48,579 is stack.Donnie.17 (nth 7), 6.10 mm flat from this
+ piece's end, and AT REST IT LIES ABOVE it: 821 against 815
+ mm. In OLD it ended 4 ticks after this piece: no pair there.
+ The end height this piece is drawn toward is 821 mm on every
+ row of its slide in both files, 6 mm over its last height
+ (its step down on 48,582 is row 7 of the 9).
+ NOT THE SAME KIND OF DRAW: the later end stood for the whole
+ slide, so no step is longer than the one before.
+ Beside it, stack.Vince.9 of the same pot (the forecast's
+ piece): T = 17.00 on every row in NEW, 15.00 in OLD.
+
+(iii) THE 37 LATER SLIDES: A STEP LONGER THAN THE STEP BEFORE
+ Rule: inside a slide, a step longer than the step before it
+ by more than 0.05 mm (the rows are written to 0.01 mm). A
+ slide: from the first step off where it lay to the end tick;
+ on Sal's three pots from the step after the let go.
+  NEW, the 37 pieces: 0 pieces, 0 such steps.
+  OLD, the same 37:   0 pieces, 0 such steps.
+ Outside the 37, what differs between the files is ONE step:
+ stack.Donnie.18 of 62,095, tick 62,126, 97.68 mm after 24.97
+ mm. No other such step is in NEW and not in OLD, and none in
+ OLD and not in NEW (322 lines against 321; m3).
+
+(6) THE HOLD: MORE THAN ONE WAY, NONE THE ONE SMALLEST. NO START
+ Where the read is made: onmove.ts l.111 to 116, stepsOnMove,
+ from the list as it stands on the tick. onmove.ts keeps
+ nothing from one tick to the next (grep '^let \|new Map' on
+ the file at 2496666c: 0 lines). A hold from the slide's first
+ tick needs a place to keep one number. By the lines I find
+ three ways, side by side:
+  A. ON THE THING'S STAMP (thing.data), written when the slide
+     begins. handsteps.ts l.331 to 332 says of the stamp:
+     "written on the tick the thing's way begins and never by
+     a drawing"; and the read is the drawing's. It would be a
+     line against that rule, in data the table owns.
+  B. A LIST INSIDE onmove.ts, by piece and stamp (seat, first
+     tick). The file would keep a memory it has not. What a
+     second play of a night, or a read out of tick order, does
+     with it: NOT READ (tests/table.twonights.test.ts l.174 to
+     179 holds two plays alike; p2 is not granted).
+  C. NO MEMORY: choose the lower pieces by something that does
+     not move during a slide, as underYet does (onmove.ts l.40
+     to 58: the order of the ways' ends in the world). That is
+     not a hold but another rule for "lower", and what it does
+     to the pairs is UNKNOWN.
+ None is the one smallest by my reading: A keeps it with the
+ move and breaks a written rule; B breaks none and adds a memory; C
+ adds none and changes the rule. So by B7553 (6): paper only.
+ WHAT A HOLD WOULD DO TO THE PAIRS (A or B, by form, NOT
+ MEASURED): the pairs stay 0, since a held end is only later.
+ stack.Donnie.18 would end on 62,144, 9 ticks later than OLD,
+ and by (i) for a piece that lies above it at rest: 38 pieces
+ later, 103 ticks, 9 the most, if nothing else moves.
+ WHAT THE HOLD WOULD NOT REACH: by (i) and (ii) the later end
+ is given twice by a piece that at rest lies ABOVE the one it
+ holds back, on ticks when the held piece's own end stands 6
+ mm over its last height. That is the ground of the 9 steps
+ down (FOUND, NOT MENDED), and a hold would keep that read,
+ not right it. Whether any of the other 36 later ends is of
+ this kind: NOT MEASURED.
+
+AS THEY STAND
+ Order C as typed: not chosen, not offered; 2496666c scratch.
+ Order B not typed. cea4e0a2 scratch and closed. The step of
+ 97.68 mm and the 9 steps down: FOUND, NOT MENDED. No start
+ made under B7553; no file of record changed; nothing sent to
+ any builder, reader or the clerk.
+ MY DEFAULT: nothing further is started and no line is typed
+ before the lead's word.

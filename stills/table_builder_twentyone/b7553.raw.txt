@@ -1,0 +1,793 @@
+NEW b7546.p3.potcast.2496666c.s2.ticks.txt
+OLD b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+
+(i) stack.Donnie.18 of Donnie's pot at 62095
+  OLD: leaves on 62120 (first off 62121), at its end flat on 62135, last drawn place (346.37, 827.00, 10.91); world's way at rest from tick 62150
+     tick 62121 | n  1 | step  47.54 mm | share of the flat way 0.1289 | T by the row  15.00 | end height it is drawn toward  832.99 mm
+     tick 62122 | n  2 | step  44.24 mm | share of the flat way 0.2489 | T by the row  15.00 | end height it is drawn toward  833.00 mm
+     tick 62123 | n  3 | step  40.98 mm | share of the flat way 0.3600 | T by the row  15.00 | end height it is drawn toward  833.00 mm
+     tick 62124 | n  4 | step  37.70 mm | share of the flat way 0.4622 | T by the row  15.00 | end height it is drawn toward  833.00 mm
+     tick 62125 | n  5 | step  34.41 mm | share of the flat way 0.5555 | T by the row  15.00 | end height it is drawn toward  833.00 mm
+     tick 62126 | n  6 | step  30.62 mm | share of the flat way 0.6400 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62127 | n  7 | step  27.78 mm | share of the flat way 0.7156 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62128 | n  8 | step  24.51 mm | share of the flat way 0.7822 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62129 | n  9 | step  21.23 mm | share of the flat way 0.8400 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62130 | n 10 | step  17.97 mm | share of the flat way 0.8889 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62131 | n 11 | step  14.71 mm | share of the flat way 0.9289 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62132 | n 12 | step  11.44 mm | share of the flat way 0.9600 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62133 | n 13 | step   8.17 mm | share of the flat way 0.9822 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62134 | n 14 | step   4.90 mm | share of the flat way 0.9955 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62135 | n 15 | step   1.64 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  827.00 mm
+  NEW: leaves on 62120 (first off 62121), at its end flat on 62135, last drawn place (346.37, 827.00, 10.91); world's way at rest from tick 62150
+     tick 62121 | n  1 | step  30.09 mm | share of the flat way 0.0816 | T by the row  24.00 | end height it is drawn toward  833.06 mm
+     tick 62122 | n  2 | step  28.81 mm | share of the flat way 0.1597 | T by the row  24.00 | end height it is drawn toward  832.99 mm
+     tick 62123 | n  3 | step  27.53 mm | share of the flat way 0.2344 | T by the row  24.00 | end height it is drawn toward  833.02 mm
+     tick 62124 | n  4 | step  26.24 mm | share of the flat way 0.3056 | T by the row  24.00 | end height it is drawn toward  833.00 mm
+     tick 62125 | n  5 | step  24.97 mm | share of the flat way 0.3733 | T by the row  24.00 | end height it is drawn toward  832.98 mm
+     tick 62126 | n  6 | step  97.68 mm | share of the flat way 0.6400 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62127 | n  7 | step  27.78 mm | share of the flat way 0.7156 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62128 | n  8 | step  24.51 mm | share of the flat way 0.7822 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62129 | n  9 | step  21.23 mm | share of the flat way 0.8400 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62130 | n 10 | step  17.97 mm | share of the flat way 0.8889 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62131 | n 11 | step  14.71 mm | share of the flat way 0.9289 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62132 | n 12 | step  11.44 mm | share of the flat way 0.9600 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62133 | n 13 | step   8.17 mm | share of the flat way 0.9822 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62134 | n 14 | step   4.90 mm | share of the flat way 0.9955 | T by the row  15.00 | end height it is drawn toward  827.00 mm
+     tick 62135 | n 15 | step   1.64 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  827.00 mm
+  the pieces of the pot: id | nth | first off NEW | end tick OLD | end tick NEW | last drawn place NEW mm | flat from stack.Donnie.18's end mm | its last height less this one's mm
+     stack.Donnie.38  |  0 | 62097 | 62112 | 62112 | (340.20, 791.00, 6.16) |    7.79 | -36.00
+     stack.You.2      |  1 | 62100 | 62115 | 62115 | (346.22, 797.00, 10.64) |    0.31 | -30.00
+     stack.You.5      |  2 | 62103 | 62115 | 62115 | (345.21, 803.00, 10.10) |    1.41 | -24.00
+     stack.Donnie.20  |  3 | 62106 | 62121 | 62121 | (340.95, 809.00, 5.79) |    7.46 | -18.00
+     stack.Donnie.21  |  4 | 62109 | 62122 | 62122 | (389.14, 797.00, 66.26) |   69.95 | -30.00
+     stack.Vince.7    |  5 | 62112 | 62126 | 62126 | (339.03, 815.00, 10.58) |    7.35 | -12.00
+     stack.Vince.9    |  6 | 62115 | 62129 | 62129 | (389.52, 803.00, 73.64) |   76.14 | -24.00
+     stack.You.4      |  7 | 62118 | 62135 | 62135 | (387.31, 809.00, 73.07) |   74.43 | -18.00
+     stack.Donnie.18  |  8 | 62121 | 62135 | 62135 | (346.37, 827.00, 10.91) |    0.00 | +0.00
+     stack.Sal.5      |  9 | 62124 | 62140 | 62140 | (390.18, 815.00, 73.42) |   76.33 | -12.00
+     stack.Vince.6    | 10 | 62127 | 62142 | 62142 | (390.10, 821.00, 68.05) |   71.95 | -6.00
+     stack.Vince.4    | 11 | 62130 | 62144 | 62144 | (345.23, 833.00, 8.10) |    3.03 | +6.00
+
+(ii) stack.Vince.14 of Donnie's pot at 48545
+  OLD: leaves on 48558 (first off 48559), at its end flat on 48575, last drawn place (344.84, 815.00, 10.17); world's way at rest from tick 48588
+     tick 48559 | n  1 | step  45.89 mm | share of the flat way 0.1142 | T by the row  17.00 | end height it is drawn toward  820.99 mm
+     tick 48560 | n  2 | step  43.10 mm | share of the flat way 0.2214 | T by the row  17.00 | end height it is drawn toward  821.01 mm
+     tick 48561 | n  3 | step  40.33 mm | share of the flat way 0.3218 | T by the row  17.00 | end height it is drawn toward  821.01 mm
+     tick 48562 | n  4 | step  37.54 mm | share of the flat way 0.4152 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48563 | n  5 | step  34.76 mm | share of the flat way 0.5017 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48564 | n  6 | step  31.98 mm | share of the flat way 0.5813 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48565 | n  7 | step  29.20 mm | share of the flat way 0.6540 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48566 | n  8 | step  26.42 mm | share of the flat way 0.7197 | T by the row  17.00 | end height it is drawn toward  821.01 mm
+     tick 48567 | n  9 | step  23.64 mm | share of the flat way 0.7785 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48568 | n 10 | step  20.86 mm | share of the flat way 0.8304 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48569 | n 11 | step  18.08 mm | share of the flat way 0.8754 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48570 | n 12 | step  15.30 mm | share of the flat way 0.9135 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48571 | n 13 | step  12.51 mm | share of the flat way 0.9446 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48572 | n 14 | step   9.73 mm | share of the flat way 0.9689 | T by the row  17.00 | end height it is drawn toward  821.01 mm
+     tick 48573 | n 15 | step   6.95 mm | share of the flat way 0.9862 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48574 | n 16 | step   4.17 mm | share of the flat way 0.9965 | T by the row  17.00 | end height it is drawn toward  821.00 mm
+     tick 48575 | n 17 | step   1.39 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  821.00 mm
+  NEW: leaves on 48558 (first off 48559), at its end flat on 48579, last drawn place (344.84, 815.00, 10.17); world's way at rest from tick 48588
+     tick 48559 | n  1 | step  37.35 mm | share of the flat way 0.0930 | T by the row  21.00 | end height it is drawn toward  820.98 mm
+     tick 48560 | n  2 | step  35.54 mm | share of the flat way 0.1814 | T by the row  21.00 | end height it is drawn toward  821.02 mm
+     tick 48561 | n  3 | step  33.72 mm | share of the flat way 0.2653 | T by the row  21.00 | end height it is drawn toward  820.99 mm
+     tick 48562 | n  4 | step  31.90 mm | share of the flat way 0.3447 | T by the row  21.00 | end height it is drawn toward  820.99 mm
+     tick 48563 | n  5 | step  30.07 mm | share of the flat way 0.4195 | T by the row  21.00 | end height it is drawn toward  821.01 mm
+     tick 48564 | n  6 | step  28.24 mm | share of the flat way 0.4898 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48565 | n  7 | step  26.43 mm | share of the flat way 0.5556 | T by the row  21.00 | end height it is drawn toward  821.01 mm
+     tick 48566 | n  8 | step  24.61 mm | share of the flat way 0.6168 | T by the row  21.00 | end height it is drawn toward  821.01 mm
+     tick 48567 | n  9 | step  22.77 mm | share of the flat way 0.6735 | T by the row  21.00 | end height it is drawn toward  821.01 mm
+     tick 48568 | n 10 | step  20.96 mm | share of the flat way 0.7256 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48569 | n 11 | step  19.14 mm | share of the flat way 0.7732 | T by the row  21.00 | end height it is drawn toward  821.01 mm
+     tick 48570 | n 12 | step  17.32 mm | share of the flat way 0.8163 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48571 | n 13 | step  15.49 mm | share of the flat way 0.8549 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48572 | n 14 | step  13.67 mm | share of the flat way 0.8889 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48573 | n 15 | step  11.84 mm | share of the flat way 0.9184 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48574 | n 16 | step  10.03 mm | share of the flat way 0.9433 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48575 | n 17 | step   8.20 mm | share of the flat way 0.9637 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48576 | n 18 | step   6.38 mm | share of the flat way 0.9796 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48577 | n 19 | step   4.55 mm | share of the flat way 0.9909 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48578 | n 20 | step   2.73 mm | share of the flat way 0.9977 | T by the row  21.00 | end height it is drawn toward  821.00 mm
+     tick 48579 | n 21 | step   0.92 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  821.00 mm
+  the pieces of the pot: id | nth | first off NEW | end tick OLD | end tick NEW | last drawn place NEW mm | flat from stack.Vince.14's end mm | its last height less this one's mm
+     stack.Donnie.20  |  0 | 48549 | 48566 | 48566 | (386.24, 797.00, 67.44) |   70.67 | -18.00
+     stack.Vince.9    |  1 | 48550 | 48564 | 48566 | (386.84, 803.00, 67.76) |   71.28 | -12.00
+     stack.Donnie.21  |  2 | 48553 | 48566 | 48566 | (341.45, 797.00, 4.98) |    6.20 | -18.00
+     stack.Donnie.8   |  3 | 48556 | 48571 | 48571 | (343.70, 809.00, 10.86) |    1.33 | -6.00
+     stack.Vince.14   |  4 | 48559 | 48575 | 48579 | (344.84, 815.00, 10.17) |    0.00 | +0.00
+     stack.Vince.4    |  5 | 48562 | 48575 | 48575 | (388.63, 809.00, 73.54) |   77.03 | -6.00
+     stack.Donnie.16  |  6 | 48565 | 48581 | 48581 | (384.80, 815.00, 70.27) |   72.17 | +0.00
+     stack.Donnie.17  |  7 | 48568 | 48579 | 48579 | (341.42, 821.00, 5.12) |    6.10 | +6.00
+     stack.You.10     |  8 | 48571 | 48586 | 48586 | (345.13, 827.00, 8.11) |    2.08 | +12.00
+     stack.Donnie.19  |  9 | 48574 | 48589 | 48589 | (340.20, 833.00, 10.19) |    4.64 | +18.00
+     stack.Vince.8    | 10 | 48577 | 48589 | 48589 | (344.49, 839.00, 9.92) |    0.43 | +24.00
+     stack.Donnie.0   | 11 | 48580 | 48594 | 48594 | (346.37, 845.00, 10.91) |    1.70 | +30.00
+     stack.Donnie.5   | 12 | 48583 | 48599 | 48599 | (385.08, 821.00, 71.66) |   73.49 | +6.00
+     stack.Donnie.9   | 13 | 48586 | 48601 | 48601 | (385.18, 827.00, 68.12) |   70.61 | +12.00
+     stack.Donnie.18  | 14 | 48589 | 48605 | 48605 | (389.87, 833.00, 68.48) |   73.67 | +18.00
+
+(ii b) stack.Vince.9 of Donnie's pot at 48545 (the piece of the forecast there)
+  OLD: leaves on 48549 (first off 48550), at its end flat on 48564, last drawn place (386.84, 803.00, 67.76); world's way at rest from tick 48579
+     tick 48550 | n  1 | step  46.08 mm | share of the flat way 0.1289 | T by the row  15.00 | end height it is drawn toward  802.97 mm
+     tick 48551 | n  2 | step  42.90 mm | share of the flat way 0.2489 | T by the row  15.00 | end height it is drawn toward  802.99 mm
+     tick 48552 | n  3 | step  39.72 mm | share of the flat way 0.3600 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48553 | n  4 | step  36.54 mm | share of the flat way 0.4622 | T by the row  15.00 | end height it is drawn toward  802.99 mm
+     tick 48554 | n  5 | step  33.37 mm | share of the flat way 0.5556 | T by the row  15.00 | end height it is drawn toward  802.99 mm
+     tick 48555 | n  6 | step  30.19 mm | share of the flat way 0.6400 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48556 | n  7 | step  27.01 mm | share of the flat way 0.7156 | T by the row  15.00 | end height it is drawn toward  802.99 mm
+     tick 48557 | n  8 | step  23.84 mm | share of the flat way 0.7822 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48558 | n  9 | step  20.65 mm | share of the flat way 0.8400 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48559 | n 10 | step  17.47 mm | share of the flat way 0.8889 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48560 | n 11 | step  14.30 mm | share of the flat way 0.9289 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48561 | n 12 | step  11.12 mm | share of the flat way 0.9600 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48562 | n 13 | step   7.94 mm | share of the flat way 0.9822 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48563 | n 14 | step   4.77 mm | share of the flat way 0.9956 | T by the row  15.00 | end height it is drawn toward  803.00 mm
+     tick 48564 | n 15 | step   1.58 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  803.00 mm
+  NEW: leaves on 48549 (first off 48550), at its end flat on 48566, last drawn place (386.84, 803.00, 67.76); world's way at rest from tick 48579
+     tick 48550 | n  1 | step  40.83 mm | share of the flat way 0.1142 | T by the row  17.00 | end height it is drawn toward  802.99 mm
+     tick 48551 | n  2 | step  38.35 mm | share of the flat way 0.2215 | T by the row  17.00 | end height it is drawn toward  802.98 mm
+     tick 48552 | n  3 | step  35.87 mm | share of the flat way 0.3218 | T by the row  17.00 | end height it is drawn toward  802.99 mm
+     tick 48553 | n  4 | step  33.40 mm | share of the flat way 0.4152 | T by the row  17.00 | end height it is drawn toward  803.01 mm
+     tick 48554 | n  5 | step  30.93 mm | share of the flat way 0.5017 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48555 | n  6 | step  28.45 mm | share of the flat way 0.5813 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48556 | n  7 | step  25.98 mm | share of the flat way 0.6540 | T by the row  17.00 | end height it is drawn toward  803.01 mm
+     tick 48557 | n  8 | step  23.50 mm | share of the flat way 0.7197 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48558 | n  9 | step  21.03 mm | share of the flat way 0.7786 | T by the row  17.00 | end height it is drawn toward  803.01 mm
+     tick 48559 | n 10 | step  18.55 mm | share of the flat way 0.8305 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48560 | n 11 | step  16.08 mm | share of the flat way 0.8754 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48561 | n 12 | step  13.61 mm | share of the flat way 0.9135 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48562 | n 13 | step  11.13 mm | share of the flat way 0.9447 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48563 | n 14 | step   8.65 mm | share of the flat way 0.9689 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48564 | n 15 | step   6.18 mm | share of the flat way 0.9862 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48565 | n 16 | step   3.71 mm | share of the flat way 0.9965 | T by the row  17.00 | end height it is drawn toward  803.00 mm
+     tick 48566 | n 17 | step   1.24 mm | share of the flat way 1.0000 | T by the row    nan | end height it is drawn toward  803.00 mm
+
+(iii) STEPS LONGER THAN THE STEP BEFORE, INSIDE A SLIDE (by more than 0.05 mm)
+pieces whose end is later in NEW: 37
+  NEW, the 37: pieces with such a step 0, such steps 0, the longest 0.00 mm (None)
+  OLD, the 37: pieces with such a step 0, such steps 0, the longest 0.00 mm (None)
+     NEW, not of the 37 | pot at 8548 | stack.Donnie.14 | tick 8601 | step 44.63 mm after 5.62 mm
+     NEW, not of the 37 | pot at 8548 | stack.You.14 | tick 8601 | step 44.46 mm after 5.62 mm
+     NEW, not of the 37 | pot at 8548 | stack.Vince.14 | tick 8601 | step 45.12 mm after 5.62 mm
+     NEW, not of the 37 | pot at 8548 | stack.Sal.14 | tick 8601 | step 42.84 mm after 5.62 mm
+     NEW, not of the 37 | pot at 22653 | stack.Donnie.5 | tick 22703 | step 17.16 mm after 13.89 mm
+     NEW, not of the 37 | pot at 22653 | stack.Donnie.5 | tick 22705 | step 17.76 mm after 14.04 mm
+     NEW, not of the 37 | pot at 22653 | stack.Vince.5 | tick 22702 | step 16.77 mm after 14.48 mm
+     NEW, not of the 37 | pot at 22653 | stack.Vince.5 | tick 22705 | step 6.03 mm after 4.85 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33677 | step 25.82 mm after 25.76 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33678 | step 26.43 mm after 25.82 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33679 | step 27.39 mm after 26.43 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33680 | step 28.70 mm after 27.39 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33681 | step 30.30 mm after 28.70 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33682 | step 32.14 mm after 30.30 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33685 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33688 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33646 | step 23.24 mm after 23.01 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33647 | step 23.85 mm after 23.24 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33648 | step 24.82 mm after 23.85 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33649 | step 26.13 mm after 24.82 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33650 | step 27.68 mm after 26.13 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33651 | step 29.49 mm after 27.68 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33652 | step 31.49 mm after 29.49 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33667 | step 6.12 mm after 1.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33693 | step 23.96 mm after 23.66 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33694 | step 24.65 mm after 23.96 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33695 | step 25.69 mm after 24.65 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33696 | step 27.05 mm after 25.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33697 | step 28.68 mm after 27.05 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33699 | step 9.61 mm after 8.00 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33706 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33709 | step 6.56 mm after 3.15 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33674 | step 25.37 mm after 25.01 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33675 | step 26.14 mm after 25.37 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33676 | step 27.26 mm after 26.14 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33677 | step 28.69 mm after 27.26 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33678 | step 30.38 mm after 28.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33682 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33691 | step 6.57 mm after 3.14 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33694 | step 6.12 mm after 1.70 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33659 | step 29.09 mm after 28.67 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33660 | step 29.92 mm after 29.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33661 | step 31.11 mm after 29.92 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33662 | step 32.62 mm after 31.11 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33663 | step 34.42 mm after 32.62 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33664 | step 36.45 mm after 34.42 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33679 | step 6.12 mm after 1.70 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33643 | step 30.74 mm after 30.58 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33644 | step 31.33 mm after 30.74 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33645 | step 32.30 mm after 31.33 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33646 | step 33.64 mm after 32.30 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33647 | step 35.30 mm after 33.64 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33648 | step 37.22 mm after 35.30 mm
+     NEW, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33649 | step 39.39 mm after 37.22 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33655 | step 31.52 mm after 31.37 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33656 | step 32.11 mm after 31.52 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33657 | step 33.08 mm after 32.11 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33658 | step 34.44 mm after 33.08 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33659 | step 36.09 mm after 34.44 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33660 | step 38.04 mm after 36.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33661 | step 40.22 mm after 38.04 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33666 | step 8.53 mm after 6.54 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.7 | tick 33669 | step 7.56 mm after 5.08 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33640 | step 16.45 mm after 16.22 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33641 | step 17.07 mm after 16.45 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33642 | step 18.03 mm after 17.07 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33643 | step 19.26 mm after 18.03 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33644 | step 20.75 mm after 19.26 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33645 | step 22.42 mm after 20.75 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.8 | tick 33646 | step 24.24 mm after 22.42 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33697 | step 26.44 mm after 25.52 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33698 | step 27.47 mm after 26.44 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33699 | step 28.82 mm after 27.47 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33700 | step 30.44 mm after 28.82 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33703 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.11 | tick 33712 | step 6.56 mm after 3.15 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33687 | step 26.28 mm after 25.78 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33689 | step 28.17 mm after 26.01 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33690 | step 29.65 mm after 28.17 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33691 | step 31.40 mm after 29.65 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33699 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.You.14 | tick 33706 | step 6.12 mm after 1.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33680 | step 23.02 mm after 22.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33682 | step 24.59 mm after 22.85 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33683 | step 25.91 mm after 24.59 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33684 | step 27.51 mm after 25.91 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33685 | step 29.31 mm after 27.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33691 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33694 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33696 | step 6.78 mm after 3.63 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33689 | step 23.70 mm after 23.56 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33690 | step 24.25 mm after 23.70 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33692 | step 26.17 mm after 23.93 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33693 | step 27.66 mm after 26.17 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33696 | step 9.61 mm after 8.00 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33702 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33683 | step 20.15 mm after 20.02 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33684 | step 20.68 mm after 20.15 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33686 | step 22.55 mm after 20.30 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33687 | step 23.97 mm after 22.55 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33699 | step 6.78 mm after 3.64 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33665 | step 21.79 mm after 21.39 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33666 | step 22.54 mm after 21.79 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33667 | step 23.65 mm after 22.54 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33668 | step 25.03 mm after 23.65 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33669 | step 26.68 mm after 25.03 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33670 | step 28.52 mm after 26.68 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33673 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33676 | step 8.19 mm after 6.06 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33685 | step 6.12 mm after 1.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33661 | step 18.31 mm after 18.23 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33662 | step 18.77 mm after 18.31 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33664 | step 20.53 mm after 18.47 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33665 | step 21.89 mm after 20.53 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33666 | step 23.49 mm after 21.89 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33667 | step 25.28 mm after 23.49 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33673 | step 8.19 mm after 6.06 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33676 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33699 | step 25.08 mm after 24.89 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33700 | step 25.68 mm after 25.08 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33701 | step 26.64 mm after 25.68 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33703 | step 29.26 mm after 25.90 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33711 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33717 | step 6.24 mm after 2.17 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33668 | step 30.26 mm after 29.88 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33669 | step 31.03 mm after 30.26 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33670 | step 32.19 mm after 31.03 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33671 | step 33.68 mm after 32.19 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33672 | step 35.45 mm after 33.68 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33649 | step 17.51 mm after 17.35 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33650 | step 18.03 mm after 17.51 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33651 | step 18.92 mm after 18.03 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33652 | step 20.12 mm after 18.92 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33653 | step 21.56 mm after 20.12 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33654 | step 23.22 mm after 21.56 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33655 | step 25.04 mm after 23.22 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33663 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33671 | step 27.99 mm after 27.57 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33672 | step 28.82 mm after 27.99 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33673 | step 30.00 mm after 28.82 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33674 | step 31.50 mm after 30.00 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33675 | step 33.28 mm after 31.50 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33676 | step 35.29 mm after 33.28 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33678 | step 9.62 mm after 7.98 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33681 | step 8.52 mm after 6.54 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33690 | step 6.24 mm after 2.18 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33652 | step 18.16 mm after 18.02 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33653 | step 18.69 mm after 18.16 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33654 | step 19.57 mm after 18.69 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33655 | step 20.77 mm after 19.57 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33656 | step 22.21 mm after 20.77 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33657 | step 23.89 mm after 22.21 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33658 | step 25.73 mm after 23.89 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33663 | step 8.53 mm after 6.54 mm
+     NEW, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33672 | step 6.24 mm after 2.18 mm
+     NEW, not of the 37 | pot at 48545 | stack.Donnie.0 | tick 48594 | step 5.78 mm after 4.75 mm
+     NEW, not of the 37 | pot at 48545 | stack.You.10 | tick 48585 | step 7.97 mm after 7.48 mm
+     NEW, not of the 37 | pot at 52447 | stack.Sal.9 | tick 52481 | step 16.26 mm after 12.30 mm
+     NEW, not of the 37 | pot at 52447 | stack.Sal.13 | tick 52481 | step 28.17 mm after 27.55 mm
+     NEW, not of the 37 | pot at 62095 | stack.Donnie.18 | tick 62126 | step 97.68 mm after 24.97 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69830 | step 25.82 mm after 25.68 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69831 | step 26.37 mm after 25.82 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69832 | step 27.28 mm after 26.37 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69833 | step 28.56 mm after 27.28 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69834 | step 30.12 mm after 28.56 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69835 | step 31.93 mm after 30.12 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69847 | step 6.56 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69821 | step 28.39 mm after 28.24 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69822 | step 28.96 mm after 28.39 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69823 | step 29.90 mm after 28.96 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69824 | step 31.20 mm after 29.90 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69825 | step 32.80 mm after 31.20 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69826 | step 34.67 mm after 32.80 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69861 | step 25.02 mm after 24.83 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69863 | step 26.41 mm after 24.89 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69864 | step 27.66 mm after 26.41 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69877 | step 6.56 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.0 | tick 69887 | step 19.08 mm after 18.64 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.0 | tick 69888 | step 19.89 mm after 19.08 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.0 | tick 69895 | step 8.19 mm after 6.06 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.0 | tick 69904 | step 6.12 mm after 1.70 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69824 | step 30.19 mm after 29.97 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69825 | step 30.81 mm after 30.19 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69826 | step 31.82 mm after 30.81 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69827 | step 33.19 mm after 31.82 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69828 | step 34.85 mm after 33.19 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.1 | tick 69829 | step 36.80 mm after 34.85 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.3 | tick 69896 | step 23.87 mm after 23.55 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.3 | tick 69897 | step 24.57 mm after 23.87 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.3 | tick 69901 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.3 | tick 69910 | step 6.56 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69849 | step 20.67 mm after 20.33 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69851 | step 22.25 mm after 20.41 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69852 | step 23.55 mm after 22.25 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69853 | step 25.10 mm after 23.55 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69859 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.4 | tick 69868 | step 6.12 mm after 1.69 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.10 | tick 69892 | step 21.00 mm after 20.80 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.10 | tick 69894 | step 21.74 mm after 21.04 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.10 | tick 69904 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.10 | tick 69906 | step 6.78 mm after 3.63 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69880 | step 26.79 mm after 26.40 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69881 | step 27.57 mm after 26.79 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69883 | step 29.94 mm after 27.00 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69886 | step 9.24 mm after 7.50 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69889 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.12 | tick 69898 | step 6.12 mm after 1.70 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69895 | step 24.35 mm after 24.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69899 | step 21.32 mm after 21.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69900 | step 21.84 mm after 21.32 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69901 | step 22.72 mm after 21.84 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69904 | step 9.24 mm after 7.50 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69906 | step 8.53 mm after 6.53 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69912 | step 6.77 mm after 3.64 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69878 | step 22.20 mm after 21.21 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69879 | step 23.23 mm after 22.20 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69880 | step 24.55 mm after 23.23 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69882 | step 9.61 mm after 8.00 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69886 | step 8.18 mm after 6.06 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69889 | step 7.27 mm after 4.61 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69858 | step 15.00 mm after 14.86 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69860 | step 16.22 mm after 14.85 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69861 | step 17.35 mm after 16.22 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69862 | step 18.73 mm after 17.35 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69868 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69870 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69874 | step 6.57 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69842 | step 30.32 mm after 30.21 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69843 | step 30.84 mm after 30.32 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69844 | step 31.75 mm after 30.84 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69845 | step 33.04 mm after 31.75 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69847 | step 36.25 mm after 32.29 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69852 | step 8.53 mm after 6.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69856 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69862 | step 6.12 mm after 1.70 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69855 | step 30.99 mm after 30.63 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69857 | step 32.74 mm after 30.84 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69858 | step 34.19 mm after 32.74 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69859 | step 35.94 mm after 34.19 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69862 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69864 | step 8.53 mm after 6.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69865 | step 29.89 mm after 29.24 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69866 | step 30.84 mm after 29.89 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69867 | step 32.13 mm after 30.84 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69868 | step 33.73 mm after 32.13 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69876 | step 7.56 mm after 5.08 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69882 | step 6.24 mm after 2.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69875 | step 24.81 mm after 23.84 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69876 | step 25.83 mm after 24.81 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69877 | step 27.20 mm after 25.83 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69879 | step 9.61 mm after 8.00 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69889 | step 6.56 mm after 3.14 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69839 | step 20.46 mm after 20.39 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69840 | step 20.92 mm after 20.46 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69841 | step 21.75 mm after 20.92 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69842 | step 22.91 mm after 21.75 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69843 | step 24.34 mm after 22.91 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69844 | step 26.01 mm after 24.34 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69846 | step 9.61 mm after 7.99 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69852 | step 7.56 mm after 5.10 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69856 | step 6.57 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69852 | step 24.58 mm after 24.33 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69853 | step 25.22 mm after 24.58 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69854 | step 26.22 mm after 25.22 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69855 | step 27.54 mm after 26.22 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69856 | step 29.15 mm after 27.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69859 | step 9.24 mm after 7.51 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69868 | step 6.57 mm after 3.15 mm
+     NEW, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69870 | step 6.24 mm after 2.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69883 | step 23.74 mm after 23.58 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69884 | step 24.30 mm after 23.74 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69885 | step 25.21 mm after 24.30 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69886 | step 26.48 mm after 25.21 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69892 | step 8.19 mm after 6.05 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69894 | step 7.56 mm after 5.08 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69889 | step 26.09 mm after 26.04 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69890 | step 26.65 mm after 26.09 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69891 | step 27.51 mm after 26.65 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69892 | step 28.76 mm after 27.51 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69897 | step 8.52 mm after 6.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69900 | step 7.56 mm after 5.09 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69837 | step 27.79 mm after 27.35 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69838 | step 28.63 mm after 27.79 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69839 | step 29.82 mm after 28.63 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69840 | step 31.32 mm after 29.82 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69841 | step 33.11 mm after 31.32 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69843 | step 9.61 mm after 7.99 mm
+     NEW, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69850 | step 7.28 mm after 4.60 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69827 | step 17.86 mm after 17.73 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69828 | step 18.38 mm after 17.86 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69829 | step 19.25 mm after 18.38 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69830 | step 20.43 mm after 19.25 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69831 | step 21.87 mm after 20.43 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69832 | step 23.52 mm after 21.87 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.15 | tick 69843 | step 6.78 mm after 3.63 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69867 | step 27.95 mm after 27.83 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69868 | step 28.46 mm after 27.95 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69869 | step 29.38 mm after 28.46 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69870 | step 30.64 mm after 29.38 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69871 | step 32.22 mm after 30.64 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69876 | step 8.52 mm after 6.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69882 | step 6.77 mm after 3.64 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.16 | tick 69885 | step 6.24 mm after 2.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.17 | tick 69868 | step 17.23 mm after 16.96 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.17 | tick 69870 | step 16.12 mm after 15.86 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.17 | tick 69872 | step 16.69 mm after 16.04 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.17 | tick 69874 | step 18.67 mm after 15.96 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.17 | tick 69879 | step 8.52 mm after 6.54 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69833 | step 29.28 mm after 29.12 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69834 | step 29.85 mm after 29.28 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69835 | step 30.80 mm after 29.85 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69836 | step 32.11 mm after 30.80 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69837 | step 33.72 mm after 32.11 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69838 | step 35.63 mm after 33.72 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69846 | step 7.57 mm after 5.08 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.18 | tick 69852 | step 6.23 mm after 2.18 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69843 | step 15.28 mm after 15.11 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69846 | step 14.12 mm after 13.83 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69847 | step 14.78 mm after 14.12 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69848 | step 15.78 mm after 14.78 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69850 | step 18.23 mm after 14.51 mm
+     NEW, not of the 37 | pot at 69812 | stack.You.19 | tick 69858 | step 7.57 mm after 5.08 mm
+  NEW, all 200 pieces with a slide: pieces with such a step 57, such steps 322, the longest 97.68 mm (pot at 62095 stack.Donnie.18 tick 62126, the step before 24.97 mm)
+     OLD, not of the 37 | pot at 8548 | stack.Donnie.14 | tick 8601 | step 44.63 mm after 5.62 mm
+     OLD, not of the 37 | pot at 8548 | stack.You.14 | tick 8601 | step 44.46 mm after 5.62 mm
+     OLD, not of the 37 | pot at 8548 | stack.Vince.14 | tick 8601 | step 45.12 mm after 5.62 mm
+     OLD, not of the 37 | pot at 8548 | stack.Sal.14 | tick 8601 | step 42.84 mm after 5.62 mm
+     OLD, not of the 37 | pot at 22653 | stack.Donnie.5 | tick 22703 | step 17.16 mm after 13.89 mm
+     OLD, not of the 37 | pot at 22653 | stack.Donnie.5 | tick 22705 | step 17.76 mm after 14.04 mm
+     OLD, not of the 37 | pot at 22653 | stack.Vince.5 | tick 22702 | step 16.77 mm after 14.48 mm
+     OLD, not of the 37 | pot at 22653 | stack.Vince.5 | tick 22705 | step 6.03 mm after 4.85 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33677 | step 25.82 mm after 25.76 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33678 | step 26.43 mm after 25.82 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33679 | step 27.39 mm after 26.43 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33680 | step 28.70 mm after 27.39 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33681 | step 30.30 mm after 28.70 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33682 | step 32.14 mm after 30.30 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33685 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.2 | tick 33688 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33646 | step 23.24 mm after 23.01 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33647 | step 23.85 mm after 23.24 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33648 | step 24.82 mm after 23.85 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33649 | step 26.13 mm after 24.82 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33650 | step 27.68 mm after 26.13 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33651 | step 29.49 mm after 27.68 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33652 | step 31.49 mm after 29.49 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.3 | tick 33667 | step 6.12 mm after 1.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33693 | step 23.96 mm after 23.66 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33694 | step 24.65 mm after 23.96 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33695 | step 25.69 mm after 24.65 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33696 | step 27.05 mm after 25.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33697 | step 28.68 mm after 27.05 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33699 | step 9.61 mm after 8.00 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33706 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.5 | tick 33709 | step 6.56 mm after 3.15 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33674 | step 25.37 mm after 25.01 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33675 | step 26.14 mm after 25.37 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33676 | step 27.26 mm after 26.14 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33677 | step 28.69 mm after 27.26 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33678 | step 30.38 mm after 28.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33682 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33691 | step 6.57 mm after 3.14 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.10 | tick 33694 | step 6.12 mm after 1.70 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33659 | step 29.09 mm after 28.67 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33660 | step 29.92 mm after 29.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33661 | step 31.11 mm after 29.92 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33662 | step 32.62 mm after 31.11 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33663 | step 34.42 mm after 32.62 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33664 | step 36.45 mm after 34.42 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.11 | tick 33679 | step 6.12 mm after 1.70 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33643 | step 30.74 mm after 30.58 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33644 | step 31.33 mm after 30.74 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33645 | step 32.30 mm after 31.33 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33646 | step 33.64 mm after 32.30 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33647 | step 35.30 mm after 33.64 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33648 | step 37.22 mm after 35.30 mm
+     OLD, not of the 37 | pot at 33632 | stack.Donnie.12 | tick 33649 | step 39.39 mm after 37.22 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33655 | step 31.52 mm after 31.37 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33656 | step 32.11 mm after 31.52 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33657 | step 33.08 mm after 32.11 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33658 | step 34.44 mm after 33.08 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33659 | step 36.09 mm after 34.44 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33660 | step 38.04 mm after 36.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33661 | step 40.22 mm after 38.04 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33666 | step 8.53 mm after 6.54 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.7 | tick 33669 | step 7.56 mm after 5.08 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33640 | step 16.45 mm after 16.22 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33641 | step 17.07 mm after 16.45 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33642 | step 18.03 mm after 17.07 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33643 | step 19.26 mm after 18.03 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33644 | step 20.75 mm after 19.26 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33645 | step 22.42 mm after 20.75 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.8 | tick 33646 | step 24.24 mm after 22.42 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33697 | step 26.44 mm after 25.52 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33698 | step 27.47 mm after 26.44 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33699 | step 28.82 mm after 27.47 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33700 | step 30.44 mm after 28.82 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33703 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.11 | tick 33712 | step 6.56 mm after 3.15 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33687 | step 26.28 mm after 25.78 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33689 | step 28.17 mm after 26.01 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33690 | step 29.65 mm after 28.17 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33691 | step 31.40 mm after 29.65 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33699 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.You.14 | tick 33706 | step 6.12 mm after 1.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33680 | step 23.02 mm after 22.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33682 | step 24.59 mm after 22.85 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33683 | step 25.91 mm after 24.59 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33684 | step 27.51 mm after 25.91 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33685 | step 29.31 mm after 27.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33691 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33694 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.0 | tick 33696 | step 6.78 mm after 3.63 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33689 | step 23.70 mm after 23.56 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33690 | step 24.25 mm after 23.70 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33692 | step 26.17 mm after 23.93 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33693 | step 27.66 mm after 26.17 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33696 | step 9.61 mm after 8.00 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.3 | tick 33702 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33683 | step 20.15 mm after 20.02 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33684 | step 20.68 mm after 20.15 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33686 | step 22.55 mm after 20.30 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33687 | step 23.97 mm after 22.55 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.5 | tick 33699 | step 6.78 mm after 3.64 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33665 | step 21.79 mm after 21.39 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33666 | step 22.54 mm after 21.79 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33667 | step 23.65 mm after 22.54 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33668 | step 25.03 mm after 23.65 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33669 | step 26.68 mm after 25.03 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33670 | step 28.52 mm after 26.68 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33673 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33676 | step 8.19 mm after 6.06 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.10 | tick 33685 | step 6.12 mm after 1.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33661 | step 18.31 mm after 18.23 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33662 | step 18.77 mm after 18.31 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33664 | step 20.53 mm after 18.47 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33665 | step 21.89 mm after 20.53 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33666 | step 23.49 mm after 21.89 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33667 | step 25.28 mm after 23.49 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33673 | step 8.19 mm after 6.06 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.8 | tick 33676 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33699 | step 25.08 mm after 24.89 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33700 | step 25.68 mm after 25.08 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33701 | step 26.64 mm after 25.68 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33703 | step 29.26 mm after 25.90 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33711 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.Sal.11 | tick 33717 | step 6.24 mm after 2.17 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33668 | step 30.26 mm after 29.88 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33669 | step 31.03 mm after 30.26 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33670 | step 32.19 mm after 31.03 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33671 | step 33.68 mm after 32.19 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.15 | tick 33672 | step 35.45 mm after 33.68 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33649 | step 17.51 mm after 17.35 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33650 | step 18.03 mm after 17.51 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33651 | step 18.92 mm after 18.03 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33652 | step 20.12 mm after 18.92 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33653 | step 21.56 mm after 20.12 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33654 | step 23.22 mm after 21.56 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33655 | step 25.04 mm after 23.22 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.16 | tick 33663 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33671 | step 27.99 mm after 27.57 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33672 | step 28.82 mm after 27.99 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33673 | step 30.00 mm after 28.82 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33674 | step 31.50 mm after 30.00 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33675 | step 33.28 mm after 31.50 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33676 | step 35.29 mm after 33.28 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33678 | step 9.62 mm after 7.98 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33681 | step 8.52 mm after 6.54 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.17 | tick 33690 | step 6.24 mm after 2.18 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33652 | step 18.16 mm after 18.02 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33653 | step 18.69 mm after 18.16 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33654 | step 19.57 mm after 18.69 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33655 | step 20.77 mm after 19.57 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33656 | step 22.21 mm after 20.77 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33657 | step 23.89 mm after 22.21 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33658 | step 25.73 mm after 23.89 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33663 | step 8.53 mm after 6.54 mm
+     OLD, not of the 37 | pot at 33632 | stack.Vince.18 | tick 33672 | step 6.24 mm after 2.18 mm
+     OLD, not of the 37 | pot at 48545 | stack.Donnie.0 | tick 48594 | step 5.78 mm after 4.75 mm
+     OLD, not of the 37 | pot at 48545 | stack.You.10 | tick 48585 | step 7.97 mm after 7.48 mm
+     OLD, not of the 37 | pot at 52447 | stack.Sal.9 | tick 52481 | step 16.26 mm after 12.30 mm
+     OLD, not of the 37 | pot at 52447 | stack.Sal.13 | tick 52481 | step 28.17 mm after 27.55 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69830 | step 25.82 mm after 25.68 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69831 | step 26.37 mm after 25.82 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69832 | step 27.28 mm after 26.37 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69833 | step 28.56 mm after 27.28 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69834 | step 30.12 mm after 28.56 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69835 | step 31.93 mm after 30.12 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.4 | tick 69847 | step 6.56 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69821 | step 28.39 mm after 28.24 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69822 | step 28.96 mm after 28.39 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69823 | step 29.90 mm after 28.96 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69824 | step 31.20 mm after 29.90 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69825 | step 32.80 mm after 31.20 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.9 | tick 69826 | step 34.67 mm after 32.80 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69861 | step 25.02 mm after 24.83 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69863 | step 26.41 mm after 24.89 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69864 | step 27.66 mm after 26.41 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.13 | tick 69877 | step 6.56 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.0 | tick 69887 | step 19.08 mm after 18.64 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.0 | tick 69888 | step 19.89 mm after 19.08 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.0 | tick 69895 | step 8.19 mm after 6.06 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.0 | tick 69904 | step 6.12 mm after 1.70 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69824 | step 30.19 mm after 29.97 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69825 | step 30.81 mm after 30.19 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69826 | step 31.82 mm after 30.81 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69827 | step 33.19 mm after 31.82 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69828 | step 34.85 mm after 33.19 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.1 | tick 69829 | step 36.80 mm after 34.85 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.3 | tick 69896 | step 23.87 mm after 23.55 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.3 | tick 69897 | step 24.57 mm after 23.87 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.3 | tick 69901 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.3 | tick 69910 | step 6.56 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69849 | step 20.67 mm after 20.33 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69851 | step 22.25 mm after 20.41 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69852 | step 23.55 mm after 22.25 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69853 | step 25.10 mm after 23.55 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69859 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.4 | tick 69868 | step 6.12 mm after 1.69 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.10 | tick 69892 | step 21.00 mm after 20.80 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.10 | tick 69894 | step 21.74 mm after 21.04 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.10 | tick 69904 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.10 | tick 69906 | step 6.78 mm after 3.63 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69880 | step 26.79 mm after 26.40 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69881 | step 27.57 mm after 26.79 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69883 | step 29.94 mm after 27.00 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69886 | step 9.24 mm after 7.50 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69889 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.12 | tick 69898 | step 6.12 mm after 1.70 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69895 | step 24.35 mm after 24.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69899 | step 21.32 mm after 21.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69900 | step 21.84 mm after 21.32 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69901 | step 22.72 mm after 21.84 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69904 | step 9.24 mm after 7.50 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69906 | step 8.53 mm after 6.53 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.4 | tick 69912 | step 6.77 mm after 3.64 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69878 | step 22.20 mm after 21.21 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69879 | step 23.23 mm after 22.20 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69880 | step 24.55 mm after 23.23 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69882 | step 9.61 mm after 8.00 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69886 | step 8.18 mm after 6.06 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.6 | tick 69889 | step 7.27 mm after 4.61 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69858 | step 15.00 mm after 14.86 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69860 | step 16.22 mm after 14.85 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69861 | step 17.35 mm after 16.22 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69862 | step 18.73 mm after 17.35 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69868 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69870 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.7 | tick 69874 | step 6.57 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69842 | step 30.32 mm after 30.21 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69843 | step 30.84 mm after 30.32 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69844 | step 31.75 mm after 30.84 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69845 | step 33.04 mm after 31.75 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69847 | step 36.25 mm after 32.29 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69852 | step 8.53 mm after 6.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69856 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.9 | tick 69862 | step 6.12 mm after 1.70 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69855 | step 30.99 mm after 30.63 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69857 | step 32.74 mm after 30.84 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69858 | step 34.19 mm after 32.74 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69859 | step 35.94 mm after 34.19 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69862 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 69812 | stack.Vince.11 | tick 69864 | step 8.53 mm after 6.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69865 | step 29.89 mm after 29.24 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69866 | step 30.84 mm after 29.89 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69867 | step 32.13 mm after 30.84 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69868 | step 33.73 mm after 32.13 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69876 | step 7.56 mm after 5.08 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.5 | tick 69882 | step 6.24 mm after 2.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69875 | step 24.81 mm after 23.84 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69876 | step 25.83 mm after 24.81 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69877 | step 27.20 mm after 25.83 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69879 | step 9.61 mm after 8.00 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.9 | tick 69889 | step 6.56 mm after 3.14 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69839 | step 20.46 mm after 20.39 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69840 | step 20.92 mm after 20.46 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69841 | step 21.75 mm after 20.92 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69842 | step 22.91 mm after 21.75 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69843 | step 24.34 mm after 22.91 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69844 | step 26.01 mm after 24.34 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69846 | step 9.61 mm after 7.99 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69852 | step 7.56 mm after 5.10 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.10 | tick 69856 | step 6.57 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69852 | step 24.58 mm after 24.33 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69853 | step 25.22 mm after 24.58 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69854 | step 26.22 mm after 25.22 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69855 | step 27.54 mm after 26.22 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69856 | step 29.15 mm after 27.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69859 | step 9.24 mm after 7.51 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69868 | step 6.57 mm after 3.15 mm
+     OLD, not of the 37 | pot at 69812 | stack.Sal.13 | tick 69870 | step 6.24 mm after 2.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69883 | step 23.74 mm after 23.58 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69884 | step 24.30 mm after 23.74 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69885 | step 25.21 mm after 24.30 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69886 | step 26.48 mm after 25.21 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69892 | step 8.19 mm after 6.05 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.18 | tick 69894 | step 7.56 mm after 5.08 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69889 | step 26.09 mm after 26.04 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69890 | step 26.65 mm after 26.09 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69891 | step 27.51 mm after 26.65 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69892 | step 28.76 mm after 27.51 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69897 | step 8.52 mm after 6.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.19 | tick 69900 | step 7.56 mm after 5.09 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69837 | step 27.79 mm after 27.35 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69838 | step 28.63 mm after 27.79 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69839 | step 29.82 mm after 28.63 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69840 | step 31.32 mm after 29.82 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69841 | step 33.11 mm after 31.32 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69843 | step 9.61 mm after 7.99 mm
+     OLD, not of the 37 | pot at 69812 | stack.Donnie.20 | tick 69850 | step 7.28 mm after 4.60 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69827 | step 17.86 mm after 17.73 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69828 | step 18.38 mm after 17.86 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69829 | step 19.25 mm after 18.38 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69830 | step 20.43 mm after 19.25 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69831 | step 21.87 mm after 20.43 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69832 | step 23.52 mm after 21.87 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.15 | tick 69843 | step 6.78 mm after 3.63 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69867 | step 27.95 mm after 27.83 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69868 | step 28.46 mm after 27.95 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69869 | step 29.38 mm after 28.46 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69870 | step 30.64 mm after 29.38 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69871 | step 32.22 mm after 30.64 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69876 | step 8.52 mm after 6.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69882 | step 6.77 mm after 3.64 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.16 | tick 69885 | step 6.24 mm after 2.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.17 | tick 69868 | step 17.23 mm after 16.96 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.17 | tick 69870 | step 16.12 mm after 15.86 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.17 | tick 69872 | step 16.69 mm after 16.04 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.17 | tick 69874 | step 18.67 mm after 15.96 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.17 | tick 69879 | step 8.52 mm after 6.54 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69833 | step 29.28 mm after 29.12 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69834 | step 29.85 mm after 29.28 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69835 | step 30.80 mm after 29.85 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69836 | step 32.11 mm after 30.80 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69837 | step 33.72 mm after 32.11 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69838 | step 35.63 mm after 33.72 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69846 | step 7.57 mm after 5.08 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.18 | tick 69852 | step 6.23 mm after 2.18 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69843 | step 15.28 mm after 15.11 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69846 | step 14.12 mm after 13.83 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69847 | step 14.78 mm after 14.12 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69848 | step 15.78 mm after 14.78 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69850 | step 18.23 mm after 14.51 mm
+     OLD, not of the 37 | pot at 69812 | stack.You.19 | tick 69858 | step 7.57 mm after 5.08 mm
+  OLD, all 200 pieces with a slide: pieces with such a step 56, such steps 321, the longest 45.12 mm (pot at 8548 stack.Vince.14 tick 8601, the step before 5.62 mm)

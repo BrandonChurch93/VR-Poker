@@ -1,0 +1,91 @@
+# B7553 (5): by file, zero starts. The ticks files of the probe's second print, seed 2:
+# NEW = scratch 2496666c (cea4e0a2 + order C), OLD = cea4e0a2 (B7474's rows).
+# A slide by the lines (handsteps.ts goAt, power 2): n ticks into a slide of T ticks the piece is at the share
+#   e = 1 - (1 - n/T)^2 of the way from its place on the tick it leaves to its end.  So from a row:
+#   T = n / (1 - sqrt(1 - e)), e read flat (x, z) against the piece's LAST drawn place; and the end height the
+#   slide is drawn toward on that tick: toY = fromY + (y - fromY) / e.
+# (i)  stack.Donnie.18 of Donnie's 62,095: T and toY tick by tick in both files; the pieces of the pot by end tick.
+# (ii) stack.Vince.14 of Donnie's 48,545: the same; the pieces of the pot by end tick and last place.
+# (iii) the 37 pieces whose end is later in NEW: on how many does the slide hold a step longer (by more than
+#   0.05 mm) than the step before it; the longest such step. The slide: from the first step off where it lay
+#   (Sal's three pots: from the step after the let go L of B7539) to the end tick. The same for OLD, and for
+#   all 200 pieces in each file.
+import math, sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,nth=int(c[2]),path=c[6])
+    for p in pots:
+        p['info']={}
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lay=r[ts[0]]['d']
+            Ld=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            off=next((t for t in ts if math.dist(r[t]['d'],lay)>0.05),None)
+            wrest=next((t for t in ts if r[t]['path']=='rest'),None)
+            p['info'][a]=dict(Ld=Ld,off=off,fin=fin,lay=lay,ts=ts,nth=r[ts[0]]['nth'],wrest=wrest)
+    return pots
+N=load(sys.argv[1]); O=load(sys.argv[2])
+pot=lambda P,f: next(p for p in P if p['first']==f)
+flat=lambda a,b: math.hypot(a[0]-b[0],a[2]-b[2])
+def fit(P,f,a):
+    p=pot(P,f); r=p['rows'][a]; I=p['info'][a]; L=I['off']-1; at=r[L]['d']; fin=I['fin']; out=[]
+    for t in range(L+1,I['Ld']+1):
+        e=flat(r[t]['d'],at)/flat(fin,at); n=t-L
+        T=n/(1-math.sqrt(max(0.0,1-e))) if e<1 else float('nan')
+        toY=at[1]+(r[t]['d'][1]-at[1])/e if e>0 else float('nan')
+        out.append((t,n,math.dist(r[t]['d'],r[t-1]['d']),e,T,toY))
+    return L,out
+def show(f,a):
+    for nm,P in (('OLD',O),('NEW',N)):
+        L,o=fit(P,f,a); I=pot(P,f)['info'][a]
+        print('  %s: leaves on %d (first off %d), at its end flat on %d, last drawn place (%.2f, %.2f, %.2f); world\'s way at rest from tick %s'%(nm,L,I['off'],I['Ld'],I['fin'][0],I['fin'][1],I['fin'][2],I['wrest']))
+        for t,n,s,e,T,toY in o: print('     tick %d | n %2d | step %6.2f mm | share of the flat way %.4f | T by the row %6.2f | end height it is drawn toward %7.2f mm'%(t,n,s,e,T,toY))
+def pieces(f,a):
+    p=pot(N,f); q=pot(O,f); I=p['info']; J=q['info']
+    print('  the pieces of the pot: id | nth | first off NEW | end tick OLD | end tick NEW | last drawn place NEW mm | flat from %s\'s end mm | its last height less this one\'s mm'%a)
+    for g in sorted(I,key=lambda x:I[x]['nth']):
+        print('     %-16s | %2d | %s | %d | %d | (%.2f, %.2f, %.2f) | %7.2f | %+.2f'%(g,I[g]['nth'],I[g]['off'],J[g]['Ld'],I[g]['Ld'],I[g]['fin'][0],I[g]['fin'][1],I[g]['fin'][2],flat(I[g]['fin'],I[a]['fin']),I[g]['fin'][1]-I[a]['fin'][1]))
+print('NEW',sys.argv[1]); print('OLD',sys.argv[2]); print()
+print('(i) stack.Donnie.18 of Donnie\'s pot at 62095'); show(62095,'stack.Donnie.18'); pieces(62095,'stack.Donnie.18'); print()
+print('(ii) stack.Vince.14 of Donnie\'s pot at 48545'); show(48545,'stack.Vince.14'); pieces(48545,'stack.Vince.14'); print()
+print('(ii b) stack.Vince.9 of Donnie\'s pot at 48545 (the piece of the forecast there)'); show(48545,'stack.Vince.9'); print()
+print('(iii) STEPS LONGER THAN THE STEP BEFORE, INSIDE A SLIDE (by more than 0.05 mm)')
+LL={28736:60,43848:52,57687:61}
+def ups(p,a):
+    r=p['rows'][a]; I=p['info'][a]
+    if I['off'] is None: return None
+    s0=(p['first']+LL[p['first']]+1) if p['first'] in LL and (p['first']+LL[p['first']]) in r and I['Ld']>p['first']+LL[p['first']] else I['off']
+    st=[(t,math.dist(r[t]['d'],r[t-1]['d'])) for t in range(s0,I['Ld']+1) if t-1 in r]
+    return [(t,s,st[i-1][1]) for i,(t,s) in enumerate(st) if i>0 and s>st[i-1][1]+0.05]
+late=[(pn['first'],a) for pn,po in zip(N,O) for a in pn['info'] if pn['info'][a]['Ld']>po['info'][a]['Ld']]
+print('pieces whose end is later in NEW:',len(late))
+for nm,P in (('NEW',N),('OLD',O)):
+    k=0; big=(0,None); n=0
+    for f,a in late:
+        u=ups(pot(P,f),a)
+        if u:
+            k+=1; n+=len(u)
+            for t,s,b in u:
+                if s>big[0]: big=(s,'pot at %d %s tick %d, the step before %.2f mm'%(f,a,t,b))
+                print('     %s | pot at %d | %s | tick %d | step %.2f mm after %.2f mm'%(nm,f,a,t,s,b))
+    print('  %s, the 37: pieces with such a step %d, such steps %d, the longest %.2f mm (%s)'%(nm,k,n,big[0],big[1]))
+for nm,P in (('NEW',N),('OLD',O)):
+    k=0; big=(0,None); n=0; m=0
+    for p in P:
+        for a in p['info']:
+            u=ups(p,a)
+            if u is None: continue
+            m+=1
+            if u:
+                k+=1; n+=len(u)
+                for t,s,b in u:
+                    if s>big[0]: big=(s,'pot at %d %s tick %d, the step before %.2f mm'%(p['first'],a,t,b))
+                    if (p['first'],a) not in late: print('     %s, not of the 37 | pot at %d | %s | tick %d | step %.2f mm after %.2f mm'%(nm,p['first'],a,t,s,b))
+    print('  %s, all %d pieces with a slide: pieces with such a step %d, such steps %d, the longest %.2f mm (%s)'%(nm,m,k,n,big[0],big[1]))
