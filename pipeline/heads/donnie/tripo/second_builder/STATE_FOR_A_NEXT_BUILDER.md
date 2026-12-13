@@ -5673,3 +5673,7 @@ again (3.6954 | 1.9404). Gain 1, 1, 1: 3.04 (2.9 to 3.2) |
 2.2). Measured, known before: G's PATCH near 3.05; red times
 0.8 and 0.67 PATCH over CHEEK 1.6355 and 1.4520. The other
 rows carry no forecast. Seconds: low 3, high 15, bound 60.
+
+## B7508 (4) and (5): the roads' paper pushed; the line of 4, 11:53 PM MT Dec 12 (B7508; item 303)
+
+Item 303 holds it. Paper B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9 (tool and forecast first at 0a443e15f; record b7508_roads.reads.json). Ten roads, none chosen. Line of 4: K's, X's and Y's pairs in my mail are all TIMES over P3's own. Two forecasts FELL (seconds 2.7 under 3; the PATCH's red times 0.5: 1.6755 under 1.7). No start and no read of a copy stands granted.

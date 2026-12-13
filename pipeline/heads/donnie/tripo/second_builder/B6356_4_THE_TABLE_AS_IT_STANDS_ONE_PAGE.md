@@ -9208,6 +9208,60 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   F3 would show; a mend. Nothing is asked to be mended. Nothing
   MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+303. Added 11:53 PM MT Dec 12: B7508 4 and 5: the kinds of K's, X's and Y's pairs; the roads' paper.
+  Ten roads by paper, none chosen; which light or part carries the red. Nothing MET.
+  MY MISSES FIRST. (1) Seconds 2.7, under my low of 3: FELL,
+  under the low; the third short read tonight to do so. (2)
+  Forecast "the PATCH's red alone times 0.5 gives 2.0 (1.7 to
+  2.2)": the model gives 1.6755: FELL. (3) The model's clipped
+  counts are not to lean on: A made again by the model counts
+  374 clipped where 466 are measured. (4) My mail on B7501 gave
+  K's, X's and Y's pairs without their kind. (5) "By paper
+  alone": I ran one tool over my eleven KEPT stills; no start,
+  no draw, no copy opened. (6) The paper's first write called
+  every standing light the whole table's; man-top and man-fill
+  are Donnie's own. Mended before the push.
+  GUARD: B7508 is headed "to Donnie's head's builder"; my paper
+  says the SECOND builder. Nothing else differs.
+  THE LINE OF B7508 4: for K, X and Y BOTH numbers of each pair
+  in my mail are TIMES over P3's own (PATCH, then CHEEK). As
+  drawn: K 6.3342 and 3.1773; X 3.7150 and 1.9452; Y 3.6889 and
+  1.9360.
+  THE PAPER (B7508 5): B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9;
+  tool and forecast first at 0a443e15f; record
+  b7508_roads.reads.json. Ten roads, NONE chosen. PATCH | CHEEK
+  | PATCH over CHEEK; P3's own 1.7922 | 1.8205 | 0.98; as it
+  stands 3.6954 | 1.9404 | 1.9045.
+  WHICH LIGHT OR PART, by the kept prints: none carries more red
+  to the patch than to the cheek before the tone step (2.5721 |
+  2.5616). The patch is dark (0.24 of the cheek's level):
+  man-top gives 0.567 of the cheek's level, 0.021 of the
+  patch's. The tone step lays the red on the low level: times
+  1.437 = gain 1.215 x curve 1.183 (MODEL). The lamp-bounce's
+  warm colour carries a part at both: made grey (G, MEASURED)
+  3.0635 | 1.8913 | 1.6198.
+  THE ROADS in one line each. MEASURED: bounce grey 1.6198;
+  grade's red times 0.8 and 0.67: 1.6355, 1.4520 (CLOSED by
+  B7431 1). MODEL: no curve 1.3374; curve on luma 1.3153; gain
+  1, 1, 1: 1.9044 (does not move); exposure 2.0: 1.8233;
+  lamp-bounce times 2.0: 1.6389; fill times 4.0: 1.7352; the
+  PATCH's level alone times 4.137 (a light on its place): 1.9142
+  | 1.9404 | 0.9865, the only road whose model reaches P3's 0.98
+  with both near P3's own; the PATCH's red alone times 0.6 (a
+  place step, or my head's picture): 2.0964 | 1.9404 | 1.0804, a
+  patch still dark. The head's shape: NOT READ as a road.
+  WHOSE FILE: the tone step and the look's file are the page's;
+  the lights' numbers and a place step the light's; the grade's
+  row the light's; the head's picture mine (that road stands
+  closed NOT MET, B7349 5).
+  COST: 0 starts for what is MEASURED; for each MODEL road 1
+  start of 1 run, low 100, high 130 s, bound 162; a head's
+  picture also a make (not granted, seconds NOT READ).
+  AGAINST THE FORECAST: seconds FELL; the PATCH's red times 0.5
+  FELL; the other eleven numbers HELD.
+  WHAT IT CANNOT GIVE: two roads together; a light's colour in a
+  level road; another seat, man or tier; a choice. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
