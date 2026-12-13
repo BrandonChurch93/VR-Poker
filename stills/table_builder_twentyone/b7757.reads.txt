@@ -58,3 +58,29 @@ ROUND 3, named at 11:35:11 AM MT, before any of it is made
      hold "pot", "land" or "heap" (KEY left out); in those files
      the line numbers alone that hold "cross" or "through".
  Nothing else is read in this round.
+
+ROUND 3 as made, written at 11:35:51 AM MT
+ 3a made: b6883.way.paper.txt l.1 to 129; names b7428.* (4) and
+  b7441.* (8); lines of "rise" or "6.000" in the two papers (b7428
+  l.36, 48, 77, 80, 136; b7441 l.47, 52, 108), 5 lines each.
+ 3b made: 07307998 to 13599457: 28 in, 3 out, things.ts alone.
+  fb4b3b9c is NOT a mend of the fan: its title is "Table: SCRATCH,
+  form A of a row that goes red without lookBefore", 210 lines in
+  tests/table.thenhold.test.ts. A cause I held possible (that it
+  was the fan's trial) is OUT.
+ 3c made: 6 names; tests/table.potfree.test.ts and
+  tests/scene.sal.money-top-landing.test.ts hold neither word;
+  tests/table.landing.test.ts holds one at 13 lines.
+
+ROUND 4, named at 11:35:51 AM MT, before any of it is made
+ 4a. my own paper b7441.paper.txt, whole, and my own print
+     b7441.5.change.diff.txt: its file names and the count of its
+     lines that begin with + and with - (the lines themselves only
+     if the count is under 40).
+ 4b. git, no fetch, numbers alone:
+     git diff --numstat 0743e0b4 07307998 -- src/scenes/table/cards.ts
+     src/scenes/table/draw.ts
+ 4c. on 07307998, tests/table.landing.test.ts l.300 to 345 and
+     l.400 to 420 (the rows that hold the word, to say what a pot
+     with no pair crossing would turn).
+ Nothing else is read in this round.
