@@ -8264,3 +8264,13 @@ Nothing named, offered or laid. No bar MET.
 SLIP SAID: tsconfig.json read by a grep before it was named (on the page).
 NEXT, named now: the sixteenth scratch tree off 944c0163 with those lines and that file alone, pushed to a branch of my own; then ONE typecheck (bound 120 s), potfree alone (60 s), the new file alone (60 s), 1 process at a time, each named with its script's hash in the next entry before it runs.
 Nothing named, offered or laid. No bar MET.
+
+## 45.226 (11:54:57 AM MT, Dec 13) the lines TYPED on the sixteenth scratch tree, 1cf878053843543e3d3cf2034477f03e08552551; the typecheck and the two starts named before they run
+TYPED: scratch/pairs1155 = 1cf878053843543e3d3cf2034477f03e08552551, off 944c0163dcbc9c8f228ad8a20e1ec834005c8366; by git's numstat money.ts 21 in, 7 out, tests/table.potpairs.test.ts 79 in (new); money.ts the same byte for byte as the copy the diff of 45.225 was made from (cmp); nothing else. On GitHub as agent/blender-table-trial-pairs1155 (read back). Approved 0 lines, 15 OK; new WeakMap 4; status 0 lines. SIXTEEN scratch trees now; none named, offered or laid. 13599457, bad9bef0, 7892833d, 944c0163 not moved.
+SLIP SAID: 45.225's page says layHis is potfree's "l.57 to l.65"; the new file holds l.58 to l.65 (the comment line 57 is not in it).
+THE FORECAST is K1 to K10 and P1 to P6 of 45.225 (7cf7486d0b7961d18b1b7d038968845bcd870911), not re-worded.
+1. ONE TYPECHECK: /dev/shm/b7763/tc.sh, sha256 35ae3b8946362da1bcb68937f2bf0b26c717d192d951c51aa2dfb6f600e38f6a (kit/notes/b7763/tc.sh.txt): timeout 120 env NO_COLOR=1 npx tsc --noEmit. If it is not exit 0 I make no start and mail.
+2. POTFREE ALONE: /dev/shm/b7763/run.sh, sha256 d5654647b25d0f703c3c3fa90b09cc63418d7dd0e972e4da2188e7a8456d69ff (kit/notes/b7763/run.sh.txt): timeout 60 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.potfree.test.ts; the file as it stands, the same as on 07307998 (the script checks or does not start).
+3. THE NEW FILE ALONE: /dev/shm/b7763/run2.sh, sha256 11a66b444fd8b95292b5706f13fd886b4bd33b6bbe088723c9f9356222f7bf02 (kit/notes/b7763/run2.sh.txt): the same command with tests/table.potpairs.test.ts, the file as committed.
+No probe, no throwaway, no name set. PROCESSES: 1 at a time, each ended before the next (one tsc; one vitest, one worker); alive now 0. FLOORS now: / 1,874 MB (1,640), memory 7,356 MB (5,000); each script reads them again or does not start. Bounds 120 s, 60 s, 60 s; if a bound ends one I stop and mail; no retry.
+Nothing named, offered or laid. No bar MET.
