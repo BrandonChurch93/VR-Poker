@@ -1,0 +1,30 @@
+B7267: A FORECAST LINE FELL (p3, in one step of its four)
+The table's second builder, 5:49 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me: python3 b7267.3.differ.py.txt (in
+/home/user/prints) -> b7267.3.differ.out.txt. NOT CAST by the
+first table. Headset: UNKNOWN.
+
+p3 said: on steps 12143 to 12146 (S+5 to S+8) (a9)'s picture
+differs from the top's and from (a8)'s on each of the 4, every
+differing pixel in x 1496..2105, y 619..797.
+MEASURED: on step 12146 (S+8) (a9)'s picture IS the top's: 0
+pixels differ. On 12143, 12144, 12145 it differs from the top
+by 9,490, 7,838 and 2,760 pixels and from (a8) by 6,935, 6,573
+and 6,457; on 12146 from (a8) by 6,073. The bounds held: every
+pixel that differs between any two of the three trees on the
+14 steps lies in x 1496..2105, y 619..797.
+WHY I WAS WRONG: I took "the card's line differs from the
+top's" for "the card's pose differs". The line holds the turn
+FROM THE STEP BEFORE; on S+8 the pose is already the top's and
+only the turn into it differs (card.15: 7.255 on (a9), 9.823
+on the top). So on this way (a9) is drawn off the top's pose
+on S+0 to S+7, eight steps, and is the top's from S+8 on.
+
+The other lines held: t1, t2 (type check EXIT 0, nothing
+printed, 6 s, least 5,883 MB); d1 (takes EXIT 0, 1 passed, 7
+s, 14 files); d2 (page EXIT 0, 186 s, least 5,603 MB, / less by
+90 MB, 14 pictures of 2,720 x 1,530 px); p1 (12138 to 12142: 0
+pixels from (a8) on each); p2 (12147 to 12151: 0 pixels from
+the top on each).
+
+No start follows this. What follows is by file: the sheet.

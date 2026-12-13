@@ -1,0 +1,33 @@
+/home/user/prints/b7267.3.differ.py.txt:23: DeprecationWarning: Image.Image.getdata is deprecated and will be removed in Pillow 14 (2027-10-15). Use get_flattened_data instead.
+  n = sum(d.point(lambda v: 1 if v > 0 else 0).getdata())
+14 pictures a tree, each 2720 x 1530 px: read
+step 12138 (S+0): (a9) from (a8) 0 px None; (a9) from the top 6890 px (1980, 619, 2106, 798); (a8) from the top 6890 px
+step 12139 (S+1): (a9) from (a8) 0 px None; (a9) from the top 11310 px (1919, 625, 2078, 794); (a8) from the top 11310 px
+step 12140 (S+2): (a9) from (a8) 0 px None; (a9) from the top 9742 px (1911, 634, 2043, 787); (a8) from the top 9742 px
+step 12141 (S+3): (a9) from (a8) 0 px None; (a9) from the top 11912 px (1815, 636, 1979, 766); (a8) from the top 11912 px
+step 12142 (S+4): (a9) from (a8) 0 px None; (a9) from the top 9928 px (1764, 640, 1913, 753); (a8) from the top 9928 px
+step 12143 (S+5): (a9) from (a8) 6935 px (1719, 661, 1864, 734); (a9) from the top 9490 px (1720, 647, 1862, 742); (a8) from the top 9430 px
+step 12144 (S+6): (a9) from (a8) 6573 px (1679, 658, 1820, 727); (a9) from the top 7838 px (1679, 654, 1818, 727); (a8) from the top 7766 px
+step 12145 (S+7): (a9) from (a8) 6457 px (1643, 654, 1782, 719); (a9) from the top 2760 px (1655, 682, 1766, 719); (a8) from the top 6545 px
+step 12146 (S+8): (a9) from (a8) 6073 px (1611, 651, 1746, 718); (a9) from the top 0 px None; (a8) from the top 6073 px
+step 12147 (S+9): (a9) from (a8) 5718 px (1582, 647, 1714, 712); (a9) from the top 0 px None; (a8) from the top 5718 px
+step 12148 (S+10): (a9) from (a8) 5213 px (1556, 645, 1687, 707); (a9) from the top 0 px None; (a8) from the top 5213 px
+step 12149 (S+11): (a9) from (a8) 4952 px (1532, 644, 1662, 704); (a9) from the top 0 px None; (a8) from the top 4952 px
+step 12150 (S+12): (a9) from (a8) 4524 px (1512, 644, 1640, 701); (a9) from the top 0 px None; (a8) from the top 4524 px
+step 12151 (S+13): (a9) from (a8) 4151 px (1496, 644, 1619, 699); (a9) from the top 0 px None; (a8) from the top 4151 px
+bounds of every pixel that differs between any two of the three trees on the 14 steps: (1496, 619, 2106, 798)
+pixels that change from the step before, whole frame:
+  into step 12139 (S+1): top 132251; a8 134079; a9 134079
+  into step 12140 (S+2): top 760598; a8 760982; a9 760982
+  into step 12141 (S+3): top 67807; a8 67393; a9 67393
+  into step 12142 (S+4): top 70919; a8 68692; a9 68692
+  into step 12143 (S+5): top 74884; a8 72251; a9 72201
+  into step 12144 (S+6): top 878002; a8 876487; a9 876381
+  into step 12145 (S+7): top 64852; a8 64224; a9 64177
+  into step 12146 (S+8): top 63573; a8 63482; a9 63540
+  into step 12147 (S+9): top 97051; a8 96708; a9 97051
+  into step 12148 (S+10): top 990609; a8 990050; a9 990609
+  into step 12149 (S+11): top 142958; a8 142416; a9 142958
+  into step 12150 (S+12): top 235605; a8 235638; a9 235605
+  into step 12151 (S+13): top 175530; a8 175723; a9 175530
+MEASURED by the second table's builder from the pictures' pixels. NOT CAST by the first table. Headset: UNKNOWN.

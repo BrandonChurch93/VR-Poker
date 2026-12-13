@@ -1,0 +1,49 @@
+# B7267 (5): (a9)'s 14 pictures beside (a8)'s and the top's on the same
+# step, whole frames (2720 x 1530), pixel by pixel. No start.
+#   python3 b7267.3.differ.py.txt
+# Also, for each tree, how many pixels change from one step to the next
+# (whole frame), for the steps around the fold's end.
+# A bound is (left, top, right, bottom) px, right and bottom one past.
+from PIL import Image, ImageChops
+D31 = "/home/user/stills/b7031"; D04 = "/home/user/stills/b7204"
+D67 = "/home/user/stills/b7267"
+def pic(tree, t):
+    if tree == "top":
+        p = f"{D31 if t <= 12144 else D04}/strip.t{t}.w12138.0743e0b4.rough.png"
+    elif tree == "a8":
+        p = f"{D04}/strip.t{t}.w12138.72216020.rough.png"
+    else:
+        p = f"{D67}/strip.t{t}.w12138.584b454a.rough.png"
+    im = Image.open(p).convert("RGB")
+    assert im.size == (2720, 1530), (p, im.size)
+    return im
+def diff(a, b):
+    d = ImageChops.difference(a, b).convert("L")
+    bb = d.getbbox()
+    n = sum(d.point(lambda v: 1 if v > 0 else 0).getdata())
+    return n, bb
+P = {(tr, t): pic(tr, t) for tr in ("top", "a8", "a9")
+     for t in range(12138, 12152)}
+print("14 pictures a tree, each 2720 x 1530 px: read")
+U = None
+for t in range(12138, 12152):
+    n8, b8 = diff(P[("a9", t)], P[("a8", t)])
+    nt, bt = diff(P[("a9", t)], P[("top", t)])
+    n0, b0 = diff(P[("a8", t)], P[("top", t)])
+    print(f"step {t} (S+{t - 12138}): (a9) from (a8) {n8} px {b8}; "
+          f"(a9) from the top {nt} px {bt}; (a8) from the top {n0} px")
+    for bb in (b8, bt, b0):
+        if bb:
+            U = bb if U is None else (min(U[0], bb[0]), min(U[1], bb[1]),
+                                      max(U[2], bb[2]), max(U[3], bb[3]))
+print("bounds of every pixel that differs between any two of the three "
+      f"trees on the 14 steps: {U}")
+print("pixels that change from the step before, whole frame:")
+for t in range(12139, 12152):
+    row = []
+    for tr in ("top", "a8", "a9"):
+        n, bb = diff(P[(tr, t - 1)], P[(tr, t)])
+        row.append(f"{tr} {n}")
+    print(f"  into step {t} (S+{t - 12138}): " + "; ".join(row))
+print("MEASURED by the second table's builder from the pictures' "
+      "pixels. NOT CAST by the first table. Headset: UNKNOWN.")
