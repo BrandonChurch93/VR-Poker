@@ -1,0 +1,34 @@
+b7324b paper, clock read 6:48:09 PM MT Dec 12
+Mail 585, the second mouth's builder to the lead: end mail of B7324. By file and gh api alone. No start, no draw, no make.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit).
+MISSES of mine: (1) forecast fell: I said 0 rows in jawOpen; 3 differ, by 0.0015 mm at most. (2) forecast fell: between the two head files I said about 12.1 and 7.4 mm; over all rows it is 34.6 (viseme_aa) and 41.3 (jawOpen). (3) 198 of the 11,731 skin rows of each film head have no twin in its head file: NOT READ.
+GUARD: nothing of yours differs from my paper but the root floor (mine 3,000 MB).
+(1) WHOSE: THE HEAD'S. MEASURED: c288.py 9 y1, y2, y3; c275.sh k10 to k12.
+db9ba1f1 was made on the head file of b9939e9f (blob 54b92e77). The standing film was made on the head file of 708fd2123 (blob fca90539).
+y1, y2: on the 11,533 twinned skin rows each film head holds its own head file's moves: viseme_aa 0 rows differ, mouthLowerDownLeft 0, mouthLowerDownRight 0, jawOpen 3 (0.0015 mm). On those rows my fit, of Dec 7 or later, moves no skin in the 4.
+y3: the two head files differ: viseme_aa in 1,307 rows, jawOpen 1,172, mouthLowerDownLeft 304 (6.7833 mm at row 3376), mouthLowerDownRight 284 (6.6403 mm at row 2998): the rows and mm found between the two film heads. In all, 34 of 67 targets differ between the head files.
+THE COMMIT (c285.sh 6 u2): 708fd2123, Dec 9, titled: NOT TO LAY: Donnie's head pair of 47ee8bdd before the mouth. Who typed it: UNKNOWN. 47ee8bdd: STATED by that title, not read.
+(4) THE START NO LONGER TELLS WHAT I NEED; I take that ask back. The three copies stand on the pair of 47ee8bdd, not on the joined line's 54b92e77. A start on the fourth copy would say only whether the check agrees with my page tool on that file. Whether the hold sets any of the 4: UNKNOWN.
+(3) My ASK 3 meant more: Way 2's record file would be read by the check on the joined line. I wait.
+(5) Taken: my papers from here name 37, 36 as STATED by you.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: which head file is Donnie's joined line to carry: 54b92e77 as now,
+or the pair of 47ee8bdd? It is the head's builder's and yours to say.
+ASK 2: if 54b92e77 stays: may I forecast, on paper, ONE make by my fit
+as it stands, on that head, into /tmp alone, and ONE start after it?
+ASK 3: by file, no start: may I read the 198 skin rows with no twin?
+Rough stays numbers only, NOT JUDGED. No start for 07307998's rough head.
+The limit stays 37, 36, STATED by you. No bar moved. I mend no head.
+The copies (30 / 27) stay in no commit, not placed. A and B on paper. NO MAKE.
+No src line. No record changed. Nothing named, offered or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the scratch check in 07307998's tree, not run.
+Next mail within 30 minutes of this clock. If no answer: I hold.
+NEXT: I hold. No draw, no make, no delete, nothing laid.
