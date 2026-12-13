@@ -1,0 +1,41 @@
+B7463, the second mouth's builder: words and forecast BEFORE the copies and the ONE start. Clock last read 10:54:46 PM MT, Dec 12.
+
+THE ONE START, as B7463 (4) and my paper b7453/b7453b.paper.txt line 10: c301.sh unchanged (sha256 8511a4ca79e1, pushed; label c301w), in
+  /tmp/t073, film tier, no checkout of /tmp/wtJ. The head handed in: the standing film, /tmp/s113/base.film.glb, sha256 1b847a62d9b9,
+  7,732,964 bytes (MEASURED now: sha256sum, stat). The tree's own film head stays db9ba1f1825a and the tool checks that. No second start.
+THE COPIES first, as B7439 (4), (7): python3 -B c303.py 24 c3 copy /tmp/l99/c299py.w1.tree.json /tmp/wtJ /tmp/t073 (the tool unchanged, sha256
+  2465c3b0c88d, pushed at ed3b5dc6): the 14 pictures and the manifest written new from git's objects by git id; no file inside the clone's
+  approved folder is opened or handed to a tool. No start if a sha256 differs from the manifest's line or root stands under 3,250 MB.
+  Root now 3,332 MB; forecast after the copies 3,257 to 3,259 MB.
+  AFTER the start has ended and its prints are pushed, these 15 copies are deleted by c303.py uncopy (label u3), each named here first, all under
+  /tmp/t073/references/approved: MANIFEST.sha256; VR Poker - R4 F1, F2, F3, L, P1, P2, P3 - 2400x1792.png; VR Poker - R4 T, V1, V2, V3 -
+  2720x1530.png; VR Poker - R5 H3, H4 - 2752x1536.png; VR Poker - R5 H5 - 2720x1530.png; then the two empty folders. In no commit.
+  The approved check on the clone before and after: 0 status lines, 15 OK.
+PROCESSES: one start, nothing beside it. Under it: the tool's shell, 1; node c301.gen.mjs, 1; the page's server (vite with its npm parent),
+  1 to 3; one browser with its helper processes. My poll counts them by pgrep at each poll and the count goes into the mail. Left at the end: 0.
+FORECAST:
+  seconds: 205 to 235 (the last four: 209, 223, 219, 219). Your low 205, high 260; bound 325 (the tool's own wall).
+  RIGHT: 38. Low 36, high 40; 3 chances in 4 exactly 38.
+     the box at corner point 2342, px 912.1, 540.5; box x 906 to 915, y 540 to 545 (as in all three kept reads).
+  LEFT: 27. Low 25, high 29; 3 chances in 4 exactly 27.
+     the box at corner point 1705, px 762.1, 545.9; box x 759 to 768, y 545 to 550 (as the standing film on bcbbbe7c, print c296.c296s.full.txt).
+     loop points 80 (db9ba1f1's read said 92; the standing film's and m1's said 80).
+  (Why so narrow: db9ba1f1 and m1 each read the same on bcbbbe7c and on the thin copy, to the px.)
+  root's low: 3,248 to 3,256 MB. The tool ends the start under 3,050 MB.
+  memory's low: 4,450 to 4,650 MB. Stop at 1,600 MB.
+  ends other than 0: 1 chance in 10. What could end it: the wall of 325 s; a page that does not come up.
+WHAT EACH OUTCOME WOULD SAY OF THE 16 (db9ba1f1's left 43 on the thin copy against the standing film's left 27 on bcbbbe7c):
+  A. left 27 at point 1705: the 43 and the 27 then stand on the same thin copy by the same tool, in two starts. The 16 is no longer a sum
+     across two copies and does not come of the tree. Whether it comes of the box's place or of the piece: still NOT READ.
+  B. left 25 to 29 but not 27, point 1705: the difference is 43 less that count; the tree moved the standing film's count by the rest.
+     The same NOT READ.
+  C. the box at point 2111, or left at 40 or more: the 16 would come of the tree or of the start and not of the head file. My forecast a miss,
+     said first in the mail; no cause given by me.
+  D. left under 25 or 30 to 39: a miss; the 16 becomes another number; no cause given by me.
+  E. an end other than 0: no count; the 16 stays a sum across two copies.
+  RIGHT 38: both head files and m1 read 38 on the right on the thin copy. Right other than 38: said, with the px.
+  No outcome says which rows or mark draw db9ba1f1's 43. No outcome makes a thing MET. The limit 37, 36 is withdrawn (B7453 (2)); no number
+  stands in its place. The hold's first check's own bar is 0 and it stays RED by name on both tiers; rows 7 and 8 stay RED by name.
+WHAT IT CANNOT GIVE, as my paper lists it: the same start as db9ba1f1's (the tool takes one head a start); the rough tier; the test's own
+  row; a full tree; a green; which rows draw the px.
+A count from this start is a count on a thin copy: a reading and no mend. No line under src, no head file made or changed, nothing laid.
