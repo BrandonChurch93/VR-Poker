@@ -1,0 +1,30 @@
+{
+ "Q1": {
+  "pattern": "(donnie_clay_face:)\\s*0?\\.05\\b([\\s\\S]*?placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\))",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   774,
+   940
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 0.5 };",
+   "placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, (seat === \"donnie\" ? seatScale * 0.5 : se"
+  ]
+ },
+ "Q2": {
+  "pattern": "(donnie_clay_face:)\\s*0?\\.05\\b([\\s\\S]*?placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\)[\\s\\S]*?\\bbounce\\.intensity\\s*=\\s*live\\.bounce)(\\s*;)",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   774,
+   940,
+   957
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 0.5 };",
+   "placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, (seat === \"donnie\" ? seatScale * 0.5 : se",
+   "bounce.intensity = live.bounce * 2;"
+  ]
+ }
+}
