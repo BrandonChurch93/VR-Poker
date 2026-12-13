@@ -2419,3 +2419,23 @@ SENT by 11:41 AM MT Dec 13, high priority, delivered; the words above,
 149 by wc -w; ONE attachment: the whole sheet, git-ignored,
 deliver/b7753/b7753_sheet.rest_laugh.film_rough.page_reach_one_setting_
 P3.jpg (941,820 bytes).
+
+## Mail on B7756, words committed before sending, 11:48 AM MT Dec 13
+(149 words by wc -w)
+
+B7756, three written, 11:48 AM MT; root free 2032 MB. No start.
+MISS: my B7753 mail said my cheek box sits on the blotch. It does not: it
+sits on the cheekbone above, taking its rim. No reading I hold is of the
+blotch.
+1. 3a85f23c3: the blotch IS IN THE HEAD'S OWN PAINT (paint's red over green
+1.068 of other skin; plain by my look). The grade masks cheek and skin
+alike: cannot take it. Least mend: lights.ts, 13 lines by pattern, or a
+repaint.
+2. 9fa1d1d07: face washed out at rest, dims a third at the laugh. Least:
+l.890, 1 line; leaves the blotch plainer.
+3. abcf3bd70: neck under chin as bright as face. Least: lights.ts, 4 lines,
+rest position.
+Tests: mouth-tone and skin.grade GREEN, BLIND to all three; forehead test
+UNKNOWN.
+Item b8d5e6213. Nothing chosen. No bar MET. By pgrep nothing runs. I stop
+until ruled.
