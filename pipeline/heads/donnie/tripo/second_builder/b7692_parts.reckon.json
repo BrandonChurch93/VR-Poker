@@ -1,0 +1,447 @@
+{
+ "what": "B7692 4 (i): by parts, from kept stills, the fit, the film head's own normals and numbers read by line; no start; the copy not opened",
+ "levels": {
+  "A": {
+   "PATCH": {
+    "level": 0.1353,
+    "before tone R G B": [
+     0.2671,
+     0.1038,
+     0.0591
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.5597,
+    "before tone R G B": [
+     1.1025,
+     0.4304,
+     0.2422
+    ],
+    "clipped": 466
+   },
+   "patch over cheek": 0.242
+  },
+  "T": {
+   "PATCH": {
+    "level": 0.1325,
+    "before tone R G B": [
+     0.2611,
+     0.1018,
+     0.0577
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.2422,
+    "before tone R G B": [
+     0.4872,
+     0.1835,
+     0.1027
+    ],
+    "clipped": 0
+   },
+   "patch over cheek": 0.547
+  },
+  "F": {
+   "PATCH": {
+    "level": 0.1332,
+    "before tone R G B": [
+     0.2629,
+     0.1022,
+     0.0582
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.5497,
+    "before tone R G B": [
+     1.0843,
+     0.4223,
+     0.2377
+    ],
+    "clipped": 466
+   },
+   "patch over cheek": 0.242
+  },
+  "H": {
+   "PATCH": {
+    "level": 0.1166,
+    "before tone R G B": [
+     0.2283,
+     0.0899,
+     0.0514
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.5344,
+    "before tone R G B": [
+     1.0541,
+     0.4105,
+     0.2313
+    ],
+    "clipped": 369
+   },
+   "patch over cheek": 0.218
+  },
+  "N": {
+   "PATCH": {
+    "level": 0.0322,
+    "before tone R G B": [
+     0.0677,
+     0.0236,
+     0.0137
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.4097,
+    "before tone R G B": [
+     0.8182,
+     0.3119,
+     0.1759
+    ],
+    "clipped": 84
+   },
+   "patch over cheek": 0.079
+  },
+  "B": {
+   "PATCH": {
+    "level": 0.127,
+    "before tone R G B": [
+     0.2487,
+     0.098,
+     0.0556
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.5553,
+    "before tone R G B": [
+     1.0941,
+     0.4269,
+     0.2402
+    ],
+    "clipped": 466
+   },
+   "patch over cheek": 0.229
+  },
+  "K": {
+   "PATCH": {
+    "level": 0.0637,
+    "before tone R G B": [
+     0.1433,
+     0.0437,
+     0.0272
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.2775,
+    "before tone R G B": [
+     0.6226,
+     0.191,
+     0.1176
+    ],
+    "clipped": 8
+   },
+   "patch over cheek": 0.23
+  },
+  "X1": {
+   "PATCH": {
+    "level": 0.2817,
+    "before tone R G B": [
+     0.4926,
+     0.234,
+     0.1327
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.3982,
+    "before tone R G B": [
+     0.7124,
+     0.3265,
+     0.1839
+    ],
+    "clipped": 0
+   },
+   "patch over cheek": 0.707
+  },
+  "X2": {
+   "PATCH": {
+    "level": 0.2783,
+    "before tone R G B": [
+     0.4523,
+     0.2385,
+     0.1596
+    ],
+    "clipped": 0
+   },
+   "CHEEK": {
+    "level": 0.394,
+    "before tone R G B": [
+     0.6562,
+     0.3335,
+     0.2209
+    ],
+    "clipped": 0
+   },
+   "patch over cheek": 0.706
+  }
+ },
+ "parts of A's level": {
+  "PATCH": {
+   "his top": 0.0028,
+   "his fill": 0.0022,
+   "the room's fill": 0.0187,
+   "the bounce": 0.1031,
+   "the felt term": 0.0083,
+   "what is left (the lamp, the other men's spots, the rest)": 0.0002,
+   "A": 0.1353,
+   "shares of A": {
+    "his top": 0.021,
+    "his fill": 0.016,
+    "the room's fill": 0.138,
+    "the bounce": 0.762,
+    "the felt term": 0.061,
+    "what is left (the lamp, the other men's spots, the rest)": 0.001
+   },
+   "the grade: A over K (grade off), level and R G B": [
+    2.124,
+    1.863,
+    2.375,
+    2.174
+   ],
+   "X1 less A (the reach 5.0 and R1's grade together)": 0.1464,
+   "X1 less T (the top's part at reach 5.0, with R1's grade on all)": 0.1492
+  },
+  "CHEEK": {
+   "his top": 0.3175,
+   "his fill": 0.01,
+   "the room's fill": 0.0253,
+   "the bounce": 0.15,
+   "the felt term": 0.0044,
+   "what is left (the lamp, the other men's spots, the rest)": 0.0525,
+   "A": 0.5597,
+   "shares of A": {
+    "his top": 0.567,
+    "his fill": 0.018,
+    "the room's fill": 0.045,
+    "the bounce": 0.268,
+    "the felt term": 0.008,
+    "what is left (the lamp, the other men's spots, the rest)": 0.094
+   },
+   "the grade: A over K (grade off), level and R G B": [
+    2.017,
+    1.771,
+    2.253,
+    2.06
+   ],
+   "X1 less A (the reach 5.0 and R1's grade together)": -0.1615,
+   "X1 less T (the top's part at reach 5.0, with R1's grade on all)": 0.156
+  }
+ },
+ "patch over cheek, part by part": {
+  "his top": 0.009,
+  "his fill": 0.22,
+  "the room's fill": 0.739,
+  "the bounce": 0.687,
+  "the felt term": 1.886,
+  "what is left (the lamp, the other men's spots, the rest)": 0.004,
+  "A": 0.242,
+  "X1 less A (the reach 5.0 and R1's grade together)": -0.907,
+  "X1 less T (the top's part at reach 5.0, with R1's grade on all)": 0.956
+ },
+ "angles": {
+  "lights' places (m)": {
+   "his top": [
+    0.76,
+    2.51,
+    0.0
+   ],
+   "his fill": [
+    -0.25,
+    1.27,
+    0.0
+   ],
+   "the lamp's bulb": [
+    0.0,
+    1.61,
+    0.0
+   ],
+   "the felt's point (0, 0.72, 0)": [
+    0.0,
+    0.72,
+    0.0
+   ],
+   "the seat's eye": [
+    0.0,
+    1.2,
+    0.9
+   ]
+  },
+  "head's place by the fit": [
+   0.7766,
+   1.2874,
+   -0.0129
+  ],
+  "PATCH": {
+   "nearest film point mm, median": 1.95,
+   "mesh normal in the head's frame, mean x (his left), y (up), z (out)": [
+    0.915,
+    -0.145,
+    0.171
+   ],
+   "the fit's own mean nx, nz": [
+    0.914,
+    0.173
+   ],
+   "place in the room, mean": [
+    0.836,
+    1.218,
+    0.073
+   ],
+   "his top": {
+    "n.l mean": -0.253,
+    "median": -0.254,
+    "px facing it in 100": 4.6,
+    "wrap term mean at reach 0.05": 0.0165,
+    "at reach 5.0": 0.1319,
+    "deg off the spot's axis, mean, least, greatest": [
+     3.9,
+     2.9,
+     5.3
+    ],
+    "cone deg, full inside deg": [
+     16.0,
+     10.4
+    ],
+    "cone's share mean (my reading of three.js)": 1.0,
+    "px outside the cone in 100": 0.0,
+    "cone times wrap at 0.05, mean": 0.0165,
+    "cone times wrap at 5.0, mean": 0.1319
+   },
+   "his fill": {
+    "n.l mean": 0.101,
+    "median": 0.064,
+    "px facing it in 100": 58.9,
+    "wrap term mean at reach 0.05": 0.1626,
+    "at reach 5.0": 0.1417,
+    "deg off the spot's axis, mean, least, greatest": [
+     14.5,
+     12.0,
+     17.7
+    ],
+    "cone deg, full inside deg": [
+     14.0,
+     7.7
+    ],
+    "cone's share mean (my reading of three.js)": 0.04,
+    "px outside the cone in 100": 63.5,
+    "cone times wrap at 0.05, mean": 0.0048,
+    "cone times wrap at 5.0, mean": 0.0055
+   },
+   "the lamp's bulb": {
+    "n.l mean": -0.004,
+    "median": -0.049,
+    "px facing it in 100": 40.9,
+    "wrap term mean at reach 0.05": 0.1053,
+    "at reach 5.0": 0.1388
+   },
+   "the felt's point (0, 0.72, 0)": {
+    "n.l mean": 0.18,
+    "median": 0.153,
+    "px facing it in 100": 85.6,
+    "wrap term mean at reach 0.05": 0.2156,
+    "at reach 5.0": 0.1439
+   },
+   "the seat's eye": {
+    "n.l mean": 0.753,
+    "median": 0.761,
+    "px facing it in 100": 100.0,
+    "wrap term mean at reach 0.05": 0.7286,
+    "at reach 5.0": 0.1598
+   }
+  },
+  "CHEEK": {
+   "nearest film point mm, median": 1.65,
+   "mesh normal in the head's frame, mean x (his left), y (up), z (out)": [
+    0.642,
+    0.226,
+    0.625
+   ],
+   "the fit's own mean nx, nz": [
+    0.641,
+    0.626
+   ],
+   "place in the room, mean": [
+    0.781,
+    1.248,
+    0.039
+   ],
+   "his top": {
+    "n.l mean": 0.15,
+    "median": 0.2,
+    "px facing it in 100": 79.0,
+    "wrap term mean at reach 0.05": 0.2047,
+    "at reach 5.0": 0.143,
+    "deg off the spot's axis, mean, least, greatest": [
+     4.4,
+     3.9,
+     5.4
+    ],
+    "cone deg, full inside deg": [
+     16.0,
+     10.4
+    ],
+    "cone's share mean (my reading of three.js)": 1.0,
+    "px outside the cone in 100": 0.0,
+    "cone times wrap at 0.05, mean": 0.2047,
+    "cone times wrap at 5.0, mean": 0.143
+   },
+   "his fill": {
+    "n.l mean": 0.613,
+    "median": 0.666,
+    "px facing it in 100": 99.1,
+    "wrap term mean at reach 0.05": 0.6028,
+    "at reach 5.0": 0.1559,
+    "deg off the spot's axis, mean, least, greatest": [
+     15.6,
+     11.1,
+     17.6
+    ],
+    "cone deg, full inside deg": [
+     14.0,
+     7.7
+    ],
+    "cone's share mean (my reading of three.js)": 0.055,
+    "px outside the cone in 100": 81.2,
+    "cone times wrap at 0.05, mean": 0.0421,
+    "cone times wrap at 5.0, mean": 0.0088
+   },
+   "the lamp's bulb": {
+    "n.l mean": 0.613,
+    "median": 0.645,
+    "px facing it in 100": 99.0,
+    "wrap term mean at reach 0.05": 0.6029,
+    "at reach 5.0": 0.1559
+   },
+   "the felt's point (0, 0.72, 0)": {
+    "n.l mean": 0.407,
+    "median": 0.396,
+    "px facing it in 100": 97.2,
+    "wrap term mean at reach 0.05": 0.4179,
+    "at reach 5.0": 0.1502
+   },
+   "the seat's eye": {
+    "n.l mean": 0.894,
+    "median": 0.908,
+    "px facing it in 100": 100.0,
+    "wrap term mean at reach 0.05": 0.8562,
+    "at reach 5.0": 0.1637
+   }
+  }
+ }
+}
