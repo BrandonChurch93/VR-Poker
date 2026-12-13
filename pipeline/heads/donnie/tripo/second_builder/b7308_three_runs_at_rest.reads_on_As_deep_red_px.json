@@ -1,0 +1,18 @@
+{
+ "B": {
+  "ofAsDeepRedPxDiffering": 959,
+  "ofAsDeepRedPxNotDifferingAtAll": 1185,
+  "ofAsDeepRedStillDeepRed": 2103,
+  "newDeepRed": 1391,
+  "gChangeOnAsDeepRedPxMean": -4.1,
+  "gChangeWhereItDiffersMean": -9.18
+ },
+ "C": {
+  "ofAsDeepRedPxDiffering": 891,
+  "ofAsDeepRedPxNotDifferingAtAll": 1253,
+  "ofAsDeepRedStillDeepRed": 1997,
+  "newDeepRed": 0,
+  "gChangeOnAsDeepRedPxMean": 1.64,
+  "gChangeWhereItDiffersMean": 3.96
+ }
+}

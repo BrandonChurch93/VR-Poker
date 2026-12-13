@@ -4714,3 +4714,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7308 2 to 5: the rule of the pass over rr3, the removal, the start's forecast, 6:27 PM MT Dec 12 (B7308; item 286)
 
 Item 286: the pass lists every file of /dev/shm/rr3 by path, bytes, sha256 (list pushed, files not). Not a picture = every file not ending png, jpg, jpeg, webp, gif, bmp, exr, hdr; under 60 MB together they are copied to /tmp/w/s1_rr3_not_pictures, else none. Then rr3 removed; memory and root read. Then the ONE start alone (tool 44ddc4aa, wall 440 s, files under /dev/shm/s1/b7308). Forecast: memory available 5,150 to 5,260 MB idle after; run A's least 2,350 to 2,560 MB; 374 s.
+
+## B7308 2 to 7: rr3 listed and removed; the three runs DRAWN; the counts, 6:36 PM MT Dec 12 (B7308; item 287)
+
+Item 287: rr3 1,463 files, 830.3 MB listed (tsv 6bba86cd pushed at aec9a1b6c), not pictures 278.8 MB so none copied, removed; one cited file c8d03b08 moved to /dev/shm/s1/b7308/kept_from_rr3 (my guard). Memory available 4,339 to 5,167 MB; root 2,200. Start 6:29 PM alone: exit 0, 360.2 s; least memory A 2,431, B 2,341, C 2,321 MB. Deep red first box / wider: A 2,144 / 4,381 (sha256 76ae4be2, the same file as item 277's); B felt 0 at run time 3,494 / 6,389; C scratch cheeks 1,997 / 4,231. C reaches only 891 of A's 2,144 deep red px (1,253 do not differ): a MISS of the scratch's place. Stills under /dev/shm/s1/b7308 (A 76ae4be2, B e2e7c8b0, C 60e56045).

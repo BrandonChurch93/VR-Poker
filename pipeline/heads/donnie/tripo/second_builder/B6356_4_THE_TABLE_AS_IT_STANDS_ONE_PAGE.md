@@ -8042,6 +8042,90 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing mended, named, offered or laid. No head file of
   record, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+287. Added 6:36 PM MT Dec 12: B7308: rr3 listed and removed; the ONE start drew its three runs: deep red A 2,144, B (felt 0) 3,494, C (scratch cheeks) 1,997; C missed most of the patch.
+  Nothing mended, named, offered or laid. Nothing MET.
+  Item 287 (B7308 2 to 7): rr3 LISTED AND REMOVED; THE ONE
+  START DREW ITS THREE RUNS; the counts beside the
+  forecast. pgrep 0 after.
+  MISSES, first:
+  M1. RUN C MISSED MOST OF THE PATCH. Of run A's 2,144 deep
+  red px in the first box, 1,253 do NOT differ at all in C:
+  my scratch texels (item 279's cheek boxes, drawn on the
+  spoken still efd0c78c) do not lie under them from the
+  seat. C reaches 891 of the 2,144. So C tests the cheeks'
+  red over green on 42 px in 100 of the patch, not on it
+  all. I did not read where the rest still's patch lies in
+  the head's colour picture before I made the scratch.
+  M2. F2's count FELL: I gave 800 to 2,400; B has 3,494.
+  M3. F3 FELL: I gave G up 6 to 16 at the patch's place and
+  400 to 1,700 deep red; it is G up 1.7 (4.0 on the 891 px
+  reached) and 1,997 deep red.
+  M4. F7 FELL: rr3's files that are not pictures come to
+  278.8 MB, not under 60. By B7308 3 NONE was copied.
+  M5. GUARD, said in the mail: ONE file of rr3 is named by
+  sha256 in my NOT_MET.md line 5123 (t13/wb.film.glb,
+  c8d03b08, 9,909,776 B, "the scratch film ... /dev/shm
+  alone"). My paper of 6:24 PM said UNKNOWN. I MOVED that
+  one file to /dev/shm/s1/b7308/kept_from_rr3 (hashed
+  after: c8d03b08) and did not remove it; it is on no root.
+  The lead may order it removed.
+  rr3 (B7308 2 to 4), MEASURED: 1,463 files, 830.3 MB, 141
+  folders; pictures 477 files (png), 551.4 MB; not pictures
+  986 files, 278.8 MB (json 475 files 202.3 MB; glb 13
+  files 68.3 MB; log 449 files 8.1 MB; txt 45, sh 2, py 1,
+  f32 1). The list b7308_rr3_every_file_by_path_bytes_
+  sha256.tsv (1,463 rows; 6bba86cd) and the pass's report
+  were pushed at aec9a1b6c BEFORE the removal. /dev/shm
+  used 2,840 to 2,016 MB; memory's available column 4,339
+  to 5,167 MB (F8 held); root 2,200 MB before and after.
+  x, f and t untouched: 747, 549, 330 MB.
+  THE START (6:29 PM, alone, one foreground command, nothing
+  read beside it): exit 0, 360.2 s (F9: 374 s). All three
+  stills at tick 190, at rest 60 ticks. Least memory: run A
+  2,431 MB at 39.5 s, B 2,341 MB at 158.8 s, C 2,321 MB at
+  277.9 s (F9: A 2,350 to 2,560 held; B and C within 100 MB
+  of A's: B held, C 110 MB lower, FELL by 10 MB). Root's
+  least 2,193 MB. No wait between runs (3,511 and 3,400 MB
+  before the loads).
+  F5 HELD: the head answered A and B db9ba1f1, 7,731,296 B;
+  C fbb5e51c, 9,485,692 B. In B the page's answer for
+  /src/world/lights.ts held the text once and it was
+  replaced (265,534 to 265,532 B): the strength CAN be set
+  at run time; no line of the file changed.
+  THE COUNTS (b7308_three_runs_at_rest.reads.json; deep red
+  = R - G at 60 or more, G under 100.0), first box
+  940,1040,520,590 / wider box 900,1090,470,650 / mean at
+  the patch's place:
+  A  2,144 / 4,381 / 171.9, 98.4, 69.7. Its sha256 is
+     76ae4be2: the SAME FILE as item 277's still. F1 HELD.
+  B  3,494 / 6,389 / 163.5, 91.4, 64.0. With the felt at 0
+     the patch's place is darker by 8.4, 7.0, 5.7 (F2's
+     first half held) and the deep red is 1,350 px MORE.
+     Of A's 2,144, 2,103 stay deep red and 1,185 do not
+     differ at all; 1,391 px are new. 10,431 px differ
+     from A, greatest 72 levels, 0 outside his head's box.
+  C  1,997 / 4,231 / 171.9, 100.2, 71.1. 147 px fewer, 0
+     new. 3,665 px differ from A, greatest 12 levels, 0
+     outside his head's box (limit (a) of item 281 did not
+     show); 1,400 px by 8 or more, in columns 925 to 999,
+     rows 524 to 561: mostly beside the patch's place.
+  WHAT IT SAYS, MEASURED: the felt's strength does not make
+  the deep red at rest: at 0 there is more of it. On the
+  891 px it reaches, the cheeks' red over green at the
+  approved copy's ratio lifts G by 4.0 levels and takes 147
+  px out of the rule. A's deep red px have G 87.5 in the
+  mean; 874 of them stand at G 92 or more.
+  NOT READ, by my own rule: (1) C on the 1,253 px my
+  scratch did not reach; (2) where the rest still's patch
+  lies in the head's colour picture; (3) why this tool's
+  page stood 144 MB lower at ready than B7255's; (4) what
+  holds 900 MB of the still (item 284 R3); (5) the mean I
+  gave in item 281 for A's patch's place (162.9, 89.8,
+  62.5) differs from this tool's 171.9, 98.4, 69.7: which
+  box that older mean was on I have not read again.
+  Nothing mended, named, offered or laid. No head file of
+  record, src line, test or limit is changed. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

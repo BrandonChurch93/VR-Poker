@@ -1,0 +1,115 @@
+{
+ "boxes": {
+  "first": "940,1040,520,590",
+  "wider": "900,1090,470,650",
+  "patchPlace": "989,1040,533,590",
+  "head": [
+   880,
+   1110,
+   400,
+   700
+  ]
+ },
+ "runs": {
+  "A": {
+   "deepRedFirstBox": 2144,
+   "deepRedWiderBox": 4381,
+   "widerBoxAbout": [
+    916,
+    1079,
+    471,
+    627
+   ],
+   "meanAtThePatchPlace": [
+    171.9,
+    98.4,
+    69.7
+   ],
+   "meanOfTheHeadBox": [
+    142.9,
+    104.2,
+    83.1
+   ]
+  },
+  "B": {
+   "deepRedFirstBox": 3494,
+   "deepRedWiderBox": 6389,
+   "widerBoxAbout": [
+    915,
+    1079,
+    471,
+    628
+   ],
+   "meanAtThePatchPlace": [
+    163.5,
+    91.4,
+    64.0
+   ],
+   "meanOfTheHeadBox": [
+    139.9,
+    101.8,
+    81.2
+   ]
+  },
+  "C": {
+   "deepRedFirstBox": 1997,
+   "deepRedWiderBox": 4231,
+   "widerBoxAbout": [
+    916,
+    1079,
+    471,
+    627
+   ],
+   "meanAtThePatchPlace": [
+    171.9,
+    100.2,
+    71.1
+   ],
+   "meanOfTheHeadBox": [
+    142.8,
+    104.5,
+    83.4
+   ]
+  }
+ },
+ "differing": {
+  "B against A": {
+   "whole": 10431,
+   "outsideTheHeadBox": 0,
+   "by8OrMoreWhole": 7237,
+   "by8OrMoreOutside": 0,
+   "greatest": 72,
+   "greatestOutside": 0,
+   "by8OrMoreBoxAbout": [
+    915,
+    1075,
+    451,
+    628
+   ],
+   "meanChangeAtThePatchPlace": [
+    -8.4,
+    -7.0,
+    -5.7
+   ]
+  },
+  "C against A": {
+   "whole": 3665,
+   "outsideTheHeadBox": 0,
+   "by8OrMoreWhole": 1400,
+   "by8OrMoreOutside": 0,
+   "greatest": 12,
+   "greatestOutside": 0,
+   "by8OrMoreBoxAbout": [
+    925,
+    999,
+    524,
+    561
+   ],
+   "meanChangeAtThePatchPlace": [
+    -0.0,
+    1.7,
+    1.4
+   ]
+  }
+ }
+}
