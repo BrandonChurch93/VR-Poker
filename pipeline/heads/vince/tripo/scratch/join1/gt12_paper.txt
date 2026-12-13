@@ -1,0 +1,63 @@
+gt12_paper.txt -- /root/vince_head_second, for B7378 (5), (6), (7); written after the clock read 7:51:05 PM MT, Saturday
+December 12. Paper alone: nothing here was started. Every number is from a print named beside it.
+
+A. THE READS ON THE MADE PAIR (B7378 (5)), by file, no draw, no page start, no test run.
+ gt11_row540.print.txt (tool d770d0fa, 141 lines) and gt11_rows.print.txt (tool 75939ec3; exit 0 in 4.3 s, peak 151 MB).
+ Row 540, the share of the stick outside the lips against F2's share, limit 0.06 (placed -> made | F2):
+  film  rest, no shape (the log's cell) 0.4983 -> 0.4226 | 0.415   scowl 0.4821 -> 0.4102 | 0.468
+        sideEye 0.4721 -> 0.4004 | 0.431                          laugh (tick 60's shapes) 0.3770 -> 0.3217 | 0.305
+        rest, the page's rest still = FACES.rest 0.4783 -> 0.4044 | 0.415
+  rough rest, no shape 0.5366 -> 0.4572   scowl 0.4993 -> 0.4241   sideEye 0.5031 -> 0.4280   laugh 0.3861 -> 0.3305
+        rest, the page's rest still = FACES.rest 0.5150 -> 0.4375
+  Made pair: every cell printed INSIDE the limit, with either rest cell. THE MARGIN: film scowl 0.4102 against the low limit
+  0.408, inside by 0.0020 (0.22 mm of the stick, the tool's own window line). Next nearest: rough scowl 0.0160, rough rest
+  with no shape 0.0179. The laugh cell is by tick 60's shapes, not the faces' own laugh of the log; the test's own rows were
+  not run. Row 540 is not called MET here.
+ The length outside the lips across the picture from the seat (share times the mouth's width; px by my table's 0.465 film,
+ 0.470 rough), made pair:
+  film  laugh 42.68 mm = 19.85 px | rest (the page's) 39.02 mm = 18.15 px | rest, no shape 39.84 mm = 18.53 px
+  rough laugh 43.34 mm = 20.37 px | rest (the page's) 40.24 mm = 18.91 px | rest, no shape 41.06 mm = 19.30 px
+  placed, by the same products: film laugh 50.01 mm = 23.26 px, rest (the page's) 46.16 mm = 21.46 px, rest with no shape
+  46.97 mm = 21.84 px; rough laugh 50.64 mm, rest (the page's) 47.37 mm.
+  shorter by: film laugh 7.33 mm = 3.41 px, film rest 7.14 mm = 3.32 px; rough laugh 7.30 mm = 3.43 px, rest 7.13 mm = 3.35 px.
+ Rows 585, 596, 665, 719, P2 at s = 0, g = 0, the controls against the kept log of the placed pair (rest0.85a2bb58.log):
+  film and rough each: row 585 HOLDS, row 596 HOLDS, row 665 HOLDS, row 719 HOLDS, P2 HOLDS; row 540 DOES NOT HOLD (it is the
+  row the make moves). film: 585 -1.94 at 11.5 | P2 -2.56 at 11.0 | 596: 4 show | 665 open 0,0,0,0,0,3,6,9,13,13,13.
+  rough: 585 -2.46 at 10.0 | P2 -2.92 at 9.0 | 596: 2 show | 665 open 0,0,0,5,9,13,13,13,13,13,13. So rows 585, 596, 665, 719
+  and P2 stand on the made pair where they stand on the placed pair; rows 665 and 719 stay NOT MET as worded.
+ THE FORECAST (gt11_words.txt 9765128a): M5 HELD, by the margin above. M6 the mail's 6.37 mm (5.9 to 6.9) FELL: 7.33 and
+ 7.14 mm on film; the line beside it (about 7.14 mm = 3.32 px, 6.6 to 7.7) HELD. M7 HELD at the laugh (50.01 mm, 23.26 px);
+ at rest 21.84 px and 46.97 mm with no shape against the mail's 21.8 px and 46.95 mm (0.02 mm apart). M8 HELD.
+
+B. PROPOSED, NOT STARTED (B7378 (6)): ONE film start of four runs, one after another, ONE process (the drawer men_draw.mjs
+ 6d307f9b with its browser; it holds --head, --faces, --line and --ticks as gt4_draw.sh's shade_draw.mjs 014fa63b does) at a
+ time, four in all; --man Vince alone, film tier, 1280 by 720, preset hand.before-draw, the two
+ cameras of gt4_draw.sh (close and seat), two stills a run, eight stills:
+  run 1 --head the PLACED film file of the clone, --faces rest     run 2 --head the MADE film file, --faces rest
+  run 3 the placed, --faces laugh --line C6.21 --ticks 60          run 4 the made, --faces laugh --line C6.21 --ticks 60
+ Both sides take --head because the export drawn on (/tmp/vh/tip) holds a film file of its own that is not the placed one.
+ Seconds: runs of two stills took 111 to 135 s (gt4, gt9 prints): low 444 s, high 540 s; each run under gt4_draw.sh's own
+ 300 s; then one read by file of the eight stills and the sheet, low 10 s, high 40 s. Floors before each run: root and
+ memory's available column at or over 1,640 MB; stop under 1,600 MB. The forecast and the count's rule are pushed before.
+ The made ROUGH file is not drawn by a film start.
+ The sheet: one PNG, F2's copy at the left, then placed and made side by side, rows seat rest, seat laugh, close rest, close
+ laugh; to the lead alone, to no reader. ONE LINE ASKED: B5993 (3)(e) allows no copy of an approved picture in a pushed
+ PNG; so the sheet with F2 would lie in /dev/shm alone and go as the mail's attachment, and a second PNG of the same cells
+ without F2 would be pushed with bytes, sha256 and px. Nothing is made until the lead says which.
+
+C. P1 BY PAPER ALONE (B7378 (7)). What my paper holds: fold2c_paper_E.print.txt (Dec 11, by file, in memory, 65.2 s).
+ THE STEP: FORM E made as a film file under /dev/shm, not committed: in the two shapes mouthStretchLeft and
+ mouthStretchRight of the film head, 98 rows lowered by 0.024 to 0.860 mm with 21 kept at the placed place, the rim
+ raised at 7 points; then P1 and rows 540, 585, 596, 665, 719, P2 by file beside the placed pair.
+ WHOSE FILE: the head's film file (the head builder's to make, the lead's to place). The weights that drive the two shapes
+ are the faces' owner's and are not touched. No maker, no file of record.
+ SECONDS: low 70 s, high 150 s, RECKONED (the paper's read took 65.2 s; the rows' read 4.3 s).
+ FORECAST AS NUMBERS (from that print): film P1 0 of 134 points over, the highest 0.48 mm against 0.5 mm (a margin of
+ 0.02 mm; placed 27 of 134, 1.31 mm); boxes 1 against 1 and 3 against 3; rows added to the two shapes 0, so the film file
+ keeps 9,989,532 B and the spare 10,468 B. Rough P1 is NOT answered: 3 of 27, 1.93 mm stays. Line 8 stays NOT MET
+ (77.47 degrees against 75.0 on that print).
+ WHAT IT COULD BREAK, all NOT READ on that paper: the lips' line at rest and in every other face that uses the two shapes;
+ the seat; other ticks of the laugh; row 665's opening counts and row 719 (the rim moves); rows 585 and P2 (the stick
+ against the lip); the first mouth's read of the lip rims (due 8:06 PM) would be of rims this step moves.
+ A GROUND AGAINST: form E belongs to the fold trial the lead closed NOT MET (B6174, B6185, B6190). Why form E was not
+ made then I have not read again tonight: UNKNOWN in this paper. The step needs that closing lifted by the lead's word.
