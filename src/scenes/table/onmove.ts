@@ -11,6 +11,7 @@ import { config } from "../../core/config";
 import type { Pose, Quat, Thing, Vec3, World } from "../../core/world";
 import { pathAt, pathEnd, wayLeftOf, wayShareOf } from "./cards";
 import { qLying } from "./kinds";
+import { footprintHolds, halfOf } from "./things";
 import type { ManName } from "../../game/events";
 import { aloneSteps, handStepsOf, hasGiver, landingTickOf, moveOf, placeOnMove, namedTouchOf, waitingForHisAction, type HandMove, type HandSteps, type MovePart } from "./handsteps";
 
@@ -27,8 +28,44 @@ const fin = (v: unknown, fallback = 0): number => {
  */
 const turnOnWay = (d: number, turns: number): number => (turns !== 0 || Math.abs(d) <= Math.PI + 1e-9 ? d : d - Math.PI * 2 * Math.round(d / (Math.PI * 2)));
 
-/** The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has landed. */
-const landingOf = (list: readonly Thing[], t: Thing): Vec3 => (t.data.path ? pathAt(list, t, pathEnd(t)).p : [t.p[0], t.p[1], t.p[2]]);
+/**
+ * SCRATCH (the lead's B7441 (5)): typed, not run, not type-checked. What the stacks still on their way will add
+ * under a stack at its landing place: each one whose own end holds this one's end by the world's rule (things.ts,
+ * footprintHolds, asked of it laid at its end) and whose way ends before this one's (on one tick the earlier of
+ * the list is the lower, as pileUnderAt has it). The world lays each on the pile's top as it arrives (cards.ts,
+ * pathAt), so this is the height the pile gains before this one rests.
+ */
+const underYet = (list: readonly Thing[], t: Thing): number => {
+  if (t.kind !== "stack" || !t.data.path) return 0;
+  const end = pathEnd(t);
+  const x = Number(t.data.toX);
+  const z = Number(t.data.toZ);
+  const at = list.indexOf(t);
+  let add = 0;
+  for (let i = 0; i < list.length; i++) {
+    const g = list[i];
+    if (!g || g === t || g.kind !== "stack" || !g.data?.path || g.heldBy !== null) continue;
+    const gEnd = pathEnd(g);
+    if (!(gEnd < end || (gEnd === end && i < at))) continue;
+    const gx = Number(g.data.toX);
+    const gz = Number(g.data.toZ);
+    if (!Number.isFinite(gx) || !Number.isFinite(gz)) continue;
+    if (footprintHolds({ ...g, p: [gx, g.p[1], gz] as Vec3, q: qLying(fin(g.data.toYaw, 0), true) } as Thing, x, z)) add += halfOf(g) * 2;
+  }
+  return add;
+};
+
+/**
+ * The landing place of a stamped thing: its way's end while the world still moves it, where it lies once it has
+ * landed. A stack's end is raised by what is still on its way to lie under it (`underYet`), so one drawn at its
+ * landing place stands at its last height from the first and does not rise a stack's height each time the world
+ * lays another to rest under it.
+ */
+const landingOf = (list: readonly Thing[], t: Thing): Vec3 => {
+  if (!t.data.path) return [t.p[0], t.p[1], t.p[2]];
+  const p = pathAt(list, t, pathEnd(t)).p;
+  return [p[0], p[1] + underYet(list, t), p[2]];
+};
 
 /**
  * A thing on a move, with the steps of the hand: null when it has no stamp, the player holds it, or no steps
