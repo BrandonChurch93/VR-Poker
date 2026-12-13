@@ -1,0 +1,28 @@
+#!/bin/bash
+# /dev/shm/b7382/c2.sh: B7382 (3), ONE start of THREE processes on scratch 7bbb89c1, clean, in this order: the type check (bound 9 s);
+# only if it is exit 0, the floor's own test (bound 13 s); then, unless that was ended by its bound, the 12 test files in one vitest run,
+# side by side as vitest runs them (bound 775 s). Gates before it: / free and memory available each at or over 1,640 MB; no run alive.
+cd /home/user/wt || exit 9
+R=7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e; out=/dev/shm/b7382/c.out.txt; rm -f /dev/shm/b7382/c.done
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(free -m | awk '/Mem/{print $7}')
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l); / free $free MB; memory available $mem MB; START $(TZ=America/Denver date '+%-I:%M:%S %p')" > $out
+F="tests/men.followhand.test.ts tests/men.moneyhand.test.ts tests/scene.sal.b720-hand-rule.test.ts tests/scene.sal.b931-gather.test.ts tests/scene.sal.body-wholestep.test.ts tests/scene.sal.handsteps.test.ts tests/table.fansteps.test.ts tests/table.handsteps.test.ts tests/table.touchlate.test.ts tests/table.touchtick.test.ts tests/table.turnshort.test.ts tests/table.twonights.test.ts"
+if [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short | wc -l)" != 0 ]; then echo "NOT STARTED not 7bbb89c1 clean" >> $out
+elif [ "$(pgrep -f "[v]itest|[t]sc --noEmit|[c]hrome|[s]till-file" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 1640 ]; then echo "NOT STARTED under 1640" >> $out
+else
+  echo "COMMAND NO_COLOR=1 timeout 9 npx tsc --noEmit" >> $out
+  s=$(date +%s.%N); NO_COLOR=1 timeout 9 npx tsc --noEmit >> $out 2>&1 </dev/null; x=$?
+  echo "TYPECHECK exit $x seconds $(echo "$(date +%s.%N) - $s" | bc | cut -c1-6); END $(TZ=America/Denver date '+%-I:%M:%S %p')" >> $out
+  if [ "$x" = 0 ]; then
+    echo "COMMAND NO_COLOR=1 timeout 13 npx vitest run tests/table.foldfloor.test.ts" >> $out
+    s=$(date +%s.%N); NO_COLOR=1 timeout 13 npx vitest run tests/table.foldfloor.test.ts >> $out 2>&1 </dev/null; y=$?
+    echo "FLOORTEST exit $y seconds $(echo "$(date +%s.%N) - $s" | bc | cut -c1-6); END $(TZ=America/Denver date '+%-I:%M:%S %p')" >> $out
+    if [ "$y" != 124 ]; then
+      echo "COMMAND NO_COLOR=1 timeout 775 npx vitest run $F" >> $out
+      s=$(date +%s.%N); NO_COLOR=1 timeout 775 npx vitest run $F >> $out 2>&1 </dev/null; x=$?
+      echo "TESTS exit $x seconds $(echo "$(date +%s.%N) - $s" | bc | cut -c1-6); / free $(df -m / | tail -1 | awk '{print $4}') MB; memory available $(free -m | awk '/Mem/{print $7}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p')" >> $out
+    fi
+  fi
+fi
+echo "status $(git status --short | wc -l)" > /dev/shm/b7382/c.done
