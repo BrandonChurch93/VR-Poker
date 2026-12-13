@@ -1,0 +1,10 @@
+[
+ {"old": "(hollow, gums, tongue or a tooth). Bar 0, as his row's.",
+  "new": "(hollow, gums, tongue or a tooth). Bar: right 37, left 36: the approved F3's own count in the same box at the same size, its tip found at Lum 40 (the lead's B7247 (1) and B7261, Dec 12, 2026; the bar of 0 fell: the approved picture itself does not meet it; the count's own swing of 4 px is noted and not added)."},
+ {"old": "const HOLD_PIT_BAR = 0;",
+  "new": "const HOLD_PIT_BAR: readonly [number, number] = [37, 36];"},
+ {"old": "the hold: no px under Lum ${HOLD_DARK} of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar ${HOLD_PIT_BAR}, Donnie's second's pit row)",
+  "new": "the hold: the px under Lum ${HOLD_DARK} of the mouth's piece in the box at each corner of his mouth are no more than the approved F3's own in that box (10 x 6 px from the lip loop's corner point; right no more than ${HOLD_PIT_BAR[0]}, left no more than ${HOLD_PIT_BAR[1]}; B7247 (1))"},
+ {"old": ".toEqual([HOLD_PIT_BAR, HOLD_PIT_BAR]);",
+  "new": ".toEqual(h.pits.map((p, n) => Math.min(p.darkPiece, HOLD_PIT_BAR[n]!)));"}
+]
