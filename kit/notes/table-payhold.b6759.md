@@ -4303,7 +4303,7 @@ both; the reader's lines from `const inHold` to the end of `placeOnMove` differ 
   from the hold at the touch (`inHold`; "It does not jump to the hold"). The table's own word for a giver
   (handsteps.ts line 68) is that at the touch the hold is within 30 mm of where the thing lies.
 - the print: at the touch the cards lie 380.9 to 445.7 mm from his drawn L hold, and from the touch to the let go
-  each card's drawn place moves by (-134.8, -34.6, +217.2) mm, the same for all five.
+  each card's drawn place moves by (-134.8, -34.6, +217.2) mm, the same for all five (y: -34.5 to -34.6 by the print's rounding).
 BY FILE (my Dec 11 dumps of the stamps, seeds 1 to 24, the list read): Sal's folds on 0743e0b4 are 136 moves, 680
 things: 135 moves (675 things) stamped "fold" (variant 0: 39, 1: 53, 2: 43) and 1 move (5 things) stamped "idle",
 seed 10's. On fe5aba7b all 136 moves (680 things) are stamped "fold" (variant 1: 54).
@@ -4313,3 +4313,7 @@ too. Whether those 135 are drawn under the felt's top on 0743e0b4: NOT READ; no 
 prints of 45.59, and I hold no other print of one.
 Whose it is to mend, if it is a fault, is the lead's to say: the giver is under src/scenes/sal, not the table's.
 I mail no owner. Nothing named, offered or laid; no src or test of record changed.
+A START THAT WOULD READ IT, not made, the lead's to grant: by the Dec 11 dump the earliest of Sal's folds stamped
+"fold" on 0743e0b4 is seed 8, first tick 5,706, variant 1, "fold" since 5,708 to 5,756, cards 7, 21, 37, 47, 48. The
+probe to tick 5,800 on 0743e0b4: about 22 s by sum (5 s to begin and 2.87 ms a tick, from 45.59's 67.98 s of test
+for 23,721 ticks); bound 27 s.
