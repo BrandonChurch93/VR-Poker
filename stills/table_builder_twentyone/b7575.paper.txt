@@ -134,7 +134,7 @@ THE FILES (MEASURED: git rev-parse --short=8 <tree>:<path>)
   1. topY of stack.Donnie.18 on each tick of its world way,
      worked back from its world height by cards.ts l.211 (in
      flight: fromY 761.00, far 361.66 mm, arc 63.40 mm by
-     l.156, fly 13 ticks by its first flat step of 22.435 mm;
+     l.156, fly 13 ticks by its first flat step of 22.440 mm;
      the max with restY taken as not biting) and l.224 (on the
      slide the height itself):
        62,121 to 62,128   797.00 (796.98 to 797.05 on the first
