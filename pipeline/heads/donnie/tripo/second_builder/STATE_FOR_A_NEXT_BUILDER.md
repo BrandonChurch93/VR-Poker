@@ -7380,3 +7380,40 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 Paper B7692_4_BY_PARTS_THE_ROADS_AND_THE_NEXT_START.md (f58da9fc7). The
 words are in B6356 item 333. No start begun; none stands granted.
 Nothing chosen. No read of the copy. No bar MET.
+
+## End of turn, 7:58 AM MT Dec 13 (B7692 answered; NO start begun)
+
+By pgrep 0 run. Root free 2082 MB; memory available 5011 MB; /dev/shm
+used 2151 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Paper f58da9fc7 (by parts, the four roads, the start I would ask);
+tool cf76229ef; item 333 at beee947f9, its first lines wrapped at
+9dd6c24b8; mail's words at 20db5ef08 (142 by wc -w), sent high
+priority, delivered, no attachment.
+NO start stands granted. NO read of the copy stands granted. The copy
+was NOT opened this turn. Nothing was made: no scratch picture, no
+scratch head, no env, no start script. Files under src and config in
+the join's tree were READ ONLY (lights.ts, look.json, by sed and rg).
+Misses in the paper and not in the mail: G1 was read in A with his
+top ON; the hand sums were made after the tool's run and are not in
+the pushed tool; the bulb's swing at tick 190 and the normal
+picture's tilt are not in; the cone is my reading of three.js; the
+hand sum of X1's gap does not hold the grade's change (about 1.05 in
+level); road 2's angles are in the head's frame and for a plain
+light with no wrap and no shadow; F4 for S2 is counted, not forecast.
+Misses in no paper until this line: one draft of the mail (155
+words) failed the gate and was not committed: the fifth such draft;
+to pass it the mail dropped "mended by hand sums", "the grade does
+not" and "one launch each would tell". My summary note before the
+paper read "the top's cast shadow does not part them" from the ratio
+0.956 of "X1 less T": that reading was WRONG and never entered a
+paper; the paper says UNKNOWN with a lean the other way. One hand sum
+("fill f 3.84") used a number (0.1417) whose ground I could not find
+again: it is in no paper. Whether the body skin's "bounceSide" term
+(lights.ts 1645) touches the head's material is NOT READ; the bounce
+ratio by angle (0.697 against 0.687) leans to no. That the top's
+shadow strength 0.55 means a shaded px keeps 0.45 of the top is my
+reading of three.js, not read in its source. The two patterns for S1
+and S2 are NOT written or printed against the tree: that one text
+can span lines 158, 890 and 908 or 1074 is by B7678's pattern, not
+tried. Item 333's first lines were over 76 columns as pushed at
+beee947f9 and were wrapped after.
