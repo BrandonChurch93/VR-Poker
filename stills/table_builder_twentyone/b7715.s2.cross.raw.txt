@@ -1,0 +1,208 @@
+NIGHT b7697.potcast.07307998.s2 BEFORE THE MEND: land rows 200; C1 200; landed again while in the book 0: -
+THE MEND: woke, RECKONED: none
+NIGHT b7697.potcast.07307998.s2 MENDED: land rows 200; C1 200; C2 200; V2 200; H 200; near ones 680, V lander 680, V lying 680; landed again while in the book 0; taken out as woke 0
+(ii) a1 landings 37; with a clear turn 37; own: pairs with a middle held 37; own: crossing pairs 54; turn: landings that still cross 37; turn: crossing pairs left 55; turn: landings with a turn of no crossing 0; with a free clear place 37; place: landings that still cross 9; place: crossing pairs left 13; place: landings with a free place of no crossing 37
+ 3806 You.14 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.14); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 9182 You.12 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.12); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 13132 Donnie.11 at 64.44,-7.72 h 779.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (You.13 You.10); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 785.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 785.00)
+ 13334 You.8 at -70.42,-23.44 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 62.5: crosses 1 (Donnie.8); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (46.59 mm off, h 791.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (46.59 mm off, h 791.00)
+ 13682 Vince.14 at 81.14,14.84 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 95.0: crosses 1 (You.10); turns of no crossing 0 of 1800 | nearest free clear place 91.74,2.71 (16.11 mm off, h 785.00): crosses 1 (You.10) | nearest free place of no crossing: 89.30,-27.70 (43.32 mm off, h 797.00)
+ 13826 Donnie.9 at 91.74,2.71 h 791.00 | own: crosses 2, holds the middle of 1 | least clear turn 176.0: crosses 2 (Vince.11 Sal.13); turns of no crossing 0 of 1800 | nearest free clear place 89.30,-27.70 (30.51 mm off, h 797.00): crosses 0 (-) | nearest free place of no crossing: 89.30,-27.70 (30.51 mm off, h 797.00)
+ 14108 You.7 at 86.17,36.28 h 791.00 | own: crosses 2, holds the middle of 1 | least clear turn 148.4: crosses 1 (Donnie.9); turns of no crossing 0 of 1800 | nearest free clear place 83.11,42.83 (7.23 mm off, h 791.00): crosses 1 (Donnie.9) | nearest free place of no crossing: 89.30,-27.70 (64.06 mm off, h 809.00)
+ 14307 Vince.9 at -92.20,-15.56 h 797.00 | own: crosses 3, holds the middle of 1 | least clear turn 160.7: crosses 3 (Donnie.6 Donnie.4 You.6); turns of no crossing 0 of 1800 | nearest free clear place -17.42,-91.86 (106.84 mm off, h 809.00): crosses 0 (-) | nearest free place of no crossing: -17.42,-91.86 (106.84 mm off, h 809.00)
+ 16315 Vince.13 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.5); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 20980 Donnie.13 at 64.44,-7.72 h 773.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Sal.14 Donnie.0); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 779.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 779.00)
+ 23865 Donnie.10 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.2); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 29273 You.11 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.3); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 32211 Vince.15 at 64.44,-7.72 h 779.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Sal.8 Donnie.11); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 785.00): crosses 1 (Vince.16) | nearest free place of no crossing: 89.30,-27.70 (31.89 mm off, h 785.00)
+ 32216 Vince.17 at 22.64,-65.93 h 779.00 | own: crosses 3, holds the middle of 1 | least clear turn 70.9: crosses 4 (Sal.8 Donnie.11 Vince.10 Vince.15); turns of no crossing 0 of 1800 | nearest free clear place 23.65,-83.02 (17.12 mm off, h 779.00): crosses 3 (Donnie.11 Vince.10 Vince.15) | nearest free place of no crossing: 83.74,-41.60 (65.77 mm off, h 785.00)
+ 32217 Vince.18 at -70.42,-23.44 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 62.5: crosses 1 (Vince.16); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (46.59 mm off, h 791.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (46.59 mm off, h 791.00)
+ 32749 You.7 at 81.14,14.84 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 146.4: crosses 1 (Donnie.12); turns of no crossing 0 of 1800 | nearest free clear place 86.17,36.28 (22.02 mm off, h 785.00): crosses 1 (Donnie.12) | nearest free place of no crossing: 89.30,-27.70 (43.32 mm off, h 791.00)
+ 34264 Sal.12 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Donnie.5); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 37022 You.14 at 64.44,-7.72 h 773.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Vince.13 Sal.7); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 779.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 779.00)
+ 38149 Vince.12 at -70.42,-23.44 h 779.00 | own: crosses 1, holds the middle of 1 | least clear turn 62.5: crosses 1 (Vince.3); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (46.59 mm off, h 785.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (46.59 mm off, h 785.00)
+ 40032 You.10 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Vince.2); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 43278 Donnie.1 at 64.44,-7.72 h 779.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Sal.11 Sal.2); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 785.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 785.00)
+ 44503 Donnie.9 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Donnie.5); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 47184 Vince.4 at 64.44,-7.72 h 773.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Vince.14 Vince.9); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 779.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 779.00)
+ 49126 Sal.13 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (You.14); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 53045 Vince.11 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Sal.13); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 56224 Donnie.4 at 64.44,-7.72 h 779.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Sal.10 Donnie.5); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 785.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 785.00)
+ 56310 Sal.3 at -70.42,-23.44 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 62.5: crosses 1 (You.6); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (46.59 mm off, h 791.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (46.59 mm off, h 791.00)
+ 56456 Vince.14 at 81.14,14.84 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 95.0: crosses 1 (Donnie.5); turns of no crossing 0 of 1800 | nearest free clear place 91.74,2.71 (16.11 mm off, h 785.00): crosses 1 (Donnie.5) | nearest free place of no crossing: 89.30,-27.70 (43.32 mm off, h 797.00)
+ 58328 Vince.6 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Donnie.18); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 62785 You.3 at 10.72,29.28 h 749.00 | own: crosses 1, holds the middle of 1 | least clear turn 68.1: crosses 1 (Donnie.19); turns of no crossing 0 of 1800 | nearest free clear place -33.19,29.03 (43.91 mm off, h 761.00): crosses 0 (-) | nearest free place of no crossing: -33.19,29.03 (43.91 mm off, h 761.00)
+ 67913 You.17 at 64.44,-7.72 h 779.00 | own: crosses 2, holds the middle of 1 | least clear turn 53.4: crosses 2 (Sal.5 You.15); turns of no crossing 0 of 1800 | nearest free clear place 70.05,-30.41 (23.37 mm off, h 785.00): crosses 0 (-) | nearest free place of no crossing: 70.05,-30.41 (23.37 mm off, h 785.00)
+ 68118 Donnie.13 at 22.64,-65.93 h 779.00 | own: crosses 3, holds the middle of 1 | least clear turn 70.9: crosses 4 (Sal.5 You.15 You.16 You.17); turns of no crossing 0 of 1800 | nearest free clear place 23.65,-83.02 (17.12 mm off, h 779.00): crosses 3 (You.15 You.16 You.17) | nearest free place of no crossing: 83.74,-41.60 (65.77 mm off, h 785.00)
+ 68121 Vince.11 at -70.42,-23.44 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 62.5: crosses 1 (You.18); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (46.59 mm off, h 791.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (46.59 mm off, h 791.00)
+ 68199 Vince.7 at 81.14,14.84 h 785.00 | own: crosses 1, holds the middle of 1 | least clear turn 95.0: crosses 1 (You.15); turns of no crossing 0 of 1800 | nearest free clear place 91.74,2.71 (16.11 mm off, h 785.00): crosses 1 (You.15) | nearest free place of no crossing: 89.30,-27.70 (43.32 mm off, h 797.00)
+ 68202 Donnie.20 at -84.40,2.23 h 791.00 | own: crosses 1, holds the middle of 1 | least clear turn 65.1: crosses 1 (You.18); turns of no crossing 0 of 1800 | nearest free clear place -91.76,17.97 (17.38 mm off, h 797.00): crosses 0 (-) | nearest free place of no crossing: -91.76,17.97 (17.38 mm off, h 797.00)
+ 68524 You.19 at 91.74,2.71 h 791.00 | own: crosses 2, holds the middle of 1 | least clear turn 176.0: crosses 2 (Sal.10 You.4); turns of no crossing 0 of 1800 | nearest free clear place 89.30,-27.70 (30.51 mm off, h 803.00): crosses 0 (-) | nearest free place of no crossing: 89.30,-27.70 (30.51 mm off, h 803.00)
+ 68729 Donnie.4 at 21.41,-91.01 h 797.00 | own: crosses 1, holds the middle of 1 | least clear turn 143.9: crosses 1 (You.15); turns of no crossing 0 of 1800 | nearest free clear place 0.55,-93.50 (21.01 mm off, h 797.00): crosses 1 (You.15) | nearest free place of no crossing: 83.74,-41.60 (79.54 mm off, h 803.00)
+THE PAIRS OF b7705 (iii) AGAIN: 18; ends: {'taken out or woke': 17, 'rise': 1}; they lie so 206 to 6339 ticks
+(iii) AS THE GAME STANDS, from the book: holds but does not cross (should be 0) 0
+ BOTH: distinct pairs 2; began by: {'a rise of one': 2}; the most at one tick 1 (first at tick 3807); last 1 to 1 ticks, the middle one 1; not ended in the prints 0; the middles 40.09 to 40.09 mm apart
+ ONE: distinct pairs 37; began by: {'a landing of one': 37}; the most at one tick 4 (first at tick 14307); last 1 to 6339 ticks, the middle one 1; not ended in the prints 0; the middles 32.68 to 61.18 mm apart
+ NEITHER: distinct pairs 121; began by: {'a landing of one': 119, 'a rise of one': 2}; the most at one tick 23 (first at tick 14316); last 3 to 4974 ticks, the middle one 1605; not ended in the prints 0; the middles 49.38 to 143.72 mm apart
+ ALL KINDS: distinct pairs 160; the most at one tick 27 (first at tick 14316)
+ROWS OF (iii): tick begun | kind | how | the two | height | middles apart mm | tick ended
+ 3806 | ONE | a landing of one | Vince.14 You.14 | 749.00 | 32.68 | 3807
+ 3807 | BOTH | a rise of one | Sal.14 Vince.14 | 755.00 | 40.09 | 3808
+ 9182 | ONE | a landing of one | Vince.12 You.12 | 749.00 | 32.68 | 9183
+ 11054 | NEITHER | a landing of one | Vince.13 You.14 | 767.00 | 71.77 | 15662
+ 11214 | NEITHER | a landing of one | Donnie.13 Sal.14 | 773.00 | 79.50 | 15662
+ 11217 | NEITHER | a landing of one | Donnie.10 Donnie.13 | 773.00 | 87.40 | 15662
+ 11217 | NEITHER | a landing of one | Donnie.10 Sal.14 | 773.00 | 80.17 | 15662
+ 11919 | NEITHER | a landing of one | Vince.10 You.10 | 779.00 | 77.98 | 13133
+ 11919 | NEITHER | a landing of one | Vince.10 You.13 | 779.00 | 57.94 | 15662
+ 13132 | NEITHER | a landing of one | Donnie.11 Vince.10 | 779.00 | 105.61 | 15662
+ 13132 | ONE | a landing of one | Donnie.11 You.10 | 779.00 | 33.10 | 13133
+ 13135 | NEITHER | a landing of one | Donnie.8 You.10 | 785.00 | 123.44 | 15662
+ 13332 | NEITHER | a landing of one | Donnie.11 You.11 | 779.00 | 71.66 | 15662
+ 13332 | NEITHER | a landing of one | Vince.10 You.11 | 779.00 | 54.08 | 15662
+ 13334 | ONE | a landing of one | Donnie.8 You.8 | 785.00 | 51.82 | 15662
+ 13537 | NEITHER | a landing of one | Donnie.8 Vince.8 | 785.00 | 100.91 | 15662
+ 13537 | NEITHER | a landing of one | Vince.8 You.10 | 785.00 | 91.13 | 15662
+ 13537 | NEITHER | a landing of one | Vince.8 You.8 | 785.00 | 57.00 | 15662
+ 13682 | ONE | a landing of one | Vince.14 You.10 | 785.00 | 61.16 | 15662
+ 13687 | NEITHER | a landing of one | Sal.13 Vince.11 | 791.00 | 70.15 | 13827
+ 13690 | NEITHER | a landing of one | Sal.10 Sal.12 | 791.00 | 75.96 | 15662
+ 13690 | NEITHER | a landing of one | Sal.10 Sal.13 | 791.00 | 82.72 | 15662
+ 13826 | NEITHER | a landing of one | Donnie.9 Sal.13 | 791.00 | 109.48 | 15662
+ 13826 | ONE | a landing of one | Donnie.9 Vince.11 | 791.00 | 39.59 | 13827
+ 13832 | NEITHER | a landing of one | Donnie.7 Vince.11 | 797.00 | 77.71 | 15662
+ 13835 | NEITHER | a landing of one | Donnie.4 Donnie.6 | 797.00 | 49.38 | 15662
+ 14105 | NEITHER | a landing of one | Donnie.4 You.6 | 797.00 | 94.46 | 15662
+ 14108 | ONE | a landing of one | Donnie.9 You.7 | 791.00 | 34.03 | 15662
+ 14108 | NEITHER | a landing of one | Sal.13 You.7 | 791.00 | 134.69 | 15662
+ 14112 | NEITHER | a landing of one | You.4 You.9 | 803.00 | 98.05 | 15662
+ 14307 | ONE | a landing of one | Donnie.4 Vince.9 | 797.00 | 33.53 | 15662
+ 14307 | NEITHER | a landing of one | Donnie.6 Vince.9 | 797.00 | 80.92 | 15662
+ 14307 | NEITHER | a landing of one | Vince.9 You.6 | 797.00 | 63.99 | 15662
+ 14316 | NEITHER | a landing of one | Vince.11 Vince.4 | 797.00 | 74.40 | 15662
+ 16315 | ONE | a landing of one | Vince.13 Vince.5 | 749.00 | 32.68 | 22654
+ 17680 | NEITHER | a landing of one | Donnie.12 Donnie.2 | 761.00 | 71.77 | 22654
+ 18085 | NEITHER | a landing of one | Sal.8 Sal.9 | 767.00 | 79.50 | 22654
+ 18184 | NEITHER | a landing of one | Donnie.3 Sal.8 | 767.00 | 80.17 | 22654
+ 18184 | NEITHER | a landing of one | Donnie.3 Sal.9 | 767.00 | 87.40 | 22654
+ 20747 | NEITHER | a landing of one | Donnie.0 Donnie.1 | 773.00 | 77.98 | 22654
+ 20747 | NEITHER | a landing of one | Donnie.1 Sal.14 | 773.00 | 57.94 | 22654
+ 20980 | ONE | a landing of one | Donnie.0 Donnie.13 | 773.00 | 33.10 | 22654
+ 20980 | NEITHER | a landing of one | Donnie.1 Donnie.13 | 773.00 | 105.61 | 22654
+ 23865 | ONE | a landing of one | Donnie.10 Vince.2 | 749.00 | 32.68 | 23866
+ 23866 | BOTH | a rise of one | Sal.6 Vince.2 | 755.00 | 40.09 | 23867
+ 25529 | NEITHER | a landing of one | Sal.7 Vince.13 | 767.00 | 71.77 | 28737
+ 27380 | NEITHER | a landing of one | Donnie.14 Vince.12 | 773.00 | 79.50 | 28737
+ 27383 | NEITHER | a landing of one | Donnie.14 You.13 | 773.00 | 80.17 | 28737
+ 27383 | NEITHER | a landing of one | Vince.12 You.13 | 773.00 | 87.40 | 28737
+ 29273 | ONE | a landing of one | Vince.3 You.11 | 749.00 | 32.68 | 29274
+ 30464 | NEITHER | a landing of one | Vince.5 You.14 | 767.00 | 71.77 | 33633
+ 30684 | NEITHER | a landing of one | Donnie.10 Vince.0 | 773.00 | 79.50 | 33633
+ 31878 | NEITHER | a landing of one | Donnie.10 Donnie.2 | 773.00 | 87.40 | 33633
+ 31878 | NEITHER | a landing of one | Donnie.2 Vince.0 | 773.00 | 80.17 | 33633
+ 32061 | NEITHER | a landing of one | Donnie.11 Vince.10 | 779.00 | 77.98 | 33633
+ 32061 | NEITHER | a landing of one | Sal.8 Vince.10 | 779.00 | 57.94 | 33633
+ 32211 | ONE | a landing of one | Donnie.11 Vince.15 | 779.00 | 33.10 | 33633
+ 32211 | NEITHER | a landing of one | Vince.10 Vince.15 | 779.00 | 105.61 | 33633
+ 32216 | ONE | a landing of one | Donnie.11 Vince.17 | 779.00 | 38.57 | 33633
+ 32216 | NEITHER | a landing of one | Vince.10 Vince.17 | 779.00 | 54.08 | 33633
+ 32216 | NEITHER | a landing of one | Vince.15 Vince.17 | 779.00 | 71.66 | 33633
+ 32217 | ONE | a landing of one | Vince.16 Vince.18 | 785.00 | 51.82 | 33633
+ 32441 | NEITHER | a landing of one | Donnie.12 Vince.16 | 785.00 | 143.72 | 33633
+ 32444 | NEITHER | a landing of one | Donnie.3 Vince.16 | 785.00 | 100.91 | 33633
+ 32444 | NEITHER | a landing of one | Donnie.3 Vince.18 | 785.00 | 57.00 | 33633
+ 32749 | ONE | a landing of one | Donnie.12 You.7 | 785.00 | 46.59 | 33633
+ 34264 | ONE | a landing of one | Donnie.5 Sal.12 | 749.00 | 32.68 | 39447
+ 35898 | NEITHER | a landing of one | Sal.6 Sal.9 | 761.00 | 71.77 | 39447
+ 36500 | NEITHER | a landing of one | Donnie.1 Sal.11 | 767.00 | 79.50 | 39447
+ 36503 | NEITHER | a landing of one | Donnie.1 You.11 | 767.00 | 80.17 | 39447
+ 36503 | NEITHER | a landing of one | Sal.11 You.11 | 767.00 | 87.40 | 39447
+ 36916 | NEITHER | a landing of one | Sal.14 Sal.7 | 773.00 | 77.98 | 37023
+ 36916 | NEITHER | a landing of one | Sal.14 Vince.13 | 773.00 | 57.94 | 39447
+ 37022 | NEITHER | a landing of one | Sal.14 You.14 | 773.00 | 105.61 | 39447
+ 37022 | ONE | a landing of one | Sal.7 You.14 | 773.00 | 33.10 | 37023
+ 37977 | NEITHER | a landing of one | Sal.7 Vince.3 | 779.00 | 123.44 | 39447
+ 37980 | NEITHER | a landing of one | Sal.14 Vince.5 | 773.00 | 54.08 | 39447
+ 37980 | NEITHER | a landing of one | Vince.5 You.14 | 773.00 | 71.66 | 39447
+ 38149 | ONE | a landing of one | Vince.12 Vince.3 | 779.00 | 51.82 | 39447
+ 40032 | ONE | a landing of one | Vince.2 You.10 | 749.00 | 32.68 | 40033
+ 41500 | NEITHER | a landing of one | Donnie.13 You.12 | 767.00 | 71.77 | 43849
+ 41650 | NEITHER | a landing of one | Sal.4 Sal.5 | 773.00 | 79.50 | 43849
+ 41724 | NEITHER | a landing of one | Donnie.15 Sal.4 | 773.00 | 80.17 | 43849
+ 41724 | NEITHER | a landing of one | Donnie.15 Sal.5 | 773.00 | 87.40 | 43849
+ 42924 | NEITHER | a landing of one | Sal.11 Sal.3 | 779.00 | 57.94 | 43849
+ 42924 | NEITHER | a landing of one | Sal.2 Sal.3 | 779.00 | 77.98 | 43279
+ 43278 | ONE | a landing of one | Donnie.1 Sal.2 | 779.00 | 33.10 | 43279
+ 43278 | NEITHER | a landing of one | Donnie.1 Sal.3 | 779.00 | 105.61 | 43849
+ 43281 | NEITHER | a landing of one | Sal.12 Sal.2 | 785.00 | 123.44 | 43849
+ 44503 | ONE | a landing of one | Donnie.5 Donnie.9 | 749.00 | 32.68 | 48546
+ 45681 | NEITHER | a landing of one | Donnie.19 Vince.8 | 761.00 | 71.77 | 48546
+ 46923 | NEITHER | a landing of one | Donnie.17 You.10 | 767.00 | 80.17 | 48546
+ 46931 | NEITHER | a landing of one | Donnie.16 Donnie.17 | 767.00 | 87.40 | 48546
+ 46931 | NEITHER | a landing of one | Donnie.16 You.10 | 767.00 | 79.50 | 48546
+ 47180 | NEITHER | a landing of one | Donnie.8 Vince.14 | 773.00 | 57.94 | 48546
+ 47180 | NEITHER | a landing of one | Donnie.8 Vince.9 | 773.00 | 77.98 | 47185
+ 47184 | NEITHER | a landing of one | Donnie.8 Vince.4 | 773.00 | 105.61 | 48546
+ 47184 | ONE | a landing of one | Vince.4 Vince.9 | 773.00 | 33.10 | 47185
+ 47418 | NEITHER | a landing of one | Donnie.20 Vince.9 | 779.00 | 123.44 | 48546
+ 47418 | NEITHER | a landing of one | Donnie.21 Donnie.8 | 773.00 | 54.08 | 48546
+ 47418 | NEITHER | a landing of one | Donnie.21 Vince.4 | 773.00 | 71.66 | 48546
+ 49126 | ONE | a landing of one | Sal.13 You.14 | 749.00 | 32.68 | 52448
+ 50475 | NEITHER | a landing of one | Donnie.0 Sal.9 | 761.00 | 71.77 | 52448
+ 51638 | NEITHER | a landing of one | Vince.8 You.13 | 767.00 | 79.50 | 52448
+ 51641 | NEITHER | a landing of one | Donnie.18 Vince.8 | 767.00 | 87.40 | 52448
+ 51641 | NEITHER | a landing of one | Donnie.18 You.13 | 767.00 | 80.17 | 52448
+ 53045 | ONE | a landing of one | Sal.13 Vince.11 | 749.00 | 32.68 | 53046
+ 54204 | NEITHER | a landing of one | Donnie.7 Donnie.9 | 767.00 | 71.77 | 57688
+ 54480 | NEITHER | a landing of one | Donnie.13 You.12 | 773.00 | 79.50 | 57688
+ 54679 | NEITHER | a landing of one | Donnie.13 Donnie.17 | 773.00 | 87.40 | 57688
+ 54679 | NEITHER | a landing of one | Donnie.17 You.12 | 773.00 | 80.17 | 57688
+ 55944 | NEITHER | a landing of one | Donnie.16 Donnie.5 | 779.00 | 77.98 | 56225
+ 55944 | NEITHER | a landing of one | Donnie.16 Sal.10 | 779.00 | 57.94 | 57688
+ 56224 | NEITHER | a landing of one | Donnie.16 Donnie.4 | 779.00 | 105.61 | 57688
+ 56224 | ONE | a landing of one | Donnie.4 Donnie.5 | 779.00 | 33.10 | 56225
+ 56226 | NEITHER | a landing of one | Donnie.5 You.6 | 785.00 | 123.44 | 57688
+ 56307 | NEITHER | a landing of one | Donnie.15 Donnie.16 | 779.00 | 54.08 | 57688
+ 56307 | NEITHER | a landing of one | Donnie.15 Donnie.4 | 779.00 | 71.66 | 57688
+ 56310 | ONE | a landing of one | Sal.3 You.6 | 785.00 | 51.82 | 57688
+ 56316 | NEITHER | a landing of one | Donnie.1 Donnie.5 | 785.00 | 91.13 | 57688
+ 56316 | NEITHER | a landing of one | Donnie.1 Sal.3 | 785.00 | 57.00 | 57688
+ 56316 | NEITHER | a landing of one | Donnie.1 You.6 | 785.00 | 100.91 | 57688
+ 56456 | ONE | a landing of one | Donnie.5 Vince.14 | 785.00 | 61.16 | 57688
+ 56726 | NEITHER | a landing of one | Donnie.6 Sal.4 | 791.00 | 70.15 | 57688
+ 56727 | NEITHER | a landing of one | Donnie.6 You.9 | 791.00 | 82.72 | 57688
+ 56727 | NEITHER | a landing of one | Donnie.8 You.9 | 791.00 | 75.96 | 57688
+ 58328 | ONE | a landing of one | Donnie.18 Vince.6 | 749.00 | 32.68 | 58329
+ 60359 | NEITHER | a landing of one | Vince.9 You.4 | 767.00 | 71.77 | 62096
+ 60545 | NEITHER | a landing of one | Donnie.20 Vince.7 | 773.00 | 79.50 | 62096
+ 61326 | NEITHER | a landing of one | Donnie.20 Donnie.21 | 773.00 | 80.17 | 62096
+ 61326 | NEITHER | a landing of one | Donnie.21 Vince.7 | 773.00 | 87.40 | 62096
+ 61516 | NEITHER | a landing of one | Donnie.38 You.2 | 779.00 | 57.94 | 62096
+ 61516 | NEITHER | a landing of one | You.2 You.5 | 779.00 | 77.98 | 62096
+ 62785 | ONE | a landing of one | Donnie.19 You.3 | 749.00 | 32.68 | 62786
+ 66022 | NEITHER | a landing of one | Donnie.18 You.0 | 767.00 | 71.77 | 69813
+ 66419 | NEITHER | a landing of one | Sal.9 You.12 | 773.00 | 79.50 | 69813
+ 67710 | NEITHER | a landing of one | Sal.9 Vince.6 | 773.00 | 80.17 | 69813
+ 67710 | NEITHER | a landing of one | Vince.6 You.12 | 773.00 | 87.40 | 69813
+ 67909 | NEITHER | a landing of one | Sal.5 You.16 | 779.00 | 57.94 | 69813
+ 67909 | NEITHER | a landing of one | You.15 You.16 | 779.00 | 77.98 | 68119
+ 67913 | ONE | a landing of one | You.15 You.17 | 779.00 | 33.10 | 68119
+ 67913 | NEITHER | a landing of one | You.16 You.17 | 779.00 | 105.61 | 69813
+ 68118 | ONE | a landing of one | Donnie.13 You.15 | 779.00 | 38.57 | 68119
+ 68118 | NEITHER | a landing of one | Donnie.13 You.16 | 779.00 | 54.08 | 69813
+ 68118 | NEITHER | a landing of one | Donnie.13 You.17 | 779.00 | 71.66 | 69813
+ 68119 | NEITHER | a rise of one | You.15 You.18 | 785.00 | 123.44 | 68122
+ 68121 | ONE | a landing of one | Vince.11 You.18 | 785.00 | 51.82 | 68122
+ 68124 | NEITHER | a landing of one | Sal.10 You.18 | 791.00 | 143.72 | 68203
+ 68127 | NEITHER | a landing of one | Sal.13 Vince.11 | 785.00 | 57.00 | 69813
+ 68127 | NEITHER | a landing of one | Sal.13 You.15 | 785.00 | 91.13 | 68200
+ 68199 | ONE | a landing of one | Vince.7 You.15 | 785.00 | 61.16 | 68200
+ 68202 | ONE | a landing of one | Donnie.20 You.18 | 791.00 | 34.22 | 68203
+ 68203 | NEITHER | a rise of one | You.15 You.18 | 797.00 | 123.44 | 68730
+ 68205 | NEITHER | a landing of one | Sal.10 You.4 | 791.00 | 70.15 | 69813
+ 68208 | NEITHER | a landing of one | Donnie.20 Vince.9 | 791.00 | 75.96 | 69813
+ 68208 | NEITHER | a landing of one | Vince.9 You.4 | 791.00 | 82.72 | 69813
+ 68524 | ONE | a landing of one | Sal.10 You.19 | 791.00 | 39.59 | 69813
+ 68524 | NEITHER | a landing of one | You.19 You.4 | 791.00 | 109.48 | 69813
+ 68729 | ONE | a landing of one | Donnie.4 You.15 | 797.00 | 61.18 | 68730
+ 68732 | NEITHER | a landing of one | Donnie.9 You.1 | 803.00 | 49.38 | 69813

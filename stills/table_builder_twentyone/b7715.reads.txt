@@ -47,3 +47,19 @@ ROUND 3 NAMED at 9:54:12 AM MT, nothing of it made yet. No start.
  8e3a2a3f...6140, 217 lines; python3 -m py_compile gives 0).
  Read of each raw: its lines before the rows of (ii), the
  summary lines, and rows where a forecast falls.
+
+ROUND 3 MADE by 9:54:18 AM MT (both exit 0; 208 and 424 lines).
+FALLEN FORECASTS, written before any further read or start:
+ Q3 FELL in both clauses on both nights. At its nearest free
+  clear place the lander still crosses a stack at its height on
+  9 of 37 (seed 2; I said 25 or more) and 32 of 80 (1987; I said
+  54 or more); a free place of no crossing exists for 37 of 37
+  and 80 of 80 (I said fewer than half).
+ Q4 FELL in two clauses. BOTH is not 0: 2 distinct pairs on seed
+  2 and 13 on 1987, every one begun by a rise and lasting 1 tick.
+  NEITHER on 1987 is 240 (I said 250 or more).
+STOOD: Q1 (1987 mended: C1, C2, V2, H 390 of 390; 1,345 twice; 80;
+80 of 80; 29 pairs; seed 2 as before). Q2 (at its least clear
+turn the lander still crosses on 37 of 37 and 80 of 80; no turn
+of no crossing for any). Q4's other clauses (seed 2: ONE 37,
+NEITHER 121; 1987: ONE 80). Q5 (0 on both nights).
