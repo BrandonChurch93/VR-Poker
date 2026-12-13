@@ -5121,3 +5121,42 @@ variant 0 as my papers 45.72 to 45.77 have them. Three read folds of variant 0 a
    from the hold at the let go to the pile is another length: the 60 mm list on nights with a top up; (4) tests/men.moneyhand (15
    rows) and tests/table.touchtick, touchlate; (5) two nights the same (tests/table.twonights): the reader is the draw's, the world's
    things do not change, so I forecast no change there. All five: a forecast by file, NOT RUN. Not written, not offered.
+
+## 45.80 Forecast before the ONE start of B7411 (6): six stills from the seat, rough (Dec 12, 9:53 PM MT), pushed before it
+
+What starts: `kit/notes/b7411/tools/s8.sh.txt`. ONE start = EIGHT processes one after another, never two at once, nothing beside: on each
+of 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (as it stood) and 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e (with the floor): a take of
+seed 14 at ticks 6,040 and 11,728; a take of seed 19 at tick 13,828; a draw of seed 14's two takes in one page; a draw of seed 19's
+take in one page. (A page is opened on its first take's seed, so the two seeds get a page each; a take runs with the one probe file
+in the tree and is taken out after; a draw runs on the clean tree.) By B7359 (1) a count is said in the mail that asks; this start was
+granted unasked, so the count is said here, before the start, and in the end mail. It ends at the first part that does not exit 0.
+The draw tool is still-file.deal.mjs with two prints more (the bones hand_L, a line for each of five ids); `node --check` passes; no
+line of the tree is changed. Tier rough, 1,280 x 720, the head at the seat's eye turned to the felt's middle (as B7347's strip).
+
+Seconds (from B7347's four: takes 6.664 and 6.745 s to tick 10,146; draws of three takes 34.009 and 31.934 s):
+
+| part, each tree | forecast | low | high | bound |
+|---|---|---|---|---|
+| take seed 14 to tick 11,728 | 7.5 s | 6 | 11 | 13 |
+| take seed 19 to tick 13,828 | 8.5 s | 7 | 12 | 15 |
+| draw seed 14, two takes | 30.5 s | 27 | 38 | 47 |
+| draw seed 19, one take | 26.5 s | 23 | 34 | 42 |
+| the whole, two trees, with the checkouts | 148 s | 128 | 190 | 234 (under 1.25 x 190 = 237.5; under 800) |
+
+Each of the six stills, from the prints of 45.77 through B7347's camera (`kit/notes/b7411/facts/fc.out.txt`): on all three ticks the
+five folded cards ride side by side at z -29.2 mm, x -217.8 to -129.8 mm; as it stood at heights 700.7 to 702.2 mm, with the floor
+at 740.1 to 741.6 mm.
+
+| still | does the card show from the seat | with the floor, does a gap between the card and the hand show |
+|---|---|---|
+| A, seed 14 tick 6,040, card.19, as it stood | NO: under the felt; none of the five shows | (not asked) |
+| A, with the floor | YES: its back on the felt about px (532, 353); all five show | YES: his right hand's bone 80 to 140 px over the card's middle in the picture, felt between |
+| B, seed 14 tick 11,728, card.40, as it stood | NO; none of the five | (not asked) |
+| B, with the floor | YES, about px (565, 353); all five | YES, 80 to 140 px |
+| D, seed 19 tick 13,828, card.7, as it stood | NO; none of the five | (not asked) |
+| D, with the floor | YES, about px (575, 353); all five | YES, 80 to 140 px |
+
+Also forecast: between the two trees no px differs by more than 8 of 255 outside the cut at the cards and the hand (as B7347's strip:
+all inside the cut). Where his hand is on these ticks I hold no print (B7347's seed 1 at tick 10,136: hand_R at (-217.8, 886.9,
+-378.2) mm, px (552, 238)): the 80 to 140 px is from that one row of another fold. A guess: whether a rough still shows a card's
+edge through the felt as it stood. Root's free forecast 1,905 MB or more through the start; memory available 6,000 MB or more.
