@@ -8499,6 +8499,98 @@ WHAT THE PRINTS AND THE FILE SHOW
 KEPT: /dev/shm/b7497 (with reckon.b7510.txt) and all before. Nothing deleted. As they stand: 9041125b a reading of the
 second road, scratch, not offered; 164a8e49, d13ae142 scratch; B1 NOT MET; nothing called MET.
 
+## 124. B7517 (5), (6): the ONE start on 9041125b, ages -4 to 88, nights 14, 27, 11, 16, both trees in one process (114 s of 162, exit 0, 8 passed); then by paper what B1's red comes from (12:06 AM MT, Dec 13, 2026)
+
+Labels: MEASURED = I ran it (bash /dev/shm/b7517/run19.sh: npx vitest run tests/zz.sal2.b7517.scratch.test.ts
+--project unit, then python3 on rows.b7517.json; print prints/b7517/cmp.b7517.txt). RECKONED = by paper. Rough alone.
+
+THE START. ONE start of ONE process, no retry: 12:01:51 to 12:03:45 AM MT, 114 s of the bound 162, exit 0, 1 file,
+8 passed. Root before 2,092 MB, least 2,077, after 2,092; memory's least 5,945. The forecast stood pushed first in
+section 123 at 035c8791. The tree: 9041125b (man.ts sha cbd1bd3f1087), keysend.ts of 7ed25e2f laid (sha 2f18a103d45e)
+and put back; d13ae142's man.ts (sha a3afe314dc6d) as a copy under tests/ (sha 0711c652878f, 28 import lines pointed
+at src, no other line changed), JOINED, removed after; status 0 after; the tree at rest on ff16c96a. Each read 93
+rows, ages -4 to 88; "take the keys" since 29472 (14), 29700 (27), 39824 (11), 133896 (16) on both trees.
+
+MISSES OF MINE AND WHAT WAS NOT FORECAST, FIRST
+(a) NOT FORECAST: THE ELBOW. Its step differs between the trees on nights 14 and 27 from age 0 to age 28, also where
+    the hold stands in the same place: night 27, age 20: 50.4 mm (d13ae142) | 35.9 (trial); age 18, off the whole
+    step: 9.9 | 3.2; age 16: 14.5 | 8.7; age 4: 68.3 | 76.6. Night 14, age 12: 392.3 | 381.2; age 16: 20.3 | 25.3;
+    age 8: 169.3 | 162.5. On B1's tick: 28.2 | 7.1 (14), 29.1 | 6.9 (27). The elbow's greatest step: 392.3 | 381.2
+    at age 12 (14), 279.6 | 273.3 at age 8 (27); 447.7 at age 12 (11) and 279.5 at age 16 (16) on both. Row (h) of
+    record was NOT RUN; by this print the elbow's largest step is over its 60 mm on both trees, as it stood.
+(b) MY FORECAST'S WORDING: "the hold the same from age 12 on" holds of the hold's PLACE (the same to 0.1 mm from
+    age 12 to 88). The hold's STEP at age 12 itself differs, 32.0 | 31.1 (14) and 15.1 | 16.2 (27), as B7497's
+    print already had it; my line did not say so.
+(c) RECKONED 0.53 deg at age 28 on night 14; MEASURED 0.49. Night 27 I gave no number; MEASURED 0.52.
+
+THE FORECAST, LINE BY LINE
+- Nights 11 and 16 the same as d13ae142 on every tick to 0.1 mm, B1's tick 6.8 and 9.0 (4 in 5): HELD. 93 of 93
+  ticks on each night: hold, chest, head and elbow the same (greatest difference 0.00); B1's tick 6.8 and 9.0.
+- Nights 14 and 27, the hold the same from age 12 on to 0.1 mm (3 in 4): HELD of the place; see (b).
+- The chest differs on whole steps to age 28, at age 28 by 0.4 to 0.7 deg on night 14 (2 in 3): HELD, 0.49.
+- The same from age 32 on: HELD (no difference in hold, chest, head or elbow from age 29 to 88, both nights).
+- Seconds low 60, high 130: HELD, 114. Root's least 2,050 or over: HELD, 2,077. Memory's 4,500 or over: HELD.
+
+EACH NIGHT'S ROWS, MEASURED (d13ae142 | trial; hold's step mm; chest's turn deg; head's turn deg)
+| age | night 14 hold | chest | head | night 27 hold | chest | head |
+|---|---|---|---|---|---|---|
+| -4 | 14.7 \| 14.7 | 1.62 \| 1.62 | 4.79 \| 4.79 | 15.3 \| 15.3 | 1.63 \| 1.63 | 4.83 \| 4.83 |
+| 0 (B1) | 32.3 \| 7.1 | 2.14 \| 0.27 | 2.99 \| 0.91 | 32.8 \| 7.7 | 2.39 \| 0.31 | 3.09 \| 0.88 |
+| 4 | 74.5 \| 79.0 | 7.98 \| 7.98 | 0.02 \| 0.09 | 82.4 \| 85.7 | 8.01 \| 8.02 | 0.67 \| 0.73 |
+| 8 | 57.5 \| 64.5 | 12.50 \| 12.44 | 12.23 \| 12.17 | 47.7 \| 54.7 | 12.36 \| 12.33 | 11.87 \| 11.84 |
+| 12 | 32.0 \| 31.1 | 3.99 \| 4.31 | 3.99 \| 4.30 | 15.1 \| 16.2 | 4.13 \| 4.51 | 3.30 \| 3.67 |
+| 16 | 46.0 \| 46.0 | 3.69 \| 3.90 | 3.70 \| 3.91 | 36.3 \| 36.3 | 2.47 \| 2.66 | 2.03 \| 2.08 |
+| 20 | 67.1 \| 67.1 | 1.90 \| 1.92 | 1.90 \| 1.92 | 64.2 \| 64.2 | 2.47 \| 2.65 | 2.04 \| 2.11 |
+| 24 | 57.7 \| 57.7 | 1.70 \| 1.72 | 1.70 \| 1.72 | 54.8 \| 54.8 | 2.21 \| 2.38 | 1.84 \| 1.91 |
+| 28 | 26.7 \| 26.6 | 0.05 \| 0.54 | 0.05 \| 0.54 | 26.1 \| 26.0 | 0.07 \| 0.59 | 0.06 \| 0.56 |
+| 32 to 88 | the same | the same | the same | the same | the same | the same |
+The hold's place, trial less d13ae142: 25.6 mm at ages 0 to 3; 15.5 (14) and 15.9 (27) at ages 4 to 7; 1.9 and 2.0
+at ages 8 to 11; 0.0 from age 12. Nights 11 and 16, both trees alike: B1's tick 6.8 and 9.0; age 4: 79.9 and 91.6;
+age 8: 50.9 and 43.8; age 12: 31.8 and 10.5; age 28: 26.9 and 27.1 with the chest 0.05 and 0.07 deg.
+On all four nights and both trees the hold's step is over 30 mm on the whole steps 4, 8, 16, 20, 24, 36 to 52 and
+64 to 76 (the greatest 87.0 to 87.1 at age 44; 91.6 at age 4 on night 16), as section 51's table had it for
+d13ae142. B1 bars the first tick alone; I move no bar and say this as a number.
+
+THE STEP AT AGE 28, MEASURED (the trial's ease cut where the action ends; my miss (a) of section 123)
+- Chest: 0.05 to 0.54 deg (night 14), 0.07 to 0.59 (27): 0.49 and 0.52 deg laid in the one step.
+- Head: 0.05 to 0.54 (14), 0.06 to 0.56 (27). Hold: 26.7 to 26.6 mm (14), 26.1 to 26.0 (27), the same place.
+- Elbow: 25.5 to 26.5 mm (14), 24.0 to 24.5 (27). Age 29: 0.00 on both.
+
+WHAT THE PRINT DOES NOT READ, BY NAME
+A page, film, a still, the headset; the film body (rough alone); the sound laid on a row; any night but 11, 14, 16,
+27; a look begun on or inside the part (the state's lookSince was not printed); the wrist, the fingers, the keys
+themselves in his hand; skin against the rail; rows (c), (h), (i) as their tests word them (no test of record ran);
+body-wholestep; determinism; the five faces tests, headsum, headdrawn, cross-man parity, eye stops; the gaze sum;
+the type check; slice-keys on this start (green on B7497's). Ages past 88.
+
+BY PAPER ONLY: WHAT B1'S RED COMES FROM, AND WHETHER ANY WAY MENDS IT
+WHAT IT COMES FROM, by these prints: two motions that fall on the one whole step. (1) A look's turn of his shoulders
+is under way when the action begins on nights 14 and 27: the chest steps 2.14 and 2.39 deg on that tick (on the
+whole step before, age -4, it stepped 1.62 and 1.63 deg and the hold 14.7 and 15.3 mm; whether that turn was the
+look's or the clip's NOT READ). The hold stands about
+0.69 m from that turn's line (25.6 mm for 2.13 deg), so the look's step alone carries it 25.6 mm. (2) The arm's own
+first step, 7.1 and 7.7 mm (the trial's reading, the look's step kept back). On nights 11 and 16 no look's turn
+crosses the tick and B1's tick reads 6.8 and 9.0 mm, MEASURED on both trees. Neither motion alone is over 30.
+WAYS, each named with whose files it lies in; none typed, none asked for:
+- IN MY FILES (man.ts, keys.ts of Sal's built): NONE that mends where it comes from. The reader can keep the yaw
+  back (MEASURED: it lands on ages 4 and 8, and 0.5 deg at age 28) or keep the hold back (way K, called no mend).
+- THE FACES' SIDE (src/faces/face.ts, turnAt at line 360 and the look's pace; the faces' owner's): the shoulders'
+  part of a look stepping about 1.9 deg or less on a whole step. RECKONED from the lever alone: B1's tick at 30 or
+  under on nights 14 and 27 needs the look's part 2.3 and 2.8 mm smaller, that is 1.94 and 1.91 deg in place of
+  2.13 and 2.15. It changes every look of every man. The lead's standing words: the way that paces the look is the
+  faces' side, not opened; the lean is not slowed or capped. His files not read for this; chance UNKNOWN.
+- THE ENGINE'S SIDE (src/scenes/sal/puppet/system.ts, start(), where actionSince is set; the puppet, which I do
+  not change): the action begins only when no look's turn of the shoulders is under way, or the look's turn waits
+  for the action's first step. RECKONED: nights 14 and 27 would read as 11 and 16 do, 5 to 10 mm (about 2 in 3). It
+  moves the night's ticks after 29472 and 29700, so the records, determinism and slice-keys' compare are touched;
+  how many steps the look's turn has yet to run on those ticks NOT READ.
+I choose no road. Whether B1's red is a fault of the look, of the action's start or of neither is the lead's.
+
+KEPT: /dev/shm/b7517 (run19.sh, the scratch test, the copy, t.b7517.log, rows.b7517.json, cmp.b7517.txt, sha.txt,
+times, wlow, wmlow, done, run.log) and all before. Nothing deleted. As they stand: 9041125b a reading of the second
+road, scratch, not offered; d13ae142, 164a8e49 scratch; way K on paper, called no mend; B1 NOT MET, not reworded,
+the 30 not moved; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8870,3 +8962,5 @@ ADDED with section 121 (B7488 (6)): zero starts; laugh.1's keys by file: 5 deg o
 ADDED with section 122 (B7497): Way B as one trial on scratch (9041125b over d13ae142, man.ts alone, NO kept number: the puppet holds no rig to write the drawn yaw; my default, less than the grant's letter). ONE start, 37 s of 150, exit 0, 5 passed: B1's tick 32.3 to 7.1 mm (night 14) and 32.8 to 7.7 (27); the steps after grow: age 4 74.5 to 79.0 and 82.4 to 85.7, age 8 57.5 to 64.5 and 47.7 to 54.7 (not forecast). slice-keys green. body-wholestep, the faces' tests, tsc NOT RUN; ages 15 to 32 NOT READ. Not offered; MET not said; B1 NOT MET on the record.
 
 ADDED with section 123 (B7510 (6)): zero starts, paper alone. MISSES OF MINE: the trial's ease is cut at age 28, where the action ends (two eighths, 0.53 deg, fall in one step; NOT READ); and the carrier of the growth at ages 4 and 8 is the arm's own blend (keys.ts 116, 10 ticks), not the yaw's ease. By print the trial's hold is 25.6 mm aside at age 0, 15.5 at 4, 1.9 at 8, 0.0 at 12. (i) Of the ways that keep his chest's yaw back, NONE holds ages 4 and 8 (RECKONED 78 to 79 and 64.5 to 65.4 on night 14). Way K, on paper only, keeps the hold and not the chest: RECKONED B1's tick 7.1 and 7.7, ages 4 and 8 as they stand, the 25.6 mm laid on ages 12 to 28; it answers B1's letter and leaves his chest's and head's step as they are. (ii) ONE start named, not started: 8 reads, low 60, high 130, bound 162.
+
+ADDED with section 124 (B7517 (5), (6)): ONE start, 114 s of 162, exit 0, 8 passed; both trees in one process, ages -4 to 88, nights 14, 27, 11, 16, rough. Nights 11 and 16: the trial the same as d13ae142 on every tick (B1's tick 6.8 and 9.0). Nights 14 and 27: the hold's place the same from age 12 to 88; at age 28 the chest steps 0.54 and 0.59 deg on the trial against 0.05 and 0.07 (the ease cut where the action ends), the hold's step 26.6 and 26.0 against 26.7 and 26.1. NOT FORECAST: the elbow's step differs between the trees from age 0 to 28 (night 27, age 20: 50.4 | 35.9 mm). By paper: B1's red comes from a look's turn of the shoulders (2.1 deg, 25.6 mm at the hold) and the arm's first step (7.1, 7.7 mm) falling on the one whole step; no way in my files mends that; one way lies on the faces' side and one on the engine's, named and not chosen. B1 NOT MET, not reworded; nothing called MET.
