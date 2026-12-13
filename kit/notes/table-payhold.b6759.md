@@ -7967,3 +7967,21 @@ BEAT: beat 13 686b32b89a2eaeec75c0ae20fe5e5621e34d8376 9:55:17 AM, the loop's; l
 ## 45.184 THE PAGE FOR B7719 6 (the stack in the card): kit/notes/b7719/PAGE.card.md. Reading only; nothing typed; no start. Reads made: tests/table.slideback.test.ts l.50 to l.72, l.449 to l.506; landing.ts l.318 to l.336; kinds.ts l.37. A SUM OF MY OWN outside the tree (python): the file's overlapOf rule on the two outlines of l.431 and l.442 gives 25.71 mm for card.11 at its start lay in stack.Donnie.14 (and 12.46 mm in stack.Vince.14, 50.74 mm in stack.Sal.14, 0 in stack.You.0, seen from above); the print of l.118 says 25.71 mm.
 
 ## 45.185 The ONE mail for B7719 6 and 7 SENT 10:00:56 AM MT (the clock read alone right before); 3,921 characters with the clock in (kept: kit/notes/b7719/mail.1000.txt, the clock's place held by a mark one character shorter). Paper named in it: 24a16a24e0253a1fc2231724e1ef3e752fa7f956. The mail written for B7714 6 alone was not sent (kept: kit/notes/b7714/mail.A.notsent.txt). The worktree stands on scratch/h0950 13599457, clean; that branch is not moved. I stand on the lead's next word; the beat is the loop's (beat 13 686b32b8 9:55:17 AM; next due 10:10:17 AM).
+
+## 45.186 AFTER B7723 (10:02 AM): its 5, the forecast by line of the row after l.449 under H: kit/notes/b7723/PAGE.row.md. Then THE FORECAST BEFORE THE ONE START of its 6. Both pushed before the start.
+Reads made for the page: things.ts l.1,881 to l.1,890 (lyingCards: the ranking card and the house card alone); vite.config.ts lines naming include and exclude (l.327: tests/**/*.test.ts); letgo.ts l.2,591 to l.2,700 by its lines that name a height, l.2,596 to l.2,610, l.2,641 to l.2,656.
+TREE: scratch/h0950 135994577fd929f61d2dcb374ff86ceed16774d0, clean, not changed.
+THE THROWAWAY, ONE, untracked, taken out after: tests/zz_h_slideback.test.ts, sha256 77e642128c3fe47f471eef1be8e35a40b6d23f2cb157ad76532efe5a4bcd7a92; diff against tests/table.slideback.test.ts: one line, 449c449 (the expect ... toEqual([6, 12, 12, 18]) is a console.log of the same four numbers). Kept: kit/notes/b7723/zz_h_slideback.test.ts.txt. The test of record is not changed.
+THE START: ONE start, ONE vitest, one worker (--no-file-parallelism --maxWorkers=1), vite.config.ts as it stands, the one row by -t "asked back past the pile", bound 60 s (timeout 60), no retry. Script /dev/shm/b7723/run.sh, sha256 bd78080b3523448d545efc447287857102910f58e85d7bdf65cc967cbaea8a47, kept as kit/notes/b7723/run.sh.txt.
+EVERY NAME THE SCRIPT READS OR SETS, with its count (MEASURED now): /dev/shm/b7723/zz_h_slideback.test.ts 1; tests/zz_h_slideback.test.ts on the tree 0 before (the script sets it, 1, and takes it out, 0); "asked back past the pile" in tests/table.slideback.test.ts 1 line, 1 row; vite.config.ts 1 (its include at l.327 reads tests/**/*.test.ts); node_modules/.bin/vitest 1; `fileParallelism`, `maxWorkers`, `testNamePattern` in vitest's help 1 line each; bc 1.
+FLOORS read now: / free 1,891 MB (floor 1,640; the stop 1,600); memory 7,332 MB (floor 5,000); pgrep 0.
+FORECAST LINES:
+G1. exit 0.
+G2. The one row NOT RED: every line of kit/notes/b7723/PAGE.row.md as forecast there (l.450 to l.500). Least sure: l.474, l.499 (heights on the way), l.461, l.496 (a stack named).
+G3. The afterEach l.118 NOT RED (asks [], gets []).
+G4. The print in place of l.449: [6,12,18,24].
+G5. 1 test not red, 11 skipped, of 12.
+G6. SECONDS (the lines that carry seconds): the row under 1 s; the whole start under 15 s; bound 60 s.
+G7. PROCESSES: one vitest, one worker; at most 5 lines by the loop's pgrep.
+G8. LOWS: memory never under 5,000 MB; / never under 1,640 MB.
+A red I did not forecast is mailed first.
