@@ -4436,3 +4436,50 @@ of a riding card's pose and change its turn alone, for Donnie ("Its place is not
 mine would change the y under his pose only where a fold of Donnie's rides lower than both its ends: NOT READ.
 (5) The joiner's 07307998: read as told; not fetched. My papers on 0743e0b4 stand.
 I mail no owner. Nothing named, offered or laid; no src or test of record changed; no make.
+
+45.64 B7289 (6:05 PM MT, Dec 12): THE MAKE, AND THE FORECAST BEFORE THE ONE START. Written before any start.
+THE MAKE (granted, B7289 2): f4ea57888530ae308c5bc308208d8468d27a2f03 on agent/blender-table-trial-foldfloor0743, parent
+0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (the base I took; its handsteps.ts blob is 11d39dd0c32d2492d38283d1e9151b3777373875,
+the lead's for 07307998, which I did not fetch). Made by commit-tree; 1 file, src/scenes/table/handsteps.ts, 10 in, 2 out;
+new blob 1c32b0b571cc98274355b86dc59b91531448f1b9; tests tree 165857a128965b45e1b2f3848811363e52d8e56d as 0743e0b4's.
+Scratch: not named, not offered, not laid. No type check and no build was run on it.
+WHICH FORM (B7289 3). The narrow form of 45.63 (the helper for folds alone, at lines 300, 303 and 315) moves no
+landing and no sound of any move that is not a fold, but by 45.63's sum it moves the landing of 4 of the 10 given-up
+cards one tick sooner, and their sound with them. So it is not the form that moves the fewest. THE FORM MADE moves
+none, by file: a helper `overEnds` beside inHold (lines 285 to 292) and two calls, on the place the reader GIVES OUT
+while the card rides (was line 300) and while it goes on (was line 308). Lines 303 and 315 are not touched: the
+place the go is reckoned from and landingTickOf are as they were. It holds for move.kind "fold" alone, y alone.
+A clip of the height to a floor makes no step longer (|max(a,c) - max(b,c)| is never over |a - b|), so by reckoning
+no step of a fold's card grows.
+FORECAST for the one start (probe zz_listmen, sha256 9181fbc6..., seed 8, cards 7, 21, 37, 47, 48, window 5,700 to
+5,800, to tick 5,800, on f4ea5788 clean), BY SUM with kit/notes/b7289/tools/clip.py.txt from the print of 45.62
+(kit/notes/b7289/facts/clip.forecast.out.txt):
+ F1 exit 0 in about 19 s; bound 23 s (1.21 times). Gates before it: root's free and memory's available each at or
+    over 1,640 MB; no run alive.
+ F2 rows of the five cards drawn under 740.0 on the way: 0 (as it stood 145: 29, 31, 28, 29, 28).
+ F3 least drawn y on the way, cards 7, 21, 37, 47, 48: 740.5, 740.1, 740.1, 740.1, 741.1 mm, each within 0.2 mm
+    (as it stood 701.9, 700.7, 701.3, 701.6, 702.2). The 0.2: the floor is the lower of move.from's and move.to's y,
+    and the sum takes the drawn y at the touch and at rest, which the print shows 0.1 over the world's for 3 cards.
+ F4 at rest from tick 5,767, 5,770, 5,765, 5,767, 5,767: the same ticks as it stood. No landing moves.
+ F5 greatest step going on 45.0, 45.9, 45.1, 47.4, 46.3 mm (as it stood 45.2, 46.1, 45.4, 47.6, 46.5), riding 34.4
+    (34.7), each within 0.3 mm; none over 60.0.
+ F6 every row's x and z as in the print of 45.62 within 0.1 mm; its y the old y or the floor; no row's part differs.
+ F7 the stamps and Sal's steps as in 45.62 (touch 5,724, let go 5,752, cut 5,756).
+A miss on any point is said as a miss with its number. A start ended by its bound or not exit 0: I stop and mail.
+WHAT THE START DOES NOT READ: the other five of the ten cards (seed 10's 38, 46, 7, 8, 49 ride only on fe5aba7b's
+stamp; on 0743e0b4 they go alone and none is under 740.0, 45.59); their start is about 72 s on another tree and is
+not in the grant. For them the floor is by sum alone. Nor any check of record, nor the seat's px.
+THE 13 TEST FILES, BY FILE, NONE RUN (B7289 4). No pinned number that I found is expected to turn red:
+ - scene.sal.handsteps builds "fold v0, v1, v2" (lines 106 to 108) and reads the longest step (bar 60) and leftEarly;
+   a step can only shrink. Its printed "longest" for the three folds may go down; that line is not pinned.
+ - scene.sal.b720-hand-rule steps the fold clips (line 108 on): counts of ticks that move, by part; parts do not change.
+ - table.handsteps (lines 73 to 122, 192, 274) and table.touchtick (146) set the reader against itself or read
+   steps, the touch and leftEarly; before the touch and at the touch the place is not lower than move.from.
+ - men.reach.helpers lines 388 to 400 read, while a thing rides, how far it is from the hold and from the hand's
+   pads (holdMost, padMost). A fold of Donnie's whose hold goes lower than both ends would be drawn farther from his
+   pads than now. Whether he has such a fold: NOT READ. Its users (men.reach, men.followhand, men.moneyhand) are
+   the ones I would name as able to move. Vince's folds go alone (table.handsteps line 379) and are not reached.
+ - table.fansteps, table.touchlate, table.turnshort, table.twonights, scene.sal.b931-gather, scene.sal.body-wholestep,
+   men.moneyhand: no line that names a fold or pins a height of a ride found by grep; NOT RUN.
+(5) THE FLOOR BRINGS NO HOLD NEARER. The cards still ride about 280 to 450 mm from Sal's holds (45.62: L 382.9 to
+447.5 mm at the touch, R 279.8 to 383.7 mm). The floor mends the height alone. The distance stays a found fault.
