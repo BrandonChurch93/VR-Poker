@@ -1,0 +1,32 @@
+# BY FILE, no start (B7359 4b, 4c): the folds in my Dec 11 dump of the stamps (seeds 1 to 24, night.first, the list read, on 0743e0b4):
+# Sal's not yet read, what a probe of them costs by the pace of 45.69, the most that fits under a top of 240 s on two trees, and the
+# count of Vince's and Donnie's fold moves.  python3 rest.py <dump.jsonl>
+import json,collections,sys
+rows=[json.loads(l) for l in open(sys.argv[1])]
+F=collections.OrderedDict()
+for r in rows:
+    if r['kind']=='fold': F.setdefault((r['seat'],r['seed'],r['first']),[]).append(r)
+for seat in ('Sal','Vince','Donnie'):
+    mv=[(k,v) for k,v in F.items() if k[0]==seat]
+    print(seat,'fold moves',len(mv),'cards',sum(len(v) for k,v in mv),'; on seed 1:',[k[2] for k,v in mv if k[1]==1],'; by variant',dict(sorted(collections.Counter(v[0]['variant'] for k,v in mv).items())))
+S={(k[1],k[2]):v for k,v in F.items() if k[0]=='Sal'}
+read={(8,5706),(10,23637),(3,6578),(1,10094)}
+per=(73.690-18.561)/(23720-5800); base=18.561-per*5800
+cost=lambda t: base+per*(t+100)
+seeds=collections.defaultdict(list)
+for k in S: seeds[k[0]].append(k[1])
+tot=sum(cost(max(v)) for v in seeds.values())
+print('Sal, the rest:',len([k for k in S if k not in read]),'folds; by variant',dict(sorted(collections.Counter(v[0]['variant'] for k,v in S.items() if k not in read).items())))
+print('one process a seed to its last fold + 100 ticks:',len(seeds),'processes a tree, by sum',round(tot),'s a tree,',round(2*tot),'s on two; the longest',round(max(cost(max(v)) for v in seeds.values())),'s')
+B=109; best={0:(0,[])}
+for s,ts in sorted(seeds.items()):
+    ts=sorted(ts); nb=dict(best)
+    for i,t in enumerate(ts):
+        c=int(round(cost(t)*10)); gain=sum(1 for x in ts[:i+1] if (s,x) not in read)
+        for used,(g,sel) in best.items():
+            u=used+c
+            if u<=B*10 and (u not in nb or nb[u][0]<g+gain): nb[u]=(g+gain,sel+[(s,t)])
+    best=nb
+u,(g,sel)=max(best.items(),key=lambda kv:(kv[1][0],-kv[0]))
+print('the most under',B,'s a tree (top 1.10 times the sum, two trees, under 240 s):',g,'folds not yet read in',len(sel),'processes a tree,',u/10,'s a tree')
+for s,t in sel: print('  seed',s,'to tick',t+100,'about',round(cost(t),1),'s: folds at',[(x,'variant %d'%S[(s,x)][0]['variant'],'cards '+','.join(c['id'] for c in S[(s,x)])) for x in sorted(seeds[s]) if x<=t])
