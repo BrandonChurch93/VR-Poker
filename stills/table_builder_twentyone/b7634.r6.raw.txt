@@ -1,0 +1,40 @@
+62149 stack.Vince.6 378.29,815.00,66.84 path air
+62149 stack.Donnie.18 346.12,821.00,10.91 path air
+62150 stack.Vince.6 381.42,815.00,67.16 path air
+62150 stack.Donnie.18 346.37,821.00,10.91 rest table
+62151 stack.Vince.6 384.07,815.00,67.43 path air
+62151 stack.Donnie.18 346.37,821.00,10.91 rest table
+62152 stack.Vince.6 386.24,815.00,67.66 path air
+62152 stack.Donnie.18 346.37,821.00,10.91 rest table
+62153 stack.Vince.6 387.93,815.00,67.83 path air
+62153 stack.Donnie.18 346.37,821.00,10.91 rest table
+62154 stack.Vince.6 389.13,821.00,67.95 path air
+62154 stack.Donnie.18 346.37,821.00,10.91 rest table
+62155 stack.Vince.6 389.86,821.00,68.03 path air
+62155 stack.Donnie.18 346.37,821.00,10.91 rest table
+62156 stack.Vince.6 390.10,821.00,68.05 rest table
+62156 stack.Donnie.18 346.37,821.00,10.91 rest table
+62157 stack.Vince.6 390.10,821.00,68.05 rest table
+62157 stack.Donnie.18 346.37,827.00,10.91 rest table
+62158 stack.Vince.6 390.10,821.00,68.05 rest table
+62158 stack.Donnie.18 346.37,827.00,10.91 rest table
+--
+52489 stack.Donnie.0 -393.45,833.00,23.21 path air
+52489 stack.You.13 -395.91,833.00,27.62 path air
+52489 stack.Sal.9 -387.07,833.00,28.50 path air
+52490 stack.You.13 -396.15,833.00,27.62 rest table
+52490 stack.Sal.9 -390.20,839.00,28.85 path air
+52491 stack.Donnie.0 -396.35,839.00,23.45 path air
+52493 stack.Donnie.0 -397.32,839.00,23.53 rest table
+52493 stack.Sal.9 -396.70,845.00,29.58 path air
+52496 stack.Sal.9 -398.86,845.00,29.82 rest table
+52503 stack.Sal.9 -398.86,842.99,29.82 rest air
+52504 stack.Sal.9 -398.86,839.00,29.82 rest table
+last row: 52497 stack.You.13 -396.15,833.00,27.62 rest table
+last row: 52500 stack.Donnie.0 -397.32,839.00,23.53 rest table
+last row: 52512 stack.Sal.9 -398.86,839.00,29.82 rest table
+--
+way ends: 52499 stack.Vince.2 -346.49,827.00,84.09
+way ends: 52502 stack.Sal.13 -398.53,857.00,25.00
+way ends: 52505 stack.You.14 -350.62,833.00,89.77
+way ends: 52508 stack.Donnie.19 -353.91,839.00,88.85

@@ -1,0 +1,161 @@
+B7634 (7): ON PAPER, ZERO STARTS. The second table builder.
+Written 4:54:51 AM MT. NOT CAST by the first table. Headset:
+UNKNOWN against every time. Nothing here is called MET.
+
+MY MISSES FIRST
+ m1. Three forecasts FELL (N1 by one, N4, N5; below). Each
+     was written into the reads file (a33f7e98) before any
+     further read.
+ m2. Round 6 printed more than it named: stack.You.13 and the
+     ways that end from 52,496 in the pot at 52,447.
+ m3. Round 1 named three lines of my probe; not read.
+ m4. The steps' ticks of B7627 are set beside this read's
+     "way ends" lines BY HAND from two raw files, not by a
+     script: said where it is used.
+ m5. One read not named first: by awk, the tick the way of
+     stack.Donnie.21 ends in the pot at 62,095 (62,138), at
+     4:54 AM. It stays as a reading.
+GUARD: nothing in B7634 differs from my paper.
+
+READS, each named in a pushed line first, but m2: 9a561f3d
+ (round 1), b901ee5b (2), 5d5743e7 (3), b4e69e5d (4), b90c41d2
+ (5), 362c7c12 (the script with its forecast, before the
+ run), a33f7e98 (the fall; round 6). Files: b7634.reads.txt,
+ b7634.py.txt, b7634.raw.txt (105 lines), b7634.r6.raw.txt.
+
+(i) WHAT underYet READS AND WHAT THE WORLD HOLDS
+ BY FILE, on cea4e0a2 (the tree of the print):
+ a. Drawn at its end a stack stands at pathAt(end).p[1] +
+    underYet (onmove.ts l.66 to 70).
+ b. pathAt(end).p[1] is the top of what LIES under the place
+    now (cards.ts l.202, pileAt; l.227). The pile's rule
+    passes by every thing on a way (things.ts l.652; l.169).
+ c. underYet (onmove.ts l.40 to 58) reads a COUNT: every
+    other stack on a way of the clock, in no hand, whose
+    way's end tick (pathT0 + pathFly + pathSlide, cards.ts
+    l.171) is before this one's (on one tick: the earlier of
+    the list) and whose outline, laid at its own end place
+    and turned as it ends, holds this one's end place
+    (footprintHolds). Each adds its own thickness, 6 mm: a
+    SUM.
+ d. What the world holds on that tick of each stack still to
+    be laid: its end place, its turn, its end tick, its
+    place in the list. It does NOT hold its rest height: that
+    is made on the tick it is laid (cards.ts l.363 to 365,
+    layAt), on the HIGHEST top under its middle then, "not a
+    sum" (things.ts l.415 to 418).
+ MEASURED by file on the two kept prints, no start: in
+ /home/user/prints, python3 /tmp/b7634.py
+  b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+  b7494.p4.potcast.1679c4e3.s2.ticks.txt   EXIT 0.
+ The world's place and path word are the same in both prints
+ on all 14,194 rows both hold, so on the tick E a piece is
+ first drawn at its end:
+  u    = cea4e0a2's drawn height - 1679c4e3's = underYet's
+         read; need = last drawn height - 1679c4e3's.
+ Compared 197 of 200 (3 are not at their end on E in
+ 1679c4e3). u is a whole multiple of 6.000 in 197 of 197.
+  u = need     185  (u of 0: 103; 6: 29; 12: 27; 18: 21;
+                     24: 4; 30: 1)
+  u over need    6  (the 6 high ends)
+  u under need   6  (the 6 low ends)
+ THE 6 HIGH ENDS (stacks counted, stacks needed):
+  Donnie.5, pot 22,653: 4, 2. Pile now 773. Two counted,
+   Donnie.12 and Donnie.2, come to rest at 761 and 767,
+   under the height asked: they add nothing to the top.
+  Vince.5, pot 22,653: 2, 0. The same two.
+  Donnie.8, pot 48,545: 3, 2. Pile now 797. Two counted,
+   Donnie.21 and Donnie.20, both rest at 797, one beside the
+   other (6.3 and 70.8 mm off): 12 by the sum, 6 by the top.
+  Vince.14, pot 48,545: 4, 3. The same two.
+  You.2, pot 62,095: 1, 0. Pile now 797. Donnie.38 rests at
+   791, under the height asked.
+  Sal.9, pot 52,447: 2, 1. Its read was its rest: drawn 845
+   on E, laid at 845 on 52,496. THE WORLD then lowers it:
+   842.99 in the air on 52,503, 839 on 52,504 (round 6).
+ So 5 high ends are the sum where the world takes the top; 1
+ is the world's own move after the rest.
+ THE 9 STEPS DOWN: each falls on the tick the way of a
+ counted stack ends without raising the top (by hand, m4):
+ 22,708 twice (Donnie.12), 22,711 twice (Donnie.2), 22,720
+ (Vince.5), 48,582 twice (Donnie.21), 62,126 (Donnie.38),
+ 62,138 (Donnie.21 of that pot). 9 of 9.
+ THE 6 LOW ENDS (counted, needed):
+  Donnie.17, pot 48,545: 3, 4. Pile now 797. It rests on
+   Vince.14 (815), which rests on Donnie.8 (809), which
+   rests 12 over the pile now, on a stack that does not hold
+   Donnie.17's end and is not counted (by the heights:
+   Vince.9, at 803).
+  Donnie.0, pot 52,447: 3, 5. You.13: 2, 4. Vince.5: 1, 2.
+  Donnie.18: 2, 3. Pile now 809 for all four. Each rests on
+   a counted stack that itself rests higher than this
+   place's top now would lay it (Sal.14 at 815, Vince.5 at
+   821, not at 809): what is under IT is not counted.
+  Vince.4, pot 62,095: 1, 2. It rests on Donnie.18, laid at
+   821 on 62,150 and LIFTED BY THE WORLD to 827 on 62,157,
+   the tick after stack.Vince.6's way ends (62,156; it rests
+   at 821, 72.0 mm off) (round 6).
+ So 5 low ends are a stack UNDER a counted stack that the
+ count does not see; 1 is the world's lift after a rest.
+ THE 7 RISES by tick: NOT set beside the ways' ends, but
+ Donnie.18's on 62,157 (the world's lift). UNKNOWN beyond.
+ THE TOP RULE, read with the others' own rest heights (P_lo
+ with the outlines that hold for sure, 31.5 mm; P_hi with
+ those that may, to 74.03 mm; the print holds no turn): the
+ last height lies in [P_lo, P_hi] for 194 of 197; over P_hi
+ 2 (Donnie.18 and Vince.4, pot 62,095: the world's lift);
+ under P_lo 1 (Sal.9: the world's lowering).
+ FORECAST: N1 FELL by one (end tick the same in 189, not 190
+ or more). N2 STOOD. N3 STOOD. N4 FELL (You.2 has one such
+ stack, not two; u / 6 in the range 6 of 6). N5 FELL (194 of
+ 197, not 200 of 200; 2 over, 1 under). R1 to R3 STOOD.
+ FOUND on prints of MY SCRATCH TREES, NOT MENDED: the world
+ moves a stack 6 mm after its rest, twice in 200 pieces
+ (Donnie.18 up on 62,157; Sal.9 down on 52,503 to 52,504).
+ Why: UNKNOWN by this read. The game as joined: UNKNOWN.
+
+(ii) ONE RULE FOR 200 OF 200, ten lines
+ 1. By file, yes for the layings: on tick E the world holds
+  each end place, turn, end tick and list place; the lay
+  order is end tick, then list (cards.ts l.355). A rule that
+  lays them ahead so, each on the highest top under its
+  middle (not a sum), gives each its rest height. By the
+  prints 194 of 197 lie in its range; to one number: NOT
+  MEASURED. 2. Missing: (a) the world's own moves after a
+  rest (3 of 197); (b) ways off the clock, stacks in a hand:
+  no end tick; (c) a way begun after E that ends first; (d)
+  its cost a draw. (b) to (d): NOT MEASURED.
+
+(iii) THE ONE START I WOULD ASK FOR, IF ANY
+ What: the second print on seed 2, on cea4e0a2 alone, the
+ probe (untracked, mine) made to write beside each row the
+ turn, the end tick, the list place and, on E, the height
+ the top rule laid ahead gives. No line under src.
+ It would settle: to one number, on how many of 200 the top
+ rule laid ahead gives the last height on E; and whether
+ the 3 moves after a rest are all it misses.
+ OUTCOMES, worded before it:
+  O1. 200 of 200: one rule does it on seed 2.
+  O2. 197 of 200, the 3 being Donnie.18 and Vince.4 (62,095)
+      and Sal.9 (52,447): my forecast. The layings are
+      enough but for the world's moves after a rest.
+  O3. Fewer than 197: something else is missing; each piece
+      named with what lay under it and was not laid ahead.
+ SECONDS: low 215 (STATED: my note of the kept print on seed
+ 2), high 394 (MEASURED: the kept start on seed 1987,
+ b7622.run.txt); what the laying ahead adds in the probe:
+ UNKNOWN, so a bound of 590 (1.5 x 394). LEAST MEMORY: 6,361 MB on the available
+ column in that kept start (MEASURED there, read each
+ second); floor 1,640 MB. I do not ask for it here.
+
+STANDING, as B7627 (5) and B7634 (6): the 9 steps down (seed
+ 2), the 8 (seed 1987), the step of 97.68 mm (seed 2, C) and
+ of 57.722 mm (seed 1987, C) are findings on MY SCRATCH
+ TREES, FOUND, NOT MENDED there. N, C and OLD stay scratch;
+ nothing is offered. The rise of 6.000 mm stands on 07307998
+ by the print b7441: FOUND, NOT MENDED, no picture. The
+ choice of ends is the lead's and open.
+NOT DONE, as ruled: no start; no line under src, config or
+ tests; no build; no film; no word to another builder, a
+ reader or the clerk; nothing inside references/approved.
+ Nothing named, offered or laid. Nothing chosen.

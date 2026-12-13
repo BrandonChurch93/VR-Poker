@@ -71,3 +71,10 @@ ROUND 6, the last: by awk on b7474.p3.potcast.cea4e0a2.s2.ticks
   from 845 to 839 after its way has ended. R3 each such tick
   is the tick, or the tick after, another stack's way ends.
  And b7622.run.txt whole (8 lines), for the memory read.
+
+ROUND 6 MADE as named (b7634.r6.raw.txt; You.13 and the ways
+ that end from 52,496 were printed too: beside the naming).
+ R1 STOOD. R2 STOOD. R3 STOOD. Written 4:54:51 AM MT.
+ Beside the rounds, not named first: by awk, the tick the way
+ of stack.Donnie.21 ends in the pot at 62,095 (62,138), read
+ between my clock reads of 4:53:25 and 4:54:54 AM.
