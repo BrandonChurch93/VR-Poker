@@ -1,0 +1,53 @@
+== VINCE mid: place (-0.19, 0.93, -0.12) aim (-0.376, 0.765, 0.02) angle 40 deg | eye to aim 285 mm, looks 35.3 deg down | frame at the aim 369 by 208 mm, 7.4 px a mm
+  target pads mid (-0.376, 0.754, 0.02): frame x +0.00 y -0.08 (inside is -1 to +1), 292 mm deep
+  target wrist (-0.475, 0.849, 0.064): frame x +0.12 y +1.10 (inside is -1 to +1), 323 mm deep
+  target pile0 top, centre side, -z end (-0.3625, 0.794, -0.042): frame x +0.28 y -0.05 (inside is -1 to +1), 229 mm deep
+  target pile0 top, centre side, +z end (-0.3625, 0.794, 0.092): frame x -0.34 y +0.40 (inside is -1 to +1), 295 mm deep
+  target pile0 foot, centre side, middle (-0.3625, 0.741, 0.025): frame x -0.06 y -0.23 (inside is -1 to +1), 293 mm deep
+  target pile0 top middle (-0.394, 0.794, 0.025): frame x +0.04 y +0.33 (inside is -1 to +1), 283 mm deep
+  Vince's glass (key 16): 23 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 36 mm | nearest to the eye 192 mm
+  Vince's roll 0 (key 17): 26 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 12 mm | nearest to the eye 182 mm
+  a second roll if he has one: 5 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 68 mm | nearest to the eye 167 mm
+  a third roll if he has one: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 125 mm | nearest to the eye 173 mm
+  Vince's pile 1 (-0.350, 0.088), 9 high: 32 of 32 rim points in the frame | between the eye and: pads mid, pile0 top, centre side, +z end, pile0 foot, centre side, middle | least gap to an eye line 0 mm | nearest to the eye 231 mm
+  the pot's disc, to 0.81 high: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 113 mm | nearest to the eye 140 mm
+  the ashtray (key 6): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 158 mm | nearest to the eye 285 mm
+  the keys (key 5): 32 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 82 mm | nearest to the eye 380 mm
+  the lamp chain's handle: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 399 mm | nearest to the eye 399 mm
+  the player's money, 17 high: 7 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 131 mm | nearest to the eye 357 mm
+  Vince's row of cards if laid, flat: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 79 mm | nearest to the eye 189 mm
+  the deck (key 11): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 295 mm | nearest to the eye 296 mm
+  Sal's money: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 119 mm | nearest to the eye 149 mm
+== DONNIE mid: place (0.17, 0.93, 0.12) aim (0.357, 0.762, 0.035) angle 40 deg | eye to aim 265 mm, looks 39.3 deg down | frame at the aim 343 by 193 mm, 7.9 px a mm
+  target pads mid (0.357, 0.749, 0.04): frame x +0.03 y -0.11 (inside is -1 to +1), 272 mm deep
+  target wrist (0.433, 0.829, -0.039): frame x -0.18 y +1.05 (inside is -1 to +1), 300 mm deep
+  target pile0 top, centre side, -z end (0.3115, 0.776, -0.06): frame x -0.64 y +0.10 (inside is -1 to +1), 255 mm deep
+  target pile0 top, centre side, +z end (0.3115, 0.776, 0.074): frame x +0.12 y -0.33 (inside is -1 to +1), 212 mm deep
+  target pile0 foot, centre side, middle (0.3115, 0.741, 0.007): frame x -0.27 y -0.38 (inside is -1 to +1), 256 mm deep
+  target where the pads go in, pile0 top (0.357, 0.776, 0.04): frame x +0.03 y +0.10 (inside is -1 to +1), 255 mm deep
+  Donnie's glass (key 18): 21 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 71 mm | nearest to the eye 327 mm
+  Donnie's roll 0 (key 19): 32 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 36 mm | nearest to the eye 318 mm
+  the whiskey bottle (key 3): 4 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 78 mm | nearest to the eye 159 mm
+  the player's glass (key 2): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 193 mm | nearest to the eye 208 mm
+  the lighter (key 7): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 178 mm | nearest to the eye 272 mm
+  die (0.088, 0.158): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 176 mm | nearest to the eye 191 mm
+  die (0.131, 0.145): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 145 mm | nearest to the eye 177 mm
+  the pot's disc, to 0.81 high: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 90 mm | nearest to the eye 133 mm
+  Donnie's pile 1 (0.388, 0.070), 6 high: 32 of 32 rim points in the frame | between the eye and: pads mid | least gap to an eye line 0 mm | nearest to the eye 214 mm
+  Donnie's row of cards if laid, flat: 14 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 0 mm | nearest to the eye 214 mm
+  the discards (key 12), flat: 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 165 mm | nearest to the eye 328 mm
+  top up stack in the air (0.449, 0.832, 0.030): 15 of 32 rim points in the frame | between the eye and: wrist | least gap to an eye line 0 mm | nearest to the eye 239 mm
+  top up stack in the air (0.454, 0.902, 0.001): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 46 mm | nearest to the eye 235 mm
+  top up stack in the air (0.487, 0.932, 0.007): 0 of 32 rim points in the frame | between the eye and: none | least gap to an eye line 87 mm | nearest to the eye 263 mm
+  Vince | eye line to pads mid: enters pile 0's box 20 mm before the target | enters pile 1's box never
+  Vince | eye line to wrist: enters pile 0's box never | enters pile 1's box never
+  Vince | eye line to pile0 top, centre side, -z end: enters pile 0's box never | enters pile 1's box never
+  Vince | eye line to pile0 top, centre side, +z end: enters pile 0's box never | enters pile 1's box never
+  Vince | eye line to pile0 foot, centre side, middle: enters pile 0's box never | enters pile 1's box 15 mm before the target
+  Vince | eye line to pile0 top middle: enters pile 0's box never | enters pile 1's box never
+  Donnie | eye line to pads mid: enters pile 0's box 41 mm before the target | enters pile 1's box never
+  Donnie | eye line to wrist: enters pile 0's box never | enters pile 1's box never
+  Donnie | eye line to pile0 top, centre side, -z end: enters pile 0's box never | enters pile 1's box never
+  Donnie | eye line to pile0 top, centre side, +z end: enters pile 0's box never | enters pile 1's box never
+  Donnie | eye line to pile0 foot, centre side, middle: enters pile 0's box never | enters pile 1's box never
+  Donnie | eye line to where the pads go in, pile0 top: enters pile 0's box never | enters pile 1's box never
