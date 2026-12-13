@@ -1,0 +1,23 @@
+b7348 words, the second mouth's builder, written before the runs. B7348 (5): by file, no start.
+It calls nothing MET. The limit 37, 36 is STATED by the lead, not a rule of the kit.
+
+WHAT GOES, one process at a time, each tool pushed before its run:
+ 1. c291.py (new) q1: X the head of b9939e9f (54b92e77, /tmp/l99/rk11), Y the head of 708fd2123 (fca90539, /tmp/l99/rk12): how many targets
+    truly differ, by the order map and by the second read (a row differs only if it differs from every row of X at its place).
+ 2. c291.py q2, the check on the tool: X the head of 708fd2123, Y /tmp/h6640/head.scratch.glb. By place alone (c288.py y5) 31 targets showed.
+ 3. c292.py (new) r1: the lines that name jawOpen in the three steps of the make as they stand in /tmp/s113/mouth (bcbbbe7c's):
+    make_piece.py, fit_mouth.py, teeth_nodes.py. r2: the lines of make_piece.py and teeth_nodes.py that name targets.
+    teeth_nodes.py and make_piece.py are not mine: read, no line changed.
+
+FORECAST, before the runs:
+ q2: 0 or 1 target differs (jawOpen, 2 rows, 0.0015 mm, as y5 had it). If q2 shows more than 2 targets by the second read, the tool's
+     second read is called NOT TRUSTED and q1 is given as NOT READ.
+ q1: by the second read 4 to 12 targets differ: the four skin targets (viseme_aa, jawOpen, mouthLowerDownLeft, mouthLowerDownRight) and
+     up to 8 more at chin and lip. The order map leaves out the rows at places with unlike counts (the two files hold 15,723 and 15,756 rows).
+ r1: fit_mouth.py names jawOpen and changes the skin's jawOpen rows at the mouth's edge; the other two steps name it in no line that writes
+     a target of the skin. If so: the step is my fit. If fit_mouth.py holds no such line: NOT READ, and I say so.
+
+No start, no draw, no make in this leaf. Nothing named, offered or laid. No file changed. Nothing deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
