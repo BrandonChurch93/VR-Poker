@@ -1,0 +1,30 @@
+DISK 1,889 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@@ MT.
+ASKED (B7726 5): why a lander under H rests with no stack holding its middle, my count by sum; a forecast for each file not run; H's column; the form H would need.
+FOUND: H sets the height at ONE line, so a lander stands on an edge. One more line of record forecast RED under H: tests/table.twonights.test.ts l.181. The form that lands beside is TALLER than H by sum.
+PAPER: agent/blender-table-trial-payhold0743 642f62bffd24c9b32b95b2bc192bf6ec27c4e9e6: kit/notes/b7726/PAGE.h.md, sum.py.txt, sum.out.txt. No start.
+GUARD: one difference. On 07307998 you carry 12 levels, 809.00; my sum gives 11 levels, 803.00. My sum lands the stacks in the order sent; the night's order is UNKNOWN to me.
+
+THE SUM is mine (no line of the repo run): ONE fill of 34 stacks.
+(i) BY FILE, tree 13599457:
+- The height: things.ts l.693 (pileUnderAt). For two pot stacks it asks outlinesCross (l.395) in place of footprintHolds: the lander's top is the top of the HIGHEST lying pot stack whose outline it crosses or touches. l.628 asks the same while it moves.
+- So at the laying it always stands on a stack one level under, never on none; that stack need only touch it.
+- BY SUM, config seed 1987: 21 levels, the top's middle 863.00 mm, most at one level 3. The same three as the second table's print, by another road.
+- MY COUNT: 21 of 33 above the first level have no stack one level under holding their middle; all 21 have it over a pot stack two levels down or more. Face over stacks one level under: least 0.8 %, median 12.4 %, most 75.0 %.
+- Beside his 100 of 188: 12 fills by my reckoning; twelve of 16 and 17 sum to 96; one of 34, ten of 15, one of 16 to 99. The exact sum needs the 12 sizes: UNKNOWN.
+- With seed 2 in potPlace: 24 levels, 881 mm: not his. So his heap's places are config seed 1987's (money.ts l.110), not the night's: RECKONED.
+(ii) FORECAST, by grep and file, not by a run:
+- RED: table.twonights l.181 asks [0, 0, 0] stacks "drawn standing in the air". The row reckons for itself (l.102) the foot over what HOLDS ITS MIDDLE and counts over 2 mm. The pot's stacks stand so until the winner's touch (index.ts l.171). It HOLDS A RULE; pins no found fault.
+- NOT RED: the other 11 of tests/table.* and hands.betpile-men l.135, each by its line on the page (sim l.159 and layout l.243 ask the engine's own rule; rideover l.643, l.644 ask places, and H moves none).
+- UNKNOWN: the other hands' and men's files (159).
+(iii) COLUMN: 21 levels, top face 126 mm over the felt (my sum today 66; his print 72).
+- A man's hand on its way: no file of the table's says: UNKNOWN. His hold point is 200 mm up.
+- The player's line over 126 mm at the middle meets the felt at z -0.339; over today's 72 mm at z -0.167. The deck lies at z -0.367. What of Sal is hidden: UNKNOWN.
+(iv) THE FORM (not typed): things.ts as on 07307998; in money.ts freePotPlace (l.193) a place is free only if its outline crosses no heap stack at its resting level or higher. Lines FORECAST 18 to 24.
+- BY SUM: 0 pairs crossing; every lander held at its middle or on the felt; 22 levels, 132 mm (H 126).
+- FORECAST: slideback l.449 and l.118 NOT RED: the row lays by layAt (l.442; my page says l.440, a slip), not toPot. twonights l.181 not red. potfree: UNKNOWN.
+SLIP: I read src/core/random.ts l.87 to l.98, not named first.
+
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat c27610f7193f0efcafed8e5465566a4dcea8a9b3 10:27:07 AM, BY HAND: the loop's beat 15 did not log (cause UNKNOWN; the loop lives); next by 10:40:28. 5. No test of record changed, no build, no start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 642f62bf, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
