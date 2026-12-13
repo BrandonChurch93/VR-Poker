@@ -5019,3 +5019,21 @@ RULE for item 295, pushed before anything else (B7423 1), no page start before t
 - (d) one line each from numbers already on my paper (items 292 to 294); a number is given only where a run or a read holds it.
 - (2) if the named f lies in 0.50 to 0.79 and the means stand: ONE start, tool one_run_one_text_given_at_run_time.tool.mjs, the same switch with f in place of 0.8; forecast from the same script, pushed first. Seconds: low 105 s, high 130 s; bound 162 s. Memory's least forecast 2,100 to 2,450 MB; floor 1,600.
 - Seconds of the script: low 2 s, high 20 s; bound 25 s by timeout.
+
+## B7423 (2): the forecast, pushed before the ONE start, 10:01 PM MT Dec 12
+
+The paper of (1) is `B7423_1_ONE_SHORT_PAPER.md`. NAMED by the
+MODEL: red times 0.67. ONE start, run X by the run switch, no
+commit; tool `one_run_one_text_given_at_run_time.tool.mjs`;
+seat, tick and view as still A. FORECAST (the MODEL at 0.67
+carried by its own miss at 0.8), HELD ranges beside each:
+- count in the first box beside 2,144: 477; HELD 400 to 560.
+- of A's 2,144 that stay: 415; HELD 340 to 490.
+- H over A's px: 2.455; HELD 2.38 to 2.53.
+- H at the front cheek: 2.257; HELD 2.235 to 2.280.
+- the front cheek's three means: 200.4, 135.4, 106.5; HELD each
+  within 1.5.
+- the first box's three means: 169.0, 119.7, 90.9; HELD each
+  within 1.5.
+- seconds: low 105, high 130; bound 162 by timeout. Memory's
+  least: 2,100 to 2,450 MB; the tool stops under 1,600 MB.

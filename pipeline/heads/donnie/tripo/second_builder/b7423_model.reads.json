@@ -1,0 +1,164 @@
+{
+ "target": 2.153,
+ "within5PercentAtOrUnder": 2.2607,
+ "copysMeans": [
+  174.6,
+  122.4,
+  109.1
+ ],
+ "named": {
+  "f": 0.67,
+  "H_frontCheek": 2.2606,
+  "frontCheekMeans": [
+   200.0,
+   135.0,
+   106.2
+  ],
+  "frontCheekMeansScaledToTheCopysGreen": [
+   181.3,
+   122.4,
+   96.3
+  ],
+  "H_As2144": 2.5166,
+  "firstBoxDeepRed": 551,
+  "ofAs2144Stay": 484,
+  "widerBoxDeepRed": 1196,
+  "firstBoxMeans": [
+   169.8,
+   119.3,
+   90.6
+  ],
+  "meansOnAs2144": [
+   133.5,
+   86.5,
+   60.0
+  ]
+ },
+ "inTheRange0.50To0.79": true,
+ "asItStands_f1": {
+  "f": 1.0,
+  "H_frontCheek": 2.8282,
+  "frontCheekMeans": [
+   226.3,
+   137.9,
+   108.7
+  ],
+  "frontCheekMeansScaledToTheCopysGreen": [
+   200.9,
+   122.4,
+   96.5
+  ],
+  "H_As2144": 3.6808,
+  "firstBoxDeepRed": 2144,
+  "ofAs2144Stay": 2144,
+  "widerBoxDeepRed": 4381,
+  "firstBoxMeans": [
+   193.5,
+   120.9,
+   92.2
+  ],
+  "meansOnAs2144": [
+   161.0,
+   87.5,
+   61.2
+  ]
+ },
+ "at0.8": {
+  "f": 0.8,
+  "H_frontCheek": 2.5238,
+  "frontCheekMeans": [
+   212.0,
+   136.0,
+   107.2
+  ],
+  "frontCheekMeansScaledToTheCopysGreen": [
+   190.8,
+   122.4,
+   96.5
+  ],
+  "H_As2144": 3.0067,
+  "firstBoxDeepRed": 833,
+  "ofAs2144Stay": 785,
+  "widerBoxDeepRed": 1997,
+  "firstBoxMeans": [
+   180.4,
+   119.8,
+   91.3
+  ],
+  "meansOnAs2144": [
+   145.4,
+   86.7,
+   60.3
+  ]
+ },
+ "sweepHFrontCheek": {
+  "0.79": 2.5047,
+  "0.78": 2.4843,
+  "0.77": 2.4661,
+  "0.76": 2.4478,
+  "0.75": 2.4285,
+  "0.74": 2.4085,
+  "0.73": 2.3879,
+  "0.72": 2.3679,
+  "0.71": 2.346,
+  "0.7": 2.3245,
+  "0.69": 2.3029,
+  "0.68": 2.2818,
+  "0.67": 2.2606,
+  "0.66": 2.2393,
+  "0.65": 2.218,
+  "0.64": 2.1958,
+  "0.63": 2.1713,
+  "0.62": 2.1466,
+  "0.61": 2.1227,
+  "0.6": 2.0971,
+  "0.59": 2.0708,
+  "0.58": 2.0455,
+  "0.57": 2.0185,
+  "0.56": 1.9924,
+  "0.55": 1.9676,
+  "0.54": 1.942,
+  "0.53": 1.9154,
+  "0.52": 1.888,
+  "0.51": 1.8607,
+  "0.5": 1.8317,
+  "0.49": 1.8031,
+  "0.48": 1.774,
+  "0.47": 1.7433,
+  "0.46": 1.7127,
+  "0.45": 1.6829,
+  "0.44": 1.6517,
+  "0.43": 1.6201,
+  "0.42": 1.5898,
+  "0.41": 1.5575,
+  "0.4": 1.5243
+ },
+ "theHeadsPicture": {
+  "sha256_8": "b0983c35",
+  "size": [
+   2048,
+   2048
+  ],
+  "texels": 4194304,
+  "maskOver0.5": 3547603,
+  "maskUnder0.01": 635832,
+  "darkTexelsLevelUnder0.14": 633624,
+  "ofTheDarkWithMaskOver0.01": 0,
+  "meshes": [
+   "eyeball_L",
+   "eyeball_R",
+   "hair",
+   "head",
+   "gums",
+   "teeth_lower",
+   "teeth_upper"
+  ],
+  "materialOfHead": "donnie_clay_face"
+ },
+ "means": {
+  "redLessTheCopys": 6.7,
+  "blueLessTheCopys": -12.8,
+  "stands": true
+ },
+ "seconds": 5.1
+}
