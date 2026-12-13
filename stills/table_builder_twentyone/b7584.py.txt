@@ -1,0 +1,58 @@
+# B7584 (6): F1 to F4 and C1 by the print; the step of 97.68 mm in parts.
+# usage: python3 /tmp/b7584.py <terms file> <NEW ticks file> <OLD ticks file>
+import sys, math
+terms, new, old = sys.argv[1:4]
+R = {}
+for line in open(terms):
+    c = line.rstrip("\n").split("\t")
+    if not c[0].isdigit(): continue
+    R[(int(c[0]), c[1])] = c
+ME = "stack.Donnie.18"; V4 = "stack.Vince.4"; POT = ["Donnie.18","Donnie.20","Donnie.21","Donnie.38","Sal.5","Vince.4","Vince.6","Vince.7","Vince.9","You.2","You.4","You.5"]
+ticks = sorted({k[0] for k in R})
+print("terms rows %d, ticks %d to %d, ids %d; rows that say THREW or NOT IN THE LIST: %d" % (len(R), ticks[0], ticks[-1], len({k[1] for k in R}), sum(1 for c in R.values() if len(c) < 18)))
+f = lambda c, i: float(c[i])
+# F1
+gh = {round(f(R[(t, ME)], 8) + f(R[(t, ME)], 9), 2) for t in ticks}
+pile = {t: f(R[(t, ME)], 10) for t in ticks}
+print("F1 %s: ground + half on the %d ticks: %s; pileAt on 62121..62128: %s" % (ME, len(ticks), sorted(gh), sorted({pile[t] for t in range(62121, 62129)})))
+print("   pileAt by tick: " + " ".join("%d:%.0f" % (t - 62000, pile[t]) for t in ticks))
+# F2
+uy = {t: (f(R[(t, ME)], 12), R[(t, ME)][13]) for t in ticks}
+print("F2 %s: underYet on 62121..62125: %s; on 62126: %s" % (ME, sorted({uy[t] for t in range(62121, 62126)}), uy[62126]))
+print("   underYet by tick: " + " ".join("%d:%.0f" % (t - 62000, uy[t][0]) for t in ticks))
+print("   landing height by tick: " + " ".join("%d:%.0f" % (t - 62000, f(R[(t, ME)], 14)) for t in ticks))
+# F3
+c = R[(62125, ME)]; top = c[17].split(" ")[0]
+print("F3 %s on 62125: lying flat things that hold its place %s; the highest: %s; one of the pot's 12: %s" % (ME, c[16], top, top.split("@")[0] in POT))
+# F4
+for t in (62125, 62126):
+    a = R[(t, V4)]; b = R[(t, ME)]
+    xa = [float(v) for v in a[7].split(",")]; xb = [float(v) for v in b[7].split(",")]
+    print("F4 tick %d: %s pile %s, pathAt end %s, underYet %s (%s), landing %s | %s landing %s | %s under by %.2f mm, %.2f mm flat apart" % (t, V4, a[10], a[11], a[12], a[13], a[14], ME, b[14], V4, f(b, 14) - f(a, 14), math.hypot(xa[0]-xb[0], xa[1]-xb[1])))
+# other pieces whose landing is under ME's by more than 1e-3 mm and within 25 mm flat, by tick
+print("pieces on a way, with a later pathEnd than %s's, whose landing height is under its by the print and whose place is within 25 mm flat:" % ME)
+for t in range(62119, 62136):
+    b = R[(t, ME)]; xb = [float(v) for v in b[7].split(",")]; got = []
+    for (tt, k), a in R.items():
+        if tt != t or k == ME or a[3] != "path" or b[3] != "path": continue
+        xa = [float(v) for v in a[7].split(",")]
+        if int(a[4]) > int(b[4]) and f(a, 14) < f(b, 14) - 1e-3 and math.hypot(xa[0]-xb[0], xa[1]-xb[1]) <= 25: got.append("%s (end %s, landing %s)" % (k.replace("stack.", ""), a[4], a[14]))
+    print("   %d: %s" % (t, "; ".join(got) if got else "-"))
+# the step in parts, from the two ticks files
+def drawn(path):
+    on = False; d = {}
+    for line in open(path):
+        if line.startswith("PUSH"): on = "Donnie's pot at 62095" in line; continue
+        if not on: continue
+        c = line.rstrip("\n").split("\t")
+        if len(c) > 5 and c[1] == ME and c[4] != "not drawn": d[int(c[0])] = [float(v) for v in c[4].split(",")]
+    return d
+N = drawn(new); O = drawn(old)
+d3 = lambda a, b: math.dist(a, b); fl = lambda a, b: math.hypot(a[0]-b[0], a[2]-b[2])
+print("THE STEP IN PARTS (drawn places, mm; NEW = 2496666c, OLD = cea4e0a2)")
+for t in range(62120, 62128):
+    print("   %d NEW %s OLD %s | NEW behind OLD: %.2f mm (flat %.2f, height %.2f)" % (t, ",".join("%.2f" % v for v in N[t]), ",".join("%.2f" % v for v in O[t]), d3(N[t], O[t]), fl(N[t], O[t]), N[t][1]-O[t][1]))
+print("   NEW's step on 62126: %.2f mm (flat %.2f, height %+.2f)" % (d3(N[62125], N[62126]), fl(N[62125], N[62126]), N[62126][1]-N[62125][1]))
+print("   OLD's step on 62126: %.2f mm (flat %.2f, height %+.2f)" % (d3(O[62125], O[62126]), fl(O[62125], O[62126]), O[62126][1]-O[62125][1]))
+print("   NEW behind OLD on 62125: %.2f mm (flat %.2f, height %+.2f); on 62126: %.4f mm" % (d3(N[62125], O[62125]), fl(N[62125], O[62125]), N[62125][1]-O[62125][1], d3(N[62126], O[62126])))
+print("   NEW's steps 62121..62125: " + " ".join("%.2f" % d3(N[t-1], N[t]) for t in range(62121, 62126)) + "; OLD's: " + " ".join("%.2f" % d3(O[t-1], O[t]) for t in range(62121, 62126)))

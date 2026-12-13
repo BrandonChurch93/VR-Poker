@@ -1,0 +1,8 @@
+BEFORE at 2:41:37 AM: memory 7186 MB on the available column (floor 1640), 8112 MB free on / (floor 2000); running of mine: 0
+TREE 2496666c380ff8c0d04d80aee21d116714f63caf at 2:41:38 AM, changes 0
+p1 type check on 2496666c: EXIT 0; END 2:41:44 AM, 6 s by the wall; available at the least 5917 MB, now 7189 MB (the available column), read each second; disk at the least 8099 MB, now 8099 MB free on /, read each second |  | 
+p3 zz_potcast third print seed 2 on 2496666c: EXIT 0; END 2:45:24 AM, 219 s by the wall; available at the least 6415 MB, now 7186 MB (the available column), read each second; disk at the least 8084 MB, now 8098 MB free on /, read each second | Duration  217.33s (transform 2.42s, setu | Test Files  1 passed (1) Tests  1 passed (1) 
+BOTH: p1 EXIT 0, p3 EXIT 0, 226 s by the wall of 375 over the two
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 2:45:25 AM, changes 0, zz 0, running 0
+AFTER at 2:45:25 AM: memory 7171 MB on the available column, 8110 MB free on /
+ALL DONE

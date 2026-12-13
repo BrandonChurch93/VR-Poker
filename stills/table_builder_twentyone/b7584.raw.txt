@@ -1,0 +1,40 @@
+terms rows 504, ticks 62119 to 62160, ids 12; rows that say THREW or NOT IN THE LIST: 0
+F1 stack.Donnie.18: ground + half on the 42 ticks: [743.0]; pileAt on 62121..62128: [54.0]
+   pileAt by tick: 119:54 120:54 121:54 122:54 123:54 124:54 125:54 126:54 127:54 128:54 129:60 130:60 131:60 132:66 133:66 134:66 135:72 136:72 137:72 138:72 139:72 140:72 141:78 142:78 143:78 144:78 145:78 146:78 147:78 148:78 149:78 150:78 151:78 152:78 153:78 154:78 155:78 156:84 157:84 158:84 159:96 160:96
+F2 stack.Donnie.18: underYet on 62121..62125: [(36.0, 'You.2 You.5 Vince.7 Donnie.20 Donnie.21 Donnie.38')]; on 62126: (30.0, 'You.2 You.5 Vince.7 Donnie.20 Donnie.21')
+   underYet by tick: 119:36 120:36 121:36 122:36 123:36 124:36 125:36 126:30 127:30 128:30 129:24 130:24 131:24 132:18 133:18 134:18 135:12 136:12 137:12 138:6 139:6 140:6 141:0 142:0 143:0 144:0 145:0 146:0 147:0 148:0 149:0 150:0 151:0 152:0 153:0 154:0 155:0 156:0 157:0 158:0 159:0 160:0
+   landing height by tick: 119:833 120:833 121:833 122:833 123:833 124:833 125:833 126:827 127:827 128:827 129:827 130:827 131:827 132:827 133:827 134:827 135:827 136:827 137:827 138:821 139:821 140:821 141:821 142:821 143:821 144:821 145:821 146:821 147:821 148:821 149:821 150:821 151:821 152:821 153:821 154:821 155:821 156:821 157:827 158:827 159:827 160:827
+F3 stack.Donnie.18 on 62125: lying flat things that hold its place 12; the highest: Donnie.39@791.00; one of the pot's 12: False
+F4 tick 62125: stack.Vince.4 pile 48.00, pathAt end 791.00, underYet 36.00 (You.2 You.5 Vince.7 Donnie.18 Donnie.20 Donnie.38), landing 827.00 | stack.Donnie.18 landing 833.00 | stack.Vince.4 under by 6.00 mm, 3.03 mm flat apart
+F4 tick 62126: stack.Vince.4 pile 54.00, pathAt end 797.00, underYet 30.00 (You.2 You.5 Vince.7 Donnie.18 Donnie.20), landing 827.00 | stack.Donnie.18 landing 827.00 | stack.Vince.4 under by 0.00 mm, 3.03 mm flat apart
+pieces on a way, with a later pathEnd than stack.Donnie.18's, whose landing height is under its by the print and whose place is within 25 mm flat:
+   62119: Vince.4 (end 62158, landing 827.00)
+   62120: Vince.4 (end 62158, landing 827.00)
+   62121: Vince.4 (end 62158, landing 827.00)
+   62122: Vince.4 (end 62158, landing 827.00)
+   62123: Vince.4 (end 62158, landing 827.00)
+   62124: Vince.4 (end 62158, landing 827.00)
+   62125: Vince.4 (end 62158, landing 827.00)
+   62126: -
+   62127: -
+   62128: -
+   62129: -
+   62130: -
+   62131: -
+   62132: -
+   62133: -
+   62134: -
+   62135: -
+THE STEP IN PARTS (drawn places, mm; NEW = 2496666c, OLD = cea4e0a2)
+   62120 NEW -15.29,761.00,9.50 OLD -15.29,761.00,9.50 | NEW behind OLD: 0.00 mm (flat 0.00, height 0.00)
+   62121 NEW 14.22,766.88,9.62 OLD 31.33,770.28,9.69 | NEW behind OLD: 17.44 mm (flat 17.11, height -3.40)
+   62122 NEW 42.48,772.50,9.73 OLD 74.72,778.92,9.85 | NEW behind OLD: 32.87 mm (flat 32.24, height -6.42)
+   62123 NEW 69.48,777.88,9.83 OLD 114.91,786.92,10.01 | NEW behind OLD: 46.32 mm (flat 45.43, height -9.04)
+   62124 NEW 95.22,783.00,9.93 OLD 151.88,794.28,10.15 | NEW behind OLD: 57.77 mm (flat 56.66, height -11.28)
+   62125 NEW 119.71,787.87,10.03 OLD 185.63,801.00,10.28 | NEW behind OLD: 67.22 mm (flat 65.92, height -13.13)
+   62126 NEW 216.17,803.24,10.40 OLD 216.17,803.24,10.40 | NEW behind OLD: 0.00 mm (flat 0.00, height 0.00)
+   62127 NEW 243.50,808.23,10.51 OLD 243.50,808.23,10.51 | NEW behind OLD: 0.00 mm (flat 0.00, height 0.00)
+   NEW's step on 62126: 97.68 mm (flat 96.46, height +15.37)
+   OLD's step on 62126: 30.62 mm (flat 30.54, height +2.24)
+   NEW behind OLD on 62125: 67.22 mm (flat 65.92, height -13.13); on 62126: 0.0000 mm
+   NEW's steps 62121..62125: 30.09 28.81 27.53 26.24 24.97; OLD's: 47.54 44.24 40.98 37.70 34.41

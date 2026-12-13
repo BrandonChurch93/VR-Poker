@@ -1,0 +1,121 @@
+HEAD 2496666c380ff8c0d04d80aee21d116714f63caf changes 1 zz 1
+COMMAND ZZ_ALL=1 ZZ_SEED=2 ZZ_OUT=/home/user/prints/b7584.p3.potcast.2496666c.s2.ticks.txt ZZ_SUM=/home/user/prints/b7584.p3.potcast.2496666c.s2.sum.txt ZZ_TERMS=/home/user/prints/b7584.p3.potcast.2496666c.s2.terms.txt NO_COLOR=1 npx vitest run --project unit tests/zz_potcast.test.ts
+BOUNDS stopped after 369 s (what is left of the lead's 375 s over the two); stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 2:41:45 AM available 7187 MB (the available column), disk 8099 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potcast.test.ts > zz potcast > rough, night.first seed 2, the three men built, as drawn
+ZZPOT seed 2: the list the list read (THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.); ticks stepped 71492, last tick 71492, over true; WAIT 4 ticks; STEPS.goFirstStepM 50.00 mm; pushes read to their end 12, still open at the night's end 0 ()
+ZZPOT PUSH seed 2 Sal's pot at 8548 (stamp first seen 8549): pieces 4, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 8550..8559, drawn 8585..8585; (1) late or early 4; (2) most off on one drawn tick 4; (3) out of order 0; (4)(5) largest drawn step 45.13 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   (1) stack.Donnie.14 nth 3: the world's 8559, drawn 8585
+ZZPOT   (1) stack.You.14 nth 2: the world's 8556, drawn 8585
+ZZPOT   (1) stack.Vince.14 nth 1: the world's 8553, drawn 8585
+ZZPOT   (1) stack.Sal.14 nth 0: the world's 8550, drawn 8585
+ZZPOT   largest: stack.Vince.14 nth 1 of Sal's pot at 8548: 45.13 mm on tick 8601: drawn (-70.51,753.86,-256.27) -> (-112.82,760.40,-270.53) mm; the world's (-272.12,785.00,-324.19) -> (-272.12,785.00,-324.19) mm; path no; stamped true; mvAlone false; mvCut null; mvKnown 8548; drawn off the world's by 169.89 mm now and 215.01 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 8550/8585, 1: 8553/8585, 2: 8556/8585, 3: 8559/8585
+ZZPOT PUSH seed 2 Sal's pot at 15661 (stamp first seen 15662): pieces 34, written to go alone 34 [alone], action pull in the pot.0; the world's first tick off 15663..15762, drawn 15666..15762; (1) late or early 0; (2) most off on one drawn tick 2; (3) out of order 0; (4)(5) largest drawn step 48.55 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Vince.6 nth 0 of Sal's pot at 15661: 48.55 mm on tick 15666: drawn (89.30,809.00,-27.70) -> (55.87,804.54,7.22) mm; the world's (27.07,852.13,37.30) -> (6.33,860.65,58.97) mm; path yes; stamped true; mvAlone true; mvCut null; mvKnown 15665; drawn off the world's by 91.00 mm now and 99.79 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 15663/15666, 1: 15666/15666, 2: 15669/15669, 3: 15672/15672, 4: 15675/15675, 5: 15678/15678, 6: 15681/15681, 7: 15684/15684, 8: 15687/15687, 9: 15690/15690, 10: 15693/15693, 11: 15696/15696, 12: 15699/15699, 13: 15702/15702, 14: 15705/15705, 15: 15708/15708, 16: 15711/15711, 17: 15714/15714, 18: 15717/15717, 19: 15720/15720, 20: 15723/15723, 21: 15726/15726, 22: 15729/15729, 23: 15732/15732, 24: 15735/15735, 25: 15738/15738, 26: 15741/15741, 27: 15744/15744, 28: 15747/15747, 29: 15750/15750, 30: 15753/15753, 31: 15756/15756, 32: 15759/15759, 33: 15762/15762
+ZZPOT PUSH seed 2 Donnie's pot at 22653 (stamp first seen 22654): pieces 14, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 22655..22694, drawn 22657..22694; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.29 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Sal.8 nth 6 of Donnie's pot at 22653: 48.29 mm on tick 22673: drawn (-33.19,767.00,29.03) -> (14.91,767.00,33.35) mm; the world's (-33.19,767.00,29.03) -> (-6.15,785.25,31.45) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 22656; drawn off the world's by 27.93 mm now and 0.00 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 22655/22657, 1: 22658/22658, 2: 22661/22661, 3: 22664/22664, 4: 22667/22667, 5: 22670/22670, 6: 22673/22673, 7: 22676/22676, 8: 22679/22679, 9: 22682/22682, 10: 22685/22685, 11: 22688/22688, 12: 22691/22691, 13: 22694/22694
+ZZPOT PUSH seed 2 Sal's pot at 28736 (stamp first seen 28737): pieces 11, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 28738..28768, drawn 28761..28781; (1) late or early 11; (2) most off on one drawn tick 6; (3) out of order 3; (4)(5) largest drawn step 47.67 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   (1) stack.Donnie.5 nth 10: the world's 28768, drawn 28781
+ZZPOT   (1) stack.Donnie.10 nth 9: the world's 28765, drawn 28781
+ZZPOT   (1) stack.Donnie.14 nth 2: the world's 28744, drawn 28761
+ZZPOT   (1) stack.You.13 nth 4: the world's 28750, drawn 28781
+ZZPOT   (1) stack.Vince.2 nth 8: the world's 28762, drawn 28761
+ZZPOT   (1) stack.Vince.12 nth 3: the world's 28747, drawn 28761
+ZZPOT   (1) stack.Vince.13 nth 6: the world's 28756, drawn 28781
+ZZPOT   (1) stack.Sal.4 nth 0: the world's 28738, drawn 28761
+ZZPOT   (1) stack.Sal.5 nth 1: the world's 28741, drawn 28781
+ZZPOT   (1) stack.Sal.6 nth 7: the world's 28759, drawn 28781
+ZZPOT   (1) stack.Sal.7 nth 5: the world's 28753, drawn 28761
+ZZPOT   (3) stack.Donnie.14 (w 28744, d 28761) before stack.Sal.5 (w 28741, d 28781)
+ZZPOT   (3) stack.Sal.7 (w 28753, d 28761) before stack.You.13 (w 28750, d 28781)
+ZZPOT   (3) stack.Vince.2 (w 28762, d 28761) before stack.Sal.6 (w 28759, d 28781)
+ZZPOT   largest: stack.You.13 nth 4 of Sal's pot at 28736: 47.67 mm on tick 28797: drawn (45.57,766.43,-201.67) -> (0.74,765.68,-217.86) mm; the world's (-279.86,761.00,-319.18) -> (-279.86,761.00,-319.18) mm; path no; stamped true; mvAlone false; mvCut null; mvKnown 28736; drawn off the world's by 298.37 mm now and 346.04 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 28738/28761, 1: 28741/28781, 2: 28744/28761, 3: 28747/28761, 4: 28750/28781, 5: 28753/28761, 6: 28756/28781, 7: 28759/28781, 8: 28762/28761, 9: 28765/28781, 10: 28768/28781
+ZZPOT PUSH seed 2 Vince's pot at 33632 (stamp first seen 33633): pieces 20, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 33634..33691, drawn 33634..33691; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 40.23 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.You.7 nth 5 of Vince's pot at 33632: 40.23 mm on tick 33661: drawn (-295.09,768.19,22.89) -> (-326.44,743.00,23.56) mm; the world's (-295.09,768.19,22.89) -> (-326.44,743.00,23.56) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 33632; drawn off the world's by 0.00 mm now and 0.00 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 33634/33634, 1: 33637/33637, 2: 33640/33640, 3: 33643/33643, 4: 33646/33646, 5: 33649/33649, 6: 33652/33652, 7: 33655/33655, 8: 33658/33658, 9: 33661/33661, 10: 33664/33664, 11: 33667/33667, 12: 33670/33670, 13: 33673/33673, 14: 33676/33676, 15: 33679/33679, 16: 33682/33682, 17: 33685/33685, 18: 33688/33688, 19: 33691/33691
+ZZPOT PUSH seed 2 Vince's pot at 39446 (stamp first seen 39447): pieces 17, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 39448..39496, drawn 39449..39496; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.31 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Sal.7 nth 1 of Vince's pot at 39446: 48.31 mm on tick 39451: drawn (45.17,779.00,-34.63) -> (-2.69,780.94,-28.37) mm; the world's (45.17,779.00,-34.63) -> (16.43,800.83,-30.87) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 39448; drawn off the world's by 27.70 mm now and 0.00 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 39448/39449, 1: 39451/39451, 2: 39454/39454, 3: 39457/39457, 4: 39460/39460, 5: 39463/39463, 6: 39466/39466, 7: 39469/39469, 8: 39472/39472, 9: 39475/39475, 10: 39478/39478, 11: 39481/39481, 12: 39484/39484, 13: 39487/39487, 14: 39490/39490, 15: 39493/39493, 16: 39496/39496
+ZZPOT PUSH seed 2 Sal's pot at 43848 (stamp first seen 43849): pieces 14, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 43850..43889, drawn 43885..43885; (1) late or early 13; (2) most off on one drawn tick 14; (3) out of order 0; (4)(5) largest drawn step 46.23 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   (1) stack.Donnie.0 nth 13: the world's 43889, drawn 43885
+ZZPOT   (1) stack.Donnie.1 nth 2: the world's 43856, drawn 43885
+ZZPOT   (1) stack.Donnie.13 nth 8: the world's 43874, drawn 43885
+ZZPOT   (1) stack.You.10 nth 12: the world's 43886, drawn 43885
+ZZPOT   (1) stack.You.12 nth 9: the world's 43877, drawn 43885
+ZZPOT   (1) stack.Vince.2 nth 10: the world's 43880, drawn 43885
+ZZPOT   (1) stack.Sal.2 nth 1: the world's 43853, drawn 43885
+ZZPOT   (1) stack.Sal.3 nth 4: the world's 43862, drawn 43885
+ZZPOT   (1) stack.Sal.4 nth 6: the world's 43868, drawn 43885
+ZZPOT   (1) stack.Sal.5 nth 7: the world's 43871, drawn 43885
+ZZPOT   (1) stack.Sal.11 nth 3: the world's 43859, drawn 43885
+ZZPOT   (1) stack.Sal.12 nth 0: the world's 43850, drawn 43885
+ZZPOT   (1) stack.Donnie.15 nth 5: the world's 43865, drawn 43885
+ZZPOT   largest: stack.Sal.2 nth 1 of Sal's pot at 43848: 46.23 mm on tick 43901: drawn (-10.05,783.86,-300.41) -> (-55.74,777.81,-304.04) mm; the world's (-273.31,749.00,-321.31) -> (-273.31,749.00,-321.31) mm; path no; stamped true; mvAlone false; mvCut null; mvKnown 43848; drawn off the world's by 220.15 mm now and 266.38 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 43850/43885, 1: 43853/43885, 2: 43856/43885, 3: 43859/43885, 4: 43862/43885, 5: 43865/43885, 6: 43868/43885, 7: 43871/43885, 8: 43874/43885, 9: 43877/43885, 10: 43880/43885, 11: 43883/43885, 12: 43886/43885, 13: 43889/43885
+ZZPOT PUSH seed 2 Donnie's pot at 48545 (stamp first seen 48546): pieces 15, written to go alone 0 [hand], action pull in the pot.1; the world's first tick off 48547..48589, drawn 48549..48589; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 48.59 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Donnie.20 nth 0 of Donnie's pot at 48545: 48.59 mm on tick 48549: drawn (-61.44,779.00,27.60) -> (-13.08,780.94,31.90) mm; the world's (-3.29,820.27,32.77) -> (25.78,835.65,35.36) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 48548; drawn off the world's by 67.19 mm now and 71.49 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 48547/48549, 1: 48550/48550, 2: 48553/48553, 3: 48556/48556, 4: 48559/48559, 5: 48562/48562, 6: 48565/48565, 7: 48568/48568, 8: 48571/48571, 9: 48574/48574, 10: 48577/48577, 11: 48580/48580, 12: 48583/48583, 13: 48586/48586, 14: 48589/48589
+ZZPOT PUSH seed 2 Vince's pot at 52447 (stamp first seen 52448): pieces 11, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 52449..52479, drawn 52449..52479; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 47.86 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Sal.9 nth 6 of Vince's pot at 52447: 47.86 mm on tick 52467: drawn (35.54,761.00,-18.90) -> (-11.39,768.78,-13.64) mm; the world's (35.54,761.00,-18.90) -> (7.47,785.27,-15.75) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 52448; drawn off the world's by 25.14 mm now and 0.00 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 52449/52449, 1: 52452/52452, 2: 52455/52455, 3: 52458/52458, 4: 52461/52461, 5: 52464/52464, 6: 52467/52467, 7: 52470/52470, 8: 52473/52473, 9: 52476/52476, 10: 52479/52479
+ZZPOT PUSH seed 2 Sal's pot at 57687 (stamp first seen 57688): pieces 22, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 57689..57752, drawn 57713..57733; (1) late or early 20; (2) most off on one drawn tick 11; (3) out of order 8; (4)(5) largest drawn step 47.79 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   (1) stack.Donnie.1 nth 4: the world's 57701, drawn 57713
+ZZPOT   (1) stack.Donnie.4 nth 11: the world's 57722, drawn 57733
+ZZPOT   (1) stack.Donnie.5 nth 5: the world's 57704, drawn 57733
+ZZPOT   (1) stack.Donnie.6 nth 0: the world's 57689, drawn 57733
+ZZPOT   (1) stack.Donnie.7 nth 16: the world's 57737, drawn 57733
+ZZPOT   (1) stack.Donnie.8 nth 1: the world's 57692, drawn 57713
+ZZPOT   (1) stack.Donnie.9 nth 17: the world's 57740, drawn 57713
+ZZPOT   (1) stack.Donnie.13 nth 13: the world's 57728, drawn 57713
+ZZPOT   (1) stack.You.9 nth 3: the world's 57698, drawn 57713
+ZZPOT   (1) stack.You.10 nth 21: the world's 57752, drawn 57733
+ZZPOT   (1) stack.You.12 nth 15: the world's 57734, drawn 57713
+ZZPOT   (1) stack.Vince.11 nth 20: the world's 57749, drawn 57733
+ZZPOT   (1) stack.Vince.14 nth 7: the world's 57710, drawn 57733
+ZZPOT   (1) stack.Sal.3 nth 6: the world's 57707, drawn 57713
+ZZPOT   (1) stack.Sal.4 nth 2: the world's 57695, drawn 57733
+ZZPOT   (1) stack.Sal.5 nth 19: the world's 57746, drawn 57733
+ZZPOT   (1) stack.Sal.10 nth 12: the world's 57725, drawn 57713
+ZZPOT   (1) stack.Sal.13 nth 18: the world's 57743, drawn 57713
+ZZPOT   (1) stack.Donnie.15 nth 9: the world's 57716, drawn 57733
+ZZPOT   (1) stack.Donnie.16 nth 10: the world's 57719, drawn 57713
+ZZPOT   (3) stack.Donnie.8 (w 57692, d 57713) before stack.Donnie.6 (w 57689, d 57733)
+ZZPOT   (3) stack.You.9 (w 57698, d 57713) before stack.Sal.4 (w 57695, d 57733)
+ZZPOT   (3) stack.Sal.3 (w 57707, d 57713) before stack.Donnie.5 (w 57704, d 57733)
+ZZPOT   (3) stack.You.6 (w 57713, d 57713) before stack.Vince.14 (w 57710, d 57733)
+ZZPOT   (3) stack.Donnie.16 (w 57719, d 57713) before stack.Donnie.15 (w 57716, d 57733)
+ZZPOT   (3) stack.Sal.10 (w 57725, d 57713) before stack.Donnie.4 (w 57722, d 57733)
+ZZPOT   (3) stack.You.12 (w 57734, d 57713) before stack.Donnie.17 (w 57731, d 57733)
+ZZPOT   (3) stack.Donnie.9 (w 57740, d 57713) before stack.Donnie.7 (w 57737, d 57733)
+ZZPOT   largest: stack.Donnie.6 nth 0 of Sal's pot at 57687: 47.79 mm on tick 57749: drawn (22.69,784.43,-305.35) -> (-24.87,780.69,-308.27) mm; the world's (-275.04,761.00,-323.64) -> (-275.04,761.00,-323.64) mm; path no; stamped true; mvAlone false; mvCut null; mvKnown 57688; drawn off the world's by 251.42 mm now and 299.21 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 57689/57733, 1: 57692/57713, 2: 57695/57733, 3: 57698/57713, 4: 57701/57713, 5: 57704/57733, 6: 57707/57713, 7: 57710/57733, 8: 57713/57713, 9: 57716/57733, 10: 57719/57713, 11: 57722/57733, 12: 57725/57713, 13: 57728/57713, 14: 57731/57733, 15: 57734/57713, 16: 57737/57733, 17: 57740/57713, 18: 57743/57713, 19: 57746/57733, 20: 57749/57733, 21: 57752/57733
+ZZPOT PUSH seed 2 Donnie's pot at 62095 (stamp first seen 62096): pieces 12, written to go alone 0 [hand], action pull in the pot.2; the world's first tick off 62097..62130, drawn 62097..62130; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 97.68 mm, steps over 50 mm 1; ticks a piece was not drawn 0
+ZZPOT   (4)(5) OVER stack.Donnie.18 nth 8 of Donnie's pot at 62095: 97.68 mm on tick 62126: drawn (119.71,787.87,10.03) -> (216.17,803.24,10.40) mm; the world's (96.89,834.87,9.94) -> (119.32,840.64,10.03) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 62096; drawn off the world's by 103.82 mm now and 52.24 mm the tick before
+ZZPOT   largest: stack.Donnie.18 nth 8 of Donnie's pot at 62095: 97.68 mm on tick 62126: drawn (119.71,787.87,10.03) -> (216.17,803.24,10.40) mm; the world's (96.89,834.87,9.94) -> (119.32,840.64,10.03) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 62096; drawn off the world's by 103.82 mm now and 52.24 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 62097/62097, 1: 62100/62100, 2: 62103/62103, 3: 62106/62106, 4: 62109/62109, 5: 62112/62112, 6: 62115/62115, 7: 62118/62118, 8: 62121/62121, 9: 62124/62124, 10: 62127/62127, 11: 62130/62130
+ZZPOT PUSH seed 2 Donnie's pot at 69812 (stamp first seen 69813): pieces 26, written to go alone 0 [hand], action pull in the pot.0; the world's first tick off 69814..69889, drawn 69814..69889; (1) late or early 0; (2) most off on one drawn tick 1; (3) out of order 0; (4)(5) largest drawn step 38.56 mm, steps over 50 mm 0; ticks a piece was not drawn 0
+ZZPOT   largest: stack.Vince.11 nth 11 of Donnie's pot at 69812: 38.56 mm on tick 69847: drawn (-70.42,785.00,-23.44) -> (-40.48,808.47,-17.12) mm; the world's (-70.42,785.00,-23.44) -> (-40.48,808.47,-17.12) mm; path yes; stamped true; mvAlone false; mvCut null; mvKnown 69812; drawn off the world's by 0.00 mm now and 0.00 mm the tick before
+ZZPOT   drawn off by piece (nth: world's/drawn): 0: 69814/69814, 1: 69817/69817, 2: 69820/69820, 3: 69823/69823, 4: 69826/69826, 5: 69829/69829, 6: 69832/69832, 7: 69835/69835, 8: 69838/69838, 9: 69841/69841, 10: 69844/69844, 11: 69847/69847, 12: 69850/69850, 13: 69853/69853, 14: 69856/69856, 15: 69859/69859, 16: 69862/69862, 17: 69865/69865, 18: 69868/69868, 19: 69871/69871, 20: 69874/69874, 21: 69877/69877, 22: 69880/69880, 23: 69883/69883, 24: 69886/69886, 25: 69889/69889
+ZZPOT TOTAL seed 2 [alone] pots of 2 pieces or more: 1, pieces 34; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 2; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 48.55 mm, steps over 50 mm: 0 on 0 pieces
+ZZPOT TOTAL seed 2 [hand] pots of 2 pieces or more: 11, pieces 166; (1) off before the world's tick or more than 4 ticks after: 48; (2) the most off on one drawn tick: 14; (3) pairs out of the world's order: 11; (4)(5) the largest drawn step 97.68 mm, steps over 50 mm: 1 on 1 pieces
+ZZPOT TOTAL seed 2 [mixed] pots of 2 pieces or more: 0, pieces 0; (1) off before the world's tick or more than 4 ticks after: 0; (2) the most off on one drawn tick: 0; (3) pairs out of the world's order: 0; (4)(5) the largest drawn step 0.00 mm, steps over 50 mm: 0 on 0 pieces
+
+ ✓ |unit| tests/zz_potcast.test.ts (1 test) 214322ms
+     ✓ rough, night.first seed 2, the three men built, as drawn  214320ms
+
+ Test Files  1 passed (1)
+      Tests  1 passed (1)
+   Start at  09:41:46
+   Duration  217.33s (transform 2.42s, setup 0ms, import 2.83s, tests 214.32s, environment 0ms)
+
+EXIT 0
+END 2:45:24 AM, 219 s by the wall; available at the least 6415 MB, now 7186 MB (the available column), read each second; disk at the least 8084 MB, now 8098 MB free on /, read each second
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_potcast.print3.test.ts sha256 50a990401e90943d9fa02f5390235c5a6a3046e9442e1d4fc9f25d359a34e75f; after: changes 0, zz 0, running 0

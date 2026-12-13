@@ -1,0 +1,156 @@
+B7584 (4) to (6): THE ONE START MADE; F1 TO F4 BY THE PRINT; THE
+STEP OF 97.68 mm IN PARTS; kinds.ts, layout.ts AND THREE NAMES
+The table's second builder. Written 2:47:26 AM MT, Dec 13, 2026.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing called met.
+
+MY MISSES FIRST
+ m1. Lines printed beyond the names granted by B7584 (5):
+     kinds.ts by a search (the lines of card, bill, the two
+     word cards, matchbook, cap, quarter, print beside the
+     stack's); layout.ts l.22 to 38 (PICTURE_T beside TABLE);
+     things.ts l.1,870 to 1,960 (liftBy, heldUpStill and the
+     head of clearAt beside dropUp and liftOverCard) and the
+     lines of isFlat l.109, restOf l.685, isLow l.1,651.
+ m2. b7575 said stack.Donnie.18 "lands 62,150". By the print
+     its pathEnd is 62,149 and its first row at rest is
+     62,150; the same one tick for stack.Vince.4 (pathEnd
+     62,158, first row at rest 62,159). My word "lands" named
+     the first row at rest.
+ m3. b7575 (6)(ii) 5 said what lay at 791 under its place was
+     not in the rows. The print names it: stack.Donnie.39.
+ m4. The read of things.ts for the probe's check (weak place 3
+     of the paper before) came from lines already printed;
+     onmove.ts's own "fin" stays not read again.
+ Kept as ruled (B7584 (1)): the b7575 reading from rows was a
+ script read with no forecast pushed first. This time the
+ forecast, the probe and the runner were pushed first
+ (21b8af49, 2:41 AM), with one check, C1, put beside F1 to F4.
+
+GUARD: no hash, count or name of B7584 differs from my paper.
+
+THE START (MEASURED: /tmp/b7584.sh; b7584.run.txt)
+ Before, 2:41:37 AM: 7,186 MB on the available column, 8,112
+ MB free on /; nothing of mine running.
+ Tree 2496666c380ff8c0d04d80aee21d116714f63caf, changes 0.
+ p1 tsc --noEmit: EXIT 0, 6 s. Least 5,917 MB available.
+ p3 the probe (sha256 50a99040...e75f), seed 2: EXIT 0, 219 s
+ by the wall (vitest's own word: 217.33 s), 1 test passed of
+ 1. Least 6,415 MB available, 8,084 MB free on /.
+ BOTH: 226 s of the bound of 375 s. My low 215, my high 300:
+ inside. Not stopped by a bound. No retry made.
+ After, 2:45:25 AM: 7,171 MB available, 8,110 MB free on /;
+ the probe taken out, changes 0, zz 0; home 7a5b884d.
+
+C1, THE CHECK (MEASURED: sha256sum, cmp)
+ The ticks file of this start and of B7546's are the same,
+ byte for byte: sha256 44bc78db0d3b805d27178932124f8cb1afe6e
+ 126dbf42e97cbddf2f0d1814329 on both. The print more did not
+ change a drawn row, and the night repeated.
+ The terms file: 504 rows, 12 ids on 42 ticks; 0 rows that say
+ the print threw or an id was not in the list.
+
+F1 TO F4 BY THE PRINT (MEASURED: python3 /tmp/b7584.py
+b7584.p3.potcast.2496666c.s2.terms.txt
+b7584.p3.potcast.2496666c.s2.ticks.txt
+b7474.p3.potcast.cea4e0a2.s2.ticks.txt; print b7584.raw.txt)
+ F1 STANDS. stack.Donnie.18: ground 740.00 + half 3.00 =
+    743.00 on all 42 ticks; pileAt 54.00 mm on 62,119 to
+    62,128 (then 60 from 62,129, 66 from 62,132, 72 from
+    62,135, 78 from 62,141).
+ F2 STANDS. stack.Donnie.18: underYet 36.00 mm on 62,119 to
+    62,125, counting You.2, You.5, Vince.7, Donnie.20,
+    Donnie.21, Donnie.38 (the six forecast); 30.00 mm on
+    62,126, the same without Donnie.38. (Then 24 from 62,129,
+    18 from 62,132, 12 from 62,135, 6 from 62,138, 0 from
+    62,141.) Its landing height by the print: 833.00 to
+    62,125; 827.00 on 62,126 to 62,137; 821.00 from 62,138.
+ F3 STANDS. On 62,125 twelve lying flat things hold its place;
+    the highest is stack.Donnie.39 at 791.00, none of the
+    pot's 12.
+ F4 STANDS. stack.Vince.4's landing height: 827.00 on 62,125
+    (pileAt 48.00, pathAt's end 791.00, underYet 36.00: You.2,
+    You.5, Vince.7, Donnie.18, Donnie.20, Donnie.38) and
+    827.00 on 62,126 (pileAt 54.00, end 797.00, underYet
+    30.00, the same without Donnie.38). Its place is 3.03 mm
+    flat from stack.Donnie.18's; its pathEnd 62,158, later
+    than stack.Donnie.18's 62,149.
+ So by the print stack.Vince.4's landing height is 6.00 mm
+ under stack.Donnie.18's on 62,119 to 62,125 and 0.00 mm under
+ it from 62,126. On no tick from 62,126 to 62,135 is any piece
+ of the pot with a later pathEnd under it within 25 mm.
+ Two places 3.03 mm apart read two piles: stack.Donnie.39
+ (791.00) holds stack.Donnie.18's place and not
+ stack.Vince.4's (12 lying things against 8 on 62,125).
+
+THE STEP OF 97.68 mm IN PARTS (drawn rows of the two ticks
+files; NEW = 2496666c, OLD = cea4e0a2; MEASURED, b7584.py)
+ NEW's step on 62,126: 97.68 mm (flat 96.46, height +15.37).
+ OLD's step on 62,126: 30.62 mm (flat 30.54, height +2.24).
+ NEW behind OLD on 62,121 to 62,125: 17.44, 32.87, 46.32,
+ 57.77, 67.22 mm; on 62,126: 0.00 mm (the two draw the same
+ place from there).
+ On 62,125 NEW is 67.22 mm behind OLD (flat 65.92, height
+ 13.13). Flat 65.92 + 30.54 = 96.46; height 13.13 + 2.24 =
+ 15.37.
+ WHAT THE PRINT ACCOUNTS FOR: the 67.22 mm (flat 65.92, height
+ 13.13) that NEW had fallen behind. It is built on the five
+ ticks on which the print has stack.Vince.4's landing height
+ 6.00 mm under stack.Donnie.18's, 3.03 mm flat apart, and it
+ is given up on the one tick on which the print has the two
+ the same (827.00, 827.00), which is the tick stack.Donnie.38
+ comes to rest and leaves underYet of both without raising
+ pileAt under stack.Donnie.18's place (54.00 before and
+ after), while it raises it under stack.Vince.4's (48.00 to
+ 54.00).
+ WHAT IS LEFT: 30.62 mm (flat 30.54, height 2.24), the step
+ OLD draws on that tick with no later end. How much of the
+ 30.62 mm is the fall of the end height from 833 to 827 on
+ that tick: UNKNOWN by the print.
+ UNKNOWN BY THE PRINT: that lowerEndOf itself read these two
+ heights (onmove.ts l.99 is not printed; the heights are made
+ by the probe, after the draw, underYet by its copy), and the
+ end tick the draw used on each tick (24 and 15 ticks are my
+ fit of b7553).
+
+SEEN IN THE PRINT, NOT ASKED
+ 1. stack.Donnie.18's landing height is 833.00 while it flies
+    and it comes to rest at 821.00. Two of the six that
+    underYet counted left it with pileAt not rising under its
+    place: stack.Donnie.38 on 62,126 and stack.Donnie.21 on
+    62,138 (the step down of 6.00 mm on that tick).
+ 2. From 62,157 it lies at 827.00: on 62,156 stack.Vince.6
+    lies at 821.00 and holds its place, on 62,157 its world
+    height is 827.00. By which line: NOT READ.
+ FOUND, NOT MENDED; no cause is claimed beyond lines and rows.
+
+(5) BY FILE, 2496666c (MEASURED: git rev-parse --short=8)
+ kinds.ts 40dff6da, 202 lines; layout.ts c2a282c2, 454 lines;
+ both the same blobs on 07307998.
+ kinds.ts l.39: stack = a box of 0.134 by 0.006 by 0.063 m,
+   flat: true. So half 3 mm (the print: 3.00); the circle
+   inside it 31.5 mm, its corner 74.04 mm from its middle.
+   l.16: flat things "lie on what is under them, by rule".
+ layout.ts l.30 to 38: TABLE.feltY = seat.tableHeightM (the
+   print: 740.00 mm); feltRadius 0.517; railRise 0.012;
+   radius = half of seat.tableDiameterM.
+ things.ts l.110 tipped: t.data.tip === true.
+ things.ts l.1,880 to 1,887 dropUp: with no "up" in its data,
+   nothing; else, if upY is its height and upFrom is a number,
+   its height goes back to upFrom; up, upY, upFrom taken off.
+ things.ts l.1,922 to 1,951 liftOverCard: l.1,923 to 1,924
+   nothing at all when no card of lyingCards lies (NOT READ;
+   by isLow l.1,651 the ranking card and the house card);
+   else each stepped thing whose outline is over such a card
+   and whose underside is under its top is raised to the top,
+   and one that lies on a raised thing by as much (l.1,934);
+   what it was raised by is kept as up, upY, upFrom.
+
+STANDING
+ The step of 97.68 mm and the 9 steps down: FOUND, NOT MENDED.
+ 2496666c scratch, on no ref of my tree (pushed from a detached
+ head; on origin's twentyone/scratch-orderc-b7546-on-cea4
+ alone). Order C as typed not chosen, not offered. Order B not
+ typed. cea4e0a2 scratch and closed. onmove.ts and handsteps.ts
+ are the first table's builder's; nothing of mine enters either
+ but as a request through the lead. No file of record changed.
+ Nothing sent to any builder, reader or clerk.
