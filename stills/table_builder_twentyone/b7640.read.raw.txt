@@ -1,0 +1,135 @@
+S3 | pots 12 (kept 12) | pieces 200 (kept 200) | rows 14194 (kept 14194) | rows both hold 14194 | another world place 0, drawn place 0, path word 0
+S4 | pieces 200 | with a height laid ahead on E 116
+S5 | the height laid ahead on E is the last drawn height: 110 of 200
+     laid ahead minus last, in stacks of 6 mm: -3.32: 2; -1.32: 1; -1: 2; +0: 110; +1: 1
+S6 | the height laid ahead on E is the world's height on the tick its way ends: 114 of 200
+S7 | the height laid ahead does not change from E to the end of its way: 114 of 200
+THE PIECES THAT ARE NOT SO:
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 8548 [hand] | stack.Donnie.14 | E 8610 | path rest, where table, heldBy - | last 791.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 8548 [hand] | stack.You.14 | E 8608 | path rest, where table, heldBy - | last 791.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 8548 [hand] | stack.Vince.14 | E 8609 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 8548 [hand] | stack.Sal.14 | E 8608 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Donnie.5 | E 28808 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Donnie.10 | E 28809 | path rest, where table, heldBy - | last 779.00
+  Sal's pot at 28736 [hand] | stack.Donnie.14 | E 28764, way ends 28773 | laid ahead on E 761.00 | last drawn 768.94 | the world on the tick its way ends 761.00 | changes of the height laid ahead after E: none
+      under it at the end: Vince.12 | on E: path, laid ahead 767.00 | its way ends 28776 at 767.00 | its last world height 767.00
+      under it at the end: Sal.4 | on E: path, laid ahead 755.00 | its way ends 28767 at 755.00 | its last world height 755.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.You.13 | E 28810 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Vince.2 | E 28805 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Vince.12 | E 28805 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Vince.13 | E 28810 | path rest, where table, heldBy - | last 773.00
+  Sal's pot at 28736 [hand] | stack.Sal.4 | E 28764, way ends 28767 | laid ahead on E 755.00 | last drawn 774.94 | the world on the tick its way ends 755.00 | changes of the height laid ahead after E: none
+      under it at the end: Donnie.14 | on E: path, laid ahead 761.00 | its way ends 28773 at 761.00 | its last world height 761.00
+      under it at the end: Vince.12 | on E: path, laid ahead 767.00 | its way ends 28776 at 767.00 | its last world height 767.00
+      under it at the end: Sal.6 | on E: path, laid ahead 773.00 | its way ends 28788 at 773.00 | its last world height 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Sal.5 | E 28810 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Sal.6 | E 28806 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 28736 [hand] | stack.Sal.7 | E 28807 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.2 | E 33699 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.3 | E 33669 | path rest, where table, heldBy - | last 749.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.5 | E 33714 | path rest, where table, heldBy - | last 803.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.10 | E 33696 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.11 | E 33681 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Donnie.12 | E 33666 | path rest, where table, heldBy - | last 743.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.You.7 | E 33678 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.You.8 | E 33663 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.You.11 | E 33717 | path rest, where table, heldBy - | last 797.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.You.14 | E 33708 | path rest, where table, heldBy - | last 797.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.0 | E 33702 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.3 | E 33711 | path rest, where table, heldBy - | last 791.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.5 | E 33705 | path rest, where table, heldBy - | last 791.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.10 | E 33687 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Sal.8 | E 33684 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Sal.11 | E 33720 | path rest, where table, heldBy - | last 803.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.15 | E 33690 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.16 | E 33672 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.17 | E 33693 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Vince's pot at 33632 [hand] | stack.Vince.18 | E 33675 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Donnie.1 | E 43910 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Donnie.13 | E 43911 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.You.12 | E 43908 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Vince.2 | E 43909 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.2 | E 43911 | path rest, where table, heldBy - | last 749.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.3 | E 43907 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.4 | E 43909 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.5 | E 43907 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.11 | E 43908 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Sal.12 | E 43905 | path rest, where table, heldBy - | last 749.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 43848 [hand] | stack.Donnie.15 | E 43909 | path rest, where table, heldBy - | last 767.00
+  Vince's pot at 52447 [hand] | stack.Sal.9 | E 52484, way ends 52496 | laid ahead on E 845.00 | last drawn 839.00 | the world on the tick its way ends 845.00 | changes of the height laid ahead after E: none
+      under it at the end: You.13 | on E: path, laid ahead 833.00 | its way ends 52490 at 833.00 | its last world height 833.00
+      under it at the end: Vince.5 | on E: rest, laid ahead - | its way ends 52481 at 821.00 | its last world height 821.00
+      under it at the end: Donnie.18 | on E: rest, laid ahead - | its way ends 52484 at 827.00 | its last world height 827.00
+  Vince's pot at 52447 [hand] | stack.Sal.13 | E 52489, way ends 52502 | laid ahead on E 851.00 | last drawn 851.00 | the world on the tick its way ends 857.00 | changes of the height laid ahead after E: 52501: 857.00
+      under it at the end: Donnie.0 | on E: path, laid ahead 839.00 | its way ends 52493 at 839.00 | its last world height 839.00
+      under it at the end: You.13 | on E: path, laid ahead 833.00 | its way ends 52490 at 833.00 | its last world height 833.00
+      under it at the end: Vince.5 | on E: no row on E | its way ends 52481 at 821.00 | its last world height 821.00
+      under it at the end: Sal.9 | on E: path, laid ahead 845.00 | its way ends 52496 at 845.00 | its last world height 839.00
+      under it at the end: Donnie.18 | on E: rest, laid ahead - | its way ends 52484 at 827.00 | its last world height 827.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.1 | E 57756 | path rest, where table, heldBy - | last 761.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.4 | E 57763 | path rest, where table, heldBy - | last 797.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.5 | E 57760 | path rest, where table, heldBy - | last 767.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.6 | E 57760 | path rest, where table, heldBy - | last 761.00
+  Sal's pot at 57687 [hand] | stack.Donnie.8 | E 57716, way ends 57721 | laid ahead on E 767.00 | last drawn 786.94 | the world on the tick its way ends 767.00 | changes of the height laid ahead after E: none
+      under it at the end: Donnie.6 | on E: path, laid ahead 761.00 | its way ends 57718 at 761.00 | its last world height 761.00
+      under it at the end: You.9 | on E: path, laid ahead 773.00 | its way ends 57727 at 773.00 | its last world height 773.00
+      under it at the end: Vince.14 | on E: path, laid ahead 785.00 | its way ends 57740 at 785.00 | its last world height 785.00
+      under it at the end: Sal.3 | on E: path, laid ahead 779.00 | its way ends 57736 at 779.00 | its last world height 779.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.13 | E 57759 | path rest, where table, heldBy - | last 809.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.You.6 | E 57756 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.You.9 | E 57757 | path rest, where table, heldBy - | last 773.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Vince.14 | E 57764 | path rest, where table, heldBy - | last 785.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Sal.3 | E 57757 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Sal.4 | E 57760 | path rest, where table, heldBy - | last 755.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Sal.10 | E 57758 | path rest, where table, heldBy - | last 803.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.15 | E 57759 | path rest, where table, heldBy - | last 779.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.16 | E 57758 | path rest, where table, heldBy - | last 791.00
+  NO HEIGHT LAID AHEAD ON E | Sal's pot at 57687 [hand] | stack.Donnie.17 | E 57760 | path rest, where table, heldBy - | last 785.00
+  Donnie's pot at 62095 [hand] | stack.Vince.4 | E 62144, way ends 62159 | laid ahead on E 827.00 | last drawn 833.00 | the world on the tick its way ends 833.00 | changes of the height laid ahead after E: 62157: 833.00; 62158: 833.00
+      under it at the end: You.2 | on E: no row on E | its way ends 62129 at 797.00 | its last world height 797.00
+      under it at the end: You.5 | on E: no row on E | its way ends 62132 at 803.00 | its last world height 803.00
+      under it at the end: Vince.7 | on E: rest, laid ahead - | its way ends 62141 at 815.00 | its last world height 815.00
+      under it at the end: Donnie.18 | on E: path, laid ahead 821.00 | its way ends 62150 at 821.00 | its last world height 827.00
+      under it at the end: Donnie.20 | on E: no row on E | its way ends 62135 at 809.00 | its last world height 809.00
+      under it at the end: Donnie.38 | on E: no row on E | its way ends 62126 at 791.00 | its last world height 791.00
+  Donnie's pot at 62095 [hand] | stack.Donnie.18 | E 62135, way ends 62150 | laid ahead on E 821.00 | last drawn 827.00 | the world on the tick its way ends 821.00 | changes of the height laid ahead after E: none
+      under it at the end: You.2 | on E: rest, laid ahead - | its way ends 62129 at 797.00 | its last world height 797.00
+      under it at the end: You.5 | on E: rest, laid ahead - | its way ends 62132 at 803.00 | its last world height 803.00
+      under it at the end: Vince.6 | on E: path, laid ahead 821.00 | its way ends 62156 at 821.00 | its last world height 821.00
+      under it at the end: Vince.7 | on E: path, laid ahead 815.00 | its way ends 62141 at 815.00 | its last world height 815.00
+      under it at the end: Donnie.20 | on E: rest, laid ahead - | its way ends 62135 at 809.00 | its last world height 809.00
+      under it at the end: Donnie.21 | on E: path, laid ahead 797.00 | its way ends 62138 at 797.00 | its last world height 797.00
+      under it at the end: Donnie.38 | on E: no row on E | its way ends 62126 at 791.00 | its last world height 791.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.4 | E 69852 | path rest, where table, heldBy - | last 809.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.9 | E 69843 | path rest, where table, heldBy - | last 809.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.13 | E 69882 | path rest, where table, heldBy - | last 839.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.0 | E 69906 | path rest, where table, heldBy - | last 869.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.1 | E 69846 | path rest, where table, heldBy - | last 803.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.3 | E 69915 | path rest, where table, heldBy - | last 875.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.4 | E 69870 | path rest, where table, heldBy - | last 833.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.10 | E 69912 | path rest, where table, heldBy - | last 875.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.12 | E 69900 | path rest, where table, heldBy - | last 863.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Vince.4 | E 69918 | path rest, where table, heldBy - | last 881.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Vince.6 | E 69897 | path rest, where table, heldBy - | last 857.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Vince.7 | E 69879 | path rest, where table, heldBy - | last 845.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Vince.9 | E 69864 | path rest, where table, heldBy - | last 827.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Vince.11 | E 69876 | path rest, where table, heldBy - | last 833.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Sal.5 | E 69885 | path rest, where table, heldBy - | last 845.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Sal.9 | E 69894 | path rest, where table, heldBy - | last 857.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Sal.10 | E 69861 | path rest, where table, heldBy - | last 821.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Sal.13 | E 69873 | path rest, where table, heldBy - | last 839.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.18 | E 69903 | path rest, where table, heldBy - | last 863.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.19 | E 69909 | path rest, where table, heldBy - | last 869.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.Donnie.20 | E 69858 | path rest, where table, heldBy - | last 821.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.15 | E 69849 | path rest, where table, heldBy - | last 815.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.16 | E 69888 | path rest, where table, heldBy - | last 851.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.17 | E 69891 | path rest, where table, heldBy - | last 851.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.18 | E 69855 | path rest, where table, heldBy - | last 815.00
+  NO HEIGHT LAID AHEAD ON E | Donnie's pot at 69812 [hand] | stack.You.19 | E 69867 | path rest, where table, heldBy - | last 827.00
+THE WORLD'S MOVES AFTER A REST (a change of the world's height after the way has ended):
+  Vince's pot at 52447 [hand] | stack.Sal.9 | its way ended 52496 | tick 52503: 845.00 to 842.99, where air | ways that ended in the 3 ticks before or on it: Sal.13 on 52502
+  Vince's pot at 52447 [hand] | stack.Sal.9 | its way ended 52496 | tick 52504: 842.99 to 839.00, where table | ways that ended in the 3 ticks before or on it: Sal.13 on 52502
+  Vince's pot at 52447 [hand] | stack.Sal.13 | its way ended 52502 | tick 52504: 857.00 to 854.99, where air | ways that ended in the 3 ticks before or on it: Sal.13 on 52502
+  Vince's pot at 52447 [hand] | stack.Sal.13 | its way ended 52502 | tick 52505: 854.99 to 850.37, where air | ways that ended in the 3 ticks before or on it: Sal.13 on 52502; You.14 on 52505
+  Vince's pot at 52447 [hand] | stack.Sal.13 | its way ended 52502 | tick 52506: 850.37 to 851.00, where table | ways that ended in the 3 ticks before or on it: You.14 on 52505
+  Donnie's pot at 62095 [hand] | stack.Donnie.18 | its way ended 62150 | tick 62157: 821.00 to 827.00, where table | ways that ended in the 3 ticks before or on it: Vince.6 on 62156

@@ -71,3 +71,26 @@ ROUND 2, named before it is made:
  (d) on cea4e0a2, name and line number alone, in
    src/scenes/table/things.ts and cards.ts: pileUnder,
    pileAt, layAt, standsYet, relay, settle, restOn, dropTo.
+
+ROUND 2 (a) and (b) MADE, written 5:06:15 AM MT. FALLEN FORECASTS,
+ written before any further read:
+ S2 STOOD: the laying ahead threw nothing.
+ S3 STOOD: 12 pots, 200 pieces, 14,194 rows both hold, 0 of
+   another world place, drawn place or path word.
+ S4 FELL: 116 of 200 pieces have a height laid ahead on E; I
+   said 200. On the other 84 the row on my E reads path rest,
+   in no hand: the piece is on no way on that tick, and my
+   probe lays ahead only what is on a way. A fault of MY
+   probe and read, not of a tree.
+ S5 FELL: laid ahead on E = the last drawn height for 110 of
+   200; I said 197. Of the 116 that have a height, 110 are
+   so and 6 are not.
+ S6 FELL: 114 of 200; I said 199.
+ S7 FELL: 114 of 200; I said 199.
+ Round 2 (c) and (d) are NOT yet made.
+ROUND 3, named before it is made:
+ (a) /tmp/b7640.py whole (my own read, pushed as text in
+   ebd8e39a), to see how it takes E.
+ (b) b7640.read.raw.txt lines 91 to 135 (the first 90 lines
+   are printed already, each cut at 230 letters), and the
+   6 pieces' lines whole.
