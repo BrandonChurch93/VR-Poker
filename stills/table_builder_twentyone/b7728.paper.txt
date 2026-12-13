@@ -118,3 +118,155 @@ GUARD: nothing in B7728 found to differ from my paper.
  N6 changes 0, zz 0, running 0 after; home 7a5b884d.
  N7 whether a man's hand or arm lies over the pot in the picture at
     14900: NOT FORECAST.
+
+PART 5. THE ONE START OF B7728 5, AS MADE (written 10:31:41 AM MT)
+ Every number here: NOT CAST by the first table. Headset: UNKNOWN.
+ Nothing is called MET. Nothing is chosen, named, offered or laid.
+ THE START (MEASURED; the command, whole):
+  cd /home/user/workspace/VR-Poker && free -m | awk 'NR==2{print
+  $7}'; df -m / | tail -1 | awk '{print $4}'; bash
+  /tmp/b7728still.sh > /home/user/prints/b7728.still.run.txt 2>&1;
+  echo "runner exit $?"; then the same two gates again.
+  Made once, alone, no retry. Count 14900, seed 2, from the seat.
+  before 10:27:12 AM: available 7183 MB (the available column),
+   / 7758 MB.
+  13599457 detached, changes 0: takes EXIT 0, 8 s; page EXIT 0,
+   27 s; available at the least 5651 MB (the available column).
+  07307998 detached, changes 0: takes EXIT 0, 8 s; page EXIT 0,
+   27 s; available at the least 5509 MB (the available column).
+  ALL 74 s by the wall, of the bound 214 s. runner exit 0.
+  after 10:28:26 AM: available 7164 MB (the available column),
+   / 7745 MB. Home 7a5b884d, changes 0, zz 0, running 0.
+  No file of either tree changed.
+ THE FORECASTS OF 4 (iv):
+  N1 STOOD. N2 STOOD. N3 STOOD. N4 STOOD. N6 STOOD.
+  N5 FELL IN ITS SECOND HALF: higher on H by 71.3 px (forecast 55
+   to 80: stood); to the side 3.2 px (forecast under 3: FELL by
+   0.2 px). Written and pushed (3bc7f818) before the look.
+  N7 was not forecast.
+ WHAT THE PAGES GIVE AT 14900 (MEASURED: python3 /tmp/b7728cut.py
+ > b7728.cut.raw.txt, from b7728.page.<tree>.raw.txt):
+  13599457: 60 stack rows, 34 pot stacks, 21 levels, highest
+   863.0 mm. Pot stacks drawn within 0.01 mm of their take p: 34
+   of 34. stack.Vince.4 take p (83.11, 863.00, 42.83), drawn at
+   (83.11, 863.00, 42.83).
+  07307998: 60 stack rows, 34 pot stacks, 12 levels, highest
+   809.0 mm. Pot stacks drawn within 0.01 mm of their take p: 34
+   of 34. stack.Vince.4 take p (83.11, 797.00, 42.83), drawn at
+   (83.11, 797.00, 42.83).
+  So at 14900, on each tree, stack.Vince.4 is drawn where its take
+  has it, and 4 (ii) is no longer UNKNOWN at that count: the other
+  33 pot stacks are drawn where their takes have them, 33 of 33.
+  stack.Vince.4 in the whole picture (2720 by 1530): H px (1459.3,
+   657.6); 07307998 px (1456.1, 728.9).
+  THE BOX, the same on both trees: x 1164..1554, y 521..861 px:
+   390 by 340; drawn at three times, 1170 by 1020.
+ THE PICTURES (local only, none pushed; sha256 by the cut's own
+ print), in /home/user/stills/b7728/:
+  strip.t14900.s2.13599457.rough.png (whole, plain, 2720x1530)
+   de89706e8d61413c28dae46a811a72580a8f8edcc1f31c86e5d4139897580c81
+  strip.t14900.s2.07307998.rough.png (whole, plain, 2720x1530)
+   91185cc6c8edfd49e46eecc38dbb59ca84fe3a34994175dc9222e26ee116ed03
+  pot3.t14900.s2.13599457.rough.plain.png (1170x1020)
+   064a4a201833b3dac6d347d274c225bdfebed8d84dc83c3dff36a94329da6ef5
+  pot3.t14900.s2.07307998.rough.plain.png (1170x1020)
+   2a8f8dccf31f823e44fa723dedc16fb46e57d85cf09c36b2f3d86bb564b01252
+  pots3.t14900.s2.13599457.beside.07307998.rough.marked.png
+   (2352x1116; THE FIRST SHEET, ITS BAND FAULTY, kept)
+   9c27120cdbd0e11a1cb07d676584e57d79cc3160b35ea46d612770997a78ec5f
+  pots3.t14900.s2.13599457.beside.07307998.rough.marked2.png
+   (2352x1116; the same cells, the names made to fit)
+   86bd57aade66eb30b877b95cad580ad910ede5549e4ea0c66cf3c3a9d10fbd3b
+  The marks: each cell is named in a black band above it; a
+  magenta line stands straight up from 45 px above stack.Vince.4's
+  drawn middle, a small square at its far end. No letter lies on
+  the picture itself.
+ A FAULT OF MY OWN CUT, FOUND BY MY LOOK, AND WHAT I DID:
+  On the first sheet the names were 1179 px and 1264 px wide of a
+  cell 1170 px wide: cell 1's name met cell 2's, and cell 2's was
+  cut off after "from the". Not asked, said here: I named a
+  second cut (round 5e, pushed 451322b2), with the letters' size
+  the only change (44 to 39; names 1045 px and 1120 px), wrote
+  marked2 and made JPG 5 from it. No start. The plain pictures
+  and every count line are the same (diff of the two raws).
+  The two sheets of B7720 4 do not have it: their names are 1179
+  px and 1264 px wide of cells 2010 px and 1503 px wide
+  (MEASURED: grep -n 'wide of' b7720.cut.t14316.raw.txt
+  b7720.cut.t14320.raw.txt).
+ MY LOOKS (two, each named first; every line STATED from my own
+ look, and no line says how anything reads):
+  - cell 1 (H tree): the pot is drawn as a pile with stacks at
+    many heights; upper stacks reach out past lower ones; the
+    lower ones are drawn darker. The mark's line ends over a
+    stack at the upper right of the pile.
+  - cell 2 (07307998): the pile is drawn lower; two red card
+    backs are seen behind it, upper left and right; the mark's
+    line ends on a stack at the right of the pile. I take some
+    edges in the middle of the pile to cut one another; that is
+    a look, not a measure.
+  - no hand or arm lies over the pile in either cell; a hand and
+    a glass are at the upper right corner of each.
+  - marked2: both names whole, a space between them.
+
+PART 6. THE JPG COPIES FOR THE MAIL (B7728 6)
+ Nine files in /home/user/stills/b7728/jpg/, each a lossy copy at
+ quality 90; the PNGs stay where they are; nothing pushed.
+ MEASURED: python3 /tmp/b7728jpg.py > b7728.jpg.raw.txt; python3
+ /tmp/b7728jpg2.py > b7728.jpg2.raw.txt (JPG 5 again, of marked2);
+ ls -l /home/user/stills/b7728/jpg. The largest is 852,347 bytes.
+ name, px, bytes, then its sha256:
+  1_b7720_sheet_marked_count14316.jpg
+   4032x1101, 815,707 bytes
+   89e18ca349123e88d4f5e72bc086213cf4fa39ccf72f1521bf1fbcfaddfc6c1a
+   from b7720/, PNG sha256 c5610a0ae4cc0d53...
+  2_b7720_sheet_marked_count14320.jpg
+   3018x1101, 682,845 bytes
+   a1105a1cdf6e2fae805861469bdb167ca706a298d9a7f67dde38c921b3431da5
+   from b7720/, PNG sha256 81557936b45bcd43...
+  3_b7728_pot_plain_count14900_Htree13599457.jpg
+   1170x1020, 254,594 bytes
+   b537fa7f71a4e5b2b1648d23f0638abf0f5702f8078be72563d965ad489ed601
+   from b7728/, PNG sha256 064a4a201833b3da...
+  4_b7728_pot_plain_count14900_07307998.jpg
+   1170x1020, 245,782 bytes
+   4bee6d77a0749d3bc9f20a9f5844a739b18dde9e997073465662167b6b0a95ef
+   from b7728/, PNG sha256 2a8f8dccf31f823e...
+  5_b7728_sheet_marked_count14900.jpg
+   2352x1116, 546,890 bytes
+   c62bcc7a2eb03a8fa44e8b2f8e49525fe4fb3e81841cf17658b8d69b526d190c
+   from b7728/, PNG sha256 86bd57aade66eb30...
+  6_b7705_whole_plain_count13340.jpg
+   2720x1530, 851,501 bytes
+   de67fe24d1e3f4708a269434b320c8998189bf6d75588f73eefc2c5a3db89160
+   from b7705/, PNG sha256 f3011927e219bb81...
+  7_b7705_whole_marked_count13340.jpg
+   2720x1530, 852,347 bytes
+   52afe0fe4deb4a3b972bd0acdb04e79d7a51040e0712411a5362242b256e60bf
+   from b7705/, PNG sha256 47f9a80fdd136b47...
+  8_b7705_pot_plain_count13340.jpg
+   999x786, 174,252 bytes
+   307a60049d1c93c0574f29108b8f1a1f3af86b2b040a0234eae93ec414b37d5e
+   from b7705/, PNG sha256 0e51ebf218b28953...
+  9_b7705_pot_marked_count13340.jpg
+   999x786, 177,489 bytes
+   949fd208baa16e98637d6bf056a7cf932a815b5b9b1a9a1c80cbe7f065e81836
+   from b7705/, PNG sha256 7f3e192a894b0c32...
+ FILES: 9
+ 6 and 7 are the whole seat picture of B7705 (6), plain and
+ marked; 8 and 9 its pot, plain and marked; 1 and 2 the marked
+ sheets of B7720 4; 3 and 4 the new still's pot, plain, one per
+ tree; 5 the new still's marked sheet (marked2).
+
+MY MISSES IN B7728, ALL
+ - two forecasts of part 4 fell (said in part 4); tickHz not read.
+ - N5's second half fell by 0.2 px.
+ - the band of my first sheet cut a name off; found by my look,
+   not by a check of the cut, though the cut printed the widths.
+ - round 5e1: I read my two tools whole where I had named a sed
+   of the lines found.
+ - at 10:28 AM I read the tails of my own reads file and paper
+   (tail -22, tail -12) to write on from them, not named first.
+ - the second cut and JPG 5 made again were not asked; named and
+   pushed before they were made.
+GUARD: I found no hash, count or name in B7728 that differs from
+my own papers.

@@ -307,3 +307,13 @@ ROUND 5f, named at 10:30:57 AM MT, not yet made (no start)
      lines so found printed. FORECAST: UNKNOWN, none made.
      No remake of those two sheets whatever it finds; the finding
      is said.
+
+ROUND 5f as made, written at 10:32:00 AM MT
+ 5f. the two sheets of B7720 4: names 1179 px and 1264 px wide of
+     cells 2010 px (14316) and 1503 px (14320) wide. The fault of
+     the band is not on them. No remake.
+ A line of correction: at 10:28 AM I read the tails of this file
+ and of b7728.paper.txt (tail -22, tail -12) to write on from
+ them, not named first.
+ Parts 5 and 6 of b7728.paper.txt are written from the raws named
+ above; no further read was made for them.
