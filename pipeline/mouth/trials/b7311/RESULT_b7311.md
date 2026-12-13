@@ -98,3 +98,8 @@ Root 1,962 MB before and after; /dev/shm 1,770 MB after; memory 4,603 MB after. 
 point colour on Vince at C6.21 (LEAVE; the lift not placed; no colour chosen); the test's 2 red rows of 7; the sheet
 tool's lot (four free draws). N2, N3, C6 CLOSED unread, not met. Lower set parked; proposals 2, 3, 4 not taken.
 Sheet 20 goes to no reader; its key unopened. Nothing called MET on scratch. Nothing named, placed, offered or laid.
+
+## One line more, by B7325 (5) (6:46 PM)
+
+The mislabelled commit is 3d2da7024: its message says "the drawer as the maker wrote it, and the maker's print"; it
+holds out/mk_1.out alone, the print of the maker run that fell, and no drawer. No history is rewritten.
