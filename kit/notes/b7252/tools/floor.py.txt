@@ -1,0 +1,23 @@
+# BY SUM, no start: what the reader's place becomes for the fold's cards if the riding place is no lower than the lower of
+# where the card lay (move.from) and where it lands (move.to). Read from the probe's prints of 45.59 and 45.62.
+import re,math
+def load(F):
+    P={}
+    for l in open(F):
+        m=re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)",l)
+        if m: P.setdefault(m[1],{})[int(m[2])]=dict(dr=tuple(map(float,m.groups()[3:6])),w=tuple(map(float,m.groups()[6:9])),part=m[10])
+    return P
+far=lambda a,b: math.dist(a,b)
+for name,F,cards,touch,letgo,last in (("fe5aba7b seed 10","/dev/shm/b7207/p.s10.fe5aba7b.out.txt",("card.38","card.46","card.7","card.8","card.49"),23656,23684,23720),("0743e0b4 seed 8","/dev/shm/b7207/p.s8.0743e0b4.out.txt",("card.7","card.21","card.37","card.47","card.48"),5724,5752,5800)):
+    P=load(F); print(name)
+    for c in cards:
+        frm=P[c][touch-1]['dr'] if P[c][touch-1]['part']=='stands' else P[c][touch]['dr']
+        frm=P[c][touch]['dr']; to=P[c][last]['dr']; fl=min(frm[1],to[1])
+        ride=[t for t in sorted(P[c]) if touch<=t<=letgo]
+        now=[P[c][t]['dr'] for t in ride]; new=[(p[0],max(p[1],fl),p[2]) for p in now]
+        lifted=sum(1 for a,b in zip(now,new) if a!=b)
+        stepnow=max(far(now[i],now[i-1]) for i in range(1,len(now))); stepnew=max(far(new[i],new[i-1]) for i in range(1,len(new)))
+        at0,at1=now[-1],new[-1]; t0=max(1,math.ceil(2*far(at0,to)/50.0)); t1=max(1,math.ceil(2*far(at1,to)/50.0))
+        # the go after the let go, by the reader's form: at + (to-at)*(1-(1-n/ticks)^2); least y on the go
+        goy=min(at1[1]+(to[1]-at1[1])*(1-(1-n/t1)**2) for n in range(0,t1+1))
+        print(f" {c}: lay y {frm[1]}, lands y {to[1]}, floor {fl}; ride ticks lifted {lifted} of {len(ride)}; least y now {min(p[1] for p in now)} -> {min(p[1] for p in new)}; greatest ride step {stepnow:.1f} -> {stepnew:.1f} mm; go's way {far(at0,to):.1f} -> {far(at1,to):.1f} mm, ticks {t0} -> {t1}, first step {2*far(at0,to)/t0*(1-1/(2*t0)):.1f} -> {2*far(at1,to)/t1*(1-1/(2*t1)):.1f} mm; least y on the go {goy:.1f}")
