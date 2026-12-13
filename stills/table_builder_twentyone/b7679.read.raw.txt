@@ -1,0 +1,28 @@
+3807 Vince.14 749>755 tie You.14@103 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+3808 Sal.14 755>761 tie Vince.14@119 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+9183 Vince.12 749>761 tie You.12@101 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+13133 You.10 779>785 tie Donnie.11@84 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+13827 Vince.11 791>797 tie Donnie.9@82 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+23866 Vince.2 749>755 tie Donnie.10@83 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+23867 Sal.6 755>761 tie Vince.2@107 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+29274 Vince.3 749>761 tie You.11@100 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+37023 Sal.7 773>779 tie You.14@103 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+40033 Vince.2 749>761 tie You.10@99 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+43279 Sal.2 779>785 tie Donnie.1@74 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+47185 Vince.9 773>779 tie Vince.4@109 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+48616 You.10 827>833 tie Donnie.9@82 | A L(g) 48599 L(o) 48614 d 72.15 | W1 ENDS (one higher: UNKNOWN) | W2 ENDS (newcomer raised)
+48617 Donnie.19 833>845 tie You.10@99 | B L(g) 48602 L(o) 48599 d 5.35 | W1 ENDS as a move after rest | W2 DOES NOT END
+48618 Donnie.19 845>851 tie Donnie.0@73 | C L(g) 48602 L(o) 48608 d 6.21 | W1 with its first | W2 with its first
+52500 Donnie.18 827>839 tie Vince.2@107 | A L(g) 52483 L(o) 52498 d 72.67 | W1 ENDS (one higher: UNKNOWN) | W2 ENDS (newcomer raised)
+52501 Donnie.18 839>851 tie Donnie.0@73 | C L(g) 52483 L(o) 52492 d 6.51 | W1 with its first | W2 with its first
+53046 Sal.13 749>761 tie Vince.11@116 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+56225 Donnie.5 779>785 tie Donnie.4@77 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+58329 Donnie.18 749>761 tie Vince.6@111 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+62157 Donnie.18 821>827 tie Vince.6@111 | A L(g) 62149 L(o) 62155 d 71.95 | W1 ENDS (one higher: UNKNOWN) | W2 ENDS (newcomer raised)
+62786 Donnie.19 749>761 tie You.3@92 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+68119 You.15 779>785 tie Donnie.13@86 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+68122 You.18 785>791 tie Vince.11@116 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+68200 You.15 785>797 tie Vince.7@112 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+68203 You.18 791>797 tie Donnie.20@147 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+68730 You.15 797>803 tie Donnie.4@77 | U L(g) None L(o) None d none | W1 UNKNOWN | W2 UNKNOWN
+COUNTS of 27: A 3 B 1 C 2 E 0 U 21 B under 31.5 1

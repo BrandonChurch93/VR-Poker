@@ -1,0 +1,136 @@
+B7679, PAPER OF THE TABLE'S SECOND BUILDER, written 7:27:05 AM MT, Dec 13.
+ONE start made, as granted in B7679 (5); no retry. NOT CAST by the
+first table. Headset: UNKNOWN. Nothing MET, nothing chosen, nothing
+offered. FOUND, NOT MENDED. No file of record changed; my probe was
+in tests for the run alone and is out. Reads and checks named
+first: b7679.reads.txt (77db969c, d2964785, 67a84ef8, 5a35b43b).
+
+MY MISSES
+ 1. Z4, a forecast of my script, FELL (below); written and pushed
+    with this paper before any further read.
+ 2. My rule's class B did not foresee a tie that is itself the
+    riser of the tick before; its words for one row (48,617) are
+    not kept as an answer.
+ 3. My filter of the wide print gave no row (the ids begin with
+    "stack."); it was named again before it was made again.
+ 4. Two sha256sums and a count of my prints' names were made
+    beside round 1 a. and not named.
+ 5. I named the new runner read whole; it was read by its diff.
+GUARD: nothing in B7679 found to differ from my paper 12e2cbdb.
+
+THE START: bash /tmp/b7679.sh (pushed as b7679.sh.txt), seed 2 on
+07307998 detached, one process, the seventh print (sha256
+91e9cd59...f48d). 7:19:33 to 7:22:53 AM MT. EXIT 0; 198 s by the
+wall, Duration 197.14 s (Headset: UNKNOWN). Available column 7,186
+MB before, 6,635 at the least, 7,170 after; / 7,906 MB before,
+7,878 at the least, 7,904 after. Running 0 before and after; home
+7a5b884d, 0 changes, zz 0.
+ F1 STOOD: EXIT 0 in 198 s.
+ F2 STOOD: the ticks print's sha256 is 465f9ca5...119c.
+ F3 STOOD: on 52,499 the two heights are written whole as the same
+    number, 0.8270000000000001 (Vince.2, list 107, just at rest;
+    Donnie.18, list 145, awake); the top under Donnie.18 by the
+    pile's own rule is 830.0000 mm on 52,499 and 824.0000 on
+    52,498. On 52,500 it is at 0.839... with 842.0000 under it; on
+    52,501 at 0.851... with 848.0000 under it, its own underside.
+ F4 STOOD: Donnie.18 on 52,500 (827 to 839, tie Vince.2@107), on
+    52,501 (839 to 851, tie Donnie.0@73), on 62,157 (821 to 827,
+    tie Vince.6@111).
+ F5 STOOD: 27 risings over 71,492 ticks; 27 with a tie.
+ OUTCOME S1 by its letter: F3 and F4 stand. For that night of seed
+ 2 the rising of 52,499 to 52,501 is TRACED to the tie at one
+ height after a way's end (things.ts l.663 to 667, with l.2,336
+ writing the height). The paper 12e2cbdb's reading stands on it.
+
+(6) EACH RISING OF THE NIGHT WITH ITS TIE (seed 2; the rise print
+b7679.potcast.07307998.s2.rise.txt, 27 rows, sha256 4f1e3f23...8bd8)
+A rising: a stack at rest (no way, no hand, on the table) on two
+ticks running, the flat place kept, 5.985 mm or more higher. Its
+tie: an earlier stack of the list, at rest, at the very height the
+riser had, its outline over the riser's middle, read on the tick
+of the rising. 27 risings of 17 stacks; all 27 have a tie; all 27
+are awake on that tick. 10 of the 27 are of 12 mm in the tick (two
+steps); the tie of a second step is not on the print.
+ W1 and W2 by rising, by /tmp/b7679.py (rule and forecast pushed
+ first, 5a35b43b; its print b7679.read.raw.txt), RECKONED from the
+ rows of the ticks print, which holds a pot's push alone:
+ ON THE ROWS, 6 of 27, in 3 chains:
+  48,616 You.10 827 to 833, tie Donnie.9@82 (its way ended 48,614;
+   You.10's 48,599): the tie is the newcomer.
+   48,617 Donnie.19 833 to 845, tie You.10@99, 5.35 mm off flat:
+   You.10 rose into the stack lying on it. 48,618 Donnie.19 845 to
+   851, tie Donnie.0@73.
+  52,500 Donnie.18 827 to 839, tie Vince.2@107 (way ended 52,498;
+   Donnie.18's 52,483): the tie is the newcomer. 52,501 Donnie.18
+   839 to 851, tie Donnie.0@73.
+  62,157 Donnie.18 821 to 827, tie Vince.6@111 (way ended 62,155;
+   Donnie.18's 62,149): the tie is the newcomer.
+  For the first of each chain (48,616; 52,500; 62,157):
+   W1 (the newcomer, its outline over a lying stack's middle at its
+   own height, laid one stack higher): ENDS this rising, RECKONED.
+   Whether the newcomer one higher ties anew: UNKNOWN.
+   W2 (the first to lie stays the lower): ENDS this rising,
+   RECKONED; the newcomer is then the upper and is raised in its
+   stead. How far it climbs: UNKNOWN.
+  The later steps (48,617; 48,618; 52,501) come of the first and
+  end with it: RECKONED by hand from the rise rows.
+ NOT ON THE ROWS, 21 of 27: W1 UNKNOWN, W2 UNKNOWN. Which of the two
+ lay first is not on any kept row. They are at 5 flat places near
+ the table's middle (x, z in mm), "tick riser was-to (tie)":
+  at -15.29, 9.50: 3,807 Vince.14 749-755 (You.14); 9,183 Vince.12
+   749-761 (You.12); 23,866 Vince.2 749-755 (Donnie.10); 29,274
+   Vince.3 749-761 (You.11); 40,033 Vince.2 749-761 (You.10);
+   53,046 Sal.13 749-761 (Vince.11); 58,329 Donnie.18 749-761
+   (Vince.6); 62,786 Donnie.19 749-761 (You.3).
+  at 5.32, -24.89: 3,808 Sal.14 755-761 (Vince.14); 23,867 Sal.6
+   755-761 (Vince.2).
+  at 45.17, -34.63: 13,133 You.10 779-785 (Donnie.11); 37,023 Sal.7
+   773-779 (You.14); 43,279 Sal.2 779-785 (Donnie.1); 47,185
+   Vince.9 773-779 (Vince.4); 56,225 Donnie.5 779-785 (Donnie.4);
+   68,119 You.15 779-785 (Donnie.13); 68,200 You.15 785-797
+   (Vince.7); 68,730 You.15 797-803 (Donnie.4).
+  at 70.05, -30.41: 13,827 Vince.11 791-797 (Donnie.9).
+  at -61.44, 27.60: 68,122 You.18 785-791 (Vince.11); 68,203 You.18
+   791-797 (Donnie.20).
+  Of these, 3,808 and 23,867 have for tie the riser of the tick
+  before (Vince.14; Vince.2): steps that come of that rising.
+  What these 21 are: NOT READ. One row tells this much: the place
+  -15.29, 9.50 is where a stack of the first pot was when its push
+  began (ticks print, line 4): the middle's heap, RECKONED.
+  What would tell W1 and W2 for them: the tick each of the two came
+  to rest, and the tie's place and turn, on the rise row. That is
+  an eighth print and a start; it is not named here.
+ Z1 STOOD (2 climb steps). Z2 STOOD (21 not on the rows). Z3 STOOD.
+ Z4 FELL: one row of class B under 31.5 mm (48,617), said above.
+
+(7) THE TWO LINES, read on 07307998 (ranges pushed first, 77db969c)
+ tests/table.steady-alloc.test.ts l.160: a comment of a row's
+ history, MB of memory by function. It holds no height.
+ tests/table.throwman.test.ts l.291: a comment over a constant of
+ that test (OVER_TABLE = 1.0, l.292): "the table's rail is at 0.752
+ m". A height of the table written by hand; not a night's stack.
+ G1 STOOD: neither holds a night's heights. The search's limits
+ stand as in paper 12e2cbdb: a number in a name on another line,
+ one in mm, or a reading held against a reading is not told.
+
+THE 1987 NIGHT'S START, NAMED as B7679 (6) asks, NOT GRANTED, NOT
+MADE: seed 1987 on 07307998 detached, one process, the seventh
+print unchanged (sha256 91e9cd59...f48d), the runner /tmp/b7679.sh
+by sed (ZZ_SEED=1987, the names s2 to s1987, nothing else), bound
+590 s, floors as now, pgrep 0 before and after, no retry.
+ H1 EXIT 0 in 150 to 400 s.
+ H2 its ticks print has the sha256 of my kept
+    b7655.potcast.07307998.s1987.ticks.txt.
+ H3 risings of the night: 5 to 80.
+ H4 each rising has a tie.
+ H5 by /tmp/b7679.py, risings on the rows of a pot's push: 0 to 6.
+ OUTCOMES: T1 H4 stands: on that night too each rising has a tie.
+ T2 one or more has no tie: the rows are given; another cause,
+ UNKNOWN. D ended other than at 0, or at the bound: over, mailed at
+ once.
+
+STOOD: F1 to F5, G1, Z1 to Z3. FELL: Z4.
+UNKNOWN: W1 and W2 for 21 of the 27; whether a newcomer laid one
+higher ties anew; how far a newcomer climbs under W2; the 1987
+night; any other seed; the game as joined in a headset.
+N, C and OLD stay scratch.

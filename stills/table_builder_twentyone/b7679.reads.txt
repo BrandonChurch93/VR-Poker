@@ -100,3 +100,14 @@ ROUND 4 NAMED at 7:25:12 AM MT, nothing of it made yet.
     python3 /tmp/b7679.py b7679.potcast.07307998.s2.rise.txt \
       b7679.potcast.07307998.s2.ticks.txt > b7679.read.raw.txt
     and its print read whole (28 lines forecast).
+
+ROUND 4 MADE by 7:25:20 AM MT: python3 exit 0, 28 lines, kept as
+b7679.read.raw.txt. COUNTS of 27: A 3, B 1, C 2, E 0, U 21.
+ Z1 STOOD (C 2). Z2 STOOD (U 21). Z3 STOOD (62,157 and 52,500 A).
+ Z4 FELL: class B with d under 31.5 mm is 1, not 0: Donnie.19 on
+ 48,617 (d 5.35 mm). Its tie, You.10, is the riser of the tick
+ before: it rose into the stack that lay on it. My rule did not
+ foresee a tie that is itself a riser; its words for class B do
+ not fit that row and are not kept as an answer. Written here and
+ in the paper, pushed before any further read. No read is made
+ after it; no start.
