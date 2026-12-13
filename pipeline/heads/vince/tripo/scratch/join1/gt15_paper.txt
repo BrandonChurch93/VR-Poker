@@ -1,0 +1,61 @@
+gt15_paper.txt -- THE PAPER of the lead's B7426 (5)(b): what ONE scratch make of rough with point 1776's move of 0.765 mm at the
+laugh would take. By paper alone: zero starts, no make, no tool run for it. Written after 10:09 PM MT, Dec 12 (clock read
+10:09:54 PM). It grants itself nothing; the lead rules. The film file, 9,989,532 B (spare 10,468 B), would not be opened for
+writing by such a make. Labels: MEASURED (with its print), STATED (who), UNKNOWN.
+
+1. WHICH STEP AND FILE WOULD CARRY IT
+ (a) No step of fit_head.py moves one named point of a tier in a shape. MEASURED by reading its lines tonight: the shapes' moves of a
+     tier are finished in unwrap_and_draw() at lines 2555 to 2580 (lip_fold, tuck_teeth), then held by the pins (shape_pins.json,
+     shape_pins.points.json). To carry the move in the maker would take new lines after 2580 and a key under tiers.rough in
+     tripo.json, and a pin file written anew. Neither is open to me (B6761, B6630 (3)). The seconds of a whole make by fit_head.py:
+     UNKNOWN to this paper (not read tonight).
+ (b) So the ONE scratch make would be carried as my earlier scratch makes were (rough_fold_swap.py and rough_fold_point.py of Dec 9;
+     gt11_make.py of today): a tool of its own on a copy of the placed rough cf2fda54 under /dev/shm. It takes the file apart, lays it
+     again unchanged and must get it back byte for byte, then changes rows and lays it again. Nothing in the tree changes.
+ (c) What it would change: the 12 bytes of row 1776 in the POSITION moves of shapes of the head's draw. Nothing at rest; no triangle;
+     no normal, tangent, colour or picture place; no other point. gt14_fold.print.txt (12dada15) reads 1776 as alone at its place, so
+     one row in each shape. The file's length stays 3,539,896 B if every changed shape already holds a row for 1776; UNKNOWN whether
+     each of the laugh's 22 shapes does (my bars of Dec 9 say 47 of the 68 shapes move 1776; which 47 is not in this paper).
+ (d) THE CHOICE THE MAKE NEEDS AND THIS PAPER CANNOT SETTLE: the laugh is 22 shapes at their weights (dark_line.onf4a01da7.json). A
+     move d of 0.765 mm at the laugh can be laid (i) on all the laugh's shapes that hold a row for 1776, each taking d times its
+     weight over the sum of the squares of those weights (the least change to each shape), or (ii) on the one shape that carries 1776
+     across the side 1689 to 1767. Which shape that is: UNKNOWN, not read. Either way every other face that uses a changed shape
+     moves 1776 too, by its own weights; how far at the scowl, the smile, the side eye and the spoken: UNKNOWN until summed.
+     I PROPOSE, before any make is ruled on, ONE read by file with no make (bound 60 s): for each of the laugh's 22 shapes, 1776's
+     move across the shared side set against the side's own move; then, for ways (i) and (ii), summed in memory and nothing written:
+     row A at every face of the list, row B, and 1776's move at each face.
+
+2. SECONDS AND PROCESSES (one process at a time; every python through the guard)
+   | what | processes | low | high | stands on |
+   | the read proposed in 1 (d) | 1 | 5 s | 60 s | gt14_fold.py took 25.6 s of 75 (MEASURED tonight) |
+   | the make and its read back | 1 | 1 s | 60 s | gt11_make.py took 0.5 s (MEASURED today); rough_fold_point.py's make of Dec 9: its seconds are not in its print |
+   | row A and row B by the sum on the made file | 1 | 5 s | 60 s | as gt14_fold.py |
+   | the stills, if granted: placed and made | 2 to 6 starts, one at a time | 66 s | 696 s | Dec 9: six rough stills in one start, 33 s (MEASURED, draw.out); tonight: each film run 112 to 116 s (MEASURED, gt13_draw.print.txt). Which holds for rough with tonight's wrapper: UNKNOWN |
+   | the px count | 1 | 1 s | 50 s | gt14_rings.py took 0.6 s |
+   The head's test whole (43 s on Dec 9, MEASURED, head_test.time) is NOT in this list: no run of it without the lead's word (B6686 (6)).
+
+3. WHICH STILLS WOULD READ WHAT, beside the placed rough's own stills drawn in the same start form
+   A9 (c): the close view at rest (vince_rough_close_rest.png), made against placed, px darker by more than 3.0 Lum beside the four
+           triangles; bar no more than 6, as worded on Dec 9.
+   Row B:  no still. It is summed by file as the test sums it (stored normals against the laugh's own surface). On the placed rough it
+           reads over 20 degrees at 2 points, 1698 at 55.6 and 1776 at 50.4 (MEASURED Dec 9, rough_fold_point.make.print.txt).
+   The lips' line: the close view at the laugh (vince_rough_close_laugh.png) and the seat at the laugh, made against placed. NO BAR
+           of mine names a count there for this make; one would be written and pushed before any still.
+   Beside them, as on Dec 9: close and seat at the spoken (speak_t14), because the spoken's shapes may be among those changed.
+
+4. FORECAST FOR A9 (c)'S PX: 0 px (bar: no more than 6).
+   It stands on this: the make changes no row at rest, so the rest still of the made file is drawn from the same numbers as the
+   placed's. Support, not proof: tonight's seat pair at rest differed at 55 px, all inside the toothpick's box, 0 outside it.
+   SAID WITH IT: A9 (c) as worded reads the rest alone. A 0 there would say nothing of the fold at the laugh. The Dec 9 NOT MET of
+   A9 (c) (10 px) belongs to the added point's make, whose triangles changed at rest; this make's rest does not change.
+   At the close laugh, px darker by more than 3.0 Lum: my guess is 0 to 40, held with little trust (the added point's make read 5).
+   Row B at 1776 after the move: UNKNOWN; not guessed. The move changes the laugh's own surface at 1776 and at 1689, 1767, 1870.
+
+5. WHAT THIS PAPER EXPECTS TO GO AGAINST THE MAKE (by paper; each UNKNOWN until run)
+   The test's row "every shape but the ones the mend names moves every point ... as the pair before moved it" reads the pins; with
+   the pin files untouched it would be expected red on rough for each changed shape. The added point's make of Dec 9 kept that row
+   green because it moved no point; this make moves one.
+   Row A would read 0 over 90 at the laugh with the greatest 44.9 between 1609 and 4110 (MEASURED tonight, in memory, for the move laid
+   at the laugh itself; with way (i) or (ii) the laugh's sum is the same, the other faces are not).
+
+6. NOT CLAIMED: nothing of a look. Lines 8 and 9 of the NOT MET list stay as they are. Nothing placed, named, offered or laid.
