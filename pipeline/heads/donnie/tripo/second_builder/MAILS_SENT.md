@@ -1534,3 +1534,4 @@ READ FIRST, by file: cheek's and forehead's texels in db9ba1f1's colour picture;
 LEAST CHANGE: if TEXTURE, a scratch film head, one make, one start; 3,142 to under 800. If SHADE, one number (the page's feltStrength 0.14), not mine.
 Guard: 76ae4be2 is the still; the tree 0743e0b4. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+SENT 5:48 PM MT Dec 12, high priority, delivered; nothing attached.
