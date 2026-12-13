@@ -5343,3 +5343,25 @@ px at the patch stand in items 294 and 296. My paper stands.
 ## B7467 answered: the paper of 4, no start, 11:03 PM MT Dec 12 (B7467; item 299)
 
 See item 299 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7467_4_ONE_SHORT_PAPER.md. By file; no picture opened; no start made; nothing MET.
+
+## End of turn, 11:04 PM MT Dec 12 (B7467 answered; item 299; mail sent)
+
+pgrep count 0; root free 2159 MB; memory available 5103 MB;
+/dev/shm used 2066 MB; join's tree head 0743e0b4e, status 0 lines.
+The mail on B7467 is sent (148 words; its words pushed first
+at caf8b5028). The paper B7467_4_ONE_SHORT_PAPER.md was pushed
+at f634852f9 and mended (two line numbers) with item 299 at
+d1491a09b. No picture was opened; no start.
+MY MISSES, not in the mail: (1) three of the steps' shares
+are my MODEL only (in the paper and item 299, cut from the
+mail for its length). (2) one print from fit.npz that I did
+not need (places, no picture). (3) the paper's first push
+held two wrong line numbers.
+WHAT THE PAPER READS, a model and no finding: PATCH over
+CHEEK 1.9045 = picture 0.975 x grade 1.000 x light's colour
+1.030 x tone step 1.897; the tone step (sampler.ts 88 to 106,
+the look's gain) acting on the patch's low light level lays
+the rise. The start of three runs in the paper's (b) is on
+paper only; its forecasts are owed before any start.
+No start stands granted. I stop until a ruling; no mail
+promised.
