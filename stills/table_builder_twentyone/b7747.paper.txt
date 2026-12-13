@@ -1,0 +1,158 @@
+B7747 1 (i) TO (iv): THE SECOND TABLE'S PAPER, written 11:22:44 AM MT, Dec 13
+Every number here is NOT CAST by the first table. Headset: UNKNOWN
+against every number of time. Nothing is called met. Nothing is chosen,
+named, offered or laid. Findings are FOUND, NOT MENDED. No start, no
+fetch, no picture, no line typed under src, config or tests.
+MEASURED = I ran it (the command is given); STATED = someone's word.
+BY FILE = lines of bad9bef0d00b440633fa4e9b9d23d6988ac245a7 as I read
+them, each read named in b7747.reads.txt and pushed before it was made.
+
+A. MY MISSES, FIRST
+ 1. My mail of 11:03 AM gave 7,188 MB in the available column "at
+    11:03 AM"; it was read at 11:02:59 AM; at 11:03:38 AM it was 7,180.
+ 2. Forecast R4 fell: 18 of the 34 were placed with pot stacks on
+    their way; I had said 20 or more.
+ 3. Forecast N3 fell by one: LOW laid as the night sends lies on 14
+    levels at 93.50; I had said 15 to 20.
+ 4. Two causes I held possible were put out by a read: a turn of 0
+    for a stack on its way (the take writes a toYaw), and a piece read
+    on its way by the row (the row steps until every piece lies).
+ 5. Round 2c printed the word found beside each line number where I
+    had said line numbers alone.
+ 6. D below holds a sum of a rule LOW laid as the night sends. B7747
+    1 (iv) asked what a run would show; the sum is my way of saying
+    it, named and pushed first (round 5). Its rule LOW-NIGHT is my
+    own typing inside a sum and is nobody's lines.
+
+B. GUARD: nothing found in B7747 to differ from my paper. Its (iv)
+ numbers (90 and 96, 66 and 72, 72 and 78 mm, 0 pairs) are my paper's.
+ Its "l.180 twice": by file l.163 to 165 make two rows at that place.
+
+C. (i) WHY MY THREE PAIRS CROSS IN THE RUN, BY FILE AND BY SUM
+ BY FILE, his lines (git diff 07307998 bad9bef0 -- money.ts: l.15,
+ l.225 to 241, l.249):
+  l.229 walks things.list in the list's own order and builds "heap".
+  l.231, 233: a pot stack on its way is put at its to-place, turned
+   by its toYaw.
+  l.235: its level is levelAt of that place, and levelAt (l.228) reads
+   ONLY the heap built so far. A stack that lies under its to-place
+   but comes LATER in the list is not yet in the heap, so the stack
+   on its way is read lower than it will lie.
+  l.238, 239: a place is refused where a heap stack of the place's
+   level or higher crosses it. A stack read too low is left out.
+ And what makes a stack be on its way at a seeking, lines not his:
+  money.ts l.155: the stacks of one move are all sent in ONE call,
+   each with a wait of 3 counts more (n * 3); toPot l.269 to 276 asks
+   the place at once and starts the path. So the second stack of a
+   move seeks its place while the first is on its way.
+  cards.ts l.197 to 203, l.227 and things.ts l.169, l.600: a path
+   ends at the height of what LIES under its place on the tick it
+   arrives; a thing on a path holds nothing up.
+ BY SUM (MEASURED: python3 /tmp/b7747seek.py > b7747.seek.raw.txt;
+ my take of the form at 14900 alone; his heap rebuilt at the count
+ each stack sought its place):
+  pair                  earlier read   earlier came   l.239 as typed
+                        by l.235 at    to lie at      counts it
+  Donnie.9, Donnie.6      level 1        level 20         no
+  Donnie.13, Donnie.10    level 1        level 8          no
+  You.14, Sal.12          level 1        level 18         no
+  In each: the earlier was on its way at the later's seeking; every
+  heap stack that holds its to-place (5, 1 and 2 of them) comes later
+  in the list; the later's place reads level 20, 8, 18 by l.238 and
+  l.239 calls it not crossing; with the earlier at the level it came
+  to lie at, l.239 would count it. All three came through "free"
+  (l.255, 258), none through the fall-back of l.261 to 264.
+  THE REBUILD'S OWN CHECK: the place the night took is the first my
+  rebuild calls free for 34 of 34.
+ Why my first sum gave 0: it lays one stack at a time, each lying
+ before the next is placed; it has no stack on its way.
+
+D. (ii) WHY 27 LEVELS AND 162.00 MM WHERE MY SUM GAVE 22 AND 132.00
+ MEASURED: python3 /tmp/b7747night.py > b7747.night.raw.txt (the pot
+ of 34 laid as the night sends it: the order and counts of seeking
+ from my take, each path as long as the take wrote it, his l.229 to
+ 239). Bound 93.50, cards in:
+  rule FIRST (his form as typed): 27 levels, 162.00 mm, 3 pairs; 34
+   of 34 places and 34 of 34 levels are the take's; the same 3 pairs.
+  rule FIRST-TRUE (the same, a stack on its way read at the level it
+   comes to lie at): 22 levels, 132.00 mm, 0 pairs: my first sum's.
+ So ONE thing carries the whole of 22 to 27 and of 0 to 3 pairs:
+ stacks on their way read too low by l.235. It has two parts:
+  1. THE NIGHT SENDS SEVERAL AT ONE COUNT (money.ts l.155, l.269 to
+     276). In this pot: 18 seeking counts for 34 stacks, 4 at one
+     count at the most; 18 of 34 placed with 1 to 3 pot stacks on
+     their way. The sum: one at a time.
+  2. A STACK ON ITS WAY IS READ FROM A HALF-BUILT HEAP (l.228, 229,
+     235). Of 30 such readings 17 are lower than the level the stack
+     came to lie at, 11 equal, 2 higher.
+ Things the night does that the sum leaves out and that did NOT
+ change this pot (MEASURED, the same two tools):
+  3. The height is taken on arrival, not at the seeking (cards.ts
+     l.197 to 203, 227). 29 of 34 lay at the level l.238 read, 4
+     higher, 1 lower; the levels follow from the places.
+  4. The order of ending is the order of seeking: 0 pairs of stacks
+     ended the other way round.
+  5. n is the count of the pot's money, lying or on its way (money.ts
+     l.270, l.30): here 0 to 33, as in the sum. No roll in the pot.
+  6. What else lies in the ring bars places (l.222, 223, 250): in this
+     pot nothing did: the rebuild has no such thing and gives 34 of 34.
+ Not in either sum: a place's path may be longer or shorter than the
+ take wrote for the place the night took (the sum keeps the take's).
+ At the other bounds, rule FIRST laid so: 113.50: 26 levels, 156.00
+ mm, 2 pairs; 133.50: 23 levels, 138.00 mm, 4 pairs. FIRST-TRUE:
+ 25 levels 150.00 mm; 33 levels 198.00 mm; 0 pairs.
+
+E. (iii) HIS RED AT potfree l.180 AND MY THREE PAIRS: ONE CAUSE?
+ BY FILE: NOT SHOWN TO BE ONE, and they do not come by one way.
+  The row (tests/table.potfree.test.ts l.163 to 187): one stack of the
+  player's laid in the ring at (0.11, 0.045); the three men push five
+  each at ONE tick (l.51); the table steps until every piece lies
+  (l.53); l.180 wants each piece's outline 3 mm or more from his.
+  money.ts l.222, 223 put his stack among what the heap did not lay,
+  and l.250 refuses any place nearer than 3 mm to it. Those lines are
+  not his 19 and are as on 07307998. So a piece that LIES at 0.0 mm
+  from his stack did not come through "free". By file it came through
+  the fall-back, l.261 to 264 (none of the 97 places free; it reads
+  neither the ring's things nor the heap) or l.265.
+  My three pairs came through "free" (C). Two ways, then.
+  Whether the SAME line is behind both, that is whether l.235's low
+  reading is what leaves none of 97 free in that row: UNKNOWN by
+  file. What the file gives toward it: his l.249 is the one new
+  thing that can refuse a place; the row has 15 stacks at one
+  seeking count, so up to 14 on their way, where my pot had 3 at the
+  most. A sum of it needs the row's set-up, which I do not hold; no
+  run is granted. What would tell it, for whoever reads that row: for
+  stack.Vince.14, .10 and .12, the k of the place each was sent to
+  against its n, and whether l.255 or 258 or l.263 gave it.
+
+F. (iv) WHAT A RUN OF RULE LOW WOULD SHOW THAT THE SUM CANNOT
+ BY (ii): the one-at-a-time sum (mine and, as carried, his) has no
+ stack on its way. Laid as the night sends (MEASURED: the same
+ b7747night.py; rule LOW-NIGHT: of the free places the one whose
+ level by l.238 is lowest, ties to lowest k; stacks on their way read
+ as l.235 reads them), the pot of 34 of the seed 2 night:
+  bound    one at a time (my paper E)   laid as the night sends
+   93.50   15 levels  90.00 mm  0 pairs  14 levels 84.00 mm 3 pairs
+  113.50   11 levels  66.00 mm  0 pairs  12 levels 72.00 mm 3 pairs
+  133.50   12 levels  72.00 mm  0 pairs  13 levels 78.00 mm 2 pairs
+  3, 4 and 4 of its stacks on the felt itself; with no place 0.
+ So a run of LOW typed over l.235 as it stands would show, where the
+ sum shows none: PAIRS CROSSING, stacks of one move sent across each
+ other; and heights a level off the sum's. And what no sum of mine
+ holds at all: the paths' own lengths to other places; what else
+ lies in the ring on a night (the player's own stacks, l.222, 223);
+ the rows of record (potfree l.91 holds the first-place rule and is
+ carried as red under the form); the look from the seat; the cost of
+ reading up to 97 places against the heap at each seeking (Headset:
+ UNKNOWN).
+ The night-laid sum is checked on rule FIRST alone (34 of 34 against
+ my take). On LOW it is a sum with nothing to check it against.
+
+G. STATE AND NEXT
+ Home 7a5b884d, changes 0, zz 0, nothing running. Heartbeat afb60c8f
+ on db606526 at 11:18:04 AM MT. No test of record, bar, pin or file of
+ record changed. bad9bef0 not changed, moved or pushed to. Nothing
+ sent to anyone but the lead. references/approved: status 0 lines,
+ 15 OK.
+ RED: nothing of mine is red. Fallen forecasts: R4, N3.
+ MY DEFAULT: I hold.

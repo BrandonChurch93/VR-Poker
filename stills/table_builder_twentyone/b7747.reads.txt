@@ -143,3 +143,10 @@ ROUND 6, named at 11:20:58 AM MT, not yet made (no start)
  6a. at bad9bef0 tests/table.potfree.test.ts l.1 to 74 (how the
      row's push sends the 15 and what it steps), cut to 240.
  6b. the paper b7747.paper.txt.
+
+ROUND 6a as made, written at 11:22:44 AM MT
+ 6a made: tests/table.potfree.test.ts l.1 to 74. push (l.49 to
+ 56): the three men push five each at ONE tick (l.51), then the
+ table steps until every piece lies (l.53). So the row reads
+ pieces that lie; a cause I held possible (a piece read on its
+ way) is OUT.
