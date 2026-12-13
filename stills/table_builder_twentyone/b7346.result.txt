@@ -1,0 +1,116 @@
+B7346: RESULT. ONE START, THE FIRST TABLE'S POT MEND ON TODAY'S
+TOP 07307998: THE TRIAL'S OWN TEST 2 PASSED OF 2, AS FORECAST
+The table's second builder, 7:08 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me, by the commands named, or from a print of mine
+that is named. NOT CAST by the first table. Headset: UNKNOWN
+against every number. Nothing is called MET; no test of record
+changes; nothing named, offered or laid. The trial is the first
+table's by name. No picture was made; no eye has read it.
+
+GUARD (no miss of mine found this turn)
+ g1. B7346 (3) names b9900872 beside 0743e0b4 for the two
+     blobs. My papers named 07307998, 0743e0b4 and aef3b018.
+     b9900872 is aef3b018's own parent. Nothing differs.
+ g2. B7346: "the lead's 1,640 MB on root". My paper: 1,640 MB
+     is the floor on memory's available column; 2,000 MB is
+     the floor on /. My paper stood.
+ No forecast line fell.
+
+BY FILE, BEFORE THE COMMIT (pushed first, 06a92d85)
+ git ls-tree -r <tree> | rg 'handsteps\.ts|/money\.ts'
+ src/scenes/table/handsteps.ts 11d39dd0c32d and money.ts
+ 199d4873bbb6 on 07307998, on 0743e0b4 and on aef3b018: the
+ same. Neither blob differs. So the commit and the start.
+
+THE COMMIT (scratch, one, pushed at once, not offered)
+ 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a on 07307998, branch
+ twentyone/scratch-potapart-b7346-on-0730.
+ git diff --stat 07307998 1679c4e3: 2 files, 16 in, 4 out:
+ handsteps.ts 11d39dd0c32d -> ee91e87f7a99, money.ts
+ 199d4873bbb6 -> 41df0c38ca6d: the blobs 34cd2458 has. The
+ test file is not in it.
+
+THE START (one, alone, no retry, not cut)
+ bash /tmp/b7346.sh 1679c4e3...   (b7346.sh.txt)
+ Tree 1679c4e3 detached, 0 changes; the probe
+ tests/zz_potapart.test.ts untracked beside (git blob
+ 506808c5a717 = aef3b018's test file), no tracked file changed.
+ COMMAND NO_COLOR=1 npx vitest run --project unit
+         tests/zz_potapart.test.ts
+ START 7:06:50 PM, END 7:07:26 PM: 36 s by the wall of a bound
+ of 62 (vitest's own Duration 34.04 s); EXIT 0; Tests 2 passed
+ (2). Print: b7346.1.potapart.1679c4e3.raw.txt (26 lines).
+ Gates read by me: before, 7:06:44 PM, 7,170 MB on the
+ available column, 8,699 MB free on /; after, 7:07:33 PM,
+ 7,172 MB and 8,699 MB. Least while it ran 6,746 MB on the
+ available column.
+ AFTER IT: the probe file is removed. The tree:
+ twentyone/local-fan-fourth at 7a5b884d, 0 changes, 0 zz
+ files, nothing running.
+
+THE NUMBERS, seeds 2 | 1987
+                        the mend   forecast   Dec 9      line
+                        on top                34cd2458   07307998
+                        1679c4e3                         6:51 PM
+ pots, 2 pieces or more  12 | 13    12 | 13    12 | 13    12 | 13
+ pieces                 200 | 247  200 | 247  200 | 247  200 | 247
+ off early or over 4
+  ticks late (bar 1)      0 | 0      0 | 0      0 | 0    150 | 206
+ most on one drawn
+  tick (bar 2)            2 | 2      2 | 2      2 | 2     34 | 36
+ pairs out of order
+  (bar 3)                 0 | 0      0 | 0      0 | 0      0 | 0
+ steps over 50 mm         0 | 0      0 | 0      0 | 0      0 | 0
+ largest step, mm      48.65|48.66 48.65|48.66 48.65|48.66 48.65|48.67
+ seconds                  36        25 to 50   32.19      35
+ Today's two POTAPART lines are Dec 9's on 34cd2458 to the
+ letter (diff: none).
+ FORECAST: f1 to f8 HELD, every line. None fell.
+
+THE NINE BARS AS FAR AS THIS START READS THEM, beside Dec 9's
+ The test's night has a giver with no steps at the three
+ seats, so every pot of it goes alone: 12 | 13 pots, not the
+ bars' two pushes.
+ 1. First drawn tick off its place not before the world's and
+    at most 4 after. READ: 0 | 0 of 200 | 247. Dec 9: 0 | 0.
+ 2. No more than 2 pieces on one drawn tick. READ: 2 | 2.
+    Dec 9: 2 | 2.
+ 3. The order is the world's. READ: 0 | 0 pairs. Dec 9: 0 | 0.
+ 4. No step over the line's own largest, as written on the two
+    pushes: NOT READ by this start. Dec 9 (my road A, the men
+    built): seed 2 48.65 against 48.65; seed 1987 48.39
+    against 48.09, over by 0.30 mm. Stays as written.
+    What this start does give, a reading and not the bar: over
+    the test's whole night the largest drawn step is 48.65 |
+    48.66 mm with the mend and 48.65 | 48.67 mm on the line
+    today; 0 | 0 steps over 50 mm on both.
+    Second half (tests/table.loosesteps, table.fansteps): NOT
+    RUN, not granted.
+ 5. The end is the world's place: NOT READ by this start.
+    Dec 9: ways off and back 103 | 265, never back 0 | 1, line
+    and trial alike.
+ 6. The world's lists the same to the byte: NOT READ. Dec 9:
+    sha256 the same, line and trial.
+ 7. Nothing else drawn otherwise: NOT READ. Dec 9: rows that
+    differ 3,012 | 7,993, all of a pot going alone.
+ 8. The rows: NOT RUN, not granted. Dec 9 by the first table,
+    STATED by the lead's B7346 (3).
+ 9. The time printed: NOT READ. Dec 9: mean ms a tick in the
+    push's ticks, line 0.5232 | 1.0110, trial 0.5037 | 1.2401.
+ The words' new find (pieces in one another up to 3 ticks
+ more): NOT READ.
+
+THE POTS THAT GO BY A HAND: this print gives none. With no
+steps at the three seats no pot of the test's night goes by a
+hand. Dec 9's reading by my road A on 34cd2458 stands alone
+beside: 11 | 14 pots, 166 | 226 pieces, off early or late 47 |
+58, the most on one drawn tick 14 | 16. On today's top: NOT
+READ.
+
+WHAT THIS SAYS AND DOES NOT SAY
+ It says: the mend's two files lie over today's top as his
+ patch alone, and the trial's own test reads on it what it
+ read on 34cd2458 on Dec 9.
+ It does not say: how it is drawn with the men built on
+ today's top; bars 4 to 9 on today's top; any other test of
+ the table; how it reads to an eye.

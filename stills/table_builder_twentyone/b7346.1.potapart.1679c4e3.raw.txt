@@ -1,0 +1,26 @@
+HEAD 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a changes 1 (the one untracked probe) zz 1
+COMMAND NO_COLOR=1 npx vitest run --project unit tests/zz_potapart.test.ts
+BOUNDS stopped after 62 s; stopped under 1600 MB available; not started under 1640 MB available or 2000 MB free on /
+START 7:06:50 PM available 7153 MB (the available column), disk 8686 MB free on /
+
+ RUN  v4.1.12 /home/user/workspace/VR-Poker
+
+stdout | tests/zz_potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 2: pots of 2 pieces or more, read to their end: 12, pieces 200; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.65 mm, steps over 50 mm: 0
+
+stdout | tests/zz_potapart.test.ts > a pot that goes by no hand is drawn leaving piece by piece, as the world sends it (B5402, 3) > night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them
+POTAPART seed 1987: pots of 2 pieces or more, read to their end: 13, pieces 247; pieces drawn off their place before the world's own tick or more than 4 ticks after it: 0; the most pieces off their place on one drawn tick: 2; pairs out of the world's order: 0; the largest drawn step 48.66 mm, steps over 50 mm: 0
+
+ ✓ |unit| tests/zz_potapart.test.ts (2 tests) 31513ms
+     ✓ night.first, seed 2, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them  15393ms
+     ✓ night.first, seed 1987, 70000 ticks, a giver with no steps at the three seats: every pot of 2 pieces or more: (1) each piece's first drawn tick off its place is the world's own or up to 4 ticks after it; (2) no more than 2 pieces leave on one drawn tick; (3) none before a piece the world sends before it; (4) and (5) no drawn step over 50 mm, the way's end among them  16118ms
+
+ Test Files  1 passed (1)
+      Tests  2 passed (2)
+   Start at  02:06:51
+   Duration  34.04s (transform 1.84s, setup 0ms, import 2.34s, tests 31.51s, environment 0ms)
+
+EXIT 0
+END 7:07:26 PM, 36 s by the wall; available at the least 6746 MB, now 7160 MB (the available column), read each second; disk 8687 MB free on /
+Headset: UNKNOWN
+PROBE /home/user/probes/zz_potapart.test.ts sha256 27c7083c58b5216a0180a64c6055c2d7f5e623ac6d5a211ed24fc617e33594f1; after: changes 0, zz 0, running 0
