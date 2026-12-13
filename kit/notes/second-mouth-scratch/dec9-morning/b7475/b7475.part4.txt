@@ -1,0 +1,64 @@
+B7475 (4) (a) to (c), the second mouth's builder: one paper, by file from kept prints, zero starts. Clock last read 11:10:43 PM MT, Dec 12.
+Tool: python3 -B c304.py 44 q1 c301u.second.json c301w.second.json c301v.second.json (pushed first at e79a56cc with the words; rc 0; the whole
+print c304py.q1.full.txt, 68 lines). A = db9ba1f1's read on the thin copy (start c301u); B = the standing film's (c301w); C = m1's (c301v).
+Nothing here is MET. Every count is a reading.
+
+MISSES of mine
+ 1. Forecast: of the 12 points, 1 to 4 in db9ba1f1's left box. MEASURED: 7.
+ 2. Three prints shown to me ran over my own line limit for a shown print (the files themselves are whole).
+
+WHAT MY PAGE TOOL'S OWN LINES SAY (c229.gen.mjs, READ, not run)
+ - lines 121 to 130: a loop point is a skin row (_PART 0) of the head's draw whose place at rest is also the place of a row with _PART over 0.
+ - line 154: the left box lies at the loop point of least x at rest; the right box at the point of greatest x. MEASURED in all three reads:
+   the least is the left box's point (A 2111, x -0.03648; B and C 1705, x -0.03543); the greatest is 2342 (x 0.03736) in all three.
+ - lines 15, 168 to 172: per px a mark: 7 skin (_PART 0); 1, named hollow by the tool (_PART 5); 2 gums (_PART 4); 4 tongue (_PART 3);
+   _PART 1 shares mark 6 with the upper teeth's draw; any other _PART shares mark 3 with the lower teeth's draw.
+   The names are my tool's own, STATED by its line 15; against the head's make NOT READ.
+
+(a) THE LOOP POINTS in db9ba1f1's read (92) and not in the standing film's (80): 12 numbers. In the standing film's and not in db9ba1f1's: 0.
+    number: px in A; rest x, y; in A's left box (x 757 to 766, y 542 to 547); in B's left box (x 759 to 768, y 545 to 550), by A's px
+    1846: 759.13, 548.31; -0.03638, -0.09155; NO;  YES
+    2111: 760.08, 542.72; -0.03648, -0.09123; YES; NO     (A's left corner point)
+    2158: 759.62, 544.36; -0.03586, -0.09128; YES; NO
+    2227: 759.39, 541.41; -0.03615, -0.09101; NO;  NO
+    7687: 759.13, 548.31; -0.03638, -0.09155; NO;  YES
+    7688: 759.59, 548.44; -0.03521, -0.09182; NO;  YES
+    7689: 759.06, 546.36; -0.03586, -0.09128; YES; YES
+    8150: 759.62, 544.36; -0.03586, -0.09128; YES; NO
+    8152: 759.06, 546.36; -0.03586, -0.09128; YES; YES
+    8485: 759.13, 548.31; -0.03638, -0.09155; NO;  YES
+    8486: 759.06, 546.36; -0.03586, -0.09128; YES; YES
+    8504: 759.62, 544.36; -0.03586, -0.09128; YES; NO
+    In A's own left box: 7 (2111, 2158, 7689, 8150, 8152, 8486, 8504). In no right box: all 12. All 12 lie within 5.8 px of A's left corner point.
+    Numbers that share a px: 1846, 7687, 8485; 2158, 8150, 8504; 7689, 8152, 8486. So the 12 numbers stand at 6 px places.
+    The 80 numbers in both reads: rest x, y the same in all 80 (0 differ by over 0.01 mm); px apart 0.00 to 5.05.
+    A beside C (m1): the same 12 numbers; C's 80 numbers are B's 80.
+    All loop points in each read's own left box: A 7 (the seven above); B 2 (1705, 1845); C 2 (1705, 1845).
+    NOT READ by name: the rest z of any point (the print keeps x and y); which piece rows the 12 skin rows meet at rest.
+    A sum from kept papers, no cause claimed: m1 differs from db9ba1f1 at rest in 162 rows of _PART 4 and 6 rows of _PART 5 (Mail 597), and
+    m1's read holds none of the 12.
+
+(b) WHICH MARK: YES, the kept prints say it. WHICH ROWS: NO.
+    db9ba1f1's left box, 60 px, from its own patch (the count agrees with the read's own): 43 px of mark 1 (the tool's hollow; head rows
+    of _PART 5 by the tool's lines), 43 of them under Lum 40 (Lum 11 to 22 by the six rows; the read's own mean 17.5); 17 px of mark 7 (skin), 0 of them dark.
+    By row of the box: y 542 to 545 and 547: three skin px then seven of mark 1; y 546: two skin px then eight of mark 1.
+    The standing film's left box: 27 px of mark 1, all dark; 33 of skin, 0 dark. m1's: 29 of mark 1, 28 dark; 31 of skin.
+    The prints hold a mark and a Lum per px and no row number per px: which rows of _PART 5 draw the 43 is not in them.
+    NOT DONE by the letter of (4): no box moved, no patch counted at the other read's box place. The patches hold it (each 91 by 61 px
+    round the corner); it is a read by file, asked in the mail, not run.
+
+(c) ON PAPER ONLY, NOT RUN: the ONE start I would ask next of the four NOT DONE: the rough tier of the joined top's tree.
+    What: my page tool c218.gen.mjs unchanged (it reads the rough tier and then the film tier, each on the tree's own head file, none
+    handed in), in /tmp/t073: rough head 6d6ee6fb1cdd, film head db9ba1f1825a. It needs a wrapper made from c301.sh (the node file's
+    name, no head handed in, its wall), pushed first; not made now. No line under src, no head file made or changed.
+    Low 230 s, high 270 s, bound 338 s (25 percent over the high). The one kept start of that tool took 241 s (rough read 28 s, then
+    the film read), on bcbbbe7c (print c218.c218p.full.txt).
+    Processes, as my polls counted in the last start: 3 lines naming the wrapper, node 1, vite 3, npm 1, the browser's processes 11;
+    nothing beside it. The 15 copies first and deleted after, as before. Its forecast of the counts would be pushed before it.
+    It gives: the first count of the joined top's rough head at the corners (the hold's first check is red on both tiers and that head
+    has no count in a kept paper I read), and db9ba1f1's film count once more in the same start.
+    It cannot give: the test's own row; a green; a full tree; the standing film's rough head on the thin copy; which rows draw the px;
+    the cause of the 16; a word on the look.
+    Why not the other three: ASK 2 of Mail 575 needs a make before its start; (iii) of Mail 570 is a start on the standing film's
+    shadow and says nothing of db9ba1f1; the count in a full tree needs a full tree written first (its size NOT READ), and three head
+    files have read the same to the px on bcbbbe7c and on the thin copy.

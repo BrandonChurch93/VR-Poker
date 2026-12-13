@@ -1,0 +1,45 @@
+c304.py, label q1: kept prints only, zero starts. Mark names as my page tool's line 15 has them: 0 none of his head's draws; 1 hollow; 2 gums; 3 lower teeth; 4 tongue; 5 another draw of his head; 6 upper teeth; 7 skin
+   how a head row gets its mark, by the tool's lines 168 to 172 (READ, not run): _PART 0 -> 7 skin; _PART 5 -> 1 hollow; _PART 4 -> 2 gums; _PART 3 -> 4 tongue; _PART 1 -> 6 (shared with the upper teeth's draw); any other _PART -> 3 (shared with the lower teeth's draw)
+A = /tmp/l99/c301u.second.json
+   head handed in: /tmp/l99/rh4/public__assets__men__donnie-head.film.glb; loopPoints 92; points in the list 92; read in 222140 ms
+   right: point 2342 at px [912.1, 540.5], box x 906 to 915, y 540 to 545; by mark [0, 38, 0, 0, 0, 0, 0, 22]; dark by mark [0, 38, 0, 0, 0, 0, 0, 2]; dark px of the piece 38
+   left: point 2111 at px [760.1, 542.7], box x 757 to 766, y 542 to 547; by mark [0, 43, 0, 0, 0, 0, 0, 17]; dark by mark [0, 43, 0, 0, 0, 0, 0, 0]; dark px of the piece 43
+   the list's point of least x at rest: 2111 (x -0.03648); of greatest x: 2342 (x 0.03736); the left box's point is the least: YES; the right box's the greatest: YES
+B = /tmp/l99/c301w.second.json
+   head handed in: /tmp/s113/base.film.glb; loopPoints 80; points in the list 80; read in 205107 ms
+   right: point 2342 at px [912.1, 540.5], box x 906 to 915, y 540 to 545; by mark [0, 38, 0, 0, 0, 0, 0, 22]; dark by mark [0, 38, 0, 0, 0, 0, 0, 2]; dark px of the piece 38
+   left: point 1705 at px [762.1, 545.9], box x 759 to 768, y 545 to 550; by mark [0, 27, 0, 0, 0, 0, 0, 33]; dark by mark [0, 27, 0, 0, 0, 0, 0, 0]; dark px of the piece 27
+   the list's point of least x at rest: 1705 (x -0.03543); of greatest x: 2342 (x 0.03736); the left box's point is the least: YES; the right box's the greatest: YES
+C = /tmp/l99/c301v.second.json
+   head handed in: /tmp/l99/b7348make/m1.film.glb; loopPoints 80; points in the list 80; read in 207561 ms
+   right: point 2342 at px [912.1, 540.5], box x 906 to 915, y 540 to 545; by mark [0, 38, 0, 0, 0, 0, 0, 22]; dark by mark [0, 38, 0, 0, 0, 0, 0, 2]; dark px of the piece 38
+   left: point 1705 at px [762.4, 550.5], box x 759 to 768, y 549 to 554; by mark [0, 29, 0, 0, 0, 0, 0, 31]; dark by mark [0, 28, 0, 0, 0, 0, 0, 0]; dark px of the piece 28
+   the list's point of least x at rest: 1705 (x -0.03543); of greatest x: 2342 (x 0.03736); the left box's point is the least: YES; the right box's the greatest: YES
+(a) LOOP POINTS in A's read and not in B's: 12
+   point 1846: px 759.13, 548.31; at rest x -0.03638, y -0.09155; in A's left box NO; in B's left box YES; in A's right box NO; 5.7 px from A's left corner point
+   point 2111: px 760.08, 542.72; at rest x -0.03648, y -0.09123; in A's left box YES; in B's left box NO; in A's right box NO; 0.0 px from A's left corner point
+   point 2158: px 759.62, 544.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box NO; in A's right box NO; 1.7 px from A's left corner point
+   point 2227: px 759.39, 541.41; at rest x -0.03615, y -0.09101; in A's left box NO; in B's left box NO; in A's right box NO; 1.5 px from A's left corner point
+   point 7687: px 759.13, 548.31; at rest x -0.03638, y -0.09155; in A's left box NO; in B's left box YES; in A's right box NO; 5.7 px from A's left corner point
+   point 7688: px 759.59, 548.44; at rest x -0.03521, y -0.09182; in A's left box NO; in B's left box YES; in A's right box NO; 5.8 px from A's left corner point
+   point 7689: px 759.06, 546.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box YES; in A's right box NO; 3.8 px from A's left corner point
+   point 8150: px 759.62, 544.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box NO; in A's right box NO; 1.7 px from A's left corner point
+   point 8152: px 759.06, 546.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box YES; in A's right box NO; 3.8 px from A's left corner point
+   point 8485: px 759.13, 548.31; at rest x -0.03638, y -0.09155; in A's left box NO; in B's left box YES; in A's right box NO; 5.7 px from A's left corner point
+   point 8486: px 759.06, 546.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box YES; in A's right box NO; 3.8 px from A's left corner point
+   point 8504: px 759.62, 544.36; at rest x -0.03586, y -0.09128; in A's left box YES; in B's left box NO; in A's right box NO; 1.7 px from A's left corner point
+   of these 12, in A's own left box: 7
+(a) LOOP POINTS in B's read and not in A's: 0
+   of these 0, in B's own left box: 0
+   the 80 numbers in both: px apart, least 0.00, greatest 5.05; at rest (x, y alone) apart, least 0.000 mm, greatest 0.000 mm; numbers whose rest differs by over 0.01 mm: 0
+   A beside C: in A and not in C 12; the same numbers as against B: YES; in C and not in A 0; C's numbers the same as B's: YES
+   all loop points of A that lie in A's own left box: 7: 2111 (760.1, 542.7), 2158 (759.6, 544.4), 7689 (759.1, 546.4), 8150 (759.6, 544.4), 8152 (759.1, 546.4), 8486 (759.1, 546.4), 8504 (759.6, 544.4)
+   all loop points of B that lie in B's own left box: 2: 1705 (762.1, 545.9), 1845 (764.5, 548.5)
+   all loop points of C that lie in C's own left box: 2: 1705 (762.4, 550.5), 1845 (764.3, 553.4)
+(b) THE MARKS of the left box's 60 px, each read's own patch; a letter D under a px says Lum under 40:
+   A, box x 757 to 766, y 542 to 547 (patch x 715 to 805, y 513 to 573):
+      y 542: marks 7771111111  dark ...DDDDDDD  Lum 100 94 77 11 12 13 14 15 16 19
+      y 543: marks 7771111111  dark ...DDDDDDD  Lum 102 96 74 15 15 15 15 16 16 16
+      y 544: marks 7771111111  dark ...DDDDDDD  Lum 110 107 65 20 20 20 19 20 21 22
+      y 545: marks 7771111111  dark ...DDDDDDD  Lum 119 118 67 17 17 17 17 17 18 22
+(24 lines left out of 68; limit 44; the whole print: /tmp/l99/c304py.q1.full.txt)

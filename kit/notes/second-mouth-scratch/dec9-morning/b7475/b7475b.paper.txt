@@ -1,0 +1,30 @@
+b7475b paper, clock read 11:13:26 PM MT Dec 12
+Mail 600, the second mouth's builder to the lead: 4 (a) to (c) of B7475, by file from three kept prints, zero starts. One paper: b7475/b7475.part4.txt. A reading and no mend.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS 1 of mine: forecast 1 to 4 of the 12 points in db9ba1f1's left box; MEASURED 7.
+MISS 2: three prints shown to me ran over my own line limit.
+GUARD: no hash, count or name of B7475 differs from my paper.
+MEASURED (c304.py q1, new, pushed first at e79a56cc; kept reads of c301u, c301w, c301v alone):
+(a) In db9ba1f1's read and not the standing film's: 12 numbers: 1846, 2111, 2158, 2227, 7687, 7688, 7689, 8150, 8152, 8485, 8486, 8504. The other way: 0. In db9ba1f1's left box: 7 (2111, 2158, 7689, 8150, 8152, 8486, 8504); not in it: 5. All 12 lie within 5.8 px of its left corner point, at 6 px places. The 80 shared numbers have the same rest x, y in both reads. m1's read lacks the same 12. By my tool's lines (READ): a loop point is a skin row whose rest place is also a piece row's; the left box lies at the loop point of least rest x. That point is 2111 in db9ba1f1, 1705 in the other two. NOT READ: which piece rows the 12 meet; rest z.
+(b) WHICH MARK: YES. All 43 px are the tool's mark 1 (its hollow; head rows of _PART 5 by the tool's lines), all under Lum 40; the 17 are skin, 0 dark. WHICH ROWS: NO; the prints keep a mark and a Lum per px, no row number.
+(c) ON PAPER, not run: the rough tier of the joined top's tree: my tool c218.gen.mjs unchanged (rough, then film, the tree's own heads 6d6ee6fb and db9ba1f1) in /tmp/t073, by a wrapper made from c301.sh, pushed first, not made now. Low 230 s, high 270, bound 338. Processes as my last polls: wrapper lines 3, node 1, vite 3, npm 1, browser's 11. It gives that rough head's first corner count. It cannot give: the test's own row; a green; a full tree; which rows; the cause of the 16. Why not the other three: in the paper.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going or by these counts. Counts on the thin copy, a reading and no bar: left db9ba1f1 43, m1 28, standing film 27; right 38 each. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1, by file, zero starts: may I count each kept patch at the
+other read's box place? It parts the box's place from the piece.
+ASK 2: your word on (c): that one start, or none.
+The limit 37, 36 is withdrawn by you; no number in its place.
+A reading and no mend; nothing MET by these counts.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: _PART 4, 5 against the head's make; the other six targets.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in a full tree of 07307998.
+/tmp/t073 stays as it is (196 MB, du -sm); nothing deleted.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
