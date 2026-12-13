@@ -16,3 +16,45 @@ ROUND 1 NAMED at 7:18:13 AM MT, nothing of it made yet.
     kept print; each is a bound or a place written by hand.
  d. the start is not in this round; it is named in round 2 after
     a. to c. are made, with what is read of its prints.
+
+ROUND 1 MADE by 7:19:03 AM MT.
+ a. the old runner read whole; /tmp/b7679.sh made by sed: 8 lines
+    differ (the two head lines, the probe's path, its sha256 and
+    its word, the names, the rm line with the wide and rise prints,
+    ZZ_RISE_OUT on the command); bash -n exit 0. The new one was
+    read by its diff, not printed whole. Its sha256 3601a7f5...fa87.
+ b. the probe's diff read whole. The tie of a rising row is read on
+    the tick of the rising: an earlier stack of the list, at rest,
+    at the very height the riser had, its outline over the riser's
+    middle.
+ c. G1 STOOD. tests/table.steady-alloc.test.ts l.160 is a comment
+    of a row's history: MB of memory by function ("groundAt's 0.26
+    to 0.43 MB"); no height. tests/table.throwman.test.ts l.291 is
+    a comment over a constant of the test, OVER_TABLE = 1.0: "the
+    table's rail is at 0.752 m"; a height of the table written by
+    hand, not one of a night's stacks.
+ MISS: beside a. I made two sha256sums (the probe, the new runner)
+ and a count of my b7679 prints' names that I had not named.
+
+ROUND 2 NAMED at 7:19:25 AM MT, nothing of it made yet.
+ THE START, as granted in B7679 (5): bash /tmp/b7679.sh, alone:
+ seed 2 on 07307998 detached, one process, the seventh print (sha256
+ 91e9cd59...f48d) copied to tests/zz_potcast.test.ts for the run
+ and taken out after; ZZ_ALL=1 ZZ_SEED=2; the wide ticks 52,440 to
+ 52,520; bound 590 s; not under 5,000 MB on the available column
+ or 2,000 MB on /; stopped under 1,600 MB; no retry.
+ F1 to F5 and S1, S2, D: as written in b7674.paper.txt of 12e2cbdb,
+ unchanged.
+ AFTER IT, in this order:
+ a. the runner's own lines.
+ b. sha256sum and wc -l of the five prints b7679.potcast.07307998.
+    s2.{raw,ticks,sum,wide,rise}.txt.
+ c. the raw's lines that begin ZZPOT RISES, EXIT, END, or hold
+    Duration, Test Files, Tests; its last 15 lines if EXIT is not 0.
+ d. the rise print whole if it has 60 lines or fewer; if more, its
+    first 60, and by awk the count of rows, of rows with no tie,
+    and of rows by id.
+ e. the wide print's rows of ticks 52,498 to 52,501 whose id is
+    Donnie.18 or Vince.2: columns 1, 2, 3, 5, 7, 9, 19, 20.
+ What is read for (6) of the ruling (W1, W2 by rising) is named in
+ a round 3 after d. is seen.
