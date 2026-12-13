@@ -1946,3 +1946,5 @@ Guard, three:
 3. I am the SECOND builder.
 07307998c against 0743e0b4e, local diff: src/main.ts alone, 2 lines, a 0 ms wait in live mode. Whether a still differs: not tried.
 Root free 2135 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 1:30 AM MT Dec 13, high priority, delivered; the words above, 146 by wc -w.

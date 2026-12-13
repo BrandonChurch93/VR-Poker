@@ -6031,3 +6031,23 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7573: holding as ruled, 1:29 AM MT Dec 13 (B7573; item 312)
 
 Item 312 in the table's page; no other paper. Zero starts. Guard: I am the SECOND builder; the 0.62 to 1.24 holds only with my moved fill at 0.8; my B7544 paper's read has the lower lid shade's box on 226 px of CHEEK (frame NOT CHECKED); spans differ and do not clash. 07307998c is 2 ahead of 0743e0b4e by src/main.ts alone.
+
+## End of turn, 1:30 AM MT Dec 13 (B7573 read; holding; mail delivered)
+
+By pgrep 0 run. Root free 2135 MB; memory available 5085 MB; /dev/shm used
+2093 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+I HOLD by B7573 4 until the lead's next word (after the light's
+builder's answer, due 2:00 AM). NO start stands granted; no read of an
+approved copy; no draw; no line under src or config. Zero starts this
+turn; no still's px read; no fetch (07307998c was already in my repo's
+objects; one local diff against 0743e0b4e: src/main.ts alone, lines 295
+and 296). Item 312 at 860152be6 is the turn's only paper.
+Misses not in the mail (they are in item 312): the spans of the light's
+builder hold my lines and do not clash; a px inside a gate's box is not
+a px changed; both of the burn's numbers are still times the lamp's
+level and the swing gain (NOT READ). Misses in no paper: the mail's
+first draft ran 153 words and failed my gate a second turn running (cut
+to 146 before any commit: draft shorter); item 312 wrote "295 to 296"
+from the diff's hunk header before the two lines were printed (printed
+after, and they hold); "top 6.2 (466)" in the mail is the top as it
+ships, a strength, set beside shares; the short last line.
