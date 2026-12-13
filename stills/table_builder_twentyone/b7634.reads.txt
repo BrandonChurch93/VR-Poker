@@ -44,3 +44,9 @@ ROUND 5, written 4:50:25 AM MT: on cea4e0a2
  Then ONE read with python of the two kept prints of seed 2,
  the script b7634.py.txt pushed with its forecast before it
  is run.
+
+ROUND 5 MADE as named (the stack is a box 134 x 6 x 63 mm).
+THE SCRIPT, written 4:51:37 AM MT: b7634.py.txt, its forecast N1 to
+ N5 in its head, pushed here before it is run:
+ python3 /tmp/b7634.py b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+ b7494.p4.potcast.1679c4e3.s2.ticks.txt, in /home/user/prints.
