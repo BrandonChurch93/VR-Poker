@@ -34,7 +34,7 @@ def tier(name, raw, pr, LIPZ):
     def world(i): M = local(nodes[i]); return world(par[i]) @ M if i in par else M
     hi = next(i for i, n in enumerate(nodes) if 'mesh' in n and J['meshes'][n['mesh']].get('name') == 'head'); Hinv = np.linalg.inv(world(hi))
     print(f"==== {name}: {len(raw)} B, sha256 {hashlib.sha256(raw).hexdigest()[:16]}; headSide by the print: {su.get('headSide')}; the file's nodes with a mesh: " + '; '.join(f"{n.get('name')} (mesh {J['meshes'][n['mesh']].get('name')}, {len(J['meshes'][n['mesh']]['primitives'])} draw(s), under {nodes[par[i]].get('name') if i in par else 'the scene'})" for i, n in enumerate(nodes) if 'mesh' in n))
-    TA, TB, TC, TD, TP, TR = [], [], [], [], [], []; draws = []; em = None; HX = None; hpart = None
+    TA, TB, TC, TD, TP, TR = [], [], [], [], [], []; draws = []; em = None; HX = None; hpart = None; HD = None   # HD: the head's own draw, found by name (changed before any run: it was taken as draw 0)
     ey = {n['name']: np.array(n['translation']) for n in nodes if n.get('name', '').startswith('eyeball') and 'translation' in n}; em = (ey['eyeball_L'] + ey['eyeball_R']) / 2
     for i, n in enumerate(nodes):
         if 'mesh' not in n: continue
@@ -48,11 +48,11 @@ def tier(name, raw, pr, LIPZ):
             part = np.rint(acc(J, BIN, p['attributes']['_PART'])[:, 0]).astype(int) if '_PART' in p['attributes'] else np.full(len(P), -1)
             if p.get('mode', 4) != 4: print(f"   draw {me.get('name')}/{pi}: mode {p.get('mode')}: not triangles: NOT READ"); continue
             d = len(draws); draws.append(f"{me.get('name')}/{pi}"); TA.append(X[idx[:, 0]]); TB.append(X[idx[:, 1]]); TC.append(X[idx[:, 2]]); TD.append(np.full(len(idx), d)); TP.append(part[idx]); TR.append(idx)
-            if i == hi and pi == 0: HX = X; hpart = part
+            if i == hi and pi == 0: HX = X; hpart = part; HD = d
             print(f"   draw {d}: {me.get('name')}/{pi}: rows {len(P)}, triangles {len(idx)}, shapes moved by the weights {moved} of {len(names)}; has parts: {'_PART' in p['attributes']}; material {p.get('material')}")
     TA, TB, TC, TD, TP, TR = map(np.concatenate, (TA, TB, TC, TD, TP, TR)); E1 = TB - TA; E2 = TC - TA
     xh = nrm(np.cross(YW, fw)); yh = np.cross(fw, xh); R = np.stack([xh, yh, fw], 1); cf = nrm(A - E); cr = nrm(np.cross(cf, YW)); cup = np.cross(cr, cf); O = midp + R.T @ (E - A)
-    seamrows = set(TR[(TD == 0) & (TP == 5).any(1) & (TP == 0).any(1)].ravel().tolist())
+    seamrows = set(TR[(TD == HD) & (TP == 5).any(1) & (TP == 0).any(1)].ravel().tolist())
     def cast(x, y):
         dw = cf + ((x + 0.5 - 540) / FPX) * cr - ((y + 0.5 - 540) / FPX) * cup; dl = R.T @ dw; zs = np.linalg.norm(dw); p = np.cross(dl[None, :], E2); det = (E1 * p).sum(1); ok = np.abs(det) > 1e-14; dd = np.where(ok, det, 1.0); tv = O[None, :] - TA; u = (tv * p).sum(1) / dd; q = np.cross(tv, E1); v = (q @ dl) / dd; tt = (E2 * q).sum(1) / dd
             # tt is along dw's own length; depth along the eye's axis = tt (dw has 1 along cf)
@@ -64,7 +64,7 @@ def tier(name, raw, pr, LIPZ):
     def letter(h):
         if h is None: return '-'
         k = h[0]
-        if TD[k] != 0: return 'k'
+        if TD[k] != HD: return 'k'
         ps = set(TP[k].tolist()); return LT.get(ps.pop(), '?') if len(ps) == 1 else 'm'
     H = {(x, y): cast(x, y) for y in range(Y0, Y1 + 1) for x in range(C0, C1 + 1)}
     print(f"   the map by file, rows {Y0} to {Y1}, columns {C0} to {C1}: the nearest triangle that faces the eye, then of either side, then the kept mask's letter (S skin, 1, 2 teeth, T tongue, G gums, L lining, H hair, B brow, m rows of mixed parts, k another draw than the head, - nothing; the mask's: ? unsorted, = not changed, . none of parts 1 to 5)")
@@ -79,11 +79,11 @@ def tier(name, raw, pr, LIPZ):
         for k in px:
             h, ha = H[k]
             if h is None: kinds['nothing'] = kinds.get('nothing', 0) + 1; print(f"       {k}: nothing facing the eye; of either side: {letter(ha)}"); continue
-            ti, dep, hp = h; ps = tuple(sorted(TP[ti].tolist())); kd = f"{draws[TD[ti]]} parts {ps}"; kinds[kd] = kinds.get(kd, 0) + 1; other += TD[ti] != 0
-            if TD[ti] == 0:
+            ti, dep, hp = h; ps = tuple(sorted(TP[ti].tolist())); kd = f"{draws[TD[ti]]} parts {ps}"; kinds[kd] = kinds.get(kd, 0) + 1; other += TD[ti] != HD
+            if TD[ti] == HD:
                 for r in TR[ti].tolist(): rows[r] = rows.get(r, 0) + 1
                 if ps == (0, 0, 0): skin += 1; deep += (dep - LIPZ) >= 0.003; zs.append(hp[2]); hs.append(hp[1] - em[1])
-            print(f"       {k}: {draws[TD[ti]]}; triangle {ti}; rows {TR[ti].tolist()}; parts {TP[ti].tolist()}; depth {dep * 1e3:.2f}; height {(hp[1] - em[1]) * 1e3:.2f}, z {hp[2] * 1e3:.2f}; on the edge to the lining: {[r for r in TR[ti].tolist() if TD[ti] == 0 and r in seamrows]}; either side: {'the same' if ha and ha[0] == ti else (letter(ha) + (f' at {ha[1] * 1e3:.2f}' if ha else ''))}")
+            print(f"       {k}: {draws[TD[ti]]}; triangle {ti}; rows {TR[ti].tolist()}; parts {TP[ti].tolist()}; depth {dep * 1e3:.2f}; height {(hp[1] - em[1]) * 1e3:.2f}, z {hp[2] * 1e3:.2f}; on the edge to the lining: {[r for r in TR[ti].tolist() if TD[ti] == HD and r in seamrows]}; either side: {'the same' if ha and ha[0] == ti else (letter(ha) + (f' at {ha[1] * 1e3:.2f}' if ha else ''))}")
         print(f"   OF THE {len(px)} PX, by draw and parts of the three rows: {kinds}")
         print(f"   the head's rows that stand along them ({len(rows)} rows; row: px it serves, part, place at the laugh x, height under the eyes' middle, z in mm): " + '; '.join(f"{r}: {c}, {int(hpart[r])}, {HX[r, 0] * 1e3:.2f}, {(HX[r, 1] - em[1]) * 1e3:.2f}, {HX[r, 2] * 1e3:.2f}" for r, c in sorted(rows.items())))
         if zs: print(f"   the skin hits: depth along the eye's axis against read7's lower lip's upper edge ({LIPZ * 1e3:.2f} mm): deeper by 3 mm or more on {deep} of {skin}; their height under the eyes' middle {min(hs) * 1e3:.2f} to {max(hs) * 1e3:.2f} mm (read7: the lower lip's upper edge -124.13, the upper teeth's lowest -108.79); their z {min(zs) * 1e3:.2f} to {max(zs) * 1e3:.2f} mm (read7: the lower lip's edge 46.49, the upper teeth 51.57)")
