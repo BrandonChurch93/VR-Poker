@@ -1,0 +1,30 @@
+K7442 THE LIST READ (772 items, from public/audio/manifest.json on disk): 635 of 657 lines last their voice files' lengths, as on the page in a capture; word times of 635 lines handed to the captions, 597 kept.
+K7442 ONE night in part: night.later seed 9, capture, autoplay true, to tick 92404 in 21687 ms; whole nights walked 0; the face SMOOTH (man.stepped false); the set first; rows asked and what each got: D2.r02: SOUND LAID; the puppet laid 13 times in all: once on each of 13 counts (92368 to 92404), none before
+K7442 count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn since the lay before, deg: head bone, neck bone, chest bone, body.mount
+K7442 92368 | laugh | 0.0000 | -1.64 | - - - -
+K7442 92372 | laugh | 0.0000 | -2.00 | 3.32 2.38 2.85 3.32
+K7442 92376 | laugh | 0.0000 | -2.00 | 4.73 3.34 4.15 4.73
+K7442 92380 | call* | 0.5000 | -4.21 | 4.76 3.02 2.49 4.76
+K7442 92381 | call* | 0.5000 | -4.22 | 0.40 0.16 0.00 0.40
+K7442 92382 | call* | 0.5000 | -4.22 | 0.15 0.06 0.00 0.15
+K7442 92383 | call* | 0.5000 | -4.22 | 0.14 0.06 0.00 0.14
+K7442 92384 | call* | 0.6584 | -7.14 | 3.40 3.16 3.00 3.40
+K7442 92388 | call* | 0.7999 | -9.99 | 3.37 2.59 2.06 3.37
+K7442 92392 | call* | 0.9098 | -15.24 | 10.57 10.23 10.18 10.57
+K7442 92396 | call* | 0.9778 | -17.16 | 2.95 1.18 0.50 2.95
+K7442 92400 | call* | 1.0000 | -18.41 | 2.76 1.05 0.33 2.76
+K7442 92404 | call* | 1.0000 | -19.11 | 3.16 1.25 0.85 3.16
+K7442 count | Sal's row by the world | his rows the unit's world.talk.speaking holds on the count
+K7442 92368 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92372 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92376 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92380 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92381 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92382 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92383 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92384 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92388 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92392 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92396 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92400 | D2.r02 since 92353 | D2.r02 92353-92457
+K7442 92404 | D2.r02 since 92353 | D2.r02 92353-92457

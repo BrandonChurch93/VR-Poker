@@ -1,0 +1,2 @@
+tests/faces.sal-laugh-pitch-ease.test.ts
+tests/scene.sal.audio-and-perf.test.ts

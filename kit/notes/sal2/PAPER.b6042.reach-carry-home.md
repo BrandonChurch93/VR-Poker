@@ -8067,6 +8067,64 @@ KEPT: /dev/shm/b7427 (WORDS, cmp.b7427.py, cmp2.b7427.py, their prints, f/ with 
 before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; a6f3a7a2 closed; B1 NOT MET; nothing called
 MET. Nothing named, offered or laid; no word to another builder; the faces' files read, none changed.
 
+## 116. B7442: the unit read with the row's sound laid as the page's loader lays it (ONE start, 28 s of 50, exit 0): 13 of 13 hold; which tests join a man with the sound null, by file (10:31 PM MT, Dec 12, 2026)
+
+ONE start, ONE process: 10:29:55 to 10:30:23 PM MT, 28 s of 50 (the file 26 s), exit 0, 1 test passed. Way A (164a8e49 as
+it is), the face smooth, laid on the page's 13 counts alone, night.later seed 9, capture, autoplay; the scratch file
+copies joinFromDisk's lines and lays each row's sound from the sidecar on disk (set first). Root before 2,096 MB, least
+2,082, after 2,096; memory least 6,002. Forecast first at f0b4bb44. The tree is back at rest on ff16c96a, status 0, no
+scratch file in tests/. No line under src; no test of record changed; no page, no draw.
+
+MISSES AND SLIPS FIRST
+(a) None against the forecast: H1 HELD (3 of 3), H2 HELD (13 of 13; I gave it 1 in 3), H3 HELD.
+(b) My count of section 114, "73 test files seat Sal by joinFromDisk or joinSal", is 74 files that name joinFromDisk
+    when Vince's one (tests/scene.vince.actions.test.ts) is counted: 73 import Sal's testing.ts, 1 Vince's.
+(c) The slip of section 115 (d) stands: sections 104 to 114 read this laugh with no sound on the row.
+
+THE 13 COUNTS (MEASURED: python3 /dev/shm/b7442/cmp.b7442.py; prints beside this paper)
+Unit with the sound against the page, head, neck, chest: 0.00, 0.00, 0.0000 deg on 12 counts; 0.01, 0.00, 0.0001 on
+92376; the greatest 0.0081 deg (head, 92376). Head's pitch against the room, page | unit with sound | unit without:
+ 92368 -1.64 | -1.64 | 25.00     92384  -7.14 |  -7.14 | -2.14
+ 92372 -2.00 | -2.00 | 14.00     92388  -9.99 |  -9.99 |  4.26
+ 92376 -2.00 | -2.00 |  3.00     92392 -15.24 | -15.24 |  1.61
+ 92380 -4.21 | -4.21 | -4.22     92396 -17.16 | -17.16 |  3.49
+ 92381 to 92383 -4.22 | -4.22 | -3.86, -2.84, -1.27   92400 -18.41 | -18.41 | 6.47;  92404 -19.11 | -19.11 | 10.04
+The unit's own turns with the sound, head bone, lay to lay: on the cut 4.76 deg (the page's 4.76 of section 108); on
+92381 to 92383 0.40, 0.15, 0.14 (the page's 0.40, 0.15, 0.14 of section 110); the greatest from the cut on 10.57 on
+92392 (chest 10.18 of it). D2.r02 got its sound (SOUND LAID); the unit's world.talk.speaking holds Sal's row D2.r02
+from 92353 to 92457, not cut, on all 13.
+WHAT IS READ AND NO MORE: with the row's sound laid, way A's unit is the page's head, neck and chest on these 13
+counts, this cut, this night. NOT READ: the side as it stood with the sound; any other cut, night or row; the film.
+So, of my unit numbers of this laugh (all read with no sound): way A's 8.14 on the cut is not the page's (4.76 with the
+sound); as it stood's 17.06, the 13.11 on 18920, the pins of B7326 and way A's three bars: with the sound NOT READ.
+The cut laugh's step that B7260 (3) named me for was read by me on a head the page does not draw.
+
+(4)(a) BY FILE, zero starts (MEASURED: git grep on 164a8e49; python over public/faces and public/audio; lists in prints)
+ - 0 of 657 face files under public/faces hold a sound; so every row from Sal's lineOnDisk has its sound null.
+ - The page's loader asks a sidecar for 60 rows; 38 have one on disk holding bursts and level30 (Sal 14, Donnie 9,
+   Vince 15; RECKONED by the keys, not by readLaughSound). Sal's: B2.r01 D1.r01 D1.r03 D2.106 D2.r02 F1.01 F1.02
+   F1.03 F1.04 F1.05 F1.06 F1.08 F1.16 G5.r01.
+ - 74 test files name joinFromDisk (73 Sal's, 1 Vince's). 72 never name a sound (laughSound, readLaughSound, .sound,
+   sidecar). The other two: tests/faces.sal-laugh-pitch-ease.test.ts hands faceAt a sound of its own making (line
+   102), not the row's sidecar; tests/scene.sal.audio-and-perf.test.ts names world.sound's events, not a row's sound.
+ - Of the 72, 22 name a laugh: faces.sal-cigar-b5539-ease faces.sal-cigar-mouth-hold men.headturn men.laughbuild
+   men.laughover men.laughstop-headstep men.rowact men.salglassbetween scene.sal.all-clips scene.sal.body-wholestep
+   scene.sal.concurrency scene.sal.engine-integration scene.sal.idle-sipcut scene.sal.idle-start
+   scene.sal.laugh-stop-headstep scene.sal.lifecycle scene.sal.plainchange scene.sal.smoke-stress
+   scene.sal.smokecaption scene.sal.transitions scene.sal.vr-and-resilience scene.sal.wrist. Three of the four files of
+   0.30 rad are among them (men.laughover, men.laughstop-headstep, scene.sal.laugh-stop-headstep). Whether a row of
+   any of the 22 reads the head on a count where one of the 38 rows sounds: NOT READ.
+ - Under src and tools, joinFromDisk is named by src/scenes/men/cigarnight.tool.ts, glassnight.tool.ts,
+   nightwrists.tool.ts, src/scenes/sal/built/cap.ts, headsteps.tool.ts, places.tool.ts, three files of tools/ and
+   eleven drafts under tools/table-scratch: NOT READ past the name. Vince's testing.ts: whether its rows carry a
+   sound NOT READ. No testing.ts under src/scenes/donnie.
+ - Kept unit reads of mine with the sound null: all of /dev/shm/b7260 to b7422 (sections 104 to 114). With: b7442.
+(4)(b) Not needed: the 13 agree after the cut.
+
+KEPT: /dev/shm/b7442 (WORDS, the scratch file, run13.sh, t.sound13.log, rows.sound13.wayA.json, cmp.b7442.py and
+print, join.*.txt, sound.any.txt) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered;
+a6f3a7a2 closed; B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8420,3 +8478,5 @@ ADDED with section 113 (B7413): the parting unit read (29 s, exit 0): laid on th
 ADDED with section 114 (B7422): the unit read with the face smooth on the page's 13 counts (28 s, exit 0): 0 of 13 within 0.05 deg of the page (29.19 deg at the most); on the puppet's steps the smooth face gives the same head as the face in steps (0.0070 deg), on the counts between it does not (0.36, 1.02, 1.58 deg a count). The gap to the page is not the counts laid and not the smooth face; no cause named; NOT READ. 68 of 73 test files that seat Sal never name stepped: false. Nothing called MET.
 
 ADDED with section 115 (B7427): zero starts. From the kept prints the gap between the page's head and the unit's is on pitch (29.16 of 29.19 deg); before the cut the page's head stands at -2.00 deg against the room where the unit's stands at 25.00, 14.00, 3.00. By file the page's loader lays the laugh's sound on the row (src/faces/store.ts 262 to 281) and joinFromDisk does not; RECKONED, the cap's ease begun at the row's start gives the page's three numbers and begun at the action's since the unit's three. After the cut NOT READ. One start named on paper, not granted. All four pictures of the cut were the page's. Nothing called MET.
+
+ADDED with section 116 (B7442): ONE start (28 s of 50, exit 0): with the row's sound laid from the sidecar on disk as the page's loader lays it, way A's unit is the page's head, neck and chest on all 13 counts (0.0081 deg at the most). The unit's numbers of sections 104 to 114 were read with no sound on the row; way A's 8.14 on the cut is 4.76 with the sound. By file 0 of 657 face files hold a sound; 72 of 74 test files that name joinFromDisk never name one; 22 of them name a laugh. As it stood with the sound: NOT READ. Nothing called MET.
