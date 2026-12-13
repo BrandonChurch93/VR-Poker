@@ -1,0 +1,35 @@
+#!/bin/bash
+# /dev/shm/b7699/run2.sh: B7699 5. THE ONE START, two files: tree 796aa9b7 (W1 on 0743e0b4) with TWO untracked throwaway files under tests alone
+# (tests/zz_holdall.config.ts, tests/zz_holdall.setup.ts; sha256 checked here), which set the trial's switch before the tests of every file.
+# One vitest, one worker at a time (two flags; vite.config.ts not touched; no timeout changed). Bound 600 s. No retry.
+# ONE read of the floors: no start under 1,640 MB on / or 5,000 MB of memory; a run alive is refused.
+# Beside the run a shell loop reads memory, df -m / and the count of vitest processes each second; under 1,600 MB on / it ends the run (the stop).
+# After: the two throwaways are taken out; the tree must be clean.
+cd /home/user/wt
+R=796aa9b7652f2cbfdad916f7e531ca1cb981db65
+D=/dev/shm/b7699; S=/dev/shm/b7683; out=$D/t.out.txt; rm -f $D/t.done $D/t.lows.txt
+S1=724824873c2c4f7aae30d4f322bcf74f9e8414553882bccb992dbe4b3d39a660; S2=99acfc66689b73b37f379e436e90a20a486e525a307927fb185f382e30311a5c
+F="tests/table.fansteps.test.ts tests/table.turnshort.test.ts"
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+clean=$(git status --short | wc -l)
+cp $S/zz_holdall.setup.ts $S/zz_holdall.config.ts tests/
+st=$(git status --short | tr '\n' ' ')
+echo "commit $(git rev-parse HEAD) changes before the throwaways $clean; with them: $st; / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB" > $out
+echo "COMMAND timeout 600 env NO_COLOR=1 npx vitest run --config=tests/zz_holdall.config.ts --no-file-parallelism --maxWorkers=1 $F" >> $out
+help=$(NO_COLOR=1 npx vitest --help 2>&1)
+if [ "$(git rev-parse HEAD)" != $R ] || [ "$clean" != 0 ] || [ "$st" != "?? tests/zz_holdall.config.ts ?? tests/zz_holdall.setup.ts " ]; then echo "NOT STARTED not 796aa9b7 clean with the two throwaways alone" >> $out
+elif [ "$(sha256sum tests/zz_holdall.setup.ts | cut -c1-64)" != $S1 ] || [ "$(sha256sum tests/zz_holdall.config.ts | cut -c1-64)" != $S2 ]; then echo "NOT STARTED a throwaway's sha256 differs" >> $out
+elif [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit|[v]ite build|[p]laywright" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory" >> $out
+elif ! echo "$help" | grep -qi 'fileParallelism' || ! echo "$help" | grep -qi 'maxWorkers' || ! echo "$help" | grep -q -- '--config'; then echo "NOT STARTED a flag is not in vitest's help" >> $out
+else
+  s=$(date +%s.%N)
+  timeout 600 env NO_COLOR=1 npx vitest run --config=tests/zz_holdall.config.ts --no-file-parallelism --maxWorkers=1 $F >> $out 2>&1 & P=$!
+  ( while kill -0 $P 2>/dev/null; do d=$(df -m / | tail -1 | awk '{print $4}'); echo "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) $d $(pgrep -f '[v]itest' | wc -l)" >> $D/t.lows.txt; if [ "$d" -lt 1600 ]; then echo "THE STOP: / free $d MB, the run is ended" >> $out; kill $P; pkill -f '[v]itest'; fi; sleep 1; done )
+  wait $P; x=$?
+  e=$(date +%s.%N)
+  echo "exit $x seconds $(echo "$e - $s" | bc | cut -c1-7); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) MB" >> $out
+  echo "LOWS in $(wc -l < $D/t.lows.txt) reads a second apart: memory available $(sort -n -k1,1 $D/t.lows.txt | head -1 | awk '{print $1}') MB, / free $(sort -n -k2,2 $D/t.lows.txt | head -1 | awk '{print $2}') MB, vitest processes at once the most $(sort -n -k3,3 $D/t.lows.txt | tail -1 | awk '{print $3}')" >> $out
+fi
+rm -f tests/zz_holdall.setup.ts tests/zz_holdall.config.ts
+echo "status $(git status --short | wc -l) processes $(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" > $D/t.done
