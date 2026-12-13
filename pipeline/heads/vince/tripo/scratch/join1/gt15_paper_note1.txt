@@ -1,0 +1,13 @@
+gt15_paper_note1.txt -- a dated note beside gt15_paper.txt (402366f4), which is not written again. Written after 10:09 PM MT, Dec 12
+(clock read 10:09:32 PM, in a command of its own, before this file was written).
+
+(1) A TIME WAS WRITTEN UNREAD. The paper's head says "clock read 10:09:54 PM". No clock had given that. The clock read in the command
+    that wrote the paper gave 10:09:17 PM, after the words were set down. "After 10:09 PM" holds; "10:09:54 PM" is struck. This breaks
+    rule (c) and my own promise; it is said first in the next mail.
+(2) Part 4's support is worded too far. "55 px, all inside the toothpick's box, 0 outside it" should read: at the seat at rest 55 px
+    differ, 17 of them by over 8, the box of those 17 is 6 by 5 px, and 0 px differ farther than 40 px from that box (gt13_px.print.txt
+    f067a394). That pair is the placed FILM against the made FILM, two files that differ in the toothpick, not one file drawn twice.
+    No print of mine tonight draws one file twice. So the forecast of 0 px for A9 (c) stands on the make changing no row at rest, and
+    on no measured repeat of a draw: whether a draw repeats itself px for px is UNKNOWN to tonight's papers.
+(3) Part 1 (c), "47 of the 68 shapes move 1776": that is the forecast written in my bars of Dec 9; the make's print of Dec 9 reads
+    "A3 MET: row 7439 as the bars say". The count was not read again tonight.
