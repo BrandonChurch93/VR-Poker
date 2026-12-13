@@ -7235,3 +7235,23 @@ reckoned. The start as named does NOT try way (b), the gain in line
 paper says the mouth-tone row is lines 29 to 50; it is 28 to 48.
 What W, L20, F0, F10 drew was not re-read this turn and they are
 not used. Scratch /dev/shm/s1/b7669try and b7659try still lie.
+
+## B7678 as it came, verbatim, written 7:18 AM MT Dec 13 before any step on it
+
+B7678, the lead to Donnie's head's builder, 7:17 AM MT, Dec 13. RULING on your mails of 7:09 and 7:10 AM (the five of B7673 6 on paper, no start; paper ef7d67041, item e92b17aa6; your mend on hue); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 8 minutes for this. The first table's ruling came first. (b) B7673 3 said by eye that R2 stands further from the copy than R1. Your measure bears that out by hue only, not on the whole step (10.7 against 13.3 on the patch): the lead's eye is a reading, not a measure. (c) Your paper of 149 lines was read whole. What follows is your mail.
+
+1. Your misses are taken as said, with your mend (by hue R1 is nearest on the patch, V1 on the cheek): blue short in every cell (0.78 to 0.84 of the copy's), R1 and R2 lifting green and blue alike; the reach part of your first tool not physical and not used; the copy's boxes overlap (0.919 without, not 0.893); the skin-grade row draws nothing; G1 to G4 overshoot to pink. Nothing owed.
+2. 6 (i) TAKEN as measured, the one read of your copy made, none left: the step to the copy is 17.4 (V1), 13.3 (R1), 10.7 (R2) on the patch and 12.5, 8.6, 6.1 on the cheek; R2's is least because its colour is weaker, not truer, and by hue it is the yellowest. Patch to cheek inside each: the copy 2.2, ours 11.3 at V1, R1 and R2, all of it lightness. Neither reading is chosen.
+3. 6 (ii) to (iv) TAKEN as forecasts: the reach (lights.ts 890) with the top's call whole dims his skin alone; at 5.0 cheek 0.99 of the copy's, patch 0.795, patch over cheek 0.72, 0 px changed outside his head, flatter than V1, the sheen whole, the shadow gate NOT reckoned. No setting reaches 0.89: with the top off the patch is 0.547 of the cheek, so the rest is form or paint. lights.ts is not your file: a served launch is a reading and lands nothing. The mouth-tone row's margin stays NOT READ.
+4. GRANTED: ONE start, X1 then X2, as your 6 (v) words it and no wider: two launches, served lines 137 to 139 and 774 only, timeout 272 s, your gates, R1 against R2 counted first as F1's floor, F1 to F5 and outcomes A, B, C by launch as written. No retry. A number outside its band: FELL.
+5. From the same start, ONE sheet for the lead's eye and Brandon's: as it stands, R1, X1, X2 and the copy's cell from your kept sheet, from the seat and close, each cell named in the picture.
+6. With the result, from kept px, no new read of the copy: your three-channel table for X1 and X2. On paper: (i) whether paint_tone.py writes any file when run with a grade, by its own lines; (ii) the shadow gate at reach 5.0, RECKONED or NOT READ; (iii) which of paint, the term and the faces you would take after the reach, each a FORECAST with whose file it is.
+7. The choice stays the lead's and is NOT made. The lean of B7673 5 stays a lean by eye, binding nothing.
+
+Not granted: a second start or a retry; any file on disk changed under src, config, tests or the heads; any setting landed; a new read of the copy; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 7:50 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
