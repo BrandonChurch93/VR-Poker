@@ -2354,3 +2354,19 @@ SENT by 10:51 AM MT Dec 13, high priority, delivered; the words above,
 148 by wc -w; ONE attachment: the whole sheet, git-ignored,
 deliver/b7735/b7735_sheet.film_rest.page_reach_X2_P3.jpg (589,973
 bytes).
+
+## Mail on B7743, words committed before sending, 11:06 AM MT Dec 13
+(147 words by wc -w)
+
+B7743, 11:05 AM MT, root 2050 MB. MISSES: the page's cheek red (1.066) was
+flattered: 466 px clip in red; left out it reads 1.142. Guard: on those
+1,061 px the reach reads 1.263, X2 1.183, X1 1.122. Patch over cheek at the
+laugh missed my sums by up to 0.028: F37, F33 (film laugh), F40 (three)
+FELL. Runner: line 26 gave rough 40 s, tool line 168 wants 30 s; now 50 and
+145. ONE start, six stills, 336 s, no retry; F42 STOOD. MEASURED (level,
+red, patch over cheek), rough rest, film laugh, rough laugh: reach 1.001,
+1.246, 0.758; 0.808, 1.437, 0.933; 0.788, 1.464, 0.988. X2 0.975, 1.170,
+0.755; 0.785, 1.348, 0.952; 0.772, 1.389, 0.972. Red 1.401: mouth-tone
+lines 29, 31 alone read it; forecast not RED. Sheet attached. Papers
+119d0c6df, 4c701dc52; item a4a2dff72. No bar MET. By pgrep nothing runs. I
+stop until ruled.
