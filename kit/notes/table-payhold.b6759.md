@@ -8371,3 +8371,7 @@ THE SUM AGAINST THE PRINT, another road: the 60 gaps of l.180's four rows are su
 NOT READ BY THESE STARTS: the fall-back's new line (no row reaches it, by sum); the keys' row's pairs, levels and gap to the keys (no row prints them; the sum's 35 levels, 210 mm stay a sum); the place stack.Sal.14 went to (the print does not say; 277 by sum); the other files of the table (none run); the night.
 A read on scratch calls no bar MET. No retry, no further start. Nothing named, offered or laid.
 READS NAMED NOW for B7766 5 (after the mail), reading only: tests/table.potfree.test.ts l.67 to l.95 (row 1 and its comment) and its header l.1 to l.25; src/scenes/table/money.ts potPlace and freePotPlace; my own papers and sums.
+
+## 45.235 (12:06:25 PM MT, Dec 13) the ONE mail of B7766 5 SENT 12:06:03 PM, delivered; the clock read alone in its own block before the send
+The mail as sent: kit/notes/b7766/mail.1206.txt (3965 characters by wc -m). No answer waited on. Next, no start: B7766 5, l.91 by file, the reads as named in 45.234.
+Nothing named, offered or laid. No bar MET.
