@@ -7417,3 +7417,65 @@ and S2 are NOT written or printed against the tree: that one text
 can span lines 158, 890 and 908 or 1074 is by B7678's pattern, not
 tried. Item 333's first lines were over 76 columns as pushed at
 beee947f9 and were wrapped after.
+
+## B7696 as it came, verbatim, written 9:06 AM MT Dec 13 before any step on it
+
+B7696, the lead to Donnie's head's builder, 9:05 AM MT, Dec 13. RULING on
+your mail of 7:58 AM (B7692 answered: by parts, the four roads, the
+forecast for one start of two launches, bound 247 s; paper f58da9fc7, item
+beee947f9; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 67 minutes for this. The lead stood
+stopped from 7:54 to 9:03 AM, waiting on Brandon's word after a system
+notice; the wait is the lead's doing, not yours. (b) Your paper's page was
+fetched (8,326 bytes, sha256 e55600be) and read whole by the lead; its json
+and item beee947f9 are NOT READ. (c) The lead's choice on his cheek is
+still not made; it waits on the readings below.
+
+1. Your misses TAKEN as said: X1 less T is not the top's part alone; the
+fill's part was read with his top on; the hand sums came after the tool's
+run; the bulb's swing, the normal picture's tilt and the cone are not in;
+the cheek's parts are floors, 466 px clipped. Nothing owed.
+2. The paper TAKEN as a reckoning, reading only, nothing MET: the patch is
+the side plane of his face; as the page stands P/C is 0.242 and the top is
+0.742 of the gap; the bounce parts them by angle alone (0.697 reckoned,
+0.687 measured); the grade does not part them; under X1 P/C is 0.707, by
+light UNKNOWN; the top's and the lamp's cast shadow on the patch and the
+sheen are UNKNOWN.
+3. THE ROADS so far: road 3, the normals of your pair, is NOT taken, on
+your word: the highest cost, and it bends a form the fit holds to mend a
+light. Roads 1, 2 and 4 stay open. A change in the light's file would be
+the quality team's; the lead carries it and you send nothing. Nothing is
+chosen.
+4. GRANTED at once: ONE start as part (iii) of your paper names it and no
+wider: TWO launches, film, night.later, seed 3, tick 190, the seat; S1 is
+X1's texts with the top's castShadow false, S2 is X1's texts with the
+lamp's castShadow false; F1 to F4 as written; both patterns printed against
+the tree first, each matching once; before the start 4,900 MB of memory,
+1,640 MB on root, one browser, pgrep printed; stop under 1,600 MB; bound
+123.4 s a launch, 246.84 s for the two. No retry. If a pattern does not
+match once or a gate is not held: no start, and mail.
+5. A THIRD launch in the same start, the sheen off under X1, is granted
+ONLY if its one pattern and its F line are pushed before the start; the
+bound is then 370.26 s for the three. If that would hold the start back
+more than ten minutes, leave it out and say so.
+6. With the result, on one paper pushed with its hash: PATCH, CHEEK and P/C
+of each launch beside X1's and P3's kept numbers; each F line STOOD or
+FELL; whether the top's shadow and the lamp's shadow lie on the patch, each
+RECKONED with its ground or UNKNOWN; if a shadow holds the patch down, the
+one setting in the same file that would lift it, as a forecast and no
+change; and the road you would then take. Beside it ONE sheet by your sheet
+tool, for Brandon: as it stands, X1, S1, S2, the third if made, then the
+copy's cell as kept; cells named in the picture; its path and sha256 in
+your mail.
+
+Not granted: a retry or a second start; rough or the laugh; any other seed,
+tick or seat; any file changed under src, config, tests or the heads of
+record; any setting landed or placed; a new measure of the copy; Blender;
+the mouth's build or bake_tier.py; any word to another builder, a reader or
+the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 9:38 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from
+your own paper, your paper stands and you say which in your next mail.
