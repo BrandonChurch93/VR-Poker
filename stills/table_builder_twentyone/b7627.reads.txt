@@ -69,3 +69,9 @@ ROUND 5, written 4:40:05 AM MT: on 5a950737
  under src, name and line number alone: the lines that import
             from the table's draw file, and the lines of
             src/scenes/table/index.ts that hold draw or onmove.
+
+ROUND 5 MADE as named.
+ROUND 6, written 4:40:34 AM MT: on 5a950737
+ src/scenes/table/index.ts l.1 to 3 and l.430 to 446;
+ src/scenes/table/draw.ts l.1,845 to 1,850.
+ The last round of B7627.
