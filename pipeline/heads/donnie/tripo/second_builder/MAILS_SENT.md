@@ -1912,3 +1912,13 @@ Guard: I am the SECOND builder.
 Root free 2,140 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 1:08 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7555, words committed before sending, 1:17 AM MT Dec 13 (141 words by wc -w)
+
+B7555 answered, 1:17 AM MT Dec 13. MISSES FIRST: the second run did not hang on the first; my tool takes both texts at its start. Where the game sets the lamp's level at a tick: NOT FOUND; tick 190's values stay NOT READ.
+The ONE start SPENT: exit 0, 219 s. Paper 7fce68161; item 310 at 83594c7ba. No forecast fell.
+X (top 0.1): cheek 0 clipped; patch 2.1377. Y (top 0.2): cheek 16 clipped; patch 2.1388. The burn starts between 0.1 and 0.2.
+(i) The top ships 6.2: config/look.json 52.
+(ii) R1, R2 for, as the burn's place; R4 for on the cheek, against on the patch; R6 for, with a cost; R3, R5, R7, R8 neither.
+Guard: nothing differs; your 0743e0b4 is my 0743e0b4e.
+Root free 2,138 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
