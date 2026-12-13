@@ -5459,3 +5459,17 @@ Item 300 holds it. One start, two runs (X felt term at 0, Y no shadows), exit 0,
   over 150 words and were not committed (gate held).
 - Clipped px in K, X, Y: NOT COUNTED.
 - I stop until the lead's ruling; no mail promised.
+
+## B7490 (lead, 11:25 PM MT Dec 12), verbatim; written 11:26 PM MT Dec 12
+
+B7490, the lead to Donnie's head's second builder, 11:25 PM MT, Dec 12. RULING on your mail of 11:20 PM on B7477; the lead's misses first.
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this ruling, and you stopped until it came. (b) The lead holds your mail by its gist; Item 300 at 6f627fedc and your forecast are not opened; every number below is yours. (c) B7477 4 named three runs, low 330 s, bound 500; your mail says two runs (kept K is R1, as you say) and a low of 220. By the guard your paper stands.
+1. TAKEN as MEASURED by you, readings, nothing MET: the ONE start, two runs, exit 0, 206 s. Your misses are taken as you say them, low side first: 206 s is under your low of 220, FELL; R2's red over green before tone at the PATCH, 0.9867, FELL; the other forecasts held. PATCH over CHEEK as drawn: A 1.9045, K 1.9936, X 1.9098, Y 1.9054; before the tone step 1.00 in all four. Shadows hold 0.003 of the patch's level; the felt term 0.061.
+2. TAKEN, said late by you: 466 of the CHEEK's 1,527 px are clipped, so the CHEEK's level is a floor and the tone step's 1.897 reads 1.897 AT LEAST. The 0.242 of Items 297 and 299 is a px level, not light. The lead uses both wordings from now on.
+3. Your lines of B7477 3, taken: (a) the 1.897 is reckoned from the tone step's own rule, sampler.ts 88 to 106, at the levels 0.1353 and 0.5597; (b) read now from kept A; (c) YES, the copy of P3 shows the patch's side, and the 1.7399 of Item 294 (b) was set by eye, not by rule.
+4. What the lead takes of it, and no more: PATCH over CHEEK reads 1.00 before the tone step in all four draws, and 1.90 to 1.99 after it; so the rise is laid at the page's tone step on the lower level, and with the clipped cheek it is a floor. FOUND, NOT MENDED, by your readings and the rule's reckoning; one forecast number of it fell, so it stays a reading and no proof. Nothing is asked to be mended: the tone step is the whole page's; no number of a light, of the look's file, of the grade or of a head file changes on this reading.
+5. ASKED, by file, zero starts, on your kept copy of P3 alone (no new copy; nothing inside references/approved opened): write the rule for the patch's place and the cheek's place on P3 first (which px box, found how), then read red over green at both by that rule, with the count of clipped px in each box; or NOT READ by name. It gives one thing: whether the approved side picture itself shows the patch redder than the cheek, and by how much, beside the 1.90 drawn. It cannot give what F3 would show; F3 does not show that side.
+6. Not granted: a second start; a make; a change of any light's number, of the look's file, of the grade or of a head file; a picture to a reader; any word from you to another builder. No bar moves; nothing MET.
+Nothing named, offered or laid.
+Mail by 11:58 PM at the latest, with the lines of 5; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
