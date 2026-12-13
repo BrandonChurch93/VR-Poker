@@ -1,0 +1,27 @@
+#!/bin/bash
+# /dev/shm/b7668/run.sh: B7668 6. THE ONE START as named in 45.145 (iv): tree 796aa9b7 (W1 on 0743e0b4), nothing changed, no probe.
+# One vitest, one worker at a time (two flags; vite.config.ts not touched; no timeout changed). Bound 2400 s. No retry.
+# ONE read of the floors: no start under 1,640 MB on / or 5,000 MB of memory; a run alive is refused; the two flags must be in vitest's help.
+# Beside the run a shell loop reads memory, df -m / and the count of vitest processes each second into t.lows.txt; under 1,600 MB on / it ends the run (the stop).
+cd /home/user/wt
+R=796aa9b7652f2cbfdad916f7e531ca1cb981db65
+D=/dev/shm/b7668; out=$D/t.out.txt; rm -f $D/t.done $D/t.lows.txt
+F="tests/men.moneyhand.test.ts tests/men.reach.test.ts tests/table.twonights.test.ts tests/table.touchlate.test.ts tests/scene.sal.handsteps.test.ts tests/table.touchtick.test.ts tests/table.handsteps.test.ts tests/scene.sal.money-top-landing.test.ts tests/table.cards.test.ts tests/table.potfree.test.ts tests/table.dynamics.test.ts tests/table.answertaken.test.ts tests/men.reach-aftertopup.test.ts tests/table.topuphold.test.ts"
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB" > $out
+echo "COMMAND timeout 2400 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 $F" >> $out
+help=$(NO_COLOR=1 npx vitest --help 2>&1)
+if [ "$(git rev-parse HEAD)" != $R ] || [ -n "$(git status --short)" ]; then echo "NOT STARTED not 796aa9b7 clean" >> $out
+elif [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit|[v]ite build|[p]laywright" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory" >> $out
+elif ! echo "$help" | grep -qi 'fileParallelism' || ! echo "$help" | grep -qi 'maxWorkers'; then echo "NOT STARTED a flag is not in vitest's help" >> $out
+else
+  s=$(date +%s.%N)
+  timeout 2400 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 $F >> $out 2>&1 & P=$!
+  ( while kill -0 $P 2>/dev/null; do d=$(df -m / | tail -1 | awk '{print $4}'); echo "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) $d $(pgrep -f '[v]itest' | wc -l)" >> $D/t.lows.txt; if [ "$d" -lt 1600 ]; then echo "THE STOP: / free $d MB, the run is ended" >> $out; kill $P; pkill -f '[v]itest'; fi; sleep 1; done ) & L=$!
+  wait $P; x=$?
+  e=$(date +%s.%N); kill $L 2>/dev/null; wait $L 2>/dev/null
+  echo "exit $x seconds $(echo "$e - $s" | bc | cut -c1-7); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) MB" >> $out
+  echo "LOWS in $(wc -l < $D/t.lows.txt) reads a second apart: memory available $(sort -n -k1,1 $D/t.lows.txt | head -1 | awk '{print $1}') MB, / free $(sort -n -k2,2 $D/t.lows.txt | head -1 | awk '{print $2}') MB, vitest processes at once the most $(sort -n -k3,3 $D/t.lows.txt | tail -1 | awk '{print $3}')" >> $out
+fi
+echo "status $(git status --short | wc -l) processes $(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" > $D/t.done
