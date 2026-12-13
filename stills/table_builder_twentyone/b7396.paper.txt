@@ -1,0 +1,73 @@
+B7396 (8): THE WHOLE PUSH ON THE SCRATCH, BY THE LIST ALONE
+The table's second builder, 8:10 PM MT, Dec 12, 2026 (clock read).
+NO START: read from a file of the 7:18 PM night. Every number
+MEASURED by me by the commands named, NOT CAST by the first
+table. Headset: UNKNOWN against every number. Nothing called
+MET; nothing named, offered or laid. To no reader.
+
+GUARD: nothing in B7396 differs from my paper.
+
+THE FILE
+ /home/user/prints/b7363.1.potcast.1679c4e3.s2.ticks.txt
+ 304,290 bytes, 2,995 rows and a head line, sha256
+ 44886344e02676688b4e620fa3a3c30c63bf9b9b510d7e862611b443def2
+ ad11. Made by the one start of B7363 (7:18:36 to 7:21:59 PM,
+ zz_potcast, seed 2, the scratch 1679c4e3, the men built).
+ Pushed now beside this paper; it was not pushed before.
+ It holds Sal's pot of 15,661: each of the 34 pieces on each
+ tick from 15,662, its place in the world and as drawn.
+ The read: python3 /tmp/b7396_read.py  (b7396_read.py.txt;
+ its print b7396.read.raw.txt). OFF and MOVES mean over
+ 0.005 mm; the file's places are to 0.01 mm.
+
+THE LEAD'S THREE
+ 1. The tick where the 34th piece is off its place, as drawn:
+    15,762 (stack.Donnie.12). The first two: 15,666. Between,
+    one piece each third tick. The world's own: 15,663 for the
+    first, then each third tick to 15,762.
+ 2. The tick where the last piece lies still, as drawn: its
+    last step is on 15,788; from 15,789 no piece's drawn place
+    changes. In the world the last step is on 15,791.
+    So the push as drawn runs 15,666 to 15,788, 123 ticks
+    (2.05 s at config/showcase.json tickHz 60).
+ 3. The largest step of one piece in one tick, as drawn:
+    48.65 mm (stack.Vince.4 on 15,687; the file's step column
+    48.649, my own from the drawn column 48.648). Each of the
+    34 pieces has its largest step on its own first tick off:
+    45.23 to 48.65 mm.
+
+MORE FROM THE SAME FILE, not asked
+ a. A piece moves, as drawn, over 17 to 29 ticks from its
+    first step to its last. The most pieces with the world's
+    where at air on one tick: 11 (15,693).
+ b. The world's own largest step: 40.06 mm (stack.You.14 on
+    15,750). The largest gap on one tick between a piece's
+    drawn place and its place in the world: 123.58 mm
+    (stack.Donnie.4 on 15,681). At each piece's last row the
+    gap is 0.00 mm.
+ c. heldBy is "-" on 2,995 of 2,995 rows: no piece is in a
+    hand on any tick. The stamp reads alone on 2,859 rows. What
+    Sal's hand does beside the pieces is not in the file: NOT
+    READ.
+ d. A piece's drawn way: 356.9 to 543.7 mm by summed steps,
+    350.3 to 530.8 mm straight from its first place to its
+    last. As drawn no piece stands above the higher of its two
+    ends; the lowest goes 30.94 mm under the lower of them.
+ e. The last piece (stack.Donnie.12) as drawn: its place
+    over the felt changes last on 15,779; after that three
+    steps of 6.000 mm straight up, on 15,782, 15,785 and
+    15,788. Why: NOT READ.
+ f. This file is the same bytes as Dec 9's on 34cd2458 (said
+    in B7363): these numbers are Dec 9's too.
+
+A START: NOTHING ASKED. The three cost none.
+ LAID ONLY, for the lead's use, not asked: the rest of the
+ push on a strip (S2). The scratch 1679c4e3 alone; ONE start
+ of TWO processes, one at a time: the takes, then one page of
+ 14; ticks 15,675 and each 9th after it to 15,792. Low 190 s,
+ high 215 s; bound 270 s. Its count by this file, pieces off
+ their place: 5, 8, 11, 14, 17, 20, 23, 26, 29, 32, 34, 34,
+ 34, 34. What on the strip it answers: where the pieces lie
+ through the rest and at the end, and what Sal's hand does
+ beside them. NOT KNOWN before it: whether the end place lies
+ inside the picture from the seat.

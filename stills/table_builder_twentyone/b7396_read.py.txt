@@ -1,0 +1,36 @@
+# B7396 (8): by the list alone, from the 7:18 PM night's ticks file (the scratch 1679c4e3, seed 2, Sal's pot at 15661)
+F='/home/user/prints/b7363.1.potcast.1679c4e3.s2.ticks.txt'
+rows={}
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    v=lambda s: tuple(float(x) for x in s.split(','))
+    rows.setdefault(c[1],[]).append((int(c[0]),int(c[2]),v(c[3]),v(c[4]),float(c[5]),c[6],c[10],c[11]))
+ticks=sorted({r[0] for rs in rows.values() for r in rs})
+print('pieces',len(rows),'rows',sum(len(r) for r in rows.values()),'ticks',ticks[0],'to',ticks[-1],'count',len(ticks),'rows a piece',sorted({len(r) for r in rows.values()}))
+dist=lambda a,b: sum((x-y)**2 for x,y in zip(a,b))**.5
+out=[]
+for i,rs in rows.items():
+    rs.sort()
+    d0=rs[0][3]
+    off=next((r[0] for r in rs if dist(r[3],d0)>0.005),None)           # first tick drawn off its place of 15662
+    offw=next((r[0] for r in rs if dist(r[2],rs[0][2])>0.005),None)
+    # my own step from the drawn column, tick to tick
+    steps=[(rs[k][0],dist(rs[k][3],rs[k-1][3])) for k in range(1,len(rs))]
+    lastmove=max((t for t,s in steps if s>0.005),default=None)
+    lastmovew=max((rs[k][0] for k in range(1,len(rs)) if dist(rs[k][2],rs[k-1][2])>0.005),default=None)
+    big=max(steps,key=lambda x:x[1])
+    bigf=max(rs,key=lambda r:r[4])
+    gaps=[rs[k][0]-rs[k-1][0] for k in range(1,len(rs))]
+    out.append((rs[0][1],i,off,offw,lastmove,lastmovew,big,(bigf[0],bigf[4]),max(gaps),rs[-1][5],rs[-1][6],dist(rs[-1][3],rs[-1][2])))
+out.sort()
+print('nth id | drawn off first | world off first | drawn moves last | world moves last | largest drawn step (tick, mm; mine) | file step column largest (tick, mm) | largest gap of ticks | last row path, where | drawn-world at last row mm')
+for o in out: print(o[0],o[1],'|',o[2],'|',o[3],'|',o[4],'|',o[5],'|',o[6][0],'%.3f'%o[6][1],'|',o[7][0],'%.3f'%o[7][1],'|',o[8],'|',o[9],o[10],'|','%.3f'%o[11])
+print('34th piece off its place (drawn):',max(o[2] for o in out),' first:',min(o[2] for o in out))
+print('last tick any piece moves (drawn):',max(o[4] for o in out),'; so all lie still from',max(o[4] for o in out)+1,'; world moves last',max(o[5] for o in out))
+b=max(out,key=lambda o:o[6][1]); print('largest drawn step, mine from the drawn column:',b[1],b[6][0],'%.3f'%b[6][1])
+b=max(out,key=lambda o:o[7][1]); print('largest step, the file\'s own step column:',b[1],b[7][0],'%.3f'%b[7][1])
+print('ticks from first off to all still:',max(o[4] for o in out)+1-min(o[2] for o in out),'; a piece: ticks from its own off to its own last move, least and most:',min(o[4]-o[2]+1 for o in out),max(o[4]-o[2]+1 for o in out))
+import collections
+c=collections.Counter(o[2] for o in out); print('pieces first off by tick, more than one on a tick:',{k:v for k,v in c.items() if v>1})
+air=[sum(1 for i,rs in rows.items() for r in rs if r[0]==t and r[6]=='air') for t in ticks]; print('most in the air on one tick:',max(air),'at',ticks[air.index(max(air))])
