@@ -1,0 +1,31 @@
+#!/bin/bash
+# B7344 (4): ONE start on the scratch commit over ed2cf91d: npx tsc --noEmit, then the 11 files, one process at a time. Whole bound 585 s.
+cd /home/user/workspace/vr; S=/tmp/k/b6013/state; O=/dev/shm/b7344; T0=$(date +%s); WHOLE=585
+export FACES_BODY_DIR=public/assets/men FACES_HEAD_DIR=public/assets/men
+now() { TZ=America/Boise date '+%-I:%M:%S %p'; }
+disk() { df -m / | tail -1 | awk '{print $4}'; }
+mem() { awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo; }
+st() { echo "$* | status $(git status --short | wc -l) disk $(disk) $(now)" >> $S; }
+left() { echo $(( WHOLE - ( $(date +%s) - T0 ) )); }
+REST=ff16c96a485b0334fda4c5d30cebbd7f64983f07; TRIAL=$(cat $O/commit)
+[ -z "$(git status --short)" ] && [ "$(git rev-parse HEAD)" = $REST ] || { st "B7344 TREE NOT AT REST, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(pgrep -fc 'vitest|chrome|chromium|vite')" = 0 ] || { st "B7344 ANOTHER PROCESS RUNS, no start"; echo NOSTART > $O/done; exit 1; }
+[ "$(disk)" -lt 1640 ] || [ "$(mem)" -lt 1640 ] && { st "B7344 NO START: floor"; echo NOSTART > $O/done; exit 1; }
+L=$O/wlow; b0=$(disk); echo $b0 > $L; mem > $O/wmlow; : > $O/w.txt; : > $O/red.txt
+( while :; do x=$(disk); [ "$x" -lt "$(cat $L)" ] && echo $x > $L; m=$(mem); [ "$m" -lt "$(cat $O/wmlow)" ] && echo $m > $O/wmlow; { [ "$x" -lt 1600 ] || [ "$m" -lt 1600 ]; } && { echo "FLOOR $x $m" >> $O/w.txt; pkill -f vitest; pkill -f 'tsc --noEmit'; }; /bin/sleep 2; done ) & W=$!
+git checkout -q agent/sal2-laugh-ease-a-trial; [ "$(git rev-parse HEAD)" = "$TRIAL" ] || { st "B7344 checkout failed"; kill $W; git checkout -q agent/sal2-wrist-trial; echo NOSTART > $O/done; exit 1; }
+st "B7344 START on $(git rev-parse HEAD)"
+gate() { [ "$(disk)" -ge 1640 ] && [ "$(mem)" -ge 1640 ] && [ ! -s $O/stopped ]; }
+t0=$(date +%s); timeout 120 npx tsc --noEmit > $O/tsc.log 2>&1; e=$?
+echo "tsc exit $e, $(( $(date +%s) - t0 )) s of 120, lines $(wc -l < $O/tsc.log)" >> $O/w.txt; st "B7344 tsc EXIT $e"
+one() { local f=$1 r=$(left); [ $r -ge 20 ] || { echo "$f NOT RUN: the whole bound" >> $O/w.txt; return 9; }
+  gate || { echo "$f NOT RUN: floor" >> $O/w.txt; return 9; }
+  local bd=240; [ $r -lt $bd ] && bd=$r
+  local t0=$(date +%s); timeout $bd npx vitest run tests/$f.test.ts --project unit > $O/t.$f.log 2>&1; local e=$?
+  local c=$(sed 's/\x1b\[[0-9;]*m//g' $O/t.$f.log | grep -E '^ +Tests ' | tail -1 | sed 's/^ *//')
+  echo "$f exit $e, $(( $(date +%s) - t0 )) s of $bd, root low $(cat $L): $c" >> $O/w.txt; st "B7344 $f EXIT $e"
+  [ $e = 0 ] || echo "$f $e" >> $O/red.txt; return $e; }
+for f in scene.sal.laugh-stop-headstep men.laughover men.laughstop-headstep faces.sal-laugh-pitch-ease men.rowact men.actlaugh men.laughsaid men.breathrow scene.sal.joined scene.sal.head-slice men.laughbuild; do one $f; done
+kill $W 2>/dev/null; git checkout -q agent/sal2-wrist-trial
+st "B7344 run ends: $(( $(date +%s) - T0 )) s of $WHOLE, red $(wc -l < $O/red.txt), disk before $b0 low $(cat $L), memory low $(cat $O/wmlow), HEAD $(git rev-parse HEAD | cut -c1-8)"
+echo "DONE $(( $(date +%s) - T0 )) s" > $O/done
