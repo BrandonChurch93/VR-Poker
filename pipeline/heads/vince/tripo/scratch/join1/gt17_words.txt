@@ -1,0 +1,53 @@
+gt17_words.txt -- the words, the rule, the forecast and the bound of the ONE read by file granted by the lead's B7444 (3), and of the
+check of names granted by B7444 (4). Written after 10:32 PM MT, Dec 12 (clock read 10:32:38 PM), before either tool's file exists.
+No make, no start, no draw; nothing is written to any head file; the tool writes its print alone. The film file, 9,989,532 B
+(spare 10,468 B), is not opened.
+
+THE CHECK OF NAMES (gt17_names.py, bound 5 s, through the guard, before the read; not counted as the read). pyflakes is not on this
+ machine (read by file: no such folder under the pythons' site folders). So "the like" is a few lines of my own: the tool's file is
+ parsed, not run; every name that is READ anywhere in it is set against the names that are BOUND anywhere in it (an assignment, a def
+ and its arguments, a lambda's arguments, an import, a for, a with, an except, a comprehension) and python's own built-in names. It
+ prints the names read and bound nowhere. IT IS COARSER THAN pyflakes: a name bound in one function and read in another passes; a
+ name misspelt as an attribute (after a dot) or as a key is not seen; nothing unused is reported. Its count is said as that.
+
+THE READ (gt17_min.py, bound 60 s, one process alone, through the guard), on the placed rough cf2fda54:
+ (0) The controls of gt16_ways.print.txt (ee165976) read again: 167.0 degrees between triangles 4022 and 4023 at the fold's laugh;
+     1776 stands -0.4721 mm across the shared side at rest and +0.7400 at the fold's laugh; the across way at the fold's laugh reads
+     (0.025, -0.998, -0.064), plus = toward 1870. If a control does not read so, the tool stops there.
+ (1) THE AMOUNT. On jawOpen's entry alone, at point 1776 alone: jawOpen's move of 1776 takes a more, in mm at weight 1, along THE WAY
+     u = the fold's laugh's across way turned about (away from 1870), a unit vector fixed for every face. At a face that carries
+     jawOpen at weight w, 1776 so stands w times a further along u. "Carries jawOpen" = its weight of jawOpen is over 0.
+     THE SEARCH, fixed here: a rises from 0.005 mm by steps of 0.005 mm to a reach of 6.000 mm. THE AMOUNT is the least a at which
+     the side between triangles 4022 and 4023 reads UNDER 90 degrees at EVERY face of the list that carries jawOpen. Printed with it:
+     each such face's own least a; the face that sets the amount; and the first a above the amount at which some such face reads 90
+     or over again (or that none does inside the reach). If no a inside the reach serves every face, it prints NONE and what each face
+     alone takes.
+     The list of faces is that of gt16_words.txt (4), unchanged: 13 faces.
+ (2) WITH THAT AMOUNT, at each of the 13 faces, the placed beside it: the reading the test's first bar takes, which I read as ROW A
+     (the band's sides over 90 degrees, and the greatest with its two triangles); the side 4022 - 4023; 1776's added move in mm; and
+     how far across the shared side 1776 stands in that face's own frame.
+ (3) THE LAUGH'S RISE BY TENTHS: every weight of the faces' own laugh (gt11_rows.py OWN) times t, for t = 0.0, 0.1 ... 1.0. This is
+     MY reckoning of a rise, from no shape laid; how the page itself blends from its rest is NOT READ. At each t, the placed and with
+     the amount: jawOpen's weight, 1776's place across the side, the side 4022 - 4023, row A's count over 90 and its greatest.
+ (4) BESIDE, no part of the order's sum, one line: the same search along the way of gt16's move d, (-0.052, 0.958, 0.283), the way
+     that way (ii) used; its amount and the face that sets it.
+ NOT SAID by it: anything of a still, of A9 (c), of row B (gt16 read it; a move of 1776 alone did not change it), of any test row as
+ run, of the pins' bar; no word on a look. Faces outside the list are NOT READ.
+
+FORECAST, guesses, with what each stands on and what makes it FALL:
+ R1 the controls read as written in (0). FALLS if the tool stops at a control.
+ R2 seven of the 13 faces carry jawOpen (the fold's laugh, presets' laugh, row 585's shapes, the faces' own laugh, the page's laugh
+    at tick 60, Dec 9's close laugh, Dec 9's close spoken at tick 14). FALLS if the count is not 7.
+ R3 an amount is found inside the reach, and it lies from 2.700 to 3.200 mm at weight 1. Stands on gt16's print by rough arithmetic:
+    1776 stands +1.0687 mm across at the spoken with jawOpen 0.38, +1.2276 at row 585's with 0.50, +0.7400 at the laugh with 0.36;
+    each over its weight gives 2.81, 2.46, 2.06. FALLS if NONE, or if the amount is under 2.700 or over 3.200.
+ R4 the face that sets the amount is Dec 9's close spoken at tick 14. FALLS if another face sets it.
+ R5 with the amount, row A reads 0 sides over 90 at every one of the 13 faces. Trusted little: 1776 moves over 1 mm at the faces
+    with jawOpen, and what its other triangles then do is not reckoned. FALLS if any face reads 1 or more.
+ R6 at the six faces without jawOpen nothing differs from the placed. FALLS if any of them differs.
+ R7 on the rise, with the amount: at no tenth does 1776 stand on 1870's side (plus), at no tenth does it stand further than 0.800 mm
+    on the other side, and row A's count is 0 at every tenth. Trusted least: I take the placed's path from -0.4721 to +0.7400 as near
+    a straight line, which it need not be. FALLS if any of the three does not hold at any tenth.
+ R8 exit 0 in 1 to 30 s; the tool's peak of memory under 300 MB; root's free MB by the tool's own two lines unchanged. FALLS if not.
+ By B7028 (2) a line that falls is said first in the mail; there is no second start.
+BOUND: 60 s, the tool's own alarm. No run with root or memory under 1,640 MB; both read before and after.
