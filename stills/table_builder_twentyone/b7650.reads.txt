@@ -1,0 +1,15 @@
+B7650, THE READS OF THE SECOND TABLE BUILDER, begun 5:20:37 AM MT
+No start. Each read is named here in a pushed line before it
+is made. NOT CAST by the first table. Headset: UNKNOWN.
+ROUND 1, named before it is made:
+ (a) the names alone of the files in /home/user/prints that
+   hold "potcast" and end in ticks.txt (names with KEY left
+   out), with the count of lines of each.
+ (b) by git: git diff --numstat 07307998 1679c4e3 (whole) and
+   git diff --numstat 1679c4e3 cea4e0a2 (whole).
+ (c) rows of b7640.potcast.cea4e0a2.s2.ticks.txt and of
+   b7494.p4.potcast.1679c4e3.s2.ticks.txt: stack.Donnie.14
+   and stack.Sal.4 on ticks 28,756 to 28,768 and their last
+   row in the pot at 28,736; stack.Donnie.8 on ticks 57,708
+   to 57,722 and its last row in the pot at 57,687.
+ (d) the head line of both files (the names of the columns).
