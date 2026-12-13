@@ -1,0 +1,59 @@
+# B7650 (8): a read of KEPT prints, no start. Run in /home/user/prints:
+#   python3 /tmp/b7650.py b7640.potcast.cea4e0a2.s2.ticks.txt b7494.p4.potcast.1679c4e3.s2.ticks.txt \
+#     b7584.p3.potcast.2496666c.s2.ticks.txt b7599.p3.potcast.5a950737.s2.ticks.txt b7441.potcast.07307998.s2.ticks.txt
+# E = the tick a piece is first drawn at its last drawn place, flat. T = the last tick at or before E on which its
+# path word is "path". Heights are equal within 0.015 mm. The first file is the one the others are held against.
+# FORECAST, written before it is run:
+#  V1. The world's place is the same on every row a print and the first both hold: 0 differ, for each of the 4.
+#  V2. A world height that changes after the way has ended: in the first, in 1679c4e3, in 2496666c and in 5a950737
+#      the same 3 pieces on the same ticks (Sal.9 52,503; Sal.13 52,504; Donnie.18 62,157). In the print of
+#      07307998: the same 3 if it holds their rows; I do not know that it does.
+#  V3. The last drawn place is off the world's last place by more than 1 mm for the same 3 pieces (Donnie.14 and
+#      Sal.4 of the pot at 28,736, Donnie.8 of the pot at 57,687) in each of the first four prints.
+#  V4. The drawn height on E is the last drawn height: cea4e0a2 188 of 200; 1679c4e3 108 of 200 (both STATED from
+#      my paper of B7627); 2496666c and 5a950737: each between 185 and 197, I hold no closer number.
+#  V5. The drawn height on T is the world's last height: no number held for any tree; cea4e0a2 between 180 and 194.
+import sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'):
+            cur=dict(name=c[0].replace('PUSH seed 2 ',''),rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,path=c[6])
+    return pots
+A=load(sys.argv[1]); A0={p['name']:p for p in A}
+for F in sys.argv[1:]:
+    X=load(F); n=onE=onT=onTw=finw=0; off=[]; mv=[]; both=dw=0; noT=0
+    for p in X:
+        pa=A0.get(p['name'])
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; lw=r[ts[-1]]['w']; n+=1
+            if pa and a in pa['rows']:
+                for t in ts:
+                    if t in pa['rows'][a]:
+                        both+=1
+                        if pa['rows'][a][t]['w']!=r[t]['w']: dw+=1
+            E=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            if abs(r[E]['d'][1]-fin[1])<0.015: onE+=1
+            cand=[t for t in ts if t<=E and r[t]['path']=='path']
+            if cand:
+                T=cand[-1]
+                if abs(r[T]['d'][1]-fin[1])<0.015: onT+=1
+                if abs(r[T]['d'][1]-lw[1])<0.015: onTw+=1
+            else: noT+=1
+            if abs(fin[1]-lw[1])<0.015: finw+=1
+            if abs(fin[0]-lw[0])>1 or abs(fin[2]-lw[2])>1: off.append('%s@%s'%(a.replace('stack.',''),p['name'].split(' at ')[1].split(' ')[0]))
+            we=None
+            for t in ts:
+                if r[t]['path']!='path' and t-1 in r and r[t-1]['path']=='path': we=t
+            if we is not None:
+                ch=[t for t in ts if t>we and t-1 in r and abs(r[t]['w'][1]-r[t-1]['w'][1])>=0.005]
+                if ch: mv.append('%s %d: %.2f to %.2f'%(a.replace('stack.',''),ch[0],r[ch[0]-1]['w'][1],r[ts[-1]]['w'][1]))
+    print('%s | pots %d, pieces %d | rows both hold %d, another world place %d | drawn on E = last drawn %d | drawn on T = last drawn %d | drawn on T = world last %d | no T %d | last drawn = world last %d'%(F.split('potcast.')[1].split('.ticks')[0],len(X),n,both,dw,onE,onT,onTw,noT,finw))
+    print('    last drawn place off the world\'s by more than 1 mm: %d: %s'%(len(off),', '.join(off) or 'none'))
+    print('    world height changes after the way has ended: %d: %s'%(len(mv),'; '.join(mv) or 'none'))

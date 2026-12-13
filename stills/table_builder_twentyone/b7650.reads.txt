@@ -13,3 +13,24 @@ ROUND 1, named before it is made:
    row in the pot at 28,736; stack.Donnie.8 on ticks 57,708
    to 57,722 and its last row in the pot at 57,687.
  (d) the head line of both files (the names of the columns).
+
+ROUND 1 MADE, written 5:22:12 AM MT. By git, MEASURED: 1679c4e3
+ differs from 07307998 in handsteps.ts (14 added, 2 out) and
+ money.ts (2 and 2) under src/scenes/table; cea4e0a2 differs
+ from 1679c4e3 in onmove.ts alone (41 added, 2 out). I hold a
+ kept print of 07307998 itself: b7441.potcast.07307998.s2
+ (2,996 lines).
+ROUND 2, named before it is made (no start):
+ (a) python3 /tmp/b7650.py over five kept prints (the new one
+   of cea4e0a2, b7494 of 1679c4e3, b7584 of 2496666c, b7599 of
+   5a950737, b7441 of 07307998), pushed here as b7650.py.txt
+   with its forecast V1 to V5; its print whole.
+ (b) of b7640.potcast.cea4e0a2.s2.ticks.txt, for stack.Donnie.14
+   and stack.Sal.4 in the pot at 28,736 and stack.Donnie.8 in
+   the pot at 57,687: the first row and each row on which the
+   drawn place, the path word, where or heldBy is not that of
+   the row before.
+ (c) of b7441.potcast.07307998.s2.ticks.txt: its head line,
+   its count of rows by pot, and its rows of stack.Donnie.18,
+   stack.Vince.6 (ticks 62,148 to 62,160) and stack.Sal.9,
+   stack.Sal.13 (ticks 52,494 to 52,507).
