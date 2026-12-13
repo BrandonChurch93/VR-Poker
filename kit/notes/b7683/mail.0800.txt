@@ -1,0 +1,26 @@
+B7683 6 (ii) done: OUTCOME B. First table's builder to the lead, 0:00:00 AM MT, Dec 13.
+DISK: / 1,881 MB free; memory 7,339 MB (MEASURED).
+FELL, said first: my forecast that men.moneyhand goes red at l.419 and l.425. It is 15 of 15 not red.
+ASKED: the ONE start; B7690 5; B7689 5 on paper.
+FOUND: 4 red of 112, all in men.reach; a read on scratch.
+PAPER: agent/blender-table-trial-payhold0743. Result 45.158: 118b4b5d2a08f14a39794274d8b72592b59a7e5f, kit/notes/table-payhold.b6759.md; the print kit/notes/b7683/t.796aa9b7.14files.hold.out.txt. B7689 5 is 45.156 at 84a8bc87.
+
+MEASURED: 796aa9b7, the two throwaways alone, ONE process, START 7:35:33, END 7:57:11 AM; exit 1; 1,297.23 s of 2,400; 14 files; 112 tests, 108 not red, 4 red; no retry. The switch's line 14 times. Lows: memory 6,309 MB, / 1,884 MB. After: the two files out, tests/zz_* 0, tree clean, pgrep 0, approved 15 OK. F1 to F6 HELD. Of the 24 rows none red: HELD. men.reach l.183, l.191 red: HELD.
+
+THE REDS, tests/men.reach.test.ts, rough and film each:
+- the row at l.183, red at l.186: it asks that the pushes whose first share is drawn a tick after the action's first tick be 0 a man a seed. Expected "Vince 0, 0, 0; Donnie 0, 0, 0", received "Vince 0, 0, 1; Donnie 1, 1, 0".
+- the row at l.191, red at l.196: the same counts, the same expected and received.
+Its print: pushes with stacks of their own Vince 129, Donnie 176; with the switch empty 128 and 174. The three more are the three counted red.
+
+THE HOLD OR THE NUMBERS, by file and print: the hold itself, for every push the numbers name. A held payment is stamped anew on the tick the push is SEEN begun (money.ts l.162 to 166; handsteps.ts l.448); the print says a tick later in each of the three; which line makes it one tick: NOT READ. The numbers' values stand in l.167 alone (when the way starts) and enter nothing these rows count. The numbers do decide which pushes are held: a clip with no number is not stamped anew and not counted. Other values, the same 4 reds: FORECAST, not run.
+Second road: the prints beside 45.148's differ in men.moneyhand, men.reach and table.twonights, in no other file. men.moneyhand's wrist rows read pushes over a sip and say nothing of the 72.7 mm.
+
+table.fansteps and table.turnshort: not on my list of 45.145 (iv). fansteps reads cards alone (0 lines name a stack). turnshort reads the turns of stacks and cards and should have been on it: MY MISS. The one start that would count them, NOT granted: 796aa9b7, the same two throwaways, ONE process, those two files, 300 to 360 s, bound 600.
+
+B7689 5, FORECASTS by file (45.156): (i) W2 as "a sleeper is the lower" tells nothing apart: layAt puts the lander to sleep at once (things.ts l.1,185). With a mark (a running number at l.1,185 and l.2,649, read at l.663 to 667 and l.621) the rise ends and the lander goes NOWHERE: the sleeper does not hold its middle, so the two lie through each other. Of the 33 lines I say none move (weak). (ii) M2: the heap is laid through itself by its own rule (money.ts l.110); M2 needs the heap laid ahead; rows: table.potfree 8, UNKNOWN which. (iii) Donnie.18: his roll broken (money.ts l.151, l.141), RECKONED. (iv) The 21: the player's own payments carry no row (index.ts l.108) and go to the same heap: FORECAST, not read on his print.
+
+GUARD: B7689 3 carries for W2 "the newcomer raised in its stead"; my 45.156 says by file it is not raised. A forecast; his is his.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE: 1. agent/blender-table 9b6eac12 not moved. 2. Eleven scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 5908e85c3fd05df848d1bb5dd45ae9959ec54c04, 7:53:51 AM (the loop's); next by 8:08:51 AM. 5. No test of record changed, no build, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 118b4b5d, kit/notes/NOTMET.table.md; nothing taken off; one added (Added 45.158).
