@@ -1561,3 +1561,14 @@ Items 281, 282 at e9626d254. Root 2,204 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 6:15 PM MT Dec 12, high priority, delivered; the one start of B7291 (1) stopped under the stop rule, no still; the same start asked again, alone.
+
+## Mail on B7305, words committed before sending, 6:21 PM MT Dec 12 (148 words by wc -w)
+
+B7305, 6:21 PM MT, Dec 12. MISSES FIRST.
+(3) THE START, ALONE, STOPPED AGAIN: my rule at 29.5 s, run A's least 1,592 MB; B, C never loaded. No still, no count. My cause of 6:15 PM FELL: alone it stopped too.
+(4) MEASURED: 7,957 MB, no swap; 4,335 idle. /dev/shm is memory and holds 2,840 MB, my old scratch (rr3 835, x 747, f 549, t 330); no open item reads them. The page holds 1,676 MB; the still 1,067 more in 14 s; by file under 120 MB of that named, the rest NOT READ.
+One run alone: B7255's held 1,683 MB, 122 s; today NOT SHOWN to hold.
+FORECAST: with rr3 removed by your word, least about 2,300 MB; three runs, 374 s.
+Guard: none.
+Item 284 pushed. Root 2,203 MB. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
