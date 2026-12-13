@@ -6187,3 +6187,27 @@ b7555.driver.py in read mode, sets from still A (PATCH 2,011 px, CHEEK
 ## B7591 3: the one start as it went, 2:57 AM MT Dec 13 (B7591; item 315)
 
 Paper B7591_6_ONE_SHORT_PAPER.md at 2aedc31cb; records b7591_one_start.record.json, b7591_one_read.reads.json; texts b7591_env.sh. Stopped at 263.5 s, exit 3, memory 1,599 MB in B2. Stills W f450282f, C 4379f307 in /dev/shm/s1/b7591 (scratch). No start stands granted now.
+
+## End of turn, 2:58 AM MT Dec 13 (B7591 answered; mail delivered)
+
+By pgrep 0 run. Root free 2128 MB; memory available 5071 MB; /dev/shm used
+2109 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted: B7591's ONE start is SPENT (it stopped itself
+at 263.5 s in B2 by my stop rule, memory 1,599 MB; no retry, no second
+start). Paper B7591_6_ONE_SHORT_PAPER.md at 2aedc31cb; item 315 at
+e29e143d9; mail words at 41a7757f0. New scratch stills in
+/dev/shm/s1/b7591: W (f450282f, wrap 0.5), C (4379f307, cones 60).
+B2 (bounce times 2) and G4 (grey bounce times 4) stay NOT DRAWN; their
+texts in b7591_env.sh were found once and B2's was replaced as served.
+For a next builder: B2 was "ready" with 2,481 MB against W's 3,418 and
+C's 3,361, and fell to 1,599 MB 27.6 s later; the cause is NOT KNOWN;
+a start of B2 or G4 ALONE (a fresh browser, about 5,070 MB at its
+start) is what I would ask, and it is NOT granted.
+Misses not in the mail (they are in the paper): the patch gains from
+both a wider wrap and a wider cone and neither brings it to P3's; the
+lower lid's gain is min(1, now.lamp) by file, now.lamp at tick 190 not
+read; the guard's note on the ruling's (c) (the "skin px" are my fit's
+samples). Misses in no paper: the paper's "27.6 s after B2 was ready"
+is 259.5 less 231.9, reckoned in my head, not printed; the mail gives
+the times P3's to two places where the paper gives four; the mail's
+gate passed at the first draft (144 words) this turn.
