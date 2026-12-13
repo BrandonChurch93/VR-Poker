@@ -1,0 +1,112 @@
+B7369: THE STRIP S1 AND ITS FIRST CHECK
+The table's second builder, 7:45 PM MT, Dec 12, 2026 (clock read).
+Every number MEASURED by me by the commands and files named,
+NOT CAST by the first table. Headset: UNKNOWN against every
+number. Nothing is called MET; no test of record changed;
+nothing named, offered or laid. To no reader. No word here on
+how the strip reads.
+
+MY MISSES
+ m1. My check's first run read the two place columns of the
+     7:18 PM night's file the wrong way round (world for
+     drawn). Seen on the print, set right, run again, before
+     any number went into a paper or a mail.
+ m2. My first cut box was 80 px about the pieces' middles; by
+     my own look the line's pieces ran over its left edge on
+     the last ticks. Cut again wider (200 px left, 150 px
+     below) before any push. One strip is pushed, the wider.
+GUARD: B7369's "counts" are my ticks. Nothing else differs.
+
+THE START: one, of four processes, one at a time, none cut,
+no retry.   bash /tmp/b7369.sh   (b7369.sh.txt at ab6c2fe1)
+ 7:35:49 to 7:42:20 PM, 391 s by the wall for all four.
+  takes on 07307998   7:35:50 to 7:35:58 PM    8 s  EXIT 0
+  page  on 07307998   7:35:59 to 7:39:05 PM  186 s  EXIT 0
+  takes on 1679c4e3   7:39:06 to 7:39:14 PM    8 s  EXIT 0
+  page  on 1679c4e3   7:39:15 to 7:42:18 PM  183 s  EXIT 0
+ Before: 7,162 MB on the available column, 8,682 MB free on /.
+ After:  7,169 MB on the available column, 8,505 MB free on /.
+ Least on the available column, read each second: 5,576 MB.
+ After: home 7a5b884d, 0 changes, 0 zz files, nothing running.
+
+THE FIRST CHECK (B7369 (4)), by numbers, before any eye
+ How: the page tool prints, after each picture, every row of
+ the mesh "every stack" as the page drew it (60 rows a
+ picture, 60 stacks in the take; read on 28 of 28 pictures).
+ The 34 pieces are those stamped mvKind pot, mvSeat Sal,
+ mvFirst 15661. A piece is OFF when its drawn place is over
+ 0.005 mm from its drawn place in that tree's picture of
+ 15,662 (the print is to 0.01 mm).
+   tick     the line 07307998      the scratch 1679c4e3
+            off   list             off   list
+   15,662     0     0   same         0     0   same
+   15,663     0     0   same         0     0   same
+   15,664     0     0   same         0     0   same
+   15,665     0     0   same         0     0   same
+   15,666    34    34   same         2     2   same
+   15,667    34    34   same         2     2   same
+   15,668    34    34   same         2     2   same
+   15,669    34    34   same         3     3   same
+   15,670    34    34   same         3     3   same
+   15,671    34    34   same         3     3   same
+   15,672    34    34   same         4     4   same
+   15,673    34    34   same         4     4   same
+   15,674    34    34   same         4     4   same
+   15,675    34    34   same         5     5   same
+ No picture's count differs from the list: 28 of 28 the same.
+ The other 26 stacks: 0 off on every tick, both trees.
+ By the take's own places (the world, the same on both trees):
+ 1 piece off on 15,663 to 15,665, 2 on 15,666 to 15,668, 3 on
+ 15,669 to 15,671, 4 on 15,672 to 15,674, 5 on 15,675.
+ IS A TAKE IN THE MIDDLE OF A PUSH DRAWN AS THE RUNNING NIGHT
+ DRAWS IT? On the scratch 1679c4e3, for the 34 pieces: each
+ piece's drawn place in the page against the running night's
+ of 7:18 PM (b7363 .ticks.txt, the drawn column): 0 pieces
+ over 0.01 mm on each of the 14 ticks; the largest 0.01 mm.
+ On the line 07307998: 0 pieces over 0.01 mm on 15,662 to
+ 15,665; from 15,666 there is no running night of the line on
+ today's top to hold it against: NOT READ. Its count of 34 is
+ the count of Dec 9's line file.
+ The takes of a tick are the same bytes on both trees, 14 of
+ 14 (sha256 of the two files).
+
+THE STRIP (to no reader)
+ stills/table_builder_twentyone/b7369.strip.s1.png
+ 11,362 x 1,048 px, 2,689,154 bytes,
+ sha256 df148f0053a9302f7d0d405c3eab2ed9ca2669bab4c2a8236ead
+        515c1eb0fcef
+ Upper row the line 07307998, lower row the scratch 1679c4e3;
+ left to right the ticks 15,662 to 15,675, each tick. Each cut
+ is the picture's box (736, 578) to (1542, 1099) px at drawn
+ size, 806 x 521 px, 6 px of grey between; no label drawn in.
+ STATED from my own look at three parts of it at drawn size:
+ the game's own dark card with a man's face and his words
+ stands in front of part of the pot in the cuts. How many of
+ the 34 it covers: NOT READ.
+ The 28 whole pictures (2,720 x 1,530 px, 6,498,945 to
+ 6,517,044 bytes each, 182,228,876 bytes) are kept on / at
+ /home/user/stills/b7369, not pushed: the floor does not ask
+ their removal (8,505 MB free on /, floor 2,000 MB).
+
+MY FORECAST (ab6c2fe1), line by line
+ g1 four EXIT 0                                  HELD
+ g2 takes 9 to 21 s each                         FELL: 8 and 8
+    pages 180 to 200 s each                      HELD: 186, 183
+    all four 380 to 440 s                        HELD: 391
+ g3 takes the same bytes on both trees           HELD: 14 of 14
+ g4 stack rows read on all 28                    HELD
+ g5 the counts, per tick: 14 of 14 on the line   HELD
+                          14 of 14 on the mend   HELD
+ g6 the page's drawn place is the running
+    night's to 0.01 mm, on the mend's tree       HELD
+ g7 5.9 to 6.5 MB a picture                      FELL at the
+    top if MB is a million bytes (6.50 to 6.52); 6.20 to 6.22
+    if MB is 1,048,576 bytes
+    / less by 165 to 185 MB                      HELD: 177
+    least available 5,300 MB or more             HELD: 5,576
+
+FILES beside this paper: b7369.check.raw.txt (the check's own
+print), b7369.run.txt, the four raws b7369.takes.<tree>.raw.txt
+and b7369.page.<tree>.raw.txt (every row as drawn).
+RED: nothing exited other than 0. Fallen: g2's takes, g7's
+size at the top.

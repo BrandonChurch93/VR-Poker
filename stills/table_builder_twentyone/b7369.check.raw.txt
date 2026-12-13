@@ -1,0 +1,36 @@
+takes of a tick the same bytes on both trees: 14 of 14
+07307998: rows read 840 (60 a picture x 14); pieces of Sal's pot stamped mvFirst 15661 in the take of 15662: 34
+ tick   off, drawn  list  same?  | off, by the take's own p | pieces over 0.01 mm from the 7:18 PM night's drawn place (largest, mm)
+ 15662      0         0  same  |     0 | 0 (0.00)
+ 15663      0         0  same  |     1 | 0 (0.00)
+ 15664      0         0  same  |     1 | 0 (0.00)
+ 15665      0         0  same  |     1 | 0 (0.00)
+ 15666     34        34  same  |     2 | 32 (42.64)
+ 15667     34        34  same  |     2 | 32 (82.97)
+ 15668     34        34  same  |     2 | 32 (120.99)
+ 15669     34        34  same  |     3 | 32 (156.71)
+ 15670     34        34  same  |     3 | 32 (190.13)
+ 15671     34        34  same  |     3 | 32 (221.24)
+ 15672     34        34  same  |     4 | 32 (250.04)
+ 15673     34        34  same  |     4 | 32 (276.54)
+ 15674     34        34  same  |     4 | 32 (300.74)
+ 15675     34        34  same  |     5 | 32 (322.63)
+ the other 26 stacks off their drawn place of 15662, by tick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+1679c4e3: rows read 840 (60 a picture x 14); pieces of Sal's pot stamped mvFirst 15661 in the take of 15662: 34
+ tick   off, drawn  list  same?  | off, by the take's own p | pieces over 0.01 mm from the 7:18 PM night's drawn place (largest, mm)
+ 15662      0         0  same  |     0 | 0 (0.00)
+ 15663      0         0  same  |     1 | 0 (0.00)
+ 15664      0         0  same  |     1 | 0 (0.00)
+ 15665      0         0  same  |     1 | 0 (0.00)
+ 15666      2         2  same  |     2 | 0 (0.00)
+ 15667      2         2  same  |     2 | 0 (0.00)
+ 15668      2         2  same  |     2 | 0 (0.00)
+ 15669      3         3  same  |     3 | 0 (0.00)
+ 15670      3         3  same  |     3 | 0 (0.01)
+ 15671      3         3  same  |     3 | 0 (0.00)
+ 15672      4         4  same  |     4 | 0 (0.01)
+ 15673      4         4  same  |     4 | 0 (0.00)
+ 15674      4         4  same  |     4 | 0 (0.00)
+ 15675      5         5  same  |     5 | 0 (0.00)
+ the other 26 stacks off their drawn place of 15662, by tick: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
+box of the 34 pieces' middles over the 28 pictures, px: [935.9, 658.5, 1461.9, 949.1]

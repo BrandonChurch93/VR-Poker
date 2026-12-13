@@ -1,0 +1,10 @@
+ALL START 7:35:49 PM
+TREE 07307998cb2eca1b0b812caa47e09c7a6c1c002a at 7:35:50 PM, changes 0
+takes on 07307998: EXIT 0; END 7:35:58 PM, 8 s by the wall; available at the least 6700 MB, now 7163 MB (the available column),
+page of 14 on 07307998: EXIT 0; END 7:39:05 PM, 186 s by the wall; available at the least 5594 MB, now 7189 MB (the available column
+TREE 1679c4e3fd34e71cf96f8d71d0fc7d403cced40a at 7:39:06 PM, changes 0
+takes on 1679c4e3: EXIT 0; END 7:39:14 PM, 8 s by the wall; available at the least 6711 MB, now 7170 MB (the available column),
+page of 14 on 1679c4e3: EXIT 0; END 7:42:18 PM, 183 s by the wall; available at the least 5576 MB, now 7168 MB (the available column
+ALL END 7:42:20 PM, 391 s by the wall for all, last exit 0
+HOME 7a5b884dd1eeaa767d390ed864043ad6140d20a9 on twentyone/local-fan-fourth at 7:42:20 PM, changes 0, zz 0, running 0
+ALL DONE
