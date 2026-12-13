@@ -1,0 +1,34 @@
+{
+ "V1": {
+  "pattern": "(donnie_clay_face:)\\s*0?\\.05\\b([\\s\\S]*?placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\))",
+  "to": "$1 1.5$2(seat === \"donnie\" ? seatScale * 0.5 : seatScale)$3",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   774,
+   940
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 1.5 };",
+   "placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, (seat === \"donnie\" ? seatScale * 0.5 : seatScale));"
+  ],
+  "line count kept": true
+ },
+ "V2": {
+  "pattern": "(donnie:\\s*\\{\\s*grade:\\s*\\[\\s*1\\.92,\\s*2\\.48,\\s*2\\.28\\s*\\],\\s*roughMin:\\s*0?\\.91,\\s*feltStrength:)\\s*0?\\.14\\b([\\s\\S]*?donnie_clay_face:)\\s*0?\\.05\\b([\\s\\S]*?placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\))",
+  "to": "$1 0.60$2 1.5$3(seat === \"donnie\" ? seatScale * 0.5 : seatScale)$4",
+  "found in the file": 1,
+  "found in the kept served text": 1,
+  "served lines changed": [
+   142,
+   774,
+   940
+  ],
+  "as changed": [
+   "feltStrength: 0.60,",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 1.5 };",
+   "placeMenSpot(men[seat].top, menCfg.top, restX, restY, restZ, ux, uz, (seat === \"donnie\" ? seatScale * 0.5 : seatScale));"
+  ],
+  "line count kept": true
+ }
+}
