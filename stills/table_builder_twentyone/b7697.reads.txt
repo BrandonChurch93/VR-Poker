@@ -1,0 +1,17 @@
+B7697, READS AND CHECKS OF THE TABLE'S SECOND BUILDER, each named
+here in a pushed line before it is made. Dec 13. NOT CAST by the
+first table. Headset: UNKNOWN.
+
+ROUND 1 NAMED at 9:08:51 AM MT, nothing of it made yet. No start.
+ To learn whether my kept prints hold every landing in the pot
+ (B7697 5 and 6), by file:
+ a. my eighth print, /home/user/probes/zz_potcast.print8.test.ts:
+    its count of lines, and l.1 to its end.
+ b. the names in /home/user/prints that begin b7679, b7688 or
+    b7693 (names with KEY left out), and of each print of the two
+    nights (raw, ticks, sum, wide, rise of b7693 seed 2 and of
+    b7688 seed 1987): its count of lines and l.1 to l.3; of the
+    two raw prints also their last 3 lines.
+ FORECAST J1 (my word before the read): the kept prints do NOT
+ hold a row for each landing in the pot; the ticks print holds
+ the ticks of a push alone and the rise print the risings alone.
