@@ -148,7 +148,7 @@ try {
       }
       if (wall - secs() < 30) throw new Error(`run ${R}: ${Math.round(wall - secs())} s left of the wall; not loaded`);
       await page.unrouteAll({ behavior: "wait" }).catch(() => {});
-      const Z = ZERO[R];
+      const Z = ZERO[R] ?? (process.env[`RUN_${R}_RE`] ? { what: String(process.env[`RUN_${R}_WHAT`] ?? ""), re: new RegExp(String(process.env[`RUN_${R}_RE`])), to: String(process.env[`RUN_${R}_TO`] ?? "") } : undefined); // B7577 3: any run name with its own RUN_<name>_RE, _TO, _WHAT
       if (!Z) throw new Error(`run ${R}: no such run`);
       rr.zero = { asked: Z.what, answers: [] };
       await page.route((url) => url.pathname.endsWith("/src/world/lights.ts"), async (route) => {
