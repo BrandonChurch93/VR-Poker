@@ -4743,3 +4743,45 @@ WHAT IS READ NOW, ALL FOLDS: 4 of Sal's 136 (seed 8 and seed 10: variant 1; seed
 fold). With the floor: 0 rows under on the three folds that had them; variant 0's fold the same print.
 ONE FOLD A CLIP IS NOT THE CLIP: the other 38 folds of variant 0 and 42 of variant 2 are not read.
 Nothing is named, offered or laid; f4ea5788 stays scratch; no bar is called MET.
+
+### 45.72 (B7341): BY PAPER, NO START. The pot that goes by no hand, drawn leaving all on one tick: the trial potapart
+I HOLD IT. It is my trial of Dec 9 (the lead's B5402 (3)). All below is read now from the commits and from my stills
+branch; what those do not say is marked UNKNOWN. I hold today no ruling's words on it beyond what the files quote.
+WHERE: branch agent/blender-table-trial-potapart, tip 34cd2458c015fe6b85148fad5c8ae075420e8179 (read on the remote
+now, the same). TEST aef3b0181bdb6a344c1a5db37426865d429a6946 (tests/table.potapart.test.ts, 151 lines in; Dec 9,
+10:20 PM); MEND 34cd2458 (src/scenes/table/handsteps.ts and money.ts, 16 in, 4 out; Dec 9, 10:22 PM), on the line
+b9900872ba2a90b99eda6d3fe15d7028958f4c46. Bars as words, written before the build: stills 9afd6e9d,
+stills/table_builder_twenty/b5402.pot-onetick.bars.words.txt (nine bars). The reads: stills 4964eeb6,
+b5402.pot-onetick.trial.print.txt and .raw.txt. All three are in my stills tip bcc7479e.
+IS IT CLOSED, AND BY WHOSE WORD: my papers hold NO word that closes it and none that lays it. The print's own words:
+"named to no one, not offered." UNKNOWN beyond that.
+WHY IT WENT NO FURTHER AFTER DEC 9: my papers do not say: UNKNOWN. What they do say: (i) bar 4 read NOT MET as written;
+(ii) "No picture was made. No eye has read the trial."; (iii) on Dec 10, 1:01 AM its mend was merged over the row
+that reads the whole night (branch agent/blender-table-trial-potend, 662fa3acf4a2afadfc4ba39f80f9a9fc62766dd0; B5505
+(5)): the row 2 failed of 2 on the line's code 60116ffc, 2 passed of 2 on 662fa3ac in 41.1 s (12 pots, 200 pieces;
+23 pots, 388 pieces); (iv) the trials after it (pothand, potletwarm, Dec 10) do not stand on 34cd2458.
+THE BARS RUN, AS THE PRINT HAS THEM (MEASURED Dec 9, rough, seeds 2 and 1987; not run again today):
+ 1 each piece's first drawn tick off its place, 0 to 4 ticks after the world's: MET. The test 2 failed of 2 on
+   aef3b018 (150 of 200 and 206 of 247 pieces out), 2 passed of 2 on 34cd2458, 32.9 s. As drawn: seed 2's pot of 34
+   pieces drawn off on ticks 15,666 to 15,666 on the line (32 before the world's), 15,666 to 15,762 on the trial;
+   seed 1987's of 36: 62,753 to 62,753 (35 before), and 62,753 to 62,857.
+ 2 no more than 2 on one drawn tick: MET (2 and 1; the line 34 and 36).
+ 3 the world's order: MET (0 pairs out of order).
+ 4 no step over the line's own largest on the same push: NOT MET AS WRITTEN: seed 1987 48.39 mm against the line's
+   48.09 mm, over by 0.30 mm; seed 2 48.65 and 48.65. No step over 50 mm on either.
+ 5 the end is the world's place: MET (34 of 34, 36 of 36).
+ 6 the world's lists the same to the byte, whole nights: MET.
+ 7 nothing else drawn otherwise, whole nights: MET (stacks and cards the same sha256 on both; the pot's pieces going
+   alone differ, as meant).
+ 8 the rows: type check exit 0; the table's group 84 files, 1,043 tests, 1 failed (tests/table.throwman, red on the
+   base too), 678.95 s; the joiner's three passed: MET as the print says it.
+ 9 the time printed, no ms bar: ms a tick, one run each.
+HAS A READER READ IT: by my papers NO: "No picture was made. No eye has read the trial." No picture of it is on my
+stills branch. Headset: UNKNOWN.
+WHERE IT STANDS NOW, BY FILE: 34cd2458 is on neither agent/blender-table 9b6eac12 nor the joined line 0743e0b4;
+tests/table.potapart.test.ts is on neither. On 0743e0b4 aloneSteps (handsteps.ts line 456) is the one line the mend
+replaced and money.ts line 312 still reads `delayTicks: k * 3`: so by file the fault stands on 0743e0b4. NOT READ as
+drawn on 0743e0b4. handsteps.ts has moved since b9900872 (0743e0b4's is not that file), so the mend is not known to
+lie clean on today's line: NOT TRIED.
+SEEN BESIDE THEN, not mended by the trial: Sal standing idle while the pot goes; the push through the ashtray and
+the player's roll (seed 2: 13 pieces in the ashtray, 17 in the roll on the trial); the heap's height.
