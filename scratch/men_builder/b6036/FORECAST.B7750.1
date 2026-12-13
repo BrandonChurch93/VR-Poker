@@ -1,0 +1,14 @@
+FORECAST.B7750.1, the men's builder, 11:21 AM MT, Dec 13. Pushed before any read, the tree, the typing and the ONE start of B7750. Base of every reading: 0743e0b4.
+READS (git, rg, sed, cat only; each print cut):
+R1. git diff --shortstat de06a74e 0743e0b4 (1 line); git diff --name-only of the same for package.json, package-lock.json, vitest*, vite*, tsconfig* (names, head 10).
+R2. git show 0743e0b4:src/scenes/donnie/built/wear.ts, whole (94 lines, cut 200).
+R3. my own out/work/men/b6036/PAPER.B7738.7.md (cut 240, head 150): P3W's lines as written.
+R4. git grep -n -E 'sheen|^import|import\(|main|live|describe\(|it\(|test\(' 0743e0b4 -- tests/scene.donnie.body.test.ts tests/world.body.skin.test.ts (cut 200, head 90).
+R5. git grep -n -E for an import of a path ending /main, 0743e0b4 -- src tests (cut 200, head 20); git show 0743e0b4:src/main.ts l.284 to 300 (cut 200).
+R6. ls of vitest* and vite* at the root; git show 0743e0b4 of the vitest config found (cut 200, head 80); rg -n '"test' package.json; rg -n 'vitest' /dev/shm/men_builder-b6106/b7272/RUN.B7282.2.md (head 6): the command.
+THE TREE: a switch of my one checkout in place (git checkout -b scratch/men_builder-b7750-p3w 0743e0b4), no second copy; de06a74e put back after (git checkout scratch/men_builder-b7162-top). Cost forecast: under 30 MB of root either way, under 10 s. If root would read under 1,640 MB after the switch, I put de06a74e back and stop.
+THE TYPING: P3W as PAPER.B7738.7 writes it, in src/scenes/donnie/built/wear.ts alone, 19 lines, on the sheen COLOUR, its two numbers 1 and 1. Committed with the trailer, pushed to scratch/men_builder-b7750-p3w. Not named, not offered.
+THE ONE START, no retry, ended at 300 s: timeout 300 npx vitest run tests/scene.donnie.body.test.ts tests/world.body.skin.test.ts (the form of the command is settled by R6; said in a FORECAST.B7750.2 first if it differs). Print to /dev/shm/men_builder-b6106/b7750/.
+FORECAST OF THE START: S1. tests/scene.donnie.body.test.ts GREEN, 6 tests, the file's own time 2.3 to 3.6 s. S2. tests/world.body.skin.test.ts GREEN, its own time under 2.0 s; count of tests said after R4. S3. exit 0; whole process 6 to 40 s by bash time. S4. No red row. S5. root not under 1,690 MB at any read; memory not under 5,000 MB; print under 1 MB.
+Gates before it: pgrep 0, root at or over 1,640 MB, memory at or over 6,300 MB; stop under 1,600 MB.
+FORECAST OF THE READS: H1. neither test file imports src/main.ts, and no file under src or tests imports it: NO pass through its live branch. H2. the two test files read his sheen colour and roughness as numbers on the material (donnie body l.175 to 190) or neither: UNKNOWN which until R4. H3. package.json and package-lock.json are the same on the two hashes.
