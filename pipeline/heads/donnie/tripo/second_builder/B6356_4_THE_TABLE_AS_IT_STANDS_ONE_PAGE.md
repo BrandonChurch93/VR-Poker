@@ -9337,6 +9337,43 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   No road chosen. The patch stays FOUND, NOT MENDED. Nothing
   MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+306. Added 12:27 AM MT Dec 13: B7532 5, zero starts: the clipped px left out; the
+  first clip RECKONED; one next start named, not granted.
+  MY MISSES FIRST. (1) FELL, over: PATCH over CHEEK with the
+  clipped left out, X 1.4361 (forecast 0.9 to 1.4), Y 1.5746
+  (0.8 to 1.3); the first px to clip at m 0.86 to 1.00 (forecast
+  0.3 to 0.8); half the patch at m 1.76 (0.8 to 1.5). (2) The px
+  left unclipped in X and Y are the px the moved fill reaches
+  least (mean nx 0.553, 0.511 against 0.914): not the patch. (3)
+  The reckoning lays the same level on every px; the 185 px X
+  left unclipped got from none to 0.34 per unit of m: the first
+  px likely clips earlier. (4) It overcounts at m 3.5: 2,011
+  where Y drew 1,857. (5) The paper's first push read 2.16 and
+  1.21 at the first clip; mended to 2.14 and 1.20.
+  B7532 5, zero starts: one read tool, 1.8 s, over X, Y and kept
+  A; rule and forecast first at 22c7bbe5b. Paper
+  B7532_5_ONE_SHORT_PAPER.md at 13912502b.
+  (i) Clipped left out (any channel 254 or more); px left, red
+  over green: A PATCH 2,011, 3.6954; CHEEK 1,061, 2.0796; ratio
+  1.7770. X 185, 2.8605; 261, 1.9918; 1.4361. Y 154, 3.0488;
+  187, 1.9362; 1.5746. All 100 or more; one-sided px.
+  (ii) RECKONED, m = times his fill's own strength on the moved
+  place: first px clips at m 0.86 to 1.00, none up to 0.84; 1
+  percent at 0.92 to 1.04; half at 1.76. At the first clip the
+  patch reads 2.04 to 2.14 (1.14 to 1.20 times P3's own). It
+  reads P3's 1.7922 first at m 1.50 with 564 px clipped.
+  RECKONED: no strength of this light brings the patch to P3's
+  reading unclipped. Against the drawn: 1.6247 for 1.6183 at m
+  2; 1.3641 for 1.3773 at m 3.5; both deep in the clip.
+  (iii) ONE next start NAMED, not granted, not asked for: the
+  same start with times 0.8 and 1.2. Low 195, high 240. Forecast
+  PATCH 2.05 to 2.35 (0 to 150 clipped), then 1.85 to 2.00 (150
+  to 450). It would test the reckoning; it would not show a
+  mend.
+  Guard: B7532 2 joins my cheek forecasts that fell (as drawn)
+  with my hand sum 1.5 against 1.4, whose band held.
+  No road chosen. The patch stays FOUND, NOT MENDED. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

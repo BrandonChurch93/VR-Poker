@@ -5804,3 +5804,7 @@ Not granted: any start; any draw; any line under src; a light added in a file; a
 Nothing named, offered or laid. No bar MET.
 Mail by 12:56 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7532 5: the read done, the paper pushed, 12:27 AM MT Dec 13 (B7532; item 306)
+
+Zero starts. Paper B7532_5_ONE_SHORT_PAPER.md at 13912502b; rule and forecast at 22c7bbe5b. RECKONED: no strength of the moved fill brings the patch to P3's reading unclipped. One next start NAMED only (times 0.8 and 1.2), not granted. Item 306 holds the line. No road chosen; the patch FOUND, NOT MENDED.
