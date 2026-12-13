@@ -47,10 +47,10 @@ const NEW_UP = '"float bsUp = smoothstep(0.32, 0.72, vBodySkinWorldNY) * bsNearF
 const OLD_BOUNCE = 'const bounceSide = entry.man === "donnie" ? " * (1.0 - bsUp)" : "";';
 const NEW_BOUNCE = 'const bounceSide = "";';
 const OLD_DONNIE_L =
-  "    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\n" +
-  "    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\n" +
-  "    reflectedLight.directDiffuse *= bsDonnieLScale;\n" +
-  "    reflectedLight.indirectDiffuse *= bsDonnieLScale;\n";
+  "    float bsDonnieL = (1.0 - bsUp) * bsNearFelt * bsSkinMask;\\n" +
+  "    vec3 bsDonnieLScale = mix(vec3(1.0), vec3(2.08, 1.26, 1.58), bsDonnieL);\\n" +
+  "    reflectedLight.directDiffuse *= bsDonnieLScale;\\n" +
+  "    reflectedLight.indirectDiffuse *= bsDonnieLScale;\\n";
 
 function patchLightsJs(src) {
   const c1 = src.includes(OLD_UP);
@@ -70,6 +70,23 @@ const server = await createServer({
 });
 await server.listen();
 console.log(`B7623 server up ${sec()}s | memBefore=${memBefore}MB rootBefore=${rootBefore}MB`);
+
+// B7636 (4)(b)-(c): verify every route pattern against Vite-served /src/world/lights.ts BEFORE any still.
+{
+  const preResp = await fetch("http://127.0.0.1:5199/src/world/lights.ts", { cache: "no-store" });
+  const preText = await preResp.text();
+  const n1 = preText.split(OLD_UP).length - 1;
+  const n2 = preText.split(OLD_BOUNCE).length - 1;
+  const n3 = preText.split(OLD_DONNIE_L).length - 1;
+  console.log(`PRECHECK served /src/world/lights.ts len=${preText.length} n1=${n1} n2=${n2} n3=${n3}`);
+  if (n1 !== 1 || n2 !== 1 || n3 !== 1) {
+    const missPath = `${OUT}/served_lights_miss.js`;
+    writeFileSync(missPath, preText);
+    console.log(`PRECHECK_MISS dumped served text to ${missPath}`);
+    await server.close().catch(() => {});
+    process.exit(3);
+  }
+}
 
 const { browser, context: initContext, close } = await launch({ width: 1920, height: 1080 });
 await initContext.close();
