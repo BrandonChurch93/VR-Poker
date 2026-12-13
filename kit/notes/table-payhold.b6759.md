@@ -6184,3 +6184,51 @@ FORECAST, each one answer (counts are from 38868):
     On count 25 (38893), where the new stamp is first read: UNKNOWN by file (reach.ts is the men's, not read); my one
     answer: under 30 mm. Donnie's own lines differ from k from 38893 on; how many: UNKNOWN; my one answer: 56 or more.
 11. No stack of Donnie's other than the four changes against k. UNKNOWN by file.
+
+## 45.97 B7528 3 (iii): the ONE start, and the print against the forecast of 45.96 (032a64c6)
+
+Written at 12:32:41 AM MT (clock read by the command that wrote this line). / free 1908 MB, memory available 7357 MB (MEASURED).
+
+THE START (MEASURED): ONE start of ONE process on 9bb19190b35a0f4f191993523e1413cd3897c5dd with the one untracked probe (taken
+out after; tree clean). START 12:30:08 AM, END 12:31:02 AM (the script's clock), exit 0, 1 passed, 54.30 s (forecast 55, low 48,
+high 66). / free 1,924 MB before and after; memory 7,362 and 7,353 MB. Print: kit/notes/b7528/m.9bb19190.s1987.Donnie.txt.
+A read on scratch: no bar MET, nothing named.
+
+### The falls (counts are from 38868; k is the kept print of c1b279ea)
+
+1. THE STEPS (forecast 5): forecast "touch 38928 letGo 38948". MEASURED "touch 38912 letGo 38936 alone false", the same for
+   the four: counts 44 and 68, which is 20 and 44 from the call's first tick. So my "call.0" 56 is 12 over the steps' own let
+   go, and the counts 60 and 80 STATED to me are not these steps' counts on this tree.
+2. DRAWN AND WORLD PART (not forecast; forecast 7 and 8 said rides 60 to 79 and the drawn place leaves on 60): drawn "rides"
+   on counts 44 to 68, "goes" from 69, "landed" from 78, 82, 86, 78 (stacks 20, 21, 22, 23), while the world's place lies on
+   pile 0 to counts 81, 84, 87, 90. Drawn against world over 1 mm on counts 48 to 108, 111, 112, 112; the most 256.3 mm
+   (count 81), 362.2 (84), 440.9 (87), 259.4 (90).
+3. NOT DRAWN (forecast 6): "stands hidden true" on counts 25 to 43, 19 counts; forecast 25 to 59, 35 counts. The fall I
+   forecast holds in kind, not in length.
+4. THE STAMP ANEW (forecast 4): it shows on the line of 38893 as forecast, but reads "first 38892 since 38892 known 38892 by
+   call cut null"; forecast first and known 38893. (Cut 38976 from count 109.)
+5. hand_R ON COUNT 25 (forecast 10: under 30 mm): 55.2 mm (parts -45.3, -14.4, 28.1) on 38893, where k has 0.0. Then on each
+   fourth tick from 38896: 65.0, 65.0, 64.9, 64.8, 64.8, where k has 51.7, 51.7, 45.7, 54.5, 51.6. The most on the span 65.0
+   (k 54.5); ticks with a step over 30 mm: 17 (k 19).
+
+### What held
+
+- Exit 0; ZZW 818, ZZD 694, ZZH 694 (forecast 1).
+- The hold: the world's place leaves pile 0 on counts 82, 85, 88, 91 (forecast 8), from 340.4 773.0 9.4; 345.7 767.0 10.4;
+  346.5 761.0 10.0; 341.1 755.0 4.1 (forecast 2). On k: 2, 5, 8, 11.
+- Counts 1 to 24: "as-the-world hidden false", "steps none", at the from place (forecast 3). The drawn place is first off the
+  from place on count 48 (10.1, 9.5, 9.5, 9.0 mm).
+- hand_R on count 24 (38892): 51.8 mm, parts 0.0 51.8 0.0, the same as k (forecast 10, first half).
+- Donnie's own lines: 84 of 121 differ from k, 38893 to 38976 (forecast: 56 or more).
+- The other stacks (727 lines): 0 differ from k apart from the fields that read his wrist (332 lines differ in those) (forecast 11).
+- The pot: stack 20 is at rest at 86.2 791.0 36.3 as on k; 21, 22, 23 are still on their ways at 38980; their drawn places at
+  38980 are k's rest places (0.5 803.0 -93.5; -92.2 797.0 -15.6; 89.3 809.0 -27.7) (forecast 9).
+
+### Also in the print, not forecast and not mine to read further
+
+- The giver's hold against the drawn stack while it rides: 6.9, 8.8, 11.5, 7.6 mm on counts 44 and 68; the hold to the wrist
+  129.8 to 138.1 mm. The pads against the stack: the men's print, NOT READ here.
+
+NOT DONE: seeds 2 and 3; any night but this; a number for "call.0" from the steps (44 by this print; NOT TYPED, not run); (b) 2;
+the 14 test files; a test of record; a build; film. A stray branch of mine, agent/blender-table-trial-payheld0743-x at
+032a64c6, was made by a slip in a push (a copy of the paper branch; not deleted).
