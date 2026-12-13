@@ -8432,3 +8432,7 @@ NEXT, reading only:
  j. src/scenes/table/money.ts on 8f1ae744 l.338 to l.350 (a line grep c printed).
  k. a grep of "palm", "knuckle", "HAND\.", "handTall", "handHigh" over src/scenes/table/*.ts and config/*.json for a hand's height.
 Nothing named, offered or laid. No bar MET.
+
+## 45.243 (12:22:34 PM MT, Dec 13) B7769 4 ON PAPER: kit/notes/b7769/PAGE4.md, glbsize.out.txt. No start; no line typed
+Drawn, MEASURED from the models' bounds, scale 1: whiskey bottle 280.0 mm, beer bottle 230.0, whiskey glass 85.0, ashtray 30.0, one stack 6.3. A man's resting hand: UNKNOWN (not in the table's files or config; the hands' and the men's NOT OPENED). No bar found in tests/*.ts on a heap's height (by grep, weak); six lines that read a height in or about a heap are in the page.
+Nothing named, offered or laid. No bar MET.

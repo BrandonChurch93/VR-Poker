@@ -1,0 +1,26 @@
+table_props.rough.glb nodes 20 meshes 20 extensions KHR_materials_clearcoat,KHR_materials_specular,KHR_materials_ior
+  table.thing.ashtray / table.thing.ashtray                  tall   30.0  wide  138.0  deep  138.0 mm; y from   -15.0 to    15.0
+  table.thing.banded-stack / table.thing.banded-stack        tall    6.3  wide  134.6  deep   63.5 mm; y from    -3.0 to     3.3
+  table.thing.beer-bottle / table.thing.beer-bottle          tall  230.0  wide   60.0  deep   58.5 mm; y from  -115.0 to   115.0
+  table.thing.bottle-caps / table.thing.bottle-caps          tall    6.0  wide   26.6  deep   26.7 mm; y from    -3.0 to     3.0
+  table.thing.bottle-opener / table.thing.bottle-opener      tall    8.6  wide   93.2  deep   29.6 mm; y from    -2.2 to     6.4
+  table.thing.car-keys / table.thing.car-keys                tall    5.2  wide   80.7  deep   59.9 mm; y from    -3.8 to     1.4
+  table.thing.cigar-box / table.thing.cigar-box              tall  195.5  wide  218.0  deep  186.6 mm; y from   -25.0 to   170.5
+  table.thing.cigar-cutter / table.thing.cigar-cutter        tall    6.0  wide   68.8  deep   31.0 mm; y from    -3.0 to     3.0
+  table.thing.cigars / table.thing.cigars                    tall   17.1  wide   18.0  deep  130.0 mm; y from    -8.6 to     8.6
+  table.thing.lighter / table.thing.lighter                  tall   70.4  wide   68.0  deep   13.0 mm; y from   -34.7 to    35.7
+  table.thing.whiskey-bottle / table.thing.whiskey-bottle    tall  280.0  wide   90.2  deep   90.2 mm; y from  -140.0 to   140.0
+  table.thing.whiskey-glass / table.thing.whiskey-glass      tall   85.0  wide   78.0  deep   76.8 mm; y from   -42.5 to    42.5
+table_props.film.glb nodes 20 meshes 20 extensions KHR_materials_clearcoat,KHR_materials_specular,KHR_materials_ior
+  table.thing.ashtray / table.thing.ashtray                  tall   30.0  wide  138.0  deep  138.0 mm; y from   -15.0 to    15.0
+  table.thing.banded-stack / table.thing.banded-stack        tall    6.3  wide  135.0  deep   63.3 mm; y from    -3.0 to     3.3
+  table.thing.beer-bottle / table.thing.beer-bottle          tall  230.0  wide   60.0  deep   60.0 mm; y from  -115.0 to   115.0
+  table.thing.bottle-caps / table.thing.bottle-caps          tall    6.0  wide   26.6  deep   26.7 mm; y from    -3.0 to     3.0
+  table.thing.bottle-opener / table.thing.bottle-opener      tall    8.6  wide   93.2  deep   29.6 mm; y from    -2.2 to     6.4
+  table.thing.car-keys / table.thing.car-keys                tall    5.4  wide   80.7  deep   59.9 mm; y from    -4.0 to     1.4
+  table.thing.cigar-box / table.thing.cigar-box              tall  195.5  wide  218.0  deep  186.6 mm; y from   -25.0 to   170.5
+  table.thing.cigar-cutter / table.thing.cigar-cutter        tall    6.0  wide   68.8  deep   31.0 mm; y from    -3.0 to     3.0
+  table.thing.cigars / table.thing.cigars                    tall   18.0  wide   18.0  deep  130.0 mm; y from    -9.0 to     9.0
+  table.thing.lighter / table.thing.lighter                  tall   70.4  wide   67.7  deep   13.0 mm; y from   -34.7 to    35.7
+  table.thing.whiskey-bottle / table.thing.whiskey-bottle    tall  280.0  wide   90.2  deep   90.2 mm; y from  -140.0 to   140.0
+  table.thing.whiskey-glass / table.thing.whiskey-glass      tall   85.0  wide   78.0  deep   78.0 mm; y from   -42.5 to    42.5
