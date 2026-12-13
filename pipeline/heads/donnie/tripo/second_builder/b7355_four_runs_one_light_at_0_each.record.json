@@ -1,0 +1,760 @@
+{
+ "what": "B7355 (4): one start of four runs at rest from the seat, each with one light at 0 at run time: T man-top-donnie, F man-fill-donnie, H fill, N lamp-bounce",
+ "runs": {
+  "T": {
+   "startedSeconds": 4,
+   "zero": {
+    "asked": "the scale of man-top-donnie 0: seatScale of the top's call becomes seat === \"donnie\" ? 0 : seatScale",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265558
+     }
+    ]
+   },
+   "leastMemAvailableMB": 2412,
+   "leastMemAt": 38.6,
+   "readySeconds": 17.5,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 115.1
+  },
+  "F": {
+   "startedSeconds": 115.1,
+   "leastMemAvailableMB": 2418,
+   "leastMemAt": 139.7,
+   "memAvailableBeforeTheLoadMB": 3446,
+   "waitedSeconds": 0,
+   "zero": {
+    "asked": "the scale of man-fill-donnie 0: seatScale of the fill's call becomes seat === \"donnie\" ? 0 : seatScale",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265558
+     }
+    ]
+   },
+   "readySeconds": 127.2,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 225.3
+  },
+  "H": {
+   "startedSeconds": 225.3,
+   "leastMemAvailableMB": 2226,
+   "leastMemAt": 249.8,
+   "memAvailableBeforeTheLoadMB": 3420,
+   "waitedSeconds": 0,
+   "zero": {
+    "asked": "fill.intensity = live.fill becomes fill.intensity = 0",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265526
+     }
+    ]
+   },
+   "readySeconds": 237,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 335.5
+  },
+  "N": {
+   "startedSeconds": 335.5,
+   "leastMemAvailableMB": 2189,
+   "leastMemAt": 360,
+   "memAvailableBeforeTheLoadMB": 3396,
+   "waitedSeconds": 0,
+   "zero": {
+    "asked": "bounce.intensity = live.bounce becomes bounce.intensity = 0",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265524
+     }
+    ]
+   },
+   "readySeconds": 346.9,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 444.7
+  }
+ },
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "preset": "night.later",
+ "seed": 3,
+ "fromTick": 100,
+ "lastTick": 600,
+ "holdTicks": 60,
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   0.79,
+   1.25,
+   0
+  ],
+  "fovDeg": 70
+ },
+ "wall": 580,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 5129,
+   "rootFreeMB": 2193
+  },
+  {
+   "at": "T ready",
+   "s": 17.5,
+   "memAvailableMB": 3516,
+   "rootFreeMB": 2191
+  },
+  {
+   "at": "T tick 190 drawn",
+   "s": 115.1,
+   "memAvailableMB": 2537,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "F ready",
+   "s": 127.2,
+   "memAvailableMB": 3418,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "F tick 190 drawn",
+   "s": 225.3,
+   "memAvailableMB": 2558,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "H ready",
+   "s": 237,
+   "memAvailableMB": 3360,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "H tick 190 drawn",
+   "s": 335.5,
+   "memAvailableMB": 2425,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "N ready",
+   "s": 346.9,
+   "memAvailableMB": 3308,
+   "rootFreeMB": 2186
+  },
+  {
+   "at": "N tick 190 drawn",
+   "s": 444.7,
+   "memAvailableMB": 2368,
+   "rootFreeMB": 2186
+  }
+ ],
+ "least": {
+  "memAvailableMB": 2189,
+  "rootFreeMB": 2186,
+  "memAt": 360,
+  "reads": 443
+ },
+ "headAnswers": [
+  {
+   "run": "T",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  },
+  {
+   "run": "F",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  },
+  {
+   "run": "H",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  },
+  {
+   "run": "N",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  }
+ ],
+ "stills": [
+  {
+   "run": "T",
+   "tick": 190,
+   "steppedSeconds": 17.6,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7355/rest.T.film.night.later.s3.t190.png",
+    "bytes": 2712098,
+    "sha256": "5fc2a96e",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 115.1
+  },
+  {
+   "run": "F",
+   "tick": 190,
+   "steppedSeconds": 127.3,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7355/rest.F.film.night.later.s3.t190.png",
+    "bytes": 2778628,
+    "sha256": "ab8ccf6c",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 225.3
+  },
+  {
+   "run": "H",
+   "tick": 190,
+   "steppedSeconds": 237.1,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7355/rest.H.film.night.later.s3.t190.png",
+    "bytes": 2777874,
+    "sha256": "8093b0ab",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 335.5
+  },
+  {
+   "run": "N",
+   "tick": 190,
+   "steppedSeconds": 347,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7355/rest.N.film.night.later.s3.t190.png",
+    "bytes": 2741320,
+    "sha256": "7603e4ee",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 444.7
+  }
+ ],
+ "seconds": 445.7,
+ "stopRule": null
+}

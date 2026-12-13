@@ -1,0 +1,110 @@
+{
+ "boxes": {
+  "first": "940,1040,520,590",
+  "wider": "900,1090,470,650",
+  "head": [
+   880,
+   1110,
+   400,
+   700
+  ]
+ },
+ "runs": {
+  "A": {
+   "file": "rest.A.film.night.later.s3.t190.png",
+   "deepRedFirstBox": 2144,
+   "deepRedWiderBox": 4381,
+   "meanOfTheFirstBox": [
+    193.5,
+    120.9,
+    92.2
+   ],
+   "meanOfTheHeadBox": [
+    142.9,
+    104.2,
+    83.1
+   ]
+  },
+  "T": {
+   "file": "rest.T.film.night.later.s3.t190.png",
+   "deepRedFirstBox": 2310,
+   "deepRedWiderBox": 4681,
+   "meanOfTheFirstBox": [
+    180.4,
+    104.3,
+    75.6
+   ],
+   "meanOfTheHeadBox": [
+    121.8,
+    84.4,
+    63.3
+   ],
+   "differingFromA": {
+    "whole": 135919,
+    "by8OrMoreWhole": 112832,
+    "by8OrMoreOutsideTheHeadBox": 82812
+   }
+  },
+  "F": {
+   "file": "rest.F.film.night.later.s3.t190.png",
+   "deepRedFirstBox": 2247,
+   "deepRedWiderBox": 4892,
+   "meanOfTheFirstBox": [
+    190.5,
+    117.9,
+    89.6
+   ],
+   "meanOfTheHeadBox": [
+    137.3,
+    98.9,
+    78.0
+   ],
+   "differingFromA": {
+    "whole": 57070,
+    "by8OrMoreWhole": 36616,
+    "by8OrMoreOutsideTheHeadBox": 21995
+   }
+  },
+  "H": {
+   "file": "rest.H.film.night.later.s3.t190.png",
+   "deepRedFirstBox": 2283,
+   "deepRedWiderBox": 4710,
+   "meanOfTheFirstBox": [
+    186.0,
+    114.8,
+    87.1
+   ],
+   "meanOfTheHeadBox": [
+    140.8,
+    102.6,
+    81.7
+   ],
+   "differingFromA": {
+    "whole": 652586,
+    "by8OrMoreWhole": 55557,
+    "by8OrMoreOutsideTheHeadBox": 49273
+   }
+  },
+  "N": {
+   "file": "rest.N.film.night.later.s3.t190.png",
+   "deepRedFirstBox": 1992,
+   "deepRedWiderBox": 4486,
+   "meanOfTheFirstBox": [
+    136.5,
+    77.2,
+    56.8
+   ],
+   "meanOfTheHeadBox": [
+    128.9,
+    93.5,
+    73.7
+   ],
+   "differingFromA": {
+    "whole": 690911,
+    "by8OrMoreWhole": 570511,
+    "by8OrMoreOutsideTheHeadBox": 540248
+   }
+  }
+ },
+ "notDrawn": []
+}
