@@ -1,0 +1,323 @@
+{
+ "what": "B7490 (5): one read on my kept copy of P3; the rule of STATE pushed before",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "placeInHeadFrame_mm": {
+  "PATCH": {
+   "z_q10_50_90": [
+    -99.8,
+    -65.8,
+    -14.7
+   ],
+   "y_q10_50_90": [
+    -104.3,
+    -64.9,
+    -38.5
+   ],
+   "x_mean": [
+    91.7
+   ],
+   "nx_mean": 0.914
+  },
+  "CHEEK": {
+   "z_q10_50_90": [
+    -43.7,
+    5.0,
+    22.2
+   ],
+   "y_q10_50_90": [
+    -107.2,
+    -23.3,
+    -10.8
+   ],
+   "x_mean": [
+    55.6
+   ],
+   "nx_mean": 0.641
+  }
+ },
+ "headFile": {
+  "meshes": {
+   "eyeball_L": {
+    "points": 434,
+    "y_mm": [
+     -21.6,
+     24.7
+    ],
+    "z_mm": [
+     -42.4,
+     6.0
+    ]
+   },
+   "eyeball_R": {
+    "points": 434,
+    "y_mm": [
+     -23.1,
+     23.1
+    ],
+    "z_mm": [
+     -42.7,
+     5.8
+    ]
+   },
+   "hair": {
+    "points": 10542,
+    "y_mm": [
+     -162.6,
+     176.8
+    ],
+    "z_mm": [
+     -256.4,
+     20.1
+    ]
+   },
+   "head": {
+    "points": 12499,
+    "y_mm": [
+     -220.0,
+     171.1
+    ],
+    "z_mm": [
+     -245.5,
+     57.9
+    ]
+   },
+   "teeth_upper": {
+    "points": 804,
+    "y_mm": [
+     -91.7,
+     -69.4
+    ],
+    "z_mm": [
+     -10.4,
+     25.8
+    ]
+   },
+   "teeth_lower": {
+    "points": 804,
+    "y_mm": [
+     -106.4,
+     -90.6
+    ],
+    "z_mm": [
+     -14.5,
+     17.5
+    ]
+   }
+  },
+  "nodesWithTurnOrScale": [],
+  "noseTip_z_y_mm": [
+   57.9,
+   -42.3
+  ],
+  "crown_y_mm": [
+   176.8
+  ],
+  "back_z_mm": [
+   -256.4
+  ]
+ },
+ "P3": {
+  "size": [
+   2400,
+   1792
+  ],
+  "background": [
+   202.5,
+   200.5,
+   203.5
+  ],
+  "figureShare": 0.3376,
+  "parts": 1516,
+  "partPx": 326916,
+  "partCols": [
+   1055,
+   1410
+  ],
+  "crownRow": 97,
+  "noseTip_col_row": [
+   1056,
+   295
+  ],
+  "backCol": 1354,
+  "touchesWindowEdge": false,
+  "scale_px_per_mm": {
+   "depth": 0.9482,
+   "height": 0.9038,
+   "depthOverHeight": 1.0492
+  }
+ },
+ "byScale": {
+  "depth": {
+   "PATCH": {
+    "box_c0_c1_r0_r1": [
+     1125,
+     1205,
+     291,
+     354
+    ],
+    "px": 5184,
+    "onFigureShare": 1.0,
+    "means": [
+     211.0,
+     162.3,
+     137.2
+    ],
+    "H": 1.791,
+    "clippedPx": 0,
+    "skinLikePx": 5184,
+    "H_skinLike": 1.791,
+    "sd_R_G_B": [
+     8.8,
+     9.5,
+     9.2
+    ]
+   },
+   "CHEEK": {
+    "box_c0_c1_r0_r1": [
+     1090,
+     1152,
+     265,
+     357
+    ],
+    "px": 5859,
+    "onFigureShare": 0.994,
+    "means": [
+     215.2,
+     163.7,
+     141.3
+    ],
+    "H": 1.8147,
+    "clippedPx": 0,
+    "skinLikePx": 5640,
+    "H_skinLike": 1.8116,
+    "sd_R_G_B": [
+     30.4,
+     29.4,
+     27.5
+    ]
+   },
+   "overlapShareOfSmallerBox": 0.3457,
+   "PATCH_over_CHEEK_H": 0.9869
+  },
+  "height": {
+   "PATCH": {
+    "box_c0_c1_r0_r1": [
+     1122,
+     1198,
+     292,
+     351
+    ],
+    "px": 4620,
+    "onFigureShare": 1.0,
+    "means": [
+     212.8,
+     163.8,
+     138.6
+    ],
+    "H": 1.7913,
+    "clippedPx": 0,
+    "skinLikePx": 4620,
+    "H_skinLike": 1.7913,
+    "sd_R_G_B": [
+     7.4,
+     8.0,
+     8.0
+    ]
+   },
+   "CHEEK": {
+    "box_c0_c1_r0_r1": [
+     1088,
+     1148,
+     267,
+     354
+    ],
+    "px": 5368,
+    "onFigureShare": 0.9901,
+    "means": [
+     213.7,
+     161.9,
+     140.0
+    ],
+    "H": 1.8251,
+    "clippedPx": 0,
+    "skinLikePx": 5121,
+    "H_skinLike": 1.8218,
+    "sd_R_G_B": [
+     32.8,
+     31.5,
+     29.5
+    ]
+   },
+   "overlapShareOfSmallerBox": 0.3506,
+   "PATCH_over_CHEEK_H": 0.9815
+  },
+  "mean": {
+   "PATCH": {
+    "box_c0_c1_r0_r1": [
+     1123,
+     1202,
+     291,
+     352
+    ],
+    "px": 4960,
+    "onFigureShare": 1.0,
+    "means": [
+     211.9,
+     163.0,
+     137.9
+    ],
+    "H": 1.7922,
+    "clippedPx": 0,
+    "skinLikePx": 4960,
+    "H_skinLike": 1.7922,
+    "sd_R_G_B": [
+     8.1,
+     8.6,
+     8.5
+    ]
+   },
+   "CHEEK": {
+    "box_c0_c1_r0_r1": [
+     1089,
+     1150,
+     266,
+     355
+    ],
+    "px": 5580,
+    "onFigureShare": 0.9923,
+    "means": [
+     214.5,
+     162.8,
+     140.7
+    ],
+    "H": 1.8205,
+    "clippedPx": 0,
+    "skinLikePx": 5345,
+    "H_skinLike": 1.8173,
+    "sd_R_G_B": [
+     31.7,
+     30.6,
+     28.6
+    ]
+   },
+   "overlapShareOfSmallerBox": 0.35,
+   "PATCH_over_CHEEK_H": 0.9845
+  }
+ },
+ "twoScalesApart_px": {
+  "PATCH": {
+   "centres": 5.1,
+   "halfOfSmallerSide": 31.0
+  },
+  "CHEEK": {
+   "centres": 3.0,
+   "halfOfSmallerSide": 31.0
+  }
+ },
+ "PLACED": true,
+ "whyNot": [],
+ "seconds": 2.0
+}

@@ -17601,3 +17601,71 @@ like part is LESS red (1.7399) than drawn (3.6954); whether
 THE patch's own place is in it stays UNKNOWN by rule. No new
 read of a copy was made for this line.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7490 (5): the rule's read on the kept copy of P3, written 11:30 PM MT Dec 12: item 301
+MY MISSES FIRST. (1) The rule's search for the nose tip ran
+200 rows under the crown, to row 297. The outline's frontmost
+point is col 1055 at row 298; by the even rows printed it
+stays within 1 col of that from row 294 to row 302. The mark
+the rule used, (1056, 295), lies on the search's last rows: 1
+col and 3 rows off. I found it by one outline print AFTER the
+read (no colour read; scratch, /dev/shm/s1/b7490_outline.py),
+which the rule did not name. The read is NOT made again.
+Reckoned with the true tip: scales 0.951 and 0.917 px per mm,
+3.7 percent apart, the boxes 3 rows lower. (2) The rule holds
+no guard for other things than bare skin in a box. The CHEEK's
+box holds 235 px that are not skin-like, and its red spreads
+31.7 (sd) against the PATCH's 8.1: moustache, mouth or eye
+lies in it, NOT TOLD which. The CHEEK's number is second-rank.
+(3) The CHEEK set of still A is long: y from -107 to -11 mm.
+Its box on P3 is 62 by 90 px, and 0.35 of the smaller box lies
+over the PATCH's (under the half the rule names). (4) The
+window on P3 comes from my look of item 294, by eye.
+GUARD: B7490 (c) says B7477 4 named three runs, low 330 s,
+bound 500. So it did; my forecast paper stood, as the lead
+says. Nothing else differs.
+THE READ (B7490 5): rule, forecast and tool at edfd8c7d3
+before it; one run, exit 0, 2.0 s; on my kept copy of P3
+alone; no start. Record: b7490_one_read.reads.json.
+THE MARKS. P3 (2400 by 1792; ground 202.5, 200.5, 203.5):
+crown row 97; nose tip col 1056, row 295; back col 1354. Head
+file (db9ba1f1; meshes head, hair, two eyeballs, teeth; no
+node with a turn or a scale): nose tip z 57.9, y -42.3 mm;
+crown y 176.8 (the hair's); back z -256.4 (the hair's).
+THE SCALES: depth 0.9482, height 0.9038 px per mm: 4.9 percent
+apart. The two scales' box centres lie 5.1 px apart for the
+PATCH and 3.0 for the CHEEK; half the smaller side is 31.0.
+PLACED, by the rule.
+THE PLACES in the head's frame (10th to 90th): PATCH z -99.8
+to -14.7, y -104.3 to -38.5 mm, mean nx 0.914. CHEEK z -43.7
+to 22.2, y -107.2 to -10.8 mm, mean nx 0.641: the side view
+sees both.
+THE READ, by the mean scale.
+PATCH's place: px 1123..1202 by 291..352, 4,960 px, all on the
+figure, all skin-like. Mean 211.9, 163.0, 137.9. Red over
+green 1.7922. Clipped px 0.
+CHEEK's place: px 1089..1150 by 266..355, 5,580 px, 0.992 on
+the figure, 5,345 skin-like. Mean 214.5, 162.8, 140.7. Red
+over green 1.8205 (skin-like px 1.8173). Clipped px 0.
+PATCH over CHEEK on the approved side picture: 0.9845 (by the
+depth scale 0.9869, by the height scale 0.9815). As drawn,
+still A: 1.9045.
+Beside it: drawn over approved at the PATCH's place 2.062
+times (3.6954 over 1.7922); at the CHEEK's 1.066 times (1.9404
+over 1.8205; the drawn CHEEK holds 466 clipped px). Item 294
+(b)'s by-eye box (1160..1205 by 296..345; 1.7399) lies inside
+the PATCH's box but for 3 cols.
+AGAINST THE FORECAST: all HELD. Scales 4.9 percent apart (said
+8; held under 15). PLACED (said yes, 0.6). PATCH 1.7922
+(1.74). CHEEK 1.8205 (1.80). PATCH over CHEEK 0.9845 (0.97).
+Clipped 0 and 0. Seconds 2.0 (low 2, high 10).
+ONE LINE: by this rule the approved side picture does NOT show
+the patch's place redder than the cheek's: 0.98 times, beside
+1.90 drawn. A READING, no proof: the picture is painted and
+evenly lit; the painter's head is taken for the head file's on
+two scales 4.9 percent apart; the nose mark is 3 rows off; the
+CHEEK's box holds more than bare skin.
+WHAT IT CANNOT GIVE: what F3 would show; hair, ear or
+moustache px told apart from skin inside a box; a mend.
+Nothing is asked to be mended. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

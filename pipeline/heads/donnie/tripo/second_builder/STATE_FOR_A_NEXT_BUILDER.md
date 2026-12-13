@@ -5530,3 +5530,7 @@ only check of it); the CHEEK set as the side view sees it (it
 was cut from the seat's view; its mean nx is printed); hair,
 ear or moustache px inside a box told apart from skin, other
 than by the skin-like count.
+
+## B7490 (5): the read's result against the forecast, 11:30 PM MT Dec 12 (B7490; item 301)
+
+Item 301 holds it. PLACED by the rule (two scales 4.9 percent apart). PATCH's place px 1123..1202 by 291..352: 1.7922, clipped 0. CHEEK's place px 1089..1150 by 266..355: 1.8205, clipped 0. PATCH over CHEEK 0.9845, beside 1.9045 drawn. All forecasts HELD. Misses: the nose mark lies on the search's last rows (1 col, 3 rows off; found by an outline print after the read, not named by the rule); the CHEEK's box holds more than bare skin (second-rank). Record b7490_one_read.reads.json. No start stands granted.
