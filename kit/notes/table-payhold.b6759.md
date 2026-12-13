@@ -5219,7 +5219,7 @@ as the lead's B7411 (5) carries them: STATED. I have not read his paper itself. 
    has to be at the hold, and here I take back half of 45.79 (6): my one line there (`inHold` given [0, 0, 0] for "top_up") would
    draw the stack at his hold but would leave `move.from` at the set point, and the 30 mm at the touch is read from `move.from`
    (his 3). Where my reading differs: the make is the world's (money.ts runs on the tick of the game's event `man_tops_up`,
-   index.ts l.121 to l.122). On that tick his action for it is not written (handsteps.ts l.431 to l.435 write it later, `stampMen`),
+   index.ts l.121 to l.122). On that tick his action for it is not written (handsteps.ts l.433 to l.437 write it later, `stampMen`),
    so neither the clip's variant nor a giver's answer is there, and the world may not read a drawn bone. A make "at the hand's hold"
    can only be a closed form the world holds: numbers by seat (and by number of the stack), given by him.
 2. AGREE by file: l.125 starts stack n after 1 + 4 n ticks (`delayTicks`), a world's way each. What he has NOT READ, read here:
@@ -5236,7 +5236,7 @@ as the lead's B7411 (5) carries them: STATED. I have not read his paper itself. 
 4. AGREE: handsteps.ts l.438 (the stamp's cut: the first tick he does another action) needs no change; onmove.ts l.80 to l.103
    (`withNamedTouch`) and l.157 (`notOutYet`: hidden while it stands) need none.
    C28: AGREE by file that a namer may give the touch, the let go, the hold and the cut (handsteps.ts l.150 to l.165, `NamedTouch`;
-   onmove.ts l.86 to l.101). Two things his way A meets there: onmove.ts l.86 takes a namer's fuller answer only where the seat's
+   onmove.ts l.86 to l.101). Two things his way A meets there: onmove.ts l.87 takes a namer's fuller answer only where the seat's
    giver HAS steps for the move (`on && !on.alone`), and men/reach.ts l.58 answers no "top_up" today, so the giver must answer too;
    and the ride is still "as it sits in that hold at the named tick" (l.72 to l.73), so the namer's hold does not bring the stack
    to the hand either: the make's place does.
@@ -5251,7 +5251,7 @@ as the lead's B7411 (5) carries them: STATED. I have not read his paper itself. 
 3. money.ts l.124: each stack at its own place by number (his words): the offsets are his; one point for 20 is today's.
 4. money.ts l.125: only if the world's rest is to come with the drawn rest (count 41 to 44, not 107): other delays for a top up.
    This is the one that moves the world's ticks.
-5. Only if 1 cannot hold for every variant: `stampMen` (handsteps.ts l.431 to l.435) would set the waiting stack's place and its way's
+5. Only if 1 cannot hold for every variant: `stampMen` (handsteps.ts l.433 to l.437) would set the waiting stack's place and its way's
    start when his action is written, from a closed form by seat, variant and number. More lines, and the world's way moves.
 6. No change: handsteps.ts l.284, l.95, l.438; onmove.ts l.80 to l.103, l.157, l.162, l.184.
 
@@ -5281,3 +5281,6 @@ In 45.79 (6) I named table.touchtick and table.touchlate as tests that could bre
 
 NOT HELD. My papers hold no ruling B4436 or B4459: `git grep` over kit/ on my paper branch finds one line, my own of 45.79 that
 names the two commits, and none on agent/blender-table 9b6eac12. The two commits (85da97f3, 26d2d379) are not in 9b6eac12.
+
+Mend of 45.82, my own slips in line numbers, read again by `grep -n`: the stamp's writes are handsteps.ts l.433 to l.437 (I wrote
+l.431 to l.435), and the namer's fuller answer is taken at onmove.ts l.87 (I wrote l.86). Mended above; nothing else changed.
