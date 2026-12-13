@@ -7132,3 +7132,13 @@ A SMALLER ONE:
 
 NOT DONE: any start; any line; his branch not fetched; C3; T1's line; the 14 test files; a test of record; a build; film.
 The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED. No bar MET.
+
+## 45.118 B7616 (7): the reads, named before they are made (3:55:20 AM MT, Dec 13)
+Zero starts; processes 0. Reads only, nothing typed under src, config or tests.
+- (i) the prints I hold of d8ea58d1: kit/notes/b7604/c.d8ea58d1.s3.Vince.home.txt (ZZR, ZZH, ZZD, ZZW lines on ticks 28,640 to 28,664)
+  and kit/notes/b7597/c.d8ea58d1.s3.Vince.txt (the same ticks); the probe kit/notes/b7604/zz_holdread.test.ts.txt (what each ZZR field is);
+  by file on d8ea58d1, read only: src/scenes/men/reach.ts l.689 to l.730, l.1050 to l.1125, l.1187 (first, late, the step);
+  src/scenes/table/handsteps.ts l.179 (namedTouchOf), l.476 (moveOf).
+- (ii) by file on c3d3f898 and d8ea58d1: src/scenes/table/money.ts l.130 to l.170 and l.216 to l.252; things.ts l.1163 to l.1195;
+  handsteps.ts l.355 to l.365; git log and git show of the commits that typed money.ts l.235 to l.241 on my scratch trees
+  (which commit, its message); my own paper kit/notes/table-payhold.b6759.md, the parts that speak of B7500 (5) and of the trial.
