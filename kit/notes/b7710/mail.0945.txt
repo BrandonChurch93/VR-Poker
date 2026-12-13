@@ -1,0 +1,25 @@
+DISK 1,876 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@ MT.
+ASKED (B7710 3, 4, 6): way H by file; what the one print must add; the trial I would ask first.
+FOUND: H as worded cannot stay; H as a rule can be written, in things.ts alone; it turns a row of record red by its words: tests/table.slideback.test.ts l.449.
+PAPER: agent/blender-table-trial-payhold0743 972ca0d9b8acd4ad579bb6dae43ea2a93f158545, kit/notes/b7706/PAGE.pot.md (65 lines). All below FORECAST by file on 07307998.
+GUARD: nothing in B7710 differs from my paper.
+
+H AS WORDED, why not, two lines: (1) a lying thing's height is read, not kept: things.ts l.1,191 lays at pileUnder, and l.669 counts only a thing that holds the lander's MIDDLE. (2) a stack laid higher is woken at the next change near it (l.2,691) and settlePiles (l.676-682) lays it down.
+H AS A RULE: for a pot stack over pot stacks, "under it" means outlines cross. No heap ahead; money.ts no line; place and turn stay.
+(i) things.ts: l.669 (gapBetween of the two outlines <= 0 in place of footprintHolds; landing.ts l.215, l.318); the twin in pileAhead l.580-627; FAR l.391 is 130 mm an axis while outlines cross to 148.07 mm, a bound or one more line.
+(ii) Ends, from landings: the 37 kind, 0; outlines that only cross at one height, 0. His 5 "steps", pairs made when stacks come down after a take, 1987's 64: UNKNOWN.
+(iii) RED by its words: slideback l.449, tops toEqual([6, 12, 12, 18]) for a pot of four laid by layAt, two of them in one another by 61.5 mm (its own note l.104-105). Not red by words: potfree l.91 (place only), l.175; dynamics l.525; rankingput l.394-399. No other row holding a pot stack's height found by one grep in 8 files (a height read on another line is not caught). Rows holding a rise per tick: not searched, UNKNOWN.
+(iv) Most over air: today the lander's middle is at most 74.04 mm from its holder's middle, inside its outline. Under H to 148.07 mm (130 on an axis as FAR stands), all but a corner over air. On how many of the 200: UNKNOWN.
+(v) Tie rule: no landing makes a same-height pair; a pair lying so before rises 6 mm once at its next wake. A drop only when a stack under is taken, as today. Ride-over: not changed.
+(vi) Look: box 134 x 6 x 63 mm, middles at most 93.5 mm out; any two nearer than 63 mm cross at every turn, so the pot grows toward one column: between 12 and 34 heights (72 to 204 mm), number UNKNOWN without a trial. Stacks lie on corners. cards.ts l.224, climb per tick: UNKNOWN against the 60 mm.
+
+ITEM 4, the print adds: at each landing, over lying pot stacks, each pair at the same height (===) with gapBetween(footprintOf(a), footprintOf(b)) <= 0, in three kinds: each holds the other's middle; one holds; neither ("only cross"). New pairs by kind at that landing and whether the lander is one; the night's distinct pairs; the most at one tick. slideback l.87-106 reckons such pairs at a row's end: a second road.
+
+ITEM 6, NOT GRANTED, I would ask H first: scratch on 07307998, things.ts alone; ONE start, ONE process (one vitest, one worker); 4 files: table.slideback, table.potfree, table.cards, table.dynamics; bound 300 s. Kept: potfree 0.4 s, cards 20.2/20.4 s, dynamics 37.0/37.9 s; slideback none. Forecast: l.449 red, rest not. With l.449 red H stands where M2 stands.
+
+SLIPS: two, said on paper 45.176 (a file named wrongly before a read; a first grep count withdrawn).
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Eleven scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat d3075b6ae59e45916c739560a88043a3e38626ee 9:40:15 AM, the loop's; next by 9:55:15. 5. No test of record changed, no build, no start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 972ca0d9, kit/notes/NOTMET.table.md; nothing taken off; one line added (45.176, slideback l.449).
+Next: I stand on your word.
