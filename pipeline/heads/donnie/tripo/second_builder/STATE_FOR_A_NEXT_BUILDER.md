@@ -7850,3 +7850,41 @@ run: 6 s, exit 0, no retry. As the page stands the mouth-tone test
 passes 4 of 4 (rough upper 0.970); under X1 rough upper is 0.945.
 The grade's line (l.158) alone moves it. Papers 75dfe9b9a and
 4662137e0.
+
+## End of turn, 10:20 AM MT Dec 13 (B7724 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2062 MB; memory available 5004 MB; /dev/shm
+used 2182 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7724_3_THE_MOUTH_TONE_TEST_AS_THE_PAGE_STANDS_FORECAST.md
+at 75dfe9b9a (before the start, with b7724_sum.py and
+b7724_start.sh); B7724_5_THE_MOUTH_TONE_TEST_AS_THE_PAGE_STANDS_AND_
+X1.md at 4662137e0. Item 338 at fbf3870a6 (its STATE heading mended
+at fac700a3f). Mail's words at dd7473f7e (149 by wc -w), sent high
+priority, delivered, no attachment.
+The ONE start of B7724 4 is SPENT: the mouth-tone test alone, the
+unit project, no preload, 6 s, exit 0, no retry. NO start stands
+granted. NO read of the copy stands granted; the copy was NOT
+opened. Kept: /dev/shm/s1/b7724/ (vitest.log, watch.log). As the
+page stands the test passes 4 of 4 (rough upper 0.970, rough lower
+1.019, film upper 0.999, film lower 1.051); under X1 (item 337)
+rough upper is 0.945 and FAILS. The grade's line l.158 alone moves
+it; the reach l.890 does not enter the test.
+Nothing chosen; nothing typed; no file changed under src, config,
+tests or the heads of record. X1 is the LEAD's base, on paper.
+Misses in the papers and not in the mail: the forecast's bands were
+a judgment; patch over cheek under a lesser grade has a kept pair
+on film at rest only, the other three cells a judgment (within
+0.003); that no browser started rests on the log and pgrep after,
+not on a pgrep during the 6 s; the sum's "norm" part was run before
+it was pushed; 07307998 is not an ancestor of 0743e0b4e; the other
+browser rows that name donnie are still NOT READ; the forecast of
+each line alone (0.945, 0.970) is not run.
+Misses in no paper until this line: the mail was drafted three
+times for its count (158, 151, 149 words); only the third was
+committed. The ruling asked 5 (iv) in the mail's first lines, so
+the misses stand SECOND in this mail, against my own rule of misses
+first. The mail gives green alone (2.546) and not the other two
+ways the paper gives (green and blue; 0.607 of the way back). The
+history of l.158 and l.890 was read by git log -L, which printed
+one commit each; I did not check a second way. The mail says
+10:20 AM, the minute its words were made.

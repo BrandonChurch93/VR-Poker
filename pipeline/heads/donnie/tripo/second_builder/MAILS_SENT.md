@@ -2312,3 +2312,6 @@ F19's band crossed 0.96. The grade (l.158) alone moves it. By sum 0.96
 holds at green 2.546 for 2.678, no room; patch over cheek film rest within
 0.001, else UNKNOWN. Papers 75dfe9b9a, 4662137e0; item fbf3870a6. Root 2062
 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 10:20 AM MT Dec 13, high priority, delivered; the words above,
+149 by wc -w; no attachment.
