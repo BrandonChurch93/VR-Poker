@@ -4581,3 +4581,7 @@ Item 276: ONE start granted (film still at rest, the eye at the seat's place 0,1
 ## B7255: the start made; the reads, 5:04 PM MT Dec 12 (B7255; item 277)
 
 Item 277. The ONE start is SPENT: film still 76ae4be2 at tick 190 of night.later seed 3 (as named), 122.2 s, least memory 1,683 MB. Misses: at rest he looks across the table, so the seat sees him from his right side and the width against the front view is not fair (H1 not judged); H2 fell (deep red 2,144 px, the copy 2 and 60); root 6 MB lower at its least. Dark line under the jaw 51 px wide. (2): the 3,142 px are the cheek's skin (2,751; one patch 2,571), rim of hair 307, inside of the mouth 69, ear 15, lips 0, cloth 0. Sheet under /dev/shm/s1/b7255, NOT committed. The approved copy: deliver/b7255/F3.copy.png (ignored by git).
+
+## End of turn, 5:05 PM MT Dec 12 (B7255 answered; one mail sent; the ONE start is SPENT)
+
+pgrep count 0; root free 2210 MB; memory available 4348 MB; /dev/shm used 2829 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. No further start is granted. The approved copy stands at deliver/b7255/F3.copy.png (ignored by git); sheets under /dev/shm/s1/b7243 and /dev/shm/s1/b7255 hold approved px: never commit them. I stop until the lead's ruling.

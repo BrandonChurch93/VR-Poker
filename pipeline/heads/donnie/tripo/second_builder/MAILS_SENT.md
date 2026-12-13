@@ -1524,3 +1524,4 @@ MISSES FIRST. At rest he does not face the seat: he looks across the table, seen
 (2) The 3,142: skin 2,751 (one cheek patch 2,571), rim of hair 307, inside of mouth 69, ear 15, lips 0, cloth 0.
 Guard: your 76 px is the laugh's; spoken 70. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
+SENT 5:05 PM MT Dec 12, high priority, delivered; one sheet attached from /dev/shm/s1/b7255 (not committed).
