@@ -6247,7 +6247,7 @@ money.ts alone, below l.222, so money.ts l.146 to l.172 are 796aa9b7's too). Eac
   "it rides at the hold" (`steps.holdAt(tick)` and how it sat in it); l.302 to l.308, after the let go it "goes" from the
   hold to its landing place and is "landed". The touch and the let go are the giver's: reach.ts l.1066, l.1067
   (`move.actionSince + (touchStep + late) * k`): 38912 and 38936 on the print. The hold first moves on count 48.
-- WORLD: money.ts l.167, `pathT0 = Math.max(tick, man.actionSince + letGo) + delay`, where `letGo` is l.162, the number
+- WORLD: money.ts l.167, `pathT0 = Math.max(tick, man.actionSince + letGo) + delay`, where `letGo` is l.161, the number
   the probe wrote ("call.0" 56): 38948 and 3 a stack. Until then cards.ts l.199 (`pathAt`, before pathT0) gives the from place.
 - So there are two let goes for one payment: the giver's (count 68) draws it, my number (count 80) sends the world's.
   MEASURED on the print: in the ride (44 to 68) drawn is off the world by at most 45.6, 42.7, 42.7, 40.4 mm (count 67);
@@ -6267,7 +6267,7 @@ money.ts alone, below l.222, so money.ts l.146 to l.172 are 796aa9b7's too). Eac
 - reach.ts l.724: a stack's stamp is his action's when `d.mvSince === s.actionSince`. The print: on the line of 38892 the
   four read "since 38868"; on the line of 38893 "since 38892" (handsteps.ts l.453, `restampFor`, called at money.ts l.166).
 - reach.ts l.761, l.762: with no stack on his move (38892) the push is drawn as one "come into from his top up" (`afterTopUp`,
-  l.870 on); with one (38893 on) by `onMove` and `lateOn`. The change of branch is between the two ticks.
+  l.871 on); with one (38893 on) by `onMove` and `lateOn`. The change of branch is between the two ticks.
 - The print: on 38892 to 38895 the clip's step is 0 on both prints; hand_R is 698.6 691.1 -209.7 on k on all four, and on
   the new print 698.6 691.1 -209.7 on 38892 and 653.3 676.6 -181.6 from 38893. So the bone moves with no step of the clip.
 - The line that writes the bone's place from the way: NOT READ (reach.ts has 1,198 lines; read to l.762 and l.1056 to l.1068).
@@ -6307,3 +6307,5 @@ on 0743e0b4: none kept with the drawn place).
 
 B7540 6 gives Donnie's four as leaving on counts 0, 5, 8, 11 (the men's, his night and counts). My paper has 2, 5, 8, 11 from
 38868 on c1b279ea (45.92). The lead says they are not lined up; my paper stands for my print.
+
+Mended in the commit after 3e12b864: two line numbers of 45.98 (money.ts l.161 for l.162; reach.ts l.871 for l.870).
