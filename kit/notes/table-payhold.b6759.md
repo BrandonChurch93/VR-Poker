@@ -8079,3 +8079,7 @@ READ (as named in 45.201; no line touched): src/game/game.ts, src/scenes/table/i
 SO BY FILE: the top up's event comes before the payment's on that count, and 45.195's account (the payment finds all 20 made and takes the highest waiting) stands on this order.
 NOT READ: where world.game.happenings is filled from the game's list (not in src/core or src/game by a grep of the name; src/capture has it; not opened). That it keeps the order: UNKNOWN by file; STATED by index.ts l.281 to l.282 ("the order shown is the game's").
 Nothing named, offered or laid. No bar MET.
+
+## 45.203 (10:58:04 AM MT, Dec 13) B7741 4 by sum: kit/notes/b7741/PAGE.4.md (sum3.py.txt, sum3.out.txt)
+Lowest of the free, seed 1987, one fill: 34 stacks 90 mm (bound 125), 66 (145), 72 (165); 37 stacks 96, 72, 78 mm; today's rule 66 mm in each; the form 132, 150, 198 and 144, 168, 216. The deck's middle seen in 5 of 6 (hidden for 37 at 125). Check by cut area: 0 crossing pairs, 0 landers unheld, 12 rows. Lines: money.ts alone, 8 in, 5 out by my count; not typed. The run of 45.201 still goes as this is pushed.
+Nothing named, offered or laid. No bar MET.
