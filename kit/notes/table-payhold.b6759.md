@@ -5284,3 +5284,118 @@ names the two commits, and none on agent/blender-table 9b6eac12. The two commits
 
 Mend of 45.82, my own slips in line numbers, read again by `grep -n`: the stamp's writes are handsteps.ts l.433 to l.437 (I wrote
 l.431 to l.435), and the namer's fuller answer is taken at onmove.ts l.87 (I wrote l.86). Mended above; nothing else changed.
+
+## 45.83 B7424 (5), by file: his proposal (f), one plan, the smallest trial, his (d) (zero starts, no line changed, nothing sent to a builder)
+
+Read on 0743e0b4. The men's points are as the lead's B7424 (3) carries them: STATED. I have not read his papers. Nothing here is run.
+
+### (a) His (f), part by part
+
+**f1. A payment taken from stacks that still wait with the man leaves on the push's let go step (money.ts l.154, l.155).**
+- AGREE by file with his (a) and (b). `loose()` (money.ts l.150) is `moneyOf` (l.29: the owner and the spot "pile"); it does not read
+  `where`, so stacks that wait with the man are in it. l.154 takes the highest first, and the waiting ones stand at `holdPointOf`'s
+  height, the felt + 0.2 m (cards.ts l.548, layout.ts l.399). l.155 calls `toPot` (l.252 to l.259): the stack is the pot's at once
+  (l.255 to l.257), and `startPath` starts its way from where it is (cards.ts l.121) at tick + 3 n (l.135), and writes the stamp
+  anew as the push's (cards.ts l.111; handsteps.ts l.347 to l.360, `mvFromHand` at l.360 since it is still "man").
+- Where the table's lines say otherwise: l.155's delay is a number fixed at the call. The call is in `show` (index.ts l.88, called at
+  l.348) on the tick of the game's event; `stampMen` runs after it (l.357), and his action for the move is written 0 to `waitTicks`
+  later (handsteps.ts l.397 to l.399). So as l.154 and l.155 stand they CANNOT hold a stack until a tick given from outside.
+- They can with a wait kept in the world, and the table has one already: the first deal. `things.waitingDeal` (index.ts l.126, l.135)
+  and `dealWaiting` (l.221 to l.235) read `world.men[dealer].action` and `.actionSince` each tick and deal when his hands begin
+  (l.229), or after `DEAL_WAITS_AT_MOST_STEPS` (l.196, l.231), or at once where the seat has no puppet (l.227, l.231). The world
+  reads the man's state there, never a drawn bone.
+- Where the table would read the tick: in the world's step, beside index.ts l.349 and before l.357, from `world.men[seat]` (action,
+  variant, actionSince) and numbers by seat, action and variant given by him (ticks from his action's start to his let go). His
+  namer is not that place today: "nothing in the world reads it" (handsteps.ts l.143); it answers the reader at a drawing
+  (onmove.ts l.80) and "Nothing is kept of an answer" (l.140). OPEN, his to say: whether his late steps can be reckoned from
+  `world.men` alone. If yes, numbers are enough. If only his namer knows them, the world would have to call a function a scene
+  registered: new on the table's side, and the same night twice is the same (table.twonights) only if it reads the world and the tick
+  alone.
+- What the table does when no tick is named: today's l.155, at once where the seat has no puppet or no numbers (as l.227), and after
+  a bound of ticks where his action does not begin (as l.231). The bound is a number to be ruled.
+- What must be true on the table's side:
+  1. The wait is kept on the thing (`t.data`, plain data). `ThingsSlice` is src/core/world.ts (l.183), not a file of the table's.
+  2. The stack's place at the PUSH's touch. The reader rides it "as it sat at the touch" from the stamp's place (handsteps.ts l.284;
+     l.354 to l.356: where it lies when the payment's way is started). A waiting stack lies at the make's point, which by 45.82 (b 1)
+     is his hold at the TOP UP's touch. The push's hold at the push's touch must be within 30 mm of it (l.95), or the payment's stack
+     must be given its own place when it is chosen (`from`, cards.ts l.121, is there; the stamp reads the thing's place and not
+     `from`: one more line). His to say: how far apart the two holds are, by seat.
+  3. l.154 chooses by height. With the make at his pad and no longer 0.2 m over the felt, the waiting stacks may not be the highest,
+     and the payment would be taken from his piles. His y, and a ruling: the payment from the waiting ones first, or highest first.
+  4. `toPot` makes the stack the pot's at the choice (l.255). Held, it must still be the pot's on the game's tick (`potOf`, l.30), so
+     only the way waits. Then `potTo` (l.285) can choose a held stack (see (d)): `startPath` must drop the hold as it drops the
+     other ways (cards.ts l.115 to l.117).
+  5. While held it is "man": not to be taken (queries.ts l.223), nothing lands on it (landing.ts l.519), not drawn standing
+     (onmove.ts l.157). No change.
+
+**f2. The other stacks' clock starts on a tick the men name (money.ts l.125).**
+- By file l.125 fixes each start at the make: tick + 1 + 4 n. Stack 0 leaves on the next tick, before his action can be written. So
+  for a named start the make must hold them first (as f1) and write the start when it is named. Writing a way's start later has a
+  precedent (queries.ts l.926 to l.927). No tick named: today's 1 + 4 n from the make's tick, by the same bound.
+- What must be true: keyed by seat, so Sal's is not moved; and at Vince and Donnie the world's rest no longer comes at count 107,
+  so every row of record that reads a night with a top up of theirs can move (RECKONED; rows NOT READ).
+
+**f3. His namer names ticks of the clock and cannot name a drawn step.** AGREE: the table can take ticks only. DIFFER as under f1:
+the world must keep what it reads (on the thing), so a tick once read stays read whatever is named later.
+
+**f4. Where a must takes the push's place the men name nothing and today's clock stands.** AGREE: it is the fall back above. The
+stack then goes alone from the make's point, with no hand at it, as it does today from the table's point.
+
+**f5. The sound.** src/sound NOT READ by me; not the table's.
+
+### (b) One plan for the place and the clock (a list, not written)
+
+| step | whose | what | needs |
+|---|---|---|---|
+| 1 | men | numbers: for Vince and Donnie, the place of top-up stack n (x, y, z in the room) at his top-up clip's touch, true within 30 mm in every variant; the push's hold at the push's touch | from the table: read at money.ts l.118 and l.124 |
+| 2 | men | numbers: by seat, action and variant, the ticks from the action's start to the let go of top-up stack n, and to the push's let go; whether late steps are in `world.men` | from the table: read in the waiting step (7) from `world.men[seat].action`, `.variant`, `.actionSince` |
+| 3 | table | money.ts l.118: the place of 1 for a "top_up" at Vince and Donnie; Sal, `breakRoll` (l.139 to l.141) and a short push (l.152) as today | 1 |
+| 4 | table | money.ts l.124: each stack at its own place by number | 1 |
+| 5 | table | money.ts l.125: at Vince and Donnie the stacks are made held; the start is written when the top up is seen begun | 2, the bound |
+| 6 | table | money.ts l.154: which stacks pay (a ruling); l.155: a payment's stack that waits with the man is held to the push's let go + 3 n | 2, the bound, the ruling |
+| 7 | table | index.ts beside l.349: the waiting step (as `dealWaiting`); cards.ts `startPath`: a new way drops the hold | none |
+| 8 | men | his giver answers "top_up" (men/reach.ts l.58) and his namer names the same ticks as his numbers of 2, so the drawn and the world agree | the table's lines of 5 and 6 |
+| 9 | none | no change: handsteps.ts l.284, l.95, l.438; onmove.ts l.80 to l.103, l.157 | |
+
+Order: 1 and 2 first (numbers), then 3, 4 (the place, the world's ticks unmoved), then 7, 5, 6 (the clock, the world's ticks move), 8.
+
+### (c) The smallest scratch trial of that plan (this asks for none)
+
+- Files: src/scenes/table/money.ts (about 25 lines: a table of numbers by seat, l.118, l.124, l.125, l.154 to l.155);
+  src/scenes/table/index.ts (about 20 lines: the waiting step); src/scenes/table/cards.ts (about 3 lines: drop the hold); one new
+  row file, scratch, tests/table.topuphold.test.ts (about 90 lines). About 50 lines of src. `new WeakMap` in src/scenes/table stays
+  4; no import from src/shop; no line of src/hands, src/shop, the men's or Sal's files; no test of record changed.
+- The one row: a made world, Vince's `man_tops_up` of 3 stacks and his ante on one tick (as the game asks: actions.ts l.77 to
+  l.82), a made state of the man whose "top up" begins 2 ticks later and his push after it, made-up numbers in his numbers' place.
+  It reads: each stack made at its own place by number and none at `holdPointOf("Vince")`; no way started before the named tick; the
+  payment's stack "man" until the named let go and started then; with no puppet at the seat every start as today's to the tick;
+  Sal's top up as today's to the tick.
+- Forecast of its one start: TWO processes in turn (the type check, then the one row file). Type check 5 s (4.860 s MEASURED at
+  B7382), the row 2 s (the floor's row file took 1.309 s); whole 8 s, low 6, high 14; bound 17.5 s.
+- What it does not show: his hand (the numbers are made up), a night, any test of record that may move (45.82 (c)).
+
+### (d) His (d): take stacks back inside the 24 counts; what the table's lines do today
+
+- The game says `stacks_returned` from `playerIsAllIn` (game.ts l.684 to l.703, l.702). The table: index.ts l.115 to l.116,
+  `potTo(things, seat, stacks, tick, clock, take_back)`.
+- `potTo` (money.ts l.277 to l.316) chooses from `potOf` (the spot "pot", l.30): rolls first, then by id (l.285). It does not read
+  `where` or whether a piece is on a way. The push's stacks are the pot's since l.255, so one that still waits with the man or is
+  in the air can be chosen. Its way is started anew from where it is (cards.ts l.121) to his pile (l.297 to l.300), the highest
+  first, 3 ticks apart (l.311 to l.312); its stamp is written anew as "take_back" (cards.ts l.111), with `mvFromHand` if it still
+  waited (handsteps.ts l.360). So in the world a stack can go from the make's point to his pile and never lie in the pot.
+- The top up's other stacks are his pile's, not the pot's: `potTo` does not touch them. Their ways go on by l.125's clock to the
+  count they had. Nothing in the world cuts a way when his action is cut.
+- The stamps: `stampMen` (handsteps.ts l.438) writes the cut on every stamped stack of his whose action is no longer the one he
+  does: the top up's stacks and the push's. Drawn (handsteps.ts l.300 to l.305): cut before the let go, the stack leaves at the
+  cut, from his hold if he had touched it, else from where it lay, alone, in 12 ticks or more (l.103); hidden while it stands
+  (onmove.ts l.184).
+- "Drops the push that waited": his queue's. In the world the push's stacks were sent on the payment's tick (l.155) and reach the
+  pot with or without his hand. With f1's hold, a held payment whose push is dropped waits on a tick that is never named: the
+  bound is what sends it, so the bound cannot be left out.
+- The 24 counts and any row of it: NOT READ, nothing run.
+
+### To 45.82 (d), one line more
+
+By file: money.ts l.63 on 0743e0b4 names "the lead's B4436 (1) and B4459 (1), Dec 8, 2026" as the half turn of the player's
+stacks (l.75), and tests/table.stackband.test.ts names them too. Neither is in agent/blender-table 9b6eac12 (`git grep`, 0 lines).
+They are rulings on the half turn, not on l.118. No paper of mine holds them as rulings to me: NOT HELD stands.
