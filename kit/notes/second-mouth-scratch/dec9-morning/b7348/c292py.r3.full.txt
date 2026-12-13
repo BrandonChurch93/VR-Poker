@@ -1,0 +1,6 @@
+c292.py, pattern jawOpenDeltaRowsTouched|rowsMoved|"closed"
+FILE /tmp/l99/b7348make/m1.film.json: sha256 116ba909, 1348 lines, 2 lines hold the pattern.
+   m1.film.json:47: "closed": true,
+   m1.film.json:199: "jawOpenDeltaRowsTouched": 200,
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

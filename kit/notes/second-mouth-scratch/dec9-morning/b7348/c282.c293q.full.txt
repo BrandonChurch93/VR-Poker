@@ -1,0 +1,35 @@
+c282, the one start of B7286 (5), the scratch check laid, the hold's film rows alone, label c293q, film d7dfe83a. BEFORE at 7:10:41 PM: memory 7164 MB free; /tmp 3521 MB free; root 3521 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the scratch check baac098d2c43, film d7dfe83a, no lay standing, run tree 4afd7ee6 with 0 status lines, line 24, 4 lines differ from my chain, the wall 300, npm's 44 logs as named, the two start gates: ALL STAND
+THE LAY at 7:10:42 PM: /tmp/lay holds 1 file, sha256 baac098d2c43
+THE CHAIN STARTS at 7:10:42 PM: bash /tmp/l99/c282_chain.sh c293q /tmp/l99/b7348make/m1.film.glb lay
+THE CHAIN ENDED at 7:14:23 PM: rc 0, 221 s
+THE LAY AFTER: /tmp/lay does not stand; moved to c293qlay/laid.after: 1 file, sha256 baac098d2c43
+NPM'S LOGS: 44 names before, 46 after. NAMES GONE: 0 
+   new 2: 02_10_46 vitest run --project browser tests, logs-max 1000; 02_10_49 vite --port 35423 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0; my test in its tests: not there; pipeline/mouth there: no
+PROCESSES LEFT of the draw's kind: 0
+THE CHAIN'S OWN PRINT (c293q.prog):
+   before the film page draw, film d7dfe83a, lay baac098d2c43 7:10:42 PM memory 7161 disk 3521
+   page film: CAP ended after 221 s; wtJ 4afd7ee6e stray 0 7:14:23 PM   7:14:23 PM memory 7158 disk 3521
+   the watcher: lowest free disk 3376 MB at 7:12:19 PM, lowest free memory 4451 MB at 7:11:11 PM, highest use of /dev/shm 1 MB used at 7:10:42 PM, 206 reads, wall 221 s 7:14:23 PM memory 7157 d
+THE WATCHER: lowest free disk 3376 MB at 7:12:19 PM; lowest free memory 4451 MB at 7:11:11 PM; highest use of /dev/shm 1 MB used at 7:10:42 PM; reads 206; ended by: 
+THE DRAW'S LOG: 69 lines, 20873 bytes; last written 7:14:17 PM (the file's own time); line 1: tree bcbbbe7cec31e2bd19432646fd0917d77837c39b donnie film 1b847a62d9b9 rough 695d329a6621 sal film a461f884fc73 rough b5
+   rows with a mark: 2; skipped rows: 29; lines with 'the trial head /tmp/l99/b7348make/m1.film.glb': 3; vitest's own end: ⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯| Test Files 1 failed (1)| Tests 1 failed | 1 passed | 29 skipped (31)| Duration 209.01s (transform 146ms, setup 0ms, import 657ms, tests 208|
+   marks and ms by row, this draw: ×208144 ✓5 
+   the rows by name:
+      film, the hold: the px under Lum 40 of the mouth's piece in the box at each  ... 208144 ms
+      film, the hold: the line above the tops of his upper teeth holds no px of th ... 5 ms
+   THE HOLD'S LINES, the film's path written HEAD:
+      [mouthhold] film, HEAD, the hold, the corner at the picture's right: loop point 2342 at px 912.1, 540.5, box x 906 to 915, y 540 to 545; px by the parts' picture: hollow 38, skin 
+      22; under Lum 40: hollow 38, skin 2; dark px of the mouth's piece 38 (mean Lum 10.7); the box's least Lum 5.7
+      [mouthhold] film, HEAD, the hold, the corner at the picture's left: loop point 1705 at px 762.4, 550.5, box x 759 to 768, y 549 to 554; px by the parts' picture: hollow 29, skin 
+      31; under Lum 40: hollow 28; dark px of the mouth's piece 28 (mean Lum 25.6); the box's least Lum 16.1
+      [mouthhold] film, HEAD, the hold, the line above the tooth tops: box x 742 to 932, y 516 to 616; 153 columns with a tooth's top, 84 with a line, 116 px; by the parts' picture: 
+      skin 116; of the mouth's piece 0
+   the reason lines of the log (AssertionError or Error):
+      AssertionError: dark px of the mouth's piece in the boxes at the picture's right and left corners (hollow 38; hollow 28): expected [ 38, 28 ] to deeply equal [ 37, 28 ]
+   THE HOLD'S COUNTS: dark px of the mouth's piece at the picture's right 38, at its left 28; px of the line above the tooth tops 116
+AFTER at 7:14:23 PM: memory 7153 MB free; /tmp 3521 MB free; root 3521 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
