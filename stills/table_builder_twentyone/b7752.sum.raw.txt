@@ -1,0 +1,34 @@
+pot stacks in the take 34; rolls of the pot 0; pot stacks whose middle is their to-place within 0.001 mm: 34; whose turn is their toYaw within 0.001 rad: 34
+at a heap place of seed 1987, bound 93.50: 34 of 34; with an mvFirst written 8; two with one seeking count and one pathT0 (their order not known to me): 0
+PART A (B7752 3 (i)): the pot laid as the night sends it, each stack on its way read at the level it comes to lie at
+RULE FIRST, bound 93.50: levels 27; top 162.00 mm over the felt; pairs crossing 3; on the felt itself 1; with no place 0; highest k 67; places that are the take's 34 of 34; levels that are the take's 34 of 34
+   the pairs: stack.Donnie.10 and stack.Donnie.13; stack.Sal.12 and stack.You.14; stack.Donnie.6 and stack.Donnie.9
+RULE FIRST, bound 113.50: levels 26; top 156.00 mm over the felt; pairs crossing 2; on the felt itself 1; with no place 0; highest k 70
+   the pairs: stack.Donnie.10 and stack.Donnie.13; stack.Sal.12 and stack.You.14
+RULE FIRST, bound 133.50: levels 23; top 138.00 mm over the felt; pairs crossing 4; on the felt itself 1; with no place 0; highest k 104
+   the pairs: stack.Donnie.10 and stack.Donnie.13; stack.Sal.12 and stack.You.14; stack.You.7 and stack.You.6; stack.Vince.4 and stack.Vince.6
+RULE FIRST-TRUE, bound 93.50: levels 22; top 132.00 mm over the felt; pairs crossing 0; on the felt itself 1; with no place 0; highest k 75
+RULE FIRST-TRUE, bound 113.50: levels 25; top 150.00 mm over the felt; pairs crossing 0; on the felt itself 2; with no place 0; highest k 68
+RULE FIRST-TRUE, bound 133.50: levels 33; top 198.00 mm over the felt; pairs crossing 0; on the felt itself 2; with no place 0; highest k 96
+RULE LOW-NIGHT, bound 93.50: levels 14; top 84.00 mm over the felt; pairs crossing 3; on the felt itself 3; with no place 0; highest k 106
+   the pairs: stack.Sal.10 and stack.You.14; stack.Donnie.6 and stack.Donnie.9; stack.You.7 and stack.You.9
+RULE LOW-NIGHT, bound 113.50: levels 12; top 72.00 mm over the felt; pairs crossing 3; on the felt itself 4; with no place 0; highest k 97
+   the pairs: stack.Donnie.10 and stack.Donnie.13; stack.Donnie.8 and stack.Donnie.11; stack.You.4 and stack.You.6
+RULE LOW-NIGHT, bound 133.50: levels 13; top 78.00 mm over the felt; pairs crossing 2; on the felt itself 4; with no place 0; highest k 128
+   the pairs: stack.Donnie.10 and stack.Donnie.13; stack.You.8 and stack.You.11
+RULE LOW-TRUE, bound 93.50: levels 15; top 90.00 mm over the felt; pairs crossing 0; on the felt itself 3; with no place 0; highest k 124
+RULE LOW-TRUE, bound 113.50: levels 11; top 66.00 mm over the felt; pairs crossing 0; on the felt itself 4; with no place 0; highest k 104
+RULE LOW-TRUE, bound 133.50: levels 12; top 72.00 mm over the felt; pairs crossing 0; on the felt itself 4; with no place 0; highest k 97
+PART B (B7752 3 (iv)): the work of a seeking, by count, rule FIRST as typed, bound 93.50 (the places are the take's)
+  H = heap stacks at the seeking (l.229 to 236); P = places for which free() is asked (l.255, 258; held places are passed over by l.254 first);
+  P x H = the footprintHolds asked by l.238 (levelAt, the whole heap each place); gaps = the gapBetween asked by l.239 (only of stacks at the place's level or higher, stopping at the first that crosses); build = the footprintHolds of l.235 for stacks on their way
+  P: sum over the 34 seekings 314; most at one seeking 25; least 1; mean 9.2
+  H: sum over the 34 seekings 561; most at one seeking 33; least 0; mean 16.5
+  P x H: sum over the 34 seekings 6239; most at one seeking 775; least 0; mean 183.5
+  gaps: sum over the 34 seekings 814; most at one seeking 106; least 0; mean 23.9
+  build: sum over the 34 seekings 320; most at one seeking 64; least 0; mean 9.4
+  held passed over: sum over the 34 seekings 150; most at one seeking 12; least 0; mean 4.4
+  by seeking count (18 counts): the most on ONE count: count 13795: seekings 4, P 84, P x H 1986, gaps 196, build 7
+  each seeking, in the order sought: n, k taken, P, H, P x H, gaps: 0,0,1,0,0,0; 1,1,1,1,1,0; 2,2,1,2,2,0; 3,4,2,3,6,1; 4,6,2,4,8,1; 5,9,4,5,20,3; 6,14,7,6,42,7; 7,27,19,7,133,21; 8,30,20,8,160,22; 9,22,12,9,108,24; 10,17,7,10,70,13; 11,25,12,11,132,27; 12,12,1,12,12,0; 13,20,6,13,78,16; 14,15,1,14,14,0; 15,18,2,15,30,2; 16,31,9,16,144,20; 17,21,2,17,34,4; 18,26,4,18,72,7; 19,34,8,19,152,18; 20,39,11,20,220,24; 21,41,12,21,252,33; 22,47,17,22,374,35; 23,52,21,23,483,42; 24,54,21,24,504,55; 25,60,25,25,625,64; 26,49,16,26,416,59; 27,28,1,27,27,0; 28,33,3,28,84,15; 29,36,4,29,116,27; 30,62,21,30,630,94; 31,67,25,31,775,106; 32,51,13,32,416,61; 33,38,3,33,99,13
+  THE ROW OF 15 (potfree l.163 to 187), BY FILE ONLY, no take of it held: 15 seekings on ONE count (l.51); piece j of 0..14 has H = j, or j + 1 where the player's stack is the pot's (l.170), plus what the pot held before (UNKNOWN to me)
+  a piece with no free place asks free() of all 97 (less those held): P x H at most 97 x j: piece 5: 485, piece 8: 776, piece 9: 873; the upper bound for the 15 on the one count: 97 x (0 + 1 + .. + 14) = 10185, or 97 x (1 + .. + 15) = 11640 where his stack is the pot's

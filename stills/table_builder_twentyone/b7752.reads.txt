@@ -55,3 +55,20 @@ ROUND 2, named at 11:29:50 AM MT, before any of it is made
   F4. P x H: the sum over the 34 seekings between 4,000 and 12,000;
       the most at one seeking between 500 and 1,221; the most on
       one count under 4,000.
+
+ROUND 2 as made, written at 11:30:29 AM MT, before anything further
+ A FALLEN FORECAST, FIRST: F2 FELL. LOW-TRUE gives 15 levels 90.00
+  mm, 11 levels 66.00 mm, 12 levels 72.00 mm. I forecast 16, 12,
+  13. Why (2a, my own paper l.158 to 173): in that table "seed 2"
+  and "seed 1987" are two NIGHTS (two kept rows of landers), not two
+  seeds of the places; the places are seed 1987's in both. My take
+  is the seed 2 night, whose rows are 15, 11, 12. I misread my own
+  table when I wrote F2. The numbers are the seed 2 rows to the
+  number; my paper of 11:22 AM set the right rows side by side.
+ F1 STOOD: 0 pairs at each bound. F3 STOOD: the three checks print
+  as before. F4 STOOD: P x H sums to 6,239 over the 34; the most at
+  one seeking 775; the most on one count 1,986 (4 seekings).
+ A CORRECTION: "round 1 as made" says b7747night.py has 114 lines;
+  it has 108 (MEASURED: wc -l /tmp/b7747night.py).
+ 2a made: b7740.paper.txt l.150 to 176. 2b made: exit 0;
+  b7752.sum.raw.txt.
