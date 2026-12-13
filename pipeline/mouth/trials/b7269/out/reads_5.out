@@ -1,0 +1,93 @@
+== reads_5, 5:43 PM
+== the tip's tree: head files
+100644 blob 5c2390d9d482d48b3754dc42594a19539d9c6f5a   19107	kit/notes/blind-vince-head-faces.md
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	pipeline/heads/vince/tripo/built/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	pipeline/heads/vince/tripo/built/vince-head.rough.glb
+100644 blob ce2108cbbc380eef25c1ad16bf692e433231bf95 9989532	pipeline/heads/vince/tripo/trials/rest_lips_close/vince-head.film.glb
+100644 blob deb2d1c233bee7939c92c29806f84a392759ba74     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/A.png
+100644 blob 01267527fea41c3021df569eb743ae859c62b67d     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/B.png
+100644 blob 2d736b2da0dac93d69401506f454acd185139db0     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/C.png
+100644 blob b9fa779a0aa436ee08e5e6995da9ace92d50a32a     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/D.png
+100644 blob a22b7b68d082161356036652389b125b497160ad     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/E.png
+100644 blob 3e561c6d48a95bcc412a09f9fada2040debb61cf     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/F.png
+100644 blob ac82adbc101b1f45f9192849738fb4696c81cb41     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993/key.json
+100644 blob 54988845747cae829c156f703fb3a34aa41bac42     BAD	pipeline/look/bench/vince_head_blind/0157utc_da36d993_metrics.json
+100644 blob 197ccf9fb737092c18bba3b3809186ca31e598e1     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/A.png
+100644 blob 360a46d48496ee34ba861fa820df583555b45aa9     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/B.png
+100644 blob 4c8c5f3755f8474fc364a75c6f2f7b6c0494f80c     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/C.png
+100644 blob 78b14aa78b0a4a2ff733b6298526f08f7c209c26     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/G.png
+100644 blob b2521f6652c5be7e08cf952f63df0f9a784d29f1     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/H.png
+100644 blob 3f5b416dbc3abbcd9c5116740f3dc0c5438c19ab     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/H.record.json
+100644 blob 47d30dad6f7ce90f973500458543e64ca41b78bd     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/key.json
+100644 blob 949c1f473af1f4ddbb95dffd868ae6ae2c10724f     BAD	pipeline/look/bench/vince_head_blind/1526utc_8800f7be/pack.record.json
+100644 blob 1353e207dc107057597fee3530012b61c96918b2     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/A.png
+100644 blob 78d188790ef83fe3a63e28bf4d71a632a79f3f3c     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/B.png
+100644 blob 5d405befef6a4dd582c1ae8bd7cbce458fdb1cec     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/C.png
+100644 blob e4e7b969492336c5e4c0f1b6649589f77b15e110     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/D.png
+100644 blob 0bfd3fb757f9f0f819dd61ed28a8f2aa678fb5b6     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/E.png
+100644 blob 831ded229eb01a64f493208033da5e722bfb5f2a     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/F.jpg
+100644 blob f71817f1b32667e655403783406ee7209146fda8     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/G.jpg
+100644 blob ba48e2763e3f9daf0d90ad92d58f8ead576bd9f4     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/H.jpg
+100644 blob a0d0e299ac8c1231a34a0800e98260c5238091bc     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/H.record.json
+100644 blob b8816554bb0c41db7127b54c664e3ce9934b5a9f     BAD	pipeline/look/bench/vince_head_blind/1740utc_85ebf8eb/I.jpg
+== the tip: who names vince's head file (tests, src, scripts, tools, pipeline/heads/vince, pipeline/mouth not trials, md at top)
+pipeline/heads/vince/blind_pack.py:99:       "filmSha256": sha(os.path.join(ROOT, "public", "assets", "men", "vince-head.film.glb")), "pictures": {}}
+pipeline/heads/vince/make_head.sh:16:$BL --background --factory-startup --python pipeline/heads/vince/export_head.py -- "$WORK" export public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb > "$WORK/export.lo
+pipeline/heads/vince/make_head.sh:28:python3 pipeline/heads/vince/proofs.py "$WORK" "$WORK/shots" "$SHEETS/F2.png" "$SHEETS/P2.png" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "pipeline/look/bench/
+pipeline/heads/vince/tripo/aa_fold.py:1:"""aa_fold.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json> [<json of a trial's numbers>]]
+pipeline/heads/vince/tripo/aa_fold.py:56:    for t in ("film", "rough"): out[t] = (one if t in C["tiers"] else copy)(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t))
+pipeline/heads/vince/tripo/arc_proof.sh:22:  python3 $HERE/fit_head.py ${EARS:+--ears "$EARS"} "$SRC" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "$BUILT/vince-tripo-still.film.glb" "$WORK/shell" "
+pipeline/heads/vince/tripo/arc_proof.sh:24:for f in vince-head.film.glb vince-head.rough.glb fit_head.json; do git show "$BEFORE:$BUILT/$f" > "$WORK/before/$f"; done
+pipeline/heads/vince/tripo/arc_proof.sh:44:    cp "$ROOT/$WORK/$b/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$WORK/$b/vince-head.film.glb" public/assets/men/vince-head.film.glb
+pipeline/heads/vince/tripo/arc_proof.sh:51:  python3 $HERE/mouth_parts.py "$WORK/$b/vince-head.$t.glb" "$WORK/faces.json" laugh > "$WORK/$b/mouth_parts.$t.laugh.json" 2> "$WORK/$b/mouth_parts.$t.laugh.err" || true
+pipeline/heads/vince/tripo/arc_proof.sh:52:  python3 $HERE/lower_row.py "$WORK/$b/vince-head.$t.glb" "$WORK/laugh.json" > "$WORK/$b/lower_row.$t.laugh.json"
+pipeline/heads/vince/tripo/arc_proof.sh:53:  python3 $HERE/upper_rim.py "$WORK/$b/vince-head.$t.glb" "$WORK/cache/laid_$t.npz" "$WORK/laugh.json" "$COLS" > "$WORK/$b/upper_rim.$t.laugh.json"
+pipeline/heads/vince/tripo/at_still.py:30:    pair, tier, wj, cam = sys.argv[1:5]; w = json.load(open(wj)); g = LT.load("%s/vince-head.%s.glb" % (pair, tier)); pt = parts(g)
+pipeline/heads/vince/tripo/band_stills.sh:23:for t in film rough; do python3 -B $T/lip_crest_paint.py "$PAIR/vince-head.$t.glb" "$WORK/$t.paint.glb" > "$WORK/$t.paint.log" 2>&1 || { echo "the paint of $t did not write"; exit 2; };
+pipeline/heads/vince/tripo/band_stills.sh:25:  for t in film rough; do if [ $k = lit ]; then cp "$PAIR/vince-head.$t.glb" "$GAME/public/assets/men/vince-head.$t.glb"; else cp "$WORK/$t.paint.glb" "$GAME/public/assets/men/vince-hea
+pipeline/heads/vince/tripo/band_stills.sh:31:git -C "$GAME" checkout -- public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb
+pipeline/heads/vince/tripo/behind_proof.sh:18:  python3 $HERE/fit_head.py ${EARS:+--ears "$EARS"} "$SRC" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "$BUILT/vince-tripo-still.film.glb" "$WORK/shell
+pipeline/heads/vince/tripo/behind_proof.sh:20:for f in vince-head.film.glb vince-head.rough.glb fit_head.json; do git show "$BEFORE:$BUILT/$f" > "$WORK/before/$f"; done
+pipeline/heads/vince/tripo/behind_proof.sh:28:    cp "$ROOT/$WORK/$b/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$WORK/$b/vince-head.film.glb" public/assets/men/vince-head.film.glb
+pipeline/heads/vince/tripo/behind_px.sh:17:cd "$GAME"; cp "$PAIR/vince-head.film.glb" public/assets/men/vince-head.film.glb; cp "$PAIR/vince-head.rough.glb" public/assets/men/vince-head.rough.glb
+pipeline/heads/vince/tripo/brow_read.py:3:  python3 brow_read.py <vince-head.TIER.glb> <weights.json: {face: {shape: weight}}> [out.json]
+pipeline/heads/vince/tripo/brow_slab.py:3:  python3 brow_slab.py <vince-head.TIER.glb> <weights.json: {face: {shape: weight} or {"shapes": {...}}}> [face ...]
+pipeline/heads/vince/tripo/built/fit_head.json:483:    "file": "vince-head.film.glb",
+pipeline/heads/vince/tripo/built/fit_head.json:3233:    "file": "vince-head.rough.glb",
+pipeline/heads/vince/tripo/cards_cells.mjs:88:  // loaded (read here from public/assets/men/vince-head.<tier>.glb). The head's own turn and the lens stay the page's.
+pipeline/heads/vince/tripo/cards_cells.mjs:91:    const buf = readFileSync(`public/assets/men/vince-head.${tier}.glb`); const j = JSON.parse(buf.subarray(20, 20 + buf.readUInt32LE(12)).toString("utf8")); const turn = {};
+pipeline/heads/vince/tripo/cards_disc_row.sh:37:    p = f"{built}/vince-head.{t}.glb"; b = subprocess.check_output(["git", "hash-object", p]).decode().strip()
+pipeline/heads/vince/tripo/cards_disc_row.sh:54:back() { git -C "$GAME" checkout -q -- public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb src/faces 2>/dev/null; git -C "$GAME" checkout -q --detach "$WAS";
+pipeline/heads/vince/tripo/cards_disc_row.sh:57:  git -C "$GAME" checkout -q -- public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb src/faces 2>/dev/null
+pipeline/heads/vince/tripo/cards_disc_row.sh:60:  cp "$ROOT/$BUILT/vince-head.film.glb" "$ROOT/$BUILT/vince-head.rough.glb" "$GAME/public/assets/men/"; cp "$ROOT/$HERE/cards_cells.mjs" "$GAME/src/world/bench/cards_cells.mjs"
+pipeline/heads/vince/tripo/cards_disc_row.sh:108:       "thePair": {"heldAt": B, B + "vince-head.film.glb": {"blob": blob(B + "vince-head.film.glb"), "sha256": sha(B + "vince-head.film.glb")}, B + "vince-head.rough.glb": {"blob": 
+pipeline/heads/vince/tripo/cards_disc_row.sh:109:       "theOldHead": {"heldAt": P, P + "vince-head.film.glb": show("HEAD:" + P + "vince-head.film.glb"), P + "vince-head.rough.glb": show("HEAD:" + P + "vince-head.rough.glb")},
+pipeline/heads/vince/tripo/corner_px.sh:15:for t in film rough; do git show "$WAS:pipeline/heads/vince/tripo/built/vince-head.$t.glb" > "$WORK/was/vince-head.$t.glb"; done
+pipeline/heads/vince/tripo/corner_px.sh:20:  cp "$1/vince-head.film.glb" public/assets/men/vince-head.film.glb; cp "$1/vince-head.rough.glb" public/assets/men/vince-head.rough.glb
+pipeline/heads/vince/tripo/corner_read.py:1:"""corner_read.py <dir with vince-head.film.glb and vince-head.rough.glb> [mouthSmile's weight, 0.98]
+pipeline/heads/vince/tripo/corner_read.py:26:G = {t: mr.load(os.path.join(B, "vince-head.%s.glb" % t)) for t in ("film", "rough")}; Hd = {t: G[t]["head"] for t in G}
+pipeline/heads/vince/tripo/corner_ring.py:1:"""corner_ring.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json>]
+pipeline/heads/vince/tripo/corner_ring.py:69:    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t))
+pipeline/heads/vince/tripo/corner_wall.py:1:"""corner_wall.py <folder with vince-head.{film,rough}.glb> <out folder> [<record json> [<json of a trial's numbers>]]
+pipeline/heads/vince/tripo/corner_wall.py:58:    for t in ("film", "rough"): out[t] = one(os.path.join(src, "vince-head.%s.glb" % t), os.path.join(dst, "vince-head.%s.glb" % t))
+pipeline/heads/vince/tripo/crease_floor.py:207:        g = mr.load(os.path.join(folder, "vince-head.%s.glb" % tier)); h = g["head"]
+pipeline/heads/vince/tripo/disc_lot_proof.sh:32:for f in vince-head.film.glb vince-head.rough.glb; do git show "$BEFORE:$BUILT/$f" > "$WORK/before/$f" || exit 5; cp "$BUILT/$f" "$WORK/after/$f"; done
+pipeline/heads/vince/tripo/disc_lot_proof.sh:40:  cp "$WORK/$b/vince-head.film.glb" "$WORK/$b/vince-head.rough.glb" "$GAME/public/assets/men/"
+pipeline/heads/vince/tripo/disc_lot_proof.sh:97:       "theTwoPairsByLot": [{"commit": before, B + "vince-head.film.glb": blob(f"{work}/before/vince-head.film.glb"), B + "vince-head.rough.glb": blob(f"{work}/before/vince-head.roug
+pipeline/heads/vince/tripo/disc_lot_proof.sh:98:                            {"commit": now, B + "vince-head.film.glb": blob(f"{work}/after/vince-head.film.glb"), B + "vince-head.rough.glb": blob(f"{work}/after/vince-head.rough.glb
+pipeline/heads/vince/tripo/disc_lot_proof.sh:99:       "thePairIsHeldAt": B, "theOldHead": {"heldAt": P, P + "vince-head.film.glb": show("HEAD:" + P + "vince-head.film.glb"), P + "vince-head.rough.glb": show("HEAD:" + P + "vince-h
+pipeline/heads/vince/tripo/disc_middle.py:63:        p = os.path.join(folder, "vince-head.%s.glb" % tier); g = mr.load(p); raw = open(p, "rb").read(); n0 = struct.unpack("<I", raw[12:16])[0]; binb = raw[20 + n0 + 8:]; j = g["json"
+pipeline/heads/vince/tripo/disc_rest_place.py:2:"""disc_rest_place.py <folder with vince-head.{film,rough}.glb> <fit_head's cache folder of his file (his.npz, his_net.npz)> <out json>
+pipeline/heads/vince/tripo/disc_rest_place.py:112:        src = os.path.join(pair, "vince-head.%s.glb" % t); b = built(src)
+pipeline/heads/vince/tripo/disc_ring.py:96:    p = os.path.join(folder, "vince-head.%s.glb" % tier); g = mr.load(p); raw = open(p, "rb").read(); n0 = struct.unpack("<I", raw[12:16])[0]; binb = raw[20 + n0 + 8:]; j = g["json"]
+pipeline/heads/vince/tripo/disc_ring.py:97:    blobs["pipeline/heads/vince/tripo/built/vince-head.%s.glb" % tier] = subprocess.check_output(["git", "hash-object", p]).decode().strip()
+pipeline/heads/vince/tripo/disc_shown.py:96:    p = os.path.join(folder, "vince-head.%s.glb" % tier); g = mr.load(p); h = g["head"]; P = h["P"]; T = h["T"]; part = h["part"]; j = g["json"]
+pipeline/heads/vince/tripo/disc_shown.py:97:    blobs["pipeline/heads/vince/tripo/built/vince-head.%s.glb" % tier] = subprocess.check_output(["git", "hash-object", p]).decode().strip()
+pipeline/heads/vince/tripo/disc_step.py:73:    p = os.path.join(folder, "vince-head.%s.glb" % tier); g = mr.load(p); raw = open(p, "rb").read(); n0 = struct.unpack("<I", raw[12:16])[0]; binb = raw[20 + n0 + 8:]; j = g["json"]
+pipeline/heads/vince/tripo/disc_yaw_tiers.py:32:    p = os.path.join(folder, "vince-head.%s.glb" % tier); g = mr.load(p); raw = open(p, "rb").read(); n0 = struct.unpack("<I", raw[12:16])[0]; binb = raw[20 + n0 + 8:]; j = g["json"]
+pipeline/heads/vince/tripo/ears_proof.sh:19:  python3 $HERE/fit_head.py --ears "$EARS" "$SRC" public/assets/men/vince-head.film.glb public/assets/men/vince-head.rough.glb "$BUILT/vince-tripo-still.film.glb" "$WORK/shell" "$WORK/ca
+pipeline/heads/vince/tripo/ears_proof.sh:22:for t in film rough; do git show "$BEFORE:$BUILT/vince-head.$t.glb" > "$WORK/before/vince-head.$t.glb"; done
+pipeline/heads/vince/tripo/ears_proof.sh:40:open(os.path.join(sys.argv[2], "vince-head.rough.glb"), "wb").write(b)
+pipeline/heads/vince/tripo/ears_proof.sh:52:  cp "$ROOT/$WORK/before/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$WORK/before/vince-head.film.glb" public/assets/men/vince-head.film.glb
+pipeline/heads/vince/tripo/ears_proof.sh:58:  cp "$ROOT/$WORK/shell/vince-head.rough.glb" public/assets/men/vince-head.rough.glb; cp "$ROOT/$WORK/shell/vince-head.film.glb" public/assets/men/vince-head.film.glb
+pipeline/heads/vince/tripo/ears_proof.sh:68:  cp "$ROOT/$WORK/beside/vince-head.rough.glb" public/assets/men/vince-head.rough.glb

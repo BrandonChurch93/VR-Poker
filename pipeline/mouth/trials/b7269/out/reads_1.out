@@ -1,0 +1,56 @@
+== reads_1, 5:42 PM
+== papers that name the lift / part 5's colour
+pipeline/mouth/trials/b7118/RESULT_b7118.md:8:- (B4) FELL: I forecast both px of [0, 0, 0] in c1 would leave [0, 0, 0] in the lift still. One did; (498, 531) stayed [0, 0, 0].
+pipeline/mouth/trials/b7118/RESULT_b7118.md:51:| (B3) HELD | in the lift still fewer than 64 of the 144 under luma 12 | 1 of 144 (the plain: 128); middle luma 20.6 (the plain: 1.2); 143 of 144 rose, 0 fell |
+pipeline/mouth/trials/b7118/RESULT_b7118.md:55:MEASURED: the page's colour array is 4 bytes a point (Uint8, normalized), 7,439 points. Part 5: one colour at all 419 points, 10, 2, 2 of 255.
+pipeline/mouth/trials/b7118/RESULT_b7118.md:56:Part 4: 322 points, 14 colours, 304 of them 115, 29, 29; the lift still set part 5 to 115, 29, 29.
+pipeline/mouth/trials/b7118/RESULT_b7118.md:58:What it names, by the words pushed first, and no more: 127 of the 128 dark px are dark with part 5's own point colour (10, 2, 2) and are not
+pipeline/mouth/trials/b7118/RESULT_b7118.md:59:dark with part 4's colour (115, 29, 29) under the same light: middle luma 1.2 against 20.6. Px (579, 532) is one of them. Px (498, 531) stays
+pipeline/mouth/trials/b7118/RESULT_b7118.md:60:[0, 0, 0] with the colour lifted: the colour does not lift it; what draws it is NOT READ. Against (D7) in c1 that is 1 px answered by the
+pipeline/mouth/trials/b7118/RESULT_b7118.md:62:which px and why NOT READ (the reader prints counts and ranges alone). Whose the colour 10, 2, 2 is, the head's builder's or my piece's: NOT READ.
+pipeline/mouth/trials/b7118/RESULT_b7118.md:87:2. The maker's first run (out/mk_1.out) died at its own assert: the word "lifted" stands once in the old drawer. My hand edit to put it
+pipeline/mouth/trials/b7118/RESULT_b7118.md:101:point colour 10, 2, 2 in Vince's rough head (127 of 128 dark px in c1); no src line plays `sal_laughLowerRow`. UNKNOWN: frame 20, c1,
+pipeline/mouth/trials/b7251/RESULT_b7251.md:1:# RESULT_b7251.md: B7251. The lift on Vince: not read blind; the ONE start spent; blind sheet 20 and its key; my box beside the lead's
+pipeline/mouth/trials/b7251/RESULT_b7251.md:12:  page's own speech bar lies over it (SEEN in one look; MEASURED: the lift's bytes are the plain's on rough and on film,
+pipeline/mouth/trials/b7251/RESULT_b7251.md:25:The lift on Vince had NOT been read blind before this: no sheet of mine held it and no reader's count stood on it.
+pipeline/mouth/trials/b7251/RESULT_b7251.md:43:| c1 lift | d5905d1d7876fc28 (b7118's bytes) | 0e37c7b324c90f47 |
+pipeline/mouth/trials/b7251/RESULT_b7251.md:45:| part 5's points set; from; to | 419; 10, 2, 2; 115, 29, 29 | 2,105; 10, 2, 2; 115, 29, 29 |
+pipeline/mouth/trials/b7251/RESULT_b7251.md:46:| the colour back | true, both lifts | true, both lifts |
+pipeline/mouth/trials/b7251/RESULT_b7251.md:47:| close plain and lift | 2c4f14b35ab5317c both | b558285eebe8f8cd both |
+pipeline/mouth/trials/b7251/RESULT_b7251.md:48:| px that differ, plain against lift, c1 | 198; box x 497 to 581, y 518 to 547 | 162; box x 497 to 579, y 529 to 549 |
+pipeline/mouth/trials/b7251/RESULT_b7251.md:61:- Six rows, two kinds (the plain, the lift): rough and film, each from the seat at the still's own px (720 by 448, x 180 to
+pipeline/mouth/trials/b7251/RESULT_b7251.md:72:- It goes to no one by me. The lift is not placed, named or offered by this sheet.
+pipeline/mouth/trials/b7251/RESULT_b7251.md:86:colour on Vince at C6.21 (LEAVE; the lift not placed); the test's 2 red rows of 7. N2, N3, C6 CLOSED unread, not met. The
+pipeline/mouth/trials/b7228/RESULT_b7228.md:23:Part 5's point colour 10, 2, 2 (the dark of Vince's opening, frame 46). Of the four items of my found list it is the one with
+pipeline/mouth/trials/b7228/RESULT_b7228.md:32:| | Vince, the plain (the tip's head) | Vince, part 5 lifted to the gums' colour | the approved F1's laugh |
+pipeline/mouth/trials/b7228/RESULT_b7228.md:45:- F1's mean Lum stands 1.55 from the plain's lining's and 12.42 from the lift still's. By the middles: 7.05 from the plain's,
+pipeline/mouth/trials/b7228/RESULT_b7228.md:46:  9.39 from the lift still's. So by the mean the plain is at F1's dark; by the middle the plain's px is 7 of 255 darker.
+pipeline/mouth/trials/b7228/RESULT_b7228.md:47:- What moves at drawn size if the colour is lifted to the gums': 198 px; 139 of them by Lum 8 or more, 76 by 16 or more, 2 by
+pipeline/mouth/trials/b7228/WORDS_b7228.md:16:| part 5's point colour 10, 2, 2 (the dark of Vince's opening), frame 46 | 131 of the lining's 155 px under luma 12; 198 px differ with the colour lifted | b7166, b7118 |
+pipeline/mouth/trials/b7228/WORDS_b7228.md:27:(/dev/shm/mi/b7118/draw/f46_c1_seat.plain.png 9da0ca59754e210a; f46_c1_seat.lift5.png d5905d1d7876fc28), b6374's painted
+pipeline/mouth/trials/b7228/WORDS_b7228.md:37:| (V1) control | the lining's px 155; 131 of them under luma 12 in the plain; 198 px differ between the plain and the lift still |
+pipeline/mouth/trials/b7228/WORDS_b7228.md:38:| (V2) the lead's counts (B7194 (4)), box x 497 to 579, y 529 to 553 | one of four ways of Lum (Rec. 709; 0.299, 0.587, 0.114; the mean of three; the greatest channel) gives all six: under 12: 173 plain, 49 lifted;
+pipeline/mouth/trials/b7228/WORDS_b7228.md:39:| (V3) the lining's 155 px, Lum by Rec. 709 | the plain: mean 3 to 9, middle 0.5 to 2. The lift still: mean 17 to 26, middle 15 to 20 |
+pipeline/mouth/trials/b7228/WORDS_b7228.md:42:| (V6) what moves at drawn size with the colour lifted | of the 198 px: 140 to 165 move by Lum 8 or more of 255; 70 to 120 by 16 or more; the mean move 12 to 18 |
+pipeline/mouth/trials/b7228/WORDS_b7228.md:43:| (V7) which side F1's dark stands on | F1's mean Lum (9.5) stands nearer the plain's lining's mean than the lift still's |
+== ls b7118 b7228
+pipeline/mouth/trials/b7118:
+RESULT_b7118.md
+WORDS_b7118.md
+c1_b7118.py
+chain2_b7118.sh
+chain3_b7118.sh
+idraw_b7118.mjs
+jdraw_b7118.mjs
+mk_b7118.py
+out
+read2_b7118.py
+read3_b7118.py
+
+pipeline/mouth/trials/b7228:
+PROPOSALS_b7228.md
+RESULT_b7228.md
+WORDS_b7228.md
+f1err_b7228.py
+out
+seat_b7228.py

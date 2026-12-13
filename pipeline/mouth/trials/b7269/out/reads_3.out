@@ -1,0 +1,112 @@
+== reads_3, 5:43 PM
+== is 0743e0b4 in this store
+fatal: git cat-file: could not get object info
+fatal: Not a valid commit name 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+ancestor of my tip: no
+== COLOR_0 / colour of parts in pipeline/mouth (not trials), pipeline/heads, src, tests, tools, scripts
+tools/sal_rough_pack.mjs:7://                    mat=sal_clay_skin with baked linear COLOR_0, castShadow=false on rough tier)
+tools/sal_rough_pack.mjs:382:  const origColor = prim.attributes.COLOR_0 !== undefined ? readAccessor(prim.attributes.COLOR_0) : null;
+tools/sal_rough_pack.mjs:402:      // Preserve curved collar/lapel normals and painted COLOR_0 shading on the hero chest/collar pair (B393 #3a).
+tools/sal_rough_pack.mjs:658:  if (merged.col) attrs.COLOR_0 = addTypedAccessor(merged.col, 5126, "VEC3", 34962);
+src/world/bench.ts:106:          clay.vertexColors = true;
+pipeline/mouth/row_forward.py:1:# fwd.py in.film.glb rough.glb out.glb : the head's own upper-teeth piece (_PART 1) on film brought forward to rough's place:
+pipeline/mouth/row_forward.py:21:    raw,g,b0,jl=openg(p); m,pr=prim(g); _,_,P=dense(raw,g,b0,pr['attributes']['POSITION']); _,_,pa=dense(raw,g,b0,pr['attributes']['_PART']); part=np.round(pa[:,0]).as
+tests/hands.small-shadows.test.ts:16:import { HAND_PART, SHADOW_HAND, SMALL_PARTS, captureClayHandRest, disposeClayHandRig, isRoughHand, type ClayHandRig } from "../src/hands/clay-pose";
+tests/hands.small-shadows.test.ts:62:        expect(m.castShadow, `${side}.${tier}.${m.name} casts`).toBe(tier === "film" || !SMALL_PARTS.test(m.name));
+tests/hands.small-shadows.test.ts:87:      expect(casting, `${side}.${tier} casters`).toEqual(all.filter((m) => !SMALL_PARTS.test(m.name)).map((m) => m.name).sort());
+tests/hands.small-shadows.test.ts:95:      expect(all.filter((m) => SMALL_PARTS.test(m.name)).every((m) => !/hand_clay|denim_cuff/.test(m.name))).toBe(true);
+tests/hands.small-shadows.test.ts:151:      const want = [HAND_PART.clay, HAND_PART.cuff, HAND_PART.nails, HAND_PART.button, ...(side === "left" ? [HAND_PART.strap, HAND_PART.case] : [])];
+tests/hands.small-shadows.test.ts:153:      expect([...shadowParts].sort()).toEqual([HAND_PART.clay, HAND_PART.cuff]);
+tests/hands.small-shadows.test.ts:158:      for (const m of all) if (SMALL_PARTS.test(m.name)) expect(m.castShadow, `${side}.${m.name} casts none`).toBe(false);
+tests/hands.cuff.test.ts:22:import { HAND_PART, captureClayHandRest, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+tests/hands.cuff.test.ts:61:const BY_PART: Kind[] = ["clay", "cuff", "nails", "button", "strap", "case"];
+tests/hands.cuff.test.ts:69:  if (part) return BY_PART[Math.round(part.getX(i))] ?? "clay";
+tests/hands.pbr-and-budget.test.ts:24:import { SMALL_PARTS, captureClayHandRest, disposeClayHandRig, type ClayHandRig } from "../src/hands/clay-pose";
+tests/hands.pbr-and-budget.test.ts:504:          expect(mesh.castShadow, `${side}.${tier}.${mesh.name} castShadow`).toBe(tier === "film" || !SMALL_PARTS.test(mesh.name));
+tests/hands.transitions-and-disposal.test.ts:17:import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand } from "../src/hands/clay-pose";
+tests/hands.transitions-and-disposal.test.ts:97: * part of the hand's one mesh, where each vertex says its part in `_PART` (the cuff is HAND_PART.cuff).
+tests/hands.transitions-and-disposal.test.ts:104:  const acc = glb.json.accessors[(mesh.primitives[0].attributes as Record<string, number>)["_PART"]!];
+tests/hands.transitions-and-disposal.test.ts:109:    if (Math.round(glb.buf.readFloatLE(offset + i * 4)) !== HAND_PART.cuff) continue;
+tests/faces.body.sal.test.ts:20:import { applyBody, bodyOf, mountHead, BODY_PARTS } from "../src/faces/body";
+tests/faces.body.sal.test.ts:117:      for (const name of [BODY_PARTS.neck, BODY_PARTS.head, `sal${BODY_PARTS.mount}`, `sal${BODY_PARTS.holdLeft}`, `sal${BODY_PARTS.holdRight}`]) {
+tests/scene.sal.rough-cull.test.ts:142:  const bCol = readAccessor(bodyMesh.primitives[0].attributes.COLOR_0) as Float32Array;
+tests/scene.sal.rough-cull.test.ts:154:    // Exclude exterior pure-black buttons (sal_buttons: COLOR_0 ≈ [0.01, 0.01, 0.01])
+tests/hands.forearm.test.ts:10:import { HAND_PART, captureClayHandRest, disposeClayHandRig, poseClayHand, type ClayHandRig } from "../src/hands/clay-pose";
+tests/hands.forearm.test.ts:52:  return k === HAND_PART.cuff || k === HAND_PART.button || k === HAND_PART.strap || k === HAND_PART.case ? `${m.name}:${k}` : null;
+tests/scene.sal.b707-sip-look.test.ts:44:const SEED_PARTS: ReadonlyArray<{ readonly seed: number; readonly parts: ReadonlyArray<SeedPart> }> = [
+tests/scene.sal.b707-sip-look.test.ts:206:  for (const { seed, parts } of SEED_PARTS) {
+tests/table.built.test.ts:14:import { BUILT_PARTS, FLAGGED_PARTS, GLASS_LOOK, WHISKEY_FIT, WHISKEY_LOOK, WHISKEY_FIT_ATTR, buildTable, disposeTable, SHOP_DRAWN_PARTS, whiskeyFitOf, whiskeyOutline } fr
+tests/table.built.test.ts:17:const TABLE_PARTS = ["table.table", "table.felt", "table.rail", "table.the-line", "table.chairs", "table.side-table", "table.side-crate"];
+tests/table.built.test.ts:52:  for (const kind of Object.keys(KINDS)) if (!shown.has(kind) && !SHOP_DRAWN_PARTS.has(KINDS[kind].part)) makeThing(world.things, kind, [0.6 + 0.01 * n++, 0.9, 0.8], { id:
+tests/table.built.test.ts:70:    expect([...BUILT_PARTS].filter((id) => id.startsWith("table.thing.") || TABLE_PARTS.includes(id))).toHaveLength(24);
+tests/table.built.test.ts:71:    expect([...BUILT_PARTS].filter((id) => !id.startsWith("table.thing.") && !TABLE_PARTS.includes(id))).toEqual(["table.words.ranking-card"]);
+tests/table.built.test.ts:73:    expect(BUILT_PARTS.has("table.thing.banded-stack")).toBe(false);
+tests/table.built.test.ts:74:    for (const id of BUILT_PARTS) expect(FLAGGED_PARTS, id).not.toContain(id);
+tests/table.built.test.ts:75:    for (const [name, kind] of Object.entries(KINDS)) expect(BUILT_PARTS.has(kind.part) !== FLAGGED_PARTS.includes(kind.part), `${name}: ${kind.part}`).toBe(true);
+tests/table.built.test.ts:84:      for (const id of BUILT_PARTS) expect(text.includes(`standIn("${id}"`), `${f}: ${id}`).toBe(false);
+tests/table.built.test.ts:95:      for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
+tests/table.built.test.ts:135:    for (const id of flags) expect(BUILT_PARTS.has(id), id).toBe(false);
+tests/hands.watch-under-cuff.test.ts:15:import { HAND_PART } from "../src/hands/clay-pose";
+tests/hands.watch-under-cuff.test.ts:46:      parts.push({ name: node.name, at: floats(prim.attributes.POSITION, 3), part: prim.attributes._PART !== undefined ? floats(prim.attributes._PART, 1) : null
+tests/hands.watch-under-cuff.test.ts:75:    const cuff = pointsOf(parts, /denim_cuff/, HAND_PART.cuff);
+tests/hands.watch-under-cuff.test.ts:76:    const strap = pointsOf(parts, /watch_strap/, HAND_PART.strap);
+tests/hands.watch-under-cuff.test.ts:77:    const hard = pointsOf(parts, /watch_case/, HAND_PART.case);
+tests/shop.tier-switch.test.ts:316:  readonly vertexColors: boolean;
+tests/shop.tier-switch.test.ts:364:        vertexColors: std.vertexColors,
+tests/shop.flags.test.ts:17:import { FLAGGED_PARTS } from "../src/scenes/table/draw";
+tests/shop.flags.test.ts:61:      expect(FLAGGED_PARTS, part).toContain(part);
+pipeline/mouth/pxsamples.py:14:g, b = glbio.load(glb); d = glbio.read_draw(g, b, "head"); part = np.round(d["attrs"]["_PART"][:, 0]).astype(int)
+src/ui/roughbatch.ts:261:      vertexColors: true,
+src/ui/roughbatch.ts:634:      vertexColors: true,
+src/ui/roughbatch.ts:683:      vertexColors: true,
+pipeline/mouth/look.py:183:    part = np.round(draw["attrs"]["_PART"][:, 0]).astype(int)
+pipeline/mouth/look.py:188:    if "COLOR_0" in draw["attrs"]:
+pipeline/mouth/look.py:189:        col = draw["attrs"]["COLOR_0"][:, :3].astype(float).copy()
+src/faces/viewer.page.ts:42://              (the head file's own `_PART` number on each point; the cigar white; all else black), a PNG.
+src/faces/viewer.page.ts:61:  const partColours = new Map<THREE.Mesh, THREE.BufferAttribute>();
+src/faces/viewer.page.ts:69:      partColours.set(mesh, new THREE.BufferAttribute(colour, 3));
+src/faces/viewer.page.ts:70:      m = new THREE.MeshBasicMaterial({ vertexColors: true, toneMapped: false, side: THREE.DoubleSide });
+src/faces/viewer.page.ts:102:        const colours = partColours.get(mesh);
+src/faces/viewer.page.ts:112:        else if (partColours.has(mesh)) mesh.geometry.deleteAttribute("color");
+pipeline/mouth/pxedges.py:14:g, b = glbio.load(glb); d = glbio.read_draw(g, b, "head"); part = np.round(d["attrs"]["_PART"][:, 0]).astype(int)
+pipeline/mouth/shellcut.py:6:part=np.round(d['attrs']['_PART'][:,0]).astype(int); mi=d['mesh']['extras']['mouthInside']; Lp=mi['loopPoints']; n=len(P); is_loop=np.zeros(n,bool); is_loop[n-Lp:]=True
+src/faces/glb.ts:20:  /** The names of what every point carries (POSITION, NORMAL, _PART, ...). */
+src/faces/glb.ts:22:  /** One number a point when the file carries `_PART` (0 skin, 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 inside of the mouth); else null. */
+src/faces/glb.ts:102:        const partOfPoint = prim.attributes._PART !== undefined ? Uint8Array.from(accessor(prim.attributes._PART)) : null;
+pipeline/mouth/thin.py:5:P=d['attrs']['POSITION'].astype(np.float64)*1000; F=d['idx'].astype(np.int64).reshape(-1,3); part=np.round(d['attrs']['_PART'][:,0]).astype(int)
+== tone.py head
+#!/usr/bin/env python3
+# B1383 (2) (ii)'s number: the upper row's mean brightness over the cheek's mean brightness, on a COPY of a face
+# sheet or on a still of the game. Brightness is Rec. 709 luma of the picture's own (sRGB) values, 0 to 255.
+# The row's pixels are the brightest class of --teeth (a box round the upper row holding teeth, lip and hollow), split
+# twice by Otsu's threshold on brightness (hollow, lip, teeth), and of those only the ones no redder than --pale ((red - blue) / red); the
+# cheek's are all of --cheek (a box on the lit cheek beside the mouth's corner).
+#   python3 pipeline/mouth/tone.py /tmp/ref/F1.png --teeth 1720,500,1860,540 --cheek 1600,440,1660,500
+import argparse, json
+import numpy as np
+from PIL import Image
+
+
+def measure(path, teeth, cheek, pale=0.45):
+    im = np.asarray(Image.open(path).convert("RGB")).astype(float)
+    luma = im @ np.array([0.2126, 0.7152, 0.0722])
+    t = im[teeth[1]:teeth[3], teeth[0]:teeth[2]]; tl = luma[teeth[1]:teeth[3], teeth[0]:teeth[2]]
+    def otsu(v):
+        h, _ = np.histogram(v, bins=256, range=(0, 256)); p = h / h.sum(); w = np.cumsum(p); mu = np.cumsum(p * np.arange(256))
+        with np.errstate(divide="ignore", invalid="ignore"):
+            return int(np.nanargmax((mu[-1] * w - mu) ** 2 / (w * (1 - w))))
+    cut0 = otsu(tl); cut = otsu(tl[tl > cut0])          # hollow | lip | teeth: the row is the brightest of three
+    m = (tl > cut) & ((t[..., 0] - t[..., 2]) / np.maximum(t[..., 0], 1) < pale)
+    c = im[cheek[1]:cheek[3], cheek[0]:cheek[2]]; cl = luma[cheek[1]:cheek[3], cheek[0]:cheek[2]]
+    return {"cut": cut, "rowPixels": int(m.sum()), "rowBrightness": round(float(tl[m].mean()), 1) if m.any() else None,
+            "rowColour": [round(float(x)) for x in t[m].mean(0)] if m.any() else None,
+            "cheekBrightness": round(float(cl.mean()), 1), "cheekColour": [round(float(x)) for x in c.reshape(-1, 3).mean(0)],
+            "rowOverCheek": round(float(tl[m].mean() / cl.mean()), 3) if m.any() else None}
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("picture"); ap.add_argument("--teeth", required=True); ap.add_argument("--cheek", required=True); ap.add_argument("--pale", type=float, default=0.45)
+    a = ap.parse_args()
+    assert "references/approved" not in a.picture, "work on a copy"
+    print(json.dumps(measure(a.picture, [int(x) for x in a.teeth.split(",")], [int(x) for x in a.cheek.split(",")], a.pale)))

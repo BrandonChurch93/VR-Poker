@@ -1,0 +1,82 @@
+== reads_7, 5:44 PM
+== the tip: pipeline/mouth/built vince*, pipeline/mouth/fit
+100644 blob a5f14d5a6caea529bdc8cb7514ba8aaea1238c9c    1833	pipeline/mouth/built/bytes.json
+100644 blob 2ec51adf80ef40a41353df272224d701cc5eeb27    2047	pipeline/mouth/fit/donnie.at-his-cards.json
+100644 blob d08275491f22733fff724220017ece81b37c9fca    7677	pipeline/mouth/fit/donnie.json
+100644 blob 8cbb1bf5e53790c0558e6180b39643c31f6e9ca3   19269	pipeline/mouth/fit/sal.json
+100644 blob c0b95c4cddfe0e5688fff9533b6955d9cdb6f813    2632	pipeline/mouth/fit/trials/vince.D.json
+100644 blob 703ab7535fecb2e31e79ce61409c843a4f6e486d    2818	pipeline/mouth/fit/trials/vince.E.json
+100644 blob d32243c94a66558c9ab08ef408305290fbed88a4    4761	pipeline/mouth/fit/trials/vince.H.json
+100644 blob 83ebe5fecf216b8450c9a373164c64d4837fd835    3477	pipeline/mouth/fit/vince.json
+== the tip: files that hold the two heads' blob ids, sha256 heads or sizes (text files; tests src pipeline/heads/vince/tripo/built pipeline/mouth/built pipeline/mouth/fit scripts tools config kit/notes ASSETS.md)
+pipeline/heads/vince/tripo/shape_pins.points.json:79:4bcaaff2541e780a
+pipeline/heads/vince/tripo/shape_pins.points.json:85:b8de1b3f95d5de4b
+pipeline/heads/vince/tripo/trials/rest_lips_close/men_holds/holds.measured.json:5:cf2fda54cd2315dc
+pipeline/heads/vince/tripo/trials/rest_lips_close/men_holds/lips.measured.json:5:cf2fda54cd2315dc
+pipeline/heads/vince/tripo/trials/rest_lips_close/rest_lips_close.record.json:10:9989532
+pipeline/heads/vince/tripo/trials/rest_lips_close/rest_lips_close.record.json:52:9989532
+pipeline/heads/vince/tripo/trials/rest_lips_close/rest_lips_close.record.json:91:9989532
+pipeline/heads/vince/tripo/trials/rest_lips_close/rest_lips_close.record.json:92:9989532
+pipeline/heads/vince/tripo/trials/rest_lips_close/shape_pins.points.json:84:b8de1b3f95d5de4b
+src/scenes/men/holds.measured.json:5:cf2fda54cd2315dc
+src/scenes/men/holds.measured.json:7:29570caa9cfa7558
+src/scenes/men/lips.measured.json:5:cf2fda54cd2315dc
+src/scenes/men/lips.measured.json:88:29570caa9cfa7558
+src/scenes/vince/built/head.json:6:4bcaaff2541e780a
+src/scenes/vince/built/head.json:7:b8de1b3f95d5de4b
+== the tip: pipeline/mouth/built/bytes.json
+{
+ "says": "What the mouth's tool (pipeline/mouth/fit_mouth.py, or the tool a man's fit names under `tool`: Sal's names fit_mouth_first.py, B3056 (1); and teeth_nodes.py, when a man's fit names teethNodes) writes for each man whose fit stands on this branch, from the head pair his built record names. tests/pipeline.mouth.bytes.test.ts builds each again and holds the sha256 to `out`. `from` is the commit the built record names; `readAt` is where the row reads the same bytes out of git (a commit of this branch's own history when one holds them). `landed`: `out` is also the file in public/assets/men on this branch. `whereMissing`: \"skip\" (B2690 (1), lead): in a clone that does not hold `readAt` the man's two rows print the commit to fetch and are skipped; without the mark they fail.",
+ "men": {
+  "donnie": {
+   "from": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+   "readAt": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+   "landed": true,
+   "film": {
+    "in": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+    "out": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+   },
+   "rough": {
+    "in": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+    "out": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+   }
+  },
+  "sal": {
+   "from": "7396dda57a3dfc869c8a2149048277dad556570c",
+   "readAt": "7396dda57a3dfc869c8a2149048277dad556570c",
+   "landed": true,
+   "whereMissing": "skip",
+   "film": {
+    "in": "d8ca9014976f53408dfd19e462cf0fc80789f165d39059f50c7575bd9d47224c",
+    "out": "120129b402d5b89f1dbf34081126acfec8a47c426d7241ff1ff9c0257054727c"
+   },
+   "rough": {
+    "in": "c48cb2a35a492ff10e63034ad7eefe29052fad5e82354518a53f09148b4e81b1",
+    "out": "e9947cac015a56b8273123eb0056f75b7e12db1c74a22e1c514fedbe4b8a8434"
+   }
+  }
+ }
+}
+
+== the tip: fit_head.py lines naming part 5's or the inside's colour
+pipeline/heads/vince/tripo/fit_head.py:204:        COL.append(acc(p["attributes"]["COLOR_0"])); TRI.append(acc(p["indices"]).reshape(-1, 3).astype(np.int64) + off)
+pipeline/heads/vince/tripo/fit_head.py:294:# the same for a colour read from his picture at a place inside one of his triangles: his colour times LOW_W plus LOW_ADD, both by the corners
+pipeline/heads/vince/tripo/fit_head.py:300:# the same column laid anew, ended inside the body's collar (lead's B1296 (2)): the press still takes the head onto the
+pipeline/heads/vince/tripo/fit_head.py:436:    Q = H_[(Kh == 5) & (np.sign(H_[:, 0]) == sgn)]
+pipeline/heads/vince/tripo/fit_head.py:480:    t = HIS["tri"]; t = t[(Kh[t] == 5).all(1)]; t = t[np.sign(H_[t[:, 0], 0]) == sgn]
+pipeline/heads/vince/tripo/fit_head.py:535:    t_ = HIS["tri"]; ok_ = (Kh[t_] == 5).all(1) & (np.sign(H_[t_[:, 0], 0]) == sgn); T_ = t_[ok_]; CO_ = HIS["co"][ok_]
+pipeline/heads/vince/tripo/fit_head.py:1377:            # of the mouth's lining by up to 0.5 mm, and the first build with this step (79752ce2) took their outward
+pipeline/heads/vince/tripo/fit_head.py:1379:            # of the lining. The lining, the teeth, the gums and the tongue are the mouth's builder's (lead's B1647).
+pipeline/heads/vince/tripo/fit_head.py:1797:    tall at 0.02 of its width from his left corner, 0.105 at 0.04 and 0.146 at 0.076, where F2's laugh reads 0.065 at 0.04 and
+pipeline/heads/vince/tripo/fit_head.py:1957:    strip on the mouth's floor, 0.04 of the opening's height against F2's 0.102). The fold is the skin behind the lips on the lower
+pipeline/heads/vince/tripo/fit_head.py:1975:    6, 0.86 mm). A face is a mix, and a mix carries the mouth's dark lining over a tooth where none of its shapes alone
+pipeline/heads/vince/tripo/fit_head.py:1976:    does: for 59 of the film's 61 points in the smile the nearest flesh was the lining, not showing skin. Mix by mix
+pipeline/heads/vince/tripo/fit_head.py:1977:    (presets.json's faces and more) the HIDDEN flesh gives way first: the lining's points and the skin's behind the lips
+pipeline/heads/vince/tripo/fit_head.py:2390:        cls = np.zeros(n_, dtype=np.int8); cls[(near < nH) & (A_K[np.minimum(near, nH - 1)] == 5) | hidden] = 1
+pipeline/heads/vince/tripo/fit_head.py:2440:                eye_ = (Kh[HIS["tri"][th]] == 5).any(1); cls[i_[eye_]] = 1; i_, th, wh, dh = i_[~eye_], th[~eye_], wh[~eye_], dh[~eye_]
+pipeline/heads/vince/tripo/fit_head.py:2528:    hid = (part[src_of] == 5) | ((part[src_of] == 0) & (st[src_of] == 2)); nms = list(Hd["names"]); fold = None; laid_ = None
+pipeline/heads/vince/tripo/fit_head.py:2537:    # open mouth. Only the lower row's own points move, only in y, only at rest: no shape, no gum, no tongue, no lining
+pipeline/heads/vince/tripo/fit_head.py:2609:    # nothing here (they and the lining are the mouth's builder's).
+pipeline/heads/vince/tripo/fit_head.py:2637:    lin = np.where(SKIN_RGB / 255 <= 0.04045, SKIN_RGB / 255 / 12.92, ((SKIN_RGB / 255 + 0.055) / 1.055) ** 2.4)
+pipeline/heads/vince/tripo/fit_head.py:2770:           "COLOR_0": put(G["col"], {np.dtype("uint16"): 5123, np.dtype("uint8"): 5121, np.dtype("float32"): 5126}[G["col"].dtype], "VEC4" if G["col"].shape[1] == 4 else "VEC3", normalized=G["col"].dtype.kind == "u")
+pipeline/heads/vince/tripo/fit_head.py:2837:    # collar the new column never enters the collar, so a cap from there to the foot inside would pass through the wall;

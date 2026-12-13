@@ -1,0 +1,119 @@
+== reads_6, 5:43 PM
+== the tip's tree: public/assets/men and any *head*.glb outside out/ and trials
+100644 blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555 2760148	public/assets/men/donnie-body.film.glb
+100644 blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e 1644264	public/assets/men/donnie-body.rough.glb
+100644 blob 402b828690d96d0d546b286cb39d9f9613a9eca1 7731296	public/assets/men/donnie-head.film.glb
+100644 blob f233a81f8c031ed720a31f012683bf6abed9f39f 3489212	public/assets/men/donnie-head.rough.glb
+100644 blob 6677ab79ec050b6ec5f2879f6bb0320cc1967659 6702452	public/assets/men/sal-body.film.glb
+100644 blob b0e8492d3daf48e93a7a797ca216e535fb0501ab 4391100	public/assets/men/sal-body.rough.glb
+100644 blob b069756197ec8d64b9c097c6580904c717657c3b 5451236	public/assets/men/sal-head.film.glb
+100644 blob f7e0655d1d6983b9ea745dc621edba57651bef6f 3397200	public/assets/men/sal-head.rough.glb
+100644 blob e6fdb2a63424cd57b013f6b403be5fbf3333b530 1949620	public/assets/men/vince-body.film.glb
+100644 blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53 1365800	public/assets/men/vince-body.rough.glb
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	public/assets/men/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	public/assets/men/vince-head.rough.glb
+100644 blob 601fe4f81869eb256181e0783df4e5bb686a7397  120171	pipeline/heads/vince/tripo/built/fit_head.json
+100644 blob 70479d29881703c12295eaeac71e36f1b89bf072   10959	pipeline/heads/vince/tripo/built/hairline_step.record.json
+100644 blob 8360fd4e8d64121e3f38c2fc7d630e0c727fc384    2076	pipeline/heads/vince/tripo/built/still_head.json
+100644 blob 4bcaaff2541e780a61e9c549424e8c0e0a355568 9989532	pipeline/heads/vince/tripo/built/vince-head.film.glb
+100644 blob b8de1b3f95d5de4ba7b3567688b892013957f8fc 3539896	pipeline/heads/vince/tripo/built/vince-head.rough.glb
+100644 blob 8f0f9405cd3bdc2754f9c832890ba6bc2c478d2f 1456652	pipeline/heads/vince/tripo/built/vince-tripo-still.film.glb
+100644 blob 32cdb874caed143e8f61bd933b09e347858c121f  391796	pipeline/heads/vince/tripo/built/vince-tripo-still.rough.glb
+100644 blob a5f14d5a6caea529bdc8cb7514ba8aaea1238c9c    1833	pipeline/mouth/built/bytes.json
+100644 blob 51ed97c26c105172f7c085d9eea9aaaa681d2917   20478	pipeline/mouth/built/donnie.film.json
+100644 blob 30dd24f882dccdfdb5f06d8664938721498abf40   14142	pipeline/mouth/built/donnie.film.look.json
+100644 blob 2635c71875d688531966436ce45ff3f19734f843     525	pipeline/mouth/built/donnie.film.nodes.json
+100644 blob 654f46cf7ef5b9ebb54048ecf8d082b5230307a5     773	pipeline/mouth/built/donnie.film.sweep.json
+100644 blob b65ffa08d96f3b63ebe6266f4dcf48cc05063696   11586	pipeline/mouth/built/donnie.rough.json
+100644 blob e3f2fe2e691dd341f2ac8dcdcea9375f86b08c05   13082	pipeline/mouth/built/donnie.rough.look.json
+100644 blob f3388cd3ee3053992871ebbdfa2c58d423e1dd72     522	pipeline/mouth/built/donnie.rough.nodes.json
+100644 blob 00eb16c880ba47015da69bb1ac859d594d8959c3     488	pipeline/mouth/built/donnie.rough.sweep.json
+100644 blob 0ea91c304a8372f2efb9023b70c77c9722d7e8e9    2017	pipeline/mouth/built/donnie.stills.json
+100644 blob 5fbaf10ba1ad84e790a379accd98ee286a6d784b  282068	pipeline/mouth/built/piece.film.npz
+100644 blob ffc0e770820d2b306a75f5bab63ae69c4a28218d    1140	pipeline/mouth/built/piece.json
+100644 blob 4ca116f5e40f94a787c438fa691053e2833e7855   64548	pipeline/mouth/built/piece.rough.npz
+100644 blob 210d9294885249708ba329c7907c98f1d6197af9   19119	pipeline/mouth/built/sal.film.json
+100644 blob dc283e0de971a10804e1c61b3d28597fdbe8e911   20323	pipeline/mouth/built/sal.film.look.json
+100644 blob f9cfc30d26603fe9e8d84c5aa2396cdfa937bd48    1194	pipeline/mouth/built/sal.film.sweep.json
+100644 blob 176a482fa158ebc6159f066ca1ad44944f0c81f1    2765	pipeline/mouth/built/sal.laughstrip.json
+100644 blob 6d0d4f9cd8dc7285f62bf2b03d9359ea1e34f9d0   19042	pipeline/mouth/built/sal.rough.json
+100644 blob 553349f11c3d3cedb0d34f7ce5c75bbef3b1b7a1   20285	pipeline/mouth/built/sal.rough.look.json
+100644 blob acd530db3424cf993e028245af5759019d4b190a   68391	pipeline/mouth/built/sal.rough.names.json
+100644 blob 09e9fdfd57188a95c774baffbeca16d819fb84c6    1186	pipeline/mouth/built/sal.rough.sweep.json
+== the tip: files (names only) under tests, src, scripts, tools, config that name vince's head or the built folder
+src/core/prefetch.ts
+src/scenes/men/holds.measured.json
+src/scenes/vince/built/glass.json
+src/scenes/vince/built/head.json
+src/scenes/vince/built/index.ts
+src/scenes/vince/built/shipped.ts
+src/scenes/vince/built/wear.ts
+tests/faces.b3670-vince-opening.test.ts
+tests/faces.config.test.ts
+tests/faces.eye-disc-drawn.test.ts
+tests/faces.head.vince.test.ts
+tests/faces.laugh-shapes.test.ts
+tests/faces.lips-gap-rest-sort.test.ts
+tests/faces.look-ease-turn.test.ts
+tests/faces.seat-cap-step.test.ts
+tests/faces.seat-head-turn.test.ts
+tests/faces.sheet-reader.test.ts
+tests/faces.vince-laugh-v1.test.ts
+tests/men.actlaugh.test.ts
+tests/men.headdrawn.test.ts
+tests/men.joinread.test.ts
+tests/men.pacebefore.test.ts
+tests/men.wrists60.test.ts
+tests/mouth.bake.test.ts
+tests/scene.men.heads.test.ts
+tests/scene.sal.b707-sip-look.test.ts
+tests/scene.vince.body.test.ts
+tests/scene.vince.loading.test.ts
+tests/ui.faceview.test.ts
+tools/render-portraits.mjs
+== the tip: files (names only) in pipeline/heads/vince/tripo and pipeline/mouth (not trials) that write a point colour
+pipeline/heads/vince/tripo/eye_lines.json
+pipeline/heads/vince/tripo/eye_lines.py
+pipeline/heads/vince/tripo/fit_head.py
+pipeline/heads/vince/tripo/lip_crest_paint.py
+pipeline/heads/vince/tripo/lip_shade.py
+pipeline/heads/vince/tripo/lip_shade_row.py
+pipeline/heads/vince/tripo/pair_ears.py
+pipeline/heads/vince/tripo/parts_trial/variant.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade2.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade3.py
+pipeline/heads/vince/tripo/scratch/b3009/lip_shade_row.py
+pipeline/heads/vince/tripo/scratch/b3009/tripo.json
+pipeline/heads/vince/tripo/scratch/chin_step_print.py
+pipeline/heads/vince/tripo/scratch/chin_texel.py
+pipeline/heads/vince/tripo/scratch/cl/colnear.py
+pipeline/heads/vince/tripo/scratch/cl/new/tri_paint.py
+pipeline/heads/vince/tripo/scratch/cl/parts/variant.py
+pipeline/heads/vince/tripo/scratch/cl/place_paint.py
+pipeline/heads/vince/tripo/scratch/corner_print.py
+pipeline/heads/vince/tripo/scratch/eye_mover.py
+pipeline/heads/vince/tripo/scratch/fit_head.full.py
+pipeline/heads/vince/tripo/scratch/fl/cr/tripo.json
+pipeline/heads/vince/tripo/scratch/fl/lmpaint.py
+pipeline/heads/vince/tripo/scratch/fl/ls/lip_shade.py
+pipeline/heads/vince/tripo/scratch/fl/ls/tripo.json
+pipeline/heads/vince/tripo/scratch/fl/maskhead.py
+pipeline/heads/vince/tripo/scratch/fl/maskloop.py
+pipeline/heads/vince/tripo/scratch/fl/maskmine.py
+pipeline/heads/vince/tripo/scratch/fl/pairdiff.py
+pipeline/heads/vince/tripo/scratch/fl/ringpaint.py
+pipeline/heads/vince/tripo/scratch/fl/row/lip_crest_paint.py
+pipeline/heads/vince/tripo/scratch/fl/shade.py
+pipeline/heads/vince/tripo/scratch/fold_print.py
+pipeline/heads/vince/tripo/scratch/lip_inner_edge_print.py
+pipeline/heads/vince/tripo/scratch/loops.py
+pipeline/heads/vince/tripo/scratch/normal_map_patch.py
+pipeline/heads/vince/tripo/scratch/paint_strip.py
+pipeline/heads/vince/tripo/scratch/red_parts_print.py
+pipeline/heads/vince/tripo/scratch/rest_inside_paint.py
+== my drawer: where the page takes the head from
+pipeline/mouth/trials/b7251/ldraw_b7251.mjs:39:  await page.route(`**/vince-head.${TIER}.glb*`, (route) => { heads.push(new URL(route.request().url()).pathname); return route.fulfill({ status: 200, contentType: "model/gl
+pipeline/mouth/trials/b7251/chain_b7251.sh:11:HR=/dev/shm/mi/b6374/draw/vince_tip.rough.glb; HF=$C/public/assets/men/vince-head.film.glb; TM=/dev/shm/mi/b6374/draw/tipmap.txt
+pipeline/mouth/trials/b7251/chain_b7251.sh:28:  for t in rough film; do git -C $C cat-file blob $TIP:public/assets/men/vince-head.$t.glb | python3 -c "
+pipeline/mouth/trials/b7251/chain_b7251.sh:44:  onepage film $HF $(git cat-file blob $TIP:public/assets/men/vince-head.film.glb | sha256sum | cut -c1-16) 750; e=$?

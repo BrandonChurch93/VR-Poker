@@ -1,0 +1,107 @@
+== reads_8, 5:44 PM
+== the tip: make_piece.py, lines with HOLLOW or the colours' write
+pipeline/mouth/make_piece.py:37:GUM = np.array([0.42, 0.115, 0.105]); GUM_EDGE = np.array([0.30, 0.07, 0.065])
+pipeline/mouth/make_piece.py:39:HOLLOW_LIP = np.array([0.30, 0.055, 0.05]); HOLLOW_MID = np.array([0.17, 0.028, 0.025]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
+pipeline/mouth/make_piece.py:184:        c = mesh.add([cen], part, np.array(mesh.col[last:last + n]).mean(0), 0.0 if upper else 1.0)
+pipeline/mouth/make_piece.py:239:            c = GUM_EDGE if (edge and between) else GUM
+pipeline/mouth/make_piece.py:333:HOLLOW_RINGS = [  # ring 0 is the head's own lip loop, made by fit_mouth.py
+pipeline/mouth/make_piece.py:345:    rings = HOLLOW_RINGS if tier == "film" else [HOLLOW_RINGS[i] for i in (0, 2, 4)]
+pipeline/mouth/make_piece.py:363:            c = HOLLOW_LIP + (HOLLOW_MID - HOLLOW_LIP) * smooth(0.0, 0.45, depth)
+pipeline/mouth/make_piece.py:364:            c = c + (HOLLOW_THROAT - c) * smooth(0.4, 1.0, depth)
+pipeline/mouth/make_piece.py:373:    c = mesh.add([THROAT], 5, HOLLOW_THROAT, 0.5, ring=len(rings) + 1, turn=0.0)
+pipeline/mouth/make_piece.py:452:            for i, c in enumerate(p["col"]):
+== the tip: fit_mouth.py, lines that write the piece's colour or texel
+pipeline/mouth/fit_mouth.py:432:                                   "colourOfTheirPoints": [[round(float(x), 3) for x in A["COLOR_0"][i][:3]] for i in np.unique(F[rows])] if "COLOR_0" in A else None}
+pipeline/mouth/fit_mouth.py:1164:    texel = np.array(fit.get("texelLinear", [1, 1, 1]), float)
+pipeline/mouth/fit_mouth.py:1165:    if "texelLinear" not in fit:
+pipeline/mouth/fit_mouth.py:1187:        if "COLOR_0" in A:
+pipeline/mouth/fit_mouth.py:1188:            own = own * np.asarray(A["COLOR_0"][loop_rows], float)[:, :3]
+pipeline/mouth/fit_mouth.py:1351:        elif k == "COLOR_0":
+pipeline/mouth/fit_mouth.py:1373:    if old_types.get("COLOR_0", {}).get("normalized") and report["colourOverOne"]:
+pipeline/mouth/fit_mouth.py:1375:        old_types["COLOR_0"] = {"type": old_types["COLOR_0"]["type"], "componentType": 5126}
+pipeline/mouth/fit_mouth.py:1416:                                                       "texelLinear": [float(x) for x in texel]}
+== the tip: fit/vince.json (whole, cut at 3,500 B)
+{
+ "man": "Vince",
+ "scale": 1.84,
+ "origin": [
+  -0.001,
+  -0.1108,
+  0.0506
+ ],
+ "pitchDegrees": 0,
+ "lowerShiftMm": [
+  0,
+  0,
+  0
+ ],
+ "lowerFollowsLip": 0.0,
+ "seat": {
+  "yawDegrees": -46.27,
+  "upM": 0.02,
+  "distanceM": 1.2427,
+  "note": "the player's eye [0,1.25,0.898] from Vince's mouth [-0.859,1.23,0]; he faces +x, so the eye is 46 degrees to his right"
+ },
+ "faces": {
+  "laugh": {
+   "mouthSmileLeft": 1.0,
+   "mouthSmileRight": 1.0,
+   "cheekSquintLeft": 0.5,
+   "cheekSquintRight": 0.5,
+   "eyeSquintLeft": 0.57,
+   "eyeSquintRight": 0.57,
+   "noseSneerLeft": 0.11,
+   "noseSneerRight": 0.11,
+   "jawOpen": 0.5,
+   "mouthLowerDownLeft": 0.5,
+   "mouthLowerDownRight": 0.5,
+   "mouthUpperUpLeft": 0.16,
+   "mouthUpperUpRight": 0.16
+  },
+  "smile": {
+   "mouthSmileLeft": 0.65,
+   "mouthSmileRight": 0.65,
+   "cheekSquintLeft": 0.42,
+   "cheekSquintRight": 0.42,
+   "eyeSquintLeft": 0.2,
+   "eyeSquintRight": 0.2,
+   "browOuterUpLeft": 0.1,
+   "browOuterUpRight": 0.1,
+   "browInnerUp": 0.08
+  },
+  "jawOpen1": {
+   "jawOpen": 1.0
+  },
+  "aa": {
+   "viseme_aa": 1.0
+  },
+  "PP": {
+   "viseme_PP": 1.0
+  },
+  "pucker": {
+   "mouthPucker": 0.5
+  },
+  "frown": {
+   "mouthFrownLeft": 0.86,
+   "mouthFrownRight": 0.86
+  },
+  "aaWidest": {
+   "viseme_aa": 1.0,
+   "jawOpen": 0.749
+  },
+  "laughGame": {
+   "mouthSmileLeft": 1.0,
+== the tip: fit_head.py 2600-2612
+        lap(f"{name} the skin round the mouth's corners: " + json.dumps(corner))
+    # Speech's shapes (lead's B1859 (2)): they came over from the old head with the fold going with its lip as one piece, so the
+    # fold that tucks behind the other lip at rest hangs in the opening once the shape parts the lips (MEASURED in viseme_aa at 1
+    # on the pair of a291090d: rough, 59 of the upper lip's fold points under its rim, the deepest 8.2 mm, and 36 of the lower's
+    # over its rim, 6.4 mm; film 312, 6.82 mm and 171, 10.5 mm). The lips' folds' own rule, read in the shape itself at 1 and
+    # carried by that shape alone: no showing point moves, nothing moves at rest, no other shape moves. Each lip's edges are held
+    # to the head's own tear rule against the shape AS IT CAME, read for both lips before either fold is made: a first trial
+    # that read the lower lip's after the upper's lift left 36 edges between the two folds over the rule on film and 2 on rough.
+    # The teeth's and the tongue's points that stand in the flesh in the shape at 1 are counted before and after and moved by
+    # nothing here (they and the lining are the mouth's builder's).
+    speech = None
+    if K.get("speechFolds"):
+        SF = K["speechFolds"]; speech = {}

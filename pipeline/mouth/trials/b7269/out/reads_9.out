@@ -1,0 +1,63 @@
+== reads_9, 5:44 PM
+== the tip: tests (names, counts of lines) that read the four records that hold the heads' hashes
+tests/faces.blind-sheet-tool.test.ts:4
+tests/faces.config.test.ts:6
+tests/faces.head.vince.test.ts:16
+tests/faces.shapes-left-out.test.ts:3
+tests/faces.strand-tile.test.ts:1
+tests/men.collarband.test.ts:1
+tests/men.cuts.test.ts:3
+tests/men.headdrawn.test.ts:4
+tests/men.rowswhole.test.ts:5
+tests/men.sipaim.test.ts:10
+tests/men.sipcuts.test.ts:1
+tests/men.test.ts:1
+tests/pipeline.mouth.bytes.test.ts:3
+tests/scene.men.holds.test.ts:5
+== the tip: src/scenes/vince/built/head.json lines 1-14
+{
+ "about": "Made by `npx tsx src/scenes/men/headtable.tool.ts` from the body's and the head's files. Do not edit by hand. For world.men.<man>.headDrawn (src/scenes/men/headsum.ts; the lead's B2943 (2), B2948, B3338 (1)). `spine`: the bones from the first to `ch
+ "from": {
+  "body.film": "public/assets/men/vince-body.film.glb blob e6fdb2a63424cd57b013f6b403be5fbf3333b530",
+  "body.rough": "public/assets/men/vince-body.rough.glb blob 7f999dd3f3284f58b2e1ee5c73d00924ab889b53",
+  "head.film": "public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568",
+  "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
+ },
+ "spine": [
+  "hips",
+  "spine_1",
+  "spine_2",
+  "chest"
+ ],
+== the tip: src/scenes/men/holds.measured.json lines 1-8, lips.measured.json lines 1-8
+{
+  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the files named in `files` (sha256): what the table's one glass does in each man's right hand by the rows of his glass.json, carried as the table carries Sal's (`salSipGlassPose`: rigidl
+  "files": {
+    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+    "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+{
+  "about": "Made by `npm run men:holds`. Do not edit by hand. MEASURED on the head and body files named in src/scenes/men/holds.measured.json `files` (each set's `head` here is its head file's sha256): for each sip, at the held step where the rim's lowest poin
+  "Vince": {
+    "rough": {
+      "head": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+      "lipsInHeadMm": [
+        -0.7,
+        -109.8,
+== the tip: tests that name a point colour or the inside's dark on vince's head
+tests/faces.head.vince.test.ts:675:      // head's own draw (skin, teeth, gums, tongue, lining) as the face poses it.
+tests/faces.head.vince.test.ts:862:    // step's showing part back to nothing, and a291090d reads 0.105 and 0.146 here on film. The row stands as it was written,
+tests/faces.head.vince.test.ts:892:    // eyes. Printed and not asked: cells of the lining and of the skin behind the lips (the dark between shut lips).
+tests/faces.head.vince.test.ts:905:      const NAMES = ["nothing", "the showing skin", "the skin behind the lips", "the upper teeth", "the lower teeth", "the gums", "the tongue", "the lining", "another part"] as const;
+tests/faces.head.vince.test.ts:996:    it.skipIf(!there)("at rest none of the mouth's light parts shows between the lips: 0 cells of a tooth, the gums or the tongue, with no weight and in his resting face, from the front and from 
+tests/faces.head.vince.test.ts:1007:              `; not asked: the lining ${c["the lining"]}, the skin behind the lips ${c["the skin behind the lips"]}, nothing ${c["nothing"]}`,
+tests/faces.laugh-shapes.test.ts:238:  //   built 57d1c55d (all points under painted brow, incl. _PART 7, B1527 (3)): L -0.0119 film / -0.0117 rough, R -0.0118 film / -0.0117 rough.
+tests/men.headdrawn.test.ts:84:/** The file of a man's part with its blob as git names it (the lead's B1774 (3), B1854 (3)). */
+== the tip: lines in pipeline/heads/vince/tripo (py at top, tripo.json) and pipeline/mouth/fit/vince.json naming 10, 2, 2 or its linear 0.039
+pipeline/heads/vince/tripo/neck_sheet.py:65:           "reader": {"tool": "pipeline/heads/vince/tripo/neck_read.py on the world places the page dumped with each picture", "before": {f: read("before", t, f) for f in FACES}, "now": 
+pipeline/heads/vince/tripo/pair_blink.py:43:                          "eyeballsTurnAsDrawn": rec["eyeballsTurnAsDrawn"], "headMountPitchDownDeg": rec["headMountPitchDownDeg"], "pageErrors": rec["pageErrors"], "tool": rec["tool"]})
+pipeline/heads/vince/tripo/pair_blink.py:62:           "theReadersRowsAtItsOwnFieldOfView": {"tool": "Donnie's head's builder's floor_rows.py and eye_seen.py, as they stand on agent/head-donnie at 5a67929f, unchanged; read on the 
+pipeline/heads/vince/tripo/scratch/hc.py:25:meas = {"hairlineMeasure": {"tool": "pipeline/heads/vince/hairline_measure.py", "thisCommit": now, "at233d9335": was}}
+pipeline/heads/vince/tripo/scratch/rough_brow_normal.py:92:            json.dump({"what": "the trial rough brow normal: the rough file's normal picture eased between the eyes; nothing else changes; film is not touched", "tool": he

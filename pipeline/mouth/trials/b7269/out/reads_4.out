@@ -1,0 +1,99 @@
+== reads_4, 5:43 PM
+== look.py 160-235
+        n = np.cross(P[F[:, 1]] - P[F[:, 0]], P[F[:, 2]] - P[F[:, 0]]); n /= np.maximum(np.linalg.norm(n, axis=1, keepdims=True), 1e-12)
+        lit = 0.35 + 0.65 * np.clip(np.abs(n @ np.array([0.25, 0.45, 0.86])), 0, 1)
+        img = np.zeros((H, W, 3)); img[:] = (0.0, 0.9, 0.0)
+        hit = ids >= 0
+        img[hit] = col[F[ids[hit], 0]] * lit[ids[hit], None]
+        img[hit & ~front] = (1.0, 0.0, 1.0)
+        img[outside] = (0.0, 1.0, 1.0)                    # the piece seen outside the lips' outline
+        img = np.clip(img, 0, 1) ** (1 / 2.2)
+        Image.fromarray((img * 255).astype(np.uint8)).resize((W * 2, H * 2), Image.LANCZOS).save(png)
+    return out
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--man", required=True); ap.add_argument("--tier", required=True); ap.add_argument("--glb", required=True)
+    ap.add_argument("--faces", default=None); ap.add_argument("--views", default="seat,front,left34,right34"); ap.add_argument("--png", default=None)
+    ap.add_argument("--out", default=None)
+    a = ap.parse_args()
+    fit = json.load(open(os.path.join(HERE, "fit", f"{a.man}.json")))
+    if "seat" in fit:   # where the player's eye is from this man's mouth (Sal's stands above; the others sit to the sides)
+        global DIST
+        DIST = fit["seat"]["distanceM"]; VIEWS["seat"] = (fit["seat"]["yawDegrees"], fit["seat"]["upM"], 3.0)
+    g, b = glbio.load(a.glb); draw = glbio.read_draw(g, b, fit.get("headNode", "head"))
+    part = np.round(draw["attrs"]["_PART"][:, 0]).astype(int)
+    F = draw["idx"]
+    n_add = draw["mesh"]["extras"]["mouthInside"]["points"]; L = draw["mesh"]["extras"]["mouthInside"]["loopPoints"]
+    loop_rows = np.arange(len(part) - L, len(part))
+    col = None
+    if "COLOR_0" in draw["attrs"]:
+        col = draw["attrs"]["COLOR_0"][:, :3].astype(float).copy()
+        tx = np.array(draw["mesh"]["extras"]["mouthInside"].get("texelLinear", [1, 1, 1]))
+        piece = np.arange(len(part)) >= len(part) - n_add
+        col[piece] *= tx; col[~piece] = (0.55, 0.36, 0.27)
+    faces = {"rest": {}, **fit.get("faces", {})}
+    res = {}
+    for nm in (a.faces.split(",") if a.faces else faces):
+        for view in a.views.split(","):
+            png = f"{a.png}.{nm}.{view}.png" if a.png else None
+            res[f"{nm}.{view}"] = look(draw, faces[nm], view, part, loop_rows, png, col)
+    if a.out:
+        json.dump(res, open(a.out, "w"), indent=1)
+    print(json.dumps(res))
+
+
+if __name__ == "__main__":
+    main()
+== look.py: who calls, colour words
+pipeline/mouth/make_piece.py:37:GUM = np.array([0.42, 0.115, 0.105]); GUM_EDGE = np.array([0.30, 0.07, 0.065])
+pipeline/mouth/make_piece.py:38:TONGUE = np.array([0.36, 0.085, 0.085]); TONGUE_ROOT = np.array([0.16, 0.03, 0.03])
+pipeline/mouth/make_piece.py:39:HOLLOW_LIP = np.array([0.30, 0.055, 0.05]); HOLLOW_MID = np.array([0.17, 0.028, 0.025]); HOLLOW_THROAT = np.array([0.012, 0.002, 0.002])
+pipeline/mouth/make_piece.py:175:    w = w * (1 + rng.uniform(-0.035, 0.035)); h = h * (1 + rng.uniform(-0.05, 0.04)); edge_y = edge_y + rng.uniform(-0.28, 0.28) * (0.0 if upper and UPPER_EDGE_EVEN else 1.0)
+pipeline/mouth/make_piece.py:177:    tint = 1 + rng.uniform(-0.04, 0.03)
+pipeline/mouth/look.py:10:#   python3 pipeline/mouth/look.py --man sal --tier film --glb public/assets/men/sal-head.film.glb [--png out.png]
+== c79: tip there?
+commit
+d3a519d4e
+== the tip's tree: files with vince in the name
+100644 blob 5c2390d9d482d48b3754dc42594a19539d9c6f5a   19107	kit/notes/blind-vince-head-faces.md
+100644 blob 2f5f3e92be07bdd230a55dce366d2c6f870a7fb9 3838915	out/faces_laugh/b871/b871_sal_vince_3x_sheet.png
+100644 blob 254e84f18edcbd30ee30b73662f41c2cad21ada3  597014	out/faces_laugh/b871/overlay_vince.png
+100644 blob 5e95b1347f48b17272d05c4db4ad99fc0c5e43fa  385452	out/faces_laugh/b871/vince_C6.21_laugh_rough_seat.mp4
+100644 blob 094022b70f96aa9efd5170b01085d61353eb5cdd  614268	out/faces_laugh/b871/vince_film_front_laugh.png
+100644 blob 9c5b0b79cb61215e9c1e34e3c4b972c00fd2e188  591915	out/faces_laugh/b871/vince_film_seat_laugh.png
+100644 blob cd6e3f34e449cc339729b455f427565d9e872832  582278	out/faces_laugh/b871/vince_rough_front_laugh.png
+100644 blob 1953ce06d8717c93b673e7decb0e7b253688b9a0  536916	out/faces_laugh/b871/vince_rough_seat_laugh.png
+100644 blob c59d745f06dffa0135e017866635db6504315fae  533083	out/faces_laugh/b883/vince_C6.21_cutC_laugh_rough_seat.mp4
+100644 blob ec8f5f00171dd05a0584cb413c79218cec54fce6   97193	out/tripo_heads/b1175/film_laugh_peak_vince_3x.jpg
+100644 blob 2d1cf62d03ab7616d7b7711b413cb8ba5755b8f0   96425	out/tripo_heads/b1175/film_rest_vince_3x.jpg
+100644 blob fc7fe51a6d2e85e875995a493f91043fa2c8c0b5   96039	out/tripo_heads/b1175/rough_laugh_peak_vince_3x.jpg
+100644 blob 2c2bf717dfe6771b14620eabf9e526561e6d2655   95031	out/tripo_heads/b1175/rough_rest_vince_3x.jpg
+100644 blob 681ffa49ff89a481ebdb8d4f841024496acc0a77  352727	out/tripo_heads/b1189/vince_C6.21_laugh_rough_seat.mp4
+100644 blob f1f6b109a1c0602563311682375143a75fabee94  108793	out/tripo_heads/b1218_merge2/film_rest_vince_3x.jpg
+100644 blob 94ed267dcfc8a346ee738ecc5bd47a8787179eb1  105752	out/tripo_heads/b1218_merge2/rough_rest_vince_3x.jpg
+100644 blob c922b053a7b3819a41c318449f79b31f74c56662    1737	pipeline/heads/vince/README.md
+100644 blob cfe7caaec3a79107b1a25ec92c4530f19276a681   57464	pipeline/heads/vince/__pycache__/export_head.cpython-314.pyc
+100644 blob 4c1bae7e69949e2c9940a2350e93dcc51bdcb554   15147	pipeline/heads/vince/__pycache__/maps.cpython-313.pyc
+100644 blob 981c3d4b1f88a72632bf63d687f6cab10057e3bf   17967	pipeline/heads/vince/__pycache__/maps.cpython-314.pyc
+100644 blob f060ebaf096418e67cf617b096954ac782beacc3    8877	pipeline/heads/vince/backs.py
+100644 blob a20e07480fe495446356906f54451e4fc5e5f192   13763	pipeline/heads/vince/bake_normal.py
+100644 blob e5a4041995b0ab68944a48ed8e6849e86a555296    8898	pipeline/heads/vince/blind_pack.py
+100755 blob f80e82193fd99035de07916c962e552d46594615    1700	pipeline/heads/vince/blind_pack.sh
+100644 blob 3e429e8f70aeb90c8c96b1dedf487562510b91ca    4904	pipeline/heads/vince/brow_measure.py
+100644 blob 0d7234f51e0ed0c3f1e328a1428a6607bede758f   18301	pipeline/heads/vince/build_geometry.py
+100644 blob 94193a551d06534eedc50d97421bc3fca55b071f   72330	pipeline/heads/vince/export_head.py
+100644 blob fc2637972e2f976ae593bf26c8e58bfe2855e92b    9555	pipeline/heads/vince/eye_measure.py
+100644 blob b73a434dd4a4ccca2205651c1e0002e3ae99fd15    4925	pipeline/heads/vince/face_pair.py
+100755 blob 1935602c8b9862cc7a0ec413c3366ab8e87316aa    2008	pipeline/heads/vince/face_pair.sh
+100644 blob 495985ade8b15e98f4032ad7fb10dab291405b7a    4595	pipeline/heads/vince/faces.json
+100644 blob 2f45f812298217fa18e2cc99ca9698d2f9381dab  125628	pipeline/heads/vince/finish_head.py
+100644 blob 0ef0335c6ac027268d5ca613d9a4f308709ab17d   70330	pipeline/heads/vince/fit_points.json
+100644 blob 803c230eaf2a2066dc4fa73b7cd2be0bbeba8452    3593	pipeline/heads/vince/fit_points.py
+100644 blob 406d6bd9a8ad7c81de971b915d7df4dcc84a64a6    4691	pipeline/heads/vince/generated/__pycache__/load.cpython-314.pyc
+100644 blob 7467cbcaf38e4c8090e688d7d01909b97970ff87     242	pipeline/heads/vince/generated/cuts.json
+100644 blob 4d9a1b343c61aafa6c4d3c6b91ca422db6262076    1761	pipeline/heads/vince/generated/load.py
+100644 blob b4e3eca032e791fd49751862704a9b8dd9fa7784   14496	pipeline/heads/vince/generated/measure.py
+100644 blob 70e45b6e1bcfe737e2a06d4888ea31fab0174970    3895	pipeline/heads/vince/generated/outline_camera.py
+100644 blob d6c8a90d0222a45e92f037648f0add1a8c6bc19d    3236	pipeline/heads/vince/generated/outline_picture.py
