@@ -2020,3 +2020,5 @@ B7610 answered, the second builder, 3:50 AM MT Dec 13. MISSES FIRST: by my recko
 (ii) 108 to 125 s, bound 156; memory before 4,900 MB; least 2,150 to 2,400.
 (iii) Stop under 1,600 MB, memory or root.
 Paper c707ae237; item 318 e58c5b6da. Root free 2121 MB. Guard: his band differs from my reckoning. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 3:50 AM MT Dec 13, high priority, delivered; the words above, 147 by wc -w.

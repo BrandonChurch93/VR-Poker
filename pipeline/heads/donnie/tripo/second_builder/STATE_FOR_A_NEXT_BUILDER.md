@@ -6369,3 +6369,33 @@ reckoned back against W drawn) I expect within 5 percent on level.
 ## B7610 6: on paper, zero starts, 3:49 AM MT Dec 13 (B7610; item 318)
 
 Paper B7610_6_ONE_SHORT_PAPER.md at c707ae237; records b7610_reckoning.reads.json, b7610_reckoning.E1p2.reads.json; tool b7610.driver.py; text b7610_env.sh (run L20); script b7610_start.sh (parsed by bash -n only, NOT RUN; run it under timeout 156 with the granting ruling as argument 1). His seven lines are kept in scratch at /dev/shm/s1/lb7607_s6iii.txt and lb7607_line51.txt. No start stands granted.
+
+## End of turn, 3:50 AM MT Dec 13 (B7610 answered; mail delivered)
+
+By pgrep 0 run. Root free 2121 MB; memory available 5059 MB; /dev/shm used
+2114 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines, read only.
+NO start stands granted. Zero starts this turn. The ONE read of B7610 5
+is SPENT (his lines 46 to 52; no further read of his papers stands
+granted). Paper B7610_6_ONE_SHORT_PAPER.md at c707ae237; item 318 at
+e58c5b6da; mail words at faf76a618. The start I would ask, NOT RUN:
+pgrep, root and memory printed first, then from my folder
+"timeout 156 bash b7610_start.sh '<the ruling>'" as the one foreground
+command; the still comes as /dev/shm/s1/b7610/L20.L20.film.night.later
+.s3.t190.png, the record L20.record.json, the watch watch.log; read it
+with b7555.driver.py (S=L20:<still>) as in B7603. If the record's
+"found" for /src/world/lights.ts is not 1, no still is drawn.
+A fetch was made: branch agent/world-light-b7607-paper alone, gc.auto 0
+for that command; FETCH_HEAD dee6f4d74; no gc, repack or prune.
+Misses not in the mail (they are in the paper): the reckoning's model
+is one direct light per px and its check ran 25 under on W's 719; the
+patch's forecast is wide (the light's strength there is 0.12 or 1.2);
+how I made the one read (his whole paper to scratch, removed but for
+seven lines). Misses in no paper: the mail's first draft ran 165 words
+and failed my gate (cut to 147 before any commit) a FIFTH time in this
+session's turns; my tool's first push lacked one line (Hl) that
+py_compile did not catch, set right and pushed before its first run;
+the first reckoning ran BEFORE its record was pushed (the tool, rule
+and forecast were pushed first; the record went with the next commit);
+my forecast of the reckoning held (760 in 600 to 900; 0.2195 in 0.19 to
+0.24); "355 letters" in the paper are bytes of the line by node's
+length.
