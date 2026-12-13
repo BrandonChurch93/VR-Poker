@@ -1,0 +1,94 @@
+ROW 1 (nothing in the ring), l.91:
+ today's rule
+   places: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 12, 13, 14, 15]
+   by the fall-back: none
+ the form as typed (levels in list order)
+   places: [0, 1, 2, 3, 6, 7, 9, 12, 15, 17, 23, 28, 36, 44, 49]
+   by the fall-back: none
+ the form with levels in the order sent (my sum2's reading)
+   places: [0, 1, 2, 4, 6, 9, 14, 27, 44, 15, 28, 36, 23, 48, 49]
+   by the fall-back: none
+   as typed: 11 of 15 differ; the first is piece 4 (Donnie.11): place 6 for 4, 0.03629091841339233 m apart
+   order sent: 12 of 15 differ; the first is piece 3 (Donnie.10): place 4 for 3, 0.05870226826344990 m apart
+HIS STACK at (0.0, 0.09), his own: today's rule
+   places: [2, 5, 7, 10, 12, 15, 17, 18, 20, 23, 25, 26, 28, 31, 33]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 52.2, Vince.14 50.4, Vince.12 14.4, Vince.13 17.4, Vince.10 89.1, Vince.11 68.2, Sal.14 88.1, Sal.12 26.2, Sal.13 75.6, Sal.10 30.5, Sal.11 58.0
+HIS STACK at (0.0, 0.09), his own: the form as typed
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+HIS STACK at (0.0, 0.09), his own: the form, the fall-back also 3 mm from what lies in the ring
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+HIS STACK at (0.0, 0.09) taken where it lies: today's rule
+   places: [2, 5, 7, 10, 12, 15, 17, 18, 20, 23, 25, 26, 28, 31, 33]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 52.2, Vince.14 50.4, Vince.12 14.4, Vince.13 17.4, Vince.10 89.1, Vince.11 68.2, Sal.14 88.1, Sal.12 26.2, Sal.13 75.6, Sal.10 30.5, Sal.11 58.0
+HIS STACK at (0.0, 0.09) taken where it lies: the form as typed
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+HIS STACK at (0.0, 0.09) taken where it lies: the form, the fall-back also 3 mm from what lies in the ring
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+HIS STACK at (0.11, 0.045), his own: today's rule
+   places: [0, 1, 2, 4, 6, 7, 9, 10, 12, 14, 15, 17, 20, 22, 23]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 36.7, Donnie.11 3.7, Vince.14 46.6, Vince.12 33.0, Vince.13 6.7, Vince.10 30.5, Vince.11 37.0, Sal.14 13.0, Sal.12 71.3, Sal.13 67.6, Sal.10 59.4, Sal.11 25.0
+HIS STACK at (0.11, 0.045), his own: the form as typed
+   places: [0, 1, 2, 6, 7, 5, 10, 15, 8, 9, 14, 27, 30, 48, 56]
+   by the fall-back: ['Vince.14 (piece 5, place 5)', 'Vince.10 (piece 8, place 8)', 'Vince.11 (piece 9, place 9)']
+   gap to his stack, mm: Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 3.7, Donnie.11 46.6, Vince.14 0.0, Vince.12 6.7, Vince.13 13.0, Vince.10 0.0, Vince.11 33.0, Sal.14 37.0, Sal.12 40.6, Sal.13 64.9, Sal.10 47.3, Sal.11 60.9
+HIS STACK at (0.11, 0.045), his own: the form, the fall-back also 3 mm from what lies in the ring
+   places: [0, 1, 2, 6, 7, 9, 14, 17, 22, 38, 46, 12, 20, 25, 28]
+   by the fall-back: ['Vince.14 (piece 5, place 9)']
+   gap to his stack, mm: Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 3.7, Donnie.11 46.6, Vince.14 33.0, Vince.12 37.0, Vince.13 71.3, Vince.10 59.4, Vince.11 67.7, Sal.14 69.8, Sal.12 30.5, Sal.13 67.6, Sal.10 76.4, Sal.11 35.4
+HIS STACK at (0.11, 0.045) taken where it lies: today's rule
+   places: [1, 2, 4, 6, 7, 9, 10, 12, 14, 15, 17, 20, 22, 23, 25]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 11.8, Donnie.12 21.3, Donnie.13 36.7, Donnie.10 3.7, Donnie.11 46.6, Vince.14 33.0, Vince.12 6.7, Vince.13 30.5, Vince.10 37.0, Vince.11 13.0, Sal.14 71.3, Sal.12 67.6, Sal.13 59.4, Sal.10 25.0, Sal.11 76.4
+HIS STACK at (0.11, 0.045) taken where it lies: the form as typed
+   places: [1, 2, 4, 6, 14, 7, 8, 9, 17, 22, 38, 30, 43, 51, 59]
+   by the fall-back: ['Vince.14 (piece 5, place 7)', 'Vince.12 (piece 6, place 8)', 'Vince.13 (piece 7, place 9)']
+   gap to his stack, mm: Donnie.14 11.8, Donnie.12 21.3, Donnie.13 36.7, Donnie.10 3.7, Donnie.11 37.0, Vince.14 46.6, Vince.12 0.0, Vince.13 33.0, Vince.10 71.3, Vince.11 59.4, Sal.14 67.7, Sal.12 64.9, Sal.13 99.3, Sal.10 70.9, Sal.11 67.2
+HIS STACK at (0.11, 0.045) taken where it lies: the form, the fall-back also 3 mm from what lies in the ring
+   places: [1, 2, 4, 6, 14, 7, 9, 17, 22, 25, 30, 36, 15, 23, 28]
+   by the fall-back: ['Vince.14 (piece 5, place 7)', 'Vince.12 (piece 6, place 9)']
+   gap to his stack, mm: Donnie.14 11.8, Donnie.12 21.3, Donnie.13 36.7, Donnie.10 3.7, Donnie.11 37.0, Vince.14 46.6, Vince.12 33.0, Vince.13 71.3, Vince.10 59.4, Vince.11 76.4, Sal.14 64.9, Sal.12 47.8, Sal.13 13.0, Sal.10 25.0, Sal.11 35.4
+VARIANT B (iii): the form, then ONE pass by today's rule (3 mm from the ring's things and the cards, no level asked), then the fall-back as it is:
+ row 1
+   places: [0, 1, 2, 3, 6, 7, 9, 12, 15, 17, 23, 28, 36, 44, 49]
+   by the fall-back: none
+   row 1 the same places as the form as typed: True
+ his stack at (0.0, 0.09), his own
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+   least gap 6.7 mm; two pieces at one place: False
+ his stack at (0.0, 0.09) taken
+   places: [2, 5, 7, 10, 15, 18, 31, 39, 52, 60, 65, 23, 28, 36, 44]
+   by the fall-back: none
+   gap to his stack, mm: Donnie.14 20.3, Donnie.12 6.7, Donnie.13 44.9, Donnie.10 28.9, Donnie.11 50.4, Vince.14 17.4, Vince.12 30.5, Vince.13 57.0, Vince.10 93.1, Vince.11 46.7, Sal.14 95.0, Sal.12 68.2, Sal.13 75.6, Sal.10 78.0, Sal.11 70.9
+   least gap 6.7 mm; two pieces at one place: False
+ his stack at (0.11, 0.045), his own
+   places: [0, 1, 2, 6, 7, 9, 14, 17, 22, 38, 46, 12, 20, 25, 28]
+   by the fall-back: ['Vince.14 (piece 5, place 9, by the pass of today)']
+   gap to his stack, mm: Donnie.14 12.6, Donnie.12 11.8, Donnie.13 21.3, Donnie.10 3.7, Donnie.11 46.6, Vince.14 33.0, Vince.12 37.0, Vince.13 71.3, Vince.10 59.4, Vince.11 67.7, Sal.14 69.8, Sal.12 30.5, Sal.13 67.6, Sal.10 76.4, Sal.11 35.4
+   least gap 3.7 mm; two pieces at one place: False
+ his stack at (0.11, 0.045) taken
+   places: [1, 2, 4, 6, 14, 7, 9, 17, 22, 25, 30, 36, 15, 23, 28]
+   by the fall-back: ['Vince.14 (piece 5, place 7, by the pass of today)', 'Vince.12 (piece 6, place 9, by the pass of today)']
+   gap to his stack, mm: Donnie.14 11.8, Donnie.12 21.3, Donnie.13 36.7, Donnie.10 3.7, Donnie.11 37.0, Vince.14 46.6, Vince.12 33.0, Vince.13 71.3, Vince.10 59.4, Vince.11 76.4, Sal.14 64.9, Sal.12 47.8, Sal.13 13.0, Sal.10 25.0, Sal.11 35.4
+   least gap 3.7 mm; two pieces at one place: False
+WHY THE 97 RUN OUT, piece 5 (Vince.14), the form as typed:
+  his stack at (0.0, 0.09), his own:
+   piece 5, places 5 to 101: held 4, nearer than 3 mm to a card 27, nearer than 3 mm to his stack 46, crossing a heap stack at its level or higher 82 (that alone 45); heap levels [1, 1, 2, 3, 4]
+  his stack at (0.0, 0.09) taken:
+   piece 5, places 6 to 102: held 3, nearer than 3 mm to a card 27, nearer than 3 mm to his stack 46, crossing a heap stack at its level or higher 84 (that alone 46); heap levels [1, 1, 2, 3, 4, 1]
+  his stack at (0.11, 0.045), his own:
+   piece 5, places 5 to 101: held 2, nearer than 3 mm to a card 27, nearer than 3 mm to his stack 33, crossing a heap stack at its level or higher 94 (that alone 48); heap levels [1, 1, 2, 3, 4]
+  his stack at (0.11, 0.045) taken:
+   piece 5, places 6 to 102: held 2, nearer than 3 mm to a card 27, nearer than 3 mm to his stack 33, crossing a heap stack at its level or higher 92 (that alone 48); heap levels [1, 2, 1, 3, 4, 1]
