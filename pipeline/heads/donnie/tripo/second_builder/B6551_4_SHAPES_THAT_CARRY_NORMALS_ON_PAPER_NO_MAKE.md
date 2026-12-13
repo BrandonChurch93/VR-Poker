@@ -15980,3 +15980,71 @@ FORECAST for (2): K1 skin's largest patch over 2,000 of the
 K3 rim of hair 200 to 700; K4 the read under 20 s.
 No head file, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7255: the still at rest and the deep red by part: the start and the reads, written 5:04 PM MT Dec 12: item 277
+B7255, the start and the reads. ONE start made; none other.
+MISSES FIRST.
+(a) AT REST HE DOES NOT FACE THE SEAT. The eye was turned to
+face him, but at rest he looks across the table: the seat
+sees him from his right side. The approved rest face is a
+front view, so the width is NOT a fair count. I did not
+foresee it; H1 is not judged.
+(b) H2 FELL: 2,144 deep red px, over my 900.
+(c) H4's root part FELL: root stood 6 MB lower at its least
+(2,210 to 2,204), 2,211 after.
+(d) Items 274 and 275 read the file in references/approved;
+from item 276 on a copy under deliver/ is read.
+(e) That he does not move is read from the page's state, not
+from two pictures. The aim was a guess of a few cm.
+(f) The deep red box and the line's box are both filled:
+each count is a floor.
+THE START (still_at_rest_turned_to_face_him.tool.mjs
+c6398fdf; record b7255_still_at_rest.record.json 6ee0a971):
+memory 4,341 MB and root 2,211 MB printed before; pgrep 0.
+The page answered donnie-head.film.glb db9ba1f1, 7,731,296
+B. THE MOMENT, as named: tick 190 of night.later, seed 3:
+his line E3.04 ran to tick 130; from tick 140 no line, action
+idle (variant 0), no tells, temper 0, nobody speaking; held
+60 ticks. The still: 76ae4be2, 2,781,166 B, 1920x1080, under
+/dev/shm/s1/b7255, not committed. The run: 122.2 s (ready
+13.5, drawn 121.1); least memory 1,683 MB at 33.2 s. After:
+pgrep 0; the join's tree status 0 lines.
+THE THREE COUNTS against the copy at s = 0.317 (near pupil
+960.3,514.0; 33.0 rows to the moustache over 104.1):
+WIDTH at the cheek row, rows 535 to 545: 161 px (columns 915
+to 1075, his ear in it) against 111.9: +49.1; not fair, (a).
+DEEP RED (G under 100.0), box 940,1040,520,590: 2,144 px,
+the box filled; the copy at s 2 and 60. By part (b7255_deep_
+red_by_part.at_rest_t190.json a2b5e88e): skin 1,981, of it
+one joined patch of 1,915 px in columns 989 to 1040, rows
+533 to 590, mean colour 162.9, 89.8, 62.5; rim of hair 116;
+inside of the mouth 43; lips 4; ear 0; cloth 0.
+DARK LINE under the jaw (Lum under 120), box 945,995,606,
+630: 51 px wide (the box filled), 8.1 thick, 413 px; the
+copy none (by eye).
+Also: the iris's dark 7 rows tall against 7.8.
+(2) THE 3,142 DEEP RED PX at the spoken moment (efd0c78c,
+E3.04 tick 71), by part (deep_red_by_part.tool.py 2ede707c,
+parsed once by py_compile): SKIN 2,751, of it one joined
+patch of 2,571 px on the cheek, columns 1771 to 1856, rows
+337 to 390, mean colour 162.4, 75.4, 53.6 (the forehead's
+206.8, 144.8, 113.6); RIM OF HAIR 307; INSIDE OF THE MOUTH
+69; EAR 15; LIPS 0; CLOTH 0; no class 0. They sum to 3,142.
+So it is the cheek's skin, not the mouth or cloth. Whether
+the texture's red or the room's shade makes it: NOT READ.
+THE FORECAST: H1 not judged (a); H2 FELL (2,144); H3 HELD
+(51, a floor); H4: seconds HELD (122.2), memory as forecast
+(1,683), root FELL by 1 MB (c). K1 HELD (2,571); K2 HELD
+(69); K3 HELD (307); K4 HELD (the reads took 4.0 s; record
+b7255_donnie_at_rest_and_the_deep_red_by_part.reads.json
+704d8463; driver d5d03fd4, parsed once by py_compile).
+THE SHEET, under /dev/shm/s1/b7255, NOT committed (it holds
+the approved picture's px): B7255_rest_t190_and_the_deep_
+red_by_part.png dd4081e3. RECIPE: left the still's box
+800,370,1160,690 at 1 to 1; middle the copy's box
+300,0,900,760 brought to 0.317, the pupils' rows level.
+GUARD: B7255 writes the dark line of 76 px at a spoken
+moment; my paper: 76 px at the laugh, 70 at the spoken.
+Nothing mended, named, offered or laid. No head file, src
+line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.

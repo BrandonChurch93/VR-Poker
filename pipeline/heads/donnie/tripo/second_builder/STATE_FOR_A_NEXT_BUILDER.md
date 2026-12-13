@@ -4577,3 +4577,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7255: the moment, the rules and the forecast, before the start, 4:59 PM MT Dec 12 (B7255; item 276)
 
 Item 276: ONE start granted (film still at rest, the eye at the seat's place 0,1.2,0.9 aimed 0.79,1.25,0, 70 degrees, night.later seed 3, first tick from 100 with 60 ticks idle, no tells, no line). Forecast H1 to H4, K1 to K4. The approved picture is read from deliver/b7255/F3.copy.png (ignored by git), never references/approved. Next: memory print, the start, the reads (item 277), one mail by 5:30 PM.
+
+## B7255: the start made; the reads, 5:04 PM MT Dec 12 (B7255; item 277)
+
+Item 277. The ONE start is SPENT: film still 76ae4be2 at tick 190 of night.later seed 3 (as named), 122.2 s, least memory 1,683 MB. Misses: at rest he looks across the table, so the seat sees him from his right side and the width against the front view is not fair (H1 not judged); H2 fell (deep red 2,144 px, the copy 2 and 60); root 6 MB lower at its least. Dark line under the jaw 51 px wide. (2): the 3,142 px are the cheek's skin (2,751; one patch 2,571), rim of hair 307, inside of the mouth 69, ear 15, lips 0, cloth 0. Sheet under /dev/shm/s1/b7255, NOT committed. The approved copy: deliver/b7255/F3.copy.png (ignored by git).

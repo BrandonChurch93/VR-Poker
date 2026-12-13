@@ -1,0 +1,151 @@
+{
+ "what": "B7255: Donnie at rest, the eye at the seat and turned to face him, beside the approved rest face; the deep red by part",
+ "tools": {
+  "face_extents_px.tool.py": "989513da",
+  "deep_red_by_part.tool.py": "2ede707c"
+ },
+ "approvedCopy": {
+  "file": "deliver/b7255/F3.copy.png",
+  "sha256_8": "0fdc9fa0",
+  "restViewBox": [
+   300,
+   0,
+   900,
+   760
+  ]
+ },
+ "still": {
+  "file": "/dev/shm/s1/b7255/still_at_rest.film.night.later.s3.t190.png",
+  "sha256_8": "76ae4be2"
+ },
+ "approvedRest": {
+  "pupilsRow": 359.9,
+  "moustacheUpperEdgeRow": 464,
+  "rowsPupilsToMoustache": 104.1,
+  "faceAtTheCheekRow": {
+   "from": 421,
+   "to": 773,
+   "long": 353
+  },
+  "irisDarkTall": 24.5,
+  "foreheadMeanG": 177.1,
+  "deepRedBoundG": 106.3,
+  "deepRedPx": [
+   15,
+   601
+  ]
+ },
+ "atRest_t190": {
+  "nearPupil": [
+   960.3,
+   514.0
+  ],
+  "irisDarkTall": 7,
+  "irisDarkWide": 4,
+  "moustacheUpperEdgeRow": 547,
+  "rowsPupilToMoustache": 33.0,
+  "faceAtTheCheekRow": {
+   "from": 915,
+   "to": 1075,
+   "long": 161
+  },
+  "foreheadMeanG": 166.7,
+  "deepRedBoundG": 100.0,
+  "deepRed": {
+   "box": [
+    940,
+    1040,
+    520,
+    590
+   ],
+   "px": 2144,
+   "boxAbout": [
+    940,
+    1040,
+    520,
+    590
+   ],
+   "wide": 101,
+   "tall": 71
+  },
+  "lineUnderTheJaw": {
+   "box": [
+    945,
+    995,
+    606,
+    630
+   ],
+   "lumUnder": 120,
+   "px": 413,
+   "wide": 51,
+   "meanThick": 8.1,
+   "boxAbout": [
+    945,
+    995,
+    606,
+    628
+   ]
+  },
+  "s": 0.317,
+  "against": {
+   "cheekRow": {
+    "still": 161,
+    "copyAtS": 111.9,
+    "stillLessCopy": 49.1,
+    "note": "he is seen from his side; the copy is a front view"
+   },
+   "deepRedPx": {
+    "still": 2144,
+    "copyAtS": [
+     2,
+     60
+    ]
+   },
+   "irisDarkTall": {
+    "still": 7,
+    "copyAtS": 7.8
+   }
+  }
+ },
+ "spoken_t71_deepRedByPart": {
+  "still": "stills_at_a_line.film.night.later.s3.E3.04.t71.png",
+  "stillSha256_8": "efd0c78c",
+  "box": [
+   1745,
+   1870,
+   325,
+   400
+  ],
+  "gBound": 86.9,
+  "deepRedPx": 3142,
+  "byPart": {
+   "lips": 0,
+   "insideOfTheMouth": 69,
+   "rimOfHair": 307,
+   "ear": 15,
+   "skin": 2751,
+   "cloth": 0,
+   "noClass": 0
+  },
+  "skinsLargestJoinedPatch": {
+   "px": 2571,
+   "boxAbout": [
+    1771,
+    1856,
+    337,
+    390
+   ],
+   "meanRGB": [
+    162.4,
+    75.4,
+    53.6
+   ]
+  },
+  "marked": {
+   "file": "/dev/shm/s1/b7255/deep_by_part.t71.x6.png",
+   "times": 6,
+   "colours": "lips yellow, inside of the mouth magenta, rim of hair green, ear blue, skin cyan"
+  }
+ },
+ "seconds": 4.0
+}
