@@ -1,0 +1,578 @@
+{
+ "what": "B7753 2 (i) to (iv): sums; nothing drawn, no test run",
+ "partings": {
+  "rough": {
+   "shapes on the node head": 57,
+   "chin points": 16,
+   "neck points (mine)": 158,
+   "jaw points (mine)": 413,
+   "A's plane: degrees from y toward z, and its edge": [
+    0.0,
+    -0.135
+   ],
+   "candidates": {
+    "D, a lower plane in y (-0.145 to -0.165)": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 141,
+      "jaw points with w at 0.5 or over": 113,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 57
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 12,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 141,
+      "jaw points with w at 0.5 or over": 157,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 82
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 16,
+      "chin points with w at 0.5 or over": 16,
+      "neck points with w at 0.5 or over": 141,
+      "jaw points with w at 0.5 or over": 190,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 127
+     }
+    },
+    "A, a tilted plane in y and z": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 176,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 89
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 16,
+      "chin points with w at 0.5 or over": 15,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 225,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 142
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 16,
+      "chin points with w at 0.5 or over": 16,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 291,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 205
+     }
+    },
+    "B, jawOpen's own weight times the y band": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 9,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 16
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 9,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 16
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 158,
+      "jaw points with w at 0.5 or over": 9,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 16
+     }
+    }
+   }
+  },
+  "film": {
+   "shapes on the node head": 67,
+   "chin points": 77,
+   "neck points (mine)": 226,
+   "jaw points (mine)": 997,
+   "A's plane: degrees from y toward z, and its edge": [
+    2.0,
+    -0.1397
+   ],
+   "candidates": {
+    "D, a lower plane in y (-0.145 to -0.165)": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 204,
+      "jaw points with w at 0.5 or over": 190,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 93
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 57,
+      "chin points with w at 0.5 or over": 20,
+      "neck points with w at 0.5 or over": 204,
+      "jaw points with w at 0.5 or over": 323,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 194
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 77,
+      "chin points with w at 0.5 or over": 76,
+      "neck points with w at 0.5 or over": 204,
+      "jaw points with w at 0.5 or over": 449,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 350
+     }
+    },
+    "A, a tilted plane in y and z": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 333,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 144
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 67,
+      "chin points with w at 0.5 or over": 62,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 487,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 329
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 77,
+      "chin points with w at 0.5 or over": 77,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 651,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 486
+     }
+    },
+    "B, jawOpen's own weight times the y band": {
+     "on REST positions (at rest; and at the laugh, by l.1388)": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 12,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 15
+     },
+     "on DROPPED positions, jawOpen 0.5": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 12,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 15
+     },
+     "on DROPPED positions, jawOpen 1": {
+      "chin points with w over 0": 0,
+      "chin points with w at 0.5 or over": 0,
+      "neck points with w at 0.5 or over": 226,
+      "jaw points with w at 0.5 or over": 12,
+      "skin points facing front (normal z over 0.5) with w at 0.5 or over": 15
+     }
+    }
+   }
+  }
+ },
+ "M at w = 1 on the carried means of the light's builder's box": {
+  "rough": {
+   "carried": [
+    176.7,
+    113.9,
+    83.5
+   ],
+   "by sum": [
+    126.8,
+    59.6,
+    32.0
+   ],
+   "the fall": [
+    49.9,
+    54.3,
+    51.5
+   ]
+  },
+  "film": {
+   "carried": [
+    175.3,
+    114.9,
+    85.5
+   ],
+   "by sum": [
+    125.5,
+    60.4,
+    33.0
+   ],
+   "the fall": [
+    49.8,
+    54.5,
+    52.5
+   ]
+  }
+ },
+ "the red from rest to the laugh": {
+  "the page, film": {
+   "rest: level, red": [
+    1.412,
+    1.066
+   ],
+   "laugh: level, red": [
+    0.937,
+    1.324
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.268,
+   "red over green BEFORE tone: rest, laugh": [
+    2.562,
+    2.836
+   ],
+   "each channel before tone, laugh over rest": [
+    0.702,
+    0.634,
+    0.658
+   ]
+  },
+  "the page, rough": {
+   "rest: level, red": [
+    1.418,
+    1.064
+   ],
+   "laugh: level, red": [
+    0.891,
+    1.358
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.296,
+   "red over green BEFORE tone: rest, laugh": [
+    2.56,
+    2.85
+   ],
+   "each channel before tone, laugh over rest": [
+    0.667,
+    0.599,
+    0.623
+   ]
+  },
+  "reach alone, film": {
+   "rest: level, red": [
+    0.998,
+    1.247
+   ],
+   "laugh: level, red": [
+    0.808,
+    1.437
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.386,
+   "red over green BEFORE tone: rest, laugh": [
+    2.608,
+    2.896
+   ],
+   "each channel before tone, laugh over rest": [
+    0.858,
+    0.772,
+    0.804
+   ]
+  },
+  "reach alone, rough": {
+   "rest: level, red": [
+    1.001,
+    1.246
+   ],
+   "laugh: level, red": [
+    0.788,
+    1.464
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.404,
+   "red over green BEFORE tone: rest, laugh": [
+    2.611,
+    2.975
+   ],
+   "each channel before tone, laugh over rest": [
+    0.846,
+    0.743,
+    0.775
+   ]
+  },
+  "X2, film": {
+   "rest: level, red": [
+    0.972,
+    1.172
+   ],
+   "laugh: level, red": [
+    0.785,
+    1.348
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.288,
+   "red over green BEFORE tone: rest, laugh": [
+    2.315,
+    2.597
+   ],
+   "each channel before tone, laugh over rest": [
+    0.863,
+    0.77,
+    0.801
+   ]
+  },
+  "X2, rough": {
+   "rest: level, red": [
+    0.975,
+    1.17
+   ],
+   "laugh: level, red": [
+    0.772,
+    1.389
+   ],
+   "the rest px scaled to the laugh's level and toned: red": 1.298,
+   "red over green BEFORE tone: rest, laugh": [
+    2.317,
+    2.649
+   ],
+   "each channel before tone, laugh over rest": [
+    0.855,
+    0.748,
+    0.783
+   ]
+  }
+ },
+ "check of the method: X2 by sum from the reach's stills, beside X2 measured (level, red, P/C)": {
+  "film rest": {
+   "by sum": [
+    0.965,
+    1.173,
+    0.709
+   ],
+   "measured": [
+    0.972,
+    1.172,
+    0.705
+   ],
+   "sum less measured": [
+    -0.007,
+    0.002,
+    0.004
+   ]
+  },
+  "rough rest": {
+   "by sum": [
+    0.968,
+    1.173,
+    0.759
+   ],
+   "measured": [
+    0.975,
+    1.17,
+    0.754
+   ],
+   "sum less measured": [
+    -0.007,
+    0.002,
+    0.005
+   ]
+  },
+  "film laugh": {
+   "by sum": [
+    0.779,
+    1.348,
+    0.938
+   ],
+   "measured": [
+    0.785,
+    1.348,
+    0.952
+   ],
+   "sum less measured": [
+    -0.006,
+    0.0,
+    -0.014
+   ]
+  },
+  "rough laugh": {
+   "by sum": [
+    0.759,
+    1.374,
+    0.994
+   ],
+   "measured": [
+    0.772,
+    1.389,
+    0.972
+   ],
+   "sum less measured": [
+    -0.012,
+    -0.015,
+    0.023
+   ]
+  }
+ },
+ "grid: kept": 57,
+ "grid: the five least scores": [
+  {
+   "grade": [
+    1.2,
+    2.579,
+    2.371
+   ],
+   "score": 0.343,
+   "line 48 margins (rough upper, rough lower, film upper, film lower)": [
+    0.012,
+    0.061,
+    0.041,
+    0.093
+   ],
+   "by sum (level, red, P/C)": {
+    "film rest": [
+     0.863,
+     0.935,
+     0.711
+    ],
+    "rough rest": [
+     0.865,
+     0.935,
+     0.762
+    ],
+    "film laugh": [
+     0.69,
+     1.06,
+     0.954
+    ],
+    "rough laugh": [
+     0.671,
+     1.081,
+     1.013
+    ]
+   }
+  },
+  {
+   "grade": [
+    1.22,
+    2.579,
+    2.371
+   ],
+   "score": 0.353,
+   "line 48 margins (rough upper, rough lower, film upper, film lower)": [
+    0.01,
+    0.059,
+    0.04,
+    0.092
+   ],
+   "by sum (level, red, P/C)": {
+    "film rest": [
+     0.867,
+     0.945,
+     0.711
+    ],
+    "rough rest": [
+     0.87,
+     0.945,
+     0.762
+    ],
+    "film laugh": [
+     0.694,
+     1.072,
+     0.954
+    ],
+    "rough laugh": [
+     0.675,
+     1.094,
+     1.012
+    ]
+   }
+  },
+  {
+   "grade": [
+    1.2,
+    2.554,
+    2.348
+   ],
+   "score": 0.362,
+   "line 48 margins (rough upper, rough lower, film upper, film lower)": [
+    0.015,
+    0.065,
+    0.045,
+    0.097
+   ],
+   "by sum (level, red, P/C)": {
+    "film rest": [
+     0.857,
+     0.944,
+     0.711
+    ],
+    "rough rest": [
+     0.859,
+     0.944,
+     0.762
+    ],
+    "film laugh": [
+     0.685,
+     1.07,
+     0.954
+    ],
+    "rough laugh": [
+     0.667,
+     1.092,
+     1.013
+    ]
+   }
+  },
+  {
+   "grade": [
+    1.22,
+    2.554,
+    2.348
+   ],
+   "score": 0.372,
+   "line 48 margins (rough upper, rough lower, film upper, film lower)": [
+    0.014,
+    0.063,
+    0.043,
+    0.095
+   ],
+   "by sum (level, red, P/C)": {
+    "film rest": [
+     0.861,
+     0.954,
+     0.711
+    ],
+    "rough rest": [
+     0.864,
+     0.954,
+     0.762
+    ],
+    "film laugh": [
+     0.689,
+     1.082,
+     0.953
+    ],
+    "rough laugh": [
+     0.671,
+     1.104,
+     1.012
+    ]
+   }
+  },
+  {
+   "grade": [
+    1.2,
+    2.53,
+    2.326
+   ],
+   "score": 0.379,
+   "line 48 margins (rough upper, rough lower, film upper, film lower)": [
+    0.018,
+    0.068,
+    0.048,
+    0.1
+   ],
+   "by sum (level, red, P/C)": {
+    "film rest": [
+     0.851,
+     0.952,
+     0.711
+    ],
+    "rough rest": [
+     0.854,
+     0.952,
+     0.762
+    ],
+    "film laugh": [
+     0.681,
+     1.08,
+     0.954
+    ],
+    "rough laugh": [
+     0.663,
+     1.102,
+     1.012
+    ]
+   }
+  }
+ ]
+}
