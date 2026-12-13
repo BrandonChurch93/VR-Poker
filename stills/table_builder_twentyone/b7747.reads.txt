@@ -130,3 +130,16 @@ ROUND 5, named at 11:20:06 AM MT, not yet made (no start)
      93.50: 22 levels, 0 pairs (my one-at-a-time sum's). N3
      LOW-NIGHT at 93.50: 1 or more pairs crossing; 15 to 20
      levels (my one-at-a-time sum: 15 levels, 0 pairs).
+
+ROUND 5 as made, written at 11:20:58 AM MT
+ 5a made: /tmp/b7747night.py parsed, run once, exit 0.
+ N1 STOOD: rule FIRST at 93.50 gives the take: 34 of 34 places,
+    34 of 34 levels, 27 levels, 162.00 mm, the same 3 pairs.
+ N2 STOOD: FIRST-TRUE at 93.50: 22 levels, 132.00 mm, 0 pairs.
+ N3 FELL ON ITS LEVELS: LOW-NIGHT at 93.50: 3 pairs (1 or more:
+    stood); 14 levels (forecast 15 to 20: FELL by one). Written
+    and pushed here before any further read or tool.
+ROUND 6, named at 11:20:58 AM MT, not yet made (no start)
+ 6a. at bad9bef0 tests/table.potfree.test.ts l.1 to 74 (how the
+     row's push sends the 15 and what it steps), cut to 240.
+ 6b. the paper b7747.paper.txt.
