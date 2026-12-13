@@ -6401,3 +6401,5 @@ GRANTED: the same print on that scratch with the probe at 44; 55 s, low 48, high
 - 38892: `on` is null: l.987 `pushAfterTopUp` or l.999 (the wrist held). Which of the two drew it: NOT READ.
 
 NOT DONE: seeds 2 and 3; C2 and C3 typed; the 14 test files; a test of record; a build; film.
+Mended in the commit after d7c3f8c2 (45.100, the bone's line): that the way in is PACED on 38893 (l.1016) is my reading of
+the file, not shown by the print; if it is not, the bone is written by l.1034 to l.1049, which ends in the same `solveArm`.
