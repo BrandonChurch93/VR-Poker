@@ -5160,3 +5160,49 @@ Also forecast: between the two trees no px differs by more than 8 of 255 outside
 all inside the cut). Where his hand is on these ticks I hold no print (B7347's seed 1 at tick 10,136: hand_R at (-217.8, 886.9,
 -378.2) mm, px (552, 238)): the 80 to 140 px is from that one row of another fold. A guess: whether a rough still shows a card's
 edge through the felt as it stood. Root's free forecast 1,905 MB or more through the start; memory available 6,000 MB or more.
+
+## 45.81 The reading of B7411 (6): six rough stills from the seat (Dec 12, start 9:47:15 PM, end 9:49:37 PM MT by the print)
+
+Mend of my own slip: 45.80's heading says "9:53 PM MT". That was a guessed time. It was written and pushed by 9:47:10 PM (clock read).
+
+Stills branch `stills/table_builder_twenty`, commit 7e685a19366c1d7415b939bc442a8f02b514be54: folder `stills/table_builder_twenty/b7411.seat/`
+(six stills as JPEG q90, each with its `.record.json`: the full commit, 0 changes; and the sheet
+`fold.seeds14.19.ticks6040.11728.13828.seat.rough.sheet.jpg`, 6,112 x 1,512, with its record), prints in `b7411.seat.facts/`.
+Upper row of the sheet: drawn on 0743e0b4. Lower row: drawn on 7bbb89c1. Beside each still its cut at three times, box 240 x 240 px
+at (434, 222), (434, 221), (434, 221): the five folded cards' middles and Sal's bone hand_R on both trees are inside it, 12 of 12 a column.
+
+The start, MEASURED (`kit/notes/b7411/facts/s8.out.txt`): eight processes in turn, each exit 0, no bound reached.
+
+| part | forecast (low to high) | 0743e0b4 | 7bbb89c1 | read |
+|---|---|---|---|---|
+| take seed 14 | 7.5 s (6 to 11) | 6.969 s | 6.915 s | HELD |
+| take seed 19 | 8.5 s (7 to 12) | 7.232 s | 6.829 s | the second MISSED low by 0.17 s |
+| draw seed 14, two takes | 30.5 s (27 to 38) | 30.606 s | 29.572 s | HELD |
+| draw seed 19, one take | 26.5 s (23 to 34) | 26.351 s | 24.339 s | HELD |
+| whole | 148 s (128 to 190) | 141.947 s (the eight sum to 138.812 s) | | HELD |
+
+Root's free least 1,927 MB (forecast 1,905 or more: HELD). The takes' sha256 are the same on the two trees at each tick (08c13a55,
+b8a9056e, 4d332452): the world's state is the same; the trees differ in the drawing alone.
+
+Each still, MEASURED two ways: the mean colour of the 5 x 5 px at each card's drawn middle (`shows.out.txt`: a card back's red, the
+felt's green, or other), and my own look at the cuts. The places are the page's own (lines SEENALL, HANDS).
+
+| still | forecast | MEASURED | read |
+|---|---|---|---|
+| A as it stood (card.19 at 700.7 mm) | does not show; none of five | card back red at 0 of 5 middles; no card back in the cut by my look | HELD |
+| A with the floor (card.19 at 740.1 mm) | shows at px (532, 353); all five; a gap to the hand | red at 5 of 5; five backs in a row on the felt; card.19's middle 109.1 px and 375.2 mm from the bone hand_R, felt and his money between | HELD |
+| B as it stood (card.40 at 701.6) | does not show; none | red at 0 of 5; none by my look | HELD |
+| B with the floor (card.40 at 741.0) | shows at px (565, 353); all five; a gap | red at 5 of 5; card.40's middle 112.8 px and 385.7 mm from hand_R | HELD |
+| D as it stood (card.7 at 701.3) | does not show; none | red at 0 of 5; none by my look | HELD |
+| D with the floor (card.7 at 740.7) | shows at px (575, 353); all five; a gap | red at 4 of 5; card.7's middle is the colour (178, 147, 118), not a card back's: by my look the pot's heap of notes is drawn over the right end of the row, card.7 under it; 115.2 px and 390.7 mm from hand_R | MISSED: card.7 does not show at its middle; four show |
+
+- MEASURED: px differing by more than 8 of 255 between the two trees: 1,514, 1,561, 1,275, every one inside the cut (0 outside). HELD.
+- MEASURED: Sal's bone hand_R is at (-219.3, 865.1 to 880.3, -383.0) mm on the three ticks, the same on both trees; hand_L at
+  (154.1 to 156.5, 861.7 to 862.1, -352.1 to -354.9). The bone is 375.2 to 390.7 mm from the deepest card with the floor (390.1 to
+  406.5 as it stood). These are more than 45.79's "to his R hold" (303.0 to 315.5): the hold is not the bone hand_R; my forecast of
+  80 to 140 px held (109.1 to 115.2).
+- So from the seat, rough, on these three rows: as it stood no folded card is drawn in the picture; with the floor the cards are
+  drawn in a row on the felt with felt between them and his hand, and on D the row's right end is under the pot's notes.
+- NEW finding (D with the floor): the riding cards' row at x -217.8 to -129.8, z -29.2 mm crosses where the pot's heap lies on that
+  tick; the card is drawn at the felt's height inside the heap. As it stood the same row went under the felt there. Not mended.
+- UNKNOWN: film tier; any other tick of the ride; the 127 folds not read; what the nearest eye sees. A rough still calls no bar MET.
