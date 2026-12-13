@@ -1,0 +1,339 @@
+12:55:32 AM root 1935 MB
+==== A. config/showcase.json on the pair (1421 lines): lines 1322 to 1348, cut
+1322:     },
+1323:     "preview": {
+1324:       "samples": 4,
+1325:       "what": "the film look at low cost: status stills, preview videos, and judged clips in working rounds"
+1326:     },
+1327:     "film": {
+1328:       "samples": 16,
+1329:       "what": "the full look: every judged still, and the judged clips of the Look lock, the record round and the review stops"
+1330:     },
+1331:     "note": "Tiers for judging (the planner's call, Dec 1, 2026): a judged still is always made at the film tier. A judged clip is made at the preview tier in working rounds, and at the film tier for the Look lock, for the record round and for a clip shown at a review stop. The view whole.hand is always made at the preview tier and at formats.preview. Full text: kit/07-QUALITY-BAR.md, Judged views. tiers.film is never lowered for speed."
+1332:   },
+1333:   "look": {
+1334:     "file": "config/look.json",
+1335:     "lightGroups": [
+1336:       "lamp",
+1337:       "neon",
+1338:       "fill"
+1339:     ],
+1340:     "note": "config/look.json is the one data file with the look's numbers (strength and colour of each light group, exposure, tone curve, grade, smoke amount). The quality team owns it and tunes it by measuring patches of frames against the same patches of V1 to V3; every change is logged. It is locked at the Look lock (kit/08-BUILD-ORDER.md)."
+1341:   },
+1342:   "budgets": {
+1343:     "rough": {
+1344:       "triangles": 200000,
+1345:       "drawCalls": 100,
+1346:       "textureMb": 256,
+1347:       "note": "STATED starting numbers for a Quest 3 browser, not measured; Plan 3 owns the real ones",
+1348:       "shares": {
+-- lines 1383 to 1400
+1383:           },
+1384:           "spare": {
+1385:             "draws": 2
+1386:           }
+1387:         },
+1388:         "hands": {
+1389:           "draws": 6,
+1390:           "triangles": 30000,
+1391:           "note": "the player's hands with cuffs"
+1392:         },
+1393:         "shop": {
+1394:           "draws": 10,
+1395:           "triangles": 8000,
+1396:           "note": "the shop, the house card and the bought things it draws"
+1397:         },
+1398:         "smoke": {
+1399:           "draws": 4,
+1400:           "triangles": 1100
+-- every line of it that holds draw or triangle: 41
+1344:      "triangles": 200000,
+1345:      "drawCalls": 100,
+1349:        "note": "Each owner's share of the rough frame's drawCalls and triangles (the lead's ruling B373 and its corrections, Dec 4, 2026). Both 
+1351:          "draws": 20,
+1352:          "triangles": 40000
+1355:          "draws": 20,
+1356:          "triangles": 45000,
+1360:          "draws": 12,
+1361:          "triangles": 25000,
+1364:            "draws": 4,
+1365:            "triangles": 14000,
+1369:            "mainDraws": 2,
+1370:            "shadowDraws": 1,
+1371:            "triangles": 10000
+1374:            "mainDraws": 1,
+1375:            "shadowDraws": 1
+1378:            "mainDraws": 1,
+1379:            "shadowDraws": 0
+1382:            "triangles": 1000
+1385:            "draws": 2
+1389:          "draws": 6,
+1390:          "triangles": 30000,
+1394:          "draws": 10,
+1395:          "triangles": 8000,
+1396:          "note": "the shop, the house card and the bought things it draws"
+1399:          "draws": 4,
+1400:          "triangles": 1100
+1403:          "draws": 2,
+1407:          "draws": 2
+==== B. other config files: 
+==== C. tests: files that hold drawCalls, triangles or shares: 85
+tests/blender.sal.test.ts:342:    expect(rows.length, "three deals, three draws and the trial's four pieces that flick one card").toBe(10);
+tests/faces.head.vince.test.ts:1280:      expect(over(atTheLaugh, 90), `sides at which two triangles meet at over 90 degrees at the laugh; the greatest is ${worst.deg.toFixed(1)} degrees between triangles ${worst.a} and ${worst.b}`).toBe(0);
+tests/faces.head.vince.test.ts:1406:        expect(rows.triangles.length).toBe(40);
+tests/faces.head.vince.test.ts:1550:      expect(hairTriangles, "triangles of hair").toBeGreaterThan(100);
+tests/faces.head.vince.test.ts:1631:        expect(meshes.reduce((n, m) => n + trianglesOf(m), 0)).toBeLessThan(14000);
+tests/faces.test.ts:66:    expect(said.mock.calls.length).toBe(40);
+tests/game.night.test.ts:281:      else if (step.what === "turn") game.player(game.view().toCallStacks > 0 ? { do: "push_stacks", stacks: game.view().toCallStacks } : { do: "knock" });
+tests/game.rules.test.ts:145:  return v.toCallStacks > 0 ? push(v.toCallStacks) : knock;
+tests/game.rules.test.ts:250:    expect(draws).toEqual(config.game.order);
+tests/game.rules.test.ts:251:    expect(draws[draws.length - 1]).toBe(config.game.dealer);
+tests/game.rules.test.ts:1089:            open = { seat: e.seat, weak: g.view().seats[e.seat].strength === "weak", canBluff: e.toCallStacks > 0 ? e.mayRaise : e.mayBet, facing: e.toCallStacks > 0, round: e.round };
+tests/game.rules.test.ts:1119:      expect(calls[m][1], `${m}: weak hands facing a bet before the draw`).toBeGreaterThan(400);
+tests/game.rules.test.ts:1121:      expect(Math.abs(calls[m][0] / calls[m][1] - config.game.men[m].looseness), `${m} called ${calls[m][0]} of ${calls[m][1]}`).toBeLessThan(0.06);
+tests/hands.clearance-and-parity.test.ts:431:        expect(film.drawCalls, `${side} film draw calls`).toBe(exp.drawCalls);
+tests/hands.clearance-and-parity.test.ts:432:        expect(rough.drawCalls, `${side} rough draw calls`).toBe(expectedRough[side].drawCalls);
+tests/hands.clearance-and-parity.test.ts:462:    expect(filmTotalDrawCalls).toBe(11);
+tests/hands.clearance-and-parity.test.ts:463:    expect(roughTotalDrawCalls).toBe(5);
+tests/hands.clearance-and-parity.test.ts:464:    expect(roughTotalDrawCalls).toBeLessThanOrEqual(6);
+tests/hands.freeplace-calls.test.ts:92:      if (own) expect(seen.length, "calls counted").toBeGreaterThan(0);
+tests/hands.freeplace-calls.test.ts:93:      else expect(seen.length, "calls counted on a table without the call").toBe(0);
+tests/hands.freeplace-calls.test.ts:94:      expect(seen.filter((c) => c.args !== 3).map((c) => `${c.id} with ${c.args} arguments`), "calls that pass more than a world, a thing and a place").toEqual([]);
+tests/hands.freeplace-calls.test.ts:95:      expect(seen.filter((c) => c.id === FAN_ID).length, "calls that ask for the fan").toBe(0);
+tests/hands.freeplace-calls.test.ts:103:      expect(calls.length, "calls of the table's freePlaceNear in the port's file").toBeGreaterThan(0);
+tests/hands.freeplace-calls.test.ts:104:      expect(calls.filter((n) => n !== 3), "calls of the table's freePlaceNear in the port's file that pass a margin").toEqual([]);
+tests/hands.freeplace-calls.test.ts:178:      if (own) expect(calls.length, "calls counted").toBeGreaterThan(0);
+tests/hands.freeplace-calls.test.ts:179:      else expect(calls.length, "calls counted on a table without the call").toBe(0);
+tests/hands.one-watch.test.ts:185:      expect(whole.cas, "the case's triangles, the watch down").toBeGreaterThan(100);
+tests/hands.one-watch.test.ts:186:      expect(whole.strap, "the strap's triangles").toBeGreaterThan(40);
+tests/hands.one-watch.test.ts:193:        expect(now.cas, `case triangles drawn, watchUp ${watchUp}, helpOpen ${helpOpen}`).toBe(0);
+tests/hands.one-watch.test.ts:196:        expect(now.draws, "draws of the left hand").toBeLessThan(whole.draws);
+tests/hands.player.test.ts:121:        hands: { override: (step, view, tries) => (step.what === "turn" && view.toCallStacks >= 2 && tries === 0 ? { do: "push_stacks", stacks: 1 } : undefined) },
+tests/hands.player.test.ts:143:            if (done || step.what !== "turn" || view.toCallStacks < 1 || tries > 0) return undefined;
+tests/hands.small-shadows.test.ts:181:      expect(draws, `draws, smallShadows ${smallShadows}`).toBe(smallShadows ? 6 : 5);
+tests/hands.small-shadows.test.ts:182:      expect(draws).toBeLessThanOrEqual(6);
+tests/hands.small-shadows.test.ts:183:      expect(triangles, `triangles, smallShadows ${smallShadows}`).toBeLessThanOrEqual(30000);
+tests/hands.stroke-calls.test.ts:424:              s.reads.some((r) => (r.calls.get("freePlace")?.n ?? 0) > 0),
+tests/join.drawlines.test.ts:48:      expect({ draws: out.whole.draws + out.theFramesOwn.draws, triangles: out.whole.triangles + out.theFramesOwn.triangles }).toEqual(out.renderersCount.whole);
+tests/join.fans.test.ts:107:    expect(triangles(mesh)).toBe(60);
+tests/join.fans.test.ts:138:    expect(triangles(mesh)).toBe(80);
+tests/join.heads.test.ts:89:        expect(h.triangles, `${man}: the head is more than a plain shape`).toBeGreaterThan(1000);
+tests/livesound.leastfade.test.ts:68:    expect(level.calls.filter((c) => c.kind === "set" && c.time === now && c.value === 0)).toEqual([]);
+tests/livesound.leastfade.test.ts:117:    expect(level.calls.filter((c) => c.kind === "set" && c.value > 0)).toEqual([]);
+tests/livesound.leastfade.test.ts:137:    expect(level.calls.filter((c) => c.kind === "ramp")).toEqual([]);
+tests/livesound.leastfade.test.ts:241:    expect(calls.length).toBe(6);
+tests/livesound.player.test.ts:283:    const levels = audio.made.filter((n): n is FakeGain => n instanceof FakeGain).map((g) => g.gain.calls.find((c) => c.value > 0)?.value);
+-- tests: lines that name the shares or a frame's limit
+tests/capture.clip-record.test.ts:12:const standInMan = (): ManInfo => ({ drawn: "stand-in", why: "files missed limit", set: null });
+tests/engine.headset.test.ts:573:  it("draws the first frame and enables Sit down within the default click limit when baked pictures are delayed past 400 pumps", async () => {
+tests/engine.headsetgrade.test.ts:2:// across the project"; kit/REQUESTS.md, row 5). A session draws straight to the headset, so the grade runs
+tests/engine.meninfo.test.ts:6:import { menDrawn } from "../src/scenes/sal/puppet/limit";
+tests/engine.test.ts:24: *  test files on the shared machine, Dec 2, 2026), so these get their own limit, well clear of it. */
+tests/hands.clearance-and-parity.test.ts:5:// 3. Film vs rough rig bone-transform, tip-position, and draw-call budget parity across all 7 canonical poses.
+tests/hands.clearance-and-parity.test.ts:407:    const expectedBudget: Record<HandSide, { drawCalls: number; materials: number; bones: number }> = {
+tests/hands.pbr-and-budget.test.ts:484:    expect(combinedRoughTris).toBeLessThanOrEqual(config.budgets.rough.triangles);
+tests/hands.pbr-and-budget.test.ts:486:    expect(combinedRoughMeshes).toBeLessThanOrEqual(config.budgets.rough.drawCalls);
+tests/hands.upper-arm.test.ts:171:        expect(shares.slice().sort((a, b) => a - b)).toEqual(Array.from({ length: n }, (_, i) => i / n));
+tests/livesound.loader.test.ts:330:  it("gives the button its share up to budgets.site.firstLoadMb, and leaves the rest for the night", async () => {
+tests/livesound.loader.test.ts:331:    // Made-up files of 6 MB each: the fifth takes the button's share past the budget.
+tests/livesound.loader.test.ts:334:    // "C1.03": the share ran past the budget at the fifth.
+tests/livesound.loader.test.ts:351:    // Four are fetched side by side, so the share ends within one such round past the budget.
+tests/men.collarband.test.ts:41://      pipeline/blender/donnie/rough_pack.json's limit.trianglesBothPasses (10,000); the plan's `keep` (the stand-in
+tests/men.collarband.test.ts:334:    const plan = JSON.parse(readFileSync(repoPath("pipeline", "blender", "donnie", "rough_pack.json"), "utf8")) as { limit: { trianglesBothPasses: number }; keep: string[] };
+tests/men.collarband.test.ts:335:    const most = plan.limit.trianglesBothPasses;
+tests/men.limit.test.ts:10:import { lateWhy, limitOf, menDrawn, MEN_FILES_LIMIT_SECONDS, startLimit, useFilesTimer, within, type Timer } from "../src/scenes/sal/puppet/limit";
+tests/men.limit.test.ts:64:  it("a request that never answers: the build waits, and when the limit ends the stand-in is drawn and the reason kept", async () => {
+tests/men.limit.test.ts:96:    console.log(`MEASURED a drawer that never answers: the build ended when the test fired the ${t.waiting.length === 0 ? MEN_FILES_LIMIT_SECONDS : "?"} second timer by hand (no wall time), the stand-in was built once, kept
+tests/men.limit.test.ts:99:  it("a drawer that comes within the limit is the one that draws, and what it adds goes into the scene", async () => {
+tests/men.siprelease.test.ts:346:      const rising = m === "Donnie" && (shown.sipOff > shares.off || head > shares.head);
+tests/men.siprelease.test.ts:362:        const sumWhere = `seed ${seed} ${m} tick ${w.tick} (${shown.drawn.name} step ${shown.drawn.step}): the sum ${sumApart.toFixed(6)} rad from the head root as ${paged ? "the page's join draws it" : "drawn"}; the 
+tests/men.siprelease.test.ts:374:        const whereOf = `${where}; the head's share ${shares.head.toFixed(3)} to ${head.toFixed(3)}; ${full ? "the share's part and the look's own turn together (a full share)" : "the share's part"} ${part.toFixed(4)}
+tests/men.siprelease.test.ts:398:        const whereOf = `${where}; the head's share ${shares.head.toFixed(3)} to ${head.toFixed(3)}; the share's part ${part.toFixed(4)} rad`;
+tests/page.b3131-idlewire.test.ts:188:    "starts fetching faces and audio-1..3 without >500 ms wire idle after first-frame requests end, while deferred decode still waits for firstDrawEnd",
+tests/page.b3635-reload.test.ts:269:// it is taken from no headset budget and from no reading on a headset; and software drawing does not meet it
+tests/page.b4797-uploads.test.ts:352:                  __b4797: { hold: boolean; rec: boolean; queue: FrameRequestCallback[]; calls: Call[]; given: number; draws: number; drew: Set<WebGL2RenderingContext>; fenceAsks: number; fenceLast: string };
+tests/room.pbr-and-budget.test.ts:2:// Shadow-Caster & Light Budget, and Film/Rough Triangle & Draw-Call Budgets.
+tests/room.pbr-and-budget.test.ts:376:  it("keeps rough and film triangle counts and draw-call counts strictly within budget with rough <= film", async () => {
+==== D. src: lines that name the shares, a budget or a limit of draws or triangles: 152
+src/capture/testing/draws.mjs:5:// (the lead's ruling B109: the count against budgets.rough.drawCalls is a record, not a gate).
+src/core/HANDOVER.md:2169:  0.85. The keys are shares of the length: a longer action holds the glass at the mouth longer.
+src/core/HANDOVER.md:2524:handed to the graphics card with its kind. The aim (`budgets.rough.drawCalls` 100) is a record and not a
+src/core/HANDOVER.md:3026:   frame against `budgets.rough.drawCalls` 100 (616 before the look's pass), in software drawing. My own
+src/core/required-keys.json:310:  "budgets.rough.triangles",
+src/core/required-keys.json:311:  "budgets.rough.drawCalls",
+src/faces/live.ts:504:const lookShares = (since: number, c: ShowcaseConfig, headSeconds?: number): { eyes: number; head: number; shoulders: number } => {
+src/faces/live.ts:530:  const k = lookShares(tick - (m?.lookSince ?? 0), c, headSecondsForLook(man, head, to, c));
+src/faces/live.ts:537: * `delta = targetTotal - totalYaw` onto the two parts in shares that add to 1, never by a quotient
+src/faces/live.ts:555:    // Same sign, bound pulls total toward/past 0: lay `delta` in non-negative shares summing to 1.
+src/faces/live.ts:611:  const { eyes: ke, head: kh, shoulders: ks } = lookShares(since, c, headSecondsForLook(man, m.lookFromPoint ?? m.lookPoint, m.lookPoint, c));
+src/faces/live.ts:678:  // when the trunk is near rest; lay the difference onto head and shoulders in shares summing to 1 (never a quotient).
+src/game/events.ts:328:  readonly shares: Readonly<Partial<Record<SeatName, number>>>;
+src/game/game.ts:201:  private result: { winners: SeatName[]; shares: Partial<Record<SeatName, number>>; odd: number; uncontested: boolean } | null = null;
+src/game/game.ts:828:    const shares: Partial<Record<SeatName, number>> = {};
+src/game/game.ts:829:    for (const w of winners) shares[w] = share;
+src/game/game.ts:850:    this.result = { winners, shares, odd, uncontested };
+src/game/game.ts:875:      shares,
+src/game/game.ts:892:      const share = result.shares[w]!;
+src/game/game.ts:902:        const won = result.shares.You!;
+src/game/referee.ts:4:// down every happening that the rules of kit/02-SUBJECT.md do not allow. It shares no code with
+src/game/referee.ts:380:        for (const w of winners) if (e.shares[w] !== share) this.wrong(e, `${w}'s share is ${e.shares[w]} stacks, not ${share}`);
+src/game/referee.ts:394:          this.stacks[w] += p.shares[w]!;
+src/game/referee.ts:395:          this.pot -= p.shares[w]!;
+src/game/transcript.ts:124:      const shares = e.winners.map((w) => `${w === "You" ? "the player" : w} ${money((e.shares[w] ?? 0) * n.stackValue)}`).join(", ");
+src/game/transcript.ts:125:      return `The pot of ${money(e.potDollars)} goes to ${list(e.winners)} (${how}).${tie} Shares: ${shares}.${e.winnerWasBluffing ? " The winner was bluffing." : ""}`;
+src/hands/sleeve.ts:503: * shares are the multiples of 1 / samples, each once (for 4 and 16), and neighbours in time are not neighbours in
+src/hands/sources/mouse.ts:1608:    // steps are 0.32 and 2.17 mm, and the shares of the 12 ticks add up to 7.5 where equal parts add up to 6.5, so
+src/hands/sources/mouse.ts:1609:    // the hand is at its place no later. (NOT the square of x, which was here for one commit, 06f88967: its shares
+src/hands/sources/mouse.ts:1612:    // ticks, shares 6.5, read 1.029 there.)
+==== E. tools and benches that read the shares
+pipeline/look/bench/call213_head/measurements.md
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G1.film.png': unable to read fa4bd3d2373b8958999540bc7daca3343af3353f
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G1.film.png': unable to read fa4bd3d2373b8958999540bc7daca3343af3353f
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G2.film.png': unable to read 9a4f53ed426979e7fb59426cf1105ecc14107f9e
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G2.film.png': unable to read 9a4f53ed426979e7fb59426cf1105ecc14107f9e
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G3.film.png': unable to read 90628f50446bc9734b02b26d59334e69b11ae79f
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G3.film.png': unable to read 90628f50446bc9734b02b26d59334e69b11ae79f
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G4.film.png': unable to read 00757fec08b5fbd9f98cd0686a1c1aa970b4d0d3
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.G4.film.png': unable to read 00757fec08b5fbd9f98cd0686a1c1aa970b4d0d3
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.W0.rough.png': unable to read 7a69ba093c3ec4e7c39dd3469e6442262ff1af71
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.W0.rough.png': unable to read 7a69ba093c3ec4e7c39dd3469e6442262ff1af71
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.W1.rough.png': unable to read c4679250e5e6d0bea75ec905a4ade4e563493cdd
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.W1.rough.png': unable to read c4679250e5e6d0bea75ec905a4ade4e563493cdd
+b7c9ec5:pipeline/look/bench/call242_light/raw/warmth.W2.rough.png': unable to read 6291680f36ce659859dbb99d35bac26120de61e3
+==== F. src/world/lights.ts 1030 to 1040, 1077 to 1080, and its head 1 to 16
+1: // The live lights that match the room's three baked groups, for everything that moves (the men, the hands, loose
+2: // things): the lamp as a spot with a shadow, the men's light rig (two non-shadow spots per seat anchored at rest
+3: // geometry with swing-modulated intensity, Call 242 / M151), the neon as a point, the fill as a sky-and-ground light,
+4: // and a stand-in for the lamp's bounce (kit/03-METHOD.md stores bounce per group).
+5: // Every number is config/look.json's. Nothing random: where the bulb is drawn inside the shutter comes from the frame.
+6: import * as THREE from "three";
+7: import { look } from "../core/config";
+8: import type { FrameInfo } from "../core/world";
+9: import {
+10:   eyesPointConfig,
+11:   liveLampCone,
+12:   liveStrengths,
+13:   menRigConfig,
+14:   menSwingGain,
+15:   SEAT_DIRECTIONS,
+16:   SEAT_NAMES,
+1030:         }
+1031:         after.call(this, renderer, object, camera, shadowCamera, geometry, depthMaterial, group);
+1032:       };
+1033:       topMapHook.set(o, hook);
+1034:     });
+1035:   };
+1036:   const set = (now: LightsNow, frame: FrameInfo): void => {
+1037:     const live = liveStrengths(now);
+1038:     const dx = now.bulb[0] - now.pivot[0];
+1039:     const dy = now.bulb[1] - now.pivot[1];
+1040:     const dz = now.bulb[2] - now.pivot[2];
+1077:     if (menCast) holdTopMaps();
+1078:     const neonReachLit = typeof (g.neon as { reachWhenLitM?: number }).reachWhenLitM === "number"
+1079:       ? (g.neon as { reachWhenLitM: number }).reachWhenLitM
+1080:       : g.neon.reachM;
+==== G. what casts, by the men's loaders and the table
+-- src/scenes/sal/built/load.ts 40 to 58
+40:   // A mesh casts unless its file says it casts none (`extras.castShadow: false` -> `userData.castShadow`), or
+41:   // on Sal's rough body `sal_body` stays off the shadow pass until the file itself carries `extras.castShadow: false` (B373 / B453).
+42:   // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+43:   // own in the main pass and the set in the lamp's shadow pass (B419 / B453).
+44:   // A skinned mesh is never culled by its rest box: the bones move it out of it.
+45:   man.root.traverse((x) => {
+46:     const mesh = x as THREE.Mesh;
+47:     if (!mesh.isMesh) return;
+48:     const fileCasts = mesh.userData.castShadow !== false;
+49:     mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? fileCasts && mesh.name !== "sal_body" : fileCasts;
+50:     const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+51:     if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+52:       const geometry = mesh.geometry;
+53:       geometry.setDrawRange(0, set.start);
+54:       mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+55:       mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+56:     }
+57:     mesh.receiveShadow = true;
+58:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+-- src/scenes/donnie/built/load.ts 56 to 76
+56:   if (o.tier === "rough" && man.props.glass) packRoughGlass(man.props.glass);
+57:   man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+58:   man.root.traverse((x) => {
+59:     const mesh = x as THREE.Mesh;
+60:     if (!mesh.isMesh) return;
+61:     // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+62:     // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+63:     // rough glass says so too (props.ts). The same mark as Vince's loader reads.
+64:     mesh.castShadow = mesh.userData.castShadow !== false;
+65:     // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+66:     // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+67:     const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+68:     if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+69:       const geometry = mesh.geometry;
+70:       geometry.setDrawRange(0, set.start);
+71:       mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+72:       mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+73:     }
+74:     mesh.receiveShadow = true;
+75:     if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+76:   });
+-- src/scenes/table/draw.ts: who casts on a tier
+363: * Patches a GLB playing-card MeshStandardMaterial so each instance in `every card` samples its own 13x4 face
+485:export const FLAT_ON_THE_TOP: ReadonlySet<string> = new Set(["tablefelt", "tablethe-line", "tablerailtape", "every card", "ranking_card"]);
+526:export const castsOnTier = (shape: string, tier: Stage["tier"]): boolean => tier === "film" || !FLAT_ON_THE_TOP.has(shape);
+535:export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown } | undefined, tier: Stage["tier"]): boolean => {
+538:  return castsOnTier(shape, tier);
+1026:        obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
+1377:              if (name === "every card" && idx === 1) {
+1389:      if (name === "every card") {
+1420:          m.mesh.castShadow = castsOnTier(name, stage.tier);
+1427:      if (name === "every card") {
+1439:  const kindShape = (kindName: string): string => `every ${kindName}`;
+1455:          mesh.castShadow = castsOnTier(t.kind, stage.tier);
+1615:    "every liquid",
+2120:        if (m && m.count() > 0 && !shapesAwake.has(shape) && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) casterMembers.push(m.mesh);
+2128:        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
+-- src: who is hung under <seat>.built, and shadowDraw
+src/scenes/donnie/built/load.ts:65:    // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+src/scenes/donnie/built/load.ts:67:    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+src/scenes/donnie/built/man.ts:159:  root.name = "donnie.built";
+src/scenes/men/glassnight.tool.ts:643:    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+src/scenes/men/glassnight.tool.ts:939:    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+src/scenes/men/glassnight.tool.ts:1148:    const root = (scene.man[m] as unknown as { root?: THREE.Object3D }).root ?? scene.root.getObjectByName(`${m.toLowerCase()}.built`);
+src/scenes/sal/built/load.ts:42:  // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+src/scenes/sal/built/load.ts:50:    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+src/scenes/sal/built/man.ts:401:  root.name = "sal.built";
+src/scenes/sal/built/roughcull.ts:135:  const shadowDraw = jacketNode?.extras?.shadowDraw as { start: number; count: number } | undefined;
+src/scenes/sal/built/roughcull.ts:139:  const jIdxMain = shadowDraw && shadowDraw.start + shadowDraw.count <= jIdxAll.length ? jIdxAll.subarray(0, shadowDraw.start) : jIdxAll;
+src/scenes/sal/built/roughcull.ts:181:  const jacketShadowTris = shadowDraw && shadowDraw.start + shadowDraw.count <= jIdxAll.length ? shadowDraw.count / 3 : jacketTris;
+src/scenes/vince/built/load.ts:57:    // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+src/scenes/vince/built/load.ts:59:    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+src/scenes/vince/built/man.ts:176:  root.name = "vince.built";
+src/world/lights.ts:691:    const underSal = isUnder(obj, "sal.built");
+src/world/lights.ts:692:    const underVince = isUnder(obj, "vince.built");
+src/world/lights.ts:693:    const underDonnie = isUnder(obj, "donnie.built");
+src/world/lights.ts:1013:        own = SEAT_NAMES.find((seat) => cur!.name === `${seat}.built`) ?? null;
+==== H. whose file, by what the tree says
+README.md 
+-- last two commits on src/world/lights.ts: 74b39966 Brandon Church 2026-12-09 | world.lights: refit Vince rough per-eyeball sclera fill for matched R/B (B5135 (3));34fcb834 Brandon Church 2026-12-09 | Add struck shop flare light to live scene and baked room (B4894 (4)(b));
+-- last two commits on src/faces/headcast.ts: c1cc4cf6 Brandon Church 2026-12-07 | table: the twelve frames in three rows of four, each with a limit of 120,000 ms (B2095 (2));6f1d242e Brandon Church 2026-12-07 | table: the rough heads out of the lamp's pass, twelve frames pinned at the same bytes in two rows (B2032);
+-- last two commits on config/look.json: b247e711 Brandon Church 2026-12-07 | B2737 (1): carry tight-spark eye catchlight (g62 4/4, g63 12/12) and neutral Sal sclera fill (w64 4/4) on next21;6621652b Brandon Church 2026-12-06 | world.lights: per-man eye catchlight bias (B1644 (4)) + Sal film furrow diagnostic (B1644 (7));
+==== I. the vite of /tmp/wt26: the process table
+  PID  PPID USER                      STARTED ELAPSED COMMAND
+18698     1 user     Mon Dec  7 02:46:00 2026  536991 npm exec vite --port 4607 --strictPort --bypass-lock
+18985 18698 user     Mon Dec  7 02:46:01 2026  536990 sh -c vite --port 4607 --strictPort --bypass-lock
+18990 18985 user     Mon Dec  7 02:46:01 2026  536990 node /tmp/wt26/node_modules/.bin/vite --port 4607 --strictPort --bypass-lock
+PID 18990: started Dec 6, 7:46:01 PM MT; cwd /tmp/wt26
+PID 18985: started Dec 6, 7:46:01 PM MT; cwd /tmp/wt26
+PID 18698: started Dec 6, 7:46:00 PM MT; cwd /tmp/wt26
+all processes whose words hold wt26 or 4607: 3
+==== J. /tmp/wt26 by git, nothing written
+HEAD b09bcdfe52a3adfe6f39c46996284419596c6aed; branch by symbolic-ref: [] exit 1; show-current: []
+-- the main tree's list of work trees:
+worktree /tmp/wt26
+HEAD b09bcdfe52a3adfe6f39c46996284419596c6aed
+detached
+
+-- refs that point at that commit: []
+-- the commit: b09bcdfe52a3adfe6f39c46996284419596c6aed | Brandon Church | 2026-12-06 23:59:31 +0000 | faces: Sal quarter floor at cards + row (B1883 (3)-(4), merge 31)
+-- branches that hold it (first 12): + agent/mouth-inside-fit-b3852;  agent/mouth-inside-fit-sr1;  agent/mouth-inside-inhand;  keep/inhand3;  keep/inhand4;  keep/inhand6;  keep/inhand7;  keep/tool1;  remotes/origin/agent/b3119-vince-mouth-trial;  remotes/origin/agent/faces-b3829-sal-laugh;  remotes/origin/agent/mouth-bake-no-hollow;  remotes/origin/agent/mouth-inside;
+-- .git of /tmp/wt26: gitdir: /home/user/workspace/VR-Poker/.git/worktrees/wt26; its index: 2026-12-07 13:18:50.144347812 +0000 636475 B
+==== seconds 21; root 1935 MB
