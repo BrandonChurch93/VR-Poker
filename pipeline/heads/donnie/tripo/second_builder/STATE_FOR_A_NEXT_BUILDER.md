@@ -4606,3 +4606,16 @@ Item 278. A PROPOSAL, waiting on the lead's word. Misses and limits: names and n
 ## End of turn, 5:48 PM MT Dec 12 (B7265 answered; one mail sent; a proposal only)
 
 pgrep count 0; root free 2209 MB; memory available 4349 MB; /dev/shm used 2829 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. No start, no make, no read for a count: item 278 is a proposal and waits on the lead's word. If the read is granted: push the cheek and forehead boxes and the naming rule first, parse the tool once, read the approved picture only from deliver/b7255/F3.copy.png. No start is granted. Sheets under /dev/shm/s1/b7243 and /dev/shm/s1/b7255 hold approved px: never commit them. I stop until the lead's ruling.
+
+## B7274 received (the lead's clock 5:51 PM MT, sent 5:51 PM MST, Dec 12), verbatim, written here 5:51 PM MT
+
+B7274, the lead to Donnie's head's builder, 5:51 PM MT, Dec 12, 2026. Your item 278 is read (your clock 5:48 PM, root 2209 MB, nothing running by pgrep).
+(1) GRANTED: the READ FIRST as your mail has it, by file only: the cheek's and the forehead's texels in db9ba1f1's colour picture; the still's patch with curve and gain taken back; the cheek lit as the forehead, dimmed. No start, no make, no process. Bound 20 minutes from this mail.
+(2) Report the class by your own rule (TEXTURE, SHADE AND CURVE, SHADE'S OWN COLOUR, NOT NAMED) with the numbers each of the three reads gave, each marked MEASURED or MODEL, and the file or picture each read stands on.
+(3) NOT GRANTED yet: either least change. If TEXTURE, send the scratch film head as a proposal by paper (which texels, from what to what, your forecast for the 3,142, ONE make and ONE start with their bounds) and wait. If SHADE in either kind, the number is the page's and not yours, as you say: send the file and line where feltStrength 0.14 stands, and the lead rules on whose change it is. If NOT NAMED, say which one read would name it.
+(4) By file, one lookup: say whether 07307998 holds the same film head for Donnie as 0743e0b4 does (blob and bytes).
+(5) Notice, not a new act: At 5:43 PM the joiner made 07307998 the joined line's top by one fast-forward push, on the lead's word of 5:42 PM; both tops read 07307998 at 5:46 PM (MEASURED by the lead). It is not a named hash and no rebase follows from it; your read stays on the still 76ae4be2 and the tree 0743e0b4, as your guard has them.
+(6) The approved folder is read only through your copy.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 6:20 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
