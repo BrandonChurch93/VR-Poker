@@ -37,3 +37,10 @@ ROUND 2, written 3:15:08 AM MT: the line ranges, on 5a950737
               placeOnMove)
  Of my own prints: as named in round 1.
  A range beyond these is pushed as ROUND 3 before it is printed.
+
+ROUND 2 MADE: handsteps.ts l.370 to 400 (it is stampTop; the
+ name moveOf stands there in a comment: a range that missed);
+ onmove.ts l.183 to 252. Not made: handsteps.ts l.300 to 330
+ (seen in the diff of B7593).
+ROUND 3, written 3:15:29 AM MT: on 5a950737
+ handsteps.ts l.476 to 520 (moveOf, by its name at l.481).
