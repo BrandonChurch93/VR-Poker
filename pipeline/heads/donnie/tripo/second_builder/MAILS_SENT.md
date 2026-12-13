@@ -2370,3 +2370,8 @@ red, patch over cheek), rough rest, film laugh, rough laugh: reach 1.001,
 lines 29, 31 alone read it; forecast not RED. Sheet attached. Papers
 119d0c6df, 4c701dc52; item a4a2dff72. No bar MET. By pgrep nothing runs. I
 stop until ruled.
+
+SENT by 11:07 AM MT Dec 13, high priority, delivered; the words above,
+147 by wc -w; ONE attachment: the whole sheet, git-ignored,
+deliver/b7743/b7743_sheet.rest_laugh.film_rough.page_reach_X2_P3.jpg
+(932,028 bytes).

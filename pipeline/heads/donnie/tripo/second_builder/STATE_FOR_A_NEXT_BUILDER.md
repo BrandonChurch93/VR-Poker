@@ -8059,3 +8059,56 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7743 3 to 5: six stills, 11:05 AM MT Dec 13 (B7743; item 341)
 
 Item 341: why the runner ended and the clipped px left out (paper 119d0c6df); the six owed stills measured on both tiers (paper 4c701dc52). The page's cheek red was flattered by clipped px. No bar MET.
+
+## End of turn, 11:07 AM MT Dec 13 (B7743 answered; its ONE start SPENT)
+
+By pgrep 0 run. Root free 2050 MB; memory available 4968 MB; /dev/shm
+used 2205 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7743_3_WHY_THE_RUNNER_ENDED_THE_CLIPPED_PX_AND_THE_ONE_
+NUMBER.md at 119d0c6df (before the start; the clip tool b7743.clip.py
+at 673233ad9 and 858c2cdc4, the runner b7743_start.sh at 673233ad9,
+each before it was run); B7743_5_THE_SIX_OWED_STILLS_BOTH_TIERS_REST_
+AND_LAUGH.md at 4c701dc52. Item 341 at a4a2dff72. Mail's words at
+45ca5ff4a (147 by wc -w), sent high priority, delivered, with ONE
+attachment: the whole sheet (git-ignored).
+The ONE start of B7743 4 is SPENT: six launches, six at 0, six
+stills in /dev/shm/s1/b7743/ (ZR, WR, ZRL, WRL rough; ZL, WL film),
+336 s, least memory 2,088 MB, no retry. With B7735's ZF and the kept
+stills every cell of the twelve is MEASURED. NO start stands granted.
+NO read of the copy stands granted; the copy was NOT opened.
+THE FINDING TO CARRY: the page's cheek red (1.066 at rest) is read
+through 466 px clipped in red and is flattered; with them left out
+1.142 (a floor). On the 1,061 cheek px the page does not clip, film
+at rest: the page 1.142, the reach alone 1.263, X2 1.183, X1
+(closed) 1.122. Patch over cheek AT THE LAUGH carries about 0.03 of
+the boxes' own ride and is a reading of a place on his skull.
+Nothing chosen or named; nothing typed; no file changed under src,
+config, tests or the heads of record. X1's grade is CLOSED (B7729
+4). X2 is NOT chosen. Strength 0.14, reach 0.05 and the grade 1.92,
+2.48, 2.28 stand in the files.
+OWED, by no grant: F35 and F36 (the two tests under the reach alone)
+are NOT JUDGED; the forehead test under a red of 1.401 is UNKNOWN;
+tests/world.donnie.laugh-lip-r255.browser.test.ts and tests/
+world.head.forehead-collateral.browser.test.ts were not opened line
+by line.
+Misses in the papers and not in the mail: 1.142 is a floor, not the
+page's red; on rough at rest 23 and 35 px of skin clip under the
+head's mask outside the boxes; the copy's cell is a jpeg of a jpeg;
+at the laugh both states read less red than the page's unclipped
+px; the tiers agree at rest and rough reads redder at the laugh.
+Misses in no paper until this line: paper 5's lines "beside the
+page with its clipped px left out" set the page's remaining px
+beside ALL px of the other stills, and at the laugh in boxes ridden
+apart: only film at rest was read like with like. Paper 3's 0.121,
+0.041 and 0.020 are differences by my hand of its like-with-like
+rows and it does not say so. Paper 3's kept times for the film
+laughs (110.5 to 117.3 s) mix two laugh launches with one at rest.
+Paper 3's "paper 5's tenths" means B7735's paper 5. Before this
+turn I wrote that only the mouth-tone test reads l.158; this turn's
+search of tests for MEN_SKIN_GRADE found five files that name the
+table and one that reads Donnie's numbers; tests/
+world.skin.grade.test.ts names the table and I had not said so. The
+sheet of B7743 was drawn by b7735.sheet.py with a TITLE handed in.
+The mail says 11:05 AM, the minute its words were made; its "line
+26" is b7735_start.sh's and its "tool line 168 wants 30 s" is the
+tool's rule of not loading with under 30 s left of its wall.
