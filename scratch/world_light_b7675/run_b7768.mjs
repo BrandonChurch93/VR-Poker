@@ -207,6 +207,18 @@ for tier in ["film", "rough"]:
         "base": skin_cut(ib, ib, BOXES["donnie_L_hand"]),
         "neck": skin_cut(ib, in_, BOXES["donnie_L_hand"]),
     }
+    def sub3(a, b):
+        return [round(a[i] - b[i], 1) for i in range(3)]
+    t_res["donnie_hands_minus_neck"] = {
+        "R_raw_minus_neck_base": sub3(t_res["donnie_R_hand"]["base"], t_res["donnie_neck"]["base"]),
+        "R_raw_minus_neck_with4": sub3(t_res["donnie_R_hand"]["neck"], t_res["donnie_neck"]["neck"]),
+        "L_raw_minus_neck_base": sub3(t_res["donnie_L_hand"]["base"], t_res["donnie_neck"]["base"]),
+        "L_raw_minus_neck_with4": sub3(t_res["donnie_L_hand"]["neck"], t_res["donnie_neck"]["neck"]),
+        "R_skin_minus_neck_base": sub3(t_res["donnie_R_skin_cut"]["base"]["rgb"], t_res["donnie_neck"]["base"]),
+        "R_skin_minus_neck_with4": sub3(t_res["donnie_R_skin_cut"]["neck"]["rgb"], t_res["donnie_neck"]["neck"]),
+        "L_skin_minus_neck_base": sub3(t_res["donnie_L_skin_cut"]["base"]["rgb"], t_res["donnie_neck"]["base"]),
+        "L_skin_minus_neck_with4": sub3(t_res["donnie_L_skin_cut"]["neck"]["rgb"], t_res["donnie_neck"]["neck"]),
+    }
     diff_all = np.abs(in_ - ib).max(axis=2)
     mask_out_head = np.ones((720, 1280), dtype=bool)
     mask_out_head[180:360, 1000:1220] = False
