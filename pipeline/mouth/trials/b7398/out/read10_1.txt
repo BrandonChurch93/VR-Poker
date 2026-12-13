@@ -1,0 +1,109 @@
+the masks' maps as b7390's print has them: film: rows 534 to 558, 25 rows of {6} px; rough: rows 534 to 558, 25 rows of {6} px
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; headSide by the print: 0; the file's nodes with a mesh: eyeball_L (mesh eyeball_L, 1 draw(s), under head); eyeball_R (mesh eyeball_R, 1 draw(s), under head); toothpick (mesh toothpick, 1 draw(s), under head); head (mesh head, 1 draw(s), under vince_head)
+   draw 0: eyeball_L/0: rows 241, triangles 408, shapes moved by the weights 0 of 0; has parts: False; material 1
+   draw 1: eyeball_R/0: rows 241, triangles 408, shapes moved by the weights 0 of 0; has parts: False; material 1
+   draw 2: toothpick/0: rows 60, triangles 116, shapes moved by the weights 0 of 0; has parts: False; material 2
+   draw 3: head/0: rows 7439, triangles 12646, shapes moved by the weights 22 of 68; has parts: True; material 0
+   the map by file, rows 534 to 558, columns 544 to 549: the nearest triangle that faces the eye, then of either side, then the kept mask's letter (S skin, 1, 2 teeth, T tongue, G gums, L lining, H hair, B brow, m rows of mixed parts, k another draw than the head, - nothing; the mask's: ? unsorted, = not changed, . none of parts 1 to 5)
+       534: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1069.3  1069.6  1070.0  1070.2  1070.3  1070.5
+       535: mm. 111 111 mm. mm. SS.   depth of the facing one, mm:  1077.3  1077.3  1077.4  1077.9  1078.2  1071.5
+       536: 111 111 111 111 111 111   depth of the facing one, mm:  1077.2  1077.1  1077.0  1077.7  1078.5  1079.3
+       537: 111 111 111 111 111 111   depth of the facing one, mm:  1077.1  1077.0  1076.9  1077.6  1078.3  1078.9
+       538: 111 111 111 111 111 111   depth of the facing one, mm:  1077.0  1076.9  1076.9  1077.5  1078.2  1078.9
+       539: 111 111 111 111 111 111   depth of the facing one, mm:  1076.9  1076.8  1076.8  1077.5  1078.1  1078.8
+       540: 111 111 111 111 111 111   depth of the facing one, mm:  1076.8  1076.7  1077.5  1077.4  1078.1  1078.8
+       541: 111 111 GG1 111 111 111   depth of the facing one, mm:  1076.8  1076.6  1209.7  1077.4  1078.0  1078.7
+       542: 111 111 GGG 111 111 111   depth of the facing one, mm:  1076.7  1076.6  1209.8  1077.3  1078.1  1078.9
+       543: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1158.9  1157.9  1157.0  1156.0  1156.8  1158.1
+       544: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1152.8  1151.9  1150.9  1150.0  1151.1  1152.4
+       545: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1146.8  1145.9  1145.0  1144.2  1145.5  1146.8
+       546: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1140.9  1140.0  1139.0  1138.6  1139.9  1141.2
+       547: GGG GGG GGG GGG mmG mm.   depth of the facing one, mm:  1132.6  1134.1  1133.2  1133.1  1134.4  1136.0
+       548: mm. mm. mm. mm. mm. mm.   depth of the facing one, mm:  1127.3  1127.6  1127.9  1128.7  1130.0  1131.6
+       549: mm. mm. mm. mm. mm. mm.   depth of the facing one, mm:  1123.6  1123.9  1124.4  1125.4  1126.4  1127.4
+       550: mm. mm. mm. mm. mm. mm.   depth of the facing one, mm:  1119.9  1120.2  1121.2  1122.1  1123.1  1124.0
+       551: mm. mm. mm. mm. mm. mm.   depth of the facing one, mm:  1116.3  1116.9  1117.9  1118.8  1119.8  1120.8
+       552: mm. mm. mm. mm. mm. mm.   depth of the facing one, mm:  1112.7  1113.7  1114.6  1115.6  1116.5  1117.5
+       553: mm. mm. mm. mmT mmT TTT   depth of the facing one, mm:  1109.5  1110.4  1111.4  1112.3  1113.3  1114.3
+       554: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1078.6  1078.6  1078.8  1079.2  1079.7  1080.8
+       555: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1078.7  1078.7  1078.9  1079.3  1079.7  1080.2
+       556: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1078.8  1078.8  1078.9  1079.4  1079.8  1080.2
+       557: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1078.9  1078.9  1079.0  1079.4  1079.9  1080.5
+       558: SS. SS. SS. SS. SS. SS.   depth of the facing one, mm:  1079.0  1079.0  1079.1  1079.5  1080.0  1080.6
+   CONTROL: px the mask calls part 4 in rows 543 to 553: 29; of them the line finds part 4 on 28; what it finds on the others: [((548, 547), 'm')]; px the mask calls part 1 in the map: 43; the line finds part 1 on 42
+   THE 34 PX the mask calls none of parts 1 to 5 in rows 543 to 553 (column, row): the draw; the triangle; its three rows; their parts; depth along the eye's axis mm; the hit's height under the eyes' middle and forward z in the head's frame, mm; rows on the skin's edge to the lining; the nearest of either side if it is another
+       (549, 547): head/0; triangle 11413; rows [3969, 3970, 3964]; parts [4, 3, 4]; depth 1136.05; height -116.11, z -5.81; on the edge to the lining: []; either side: the same
+       (544, 548): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1127.33; height -117.47, z 1.46; on the edge to the lining: []; either side: the same
+       (545, 548): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1127.61; height -117.47, z 1.44; on the edge to the lining: []; either side: the same
+       (546, 548): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1127.90; height -117.47, z 1.42; on the edge to the lining: []; either side: the same
+       (547, 548): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1128.73; height -117.48, z 0.86; on the edge to the lining: []; either side: the same
+       (548, 548): head/0; triangle 11413; rows [3969, 3970, 3964]; parts [4, 3, 4]; depth 1129.97; height -117.49, z -0.09; on the edge to the lining: []; either side: the same
+       (549, 548): head/0; triangle 11413; rows [3969, 3970, 3964]; parts [4, 3, 4]; depth 1131.56; height -117.51, z -1.39; on the edge to the lining: []; either side: the same
+       (544, 549): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1123.61; height -118.87, z 5.12; on the edge to the lining: []; either side: the same
+       (545, 549): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1123.90; height -118.87, z 5.10; on the edge to the lining: []; either side: the same
+       (546, 549): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1124.44; height -118.87, z 4.82; on the edge to the lining: []; either side: the same
+       (547, 549): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1125.41; height -118.88, z 4.13; on the edge to the lining: []; either side: the same
+       (548, 549): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1126.38; height -118.89, z 3.44; on the edge to the lining: []; either side: the same
+       (549, 549): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1127.36; height -118.90, z 2.74; on the edge to the lining: []; either side: the same
+       (544, 550): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1119.92; height -120.26, z 8.76; on the edge to the lining: []; either side: the same
+       (545, 550): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1120.20; height -120.26, z 8.74; on the edge to the lining: []; either side: the same
+       (546, 550): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1121.15; height -120.27, z 8.07; on the edge to the lining: []; either side: the same
+       (547, 550): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1122.12; height -120.28, z 7.38; on the edge to the lining: []; either side: the same
+       (548, 550): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1123.08; height -120.29, z 6.69; on the edge to the lining: []; either side: the same
+       (549, 550): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1124.05; height -120.30, z 6.00; on the edge to the lining: []; either side: the same
+       (544, 551): head/0; triangle 11415; rows [3951, 3969, 3990]; parts [3, 4, 4]; depth 1116.26; height -121.64, z 12.37; on the edge to the lining: []; either side: the same
+       (545, 551): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1116.92; height -121.65, z 11.97; on the edge to the lining: []; either side: the same
+       (546, 551): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1117.88; height -121.66, z 11.29; on the edge to the lining: []; either side: the same
+       (547, 551): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1118.84; height -121.67, z 10.61; on the edge to the lining: []; either side: the same
+       (548, 551): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1119.80; height -121.68, z 9.92; on the edge to the lining: []; either side: the same
+       (549, 551): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1120.76; height -121.69, z 9.24; on the edge to the lining: []; either side: the same
+       (544, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1112.72; height -123.01, z 15.85; on the edge to the lining: []; either side: the same
+       (545, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1113.67; height -123.02, z 15.17; on the edge to the lining: []; either side: the same
+       (546, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1114.62; height -123.04, z 14.50; on the edge to the lining: []; either side: the same
+       (547, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1115.58; height -123.05, z 13.82; on the edge to the lining: []; either side: the same
+       (548, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1116.53; height -123.06, z 13.14; on the edge to the lining: []; either side: the same
+       (549, 552): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1117.49; height -123.08, z 12.46; on the edge to the lining: []; either side: the same
+       (544, 553): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1109.50; height -124.38, z 19.03; on the edge to the lining: []; either side: the same
+       (545, 553): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1110.44; height -124.40, z 18.36; on the edge to the lining: []; either side: the same
+       (546, 553): head/0; triangle 11929; rows [3970, 3969, 3951]; parts [3, 4, 3]; depth 1111.39; height -124.41, z 17.68; on the edge to the lining: []; either side: the same
+   OF THE 34 PX, by draw and parts of the three rows: {'head/0 parts (3, 4, 4)': 11, 'head/0 parts (3, 3, 4)': 23}
+   the head's rows that stand along them (5 rows; row: px it serves, part, place at the laugh x, height under the eyes' middle, z in mm): 3951: 31, 3, -0.32, -125.84, 23.40; 3964: 3, 4, 26.81, -112.94, -23.72; 3969: 34, 4, 9.96, -116.68, -0.66; 3970: 26, 3, 20.40, -123.01, 8.22; 3990: 8, 4, -15.81, -113.56, -8.59
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; headSide by the print: 0; the file's nodes with a mesh: eyeball_L (mesh eyeball_L, 1 draw(s), under head); eyeball_R (mesh eyeball_R, 1 draw(s), under head); toothpick (mesh toothpick, 1 draw(s), under head); head (mesh head, 1 draw(s), under vince_head)
+   draw 0: eyeball_L/0: rows 417, triangles 736, shapes moved by the weights 0 of 0; has parts: False; material 1
+   draw 1: eyeball_R/0: rows 417, triangles 736, shapes moved by the weights 0 of 0; has parts: False; material 1
+   draw 2: toothpick/0: rows 60, triangles 116, shapes moved by the weights 0 of 0; has parts: False; material 2
+   draw 3: head/0: rows 28273, triangles 50600, shapes moved by the weights 22 of 68; has parts: True; material 0
+   the map by file, rows 534 to 558, columns 544 to 549: the nearest triangle that faces the eye, then of either side, then the kept mask's letter (S skin, 1, 2 teeth, T tongue, G gums, L lining, H hair, B brow, m rows of mixed parts, k another draw than the head, - nothing; the mask's: ? unsorted, = not changed, . none of parts 1 to 5)
+       534: SSS SSS SSS SSS SSS SSS   depth of the facing one, mm:  1068.6  1068.7  1068.7  1068.7  1069.4  1069.8
+       535: SSS SS? SSB SSS SSS SSS   depth of the facing one, mm:  1068.1  1068.0  1067.9  1067.9  1068.6  1069.2
+       536: 111 111 111 111 111 111   depth of the facing one, mm:  1075.6  1075.6  1076.0  1076.9  1077.7  1078.6
+       537: 111 111 111 111 111 111   depth of the facing one, mm:  1075.2  1075.3  1075.6  1076.4  1077.2  1078.0
+       538: 111 111 111 111 111 111   depth of the facing one, mm:  1074.9  1075.3  1075.7  1076.0  1076.8  1077.6
+       539: 111 111 111 111 111 111   depth of the facing one, mm:  1074.9  1075.3  1075.7  1075.9  1076.4  1077.2
+       540: 111 GGG 111 111 111 111   depth of the facing one, mm:  1074.9  1213.7  1075.7  1076.0  1076.2  1076.9
+       541: 111 GGG 11G 111 111 111   depth of the facing one, mm:  1075.0  1214.6  1075.8  1076.0  1076.5  1077.1
+       542: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1218.7  1214.8  1167.0  1166.8  1198.7  1197.3
+       543: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1158.7  1157.0  1155.4  1154.6  1154.6  1155.9
+       544: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1150.2  1149.5  1148.9  1149.2  1149.6  1150.4
+       545: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1143.7  1143.5  1143.9  1144.2  1144.5  1144.9
+       546: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1138.2  1138.5  1138.9  1139.2  1139.5  1139.9
+       547: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1133.3  1133.7  1134.0  1134.3  1134.7  1135.6
+       548: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1128.3  1128.9  1129.4  1130.2  1131.1  1132.0
+       549: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1124.4  1125.0  1125.8  1126.6  1127.5  1128.4
+       550: GGG GGG GGG GGG GGG GGG   depth of the facing one, mm:  1120.9  1121.5  1122.3  1123.1  1124.0  1124.8
+       551: GGG GGG GGG GG? mm? mm=   depth of the facing one, mm:  1117.4  1118.0  1118.8  1119.7  1120.2  1120.7
+       552: mm? mm? mm= mm= mm= mm=   depth of the facing one, mm:  1113.9  1114.3  1114.8  1115.3  1115.8  1117.0
+       553: mm? mm? mm= mm? mm? TTT   depth of the facing one, mm:  1109.6  1110.1  1110.5  1111.0  1112.2  1113.4
+       554: SSS SSS SSS SS? SS? SS?   depth of the facing one, mm:  1080.0  1080.1  1080.7  1081.4  1082.2  1083.1
+       555: SSS SSS SSS SSS SSS SSS   depth of the facing one, mm:  1078.8  1078.8  1079.3  1080.0  1080.7  1081.4
+       556: SSS SSS SSS SSS SSS SSS   depth of the facing one, mm:  1078.8  1078.8  1079.3  1080.0  1080.7  1081.1
+       557: SSS SSS SSS SSS SSS SSS   depth of the facing one, mm:  1078.8  1078.9  1079.3  1080.0  1080.4  1080.5
+       558: SSS SSS SSS SSS SSS SSS   depth of the facing one, mm:  1078.8  1078.9  1079.3  1079.8  1079.9  1080.0
+   CONTROL: px the mask calls part 4 in rows 543 to 553: 51; of them the line finds part 4 on 51; what it finds on the others: []; px the mask calls part 1 in the map: 33; the line finds part 1 on 33
+==== THE ROWS OF THE FORECAST
+(K1) FELL | forecast: of the 34 px, the head's draw with all three rows of part 0 on 30 (low 20, high 34) | came: 0 of 34; {'head/0 parts (3, 4, 4)': 11, 'head/0 parts (3, 3, 4)': 23}
+(K2) HELD | forecast: of the 34 px, another draw than the head: 0 (low 0, high 2) | came: 0
+(K3) FELL | forecast: the skin stands behind read7's lower lip's upper edge by 3 mm or more on at least 20 of the 34 | came: 0 of 0 skin px
+(K4) HELD | forecast: control on rough: the line finds part 4 on 26 of the 29 px the mask calls part 4 (low 20, high 29) | came: 28 of 29
+(K5) HELD | forecast: control on film: the line finds part 4 on 46 of the 51 px the mask calls part 4 (low 40, high 51) | came: 51 of 51
+seconds 1.5
