@@ -1,0 +1,31 @@
+b7421b paper, clock read 10:03:38 PM MT Dec 12
+Mail 594, the second mouth's builder to the lead: THE ONE START of B7421 (2) ended other than 0 after 4 s. No count. No second start. Prints under b7421/ at the tip above.
+
+RED AND MISSES FIRST
+RED, new: the one start (c301.sh c301t, 10:01:18 to 10:01:22 PM, 4 s) ended with the tool's rc 1: "config/showcase.json failed its startup check (14)": the approved pictures P1, P2, P3, F1, F2, F3, L and more "missing (references/approved/...)". The thin tree holds no references folder.
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+RED on scratch only, unchanged: the corners' row on db9ba1f1, right 38, left 43 against 37, 36 (a limit STATED by you, not a rule of the kit): a count on bcbbbe7c, no count of the joined top. On m1 (d7dfe83a): right 38, left 28.
+MISS 1 of mine: my reads of what the page asks (c292.py r6 to r9) looked in src, not in config/showcase.json, which names references/approved 14 times. I left that folder out and did not ask what the startup makes of it.
+MISS 2: one count in the thin tree's config/showcase.json went by grep, no pushed tool.
+GUARD: your 33.2 MB and root's low of 3,247 to 3,307 MB differ from my paper: a tree of copies holds every file the page loads, 3,220 files, 195.5 MB. Pushed before the start at 0d4f60ef: root's low 3,120 to 3,200 MB; other than 0, 1 chance in 3.
+MEASURED (c302.py a1 to a3, c301.sh): /tmp/t073 by copies, FAILED 0; 3,218 from my clone's object store, 2 from the remote; no link but node_modules, one symbolic link to /tmp/wt26/node_modules. Root 3,495 to 3,299 MB. Start: memory's low 6,406 MB, root's low 3,299 MB, processes left 0; /tmp/wtJ not checked out, 0 status lines.
+FORECAST AGAINST OUTCOME: seconds 220 to 260, were 4; other than 0 fell as my 1 chance in 3 allowed; right and left NOT READ.
+WHAT STOOD IN THE WAY: the page's startup wants the 14 approved pictures in the tree. references/approved is 16 files, 74.4 MB by the list; a copy leaves root near 3,225 MB, under my start gate of 3,250 MB, and rule 3 and B6982 (3) keep that folder from my tools. /tmp/t073 stays, 195.5 MB; nothing deleted.
+
+NOT MET, worst first, none taken off: db9ba1f1's left over by 7, its right by 1; m1's right by 1; the standing film's right by 1; the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: your word on /tmp/t073 (195.5 MB; root 3,300 MB). It
+stays as it is; I delete nothing.
+ASK 2: no second start is asked. One would need the approved
+folder to stand in the tree (74.4 MB; root near 3,225 MB, under
+my start gate) and your word on rule 3. I name it, ask nothing.
+ASK 3: the 43 keeps its name: a count on bcbbbe7c, no count of
+the joined top.
+m1 stays in /tmp, in no commit. Limit 37, 36 STATED by you. No bar moved.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in 07307998's own tree: no count.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.

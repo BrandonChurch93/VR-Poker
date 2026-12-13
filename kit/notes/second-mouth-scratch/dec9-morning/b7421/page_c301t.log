@@ -1,0 +1,10 @@
+tree thin-07307998 donnie film db9ba1f1825a rough 6d6ee6fb1cdd
+[c229] second: FAILED after 3832 ms: page.evaluate: Error: config/showcase.json failed its startup check (14):
+- config: the approved picture P1 is missing (references/approved/VR Poker - R4 P1 - 2400x1792.png)
+- config: the approved picture P2 is missing (references/approved/VR Poker - R4 P2 - 2400x1792.png)
+- config: the approved picture P3 is missing (references/approved/VR Poker - R4 P3 - 2400x1792.png)
+- config: the approved picture F1 is missing (references/approved/VR Poker - R4 F1 - 2400x1792.png)
+- config: the approved picture F2 is missing (references/approved/VR Poker - R4 F2 - 2400x1792.png)
+- config: the approved picture F3 is missing (references/approved/VR Poker - R4 F3 - 2400x1792.png)
+- config: the approved picture L is missing (references/approved/VR Poker - R4 L - 2400x1792.png)
+- config: the approved pictu

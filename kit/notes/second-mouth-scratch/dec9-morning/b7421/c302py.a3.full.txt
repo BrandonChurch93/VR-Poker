@@ -1,0 +1,9 @@
+c302.py make, label a3: 1585 files of the list under audio/FORMAT.json pipeline/blender/sal/sal.json pipeline/heads/vince/presets.json public/audio/manifest.json public/audio/opus/; 43.9 MB by the list. Root free 3346 MB before; floor 3260 MB.
+   audio/FORMAT.json: 1 files, 0.0 MB; in the object store of /tmp/wtJ by git id 1, 0.0 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   pipeline/blender/sal/sal.json: 1 files, 0.1 MB; in the object store of /tmp/wtJ by git id 1, 0.1 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   pipeline/heads/vince/presets.json: 1 files, 0.0 MB; in the object store of /tmp/wtJ by git id 1, 0.0 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/audio/manifest.json: 1 files, 3.5 MB; in the object store of /tmp/wtJ by git id 1, 3.5 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   public/audio/opus/: 1581 files, 40.3 MB; in the object store of /tmp/wtJ by git id 1581, 40.3 MB; to read from the remote 0, 0.0 MB; links in the list (not made) 0
+   WRITTEN under /tmp/t073: from the object store 1585 files, 43.9 MB; from the remote 0 files, 0.0 MB; stood already 0; links of the list not made 0; FAILED 0
+   THE TREE NOW: 3220 files, 195.5 MB on disk. Every file written had its git id counted again from its bytes: as listed, or it is under FAILED.
+Root free 3299 MB after. Nothing deleted, nothing overwritten, no checkout, no fetch into a clone.

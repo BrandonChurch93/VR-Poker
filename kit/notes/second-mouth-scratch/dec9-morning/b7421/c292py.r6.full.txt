@@ -1,0 +1,320 @@
+c292.py, pattern (/audio/|"audio/|'audio/|new Audio|AudioContext\(|decodeAudioData)
+FILE /tmp/t073/src/copy.ts: sha256 f1764344, 198 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/main.ts: sha256 28fd6a51, 489 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/api.ts: sha256 a0ca9b7e, 998 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/emulated.ts: sha256 a42bde63, 133 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/fencegate.ts: sha256 063bc51d, 55 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/focus.ts: sha256 8200c0be, 265 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/gamescene.ts: sha256 265e67d1, 187 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/headset.ts: sha256 7e98abd2, 91 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/meninfo.ts: sha256 d0077960, 75 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/mouths.ts: sha256 94391651, 45 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/pagewords.ts: sha256 33910bf8, 51 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/plates.ts: sha256 11b2c8cd, 120 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/presets.ts: sha256 2dd62230, 139 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/reviewhand.ts: sha256 328e837c, 124 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/take.ts: sha256 cf87389e, 83 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/tierscenes.ts: sha256 7725945c, 49 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/views.ts: sha256 ba9882b9, 49 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/wordtimes.ts: sha256 de03de11, 14 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/worldtake.ts: sha256 ba8c1c7f, 336 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/address.ts: sha256 b64741c9, 179 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/config.ts: sha256 9c87a543, 30 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/contexthold.ts: sha256 090589c4, 111 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/engine.ts: sha256 d3b51df6, 111 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/facts.d.ts: sha256 8b022cde, 13 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/headset.ts: sha256 013c0c47, 173 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/headsetgrade.ts: sha256 8d35ecdb, 87 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/inputs.ts: sha256 a38e1fda, 52 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/instances.ts: sha256 58b02032, 202 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/packs.ts: sha256 3e871564, 394 lines, 3 lines hold the pattern.
+FILE /tmp/t073/src/core/parts.ts: sha256 1ccd4dff, 35 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/prefetch.ts: sha256 de9855ed, 83 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/random.ts: sha256 c7b1541d, 99 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/sampler.ts: sha256 4485e530, 397 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/sendonce.ts: sha256 28f422a4, 101 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/storage.ts: sha256 6e4c0d92, 50 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/systems.ts: sha256 b326d6d2, 87 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/tick.ts: sha256 b6057cfe, 66 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/validate.ts: sha256 a5e9672a, 211 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/world.ts: sha256 fa6a91ca, 1149 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/body.ts: sha256 2c52cdeb, 148 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/face.ts: sha256 962349ee, 474 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/glb.ts: sha256 16649c9e, 175 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/head.ts: sha256 af6eaa64, 248 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/headcast.ts: sha256 2842b5e4, 77 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/index.ts: sha256 90a1bd64, 13 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/laugh-sound.ts: sha256 acdd93c8, 236 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/faces/lids.ts: sha256 2ad91e39, 87 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/line.ts: sha256 f6a38171, 68 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/live.ts: sha256 b6e2ac60, 1226 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/names.ts: sha256 12cd89d8, 174 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/performance.ts: sha256 4f3ee5f8, 119 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/rest.ts: sha256 5d0afca7, 46 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/step.ts: sha256 9af6c724, 97 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/store.ts: sha256 b1510376, 321 lines, 2 lines hold the pattern.
+FILE /tmp/t073/src/faces/strand-tile.ts: sha256 7fafc3f4, 95 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/types.ts: sha256 40056c5f, 184 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/viewer.page.ts: sha256 1b92ba79, 141 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/faces/viewer.ts: sha256 55f31e46, 393 lines, 2 lines hold the pattern.
+FILE /tmp/t073/src/faces/views.ts: sha256 203dd157, 34 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/cards.ts: sha256 25d6c5f9, 164 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/events.ts: sha256 ff2fe365, 654 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/game.ts: sha256 3bf548f1, 1353 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/gaps.ts: sha256 beaef09a, 87 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/men.ts: sha256 df8a0859, 234 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/night.ts: sha256 a675a4a4, 432 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/numbers.ts: sha256 eae93363, 106 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/player.ts: sha256 df3e49c0, 229 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/referee.ts: sha256 3434b2be, 450 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/system.ts: sha256 bfad3b15, 138 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/game/transcript.ts: sha256 76852f4b, 252 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/bare.ts: sha256 1eaca591, 91 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/bench.ts: sha256 91be31b6, 86 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/built.ts: sha256 b1fd060a, 144 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/clay-pose.ts: sha256 4d9ae7c2, 843 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/draw.ts: sha256 e2cfed3c, 207 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/fake-table.ts: sha256 10510dc3, 309 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/grips.ts: sha256 b602b49d, 548 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/index.ts: sha256 e7975d04, 28 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/math.ts: sha256 a56bb6b1, 126 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/moves.ts: sha256 754cc6a3, 213 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/player-script.ts: sha256 62f18fe9, 346 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/port.ts: sha256 d84e4f31, 161 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/poses.ts: sha256 41f78bf4, 291 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/reach.ts: sha256 510df7e6, 120 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/skeleton.ts: sha256 d2d7a599, 393 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/sleeve.ts: sha256 fe493903, 546 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/state.ts: sha256 3fb4d9b8, 219 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/system.ts: sha256 aebbca9d, 874 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/table-port.ts: sha256 0129d19b, 415 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/tuning.ts: sha256 4733b49f, 65 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/watch-seat.ts: sha256 7d9721bb, 91 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/watch.ts: sha256 f1ca843d, 68 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/buying.ts: sha256 ffe87d0c, 721 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/cap.ts: sha256 96588bad, 168 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/card.ts: sha256 ac2b7b1a, 846 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/cardhands.ts: sha256 560373ed, 369 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/catalog.ts: sha256 f8fc8a5d, 181 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/comeback.ts: sha256 bf831f99, 337 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/dartlay.ts: sha256 aedf0917, 47 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/draw3d.ts: sha256 716e5e23, 2788 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/engine.ts: sha256 6e70935d, 1379 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/flare.ts: sha256 3bde84ed, 124 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/flare3d.ts: sha256 a0379aca, 372 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/gags.ts: sha256 d96171ae, 299 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/hears.ts: sha256 576eb684, 758 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/index.ts: sha256 05ceef19, 13 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/items.ts: sha256 572387de, 784 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/memory.ts: sha256 a1f11c5e, 308 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/menu.ts: sha256 0eb05131, 302 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/pieces3d.ts: sha256 982cb1d4, 363 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/plate.ts: sha256 2a29745e, 62 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/props3d.ts: sha256 ce7c39a6, 1100 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/roughthing.ts: sha256 ee7f23e6, 934 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/system.ts: sha256 0149946b, 756 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/takeoff.ts: sha256 14619455, 287 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/temper.ts: sha256 9df162c3, 389 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/things.ts: sha256 c765e49a, 169 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/touch.ts: sha256 667149d9, 375 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/type.ts: sha256 60773c95, 23 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/shop/typeface.ts: sha256 08d163d1, 65 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/audio-types.ts: sha256 681f1128, 112 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/sound/book.ts: sha256 7d0372d5, 115 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/deal.ts: sha256 0228c80d, 231 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/index.ts: sha256 b2a062bb, 286 lines, 2 lines hold the pattern.
+FILE /tmp/t073/src/sound/levels.ts: sha256 b3188ca4, 194 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/sound/limiter.ts: sha256 a5a68d5e, 205 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/loader.ts: sha256 d6c9407c, 692 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/sound/log.ts: sha256 a93b4968, 217 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/manifest.ts: sha256 bdc0b0ca, 237 lines, 3 lines hold the pattern.
+FILE /tmp/t073/src/sound/peanut.ts: sha256 586bc8b5, 43 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/places.ts: sha256 fae6a841, 60 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/player.ts: sha256 bfb2cf27, 911 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/radio.ts: sha256 162a61ba, 67 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/room.ts: sha256 7aba015d, 385 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/system.ts: sha256 6ab945e0, 301 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/tuning.ts: sha256 b769f474, 150 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/talk/adapter.ts: sha256 335680c3, 251 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/bench.ts: sha256 50222183, 108 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/captions.ts: sha256 d16240b4, 347 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/talk/check.ts: sha256 253858ba, 137 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/conditions.ts: sha256 5b43d947, 66 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/data.ts: sha256 55d89cf5, 79 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/engine.ts: sha256 abaf9b45, 1573 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/facts.ts: sha256 a6db4d72, 237 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/hook.ts: sha256 bbc057af, 9 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/ids.ts: sha256 16470f63, 10 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/index.ts: sha256 cc127846, 10 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/list.ts: sha256 6c6cd011, 122 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/madeplay.ts: sha256 5945809c, 183 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/paper-night.ts: sha256 ef2d942c, 275 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/repeats.ts: sha256 75019621, 223 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/system.ts: sha256 2c7bfd3c, 276 lines, 3 lines hold the pattern.
+FILE /tmp/t073/src/talk/triggers.ts: sha256 f4e9f6e9, 558 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/tuning.ts: sha256 e7c5b2ec, 53 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/talk/write-list.ts: sha256 44c2ea61, 14 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/talk/write-repeats.ts: sha256 cb5cea02, 35 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/boot.ts: sha256 4fb41de3, 52 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/cards.ts: sha256 93a0ec8f, 1154 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/faceview.ts: sha256 c7254ece, 93 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/help.ts: sha256 eb92d1c7, 51 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/index.ts: sha256 f9047273, 36 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/placer.ts: sha256 9a90ef14, 1521 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/portraits-defer.ts: sha256 d2605cff, 177 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/portraits.ts: sha256 168d69ef, 598 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/roughbatch.ts: sha256 b57620e0, 852 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/system.ts: sha256 f6b4e197, 1759 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/tuning.ts: sha256 6c386016, 94 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/watch3d.ts: sha256 84129609, 220 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/words3d.harness.ts: sha256 a6e00ac3, 219 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/words3d.ts: sha256 9820762f, 677 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/baked.ts: sha256 d51febcd, 272 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/bench.ts: sha256 5c627bd1, 125 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/index.ts: sha256 05635bc5, 54 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/lights.ts: sha256 c88f4c34, 1817 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/look.ts: sha256 46d47b22, 189 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/materials.ts: sha256 a1e354a5, 347 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/smoke.ts: sha256 910b8b22, 315 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/world/textures.ts: sha256 1fa1dea5, 295 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/cigarscan.ts: sha256 7001b2a4, 69 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/drawwait.ts: sha256 39c0f307, 123 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/handseconds.ts: sha256 06dc443d, 59 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/looktick.ts: sha256 25924f20, 96 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/owncuts.ts: sha256 4569fcc5, 46 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/sirens.ts: sha256 f4b8f928, 145 lines, 2 lines hold the pattern.
+FILE /tmp/t073/src/capture/testing/stepmove.ts: sha256 57285486, 144 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/core/standins/moves.ts: sha256 459c50a4, 111 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/sources/controllers.ts: sha256 1617e17d, 54 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/sources/mouse.ts: sha256 24a0189a, 1869 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/sources/scripted.ts: sha256 09adef5d, 717 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/hands/sources/tracked.ts: sha256 4ba28fc7, 114 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/donnie/character.ts: sha256 f2e5b80d, 33 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/donnie/index.ts: sha256 1f5f7bef, 26 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/donnie/parts.ts: sha256 18c891ab, 69 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/breathact.ts: sha256 2d04b9a9, 157 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/cigarnight.tool.ts: sha256 b2f60129, 534 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/clipsteps.tool.ts: sha256 3b1fd153, 196 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/cutwalk.tool.ts: sha256 9015a491, 131 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/drawn.ts: sha256 9cfaf945, 874 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/facerow.ts: sha256 5217d05e, 40 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/glassnight.tool.ts: sha256 b411dde8, 1651 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/headsum.ts: sha256 e85869ba, 562 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/headtable.tool.ts: sha256 5d422651, 254 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/headtravel.tool.ts: sha256 8f356e95, 270 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/holds.tool.ts: sha256 b570b5a9, 1071 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/holds.ts: sha256 3f6678e3, 339 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/known.ts: sha256 7d1551a3, 162 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/latestep.ts: sha256 f4016d5a, 155 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/laughbeats.tool.ts: sha256 f1c586a0, 122 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/laughover.ts: sha256 465920c8, 240 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/laughs.ts: sha256 59a37047, 224 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/lookbound.ts: sha256 c6e0f699, 58 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/lookhold.ts: sha256 fc2f6510, 151 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/mix.ts: sha256 7affc672, 96 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/nightwrists.tool.ts: sha256 a7d692e3, 208 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/pushsteps.ts: sha256 e5f56e98, 30 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/reach.ts: sha256 473c073f, 1199 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/saidto.ts: sha256 3becc4b8, 144 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/sip.ts: sha256 bd5f264d, 461 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/siplooks.tool.ts: sha256 cae141c9, 220 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/sipmix.tool.ts: sha256 3a3cdef5, 264 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/men/sipyaw.tool.ts: sha256 3d0b313a, 413 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/phase0/scene.ts: sha256 7dea5921, 503 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/phase0/sim.ts: sha256 8a25298f, 244 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/build.ts: sha256 c3bc7f3c, 336 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/dartboard.ts: sha256 00b12c69, 266 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/fan.ts: sha256 89823617, 956 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/fit.ts: sha256 d16683dc, 143 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/index.ts: sha256 3198aad8, 72 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/lamp.ts: sha256 b212ffb6, 366 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/layout.ts: sha256 9c66ca7f, 509 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/room.ts: sha256 aa0395b1, 575 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/shapes.ts: sha256 3159d40d, 811 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/solids.ts: sha256 80308010, 135 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/surfaces.ts: sha256 d737828f, 3904 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/room/views.ts: sha256 5fc2e2b0, 63 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/sal/character.ts: sha256 fb406c68, 28 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/sal/index.ts: sha256 4c507ed9, 52 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/sal/parts.ts: sha256 9c642600, 63 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/sal/picture.ts: sha256 17beec06, 5 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/ahead.ts: sha256 968cbdbe, 78 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/bought.ts: sha256 b67a34e3, 465 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/card-atlas.ts: sha256 bd0f849f, 294 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/cards.ts: sha256 63ba0ab4, 1404 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/draw.ts: sha256 0480ade3, 2170 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/farcast.ts: sha256 da3a0dd9, 314 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/glass.ts: sha256 2378b47c, 136 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/handsteps.ts: sha256 08ba546f, 483 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/hyp.ts: sha256 3c35a774, 98 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/index.ts: sha256 0198688b, 451 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/kinds.ts: sha256 3a9af660, 203 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/landing.ts: sha256 e0eeb865, 1255 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/layout.ts: sha256 cbf31095, 455 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/letgo.ts: sha256 994ac6c3, 2782 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/level.ts: sha256 90b4d836, 149 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/money.ts: sha256 66e2b94b, 317 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/moneydrop.ts: sha256 0863598f, 39 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/onmove.ts: sha256 6205c342, 186 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/peanut.ts: sha256 24c9d5bd, 146 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/queries.ts: sha256 c81eb21c, 947 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/serve-list.ts: sha256 d8649a62, 202 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/setup.ts: sha256 ec2a229d, 78 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/takeoff.ts: sha256 6e0c005b, 273 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/things.ts: sha256 0921edb8, 2845 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/table/warm.ts: sha256 e8d52d3f, 135 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/vince/character.ts: sha256 32ffa01b, 31 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/vince/index.ts: sha256 baad30f8, 26 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/scenes/vince/parts.ts: sha256 ff33be75, 68 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/testing/fake-audio.ts: sha256 dfdae1b4, 304 lines, 1 lines hold the pattern.
+FILE /tmp/t073/src/sound/testing/listread.ts: sha256 fe651bbc, 125 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/sound/testing/night.ts: sha256 cd6ce725, 144 lines, 4 lines hold the pattern.
+FILE /tmp/t073/src/sound/testing/offline.ts: sha256 ed3164bf, 779 lines, 9 lines hold the pattern.
+FILE /tmp/t073/src/sound/testing/room-measures.ts: sha256 de0c598b, 253 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/lettering/glyphs.ts: sha256 0344aa5e, 200 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/lettering/lettering.ts: sha256 0e5915a1, 469 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/page/button-decode.ts: sha256 de48c1d1, 79 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/page/meter.ts: sha256 bb5f7968, 90 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/page/page.ts: sha256 5d5fb6fc, 400 lines, 0 lines hold the pattern.
+FILE /tmp/t073/src/ui/page/still.ts: sha256 0e04381d, 49 lines, 0 lines hold the pattern.
+   packs.ts:159: const idx = u.pathname.indexOf("/audio/");
+   packs.ts:309: /** Returns the repo-relative key (e.g. "audio/opus/voice/C1.01.ogg") for a URL if it lives under audio/. */
+   packs.ts:312: const idx = clean.indexOf("audio/");
+   laugh-sound.ts:3: // shipped beside wordless voice files (`public/audio/{opus,mp3}/voice/<id>.json`).
+   store.ts:27: /** Shipped sound manifest; defaults to the page sound's loaded manifest or one cached fetch of `<base>/audio/manifest.json`. */
+   store.ts:272: const idx = sidecarUrl.indexOf("audio/");
+   viewer.ts:272: // The sound is the row's shipped file, as public/audio/manifest.json names it: the first set,
+   viewer.ts:280: const audio: HTMLAudioElement = new Audio(`${base}audio/${set.dir}/${piece}.${set.ext}`);
+   audio-types.ts:93: decodeAudioData(bytes: ArrayBuffer): Promise<BufferLike>;
+   index.ts:21: import format from "../../audio/FORMAT.json";
+   index.ts:130: decode: deps.decode ?? ((bytes) => context.decodeAudioData(bytes)),
+   levels.ts:10: // (public/audio/manifest.json: `lufs`, `lufsAfterBand`, `peakDb`), the mix's from config/showcase.json, `mix`.
+   loader.ts:117: export const MANIFEST_URL = "audio/manifest.json";
+   manifest.ts:1: // The list of the sound files that ship (public/audio/manifest.json, written by the owner of
+   manifest.ts:175: * when it is written from the repo or the site ("public/audio/opus", "audio/opus"), from the site.
+   manifest.ts:181: if (dir.startsWith("audio/") || dir === "audio") {
+   tuning.ts:8: * Are the buyer's sound files on main (public/audio/manifest.json). While they are not, a site with
+   captions.ts:6: // kit/addenda/009, section 4 (public/audio/manifest.json, items[row].timing), where the row passed the check.
+   system.ts:33: const raw = JSON.parse(fs.readFileSync(path.resolve(process.cwd(), "public/audio/manifest.json"), "utf8"));
+   system.ts:52: * On the page and in list-read Node runs, `options.lineSeconds` already reads `public/audio/manifest.json`.
+   system.ts:53: * In silent-length Node runs where `pageSound` has not loaded the list, reads `public/audio/manifest.json`
+   tuning.ts:23: *  Dec 2, 2026, 2:49 PM MT and again at 2:57 PM MT, on public/audio/opus/sfx/street.siren_pass.ogg as on
+   sirens.ts:10: // The siren's span is read from the shipped list (public/audio/manifest.json, record.sfx, the row's `sounding`),
+   sirens.ts:35: export const sirenSpanOfTheList = (file = "public/audio/manifest.json"): { start: number; end: number; seconds: number } | null => {
+   siplooks.tool.ts:52: const list = "public/audio/manifest.json";
+   fake-audio.ts:211: async decodeAudioData(bytes: ArrayBuffer): Promise<BufferLike> {
+   night.ts:66: first: { dir: "opus", ext: "ogg", mime: 'audio/ogg; codecs="opus"', probe: "probe", format: "opus" },
+   night.ts:67: second: { dir: "mp3", ext: "mp3", mime: "audio/mpeg", probe: "probe", format: "mp3" },
+   night.ts:98: * A made-up site in the shape of public/audio/: the list, the two sets' folders with sfx/ and voice/
+   night.ts:140: if (!options.noList) files["audio/manifest.json"] = JSON.stringify(manifest);
+   offline.ts:44: createWorkletNode: (name: string, options: object) => new AudioWorkletNode(ctx, name, options as AudioWorkletNodeOptions),
+   offline.ts:102: const ctx = new OfflineAudioContext(2, Math.round(job.seconds * RATE), RATE);
+   offline.ts:270: const ctx = new OfflineAudioContext(options.tap ? 4 : 2, Math.round(seconds * rate), rate);
+   offline.ts:314: buffers.set(key, (await ctx.decodeAudioData(await got.arrayBuffer())) as unknown as BufferLike);
+   offline.ts:644: const hold = new OfflineAudioContext(2, 128, RATE);
+   offline.ts:650: const ctx = new OfflineAudioContext(2, 2400, RATE);
+   offline.ts:707: const ctx = new AudioContext({ sampleRate: RATE, latencyHint: "interactive" });
+   offline.ts:710: const counter = new AudioWorkletNode(ctx, "first-sample", { numberOfInputs: 2, numberOfOutputs: 1 });
+   offline.ts:752: createWorkletNode: (name: string, options: object) => new AudioWorkletNode(ctx, name, options as AudioWorkletNodeOptions),
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

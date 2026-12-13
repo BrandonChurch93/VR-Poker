@@ -1,0 +1,20 @@
+c301 (made from c296.sh by c301_make.sh), THE ONE START of B7421 (2) in the thin tree /tmp/t073 of 07307998 (copies; node_modules a link to /tmp/wt26/node_modules), the head handed in (db9ba1f1825a), the page as it stands, my tool that reads the page at the hold on the film tier, the head handed in alone, no light switched, handed to the page, label c301t. BEFORE at 10:01:17 PM: memory 7163 MB free; /tmp 3300 MB free; root 3300 MB free; /dev/shm 1 MB in use
+   the checks: process 0, label unused, the made tool fcb838dbb508, no lay standing, run tree 4afd7ee6 with 0 status lines, my chain 584c93763383, npm's 48 logs as named, the two start gates:  all hold
+THE READ STARTS at 10:01:18 PM on tree thin-07307998 donnie film db9ba1f1825a rough 6d6ee6fb1cdd
+THE READ ENDED at 10:01:22 PM: rc 1, 4 s; status lines of the run tree at the draw's tree: 0
+the run tree was not touched: no checkout in this start
+ENDED FROM OUTSIDE: (none, if nothing stands before this bracket)
+NPM'S LOGS: 48 names before, 49 after. NAMES GONE: 0 
+   new 1: 05_01_19 exec -- vite --port 42983 --strictPort --b, logs-max 1000; 
+THE RUN TREE: HEAD 4afd7ee6; status lines 0
+PROCESSES LEFT of the draw's kind: 0
+THE WATCHER: lowest free disk 3299 MB at 10:01:21 PM; lowest free memory 6406 MB at 10:01:22 PM; highest use of /dev/shm 1 MB used at 10:01:18 PM; reads 5
+THE FILES KEPT: c301t.second.json NOT THERE; 
+THE TOOL'S LINES (10 lines in the log; those that begin [c229], each cut at 700 letters):
+   [c229] second: FAILED after 3832 ms: page.evaluate: Error: config/showcase.json failed its startup check (14):
+   other lines of the log, the first 4: - config: the approved picture P1 is missing (references/approved/VR Poker - R4 P1 - 2400x1792.png)|- config: the approved picture P2 is missing (references/approved/VR Poker - R4 P2 - 2400x1792.png)|- config: the approved picture P3 is missing (references/approved/VR Poker - R4 P3 - 2400x1792.png)|- config: the approved picture F1 is missing (references/approved/VR Poker - R4 F1 - 2400x1792.png)|
+THE FILES AFTER: the standing film 1b847a62d9b9, trial 6a754a5a16ac, copy 561730da1fec, the third copy e7d3b2f24be6, the file handed in db9ba1f1825a
+AFTER at 10:01:23 PM: memory 7135 MB free; /tmp 3300 MB free; root 3300 MB free; /dev/shm 1 MB in use
+It is a read and calls nothing MET.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box;
+   0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
