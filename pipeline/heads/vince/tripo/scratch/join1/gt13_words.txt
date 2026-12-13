@@ -1,0 +1,38 @@
+gt13_words.txt -- the words, the forecast, the bound and the count's rule of the ONE film start granted by the lead's B7391 (4), (5),
+written by /root/vince_head_second after the clock read 7:58:51 PM MT, Saturday December 12, BEFORE any tool of it exists.
+THE START (gt13_draw.sh = gt9_draw.sh with the changes its head will name): four runs one after another, ONE process (the drawer
+men_draw.mjs 6d307f9b with its browser) at a time; --man Vince --tiers film --w 1280 --h 720 --preset hand.before-draw
+--cams 'close=0,1.25,0.898,-0.827,1.26,0,13.3;seat=0,1.25,0.898,-0.859,1.23,0,70' --views close,seat (gt4_draw.sh's cameras);
+no --topShade, no --headNode. Run 1 --head the PLACED film file of the clone, --faces rest. Run 2 --head the MADE film file
+(/dev/shm/join1/gt11/vince-head.film.glb), --faces rest. Run 3 the placed, --faces laugh --line C6.21 --ticks 60. Run 4 the
+made, --faces laugh --line C6.21 --ticks 60. Eight stills under /dev/shm/join1/gt13_stills, not pushed.
+ Held stills of the placed pair exist (gt4_stills/film_placed) but by shade_draw.mjs 014fa63b, not by this drawer: in doubt,
+ so all four runs are drawn.
+BOUND (B7391 (4)): each run stopped from outside at 300 s or at what is left of 675 s since the start, whichever is less; a run
+that does not exit 0 ends the start: no second try, no next run, a mail at once. The read and the sheet: 50 s.
+FLOORS: no run with root or memory's available column under 1,640 MB; a run is ended under 1,600 MB of either.
+THE COPY OF F2: laid by texel11_appr.sh begin among the export's copies (read from /tmp/vh/game, never from the clone's
+references/approved); one copy of it is taken to /dev/shm/join1/gt13_f2.png before the start, the sheet is made from that copy,
+and it is deleted after the sheet. No file inside references/approved is opened for writing, attached or handed to a tool.
+THE COUNT'S RULE (gt13_px.py, pushed before its run; reads the eight stills, writes two PNGs and its print): for each of the four
+pairs (close rest, seat rest, close laugh, seat laugh), the placed still against the made still, px for px: (a) px that differ in
+any channel; (b) px whose greatest channel step is over 8; (c) the greatest step; (d) the box of the px of (b);
+(e) px of (a) outside that box grown by 40 px on every side.
+THE SHEET'S RULE: one PNG. Each cell is a CUT of a still, the same cut for placed and made of a pair, centred on the middle of
+the box (d) of that pair (the still's middle if (b) is 0), moved inside the still if it would leave it: at the close 480 by 320
+px drawn 2 times as large, at the seat 240 by 160 px drawn 4 times as large, each px as a square, none smoothed. Four rows
+(close rest, seat rest, close laugh, seat laugh), two columns (placed, made). At the left F2's copy whole at half its size
+(smoothed by the scaling; said on the sheet). Words in the margins alone. The second PNG is the same cells without F2.
+The sheet with F2 stays in /dev/shm and goes attached to the mail to the lead alone; the second PNG is pushed.
+THE FORECAST:
+ G1 four runs exit 0, two stills each, eight in all; each run 100 to 140 s; the four 400 to 560 s.
+ G2 memory's low 3,000 MB or more; root after not more than 20 MB under before; /dev/shm takes under 100 MB.
+ G3 after: clone HEAD and status as before; lights.ts, look.json and both drawers the same blobs; the placed and the made film
+    files' sha256 as before; browsers left 0.
+ G4 at the SEAT, rest and laugh: px of (b) 3 to 60; the box (d) not over 14 px wide and 14 px high.
+ G5 at the CLOSE, rest and laugh: px of (b) 100 to 900; the box (d) 15 to 70 px wide and 10 to 60 px high.
+ G6 px of (a) outside the grown box: under 200 in each pair. Whether two draws of one file give the same px is NOT KNOWN to me
+    for this drawer; this line is the one I trust least.
+ G7 the stick's outer end is inside both views' stills (if not, the pair's (b) is 0 and the cell says nothing of the stick).
+WHAT IT WILL NOT SAY: the stick's length in px by a count in a still (the count is of px that differ); the rough tier (not drawn);
+the test's own rows; how any of it reads to the eye. Row 540 stays NOT MET whatever is read; nothing is placed.
