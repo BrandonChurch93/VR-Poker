@@ -1,0 +1,57 @@
+capped: root 2170 MB, /dev/shm 3278 MB, memory 6486 MB free, 9:54:30 PM
+gt14_rings.py | the bound 50 s | root free at the start: 2169 MB (no run under 1,640 MB), /dev/shm 3277 MB
+######## close rest | placed sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | made sha256 d92221f7b5122c7df529aa79f5b902d5eb401962d70f829201b70ba6ac1ee7ba | 1280 by 720 px
+   (a) px that differ: 1874 | (b) with a step over 8: 500 | the box of (b): x 751..786, y 519..546 | THE BOX OF ALL PX THAT DIFFER: x 661..786, y 468..546 (126 wide, 79 high)
+   THE RINGS (px that differ | of them over 8 | the greatest step | px of the ring inside the still | the box of the ring's px that differ | of them left of, right of, above, below the box of (b), by the greater distance):
+      the box of (b) itself: 567 | 500 | 126 | 1008 | x 751..786, y 519..546 | left 0, right 0, above 0, below 0
+      0 to 40 px out: 705 | 0 | 7 | 11520 | x 711..759, y 492..532 | left 690, right 0, above 15, below 0
+      40 to 80 px out: 563 | 0 | 5 | 24320 | x 671..710, y 468..509 | left 563, right 0, above 0, below 0
+      80 to 120 px out: 39 | 0 | 1 | 37120 | x 661..670, y 468..484 | left 39, right 0, above 0, below 0
+      120 to 160 px out: 0 | 0 | 0 | 49920 | none | none
+      160 to 200 px out: 0 | 0 | 0 | 50948 | none | none
+      200 to 240 px out: 0 | 0 | 0 | 52720 | none | none
+      240 to 280 px out: 0 | 0 | 0 | 59120 | none | none
+      280 to 320 px out: 0 | 0 | 0 | 65520 | none | none
+      320 to 360 px out: 0 | 0 | 0 | 71920 | none | none
+      360 to 400 px out: 0 | 0 | 0 | 78320 | none | none
+      400 to 440 px out: 0 | 0 | 0 | 84720 | none | none
+      440 to 480 px out: 0 | 0 | 0 | 91120 | none | none
+      480 to 520 px out: 0 | 0 | 0 | 77004 | none | none
+      520 to 560 px out: 0 | 0 | 0 | 28800 | none | none
+      560 to 600 px out: 0 | 0 | 0 | 28800 | none | none
+      600 to 640 px out: 0 | 0 | 0 | 28800 | none | none
+      640 to 680 px out: 0 | 0 | 0 | 28800 | none | none
+      680 to 720 px out: 0 | 0 | 0 | 28800 | none | none
+      720 to 760 px out: 0 | 0 | 0 | 22320 | none | none
+   beyond 40 px out: 602 px that differ; by step: step 1: 498, step 2: 71, step 3: 27, step 4: 5, step 5: 1, step 6: 0, step 7: 0, step 8: 0; over 8: 0
+######## close laugh | placed sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | made sha256 a9228126fb4fdeb9995f97bb51fc5599cdcb85e34bbccee0fd7f463fb32a6c9c | 1280 by 720 px
+   (a) px that differ: 1802 | (b) with a step over 8: 454 | the box of (b): x 721..755, y 562..588 | THE BOX OF ALL PX THAT DIFFER: x 628..755, y 512..588 (128 wide, 77 high)
+   THE RINGS (px that differ | of them over 8 | the greatest step | px of the ring inside the still | the box of the ring's px that differ | of them left of, right of, above, below the box of (b), by the greater distance):
+      the box of (b) itself: 529 | 454 | 156 | 945 | x 721..755, y 562..588 | left 0, right 0, above 0, below 0
+      0 to 40 px out: 674 | 0 | 8 | 11360 | x 681..729, y 534..577 | left 658, right 0, above 16, below 0
+      40 to 80 px out: 545 | 0 | 4 | 24160 | x 641..680, y 513..552 | left 545, right 0, above 0, below 0
+      80 to 120 px out: 54 | 0 | 1 | 36960 | x 628..640, y 512..528 | left 54, right 0, above 0, below 0
+      120 to 160 px out: 0 | 0 | 0 | 39465 | none | none
+      160 to 200 px out: 0 | 0 | 0 | 42840 | none | none
+      200 to 240 px out: 0 | 0 | 0 | 49240 | none | none
+      240 to 280 px out: 0 | 0 | 0 | 55640 | none | none
+      280 to 320 px out: 0 | 0 | 0 | 62040 | none | none
+      320 to 360 px out: 0 | 0 | 0 | 68440 | none | none
+      360 to 400 px out: 0 | 0 | 0 | 74840 | none | none
+      400 to 440 px out: 0 | 0 | 0 | 81240 | none | none
+      440 to 480 px out: 0 | 0 | 0 | 87640 | none | none
+      480 to 520 px out: 0 | 0 | 0 | 94040 | none | none
+      520 to 560 px out: 0 | 0 | 0 | 74592 | none | none
+      560 to 600 px out: 0 | 0 | 0 | 31038 | none | none
+      600 to 640 px out: 0 | 0 | 0 | 28800 | none | none
+      640 to 680 px out: 0 | 0 | 0 | 28800 | none | none
+      680 to 720 px out: 0 | 0 | 0 | 28800 | none | none
+      720 to 760 px out: 0 | 0 | 0 | 720 | none | none
+   beyond 40 px out: 599 px that differ; by step: step 1: 489, step 2: 74, step 3: 26, step 4: 10, step 5: 0, step 6: 0, step 7: 0, step 8: 0; over 8: 0
+######## THE FORECAST (gt14_words.txt, not reworded):
+   R1 (the controls): close rest (a) 1874, (b) 500, box x 751..786, y 519..546, beyond 40 px 602; close laugh (a) 1802, (b) 454, box x 721..755, y 562..588, beyond 40 px 599 : HELD
+   R2 (over half of those beyond 40 px lie 40 to 80 and 80 to 120 px out together): close rest 602 of 602; close laugh 599 of 599 : HELD
+   R3 (beyond 40 px no step over 8; the greatest there 1 to 8): close rest greatest 5; close laugh greatest 4 : HELD
+   R4 (the box of all px that differ under 400 px wide and under 400 px high): close rest 126 by 79; close laugh 128 by 77 : HELD
+######## ended in 0.6 s (the bound 50 s) | the tool's peak of memory (ru_maxrss): 114 MB | root free 2169 MB | nothing was written but this print
+capped: exit 0
