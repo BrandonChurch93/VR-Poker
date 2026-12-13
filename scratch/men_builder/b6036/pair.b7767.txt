@@ -1,0 +1,9 @@
+PAIR server up 0.1 s; tree /home/user/workspace/VR-Poker
+PAIR skin1.00 page ready 8.1 s | the ask on the page null | the table by the page's own import {"skin":1,"cloth":1}
+PAIR skin1.00 state | tick 68404, over false | Donnie: idle variant 0 since 68368 | setCaptions(false) gave false | at 16.3 s
+PAIR skin1.00 still | the player's eyes | drawn in 27.6 s, 81 calls, 1 samples | 6088377 bytes | /dev/shm/men_builder-b6106/b7761/still.rough.t68404.seat.skin1.00.png | at 43.9 s
+PAIR skin0.28 page ready 48.9 s | the ask on the page {"skin":0.28,"cloth":1} | the table by the page's own import {"skin":0.28,"cloth":1}
+PAIR skin0.28 state | tick 68404, over false | Donnie: idle variant 0 since 68368 | setCaptions(false) gave false | at 56.9 s
+PAIR skin0.28 still | the player's eyes | drawn in 21.2 s, 81 calls, 1 samples | 6085635 bytes | /dev/shm/men_builder-b6106/b7761/still.rough.t68404.seat.skin0.28.png | at 78.0 s
+PAIR END 78.0 s, exit 0
+exit 0
