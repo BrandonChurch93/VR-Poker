@@ -4338,3 +4338,45 @@ variant, 1):
 (i) disk: / free 1,920 MB or over at the end.
 STOP: a start ended by its bound, or one that does not exit 0, stops me and is mailed at once; no second try.
 A read on scratch calls no bar MET. Nothing named, offered or laid; no src or test of record changed.
+
+### 45.62 (B7268 (3) and (4)): THE ONE START READ: a fold stamped "fold" as drawn on 0743e0b4, seed 8; and what sets the ride's place
+MEASURED: commit 0743e0b4, exit 0, 18.870 s (bound 27), 1 passed, ZZE "ended by ZZ_TO at tick 5801", 505 ZZP and
+505 ZZH rows, the probe taken out, status 0; / free 1,945 MB before and after. Print and reading:
+kit/notes/b7252/facts/p.s8.0743e0b4.out.txt, rd.s8.0743e0b4.txt.
+| Sal's fold, five cards | 0743e0b4, seed 8 (this start) | fe5aba7b, seed 10 (45.59) |
+| stamp | "fold" since 5,708, first 5,706, cut 5,756 | "fold" since 23,640, first 23,637, cut 23,688 |
+| steps | touch 5,724, let go 5,752 | touch 23,656, let go 23,684 |
+| parts | stands 5,707 to 5,723, rides 5,724 to 5,752, goes from 5,753 | stands 23,638 to 23,655, rides, goes from 23,685 |
+| rows with drawn y under 740.0 | 145 (28 to 31 ticks a card, 5,737 to 5,767) | 131 (25 to 28 ticks a card) |
+| least drawn y | 700.7 to 702.2 mm, at 5,748 (card.21: 700.7) | 700.7 to 702.2 mm, at 23,680 |
+| under the felt's top (740.0) by at most | 39.3 mm | 39.3 mm |
+| to his drawn L hold at the touch | 382.9 to 447.5 mm | 380.9 to 445.7 mm |
+| to his drawn L hold at the let go | 392.9 to 456.3 mm | 392.6 to 455.4 mm |
+| to his drawn R hold through the ride | 279.8 to 383.7 mm | 275.6 to 380.5 mm |
+| drawn place at the touch | the row on z -255.0, y 740.1 to 741.6, x 14.0 to -74.0 | the same row |
+| drawn place at the let go | z -37.8, y 705.6 to 707.1, x -120.8 to -208.8 | the same |
+| greatest step | 47.7 mm at 5,753 | 47.7 mm at 23,685 |
+One difference by the print: on seed 8 four of the five cards make their last step to the row on the touch tick
+itself (step 23.8 to 24.4 mm at 5,724; card.37 0.0); on seed 10 all five were in the row one tick before the touch.
+SO, MEASURED: a fold of Sal's stamped "fold" is drawn on 0743e0b4 under the felt's top, with no hold of his within
+279.8 mm, as seed 10's is on fe5aba7b. ONE fold of the 135 read; the other 134 NOT READ. The seat's px NOT READ.
+FORECAST 45.61: (a) to (i) all held ((a) 18.9 s against about 22; (e) 145; (f) 700.7 to 702.2; (g) as above;
+(h) 47.7 mm; (i) 1,945 MB).
+SECOND ROAD: rows under 740.0 by awk on the raw print 145, by the tool 145; raw rows by rg, card.21: L 447.5 at
+5,724, 456.3 at 5,752, drawn y 700.7 at 5,748: 3 of 3 equal to the reading.
+(4) BY FILE, what sets the place the cards ride at (0743e0b4; the same bytes on fe5aba7b):
+- the giver (src/scenes/sal/built/handsteps.ts, "5. FOLD", lines 267 to 274): his L hold's baked track of the fold
+  clip, the touch at the clip's key "cards_low", the let go at the first of "fold_toss", "fold_shove", "fold_lay".
+  For variant 1 the clip is sal.action.fold.2 (record.seated.film.json: 36 steps, keys at 0 home, 4 cards_low,
+  11 fold_lay, 18 fold_shove, 28 table): touch at step 4, let go at step 11, 4 ticks a step: 16 and 44 ticks after
+  the action begins, as printed.
+- the reader (src/scenes/table/handsteps.ts, `inHold` and `placeOnMove`): the riding place is that hold's place on
+  the tick plus (where the card lay at the touch less the hold's place at the touch). Where the card lay is the
+  world's place when the move was stamped (mvFx, mvFy, mvFz; lines 354, 355): the row on the felt, not his fan.
+- by the print: that row is 382.9 to 447.5 mm from his L hold at "cards_low", and from the touch to the let go the
+  cards' drawn place moves by (-134.8, -34.5, +217.2) mm, 39.4 mm down at its lowest (step 10). The cards begin on
+  the felt's top, so what the hold goes down, they go under it.
+ONE LINE: the cards ride at the row on the felt where the world has them, carried by the same way Sal's L hold
+goes from "cards_low" to "fold_lay" in the clip; that hold is 383 to 448 mm from the row at the touch and goes down
+34.5 mm (39.4 at its lowest), so the cards are drawn under the felt.
+I change nothing in the giver and mail no owner; the lead carries it. Nothing named, offered or laid.
