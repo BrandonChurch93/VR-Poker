@@ -1,0 +1,39 @@
+letters: s skin, U upper teeth, t tongue, g gums, l lining, h hair, b brow, ? unsorted, # unchanged and under Lum 32, o unchanged and not under Lum 32. Columns x 497 to 585, rows y 541 to 560 (the box ends at x 579, y 553)
+y 541 ssssssssssssssgggggggggggggggUUUUUUUUgUUUUUUUUUUggUUUUUUUUggUUUUUUUUlllllllll?sssssssssss
+y 542 sssssssssssssssgggggggggggggggUUUUUUUgUUUUggggggggggggUUUUUgUUUUUU?lllllllll?ssssssssssss
+y 543 ssssssssssssssssgggggggggggggggggggggggggggggggggggggggggggggggggghlllllllllsssssssssssss
+y 544 sssssssssssssssssbgggggggggggggggggggggggggggggggggggggggggggggggggllllllllssssssssssssss
+y 545 sssssssssssssssssssgggg#?ggggggggggggggggggggggggggggggggggggggg??ghllllllsssssssssssssss
+y 546 sssssssssssssssssssssgg###??ggggggggggggggggggggggggggg??ggggggg?oooo?lllssssssssssssssss
+y 547 ssssssssssssssssssssssb######?ggggggggggggggggggggggg?####?ggggggg?ooooo??sssssssssssssss
+y 548 ssssssssssssssssssssssss?######?ggggggggggggggggggggg?#####?ggggggg?oooooo??sssssssssssss
+y 549 ssssssssssssssssssssssssss?######?ggggggggggggggggggg?######gggggggg?ooooooo?ssssssssssss
+y 550 ssssssssssssssssssssssssssss??####?gggggggggggggggggg?######?ggggggg?s?ooooooo?ssssssssss
+y 551 sssssssssssssssssssssssssssssss?####?ggggggggggggg??#######??gggggbssss?oooooooo?ssssssss
+y 552 sssssssssssssssssssssssssssssssss?###????????????#####??tttt?gggbssssssss?ooooooo??ssssss
+y 553 sssssssssssssssssssssssssssssssssss?###########??#??tttttttt?gb?sssssssssss?ooooooo??ssss
+y 554 ssssssssssssssssssssssssssssssssssssss??t??sssssss???tttttttt?sssssssssssssss?ooooooo??ss
+y 555 ssssssssssssssssssssssssssssssssssssssssssssssssssssssss??sssssssssssssssssssss?ooooooo??
+y 556 sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss?ooooooo
+y 557 sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoooooo
+y 558 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss?oooo
+y 559 ssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssss?oo
+y 560 sssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssssoo
+   y 545: unchanged runs ['520']
+   y 546: unchanged runs ['520 to 522', '562 to 565']
+   y 547: unchanged runs ['520 to 525', '551 to 554', '564 to 568']
+   y 548: unchanged runs ['522 to 527', '551 to 555', '565 to 570']
+   y 549: unchanged runs ['524 to 529', '551 to 556', '566 to 572']
+   y 550: unchanged runs ['527 to 530', '551 to 556', '568 to 574']
+   y 551: unchanged runs ['529 to 532', '549 to 555', '569 to 576']
+   y 552: unchanged runs ['531 to 533', '546 to 550', '571 to 577']
+   y 553: unchanged runs ['533 to 543', '546', '573 to 579']
+(M1) HELD | forecast: in each of rows 547 to 553 the unchanged px lie in 2 or more runs apart | came: {547: 3, 548: 3, 549: 3, 550: 3, 551: 3, 552: 3, 553: 3}
+   unchanged px of the whole still 1134628 of 1166400; in rows 554 to 600, columns 497 to 620: 2309 of 5828; of those under Lum 32: 0
+(M4) HELD | forecast: 0 of the light unchanged px change when part 5's colour changes | came: {'63, 16, 16': 0, '89, 22, 22': 0, 'the lift': 0} of 51
+   px of the box sorted to brow's seen colour: 27; that touch both a skin px and a gums or upper teeth px: 27; by what they touch: {('skin', 'unsorted', 'upper teeth'): 15, ('skin', 'upper teeth'): 5, ('gums', 'skin', 'unsorted'): 3, ('gums', 'skin'): 2, ('lining', 'skin', 'unsorted', 'upper teeth'): 1, ('gums', 'not changed', 'skin'): 1}; their mean painted colour [237.2, 150.0, 30.5]; mean control colour [169.2, 125.3, 99.5]; under Lum 32 at the control 0
+(M3) HELD | forecast: 20 or more of the px sorted to brow's seen colour touch both a skin px and a gums or upper teeth px | came: 27 of 27
+   px of the box sorted to hair's seen colour: 2; that touch both a skin px and a gums or upper teeth px: 0; by what they touch: {('gums', 'lining', 'unsorted', 'upper teeth'): 1, ('gums', 'lining', 'not changed'): 1}; their mean painted colour [205.5, 215.0, 202.0]; mean control colour [102.0, 62.0, 43.0]; under Lum 32 at the control 1
+   unsorted px of the box 116; under Lum 32 38; by what they touch: {('gums', 'not changed'): 36, ('not changed', 'skin'): 21, ('lining', 'skin'): 18, ('brow', 'skin', 'upper teeth'): 13, ('skin', 'upper teeth'): 5, ('not changed', 'tongue'): 4, ('gums', 'lining', 'skin'): 2, ('brow', 'gums', 'skin', 'upper teeth'): 2}
+the film head's file: meshes [('eyeball_L', 1), ('eyeball_R', 1), ('toothpick', 1), ('head', 1)]; nodes that carry a mesh [('eyeball_L', 0), ('eyeball_R', 1), ('toothpick', 2), ('head', 3)]; all nodes 5; materials ['clay_head', 'clay_eye', 'clay_toothpick']
+(M2) HELD | forecast: 2 or more meshes or nodes that carry a mesh | came: meshes 4, nodes with a mesh 4
