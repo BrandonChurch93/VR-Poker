@@ -1,0 +1,30 @@
+b7348 words, second leaf, the second mouth's builder, written before the make. B7348 (6): the ONE make, then, if it exits 0, the ONE start.
+It calls nothing MET. The limit 37, 36 is STATED by the lead, not a rule of the kit.
+
+(5) IS READ AND PUSHED WITH THIS LEAF (c291py.q1, q2; c292py.r1, r2). MEASURED:
+ q2, the check on the tool (the head of 708fd2123 against head.scratch.glb): 0 targets differ in both reads. Forecast 0 or 1: held.
+ q1 (the head 54b92e77 against the head fca90539): 4 of 67 targets truly differ, the same 4 in both reads: viseme_aa 1,307 rows
+  (34.5547 mm), jawOpen 1,170 (41.3349 mm), mouthLowerDownLeft 304 (6.7833 mm), mouthLowerDownRight 284 (6.6403 mm), by the second read.
+  The order map pairs 15,687 of 15,756 rows; 69 rows at 33 places with unlike counts are left out of it (not of the second read).
+  Forecast 4 to 12: held, at 4.
+ r1, r2: the step that changes jawOpen is my fit: fit_mouth.py (12ad8410) lines 502 to 514, its step 3b ("the closing of the rest lips is
+  given back as the jaw opens ... Only jawOpen's delta is touched"; it writes restLipsClosed.jawOpenDeltaRowsTouched into the report).
+  make_piece.py names jawOpen in 1 line (322, the piece's own shape) and holds no line with "targets". teeth_nodes.py names jawOpen in no
+  line; its lines 41 and 81 copy the shapes' rows. Forecast: held as to the step; I said "at the mouth's edge", the lines say "the closing
+  of the rest lips": my words were loose.
+
+WHAT GOES NOW, one process at a time, each tool pushed before its run:
+ 1. c293_make.sh (new) with label m1: the ONE make. bcbbbe7c's fit (a copy of /tmp/s113/mouth at /tmp/l99/b7348tool) on 54b92e77
+    (sha256 657a61c8cad6), film tier, out /tmp/l99/b7348make/m1.film.glb. Most 88 s for the three steps together. It deletes nothing.
+    FORECAST: 40 to 70 s; 20 to 30 MB of /tmp; exits 0 0 0 or a stop at one of the fit's guards: UNKNOWN which. If it stops: I stop and mail.
+ 2. c292.py r3 (unchanged tool): the lines of the make's report that hold jawOpenDeltaRowsTouched. FORECAST: 198 or near it.
+ 3. Only if the make exits 0 0 0: c282.sh as pushed, the ONE start: the scratch check's two film rows at the hold in bcbbbe7c's tree in
+    /tmp/wtJ, the made head handed in by file, npm_config_logs_max=1000, wall 300 s as line 21 has it.
+    FORECAST: 225 to 245 s; under 10 MB of root; right 30 to 38, left 27 to 43 against 37, 36 at that head's own corners; the line row 0.
+    Nearer forecast I do not hold: db9ba1f1 (this head, my fit of Dec 7) reads 38 / 43; the standing film (this fit, the other head) 38 / 27.
+    Gates: memory 1,640 MB to start, stop at 1,600; root 3,250 to start, 3,050 to stop.
+
+No second make. No second start. Nothing named, offered or laid. No head file changed. Nothing deleted.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.

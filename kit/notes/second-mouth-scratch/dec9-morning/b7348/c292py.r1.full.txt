@@ -1,0 +1,28 @@
+c292.py, pattern jawOpen
+FILE /tmp/s113/mouth/make_piece.py: sha256 d522b103, 465 lines, 1 lines hold the pattern.
+FILE /tmp/s113/mouth/fit_mouth.py: sha256 12ad8410, 1689 lines, 21 lines hold the pattern.
+FILE /tmp/s113/mouth/teeth_nodes.py: sha256 6357fe4c, 119 lines, 0 lines hold the pattern.
+   make_piece.py:322: "jawOpen": {"backDown": 1.0}, "tongueOut": {"out": 1.0},
+   fit_mouth.py:359: """How the jaw moves: one turn and step for jawOpen from the skin that rides it, and each other shape's share of it."""
+   fit_mouth.py:360: D = shapes[names.index("jawOpen")][skin_rows]
+   fit_mouth.py:371: if nm == "jawOpen":
+   fit_mouth.py:455: # as it was). The closing is given back as the jaw opens (3b below), which changes jawOpen's step on the points
+   fit_mouth.py:456: # the closing moved. Where that leaves an edge of the head's skin, in jawOpen's step, longer than the head's
+   fit_mouth.py:459: # lengths (the row of tests/scene.sal.lip-rim.test.ts (a): no edge of the lower lip over 3.0 mm at jawOpen 1).
+   fit_mouth.py:462: J0 = np.array(shapes[names.index("jawOpen")], dtype=float)
+   fit_mouth.py:502: # 3b. the closing of the rest lips is given back as the jaw opens: at jawOpen `giveBackClosingAtJawOpen` and
+   fit_mouth.py:504: # his pair passes it by 0.03 mm; a rest closing left in at the smile fails it). Only jawOpen's delta is touched
+   fit_mouth.py:510: ja = names.index("jawOpen")
+   fit_mouth.py:514: report["restLipsClosed"]["jawOpenDeltaRowsTouched"] = int(len(rows))
+   fit_mouth.py:536: # at scale 1.84: the room-making moved an upper back tooth 5.6 mm in jawOpen). `archBackNarrow` {"from": z, "to": z,
+   fit_mouth.py:797: if nm == "jawOpen" and "lowerRowUpAtJawOpenMm" in fit:
+   fit_mouth.py:798: # the lower row and its gum drop less than the jaw's fit by this much at jawOpen 1 (the fit follows the chin,
+   fit_mouth.py:831: # the body's and stays where it is). Shapes add, so each has a share of a point's room r to the line: jawOpen
+   fit_mouth.py:833: # jawOpen at 0.749: 0.749 * 0.8 + 0.4 = 1.0 of the room). Within its share a step is whole; over the last
+   fit_mouth.py:843: share_i = float(neck.get("jawShare", 0.8)) if nm == "jawOpen" else float(neck.get("otherShare", 0.4))
+   fit_mouth.py:1080: # wall straight down into it: at the laugh's peak with jawOpen 0.60 the neck stood in front of the hollow's own
+   fit_mouth.py:1085: # that keeps the point in front all the way down to the farthest it is carried: `jawReach` of jawOpen's drop, or
+   fit_mouth.py:1086: # one other shape whole with `jawBeside` of jawOpen's. What of the row or the tongue goes behind the hollow's
+   fit_mouth.py:1106: ij = names.index("jawOpen")
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

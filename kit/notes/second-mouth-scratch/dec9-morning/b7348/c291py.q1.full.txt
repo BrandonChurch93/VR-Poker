@@ -1,0 +1,15 @@
+X /tmp/l99/rk11/public__assets__men__donnie-head.film.glb: sha256 657a61c8cad6, 15723 rows, 67 targets. Y /tmp/l99/rk12/public__assets__men__donnie-head.film.glb: sha256 ecafd11e3a5d, 15756 rows, 67 targets.
+PLACES: X 12769, Y 12769. ROWS OF Y PAIRED BY THE ORDER MAP: 15687 of 15756; left out: 69 rows at 33 places with unlike counts, 0 rows at places not in X. Paired rows whose row of X lies under the row before: 0.
+ROWS OF Y AT A PLACE WITH ONE ROW OF X: 10880; with several rows of X: 4876.
+TARGETS HELD BY BOTH: 67. BY THE ORDER MAP, targets in which some paired row differs: 4. BY THE SECOND READ (differs from every row of X at its place): 4. In both reads: 4.
+   TARGET viseme_aa: by the order map 1299 rows differ, greatest 34.5547 mm (row 8800 of Y, row 8800 of X); by the second read 1307 rows, greatest 34.5547 mm.
+   TARGET jawOpen: by the order map 1162 rows differ, greatest 41.3349 mm (row 8800 of Y, row 8800 of X); by the second read 1170 rows, greatest 41.3349 mm.
+   TARGET mouthLowerDownLeft: by the order map 259 rows differ, greatest 6.7833 mm (row 3376 of Y, row 3376 of X); by the second read 304 rows, greatest 6.7833 mm.
+   TARGET mouthLowerDownRight: by the order map 250 rows differ, greatest 6.6403 mm (row 2998 of Y, row 2998 of X); by the second read 284 rows, greatest 6.6403 mm.
+ALL THAT DIFFER IN EITHER READ, greatest first (4):
+   TARGET jawOpen: by the order map 1162 rows differ, greatest 41.3349 mm (row 8800 of Y, row 8800 of X); by the second read 1170 rows, greatest 41.3349 mm.
+   TARGET viseme_aa: by the order map 1299 rows differ, greatest 34.5547 mm (row 8800 of Y, row 8800 of X); by the second read 1307 rows, greatest 34.5547 mm.
+   TARGET mouthLowerDownLeft: by the order map 259 rows differ, greatest 6.7833 mm (row 3376 of Y, row 3376 of X); by the second read 304 rows, greatest 6.7833 mm.
+   TARGET mouthLowerDownRight: by the order map 250 rows differ, greatest 6.6403 mm (row 2998 of Y, row 2998 of X); by the second read 284 rows, greatest 6.6403 mm.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

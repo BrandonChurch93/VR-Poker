@@ -1,0 +1,12 @@
+c292.py, pattern targets
+FILE /tmp/s113/mouth/make_piece.py: sha256 d522b103, 465 lines, 0 lines hold the pattern.
+FILE /tmp/s113/mouth/teeth_nodes.py: sha256 6357fe4c, 119 lines, 7 lines hold the pattern.
+   teeth_nodes.py:39: targets = prim.get("targets", [])
+   teeth_nodes.py:40: assert all("POSITION" in t and set(t) <= {"POSITION", "NORMAL"} for t in targets), "a head whose shapes carry more than POSITION and NORMAL is not handled"
+   teeth_nodes.py:41: shapes = [glbio.acc(g, b, t["POSITION"]).astype(np.float32) for t in targets]
+   teeth_nodes.py:47: shape_normals = [glbio.shape_normal(g, b, t["NORMAL"]).astype(np.float32) if "NORMAL" in t else None for t in targets] if any("NORMAL" in t for t in targets) else None
+   teeth_nodes.py:81: p["targets"] = [{"POSITION": rw.add_shape(shapes[i][rows_])} for i in shape_ids]
+   teeth_nodes.py:83: for t_, i in zip(p["targets"], shape_ids):
+   teeth_nodes.py:91: if key not in ("attributes", "indices", "targets", "material"):
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.

@@ -1,0 +1,7 @@
+X /tmp/l99/rk12/public__assets__men__donnie-head.film.glb: sha256 ecafd11e3a5d, 15756 rows, 67 targets. Y /tmp/h6640/head.scratch.glb: sha256 134097792795, 15756 rows, 67 targets.
+PLACES: X 12769, Y 12769. ROWS OF Y PAIRED BY THE ORDER MAP: 15756 of 15756; left out: 0 rows at 0 places with unlike counts, 0 rows at places not in X. Paired rows whose row of X lies under the row before: 0.
+ROWS OF Y AT A PLACE WITH ONE ROW OF X: 10820; with several rows of X: 4936.
+TARGETS HELD BY BOTH: 67. BY THE ORDER MAP, targets in which some paired row differs: 0. BY THE SECOND READ (differs from every row of X at its place): 0. In both reads: 0.
+ALL THAT DIFFER IN EITHER READ, greatest first (0):
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing drawn, no file changed, nothing deleted. It names no value and calls nothing MET.
