@@ -1,0 +1,23 @@
+# B7599 r6 (NOT named before the start: a miss, kept as a reading). Run in /home/user/prints, no arguments.
+import math,collections
+def load(F):
+    R={};pot=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): pot=c[0].replace('PUSH seed 2 ',''); continue
+        if not c[0].isdigit(): continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        R[(pot,c[1],int(c[0]))]=d
+    return R
+N=load('b7599.p3.potcast.5a950737.s2.ticks.txt'); C=load('b7584.p3.potcast.2496666c.s2.ticks.txt'); O=load('b7474.p3.potcast.cea4e0a2.s2.ticks.txt')
+for nm,A,B in (('N against order C as typed (2496666c)',N,C),('N against OLD (cea4e0a2)',N,O)):
+    cnt=collections.Counter(); ticks=collections.defaultdict(list)
+    for k in A:
+        if k in B and math.dist(A[k],B[k])>=0.005: cnt[(k[0],k[1])]+=1; ticks[(k[0],k[1])].append(k[2])
+    print(nm+': rows with another drawn place %d, in %d pieces; rows in one file only: %d / %d'%(sum(cnt.values()),len(cnt),len(set(A)-set(B)),len(set(B)-set(A))))
+    bypot=collections.Counter()
+    for (p,a),n in cnt.items(): bypot[p]+=n
+    for p,n in bypot.items(): print('   %s: %d rows'%(p,n))
+    if len(cnt)<=6:
+        for (p,a),n in sorted(cnt.items()): print('      %s | %s | %d rows | ticks %d to %d'%(p,a,n,min(ticks[(p,a)]),max(ticks[(p,a)])))

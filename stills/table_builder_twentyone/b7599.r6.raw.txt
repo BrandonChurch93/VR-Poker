@@ -1,0 +1,13 @@
+N against order C as typed (2496666c): rows with another drawn place 25, in 2 pieces; rows in one file only: 0 / 0
+   Donnie's pot at 48545 [hand]: 20 rows
+   Donnie's pot at 62095 [hand]: 5 rows
+      Donnie's pot at 48545 [hand] | stack.Vince.14 | 20 rows | ticks 48559 to 48578
+      Donnie's pot at 62095 [hand] | stack.Donnie.18 | 5 rows | ticks 62121 to 62125
+N against OLD (cea4e0a2): rows with another drawn place 437, in 36 pieces; rows in one file only: 59 / 0
+   Sal's pot at 15661 [alone]: 35 rows
+   Donnie's pot at 22653 [hand]: 14 rows
+   Sal's pot at 28736 [hand]: 48 rows
+   Vince's pot at 39446 [hand]: 29 rows
+   Sal's pot at 43848 [hand]: 95 rows
+   Donnie's pot at 48545 [hand]: 16 rows
+   Sal's pot at 57687 [hand]: 200 rows

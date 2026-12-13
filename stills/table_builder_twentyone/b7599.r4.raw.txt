@@ -1,0 +1,100 @@
+NEW b7599.p3.potcast.5a950737.s2.ticks.txt
+OLD b7584.p3.potcast.2496666c.s2.ticks.txt
+pots NEW 12 OLD 12; pieces NEW 200 OLD 200
+
+(a) pot | pieces | same ids | same first tick | rows NEW/OLD | rows with another world place | rows with another drawn place | pieces first off on another tick | end later: pieces, ticks in sum, the most | end sooner: pieces | final drawn place another: pieces
+Sal's pot at 8548 [hand] | 4 | yes | yes | 275/275 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 15661 [alone] | 34 | yes | yes | 2995/2995 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Donnie's pot at 22653 [hand] | 14 | yes | yes | 805/805 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 28736 [hand] | 11 | yes | yes | 807/807 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Vince's pot at 33632 [hand] | 20 | yes | yes | 1350/1350 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Vince's pot at 39446 [hand] | 17 | yes | yes | 1054/1054 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 43848 [hand] | 14 | yes | yes | 993/993 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Donnie's pot at 48545 [hand] | 15 | yes | yes | 885/885 | 0 | 20 | 0 | 0, 0, 0 | 1 | 0
+Vince's pot at 52447 [hand] | 11 | yes | yes | 597/597 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Sal's pot at 57687 [hand] | 22 | yes | yes | 1841/1841 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+Donnie's pot at 62095 [hand] | 12 | yes | yes | 662/662 | 0 | 5 | 0 | 0, 0, 0 | 0 | 0
+Donnie's pot at 69812 [hand] | 26 | yes | yes | 1989/1989 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+ALL: end later: 0 pieces, 0 ticks in sum, 0 the most; end sooner: 1 pieces
+
+(b) drawn steps over 50 mm, tick to tick, from the drawn places: file | steps over 50.005 mm | the longest mm | where
+NEW | 0 | 48.590 | Donnie's pot at 48545 [hand] stack.Donnie.20 tick 48549
+OLD | 1 | 97.678 | Donnie's pot at 62095 [hand] stack.Donnie.18 tick 62126
+
+(c) steps down of 6.000 mm after the end tick: file | n | each
+NEW | 9
+      pot at 22653 | stack.Donnie.5 | tick 22708 | drawn 797.00 to 791.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22711 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22720 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Vince.5 | tick 22708 | drawn 785.00 to 779.00 mm | last height 773.00
+      pot at 22653 | stack.Vince.5 | tick 22711 | drawn 779.00 to 773.00 mm | last height 773.00
+      pot at 48545 | stack.Donnie.8 | tick 48582 | drawn 815.00 to 809.00 mm | last height 809.00
+      pot at 48545 | stack.Vince.14 | tick 48582 | drawn 821.00 to 815.00 mm | last height 815.00
+      pot at 62095 | stack.Donnie.18 | tick 62138 | drawn 827.00 to 821.00 mm | last height 827.00
+      pot at 62095 | stack.You.2 | tick 62126 | drawn 803.00 to 797.00 mm | last height 797.00
+OLD | 9
+      pot at 22653 | stack.Donnie.5 | tick 22708 | drawn 797.00 to 791.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22711 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Donnie.5 | tick 22720 | drawn 791.00 to 785.00 mm | last height 785.00
+      pot at 22653 | stack.Vince.5 | tick 22708 | drawn 785.00 to 779.00 mm | last height 773.00
+      pot at 22653 | stack.Vince.5 | tick 22711 | drawn 779.00 to 773.00 mm | last height 773.00
+      pot at 48545 | stack.Donnie.8 | tick 48582 | drawn 815.00 to 809.00 mm | last height 809.00
+      pot at 48545 | stack.Vince.14 | tick 48582 | drawn 821.00 to 815.00 mm | last height 815.00
+      pot at 62095 | stack.Donnie.18 | tick 62138 | drawn 827.00 to 821.00 mm | last height 827.00
+      pot at 62095 | stack.You.2 | tick 62126 | drawn 803.00 to 797.00 mm | last height 797.00
+the same in both files: yes; in NEW only 0; in OLD only 0
+
+(d) Sal's three pots: L of B7539 | pieces with a drawn row up to L that differs | per piece: nth, way from its drawn place on L to its end mm, OLD slide ticks and first step mm, NEW slide ticks and first step mm, NEW longest step of its slide mm
+Sal's pot at 28736 [hand] | L 28796 (first + 60) | 0 of 11
+      stack.Sal.4: no row on L
+      stack.Sal.5      nth  1 | way  328.53 | OLD 14 ticks, first step  45.25 | NEW 14 ticks, first step  45.25 | NEW longest  45.25
+      stack.Donnie.14: no row on L
+      stack.Vince.12   nth  3 | way  224.85 | OLD  9 ticks, first step  47.19 | NEW  9 ticks, first step  47.19 | NEW longest  47.19
+      stack.You.13     nth  4 | way  346.04 | OLD 14 ticks, first step  47.67 | NEW 14 ticks, first step  47.67 | NEW longest  47.67
+      stack.Sal.7      nth  5 | way  254.75 | OLD 14 ticks, first step  35.09 | NEW 14 ticks, first step  35.09 | NEW longest  35.09
+      stack.Vince.13   nth  6 | way  325.07 | OLD 14 ticks, first step  44.78 | NEW 14 ticks, first step  44.78 | NEW longest  44.78
+      stack.Sal.6      nth  7 | way  231.66 | OLD 10 ticks, first step  44.02 | NEW 10 ticks, first step  44.02 | NEW longest  44.02
+      stack.Vince.2    nth  8 | way  222.71 | OLD 10 ticks, first step  42.32 | NEW 10 ticks, first step  42.32 | NEW longest  42.32
+      stack.Donnie.10  nth  9 | way  318.00 | OLD 14 ticks, first step  43.80 | NEW 14 ticks, first step  43.80 | NEW longest  43.80
+      stack.Donnie.5   nth 10 | way  293.70 | OLD 14 ticks, first step  40.46 | NEW 14 ticks, first step  40.46 | NEW longest  40.46
+   ALL 9 pieces: first step OLD 35.09..47.67 mm, NEW 35.09..47.67 mm; slide ticks OLD 9..14, NEW 9..14
+Sal's pot at 43848 [hand] | L 43900 (first + 52) | 0 of 14
+      stack.Sal.12     nth  0 | way  116.71 | OLD  5 ticks, first step  42.02 | NEW  5 ticks, first step  42.02 | NEW longest  42.02
+      stack.Sal.2      nth  1 | way  266.38 | OLD 11 ticks, first step  46.23 | NEW 11 ticks, first step  46.23 | NEW longest  46.23
+      stack.Donnie.1   nth  2 | way  239.33 | OLD 10 ticks, first step  45.47 | NEW 10 ticks, first step  45.47 | NEW longest  45.47
+      stack.Sal.11     nth  3 | way  178.77 | OLD 11 ticks, first step  31.03 | NEW 11 ticks, first step  31.03 | NEW longest  31.03
+      stack.Sal.3      nth  4 | way  161.45 | OLD 10 ticks, first step  30.68 | NEW 10 ticks, first step  30.68 | NEW longest  30.68
+      stack.Donnie.15  nth  5 | way  219.69 | OLD 10 ticks, first step  41.74 | NEW 10 ticks, first step  41.74 | NEW longest  41.74
+      stack.Sal.4      nth  6 | way  210.37 | OLD 11 ticks, first step  36.51 | NEW 11 ticks, first step  36.51 | NEW longest  36.51
+      stack.Sal.5      nth  7 | way  172.83 | OLD 10 ticks, first step  32.84 | NEW 10 ticks, first step  32.84 | NEW longest  32.84
+      stack.Donnie.13  nth  8 | way  255.52 | OLD 11 ticks, first step  44.35 | NEW 11 ticks, first step  44.35 | NEW longest  44.35
+      stack.You.12     nth  9 | way  189.17 | OLD 11 ticks, first step  32.83 | NEW 11 ticks, first step  32.83 | NEW longest  32.83
+      stack.Vince.2    nth 10 | way  219.43 | OLD 11 ticks, first step  38.08 | NEW 11 ticks, first step  38.08 | NEW longest  38.08
+      stack.You.13     nth 11 | way  184.02 | OLD 10 ticks, first step  34.96 | NEW 10 ticks, first step  34.96 | NEW longest  34.96
+      stack.You.10     nth 12 | way  187.75 | OLD 10 ticks, first step  35.68 | NEW 10 ticks, first step  35.68 | NEW longest  35.68
+      stack.Donnie.0   nth 13 | way  233.72 | OLD 11 ticks, first step  40.56 | NEW 11 ticks, first step  40.56 | NEW longest  40.56
+   ALL 14 pieces: first step OLD 30.68..46.23 mm, NEW 30.68..46.23 mm; slide ticks OLD 5..11, NEW 5..11
+Sal's pot at 57687 [hand] | L 57748 (first + 61) | 0 of 22
+      stack.Donnie.6   nth  0 | way  299.21 | OLD 12 ticks, first step  47.80 | NEW 12 ticks, first step  47.80 | NEW longest  47.80
+      stack.Donnie.8: no row on L
+      stack.Sal.4      nth  2 | way  297.54 | OLD 12 ticks, first step  47.52 | NEW 12 ticks, first step  47.52 | NEW longest  47.52
+      stack.You.9      nth  3 | way  216.33 | OLD 12 ticks, first step  34.55 | NEW 12 ticks, first step  34.55 | NEW longest  34.55
+      stack.Donnie.1   nth  4 | way  194.99 | OLD 12 ticks, first step  31.15 | NEW 12 ticks, first step  31.15 | NEW longest  31.15
+      stack.Donnie.5   nth  5 | way  277.93 | OLD 12 ticks, first step  44.40 | NEW 12 ticks, first step  44.40 | NEW longest  44.40
+      stack.Sal.3      nth  6 | way  222.75 | OLD 12 ticks, first step  35.57 | NEW 12 ticks, first step  35.57 | NEW longest  35.57
+      stack.Vince.14   nth  7 | way  376.05 | OLD 16 ticks, first step  45.54 | NEW 16 ticks, first step  45.54 | NEW longest  45.54
+      stack.You.6      nth  8 | way  179.08 | OLD 12 ticks, first step  28.60 | NEW 12 ticks, first step  28.60 | NEW longest  28.60
+      stack.Donnie.15  nth  9 | way  250.99 | OLD 12 ticks, first step  40.09 | NEW 12 ticks, first step  40.09 | NEW longest  40.09
+      stack.Donnie.16  nth 10 | way  248.63 | OLD 16 ticks, first step  30.11 | NEW 16 ticks, first step  30.11 | NEW longest  30.11
+      stack.Donnie.4   nth 11 | way  355.71 | OLD 16 ticks, first step  43.06 | NEW 16 ticks, first step  43.06 | NEW longest  43.06
+      stack.Sal.10     nth 12 | way  243.88 | OLD 16 ticks, first step  29.53 | NEW 16 ticks, first step  29.53 | NEW longest  29.53
+      stack.Donnie.13  nth 13 | way  274.42 | OLD 16 ticks, first step  33.23 | NEW 16 ticks, first step  33.23 | NEW longest  33.23
+      stack.Donnie.17  nth 14 | way  284.37 | OLD 12 ticks, first step  45.42 | NEW 12 ticks, first step  45.42 | NEW longest  45.42
+      stack.You.12     nth 15 | way  277.35 | OLD 16 ticks, first step  33.59 | NEW 16 ticks, first step  33.59 | NEW longest  33.59
+      stack.Donnie.7   nth 16 | way  268.37 | OLD 12 ticks, first step  42.86 | NEW 12 ticks, first step  42.86 | NEW longest  42.86
+      stack.Donnie.9   nth 17 | way  204.11 | OLD 12 ticks, first step  32.60 | NEW 12 ticks, first step  32.60 | NEW longest  32.60
+      stack.Sal.13     nth 18 | way  223.48 | OLD 12 ticks, first step  35.69 | NEW 12 ticks, first step  35.69 | NEW longest  35.69
+      stack.Sal.5      nth 19 | way  295.88 | OLD 16 ticks, first step  35.82 | NEW 16 ticks, first step  35.82 | NEW longest  35.82
+      stack.Vince.11   nth 20 | way  258.76 | OLD 12 ticks, first step  41.33 | NEW 12 ticks, first step  41.33 | NEW longest  41.33
+      stack.You.10     nth 21 | way  247.90 | OLD 12 ticks, first step  39.59 | NEW 12 ticks, first step  39.59 | NEW longest  39.59
+   ALL 21 pieces: first step OLD 28.60..47.80 mm, NEW 28.60..47.80 mm; slide ticks OLD 12..16, NEW 12..16
