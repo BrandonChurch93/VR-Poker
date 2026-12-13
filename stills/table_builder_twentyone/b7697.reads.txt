@@ -42,3 +42,37 @@ ROUND 2 NAMED at 9:10:48 AM MT, nothing of it made yet. No start yet.
     07307998:src/scenes/table/things.ts, name and line alone, to
     learn where the outline's rule is; its lines are named in the
     next round before they are read.
+
+ROUND 2 MADE by 9:10:52 AM MT.
+ a. the ninth print is made: 395 lines; esbuild's parse exit 0, 0
+    lines of error; against the eighth 35 lines in, 5 out
+    (b7697.probe.diff.txt); sha256
+    2755de5faf76dea4c747e9d029427e7e07dcfe5181c9842f52abd87b998405f8
+    P9 FELL for one name: "near" is found twice in the eighth. By
+    my round-1 read of the whole print both are words of a
+    comment (its l.43 and l.174), not a name of the probe's; the
+    other 13 names have 0. My near is kept. The forecast of deg
+    FELL too: 6 places, not 3: l.152 the probe's own; l.320
+    twice, the ticks row; l.196 a comment of mine; l.384 and
+    l.385 the words "turn deg" of two head lines. No helper of
+    mine has the name now.
+ b. the runner read whole (63 lines); /tmp/b7697.sh made of it by
+    sed, bash -n exit 0; pushed here as b7697.sh.txt.
+ c. footprintHolds in things.ts at 07307998: l.393, l.428, l.603,
+    l.668.
+
+ROUND 3 NAMED at 9:12:22 AM MT, nothing of it made yet.
+ a. python3's ast parse of /tmp/b7697.py (pushed here as
+    b7697.py.txt with its RULE and FORECAST L1 to L9).
+ b. 07307998:src/scenes/table/things.ts l.380 to l.432, by git
+    show: the outline's rule (B7697 5 iv).
+ c. THE ONE START of B7697 (6): bash /tmp/b7697.sh: seed 2 on
+    07307998 detached, one process, the ninth print in tests for
+    the run alone; bound 590 s; not under 5,000 MB on the
+    available column or 2,000 MB on /; pgrep 0 before and after;
+    no retry. Nothing beside it.
+ d. after it: the runner's lines; sha256sum of the six prints
+    (raw, ticks, sum, wide, rise, land); the lines ZZPOT LANDS,
+    RISES and COST of the sum print; the land print's count of
+    lines and l.1 to l.3; then the script of a., run as its
+    l.16 says, its output read whole.

@@ -1,0 +1,82 @@
+# B7697 (5): the landings in the pot, a read over the ninth print's land print and rise print; no start.
+# RULE, pushed before it is run. A land row: tick t, lander g (a stack with the spot word "pot" on the first tick of
+# its rest), and its near ones: every stack at rest on t whose outline holds g's middle (lyingHolds) or whose middle
+# g's outline holds (landerHolds), with the tick since which it has lain (since), sameH (its height === g's) and dy.
+# A near one is LYING if its since < t, and a FELLOW if its since = t (it came to rest on the same tick).
+#  a1: g has a LYING near one with landerHolds=yes and sameH=yes (the lander's outline over a lying middle at its
+#      height: M2's case).   a2: a LYING near one with lyingHolds=yes and sameH=yes.
+#  b1, b2: the same at any height.   c1, c2: the same of a FELLOW at its height.
+#  near1: a LYING near one with sameH=no and |dy| < 0.001 mm.
+#  PLACES: the landers' flat places as printed (x,z to 0.01 mm), each with its count of landings.
+#  T: for each rise row that is not a step (no rise row of its riser or first tie on t-1) and whose riser's spot
+#     word is pot: is there a land row on t-1 of its first tie, with the riser a LYING near one, landerHolds=yes,
+#     sameH=yes.   U: of the a1 landings, those with no rise row on t+1 of one of their a1 near ones.
+# Run in /home/user/prints:
+#  python3 /tmp/b7697.py b7697.potcast.07307998.s2.land.txt b7697.potcast.07307998.s2.rise.txt > b7697.read.raw.txt
+# FORECAST, pushed before the start:
+#  L1 EXIT 0 in 185 to 260 s.   L2 the ticks print has the seventh's sha256 again (465f9ca5...119c).
+#  L3 the wide print has aa784987...68ee and the rise print whole the eighth's 69b7098d...38de.
+#  L4 T: 19 of 19.   L5 stacks that took the spot word pot while lying: 0.
+#  L6 a1: 19 to 60 landings; U: 10 or fewer.   L7 a2: 5 or fewer.
+#  L8 the most stacks lying in the pot at one time: 6 to 40.
+#  L9 landings in the pot: 60 to 400; PLACES: 40 or fewer.
+import sys
+from collections import Counter
+lands = []
+for l in open(sys.argv[1]):
+    c = l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    near = []
+    if len(c) > 8 and c[8] != '-':
+        for e in c[8].split(' ; '):
+            w = e.split(' ')
+            f = dict(x.split('=', 1) for x in w[1:9])
+            f['id'] = w[0].split('@')[0]; f['words'] = w[9] if len(w) > 9 else '-'
+            near.append(f)
+    lands.append((int(c[0]), c[2], c[3].split(','), c[4], c[5], c[6], c[7], near))
+rises = []
+for l in open(sys.argv[2]):
+    c = l.rstrip('\n').split('\t')
+    if c[0].isdigit(): rises.append(c)
+rset = set((int(c[0]), c[2]) for c in rises)
+n = Counter(); places = Counter(); heights = Counter(); halves = Counter(); word = Counter()
+out = []
+for (t, g, at, turn, words, half, potnow, near) in lands:
+    places[at[0] + ',' + at[2]] += 1; heights[at[1]] += 1; halves[half] += 1; word[words] += 1
+    ly = [f for f in near if f['since'].isdigit() and int(f['since']) < t]
+    fe = [f for f in near if f['since'].isdigit() and int(f['since']) == t]
+    A1 = [f for f in ly if f['landerHolds'] == 'yes' and f['sameH'] == 'yes']
+    A2 = [f for f in ly if f['lyingHolds'] == 'yes' and f['sameH'] == 'yes']
+    k = []
+    if A1: k.append('a1')
+    if A2: k.append('a2')
+    if any(f['landerHolds'] == 'yes' for f in ly): k.append('b1')
+    if any(f['lyingHolds'] == 'yes' for f in ly): k.append('b2')
+    if any(f['landerHolds'] == 'yes' and f['sameH'] == 'yes' for f in fe): k.append('c1')
+    if any(f['lyingHolds'] == 'yes' and f['sameH'] == 'yes' for f in fe): k.append('c2')
+    if any(f['sameH'] == 'no' and abs(float(f['dy'])) < 0.001 for f in ly): k.append('near1')
+    if not near: k.append('none')
+    if A1 and not any((t + 1, f['id']) in rset for f in A1): k.append('U')
+    if A1 and A2: k.append('a1a2')
+    for x in k: n[x] += 1
+    if A1 or A2 or 'c1' in k or 'c2' in k:
+        out.append('%d %s at %s turn %s pot %s %s | %s' % (t, g.replace('stack.', ''), ','.join(at), turn, potnow, ' '.join(k), ' ; '.join('%s since %s at %s way %s lander %s lying %s sameH %s' % (f['id'].replace('stack.', ''), f['since'], f['at'], f['way'], f['landerHolds'], f['lyingHolds'], f['sameH']) for f in near)))
+T = Tn = 0
+for c in rises:
+    t, g = int(c[0]), c[2]
+    if len(c) < 11 or c[10] == '-' or not c[9].split('|')[2] == 'pot': continue
+    o = c[10].split(' ; ')[0].split(' ')[0].split('@')[0]
+    if (t - 1, g) in rset or (t - 1, o) in rset: continue
+    Tn += 1
+    for (lt, lg, at, turn, words, half, potnow, near) in lands:
+        if lt == t - 1 and lg == o and any(f['id'] == g and f['since'].isdigit() and int(f['since']) < lt and f['landerHolds'] == 'yes' and f['sameH'] == 'yes' for f in near): T += 1; break
+print('LANDINGS in the pot: %d, ticks %s to %s' % (len(lands), lands[0][0] if lands else '-', lands[-1][0] if lands else '-'))
+print('COUNTS: ' + ' '.join('%s %d' % (x, n[x]) for x in ('a1', 'a2', 'a1a2', 'b1', 'b2', 'c1', 'c2', 'near1', 'none', 'U')))
+print('T: %d of %d' % (T, Tn))
+print('WORDS: ' + ' ; '.join('%s %d' % x for x in word.most_common()))
+print('HALF mm: ' + ' ; '.join('%s %d' % x for x in sorted(halves.items(), key=lambda x: float(x[0]))))
+print('HEIGHTS mm: ' + ' ; '.join('%s %d' % x for x in sorted(heights.items(), key=lambda x: float(x[0]))))
+print('PLACES: %d' % len(places))
+for p, k in sorted(places.items(), key=lambda x: (-x[1], x[0])): print(' %s %d' % (p, k))
+print('ROWS with a1, a2, c1 or c2: %d' % len(out))
+for o in out: print(o)

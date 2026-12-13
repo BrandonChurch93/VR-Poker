@@ -1,0 +1,51 @@
+193c193
+<       const deg = (g: Thing): string => (Array.isArray(g.q) ? ((yawOf(g.q as never) * 180) / Math.PI).toFixed(3) : "-");
+---
+>       const turnOf = (g: Thing): string => (Array.isArray(g.q) ? ((yawOf(g.q as never) * 180) / Math.PI).toFixed(3) : "-");
+194a195,206
+>       // THE NINTH PRINT (granted in the lead's B7697 (6)): the eighth with its helper's name mended (it hid the probe's
+>       // own deg), and one row for each landing in the pot: a stack with the spot word "pot" on the first tick of its
+>       // rest, with every stack lying at rest whose outline holds its middle or whose middle its outline holds.
+>       // Nothing of the world is written.
+>       const lands: string[] = [];
+>       const potWas = new Set<string>();
+>       let landsAll = 0;
+>       let landsFirst = 0;
+>       let firstTick = -1;
+>       let potLate = 0;
+>       let potMost = 0;
+>       let potMostTick = -1;
+245c257,259
+<           L.forEach((g) => {
+---
+>           const fresh: [Thing, number][] = [];
+>           if (firstTick < 0) firstTick = tick;
+>           L.forEach((g, k) => {
+247c261
+<             if (!g.data?.path && g.heldBy === null && g.where === "table") { if (!restSince.has(g.id)) restSince.set(g.id, tick); } else restSince.delete(g.id);
+---
+>             if (!g.data?.path && g.heldBy === null && g.where === "table") { if (!restSince.has(g.id)) { restSince.set(g.id, tick); fresh.push([g, k]); } } else restSince.delete(g.id);
+248a263,276
+>           const lying = L.filter((o) => o && o.kind === "stack" && Array.isArray(o.p) && restSince.has(o.id));
+>           const inPot = lying.filter((o) => (o.data as Record<string, unknown> | undefined)?.spot === "pot");
+>           if (inPot.length > potMost) { potMost = inPot.length; potMostTick = tick; }
+>           for (const o of inPot) if (!potWas.has(o.id) && restSince.get(o.id) !== tick) potLate += 1;
+>           potWas.clear();
+>           for (const o of inPot) potWas.add(o.id);
+>           landsAll += fresh.length;
+>           if (tick === firstTick) landsFirst += fresh.length;
+>           for (const [g, k] of fresh) {
+>             if ((g.data as Record<string, unknown> | undefined)?.spot !== "pot") continue;
+>             const near = lying.filter((o) => o !== g && (footprintHolds(g, o.p[0], o.p[2]) || footprintHolds(o, g.p[0], g.p[2])));
+>             const nearRows = near.map((o) => [`${o.id}@${L.indexOf(o)}`, `since=${restSince.get(o.id) ?? "-"}`, `at=${mm([o.p[0], o.p[1], o.p[2]])}`, `turn=${turnOf(o)}`, `way=${(Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) * 1000).toFixed(2)}`, `landerHolds=${footprintHolds(g, o.p[0], o.p[2]) ? "yes" : "no"}`, `lyingHolds=${footprintHolds(o, g.p[0], g.p[2]) ? "yes" : "no"}`, `sameH=${o.p[1] === g.p[1] ? "yes" : "no"}`, `dy=${((o.p[1] - g.p[1]) * 1000).toFixed(4)}`, words(o)].join(" "));
+>             lands.push([tick, k, g.id, mm([g.p[0], g.p[1], g.p[2]]), turnOf(g), words(g), (halfOf(g) * 1000).toFixed(2), inPot.length, nearRows.join(" ; ") || "-"].join("\t"));
+>           }
+256,257c284,285
+<               const more = tied.map((o) => [`${o.id}@${L.indexOf(o)}`, `since=${restSince.get(o.id) ?? "-"}`, `at=${mm([o.p[0], o.p[1], o.p[2]])}`, `turn=${deg(o)}`, `way=${(Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) * 1000).toFixed(2)}`, `riserHolds=${footprintHolds(g, o.p[0], o.p[2]) ? "yes" : "no"}`, words(o)].join(" "));
+<               rises.push([tick, k, g.id, mm(was), mm([g.p[0], g.p[1], g.p[2]]), g.asleep ? "asleep" : "awake", ties.join(" ") || "-", String(restSince.get(g.id) ?? "-"), deg(g), words(g), more.join(" ; ") || "-"].join("\t"));
+---
+>               const more = tied.map((o) => [`${o.id}@${L.indexOf(o)}`, `since=${restSince.get(o.id) ?? "-"}`, `at=${mm([o.p[0], o.p[1], o.p[2]])}`, `turn=${turnOf(o)}`, `way=${(Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) * 1000).toFixed(2)}`, `riserHolds=${footprintHolds(g, o.p[0], o.p[2]) ? "yes" : "no"}`, words(o)].join(" "));
+>               rises.push([tick, k, g.id, mm(was), mm([g.p[0], g.p[1], g.p[2]]), g.asleep ? "asleep" : "awake", ties.join(" ") || "-", String(restSince.get(g.id) ?? "-"), turnOf(g), words(g), more.join(" ; ") || "-"].join("\t"));
+354a383,384
+>         say(`ZZPOT LANDS: ${lands.length} landings in the pot (a stack with the spot word pot on the first tick of its rest) over ${ticks} ticks; landings of a stack anywhere ${landsAll}, of which on the first tick stepped ${landsFirst}; stacks that took the spot word pot while lying ${potLate}; the most stacks lying in the pot at one time ${potMost}, first at tick ${potMostTick}`);
+>         if (process.env.ZZ_LAND_OUT) writeFileSync(process.env.ZZ_LAND_OUT, "tick\tlist\tid\tat mm\tturn deg\twords (where|owner|spot|pile)\thalf mm\tpot lying now\tnear\n" + lands.join("\n") + "\n");
