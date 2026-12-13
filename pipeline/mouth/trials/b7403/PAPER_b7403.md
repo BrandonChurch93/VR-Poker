@@ -64,3 +64,11 @@ Forecast (little trust; I have read none of it):
 
 What would make it fall: (M1) if both materials name the same kinds of picture; (M3) if the pictures differ by
 more than 1.1; (M4) if no such line is there (then the difference is in `lights.ts` or the grade, rows 6 and 7).
+
+## Added 9:25 PM MT (the lines above are left as they were)
+
+- Set right, my fault: "its lines 128 to 160" and "1344 to 1360" above say more than I read. Of the pair's
+  `lights.ts` I read in full lines 132 to 140, 808 to 815, 1066 to 1069, 1356 to 1360, 1388 to 1392, 1450 to 1462,
+  1493 to 1503; the rest by the single lines a search for the named words gave (among them 128, 141, 145, 146, 155,
+  157, 1053, 1344, 1350, 1352, 1355, 1535). The whole of the switch of 1350 to 1353 I read on d3a519d4e (its 1336
+  to 1339), not on the pair.
