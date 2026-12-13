@@ -1,0 +1,24 @@
+b7324 words, the second mouth's builder, written before any run of B7324. By file and by gh api alone. No start, no draw, no make, no delete.
+B7324 TAKEN: (1) yes: by file, no start, whose the change of the 4 skin targets is (viseme_aa, jawOpen, mouthLowerDownLeft,
+mouthLowerDownRight), the head's or my fit's. (2) the lead takes (a) and (b). (3) a record of a measure on my own branch, read by no test and
+gating nothing, is my paper and no new form; it carries no red onto the joined line and names nothing. (4) the ONE start is not granted; it
+waits on this read; I say with the read whether the start still tells what I need. (5) 37 and 36 stay a limit STATED by the lead, not a rule
+of the kit; my papers say so wherever they name them from here on.
+WHAT I HOLD BY FILE ALREADY (my kept fit report /tmp/s113/base.film.json, read as a paper): the standing film was made by my fit on the head
+file of 708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a (in: donnie-head.film.glb, inSha256 ecafd11e3a5d, 15,756 points before). db9ba1f1 was made
+on blob 54b92e77 (the head file of b9939e9f, the parent of 3022cca13). So the two film heads stand on two head files.
+WHAT RUNS, each a pushed tool, one at a time:
+ c275.sh (unchanged, pushed; gh api; labels k10 and on): commit b9939e9f8 (for its full name); get of public/assets/men/donnie-head.film.glb
+  at b9939e9f and at 708fd2123 into /tmp/l99 alone (two head files; no picture; no clone touched). FORECAST: the first has git blob 54b92e77;
+  the second has sha256 ecafd11e3a5d; each under 20 MB.
+ c288.py (new, by file), three reads, the 4 targets named:
+  y1: X the head of b9939e9f, Y db9ba1f1 (my fit of Dec 7 on it). FORECAST: 0 twinned skin rows differ in the 4 targets: that fit moves no skin target.
+  y2: X the head of 708fd2123, Y the standing film 1b847a62 (my later fit on it). FORECAST: 0 twinned skin rows differ in the 4: the same.
+  y3: X the head of b9939e9f, Y the head of 708fd2123. FORECAST: the 4 targets differ between the two head files, by up to about 12.1, 7.4, 6.8
+  and 6.6 mm: the change is the head's. If a forecast falls I say so first in the mail.
+  If the twins are few (the fit moved skin rows at rest, or the files stand in other units): NOT READ, and I say so.
+ c266.py (unchanged, pushed): the lines of my kept fit_mouth.py that hold the 4 targets' names. FORECAST: UNKNOWN.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
+It calls nothing MET.
