@@ -1681,3 +1681,5 @@ ONE start, exit 0, 228 s. Beside 2,144: grey bounce 859, mean 186.4, 121.6, 103.
 Pair: pipeline/heads/donnie/tripo/second_builder/b7372_first_box_A_beside_G.1x.png f0ff4648; .3x.png 124d42b0.
 Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 7:47 PM MT Dec 12, high priority, delivered; the mail's "curve 1.436" is the paper's 1.4355 (3.6003 over 2.5081), a rounding of mine.

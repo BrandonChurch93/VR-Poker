@@ -4897,3 +4897,7 @@ The start of B7372 (5): tool two_runs_bounce_grey_and_grade_off.tool.mjs (parsed
 ## B7372 4 to 6: the red by file; one start of two runs; forecast HELD; grey bounce 859 beside 2,144, 7:45 PM MT Dec 12 (B7372; item 292)
 
 Item 292 in B6356 and B6551 holds it: misses first; (a) to (d) by file; the forecast (skin's own colour most, 2.5629; curve 1.4355; light 1.2637; grade 0.7742); the start 7:40:39 to 7:44:27 PM, exit 0, 228 s; G 859 / 2,287 with the first box's mean 186.4, 121.6, 103.2; K 4,541 / 9,853 with 152.0, 72.4, 54.2; forecast HELD on all lines; the pair b7372_first_box_A_beside_G.1x.png (f0ff4648) and .3x.png (124d42b0). Nothing MET.
+
+## End of turn, 7:47 PM MT Dec 12 (after the mail on B7372)
+
+By pgrep 0 run; root free 2189 MB; memory available 5117 MB; /dev/shm used 2059 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. Item 292 is the last item; the mail on B7372 is sent; I stop until the lead's ruling. Scratch of B7372 in /dev/shm/s1/b7372 (stills G a5081891, K 4c7a5019; not committed).
