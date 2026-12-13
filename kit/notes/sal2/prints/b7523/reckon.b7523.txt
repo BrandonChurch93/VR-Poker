@@ -1,0 +1,38 @@
+B7523 (6), python3 on kept rows alone: /dev/shm/b7517/rows.b7517.json (B7517's one start) and prints6474/f.seed<n>.txt (B6474, Dec 11, d13ae142). No start.
+(a) THE ELBOW (forearm_R joint), step mm. Three greatest on each tree, age: mm
+  night 14 d13ae142: age 12: 392.3; age 8: 169.3; age 44: 109.9
+  night 14 trial   : age 12: 381.2; age 8: 162.5; age 44: 109.9
+  night 27 d13ae142: age 8: 279.6; age 84: 130.2; age 44: 115.9
+  night 27 trial   : age 8: 273.3; age 84: 130.2; age 44: 115.9
+  night 11 d13ae142: age 12: 447.7; age 8: 196.4; age 84: 121.8
+  night 11 trial   : age 12: 447.7; age 8: 196.4; age 84: 121.8
+  night 16 d13ae142: age 16: 279.5; age 8: 277.3; age 84: 267.1
+  night 16 trial   : age 16: 279.5; age 8: 277.3; age 84: 267.1
+    ages where the trial's elbow step is more than 5 mm OVER d13ae142's (d13ae142 | trial | over):
+  night 14: age 16: 20.3 | 25.3 | +5.1
+    (the other way, more than 5 mm UNDER: age 0: 28.2 | 7.1 | -21.1; age 8: 169.3 | 162.5 | -6.8; age 12: 392.3 | 381.2 | -11.1)
+    (over by 4 to 5 mm: none)
+  night 27: age 4: 68.3 | 76.6 | +8.3
+    (the other way, more than 5 mm UNDER: age 0: 29.1 | 6.9 | -22.2; age 8: 279.6 | 273.3 | -6.3; age 16: 14.5 | 8.7 | -5.9; age 18: 9.9 | 3.2 | -6.7; age 20: 50.4 | 35.9 | -14.5)
+    (over by 4 to 5 mm: none)
+  night 11: none
+    (the other way, more than 5 mm UNDER: none)
+    (over by 4 to 5 mm: none)
+  night 16: none
+    (the other way, more than 5 mm UNDER: none)
+    (over by 4 to 5 mm: none)
+(c) THE SHOULDERS' TURN ON THE WHOLE STEP AT AGE 0, deg
+  night 14: faceAt shoulders yaw, stepped: 6.83 to 4.70, step -2.13 (B6474 print) | chest's turn as drawn at age 0: d13ae142 2.14, trial 0.27 (B7517 rows)
+     the yaw's step on each whole step, ages -8 to 24: -8: -1.00; -4: -1.58; 0: -2.13; 4: +0.01; 8: +2.35; 12: -3.89; 16: -3.17; 20: +0.00; 24: +0.00 | lookSince 29432, lookUntil 29472 before the action, 29500 from its first tick
+  night 27: faceAt shoulders yaw, stepped: 2.36 to 0.21, step -2.15 (B6474 print) | chest's turn as drawn at age 0: d13ae142 2.39, trial 0.31 (B7517 rows)
+     the yaw's step on each whole step, ages -8 to 24: -8: -1.41; -4: -1.81; 0: -2.15; 4: +0.04; 8: +2.45; 12: -2.69; 16: +0.00; 20: +0.00; 24: +0.00 | lookSince 29660, lookUntil 29700 before the action, 29728 from its first tick
+  night 11: faceAt shoulders yaw, stepped: 0.00 to 0.00, step +0.00 (B6474 print) | chest's turn as drawn at age 0: d13ae142 0.27, trial 0.27 (B7517 rows)
+     the yaw's step on each whole step, ages -8 to 24: -8: +0.00; -4: +0.00; 0: +0.00; 4: +0.00; 8: +0.00; 12: +0.00; 16: +0.00; 20: +0.00; 24: +0.00 | lookSince 39784, lookUntil 39824 before the action, 39852 from its first tick
+  night 16: faceAt shoulders yaw, stepped: 0.00 to 0.00, step +0.00 (B6474 print) | chest's turn as drawn at age 0: d13ae142 0.35, trial 0.35 (B7517 rows)
+     the yaw's step on each whole step, ages -8 to 24: -8: +0.00; -4: +0.00; 0: +0.00; 4: +0.00; 8: +0.00; 12: +0.00; 16: +0.00; 20: +0.00; 24: +0.00 | lookSince 133856, lookUntil 133896 before the action, 133924 from its first tick
+(b) THE ENGINE'S WAY, RECKONED (not MEASURED): ticks later the action would begin
+  kept: asked unstepped at the first tick and +1, +2, +3: night 14: 4.70, 4.12, 3.51, 2.88 deg (0.60 a tick); night 27: 0.21, 0.00, 0.00, 0.00
+  night 14: straight on at 0.61 deg a tick the yaw is 0 after 7.7 ticks; the whole step that carries its last change is age 8; the first whole step with no change is age 12
+     stepped yaw by whole step, reckoned: age 0: 4.70; age 4: 2.27; age 8: 0.00; age 12: 0.00; lever 25.6 mm for 2.13 deg: the last change carries 27.3 mm at the hold
+  night 27: straight on at 0.53 deg a tick the yaw is 0 after 0.4 ticks; the whole step that carries its last change is age 4; the first whole step with no change is age 8
+     stepped yaw by whole step, reckoned: age 0: 0.21; age 4: 0.00; age 8: 0.00; lever 25.6 mm for 2.13 deg: the last change carries 2.5 mm at the hold

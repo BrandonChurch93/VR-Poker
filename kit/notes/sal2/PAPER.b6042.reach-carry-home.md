@@ -8591,6 +8591,69 @@ times, wlow, wmlow, done, run.log) and all before. Nothing deleted. As they stan
 road, scratch, not offered; d13ae142, 164a8e49 scratch; way K on paper, called no mend; B1 NOT MET, not reworded,
 the 30 not moved; nothing called MET.
 
+## 125. B7523 (6): by paper, zero starts, python on kept rows alone: the elbow's steps on both trees; the engine's way in ticks, RECKONED; the shoulders' turn at age 0 (12:12 AM MT, Dec 13, 2026)
+
+Zero starts. python3 on kept rows alone: /dev/shm/b7517/rows.b7517.json (B7517's one start, both trees) and the kept
+prints of B6474 (Dec 11, on d13ae142; kit/notes/sal2/prints/b6474/f.seed14, 27, 11, 16). Print:
+prints/b7523/reckon.b7523.txt. No file of the faces or the puppet was opened for this; the lead asked rows alone.
+
+MISSES OF MINE, FIRST
+(a) Section 124 and my mail of 12:08 AM said a look's turn is under way when the action begins, and no more. My own
+    kept print of Dec 11 (section 53) holds more, and I did not lay it beside: on d13ae142 the shoulders' stepped yaw
+    GOES ON after the first tick, turns back UP at age 8, and its greatest step is at age 12, not on B1's tick.
+    Night 14, by whole step, ages -8 to 20: -1.00, -1.58, -2.13 (B1), +0.01, +2.35, -3.89, -3.17, 0.00.
+    Night 27: -1.41, -1.81, -2.15 (B1), +0.04, +2.45, -2.69, 0.00, 0.00.
+(b) The same print holds that the look's end stands ON the action's first tick before the action (lookUntil 29472,
+    29700, 39824, 133896) and on the action's last tick from it (29500, 29728, 39852, 133924), on all four nights. I
+    did not say so in section 124. Whether the one is set from the other: NOT READ.
+(c) So the trial 9041125b keeps back the first step alone (2.13, 2.15 deg); the yaw's steps at ages 8, 12 and 16 on
+    those nights were never kept back by it. Said here; not said in sections 122 to 124.
+(d) My 12:08 line for the engine's way, "14 and 27 would read as 11 and 16, 5 to 10 mm (about 2 in 3)", gave no
+    count of ticks and did not say (b); see (ii) below. I lower it to about 1 in 2.
+
+(i) THE ELBOW (the forearm_R joint), step in mm, MEASURED rows of B7517, python alone
+| night | d13ae142, three greatest (age: mm) | trial, three greatest |
+|---|---|---|
+| 14 | 12: 392.3; 8: 169.3; 44: 109.9 | 12: 381.2; 8: 162.5; 44: 109.9 |
+| 27 | 8: 279.6; 84: 130.2; 44: 115.9 | 8: 273.3; 84: 130.2; 44: 115.9 |
+| 11 | 12: 447.7; 8: 196.4; 84: 121.8 | the same |
+| 16 | 16: 279.5; 8: 277.3; 84: 267.1 | the same |
+Every age where the trial's step is more than 5 mm OVER d13ae142's (d13ae142 | trial): night 14: age 16 alone,
+20.3 | 25.3 (+5.1). Night 27: age 4 alone, 68.3 | 76.6 (+8.3). Nights 11 and 16: none. None between 4 and 5 mm.
+The other way, the trial more than 5 mm UNDER: night 14: age 0: 28.2 | 7.1; 8: 169.3 | 162.5; 12: 392.3 | 381.2.
+Night 27: age 0: 29.1 | 6.9; 8: 279.6 | 273.3; 16: 14.5 | 8.7; 18: 9.9 | 3.2; 20: 50.4 | 35.9.
+
+(ii) THE ENGINE'S WAY: HOW MANY TICKS LATER THE ACTION WOULD BEGIN. RECKONED, not MEASURED, two readings
+- KEPT (B6474): the yaw asked unstepped at the first tick and at +1, +2, +3: night 14: 4.70, 4.12, 3.51, 2.88 deg
+  (0.60 a tick); night 27: 0.21, 0.00, 0.00, 0.00.
+- READING 1, straight on at that pace with the state as on the first tick: night 14: the yaw is 0 after 7.7 ticks;
+  the whole step at age 8 carries its last change (2.27 deg, 27.3 mm at the hold by the lever); the first whole
+  step with no change is age 12: 12 TICKS LATER. Night 27: 0 after 0.4 ticks; the whole step at age 4 carries the
+  last 0.21 deg (2.5 mm); the first with no change is age 8: 8 TICKS LATER (4 if 0.21 deg is let pass).
+- READING 2, as the stepped yaw ran on d13ae142 with the action begun (miss (a)): its last change is on the whole
+  step at age 16 (night 14) and age 12 (27): 20 and 16 TICKS LATER.
+- WHICH: UNKNOWN. Reading 1 holds only if the yaw runs straight on; by print it did not (4.71 at age 4, where
+  straight on gives 2.27), with the look's end moved by the action. With the action waiting, what the look does at
+  its first end is NOT READ. My range: night 14, 8 to 20 ticks (about 3 in 4); night 27, 4 to 16 (about 3 in 4).
+- By (b) the look's end and the action's first tick are the same tick on all four nights: a wait may move the
+  look's end with it, and then no wait ends the turn. NOT READ by file; said so the question is not carried bare.
+
+(iii) THE FACES' WAY: THE SHOULDERS' TURN ON THE WHOLE STEP AT AGE 0, deg
+| night | faceAt's shoulders' yaw, stepped, tick before to first tick (B6474's print) | its step | chest's turn as drawn, d13ae142 \| trial (B7517's rows) |
+|---|---|---|---|
+| 14 | 6.83 to 4.70 | -2.13 | 2.14 \| 0.27 |
+| 27 | 2.36 to 0.21 | -2.15 | 2.39 \| 0.31 |
+| 11 | 0.00 to 0.00 | 0.00 | 0.27 \| 0.27 |
+| 16 | 0.00 to 0.00 | 0.00 | 0.35 \| 0.35 |
+The look on all four nights: at "pot", begun 40 ticks before the action's first tick; on nights 14 and 27 from a
+point 0.86 m to his side and 1.30 m up, on nights 11 and 16 from a point by the pot. The yaw's other whole steps
+on nights 14 and 27 are in miss (a): seven are over the 1.9 deg I reckoned for B1's tick (2.13, 2.35, 3.89, 3.17 on
+night 14; 2.15, 2.45, 2.69 on night 27), B1's two among them; the hold's own step on those ages is in section 124's
+table and is not all the yaw's.
+
+KEPT: /dev/shm/b7523 (reckon.b7523.txt) and all before. Nothing deleted. As they stand: 9041125b scratch, not
+offered; K no mend; B1 NOT MET, not reworded, the 30 not moved; no way chosen; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8964,3 +9027,5 @@ ADDED with section 122 (B7497): Way B as one trial on scratch (9041125b over d13
 ADDED with section 123 (B7510 (6)): zero starts, paper alone. MISSES OF MINE: the trial's ease is cut at age 28, where the action ends (two eighths, 0.53 deg, fall in one step; NOT READ); and the carrier of the growth at ages 4 and 8 is the arm's own blend (keys.ts 116, 10 ticks), not the yaw's ease. By print the trial's hold is 25.6 mm aside at age 0, 15.5 at 4, 1.9 at 8, 0.0 at 12. (i) Of the ways that keep his chest's yaw back, NONE holds ages 4 and 8 (RECKONED 78 to 79 and 64.5 to 65.4 on night 14). Way K, on paper only, keeps the hold and not the chest: RECKONED B1's tick 7.1 and 7.7, ages 4 and 8 as they stand, the 25.6 mm laid on ages 12 to 28; it answers B1's letter and leaves his chest's and head's step as they are. (ii) ONE start named, not started: 8 reads, low 60, high 130, bound 162.
 
 ADDED with section 124 (B7517 (5), (6)): ONE start, 114 s of 162, exit 0, 8 passed; both trees in one process, ages -4 to 88, nights 14, 27, 11, 16, rough. Nights 11 and 16: the trial the same as d13ae142 on every tick (B1's tick 6.8 and 9.0). Nights 14 and 27: the hold's place the same from age 12 to 88; at age 28 the chest steps 0.54 and 0.59 deg on the trial against 0.05 and 0.07 (the ease cut where the action ends), the hold's step 26.6 and 26.0 against 26.7 and 26.1. NOT FORECAST: the elbow's step differs between the trees from age 0 to 28 (night 27, age 20: 50.4 | 35.9 mm). By paper: B1's red comes from a look's turn of the shoulders (2.1 deg, 25.6 mm at the hold) and the arm's first step (7.1, 7.7 mm) falling on the one whole step; no way in my files mends that; one way lies on the faces' side and one on the engine's, named and not chosen. B1 NOT MET, not reworded; nothing called MET.
+
+ADDED with section 125 (B7523 (6)): zero starts, python on kept rows alone. MISSES OF MINE: my own print of Dec 11 holds that on d13ae142 the shoulders' stepped yaw goes on after B1's tick (night 14: +0.01, +2.35, -3.89, -3.17 at ages 4 to 16; night 27: +0.04, +2.45, -2.69 at ages 4 to 12), and that the look's end stands on the action's first tick before it and on its last tick from it; neither was said in section 124; the trial keeps back the first step alone. The elbow: the trial is more than 5 mm over d13ae142 at age 16 on night 14 (20.3 | 25.3) and age 4 on night 27 (68.3 | 76.6) alone. The engine's way, RECKONED: 12 and 8 ticks later straight on, 20 and 16 as the yaw ran; which UNKNOWN. The shoulders' step at age 0: -2.13, -2.15, 0.00, 0.00 deg on nights 14, 27, 11, 16. No way chosen; B1 NOT MET, not reworded; nothing called MET.
