@@ -1,0 +1,192 @@
+{
+ "what": "B7577 3: reckoning of four seats from A, T, F",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "by seat": {
+  "1.0": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6954,
+    "times P3's": 2.0619,
+    "level": 0.1353
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6954,
+    "times P3's": 2.0619,
+    "level": 0.1353
+   },
+   "CHEEK floor": {
+    "clipped": 466,
+    "H all": 1.9404,
+    "times P3's": 1.0659,
+    "level": 0.5597
+   },
+   "CHEEK green": {
+    "clipped": 358,
+    "H all": 1.9363,
+    "times P3's": 1.0636,
+    "level": 0.5626
+   }
+  },
+  "0.9": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6971,
+    "times P3's": 2.0629,
+    "level": 0.1348
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6971,
+    "times P3's": 2.0629,
+    "level": 0.1348
+   },
+   "CHEEK floor": {
+    "clipped": 337,
+    "H all": 1.9878,
+    "times P3's": 1.0919,
+    "level": 0.527
+   },
+   "CHEEK green": {
+    "clipped": 277,
+    "H all": 1.988,
+    "times P3's": 1.092,
+    "level": 0.5293
+   }
+  },
+  "0.8": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6983,
+    "times P3's": 2.0636,
+    "level": 0.1343
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6983,
+    "times P3's": 2.0636,
+    "level": 0.1343
+   },
+   "CHEEK floor": {
+    "clipped": 0,
+    "H all": 2.0417,
+    "times P3's": 1.1215,
+    "level": 0.4942
+   },
+   "CHEEK green": {
+    "clipped": 160,
+    "H all": 2.0449,
+    "times P3's": 1.1233,
+    "level": 0.4959
+   }
+  },
+  "0.7": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6992,
+    "times P3's": 2.0641,
+    "level": 0.1338
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6992,
+    "times P3's": 2.0641,
+    "level": 0.1338
+   },
+   "CHEEK floor": {
+    "clipped": 0,
+    "H all": 2.1036,
+    "times P3's": 1.1555,
+    "level": 0.4615
+   },
+   "CHEEK green": {
+    "clipped": 11,
+    "H all": 2.107,
+    "times P3's": 1.1574,
+    "level": 0.4626
+   }
+  },
+  "0.6": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6996,
+    "times P3's": 2.0643,
+    "level": 0.1333
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6996,
+    "times P3's": 2.0643,
+    "level": 0.1333
+   },
+   "CHEEK floor": {
+    "clipped": 0,
+    "H all": 2.1753,
+    "times P3's": 1.1949,
+    "level": 0.4287
+   },
+   "CHEEK green": {
+    "clipped": 0,
+    "H all": 2.1776,
+    "times P3's": 1.1962,
+    "level": 0.4293
+   }
+  },
+  "0.5": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6996,
+    "times P3's": 2.0643,
+    "level": 0.1328
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6996,
+    "times P3's": 2.0643,
+    "level": 0.1328
+   },
+   "CHEEK floor": {
+    "clipped": 0,
+    "H all": 2.2593,
+    "times P3's": 1.241,
+    "level": 0.396
+   },
+   "CHEEK green": {
+    "clipped": 0,
+    "H all": 2.2593,
+    "times P3's": 1.241,
+    "level": 0.396
+   }
+  },
+  "0.4": {
+   "PATCH floor": {
+    "clipped": 0,
+    "H all": 3.6993,
+    "times P3's": 2.0641,
+    "level": 0.1323
+   },
+   "PATCH green": {
+    "clipped": 0,
+    "H all": 3.6993,
+    "times P3's": 2.0641,
+    "level": 0.1323
+   },
+   "CHEEK floor": {
+    "clipped": 0,
+    "H all": 2.3588,
+    "times P3's": 1.2957,
+    "level": 0.3632
+   },
+   "CHEEK green": {
+    "clipped": 0,
+    "H all": 2.3543,
+    "times P3's": 1.2932,
+    "level": 0.3627
+   }
+  }
+ },
+ "seconds": 1.7
+}
