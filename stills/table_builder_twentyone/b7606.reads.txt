@@ -44,3 +44,16 @@ ROUND 2 MADE: handsteps.ts l.370 to 400 (it is stampTop; the
  (seen in the diff of B7593).
 ROUND 3, written 3:15:29 AM MT: on 5a950737
  handsteps.ts l.476 to 520 (moveOf, by its name at l.481).
+
+ROUND 3 MADE: handsteps.ts l.476 to 503 (the file's print ended
+ at l.503 of the range).
+A MISS, said here and in the paper: at 3:16:23 AM I searched
+ /tmp/b74*.py and /tmp/b75*.py for the word pairs (names of my
+ scripts), printed the first 3 lines of b7546.pairs.raw.txt and
+ the COMMAND, START and END lines of my b7474 raw prints, with
+ no line pushed before it for the scripts and the b7474 prints.
+ The b7474 names: 7, and 7 with names that hold KEY left out
+ (ls with and without grep -v -i KEY, counted): none was in it.
+ROUND 4, written 3:17:37 AM MT: of my own prints,
+ b7599.before.paper.txt and b7599.paper.txt, whole (for the
+ words of G1 to G4 and the counts of the B7599 start).
