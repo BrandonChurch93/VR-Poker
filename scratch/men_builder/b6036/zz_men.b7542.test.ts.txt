@@ -1,0 +1,423 @@
+// B7542 (5): the tool of B7527 with lines B7542 DR, DH, DC added (where the game DRAWS each stack of his, by the table's drawnOnMove, and the pad points inside it).
+// B7527 (3)(i): the tool of B7473 with lines B7527 NS, NG, TS added (the night's own stacks of each man against the nearest pad point, by
+// count). The helper nearTo is moved up, unchanged. No line of the tool of B7473 is changed in what it prints.
+// B7473 (5), (6)/B7486 (5), (6): the tool of B7462 with lines B7473 GH, GS, TP added (the giver's hold on the drawn step by count; the table's
+// point by the nearest pad point). No line of the tool of B7462 is changed in what it prints.
+// B7452 (3)/B7462 (3): the tool of B7443 with Vince drawn and read to tick 68,460 (lines W) and clips drawn from a made slice after the night (lines M).
+// B7435 (6), a read's throwaway copy (the lead's B6248): the tool of B7409 (2) with print lines added (B7435 L, G, H, VT, P). It reads, it
+// changes no line, it has no bar but the night's own ticks. Removed at once after its one start.
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { startNight } from "../src/capture/worldtake";
+import { config } from "../src/core/config";
+import type { World } from "../src/core/world";
+import { headOf } from "../src/faces/head";
+import { joinDonnie, reachDonnie, seatDonnie } from "../src/scenes/donnie/built/man";
+import { PUSH_STEPS, registerReach } from "../src/scenes/men/reach";
+import { lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+import { holdPointOf } from "../src/scenes/table/cards";
+import { drawnOnMove } from "../src/scenes/table/onmove";
+import { TABLE, moneySpots } from "../src/scenes/table/layout";
+import { joinVince, reachVince, seatVince } from "../src/scenes/vince/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+
+const PAD = /^(thumb|index|middle|ring|little|pinky)_3_R$/;
+type Tier = "rough" | "film";
+type Side = "L" | "R";
+interface Shown { now?: { name?: string; step?: number }; drawn?: { name?: string; step?: number } }
+interface Drawer { root: THREE.Object3D; drawAt(world: World, tick: number): Shown }
+const file = (man: string, part: string, set: Tier): string => repoPath("public", "assets", "men", `${man}-${part}.${set}.glb`);
+/** Both men joined and seated as tests/men.wrists60.test.ts seats them, with the files of one set; Vince is the one drawn. */
+/** Both men joined and seated as tests/men.wrists60.test.ts seats them, with the files of one set; both are drawn. */
+const seat = async (set: Tier): Promise<{ vince: Drawer; donnie: Drawer; rv: any; rd: any; leave(): void }> => {
+  const held = new Map<string, unknown>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineOnDisk(id)); return (held.get(id) ?? null) as never; } };
+  const vb = await parseGlb(file("vince", "body", set)), vh = await parseGlb(file("vince", "head", set));
+  const vince = joinVince({ config, body: vb.scene, animations: vb.animations, tier: set, head: headOf("Vince", set, vh.scene), lines } as never);
+  seatVince(vince, config);
+  const db = await parseGlb(file("donnie", "body", set)), dh = await parseGlb(file("donnie", "head", set));
+  const donnie = joinDonnie({ config, body: db.scene, animations: db.animations, head: headOf("Donnie", set, dh.scene), lines } as never);
+  seatDonnie(donnie, config);
+  const rv = reachVince(vince, config), rd = reachDonnie(donnie, config);
+  if (!rv || !rd) throw new Error("a man's reach was not made");
+  const off = [registerReach(rv), registerReach(rd)];
+  return { vince: vince as unknown as Drawer, donnie: donnie as unknown as Drawer, rv, rd, leave: () => off.forEach((f) => f()) };
+};
+interface Pad { s: THREE.SkinnedMesh; i: number }
+/** The points of a man's right hand's pads: by the names Vince's read used; where a man has none, by the last bones under his right hand. */
+const padsOf = (man: string, root: THREE.Object3D): { pads: Pad[]; hand: THREE.Object3D | null; how: string } => {
+  let hand: THREE.Object3D | null = null;
+  root.traverse((o) => { if ((o as THREE.Bone).isBone && o.name === "hand_R") hand = o; });
+  if (!hand) root.traverse((o) => { if (!hand && (o as THREE.Bone).isBone && /hand.*R$/i.test(o.name)) hand = o; });
+  const tips = new Set<string>();
+  if (hand) (hand as THREE.Object3D).traverse((o) => { if ((o as THREE.Bone).isBone && o !== hand && !o.children.some((c) => (c as THREE.Bone).isBone)) tips.add(o.name); });
+  const take = (ok: (name: string) => boolean): Pad[] => {
+    const pads: Pad[] = [];
+    root.traverse((o) => {
+      const sk = o as THREE.SkinnedMesh;
+      if (!sk.isSkinnedMesh) return;
+      const si = sk.geometry.getAttribute("skinIndex"), sw = sk.geometry.getAttribute("skinWeight");
+      for (let i = 0; i < si.count; i++) {
+        let b = 0;
+        for (let c = 1; c < 4; c++) if (sw.getComponent(i, c) > sw.getComponent(i, b)) b = c;
+        if (ok(sk.skeleton.bones[si.getComponent(i, b)]!.name)) pads.push({ s: sk, i });
+      }
+    });
+    return pads;
+  };
+  const byName = take((n) => PAD.test(n));
+  if (byName.length > 0) return { pads: byName, hand, how: `by the names of Vince's read (${man})` };
+  return { pads: take((n) => tips.has(n)), hand, how: `by the last bones under his right hand: ${[...tips].join(" ")}` };
+};
+
+describe("B7452 (3): Vince's hand to his push's end, and clips drawn from a made slice", () => {
+  it("rough, seed 1987, to tick 68,460: a read", async () => {
+    await readTheList();
+    const seated = await seat("rough");
+    try {
+      const V = padsOf("Vince", seated.vince.root), D = padsOf("Donnie", seated.donnie.root);
+      const HV = holdPointOf("Vince"), HD = holdPointOf("Donnie");
+      const pilesOf = (m: "Vince" | "Donnie") => moneySpots(m).stacks.map((s) => [s.at[0], TABLE.feltY, s.at[1]] as const);
+      const PV = pilesOf("Vince"), PD = pilesOf("Donnie");
+      const f3 = (v: readonly number[]) => v.map((x) => x.toFixed(3)).join(", ");
+      const mm = (v: number) => (v * 1000).toFixed(1);
+      console.log(`B7409 Vince: pad points ${V.pads.length} ${V.how}; hand ${V.hand?.name ?? "NONE"}; point ${f3(HV)}; piles ${PV.map(f3).join(" | ")}`);
+      console.log(`B7409 Donnie: pad points ${D.pads.length} ${D.how}; hand ${D.hand?.name ?? "NONE"}; point ${f3(HD)}; piles ${PD.map(f3).join(" | ")}`);
+      const said = (e: unknown): string => String((e as Error)?.message ?? e).slice(0, 200);
+      // B7435 L: the late count and the let go's drawn tick of each push clip after a top up drawn 24 counts (through its step 5), from the reach's own table.
+      const lateLines = (who: string, reach: any): void => {
+        try {
+          const t = reach.lateTable();
+          for (const name of Object.keys(t.clips).sort()) {
+            const c = t.clips[name];
+            const pairs = PUSH_STEPS[name] ?? [];
+            for (const up of Object.keys(c.ways).sort()) {
+              const ways: number[] = c.ways[up];
+              const lateAt = (st: number): number => Math.max(0, Math.ceil((ways[st]! + t.startM) / t.stepMostM - 1e-9) - (c.first + 1));
+              const late = lateAt(5);
+              const kept: number[] | null = late > 0 ? (c.kept[late - 1] ?? null) : null;
+              const on = (clipStep: number): string => {
+                if (late <= 0) return `drawn step ${clipStep} on count ${24 + 4 * clipStep}`;
+                if (clipStep < c.first) return "before the first touch";
+                if (clipStep === c.first) return `drawn step ${clipStep} on count ${24 + 4 * (c.first + late)}`;
+                if (!kept) return "NOT READ (no kept row)";
+                const i = kept.findIndex((k) => k >= clipStep);
+                if (i < 0) return "no step at or after it is drawn";
+                return `drawn step ${kept[i]} on count ${24 + 4 * (c.first + late + 1 + i)}`;
+              };
+              console.log(`B7435 L ${who} | ${name} | after ${up} step 5 | first ${c.first} steps ${c.steps} | way ${mm(ways[5]!)} | late ${late} | ${pairs.map((pr, n) => `grab ${n}: touch step ${pr[0]} ${on(pr[0])}; let go step ${pr[1]} ${on(pr[1])}`).join(" | ")} | late by top up step ${ways.map((_, st) => lateAt(st)).join(",")} | kept ${kept ? kept.join(",") : "-"}`);
+            }
+          }
+        } catch (e) { console.log(`B7435 L ${who} | NOT READ: threw ${said(e)}`); }
+      };
+      type Slice = { action: string; variant: number; actionSince: number };
+      // B7435 G: the giver's own answer for a move made by hand (a read): its touch, let go and hold.
+      const giverAt = (who: string, reach: any, s: Slice, kind: string, from: readonly number[], what: string): void => {
+        try {
+          const at = [from[0]!, from[1]!, from[2]!];
+          const move = { seat: who, kind, thing: `stack.${who}.read`, thingKind: "stack", first: s.actionSince, nth: 0, of: 1, from: at, to: [0, TABLE.feltY, 0], top: at, action: s.action, variant: s.variant, actionSince: s.actionSince, cutAt: null };
+          const g = reach.giver(move);
+          console.log(`B7435 G ${who} | ${what} | kind ${kind} | action ${s.action} variant ${s.variant} since ${s.actionSince} | from ${f3(at)} | ${g ? `touch ${g.touch} (${g.touch - s.actionSince} from the action) | let go ${g.letGo} (${g.letGo - s.actionSince}) | hold at touch ${f3(g.holdAt(g.touch))} | hold at let go ${f3(g.holdAt(g.letGo))} | hold at touch to from ${mm(gap(g.holdAt(g.touch), at))}` : "the giver answers null"}`);
+        } catch (e) { console.log(`B7435 G ${who} | ${what} | NOT READ: threw ${said(e)}`); }
+      };
+      const holdOf = (root: THREE.Object3D, name: string): string => {
+        const o = root.getObjectByName(name);
+        if (!o) return "NONE";
+        root.updateMatrixWorld(true);
+        const v = new THREE.Vector3();
+        o.getWorldPosition(v);
+        return f3([v.x, v.y, v.z]);
+      };
+      const topOn = (who: string, piles: (readonly number[])[], k: number): number[] => {
+        const on = listOf().filter((t) => t.owner === who && t.data.spot === "pile" && t.where !== "man" && t.data.path !== true && Number(t.data.pile) === k).sort((a, b) => b.p[1]! - a.p[1]!)[0];
+        return on ? [on.p[0]!, on.p[1]!, on.p[2]!] : [piles[k]![0]!, TABLE.feltY + 0.003, piles[k]![2]!];
+      };
+      let vTop: Slice | null = null, dTopS: Slice | null = null;
+      const night = startNight({ preset: "night.first", seed: 1987, mode: "capture", autoplay: true });
+      const world = night.engine.world as World;
+      const q = new THREE.Vector3(), w = new THREE.Vector3();
+      const moved: string[] = [];
+      type T = { id: string; kind: string; owner: string | null; where: string; p: number[]; data: Record<string, unknown> };
+      const listOf = (): T[] => (world as unknown as { things: { list: T[] } }).things.list.filter((t) => t && t.kind === "stack");
+      const read = (man: { pads: Pad[]; hand: THREE.Object3D | null }, root: THREE.Object3D, piles: (readonly number[])[]) => {
+        root.updateMatrixWorld(true);
+        const seen = new Set<THREE.Skeleton>();
+        let cx = 0, cy = 0, cz = 0, lowY = Infinity;
+        const near = piles.map(() => Infinity), nearFlat = piles.map(() => Infinity);
+        const pts: number[] = [];
+        for (const pad of man.pads) {
+          if (!seen.has(pad.s.skeleton)) { pad.s.skeleton.update(); seen.add(pad.s.skeleton); }
+          pad.s.getVertexPosition(pad.i, q).applyMatrix4(pad.s.matrixWorld);
+          cx += q.x; cy += q.y; cz += q.z;
+          pts.push(q.x, q.y, q.z);
+          if (q.y < lowY) lowY = q.y;
+          piles.forEach((p, k) => {
+            const d = Math.hypot(q.x - p[0]!, q.y - p[1]!, q.z - p[2]!), f = Math.hypot(q.x - p[0]!, q.z - p[2]!);
+            if (d < near[k]!) near[k] = d;
+            if (f < nearFlat[k]!) nearFlat[k] = f;
+          });
+        }
+        const n = Math.max(1, man.pads.length);
+        if (man.hand) man.hand.getWorldPosition(w); else w.set(NaN, NaN, NaN);
+        return { mid: [cx / n, cy / n, cz / n] as const, lowY, near, nearFlat, wrist: [w.x, w.y, w.z] as const, pts };
+      };
+      const gap = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[1]! - b[1]!, a[2]! - b[2]!);
+      const flat = (a: readonly number[], b: readonly number[]) => Math.hypot(a[0]! - b[0]!, a[2]! - b[2]!);
+      const nearTo = (pts: number[], p: readonly number[]): { d: number; f: number } => {
+        let d = Infinity, f = Infinity;
+        for (let i = 0; i + 2 < pts.length; i += 3) {
+          d = Math.min(d, Math.hypot(pts[i]! - p[0]!, pts[i + 1]! - p[1]!, pts[i + 2]! - p[2]!));
+          f = Math.min(f, Math.hypot(pts[i]! - p[0]!, pts[i + 2]! - p[2]!));
+        }
+        return { d, f };
+      };
+      const label = (sh: Shown) => `now ${sh.now?.name ?? "?"} step ${sh.now?.step ?? "?"} | drawn ${sh.drawn?.name ?? "?"} step ${sh.drawn?.step ?? "?"}`;
+      // B7527 (3)(i): NS, a stack of his not at rest on a pile; NG, the nearest of those at rest on a pile and of those waiting; TS, where the
+      // stacks are while the first step of a grab is drawn. Prints only: nothing of the night is written.
+      const was27 = new Map<string, string>();
+      const own = (who: string, count: number, sh: Shown, r: ReturnType<typeof read>, all: T[], piles: (readonly number[])[]): void => {
+        try {
+          const rest = all.filter((t) => t.data.spot === "pile" && t.where !== "man" && t.data.path !== true);
+          const wait = all.filter((t) => t.data.spot === "pile" && t.where === "man");
+          const out = all.filter((t) => !rest.includes(t) && !wait.includes(t));
+          const one = (t: T) => { const n = nearTo(r.pts, t.p); return `${t.id} ${String(t.data.spot)} ${t.where} ${f3(t.p)} ${t.data.path === true ? "path" : "still"}: nearest pad point ${mm(n.d)} flat ${mm(n.f)} pads' mid ${mm(gap(r.mid, t.p))}`; };
+          const best = (ts: T[]) => (ts.length ? `${ts.length}, nearest ${one(ts.reduce((a, b) => (nearTo(r.pts, b.p).d < nearTo(r.pts, a.p).d ? b : a)))}` : "0");
+          for (const t of out) {
+            const before = was27.get(t.id);
+            console.log(`B7527 NS ${who} | count ${count} | ${label(sh)} | ${one(t)} | from p0 flat ${mm(flat(t.p, piles[0]!))} p1 flat ${mm(flat(t.p, piles[1]!))} | T0 ${String(t.data.pathT0)} fly ${String(t.data.pathFly)} slide ${String(t.data.pathSlide)} fromY ${String(t.data.fromY)}${before === undefined ? " | first seen by these lines" : before !== String(t.data.spot) ? ` | TURNED from ${before}` : ""}`);
+          }
+          for (const t of all) was27.set(t.id, String(t.data.spot));
+          console.log(`B7527 NG ${who} | count ${count} | ${label(sh)} | at rest on a pile ${best(rest)} | waiting ${best(wait)} | others ${out.length}`);
+          const pairs = PUSH_STEPS[String(sh.drawn?.name ?? "")] ?? [];
+          const k = pairs.findIndex((pr) => pr[0] === Number(sh.drawn?.step));
+          if (k >= 0) console.log(`B7527 TS ${who} | count ${count} | the first step ${pairs[k]![0]} of grab ${k} of ${String(sh.drawn?.name)} is drawn | not at rest on a pile: ${out.length ? out.map(one).join(" ; ") : "none"} | waiting ${wait.length}`);
+        } catch (e) { console.log(`B7527 NS ${who} | count ${count} | NOT READ: threw ${said(e)}`); }
+      };
+      // B7542 (5): the table's drawnOnMove asked as src/scenes/table/draw.ts asks it (read; these lines write nothing), and each pad point set in the drawn
+      // stack's own frame against the rough mesh's own min and max. DR: a stack on a move or with skin inside; DH: the count's sums; DC: the closing line.
+      const BOX = [-0.0675, 0.0671, -0.003, 0.00335, -0.03175, 0.03175] as const, qi = new THREE.Quaternion(), pv = new THREE.Vector3();
+      const insideOn = new Map<string, number[]>(), hiddenOn = new Map<string, number[]>(), fingers = new Map<string, string[]>();
+      const drawnOf = (who: string, count: number, tick: number, sh: Shown, man: { pads: Pad[] }, r: ReturnType<typeof read>, all: T[]): void => {
+        try {
+          if (!fingers.has(who)) fingers.set(who, man.pads.map((pad) => { const si = pad.s.geometry.getAttribute("skinIndex"), sw = pad.s.geometry.getAttribute("skinWeight"); let b = 0; for (let c = 1; c < 4; c++) if (sw.getComponent(pad.i, c) > sw.getComponent(pad.i, b)) b = c; return pad.s.skeleton.bones[si.getComponent(pad.i, b)]?.name ?? "?"; }));
+          const note = (m: Map<string, number[]>, k: string) => { const a = m.get(k) ?? []; if (a[a.length - 1] !== count) a.push(count); m.set(k, a); };
+          let hidden = 0, still = 0, moving = 0;
+          for (const t of all) {
+            const d = drawnOnMove(world as never, t as never, tick);
+            const kind = t.data.spot !== "pile" ? "a payment's" : d || t.where === "man" || t.data.path === true ? "a top up's on its way" : "one at rest on a pile";
+            if (d?.hidden) { hidden++; note(hiddenOn, `${who} | ${kind}`); continue; }
+            const p = d ? d.p : t.p, q: number[] = (d ? d.q : (t as any).q) ?? [0, 0, 0, 1]; qi.set(q[0]!, q[1]!, q[2]!, q[3]!).invert();
+            let inside = 0, deep = -1, at = -1, face = Infinity;
+            for (let i = 0; i + 2 < r.pts.length; i += 3) {
+              pv.set(r.pts[i]! - p[0]!, r.pts[i + 1]! - p[1]!, r.pts[i + 2]! - p[2]!).applyQuaternion(qi);
+              const ins = Math.min(pv.x - BOX[0], BOX[1] - pv.x, pv.y - BOX[2], BOX[3] - pv.y, pv.z - BOX[4], BOX[5] - pv.z);
+              if (ins >= 0) { inside++; if (ins > deep) { deep = ins; at = i / 3; } }
+              else face = Math.min(face, Math.hypot(Math.max(BOX[0] - pv.x, 0, pv.x - BOX[1]), Math.max(BOX[2] - pv.y, 0, pv.y - BOX[3]), Math.max(BOX[4] - pv.z, 0, pv.z - BOX[5])));
+            }
+            const onMove = d !== null || t.where === "man" || t.data.path === true; if (onMove) moving++; else still++;
+            if (inside) note(insideOn, `${who} | ${kind}`);
+            if (onMove || inside) console.log(`B7542 DR ${who} | count ${count} | ${label(sh)} | ${t.id} ${kind} | ${d ? `drawn ${d.part} at ${f3(d.p)}` : "drawn as the world has it"} turn ${q.map((x) => x.toFixed(3)).join(", ")} | world ${t.where} ${f3(t.p)} ${t.data.path === true ? "path" : "still"} | drawn from the world's place ${mm(gap(p, t.p))} | pad points inside ${inside}${inside ? ` deepest ${mm(deep)} ${fingers.get(who)![at] ?? "?"}` : ""} | least outside to its face ${mm(face)}`);
+          }
+          console.log(`B7542 DH ${who} | count ${count} | hidden ${hidden} | drawn on a move ${moving} | drawn at rest ${still}`);
+        } catch (e) { console.log(`B7542 DR ${who} | count ${count} | NOT READ: threw ${said(e)}`); }
+      };
+      const pilesLine = (r: ReturnType<typeof read>, piles: (readonly number[])[]) => piles.map((p, k) => `p${k} ${mm(gap(r.mid, p))} flat ${mm(flat(r.mid, p))} near ${mm(r.near[k]!)} nearflat ${mm(r.nearFlat[k]!)} wristflat ${mm(flat(r.wrist, p))}`).join(" | ");
+      let dTop = -1, dUntil = -1, dCold = false, dDrawnLast = -1, dTops = 0;
+      const was = new Map<string, string>();
+      const keptThings = new Map<number, unknown[]>(), keptSlice = new Map<number, any>();
+      let keepFail: string | null = null;
+      let eAct = "", eSince = -1, eUntil = -1, eTick = -1, eNext = "";
+      // B7473 (5), (6): what is kept of each read for the lines printed after the night, and the giver's hold by clip step for a stack made by hand.
+      type Rec = { count: number; action: string; since: number; name: string; step: number; mid: readonly number[]; pts: number[] };
+      const recV: Rec[] = [], recD: Rec[] = [];
+      type Tab = { what: string; clip: string; at: number[]; pair: number; late: number; by: Map<number, number[]> };
+      const tabV: Tab[] = [], tabD: Tab[] = [];
+      const K = Math.round(Number((config as any).clock?.tickHz) / Number((config as any).clock?.puppetStepHz)) || 4;
+      const tableOf = (who: string, reach: any, s: Slice, clip: string, from: readonly number[], nth: number, of: number, what: string, into: Tab[]): void => {
+        try {
+          const at = [from[0]!, from[1]!, from[2]!];
+          const move = { seat: who, kind: s.action, thing: `stack.${who}.read`, thingKind: "stack", first: s.actionSince, nth, of, from: at, to: [0, TABLE.feltY, 0], top: at, action: s.action, variant: s.variant, actionSince: s.actionSince, cutAt: null };
+          const g = reach.giver(move);
+          if (!g) { console.log(`B7473 GH ${who} | ${what} | ${clip} | the giver answers null`); return; }
+          const pairs = PUSH_STEPS[clip] ?? [];
+          const pair = pairs.length < 2 ? 0 : nth < Math.ceil(of / 2) ? 0 : 1;
+          const late = Number(reach.lateOf(clip, at)?.late);
+          if (!Number.isFinite(late)) { console.log(`B7473 GH ${who} | ${what} | ${clip} | NOT READ: no late count for the clip`); return; }
+          const by = new Map<number, number[]>();
+          for (let t = 0; t <= 48; t++) {
+            const c = Number(reach.clipStepOf(clip, t, late));
+            if (!Number.isFinite(c) || by.has(c)) continue;
+            const h = g.holdAt(s.actionSince + t * K);
+            by.set(c, [Number(h[0]), Number(h[1]), Number(h[2])]);
+          }
+          into.push({ what, clip, at, pair, late, by });
+          console.log(`B7473 GH ${who} | ${what} | ${clip} grab ${pair} steps ${pairs[pair] ? pairs[pair]!.join(" to ") : "?"} | ticks a step ${K} | from ${f3(at)} | late ${late} | touch ${g.touch} (${g.touch - s.actionSince} from the action) | let go ${g.letGo} (${g.letGo - s.actionSince}) | hold at touch ${f3(g.holdAt(g.touch))} | hold at let go ${f3(g.holdAt(g.letGo))} | hold by clip step: ${[...by.keys()].sort((a, b) => a - b).filter((c) => c <= 40).map((c) => `${c} ${f3(by.get(c)!)}`).join("; ")}`);
+        } catch (e) { console.log(`B7473 GH ${who} | ${what} | NOT READ: threw ${said(e)}`); }
+      };
+      while (!world.game.over && world.tick < 68_460) {
+        night.engine.step(1);
+        const tick = world.tick;
+        const sd = world.men.Donnie, sv = world.men.Vince;
+        // B7452: copies of his slice and of the things, by tick, kept for the made draws after the night. Nothing of the night is written.
+        if (!keepFail && ((tick >= 38_868 && tick <= 38_992) || (tick >= 68_312 && tick <= 68_460))) {
+          try {
+            keptThings.set(tick, structuredClone((world as any).things.list));
+            keptSlice.set(tick, structuredClone(tick < 50_000 ? sd : sv));
+          } catch (e) { keepFail = String((e as Error)?.message ?? e).slice(0, 200); }
+        }
+        if (tick === 68_420) { eAct = sv.action; eSince = sv.actionSince; eUntil = sv.actionUntil; }
+        if (tick > 68_420 && eTick < 0 && (sv.actionSince !== eSince || sv.action !== eAct)) { eTick = tick; eNext = `"${sv.action}" variant ${sv.variant} since ${sv.actionSince}`; }
+        if (tick === 68_312 && (sv.action !== "top up" || sv.actionSince !== 68_312)) moved.push(`on tick 68312 Vince is in "${sv.action}" since ${sv.actionSince}`);
+        if (tick === 38_868 && (sd.action !== "top up" || sd.actionSince !== 38_868)) moved.push(`on tick 38868 Donnie is in "${sd.action}" since ${sd.actionSince}`);
+        if (tick === 68_312) vTop = { action: sv.action, variant: sv.variant, actionSince: sv.actionSince };
+        if (tick === 38_868) dTopS = { action: sd.action, variant: sd.variant, actionSince: sd.actionSince };
+        // Donnie: drawn on every tick to 45,000; after that only on and after a top up of his (said cold in the print).
+        if (sd.action === "top up" && sd.actionSince !== dTop) { dTop = sd.actionSince; dUntil = dTop + 132; dCold = dDrawnLast !== tick - 1 && tick > 1; dTops++; }
+        if (tick <= 45_000 || tick <= dUntil) {
+          const shown = seated.donnie.drawAt(world, tick);
+          dDrawnLast = tick;
+          if (tick <= dUntil) {
+            const r = read(D, seated.donnie.root, PD);
+            recD.push({ count: tick - dTop, action: sd.action, since: sd.actionSince, name: String(shown.drawn?.name ?? "?"), step: Number(shown.drawn?.step ?? NaN), mid: r.mid, pts: r.pts });
+            const his = listOf().filter((t) => t.owner === "Donnie" && t.data.spot === "pile");
+            console.log(`B7409 D tick ${tick} | top up ${dTops} count ${tick - dTop}${dCold ? " COLD" : ""} | ${sd.action} since ${sd.actionSince} | ${label(shown)} | wrist ${f3(r.wrist)} | mid ${f3(r.mid)} | H ${mm(gap(r.mid, HD))} | ${pilesLine(r, PD)} | low ${mm(r.lowY - TABLE.feltY)} | stacks ${his.length} waiting ${his.filter((t) => t.where === "man").length} onway ${his.filter((t) => t.data.path === true && t.where !== "man").length}`);
+            own("Donnie", tick - dTop, shown, r, listOf().filter((t) => t.owner === "Donnie" || String(t.id).startsWith("stack.Donnie.")), PD);
+            drawnOf("Donnie", tick - dTop, tick, shown, D, r, listOf().filter((t) => t.owner === "Donnie" || String(t.id).startsWith("stack.Donnie.")));
+            if (tick === 38_928) {
+              const now: Slice = { action: sd.action, variant: sd.variant, actionSince: sd.actionSince };
+              console.log(`B7435 H Donnie | tick ${tick} count ${tick - 38_868} | ${label(shown)} | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(seated.donnie.root, "donnie_hold_R")}`);
+              giverAt("Donnie", seated.rd, now, now.action, topOn("Donnie", PD, 0), "the push, a stack on pile 0");
+              giverAt("Donnie", seated.rd, now, now.action, topOn("Donnie", PD, 1), "the push, a stack on pile 1");
+              giverAt("Donnie", seated.rd, now, now.action, HD, "the push, a stack at the table's point");
+              if (dTopS) giverAt("Donnie", seated.rd, dTopS, "top_up", HD, "the top up, a stack at the table's point");
+              if (dTopS) giverAt("Donnie", seated.rd, dTopS, "call", HD, "a push kind with the top up as its action");
+              const clipD = String(shown.drawn?.name ?? "");
+              tableOf("Donnie", seated.rd, now, clipD, topOn("Donnie", PD, 0), 0, 1, "a stack on pile 0", tabD);
+              tableOf("Donnie", seated.rd, now, clipD, topOn("Donnie", PD, 1), 0, 1, "a stack on pile 1", tabD);
+              tableOf("Donnie", seated.rd, now, clipD, HD, 0, 1, "a stack at the table's point", tabD);
+            }
+          }
+        }
+        // Vince: drawn from tick 66,000; read on 68,312 to 68,420.
+        if (tick >= 66_000) {
+          const shown = seated.vince.drawAt(world, tick);
+          const mine = listOf().filter((t) => t.owner === "Vince" || String(t.id).startsWith("stack.Vince."));
+          if (tick >= 68_311) {
+            const r = read(V, seated.vince.root, PV);
+            if (tick >= 68_312) recV.push({ count: tick - 68_312, action: sv.action, since: sv.actionSince, name: String(shown.drawn?.name ?? "?"), step: Number(shown.drawn?.step ?? NaN), mid: r.mid, pts: r.pts });
+            const pile = mine.filter((t) => t.data.spot === "pile"), other = mine.filter((t) => t.data.spot !== "pile");
+            if (tick >= 68_312 && tick < 68_336) console.log(`B7435 VT tick ${tick} | count ${tick - 68_312} | ${sv.action} since ${sv.actionSince} | ${label(shown)} | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(seated.vince.root, "vince_hold_R")} | ${pilesLine(r, PV)}`);
+            if (tick === 68_352) {
+              const now: Slice = { action: sv.action, variant: sv.variant, actionSince: sv.actionSince };
+              console.log(`B7435 H Vince | tick ${tick} count ${tick - 68_312} | ${label(shown)} | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(seated.vince.root, "vince_hold_R")}`);
+              giverAt("Vince", seated.rv, now, now.action, topOn("Vince", PV, 0), "the push, a stack on pile 0");
+              giverAt("Vince", seated.rv, now, now.action, topOn("Vince", PV, 1), "the push, a stack on pile 1");
+              giverAt("Vince", seated.rv, now, now.action, HV, "the push, a stack at the table's point");
+              if (vTop) giverAt("Vince", seated.rv, vTop, "top_up", HV, "the top up, a stack at the table's point");
+              if (vTop) giverAt("Vince", seated.rv, vTop, "ante", HV, "a push kind with the top up as its action");
+              const clipV = String(shown.drawn?.name ?? "");
+              tableOf("Vince", seated.rv, now, clipV, topOn("Vince", PV, 0), 0, 1, "a stack on pile 0", tabV);
+              tableOf("Vince", seated.rv, now, clipV, topOn("Vince", PV, 1), 0, 1, "a stack on pile 1", tabV);
+              tableOf("Vince", seated.rv, now, clipV, HV, 0, 1, "a stack at the table's point", tabV);
+              // Beyond the forecast's words (said before the start): the same three as the second of two, the clip's second grab.
+              tableOf("Vince", seated.rv, now, clipV, topOn("Vince", PV, 0), 1, 2, "second grab, a stack on pile 0", tabV);
+              tableOf("Vince", seated.rv, now, clipV, topOn("Vince", PV, 1), 1, 2, "second grab, a stack on pile 1", tabV);
+              tableOf("Vince", seated.rv, now, clipV, HV, 1, 2, "second grab, a stack at the table's point", tabV);
+            }
+            if (tick > 68_420) console.log(`B7452 W tick ${tick} | count ${tick - 68_312} | ${sv.action} since ${sv.actionSince} | ${label(shown)} | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(seated.vince.root, "vince_hold_R")} | ${pilesLine(r, PV)} | pads' mid to the table's point ${mm(gap(r.mid, HV))}`);
+            if (tick >= 68_336 && tick <= 68_420) console.log(`B7409 V tick ${tick} | count ${tick - 68_312} | ${sv.action} since ${sv.actionSince} | ${label(shown)} | wrist ${f3(r.wrist)} | mid ${f3(r.mid)} | ${pilesLine(r, PV)} | pile stacks ${pile.length} waiting ${pile.filter((t) => t.where === "man").length} onway ${pile.filter((t) => t.data.path === true && t.where !== "man").length} | not pile ${other.length}`);
+            for (const t of mine) {
+              const sig = `${String(t.data.spot)} ${t.where} ${f3(t.p)} ${t.data.path === true ? "path" : "still"}`;
+              const before = was.get(t.id);
+              was.set(t.id, sig);
+              const turned = before !== undefined && before.split(" ")[0] !== String(t.data.spot);
+              if (tick >= 68_312 && (turned || (t.data.spot !== "pile" && before !== sig))) console.log(`B7409 VS tick ${tick} | count ${tick - 68_312} | ${t.id}${turned ? ` TURNED from ${before!.split(" ")[0]}` : ""} | ${sig} | owner ${t.owner} | pile ${String(t.data.pile)} | from pads' mid ${mm(gap(r.mid, t.p))} flat ${mm(flat(r.mid, t.p))} | from wrist ${mm(gap(r.wrist, t.p))} | from p0 flat ${mm(flat(t.p, PV[0]!))} p1 flat ${mm(flat(t.p, PV[1]!))} | data ${JSON.stringify(t.data).slice(0, 160)}`);
+            }
+            if (tick >= 68_312) own("Vince", tick - 68_312, shown, r, mine, PV);
+            if (tick >= 68_312) drawnOf("Vince", tick - 68_312, tick, shown, V, r, mine);
+          }
+        }
+      }
+      // Line E of B7443, now read inside the night's own loop (the night is drawn to tick 68,460).
+      console.log(`B7443 E Vince | on tick 68420 in "${eAct}" since ${eSince}, actionUntil ${eUntil} (count ${eUntil - 68_312}) | ${eTick < 0 ? `no change to tick ${world.tick}` : `next ${eNext}, seen on tick ${eTick} (count ${eTick - 68_312})`}`);
+      // B7435 P: the top-up clip's own steps as the file poses them (no breath, no look, no reach): its money step is not drawn in the night.
+      const posed = (who: string, man: any, pads: { pads: Pad[]; hand: THREE.Object3D | null }, piles: (readonly number[])[], clip: string, steps: number[], holdName: string): void => {
+        for (const st of steps) {
+          try {
+            man.pose(clip, st);
+            const r = read(pads, man.root, piles);
+            console.log(`B7435 P ${who} | ${clip} step ${st} as posed | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(man.root, holdName)} | ${pilesLine(r, piles)}`);
+          } catch (e) { console.log(`B7435 P ${who} | ${clip} step ${st} | NOT READ: threw ${said(e)}`); }
+        }
+      };
+      // After the night, so that nothing the table reads of the reach is touched before it.
+      lateLines("Vince", seated.rv);
+      lateLines("Donnie", seated.rd);
+      // B7452 M: clips drawn from a made slice, after the night's last read: the night's own slice of each tick with only the variant (and the
+      // end that goes with the clip's steps) changed, on a copy of the world with the things as they lay on that tick. Everything else of the
+      // world is as it stands on the night's last tick. The control draws the night's own variant the same way.
+      const like = <O extends object>(o: O, over: object): O => Object.assign(Object.create(Object.getPrototypeOf(o)), o, over);
+      const made = (who: "Vince" | "Donnie", drawer: Drawer, pads: { pads: Pad[]; hand: THREE.Object3D | null }, piles: (readonly number[])[], reach: any, top: number, clip: string, variant: number, holdName: string, point: readonly number[], what: string): void => {
+        try {
+          if (keepFail) { console.log(`B7452 M ${who} | ${what} ${clip} | NOT READ: the copies threw ${keepFail}`); return; }
+          const steps: number = reach.lateTable().clips[clip].steps;
+          const end = top + 24 + 4 * steps;
+          let push: any = null;
+          for (let tick = top; tick < end; tick++) {
+            const kept = keptSlice.get(tick), things = keptThings.get(tick);
+            if (!kept || !things) { console.log(`B7452 M ${who} | ${what} ${clip} | tick ${tick} | NOT READ: no kept copy`); return; }
+            if (kept.actionSince === top + 24) push = kept;
+            let slice = kept;
+            if (tick >= top + 24) {
+              if (!push) { console.log(`B7452 M ${who} | ${what} ${clip} | tick ${tick} | NOT READ: no push begins on count 24`); return; }
+              slice = { ...(kept.actionSince === top + 24 ? kept : push), variant, actionUntil: end };
+            }
+            const w2 = like(world as object, { men: { ...world.men, [who]: slice }, things: like((world as any).things, { list: things }) }) as World;
+            const shown = drawer.drawAt(w2, tick);
+            const r = read(pads, drawer.root, piles);
+            if (tick >= top + 24) console.log(`B7452 M ${who} | ${what} ${clip} variant ${variant} | tick ${tick} | count ${tick - top} | ${label(shown)} | wrist ${f3(r.wrist)} | pads' mid ${f3(r.mid)} | pads' low over felt ${mm(r.lowY - TABLE.feltY)} | hold_R ${holdOf(drawer.root, holdName)} | ${pilesLine(r, piles)} | pads' mid to the table's point ${mm(gap(r.mid, point))}`);
+          }
+        } catch (e) { console.log(`B7452 M ${who} | ${what} ${clip} | NOT READ: threw ${said(e)}`); }
+      };
+      made("Vince", seated.vince, V, PV, seated.rv, 68_312, "vince.action.push-a-bet.3", 2, "vince_hold_R", HV, "control");
+      made("Vince", seated.vince, V, PV, seated.rv, 68_312, "vince.action.push-a-bet.1", 0, "vince_hold_R", HV, "made");
+      made("Vince", seated.vince, V, PV, seated.rv, 68_312, "vince.action.push-a-bet.2", 1, "vince_hold_R", HV, "made");
+      made("Donnie", seated.donnie, D, PD, seated.rd, 38_868, "donnie.action.call.1", 0, "donnie_hold_R", HD, "control");
+      made("Donnie", seated.donnie, D, PD, seated.rd, 38_868, "donnie.action.call.2", 1, "donnie_hold_R", HD, "made");
+      made("Donnie", seated.donnie, D, PD, seated.rd, 38_868, "donnie.action.call.3", 2, "donnie_hold_R", HD, "made");
+      posed("Vince", seated.vince, V, PV, "vince.action.top-up-his-money.1", [0, 5, 6, 9, 16, 19], "vince_hold_R");
+      posed("Donnie", seated.donnie, D, PD, "donnie.action.top-up-his-money.1", [0, 5, 6, 14], "donnie_hold_R");
+      // B7473 (6) lines TP and (5) lines GS, from what the night's own reads kept: nothing is drawn or asked of the reach here.
+      const lines73 = (who: string, recs: Rec[], tabs: Tab[], point: readonly number[], pushSince: number): void => {
+        try {
+          for (const r of recs) {
+            const n = nearTo(r.pts, point);
+            console.log(`B7473 TP ${who} | count ${r.count} | ${r.action} since ${r.since} | drawn ${r.name} step ${r.step} | the table's point: nearest pad point ${mm(n.d)} flat ${mm(n.f)} | pads' mid ${mm(gap(r.mid, point))}`);
+          }
+        } catch (e) { console.log(`B7473 TP ${who} | NOT READ: threw ${said(e)}`); }
+        try {
+          for (const r of recs) {
+            if (r.since !== pushSince) continue;
+            const parts = tabs.map((t) => {
+              if (t.clip !== r.name) return `${t.what}: another clip is drawn`;
+              const h = t.by.get(r.step);
+              if (!h) return `${t.what}: no hold on step ${r.step}`;
+              const pr = (PUSH_STEPS[t.clip] ?? [])[t.pair];
+              const inGrab = pr ? r.step >= pr[0] && r.step <= pr[1] : false;
+              return `${t.what}: hold ${f3(h)} to where the stack lay ${mm(gap(h, t.at))} from the nearest pad point ${mm(nearTo(r.pts, h).d)} from the pads' mid ${mm(gap(r.mid, h))} ${inGrab ? "IN THE GRAB" : "outside the grab"}`;
+            });
+            console.log(`B7473 GS ${who} | count ${r.count} | drawn ${r.name} step ${r.step} | pads' mid ${f3(r.mid)} | ${parts.join(" | ")}`);
+          }
+        } catch (e) { console.log(`B7473 GS ${who} | NOT READ: threw ${said(e)}`); }
+      };
+      lines73("Vince", recV, tabV, HV, 68_336);
+      lines73("Donnie", recD, tabD, HD, 38_892);
+      for (const who of ["Vince", "Donnie"]) for (const [m, what] of [[insideOn, "skin inside a DRAWN stack"], [hiddenOn, "a stack hidden"]] as const)
+        console.log(`B7542 DC ${who} | ${what}: ${[...m].filter(([k]) => k.startsWith(who)).map(([k, a]) => `${k.split(" | ")[1]}: counts ${a.join(" ")}`).join(" ; ") || "on no count"}`);
+      console.log(`B7409 END stopped on tick ${world.tick}; Donnie's top ups seen ${dTops}${moved.length ? `; THE NIGHT'S TICKS MOVED: ${moved.join("; ")}` : "; the night's ticks stand"}`);
+      expect(moved, "the night's ticks (Vince's top up on 68,312, Donnie's on 38,868)").toEqual([]);
+    } finally {
+      seated.leave();
+    }
+  }, 300_000);
+});
