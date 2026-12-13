@@ -1989,3 +1989,11 @@ W widens every direct light's wrap, C all three men's cones: neither names which
 Paper 2aedc31cb; item 315 e29e143d9. Root free 2128 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 2:58 AM MT Dec 13, high priority, delivered; the words above, 144 by wc -w.
+
+## Mail on B7598, words committed before sending, 3:06 AM MT Dec 13 (147 words by wc -w)
+
+B7598 answered, the second builder, 3:06 AM MT Dec 13. MISSES FIRST: which process held the memory my print does NOT say: UNKNOWN. A fresh browser is not borne out as the cause: on Dec 12 a first run, fresh, stopped at 1,592 MB. The grey's text was never served.
+(i) Memory: start 5,074 MB; wrap's end 2,476; cone's end 2,500; B2 ready 2,481, its load took 904 MB (others 68 to 148); stop 1,599.
+(ii) Grey: new THREE.Color of three numbers 3.269948, not a hex string.
+(iii) Asked, NOT granted: one command, two launches in turn, G4 first, each a fresh browser, a watch naming processes. Seconds 222 to 250, bound 312; least memory 2,150 to 2,400 MB each. Forecasts in the paper.
+Paper de83a57f0; item 316 4283baae2. Root free 2126 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
