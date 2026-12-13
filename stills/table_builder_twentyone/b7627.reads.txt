@@ -41,3 +41,13 @@ ROUND 2, written 4:38:32 AM MT: on 5a950737
  (name and line number alone); git diff --stat of
  tests/table.letgo.test.ts between 07307998 and 5a950737.
  Of my prints: b7441.paper.txt, the lines that hold 273 or 61.
+
+ROUND 2 MADE as named (letgo.ts's three ranges NOT read; not
+ needed: the test file reads the tally itself).
+ROUND 3, written 4:38:59 AM MT: on 5a950737
+ tests/table.letgo.test.ts l.375 whole (it was cut at 240
+            letters), l.336 to 365, l.379 to 400, l.676 to 700;
+ in that file, name and line number alone: drawnOnMove,
+            onmove, drawThings, pile, holds, it, test.
+ src/scenes/table, name and line number alone: the files that
+            hold drawnOnMove (git grep -l -w).
