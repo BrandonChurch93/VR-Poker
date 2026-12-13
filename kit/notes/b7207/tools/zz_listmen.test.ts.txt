@@ -126,7 +126,7 @@ describe("no loose thing of the table goes over 60 mm in a tick as drawn (B528, 
     const read = process.env.ZZ_LIST === "read" ? await readTheList() : { timed: "the sound's list not read, as tests/table.handsteps.moreseeds has it", said: "" };
     const scene = await sceneOf();
     try {
-      const n = startNight({ preset: (process.env.ZZ_PRESET ?? "hand.whole") as "hand.whole", seed: SEED, mode: "capture" });
+      const n = process.env.ZZ_PRESET === "night.first" ? startNight({ preset: "night.first", seed: SEED, mode: "capture", autoplay: true }) : startNight({ preset: "hand.whole", seed: SEED, mode: "capture" });
       const world: World = n.engine.world;
       const m = new THREE.Matrix4();
       const v = new THREE.Vector3();
