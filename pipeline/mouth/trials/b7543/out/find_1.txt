@@ -1,0 +1,97 @@
+12:47:50 AM root 1935 MB, memory 4566 MB
+==== A. my drawer fdraw_b7529.mjs: how a still is drawn
+46:  rec.take = await page.evaluate(async ({ preset, line }) => { const t = await window.vrPoker.makeTake({ preset, line }); const l = await window.vrPoker.loadTake(t.text); return { sha256: t.sha256, ticks: t.ticks, loaded: l }; }, { preset: PRESET, line: LINE });
+60:  rec.frame = await page.evaluate((f) => window.vrPoker.frame(f), 46);
+61:  const readAt = () => page.evaluate((man) => { const i = window.vrPoker.info(), w = window.vrPoker.state(), m = w.men?.[man];
+98:  const still = (eye, fov, part) => page.evaluate(({ eye, aim, fov, part }) => { const k = window.__b6374; for (const o of Object.values(k.over)) { o.visible = false; o.morphTargetInfluences = k.head.morphTargetInfluences; } if (part && k.over[part]) k.over[part].visible = true;
+99:    window.vrPoker.setCamera(eye, aim, fov); const url = window.vrPoker.still("eyes"); for (const o of Object.values(k.over)) o.visible = false; return url; }, { eye, aim: rec.setup.aim, fov, part });
+112:    const frame = await window.vrPoker.frame(46); return { meshes: n, frame }; }, on);
+==== B. src on the pair: the renderer's own counts
+src/capture/api.ts:181:  renderer.info.autoReset = false;
+src/capture/api.ts:349:    const r = renderer.info.render;
+src/capture/api.ts:350:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, progr
+src/capture/api.ts:375:    renderer.info.reset();
+src/capture/api.ts:413:    renderer.info.reset();
+src/capture/api.ts:416:    const r = renderer.info.render;
+src/capture/api.ts:417:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples: 1, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, pr
+src/capture/api.ts:457:    renderer.info.reset();
+src/capture/gamescene.ts:160:        renderer.info.reset();
+src/capture/gamescene.ts:163:        return { draws: renderer.info.render.calls, triangles: renderer.info.render.triangles };
+src/world/bench/still.mjs:85:  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, samples: info.samples, format, query, place, aim, fov, tried, loadSeconds, firstSeconds, drawSeconds
+==== C. three.js   "version": "0.185.0",: WebGLInfo.js
+1: import { error } from '../../utils.js';
+3: function WebGLInfo( gl ) {
+5: 	const memory = {
+6: 		geometries: 0,
+7: 		textures: 0
+8: 	};
+10: 	const render = {
+11: 		frame: 0,
+12: 		calls: 0,
+13: 		triangles: 0,
+14: 		points: 0,
+15: 		lines: 0
+16: 	};
+18: 	function update( count, mode, instanceCount ) {
+20: 		render.calls ++;
+22: 		switch ( mode ) {
+24: 			case gl.TRIANGLES:
+25: 				render.triangles += instanceCount * ( count / 3 );
+26: 				break;
+28: 			case gl.LINES:
+29: 				render.lines += instanceCount * ( count / 2 );
+30: 				break;
+32: 			case gl.LINE_STRIP:
+33: 				render.lines += instanceCount * ( count - 1 );
+34: 				break;
+36: 			case gl.LINE_LOOP:
+37: 				render.lines += instanceCount * count;
+38: 				break;
+40: 			case gl.POINTS:
+41: 				render.points += instanceCount * count;
+42: 				break;
+44: 			default:
+45: 				error( 'WebGLInfo: Unknown draw mode:', mode );
+46: 				break;
+48: 		}
+50: 	}
+52: 	function reset() {
+54: 		render.calls = 0;
+55: 		render.triangles = 0;
+56: 		render.points = 0;
+57: 		render.lines = 0;
+59: 	}
+61: 	return {
+62: 		memory: memory,
+63: 		render: render,
+64: 		programs: null,
+65: 		autoReset: true,
+66: 		reset: reset,
+67: 		update: update
+68: 	};
+70: }
+73: export { WebGLInfo };
+==== D. three.js WebGLRenderer.js: where the counts are reset and the shadow pass is asked
+468:			shadowMap = new WebGLShadowMap( _this, objects, capabilities );
+520:			_this.shadowMap = shadowMap;
+539:			 * renderer.info.autoReset = false;
+543:			 * renderer.info.reset();
+1121:			const infoAutoReset = info.autoReset;
+1129:			info.autoReset = infoAutoReset;
+1704:			this.info.render.frame ++;
+1706:			if ( this.info.autoReset === true ) this.info.reset();
+1712:			shadowMap.render( shadowsArray, scene, camera );
+==== E. the house's own counter
+the file: [pipeline/look/bench/whole_game_join1/drawlines.mjs]
+==== F. src/capture/api.ts: draw calls in the page's own info
+181:  renderer.info.autoReset = false;
+279:  let last = { calls: 0, triangles: 0, points: 0, lines: 0, samples: 0, geometries: 0, textures: 0, programs: 0 };
+349:    const r = renderer.info.render;
+350:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length ?? 
+375:    renderer.info.reset();
+413:    renderer.info.reset();
+416:    const r = renderer.info.render;
+417:    last = { calls: r.calls, triangles: r.triangles, points: r.points, lines: r.lines, samples: 1, geometries: renderer.info.memory.geometries, textures: renderer.info.memory.textures, programs: renderer.info.programs?.length 
+457:    renderer.info.reset();
+986:    /** What the last drawn frame cost: draws and triangles for the whole frame and for one sample of it. */
+989:      perSample: { calls: last.samples ? (last.calls - last.samples - 1) / last.samples : 0, triangles: last.samples ? (last.triangles - 2 * (last.samples + 1)) / last.samples : 0 },
