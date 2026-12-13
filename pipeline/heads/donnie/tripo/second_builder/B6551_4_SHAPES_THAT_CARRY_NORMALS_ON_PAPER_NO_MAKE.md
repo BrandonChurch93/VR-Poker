@@ -16694,8 +16694,9 @@ of 20 or more hold 1,193 px. 1,171 lie on the skin; on
 46 of them a scratch texel did change (too little to
 show). THE LARGE PIECE (1,089 px; still's columns 1,009
 to 1,040, rows 531 to 590; it stands against the box's
-right edge, column 1,040): x 88 to 107 mm, y -118 to -24, z -122 to
--48 (mean 98, -81, -84), normal x 0.96, z 0.02: the side
+right edge, column 1,040): x 88 to 107 mm, y -118 to -24,
+z -122 to -48 (mean 98, -81, -84), normal x 0.96, z 0.02:
+the side
 of the jaw toward the ear, behind my boxes (my weight
 ended at normal's z 0 and at x 105, y -75). Its texels'
 mean is 214.2, 146.0, 137.9: red over green 0.973 times
