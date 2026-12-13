@@ -1,0 +1,45 @@
+import json, math
+P=print
+def qmul(a,b):
+    ax,ay,az,aw=a; bx,by,bz,bw=b
+    return [aw*bx+ax*bw+ay*bz-az*by, aw*by-ax*bz+ay*bw+az*bx, aw*bz+ax*by-ay*bx+az*bw, aw*bw-ax*bx-ay*by-az*bz]
+inv=lambda q:[-q[0],-q[1],-q[2],q[3]]
+def eul(q):  # three.js Euler order YXZ from quaternion; returns pitch(x), yaw(y), roll(z) in deg
+    x,y,z,w=q
+    m11=1-2*(y*y+z*z); m12=2*(x*y-z*w); m13=2*(x*z+y*w)
+    m21=2*(x*y+z*w); m22=1-2*(x*x+z*z); m23=2*(y*z-x*w)
+    m31=2*(x*z-y*w); m33=1-2*(x*x+y*y)
+    ex=math.asin(max(-1,min(1,-m23)))
+    if abs(m23)<0.9999999: ey=math.atan2(m13,m33); ez=math.atan2(m21,m22)
+    else: ey=math.atan2(-m31,m11); ez=0
+    return [math.degrees(v) for v in (ex,ey,ez)]
+ang=lambda a,b: 2*math.degrees(math.acos(min(1,abs(sum(x*y for x,y in zip(a,b))))))
+rel=lambda r,b: qmul(inv(r['chest']),r[b])
+def load(p,k):
+    try: return {r[k]:r for r in json.load(open(p)) if r.get('lay',0)==0}
+    except Exception as e: P('NOT HELD',p,e); return {}
+G=load('/dev/shm/b7373/D/wayA/rows.json','tick'); U=load('/dev/shm/b7422/rows.smooth13.wayA.json','t')
+GS=load('/dev/shm/b7373/D/stood/rows.json','tick'); US=load('/dev/shm/b7389/rows.stood.json','t'); UW=load('/dev/shm/b7389/rows.wayA.json','t')
+T=sorted(G)
+ok=all(t in U and all(b in G[t]['q'] and b in U[t]['q'] for b in ('head','neck','chest')) for t in T)
+P('G1 carried: %s; counts page %d unit %d'%(ok,len(G),len(U)))
+for b in ('head','neck'):
+    P('WAY A, %s against the chest, deg (pitch yaw roll): count | PAGE | UNIT smooth | gap by axis (unit - page) | gap whole'%b)
+    sp=[];su=[]
+    for t in T:
+        p=eul(rel(G[t]['q'],b)); u=eul(rel(U[t]['q'],b)); sp.append(p[0]); su.append(u[0])
+        P('%d | %7.2f %6.2f %6.2f | %7.2f %6.2f %6.2f | %7.2f %6.2f %6.2f | %.2f'%(t,*p,*u,*[x-y for x,y in zip(u,p)],ang(G[t]['q'][b],U[t]['q'][b])))
+    P('  %s pitch span over the 13: page %.2f (%.2f to %.2f) unit %.2f (%.2f to %.2f)'%(b,max(sp)-min(sp),min(sp),max(sp),max(su)-min(su),min(su),max(su)))
+P('AS IT STOOD, head against the chest: count | PAGE | UNIT in steps (B7389) | gap whole')
+for t in sorted(GS):
+    if t in US:
+        p=eul(rel(GS[t]['q'],'head')); u=eul(rel(US[t]['q'],'head'))
+        P('%d | %7.2f %6.2f %6.2f | %7.2f %6.2f %6.2f | %.2f'%(t,*p,*u,ang(GS[t]['q']['head'],US[t]['q']['head'])))
+P('PAGE against PAGE, head whole deg, as it stood against way A: '+', '.join('%d %.2f'%(t,ang(GS[t]['q']['head'],G[t]['q']['head'])) for t in T if t in GS))
+P('STATE the page names (way A): count | action cut | lookAt lookSince lookUntil lookVariant | line since until | faceLine since until | since laugh began | before | homing startled moved')
+keys=set()
+for t in T:
+    s=G[t]['sal']; keys|=set(s)
+    P('%d | %s %s %s | %s %s %s %s | %s %s %s | %s %s %s | %s | %s | %s %s %s'%(t,s.get('action'),s.get('cut'),json.dumps(s.get('cutOf'))[:60],s.get('lookAt'),s.get('lookSince'),s.get('lookUntil'),s.get('lookVariant'),s.get('lineId'),s.get('lineSince'),s.get('lineUntil'),s.get('faceLineId'),s.get('faceLineSince'),s.get('faceLineUntil'),t-s.get('actionSince',t),json.dumps(s.get('before'))[:70],s.get('homing'),s.get('startledAt'),s.get('playerMovedAt')))
+P('keys of the state: '+' '.join(sorted(keys)))
+P('other keys of a page row: '+' '.join(sorted(k for k in json.load(open('/dev/shm/b7373/D/wayA/rows.json'))[0])))
