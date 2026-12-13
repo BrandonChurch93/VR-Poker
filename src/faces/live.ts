@@ -628,12 +628,20 @@ export const lookAtTick = (
   // 0.5 floor guarantees even an early cut sip stays well below the 0.1047 rad/tick look bound
   // and steady-state non-sip You looks stay 100% unchanged.
   const sipYouScale = (() => {
-    if (m.action !== "sip") return 1;
     const rampTicks = 16;
-    const fromStart = clamp(1 - (tick - m.actionSince) / rampTicks, 0, 1);
-    const toEnd = clamp(1 - (m.actionUntil - tick) / rampTicks, 0, 1);
-    const s = Math.max(fromStart, toEnd);
-    return 0.5 + 0.5 * s * s * (3 - 2 * s);
+    if (m.action === "sip") {
+      const fromStart = clamp(1 - (tick - m.actionSince) / rampTicks, 0, 1);
+      const toEnd = clamp(1 - (m.actionUntil - tick) / rampTicks, 0, 1);
+      const s = Math.max(fromStart, toEnd);
+      return 0.5 + 0.5 * s * s * (3 - 2 * s);
+    }
+    if (man === "Vince" && m.cut && m.cutOf?.action === "sip") {
+      const fromCutStart = typeof m.cutOf.since === "number" ? clamp(1 - (tick - m.cutOf.since) / rampTicks, 0, 1) : 0;
+      const toEnd = clamp(1 - (m.actionUntil - tick) / rampTicks, 0, 1);
+      const s = Math.max(fromCutStart, toEnd);
+      return 0.5 + 0.5 * s * s * (3 - 2 * s);
+    }
+    return 1;
   })();
   const youBlendAt = (p: Vec3): number => {
     const youZ = c.seat.tableDiameterM * 0.5 + 0.3;
