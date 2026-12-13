@@ -1,0 +1,152 @@
+{
+ "what": "B7550 4: reckoning from T and A, or the read of stills",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "a": {
+  "old": {
+   "PATCH": 0.3505,
+   "CHEEK": 0.1806
+  },
+  "refit": {
+   "PATCH": 0.345,
+   "CHEEK": 0.2692
+  }
+ },
+ "RECKONED": {
+  "old": {
+   "check: T again (fill 0, top 0)": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 3.6804,
+     "H unclipped": 3.6804,
+     "level before tone": 0.1325,
+     "H all times P3's": 2.0536
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.9363,
+     "H unclipped": 2.9363,
+     "level before tone": 0.2422,
+     "H all times P3's": 1.6129
+    }
+   },
+   "check: B7536's X again (A plus fill 0.8)": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1953,
+     "H unclipped": 2.1953,
+     "level before tone": 0.4157,
+     "H all times P3's": 1.2249
+    },
+    "CHEEK": {
+     "clipped": 873,
+     "H all": 1.7549,
+     "H unclipped": 1.9007,
+     "level before tone": 0.693,
+     "H all times P3's": 0.964
+    }
+   },
+   "X: top 0, fill 0.8": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.2107,
+     "H unclipped": 2.2107,
+     "level before tone": 0.4129,
+     "H all times P3's": 1.2335
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.3282,
+     "H unclipped": 2.3282,
+     "level before tone": 0.3867,
+     "H all times P3's": 1.2789
+    }
+   },
+   "Y: top 0.5, fill 0.8": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.2064,
+     "H unclipped": 2.2064,
+     "level before tone": 0.4143,
+     "H all times P3's": 1.2311
+    },
+    "CHEEK": {
+     "clipped": 3,
+     "H all": 1.9631,
+     "H unclipped": 1.963,
+     "level before tone": 0.5454,
+     "H all times P3's": 1.0783
+    }
+   }
+  },
+  "refit": {
+   "check: T again (fill 0, top 0)": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 3.6804,
+     "H unclipped": 3.6804,
+     "level before tone": 0.1325,
+     "H all times P3's": 2.0536
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.9363,
+     "H unclipped": 2.9363,
+     "level before tone": 0.2422,
+     "H all times P3's": 1.6129
+    }
+   },
+   "check: B7536's X again (A plus fill 0.8)": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.2065,
+     "H unclipped": 2.2065,
+     "level before tone": 0.4113,
+     "H all times P3's": 1.2312
+    },
+    "CHEEK": {
+     "clipped": 997,
+     "H all": 1.6834,
+     "H unclipped": 1.8369,
+     "level before tone": 0.7549,
+     "H all times P3's": 0.9247
+    }
+   },
+   "X: top 0, fill 0.8": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.222,
+     "H unclipped": 2.222,
+     "level before tone": 0.4085,
+     "H all times P3's": 1.2398
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.145,
+     "H unclipped": 2.145,
+     "level before tone": 0.4576,
+     "H all times P3's": 1.1782
+    }
+   },
+   "Y: top 0.5, fill 0.8": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.2177,
+     "H unclipped": 2.2177,
+     "level before tone": 0.4099,
+     "H all times P3's": 1.2374
+    },
+    "CHEEK": {
+     "clipped": 532,
+     "H all": 1.8663,
+     "H unclipped": 1.8897,
+     "level before tone": 0.6157,
+     "H all times P3's": 1.0252
+    }
+   }
+  }
+ },
+ "seconds": 1.3
+}
