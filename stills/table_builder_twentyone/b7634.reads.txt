@@ -33,3 +33,14 @@ ROUND 3 MADE as named, and my own files of round 1 (the probe's
 ROUND 4, written 4:49:10 AM MT: on cea4e0a2
  src/scenes/table/things.ts l.431 to 447 and l.650 to 672;
  src/scenes/table/cards.ts l.215 to 262 and l.354 to 368.
+
+ROUND 4 MADE as named.
+ROUND 5, written 4:50:25 AM MT: on cea4e0a2
+ src/scenes/table/kinds.ts: the lines that hold the word stack
+            followed by a colon (the kind's shape and size);
+ src/scenes/table/onmove.ts: name and line number alone of
+            pathEnd; cards.ts: the line that begins
+            "export const pathEnd", whole.
+ Then ONE read with python of the two kept prints of seed 2,
+ the script b7634.py.txt pushed with its forecast before it
+ is run.
