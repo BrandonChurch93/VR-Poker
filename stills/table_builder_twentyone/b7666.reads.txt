@@ -73,3 +73,24 @@ ROUND 3 MADE in part (6:43:57 AM MT): handsteps.ts l.280 to 330 and
 ROUND 4, named before it is made
  handsteps.ts on 07307998 l.452 to 490 (moveOf at l.460); then
  print5 l.150 to 300 (round 2 c, not yet made).
+
+ROUND 4 MADE (6:45:37 AM MT).
+ handsteps.ts l.460 to 482, moveOf(t, to): the landing place is
+ the one handed in (l.474, to); it reads no height of its own.
+ With onmove.ts l.40 and l.82 (moveOf(t, landingOf(list, t))) and
+ placeOnMove l.305 to 308 and landingTickOf l.316 (move.to): the
+ drawn height of a thing that goes or has landed is landingOf's.
+ print5 l.150 to 300 read (my own probe).
+ROUND 5, named before it is made (no start; nothing under tests)
+ a. a sixth print of my probe is made beside the fifth, in
+    /home/user/probes (print5 is not changed): it times aheadOf
+    and the draw each tick, and prints each tick of a named span
+    every thing of the list within a named distance of a named
+    place (ZZ_WIDE, ZZ_WIDE_OUT). Four places changed.
+ b. a PARSE of it, not a start:
+    node_modules/.bin/esbuild \
+      /home/user/probes/zz_potcast.print6.test.ts \
+      --log-level=warning > /dev/null ; echo $?
+    Forecast F6: exit 0, no line on its error side.
+ c. diff of print5 and print6, whole, pushed as
+    b7666.probe.diff.txt; sha256sum of both.
