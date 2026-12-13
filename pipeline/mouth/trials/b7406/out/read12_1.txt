@@ -1,0 +1,74 @@
+==== ROUGH: 3539896 B, sha256 cf2fda54cd2315dc; extensionsUsed ['KHR_materials_clearcoat']; materials in the file 3, pictures 4, textures 4; the head's draw: attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TANGENT', 'TEXCOORD_0', 'TEXCOORD_1', '_PART'], material 0
+   THE MATERIAL AS THE FILE HOLDS IT: {"name": "clay_head", "normalTexture": {"index": 1}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 0, "metallicRoughnessTexture": {"index": 2, "texCoord": 1}, "roughnessFactor": 1}}
+   picture for base colour: TEXCOORD_0; {"bytes": 113215, "kind": "image/jpeg", "mode": "RGB", "name": "his_colour", "picture": 0, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "2644e996f905dfaf", "size": [1024, 1024], "texture": 0, "uri": null, "via": "source"}; the slot's own words {}
+   picture for metal and roughness: TEXCOORD_1; {"bytes": 75, "kind": "image/png", "mode": "RGB", "name": "his_roughness_one_number", "picture": 2, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "e363608a3ba80895", "size": [4, 4], "texture": 2, "uri": null, "via": "source"}; the slot's own words {"texCoord": 1}
+   picture for normal: TEXCOORD_0; {"bytes": 1159669, "kind": "image/png", "mode": "RGB", "name": "his_normal", "picture": 1, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "97608c2f06235a11", "size": [1024, 1024], "texture": 1, "uri": null, "via": "source"}; the slot's own words {}
+   picture for occlusion: none named
+   picture for own glow: none named
+       row 3969: part 4; place on the picture u 0.99219, v 0.99219; px (1016, 1016) of 1024 by 1024; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [254.8, 254.8, 254.8, 255.0]
+       row 3964: part 4; place on the picture u 0.99219, v 0.99219; px (1016, 1016) of 1024 by 1024; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [254.8, 254.8, 254.8, 255.0]
+       row 3990: part 4; place on the picture u 0.99219, v 0.99219; px (1016, 1016) of 1024 by 1024; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [254.8, 254.8, 254.8, 255.0]
+   the mean of the three rows (5 by 5): [254.8, 254.8, 254.8]
+==== FILM: 9989532 B, sha256 29570caa9cfa7558; extensionsUsed ['KHR_materials_clearcoat']; materials in the file 3, pictures 4, textures 4; the head's draw: attributes ['COLOR_0', 'NORMAL', 'POSITION', 'TEXCOORD_0', '_PART'], material 0
+   THE MATERIAL AS THE FILE HOLDS IT: {"name": "clay_head", "normalTexture": {"index": 1}, "pbrMetallicRoughness": {"baseColorTexture": {"index": 0}, "metallicFactor": 1.0, "metallicRoughnessTexture": {"index": 2}, "roughnessFactor": 1.0}}
+   picture for base colour: TEXCOORD_0; {"bytes": 365762, "kind": "image/jpeg", "mode": "RGB", "name": "his_colour", "picture": 0, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "ea24421dfd6d7ccf", "size": [2048, 2048], "texture": 0, "uri": null, "via": "source"}; the slot's own words {}
+   picture for metal and roughness: TEXCOORD_0; {"bytes": 163173, "kind": "image/png", "mode": "RGB", "name": "his_roughness", "picture": 2, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "19906b8699d064c5", "size": [512, 512], "texture": 2, "uri": null, "via": "source"}; the slot's own words {}
+   picture for normal: TEXCOORD_0; {"bytes": 1175677, "kind": "image/jpeg", "mode": "RGB", "name": "his_normal", "picture": 1, "sampler": {"magFilter": 9729, "minFilter": 9987, "wrapS": 33071, "wrapT": 33071}, "sha256": "a89ca7ba99ff4b2a", "size": [2048, 2048], "texture": 1, "uri": null, "via": "source"}; the slot's own words {}
+   picture for occlusion: none named
+   picture for own glow: none named
+       row 16132: part 4; place on the picture u 0.99414, v 0.99414; px (2036, 2036) of 2048 by 2048; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [255.0, 255.0, 255.0, 255.0]
+       row 16054: part 4; place on the picture u 0.99414, v 0.99414; px (2036, 2036) of 2048 by 2048; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [255.0, 255.0, 255.0, 255.0]
+       row 16061: part 4; place on the picture u 0.99414, v 0.99414; px (2036, 2036) of 2048 by 2048; the nearest px [255, 255, 255, 255]; the mean of the 5 by 5 about it [255.0, 255.0, 255.0, 255.0]
+   the mean of the three rows (5 by 5): [255.0, 255.0, 255.0]
+==== THE COMMITS
+   the pair 0743e0b4: found in /dev/shm/c79 as 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+   the joined top 07307998: NOT FOUND in ['/dev/shm/c79', '/home/user/workspace/VR-Poker'] (no fetch made)
+==== THE PAIR'S LINES (by git, never the work tree)
+   src/scenes/vince/built/headdrawn.ts at the pair 0743e0b4e: 37 lines in the file; 0 hold the words; of them 0 hold tier, rough or film and do not begin as a comment
+   src/scenes/vince/built/index.ts at the pair 0743e0b4e: 101 lines in the file; 3 hold the words; of them 2 hold tier, rough or film and do not begin as a comment
+       23: /** Override file path without ".film.glb" / ".rough.glb" (for dev server, bench, and tests). */
+       28: load?: (o: { files: BuiltFiles; tier: Stage["tier"]; config: Ctx["config"]; facesUrl?: string; stepped?: boolean }) => Promise<BuiltVince>;
+       72: man = await load({ files, tier: stage.tier, config: ctx.config, facesUrl: `${site}faces`, stepped });
+   src/faces/head.ts at the pair 0743e0b4e: 248 lines in the file; 15 hold the words; of them 11 hold tier, rough or film and do not begin as a comment
+       6: import type { Tier } from "../core/config";
+       8: import { roughHeadCastsNone } from "./headcast";
+       16: export const eyeOwnDegreesOf = (man: ManName, set: "film" | "rough"): HeadNumbers["eyeOwnDegrees"] => {
+       25: /** Which file was loaded: the film head or the rough head. */
+       26: set: "film" | "rough";
+       63: /** The rough tier loads the rough head; preview and film load the film head. */
+       64: export const headSetOf = (tier: Tier): "film" | "rough" => (tier === "rough" ? "rough" : "film");
+       65: export const headFile = (url: string, tier: Tier): string => `${url}.${headSetOf(tier)}.glb`;
+       68: export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D): Head => {
+       77: // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+       188: /** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
+       189: export const loadHead = async (options: { man: ManName; tier: Tier; url: string }): Promise<Head> => {
+       190: const gltf = await loadGlb(headFile(options.url, options.tier));
+       191: roughHeadCastsNone(gltf.scene, options.tier);
+       192: return headOf(options.man, headSetOf(options.tier), gltf.scene);
+   src/faces/headcast.ts at the pair 0743e0b4e: 77 lines in the file; 9 hold the words; of them 2 hold tier, rough or film and do not begin as a comment
+       1: // On the rough tier a man's head and his two eyeballs draw nothing into the lamp's shadow picture (the lead's
+       6: // MEASURED on the rough tier of 81685149 (the join's scratch after batch (a): Brandon's heads with the faces'
+       43: // The film tier is not touched: there each man's own top light casts too (src/world/lights.ts) and the heads'
+       44: // shadows are seen (MEASURED on film on the join 62613079, hand.before-draw 33 at 1280 by 720: 53,922 pixels
+       55: /** True: the rough heads cast as their files say (for a measure). */
+       58: /** The shapes of a head's file that leave the lamp's pass on rough: the head and the eyeballs (a file may cut an eyeball in parts: `eyeball_L_1`). */
+       62: * Marks the head and the eyeballs of a head's loaded scene as casting nothing, for the rough tier; any other tier
+       65: export const roughHeadCastsNone = (headScene: THREE.Object3D, tier: string, cast: boolean = HEADS_CAST): string[] => {
+       67: if (tier !== "rough" || cast) return marked;
+   src/faces/glb.ts at the pair 0743e0b4e: 175 lines in the file; 0 hold the words; of them 0 hold tier, rough or film and do not begin as a comment
+   src/world/lights.ts at the pair 0743e0b4e: 1817 lines in the file, lines 1340 to 1365 alone; 6 hold the words; of them 4 hold tier, rough or film and do not begin as a comment
+       1349: // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+       1354: // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+       1355: const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+       1358: frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+       1359: ? skinSpec.feltStrengthFilm
+       1364: `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ? "|sb1" : ""}${manKey === "vince" ? "|vb1" : ""}${manKey ===
+==== THE SAME SIX FILES ON THE JOINED TOP
+   NOT READ: the joined top is in neither clone, and no fetch is made
+==== THE ROWS OF THE FORECAST
+(M1) FELL | forecast: rough's head material names a picture on TEXCOORD_1 or a normal picture; film's names neither | came: rough's slots and their TEXCOORD {'base colour': 0, 'metal and roughness': 1, 'normal': 0}; film's {'base colour': 0, 'metal and roughness': 0, 'normal': 0}
+(M2) HELD | forecast: the colour factor is 1, 1, 1 on both | came: rough [1, 1, 1, 1] (not named, so 1); film [1, 1, 1, 1] (not named, so 1)
+(M3) HELD | forecast: the base colour picture at the six rows, rough over film, 0.9 to 1.1 in each of R, G, B | came: rough [254.8, 254.8, 254.8]; film [255.0, 255.0, 255.0]; rough over film [0.999, 0.999, 0.999]
+(M4) TO BE READ BY HAND from the lines above, by the rule of the words | forecast: 1 to 12 lines of the five files treat the head by tier | a count that is not the judgement: 15 lines of the five files hold tier, rough or film and do not begin as a comment
+(M5) FELL or NOT READ | forecast: 07307998 is found and all six files are the same blobs | came: see the part above
+seconds 0.7
