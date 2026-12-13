@@ -1,0 +1,47 @@
+{
+ "SR": {
+  "to": "$1 0.050",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   890
+  ],
+  "served lines changed": [
+   774
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 0.050 };"
+  ],
+  "line count kept": true
+ },
+ "SL": {
+  "to": "$1 0.050",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   890
+  ],
+  "served lines changed": [
+   774
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 0.050 };"
+  ],
+  "line count kept": true
+ },
+ "SRL": {
+  "to": "$1 0.050",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   890
+  ],
+  "served lines changed": [
+   774
+  ],
+  "as changed": [
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 0.050 };"
+  ],
+  "line count kept": true
+ }
+}

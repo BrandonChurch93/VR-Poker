@@ -1,0 +1,261 @@
+{
+ "what": "B7709 5 (i): PATCH and CHEEK riding ONE similarity of his head's marks, still to still; kept px; the copy not opened",
+ "grow px": 25,
+ "sets at rest, px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "chains": {
+  "restX1toW": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 186,
+     "moving as one": 186,
+     "their miss, median px": 0.01,
+     "turn deg": 0.0,
+     "scale": 1.0001,
+     "shift px (x, y) of the head box's middle": [
+      -0.0,
+      -0.0
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 0,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.2802,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "level": 0.3956,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "patch over cheek": 0.708
+  },
+  "restX1toA": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 136,
+     "moving as one": 130,
+     "their miss, median px": 0.08,
+     "turn deg": -0.02,
+     "scale": 1.0,
+     "shift px (x, y) of the head box's middle": [
+      0.0,
+      0.1
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 904,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.1353,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "level": 0.5597,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "patch over cheek": 0.242
+  },
+  "restAtoX1": {
+   "stills": [
+    "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 207,
+     "matched": 138,
+     "moving as one": 134,
+     "their miss, median px": 0.06,
+     "turn deg": 0.01,
+     "scale": 1.0003,
+     "shift px (x, y) of the head box's middle": [
+      -0.0,
+      -0.0
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 0,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.2817,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "level": 0.3982,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "patch over cheek": 0.707
+  },
+  "filmLaughX1": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/XL.XL.film.night.later.s3.t3671.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 76,
+     "moving as one": 50,
+     "their miss, median px": 1.27,
+     "turn deg": 5.34,
+     "scale": 0.9784,
+     "shift px (x, y) of the head box's middle": [
+      21.9,
+      -4.1
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 0,
+   "PATCH": {
+    "px": 1923,
+    "clipped": 0,
+    "level": 0.3107,
+    "px not given back (in one set and not the other, against the rest's)": 2510
+   },
+   "CHEEK": {
+    "px": 1457,
+    "clipped": 0,
+    "level": 0.3205,
+    "px not given back (in one set and not the other, against the rest's)": 2008
+   },
+   "patch over cheek": 0.969
+  },
+  "roughRestX1": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 47,
+     "moving as one": 39,
+     "their miss, median px": 0.66,
+     "turn deg": 0.02,
+     "scale": 0.9993,
+     "shift px (x, y) of the head box's middle": [
+      0.3,
+      0.1
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 35,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.3024,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "level": 0.3994,
+    "px not given back (in one set and not the other, against the rest's)": 0
+   },
+   "patch over cheek": 0.757
+  },
+  "roughLaughX1": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 47,
+     "moving as one": 39,
+     "their miss, median px": 0.66,
+     "turn deg": 0.02,
+     "scale": 0.9993,
+     "shift px (x, y) of the head box's middle": [
+      0.3,
+      0.1
+     ]
+    },
+    {
+     "marks at rest": 140,
+     "matched": 54,
+     "moving as one": 20,
+     "their miss, median px": 0.87,
+     "turn deg": 4.84,
+     "scale": 0.9871,
+     "shift px (x, y) of the head box's middle": [
+      22.5,
+      -3.1
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 0,
+   "PATCH": {
+    "px": 1963,
+    "clipped": 0,
+    "level": 0.3084,
+    "px not given back (in one set and not the other, against the rest's)": 2604
+   },
+   "CHEEK": {
+    "px": 1489,
+    "clipped": 0,
+    "level": 0.3168,
+    "px not given back (in one set and not the other, against the rest's)": 1942
+   },
+   "patch over cheek": 0.973
+  },
+  "roughLaughX1direct": {
+   "stills": [
+    "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+    "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png"
+   ],
+   "hops": [
+    {
+     "marks at rest": 191,
+     "matched": 20,
+     "moving as one": 10,
+     "their miss, median px": 1.21,
+     "turn deg": 5.25,
+     "scale": 0.9643,
+     "shift px (x, y) of the head box's middle": [
+      22.3,
+      -4.0
+     ]
+    }
+   ],
+   "skin clipped under the head's mask": 0,
+   "PATCH": {
+    "px": 1869,
+    "clipped": 0,
+    "level": 0.3111,
+    "px not given back (in one set and not the other, against the rest's)": 2502
+   },
+   "CHEEK": {
+    "px": 1417,
+    "clipped": 0,
+    "level": 0.315,
+    "px not given back (in one set and not the other, against the rest's)": 1964
+   },
+   "patch over cheek": 0.988
+  }
+ }
+}
