@@ -4692,3 +4692,7 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7307 2, 3: the four folders of /dev/shm by paper; my order of removal, 6:24 PM MT Dec 12 (B7307; item 285)
 
 Item 285: rr3 835 MB and x 747 MB (stills and records of queue jobs), f 549 MB (fitted trial pairs), t 330 MB (trial head files). What stays in each is NOT pushed (the files on origin were removed at B7203 (1), item 267); made again: UNKNOWN; last item that read each: UNKNOWN; no open item reads them. f and t hold bytes my papers cite by sha256. Order: rr3, then x; f and t last and only if needed. About 1 MB of memory for 1 MB removed (measured at B7203 (1)).
+
+## End of turn, 6:25 PM MT Dec 12 (B7307 answered by paper; nothing removed; waiting for the ruling on the start)
+
+pgrep count 0; root free 2201 MB; memory available 4347 MB; /dev/shm used 2840 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. B7307 1: remove nothing yet; no start, no make, no draw. My order if granted: rr3 (835 MB), then x (747 MB); f and t last (item 285). The three-run tool (44ddc4aa), the scratch head fbb5e51c under /dev/shm/s1/b7291 and items 281, 283 (counts, forecast) stand ready for a start a ruling names.

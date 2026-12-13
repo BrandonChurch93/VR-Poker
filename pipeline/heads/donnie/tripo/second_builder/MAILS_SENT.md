@@ -1587,3 +1587,5 @@ t, 330 MB: trial head files; CITED likewise (t/u1 c19df4c3, t/b3 0517acc0).
 Guard: none.
 Item 285 pushed. Root 2,202 MB. Nothing removed. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 6:25 PM MT Dec 12, high priority, delivered; the four folders by paper and my order of removal (item 285); nothing removed.
