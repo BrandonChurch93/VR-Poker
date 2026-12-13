@@ -4938,3 +4938,52 @@ ALSO FORECAST: K1 each process exit 0, 1 passed, inside its bound. K2 with the f
 five (a reckoning by the floor's form). K3 on the 25 cards x and z are the same on the two trees on every row, and the
 tick each card comes to rest is the same. K4 the deepest row as it stood on A, B, D: 35 to 40 mm under.
 A read on scratch calls no bar MET. Nothing is named, offered or laid.
+
+### 45.77 (B7367 (5), (6)): READING of the four processes over five folds; the floor's own test written, NOT run; the joined top by git
+THE FOUR PROCESSES (MEASURED; forecast 45.76 e49c96e0 pushed before the first, which began 7:36:17 PM):
+| tree | seed, to tick | exit, tests | seconds (forecast; bound) | / free MB | memory MB |
+| 0743e0b4 | 14, 11,788 | 0, 1 passed | 34.959 (37; 46) | 1,938 | 7,385 |
+| 0743e0b4 | 19, 18,277 | 0, 1 passed | 53.987 (57; 71) | 1,938 | 7,377 |
+| f4ea5788 | 14, 11,788 | 0, 1 passed | 33.896 (37; 46) | 1,938 | 7,368 |
+| f4ea5788 | 19, 18,277 | 0, 1 passed | 52.901 (57; 71) | 1,938 | 7,375 |
+Together 175.743 s (forecast about 188; top 207); ended 7:39:21 PM. K1 HELD. Prints: kit/notes/b7367/facts/p.s14.*.gz,
+p.s19.*.gz; side by side: folds5.out.txt (tool kit/notes/b7367/tools/folds5.sh.txt, cmp.py of 45.71 on each fold's window).
+ROWS UNDER 740.0 mm, FOLD BY FOLD (a row is one card on one tick; five cards a fold):
+| fold | seed, first tick | clip | as it stood (0743e0b4) | forecast | | with the floor (f4ea5788) | deepest as it stood |
+| A | 14, 5,998 | variant 1 | 145 (28, 28, 31, 29, 29) | 120 to 150 | HELD | 0 | 39.3 mm (700.7 at tick 6,040) |
+| B | 14, 11,688 | variant 2 | 132 (27, 26, 28, 25, 26) | 120 to 150 | HELD | 0 | 39.3 mm (700.7 at tick 11,728) |
+| C | 19, 8,243 | variant 0 | 0 | 0 to 0 | HELD | 0 | none under (least 740.1) |
+| D | 19, 13,786 | variant 1 | 127 (24, 25, 25, 27, 26) | 120 to 150 | HELD | 0 | 39.3 mm (700.7 at tick 13,828) |
+| E | 19, 18,177 | variant 0 | 0 | 0 to 0 | HELD | 0 | none under (least 740.1) |
+THE FORECAST UNDER TEST (120 to 150 rows a fold on variants 1 and 2; 0 on variant 0) HELD on each of the five.
+K2 HELD: 0 rows under with the floor on each. K4 HELD: 39.3 mm on A, B, D.
+K3 HELD: on the 25 cards, over 545 rows a fold on each tree, the greatest difference in x or z between the two trees is
+0.00 mm; the rows whose part of the way differs: 0; the tick each card comes to rest is the same on both, 25 of 25.
+SECOND ROAD (awk on the whole prints, asking no part and no kind of a row): under 740.0 as it stood 145, 132, 0, 127, 0;
+with the floor 0 on each; the lowest 700.7 mm on A, B, D: the same as cmp.py's.
+READ NOW: 9 of Sal's 136 folds (variant 0: 3, counting seed 10's stamped "idle"; variant 1: 3; variant 2: 2; and
+seed 10's). Of the folds read that play variant 1 or 2, each one (5 of 5, seeds 8, 1, 14, 14, 19) goes under as it
+stood; of the stamped folds of variant 0 read (3: seeds 3, 19, 19), none. NOT READ: 127.
+(6a) THE FLOOR'S OWN TEST, WRITTEN, NOT RUN, NOT TYPE-CHECKED: scratch commit 7bbb89c1a1cb57a2f404cba6b8dbc83b6a16745e
+ on f4ea5788, branch agent/blender-table-trial-foldfloor0743-test, path tests/table.foldfloor.test.ts (110 lines, blob
+ 0d02d478; nothing else differs from f4ea5788). The unit project takes it by its name (tests/**/*.test.ts); it is no
+ browser test and no night's, so vite.config.ts is not touched. It builds no scene and no night: the reader alone,
+ with a made-up hold that goes 40 mm down on its way and is still under at its let go. FIVE ROWS, what each holds true:
+  1. a fold: on every tick from two before its first to five after it lands the card is at or over the lower of its
+     two ends, and at or over 740.0 mm; its x, z and the part of its way are those with no floor; its height is its
+     own, or the lower end where its own is under; and the made-up hold does take it under on more than 10 ticks.
+  2. the same when his action is cut while the hold is under (the card goes alone from under).
+  3. nothing but a fold is moved: for each of the 13 other kinds the thing rides at the hold, under the top too.
+  4. a fold whose hold stays over both ends is where the hold is, tick for tick.
+  5. the tick the card lands is the same as with no floor, and there it is where the move says.
+ "With no floor" is read off the same reader with the kind set to "discard": BY FILE handsteps.ts asks the kind in
+ the floor alone (line 291; line 233 is a count's name).
+ SECONDS, FORECAST (never run): 3 s; low 2 s, high 10 s, as one process of its own. WHAT IT DOES NOT HOLD: any man's
+ clip, the drawn page, a night. UNKNOWN until run: whether it passes, and whether it type-checks.
+(6b) THE JOINED TOP, BY GIT ALONE (one fetch of the one hash, no checkout): 07307998cb2eca1b0b812caa47e09c7a6c1c002a
+ (on agent/whole-game-upper by the remote's list). 0743e0b4 is its ancestor; 2 commits past it (a5da067f, and the
+ merge 07307998); ONE file differs between them: src/main.ts. The one file f4ea5788 changes, src/scenes/table/handsteps.ts,
+ is the same blob on 0743e0b4 and on the top (11d39dd0); the tests tree is the same (165857a1); src/scenes/table is the
+ same tree (889276a3). `git merge-tree --write-tree f4ea5788 07307998`: exit 0, NO CONFLICT, tree 98c830b9, in which
+ handsteps.ts is f4ea5788's blob (1c32b0b5). So by git the floor would move there with no conflict. NOT MADE, not run there.
+A read on scratch calls no bar MET. Nothing is named, offered or laid.
