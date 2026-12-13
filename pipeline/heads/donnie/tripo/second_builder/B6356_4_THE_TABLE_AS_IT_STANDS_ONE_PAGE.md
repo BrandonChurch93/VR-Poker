@@ -9738,6 +9738,28 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   patch (reckoned H 1.8816 and 2.8324). Measuring texts, not
   mends; both burn the cheek. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+318. Added 3:49 AM MT Dec 13: B7610 6, on paper: his one line as a served text;
+  my forecast; the start asked (NOT granted).
+  B7610 6, on paper, zero starts (B7610_6_ONE_SHORT_PAPER.md at
+  c707ae237); ONE read of the light's builder's section 6 (iii)
+  (his paper at dee6f4d74, lines 46 to 52). His line for
+  lights.ts 1511 (hw = 0.20 * uHeadWrapScale, divisor ( 1.0 + hw
+  ) * 1.05; 890 left at 0.05) CAN be served as my texts were, by
+  file: one expression over both places, found once; line 1511
+  after it equals his line 51 byte for byte. Not proven: the
+  served string for 1511.
+  Reckoned (b7610.driver.py, one direct light per px, from
+  stills A, W, T, F; its check ran 25 under on W's 719): the
+  cheek's clipped px by reach 0.10: 570; 0.15: 694; 0.20: 803
+  (760 by the other rule); 0.25: 886; 0.30: 949. So by my
+  reckoning 0.20 clips OVER the wrap at 0.5's 719. Forecast for
+  the one still, NOT granted: PATCH level 0.170 to 0.230, H 2.85
+  to 3.25, 1.59 to 1.81 times P3's, 0 clipped; CHEEK 0.62 to
+  0.69, 1.75 to 1.87, 0.96 to 1.03, clipped 720 to 900. One
+  launch (b7610_start.sh, parsed only): 108 to 125 s, bound 156;
+  memory before 4,900 MB or more; least 2,150 to 2,400 MB; stop
+  under 1,600 MB. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

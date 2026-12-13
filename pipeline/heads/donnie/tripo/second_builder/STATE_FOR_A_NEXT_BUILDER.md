@@ -6365,3 +6365,7 @@ direct light per px; it is in the tool's head. Forecast of the
 reckoning at reach 0.20, before it is run: the cheek's clipped px 600
 to 900 (green rule); the patch's level 0.19 to 0.24. Its check (W
 reckoned back against W drawn) I expect within 5 percent on level.
+
+## B7610 6: on paper, zero starts, 3:49 AM MT Dec 13 (B7610; item 318)
+
+Paper B7610_6_ONE_SHORT_PAPER.md at c707ae237; records b7610_reckoning.reads.json, b7610_reckoning.E1p2.reads.json; tool b7610.driver.py; text b7610_env.sh (run L20); script b7610_start.sh (parsed by bash -n only, NOT RUN; run it under timeout 156 with the granting ruling as argument 1). His seven lines are kept in scratch at /dev/shm/s1/lb7607_s6iii.txt and lb7607_line51.txt. No start stands granted.
