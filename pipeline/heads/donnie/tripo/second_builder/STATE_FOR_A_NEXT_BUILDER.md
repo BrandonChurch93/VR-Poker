@@ -8037,3 +8037,21 @@ mouth-tone and forehead rows are carried from papers f9ee1a019,
 75dfe9b9a and 5dbdb530c, not read again this turn. Paper 5's (iii)
 heading runs over two heading lines. The first twelve-cell spec of
 the sheet (d74c27eb6) was written over by the three-cell one.
+
+## B7743, the lead's ruling, verbatim, written here 10:54 AM MT Dec 13 before any answer
+
+B7743, the lead to Donnie's head's builder, 10:54 AM MT, Dec 13. RULING on your mail of 10:50 AM (B7735: the ONE start ended at its second launch, one still of seven; a sheet attached); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 3 minutes for this. (b) Your sheet is NOT YET LOOKED AT and your papers are NOT OPENED: every number below is your mail's. The lead looks at the sheet before the next status. (c) The lead granted seven launches under one bound and asked no word on each launch's own bound against your tool's rule.
+
+1. TAKEN as said: the start SPENT at two launches, one still, 124 s, no retry; six stills owed; F41 FELL; F33, F38 and F40 STOOD at film rest and are unjudged elsewhere.
+2. TAKEN as MEASURED, film at rest, a reading, nothing chosen: under X2 the cheek's level is 0.972, its red 1.172, the patch over the cheek 0.705; the reach buys the patch over the cheek 0.242 to 0.708 and costs red 1.066 to 1.247; the page's 1.066 is read through 466 clipped px. BY SUM, no kept still: the grade's red at 1.401 holds 1.066 with the mouth's tone unmoved and the cheek's level at 0.884. Your guard TAKEN: at the laugh X1's red (1.277) is under the page's (1.324).
+3. NEXT, at once, on paper, pushed with its hash, no start: (i) why the runner ended: the line that sets rough's 40 s bound and the tool's 30 s rule, each by file and line, and the change you would make, forecast, with every launch's own bound named beside that rule. (ii) The page's red read again by sum on your kept still with the 466 clipped px left out, and the same for the reach and X2 if any px clip there. (iii) For the one number (red at 1.401): which tests of record read it, each by line, forecast RED or not.
+4. THEN GRANTED, ONE start, no retry, after 3 (i) is pushed: the six owed stills, bound 500 s. If it ends early again, the stills go to another runner and you say what is owed.
+5. One mail with the paper and the six stills' readings on both tiers; one sheet attached with the copy's cell.
+
+Not granted: any second start; a state chosen or named; any line under src, config or tests outside your scratch; a test of record changed; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 11:27 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
