@@ -1,0 +1,106 @@
+{
+ "what": "B7586 5 (iv): reckoning of the bounce times k, as shipped and grey",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "runs": {
+  "bounce as it ships, times 1": {
+   "PATCH": {
+    "clipped": 0,
+    "H": 3.6954,
+    "times P3's": 2.0619,
+    "level": 0.1353,
+    "H before tone": 2.5721
+   },
+   "CHEEK": {
+    "clipped": 466,
+    "H": 1.9404,
+    "times P3's": 1.0659,
+    "level": 0.5597,
+    "H before tone": 2.5616
+   }
+  },
+  "bounce as it ships, times 2": {
+   "PATCH": {
+    "clipped": 0,
+    "H": 2.8324,
+    "times P3's": 1.5804,
+    "level": 0.2384,
+    "H before tone": 2.5335
+   },
+   "CHEEK": {
+    "clipped": 924,
+    "H": 1.7474,
+    "times P3's": 0.9598,
+    "level": 0.7097,
+    "H before tone": 2.5264
+   }
+  },
+  "bounce as it ships, times 4": {
+   "PATCH": {
+    "clipped": 1,
+    "H": 2.0955,
+    "times P3's": 1.1692,
+    "level": 0.4445,
+    "H before tone": 2.5103
+   },
+   "CHEEK": {
+    "clipped": 1291,
+    "H": 1.5165,
+    "times P3's": 0.833,
+    "level": 1.0098,
+    "H before tone": 2.4878
+   }
+  },
+  "bounce's sky grey, times 1": {
+   "PATCH": {
+    "clipped": 0,
+    "H": 3.0635,
+    "times P3's": 1.7094,
+    "level": 0.1312,
+    "H before tone": 2.1663
+   },
+   "CHEEK": {
+    "clipped": 291,
+    "H": 1.8913,
+    "times P3's": 1.0389,
+    "level": 0.5559,
+    "H before tone": 2.4404
+   }
+  },
+  "bounce's sky grey, times 2": {
+   "PATCH": {
+    "clipped": 0,
+    "H": 2.4167,
+    "times P3's": 1.3485,
+    "level": 0.2301,
+    "H before tone": 2.0783
+   },
+   "CHEEK": {
+    "clipped": 658,
+    "H": 1.7033,
+    "times P3's": 0.9356,
+    "level": 0.7021,
+    "H before tone": 2.3377
+   }
+  },
+  "bounce's sky grey, times 4": {
+   "PATCH": {
+    "clipped": 0,
+    "H": 1.8816,
+    "times P3's": 1.0499,
+    "level": 0.428,
+    "H before tone": 2.0256
+   },
+   "CHEEK": {
+    "clipped": 1077,
+    "H": 1.4936,
+    "times P3's": 0.8204,
+    "level": 0.9944,
+    "H before tone": 2.2264
+   }
+  }
+ },
+ "seconds": 1.5
+}

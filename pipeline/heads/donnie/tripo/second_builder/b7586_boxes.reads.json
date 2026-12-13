@@ -1,0 +1,73 @@
+{
+ "what": "B7586 5 (iii), the cheek split by clipped in A; as B7544 4 (ii): the sets' px in the fit's x, y, z, and the count inside each place gate of lights.ts",
+ "PATCH": {
+  "px": 2011,
+  "x least, middle, most": [
+   0.0183,
+   0.0973,
+   0.1074
+  ],
+  "y least, middle, most": [
+   -0.1197,
+   -0.0649,
+   -0.0059
+  ],
+  "z least, middle, most": [
+   -0.1268,
+   -0.0658,
+   0.0347
+  ],
+  "forehead knee, y over 0.022": 0,
+  "brow band": 0,
+  "lower lid shade": 15,
+  "lip knee": 129,
+  "mouth box, under 1.15": 0
+ },
+ "CHEEK clipped in A": {
+  "px": 466,
+  "x least, middle, most": [
+   0.0139,
+   0.0389,
+   0.0887
+  ],
+  "y least, middle, most": [
+   -0.0657,
+   -0.0206,
+   -0.0092
+  ],
+  "z least, middle, most": [
+   -0.0285,
+   0.0063,
+   0.034
+  ],
+  "forehead knee, y over 0.022": 0,
+  "brow band": 0,
+  "lower lid shade": 115,
+  "lip knee": 6,
+  "mouth box, under 1.15": 0
+ },
+ "CHEEK not clipped in A": {
+  "px": 1061,
+  "x least, middle, most": [
+   0.0112,
+   0.0543,
+   0.1028
+  ],
+  "y least, middle, most": [
+   -0.117,
+   -0.0259,
+   -0.0058
+  ],
+  "z least, middle, most": [
+   -0.0711,
+   0.0046,
+   0.0347
+  ],
+  "forehead knee, y over 0.022": 0,
+  "brow band": 0,
+  "lower lid shade": 111,
+  "lip knee": 267,
+  "mouth box, under 1.15": 0
+ },
+ "seconds": 1.4
+}
