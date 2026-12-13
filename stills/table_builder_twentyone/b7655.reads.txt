@@ -41,3 +41,27 @@ ROUND 2, named before it is made, for B7655 (5), BEFORE the
  start (nothing is read while it runs): by git, name and line
  number alone: git grep -n -o -w -E
  'aloneSteps|stepsOnMove|POT_APART_TICKS' 1679c4e3 -- src
+
+AFTER THE START (written 5:42:19 AM MT, before any read of its print)
+The runner's own lines, as it printed them (b7655.run.txt, pushed here):
+ EXIT 0; END 5:42:00 AM; 364 s by the wall (the tool's own word:
+ Duration 362.58s); 1 file passed, 1 test passed; bound 590 s.
+ MEASURED by the runner: least memory 6619 MB on the available
+ column, least disk 7929 MB free on /, each read each second.
+ before: 7168 MB available column, 7957 MB on /, running of mine 0.
+ after: 7165 MB available column, 7953 MB on /, running 0.
+ pots 23, lines 27588, print sha256
+ cdf2887c762f310f4e16361998c3071dbd971633dbc6b17a3773a10a346faaaf
+ HOME 7a5b884d on twentyone/local-fan-fourth, changes 0, zz 0.
+ Not outcome D. No retry is owed or made.
+G1 (EXIT 0 in 340 to 470 s): STOOD, 364 s. Headset: UNKNOWN.
+G2 to G5: not yet read.
+ROUND 3, named before it is made (in /home/user/prints):
+ python3 /tmp/b7655.py b7655.potcast.07307998.s1987.ticks.txt \
+   b7611.potcast.cea4e0a2.s1987.ticks.txt > b7655.read.raw.txt
+ then b7655.read.raw.txt whole (my script's output);
+ b7655.potcast.07307998.s1987.sum.txt whole;
+ b7655.potcast.07307998.s1987.raw.txt: lines holding ZZPOT AHEAD
+ or CAPPED, and a count of lines by their first word;
+ git status --short and ls tests/zz_* in the home tree (0 owed).
+Now: 7191 MB on the available column, 7953 MB free on /.
