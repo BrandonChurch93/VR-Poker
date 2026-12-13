@@ -6995,6 +6995,38 @@ BY FILE (no start), why the drop is in three files and the size is given in mine
 
 AS IT STANDS: the change is on scratch, type-checked, NOT MEASURED against the drop. No second start made: B7260 (4) grants one.
 
+## 100. B7277, B7280, B7283: the laugh ease read on the faces' owner's moment, the list read; the 11 files (Dec 12, written 6:07 PM MT)
+
+Forecasts pushed first: d583abf2 (B7277), ab3cf446094ad7c3fb75d7960b012486bf6b9c27 (B7280). The trial: a6f3a7a206d30013f0420488254446321fbb1652, agent/sal2-laugh-ease-trial, one file, not offered. Prints: prints/b7260/b7280.read.txt, b7280.pitch.txt, b7280.w.txt, stopped.read.txt, stopped.w.txt.
+
+WHICH CASE OF B7280: (b). The start of B7277 (no list read) began 5:55:18 PM and was stopped by me at 5:56:32 PM on B7280's word, in its fourth file; not counted. The ONE start of B7280 began 5:57:39 PM and ended 6:05:44 PM, 485 s of 1,380, exit DONE all; root before 2,117 MB, low 2,103; memory low 5,284 MB. It had ended when B7283 came (6:05 PM): no further start, by B7283 (8).
+
+MISSES FIRST
+- H3 fell by 0.06: body.mount's whole turn on the cut's step as it stood is 17.06 deg (forecast 13 to 17). Its pitch is -15.11 deg, the faces' owner's number, now MEASURED by me.
+- H5 fell: mended, the window's largest whole turn is 11.99 deg on 92376 (forecast 10.5 to 11.8), and one step AFTER the cut is over 11.0: 11.88 deg on 92424. It is not pitch (pitch step 0.0 there): the chest turns 11.9 deg in that one step and the head rides it. As it stood the same step is 11.88, and two more like it stand at 92392 (11.58) and 92408 (11.5), which the ease lowers to 3.27 and 9.8. FOUND, not mended: the laugh's clip turns the chest about 12 deg in one step every 16 ticks.
+- The faces' owner's third bar (no rise over -2.00 deg from 92380 to 92424) is missed all three ways: pitch reaches +14.51 mended, +12.91 as it stood, +30.00 with nothing laid over. The rise is the look's own; not in my file.
+- G7 of B7277's forecast fell in the stopped start's read: the chest's step on the cut was 4.6 deg as it stood against 1.5 mended (the mended is the smaller; my line asked for within 2.0).
+- Root stands 14 MB lower than before the starts (2,117 against 2,131). node_modules/.vite holds 8 MB (vitest's cache); the rest NOT READ. Nothing deleted.
+
+THE READ (MEASURED: bash /dev/shm/b7260/run3.sh): readTheList() once (772 items; 635 of 657 lines last their files' lengths), then startNight night.later, seed 9, capture, autoplay true, to tick 92,640 in 22.9 s: Sal's laughs begun 3; cut by an action 3; under a row still said 3; with a laugh laid over on that tick 3: tick 18924 (an idle, B2.r01), 19784 (an idle, D1.r03), 92380 (a call, D2.r02). TICK 92380 is the faces' owner's: the laugh begun 92364, the line 92353 to 92457.
+
+On tick 92380, rough (film the same to 0.00 deg), as it stood | mended | nothing laid over:
+- pitch step on the cut: -15.11 | -4.97 | -5.00 deg. Whole turn: 17.06 | 5.95 | 5.98 deg.
+- size laid on the cut: 1.000 | 0.0222 | 0. Mended by step: 0.022 0.090 0.200 0.342 0.500 0.658 0.800 0.910 0.978 1.000 (whole on 92416).
+- chest's step on the cut: 11.97 | 0.19 | 0.2 deg.
+- pitch steps over 11.00 deg in 92356..92532: 3 (92372, 92376, 92380) | 2 (92372, 92376, each -11.00, before the cut) | 2 (the same).
+- largest pitch step after the cut: +9.48 on 92532 all three ways; on 92388 +8.61 | +9.46 | +9.32.
+- whole turns over 11.0 deg: 92372, 92376, 92380, 92392, 92408, 92424 | 92372, 92376, 92424 | 92372, 92376.
+- pitch from the cut to 44 ticks after: -12.11 to +12.91 | -1.97 to +14.51 | -2.00 to +30.00. Mended is over nothing-laid by 0.3 deg at the most.
+
+THE FACES' OWNER'S BARS, as he measures (pitch), read beside; I move none and call nothing MET: 5.00 at the cut's step: mended 4.97. 11.00 on every step of the window: mended 11.00 at the most (twice, before the cut). No rise over -2.00 from 92380 to 92424: missed, all three ways.
+
+THE 11 FILES on a6f3a7a2, each exit 0: scene.sal.laugh-stop-headstep 4 passed; men.laughover 9; men.laughstop-headstep 1; faces.sal-laugh-pitch-ease 2; men.rowact 2; men.actlaugh 2; men.laughsaid 12; men.breathrow 1; scene.sal.joined 14; scene.sal.head-slice 25; men.laughbuild 30. tsc exit 0. No red row, so none was run on 0743e0b4.
+
+FOUND, not mended: the ease reaches the idle that cuts a laugh too (cut is true there: MEASURED, ticks 18924 and 19784 of this walk, and 51744 of night.first seed 1987 with no list read). On 51744 the row ends 2 steps later: as it stood the size is 1.000 then 0.500, mended 0.022 then 0.045, so the laugh's end is hardly laid there any more; the head's step on the cut 4.43 deg as it stood, 1.73 mended, 1.72 nothing laid.
+
+B7283: of the 14 red rows my walk reached ONE (later 9, 92380). The 13 others: NOT READ, by name in the mail. One start over the 14 rows: RECKONED 300 s (10 nights, about 700,000 ticks at my measured 22.9 s per 92,640, each row drawn three ways), bound 600 s.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7310,3 +7342,5 @@ ADDED Dec 12 (section 97, B7237 (a)): one page start on the mended rough body of
 ADDED Dec 12 (section 98, B7250 (1)): from stills held, no start: the 18 are 18 small tan pieces between the wings from the knot up the collar's inner edge; under the mended travel they draw first above the knot in 32 and 30 px, of which 17 and 27 differ from the standing still (mean 35.4 and 48.0 of 255); the standing file draws other tan triangles there, not the 18. So px seen from the seat that the standing file does not draw with the 18: B7250 (3), no start on (b), the lead rules. (5) by file: the laugh overlay's block in man.ts is Sal's scene's; laughover.ts and laughs.ts stand in src/scenes/men, the men's.
 
 ADDED Dec 12 (section 99, B7260): the laugh laid over a cut laugh is eased in man.ts alone on scratch (a6f3a7a2, agent/sal2-laugh-ease-trial, not offered); tsc exit 0; the one start found no cut laugh of Sal's in night.later seed 9 as I start it (0 in 92,640 ticks, autoplay off and on), so the mend is NOT MEASURED against the drop and the 11 files of record were NOT RUN.
+
+ADDED Dec 12 (section 100, B7277/B7280/B7283): on the faces' owner's tick 92380 (night.later seed 9, the list read) the pitch step at the cut is -15.11 deg as it stood and -4.97 deg with the trial a6f3a7a2 (scratch, not offered); the 11 files of record each exit 0 on the trial. Found, not mended: the laugh's clip turns the chest about 12 deg in one step every 16 ticks and the head rides it; the ease also reaches the idle that cuts a laugh. 13 of the faces' owner's 14 red rows NOT READ.

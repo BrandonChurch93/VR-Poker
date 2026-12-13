@@ -1,0 +1,13 @@
+tsc exit 0, 5 s of 300, root before 2117 low 2117, lines 0
+scratch read exit 0, 51 s of 600, root before 2117 low 2103
+scene.sal.laugh-stop-headstep trial exit 0, 13 s of 240, root before 2117 low 2103: Tests  4 passed (4)
+men.laughover trial exit 0, 11 s of 240, root before 2117 low 2103: Tests  9 passed (9)
+men.laughstop-headstep trial exit 0, 6 s of 240, root before 2117 low 2103: Tests  1 passed (1)
+faces.sal-laugh-pitch-ease trial exit 0, 22 s of 240, root before 2117 low 2103: Tests  2 passed (2)
+men.rowact trial exit 0, 5 s of 240, root before 2117 low 2103: Tests  2 passed (2)
+men.actlaugh trial exit 0, 76 s of 240, root before 2117 low 2103: Tests  2 passed (2)
+men.laughsaid trial exit 0, 69 s of 240, root before 2117 low 2103: Tests  12 passed (12)
+men.breathrow trial exit 0, 7 s of 240, root before 2117 low 2103: Tests  1 passed (1)
+scene.sal.joined trial exit 0, 22 s of 240, root before 2117 low 2103: Tests  14 passed (14)
+scene.sal.head-slice trial exit 0, 59 s of 240, root before 2117 low 2103: Tests  25 passed (25)
+men.laughbuild trial exit 0, 138 s of 240, root before 2117 low 2103: Tests  30 passed (30)
