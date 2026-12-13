@@ -1,0 +1,7 @@
+put_b7505.sh; clock 11:47:13 PM
+before: the kept copy /dev/shm/mi/b7493/lights.ts.b7419_kept: sha256 042b23e8d7dc50d7, 99663 bytes, 1816 lines; the placed file /tmp/b7419/src/world/lights.ts: sha256 56106775182739bf, 99671 bytes, 1816 lines
+cp -p: exit 0
+after: the kept copy: sha256 042b23e8d7dc50d7; the placed file: sha256 042b23e8d7dc50d7, 99663 bytes, 1816 lines; the two agree: YES; the kept copy unchanged: YES
+the pair's lights.ts by number: blob 100e9233f64047534d45888269ca2980d3b27735
+the placed file against the pair's: lines that differ 1; at: 1068c1068 
+seconds .1323
