@@ -8139,3 +8139,60 @@ neck under the chin is the node head's, donnie_clay_face; y from
 -0.10 to -0.14 does not part it from the chin's front, which the
 mouth-tone test reads; the multiplier as carried would darken that
 chin by 51 to 65 of 255 by sum, unseen by lines 29 and 31.
+
+## End of turn, 11:22 AM MT Dec 13 (B7748 answered; no start was granted)
+
+By pgrep 0 run. Root free 2047 MB; memory available 4965 MB; /dev/shm
+used 2205 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers: B7748_1i_ONE_TABLE_OF_WHAT_IS_HELD_NOTHING_CHOSEN.md at
+10de69817; B7748_1ii_THE_RED_AT_1401_LINES_29_AND_31_AND_EACH_ROWS_
+MARGIN.md at 122f7591a; B7748_1iii_THE_NECK_UNDER_THE_CHIN_BY_FILE_
+AND_THE_MULTIPLIER_BY_SUM.md at f59eb7f10. Tools b7748.neck.py at
+8572e7c0a and b7748.table.py at 8e1b502f9, each before it ran;
+their outputs b7748_neck.reads.json, b7748_table.reads.json. Item
+342 at 7747a2a2a. Mail's words at e007c7715 (148 by wc -w), sent high
+priority, delivered, no attachment.
+NO start stands granted. NO read of the copy stands granted; the
+copy was NOT opened. No test was run; no still was made or opened
+but my four kept stills of film at rest (read for the sum of M).
+THE FINDINGS TO CARRY: (a) the skin under Donnie's chin is drawn by
+the node head, material donnie_clay_face. (b) Local y from -0.10 to
+-0.14 does not part neck from chin: the mouth-tone test's own chin
+points (paint_tone.py l.44 to 45) lie wholly inside it. (c) The
+multiplier as carried (0.55, 0.41, 0.30) would by sum drop that
+chin's picture lum by 51 to 65 of 255; lines 29 and 31 hand
+paint_tone.py only the grade and the mouthBox and would not see it.
+(d) The mouth-tone test cannot tell the reach from the page, nor a
+red of 1.92 from one of 1.401. (e) tests/world.skin.grade.test.ts
+l.123 sets typed numbers against typed numbers; it draws nothing.
+Nothing chosen or named; nothing typed; no file changed under src,
+config, tests or the heads of record. X1's grade is CLOSED (B7729
+4). X2 is NOT chosen. Strength 0.14, reach 0.05 and the grade 1.92,
+2.48, 2.28 stand in the files.
+OWED, by no grant: F35 and F36 (the two tests under the reach alone)
+are NOT JUDGED; the forehead test under a red of 1.401 is UNKNOWN;
+tests/world.donnie.laugh-lip-r255.browser.test.ts and tests/
+world.head.forehead-collateral.browser.test.ts were not opened line
+by line; whether donnie_painted also draws skin under the chin was
+not read; the laugh's own jawOpen was not read; M on my cheek at
+rough and at the laughs is NOT RECKONED (no fit held there).
+Misses in the papers and not in the mail: the cheek's level under M
+falls 0.010 to 0.012 and its red rises 0.005 to 0.010 (film at
+rest); every row with M stands over the 1.08 of the test's title;
+under -0.14 half the skin points move with jawOpen; the teeth's
+point counts (l.46) are not in my sum; the mail's "+0.010" for the
+page and the reach is rough's upper row, film's thinnest is +0.039.
+Misses in no paper until this line: paper (ii)'s "down to about
+1.40" is from my earlier sums (1.397 rough, 1.403 film), not from
+this turn's tool, which read only 1.401. Paper (iii)'s sum lays M
+on the chin's paint times the grade at each point's own w, and on
+my cheek's px before tone: where in the shader the light's builder
+would lay it I do not know, and the sums stand for a multiplier on
+the skin's own colour only. Paper (i)'s level column is of ALL px;
+the page's level with its clipped px left out is in
+b7748_table.reads.json for all four views and in the paper for film
+at rest alone. The tree's pipeline/mouth/__pycache__ (git-ignored)
+was there before this turn; my reads ran with -B. This note's
+heading line of item 342 in STATE runs over 76 columns. The mail
+says 11:21 AM, the minute its words were made; its "no grade turns
+it RED" is of tests/world.skin.grade.test.ts alone.
