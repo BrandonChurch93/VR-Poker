@@ -1,0 +1,88 @@
+find2_b7484.sh; clock 11:24:20 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+blob of src/world/lights.ts on the pair: 100e9233f64047534d45888269ca2980d3b27735
+==== 1 the count that ends the scan of heads; pattern: headFeltTaggedCount|headFeltScanCalls|headFeltSeen|headFeltTagMs
+exit of the search 0; hit lines 10; files 1; error lines 0
+-- lines, tests and .md left out (at most 30, each cut at 250):
+src/world/lights.ts:841:  const headFeltSeen = new WeakSet<THREE.Material>();
+src/world/lights.ts:842:  let headFeltTaggedCount = 0;
+src/world/lights.ts:843:  let headFeltScanCalls = 0;
+src/world/lights.ts:1329:    if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+src/world/lights.ts:1340:          if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+src/world/lights.ts:1341:          headFeltSeen.add(mat);
+src/world/lights.ts:1342:          headFeltTaggedCount++;
+src/world/lights.ts:1520:      if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+src/world/lights.ts:1521:        group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+src/world/lights.ts:1524:    headFeltScanCalls++;
+==== 2 injectBlockOnce and injectDeclsOnce: made; pattern: const injectBlockOnce|const injectDeclsOnce|function injectBlockOnce|function injectDeclsOnce
+exit of the search 0; hit lines 2; files 1; error lines 0
+-- lines, tests and .md left out (at most 10, each cut at 250):
+src/world/lights.ts:347:const injectDeclsOnce = (src: string, anchor: string, decls: readonly string[]): string => {
+src/world/lights.ts:356:const injectBlockOnce = (src: string, anchor: string, marker: string, body: string): string => {
+==== 3 who else names the carried part under src; pattern: "_part"|_part\b|_PART|deleteAttribute
+exit of the search 0; hit lines 91; files 23; error lines 0
+-- lines, tests and .md left out (at most 40, each cut at 250):
+src/core/instances.ts:167:      o.geometry.deleteAttribute("normalForView");
+src/faces/body.ts:15:export const BODY_PARTS = { neck: "neck", head: "head", mount: "_head_mount", holdLeft: "_hold_L", holdRight: "_hold_R" } as const;
+src/faces/body.ts:47:  const neck = find(BODY_PARTS.neck);
+src/faces/body.ts:48:  const head = find(BODY_PARTS.head);
+src/faces/body.ts:49:  const mount = find(`${low}${BODY_PARTS.mount}`);
+src/faces/body.ts:50:  const holds = { L: find(`${low}${BODY_PARTS.holdLeft}`), R: find(`${low}${BODY_PARTS.holdRight}`) };
+src/faces/body.ts:51:  if (!under(head, neck)) throw new Error(`faces: in the body of ${man} the bone ${BODY_PARTS.head} does not hang under ${BODY_PARTS.neck}`);
+src/faces/body.ts:52:  if (mount !== head && !under(mount, head)) throw new Error(`faces: in the body of ${man} the node ${low}${BODY_PARTS.mount} does not hang under the bone ${BODY_PARTS.head}`);
+src/faces/glb.ts:20:  /** The names of what every point carries (POSITION, NORMAL, _PART, ...). */
+src/faces/glb.ts:22:  /** One number a point when the file carries `_PART` (0 skin, 1 upper teeth, 2 lower teeth, 3 tongue, 4 gums, 5 inside of the mouth); else null. */
+src/faces/glb.ts:102:        const partOfPoint = prim.attributes._PART !== undefined ? Uint8Array.from(accessor(prim.attributes._PART)) : null;
+src/faces/viewer.page.ts:42://              (the head file's own `_PART` number on each point; the cigar white; all else black), a PNG.
+src/faces/viewer.page.ts:65:    const part = mesh.geometry.getAttribute("_part");
+src/faces/viewer.page.ts:83:      if (mesh.isMesh && mesh.geometry.getAttribute("_part") && (!found || mesh.geometry.getAttribute("position").count > found.geometry.getAttribute("position").count)) found = mesh;
+src/faces/viewer.page.ts:112:        else if (partColours.has(mesh)) mesh.geometry.deleteAttribute("color");
+src/hands/clay-pose.ts:85:export const SMALL_PARTS = /nail|button|watch/i;
+src/hands/clay-pose.ts:88:/** What `_part` says of a vertex of the one-mesh hand (the rough tier), as `pipeline/blender/hands/build_hands.py` writes it. */
+src/hands/clay-pose.ts:89:export const HAND_PART = { clay: 0, cuff: 1, nails: 2, button: 3, strap: 4, case: 5 } as const;
+src/hands/clay-pose.ts:180: * Whether a loaded hand is the rough tier's: its file is the one-mesh hand, whose vertices carry `_part`, or it brings
+src/hands/clay-pose.ts:188:    if (SHADOW_HAND.test(m.name) || m.geometry?.getAttribute?.("_part") !== undefined || m.geometry?.userData?.shadowHand !== undefined) rough = true;
+src/hands/clay-pose.ts:208:      mesh.castShadow = smallShadows || !SMALL_PARTS.test(mesh.name);
+src/hands/clay-pose.ts:279: * and the case is vertices of the one-mesh hand (`_part` 5, HAND_PART.case): its triangles are put last in the range
+src/hands/clay-pose.ts:294:    const part = geo?.getAttribute?.("_part") as THREE.BufferAttribute | undefined;
+src/hands/clay-pose.ts:302:    const isCase = (i: number): boolean => Math.round(part.getX(index.getX(i))) === HAND_PART.case;
+src/hands/clay-pose.ts:356:    return which === HAND_PART.cuff ? "cloth" : which === HAND_PART.button ? "button" : null;
+src/hands/clay-pose.ts:372:    const part = mesh.geometry.getAttribute("_part") as THREE.BufferAttribute | undefined;
+src/hands/clay-pose.ts:416:    const part = mesh.geometry.getAttribute("_part") as THREE.BufferAttribute | undefined;
+src/hands/clay-pose.ts:428:    const part = geo.getAttribute("_part") as THREE.BufferAttribute | undefined;
+src/hands/clay-pose.ts:560:      const part = geo.getAttribute("_part") as THREE.BufferAttribute | undefined;
+src/hands/clay-pose.ts:563:        const sleeve = whole || which === HAND_PART.cuff || which === HAND_PART.button || which === HAND_PART.strap || which === HAND_PART.case;
+src/scenes/men/clipsteps.tool.ts:82:export const ARMS_PARTS = 100000;
+src/scenes/men/clipsteps.tool.ts:88: * bone, each times ARMS_PARTS, rounded). Read by joining his body's file as the scene does and posing each step.
+src/scenes/men/clipsteps.tool.ts:129:      rows.push(bones.flatMap((o) => o.quaternion.toArray().map((x) => Math.round(x * ARMS_PARTS) + 0)));
+src/scenes/men/clipsteps.tool.ts:138: * The most a turn's number of the film body file may stand off the rough file's, in parts of ARMS_PARTS, before
+src/scenes/men/clipsteps.tool.ts:142:export const ARMS_TIERS_APART_PARTS = 500;
+src/scenes/men/clipsteps.tool.ts:146: * places and the same performances and steps, and no number of its turns further off than ARMS_TIERS_APART_PARTS;
+src/scenes/men/clipsteps.tool.ts:166:    if (filmApart.parts > ARMS_TIERS_APART_PARTS) throw new Error(`${man}: the film body file's arms stand ${filmApart.parts} parts off the rough one's (${filmApart.of}); the most let through is ${ARMS_TIERS_APART
+src/scenes/men/clipsteps.tool.ts:171:    `performance's every puppet step those bones' own turns, four numbers a bone (x, y, z, w), each times ${ARMS_PARTS} and rounded. ` +
+src/scenes/men/clipsteps.tool.ts:175:  return `{\n  "about": ${JSON.stringify(about)},\n  "parts": ${ARMS_PARTS},\n  "filmApart": ${JSON.stringify(filmApart)},\n  "chain": ${JSON.stringify(arms.chain)},\n  "turns": {\n${rows.join(",\n")}\n  }\n}\n`;
+src/scenes/men/glassnight.tool.ts:156:const HG_PARTS: readonly HgPart[] = armsOff ? ["L", "R"] : ["L", "R", "L ARM", "R ARM"];
+==== 4 the kind of material a head gets, by tier; pattern: MeshBasicMaterial|MeshLambertMaterial|MeshStandardMaterial|MeshPhysicalMaterial|MeshToonMaterial|unlit
+exit of the search 0; hit lines 2; files 1; error lines 0
+-- lines, tests and .md left out (at most 40, each cut at 250):
+src/world/lights.ts:583:    if (!(mat as THREE.MeshStandardMaterial).isMeshStandardMaterial) return;
+src/world/lights.ts:719:  /** Struck flare tip and level (0..1) from `flareLight`, or null when unlit (B4894 (4)(b)). */
+==== 5 manKeyOfHead and the mouth's box of record; pattern: manKeyOfHead =|manKeyOfHead\(|mouthBox
+exit of the search 0; hit lines 7; files 1; error lines 0
+-- lines, tests and .md left out (at most 20, each cut at 250):
+src/world/lights.ts:51:  readonly mouthBox: readonly [number, number, number, number, number, number];
+src/world/lights.ts:139:    mouthBox: [0.0, -0.072, 0.048, 0.058, 0.032, 0.075],
+src/world/lights.ts:155:    mouthBox: [0.0, -0.102, 0.010, 0.036, 0.012, 0.018],
+src/world/lights.ts:168:    mouthBox: [0.0, -0.084, 0.010, 0.036, 0.012, 0.018],
+src/world/lights.ts:236:const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null => {
+src/world/lights.ts:1336:        const manKey = manKeyOfHead(m);
+src/world/lights.ts:1344:          const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+==== 6 MY KEPT PRINTS: the words headFelt, headSkin, tagged, program, material, _part
+-- /dev/shm/mi/b7419/draw/print_rough.json: 16634 bytes; lines 726; hit lines 3
+419:  "material": "MeshStandardMaterial"
+449:  "partsFrom": "the page's own attribute _part",
+480:  "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side",
+-- /dev/shm/mi/b7430/draw/print_rough.json: 21027 bytes; lines 973; hit lines 3
+657:  "material": "MeshStandardMaterial"
+687:  "partsFrom": "the page's own attribute _part",
+718:  "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side",
+seconds .5142

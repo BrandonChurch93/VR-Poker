@@ -1,0 +1,123 @@
+lines_b7484.sh; clock 11:24:28 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: pair:src/world/lights.ts 236 250 pair:src/world/lights.ts 347 366 /dev/shm/mi/b7430/draw/print_rough.json 640 722
+## pair:src/world/lights.ts 236 to 250
+236: const manKeyOfHead = (obj: THREE.Object3D): "sal" | "vince" | "donnie" | null => {
+237:   let cur: THREE.Object3D | null = obj;
+238:   while (cur) {
+239:     const n = cur.name.toLowerCase();
+240:     if (n.includes("sal")) return "sal";
+241:     if (n.includes("vince")) return "vince";
+242:     if (n.includes("donnie")) return "donnie";
+243:     cur = cur.parent;
+244:   }
+245:   return null;
+246: };
+247: /** Shared uniforms updated in-place by `lights.set()` with zero per-frame allocations. */
+248: export interface EyePointUniforms {
+249:   uEyeBulbPos: { value: THREE.Vector3 };
+250:   uEyeBulbColor: { value: THREE.Vector3 };
+## pair:src/world/lights.ts 347 to 366
+347: const injectDeclsOnce = (src: string, anchor: string, decls: readonly string[]): string => {
+348:   const missing = decls.filter((line) => {
+349:     const m = line.match(/\b([A-Za-z_][A-Za-z0-9_]*)\s*(?:=|;)/);
+350:     return !m || !new RegExp(`\\b${m[1]}\\b`).test(src);
+351:   });
+352:   return missing.length > 0 ? src.replace(anchor, `${anchor}\n${missing.join("\n")}`) : src;
+353: };
+354: 
+355: /** Injects a GLSL block at `anchor` at most once per shader source, keyed by a unique comment marker. */
+356: const injectBlockOnce = (src: string, anchor: string, marker: string, body: string): string => {
+357:   const tag = `/* ${marker} */`;
+358:   if (src.includes(tag)) return src;
+359:   return src.replace(anchor, `${anchor}\n${tag}\n${body}`);
+360: };
+361: 
+362: /**
+363:  * Pure GLSL injector for the built-eye cornea catchlight (B532, adapted from M70 for Join 37's men rig).
+364:  * Adds ONLY the specular + clearcoat reflection of the real overhead bulb (`uEyeBulbPos`, `uEyeBulbColor`)
+365:  * evaluated on a virtual cornea dome (`cornea` of ball radius) centered on the eyeball node's local `+Z`
+366:  * (`normalMatrix * vec3(0,0,1)`). Runs solely on tagged `eyeball_L` / `eyeball_R` materials; outputs zero
+## /dev/shm/mi/b7430/draw/print_rough.json 640 to 722
+640:  "take": {
+641:   "sha256": "ee5c6f57bbf8f00fa08c20e53fdb219e0cd4fd1ae274a7d3113cce7dd3bc7c40",
+642:   "ticks": 1200,
+643:   "loaded": {
+644:    "preset": "night.first",
+645:    "seed": 1987,
+646:    "ticks": 1200,
+647:    "frames": 601
+648:   }
+649:  },
+650:  "head": {
+651:   "mesh": "head",
+652:   "headMeshesUnderTheMount": 1,
+653:   "skinned": false,
+654:   "shapes": 68,
+655:   "points": 7439,
+656:   "holdsJawOpen": true,
+657:   "material": "MeshStandardMaterial"
+658:  },
+659:  "frame": {
+660:   "index": 46,
+661:   "tick": 92
+662:  },
+663:  "at": {
+664:   "infoPreset": "night.first",
+665:   "worldPreset": "night.first",
+666:   "tier": "rough",
+667:   "sceneTier": "rough",
+668:   "assets": "rough",
+669:   "worldTick": 92,
+670:   "action": "laugh",
+671:   "variant": 1,
+672:   "actionSince": 4,
+673:   "actionUntil": 104,
+674:   "lineId": "C6.21",
+675:   "lastLineId": "C6.21",
+676:   "speaking": [
+677:    {
+678:     "lineId": "C6.21",
+679:     "speaker": "Vince",
+680:     "startTick": 0,
+681:     "endTick": 235
+682:    }
+683:   ]
+684:  },
+685:  "jawAt46": 0.35537,
+686:  "setup": {
+687:   "partsFrom": "the page's own attribute _part",
+688:   "rowsAPart": {
+689:    "0": 4203,
+690:    "1": 441,
+691:    "2": 441,
+692:    "3": 57,
+693:    "4": 322,
+694:    "5": 419,
+695:    "6": 1496,
+696:    "7": 60
+697:   },
+698:   "trianglesOfTheHead": 12646,
+699:   "trianglesAPart": {
+700:    "0": 6795,
+701:    "1": 818,
+702:    "2": 818,
+703:    "3": 62,
+704:    "4": 525,
+705:    "5": 804,
+706:    "6": 2314,
+707:    "7": 59
+708:   },
+709:   "trianglesOfMixedParts": 451,
+710:   "ofThoseWithARowOfParts1To5": 165,
+711:   "painted": {
+712:    "1": 818,
+713:    "2": 818,
+714:    "3": 62,
+715:    "4": 525,
+716:    "5": 804
+717:   },
+718:   "material": "a MeshBasicMaterial of the page's own three, colour 0x00ff00, no light, not tone mapped, no polygon offset, the head's own side",
+719:   "headSide": 0,
+720:   "depthTest": true,
+721:   "middleOfParts1And2AtRestInTheHeadsFrame": [
+722:    -0.001,
+lines asked on the pair in this call: 35
