@@ -1948,3 +1948,17 @@ Guard, three:
 Root free 2135 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 1:30 AM MT Dec 13, high priority, delivered; the words above, 146 by wc -w.
+
+## Mail on B7577, words committed before sending, 2:30 AM MT Dec 13 (143 words by wc -w)
+
+B7577 answered, 2:30 AM MT Dec 13. MISSES FIRST: two forecasts FELL: seat 0.4 printed 5 clipped px (I said 0); memory's least 2,088 MB (I said 2,100). The seat was set by my harness's text of lights.ts 1072 as served, not in a tree; no file changed.
+The ONE start SPENT: exit 0, 437 s. Paper fb554c1cc; item 313 at 2db0e7971; before paper 865158c48.
+Seat: cheek clipped of 1,527; patch over P3's.
+1.0: 466; 2.06.
+0.8: 182; 2.06.
+0.6: 19; 2.06.
+0.4: 5; 2.06.
+The seat thins the burn, does not end it by 0.4, and does not reach the patch. The cheek reads redder against P3's as it falls (1.07 to 1.31 times).
+Seat 1.0's still is A's byte for byte.
+Guard: tree 0743e0b4e, not 07307998c.
+Root free 2133 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
