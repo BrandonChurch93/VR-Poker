@@ -19057,3 +19057,44 @@ Road 1 stays the lead's base on paper. Nothing is chosen,
 typed, offered, laid, landed or placed. The copy was not
 opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7724 5: mouth-tone as it stands, written 10:19 AM MT Dec 13: item 338
+Item 338 (B7724 3 to 5): THE MOUTH-TONE TEST AS THE PAGE
+STANDS, BESIDE X1: ONE START, NO RETRY. Papers
+B7724_3_THE_MOUTH_TONE_TEST_AS_THE_PAGE_STANDS_FORECAST.md
+(75dfe9b9a, with the sum b7724_sum.py and the runner, pushed
+before the start) and
+B7724_5_THE_MOUTH_TONE_TEST_AS_THE_PAGE_STANDS_AND_X1.md
+(4662137e0). The test alone, the unit project, no preload, no
+served copy, no browser; 6 s, exit 0, least memory 4,417 MB;
+the three files' sha256 the same after; the home tree's status
+0 lines.
+MISSES, first: the forecast was a hand sum on ONE chin paint
+assumed to stand for the medians; "--project unit" was added
+by me; what a lesser grade does to the hue the trial grade was
+laid for is NOT RECKONED; patch over cheek under a lesser
+grade has a kept pair on film at rest only. GUARD: the ruling
+names 07307998; the home tree is 0743e0b4e, of which 07307998
+is no ancestor; the files the test reads do not differ between
+the two.
+MEASURED, teeth over chin skin, limit 0.96, as the page stands
+and then under X1 (item 337): rough upper 0.970 PASS, 0.945
+FAIL; rough lower 1.019, 0.993; film upper 0.999, 0.973; film
+lower 1.051, 1.023; all PASS but the one. The chin's picture
+lum 232.5 as the page stands, 238.7 under X1; the teeth's lums
+the same in both. F22 to F27 STOOD, each sum to the printed
+digit. F19 of item 337 had held the 0.945 in a band that
+crossed 0.96.
+WHICH LINE: l.158's grade alone; l.890's reach does not enter
+the test (by file) and the sum with the page's grade gives the
+run's four numbers. Forecast, not run: the grade alone 0.945,
+the reach alone 0.970. By the sum 0.96 holds on rough upper at
+green 2.546 for 2.678 (the other two numbers kept), or 0.607
+of the way back to the page's grade (1.845, 2.558, 2.352);
+each with no room. Patch over cheek on film at rest moves
+0.001 at most by the kept pair; the other three cells UNKNOWN
+by measure. ON PAPER ONLY: no grade is chosen.
+X1 stays the lead's base on paper, typed by no one. Nothing is
+chosen, offered, laid, landed or placed. The copy was not
+opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
