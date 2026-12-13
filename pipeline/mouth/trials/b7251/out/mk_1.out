@@ -1,0 +1,9 @@
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7251/mk_b7251.py", line 9, in <module>
+    must(117, 'import { createHash }'); must(120, 'pathToFileURL'); must(122, 'const argv'); must(124, '"frames"]'); must(129, 'TIER = "rough"'); must(151, '"**/vince-head.rough.glb*"'); must(166, 'holdsJawOpen) throw')
+                                                                                                                                                  ~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7251/mk_b7251.py", line 8, in must
+    def must(n, s): assert s in L[n - 1], (n, s, L[n - 1][:120])
+                           ^^^^^^^^^^^^^
+AssertionError: (151, '"**/vince-head.rough.glb*"', '  await page.reload({ waitUntil: "domcontentloaded" });')
+exit 1
