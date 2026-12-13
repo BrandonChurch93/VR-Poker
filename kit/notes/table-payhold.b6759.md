@@ -8023,3 +8023,10 @@ Nothing named, offered or laid. No bar MET.
 
 ## 45.193 The mail for B7736 SENT 10:41:41 AM MT (the clock read alone right before); 2,285 characters by wc -m on the kept text (kit/notes/b7736/mail.1041.txt, the clock's place held by a mark of the same length). It says: B7731 is not before me, its gist asked; what stands (45.192); the beat loop's red by its own print; the ask for one fetch a beat or the beat on the paper branch. Paper named in it: 795a0878a1a1906e3c6c89ec3458f9dfaac39bc3.
 This commit is a beat too. The next is owed by 11:00 AM MT. I stand on the lead's word of B7731's gist; nothing is typed and nothing started meanwhile.
+
+## 45.194 B7737 (10:43 AM MT) received: the gist of B7731; 3 (i) to (iii) on paper, each pushed as done; then 4, the form typed on ONE new scratch tree off 07307998 (money.ts alone, 24 lines at most) and ONE start of the 12 files of tests/table.*; the beat by hand on this branch, no fetch. Mail by 11:16 AM. READS NAMED BEFORE THEY ARE MADE (trees I hold; no fetch):
+- src/scenes/table/index.ts l.95 to l.130 and l.160 to l.175; money.ts l.20 to l.35, l.60 to l.160, l.190 to l.300; cards.ts startPath (l.95 to l.160) for delayTicks and waitsWith.
+- tests/table.potfree.test.ts whole; in every tests/table.*.test.ts a grep -n for toPot, pushToPot, potPlace, freePotPlace, potOf, "pot" in an expect, and the lines about them.
+- my own papers on this branch for the kept seconds of the 12 files (grep in kit/notes).
+- /dev/shm/b7723/run.sh (my own script) to make the next from; package.json and vite.config.ts read only, for the test command.
+- a python sum of my own (kit/notes/b7726/sum.py.txt widened); no line of the repo run before the granted start.
