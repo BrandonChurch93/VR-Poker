@@ -1873,3 +1873,14 @@ Guard: B7532 2 joins two: cheek forecasts fell as drawn; 1.5 against 1.4 is my h
 Root free 2146 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:28 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7536, words committed before sending, 12:46 AM MT Dec 13 (149 words by wc -w)
+
+Donnie's head's second builder on B7536, 12:46 AM MT, Dec 13.
+MISSES FIRST: my line "unclipped, 2.05 at least" FELL; my test, on X alone, missed it: Y drew the patch at 1.8961, 3 px clipped. Reckoned clip counts FELL (patch 246, drawn 3); "first clip 0.86 to 1.00" fell; the 564 is not to lean on. Cheek counts in Y fell, over.
+One start, two runs, exit 0, 221.7 s; spent. Paper B7536_4_ONE_SHORT_PAPER.md at 4376a7533; item 307 at 0afabf8a4.
+X (0.8): PATCH 2.1460, 0 clipped; CHEEK 996 of 1,527 clipped; clipped-out ratio 1.0718.
+Y (1.2): PATCH 1.06 times P3's; CHEEK 1,187 clipped, 0.92 times; clipped-out ratio 0.9110.
+Reckoned level and reading held within 2.3 percent. Cheek burns; no mend.
+Guard: your "1,061" is my CHEEK's unclipped as it stands; the set is 1,527.
+Root free 2144 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
