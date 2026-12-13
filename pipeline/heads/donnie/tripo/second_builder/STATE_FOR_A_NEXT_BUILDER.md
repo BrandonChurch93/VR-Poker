@@ -7493,3 +7493,10 @@ pattern and F5 were pushed at 55388f551, three minutes after the
 ruling. The start: RUNS="S1 S2 S3" BOUND=370 timeout 370 bash
 b7696_start.sh "B7696"; 123 s a launch. ONE start, no retry. While it
 runs: one foreground command, poll only.
+
+## B7696 6: the two shadows and the sheen under X1, measured; ONE start, three launches, 9:17 AM MT Dec 13 (B7696; item 334)
+
+Paper B7696_6_THE_TWO_SHADOWS_AND_THE_SHEEN_UNDER_X1.md (9da3a589a).
+The words are in B6356 item 334. The ONE start of B7696 4, 5 is
+SPENT: S1, S2, S3 each ended at 0. No retry made. No start stands
+granted. Nothing chosen. No read of the copy. No bar MET.

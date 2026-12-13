@@ -18850,3 +18850,56 @@ MB by launch; env and start script's copy NOT written.
 Nothing is chosen, offered, laid, landed or placed. The copy
 was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7696 6: the two shadows and the lights' sheen under X1, measured; one start, no retry, written 9:17 AM MT Dec 13: item 334
+Item 334 (B7696 4 to 6): THE TWO SHADOWS AND THE LIGHTS' SHEEN
+UNDER X1, MEASURED: ONE START, THREE LAUNCHES, NO RETRY. Paper
+B7696_6_THE_TWO_SHADOWS_AND_THE_SHEEN_UNDER_X1.md (9da3a589a);
+env, start script and pattern print pushed before the start
+(55388f551); the print, each pattern once (e247ec6b5); reads
+b7696_measure.reads.json, b7696_sheet.reads.json with the
+right word beside it.
+MISSES, first: my paper f58da9fc7 names line 908 for the
+lamp's castShadow; line 1052 sets it on every frame and would
+have undone 908, so S2 changed line 1052 to hold the ruling's
+words; said before the start; a line the ruling did not read.
+F4 FELL: 31,357 px outside his head's box changed in S1
+(forecast 0): the top's shadow lies on his body and the felt,
+and the text turned it off at every seat. F1 stood only at its
+low edge (point 0.3196, measured 0.3030). S3 turns off the
+LIGHTS' sheen on his face material only; the surround's sheen
+is NOT READ. The jsons' 'what' lines still say B7678, and the
+sheet's json calls the whole sheet 'holds px of P3: false':
+WRONG. castShadow false is taken as the shadow's strength at
+0: NOT measured.
+MEASURED (levels before tone; PATCH, CHEEK, P/C): A 0.1353,
+0.5597, 0.242; X1 0.2817, 0.3982, 0.707; S1 (X1, the top's
+shadow off) 0.3030, 0.3993, 0.759; S2 (X1, the lamp's shadow
+off) 0.2817, 0.3982, 0.707; S3 (X1, the lights' sheen off)
+0.2812, 0.3889, 0.723; P3 as kept 0.3539, 0.3963, 0.893.
+Launches 105.3, 106.6, 110.9 s; 324 s for the three, bound
+370.26 s; least memory 2,390, 2,333, 2,197 MB. F1, F2, F3, F5
+STOOD; F4 FELL.
+RECKONED: the top's shadow lies on the patch in part (off:
+patch +0.0213, 0.076 of its level; cheek +0.0011); the lamp's
+shadow does NOT lie on patch or cheek (S2 equals X1 on both to
+four places while 37,865 px moved in the room); the lights'
+sheen is 0.002 of the patch and 0.023 of the cheek and does
+not part them. The shadow is 0.293 of the 0.0727 the patch
+needs for 0.89 under X1 (hand sum); with it off the patch is
+still 0.0524 short. What is left is angle.
+THE ONE SETTING, a forecast, no change: the top's shadow
+strength (look.json men top shadow intensity 0.55, laid at
+lights.ts 940): at 0 under X1 P/C 0.759; cost, the whole room
+(31,357 px outside his head, every seat). THE ROAD I WOULD
+TAKE: road 1 (X1's reach) as the base, not the shadow setting
+on top of it; if 0.707 is not enough by Brandon's eye, road 2
+alone reaches 0.89. The choice is the lead's and is NOT made.
+SHEET: six cells named in the picture (A, X1, S1, S2, S3, the
+copy's cell as kept); whole, git-ignored:
+deliver/b7696/b7696_sheet.A_X1_S1_S2_S3_P3.jpg, sha256
+f7d2a7a2...; pushed with no px of P3:
+b7696_sheet.A_X1_S1_S2_S3.jpg, sha256 28bf5bde....
+Nothing is chosen, offered, laid, landed or placed. The copy
+was not opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
