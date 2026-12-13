@@ -5970,8 +5970,8 @@ place one count earlier than kept (38902 for 38903) and stack 22 four earlier (3
 What it shows, and no more:
 - WHERE: with the 10 lines the payment after a top up leaves from pile 0 (15, 21, 27 and 33 mm over the spot: two stacks of his
   lay there), and from no point in the air.
-- WHEN: as today. The world sends the four on counts 2, 5, 8 and 11 with no steps; his drawn touch is on count 60. Stacks 21 to
-  23 are drawn lying in pile 0 for 3, 6 and 9 counts and all four go to the pot with no hand at them. On 0743e0b4 the same four
+- WHEN: as today. The world sends the four on counts 2, 5, 8 and 11 with no steps; his drawn touch is on count 60. All four
+  are drawn lying in pile 0, not hidden, for 1, 4, 7 and 10 counts (38869 on; counted on the print), and go to the pot with no hand at them. On 0743e0b4 the same four
   are drawn in the air at the point on those counts. FOUND, NOT MENDED; the when needs the hold and the stamp (796aa9b7's kind).
 - RECKONED, not measured: from the spot the four middles are 15.4, 21.5, 27.3 and 33.2 mm (by a small script on the four from lines). Against 45.89's room for Donnie at
   the touch (19.8) the lowest alone is sure within 30 of his nearest pad point; the three above UNKNOWN. Not read on a hand here.
@@ -5979,3 +5979,4 @@ What it shows, and no more:
 - c1b279ea is scratch; nothing is named, offered or laid; no bar MET.
 
 Mended in the commit after e96e89fd: two of the four reckoned numbers (27.3 and 33.2, not 27.4 and 33.3).
+Mended in the commit after c20a61e7: the counts the four are drawn lying in pile 0 are 1, 4, 7 and 10 (counted on the print), not 3, 6 and 9 for three of them as 45.91 forecast and 45.92 first said: outside the forecast, a third point.
