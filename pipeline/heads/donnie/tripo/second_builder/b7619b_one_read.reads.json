@@ -1,0 +1,33 @@
+{
+ "what": "B7619 5 (iv): CHEEK reckoned counts with the edge at 254, 253, 252",
+ "CHEEK": {
+  "0.2 floor": {
+   "at or over 254": 803,
+   "at or over 253": 881,
+   "at or over 252": 943,
+   "at or over 254, A's clipped px kept": 803,
+   "at or over 253, A's clipped px kept": 881
+  },
+  "0.2 green": {
+   "at or over 254": 760,
+   "at or over 253": 862,
+   "at or over 252": 942,
+   "at or over 254, A's clipped px kept": 780,
+   "at or over 253, A's clipped px kept": 872
+  },
+  "0.15 floor": {
+   "at or over 254": 694,
+   "at or over 253": 787,
+   "at or over 252": 867,
+   "at or over 254, A's clipped px kept": 694,
+   "at or over 253, A's clipped px kept": 787
+  },
+  "0.15 green": {
+   "at or over 254": 627,
+   "at or over 253": 759,
+   "at or over 252": 846,
+   "at or over 254, A's clipped px kept": 664,
+   "at or over 253, A's clipped px kept": 773
+  }
+ }
+}

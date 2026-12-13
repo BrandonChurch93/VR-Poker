@@ -6532,3 +6532,17 @@ and 252, and with A's own clipped px kept. RULE: a moved edge is used
 for 0.15 only if at 0.20 it reads within 10 of the drawn 828; else it
 is said and not used. The span rule of the reads' line stands; any
 count so won is a RECKONING.
+
+## B7619 5 (iii) and (iv): the second read as it came, and one more read named, 4:18 AM MT Dec 13, before it is made
+
+Second read (b7619b_one_read.reads.json): at 0.20 the edge at 253
+reads 881 (floor) and 862 (green), the edge at 254 with A's clipped
+px kept 803 and 780: none within 10 of 828: by my rule NO moved edge
+is used for 0.15. What it shows: one count of a px's greatest channel
+moves the CHEEK's count by 78 to 102 px at 0.20 and by 93 to 132 px
+at 0.15 (694 to 787; 627 to 759).
+One more read, named here: my scratch stills H (the room's fill at
+0) and N (the lamp's bounce at 0) of B7355's start
+(/dev/shm/s1/b7355), by b7555.driver.py's read mode, sets PATCH and
+CHEEK from A: which of the two lights reaches the patch and which the
+cheek's clipped px. No forecast is made; the numbers are said as read.
