@@ -5842,3 +5842,18 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7536 4: the one start run and read, 12:46 AM MT Dec 13 (B7536; item 307)
 
 One start, two runs, exit 0, 221.7 s. Paper B7536_4_ONE_SHORT_PAPER.md at 4376a7533; forecast at c2cae5590. Y drew the patch at 1.8961 with 3 px clipped: my line '2.05 at least unclipped' FELL. The cheek burns (1,187 of 1,527). The granted start is SPENT. Item 307 holds the line. No road chosen; the patch FOUND, NOT MENDED.
+
+## End of turn, 12:47 AM MT Dec 13 (B7536 answered; item 307; the one start spent; mail sent)
+
+- By pgrep 0 run. Root free 2144 MB; memory available 5094 MB; /dev/shm used 2082 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+- Tool first at be8a17696; forecast and falls named at c2cae5590; paper B7536_4_ONE_SHORT_PAPER.md at 4376a7533 (first push 28f3fd758, one band mended: 1.4 to 1.5); item 307 at 0afabf8a4; mail's words at a82f1d1fc, sent 12:47 AM MT.
+- B7536 4's ONE start is SPENT (two runs, exit 0, 221.7 s). NO start stands granted. NO read of P3's or F3's copy stands granted.
+- Scratch stills kept, not committed, in /dev/shm/s1/b7515: rest.X... (782f7810, his fill moved, times 0.8), rest.Y... (ad13daf7, times 1.2); B7522's RENAMED: b7522.rest.X... (2a279ce3, times 2), b7522.rest.Y... (f8b1873e, times 3.5), b7522.rest.record.json. Earlier notes that name them without b7522. are out of date.
+- No road is chosen; moving Donnie's own fill is not chosen (B7532 4); whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED. No bar MET.
+- Misses not in the mail (they are in item 307 or the paper):
+  - Three mail drafts ran 162, 151 and 149 words; the gate held the first two back. The mail's Y line gives the patch as 1.06 times P3's and leaves out its 3 clipped px (they stand in the misses line) and the all-px ratios 1.2278 and 1.1352.
+  - The mail's guard leaves out "530 and 721 of those clip" (in the paper).
+  - The cheek's reckoning was new in this turn and counts low (374 for 466 as it stands); said before the start.
+  - The reckoning tool ran once over kept still A before the forecast was pushed (tool pushed first); the read took A beside the two new stills.
+  - Where between times 1.2 and 2 the patch reads P3's 1.7922, and with how many px clipped, is NOT KNOWN; "near 1.4 to 1.5" is by the level alone.
+  - What the px lit beyond his head are is still NOT READ; Sal by sum only; Vince NOT READ.
