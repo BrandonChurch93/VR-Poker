@@ -4968,3 +4968,19 @@ RULE for item 294, pushed before the ONE read (B7412 4), no page start:
 - Seconds: low 5 s, high 25 s; bound 31 s by timeout; one run.
 
 THE BOX ON THE COPY OF P3, pushed before the script, 9:44 PM MT Dec 12: the copy (c88eacf0, as the approved folder's manifest names it) was LOOKED AT once by eye, whole and then his profile's head enlarged with a grid (scratch, not committed; no px counted). P3 is a sheet of three views of Donnie standing: front, profile, back. The profile shows his LEFT side, the side of my deep red px, with bare skin between the front of the cheek and the ear. By eye: the pupil's row about 256, the moustache's upper edge about 310 (54 rows); the ear's front edge about column 1215; the sideburn ends about row 285; the moustache's end about column 1112. THE BOX: columns 1160 to 1205, rows 296 to 345 (46 by 50 px): the outer half of the skin between the moustache's end and the ear, from a quarter of the 54 rows above the moustache's edge. LIMIT, said first: my rule's rows ran to 380; I stop at 345 to stay clear of the jaw's line and its shade, so the box holds the upper 58 percent of the rule's rows. I STAND BEHIND the match as a part for a part (the side of his left cheek), no more: a painted picture, evenly lit, where my side is in shade. Tool: b7412_read.driver.py, parsed by py_compile.
+
+## B7412 (4) read and (5) part two: the condition, the switch, the forecast and the seconds, pushed BEFORE the start, 9:45 PM MT Dec 12
+
+The ONE read (b7412_read.driver.py, once, exit 0, 2.6 s, UNDER my low of 5 s: a miss of the forecast; record b7412_one_read.reads.json):
+- (a) the copy of F3, front cheek box 640..780 by 390..500 (15,651 px): mean 174.6, 122.4, 109.1; H 2.1529.
+- (b) the copy of P3, side box 1160..1205 by 296..345 (2,300 px): mean 208.6, 162.5, 137.8; H 1.7399.
+- (c) as drawn (still A): lit front cheek (897 px) mean 226.3, 137.9, 108.7, H 2.8282; deep red side (A's 2,144 px) mean 161.0, 87.5, 61.2, H 3.6808 (the 2,011 on skin: 3.6954).
+- At the front cheek the head as drawn stands OVER the approved H by 1.3137 times. At the side it stands OVER by 2.1155 times. (In the approved pictures the side is LESS red than the front cheek, 0.8082 times; as drawn it is MORE, 1.3015 times.)
+- My forecast: F3's H 2.0 to 2.3 HELD (2.1529); over by 1.2 to 1.4 HELD (1.3137); a match on P3 can be made HELD (his left side in profile; the box cut short of my rule's rows, said before the run).
+- THE CONDITION of B7412 5 is met at both places: the start is made.
+
+The start: tool one_run_one_text_given_at_run_time.tool.mjs (parsed by node --check; no light's number in it), run X. THE SWITCH: in src/world/lights.ts as served, the one text of Donnie's row of the men's skin grade (line 158, found once in the file by rg) has its first number, the red, become itself times 0.8; green and blue as they stand. Nothing else is replaced. Said before the start: that row feeds the head's skin alone (line 1343); his hands and neck are graded by another table (MEN_BODY_SKIN_GRADE, line 1607) and are NOT moved, so a step at the neck may show. A text not found exactly once draws no still. Seat, tier, night, seed, ticks as still A's.
+- Seconds: low 105 s, high 130 s; bound 162 s (25 percent over); the run stops itself at 150 s. Memory's least forecast 2,100 to 2,450 MB; floor 1,600.
+- FORECAST, a MODEL (item 292's per px sums with the grade's own mask, mean mask 0.9203): first box 815 beside 2,144, HELD if 565 to 1,065; of A's 2,144 stay 757; wider 1,913 beside 4,381; H over A's 2,144 px 2.9932, HELD if 2.84 to 3.14; H at the lit front cheek 2.5222, HELD if 2.40 to 2.64; the first box's mean 180.4, 119.9, 91.2, HELD if each is within 4.
+- Still short of the approved by the forecast: front cheek 2.52 against 2.15; side 2.99 against 1.74.
+- After: the still and a pair of the first box beside A, at drawn size and at three times, pushed.

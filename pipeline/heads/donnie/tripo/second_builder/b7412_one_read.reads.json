@@ -1,0 +1,175 @@
+{
+ "H": "px made linear by the sRGB curve; the mean over the box; mean red over mean green",
+ "approved": {
+  "frontCheek_F3copy": {
+   "px": 15651,
+   "meanLevels": [
+    174.6,
+    122.4,
+    109.1
+   ],
+   "H": 2.1529,
+   "deepRedPx": 222,
+   "box": [
+    640,
+    780,
+    390,
+    500
+   ],
+   "size": [
+    2400,
+    1792
+   ]
+  },
+  "side_P3copy": {
+   "px": 2300,
+   "meanLevels": [
+    208.6,
+    162.5,
+    137.8
+   ],
+   "H": 1.7399,
+   "deepRedPx": 0,
+   "box": [
+    1160,
+    1205,
+    296,
+    345
+   ],
+   "size": [
+    2400,
+    1792
+   ]
+  }
+ },
+ "drawn": {
+  "A": {
+   "litFrontCheek": {
+    "px": 897,
+    "meanLevels": [
+     226.3,
+     137.9,
+     108.7
+    ],
+    "H": 2.8282,
+    "deepRedPx": 2
+   },
+   "deepRedSide_As2144": {
+    "px": 2144,
+    "meanLevels": [
+     161.0,
+     87.5,
+     61.2
+    ],
+    "H": 3.6808,
+    "deepRedPx": 2144
+   },
+   "deepRedSide_AsSkin": {
+    "px": 2011,
+    "meanLevels": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "H": 3.6954,
+    "deepRedPx": 2011
+   }
+  },
+  "G": {
+   "litFrontCheek": {
+    "px": 897,
+    "meanLevels": [
+     221.1,
+     138.1,
+     118.2
+    ],
+    "H": 2.684,
+    "deepRedPx": 1
+   },
+   "deepRedSide_As2144": {
+    "px": 2144,
+    "meanLevels": [
+     149.5,
+     88.6,
+     75.6
+    ],
+    "H": 3.0516,
+    "deepRedPx": 859
+   },
+   "deepRedSide_AsSkin": {
+    "px": 2011,
+    "meanLevels": [
+     149.4,
+     88.4,
+     75.4
+    ],
+    "H": 3.0635,
+    "deepRedPx": 826
+   }
+  },
+  "K": {
+   "litFrontCheek": {
+    "px": 897,
+    "meanLevels": [
+     185.8,
+     83.4,
+     64.7
+    ],
+    "H": 4.9339,
+    "deepRedPx": 581
+   },
+   "deepRedSide_As2144": {
+    "px": 2144,
+    "meanLevels": [
+     109.2,
+     43.1,
+     30.5
+    ],
+    "H": 6.3214,
+    "deepRedPx": 1525
+   },
+   "deepRedSide_AsSkin": {
+    "px": 2011,
+    "meanLevels": [
+     109.2,
+     43.0,
+     30.5
+    ],
+    "H": 6.3342,
+    "deepRedPx": 1433
+   }
+  }
+ },
+ "drawnAOverApproved_times": {
+  "frontCheek": 1.3137,
+  "side_As2144": 2.1155,
+  "side_AsSkin": 2.1239,
+  "sideOverFront_approved": 0.8082,
+  "sideOverFront_drawnA": 1.3015
+ },
+ "redTimes0.8UnderTheMask_MODEL": {
+  "note": "only px on skin by the fit (region 860..1130 by 380..720) are moved; the mouth's keep is left out; shine is scaled with the skin",
+  "meanMaskOnSkinPx": 0.9203,
+  "firstBoxDeepRed": 815,
+  "widerBoxDeepRed": 1913,
+  "ofAs2144Stay": 757,
+  "H_As2144": 2.9932,
+  "H_litFrontCheek": 2.5222,
+  "firstBoxMean": [
+   180.4,
+   119.9,
+   91.2
+  ],
+  "meanOnAs2144": [
+   145.4,
+   86.9,
+   60.4
+  ],
+  "meanOnLitFrontCheek": [
+   212.0,
+   136.1,
+   107.2
+  ]
+ },
+ "seconds": 2.6
+}
