@@ -2279,7 +2279,8 @@ MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 9:51 AM MT Dec 13, high priority, delivered; the words above, 138 by wc -w; ONE attachment: the whole sheet (git-ignored).
 
-## Mail on B7718, words committed before sending, 10:03 AM MT Dec 13 (147 words by wc -w)
+## Mail on B7718, words committed before sending, 10:03 AM MT Dec 13
+(147 words by wc -w)
 
 B7718 answered, 10:03 AM MT, Dec 13. MISSES FIRST: under X1 the mouth-tone
 test FAILS: rough upper teeth over chin 0.945, limit 0.96; no paper of mine
