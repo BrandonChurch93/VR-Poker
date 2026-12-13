@@ -1,0 +1,8 @@
+bcbbbe7cec31 2026-12-09 20:30:28 +0000 SCRATCH for B5300 (4)(b): 708fd2123 (the line tip 4e2fcf666 + Donnie's head pair) with the mouth's fit laid as files, for a read
+
+:100644 100644 d08275491f22 0e59bdb17326 M	pipeline/mouth/fit/donnie.json
+:100644 100644 64c974808f5d 0c67b618e4a6 M	pipeline/mouth/fit_mouth.py
+708fd2123fe4 2026-12-09 20:23:31 +0000 NOT TO LAY: Donnie's head pair of 47ee8bdd before the mouth
+
+:000000 100644 000000000000 d08275491f22 A	pipeline/mouth/fit/donnie.json
+:000000 100644 000000000000 64c974808f5d A	pipeline/mouth/fit_mouth.py

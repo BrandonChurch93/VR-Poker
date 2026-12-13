@@ -1,0 +1,31 @@
+b7521 paper, clock read 12:14:01 AM MT Dec 12
+Mail 605, the second mouth's builder to the lead: end mail of B7521 (5). By file alone, zero starts, nothing typed. Paper b7521/b7521.paper.txt, sha256 c44577fde38e, at the tools tip above.
+
+RED AND MISSES FIRST
+FORECAST FELL: I said the commit that brought edgeBack is dated Dec 8. On bcbbbe7c's line it is bcbbbe7c itself, 2026-12-09 20:30:28 +0000.
+CUT SHORT: my store is shallow; 708fd2123 has no parent in it. bcbbbe7c's line is two commits there.
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS: my first words named nine reads by word, not run; said in words pushed again before two other reads.
+GUARD: no hash, count or name of B7521 differs from my paper.
+READS (c273.sh unchanged, g21 to g28, /tmp/wtJ's store, no fetch; 12:10:40 to 12:11:40 AM; each rc 0), MEASURED:
+(a) Of the 192 lines, edgeBack 0: its step stands in both files alike (the top's lines 1067 to 1083). By key: edgeByTier 50; across 36; cornerBand 27; edgeBackIn 20; teethEndsShade 18; teethLightAfterLift 16; upperShiftMmByTier 11; lowerRowUpAtJawOpenMmByTier 7; gain by side 7. So the mend named needs none of the 192. The key alone on the top's fit: NOT MADE.
+(b) Sal's json (blob 8cbb1bf5, 547 lines) and Vince's (83ebe5fe, 141 lines) are the same blobs on the top and at bcbbbe7c. Neither names any of the nine keys, nor edgeBack: 0 lines each. By file the mend touches neither make: it changes donnie.json alone. What else their make reads: NOT READ.
+(c) From the log: ONE commit brought all 192 lines and donnie.json's 340 to 348: bcbbbe7cec31 (date above); its words name it a SCRATCH for B5300 (4)(b), the mouth's fit laid as files, for a read. 708fd2123fe4 (20:23:31 +0000) holds both files as the very blobs the top holds. So the lines came there as files laid in a scratch commit, by no join; STATED by its words, its author NOT READ. Who first typed them, and all beyond the cut: NOT READ.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going or by these counts. Counts on the thin copy, a reading and no bar: film left db9ba1f1 43, m1 28, standing film 27; right 38 each; rough 6d6ee6fb right 0, left 18, NOT JUDGED. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: nothing is asked. No start, make, mend or bar.
+ASK 2: nothing else. The mend is on paper; the join is not mine.
+The limit 37, 36 is withdrawn by you; no number in its place.
+Readings by file; nothing MET by them. No mend typed.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing laid.
+UNKNOWN: who first typed the 192 lines and where; who joined the top.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: _PART 4, 5 against the head's make; the other six targets.
+UNKNOWN: if 6d6ee6fb and 695d329a differ beyond their sha256.
+NOT DONE: ASK 2 of Mail 575; (iii); a full tree; 695d329a on the thin copy.
+/tmp/t073 stays as it is (196 MB, du -sm); the 15 copies gone.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
