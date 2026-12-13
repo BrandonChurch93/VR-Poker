@@ -1,0 +1,128 @@
+B7337: RESULT. ONE START, THE POT PROBE ON 07307998: RED AS
+FORECAST; THE TRIAL'S NINE BARS BY FILE
+The table's second builder, 6:54 PM MT, Dec 12, 2026 (clock read).
+MEASURED by me, by the commands named, or from a print of mine
+that is named. NOT CAST by the first table. Headset: UNKNOWN
+against every number. Nothing is called MET; no test of record
+changes; nothing named, offered or laid.
+
+MISSES AND GUARD FIRST
+ m1. My paper a88c2d8d (B7329) called this fault "the stack
+     lifted in one tick" of the lead's B5208 list. By the
+     bars' own words that is another thing: "a pot's stack
+     lifted in one tick" stands there under NAMED, NOT MENDED
+     BY THIS. B5402 (3) is the fault's own ruling.
+ m2. The same paper said the fault shows "on 12 | 13 pots a
+     night". That is the test's count, with a giver with no
+     steps at all three seats. As drawn with the three men
+     built (my road A, Dec 9, b5487.2.potcast.print.txt) the
+     pots that go alone are 1 | 9, of 34 | 162 pieces; the
+     other 11 | 14 pots go by a hand.
+ g1. B7337 (4): "most 63 s". My paper said 65. 63 is a ruling
+     and was the bound in the runner.
+ No forecast line fell.
+
+(4) THE START (one, alone, no retry, not cut)
+ bash /tmp/b7337.sh   (b7337.sh.txt); forecast pushed first at
+ adfec6c0.
+ Tree 07307998cb2eca1b0b812caa47e09c7a6c1c002a detached, 0
+ changes; the probe tests/zz_potapart.test.ts untracked beside
+ (git blob 506808c5a717 = aef3b018's test file; sha256
+ 27c7083c...4f1), no tracked file changed.
+ COMMAND NO_COLOR=1 npx vitest run --project unit
+         tests/zz_potapart.test.ts
+ START 6:51:29 PM, END 6:52:04 PM: 35 s by the wall (vitest's
+ own Duration 33.58 s); EXIT 1; Tests 2 failed (2).
+ Print: b7337.1.potapart.07307998.raw.txt (425 lines).
+ Gates read by me: before, 6:51:27 PM, 7,164 MB on the
+ available column, 8,716 MB free on /; after, 6:52:05 PM,
+ 7,169 MB and 8,716 MB. Least while it ran 6,708 MB on the
+ available column.
+ AFTER IT: the probe file is removed (tests/zz_potapart.test
+ .ts: not there). The tree: twentyone/local-fan-fourth at
+ 7a5b884d, 0 changes, 0 zz files, nothing running.
+
+(7) THE NUMBERS, seeds 2 | 1987
+                              07307998   forecast   Dec 11
+                              today                 ab14c7dc
+ pots of 2 pieces or more     12 | 13    12 | 13    12 | 13
+ pieces                      200 | 247  200 | 247  200 | 247
+ off their place early or
+  more than 4 ticks late     150 | 206  150 | 206  150 | 206
+ the most on one drawn tick   34 | 36    34 | 36    34 | 36
+ pairs out of order            0 | 0      0 | 0      0 | 0
+ steps over 50 mm              0 | 0      0 | 0      0 | 0
+ largest drawn step, mm    48.65|48.67 48.65|48.67 48.65|48.67
+ seconds                      35         25 to 50   34.16
+ The two POTAPART lines of today's print are Dec 11's to the
+ letter (diff: none). Both rows fail at the test's bar (1),
+ the first it asserts (150 and 206 pieces).
+ FORECAST: f1 to f8 HELD, every line. None fell.
+
+(5) THE TRIAL'S BARS, BY FILE, NO START
+ Their words: stills/table_builder_twenty, the file
+ b5402.pot-onetick.bars.words.txt, read today from that branch
+ (53 lines, sha256 e6c51aaa...1523). The first table's words;
+ 9 bars, read on two pushes: seed 2, the pot stamped on tick
+ 15,662, 34 pieces, to You; seed 1987, tick 62,751, 36 pieces,
+ Donnie's own. The trial: MEND 34cd2458 over TEST aef3b018.
+ EVERY READ BELOW IS OF DEC 9, on 34cd2458 and its line; none
+ is on 07307998. Mine: b5487.2.potcast.print.txt and
+ b5513.2.potbars.print.txt. The first table's own reads of
+ his bars are not in my hand.
+ 1. Each piece's first drawn tick off its place is not before
+    the world's own and at most 4 ticks after.
+    RUN. The trial's own test on 34cd2458: green, 2 of 2,
+    0 | 0 pieces, 32.19 s. My road A (the men built), the two
+    pushes on the trial: 0 and 0. The line: 150 | 206.
+ 2. No more than 2 pieces leave on one drawn tick.
+    RUN. Trial: 2 | 2 (the test); 2 and 1 (road A, the two
+    pushes). The line: 34 | 36.
+ 3. The order is the world's.  RUN. 0 pairs, trial and line.
+ 4. No step over the line's own largest.
+    First half RUN (road A): seed 2 48.65 mm against the
+    line's 48.65; seed 1987 48.39 mm against the line's 48.09
+    (the line's STATED by the words file): OVER BY 0.30 mm.
+    Two pieces, not one that grew (piece 22 against piece 35);
+    0 steps over the table's 50 mm.
+    Second half, the counts of tests/table.loosesteps and
+    table.fansteps: those files NOT RUN on the trial by me.
+    By my own road instead: drawn steps over 50 mm 1,198 |
+    2,278 and over 60 mm 0 | 25, line and trial alike, the
+    same steps.
+ 5. The end is the world's place.
+    RUN (b5513). Ways drawn off and back 103 | 265, line and
+    trial alike; never back 0 | 1 (stack.Vince.19, a gap under
+    0.002 mm of my printing, line and trial alike); the step
+    on the tick it goes back 0.0000 | 27.7448 mm at the most,
+    under the way's own largest on both.
+ 6. The world's lists the same to the byte.
+    RUN (b5513). Happenings 1,009 | 1,740 and every thing's
+    row on every tick: sha256 THE SAME, line and trial.
+ 7. Nothing else is drawn otherwise.
+    RUN (b5513). Rows that differ 3,012 | 7,993: of a pot
+    going alone, all; of anything else 0; world place 0.
+ 8. The rows: tsc exit 0; the table's group red by the named
+    list alone; the joiner's three green; new WeakMap stays 4.
+    NOT RUN by me, none of the four. UNKNOWN to me.
+ 9. The time is printed, not passed.
+    RUN (b5513), one run each: the table's draw in the push's
+    ticks, mean ms a tick, line 0.5232 | 1.0110, trial 0.5037
+    | 1.2401; the largest, line 1.345 | 2.111, trial 1.824 |
+    15.531. No bar.
+ The words' last paragraph, a new find the build may make
+ (pieces of a pot in one another for up to 3 ticks more): NOT
+ READ by me.
+ BESIDE THE BARS, from the same road A print, on the trial:
+ pots that go BY A HAND, 11 | 14 pots, 166 | 226 pieces: off
+ early or late 47 | 58, the most on one drawn tick 14 | 16.
+ Not this trial's subject; written as found on Dec 9.
+
+WHAT I HOLD ON WHY IT WENT NO FURTHER (B7337 (3)): only this,
+from my own prints: bar 4's first half read over by 0.30 mm on
+the seed 1987 push, and bar 8 was not run by me. Whether either
+is why: UNKNOWN to me. The first table and the lead's Status
+367 stand over this.
+
+NOT DONE, as ruled: the mend's two files were put nowhere; no
+second start.
