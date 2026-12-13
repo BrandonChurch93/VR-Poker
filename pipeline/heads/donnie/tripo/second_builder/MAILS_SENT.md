@@ -1525,3 +1525,12 @@ MISSES FIRST. At rest he does not face the seat: he looks across the table, seen
 Guard: your 76 px is the laugh's; spoken 70. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 SENT 5:05 PM MT Dec 12, high priority, delivered; one sheet attached from /dev/shm/s1/b7255 (not committed).
+
+## Mail on B7265, words committed before sending, 5:48 PM MT Dec 12 (149 words by wc -w)
+
+B7265 answered, item 278: one proposal. Clock 5:48 PM MT; root free 2209 MB. No start, no make, no count.
+MISSES FIRST. I looked up names and numbers in the join's tree; no picture opened. No pose at tick 71 is held: each cheek is taken by a box. The sum is a model.
+READ FIRST, by file: cheek's and forehead's texels in db9ba1f1's colour picture; the still's patch with curve and gain taken back; the cheek lit as the forehead, dimmed. Rule: TEXTURE, SHADE AND CURVE, SHADE'S OWN COLOUR, NOT NAMED. Forecast: not TEXTURE. Bound 20 minutes.
+LEAST CHANGE: if TEXTURE, a scratch film head, one make, one start; 3,142 to under 800. If SHADE, one number (the page's feltStrength 0.14), not mine.
+Guard: 76ae4be2 is the still; the tree 0743e0b4. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
