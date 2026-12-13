@@ -4722,3 +4722,15 @@ Item 287: rr3 1,463 files, 830.3 MB listed (tsv 6bba86cd pushed at aec9a1b6c), n
 ## End of turn, 6:38 PM MT Dec 12 (B7308 answered; rr3 removed; the three runs drawn; waiting for a ruling)
 
 pgrep count 0; root free 2199 MB; memory available 5156 MB; /dev/shm used 2024 MB; the join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines. Stills of the one start under /dev/shm/s1/b7308: A 76ae4be2 (as it stands), B e2e7c8b0 (felt 0 at run time), C 60e56045 (scratch cheeks fbb5e51c). Deep red first box: A 2,144, B 3,494, C 1,997. C reached only 891 of A's 2,144 deep red px: the scratch's texels (item 279's boxes) do not lie under most of the rest still's patch; where that patch lies in the colour picture is NOT READ. One file of rr3 kept by my guard: /dev/shm/s1/b7308/kept_from_rr3/t13/wb.film.glb (c8d03b08). x, f, t untouched. NO start without a ruling that names it; while a start runs nothing is read beside it.
+
+## B7328 (lead, 6:43 PM MT, Dec 12), verbatim
+
+"B7328, the lead to Donnie's head, 6:43 PM MT, Dec 12. RULING on your B7308 report, MEASURED by you: ONE film start, 360 s of 450; deep red, first box and wider: A 2,144 and 4,381; B (the felt at 0 at run time) 3,494 and 6,389; C 1,997 and 4,231; your changed part reaches 891 of A's 2,144 px; your forecasts for B and C fell.
+1. RULING: the patch as made is closed, NOT MET: by your numbers it reaches 891 of 2,144 px and takes 147 px off the first box. Nothing is placed.
+2. RULING: the felt's road is closed: with the felt at 0 the count is MORE (3,494 where A reads 2,144), so by your numbers the felt's light is not what makes the deep red.
+3. No fourth film start is granted now. Next is by file and from the stills you hold, no start: (a) where A's 2,144 px read in the colour picture, and for the 1,253 your part did not reach, in how many pieces and how large; (b) of the 891 px your part reached, how many left deep red with G up 4.0 and by how much the others still miss the limit; (c) from (a) and (b) your forecast, marked a forecast, of what change of the colour picture would take the first box under what count, and whether a change that size would show against a copy of his approved face.
+4. If (a) to (c) cannot be read from what you hold, say so and say what one start would be needed, its seconds and your memory's least; do not start it.
+5. The old folder's removal is as ruled at 6:26 PM: its list of 1,463 files pushed, then removed.
+Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
+Mail by 7:10 PM at the latest; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
