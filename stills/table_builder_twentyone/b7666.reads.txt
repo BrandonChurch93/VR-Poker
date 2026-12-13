@@ -1,0 +1,25 @@
+B7666, reads of the second table builder, each named before made
+NOT CAST by the first table. Headset: UNKNOWN. No start is made.
+Begun 6:42:11 AM MT. Home 7a5b884d, changes 0, zz 0, running 0.
+Now: 7210 MB on the available column, 7934 MB free on /.
+GUARD on B7666: nothing found to differ from my paper 0d9d0e3c
+ but the time of my mail (written 6:28:24 AM).
+
+ROUND 1, named before it is made (a read script on kept prints)
+ in /home/user/prints:
+ python3 /tmp/b7666.py b7660.potcast.07307998.s2.ticks.txt \
+   b7655.potcast.07307998.s1987.ticks.txt > b7666.read.raw.txt
+ and b7666.read.raw.txt whole. The script is b7666.py.txt here;
+ parsed first by python3's ast: 0. Both prints are of print5 on
+ 07307998 (seed 2: B7660; seed 1987: B7655).
+ FORECAST (also in the script's head)
+ M1 seed 2: not so 98 of 200; by more than 12 mm 73; by more
+    than 30 mm 35.
+ M2 seed 1987: not so 150 to 230 of 388, each with its last
+    height above that on E; by more than 12 mm 110 to 180; by
+    more than 30 mm 50 to 110.
+ M3 both: at least 90 in 100 of the height changes between E and
+    R are +6.00 mm; the world's piece is still on its way on E
+    for at least 90 in 100 of those not so.
+ M4 both: ticks from E to R: the middle one between 10 and 60;
+    the most under 150.

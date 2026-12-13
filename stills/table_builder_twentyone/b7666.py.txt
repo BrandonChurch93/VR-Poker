@@ -1,0 +1,57 @@
+# B7666 (6)(i)(ii): a read over KEPT prints, no start. For each print: of its pieces, how many are not at their last
+# drawn height on E (the tick a piece is first drawn at its last drawn place, flat), by how much, how many ticks each
+# takes from E to its last height (R = the tick after the last tick it is drawn off that height), and in what steps.
+# Run in /home/user/prints:
+#   python3 /tmp/b7666.py b7660.potcast.07307998.s2.ticks.txt b7655.potcast.07307998.s1987.ticks.txt
+# FORECAST, pushed before it is run:
+#  M1 seed 2: not so 98 of 200; by more than 12 mm 73; by more than 30 mm 35.
+#  M2 seed 1987: not so 150 to 230 of 388, each with its last height above that on E; by more than 12 mm 110 to 180;
+#     by more than 30 mm 50 to 110.
+#  M3 both: at least 90 in 100 of the height changes between E and R are +6.00 mm; the world's piece is still on its
+#     way on E for at least 90 in 100 of those not so.
+#  M4 both: ticks from E to R: the middle one between 10 and 60; the most under 150.
+import sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=dict(name=c[0].split(' ',3)[3],rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: d=tuple(float(v) for v in c[4].split(',')); w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=dict(d=d,w=w,path=c[6])
+    return pots
+def mid(v): v=sorted(v); return v[len(v)//2] if v else None
+for F in sys.argv[1:]:
+    n=0; gaps=[]; ticks=[]; nch=[]; six=allch=0; other=defaultdict(int); onway=0; left=0; worst=None; wy=0; perpot=defaultdict(lambda:[0,0])
+    for p in load(F):
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]['d']; n+=1; perpot[p['name']][1]+=1
+            E=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+            g=fin[1]-r[E]['d'][1]
+            if abs(g)<0.015: continue
+            perpot[p['name']][0]+=1
+            off=[t for t in ts if t>=E and abs(r[t]['d'][1]-fin[1])>=0.015]
+            R=next(t for t in ts if t>off[-1]); gaps.append(g); ticks.append(R-E)
+            if r[E]['path']=='path': onway+=1
+            if abs(r[E]['d'][1]-r[E]['w'][1])<0.015: wy+=1
+            if any(abs(r[t]['d'][0]-fin[0])>=0.005 or abs(r[t]['d'][2]-fin[2])>=0.005 for t in ts if t>E): left+=1
+            seq=[]; k=0; prev=r[E]['d'][1]
+            for t in ts:
+                if t<=E or t>R: continue
+                dy=r[t]['d'][1]-prev; prev=r[t]['d'][1]
+                if abs(dy)<0.005: continue
+                k+=1; allch+=1; seq.append('%d:%+.2f'%(t-E,dy))
+                if abs(dy-6)<0.015: six+=1
+                else: other[round(dy,1)]+=1
+            nch.append(k)
+            if worst is None or g>worst[0]: worst=(g,a.replace('stack.',''),p['name'],E,R,seq)
+    print('PRINT %s'%F)
+    print(' pieces %d | not at the last drawn height on E: %d | last above on E: %d, below: %d'%(n,len(gaps),sum(1 for g in gaps if g>0),sum(1 for g in gaps if g<0)))
+    print(' by more than 6 mm: %d | more than 12 mm: %d | more than 30 mm: %d | more than 60 mm: %d | the most: %.2f mm | the middle one: %.2f mm'%(sum(1 for g in gaps if abs(g)>6.015),sum(1 for g in gaps if abs(g)>12.015),sum(1 for g in gaps if abs(g)>30.015),sum(1 for g in gaps if abs(g)>60.015),max(abs(g) for g in gaps),mid([abs(g) for g in gaps])))
+    print(' ticks from E to R: the least %d, the middle one %d, the most %d | up to 10: %d, 11 to 30: %d, 31 to 60: %d, over 60: %d'%(min(ticks),mid(ticks),max(ticks),sum(1 for t in ticks if t<=10),sum(1 for t in ticks if 10<t<=30),sum(1 for t in ticks if 30<t<=60),sum(1 for t in ticks if t>60)))
+    print(' height changes between E and R: %d, of them +6.00 mm: %d | others (mm: count): %s'%(allch,six,dict(sorted(other.items(),key=lambda x:-x[1])[:8])))
+    print(' changes a piece: the middle one %d, the most %d | world still on its way on E: %d of %d | drawn height on E = world height on E: %d | drawn leaves the flat place after E: %d'%(mid(nch),max(nch),onway,len(gaps),wy,left))
+    print(' pots with one not so or more: %d of %d'%(sum(1 for v in perpot.values() if v[0]>0),len(perpot)))
+    print(' the most: %s of %s | %.2f mm | E %d, R %d | changes (ticks after E:mm): %s'%(worst[1],worst[2],worst[0],worst[3],worst[4],' '.join(worst[5][:24])))
