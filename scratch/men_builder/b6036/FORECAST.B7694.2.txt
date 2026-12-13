@@ -1,0 +1,8 @@
+FORECAST.B7694.2, the men's builder, 7:49 AM MT, Dec 13. Pushed before any read. Reading only; no start.
+MISS of FORECAST.B7694.1: R1 and R3 named 07307998 as a tree I could read. It is NOT in my store (git: invalid object name; five lines of fatal printed, nothing read). ls-remote prints it as the head of agent/whole-game-upper, agent/whole-game-upper-unread-2 and agent/whole-game-local-not-offered-3. B6354 bars a fetch, so the read ON 07307998 is NOT DONE by name. Unforecast small reads I ran to find this: git rev-parse --disambiguate=0730 and =0743, git log --oneline -6 de06a74e, git merge-base and rev-parse of origin/main, one rg over my own papers' names (no such file), git cat-file -t, git ls-remote origin | rg '^07307998'.
+DECIDED (B: never wait): the same reads on my checkout de06a74e as it is (0743e0b4 joined, then my two scratch commits). Whether the files differ on 07307998: NOT READ.
+R1'. cat -n tests/scene.sal.ended-pace.test.ts (whole file, every line numbered); wc -l; rg -n '24' over it; git diff --stat 0743e0b4 de06a74e -- tests/scene.sal.ended-pace.test.ts (0 lines forecast: my scratch did not touch it).
+   Forecast as R1: 60 to 200 lines; describe naming 24 at l.55; 24 as a number inside an expect on 1 to 4 lines (lean, not known).
+R2. As FORECAST.B7694.1 R2, unchanged (my own words file and kept print).
+R3'. git ls-files | rg -n 'handsteps\.ts|money\.ts|onmove\.ts' : each path so named. Forecast 3 to 6 lines under src/. The files and lines go into FORECAST.B7694.3 before any is opened.
+Cost: 0 starts, under 5 s. Processes: git, cat, wc, rg, sed, date.
