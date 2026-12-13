@@ -46,3 +46,12 @@ What would make them fall: (L1) if a part 4 row holds another colour than part 4
 not the mix of parts make the px); (L2) if part 3's rows are as dark as part 4's or darker (then the mixed triangles
 are not lighter by their rows, and the 34 px are lighter for another reason); (L3) if film's rows differ from
 rough's part 4 rows (then the tiers' point colours differ at this place); (L4) follows from them.
+
+## Added 9:24 PM MT, after the read (the lines above are left as they were)
+
+- FAULT, mine, said, not mended: the words above call `/dev/shm/c79` "the pair's tree". It is not. Its work tree
+  stands on d3a519d4e, and 24 files of `src` differ between it and the pair 0743e0b4, among them
+  `src/world/lights.ts`, `src/faces/head.ts`, `src/capture/api.ts`. So the line numbers above for `lights.ts`
+  (580 to 588, 1050 to 1056, 1326 to 1348) are d3a519d4e's, not the pair's. The pair's own numbers are in
+  `PAPER_b7403.md`, read from the pair's blob. The read of (5) itself took both head files by their hashes and is
+  not touched by this.
