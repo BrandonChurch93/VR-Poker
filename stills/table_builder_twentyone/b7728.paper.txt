@@ -1,0 +1,120 @@
+B7728: PAPER of the second table builder. Part 4 written 10:27:01 AM
+MT, Sunday 13 December, before the still's start; part 5 and 6 are
+added after it. Reading only; no start is made by part 4. Every
+number is MEASURED (command named), STATED or UNKNOWN; RECKONED means
+worked from rows of mine. Headset: UNKNOWN. NOT CAST by the first
+table. Nothing MET, chosen, named, offered or laid. FOUND, NOT
+MENDED. Each read was named first in b7728.reads.txt (beside this).
+Source is at the joined top 07307998.
+
+MY MISSES in this part
+ a. Three forecast lines of mine fell: "the way least 20 mm or more"
+    (17.38 and 13.63); "0 places beyond the pot's bound" as my
+    script asked it (9 and 27 by the rounding of my rows; 0 and 0 at
+    93.51); nothing else.
+ b. tickHz is not read: the by-file bound of (i) is in seconds.
+GUARD: nothing in B7728 found to differ from my paper.
+
+4 (i) THE COUNT
+ BY FILE (src/scenes/table/handsteps.ts): a stamped thing is drawn
+ riding in the man's hand, then "goes" from the let go (or the cut)
+ for goTicksBy(...) ticks, and is "landed" at move.to from the tick
+ leaves + ticks (l.300-308; landingTickOf l.312-317). The length is
+ no one number in the file: it is the man's steps' (touch, letGo,
+ arriveBy). The file's own bound: a stamp older than
+ STAMP_KEPT_SECONDS = 20 is taken off (l.336-337: "no hand's move
+ lasts so long"). The number of ticks in 20 s: NOT READ.
+ BY MY RAWS (python3 /tmp/b7728a.py and /tmp/b7728c.py on the page
+ raws of my stills): stack.Vince.4 is the 4th of a call of 4 of
+ Vince's, mvFirst 14276. At 14316 (40 ticks after) and 14320 (44
+ after) it is NOT drawn where its take has it, on either tree (off
+ by 450.29 and 280.65 mm). Stamped pot stacks that ARE drawn at
+ their take p, the soonest after their mvFirst in my raws: 97 ticks
+ (a call of 2 of Vince's, at count 13600), 239 (a bet of 2), 521 (a
+ raise of 4). So the count from which stack.Vince.4 is drawn lying:
+ after 14320; its exact count is UNKNOWN to my rows and raws.
+ THE POT TAKEN AWAY (grep -n '^PUSH' in the kept ticks prints):
+ "PUSH seed 2 Sal's pot at 15661 [alone]", the same on both trees.
+ Between 14,316 and 15,661: landing rows 0 (the next is 16,058),
+ rise rows 0 on both trees (awk on the rise prints).
+ THE ONE COUNT: 14900. It is 624 ticks after mvFirst (more than the
+ 521 after which a raise of 4 is drawn lying in my raws) and 761
+ ticks before the pot is taken away. That stack.Vince.4 is drawn
+ lying at 14900 is a FORECAST (N4 below), not a reading.
+
+4 (ii) THE OTHER 33 POT STACKS
+ At 14316 and at 14320, MEASURED from my raws on both trees: 30 of
+ the 34 pot stacks are drawn within 0.01 mm of their take p; the 4
+ that are not are the 4 of Vince's call (stack.Vince.9, .6, .7, .4;
+ mvNth 0 to 3), the same 4 on both trees. So of the other 33, 30
+ are drawn where their take has them and 3 are not.
+ At 14900: my raws do not hold that count: UNKNOWN before the
+ start; the still's page raw will hold it (N4).
+
+4 (iii) THE FREE PLACE OF NO CROSSING, from my kept rows alone
+ (python3 /tmp/b7728b.py; python3 /tmp/b7728b.py 93.51; on the raws
+ of B7715 3). A "place" is an x,z at which some stack landed that
+ night and where no stack of the book lies then; "no crossing": the
+ lander there, at the height the pile's rule gives, crosses no
+ stack at that height. Each landing taken by itself. RECKONED.
+                                       seed 2 (37)   1987 (80)
+  the way from where it lies today, mm
+   least                                  17.38        13.63
+   middle                                 43.91        43.91
+   most                                  106.84        79.54
+  the place from the felt's middle, mm
+   least / middle / most      44.09/76.37/93.50  44.09/93.50/93.50
+  it would lie higher than today       37 of 37     80 of 80
+  heights there, mm               761 to 809    761 to 815
+ THE POT'S BOUND AS A FILE GIVES IT: src/scenes/table/layout.ts
+ l.54 potDiscRadius: 0.125; src/scenes/table/money.ts l.109-113
+ potPlace(n) puts a piece's MIDDLE no farther from the felt's middle
+ than potDiscRadius less half a stack's short side: 125 - 31.5 =
+ 93.50 mm. HOW MANY LEAVE IT: 0 of 37 and 0 of 80 (asked at 93.51,
+ the 0.01 mm my rows are printed to; asked at 93.5 + 1e-9 the rows'
+ rounding gives 9 and 27 places and 1 and 3 landers of today, each
+ printed as 93.50). The places are the heap's own. A stack's
+ OUTLINE reaches past the 125 mm disc there, as today's do (half a
+ stack's long side is 67 mm): how far, NOT RECKONED.
+ A ROUTINE THAT FINDS A FREE PLACE, by file and line:
+  1. src/scenes/table/queries.ts l.450 freePlaceNear (placeNear),
+     l.452 letGoPlace, l.585 releaseTo, l.627 letFallToFreePlace,
+     l.672-679 the let-go's order. It is asked when a HAND lets a
+     thing go or is told a place.
+  2. src/scenes/table/money.ts l.199 freePotPlace(things, t, n): the
+     n-th heap place, or the next free of 96 (HEAP_TRIES, l.162).
+  3. src/scenes/table/letgo.ts l.2707 freeAt: a moved thing's first
+     free place, 32 ways by 1 mm.
+ WHY A POT'S LANDER DOES NOT PASS THROUGH THE FIRST: a man's money
+ goes to the pot by the table's own way (money.ts: freePotPlace,
+ then a path), not by a hand's let-go; and freePlaceNear's own head
+ says so (queries.ts l.447-448): "Its own man's piles are not read,
+ nor the pot for money: a stack is laid on his own money and into
+ the pot as before."
+ WHY THE SECOND DOES NOT PART TWO POT STACKS: by its head (money.ts
+ l.163-195) "free" is the piece's outline clear of what the heap
+ did NOT lay (things in the ring that are not the heap's) and of
+ the ranking and house cards; a piece of the heap holds only its
+ own place (HEAP_AT_M = 1e-6, l.160). The outlines of the heap's
+ own lying pieces are not read. The body of freePotPlace between
+ l.203 and l.235: NOT READ by me.
+
+4 (iv) FORECAST for the still of 5 (bash /tmp/b7728still.sh, sha256
+ 5eaa4fd5776adb089fc70f47406159bb6ca51c09943a87bdc159f8df7ac3e5ea;
+ the ONE count 14900; 13599457 detached, then 07307998 detached; no
+ file of either tree changed; bound 214 s; gate 5,000 MB available,
+ 2,000 MB on /; no retry; then python3 /tmp/b7728cut.py, no start):
+ N1 four processes EXIT 0; each takes at or under 15 s, each page at
+    or under 60 s; all at or under 150 s of the 214.
+ N2 available never under 5,000 MB.
+ N3 the take at 14900 has 34 pot stacks on both trees; highest
+    863.00 on 21 levels on H, 809.00 on 12 on 07307998;
+    stack.Vince.4 take p (83.11, 863.00, 42.83) on H and (83.11,
+    797.00, 42.83) on 07307998.
+ N4 all 34 pot stacks are drawn within 0.01 mm of their take p, on
+    both trees.
+ N5 stack.Vince.4 falls higher up the picture on H than on 07307998
+    by 55 to 80 px, and to the side by under 3 px.
+ N6 changes 0, zz 0, running 0 after; home 7a5b884d.
+ N7 whether a man's hand or arm lies over the pot in the picture at
+    14900: NOT FORECAST.

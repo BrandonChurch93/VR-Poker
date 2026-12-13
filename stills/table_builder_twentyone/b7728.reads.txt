@@ -197,3 +197,17 @@ ROUND 4c, named at 10:26:14 AM MT, not yet made
  (the cut, made from b7720cut.py), b7728jpg.py.txt (JPG copies for
  B7728 6; no start). Their forecasts and the ONE count go in the
  paper b7728.paper.txt, pushed before the start.
+
+ROUND 4c as read, written at 10:27:01 AM MT
+ at 93.51: 0 places and 0 landers of today beyond it on both
+ nights: FORECAST STOOD.
+ROUND 5, named at 10:27:01 AM MT, not yet made
+ 5a. THE ONE START (B7728 5): bash /tmp/b7728still.sh >
+     /home/user/prints/b7728.still.run.txt 2>&1, the available
+     column and / read just before and just after in the same
+     command. Forecast N1 to N7 in b7728.paper.txt, part 4 (iv).
+ 5b. python3 /tmp/b7728cut.py > b7728.cut.raw.txt (no start).
+ 5c. a look of my own, once, at the marked sheet of 14900.
+ 5d. python3 /tmp/b7728jpg.py > b7728.jpg.raw.txt (no start), and
+     ls -l of /home/user/stills/b7728/jpg (names with KEY left out).
+     FORECAST: 9 files, each under 1,000,000 bytes.
