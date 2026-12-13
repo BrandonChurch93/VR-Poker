@@ -6498,3 +6498,18 @@ any read: the under-run at 0.20 is carried to 0.15 two ways, as a
 ratio (already in 716 and 683) and as a plain count added to the
 reckoned 694 and 627; the span of the four is what stands, and if 719
 lies inside the span it is NOT CALLED.
+
+## B7619 5 (iv): the one new read tool, its rule and forecast, 4:16 AM MT Dec 13, before it runs
+
+b7619.driver.py (parsed once; it runs b7610.driver.py's own lines 14
+to 67 unchanged). Reads A (b7308), W (b7591), T and F (b7355), L20
+(b7610) and the fit; writes b7619_one_read.reads.json. Zero starts.
+Read so far by file (reads (a) to (c) are made): the wrap's string
+sits in the chunk every direct light passes; my reckoning widens his
+own top and his own man-fill alone. Forecast, a reckoning: on the
+CHEEK the drawn-only px outnumber the reckoned-only px by both rules;
+over half of the drawn-only px stand within 10 counts of 254 in the
+reckoned px (a small shortfall per px, not a class missed); px
+unclipped in both read a drawn level over the reckoned (median over
+1.00) on the CHEEK and under it (under 1.00) on the PATCH. Each line
+is said HELD or FELL by name.
