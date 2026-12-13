@@ -225,3 +225,30 @@ stack its outline crosses"); the change itself is not read.
     one is named the way goes over 31.5 mm at least once.
  H6 land, rise and ticks prints do NOT match 07307998's byte for
     byte (the land print); the x and z of each lander: NOT FORECAST.
+
+ROUND 8a as read, written at 10:05:09 AM MT, before any further start
+ by python3 /tmp/b7715t.py b7715.potcast.07307998.s2 (sha256 of the
+ script 024cadbd5ea4a752e42f7b93e1e93412203289da866414728f9e860858a0
+ 734b), over the landing rows of 07307998, seed 2:
+ rows 200: STOOD. Landers at 743.00: 12, each says felt: STOOD.
+ Landers above 743.00: 188; with 1 carrier 173, with 2 14, with 3 1;
+ with none 0: STOOD (T7 STOOD).
+ New with the lander BOTH 0, ONE 37, NEITHER 119: STOOD.
+ New with no lander: I wrote BOTH 2 NEITHER 2; the rows give BOTH 0,
+ ONE 0, NEITHER 0: FELL. The landing rows count only at a landing;
+ the 2 and 2 begun by a rise stand in the sum line and the pair rows
+ and not in a landing row. My forecast, not the print, was wrong.
+ The tallest height of the night 809.00 mm (at 3 landing rows, first
+ tick 14,311, last 14,316): STOOD (809.00 or more).
+ The way never over 31.5 mm: FELL. Least 3.56, middle 36.29, most
+ 63.58 mm over 204 carriers. A carrier holds the lander's middle in
+ its own outline of 134 x 63, so the way can pass half of 63.
+ So H5's second clause (the way over 31.5 at least once) is no test
+ now; it stays as pushed and is marked so in the paper.
+ More, as read: the most stacks in the pot at a landing 34 (first
+ tick 14,316, 12 levels, tallest then 809.00); the most at one level
+ over the night 7; the tallest lander 809.00, first tick 14,311
+ (stack.Vince.6 at 89.30,809.00,-27.70 on stack.You.9, way 14.97).
+ NEXT: start B, bash /tmp/b7715.sh 135994577fd929f61d2dcb374ff86ceed1
+ 6774d0, one process, bound 590 s, no retry; then 8b and the reads of
+ round 7 (7a to 7d) again on b7715.potcast.13599457.s2.
