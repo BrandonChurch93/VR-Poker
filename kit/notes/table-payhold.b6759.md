@@ -4819,3 +4819,37 @@ WHAT THE PAGE WILL DRAW (to be set beside the probe's rows of 45.71, another roa
 WHAT I DO NOT FORECAST: what an eye sees in the cut. Whether the cards under the top are hidden by the felt as it
 stood is what the strip is for. The frames hold Sal's head: they go to my stills branch, on no code branch; nothing
 is drawn in but the tick over each column. Nothing is named, offered or laid; no bar is called MET.
+
+### 45.74 (B7347 (4)): READING of the eye's strip of seed 1's fold (four starts, each exit 0)
+THE STRIP (it holds heads: on my stills branch alone, on no code or paper branch): stills/table_builder_twenty,
+commit ea096a6c71c54144b4b685612bd7d32d60839b9c on bcc7479e, path
+stills/table_builder_twenty/b7347.strip/fold.seed1.ticks10130.10136.10146.jpg (6,112 x 1,512, JPEG q90, 2,134,237 bytes,
+sha256 2c9685fd...) and its .record.json beside it (upper row 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 changes 0;
+lower row f4ea57888530ae308c5bc308208d8468d27a2f03 changes 0). Three columns, ticks 10,130, 10,136, 10,146; in each
+the seat's frame at 1,280 x 720 and beside it a cut of 240 x 240 px at three times, nearest neighbour; the cut's
+box is the same on both rows (at px 448,218; 434,242; 533,210). Drawn in: the tick over each column, nothing else.
+THE STARTS (MEASURED; forecast 45.73 pushed before the first, f6862076):
+ take on 0743e0b4: exit 0, 6.664 s (forecast 12, top 32, bound 40), 7:08:15 to 7:08:22 PM.
+ draw on 0743e0b4: exit 0, 34.009 s (forecast 59, top 79, bound 98); page open 9.9 s; stills 13.53, 3.75, 3.60 s.
+ take on f4ea5788: exit 0, 6.745 s, 7:09:15 to 7:09:22 PM.
+ draw on f4ea5788: exit 0, 31.934 s; page open 8.6 s; stills 13.52, 3.74, 3.44 s; ended 7:09:55 PM.
+ TOGETHER 79.352 s (forecast about 142, top 222). MY SECONDS WERE WIDE: the real is 0.56 of the forecast; a rough
+ still after the first takes 3.4 to 3.8 s here, not 12. By that pace all 31 steps on both trees are about 290 s.
+ / free: 1,942 MB before each, least 1,935 MB in a draw, 1,925 MB after the push. Memory available 7,402 to 7,427 MB.
+THE FORECAST'S LINES:
+ J1 HELD: the page drew card.23 on 0743e0b4 at (-200.8, 716.4, -126.5), (-217.8, 700.7, -29.2), (-1.1, 725.1,
+    -150.1) mm and on f4ea5788 at the same x and z with 740.1 mm: the probe's rows of 45.71, by another road.
+ J2 HELD: the three takes are the same bytes on the two trees (sha256 67610952..., ca39cd88..., 11b0ed95...).
+ J3 HELD: each start exit 0 inside its bound; each still's record names its full commit with changes 0.
+MEASURED ON THE STILLS (strip.py; px whose greatest channel differs by more than 8 of 255 between the two rows):
+ tick 10,130: 1,253 px, all inside the cut, 0 outside it in the frame of 921,600 px.
+ tick 10,136: 1,560 px, all inside the cut, 0 outside.
+ tick 10,146: 776 px, all inside the cut, 0 outside.
+ The ten drawn middles of the five cards (both trees) are inside the cut's box at each tick, 10 of 10.
+ By the camera's own numbers the cards' middles as it stood sit 9.2 to 9.9 px lower at 10,130, 16.6 to 17.3 px lower
+ at 10,136 and 4.0 to 6.1 px lower at 10,146 than with the floor.
+MY READ OF THE CUT (STATED, a builder's read, not the eye's): on the upper row I find no card back in the cut where
+ the five middles project, at any of the three ticks: felt is drawn there. On the lower row card backs are drawn
+ there at each of the three ticks; at 10,146 they lie partly behind the pot's bills.
+NOT DONE: 28 of the 31 steps (not drawn); the other 132 folds; film; a build; a reader. No bar is called MET.
+Nothing is named, offered or laid.
