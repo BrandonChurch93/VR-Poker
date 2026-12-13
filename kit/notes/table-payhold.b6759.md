@@ -7676,3 +7676,11 @@ W2. THE STAMP WAITS FOR A PUSH'S ACTION, the world unchanged: handsteps.ts l.432
 W3. THE TOP UP'S OWN HAND BRINGS IT (the men's file; I type nothing there and send him nothing): the top up's clip is given steps for the stack it brings out, so the stamp "by top up" finds a track. Lines: reach.ts l.408 to l.465, l.798 on, l.1054 to l.1057. Could break: tests/men.reach-aftertopup.test.ts; the wrist's 60; the men's rise; the held payments' rows untouched (the world unchanged). The watcher: the stack comes out with his hand and goes from it; the push after stays the body's alone.
 
 (iv) THE ONE START I WOULD NAME NEXT (not asked now): 07307998, the probe 5b900c30, seed 1987, Donnie, 38,860 to 38,980 (the span and bound of the kept reads of that seed). ONE process. Bound 82. Seconds 54, low 48, high 62 (kept: 55.08, 53.47). Lows: memory 6,750 MB (6,600 to 6,900), / 1,885 MB (1,870 to 1,900). It tries (ii) on the joined top for another man and seed. A. Donnie's payment after his top up goes alone, stamped by top up. B. a hand's steps carry it. C. no top up of his in the span. D. anything else. E. red of the probe. Forecast: A.
+
+## 45.140 After B7651's mail (5:29:48 AM): the NOT READ lines of 45.139, reads NAMED before they are made (5:31:00 AM MT). No start. Nothing typed.
+The mail said "24 lines" of 45.139: counted since by a second road (git diff --stat b24db567 53bcafc4: 24 insertions; wc -l of the draft: 24). It stands.
+Reads to be made now, on 07307998, writing nothing, no start, no file of a head, nothing under references/approved:
+R1. src/scenes/sal/puppet/system.ts and src/scenes/sal/puppet/respond.ts (and actions.ts if they send me there): the line that orders a man's two actions when man_tops_up and ante_paid fall on one game tick (NOT READ in 45.139 (i)).
+R2. src/scenes/sal/built/index.ts, by rg for registerReach, reach and giver alone (no line of a head read); src/game/game.ts and src/game/events.ts for who pays an ante and who can top up (NOT READ in 45.139 (ii): Sal).
+R3. src/scenes/table/onmove.ts and handsteps.ts once more for what is drawn when the stamp's action comes after the world's way is over (NOT READ in 45.139 (iii) W2).
+The answers go under this heading in a line of their own. No bar MET; nothing named, offered or laid.
