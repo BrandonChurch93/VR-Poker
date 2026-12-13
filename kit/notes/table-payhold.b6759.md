@@ -6898,3 +6898,15 @@ FORECAST, against kit/notes/b7574/c.c3d3f898.s3.Vince.txt, each part with what m
 NOT DONE: any start; C3; T1's line; the one line above; the 14 test files; a test of record; a build; film. The hold stays FOUND, NOT MENDED.
 
 Mended once after the push of 11fa434e (two line numbers I had not checked by grep): onmove.ts l.163, l.164 where I wrote l.165, l.166; onmove.ts l.103 where I wrote l.83 (twice). Nothing else changed.
+
+## 45.111 The one thing 45.110 (iii) did not rule out, read to its end by file: RULED OUT
+
+Written at 2:57:33 AM MT (clock read by the command that wrote this line). Zero starts, zero processes. Lines are of c3d3f898. Read only.
+- src/scenes/men/reach.ts l.58: PUSH_KINDS is "ante", "bet", "call", "raise". A top up is not in it.
+- reach.ts l.1101 (the namer's first line): a move whose kind is not in PUSH_KINDS is answered null.
+- handsteps.ts l.483: the move's kind is the stamp's `mvKind`. On counts 2 to 25 the stack carries the top up's stamp (the print
+  of 45.108: the ante's stamp is written on line 28,649, count 26).
+- onmove.ts l.85: with null answered, `withNamedTouch` gives back what it was given, which with the one line is null. l.103 is not reached.
+So by file the men's namer names no tick on counts 2 to 25, and part 2 of the forecast of 45.110 no longer rests on a guess of mine.
+Read beside it, cause still UNKNOWN: reach.ts l.718 takes for the wrist's way only stacks whose stamp's kind is in PUSH_KINDS.
+NOT DONE: as 45.110. The hold stays FOUND, NOT MENDED. No bar MET.
