@@ -1,0 +1,352 @@
+{
+ "what": "B7501 (4) and (5); the rule of STATE pushed before",
+ "setsPx": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "drawn": {
+  "A": {
+   "PATCH": {
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "H": 3.6954,
+    "clippedPx": 0,
+    "clippedInRed": 0,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 3.6954,
+    "pxNotClipped": 2011
+   },
+   "CHEEK": {
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "H": 1.9404,
+    "clippedPx": 466,
+    "clippedInRed": 466,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 2.0796,
+    "pxNotClipped": 1061
+   },
+   "PATCH_over_CHEEK": 1.9045
+  },
+  "K": {
+   "PATCH": {
+    "means": [
+     109.2,
+     43.0,
+     30.5
+    ],
+    "H": 6.3342,
+    "clippedPx": 0,
+    "clippedInRed": 0,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 6.3342,
+    "pxNotClipped": 2011
+   },
+   "CHEEK": {
+    "means": [
+     220.7,
+     129.4,
+     100.8
+    ],
+    "H": 3.1773,
+    "clippedPx": 8,
+    "clippedInRed": 8,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 3.1871,
+    "pxNotClipped": 1519
+   },
+   "PATCH_over_CHEEK": 1.9936
+  },
+  "X": {
+   "PATCH": {
+    "means": [
+     155.2,
+     83.2,
+     57.8
+    ],
+    "H": 3.715,
+    "clippedPx": 0,
+    "clippedInRed": 0,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 3.715,
+    "pxNotClipped": 2011
+   },
+   "CHEEK": {
+    "means": [
+     243.6,
+     180.1,
+     149.4
+    ],
+    "H": 1.9452,
+    "clippedPx": 466,
+    "clippedInRed": 466,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 2.0894,
+    "pxNotClipped": 1061
+   },
+   "PATCH_over_CHEEK": 1.9098
+  },
+  "Y": {
+   "PATCH": {
+    "means": [
+     161.0,
+     87.4,
+     61.1
+    ],
+    "H": 3.6889,
+    "clippedPx": 0,
+    "clippedInRed": 0,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 3.6889,
+    "pxNotClipped": 2011
+   },
+   "CHEEK": {
+    "means": [
+     244.7,
+     181.5,
+     150.8
+    ],
+    "H": 1.936,
+    "clippedPx": 476,
+    "clippedInRed": 476,
+    "clippedInGreen": 0,
+    "H_ofPxNotClipped": 2.0772,
+    "pxNotClipped": 1051
+   },
+   "PATCH_over_CHEEK": 1.9054
+  }
+ },
+ "P3": {
+  "baseFromTheRecordsRoundedNumbersSame": true,
+  "baseAgain": {
+   "PATCH": [
+    1123,
+    1202,
+    291,
+    352
+   ],
+   "CHEEK": [
+    1089,
+    1150,
+    266,
+    355
+   ]
+  },
+  "scaleBase_px_per_mm": 0.9259,
+  "scaleWithTheTip_px_per_mm": 0.9344,
+  "reads": {
+   "base": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1123,
+      1202,
+      291,
+      352
+     ],
+     "px": 4960,
+     "H": 1.7922,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.7922,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1089,
+      1150,
+      266,
+      355
+     ],
+     "px": 5580,
+     "H": 1.8205,
+     "clippedPx": 0,
+     "notSkinLikePx": 235,
+     "H_skinLikeOnly": 1.8173,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.9845,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.9862,
+    "bothSkinLikeOnly": 0.9862,
+    "under_1_10": true
+   },
+   "moved -1 col +3 rows (toward the tip)": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1122,
+      1201,
+      294,
+      355
+     ],
+     "px": 4960,
+     "H": 1.7892,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.7892,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1088,
+      1149,
+      269,
+      358
+     ],
+     "px": 5580,
+     "H": 1.827,
+     "clippedPx": 0,
+     "notSkinLikePx": 247,
+     "H_skinLikeOnly": 1.8238,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.9793,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.981,
+    "bothSkinLikeOnly": 0.981,
+    "under_1_10": true
+   },
+   "moved +1 col -3 rows": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1124,
+      1203,
+      288,
+      349
+     ],
+     "px": 4960,
+     "H": 1.7947,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.7947,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1090,
+      1151,
+      263,
+      352
+     ],
+     "px": 5580,
+     "H": 1.8144,
+     "clippedPx": 0,
+     "notSkinLikePx": 219,
+     "H_skinLikeOnly": 1.8111,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.9891,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.9909,
+    "bothSkinLikeOnly": 0.9909,
+    "under_1_10": true
+   },
+   "moved -1 col -3 rows": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1122,
+      1201,
+      288,
+      349
+     ],
+     "px": 4960,
+     "H": 1.797,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.797,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1088,
+      1149,
+      263,
+      352
+     ],
+     "px": 5580,
+     "H": 1.8141,
+     "clippedPx": 0,
+     "notSkinLikePx": 247,
+     "H_skinLikeOnly": 1.8108,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.9906,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.9924,
+    "bothSkinLikeOnly": 0.9924,
+    "under_1_10": true
+   },
+   "moved +1 col +3 rows": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1124,
+      1203,
+      294,
+      355
+     ],
+     "px": 4960,
+     "H": 1.7874,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.7874,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1090,
+      1151,
+      269,
+      358
+     ],
+     "px": 5580,
+     "H": 1.8261,
+     "clippedPx": 0,
+     "notSkinLikePx": 219,
+     "H_skinLikeOnly": 1.8229,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.9788,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.9805,
+    "bothSkinLikeOnly": 0.9805,
+    "under_1_10": true
+   },
+   "marks made again, tip (1055, 298)": {
+    "PATCH": {
+     "box_c0_c1_r0_r1": [
+      1123,
+      1202,
+      294,
+      356
+     ],
+     "px": 5040,
+     "H": 1.7881,
+     "clippedPx": 0,
+     "notSkinLikePx": 0,
+     "H_skinLikeOnly": 1.7881,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "CHEEK": {
+     "box_c0_c1_r0_r1": [
+      1088,
+      1150,
+      269,
+      359
+     ],
+     "px": 5733,
+     "H": 1.8246,
+     "clippedPx": 0,
+     "notSkinLikePx": 247,
+     "H_skinLikeOnly": 1.8215,
+     "clippedPx_skinLikeOnly": 0
+    },
+    "PATCH_over_CHEEK": 0.98,
+    "PATCH_over_CHEEK_skinLikeOnly": 0.9817,
+    "bothSkinLikeOnly": 0.9817,
+    "under_1_10": true
+   }
+  },
+  "allUnder_1_10": true
+ },
+ "seconds": 1.8
+}

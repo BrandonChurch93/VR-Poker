@@ -17669,3 +17669,75 @@ WHAT IT CANNOT GIVE: what F3 would show; hair, ear or
 moustache px told apart from skin inside a box; a mend.
 Nothing is asked to be mended. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7501 (4) and (5): the drawn two alone beside P3's, and the boxes moved, written 11:43 PM MT Dec 12: item 302
+MY MISSES FIRST. (1) SECONDS: 1.8 by the tool, under my low of
+2: that forecast FELL, under the low. (2) "Its 235 px not
+skin-like" holds for the base box alone; the count moves with
+the box, 219 to 247. (3) The CHEEK's "px not clipped" are
+another, dimmer part of the set: second-rank; they do not say
+what the clipped px would read without the clip. (4) The read
+"marks made again" is reckoned from the record's numbers
+rounded to 0.1 mm; the base made again from them gave the same
+two boxes. (5) K's clipped count: I said 60, it is 8 (inside
+my held range, far from my number).
+GUARD: nothing in B7501 differs from my paper.
+THE READ: rule's change, forecast and tool at 8aa174ff9 before
+it; one run, exit 0, 1.8 s; no start; no new draw. Record:
+b7501_one_read.reads.json.
+B7501 4, AS DRAWN after the tone step, on the sets of item
+296: red over green, clipped px (all of them in red; none in
+green).
+A, as it stands: PATCH 3.6954, clipped 0 of 2,011. CHEEK
+1.9404, clipped 466 of 1,527.
+K, the grade off: PATCH 6.3342, clipped 0. CHEEK 3.1773,
+clipped 8.
+X, the felt term at 0: PATCH 3.7150, clipped 0. CHEEK 1.9452,
+clipped 466.
+Y, no shadows: PATCH 3.6889, clipped 0. CHEEK 1.9360, clipped
+476.
+BESIDE P3's (PATCH 1.7922, CHEEK 1.8205), drawn over P3's own:
+A: PATCH 2.062 times, CHEEK 1.066 times. K: 3.534, 1.745. X:
+2.073, 1.068. Y: 2.058, 1.063.
+Second-rank: the CHEEK's 1,061 px of A that are not clipped
+read 2.0796, that is 1.142 times P3's.
+ONE LINE of 4: the PATCH stands further from P3's own number
+in every kept still; in A it is drawn 2.06 times as red over
+green as P3's, the CHEEK 1.07 times. The CHEEK is not drawn
+paler than P3's: it is drawn a little redder, and the clip (it
+cuts red alone) makes its 1.9404 a floor. So by this reading
+the draw moves the PATCH; the cheek stands near P3's. A
+READING: P3 is painted and evenly lit; K is not the page as it
+stands.
+B7501 5, on my kept copy of P3 alone: PATCH | CHEEK | CHEEK
+skin-like only; PATCH over CHEEK (all px | CHEEK skin-like
+only). Clipped px 0 in every box.
+Base, as item 301: 1.7922 | 1.8205 | 1.8173; 0.9845 | 0.9862.
+Moved -1 col +3 rows (toward the tip): 1.7892 | 1.8270 |
+1.8238; 0.9793 | 0.9810.
+Moved +1 col -3 rows: 1.7947 | 1.8144 | 1.8111; 0.9891 |
+0.9909.
+Moved -1 col -3 rows: 1.7970 | 1.8141 | 1.8108; 0.9906 |
+0.9924.
+Moved +1 col +3 rows: 1.7874 | 1.8261 | 1.8229; 0.9788 |
+0.9805.
+Marks made again from the tip (1055, 298), mean scale 0.9344
+px per mm (base 0.9259): PATCH px 1123..1202 by 294..356,
+CHEEK px 1088..1150 by 269..359: 1.7881 | 1.8246 | 1.8215;
+0.9800 | 0.9817.
+The PATCH's box holds no px that is not skin-like in any read.
+ONE LINE of 5: PATCH over CHEEK stays UNDER 1.10 in each of
+the six reads, with and without the CHEEK's px not skin-like:
+0.979 to 0.992.
+AGAINST THE FORECAST: seconds FELL (1.8 under 2). All others
+HELD: PATCH clipped 0 in the four stills; CHEEK clipped 466,
+8, 466, 476 (said 466, 60, 450, 475); no green clipped; the
+CHEEK's px not clipped 2.0796 (said 2.05); base the same;
+PATCH 1.787 to 1.797 (said 1.78 to 1.81); CHEEK 1.814 to 1.827
+(1.80 to 1.84); skin-like within 0.004 (0.01); ratio 0.979 to
+0.992 (0.97 to 1.00); clipped 0.
+WHAT IT CANNOT GIVE: what the page would draw at the CHEEK
+without the clip; whether P3's even light is the film's; what
+F3 would show; a mend. Nothing is asked to be mended. Nothing
+MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

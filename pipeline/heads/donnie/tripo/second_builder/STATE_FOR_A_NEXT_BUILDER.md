@@ -5607,3 +5607,7 @@ over CHEEK 0.97 to 1.00 in all; all under 1.10; clipped 0.
 Seconds: low 2, high 10, bound 60.
 WHAT IT CANNOT GIVE: what the page would draw at the CHEEK
 without the clip; whether P3's even light is the film's; F3.
+
+## B7501 (4) and (5): the read's result against the forecast, 11:43 PM MT Dec 12 (B7501; item 302)
+
+Item 302 holds it. (4) As drawn, still A: PATCH 3.6954 (clipped 0), CHEEK 1.9404 (clipped 466, all in red); over P3's own: PATCH 2.062 times, CHEEK 1.066 times. K 3.534 and 1.745; X 2.073 and 1.068; Y 2.058 and 1.063. The PATCH stands further in every kept still. (5) Six reads on the kept copy of P3 (base; four moves of 1 col and 3 rows; the marks made again from the tip 1055, 298): PATCH over CHEEK 0.979 to 0.992, with and without the CHEEK's px not skin-like: all under 1.10. Forecast of seconds FELL (1.8 under 2); the others HELD. Record b7501_one_read.reads.json. No start and no further read of a copy stands granted.
