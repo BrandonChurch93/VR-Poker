@@ -1,0 +1,70 @@
+K7380 R1 counts the print holds, 92376 to 92396: 92376 92380 92381 92382 92383 92384 92388 92392 92396
+K7380 R1 count | span | as it stood: head, neck, chest deg | way A: head, neck, chest deg
+K7380 R1 92380 | four counts, from 92376 | 12.91 12.19 11.97 | 4.76 3.02 2.49
+K7380 R1 92381 | one count | 0.40 0.16 0.00 | 0.40 0.16 0.00
+K7380 R1 92382 | one count | 0.15 0.06 0.00 | 0.15 0.06 0.00
+K7380 R1 92383 | one count | 0.14 0.06 0.00 | 0.14 0.06 0.00
+K7380 R1 92384 | one count | 0.41 0.17 0.00 | 3.40 3.16 3.00
+K7380 R1 92388 | four counts, from 92384 | 0.80 0.23 0.67 | 3.37 2.59 2.06
+K7380 R1 92392 | four counts, from 92388 | 11.94 11.84 11.93 | 10.57 10.23 10.18
+K7380 R1 92396 | four counts, from 92392 | 2.28 1.26 1.67 | 2.95 1.18 0.50
+K7380 R1 GREATEST stood, head bone, over four counts: 12.91 deg on 92380
+K7380 R1 GREATEST stood, head bone, over one count: 0.41 deg on 92384
+K7380 R1 GREATEST stood, neck bone, over four counts: 12.19 deg on 92380
+K7380 R1 GREATEST stood, neck bone, over one count: 0.17 deg on 92384
+K7380 R1 GREATEST wayA, head bone, over four counts: 10.57 deg on 92392
+K7380 R1 GREATEST wayA, head bone, over one count: 3.40 deg on 92384
+K7380 R1 GREATEST wayA, neck bone, over four counts: 10.23 deg on 92392
+K7380 R1 GREATEST wayA, neck bone, over one count: 3.16 deg on 92384
+K7380 R2 stood 92381 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 22 (over 8: 0, over 32: 0), in 4 groups
+K7380 R2   group of 15 px: x 651 to 657, y 426 to 433 of the still; largest channel step 1
+K7380 R2   group of 5 px: x 648 to 649, y 429 to 432 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 659 to 659, y 433 to 433 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 651 to 651, y 431 to 431 of the still; largest channel step 1
+K7380 R2 stood 92382 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 25 (over 8: 0, over 32: 0), in 7 groups
+K7380 R2   group of 15 px: x 651 to 657, y 426 to 432 of the still; largest channel step 1
+K7380 R2   group of 4 px: x 648 to 649, y 429 to 432 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 659 to 660, y 433 to 434 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 651 to 651, y 431 to 431 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 650 to 650, y 425 to 425 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 646 to 646, y 432 to 432 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 646 to 646, y 430 to 430 of the still; largest channel step 1
+K7380 R2 stood 92383 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 30 (over 8: 0, over 32: 0), in 7 groups
+K7380 R2   group of 16 px: x 651 to 657, y 426 to 432 of the still; largest channel step 1
+K7380 R2   group of 8 px: x 646 to 649, y 429 to 432 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 659 to 660, y 433 to 434 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 651 to 651, y 431 to 431 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 650 to 650, y 425 to 425 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 646 to 646, y 430 to 430 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 644 to 644, y 431 to 431 of the still; largest channel step 1
+K7380 R2   cut for the eye r2.stood.92383.x4.png: the still x 632 to 672, y 413 to 446 at 4 times; left as drawn, right the differing px in red
+K7380 R2 wayA 92381 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 318 (over 8: 9, over 32: 0), in 8 groups
+K7380 R2   group of 298 px: x 618 to 697, y 425 to 434 of the still; largest channel step 32
+K7380 R2   group of 7 px: x 645 to 648, y 438 to 441 of the still; largest channel step 1
+K7380 R2   group of 4 px: x 645 to 648, y 447 to 448 of the still; largest channel step 1
+K7380 R2   group of 3 px: x 646 to 648, y 444 to 444 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 650 to 651, y 446 to 446 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 642 to 643, y 447 to 447 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 683 to 683, y 425 to 425 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 642 to 642, y 443 to 443 of the still; largest channel step 1
+K7380 R2 wayA 92382 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 361 (over 8: 10, over 32: 2), in 7 groups
+K7380 R2   group of 332 px: x 618 to 697, y 425 to 434 of the still; largest channel step 62
+K7380 R2   group of 11 px: x 644 to 648, y 438 to 441 of the still; largest channel step 1
+K7380 R2   group of 9 px: x 642 to 648, y 446 to 448 of the still; largest channel step 1
+K7380 R2   group of 5 px: x 644 to 648, y 444 to 444 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 650 to 651, y 446 to 446 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 683 to 683, y 425 to 425 of the still; largest channel step 1
+K7380 R2   group of 1 px: x 642 to 642, y 443 to 443 of the still; largest channel step 1
+K7380 R2 wayA 92383 against 92380, the part x 520 to 880, y 425 to 600: px over 0: 386 (over 8: 12, over 32: 3), in 5 groups
+K7380 R2   group of 352 px: x 617 to 697, y 425 to 434 of the still; largest channel step 63
+K7380 R2   group of 13 px: x 643 to 648, y 438 to 441 of the still; largest channel step 1
+K7380 R2   group of 12 px: x 642 to 648, y 446 to 448 of the still; largest channel step 1
+K7380 R2   group of 7 px: x 642 to 648, y 443 to 444 of the still; largest channel step 1
+K7380 R2   group of 2 px: x 650 to 651, y 446 to 446 of the still; largest channel step 1
+K7380 R2   cut for the eye r2.wayA.92383.x4.png: the still x 605 to 709, y 413 to 460 at 4 times; left as drawn, right the differing px in red
+K7380 R3 way A unit print, cut 18924: body.mount turn a puppet step, deg (count action* = cut): 18904 laugh 11.48 | 18908 laugh 0.66 | 18912 laugh 0.28 | 18916 laugh 0.00 | 18920 laugh 13.11 | 18924 idle* 0.97 | 18928 idle* 0.90 | 18932 idle* 0.96 | 18936 idle* 4.09 | 18940 idle* 1.92 | 18944 ante 0.12 | 18948 ante 0.40 | 18952 ante 1.14 | 18956 ante 2.37 | 18960 ante 3.56 | 18964 ante 4.74
+K7380 R3 as it stood unit print (B7326), cut 18924, keys ['action', 'cut', 'laid', 'line', 'lineUntil', 'pitch', 't']: 18916 laugh pitch -7.40 | 18920 laugh pitch -2.26 | 18924 idle* pitch -2.21 | 18928 idle* pitch -1.39 | 18932 idle* pitch -0.72 | 18936 idle* pitch 1.30 | 18940 idle* pitch 1.12 | 18944 ante pitch 1.19 | 18948 ante pitch 1.48 | 18952 ante pitch 2.49 | 18956 ante pitch 4.81 | 18960 ante pitch 8.29 | 18964 ante pitch 12.68
+K7380 R3 way A unit print, cut 19784: body.mount turn a puppet step, deg (count action* = cut): 19764 laugh 0.00 | 19768 laugh 0.10 | 19772 laugh 0.00 | 19776 laugh 0.00 | 19780 laugh 0.19 | 19784 idle* 0.06 | 19788 idle* 0.47 | 19792 idle* 2.71 | 19796 idle* 0.99 | 19800 idle* 1.06 | 19804 idle* 6.58 | 19808 idle* 1.68 | 19812 idle* 1.87 | 19816 idle* 0.61 | 19820 idle* 4.60 | 19824 idle* 0.72
+K7380 R3 as it stood unit print (B7326), cut 19784, keys ['action', 'cut', 'laid', 'line', 'lineUntil', 'pitch', 't']: 19776 laugh pitch -2.00 | 19780 laugh pitch -2.19 | 19784 idle* pitch -2.25 | 19788 idle* pitch -1.79 | 19792 idle* pitch 0.92 | 19796 idle* pitch -0.07 | 19800 idle* pitch -1.13 | 19804 idle* pitch 5.45 | 19808 idle* pitch 7.13 | 19812 idle* pitch 5.25 | 19816 idle* pitch 4.64 | 19820 idle* pitch 9.24 | 19824 idle* pitch 8.52
+K7380 R3 way A unit print, cut 92380: body.mount turn a puppet step, deg (count action* = cut): 92360 idle 0.00 | 92364 laugh 0.33 | 92368 laugh 5.56 | 92372 laugh 11.82 | 92376 laugh 11.99 | 92380 call* 8.14 | 92384 call* 2.70 | 92388 call* 6.62 | 92392 call* 9.73 | 92396 call* 2.37 | 92400 call* 4.08 | 92404 call* 4.82 | 92408 call* 11.51 | 92412 call* 2.88 | 92416 call* 0.93 | 92420 call* 0.01
+K7380 R3 as it stood unit print (B7326), cut 92380, keys ['action', 'cut', 'laid', 'line', 'lineUntil', 'pitch', 't']: 92372 laugh pitch 14.00 | 92376 laugh pitch 3.00 | 92380 call* pitch -12.11 | 92384 call* pitch -7.54 | 92388 call* pitch 1.07 | 92392 call* pitch -0.09 | 92396 call* pitch 3.08 | 92400 call* pitch 6.47 | 92404 call* pitch 10.04 | 92408 call* pitch 12.91 | 92412 call* pitch 12.19 | 92416 call* pitch 11.96 | 92420 call* pitch 11.96

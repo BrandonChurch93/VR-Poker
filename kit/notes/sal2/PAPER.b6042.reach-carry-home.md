@@ -7637,6 +7637,105 @@ AS THEY STAND: 164a8e49 scratch, named to no one, not offered, not laid; a6f3a7a
 reworded; B1 NOT MET; row (i) green on nights 3 and 7 alone; no film still; nothing called MET.
 KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361, b7373.
 
+## 111. B7380: the head's turn count to count from the kept print; the limits there are; where the 30 and the 386 px lie; way A's next step on paper (zero starts) (7:47 PM MT, Dec 12, 2026)
+
+MISSES AND SLIPS FIRST
+(a) THE PRINT DOES NOT HOLD EVERY COUNT (B7380 (4)). From 92376 to 92396 it holds 92376, 92380, 92381, 92382, 92383,
+    92384, 92388, 92392, 92396. A turn in ONE count is held on 92381 to 92384 alone; on 92380, 92388, 92392 and 92396
+    it holds the turn over four counts. So "the greatest turn in one count on each page" is NOT READ for the counts
+    on which the body's steps land (92380, 92388, 92392, 92396), but for 92384. Nothing started for it.
+(b) Section 110 said of the trunk, hands, tie, glass and table "black in the mask by my eye". The 30 and 386 px are
+    read now, (5)(b) below: they are the chin's lower edge and the neck in the collar's opening. My cut of the box
+    into parts put the head's lower edge into "the rest".
+(c) The neck bone turns on the counts between as well (0.16, 0.06, 0.06 deg), not the head bone alone; section 110
+    named the head only.
+(d) Three cuts of one night are all I hold of "Sal's other cuts"; other nights NOT READ.
+
+(4) THE TABLE (MEASURED: python3 /dev/shm/b7380/reads.py, 1 s, from /dev/shm/b7373/D/<page>/rows.json; named first in
+a8c732f9). World turn of the bone since the count held before it, deg.
+  count   span                     as it stood: head  neck  chest     way A: head  neck  chest
+  92380   four counts, from 92376               12.91 12.19 11.97            4.76  3.02  2.49      (the cut)
+  92381   one count                              0.40  0.16  0.00            0.40  0.16  0.00
+  92382   one count                              0.15  0.06  0.00            0.15  0.06  0.00
+  92383   one count                              0.14  0.06  0.00            0.14  0.06  0.00
+  92384   one count                              0.41  0.17  0.00            3.40  3.16  3.00
+  92388   four counts, from 92384                0.80  0.23  0.67            3.37  2.59  2.06
+  92392   four counts, from 92388               11.94 11.84 11.93           10.57 10.23 10.18
+  92396   four counts, from 92392                2.28  1.26  1.67            2.95  1.18  0.50
+GREATEST HELD BY THE PRINT
+  over one count:   as it stood head 0.41, neck 0.17, both on 92384; way A head 3.40, neck 3.16, both on 92384.
+  over four counts: as it stood head 12.91, neck 12.19, both on 92380 (the cut); way A head 10.57, neck 10.23, both on
+                    92392 (the laugh clip's beat; as it stood 11.94 and 11.84 there).
+RECKONED, not held: the body's part of a step lands in one count (the chest 0.00 on the counts between, 3.00 of its
+3.00 on 92384), so the turn in the one count 92380 is near the four counts' 12.91 less what the look turns on 92377
+to 92379: 12.2 to 12.91 as it stood, 4.1 to 4.76 way A; on 92392 11.2 to 11.94 and 9.9 to 10.57.
+THE ONE START THAT WOULD READ IT, named, NOT STARTED: a unit read with no draw and no page: a scratch test file (in no
+tree of record; the form of /dev/shm/b7343/zz.sal2.b7343.scratch.test.ts, which steps the night one count at a time
+and reads chest and body.mount) reading the head, neck and chest bones and body.mount on every count 92372 to 92400,
+once with 0743e0b4's man.ts and once on 164a8e49, one after the other. 50 s low, 75 s high (B7326's start of the
+same form: 56 s); its bound would be 94 s. On the page the bones are set by the draw (src/capture/api.ts, draw at
+line 421): a page read with no draw is not there; with a still a count it is 21 stills a page, 260 to 290 s.
+
+(5)(a) LIMITS THERE ARE (MEASURED by file: rg over src, tests, tools, kit/*.md, and this paper)
+For a PUPPET STEP (four counts) there is one: 0.30 rad (17.19 deg) a drawn puppet step of body.mount in the room, the
+lead's B1959 (3): tests/faces.sal-laugh-pitch-ease.test.ts line 17, tests/men.laughover.test.ts line 209
+(HEAD_STEP_MOST_RAD), tests/men.laughstop-headstep.test.ts line 35, tests/scene.sal.laugh-stop-headstep.test.ts line
+40. And the faces' owner's two on the pitch, 5.00 at the cut's step and 11.00 across the window (B7283 (7), his).
+For ONE COUNT, as the hands have 60 mm: NONE FOUND. (tests/shop.*.test.ts HEAD_DEGREES_A_TICK = 8 is the player's
+head as the test turns it, not a limit on a man; glassnight.tool.ts's 15 and 10 deg a tick are the glass's.)
+BY THE 0.30 rad: as it stood the cut's step at 92380 is 17.06 deg of body.mount (0.2978 rad; unit read, B7343): under
+the bar by 0.13 deg. Way A 8.14 deg (0.1421 rad). The bar there is does not part the two ways.
+WHAT SAL'S CUTS DO ON THIS NIGHT (MEASURED, kept unit prints of B7343; body.mount a puppet step, deg):
+  on the cut's step: 18924 (idle) 0.97; 19784 (idle) 0.06; 92380 (call) 17.06 as it stood, 8.14 way A.
+  with no cut, the same night: 13.11 (18920, the clip's beat), 11.48 (18904), 11.82 and 11.99 (92372, 92376, the
+  look's own steps), 11.51 (92408).
+PROPOSED, NOT RULED: for the step of a cut alone, in the lead's own words of B7343 (6): the head turns no more on a
+cut's step than the largest step the same night lays with no cut. On this night that is 13.11 deg (0.2288 rad): as it
+stood 17.06 red, way A 8.14 green, the two idle cuts green. As a count's limit it is the same number, since the
+body's part lands in one count. A fixed number in its place would be 0.23 rad (13.18 deg); I do not propose one
+from three cuts of one night.
+
+(5)(b) WHERE THE 30 px AND THE 386 px LIE (MEASURED: the same python, on the kept stills t92380 and t92383; the part
+x 520 to 880, y 425 to 600; cuts at four times viewed by me: /dev/shm/b7380/r2.<page>.92383.x4.png, kept as prints)
+  way A, 386 px in 5 groups: 352 px in one band x 617 to 697, y 425 to 434, the largest channel step 63: by my eye the
+    chin's lower edge against the collar, which on way A hangs just under the head box's lower line (y 424); 34 px in
+    four small groups x 642 to 651, y 438 to 448, channel step 1: the neck's skin in the collar's opening above the
+    knot.
+  as it stood, 30 px in 7 groups, all in x 644 to 660, y 425 to 434, channel step 1: the neck's skin in the collar's
+    opening above the knot.
+  Outside x 617 to 697, y 425 to 448: 0 px on both pages: the hands, the glass, the cards, the table, the vest, the
+    tie's blade: 0 px. (On 92381 and 92382: way A 318 and 361, as it stood 22 and 25, the same places.)
+So nothing outside the head and neck differs on the three counts but the smoke.
+
+(5)(c) WAY A'S ONE NEXT STEP AS I WOULD TAKE IT (proposed; nothing made)
+No further change of the code: by the table the largest turn left on way A in the window is the laugh clip's own
+beat on 92392 (10.57 deg, under the clip's 11.94 as it stood and its 13.11 on 18920), and no clip changes. The step
+is the row of record way A lacks, red first:
+  FILES: one new file of mine, tests/scene.sal.laugh-cut-turn.test.ts (unit; the night walked to 92,420 as the scratch
+  read does, about 25 s), on one scratch commit over 164a8e49; man.ts as 164a8e49 has it; no other file.
+  ROWS: (1) on the cut at 92380 body.mount's turn on the cut's step is not over the largest step the same night lays
+  with no cut; seen red with 0743e0b4's man.ts first, then green on way A. (2) the two idle cuts (18924, 19784) stand
+  as they stood. The limit's wording is the lead's to rule ((5)(a) is proposed only).
+  FORECAST AS NUMBERS, the greatest turn in one count: head bone, before (as it stood) 12.2 to 12.91 deg on 92380, the
+  cut; after (way A) 9.9 to 10.57 deg on 92392, the clip's beat, and 4.1 to 4.76 on the cut (RECKONED from the four
+  counts' turns; the one-count read is the start named in (4)). body.mount on the cut's step 17.06 before, 8.14
+  after; row (1) red at 17.06 against 13.11, green at 8.14.
+  WHAT IT COULD BREAK: (i) the faces' owner's 5.00 deg at the cut's step: way A's pitch step on the cut is 7.22 deg by
+  my unit read (3.00 to -4.22), OVER 5.00 if his row reads that step; his 14 rows are NOT READ against way A; a6f3a7a2
+  held 4.97 and was closed for dropping the body's moving laugh. (ii) every cut of a laugh less than 9 steps old, on
+  any night, changes in its first steps: the other 90 files and the build are NOT RUN on 164a8e49. (iii) the laugh's
+  first beat after such a cut is smaller (10.57 against 11.94 here). (iv) the pins of B7326 stay red on way A, as
+  forecast, not reworded. Vince, Donnie, laughs.ts and laughover.ts are not touched by it.
+
+CARRIED, STATED (B7380 (6), (7)): the small turn on the three counts after the cut is on the lead's found list, cause
+NOT READ, and goes to the faces' owner by the lead's paper; I do not open the faces' side. The lead shows Brandon a
+smaller copy of the sheet and the quarter-rate clip, named as ten steps each held four counts, not px-true and not
+the game's motion.
+
+AS THEY STAND: 164a8e49 scratch, named to no one, not offered, not laid; a6f3a7a2 closed; pins and bars scratch, not
+reworded; B1 NOT MET; row (i) green on nights 3 and 7 alone; no film still; nothing called MET.
+KEPT: /dev/shm/b7260, b7293, b7312, b7326, b7343, b7344, b7361, b7373, b7380.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7980,3 +8079,5 @@ ADDED with section 108 (B7361): the two rough pages of 92380, as it stood and wa
 ADDED with section 109 (B7370): a second strip, ticks 92376, 92380, 92384, by python from the kept stills of the same start (3 s; no page). On 92376 the rows are the same picture; on 92380 and 92384 they differ (69,420 and 67,247 px; head bone 9.48 and 6.48 deg between the rows). For the lead alone. Nothing called MET.
 
 ADDED with section 110 (B7375): the motion over the cut on 92380 on rough, ONE start, 200 s, exits 0 0: two pages of 13 stills; one clip of the ten steps each held four counts, at 60 and at 15 a second, and a sheet of the ten steps, for the lead alone. Found: on the counts between the body's steps the head turns a little (0.40, 0.15, 0.14 deg, the same on both sides) and smoke drifts; the clip leaves those counts out. How the cut reads at the seat stays UNKNOWN. Nothing called MET.
+
+ADDED with section 111 (B7380): by the kept print the head bone's greatest turn over four counts is 12.91 deg as it stood (92380, the cut) and 10.57 deg way A (92392, the clip's beat); in one count the print holds 92381 to 92384 alone (0.41 and 3.40 on 92384). A limit for a puppet step there is (0.30 rad of body.mount; as it stood under it by 0.13 deg); for one count none found. The 30 and 386 px are the chin's edge and the neck in the collar's opening. Way A's next step is on paper only. Nothing called MET.

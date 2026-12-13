@@ -1,0 +1,39 @@
+import json, math, numpy as np
+from PIL import Image
+from scipy import ndimage
+P=lambda s: print('K7380 '+s)
+D='/dev/shm/b7373/D'; R={w:{r['tick']:r for r in json.load(open(f'{D}/{w}/rows.json'))} for w in ('stood','wayA')}
+ang=lambda a,b: 2*math.degrees(math.acos(min(1,abs(sum(x*y for x,y in zip(a,b))))))
+T=[t for t in sorted(R['stood']) if 92376<=t<=92396]
+P('R1 counts the print holds, 92376 to 92396: '+' '.join(map(str,T)))
+P('R1 count | span | as it stood: head, neck, chest deg | way A: head, neck, chest deg')
+best={}
+for i in range(1,len(T)):
+    span=T[i]-T[i-1]; row=[]
+    for w in ('stood','wayA'):
+        v=[ang(R[w][T[i]]['q'][b],R[w][T[i-1]]['q'][b]) for b in ('head','neck','chest')]; row.append(v)
+        for j,b in enumerate(('head','neck')):
+            k=(w,b,'one count' if span==1 else 'four counts')
+            if k not in best or v[j]>best[k][0]: best[k]=(v[j],T[i])
+    P('R1 %d | %s | %.2f %.2f %.2f | %.2f %.2f %.2f'%(T[i],'one count' if span==1 else 'four counts, from %d'%T[i-1],*row[0],*row[1]))
+for k,v in sorted(best.items()): P('R1 GREATEST %s, %s bone, over %s: %.2f deg on %d'%(k[0],k[1],k[2],v[0],v[1]))
+for w in ('stood','wayA'):
+    A=np.asarray(Image.open(f'{D}/{w}/t92380.png').convert('RGB')).astype(int)
+    for t in (92381,92382,92383):
+        B=np.asarray(Image.open(f'{D}/{w}/t{t}.png').convert('RGB')).astype(int); d=np.abs(A-B).max(axis=2)
+        part=d[425:600,520:880]; lab,n=ndimage.label(part>0,structure=np.ones((3,3)))
+        P('R2 %s %d against 92380, the part x 520 to 880, y 425 to 600: px over 0: %d (over 8: %d, over 32: %d), in %d groups'%(w,t,(part>0).sum(),(part>8).sum(),(part>32).sum(),n))
+        sl=ndimage.find_objects(lab); g=[]
+        for i,s in enumerate(sl): g.append(((lab[s]==i+1).sum(), s[1].start+520, s[1].stop-1+520, s[0].start+425, s[0].stop-1+425, int(part[s][lab[s]==i+1].max())))
+        for c,x0,x1,y0,y1,m in sorted(g,reverse=True)[:8]: P('R2   group of %d px: x %d to %d, y %d to %d of the still; largest channel step %d'%(c,x0,x1,y0,y1,m))
+        if t==92383:
+            ys,xs=np.nonzero(part>0); x0,x1,y0,y1=xs.min()+520-12,xs.max()+520+12,ys.min()+425-12,ys.max()+425+12
+            im=Image.fromarray(B.astype('uint8')).crop((x0,y0,x1,y1)); im=im.resize((im.width*4,im.height*4),Image.NEAREST)
+            mk=np.zeros_like(B,dtype='uint8'); mk[...,0]=((d>0)*255); mk[:425]=0; mk[600:]=0; mk[:,:520]=0
+            m4=Image.fromarray(mk).crop((x0,y0,x1,y1)).resize((im.width,im.height),Image.NEAREST)
+            S=Image.new('RGB',(im.width*2+8,im.height),(255,255,255)); S.paste(im,(0,0)); S.paste(Image.blend(im,m4,0.6),(im.width+8,0)); S.save(f'/dev/shm/b7380/r2.{w}.92383.x4.png')
+            P('R2   cut for the eye r2.%s.92383.x4.png: the still x %d to %d, y %d to %d at 4 times; left as drawn, right the differing px in red'%(w,x0,x1,y0,y1))
+d=json.load(open('/dev/shm/b7343/rows.wayA.json')); b=json.load(open('/dev/shm/b7326/rows.base.json'))
+for k in ('18924','19784','92380'):
+    P('R3 way A unit print, cut %s: body.mount turn a puppet step, deg (count action* = cut): '%k+' | '.join('%d %s%s %.2f'%(r['t'],r['action'],'*' if r['cut'] else '',r['head']) for r in d[k]))
+    P('R3 as it stood unit print (B7326), cut %s, keys %s: '%(k,sorted(b[k][0].keys()))+' | '.join('%d %s%s pitch %.2f'%(r['t'],r['action'],'*' if r['cut'] else '',r['pitch']) for r in b[k]))
