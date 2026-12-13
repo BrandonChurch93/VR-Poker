@@ -4790,3 +4790,11 @@ RULE for item 290, pushed before the reads (B7349 4 and 6), by paper and by file
 ## B7349 4 and 6: what stands before an offer of the pair; which lights reach the cheek; a FORECAST, 7:08 PM MT Dec 12 (B7349; item 290)
 
 Item 290: (4) STATED from NOT_MET_ONE_PAGE.md, worst first: rough brows 3,913 points, film brows 709, rough ears 659, rough hairline 29, film ears 12 and 8, the four rough lids rows, row 1; first I would read fca90539 against 54b92e77 by file. (6) By a MODEL from the written numbers: man-top-donnie, the fill and the lamp-bounce reach the cheek's side; man-fill-donnie is at its cone's edge; lamp, neon and the other men's spots do not. FORECAST for one start of 4 runs, about 480 s, least memory about 2,300 MB; the fill at 0 expected to fall most. No start.
+
+## End of turn, 7:10 PM MT Dec 12 (after the mail on B7349)
+
+- pgrep count 0; root free 2194 MB; memory available 5153 MB; /dev/shm used 2025 MB; the join's tree 0743e0b4e, status 0 lines.
+- Item 290 pushed (3791c07ba), its rule pushed before the reads (ab99d4185); mail words pushed before sending (cc76e77b0).
+- The model of (6) was worked by hand in the shell from the written numbers; no tool file was made, none committed. Its numbers stand in item 290 only.
+- No start made; none is granted. No file of the lights' changed, no head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
+- Waiting on the lead's ruling; no mail promised.

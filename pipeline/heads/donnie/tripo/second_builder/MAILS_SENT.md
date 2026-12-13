@@ -1655,3 +1655,5 @@ FORECAST: 4 runs, 480 s, root under 20 MB, memory's least 2,300 MB. Fill at 0: f
 Guard: B7349 3 taken.
 Root 2194 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 7:10 PM MT Dec 12, high priority, delivered; what stands before an offer of the pair, worst first; which lights reach the cheek by a model; a forecast for one start of 4 runs (item 290). "Film ears 20" in the mail is my sum of the page's 12 and 8.
