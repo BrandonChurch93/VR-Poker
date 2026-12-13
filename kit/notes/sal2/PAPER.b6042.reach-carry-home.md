@@ -7027,6 +7027,59 @@ FOUND, not mended: the ease reaches the idle that cuts a laugh too (cut is true 
 
 B7283: of the 14 red rows my walk reached ONE (later 9, 92380). The 13 others: NOT READ, by name in the mail. One start over the 14 rows: RECKONED 300 s (10 nights, about 700,000 ticks at my measured 22.9 s per 92,640, each row drawn three ways), bound 600 s.
 
+## 101. B7293 (4) and (5): the laugh's beat and the look's rise, by file (6:12 PM MT, Dec 12, 2026; nothing started)
+
+All MEASURED by a python read of the two body files and by rg/sed of files (prints/b7260/b7293.clip.txt; word pushed
+first, 192e649d, but for the one slip said there). Lines of src/faces are those of 0743e0b4.
+
+SLIPS AND FALLEN FORECASTS FIRST
+- SLIP: one python read was made at 6:08 PM before its word was pushed (said in WORDS.b7293-by-file-reads.md).
+- SLIP: the print's two lines headed "ticks at 120 a second" are wrong; tickHz is 60, puppetStepHz 15
+  (config/showcase.json:640, 642). A CORRECTION line stands under them in the print.
+- MY WORD "RISE" IN SECTION 100 AND IN THE 6:07 PM MAIL WAS A NUMBER RISING, NOT A HEAD RISING. By the faces' files
+  positive pitch is DOWN (src/faces/face.ts:23 "positive = down"; src/faces/head.ts:189 "pitch down is a turn about +x";
+  live.ts:358 MAX_DOWN_HEAD_PITCH_DEG = 30.0). So +30.00, +14.51 and +12.91 are the head DOWN, and -12.11 is the head UP.
+  The faces' owner's third bar ("no upward throw above -2.00 deg", 92380 to 92424) I read by the number alone and wrote
+  "missed all three ways". Read by the files' sign (upward = below -2.00) the lowest pitch from the cut to +44 is:
+  as it stood -12.11 (10.11 past -2.00), with the trial -1.97, nothing laid over -2.00. Which reading is his: UNKNOWN,
+  his to say. Both are MEASURED numbers of the same start (prints/b7260/b7280.pitch.txt).
+- J2 fell in part: the keys do not last 8 ticks each; they last 12 and 4 ticks by turns (below).
+- J1, J3, J4 held.
+
+(4) THE CLIP
+- Which: sal.action.laugh.3 ("rocks from side to side with his right hand on his belly", src/scenes/sal/built/PLAYED.md:79;
+  39 steps). The cut laugh of tick 92380 is that one (sal.action.laugh.3, begun 92364).
+- Which file holds it: public/assets/men/sal-body.rough.glb and sal-body.film.glb (animations, 143 each). It is made
+  from pipeline/blender/sal/actions.json, performances[35] (line 5997 on): beats [laugh_side_l,1,3] [laugh_side_r,0,3]
+  [laugh_side_l,0,3] [laugh_side_r,0,3] [laugh_back_a,0,2] [laugh_back_b,0,5] [home,2,8]; the poses at lines 1490 and
+  1521; made by pipeline/blender/sal/actions.py timeline() (lines 489-507) through npm run sal:body.
+- Whose: Sal's body's pipeline and Sal's built folder by path, not the men's and not the faces'. Under my standing rule
+  (rig and body files untouched) not mine to change. Which builder holds it: UNKNOWN from the files (one author on all).
+- Where the 16 ticks come from: a beat [pose, change, hold] is drawn as "change" steps on the way, then ONE step past the
+  pose by overshootShare 0.08 (actions.json:5), then "hold" steps on the pose (actions.py:496-505). With change 0 and
+  hold 3 the whole way from one side to the other is ONE drawn step, then 3 held: 4 drawn steps a beat, 16 ticks at
+  60 ticks and 15 steps a second. Keys of the chest, in drawn steps: 0 2 3 4 7 8 11 12 15 16 19 20 22 23 28 29 30 31 38;
+  interpolation STEP. Turn from key to key, spine_1 x spine_2 x chest: 14.2 6.3 1.5 11.9 0.9 11.9 0.9 11.9 0.9 6.9 0.5
+  3.2 0.2 10.6 6.3 3.6 1.5 0.0 deg (chest alone 6.5, spine_2 3.9, spine_1 1.4 on the 11.9 keys). The three of 11.9 lie
+  on steps 7, 11, 15: ticks 28, 44, 60 after the laugh begins: 92392, 92408, 92424, the three ticks of section 100.
+  The 0.9 after each is the step back from the overshoot. The clip has no track of neck or head: the head rides the chest.
+- The largest of the clip is its first: 14.2 deg on step 2 (tick 8 of the laugh). NOT READ on a night.
+- rough and film: the same tracks and key counts, greatest difference of a number 0.00e+00, for laugh.1, laugh.2 and
+  laugh.3 (41 rotation tracks each; chest keys 24, 28, 19). They share it.
+- The overlay lays these same turns over another action while the laugh's row sounds (src/scenes/men/laughover.ts:26
+  TRUNK, lay()): that is how the beat of 92424 is drawn after the cut. Found, not mended.
+
+(5) WHERE THE PITCH OF +30.00 IS MADE (the number's rise after the cut, nothing laid over)
+- src/faces/face.ts:224 "let pitch = look.head.pitch + headPitch" (the look's aim and the laugh's shake), the line's nods
+  after it; face.ts:256-263: capped at downHeadPitchCapDeg less the body's own pitch.
+- The cap: src/faces/live.ts:358 MAX_DOWN_HEAD_PITCH_DEG = 30.0; live.ts:402 Sal's cap in a laugh -2.0; live.ts:405
+  LAUGH_PITCH_CAP_EASE_TICKS = 16; live.ts:407-418 downHeadPitchCapDeg.
+- The cap's letting go after a cut laugh: face.ts:34 laughCapAt, lines 68-80 (wm.cut and cutOf.action "laugh": eased
+  from actionSince over 16 ticks). The look's aim itself: live.ts:651.
+- So by file (RECKONED, not run): -2.00 on the cut is the laugh's cap; +30.00 is the 30.0 cap reached when the laugh's
+  cap has let go and the look aims lower than that. All of it is the faces'. Not opened for writing; nothing sent to him.
+- The second copy of the same lines: face.ts:381, 436-442.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -7344,3 +7397,5 @@ ADDED Dec 12 (section 98, B7250 (1)): from stills held, no start: the 18 are 18 
 ADDED Dec 12 (section 99, B7260): the laugh laid over a cut laugh is eased in man.ts alone on scratch (a6f3a7a2, agent/sal2-laugh-ease-trial, not offered); tsc exit 0; the one start found no cut laugh of Sal's in night.later seed 9 as I start it (0 in 92,640 ticks, autoplay off and on), so the mend is NOT MEASURED against the drop and the 11 files of record were NOT RUN.
 
 ADDED Dec 12 (section 100, B7277/B7280/B7283): on the faces' owner's tick 92380 (night.later seed 9, the list read) the pitch step at the cut is -15.11 deg as it stood and -4.97 deg with the trial a6f3a7a2 (scratch, not offered); the 11 files of record each exit 0 on the trial. Found, not mended: the laugh's clip turns the chest about 12 deg in one step every 16 ticks and the head rides it; the ease also reaches the idle that cuts a laugh. 13 of the faces' owner's 14 red rows NOT READ.
+
+ADDED with section 101 (B7293): found, not mended, by file: the laugh clips are drawn with beats of no step on the way (sal.action.laugh.3: 11.9 deg of the trunk in one drawn step every 16 ticks; its first step 14.2 deg), rough and film the same; the +30.00 after a cut laugh is the faces' cap (src/faces/live.ts:358) reached when the laugh's cap lets go. My reading of the faces' owner's third bar by the number alone is withdrawn to UNKNOWN (section 101).
