@@ -1,0 +1,92 @@
+{
+ "what": "B7633: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; ",
+ "runs": {
+  "F10": {
+   "startedSeconds": 2.3,
+   "zero": {
+    "asked": "Donnie's feltStrength (lights.ts 160) served as 1.40; all else as shipped",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 0,
+      "replaced": false,
+      "bytesBefore": 265534,
+      "bytesAfter": 265534,
+      "sha256Before": "5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57",
+      "sha256After": "5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57",
+      "spanBefore": null,
+      "spanAfter": null
+     }
+    ]
+   },
+   "leastMemAvailableMB": 3375,
+   "leastMemAt": 12.1,
+   "readySeconds": 13.4,
+   "failed": "run F10: the light was NOT set to 0 at run time ([{\"url\":\"/src/world/lights.ts\",\"status\":200,\"found\":0,\"replaced\":false,\"bytesBefore\":265534,\"bytesAfter\":265534,\"sha256Before\":\"5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57\",\"sha256After\":\"5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57\",\"spanBefore\":null,\"spanAfter\":null}]); no still drawn"
+  }
+ },
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "preset": "night.later",
+ "seed": 3,
+ "fromTick": 100,
+ "lastTick": 600,
+ "holdTicks": 60,
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   0.79,
+   1.25,
+   0
+  ],
+  "fovDeg": 70
+ },
+ "wall": 140,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 5036,
+   "rootFreeMB": 2112
+  },
+  {
+   "at": "F10 ready",
+   "s": 13.4,
+   "memAvailableMB": 3409,
+   "rootFreeMB": 2110
+  },
+  {
+   "at": "F10 failed",
+   "s": 13.4,
+   "memAvailableMB": 3409,
+   "rootFreeMB": 2110
+  }
+ ],
+ "least": {
+  "memAvailableMB": 3375,
+  "rootFreeMB": 2110,
+  "memAt": 12.1,
+  "reads": 13
+ },
+ "headAnswers": [
+  {
+   "run": "F10",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  }
+ ],
+ "stills": [],
+ "seconds": 14.4,
+ "stopRule": null
+}
