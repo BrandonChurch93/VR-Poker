@@ -4756,3 +4756,7 @@ Item 288: by a FITTED throw of the film head onto still A (check: 3,005 of 3,544
 Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
 Mail by 7:20 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7340 2: the two head files by file; the joined line holds my older head, 6:53 PM MT Dec 12 (B7340; item 289)
+
+Item 289: 54b92e77 (657a61c8) is the one film head of mine a commit laid on the joined line (dbbcddf7d, Dec 7 4:48 AM MT); fca90539 (ecafd11e) is my branch's head since 47ee8bdd and went out NOT TO LAY as 708fd2123, a commit of mine (B5301 (3)). No seat still held of fca90539 or a fit on it: what differs at the seat is NOT READ. No start.

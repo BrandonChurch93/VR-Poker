@@ -16743,3 +16743,63 @@ b7308_three_runs_at_rest.record.json).
 Nothing mended, named, offered or laid. No head file of
 record, src line, test or limit is changed. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7340 2: the two head files by file; which is of record for the joined line; 708fd2123, written 6:53 PM MT Dec 12: item 289
+Item 289 (B7340 2): THE TWO HEAD FILES, BY FILE (git and
+my own papers, read only); no start. Git's clock is UTC;
+the times below are MT.
+MISSES, first:
+M1. NOT READ: what at the seat differs between the two.
+I hold stills from the seat of the joined line's film
+alone (rest 76ae4be2, on db9ba1f1). Of fca90539, or of
+a fit on it, I hold no still from the seat: the stills
+of it left in /dev/shm/x are cards, not the seat. The
+34 of 67 targets and the 6.7833 mm are the second
+mouth's builder's; I counted none.
+M2. Two listings of this read ran long (my own rule).
+R1. MEASURED: 54b92e77 (sha256 657a61c8, 9,884,164 B)
+IS A FILM HEAD OF MINE: made on my branch at 3a673d341,
+Dec 6 4:40 PM ("the lower lids' rim onto his painted
+line ..."), and laid on the joined line at dbbcddf7d,
+Dec 7 4:48 AM ("the two head files alone on the join's
+tip b8784816, for the joiner"). On my branch 675c7a583
+replaced it, Dec 7 6:14 AM (the rows under the chin's
+skin). On the joined line no later head of mine did:
+fca90539 is in 0 commits of 07307998's line; the next
+film file there is the mouth's 402b8286 (3022cca13).
+R2. MEASURED: fca90539 (sha256 ecafd11e, 9,909,776 B)
+is my branch's film head since 47ee8bdd, Dec 8 2:51 PM
+("film head file, the upper lip's edge toward the
+corners"), and stands at my branch's top, both paths.
+THE PAIR OF 47ee8bdd is that film with the rough
+33455638 (sha256 0ede6f9a, 3,550,244 B): my head pair,
+no mouth in either file.
+R3. MEASURED: 708fd2123 IS A COMMIT OF MINE, Dec 9 1:23
+PM (my STATE of that day: DONE by B5301 (3)): the pair
+of 47ee8bdd as files off the line's tip 4e2fcf666, on
+agent/head-donnie-second-pair-on-line-4e2fcf66-NOT-
+TO-LAY. Its own words: "laid on no line, merged into
+nothing, named to the second mouth's builder alone, for
+his fit and his rows." It is in neither my branch nor
+07307998.
+WHICH IS MINE OF RECORD FOR THE JOINED LINE: 54b92e77.
+WHY: it is the one film head of mine that a commit LAID
+on that line, and the line's top holds the mouth's
+build on it. fca90539 is my head of record on MY BRANCH
+alone, and the LATER and mended of the two (the chin's
+rows, the upper lip's edge); it went out NOT TO LAY and
+no ruling in my paper laid it after. So the joined line
+holds my OLDER head; a film built on fca90539 is, by my
+paper, not of the joined line.
+GUARD, a name: in my papers "the standing film" is
+ecafd11e ITSELF (fca90539, not fitted), not a film made
+on it. Fits on it that my paper names: 2da45963,
+c2ba657f, 1b847a62. Which of them B7340 1 means is not
+said there: UNKNOWN to me.
+ONE START that would read M1, NOT made: the three-run
+tool (44ddc4aa), one run, with the film head answered
+at run time by the named film, beside still A: about
+120 s (a third of 360.2 s); memory's least about 2,340
+MB (run B's, today).
+Nothing mended, named, offered or laid.
+- Tally: 816 cells, 185 not held, 5 not judged.
