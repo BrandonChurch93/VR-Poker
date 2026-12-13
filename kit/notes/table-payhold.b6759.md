@@ -7993,3 +7993,7 @@ FORECAST AGAINST PRINT: G1 STOOD (exit 0). G2 STOOD (the row not red: every line
 So: the red of l.118 in the first start came with the throw at l.449 and not with H. MEASURED now, where 45.184 had it RECKONED.
 THEN, B7723 7, on paper: kit/notes/b7723/PAGE.cost.md. Read for it: money.ts l.29 to l.31; onmove.ts l.155 to l.165.
 A DIFFERENCE SAID (the Guard): B7714 6 carried the men's counts "Vince's 19 on counts 5 to 77, Donnie's 16 on 17 to 77"; by money.ts l.125 the waits are 1 to 73 and 1 to 61 ticks from the tick of making. My paper stands on the file; which count 0 his sum uses: UNKNOWN.
+
+## 45.188 The mail for B7723 5, 6, 7 SENT 10:07:09 AM MT (the clock read alone right before); 3,869 characters by wc -m on the kept text (kit/notes/b7723/mail.1007.txt, the clock's place held by a mark of the same length). Paper named in it: f66aecbd30d70e53b989ac77a9b326fd043db34d.
+SLIP SAID in the mail: kit/notes/b7723/PAGE.cost.md says pushToPot takes the highest first at money.ts l.155 and names l.151 to l.156; on the file pushToPot is l.149 to l.158 and the line that sorts by height is l.154.
+The worktree stands on scratch/h0950 13599457, clean; the throwaway is gone from the tree (status 0). I stand on the lead's next word; the beat is the loop's (beat 13 686b32b8 9:55:17 AM; next due 10:10:17 AM).

@@ -1,0 +1,30 @@
+DISK 1,890 MB free on / (MEASURED, df -m /). Clock @@@@@@@@@@@ MT.
+ASKED (B7723 5, 6, 7): a forecast by line of the row after l.449 under H; the ONE start with the throwaway; H's cost in tests of record; l.125 with the men's counts.
+FOUND: exit 0; the row not red on every line after l.449; l.118 not red; every forecast STOOD. The red of l.118 came with the throw at l.449, not with H: now MEASURED.
+PAPER: agent/blender-table-trial-payhold0743 f66aecbd30d70e53b989ac77a9b326fd043db34d: kit/notes/b7723/PAGE.row.md (pushed before the start at 8f60389cedfd69ce1d91a6a48c46fa26aaf055cb), PAGE.cost.md, t.13599457.throwaway.out.txt, run.sh.txt.
+GUARD: one difference. B7714 6 carried "Vince's 19 on counts 5 to 77, Donnie's 16 on 17 to 77"; by money.ts l.125 the waits are 1 to 73 and 1 to 61 ticks from the tick of making. My paper stands on the file; which count 0 his sum uses: UNKNOWN.
+
+THE START, MEASURED: tree 135994577fd929f61d2dcb374ff86ceed16774d0 with ONE untracked throwaway tests/zz_h_slideback.test.ts (sha256 77e642128c3fe47f471eef1be8e35a40b6d23f2cb157ad76532efe5a4bcd7a92, one line differs, 449), taken out after, tree clean. ONE start, ONE vitest, one worker, the row by -t. START 10:05:13 AM, END 10:05:17 AM; 3.05226 s of 60; no retry; pgrep 0 before, 0 after; lows memory 7,073 MB, / 1,887 MB; 5 lines of "vitest" at the most.
+1 not red, 11 skipped, 0 red of 12. The row 0.381 s.
+PRINT in place of l.449: [6,12,18,24]. The row's own print: stopped by stack.Donnie.14, 28.7 mm from where it lay, the pile moved 0.000 mm. The file's: 0 pairs at their own height.
+FORECASTS: G1 exit 0, G2 every line l.450 to l.500 not red, G3 l.118 not red, G4 the four tops, G5 1 and 11 of 12, G6 seconds, G7 processes, G8 lows: each STOOD. None fell.
+
+7 (i) H'S COST IN TESTS OF RECORD, as far as known:
+- Run under H: slideback 12 rows, potfree 8, cards 16, dynamics 9: 45 rows.
+- RED by its words: 1 file, 1 row, 1 line: slideback l.449, asks [6, 12, 12, 18], gets [6, 12, 18, 24]. MEASURED twice.
+- l.118 is no cost of H. The other 44 rows not red.
+- Pins a found fault: l.449 does: two of the pot's four at 12 mm in one another, by 61.5 mm by the file's own note (l.104-105); NOT MET, Added 45.176. l.118 pins none: it holds a rule.
+- Not run under H, UNKNOWN: every other file; those that lay pots are named on the page (12 of tests/table.*, and the hands' and men's nights).
+
+7 (ii) l.125 WITH THE MEN'S COUNTS, FORECAST, if a count is a tick from the tick bringStacks runs (UNKNOWN, see GUARD): 64 + 4 n for Vince, 60 + 4 n for Donnie, in place of 1 + 4 n. Vince's 19: the last leaves at 136 (today 73). Donnie's 16: at 120 (today 61).
+WHAT ELSE WAITS, by file:
+- The man's next payment: pushToPot (money.ts l.149-156) counts waiting stacks as his (moneyOf l.29) and takes the HIGHEST first (l.154; my page says l.155, a slip); a waiting stack is 200 mm over the felt, so it goes to the pot straight from the air. The longer the wait, the more payments do this. How many a night: UNKNOWN.
+- The game does not wait (index.ts l.121 shows the event only).
+- onmove.ts l.157-162 (a waiting top up stack hidden); draw.ts l.1,961; the hold found: all untyped.
+- The places are read once at making (money.ts l.120-123).
+
+l.449 and l.118 stay as written. No test of record changed. Tree 13599457 not moved.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+STATE 1. agent/blender-table 9b6eac12 not moved. 2. Twelve scratch trees; none named, offered or laid; no bar MET. 3. Approved 0 lines, 15 OK; tree clean. 4. Last beat 686b32b89a2eaeec75c0ae20fe5e5621e34d8376 9:55:17 AM, the loop's; next by 10:10:17. 5. No test of record changed, no build, no third start, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: f66aecbd, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
