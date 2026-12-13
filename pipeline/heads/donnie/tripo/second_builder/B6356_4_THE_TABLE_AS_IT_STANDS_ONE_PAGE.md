@@ -9494,6 +9494,37 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   note puts Donnie at 2.15 m or more; the lamp's level at the
   tick NOT READ.
 - Tally: 816 cells, 185 not held, 5 not judged.
+310. Added 1:17 AM MT Dec 13: B7555: ONE start spent, the top at 0.1 and 0.2 with the moved
+  fill at 0.8; the burn starts between them; roads by print.
+  B7555 5 to 7: the ONE start SPENT, two runs, exit 0, 219 s,
+  memory's least 2,297 MB; before paper first at 15bb64ac6;
+  paper B7555_6_ONE_SHORT_PAPER.md at 7fce68161. The moved fill
+  at 0.8 with Donnie's top at 0.1 (X) and 0.2 (Y). A reading; no
+  mend. Nothing MET.
+  MISSES: the second run did not hang on the first (my tool
+  takes both texts at its start). Where the game sets the lamp's
+  level and the bulb's place at a tick: NOT FOUND in this turn.
+  My rule under-counts where many px clip (186 for 212; 826 for
+  996).
+  DRAWN, no forecast fell. X: CHEEK 0 of 1,527 clipped, most red
+  251, level 0.4181, 2.2246; PATCH 2.1377, 0 clipped. Y: CHEEK
+  16 clipped (forecast 5 to 40), all in red, level 0.4481,
+  2.1521; PATCH 2.1388, 0 clipped. THE BURN STARTS BETWEEN TOP
+  0.1 AND 0.2 with the moved fill at 0.8.
+  Six runs, top: cheek clipped; patch over cheek: 0: 0; 0.9273.
+  0.1: 0; 0.9609. 0.2: 16; 0.9938. 0.5: 212; 1.0884. 1: 996;
+  1.2278. P3's own 0.9845. At 0.2 the ratio is 1.009 times P3's
+  but both sets still read 1.18 to 1.19 times P3's own; the rest
+  of Donnie NOT READ.
+  6 (i): the top ships 6.2 (config/look.json 52; seat 1.0 at
+  42), times the lamp's level and the swing gain (lights.ts 993,
+  1072; look.ts 141 to 150). 6 (ii): R1, R2 FOR as the burn's
+  place (red alone clips); R4 FOR on the cheek, AGAINST on the
+  patch; R6 FOR with a cost (patch 1.19 times P3's at 0.8, lands
+  on the cheek too); R3, R5, R7, R8 neither, not varied. 6
+  (iii): the preset names no light (src/capture/presets.ts 71 to
+  76); the values at tick 190 stay NOT READ.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

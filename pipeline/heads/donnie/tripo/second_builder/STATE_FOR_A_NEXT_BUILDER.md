@@ -5949,3 +5949,7 @@ Not granted: a second start; any line committed outside scratch; any file of ano
 Nothing named, offered or laid. No bar MET.
 Mail by 1:41 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7555 answered: the ONE start SPENT, 1:17 AM MT Dec 13 (B7555; item 310)
+
+Paper B7555_6_ONE_SHORT_PAPER.md (7fce68161); before paper 15bb64ac6; records b7555_one_start.record.json, b7555_one_read.reads.json; stills /dev/shm/s1/b7555 (X e6f033ca, Y 22afb5ea; not committed). No forecast fell. NO start stands granted. Nothing MET.
