@@ -16,3 +16,42 @@ ROUND 1, named at 11:27:08 AM MT, before any of it is made
      src/scenes/table/cards.ts l.130 to 160, l.179 to 228.
      tests/table.potfree.test.ts l.40 to 66, l.160 to 188.
  Nothing else is read in this round.
+
+ROUND 1 as made, written at 11:29:50 AM MT
+ 1a made: b7747night.py whole (114 lines); b7747seek.py l.60 to 108
+  (its first 59 lines are the night tool's own and were not read
+  again). 1b made: 14 lines of b7740.paper.txt by number. 1c made as
+  named (money.ts l.200 to 276; things.ts four ranges; cards.ts two
+  ranges; the potfree test l.40 to 66, l.160 to 188).
+ B7757 came at 11:27 AM MT; it is begun after the mail on B7752.
+
+ROUND 2, named at 11:29:50 AM MT, before any of it is made
+ 2a. my own paper b7740.paper.txt l.150 to 176 (the table of the
+     one-at-a-time sum, to take the row of the right seed).
+ 2b. A TOOL, a sum, no start: python3 /tmp/b7752sum.py >
+     /home/user/prints/b7752.sum.raw.txt (written and parsed, not
+     run; its first half is b7747night.py's, not changed).
+     PART A, for (i): the pot of 34 of my take at 14900 laid as the
+     night sends it (the order and counts of seeking and each path's
+     length from the take). Rule LOW-TRUE: of the free places (not
+     held, 3 mm off the two cards, not crossing a heap stack at the
+     place's level or higher) the one whose level is lowest, ties to
+     the lowest k; each stack on its way read at the level it comes
+     to lie at. Bounds 93.50, 113.50, 133.50. Beside it, as the
+     tool's own check, FIRST, FIRST-TRUE and LOW-NIGHT again.
+     PART B, for (iv): rule FIRST as typed at 93.50: for each of the
+     34 seekings, H (heap stacks), P (places for which free() is
+     asked), P x H, the gapBetween asked by l.239, the footprintHolds
+     of l.235; sums, the most at one seeking and on one count. For
+     the row of 15 no sum: bounds by file only (I hold no take).
+ FORECASTS, before it is run:
+  F1. LOW-TRUE gives 0 pairs at each of the three bounds.
+  F2. LOW-TRUE gives the one-at-a-time rows of my paper of 11:03
+      for seed 1987 to the number: 16 levels 96.00 mm; 12 levels
+      72.00 mm; 13 levels 78.00 mm.
+  F3. The three checks print as before: FIRST 27, 26, 23 levels with
+      3, 2, 4 pairs; FIRST-TRUE 22, 25, 33 with 0; LOW-NIGHT 14, 12,
+      13 with 3, 3, 2.
+  F4. P x H: the sum over the 34 seekings between 4,000 and 12,000;
+      the most at one seeking between 500 and 1,221; the most on
+      one count under 4,000.

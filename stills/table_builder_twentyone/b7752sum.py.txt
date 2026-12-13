@@ -1,0 +1,129 @@
+# b7752sum.py: two sums on the pot of 34 of my take at 14900 (B7752 3 (i), (iv)). No draw, no start.
+# Rule and forecasts: b7752.reads.txt round 2, pushed first. Its first half is b7747night.py's, not changed.
+import json, math
+M = 0xffffffff
+def imul(a, b): return ((a & M) * (b & M)) & M
+def valueAt(seed, *at):
+    h = (seed & M) ^ 0x9e3779b9
+    for v in at:
+        h = imul(h ^ (v & M), 0x85ebca6b); h ^= h >> 13; h = imul(h, 0xc2b2ae35); h ^= h >> 16
+    h = imul(h ^ (h >> 15), 0x2c1b3c6d); h ^= h >> 12
+    return h / 4294967296
+def potPlace(n, cap=93.5, seed=1987):
+    ang = n * 2.399963 + valueAt(seed, n, 11) * 0.6; r = min(cap, 18.0 * math.sqrt(n))
+    return (math.cos(ang) * r, math.sin(ang) * r, valueAt(seed, n, 12) * math.pi * 2)
+HX, HZ, FELT, TH = 67.0, 31.5, 740.0, 6.0
+def corners(x, z, yaw, hx=HX, hz=HZ):
+    c, s = math.cos(yaw), math.sin(yaw)
+    return [(x + lx * c + lz * s, z - lx * s + lz * c) for lx, lz in ((hx, hz), (hx, -hz), (-hx, -hz), (-hx, hz))]
+def holds(x0, z0, yaw, x, z):
+    dx, dz = x - x0, z - z0; c, s = math.cos(yaw), math.sin(yaw)
+    return abs(dx * c - dz * s) <= HX and abs(dx * s + dz * c) <= HZ
+def depth(A, B):
+    d = 1e9
+    for P in (A, B):
+        for i in range(2):
+            ex, ez = P[i + 1][0] - P[i][0], P[i + 1][1] - P[i][1]; L = math.hypot(ex, ez); ax, az = ex / L, ez / L
+            pa = [p[0] * ax + p[1] * az for p in A]; pb = [p[0] * ax + p[1] * az for p in B]
+            d = min(d, min(max(pa), max(pb)) - max(min(pa), min(pb)))
+    return d
+def segd(p, a, b):
+    vx, vz = b[0] - a[0], b[1] - a[1]; t = max(0.0, min(1.0, ((p[0] - a[0]) * vx + (p[1] - a[1]) * vz) / (vx * vx + vz * vz)))
+    return math.hypot(p[0] - a[0] - t * vx, p[1] - a[1] - t * vz)
+def gap(A, B):
+    if depth(A, B) >= 0: return 0.0
+    return min(segd(p, Q[i], Q[(i + 1) % 4]) for P, Q in ((A, B), (B, A)) for p in P for i in range(4))
+RANK = corners(0.0, 161.0, math.pi / 2, 52.5, 72.7); HOUSE = corners(5.0, 286.0, 0.0, 95.0, 62.5)
+things = json.load(open("/home/user/stills/b7742/first.t14900.bad9bef0.take.json"))["slices"]["things"][0][1]["list"]
+S = []
+for i, t in enumerate(things):
+    if not t or t.get("data", {}).get("spot") != "pot": continue
+    if t["kind"] != "stack": continue
+    d = t["data"]; S.append(dict(i=i, id=t["id"], seat=t["id"].split(".")[1], t0=d["pathT0"], end=d["pathT0"] + d["pathFly"] + d["pathSlide"], fly=d["pathFly"], tx=d["toX"] * 1000, tz=d["toZ"] * 1000, tyaw=d["toYaw"],
+                  x=t["p"][0] * 1000, y=t["p"][1] * 1000, z=t["p"][2] * 1000, yaw=2 * math.atan2(t["q"][1], t["q"][3]), mv=d.get("mvFirst"), where=t["where"]))
+rolls = sum(1 for t in things if t and t.get("kind") == "roll" and t.get("data", {}).get("spot") == "pot")
+print(f"pot stacks in the take {len(S)}; rolls of the pot {rolls}; pot stacks whose middle is their to-place within 0.001 mm: {sum(1 for a in S if math.hypot(a['x'] - a['tx'], a['z'] - a['tz']) < 0.001)}; whose turn is their toYaw within 0.001 rad: {sum(1 for a in S if abs(math.remainder(a['yaw'] - a['tyaw'], 2 * math.pi)) < 0.001)}")
+byT = {(a["seat"], a["t0"]): a for a in S}
+for a in S:
+    if a["mv"] is not None: a["s"] = a["mv"]
+    else:
+        j = 0
+        while (a["seat"], a["t0"] - 3 * (j + 1)) in byT and byT[(a["seat"], a["t0"] - 3 * (j + 1))]["mv"] is None: j += 1
+        a["s"] = a["t0"] - 3 * j
+    a["lay"] = round((a["y"] - FELT) / TH + 0.5); a["o"] = corners(a["x"], a["z"], a["yaw"]); a["k"] = None
+    for k in range(0, 400):
+        px, pz, pyaw = potPlace(k)
+        if math.hypot(px - a["tx"], pz - a["tz"]) < 0.001: a["k"] = k; break
+S.sort(key=lambda a: (a["s"], a["t0"], a["i"]))
+ties = sum(1 for u in range(1, len(S)) if (S[u]["s"], S[u]["t0"]) == (S[u - 1]["s"], S[u - 1]["t0"]))
+print(f"at a heap place of seed 1987, bound 93.50: {sum(1 for a in S if a['k'] is not None)} of {len(S)}; with an mvFirst written {sum(1 for a in S if a['mv'] is not None)}; two with one seeking count and one pathT0 (their order not known to me): {ties}")
+def build(B, before):
+    heap = []
+    for g in sorted(before, key=lambda a: a["i"]):
+        onway = g["end"] > B["s"]
+        if onway:
+            lv = 1 + max([h["lv"] for h in heap if holds(h["x"], h["z"], h["yaw"], g["tx"], g["tz"])] or [0])
+            heap.append(dict(g=g, x=g["tx"], z=g["tz"], yaw=g["tyaw"], o=corners(g["tx"], g["tz"], g["tyaw"]), lv=lv, onway=True))
+        else: heap.append(dict(g=g, x=g["x"], z=g["z"], yaw=g["yaw"], o=g["o"], lv=g["lay"], onway=False))
+    return heap
+def levelAt(heap, x, z): return 1 + max([h["lv"] for h in heap if holds(h["x"], h["z"], h["yaw"], x, z)] or [0])
+def crossing(heap, x, z, o): lv = levelAt(heap, x, z); return [h for h in heap if h["lv"] >= lv and depth(o, h["o"]) >= 0]
+
+TAKEN = [a["k"] for a in S]
+TRUE = ("FIRST-TRUE", "LOW-TRUE"); LOWS = ("LOW-NIGHT", "LOW-TRUE")
+def night(rule, cap):
+    L = []; W = []
+    for u, B in enumerate(S):
+        heap = []; build_reads = 0
+        for g in sorted(L, key=lambda a: a["i"]):
+            onway = g["end"] > B["s"]
+            if onway and rule not in TRUE: build_reads += len(heap); lv = 1 + max([h["lv"] for h in heap if holds(h["x"], h["z"], h["yaw"], g["x"], g["z"])] or [0])
+            else: lv = g["lay"]
+            heap.append(dict(x=g["x"], z=g["z"], yaw=g["yaw"], o=g["o"], lv=lv))
+        best = None; tried = 0; gaps = 0; heldn = 0
+        for k in range(u, u + 97):
+            px, pz, pyaw = potPlace(k, cap); o = corners(px, pz, pyaw)
+            if any(math.hypot(px - g["x"], pz - g["z"]) <= 0.001 for g in L): heldn += 1; continue
+            tried += 1; lv = levelAt(heap, px, pz); hit = False
+            for h in heap:
+                if h["lv"] >= lv:
+                    gaps += 1
+                    if depth(o, h["o"]) >= 0: hit = True; break
+            if hit: continue
+            if gap(o, RANK) < 3.0 or gap(o, HOUSE) < 3.0: continue
+            if rule not in LOWS: best = (k, px, pz, pyaw, o); break
+            if best is None or lv < best[5]: best = (k, px, pz, pyaw, o, lv)
+        nofree = best is None
+        if nofree:
+            for k in range(u, u + 97):
+                px, pz, pyaw = potPlace(k, cap); o = corners(px, pz, pyaw)
+                if not any(math.hypot(px - g["x"], pz - g["z"]) <= 0.001 for g in L) and gap(o, RANK) >= 3.0 and gap(o, HOUSE) >= 3.0: best = (k, px, pz, pyaw, o); break
+        k, px, pz, pyaw, o = best[:5]
+        lay = 1 + max([g["lay"] for g in L if holds(g["x"], g["z"], g["yaw"], px, pz)] or [0])
+        L.append(dict(i=B["i"], s=B["s"], end=B["end"], x=px, z=pz, yaw=pyaw, o=o, lay=lay, k=k, nofree=nofree, id=B["id"]))
+        W.append(dict(s=B["s"], H=len(heap), P=tried, held=heldn, PH=tried * len(heap), gaps=gaps, build=build_reads))
+    pairs = [(L[a]["id"], L[b]["id"]) for a in range(len(L)) for b in range(a) if L[a]["lay"] == L[b]["lay"] and depth(L[a]["o"], L[b]["o"]) > 0.001]
+    lv = len(set(g["lay"] for g in L)); top = max(g["lay"] for g in L)
+    return L, pairs, lv, top, W
+print("PART A (B7752 3 (i)): the pot laid as the night sends it, each stack on its way read at the level it comes to lie at")
+for rule in ("FIRST", "FIRST-TRUE", "LOW-NIGHT", "LOW-TRUE"):
+    for cap in (93.5, 113.5, 133.5):
+        L, pairs, lv, top, W = night(rule, cap)
+        line = f"RULE {rule}, bound {cap:.2f}: levels {lv}; top {top * 6:.2f} mm over the felt; pairs crossing {len(pairs)}; on the felt itself {sum(1 for g in L if g['lay'] == 1)}; with no place {sum(1 for g in L if g['nofree'])}; highest k {max(g['k'] for g in L)}"
+        if cap == 93.5 and rule == "FIRST": line += f"; places that are the take's {sum(1 for g, k in zip(L, TAKEN) if g['k'] == k)} of {len(L)}; levels that are the take's {sum(1 for g, a in zip(L, S) if g['lay'] == a['lay'])} of {len(L)}"
+        print(line)
+        if pairs and len(pairs) <= 8: print("   the pairs: " + "; ".join(f"{a} and {b}" for a, b in pairs))
+print("PART B (B7752 3 (iv)): the work of a seeking, by count, rule FIRST as typed, bound 93.50 (the places are the take's)")
+L, pairs, lv, top, W = night("FIRST", 93.5)
+print("  H = heap stacks at the seeking (l.229 to 236); P = places for which free() is asked (l.255, 258; held places are passed over by l.254 first);")
+print("  P x H = the footprintHolds asked by l.238 (levelAt, the whole heap each place); gaps = the gapBetween asked by l.239 (only of stacks at the place's level or higher, stopping at the first that crosses); build = the footprintHolds of l.235 for stacks on their way")
+for name, key in (("P", "P"), ("H", "H"), ("P x H", "PH"), ("gaps", "gaps"), ("build", "build"), ("held passed over", "held")):
+    v = [w[key] for w in W]; print(f"  {name}: sum over the 34 seekings {sum(v)}; most at one seeking {max(v)}; least {min(v)}; mean {sum(v) / len(v):.1f}")
+by = {}
+for w in W: by.setdefault(w["s"], []).append(w)
+tot = {s: (len(ws), sum(w["P"] for w in ws), sum(w["PH"] for w in ws), sum(w["gaps"] for w in ws), sum(w["build"] for w in ws)) for s, ws in by.items()}
+s_most = max(tot, key=lambda s: tot[s][2])
+print(f"  by seeking count ({len(tot)} counts): the most on ONE count: count {s_most}: seekings {tot[s_most][0]}, P {tot[s_most][1]}, P x H {tot[s_most][2]}, gaps {tot[s_most][3]}, build {tot[s_most][4]}")
+print("  each seeking, in the order sought: n, k taken, P, H, P x H, gaps: " + "; ".join(f"{u},{g['k']},{w['P']},{w['H']},{w['PH']},{w['gaps']}" for u, (g, w) in enumerate(zip(L, W))))
+print("  THE ROW OF 15 (potfree l.163 to 187), BY FILE ONLY, no take of it held: 15 seekings on ONE count (l.51); piece j of 0..14 has H = j, or j + 1 where the player's stack is the pot's (l.170), plus what the pot held before (UNKNOWN to me)")
+print(f"  a piece with no free place asks free() of all 97 (less those held): P x H at most 97 x j: piece 5: {97 * 5}, piece 8: {97 * 8}, piece 9: {97 * 9}; the upper bound for the 15 on the one count: 97 x (0 + 1 + .. + 14) = {97 * 105}, or 97 x (1 + .. + 15) = {97 * 120} where his stack is the pot's")
