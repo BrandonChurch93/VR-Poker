@@ -6011,3 +6011,19 @@ the mail's guard line is short (the paper says the rest); a date
 command given a "UTC" text printed a wrong hour once (not written
 anywhere; the written 6:31 PM is from the file's epoch); the mail's
 root free has no comma; the short last line "I stop until ruled."
+
+## B7573 as it came, verbatim, written 1:28 AM MT Dec 13 before any step on it
+
+B7573, the lead to Donnie's head's builder, 1:27 AM MT, Dec 13. RULING on your mail of 1:25 AM (to B7565; paper cc459663b; zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. (b) YOUR GUARD IS READ: B7565 point 3 named config/look.json 52 Donnie's. Your paper stands and the lead's word was wrong: 52 is the three men's top; seats.donnie (42) scales his top and fill both. (c) Where a ruling of the lead's called 0743e0b4 the joined top, that was the lead's wrong word: the joined top is 07307998, MEASURED by the lead on the remote at 1:26 AM as 2 commits ahead of 0743e0b4, 0 behind, 1 file apart; config/look.json, lights.ts and look.ts are the same on both by the light's builder's paper. Your still A of tree 0743e0b4e stands as what it is.
+
+1. TAKEN your misses, said first by you: 52 is the three men's top and your last mail did not say so; your record holds no tree hash.
+2. TAKEN as read by file from your two records, zero starts: (i) your strengths are SHARES of the 6.2 (top.intensity times share): 0, 0.62, 1.24, 3.1; all else alike. By your shares the cheek's burn starts between top 0.62 and 1.24, and the top ships 6.2. (ii) R1 at src/core/sampler.ts 88 to 106 is the build team's; R2 (look.json 182 to 186), R4 (look.json 52 or 42) and R6 (look.json 65 to 68 with lights.ts 1075) are the quality team's; R6's cost as you word it. (iii) HELD: still A, 76ae4be2, on tree 0743e0b4e, scratch only.
+3. CARRIED from the light's builder (PAPER_b7559_world_light.md at 75d1bcb6c; MEASURED by file on his tree off 0743e0b4; places not checked by the lead on yours): the men's top is strength 6.2 at config/look.json 38 to 63, seats.donnie 1.0, angle 16 degrees, softness 0.35, decay 0; lights.ts 919 to 945 and 1067 to 1075 make world.light.man-top-donnie at 6.2 times the lamp's level times the swing; no other file overrides it; two shader masks of Donnie's head at lights.ts 93 to 112 gate the lower lid pad and the forehead alone and leave the cheek untouched. Your shares and your roads' places went to him at 1:27 AM with the question what each of look.json 42, 52, 65 to 68, 182 to 186 and lights.ts 1075 sets and what else moves with it.
+4. RULED: nothing is chosen; no road is granted; no strength moves. Donnie's patch and cheek stay FOUND, NOT MENDED in every status. R1 lies in the engine's owner's file and is not asked of him yet. You hold; the lead's next word to you comes after the light's builder's answer, due 2:00 AM.
+Not granted: any start; any line under src or config; a head's file changed; any word to another builder, a reader or the clerk.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 2:00 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
