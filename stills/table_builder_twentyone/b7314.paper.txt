@@ -1,0 +1,210 @@
+B7314 (3) to (5) and B7318 (3): BY PAPER, NO START
+The table's second builder, 6:32 PM MT, Dec 12, 2026 (clock read).
+No start was made. MEASURED by me, by the commands named, or
+from a print of mine that is named. NOT CAST by the first
+table. Headset: UNKNOWN against every number. Nothing is called
+MET; no bar, pin, limit or test of record is touched; nothing
+is named, offered, joined or laid.
+
+MISSES AND GUARDS FIRST
+ m1. My own-eye line on clip S (B7295) named steps 12143 to
+     12145 alone as where the sides differ. For the clip that
+     is wrong: its sides differ on EIGHT steps, 12138 to 12145.
+     I looked at 12143 to 12145 at twice the size and wrote of
+     those. My own print b7267.3.differ.out.txt already held
+     the eight. The lead's count in B7318 (1), (2) is right.
+ g1. B7314 (3) asks whether my paper at f5d88305 holds part of
+     this. It holds none of it: it is on the clip's cost alone.
+ g2. B7318 (1), the lead's count on the 60-a-second file: I
+     get the same to the number (section A, last column).
+ g3. B7290 (5), the lead's read of 07307998: MEASURED now by
+     git diff --stat and git rev-list --count 0743e0b4..
+     07307998: 2 commits, src/main.ts alone, 2 lines in.
+ g4. A count of pixels here is of pixels that differ in any
+     channel; b7267.3 counted grey. So 6,925 here is 6,890
+     there on step 12138; the steps are the same.
+
+A. THE COUNT PER STEP (B7318 (3))
+ python3 b7314.count.py.txt -> b7314.count.out.txt, on the
+ pictures as drawn (png; seed 2, the way down S 12138, the
+ seat, rough), in the clip's box of 306,990 px. "any" = the
+ pixel differs at all; ">40" = by more than 40 of 255 in a
+ channel. Last column: the same >40 count on the mp4 read back.
+          the top | (a9)   top|(a8)  (a8)|(a9)   mp4 >40
+  step  S+    any    >40      any       any    left|right
+  12138  0  6,925  3,252    6,925         0       3,075
+  12139  1 11,332  7,249   11,332         0       7,045
+  12140  2  9,783  5,484    9,783         0       5,191
+  12141  3 11,995  6,705   11,995         0       6,251
+  12142  4  9,984  5,903    9,984         0       5,595
+  12143  5  9,561  5,372    9,500     7,074       5,054
+  12144  6  7,881  4,434    7,825     6,653       4,180
+  12145  7  2,859  1,166    6,609     6,508       1,110
+  12146  8      0      0    6,114     6,114          25
+  12147  9      0      0    5,756     5,756          18
+  12148 10      0      0    5,252     5,252          22
+  12149 11      0      0    4,990     4,990          21
+  12150 12      0      0    4,559     4,559          19
+  12151 13      0      0    4,183     4,183          33
+ Steps of 14 that differ: top|(a9) 8; top|(a8) 14; (a8)|(a9) 9.
+ Outside the box 0 px differ on any step, any pair.
+ WHICH IS RIGHT. Both, of two things:
+  - The clip's two sides, the top and (a9), differ on EIGHT
+    steps, 12138 to 12145: 133 ms. The lead's count.
+  - THREE steps, 12143 to 12145, 50 ms, are where (a9) differs
+    from BOTH (a8) and the top. That was g2 of my B7290 mail.
+    It is not what the clip shows; the clip has no (a8) in it.
+  So (a9) is (a8) to the pixel on S to S+4, its own on S+5 to
+  S+7, and the top to the pixel from S+8.
+ THE ORDER. The lead reads it rightly: picture 1 is 12138, the
+  left is the top 0743e0b4, the right (a9). On 12146 to 12151
+  the pictures as drawn differ by 0 px; the 18 to 33 are the
+  mp4's own, as the lead took them.
+ By my probe (b7248.result.txt, four nights): S is the step
+  the given-up cards leave his fan; on (a9) the largest turn in
+  one step is on S+4 (12142 here), 25.8 to 25.9 degrees.
+
+B. WHAT STANDS BETWEEN (a9) 584b454a AND AN OFFER (B7314 (3))
+ B1. WHAT (a9) IS AGAINST THE TOP (git diff --stat 0743e0b4
+  584b454a): src/scenes/table/draw.ts alone, 26 lines in, 1
+  out. 12 in, 1 out are (a8)'s; 15 in, 1 out are (a9)'s own on
+  (a8). An offer of (a9) is an offer of (a8)'s lines too. No
+  file under tests/ differs from the top.
+ B2. THE CHECKS OF RECORD THAT READ IT (git grep at 584b454a)
+  a. They name the changed code's own words (carryFan,
+     rideWayPose, wayShareOf, fanFlipTicks) or read a card on
+     its way from a hand (wayFromOf): four files of the table:
+     tests/table.carryfan.test.ts    2 rows
+     tests/table.heldcards.test.ts   3 rows
+     tests/table.fansteps.test.ts    6 rows
+     tests/table.loosesteps.test.ts  1 row
+  b. Three of Sal's scene name FAN_WAY_TICKS and the table's
+     system: tests/scene.sal.actions-props, .smoke-track,
+     .transitions. (a9)'s lines act for Donnie alone (by file).
+  c. Wider: 122 test files import the table's index or draw.ts
+     by path (70 of them tests/table.*; 8 in the nights' list);
+     index.ts builds through draw.ts (its line 436). How many
+     of the 122 draw a given-up card of Donnie's: not counted.
+     All test files: 839.
+  d. The type check (node_modules/.bin/tsc --noEmit) and the
+     build (node tools/build.mjs).
+ B3. RUN AND NOT RUN
+                    on (a9) 584b454a   on (a8) 72216020
+  type check        EXIT 0, 6 s        EXIT 0, 5 s
+                    (5:45:11 PM)       (b7175.4.result)
+  table.carryfan    NOT RUN            EXIT 0, 2 of 2, 10 s
+  table.heldcards   NOT RUN            EXIT 0, 3 of 3, 7 s
+  table.fansteps    NOT RUN            EXIT 0, 6 of 6, 288 s
+  table.loosesteps  NOT RUN            EXIT 0, 1 of 1, 208 s
+  Sal's three (b)   NOT RUN            NOT RUN
+  the rest of 122   NOT RUN            NOT RUN
+  the build         NOT RUN            NOT RUN
+  ((a8): b7192.result.txt, b7204.result.txt. 0 failed in each.)
+  So on (a9): of the checks of record, the type check alone.
+  A green on (a8) is not a green on (a9): the lines differ.
+  Not checks of record, mine, on (a9): the four-night probe
+  (EXIT 0, 4 of 4, 266 s), the takes (EXIT 0, 7 s), the page of
+  14 pictures (EXIT 0, 186 s).
+ B4. THE COST OF ONE START FOR WHAT IS NOT RUN
+  ONE call of the runner, the four files of (a), each its own
+  process, one after the other, nothing beside:
+   forecast 513 s by the wall (10 + 7 + 288 + 208, their times
+   on (a8)); range 470 to 590 s. Bounds as on (a8): 68, 67,
+   362, 287 s, 784 s together. Least on the available column
+   6,600 MB or more (6,629 to 6,737 on (a8)). Free on / less by
+   under 30 MB.
+   Forecast of the outcome: EXIT 0 each; 2, 3, 6, 1 rows
+   passed. Ground: by file (a9) sets a given-up card's turn
+   and keeps its place, and line 117 of the carry fan file
+   reads place alone; on every step a card's turn is (a8)'s,
+   the top's, or on S+5 to S+7 less than (a8)'s. What could
+   turn a row red that I do not see: UNKNOWN.
+  With the type check before them (6 s; bound 90 s): 519 s;
+  bounds 874 s together.
+  Sal's three (b): never timed by me, UNKNOWN; not my files.
+  The build: never run or timed by me on any tree: UNKNOWN. I
+  write no range I cannot ground. The rest of the 122 and the
+  whole 839: the same, UNKNOWN.
+ B5. WHAT STANDS THAT NO RUN TAKES AWAY
+  1. The lead's word. B7226 (4): (a8) and all built on it stay
+     scratch. Mine to obey, the lead's to lift.
+  2. The first table's check: I push to agent/blender-table
+     only what he has checked. He has cast nothing of (a8) or
+     (a9) (B6746 (5), B6940 (3)).
+  3. 584b454a cannot itself be offered: its code and its two
+     commits say SCRATCH, NOT OFFERED. An offer is a new commit
+     with those words re-written, so a new hash; the type check
+     and the four files are owed on THAT hash. The joined top
+     is now 07307998; it does not touch draw.ts (g3), so by
+     file the 26 lines lie on it unchanged. Not tried.
+  4. No reader has read it. Sheet b7267.5 (the top, (a8), (a9)
+     by lot) is sent to no one, its key unread. No one has
+     played the clip at 60 a second.
+  5. Drawn once: ONE way (S 12138, seed 2), rough, the seat.
+     Not the film tier; no other way; no other seat.
+  6. FOUND, NOT MENDED, on (a9) (seeds 2 | 3 | 5 | 1987):
+     - a kept card's rim through a given-up card: 2 | 2 | 2 |
+       4, to 0.661 mm (the top 245 | 452 | 388 | 514, to 30.6);
+     - two given-up cards through each other: 0 | 0 | 0 | 2;
+     - his joint or palm through a given-up card: 243 | 294 |
+       351 | 439 (the top 252 | 378 | 380 | 482);
+     - joints and palm through cards of his fan on its way:
+       as the top, untouched.
+     - u1: on S+5 and S+6 a given-up card turns 2.551 and
+       4.437 degrees at the most, between 25.9 on S+4 and 12.1
+       on S+7: it all but stands in its turning for two steps.
+
+C. ONE PARAGRAPH FOR A STATUS (B7314 (4))
+ When Donnie lays his fan down and gives cards up, the top
+ draws each given-up card still tipped up as he held it for
+ the first steps of its way, while the cards he keeps are
+ already going flat; the rims of the two then stand through
+ each other (245 to 514 times a night on four nights, to 30.6
+ mm deep). The trial (a9), which holds (a8)'s lines, draws a
+ given-up card never more upright than the cards he keeps: it
+ comes flat with them over its first five steps, then for
+ three steps goes on with little turn, and from the ninth step
+ is drawn as on the top to the pixel. Only its turn is changed;
+ its place is the top's on every step (by file). On the one way
+ drawn, the picture differs from the top on eight steps, 133
+ ms, in a patch of at most 3.9 percent of the cut shown. The
+ crossings fall to 2 to 4 a night, to 0.66 mm. What it gives
+ up: an even turn. On (a9) the card comes flat fast (25.9
+ degrees in one step at the most) and then all but stands in
+ its turning for two steps before its spin goes on; that was
+ found, not forecast, and no one has seen it in motion. It is
+ Donnie's alone, no test of record has been run on it, and it
+ is scratch. MEASURED by the second table's builder, not cast
+ by the first; Headset: UNKNOWN.
+ Grounds of that paragraph: the counts, my probe on four nights
+ (b7248.result.txt) and section A; "tipped up" and "going
+ flat", the code's own comment and my eye on stills; "its
+ place is the top's", by file, not by a count of mine.
+
+D. MY OWN VIEW, MARKED AS MINE (B7314 (5) as B7318 leaves it)
+ 1. The count is eight steps, 133 ms a way, not three. The
+    patch is 2,859 to 11,995 px of the 306,990 of the cut; at
+    the most 0.29 percent of the whole picture. The game's own
+    capture at 30 a second draws four of the eight (12138,
+    12140, 12142, 12144, by my paper b7290).
+ 2. Can an eye at the seat catch it? UNKNOWN to me, and I do
+    not say that none can: I cannot play a clip and I hold no
+    ground for either answer. Someone who plays the 60-a-second
+    file, or a headset, can say.
+ 3. What I can say by count: the fault (a9) takes away on the
+    top, the rims through each other, lives in the same steps
+    and the same patch as the difference. So if no eye catches
+    the difference, no eye caught the fault either, and (a9) is
+    then for a count alone, with no bar set on that count
+    (B6883 (3)).
+ 4. What else (a9) is for: nothing that I hold. It does not
+    touch the fingers through his fan, and it takes 9 | 84 |
+    29 | 43 of the hand-through-a-given-up-card pairs away.
+    The three steps of its own are there only to take back
+    (a8)'s fast spin after the fold; against the top they add
+    the near-stand of u1.
+ 5. So, as mine: on what I hold, (a9) is not worth an offer for
+    the count alone. It is worth one only if someone who sees
+    it in motion says the top's tipped-up cards are caught and
+    (a9)'s near-stand is not. Until then my default: nothing
+    made, nothing started.

@@ -1,0 +1,49 @@
+# B7314 / B7318 (3): a count of my own per step, by file, no start.
+# The 14 steps 12138..12151 (seed 2, the way down S 12138), from the
+# pictures already drawn (2,720 x 1,530 px, rough, the player's seat):
+# the top 0743e0b4, (a8) 72216020, (a9) 584b454a. Counted in the clip's
+# box x 1396..2205, y 519..897 (810 x 379 = 306,990 px) and in the
+# whole picture. "any" = a pixel that differs at all; ">40" = by more
+# than 40 of 255 in any channel (the lead's count on the mp4).
+# Then the same >40 count on the 60-a-second mp4 read back by ffmpeg.
+# python3 b7314.count.py.txt   (in /home/user/prints)
+import subprocess, glob, os
+import numpy as np
+from PIL import Image
+BOX = (1396, 519, 2206, 898)
+D31 = "/home/user/stills/b7031"; D04 = "/home/user/stills/b7204"
+D67 = "/home/user/stills/b7267"
+def pic(d, t, h):
+    return np.asarray(Image.open(f"{d}/strip.t{t}.w12138.{h}.rough.png").convert("RGB")).astype(np.int16)
+top = lambda t: pic(D31 if t <= 12144 else D04, t, "0743e0b4")
+a8 = lambda t: pic(D04, t, "72216020")
+a9 = lambda t: pic(D67, t, "584b454a")
+def cnt(a, b, over=0):
+    return int((np.abs(a - b).max(axis=2) > over).sum())
+def bb(a, b):
+    m = np.abs(a - b).max(axis=2) > 0
+    if not m.any(): return "none"
+    ys, xs = np.where(m)
+    return f"x {xs.min()}..{xs.max()} y {ys.min()}..{ys.max()}"
+x0, y0, x1, y1 = BOX
+print("PICTURES AS DRAWN (png, pixels kept). box = 306,990 px")
+print("step   S+  top|a9 box   >40  whole  top|a8 box  a8|a9 box  whole  where top|a9 differ (whole)")
+tot = {"ta9": 0, "ta8": 0, "a89": 0}
+for t in range(12138, 12152):
+    T, E, N = top(t), a8(t), a9(t)
+    c = lambda a, b, o=0: cnt(a[y0:y1, x0:x1], b[y0:y1, x0:x1], o)
+    r = (c(T, N), c(T, N, 40), cnt(T, N), c(T, E), c(E, N), cnt(E, N))
+    for k, v in (("ta9", r[0]), ("ta8", r[3]), ("a89", r[4])): tot[k] += 1 if v else 0
+    print(f"{t} {t-12138:3d} {r[0]:10,d} {r[1]:6,d} {r[2]:6,d} {r[3]:11,d} {r[4]:10,d} {r[5]:6,d}  {bb(T, N)}")
+print(f"steps of 14 with any difference in the box: top|(a9) {tot['ta9']}, top|(a8) {tot['ta8']}, (a8)|(a9) {tot['a89']}")
+F = "/home/user/stills/b7295/b7295.clipS.left-0743e0b4.right-a9-584b454a.t12138-12151.60fps.mp4"
+CMD = ["ffmpeg", "-v", "error", "-y", "-i", F, "-fps_mode", "passthrough", "/tmp/c7314/m%02d.png"]
+print("\nTHE 60-A-SECOND MP4 READ BACK:", " ".join(CMD))
+subprocess.run(CMD, check=True)
+fs = sorted(glob.glob("/tmp/c7314/m*.png")); print("pictures read back:", len(fs))
+print("picture  step   left box | right box, px >40 in any channel, of 306,990")
+for i, f in enumerate(fs):
+    m = np.asarray(Image.open(f).convert("RGB")).astype(np.int16)
+    L = m[12:12 + 379, 12:12 + 810]; R = m[12:12 + 379, 834:834 + 810]
+    print(f"{i+1:7d}  {12138+i}  {cnt(L, R, 40):6,d}")
+for f in fs: os.remove(f)
