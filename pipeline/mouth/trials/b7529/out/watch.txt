@@ -1,0 +1,6 @@
+12:27:36 AM shell 0, node 2, memory 4570 MB, root 1936 MB, load 0.79
+12:27:46 AM shell 1, node 2, memory 3930 MB, root 1931 MB, load 0.90
+12:27:56 AM shell 1, node 2, memory 3213 MB, root 1931 MB, load 1.60
+12:28:06 AM shell 1, node 2, memory 3309 MB, root 1931 MB, load 1.87
+12:28:17 AM shell 1, node 2, memory 3085 MB, root 1931 MB, load 2.06
+12:28:27 AM shell 1, node 2, memory 3310 MB, root 1931 MB, load 2.44
