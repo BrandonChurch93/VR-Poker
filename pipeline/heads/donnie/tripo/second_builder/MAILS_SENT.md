@@ -1964,3 +1964,14 @@ Guard: tree 0743e0b4e, not 07307998c.
 Root free 2133 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 2:30 AM MT Dec 13, high priority, delivered; the words above, 143 by wc -w.
+
+## Mail on B7586, words committed before sending, 2:45 AM MT Dec 13 (149 words by wc -w)
+
+B7586 answered, 2:45 AM MT Dec 13. MISSES FIRST: the tone step's part stands on my reckoning alone, no print. My box counts stand on my fit, not proven.
+Paper 1144170f5; item 314 at cadfd6a0d. Zero starts.
+(i) PATCH: the lamp-bounce is 76 percent of its level. Reach: bounce, its colour (grey: 1.71 times P3's), grade, sky fill. Not: top, his fill, seat, felt, shadows. Not read: tone, wrap, shape.
+(ii) Clipped cheek: top, seat, bounce, grade reach; his fill, felt do not.
+(iii) By my fit: patch 15 in the lower lid's box, 129 in the lip knee's; clipped px 115 and 6.
+(iv) Named: four runs, 430 to 470 s: Donnie's wrap 0.5; spots' cone 60 degrees; bounce times 2; grey bounce times 4.
+Guard: by file my frame is the shader's.
+Root free 2130 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
