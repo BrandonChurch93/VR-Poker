@@ -1,0 +1,7 @@
+== mk_1, 6:30 PM; the maker at bec1f8d50
+Traceback (most recent call last):
+  File "/home/user/workspace/VR-Poker/pipeline/mouth/trials/b7311/mk_b7311.py", line 9, in <module>
+    assert L[i1 - 1].startswith('  const liftStill5 = ') and i2 == i1 + 9 and L[0].startswith('// cdraw_b7296.mjs') and L[3][:2] != '//', (i1, i2)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AssertionError: (104, 113)
+exit 1
