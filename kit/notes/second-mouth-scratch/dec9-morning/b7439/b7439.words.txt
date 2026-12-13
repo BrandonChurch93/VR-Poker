@@ -1,0 +1,26 @@
+B7439 (5), the second mouth's builder: THE START'S FORECAST, pushed before the start. Clock read 10:16 PM MT, Dec 12.
+
+DONE BEFORE IT, each MEASURED by the print pushed with these words:
+  approved check on the clone before: 0 status lines, 15 OK (b7439.approved.before.txt).
+  the four deletes (python3 -B c303.py 12 d1 drop ...; c303py.d1.full.txt): each stood byte for byte on the remote by git id; named with size
+    and place at ed3b5dc6 before the delete. Root 3,299 to 3,332 MB.
+  the copies (python3 -B c303.py 24 c1 copy /tmp/l99/c299py.w1.tree.json /tmp/wtJ /tmp/t073; c303py.c1.full.txt): 14 pictures and the manifest
+    written from git's objects by git id; 14 of 14 sha256 AGREE with the manifest's lines; the manifest's own sha256 862a7e155ab4.
+    Root 3,258 MB after (df -m reads 3,259), at or over my start gate of 3,250 MB.
+
+THE START: ONE, the tool c301.sh unchanged (sha256 8511a4ca79e1, pushed), label c301u, in /tmp/t073, no checkout of /tmp/wtJ, the head handed in
+  /tmp/l99/rh4/public__assets__men__donnie-head.film.glb (db9ba1f1825a), bound 325 s. A reading and no mend.
+PROCESSES: one start. Under it: the tool's shell, 1; node c301.gen.mjs, 1; the page's server (vite, with its npm or npx parent), 1 to 3; one
+  browser with its helper processes, a count I do not know beforehand (5 to 9 by my guess, STATED). Left when it ends: 0.
+FORECAST:
+  seconds: 220 to 260; bound 325.
+  memory's low: 4,200 to 4,500 MB. Stop at 1,600 MB.
+  root's low, reckoned anew: 3,258 less the 143 MB the earlier starts took = about 3,115 MB; if the page's packages are bundled again for
+    07307998's vite.config.ts, 40 to 60 MB less, about 3,060 MB. Range 3,060 to 3,120 MB. The tool ends the start under 3,050 MB and I say so.
+  ends other than 0: 1 chance in 3.
+  left: 43; 2 chances in 3 within 41 to 45.   right: 38; 2 chances in 3 exactly 38, else 36 to 40.
+WHAT ELSE COULD END IT OTHER THAN 0, one line: after the check the page may ask files the thin tree does not hold, which I have not read and call
+  UNKNOWN: sound (public/audio/mp3 is not in the tree; opus is), a file under pipeline, kit, out or tests, the music's source folder; a stop at my
+  root floor (1 chance in 6); git not there for the commit's name (facts.mjs then says no-commit); the bundling taking the 325 s.
+If it ends other than 0: no third start. The copies are deleted (c303.py uncopy) when the start has ended and its prints are pushed; they go in no commit.
+The limit 37, 36 is STATED by the lead, not a rule of the kit. A count from this start is a count on the head the line carries in a thin copy.

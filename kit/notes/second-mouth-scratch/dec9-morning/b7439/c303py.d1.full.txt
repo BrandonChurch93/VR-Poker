@@ -1,0 +1,6 @@
+c303.py drop, label d1. Root free 3299 MB before.
+   DELETED /tmp/l99/head708.film.glb, 9909776 bytes, sha256 was counted by c275.sh k20; it stands byte for byte (git id fca90539394b) on the remote at 708fd2123:public/assets/men/donnie-head.film.glb
+   DELETED /tmp/l99/headdbb.film.glb, 9884164 bytes, sha256 was counted by c275.sh k20; it stands byte for byte (git id 54b92e7750fa) on the remote at b9939e9f8:public/assets/men/donnie-head.film.glb
+   DELETED /tmp/l99/rk8/kit__PROGRESS.md, 7392674 bytes, sha256 was counted by c275.sh k20; it stands byte for byte (git id 5eef8264daec) on the remote at 07307998c:kit/PROGRESS.md
+   DELETED /tmp/s113/tip/donnie-head.film.glb, 7731296 bytes, sha256 was counted by c275.sh k20; it stands byte for byte (git id 402b828690d9) on the remote at 07307998c:public/assets/men/donnie-head.film.glb
+Root free 3332 MB after.
