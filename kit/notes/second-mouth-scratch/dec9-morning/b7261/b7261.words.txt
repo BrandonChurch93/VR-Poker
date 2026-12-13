@@ -1,0 +1,21 @@
+b7261 words, the second mouth's builder, before any read or commit of B7261. Pushed before the runs.
+MISS of mine, said first: no mail of mine went between Mail 579 and B7261, and the count I named for that case (rows 2.000 mm behind a row) was not taken.
+THE GRANTS (B7261):
+ ASK 1: write right 37 and left 36 into the corners' check in a one-file scratch commit; no start; nothing is called MET by it.
+ ASK 3 and 4: a read by file on 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5 (the top of agent/whole-game-upper, STATED by the lead); no start.
+WHAT I DO, one process at a time, nothing started, nothing drawn, nothing deleted, no src line, no head file, no record changed:
+ 1. By file (c266.py, c273.sh, pushed, unchanged): where the check's limit of 0 is written in tests/world.donnie.mouthpage.test.ts.
+ 2. The one-file scratch commit: the check's file with right 37 and left 36 written where 0 stands, and nothing else of it changed. It goes to
+    my scratch branch alone. No push to agent/mouth-inside, no join, nothing laid in any tree, the test not run.
+ 3. c275.sh (new, pushed first): reads of 0743e0b4 from GitHub by gh api into /tmp/l99 alone. No fetch into my clone, no checkout. It refuses
+    any path under references/approved and any picture. What it reads: the commit's own lines; the blob ids and sizes of Donnie's files;
+    the text of the check's file, the three records and the fit.
+FORECAST:
+ ASK 1: one file changed; 2 to 10 lines of it differ; its sha leaves c030376fbaa1. Not run, so neither red nor green is seen by it.
+ 0743e0b4: it stands on GitHub with that full sha. Its donnie-head.film.glb is the run tree's f434dd40 (not 5a0f4a69, not the standing
+ 1b847a62). Its portraits.json and holds.measured.json say f434dd40 and agree with its file. Its mouth-page test does NOT hold the hold's check
+ (no HOLD_DARK line). If so the check does not stand on 0743e0b4 and can be neither red nor green there. If it does stand there: whether it is
+ red is UNKNOWN by file unless its head is a file I have drawn at the hold under the same lights; no start to find out.
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the
+stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+RED by name, unchanged: the hold's first check on both tiers; rows 7 and 8; closed rows stay closed and NOT MET by name; wording two closed on paper, NOT MET.
