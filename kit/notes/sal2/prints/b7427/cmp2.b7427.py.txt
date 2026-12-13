@@ -1,0 +1,10 @@
+import json, math
+exec(open('/dev/shm/b7427/cmp.b7427.py').read().split("G=load(")[0])
+G=load('/dev/shm/b7373/D/wayA/rows.json','tick'); U=load('/dev/shm/b7422/rows.smooth13.wayA.json','t'); GS=load('/dev/shm/b7373/D/stood/rows.json','tick')
+print('head against the ROOM, pitch yaw roll deg: count | PAGE way A | UNIT smooth way A | PAGE as it stood (pitch) | chest pitch page, unit')
+n=m=0
+for t in sorted(G):
+    p=eul(G[t]['q']['head']); u=eul(U[t]['q']['head']); s=eul(GS[t]['q']['head']) if t in GS else [float('nan')]
+    n+=abs(p[0]+2)<=0.05; m+=abs(u[0]+2)<=0.05
+    print('%d | %7.2f %6.2f %6.2f | %7.2f %6.2f %6.2f | %7.2f | %6.2f %6.2f'%(t,*p,*u,s[0],eul(G[t]['q']['chest'])[0],eul(U[t]['q']['chest'])[0]))
+print('at -2.00 within 0.05: page %d of 13, unit %d of 13'%(n,m))

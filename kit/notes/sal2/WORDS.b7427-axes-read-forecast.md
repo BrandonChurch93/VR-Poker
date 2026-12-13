@@ -21,3 +21,12 @@ FORECAST (each HELD or FELL after)
   it goes with the laugh's own part (it falls to the cut and rises after). About 1 in 2. Falls if lookAt or the
   line changes on a count where the gap's run changes.
 If the prints do not carry it: NOT CARRIED, and the read stops there. No cause is named from this read alone.
+
+## ADDED 10:10 PM MT, after the first read (G1 HELD, G2 HELD, G3 FELL, G4 FELL; print cmp.b7427.txt) and before a second
+The same two prints and no other, the same bound: the head's pitch against the ROOM (order YXZ of the world
+quaternion the prints hold), page beside unit, on the 13 counts. By file (src/faces/face.ts 237 to 262 on 164a8e49)
+the face caps the head's whole downward pitch, and in a laugh eases the cap to -2.0 deg for Sal.
+- G5. The page's head stands at -2.00 deg against the room, within 0.05, on 92372 and 92376 (RECKONED from the
+  unit's 14.00 and 3.00 less the gaps 16.00 and 5.00) and on 10 or more of the 13. About 1 in 2. Falls if on fewer than 10.
+- G6. The unit's head stands at -2.00 within 0.05 on none of the 13. About 2 in 3. Falls if on one or more.
+No cause is named from this read alone.

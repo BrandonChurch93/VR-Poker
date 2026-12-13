@@ -1,0 +1,60 @@
+G1 carried: True; counts page 13 unit 13
+WAY A, head against the chest, deg (pitch yaw roll): count | PAGE | UNIT smooth | gap by axis (unit - page) | gap whole
+92368 |  -17.07   3.44  -0.92 |    9.56   2.53  -0.74 |   26.63  -0.90   0.17 | 26.65
+92372 |  -14.77   6.55  -1.46 |    1.23   6.59  -1.48 |   16.00   0.04  -0.02 | 16.00
+92376 |  -11.07  10.90  -1.72 |   -6.07  10.97  -1.71 |    5.00   0.06   0.00 | 5.00
+92380 |  -11.21  14.82  -2.37 |  -11.22  14.28  -2.29 |   -0.00  -0.54   0.09 | 0.53
+92381 |  -11.22  14.41  -2.31 |  -10.86  14.28  -2.29 |    0.36  -0.13   0.02 | 0.38
+92382 |  -11.22  14.25  -2.28 |   -9.84  14.28  -2.28 |    1.38   0.02   0.00 | 1.38
+92383 |  -11.22  14.11  -2.26 |   -8.26  14.27  -2.28 |    2.95   0.17  -0.02 | 2.96
+92384 |  -11.62  14.08  -2.36 |   -6.62  14.32  -2.39 |    5.00   0.24  -0.03 | 5.01
+92388 |  -12.91  14.54  -2.77 |    1.41  14.20  -2.71 |   14.32  -0.34   0.07 | 14.32
+92392 |  -14.86  14.50  -3.27 |    1.97  13.45  -3.08 |   16.83  -1.05   0.19 | 16.86
+92396 |  -17.26  12.49  -3.33 |    3.43  11.97  -3.30 |   20.69  -0.53   0.03 | 20.69
+92400 |  -19.01  10.13  -2.99 |    5.88   9.07  -2.85 |   24.89  -1.06   0.14 | 24.91
+92404 |  -20.84   7.03  -2.29 |    8.32   5.79  -2.07 |   29.16  -1.24   0.21 | 29.19
+  head pitch span over the 13: page 9.77 (-20.84 to -11.07) unit 20.78 (-11.22 to 9.56)
+WAY A, neck against the chest, deg (pitch yaw roll): count | PAGE | UNIT smooth | gap by axis (unit - page) | gap whole
+92368 |  -10.10   1.34 179.72 |    0.55   1.04 179.62 |   10.65  -0.30  -0.10 | 10.66
+92372 |   -9.20   2.57 179.55 |   -2.80   2.66 179.31 |    6.40   0.09  -0.24 | 6.40
+92376 |   -7.74   4.32 179.44 |   -5.74   4.38 179.33 |    2.00   0.06  -0.12 | 2.00
+92380 |   -7.83   5.87 179.24 |   -7.82   5.66 179.26 |    0.00  -0.21   0.03 | 0.21
+92381 |   -7.82   5.71 179.26 |   -7.68   5.66 179.25 |    0.14  -0.05  -0.00 | 0.15
+92382 |   -7.82   5.65 179.27 |   -7.27   5.67 179.22 |    0.55   0.02  -0.04 | 0.55
+92383 |   -7.82   5.59 179.27 |   -6.64   5.69 179.18 |    1.18   0.09  -0.10 | 1.19
+92384 |   -7.99   5.58 179.25 |   -5.99   5.72 179.08 |    2.00   0.14  -0.16 | 2.01
+92388 |   -8.52   5.74 179.13 |   -2.79   5.73 178.71 |    5.73  -0.01  -0.42 | 5.74
+92392 |   -9.31   5.68 178.99 |   -2.57   5.43 178.56 |    6.74  -0.25  -0.43 | 6.76
+92396 |  -10.26   4.86 179.00 |   -1.98   4.85 178.45 |    8.27  -0.00  -0.54 | 8.29
+92400 |  -10.93   3.91 179.11 |   -0.97   3.70 178.64 |    9.96  -0.21  -0.47 | 9.97
+92404 |  -11.64   2.69 179.33 |    0.03   2.38 179.00 |   11.67  -0.31  -0.33 | 11.68
+  neck pitch span over the 13: page 3.90 (-11.64 to -7.74) unit 8.37 (-7.82 to 0.55)
+AS IT STOOD, head against the chest: count | PAGE | UNIT in steps (B7389) | gap whole
+92372 |  -14.77   6.55  -1.46 |    1.23   6.59  -1.48 | 16.00
+92376 |  -11.07  10.90  -1.72 |   -6.07  10.97  -1.71 | 5.00
+92380 |  -11.21  14.82  -2.37 |  -11.22  14.28  -2.29 | 0.53
+92381 |  -11.22  14.41  -2.31 |  -11.22  14.28  -2.29 | 0.13
+92382 |  -11.22  14.25  -2.28 |  -11.22  14.28  -2.29 | 0.01
+92383 |  -11.22  14.11  -2.26 |  -11.22  14.28  -2.29 | 0.17
+92384 |  -11.62  14.08  -2.36 |   -6.62  14.32  -2.39 | 5.01
+92388 |  -12.91  14.54  -2.77 |    1.41  14.20  -2.71 | 14.32
+92392 |  -14.86  14.50  -3.27 |    1.97  13.45  -3.08 | 16.86
+92396 |  -17.26  12.49  -3.33 |    3.43  11.97  -3.30 | 20.69
+92400 |  -19.01  10.13  -2.99 |    5.88   9.07  -2.85 | 24.91
+PAGE against PAGE, head whole deg, as it stood against way A: 92368 0.00, 92372 0.00, 92376 0.01, 92380 9.48, 92381 9.48, 92382 9.48, 92383 9.48, 92384 6.48, 92388 3.80, 92392 1.71, 92396 0.41, 92400 0.00, 92404 0.00
+STATE the page names (way A): count | action cut | lookAt lookSince lookUntil lookVariant | line since until | faceLine since until | since laugh began | before | homing startled moved
+92368 | laugh False null | Donnie 92356 92457 0 | D2.r02 92353 92457 | D2.r02 92353 92457 | 4 | {"action": "idle", "variant": 0, "since": 92108, "line": "A3.02", "lin | None None None
+92372 | laugh False null | Donnie 92356 92457 0 | D2.r02 92353 92457 | D2.r02 92353 92457 | 8 | {"action": "idle", "variant": 0, "since": 92108, "line": "A3.02", "lin | None None None
+92376 | laugh False null | Donnie 92356 92457 0 | D2.r02 92353 92457 | D2.r02 92353 92457 | 12 | {"action": "idle", "variant": 0, "since": 92108, "line": "A3.02", "lin | None None None
+92380 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 0 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92381 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 1 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92382 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 2 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92383 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 3 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92384 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 4 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92388 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 8 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92392 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 12 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92396 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 16 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92400 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 20 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+92404 | call True {"action": "laugh", "variant": 2, "since": 92364, "line": "D | pot 92380 92432 1 | D2.r02 92353 92457 | D2.r02 92353 92457 | 24 | {"action": "laugh", "variant": 2, "since": 92364, "line": "D2.r02", "l | None None None
+keys of the state: action actionSince actionUntil before busyUntil cards cut cutOf faceLineId faceLineSince faceLineUntil homing idlePick lastLineId lineAtStart lineId lineSince lineSinceAtStart lineUntil lookAt lookSince lookUntil lookVariant nextBusinessAt playerMovedAt startledAt temper variant
+other keys of a page row: px q sal tick
