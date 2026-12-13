@@ -1,0 +1,20 @@
+B7740: READS, TOOLS AND LOOKS OF THE SECOND TABLE'S BUILDER, EACH
+NAMED HERE AND PUSHED BEFORE IT IS MADE. No start is made in B7740.
+Source is read at 07307998 by git show 07307998:<path> | sed -n.
+Searches print the name and its line number alone and leave out
+names with KEY.
+
+ROUND 1, named at 10:50:12 AM MT, not yet made
+ 1a. THE ONE FETCH (B7740 5 (i)): git fetch origin
+     agent/blender-table-trial-payhold0743, nothing checked out
+     or merged; no second try if it fails. Then git cat-file -t
+     of 642f62bffd24c9b32b95b2bc192bf6ec27c4e9e6, and at that
+     commit, read whole (wc -l first): kit/notes/b7726/PAGE.h.md,
+     kit/notes/b7726/sum.py.txt, kit/notes/b7726/sum.out.txt.
+ 1b. searches at 07307998, names and line numbers alone:
+     'REST_CLEAR_M' and 'isLow' under src/scenes/table; 'seed'
+     under config (the folder). Then: the line of REST_CLEAR_M's
+     making and at most 6 lines about it; isLow's making and at
+     most 10 lines about it; src/core/config.ts l.1 to 60; at
+     most 12 lines about each of at most 3 places under config
+     where 'seed' is found.
