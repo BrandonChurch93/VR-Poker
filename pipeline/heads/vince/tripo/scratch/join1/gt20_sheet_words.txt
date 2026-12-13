@@ -1,0 +1,51 @@
+gt20_sheet_words.txt -- THE WORDS, THE READER'S WORDS WHOLE, THE FORECAST AND THE BOUND of the blind sheet granted by the lead's
+B7502 (3)(4): form A alone of gt20_sheet_paper.txt (0c54fc96). Written before the tool exists; clock read 11:40:48 PM MT, Dec 12.
+Nothing of a look is said; nothing here is a bar; the sheet gives no MET. The film file, 9,989,532 B (spare 10,468 B), is not
+opened; the film's four stills are not read by the tool and are on no sheet.
+
+WHAT THE TOOL DOES (gt20_sheet.py, by python through the guard alone, ONE start of ONE process, no draw, no browser, no retry):
+it reads the EIGHT rough stills /dev/shm/join1/gt20_stills/rough_placed/ and rough_copy/ (vince_rough_<view>_<face>.png; view
+close, seat; face laugh_t60, speak_t14) and ONE line-file of my own, rough_placed/weights.jsonl (where 1776 stands on each still
+of run 1, for the print's box). Nothing else: no head file, no approved picture, no file of record. It writes three files:
+ (a) /dev/shm/join1/gt20_sheet.png, FOR THE BLIND READERS: ONE PNG of 5 bands at drawn size, nothing scaled. Four bands are the
+     four pairs (view x face), the placed rough's cut and the copy's cut side by side, THE SIDES SET BY LOT band by band; one
+     band, a pair drawn by lot, shows the same cut twice (which side's cut, by lot). The bands stand in an order drawn by lot.
+     A band carries its number and the letters L and R and nothing else: no tier, no view, no face, no side.
+ (b) /dev/shm/join1/gt20_sheet.KEY.txt: the key (for each band its pair, which cut stands left, which band is the same picture
+     twice). NEVER pushed, in no print; to the lead alone, in a mail of its own.
+ (c) its print (stdout), which holds counts of px and no line of the lot.
+THE LOT is the machine's own (random.SystemRandom): no seed in the tool, so the pushed tool does not give the key.
+THE CUTS, most24_sheet_words.txt's own, fixed before this draw: close x 240..879, y 320..719 (640 by 400 px); seat x 531..730,
+y 230..429 (200 by 200 px).
+THE PRINT'S COUNTS, for each of the four pairs: the px that differ between the placed still and the copy's (any channel, any
+amount) in the whole still, in the cut, outside the cut, and in a box of 41 by 41 px about 1776's place of run 1 (rounded to a
+whole px); the greatest difference in levels; the box the differing px lie in. Counts of px; no word on how anything reads to
+the eye. THIS PRINT GOES TO NO READER (B7502 (4)).
+THE SHEET stays under /dev/shm in no commit (B7502 (4), which stands over my paper's line 5); I mail its path, B and sha256 to
+the lead; the lead copies it and hands it to the clerk. Nothing from me to a reader or the clerk.
+
+THE READER'S WORDS, WHOLE (the reader is given the sheet and these words and nothing else):
+   "This picture holds 5 bands, numbered BAND 1 to BAND 5. Each band shows two pictures side by side, marked L and R, at the
+    size they were drawn. For each band, answer in this order:
+    (1) Are L and R the same picture, or do they differ? Answer SAME, DIFFER or CANNOT TELL.
+    (2) If you answered DIFFER: say where in the picture the difference lies (in your own words) and what you see there in L
+        and what you see there in R.
+    Do not guess what the pictures are of or why they were made. Answer every band, also where you cannot tell."
+The reader is NOT told: what was changed, where, how many bands differ, or that one band is the same picture twice.
+
+FORECAST, written before the tool exists (each said HELD or FELL from the print; none is a bar of the head):
+  S1  8 stills are read, each 1280 by 720.
+  S2  the sheet is written; it holds 5 bands; the same-picture band's two cuts are the same px for px on the sheet as written;
+      the sheet is 1340 px wide and 1740 px high (the same-picture band a seat pair) or 1940 px high (a close pair), by lot;
+      550,000 to 2,000,000 B. The reason of the B: most24_sheet.png, PIL's own PNG, read 2,010,662 B for 13 bands of the same
+      cuts (about 0.5 to 0.57 B a px of cut), which gives 630,000 to 970,000 B here; the stills of this draw as the page wrote
+      them read about 1.05 B a px (close) and 1.41 (seat), which gives up to 1,850,000 B; the two ends are set a little outside.
+  S3  every one of the four pairs differs in 1 px or more inside its cut and inside its 41 by 41 box; no pair has a px that
+      differs outside its cut. How many: the close pairs 10 to 800 px each, the seat pairs 1 to 60 px each (1776 stands 3.02,
+      3.29, 0.50, 0.55 px apart and is a corner of a few triangles; the stretch 1689 to 1767 is 34 px in the close laugh).
+      Where a pair has 0 px that differ in its cut its band is a second same-picture band in fact: said in the print as a count.
+  S4  the print holds no line of the lot: no band's number stands in it beside a pair's name.
+  S5  exit 0 in 0.4 to 8 s (LOW 0.4 s, HIGH 8 s; most24_sheet.py read 3.3 s for 24 stills and two pictures); peak under 400 MB
+      (most24's read 273 MB); root's free MB after as before.
+BOUND: 10 s (25 percent over the high), by the tool's own alarm; the guard's cap; no start with root or memory under 1,640 MB.
+A result outside the forecast is said first. No second start.
