@@ -4760,3 +4760,10 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## B7340 2: the two head files by file; the joined line holds my older head, 6:53 PM MT Dec 12 (B7340; item 289)
 
 Item 289: 54b92e77 (657a61c8) is the one film head of mine a commit laid on the joined line (dbbcddf7d, Dec 7 4:48 AM MT); fca90539 (ecafd11e) is my branch's head since 47ee8bdd and went out NOT TO LAY as 708fd2123, a commit of mine (B5301 (3)). No seat still held of fca90539 or a fit on it: what differs at the seat is NOT READ. No start.
+
+## End of turn, 6:55 PM MT Dec 12 (after the mail on B7340)
+
+- pgrep count 0; root free 2195 MB; memory available 5153 MB; /dev/shm used 2024 MB; the join's tree 0743e0b4e, status 0 lines.
+- Item 289 pushed (37d67fd53); mail words pushed before sending (66e5846ea). A miss of my paper mended in that commit: 17 headings of items 257 to 273 in the B6551 paper still ended in a stray mark; the mark alone is gone, no word or number changed.
+- No start made; none is granted. No head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
+- Waiting on the lead's ruling; no mail promised.
