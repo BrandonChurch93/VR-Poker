@@ -10655,6 +10655,49 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing is chosen, typed, offered, laid, landed or placed. No
   bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+341. Added 11:05 AM MT Dec 13: runner; clipped px; six stills
+  B7743 3 to 5: six stills measured
+  Item 341 (B7743 3 to 5): WHY THE RUNNER ENDED, THE CLIPPED PX
+  LEFT OUT, AND THE SIX OWED STILLS. Papers B7743_3_WHY_THE_RUNN
+  ER_ENDED_THE_CLIPPED_PX_AND_THE_ONE_NUMBER.md (119d0c6df,
+  pushed before the start) and
+  B7743_5_THE_SIX_OWED_STILLS_BOTH_TIERS_REST_AND_LAUGH.md
+  (4c701dc52).
+  MISSES, first: the page's cheek red (1.066) was flattered by
+  466 px clipped in red, and my papers of B7729 and B7735 ranked
+  the states on it; with those px left out it reads 1.142,
+  itself a floor. Patch over cheek at the laugh did not follow
+  my sums (three cells miss by 0.014 to 0.028): the boxes are
+  ridden anew to each laugh still, so it reads a place on his
+  skull. F37 FELL at both laughs, F33 at the film laugh, F40 in
+  three of seven.
+  THE RUNNER: b7735_start.sh line 26 gave rough 40 s; its line
+  29 hands the tool a wall of the bound less 5; the tool's line
+  168 will not load with under 30 s left; the server took 5.3 s.
+  A new runner, b7743_start.sh, gives rough 50 s and film 145 s.
+  ONE start, six launches, six at 0, 336 s, least memory 2,088
+  MB, no retry.
+  MEASURED from stills (cheek level, cheek red, patch over
+  cheek; each but the last over the copy's). The reach alone:
+  film rest 0.998, 1.247, 0.708; rough rest 1.001, 1.246, 0.758;
+  film laugh 0.808, 1.437, 0.933; rough laugh 0.788, 1.464,
+  0.988. X2: 0.972, 1.172, 0.705; 0.975, 1.170, 0.755; 0.785,
+  1.348, 0.952; 0.772, 1.389, 0.972. The page: 1.412, 1.066,
+  0.242; 1.418, 1.064, 0.241; 0.937, 1.324, 0.397; 0.891, 1.358,
+  0.408.
+  LIKE WITH LIKE on the 1,061 cheek px the page does not clip
+  (film at rest; red): the page 1.142, the reach alone 1.263, X2
+  1.183, X1 (closed) 1.122.
+  THE ONE NUMBER (the grade's red at 1.401) is read by name by
+  tests/scene.donnie.mouth-tone.test.ts lines 29 and 31 alone:
+  forecast NOT RED (by sum 0.970, 1.019, 0.999, 1.051). The
+  forehead test draws through it: forecast not red, UNKNOWN
+  until run. Two more browser tests were not opened line by
+  line.
+  The sheet (twelve cells and the copy's cell cut from my kept
+  sheet) rode the mail; a copy with no px of the copy is pushed.
+  Nothing is chosen, named, typed, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

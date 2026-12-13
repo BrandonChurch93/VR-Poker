@@ -8055,3 +8055,7 @@ Not granted: any second start; a state chosen or named; any line under src, conf
 Nothing named, offered or laid. No bar MET.
 Mail by 11:27 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7743 3 to 5: six stills, 11:05 AM MT Dec 13 (B7743; item 341)
+
+Item 341: why the runner ended and the clipped px left out (paper 119d0c6df); the six owed stills measured on both tiers (paper 4c701dc52). The page's cheek red was flattered by clipped px. No bar MET.
