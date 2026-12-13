@@ -1,0 +1,66 @@
+B7248 (1): FORECAST AND BOUND, written and pushed before the start
+The table's second builder, 5:00 PM MT, Dec 12, 2026 (clock read).
+Forecasts are my guesses from my own prints. NOT CAST by the
+first table. Headset: UNKNOWN against every number.
+
+GUARD
+ g1. B7248 grants "ONE start ... read on the same four nights".
+     On my paper the probe zz_tipnot reads one night a start (so
+     the lead counted B7204's). To keep to ONE start I made a
+     four-night form of it, zz_tipnot4 (zz_tipnot4.test.ts.txt,
+     sha256 8a30b117): the same test once for each seed, one
+     after the other in the one process, 120 s a night as the
+     one-night form has. Three lines differ (the loop, the
+     print's name, the seed). f8 below checks the form against
+     the one-night prints of (a8).
+ g2. "the base you name": (a8) 72216020. The trial of (1) is
+     on my paper (a9), 584b454a73505ce9bbb6c71b6056e48c2c1e4ed2,
+     branch twentyone/scratch-a9-b7248-on-a8, pushed; scratch.
+
+THE TRIAL (a9): src/scenes/table/draw.ts alone, 15 lines in, 1
+ out, on (a8). A card Donnie gave up goes with his kept cards'
+ share only through its own fold (while its thin axis turns);
+ under the fold's end it stands until its own share has come
+ down to it and then goes by its own share, as on the top. Its
+ place is not touched. NOT RUN before this start: no type check
+ (UNKNOWN whether it passes), no test of record.
+
+THE START: ONE, no second, no retry.
+ bash /tmp/b7248.sh a9   (b7248.sh.txt beside this)
+ zz_tipnot4, ZZ_SEEDS=2,3,5,1987 ZZ_MEN=Donnie, on (a9).
+ Bound 425 s: stopped there, said first, NOT REPORTED.
+ Gates: no start under 1,640 MB on the available column of
+ memory or under 2,000 MB free on /; stopped under 1,600 MB.
+
+WHAT I FORECAST (seeds 2 | 3 | 5 | 1987)
+ f1. EXIT 0; Tests 4 passed (4), 0 failed.
+ f2. 240 to 340 s by the wall (49 + 70 + 73 + 91 = 283 s for the
+     four nights of (a8), one a start).
+ f3. Least on the available column 5,900 to 6,750 MB.
+ f4. Free on / less by 12 to 40 MB.
+ f5. THE CROSSINGS, a kept card's rim through a given-up card or
+     the other way, ordered pairs: 2 | 2 | 2 | 4, on 1 | 1 | 1 |
+     2 ticks, deepest 0.642 | 0.652 | 0.661 | 0.650 mm: the
+     crossings (a8) has, no other.
+ f6. THE LARGEST whole turn of a given-up card in one step:
+     25.824 | 25.936 | 25.824 | 25.824, each within 0.01: the
+     fold's own, on S+0 to S+4 (what (a8) has there). None over
+     26. From S+5 on: 18.6 at the most on each night.
+ f7. Two given-up cards through each other: 0 | 0 | 0 | 2, as
+     (a8). (My own line; the lead did not ask it.)
+ f8. The form: way files 45 | 59 | 67 | 79; in every way file
+     the lines of kinds T, N, C, A, Q (the world and his kept
+     cards, which the trial does not touch) are the lines of
+     (a8)'s one-night print: 0 differ.
+ f9. The whole turn of each given-up card on S+0 to S+4 is
+     (a8)'s to the print's last place.
+ By B7248 a forecast line that falls stops the work and is
+ mailed; there is no second start.
+
+AFTER IT, by file, no start: b7072.6.table.py.txt, (a8) beside
+ (a9), a night at a time; b7161.1.given.py.txt and
+ b7226.3.phase.py.txt on (a9); a line-by-line compare for f8, f9.
+
+(a8) 72216020 and (a9) 584b454a stay scratch: not offered, not
+joined, nothing laid. Nothing is called MET. No test, record,
+pin or limit is touched. The key at 0be1528a stays unread by me.
