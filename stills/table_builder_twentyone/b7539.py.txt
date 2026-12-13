@@ -1,0 +1,57 @@
+# B7539 (5): by file, zero starts. Rows of the probe's second print, seed 2, cea4e0a2 (ZZ_ALL=1).
+# (a) per pot: on how many rows is the drawn place the world's place (to 0.005 mm), and the ticks, less the
+#     pot's first, on which its pieces are first drawn off where they lay (tick less first: pieces).
+# (b) Sal's 4 pots by his hand: is there ONE tick L of the pot such that every piece is first drawn at its end
+#     place flat on  L + max(1, ceil(2 x way / 50 mm)),  way = from its drawn place on L to its drawn end
+#     (handsteps.ts l.247, l.266 to 270, l.308, l.319: the slide after a let go on L)? The L with the most
+#     pieces is printed, and for it the pieces' ends less L, least..most.
+import math, sys
+from collections import defaultdict, Counter
+F=sys.argv[1]; pots=[]; cur=None
+for l in open(F):
+    c=l.rstrip('\n').split('\t')
+    if c[0].startswith('PUSH'):
+        nm=c[0].replace('PUSH seed 2 ',''); cur=dict(name=nm,first=int(nm.split(' at ')[1].split(' ')[0]),rows=defaultdict(dict)); pots.append(cur); continue
+    if not c[0].isdigit() or cur is None: continue
+    try: d=tuple(float(v) for v in c[4].split(','))
+    except ValueError: continue
+    cur['rows'][c[1]][int(c[0])]=dict(d=d,w=tuple(float(v) for v in c[3].split(',')),path=c[6],nth=int(c[2]))
+far=lambda a,b: math.sqrt(sum((x-y)**2 for x,y in zip(a,b)))
+print('FILE',F)
+print('(a) pot | pieces | rows | rows with the drawn place the world\'s | pieces with every row so | first drawn off, tick less first: pieces')
+for pot in pots:
+    R=pot['rows']; f=pot['first']; rows=0; same=0; allsame=0; offs=Counter()
+    for a,r in R.items():
+        ts=sorted(r); lay=r[ts[0]]['d']; s=sum(1 for t in ts if far(r[t]['d'],r[t]['w'])<0.005); rows+=len(ts); same+=s; allsame+= s==len(ts)
+        off=next((t for t in ts if far(r[t]['d'],lay)>0.05),None)
+        if off is not None: offs[off-f]+=1
+    print('%s | %d | %d | %d | %d | %s'%(pot['name'],len(R),rows,same,allsame,', '.join('%d: %d'%(k,offs[k]) for k in sorted(offs))))
+print()
+print('(b) Sal\'s pots: the one tick L | pieces whose end is on L + max(1, ceil(2 way/50 mm)) | of | ends less L least..most | ways mm least..most | the same within 1 tick')
+for pot in pots:
+    if not pot['name'].startswith('Sal') or '[alone]' in pot['name']: continue
+    R=pot['rows']; f=pot['first']; ends={}
+    for a,r in R.items():
+        ts=sorted(r); fin=r[ts[-1]]['d']
+        ends[a]=next(t for t in ts if abs(r[t]['d'][0]-fin[0])<0.005 and abs(r[t]['d'][2]-fin[2])<0.005)
+    best=None
+    for L in range(f, max(ends.values())+1):
+        ok=0; near=0; ws=[]; es=[]
+        for a,r in R.items():
+            if L not in r: continue
+            way=far(r[L]['d'],r[ends[a]]['d'])/1000.0; pred=L+max(1,math.ceil(2*way/0.05-1e-9))
+            ok+= pred==ends[a]; near+= abs(pred-ends[a])<=1; ws.append(way*1000); es.append(ends[a]-L)
+        if not es: continue
+        if best is None or ok>best[1]: best=(L,ok,near,min(es),max(es),min(ws),max(ws))
+    L,ok,near,e0,e1,w0,w1=best
+    print('%s | L %d (first + %d) | %d | %d | %d..%d | %.1f..%.1f | %d'%(pot['name'],L,L-f,ok,len(R),e0,e1,w0,w1,near))
+
+print()
+print('(c) Vince\'s pot at 33632 and Donnie\'s pot at 69812: every row whose drawn place is not the world\'s: piece nth | ticks less first | drawn less world, mm flat and up, least..most')
+for pot in pots:
+    if pot['first'] not in (33632,69812): continue
+    for a,r in pot['rows'].items():
+        ts=[t for t in sorted(r) if far(r[t]['d'],r[t]['w'])>=0.005]
+        if not ts: continue
+        fl=[math.hypot(r[t]['d'][0]-r[t]['w'][0],r[t]['d'][2]-r[t]['w'][2]) for t in ts]; up=[r[t]['d'][1]-r[t]['w'][1] for t in ts]
+        print('   %s | %s nth %d | %s | flat %.3f..%.3f | up %.3f..%.3f | its rows %d..%d less first'%(pot['name'],a,r[ts[0]]['nth'],','.join(str(t-pot['first']) for t in ts),min(fl),max(fl),min(up),max(up),min(r)-pot['first'],max(r)-pot['first']))

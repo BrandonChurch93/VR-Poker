@@ -1,0 +1,200 @@
+B7539 (5): SAL'S POTS, THE 69 PAIRS, THE TWO POTS OF 30 TICKS,
+ONE START NAMED
+The table's second builder. Written 12:45:17 AM MT, Dec 13.
+By file and paper alone. Zero starts. No line typed under src.
+NOT CAST by the first table. Headset: UNKNOWN. Seed 2 alone. A
+reading of lines and rows, not a run. Nothing called met.
+Lines are those of commit cea4e0a2 (git show).
+
+MY MISSES FIRST
+ m1. My B7525 paper and mail said the pieces of Vince's 33,632
+     and Donnie's 69,812 "leave by l.467's ticks". They do not
+     go by handsteps.ts l.467 at all: they are drawn where the
+     world has them (part iii). The world's own way gives the
+     same ticks (money.ts l.312), which is why my count of
+     "first off on first + 3 x nth + 2" was 19 of 19 and 25 of
+     25 there. That count alone does not tell the alone road;
+     the count of the go's ticks beside it does.
+ m2. A READ BEYOND THOSE I NAMED at 12:40 AM: cards.ts l.84 to
+     90 and l.116 to 140 (startPath: the ticks of the world's
+     way). I had named cards.ts only at the lines of my B7514
+     paper.
+ m3. My script's first run stopped with exit 1 (an empty list
+     of mine); mended, run again, exit 0; the print is of the
+     second run alone.
+ GUARD: no hash, count or name of B7539 differs from my paper.
+ One word: B7539 (5)(i) "leave" is in my papers "first drawn
+ off where it lay"; the let go is another tick (part i).
+
+COMMAND (MEASURED by me, exit 0)
+ timeout 120 python3 /tmp/b7539.py \
+   b7474.p3.potcast.cea4e0a2.s2.ticks.txt > b7539.raw.txt
+ Rows: sha256
+ 2519f6750b6ebd875f4ce26cf25cf86512df9c0bac2cb67a754e04f11d84d38e
+
+(i) WHICH LINE MAKES SAL'S PIECES LEAVE TOGETHER
+ By rows (b7539.raw.txt (a)), first drawn off where they lay,
+ in ticks after the pot's first:
+  8,548   4 pieces on 37
+  28,736  5 pieces on 25, 6 on 45
+  43,848  14 pieces on 37
+  57,687  11 pieces on 26, 11 on 46
+ By lines. The giver is Sal's:
+  src/scenes/sal/built/handsteps.ts
+   l.231 to 242  a "pot" move: l.233 to 235 the touch is ONE
+     step of the clip for every piece (handsMeetThePile[0]);
+     l.236 to 237 the let go is ONE step (the key "pot_pull");
+     l.240 to 241 the piece is given the nearer of his hands.
+   l.176  touch = max(first, actionSince + floor(step x k));
+   l.177  letGo likewise. Neither reads nth.
+   l.181  the hold is that hand's track.
+  src/scenes/table/handsteps.ts
+   l.302  it stands where it lay until the touch;
+   l.303  from the touch to the let go it rides at the hold.
+ So no piece leaves by its own tick: each is drawn off when
+ the hand it rides first moves after the one touch. The two
+ groups 20 ticks apart on 28,736 and 57,687: by l.241 a piece
+ rides one of two hands; that the groups ARE his two hands is
+ my reading: the rows carry no hand. UNKNOWN by rows.
+ THE LET GO, by rows ((b)): is there one tick L such that each
+ piece is first drawn at its end on L + max(1, ceil(2 x way /
+ 50 mm)), the way from its drawn place on L (handsteps.ts
+ l.247, l.266 to 270, l.308, l.319)?
+  8,548   L = first + 52:  4 of 4;   ends 8 to 10 ticks on
+  28,736  L = first + 60:  9 of 11;  ends 9 to 14 ticks on
+  43,848  L = first + 52: 14 of 14;  ends 5 to 11 ticks on
+  57,687  L = first + 61: 21 of 22;  ends 8 to 16 ticks on
+ The 3 pieces that do not fit are not within 1 tick: UNKNOWN.
+ Read: the pieces are let go on one tick and each slides by
+ its own way's length. A higher piece with a shorter way is at
+ its end first. That is where the 69 pairs come from, by the
+ lines; no line holds a piece back for another (B7514).
+
+(ii) WHAT CHANGE WOULD REACH THE 69 PAIRS; ONE CHANGE OR TWO
+ Order B (a later leave, by the move's cutAt) cannot reach
+ them: by handsteps.ts l.300 to 306 a cutAt before the let go
+ takes the piece out of the hand and sends it alone from where
+ it is. A later let go cannot either: by Sal's l.181 the piece
+ would ride his hand on along its track.
+ What the lines leave: a LONGER SLIDE for the higher piece, so
+ that it ends no sooner than each lower stack of its pile.
+ Not typed. By file and line it would be:
+  src/scenes/table/handsteps.ts
+   the HandMove interface (ends l.64): one new field that may
+     be absent, the tick the slide ends no sooner than;
+   l.308 (placeOnMove) and l.319 (landingTickOf): the ticks
+     goTicksBy gives (l.266 to 270), raised to that tick less
+     the tick it leaves. goAt (l.256 to 260) then draws the
+     same way in more ticks: every step shorter, the first
+     the longest still, under 50 mm.
+  src/scenes/table/onmove.ts
+   stepsOnMove l.77 to 85, after l.79: the field set for a
+     stack of a pot from landingTickOf of each lower stack of
+     its pile (those underYet's loop counts, l.47 to 56),
+     going down the pile.
+ Two files, both under src/scenes/table. No line of Sal's
+ file, of the men's, of cards.ts, things.ts or money.ts. Whose
+ they are the lead rules.
+ ONE CHANGE OR TWO. As order B is written, TWO: order B is
+ onmove.ts l.83 to 84 alone and reaches 6 pairs; the longer
+ slide is the two files above and reaches the 69. But the
+ longer slide goes through l.308 and l.319 for a piece that
+ goes alone as well (there the least is 12 ticks today), so
+ it would by the lines reach the 6 too: then it is ONE change
+ and order B's later leave is not typed at all. On paper I
+ call it order C. Not chosen, not typed, not run.
+ What it costs, by form and not measured: a slide of T ticks
+ made T + w ticks has a first step of about 50 mm x T / (T +
+ w). By B7506 the waits w are 1 to 6 ticks (36 pieces, 90
+ ticks in sum; 30 pieces and 80 ticks on Sal's three pots),
+ and by (i) the slides there are 5 to 16 ticks. What that
+ draws: UNKNOWN. Tests: the 50 mm first step is pinned as a
+ most (B7525 (i)); whether a whole-night test or a test of
+ Sal's pot pins the slide's ticks: NOT READ.
+ The 5 pots with no pair (8,548; 33,632; 52,447; 62,095;
+ 69,812): no field is set where no higher piece ends first.
+
+(iii) THE ROAD OF VINCE'S 33,632 AND DONNIE'S 69,812
+ The files tell it. By lines:
+  src/scenes/men/reach.ts l.58   PUSH_KINDS is ante, bet,
+     call, raise; l.1054 the men's giver gives null for any
+     other kind: a pot gets no steps from Donnie or Vince.
+  src/scenes/table/onmove.ts l.81 to 84   no steps: the move
+     is handed to aloneSteps.
+  src/scenes/table/handsteps.ts l.460   aloneSteps gives null
+     unless his action was written LATER than the move's first
+     tick. l.425 to 430: it is written on the tick the stamp
+     is first read if he is then doing "pull in the pot" or
+     "gather the cards".
+  src/scenes/men/reach.ts l.1101  the men's namer names no
+     tick for a pot; onmove.ts l.124, l.203: nothing is given
+     back, and the piece is drawn where the world has it
+     (l.161 to 165).
+  The world's way: src/scenes/table/money.ts l.312, piece k
+     starts 3 x k ticks after the first; cards.ts l.135 to 137
+     with l.84, l.87: a flight of 0.22 s or more and a slide
+     of 0.28 s.
+ By rows ((a), (c)): the drawn place is the world's on 1,349
+ of 1,350 rows of 33,632 and 1,979 of 1,989 rows of 69,812;
+ the 11 other rows differ by 0.010 mm flat, the last digit
+ the rows are printed to. On the other 10 pots it is the
+ world's on 58 to 1,989 rows of 275 to 2,995, and on no piece
+ on every row.
+ So: no steps, not alone, drawn where the world has it. That
+ his action was written on the first tick on these two pots
+ and later on the other five: by the lines above; the rows do
+ not carry the tick it was written. UNKNOWN by rows.
+ The three roads, by pot (12 pots, 200 pieces):
+  Sal's hand: 8,548; 28,736; 43,848; 57,687 (51 pieces)
+  alone (l.467): 15,661; 22,653; 39,446; 48,545; 52,447;
+     62,095 (103 pieces)
+  the world's own place: 33,632; 69,812 (46 pieces)
+
+(iv) ONE START FOR THE WHOLE, NAMED ON PAPER, NOT GRANTED
+ Tree: cea4e0a2 and ONE scratch commit of mine on it, order C
+ typed in handsteps.ts and onmove.ts; detached, unchanged
+ through the start; then home. The diff goes to the lead by
+ paper before any start. Nothing of record is changed.
+ ONE start of THREE processes, one at a time, nothing beside:
+  p1 node_modules/.bin/tsc --noEmit
+     kept 7 s; low 5 s, high 30 s.
+  p2 NO_COLOR=1 npx vitest run --project unit, 12 files: the 9
+     of B7474 (kept 572 s, 73 rows), tests/table.handsteps
+     .test.ts (kept in a print of mine 43 s, 16 rows), tests/
+     scene.sal.handsteps.test.ts (kept 78 s, 10 rows), tests/
+     table.potfree.test.ts (no kept time of mine: UNKNOWN).
+     low 620 s, high 950 s.
+  p3 the probe's second print (blob 53e81c37), ZZ_ALL=1
+     ZZ_SEED=2, untracked, taken out at once.
+     kept 200, 204, 207 s; low 195 s, high 225 s.
+ Low 820 s, high 1,205 s in sum. Bound: 1,506 s over the
+ three (25 percent over the highs). Floors: no process starts
+ under 1,640 MB on memory's available column or under 2,000
+ MB free on /; stopped under 1,600 MB. No retry. A red is
+ named by file, check and first failing step, and mailed.
+ Forecast, to be pushed before the start:
+  o1 p1 exit 0.
+  o2 p2 12 files, 0 red. Held weakly: scene.sal.handsteps and
+     the whole-night files were NOT READ whole.
+  o3 p3 exit 0; 12 pots, 200 pieces, the pots' ticks the same.
+  o4 pairs with the higher at its end first: 0 on all 12 pots
+     (today 75). It falls if one pot holds one.
+  o5 pieces with a slide longer than in B7474's rows: 36, by
+     90 ticks in sum, 6 at the most. Held weakly: more if a
+     longer slide pushes the piece above it.
+  o6 the 5 pots with no pair: every count as in B7474's print.
+  o7 steps over 50 mm among the pieces' drawn steps: no more
+     than in B7474's print.
+  o8 the 9 steps down of 6.000 mm: NO FORECAST (UNKNOWN).
+
+WHAT THIS PAPER CANNOT GIVE
+ That the two groups on 28,736 and 57,687 are his two hands.
+ Why 3 pieces do not fit the one let go. The tick his action
+ was written, by rows. What order C draws: not typed, not
+ run. Any night but seed 2. The headset.
+
+AS THEY STAND
+ cea4e0a2 scratch and closed, not offered. Order B and order C
+ on paper, not chosen, not typed. The 9 steps down FOUND, NOT
+ MENDED. No file of record changed. Nothing named, offered or
+ laid. Nothing sent to any builder, reader or the clerk.

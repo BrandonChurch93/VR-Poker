@@ -1,0 +1,25 @@
+FILE b7474.p3.potcast.cea4e0a2.s2.ticks.txt
+(a) pot | pieces | rows | rows with the drawn place the world's | pieces with every row so | first drawn off, tick less first: pieces
+Sal's pot at 8548 [hand] | 4 | 275 | 58 | 0 | 37: 4
+Sal's pot at 15661 [alone] | 34 | 2995 | 1989 | 0 | 5: 2, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1, 44: 1, 47: 1, 50: 1, 53: 1, 56: 1, 59: 1, 62: 1, 65: 1, 68: 1, 71: 1, 74: 1, 77: 1, 80: 1, 83: 1, 86: 1, 89: 1, 92: 1, 95: 1, 98: 1, 101: 1
+Donnie's pot at 22653 [hand] | 14 | 805 | 399 | 0 | 4: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1
+Sal's pot at 28736 [hand] | 11 | 800 | 256 | 0 | 25: 5, 45: 6
+Vince's pot at 33632 [hand] | 20 | 1350 | 1349 | 19 | 2: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1, 44: 1, 47: 1, 50: 1, 53: 1, 56: 1, 59: 1
+Vince's pot at 39446 [hand] | 17 | 1054 | 561 | 0 | 3: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1, 44: 1, 47: 1, 50: 1
+Sal's pot at 43848 [hand] | 14 | 976 | 405 | 0 | 37: 14
+Donnie's pot at 48545 [hand] | 15 | 885 | 450 | 0 | 4: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1, 44: 1
+Vince's pot at 52447 [hand] | 11 | 597 | 278 | 0 | 2: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1
+Sal's pot at 57687 [hand] | 22 | 1806 | 734 | 0 | 26: 11, 46: 11
+Donnie's pot at 62095 [hand] | 12 | 662 | 314 | 0 | 2: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1
+Donnie's pot at 69812 [hand] | 26 | 1989 | 1979 | 24 | 2: 1, 5: 1, 8: 1, 11: 1, 14: 1, 17: 1, 20: 1, 23: 1, 26: 1, 29: 1, 32: 1, 35: 1, 38: 1, 41: 1, 44: 1, 47: 1, 50: 1, 53: 1, 56: 1, 59: 1, 62: 1, 65: 1, 68: 1, 71: 1, 74: 1, 77: 1
+
+(b) Sal's pots: the one tick L | pieces whose end is on L + max(1, ceil(2 way/50 mm)) | of | ends less L least..most | ways mm least..most | the same within 1 tick
+Sal's pot at 8548 [hand] | L 8600 (first + 52) | 4 | 4 | 8..10 | 182.8..234.9 | 4
+Sal's pot at 28736 [hand] | L 28796 (first + 60) | 9 | 11 | 9..14 | 222.7..346.0 | 9
+Sal's pot at 43848 [hand] | L 43900 (first + 52) | 14 | 14 | 5..11 | 116.7..266.4 | 14
+Sal's pot at 57687 [hand] | L 57748 (first + 61) | 21 | 22 | 8..16 | 179.1..376.0 | 21
+
+(c) Vince's pot at 33632 and Donnie's pot at 69812: every row whose drawn place is not the world's: piece nth | ticks less first | drawn less world, mm flat and up, least..most
+   Vince's pot at 33632 [hand] | stack.Donnie.10 nth 11 | 58 | flat 0.010..0.010 | up 0.000..0.000 | its rows 1..72 less first
+   Donnie's pot at 69812 [hand] | stack.Vince.9 nth 7 | 52,53,54,55,56,57,58,59,60 | flat 0.010..0.010 | up 0.000..0.000 | its rows 1..60 less first
+   Donnie's pot at 69812 [hand] | stack.Sal.13 nth 10 | 50 | flat 0.010..0.010 | up 0.000..0.000 | its rows 1..69 less first
