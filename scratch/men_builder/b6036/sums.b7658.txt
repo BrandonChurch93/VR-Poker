@@ -1,0 +1,29 @@
+# sums.b7658.txt: awk over my own kept print lift.b7653.txt (B7653's one start), for B7658 (6) (i). Output first, then the script.
+== Donnie, 109 counts: points in a stack AT REST: as drawn on 32 counts (most 238 points, count 68); with the lift on 0 (most 0, count 0, ); cleared by the lift 32; made by the lift 0:
+   AWAY (73 counts): as drawn 0: | with the lift 0:
+   COMING OVER (4 counts): as drawn 4: 56 57 58 59 | with the lift 0:
+   STAYING (28 counts): as drawn 28: 60 61 62 63 64 65 66 67 68 69 70 71 72 73 74 75 76 77 78 79 80 81 82 83 84 85 86 87 | with the lift 0:
+   LEAVING (4 counts): as drawn 0: | with the lift 0:
+   beside it, points in a top up's stack on its way: as drawn on 21 counts, with the lift on 37 (on 17 of them none as drawn; on 32 more points than as drawn)
+== Vince, 125 counts: points in a stack AT REST: as drawn on 76 counts (most 155 points, count 88); with the lift on 32 (most 20, count 52, STAYING); cleared by the lift 44; made by the lift 0:
+   AWAY (45 counts): as drawn 8: 104 105 106 107 108 109 110 111 | with the lift 8: 104 105 106 107 108 109 110 111
+   COMING OVER (11 counts): as drawn 4: 112 113 114 115 | with the lift 0:
+   STAYING (56 counts): as drawn 56: 40 41 42 43 44 45 46 47 48 49 50 51 52 53 54 55 76 77 78 79 80 81 82 83 84 85 86 87 88 89 90 91 92 93 94 95 96 97 98 99 116 117 118 119 120 121 122 123 124 125 126 127 128 129 130 131 | with the lift 20: 44 45 46 47 52 53 54 55 76 77 78 79 84 85 86 87 96 97 98 99
+   LEAVING (13 counts): as drawn 8: 100 101 102 103 132 133 134 135 | with the lift 4: 132 133 134 135
+   beside it, points in a top up's stack on its way: as drawn on 43 counts, with the lift on 43 (on 8 of them none as drawn; on 30 more points than as drawn)
+
+## sum.b7658.awk
+BEGIN { FS=" [|] " }
+function rest(s,   t) { if (match(s, /one at rest on a pile [0-9]+/)) { t=substr(s,RSTART,RLENGTH); sub(/.* /,"",t); return t+0 } return 0 }
+function way(s,   t) { if (match(s, /a top up's on its way [0-9]+/)) { t=substr(s,RSTART,RLENGTH); sub(/.* /,"",t); return t+0 } return 0 }
+/^B7653 M/ { split($1,a," "); who=a[3]; c=$2; sub(/count /,"",c); c+=0; part=$6; sub(/^part /,"",part); sub(/ (on|held).*/,"",part);
+  wl=$10; sub(/^inside with the lift /,"",wl); src=(wl ~ /^as drawn/)?$9:$10;
+  d=rest($9); l=rest(src); dw=way($9); lw=way(src); N[who,part]++; NT[who]++;
+  if (d>0) { A[who,part]++; AT[who]++; al[who,part]=al[who,part] " " c; if (d>am[who]) { am[who]=d; amc[who]=c } }
+  if (l>0) { B[who,part]++; BT[who]++; bl[who,part]=bl[who,part] " " c; if (l>bm[who]) { bm[who]=l; bmc[who]=c; bmp[who]=part } }
+  if (d>0 && l==0) { CL[who]++ } if (d==0 && l>0) { MK[who]++; mk[who]=mk[who] " " c }
+  if (dw>0) WA[who]++; if (lw>0) WB[who]++; if (lw>0 && dw==0) WN[who]++; if (lw>dw) WM[who]++ }
+END { split("AWAY|COMING OVER|STAYING|LEAVING", ps, "|"); for (i=1;i<=2;i++) { who=i==1?"Donnie":"Vince";
+  printf "== %s, %d counts: points in a stack AT REST: as drawn on %d counts (most %d points, count %d); with the lift on %d (most %d, count %d, %s); cleared by the lift %d; made by the lift %d:%s\n", who, NT[who], AT[who]+0, am[who], amc[who], BT[who]+0, bm[who], bmc[who], bmp[who], CL[who]+0, MK[who]+0, mk[who];
+  for (j=1;j<=4;j++) { p=ps[j]; printf "   %s (%d counts): as drawn %d:%s | with the lift %d:%s\n", p, N[who,p], A[who,p]+0, al[who,p], B[who,p]+0, bl[who,p] }
+  printf "   beside it, points in a top up's stack on its way: as drawn on %d counts, with the lift on %d (on %d of them none as drawn; on %d more points than as drawn)\n", WA[who]+0, WB[who]+0, WN[who]+0, WM[who]+0 } }
