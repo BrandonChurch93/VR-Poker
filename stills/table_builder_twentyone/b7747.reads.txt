@@ -32,3 +32,26 @@ ROUND 2, named at 11:14:42 AM MT, not yet made (no start)
      numbers alone), then 40 lines at most about each of two.
  2d. at bad9bef0 money.ts: a search for 'potOf =' and
      'moneySpotOf =', then 6 lines at most about each.
+
+ROUND 1c and 2 as made, written at 11:15:21 AM MT
+ 1c made: tests/table.potfree.test.ts l.75 to 100, l.160 to 188
+ (the file ends at l.188).
+ 2a made: the take writes a toYaw for stack.Donnie.6 (2.9753
+ rad = 170.47 deg, its turn as it lies). So his l.233 reads a
+ turn that is there. A cause I held possible (a turn of 0 for
+ a stack on its way) is OUT.
+ 2b made: toYaw is named in cards.ts l.158, 189, 190, 212, 221,
+ 295, letgo.ts l.600, money.ts l.233, onmove.ts l.24, 173, 176,
+ 182; startPath begins cards.ts l.100; l.100 to 169 read.
+ 2c made in part: footprintHolds at things.ts l.393, 428, 603,
+ 668; layAt at l.1163. Not yet read.
+ 2d made: money.ts l.26 to 33 (potOf l.30: every money thing
+ whose spot is pot, lying or on its way).
+ROUND 3, named at 11:15:21 AM MT, not yet made (no start)
+ 3a. at bad9bef0 cards.ts l.170 to 300 (how a path is stepped
+     and how its end height is taken), cut to 250 letters.
+ 3b. at bad9bef0 things.ts l.385 to 435, l.596 to 612, l.660 to
+     676 and l.1160 to 1176 (footprintHolds and its users).
+ 3c. a search in cards.ts and things.ts for groundAt and
+     restAt (name and line number alone), then 30 lines at
+     most about the making of the one that gives a height.
