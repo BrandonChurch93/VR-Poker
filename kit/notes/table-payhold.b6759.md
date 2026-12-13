@@ -6403,3 +6403,40 @@ GRANTED: the same print on that scratch with the probe at 44; 55 s, low 48, high
 NOT DONE: seeds 2 and 3; C2 and C3 typed; the 14 test files; a test of record; a build; film.
 Mended in the commit after d7c3f8c2 (45.100, the bone's line): that the way in is PACED on 38893 (l.1016) is my reading of
 the file, not shown by the print; if it is not, the bone is written by l.1034 to l.1049, which ends in the same `solveArm`.
+
+## 45.101 B7549 7: C2 typed on ONE scratch commit, and the FORECAST of its ONE start (written and pushed before the start)
+
+Written at 1:03:37 AM MT (clock read by the command that wrote this line). / free 1906 MB, memory available 7356 MB (MEASURED).
+
+TYPED: scratch c3d3f898c1349a176f88651d7aa6dd4604c1ee09, parent 9bb19190b35a0f4f191993523e1413cd3897c5dd, on its own branch
+agent/blender-table-trial-payc20743 (9bb19190's branch is not moved). One file, money.ts, 2 lines in and 2 out by git's count:
+one line added (`const waiting = new Set(take.filter((t) => waitingTopUp(t) >= 0));` before the 10), one changed (`const
+waits = waiting.has(t);`), the 10th taken out. The diff: kit/notes/b7549/c2.three-lines.diff.txt (commit 050b9e50). The
+comment of the 10 lines still says "stays his hand's (`where` \"man\" ...)", which the lines no longer do: left, not a fourth
+line. `new WeakMap` in src/scenes/table: 4. Nothing named, offered or laid; no bar reads it. No tsc, no test run on it.
+
+THE START: ONE process (count of processes: 1): `ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82
+npx vitest run tests/zz_holdread.test.ts` on c3d3f898 with the one untracked probe, the same file as B7545's ("call.0" 44).
+Seconds 55, low 48, high 66, bound 82. Alone, pgrep first; / 1,640 MB or more and memory 5,000 MB or more, read and said.
+"Drawn" here is what the reader gives (onmove.ts) on each tick; no picture is made.
+
+FORECAST, counts from 38868, the four stacks 20, 21, 22, 23 in order, against the print n of 45.100:
+1. Which counts are drawn: EVERY count from 0 on; "hidden true" on 0 lines (n: 80 lines, count 0 and 25 to 43, four stacks).
+2. Where the four lie on counts 0 to 43, drawn and world the same: 340.4 773.0 9.4; 345.7 767.0 10.4; 346.5 761.0 10.0;
+   341.1 755.0 4.1 (pile 0), part "stands" on 0 and 25 to 43, "as-the-world" on 1 to 24.
+3. The four's 452 drawn lines differ from n on 80 lines, in the word after "hidden" alone; the place on 0.
+4. Most apart in the ride: 45.6, 42.7, 42.7, 40.4 mm on count 67. After the let go: 154.6, 211.5, 281.0, 259.4 mm on counts
+   75, 76, 75, 78. Each within 0.1 mm. The world leaves pile 0 on 70, 73, 76, 79; at rest from 99, 102, 105, 108.
+5. The other stacks' lines (726): 0 differ from n. Donnie's 121 lines: 0 differ; hand_R on 38893 55.2 mm; wrist to top 301.5
+   on 38868. The four's world lines and hold lines: 0 differ. Line counts 818, 694, 694.
+
+WHY, by file: the one thing the three lines change that outlives `pushToPot` is that the stamp has no `mvFromHand`
+(handsteps.ts l.360 asks `where === "man"` and the laid stack is the table's when stamped), and `heldWhere` "table" for
+"man" (money.ts l.142; read at l.157 alone, on a road Donnie's stacks do not take). `mvFromHand` is read at onmove.ts
+l.157 alone, for `hidden` (l.162, l.184). After `holdStack` `where` is "man" and `path` true as on 9bb19190. Inside
+`pushToPot` a stack still lying on pile 0 is now read by `freePotPlace` to l.317 (money.ts): 340 mm from the middle, the line
+160 mm, so it is not past the line and bars no heap place (RECKONED).
+
+WHICH PRINT WOULD MAKE IT FALL: "hidden true" on any line of the four; a drawn place of the four that differs from n; a
+world line, a hold line, a line of Donnie's or of another stack that differs from n; a to-place of the four that differs
+(that would be `freePotPlace`); not exit 0; seconds outside 48 to 66.
