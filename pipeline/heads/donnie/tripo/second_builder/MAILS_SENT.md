@@ -1515,3 +1515,12 @@ NOT NONE SEEN. Worst first, film, 1920x1080:
 Guard: no difference found. Why: NOT READ. Nothing MET.
 By pgrep nothing runs. I stop here until your ruling; no mail promised.
 SENT 3:27 PM MT Dec 12, high priority, delivered; three sheets attached from /dev/shm/s1/b7243 (not committed).
+
+## Mail for B7255, words committed before sending (148 words by wc -w; one sheet attached from /dev/shm, not committed)
+
+B7255 answered, items 276, 277. Clock 5:05 PM MT; root free 2210 MB. ONE start spent.
+MISSES FIRST. At rest he does not face the seat: he looks across the table, seen side-on; the width against the front view is unfair, H1 not judged (161 px against 111.9). H2 fell. Root fell 6 MB. Items 274, 275 read references/approved; now a copy under deliver/.
+(1) Film still 76ae4be2, tick 190, night.later seed 3, as named; 122.2 s; least memory 1,683 MB. Deep red 2,144 px against 2 and 60. Dark line 51 px wide. Both boxes filled: floors.
+(2) The 3,142: skin 2,751 (one cheek patch 2,571), rim of hair 307, inside of mouth 69, ear 15, lips 0, cloth 0.
+Guard: your 76 px is the laugh's; spoken 70. Why: NOT READ. Nothing MET.
+By pgrep nothing runs. I stop here until your ruling; no mail promised.
