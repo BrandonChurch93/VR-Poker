@@ -1,0 +1,32 @@
+# B7334: two prints of the probe (as it stood, with the floor) of one fold of Sal's, set side by side, card by card.
+# usage: cmp.py <print as it stood> <print with the floor> <first tick of the fold> <cards, comma separated>
+import re,sys,math
+def load(F):
+    P={};H={}
+    for l in open(F):
+        m=re.match(r"ZZP (\S+) tick (\d+): step ([\d.]+) mm; drawn \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); world \(([-\d.]+), ([-\d.]+), ([-\d.]+)\); onmove (\w+)",l)
+        if m:
+            s=re.search(r"steps touch (\w+) letGo (\w+)",l); st=re.search(r"stamp (\w+) (\w+) first (\d+)",l)
+            P.setdefault(m[1],{})[int(m[2])]=dict(step=float(m[3]),dr=tuple(map(float,m.groups()[3:6])),part=m[10],touch=s and s[1],letgo=s and s[2],kind=st and st[2],first=st and int(st[3]))
+        h=re.match(r'ZZH (\S+) tick (\d+): Sal "(\w+)"\.(\d+) since (\d+) until (\d+); the drawn card to Sal\'s R hold ([\d.]+) mm, to his L hold ([\d.]+) mm',l)
+        if h: H.setdefault(h[1],{})[int(h[2])]=dict(act=h[3],var=int(h[4]),R=float(h[7]),L=float(h[8]))
+    return P,H
+A,HA=load(sys.argv[1]); B,HB=load(sys.argv[2]); first=int(sys.argv[3]); cards=sys.argv[4].split(',')
+def st(P,H,c):
+    on=[t for t in sorted(P[c]) if t>=first and P[c][t]['part'] in('rides','goes') and P[c][t]['kind']=='fold']
+    ys={t:P[c][t]['dr'][1] for t in on}; low=min(ys,key=ys.get)
+    und=[t for t in on if ys[t]<740.0]
+    var=sorted(set(H[c][t]['var'] for t in on if t in H[c] and H[c][t]['act']=='fold'))
+    return dict(touch=P[c][on[0]]['touch'],letgo=P[c][on[0]]['letgo'],on=(on[0],on[-1]),n=len(on),least=ys[low],at=low,under=len(und),undspan=(und[0],und[-1]) if und else None,rest=on[-1]+1,
+      lay=P[c][on[0]]['dr'][1],end=P[c][max(P[c])]['dr'][1],step=max(P[c][t]['step'] for t in on),R=min(H[c][t]['R'] for t in on if t in H[c]),L=min(H[c][t]['L'] for t in on if t in H[c]),var=var)
+tot=[0,0]; deep=[0,0]
+for c in cards:
+    a,b=st(A,HA,c),st(B,HB,c); tot[0]+=a['under']; tot[1]+=b['under']; deep[0]=max(deep[0],740.0-a['least']); deep[1]=max(deep[1],740.0-b['least'])
+    both=[t for t in A[c] if t in B[c]]
+    dxz=max(max(abs(A[c][t]['dr'][0]-B[c][t]['dr'][0]),abs(A[c][t]['dr'][2]-B[c][t]['dr'][2])) for t in both)
+    dy=max(abs(A[c][t]['dr'][1]-B[c][t]['dr'][1]) for t in both); ndy=sum(1 for t in both if A[c][t]['dr'][1]!=B[c][t]['dr'][1])
+    part=sum(1 for t in both if A[c][t]['part']!=B[c][t]['part'])
+    for nm,s in (('as it stood',a),('with the floor',b)):
+        print(f"{c} {nm}: variant {s['var']}, touch {s['touch']} let go {s['letgo']}, on its way ticks {s['on'][0]} to {s['on'][1]} ({s['n']} rows); lay y {s['lay']}, at rest y {s['end']}; least y {s['least']} at tick {s['at']}; rows under 740.0: {s['under']} {s['undspan'] or ''}; at rest from tick {s['rest']}; greatest printed step on the way {s['step']:.1f} mm; least to R hold {s['R']} mm, to L hold {s['L']} mm")
+    print(f"   {c} the two prints over {len(both)} rows: greatest difference x or z {dxz:.2f} mm; y {dy:.2f} mm on {ndy} rows; rows whose part of the way differs {part}; at rest tick {'same' if a['rest']==b['rest'] else 'DIFFERS'}")
+print(f"THE FIVE CARDS: rows under 740.0 as it stood {tot[0]}, with the floor {tot[1]}; deepest under the felt's top as it stood {max(deep[0],0):.1f} mm, with the floor {max(deep[1],0):.1f} mm")
