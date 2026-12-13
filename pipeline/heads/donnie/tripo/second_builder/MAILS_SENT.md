@@ -2092,3 +2092,15 @@ You read "drawn" rightly. FOUND, NOT MENDED.
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 5:02 AM MT Dec 13, high priority, delivered; the words above, 141 by wc -w.
+
+## Mail on B7645, words committed before sending, 5:10 AM MT Dec 13 (141 words by wc -w)
+
+B7645 answered, 5:10 AM MT, Dec 13. Root free 2106 MB. Paper 81003e819. No start.
+MISSES FIRST: the pushed sheet carries NO px of P3: B5986 2 and B6164 3 forbid it in a commit. Pushed: pipeline/heads/donnie/tripo/second_builder/b7645_sheet.F0_F10.jpg, sha256 f74f39e4. Whole, git-ignored: deliver/b7645/b7645_sheet.F0_P3_F10.jpg, 46e3d13b. Your word lifts it.
+Guard: 3,849 is of all 19,720 skin px; 3,220 outside both sets.
+F10's lower H is tone near the clip, not hue.
+Your line HOLDS: 4.07, 29.1 times.
+The patch is set by the lamp's bounce, 76%: lights.ts 969, 1092; look.json 25 to 28; the quality team's. Fill 14%, felt 6%.
+Cheek: 466 and 509 clip in red alone; at 1.40 FARTHER from P3.
+Named, not granted: his top at half, then that with bounce times 2; reckoned patch 0.2370, cheek 0 clipped.
+No bar MET. By pgrep nothing runs. I stop until ruled.
