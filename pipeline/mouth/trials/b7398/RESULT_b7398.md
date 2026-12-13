@@ -83,3 +83,9 @@ Lower set parked; proposals 2, 3, 4 not taken. Sheet 20 to no reader; key unopen
 Nothing named, placed, offered or laid. No file of Vince's head changed. I sent his head's builder nothing.
 
 I wait on the lead's word.
+
+## A fault in this paper as first pushed (ad63311fa), said and set right here
+
+Under "Beside it" I wrote "Rough: mixed triangles on 35 px in rows 547 to 553". By the print it is 37: the 34, and
+(548, 547), (547, 553), (548, 553), which the mask calls part 4, part 3, part 3. Film's 13 stands. The line above is
+left as it was written.
