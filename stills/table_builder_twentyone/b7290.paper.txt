@@ -1,0 +1,89 @@
+B7290 (3): WHAT A CLIP OF THE THREE STEPS WOULD COST. By paper.
+The table's second builder, 6:09 PM MT, Dec 12, 2026 (clock read).
+No start was made for this paper and none follows it. Lines
+marked MEASURED are from my own prints or files, by the command
+named; lines marked FORECAST are my guess from them. NOT CAST
+by the first table. Headset: UNKNOWN against every number.
+
+GUARD (my paper stands)
+ g1. "those three steps and the steps between them": on my
+     paper the three steps are ticks 12143, 12144, 12145 and
+     they follow one another; there is no step between them.
+     MEASURED by reading config/showcase.json (clock: tickHz
+     60, captureFps 30) and src/core/tick.ts lines 27 to 29:
+     a step is 1/60 s. The three steps last 50 ms together;
+     the 14 drawn steps 233 ms. The game's own capture draws 30
+     a second, the even ticks: of the three, 12144 alone.
+ g2. "differs ... on three of the 14 steps": on my paper (a9)
+     differs from 72216020 on 9 steps (12143 to 12151) and from
+     0743e0b4 on 8 (12138 to 12145); from BOTH on three. The
+     lead's line stands read so.
+ g3. "ONE start": on my paper a drawing of one tree is two
+     processes (the takes, the page); of two trees, four, one
+     after the other in one call of the runner.
+
+WHAT IS ALREADY DRAWN (no start needed)
+ Both trees have the 14 steps 12138 to 12151 as pictures from
+ the seat on rough. A clip of them, 0743e0b4 beside (a9), cut
+ at drawn size (810 x 379 px a side), is made by file:
+   clip S: 14 frames, 233 ms at the game's 60 a second.
+   seconds of drawing: 0.  MB on / while made: under 10
+   (FORECAST).  MB of the clip: 5.64 MB MEASURED as 14 frames
+   of 1,656 x 403 px kept pixel for pixel (my count of the
+   frames' bytes, python3 with PIL, no file written); as an
+   mp4 UNKNOWN, FORECAST 0.5 to 2 MB.
+ It holds the three steps with 5 steps before and 6 after.
+
+WHAT A PAGE COSTS (python3 b7290.fit.py.txt -> b7290.fit.out.txt)
+ MEASURED on my 13 pages of 6 to 14 pictures (seat, rough,
+ 2,720 x 1,530 px):
+   time: 12.9 s + 12.46 s a picture (a straight line by least
+    squares; its worst miss 4.5 s)
+   / : 5.90 to 6.43 MB a picture (whole pictures, kept local,
+    not pushed; they can be removed once the cuts are made)
+   memory: least on the available column 5,406 to 5,637 MB;
+    1,535 to 1,759 MB taken from the reading at the start
+   the takes: 7 to 16 s a tree; 0.075 MB a step
+ Over 14 pictures a page nothing is measured: the line and
+ the memory are a FORECAST there.
+
+A LONGER CLIP, ONE call of the runner, both trees, each drawn
+whole and in order (FORECAST by the line)
+   clip M: ticks 12132 to 12157, 26 frames, 433 ms: from 6
+    steps before the fold to the step after the last turn of a
+    given-up card on 0743e0b4 (12156 by my print).
+     a tree: takes 10 s + page 337 s; both: about 695 s
+     (11.6 min). / while it runs: 306 to 334 MB less.
+     Bounds I would set: 50 s a takes, 505 s a page.
+     Clip: 11 MB as frames kept pixel for pixel; mp4 UNKNOWN,
+     FORECAST 1 to 4 MB.
+   clip L: ticks 12126 to 12181, 56 frames, 933 ms: from 12
+    steps before the fold to the last given-up card at rest
+    (12181 by my print).
+     a tree: takes 10 s + page 711 s; both: about 1,440 s
+     (24 min). / while it runs: 661 to 720 MB less.
+     Bounds I would set: 50 s a takes, 1,065 s a page.
+     Clip: 24 MB as frames; mp4 UNKNOWN, FORECAST 2 to 8 MB.
+   Memory for either: least on the available column 5,300 to
+   5,700 MB (floor 1,640). Free on / now 8,770 MB (floor
+   2,000): room for either.
+ Half the cost, weaker: draw (a9) alone and use 0743e0b4's
+ pictures outside 12138 to 12145 on both sides. By my prints
+ the two trees are the same there, but that is then taken on
+ trust and not drawn.
+
+WHAT THE CLIP CAN AND CANNOT TELL
+ Each frame is a whole step as the game draws it, shown 60 a
+ second on a flat screen; slowed copies (each frame held 4 or
+ 10 times) are made by file from the same frames. What the
+ headset shows a second is UNKNOWN to me, so a clip is not the
+ headset.
+
+MY DEFAULT if the lead grants a clip and names no size: clip S
+by file, no start; then M only on the lead's word. Nothing is
+made or started until then.
+
+(a8) 72216020 and (a9) 584b454a stay scratch: not named, not
+offered, nothing laid. Nothing is called MET. The sheet
+b7267.5 stays with me, its key unread, sent to no reader. No
+more whole pictures are pushed.

@@ -1,0 +1,30 @@
+# B7290 (3): what a page of n pictures has cost, from my own prints of
+# every page drawn by still-strip*.mjs (seat, rough, 2,720 x 1,530 px).
+# No start.   python3 b7290.fit.py.txt     (in /home/user/prints)
+import glob, re
+rows = []
+for f in sorted(glob.glob("*.raw.txt")):
+    s = open(f).read()
+    if "still-strip" not in s or "EXIT 0" not in s: continue
+    n = re.search(r"(\d+) takes in this order", s)
+    e = re.search(r"^END [^,]*, (\d+) s by the wall; available at the least (\d+) MB.*disk (\d+) MB", s, re.M)
+    b = re.search(r"^START .* available (\d+) MB.*disk (\d+) MB", s, re.M)
+    if not (n and e and b): continue
+    rows.append((int(n[1]), int(e[1]), int(e[2]), int(b[1]), int(b[2]) - int(e[3]), f))
+for r in rows:
+    print("n %2d: %3d s; least %d MB of %d MB on the available column; "
+          "/ less by %d MB; %s" % r)
+N = len(rows); sx = sum(r[0] for r in rows); sy = sum(r[1] for r in rows)
+sxx = sum(r[0] ** 2 for r in rows); sxy = sum(r[0] * r[1] for r in rows)
+b = (N * sxy - sx * sy) / (N * sxx - sx * sx); a = (sy - b * sx) / N
+res = [r[1] - (a + b * r[0]) for r in rows]
+print("pages %d; straight line by least squares: %.1f s + %.2f s a picture; "
+      "the worst miss of the line %.1f s" % (N, a, b, max(abs(x) for x in res)))
+print("/ a picture: %.2f to %.2f MB" % (min(r[4] / r[0] for r in rows), max(r[4] / r[0] for r in rows)))
+print("least on the available column: %d to %d MB; taken from the start's reading: %d to %d MB"
+      % (min(r[2] for r in rows), max(r[2] for r in rows), min(r[3] - r[2] for r in rows), max(r[3] - r[2] for r in rows)))
+for n in (12, 42, 84):
+    print("by the line, n %d: %.0f s; / %.0f to %.0f MB" % (n, a + b * n, n * min(r[4] / r[0] for r in rows), n * max(r[4] / r[0] for r in rows)))
+print("MEASURED by the second table's builder from his own prints; the line")
+print("and what it gives for n over 14 are a FORECAST. NOT CAST by the")
+print("first table. Headset: UNKNOWN.")

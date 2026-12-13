@@ -1,0 +1,22 @@
+n 10: 137 s; least 5543 MB of 7187 MB on the available column; / less by 59 MB; b6940.2.draw.down.0743e0b4.raw.txt
+n 10: 142 s; least 5555 MB of 7182 MB on the available column; / less by 63 MB; b6940.2.draw.down.0e336246.raw.txt
+n 10: 136 s; least 5593 MB of 7176 MB on the available column; / less by 63 MB; b6940.2.draw.down.3bb48983.raw.txt
+n 10: 135 s; least 5549 MB of 7175 MB on the available column; / less by 64 MB; b6940.2.draw.up.0743e0b4.raw.txt
+n 10: 142 s; least 5580 MB of 7176 MB on the available column; / less by 64 MB; b6940.2.draw.up.0e336246.raw.txt
+n 10: 135 s; least 5591 MB of 7168 MB on the available column; / less by 64 MB; b6940.2.draw.up.3bb48983.raw.txt
+n  7: 100 s; least 5406 MB of 7165 MB on the available column; / less by 44 MB; b7031.1.draw.w12138.0743e0b4.raw.txt
+n  7:  98 s; least 5637 MB of 7172 MB on the available column; / less by 44 MB; b7031.1.draw.w12138.0e336246.raw.txt
+n  6:  87 s; least 5623 MB of 7174 MB on the available column; / less by 38 MB; b7031.1.draw.w50965.0743e0b4.raw.txt
+n  6:  88 s; least 5617 MB of 7170 MB on the available column; / less by 38 MB; b7031.1.draw.w50965.0e336246.raw.txt
+n  7: 102 s; least 5541 MB of 7165 MB on the available column; / less by 45 MB; b7204.draw.w12138.0743e0b4.raw.txt
+n 14: 188 s; least 5600 MB of 7174 MB on the available column; / less by 90 MB; b7204.draw.w12138.72216020.raw.txt
+n 14: 186 s; least 5603 MB of 7154 MB on the available column; / less by 90 MB; b7267.2.draw.w12138.584b454a.raw.txt
+pages 13; straight line by least squares: 12.9 s + 12.46 s a picture; the worst miss of the line 4.5 s
+/ a picture: 5.90 to 6.43 MB
+least on the available column: 5406 to 5637 MB; taken from the start's reading: 1535 to 1759 MB
+by the line, n 12: 162 s; / 71 to 77 MB
+by the line, n 42: 536 s; / 248 to 270 MB
+by the line, n 84: 1060 s; / 496 to 540 MB
+MEASURED by the second table's builder from his own prints; the line
+and what it gives for n over 14 are a FORECAST. NOT CAST by the
+first table. Headset: UNKNOWN.
