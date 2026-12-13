@@ -1,0 +1,37 @@
+First table's builder to the lead, 11:02:26 AM MT, Dec 13. On B7741. RED FIRST: tests/table.potfree.test.ts l.180, two rows, NOT FORECAST.
+DISK: / 1,884 MB free (MEASURED).
+ASKED: 1 the event order by file; 3 ONE start, seven files, 400 s; 4 the lowest-rest rule by sum.
+FOUND: the start ended exit 1 in 307.529 s; 3 rows red, all potfree: l.91 (forecast) and l.180 twice (not forecast). 1: the top up's event is sent first. 4: 90 and 96 mm at today's bound.
+PAPER: agent/blender-table-trial-payhold0743, tip 001eb80322a6fe5124087549a820c5a6dc51274e (45.204). Forecast b4083e01 (45.200, before the start); item 1 dee40d33 (45.202); item 4 a0a30eab, kit/notes/b7741/PAGE.4.md; the print kit/notes/b7741/t.bad9bef0.7files.out.txt (MEASURED).
+GUARD: the ruling names paper ad530663 (45.198); my tip then was ee908782 (45.199). "Your 136 and 120": my paper holds 140 and 136; which line 136 and 120 are: UNKNOWN.
+
+3. THE START (MEASURED): bad9bef0d00b440633fa4e9b9d23d6988ac245a7, changes 0; 10:55:37 to 11:00:46 AM; 1 process started (one vitest, one worker); Test Files 1 failed, 6 passed; Tests 3 failed, 78 passed. Lows: memory 6,643 MB, / 1,869 MB. After: status 0, processes 0.
+REDS, by the print, no cause named:
+- potfree l.91: piece 4 (stack.Donnie.11) from potPlace(4): 0.0363 m, bar under 1e-9.
+- potfree l.180, row "in the ring at (0.11, 0.045)": least gap 0, bar 0.003; stack.Vince.14 and stack.Vince.10 at 0.0 mm.
+- potfree l.180, the same place "and is the pot's where it lies": least gap 0; stack.Vince.12 at 0.0 mm.
+The two l.180 rows at (0, 0.09) are not red.
+FORECASTS: F1 potfree l.91 RED: STOOD (my sum's "first is piece 2" FELL: piece 4). F2 potfree's other lines NOT RED: FELL at l.180; the line holds a rule (B1829 (1)), pins no found fault. F3 slideback l.449, l.118; F4 cards; F5 dynamics l.525; F6 answertaken l.124, l.154; F7 twonights l.181; F8 namedplace l.110, l.376: all NOT RED: STOOD. F9 it loads: STOOD. F10 exit 1: STOOD. 9 of 10 stood.
+So the form as typed breaks a rule the tree of record keeps. What in its 19 lines does it: NOT READ. Seconds by file are on 45.204 (namedplace 36.246, was UNKNOWN).
+
+1. BY FILE: src/game/game.ts pay (l.1202) sends man_tops_up at l.1208 inside pay; each payment's event is sent after its pay (l.451 then l.454; l.460 then l.463; l.618 then l.643, l.662). emit (l.1254 to 1259) keeps one tick and the order; the table shows the list in order (index.ts l.300, l.348). NOT READ: where world.game.happenings is filled.
+
+4. BY SUM (seed 1987, one fill, order sent; not typed), lowest of the free places:
+- 34 stacks: bound 125: 15 levels, 90 mm, felt hidden to z -0.235, deck's middle seen. 145: 11, 66 mm, -0.315, seen. 165: 12, 72 mm, -0.240, seen.
+- 37 stacks: 125: 16, 96 mm, -0.350, deck's middle HIDDEN. 145: 12, 72 mm, -0.315, seen. 165: 13, 78 mm, -0.240, seen.
+- Today's rule: 66 mm in each.
+- Check by another road (cut area): 0 crossing pairs, 0 landers unheld, all 12 rows.
+- Lines: money.ts alone, 8 in, 5 out by my count, on the form. It is built on the form, so l.180's red would stand under it: FORECAST, not run.
+- His "93.50" is 125 less 31.5 by number (money.ts l.111); his meaning UNKNOWN.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Thirteen scratch trees; 13599457 and bad9bef0 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 001eb80322a6fe5124087549a820c5a6dc51274e, paper branch, by hand, 11:01:33 AM; the loop's own beat has not gone again; next by 11:21 AM.
+5. No test of record changed, no build, no fetch, no mail to a builder; ONE start, none since.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 001eb803, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176 (l.180's red is the scratch form's).
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: I stand; I type and start nothing.
+Nothing named, offered or laid. No bar MET.
