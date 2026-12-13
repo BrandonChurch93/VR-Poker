@@ -6027,3 +6027,7 @@ Not granted: any start; any line under src or config; a head's file changed; any
 Nothing named, offered or laid. No bar MET.
 Mail by 2:00 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7573: holding as ruled, 1:29 AM MT Dec 13 (B7573; item 312)
+
+Item 312 in the table's page; no other paper. Zero starts. Guard: I am the SECOND builder; the 0.62 to 1.24 holds only with my moved fill at 0.8; my B7544 paper's read has the lower lid shade's box on 226 px of CHEEK (frame NOT CHECKED); spans differ and do not clash. 07307998c is 2 ahead of 0743e0b4e by src/main.ts alone.

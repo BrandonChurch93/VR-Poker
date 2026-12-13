@@ -9565,6 +9565,40 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Guard: the ruling's 3 names line 52 Donnie's top; by the file
   it is the three men's.
 - Tally: 816 cells, 185 not held, 5 not judged.
+312. Added 1:29 AM MT Dec 13: B7573: holding as ruled; the guard, four things;
+  the joined top 07307998c against 0743e0b4e by a local diff.
+  B7573: I HOLD, as ruled. Zero starts; no still's px read; text
+  of files read and one local diff (no fetch). No paper but this
+  item. Nothing MET.
+  GUARD, four things. (1) The ruling's first line names me
+  Donnie's head's builder: I am the SECOND builder. (2) Its 2
+  (i) says the cheek's burn starts between top 0.62 and 1.24.
+  That holds ONLY with my moved fill at 0.8, a switch no file
+  holds, and both numbers are still to be multiplied by the
+  lamp's level and the swing gain at tick 190 (NOT READ). With
+  the fill as it ships I hold two stills alone: the top at 0 (0
+  clipped) and the top as it ships (466 clipped); where the burn
+  starts between them is NOT READ. (3) Its 3 carries that two
+  masks at lights.ts 93 to 112 leave the cheek untouched. My
+  paper B7544_4_ONE_SHORT_PAPER.md (lines 71 to 74) names five
+  place gates, and by my ONE read the lower lid shade's box
+  (lines 94 to 108, used at 1415) caught 226 px of my CHEEK set
+  and 15 of PATCH, and the lip knee (1424) 273 of CHEEK and 129
+  of PATCH; the forehead knee, the brow band and the mouth box
+  caught 0 of either. My read's limit: my fit's frame against
+  the shader's vHeadRestPos is NOT CHECKED, and a px inside a
+  box is not a px changed. (4) The spans differ and do not
+  clash: his look.json 38 to 63 holds my 42 and 52; his
+  lights.ts 919 to 945 and 1067 to 1075 hold my 925, 993 and
+  1069 to 1075; read now on the join's tree.
+  THE JOINED TOP: 07307998c is in my repo's objects (not fetched
+  now). Against 0743e0b4e: 2 ahead, 0 behind, one file,
+  src/main.ts, 2 lines added at 295 to 296: in live mode a wait
+  of 0 ms before the 3D prefetches. It names no light, look,
+  tone or head number. Which mode my starts run in, and whether
+  a still drawn on 07307998c equals still A: NOT READ, not
+  tried. Still A stays a still of 0743e0b4e.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
