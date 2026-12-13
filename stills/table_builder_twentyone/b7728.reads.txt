@@ -1,0 +1,38 @@
+B7728: reads of the second table builder, each named in a pushed line
+BEFORE it is made. Searches print the name and the line number alone
+and leave out names with KEY. Source is read at the joined top by
+git show 07307998:<path> | sed -n 'a,bp'. No start is made by any of
+these. Lines over 80 letters: none.
+
+ROUND 1, named at 10:21:18 AM MT, none made yet
+ 1a. cat /tmp/b7715.py whole (my own script), and wc -l and head -4
+     of b7715.s2.cross.raw.txt and b7715.s1987.cross.raw.txt (cut to
+     200 letters): what my rows hold of the free place of no crossing.
+ 1b. wc -l and head -3 of b7715.potcast.07307998.s2.ticks.txt and of
+     b7715.potcast.13599457.s2.ticks.txt (cut to 300 letters), and
+     the rows of ticks 14,300 to 16,060 that begin with a tick in
+     14316..14330 or where the row's stack count falls (after the
+     head shows the parting; at most 40 lines printed).
+ 1c. Searches at 07307998, name and line number alone:
+     git grep -n -E 'mvFirst|mvNth' 07307998 -- src tools ':!*KEY*'
+     git grep -n -i -E 'free(Spot|Place|At)|find(Free|Clear|Place|
+      Spot)|clear(Spot|Place)|nearest(Free|Clear)|nudge' 07307998 --
+      src/scenes/table ':!*KEY*'
+     git grep -n -i -E 'pot(R|Radius|Bound|Reach|Ring)|POT_' 07307998
+      -- src/scenes/table config ':!*KEY*'
+     each cut to file:line (cut -d: -f2,3), with a count.
+     And in my own probes, line numbers alone: grep -n -E 'drawn at|
+     mvFirst|mvNth' /home/user/probes/still-strip-pot.mjs and
+     /home/user/probes/zz_donnietake.test.ts | cut -d: -f1.
+ 1d. python3 /tmp/b7728a.py (goes up as b7728a.py.txt; parsed; not
+     yet run). RULE: over my page raws of the B7720 4 still alone:
+     for each tree and count, of the pot stacks, how many are drawn
+     within 0.01 mm of their take p; those not, with their mv words.
+     FORECAST: at 14316 and at 14320, on each tree, 34 pot stacks;
+     not drawn at their take p: 1 to 6, stack.Vince.4 among them,
+     each with mvFirst 14,200 or later; the same names on both trees.
+ 1e. python3: the names of the top fields of
+     /home/user/stills/b7720/first.t14316.13599457.take.json and the
+     field names of one stack in it (names alone, no values but the
+     tick). FORECAST: a stack holds mvFirst, mvNth, mvKind, mvSeat.
+ The line ranges of source to read come in round 2, after 1c.

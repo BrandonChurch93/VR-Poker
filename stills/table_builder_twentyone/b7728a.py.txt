@@ -1,0 +1,23 @@
+# b7728a.py: reads my page raws of the still of B7720 4 alone
+# (/home/user/prints/b7720.page.<tree>.raw.txt). For each tree and
+# count: of the stacks the take calls where table spot pot, how many
+# are drawn within 0.01 mm of their take p; those that are not, with
+# the mv words of their line. No draw, no start.
+import re
+S = re.compile(r"^  STACK (\S+) tick (\d+): drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm \| take p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm where (\S+) spot (\S+) (.*) \| px")
+for tree in ("13599457", "07307998"):
+    by = {}
+    for l in open("/home/user/prints/b7720.page.%s.raw.txt" % tree):
+        m = S.match(l)
+        if m and m.group(9) == "table" and m.group(10) == "pot":
+            d = [float(m.group(i)) for i in (3, 4, 5)]
+            p = [float(m.group(i)) for i in (6, 7, 8)]
+            off = max(abs(a - b) for a, b in zip(d, p))
+            by.setdefault(int(m.group(2)), []).append((m.group(1), off, m.group(11), p[1]))
+    for t in sorted(by):
+        r = by[t]; out = [x for x in r if x[1] > 0.01]
+        print(tree, "count", t, "pot stacks", len(r), "drawn at their take p", len(r) - len(out), "not", len(out))
+        for x in out:
+            print("   NOT:", x[0], "take height %.2f" % x[3], "off by %.2f mm;" % x[1], x[2][:110])
+        f = sorted(set(re.search(r"mvFirst (\S+)", x[2]).group(1) + "/" + re.search(r"mvNth (\S+)", x[2]).group(1) for x in r if x[1] <= 0.01 and "mvFirst" in x[2]))
+        print("   mvFirst/mvNth of those drawn at their take p, the 6 latest:", f[-6:])
