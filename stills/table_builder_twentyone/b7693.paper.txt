@@ -1,0 +1,167 @@
+B7693, PAPER OF THE TABLE'S SECOND BUILDER, written 7:56:35 AM MT, Dec 13.
+ONE start made, as granted in B7693 (3); no retry. NOT CAST by the
+first table. Headset: UNKNOWN. Nothing MET, nothing chosen, nothing
+offered. FOUND, NOT MENDED. No file of record changed; my probe was
+in tests for the run alone and is out. Reads and checks named
+first: b7693.reads.txt (a2218660, 21bebd8f, b20b9763, 583a3bf7,
+2174b6d8). The label B7693 (1) asks for is b7688.label.txt
+(a2218660); the paper 65de722c stays as pushed.
+
+MY MISSES
+ 1. A FAULT OF MY EIGHTH PRINT, FOUND: I named a helper "deg"; the
+    probe has one of that name (its l.152), and mine hid it in the
+    loop. The ticks print of this run has "-" for yaw and toYaw on
+    all 14,302 rows. No other field of it differs from the
+    seventh's. So E2 FELL by my own fault. The parse did not show
+    it. The probe is kept as it ran.
+ 2. A check of mine was faulty: my first awk holding the two ticks
+    prints together ran each pair of lines into one; its counts
+    are void and were said so (583a3bf7) before the check was made
+    again by python3.
+ 3. D3, a forecast of that second check, FELL: the two sum prints
+    differ in one line, the probe's times by the wall; I forecast
+    none, or lines with a turn.
+ 4. My rule's class B does not fit a step (as Z4 before): on the 3
+    rows marked B STEP its words for W1, W2, M2 are not kept; a
+    step stands or ends with the rising it comes of.
+GUARD: nothing in B7693 found to differ from my papers.
+
+THE START: bash /tmp/b7693.sh (pushed as b7693.sh.txt), seed 2 on
+07307998 detached, one process, the eighth print (sha256
+5e26ff0820d0656dfd8064187de998a8bd463b5e42a92598802f2d0d860d0f0c,
+17 lines in and 4 out against the seventh; parsed first by esbuild,
+exit 0; sha256 and diff pushed first, 21bebd8f). 7:49:57 to
+7:53:23 AM MT. EXIT 0; 203 s by the wall, Duration 201.20 s
+(Headset: UNKNOWN). Available column 7,181 MB before, 6,634 at the
+least, 7,166 after; / 7,883 MB before, 7,855 at the least, 7,881
+after. Running 0 before and after; home 7a5b884d, 0 changes, zz 0.
+ E1 STOOD: EXIT 0 in 203 s.
+ E2 FELL: the ticks print's sha256 is c4fd19b5...bbd4, not
+    465f9ca5...119c: the yaw and toYaw columns alone (miss 1).
+ E3 STOOD: 27 rise rows; their first 7 columns have the sha256 of
+    the seventh's (4f1e3f23...8bd8).
+ E4 STOOD: on 48,616, 52,500 and 62,157 the tie has lain since the
+    tick before the rising, the riser since 15, 15 and 6 ticks
+    before that.
+ E5 STOOD: of the 19, the tie is the later to rest in 19.
+ E6 STOOD: in all 19 the two lie 31.5 mm or more apart (32.67 mm
+    the least).
+ IS IT THE SAME NIGHT: the wide print (2,322 rows, 20 columns,
+ heights whole) has the sha256 of the seventh's, aa784987...68ee;
+ the rise rows' 7 columns are the same; the ticks print differs in
+ columns 13 and 14 alone; the sum print in its line of wall times
+ alone. The world's rows are the same wherever they are printed.
+
+(4) THE 27 ROWS WITH THE NEW COLUMNS (rise print
+b7693.potcast.07307998.s2.rise.txt, sha256 69b7098d...38de; whole
+rows there and in b7693.read.raw.txt, both pushed)
+Two lines a rising. First: tick, riser, height was>to mm, its flat
+place x,z mm, s the tick since which it has lain, t its turn in
+degrees, its words owner|spot|pile. Second: the first tie with its
+place in the list, s, its flat place, t, w the flat way between the
+two in mm, yes or no (the riser's outline covers the tie's middle;
+the tie's covers the riser's on every row), the tie's words, class.
+All 54 stacks are where "table". Each rising has one tie.
+ 3807 Vince.14 749>755 at -15.29,9.50 s 3570 t -136.129 -|pot|-1
+   You.14@103 s 3806 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 3808 Sal.14 755>761 at 5.32,-24.89 s 3600 t 33.201 -|pot|-1
+   Vince.14@119 s 3570 at -15.29,9.50 t -136.129 w 40.10 yes -|pot|-1 B STEP
+ 9183 Vince.12 749>761 at -15.29,9.50 s 8908 t -136.129 -|pot|-1
+   You.12@101 s 9182 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 13133 You.10 779>785 at 45.17,-34.63 s 11743 t 34.940 -|pot|-1
+   Donnie.11@84 s 13132 at 64.44,-7.72 t 104.949 w 33.10 no -|pot|-1 A
+ 13827 Vince.11 791>797 at 70.05,-30.41 s 13534 t 49.839 -|pot|-1
+   Donnie.9@82 s 13826 at 91.74,2.71 t -4.930 w 39.59 no -|pot|-1 A
+ 23866 Vince.2 749>755 at -15.29,9.50 s 23148 t -136.129 -|pot|-1
+   Donnie.10@83 s 23865 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 23867 Sal.6 755>761 at 5.32,-24.89 s 23178 t 33.201 -|pot|-1
+   Vince.2@107 s 23148 at -15.29,9.50 t -136.129 w 40.10 yes -|pot|-1 B STEP
+ 29274 Vince.3 749>761 at -15.29,9.50 s 29096 t -136.129 -|pot|-1
+   You.11@100 s 29273 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 37023 Sal.7 773>779 at 45.17,-34.63 s 36710 t 34.940 -|pot|-1
+   You.14@103 s 37022 at 64.44,-7.72 t 104.949 w 33.10 no -|pot|-1 A
+ 40033 Vince.2 749>761 at -15.29,9.50 s 39806 t -136.129 -|pot|-1
+   You.10@99 s 40032 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 43279 Sal.2 779>785 at 45.17,-34.63 s 42921 t 34.940 -|pot|-1
+   Donnie.1@74 s 43278 at 64.44,-7.72 t 104.949 w 33.10 no -|pot|-1 A
+ 47185 Vince.9 773>779 at 45.17,-34.63 s 47178 t 34.940 -|pot|-1
+   Vince.4@109 s 47184 at 64.44,-7.72 t 104.949 w 33.10 no -|pot|-1 A
+ 48616 You.10 827>833 at 345.13,8.11 s 48600 t 89.040 Donnie|pile|0
+   Donnie.9@82 s 48615 at 385.18,68.12 t 101.732 w 72.15 no Donnie|pile|1 A
+ 48617 Donnie.19 833>845 at 340.20,10.19 s 48603 t 88.915 Donnie|pile|0
+   You.10@99 s 48600 at 345.13,8.11 t 89.040 w 5.36 yes Donnie|pile|0 B STEP
+ 48618 Donnie.19 845>851 at 340.20,10.19 s 48603 t 88.915 Donnie|pile|0
+   Donnie.0@73 s 48609 at 346.37,10.91 t 90.557 w 6.21 yes Donnie|pile|0 A STEP
+ 52500 Donnie.18 827>839 at -392.31,27.69 s 52484 t 88.045 Vince|pile|0
+   Vince.2@107 s 52499 at -346.49,84.09 t 104.316 w 72.66 no Vince|pile|1 A
+ 52501 Donnie.18 839>851 at -392.31,27.69 s 52484 t 88.045 Vince|pile|0
+   Donnie.0@73 s 52493 at -397.32,23.53 t 91.174 w 6.51 yes Vince|pile|0 A STEP
+ 53046 Sal.13 749>761 at -15.29,9.50 s 52807 t -136.129 -|pot|-1
+   Vince.11@116 s 53045 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 56225 Donnie.5 779>785 at 45.17,-34.63 s 55941 t 34.940 -|pot|-1
+   Donnie.4@77 s 56224 at 64.44,-7.72 t 104.949 w 33.10 no -|pot|-1 A
+ 58329 Donnie.18 749>761 at -15.29,9.50 s 58070 t -136.129 -|pot|-1
+   Vince.6@111 s 58328 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 62157 Donnie.18 821>827 at 346.37,10.91 s 62150 t 90.557 Donnie|pile|0
+   Vince.6@111 s 62156 at 390.10,68.05 t 104.054 w 71.96 no Donnie|pile|1 A
+ 62786 Donnie.19 749>761 at -15.29,9.50 s 62455 t -136.129 -|pot|-1
+   You.3@92 s 62785 at 10.72,29.28 t 127.600 w 32.67 no -|pot|-1 A
+ 68119 You.15 779>785 at 45.17,-34.63 s 67906 t 34.940 -|pot|-1
+   Donnie.13@86 s 68118 at 22.64,-65.93 t -63.100 w 38.56 no -|pot|-1 A
+ 68122 You.18 785>791 at -61.44,27.60 s 67917 t -134.343 -|pot|-1
+   Vince.11@116 s 68121 at -70.42,-23.44 t 99.452 w 51.82 no -|pot|-1 A
+ 68200 You.15 785>797 at 45.17,-34.63 s 67906 t 34.940 -|pot|-1
+   Vince.7@112 s 68199 at 81.14,14.84 t 108.135 w 61.17 no -|pot|-1 A
+ 68203 You.18 791>797 at -61.44,27.60 s 67917 t -134.343 -|pot|-1
+   Donnie.20@147 s 68202 at -84.40,2.23 t 131.429 w 34.21 no -|pot|-1 A
+ 68730 You.15 797>803 at 45.17,-34.63 s 67906 t 34.940 -|pot|-1
+   Donnie.4@77 s 68729 at 21.41,-91.01 t -61.879 w 61.18 no -|pot|-1 A
+
+BY ROW, by /tmp/b7693.py (rule and forecast pushed first, 21bebd8f)
+ A: the tie is the later to rest (the lander); the riser lay first.
+ B: the riser is the later to rest. STEP: the riser or its tie rose
+ the tick before; the row comes of that rising.
+ COUNTS of 27: A 24, B 3, same tick 0, no tie 0; STEP 5; the
+ riser's outline covers the tie's middle: yes 5 (the 5 steps), no
+ 22. R1 to R4 STOOD.
+ THE 22 THAT ARE NOT STEPS (19 at the table's middle and 48,616,
+ 52,500, 62,157), each RECKONED from its row:
+  Which lay first: the riser, in all 22. The tie came to rest one
+   tick before the rising in all 22.
+  The outlines: the lander's covers the lying riser's middle (22 of
+   22); the riser's does not cover the lander's (22 of 22).
+  W2 (the first to lie stays the lower): ENDS the lying stack's
+   rising, 22 of 22. The lander is then the upper and is raised in
+   its stead the tick after it lands: by my rule that is a rising
+   too, of another stack. How many risings a night has under W2:
+   UNKNOWN.
+  M2 (no landing where the lander's outline covers a lying stack's
+   middle at its height): ENDS it, 22 of 22: each landing place is
+   such a place. Where the lander goes: UNKNOWN.
+  W1 (the lander one stack higher): W1's case, 22 of 22; DOES NOT
+   HOLD, 22 of 22: the lying stack's outline does not cover the
+   lander's middle, so the pile's rule holds nothing under it one
+   higher there. When it is let down: UNKNOWN.
+  M1: DOES NOT END any (paper 2099929e).
+ THE 5 STEPS (3,808; 23,867; 48,617; 48,618; 52,501): each comes of
+  the rising of the tick before and ends with it under W2 or M2;
+  under W1 and M1 it stands with it.
+ THE 21 OF THE TABLE'S MIDDLE, BY THEIR WORDS: in all 21 both
+ stacks have owner "-", spot "pot", pile "-1": stacks lying in the
+ pot. The 6 on a push's rows have an owner (Donnie or Vince), spot
+ "pile", pile 0, and the lander of each first pile 1. So, RECKONED
+ from the words: the risings at the table's middle are of a stack
+ lying in the pot when the next stack comes to rest in the pot
+ beside it at its height, its outline over the lying one's middle.
+ What line gives a stack its place in the pot: NOT READ.
+ The landers' places in the pot: 8 at 10.72, 29.28 (the riser at
+ -15.29, 9.50; 32.67 mm off); 5 at 64.44, -7.72 (the riser at
+ 45.17, -34.63; 33.10 mm off); 6 at 6 other places (34.21 to 61.18
+ mm off). The same pair of places gives a rising again and again.
+
+STOOD: E1, E3 to E6, R1 to R4, P8, D2, D4. FELL: E2, D3.
+UNKNOWN: how many risings a night has under W2; where a lander goes
+under M2; when a lander laid one higher is let down; the 1987
+night by row (its 64 are at the same places: paper 65de722c); any
+other seed; the game as joined in a headset.
+N, C and OLD stay scratch.

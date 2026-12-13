@@ -149,3 +149,7 @@ ROUND 5 NAMED at 7:55:45 AM MT, nothing of it made yet. No start.
  a. the paper's table of the 27 risings is made of my
     b7693.read.raw.txt by one awk line, two lines a rising; no new
     reading. Its lines over 80 letters are counted.
+
+ROUND 5 MADE by 7:55:49 AM MT: the table of 54 lines made, none
+over 80 letters (the longest 79); 10 of its lines looked at. No
+further read; no start.
