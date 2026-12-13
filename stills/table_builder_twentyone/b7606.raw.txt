@@ -1,0 +1,116 @@
+Sal's pot at 15661 [alone]
+   stack.Donnie.4   nth  4 | end OLD 15689, N 15693, +4 | world way ends 15704, last row height 773.00
+        giver stack.You.9      nth  3 | flat  7.01 mm | its end in OLD 15693 | its world way ends 15703 (not after this piece's) | last row height 767.00: below this piece
+   stack.You.13     nth 24 | end OLD 15751, N 15752, +1 | world way ends 15764, last row height 833.00
+        giver stack.You.11     nth 23 | flat  7.62 mm | its end in OLD 15752 | its world way ends 15762 (not after this piece's) | last row height 827.00: below this piece
+Donnie's pot at 22653 [hand]
+   stack.Donnie.13  nth  3 | end OLD 22677, N 22678, +1 | world way ends 22693, last row height 755.00
+        giver stack.Donnie.1   nth  2 | flat  4.77 mm | its end in OLD 22678 | its world way ends 22690 (not after this piece's) | last row height 749.00: below this piece
+Sal's pot at 28736 [hand]
+   stack.Sal.7      nth  5 | end OLD 28807, N 28810, +3 | world way ends 28782, last row height 767.00
+        giver stack.Sal.5      nth  1 | flat  5.91 mm | its end in OLD 28810 | its world way ends 28770 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.You.13     nth  4 | flat  6.89 mm | its end in OLD 28810 | its world way ends 28779 (not after this piece's) | last row height 761.00: below this piece
+        giver stack.Vince.13   nth  6 | flat  6.78 mm | its end in OLD 28810 | its world way ends 28785 (AFTER this piece's) | last row height 773.00: ABOVE this piece
+   stack.Vince.2    nth  8 | end OLD 28805, N 28806, +1 | world way ends 28791, last row height 779.00
+        giver stack.Sal.6      nth  7 | flat  6.58 mm | its end in OLD 28806 | its world way ends 28788 (not after this piece's) | last row height 773.00: below this piece
+   stack.Donnie.10  nth  9 | end OLD 28809, N 28810, +1 | world way ends 28794, last row height 779.00
+        giver stack.Sal.5      nth  1 | flat  0.96 mm | its end in OLD 28810 | its world way ends 28770 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.You.13     nth  4 | flat  6.98 mm | its end in OLD 28810 | its world way ends 28779 (not after this piece's) | last row height 761.00: below this piece
+        giver stack.Vince.13   nth  6 | flat  2.96 mm | its end in OLD 28810 | its world way ends 28785 (not after this piece's) | last row height 773.00: below this piece
+   stack.Donnie.5   nth 10 | end OLD 28808, N 28810, +2 | world way ends 28797, last row height 785.00
+        giver stack.Sal.5      nth  1 | flat  4.82 mm | its end in OLD 28810 | its world way ends 28770 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.You.13     nth  4 | flat  9.22 mm | its end in OLD 28810 | its world way ends 28779 (not after this piece's) | last row height 761.00: below this piece
+        giver stack.Vince.13   nth  6 | flat  7.41 mm | its end in OLD 28810 | its world way ends 28785 (not after this piece's) | last row height 773.00: below this piece
+Vince's pot at 39446 [hand]
+   stack.Vince.12   nth  2 | end OLD 39467, N 39468, +1 | world way ends 39483, last row height 803.00
+        giver stack.Sal.7      nth  1 | flat  8.25 mm | its end in OLD 39468 | its world way ends 39480 (not after this piece's) | last row height 797.00: below this piece
+   stack.Donnie.1   nth  8 | end OLD 39486, N 39487, +1 | world way ends 39501, last row height 827.00
+        giver stack.You.14     nth  7 | flat  6.57 mm | its end in OLD 39487 | its world way ends 39498 (not after this piece's) | last row height 821.00: below this piece
+Sal's pot at 43848 [hand]
+   stack.Sal.11     nth  3 | end OLD 43908, N 43911, +3 | world way ends 43888, last row height 755.00
+        giver stack.Sal.2      nth  1 | flat  5.91 mm | its end in OLD 43911 | its world way ends 43882 (not after this piece's) | last row height 749.00: below this piece
+        giver stack.Donnie.13  nth  8 | flat  4.82 mm | its end in OLD 43911 | its world way ends 43903 (AFTER this piece's) | last row height 767.00: ABOVE this piece
+   stack.Sal.3      nth  4 | end OLD 43907, N 43910, +3 | world way ends 43891, last row height 761.00
+        giver stack.Donnie.1   nth  2 | flat  6.25 mm | its end in OLD 43910 | its world way ends 43885 (not after this piece's) | last row height 755.00: below this piece
+   stack.Donnie.15  nth  5 | end OLD 43909, N 43910, +1 | world way ends 43894, last row height 767.00
+        giver stack.Donnie.1   nth  2 | flat  4.77 mm | its end in OLD 43910 | its world way ends 43885 (not after this piece's) | last row height 755.00: below this piece
+   stack.Sal.4      nth  6 | end OLD 43909, N 43911, +2 | world way ends 43897, last row height 761.00
+        giver stack.Sal.2      nth  1 | flat  6.78 mm | its end in OLD 43911 | its world way ends 43882 (not after this piece's) | last row height 749.00: below this piece
+        giver stack.Donnie.13  nth  8 | flat  7.41 mm | its end in OLD 43911 | its world way ends 43903 (AFTER this piece's) | last row height 767.00: ABOVE this piece
+   stack.Sal.5      nth  7 | end OLD 43907, N 43910, +3 | world way ends 43900, last row height 773.00
+        giver stack.Donnie.1   nth  2 | flat  1.26 mm | its end in OLD 43910 | its world way ends 43885 (not after this piece's) | last row height 755.00: below this piece
+   stack.You.12     nth  9 | end OLD 43908, N 43911, +3 | world way ends 43906, last row height 773.00
+        giver stack.Sal.2      nth  1 | flat  0.88 mm | its end in OLD 43911 | its world way ends 43882 (not after this piece's) | last row height 749.00: below this piece
+        giver stack.Donnie.13  nth  8 | flat  3.99 mm | its end in OLD 43911 | its world way ends 43903 (not after this piece's) | last row height 767.00: below this piece
+   stack.Vince.2    nth 10 | end OLD 43909, N 43911, +2 | world way ends 43909, last row height 779.00
+        giver stack.Sal.2      nth  1 | flat  6.89 mm | its end in OLD 43911 | its world way ends 43882 (not after this piece's) | last row height 749.00: below this piece
+        giver stack.Donnie.13  nth  8 | flat  9.22 mm | its end in OLD 43911 | its world way ends 43903 (not after this piece's) | last row height 767.00: below this piece
+   stack.You.13     nth 11 | end OLD 43908, N 43910, +2 | world way ends 43912, last row height 779.00
+        giver stack.Donnie.1   nth  2 | flat  5.13 mm | its end in OLD 43910 | its world way ends 43885 (not after this piece's) | last row height 755.00: below this piece
+   stack.You.10     nth 12 | end OLD 43908, N 43910, +2 | world way ends 43915, last row height 785.00
+        giver stack.Donnie.1   nth  2 | flat  2.58 mm | its end in OLD 43910 | its world way ends 43885 (not after this piece's) | last row height 755.00: below this piece
+   stack.Donnie.0   nth 13 | end OLD 43910, N 43911, +1 | world way ends 43918, last row height 785.00
+        giver stack.Sal.2      nth  1 | flat  5.63 mm | its end in OLD 43911 | its world way ends 43882 (not after this piece's) | last row height 749.00: below this piece
+        giver stack.Donnie.13  nth  8 | flat  5.08 mm | its end in OLD 43911 | its world way ends 43903 (not after this piece's) | last row height 767.00: below this piece
+Donnie's pot at 48545 [hand]
+   stack.Vince.9    nth  1 | end OLD 48564, N 48566, +2 | world way ends 48579, last row height 803.00
+        giver stack.Donnie.20  nth  0 | flat  0.68 mm | its end in OLD 48566 | its world way ends 48576 (not after this piece's) | last row height 797.00: below this piece
+Sal's pot at 57687 [hand]
+   stack.You.9      nth  3 | end OLD 57757, N 57760, +3 | world way ends 57727, last row height 773.00
+        giver stack.Donnie.6   nth  0 | flat  3.00 mm | its end in OLD 57760 | its world way ends 57718 (not after this piece's) | last row height 761.00: below this piece
+        giver stack.You.12     nth 15 | flat  1.61 mm | its end in OLD 57760 | its world way ends 57763 (AFTER this piece's) | last row height 815.00: ABOVE this piece
+        giver stack.Sal.5      nth 19 | flat  3.91 mm | its end in OLD 57760 | its world way ends 57775 (AFTER this piece's) | last row height 821.00: ABOVE this piece
+   stack.Donnie.1   nth  4 | end OLD 57756, N 57760, +4 | world way ends 57730, last row height 761.00
+        giver stack.Sal.4      nth  2 | flat  3.26 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  3.50 mm | its end in OLD 57760 | its world way ends 57733 (AFTER this piece's) | last row height 767.00: ABOVE this piece
+        giver stack.Donnie.17  nth 14 | flat  3.96 mm | its end in OLD 57760 | its world way ends 57760 (AFTER this piece's) | last row height 785.00: ABOVE this piece
+   stack.Sal.3      nth  6 | end OLD 57757, N 57760, +3 | world way ends 57736, last row height 779.00
+        giver stack.Donnie.6   nth  0 | flat  4.38 mm | its end in OLD 57760 | its world way ends 57718 (not after this piece's) | last row height 761.00: below this piece
+        giver stack.You.12     nth 15 | flat  6.67 mm | its end in OLD 57760 | its world way ends 57763 (AFTER this piece's) | last row height 815.00: ABOVE this piece
+        giver stack.Sal.5      nth 19 | flat  8.25 mm | its end in OLD 57760 | its world way ends 57775 (AFTER this piece's) | last row height 821.00: ABOVE this piece
+   stack.You.6      nth  8 | end OLD 57756, N 57760, +4 | world way ends 57742, last row height 773.00
+        giver stack.Sal.4      nth  2 | flat  4.58 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  3.89 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  5.74 mm | its end in OLD 57760 | its world way ends 57760 (AFTER this piece's) | last row height 785.00: ABOVE this piece
+   stack.Donnie.15  nth  9 | end OLD 57759, N 57760, +1 | world way ends 57745, last row height 779.00
+        giver stack.Sal.4      nth  2 | flat  4.31 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  7.51 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  4.18 mm | its end in OLD 57760 | its world way ends 57760 (AFTER this piece's) | last row height 785.00: ABOVE this piece
+   stack.Donnie.16  nth 10 | end OLD 57758, N 57764, +6 | world way ends 57748, last row height 791.00
+        giver stack.Vince.14   nth  7 | flat  3.22 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.Donnie.4   nth 11 | end OLD 57763, N 57764, +1 | world way ends 57751, last row height 797.00
+        giver stack.Vince.14   nth  7 | flat  1.76 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.Sal.10     nth 12 | end OLD 57758, N 57764, +6 | world way ends 57754, last row height 803.00
+        giver stack.Vince.14   nth  7 | flat  2.89 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.Donnie.13  nth 13 | end OLD 57759, N 57764, +5 | world way ends 57757, last row height 809.00
+        giver stack.Vince.14   nth  7 | flat  2.76 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.You.12     nth 15 | end OLD 57760, N 57764, +4 | world way ends 57763, last row height 815.00
+        giver stack.Vince.14   nth  7 | flat  4.46 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.Donnie.7   nth 16 | end OLD 57759, N 57760, +1 | world way ends 57766, last row height 791.00
+        giver stack.Sal.4      nth  2 | flat  5.32 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  4.68 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  0.93 mm | its end in OLD 57760 | its world way ends 57760 (not after this piece's) | last row height 785.00: below this piece
+   stack.Donnie.9   nth 17 | end OLD 57757, N 57760, +3 | world way ends 57769, last row height 797.00
+        giver stack.Sal.4      nth  2 | flat  7.24 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  1.39 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  5.12 mm | its end in OLD 57760 | its world way ends 57760 (not after this piece's) | last row height 785.00: below this piece
+   stack.Sal.13     nth 18 | end OLD 57757, N 57760, +3 | world way ends 57772, last row height 803.00
+        giver stack.Sal.4      nth  2 | flat  1.65 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  6.37 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  4.28 mm | its end in OLD 57760 | its world way ends 57760 (not after this piece's) | last row height 785.00: below this piece
+   stack.Sal.5      nth 19 | end OLD 57760, N 57764, +4 | world way ends 57775, last row height 821.00
+        giver stack.Vince.14   nth  7 | flat  7.13 mm | its end in OLD 57764 | its world way ends 57740 (not after this piece's) | last row height 785.00: below this piece
+   stack.Vince.11   nth 20 | end OLD 57759, N 57760, +1 | world way ends 57778, last row height 809.00
+        giver stack.Sal.4      nth  2 | flat  4.33 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  3.66 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  1.14 mm | its end in OLD 57760 | its world way ends 57760 (not after this piece's) | last row height 785.00: below this piece
+   stack.You.10     nth 21 | end OLD 57758, N 57760, +2 | world way ends 57781, last row height 815.00
+        giver stack.Sal.4      nth  2 | flat  6.25 mm | its end in OLD 57760 | its world way ends 57724 (not after this piece's) | last row height 755.00: below this piece
+        giver stack.Donnie.5   nth  5 | flat  0.99 mm | its end in OLD 57760 | its world way ends 57733 (not after this piece's) | last row height 767.00: below this piece
+        giver stack.Donnie.17  nth 14 | flat  2.78 mm | its end in OLD 57760 | its world way ends 57760 (not after this piece's) | last row height 785.00: below this piece
+
+ALL: pieces that end later in N than in OLD: 36; with a giver by this rule: 36; without: 0; givers in all: 67
+P1: givers whose world way ends AFTER the piece's own: 11 of 67
+givers on the last row: above 11, below 56, the same height 0
+pieces with A PAIR OF THIS KIND (a giver that lies above it on the last row): 8 of 36
+the pieces with another drawn place than OLD (r6's rule): 36; the same set as those that end later: yes

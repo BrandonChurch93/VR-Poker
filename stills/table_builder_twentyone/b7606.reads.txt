@@ -23,3 +23,17 @@ No start. No repo process but git show and git grep of names.
   pushed: a miss, said in the paper).
  ROUND 2, the line ranges, is pushed under this before a range
  is printed.
+
+MADE: b7606.py, exit 0, print b7606.raw.txt (112 lines). ITS
+ FORECAST P1 FELL AS WORDED: 11 of 67 givers have a world way
+ that ends after the piece's own. Written here before any
+ further read; the paper says what the rows have beside it.
+ROUND 1 MADE: 13, 18 and 8 names with their line numbers.
+
+ROUND 2, written 3:15:08 AM MT: the line ranges, on 5a950737
+ handsteps.ts l.370 to 400 (moveOf);
+              l.300 to 330 (placeOnMove, landingTickOf)
+ onmove.ts    l.183 to 252 (drawnOnMove to its call of
+              placeOnMove)
+ Of my own prints: as named in round 1.
+ A range beyond these is pushed as ROUND 3 before it is printed.
