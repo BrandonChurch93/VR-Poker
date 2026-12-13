@@ -6570,6 +6570,6 @@ the reads file; the patch fell low where his top does not reach.
 Misses in no paper: the mail's first draft failed the gate twice (157,
 151), a sixth time; the first words committed (147, at 22d572cbf)
 lacked "No bar MET." and were replaced before sending; the paper's
-first push held three wrong line numbers found and fixed before the
-commit (968, 966, 132); one command waited on a slow git log and was
+first draft held three wrong line numbers, found and fixed before its
+commit (968, 966, 132; nothing wrong was pushed); one command waited on a slow git log and was
 polled; the paper cites STATE l.5643 without its ruling's number.
