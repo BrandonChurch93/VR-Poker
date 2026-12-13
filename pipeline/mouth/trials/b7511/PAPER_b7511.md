@@ -129,3 +129,10 @@ head's file opened or changed. Limit of 32 not changed. No word from me to anoth
 MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the list of PAPER_b7445.md; /tmp/b7419's
 18 links. /tmp/b7419 as b7419 kept it; the stills stay as kept. Nothing called MET on scratch. Nothing named,
 placed, offered or laid.
+
+## 6. Added at 12:05 AM MT: one label set right (the lines above are left as they stand)
+
+- Section 3 says Vince's film felt strength is 0.533 (line 146). What I read is line 146 holding
+  feltStrengthFilm: 0.533 under a comment at line 142 that names Vince; the spec's own key was not on a printed
+  line. So "0.533 is Vince's": STATED by that comment, not READ by the key. Line 38's comment names 0.205 for
+  Vince's film number at B2802; which of the two the pair draws with: NOT READ.
