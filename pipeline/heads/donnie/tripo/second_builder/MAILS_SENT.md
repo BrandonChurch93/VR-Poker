@@ -1936,3 +1936,13 @@ Guard: your 3 names line 52 Donnie's.
 Root free 2136 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 1:25 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7573, words committed before sending, 1:29 AM MT Dec 13 (146 words by wc -w)
+
+B7573 read, 1:29 AM MT Dec 13. I HOLD. MISSES FIRST: no paper but item 312, at 860152be6. Zero starts.
+Guard, three:
+1. The burn's 0.62 to 1.24 holds ONLY with my moved fill at 0.8, which no file holds. With the fill as it ships I hold top 0 (0 clipped) and top 6.2 (466) alone; between: NOT READ.
+2. "Two masks leave the cheek untouched" differs from my B7544 paper: five place gates; by my one read the lower lid shade's box (lights.ts 94-108, 1415) held 226 cheek px, the lip knee (1424) 273. My frame against the shader's: NOT CHECKED.
+3. I am the SECOND builder.
+07307998c against 0743e0b4e, local diff: src/main.ts alone, 2 lines, a 0 ms wait in live mode. Whether a still differs: not tried.
+Root free 2135 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
