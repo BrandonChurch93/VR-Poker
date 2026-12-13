@@ -6,7 +6,7 @@ import os, hashlib
 T = os.path.dirname(os.path.abspath(__file__)); S = os.path.join(T, '..', 'b7296', 'cdraw_b7296.mjs'); src = open(S).read(); L = src.split('\n')
 assert hashlib.sha256(src.encode()).hexdigest()[:16] == '74c0240595f2a6a9', hashlib.sha256(src.encode()).hexdigest()[:16]
 i1 = next(i for i, l in enumerate(L) if l.startswith('  // ---- B7296: ONE cell, five stills')); i2 = next(i for i, l in enumerate(L) if l.startswith('  rec.atTheEnd = await readAt();'))
-assert L[i1 - 1].startswith('  const liftStill5 = ') and i2 == i1 + 9 and L[0].startswith('// cdraw_b7296.mjs') and L[3][:2] != '//', (i1, i2)
+assert L[i1 - 1].startswith('  const liftStill5 = ') and i2 == i1 + 9 and L[0].startswith('// cdraw_b7296.mjs') and L[3].startswith('// ldraw_b7251.mjs'), (i1, i2)  # set right after mk_1 fell on this clause (it had asked that line 4 be no comment; it is ldraw's own head line)
 tail = r'''  // ---- B7311: ONE cell, three stills: the plain (the control), part 5 at two colours; frame 46 asked ONCE and directly; no plain again ----
   const COLOURS = [[63, 16, 16], [89, 22, 22]], CONTROL = { film: "cf80c7d9a17622e5", rough: "9da0ca59754e210a" }[TIER];
   const save = (name, url) => { const b = pngOf(url); writeFileSync(`${OUT}/${name}`, b); return sha256(b); };
