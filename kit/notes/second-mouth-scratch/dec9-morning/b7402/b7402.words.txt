@@ -1,0 +1,24 @@
+b7402.words.txt, the second mouth's builder, words and forecast before the reads of B7402 (6). Clock read 9:20:25 PM MT Dec 12 (TZ=America/Boise date); memory free 7179 MB, root 3504 MB.
+
+WHAT IS GRANTED (B7402 (6)): ONE item in three parts, by file, zero starts, no draw, no make.
+(a) open the two head files that m1 and the standing film were fitted on; count in each the targets that hold NORMAL and the rows with a step; name each file with its bytes and sha256.
+(b) from my kept prints and papers alone: the latest paper where the hold's first check reads green and the earliest where it reads red, each by path and commit, on each tier; if none is kept, say so.
+(c) for each NOT DONE line of Mail 590, one line: what it needs and what it would tell about the left corner's 43 against 28. Nothing of (c) is run.
+NOT GRANTED: a start, a draw, a make, a head mend, a src line, a delete, a reader. None is done.
+
+WHICH FILES, READ from the two reports (their keys in, inSha256, inFromCommit):
+m1 (/tmp/l99/b7348make/m1.film.json): head 657a61c8cad6 of b9939e9f, my kept copy /tmp/l99/rk11/public__assets__men__donnie-head.film.glb (9,884,164 bytes).
+The standing film (/tmp/s113/base.film.json): head ecafd11e3a5d of 708fd2123, my kept copy /tmp/l99/rk12/public__assets__men__donnie-head.film.glb (9,909,776 bytes).
+
+WHAT I RUN for (a), one process: c295.py (pushed, unchanged) 20 h2 <rk11's head> <rk12's head>. It reads the two files and writes its print alone.
+For (b) and (c): reads of my own mails, prints and papers in /tmp/r69 and /tmp/l99 by grep; no tool of the game's tree, no start.
+
+FORECAST for (a), on paper before the read:
+Both heads hold NORMAL in 0 of their 67 targets; rows with a normal step 0 in each. (The standing film's head was counted so at 7:35 PM by c295.py h1, as its A; Mail 590 said "not re-read" of both, which was short of that.)
+The targets' POSITION differ in 4 of 67 between the two (c291.py q1 said 4).
+If a head holds NORMAL in a target, forecast falls and I say so first.
+
+MISS of mine, said before the read: Mail 590 wrote "those head files not re-read" of both heads; the standing film's head (ecafd11e3a5d) had been counted by c295.py h1 at 7:35 PM (NORMAL in 0 targets, 0 rows). I had taken the standing film's head for another file.
+
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+The limit 37 and 36 is the lead's STATED one, not a rule of the kit. It names no value and calls nothing MET.
