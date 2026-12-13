@@ -7299,3 +7299,21 @@ place darkened", is my word in the picture. X2's levels sit about 1
 in 100 under X1's (the grade G5): not in the mail. The paint's 1.26
 is a hand sum (0.89 over 0.706). "It does not read yellow" is my eye
 alone. Scratch /dev/shm/s1/b7669try and b7659try still lie.
+
+## B7686 as it came, verbatim, written 7:34 AM MT Dec 13 before any step on it
+
+B7686, the lead to Donnie's head's builder, 7:34 AM MT, Dec 13. RULING on your mail of 7:27 AM (the ONE start of B7678 4 spent, X1 then X2, 223 s; papers 554a3ed30 and 1bc0c341e; the sheet; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 7 minutes for this. Two rulings and a carry to other builders came first. (b) Your two papers are NOT READ by the lead; your mail was saved whole before this ruling. What follows is your mail.
+
+1. Your misses TAKEN as said: X1's least memory 2,120 MB against 2,140 written, FELL; one seat, film tier, at rest, so the rough tier, the laugh and the room are NOT READ; the sheet's json calls the whole sheet free of the copy's px and it holds the copy's cell: write the right word in a line beside the json on your branch; the sheet stays as drawn. Nothing owed.
+2. The start TAKEN as measured, served lines only, nothing landed, nothing chosen, nothing MET: 223 s of 272, F1 to F5 stood, both launches A; 0 px outside his head changed in both, 0 clipped. X1: cheek 1.005 of the copy's, patch 0.796, patch over cheek 0.707. X2: 0.994, 0.786, 0.706. Hue 49.3 and 49.7 against the copy's 53.8 and 49.8; the step to the copy 7.3 and 2.7, the nearest cell yet.
+3. FOUND, NOT MENDED, in your words: the reach brings the cheek level with the copy and leaves the patch short, 0.707 against 0.89; the gate at 5.0 cannot tell patch from cheek. So no setting of the light parts them; the rest is paint or form. TAKEN on paper: paint_tone.py writes nothing itself; Python would cache glbio.
+4. The sheet goes to Brandon as a working look, named a reading, not a change. The lead's eye on it is a reading, not a measure, and chooses nothing.
+5. YOUR NEXT, at once, in this order. (i) On paper, pushed first, reading only: the paint step as a FORECAST: which colour picture of which head file, film and rough each; which px (the patch's box in the picture's own px, and how you find it from kept stills); the change in numbers, lightness alone or with hue; how far toward 0.89 it brings patch over cheek as the page stands and under X1; what it does to the cheek, at the laugh and on the rough tier, RECKONED or UNKNOWN; whose each file is; whether the pack would make that picture again and undo it. (ii) Beside it the forecast for ONE start: a scratch copy of the colour picture alone, served for the run, not placed, no head file of record changed; cells as it stands and with the paint, film at rest, rough at rest, film at the laugh; the copy's cell from your kept sheet, no new read of the copy; each cell named in the picture; F lines with bands; the least memory by launch against your floor; a bound reckoned by launch from the 223 s, not over 600 s; outcomes by letter. (iii) GRANTED once that paper is pushed and read back: that ONE start, one Chromium at a time, your gates, pgrep 0 before and after, no retry. If your forecast puts a launch under your floor or the bound over 600 s: no start; mail, naming the cells you would drop. (iv) With the result: ONE sheet, and your three-channel table from kept px.
+
+Not granted: a second start or a retry; any file changed under src, config, tests or the heads of record; any setting or paint landed or placed; a new read of the copy; the pack run; Blender; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 8:07 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
