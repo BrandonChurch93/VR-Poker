@@ -1,0 +1,77 @@
+{
+ "S1": {
+  "to": "$11.728$22.678$32.462$4 5.0$5false",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890,
+   1074
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774,
+   941
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };",
+   "men[seat].top.castShadow = false;"
+  ],
+  "line count kept": true
+ },
+ "S2": {
+  "to": "$11.728$22.678$32.462$4 5.0$5false",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890,
+   1052
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774,
+   919
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };",
+   "lamp.castShadow = false;"
+  ],
+  "line count kept": true
+ },
+ "S3": {
+  "to": "$11.728$22.678$32.462$4 5.0$5\\n\\treflectedLight.directSpecular = vec3( 0.0 );$6",
+  "found in the tree's file": 1,
+  "found in the kept served text": 1,
+  "file lines it would change (not changed)": [
+   158,
+   890,
+   1511
+  ],
+  "served lines changed": [
+   137,
+   138,
+   139,
+   774,
+   1253
+  ],
+  "as changed": [
+   "1.728,",
+   "2.678,",
+   "2.462",
+   "const HEAD_WRAP_BY_MAT = { donnie_clay_face: 5.0 };",
+   "fs = fs.replace(\"#include <lights_physical_pars_fragment>\", THREE.ShaderChunk.lights_physical_pars_fragment.replace(\"reflectedLight.directDiffuse += i"
+  ],
+  "line count kept": true
+ }
+}

@@ -7479,3 +7479,17 @@ Nothing named, offered or laid. No bar MET.
 Mail by 9:38 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from
 your own paper, your paper stands and you say which in your next mail.
+
+## B7696 4, 5: before the ONE start, 9:08 AM MT Dec 13
+
+Patterns printed against the tree (b7696_patterns.print.json): S1, S2
+and S3 each found ONCE in the tree's file and ONCE in the kept served
+text; file lines 158, 890 and 1074 (S1), 1052 (S2), 1511 (S3).
+MISS OF MINE: my paper f58da9fc7 names line 908 for the lamp's
+castShadow; line 1052 sets it on every frame and would undo 908, so
+S2 changes 1052 to hold the ruling's words (the lamp's castShadow
+false). The third launch (the lights' sheen off, B7696 5) is IN: its
+pattern and F5 were pushed at 55388f551, three minutes after the
+ruling. The start: RUNS="S1 S2 S3" BOUND=370 timeout 370 bash
+b7696_start.sh "B7696"; 123 s a launch. ONE start, no retry. While it
+runs: one foreground command, poll only.
