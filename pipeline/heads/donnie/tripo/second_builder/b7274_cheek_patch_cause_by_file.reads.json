@@ -1,0 +1,410 @@
+{
+ "what": "B7274 (1), item 279: the cheek's patch read by file; no start, no make",
+ "files": {
+  "filmHead": {
+   "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+   "sha256_8": "db9ba1f1",
+   "bytes": 7731296
+  },
+  "still": {
+   "file": "/dev/shm/s1/b7203/stills_at_a_line.film.night.later.s3.E3.04.t71.png",
+   "sha256_8": "efd0c78c"
+  },
+  "approvedCopy": {
+   "file": "/home/user/workspace/VR-Poker/deliver/b7255/F3.copy.png",
+   "sha256_8": "0fdc9fa0"
+  }
+ },
+ "R1_theHeadsPicture_MEASURED": {
+  "picture": {
+   "name": "donnie_clay_face-colour.film",
+   "mime": "image/jpeg",
+   "bytes": 469482,
+   "sha256_8": "b0983c35",
+   "size": [
+    2048,
+    2048
+   ]
+  },
+  "pointColours": {
+   "points": 12499,
+   "allOnes": false,
+   "least": [
+    0.0315,
+    0.0113,
+    0.0144
+   ],
+   "mean": [
+    0.9408,
+    0.9287,
+    0.929
+   ]
+  },
+  "forehead": {
+   "points": 54,
+   "texelMeanLinear": [
+    0.7155,
+    0.2979,
+    0.2625
+   ],
+   "texelMeanAsLevels": [
+    220.0,
+    148.4,
+    140.1
+   ],
+   "pointColourMean": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "productMeanLinear": [
+    0.7155,
+    0.2979,
+    0.2625
+   ],
+   "productMeanAsLevels": [
+    220.0,
+    148.4,
+    140.1
+   ],
+   "redOverGreenLinear": {
+    "texel": 2.401,
+    "product": 2.401
+   }
+  },
+  "cheekHisLeft": {
+   "points": 102,
+   "texelMeanLinear": [
+    0.7137,
+    0.2226,
+    0.2088
+   ],
+   "texelMeanAsLevels": [
+    219.7,
+    129.8,
+    126.0
+   ],
+   "pointColourMean": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "productMeanLinear": [
+    0.7137,
+    0.2226,
+    0.2088
+   ],
+   "productMeanAsLevels": [
+    219.7,
+    129.8,
+    126.0
+   ],
+   "redOverGreenLinear": {
+    "texel": 3.206,
+    "product": 3.206
+   },
+   "overForeheadByChannel": [
+    0.997,
+    0.747,
+    0.795
+   ],
+   "redOverGreenTimesTheForeheads": 1.335
+  },
+  "cheekHisRight": {
+   "points": 119,
+   "texelMeanLinear": [
+    0.7145,
+    0.2322,
+    0.2128
+   ],
+   "texelMeanAsLevels": [
+    219.8,
+    132.4,
+    127.2
+   ],
+   "pointColourMean": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "productMeanLinear": [
+    0.7145,
+    0.2322,
+    0.2128
+   ],
+   "productMeanAsLevels": [
+    219.8,
+    132.4,
+    127.2
+   ],
+   "redOverGreenLinear": {
+    "texel": 3.078,
+    "product": 3.078
+   },
+   "overForeheadByChannel": [
+    0.999,
+    0.779,
+    0.811
+   ],
+   "redOverGreenTimesTheForeheads": 1.282
+  }
+ },
+ "R2_theStill_meansMEASURED_takingBackMODEL": {
+  "forehead": {
+   "box": [
+    1690,
+    1750,
+    235,
+    265
+   ],
+   "meanLevels": [
+    206.8,
+    144.8,
+    113.6
+   ],
+   "sceneLinear": [
+    0.4798,
+    0.2369,
+    0.142
+   ]
+  },
+  "patch": {
+   "box": [
+    1771,
+    1856,
+    337,
+    390
+   ],
+   "deepRedPx": 2630,
+   "meanLevels": [
+    161.8,
+    75.2,
+    53.5
+   ],
+   "sceneLinear": [
+    0.2675,
+    0.0837,
+    0.0498
+   ],
+   "papersMean": [
+    162.4,
+    75.4,
+    53.6
+   ]
+  },
+  "patchOverForeheadByChannel": [
+   0.558,
+   0.353,
+   0.35
+  ],
+  "redOverGreen": {
+   "forehead": 2.025,
+   "patch": 3.197,
+   "patchTimesTheForeheads": 1.578
+  },
+  "checkForwardsOfBackwards": [
+   206.78,
+   144.78,
+   113.59
+  ]
+ },
+ "R3_theApprovedCopy_meansMEASURED_takingBackMODEL": {
+  "forehead": {
+   "box": [
+    540,
+    660,
+    250,
+    290
+   ],
+   "meanLevels": [
+    219.8,
+    177.1,
+    156.8
+   ]
+  },
+  "cheekAtThePicturesLeft": {
+   "box": [
+    420,
+    560,
+    390,
+    500
+   ],
+   "meanLevels": [
+    219.2,
+    168.5,
+    151.2
+   ],
+   "overForeheadByChannel": [
+    0.978,
+    0.867,
+    0.927
+   ],
+   "redOverGreenTimesTheForeheads": 1.128,
+   "countsDeepRedByItsOwnForehead": false
+  },
+  "cheekAtThePicturesRight": {
+   "box": [
+    640,
+    780,
+    390,
+    500
+   ],
+   "meanLevels": [
+    174.6,
+    122.4,
+    109.1
+   ],
+   "overForeheadByChannel": [
+    0.501,
+    0.451,
+    0.521
+   ],
+   "redOverGreenTimesTheForeheads": 1.112,
+   "countsDeepRedByItsOwnForehead": false
+  }
+ },
+ "R4_theCheekLitAsTheForehead_MODEL": {
+  "lightAtTheForeheadByChannel": [
+   0.6706,
+   0.7952,
+   0.5412
+  ],
+  "patchLevels": [
+   161.8,
+   75.2,
+   53.5
+  ],
+  "deepRedRule": "R - G >= 60 and G < 86.9",
+  "cheekHisLeft": {
+   "k=1": {
+    "levels": [
+     207.9,
+     125.3,
+     98.5
+    ],
+    "deepRed": false
+   },
+   "k=0.5": {
+    "levels": [
+     152.9,
+     78.0,
+     58.1
+    ],
+    "deepRed": true
+   },
+   "k=0.25": {
+    "levels": [
+     97.8,
+     43.7,
+     31.2
+    ],
+    "deepRed": false
+   },
+   "k=0.125": {
+    "levels": [
+     56.7,
+     22.1,
+     14.5
+    ],
+    "deepRed": false
+   },
+   "best": {
+    "k": 0.515,
+    "levels": [
+     155.4,
+     79.8,
+     59.6
+    ],
+    "lessThePatch": [
+     -6.4,
+     4.6,
+     6.0
+    ],
+    "deepRed": true
+   },
+   "deepRedAtK": {
+    "from": 0.305,
+    "to": 0.575
+   },
+   "class": "SHADE AND CURVE"
+  },
+  "cheekHisRight": {
+   "k=1": {
+    "levels": [
+     207.8,
+     128.1,
+     99.8
+    ],
+    "deepRed": false
+   },
+   "k=0.5": {
+    "levels": [
+     153.2,
+     80.4,
+     59.1
+    ],
+    "deepRed": true
+   },
+   "k=0.25": {
+    "levels": [
+     98.1,
+     45.3,
+     31.8
+    ],
+    "deepRed": false
+   },
+   "k=0.125": {
+    "levels": [
+     57.0,
+     23.1,
+     14.9
+    ],
+    "deepRed": false
+   },
+   "best": {
+    "k": 0.51,
+    "levels": [
+     154.8,
+     81.6,
+     60.0
+    ],
+    "lessThePatch": [
+     -7.0,
+     6.4,
+     6.5
+    ],
+    "deepRed": true
+   },
+   "deepRedAtK": {
+    "from": 0.32,
+    "to": 0.55
+   },
+   "class": "SHADE AND CURVE"
+  },
+  "class": "SHADE AND CURVE"
+ },
+ "R5_theLowLightTermsGate_MODEL": {
+  "directionToTheFeltInTheHeadsFrame": [
+   0.0,
+   -0.557,
+   0.83
+  ],
+  "approximation": "his head turned to the table's middle; no pose held",
+  "cheekHisLeft": {
+   "meanGate": 0.927,
+   "pointsOpenOver0": 102,
+   "points": 102
+  },
+  "cheekHisRight": {
+   "meanGate": 0.942,
+   "pointsOpenOver0": 119,
+   "points": 119
+  },
+  "forehead": {
+   "meanGate": 0.988,
+   "pointsOpenOver0": 54,
+   "points": 54
+  }
+ },
+ "seconds": 0.99
+}

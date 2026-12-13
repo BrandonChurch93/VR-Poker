@@ -1,0 +1,30 @@
+{
+ "what": "added after the read (said as such): the FOREHEAD's own texel in the cheek's shade, by the same sum (MODEL)",
+ "rows": {
+  "k=0.515": {
+   "levels": [
+    156.6,
+    97.5,
+    70.9
+   ],
+   "deepRed": false
+  },
+  "k=0.51": {
+   "levels": [
+    155.8,
+    96.8,
+    70.4
+   ],
+   "deepRed": false
+  },
+  "k=0.5": {
+   "levels": [
+    154.1,
+    95.5,
+    69.3
+   ],
+   "deepRed": false
+  },
+  "deepRedAtK": null
+ }
+}

@@ -16207,3 +16207,82 @@ are not all 1.
 Nothing mended, named, offered or laid. No head file, src
 line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7274 (1), (2), (4): the cheek's patch read by file: the class and the three reads, written 5:55 PM MT Dec 12: item 280
+Item 280 (B7274 (1), (2), (4)): THE READ BY FILE. No start,
+no make, no browser; one tool run of 0.99 s
+(cheek_patch_cause_by_file.tool.py 1017ceff, parsed once by
+py_compile). Done 5:55 PM; root 2,207 MB before and after;
+memory 4,348 MB after; pgrep 0.
+THE CLASS, by item 279's rule: SHADE AND CURVE, both
+cheeks. NOT a proof: R4 and R5 are a MODEL.
+MISSES AND LIMITS, first:
+(a) ADDED AFTER THE READ, under no pushed rule: the
+forehead's own texel put in the cheek's shade does NOT
+count deep red at any k (0.05 to 2.00); at k 0.515 it is
+156.6, 97.5, 70.9. So by the model the shade alone does
+not make the patch: the cheek's redder texel is needed
+too. The class stays as the rule gives it; this line
+stands beside it (444c4ae3).
+(b) Which cheek the patch is on is NOT TIED (no pose).
+(c) Means are over points (54, 102, 119), not over area;
+the texel is the nearest px.
+(d) My patch box counts 2,630 deep red px (all in the
+box), 59 more than the joined patch of 2,571; its mean
+161.8, 75.2, 53.5 against the paper's 162.4, 75.4, 53.6.
+(e) The head's point colours are not all 1 (least 0.0315,
+0.0113, 0.0144); in the three boxes all are 1.0. Where
+the others stand: NOT READ.
+(f) Item 278's forecast of a factor 1.5 to 3 FELL: R4
+gives 1.12 and 1.08.
+R1, MEASURED, on db9ba1f1's colour picture (donnie_clay_
+face-colour.film, jpeg, 469,482 B, b0983c35, 2048 x 2048),
+texel means as levels:
+FOREHEAD (54 points) 220.0, 148.4, 140.1.
+CHEEK, HIS LEFT (102) 219.7, 129.8, 126.0; over the
+forehead in linear light 0.997, 0.747, 0.795; red over
+green 1.335 times the forehead's.
+CHEEK, HIS RIGHT (119) 219.8, 132.4, 127.2; 0.999, 0.779,
+0.811; 1.282 times.
+R2, on the still efd0c78c: means MEASURED, forehead 206.8,
+144.8, 113.6, patch 161.8, 75.2, 53.5. Gain and curve
+taken back, MODEL: patch over forehead 0.558, 0.353,
+0.350; red over green 1.578 times the forehead's.
+R3, on the copy of F3 (0fdc9fa0, deliver/b7255): means
+MEASURED, forehead 219.8, 177.1, 156.8; cheek at the
+picture's left 219.2, 168.5, 151.2; at its right (in
+shade) 174.6, 122.4, 109.1; neither counts deep red. Taken
+back the same way, MODEL: 0.978, 0.867, 0.927 (red over
+green 1.128 times) and 0.501, 0.451, 0.521 (1.112 times).
+So the approved shaded cheek stands at half the light and
+keeps its hue; the head's picture is redder on the cheek
+(1.28 to 1.34) than the approved (1.11 to 1.13).
+R4, MODEL: the cheek lit as the forehead, k = 1: his left
+207.9, 125.3, 98.5; his right 207.8, 128.1, 99.8: NOT deep
+red. Best k 0.515 (left) 155.4, 79.8, 59.6, off the patch
+by -6.4, +4.6, +6.0; best k 0.510 (right) 154.8, 81.6,
+60.0, off by -7.0, +6.4, +6.5: deep red, within 15 levels.
+It counts deep red for k from 0.305 to 0.575 (left) and
+0.320 to 0.550 (right); the mean leaves deep red at 1.12
+and 1.08 times the best k. Single px vary: a mean only.
+R5, MODEL, his head turned to the table's middle: the
+page's low-light term opens on the cheeks: mean gate 0.927
+(left), 0.942 (right), every point open.
+FORECAST: P1 HELD (G 125.3, 128.1). P2 HELD (0.515,
+0.510). P3 HELD (1.335, 1.282). P4 HELD (0.99 s; root
+moved 0 MB over the run; done 5:55 PM). P5 HELD.
+B7274 (3), SHADE: the number stands in src/world/lights.ts
+line 160, "feltStrength: 0.14," inside MEN_SKIN_GRADE.
+donnie (line 157); that file is blob 100e9233 at 0743e0b4e
+and at 07307998 alike. Not my file; no line changed.
+B7274 (4), by file: 07307998 (07307998cb2e) holds the SAME
+film head for Donnie as 0743e0b4e: blob 402b8286, 7,731,296
+B, sha256 db9ba1f1 at both; the rough head too (blob
+f233a81f). 0743e0b4e is an ancestor of 07307998.
+GUARD: B7274 (5) has my read on the still 76ae4be2. By my
+paper the patch of 2,571 px and this read stand on the
+spoken still efd0c78c; 76ae4be2 is the rest still.
+RECORDS: b7274_cheek_patch_cause_by_file.reads.json
+88478c43. Nothing mended, named, offered or laid. No head
+file, src line, test or limit is changed.
+- Tally: 816 cells, 185 not held, 5 not judged.
