@@ -1,0 +1,214 @@
+12:23:34 AM; the clone HEAD d3a519d4; the pair read by number
+==== src/faces ON THE PAIR
+src/faces/CONTRACT.md src/faces/HANDOVER.md src/faces/body.ts src/faces/face.ts src/faces/glb.ts src/faces/head.ts src/faces/headcast.ts src/faces/heads.own.json src/faces/index.ts src/faces/laugh-sound.ts src/faces/lids.ts src/faces/line.ts src/faces/live.ts src/faces/names.ts src/faces/performance.ts src/faces/rest.ts src/faces/step.ts src/faces/store.ts src/faces/strand-tile.json src/faces/strand-tile.ts src/faces/types.ts src/faces/viewer.html src/faces/viewer.page.ts src/faces/viewer.ts src/faces/views.ts 
+
+src/faces/head.ts: 247 lines, blob 9988414b
+src/faces/headcast.ts: 76 lines, blob 06c575cb
+==== (R1) lines of the two that hold rough, film or tier: 24
+src/faces/head.ts:6:import type { Tier } from "../core/config";
+src/faces/head.ts:8:import { roughHeadCastsNone } from "./headcast";
+src/faces/head.ts:16:export const eyeOwnDegreesOf = (man: ManName, set: "film" | "rough"): HeadNumbers["eyeOwnDegrees"] => {
+src/faces/head.ts:25:  /** Which file was loaded: the film head or the rough head. */
+src/faces/head.ts:26:  set: "film" | "rough";
+src/faces/head.ts:63:/** The rough tier loads the rough head; preview and film load the film head. */
+src/faces/head.ts:64:export const headSetOf = (tier: Tier): "film" | "rough" => (tier === "rough" ? "rough" : "film");
+src/faces/head.ts:65:export const headFile = (url: string, tier: Tier): string => `${url}.${headSetOf(tier)}.glb`;
+src/faces/head.ts:68:export const headOf = (man: ManName, set: "film" | "rough", root: THREE.Object3D): Head => {
+src/faces/head.ts:77:  // Donnie's rough hair strand tile (kind T15s8, B2200 (3)): wired only onto meshes carrying `_flow`.
+src/faces/head.ts:188:/** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
+src/faces/head.ts:189:export const loadHead = async (options: { man: ManName; tier: Tier; url: string }): Promise<Head> => {
+src/faces/head.ts:190:  const gltf = await loadGlb(headFile(options.url, options.tier));
+src/faces/head.ts:191:  roughHeadCastsNone(gltf.scene, options.tier);
+src/faces/head.ts:192:  return headOf(options.man, headSetOf(options.tier), gltf.scene);
+src/faces/headcast.ts:1:// On the rough tier a man's head and his two eyeballs draw nothing into the lamp's shadow picture (the lead's
+src/faces/headcast.ts:6:// MEASURED on the rough tier of 81685149 (the join's scratch after batch (a): Brandon's heads with the faces'
+src/faces/headcast.ts:43:// The film tier is not touched: there each man's own top light casts too (src/world/lights.ts) and the heads'
+src/faces/headcast.ts:44:// shadows are seen (MEASURED on film on the join 62613079, hand.before-draw 33 at 1280 by 720: 53,922 pixels
+src/faces/headcast.ts:55:/** True: the rough heads cast as their files say (for a measure). */
+src/faces/headcast.ts:58:/** The shapes of a head's file that leave the lamp's pass on rough: the head and the eyeballs (a file may cut an eyeball in parts: `eyeball_L_1`). */
+src/faces/headcast.ts:62: * Marks the head and the eyeballs of a head's loaded scene as casting nothing, for the rough tier; any other tier
+src/faces/headcast.ts:65:export const roughHeadCastsNone = (headScene: THREE.Object3D, tier: string, cast: boolean = HEADS_CAST): string[] => {
+src/faces/headcast.ts:67:  if (tier !== "rough" || cast) return marked;
+==== (R2) lines of the two that throw: 2; that warn: 1
+src/faces/head.ts:80:  if (!headNode) throw new Error(`faces: the head file of ${man} holds no node named ${PARTS.head}`);
+src/faces/head.ts:81:  if (skins.length === 0) throw new Error(`faces: the head file of ${man} carries no named shapes`);
+src/faces/head.ts:84:  if (!left || !right) console.warn(`faces: the head file of ${man} has no ${PARTS.eyeLeft} or ${PARTS.eyeRight}: the eyes will not turn`);
+==== names, counts and limits asked of the file in the two
+src/faces/head.ts:73:    if (!mesh.isMesh || !mesh.morphTargetDictionary || !mesh.morphTargetInfluences) return;
+src/faces/head.ts:74:    skins.push({ mesh, at: mesh.morphTargetDictionary });
+src/faces/head.ts:75:    for (const name of Object.keys(mesh.morphTargetDictionary)) if (!names.includes(name)) names.push(name);
+src/faces/head.ts:79:  const headNode = root.getObjectByName(PARTS.head);
+src/faces/head.ts:81:  if (skins.length === 0) throw new Error(`faces: the head file of ${man} carries no named shapes`);
+src/faces/head.ts:82:  const left = root.getObjectByName(PARTS.eyeLeft) ?? null;
+src/faces/head.ts:83:  const right = root.getObjectByName(PARTS.eyeRight) ?? null;
+src/faces/head.ts:92:  const thing = OWN_THING[man] ? root.getObjectByName(OWN_THING[man]!) ?? null : null;
+src/faces/head.ts:95:  if (thing && OWN_POSE[man] && ((thing as THREE.Mesh).isMesh || thing.children.length > 0)) {
+src/faces/head.ts:110:      if (posAttr && posAttr.count > 0) {
+src/faces/head.ts:207:  if (head.missing.length === 0) {
+==== lines under src that name the head's file or its set
+src/capture/api.ts:697:      headFile: stage?.headFile,
+src/core/prefetch.ts:34:    `${base}assets/men/sal-head.${set}.glb`,
+src/core/prefetch.ts:36:    `${base}assets/men/vince-head.${set}.glb`,
+src/core/prefetch.ts:38:    `${base}assets/men/donnie-head.${set}.glb`,
+src/faces/head.ts:64:export const headSetOf = (tier: Tier): "film" | "rough" => (tier === "rough" ? "rough" : "film");
+src/faces/head.ts:65:export const headFile = (url: string, tier: Tier): string => `${url}.${headSetOf(tier)}.glb`;
+src/faces/head.ts:190:  const gltf = await loadGlb(headFile(options.url, options.tier));
+src/faces/head.ts:192:  return headOf(options.man, headSetOf(options.tier), gltf.scene);
+src/faces/live.ts:847: * (`public/assets/men/{vince,donnie,sal}-head.film.glb`) and approved sheets F1/F2/F3 so the upper lid,
+src/faces/viewer.ts:13:import { applyFace, headFile, loadHead } from "./head";
+src/faces/viewer.ts:228:      loadNote = `no head file for ${man} at ${headFile(headUrl(man), tier)} (${String((error as Error)?.message ?? error)})`;
+src/scenes/donnie/built/head.json:6:  "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
+src/scenes/donnie/built/head.json:7:  "head.rough": "public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f"
+src/scenes/donnie/built/index.ts:11:import { BODY_FILES_ON_MAIN, HEAD_FILES_ON_MAIN } from "./shipped";
+src/scenes/donnie/built/index.ts:49:  ...(HEAD_FILES_ON_MAIN ? { head: shippedHeadUrl(site, "Donnie") } : {}),
+src/scenes/donnie/built/index.ts:73:        facesUrl: HEAD_FILES_ON_MAIN ? `${site}faces` : undefined,
+src/scenes/donnie/built/load.ts:7:import { headFile, headSetOf, loadHead } from "../../../faces/head";
+src/scenes/donnie/built/load.ts:14:  /** Body address without ".film.glb" or ".rough.glb" (matches headFile convention). */
+src/scenes/donnie/built/load.ts:30:  const bodyUrl = headFile(o.files.body, o.tier);
+src/scenes/donnie/built/load.ts:36:      throw new Error(`built Donnie: his head file ${headFile(headUrl, o.tier)} was not found or did not load (${e instanceof Error ? e.message : String(e)}): he is not drawn with a plain ball for a head`);
+src/scenes/donnie/built/load.ts:53:  man.root.userData.set = headSetOf(o.tier);
+src/scenes/donnie/built/shipped.ts:3:// head with the face shapes (`donnie-head.film.glb`, `donnie-head.rough.glb`) are shipped under
+src/scenes/donnie/built/shipped.ts:9:export const HEAD_FILES_ON_MAIN = true;
+src/scenes/donnie/built/shipped.ts:18:export const HEAD_FILES = [
+src/scenes/donnie/built/shipped.ts:19:  "public/assets/men/donnie-head.film.glb",
+src/scenes/donnie/built/shipped.ts:20:  "public/assets/men/donnie-head.rough.glb",
+src/scenes/men/headtable.tool.ts:64:  const headFile = await parseGlb(join(repo, partFile(man, "head", tier)));
+src/scenes/men/headtable.tool.ts:66:  const head = headOf(name, tier, headFile.scene);
+src/scenes/men/holds.measured.json:5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+src/scenes/men/holds.measured.json:7:    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+src/scenes/men/holds.measured.json:9:    "donnie-head.rough.glb": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+src/scenes/men/holds.measured.json:11:    "donnie-head.film.glb": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+src/scenes/men/holds.tool.ts:1005:      (measured.files as Record<string, string>)[`${who.toLowerCase()}-head.${set}.glb`] = sha256(menFile(who, "head", set));
+src/scenes/men/siplooks.tool.ts:142:    const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/men/sipmix.tool.ts:120:  const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/men/sipyaw.tool.ts:195:    const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/phase0/scene.ts:114:  readonly headFile: string;
+src/scenes/phase0/scene.ts:141:  const file = `${import.meta.env.BASE_URL}models/test/test-head.${set}.glb`;
+src/scenes/phase0/scene.ts:438:    headFile: `models/test/test-head.${set}.glb`,
+src/scenes/sal/built/built.tool.ts:50:  const [bodyFile, headFile] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+src/scenes/sal/built/built.tool.ts:58:    head: headOf("Sal", "film", headFile.scene),
+src/scenes/sal/built/cap.tool.ts:33:  const headFile = repoPath("public", "assets", "men", "sal-head.rough.glb");
+src/scenes/sal/built/cap.tool.ts:36:  const head = readFileSync(headFile);
+src/scenes/sal/built/cap.tool.ts:61:  console.log(`sal:capdepth: head ${rel(headFile)} sha256 ${sha256Of(head).slice(0, 12)} blob ${blobOf(head).slice(0, 8)}; body's cap in the file at ${inFile.depthMm} mm`);
+src/scenes/sal/built/cap.tool.ts:76:      "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.rough.glb run `npm run sal:cap`
+src/scenes/sal/built/cap.tool.ts:77:    head: { file: rel(headFile), sha256: sha256Of(head), blob: blobOf(head) },
+src/scenes/sal/built/load.ts:6:import { headFile, headSetOf, loadHead } from "../../../faces/head";
+src/scenes/sal/built/load.ts:12:  /** The body's address without ".film.glb" or ".rough.glb" (as the head's: src/faces/head.ts, headFile). */
+src/scenes/sal/built/load.ts:28:  // The rough tier loads the rough files; preview and film the film files (the face player's own rule, headSetOf).
+src/scenes/sal/built/load.ts:29:  const [head, gltf] = await Promise.all([loadHead({ man: "Sal", tier: o.tier, url: o.files.head }), loadGlb(headFile(o.files.body, o.tier))]);
+==== src/faces/headcast.ts 55 to 80
+55: /** True: the rough heads cast as their files say (for a measure). */
+56: export const HEADS_CAST = asked("headsCast", "VITE_HEADS_CAST") === "1";
+57: 
+58: /** The shapes of a head's file that leave the lamp's pass on rough: the head and the eyeballs (a file may cut an eyeball in parts: `eyeball_L_1`). */
+59: export const isHeadOrEye = (name: string): boolean => name === "head" || /^eyeball_[LR](_\d+)?$/.test(name);
+60: 
+61: /**
+62:  * Marks the head and the eyeballs of a head's loaded scene as casting nothing, for the rough tier; any other tier
+63:  * and `cast: true` change nothing. Gives the names it marked.
+64:  */
+65: export const roughHeadCastsNone = (headScene: THREE.Object3D, tier: string, cast: boolean = HEADS_CAST): string[] => {
+66:   const marked: string[] = [];
+67:   if (tier !== "rough" || cast) return marked;
+68:   headScene.traverse((o) => {
+69:     const mesh = o as THREE.Mesh;
+70:     if (!mesh.isMesh || !isHeadOrEye(mesh.name)) return;
+71:     mesh.castShadow = false;
+72:     mesh.userData.castShadow = false;
+73:     marked.push(mesh.name);
+74:   });
+75:   return marked;
+76: };
+==== src/world/lights.ts 1086 to 1112
+1086:       if (flare.parent !== group) group.add(flare);
+1087:     } else {
+1088:       flare.intensity = 0;
+1089:       if (flare.parent === group) group.remove(flare);
+1090:     }
+1091:     fill.intensity = live.fill;
+1092:     bounce.intensity = live.bounce;
+1093:     const eyeCfg = eyesPointConfig();
+1094:     eyePoint.uEyeBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
+1095:     if (eyeCfg) {
+1096:       // Tag built eyeballs even at lamp=0 so neon never leaves a hard specular point on the inner eye (B588 (3)).
+1097:       if (eyeTaggedCount < 12 && (eyeScanCalls < 4 || eyeScanCalls % 30 === 0)) {
+1098:         eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen, frame.tier);
+1099:       }
+1100:       eyeScanCalls++;
+1101:     }
+1102:     if (eyeCfg && now.lamp > 0) {
+1103:       const s = now.lamp * eyeCfg.strength;
+1104:       eyePoint.uEyeBulbColor.value.set(lampColour.r * s, lampColour.g * s, lampColour.b * s);
+1105:       eyePoint.uEyeLamp.value = now.lamp;
+1106:     } else {
+1107:       eyePoint.uEyeBulbColor.value.set(0, 0, 0);
+1108:       eyePoint.uEyeLamp.value = 0;
+1109:     }
+1110:     const targetHandMeshes = frame.tier === "film" ? 10 : 2;
+1111:     if (handTaggedCount < targetHandMeshes && (handScanCalls < 4 || handScanCalls % 30 === 0)) {
+1112:       let rootObj: THREE.Object3D = parent;
+==== src/world/lights.ts 690 to 710
+690:     if (!EYE_NODE_NAMES.has(obj.name) && !obj.name.startsWith("eyeball_L") && !obj.name.startsWith("eyeball_R")) return;
+691:     const underSal = isUnder(obj, "sal.built");
+692:     const underVince = isUnder(obj, "vince.built");
+693:     const underDonnie = isUnder(obj, "donnie.built");
+694:     const isVinceRoughViewerR = underVince && tier === "rough" && obj.name.startsWith("eyeball_L");
+695:     const bias: readonly [number, number] = underSal
+696:       ? (cfg.biasByMan?.sal ?? cfg.salBias)
+697:       : underVince
+698:         ? (cfg.biasByMan?.vince ?? cfg.salBias)
+699:         : underDonnie
+700:           ? (cfg.biasByMan?.donnie ?? cfg.salBias)
+701:           : cfg.salBias;
+702:     if ((obj as THREE.Mesh).isMesh) {
+703:       tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+704:     } else {
+705:       obj.traverse((child) => {
+706:         if ((child as THREE.Mesh).isMesh) {
+707:           tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+708:         }
+709:       });
+710:     }
+==== src/world/lights.ts 1326 to 1356
+1326:       HELD_CARD_FILL_UNIFORM.value.set(0, 0, 0);
+1327:       HELD_CARD_FILL_YOU_UNIFORM.value.set(0, 0, 0);
+1328:     }
+1329:     if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+1330:       const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+1331:       let rootObj: THREE.Object3D = parent;
+1332:       while (rootObj.parent) rootObj = rootObj.parent;
+1333:       rootObj.traverse((o) => {
+1334:         if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
+1335:         const m = o as THREE.Mesh;
+1336:         const manKey = manKeyOfHead(m);
+1337:         const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+1338:         const mats = Array.isArray(m.material) ? m.material : [m.material];
+1339:         for (const mat of mats) {
+1340:           if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+1341:           headFeltSeen.add(mat);
+1342:           headFeltTaggedCount++;
+1343:           const [gr, gg, gb] = skinSpec.grade;
+1344:           const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+1345:           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+1346:           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+1347:           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+1348:           // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+1349:           // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+1350:           const vinceMouthOn =
+1351:             manKey === "vince" &&
+1352:             !headHasOwnMouthShade(m) &&
+1353:             Boolean(m.geometry?.getAttribute("_part"));
+1354:           // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+1355:           const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+1356:           const skinGradeOn = !MEN_GRADE_OFF;
+==== WHAT FILM'S HEAD HOLDS, BY MY PRINTS OF FILM PAGES
+14:  the head: {"mesh":"head","headMeshesUnderTheMount":1,"skinned":false,"shapes":68,"points":28273,"holdsJawOpen":true,"material":"MeshStandardMaterial"}
+16:  the aim: [-0.7616,1.225,0.0725]; rows a part: {"0":16050,"1":1263,"2":1263,"3":230,"4":1117,"5":2105,"6":6039,"7":206}
+20:  the page's notes (0): []
+rough, b7419's print of what casts (heads, eyeballs):
+10:"meshes":9,"frame":{"index":46,"tick":92
+12:"meshes":9,"frame":{"index":46,"tick":92
+2:// the control; frame 46 asked again; the shadow (the mark __b7419cast set, every head and eyeball mesh made to cast, frame 46 asked again); back (all put back, frame 46 asked again).
+107:    const cast = {}; root.traverse((o) => { if (o.isMesh && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) { const k = `${o.name} casts ${o.castShadow}, its own word ${JSON.stringify(o.userData.castShadow)}`; cast[k] = (cast[k] || 0) + 1; } });
+110:    if (on) { k.b7419 = []; root.traverse((o) => { if (o.isMesh && (o.name === "head" || /^eyeball_[LR](_\d+)?$/.test(o.name))) { k.b7419.push({ o, cast: o.castShadow, had: Object.prototype.hasOwnProperty.call(o.userData, "castShadow"), word: o.userData.castShadow }); o.castShadow = true; delete o.userData.castShadow; n += 1; } }); globalThis.__b7419cast = true; }
+118:  rec.shadowOn = await setShadow(true); console.log(`[${el()} s] the mark set, the heads and eyeballs made to cast, frame 46 asked again: ${JSON.stringify(rec.shadowOn)}; ${JSON.stringify(await lights())}`);
