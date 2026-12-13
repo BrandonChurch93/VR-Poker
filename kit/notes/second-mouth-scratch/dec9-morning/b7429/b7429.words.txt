@@ -1,0 +1,28 @@
+B7429, the second mouth's builder: words BEFORE the reads, the deletes and the copies. Clock read 10:09 PM MT, Dec 12. Root 3,300 MB.
+
+THE TOOL: c303.py (new, pushed with these words before any run). Four modes, no start in any.
+PART 4, by file: c303.py paths /tmp/t073 (label p1): every path config/showcase.json names for the startup check, standing or MISSING in the
+  thin tree, with size and sha256; what the check does with each. MEASURED already (c298.py t3, t4 on the tree's src/core/validate.ts,
+  lines 163 to 172): the check asks only that keys.<k>.file, look.file and talk.reviewSet are in the list of files that exist; it reads no size
+  and no sha256; it says every problem in one error, and the first start's error held 14, the 14 keys. FORECAST: 14 pictures MISSING, nothing else.
+
+THE COPIES (B7429 (3)): the 14 pictures the config's keys name and MANIFEST.sha256, 73.5 MB by 07307998's list, written new under
+  /tmp/t073/references/approved from git's objects by git id (git cat-file blob). The clone's folder is never opened by the tool. Each copy's
+  sha256 beside the manifest's line; no start if one differs or git's objects do not hold one. The fifteenth line of the manifest (the contact
+  sheet, 0.8 MB) is not asked by the check and is not copied. The copies are deleted (c303.py uncopy) when the start has ended and its prints are pushed.
+
+THE DELETES BEFORE THE COPIES (B7429 (5)): root 3,300 - 73.5 = about 3,226 MB, under my start gate of 3,250 MB. So first, each ONLY IF its git
+  id is the id the remote holds at the place named (c303.py drop asks the remote by gh api and keeps the file if the ids differ). Sizes and
+  ids MEASURED by c275.sh k20:
+  1. /tmp/l99/head708.film.glb, 9,909,776 bytes, sha256 ecafd11e3a5d, git id fca90539: on the remote at
+     708fd2123fe4a05a212e9d5a2f9f4d2c3c24ca4a:public/assets/men/donnie-head.film.glb. A second copy of it stays at /tmp/l99/rk12.
+  2. /tmp/l99/headdbb.film.glb, 9,884,164 bytes, sha256 657a61c8cad6, git id 54b92e77: on the remote at
+     b9939e9f8932e40a0b189be4f89512ab22c40652:public/assets/men/donnie-head.film.glb. A second copy of it stays at /tmp/l99/rk11.
+  3. /tmp/l99/rk8/kit__PROGRESS.md, 7,392,674 bytes, sha256 c391602f2d34, git id 5eef8264: on the remote at
+     07307998cb2eca1b0b812caa47e09c7a6c1c002a:kit/PROGRESS.md.
+  4. /tmp/s113/tip/donnie-head.film.glb, 7,731,296 bytes, sha256 db9ba1f1825a, git id 402b8286: on the remote at
+     07307998cb2eca1b0b812caa47e09c7a6c1c002a:public/assets/men/donnie-head.film.glb. Copies of it stay at /tmp/l99/rh4 and in /tmp/t073.
+  Together 33.3 MB. Nothing unpushed is deleted, nothing of /tmp/t073, no kept head that has no second copy, not m1, not the trial.
+  FORECAST: root after the deletes 3,333 MB; after the copies 3,257 to 3,262 MB. If it stands under 3,250 MB: no start, and I mail.
+The approved check on the clone (git status --short references/approved; sha256sum -c MANIFEST.sha256, 15 OK) before the copies and after the uncopy.
+The start's forecast is pushed after these and before the start.
