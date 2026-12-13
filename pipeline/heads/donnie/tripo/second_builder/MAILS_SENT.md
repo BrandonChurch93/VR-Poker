@@ -2396,3 +2396,21 @@ No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 11:22 AM MT Dec 13, high priority, delivered; the words above,
 148 by wc -w; no attachment.
+
+## Mail on B7753, words committed before sending, 11:41 AM MT Dec 13
+(149 words by wc -w)
+
+B7753 answered, 11:41 AM MT; root free 2041 MB. Sheet attached.
+MISSES: my rule scored the cheek box's red, and the box sits on the blotch:
+its ONE setting (reach 5.0, grade 1.2, 2.579, 2.371) meets the numbers and
+by my look is WORSE: olive skin, the blotch still there. The blotch is not
+the grade's; the paint is NOT READ. Rough rest not drawn: F46 NOT JUDGED.
+Papers: e524383e6 (partings: only jawOpen's own weight holds 0 chin points
+however read; planes only on rest position), 911a21546 (laugh's red: mostly
+tone on a darker cheek), 2af93a1b2, 2b81ec4d8; item 577736478.
+Start: 260 s, three stills. Level, red, P/C: film rest 0.883, 0.937, 0.699;
+film laugh 0.710, 1.073, 0.956; rough laugh 0.701, 1.080, 0.967. Others
+STOOD.
+Guard: your 1.142 to 1.324 mixes clipped-out with all px; like with like
+1.066 to 1.324.
+No bar MET. By pgrep nothing runs. B7756 next.
