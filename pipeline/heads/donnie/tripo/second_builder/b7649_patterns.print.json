@@ -1,0 +1,31 @@
+{
+ "file": "/tmp/w/j3/src/world/lights.ts",
+ "file sha256": "c88f4c34d0bfc0551e86bfd3dcd630ad56ac11d4e838482f05a25e0b5a919dcd",
+ "kept served text sha256": "5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57",
+ "T5": {
+  "pattern": "(placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\))",
+  "found in the file": 1,
+  "file lines first to last": [
+   1073,
+   1073
+  ],
+  "found in the kept served text": 1,
+  "served lines first to last": [
+   940,
+   940
+  ]
+ },
+ "T5B2": {
+  "pattern": "(placeMenSpot\\(\\s*men\\[seat\\]\\.top,\\s*menCfg\\.top,\\s*restX,\\s*restY,\\s*restZ,\\s*ux,\\s*uz,\\s*)seatScale(\\s*\\)[\\s\\S]*?\\bbounce\\.intensity\\s*=\\s*live\\.bounce)(\\s*;)",
+  "found in the file": 1,
+  "file lines first to last": [
+   1073,
+   1092
+  ],
+  "found in the kept served text": 1,
+  "served lines first to last": [
+   940,
+   957
+  ]
+ }
+}
