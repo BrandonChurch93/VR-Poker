@@ -1,0 +1,335 @@
+{
+ "what": "B7532 5 (i) and (ii): one read over A, X, Y",
+ "rule": "clipped = any channel 254 or more; no ratio under 100 px left",
+ "i": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "left unclipped": 2011,
+    "H of those": 3.6954,
+    "times P3's own": 2.0619,
+    "the same px in A": 3.6954,
+    "level drawn of those": 0.1499,
+    "mean nx of those": 0.914,
+    "H of all": 3.6954
+   },
+   "CHEEK": {
+    "px": 1527,
+    "left unclipped": 1061,
+    "H of those": 2.0796,
+    "times P3's own": 1.1423,
+    "the same px in A": 2.0796,
+    "level drawn of those": 0.5062,
+    "mean nx of those": 0.663,
+    "H of all": 1.9404
+   },
+   "PATCH over CHEEK, clipped left out": 1.777,
+   "the same px in A, PATCH over CHEEK": 1.777
+  },
+  "X": {
+   "PATCH": {
+    "px": 2011,
+    "left unclipped": 185,
+    "H of those": 2.8605,
+    "times P3's own": 1.5961,
+    "the same px in A": 4.7372,
+    "level drawn of those": 0.2743,
+    "mean nx of those": 0.553,
+    "H of all": 1.6183
+   },
+   "CHEEK": {
+    "px": 1527,
+    "left unclipped": 261,
+    "H of those": 1.9918,
+    "times P3's own": 1.0941,
+    "the same px in A": 2.2958,
+    "level drawn of those": 0.5111,
+    "mean nx of those": 0.528,
+    "H of all": 1.5557
+   },
+   "PATCH over CHEEK, clipped left out": 1.4361,
+   "the same px in A, PATCH over CHEEK": 2.0634
+  },
+  "Y": {
+   "PATCH": {
+    "px": 2011,
+    "left unclipped": 154,
+    "H of those": 3.0488,
+    "times P3's own": 1.7011,
+    "the same px in A": 4.8472,
+    "level drawn of those": 0.2769,
+    "mean nx of those": 0.511,
+    "H of all": 1.3773
+   },
+   "CHEEK": {
+    "px": 1527,
+    "left unclipped": 187,
+    "H of those": 1.9362,
+    "times P3's own": 1.0636,
+    "the same px in A": 2.2904,
+    "level drawn of those": 0.5312,
+    "mean nx of those": 0.497,
+    "H of all": 1.4321
+   },
+   "PATCH over CHEEK, clipped left out": 1.5746,
+   "the same px in A, PATCH over CHEEK": 2.1163
+  }
+ },
+ "ii RECKONED": {
+  "A again (must give 3.6954, 0 clipped)": [
+   3.6954,
+   0
+  ],
+  "a the same for every px": {
+   "a, level per unit of m": 0.3505,
+   "at m 2 (X drew 1,826 clipped, 1.6183, level 0.8175)": [
+    1829,
+    1.6247,
+    0.8149
+   ],
+   "at m 3.5 (Y drew 1,857, 1.3773, 1.2183)": [
+    2011,
+    1.3641,
+    1.2126
+   ],
+   "at m 1 (his fill moved, its own strength)": [
+    72,
+    2.0422,
+    0.4857
+   ],
+   "first px clips: m, clipped, H, level": [
+    0.86,
+    1,
+    2.1447,
+    0.4367
+   ],
+   "21 px clip (1 percent): m, clipped, H, level": [
+    0.92,
+    22,
+    2.0984,
+    0.4578
+   ],
+   "201 px clip: m, clipped, H, level": [
+    1.16,
+    203,
+    1.945,
+    0.5412
+   ],
+   "1,006 px clip (half): m, clipped, H, level": [
+    1.76,
+    1020,
+    1.6953,
+    0.7407
+   ],
+   "H first at or under P3's 1.7922: m, clipped, H, level": [
+    1.5,
+    564,
+    1.7868,
+    0.6562
+   ],
+   "last m with 0 clipped: m, clipped, H, level": [
+    0.84,
+    0,
+    2.1611,
+    0.4297
+   ],
+   "level times 4.137 (0.5597): m, clipped, H, level": [
+    1.22,
+    262,
+    1.9129,
+    0.5618
+   ],
+   "ladder m 0.2 to 2.0 by 0.2: m, clipped, H, level": [
+    [
+     0.2,
+     0,
+     3.1073,
+     0.2054
+    ],
+    [
+     0.4,
+     0,
+     2.6927,
+     0.2755
+    ],
+    [
+     0.6,
+     0,
+     2.4028,
+     0.3456
+    ],
+    [
+     0.8,
+     0,
+     2.1953,
+     0.4157
+    ],
+    [
+     1.0,
+     72,
+     2.0422,
+     0.4857
+    ],
+    [
+     1.2,
+     246,
+     1.9234,
+     0.5549
+    ],
+    [
+     1.4,
+     423,
+     1.8278,
+     0.6228
+    ],
+    [
+     1.6,
+     699,
+     1.7493,
+     0.6891
+    ],
+    [
+     1.8,
+     1096,
+     1.6827,
+     0.7534
+    ],
+    [
+     2.0,
+     1829,
+     1.6247,
+     0.8149
+    ]
+   ]
+  },
+  "a weighted by nx": {
+   "a, level per unit of m": 0.35,
+   "at m 2 (X drew 1,826 clipped, 1.6183, level 0.8175)": [
+    1826,
+    1.6344,
+    0.8142
+   ],
+   "at m 3.5 (Y drew 1,857, 1.3773, 1.2183)": [
+    1983,
+    1.3758,
+    1.2107
+   ],
+   "at m 1 (his fill moved, its own strength)": [
+    2,
+    2.0419,
+    0.4853
+   ],
+   "first px clips: m, clipped, H, level": [
+    1.0,
+    2,
+    2.0419,
+    0.4853
+   ],
+   "21 px clip (1 percent): m, clipped, H, level": [
+    1.04,
+    33,
+    2.0169,
+    0.4993
+   ],
+   "201 px clip: m, clipped, H, level": [
+    1.16,
+    201,
+    1.9487,
+    0.5411
+   ],
+   "1,006 px clip (half): m, clipped, H, level": [
+    1.76,
+    1048,
+    1.7049,
+    0.7408
+   ],
+   "H first at or under P3's 1.7922: m, clipped, H, level": [
+    1.52,
+    565,
+    1.7871,
+    0.663
+   ],
+   "last m with 0 clipped: m, clipped, H, level": [
+    0.98,
+    0,
+    2.0549,
+    0.4783
+   ],
+   "level times 4.137 (0.5597): m, clipped, H, level": [
+    1.22,
+    256,
+    1.9175,
+    0.5617
+   ],
+   "ladder m 0.2 to 2.0 by 0.2: m, clipped, H, level": [
+    [
+     0.2,
+     0,
+     3.0892,
+     0.2053
+    ],
+    [
+     0.4,
+     0,
+     2.6764,
+     0.2753
+    ],
+    [
+     0.6,
+     0,
+     2.3923,
+     0.3453
+    ],
+    [
+     0.8,
+     0,
+     2.1904,
+     0.4153
+    ],
+    [
+     1.0,
+     2,
+     2.0419,
+     0.4853
+    ],
+    [
+     1.2,
+     246,
+     1.9277,
+     0.5549
+    ],
+    [
+     1.4,
+     398,
+     1.8345,
+     0.6228
+    ],
+    [
+     1.6,
+     754,
+     1.7582,
+     0.6894
+    ],
+    [
+     1.8,
+     1161,
+     1.6925,
+     0.7534
+    ],
+    [
+     2.0,
+     1826,
+     1.6344,
+     0.8142
+    ]
+   ]
+  },
+  "the px X left unclipped: level laid per unit of m, measured": {
+   "px": 185,
+   "mean": 0.0736,
+   "least": -0.0196,
+   "most": 0.3399
+  }
+ },
+ "seconds": 1.8
+}
