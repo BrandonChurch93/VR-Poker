@@ -1,0 +1,404 @@
+{
+ "what": "B7555 5: one start of one run at rest from the seat; run X replaces one text of src/world/lights.ts as served, the text given at run time by RUN_X_RE, RUN_X_TO and named by RUN_X_WHAT; man-fill-donnie on the patch's side, times 0.8, and man-top-donnie times 0.1",
+ "runs": {
+  "X": {
+   "startedSeconds": 3.1,
+   "zero": {
+    "asked": "man-fill-donnie on the patch's side, times 0.8, and man-top-donnie times 0.1",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265721
+     }
+    ]
+   },
+   "leastMemAvailableMB": 2337,
+   "leastMemAt": 35.2,
+   "readySeconds": 14,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 111.6
+  },
+  "Y": {
+   "startedSeconds": 111.6,
+   "memAvailableBeforeTheLoadMB": 3450,
+   "waitedSeconds": 0,
+   "zero": {
+    "asked": "the same, with man-top-donnie times 0.2",
+    "answers": [
+     {
+      "url": "/src/world/lights.ts",
+      "status": 200,
+      "found": 1,
+      "replaced": true,
+      "bytesBefore": 265534,
+      "bytesAfter": 265721
+     }
+    ]
+   },
+   "leastMemAvailableMB": 2297,
+   "leastMemAt": 142.3,
+   "readySeconds": 121.5,
+   "walk": [
+    {
+     "tick": 100,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 110,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 120,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 130,
+     "action": "idle",
+     "tells": 0,
+     "lineId": "E3.04",
+     "atRest": false,
+     "heldTicks": 0
+    },
+    {
+     "tick": 140,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 10
+    },
+    {
+     "tick": 150,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 20
+    },
+    {
+     "tick": 160,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 30
+    },
+    {
+     "tick": 170,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 40
+    },
+    {
+     "tick": 180,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 50
+    },
+    {
+     "tick": 190,
+     "action": "idle",
+     "tells": 0,
+     "lineId": null,
+     "atRest": true,
+     "heldTicks": 60
+    }
+   ],
+   "drawnSeconds": 218.3
+  }
+ },
+ "tree": "/tmp/w/j3",
+ "tier": "film",
+ "size": [
+  1920,
+  1080
+ ],
+ "preset": "night.later",
+ "seed": 3,
+ "fromTick": 100,
+ "lastTick": 600,
+ "holdTicks": 60,
+ "camera": {
+  "placeM": [
+   0,
+   1.2,
+   0.9
+  ],
+  "aimM": [
+   0.79,
+   1.25,
+   0
+  ],
+  "fovDeg": 70
+ },
+ "wall": 280,
+ "gauges": [
+  {
+   "at": "start",
+   "s": 0,
+   "memAvailableMB": 5085,
+   "rootFreeMB": 2139
+  },
+  {
+   "at": "X ready",
+   "s": 14,
+   "memAvailableMB": 3423,
+   "rootFreeMB": 2137
+  },
+  {
+   "at": "X tick 190 drawn",
+   "s": 111.6,
+   "memAvailableMB": 2555,
+   "rootFreeMB": 2133
+  },
+  {
+   "at": "Y ready",
+   "s": 121.5,
+   "memAvailableMB": 3346,
+   "rootFreeMB": 2132
+  },
+  {
+   "at": "Y tick 190 drawn",
+   "s": 218.3,
+   "memAvailableMB": 2426,
+   "rootFreeMB": 2132
+  }
+ ],
+ "least": {
+  "memAvailableMB": 2297,
+  "rootFreeMB": 2132,
+  "memAt": 142.3,
+  "reads": 217
+ },
+ "headAnswers": [
+  {
+   "run": "X",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  },
+  {
+   "run": "Y",
+   "url": "/assets/men/donnie-head.film.glb",
+   "status": 200,
+   "bytes": 7731296,
+   "sha256": "db9ba1f1"
+  }
+ ],
+ "stills": [
+  {
+   "run": "X",
+   "tick": 190,
+   "steppedSeconds": 14.1,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7555/rest.X.film.night.later.s3.t190.png",
+    "bytes": 2727333,
+    "sha256": "e6f033ca",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 111.6
+  },
+  {
+   "run": "Y",
+   "tick": 190,
+   "steppedSeconds": 121.6,
+   "night": {
+    "tick": 190,
+    "seed": 3,
+    "over": false,
+    "action": "idle",
+    "tells": [],
+    "lineId": null,
+    "lineSince": 12,
+    "lineUntil": 130,
+    "lineRunsByLineUntil": null,
+    "donnieNamedInSpeaking": false,
+    "speaking": [],
+    "his": {
+     "action": "idle",
+     "variant": 0,
+     "actionSince": 0,
+     "busyUntil": null,
+     "lookAt": "Sal",
+     "lineId": null,
+     "lineSince": 12,
+     "temper": 0,
+     "actionUntil": 16,
+     "cut": false,
+     "cutOf": null,
+     "lineAtStart": null,
+     "lineSinceAtStart": 0,
+     "idlePick": 408997,
+     "cards": "none",
+     "lineUntil": 130,
+     "lookSince": 132,
+     "lookUntil": 208,
+     "lookVariant": 1,
+     "nextBusinessAt": 308,
+     "playerMovedAt": null,
+     "startledAt": null,
+     "lastLineId": "E3.04",
+     "faceLineId": null,
+     "faceLineSince": 12,
+     "faceLineUntil": 130
+    }
+   },
+   "heldTicks": 60,
+   "asNamed": true,
+   "file": {
+    "file": "/dev/shm/s1/b7555/rest.Y.film.night.later.s3.t190.png",
+    "bytes": 2740893,
+    "sha256": "22afb5ea",
+    "tickAfter": 190
+   },
+   "drawnSeconds": 218.3
+  }
+ ],
+ "seconds": 219,
+ "stopRule": null
+}
