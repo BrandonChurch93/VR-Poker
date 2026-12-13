@@ -7593,3 +7593,11 @@ OUTCOME A, as B7637 (5) words it: no hand_R step over 60 and the stack as the wo
 The standing NOT DONE "0743e0b4 counts 78 to 167" is now READ (28,701 to 28,790).
 A read: nothing MET, nothing chosen, nothing named, offered or laid. No cause named beyond the print.
 NOT MET list: no line added (nothing found beyond "Added 45.127"). Nothing taken off.
+
+## 45.135 B7646 (5:16 AM): reads NAMED before they are made (5:17:10 AM MT)
+
+B7646 (6) grants ONE start: 07307998cb2eca1b0b812caa47e09c7a6c1c002a, the probe 5b900c30..., seed 3, Vince, 28,527 to 28,790. Before the forecast, by file and no launch:
+1. git diff --numstat 0743e0b4 07307998, whole and for the files the probe opens: its ten import files, the files its body's names are made in (src/core/world.ts, src/scenes/table/handsteps.ts, src/capture/presets.ts, src/game/events.ts, config/showcase.json), the four rough .glb of the men and public/audio/manifest.json;
+2. every name the probe's body and import lines read or set, counted on 07307998 (git show 07307998:file | grep -c -w name), the same list as 45.132; waitingPay under src, config and tests;
+3. / free by df -m /, memory by /proc/meminfo, processes by pgrep.
+After the start: the print itself (the man's ZZW lines, the stamp lines, ZZD, ZZH, ZZR) by grep and awk; line by line against the kept print of 0743e0b4 (kit/notes/b7644) as the second road.
