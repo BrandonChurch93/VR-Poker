@@ -87,3 +87,35 @@ ROUND 3 NAMED at 7:53:52 AM MT, nothing of it made yet. No start.
     of lines that differ and the first 3 pairs, cut at 300.
  D1 the lines that differ, differ in no column of the world (world
     mm, path, where, heldBy, end, list): the night is the same.
+
+ROUND 3 MADE by 7:53:56 AM MT, in part; one check of mine FAULTY.
+ a. (round 2 b., c.) E3 STOOD: 27 rise rows; the first 7 columns
+    of the eighth's rise print and of the seventh's have one
+    sha256 (4f1e3f23...8bd8). The raw says 27 risings, 27 with a
+    tie. The wide print's sha256 is aa784987...68ee, that of the
+    seventh's wide print: the 2,322 rows of the wide ticks are the
+    same to the letter. Round 2 d. (the script) is not yet made.
+ b. and c. MY MISS: my awk was faulty. paste did not keep the
+    delimiter I gave it, the two lines ran together, and every
+    line counted as differing. Its counts are VOID. What its first
+    printed pairs show, by eye: in the eighth's ticks print the
+    yaw and toYaw fields are "-" where the seventh's hold numbers
+    (84.641, 1.122). D1: NOT READ YET.
+ RECKONED cause, to be read in round 4: the name "deg" I gave a
+ helper of the eighth print hides a helper of the probe's own of
+ that name, which wrote those two fields. A fault of my print.
+
+ROUND 4 NAMED at 7:54:31 AM MT, nothing of it made yet. No start.
+ a. the two ticks prints (b7679, b7693; seed 2) held line by line
+    by python3: the count of lines that differ and the count by
+    column of the fields that differ.
+ b. the two sum prints the same way, with the first 3 pairs that
+    differ, cut at 200 letters.
+ c. a search of my eighth print for the whole word deg: name and
+    line number alone (grep -n -o -w deg).
+ d. round 2's d.: the script, as named there.
+ D2 the ticks prints differ in columns 13 and 14 (yaw, toYaw) and
+    in no other; every line with a row differs there.
+ D3 the sum prints differ in 0 lines, or in lines that hold a turn.
+ D4 c. gives a line of the probe's own, outside my 17, that makes
+    a deg, and my line 193 that makes another.
