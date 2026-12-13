@@ -75,4 +75,8 @@ def chain(c):
     p = show(lo * c); return {"lightSumRedOverGreen": round(float(c[0] / c[1]), 4), "still": [round(float(x), 1) for x in p], "stillLinearRedOverGreen": round(float(lin(p)[0] / lin(p)[1]), 4), "deepRed": bool(p[0] - p[1] >= 60 and p[1] < 100)}
 tm = tl.mean(0); gm = gd.mean(0)
 rep["chainAtGreen90"] = {"asItStands_sky_x_gradedTexel": chain(sky * gm), "greyLight_x_gradedTexel": chain(np.ones(3) * gm), "sky_x_texelNoGradeMultiply": chain(sky * tm), "sky_x_greySkin": chain(sky)}
+# run 2 of my choice (the men's skin grade off, all men): only A's deep red px on skin by the fit are moved (the
+# grade's multiply taken out of the light's sums by its mask); the other px stand as in A. A MODEL of those px only.
+mk = np.zeros(A.shape[:2]); mk[m] = mask; SK = SA / (1 + mk[..., None] * (GR - 1)); K1 = show(SK)
+rep["forecast"]["run2ForecastGradeOff_onlyAsSkinPxMoved"] = {"ofAsStillDeep": int((deep(K1) & dA).sum()), "medianOnAs": [round(float(x), 1) for x in np.median(K1[dA], 0)], "medianStillLinearRedOverGreenOnAs": q(lin(K1))}
 json.dump(rep, open(out, "w"), indent=1); print(json.dumps(rep))
