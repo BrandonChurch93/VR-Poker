@@ -1,0 +1,31 @@
+B7491 (4), (5), the second mouth's builder: words and forecast BEFORE the make of the tools, the copies and the ONE start. Clock last read 11:26:17 PM MT, Dec 12.
+
+THE TOOLS, made by c306_make.sh (pushed with these words before its run; it starts nothing):
+  c306.gen.mjs, a NEW file from c218.gen.mjs by sed of lines 6 and 7 alone (/tmp/wtJ to /tmp/t073), as c301.gen.mjs was made at B7421 (2).
+    c218.gen.mjs itself stays as it is. The make prints how many lines differ (forecast 2) and the lines.
+  c306.sh, the wrapper, from c301.sh by sed: the made tool's name and sha file; NO head handed in (in its place a check that the thin
+    tree's own rough head is 6d6ee6fb1cdd); the wall 338 s; the kept files rough and film; the first line's words. All checks of c301.sh
+    stay: no process of the draw's kind, label unused, memory 1,640 MB or over, disk 3,250 MB or over, the thin tree's film head
+    db9ba1f1825a; stops at 1,600 MB memory, 3,050 MB disk, and the wall.
+  Syntax checks inside the make, each no start: bash -n c306.sh; timeout 5 node --check c306.gen.mjs (no vite, no browser, no page).
+  The made tools, the make's print (with the diff) and this forecast are pushed BEFORE the start.
+THE COPIES first, as B7439 (4), (7): python3 -B c303.py 24 c4 copy /tmp/l99/c299py.w1.tree.json /tmp/wtJ /tmp/t073 (unchanged, pushed):
+  14 pictures and the manifest from git's objects; no start if a sha256 differs or root stands under 3,250 MB. Deleted after the
+  prints are pushed (c303.py uncopy, label u4): the same 15 names as in b7463/b7463.words.txt. The approved check before and after.
+THE ONE START: bash c306.sh 40 c306a <npm names file>, alone, in /tmp/t073. It reads the rough tier and then the film tier, each on the
+  thin tree's own head file: rough 6d6ee6fb1cdd, film db9ba1f1825a. No second start.
+PROCESSES: wrapper lines 3, node 1, vite 3, npm 1, the browser's 11, as my polls of the last start counted; my poll counts them at
+  each poll; the count at the end is said in the mail (forecast 0).
+FORECAST:
+  seconds: 235 to 255; your low 230, high 270; bound 338 (the tool's own wall).
+  ROUGH tier (6d6ee6fb1cdd), dark px of the piece in each box of 60. This head has no count in a kept paper I read; the forecast leans
+    on the one kept rough read (695d329a on bcbbbe7c: right 0 at point 2850, left 18 at point 2808, loop points 37) and is wide:
+    RIGHT: 0. Low 0, high 12. Corner point 2850 at about px 910, 531 if the loop's ends are as 695d329a's; 1 chance in 3 another point.
+    LEFT: 18. Low 8, high 40. Corner point 2808 at about px 759, 547 if the loop's ends are as 695d329a's; 1 chance in 2 another point
+      (the film head of this tree has its left box at another point than the standing film's).
+  FILM tier (db9ba1f1825a), the same start: RIGHT 38 at point 2342; LEFT 43 at point 2111; 9 chances in 10 each exactly (two reads
+    of this head on two trees said so).
+  root's low: 3,246 to 3,256 MB. memory's low: 4,400 to 4,650 MB.
+  ends other than 0: 1 chance in 8 (the tool has run once in this form, on another tree).
+WHAT IT GIVES: that rough head's first corner count in my kept papers. WHAT IT CANNOT GIVE: the test's own row; a green; a full tree;
+  which rows; the cause of the 16. Rough NOT JUDGED. A reading and no mend; nothing MET.
