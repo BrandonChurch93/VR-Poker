@@ -6546,3 +6546,7 @@ One more read, named here: my scratch stills H (the room's fill at
 (/dev/shm/s1/b7355), by b7555.driver.py's read mode, sets PATCH and
 CHEEK from A: which of the two lights reaches the patch and which the
 cheek's clipped px. No forecast is made; the numbers are said as read.
+
+## B7619 5: the paper as it went, 4:21 AM MT Dec 13 (B7619; item 320)
+
+Paper B7619_5_ONE_SHORT_PAPER.md at 8f3f7965f; reads b7619_one_read.reads.json, b7619b_one_read.reads.json, b7619c_one_read.reads.json; tools b7619.driver.py, b7619b.driver.py. Zero starts. No start and no read stands granted now.

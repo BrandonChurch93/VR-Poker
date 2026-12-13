@@ -18312,3 +18312,40 @@ and 683 (green rule), too near 719 to call; the patch about
 1.94 to 1.96 times P3's. A reading, not a mend and not a
 choice. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7619 5: on paper, zero starts, written 4:21 AM MT Dec 13: item 320
+Item 320 (B7619 5): ON PAPER, ZERO STARTS. Paper
+B7619_5_ONE_SHORT_PAPER.md at 8f3f7965f; reads b7619_one_read,
+b7619b_one_read, b7619c_one_read (.reads.json).
+MISSES, first: no reach of 1.0 stands on my paper (as it
+stands 0.05 at lights.ts 890; 1.0 is the seat value); no band
+is laid as a bar for the PATCH in any ruling I hold; one
+forecast line of four FELL (the CHEEK's drawn level is 0.998
+times the reckoned, not over it); my moved-edge check failed
+its own rule and is not used; the third read's line named H
+and N and the command read T and F too; now.lamp NOT READ.
+(i) The served text: the record keeps found 1, replaced,
+265,534 to 265,519 characters; the two changes take 7 and 8,
+15 by file. It agrees and does not prove. Nothing can without
+a start: the answer is written nowhere.
+(ii) Reach against the CHEEK's 719 and the PATCH (level; H;
+times P3's): 0.05 as it stands 466; 0.1353; 3.6954; 2.06
+MEASURED. 0.20 828 OVER; 0.1604; 3.3806; 1.89 MEASURED. 0.15
+683 to 719 NOT CALLED; 0.149 to 0.153; 3.48 to 3.52; 1.94 to
+1.96 RECKONED.
+(iii) One light at 0 each, MEASURED on B7355's kept stills
+(PATCH level; CHEEK clipped; A 0.1353; 466): lamp's bounce
+0.0322; 84. Room's fill 0.1166; 369. Donnie's top 0.1325; 0.
+His man-fill 0.1332; 466. No shipped light moves the patch
+without moving the cheek's count the same way. By file one
+term is gated against lit px: the head's felt light (lights.ts
+1504; Donnie's row 157 to 169, strength 0.14 at 160, gate 163
+and 164). Whether it reaches the patch: UNKNOWN.
+(iv) The CHEEK's level did not run under; its count did, at
+the clip's edge: 29 px drawn only (floor), median reckoned
+channel 253; one count moves the count by 78 to 102 px at 0.20
+and 93 to 132 at 0.15. Four carries for 0.15: 683, 695, 716,
+719: NOT CALLED. The PATCH fell low on px his top does not
+reach as shipped (drawn 0.71 to 0.74 of reckoned).
+Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
