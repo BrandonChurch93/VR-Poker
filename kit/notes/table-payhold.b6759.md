@@ -5876,3 +5876,69 @@ B7487 3 (b) (stack.Vince.20 from the table's point) matches my read. Nothing in 
 
 Mended in the commit after 9f7ae6ff: one line of (b) (the others LEAVE the point on 17 to 77; they land later).
 Mended in the commit after bd6212ea: one line number of (a) was of another function (cards.ts l.287 is `startHomeWay`); the lines of `startPath` are l.120, l.121, l.138 to l.140, read.
+
+## 45.91 B7500 (5), (6): the paper before the one granted start (the reads, the trial, the forecast)
+
+Written at 11:50:30 PM MT (clock read by the command that wrote this line). / free 1911 MB, memory available 7361 MB (MEASURED). Nothing is started yet.
+
+### Said first: the base, what is typed and what is not, and why
+
+- Base: 0743e0b4, not 796aa9b7. Reasons: (i) my kept print of this very night is of 0743e0b4, so each line of the new print has a
+  kept line to stand against; on 796aa9b7 no night was ever run. (ii) 796aa9b7 holds nothing without numbers for a seat, and no
+  file has numbers for Donnie (where his stacks are made, his let go counts). (iii) the nine table files of 0743e0b4 are the same
+  blobs as on the men's de06a74e.
+- Typed: (b) 1 alone, 10 lines in src/scenes/table/money.ts (`pushToPot`). Scratch c1b279eae9cf4f7304e009c31fada4b57b23ffa2 on
+  agent/blender-table-trial-payfrom0743, on 0743e0b4. NOT run. A stack of the payment that is not out yet (where "man", on a way,
+  its spot "pile": made at the point by the top up or by l.152) is laid on pile 0 by `layAt` before `toPot`, the first to go on
+  top, and `where` is set back to "man". `new WeakMap` in src/scenes/table 4; no import from src/shop (MEASURED by grep).
+- NOT typed: (b) 2. On 0743e0b4 the world holds nothing (no `heldSince`), so the reader's line would have nothing to read. No
+  line in onmove.ts. Fewer lines than granted, none more.
+- Without D1, D2 or D3: the others go on today's clock. Reason: a wait needs the hold of 796aa9b7 or a change of l.125, and this
+  start asks only where the payment leaves from.
+- **What this trial cannot answer, by my kept print, said before the start:** WHEN it leaves. On 0743e0b4 the four stacks
+  "stand", hidden, on tick 38868 alone; from 38869 they are drawn as the world has them, with no steps ("steps none" on every
+  tick), and the world sends them on counts 0, 3, 6 and 9. The trial changes the place alone. So I forecast: the payment leaves
+  FROM PILE 0, on counts 0 to 9, about 50 counts before his drawn hand is there (drawn touch 60), and stacks 21 to 23 are DRAWN
+  lying in pile 0 for 3, 6 and 9 counts. It answers where; it does not put the payment under his hand.
+  (Found on the way, by the kept print: today those stacks are drawn in the air at the point on counts 1 to 9, not hidden.)
+
+### The NOT READ lines of B7500 1 and 4, read by file on 0743e0b4
+
+- The order inside the tick: READ. src/game/game.ts l.1202 to l.1209, `pay`: "a man who cannot cover it tops up first"; the
+  top up's event is sent inside `pay` before the payment's. So he has FEWER loose stacks than the payment (here under 4) then.
+- Which helper gives a height: READ. `layAt` (things.ts l.1163): on the ground and on the flat things under its middle (l.1191).
+- Whether pile 0 is empty then: NOT READ by file. By the line above he has 0 to 3 stacks; c of them lie in pile 0. The print says c.
+- What the six test files read: NOT READ again. By grep: `pushToPot` is called in tests/table.answertaken, table.cards and
+  table.potfree; tests/table.twonights reads each move's line and counts `mvFromHand` (l.82).
+- Found by file: a stack that lies on the felt itself goes to the pot by a slide, not a flight (cards.ts l.130, `slideOnly`).
+
+### Tests of record I forecast red (NONE is run; by file)
+
+- None forecast red by a read. NOT READ, so UNKNOWN: tests/table.twonights.test.ts (the lines of a payment after a top up change
+  their place); the three files that call `pushToPot` if their payer is short; the six files that name a top up.
+
+### The start: ONE start of ONE process, by kit/notes/b7500/run.sh.txt (tools commit 725cc40c174a02d28881fce870f9290e50337a33)
+
+`ZZ_SEED=1987 ZZ_MAN=Donnie ZZ_FROM=38860 ZZ_TO=38980 NO_COLOR=1 timeout 82 npx vitest run tests/zz_holdread.test.ts` on c1b279ea
+with the one untracked probe (kit/notes/b6759/zz_holdread.test.ts.txt, sha256 7533fd784e90a05d…, unchanged; no pad line in it).
+Seconds: forecast 55; low 48; high 66; bound 82 (25 percent over the high is 82.5). From: 54.79 s (this probe, this night, on
+37c5b713) and 56.5 s (the probe with pads on 0743e0b4), MEASURED. Alone, no retry.
+
+What each printed line will read (against the kept print j.0743e0b4.s1987.Donnie.txt):
+1. Head: commit c1b279ea…, changes 1, the one probe. End: exit 0, 1 passed, "ZZW END tick 38980".
+2. Counts of lines: ZZW 818, ZZD 694, ZZH 694 (the kept print's), no ZZP.
+3. ZZW 38868, stack.Donnie.20 to 23: "call nth n of 4 first 38868"; from x 343.0 and z 7.0, each within 4.0 mm; from y
+   743.0 + 6.0 (c + 3 - n) with c 0, 1 or 2; no "from 497.0 940.0 0.0". Top is stack 20's from.
+4. ZZD 38868: "stands hidden true", dp its from. ZZD 38869 to 38980: "as-the-world hidden false"; stack n lies at its from until
+   38868 + 3n, then goes; on 38980 the four lie flat where the kept print has them (86.2 36.3; 0.5 -93.5; -92.2 -15.6;
+   89.3 -27.7, within 0.1 mm); their heights there (791, 803, 797, 809) the same if the order of landing is the same: least sure.
+5. ZZH: "steps none" on every tick of the four, as kept.
+6. If c is 0, stack 23 lies on the felt itself and slides: its height stays 743.0 on its whole way and it lands on another count
+   than kept. If c is 1 or 2 none slides.
+7. Donnie's own lines (action, since, clip, step, hand_R) the same as kept on every tick: the game is not changed. Least sure of
+   hand_R: whether his reach reads the stack's place is the men's file, NOT READ.
+8. stack.Donnie.18 and stack.Sal.14: as kept.
+
+What makes it fall: exit not 0; not 1 passed; any of the four with a from higher than 800 mm; a from farther than 4.0 mm from
+the spot across the felt; c over 2; any "steps" other than none; any tick hidden other than 38868; a count of lines other than
+in 2; seconds under 48 or over 66; ended by the bound (then I stop and mail at once, no second try).
