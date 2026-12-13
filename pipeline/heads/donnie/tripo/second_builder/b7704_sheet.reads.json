@@ -1,0 +1,61 @@
+{
+ "what": "B7704 5: the sheet for Brandon; the copy's cell cut from my KEPT sheet /home/user/workspace/VR-Poker/deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg; the copy NOT opened",
+ "cells": {
+  "0,0": {
+   "name": "FILM  AS IT STANDS, at rest (tick 190)",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png"
+  },
+  "0,1": {
+   "name": "FILM  X1, at rest (tick 190)",
+   "still": "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png"
+  },
+  "0,2": {
+   "name": "FILM  AS IT STANDS, at the laugh",
+   "still": null
+  },
+  "0,3": {
+   "name": "FILM  X1, at the laugh (tick 3671, line F1.34)",
+   "still": "/dev/shm/s1/b7704/XL.XL.film.night.later.s3.t3671.png"
+  },
+  "1,0": {
+   "name": "ROUGH  AS IT STANDS, at rest",
+   "still": null
+  },
+  "1,1": {
+   "name": "ROUGH  X1, at rest (tick 190)",
+   "still": "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png"
+  },
+  "1,2": {
+   "name": "ROUGH  AS IT STANDS, at the laugh",
+   "still": null
+  },
+  "1,3": {
+   "name": "ROUGH  X1, at the laugh (tick 3671, line F1.34)",
+   "still": "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png"
+  }
+ },
+ "whole sheet, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7704/b7704_sheet.rest_laugh.film_rough.X1_P3.jpg",
+  "bytes": 685850,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "d6f3fa224d4a36beb77a156c114dd0c4774a1f84ddaa3d2e2d841def8862c61a",
+  "size": [
+   3112,
+   1738
+  ],
+  "holds px of P3": true
+ },
+ "sheet to push": {
+  "path": "b7704_sheet.rest_laugh.film_rough.X1.jpg",
+  "bytes": 654201,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "4c86684f9e051f0f27e17dbed9b50f49e35aa3604a42a9def1b248e6190b9e29",
+  "size": [
+   3112,
+   1738
+  ],
+  "holds px of P3": false
+ }
+}
