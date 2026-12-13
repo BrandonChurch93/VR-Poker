@@ -162,3 +162,66 @@ Reads now named, all in /home/user/prints, none made yet:
      FETCH_HEAD (names and counts alone; no line of it read).
 A count by script over the cross rows is named in round 8 with its
 rule, after 7c shows the parting. T1-T8 are the forecasts (ba67429d).
+
+ROUND 7 as read, written at 10:04:36 AM MT (commands as named in round 7)
+ Start A: EXIT 0, 206 s by the wall of 590; vitest 204.66 s; available
+ column at the least 6,608 MB (7,175 before, 7,156 after); / at the
+ least 7,772 MB (7,800 before, 7,798 after). MEASURED by
+ bash /tmp/b7715.sh. Headset: UNKNOWN. NOT CAST by the first table.
+ T1 STOOD (206 s in 190-260). T2 STOOD: land d32e8931..., rise
+ 69b7098d..., ticks 465f9ca5... each the ninth's sha256 whole.
+ T3 STOOD: BOTH 2, ONE 37, NEITHER 121, distinct pairs 160.
+ T4 STOOD: ONE 37 with a lander 0 without; NEITHER 119 with, 2
+ without; BOTH 0 with, 2 without.
+ T5 STOOD: all kinds 27 at 14,316; NEITHER 23 at 14,316; ONE 4 at
+ 14,307; BOTH 1 at 3,807.
+ T6 STOOD: a middle held but not crossing 0; yes no yes no yes no;
+ landing rows 200; not to the bit 0 in each kind.
+ T7 NOT YET READ whole (round 8 below). T8 STOOD (6,608 >= 5,000).
+ The row of tick 14,316: heights 743x1 749x1 755x1 761x1 767x2 773x3
+ 779x4 785x5 791x5 797x7 803x2 809x2; lander stack.Vince.4 at 797.00,
+ carrier stack.You.7 way=7.23.
+ sha256 of the new prints: cross a4dd31006480149162be344c5dedf6b1
+ c59218d3aa138312a5ed6b6d1800dbc3; crossland 33790179fb774c33ad818d37
+ 8cbd8a874c90c19f7d397dd52d88d450254b7833.
+ 7e: FETCH_HEAD 135994577fd929f61d2dcb374ff86ceed16774d0; its parent
+ 07307998cb2eca1b0b812caa47e09c7a6c1c002a; 1 commit on 07307998;
+ numstat 28 3 src/scenes/table/things.ts and no other file. As the
+ lead's B7720 1 has it. No line of that change is read by me.
+
+ROUND 8, named at 10:04:36 AM MT before it is made
+ 8a. python3 /tmp/b7715t.py b7715.potcast.07307998.s2 in
+     /home/user/prints (the script goes up with this line as
+     b7715t.py.txt; parsed by py_compile; not yet run). RULE: over the
+     landing rows of the .crossland.txt alone: landers at 743.00 and
+     the carrier word there; landers above 743.00 by count of
+     carriers; the way (lander's middle from its carrier's) least,
+     middle, most; the tallest height of the night and its first
+     tick; the most stacks in the pot at a landing; the most at one
+     level; new pairs by kind summed.
+     FORECAST for 07307998 (T7 again, and more): rows 200; every
+     lander at 743.00 says felt; no lander above 743.00 without a
+     carrier; new with the lander ONE 37 NEITHER 119 BOTH 0; new with
+     no lander BOTH 2 NEITHER 2 ONE 0; the tallest height of the
+     night 809.00 or more; the way never over 31.5 mm (half of 63).
+ 8b. the same script on b7715.potcast.13599457.s2 after start B.
+
+FORECAST FOR H (13599457, seed 2), written before its start. From the
+lead's carried words alone ("a pot stack laid ON every lying pot
+stack its outline crosses"); the change itself is not read.
+ H1 EXIT 0 in 190-260 s; available never under 5,000 MB.
+ H2 landing rows 200; ticks 71,492; first lander stack.Donnie.14 at
+    tick 3,540 at 743.00 on the felt.
+ H3 pairs by kind: BOTH 0, ONE 0, NEITHER 0; with a lander 0 in each
+    kind; with no lander 0 in each kind (no rise is set off).
+    The night's distinct pairs 0. The most at one tick 0.
+    A middle held but not crossing 0; not to the bit 0.
+ H4 the pot's heights: the tallest of the night at least 24 mm over
+    the tallest of 07307998's night, and at or under 743 + 6 x (the
+    most stacks at a landing less one); no level above 743.00 holds
+    more than 4 stacks.
+ H5 the lander's middle from its holder's: at least 20 landers above
+    743.00 name no carrier 6 mm under that holds their middle; where
+    one is named the way goes over 31.5 mm at least once.
+ H6 land, rise and ticks prints do NOT match 07307998's byte for
+    byte (the land print); the x and z of each lander: NOT FORECAST.

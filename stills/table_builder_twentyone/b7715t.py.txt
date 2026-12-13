@@ -1,0 +1,52 @@
+# b7715t.py <prefix>: reads <prefix>.crossland.txt (tab-parted rows of
+# the tenth print) and prints counts alone. No draw, no start.
+import sys, re, statistics
+p = sys.argv[1]
+rows = [l.rstrip('\n').split('\t') for l in open(p + '.crossland.txt')][1:]
+print('rows', len(rows), 'first', rows[0][0], rows[0][1], rows[0][2],
+      'last', rows[-1][0])
+felt = [r for r in rows if abs(float(r[2].split(',')[1]) - 743.0) < 1e-6]
+up = [r for r in rows if float(r[2].split(',')[1]) > 743.0 + 1e-6]
+print('landers at 743.00:', len(felt), 'carrier words there:',
+      sorted(set(r[7] for r in felt)))
+ways = []
+none = []
+ncar = {}
+for r in up:
+    w = [float(x) for x in re.findall(r'way=([0-9.]+)', r[7])]
+    ncar[len(w)] = ncar.get(len(w), 0) + 1
+    if not w:
+        none.append(r)
+    ways += w
+print('landers above 743.00:', len(up), 'by count of carriers:',
+      sorted(ncar.items()))
+print('with no carrier:', len(none), 'words there:',
+      sorted(set(r[7] for r in none))[:6],
+      'first ticks:', [r[0] for r in none[:8]])
+if ways:
+    print('way mm: least %.2f, middle %.2f, most %.2f, count %d'
+          % (min(ways), statistics.median(ways), max(ways), len(ways)))
+def hs(r):
+    return [(float(a), int(b)) for a, b in
+            (t.split('x') for t in r[6].split())]
+top = max(max(h for h, n in hs(r)) for r in rows)
+tr = [r for r in rows if max(h for h, n in hs(r)) == top]
+print('tallest height of the night %.2f mm, at %d landing rows, first'
+      ' tick %s, last tick %s' % (top, len(tr), tr[0][0], tr[-1][0]))
+print('first row with it:', ' | '.join(tr[0]))
+ms = max(sum(n for h, n in hs(r)) for r in rows)
+mr = [r for r in rows if sum(n for h, n in hs(r)) == ms]
+print('most stacks in the pot at a landing %d, first tick %s, levels'
+      ' %d, tallest then %.2f' % (ms, mr[0][0], len(hs(mr[0])),
+      max(h for h, n in hs(mr[0]))))
+print('most at one level over the night',
+      max(max(n for h, n in hs(r)) for r in rows))
+ly = max(float(r[2].split(',')[1]) for r in rows)
+print('tallest lander %.2f, first tick %s' % (ly,
+      [r[0] for r in rows if float(r[2].split(',')[1]) == ly][0]))
+for c, name in ((3, 'new with the lander'), (4, 'new with no lander')):
+    t = {}
+    for r in rows:
+        for k, v in re.findall(r'(\w+)=(\d+)', r[c]):
+            t[k] = t.get(k, 0) + int(v)
+    print(name, sorted(t.items()))
