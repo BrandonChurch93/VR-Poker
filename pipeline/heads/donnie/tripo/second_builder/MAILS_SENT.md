@@ -2503,3 +2503,6 @@ Meeting the laugh wants 0.90 K: 6 steps more, a pale patch, away from the
 copy's redder cheek.
 Guard: "F3" taken as my P3 copy.
 Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
+
+SENT by 12:23 PM MT Dec 13, high priority, delivered; the words above,
+146 by wc -w; no attachment.

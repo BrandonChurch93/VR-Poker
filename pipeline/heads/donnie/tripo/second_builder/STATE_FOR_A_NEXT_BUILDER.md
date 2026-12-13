@@ -8458,3 +8458,53 @@ Guard: where a hash, count or name in a ruling of the lead's differs from your o
 ## Item 346 (B7772): his measure, why the forecast fell, a second repaint on paper, 12:22 PM MT Dec 13 (B7772; item 346)
 
 See B6356_4's item 346 and B7772_1. No start; the copy not opened; the scratch heads stay in /dev/shm/s1/b7764, NOT placed.
+
+## End of turn, 12:23 PM MT Dec 13 (B7772 answered; I stop until ruled)
+
+By pgrep 0 run. Root free 2024 MB; memory available 4913 MB; /dev/shm
+used 2261 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines,
+diff 0 bytes.
+B7772's papers: ruling verbatim bbd6106bd; rules 1c5538028 (before
+the sum); tool b7772.sum.py 1c5538028, mended once at 5069c7d84
+before its second run (output b7772_sum.reads.json); B7772_1 at
+239011fa2, one wide line mended in ecdfa0399 with item 346; mail's
+words 252336c33 (146 by wc -w), sent high priority, delivered, no
+attachment. B7764's hashes stand in the note above this one.
+NO start stands granted. No test was run. The copy was NOT opened.
+Nothing typed; no file changed under src, config, tests or the
+heads of record; no head file placed; the scratch heads stay in
+/dev/shm/s1/b7764, NOT placed. Nothing chosen or named.
+THE FINDINGS TO CARRY: (a) rough at rest fell short because the
+forecast laid film's paint on rough's still: with rough's own paint
+the sum gives 1.565 against 1.562 measured. (b) At the laugh only
+0.576 (film) and 0.419 (rough) of the ridden box's px are repainted
+skin; the rest read q = 1.000 and are less red than the repainted
+px: the box rides the head, the cheek slides under it. Any test
+with a fixed box at the laugh will read the same mix. (c) No second
+repaint brings all four cells to my forecast; under K it leaves a
+pale patch. (d) His measure depends on the clean box's own paint:
+mine sits at the jaw at 0.83 K.
+OWED, by no grant: the line at which rough's repaint would reach as
+film's does, NOT RECKONED; his measure on the copy with my boxes,
+NOT HELD; a fit at the laugh, NOT HELD; F55, F56, F46, F35, F36 NOT
+JUDGED; the forehead test UNKNOWN.
+Misses in the papers and not in the mail: the tool's first run
+stopped (import math), one line mended; box C's rule was not met
+(31 px of 1,150 left out); rough laugh rides 12 marks; his measure
+on linear values reads higher than on drawn (rest 1.2547, 1.3016;
+laugh 1.1617, 1.2001 with the repaint): which he means I do not
+know; the forecasts of his measure in B7772_1 are linear only.
+Misses in no paper until this line: (1) the mail's "6 steps more"
+is film's 5.8 and rough's 6.2 at 0.90 K, and 0.90 is by hand from
+film laugh alone (rough laugh by the same hand sum wants about
+0.81). (2) "At 0.90 K film rest would fall to about 1.36" takes the
+box's red to move as the texels' own factor: by hand, not summed.
+(3) "The cheek slides under the box" is my reading of the px
+reached; the hop's own error (0.92 px on 49 marks; 0.95 on 12) can
+also carry the box off the blotch, and I did not part the two.
+(4) B7772_0 names B's cols as 960 to 1005 for the skin by the
+grade's mask on FILM's texel; on rough the same px are used, not
+rough's mask. (5) The "wider" table counts texels at the line or
+over AFTER the first repaint and beyond its moved texels, with no
+soft edge and no part left out: not the first repaint's own rule.
+(6) The mail gives 12:23 PM, the minute its words were made.
