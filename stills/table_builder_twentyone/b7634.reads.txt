@@ -13,3 +13,8 @@ ROUND 1, written 4:47:47 AM MT: on cea4e0a2 (the tree of the print)
  b7494.p4.potcast.1679c4e3.s2.ticks.txt; in the probe
  /home/user/probes/zz_potcast.print2.test.ts the lines that
  hold stamp, alone or mvCut.
+
+ROUND 1 MADE in part (the source lines); my own files next.
+ROUND 2, written 4:48:10 AM MT: on cea4e0a2
+ src/scenes/table/cards.ts l.92 to 100 and l.176 to 215;
+ src/scenes/table/things.ts l.566 to 632.
