@@ -1,0 +1,345 @@
+==== (A) THE HEAD'S PROGRAM, ROUGH BESIDE FILM (my two pushed prints)
+cells read: rough '1 the multiply as it stands' (still 9da0ca59754e210a), film '1 the control' (still cf80c7d9a17622e5)
+  headFeltTagMs: rough 0.4 | film 0.4
+  rendererHanded: rough 2 | film 32
+  materialsOfTheHead: rough 1 | film 1
+  material.name: rough clay_head | film clay_head
+  material.type: rough MeshStandardMaterial | film MeshStandardMaterial
+  material.version: rough 1 | film 1
+  material.ownKey: rough True | film True
+  material.keyLetters: rough 13101 | film 13050
+  material.keyNamesHeadSkinV3Vince: rough True | film True
+  material.ownCompile: rough True | film True
+  program.cacheKeyHoldsB7493one: rough True | film None   <- differs
+  program.cacheKeyLetters: rough 13343 | film 13290   <- differs
+  program.cacheKeyNamesHeadSkinV3Vince: rough True | film True
+  program.fragmentLetters: rough 85820 | film 85159   <- differs
+  program.holdsLightsFragmentEndsOwnWords: rough True | film True
+  program.holdsTheBlocksMark: rough True | film True
+  program.holdsVmScale: rough True | film True
+  program.id: rough 10 | film 23   <- differs
+  program.numberInTheMix: rough 0.11 | film 0.11
+  program.programsHeldByTheMaterial: rough 1 | film 1
+  program.programsOfTheRenderer: rough 60 | film 100   <- differs
+  program.timesVmScaleMultiplies: rough 4 | film 4
+  program.usedTimes: rough 1 | film 1
+  program.vertexHoldsThePartsTest: rough True | film True
+  program.vertexLetters: rough 20788 | film 21509   <- differs
+  head.mesh: rough head | film head
+  head.headMeshesUnderTheMount: rough 1 | film 1
+  head.skinned: rough False | film False
+  head.shapes: rough 68 | film 68
+  head.points: rough 7439 | film 28273
+  head.material: rough MeshStandardMaterial | film MeshStandardMaterial
+  rows a part: rough {'0': 4203, '1': 441, '2': 441, '3': 57, '4': 322, '5': 419, '6': 1496, '7': 60} | film {'0': 16050, '1': 1263, '2': 1263, '3': 230, '4': 1117, '5': 2105, '6': 6039, '7': 206}
+  triangles of the head: rough 12646 | film 50600; aim: rough [-0.7625, 1.225, 0.072] | film [-0.7616, 1.225, 0.0725]
+  at the frame: rough tier rough, sceneTier rough, assets rough | film tier film, sceneTier film, assets film
+  weights that differ: [] (of 22 rough, 22 film)
+  seconds of the page: rough 37 | film 154
+==== (B) THE PAIR'S FILES UNDER src (git grep on the pair in the scratch clone)
+the clone's work tree: HEAD d3a519d4 (not the pair; the pair is read by number 0743e0b4)
+-- a test of equal or not equal to film or rough: 112 lines under src; files 30: src/capture/api.ts, src/capture/meninfo.ts, src/capture/testing/draws.mjs, src/core/prefetch.ts, src/faces/head.ts, src/faces/headcast.ts, src/faces/viewer.page.ts, src/hands/built.ts, src/scenes/donnie/built/bench.page.ts, src/scenes/donnie/built/bench.shots.mjs, src/scenes/donnie/built/load.ts, src/scenes/men/cigarnight.tool.ts, src/scenes/men/glassnight.tool.ts, src/scenes/phase0/scene.ts ...
+     src/capture/api.ts:283:  const setOf = (t: Tier): AssetSet => (t === "rough" ? "rough" : "film");
+     src/capture/api.ts:332:        await sampler.compileAsync(g.scene, g.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+     src/capture/api.ts:366:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+     src/capture/api.ts:367:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     src/capture/api.ts:452:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+     src/capture/api.ts:453:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     src/capture/api.ts:579:                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+     src/capture/meninfo.ts:32:  return { drawn: "built", why: scene.why, set: set === "rough" || set === "film" ? set : null };
+     src/capture/testing/draws.mjs:150:      if (tier === "rough") {
+     src/capture/testing/draws.mjs:175:        if (moment === "turn" && tier === "rough") {
+     src/core/prefetch.ts:28:  const set = tier === "film" ? "film" : "rough";
+     src/faces/head.ts:64:export const headSetOf = (tier: Tier): "film" | "rough" => (tier === "rough" ? "rough" : "film");
+     src/faces/headcast.ts:67:  if (tier !== "rough" || cast) return marked;
+     src/faces/viewer.page.ts:33:  tier: ask.get("tier") === "rough" ? "rough" : "film",
+     src/hands/built.ts:22:export const builtHandFile = (base: string, side: HandSide, tier: Stage["tier"]): string => `${base}models/hands/${side}-hand.${tier === "film" ? "film" : "rough"}.glb`;
+     src/hands/built.ts:114:  if (stage.tier !== "film") shareHandSheets(scenes[HAND_SIDES.indexOf("left")]!, scenes[HAND_SIDES.indexOf("right")]!);
+     src/scenes/donnie/built/bench.page.ts:15:const tier = (params.get("tier") === "rough" ? "rough" : "film") as Tier;
+     src/scenes/donnie/built/bench.shots.mjs:22:const tier = args.tier === "rough" ? "rough" : "film";
+     src/scenes/donnie/built/load.ts:56:  if (o.tier === "rough" && man.props.glass) packRoughGlass(man.props.glass);
+     src/scenes/men/cigarnight.tool.ts:51:if (tier !== "rough" && tier !== "film") throw new Error(`--tier is rough or film, not ${tier}`);
+     src/scenes/men/glassnight.tool.ts:173:if (tier !== "rough" && tier !== "film") throw new Error(`--tier is rough or film, not ${tier}`);
+     src/scenes/phase0/scene.ts:147:  const film = set === "film";
+     src/scenes/room/dartboard.ts:161:  const size = tier === "rough" ? 256 : 512;
+     src/scenes/room/fan.ts:49:  const segs = tier === "rough" ? 14 : 28;
+     src/scenes/room/fan.ts:93:  if (tier === "rough") {
+     src/scenes/room/fan.ts:124:  const steps = tier === "rough" ? 12 : 20;
+     src/scenes/room/fan.ts:162:  const ringN = tier === "rough" ? 8 : 12;
+     src/scenes/room/fan.ts:261:  const sideSegs = tier === "rough" ? 5 : 9;
+     src/scenes/room/fan.ts:262:  const arcSegs = tier === "rough" ? 8 : 14;
+     src/scenes/room/fan.ts:410:  const segs = tier === "rough" ? 24 : 44;
+     src/scenes/room/fan.ts:452:  const domeSteps = tier === "rough" ? 5 : 9;
+     src/scenes/room/fan.ts:503:  const segs = tier === "rough" ? 8 : 16;
+     src/scenes/room/fan.ts:596:    if (tier === "rough") {
+     src/scenes/room/fan.ts:684:  material.customProgramCacheKey = () => (tier === "rough" ? "world.room.fan.rod.rough.v6" : "world.room.fan.rod.v5");
+     src/scenes/room/fan.ts:702:  if (tier === "film") {
+     src/scenes/room/fan.ts:882:  material.customProgramCacheKey = () => (tier === "film" ? "world.room.fan.rotor.v5.film" : "world.room.fan.rotor.v5.rough");
+     src/scenes/room/lamp.ts:91:  const segs = tier === "rough" ? 40 : 72;
+     src/scenes/room/lamp.ts:92:  const insideSegs = tier === "rough" ? 32 : 72;
+     src/scenes/room/lamp.ts:100:  const domeSteps = tier === "rough" ? 14 : 22;
+     src/scenes/room/lamp.ts:101:  const insideSteps = tier === "rough" ? 10 : 22;
+     src/scenes/room/lamp.ts:163:  const globeSteps = tier === "rough" ? 12 : 32;
+     src/scenes/room/lamp.ts:179:  const bulbSegs = tier === "rough" ? 28 : 80;
+     src/scenes/room/shapes.ts:64:export const shapeSetOf = (tier: Stage["tier"]): ShapeSet => (tier === "rough" ? "rough" : "film");
+     src/scenes/room/shapes.ts:478:  const fanTasselMat = stage.tier === "rough" ? null : fanTasselMaterial(stage.tier);
+     src/scenes/room/shapes.ts:535:  const phoneCradleMat = stage.tier === "rough" ? null : phoneCradleMaterial(stage.tier, bakedUniforms);
+     src/scenes/room/shapes.ts:640:      stage.tier === "film" && next !== null && room.fan.on && fanSpeed > 0 && !Number.isFinite(fanAngleBenchDeg)
+     src/scenes/room/surfaces.ts:1906:  const radSegs = tier === "rough" ? 8 : 14;
+     src/scenes/room/surfaces.ts:1907:  const cupSegs = tier === "rough" ? 10 : 18;
+     src/scenes/room/surfaces.ts:1915:  const handleRaw = new THREE.TubeGeometry(handleCurve, tier === "rough" ? 12 : 20, 0.035, radSegs, false);
+     src/scenes/room/surfaces.ts:1947:  const btnSegs = tier === "rough" ? 8 : 14;
+     src/scenes/room/surfaces.ts:1998:  const turns = tier === "rough" ? 18 : 37;
+     src/scenes/room/surfaces.ts:1999:  const per = tier === "rough" ? 5 : 7;
+     src/scenes/room/surfaces.ts:2043:  const cordGeo = new THREE.TubeGeometry(cordCurve, totalSteps, wireR, tier === "rough" ? 4 : 6, false);
+     src/scenes/room/surfaces.ts:2047:  if (tier === "rough") {
+     src/scenes/room/surfaces.ts:2111:    if (tier === "rough") {
+     src/scenes/room/surfaces.ts:2121:uniform vec3 uPhoneSize;${tier === "rough" ? "\nvarying float vPhoneCradle;" : ""}`,
+     src/scenes/room/surfaces.ts:2128:  float phoneCradleMask = ${tier === "rough" ? "step(0.5, vPhoneCradle)" : "0.0"};
+     src/scenes/room/surfaces.ts:2253:  material.customProgramCacheKey = () => (tier === "rough" ? "world.room.phone.baked.rough.v4" : "world.room.phone.baked.v3");
+     src/scenes/room/surfaces.ts:2269:  const segs = tier === "rough" ? 6 : 10;
+     src/scenes/room/surfaces.ts:2362:  const segs = tier === "rough" ? 5 : 8;
+     src/scenes/room/surfaces.ts:2447:  const segs = tier === "rough" ? 5 : 8;
+     src/scenes/room/surfaces.ts:2457:  const count = tier === "rough" ? 24 : 42;
+     src/scenes/room/surfaces.ts:2461:  const openBead = tier === "rough";
+     src/scenes/room/surfaces.ts:2491:  const count = tier === "rough" ? 24 : 42;
+     src/scenes/room/surfaces.ts:2557:  const perCorner = tier === "rough" ? 4 : 8;
+     src/scenes/room/surfaces.ts:2558:  const radialSegs = tier === "rough" ? 8 : 14;
+     src/scenes/room/surfaces.ts:2574:  const tubularSegs = tier === "rough" ? 44 : 88;
+     src/scenes/room/surfaces.ts:2685:  const segs = tier === "rough" ? 10 : 18;
+     src/scenes/room/surfaces.ts:2717:  const cordSegsY = tier === "rough" ? 20 : 48;
+     src/scenes/room/surfaces.ts:3041:  const cellW = tier === "rough" ? 64 : 128;
+     ... 42 more, not printed
+-- toneMapping: 24 lines under src; files 5: src/capture/api.ts, src/core/headsetgrade.ts, src/core/sampler.ts, src/scenes/donnie/built/bench.page.ts, src/scenes/sal/built/bench.page.ts
+     src/capture/api.ts:882:        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+     src/capture/api.ts:890:            renderer.toneMapping = tone.mapping;
+     src/capture/api.ts:891:            renderer.toneMappingExposure = tone.exposure;
+     src/core/headsetgrade.ts:39:/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+     src/core/headsetgrade.ts:43:    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+     src/core/headsetgrade.ts:65:export const useHeadsetGrade = (renderer: { toneMapping: THREE.ToneMapping; toneMappingExposure: number }, g: HeadsetGrade, chunks: Record<string, string> = THREE.ShaderChunk as unknown as Record<string
+     src/core/headsetgrade.ts:66:  renderer.toneMappingExposure = g.exposure;
+     src/core/headsetgrade.ts:68:    if (g.toneCurve === "aces") renderer.toneMapping = THREE.ACESFilmicToneMapping;
+     src/core/headsetgrade.ts:69:    return renderer.toneMapping;
+     src/core/headsetgrade.ts:79:  renderer.toneMapping = THREE.CustomToneMapping;
+     src/core/headsetgrade.ts:80:  return renderer.toneMapping;
+     src/core/sampler.ts:251:    const keepTone = renderer.toneMapping;
+     src/core/sampler.ts:252:    renderer.toneMapping = THREE.NoToneMapping;
+     src/core/sampler.ts:264:      renderer.toneMapping = keepTone;
+     src/core/sampler.ts:279:    const keepTone = renderer.toneMapping;
+     src/core/sampler.ts:280:    renderer.toneMapping = THREE.NoToneMapping;
+     src/core/sampler.ts:286:      renderer.toneMapping = keepTone;
+     src/core/sampler.ts:299:    const keepTone = renderer.toneMapping;
+     src/core/sampler.ts:300:    renderer.toneMapping = THREE.NoToneMapping;
+     src/core/sampler.ts:387:    renderer.toneMapping = keepTone;
+     src/scenes/donnie/built/bench.page.ts:22:renderer.toneMapping = THREE.ACESFilmicToneMapping;
+     src/scenes/donnie/built/bench.page.ts:23:renderer.toneMappingExposure = gradeNumbers().exposure;
+     src/scenes/sal/built/bench.page.ts:34:  renderer.toneMapping = THREE.ACESFilmicToneMapping;
+     src/scenes/sal/built/bench.page.ts:35:  renderer.toneMappingExposure = gradeNumbers().exposure;
+-- exposure, colour space: 31 lines under src; files 9: src/capture/api.ts, src/core/HANDOVER.md, src/core/headsetgrade.ts, src/core/sampler.ts, src/scenes/donnie/built/bench.page.ts, src/scenes/sal/built/bench.page.ts, src/world/README.md, src/world/index.ts, src/world/look.ts
+     src/capture/api.ts:178:  renderer.outputColorSpace = THREE.SRGBColorSpace;
+     src/capture/api.ts:343:    return { exposure: g.exposure, gain: g.gain, lift: g.lift, saturation: g.saturation, toneCurve: diagnostic === "linear" ? "none" : g.toneCurve };
+     src/capture/api.ts:404:   * shutter: the tone curve, the exposure and the grade's gain, lift and saturation run at the end of every
+     src/capture/api.ts:882:        const tone = { mapping: renderer.toneMapping, exposure: renderer.toneMappingExposure };
+     src/capture/api.ts:891:            renderer.toneMappingExposure = tone.exposure;
+     src/capture/api.ts:901:        // (src/core/headsetgrade.ts): the tone curve at the exposure, then gain, lift and saturation, as the
+     src/capture/api.ts:907:        useHeadsetGrade(renderer, { exposure: g.exposure, toneCurve: g.toneCurve, gain: [g.gain[0], g.gain[1], g.gain[2]], lift: [g.lift[0], g.lift[1], g.lift[2]], saturation: g.saturation });
+     src/core/HANDOVER.md:2882:  every material through three.js's CustomToneMapping: the tone curve at the exposure, then gain, lift,
+     src/core/headsetgrade.ts:8:// numbers are the Sampler's: the curve at the exposure, times gain, plus lift, then saturation about the
+     src/core/headsetgrade.ts:19:  exposure: number;
+     src/core/headsetgrade.ts:39:/** The grade as the body of three.js's CustomToneMapping, in the Sampler's order. The exposure is the renderer's toneMappingExposure. */
+     src/core/headsetgrade.ts:43:    g.toneCurve === "none" ? "\tcolor = saturate( toneMappingExposure * color );" : "\tcolor = ACESFilmicToneMapping( color );",
+     src/core/headsetgrade.ts:61: * Sets the renderer up for a session's frames and says which tone mapping it now has. Sets the exposure too.
+     src/core/headsetgrade.ts:65:export const useHeadsetGrade = (renderer: { toneMapping: THREE.ToneMapping; toneMappingExposure: number }, g: HeadsetGrade, chunks: Record<string, string> = THREE.ShaderChunk as unknown as Record<string
+     src/core/headsetgrade.ts:66:  renderer.toneMappingExposure = g.exposure;
+     src/core/sampler.ts:14:  exposure: number;
+     src/core/sampler.ts:77:uniform float exposure;
+     src/core/sampler.ts:91:  color *= exposure / 0.6;
+     src/core/sampler.ts:102:  c = curve == 1 ? aces(c) : clamp(c * exposure, 0.0, 1.0);
+     src/core/sampler.ts:142:        exposure: { value: 1 },
+     src/core/sampler.ts:377:    u.exposure.value = o.grade.exposure;
+     src/scenes/donnie/built/bench.page.ts:21:renderer.outputColorSpace = THREE.SRGBColorSpace;
+     src/scenes/donnie/built/bench.page.ts:23:renderer.toneMappingExposure = gradeNumbers().exposure;
+     src/scenes/sal/built/bench.page.ts:28:renderer.outputColorSpace = THREE.SRGBColorSpace;
+     src/scenes/sal/built/bench.page.ts:31:// Address word `grade=aces`, for a reading: three.js's own ACES curve at the look's exposure. It is NOT the
+     ... 6 more, not printed
+-- shadow words that also hold a tier word: 204 lines under src; 34 of them also hold /(?i)film|rough|tier/; files 9: src/scenes/sal/built/load.ts, src/scenes/table/draw.ts, src/shop/AGAINST-KIT13.md, src/shop/ROUGH-THINGS.md, src/shop/draw3d.ts, src/shop/roughthing.ts, src/ui/roughbatch.ts, src/world/HANDOVER.md, src/world/lights.ts
+     src/scenes/sal/built/load.ts:41:  // on Sal's rough body `sal_body` stays off the shadow pass until the file itself carries `extras.castShadow: false` (B373 / B453).
+     src/scenes/sal/built/load.ts:49:    mesh.castShadow = o.tier === "rough" && (mesh as THREE.SkinnedMesh).isSkinnedMesh ? fileCasts && mesh.name !== "sal_body" : fileCasts;
+     src/scenes/table/draw.ts:535:export const tableShapeCasts = (shape: string, userData: { castShadow?: unknown } | undefined, tier: Stage["tier"]): boolean => {
+     src/scenes/table/draw.ts:1026:        obj.castShadow = tableShapeCasts(obj.name, obj.userData, tier);
+     src/scenes/table/draw.ts:1420:          m.mesh.castShadow = castsOnTier(name, stage.tier);
+     src/scenes/table/draw.ts:1455:          mesh.castShadow = castsOnTier(t.kind, stage.tier);
+     src/scenes/table/draw.ts:2128:        if (m && kind !== "liquid" && !CLEAR_GLASS_KINDS.has(kind) && castsOnTier(shape, stage.tier)) m.mesh.castShadow = shapesUp.has(shape);
+     src/shop/AGAINST-KIT13.md:34:- The lead's ruling B394, point 4 (B378's numbers, which this builder had not received): the shop's share of the rough tier stays 10 draws and 8,000 triangles, both passes counted, however many things 
+     src/shop/ROUGH-THINGS.md:59:4. No shadow pass: `castShadow` false on the rough tier.
+     src/shop/ROUGH-THINGS.md:105:The nine tests that held "the rough tier's shapes are the film tier's, and every shape casts" are restated by tier, none removed: `shop.disposal` (pictures by name per tier), `shop.pbr-and-budget` (two
+     src/shop/ROUGH-THINGS.md:189:`seat3x.mjs --see-through-no-shadow` at `0a525d891901848102d6b6a098a7e53aa69400a2` (same `src/` as `6b25ed20` but for this file), the take `shop.glass`, frame 560, against the pictures of `6b25ed20`. T
+     src/shop/draw3d.ts:2143:  cardMesh.castShadow = stage.tier !== "rough";
+     src/shop/roughthing.ts:21: * bought thing the shop draws on the rough tier takes its `castShadow` from this. The film tier does not read it.
+     src/shop/roughthing.ts:233:    for (const m of all) m.castShadow = cast && m.castShadow;
+     src/shop/roughthing.ts:335:  merged.receiveShadow = solid.every((m) => m.receiveShadow);
+     src/shop/roughthing.ts:336:  const castBefore = solid.some((m) => m.castShadow);
+     src/shop/roughthing.ts:350:  for (const m of kept) m.castShadow = cast && m.castShadow;
+     src/shop/roughthing.ts:351:  merged.castShadow = cast && castBefore;
+     src/shop/roughthing.ts:384:    if (!caster.castShadow) return;
+     src/shop/roughthing.ts:462:  mesh.castShadow = true;
+     src/shop/roughthing.ts:463:  mesh.receiveShadow = false;
+     src/shop/roughthing.ts:693: * corners, and it takes the lamp's shadow. With no sheet a thing with a picture is never held.
+     src/shop/roughthing.ts:704:  if (!mesh.receiveShadow) return null;
+     src/shop/roughthing.ts:744:  mesh.castShadow = cast;
+     src/shop/roughthing.ts:745:  mesh.receiveShadow = true;
+     src/ui/roughbatch.ts:4:// Both meshes have castShadow = false so the words contribute 0 draws to the lamp's shadow pass.
+     src/ui/roughbatch.ts:274:    mesh.castShadow = false;
+     src/ui/roughbatch.ts:275:    mesh.receiveShadow = false;
+     src/ui/roughbatch.ts:647:    mesh.castShadow = false;
+     src/ui/roughbatch.ts:650:    mesh.receiveShadow = false;
+     ... 4 more, not printed
+-- env, samples, passes that also hold a tier word: 280 lines under src; 28 of them also hold /(?i)film|rough|tier/; files 16: src/capture/api.ts, src/core/required-keys.json, src/core/sampler.ts, src/core/sendonce.ts, src/core/validate.ts, src/hands/built.ts, src/hands/sleeve.ts, src/scenes/room/fan.ts, src/shop/draw3d.ts, src/shop/roughthing.ts, src/sound/README.md, src/sound/audio-types.ts, src/sound/testing/offline.ts, src/world/HANDOVER.md ...
+     src/capture/api.ts:332:        await sampler.compileAsync(g.scene, g.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+     src/capture/api.ts:366:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+     src/capture/api.ts:367:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     src/capture/api.ts:452:    const samples = tier === "rough" ? 1 : config.tiers[tier].samples;
+     src/capture/api.ts:453:    const msaaSamples = tier === "rough" ? config.tiers.rough.samples : 0;
+     src/capture/api.ts:579:                sampler.compileRest(gameScene.scene, gameScene.camera, tier === "rough" ? config.tiers.rough.samples : 0);
+     src/capture/api.ts:666:      samples: config.tiers[tier].samples,
+     src/core/required-keys.json:302:  "tiers.rough.samples",
+     src/core/required-keys.json:304:  "tiers.preview.samples",
+     src/core/required-keys.json:306:  "tiers.film.samples",
+     src/core/sampler.ts:2:// of its tier, jittered across pixel, lens and shutter, accumulated in linear light; the tone curve and
+     src/core/sendonce.ts:3:// The film tier draws a frame in 16 samples and the scene is made ready before each. Where nothing moved
+     src/core/validate.ts:200:    const samples = num(cfg, `tiers.${tier}.samples`);
+     src/core/validate.ts:201:    if (!Number.isInteger(samples) || samples < 1) say(`config: tiers.${tier}.samples must be a whole number of 1 or more`);
+     src/hands/built.ts:122:      // the sleeve's end thins by the samples' coverage: each sample of the frame's tier moves the pattern on by its
+     src/hands/built.ts:124:      SLEEVE_SHUTTER.value = sleeveSampleShare(frame?.shutter ?? 0, (frame?.tier && config.tiers[frame.tier]?.samples) || 1);
+     src/hands/sleeve.ts:490: * The thinning by the samples' coverage (ruling B866, the dots). A drawn frame is the mean of its tier's samples
+     src/hands/sleeve.ts:501: * How far the pattern is moved on for the sample that sits at `shutter` of the open shutter, of a tier of `samples`:
+     src/scenes/room/fan.ts:746:  // Smooth film shutter feathering: slightly widen blade tangent edges so 16 samples overlap seamlessly.
+     src/shop/draw3d.ts:2055:    // of the room's picture in it, against roughness 0.72 and envMapIntensity not set (1) before.
+     src/shop/roughthing.ts:206:  if (s.flatShading || s.wireframe || !s.depthTest || !s.depthWrite || !s.visible || s.envMapIntensity !== 1) return false;
+     src/sound/README.md:312:The curve is `guardOut` and `guardCurve` of `player.ts`. It reads samples brought down by
+     src/sound/audio-types.ts:63:/** Reads the last `fftSize` samples that ran through it. It changes nothing. */
+     src/sound/testing/offline.ts:164:// own samples), and a placed sound leaves through the head's shape and its fall with distance.
+     src/world/HANDOVER.md:702:| film still, 16 samples | 4.12 s | 10.61 s | 10.62 s | none |
+     src/world/HANDOVER.md:706:The pass, one part off at a time (film, 16 samples; the pass adds 6.49 s): the four live lights 1.27 s; the smoke
+     src/world/README.md:71:The tiers name the samples (1, 4, 16) and the asset set (rough shapes and 512 px layers; 1024 px layers above). The lamp's
+     src/world/bench/still.mjs:85:  writeRecord(out, { what: "world bench still", view, frame, preset, seed, tier, samples: info.samples, format, query, place, aim, fov, tried, loadSeconds, firstSeconds, drawSeconds, stats, world, laye
+-- src/world/lights.ts on the pair: 1816 lines; lines that hold film, rough or tier: 94; of them in 1300 to 1510 (the head's block): 9
+     30: * Applied identically on both `rough` and `film` tiers so the two tiers match within a few counts;
+     36: readonly roughMin: number;
+     38: /** Optional film-tier feltStrength override (B2802: Vince film 0.205 clears +12 over-disc floor). */
+     39: readonly feltStrengthFilm?: number;
+     57: /** B1724 (1)-(2) / B2765 (2) / B2802: lamp-scaled indirect fill on Vince's brow-to-lid socket band (0.42x of 0.25 = 0.105, both tiers), cool-neutral tinted so socket G/R stays near V1/F2 rather than 
+     61: /** B2765 (2) / B2802 floors for Vince's upper-lid fold and brow band across rough and film tiers. */
+     85: /** B1761 (2): lamp-scaled shade-modulated indirect fill on Donnie's brow-to-lid socket band (both tiers), skin-matched tint so hue stays within 2 deg of cheek. */
+     121: /** B1570 (4) / B1615 (4): RGB direct+indirect multiplier on Donnie's hair (film donnie_clay_hair & rough hair mask). */
+     130: roughMin: 0.96,
+     142: // B4680 (m364 Lot B): drop Vince cheek redness and match copy hue/sat/R/G/R/B on both tiers.
+     144: roughMin: 0.95,
+     146: feltStrengthFilm: 0.533,
+     159: roughMin: 0.91,
+     175: /** Minimum surface roughness so rough & film specular stay matched. */
+     176: readonly roughMin: number;
+     184: /** Optional film-vs-rough albedo compensation on `rough` vertex-colored `*_painted` draws. */
+     185: readonly roughComp: readonly [number, number, number];
+     189: * B1332 (3): carries the men's skin grade to their hands and necks on both tiers
+     191: * On `*_painted` rough draws, a strict vertex-color skin mask isolates hands/neck from clothes.
+     196: roughMin: 0.94,
+     202: roughComp: [1.0, 0.96, 0.95],
+     206: roughMin: 0.94,
+     212: roughComp: [1.04, 0.96, 0.90],
+     216: roughMin: 0.94,
+     222: roughComp: [0.88, 0.86, 0.82],
+     258: * on both tiers while leaving every pixel outside the eyes unchanged.
+     268: /** B4915 (2) / B5135 (3): rough-only per-eyeball sclera fill on Vince's clay_eye keeping R/B within 0.03 of base at both eyes (eyeball_R = viewer L, eyeball_L = viewer R). */
+     269: export const VINCE_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.355, 0.305, 0.340];
+     270: export const VINCE_EYE_SCLERA_FILL_ROUGH_R: readonly [number, number, number] = [0.310, 0.295, 0.315];
+     279: /** B2846 (1): linear diffuse ceiling on Vince's sclera (`directDiffuse + indirectDiffuse`) so 0 px exceed R 235 on both tiers without touching `directSpecular`. */
+     281: /** B2765 (3) / B2808 / B2846 (1) floors for Vince's eye whites on both tiers (13.3 and 26.3 deg). */
+     311: * Lamp-scaled sclera fill on Sal's eye materials (`clay_eye_atlas` on rough, `clay_eye.001` on film; B1404 (3)).
+     315: export const SAL_EYE_SCLERA_FILL_ROUGH: readonly [number, number, number] = [0.54, 0.54, 0.48];
+     316: /** B3031 (1) / m98 (6/6 both readers): Sal film neutral-ivory sclera fill + upper-lid/side-ball shade + 0.70 diffuse cap. */
+     317: export const SAL_EYE_SCLERA_FILL_FILM: readonly [number, number, number] = [0.40, 0.68, 0.66];
+     318: export const SAL_EYE_LID_SHADE_FILM = {
+     325: // B3412 / B3444 (2): lower-lid rim contact shade on Sal film sclera (>= 3 levels margin on both eyes at blink_half).
+     330: export const SAL_EYE_SCLERA_CAP_FILM = 0.70;
+     335: * Lamp-scaled sclera fill on Donnie's `donnie_clay_eye` material (both tiers; B1404 (4)).
+     399: const rough = cfg.roughness;
+     517: `      wWet.roughness = ${rough.toFixed(6)};`,
+     519: `      wWet.clearcoatRoughness = ${rough.toFixed(6)};`,
+     561: tier: "rough" | "film" | "preview" = "film",
+     579: isVinceRoughViewerR = false,
+     587: ? tier === "rough"
+     588: ? isVinceRoughViewerR
+     589: ? VINCE_EYE_SCLERA_FILL_ROUGH_R
+     590: : VINCE_EYE_SCLERA_FILL_ROUGH
+     593: ? SAL_EYE_SCLERA_FILL_ROUGH
+     595: ? SAL_EYE_SCLERA_FILL_FILM
+     624: ? SAL_EYE_LID_SHADE_FILM
+     630: ? SAL_EYE_SCLERA_CAP_FILM
+     645: const keySuffix = `|world.eye-point.${cfg.cornea.toFixed(3)}.${cfg.roughness.toFixed(3)}.${bias[0].toFixed(3)}.${bias[1].toFixed(3)}${scleraKey}`;
+     674: isVinceRoughViewerR = false,
+     678: if (isVinceRoughViewerR) {
+     681: for (const m of mesh.material) tagOne(m, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+     683: if (isVinceRoughViewerR && mesh.material.name === "clay_eye") {
+     686: tagOne(mesh.material, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+     694: const isVinceRoughViewerR = underVince && tier === "rough" && obj.name.startsWith("eyeball_L");
+     703: tagMesh(obj as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+     707: tagMesh(child as THREE.Mesh, bias, underVince, underSal, underDonnie, isVinceRoughViewerR);
+     741: /** Player-hand mesh names that receive the warm lamp-linked fill (and `_part`-gated cuff lift on `rough`). */
+     755: /** Player-hand skin mesh names (clay skin on `film`, or `_part === 0` on `rough`) that receive the B1332 (2) skin lift. */
+     763: /** B1332 (2) / B2089 (3): Unified player-hand skin grade (identical on `rough` `_part < 0.5` and `film` clay meshes). */
+     769: /** B2089 (3) / B2154 (1): Unified player-hand denim cuff & sleeve grade (identical on `rough` `_part == 1` and `film` denim cuff/sleeve meshes). */
+     775: /** Player-hand denim cuff mesh names without `_part` (`film` tier) that receive the cuff lift directly. */
+     781: /** Hand GLB meshes intentionally outside fill/lift (identical watch dial on both tiers; rough shadow-only proxies). */
+     1001: // eye's own culling are not touched. Only asked for while the top lights cast (film, the lamp on).
+     1053: const lampShadowPx = frame.tier === "rough" ? 1024 : g.lamp.shadowMapPx;
+     1068: const menCast = Boolean(topShadowCfg) && frame.tier === "film" && live.lamp > 0;
+     1098: eyeTaggedCount += tagBuiltEyes(parent, eyePoint, eyeCfg, eyeSeen, frame.tier);
+     1110: const targetHandMeshes = frame.tier === "film" ? 10 : 2;
+     1150: "    float wHSpec = pow(max(dot(geometryNormal, wHHalf), 0.0), 16.0) * max(wHNdL, 0.0) * 0.05 * (1.0 - material.roughness * 0.65);",
+     1354: // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+     1355: const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+     1358: frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+     1359: ? skinSpec.feltStrengthFilm
+     1364: `${prevKey ? prevKey() : ""}|headSkinV3:${manKey}:${mat.name}${skinSpec.feltStrengthFilm !== undefined ? `:${frame.tier}` : ""}${skinGradeOn ? "|sg3" : ""}${salRimOn ? "|sr2" : ""}${manKey === "sal" ?
+     1466: ...(vinceRoughLidCreaseOn
+     1484: "#include <roughnessmap_fragment>",
+     1485: "world.lights:headSkinRough",
+     1486: `roughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
+     1535: if (frame.tier === "rough" && now.neon > 0) {
+     1608: const isRoughTier = frame.tier === "rough";
+     1610: const gr = spec.grade[0] * (isRoughTier && !isDonniePainted ? spec.roughComp[0] : 1);
+     1611: const gg = spec.grade[1] * (isRoughTier && !isDonniePainted ? spec.roughComp[1] : 1);
+     1612: const gb = spec.grade[2] * (isRoughTier && !isDonniePainted ? spec.roughComp[2] : 1);
+     1617: `${prevKey ? prevKey() : ""}|menBodySkinV3:${entry.man}:${entry.painted ? "p" : "c"}:${isRoughTier ? "r" : "f"}`;
+     1632: const isSalRough = entry.man === "sal" && isRoughTier;
+     1635: : isSalRough
+     ... 4 more, not printed
+-- src/world/lights.ts 1484 to 1504 on the pair (the multiply and what follows it in the block):
+     1484:                 "#include <roughnessmap_fragment>",
+     1485:                 "world.lights:headSkinRough",
+     1486:                 `roughnessFactor = max(roughnessFactor, ${skinSpec.roughMin.toFixed(4)});`,
+     1487:               );
+     1488:             }
+     1489:             const headFeltExpr =
+     1490:               manKey === "vince"
+     1491:                 ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+     1492:                 : headFeltStrength.toFixed(3);
+     1493:             const vinceMouthSnippet = vinceMouthOn
+     1494:               ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflectedLight.indirectSpecu
+     1495:               : "";
+     1496:             const salUpperLipSnippet =
+     1497:               manKey === "sal"
+     1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mix(-0.080, -0.085, ul
+     1499:                 : "";
+     1500:             fs = injectBlockOnce(
+     1501:               fs,
+     1502:               "#include <lights_fragment_end>",
+     1503:               "world.lights:headSkinLight",
+     1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}, 1.0, smoothstep(${
+==== THE ROWS OF THE FORECAST
+(G1) HELD | forecast: the fragment's letters differ between the tiers | came: rough 85820 | film 85159
+(G2) HELD | forecast: lines of lights.ts that hold film, rough or tier: 40 (5 to 150) | came: 94
+(G3) HELD | forecast: lines under src with a test of film or rough: 30 (5 to 120) | came: 112
+(G4) HELD | forecast: lines under src that hold toneMapping: 6 (1 to 30) | came: 24
+seconds 0.7
