@@ -1,0 +1,223 @@
+plate_b7470.sh; clock 11:06:03 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+==== 1 the page lib: how the page is opened; pattern: query|mode|goto\(|searchParams|tier
+exit of the search 0; hit lines 4; files 1; error lines 0
+-- by file (at most 20):
+      4 tools/lib/page.mjs
+-- lines, tests left out (at most 40, each cut at 260):
+tools/lib/page.mjs:1:// Opens the page in capture mode for a helper command: a built copy of the site, frozen for the run, on
+tools/lib/page.mjs:45:export const openPage = async ({ width = 1280, height = 720, tier = "rough", seed, query = {}, timeoutMs = 600000, from = root } = {}) => {
+tools/lib/page.mjs:47:  const opened = await openSite(site.dir, { width, height, tier, seed, query, timeoutMs, beside: [site.publicDir] });
+tools/lib/page.mjs:61:/** The record every output carries: code hashes, format, tier, machine. An output is reused only while it matches. */
+==== 2 the still: where it is made; pattern: still\(|still:|"eyes"|eyes
+exit of the search 0; hit lines 23; files 1; error lines 0
+-- by file (at most 20):
+     23 src/capture/api.ts
+-- lines, tests left out (at most 40, each cut at 260):
+src/capture/api.ts:32:import { eyesFovDegrees, gameViews, type ViewNumbers } from "./views";
+src/capture/api.ts:97:  /** B2523 (3): defaults to false so live animation-loop frames omit the 1 px gl.readPixels sync stall; capture and still() always keep it. */
+src/capture/api.ts:253:    // The mouse hands see the picture the eyes' camera draws: the same angle, the same shape of frame.
+src/capture/api.ts:254:    // Their eyes start on room.v1, the view straight ahead from the seat, so the seated picture at a desktop
+src/capture/api.ts:259:    mouse = liveByHands ? mouseHands(config, tablePort, { fovDegrees: eyesFovDegrees(config, width / height), aspect: width / height, ahead }) : null;
+src/capture/api.ts:347:    // B2523 (3): omitted on live animation-loop frames alone; capture frames and still() keep it.
+src/capture/api.ts:360:    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+src/capture/api.ts:361:    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+src/capture/api.ts:440:    const v = free ? null : viewName && s.views[viewName] ? s.views[viewName] : s.views["eyes"] ?? s.views["room.v1"];
+src/capture/api.ts:447:      camera.fov = eyesFovDegrees(config, camera.aspect);
+src/capture/api.ts:511:          // No tick is stepped and nothing is drawn until the room is placed under the player's own eyes.
+src/capture/api.ts:555:              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+src/capture/api.ts:565:            draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+src/capture/api.ts:785:    still: (viewName: string, index?: number) => {
+src/capture/api.ts:791:      if (!s.views[name] && name !== "eyes") {
+src/capture/api.ts:802:      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn: the WebGL context is lost. No picture is returned.`);
+src/capture/api.ts:803:      draw(currentTick(), name === "eyes" ? null : name);
+src/capture/api.ts:804:      if (lostNow()) throw new Error(`still(): frame ${frameIndex} is not drawn whole: the WebGL context was lost during its draw. No picture is returned.`);
+src/capture/api.ts:805:      if (last.calls === 0) throw new Error(`still(): frame ${frameIndex} is not drawn: its draw made 0 draw calls. No picture is returned.`);
+src/capture/api.ts:810:    /** The free camera of capture. With no place, the camera goes back to the player's eyes. */
+src/capture/api.ts:812:      free = place && aim ? { place: [...place] as Vec3, aim: [...aim] as Vec3, fieldOfView: fieldOfView ?? eyesFovDegrees(config, o.canvas.width / Math.max(1, o.canvas.height)) } : null;
+src/capture/api.ts:929:      still: () => new Promise<string>((resolve) => (wantStill = resolve)),
+src/capture/api.ts:982:        draw(currentTick(), view === "eyes" ? null : view);
+==== 3 the still elsewhere under src/capture and src/core; pattern: still = |const still|function still|still\(kind|still\(which|"eyes"
+exit of the search 0; hit lines 16; files 7; error lines 0
+-- by file (at most 20):
+      6 src/capture/api.ts
+      3 src/core/world.ts
+      3 src/capture/testing/draws.mjs
+      1 src/core/engine.ts
+      1 src/core/HANDOVER.md
+      1 src/capture/views.ts
+      1 src/capture/testing/looktick.ts
+-- lines, tests left out (at most 40, each cut at 260):
+src/capture/api.ts:440:    const v = free ? null : viewName && s.views[viewName] ? s.views[viewName] : s.views["eyes"] ?? s.views["room.v1"];
+src/capture/api.ts:555:              draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+src/capture/api.ts:565:            draw(currentTick(), view === "eyes" ? null : view, Boolean(o.syncLiveFrames));
+src/capture/api.ts:791:      if (!s.views[name] && name !== "eyes") {
+src/capture/api.ts:803:      draw(currentTick(), name === "eyes" ? null : name);
+src/capture/api.ts:982:        draw(currentTick(), view === "eyes" ? null : view);
+src/capture/testing/draws.mjs:36:const stillsDir = a.flag("stills") ? resolve(a.flag("stills")) : null;
+src/capture/testing/draws.mjs:148:      const png = pngOf(await page.evaluate(() => window.vrPoker.still("eyes")));
+src/capture/testing/draws.mjs:178:            keep(`${moment}.${tier}.${view}.png`, pngOf(await page.evaluate(() => window.vrPoker.still("eyes"))));
+src/capture/testing/looktick.ts:30:const seatOf = (man: ManName): Seat => ({ eyes: plainSeatedHead(man, config) as unknown as Seat["eyes"], forward: frameOf(man, config).f as unknown as Seat["forward"], up: [0, 1, 0] });
+src/capture/views.ts:7:// "eyes" is not in the list: it is the player's head of the world at that tick.
+src/core/HANDOVER.md:557:  stepped to the tick, `still("eyes")`; 1.8 min. It made the two stills sent to the lead at 7:31 PM MT.
+src/core/engine.ts:64:export const stillSource = (c: ShowcaseConfig): InputSource => ({ name: "still", at: (tick) => stillInputs(tick, c) });
+src/core/world.ts:968:const stillHand = (side: HandSide, tableY: number): HandState => ({
+src/core/world.ts:977:const stillMan = (): ManState => ({
+src/core/world.ts:1028:export const stillInputs = (tick: number, c: ShowcaseConfig): Inputs => {
+==== 4 the plate with a face: who draws it; pattern: captionCard|buildWords|registerPortraitLoader|setFace\(|faceOf\(|face:
+exit of the search 0; hit lines 91; files 48; error lines 0
+-- by file (at most 20):
+     12 src/scenes/vince/built/man.ts
+     11 src/scenes/donnie/built/man.ts
+      7 src/ui/words3d.ts
+      3 src/scenes/table/level.ts
+      2 src/ui/words3d.harness.ts
+      2 src/ui/tuning.ts
+      2 src/ui/system.ts
+      2 src/ui/portraits-defer.ts
+      2 src/ui/cards.ts
+      2 src/shop/draw3d.ts
+      2 src/scenes/table/cards.ts
+      2 src/scenes/sal/built/places.tool.ts
+      2 src/scenes/sal/built/man.ts
+      2 src/scenes/sal/built/headsteps.tool.ts
+      2 src/scenes/men/sip.ts
+      2 src/scenes/men/headsum.ts
+      2 src/scenes/men/cigarnight.tool.ts
+      2 src/faces/views.ts
+      1 src/world/lights.ts
+      1 src/world/README.md
+-- lines, tests left out (at most 40, each cut at 260):
+src/core/CONTRACT.md:171:- The frame interface: `ready` is a getter (a new promise after `reset()` to a preset of the other kind); `sit()`, `stand()`, `seated()`. In live mode no tick is stepped until `sit()`: the first view stands still at the night's first t
+src/faces/CONTRACT.md:258:   - Asked 4:52 AM, no answer needed for today's files: keep every `closed` mark's first frame at or past `per`. Why: a line that starts part way through a step is first shown at the next grid line, so its part-step 0 is never on the 
+src/faces/HANDOVER.md:60:- While the cigar is in a hand the lips keep the clench of the rest face: not handled; asked of the
+src/faces/body.ts:100:export const applyBody = (body: Body, face: Face): void => {
+src/faces/face.ts:323:  face: Face,
+src/faces/head.ts:202:export const applyFace = (head: Head, face: Face): void => {
+src/faces/viewer.ts:301:    face: () => shown,
+src/faces/views.ts:7:export const shapesView = (face: Face): { name: string; value: number }[] =>
+src/faces/views.ts:25:export const gazeView = (face: Face, seat: Seat, length = 0.6): { head: [Vec3, Vec3]; eyes: [Vec3, Vec3] } => {
+src/hands/grips.ts:436:      // the thumb's seat on the top card's face: the tip's own middle, carried the skin's depth along the faces' way into the fan
+src/hands/table-port.ts:204:    faceNormal: faceOf(t),
+src/main.ts:364:  (window as unknown as { vrPoker: unknown }).vrPoker = { mode: "face", ready, face: { man: ask.man, lineId: ask.lineId, stepped: ask.stepped }, viewer: () => mounted };
+src/scenes/donnie/built/man.ts:73:  face: Face;
+src/scenes/donnie/built/man.ts:306:      let face: Face;
+src/scenes/donnie/built/man.ts:345:      const read = (): Face => (rowWorld === world ? faceOf(world) : withBodyBreath(faceOf(rowWorld), faceOf(world)));
+src/scenes/donnie/built/man.ts:419:          paceWas = { before: faceOf(at, wasSip ? 0 : lookOffAt(sips, cameIn.before, SIP_RELEASE.Donnie)).shoulders.yaw, band: cameIn.band, sip: wasSip };
+src/scenes/donnie/built/man.ts:436:      const before = faceOf(heldTick, sip || entered.step > 0 ? 0 : lookOffAt(sips, was, SIP_RELEASE.Donnie), paceWas).shoulders.yaw;
+src/scenes/donnie/built/man.ts:474:      const before = faceOf(at, 0).shoulders.yaw;
+src/scenes/donnie/built/man.ts:516:      const before = faceOf(heldJoinTick, 0, walkPace).shoulders.yaw;
+src/scenes/donnie/built/man.ts:552:    let face = o.face ?? faceOf(tick, offs, pace);
+src/scenes/donnie/built/man.ts:567:        const then = faceOf(tick - gone, offs, pace);
+src/scenes/donnie/built/man.ts:577:      face = { ...face, head: faceOf(s.actionSince, offs, pace).head };
+src/scenes/donnie/built/man.ts:647:                yaw = known ? faceOf(walkTick, lookOffAt(sips, d, SIP_RELEASE.Donnie), walkPace).shoulders.yaw : faceOf(heldStartTick, lookOffAt(sips, d, SIP_RELEASE.Donnie)).shoulders.yaw;
+src/scenes/men/cigarnight.tool.ts:84:/** The cells of the cigar's own surface: along its long line (m) and round it (degrees). */
+src/scenes/men/cigarnight.tool.ts:475:    `  the cigar's own surface: ${o.triangles} triangles laid on ${o.cells} cells of ${(OWN_ALONG_M * 1000).toFixed(0)} mm along the line by ${OWN_ROUND} of ${OWN_ROUND_DEG} degrees round it, ${o.filled} of ${o.cells * OWN
+src/scenes/men/facerow.ts:39:export const withBodyBreath = <F extends { breath: unknown }>(face: F, bodys: Readonly<F>): F => ({ ...face, breath: bodys.breath });
+src/scenes/men/glassnight.tool.ts:1510:  console.log(`HANDS AGAINST GLASSES (the bar, the lead's B1161 (2): 0 points of a hand more than ${HANDS_GLASS_MM} mm inside the glass as the page draws it, its wall or its hollow, at any tick the hand's hold is near it,
+src/scenes/men/headsum.ts:319:    const stand = (l: Laid, face: Turned | null, riseM: number): { M: Vec3; Wm: Q } => {
+src/scenes/men/headsum.ts:342:    const standOver = (l: Laid, face: Turned, riseM: number, overs: readonly Over[]): { M: Vec3; Wm: Q } => {
+src/scenes/men/holds.tool.ts:239:  surface: number;
+src/scenes/men/holds.ts:264:export const faceToSeat = (at: Vec3, face: Vec3, places: readonly Vec3[] = SEAT_HEAD_PLACES): { degrees: number; place: number } => {
+src/scenes/men/lookhold.ts:84:export const withShouldersHeld = <F extends { eyes: { left: Turn; right: Turn }; shoulders: { yaw: number } }>(face: F, heldYaw: number, numbers: HeadNumbers, c: ShowcaseConfig): F => {
+src/scenes/men/sip.ts:432:export const lookEased = (face: Face, share: number | Readonly<LookOff>): Face => {
+src/scenes/men/sip.ts:455:export const lookPaced = (face: Face, before: number, band: number): Face => {
+src/scenes/sal/built/PLAYED.md:310:| `sal.answer.hands.drink.sal.1` | 19 | NEVER: no code starts it today | in his mouth | a drink in his face: he holds still (the act of line H1.10, 'dripping, he has not moved': a hold at home) |
+src/scenes/sal/built/bench.page.ts:92:  shown = man.drawAt(world, world.tick, { play, face: faceGiven });
+src/scenes/sal/built/cap.ts:183:// A level face: a triangle of the body's cloth mesh (rough: "sal_body"; film: "sal_shirt") whose three
+src/scenes/sal/built/headdrawn.ts:867:  let face:
+src/scenes/sal/built/headsteps.tool.ts:161: * leaves it out) in the axes of the bone `head`, at the home pose with the still face: read once, not each tick.
+src/scenes/sal/built/headsteps.tool.ts:263:      const shown = man.drawAt(world, 0, { play: { name, step }, face: still });
+==== 5 the words in words3d.ts: what shows or hides them; pattern: visible|caption|captions|mode|film|hidden|layers|speaker|showCaption|showWords
+exit of the search 0; hit lines 73; files 1; error lines 0
+-- by file (at most 20):
+     73 src/ui/words3d.ts
+-- lines, tests left out (at most 40, each cut at 260):
+src/ui/words3d.ts:1:// The words in the room, drawn (kit/03-METHOD.md, Words in the world): the captions where the ui
+src/ui/words3d.ts:11:  captionCard,
+src/ui/words3d.ts:12:  captionSize,
+src/ui/words3d.ts:27:import { captionRows, helpFoldStateOf, playerCardsBox } from "./system";
+src/ui/words3d.ts:29:import { CARD_DARK_FLOOR, CARD_DARK_TINT, captionRoomTint, RoughLitWordsBatch, RoughUnlitWordsBatch } from "./roughbatch";
+src/ui/words3d.ts:48:/** Physical thickness of a caption card body (B401 1c: 6 mm, visible from side angles, casts no shadow). */
+src/ui/words3d.ts:67: * on it stands at least captions.textHeightDegrees tall from the reading distance of the card.
+src/ui/words3d.ts:72:  // B761: rough ranking card face capped at <= 744x1030 (~3.8 MB vs 11.90 MB); film unchanged.
+src/ui/words3d.ts:133:  // One flat square, its picture's top row at the top (used by film/preview sheets).
+src/ui/words3d.ts:163:      proxy.visible = false;
+src/ui/words3d.ts:176:          // B4561 (2), a trial: a lit sheet holds a 1 px map from the start (never drawn: the sheet is hidden until
+src/ui/words3d.ts:188:    mesh.visible = false;
+src/ui/words3d.ts:214:    obj.visible = true;
+src/ui/words3d.ts:219:  const captionSheets = Object.keys(c.elevenlabs.voices).map((man) => sheet(`ui.caption.${man}`, true, true, 0.42, false));
+src/ui/words3d.ts:220:  const captionBodyGeom = roughBatch ? null : new THREE.BoxGeometry(1, 1, 1);
+src/ui/words3d.ts:221:  const captionBodyMat = roughBatch
+src/ui/words3d.ts:233:  const captionBodies = roughBatch
+src/ui/words3d.ts:236:        const body = new THREE.Mesh(captionBodyGeom!, captionBodyMat!);
+src/ui/words3d.ts:237:        body.name = `ui.caption.${man}.body`;
+src/ui/words3d.ts:238:        body.visible = false;
+src/ui/words3d.ts:265:    helpBack.visible = false;
+src/ui/words3d.ts:281:    helpTab.visible = false;
+src/ui/words3d.ts:288:  // B555 (4)(a): Refusal plate is the exact same kind of plate as captions (ground, letters, brass rim, 6 mm body, room-lit).
+src/ui/words3d.ts:292:    : new THREE.Mesh(captionBodyGeom!, captionBodyMat!);
+src/ui/words3d.ts:295:    refusalBody.visible = false;
+src/ui/words3d.ts:302:  // Built parts (B441): no stand-in flags on captions, watch-help, refusal, or handName.
+src/ui/words3d.ts:310:  /** The speakers' round face pictures, once the heads are built; until then a caption wears a flagged disc. */
+src/ui/words3d.ts:314:      if (k.startsWith(`caption|${man}|`)) {
+src/ui/words3d.ts:327:  // B3198 (2): In live mode, defer portrait requests until after firstDrawEnd; portraitsButtonReady()
+src/ui/words3d.ts:328:  // still gates Sit down so all three built-head portraits are in place before any caption is drawn.
+src/ui/words3d.ts:406:    // The 1980s wristwatch on the back of the left wrist (visible when the wrist is raised or help is open).
+src/ui/words3d.ts:410:    // Captions, where the ui system hung them. Switched off by the address in a capture (captions.captureSwitch).
+src/ui/words3d.ts:422:          if ((o as THREE.Light).intensity > 0.01 && o.visible) anyLit = true;
+src/ui/words3d.ts:430:    captionSheets.forEach((s) => (s.visible = false));
+src/ui/words3d.ts:431:    captionBodies.forEach((b) => (b.visible = false));
+src/ui/words3d.ts:432:    if (frame.captions && u.captionsOn) {
+src/ui/words3d.ts:433:      u.captions.forEach((caption, i) => {
+src/ui/words3d.ts:434:        const s = captionSheets[i];
+src/ui/words3d.ts:435:        if (!s || !caption.place) return;
+src/ui/words3d.ts:436:        const face = faces.get(caption.speaker) ?? null;
+==== 6 a take's words: are captions part of a take's frame; pattern: caption
+exit of the search 0; hit lines 37; files 7; error lines 0
+-- by file (at most 20):
+     18 src/capture/api.ts
+      7 src/capture/plates.ts
+      4 src/main.ts
+      4 src/capture/worldtake.ts
+      2 src/capture/pagewords.ts
+      1 src/capture/wordtimes.ts
+      1 src/capture/views.ts
+-- lines, tests left out (at most 40, each cut at 260):
+src/capture/api.ts:36:import { captionsForView } from "../ui/system";
+src/capture/api.ts:69:  captions: boolean;
+src/capture/api.ts:187:  let { tier, seed, width, height, captions, diagnostic } = o;
+src/capture/api.ts:251:    night = startNight({ preset: name, seed: useSeed, mode: engineMode, cards: o.cards ?? null, line: o.line ?? null, gag: o.gag ?? null, captions, memory, byHands: liveByHands ? true : undefined });
+src/capture/api.ts:302:      const from = night ?? startNight({ preset: defaultGamePreset, seed, mode: engineMode, captions });
+src/capture/api.ts:327:      g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night.wristsBefore() });
+src/capture/api.ts:360:    // B2099 (2): When drawing from a camera other than the player's eyes, place captions against the drawn camera
+src/capture/api.ts:361:    // without mutating `world.ui.captions`; live play and the eyes view (`named === null`) stay untouched to the bit.
+src/capture/api.ts:363:      named && captions && world.ui.captionsOn && world.ui.captions.length > 0
+src/capture/api.ts:364:        ? { ...world, ui: { ...world.ui, captions: captionsForView(world, cameraSeatView(g.camera), config) } }
+src/capture/api.ts:368:    const info = { tick: world.tick, shutter: 0, next: game.next, frame: game.frame, seed: world.seed, tier, diagnostic, captions };
+src/capture/api.ts:411:    g.draw(world, { tick: world.tick, shutter: 0, next: null, frame: -1, seed: world.seed, tier, diagnostic, captions, wristsBefore: night?.wristsBefore() });
+src/capture/api.ts:676:      captions,
+src/capture/api.ts:741:      captions = !!on;
+src/capture/api.ts:742:      // The switch of capture (captions.captureSwitch) and of the review menu: it sets the ui's own flag from outside.
+src/capture/api.ts:743:      if (night) night.engine.world.ui.captionsOn = captions;
+src/capture/api.ts:745:      return captions;
+src/capture/api.ts:957:        const made = makeWorldTake({ ...inputs, preset: gameName, seed: inputs?.seed ?? (gameName === preset ? seed : null), cards: inputs?.cards ?? o.cards ?? null, line: inputs?.line ?? o.line ?? null, gag: inputs?.gag ?? o.gag ?? null
+src/capture/pagewords.ts:39:  // A caption's text carries its row breaks (src/ui/system.ts); the page's line is one row, so they are read as spaces.
+src/capture/pagewords.ts:40:  const said = world.ui.captions.map((cap) => `${cap.speaker}: ${cap.text.replace(/\n/g, " ")}`).join("  ");
+src/capture/plates.ts:2: * `info().plates`: how many plates of the page's words (the in-world captions) the scene is drawn with, read
+src/capture/plates.ts:3: * from the scene itself after a capture frame's draw: the sheets named `ui.caption.<man>` (src/ui/words3d.ts)
+src/capture/plates.ts:4: * that are seen, with every group above them seen. A plate's body (`ui.caption.<man>.body`) is not a second
+src/capture/plates.ts:7: * Why: the recorder (tools/clip.mjs) wrote captions: false for a take drawn with a plate in the frame, since it
+src/capture/plates.ts:17:const PLATE = /^ui\.caption\.[^.]+$/;
+src/capture/plates.ts:33:  /** The sheet's own name, `ui.caption.<man>`. The page uses its sheets in order, so the name is the sheet's place in that order and NOT the speaker (MEASURED: Vince's row C6.21 is drawn on `ui.caption.Sal`). */
+src/capture/plates.ts:93: * captions true only where the whole plate is in the picture.
+src/capture/views.ts:42: * the caption placer (src/ui/placer.ts, seatView): the camera's UPRIGHT angle in degrees, as three.js takes it.
+src/capture/wordtimes.ts:1:// The checked word times of the voice files, in the shape the captions read (src/talk/captions.ts,
+src/capture/worldtake.ts:37:  captions?: boolean;
+src/capture/worldtake.ts:121:        if (o.captions !== undefined) world.ui.captionsOn = o.captions;
+src/capture/worldtake.ts:201:  captions: boolean;
+src/capture/worldtake.ts:271:    captions: engine.world.ui.captionsOn,
+src/main.ts:31:import { useWordTimes } from "./talk/captions";
+src/main.ts:79:  defaults: { mode: "live", tier: "rough", preset: defaultGamePreset, view: "none", camera: "eyes", seed: config.seed, width: config.formats.preview.width, height: config.formats.preview.height, captions: config.captions.on },
+src/main.ts:148:    captions: address.captions,
+src/main.ts:275: * or a take starts, so a caption's parts change on the words' own times in live play and in a take alike.
+seconds .5080
