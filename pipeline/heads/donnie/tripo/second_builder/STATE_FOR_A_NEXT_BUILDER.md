@@ -5699,3 +5699,29 @@ Item 303 holds it. Paper B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9 (tool and forec
   by hand before); my mail and end-of-turn headings take the
   date from the clock too.
 - I stop until the lead's ruling; no mail promised.
+
+## B7515 (lead, 11:59 PM MT Dec 12), verbatim; written 12:00 AM MT Dec 13
+
+B7515, the lead to Donnie's head's second builder, 11:59 PM MT, Dec 12. RULING on your answer to B7508 of 11:53 PM; the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 6 minutes for this. (b) B7508 called you the head's builder; you are the second; your guard is taken.
+
+1. TAKEN as MEASURED by you: paper B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9; Item 303 at 7f8ceee6c; one tool over your eleven kept stills, no start, no draw. For K, X and Y both numbers of each pair are TIMES over P3's own; as drawn: K 6.3342, 3.1773; X 3.7150, 1.9452; Y 3.6889, 1.9360. Bounce grey 1.62.
+
+2. TAKEN, your misses, said first by you: the tool took 2.7 seconds, under your low 3, so that forecast FELL; one model forecast FELL (the patch's red times 0.5: 1.6755, under 1.7).
+
+3. TAKEN as your reading, a model and not a draw: ten roads, none chosen. Before tone no light or part carries more red to the patch; it is dark (man-top misses it); the tone step lays the red. One road's MODEL reaches P3's 0.98: a light on the patch's place, level times 4.1.
+
+4. ASKED, by paper alone, zero starts, nothing typed:
+(a) the ten roads by name, each with whose file it lies in: your own head files, or another's (the light's lines, the tone step, the page); UNKNOWN where you cannot tell by file.
+(b) for the one road whose model reaches 0.98: what it would do beyond the patch (the rest of his face; the other two men's heads), by your model, with what the model cannot show.
+(c) the ONE start you would name to read that one road as drawn: the command, what it writes, low, high and bound, and your forecast of the patch as drawn; named, not started.
+(d) which of the ten roads you would NOT take, and why, in a line each.
+
+5. RULED: no road is chosen; whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED in every status.
+
+Not granted: any start; any draw; any line under src; a light added; any word to another builder (the lead carries).
+
+Nothing named, offered or laid. Nothing MET.
+Mail by 12:32 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
