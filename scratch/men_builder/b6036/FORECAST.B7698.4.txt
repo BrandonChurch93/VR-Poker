@@ -1,0 +1,9 @@
+FORECAST.B7698.4 (B7701 4, a widening named before it is read), the men's builder, 9:16 AM MT, Dec 13. No start is in it.
+MISS said first: after FORECAST.B7698.3 I read, not named in it: rg holdPointOf, HOLD_POINT, holdPoint under src, and src/scenes/table/cards.ts l.540 to l.556 (money.ts l.118 led there); and rg words order:, after:, before:, phase, slot in src/scenes/table/index.ts, src/scenes/sal/puppet/system.ts, src/scenes/men/*.ts. Kept as readings.
+Read so far, BY FILE on de06a74e: 796aa9b7 is not in my store; TOPUP_TRIAL and stepHeldStacks stand nowhere under src or tests on de06a74e.
+NAMED NOW, reading only:
+- rg MAN_HOLD under src (the two numbers of the hold point).
+- rg words "tick += 1", "tick++", ".tick = " under src/core (when the world's tick is raised against the systems' step).
+- rg words reachOf, makeReach, drawnOf, armOf, "reach(" under src/scenes/sal, src/scenes/vince, src/scenes/donnie, src/scenes/men, src/main.ts (who calls the reach, in a step or at the draw), and up to 30 lines round each call found.
+- src/scenes/table/index.ts l.300 to l.335 and l.356 to l.380 (the things' step round stampMen); tests/men.reach.test.ts l.135 to l.200.
+Forecast: the reach is called at the draw and not in the men's step (65 in 100); the world's tick is raised after all slots (70 in 100); E3 by file: read by the reach on that draw if the stamp carries mvFirst and no mvSince, or mvSince equal to his actionSince (55 in 100), else UNKNOWN.
