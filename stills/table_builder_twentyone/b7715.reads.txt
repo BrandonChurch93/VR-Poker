@@ -15,3 +15,15 @@ ROUND 1 NAMED at 9:50:33 AM MT, nothing of it made yet. No start.
     the numbers of the lines that hold LAND, ZZ_, footprintHolds,
     turnOf, console.log or writeFileSync (number and 160
     letters), for the tenth print (B7715 5).
+
+ROUND 1 MADE by 9:50:37 AM MT: a. and b. made; c. was left out
+of the command and is made in round 2.
+
+ROUND 2 NAMED at 9:51:27 AM MT, nothing of it made yet. No start.
+ a. round 1 c. (my ninth print's lines by number).
+ b. by a python line on the 1987 kept prints, to find why two
+    stacks land again while in my book: for each such stack its
+    land rows (tick, place, count), every rise row and every
+    ticks row of its id between the two landings (tick, place,
+    path, where; 30 rows a stack at most), and the land rows
+    whose count differs from the book's (tick, id, both counts).
