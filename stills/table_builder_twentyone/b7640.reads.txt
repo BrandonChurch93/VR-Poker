@@ -11,3 +11,38 @@ ROUND 1, written 4:58:23 AM MT, all of my own files:
  src/scenes/table/cards.ts src/scenes/table/things.ts
  src/scenes/table/onmove.ts (B7640 (7)); the same between
  cea4e0a2 and 1679c4e3.
+
+ROUND 1 MADE. By git (B7640 (7)), MEASURED: git diff --numstat
+ cea4e0a2 07307998 -- cards.ts things.ts onmove.ts (under
+ src/scenes/table) prints ONE row: onmove.ts, 2 lines added
+ and 41 taken out, going from cea4e0a2 to 07307998. cards.ts
+ and things.ts: 0 lines differ. The same between cea4e0a2 and
+ 1679c4e3.
+ MISSES in round 1: (a) the lines of the b7474 raw files that
+ hold END, Duration or least were printed, not those of the
+ run file named; they did not give the seconds of the seed 2
+ print: UNKNOWN still, 215 s stays STATED. (b) Not named
+ first: on cea4e0a2, name and line number of the exports
+ groundAt, halfOf, pathEnd, qLying, yawOf, pileAt, and the
+ lines of index.ts that hold "export * from"; and the row and
+ header lines of my probe past their 250th letter.
+BEFORE THE ONE START, written 5:01:25 AM MT. Pushed here first:
+ zz_potcast.print4.test.ts.txt  the probe as text, sha256
+   be34490221dd1ac231943fd6b834242293ef6986a8f42b154351a2d7e8
+   df3c76 (split for the line's length). It is the second
+   print with: 4 import lines; the laying ahead (aheadOf) in
+   a try, so a throw in it ends no run and is said; five
+   more columns to a row (yaw, toYaw, end, list, ahead mm).
+   NOT parsed, NOT type-checked, NOT run before the start.
+ b7640.sh.txt  the runner: ONE process (npx vitest run
+   --project unit tests/zz_potcast.test.ts, ZZ_ALL=1
+   ZZ_SEED=2), on cea4e0a2 detached, the probe copied in
+   untracked and taken out after; bound 590 s; not started
+   under 5,000 MB on the available column or under 2,000 MB
+   free on / (the standing floor; B7640 (5) has 1,640);
+   stopped under 1,600 MB available; no retry.
+ b7640.py.txt  the read, with its forecast S1 to S7.
+THE OUTCOMES as ruled in B7640 (6): O1 200 of 200. O2 197, the
+ 3 being Donnie.18, Vince.4 and Sal.9 (my forecast, S5). O3
+ fewer than 197, each piece named with what lay under it. D:
+ exit not 0 or the bound: mail at once.
