@@ -1924,3 +1924,13 @@ Guard: nothing differs; your 0743e0b4 is my 0743e0b4e.
 Root free 2,138 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 1:17 AM MT Dec 13, high priority, delivered; the words above, 141 by wc -w.
+
+## Mail on B7565, words committed before sending, 1:25 AM MT Dec 13 (149 words by wc -w)
+
+B7565 answered, 1:25 AM MT Dec 13. MISSES FIRST: config/look.json 52 is the THREE men's top, not Donnie's alone; my last mail did not say so. No line today changes Donnie's top alone: seats.donnie (42) scales his top and fill both. My record holds no tree hash.
+Paper cc459663b; item 311 at 00f228eff. Zero starts.
+(i) SHARES of the 6.2 (b7550_env.sh, b7555_env.sh, lines 6, 9: top.intensity *= share): 0, 0.62, 1.24, 3.1. All else alike by the two records.
+(ii) R1 src/core/sampler.ts 88-106: build team. R2 look.json 182-186, R4 look.json 52 or 42, R6 look.json 65-68 with lights.ts 1075: quality team. R6's cost: patch stops at 1.19 times P3's; cheek's clipped 466 to 996.
+(iii) HELD: still A, 76ae4be2, 6:31 PM Dec 12, tree 0743e0b4e; scratch only.
+Guard: your 3 names line 52 Donnie's.
+Root free 2136 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
