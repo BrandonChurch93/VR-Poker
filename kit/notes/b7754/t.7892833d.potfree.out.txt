@@ -1,0 +1,59 @@
+commit 7892833d6be308f4a148ed5e99f41e8cb4474b76 changes 0; / free 1881 MB; START 11:26:39 AM; available 7347 MB; processes before 0
+COMMAND timeout 60 env NO_COLOR=1 npx vitest run --no-file-parallelism --maxWorkers=1 tests/table.potfree.test.ts
+
+ RUN  v4.1.12 /home/user/wt
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack
+[potfree] of the heap's first 60 places 13 put a stack's outline nearer than 3 mm to one of the two cards; asked, 0 of the 60 answers are that near; the least gap of an answer 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place
+[potfree] each piece's outline where it was sent, from the nearer of the two cards, mm: stack.Donnie.14 38.9, stack.Donnie.12 29.9, stack.Donnie.13 70.3, stack.Donnie.10 6.9, stack.Donnie.11 13.9, stack.Vince.14 94.9, stack.Vince.12 37.2, stack.Vince.13 102.2, stack.Vince.10 100.4, stack.Vince.11 62.8, stack.Sal.14 118.2, stack.Sal.12 125.6, stack.Sal.13 128.0, stack.Sal.10 120.7, stack.Sal.11 138.7
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks
+[potfree] the keys staked in the middle, 45 stacks pushed by the men: 0 sent nearer than 3 mm to one of the two cards; the least gap 5.5 mm
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09)
+[potfree] his own: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 50.4, stack.Vince.14 17.4, stack.Vince.12 30.5, stack.Vince.13 57.0, stack.Vince.10 93.1, stack.Vince.11 46.7, stack.Sal.14 95.0, stack.Sal.12 68.2, stack.Sal.13 75.6, stack.Sal.10 78.0, stack.Sal.11 70.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (0.0, 90.0) mm; each piece's outline from his, mm: stack.Donnie.14 20.3, stack.Donnie.12 6.7, stack.Donnie.13 44.9, stack.Donnie.10 28.9, stack.Donnie.11 50.4, stack.Vince.14 17.4, stack.Vince.12 30.5, stack.Vince.13 57.0, stack.Vince.10 93.1, stack.Vince.11 46.7, stack.Sal.14 95.0, stack.Sal.12 68.2, stack.Sal.13 75.6, stack.Sal.10 78.0, stack.Sal.11 70.9
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045)
+[potfree] his own: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 12.6, stack.Donnie.12 11.8, stack.Donnie.13 21.3, stack.Donnie.10 3.7, stack.Donnie.11 46.6, stack.Vince.14 33.0, stack.Vince.12 37.0, stack.Vince.13 71.3, stack.Vince.10 59.4, stack.Vince.11 67.7, stack.Sal.14 69.8, stack.Sal.12 30.5, stack.Sal.13 67.6, stack.Sal.10 76.4, stack.Sal.11 35.4
+
+stdout | tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies
+[potfree] taken where it lies: his stack.You.14 at (110.0, 45.0) mm; each piece's outline from his, mm: stack.Donnie.14 11.8, stack.Donnie.12 21.3, stack.Donnie.13 36.7, stack.Donnie.10 3.7, stack.Donnie.11 37.0, stack.Vince.14 46.6, stack.Vince.12 33.0, stack.Vince.13 71.3, stack.Vince.10 59.4, stack.Vince.11 76.4, stack.Sal.14 64.9, stack.Sal.12 47.8, stack.Sal.13 13.0, stack.Sal.10 25.0, stack.Sal.11 35.4
+
+ ❯ |unit| tests/table.potfree.test.ts (8 tests | 1 failed) 554ms
+     × with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took 370ms
+     ✓ no piece is sent to a place where it would lie nearer than 3 mm to the ranking card or the house card: the heap's first 60 places asked for a stack 15ms
+     ✓ the men's fifteen stacks pushed on the table as it is set up: none is sent to a place nearer than 3 mm to either card, and no two to one place 21ms
+     ✓ with the keys staked in the heap's middle and no place free of them, no piece is sent nearer than 3 mm to the ranking card or the house card: the men push 45 stacks 88ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) 16ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0, 0.09) and is the pot's where it lies 15ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) 14ms
+     ✓ no man's stack comes to lie into a stack of the player's that lies in the ring at (0.11, 0.045) and is the pot's where it lies 14ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  |unit| tests/table.potfree.test.ts > the heap's places are free of what lies in the player's ring (the lead's B1829, 1) > with nothing of the player's in the ring each piece goes to potPlace(n), or from there on to the first place clear of the two low cards that no piece before it took
+AssertionError: piece 4 (stack.Donnie.11) from potPlace(4): expected 0.03629091841339233 to be less than 1e-9
+ ❯ tests/table.potfree.test.ts:91:115
+     89|       if (at0 === n0 + k) own++;
+     90|       const place = potPlace(at0).at;
+     91|       expect(Math.hypot(at[0] - place[0], at[1] - place[1]), `piece ${…
+       |                                                                                                                   ^
+     92|     });
+     93|     console.log(`[potfree] 15 pieces from the heap's place ${n0} on: $…
+ ❯ tests/table.potfree.test.ts:85:8
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 7 passed (8)
+   Start at  18:26:40
+   Duration  1.42s (transform 560ms, setup 0ms, import 690ms, tests 554ms, environment 0ms)
+
+exit 1 seconds 3.04528; / free 1881 MB; END 11:26:42 AM; available 7359 MB
+LOWS in 3 reads a second apart: memory available 7083 MB, / free 1878 MB, vitest processes at once the most 5
