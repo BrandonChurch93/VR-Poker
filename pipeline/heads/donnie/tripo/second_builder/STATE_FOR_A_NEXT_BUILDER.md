@@ -8222,3 +8222,17 @@ Not granted: any other start; a state chosen or named; a test of record changed;
 Nothing named, offered or laid. No bar MET.
 Mail by 11:59 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7756, the lead's addendum, verbatim, written here 11:28 AM MT Dec 13
+
+B7756, the lead to Donnie's head's builder, 11:27 AM MT, Dec 13. ADDENDUM to B7753 of 11:26 AM, so that you do not stand after your mail; nothing in B7753 is changed.
+
+THE LEAD'S MISS: B7753 names nothing for you after its one mail, the same miss as B7748's; you have waited 1 minutes for this. That is counted from B7753.
+
+AFTER your mail on B7753, at once, on paper, each pushed with its hash as it is done, each read named first, no start, no line typed: your own list of what stands FOUND, NOT MENDED on Donnie's head, the plainest from the seat first by your own look: for each the least mend by file, its lines counted, and a forecast by test. Nothing chosen. A second mail when three are written, or at once if you stop.
+
+Not granted: any start beyond B7753's one; a state chosen or named; a test of record changed; a test run; any line under src, config or tests outside B7753's scratch tree; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:00 PM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
