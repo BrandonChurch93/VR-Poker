@@ -1,0 +1,53 @@
+#!/usr/bin/env python3
+# B7705 (6), no start: from the two pictures the page wrote (2720x1530, rough, from the seat) and the page's own
+# print: the pot at three times, and copies with the two stacks marked. NO WORD AND NO NUMBER IS DRAWN IN A PICTURE.
+#   python3 /tmp/b7705cut.py     (reads /home/user/prints/b7705.page.07307998.raw.txt, writes into /home/user/stills/b7705)
+# THE BOX IS RECKONED, NOT CHOSEN BY EYE: the stacks of the take that lie within 130 mm of the felt's middle (x, z):
+# the bounds of where the page says they fall in the picture (px) on the two ticks, PAD px more on every side, moved
+# in if it would leave the picture; the same box on both ticks. Three times: each pixel made 3 by 3 (nearest; no
+# pixel is made up). THE MARK: for each of the two stacks a straight line 2 px wide (6 at three times) that points
+# at its middle from outside: it begins GAP px from the middle and runs LEN px away from the other stack's middle,
+# with a small square at its far end. The lander (stack.You.8) magenta, the lying one (stack.Donnie.8) cyan.
+import re, sys, math, hashlib
+from PIL import Image, ImageDraw
+P = "/home/user/prints/b7705.page.07307998.raw.txt"; D = "/home/user/stills/b7705"
+TICKS = (13340, 13600); LANDER = "stack.You.8"; LYING = "stack.Donnie.8"; PAD = 90; GAP = 14; LEN = 70; SIZE = (2720, 1530)
+sha = lambda f: hashlib.sha256(open(f, "rb").read()).hexdigest()
+TAKE = re.compile(r"^TAKE \d+ tick (\d+): (\S+) sha256 (\w+); .* -> (\S+) \d+ bytes sha256 (\w+)")
+STACK = re.compile(r"^  STACK (\S+) tick (\d+): drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm \| take p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm where (\S+) spot (\S+) .* \| px \(([-\d.]+), ([-\d.]+)\)")
+pics = {}; rows = {t: {} for t in TICKS}
+for l in open(P):
+    m = TAKE.match(l)
+    if m and int(m.group(1)) in TICKS: pics[int(m.group(1))] = (m.group(4), m.group(5))
+    m = STACK.match(l)
+    if m and int(m.group(2)) in TICKS: rows[int(m.group(2))][m.group(1)] = (tuple(float(m.group(i)) for i in (3, 4, 5)), tuple(float(m.group(i)) for i in (6, 7, 8)), m.group(9), m.group(10), (float(m.group(11)), float(m.group(12))))
+xs = []; ys = []
+for t in TICKS:
+    if t not in pics: sys.exit(f"no TAKE line for tick {t}")
+    if sha(pics[t][0]) != pics[t][1]: sys.exit(f"tick {t}: the picture is not the one the page printed (sha256)")
+    near = {k: v for k, v in rows[t].items() if math.hypot(v[1][0], v[1][2]) <= 130}
+    print(f"TICK {t}: stack rows {len(rows[t])}; within 130 mm of the middle {len(near)}; what the take calls them: {sorted(set((v[2], v[3]) for v in near.values()))}")
+    for k in (LANDER, LYING):
+        if k not in near: sys.exit(f"tick {t}: {k} has no row within 130 mm of the middle")
+        v = near[k]; print(f"  {k}: drawn at ({v[0][0]:.2f}, {v[0][1]:.2f}, {v[0][2]:.2f}) mm; take p ({v[1][0]:.2f}, {v[1][1]:.2f}, {v[1][2]:.2f}) mm; where {v[2]} spot {v[3]}; px ({v[4][0]:.1f}, {v[4][1]:.1f})")
+    top = max(v[1][1] for v in near.values()); print(f"  the highest take p of the {len(near)}: {top:.2f} mm; stacks of them higher than 785.00 mm: {sum(1 for v in near.values() if v[1][1] > 785.005)}")
+    xs += [v[4][0] for v in near.values()]; ys += [v[4][1] for v in near.values()]
+x0 = int(math.floor(min(xs))) - PAD; x1 = int(math.ceil(max(xs))) + PAD; y0 = int(math.floor(min(ys))) - PAD; y1 = int(math.ceil(max(ys))) + PAD
+x0 = max(0, x0); y0 = max(0, y0); x1 = min(SIZE[0], x1); y1 = min(SIZE[1], y1)
+print(f"THE BOX (px, the same on both ticks): x {x0}..{x1}, y {y0}..{y1}: {x1 - x0} by {y1 - y0}; at three times {3 * (x1 - x0)} by {3 * (y1 - y0)}")
+def mark(im, a, b, k, colour):
+    d = ImageDraw.Draw(im); l = math.hypot(a[0] - b[0], a[1] - b[1]) or 1.0; u = ((a[0] - b[0]) / l, (a[1] - b[1]) / l)
+    p = (a[0] + u[0] * GAP * k, a[1] + u[1] * GAP * k); q = (a[0] + u[0] * (GAP + LEN) * k, a[1] + u[1] * (GAP + LEN) * k)
+    d.line([p, q], fill=colour, width=2 * k); s = 4 * k; d.rectangle([q[0] - s, q[1] - s, q[0] + s, q[1] + s], fill=colour)
+for t in TICKS:
+    im = Image.open(pics[t][0]).convert("RGB")
+    if im.size != SIZE: sys.exit(f"tick {t}: the picture is {im.size}")
+    a = rows[t][LANDER][4]; b = rows[t][LYING][4]
+    print(f"TICK {t}: the two middles in the picture {math.hypot(a[0] - b[0], a[1] - b[1]):.1f} px apart")
+    pot = im.crop((x0, y0, x1, y1)).resize((3 * (x1 - x0), 3 * (y1 - y0)), Image.NEAREST)
+    whole_m = im.copy(); mark(whole_m, a, b, 1, (255, 0, 255)); mark(whole_m, b, a, 1, (0, 255, 255))
+    pot_m = pot.copy(); a3 = ((a[0] - x0) * 3, (a[1] - y0) * 3); b3 = ((b[0] - x0) * 3, (b[1] - y0) * 3)
+    mark(pot_m, a3, b3, 3, (255, 0, 255)); mark(pot_m, b3, a3, 3, (0, 255, 255))
+    for name, pic in ((f"pot3.t{t}.s2.07307998.rough.plain.png", pot), (f"pot3.t{t}.s2.07307998.rough.marked.png", pot_m), (f"whole.t{t}.s2.07307998.rough.marked.png", whole_m)):
+        f = f"{D}/{name}"; pic.save(f); print(f"WROTE {f} {pic.size[0]}x{pic.size[1]} sha256 {sha(f)}")
+    print(f"PLAIN WHOLE {pics[t][0]} {im.size[0]}x{im.size[1]} sha256 {pics[t][1]}")

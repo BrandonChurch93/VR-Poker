@@ -169,3 +169,46 @@ ROUND 6 NAMED at 9:43:57 AM MT, nothing of it made yet. No start.
  c. sha256 of the two; the lines 1 to 8 and the first STACK line
     of /home/user/prints/b7417.page.1679c4e3.raw.txt (300
     letters).
+
+ROUND 6 MADE by 9:44:01 AM MT. The cut tick is printed only. A
+take is the night's state at the tick with the head set at the
+seat's eye. The page names a stack by its id (stack.Donnie.0);
+my rows' You.8 and Donnie.8 are stack.You.8 and stack.Donnie.8
+(by the id's make; checked by place after the draw). sha256:
+zz_donnietake.test.ts 282b5db8...0145; still-strip-pot.mjs
+ff7cfcaa...0f6d. THE TOOL CAN DRAW IT AS IT STANDS: the two
+probes unchanged; the runner /tmp/b7705still.sh is /tmp/b7417.sh
+with 16 lines changed and 1 added (counted by diff, 33 marked
+lines: the tree 07307998, ticks 13340 and 13600, the cut tick
+13334, the folder b7705, the prints' names, the bound 214 s, the
+gate of 5,000 MB, 7 lines of comment); bash -n gives 0. The cut
+at three times and the marks are made after, by
+/tmp/b7705cut.py (new, no start; python3 -m py_compile gives 0).
+Both pushed here as .txt. sha256: runner aa087c15...3b18; cut
+8ca69fda...5294.
+
+ROUND 7 NAMED at 9:46:09 AM MT, nothing of it made yet: B7705 (6), THE
+ONE START OF THE KEPT STILL TOOL: bash /tmp/b7705still.sh. Seed
+2, night.first, 07307998 detached, from the seat, rough, ticks
+13,340 and 13,600 (the pair of tick 13,334: stack.You.8 over
+stack.Donnie.8; by my rows it lies so to 15,661 and is bare to
+13,683). Two processes one after the other, never beside. Bound
+214 s for both (the kept 8 s and 187 s and a tenth). Gates:
+5,000 MB on the available column, 2,000 MB on /, nothing
+running, the tree with 0 changes. No retry. Then, no start:
+python3 /tmp/b7705cut.py; its rule is at its head.
+ MY FORECASTS (Headset: UNKNOWN):
+ S1. both processes EXIT 0; under 120 s by the wall in all.
+ S2. two takes; two pictures of 2720 by 1530.
+ S3. on both ticks stack.You.8 has take p (-70.42, 785.00,
+     -23.44) mm and stack.Donnie.8 (-61.44, 785.00, 27.60) mm,
+     each drawn at its take's place to 0.01 mm.
+ S4. on tick 13,340 no stack within 130 mm of the felt's middle
+     has a take p higher than 785.00 mm. Tick 13,600: NOT
+     FORECAST.
+ S5. the available column never under 5,000 MB.
+ S6. the box of the pot lies inside the picture without being
+     moved in.
+ NOT FORECAST: what the take calls the pot; how the two show.
+ The pictures stay at a local path (B7290 (4)): path and sha256
+ go in the mail and the paper; no picture is pushed.
