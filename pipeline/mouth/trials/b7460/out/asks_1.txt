@@ -1,0 +1,223 @@
+asks_b7460.sh; clock 10:54:46 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+==== THE PAIR'S TREE (src, tools, *.html at the top), pattern: portrait
+exit 0; hit lines 77; files 10; errors 0
+-- by file:
+     17 src/ui/words3d.ts
+     17 src/ui/cards.ts
+     13 tools/render-portraits.mjs
+     11 src/ui/portraits-defer.ts
+      6 src/ui/portraits.ts
+      6 src/main.ts
+      3 src/ui/placer.ts
+      2 src/ui/roughbatch.ts
+      1 src/ui/lettering/lettering.ts
+      1 src/scenes/donnie/built/bench.page.ts
+-- lines not in a test file (at most 45, each cut at 230):
+src/main.ts:28:import { beginDeferredPortraits, deferPortraits, portraitsButtonReady } from "./ui/portraits-defer";
+src/main.ts:172:          void beginDeferredPortraits();
+src/main.ts:321:    deferPortraits(true);
+src/main.ts:404:              await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
+src/main.ts:425:      void beginDeferredPortraits();
+src/main.ts:450:      await Promise.all([sound.buttonReady(), facesButtonReady(), portraitsButtonReady()]);
+src/scenes/donnie/built/bench.page.ts:61:    // Player's-eye closer portrait of Donnie seated at the poker table (showing hands, props, bomber, stand-in head)
+src/ui/cards.ts:22:import { speakerPortrait } from "./portraits";
+src/ui/cards.ts:54:/** Warm aged-brass rim for caption portraits so the round face picture separates cleanly from the plate. */
+src/ui/cards.ts:55:const PORTRAIT_RIM: Colour = [164, 142, 110];
+src/ui/cards.ts:115: * puppet portrait in a distinct warm ring on the left, and up to captions.maxLines rows of crisp
+src/ui/cards.ts:129:    /** B912 (2): scales portrait luminance when lamp is out (1.0 lit, ~0.5 dark). */
+src/ui/cards.ts:130:    portraitDim?: number;
+src/ui/cards.ts:150:    let portrait = args.face ?? speakerPortrait(args.speaker, Math.max(88, faceSize));
+src/ui/cards.ts:151:    const dim = args.portraitDim ?? 1;
+src/ui/cards.ts:153:      const scaled = new Uint8ClampedArray(portrait.data.length);
+src/ui/cards.ts:154:      for (let i = 0; i < portrait.data.length; i += 4) {
+src/ui/cards.ts:155:        scaled[i] = Math.round(portrait.data[i] * dim);
+src/ui/cards.ts:156:        scaled[i + 1] = Math.round(portrait.data[i + 1] * dim);
+src/ui/cards.ts:157:        scaled[i + 2] = Math.round(portrait.data[i + 2] * dim);
+src/ui/cards.ts:158:        scaled[i + 3] = portrait.data[i + 3];
+src/ui/cards.ts:160:      portrait = { width: portrait.width, height: portrait.height, data: scaled };
+src/ui/cards.ts:162:    drawRound(pixels, edgeX + faceSize / 2, height / 2, faceSize / 2, portrait, PORTRAIT_RIM);
+src/ui/cards.ts:644:  // B465 (1): match the upright portrait aspect of KINDS.ranking_card.size with zero texture stretching.
+src/ui/lettering/lettering.ts:358: * Lays a round picture (a speaker face portrait) inside a plain, matte, understated warm-dark rim
+src/ui/placer.ts:224:  // so circular portraits project 1:1 round everywhere in the viewport without vertical squeeze.
+src/ui/placer.ts:284:  // facing = camera's own +z (opposite view forward), so circular portrait rings project 1:1 round
+src/ui/placer.ts:669:  // B690 (2)(e): Image-plane-aligned cards keep circular portraits 1:1 round everywhere in the frame.
+src/ui/portraits-defer.ts:1:// B3198 (2): Defers loading the three UI speaker portraits (/assets/ui/portrait-{sal,vince,donnie}.png,
+src/ui/portraits-defer.ts:2:// ~1.16 MB total) until after firstDrawEnd in live mode, while gating Sit down via portraitsButtonReady()
+src/ui/portraits-defer.ts:3:// so no caption plate is ever drawn before all three built-head portraits have arrived.
+src/ui/portraits-defer.ts:13:export const deferPortraits = (on: boolean): void => {
+src/ui/portraits-defer.ts:26:/** Called by buildWords() to register its portrait loader. Returns true if loading is deferred past firstDrawEnd. */
+src/ui/portraits-defer.ts:27:export const registerPortraitLoader = (start: () => Promise<void>): boolean => {
+src/ui/portraits-defer.ts:33:/** Starts fetching the deferred portraits after firstDrawEnd. Idempotent. */
+src/ui/portraits-defer.ts:34:export const beginDeferredPortraits = (): Promise<void> => {
+src/ui/portraits-defer.ts:48:/** Resolves once all deferred portraits have finished loading (or immediately when not deferred). */
+src/ui/portraits-defer.ts:49:export const portraitsButtonReady = (): Promise<void> => {
+src/ui/portraits-defer.ts:57: * Decodes portrait PNGs after firstDrawEnd without touching 2D canvas GPU readback (which otherwise blocks on
+src/ui/portraits.ts:1:// Procedural, deterministic 3D heightfield-sculpted stop-motion clay puppet portraits
+src/ui/portraits.ts:90: * Used for finite-difference surface normals and cavity ambient occlusion so the portrait
+src/ui/portraits.ts:240: * Renders a deterministic, warm-lit stop-motion clay puppet portrait for Sal, Vince, or Donnie
+src/ui/portraits.ts:243:export const speakerPortrait = (speaker: string, size: number): Pixels => {
+src/ui/portraits.ts:281:      // 1. Lighter, distinct per-man warm studio backing so each portrait parts cleanly from the dark caption plate.
+src/ui/portraits.ts:583:      // Soft matte vignette inside the portrait frame so the sculpted clay head pops forward.
+==== THE PAIR'S TREE (src, tools, *.html at the top), pattern: assets/ui
+exit 0; hit lines 5; files 3; errors 0
+-- by file:
+      3 src/ui/words3d.ts
+      1 tools/render-portraits.mjs
+      1 src/ui/portraits-defer.ts
+-- lines not in a test file (at most 45, each cut at 230):
+src/ui/portraits-defer.ts:1:// B3198 (2): Defers loading the three UI speaker portraits (/assets/ui/portrait-{sal,vince,donnie}.png,
+src/ui/words3d.ts:374:      portraitLoads.push(loadPortrait("Sal", "/assets/ui/portrait-sal.png"));
+src/ui/words3d.ts:375:      portraitLoads.push(loadPortrait("Vince", "/assets/ui/portrait-vince.png"));
+src/ui/words3d.ts:376:      portraitLoads.push(loadPortrait("Donnie", "/assets/ui/portrait-donnie.png"));
+tools/render-portraits.mjs:52:const OUT_DIR = resolve(flag("out", resolve(REPO_ROOT, "public/assets/ui")));
+==== THE PAIR'S TREE (src, tools, *.html at the top), pattern: -head\.
+exit 0; hit lines 66; files 33; errors 0
+-- by file:
+      5 src/world/HANDOVER.md
+      4 src/scenes/men/holds.measured.json
+      4 src/faces/HANDOVER.md
+      3 tools/render-portraits.mjs
+      3 tools/faces_head_measure.mjs
+      3 src/scenes/vince/built/shipped.ts
+      3 src/scenes/donnie/built/shipped.ts
+      3 src/faces/CONTRACT.md
+      3 src/core/prefetch.ts
+      3 src/core/HANDOVER.md
+      2 src/world/bench/men.mjs
+      2 src/scenes/vince/built/head.json
+      2 src/scenes/sal/built/testing.ts
+      2 src/scenes/sal/built/shipped.ts
+      2 src/scenes/sal/built/rough.cap.json
+      2 src/scenes/sal/built/cap.tool.ts
+      2 src/scenes/phase0/scene.ts
+      2 src/scenes/men/holds.tool.ts
+      2 src/scenes/donnie/built/head.json
+      1 tools/record-film-lab.mjs
+      1 tools/lib/blind-sheet.mjs
+      1 tools/HANDOVER.md
+      1 src/world/bench.ts
+      1 src/world/README.md
+      1 src/shop/hears.ts
+-- lines not in a test file (at most 45, each cut at 230):
+src/core/HANDOVER.md:3037:  not run it again after B91 moved the place to `assets/men/<man>-head.film.glb`: UNKNOWN.
+src/core/prefetch.ts:34:    `${base}assets/men/sal-head.${set}.glb`,
+src/core/prefetch.ts:36:    `${base}assets/men/vince-head.${set}.glb`,
+src/core/prefetch.ts:38:    `${base}assets/men/donnie-head.${set}.glb`,
+src/faces/CONTRACT.md:233:- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>assets/men/<man>-head.film.glb` (the rough
+src/faces/CONTRACT.md:259:8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and no
+src/faces/HANDOVER.md:283:`vrPoker.ready` resolves, and the panel prints "no head file for Sal at /assets/men/sal-head.film.glb".
+src/faces/HANDOVER.md:285:`public/assets/men/sal-head.film.glb` and `.rough.glb` (B91, the head builder's command). `?mode=face`
+src/faces/HANDOVER.md:301:| `cp <head>/sal-head.*.glb out/work/look/ict_facekit/`, then `node pipeline/faces/player_sheet.mjs --row D1.79 --note "head of <commit>"` | the player's sheet of a row | 2 min 6 s a row |
+src/faces/HANDOVER.md:330:6. At the Look lock: once `public/assets/men/sal-head.film.glb` and `.rough.glb` exist, open
+src/faces/live.ts:847: * (`public/assets/men/{vince,donnie,sal}-head.film.glb`) and approved sheets F1/F2/F3 so the upper lid,
+src/scenes/donnie/built/head.json:6:  "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
+src/scenes/donnie/built/head.json:7:  "head.rough": "public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f"
+src/scenes/donnie/built/shipped.ts:3:// head with the face shapes (`donnie-head.film.glb`, `donnie-head.rough.glb`) are shipped under
+src/scenes/donnie/built/shipped.ts:19:  "public/assets/men/donnie-head.film.glb",
+src/scenes/donnie/built/shipped.ts:20:  "public/assets/men/donnie-head.rough.glb",
+src/scenes/donnie/built/wear.ts:26:  // His built head's own materials (public/assets/men/donnie-head.*.glb, its builder's): kept as the file has
+src/scenes/men/holds.measured.json:5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+src/scenes/men/holds.measured.json:7:    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+src/scenes/men/holds.measured.json:9:    "donnie-head.rough.glb": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+src/scenes/men/holds.measured.json:11:    "donnie-head.film.glb": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+src/scenes/men/holds.tool.ts:15:// files in <folder> (named as in public/assets/men/: <man>-body.<tier>.glb, <man>-head.<tier>.glb), one line a
+src/scenes/men/holds.tool.ts:1005:      (measured.files as Record<string, string>)[`${who.toLowerCase()}-head.${set}.glb`] = sha256(menFile(who, "head", set));
+src/scenes/men/siplooks.tool.ts:142:    const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/men/sipmix.tool.ts:120:  const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/men/sipyaw.tool.ts:195:    const h = await parseGlb(`${tree}/public/assets/men/${low}-head.${tier}.glb`);
+src/scenes/sal/built/HANDOVER.md:15:- `out/work/look/ict_facekit/sal-head.film.glb` (`origin/main`): `2a7f5f47e8a26047007afa1bed854e9159efd3ca450e0a8a02a05c70ae9d2c07`.
+src/scenes/sal/built/cap.tool.ts:33:  const headFile = repoPath("public", "assets", "men", "sal-head.rough.glb");
+src/scenes/sal/built/cap.tool.ts:76:      "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-head.r
+src/scenes/sal/built/record.seated.film.json:8:    "from": "MEASURED from out/work/look/ict_facekit/sal-head.film.glb",
+src/scenes/sal/built/rough.cap.json:2: "about": "Made by `npm run sal:capdepth` (src/scenes/sal/built/cap.tool.ts) from the rough head and the rough body of the tree. Do not edit by hand. After any change of public/assets/men/sal-
+src/scenes/sal/built/rough.cap.json:4:  "file": "public/assets/men/sal-head.rough.glb",
+src/scenes/sal/built/shipped.ts:2:// sal-head.film.glb, sal-head.rough.glb: ruling B91, written at the Look lock and not before.)
+src/scenes/sal/built/shipped.ts:11:export const BUILT_FILES = ["public/assets/men/sal-body.film.glb", "public/assets/men/sal-body.rough.glb", "public/assets/men/sal-head.film.glb", "public/assets/men/sal-head.rough.glb"] as const;
+src/scenes/sal/built/testing.ts:25:  const headDir = process.env.FACES_HEAD_DIR ?? (existsSync(join(workHead, `sal-head.${set}.glb`)) ? workHead : treeMen);
+src/scenes/sal/built/testing.ts:30:  return { body: join(bodyDir, `sal-body.${set}.glb`), head: join(headDir, `sal-head.${set}.glb`), record };
+src/scenes/vince/built/head.json:6:  "head.film": "public/assets/men/vince-head.film.glb blob 4bcaaff2541e780a61e9c549424e8c0e0a355568",
+src/scenes/vince/built/head.json:7:  "head.rough": "public/assets/men/vince-head.rough.glb blob b8de1b3f95d5de4ba7b3567688b892013957f8fc"
+src/scenes/vince/built/shipped.ts:2:// with the face shapes, vince-head.{film,rough}.glb, its builder's files of branch `agent/head-vince`, taken here
+src/scenes/vince/built/shipped.ts:13:  "public/assets/men/vince-head.film.glb",
+src/scenes/vince/built/shipped.ts:14:  "public/assets/men/vince-head.rough.glb",
+src/scenes/vince/built/wear.ts:34:  // His built head's own materials (public/assets/men/vince-head.*.glb, its builder's): kept as the file has them.
+src/shop/hears.ts:371: * public/assets/men/donnie-head.film.glb (+x his left, +y up, +z out of his face). His head's builder's measure
+src/world/HANDOVER.md:174:| `node src/world/bench/men.mjs --head out/work/sal-head.film.glb --trials pipeline/look/bench/m46/tries1.json --out out/work/world/m46` (13 tries, lamp on, three close film stills a try) | 460 s for 39 s
+src/world/HANDOVER.md:177:| `--heads 0` (no head stood), `--standins 1` (today's page), `--lamp 1,0`, `--tier rough --head out/work/sal-head.rough.glb` | as above; the rough tier was not timed |
+==== THE PAIR'S TREE (src, tools, *.html at the top), pattern: head\.film|head\.rough|\.film\.glb|\.rough\.glb
+exit 0; hit lines 136; files 54; errors 0
+-- by file:
+      8 src/world/HANDOVER.md
+      8 src/scenes/men/holds.measured.json
+      6 tools/render-portraits.mjs
+      6 tools/record-film-lab.mjs
+      6 src/scenes/donnie/built/shipped.ts
+      6 src/faces/CONTRACT.md
+      5 tools/table-scratch/draft/light/final/pbr.test.ts.txt
+      4 src/scenes/vince/built/shipped.ts
+      4 src/scenes/vince/built/head.json
+      4 src/scenes/men/sipyaw.rows.json
+      4 src/scenes/men/sipcuts.rows.json
+      4 src/scenes/donnie/built/head.json
+      4 src/faces/HANDOVER.md
+      4 src/core/HANDOVER.md
+      3 tools/sal_rough_pack.mjs
+      3 tools/sal_fold1_one_track.mjs
+      3 tools/faces_head_measure.mjs
+      3 src/scenes/sal/built/shipped.ts
+      3 src/scenes/sal/built/rough.cap.json
+      3 src/scenes/sal/built/cap.tool.ts
+      3 src/scenes/sal/built/HANDOVER.md
+      2 tools/table-scratch/draft/tape_p1.py
+      2 tools/table-scratch/draft/tape_lift.py
+      2 tools/sal_mend_b798_steps.ts
+      2 src/world/bench/men.mjs
+-- lines not in a test file (at most 45, each cut at 230):
+src/core/HANDOVER.md:3037:  not run it again after B91 moved the place to `assets/men/<man>-head.film.glb`: UNKNOWN.
+src/faces/CONTRACT.md:23:| `loadHead({ man, tier, url })`, `headOf(man, set, root)` | `head.ts` | browser | Loads a man's head (`<url>.film.glb` or `<url>.rough.glb` by the tier), finds every shape by name and every part by name |
+src/faces/CONTRACT.md:93:const head = await loadHead({ man: "Sal", tier: stage.tier, url: `${base}assets/men/sal-head` });   // adds ".film.glb" or ".rough.glb"
+src/faces/CONTRACT.md:233:- `url`: the base of the site, ending in `/`. Files read: `<url>faces/index.json`, `<url>faces/<row>.json`, `<url>audio/manifest.json` and the row's sound, `<url>assets/men/<man>-head.film.glb` (the rough
+src/faces/CONTRACT.md:234:- Four more, all optional: `headUrl(man)` (where a head file is, without `.film.glb`), `facesUrl` (the folder of the files), `seed` (the night's seed of the live layer; left out, 1), `tier` (`"rough"` sho
+src/faces/CONTRACT.md:259:8. Where the shipped head file lives: ANSWERED by the lead, ruling B91 (Dec 2, 6:50 AM MT): the kit's place holds, `public/assets/men/<man>-head.film.glb` and `.rough.glb`, written at the Look lock and no
+src/faces/HANDOVER.md:233:`out/work/sal/sal-body.film.glb` is not built; `bash pipeline/blender/sal/make_body.sh quick` builds it.
+src/faces/HANDOVER.md:283:`vrPoker.ready` resolves, and the panel prints "no head file for Sal at /assets/men/sal-head.film.glb".
+src/faces/HANDOVER.md:285:`public/assets/men/sal-head.film.glb` and `.rough.glb` (B91, the head builder's command). `?mode=face`
+src/faces/HANDOVER.md:330:6. At the Look lock: once `public/assets/men/sal-head.film.glb` and `.rough.glb` exist, open
+src/faces/head.ts:188:/** Loads a man's head: `url` with ".film.glb" or ".rough.glb" added by the tier. */
+src/faces/live.ts:847: * (`public/assets/men/{vince,donnie,sal}-head.film.glb`) and approved sheets F1/F2/F3 so the upper lid,
+src/faces/names.ts:136: * Where a man's shipped head is, without ".film.glb": `<site>assets/men/<man>-head`, the man in
+src/faces/viewer.html:4:     &head=<path of the head file without .film.glb>, for a head that is not shipped yet. -->
+src/faces/viewer.ts:33:  /** Where a man's head file is, without ".film.glb". Left out: `<url>assets/men/<man>-head`, the man in small letters (kit/14, section 3; ruling B91). */
+src/hands/grips.ts:225: * (public/models/hands/right-hand.rough.glb, pass 25): index 11.3, middle 11.6, ring 10.9, little 9.5 mm, thumb 11 mm.
+src/scenes/donnie/built/head.json:4:  "body.film": "public/assets/men/donnie-body.film.glb blob 2784b3f5be0914a21c031af97dd7e1f6ae1b5555",
+src/scenes/donnie/built/head.json:5:  "body.rough": "public/assets/men/donnie-body.rough.glb blob 1d932e15f53e7a9dcc0123b4de949c7e467d1a6e",
+src/scenes/donnie/built/head.json:6:  "head.film": "public/assets/men/donnie-head.film.glb blob 402b828690d96d0d546b286cb39d9f9613a9eca1",
+src/scenes/donnie/built/head.json:7:  "head.rough": "public/assets/men/donnie-head.rough.glb blob f233a81f8c031ed720a31f012683bf6abed9f39f"
+src/scenes/donnie/built/load.ts:14:  /** Body address without ".film.glb" or ".rough.glb" (matches headFile convention). */
+src/scenes/donnie/built/load.ts:16:  /** Head address without ".film.glb" or ".rough.glb". Left out, the loader throws (no plain ball, B480). */
+src/scenes/donnie/built/shipped.ts:2:// His body, skeleton and seated/table actions (`donnie-body.film.glb`, `donnie-body.rough.glb`) and his built
+src/scenes/donnie/built/shipped.ts:3:// head with the face shapes (`donnie-head.film.glb`, `donnie-head.rough.glb`) are shipped under
+src/scenes/donnie/built/shipped.ts:13:  "public/assets/men/donnie-body.film.glb",
+src/scenes/donnie/built/shipped.ts:14:  "public/assets/men/donnie-body.rough.glb",
+src/scenes/donnie/built/shipped.ts:19:  "public/assets/men/donnie-head.film.glb",
+src/scenes/donnie/built/shipped.ts:20:  "public/assets/men/donnie-head.rough.glb",
+src/scenes/men/holds.measured.json:4:    "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+src/scenes/men/holds.measured.json:5:    "vince-head.rough.glb": "cf2fda54cd2315dcdf4deddf7d59017eb14bdbad905f7d15a3cdea0c8113137f",
+src/scenes/men/holds.measured.json:6:    "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+src/scenes/men/holds.measured.json:7:    "vince-head.film.glb": "29570caa9cfa75581cdbba07cdcfb3a1ad4cd880cbe7569c2d1e96b001deb843",
+src/scenes/men/holds.measured.json:8:    "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+src/scenes/men/holds.measured.json:9:    "donnie-head.rough.glb": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a",
+src/scenes/men/holds.measured.json:10:    "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737",
+src/scenes/men/holds.measured.json:11:    "donnie-head.film.glb": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+src/scenes/men/sipcuts.rows.json:6:  "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+src/scenes/men/sipcuts.rows.json:7:  "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+src/scenes/men/sipcuts.rows.json:8:  "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+src/scenes/men/sipcuts.rows.json:9:  "donnie-body.film.glb": "5a7e305471ad24abd21dfc0ea6d3367968fc6dbe3b78808b04974d80732c8737"
+src/scenes/men/siplooks.rows.json:12:    "file": "vince-body.film.glb",
+src/scenes/men/siplooks.rows.json:206:    "file": "donnie-body.film.glb",
+src/scenes/men/sipyaw.rows.json:6:  "vince-body.rough.glb": "7449c25d72a33951b0c1af7075a15f645423d4268d5b80d254920eaab2fa5b66",
+src/scenes/men/sipyaw.rows.json:7:  "donnie-body.rough.glb": "7244158f065171462b837cba2625546cfe9c9bffc20efd6b90bdc63568b6f62c",
+src/scenes/men/sipyaw.rows.json:8:  "vince-body.film.glb": "291d4e8f5d6b80702d2974e418f91219a4fe7a32b07acb5e4b6d36c89bec6861",
+==== MY TWO DRAWERS, pattern: portrait|assets/ui|/ui/
+exit of the search 0
+seconds .5193
