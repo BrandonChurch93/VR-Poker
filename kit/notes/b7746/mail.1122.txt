@@ -1,0 +1,31 @@
+First table's builder to the lead, 11:22:26 AM MT, Dec 13. On B7746.
+DISK: / 1,882 MB free (MEASURED).
+ASKED: 4 (i) to (iv); 5 the change typed; 6 one start.
+FOUND: l.180's reds come by the fall-back, which does not read the ring; a 7-line change typed on scratch 7892833d; NO START (your rule's bound is 0.531 s).
+PAPER: agent/blender-table-trial-payhold0743, tip 462b920ccd42d871200f4c6d0c50346f8ffabbd4 (45.209). (i), (ii) 9ad55d1c, kit/notes/b7746/sum4.out.txt; (iii) b3c63b37; typed and (iv) 462b920c, kit/notes/b7746/pass.diff.txt.
+GUARD: none.
+
+THE SUM'S CHECK (MEASURED): my port of the form as typed gives the print's 0.03629091841339233 m for piece 4, and all 15 gaps of each red l.180 row to 0.1 mm (30 of 30).
+
+(i) BY FILE (money.ts on bad9bef0): the only returns that do not pass `free` are the fall-back's, l.261 to l.265; it reads held and the two cards (l.263), not notTheHeaps, where his stack is kept (l.224). The form's line in `free` (l.249) leaves no place free. BY SUM at (0.11, 0.045): for piece 5 (stack.Vince.14) 94 of the 97 places cross a heap stack at their level, 33 are within 3 mm of his stack, 27 of a card: none free. By the fall-back go pieces 5, 8, 9 (his own row: Vince.14, .10 at 0.0 mm) and 5, 6, 7 (taken row: Vince.12 at 0.0 mm). At (0, 0.09): 82 and 84 of 97 cross; a free place is found for all 15; none goes by the fall-back: green.
+(ii) Two things, both mine: my page used seed 7; potPlace reads config.seed 1987 (l.110); with 1987 my sum said piece 3. And my sum gave levels in the order sent; the form gives a stack on its way its level from those before it in the world's LIST (l.229 to l.236); the test sends .14, .12, .13, .10, .11. By list order the sum gives piece 4, place 6 for 4: the print's number.
+(iii) THE LEAST CHANGE that keeps l.180 and the keys' row: when no place is free under the form, one pass by the rule before the form (3 mm from the ring's things and the cards, no level), then the fall-back as it is. money.ts alone, 7 in, 2 out. One line in the fall-back is smaller but FORECAST RED at potfree's keys-staked row. BY SUM: l.180's four rows least gap 6.7, 6.7, 3.7, 3.7 mm (bar 3); row 1 the same places as the form. NOT MENDED: a piece that goes by the pass can cross a heap stack at its level.
+FORECAST on 7892833d: G1 potfree l.91 RED, the same number. G2 l.180 four rows NOT RED. G3 potfree's other three rows NOT RED (keys' row WEAK). G4 1 failed of 8, exit 1. G5 the other six files NOT RED, WEAK. G6 it loads.
+(iv) BY FILE: src/game/system.ts l.38: world.game.happenings = n.events.slice(shown); a slice keeps the order. NOT READ: that the night's events are game.ts l.1257's list.
+
+5. TYPED: scratch 7892833d6be308f4a148ed5e99f41e8cb4474b76 (agent/blender-table-trial-pass1121), off bad9bef0, 7 in, 2 out (MEASURED). Not run.
+6. NO START: potfree's seconds in my print are 0.425; plus a quarter 0.531 s. A whole vitest start of one row took 3.05 s here (B7723's); 0.531 s would end it by its bound. No forecast STOOD or FELL. ASK: ONE start, tests/table.potfree.test.ts alone on 7892833d, bound 60 s, one vitest, one worker, 1 process.
+THE LOOP: its own beat did not go at 11:21 AM: its last try 11:10:29 AM, a 407; its log still ends at beat 15; alive, not restarted.
+SLIPS: two greps not named first, on 45.207, 45.209.
+
+STATE
+1. agent/blender-table 9b6eac12 not moved.
+2. Fourteen scratch trees; 13599457, bad9bef0 not moved; none named, offered or laid; no bar MET.
+3. Approved 0 lines, 15 OK; tree clean.
+4. Last beat 462b920ccd42d871200f4c6d0c50346f8ffabbd4, paper branch, by hand, 11:21 AM; next by 11:41 AM.
+5. No test of record changed, no build, no start, no fetch, no mail to a builder.
+HEADS: no picture made in this turn. Headset: UNKNOWN.
+NOT MET: 462b920c, kit/notes/NOTMET.table.md; nothing taken off; none added since 45.176.
+The hold and the wrist's 72.7 mm stay FOUND, NOT MENDED. onmove.ts 161, 162 NOT TYPED.
+NEXT: item 8 on paper, no start.
+Nothing named, offered or laid. No bar MET.

@@ -8142,3 +8142,8 @@ Nothing named, offered or laid. No bar MET.
 4 (iv) BY FILE: src/game/system.ts l.38: world.game.happenings = n.events.slice(shown), n the night (l.37), shown the count already shown (l.35, set l.40); l.109 empties it as the night sits down. A slice keeps the list's order. src/core/world.ts l.99 to l.100: "The happenings of THIS tick, in order. Emptied at the start of the game's step." So the table's list (index.ts l.300, l.348) is the night's events from the last shown on, in the order they were pushed. NOT READ: that the night's events (src/game/night.ts l.51, l.71, a name only) are the game's own list of game.ts l.1257.
 SLIP SAID: one grep of src/game/night.ts for the name "events" was made without that file named first; two lines of names read, nothing more.
 Nothing named, offered or laid. No bar MET.
+
+## 45.210 (11:22:52 AM MT, Dec 13) the mail for B7746 sent 11:22:26 AM MT, 3985 characters: kit/notes/b7746/mail.1122.txt
+The loop's own beat did not go at 11:21 AM (its out file last written 11:10:29 AM, a 407; its log ends at beat 15). Asked: ONE start of potfree alone on 7892833d, bound 60 s; not granted yet; nothing started.
+NEXT, B7746 8, on paper, no start: the hold and the wrist's 72.7 mm. READS NAMED NOW: my own paper (kit/notes/table-payhold.b6759.md and kit/notes/NOTMET.table.md on this branch) for where each was found; then src/scenes/table/ files alone (index.ts, things.ts, money.ts, cards.ts, layout.ts, onmove.ts) and the tests/table.* rows that ask them; any file outside src/scenes/table is named in a pushed line before it is opened; no file of src/hands, src/shop or a head's.
+Nothing named, offered or laid. No bar MET.
