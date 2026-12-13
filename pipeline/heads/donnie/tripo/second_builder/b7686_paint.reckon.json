@@ -1,0 +1,461 @@
+{
+ "what": "B7686 5 (i): the paint step as a forecast; reading only; no start; the copy not opened",
+ "sets on A": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "film": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.film.glb",
+  "sha256_8": "db9ba1f1",
+  "bytes": 7731296,
+  "picture": "donnie_clay_face-colour.film",
+  "kind": "image/jpeg",
+  "pictureBytes": 469482,
+  "pictureSha256_8": "b0983c35",
+  "size": [
+   2048,
+   2048
+  ],
+  "material": "donnie_clay_face",
+  "materialsThatUseIt": [
+   "donnie_clay_face",
+   "donnie_clay_teeth"
+  ],
+  "headPoints": 12499
+ },
+ "rough": {
+  "file": "/tmp/w/j3/public/assets/men/donnie-head.rough.glb",
+  "sha256_8": "6d6ee6fb",
+  "bytes": 3489212,
+  "picture": "donnie_clay_face-colour.rough",
+  "kind": "image/png",
+  "pictureBytes": 445752,
+  "pictureSha256_8": "383c5e5e",
+  "size": [
+   1024,
+   1024
+  ],
+  "material": "donnie_clay_face",
+  "materialsThatUseIt": [
+   "donnie_clay_face",
+   "donnie_clay_teeth"
+  ],
+  "headPoints": 6785
+ },
+ "v of the fit": {
+  "correlation with A, v as it is": 0.417,
+  "with 1 - v": 0.114,
+  "taken": "v as it is"
+ },
+ "factor on the patch level to 0.89": {
+  "as the page stands (A), to 0.89": 3.6817,
+  "X1, to 0.89": 1.2588,
+  "X2, to 0.89": 1.2606
+ },
+ "fit rest places against the film mesh": {
+  "fit x y z least": [
+   -0.1183,
+   -0.22,
+   -0.1885
+  ],
+  "greatest": [
+   0.1271,
+   0.1652,
+   0.0576
+  ],
+  "film mesh least": [
+   -0.1267,
+   -0.22,
+   -0.2455
+  ],
+  "greatest ": [
+   0.1272,
+   0.1711,
+   0.0579
+  ],
+  "rough mesh least": [
+   -0.1272,
+   -0.22,
+   -0.2566
+  ],
+  "greatest  ": [
+   0.1288,
+   0.177,
+   0.0575
+  ]
+ },
+ "PATCH": {
+  "film picture": {
+   "distinctTexels": 2011,
+   "box cols": [
+    958,
+    1878
+   ],
+   "box rows": [
+    341,
+    1234
+   ],
+   "box cols 5 to 95 in 100": [
+    1040,
+    1854
+   ],
+   "box rows 5 to 95 in 100": [
+    386,
+    1172
+   ],
+   "meanAsLevels": [
+    212.4,
+    138.9,
+    132.6
+   ],
+   "linearLuminance": 0.3418,
+   "redOverGreenLinear": 2.563,
+   "blueOverGreenLinear": 0.9041,
+   "greatestLevel": [
+    232,
+    154,
+    146
+   ],
+   "at times as the page stands (A), to 0.89": {
+    "factor": 3.6817,
+    "meanAsLevels": [
+     375.7,
+     249.2,
+     238.4
+    ],
+    "texelsWithAChannelPast255": 1900,
+    "inAHundred": 94.48
+   },
+   "at times X1, to 0.89": {
+    "factor": 1.2588,
+    "meanAsLevels": [
+     235.2,
+     154.3,
+     147.4
+    ],
+    "texelsWithAChannelPast255": 1,
+    "inAHundred": 0.05
+   },
+   "at times X2, to 0.89": {
+    "factor": 1.2606,
+    "meanAsLevels": [
+     235.3,
+     154.4,
+     147.5
+    ],
+    "texelsWithAChannelPast255": 1,
+    "inAHundred": 0.05
+   }
+  },
+  "rough picture": {
+   "distinctTexels": 193,
+   "box cols": [
+    356,
+    965
+   ],
+   "box rows": [
+    19,
+    722
+   ],
+   "box cols 5 to 95 in 100": [
+    497,
+    818
+   ],
+   "box rows 5 to 95 in 100": [
+    127,
+    665
+   ],
+   "meanAsLevels": [
+    208.8,
+    132.9,
+    127.3
+   ],
+   "linearLuminance": 0.3181,
+   "redOverGreenLinear": 2.7192,
+   "blueOverGreenLinear": 0.9111,
+   "greatestLevel": [
+    229,
+    153,
+    145
+   ],
+   "at times as the page stands (A), to 0.89": {
+    "factor": 3.6817,
+    "meanAsLevels": [
+     369.6,
+     238.8,
+     229.2
+    ],
+    "texelsWithAChannelPast255": 175,
+    "inAHundred": 90.67
+   },
+   "at times X1, to 0.89": {
+    "factor": 1.2588,
+    "meanAsLevels": [
+     231.3,
+     147.7,
+     141.5
+    ],
+    "texelsWithAChannelPast255": 0,
+    "inAHundred": 0.0
+   },
+   "at times X2, to 0.89": {
+    "factor": 1.2606,
+    "meanAsLevels": [
+     231.4,
+     147.7,
+     141.6
+    ],
+    "texelsWithAChannelPast255": 0,
+    "inAHundred": 0.0
+   },
+   "nearestRoughPointMm: median, 95 in 100, greatest": [
+    3.66,
+    7.6,
+    10.94
+   ],
+   "distinctRoughPoints": 194,
+   "rest place box x, y, z (m)": [
+    [
+     0.0183,
+     0.1074
+    ],
+    [
+     -0.1197,
+     -0.0059
+    ],
+    [
+     -0.1268,
+     0.0347
+    ]
+   ]
+  }
+ },
+ "CHEEK": {
+  "film picture": {
+   "distinctTexels": 1527,
+   "box cols": [
+    939,
+    1941
+   ],
+   "box rows": [
+    250,
+    1892
+   ],
+   "box cols 5 to 95 in 100": [
+    963,
+    1432
+   ],
+   "box rows 5 to 95 in 100": [
+    408,
+    1071
+   ],
+   "meanAsLevels": [
+    219.4,
+    142.1,
+    134.6
+   ],
+   "linearLuminance": 0.3623,
+   "redOverGreenLinear": 2.6281,
+   "blueOverGreenLinear": 0.8886,
+   "greatestLevel": [
+    249,
+    245,
+    233
+   ],
+   "at times as the page stands (A), to 0.89": {
+    "factor": 3.6817,
+    "meanAsLevels": [
+     387.8,
+     254.6,
+     241.7
+    ],
+    "texelsWithAChannelPast255": 1515,
+    "inAHundred": 99.21
+   },
+   "at times X1, to 0.89": {
+    "factor": 1.2588,
+    "meanAsLevels": [
+     242.9,
+     157.8,
+     149.5
+    ],
+    "texelsWithAChannelPast255": 5,
+    "inAHundred": 0.33
+   },
+   "at times X2, to 0.89": {
+    "factor": 1.2606,
+    "meanAsLevels": [
+     243.1,
+     157.9,
+     149.6
+    ],
+    "texelsWithAChannelPast255": 5,
+    "inAHundred": 0.33
+   }
+  },
+  "rough picture": {
+   "distinctTexels": 151,
+   "box cols": [
+    477,
+    995
+   ],
+   "box rows": [
+    3,
+    948
+   ],
+   "box cols 5 to 95 in 100": [
+    493,
+    845
+   ],
+   "box rows 5 to 95 in 100": [
+    128,
+    361
+   ],
+   "meanAsLevels": [
+    216.5,
+    138.7,
+    131.9
+   ],
+   "linearLuminance": 0.347,
+   "redOverGreenLinear": 2.6869,
+   "blueOverGreenLinear": 0.8967,
+   "greatestLevel": [
+    249,
+    245,
+    233
+   ],
+   "at times as the page stands (A), to 0.89": {
+    "factor": 3.6817,
+    "meanAsLevels": [
+     382.7,
+     248.8,
+     237.1
+    ],
+    "texelsWithAChannelPast255": 145,
+    "inAHundred": 96.03
+   },
+   "at times X1, to 0.89": {
+    "factor": 1.2588,
+    "meanAsLevels": [
+     239.7,
+     154.0,
+     146.6
+    ],
+    "texelsWithAChannelPast255": 1,
+    "inAHundred": 0.66
+   },
+   "at times X2, to 0.89": {
+    "factor": 1.2606,
+    "meanAsLevels": [
+     239.8,
+     154.1,
+     146.7
+    ],
+    "texelsWithAChannelPast255": 1,
+    "inAHundred": 0.66
+   },
+   "nearestRoughPointMm: median, 95 in 100, greatest": [
+    3.07,
+    6.17,
+    8.89
+   ],
+   "distinctRoughPoints": 152,
+   "rest place box x, y, z (m)": [
+    [
+     0.0112,
+     0.1028
+    ],
+    [
+     -0.117,
+     -0.0058
+    ],
+    [
+     -0.0711,
+     0.0347
+    ]
+   ]
+  }
+ },
+ "film picture, patch over cheek": {
+  "linearLuminance": 0.9434,
+  "by channel R G B": [
+   0.9288,
+   0.9524,
+   0.969
+  ]
+ },
+ "film picture, CHEEK texels by distance to the nearest PATCH texel": {
+  "cheekTexels": 1527,
+  "the same texel": 1,
+  "within 4": 5,
+  "within 8": 41,
+  "within 16": 124,
+  "median": 56.4,
+  "greatest": 789.9
+ },
+ "rough picture, patch over cheek": {
+  "linearLuminance": 0.9167,
+  "by channel R G B": [
+   0.9224,
+   0.9114,
+   0.926
+  ]
+ },
+ "rough picture, CHEEK texels by distance to the nearest PATCH texel": {
+  "cheekTexels": 151,
+  "the same texel": 10,
+  "within 4": 19,
+  "within 8": 28,
+  "within 16": 44,
+  "median": 26.4,
+  "greatest": 319.8
+ },
+ "still A: CHEEK px within 3 px of a PATCH px": 142,
+ "forecast patch over cheek, the cheek left alone": {
+  "as the page stands (A); paint times 3.682 (as the page stands (A), to 0.89)": {
+   "s 0": 0.89,
+   "s 0.1": 0.825,
+   "s 0.2": 0.76
+  },
+  "as the page stands (A); paint times 1.259 (X1, to 0.89)": {
+   "s 0": 0.304,
+   "s 0.1": 0.298,
+   "s 0.2": 0.292
+  },
+  "as the page stands (A); paint times 1.261 (X2, to 0.89)": {
+   "s 0": 0.305,
+   "s 0.1": 0.298,
+   "s 0.2": 0.292
+  },
+  "X1; paint times 3.682 (as the page stands (A), to 0.89)": {
+   "s 0": 2.603,
+   "s 0.1": 2.413,
+   "s 0.2": 2.224
+  },
+  "X1; paint times 1.259 (X1, to 0.89)": {
+   "s 0": 0.89,
+   "s 0.1": 0.872,
+   "s 0.2": 0.853
+  },
+  "X1; paint times 1.261 (X2, to 0.89)": {
+   "s 0": 0.891,
+   "s 0.1": 0.873,
+   "s 0.2": 0.854
+  },
+  "X2; paint times 3.682 (as the page stands (A), to 0.89)": {
+   "s 0": 2.599,
+   "s 0.1": 2.41,
+   "s 0.2": 2.221
+  },
+  "X2; paint times 1.259 (X1, to 0.89)": {
+   "s 0": 0.889,
+   "s 0.1": 0.87,
+   "s 0.2": 0.852
+  },
+  "X2; paint times 1.261 (X2, to 0.89)": {
+   "s 0": 0.89,
+   "s 0.1": 0.872,
+   "s 0.2": 0.853
+  }
+ }
+}
