@@ -1,0 +1,244 @@
+B7705, PAPER A OF THE TABLE'S SECOND BUILDER, written 9:41:24 AM MT, Dec
+13: B7705 4 (i) to (iii) on both nights and B7697 5 (i) to (iii)
+for the 1987 night. 4 (iv) and (6) are not on this paper.
+THE ONE START of B7705 (5) is made (seed 1987, the ninth print as
+it stands); no retry. NOT CAST by the first table. Headset:
+UNKNOWN. Nothing MET, nothing chosen, nothing offered, nothing
+typed in any tree. FOUND, NOT MENDED. Reads named first, by round:
+b7705.reads.txt (79ab311a, 0d1482d1, 09a792b8).
+
+MY MISSES
+ 1. N4 FELL in one clause: one of seed 2's 18 pairs ends by a rise
+    and not by the pot being taken out (the pair of 67,913).
+ 2. N1 FELL on the 1987 night in C1: my book of the pot has the
+    row's count on 389 of 390 land rows (two stacks landed again
+    while still in my book: my rule of taking out missed them). C2,
+    V2 and H hold on 390 of 390. So on 1987 the book may hold one
+    stack too many on some ticks: its turns and places are
+    RECKONED WITH THAT FAULT. Seed 2: 200 of 200 on all four.
+ 3. I wrote "5 lines differ" of my runner before I read the count;
+    it was 7 (said in 0d1482d1).
+ 4. My search for the words holds and turns was too wide the first
+    time (cut at 60 lines); made again on three files (09a792b8).
+GUARD: nothing in B7705 found to differ from my papers.
+
+THE START: bash /tmp/b7705.sh (pushed as b7705.sh.txt), seed 1987
+on 07307998 detached, one process, the ninth print unchanged
+(sha256 2755de5f...05f8, checked by the runner); forecasts pushed
+first (79ab311a). 9:31:43 to 9:38:02 AM MT. EXIT 0; 377 s by the
+wall, Duration 375.06 s (Headset: UNKNOWN). Available column 7,179
+MB before, 6,593 at the least, 7,172 after; / 7,853 MB before,
+7,825 at the least, 7,849 after. Running 0 before and after; home
+7a5b884d, 0 changes, zz 0.
+ M1 to M8 STOOD: 377 s; the ticks print has b7688's sha256
+ (cdf2887c...aaaf) and the rise print's first 7 columns b7688's
+ (7794f47a...de60): the same night; 64 risings, 64 with a tie.
+
+THE RECKONING (python3 /tmp/b7705.py, rule and forecast pushed
+first as b7705.py.txt): a book of the pot's lying stacks kept from
+the land, rise and ticks rows; my own reckoning of the outline
+(things.ts l.393 to l.414; a stack 134 by 63 mm). CHECKED against
+the prints: seed 2, the book's count, its near ones, the near set
+and the height the pile's rule gives: 200 of 200 each; the outline
+yes or no: 680 of 680, twice. 1987: 389, 390, 390, 390 of 390;
+1,345 of 1,345, twice. Heights are compared as printed, to 0.01
+mm. Stacks that are not of the pot are not in the book (no near
+one of any land row is of another spot: 0 of 680, 0 of 1,345).
+
+4 (i) THE TURNS. For each landing with the lander's outline over a
+lying middle at its height, the lander turned in steps of 0.1
+degree; a turn CLEARS if its outline holds no lying middle at its
+height. Turns are of 180 (a box is the same turned by 180); a
+range "137.5 to 62.5" goes on through 180. "off": the least turn
+from its own to a clear one. RECKONED.
+ SEED 2: a clear turn for 37 of 37; NONE 0. By the lander's place:
+  10.72,29.28   12 landings  own 127.6  clear 37.4 to 68.1   off 59.5
+  64.44,-7.72    8           own 104.9  clear 17.8 to 53.4   off 51.5
+  -70.42,-23.44  5           own  99.5  clear 137.5 to 62.5  off 37.0
+  81.14,14.84    3           own 108.1  clear 157.1 to 95.0  off 13.1
+  81.14,14.84    1 (32,749)  own 108.1  clear 146.4 to 61.2  off 38.3
+  22.64,-65.93   2           own 116.9  clear 47.8 to 70.9   off 46.0
+  91.74,2.71     2           own 175.1  clear 176.0 to 70.5  off  0.9
+  86.17,36.28    1           own 114.3  clear 148.4 to 12.8  off 34.1
+  -92.20,-15.56  1           own 130.6  clear 160.7 to 20.8  off 30.1
+  -84.40,2.23    1           own 131.4  clear 19.2 to 65.1   off 66.3
+  21.41,-91.01   1           own 118.1  clear 143.9 to 81.8  off 25.8
+ 1987: a clear turn for 80 of 80; NONE 0. By range (landings):
+  37.4 to 68.1 off 59.5 (23); 17.8 to 53.4 off 51.5 (15); 137.5 to
+  62.5 off 37.0 (12); 157.1 to 95.0 off 13.1 (7); 47.8 to 70.9 off
+  46.0 (5); 19.2 to 65.1 off 66.3 (5); 148.4 to 12.8 off 34.1 (3);
+  146.4 to 61.2 off 38.3 (3); 176.0 to 70.5 off 0.9 (2); 162.0 to
+  30.9 off 31.4 (2); 143.9 to 81.8 off 25.8 (2); 160.7 to 20.8 off
+  30.1 (1).
+ SO: a turn alone ends each of the 37 (and of the 80) TAKEN BY
+ ITSELF: RECKONED. The lander's height does not change with its
+ turn (the rule asks of its middle). NOT RECKONED: what a turned
+ lander does to the landings after it (their heights hang on the
+ outlines over their middles), so whether one set of turns ends
+ all of a night at once is UNKNOWN. Whether two boxes at one height
+ still cut each other away from their middles: NOT RECKONED.
+
+4 (ii) WHERE NO TURN DOES: no such landing on either night (NONE 0
+of 37, 0 of 80). Reckoned all the same and kept in the raw files:
+for every one of the 37 and of the 80 another of the night's places
+with no stack on it clears on that tick. Seed 2, the nearest such:
+from 10.72,29.28 to -33.19,29.03 (43.91 mm off, at 761 mm); from
+64.44,-7.72 to 70.05,-30.41 (23.37 mm, at 779 or 785); from
+-70.42,-23.44 to -91.76,17.97 (46.59 mm, at 785 or 791).
+
+4 (iii) THE PAIRS: a landing of (i) whose lying stack does not rise
+on the next tick. Two lines a pair: tick, lander and its place x,z
+mm, the lying stack and its place; then the height mm, the way
+between the middles mm, the highest stack of the pot on that tick,
+the END (the first tick one of the two is taken out with the pot,
+or RISES), the ticks they lie so, and "bare": the ticks until a
+later lander lies higher over the middle of one of them. The ends
+are RECKONED from the kept land, rise and ticks rows; a tick in
+seconds is NOT READ.
+ SEED 2, 18 pairs:
+  13334 You.8      -70.42,-23.44  over Donnie.8   -61.44,27.60
+        h 785 way 51.82; top then 785; end 15662 out, 2328 ticks; bare 350
+  13682 Vince.14   81.14,14.84    over You.10     45.17,-34.63
+        h 785 way 61.17; top then 791; end 15662 out, 1980 ticks; bare 144
+  14108 You.7      86.17,36.28    over Donnie.9   91.74,2.71
+        h 791 way 34.02; top then 803; end 15662 out, 1554 ticks; bare 203
+  14307 Vince.9    -92.20,-15.56  over Donnie.4   -91.76,17.97
+        h 797 way 33.54; top then 803; end 15662 out, 1355 ticks; bare 1355
+  16315 Vince.13   10.72,29.28    over Vince.5    -15.29,9.50
+        h 749 way 32.67; top then 755; end 22654 out, 6339 ticks; bare 1030
+  20980 Donnie.13  64.44,-7.72    over Donnie.0   45.17,-34.63
+        h 773 way 33.10; top then 773; end 22654 out, 1674 ticks; bare 1674
+  32211 Vince.15   64.44,-7.72    over Donnie.11  45.17,-34.63
+        h 779 way 33.10; top then 785; end 33633 out, 1422 ticks; bare 230
+  32216 Vince.17   22.64,-65.93   over Donnie.11  45.17,-34.63
+        h 779 way 38.56; top then 785; end 33633 out, 1417 ticks; bare 225
+  32217 Vince.18   -70.42,-23.44  over Vince.16   -61.44,27.60
+        h 785 way 51.82; top then 785; end 33633 out, 1416 ticks; bare 534
+  32749 You.7      81.14,14.84    over Donnie.12  70.05,-30.41
+        h 785 way 46.59; top then 785; end 33633 out, 884 ticks; bare 884
+  34264 Sal.12     10.72,29.28    over Donnie.5   -15.29,9.50
+        h 749 way 32.67; top then 755; end 39447 out, 5183 ticks; bare 1449
+  38149 Vince.12   -70.42,-23.44  over Vince.3    -61.44,27.60
+        h 779 way 51.82; top then 779; end 39447 out, 1298 ticks; bare 1298
+  44503 Donnie.9   10.72,29.28    over Donnie.5   -15.29,9.50
+        h 749 way 32.67; top then 755; end 48546 out, 4043 ticks; bare 801
+  49126 Sal.13     10.72,29.28    over You.14     -15.29,9.50
+        h 749 way 32.67; top then 755; end 52448 out, 3322 ticks; bare 987
+  56310 Sal.3      -70.42,-23.44  over You.6      -61.44,27.60
+        h 785 way 51.82; top then 785; end 57688 out, 1378 ticks; bare 149
+  56456 Vince.14   81.14,14.84    over Donnie.5   45.17,-34.63
+        h 785 way 61.17; top then 791; end 57688 out, 1232 ticks; bare 1232
+  67913 You.17     64.44,-7.72    over You.15     45.17,-34.63
+        h 779 way 33.10; top then 779; end 68119 RISE, 206 ticks; bare 206
+  68524 You.19     91.74,2.71     over Sal.10     70.05,-30.41
+        h 791 way 39.59; top then 797; end 69813 out, 1289 ticks; bare 1289
+ 17 end with the pot taken out; 1 by a rise (67,913). They lie so
+ 206 to 6,339 ticks.
+ THE 1987 NIGHT, 29 pairs (with the fault of miss 2):
+  18293 Vince.5    91.74,2.71     over Donnie.8   70.05,-30.41
+        h 791 way 39.59; top then 797; end 18833 RISE, 540 ticks; bare 168
+  21101 You.0      10.72,29.28    over Donnie.11  -15.29,9.50
+        h 749 way 32.67; top then 755; end 25058 out, 3957 ticks; bare 792
+  23911 Vince.11   64.44,-7.72    over Donnie.10  45.17,-34.63
+        h 773 way 33.10; top then 773; end 25058 out, 1147 ticks; bare 1147
+  25723 You.1      10.72,29.28    over Donnie.13  -15.29,9.50
+        h 749 way 32.67; top then 755; end 30351 out, 4628 ticks; bare 750
+  29200 You.19     64.44,-7.72    over Donnie.0   45.17,-34.63
+        h 773 way 33.10; top then 773; end 30351 out, 1151 ticks; bare 1151
+  35934 Sal.13     -70.42,-23.44  over You.13     -61.44,27.60
+        h 785 way 51.82; top then 785; end 40541 out, 4607 ticks; bare 2487
+  38899 Donnie.20  86.17,36.28    over You.12     91.74,2.71
+        h 791 way 34.02; top then 803; end 40541 out, 1642 ticks; bare 9
+  38909 Donnie.22  -92.20,-15.56  over Vince.6    -91.76,17.97
+        h 797 way 33.54; top then 809; end 40541 out, 1632 ticks; bare 1632
+  55547 Donnie.18  64.44,-7.72    over Vince.9    45.17,-34.63
+        h 779 way 33.10; top then 779; end 57141 out, 1594 ticks; bare 306
+  55847 Sal.6      22.64,-65.93   over Vince.9    45.17,-34.63
+        h 779 way 38.56; top then 785; end 57141 out, 1294 ticks; bare 6
+  55850 Sal.7      -70.42,-23.44  over You.13     -61.44,27.60
+        h 785 way 51.82; top then 785; end 57141 out, 1291 ticks; bare 181
+  57774 Donnie.39  10.72,29.28    over You.14     -15.29,9.50
+        h 749 way 32.67; top then 755; end 62751 out, 4977 ticks; bare 1094
+  61132 Vince.0    91.74,2.71     over Donnie.5   70.05,-30.41
+        h 785 way 39.59; top then 797; end 62751 out, 1619 ticks; bare 156
+  61282 Sal.15     21.41,-91.01   over Sal.0      45.17,-34.63
+        h 791 way 61.18; top then 797; end 62751 out, 1469 ticks; bare 12
+  61297 Sal.19     86.17,36.28    over Vince.0    91.74,2.71
+        h 785 way 34.02; top then 797; end 62751 out, 1454 ticks; bare 145
+  66799 Sal.12     64.44,-7.72    over You.14     45.17,-34.63
+        h 779 way 33.10; top then 779; end 67984 out, 1185 ticks; bare 240
+  66900 Vince.17   -70.42,-23.44  over Donnie.18  -61.44,27.60
+        h 785 way 51.82; top then 785; end 67984 out, 1084 ticks; bare 230
+  66904 Vince.16   22.64,-65.93   over You.14     45.17,-34.63
+        h 779 way 38.56; top then 785; end 67984 out, 1080 ticks; bare 135
+  72092 Vince.19   -70.42,-23.44  over Vince.18   -61.44,27.60
+        h 785 way 51.82; top then 785; end 73249 out, 1157 ticks; bare 1157
+  84887 Vince.34   64.44,-7.72    over Sal.36     45.17,-34.63
+        h 779 way 33.10; top then 779; end 85760 out, 873 ticks; bare 873
+  85003 Sal.59     22.64,-65.93   over Sal.36     45.17,-34.63
+        h 779 way 38.56; top then 785; end 85760 out, 757 ticks; bare 757
+  85006 Sal.57     -70.42,-23.44  over Vince.31   -61.44,27.60
+        h 785 way 51.82; top then 785; end 85760 out, 754 ticks; bare 754
+  88932 Vince.28   64.44,-7.72    over Vince.2    45.17,-34.63
+        h 779 way 33.10; top then 779; end 89933 out, 1001 ticks; bare 176
+  88938 Vince.26   22.64,-65.93   over Vince.2    45.17,-34.63
+        h 779 way 38.56; top then 785; end 89933 out, 995 ticks; bare 170
+  89114 Sal.18     81.14,14.84    over Vince.0    70.05,-30.41
+        h 785 way 46.59; top then 791; end 89933 out, 819 ticks; bare 819
+ 102757 Vince.53   -70.42,-23.44  over Vince.32   -61.44,27.60
+        h 785 way 51.82; top then 785; end 104126 out, 1369 ticks; bare 1369
+ 111877 Sal.52     64.44,-7.72    over You.11     45.17,-34.63
+        h 779 way 33.10; top then 779; end 112415 out, 538 ticks; bare 538
+ 117281 Sal.53     64.44,-7.72    over Sal.22     45.17,-34.63
+        h 779 way 33.10; top then 779; end 118872 out, 1591 ticks; bare 1591
+ 117675 Vince.21   22.64,-65.93   over Sal.22     45.17,-34.63
+        h 779 way 38.56; top then 785; end 118872 out, 1197 ticks; bare 1197
+ 28 end with the pot taken out; 1 by a rise (18,293). They lie so
+ 538 to 4,977 ticks.
+ WHICH PAIR, seed 2, BY RULE AND NOT BY A LOOK: the soonest is that
+ of tick 13,334: You.8 at -70.42,-23.44 over Donnie.8 at
+ -61.44,27.60, both at 785 mm, the highest of the pot on that tick,
+ 51.82 mm between their middles; bare 350 ticks (to 13,683), lying
+ so to 15,661. Where the seat is against the pot is NOT READ by me,
+ so "shows best from the seat" is UNKNOWN until it is drawn. MY
+ DEFAULT for (6): this pair, on ticks 13,340 and 13,600. The pair
+ that is bare the longest of the early ones: 14,307 (Vince.9 over
+ Donnie.4 at 797 mm, 33.54 mm between middles, bare 1,355 ticks).
+
+B7697 5 FOR THE 1987 NIGHT, MEASURED from
+b7705.potcast.07307998.s1987.land.txt (sha256 ddeb15a2...3d08, 390
+rows) by python3 /tmp/b7697.py (b7705.s1987.read.raw.txt):
+ (i) the most stacks lying in the pot at one time: 36, first at
+  tick 61,640 (counted by the probe on each of 122,309 ticks).
+ (ii) 390 landings at 36 flat places, on 13 heights (743 to 815 mm
+  by 6); 0 stacks took the word pot while lying. x,z mm, count:
+  -15.29,9.50      23   64.44,-7.72      15   -17.42,-91.86     3
+  -35.27,-7.21     23   -61.44,27.60     12   -60.60,-71.20     3
+  0.00,0.00        23   -70.42,-23.44    12   -91.76,17.97      3
+  10.72,29.28      23   22.64,-65.93     12   -92.20,-15.56     3
+  5.32,-24.89      23   -38.53,-70.68    10   0.55,-93.50       3
+  -33.19,29.03     21   70.05,-30.41     10   21.41,-91.01      3
+  -9.11,-46.74     21   81.14,14.84      10   83.74,-41.60      3
+  35.54,-18.90     21   -84.40,2.23       8   86.17,36.28       3
+  -53.97,-1.69     20   -69.81,62.20      6   89.30,-27.70      3
+  46.54,20.65      20   23.65,-83.02      5   83.11,42.83       2
+  45.17,-34.63     17   -57.86,-68.94     4   -93.48,-1.99      1
+  -30.23,-54.54    16   91.74,2.71        4   46.00,-81.40      1
+  34 of the 36 are seed 2's 34 places; the 2 others: -93.48,-1.99
+  and 46.00,-81.40.
+ (iii) the lander's outline over a lying middle at its height: 80;
+  a lying outline over the lander's middle at its height: 0; at any
+  height 367 and 367; no stack near 23; a fellow of the same tick
+  0; within 0.001 mm and not the same number 0. Of the 80, 51 give
+  the rising of the next tick (the 51 risings that are not steps,
+  51 of 51) and 29 do not. The 80 by the lander's place (of all
+  landings there), the same 10 places as on seed 2: 10.72,29.28 23
+  of 23; 64.44,-7.72 15 of 15; -70.42,-23.44 12 of 12; 81.14,14.84
+  10 of 10; 86.17,36.28 3 of 3; -92.20,-15.56 3 of 3; 22.64,-65.93
+  5 of 12; -84.40,2.23 5 of 8; 91.74,2.71 2 of 4; 21.41,-91.01 2
+  of 3 (counted from the (ii) lines of b7705.s1987.turns.raw.txt).
+
+UNKNOWN: any other seed; what a turned lander does to the later
+landings; partial cuts of two boxes at one height; a tick in
+seconds; where the seat is against the pot; the game as joined in
+a headset. N, C and OLD stay scratch.

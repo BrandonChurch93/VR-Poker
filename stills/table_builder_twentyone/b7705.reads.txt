@@ -82,3 +82,20 @@ ROUND 2 NAMED at 9:39:42 AM MT, nothing of it made yet. No start.
     tools/still.mjs in the home tree.
  c. the paper b7705.paper.txt is written of my raw outputs; no
     new reading.
+
+ROUND 2 MADE by 9:39:46 AM MT. a. the two words in the three
+files: PILE_TALLY and one of them on one line at things.ts l.396,
+407, 430 and tests/table.letgo.test.ts l.375 alone. b. names
+read; tools/still.mjs has 53 lines. c. the paper is written now.
+
+ROUND 3 NAMED at 9:40:39 AM MT, nothing of it made yet. No start.
+ a. B7705 4 (iv), by git show at 07307998, 200 letters a line:
+    letgo.ts l.49, l.118, l.470 to l.492; things.ts l.525 to
+    l.529, l.540 to l.543, l.559 to l.562, l.580 to l.587, l.607
+    to l.609, l.629 to l.632, l.1495 to l.1498;
+    tests/table.letgo.test.ts l.32, l.370 to l.376, l.676 to
+    l.696, l.766, l.782 to l.783, l.833, l.845 to l.847.
+ b. for B7705 (6): tools/still.mjs l.1 to l.53 (home tree); the
+    names in /home/user/stills/b7417 and in /home/user/probes
+    (KEY left out, 40 lines each at most); /tmp/flatdraw2.sh l.1
+    to its end.
