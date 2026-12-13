@@ -16,3 +16,24 @@ ROUND 1, named at 11:32:19 AM MT, before any of it is made
  1b. then the lines so found, by number, with up to 6 lines after
      each, in my own papers only.
  Nothing else is read in this round.
+
+ROUND 1 as made, written at 11:33:57 AM MT
+ 1a made: 63 files of mine hold the words (this file among them);
+  most hold them in their head lines alone. 1b made for 18 places
+  in 14 papers (b6883.way, b7525, b7546, b7553, b7575, b7584,
+  b7611, b7622, b7627, b7634, b7640, b7715, b7740), 7 lines each.
+  The mail on B7752 went at 11:33 AM MT by the clock read after it.
+
+ROUND 2, named at 11:33:57 AM MT, before any of it is made
+ 2a. my own papers, by number: b6883.way.paper.txt l.130 to 163;
+     b7640.paper.txt l.60 to 130; b7634.paper.txt l.100 to 160;
+     b7715.paper.txt l.90 to 135; b7622.paper.txt l.150 to 170.
+ 2b. BY FILE on the joined top 07307998, by git show and sed:
+     src/scenes/table/things.ts l.415 to 440 and l.560 to 660 (the
+     pile's rule and what the world does to a thing at rest);
+     src/scenes/table/money.ts l.100 to 125 (the heap's places).
+ 2c. a search on 07307998 (name and line number alone) of
+     src/scenes/table/things.ts for "layAt" and "pileUnderAt", and
+     of tests/ for the file names that hold "pairs" or "cross"
+     (git grep -l, names alone, KEY names left out).
+ Nothing else is read in this round.
