@@ -1,0 +1,145 @@
+2:18:20 AM root 1934 MB
+==== A. *.md under pipeline/mouth: 502; that hold (D6): 100; (D7): 100
+-- the first 12 and the last 12 by name, with the lines that hold (D6) and (D7):
+pipeline/mouth/trials/b6374/RESULT_b6374.md:7
+pipeline/mouth/trials/b6374/WORDS_b6374.md:4
+pipeline/mouth/trials/b6488/WORDS_b6488.md:1
+pipeline/mouth/trials/b6510/WORDS_b6510.md:1
+pipeline/mouth/trials/b6522/WORDS_b6522.md:1
+pipeline/mouth/trials/b6596/WORDS_b6596.md:1
+pipeline/mouth/trials/b6696/RESULT_b6696.md:1
+pipeline/mouth/trials/b6697/RESULT_b6697.md:1
+pipeline/mouth/trials/b6754/CHOICE_b6766.md:6
+pipeline/mouth/trials/b6777/RESULT_C_b6777.md:1
+pipeline/mouth/trials/b6777/WORDS_C_b6777.md:1
+pipeline/mouth/trials/b6803/RESULT_D_b6803.md:1
+   ...
+pipeline/mouth/trials/b7520/WORDS_b7520.md:1
+pipeline/mouth/trials/b7529/PAPER_b7529.md:1
+pipeline/mouth/trials/b7529/WORDS2_b7529.md:1
+pipeline/mouth/trials/b7529/WORDS_b7529.md:1
+pipeline/mouth/trials/b7538/PAPER_b7538.md:1
+pipeline/mouth/trials/b7543/PAPER_b7543.md:1
+pipeline/mouth/trials/b7548/PAPER_b7548.md:1
+pipeline/mouth/trials/b7552/PAPER_b7552.md:1
+pipeline/mouth/trials/b7557/PAPER_b7557.md:1
+pipeline/mouth/trials/b7564/PAPER_b7564.md:1
+pipeline/mouth/trials/b7572/PAPER_b7572.md:1
+pipeline/mouth/trials/b7576/WORDS_b7576.md:4
+==== B. lines that hold (D1), (D2), (D3), (D4), (D5), (D6), (D7) at least four together, or (D6) with: is, asks, reads, says, means, bar: 7
+pipeline/mouth/trials/b6374/WORDS_b6374.md:33:  So (D6): NOT MET at 0.4, by 1 to 8 px in a cell, all of part 2 or part 5. Over 8 px apart in a cell is a red I do not forecast.
+pipeline/mouth/trials/b6754/CHOICE_b6766.md:28:(the count (D6) reads), MEASURED in that one run at frame 46:
+pipeline/mouth/trials/b6777/WORDS_C_b6777.md:43:is the count b6374 gave as c1 0, c2 9, c3 12, c4 3 at frame 46 (the count (D6) reads). The reader also prints px of
+pipeline/mouth/trials/b7019/RESULT_b7019.md:46:1. (D6): c2 9, c3 12, c4 3 against 0 (frame 46, rough, b6374). 19 of the 24 (c2 8, c3 9, c4 2) are the count rule's known
+pipeline/mouth/trials/b7091/RESULT_b7091.md:61:1. (D6) and (D7): nothing moves. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4, as worded. C12 read colour, at
+pipeline/mouth/trials/b7576/WORDS_b7576.md:7:ONE reader, files_b7576.sh, pushed before it runs, run ONCE. It reads my own pushed papers (*.md under pipeline/mouth) and nothing else: not the pair, no head's file, no src. It prints where (D6), (D7) and c1 to c4 are worded, the found list's and 4 (b)'s lines of PAPER_b7445.md, and the last numbers set beside (D6) and (D7). Its print goes to out/files_1.txt, pushed as it
+pipeline/mouth/trials/b7576/WORDS_b7576.md:14:- (L1) (D6) is worded in a paper of mine with the limit of 32 on the same line or the next: trust 7 in 10. Papers that hold "(D6)": 40 (15 to 120).
+-- (D7) with: is, asks, reads, says, means, as worded: 6
+pipeline/mouth/trials/b6754/CHOICE_b6766.md:103:the counts below against 0, so NOT MET at c2, c3 and c4 still. (D7) is not touched by it.
+pipeline/mouth/trials/b7019/RESULT_b7019.md:55:4. (D7): c1 2, c2 10, c3 1, c4 1 against 0: 14 px of exactly [0, 0, 0], each the lining's by the paint. Why they are
+pipeline/mouth/trials/b7091/RESULT_b7091.md:61:1. (D6) and (D7): nothing moves. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4, as worded. C12 read colour, at
+pipeline/mouth/trials/b7101/RESULT_b7101.md:57:   under the words proposed in RESULT_b7035.md). None counts against (D7): their plain colours are 70, 41, 33;
+pipeline/mouth/trials/b7209/RESULT_b7209.md:58:| 1 | the dark of Vince's opening: part 5's point colour 10, 2, 2 and the light's 0.11; with it (D7) | frame 46: the lining's px under luma 12 are 128 of 144; in the lead's box 173 px under Lum 12 plain, 49 with part 5 lifted; (D7): 2 px of [0, 0, 0] at c1 (10, 1, 1 at c2 to c4) | a change in the head's file (sculpt.json line 175) or in src/world/lights.ts; neither is mi
+==== C. c1 to c4: names found:       2 c1_b7118;      3 c1_b7166;      3 c1_seat;     78 c2_seat;     95 c3_seat;     48 c4_draws;
+-- lines that hold c1, c2, c3 and c4 together: 22; the first 8 and the last 10 by name:
+pipeline/mouth/trials/b6374/RESULT_b6374.md:22:| (D6) | px of parts 1 to 5 apart from the opening: c1 0, c2 9, c3 12, c4 3, against 0 | MET in c1; NOT MET in c2, c3, c4; c2 and c3 over my red line of 8 |
+pipeline/mouth/trials/b6374/RESULT_b6374.md:23:| (D7) | px of exactly [0, 0, 0] in the opening's box grown 4 px: c1 2, c2 10, c3 1, c4 1, against 0 | NOT MET in each |
+pipeline/mouth/trials/b6374/WORDS_b6374.md:13:  c1 the seat's eye (0, 1.20, 0.90) at 70 degrees; c2 that eye 0.20 m right; c3 0.20 m left; c4 the draws' eye (0, 1.25, 0.898) at 70;
+pipeline/mouth/trials/b6754/CHOICE_b6766.md:13:- c1 the seat's eye (0, 1.20, 0.90) at 70 degrees; c2 that eye 0.20 m right; c3 0.20 m left; c4 the draws' eye (0, 1.25, 0.898) at 70
+pipeline/mouth/trials/b6754/CHOICE_b6766.md:29:- c1 0, c2 9, c3 12, c4 3
+pipeline/mouth/trials/b6777/RESULT_C_b6777.md:28:| frame | jawOpen | c1 the seat's eye | c2 0.20 m right | c3 0.20 m left | c4 the draws' eye |
+pipeline/mouth/trials/b6777/RESULT_C_b6777.md:98:result_c_b6777.py | t.15 | frame 15: c1 0, c2 1, c3 3, c4 0
+pipeline/mouth/trials/b6777/RESULT_C_b6777.md:99:result_c_b6777.py | t.9 | frame 9: c1 0, c2 1, c3 1, c4 1
+   ...
+pipeline/mouth/trials/b6803/WORDS_D_b6803.md:90:- (G2) Frame 46's four counts by this drawer are 0, 9, 12, 3 (c1, c2, c3, c4), b6374's own.
+pipeline/mouth/trials/b7019/RESULT_b7019.md:55:4. (D7): c1 2, c2 10, c3 1, c4 1 against 0: 14 px of exactly [0, 0, 0], each the lining's by the paint. Why they are
+pipeline/mouth/trials/b7035/RESULT_b7035.md:31:(R1) HELD: the counts come again, [0, 0, 0] c1 2, c2 10, c3 1, c4 1. (R2) HELD: 14 of 14 pass the rule in the lining's
+pipeline/mouth/trials/b7035/RESULT_b7035.md:35:- the lining's px under luma 12: c1 128 of 144, c2 127 of 152, c3 140 of 148, c4 118 of 128; its middle luma 1.2, 2.4,
+pipeline/mouth/trials/b7035/RESULT_b7035.md:52:Count under them: c1 0, c2 9, c3 12, c4 3 (MEASURED again, (R1)).
+pipeline/mouth/trials/b7035/RESULT_b7035.md:58:Count under them: c1 0, c2 1, c3 3, c4 1 (by b6428's pushed print: the 19 have their own part nearest in 4 to 63 of 64
+pipeline/mouth/trials/b7035/RESULT_b7035.md:64:count would be c1 0, c2 0, c3 2, c4 1: it hides c2 (504, 545) and c3 (497, 527).
+pipeline/mouth/trials/b7035/WORDS23_b7035.md:27:| (R1) | b6374's counts come again: [0, 0, 0] c1 2, c2 10, c3 1, c4 1; apart c1 0, c2 9, c3 12, c4 3 |
+pipeline/mouth/trials/b7113/RESULT_b7113.md:18:Cells: c1 the seat's own eye; c2 0.20 m right; c3 0.20 m left; c4 the draws' eye (0, 1.25, 0.898).
+pipeline/mouth/trials/b7209/RESULT_b7209.md:60:| 3 | (D6), with faces 8765, 8772, 11358 | c1: 0 px apart from the opening (MET at the seat's own eye). c2, c3, c4 (the eye 0.20 m right, 0.20 m left, the draws' eye): 9, 12, 3 px; 1, 3, 1 under the words I proposed in b7035. The three faces: 1 px each, all at c3 | the head's builder's file; he STATES they lie 8.4 units or more behind the skin and names no change | LEAVE
+==== D. the last 40 lines by name that hold (D6) or (D7) with a number beside c2, c3 or c4:
+pipeline/mouth/trials/b7365/RESULT_b7365.md:43:  READ. (D7) stays NOT MET c1 to c4 as worded; its read was on rough.
+pipeline/mouth/trials/b7365/RESULT_b7365.md:72:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The trial of the lining's colour on film CLOSED, NOT MET. The
+pipeline/mouth/trials/b7365/WORDS_b7365.md:12:Of all on my NOT MET list only (D7) holds px at the seat's own eye (c1): 2 px of exactly 0, 0, 0 on ROUGH, at (498, 531)
+pipeline/mouth/trials/b7365/WORDS_b7365.md:13:and (579, 532), both the lining's (b7035). (D6)'s 24 px and the faces lie at c2, c3, c4, eyes beside the seat; c1 has 0.
+pipeline/mouth/trials/b7365/WORDS_b7365.md:14:(D7) at c1 was never read on FILM in a paper of mine. The step: read it there, on the kept control still, and in my COPY
+pipeline/mouth/trials/b7377/RESULT_b7377.md:77:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The trial of the lining's colour on film CLOSED, NOT MET. The
+pipeline/mouth/trials/b7383/RESULT_b7383.md:103:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part 4's
+pipeline/mouth/trials/b7390/RESULT_b7390.md:88:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part 4's
+pipeline/mouth/trials/b7398/RESULT_b7398.md:79:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part 4's
+pipeline/mouth/trials/b7403/RESULT_b7403.md:45:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part
+pipeline/mouth/trials/b7406/RESULT_b7406.md:82:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part
+pipeline/mouth/trials/b7408/RESULT_b7408.md:70:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part
+pipeline/mouth/trials/b7419/RESULT_b7419.md:71:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET.
+pipeline/mouth/trials/b7430/RESULT_b7430.md:70:(D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET.
+pipeline/mouth/trials/b7438/PAPER_b7438.md:98:another builder or to a reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour
+pipeline/mouth/trials/b7445/PAPER_b7445.md:92:limit of 32 not changed, none proposed. No word from me to another builder or to a reader. (D6) NOT MET c2, c3,
+pipeline/mouth/trials/b7445/PAPER_b7445.md:93:c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part 4's colour closed
+pipeline/mouth/trials/b7449/PAPER_b7449.md:59:none proposed. No word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as
+pipeline/mouth/trials/b7460/PAPER_b7460.md:88:word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not
+pipeline/mouth/trials/b7470/PAPER_b7470.md:67:or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the list of
+pipeline/mouth/trials/b7479/PAPER_b7479.md:84:another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the
+pipeline/mouth/trials/b7484/PAPER_b7484.md:93:of 32 not changed. No word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to
+pipeline/mouth/trials/b7493/PAPER_b7493.md:116:changed. No word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as
+pipeline/mouth/trials/b7505/PAPER_b7505.md:96:32 not changed. No word from me to another builder or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4
+pipeline/mouth/trials/b7511/PAPER_b7511.md:129:MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the list of PAPER_b7445.md; /tmp/b7419's
+pipeline/mouth/trials/b7511/WORDS_b7511.md:44:4 (b) of B7445 on paper, not granted. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. The limit of 32 not changed. No line under src. No head's file opened. Nothing named, offered or laid. Nothing called MET on scratch.
+pipeline/mouth/trials/b7520/PAPER_b7520.md:137:or reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Found, not mended: the list of
+pipeline/mouth/trials/b7520/WORDS_b7520.md:29:4 (b) of B7445 on paper, not granted. B588 (1) not moved. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No line under src. No head's file opened. No process stopped. Nothing named, placed, offered or laid.
+pipeline/mouth/trials/b7529/PAPER_b7529.md:68:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. No line under src pushed. No head's file opened or changed. No second start; no film. No process stopped; /tmp/wt26 and its vite stay as they are (th
+pipeline/mouth/trials/b7529/WORDS2_b7529.md:51:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named beyond the print. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No line under src pushed. No head's file opened or changed. No second start. Nothing named, placed, offered or laid.
+pipeline/mouth/trials/b7529/WORDS_b7529.md:23:4 (b) of B7445 on paper, not granted. B588 (1) not moved. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No line under src. No head's file opened. No process stopped; /tmp/wt26 and its vite stay as they are; no tool of mine asks port 4607. Nothing named, placed, offered or laid.
+pipeline/mouth/trials/b7538/PAPER_b7538.md:86:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named. Nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No start. No line under src. No head's file opened or changed. No process stopped; /tmp/wt26 and its vite as they are; no tool of mine asks port 4607. No word to another builder or rea
+pipeline/mouth/trials/b7543/PAPER_b7543.md:75:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading; no mend; no cause named; no cost in time MEASURED. Nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Limit of 32 not changed. No second start; processes left 0. No line under src. No head's file opened or changed. No film. Neither the group nor film's head is named for rough. No proc
+pipeline/mouth/trials/b7548/PAPER_b7548.md:85:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading, no mend, no cause named, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. No start. No line under src; none typed. No head's file opened or changed. No film. Neither the group nor film
+pipeline/mouth/trials/b7552/PAPER_b7552.md:82:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading, no mend, no cause named, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. The ONE start is spent; no second. No line under src; lights.ts and headcast.ts not written. No head's file op
+pipeline/mouth/trials/b7557/PAPER_b7557.md:60:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading, no mend, no cause named past the lines, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. No start. No line under src. No head's file opened or changed. No film. Neither the group nor f
+pipeline/mouth/trials/b7564/PAPER_b7564.md:57:4 (b) of B7445 on paper, not granted. B588 (1) not moved. A reading, no mend, no cause named past the lines, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. Neither ON nor HEADS ALONE typed; no limit and no test of record changed. No start. No line und
+pipeline/mouth/trials/b7572/PAPER_b7572.md:24:B588 (1) not moved. A reading, no mend, no cause named past the lines, no cost in time MEASURED, nothing MET. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. Limit of 32 not changed. No start. No line under src. No head's file opened or changed. No film. No process stopped; no tool of mine asks port 4607. No word t
+pipeline/mouth/trials/b7576/WORDS_b7576.md:7:ONE reader, files_b7576.sh, pushed before it runs, run ONCE. It reads my own pushed papers (*.md under pipeline/mouth) and nothing else: not the pair, no head's file, no src. It prints where (D6), (D7) and c1 to c4 are worded, the found list's and 4 (b)'s lines of PAPER_b7445.md, and the last numbers set beside (D6) and (D7). Its print goes to out/files_1.txt, pushed as it
+pipeline/mouth/trials/b7576/WORDS_b7576.md:16:- (L3) The entries: for (D6) at c2, c3 and c4 a next step each, all three in a file that is not mine (the head's builder's, the light's or the look's); for (D7) I will say "no next step seen" for 2 of the 4 (0 to 4). Trust 5 in 10.
+==== E. PAPER_b7445.md: its heads, and its lines that hold 4 (b), HALF, found or FOUND: 14
+1:# B7445: the paper of 4 (a), by file, and of 4 (b), the ONE start on paper, not started
+7:## Falls and faults first
+19:## Lines opened, counted
+28:## 4 (a) A means other than a shadow map, on rough, on the pair
+53:3. No other means found by the search (search 1's 22 lines). The rough-only line near there (1355, 1466 to
+57:## 4 (b) ON PAPER, not started: the ONE start that would measure the cost on rough, off against on
+82:  rough's whole frame in draws or triangles: NOT READ (a search of the tests by the word found budgets of
+88:## Standing
+94:by paper as not borne out; not MET. FOUND, NOT MENDED: faces 8765, 8772, 11358, 9457; part 5's point colour on
+99:## Added at 10:33 PM MT (the lines above are left as they stand)
+103:- The api.ts lines 181, 375, 413 and 457 named in 4 (b) were seen by search, one line each, not opened round.
+105:## Added at 11:07 PM MT on B7470 6 (i): the copy and the check of 4 (b) (the lines above are left as they stand)
+107:What these lines replace in 4 (b): "The same copy /tmp/b7419, the same one line, checked against the pair
+127:  found (must be 1, node_modules). Hash time a forecast: 10 s, low 2, high 60; bound 60 s a run.
+==== F. roads ruled shut or parked, the last line by name that holds each word with (D6) or (D7) or NOT MET or CLOSED or parked:
+-- lining: 39
+pipeline/mouth/trials/b7438/PAPER_b7438.md:98:another builder or to a reader. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. The lining's colour
+pipeline/mouth/trials/b7445/PAPER_b7445.md:93:c4; (D7) NOT MET c1 to c4 as worded. The lining's colour trial on film CLOSED, NOT MET. Part 4's colour closed
+-- gums: 8
+pipeline/mouth/trials/b5778/RESULT_step.md:11:- **(S2) NOT MET.** The one gums triangle found under the stair, 42123, holds rows 23940, 23934, 23933: all three are moved rows; none is a row
+pipeline/mouth/trials/b6374/RESULT_b6374.md:70:| (D6), beside the row: a KNOWN EDGE of the count rule | of the 24 px apart from the opening (c2 9, c3 12, c4 3), 19 (tongue 17, gums 2) have their own part's face nearest the eye in 4 to 63 of the 64 cells; the other cells are "seam" triangles (451 triangles of mixed parts, painted in no still), which cut them off from the opening | the rule's words are NOT changed; (D6
+-- lower set: 5
+pipeline/mouth/trials/b7269/PROPOSAL_b7269.md:78:lower set parked; proposals 2, 3, 4 not taken. Sheet 20 (ae8088be9021070beea81ca49584e407fa19adfb) goes to no one until the
+pipeline/mouth/trials/b7288/RESULT_b7288.md:93:(four free draws). N2, N3, C6 CLOSED unread, not met. The lower set parked; proposals 2, 3, 4 not taken. Sheet 20
+-- weight over 1: 0
+-- 0\.278: 0
+-- part 5: 35
+pipeline/mouth/trials/b7430/RESULT_b7430.md:72:part 5's point colour on Vince at C6.21 (LEAVE); the test's 2 red rows of 7; the sheet tool's lot. N2, N3, C6
+pipeline/mouth/trials/b7438/PAPER_b7438.md:100:faces 8765, 8772, 11358, 9457; part 5's point colour on Vince at C6.21 (LEAVE); the test's 2 red rows of 7; the
+-- limit of 32: 6
+pipeline/mouth/trials/b7511/WORDS_b7511.md:44:4 (b) of B7445 on paper, not granted. (D6) NOT MET c2, c3, c4; (D7) NOT MET c1 to c4 as worded. Half A closed as a reading; half B a road held. The limit of 32 not changed. No line under src. No head's file opened. Nothing named, offered or laid. Nothing called MET on scratch.
+pipeline/mouth/trials/b7576/WORDS_b7576.md:14:- (L1) (D6) is worded in a paper of mine with the limit of 32 on the same line or the next: trust 7 in 10. Papers that hold "(D6)": 40 (15 to 120).
+-- tongue: 37
+pipeline/mouth/trials/b6374/RESULT_b6374.md:45:- (D6) NOT MET by 1 to 8 px, all of part 2 or part 5: held in c4 by count only; FELL in c1 (0), c2 (9) and c3 (12), and in the parts (tongue
+pipeline/mouth/trials/b6374/RESULT_b6374.md:70:| (D6), beside the row: a KNOWN EDGE of the count rule | of the 24 px apart from the opening (c2 9, c3 12, c4 3), 19 (tongue 17, gums 2) have their own part's face nearest the eye in 4 to 63 of the 64 cells; the other cells are "seam" triangles (451 triangles of mixed parts, painted in no still), which cut them off from the opening | the rule's words are NOT changed; (D6
+-- cavity: 0
+-- teeth: 20
+pipeline/mouth/trials/b6374/RESULT_b6374.md:71:| (D6), the other 5 px: a part behind skin by the lay | skin is the nearest face in 64 of 64 cells and the painted part lies behind it: c2 (504, 545) lining 23.2 mm (under 58 cells); c3 (497, 527) lining 18.5 mm (64); c3 (502, 562) lining 46.7 mm (31); c3 (528, 556) lower teeth 18.6 mm (64); c4 (540, 566) lower teeth 12.0 mm (64) | RED, not forecast: 3 such px in c3 (by 
+pipeline/mouth/trials/b6428/WORDS_b6428.md:10:  and the paint's upper teeth overlap by 0.80 or more (px in both over px in either). If NOT MET the read is not had by this lay; said in one line.
+==== seconds 1; root 1934 MB
