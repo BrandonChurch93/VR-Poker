@@ -4582,3 +4582,25 @@ NOT READ: the other 134 folds less this one (133); the seat's px; any check of r
 A read on scratch calls no bar MET. af45489e, f4ea5788, fe5aba7b, 741d931e: scratch, not named, not offered, not laid.
 A WRONG CITE IN 45.67 (6)(a), set right here: the seconds are those of 45.51's rows (the 15 starts on fe5aba7b), not
 of "45.52 to 45.54". The numbers are as written.
+
+45.68 B7317 (6:28 PM MT, Dec 12): FORECAST BEFORE THE ONE START on af45489e. Written before the start.
+The start (kit/notes/b7317/tools/c.sh.txt), on af45489edac4d1c3c2023ef4780271ee14f8794e clean: `npx tsc --noEmit` under
+a bound of 7 s; only if it is exit 0, one `npx vitest run` of 12 test files under a bound of 700 s: men.followhand,
+men.moneyhand, scene.sal.b720-hand-rule, scene.sal.b931-gather, scene.sal.body-wholestep, scene.sal.handsteps,
+table.fansteps, table.handsteps, table.touchlate, table.touchtick, table.turnshort, table.twonights. No test line
+and no timeout is changed; no reporter is added. Gates: / free and memory available each at or over 1,640 MB
+(read at 6:32 PM: 1,929 and 7,401); no run alive.
+GUARD: B7317 says 710 s at most together. My bounds are 7 and 700, 707 together, 1.25 times 5.6 and 560. Mine stand.
+ F1 the type check: exit 0, 0 lines, about 5.6 s (5.64 s MEASURED on fe5aba7b). If its bound ends it the tests do
+    not start and I stop.
+ F2 the 12 files: exit 0 in about 560 s. 4 cores here; the group start of 45.51 ran 1,898 s of tests in 671 s with
+    no file slower than alone (twonights 201.0 and 201.2 s). Eleven files sum to 1,377 s; body-wholestep UNKNOWN.
+ F3 rows passed of rows, as on fe5aba7b today: men.followhand 5 of 5, men.moneyhand 15 of 15, scene.sal.b720-hand-rule
+    5 of 5, scene.sal.b931-gather 6 of 6, scene.sal.handsteps 10 of 10, table.fansteps 6 of 6 (in the group),
+    table.handsteps 16 of 16, table.touchlate 6 of 6, table.touchtick 5 of 5, table.turnshort 2 of 2,
+    table.twonights 2 of 2: 78 rows, 0 failed, 0 marked to fail.
+ F4 scene.sal.body-wholestep: 7 rows by the count of `it(` in the file. Never run by me on any tree. Whether it is
+    green on fe5aba7b's stamp alone is UNKNOWN, so its rows are not forecast; if one is red my logs cannot say
+    whether the stamp or the floor does it, and I will say so.
+ F5 by 45.64's read by file the floor turns no pinned number of these files red. That is the forecast being tried.
+A red is said as a red with its line and number. If the bound comes first I stop and say which files had ended.
