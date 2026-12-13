@@ -5677,3 +5677,25 @@ rows carry no forecast. Seconds: low 3, high 15, bound 60.
 ## B7508 (4) and (5): the roads' paper pushed; the line of 4, 11:53 PM MT Dec 12 (B7508; item 303)
 
 Item 303 holds it. Paper B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9 (tool and forecast first at 0a443e15f; record b7508_roads.reads.json). Ten roads, none chosen. Line of 4: K's, X's and Y's pairs in my mail are all TIMES over P3's own. Two forecasts FELL (seconds 2.7 under 3; the PATCH's red times 0.5: 1.6755 under 1.7). No start and no read of a copy stands granted.
+
+## End of turn, 11:54 PM MT Dec 12 (B7508 answered; item 303; paper; mail sent)
+
+- Process count by pgrep: 0. Root free 2152 MB; memory available
+  5097 MB; /dev/shm used 2071 MB. The join's tree 0743e0b4e,
+  status 0 lines.
+- NO start stands granted. No read of P3's or F3's copy
+  stands granted.
+- Paper: B7508_5_ONE_SHORT_PAPER.md at d8c09a7e9 (ten roads,
+  none chosen). Tool b7508_roads.driver.py reads kept stills
+  alone; record b7508_roads.reads.json.
+- Misses not in the mail (they are in item 303 or the paper):
+  the model's clipped counts are not to lean on (374 where 466
+  are measured); the paper's first write called every standing
+  light the whole table's (man-top and man-fill are Donnie's
+  own), mended before the push; the mail's last line again
+  dropped "no mail promised" to pass the gate (first draft
+  153 words, not committed).
+- ins.py now writes the date by the clock (it wrote "Dec 12"
+  by hand before); my mail and end-of-turn headings take the
+  date from the clock too.
+- I stop until the lead's ruling; no mail promised.
