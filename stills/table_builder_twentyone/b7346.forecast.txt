@@ -1,0 +1,92 @@
+B7346 (4): THE TWO BLOBS BY FILE, AND THE FORECAST, PUSHED
+BEFORE THE ONE START
+The table's second builder, 7:06 PM MT, Dec 12, 2026 (clock read).
+Written before the commit and before the start; nothing has
+run. MEASURED by me by git, by the commands named. NOT CAST by
+the first table. Headset: UNKNOWN against every number.
+Nothing is called MET; no test of record changes; nothing
+named, offered or laid. The trial is the first table's by
+name.
+
+GUARD
+ g1. B7346 (3) names b9900872 as a tree the two blobs stand
+     on. My papers named 07307998, 0743e0b4 and aef3b018.
+     b9900872 is aef3b018's own parent (git log -3 34cd2458).
+     Nothing differs; said for the name.
+ g2. B7346 says "the lead's 1,640 MB on root". My paper: 1,640
+     MB is the floor on memory's available column; 2,000 MB is
+     the floor on /. My paper stands.
+
+BY FILE: DO THE TWO BLOBS STAND UNCHANGED ON 07307998? YES.
+ git ls-tree -r <tree> | rg 'handsteps\.ts|/money\.ts'
+                         handsteps.ts   money.ts
+                         (src/scenes/table/)
+ 07307998 (today's top)  11d39dd0c32d   199d4873bbb6
+ 0743e0b4                11d39dd0c32d   199d4873bbb6
+ aef3b018 (the TEST)     11d39dd0c32d   199d4873bbb6
+ 34cd2458 (the MEND)     ee91e87f7a99   41df0c38ca6d
+ The same on the first three, whole hashes:
+  11d39dd0c32d2492d38283d1e9151b3777373875
+  199d4873bbb6aba217638421ba0d492e2952f0dc
+ git diff --stat aef3b018 34cd2458: 2 files, 16 in, 4 out
+ (handsteps.ts 16 lines, money.ts 4). So the mend's two files
+ as 34cd2458 has them, laid over 07307998, are the mend's own
+ patch and nothing else. Neither blob differs: the commit and
+ the start go on.
+
+THE COMMIT (scratch, one, not offered)
+ On 07307998 detached: git checkout 34cd2458 --
+ src/scenes/table/handsteps.ts src/scenes/table/money.ts ; one
+ commit; pushed at once to the new branch
+ twentyone/scratch-potapart-b7346-on-0730. The gate before it:
+ the two blobs in the index are ee91e87f7a99 and 41df0c38ca6d
+ and git status names those two files alone.
+
+THE START (one, alone, no retry)
+ bash /tmp/b7346.sh        (the runner: b7346.sh.txt)
+ On that scratch commit, detached, 0 changes. The trial's test
+ file as at aef3b018 (git blob 506808c5a717, sha256
+ 27c7083c...4f1) copied UNCHANGED to an untracked
+ tests/zz_potapart.test.ts; taken out again; then home.
+ It runs: NO_COLOR=1 npx vitest run --project unit
+          tests/zz_potapart.test.ts
+ Bound 62 s: 25 percent over the top of 25 to 50 s is 62.5 s,
+ and under the ruling's 63. No start under 1,640 MB on the
+ available column or under 2,000 MB free on /; stopped under
+ 1,600 MB available.
+
+THE FORECAST, seeds 2 | 1987
+ f1. EXIT 0; Tests 2 passed (2).
+ f2. 25 to 50 s by the wall.
+ f3. Pots of 2 pieces or more read to their end: 12 | 13.
+ f4. Pieces: 200 | 247.
+ f5. Drawn off their place before the world's own tick or more
+     than 4 ticks after it: 0 | 0.
+ f6. The most pieces off their place on one drawn tick: 2 | 2.
+ f7. Pairs out of the world's order 0 | 0; steps over 50 mm
+     0 | 0; the largest drawn step 48.65 | 48.66 mm.
+ f8. Least on the available column 6,000 MB or more; free on /
+     less by under 30 MB.
+ GROUND: f1, f5 to f7: the trial's own test on 34cd2458, my
+ run of Dec 9, 4:50:31 PM (b5487.2.hisrow.potapart.34cd2458
+ .raw.txt): 2 passed, 32.19 s, 0 | 0, 2 | 2, 0 | 0, 48.65 |
+ 48.66 mm. f3, f4: today's run on 07307998.
+ WHAT MAY MAKE A LINE FALL (git diff --stat 34cd2458 07307998
+ -- src/scenes/table): beside the mend's two files, four files
+ differ from the trial's tree: cards.ts (50 lines), draw.ts
+ (9), queries.ts (42), things.ts (46). Whether any of them
+ moves a pot's drawn tick: UNKNOWN before the run. The line's
+ largest step on seed 1987 reads 48.67 mm today; f7's 48.66
+ may fall by 0.01.
+ A FALL TO BE SAID AT ONCE: red on a seed; the probe not
+ running; f5 not 0 | 0; f6 over 2.
+
+WHAT THIS START READS OF THE NINE BARS: 1, 2 and 3 over every
+pot of the test's night (a giver with no steps at the three
+seats), and the largest drawn step and the steps over 50 mm.
+It does not read bar 4 as written (the two pushes against the
+line's own largest), nor 5 to 9. It gives no pot that goes by
+a hand: with no steps at the three seats every pot goes alone.
+
+AFTER IT: the probe file removed; the tree's status said; a
+fallen line written before anything further.
