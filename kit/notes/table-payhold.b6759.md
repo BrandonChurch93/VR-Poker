@@ -4781,7 +4781,10 @@ stills branch. Headset: UNKNOWN.
 WHERE IT STANDS NOW, BY FILE: 34cd2458 is on neither agent/blender-table 9b6eac12 nor the joined line 0743e0b4;
 tests/table.potapart.test.ts is on neither. On 0743e0b4 aloneSteps (handsteps.ts line 456) is the one line the mend
 replaced and money.ts line 312 still reads `delayTicks: k * 3`: so by file the fault stands on 0743e0b4. NOT READ as
-drawn on 0743e0b4. handsteps.ts has moved since b9900872 (0743e0b4's is not that file), so the mend is not known to
-lie clean on today's line: NOT TRIED.
+drawn on 0743e0b4. The two files the mend changes are the SAME BLOBS on b9900872 and on 0743e0b4 (handsteps.ts
+11d39dd0c32d2492d38283d1e9151b3777373875, money.ts 199d4873bbb6aba217638421ba0d492e2952f0dc), so by file the mend's
+16 lines in and 4 out lie on 0743e0b4's two files as they lay on b9900872's. NOT TRIED there: no make, no run. The
+floor (f4ea5788) is in the same file, handsteps.ts, at other lines (285 to 308; the mend is at 456 and above it).
+(A first writing of this paragraph said handsteps.ts had moved since b9900872: WRONG, mended in this commit.)
 SEEN BESIDE THEN, not mended by the trial: Sal standing idle while the pot goes; the push through the ashtray and
 the player's roll (seed 2: 13 pieces in the ashtray, 17 in the roll on the trial); the heap's height.
