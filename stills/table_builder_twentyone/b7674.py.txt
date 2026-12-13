@@ -1,0 +1,49 @@
+# B7674 (6): a read over KEPT ticks prints, no start. RULE, pushed before it is run. A piece is "at rest" on a
+# tick when its row says no way (path column not "path") and no hand. Between two ticks one after the other, both
+# at rest, the flat place kept within 0.005 mm:
+#  RISE: its world height is 5.985 mm or more higher on the second.
+#  RISE FROM UNDER (rule S): a RISE where, on the first of the two ticks, another piece on the print, at rest,
+#   lies within 10.00 mm of it flat and 5.985 mm or more higher.
+#  FELL: a piece whose last world height is 5.985 mm or more under the highest it had at rest at its last flat place.
+# The print holds a piece until it has stood 8 ticks (read d. of round 1: Donnie.18's rows end on 52,491), so a
+# sleeper that rises later is NOT on it: the count is of the first 8 ticks of each rest alone.
+# Run in /home/user/prints:
+#   python3 /tmp/b7674.py b7660.potcast.07307998.s2.ticks.txt b7655.potcast.07307998.s1987.ticks.txt
+# FORECAST, pushed before it is run (first number seed 2, second seed 1987):
+#  T1 RISE: 1 (Donnie.18 on 62,157); 0.
+#  T2 RISE FROM UNDER: 0; 0.
+#  T3 FELL: 2 (Sal.9, Sal.13); 0.
+import sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=defaultdict(dict); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: w=tuple(float(v) for v in c[3].split(','))
+        except ValueError: continue
+        cur[c[1]][int(c[0])]=(w,c[6]!='path' and c[11]=='-')
+    return pots
+for F in sys.argv[1:]:
+    pots=load(F); at=defaultdict(list)
+    for i,p in enumerate(pots):
+        for a,r in p.items():
+            for t,(w,rest) in r.items():
+                if rest: at[t].append((i,a,w))
+    rise=[]; under=[]; fell=[]; n=0
+    for i,p in enumerate(pots):
+        for a,r in p.items():
+            n+=1; ts=sorted(r); fin=r[ts[-1]][0]
+            hi=max([r[t][0][1] for t in ts if r[t][1] and abs(r[t][0][0]-fin[0])<0.005 and abs(r[t][0][2]-fin[2])<0.005] or [fin[1]])
+            if hi-fin[1]>=5.985: fell.append((a.replace('stack.',''),ts[-1],round(hi,2),round(fin[1],2)))
+            for t in ts:
+                if t-1 not in r or not r[t][1] or not r[t-1][1]: continue
+                w0=r[t-1][0]; w1=r[t][0]
+                if abs(w0[0]-w1[0])>=0.005 or abs(w0[2]-w1[2])>=0.005 or w1[1]-w0[1]<5.985: continue
+                rise.append((a.replace('stack.',''),t,round(w0[1],2),round(w1[1],2)))
+                if any(not (j==i and b==a) and ((w[0]-w0[0])**2+(w[2]-w0[2])**2)**0.5<=10.0 and w[1]-w0[1]>=5.985 for (j,b,w) in at[t-1]): under.append((a.replace('stack.',''),t))
+    print('PRINT %s | pieces %d'%(F,n))
+    print(' RISE: %d %s'%(len(rise),rise[:12]))
+    print(' RISE FROM UNDER: %d %s'%(len(under),under[:12]))
+    print(' FELL: %d %s'%(len(fell),fell[:12]))

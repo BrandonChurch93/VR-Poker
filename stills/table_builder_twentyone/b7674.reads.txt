@@ -39,3 +39,27 @@ ROUND 1 NAMED at 7:02:31 AM MT; nothing below is made before this push.
     held in a name on another line, or one written in mm.
  f. the gates: free -m (available column), df -m /, pgrep vitest,
     git status --short, ls tests/zz_*.
+
+ROUND 1 MADE (a. to e. each made; f. is made before the mail).
+ a. gave: restOf l.678, 685, 687, 2,333, 2,633, 2,648, 2,691; wake
+ l.1,080, 2,446, 2,447, 2,464, 2,601, 2,683, 2,691, 2,843.
+ d. gave: the kept print holds a piece until it has stood 8 ticks
+ (Donnie.18's rows end on 52,491, You.13's on 52,497, Donnie.0's on
+ 52,500), so the rising of 52,500 is not on it.
+ e. gave 2 lines (b7674.search.txt).
+
+ROUND 2 NAMED at 7:04:08 AM MT; nothing below is made before this push.
+ a. src/scenes/table/things.ts on 07307998: l.681 to 700 (restOf);
+    l.1,074 to 1,090 (wake); l.2,596 to 2,609 (stepFreeThings'
+    head, anyChange).
+ b. a search of names in the same file, name and line alone:
+    git grep -n -o -w -E 'heldUpStill|changedSince|remember|baseY|
+    upOf|FAR|NOT_THERE_YET|footprintHolds|standsYet|anyChange|
+    changedAt|changedN|isLow' 07307998 --
+    src/scenes/table/things.ts   (one line as run)
+    The lines of those it gives are named in a further round.
+ c. the script /tmp/b7674.py (pushed here as b7674.py.txt) over the
+    two kept ticks prints; its rule and its forecast T1 to T3 are
+    its first lines:
+    python3 /tmp/b7674.py b7660.potcast.07307998.s2.ticks.txt \
+      b7655.potcast.07307998.s1987.ticks.txt > b7674.read.raw.txt
