@@ -132,3 +132,9 @@ ROUND 7 NAMED at 7:08:56 AM MT; nothing below is made before this push.
     with exit 0 and 0 lines on its error side. No start is made.
  c. wc -l and awk 'length>80' over the paper and this file; the
     gates as in round 1 f.
+
+ROUND 7 MADE at 7:10:19 AM MT (a. and b. made; c. before the mail).
+ a. my paper's l.55 to 78 were read whole, more than the grep named.
+ b. print7: sha256 91e9cd59...f48d; 25 lines in, 3 out; parse exit 0
+ with 0 lines on its error side: F7 STOOD. No start is made.
+ The paper is b7674.paper.txt.

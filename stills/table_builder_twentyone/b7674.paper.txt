@@ -1,0 +1,140 @@
+B7674, PAPER OF THE TABLE'S SECOND BUILDER, written 7:10:19 AM MT, Dec 13.
+Reading only; no start. NOT CAST by the first table. Headset:
+UNKNOWN. Nothing MET, nothing chosen, nothing offered. FOUND, NOT
+MENDED. No file of record changed. Reads named first: b7674.reads.txt
+(082bc37d, c4f09fa7, 95a3a3bb, 7b11d8e6, 56dc62a4, 56328afd,
+83788b06).
+
+MY MISSES
+ 1. A WORD OF MINE WITHDRAWN: my mail of 6:58:38 AM said, RECKONED,
+    that W1 as worded is not on the road of the rising. By this
+    read it is on it (below). It was reckoned before the cause was
+    read.
+ 2. Forecast L3 fell in its words "one alone" (below); written and
+    pushed (56dc62a4) before any further read.
+ 3. My search for the stack's kind gave no line (I guessed its form
+    wrong); two further rounds were named for it.
+ 4. I named a grep of my paper 0d9d0e3c for the lines that word W1
+    to W5, then read its l.55 to 78 whole.
+GUARD: nothing in B7674 found to differ from my paper 66102504.
+
+(6) WHAT WOKE Donnie.18 ON 52,499 AND WHICH LINE RAISED IT
+BY READING on 07307998 and by the rows of my wide print; RECKONED,
+not traced by a start.
+ - The stack is a box 134 by 6 by 63 mm (kinds.ts l.39). Its turn is
+   read by yawOf (kinds.ts l.166 to 170).
+ - On 52,499 Vince.2 (list 107) ends its way and lies at -346.49,
+   827.00, 84.09 mm: the height Donnie.18 (list 145) lies at, 72.7
+   mm off flat, in the pile beside.
+ - footprintHolds (things.ts l.393 to 414), reckoned by python3 with
+   the rows' places and turns: Vince.2's outline covers Donnie.18's
+   middle (in Vince.2's frame 65.98 of 67.0 mm along, 30.45 of 31.5
+   mm across). Donnie.18's does not cover Vince.2's (54.80 along,
+   47.72 of 31.5 across). L4 STOOD. The margins are 1.0 mm; the rows
+   are printed to 0.01 mm and the turn to 4 places.
+ - THE TIE: pileUnderAt (things.ts l.628 to 671), l.663 to 667: of
+   two at the very same height the earlier of the list is the lower.
+   107 is earlier than 145, so the rule now counts Vince.2 as under
+   Donnie.18: its top under it is 830, not 824.
+ - WHAT WOKE IT: the wake pass (things.ts l.2,674 to 2,692). Vince.2
+   coming to rest is a change (changedSince l.2,537 to 2,568); it
+   lies within FAR, 0.13 m, on x and on z (l.391, l.2,688); l.2,691
+   wakes a sleeper whose underside is not at restOf (l.685, l.420).
+ - WHICH LINE RAISED IT: stepOne, things.ts l.2,333 to 2,336: top =
+   restOf; where the underside is at or under that top, the height
+   is written top + half (l.2,336). It runs twice a tick (l.2,625
+   to 2,626; physicsSubsteps 2, config/showcase.json l.641).
+ - THE CLIMB: at 833 it ties with You.13 (list 102), at 839 with
+   Donnie.0 (73), at 845 with Sal.9 (130), each earlier of the list
+   and each covering its middle (3.8 to 6.9 mm off): 6 mm a substep,
+   827 to 839 on 52,500 and 839 to 851 on 52,501, as the rows have
+   it. At 851 nothing lies at its height and it stops.
+ - L3 FELL in "one alone": on 52,499 two other things of the print
+   are at 827.00: Vince.2, come to rest, and You.14 (list 103), on a
+   way in the air, which the rule passes by (l.652).
+ - NOT TOLD by reading: that the two heights are the very same
+   number (the rows print 827.00); that would be told by the start
+   named in (8).
+ - Donnie.18's third move (62,157, 821 to 827, beside Vince.6, list
+   111, at 821) is of the same tie: RECKONED in paper 0d9d0e3c.
+ WHOSE FILE BY THE TREE: src/scenes/table/things.ts, and kinds.ts
+ beside it. The tree holds no owners' file for them (one name with
+ "owner" in it, a note under kit/notes, not opened); the last five
+ commits on things.ts are the table's by their titles. Its owner:
+ STATED, B7575 (3), the first table's builder.
+ W1's REACH, corrected: W1 as I worded it (a stack whose footprint
+ covers the middle of a lying stack at its own height is laid one
+ stack higher, at the way's end) is this case: Vince.2 at its way's
+ end over Donnie.18. Whether one stack higher ends it: UNKNOWN; at
+ 833 Vince.2's outline reaches You.13's middle to within the rows'
+ last place (67.0 of 67.0 mm along), which the rows do not settle.
+ W2 (the one that lay first stays the lower) is on this road too.
+ THE LAYING AHEAD, A FORECAST: it would leave this rising as it is.
+ It writes nothing of the world; the rising, the three falls and
+ Sal.13's fall are the world's and are drawn where the world has
+ them once a stack lies. The 3 moves after a rest of seed 2 would
+ stand as now.
+ HOW OFTEN, on the kept prints, by one rule pushed first (c4f09fa7):
+  python3 /tmp/b7674.py b7660.potcast.07307998.s2.ticks.txt \
+    b7655.potcast.07307998.s1987.ticks.txt > b7674.read.raw.txt
+ RISE (at rest on two ticks running, the flat place kept, 5.985 mm
+ or more higher): 1 of 200 pieces on seed 2 (Donnie.18 on 62,157);
+ 0 of 388 on seed 1987. RISE FROM UNDER a higher piece within 10 mm:
+ 0; 0. FELL 5.985 mm or more after a rest: 2 (Sal.9, Sal.13); 0.
+ T1 to T3 STOOD.
+ THE WHOLE NIGHT: NOT READ. Why: the kept ticks prints hold a piece
+ until it has stood 8 ticks (Donnie.18's rows end on 52,491), so
+ the rising of 52,500 is not on them; the wide print holds 81 ticks
+ of one place, with that one rising on it. What would tell: (8).
+
+(7) THE 18 TABLE FILES, one named search (in b7674.reads.txt, round
+1 e.): a line that holds a height word (p[1], .y, pileAt, groundAt,
+height) and a written 0.7x or 0.8x number, or a word of a kept print
+or hash. It printed file, line and a letter alone. It gave 2 lines:
+  tests/table.steady-alloc.test.ts l.160 (height word and number)
+  tests/table.throwman.test.ts l.291 (height word and number)
+ and no line with a word of a kept print or hash in the 18.
+ Whether those two lines hold a night's heights: NOT READ (the
+ lines are not read). It does not tell a number held in a name on
+ another line, one written in mm, or a row that holds one reading
+ against another with no written number.
+
+(8) ONE START NAMED, NOT GRANTED, NOT MADE: seed 2 on 07307998
+detached, no line of mine under src, ZZ_ALL=1, one process (npx
+vitest run --project unit tests/zz_potcast.test.ts), a seventh print
+of my probe kept outside the tree (sha256
+91e9cd59cfc86888984a9ca63a9cded54b84c697970eb83e834030718e29f48d;
+25 lines in and 3 out against the sixth; diff b7674.probe.diff.txt),
+ZZ_WIDE=52440,52520,-0.39886,0.02982,0.075 with ZZ_WIDE_OUT and
+ZZ_RISE_OUT; the runner the last one by sed. Bound 590 s; not under
+5,000 MB on the available column or 2,000 MB on /; no retry.
+ PARSED, not a start: node_modules/.bin/esbuild
+ /home/user/probes/zz_potcast.print7.test.ts --log-level=warning
+ > /dev/null: exit 0, 0 lines on its error side. F7 STOOD. A parse
+ does not run it: a fault while it runs is not ruled out.
+ What it adds, writing nothing of the world: every tick, every stack
+ at rest that is 5.985 mm or more higher than a tick before at its
+ flat place (a rising), with the earlier stacks at the height it
+ had whose outline holds its middle; on the wide ticks each thing's
+ height whole and the top under it by the pile's own rule
+ (pileUnder, which adds to the pile's own tally of walks).
+ F1 EXIT 0 in 185 to 260 s.
+ F2 the ticks print has the sha256 465f9ca5...119c.
+ F3 on 52,499 Vince.2's and Donnie.18's heights are the very same
+    number, and the top under Donnie.18 is 830.0000 mm (824.0000 on
+    52,498).
+ F4 the risings print holds Donnie.18 on 52,500 (827 to 839, tie
+    Vince.2), on 52,501 (839 to 851, tie Donnie.0) and on 62,157
+    (821 to 827, tie Vince.6).
+ F5 risings of the whole night: 3 or more and under 40; each with a
+    tie under it.
+ OUTCOMES: S1 F3 and F4 stand: the tie after a way's end at one
+ height is the cause, traced, and the night's count is given.
+ S2 F3 or F4 falls: the rows are given; the cause is UNKNOWN again.
+ D ended other than at 0, or at the bound: over, mailed at once.
+ It is one night: the 1987 night's count would want a second start.
+
+STOOD: T1 to T3, L4, F7. FELL: L3 ("one alone").
+UNKNOWN: whether the two heights are the very same number (not
+traced); the whole night's count of risings on either night; the
+game as joined in a headset. N, C and OLD stay scratch.

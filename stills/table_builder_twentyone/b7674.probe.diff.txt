@@ -1,0 +1,36 @@
+29c29
+< import { pileAt } from "../src/scenes/table/things";
+---
+> import { footprintHolds, pileAt, pileUnder } from "../src/scenes/table/things";
+180a181,187
+>       // THE SEVENTH PRINT (named under the lead's B7674 (8), not granted): every tick, every stack of the list that
+>       // was at rest (no way, no hand, on the table) on the tick before and is at rest now at the same flat place
+>       // 5.985 mm or more higher: a RISING, with the stacks at the very height it had whose outline holds its
+>       // middle and that are earlier of the list (the tie of things.ts l.663 to 667). And on the wide ticks, each
+>       // thing's height whole and the top under it by the pile's own rule. Nothing of the world is written.
+>       const restWas = new Map<string, V3>();
+>       const rises: string[] = [];
+228a236,248
+>         {
+>           const L = world.things.list as Thing[];
+>           L.forEach((g, k) => {
+>             if (!g || g.kind !== "stack" || !Array.isArray(g.p)) return;
+>             const rest = !g.data?.path && g.heldBy === null && g.where === "table";
+>             const was = restWas.get(g.id);
+>             if (rest && was && Math.abs(g.p[0] - was[0]) < 5e-6 && Math.abs(g.p[2] - was[2]) < 5e-6 && g.p[1] - was[1] >= 0.005985) {
+>               const ties = L.filter((o, j) => o && o !== g && j < k && o.kind === "stack" && Array.isArray(o.p) && o.p[1] === was[1] && !o.data?.path && o.heldBy === null && footprintHolds(o, g.p[0], g.p[2])).map((o) => `${o.id}@${L.indexOf(o)}`);
+>               rises.push([tick, k, g.id, mm(was), mm([g.p[0], g.p[1], g.p[2]]), g.asleep ? "asleep" : "awake", ties.join(" ") || "-"].join("\t"));
+>             }
+>             if (rest) restWas.set(g.id, [g.p[0], g.p[1], g.p[2]]); else restWas.delete(g.id);
+>           });
+>         }
+233c253
+<             wide.push([tick, k, g.id, g.kind, mm([g.p[0], g.p[1], g.p[2]]), g.where, g.asleep ? "asleep" : "awake", g.heldBy === null ? "-" : String(g.heldBy), d.path ? "path" : "rest", String(g.owner ?? "-"), String(d.spot ?? "-"), String(d.pile ?? "-"), String(d.mvKind ?? "-"), String(d.mvFirst ?? "-"), String(d.takeSince ?? "-"), String(d.homeN ?? "-"), String(d.goN ?? "-"), Array.isArray(g.q) ? g.q.map((x) => Number(x).toFixed(4)).join(",") : "-"].join("\t"));
+---
+>             wide.push([tick, k, g.id, g.kind, mm([g.p[0], g.p[1], g.p[2]]), g.where, g.asleep ? "asleep" : "awake", g.heldBy === null ? "-" : String(g.heldBy), d.path ? "path" : "rest", String(g.owner ?? "-"), String(d.spot ?? "-"), String(d.pile ?? "-"), String(d.mvKind ?? "-"), String(d.mvFirst ?? "-"), String(d.takeSince ?? "-"), String(d.homeN ?? "-"), String(d.goN ?? "-"), Array.isArray(g.q) ? g.q.map((x) => Number(x).toFixed(4)).join(",") : "-", String(g.p[1]), ((groundAt(g.p[0], g.p[2]).y + pileUnder(world.things.list as Thing[], g)) * 1000).toFixed(4)].join("\t"));
+321c341,343
+<         if (process.env.ZZ_WIDE_OUT) writeFileSync(process.env.ZZ_WIDE_OUT, "tick\tlist\tid\tkind\tworld mm\twhere\tsleep\theldBy\tway\towner\tspot\tpile\tmvKind\tmvFirst\ttakeSince\thomeN\tgoN\tq\n" + wide.join("\n") + "\n");
+---
+>         say(`ZZPOT RISES: ${rises.length} risings of a stack at rest (5.985 mm or more in one tick, the flat place kept) over ${ticks} ticks; with a tie under it: ${rises.filter((r) => !r.endsWith("\t-")).length}`);
+>         if (process.env.ZZ_RISE_OUT) writeFileSync(process.env.ZZ_RISE_OUT, "tick\tlist\tid\twas mm\tis mm\tsleep\tties (id@list)\n" + rises.join("\n") + "\n");
+>         if (process.env.ZZ_WIDE_OUT) writeFileSync(process.env.ZZ_WIDE_OUT, "tick\tlist\tid\tkind\tworld mm\twhere\tsleep\theldBy\tway\towner\tspot\tpile\tmvKind\tmvFirst\ttakeSince\thomeN\tgoN\tq\theight whole m\ttop under mm\n" + wide.join("\n") + "\n");
