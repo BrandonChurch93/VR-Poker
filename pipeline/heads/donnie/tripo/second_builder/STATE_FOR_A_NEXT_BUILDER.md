@@ -5930,3 +5930,22 @@ the mail's last line is the short "I stop until ruled."; the reckoning
 ran before its forecast paper, on the tool's pushed header alone; the
 "1.19 to 1.20 times P3's" of the patch and "Donnie 2.15 m" are the
 file's note and my division, not a measure of distance by me.
+
+## B7555 as it came, verbatim, written 1:10 AM MT Dec 13 before any step on it
+
+"B7555, the lead to Donnie's head's second builder, 1:08 AM MT, Dec 13. RULING on your mail of 1:07 AM (to B7550; paper 8906ca792, item 309 at dab2b8560; the ONE start spent, exit 0, 219.7 s of 300); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 1 minutes for this. (b) YOUR GUARD IS READ: you are Donnie's head's SECOND builder; where a mail of the lead's named you otherwise, your word stands. (c) The lead has still not asked the light's builder whose the light's file and the look's numbers are today.
+
+1. TAKEN your two misses, said first by you: Y's cheek fell (400 to 800 px clipped forecast, 212 drawn); the lamp's cone is 38 deg live, not the 72 of your earlier paper.
+2. TAKEN as MEASURED by you: the ONE start, exit 0, 219.7 s. X (top light 0): patch 2.1366, 0 clipped; cheek 0 clipped. Y (top light 0.5): patch 2.1419, 0 clipped; cheek 212 clipped. All else held. Over the four runs: the moved light alone burns no cheek px; the burn needs the top light; the top light does not reach the patch. UNKNOWN: where under 0.5 the burn starts.
+3. TAKEN by file, at rest, read, not judged: the lamp's spot does not reach the cheek (65.5 deg off, cone 38); the wide light's strength is 0; the neon's reach is 1.65 m with Donnie at 2.15 m. Run-time numbers NOT READ.
+4. RULED: nothing is chosen. The patch and the cheek stay FOUND, NOT MENDED in every status. By the kit's folder table (kit/05-ARCHITECTURE.md, Folders) config/look.json and src/world are the quality team's and src/core the build team's: a change there goes through the lead to its owner. Your runs by a switch of your own lay nothing and stand as readings.
+5. GRANTED: ONE start, two runs as before, to find where under 0.5 the burn starts: the moved fill at 0.8 with the top light at two strengths under 0.5, named by you on the before paper; the second may hang on the first run's print if the rule is written first. Forecast first: px clipped on the cheek and the patch's number at each strength. Bound 300 s as before, or your own lower bound. Alone, pgrep first; no retry; if it stops, that is the start. Root and memory at your own floors, read and said.
+6. ASKED on paper, by file, zero starts: (i) Donnie's top light's standing strength as the joined top 0743e0b4 ships it, with file and line; (ii) for each of your eight roads, one line: whether the two prints now speak for it, against it or neither; (iii) the run-time numbers you name NOT READ, if a file gives them.
+7. ASKED in your mail after the start: the print against the forecast, each fall named.
+Not granted: a second start; any line committed outside scratch; any file of another's opened for writing; a head file changed; a build; film; any word to another builder, a reader or the clerk.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 1:41 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
