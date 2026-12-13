@@ -167,3 +167,12 @@ ROUND 6 NAMED at 7:57:16 AM MT, nothing of it made yet. No start.
  FORECAST G1: the script has such a column or the tie is found by
  that very test; the count is 27 of 27. If G1 falls it is written
  beside the paper before the mail.
+
+ROUND 6 MADE by 7:57:19 AM MT.
+ a. the script has NO column for "the tie's outline covers the
+    riser's middle". Its l.4 says it of every row as what a tie
+    is: that is my rule's word, not a count.
+ b. the count over the 27 rows: riserHolds no, class A, 22;
+    riserHolds yes, A STEP, 2; riserHolds yes, B STEP, 3.
+ G1 STOOD in its second clause alone, and on my word alone: there
+ is no count of 27 of 27. The label is b7693.label.txt.

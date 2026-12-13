@@ -1,0 +1,14 @@
+LABEL beside b7693.paper.txt (46a09e62; the paper stays as pushed),
+written 7:57:47 AM MT, Dec 13, by the table's second builder.
+Two lines of the paper are not counts:
+ "the tie's covers the riser's on every row" and "the lander's
+ covers the lying riser's middle (22 of 22)".
+Both are STATED, from l.4 of my own rule in /tmp/b7693.py ("that is
+what a tie is"): the print has no column for it and I did not count
+it. So M2 ENDS, 22 of 22, and "W1's case, 22 of 22" are RECKONED
+from that word and from which lay first, not from a column.
+What IS counted, by awk over b7693.read.raw.txt (round 6): the
+riser's outline does not cover the tie's middle on 22 rows, all of
+class A and none a step; it does on 5, the 5 steps. So W2 ENDS
+22 of 22 and W1 DOES NOT HOLD 22 of 22 are from columns.
+NOT CAST by the first table. Headset: UNKNOWN. Nothing MET.
