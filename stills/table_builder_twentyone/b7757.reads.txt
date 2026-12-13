@@ -84,3 +84,15 @@ ROUND 4, named at 11:35:51 AM MT, before any of it is made
      l.400 to 420 (the rows that hold the word, to say what a pot
      with no pair crossing would turn).
  Nothing else is read in this round.
+
+ROUND 4 as made, written at 11:36:11 AM MT
+ 4a made: b7441.paper.txt l.1 to 135 (not the whole: the lines
+  after 135 were not printed); the typed change is one file,
+  onmove.ts, 40 lines beginning + and 2 beginning - by my count
+  here (the paper says 41 in, 2 out by git).
+ 4b, 4c made as named.
+
+ROUND 5, named at 11:36:11 AM MT, before any of it is made
+ 5a. my own papers: b7474.paper.txt l.1 to 115 and b7546.paper.txt
+     l.1 to 86 (what the run of the typed change gave).
+ Nothing else is read in this round.
