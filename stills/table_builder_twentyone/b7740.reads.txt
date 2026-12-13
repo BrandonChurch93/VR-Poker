@@ -18,3 +18,22 @@ ROUND 1, named at 10:50:12 AM MT, not yet made
      most 10 lines about it; src/core/config.ts l.1 to 60; at
      most 12 lines about each of at most 3 places under config
      where 'seed' is found.
+
+ROUND 1 as made, written at 10:51:41 AM MT
+ 1a made: the fetch, once, exit 0; FETCH_HEAD is ee908782 (the
+ branch's tip, not the commit named); 642f62bf is there, a
+ commit; nothing checked out or merged (home 7a5b884d, changes
+ 0). His three files read whole at 642f62bf: PAGE.h.md 44 lines,
+ sum.py.txt 108 lines, sum.out.txt 18 lines.
+ 1b not yet made (carried into round 2).
+ROUND 2, named at 10:51:41 AM MT, not yet made
+ 2a. 1b as named, and at 07307998: config/showcase.json l.1 to
+     12 (his page names l.7 for the seed); a search under
+     src/scenes/table, names and line numbers alone, of
+     'ranking_card' and 'house_card'; then at most 8 lines about
+     each one's making in kinds.ts and at most 8 lines about
+     each one's home in layout.ts; src/game/night.ts l.40 to 72
+     and src/main.ts l.76 to 90 (where the night's seed goes).
+ 2b. of my raw b7728.page.07307998.raw.txt: its first STACK line
+     and its first CARD line whole, and its BOUNDS and TAKE
+     lines (their form, for a tool to come).
