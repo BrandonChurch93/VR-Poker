@@ -7267,3 +7267,35 @@ kept sheet of B7669. Pushed sheet, no px of P3:
 b7678_sheet.A_R1_X1_X2.jpg (2b2925eb). Whole, git-ignored:
 deliver/b7678/b7678_sheet.A_R1_X1_X2_P3.jpg (fb26be24). The item's
 words are in B6356 item 331. Nothing is chosen. No bar MET.
+
+## End of turn, 7:27 AM MT Dec 13 (B7678 answered; its one start is spent)
+
+By pgrep 0 run. Root free 2086 MB; memory available 5022 MB; /dev/shm
+used 2151 MB. The join's tree /tmp/w/j3 at 0743e0b4e, status 0 lines.
+Papers 554a3ed30 (before) and 1bc0c341e (after); item 331 at
+d0a2d01da; mail's words at 53c4a8e9b (147 by wc -w), sent high
+priority, delivered, with the WHOLE sheet attached:
+deliver/b7678/b7678_sheet.A_R1_X1_X2_P3.jpg (fb26be24...), at the
+repository's root, git-ignored, never in a commit. Pushed sheet, no
+px of P3: b7678_sheet.A_R1_X1_X2.jpg (2b2925eb...).
+NO start and NO read stands granted now. B7678 4's one start is
+SPENT: stills /dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png
+(8af3d657) and X2.X2.film.night.later.s3.t190.png (39042c67), scratch
+only. The copy was NOT opened this turn.
+Misses in the papers and not in the mail: X2's grade was
+interpolated; the reach at 5.0 was far beyond my three points; the
+copy's cell on the sheet is a jpeg of a jpeg; his sheen at the whole
+top is not measured apart; patch to cheek inside X1 and X2 is 8.7
+and 8.8, nearly all lightness (P3's 2.2); the term not first and the
+faces no, with their reasons; which light makes the gap with the top
+off is NOT READ.
+Misses in no paper until this line: two drafts of the mail (160 and
+153 words) failed the gate and were not committed; to pass it the
+mail dropped the item's hash and the words "by step and hue". The
+sheet's tool was NOT trialled before its one real run (I meant to);
+it came out right by my view of the whole sheet. The PUSHED sheet
+was not viewed, only read by numbers. The label on R1's cell, "his
+place darkened", is my word in the picture. X2's levels sit about 1
+in 100 under X1's (the grade G5): not in the mail. The paint's 1.26
+is a hand sum (0.89 over 0.706). "It does not read yellow" is my eye
+alone. Scratch /dev/shm/s1/b7669try and b7659try still lie.
