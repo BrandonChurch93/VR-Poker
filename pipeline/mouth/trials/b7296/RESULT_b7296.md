@@ -71,3 +71,8 @@ No hash, count or name in B7296 differs from my paper.
 point colour on Vince at C6.21 (LEAVE; the lift not placed; no colour chosen); the test's 2 red rows of 7; the sheet
 tool's lot (four free draws). N2, N3, C6 CLOSED unread, not met. Lower set parked; proposals 2, 3, 4 not taken.
 Sheet 20 goes to no reader; its key unopened. Nothing called MET on scratch. Nothing named, placed, offered or laid.
+
+## Set right after the push (6:19 PM)
+
+Under "The counts" I wrote "rough stays 158 to 160 px under the copy by Lum". The three colours stand 160 px under
+(435 less 275); 158 is the build's (435 less 277). By luma 146 to 148 is right. The line above is left as pushed.
