@@ -84,3 +84,6 @@ ROUND 6 MADE as named. Beside the rounds, of my own commit
  (205 files, 688 rows), the pots in the seed 2 print (12),
  the test files that hold drawnOnMove (11), and the forecast
  lines of my own script. Not named first: said in the paper.
+ CORRECTION: "at 4:43 AM" above was a time not read from the
+ clock. The counts were made between my clock reads of 4:41:09
+ and 4:42:40 AM. A miss of mine.

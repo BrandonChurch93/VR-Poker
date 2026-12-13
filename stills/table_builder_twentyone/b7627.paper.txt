@@ -12,8 +12,11 @@ MY MISSES FIRST
  m3. Round 2 named three ranges of letgo.ts; I did not read
      them (not needed). Named and not read.
  m4. My reads of my own commit 0e721659 (stat, date, line
-     count) and four counts at 4:41 to 4:43 AM were made
+     count) and four counts, 4:41:09 to 4:42:40 AM, were made
      before their line was pushed. They stay as readings.
+ m5. In b7627.reads.txt I wrote "at 4:43 AM" for those counts
+     without reading the clock. Corrected there: they fell
+     between my clock reads of 4:41:09 and 4:42:40 AM.
 GUARD: none of substance. B7627 (1) has "355 lines"; that
  is what the commit adds (MEASURED: git show --stat
  0e721659, 355 insertions). The six files hold 374 lines
