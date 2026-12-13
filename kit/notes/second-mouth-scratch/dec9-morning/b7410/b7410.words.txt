@@ -1,0 +1,29 @@
+B7410 (1), the second mouth's builder: words and forecast BEFORE the read. By file, zero starts, no tree made, no clone.
+
+A MISS OF MINE, found before this read, MEASURED by file (my own tools' text and their prints, 9:38 PM):
+  my draws did not stand on 4afd7ee6 (Dec 7). c282_chain.sh line 10 and c296.sh line 19 hold C=bcbbbe7cec31e2bd19432646fd0917d77837c39b;
+  each checks that commit out in /tmp/wtJ for the draw and puts 4afd7ee6 back after (c296.sh lines 53, 61); line 1 of the draw's log in
+  c282.c293q.full.txt (db9ba1f1's draw) reads "tree bcbbbe7cec31...". Mail 592 set 07307998 beside 4afd7ee6's list and named the 43 a count
+  of "my run tree's Dec 7 lights". That is not what the draw stood on. So this read sets 07307998 beside bcbbbe7c (w1), and what Mail 592
+  said of lights.ts, materials.ts, tests, package.json and vite.config.ts is NOT READ for bcbbbe7c until w1's print.
+  <the commit my draws stood on> under = bcbbbe7cec31e2bd19432646fd0917d77837c39b.
+
+THE TOOL: c299.py (new, pushed with these words before its run), label w1.
+  c299.py 60 w1 07307998cb2eca1b0b812caa47e09c7a6c1c002a /tmp/wtJ <the commit my draws stood on> /tmp/wt26/node_modules
+     /tmp/l99/b7261/world.donnie.mouthpage.test.ts=tests/world.donnie.mouthpage.test.ts mine:mouth need:mode=capture need:bypass-lock need:hand.before-draw
+WHAT IT READS: the list of 07307998's tree by ONE gh api call (names, git ids, bytes; no file of the tree but the small texts named under);
+  git ls-tree -r of my run tree's commit (GIT_NO_LAZY_FETCH=1; no checkout); package.json of both; my scratch check's own text (mine, in /tmp);
+  the text of the files my check imports, from my run tree's commit; /tmp/wt26/node_modules/<name>/package.json for the version held;
+  for each need, the remote text of the few files that hold it here and differ there (texts under 400,000 bytes only).
+  It refuses references/approved and every picture. No head file is opened. Nothing under /tmp/wtJ or /tmp/wt26 is written.
+WHAT IT WRITES: /tmp/l99/c299py.w1.* alone.
+
+FORECAST:
+  seconds: under 90.
+  written to disk: under 5 MB. Root stays at 3,497 MB or over (3,502 MB now; floor 3,000 MB).
+  memory: no process of the draw's kind; under 300 MB used.
+  the remote list: 1,500 to 6,000 files, not truncated (1 chance in 10 that GitHub truncates it; then the counts are of a part and I say so).
+  the thin tree: 150 to 450 MB (49 MB counted before: men 42.6, tests 6.4). My guess with little weight; public's other folders carry it.
+  package.json: 1 to 6 packages or scripts differ; 1 chance in 2 that a package 07307998 lists is not in /tmp/wt26/node_modules at a version its range takes.
+  the check: not on 07307998 at its place (it is my scratch file); tools/lib/page.mjs: 1 chance in 2 that it differs there.
+If the read would need more disk than said, it stops: it holds no step that writes a tree.
