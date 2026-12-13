@@ -1,0 +1,44 @@
+import re,sys
+f=sys.argv[1]; E=int(sys.argv[2]); MAN=sys.argv[3]; s=sys.argv[4]; T=int(sys.argv[5]); L=int(sys.argv[6])
+man={}; zw={}; zd={}; zh={}
+for l in open(f):
+    m=re.match(r'ZZW (\d+) '+MAN+r' (.+?) since (\d+)( cut)? \| drawn (\S+) step (\S+) \| hand_R (\S+) (\S+) (\S+) \| step (\S+) parts (\S+) (\S+) (\S+)',l)
+    if m: man[int(m[1])]=m.groups(); continue
+    m=re.match(r'ZZW (\d+)   (stack\.\S+) (.*?) \| from (\S+) (\S+) (\S+) \| top .*? wrist to top (\S+) \| p (\S+) (\S+) (\S+) way (\S+)',l)
+    if m: zw.setdefault(m[2],{})[int(m[1])]=m.groups(); continue
+    m=re.match(r'ZZD (\d+) (stack\.\S+) drawn (\S+) hidden (\S+) \| dp (\S+) (\S+) (\S+) \| step (\S+) \| wrist (\S+) \| off-world (\S+) \| off-from (\S+)',l)
+    if m: zd.setdefault(m[2],{})[int(m[1])]=m.groups(); continue
+    m=re.match(r'ZZH (\d+) (stack\.\S+) part (\S+) steps (.*?) \| (.*)',l)
+    if m: zh.setdefault(m[2],{})[int(m[1])]=m.groups()
+print('lines man',len(man),'stacks',{k:len(v) for k,v in zw.items()})
+prev=None
+for t in sorted(man):
+    a=(man[t][1],man[t][2],man[t][3],man[t][4])
+    if a!=prev: print('MAN',t,t-E,a); prev=a
+for t in (E,E+1,E+24,E+25,E+26,E+27): print('hand',t,man[t][9:13])
+print('steps>30',[(t-E,man[t][9]) for t in sorted(man) if t>=E and float(man[t][9])>30])
+print('largest step',max((float(man[t][9]),t-E) for t in sorted(man) if t>=E))
+prev=None
+for t in sorted(zw[s]):
+    a=zw[s][t][2]
+    if a!=prev: print('STAMP',t,t-E,a); prev=a
+prev=None
+for t in sorted(zd[s]):
+    a=(zd[s][t][2],zd[s][t][3])
+    if a!=prev: print('PART',t,t-E,a); prev=a
+prev=None
+for t in sorted(zh[s]):
+    a=zh[s][t][3]
+    if a!=prev: print('STEPS',t,t-E,a); prev=a
+print('world places c0..T-1',set(zw[s][t][7:10] for t in range(E,E+T)))
+print('drawn places c0..T-1',set(zd[s][t][4:7] for t in range(E,E+T)))
+print('offworld max c0..T-1',max(float(zd[s][t][9]) for t in range(E,E+T)))
+print('from',set(zw[s][t][3:6] for t in zw[s] if t>=E))
+w0=zw[s][E][7:10]
+lv=[t for t in sorted(zw[s]) if t>=E and zw[s][t][7:10]!=w0]; print('world leaves count',lv[0]-E)
+last=zw[s][max(zw[s])][7:10]
+ch=[t for t in sorted(zw[s]) if zw[s][t][7:10]!=last]; print('world at rest from count',ch[-1]+1-E,'end',last,'way',zw[s][max(zw[s])][10])
+ride=[(float(zd[s][t][9]),t-E) for t in range(E+T,E+L+1)]; print('ride max offworld, count',max(ride))
+aft=[(float(zd[s][t][9]),t-E) for t in sorted(zd[s]) if t>E+L]; print('after max, count',max(aft)); print('last count over 1mm',max(c for o,c in aft if o>1))
+print('wrist to top c0',zw[s][E][6],'c1',zw[s][E+1][6])
+for t in (E+T,E+L): print('ZZH',t,zh[s][t][2],zh[s][t][4][:170])
