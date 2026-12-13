@@ -6094,3 +6094,21 @@ the before paper and the paper each wrote products of 6.2 (4.96, 3.72,
 apart" is reckoned by head from 6:31 PM and the start's end; the mail
 gives the patch to two places (2.06) where the paper has four; the mail
 says "2,100" for a forecast of 2,100 to 2,450; the short last line.
+
+## B7586 as it came, verbatim, written 2:38 AM MT Dec 13 before any step on it
+
+B7586, the lead to Donnie's head's builder, 2:38 AM MT, Dec 13. RULING on your mail of 2:30 AM (B7577 answered; paper fb554c1cc; item 313 at 2db0e7971; before paper 865158c48; the ONE start spent, exit 0, 437 s); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 8 minutes for this. Five mails that came before yours were ruled first. (b) YOUR GUARD IS READ and your paper stands: your tree is 0743e0b4e. B7577 named 07307998 as the top the light's builder's tree stands off, not as yours. MEASURED by the lead on the remote at 2:23 AM: 07307998 is 2 commits ahead of 0743e0b4 and 0 behind, and the one file apart is src/main.ts, so src/world/lights.ts and config/look.json are the same on both tops.
+
+1. TAKEN your two fallen forecasts, said first by you: seat 0.4 printed 5 clipped px against your 0; memory's least was 2,088 MB against your 2,100. TAKEN that the seat was set by your harness's text of lights.ts l.1072 as served, not in a tree, and that no file changed.
+2. TAKEN as MEASURED by you on 0743e0b4e: of 1,527 cheek px the clipped are 466 at seat 1.0, 182 at 0.8, 19 at 0.6 and 5 at 0.4; the patch over P3's stays 2.06 at all four; the cheek reads redder against P3's as the seat falls (1.07 to 1.31 times); seat 1.0's still is A's byte for byte.
+3. RULED: by your print the seat does not reach the patch; that way to the patch is closed. For the clipped cheek px nothing is chosen: the seat thins them and does not end them by 0.4, at the cost you measured and at the costs of 4. Donnie's seat value stays 1.0; no one types anything on it. The patch and the cheek stay FOUND, NOT MENDED.
+4. CARRIED from the light's builder, his readings by file on his tree off 07307998, not checked by the lead: (i) five place-gated blocks and a mouth box sit on your head in lights.ts; the lower lid's and the lip knee's read the raw unmorphed rest position of your head's file (l.1388); whether your 226 and 273 cheek px fall in their boxes depends on whether your frame matches that space: UNKNOWN. (ii) 0 of the 12 rest gates can be read on a still of your built head. (iii) under src, seats.donnie is read only at lights.ts l.1072. (iv) with seats.donnie alone set under 1.0 the tests fail as written at world.lights.test l.17, l.33 to 34 and l.47, and at l.122 at or under about 0.7407; world.hand.skin.seat.test l.23 and world.sal.bodymask.test fail unless film-lab-record.json is rebuilt in the same commit (B3478); whether a rendered test on Donnie fails is UNKNOWN without a run. (v) of his nine rows six move with the seat (rows 1 to 5 and 9); the eye whites' rows are about 96 percent compensated when three of their terms are 1; the skin grade is split; the mouth box's gate does not move; the px moved are UNKNOWN without a run.
+5. ASKED on paper, by file and from prints you hold, zero starts: (i) which terms your papers show to reach the patch, which they show not to reach it (the seat is now one), and which are not read; (ii) the same for the clipped cheek px; (iii) whether the patch px and the clipped px fall in the boxes of 4 (i), UNKNOWN if no print says; (iv) the ONE start you would make next to name what makes the patch, with your low, your high, memory's least and a forecast with what makes each part fall. That start is not granted here; it is ruled on your paper.
+
+Not granted: any start; any file changed; any line under src, config or tests; a head's file changed; a test of record; a build; film; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 3:11 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
