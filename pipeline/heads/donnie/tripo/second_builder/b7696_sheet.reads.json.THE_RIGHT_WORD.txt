@@ -1,0 +1,10 @@
+B7696 6, written 9:16 AM MT Dec 13: b7696_sheet.reads.json calls the WHOLE
+sheet "holds px of P3: false". That word is WRONG, as B7678's was.
+The whole sheet (deliver/b7696/b7696_sheet.A_X1_S1_S2_S3_P3.jpg, at
+the repository's root, git-ignored, never in a commit) HOLDS px of
+P3: the copy's cell as kept, cut from my kept whole sheet of B7669
+(a jpeg of a jpeg). The copy was NOT opened. The PUSHED sheet
+(b7696_sheet.A_X1_S1_S2_S3.jpg) holds none. Its json's "what" line
+and b7696_measure.reads.json's still say "B7678": the tools are
+B7678's own, run with B7696's stills. The json and sheets stay as
+drawn.
