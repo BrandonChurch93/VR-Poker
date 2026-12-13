@@ -19323,3 +19323,40 @@ is in the head's own paint. The cheek box's red does not guard
 the colour of his skin. Nothing is chosen, named, typed,
 offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7756: my list of what stands found, not mended, written 11:47 AM MT Dec 13: item 344
+Item 344 (B7756): MY LIST OF WHAT STANDS FOUND, NOT MENDED ON
+DONNIE'S HEAD, THREE WRITTEN. The reads and the rule at
+f6d67c2fa, before any read; tool b7756.paint.py at 5e20e6d9b,
+before it ran (output b7756_paint.reads.json). Papers B7756_1_
+THE_PINK_BLOTCH_ON_HIS_CHEEK_IS_IN_THE_HEADS_OWN_PAINT.md
+(3a85f23c3), B7756_2_HIS_FACE_AT_REST_IS_WASHED_OUT_AND_DIMS_A
+T_THE_LAUGH.md (9fa1d1d07),
+B7756_3_THE_NECK_UNDER_HIS_CHIN_IS_AS_BRIGHT_AS_HIS_FACE.md
+(abcf3bd70). No start, no test run, no line typed, the copy
+not opened.
+MISS, first: B7753_4 and my mail on B7753 said my cheek box
+SITS ON the blotch. It does not: the paint's reddest tenth
+lies at rest y -0.092 to -0.034 (median -0.049), my CHEEK
+box's median rest y is -0.023, on the cheekbone; 0.045 of the
+reddest tenth lies in the box. Every reading of mine named the
+cheek's red is of the cheekbone and the blotch's rim; no
+reading I hold is of the blotch.
+First: the pink blotch is IN THE HEAD'S OWN PAINT (paint's red
+over green, median: under CHEEK 2.660, other skin 2.490, 1.068
+over; by the pushed rule and by my look at the paint beside
+the still). The grade's mask is 1.000 on both: the grade
+cannot take it. Least mend by pattern: src/world/lights.ts, 13
+lines (a block like Vince's l.1466 to 1478 and one tag on
+l.1364), or a repaint (a make, NOT COUNTED). Mouth-tone and
+skin.grade tests GREEN and BLIND; forehead test UNKNOWN.
+Second: his face at rest is washed out (level 1.412, 466 px
+clip, patch over cheek 0.242) and dims by a third at the
+laugh. Least mend: lights.ts l.890, 1 line (the reach); it
+raises the red read and leaves the blotch plainer. Third: the
+neck under his chin is as bright as his face. Least mend:
+lights.ts, 4 lines by pattern (a block like l.1408 to 1411 on
+the rest position, y -0.145 to -0.165, and one tag); at full
+weight it overshoots the carried OUT by sum. Nothing is
+chosen, named, typed, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

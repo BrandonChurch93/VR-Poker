@@ -8286,3 +8286,9 @@ does not name. Misses in no paper until this line: the mail's
 read behind it: paper 4 words it more firmly than I can carry
 ("It is in what the grade multiplies") and that sentence is a
 reasoning from one look, not a reading.
+
+## B7756: three written; my miss on the box corrected, 11:47 AM MT Dec 13 (B7756; item 344)
+
+Papers at 3a85f23c3, 9fa1d1d07, abcf3bd70. The blotch is in the head's own
+paint; my CHEEK box sits ABOVE it (my miss in B7753_4 and its
+mail). No start stands granted.
