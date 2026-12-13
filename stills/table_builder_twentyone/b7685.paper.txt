@@ -1,0 +1,95 @@
+B7685, PAPER OF THE TABLE'S SECOND BUILDER, written 7:30:37 AM MT, Dec 13.
+An addition to my paper 6467ecd6 (b7679.paper.txt), which was pushed
+and mailed at 7:27:09 AM, before B7685 came. NO START for this: the
+one start of B7679 (5) had ended at 7:22:53 AM. Reading of my own
+print only (named first: b7685.reads.txt, 314b46e0). NOT CAST by
+the first table. Headset: UNKNOWN. Nothing MET, nothing chosen,
+nothing offered. FOUND, NOT MENDED. No file of record changed.
+
+MY MISSES
+ 1. K2 FELL in its last clause (below); pushed with this paper
+    before any further read.
+ 2. A WORD OF MINE WITHDRAWN: paper 6467ecd6 says W1 ENDS the first
+    rising of each of 3 chains, RECKONED. I reckoned it without the
+    rule that a stack's rest is read under its own middle. It is
+    UNKNOWN (below).
+GUARD: nothing in B7685 found to differ from my papers.
+
+(4)(i) FROM MY SEVENTH PRINT'S WIDE PRINT (sha256 aa784987...68ee):
+it holds both. Column 2 is the place in world.things.list on that
+tick; column 19 the height by String(). By awk, then python3
+'%.17g' and float.hex(), ticks 52,495 to 52,502:
+ Vince.2: place 107 on all 8 ticks. Height 0.82700000000000007
+  (0x1.a76c8b4395811p-1) on all 8: on a way and awake 52,495 to
+  52,498; at rest and asleep 52,499 to 52,502.
+ Donnie.18: place 145 on all 8 ticks. Height 0.82700000000000007
+  (0x1.a76c8b4395811p-1) on 52,495 to 52,499, asleep to 52,498 and
+  awake from 52,499; 0.83900000000000008 (0x1.ad916872b020dp-1) on
+  52,500; 0.85100000000000009 (0x1.b3b645a1cac09p-1) on 52,501 and
+  52,502.
+ The top under each by the pile's own rule (column 20): Vince.2
+  824.0000 mm on all 8; Donnie.18 824.0000 to 52,498, 830.0000 on
+  52,499, 842.0000 on 52,500, 848.0000 on 52,501 and 52,502.
+ K1 STOOD. K3 STOOD. K2 FELL in "another on the ticks it is on a
+ way": on its way's last 4 ticks Vince.2 is at that same number.
+
+(4)(ii) WHICH OF (a) AND (b) MY PRINT SHOWS
+ NOT (b): on 52,499 the two heights are the same to the last bit
+ (0x1.a76c8b4395811p-1). The print's own tie is asked with ===
+ and finds Vince.2 for Donnie.18 on 52,500 (rise print).
+ (a) IN THIS SENSE: in the list the world holds on those ticks,
+ Vince.2 (107) is before Donnie.18 (145). My print shows no
+ re-ordering. On 52,500 the 34 stacks of the wide print lie so:
+ those numbered 0 to 14 in the making order (Donnie 73 to 87, You
+ 96 to 103, Vince 105 to 118, Sal 127 to 135), and the 7 numbered
+ 15 or more after all of them: Vince.15 to Vince.19 at 137 to 141,
+ Donnie.18 at 145, Donnie.19 at 146. RECKONED from that: a stack
+ numbered 15 or more is put at the list's end when it is made, in
+ the night, after every man's first 15. Which line makes it and
+ when: NOT READ (no source line was read for this).
+ So by my print the earlier of the two is Vince.2, l.666 passes
+ nothing over for Donnie.18, and the top under it is 830.0000 on
+ 52,499, as the pile's own rule gave it to the probe (pileUnder).
+
+(4)(iii) B7679 (6) WITH M1 AND M2 BESIDE W1 AND W2, by rising
+RECKONED from the rows; nothing run, nothing typed.
+ The first of each chain on the rows (48,616 You.10, tie Donnie.9;
+ 52,500 Donnie.18, tie Vince.2; 62,157 Donnie.18, tie Vince.6; in
+ each the tie is the newcomer, at rest one tick before):
+  W1 (the newcomer laid one stack higher): UNKNOWN; my ENDS is
+   withdrawn. For 52,500, by the reckoning of paper 12e2cbdb,
+   Donnie.18's outline does not cover Vince.2's middle (47.72 of
+   31.5 mm across), so the pile's rule holds nothing under Vince.2
+   one higher: in keeping with the first's forecast that it does
+   not stay laid. When it would be let down: UNKNOWN. For 48,616
+   and 62,157 the turns are not reckoned (71.95 to 72.15 mm off).
+  W2 (the first to lie stays the lower): ENDS this rising,
+   RECKONED, in (a) as my print shows it: the riser lay first.
+   The newcomer is then the upper and is raised in its stead; how
+   far it climbs: UNKNOWN.
+  M1 (the tie asked within 1e-6): DOES NOT END it, RECKONED: the
+   two heights are the same to the last bit; the tie is asked as
+   now.
+  M2 (no landing place where the lander's outline covers a lying
+   stack's middle at its height): ENDS this rising, RECKONED: the
+   lander is the tie, its outline over the lying riser's middle at
+   its height, by the tie's own row. Where it lands in its stead:
+   UNKNOWN.
+ The later steps on the rows (48,617; 48,618; 52,501): they come
+ of the first and end with it under W2 or M2; under M1 they stand.
+ The 21 not on the rows: W1 UNKNOWN, W2 UNKNOWN, M2 UNKNOWN (which
+ of the two is the lander is on no kept row). M1: DOES NOT END any
+ of the 27, RECKONED: each of the 27 ties was found with ===, so
+ each pair is the same to the last bit, and M1 asks a tie wherever
+ === does.
+ Whether M1 would make risings that are not there now: UNKNOWN.
+
+A SMALL START FOR (i) AND (ii): none is wanted by me; my print
+holds them. What no print of mine holds: the line that makes a
+stack numbered 15 or more and puts it in the list. A reading, not
+a start, would tell; it is not made and not named here.
+
+STOOD: K1, K3. FELL: K2, in one clause.
+UNKNOWN: W1 for the 3 chains; W1, W2, M2 for the 21; where a
+lander goes under M2; how far a newcomer climbs under W2; the 1987
+night; the game as joined in a headset. N, C and OLD stay scratch.
