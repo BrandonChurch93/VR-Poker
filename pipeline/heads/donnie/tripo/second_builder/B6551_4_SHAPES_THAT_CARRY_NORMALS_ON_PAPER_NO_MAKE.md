@@ -17172,3 +17172,79 @@ middle of what I had seen, with no margin: under it in
 Record: b7387_one_read.reads.json. No page start. No
 head file, source or config line changed. Nothing MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+
+### B7412 4 to 6: the one read on copies of F3 and P3; drawn stands over approved at both places; the one start with the grade row's red times 0.8; forecast held, written 9:48 PM MT Dec 12: item 294
+Item 294 (B7412 4 to 6): THE ONE READ ON COPIES OF F3 AND
+P3; DRAWN STANDS OVER APPROVED AT BOTH PLACES; THE ONE
+START WITH THE GRADE ROW'S RED TIMES 0.8.
+MISSES, first:
+M1. The read's script ran in 2.6 s, under my low of 5 s.
+M2. The P3 box is cut short of my own rule: rows 296 to
+345, where the rule ran to 380, to stay clear of the
+jaw's line. Said before the run.
+M3. To set that box I LOOKED at the copy of P3 by eye,
+whole and enlarged with a grid (scratch, not committed).
+No px was counted before the box was pushed.
+M4. My model's wider box count was off: 1,913 forecast,
+1,531 measured (no held range was set for it).
+M5. A stray line in my guard note ("B7412 2 ... as my
+paper") says nothing; it stands struck here.
+GUARD: B7412 5 says the row's "red at 0.8". My paper
+says red TIMES 0.8 (the row's red multiplied by 0.8).
+My paper stood; the run was made so. Also: the row's
+number is on line 158; line 157 opens the row.
+THE READ (rule 04787e641, box and tool df53eea2d before
+it; one run, exit 0). H: px made linear by the sRGB
+curve, the mean over the box, mean red over mean green.
+(a) copy of F3 (0fdc9fa0), front cheek, px 640..780 by
+390..500: mean 174.6, 122.4, 109.1; H 2.1529.
+(b) copy of P3 (c88eacf0, as the manifest has it): a
+sheet of three standing views; the profile shows his
+LEFT side. Side box px 1160..1205 by 296..345 (2,300
+px): mean 208.6, 162.5, 137.8; H 1.7399. I stand behind
+it as a part for a part, no more: painted, evenly lit.
+(c) as drawn, still A: lit front cheek (897 px) 226.3,
+137.9, 108.7; H 2.8282. Deep red side (2,144 px) 161.0,
+87.5, 61.2; H 3.6808.
+TWO LINES:
+Front cheek: drawn stands OVER approved, 1.3137 times.
+Side: drawn stands OVER approved, 2.1155 times.
+Beside them: in the approved pictures the side is LESS
+red than the front cheek (0.8082 times); as drawn it is
+MORE (1.3015 times).
+THE CONDITION of B7412 5 was met at both places.
+THE START: 9:45:44 to 9:47:38 PM, exit 0, 114 s (low
+105, high 130, bound 162). Memory's least 2,258 MB
+(forecast 2,100 to 2,450); root's least 2,174 MB.
+THE SWITCH: in lights.ts as served, the one text of
+Donnie's row of the men's skin grade (found 1,
+replaced): the red becomes itself times 0.8. By no
+commit. It feeds the head's skin alone; hands and neck
+have another table and were not moved. Px that differ
+from A: 19,485, none outside the head's region.
+                     forecast   measured   A
+first box, deep red  815        721        2,144
+of A's 2,144 stay    757        673        2,144
+wider box            1,913      1,531      4,381
+H, A's 2,144 px      2.9932     2.9332     3.6808
+H, lit front cheek   2.5222     2.5201     2.8282
+First box's mean: forecast 180.4, 119.9, 91.2; measured
+179.6, 120.2, 91.6; A 193.5, 120.9, 92.2.
+FORECAST HELD on all four lines that had a range (count
+565 to 1,065; H 2.84 to 3.14; H 2.40 to 2.64; mean
+within 4).
+AGAINST THE APPROVED, after the switch: front cheek
+still OVER, 1.1706 times (from 1.3137); side still
+OVER, 1.6858 times (from 2.1155). Green stands (120.9
+to 120.2): the move is by hue, not by darkness.
+By my eye on the pair, no proof: the patch stands,
+paler; the skin beside it reads yellower.
+PUSHED, in my folder:
+b7412_still_run_X_film_night_later_s3_t190.png e32fb595
+b7412_first_box_A_beside_X.1x.png 59ab4a8f (206 by 71)
+b7412_first_box_A_beside_X.3x.png 3094585d (618 by 213)
+Records: b7412_one_read.reads.json, b7412_one_run
+.reads.json and .record.json.
+No head file, source or config line changed. No second
+start. Nothing MET.
+- Tally: 816 cells, 185 not held, 5 not judged.

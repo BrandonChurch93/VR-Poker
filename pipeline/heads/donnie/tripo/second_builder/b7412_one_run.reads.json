@@ -1,0 +1,73 @@
+{
+ "A": {
+  "first": 2144,
+  "wider": 4381,
+  "ofAs2144Stay": 2144,
+  "enterFirst": 0,
+  "H_As2144": 3.6808,
+  "H_litFrontCheek": 2.8282,
+  "firstBoxMean": [
+   193.5,
+   120.9,
+   92.2
+  ],
+  "meanOnAs2144": [
+   161.0,
+   87.5,
+   61.2
+  ],
+  "meanOnLitFrontCheek": [
+   226.3,
+   137.9,
+   108.7
+  ],
+  "litFrontCheekPx": 897
+ },
+ "X": {
+  "first": 721,
+  "wider": 1531,
+  "ofAs2144Stay": 673,
+  "enterFirst": 48,
+  "H_As2144": 2.9332,
+  "H_litFrontCheek": 2.5201,
+  "firstBoxMean": [
+   179.6,
+   120.2,
+   91.6
+  ],
+  "meanOnAs2144": [
+   144.1,
+   86.8,
+   60.3
+  ],
+  "meanOnLitFrontCheek": [
+   212.4,
+   136.4,
+   107.5
+  ],
+  "litFrontCheekPx": 897,
+  "file": "b7412_still_run_X_film_night_later_s3_t190.png",
+  "sha256": "e32fb5957cb2ba71c931a50417080bc81dae0f61ff85bbb557140db092563651",
+  "pxDifferFromA": 19485,
+  "pxDifferFromAOutsideTheFitsRegion": 0
+ },
+ "pair": {
+  "what": "the first box (px 940..1040 by 520..590): still A on the left, run X on the right, 4 black px between",
+  "1x": [
+   "b7412_first_box_A_beside_X.1x.png",
+   "59ab4a8fedc331287e4124fe31a46d8015b50779aca4ec98322d510ae118fe6d",
+   [
+    206,
+    71
+   ]
+  ],
+  "3x": [
+   "b7412_first_box_A_beside_X.3x.png",
+   "3094585d00729dabb74ac25764681151b354c394a451cacc01e6b30e4571780b",
+   [
+    618,
+    213
+   ]
+  ]
+ }
+}

@@ -4984,3 +4984,7 @@ The start: tool one_run_one_text_given_at_run_time.tool.mjs (parsed by node --ch
 - FORECAST, a MODEL (item 292's per px sums with the grade's own mask, mean mask 0.9203): first box 815 beside 2,144, HELD if 565 to 1,065; of A's 2,144 stay 757; wider 1,913 beside 4,381; H over A's 2,144 px 2.9932, HELD if 2.84 to 3.14; H at the lit front cheek 2.5222, HELD if 2.40 to 2.64; the first box's mean 180.4, 119.9, 91.2, HELD if each is within 4.
 - Still short of the approved by the forecast: front cheek 2.52 against 2.15; side 2.99 against 1.74.
 - After: the still and a pair of the first box beside A, at drawn size and at three times, pushed.
+
+## B7412 4 to 6: read on copies; drawn OVER approved (1.3137 and 2.1155 times); one start, red times 0.8: 721 beside 2,144; forecast HELD, 9:48 PM MT Dec 12 (B7412; item 294)
+
+Item 294 in B6356 and B6551 holds it: misses first; H approved front cheek (copy of F3) 2.1529, side (copy of P3, his left in profile) 1.7399; drawn 2.8282 and 3.6808; the start 9:45:44 to 9:47:38 PM, exit 0, 114 s, memory's least 2,258 MB; with Donnie's grade row's red times 0.8 by a run switch, by no commit: first box 721 beside 2,144 (forecast 815), H over A's px 2.9332 (2.9932), H lit front cheek 2.5201 (2.5222), box's mean 179.6, 120.2, 91.6; still over the approved, 1.1706 and 1.6858 times. Pushed: b7412_still_run_X_film_night_later_s3_t190.png (e32fb595) and the pair b7412_first_box_A_beside_X.1x.png (59ab4a8f), .3x.png (3094585d). Nothing MET.
