@@ -1,0 +1,5 @@
+capped: root 2169 MB, /dev/shm 3278 MB, memory 6474 MB free, 10:36:01 PM
+/dev/shm/join1/gt17_min.py: names read 158, names bound in the file 140; names read and bound NOWHERE: 0
+/dev/shm/join1/gt16_ways.py: names read 191, names bound in the file 173; names read and bound NOWHERE: 0
+ended in 0.02 s (the bound 5 s); nothing written, nothing of the file run
+capped: exit 0
