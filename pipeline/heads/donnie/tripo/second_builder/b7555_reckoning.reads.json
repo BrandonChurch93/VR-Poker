@@ -1,0 +1,152 @@
+{
+ "what": "B7555 5: reckoning from B7550's two stills, or the read of stills",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "RECKONED": {
+  "check: green rule over own level, Y5's unclipped cheek px: least, middle, most": [
+   0.9912,
+   1.0013,
+   1.0128
+  ],
+  "check: Y5's clipped cheek px": 212,
+  "check: of them the green rule puts over the clip": 186,
+  "by t": {
+   "0.050": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1372,
+     "level": 0.4087
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.259,
+     "level": 0.405
+    }
+   },
+   "0.100": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1377,
+     "level": 0.4088
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.2172,
+     "level": 0.4209
+    }
+   },
+   "0.150": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1383,
+     "level": 0.4089
+    },
+    "CHEEK": {
+     "clipped": 0,
+     "H all": 2.1782,
+     "level": 0.4367
+    }
+   },
+   "0.200": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1388,
+     "level": 0.4091
+    },
+    "CHEEK": {
+     "clipped": 13,
+     "H all": 2.142,
+     "level": 0.4525
+    }
+   },
+   "0.250": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1394,
+     "level": 0.4092
+    },
+    "CHEEK": {
+     "clipped": 24,
+     "H all": 2.1082,
+     "level": 0.4683
+    }
+   },
+   "0.300": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1399,
+     "level": 0.4094
+    },
+    "CHEEK": {
+     "clipped": 31,
+     "H all": 2.0764,
+     "level": 0.4841
+    }
+   },
+   "0.350": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1404,
+     "level": 0.4095
+    },
+    "CHEEK": {
+     "clipped": 36,
+     "H all": 2.0467,
+     "level": 0.4999
+    }
+   },
+   "0.400": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1409,
+     "level": 0.4096
+    },
+    "CHEEK": {
+     "clipped": 50,
+     "H all": 2.019,
+     "level": 0.5157
+    }
+   },
+   "0.450": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1415,
+     "level": 0.4098
+    },
+    "CHEEK": {
+     "clipped": 112,
+     "H all": 1.9929,
+     "level": 0.5315
+    }
+   },
+   "0.500": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1419,
+     "level": 0.4099
+    },
+    "CHEEK": {
+     "clipped": 186,
+     "H all": 1.9682,
+     "level": 0.5473
+    }
+   },
+   "1.000": {
+    "PATCH": {
+     "clipped": 0,
+     "H all": 2.1462,
+     "level": 0.4113
+    },
+    "CHEEK": {
+     "clipped": 826,
+     "H all": 1.7666,
+     "level": 0.7053
+    }
+   }
+  },
+  "first t (steps of 0.005) with a cheek px clipped": 0.165
+ },
+ "seconds": 1.4
+}
