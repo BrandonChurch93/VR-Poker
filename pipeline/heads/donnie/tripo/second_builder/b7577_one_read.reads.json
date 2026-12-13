@@ -1,0 +1,154 @@
+{
+ "what": "B7555 5: reckoning from B7550's two stills, or the read of stills",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "READ": {
+  "S04": {
+   "PATCH": {
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 3.6995,
+    "H unclipped": 3.6995,
+    "level before tone": 0.1324,
+    "H all times P3's": 2.0642,
+    "means": [
+     158.3,
+     85.6,
+     59.7
+    ],
+    "most red": 203.0
+   },
+   "CHEEK": {
+    "clipped": 5,
+    "in red": 5,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 2.3938,
+    "H unclipped": 2.396,
+    "level before tone": 0.359,
+    "H all times P3's": 1.3149,
+    "means": [
+     229.6,
+     154.8,
+     120.4
+    ],
+    "most red": 254.0
+   },
+   "PATCH over CHEEK, all": 1.5455,
+   "PATCH over CHEEK, clipped left out": 1.544
+  },
+  "S06": {
+   "PATCH": {
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 3.7004,
+    "H unclipped": 3.7004,
+    "level before tone": 0.1333,
+    "H all times P3's": 2.0647,
+    "means": [
+     159.3,
+     86.2,
+     60.1
+    ],
+    "most red": 203.0
+   },
+   "CHEEK": {
+    "clipped": 19,
+    "in red": 19,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 2.2061,
+    "H unclipped": 2.2129,
+    "level before tone": 0.4238,
+    "H all times P3's": 1.2118,
+    "means": [
+     236.2,
+     165.2,
+     131.7
+    ],
+    "most red": 255.0
+   },
+   "PATCH over CHEEK, all": 1.6773,
+   "PATCH over CHEEK, clipped left out": 1.6722
+  },
+  "S08": {
+   "PATCH": {
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 3.6989,
+    "H unclipped": 3.6989,
+    "level before tone": 0.1343,
+    "H all times P3's": 2.0639,
+    "means": [
+     160.1,
+     86.7,
+     60.6
+    ],
+    "most red": 203.0
+   },
+   "CHEEK": {
+    "clipped": 182,
+    "in red": 182,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 2.0577,
+    "H unclipped": 2.1174,
+    "level before tone": 0.4928,
+    "H all times P3's": 1.1303,
+    "means": [
+     241.1,
+     174.0,
+     141.8
+    ],
+    "most red": 255.0
+   },
+   "PATCH over CHEEK, all": 1.7976,
+   "PATCH over CHEEK, clipped left out": 1.7469
+  },
+  "S10": {
+   "PATCH": {
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 3.6954,
+    "H unclipped": 3.6954,
+    "level before tone": 0.1353,
+    "H all times P3's": 2.0619,
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "most red": 203.0
+   },
+   "CHEEK": {
+    "clipped": 466,
+    "in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "H all": 1.9404,
+    "H unclipped": 2.0796,
+    "level before tone": 0.5597,
+    "H all times P3's": 1.0659,
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "most red": 255.0
+   },
+   "PATCH over CHEEK, all": 1.9045,
+   "PATCH over CHEEK, clipped left out": 1.777
+  }
+ },
+ "seconds": 1.9
+}
