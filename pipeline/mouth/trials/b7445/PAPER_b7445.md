@@ -95,3 +95,9 @@ by paper as not borne out; not MET. FOUND, NOT MENDED: faces 8765, 8772, 11358, 
 Vince at C6.21 (LEAVE); the test's 2 red rows of 7; the sheet tool's lot; the lamp's swing NOT READ, a limit of
 half A's reading. N2, N3, C6 CLOSED unread, not met. Lower set parked. Sheet 20 to no reader; key unopened.
 Nothing called MET on scratch. Nothing named, placed, offered or laid. I wait on the lead's word.
+
+## Added at 10:33 PM MT (the lines above are left as they stand)
+
+- A fault of mine, said, not mended: the count of lights.ts lines above ("97 lines in full ... 113") is wrong.
+  The ranges it names sum to 99 (13 + 13 + 10 + 12 + 9 + 30 + 12), and with 141 to 156 again, 115.
+- The api.ts lines 181, 375, 413 and 457 named in 4 (b) were seen by search, one line each, not opened round.
