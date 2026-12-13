@@ -1,0 +1,50 @@
+# B7693 (4): by rising, which of the two lay first and whether each outline covers the other's middle, a read over
+# the eighth print's rise print; no start. RULE, pushed before it is run. A row: tick t, riser g, its first tie o.
+# since(x): the tick since which x has lain at rest without a break (the print's book). The tie's outline covers the
+# riser's middle on every row (that is what a tie is). riserHolds: the riser's outline covers the tie's middle.
+# The LANDER is the later to rest of the two; the LYING one the earlier.
+#  A  since(o) > since(g): the tie is the lander. W2 ENDS (the riser lay first; the lander is raised in its
+#     stead). M2 ENDS (the lander's outline covers the lying riser's middle at its height; where it goes: UNKNOWN).
+#     W1's case: yes. riserHolds yes: one higher it has a rest on the riser by the pile's rule: W1 ENDS. riserHolds
+#     no: the pile's rule holds nothing under it there: W1 DOES NOT HOLD (when it is let down: UNKNOWN).
+#  B  since(g) > since(o): the riser is the lander. W2 DOES NOT END (the tie lay first and is the lower as now).
+#     riserHolds yes: W1's case, and M2's: W1 ENDS it as a move after a rest (it is laid one higher at once, on the
+#     tie that holds its middle); M2 ENDS (where it goes: UNKNOWN). riserHolds no: W1 DOES NOT REACH, M2 DOES NOT
+#     REACH.
+#  E  since(g) = since(o), or one is not in the book: all UNKNOWN.
+#  A row whose g or o has a rising row on t-1 is marked STEP beside its class: it comes of that rising.
+# Run in /home/user/prints: python3 /tmp/b7693.py b7693.potcast.07307998.s2.rise.txt > b7693.read.raw.txt
+# FORECAST, pushed before it is run (E4 to E6 are those of b7688.paper.txt):
+#  R1 class A: 15 or more of the 27.
+#  R2 class E: 0.
+#  R3 riserHolds yes: 8 or fewer of the 27.
+#  R4 in each of the 21 off a push's rows the two stacks have one pile word, and it is not the pile word of the
+#     pair of 52,500.
+import sys
+from collections import Counter
+ris = []
+for l in open(sys.argv[1]):
+    c = l.rstrip('\n').split('\t')
+    if not c[0].isdigit(): continue
+    ris.append(c)
+have = set((int(c[0]), c[2]) for c in ris)
+n = Counter()
+for c in ris:
+    t, g = int(c[0]), c[2]
+    w0 = c[3].split(','); w1 = c[4].split(',')
+    first = c[10].split(' ; ')[0].split(' ') if len(c) > 10 and c[10] != '-' else None
+    if first is None:
+        print('%d %s NO TIE' % (t, g)); n['NO TIE'] += 1; continue
+    o = first[0].split('@')[0]; f = dict(x.split('=', 1) for x in first[1:6]); ow = first[6] if len(first) > 6 else '-'
+    step = ' STEP' if (t - 1, g) in have or (t - 1, o) in have else ''
+    sg, so = c[7], f['since']
+    hold = f['riserHolds']
+    if not sg.isdigit() or not so.isdigit() or sg == so: k, a, b, m = 'E', 'UNKNOWN', 'UNKNOWN', 'UNKNOWN'
+    elif int(so) > int(sg): k, b, m, a = 'A', 'ENDS', 'ENDS', ('ENDS' if hold == 'yes' else 'DOES NOT HOLD')
+    else:
+        k, b = 'B', 'DOES NOT END'
+        a, m = ('ENDS as a move after rest', 'ENDS') if hold == 'yes' else ('DOES NOT REACH', 'DOES NOT REACH')
+    n[k] += 1; n['riserHolds ' + hold] += 1
+    if step: n['STEP'] += 1
+    print('%d %s %s>%s at %s,%s since %s turn %s %s | tie %s since %s at %s turn %s way %s riserHolds %s %s | ties %d | %s%s | W1 %s | W2 %s | M2 %s' % (t, g.replace('stack.', ''), w0[1], w1[1], w0[0], w0[2], sg, c[8], c[9], first[0].replace('stack.', ''), so, f['at'], f['turn'], f['way'], hold, ow, len(c[10].split(' ; ')), k, step, a, b, m))
+print('COUNTS of %d: %s' % (len(ris), ' '.join('%s %d' % (k, n[k]) for k in ('A', 'B', 'E', 'NO TIE', 'STEP', 'riserHolds yes', 'riserHolds no'))))

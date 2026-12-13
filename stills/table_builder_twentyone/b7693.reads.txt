@@ -18,3 +18,46 @@ ROUND 1 NAMED at 7:48:19 AM MT, nothing of it made yet. No start in it.
     sha256 and word, the names b7679 to b7693, the head line);
     bash -n; read by its diff.
  The start is named in round 2, after the sha256 is pushed.
+
+ROUND 1 MADE by 7:48:56 AM MT.
+ a. the seventh print read at the lines named. b. yawOf takes a
+    turn of four numbers and gives radians; the probe has it
+    imported already.
+ c. THE EIGHTH PRINT: /home/user/probes/zz_potcast.print8.test.ts,
+    sha256
+    5e26ff0820d0656dfd8064187de998a8bd463b5e42a92598802f2d0d860d0f0c
+    17 lines in and 4 out against the seventh (b7693.probe.diff.txt,
+    pushed with this line; the probe as zz_potcast.print8.test.ts
+    .txt). PARSED, not a start: esbuild exit 0, 0 lines on its
+    error side. P8 STOOD. A parse does not run it.
+    What is added: the rest-since book; on each rise row 4 columns
+    after the 7 (the riser's rest-since, its turn in degrees, its
+    words where|owner|spot|pile, and for each tie: id@list, since,
+    at, turn, way, riserHolds, words). One line changed beside
+    them: the count "with a tie" is read from column 7, since a
+    row no longer ends with it.
+ d. /tmp/b7693.sh: bash -n exit 0; 8 lines differ from b7679.sh
+    (the two head lines, the probe's path, sha256 and word, the
+    names); its sha256 3baf5cce...160e.
+
+ROUND 2 NAMED at 7:49:49 AM MT, nothing of it made yet.
+ THE START, as granted in B7693 (3): bash /tmp/b7693.sh, alone:
+ seed 2 on 07307998 detached, one process, the eighth print (sha256
+ 5e26ff08...0f0c) copied to tests/zz_potcast.test.ts for the run
+ and taken out after; ZZ_ALL=1 ZZ_SEED=2; the wide ticks 52,440 to
+ 52,520; bound 590 s; not under 5,000 MB on the available column
+ or 2,000 MB on /; stopped under 1,600 MB; no retry.
+ E1 to E6: as written in b7688.paper.txt of 65de722c, unchanged.
+ AFTER IT, in this order:
+ a. the runner's own lines.
+ b. sha256sum and wc -l of b7693.potcast.07307998.s2.{raw,ticks,
+    sum,wide,rise}.txt; and cut -f1-7 | sha256sum of this rise
+    print and of the seventh's (b7679...rise.txt), for E3.
+ c. the raw's lines that begin ZZPOT RISES, EXIT, END, or hold
+    Duration, Test Files, Tests; its last 15 lines if EXIT is not 0.
+ d. /tmp/b7693.py (pushed with this line as b7693.py.txt, its RULE
+    and FORECAST R1 to R4 in its head): parsed by python3's ast,
+    then run in /home/user/prints:
+    python3 /tmp/b7693.py b7693.potcast.07307998.s2.rise.txt \
+      > b7693.read.raw.txt
+    and its print read whole (28 lines forecast), through no sed.

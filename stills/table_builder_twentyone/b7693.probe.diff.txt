@@ -1,0 +1,27 @@
+187a188,194
+>       // THE EIGHTH PRINT (named in b7688.paper.txt, granted in the lead's B7693 (3)): a book of the tick since which
+>       // each stack has lain at rest without a break, and on each rise row, after the 7 columns of the seventh: the
+>       // riser's rest-since, turn and words; for each tie its rest-since, place, turn, the flat way between the two,
+>       // whether the riser's outline holds the tie's middle, and its words. Nothing of the world is written.
+>       const restSince = new Map<string, number>();
+>       const deg = (g: Thing): string => (Array.isArray(g.q) ? ((yawOf(g.q as never) * 180) / Math.PI).toFixed(3) : "-");
+>       const words = (g: Thing): string => { const d = (g.data ?? {}) as Record<string, unknown>; return [g.where, String(g.owner ?? "-"), String(d.spot ?? "-"), String(d.pile ?? "-")].join("|"); };
+237a245,248
+>           L.forEach((g) => {
+>             if (!g || g.kind !== "stack" || !Array.isArray(g.p)) return;
+>             if (!g.data?.path && g.heldBy === null && g.where === "table") { if (!restSince.has(g.id)) restSince.set(g.id, tick); } else restSince.delete(g.id);
+>           });
+243,244c254,257
+<               const ties = L.filter((o, j) => o && o !== g && j < k && o.kind === "stack" && Array.isArray(o.p) && o.p[1] === was[1] && !o.data?.path && o.heldBy === null && footprintHolds(o, g.p[0], g.p[2])).map((o) => `${o.id}@${L.indexOf(o)}`);
+<               rises.push([tick, k, g.id, mm(was), mm([g.p[0], g.p[1], g.p[2]]), g.asleep ? "asleep" : "awake", ties.join(" ") || "-"].join("\t"));
+---
+>               const tied = L.filter((o, j) => o && o !== g && j < k && o.kind === "stack" && Array.isArray(o.p) && o.p[1] === was[1] && !o.data?.path && o.heldBy === null && footprintHolds(o, g.p[0], g.p[2]));
+>               const ties = tied.map((o) => `${o.id}@${L.indexOf(o)}`);
+>               const more = tied.map((o) => [`${o.id}@${L.indexOf(o)}`, `since=${restSince.get(o.id) ?? "-"}`, `at=${mm([o.p[0], o.p[1], o.p[2]])}`, `turn=${deg(o)}`, `way=${(Math.hypot(o.p[0] - g.p[0], o.p[2] - g.p[2]) * 1000).toFixed(2)}`, `riserHolds=${footprintHolds(g, o.p[0], o.p[2]) ? "yes" : "no"}`, words(o)].join(" "));
+>               rises.push([tick, k, g.id, mm(was), mm([g.p[0], g.p[1], g.p[2]]), g.asleep ? "asleep" : "awake", ties.join(" ") || "-", String(restSince.get(g.id) ?? "-"), deg(g), words(g), more.join(" ; ") || "-"].join("\t"));
+341,342c354,355
+<         say(`ZZPOT RISES: ${rises.length} risings of a stack at rest (5.985 mm or more in one tick, the flat place kept) over ${ticks} ticks; with a tie under it: ${rises.filter((r) => !r.endsWith("\t-")).length}`);
+<         if (process.env.ZZ_RISE_OUT) writeFileSync(process.env.ZZ_RISE_OUT, "tick\tlist\tid\twas mm\tis mm\tsleep\tties (id@list)\n" + rises.join("\n") + "\n");
+---
+>         say(`ZZPOT RISES: ${rises.length} risings of a stack at rest (5.985 mm or more in one tick, the flat place kept) over ${ticks} ticks; with a tie under it: ${rises.filter((r) => r.split("\t")[6] !== "-").length}`);
+>         if (process.env.ZZ_RISE_OUT) writeFileSync(process.env.ZZ_RISE_OUT, "tick\tlist\tid\twas mm\tis mm\tsleep\tties (id@list)\trest since\tturn deg\twords (where|owner|spot|pile)\tties more\n" + rises.join("\n") + "\n");
