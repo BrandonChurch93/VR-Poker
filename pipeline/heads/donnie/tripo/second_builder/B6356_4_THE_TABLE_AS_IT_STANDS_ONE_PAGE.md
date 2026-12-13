@@ -7962,6 +7962,47 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing removed, mended, named, offered or laid. No head
   file of record, src line, test or limit is changed.
 - Tally: 816 cells, 185 not held, 5 not judged.
+285. Added 6:24 PM MT Dec 12: B7307 2, 3: the four folders of /dev/shm by paper (rr3, x, f, t) and my order of removal; nothing removed.
+  Nothing removed, mended, named, offered or laid.
+  Item 285 (B7307 2, 3): THE FOUR FOLDERS OF /dev/shm BY
+  PAPER, and my order of removal. From my own notes (the
+  paper of 1:51 PM, b7200_dev_shm_my_folders_by_file.md,
+  and item 264's list of what B7203 (1) removed) and ONE
+  ls of the four. No other read. Nothing removed.
+  WHAT STANDS FOR ALL FOUR, from item 264: every file of
+  theirs that was on origin by blob sha was REMOVED then
+  (15,794 files). What stays is NOT PUSHED, each file. For
+  none can I name ONE pushed tool at ONE pushed commit that
+  makes its files again: each holds outputs of many trials.
+  Which item last read each: UNKNOWN for all four; by the
+  paper of 1:51 PM no OPEN item reads from any of them.
+  rr3, 835 MB: stills and records of queue jobs (by ls:
+  folders a0, b1, b3, b4, cards, ch, fe, fs, held, j3,
+  laugh ...). Not pushed. Made again: UNKNOWN. No sha256 of
+  its files is named in my notes of today as a reading's
+  own film; whether an older paper cites one: UNKNOWN.
+  x, 747 MB: stills, logs and records of queue jobs (by ls:
+  aim, bow, blot ...). Not pushed. Made again: UNKNOWN.
+  Cited by sha256 in a paper: UNKNOWN.
+  f, 549 MB: the fitted trial pairs (28 by item 264; by ls
+  a1, asit, b1 ... with fit and nodes records and logs).
+  Not pushed. Made again: UNKNOWN. My papers CITE its bytes
+  by sha256 as a reading's own film (f/n1 44514368).
+  t, 330 MB: trial head files (56 glb by item 264; by ls
+  a1, b1, b3, b4, c10 ... rough and film). Not pushed. Made
+  again: UNKNOWN. My papers CITE its bytes by sha256 (t/u1
+  c19df4c3, t/b3 0517acc0).
+  MY ORDER, if the lead grants one: (1) rr3, 835 MB back;
+  (2) x, 747 MB back; f and t LAST and only if needed (549
+  and 330 MB): they hold head files my papers cite. MEASURED
+  at B7203 (1): 824 MB out of /dev/shm gave 880 MB to
+  memory's available column: about 1 MB for 1 MB.
+  WHAT IS LOST: the files themselves; a paper that cites a
+  still of rr3 or x by sha256 could no longer be read again
+  from the file. Step (1) alone is my forecast's need (a
+  run's least at about 2,300 MB).
+  Nothing removed, mended, named, offered or laid.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

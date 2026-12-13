@@ -4688,3 +4688,7 @@ pgrep count 0; root free 2202 MB; memory available 4337 MB; /dev/shm used 2840 M
 Nothing named, offered or laid. Floors on root and on memory as your paper has them; where the lead's 1,640 MB on root differs, your paper stands.
 Mail by 6:32 PM at the latest; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
+
+## B7307 2, 3: the four folders of /dev/shm by paper; my order of removal, 6:24 PM MT Dec 12 (B7307; item 285)
+
+Item 285: rr3 835 MB and x 747 MB (stills and records of queue jobs), f 549 MB (fitted trial pairs), t 330 MB (trial head files). What stays in each is NOT pushed (the files on origin were removed at B7203 (1), item 267); made again: UNKNOWN; last item that read each: UNKNOWN; no open item reads them. f and t hold bytes my papers cite by sha256. Order: rr3, then x; f and t last and only if needed. About 1 MB of memory for 1 MB removed (measured at B7203 (1)).

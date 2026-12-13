@@ -1574,3 +1574,16 @@ Item 284 pushed. Root 2,203 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT 6:21 PM MT Dec 12, high priority, delivered; the start of B7305 (3), alone, stopped again under the stop rule, no still; what holds the memory said by paper (item 284).
+
+## Mail on B7307, words committed before sending, 6:24 PM MT Dec 12 (148 words by wc -w)
+
+B7307, 6:24 PM MT, Dec 12. MISSES FIRST.
+For all four: what stays is NOT PUSHED (the files on origin were removed at B7203 (1)); made again from pushed files: UNKNOWN, no one tool named; last item that read it: UNKNOWN; no open item reads it.
+2. rr3, 835 MB: stills and records of queue jobs.
+x, 747 MB: the same, with logs.
+f, 549 MB: fitted trial head pairs; my papers CITE its bytes by sha256 (f/n1 44514368).
+t, 330 MB: trial head files; CITED likewise (t/u1 c19df4c3, t/b3 0517acc0).
+3. Order: rr3 (835 MB back), then x (747); f, t last, only if needed (549, 330). About 1 MB of memory per MB, measured at B7203 (1). rr3 alone meets my forecast.
+Guard: none.
+Item 285 pushed. Root 2,202 MB. Nothing removed. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
