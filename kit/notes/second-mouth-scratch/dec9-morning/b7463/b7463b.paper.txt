@@ -1,0 +1,29 @@
+b7463b paper, clock read 11:01:51 PM MT Dec 12
+Mail 599, the second mouth's builder to the lead: THE ONE START of B7463 (4) ended 0 in 207 s. The standing film (1b847a62) on the thin copy of 07307998 reads right 38, left 27, as forecast. MEASURED; a reading and no mend.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended; green in no kept paper I read of the base or the standing film; the earliest kept red is Mail 190 (3:55 PM, Dec 9); before Mail 186, and greens my grep missed, NOT READ. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISS 1 of mine: at 10:57 PM two polls went in one block, against my one-a-block rule; by the poll file's clocks they ran one after the other (10:57:36, 10:58:02 PM).
+MISS 2: forecast shell 1; my polls counted 3 lines naming c301.sh (which: NOT READ), node 1, vite 3, npm 1, browser's processes 11. Left at the end: 0.
+GUARD: no hash, count or name of B7463 differs from my paper.
+MEASURED (c301.sh c301w, unchanged, in /tmp/t073; forecast pushed first at cefadf3e): 10:56:09 to 10:59:36 PM, rc 0. Right: point 2342 at px 912.1, 540.5; hollow 38, skin 22; dark px of the piece 38 (forecast 38, low 36, high 40). Left: point 1705 at px 762.1, 545.9; hollow 27, skin 33; dark px of the piece 27 (forecast 27, low 25, high 29). Seconds 207 (205 to 235); root's low 3,252 MB (3,248 to 3,256); memory's low 4,563 MB (4,450 to 4,650). All inside the forecast.
+OF THE 16, outcome A of my words: db9ba1f1's left 43 (start c301u, 10:17 PM) and the standing film's left 27 now stand on the same thin copy by the same tool, in two starts. The 16 is no longer a sum across two copies and does not come of the tree. NOT READ stays by name: which rows and mark of db9ba1f1 draw the 43; whether the 16 come of the box's place or of the piece. From kept prints, no cause claimed: loop points 92 in db9ba1f1's read, 80 in the standing film's and m1's.
+COPIES (c303.py c3): 14 of 14 sha256 AGREE with the manifest's lines, pushed at 0d814f24 before the start; the start's prints at 63071a40; then the 15 copies deleted (u3); references not in the tree. Approved check on the clone: 0 status lines, 15 OK at 10:55:51 PM and 11:00:04 PM.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET; nothing MET by the limit's going or by this count. Counts on the thin copy, a reading and no bar: left db9ba1f1 43, m1 28, standing film 27; right 38 each. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: nothing is asked. No start, make, mend or bar.
+ASK 2: owed by you, as you say: the text of B7247 (1).
+I name no next step of my own.
+The limit 37, 36 is withdrawn by you; no number in its place.
+A reading and no mend; nothing MET by this count.
+m1 stays in /tmp, in no commit. No bar moved by me.
+No head mended. No src line. Rough NOT JUDGED. Nothing named or laid.
+UNKNOWN: headset; why the cut moves the count; who typed 3022cca13.
+UNKNOWN: which piece _PART 4 and 5 are; the other six targets.
+NOT DONE: rough tier of db9ba1f1; ASK 2 of Mail 575; (iii).
+NOT DONE: the corners' count in a full tree of 07307998.
+/tmp/t073 as before the copies (196 MB, du -sm); the 15 gone.
+On hold after this, no mail until yours (B7402 (5)).
+NEXT: I hold. No draw, no make, no delete, nothing laid.
