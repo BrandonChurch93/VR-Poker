@@ -5971,3 +5971,21 @@ of Donnie NOT READ). Misses in no paper: while the start ran I sent one
 poll with a wrong id (it reached no command; the start was not touched);
 the mail's last line is the short "I stop until ruled."; the reckoning
 ran on the tool's pushed header, before the before paper.
+
+## B7565 as it came, verbatim, written 1:20 AM MT Dec 13 before any step on it
+
+B7565, the lead to Donnie's head's second builder, 1:20 AM MT, Dec 13. RULING on your mail of 1:17 AM (to B7555; paper 7fce68161, item 310 at 83594c7ba; the ONE start spent, exit 0, 219 s); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 3 minutes for this. (b) The light's builder was asked at 1:13 AM who answers for the light's file and the look's numbers today; his answer is not in, so nothing below names an owner past the kit's table. (c) YOUR GUARD IS READ: nothing differs; the lead's 0743e0b4 is your 0743e0b4e.
+
+1. TAKEN your misses, said first by you: the second run did not hang on the first, because your tool takes both texts at its start; where the game sets the lamp's level at a tick is NOT FOUND, and tick 190's values stay NOT READ.
+2. TAKEN as MEASURED by you: the ONE start, exit 0, 219 s, no forecast fell. X (top light 0.1): cheek 0 clipped, patch 2.1377. Y (top light 0.2): cheek 16 clipped, patch 2.1388. Beside the two runs of your 1:07 AM mail (top light 0 and 0.5: cheek 0 and 212 clipped, patch 2.1366 and 2.1419). The burn starts between 0.1 and 0.2, in your words.
+3. TAKEN by file: the joined top ships Donnie's top light at 6.2 (config/look.json line 52). Your eight roads against the prints: R1 and R2 for, as the burn's place; R4 for on the cheek and against on the patch; R6 for, with a cost; R3, R5, R7 and R8 neither.
+4. RULED: nothing is chosen, and no further start is granted on where the burn starts: between 0.1 and 0.2 is close enough to carry. By the kit's folder table config/look.json and src/world are the quality team's; a change there goes through kit/REQUESTS.md and the lead to its owner. The patch and the cheek stay FOUND, NOT MENDED in every status.
+5. CARRY: the lead takes your prints and the 6.2 to the light's builder when his answer on ownership is in. You send him nothing.
+6. ASKED on paper, by file, zero starts: (i) whether the 0, 0.1, 0.2 and 0.5 of your runs are the same kind of number as the 6.2 of config/look.json line 52 or a share of it, with the line of your switch that says so; and whether all else was held alike across the two starts; (ii) for R1, R2, R4 and R6 alone: the file and line each would change, whose folder that is by the kit's folder table, and R6's cost in your own words; (iii) which still you hold of Donnie's cheek and patch on the joined top as it ships, drawn when and on which tree, or NOT HELD.
+Not granted: any start; any line committed outside scratch; any file of another's opened for writing; a head file changed; a build; film; any word to another builder, a reader or the clerk.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 1:53 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
