@@ -1,0 +1,45 @@
+gt21_next_paper.txt -- A PAPER on the lead's B7533 (5), zero starts: (i) the one question I would have a next sheet ask, and of
+which stills; (ii) my offer of the film's four stills as a named strip. Clock read 12:25:45 AM MT, Dec 13. On paper only: no tool
+exists, nothing is run, no file of record is read. It grants itself nothing; the lead rules. Nothing of a look is said; nothing
+here is a bar; nothing is called MET. The film file, 9,989,532 B (spare 10,468 B), is not opened by anything named here.
+
+WHAT IS HELD (each MEASURED by me in a pushed print, named):
+ a. the placed rough: 1 side of the band over 90 degrees at the fold's laugh, 167.0 between triangles 4022 and 4023 (gt18's print).
+ b. the copy (gt19; 1776's jawOpen entry 3.000 mm; sha256 446df41e..., in no commit): 0 sides over 90 at the 13 faces; the side
+    4022 - 4023 reads 84.95 at Dec 9's close spoken shapes, a margin of 5.05 under 90, said as a margin (2153e07c).
+ c. the placed film: 0 sides over 90 at the 13 faces; the greatest 53.6 (3b8bdf89).
+ d. the eight rough stills (0cb34581): jawOpen 0.36 (laugh) and 0.3843 (speak); the copy's still against the placed rough's
+    differs in 63, 14, 5 and 1 px (close laugh, close speak, seat laugh, seat speak), 0 px outside the cuts (4c877e46).
+ e. the first sheet (b7288b91..., 5 bands, ONE control): by the lead's B7533 a weak reading, not of record.
+
+(i) THE NEXT SHEET I WOULD ASK: ONE, and only because B7533 (3) rules the first not of record and rule (i) of the brief wants a
+    blind sheet before any placing. If no lay of the copy is in view, my word is: NO SHEET IS ASKED NOW.
+    THE ONE QUESTION, the first sheet's own, unchanged: "Are L and R the same picture, or do they differ? If they differ, where,
+    and what do you see there in L and in R?" No second question; no word of better or worse.
+    OF WHICH STILLS: the same eight rough stills as they lie under /dev/shm/join1/gt20_stills/ (rough_placed, rough_copy). NO new
+    draw, no browser. The film's four are not on it.
+    ITS FORM (B7533 (4)): SIX bands: the four pairs; one band the same picture twice; one band a pair shown AGAIN with its sides
+    changed; pairs, sides and order by lot (random.SystemRandom, no seed). The reader's words as pushed at 877554a2 with the six
+    words "at the size they were drawn" struck, the lead's three lines under them. Readers other than the first sheet's two.
+    THE FIRST SHEET'S LEAK CLOSED, said before any tool: the sheet is padded to ONE height whatever the lot gives; the pushed
+    print holds no height that tells, no B and no sha256 of the sheet; those three go to the lead alone with the key.
+    THE TOOL: a new file under a new name (gt21_sheet.py), words and forecast pushed first, the tool before its run, through the
+    guard, ONE start of ONE process; the first read 0.98 s and 167 MB. Sheet and key under /dev/shm, in no commit.
+    WHAT IT CAN GIVE: of record, whether a reader who is not told places a difference that the count bears out, close and from
+    the seat, with both controls to weigh his answers against. WHAT IT CANNOT GIVE, said before it: (1) a MET; (2) anything on
+    row A, which is read by file, not by eye; (3) anything at a jawOpen over 0.3843 (row 585's shapes carry 0.50, where 1776
+    stands 1.500 mm from its placed place against 1.153 mm here; which jawOpen the game reaches at its most is UNKNOWN to me,
+    NOT READ); (4) anything at faces where jawOpen is 0, where the copy and the placed rough are the same points. MY FORECAST OF
+    ITS READING, said so that it is not hidden: most likely as the first, CANNOT TELL at the sheet's own px, since the px that
+    differ are the same 63, 14, 5 and 1. Its gain over the first is the second control and the record, no more.
+    NOT ASKED WITH IT: a draw at a greater jawOpen. If the lead wants limit (3) read, that is its own start, asked apart.
+
+(ii) THE FILM'S FOUR STILLS AS A NAMED STRIP: I NO LONGER OFFER IT; I withdraw the line of my paper 0c54fc96.
+    WHAT IT WOULD SHOW: twelve named cuts, the placed rough, the copy and the placed film at close laugh, close speak, seat
+    laugh, seat speak. WHY NOT: it can give no number (the tiers are two meshes, 7,439 against 28,273 points, so a count of px
+    between a film still and a rough still is no reading of the one point); it is no blind reading; and the lead gives no
+    by-eye words (B7196 (7)), so nothing of record would come of it. The four film stills stay where they lie, in no commit.
+    If the lead wants them for his own view all the same, it is one tool start of its own, asked then.
+
+WHAT IS NOT IN THIS PAPER: any start; a make of a sheet or strip; a second make; a film make; any line under src; a head file
+of record, pin file or film file changed; anything named, offered or laid; any word to a reader, the clerk or another builder.
