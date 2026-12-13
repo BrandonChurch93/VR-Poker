@@ -2465,3 +2465,19 @@ Nothing chosen. No bar MET. By pgrep nothing runs. Item 5's papers follow.
 SENT by 12:11 PM MT Dec 13, high priority, delivered; the words above,
 148 by wc -w; ONE attachment: the whole sheet with the copy's cell
 (deliver/b7764/, git-ignored, ce858ee5).
+
+## Mail on B7764 (item 5, after the mail), words committed before sending, 12:15 PM MT Dec 13
+(147 words by wc -w)
+
+B7764 item 5's papers, 12:15 PM MT; root free 2026 MB. No start.
+MISS, not in my last mail: B7764_3 holds seven lines over 76 cols.
+548df1d9a.
+Item 2, by file: the wash at rest is the direct term, lights.ts l.1511, at
+l.890's 0.05, on a colour the grade (l.158) has doubled; shares NOT PARTED.
+About half the laugh's dimming is its angle; the rest NOT PARTED. l.890 at
+5.0, read on held stills: cheekbone's level 0.998, 0.808, 0.788; blotch's
+box 0.846, 0.840, 0.857, red 1.588, 1.446, 1.476. NEW: as it stands the
+blotch's box is darker than the copy's (0.673); the reach lifts it.
+Item 3: attribute vHeadRestPos (l.1388); bound y -0.145 to -0.165; chin
+inside 0 of 16, 0 of 77, at rest and at the peak; his neck box NOT HELD.
+Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
