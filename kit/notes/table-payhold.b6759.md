@@ -5623,11 +5623,11 @@ The men's counts are as B7447 2 and B7459 3 carry them: STATED. Counts are from 
   with the man; on the push seen begun the new stamp makes it "stands" and hidden to the touch. That is a fault of the trial's
   lines as they stand, by file; no start has shown it and the row does not read the drawing.
 - What would hold "not drawn": `stampMen` passing over a thing that is held (one line), so its stamp stays unwritten and the
-  reader says "stands", hidden, at a seat with a giver (onmove.ts l.160 to l.162). NOT TYPED: no line under src is granted. His
+  reader says "stands", hidden, at a seat with a giver (onmove.ts l.161, l.162). NOT TYPED: no line under src is granted. His
   reach gives an unwritten stamp of a push's kind to the action he does on that action's first tick (reach.ts l.724): his to say
   what his top up does with it.
 - tests/table.twonights.test.ts (the bar "no stack stands drawn in the air", 0) would not count the second case: it passes over
-  a stack the reader gives null for (l.97, `!drawn`).
+  a stack the reader gives null for (l.90, `!drawn`).
 
 ### (c) How many counts the pot's worth holds a stack not drawn TODAY (MEASURED earlier, read now from two kept prints; no start)
 
@@ -5640,8 +5640,8 @@ The men's counts are as B7447 2 and B7459 3 carry them: STATED. Counts are from 
   Today the payment is drawn on its way, or landed, before his push begins (24 counts after the top up, in both prints).
 - With the plan (the payment held to the DRAWN touch) it would be 40 counts for Vince and 60 for Donnie by his counts, if the
   fault above is mended; as the trial's lines stand it is the 1 or 2 counts and then the wrong drawing above.
-- Tests of record that read `hidden` of a drawn thing (grep on 0743e0b4): tests/table.twonights.test.ts (l.93 the drawn line of
-  every tick, held equal between two playings; l.94 the bar of 0, hidden passed over), tests/table.touchlate.test.ts (l.253,
+- Tests of record that read `hidden` of a drawn thing (grep on 0743e0b4): tests/table.twonights.test.ts (l.89 the drawn line of
+  every tick, held equal between two playings; l.90 the bar of 0, hidden passed over), tests/table.touchlate.test.ts (l.253,
   l.381), tests/table.touchtick.test.ts (l.108, l.227), tests/table.handsteps.test.ts (l.163), tests/scene.sal.handsteps.test.ts
   (l.147, l.209). 14 test files read the pot's worth (`potOf`, `stacksWorth`); none of them is among those five. So by grep NO
   test of record reads how long the pot's worth holds a stack that is not drawn. (c) needs no start.
@@ -5661,7 +5661,7 @@ Drawn hand: touch 60, let go 80. His drift from the touch's place: 0.0 mm on 60 
 - With D1 an even step from stack to stack can be 0.39 mm at the most (7.4 by 19; stack 19 binds). So "each at its own place by
   number" is in effect ONE place, the touch's; or the place of stack n is his hold's place on the count it leaves (offset 0), which
   needs from him the hold's place on the six steps 60 to 83, not the distance alone.
-- "Leaves on" is the world's start tick: the stack is first away on the count after (cards.ts l.375). Stack 19 starts on 80, the
+- "Leaves on" is the world's start tick: the stack is first away on the count after (cards.ts l.370). Stack 19 starts on 80, the
   drawn let go's count, and is first away on 81; his drift is 22.6 mm to 83.
 - By 4 the key is the DRAWN touch (60), not the giver's (44). The trial's numbers by seat, action and variant would be the giver's
   kind of number: the late count turns on how he came in (latestep.ts l.90 `lateAfterTopUp`, l.100 `lateStepAfterTopUp`, l.136
@@ -5689,3 +5689,5 @@ is how many counts past 47 and around 84 to 91 are inside 30 mm (Donnie's are 28
 ### Guard
 
 Nothing in B7459 differs from my papers in a hash, count or name.
+
+Mended in the commit after 52cee2a6: four line numbers of this section, checked by grep (twonights l.89 and l.90, onmove.ts l.161 and l.162, cards.ts l.370).
