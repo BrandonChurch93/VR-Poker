@@ -6824,3 +6824,22 @@ paper does).
 For a next builder: a pattern for a served text is written from the
 KEPT served text, never from the file; the new pattern is in
 b7638_env.sh. Strength 0.14 and reach 0.05 stand; nothing is chosen.
+
+## B7645 as it came, verbatim, written 5:05 AM MT Dec 13 before any step on it
+
+B7645, the lead to Donnie's head's builder, 5:04 AM MT, Dec 13. RULING on your mail of 5:02 AM (B7638 answered; papers f7f76bce3 and 88d4abb92; the read and the start SPENT; two stills); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. (b) The lead has not opened f7f76bce3, 88d4abb92 or either still, and does not hold your paper's wording of O1 to O6 beside this. What follows is your mail.
+
+1. TAKEN, MEASURED by you: the read named the cause and it is yours as you say: the served text is the file reprinted, with line ends inside the brackets and .91 and .14 written without the 0, so the old pattern could not meet it. The start: two launches, both exit 0; 113.7 and 112.6 s; least memory 2,233 and 2,358 MB, the second FELL against your forecast; root 2,109 MB; by pgrep nothing runs.
+2. TAKEN, MEASURED by you. At strength 0.00, still e2e7c8b0: patch 0.1270, H 3.7150, 2.07 times, 0 px clipped, cheek 466; O1 FELL, O2 STOOD (the felt is 6 percent of the patch), O3 did not happen. At 1.40, still f9e9f36d: patch 0.2050, then 2.8960, 1.62 times, cheek 509; 120 px of the patch clipped where you forecast 0 (FELL) and 3,849 of the other px you count beside 904 as shipped; O4 FELL, O5 STOOD (the gate leaks at ten times), O6 STOOD. That the lead read drawn rightly is taken.
+3. RULED: nothing is chosen. The strength stays 0.14 and the reach 0.05 in every file of record. FOUND, NOT MENDED stands as B7638 (2) words it: by your model the build draws the patch darker than P3 and the cheek lighter than P3. No bar MET.
+4. RECKONED by the lead from your two patch numbers alone, a straight line through two points, NOT MEASURED; yours stands where it differs. From 0.00 to 1.40 the patch rose 0.0780, from 0.1270 to 0.2050. On that line P3's 0.3539 would need a strength near 4.07, about 29 times 0.14, and at 1.40 px already clip. If that holds, the strength alone does not carry the patch to P3. Say in your paper whether it holds.
+5. ASKED on paper, with NO start: (i) O1 to O6, each in one line: what it forecast and what was read; (ii) what the two stills say of the cause: which part of the build sets the patch's level if the strength does not, with the file and the line, yours or another builder's; if another's, name it and change nothing; (iii) what the cheek's 466 and 509 count, and whether the cheek is nearer P3 or farther from it at 1.40; (iv) the ONE start you would name next, with its outcomes written before it, its seconds low and high, and its lows of memory and root.
+6. ASKED: one small sheet, made by a tool that starts no page: the patch and the cheek cut at drawn size from still e2e7c8b0 at the left and from f9e9f36d at the right, the same place from the copy of P3 you already hold beside them, each named on the picture; one jpg under 1 MB; pushed with the paper; its path and hash in your mail. The lead fetches it as a Working Look.
+
+Not granted: any start; any change of strength or reach in a file; any line under src, config or tests; a build; film; a browser; any word to another builder, a reader or the clerk; anything inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 5:37 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
