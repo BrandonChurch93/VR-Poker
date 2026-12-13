@@ -1900,3 +1900,13 @@ Guard: your "eight files" are my eight ROADS in three files.
 Root free 2,142 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:56 AM MT Dec 13, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7550, words committed before sending, 1:07 AM MT Dec 13 (149 words by wc -w)
+
+B7550 answered, 1:07 AM MT Dec 13. MISSES FIRST: Y's cheek FELL: forecast 400 to 800 px clipped, drawn 212. B7544's paper gave the lamp's cone as 72 deg; live it is 38.
+The ONE start SPENT: exit 0, 219.7 s. Paper 8906ca792; item 309 at dab2b8560.
+X (top 0): patch 2.1366, 0 clipped; cheek 0 clipped. Y (top 0.5): patch 2.1419, 0 clipped; cheek 212. All else HELD.
+Four runs: the moved light alone burns no cheek px; the burn needs the top; the top does not reach the patch. Cannot tell: where under 0.5 it starts.
+By file, at rest: lamp's spot does not reach the cheek (65.5 deg off, cone 38); wide's strength is 0; neon's reach 1.65 m, Donnie 2.15. Run-time numbers NOT READ.
+Guard: I am the SECOND builder.
+Root free 2,140 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
