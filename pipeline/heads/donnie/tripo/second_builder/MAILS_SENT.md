@@ -1752,3 +1752,13 @@ Item 297 at e15785b32. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
 
 SENT by 10:37 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
+
+## Mail on B7457, words committed before sending, 10:55 PM MT Dec 12 (148 words by wc -w)
+
+Donnie's head's second builder on B7457, 10:55 PM MT, Dec 12. Root free 2161 MB.
+MISSES FIRST: the read ran 3.4 s, under my low. His file as it came and its copy laid in the head's frame share the picture, not the UV; places are the copy's, by a model. Unsaid before: three listings ran long; B7440's paper was mended twice.
+Guard: nothing differs.
+ONE read. His Tripo file as it came, texel red over green: PATCH 2.5653, CHEEK 2.6370 (the head's own 2.5629, 2.6289). The patch is NOT in his file.
+F3's copy NOT opened. CHEEK's place: already read, item 294 (a), 2.1529. The patch on F3: NOT PLACED, no number: it faces sideways; my two rules place it 60 px apart. P3's side, item 294 (b): 1.7399.
+Item 298 at 9e91958be. Nothing MET.
+By pgrep nothing runs. I stop until your ruling; no mail promised.
