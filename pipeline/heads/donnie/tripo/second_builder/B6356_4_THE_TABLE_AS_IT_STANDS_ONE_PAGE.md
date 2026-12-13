@@ -10046,6 +10046,44 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   speaks to the head's shape. Nothing is chosen, offered or
   laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+328. Added 6:39 AM MT Dec 13: B7664: the one start drawn inside the head's own term: reach 1.5 with top at half, then strength 0.60; the aim not reached.
+  Papers b87026706, 0ff837930.
+  Item 328 (B7664 5, 6): THE ONE START, V1 THEN V2, DRAWN INSIDE
+  THE HEAD'S OWN TERM; THE THREE ASKED ON PAPER. Papers
+  B7664_5_BEFORE_THE_START.md (b87026706) and
+  B7664_5_AFTER_THE_START.md (0ff837930); tools b7664_env.sh,
+  b7664_start.sh, b7664_quick.reckon.py, b7659.sheet.py; reads
+  b7664_sheet.reads.json. The start is SPENT.
+  MISSES, first: the aim (patch over cheek 0.89) is NOT reached,
+  as written before the start: 0.64 at V1, 0.65 at V2. The
+  seconds forecast FELL low (225 s; 230 to 240 written). The
+  quick reckoning ran before its paper. The strength lifts patch
+  and cheek ALIKE at reach 1.5 (0.0149 and 0.0159 for 0.14 to
+  0.60): the term's shadow gate, RECKONED. NOT READ stays not
+  read: the room, the other two men, the eyes' glint, the rough
+  tier, the laugh.
+  MEASURED (PATCH level, over P3's 0.3539; H over P3's; CHEEK
+  over P3's 0.3963; cheek px clipped; patch over cheek): V1
+  (reach 1.5, top at half, strength 0.14) 0.2482, 0.70; 1.53;
+  0.98; 0; 0.64. V2 (V1 with strength 0.60) 0.2631, 0.74; 1.49;
+  1.02; 0; 0.65. No px clipped on all his skin in either. All
+  level and count forecasts STOOD; outcome A both (no bar). 225
+  s; least memory 2,252 and 2,288 MB; root least 2,091 MB.
+  MEASURED: the reach's gain on the patch is his top's (0.140
+  with the top whole, 0.0715 at half). The term a unit of
+  strength at the shipped state: 0.0575 on the patch, 0.0284 on
+  the cheek; before tone its red over green is 3.10, the patch's
+  whole 2.55.
+  ON PAPER (before paper): (i) a colour in the term would act on
+  Donnie alone, RECKONED: with its red cut to its green, patch
+  0.26 at strength 2.0, red over green before tone 2.55 to 2.09;
+  (ii) the patch's faces stand about 80 degrees off the seat's
+  eye and, RECKONED, just past edge-on to his top (dot -0.16;
+  cheek +0.28); (iii) the red: the picture first (2.56), then
+  the lights' colour and the tone; the grade takes red away; the
+  term at 0.14 moves it about 0.02.
+  Nothing is chosen, offered or laid. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

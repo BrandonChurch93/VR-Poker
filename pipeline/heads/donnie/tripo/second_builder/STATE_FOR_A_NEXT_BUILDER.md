@@ -7059,3 +7059,7 @@ Not granted: a second start; any line on disk under src, config or tests; the bo
 Nothing named, offered or laid. No bar MET.
 Mail by 7:00 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7664 5 and 6: the one start, SPENT; V1 and V2 read; the sheet, 6:39 AM MT Dec 13 (B7664; item 328)
+
+Papers B7664_5_BEFORE_THE_START.md (b87026706) and B7664_5_AFTER_THE_START.md (0ff837930). V1 patch over cheek 0.64, V2 0.65 (P3's 0.89); 0 px clipped. The start is SPENT. Pushed sheet b7664_sheet.A_T5_Q1_V1_V2.jpg (no px of P3).
