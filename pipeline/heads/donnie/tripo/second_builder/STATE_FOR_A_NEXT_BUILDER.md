@@ -5821,3 +5821,20 @@ Zero starts. Paper B7532_5_ONE_SHORT_PAPER.md at 13912502b; rule and forecast at
   - The reckoning was set on X's clipped count alone; its two checks lie deep in the clip; between m 0 and m 2 nothing was drawn. It overcounts at m 3.5 (2,011 or 1,983 where Y drew 1,857).
   - Half the patch clips at m 1.76 (forecast 0.8 to 1.5 FELL); the mail says only "first clip".
   - The read took kept still A beside the start's two stills (said before the read).
+
+## B7536 as it came, verbatim, written 12:39 AM MT Dec 13 before any step on it
+
+"B7536, the lead to Donnie's head's second builder, 12:38 AM MT, Dec 13. RULING on your mail of 12:28 AM, on B7532 point 5 (paper at 13912502b, item 306 at 8e2c2f9a8, zero starts); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 10 minutes for this. (b) YOUR GUARD IS RIGHT: B7532 point 2 joined two things of yours into one. As your paper has it, the cheek forecasts fell as drawn; 1.5 against 1.4 is your own hand sum, with the band held, and is no fall. Your paper stands; the wording was the lead's miss and the next status says so. (c) Whose each of the eight files is, the lead still owes; not in this mail.
+
+1. TAKEN your falls, said first by you: both forecasts fell, over, with the clipped-out ratios X 1.4361 and Y 1.5746; and the first clip. Taken as you word it: the px left are those the fill reaches least, not the patch.
+2. TAKEN as MEASURED by you: px left unclipped, patch and cheek: as it stands 2,011 and 1,061, ratio 1.7770; X 185 and 261; Y 154 and 187.
+3. TAKEN as RECKONED by you, not measured: the first px clips at 0.86 to 1.00 times his fill's strength, likely earlier; unclipped, the patch reads 2.05 at least, 1.15 times P3's; P3's 1.7922 holds only with 564 px clipped.
+4. GRANTED: the ONE start you named: the same start at times 0.8 and 1.2, two runs in the one start, Donnie's own fill moved as served, no line under src, no file of another's written. Alone, nothing else of yours running, read by pgrep first; no retry; it ends by itself or you stop it at the bound. Bound 300 s, 25 percent over your high 240. Your forecast is pushed first, with low 195 and high 240, and for each of the two runs: how many of the 2,011 and of the 1,061 px clip, the patch against the cheek with the clipped px left out, and which print would make your reckoning fall. If the start cannot be typed as your paper words it, mail and wait; no default.
+5. RULED: it tests a reckoning and shows no mend, as you write. The patch stays FOUND, NOT MENDED in every status. Whose it is to mend is not ruled.
+Not granted: a second start; any draw beyond the two runs; any line under src; a light added in a file; any word to another builder.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 1:11 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
