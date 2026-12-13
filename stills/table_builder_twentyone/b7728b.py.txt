@@ -1,0 +1,25 @@
+# b7728b.py <bound mm or 0>: reads my two raws of B7715 3 alone
+# (b7715.s2.cross.raw.txt, b7715.s1987.cross.raw.txt in
+# /home/user/prints). For each a1 landing line: the lander's place,
+# the "nearest free place of no crossing: x,z (N mm off, h H)".
+# Prints: lines found; the way N least, middle, most; the place's
+# way from the felt's middle (0,0) least, middle, most; how many lie
+# farther from the middle than the bound given by word (0: not
+# asked); the lander's own way from the middle, most; the heights H.
+import re, sys, math, statistics
+from collections import Counter
+R = float(sys.argv[1]) if len(sys.argv) > 1 else 0.0
+L = re.compile(r"^ (\d+) (\S+) at ([-\d.]+),([-\d.]+) h ([\d.]+) \|.*nearest free place of no crossing: (?:([-\d.]+),([-\d.]+) \(([\d.]+) mm off, h ([\d.]+)\)|NONE)$")
+for night in ("s2", "s1987"):
+    rows = [m for m in (L.match(l.rstrip("\n")) for l in open("/home/user/prints/b7715.%s.cross.raw.txt" % night)) if m]
+    got = [m for m in rows if m.group(6)]
+    way = sorted(float(m.group(8)) for m in got)
+    mid = sorted(math.hypot(float(m.group(6)), float(m.group(7))) for m in got)
+    own = sorted(math.hypot(float(m.group(3)), float(m.group(4))) for m in rows)
+    print(night, "a1 landing lines", len(rows), "with a place", len(got))
+    print("  the way from where the lander lies to the place, mm: least %.2f, middle %.2f, most %.2f" % (way[0], statistics.median(way), way[-1]))
+    print("  the place from the felt's middle, mm: least %.2f, middle %.2f, most %.2f" % (mid[0], statistics.median(mid), mid[-1]))
+    print("  the lander today from the felt's middle, mm: least %.2f, most %.2f" % (own[0], own[-1]))
+    if R: print("  places farther from the middle than %.2f mm: %d; landers today farther: %d" % (R, sum(1 for v in mid if v > R + 1e-9), sum(1 for v in own if v > R + 1e-9)))
+    hs = Counter(m.group(9) for m in got); same = sum(1 for m in got if m.group(9) == m.group(5)); low = sum(1 for m in got if float(m.group(9)) < float(m.group(5)) - 0.005)
+    print("  heights at the place:", sorted(hs.items()), "; as high as the lander today %d, lower %d, higher %d" % (same, low, len(got) - same - low))

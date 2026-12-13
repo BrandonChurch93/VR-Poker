@@ -83,3 +83,48 @@ ROUND 2, named at 10:22:16 AM MT, none made yet
  2e. git grep -n -E "pileAt|potPlace|potSpot|potAt" 07307998 --
      src/scenes/table ':!*KEY*' | cut -d: -f2,3 (where a pot
      lander's place is made), with a count.
+
+ROUND 2 as read, written at 10:23:55 AM MT (07307998)
+ 2a: handsteps.ts l.300-308: a stamped thing rides in the hand, then
+  "goes" from the let go (or the cut) for goTicksBy(...) ticks and is
+  "landed" at move.to from tick leaves + ticks; l.312-317
+  landingTickOf gives that tick. No one number: it is the man's
+  steps' (touch, letGo, arriveBy). l.337 STAMP_KEPT_SECONDS = 20: a
+  stamp older is taken off, "no hand's move lasts so long" (l.336).
+ 2b: the pot of 14,316 is taken away by "PUSH seed 2 Sal's pot at
+  15661 [alone]" on both trees (the heading before it is 8548, the
+  next 22653).
+ 2c: queries.ts l.450 freePlaceNear (placeNear), l.452 letGoPlace,
+  l.585 releaseTo, l.627 letFallToFreePlace (l.615 overADie), l.672
+  to 679 the let-go's order; l.447-448: "Its own man's piles are not
+  read, nor the pot for money: a stack is laid on his own money and
+  into the pot as before." letgo.ts l.2707 freeAt (a moved thing's
+  first free place, 32 ways by 1 mm). index.ts l.168 pot_pushed;
+  warm.ts l.52 POT_STACKS_A_MAN = 3 (a warm-up's number, no bound).
+  The pot's bound on the felt: not in these lines.
+ 2d: my page reads "drawn at" from the mesh "every stack" (l.116-127).
+ 2e: pileAt|potPlace|potSpot|potAt: 24 lines: cards.ts 14, 202, 258,
+  263; letgo.ts 49, 369; money.ts 78, 91, 109, 123, 165, 166, 182,
+  194, 200, 240, 245, 299; queries.ts 15, 893; setup.ts 11, 69;
+  things.ts 431, 446.
+
+ROUND 3, named at 10:23:55 AM MT, none made yet
+ 3a. git show 07307998:src/scenes/table/money.ts | sed -n '60,130p;
+     160,202p;236,248p;295,300p' cut to 190 letters (where a pot
+     lander's place is made, and the pot's bound on the felt).
+ 3b. python3 /tmp/b7728b.py [bound] (goes up as b7728b.py.txt;
+     parsed; not run): RULE in its head. Run first with no bound,
+     then with the bound 3a gives, if it gives one.
+     FORECAST: 37 and 80 lines, each with a place; the way least 20
+     mm or more, most 250 mm or less; no place farther from the
+     felt's middle than the farthest lander today (the places are
+     the night's own landing places).
+ 3c. python3 /tmp/b7728c.py on b7705.page.07307998.raw.txt and the
+     two b7720.page.*.raw.txt (goes up; parsed; not run).
+     FORECAST: every stamped pot stack whose mvFirst is 100 ticks or
+     more before the count is drawn at its take p; none under 30.
+ 3d. awk: rows of b7715.potcast.07307998.s2.rise.txt and of H's with
+     a tick in 14317..15661: a count. FORECAST: 0 and 0.
+ 3e. git grep -n -E 'tickHz *[:=] *[0-9]|TICK_HZ *=' 07307998 -- src
+     config ':!*KEY*' | cut -d: -f2,3, a count; then the first such
+     line under src/core or config read alone, cut to 120 letters.

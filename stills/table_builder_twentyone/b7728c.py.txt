@@ -1,0 +1,18 @@
+# b7728c.py <page raw> ...: over page raws of my stills alone: for
+# each count, of the pot stacks that carry an mvFirst: (count less
+# mvFirst) of those drawn within 0.01 mm of their take p (least) and
+# of those not (most), by mvKind. No draw, no start.
+import re, sys
+S = re.compile(r"^  STACK (\S+) tick (\d+): drawn at \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm \| take p \(([-\d.]+), ([-\d.]+), ([-\d.]+)\) mm where (\S+) spot (\S+) .*mvKind (\S+) mvSeat (\S+) mvFirst (\S+) mvNth (\S+)")
+for f in sys.argv[1:]:
+    by = {}
+    for l in open(f):
+        m = S.match(l)
+        if m and m.group(9) == "table" and m.group(10) == "pot":
+            off = max(abs(float(m.group(i)) - float(m.group(i + 3))) for i in (3, 4, 5))
+            by.setdefault(int(m.group(2)), []).append((m.group(1), off, m.group(11), m.group(13), m.group(14)))
+    for t in sorted(by):
+        r = by[t]; st = [x for x in r if x[3].isdigit()]
+        yes = sorted((t - int(x[3]), x[0], x[2], x[4]) for x in st if x[1] <= 0.01)
+        no = sorted((t - int(x[3]), x[0], x[2], x[4], round(x[1], 2)) for x in st if x[1] > 0.01)
+        print(f.split("/")[-1], "count", t, "pot stacks", len(r), "with a stamp", len(st), "| drawn at take p", len(yes), "the 3 soonest after mvFirst:", yes[:3], "| not", len(no), "the latest after mvFirst:", no[-1:] )
