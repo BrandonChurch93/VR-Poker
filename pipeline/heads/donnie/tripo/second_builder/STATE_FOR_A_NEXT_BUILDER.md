@@ -7752,3 +7752,7 @@ trialled once to /dev/shm/s1/b7709try before its real run. I
 opened the WHOLE sheet once by eye. The mail gives P/C alone, not
 PATCH and CHEEK. The mail says 9:50 AM, the minute its words were
 made.
+
+After the end note, 9:51 AM MT: one line of the B7709 mail's words in
+MAILS_SENT.md stood at 80 columns (my mend before sending); wrapped now,
+no word changed. The end note says the heading alone ran over.
