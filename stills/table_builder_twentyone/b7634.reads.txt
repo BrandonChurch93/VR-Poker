@@ -27,3 +27,9 @@ ROUND 3, written 4:48:49 AM MT: on cea4e0a2
  src/scenes/table/cards.ts: name and line number alone of
             standsYet, stepPaths, layAt; no line printed.
  And my own files named in round 1, now.
+
+ROUND 3 MADE as named, and my own files of round 1 (the probe's
+ lines with stamp, alone, mvCut NOT read: not needed).
+ROUND 4, written 4:49:10 AM MT: on cea4e0a2
+ src/scenes/table/things.ts l.431 to 447 and l.650 to 672;
+ src/scenes/table/cards.ts l.215 to 262 and l.354 to 368.
