@@ -1,0 +1,66 @@
+gt16_paper.txt -- THE PAPER of the lead's B7434 (6) and (7), by paper alone, on the print gt16_ways.print.txt (ee165976) of the one read
+by file gt16_ways.py (7c220a1c; exit 0, 1.2 s of 60 s, peak 60 MB). Written after 10:17 PM MT, Dec 12 (clock read 10:17:08 PM).
+No make, no start. Every number below is MEASURED in that print unless it is marked. The film file, 9,989,532 B (spare 10,468 B), is
+not concerned. Nothing of a look is said.
+
+A. B7434 (7): THE 47 OF 68 HOLDS. On the placed rough cf2fda54 the head's draw has 68 shapes (67 kept as short lists, 1 kept whole);
+   47 hold a move for point 1776, each not zero. The 21 that hold none are the 14 eye shapes, the 5 brow shapes, mouthShrugUpper and
+   viseme_sil. It is no longer my Dec 9 forecast alone.
+
+B. THE LAUGH'S 22 SHAPES. 13 hold a move for 1776; the 9 others (8 eye shapes and browInnerUp) hold none.
+   1776's move less the side's own place, along the across way (plus = toward 1870), mm:
+     jawOpen +1.2795 | every other shape between -0.0692 (mouthSmileLeft) and +0.0051 (noseSneerRight) | all 22 summed +1.1893.
+   1776 goes from -0.4721 at rest to +0.7400 at the laugh. With jawOpen ALONE laid it stands at +0.8087 (crossed). With every shape
+   BUT jawOpen laid it stands at -0.5687 (not crossed). Leaving out any one other shape leaves it between +0.7348 and +0.8075.
+   So by these numbers the crossing is jawOpen's. The shape of way (ii) by the rule fixed before the run is jawOpen.
+
+C. THE TWO WAYS AT THE FACES OF THE LIST (13 of 13 read). Sides of the band over 90 degrees | the side 4022 - 4023 | 1776's added move.
+   | face | jawOpen | placed | way (i) | way (ii) |
+   | the fold's laugh; the faces' own laugh; the page's laugh at tick 60; Dec 9's close laugh (all four read alike) | 0.36 | 1 over 90, 166.99 | 0 over 90, 6.57, 0.765 mm | 0 over 90, 6.57, 0.765 mm |
+   | presets.json laugh | 0.30 | 1 over 90, 153.74 | 0 over 90, 18.32, 0.748 mm | 0 over 90, 41.89, 0.637 mm |
+   | row 585's shapes | 0.50 | 1 over 90, 155.45 | 1 over 90, 145.16, 0.710 mm | 1 over 90, 125.18, 1.062 mm |
+   | Dec 9's close spoken, tick 14 | 0.38 | 1 over 90, 142.10 | 1 over 90, 141.63, 0.033 mm | 1 over 90, 117.94, 0.817 mm |
+   | presets.json more.smile | 0 | 0 over 90, 16.19 | 0 over 90, 13.95, 0.506 mm | unchanged, 0.000 mm |
+   | presets.json scowl | 0 | 0 over 90, 4.30 | 0 over 90, 3.29, 0.032 mm | unchanged, 0.000 mm |
+   | presets.json sideEye | 0 | 0 over 90, 2.86 | 0 over 90, 1.47, 0.048 mm | unchanged, 0.000 mm |
+   | presets.json rest; the page's rest still | 0 | 0 over 90, 20.21 | unchanged, 0.000 mm | unchanged, 0.000 mm |
+   | Dec 9's close rest | 0 | 0 over 90, 6.26 | unchanged, 0.000 mm | unchanged, 0.000 mm |
+   At no face does the count of sides over 90 rise under either way.
+   At the fold's laugh under both ways: 0 sides over 90, the greatest 44.9 between triangles 1609 and 4110.
+   Beside, no bar of mine: at presets' rest and the page's rest still the band's greatest side is 79.6 between 1609 and 4110, placed.
+
+D. ROW B DOES NOT MOVE. At every one of the 13 faces, row B's sum reads the same to one decimal on the placed file, under way (i) and
+   under way (ii), in the three numbers the print gives: its count over 20 degrees, its greatest, and 1776's own reading. The other
+   points' readings are printed at the fold's laugh alone (the four greatest, the same). At the fold's laugh: over 20 degrees at 2 points, 1698 at 55.6 and 1776 at 50.4, before and after.
+   My reason, by arithmetic and not measured apart: the summed area of the triangles round a point does not depend on where that
+   point stands, so moving 1776 alone leaves the surface's own facing at 1776 where it was. Line 8 stays NOT MET under any move of
+   1776 alone. The Dec 9 make brought 1776 from 50.4 to 37.1 only because it changed triangles.
+
+E. WHICH WAY THE SUMS SPEAK FOR
+   Of the two, WAY (ii). (1) jawOpen carries the crossing (B). (2) It leaves every face without jawOpen as placed; way (i) moves 1776
+   by 0.506 mm at the smile, where nothing is crossed. (3) At the two faces that stay over 90 it lowers the side further (125.18 and
+   117.94 against 145.16 and 141.63).
+   But NEITHER AS WORDED brings the side under 90 at row 585's shapes or at the spoken's tick 14. There 1776 stands +1.2276 and
+   +1.0687 mm across on the placed file, more than at the laugh; under way (ii) it still stands +0.2018 and +0.3039 across.
+   The test's row A reads the laugh alone; at the laugh both ways read 0 over 90 by the sum. No bar of mine names the other two faces.
+
+F. THE ONE SCRATCH MAKE I WOULD ASK FOR: NONE, on these sums. What a make of way (ii) would add to what is already summed is a file
+   and stills. Against it: row B is not moved (D); the side stays over 90 at two faces of the list (C); and the test's pins row is
+   expected red on rough for jawOpen, UNKNOWN until run, the pin files not being open to me.
+   IF THE LEAD RULES A MAKE ALL THE SAME, it would be way (ii), and this is what it would take:
+     a tool of its own on a copy of the placed rough under /dev/shm; bound 60 s; one process; python through the guard.
+     It changes the 12 bytes of 1776's entry in jawOpen's short list: d over 0.36, which is 2.125 mm at weight 1.
+     FORECAST: the head's draw keeps 7,439 points, 12,646 triangles, 68 shapes. The file stays 3,539,896 B if the words at its head do
+     not carry jawOpen's least and greatest; whether they do is UNKNOWN. Read back, every other byte of the head's draw is the
+     placed's. By the sum on the made file: the laugh 0 sides over 90, the greatest 44.9 (1609, 4110), within what 4-byte floats give;
+     row B over 20 at 2 points (1698 55.6; 1776 50.4); row 585's shapes 125.2 and the spoken 117.9, each still over 90.
+     A9 (c) at rest: 0 px, with the same warning as gt15_paper.txt: it reads the rest alone.
+
+G. WHAT I WOULD ASK INSTEAD (not done without the lead's word): ONE more read by file, no make, bound 60 s, forecast pushed first.
+   On jawOpen's entry alone: the least amount at weight 1, along the laugh's across way, that brings the side 4022 - 4023 under 90
+   degrees at EVERY face of this list that carries jawOpen; then, with that amount, row A at each face, 1776's added move at each
+   face, and 1776's place across the side at the faces' own laugh's rise by tenths, to see that it does not overshoot at a small
+   jawOpen. It would say whether one amount on one shape serves every face of the list, or none does.
+
+H. NOT CLAIMED: nothing of a still, of A9 (c), of any test row as run. The list of faces is the one fixed in gt16_words.txt; faces
+   outside it are NOT READ. Lines 8 and 9 of the NOT MET list stay as they are. Nothing placed, named, offered or laid.
