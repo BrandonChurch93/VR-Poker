@@ -110,3 +110,48 @@ ROUND 4, named at 10:41:34 AM MT, not yet made (no start)
         to 26 levels.
      S4 at 113.50 and at 133.50 that pot has fewer levels than at
         93.50.
+
+ROUND 4 as made, written at 10:44:01 AM MT
+ 4a made: valueAt ends at l.97; src/core/config.ts holds no line
+ with 'seed' (the grep printed nothing). 4b made as named.
+ 4c made: /tmp/b7734sum.py written, parsed, run once:
+ python3 /tmp/b7734sum.py > b7734.sum.raw.txt, exit 0.
+ THE FORECASTS:
+ S1 STOOD: with seed 1987, 200 of 200 rows (seed 2 night) and 390
+    of 390 (seed 1987 night) lie at a potPlace(k), their turns
+    too; with seed 2, 12 of 200, all at k = 0.
+ S2 FELL IN BOTH HALVES: the rule's height is the row's for 179
+    of 200 (forecast 190 or more) and 334 of 390; pairs crossing
+    on the seed 2 night by this sum 146 (forecast 160, my tenth
+    print's count, which read the world and not landed rows).
+ S3 FELL IN ITS LAST PART: 0 pairs, 0 not held, 0 with no free
+    place: stood; the seed 2 night's largest pot comes out on 33
+    levels (forecast 18 to 26).
+ S4 STOOD: 23 levels at 113.50 and 28 at 133.50, fewer than 33.
+ Two fallen forecasts of mine, written and pushed here before
+ any further read or tool.
+ROUND 5, named at 10:44:01 AM MT, not yet made (no start)
+ 5a. the form of my raw b7728.page.07307998.raw.txt: the first
+     word of each line, counted; grep -n -i 'card' of it, at
+     most 12 lines printed, cut at 200 letters.
+ 5b. A NEW TOOL, /tmp/b7734hide.py, on my two kept whole stills
+     at 14900 (strip.t14900.s2.<tree>.rough.png, sha256 checked
+     against b7728.cut.raw.txt); no draw, no start. ITS RULE:
+     - the box of B7728, x 1164..1554, y 521..861 px.
+     - a pixel DIFFERS when a channel is more than 8 apart.
+     - FELT: green over both red and blue by 12 or more.
+     - CARD BACK: no channel more than 45 from the middle colour
+       of two 9 by 9 px patches of the 07307998 still, at
+       (1336, 622) and (1510, 663), where my look of B7728 had
+       the two red card backs; the two colours are printed.
+     - counted in the box, per still: FELT px, CARD BACK px;
+       px that are FELT on 07307998 and not on H, CARD BACK on
+       07307998 and not on H, and the other way; the groups of
+       CARD BACK px of 40 px or more that touch, each with its
+       bound in px; px that differ.
+     - BY NAME: only what 5a's rows name; else by colour alone.
+     FORECASTS:
+     V1 CARD BACK px in the box: fewer on H than on 07307998.
+     V2 07307998 has 2 groups of CARD BACK of 200 px or more;
+        H has at most 1.
+     V3 FELT px in the box: fewer on H than on 07307998.
