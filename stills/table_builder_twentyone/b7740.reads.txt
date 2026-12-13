@@ -37,3 +37,72 @@ ROUND 2, named at 10:51:41 AM MT, not yet made
  2b. of my raw b7728.page.07307998.raw.txt: its first STACK line
      and its first CARD line whole, and its BOUNDS and TAKE
      lines (their form, for a tool to come).
+
+ROUND 2 as made, written at 10:52:49 AM MT
+ 2a made: the searches (63 names with line numbers under
+ src/scenes/table; 22 under config); config/showcase.json l.1 to
+ 12; src/core/config.ts l.1 to 29 (it ends before 60); kinds.ts
+ l.48 to 55; layout.ts l.186 to 190 and l.347 to 357; src/main.ts
+ l.76 to 90. NOT MADE: night.ts l.40 to 72; isLow's making.
+ 2b made: the STACK, CARD, BOUNDS and TAKE lines' form. The TAKE
+ line names a file of mine I had not counted among my raws:
+ /home/user/stills/b7728/first.t14900.<tree>.take.json (82,164
+ and 82,399 bytes; ls -l, names with KEY left out).
+ROUND 3, named at 10:52:49 AM MT, not yet made (no start)
+ 3a. things.ts l.19 to 23 at 07307998 (isLow's making). The form
+     of my take file first.t14900.07307998.take.json: its top
+     keys and one thing of it, 600 letters at most.
+ 3b. A NEW TOOL, /tmp/b7740sum.py, made from my b7734sum.py, on
+     my kept land rows alone; no draw, no start. ITS RULE:
+     - places potPlace(k) of seed 1987; height by the file's
+       rule; CROSS as in b7734sum.py; his form's free as there.
+     - THE TWO CARDS as the file has them: ranking_card 105 by
+       145.4 mm at (0, 161) turned 90 deg (kinds.ts l.52,
+       layout.ts l.354-357); house_card 190 by 125 mm at (5,
+       286) turned 0 (kinds.ts l.53, layout.ts l.349-351). A
+       place is left out when its outline is under 3 mm
+       (REST_CLEAR_M, layout.ts l.188) from either: the gap
+       between two outlines, 0 where they cross (gapBetween
+       itself NOT READ). The sum is made with the cards and
+       without.
+     - RULE FIRST: the first free place of k = n to n+96 (his
+       sum.py l.65-72). RULE LOW (B7740 5 (ii)): of the free
+       places of k = n to n+96 the one whose top would rest
+       lowest, ties to the lowest k. None free: the first not
+       held and off the cards, and counted.
+     - per night, at bounds 93.50, 113.50, 133.50: pairs
+       crossing, landers not held, with no place, the largest
+       pot's levels and top, and stacks on the felt itself.
+     - A CONTROL against his sum.out.txt: one fill of 34 from
+       empty, with the cards, bound 93.50.
+     FORECASTS:
+     T1 the control gives his lines 6 and 10: with no form 11
+        levels, 66 mm, 23 places not the m-th, highest place 42;
+        with his form 22 levels, 132 mm, 29 not the m-th,
+        highest place 75.
+     T2 RULE FIRST with the cards on the seed 2 night: the pot of
+        34 on 22 levels, 132 mm.
+     T3 RULE LOW with the cards at 93.50: 0 pairs, 0 not held, 0
+        with no place on both nights; the pot of 34 on 7 to 14
+        levels; 2 to 6 of its stacks on the felt itself.
+     T4 RULE LOW at 113.50 and at 133.50: that pot on no more
+        levels than at 93.50, and no fewer stacks on the felt.
+ 3c. A NEW TOOL, /tmp/b7740cam.py; no draw, no start. ITS RULE:
+     - from the 60 STACK rows of b7728.page.07307998.raw.txt
+       (drawn at mm, px) a camera is fitted (3 by 4, least
+       squares); its worst and root-mean-square miss in px said.
+     - the two low cards' homes are carried into px.
+     - the middles of my two red backs, bound L (1337, 621.5) and
+       bound R (1508.5, 662.5) px, are carried back to the felt
+       (740.15 mm, a lying card's height in my rows): their
+       place in mm.
+     - from my take file: every thing within 60 mm across the
+       felt of each of those two places, by id and kind.
+     FORECASTS:
+     C1 root-mean-square miss under 1.5 px.
+     C2 the ranking card's middle falls at y 760 to 1000 px, lower
+        in the picture than both red backs.
+     C3 each red back's place is more than 100 mm from both low
+        cards' middles.
+     C4 the take names a playing card within 40 mm of each red
+        back's place.
