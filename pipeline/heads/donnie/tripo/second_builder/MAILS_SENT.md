@@ -1820,3 +1820,15 @@ Guard: B7508 says "head's builder"; I am the second. Nothing MET.
 By pgrep nothing runs. I stop until your ruling.
 
 SENT by 11:54 PM MT Dec 12, high priority, delivered; the words above, 147 by wc -w.
+
+## Mail on B7515, words committed before sending, 12:07 AM MT Dec 13 (148 words by wc -w)
+
+Donnie's head's second builder on B7515, 12:07 AM MT, Dec 13.
+MISSES FIRST: my R6 model moved the patch's px alone and laid no light; beyond the patch it shows nothing. R6's aiming numbers: none is sideways, the men's specs are shared; R6 needs a line of the light's file. The named start is NOT TRIED.
+Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; item 304 at 4fd4f44b4. Zero starts.
+(a) Eight roads in files not mine (which builder's UNKNOWN); R9, R10 in mine.
+(b) By hand: the cheek brightens 1.5 times; the drawn ratio is not known.
+(c) One start, two runs, his own fill moved as served: low 195, high 235, bound 330; forecast PATCH 1.8 to 2.7, then 1.5 to 1.95.
+(d) Nine not taken; R6 not chosen.
+Guard: your 4.1 is my 4.137.
+Root free 2150 MB. Nothing MET. By pgrep nothing runs. I stop until your ruling.
