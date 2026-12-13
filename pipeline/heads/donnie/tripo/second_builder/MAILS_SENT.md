@@ -2164,3 +2164,7 @@ Pushed sheet b7664_sheet.A_T5_Q1_V1_V2.jpg, 4358707c; whole attached, cc5656a7.
 No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 6:39 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w; the whole sheet (with P3's cut, git-ignored) attached.
+
+## Mail on B7669, words committed before sending, 6:55 AM MT Dec 13 (149 words by wc -w)
+
+B7669, 6:55 AM MT. MISSES FIRST. The aim's measure holds no blue: R2 meets it, yet by my eye reads yellow-tan beside the copy's pink; blue over green NOT READ. Patch over cheek did not move (0.64), as forecast. Top at half has no field: look.json 42 would halve his fill too; my trials halved the top's call alone; it darkens 111,241 px outside his skin by a third; hands apart NOT READ. Guard: the red was eased over all his graded skin by his row's grade, not the patch alone, not the picture. One start, 222 s, spent. Patch red against the copy's: V1 1.53, R1 1.312 (B), R2 1.126 (A); cheek 0.98; 0 clipped; forecasts stood. No test holds 0.05 or 0.14. Papers 2b13a6df5, abe152aea; item 840a65ec6; whole sheet attached. Root free 2092 MB. Nothing chosen. No bar MET. By pgrep nothing runs. I stop until ruled.
