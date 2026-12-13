@@ -1,0 +1,338 @@
+{
+ "ii": {
+  "all his skin px": 19720,
+  "level A, T5": [
+   0.2762,
+   0.2356
+  ],
+  "clipped A, T5": [
+   904,
+   72
+  ],
+  "skin outside both boxes: px; level A, T5": [
+   16182,
+   0.267,
+   0.2333
+  ],
+  "skin's box rows, cols": [
+   415,
+   653,
+   917,
+   1075
+  ],
+  "px outside his skin that change by more than 2": 111241,
+  "their box rows, cols": [
+   408,
+   1079,
+   702,
+   1187
+  ],
+  "by bands of 100 rows from 0": [
+   0,
+   0,
+   0,
+   0,
+   5806,
+   1519,
+   15020,
+   30845,
+   34344,
+   11505,
+   12202
+  ],
+  "their mean drawn change, A less T5": [
+   18.18,
+   16.84,
+   17.38
+  ],
+  "level of those px A, T5": [
+   0.3348,
+   0.229
+  ]
+ },
+ "iii": {
+  "PATCH px": 2011,
+  "its box rows, cols": [
+   520,
+   590,
+   940,
+   1040
+  ],
+  "share of the frame": 0.00097,
+  "stills": {
+   "A": {
+    "PATCH mean drawn": [
+     160.9,
+     87.2,
+     61.0
+    ],
+    "CHEEK mean drawn": [
+     244.5,
+     181.2,
+     150.4
+    ],
+    "step between them, CIE76": 34.9,
+    "in lightness": -33.5,
+    "in colour alone": 9.5
+   },
+   "T5": {
+    "PATCH mean drawn": [
+     159.5,
+     86.4,
+     60.3
+    ],
+    "CHEEK mean drawn": [
+     233.7,
+     160.9,
+     126.9
+    ],
+    "step between them, CIE76": 28.0,
+    "in lightness": -27.6,
+    "in colour alone": 4.6
+   },
+   "Q1": {
+    "PATCH mean drawn": [
+     190.6,
+     114.4,
+     83.6
+    ],
+    "CHEEK mean drawn": [
+     237.5,
+     166.2,
+     132.3
+    ],
+    "step between them, CIE76": 19.0,
+    "in lightness": -18.4,
+    "in colour alone": 4.9
+   },
+   "V1": {
+    "PATCH mean drawn": [
+     203.9,
+     128.0,
+     95.7
+    ],
+    "CHEEK mean drawn": [
+     234.5,
+     161.2,
+     126.8
+    ],
+    "step between them, CIE76": 12.1,
+    "in lightness": -11.8,
+    "in colour alone": 2.9
+   },
+   "V2": {
+    "PATCH mean drawn": [
+     207.7,
+     132.2,
+     99.6
+    ],
+    "CHEEK mean drawn": [
+     236.2,
+     164.0,
+     129.8
+    ],
+    "step between them, CIE76": 11.6,
+    "in lightness": -11.2,
+    "in colour alone": 3.0
+   }
+  }
+ },
+ "iv": {
+  "1.00, 1.00, 1.00": {
+   "PATCH": [
+    0.701,
+    1.531,
+    0
+   ],
+   "CHEEK": [
+    0.977,
+    1.266,
+    0
+   ],
+   "P/C": 0.641,
+   "skin clipped": 0
+  },
+  "0.90, 1.00, 1.00": {
+   "PATCH": [
+    0.671,
+    1.433,
+    0
+   ],
+   "CHEEK": [
+    0.933,
+    1.211,
+    0
+   ],
+   "P/C": 0.642,
+   "skin clipped": 0
+  },
+  "0.80, 1.00, 1.00": {
+   "PATCH": [
+    0.644,
+    1.306,
+    0
+   ],
+   "CHEEK": [
+    0.894,
+    1.138,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  },
+  "0.75, 1.00, 1.00": {
+   "PATCH": [
+    0.629,
+    1.243,
+    0
+   ],
+   "CHEEK": [
+    0.872,
+    1.098,
+    0
+   ],
+   "P/C": 0.644,
+   "skin clipped": 0
+  },
+  "0.70, 1.00, 1.00": {
+   "PATCH": [
+    0.614,
+    1.176,
+    0
+   ],
+   "CHEEK": [
+    0.853,
+    1.053,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  },
+  "0.90, 1.08, 1.08": {
+   "PATCH": [
+    0.704,
+    1.31,
+    0
+   ],
+   "CHEEK": [
+    0.982,
+    1.124,
+    0
+   ],
+   "P/C": 0.64,
+   "skin clipped": 0
+  },
+  "0.85, 1.12, 1.12": {
+   "PATCH": [
+    0.707,
+    1.206,
+    0
+   ],
+   "CHEEK": [
+    0.983,
+    1.06,
+    0
+   ],
+   "P/C": 0.642,
+   "skin clipped": 0
+  },
+  "0.80, 1.15, 1.15": {
+   "PATCH": [
+    0.705,
+    1.123,
+    0
+   ],
+   "CHEEK": [
+    0.979,
+    1.003,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  },
+  "0.80, 1.20, 1.20": {
+   "PATCH": [
+    0.725,
+    1.073,
+    0
+   ],
+   "CHEEK": [
+    1.006,
+    0.969,
+    0
+   ],
+   "P/C": 0.644,
+   "skin clipped": 0
+  },
+  "0.75, 1.20, 1.20": {
+   "PATCH": [
+    0.711,
+    1.021,
+    0
+   ],
+   "CHEEK": [
+    0.986,
+    0.934,
+    0
+   ],
+   "P/C": 0.644,
+   "skin clipped": 0
+  },
+  "0.75, 1.25, 1.25": {
+   "PATCH": [
+    0.73,
+    0.981,
+    0
+   ],
+   "CHEEK": [
+    1.014,
+    0.903,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  },
+  "0.70, 1.25, 1.25": {
+   "PATCH": [
+    0.716,
+    0.927,
+    0
+   ],
+   "CHEEK": [
+    0.992,
+    0.869,
+    0
+   ],
+   "P/C": 0.645,
+   "skin clipped": 0
+  },
+  "1.00, 1.30, 1.30": {
+   "PATCH": [
+    0.824,
+    1.158,
+    0
+   ],
+   "CHEEK": [
+    1.145,
+    1.012,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  },
+  "1.00, 1.40, 1.40": {
+   "PATCH": [
+    0.866,
+    1.078,
+    0
+   ],
+   "CHEEK": [
+    1.202,
+    0.957,
+    0
+   ],
+   "P/C": 0.643,
+   "skin clipped": 0
+  }
+ }
+}
