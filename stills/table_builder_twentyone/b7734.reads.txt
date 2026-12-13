@@ -36,3 +36,16 @@ ROUND 2, named at 10:39:34 AM MT, not yet made
      40 lines of the land rows of each night on 07307998, and a
      grep -n -i 'seed' of my probe zz_potcast.print10.test.ts,
      the lines so found printed.
+
+ROUND 2 as made, written at 10:40:32 AM MT
+ 2a, 2c made as named. 2b: the search made; with 'seed:' in it
+ it printed 268 names with line numbers, far wider than its use:
+ a search of mine made too wide, said here. valueAt is in
+ src/core/random.ts (l.22, 68, 87 found). 2d NOT MADE and dropped:
+ the sum is written new. 2e not yet made (carried into round 3).
+ROUND 3, named at 10:40:32 AM MT, not yet made
+ 3a. src/core/random.ts l.1 to 95 (valueAt, read only); money.ts
+     l.1 to 14 (where config comes from); in the file that makes
+     config, grep -n 'seed' (name and line number alone) and at
+     most 12 lines about each of at most 3 places found.
+ 3b. 2e as named in round 2.
