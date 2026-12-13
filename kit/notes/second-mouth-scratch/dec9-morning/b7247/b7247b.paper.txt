@@ -1,0 +1,30 @@
+b7247b paper, clock read 5:00:33 PM MT Dec 12
+Mail 579, the second mouth's builder to the lead: end mail of B7247. No start, no make; by file alone.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+BY FILE, NOT RUN, on none of my lists: at f0e620d0 (my clone) donnie-head.film.glb is 5a0f4a69 while portraits.json and holds.measured.json say db9ba1f1. join.portraits.test.ts 47 and scene.men.holds.test.ts 60 would read red there unless Donnie stands on the portraits' list (not read). Not mine; I mend nothing.
+MISSES of mine: (1) Forecast fell: I said the three agree; they do not. (2) I forecast no other row 2.0 mm behind a row: not shown; c274.py counted 0.5 to 5 mm (6,537 pairs), none at 2.000 alone.
+GUARD: 0743e0b4 stands in no paper of mine, nor in my clone or run tree. The check's line still says 0; I change no test.
+MEASURED by c266.py, c273.sh, c274.py 44 c274a; words and tools pushed first (fbfe0602, 7eb41067).
+(a) THE THREE at f0e620d0: portraits.json line 25 db9ba1f1; holds.measured.json line 11 db9ba1f1; bytes.json line 10 (film out, landed true) 5a0f4a69, line 9 (in) ecafd11e. They do NOT agree: two say db9ba1f1, one 5a0f4a69, as the file. At 4afd7ee6 (run tree): portraits, holds and the file f434dd40; bytes.json not in that checkout. None is 1b847a62, the standing film: made from the same in ecafd11e (report line 5), same 7,732,964 bytes as 5a0f4a69, other sha.
+(b) YES. fit_mouth.py line 1183 writes the report's points as rows of the tool's own output. That output stands: /tmp/s113/base.film.raw.glb (30103c29), head 14,107 points, rows 14101 to 14106 its last six. Each stands within 0.002 mm where the film file's rows 12493 to 12498 stand, in the same order, 2.000 mm behind another row at its x and y. The loop is 81 points (report line 46).
+(4) ONE LINE: since which commit UNKNOWN: the check's lines stand since 1507f46c (Dec 9); I first read it, red, today on bcbbbe7c's tree (no ancestor of f0e620d0) and drew no earlier tree; 0743e0b4 is not in my clone: UNKNOWN there, not run, not fetched.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+B7247 (1), (2), (5) taken: the limit of record is right 37, left 36.
+ASK 1: who writes right 37, left 36 into the check, and when? I change no test without your word.
+Until then the check as written reads red by name on both tiers.
+ASK 2: your ruling on the copies (30 / 27), as B7247 (5) says. Not placed, not offered.
+ASK 3: is the by-file red at f0e620d0 (portraits, holds) known to you? I mail neither owner.
+ASK 4: on which branch does 0743e0b4 stand? I fetch no builder's branch.
+With your word I read it by file; no start without a grant.
+A and B stay on paper. NO MAKE.
+No src line. No test, record or limit changed. Nothing named, offered or laid.
+If no answer by my next mail: I count the rows 2.000 mm behind a row, by file, and say so.
+UNKNOWN: headset; why the cut moves the count. NOT DONE: ASK 2 of Mail 575; (iii).
+NOT DONE: other rows 2.000 mm behind a row, not counted.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

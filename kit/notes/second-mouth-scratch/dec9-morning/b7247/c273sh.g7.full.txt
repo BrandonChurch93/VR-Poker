@@ -1,0 +1,6 @@
+001f533ea Dec 09 01:40 Donnie, a CANDIDATE not read by a reader: rough's upper row shaded toward its ends by teethEndsShade (B4301 (2), B4335 (2))
+762f91195 Dec 09 00:20 Donnie, a CANDIDATE not read by a reader: film's upper row 2.25 mm lower, film's lower row rising 11 mm at jawOpen (B4219, B4248)
+265a96688 Dec 08 22:20 Donnie: the mouth's fit built on Donnie's second's film ecafd11e and rough 0ede6f9a (47ee8bddd), by B4128
+90de52dcb Dec 08 19:33 Donnie film: the piece's loop copies at his right corner go 2 mm back (edgeBack; m4), by B3954 (2)
+f6533e3ff Dec 08 17:44 Donnie rough: the hollow's two bottom points of ring 1 go 2.5 mm in (wallsIn), by B3788 (1) and B3859 (2)
+b44645cab Dec 08 06:11 Merge the join's tip e9c312cb (agent/whole-game-inhand) into agent/mouth-inside: the first mouth's tool and Sal's records as the join holds them (B3074 (5), B3270 (4))

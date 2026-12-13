@@ -1,0 +1,21 @@
+c266.py: what donnie-head|"files", context 0; files named fit_mouth.py found under /home/user/workspace/vr-poker/src/scenes/men/holds.measured.json, /tmp/wtJ/src/scenes/men/holds.measured.json, /tmp/wtJ/public/assets/ui/portraits.json: 3
+FILE /home/user/workspace/vr-poker/src/scenes/men/holds.measured.json: 652 lines, sha256 0dcfaa54c967
+   lines that match: 3
+       3:   "files": {
+   ...
+       9:     "donnie-head.rough.glb": "df17e536cdede592f4e4b7e954b77fc7b7698e3e73b583d57907db688a502beb",
+   ...
+      11:     "donnie-head.film.glb": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+FILE /tmp/wtJ/src/scenes/men/holds.measured.json: 652 lines, sha256 22d6a92acc9c
+   lines that match: 3
+       3:   "files": {
+   ...
+       9:     "donnie-head.rough.glb": "cb12ef97bc73ef11431efca4d3c6fd0df36e0aa3acdd234223e11148db584c91",
+   ...
+      11:     "donnie-head.film.glb": "f434dd404c949a36e6c818f4aa84f37c1da3f5f3e432f0ffe9d00d7964b4aeb7"
+FILE /tmp/wtJ/public/assets/ui/portraits.json: 53 lines, sha256 7b2bd1a4aaa1
+   lines that match: 1
+      24:           "file": "public/assets/men/donnie-head.film.glb",
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 20; limit 40; the whole print in /tmp/l99/c266py.1d8d76.full.txt)
