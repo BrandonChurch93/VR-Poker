@@ -1,0 +1,149 @@
+{
+ "what": "B7678 5: stills read beside P3's own; the sheet; P3's cell from my kept sheet, the copy not opened",
+ "P3's own (item 322)": {
+  "PATCH": [
+   0.3539,
+   1.7922
+  ],
+  "CHEEK": [
+   0.3963,
+   1.8205
+  ]
+ },
+ "stills": {
+  "A": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.1353,
+    "level over P3's": 0.382,
+    "H": 3.6954,
+    "H over P3's": 2.062
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 466,
+    "in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.5597,
+    "level over P3's": 1.412,
+    "H": 1.9404,
+    "H over P3's": 1.066
+   },
+   "patch over cheek": 0.242,
+   "skin clipped": 904,
+   "skin outside both, clipped": 438
+  },
+  "R1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2495,
+    "level over P3's": 0.705,
+    "H": 2.352,
+    "H over P3's": 1.312
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3899,
+    "level over P3's": 0.984,
+    "H": 2.0514,
+    "H over P3's": 1.127
+   },
+   "patch over cheek": 0.64,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  },
+  "X1": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2817,
+    "level over P3's": 0.796,
+    "H": 2.2405,
+    "H over P3's": 1.25
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.3982,
+    "level over P3's": 1.005,
+    "H": 2.0261,
+    "H over P3's": 1.113
+   },
+   "patch over cheek": 0.707,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  },
+  "X2": {
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.2783,
+    "level over P3's": 0.786,
+    "H": 2.0725,
+    "H over P3's": 1.156
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "level": 0.394,
+    "level over P3's": 0.994,
+    "H": 1.9051,
+    "H over P3's": 1.046
+   },
+   "patch over cheek": 0.706,
+   "skin clipped": 0,
+   "skin outside both, clipped": 0
+  }
+ },
+ "P3's patch over cheek": 0.893,
+ "P3's cell": "cut from my KEPT sheet /home/user/workspace/VR-Poker/deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg (its two tiles as they lie there, a jpeg of a jpeg); the copy is NOT opened",
+ "sheet to push": {
+  "path": "b7678_sheet.A_R1_X1_X2.jpg",
+  "bytes": 356682,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "2b2925eb5bcf26485a1881a97e6f23e10e5eada1c755056ace4ae0e09c3031cf",
+  "size": [
+   3092,
+   941
+  ],
+  "holds px of P3": false
+ },
+ "sheet with P3, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7678/b7678_sheet.A_R1_X1_X2_P3.jpg",
+  "bytes": 409004,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "fb26be247e9f80c42ec3860eda8e0bf3b1e22b3ecf5a6a33f222e887cf89c9d6",
+  "size": [
+   3092,
+   941
+  ],
+  "holds px of P3": false
+ }
+}

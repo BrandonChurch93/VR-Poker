@@ -1,0 +1,116 @@
+{
+ "what": "B7678 4, 6: X1, X2 read from kept px beside P3's own numbers; the copy not opened",
+ "F1's floor: R1 against R2": {
+  "outside his head's box": 0,
+  "inside it": 19268,
+  "inside it, not his skin set": 2425
+ },
+ "stills": {
+  "X1": {
+   "F1: against A": {
+    "outside his head's box": 0,
+    "inside it": 20172,
+    "inside it, not his skin set": 2508
+   },
+   "skin clipped": 0,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.2817,
+    "level over P3's": 0.796,
+    "red over green, over P3's": 1.25,
+    "blue over green, over P3's": 0.816,
+    "Lab": [
+     65.02,
+     19.95,
+     27.21
+    ],
+    "chroma": 33.7,
+    "hue deg": 53.8,
+    "step to P3's: whole, lightness, colour alone": [
+     10.8,
+     -6.0,
+     9.0
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "level": 0.3982,
+    "level over P3's": 1.005,
+    "red over green, over P3's": 1.113,
+    "blue over green, over P3's": 0.838,
+    "Lab": [
+     73.59,
+     18.7,
+     26.33
+    ],
+    "chroma": 32.3,
+    "hue deg": 54.6,
+    "step to P3's: whole, lightness, colour alone": [
+     8.2,
+     1.2,
+     8.1
+    ]
+   },
+   "patch over cheek": 0.707,
+   "patch to cheek: whole, lightness": [
+    8.7,
+    -8.6
+   ]
+  },
+  "X2": {
+   "F1: against A": {
+    "outside his head's box": 0,
+    "inside it": 20179,
+    "inside it, not his skin set": 2510
+   },
+   "skin clipped": 0,
+   "PATCH": {
+    "px": 2011,
+    "clipped": 0,
+    "level": 0.2783,
+    "level over P3's": 0.786,
+    "red over green, over P3's": 1.156,
+    "blue over green, over P3's": 0.972,
+    "Lab": [
+     64.75,
+     18.2,
+     21.15
+    ],
+    "chroma": 27.9,
+    "hue deg": 49.3,
+    "step to P3's: whole, lightness, colour alone": [
+     7.3,
+     -6.2,
+     3.8
+    ]
+   },
+   "CHEEK": {
+    "px": 1527,
+    "clipped": 0,
+    "level": 0.394,
+    "level over P3's": 0.994,
+    "red over green, over P3's": 1.046,
+    "blue over green, over P3's": 0.972,
+    "Lab": [
+     73.45,
+     17.43,
+     20.54
+    ],
+    "chroma": 26.9,
+    "hue deg": 49.7,
+    "step to P3's: whole, lightness, colour alone": [
+     2.7,
+     1.1,
+     2.4
+    ]
+   },
+   "patch over cheek": 0.706,
+   "patch to cheek: whole, lightness": [
+    8.8,
+    -8.7
+   ]
+  }
+ }
+}
