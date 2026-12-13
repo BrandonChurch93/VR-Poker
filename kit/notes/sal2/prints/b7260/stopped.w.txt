@@ -1,0 +1,5 @@
+tsc exit 0, 6 s of 300, root before 2131 low 2131, lines 0
+scratch read exit 0, 31 s of 600, root before 2131 low 2117
+scene.sal.laugh-stop-headstep trial exit 0, 12 s of 240, root before 2131 low 2117: Tests  4 passed (4)
+men.laughover trial exit 0, 12 s of 240, root before 2131 low 2116: Tests  9 passed (9)
+men.laughstop-headstep trial exit 0, 6 s of 240, root before 2131 low 2116: Tests  1 passed (1)

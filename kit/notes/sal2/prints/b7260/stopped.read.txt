@@ -1,0 +1,109 @@
+walk night.first seed 1987: to tick 51944 in 12128 ms; Sal's laughs begun 3; laughs an action cut 3; of them under a row still said 1; with a laugh laid over on that tick 1; 51744 idle D2.38 LAID
+the moment read: night.first seed 1987, tick 51744 (tick mod 4 = 0; first drawn step read 51744), action "idle", line D2.38 begun 51680 to 51752, the laugh begun 51684 (15 steps before); window 51720 to 51896; rows 45
+rough: t | action | clip (mended) | laid mended, standing | head step deg (mount's turn) mended, standing, none | pitch deg (Euler YXZ x) mended, standing, none | chest step deg mended, standing
+rough 51720 | laugh | sal.act.D2.38.1.9 | 0.000 0.000 | 11.73 11.73 11.73 | -2.00 -2.00 -2.00 | 5.06 5.06
+rough 51724 | laugh | sal.act.D2.38.1.10 | 0.000 0.000 | 7.06 7.06 7.06 | -2.00 -2.00 -2.00 | 0.32 0.32
+rough 51728 | laugh | sal.act.D2.38.1.11 | 0.000 0.000 | 3.58 3.58 3.58 | -2.00 -2.00 -2.00 | 0.00 0.00
+rough 51732 | laugh | sal.act.D2.38.1.12 | 0.000 0.000 | 5.41 5.41 5.41 | -2.00 -2.00 -2.00 | 4.76 4.76
+rough 51736 | laugh | sal.act.D2.38.1.13 | 0.000 0.000 | 5.32 5.32 5.32 | -2.00 -2.00 -2.00 | 3.93 3.93
+rough 51740 | laugh | sal.act.D2.38.1.14 | 0.000 0.000 | 3.35 3.35 3.35 | -2.00 -2.00 -2.00 | 2.52 2.52
+rough 51744 CUT | idle cut | idle-at-the-table.1.0 | 0.022 1.000 | 1.73 4.43 1.72 | -2.09 -5.76 -2.00 | 1.53 4.57
+rough 51748 | idle cut | idle-at-the-table.1.0 | 0.045 0.500 | 4.95 6.98 5.03 | 2.83 1.15 3.00 | 1.10 1.51
+rough 51752 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 9.18 10.89 9.02 | 12.01 12.01 12.01 | 1.04 0.80
+rough 51756 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.19 1.19 1.19 | 11.01 11.01 11.01 | 1.59 1.59
+rough 51760 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.31 1.31 1.31 | 9.89 9.89 9.89 | 1.78 1.78
+rough 51764 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.24 1.24 1.24 | 8.91 8.91 8.91 | 1.77 1.77
+rough 51768 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.34 1.34 1.34 | 8.90 8.90 8.90 | 1.58 1.58
+rough 51772 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.31 2.31 2.31 | 10.19 10.19 10.19 | 1.23 1.23
+rough 51776 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 4.28 4.28 4.28 | 13.51 13.51 13.51 | 0.83 0.83
+rough 51780 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 6.07 6.07 6.07 | 18.47 18.47 18.47 | 0.61 0.61
+rough 51784 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 7.59 7.59 7.59 | 23.76 23.76 23.76 | 0.81 0.81
+rough 51788 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 6.96 6.96 6.96 | 27.87 27.87 27.87 | 1.12 1.12
+rough 51792 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 4.96 4.96 4.96 | 30.00 30.00 30.00 | 1.46 1.46
+rough 51796 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.64 2.64 2.64 | 30.00 30.00 30.00 | 1.82 1.82
+rough 51800 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.16 2.16 2.16 | 30.00 30.00 30.00 | 2.16 2.16
+rough 51804 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.01 1.01 1.01 | 30.00 30.00 30.00 | 1.01 1.01
+rough 51808 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51812 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51816 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51820 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51824 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51828 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51832 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51836 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+rough 51840 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 3.92 3.92 3.92 | 26.08 26.08 26.08 | 0.00 0.00
+rough 51844 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 5.78 5.78 5.78 | 20.29 20.29 20.29 | 0.00 0.00
+rough 51848 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 5.47 5.47 5.47 | 14.82 14.82 14.82 | 0.00 0.00
+rough 51852 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 4.19 4.19 4.19 | 10.62 10.62 10.62 | 0.00 0.00
+rough 51856 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 2.46 2.46 2.46 | 8.16 8.16 8.16 | 0.00 0.00
+rough 51860 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 1.37 1.37 1.37 | 6.79 6.79 6.79 | 0.00 0.00
+rough 51864 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.47 0.47 0.47 | 6.33 6.33 6.33 | 0.00 0.00
+rough 51868 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+rough 51872 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 1.94 1.94 1.94 | 8.27 8.27 8.27 | 0.00 0.00
+rough 51876 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.62 0.62 0.62 | 8.89 8.89 8.89 | 0.00 0.00
+rough 51880 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 2.12 2.12 2.12 | 6.77 6.77 6.77 | 0.00 0.00
+rough 51884 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.84 0.84 0.84 | 5.93 5.93 5.93 | 0.00 0.00
+rough 51888 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.39 0.39 0.39 | 6.33 6.33 6.33 | 0.00 0.00
+rough 51892 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+rough 51896 | idle | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+SUM rough.mended: step on the cut 1.73 deg (pitch -0.09); the most of the window 11.73 deg on 51720; the most after the cut 9.18 deg on 51752; laid on the cut 0.0222; steps over 11.0 deg: 51720; over 5.0: 10
+SUM rough.standing: step on the cut 4.43 deg (pitch -3.76); the most of the window 11.73 deg on 51720; the most after the cut 10.89 deg on 51752; laid on the cut 1.0000; steps over 11.0 deg: 51720; over 5.0: 11
+SUM rough.none: step on the cut 1.72 deg (pitch -0.00); the most of the window 11.73 deg on 51720; the most after the cut 9.02 deg on 51752; laid on the cut 0.0000; steps over 11.0 deg: 51720; over 5.0: 11
+SUM rough: laid by step cut..cut+44: mended 0.022 0.045 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000; standing 1.000 0.500 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+SUM rough: head step by step cut..cut+44: mended 1.7 5.0 9.2 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0; standing 4.4 7.0 10.9 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0; none 1.7 5.0 9.0 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0
+SUM rough: chest step by step cut..cut+44: mended 1.5 1.1 1.0 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1; standing 4.6 1.5 0.8 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1; none 1.5 1.0 1.2 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1
+SUM rough: pitch of mended less nothing-laid on cut..cut+44, by step: -0.1 -0.2 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0; standing less nothing-laid: -3.8 -1.8 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0; greatest 0.17 and 3.76
+film: t | action | clip (mended) | laid mended, standing | head step deg (mount's turn) mended, standing, none | pitch deg (Euler YXZ x) mended, standing, none | chest step deg mended, standing
+film 51720 | laugh | sal.act.D2.38.1.9 | 0.000 0.000 | 11.73 11.73 11.73 | -2.00 -2.00 -2.00 | 5.06 5.06
+film 51724 | laugh | sal.act.D2.38.1.10 | 0.000 0.000 | 7.06 7.06 7.06 | -2.00 -2.00 -2.00 | 0.32 0.32
+film 51728 | laugh | sal.act.D2.38.1.11 | 0.000 0.000 | 3.58 3.58 3.58 | -2.00 -2.00 -2.00 | 0.00 0.00
+film 51732 | laugh | sal.act.D2.38.1.12 | 0.000 0.000 | 5.41 5.41 5.41 | -2.00 -2.00 -2.00 | 4.76 4.76
+film 51736 | laugh | sal.act.D2.38.1.13 | 0.000 0.000 | 5.32 5.32 5.32 | -2.00 -2.00 -2.00 | 3.93 3.93
+film 51740 | laugh | sal.act.D2.38.1.14 | 0.000 0.000 | 3.35 3.35 3.35 | -2.00 -2.00 -2.00 | 2.52 2.52
+film 51744 CUT | idle cut | idle-at-the-table.1.0 | 0.022 1.000 | 1.73 4.43 1.72 | -2.09 -5.76 -2.00 | 1.53 4.57
+film 51748 | idle cut | idle-at-the-table.1.0 | 0.045 0.500 | 4.95 6.98 5.03 | 2.83 1.15 3.00 | 1.10 1.51
+film 51752 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 9.18 10.89 9.02 | 12.01 12.01 12.01 | 1.04 0.80
+film 51756 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.19 1.19 1.19 | 11.01 11.01 11.01 | 1.59 1.59
+film 51760 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.31 1.31 1.31 | 9.89 9.89 9.89 | 1.78 1.78
+film 51764 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.24 1.24 1.24 | 8.91 8.91 8.91 | 1.77 1.77
+film 51768 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.34 1.34 1.34 | 8.90 8.90 8.90 | 1.58 1.58
+film 51772 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.31 2.31 2.31 | 10.19 10.19 10.19 | 1.23 1.23
+film 51776 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 4.28 4.28 4.28 | 13.51 13.51 13.51 | 0.83 0.83
+film 51780 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 6.07 6.07 6.07 | 18.47 18.47 18.47 | 0.61 0.61
+film 51784 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 7.59 7.59 7.59 | 23.76 23.76 23.76 | 0.81 0.81
+film 51788 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 6.96 6.96 6.96 | 27.87 27.87 27.87 | 1.12 1.12
+film 51792 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 4.96 4.96 4.96 | 30.00 30.00 30.00 | 1.46 1.46
+film 51796 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.64 2.64 2.64 | 30.00 30.00 30.00 | 1.82 1.82
+film 51800 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 2.16 2.16 2.16 | 30.00 30.00 30.00 | 2.16 2.16
+film 51804 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 1.01 1.01 1.01 | 30.00 30.00 30.00 | 1.01 1.01
+film 51808 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51812 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51816 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51820 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51824 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51828 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51832 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51836 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 30.00 30.00 30.00 | 0.00 0.00
+film 51840 | idle cut | idle-at-the-table.1.0 | 0.000 0.000 | 3.92 3.92 3.92 | 26.08 26.08 26.08 | 0.00 0.00
+film 51844 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 5.78 5.78 5.78 | 20.29 20.29 20.29 | 0.00 0.00
+film 51848 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 5.47 5.47 5.47 | 14.82 14.82 14.82 | 0.00 0.00
+film 51852 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 4.19 4.19 4.19 | 10.62 10.62 10.62 | 0.00 0.00
+film 51856 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 2.46 2.46 2.46 | 8.16 8.16 8.16 | 0.00 0.00
+film 51860 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 1.37 1.37 1.37 | 6.79 6.79 6.79 | 0.00 0.00
+film 51864 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.47 0.47 0.47 | 6.33 6.33 6.33 | 0.00 0.00
+film 51868 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+film 51872 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 1.94 1.94 1.94 | 8.27 8.27 8.27 | 0.00 0.00
+film 51876 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.62 0.62 0.62 | 8.89 8.89 8.89 | 0.00 0.00
+film 51880 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 2.12 2.12 2.12 | 6.77 6.77 6.77 | 0.00 0.00
+film 51884 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.84 0.84 0.84 | 5.93 5.93 5.93 | 0.00 0.00
+film 51888 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.39 0.39 0.39 | 6.33 6.33 6.33 | 0.00 0.00
+film 51892 | call for the cards | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+film 51896 | idle | idle-at-the-table.1.0 | 0.000 0.000 | 0.00 0.00 0.00 | 6.33 6.33 6.33 | 0.00 0.00
+SUM film.mended: step on the cut 1.73 deg (pitch -0.09); the most of the window 11.73 deg on 51720; the most after the cut 9.18 deg on 51752; laid on the cut 0.0222; steps over 11.0 deg: 51720; over 5.0: 10
+SUM film.standing: step on the cut 4.43 deg (pitch -3.76); the most of the window 11.73 deg on 51720; the most after the cut 10.89 deg on 51752; laid on the cut 1.0000; steps over 11.0 deg: 51720; over 5.0: 11
+SUM film.none: step on the cut 1.72 deg (pitch -0.00); the most of the window 11.73 deg on 51720; the most after the cut 9.02 deg on 51752; laid on the cut 0.0000; steps over 11.0 deg: 51720; over 5.0: 11
+SUM film: laid by step cut..cut+44: mended 0.022 0.045 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000; standing 1.000 0.500 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000 0.000
+SUM film: head step by step cut..cut+44: mended 1.7 5.0 9.2 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0; standing 4.4 7.0 10.9 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0; none 1.7 5.0 9.0 1.2 1.3 1.2 1.3 2.3 4.3 6.1 7.6 7.0
+SUM film: chest step by step cut..cut+44: mended 1.5 1.1 1.0 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1; standing 4.6 1.5 0.8 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1; none 1.5 1.0 1.2 1.6 1.8 1.8 1.6 1.2 0.8 0.6 0.8 1.1
+SUM film: pitch of mended less nothing-laid on cut..cut+44, by step: -0.1 -0.2 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0; standing less nothing-laid: -3.8 -1.8 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0 0.0; greatest 0.17 and 3.76
+SUM rough against film, mended head step: greatest difference 0.00 deg

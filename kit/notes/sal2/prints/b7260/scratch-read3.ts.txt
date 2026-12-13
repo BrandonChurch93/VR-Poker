@@ -1,0 +1,145 @@
+// SCRATCH, sal2, B7260 (4): a read, in no commit. Sal's head on the steps round a laugh the game's action cut,
+// drawn three ways on the same night: as mended (the size eased), as it stood (laughEase: false), with nothing laid over.
+import { writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { laidOverOf } from "../src/scenes/men/laughs";
+import { seatSal } from "../src/scenes/sal/built/man";
+import { readTheList } from "../src/sound/testing/listread";
+import { joinFromDisk } from "../src/scenes/sal/built/testing";
+
+const K = config.clock.tickHz / config.clock.puppetStepHz;
+const WIN_BEFORE = 24, WIN_AFTER = 152, LEAD = 400, MOST = 100_000;
+const OUT = "/dev/shm/b7260/R3";
+const P = (s: string) => console.log(`K7280 ${s}`);
+const DEG = 180 / Math.PI;
+type Ev = { tick: number; action: string; line: string | null; lineSince: number; laughSince: number; lineUntil: number; laid: boolean };
+const ways = [
+  { name: "mended", o: {} },
+  { name: "standing", o: { laughEase: false } },
+  { name: "none", o: { laughOver: false } },
+] as const;
+const tiers = ["rough", "film"] as const;
+const begin = (preset: string, seed: number) => startNight({ preset, seed, mode: "capture", autoplay: true } as never);
+
+/** One walk, nothing drawn: Sal's laughs in all, the laughs an action cut, the cut ones under a row still said (laidOverOf's rule), and of those the ones a laugh is laid over on that tick. Ends 200 ticks past the first of the last kind, at the night's end or at MOST. */
+const search = (preset: string, seed: number, whole = 0) => {
+  const t0 = Date.now();
+  const night = begin(preset, seed);
+  const w = night.engine.world as any;
+  let key = "", laughs = 0, cutLaughs = 0, stopAt = whole > 0 ? whole : MOST;
+  const evs: Ev[] = [];
+  while ((whole > 0 || !w.game.over) && w.tick < stopAt) {
+    night.engine.step(1);
+    const m = w.men.Sal;
+    const k2 = `${m.action}:${m.actionSince}`;
+    if (k2 === key) continue;
+    key = k2;
+    if (m.action === "laugh") laughs++;
+    if (m.cut === true && m.cutOf && m.cutOf.action === "laugh") cutLaughs++;
+    if (m.cut === true && m.before && m.before.action === "laugh" && m.before.since >= m.lineSince && m.lineId) {
+      const laid = laidOverOf(m, w.tick, K, () => "x") !== null;
+      evs.push({ tick: w.tick, action: m.action, line: m.lineId, lineSince: m.lineSince, laughSince: m.before.since, lineUntil: m.lineUntil, laid });
+      if (laid && whole === 0 && stopAt === MOST) stopAt = w.tick + 200;
+    }
+  }
+  return { preset, seed, laughs, cutLaughs, evs, end: w.tick, over: w.game.over === true, ms: Date.now() - t0 };
+};
+
+const draw = async (preset: string, seed: number, ev: Ev) => {
+  const cut = Math.ceil(ev.tick / K) * K;
+  const from = cut - WIN_BEFORE, to = cut + WIN_AFTER;
+  const men: Record<string, Awaited<ReturnType<typeof joinFromDisk>>> = {};
+  for (const tier of tiers) for (const wy of ways) { const s = await joinFromDisk(tier); seatSal(s, config); men[`${tier}.${wy.name}`] = s; }
+  const night = begin(preset, seed);
+  const w = night.engine.world as any;
+  const rows: any[] = [];
+  const was: Record<string, { q: THREE.Quaternion; c: THREE.Quaternion | null; p: number }> = {};
+  const e = new THREE.Euler();
+  while (w.tick < to) {
+    night.engine.step(1);
+    if (w.tick < from - LEAD) continue;
+    const m = w.men.Sal;
+    const row: any = { t: w.tick, action: m.action, cut: m.cut, line: m.lineId };
+    for (const tier of tiers) for (const wy of ways) {
+      const id = `${tier}.${wy.name}`, s = men[id]!;
+      const shown = s.drawAt(w as never, w.tick, wy.o as never);
+      if (w.tick % K !== 0) continue;
+      s.root.updateMatrixWorld(true);
+      const q = s.body.mount.getWorldQuaternion(new THREE.Quaternion());
+      const chest = s.root.getObjectByName("chest");
+      const c = chest ? chest.getWorldQuaternion(new THREE.Quaternion()) : null;
+      e.setFromQuaternion(q, "YXZ");
+      const p = e.x * DEG;
+      const b = was[id];
+      row[id] = { laid: laidSizeOf(s.root), pitch: p, step: b ? b.q.angleTo(q) * DEG : null, dpitch: b ? p - b.p : null, chest: b && b.c && c ? b.c.angleTo(c) * DEG : null, clip: `${shown.now.name.replace("sal.action.", "")}.${shown.now.step}` };
+      was[id] = { q, c, p };
+    }
+    if (w.tick % K === 0 && w.tick >= from) rows.push(row);
+  }
+  return { rows, cut, from, to };
+};
+
+describe("B7277 scratch read", () => {
+  it("Sal's head round a cut laugh, three ways", async () => {
+    const read = await readTheList();
+    P(`${read.said}`);
+    let pick: { preset: string; seed: number; ev: Ev } | null = null;
+    let weak: { preset: string; seed: number; ev: Ev } | null = null;
+    const t0 = Date.now();
+    const say = (r: ReturnType<typeof search>) => P(`walk ${r.preset} seed ${r.seed}, the list read, autoplay true: to tick ${r.end}${r.over ? " (the night is over by then)" : ""} in ${r.ms} ms; Sal's laughs begun ${r.laughs}; laughs an action cut ${r.cutLaughs}; of them under a row still said ${r.evs.length}; with a laugh laid over on that tick ${r.evs.filter((x) => x.laid).length}; ${r.evs.map((x) => `${x.tick} ${x.action} ${x.line}${x.laid ? " LAID" : ""}`).join(" | ")}`);
+    // B7280 (a): night.later seed 9 first, whole to past the faces' owner's step 92380.
+    const first = search("night.later", 9, 92_640);
+    say(first);
+    const near = first.evs.filter((x) => Math.abs(x.tick - 92_380) <= 200).sort((x, y) => Math.abs(x.tick - 92_380) - Math.abs(y.tick - 92_380))[0];
+    if (near) pick = { preset: "night.later", seed: 9, ev: near };
+    else P("night.later seed 9 with the list read: NO cut laugh of Sal's under a row within 200 ticks of 92380; the five of B7277 are walked");
+    for (const preset of ["night.first", "night.later"]) {
+      for (const seed of [1987, 2, 3, 5, 9]) {
+        if (pick || Date.now() - t0 > 330_000) continue;
+        if (preset === "night.later" && seed === 9) { const got = first.evs.find((x) => x.laid); if (got) pick = { preset, seed, ev: got }; continue; }
+        const r = search(preset, seed);
+        say(r);
+        const got = r.evs.find((x) => x.laid);
+        if (got) pick = { preset, seed, ev: got };
+        else if (!weak && r.evs[0]) weak = { preset, seed, ev: r.evs[0] };
+      }
+    }
+    if (!pick && weak) { pick = weak; P("no cut laugh with a laugh laid over on its tick was found; the first cut laugh under a row is read in its place"); }
+    if (!pick) { P("NO CUT LAUGH FOUND: nothing read"); expect(pick, "a cut laugh").not.toBeNull(); return; }
+    const { ev } = pick;
+    const { rows, cut, from, to } = await draw(pick.preset, pick.seed, ev);
+    P(`the moment read: ${pick.preset} seed ${pick.seed}, tick ${ev.tick} (tick mod ${K} = ${ev.tick % K}; first drawn step read ${cut}), action "${ev.action}", line ${ev.line} begun ${ev.lineSince} to ${ev.lineUntil}, the laugh begun ${ev.laughSince} (${(ev.tick - ev.laughSince) / K} steps before); window ${from} to ${to}; rows ${rows.length}`);
+    writeFileSync(`${OUT}/measure.json`, JSON.stringify({ pick, cut, from, to, rows }));
+    const f = (x: number | null | undefined, d = 2) => (x === null || x === undefined ? "  --" : x.toFixed(d));
+    for (const tier of tiers) {
+      P(`${tier}: t | action | clip (mended) | laid mended, standing | head step deg (mount's turn) mended, standing, none | pitch deg (Euler YXZ x) mended, standing, none | chest step deg mended, standing`);
+      for (const r of rows) {
+        const a = r[`${tier}.mended`], b = r[`${tier}.standing`], c = r[`${tier}.none`];
+        P(`${tier} ${r.t}${r.t === cut ? " CUT" : ""} | ${r.action}${r.cut ? " cut" : ""} | ${a.clip} | ${f(a.laid, 3)} ${f(b.laid, 3)} | ${f(a.step)} ${f(b.step)} ${f(c.step)} | ${f(a.pitch)} ${f(b.pitch)} ${f(c.pitch)} | ${f(a.chest)} ${f(b.chest)}`);
+      }
+      for (const wy of ways) {
+        const id = `${tier}.${wy.name}`;
+        const most = rows.reduce((x, y) => ((y[id].step ?? 0) > (x[id].step ?? 0) ? y : x));
+        const after = rows.filter((r) => r.t > cut).reduce((x, y) => ((y[id].step ?? 0) > (x[id].step ?? 0) ? y : x));
+        const at = rows.find((r) => r.t === cut);
+        P(`SUM ${id}: step on the cut ${f(at?.[id].step)} deg (pitch ${f(at?.[id].dpitch)}); the most of the window ${f(most[id].step)} deg on ${most.t}; the most after the cut ${f(after[id].step)} deg on ${after.t}; laid on the cut ${f(at?.[id].laid, 4)}; steps over 11.0 deg: ${rows.filter((r) => (r[id].step ?? 0) > 11).map((r) => r.t).join(" ")}; over 5.0: ${rows.filter((r) => (r[id].step ?? 0) > 5).length}`);
+      }
+      const over = rows.filter((r) => r.t >= cut && r.t <= cut + 44).map((r) => Math.abs(r[`${tier}.mended`].pitch - r[`${tier}.none`].pitch));
+      const overS = rows.filter((r) => r.t >= cut && r.t <= cut + 44).map((r) => Math.abs(r[`${tier}.standing`].pitch - r[`${tier}.none`].pitch));
+      const st = rows.filter((r) => r.t >= cut && r.t <= cut + 44);
+      P(`SUM ${tier}: laid by step cut..cut+44: mended ${st.map((r) => f(r[`${tier}.mended`].laid, 3)).join(" ")}; standing ${st.map((r) => f(r[`${tier}.standing`].laid, 3)).join(" ")}`);
+      P(`SUM ${tier}: head step by step cut..cut+44: mended ${st.map((r) => f(r[`${tier}.mended`].step, 1)).join(" ")}; standing ${st.map((r) => f(r[`${tier}.standing`].step, 1)).join(" ")}; none ${st.map((r) => f(r[`${tier}.none`].step, 1)).join(" ")}`);
+      P(`SUM ${tier}: chest step by step cut..cut+44: mended ${st.map((r) => f(r[`${tier}.mended`].chest, 1)).join(" ")}; standing ${st.map((r) => f(r[`${tier}.standing`].chest, 1)).join(" ")}; none ${st.map((r) => f(r[`${tier}.none`].chest, 1)).join(" ")}`);
+      const wn = rows.filter((r) => r.t <= cut + 44);
+      P(`SUM ${tier}: pitch by step ${from}..cut+44: mended ${wn.map((r) => f(r[`${tier}.mended`].pitch, 1)).join(" ")}; standing ${wn.map((r) => f(r[`${tier}.standing`].pitch, 1)).join(" ")}; none ${wn.map((r) => f(r[`${tier}.none`].pitch, 1)).join(" ")}`);
+      P(`SUM ${tier}: pitch of mended less nothing-laid on cut..cut+44, by step: ${rows.filter((r) => r.t >= cut && r.t <= cut + 44).map((r) => f(r[`${tier}.mended`].pitch - r[`${tier}.none`].pitch, 1)).join(" ")}; standing less nothing-laid: ${rows.filter((r) => r.t >= cut && r.t <= cut + 44).map((r) => f(r[`${tier}.standing`].pitch - r[`${tier}.none`].pitch, 1)).join(" ")}; greatest ${f(Math.max(...over))} and ${f(Math.max(...overS))}`);
+    }
+    const dm = rows.map((r) => Math.abs((r["rough.mended"].step ?? 0) - (r["film.mended"].step ?? 0)));
+    P(`SUM rough against film, mended head step: greatest difference ${f(Math.max(...dm))} deg`);
+    expect(rows.length).toBeGreaterThan(0);
+  }, 580_000);
+});
