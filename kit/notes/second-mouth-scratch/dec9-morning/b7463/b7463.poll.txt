@@ -1,0 +1,8 @@
+procs: shell 3 node 1 vite 3 npm 1 chrome 11
+10:57:02 PM procs: shell 3 node 1 vite 3 npm 1 chrome 11 avail 4580 root 3256
+10:57:36 PM procs: shell 3 node 1 vite 3 npm 1 chrome 11 avail 4578 root 3256
+10:58:02 PM procs: shell 3 node 1 vite 3 npm 1 chrome 11 avail 4618 root 3252
+10:58:34 PM procs: shell 3 node 1 vite 3 npm 1 chrome 11 avail 4621 root 3252
+10:59:05 PM procs: shell 3 node 1 vite 3 npm 1 chrome 11 avail 4621 root 3252
+10:59:37 PM procs: shell 4 node 0 vite 0 npm 0 chrome 0 avail 7152 root 3258
+10:59:44 PM procs: shell 0 node 0 vite 0 npm 0 chrome 0 avail 7143 root 3258
