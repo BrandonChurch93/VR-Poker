@@ -282,6 +282,14 @@ export type MovePart = "stands" | "rides" | "goes" | "landed";
 
 /** How the thing sits in the hold while it rides: where it lay at the touch, measured from the hold at the touch. It does not jump to the hold. */
 const inHold = (move: Readonly<HandMove>, steps: HandSteps): Vec3 => sub(move.from, steps.holdAt(steps.touch));
+/**
+ * A given-up card is drawn no lower than the lower of where it lay and where it lands (its height alone): the
+ * hold of a fold may go under the felt's top with the card far from it. No tick of the move is reckoned from this.
+ */
+const overEnds = (move: Readonly<HandMove>, p: Vec3): Vec3 => {
+  const least = Math.min(move.from[1], move.to[1]);
+  return move.kind === "fold" && p[1] < least ? [p[0], least, p[2]] : p;
+};
 
 /**
  * The reader. Where a thing on a move is on a tick, with the steps of the hand that moves it:
@@ -297,7 +305,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const cut = move.cutAt !== null && move.cutAt < steps.letGo ? move.cutAt : null;
   const ridesUntil = cut === null ? steps.letGo : cut;
   if (tick < steps.touch && (cut === null || tick < cut)) return { p: [move.from[0], move.from[1], move.from[2]], part: "stands" };
-  if (tick <= ridesUntil && tick >= steps.touch) return { p: add(steps.holdAt(tick), inHold(move, steps)), part: "rides" };
+  if (tick <= ridesUntil && tick >= steps.touch) return { p: overEnds(move, add(steps.holdAt(tick), inHold(move, steps))), part: "rides" };
   // It goes on: from the hand at the let go, or alone from where it was when his action was cut.
   const leaves = cut === null ? steps.letGo : cut;
   const at: Vec3 = leaves >= steps.touch ? add(steps.holdAt(leaves), inHold(move, steps)) : [move.from[0], move.from[1], move.from[2]];
@@ -305,7 +313,7 @@ export const placeOnMove = (move: Readonly<HandMove>, steps: HandSteps, tick: nu
   const ticks = goTicksBy(at, move.to, cut === null ? 1 : Math.ceil(STEPS.aloneLeastSeconds * tickHz), firstStepM, leaves, cut === null ? steps.arriveBy : undefined);
   const n = tick - leaves;
   if (n >= ticks) return { p: [move.to[0], move.to[1], move.to[2]], part: "landed" };
-  return { p: goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2), part: "goes" };
+  return { p: overEnds(move, goAt(at, move.to, n, ticks, cut === null && steps.arriveBy !== undefined ? goPower(at, move.to, ticks, firstStepM) : 2)), part: "goes" };
 };
 
 /** The tick on which the thing lands (for the sound; the lead's B528, 4). */
