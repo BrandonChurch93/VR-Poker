@@ -1,0 +1,214 @@
+{
+ "what": "B7550 4: reckoning from T and A, or the read of stills",
+ "px": {
+  "PATCH": 2011,
+  "CHEEK": 1527
+ },
+ "READ": {
+  "A": {
+   "PATCH": {
+    "clipped": 0,
+    "H all": 3.6954,
+    "H unclipped": 3.6954,
+    "level before tone": 0.1353,
+    "H all times P3's": 2.0619,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     160.9,
+     87.2,
+     61.0
+    ]
+   },
+   "CHEEK": {
+    "clipped": 466,
+    "H all": 1.9404,
+    "H unclipped": 2.0796,
+    "level before tone": 0.5597,
+    "H all times P3's": 1.0659,
+    "clipped in red": 466,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     244.5,
+     181.2,
+     150.4
+    ]
+   },
+   "PATCH over CHEEK, all": 1.9045,
+   "PATCH over CHEEK, clipped left out": 1.777
+  },
+  "T": {
+   "PATCH": {
+    "clipped": 0,
+    "H all": 3.6804,
+    "H unclipped": 3.6804,
+    "level before tone": 0.1325,
+    "H all times P3's": 2.0536,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     157.7,
+     85.4,
+     59.5
+    ]
+   },
+   "CHEEK": {
+    "clipped": 0,
+    "H all": 2.9363,
+    "H unclipped": 2.9363,
+    "level before tone": 0.2422,
+    "H all times P3's": 1.6129,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     206.8,
+     126.2,
+     92.9
+    ]
+   },
+   "PATCH over CHEEK, all": 1.2534,
+   "PATCH over CHEEK, clipped left out": 1.2534
+  },
+  "B7536X": {
+   "PATCH": {
+    "clipped": 0,
+    "H all": 2.146,
+    "H unclipped": 2.146,
+    "level before tone": 0.4113,
+    "H all times P3's": 1.1974,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     231.5,
+     162.9,
+     131.2
+    ]
+   },
+   "CHEEK": {
+    "clipped": 996,
+    "H all": 1.7478,
+    "H unclipped": 2.0023,
+    "level before tone": 0.7022,
+    "H all times P3's": 0.9601,
+    "clipped in red": 996,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     249.4,
+     193.8,
+     166.3
+    ]
+   },
+   "PATCH over CHEEK, all": 1.2278,
+   "PATCH over CHEEK, clipped left out": 1.0718
+  },
+  "B7536Y": {
+   "PATCH": {
+    "clipped": 3,
+    "H all": 1.8961,
+    "H unclipped": 1.8959,
+    "level before tone": 0.5533,
+    "H all times P3's": 1.058,
+    "clipped in red": 3,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     241.8,
+     180.1,
+     151.3
+    ]
+   },
+   "CHEEK": {
+    "clipped": 1187,
+    "H all": 1.6703,
+    "H unclipped": 2.0811,
+    "level before tone": 0.7714,
+    "H all times P3's": 0.9175,
+    "clipped in red": 1187,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     250.7,
+     198.8,
+     172.9
+    ]
+   },
+   "PATCH over CHEEK, all": 1.1352,
+   "PATCH over CHEEK, clipped left out": 0.911
+  },
+  "X": {
+   "PATCH": {
+    "clipped": 0,
+    "H all": 2.1366,
+    "H unclipped": 2.1366,
+    "level before tone": 0.4085,
+    "H all times P3's": 1.1922,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     229.1,
+     161.4,
+     129.9
+    ]
+   },
+   "CHEEK": {
+    "clipped": 0,
+    "H all": 2.304,
+    "H unclipped": 2.304,
+    "level before tone": 0.3892,
+    "H all times P3's": 1.2656,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     233.9,
+     160.5,
+     126.3
+    ]
+   },
+   "PATCH over CHEEK, all": 0.9273,
+   "PATCH over CHEEK, clipped left out": 0.9273
+  },
+  "Y": {
+   "PATCH": {
+    "clipped": 0,
+    "H all": 2.1419,
+    "H unclipped": 2.1419,
+    "level before tone": 0.4099,
+    "H all times P3's": 1.1951,
+    "clipped in red": 0,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     230.5,
+     162.2,
+     130.6
+    ]
+   },
+   "CHEEK": {
+    "clipped": 212,
+    "H all": 1.968,
+    "H unclipped": 2.0133,
+    "level before tone": 0.5462,
+    "H all times P3's": 1.081,
+    "clipped in red": 212,
+    "in green": 0,
+    "in blue": 0,
+    "means": [
+     245.2,
+     180.7,
+     149.6
+    ]
+   },
+   "PATCH over CHEEK, all": 1.0884,
+   "PATCH over CHEEK, clipped left out": 1.0639
+  }
+ },
+ "seconds": 1.8
+}
