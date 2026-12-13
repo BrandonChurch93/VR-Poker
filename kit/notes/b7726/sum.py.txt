@@ -1,0 +1,108 @@
+# B7726 5: a sum of my own over numbers read from files (money.ts potPlace/freePotPlace, things.ts footprintHolds/outlinesCross,
+# kinds.ts stack/ranking_card/house_card, layout.ts potDiscRadius/REST_CLEAR_M, core/random.ts valueAt). No engine, no vitest.
+# ONE FILL of the pot, the stacks taken to land in the order they are sent. Not the night's order.
+import math,sys
+M=0xffffffff
+def imul(a,b): return (a*b)&M
+def valueAt(seed,*at):
+    h=(seed&M)^0x9e3779b9
+    for v in at:
+        h=imul(h^(v&M),0x85ebca6b); h^=h>>13; h=imul(h,0xc2b2ae35); h^=h>>16
+    h=imul(h^(h>>15),0x2c1b3c6d); h^=h>>12
+    return h/4294967296
+SX,SZ=0.134,0.063
+def place(seed,n):
+    a=n*2.399963+valueAt(seed,n,11)*0.6
+    r=min(0.125-SZ/2,0.018*math.sqrt(n))
+    yaw=valueAt(seed,n,12)*math.pi*2
+    yaw=math.atan2(math.sin(yaw),math.cos(yaw))
+    return (math.cos(a)*r,math.sin(a)*r,yaw)
+def corners(x,z,yaw,sx=SX,sz=SZ):
+    c,s=math.cos(yaw),math.sin(yaw)
+    return [(x+lx*c+lz*s, z-lx*s+lz*c) for lx,lz in ((sx/2,sz/2),(-sx/2,sz/2),(-sx/2,-sz/2),(sx/2,-sz/2))]
+def holds(g,x,z):
+    dx,dz=x-g[0],z-g[1]; c,s=math.cos(g[2]),math.sin(g[2])
+    return abs(dx*c-dz*s)<=SX/2 and abs(dx*s+dz*c)<=SZ/2
+def sat(A,B):
+    for P in (A,B):
+        for i in range(len(P)):
+            ex,ez=P[(i+1)%len(P)][0]-P[i][0],P[(i+1)%len(P)][1]-P[i][1]
+            nx,nz=-ez,ex
+            a=[p[0]*nx+p[1]*nz for p in A]; b=[p[0]*nx+p[1]*nz for p in B]
+            if max(a)<min(b) or max(b)<min(a): return False
+    return True
+def segd(p,a,b):
+    vx,vz=b[0]-a[0],b[1]-a[1]; t=((p[0]-a[0])*vx+(p[1]-a[1])*vz)/(vx*vx+vz*vz); t=max(0,min(1,t))
+    return math.hypot(p[0]-a[0]-t*vx,p[1]-a[1]-t*vz)
+def gap(A,B):
+    if sat(A,B): return 0.0
+    d=1e9
+    for P,Q in ((A,B),(B,A)):
+        for p in P:
+            for i in range(len(Q)): d=min(d,segd(p,Q[i],Q[(i+1)%len(Q)]))
+    return d
+def clip(A,B):  # area of A cut by convex B (Sutherland-Hodgman)
+    out=A[:]
+    cx=sum(p[0] for p in B)/len(B); cz=sum(p[1] for p in B)/len(B)
+    for i in range(len(B)):
+        a,b=B[i],B[(i+1)%len(B)]
+        def side(p): return (b[0]-a[0])*(p[1]-a[1])-(b[1]-a[1])*(p[0]-a[0])
+        sg=1 if side((cx,cz))>=0 else -1
+        inp,out=out,[]
+        for j in range(len(inp)):
+            p,q=inp[j],inp[(j+1)%len(inp)]; sp,sq=sg*side(p),sg*side(q)
+            if sp>=0: out.append(p)
+            if (sp>=0)!=(sq>=0):
+                t=sp/(sp-sq); out.append((p[0]+t*(q[0]-p[0]),p[1]+t*(q[1]-p[1])))
+        if not out: return 0.0
+    return abs(sum(out[i][0]*out[(i+1)%len(out)][1]-out[(i+1)%len(out)][0]*out[i][1] for i in range(len(out))))/2
+RANK=corners(0,0.161,math.pi/2,0.105,0.1454); HOUSE=corners(0.005,0.286,0,0.19,0.125)
+def offcards(o): return gap(o,RANK)>=0.003 and gap(o,HOUSE)>=0.003
+def fill(seed,N,rule):
+    laid=[]; held=set(); skipped=0; none=0
+    for m in range(N):
+        pick=None
+        for k in range(m,m+97):
+            if k in held: continue
+            g=place(seed,k); o=corners(*g)
+            if not offcards(o): continue
+            if rule=="H2":
+                lv=1+max([L for (q,qo,L,_) in laid if holds(q,g[0],g[1])],default=0)
+                if any(L>=lv and sat(o,qo) for (q,qo,L,_) in laid): continue
+            pick=k; break
+        if pick is None: none+=1; pick=next(k for k in range(m,m+97) if k not in held)
+        if pick!=m: skipped+=1
+        held.add(pick); g=place(seed,pick); o=corners(*g)
+        if rule=="H": lv=1+max([L for (q,qo,L,_) in laid if sat(o,qo)],default=0)
+        else: lv=1+max([L for (q,qo,L,_) in laid if holds(q,g[0],g[1])],default=0)
+        laid.append((g,o,lv,pick))
+    return laid,skipped,none
+def report(seed,N,rule):
+    laid,skipped,none=fill(seed,N,rule)
+    L=[x[2] for x in laid]; lev=sorted(set(L))
+    most=max(L.count(v) for v in lev)
+    pairs=sum(1 for i in range(N) for j in range(i) if laid[i][2]==laid[j][2] and sat(laid[i][1],laid[j][1]))
+    above=[x for x in laid if x[2]>1]; nohold=0; noany=0; ov=[]
+    for g,o,lv,_ in above:
+        under=[(q,qo) for (q,qo,l2,_) in laid if l2==lv-1]
+        if not any(holds(q,g[0],g[1]) for q,qo in under):
+            nohold+=1
+            ov.append(sum(clip(o,qo) for q,qo in under)/(SX*SZ))
+            if not any(holds(q,g[0],g[1]) for (q,qo,l2,_) in laid if l2<lv): noany+=1
+    ov.sort()
+    print(f"seed {seed} N {N} rule {rule}: levels {len(lev)} top {max(L)*6} mm over felt, middle {737+max(L)*6} mm; most at one level {most}; at level 1: {L.count(1)}; pairs at one level crossing {pairs}; places not the m-th {skipped}; none free {none}; highest place index {max(x[3] for x in laid)}")
+    if rule=="H" or rule=="old": print(f"   above level 1: {len(above)}; no stack one level under holds the middle: {nohold}; of those middle over no lower pot stack at all: {noany}; share of the lander's face over stacks one level under (sum, may count twice): least {ov[0]*100 if ov else 0:.1f}% median {ov[len(ov)//2]*100 if ov else 0:.1f}% most {ov[-1]*100 if ov else 0:.1f}%")
+for seed in (2,1987):
+    for rule in ("old","H","H2"):
+        report(seed,34,rule)
+print("PREFIX, config seed 1987, rule H: k stacks -> (above level 1, none one level under holds the middle, levels)")
+laid,_,_=fill(1987,34,"H"); row=[]; c=0
+for i,(g,o,lv,_) in enumerate(laid):
+    if lv>1 and not any(holds(q,g[0],g[1]) for (q,qo,l2,_) in laid[:i] if l2==lv-1): c+=1
+    row.append(f"{i+1}:{i},{c},{max(x[2] for x in laid[:i+1])}")
+print(" ".join(row))
+for rule in ("old","H"):
+    laid,_,_=fill(1987,34,rule); t=max(laid,key=lambda x:x[2]); print(rule,"top stack at x %.4f z %.4f level %d place %d"%(t[0][0],t[0][1],t[2],t[3]))
+eye_h=0.46; ez=0.898
+for h,z0 in ((0.126,0.0),(0.126,-0.0935),(0.066,0.0),(0.072,0.0)):
+    print("column top %.0f mm at z %.4f: the player's line over it meets the felt at z %.4f"%(h*1000,z0,ez-(ez-z0)*eye_h/(eye_h-h)))
