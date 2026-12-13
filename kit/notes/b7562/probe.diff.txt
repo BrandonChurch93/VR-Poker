@@ -1,0 +1,4 @@
+36c36
+<     (await import("../src/scenes/table/money")).TOPUP_TRIAL.Donnie = { at: [0.497, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "call.0": 44 }, waitMost: 90 };
+---
+>     (await import("../src/scenes/table/money")).TOPUP_TRIAL.Donnie = { at: [0.497, 0.94, 0], step: [0, 0, 0], letGo: { "top up.0": 0, "call.0": 44, "call.1": 40, "call.2": 48 }, waitMost: 90 };
