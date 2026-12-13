@@ -5225,3 +5225,21 @@ split in uv are there (a seam of the picture passes).
 ## B7440 answered: the paper of 2, no start, 10:36 PM MT Dec 12 (B7440; item 297)
 
 See item 297 in B6356_4_THE_TABLE_AS_IT_STANDS_ONE_PAGE.md and B7440_2_ONE_SHORT_PAPER.md. A reading by file; no start made; nothing MET.
+
+## End of turn, 10:37 PM MT Dec 12 (B7440 answered; item 297; mail sent)
+
+pgrep count 0; root free 2163 MB; memory available 5100 MB;
+/dev/shm used 2066 MB; join's tree head 0743e0b4e, status 0 lines.
+The mail on B7440 is sent (148 words; its words pushed first
+at 9df7f64d7). The paper B7440_2_ONE_SHORT_PAPER.md was pushed
+at 21a51425a and MENDED in two places with item 297 at
+e15785b32: the note on the file's units now names only the
+left eyeball's centre (44.9 mm off the middle), and the line
+on the rough head's casting says what was NOT READ further.
+MY MISS, not in the mail: the mail and item 297 say two
+listings ran long; by my own notes it was three.
+No start stands granted; the start of the paper's (d) (no
+light casts a shadow) is named by paper only, the grey-skin
+start second. The lead views Items 294 and 295 and reads the
+paper of B7431 not before about 10:50 PM, and rules a start
+after that. I stop until a ruling; no mail promised.

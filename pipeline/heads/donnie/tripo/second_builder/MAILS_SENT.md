@@ -1750,3 +1750,5 @@ Guard: nothing differs. Your 3: "the picture" is the head's OWN colour picture; 
 (d) By paper: no light casts a shadow; forecast: patch unmoved.
 Item 297 at e15785b32. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT by 10:37 PM MT Dec 12, high priority, delivered; the words above, 148 by wc -w.
