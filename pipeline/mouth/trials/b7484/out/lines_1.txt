@@ -1,0 +1,102 @@
+lines_b7484.sh; clock 11:23:18 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: pair:src/world/lights.ts 800 815 pair:src/world/lights.ts 1340 1362 pair:src/world/lights.ts 1376 1387 pair:src/world/lights.ts 1430 1460 pair:src/world/lights.ts 1488 1500
+## pair:src/world/lights.ts 800 to 815
+800: export const HELD_CARD_FILL_YOU_FROM_POINT: readonly [number, number, number] = [-0.35, 1.30, 0.56];
+801: export const HELD_CARD_FILL_YOU_COLOR: readonly [number, number, number] = [0.65, 1.04, 1.55];
+802: export const HELD_CARD_FILL_YOU_UNIFORM = { value: new THREE.Vector3(0, 0, 0) };
+803: export const HELD_CARD_FILL_YOU_FROM_UNIFORM = { value: new THREE.Vector3(...HELD_CARD_FILL_YOU_FROM_POINT) };
+804: 
+805: /**
+806:  * B3284 (2): Agreed glTF extras field (`extras.mouthInside` -> `userData.mouthInside`)
+807:  * written by `pipeline/mouth/fit_mouth.py` on the head mesh. When present, the mouth
+808:  * builder's piece carries its own hollow shade, so the game's Vince mouth-inside
+809:  * darkening switch stays OFF on that head.
+810:  */
+811: export const headHasOwnMouthShade = (head: THREE.Object3D): boolean =>
+812:   Boolean(head.userData?.mouthInside || head.parent?.userData?.mouthInside);
+813: 
+814: export const buildLights = (parent: THREE.Object3D, neonAt: readonly [number, number, number]): WorldLights => {
+815:   const g = look.lightGroups;
+## pair:src/world/lights.ts 1340 to 1362
+1340:           if (!mat || headFeltSeen.has(mat) || !skinSpec) continue;
+1341:           headFeltSeen.add(mat);
+1342:           headFeltTaggedCount++;
+1343:           const [gr, gg, gb] = skinSpec.grade;
+1344:           const [mcx, mcy, mcz, mrx, mry, mrz] = skinSpec.mouthBox;
+1345:           const salRimOn = !SAL_RIM_OFF && mat.name === "clay_head.004";
+1346:           const wrapBase = !DONNIE_WRAP_OFF && manKey === "donnie" ? (HEAD_WRAP_BY_MAT.donnie_clay_face ?? 0) : 0;
+1347:           const donnieHairMaskOn = !DONNIE_HAIR_OFF && manKey === "donnie";
+1348:           // B3284 (2): Vince's mouth-inside switch lands ON for the game's own mouth and stays OFF
+1349:           // where the mouth builder's piece carries its own shade (`userData.mouthInside`).
+1350:           const vinceMouthOn =
+1351:             manKey === "vince" &&
+1352:             !headHasOwnMouthShade(m) &&
+1353:             Boolean(m.geometry?.getAttribute("_part"));
+1354:           // B4915 (1): rough-only dark lid-crease red clamp over placed pair be506651 (0 film change, 0 rough change outside lid box).
+1355:           const vinceRoughLidCreaseOn = vinceMouthOn && frame.tier === "rough";
+1356:           const skinGradeOn = !MEN_GRADE_OFF;
+1357:           const headFeltStrength =
+1358:             frame.tier === "film" && skinSpec.feltStrengthFilm !== undefined
+1359:               ? skinSpec.feltStrengthFilm
+1360:               : skinSpec.feltStrength;
+1361:           const prevCompile = mat.onBeforeCompile;
+1362:           const prevKey = mat.customProgramCacheKey?.bind(mat);
+## pair:src/world/lights.ts 1376 to 1387
+1376:               "varying float vHeadFeltBackPitch;",
+1377:               "varying float vHeadFeltObjNormalY;",
+1378:               "varying float vHeadOriginWorldX;",
+1379:               "varying vec3 vHeadRestPos;",
+1380:               ...(donnieHairMaskOn ? ["varying vec3 vHeadLocalPos;"] : []),
+1381:               ...(vinceMouthOn ? ["attribute float _part;", "varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1382:             ];
+1383:             let vs = injectDeclsOnce(shader.vertexShader, "#include <common>", headVDecls);
+1384:             vs = injectBlockOnce(
+1385:               vs,
+1386:               "#include <worldpos_vertex>",
+1387:               "world.lights:headSkinV",
+## pair:src/world/lights.ts 1430 to 1460
+1430:               "uniform vec3 uHeadFeltLamp;",
+1431:               ...(salRimOn ? ["uniform vec3 uSalRimColor;"] : []),
+1432:               ...(manKey === "sal" ? ["uniform float uSalBrowBandStrength;"] : []),
+1433:               ...(manKey === "donnie" ? ["uniform float uDonnieLowerLidGain;"] : []),
+1434:               ...(wrapBase > 0 ? ["uniform float uHeadWrapScale;", `const float HEAD_WRAP_W = ${wrapBase.toFixed(4)};`] : []),
+1435:               ...(donnieHairMaskOn ? ["uniform float uDonnieHairGain;", "varying vec3 vHeadLocalPos;"] : []),
+1436:               ...(vinceMouthOn ? ["varying float vMouthTeeth;", "varying float vMouthInside;"] : []),
+1437:               "varying vec3 vHeadFeltWorldPos;",
+1438:               "varying vec3 vHeadFeltWorldNormal;",
+1439:               "varying float vHeadFeltBackPitch;",
+1440:               "varying float vHeadFeltObjNormalY;",
+1441:               "varying float vHeadOriginWorldX;",
+1442:               "varying vec3 vHeadRestPos;",
+1443:             ];
+1444:             let fs = injectDeclsOnce(shader.fragmentShader, "#include <common>", headFDecls);
+1445:             if (skinGradeOn) {
+1446:               fs = injectBlockOnce(
+1447:                 fs,
+1448:                 "#include <color_fragment>",
+1449:                 "world.lights:headSkinGrade",
+1450:                 [
+1451:                   "{",
+1452:                   "  float sgL = dot(diffuseColor.rgb, vec3(0.2126, 0.7152, 0.0722));",
+1453:                   `  vec3 sgMouthD = (vHeadRestPos - vec3(${mcx.toFixed(4)}, ${mcy.toFixed(4)}, ${mcz.toFixed(4)})) / vec3(${mrx.toFixed(4)}, ${mry.toFixed(4)}, ${mrz.toFixed(4)});`,
+1454:                   "  float sgMouthKeep = 1.0 - smoothstep(0.75, 1.15, length(sgMouthD));",
+1455:                   ...(vinceMouthOn
+1456:                     ? [
+1457:                         "  sgMouthKeep = max(sgMouthKeep, max(step(0.99, vMouthTeeth), step(0.99, vMouthInside)));",
+1458:                         "  float sgOrigMask = smoothstep(0.14, 0.26, sgL) * smoothstep(0.03, 0.09, diffuseColor.r - diffuseColor.b);",
+1459:                         "  float sgCreaseMask = smoothstep(0.004, 0.014, sgL) * smoothstep(0.04, 0.14, (diffuseColor.r - diffuseColor.b) / max(diffuseColor.r, 0.001));",
+1460:                         "  float sgMask = max(sgOrigMask, sgCreaseMask) * (1.0 - sgMouthKeep);",
+## pair:src/world/lights.ts 1488 to 1500
+1488:             }
+1489:             const headFeltExpr =
+1490:               manKey === "vince"
+1491:                 ? `mix(0.806, ${headFeltStrength.toFixed(3)}, smoothstep(-0.045, -0.005, vHeadRestPos.y))`
+1492:                 : headFeltStrength.toFixed(3);
+1493:             const vinceMouthSnippet = vinceMouthOn
+1494:               ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.directSpecular *= vmScale;\n    reflecte
+1495:               : "";
+1496:             const salUpperLipSnippet =
+1497:               manKey === "sal"
+1498:                 ? `\n  {\n    float ulAx = abs(vHeadRestPos.x);\n    float ulCorner = smoothstep(0.024, 0.038, ulAx);\n    float ulX = smoothstep(0.068, 0.042, ulAx);\n    float ulYLo = mix(-0.092, -0.105, ulCorner);\n    float ulYLoIn = mi
+1499:                 : "";
+1500:             fs = injectBlockOnce(
+lines asked on the pair in this call: 95

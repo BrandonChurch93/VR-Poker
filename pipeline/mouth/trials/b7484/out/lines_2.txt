@@ -1,0 +1,81 @@
+lines_b7484.sh; clock 11:23:38 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: pair:src/world/lights.ts 1296 1339 pair:src/world/lights.ts 1500 1532
+## pair:src/world/lights.ts 1296 to 1339
+1296:                 "#include <lights_fragment_end>",
+1297:                 "world.lights:handSkinLight",
+1298:                 `{\n  float hfDirectY = dot(reflectedLight.directDiffuse, vec3(0.2126, 0.7152, 0.0722));\n  float hfShadow = smoothstep(0.28, 0.04, hfDirectY);\n  float hfView = clamp(normal.z, 0.0, 1.0);\n  reflectedLight.indirectDiffuse +
+1299:               );
+1300:             }
+1301:           };
+1302:           mat.needsUpdate = true;
+1303:         }
+1304:       });
+1305:     }
+1306:     handScanCalls++;
+1307:     HELD_CARD_FILL_YOU_FROM_UNIFORM.value.set(
+1308:       HELD_CARD_FILL_YOU_FROM_POINT[0],
+1309:       HELD_CARD_FILL_YOU_FROM_POINT[1],
+1310:       HELD_CARD_FILL_YOU_FROM_POINT[2],
+1311:     );
+1312:     uHandBulbPos.value.set(now.bulb[0], now.bulb[1], now.bulb[2]);
+1313:     if (now.lamp > 0) {
+1314:       const hs = Math.min(1, now.lamp) * HAND_FILL_STRENGTH;
+1315:       uHandFillColor.value.set(lampColour.r * hs, lampColour.g * hs, lampColour.b * hs);
+1316:       const cs = now.lamp * g.lamp.men.fill.strength;
+1317:       HELD_CARD_FILL_UNIFORM.value.set(lampColour.r * cs, lampColour.g * cs, lampColour.b * cs);
+1318:       const ys = Math.min(1, now.lamp);
+1319:       HELD_CARD_FILL_YOU_UNIFORM.value.set(
+1320:         HELD_CARD_FILL_YOU_COLOR[0] * ys,
+1321:         HELD_CARD_FILL_YOU_COLOR[1] * ys,
+1322:         HELD_CARD_FILL_YOU_COLOR[2] * ys,
+1323:       );
+1324:     } else {
+1325:       uHandFillColor.value.set(0, 0, 0);
+1326:       HELD_CARD_FILL_UNIFORM.value.set(0, 0, 0);
+1327:       HELD_CARD_FILL_YOU_UNIFORM.value.set(0, 0, 0);
+1328:     }
+1329:     if (headFeltTaggedCount < 3 && (headFeltScanCalls < 4 || headFeltScanCalls % 30 === 0)) {
+1330:       const t0 = typeof performance !== "undefined" ? performance.now() : 0;
+1331:       let rootObj: THREE.Object3D = parent;
+1332:       while (rootObj.parent) rootObj = rootObj.parent;
+1333:       rootObj.traverse((o) => {
+1334:         if (!(o as THREE.Mesh).isMesh || o.name !== "head") return;
+1335:         const m = o as THREE.Mesh;
+1336:         const manKey = manKeyOfHead(m);
+1337:         const skinSpec = manKey ? MEN_SKIN_GRADE[manKey] : undefined;
+1338:         const mats = Array.isArray(m.material) ? m.material : [m.material];
+1339:         for (const mat of mats) {
+## pair:src/world/lights.ts 1500 to 1532
+1500:             fs = injectBlockOnce(
+1501:               fs,
+1502:               "#include <lights_fragment_end>",
+1503:               "world.lights:headSkinLight",
+1504:               `{\n  vec3 hfN = normalize(vHeadFeltWorldNormal);\n  vec3 hfToFelt = normalize(vec3(0.0, 0.72, 0.0) - vHeadFeltWorldPos);\n  float hfFelt = ${skinSpec.feltFloor && skinSpec.feltFloor > 0 ? `mix(${skinSpec.feltFloor.toFixed(3)}
+1505:             );
+1506:             if (wrapBase > 0 && !fs.includes("/* world.lights:headSkinWrap */")) {
+1507:               fs = fs.replace(
+1508:                 "#include <lights_physical_pars_fragment>",
+1509:                 THREE.ShaderChunk.lights_physical_pars_fragment.replace(
+1510:                   "reflectedLight.directDiffuse += irradiance * BRDF_Lambert( material.diffuseContribution );",
+1511:                   "/* world.lights:headSkinWrap */\n\tfloat hw = HEAD_WRAP_W * uHeadWrapScale;\n\tfloat dotNLWrap = clamp( ( dot( geometryNormal, directLight.direction ) + hw ) / ( ( 1.0 + hw ) * ( 1.0 + hw ) ), 0.0, 1.0 );\n\treflectedLigh
+1512:                 ),
+1513:               );
+1514:             }
+1515:             shader.fragmentShader = fs;
+1516:           };
+1517:           mat.needsUpdate = true;
+1518:         }
+1519:       });
+1520:       if (headFeltTaggedCount > 0 && group.userData.headFeltTagMs === undefined && typeof performance !== "undefined") {
+1521:         group.userData.headFeltTagMs = Number((performance.now() - t0).toFixed(3));
+1522:       }
+1523:     }
+1524:     headFeltScanCalls++;
+1525:     if (now.lamp > 0) {
+1526:       const fs = Math.min(1, now.lamp);
+1527:       uHeadFeltLamp.value.set(lampColour.r * fs, lampColour.g * fs, lampColour.b * fs);
+1528:       uHeadWrapScale.value = !DONNIE_WRAP_OFF ? fs : 0;
+1529:       uDonnieLowerLidGain.value = fs;
+1530:     } else {
+1531:       uHeadFeltLamp.value.set(0, 0, 0);
+1532:       uHeadWrapScale.value = 0;
+lines asked on the pair in this call: 77

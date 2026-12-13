@@ -1,0 +1,11 @@
+cols_b7484.sh; clock 11:23:18 PM; pair 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5; asks: src/world/lights.ts 1388 src/world/lights.ts 1494
+## src/world/lights.ts line 1388, whole, folded at 200; letters: 814
+              `{\n  vHeadRestPos = position;\n  vec4 hfWp = vec4(transformed, 1.0);\n  #ifdef USE_INSTANCING\n    hfWp = instanceMatrix * hfWp;\n  #endif\n  hfWp = modelMatrix * hfWp;\n  vHeadFeltWorl
+dPos = hfWp.xyz;\n  vHeadFeltWorldNormal = normalize(mat3(modelMatrix) * objectNormal);\n  vHeadFeltObjNormalY = normalize(objectNormal).y;\n  vHeadOriginWorldX = (modelMatrix * vec4(0.0, 0.0, 0.0, 1.
+0)).x;\n  vec3 hfHeadUp = normalize(mat3(modelMatrix) * vec3(0.0, 1.0, 0.0));\n  vec2 hfOutXZ = normalize(hfWp.xz + vec2(1e-5));\n  vHeadFeltBackPitch = smoothstep(0.04, 0.34, dot(hfHeadUp.xz, hfOutXZ
+));${donnieHairMaskOn ? "\n  vHeadLocalPos = transformed;" : ""}${vinceMouthOn ? "\n  vMouthTeeth = (_part > 0.5 && _part < 2.5) ? 1.0 : 0.0;\n  vMouthInside = (_part > 2.5 && _part < 5.5) ? 1.0 : 0.0
+;" : ""}\n}`,
+## src/world/lights.ts line 1494, whole, folded at 200; letters: 282
+              ? `\n  {\n    float vmScale = mix(1.0, 0.11, step(0.99, vMouthInside));\n    reflectedLight.directDiffuse *= vmScale;\n    reflectedLight.indirectDiffuse *= vmScale;\n    reflectedLight.
+directSpecular *= vmScale;\n    reflectedLight.indirectSpecular *= vmScale;\n  }`
+lines asked on the pair in this call: 2
