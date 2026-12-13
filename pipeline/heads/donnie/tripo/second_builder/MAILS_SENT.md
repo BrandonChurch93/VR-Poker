@@ -1977,3 +1977,13 @@ Guard: by file my frame is the shader's.
 Root free 2130 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 2:46 AM MT Dec 13, high priority, delivered; the words above, 149 by wc -w.
+
+## Mail on B7591, words committed before sending, 2:57 AM MT Dec 13 (144 words by wc -w)
+
+B7591 answered, the second builder, 2:57 AM MT Dec 13. MISSES FIRST: the start STOPPED ITSELF at 263.5 s, exit 3, by my stop rule (memory's least 1,599 MB, under 1,600) in B2. B2 and G4 drew no still: NOT READ. Why is NOT KNOWN. No retry. Forecasts of seconds, memory and C's patch FELL.
+Rows: level; H; times P3's; clipped.
+As it stands: PATCH 0.1353; 3.6954; 2.06; 0. CHEEK 0.5597; 1.9404; 1.07; 466.
+W: PATCH 0.2753; 2.5932; 1.45; 0. CHEEK 0.6225; 1.8537; 1.02; 719. All parts HELD.
+C: PATCH 0.2289; 2.8750; 1.60; 2. CHEEK 1.0454; 1.4772; 0.81; 1,118. Level and H FELL; clipped parts HELD.
+W widens every direct light's wrap, C all three men's cones: neither names which light.
+Paper 2aedc31cb; item 315 e29e143d9. Root free 2128 MB. Guard: nothing differs. No bar MET. By pgrep nothing runs. I stop until ruled.
