@@ -1,0 +1,54 @@
+# B7670 (7)(iii): a read over KEPT prints, no start. E, R and "not at its last height on E" are those of
+# /tmp/b7666.py (E: the tick a piece is first drawn at its last drawn flat place; R: the tick after the last
+# tick it is drawn off its last height). RULE, pushed before it is run: on a tick, a piece is "in one place at
+# one height with another drawn piece" when another piece with a row on that tick in the same print is drawn
+# within 2.00 mm of it on x and on z and under 3.00 mm of it in height (R1). R2 is the same flat rule with the
+# height under 5.985 mm (within one stack's height of 6 mm). The print holds the pieces of the pots it follows
+# alone: a piece of an earlier pot at rest is not on it and is not counted.
+# Run in /home/user/prints:
+#   python3 /tmp/b7670.py b7660.potcast.07307998.s2.ticks.txt b7655.potcast.07307998.s1987.ticks.txt
+# FORECAST, pushed before it is run (first number seed 2, second seed 1987):
+#  P1 by R1 on E: 40 to 98 of the 98; 100 to 239 of the 239.
+#  P2 by R2 on E: no fewer than by R1, and no more than 10 above it on either print.
+#  P3 by R1 on one tick or more from E to the tick before R: no fewer than on E; at least 60 in 100 of each.
+#  P4 of the pieces AT their last height on E (102; 149), by R1 on E: under 20 in 100 of each.
+#  P5 every partner by R1 on E is a piece of the same pot.
+import sys
+from collections import defaultdict
+def load(F):
+    pots=[]; cur=None
+    for l in open(F):
+        c=l.rstrip('\n').split('\t')
+        if c[0].startswith('PUSH'): cur=dict(name=c[0].split(' ',3)[3],rows=defaultdict(dict)); pots.append(cur); continue
+        if not c[0].isdigit() or cur is None or len(c)<12: continue
+        try: d=tuple(float(v) for v in c[4].split(','))
+        except ValueError: continue
+        cur['rows'][c[1]][int(c[0])]=d
+    return pots
+def near(a,b,dy): return abs(a[0]-b[0])<=2.0 and abs(a[2]-b[2])<=2.0 and abs(a[1]-b[1])<dy
+for F in sys.argv[1:]:
+    pots=load(F); at=defaultdict(list)
+    for i,p in enumerate(pots):
+        for a,r in p['rows'].items():
+            for t,d in r.items(): at[t].append((i,a,d))
+    low=[0,0,0,0]; high=[0,0]; nl=nh=0; otherpot=0; most=0; first=None
+    for i,p in enumerate(pots):
+        for a,r in p['rows'].items():
+            ts=sorted(r); fin=r[ts[-1]]
+            E=next(t for t in ts if abs(r[t][0]-fin[0])<0.005 and abs(r[t][2]-fin[2])<0.005)
+            mates=lambda t,dy:[(j,b) for (j,b,d) in at[t] if not (j==i and b==a) and near(r[t],d,dy)]
+            m1=mates(E,3.0); m2=mates(E,5.985)
+            if abs(fin[1]-r[E][1])<0.015:
+                nh+=1; high[0]+=1 if m1 else 0; high[1]+=1 if m2 else 0; continue
+            nl+=1
+            off=[t for t in ts if t>=E and abs(r[t][1]-fin[1])>=0.015]
+            R=next(t for t in ts if t>off[-1])
+            low[0]+=1 if m1 else 0; low[1]+=1 if m2 else 0
+            low[2]+=1 if any(mates(t,3.0) for t in ts if E<=t<R) else 0
+            low[3]+=sum(1 for t in ts if E<=t<R and mates(t,3.0))
+            otherpot+=sum(1 for (j,b) in m1 if j!=i); most=max(most,len(m1))
+            if m1 and first is None: first=(a,p['name'],E,'%.2f,%.2f,%.2f'%r[E],m1[0][1])
+    print('PRINT %s'%F)
+    print(' not at the last height on E: %d | by R1 on E: %d | by R2 on E: %d | by R1 on one tick or more from E to before R: %d | ticks so, summed: %d'%(nl,low[0],low[1],low[2],low[3]))
+    print(' at the last height on E: %d | by R1 on E: %d | by R2 on E: %d'%(nh,high[0],high[1]))
+    print(' partners by R1 on E of another pot: %d | the most partners one piece has on E: %d | the first: %s'%(otherpot,most,first))

@@ -32,3 +32,37 @@ under 2,000 MB free on /. No retry.
 OUTCOMES: Q1 the wide print names what ceased to hold Sal.9. Q2 it
 does not: the rows are given, the cause stays UNKNOWN. D ended other
 than at 0, or at the bound: over, mailed at once.
+
+ROUND 1 MADE: a. to i. each made; the runner /tmp/b7670.sh differs
+from the last by the probe, its sha256, the names and the two env
+words (sha256 of the runner f1c5a92c... before its second line's
+own name was set right by sed -i, a comment); bash -n 0; the parse
+of print6 exit 0 with 0 lines on its error side.
+THE START: made 6:50:07 AM to 6:53:27 AM MT; its outcome is in the
+paper. No read of its prints is made before the round below.
+
+ROUND 2 NAMED at 6:55:05 AM MT; nothing below is made before this push.
+ a. b7670.potcast.07307998.s2.raw.txt: its lines HEAD, COMMAND,
+    BOUNDS, START, EXIT, END, PROBE, Duration, Test Files, Tests.
+ b. the line ZZPOT COST of b7670.potcast.07307998.s2.sum.txt, whole.
+ c. b7670.potcast.07307998.s2.wide.txt: its count of lines; its ids
+    with the count of rows each; for Donnie.0, Sal.9, Sal.13 and any
+    thing that lies under Sal.9's place the first row and each row
+    where a field other than the tick changes; every row on ticks
+    52,496 to 52,506. Its forecast is N3 above.
+ d. sha256sum of the three kept prints of this start and of the
+    ticks prints of b7660 and b7655.
+ e. the script /tmp/b7670.py (pushed here as b7670.py.txt) over the
+    two kept ticks prints; its rule and its forecast P1 to P5 are
+    its first lines:
+    python3 /tmp/b7670.py b7660.potcast.07307998.s2.ticks.txt \
+      b7655.potcast.07307998.s1987.ticks.txt > b7670.read.raw.txt
+ f. ONE search for (7)(iv), names alone, names with KEY left out:
+    git grep -l -E --all-match -e 'startNight' \
+      -e 'p\[1\]|pileAt|groundAt' 07307998 -- tests \
+      ':(exclude,icase)*key*'
+    It names the files under tests that both start a night and read
+    a thing's height or a pile's; whether a row of theirs pins a
+    number on it is NOT READ by it. No forecast of a count is made
+    of a search of names; it is a list.
+ g. the gates as in round 1 i.
