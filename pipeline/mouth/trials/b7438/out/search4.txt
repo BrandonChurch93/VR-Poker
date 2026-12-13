@@ -1,0 +1,45 @@
+== search 4: src/world/look.ts 150 to 173 on the pair
+1+149	};
+2+149	
+3+149	/**
+4+149	 * The live lamp spot's own cone and shadow focus (Call 207, M119 pt 3): falls back to `angleDegrees`, `softness` and
+5+149	 * `shadowFocus` when the `live*` keys are absent, so the room bake and smoke keep reading `angleDegrees` and `softness`.
+6+149	 */
+7+149	export interface LiveLampCone {
+8+149	  angleDegrees: number;
+9+149	  softness: number;
+10+149	  shadowFocus: number;
+11+149	}
+12+149	export const liveLampCone = (lamp: {
+13+149	  angleDegrees: number;
+14+149	  softness: number;
+15+149	  shadowFocus: number;
+16+149	  liveAngleDegrees?: number;
+17+149	  liveSoftness?: number;
+18+149	  liveShadowFocus?: number;
+19+149	} = look.lightGroups.lamp): LiveLampCone => ({
+20+149	  angleDegrees: lamp.liveAngleDegrees ?? lamp.angleDegrees,
+21+149	  softness: lamp.liveSoftness ?? lamp.softness,
+22+149	  shadowFocus: lamp.liveShadowFocus ?? lamp.shadowFocus,
+23+149	});
+24+149	
+== the lamp's place: rimY|bulbAboveRim|ceiling in src/scenes/room/layout.ts and room.ts 90 to 120
+src/scenes/room/layout.ts:82:  ceiling: 2.6,
+src/scenes/room/layout.ts:276:  /** Where the chain is fixed to the ceiling: over the table's centre. */
+src/scenes/room/layout.ts:278:  /** The shade's rim (its lower edge), at rest. Kept for the light origin (rimY + bulbAboveRim = 1.61 m) and pull handle. */
+src/scenes/room/layout.ts:279:  rimY: 1.53,
+src/scenes/room/layout.ts:287:  bulbAboveRim: 0.08,
+src/scenes/room/layout.ts:289:   * Drawn shade and bulb geometry (M159): hangs level at rest (zero tilt). Separate from rimY/bulbAboveRim so the
+src/scenes/room/layout.ts:293:    rimY: 1.50,
+src/scenes/room/layout.ts:296:    bulbAboveRim: 0.101,
+1+91	  return [lamp.pivot[0] + x, lamp.pivot[1] + y * Math.cos(b) + z * Math.sin(b), lamp.pivot[2] - y * Math.sin(b) + z * Math.cos(b)];
+2+91	};
+3+91	const restBelow = {
+4+91	  rim: [0, lamp.rimY - lamp.pivot[1], 0] as Vec3,
+5+91	  shade: [0, lamp.rimY + lamp.shadeHigh / 2 - lamp.pivot[1], 0] as Vec3,
+6+91	  bulb: [0, lamp.rimY + lamp.bulbAboveRim - lamp.pivot[1], 0] as Vec3,
+7+91	  pullTop: [lamp.pull.x, lamp.rimY - lamp.pivot[1], lamp.pull.z] as Vec3,
+8+91	};
+== where the stage hands the frame's shutter and samples, and the shadow map's update: autoUpdate|shadowMap in src/capture, src/core, src/stage on the pair
+src/capture/api.ts:179:  renderer.shadowMap.enabled = true;
+src/capture/api.ts:180:  renderer.shadowMap.type = THREE.PCFShadowMap;

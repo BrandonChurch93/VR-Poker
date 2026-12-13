@@ -1,0 +1,28 @@
+== search 5: src/scenes/vince/built/load.ts 44 to 70 on the pair
+1+43	    const ids = index ? Object.keys(index.rows).filter((id) => index.rows[id]!.man === "Vince") : [];
+2+43	    lines = await loadPerformances({ url: o.facesUrl, ids });
+3+43	  }
+4+43	  const man = joinVince({ config: o.config, body: gltf.scene, animations: gltf.animations, tier: o.tier, head, lines, stepped: o.stepped });
+5+43	  man.root.userData.set = headSetOf(o.tier);
+6+43	  man.root.userData.wear = o.fileMaterials ? null : wearWorld(man.root, o.tier);
+7+43	  man.root.traverse((x) => {
+8+43	    const mesh = x as THREE.Mesh;
+9+43	    if (!mesh.isMesh) return;
+10+43	    // A mesh casts unless its file says it casts none: `extras.castShadow: false` on its node, which the loader
+11+43	    // puts in `userData` (the rough tier's share of the shadow pass, the lead's rulings B373 and B412). The
+12+43	    // rough glass says so too (puppet/props.ts).
+13+43	    mesh.castShadow = mesh.userData.castShadow !== false;
+14+43	    // A mesh whose file carries a shadow set after its own triangles (`extras.shadowDraw`, in indices) draws its
+15+43	    // own in the main pass and the set in the lamp's shadow pass: one draw in each, as the player's rough hand.
+16+43	    const set = mesh.userData.shadowDraw as { start: number; count: number } | undefined;
+17+43	    if (set && mesh.geometry.index && set.start + set.count <= mesh.geometry.index.count) {
+18+43	      const geometry = mesh.geometry;
+19+43	      geometry.setDrawRange(0, set.start);
+20+43	      mesh.onBeforeShadow = () => geometry.setDrawRange(set.start, set.count);
+21+43	      mesh.onAfterShadow = () => geometry.setDrawRange(0, set.start);
+22+43	    }
+23+43	    mesh.receiveShadow = true;
+24+43	    if ((mesh as THREE.SkinnedMesh).isSkinnedMesh) mesh.frustumCulled = false;
+25+43	  });
+26+43	  return man;
+27+43	};

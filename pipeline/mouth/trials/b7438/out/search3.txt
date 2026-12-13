@@ -1,0 +1,38 @@
+== search 3: where liveLampCone is made, and the lamp's pivot and bulb, in src on the pair
+src/scenes/room/layout.ts:277:  pivot: [0, shell.ceiling, 0] as Vec3,
+src/scenes/room/room.ts:97:  bulb: [0, lamp.rimY + lamp.bulbAboveRim - lamp.pivot[1], 0] as Vec3,
+src/scenes/room/room.ts:117:    pivot: [...lamp.pivot] as Vec3,
+src/shop/engine.ts:358:    this.recordMenuResult(res);
+src/shop/engine.ts:372:    this.recordMenuResult(res);
+src/shop/engine.ts:378:    this.recordMenuResult(res);
+src/shop/engine.ts:384:    this.recordMenuResult(res);
+src/shop/engine.ts:392:    this.recordMenuResult(menuRes);
+src/shop/engine.ts:1180:  private recordMenuResult(res: HouseCardActionResult): void {
+src/world/lights.ts:912:  lamp.shadow.focus = cone.shadowFocus;
+src/world/look.ts:154: * `shadowFocus` when the `live*` keys are absent, so the room bake and smoke keep reading `angleDegrees` and `softness`.
+src/world/look.ts:159:  shadowFocus: number;
+src/world/look.ts:161:export const liveLampCone = (lamp: {
+src/world/look.ts:164:  shadowFocus: number;
+src/world/look.ts:171:  shadowFocus: lamp.liveShadowFocus ?? lamp.shadowFocus,
+== config/showcase.json 1312 to 1332
+1+1311	      "pushSeconds": 0.28,
+2+1311	      "searchTickMsMost": 4,
+3+1311	      "placesTriedMost": 20,
+4+1311	      "note": "A bought thing Sal sends over the felt (rulings B357 and B361): it is carried in a low arc from his edge, comes down comeDownShortM before its landing place and is pushed that la
+5+1311	    }
+6+1311	  },
+7+1311	  "tiers": {
+8+1311	    "rough": {
+9+1311	      "samples": 4,
+10+1311	      "what": "4x hardware MSAA (switch back: 1) in one pass, with the smaller set of assets: the same scene, materials and code as the film tier; the tier that runs live in a headset and in t
+11+1311	    },
+12+1311	    "preview": {
+13+1311	      "samples": 4,
+14+1311	      "what": "the film look at low cost: status stills, preview videos, and judged clips in working rounds"
+15+1311	    },
+16+1311	    "film": {
+17+1311	      "samples": 16,
+18+1311	      "what": "the full look: every judged still, and the judged clips of the Look lock, the record round and the review stops"
+19+1311	    },
+20+1311	    "note": "Tiers for judging (the planner's call, Dec 1, 2026): a judged still is always made at the film tier. A judged clip is made at the preview tier in working rounds, and at the film t
+21+1311	  },

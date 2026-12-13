@@ -1,0 +1,5 @@
+== search 2: liveLampCone|pivot|bulb|samples in config/look.json and src/core, src/world (not lights.ts) on the pair
+config/look.json:97:      "bulb": "#ffe9b0",
+config/showcase.json:1320:      "samples": 4,
+config/showcase.json:1324:      "samples": 4,
+config/showcase.json:1328:      "samples": 16,
