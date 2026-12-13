@@ -17,3 +17,10 @@ ROUND 2, said before it is made: ONE read with python of two
   FORECAST K1: 1679c4e3's file holds NONE of the 9 steps down
   of 6.000 mm after the end; cea4e0a2's holds the 9.
   NO FORECAST: any other count of that print.
+
+ROUND 2 MADE: r4, exit 0; K1 STOOD (cea4e0a2 9, 1679c4e3 0).
+ROUND 1 part (ii) MADE as named in 7c771f70, but: on 07307998
+ things.ts l.660 to 668 and l.1,188 to 1,193 were NOT read (the
+ same numbers hold those lines on 5a950737); cards.ts and the
+ name heldBy: the search printed the other names only.
+ The paper is b7622.paper.txt, pushed with this line.

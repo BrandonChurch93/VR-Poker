@@ -1,0 +1,58 @@
+NEW b7622.potcast.5a950737.s1987.ticks.txt
+OLD b7611.potcast.2496666c.s1987.ticks.txt
+pots NEW 23 OLD 23; pieces NEW 388 OLD 388
+
+(a) pot | pieces | same ids | same first tick | rows NEW/OLD | rows with another world place | rows with another drawn place | pieces first off on another tick | end later: pieces, ticks in sum, the most | end sooner: pieces | final drawn place another: pieces
+PUSH seed 1987 Sal's pot at 8369 [hand] | 12 | yes | yes | 871/871 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 12733 [hand] | 10 | yes | yes | 515/515 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Vince's pot at 19960 [hand] | 33 | yes | yes | 2874/2874 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 25057 [hand] | 13 | yes | yes | 1003/1003 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 30350 [alone] | 13 | yes | yes | 730/730 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 32878 [hand] | 5 | yes | yes | 220/220 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 40540 [alone] | 34 | yes | yes | 2992/2992 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 44084 [hand] | 8 | yes | yes | 396/396 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 51583 [hand] | 24 | yes | yes | 1740/1740 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 57140 [alone] | 20 | yes | yes | 1336/1336 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 62750 [hand] | 36 | yes | yes | 3259/3259 | 0 | 6 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 67983 [alone] | 20 | yes | yes | 1336/1336 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 73248 [alone] | 19 | yes | yes | 1240/1240 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 79895 [alone] | 20 | yes | yes | 1336/1336 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 85759 [alone] | 16 | yes | yes | 971/971 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 89932 [hand] | 21 | yes | yes | 1449/1449 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 94698 [alone] | 10 | yes | yes | 515/515 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 99002 [hand] | 11 | yes | yes | 583/583 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 104125 [hand] | 19 | yes | yes | 1558/1558 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 108358 [alone] | 10 | yes | yes | 515/515 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 112414 [hand] | 13 | yes | yes | 728/728 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Sal's pot at 118871 [hand] | 16 | yes | yes | 1170/1170 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+PUSH seed 1987 Donnie's pot at 121438 [hand] | 5 | yes | yes | 220/220 | 0 | 0 | 0 | 0, 0, 0 | 0 | 0
+ALL: end later: 0 pieces, 0 ticks in sum, 0 the most; end sooner: 0 pieces
+
+(b) drawn steps over 50 mm, tick to tick, from the drawn places: file | steps over 50.005 mm | the longest mm | where
+NEW | 0 | 48.772 | PUSH seed 1987 Sal's pot at 85759 [alone] stack.Sal.36 tick 85767
+OLD | 1 | 57.722 | PUSH seed 1987 Donnie's pot at 62750 [hand] stack.Sal.2 tick 62856
+
+(c) steps down of 6.000 mm after the end tick: file | n | each
+NEW | 8
+      pot at 51583 | stack.Sal.10 | tick 51617 | drawn 803.00 to 797.00 mm | last height 797.00
+      pot at 62750 | stack.Sal.1 | tick 62782 | drawn 839.00 to 833.00 mm | last height 833.00
+      pot at 62750 | stack.Sal.16 | tick 62782 | drawn 833.00 to 827.00 mm | last height 827.00
+      pot at 62750 | stack.Sal.2 | tick 62865 | drawn 917.00 to 911.00 mm | last height 911.00
+      pot at 112414 | stack.Donnie.7 | tick 112472 | drawn 941.00 to 935.00 mm | last height 935.00
+      pot at 112414 | stack.Vince.29 | tick 112457 | drawn 917.00 to 911.00 mm | last height 911.00
+      pot at 112414 | stack.Vince.57 | tick 112457 | drawn 923.00 to 917.00 mm | last height 917.00
+      pot at 121438 | stack.Donnie.7 | tick 121472 | drawn 923.00 to 917.00 mm | last height 917.00
+OLD | 8
+      pot at 51583 | stack.Sal.10 | tick 51617 | drawn 803.00 to 797.00 mm | last height 797.00
+      pot at 62750 | stack.Sal.1 | tick 62782 | drawn 839.00 to 833.00 mm | last height 833.00
+      pot at 62750 | stack.Sal.16 | tick 62782 | drawn 833.00 to 827.00 mm | last height 827.00
+      pot at 62750 | stack.Sal.2 | tick 62865 | drawn 917.00 to 911.00 mm | last height 911.00
+      pot at 112414 | stack.Donnie.7 | tick 112472 | drawn 941.00 to 935.00 mm | last height 935.00
+      pot at 112414 | stack.Vince.29 | tick 112457 | drawn 917.00 to 911.00 mm | last height 911.00
+      pot at 112414 | stack.Vince.57 | tick 112457 | drawn 923.00 to 917.00 mm | last height 917.00
+      pot at 121438 | stack.Donnie.7 | tick 121472 | drawn 923.00 to 917.00 mm | last height 917.00
+the same in both files: yes; in NEW only 0; in OLD only 0
+
+(e) each drawn step over 50.005 mm: file | pot first tick | piece | tick | mm
+OLD | 62750 | stack.Sal.2 | 62856 | 57.722
+steps over 50.005 mm: NEW 0, OLD 1; NEW has that OLD has not (pot, piece, tick): 0; OLD has that NEW has not: 1

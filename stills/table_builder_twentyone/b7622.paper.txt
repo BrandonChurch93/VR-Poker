@@ -1,0 +1,169 @@
+B7622 (5) AND (7): N ON SEED 1987, J1 TO J5 BY THE PRINT; WHICH
+TREE PRINTED THE STEPS DOWN; THE OWNER'S 7 THINGS BY FILE
+The table's second builder. Written 4:23:31 AM MT, Dec 13, 2026.
+ONE start made (granted, B7622 (5)), no second, no retry. NOT
+CAST by the first table. Headset: UNKNOWN against every second
+and tick here. Nothing named, offered or laid. cea4e0a2 (OLD),
+2496666c (C) and 5a950737 (N) are scratch.
+
+MY MISSES, FIRST
+ m1. THE 9 STEPS DOWN ARE MADE BY A SCRATCH LINE OF MY OWN, AND
+     MY PAPERS DID NOT SAY SO. underYet is not in onmove.ts on
+     0743e0b4, 07307998 or 1679c4e3; it stands first in
+     4b34fd8d, a scratch commit of mine (B7441), and from there
+     in cea4e0a2, 2496666c and 5a950737 (part 3). "OLD" in my
+     papers from B7546 on is cea4e0a2, three scratch commits
+     above the joined top, not the game as it is joined. My
+     mail of 3:21 AM gave underYet as a line of the first
+     table's builder's file to be changed; it is in no tree he
+     holds. He said so; he is right (part 3, r4).
+ m2. My (7)(ii) of 3:21 AM had lowerEndOf's reading of "lower"
+     at onmove.ts l.100. On 5a950737 it is l.102 (l.100 is its
+     line on 2496666c). One correction line, this one.
+ GUARD: no hash, count or name of B7622 differs from my papers.
+
+1. THE START (b7622.run.txt; MEASURED: bash /tmp/b7622.sh, the
+ runner, root and memory pushed in 7c771f70 before it)
+ Before, 4:14:32 AM: 7,184 MB on the available column (floor
+ 1,640), 8,030 MB free on / (floor 2,000); running of mine 0.
+ After, 4:21:08 AM: 7,179 MB available, 8,027 MB free on /;
+ home twentyone/local-fan-fourth 7a5b884d, changes 0, zz 0,
+ running 0. At the least 6,361 MB available, 8,002 MB on /.
+  N 5a950737, the second print, seed 1987: EXIT 0, 394 s by the
+  wall (396 s the whole) of the bound's 560; 1 file, 1 test
+  passed; 23 pots, 27,580 lines; ticks sha256 cc687c511ec8149e
+  386c1cd28ce133fae1ac98e6f62ae256fd21859c811eba13.
+ The forecast of the time (low 370, high 450): 394 s, inside.
+
+2. J1 TO J5 BY THE PRINT (seed 1987; MEASURED, in
+ /home/user/prints: r1 python3 /tmp/b7611.py N.ticks OLD.ticks
+ = b7622.r1.raw.txt; r2 python3 /tmp/b7611.py N.ticks C.ticks =
+ b7622.r2.raw.txt; r3 = b7611.r3.raw.txt, C against OLD; the
+ script as pushed in 5a503544). 23 pots and 388 pieces in each
+ of the three, the same ids and first ticks on all 23.
+ J1 HELD. Rows with another world place: 0 in r1, 0 in r2, 0 in
+    r3.
+ J2 HELD. Pieces that end later in N than in C: 0 (r2).
+ J3 HELD. Pieces that end sooner in N than in OLD: 0 (r1).
+ J4 HELD. Steps down of 6.000 mm after the end: 8 in N, 8 in
+    OLD, 8 in C, the same piece, tick and heights (r1, r2, r3:
+    "the same in both files: yes; in NEW only 0; in OLD only
+    0").
+ J5 HELD. Drawn steps over 50.005 mm: N 0, OLD 0 (r1). N's
+    longest is 48.772 mm, on OLD's row (pot of 85,759,
+    stack.Sal.36, tick 85,767).
+ BESIDE THEM (no forecast of the counts):
+  N AGAINST C (r2): 6 rows with another drawn place, all on the
+   pot of 62,750; the other 22 pots 0 rows. C's one step over
+   50.005 mm (57.722 mm, stack.Sal.2, tick 62,856, that pot) is
+   not in N. Which piece and ticks the 6 rows are: NOT READ
+   (the script counts rows by pot).
+  N AGAINST OLD (r1): 570 rows with another drawn place on 13
+   pots (C against OLD: 576); 47 pieces end later in N, 100
+   ticks in sum, 5 the most, the same counts as C against OLD;
+   0 sooner. By pot the rows are C's (b7611.paper.txt part 4)
+   but for the pot of 62,750: 30 against C's 36.
+  Pairs on this seed: NOT COUNTED. Rows of record: not run.
+ One seed more and one night; no word here on what it shows
+ beyond the counts.
+
+3. (7)(i) WHAT EACH TREE STANDS ON; WHICH TREE PRINTED THE ROWS
+ (MEASURED: git log -1 --format, git merge-base, git grep -n -o
+ -w underYet; named in 7c771f70 before they were made)
+  N   5a950737 stands on 2496666c  (one condition, B7599)
+  C   2496666c stands on cea4e0a2  (order C, B7546)
+  OLD cea4e0a2 stands on 4b34fd8d  (underYet leaves out ways
+                                    not on the clock, B7441)
+      4b34fd8d stands on 1679c4e3  (a stack's drawn end at its
+                                    last height, B7441: the
+                                    commit that brings underYet)
+      1679c4e3 stands on 07307998  (the first table pot mend,
+                                    B7346), the joined top.
+  0743e0b4 is an ancestor of 07307998.
+  The name underYet in onmove.ts: 0743e0b4 none; 07307998
+  none; 1679c4e3 none; 4b34fd8d l.38, 60, 67; cea4e0a2 l.40,
+  62, 69.
+ THE 9 STEPS DOWN (seed 2) were printed by:
+  cea4e0a2 (b7474.p3 file), 2496666c (b7546.p3 and b7584.p3
+  files), 5a950737 (b7599.p3 file): all 9 in each (b7599's r3
+  and r4). All three hold underYet.
+  1679c4e3 (b7494.p4 file, no underYet): NONE of the 9.
+   MEASURED, r4: python3 /tmp/b7611.py b7474.p3.potcast.
+   cea4e0a2.s2.ticks.txt b7494.p4.potcast.1679c4e3.s2.ticks.txt
+   (b7622.r4.raw.txt; forecast K1 pushed first in d6f73963:
+   STOOD: "NEW | 9", "OLD | 0", "in NEW only 9").
+  07307998, 0743e0b4: I hold no file of the second print on
+   either; UNKNOWN by a print. 4b34fd8d: no print.
+  The 9, as r4 lists them: pot of 22,653: stack.Donnie.5 on
+  22,708, 22,711, 22,720; stack.Vince.5 on 22,708, 22,711; pot
+  of 48,545: stack.Donnie.8 and stack.Vince.14 on 48,582; pot
+  of 62,095: stack.Donnie.18 on 62,138, stack.You.2 on 62,126.
+ THE 8 STEPS DOWN (seed 1987) were printed by cea4e0a2 and
+  2496666c (b7611 files) and 5a950737 (b7622 file), the same 8.
+  All three hold underYet. A tree without it on seed 1987: no
+  print, UNKNOWN.
+ So the first table's builder's line stands: the rows are of
+ trees with underYet and not of 0743e0b4 or 07307998.
+
+4. (7)(ii) HIS 7 THINGS, EACH BY FILE (lines of 5a950737; his
+ own line numbers are those of 07307998 where I read them)
+ 1. Things that are not sooner stacks of the place.
+    A card: HOLDS. onmove.ts l.49 passes by all that is not a
+    stack; a card on a way to the place is not laid.
+    Another man's stack: DOES NOT HOLD by l.49: it has no test
+    of seat or pot, a stack of any man on a way of the clock
+    is counted. A thing already at rest: in pathAt's end
+    (l.68); how pathAt reads them: NOT READ here.
+ 2. A stack that does not land as its way says.
+    The player's hand: HOLDS. l.49 leaves out a held stack; one
+    taken after it was counted leaves the count on that tick,
+    and my words lay each at its way's end (l.52 to 55, toX,
+    toZ). The trial's hold: UNKNOWN; I read no line of it.
+ 3. Ties: HOLDS. My words say "in the order of their ends" and
+    nothing of two that end on one tick or lie at one height.
+    l.51 has the tie of ends (the earlier of the list first);
+    the world's tie at one height is things.ts l.663 to 666
+    (and l.621 to 622), the earlier of the list the lower.
+ 4. The foot's turn: HOLDS as a thing to keep. l.55 lays the
+    foot with toYaw, the yaw it lands with; the world's rule
+    reads the yaw of the thing as it lies (things.ts l.408).
+    My words do not speak of it.
+ 5. The drawing writes nothing; the pile's rule writes
+    PILE_TALLY: HOLDS, and more than he says. footprintHolds
+    itself adds to PILE_TALLY.turns (things.ts l.407), and the
+    walks add at l.527 to 631. The scratch underYet ALREADY
+    calls footprintHolds on a draw (onmove.ts l.55), so the
+    three scratch trees already write that count from the
+    drawing. (onmove.ts l.150, his l.78, "nothing is written",
+    is the word over withNamedTouch. The name footprintHolds
+    stands at onmove.ts l.34 too; whose line that is: NOT
+    READ.) A red on a row of record that reads the count:
+    possible, NOT MEASURED; no row of record was run on N.
+    Which row reads it: NOT READ.
+ 6. Cost of a draw NOT MEASURED: HOLDS. No new WeakMap: HOLDS
+    as a bound; onmove.ts holds no WeakMap today (the name is
+    not in it), and my words lay the stacks anew for each
+    piece on each tick, with nothing kept.
+ 7. move.to moves the landing tick and arriveBy: HOLDS that
+    both are read from the move: landingTickOf(move, ...) at
+    onmove.ts l.170 (arriveBy; his l.98) and l.239 (lands; his
+    l.167), and at l.103 and l.117. That the tick changes with
+    the HEIGHT of move.to: UNKNOWN; handsteps.ts l.272
+    (goTicksBy) not read here.
+
+5. WHAT FOLLOWS FOR MY (7)(ii) OF 3:21 AM (no request made)
+ The change in words is a change to a scratch function of my
+ own, in no tree of the owner's. Whether the game as joined
+ needs underYet at all is not shown by these prints: without
+ it (1679c4e3) there are none of the 9 steps down; what it
+ draws instead on those ticks: NOT READ here.
+
+STANDING: order C as typed is not chosen; order B is not typed;
+the three trees stay scratch. onmove.ts and handsteps.ts are
+the first table's builder's; I sent him nothing. No line typed
+under src, config or tests; the probe laid untracked and taken
+out. No bar, pin, limit or test of record changed. Nothing
+inside references/approved opened. The step of 97.68 mm (seed
+2, C), the step of 57.722 mm (seed 1987, C), the 9 steps down
+(seed 2) and the 8 (seed 1987): FOUND, NOT MENDED; all four are
+of scratch trees.
