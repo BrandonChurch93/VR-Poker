@@ -83,6 +83,9 @@ export interface HandSteps {
 /** A scene's giver: the steps of its man's hand for a move, or null when it has none for it. */
 export type StepsGiver = (move: Readonly<HandMove>) => HandSteps | null;
 
+/** A pot's pieces start this many ticks apart, the highest first (money.ts, potTo: the world's path; `aloneSteps`: the drawn way of one that goes alone). */
+export const POT_APART_TICKS = 3;
+
 /**
  * TUNING. The limits the lead's rulings set (B528 3 and 5), and the pace of a thing that goes on from a hand or alone.
  * `aloneLeastSeconds` (0.2 s, 12 ticks at 60 a second) is no ruling's number: it is the table's builder's own design
@@ -453,8 +456,17 @@ export const hasGiver = (seat: ManName): boolean => givers.has(seat);
  * it does not move as before (that way is some ticks on already, and joining it would be a step in one
  * tick). It goes alone from the tick the action was written, as a move cut before the touch does.
  */
-export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: HandMove; steps: HandSteps } | null =>
-  known > move.first ? { move: { ...move, cutAt: known }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } } : null;
+export const aloneSteps = (move: Readonly<HandMove>, known: number): { move: HandMove; steps: HandSteps } | null => {
+  if (!(known > move.first)) return null;
+  // A pot's pieces leave one after another, as the world sends them (money.ts, potTo: the path of piece `nth`
+  // starts `POT_APART_TICKS` x nth ticks after the first; the lead's B5402 (3)): a piece that goes alone goes
+  // from the tick after its path's start, which is the tick the world's own place of it is first off where it
+  // lay as the drawing reads it (a drawing reads the tick after the one the world stepped), and never before
+  // the action was written. Before this every piece of a pot that went alone was drawn off its place on the
+  // one tick the action was written.
+  const at = move.kind === "pot" && Number.isFinite(move.nth) && move.nth > 0 ? Math.max(known, move.first + move.nth * POT_APART_TICKS + 1) : known;
+  return { move: { ...move, cutAt: at }, steps: { touch: Number.MAX_SAFE_INTEGER, letGo: Number.MAX_SAFE_INTEGER, holdAt: () => [move.from[0], move.from[1], move.from[2]] } };
+};
 
 /** The move a thing carries, with its landing place `to`, or null: no stamp, or one whose man's action is not written yet. */
 export const moveOf = (t: Readonly<Thing>, to: Vec3): HandMove | null => {
