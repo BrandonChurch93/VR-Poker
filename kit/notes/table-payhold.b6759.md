@@ -7564,3 +7564,32 @@ Reads named before they are made: / free, memory, processes before the start; af
 - Not worded by a letter: a step over 60 at or before 28,700, or the stack off the world on 28,655 to 28,700; if printed, said as printed, by tick and number. The first of the man's lines (28,527) carries a step from no place before it (the probe's "was" starts at 0 0 0 only if FROM is the first tick; it is copied each tick from the night's start, so it is a true step): read and said as printed.
 - waitingPay counts 0 on this tree (45.132), let stand by B7644 (4); forecast: "waits none" on 264 of 264 of the man's lines.
 - Either way a read: nothing MET, nothing chosen, nothing named, offered or laid.
+
+## 45.134 B7644 (4): the ONE start is SPENT as granted. Exit 0. OUTCOME A (5:06:40 AM MT)
+
+MEASURED (print kit/notes/b7644/c.0743e0b4.s3.Vince.home.txt, 793 lines; lows kit/notes/b7644/c.lows.txt):
+- commit 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5, changes 1 (the one probe, sha256 5b900c30... checked by the script); START 5:04:33 AM, END 5:05:16 AM; ONE process; processes 0 before and after; the probe out, tree clean. No retry.
+- exit 0; seconds 43.31 (the script's line; forecast 43, low 37, high 52); vitest's own "Duration 42.30s" ("tests 39.57s"). 1 of 1 test passed.
+- Lows in 43 reads a second apart: memory available 6,849 MB, / free 1,895 MB (before 7,359 and 1,909; after 7,357 and 1,909).
+- Lines: 264 of the man (28,527 to 28,790, one a tick, in order), 168 of the stack (stack.Vince.20, 28,623 to 28,790), 168 ZZD, 168 ZZH, 3 ZZR.
+- "waits none" on 264 of 264 of the man's lines.
+
+hand_R (the man's 264 lines):
+- NO step over 60. The largest is 57.8 mm on 28,732 (ante.1, vince.action.push-a-bet.2, step 21). Up to 28,700 the largest is 54.2 on 28,648.
+- The push: 54.2 (28,648), 52.1 (28,652), 53.7 (28,656), 52.5 (28,660), 52.5 (28,664).
+- His actions: idle.0 28,527 to 28,623; top up.0 28,624 to 28,647; ante.1 28,648 to 28,751; idle.0 28,752 to 28,790.
+- Second road: steps reckoned again from the places printed: largest 57.87 on 28,732; 0 of 263 differ from the printed step by more than 0.15.
+- Second road: the man's 101 lines of 28,600 to 28,700 against the kept print of the OTHER probe on 0743e0b4 (kit/notes/b6759): 0 lines differ.
+- Against 796aa9b7 (kit/notes/b7628): 104 of 264 of the man's lines differ, the first on 28,649, the last on 28,752. There the same 57.8 stood on 28,740.
+
+The stack (ZZD, ZZH, stamp lines):
+- drawn "stands", hidden, 28,623 to 28,624; "goes" 28,625 to 28,644; "landed" 28,645 to 28,654; "as-the-world" 28,655 to 28,790.
+- off the world: more than 0.05 mm on 30 ticks, 28,625 to 28,654; at most 108.1 mm on 28,631; 0.0 on every tick 28,655 to 28,790.
+- ZZH: "steps none" 28,623 to 28,624; "touch 9007199254740991 letGo 9007199254740991 alone true" on all 166 ticks 28,625 to 28,790. No hand's steps on any tick.
+- stamp: "since undefined known undefined by undefined" on 28,623 and 28,624; "since 28624 known 28624 by top up" on 28,625 to 28,790; cut null to 28,648, cut 28648 from 28,649; way true to 28,654, false from 28,655. It never reads "by ante".
+- ZZR: "homeWrist -634.4 810.0 188.7"; "lateOf vince.action.push-a-bet.2 top none | late 0 wayM 0.0 first 3 tail 2" (the probe's l.79 takes the top only from a stamp "by ante"; none was printed); "wrist 28647 -721.8 883.3 -43.1 | to homeWrist 258.3".
+
+OUTCOME A, as B7637 (5) words it: no hand_R step over 60 and the stack as the world from 28,655 to the end: nothing beyond (ii)(b) of 45.127. (ii)(b) is printed again here: the payment goes to the pot alone, no hand's steps, drawn and world both, while he tops up and through his push.
+The standing NOT DONE "0743e0b4 counts 78 to 167" is now READ (28,701 to 28,790).
+A read: nothing MET, nothing chosen, nothing named, offered or laid. No cause named beyond the print.
+NOT MET list: no line added (nothing found beyond "Added 45.127"). Nothing taken off.
