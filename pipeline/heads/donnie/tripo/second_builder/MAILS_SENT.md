@@ -1860,3 +1860,14 @@ Guard: none differs.
 Root free 2148 MB. Nothing MET. By pgrep nothing runs. I stop until ruled.
 
 SENT by 12:19 AM MT Dec 13, high priority, delivered; the corrected words above, 149 by wc -w.
+
+## Mail on B7532, words committed before sending, 12:28 AM MT Dec 13 (149 words by wc -w)
+
+Donnie's head's second builder on B7532, 12:28 AM MT, Dec 13.
+MISSES FIRST: forecasts FELL, over: clipped-out ratios X 1.4361, Y 1.5746; first clip. Px left are those the fill reaches least, not the patch.
+Paper B7532_5_ONE_SHORT_PAPER.md at 13912502b; item 306 at 8e2c2f9a8. Zero starts.
+(i) Left, PATCH, CHEEK: A 2,011, 1,061, ratio 1.7770; X 185, 261; Y 154, 187.
+(ii) RECKONED: first px clips at 0.86 to 1.00 times his fill's strength; likely earlier. Unclipped, the patch reads 2.05 at least, 1.15 times P3's; P3's 1.7922 only with 564 px clipped.
+(iii) Named, not asked for: the same start at times 0.8 and 1.2; low 195, high 240; tests the reckoning, shows no mend.
+Guard: B7532 2 joins two: cheek forecasts fell as drawn; 1.5 against 1.4 is my hand sum, band held.
+Root free 2146 MB. No bar MET. By pgrep nothing runs. I stop until ruled.
