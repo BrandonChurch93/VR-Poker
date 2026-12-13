@@ -5489,3 +5489,34 @@ count E, with whole ticks: step = the whole part of (E - start - 1) / (count - 1
   Donnie from the top up's first tick) and is a number to be ruled; made up as 90 in the row. Whether the table can know sooner
   that the push will not come (his queue): NOT READ; his slice holds no word of what waits (his (b), STATED).
 - Drawn, such a stack is hidden while it stands (onmove.ts l.157, l.184) and then goes alone, as today from the table's point.
+
+## 45.86 B7447 (5): the stamp's lines typed on scratch, and the forecast of their one start, pushed before the start
+
+Written at 10:36:13 PM MT (clock read by the command that wrote this line). / free 1914 MB, memory available 7364 MB (MEASURED).
+
+- Code: scratch 796aa9b7652f2cbfdad916f7e531ca1cb981db65 on agent/blender-table-trial-topuphold0743, on a99544fb. NOT RUN before
+  this forecast. Against a99544fb: src/scenes/table/handsteps.ts 16 lines added (`restampFor`: 6 lines that write, 10 of words and
+  frame), src/scenes/table/money.ts 4 added and 1 off (the call, in `stepHeldStacks`, only for a stack held for a push); the row
+  file tests/table.topuphold.test.ts 56 added (one more test, the eighth part), 225 lines, 7 tests by grep.
+- What the lines do: on the tick his push is seen begun in `world.men`, the payment's stamp gets that tick as its first tick and
+  the push's action, variant and start (the six keys `stampMen` writes at l.431 to l.437, and `mvFirst`). Its place, its top, its
+  number and its kind stay. Nothing else is written anew: the top up's own stacks keep the top up's stamp; a stack that goes at the
+  bound, or at a seat with no puppet or no numbers, keeps the stamp it had.
+- Not in them, by file: until the push is seen begun the payment's stamp still has the top up's action (as today); on the push's
+  own first tick the stamp is not yet the push's (the table sees the action a tick after: reach.ts l.719 to l.724, READ).
+- `new WeakMap` in src/scenes/table: 4 (grep). Imports from src/shop in src/scenes/table: 0 (grep). No test of record changed.
+
+**The start: ONE start of TWO processes in turn** (the type check; then, only if it is exit 0, the one row file), on 796aa9b7 with
+0 changes, by kit/notes/b7447/tools/run.sh.txt. Bound of the whole 17.5 s (the type check ended at 10 s, the row at what is left).
+
+| part | forecast | low | high | from |
+|---|---|---|---|---|
+| type check | 4.5 s, exit 0 | 4 | 8 | 4.316 s and 4.860 s MEASURED |
+| the row | 1.6 s, exit 0, 7 of 7 green | 1.3 | 6 | 1.508 s MEASURED with 6 tests |
+| whole | 6.1 s | 5.5 | 14 | 5.863 s MEASURED |
+
+**What makes it fall:** the type check not exit 0 (then the row does not run); any of the 7 tests red; fewer or more than 7 tests;
+the whole under 5.5 s or over 14 s; the whole ended by its bound (then I stop and mail at once, no second try).
+The lines of the new test I am least sure of, none run: that before the push the stamp reads "top up" with the start of the top up
+(it rests on `stampMen` waiting 4 ticks, 60 by 15); that the top up's stacks are cut on the push's first tick; that for a man who
+begins nothing the stamp is written 4 ticks after the payment with "rest". A red there is a red of the row and is said as one.
