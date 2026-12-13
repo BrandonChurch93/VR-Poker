@@ -1,0 +1,8 @@
+# FORECAST.B7707.2 (men_builder, 9:33 AM MT, Dec 13) — a widening said before more is read; no start
+
+MISS, mine, said first: after FORECAST.B7707.1 I read four things by file on de06a74e that its line did not name: src/scenes/men/pushsteps.ts (whole, 29 lines), src/scenes/sal/built/handsteps.ts l.274–300, src/scenes/sal/puppet/actions.ts l.384–392, and an rg of the word waitsWith under src/scenes/table. Read only; nothing typed.
+
+Further reads BY FILE on de06a74e, named here before they are made (rg and sed only, no .json, no start, no process of the repo):
+- tests: the it( and describe( titles of tests/men.topuprise.test.ts and tests/men.reach-aftertopup.test.ts; the lines with the words top up, top-up, topUp or top_up in tests/men.reach.test.ts, men.reach.helpers.ts, men.moneyhand.test.ts, men.squeeze.test.ts, men.wriststeps.test.ts, scene.men.holds.test.ts, scene.sal.handsteps.test.ts, table.dynamics.test.ts; tests/men.reach.test.ts l.29–47; tests/men.reach.helpers.ts l.236–250 and l.340–350.
+- src: src/scenes/table/index.ts l.100–125 and l.276–290; src/scenes/table/handsteps.ts l.100–135, l.320–440; src/scenes/table/money.ts l.100–160; the top-up lines of src/scenes/men/latestep.ts and src/scenes/men/reach.ts l.805–820, l.870–905; the lines with top up in src/scenes/vince/built/played.ts and src/scenes/donnie/built/played.ts with 6 lines round each; rg of the words lateOfStart, makeReach, touchOf under src/scenes/vince/built, src/scenes/donnie/built and src/scenes/men (lines printed cut at 230 characters).
+Forecast: no row of record names a top up's steps for Vince or Donnie; the giver answers null for top_up (reach.ts l.1082). Cost: under 20 s, 0 MB written beyond this paper.
