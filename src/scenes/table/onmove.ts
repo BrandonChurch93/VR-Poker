@@ -41,7 +41,7 @@ export const stepsOnMove = (list: readonly Thing[], t: Thing): { move: HandMove;
   if (!move) return null;
   const steps = handStepsOf(move, t.data.mvAlone !== true);
   if (steps) return { move, steps };
-  const alone = hasGiver(move.seat) ? aloneSteps(move, Number(t.data.mvKnown)) : null;
+  const alone = hasGiver(move.seat) && typeof t.data.heldSince !== "number" ? aloneSteps(move, Number(t.data.mvKnown)) : null;
   return alone ? { ...alone, alone: true } : null;
 };
 
