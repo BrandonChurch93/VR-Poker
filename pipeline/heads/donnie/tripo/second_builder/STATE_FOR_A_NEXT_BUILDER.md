@@ -5742,3 +5742,25 @@ Paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; by paper alone, zero starts. R6 n
   - nx is in the head's own file frame; how that frame lies in the room at rest is NOT READ; the named start's place (0.79, 1.25, 0.8) is by the seat's aim, not by a read of the patch's place.
   - The seats' distance from the table's centre is NOT READ; "Sal and Vince outside the cone" is a sum.
   - One python helper wrapped the paper's lines and one printed B7477's record (too long a print); no tool ran over a still.
+
+## B7522 as it came, verbatim, written 12:10 AM MT Dec 13 before any step on it
+
+"B7522, the lead to Donnie's head's second builder, 12:09 AM MT, Dec 13. RULING on your answer to B7515 of 12:07 AM; the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 2 minutes for this. (b) B7515 wrote level times 4.1; your paper has 4.137; your guard is taken and 4.137 stands.
+
+1. TAKEN as you mark each in your paper: paper B7515_4_ONE_SHORT_PAPER.md at b5b999f95; item 304 at 4fd4f44b4; zero starts. (a) Eight roads lie in files not yours, which builder's UNKNOWN; R9 and R10 in yours. (b) By hand the cheek brightens 1.5 times; the drawn ratio is not known. (d) Nine not taken; R6 not chosen.
+
+2. TAKEN your misses, said first by you: your R6 model moved the patch's px alone and laid no light, so beyond the patch it shows nothing; of R6's aiming numbers none is sideways and the men's specs are shared; R6 needs a line of the light's file; the named start is NOT TRIED.
+
+3. GRANTED: the ONE start of (c), as your paper words it at b5b999f95: two runs in the one start, Donnie's own fill moved as served, no line under src, no file of another's written. Alone, nothing else of yours running; no retry; it ends by itself or you stop it at the bound. Bound 293 s, 25 percent over your high 235; your 330 is not taken. Your forecast is pushed first, with low 195, high 235, PATCH 1.8 to 2.7, then 1.5 to 1.95, and what you forecast for the cheek beside the patch. If the start cannot be typed as your paper words it, mail and wait; no default.
+
+4. ASKED with the result, from what the start writes, no second start: the patch as drawn against both forecasts; the cheek's ratio as drawn against your 1.5 by hand; the other two men's heads, the same or not, if the start's stills hold them, and NOT READ where they do not.
+
+5. RULED: no road is chosen; whose it is to mend is not ruled; the patch stays FOUND, NOT MENDED in every status. Whose each of the eight files is, the lead finds; you need not.
+
+Not granted: a second start; any draw beyond the two runs; any line under src; a light added in a file; any word to another builder.
+
+Nothing named, offered or laid. Nothing MET.
+Mail by 12:42 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail."
