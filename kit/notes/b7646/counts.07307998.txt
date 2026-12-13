@@ -1,0 +1,13 @@
+07307998 src/capture/worldtake.ts: startNight 2; preset 48; seed 21; mode 10; autoplay 10; capture 5; engine 22; world 35; step 2;
+07307998 src/core/config.ts: config 8;
+07307998 src/core/world.ts: World 11; game 35; over 21; tick 145; men 19; things 23; action 39; variant 8; actionSince 10; cut 19; list 10; data 4; id 29; p 16; waitingPay 0;
+07307998 src/faces/head.ts: headOf 2; rough 8;
+07307998 src/game/events.ts: ManName 10; Vince 2; Donnie 2;
+07307998 src/scenes/donnie/built/man.ts: joinDonnie 1; seatDonnie 2; reachDonnie 2; config 6; body 48; animations 4; head 40; lines 4; root 29; drawAt 4; now 16; name 34; step 89;
+07307998 src/scenes/men/reach.ts: registerReach 1; homeWrist 2; lateOf 5; late 51; wayM 10; first 82; tail 5;
+07307998 src/scenes/table/onmove.ts: stepsOnMove 3; drawnOnMove 3; p 5; part 7; hidden 3; steps 33; touch 14; letGo 12; holdAt 7; alone 16;
+07307998 src/scenes/sal/built/testing.ts: repoPath 6; parseGlb 2; lineOnDisk 3; scene 3; animations 3;
+07307998 src/scenes/vince/built/man.ts: joinVince 1; seatVince 3; reachVince 2; config 5; body 58; animations 4; tier 3; head 53; lines 4; root 28; drawAt 4; now 16; name 39; step 98;
+07307998 src/sound/testing/listread.ts: readTheList 4; said 4;
+07307998 src/capture/presets.ts: night.first 2;
+07307998 src/scenes/table/handsteps.ts: mvSeat 11; mvKind 5; mvTx 5; mvTy 4; mvTz 4; mvAction 5; mvNth 5; mvOf 4; mvFirst 5; mvSince 9; mvKnown 4; mvCut 7; mvFx 6; mvFy 7; mvFz 6; path 2;

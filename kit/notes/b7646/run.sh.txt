@@ -1,0 +1,26 @@
+#!/bin/bash
+# /dev/shm/b7646/run.sh: B7646 6. ONE start of ONE process: the print of the night seed 3, ticks 28527 to 28790, Vince, on 07307998
+# (the joined top, no trial) with the one untracked probe tests/zz_holdread.test.ts (sha256 5b900c30...: the probe of a32d2b38 with l.36, l.37 left out; copied in from
+# /dev/shm/b7641, taken out after). Bound 65 s. No retry. ONE read of the floors: no start under 1,640 MB on / or 5,000 MB of memory; a run alive is refused.
+# Beside the run a shell loop reads /proc/meminfo and df -m / each second into c.lows.txt (no node, no render); it is ended with the run.
+cd /home/user/wt
+R=07307998cb2eca1b0b812caa47e09c7a6c1c002a
+out=/dev/shm/b7646/c.out.txt; rm -f /dev/shm/b7646/c.done /dev/shm/b7646/c.lows.txt
+cp /dev/shm/b7641/zz_holdread.test.ts tests/zz_holdread.test.ts
+free=$(df -m / | tail -1 | awk '{print $4}'); mem=$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo)
+echo "commit $(git rev-parse HEAD) changes $(git status --short | wc -l) ($(git status --short | tr '\n' ' ')); / free $free MB; START $(TZ=America/Denver date '+%-I:%M:%S %p'); available $mem MB" > $out
+echo "COMMAND ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts" >> $out
+if [ "$(sha256sum tests/zz_holdread.test.ts | cut -c1-64)" != 5b900c30e4171bfe758199c6d256f3b106a13304835f63288e19edb62272d131 ]; then echo "NOT STARTED the probe is not 5b900c30" >> $out
+elif [ "$(git rev-parse HEAD)" != $R ] || [ "$(git status --short)" != "?? tests/zz_holdread.test.ts" ]; then echo "NOT STARTED not 07307998 with the one probe" >> $out
+elif [ "$(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" != 0 ]; then echo "NOT STARTED a run is alive" >> $out
+elif [ "$free" -lt 1640 ] || [ "$mem" -lt 5000 ]; then echo "NOT STARTED under 1640 on / or 5000 of memory" >> $out
+else
+  ( while :; do echo "$(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) $(df -m / | tail -1 | awk '{print $4}')" >> /dev/shm/b7646/c.lows.txt; sleep 1; done ) & L=$!
+  s=$(date +%s.%N)
+  ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts >> $out 2>&1; x=$?
+  e=$(date +%s.%N); kill $L 2>/dev/null; wait $L 2>/dev/null
+  echo "exit $x seconds $(echo "$e - $s" | bc | cut -c1-5); / free $(df -m / | tail -1 | awk '{print $4}') MB; END $(TZ=America/Denver date '+%-I:%M:%S %p'); available $(awk '/MemAvailable/{print int($2/1024)}' /proc/meminfo) MB" >> $out
+  echo "LOWS in $(wc -l < /dev/shm/b7646/c.lows.txt) reads a second apart: memory available $(sort -n -k1,1 /dev/shm/b7646/c.lows.txt | head -1 | awk '{print $1}') MB, / free $(sort -n -k2,2 /dev/shm/b7646/c.lows.txt | head -1 | awk '{print $2}') MB" >> $out
+fi
+rm -f tests/zz_holdread.test.ts
+echo "status $(git status --short | wc -l) processes $(pgrep -f "[v]itest|[s]till-file|[c]hrome|[t]sc --noEmit" | wc -l)" > /dev/shm/b7646/c.done
