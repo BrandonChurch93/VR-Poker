@@ -1,0 +1,11 @@
+import json
+exec(open('/dev/shm/b7427/cmp.b7427.py').read().split("G=load(")[0])
+G=load('/dev/shm/b7373/D/wayA/rows.json','tick'); U=load('/dev/shm/b7442/rows.sound13.wayA.json','t'); V=load('/dev/shm/b7422/rows.smooth13.wayA.json','t')
+print('count | unit WITH SOUND against the PAGE, deg apart: head neck chest | head pitch against the room: page, unit with sound, unit without | yaw page, unit with sound')
+n=0; b=0
+for t in sorted(G):
+    a=[ang(U[t]['q'][k],G[t]['q'][k]) for k in ('head','neck','chest')]
+    ok=a[0]<=0.05 and a[1]<=0.05; n+=ok; b+= ok and t<92380
+    p=eul(G[t]['q']['head']); u=eul(U[t]['q']['head']); v=eul(V[t]['q']['head'])
+    print('%d | %.2f %.2f %.4f | %7.2f %7.2f %7.2f | %6.2f %6.2f%s'%(t,*a,p[0],u[0],v[0],p[1],u[1],'' if ok else '  OVER'))
+print('within 0.05 deg on head and neck: %d of 13; of the three before the cut: %d of 3'%(n,b))

@@ -1,0 +1,109 @@
+// SCRATCH, sal2, B7442 (3): B7422's unit read again (way A, 164a8e49 as it is; the face smooth; laid ONLY on the page's
+// 13 counts), with ONE change: each row's performance takes its SOUND from the sidecar on disk as the page's loader
+// does (src/faces/store.ts 262 to 281: for a row with no words, "F1.", ".r" or C6.21: the audio manifest's item, its
+// first piece's file, the set's folder; not a breath row, not a breath sidecar; readLaughSound). joinFromDisk's own
+// lines are copied here to do so (testing.ts 57 to 71): no line under src changes. In no commit of a tree.
+import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import * as THREE from "three";
+import { beforeAll, describe, expect, it } from "vitest";
+import { config } from "../src/core/config";
+import { startNight } from "../src/capture/worldtake";
+import { headOf } from "../src/faces/head";
+import { BREATH_EXHALE_ROW_IDS, isBreathSidecar, readLaughSound } from "../src/faces/laugh-sound";
+import { laidSizeOf } from "../src/scenes/men/laughover";
+import { joinSal, seatSal } from "../src/scenes/sal/built/man";
+import { cigarOf } from "../src/scenes/sal/built/played.tool";
+import { readTheList } from "../src/sound/testing/listread";
+import { builtPaths, lineOnDisk, parseGlb, repoPath } from "../src/scenes/sal/built/testing";
+
+const SET = process.env.B7442_SET ?? "first";
+const manifest = JSON.parse(readFileSync(repoPath("public", "audio", "manifest.json"), "utf8")) as { sets: Record<string, { dir: string }>; items: Record<string, { pieces: { file: string }[] }> };
+const sounded: Record<string, string> = {};
+const lineWithSound = (id: string) => {
+  const perf = lineOnDisk(id) as any;
+  if (!perf) { sounded[id] = "no face file"; return null; }
+  sounded[id] = "not a row the loader gives a sound";
+  if (perf.words.length === 0 || id.startsWith("F1.") || id.includes(".r") || id === "C6.21") {
+    const file = manifest.items[id]?.pieces[0]?.file;
+    const set = manifest.sets[SET];
+    const p = file && set ? repoPath("public", "audio", set.dir, `${file}.json`) : null;
+    sounded[id] = "no sidecar";
+    if (p && existsSync(p)) {
+      const raw = JSON.parse(readFileSync(p, "utf8"));
+      sounded[id] = "sidecar, no laugh sound";
+      if (raw && !BREATH_EXHALE_ROW_IDS.has(id) && !isBreathSidecar(raw)) {
+        const ls = readLaughSound(raw);
+        if (ls) { perf.sound = ls; sounded[id] = "SOUND LAID"; }
+      }
+    }
+  }
+  return perf;
+};
+const joinWithSound = async () => {
+  const paths = builtPaths("rough");
+  const [body, headFile] = await Promise.all([parseGlb(paths.body), parseGlb(paths.head)]);
+  const held = new Map<string, any>();
+  const lines = { get: (id: string | null | undefined) => { if (!id) return null; if (!held.has(id)) held.set(id, lineWithSound(id)); return held.get(id) ?? null; } };
+  const record = existsSync(paths.record) ? (JSON.parse(readFileSync(paths.record, "utf8")) as { actions: { performances: Parameters<typeof cigarOf>[0] } }) : null;
+  return joinSal({ config, body: body.scene, animations: body.animations, head: headOf("Sal", "rough", headFile.scene), lines, stepped: false, cigar: record ? cigarOf(record.actions.performances) : undefined });
+};
+
+const LAID = [92368, 92372, 92376, 92380, 92381, 92382, 92383, 92384, 92388, 92392, 92396, 92400, 92404];
+const OUT = process.env.B7442_OUT ?? "/dev/shm/b7442";
+const P = (s: string) => console.log(`K7442 ${s}`);
+const DEG = 180 / Math.PI;
+const NAMES = ["head", "neck", "chest", "mount"] as const;
+type Row = { t: number; speaks: string; row: string; lay: number; action: string; cut: boolean; laid: number; pitch: number; q: Record<string, number[]> };
+const got: Row[] = [];
+const f = (x: number, d = 2) => x.toFixed(d);
+const ang = (a: number[], b: number[]) => 2 * Math.acos(Math.min(1, Math.abs(a[0]! * b[0]! + a[1]! * b[1]! + a[2]! * b[2]! + a[3]! * b[3]!))) * DEG;
+
+beforeAll(async () => {
+  const read = await readTheList();
+  const s = await joinWithSound();
+  seatSal(s, config);
+  const night = startNight({ preset: "night.later", seed: 9, mode: "capture", autoplay: true } as never);
+  const w = night.engine.world as any;
+  const e = new THREE.Euler();
+  let body: any = null;
+  s.root.traverse((o: any) => { if (!body && o.isSkinnedMesh && /sal_body/.test(o.name)) body = o; });
+  const bone: Record<string, THREE.Object3D> = { mount: s.body.mount };
+  if (body) for (const b of body.skeleton.bones) if (["head", "neck", "chest"].includes(b.name)) bone[b.name] = b;
+  let lays = 0;
+  const layAndRead = (lay: number) => {
+    s.drawAt(w as never, w.tick);
+    lays++;
+    s.root.updateMatrixWorld(true);
+    const m = w.men.Sal;
+    const q: Record<string, number[]> = {};
+    for (const n of NAMES) q[n] = bone[n]!.getWorldQuaternion(new THREE.Quaternion()).toArray();
+    e.setFromQuaternion(s.body.mount.getWorldQuaternion(new THREE.Quaternion()), "YXZ");
+    const sp = (w.talk?.speaking ?? []).filter((l: any) => l.speaker === "Sal" && l.startTick <= w.tick && (l.cutTick ?? l.endTick) >= w.tick).map((l: any) => `${l.lineId} ${l.startTick}-${l.endTick}${l.cutTick === null ? "" : ` cut ${l.cutTick}`}`).join("; ") || "none";
+    got.push({ t: w.tick, speaks: sp, row: `${m.lineId} since ${m.lineSince}`, lay, action: m.action, cut: m.cut === true && m.cutOf?.action === "laugh", laid: laidSizeOf(s.root), pitch: e.x * DEG, q });
+  };
+  const t0 = Date.now();
+  const last = LAID[LAID.length - 1]!;
+  while (w.tick < last) {
+    night.engine.step(1);
+    if (LAID.includes(w.tick)) layAndRead(0);
+  }
+  P(read.said);
+  P(`ONE night in part: night.later seed 9, capture, autoplay true, to tick ${w.tick} in ${Date.now() - t0} ms; whole nights walked 0; the face SMOOTH (man.stepped ${s.stepped}); the set ${SET}; rows asked and what each got: ${Object.entries(sounded).map(([k, v]) => `${k}: ${v}`).join(" | ")}; the puppet laid ${lays} times in all: once on each of ${LAID.length} counts (${LAID[0]} to ${last}), none before`);
+  P("count | action (* = cut of a laugh) | size laid | mount's pitch deg | turn since the lay before, deg: head bone, neck bone, chest bone, body.mount");
+  const first = got.filter((x) => x.lay === 0);
+  for (let i = 0; i < first.length; i++) {
+    const b = first[i]!, a = first[i - 1];
+    P(`${b.t} | ${b.action}${b.cut ? "*" : ""} | ${f(b.laid, 4)} | ${f(b.pitch)} | ${a ? NAMES.map((n) => f(ang(a.q[n]!, b.q[n]!))).join(" ") : "- - - -"}`);
+  }
+  P("count | Sal's row by the world | his rows the unit's world.talk.speaking holds on the count");
+  for (const b of first) P(`${b.t} | ${b.row} | ${b.speaks}`);
+  writeFileSync(`${OUT}/rows.sound13.wayA.json`, JSON.stringify(got));
+}, 40_000);
+
+describe("B7442 scratch read (no bar, no pin: it reads and prints)", () => {
+  it("the read holds the 13 counts", () => {
+    expect(got.filter((x) => x.lay === 0).map((x) => x.t)).toEqual(LAID);
+    expect(got.length).toBe(LAID.length);
+    expect(got.find((x) => x.t === 92380)!.cut).toBe(true);
+  });
+});
