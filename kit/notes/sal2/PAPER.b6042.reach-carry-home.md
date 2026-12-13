@@ -8341,6 +8341,50 @@ KEPT: /dev/shm/b7476 (WORDS, the scratch file, run17.sh, t.b1.log, rows.b1.json,
 keys-part.6a69.ts) and all before. Nothing deleted. As they stand: 164a8e49 scratch, not offered; d13ae142 scratch;
 B1 NOT MET; nothing called MET. Nothing named, offered or laid; no word to another builder.
 
+## 121. B7488 (6): laugh.1's keys in the glb, by file, zero starts; and a miss of mine: section 107 held them already (11:27 PM MT, Dec 12, 2026)
+
+Zero starts. python3 alone on public/assets/men/sal-body.rough.glb (sha256 0b7ed72f...) and sal-body.film.glb
+(e173dd0d...), opened to read only; the read said first at e4c52c7d. Print: prints/b7488/clip.b7488.txt (30 lines).
+
+MISSES AND SLIPS FIRST
+(a) MINE, in two mails and two sections: I wrote "which clip NOT READ" (11:02 PM, section 119) and "laugh.1's keys
+    NOT READ" (11:15 PM, section 120). Both were wrong against my own paper. Section 107 (B7344, 7:15 PM; print
+    prints/b7344/b7344.clips.txt) had read the keys of all three clips by file and had written the step on 18920 as
+    laugh.3's. I did not look in section 107 before writing. The lead's ask of B7488 (6) was spent on a thing I held.
+(b) MINE, withdrawn: "not laugh.2 by print: its steps over 5 deg at rest are the 3rd, 4th, 5th, 9th" (11:15 PM,
+    section 120). Those four numbers (5.39, 8.55, 5.50, 7.00) are the HEAD's turns under a laugh laid over a row and
+    still building in (B2.r01, seed 5), not the clip's keys. By file laugh.2's large keys are on drawn steps 6, 9,
+    12, 15, 19, 23, 26, 33. "Not laugh.2" stands, by file, on other ground (below).
+(c) Today's read against B7344's: the same keys and steps; two numbers 0.1 apart (laugh.1 step 21: 11.3 today, 11.2
+    then; step 22: 5.0, 4.9), the rest the same to the print's digit.
+(d) P1, P2, P3 HELD.
+
+BY FILE (MEASURED: python3 /dev/shm/b7488/read.py; rough and film the same on every printed line)
+The glb holds three laugh clips and no more: sal.action.laugh.1, .2, .3. Each: 41 rotation tracks, STEP, no track of
+neck or head. The trunk's turn from key to key (spine_1 x spine_2 x chest, whole size), by drawn step (time x 15):
+  laugh.1 (24 keys, 2.800 s): 5 deg or more on steps 2 (16.5), 3 (7.3), 21 (11.3), 25 (10.8).
+           Step 7: 0.2 deg. Step 11: no key.
+  laugh.2 (28 keys, 3.200 s): on steps 6, 9, 12 (13.5 each), 15 (13.7), 16 (6.0), 19, 23, 26 (10.8 each), 33 (13.5),
+           38 (8.0). Step 7: 1.0 deg. Step 11: no key.
+  laugh.3 (19 keys, 2.533 s): on steps 2 (14.2), 3 (6.3), 7, 11, 15 (11.9 each), 19 (6.9), 28 (10.6), 29 (6.3).
+           Reprints the kept line of K7293 to the digit.
+
+THE VARIANT ON 18920
+- MEASURED on the night (kept print prints/b7343, t.wayA.log line 7): the laugh cut at 18924 began on 18876, 12 drawn
+  steps before the cut. So 18904 and 18920 are its drawn steps 7 and 11. The chest turns 10.40 and 11.95 deg there,
+  and 1.31, 0.41, 0.00 between (B7458's print).
+- By file, of the three clips laugh.3 ALONE has a key of over 1.0 deg on step 7 and any key at all on step 11.
+- So: sal.action.laugh.3, by the keys of the three clips by file and the night's print. This is section 107's line,
+  now read twice. What stays NOT READ by name: the clip's NAME printed on that tick on the night (no print of mine
+  holds it), and the lines that pick the variant (the men's laughs.ts: not read through; a pick is a run's reading).
+- Whether "named" is the word for a variant read by exclusion and not by its printed name: the lead's.
+- One thing the file shows beside: laugh.2 (steps 19, 23) and laugh.1 (steps 21, 25) each have two large keys four
+  steps apart, as the night's shape has. It is the begin tick 18876 that sets the steps to 7 and 11; without that
+  print the shape alone would not tell the three apart.
+
+KEPT: /dev/shm/b7488 (WORDS, read.py, clip.b7488.txt) and all before. Nothing deleted. Nothing typed under src; no
+start; no test run. As they stand: 164a8e49 and d13ae142 scratch, not offered; B1 NOT MET; nothing called MET.
+
 ## 10. Lists by name, as they stand (rewritten Dec 11, 2026, B6117 (2))
 WHICH TREE EACH LINE SPEAKS FOR:
 - THE JOIN = the rows' commit 6a6963ec with the table owner's src/scenes/table/keysend.ts of 7ed25e2f laid over in the working
@@ -8706,3 +8750,5 @@ ADDED with section 118 (B7458): ONE start (31 s of 55, exit 0, 4 passed), both s
 ADDED with section 119 (B7466): ONE start (18 s of 42, exit 0, 5 passed): the 0.30 rad bars of scene.sal.laugh-stop-headstep (F1.04) and men.laughstop-headstep (B2.r01), read as it stood and on way A, sound null and sound laid: 20 of 20 green; the most 0.1869, 0.2055 (0.2070 with sound), 0.2370 rad; way A is as it stood on every step. M4 fell (the sound moves the most by 0.0015 rad at the most). 92424 not read (my time reckoning was high). The 11.03 on 92408 is laugh.3's own rock on its 11th step laid over (chest 11.89); the 12.97 on 18920 is the body's clip key (chest 11.95), which clip NOT READ; the chest does not move with the sound (0.0000 deg on 48 steps). B1 names no head and no sound; its mm were read with the sound null; with the sound NOT READ. Nothing called MET.
 
 ADDED with section 120 (B7476): ONE start (33 s of 61, exit 0): B1's tick on its own tree (d13ae142 + keysend.ts of 7ed25e2f in the working tree), nights 14 and 27: 32.287 and 32.753 mm with the sound null and with the sound laid, 0.0000 apart on 19 ticks a night; N3 fell: no sounded row of Sal's is asked there (A10.13 alone; Donnie's F1.31, F1.32 speak), so the sound had nothing of his to lay. B1 NOT MET stands. 92424 and the records' second read NOT READ (another tree). The clip on 18920: variant NOT READ; RECKONED laugh.3 by its keys by file (11.9 deg on steps 7, 11, 15) and the night's shape; not laugh.2 by print. B1's term: the look's shoulders' yaw on the face's grid laid on the chest (26.6, 25.1 mm), section 53.5; ways A and B on paper only. Nothing called MET.
+
+ADDED with section 121 (B7488 (6)): zero starts; laugh.1's keys by file: 5 deg or more on drawn steps 2 (16.5), 3 (7.3), 21 (11.3), 25 (10.8); step 7 0.2; step 11 no key. Three laugh clips in the glb and no more. The laugh cut at 18924 began 18876 (kept print), so 18904 and 18920 are steps 7 and 11: laugh.3 alone has keys there. MISSES OF MINE: section 107 held all this since B7344; my "NOT READ" lines of sections 119 and 120 were wrong against it; "not laugh.2 by print" withdrawn (those were head turns under a laid-over laugh), it stands by file. The clip's printed name on that tick and the picker's lines: NOT READ.
