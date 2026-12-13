@@ -1,0 +1,15 @@
+FORECAST.B7738.3, the men's builder, 10:51 AM MT, Dec 13. A WIDENING of FORECAST.B7738.2, pushed before its reads. Reading only; no start; nothing typed; nothing written but this branch's paper.
+C78: FORECAST.B7738.2 is headed 10:50 AM; the clock read 10:48 AM at its push. The pushed file is not rewritten.
+Small reads before it: root 1,714 MB free, memory 6,815 MB at the last read, pgrep 0. python3 read A1 took 0.11 s and 25 MB (one failed start before it: /usr/bin/time is not on the machine, bash exit 127, python3 did not run).
+READS:
+W1. python3 IN PLACE on public/assets/men/donnie-body.rough.glb again (nothing written, no copy). Prints: CUF (each mesh, each stored colour, each of forearm_L, forearm_R, hand_L, hand_R as the corner's strongest joint: corners in the main pass and in the shadow set, box in metres); LAP (the same for chest, neck, shoulder_L, shoulder_R, spine_2); SHD (which triangles the main pass draws: the index ranges and the count of main triangles that touch a shadow-set corner).
+W2. src/world/lights.ts l.881 to 905 and l.1653 to 1700 (cut 300): where each mask goes into the shader text and whether the grade is written into diffuseColor before l.879 reads it. Another's file: read, not touched.
+W3. node_modules/three/src/renderers/shaders/ShaderChunk/color_fragment.glsl.js and color_pars_fragment.glsl.js whole; rg -n '"version"' node_modules/three/package.json. For the name of the corner colour in the shader (vColor) that P3W's line would read.
+W4. Over EVERY file under tests: rg -n 'textures|KHR_materials|extensionsUsed|sheen' (cut 220, head 100); rg -n 'materials' tests piped to rg -i 'donnie|vince|rough|body' (cut 220, head 60); rg -n 'rough_pack\.record|wear\.ts|built/wear' tests src/scenes/men src/scenes/donnie (cut 220, head 40).
+Said as a miss now: in read C2 I cut the print of the second rg by leaving out files whose names begin scene.sal, head.sal, hands., faces., table., shop., room., blender.: a narrowing I did not name. W4 reads every file.
+FORECAST:
+S6. CUF: the rib's 40 + 39 forearm corners lie at the wrist end of the sleeve, next to the hands' box (z from 0.295); the cream sleeve mesh reaches the same place; the skin has 43 forearm corners a side there. So a cuff box holds three kinds: rib (donnie_painted), cream sleeve (the world's satin), wrist skin (donnie_painted).
+S7. SHD: 0 main triangles touch a shadow-set corner: the 179 cream and the 376 skin corners at [0.680, 0.395, 0.275] are drawn in the lamp's shadow pass only.
+S8. W2: UNKNOWN before the read which patch writes diffuseColor first.
+S9. W4: no row holds the rough body to no picture, no sampler or a count of materials; wear.ts is named in no test's pin of bytes.
+S10. Cost: python3 under 1 s, under 50 MB; the rest under 2 s; root stays 1,714 MB.
