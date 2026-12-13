@@ -1,0 +1,26 @@
+the px: 34 of no part of 1 to 5 on rough (b7390's map), rows 547 to 553, columns 544 to 549; all 66 px of columns 544 to 549, rows 543 to 553
+b7325 the kept film still: sha256 cf80c7d9a17622e5; 1080 by 1080
+      the 34 px: R G B [64.6, 15.7, 11.5], Lum 25.8 (least 21.8, most 67.3), under Lum 32: 32 of 34
+      all 66 px: R G B [66.1, 15.7, 11.4], Lum 26.1 (least 21.8, most 67.3), under Lum 32: 61 of 66
+1 the control of b7511: sha256 cf80c7d9a17622e5; 1080 by 1080
+      the 34 px: R G B [64.6, 15.7, 11.5], Lum 25.8 (least 21.8, most 67.3), under Lum 32: 32 of 34
+      all 66 px: R G B [66.1, 15.7, 11.4], Lum 26.1 (least 21.8, most 67.3), under Lum 32: 61 of 66
+==== THE NEW STILL AGAINST THE KEPT ONE
+px that differ: 0 of 1166400 in the whole still; 0 of the 34; 0 of the 66
+      row 543:  28.3    28.4    28.4    28.4    28.3    28.3 
+      row 544:  28.4    28.4    28.3    28.3    28.3    27.6 
+      row 545:  25.8    25.6    25.8    25.8    26.0    27.0 
+      row 546:  22.9    22.9    22.7    22.7    22.7    22.7 
+      row 547:  22.7    22.7    22.7    22.0    22.7    22.7*
+      row 548:  21.8*   21.8*   21.8*   22.5*   22.7*   22.7*
+      row 549:  21.8*   21.8*   21.8*   22.5*   22.5*   22.7*
+      row 550:  21.8*   21.8*   21.8*   21.8*   22.5*   22.5*
+      row 551:  21.8*   21.8*   21.8*   22.7*   22.9*   23.9*
+      row 552:  25.8*   25.8*   26.7*   27.9*   29.0*   29.1*
+      row 553:  67.3*   58.3*   31.9*   32.9    32.9    32.9 
+      (Lum on the new still, columns 544 to 549; * one of the 34)
+==== THE ROWS OF THE FORECAST
+(F3) HELD | forecast: the still has the bytes cf80c7d9a17622e5 | came: cf80c7d9a17622e5; the kept film still on disk: cf80c7d9a17622e5
+(F4) HELD | forecast: the 34 px: Lum 25.8 (25.3 to 26.3) | came: Lum 25.8 (least 21.8, most 67.3); under Lum 32: 32 of 34
+(F1), (F2), (F5) to (F8) stand in the page's print and the chain's, not here.
+seconds 0.3
