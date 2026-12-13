@@ -4,7 +4,8 @@
 # the pot at three times on each tree, plain; and ONE picture of the
 # two side by side with each cell NAMED in a band above it (the lead's
 # B7720 5) and the lander stack.Vince.4 marked.
-#   python3 /tmp/b7720cut.py
+#   python3 /tmp/b7720cut.py [count]   (a count by word is used if the
+#   same check holds there; added after the first cut, round 11)
 # THE COUNT: 14316 if on both trees the take there has stack.Vince.4
 # with where table, spot pot, at 863.00 (H) and 797.00 (07307998);
 # else 14320 by the same check; else it stops.
@@ -39,7 +40,7 @@ for s, name, want in TREES:
         l = p.get(LANDER)
         print(f"{s} count {t}: stack rows {len(rows.get((s, t), {}))}; pot stacks {len(p)}; levels {len(hs)}; highest {max(hs) if hs else None}; {LANDER} " + (f"take p ({l[0][0]:.2f}, {l[0][1]:.2f}, {l[0][2]:.2f}) mm px ({l[3][0]:.1f}, {l[3][1]:.1f})" if l else "not a pot stack here"))
 T = None
-for t in (14316, 14320):
+for t in ((int(sys.argv[1]),) if len(sys.argv) > 1 else (14316, 14320)):
     if all(LANDER in pot(s, t) and abs(pot(s, t)[LANDER][0][1] - want) < 0.01 for s, name, want in TREES): T = t; break
 if T is None: sys.exit("neither count has the lander lying at its height on both trees")
 print(f"THE COUNT USED: {T}")

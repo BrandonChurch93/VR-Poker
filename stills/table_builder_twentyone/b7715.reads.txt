@@ -329,3 +329,37 @@ ROUND 9 as read, and ROUND 10 named, at 10:11:26 AM MT, before the still
  S5 stack.Vince.4 falls higher up the picture on H than on 07307998
     by 40 to 90 px, and to the side by under 5 px.
  S6 changes 0, zz 0, running 0 after; home 7a5b884d.
+
+ROUND 10 as read, written at 10:14:10 AM MT
+ The still's start: bash /tmp/b7720still.sh, 10:11:37 to 10:13:21 AM
+ MT, 104 s by the wall of 214, last exit 0. Takes on 13599457 EXIT 0
+ 8 s, least 6,710 MB; page EXIT 0 44 s, least 5,449 MB; takes on
+ 07307998 EXIT 0 8 s, least 6,732 MB; page EXIT 0 41 s, least 5,520
+ MB (the available column each). Available 7,184 MB at 10:09:47 AM
+ (my last read before; I did not read it again at the start: the
+ runner's own gate of 5,000 passed) and 7,165 MB after; / 7,795 and
+ 7,770 MB. No retry. Headset: UNKNOWN. NOT CAST by the first table.
+ S1 STOOD. S2 STOOD (5,449). S3 STOOD: 34 pot stacks on both trees;
+ highest 863.00 on 21 levels on H, 809.00 on 12 on 07307998.
+ S4 STOOD by the takes (the same counts and heights at 14320).
+ S6 STOOD. S5 FELL: at 14316 the page puts stack.Vince.4 at px
+ (976.2, 698.8) on BOTH trees: 0.0 px higher, not 40 to 90. At 14320
+ it is at (1143.3, 684.5) on H and (1145.8, 709.5) on 07307998: 25.0
+ px higher on H and 2.5 px to the side. So at 14316 the lander is
+ DRAWN somewhere other than where its take has it (the page prints
+ "drawn at" and "take p" apart); my cut's check read the take p
+ alone. MY MISS: the rule of 10b took 14316 by the take, and the
+ picture of 14316 may show the lander before it lies. The first
+ side-by-side (count 14316) is kept and said so.
+ROUND 11, named at 10:14:10 AM MT before any of it is made
+ 11a. grep -n 'STACK stack.Vince.4 ' in b7720.page.13599457.raw.txt
+      and b7720.page.07307998.raw.txt, cut to 330 letters (drawn at
+      against take p at the two counts).
+ 11b. grep -n '^START' in the four raws b7720.{takes,page}.*.raw.txt.
+ 11c. python3 /tmp/b7720cut.py 14320 (the cut changed in 2 places to
+      take a count by word; goes up again; no start): the same cut
+      and side-by-side at count 14320, beside the one of 14316.
+ 11d. a look of my own, once each, at the two side-by-sides.
+ FORECAST: at 14316 "drawn at" of stack.Vince.4 is not its take p on
+ either tree (it is on its way); at 14320 "drawn at" is its take p
+ to 0.01 mm on both trees.
