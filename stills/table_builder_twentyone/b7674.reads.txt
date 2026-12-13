@@ -91,3 +91,16 @@ ROUND 4 NAMED at 7:05:40 AM MT; nothing below is made before this push.
     covers Donnie.18's middle 72.7 mm off (so that the tie rule of
     l.663 to 667 makes Donnie.18, the later of the list, the upper
     of two at one height). If L4 falls, the first lift is UNKNOWN.
+
+ROUND 4 MADE (a. to c. each made).
+ a. gave config/showcase.json l.641: physicsSubsteps 2.
+ b. gave no line: the stack's shape and size are NOT READ by it.
+ L3 FELL in "one alone", written before any further read: on 52,499
+ two other things of the print are at 827.00 mm: Vince.2 (list 107),
+ come to rest on that tick, and You.14 (list 103), on a way, in the
+ air. L4 is NOT READ yet (b. gave nothing); round 5 is for it.
+
+ROUND 5 NAMED at 7:06:44 AM MT; nothing below is made before this push.
+ a. git grep -n -o -w -E 'stack|yawOf' 07307998 --
+    src/scenes/table/kinds.ts   (name and line alone)
+    The lines it gives are named in round 6 before they are read.
