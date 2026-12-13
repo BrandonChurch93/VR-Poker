@@ -61,3 +61,20 @@ ROUND 3, named before it is made:
    of lines first), each line cut at its 170th letter; and
    src/scenes/table/draw.ts l.1,838 to 1,856 and l.1,952 to
    1,966, cut alike.
+
+ROUND 3 MADE, written 5:24:28 AM MT. Seen: stack.Vince.12 of the
+ same pot is drawn where it lay too while the world moves it
+ (onmove.ts l.5 to 6: "it stands where it lay until the hand
+ is at it"), and goes on from tick 28,781; its rows run to
+ the 77th. The 3 pieces' rows end 7 ticks after their rest.
+ROUND 4, named before it is made, to learn why my probe ends
+ a piece's rows: in /home/user/probes/zz_potcast.print4.test.ts
+ (a) the line numbers alone of the lines that hold any of:
+   continue, break, away, done, last, quiet, still, .push(
+ (b) then l.200 to 306 of it, each line cut at its 200th
+   letter (the loop that writes the rows is in its later
+   half; said from memory, STATED).
+ (c) of b7640.potcast.cea4e0a2.s2.ticks.txt: the last row of
+   each piece of the pot at 28,736 (tick, id, world, drawn,
+   path, where), and for stack.Donnie.14 and stack.Sal.4 any
+   row of theirs in a LATER pot's lines (first row alone).
