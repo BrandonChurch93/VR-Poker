@@ -1,0 +1,20 @@
+capped: root 2171 MB, /dev/shm 3275 MB, memory 6466 MB free, 8:09:06 PM
+gt13_px.py | the bound 50 s | root free at the start: 2170 MB (no run under 1,640 MB), /dev/shm 3274 MB
+######## THE FOUR PAIRS, the placed still against the made still, px for px (1280 by 720):
+   close rest | placed /dev/shm/join1/gt13_stills/film_placed_rest/vince_film_close_rest.png 1026970 B sha256 8dfda98f085f1e3072be2a068427786e92203ba31e40e1e368d4c920e844f57b | made /dev/shm/join1/gt13_stills/film_made_rest/vince_film_close_rest.png 1026286 B sha256 d92221f7b5122c7df529aa79f5b902d5eb401962d70f829201b70ba6ac1ee7ba
+      (a) px that differ: 1874 | (b) px with a step over 8: 500 | (c) the greatest step: 126 | (d) the box of (b): x 751..786, y 519..546 (36 wide, 28 high) | (e) px of (a) outside the box grown by 40: 602 | the cell's cut: x 528..1007, y 372..691, drawn 2 times as large
+   seat rest | placed /dev/shm/join1/gt13_stills/film_placed_rest/vince_film_seat_rest.png 1246685 B sha256 ad6abb69943d5bd237df30e0c6b1f9e7bcdf0066106eaf09dcb98d7484a8fadd | made /dev/shm/join1/gt13_stills/film_made_rest/vince_film_seat_rest.png 1246643 B sha256 607c9d9ea5456aed48f16410485a6256bf12dc6325544d45bc46ca127da29f39
+      (a) px that differ: 55 | (b) px with a step over 8: 17 | (c) the greatest step: 84 | (d) the box of (b): x 668..673, y 374..378 (6 wide, 5 high) | (e) px of (a) outside the box grown by 40: 0 | the cell's cut: x 550..789, y 296..455, drawn 4 times as large
+   close laugh | placed /dev/shm/join1/gt13_stills/film_placed_laugh/vince_film_close_laugh_t60.png 997773 B sha256 fe9682a68b4712b21f597a1f4c00917a500184200c0e7574e3eee4437205274b | made /dev/shm/join1/gt13_stills/film_made_laugh/vince_film_close_laugh_t60.png 996738 B sha256 a9228126fb4fdeb9995f97bb51fc5599cdcb85e34bbccee0fd7f463fb32a6c9c
+      (a) px that differ: 1802 | (b) px with a step over 8: 454 | (c) the greatest step: 156 | (d) the box of (b): x 721..755, y 562..588 (35 wide, 27 high) | (e) px of (a) outside the box grown by 40: 599 | the cell's cut: x 498..977, y 400..719, drawn 2 times as large
+   seat laugh | placed /dev/shm/join1/gt13_stills/film_placed_laugh/vince_film_seat_laugh_t60.png 1248767 B sha256 8f8dee5e792bb0d8990081ddb22cd04f707fa6236e0a2cc6c89a286163a182c4 | made /dev/shm/join1/gt13_stills/film_made_laugh/vince_film_seat_laugh_t60.png 1248694 B sha256 7a4236d7d93a491a1029c3a43423fa12f3b404645036c8477a840031c9896ec1
+      (a) px that differ: 55 | (b) px with a step over 8: 17 | (c) the greatest step: 141 | (d) the box of (b): x 663..668, y 381..385 (6 wide, 5 high) | (e) px of (a) outside the box grown by 40: 0 | the cell's cut: x 545..784, y 303..462, drawn 4 times as large
+######## THE FORECAST (gt13_words.txt, not reworded):
+   G4 (seat, rest and laugh: (b) 3 to 60; the box not over 14 wide and 14 high): (b) 17, box 6 by 5, (b) 17, box 6 by 5 : HELD
+   G5 (close, rest and laugh: (b) 100 to 900; the box 15 to 70 wide and 10 to 60 high): (b) 500, box 36 by 28, (b) 454, box 35 by 27 : HELD
+   G6 ((e) under 200 in each pair): close rest 602, seat rest 0, close laugh 599, seat laugh 0 : FELL
+   G7 (the stick's outer end inside both views' stills), read ONLY as (b) over 0 in every pair; where the end stands is not read by this tool: (b) over 0 in all four
+######## THE SHEET WITH F2's COPY (not pushed): /dev/shm/join1/gt13_sheet_f2.png | 1970677 B | sha256 7aea4fc3576e92f20fb015d0224555c122269b356064b441311a906e89acc5ec | 3160 by 2730 px | F2's copy read: 5576583 B
+######## THE SAME CELLS WITHOUT F2 (pushed): /dev/shm/join1/gt13_sheet.png | 509877 B | sha256 234a372577fcbd70ee869130c9f6da7e8fc47c71a98b6f6b3518040853282b50 | 1940 by 2730 px | no approved picture in it
+######## ended in 5.6 s (the bound 50 s) | the tool's peak of memory (ru_maxrss): 133 MB | root free 2170 MB, /dev/shm 3272 MB
+capped: exit 0
