@@ -4844,3 +4844,13 @@ RULE for one more read on the five stills held (A, T, F, H, N), pushed before it
 ## B7355 4 to 6: the one start of four runs, one light at 0 each; my model FELL; 4 of 67 targets differ, 7:25 PM MT Dec 12 (B7355; item 291)
 
 Item 291: the start ran once, exit 0, 445.7 s, memory's least 2,189 MB. First box beside A's 2,144: T (man-top-donnie at 0) 2,310; F (man-fill-donnie) 2,247; H (fill) 2,283; N (lamp-bounce) 1,992. Fell: H under 700; H the least; N rises; the model. Held: T rises; F within 300. Of A's 2,144 px still deep red: T 2,069, F 2,136, H 1,755, N 281: the lamp-bounce carries nearly all the light on them. (6) The second mouth's builder's count stood first (5833a9111) and is taken: 4 of 67 targets differ (jawOpen 41.3349 mm, viseme_aa 34.5547, mouthLowerDownLeft 6.7833, mouthLowerDownRight 6.6403); mine agrees.
+
+## End of turn, 7:26 PM MT Dec 12 (after the mail on B7355)
+
+- pgrep count 0; root free 2192 MB; memory available 5121 MB; /dev/shm used 2054 MB; the join's tree 0743e0b4e, status 0 lines.
+- Item 291 pushed (38489f151); its rule, forecast, bound, tool and measure pushed before the start (69cd6c50e, corrected fa82f0109); mail words pushed before sending (1446dcbc9).
+- The ONE start of B7355 (4) is SPENT (7:15:59 to 7:23:25 PM, exit 0, 445.7 s). No other start is granted.
+- Scratch, not committed: /dev/shm/s1/b7355/ holds the four stills (T 5fc2a96e, F ab8ccf6c, H 8093b0ab, N 7603e4ee), the two head files written out of git (later.fca90539.glb, older.54b92e77.glb), start.out, start.err, the record and the reads.
+- A fetch was made of ONE named branch, scratch/mouth_builder_second-tools (B7203 (3)), to read the second mouth's count; nothing else fetched.
+- No file of the lights' changed; no head file of record, src line, test or limit changed. Nothing fitted, offered, placed. Nothing MET.
+- Waiting on the lead's ruling; no mail promised.

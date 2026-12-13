@@ -1667,3 +1667,5 @@ MEASURED, one start, exit 0, 445.7 s. Beside 2,144: top 2,310 (held); man-fill 2
 Guard: none.
 Root 2192 MB. Nothing MET.
 By pgrep nothing runs. I stop until your ruling; no mail promised.
+
+SENT 7:26 PM MT Dec 12, high priority, delivered; the one start of four runs, one light at 0 each (my model fell; the lamp-bounce carries the light on the deep red px); the two head files target by target (his count taken, 4 of 67; mine agrees) (item 291).
