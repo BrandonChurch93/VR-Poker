@@ -1,0 +1,48 @@
+{
+ "characters": 265534,
+ "sha256": "5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57",
+ "old": {
+  "pattern": "(donnie:\\s*\\{\\s*grade:\\s*\\[1\\.92,\\s*2\\.48,\\s*2\\.28\\],\\s*roughMin:\\s*0\\.91,\\s*feltStrength:)\\s*0\\.14\\b",
+  "foundServed": 0,
+  "foundFile": 1
+ },
+ "new": {
+  "pattern": "(donnie:\\s*\\{\\s*grade:\\s*\\[\\s*1\\.92,\\s*2\\.48,\\s*2\\.28\\s*\\],\\s*roughMin:\\s*0?\\.91,\\s*feltStrength:)\\s*0?\\.14\\b",
+  "foundServed": 1,
+  "foundFile": 1
+ },
+ "oldParts": [
+  {
+   "part": "donnie:\\s*\\{\\s*grade:",
+   "foundServed": 2
+  },
+  {
+   "part": "donnie:\\s*\\{\\s*grade:\\s*\\[1\\.92,",
+   "foundServed": 0
+  },
+  {
+   "part": "donnie:\\s*\\{\\s*grade:\\s*\\[1\\.92,\\s*2\\.48,\\s*2\\.28\\],",
+   "foundServed": 0
+  },
+  {
+   "part": "donnie:\\s*\\{\\s*grade:\\s*\\[1\\.92,\\s*2\\.48,\\s*2\\.28\\],\\s*roughMin:",
+   "foundServed": 0
+  },
+  {
+   "part": "donnie:\\s*\\{\\s*grade:\\s*\\[1\\.92,\\s*2\\.48,\\s*2\\.28\\],\\s*roughMin:\\s*0\\.91,",
+   "foundServed": 0
+  }
+ ],
+ "newSpan": "donnie: {\n\t\tgrade: [\n\t\t\t1.92,\n\t\t\t2.48,\n\t\t\t2.28\n\t\t],\n\t\troughMin: .91,\n\t\tfeltStrength: .14",
+ "newSpanLine": 135,
+ "to 0.00": {
+  "characters": 265535,
+  "span": "donnie: {\n\t\tgrade: [\n\t\t\t1.92,\n\t\t\t2.48,\n\t\t\t2.28\n\t\t],\n\t\troughMin: .91,\n\t\tfeltStrength: 0.00",
+  "changedLines": 1
+ },
+ "to 1.40": {
+  "characters": 265535,
+  "span": "donnie: {\n\t\tgrade: [\n\t\t\t1.92,\n\t\t\t2.48,\n\t\t\t2.28\n\t\t],\n\t\troughMin: .91,\n\t\tfeltStrength: 1.40",
+  "changedLines": 1
+ }
+}

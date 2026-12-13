@@ -170,6 +170,7 @@ try {
         const text = await res.text();
         const found = text.match(new RegExp(Z.re.source, "g")) ?? [];
         const body = found.length === 1 ? text.replace(Z.re, Z.to) : text;
+        if (found.length !== 1) { try { writeFileSync(`${prefix}.${R}.served.lights.ts.txt`, text); rr.zero.keptWhole = `${prefix}.${R}.served.lights.ts.txt`; } catch (e) { rr.zero.keptWhole = "not kept: " + String(e).slice(0, 200); } } // B7638 4: on a miss the served text is kept whole
         rr.zero.answers.push({ url: route.request().url().replace(/^https?:\/\/[^/]+/, ""), status: res.status(), found: found.length, replaced: found.length === 1 && body !== text, bytesBefore: text.length, bytesAfter: body.length, sha256Before: createHash("sha256").update(text).digest("hex"), sha256After: createHash("sha256").update(body).digest("hex"), spanBefore: found.length === 1 ? found[0] : null, spanAfter: found.length === 1 ? found[0].replace(Z.re, Z.to) : null });
         await route.fulfill({ response: res, body });
       });
@@ -248,7 +249,7 @@ try {
       rr.failed = String(e && e.message ? e.message : e).slice(0, 600);
       gauge(`${R} failed`);
       writeRecord();
-      if (stopRule || /the wall|not loaded/.test(rr.failed)) throw e;
+      if (stopRule || /the wall|not loaded|no still drawn/.test(rr.failed)) throw e; // B7638 4: a pattern not found once ends other than at 0
     }
   }
 } catch (e) {

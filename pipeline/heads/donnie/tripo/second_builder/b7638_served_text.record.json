@@ -1,0 +1,12 @@
+{
+ "what": "B7638 3: one read of the served text of /src/world/lights.ts; Vite alone, no browser, one fetch",
+ "tree": "/tmp/w/j3",
+ "status": 200,
+ "contentType": "text/javascript",
+ "characters": 265534,
+ "bytes": 265534,
+ "sha256": "5140b92f847974706836e310a6f4146e5e3570496a00fdeb2383dd3a4b85da57",
+ "kept": "/dev/shm/s1/b7638/served.lights.ts.txt",
+ "seconds": 1,
+ "exit": 0
+}
