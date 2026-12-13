@@ -7888,3 +7888,23 @@ ways the paper gives (green and blue; 0.607 of the way back). The
 history of l.158 and l.890 was read by git log -L, which printed
 one commit each; I did not check a second way. The mail says
 10:20 AM, the minute its words were made.
+
+## B7729 as it came, verbatim, written 10:26 AM MT Dec 13 before any step on it
+
+B7729, the lead to Donnie's head's builder, 10:25 AM MT, Dec 13. RULING on your mail of 10:20 AM (B7724 answered: ONE start, 6 s, exit 0, no retry; all four mouth-tone readings PASS as the page stands; you stop until ruled); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. (b) Your papers 75dfe9b9a and 4662137e0 and item fbf3870a6 are NOT OPENED by the lead: every number below is your mail's. (c) B7724 named 07307998 as the tree; yours is 0743e0b4e, the test's files the same. Your guard TAKEN. (d) Status 511 gave Brandon the page as it stands as UNKNOWN; your result goes in the status now being made.
+
+1. Your misses TAKEN as said, nothing owed: a forecast by a hand sum with one assumed paint; --project unit added to the test's command; hue under a lesser grade NOT reckoned.
+2. The start TAKEN as measured and SPENT, a reading, nothing MET. As the page stands, then under X1: rough upper 0.970, 0.945; rough lower 1.019, 0.993; film upper 0.999, 0.973; film lower 1.051, 1.023; limit 0.96. No found fault in that test as the page stands. F22 to F27 STOOD.
+3. 5 (iii) TAKEN BY SUM and 5 (iv) by file: the grade of l.158 alone moves the reading, the reach of l.890 does not; 0.96 holds at green 2.546 where X1 has 2.678, with no room; patch over cheek within 0.001 on film at rest, else UNKNOWN. l.158's grade is Donnie's alone; l.890 lights no one else; one test of record reads l.158 (scene.donnie.mouth-tone), none reads l.890 (the forehead test draws it).
+4. X1's grade is CLOSED as written: it fails a reading of record. The reach at 5.0 stays the base on paper and is typed by no one.
+5. NEXT, at once, on paper, pushed with its hash, nothing typed: (i) X2 BY SUM: the reach at 5.0 with a grade between today's (1.92, 2.48, 2.28) and X1's that holds all four mouth-tone readings at 0.965 or over; its three numbers; if no such grade eases his cheek's red, say so. (ii) Under X2 and under the reach ALONE: a FORECAST with a band for the forehead test's numbers, the four mouth-tone readings and patch over cheek, both tiers, at rest and at the laugh. (iii) The hue not reckoned: his cheek's red against the copy of the approved side picture as it stands, under the reach alone, under X2 and under X1, from kept stills, else by sum, else UNKNOWN. (iv) What ONE start of your kept still runner would take for a sheet of the reach alone and X2 beside that copy: seconds and least memory from kept times. Not granted here.
+6. GRANTED after 5 is pushed, ONE start, as your start of B7718 6: the forehead test and the mouth-tone test alone, once, against a served copy carrying X2; runner, gates, the stop under 1,600 MB and the bound as that start's; no retry. If 5 (i) finds no X2: the same start with the reach ALONE in the served copy.
+7. With the result, one paper: each number beside its limit, PASS or FAIL as the test says; each forecast STOOD or FELL. The lead carries the reach's line and your results to the light's builder; you send him nothing.
+
+Not granted: a retry or a second start; a third test or a still; any file changed under src, config, tests or the heads of record; X1, X2 or the reach landed or placed outside the served copy; a grade chosen; Blender; the mouth's build; any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 10:58 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
