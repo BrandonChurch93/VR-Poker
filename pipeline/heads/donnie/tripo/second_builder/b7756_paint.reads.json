@@ -1,0 +1,96 @@
+{
+ "what": "B7756: the head's paint under my cheek box, film at rest; nothing drawn, no test run",
+ "the node head's material": "donnie_clay_face",
+ "the paint's picture": [
+  2048,
+  2048
+ ],
+ "the points' colour over the skin's points: least, most (r, g, b)": [
+  [
+   0.308,
+   0.198,
+   0.193
+  ],
+  [
+   1.0,
+   1.0,
+   1.0
+  ]
+ ],
+ "r of the paint's green with the still's green over the face's px": {
+  "v as stored": 0.502,
+  "1 less v": 0.049
+ },
+ "way taken": "v as stored",
+ "px": {
+  "the fit's face px": 19720,
+  "of them skin by the grade's mask over 0.5": 18169,
+  "CHEEK": 1514,
+  "PATCH": 1897,
+  "other skin": 14758
+ },
+ "paint's red over green, median": {
+  "CHEEK": 2.66,
+  "PATCH": 2.464,
+  "the face's other skin": 2.49,
+  "CHEEK over other": 1.068
+ },
+ "paint's red over green on other skin: tenth, median, nine tenths": [
+  2.2285,
+  2.4899,
+  3.0457
+ ],
+ "in CHEEK": [
+  2.357,
+  2.6595,
+  2.954
+ ],
+ "the still's red over green, median (picture numbers, after tone)": {
+  "CHEEK": 1.353,
+  "PATCH": 1.768,
+  "other skin": 1.504
+ },
+ "the reddest tenth of the skin px by the paint": {
+  "px": 1841,
+  "share in CHEEK": 0.045,
+  "CHEEK's share of all skin px": 0.083,
+  "rest x: tenth, median, nine tenths": [
+   0.0044,
+   0.057,
+   0.0928
+  ],
+  "rest y": [
+   -0.0915,
+   -0.0494,
+   -0.0341
+  ],
+  "rest z": [
+   -0.0267,
+   0.0059,
+   0.0382
+  ]
+ },
+ "my CHEEK box on his skull: rest x, y, z (tenth, median, nine tenths)": [
+  [
+   0.0209,
+   0.0528,
+   0.0953
+  ],
+  [
+   -0.1072,
+   -0.0233,
+   -0.0108
+  ],
+  [
+   -0.0437,
+   0.005,
+   0.0222
+  ]
+ ],
+ "r, the paint's red over green with the still's red over green, over skin px": 0.319,
+ "the grade's mask, median": {
+  "CHEEK": 1.0,
+  "other skin": 1.0
+ },
+ "by the rule": "IN THE PAINT"
+}
