@@ -7317,3 +7317,10 @@ Not granted: a second start or a retry; any file changed under src, config, test
 Nothing named, offered or laid. No bar MET.
 Mail by 8:07 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7686 5: the paint as a forecast; NO START, my bound passes 600 s, 7:43 AM MT Dec 13 (B7686; item 332)
+
+Paper B7686_5_THE_PAINT_AS_A_FORECAST_AND_NO_START.md (3594ea45b). The
+words are in B6356 item 332. No start begun; the grant of B7686 5
+(iii) is NOT used: my bound by launch is 617 s, over 600 s. Nothing
+is chosen. No bar MET.

@@ -10216,6 +10216,53 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   5.0).
   Nothing is chosen, offered or laid. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+332. Added 7:43 AM MT Dec 13: B7686 5: the paint as a forecast, reading only; NO START: bound 617 s
+  over 600 s; the picture is not what is dark (0.94).
+  Item 332 (B7686 5): THE PAINT AS A FORECAST, READING ONLY; NO
+  START: MY BOUND BY LAUNCH PASSES 600 S. Paper
+  B7686_5_THE_PAINT_AS_A_FORECAST_AND_NO_START.md (3594ea45b);
+  tool b7686_paint.reckon.py (20fb53de2, pushed before its
+  read), reads b7686_paint.reckon.json. The right word beside
+  the sheet's json (B7686 1):
+  b7678_sheet.reads.json.THE_RIGHT_WORD.txt.
+  MISSES, first: NO START: five launches reckon to 617 s (hand
+  sum; 679 with a tenth of room), over the 600 s of B7686 5
+  (iii); rough's launch time is TAKEN as film's, not measured.
+  The picture is NOT what is dark: the film picture's own patch
+  over cheek is 0.9434 (rough 0.9167; the copy's 0.893, 0.919
+  without overlap), so a paint to 0.89 under X1 would make the
+  picture's patch 1.188 of its cheek (hand sum): a pale mark
+  painted against a light. The patch has no box of use in the
+  picture: CHEEK's texels lie inside PATCH's box. The rough's
+  texels are by the nearest rough point (median 3.66 mm off),
+  193 only. The way v runs in the fit rests on a weak sign
+  (0.417 against 0.114). The sheen's share is UNKNOWN. The tools
+  for the start are NOT written. I read the lead's pack as what
+  makes the head's picture again; tools/pack.mjs makes reviewer
+  packs and opens no head file.
+  RECKONED: the colour pictures lie INSIDE the head files (film
+  jpeg 2048, b0983c35 in db9ba1f1; rough png 1024, 383c5e5e in
+  6d6ee6fb); face and teeth share each. Film PATCH: 2,011
+  texels, cols 958 to 1878, rows 341 to 1234. Factor to 0.89: X1
+  1.2588, X2 1.2606, as the page stands 3.6817 (1,900 of 2,011
+  texels pass 255: not paintable). At 1.2588 the patch's mean
+  212.4, 138.9, 132.6 becomes 235.2, 154.3, 147.4; 1 texel
+  passes 255. Patch over cheek forecast, sheen share 0, 0.1,
+  0.2: as the page stands 0.304, 0.298, 0.292; under X1 0.890,
+  0.872, 0.853. Cheek: 41 of 1,527 CHEEK px within 8 texels of a
+  PATCH texel. The laugh, the rough from the seat, other seats:
+  UNKNOWN. pipeline/mouth/build.sh reads the head pair from a
+  named commit and writes the fitted pair again: a paint laid
+  only in the fitted pair of record would be undone;
+  bake_tier.py would undo it too. Q1 to Q4 STOOD.
+  CELLS I WOULD DROP: the two laugh cells (then three launches,
+  336 s, 370 with room); the other choice, the two rough cells:
+  393 s, 432 with room. As the page stands the paint alone is
+  forecast at 0.29 to 0.30; 0.85 to 0.89 only under X1's reach,
+  which the cells as worded do not draw.
+  Nothing is chosen, offered, laid, landed or placed. The copy
+  was not opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 
