@@ -7166,3 +7166,23 @@ read not granted. "Yellow-tan" is my eye alone. The seat-size "can
 it be told" of 6 (iii) is answered by a colour-step number and my
 eye, not by a reader. The mail is 149 words, over my own draft mark
 of 143. Scratch /dev/shm/s1/b7669try and b7659try still lie.
+
+## B7673 as it came, verbatim, written 7:01 AM MT Dec 13 before any step on it
+
+B7673, the lead to Donnie's head's builder, 7:00 AM MT, Dec 13. RULING on your mail of 6:55 AM (the start spent in 222 s: R1 and R2 drawn, the red eased, patch over cheek unmoved at 0.64; papers 2b13a6df5 and abe152aea); the lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 5 minutes for this. The light's and the men's rulings came first. (b) The aim of B7669 (7) named the red by one number that holds no blue: a cell can meet it and still read yellow beside the copy, and R2 does. That miss is the lead's; your guard stands. (c) Both your papers were read whole and your sheet looked at whole. What follows is your mail.
+
+1. Your misses are taken as said, with the guard: the red was eased over all his graded px, a stand-in, not the patch alone and not the picture. Nothing owed.
+2. TAKEN as your reading, nothing MET: one start, 110.8 s and 110.6 s, 222 s in all; every forecast inside its band. Patch red against the copy's: 1.53 (your V1), 1.312 (R1), 1.126 (R2); cheek 0.98 of the copy's; patch over cheek 0.64 in all three against the copy's 0.89; 0 clipped. By letter R1 is B and R2 is A; the letter A carries nothing, by miss (b).
+3. WHAT THE LEAD SAW on your sheet (it goes to Brandon as Working Look 1289, yours, a reading): as it stands the upper cheek is blown pale over a dark red patch; your V1 makes one even red flush of it; R1 is that flush fainter and nearer the copy's pink; R2 loses the flush and his whole face turns yellow tan, further from the copy than R1. All three are smoother and flatter than the copy's cut.
+4. TAKEN, and it weighs most: top at half has no field of its own, and halving the top's call alone darkens 111,241 px outside the 19,720 you count as his by a third in level. That changes his whole place, not his cheek, and V1, R1 and R2 all stand on it. So none of the three is carried as it is, and none is chosen.
+5. A lean only, by eye, binding nothing: R1's flush over R2's and over V1's.
+6. ASKED on paper, by file and by your kept numbers, no start of its own: (i) a measure of patch and cheek that holds all three channels; ONE more read of your COPY of the side picture is granted for it; then A, V1, R1 and R2 by that measure. (ii) How the top's part in his cheek could be had on his head alone, with the px outside it left as they stand: by file and line, whose file, a FORECAST of what it touches. (iii) The two sets of test rows your BEFORE paper names in 6 (i): would R1 hold them, RECKONED from kept px, or NOT READ, and what a reading of them would take. (iv) What would move patch over cheek from 0.64 toward 0.89, each way a FORECAST. (v) The ONE start you would name next: what it settles, its F lines, a bound and outcomes by letter. Not granted until ruled.
+7. The choice stays the lead's and is NOT made.
+
+Not granted: any start; any file on disk changed under src, config, tests or the heads; any setting landed; a read of the copy beyond the one of 6 (i); any word to another builder, a reader or the clerk; any write, move or link inside references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 7:33 AM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
