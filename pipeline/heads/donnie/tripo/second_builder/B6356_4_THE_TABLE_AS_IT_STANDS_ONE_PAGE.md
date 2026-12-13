@@ -10485,6 +10485,47 @@ counts, the scratch: 23,153; 1,886; 947; 0; 5,431,791 of A's
   Nothing is chosen, offered, laid, landed or placed. The copy
   was not opened. No bar MET.
 - Tally: 816 cells, 185 not held, 5 not judged.
+337. Added 10:03 AM MT Dec 13: the two tests under X1, one start;
+  mouth-tone FAILS on rough upper 0.945.
+  Item 337 (B7718 5 to 7): THE FOREHEAD TEST AND THE MOUTH-TONE
+  TEST UNDER X1: ONE START, NO RETRY. Papers
+  B7718_5_THE_TWO_TESTS_BY_FILE_WHO_ELSE_FORECAST_RUNNER.md
+  (ac9192d7c, with the preload and the runner, pushed before the
+  start) and B7718_7_THE_TWO_TESTS_UNDER_X1.md (19bb90cf2,
+  mended at f9ee1a019). X1 was handed to the readers of
+  src/world/lights.ts by a preload; the file's sha256 was the
+  same before and after; the home tree's status 0 lines; nothing
+  typed.
+  MISSES, first: UNDER X1 THE MOUTH-TONE TEST FAILS on one row
+  of four (rough, upper teeth over chin skin 0.945, limit 0.96),
+  and no paper of mine that laid X1's grade out had said the
+  grade could fail a row. Each number AS IT STANDS is UNKNOWN
+  (no run with the file as it is, is kept), so whether X1 makes
+  that row fail CANNOT BE SAID; the mouth-tone test alone, once,
+  with no preload would tell, and is not granted. Least memory
+  1,960 MB, 360 MB above the stop. Paper 7's first push spoke
+  from an rg output cut at 20 lines; mended at its second push.
+  MEASURED under X1 by the tests' own prints. Forehead test:
+  rough R>=240 0.00%, mf/fh 0.977, ck/fh 0.951; film 0.00%,
+  0.967, 0.944; limits 2.0% at most, 0.80 and 0.65 at least;
+  PASS, PASS. Mouth-tone test, teeth over chin, limit 0.96:
+  rough upper 0.945 FAIL, rough lower 0.993 PASS, film upper
+  0.973 PASS, film lower 1.023 PASS; the chin's picture lum
+  238.7 on both tiers, its grade share 1; the teeth's grade
+  share 0. 140 s; exit 1 (the failed row's); reads handed X1 2
+  (vitest's, the page's vite), not replaced 0. F15 to F21 STOOD;
+  F19's part on the fall cannot be judged.
+  WHO ELSE: line 158's grade and line 890's reach are Donnie's
+  alone. The grade moves the mouth-tone test's input;
+  world.skin.grade.test.ts weighs typed boxes against typed
+  boxes and its PASS is not moved, but its typed boxes for
+  Donnie would no longer be the page's. The reach moves his
+  face's draw on both tiers; the other browser rows that name
+  him were not read and not run: UNKNOWN.
+  Road 1 stays the lead's base on paper. Nothing is chosen,
+  typed, offered, laid, landed or placed. The copy was not
+  opened. No bar MET.
+- Tally: 816 cells, 185 not held, 5 not judged.
 
 ## The 169 rows red by value on the standing folder
 

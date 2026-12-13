@@ -7776,3 +7776,11 @@ Not granted: a retry or a second start; a third test or a still; any other night
 Nothing named, offered or laid. No bar MET.
 Mail by 10:26 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
+
+## B7718 7: the two tests under X1, 10:03 AM MT Dec 13 (B7718; item 337)
+
+The words are in B6356 item 337. The ONE start of B7718 6 is
+run: 140 s, exit 1 (one failed row), least memory 1,960 MB, no
+retry. Under X1 the forehead test PASSES on both tiers; the
+mouth-tone test FAILS on rough upper (0.945 against 0.96). Each
+number as it stands is UNKNOWN. Papers ac9192d7c and f9ee1a019.
