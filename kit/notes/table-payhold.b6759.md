@@ -6491,3 +6491,23 @@ hand_R'S STEP ON 25 (38893), as 45.100 has it:
 - On 38892 `on` is null: l.987 or l.999. Which: NOT READ.
 
 NOT DONE: seeds 2 and 3; C3; the 14 test files; a test of record; a build; film; tsc on c3d3f898.
+
+## 45.103 B7554 6: the FORECAST of the ONE start (written and pushed before it): tsc alone; the print on the second play needs a new line
+
+Written at 1:15:09 AM MT (clock read by the command that wrote this line). / free 1905 MB, memory available 7351 MB (MEASURED).
+
+THE SECOND PLAY (seed 2), by file and by my own papers, no start: my probe does NOT find a held payment there with no new line
+that I can say beforehand. So by B7554 6 the print is NOT started; tsc alone.
+- Its one line gives Donnie the let go of "top up.0" and "call.0" alone. On my older print of seed 2 (section 24) his call
+  is "donnie.action.call.3", variant 3. money.ts l.161 reads `letGo["call.3"]`: none, so the hold would end by `waitMost`
+  (90 ticks) and not by his let go, and no stamp is written anew (l.166 not reached). His variant on today's tree: UNKNOWN.
+- The tick of his top up on seed 2 on this tree is not in my papers: 47,296 on an older print of older code (its night
+  140 ticks off today's at the end); a payment of his waited on 47,404 on the trial 993a2475. Where to aim the span: UNKNOWN.
+- What it would need, NAMED, NOT GRANTED, nothing typed: the probe's one line with a let go for each variant of his call
+  (a changed line of the probe, no line under src), and a span found by one print of the top up's tick.
+
+THE START: ONE process (count of processes: 1): `timeout 12.5 npx tsc --noEmit` on c3d3f898c1349a176f88651d7aa6dd4604c1ee09,
+tree clean, nothing untracked. Alone, pgrep first; / 1,640 MB or more and memory 5,000 MB or more, read and said.
+FORECAST: exit 0, 0 lines of print. Seconds 6, low 4, high 10, bound 12.5 (25 percent over the high; 5, 5.64 and 6 s
+MEASURED on older trial trees). Tree clean after. WHICH PRINT WOULD MAKE IT FALL: any line of an error; an exit not 0;
+seconds outside 4 to 10. On which counts the four are drawn and where they lie: no print is started, so none is forecast.
