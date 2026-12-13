@@ -1,0 +1,19 @@
+c266.py: what @3-16, context 0; files named fit_mouth.py found under /tmp/l99/rh4/pipeline__mouth__built__bytes.json: 1
+FILE /tmp/l99/rh4/pipeline__mouth__built__bytes.json: 33 lines, sha256 7894fca73dbe
+       3:  "men": {
+       4:   "donnie": {
+       5:    "from": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+       6:    "readAt": "9deed3b5ff9b4e0439e72243670eefe3c22e4953",
+       7:    "landed": true,
+       8:    "film": {
+       9:     "in": "657a61c8cad6f4e3b1a791b9f69164d2f28def736279cf22170212d363e9ea96",
+      10:     "out": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+      11:    },
+      12:    "rough": {
+      13:     "in": "0ede6f9a04447d4eb7fdc6c39264f5620a3a198adde891c6844c5d9733de6ebd",
+      14:     "out": "6d6ee6fb1cdd56d6de90305269b436b399fecad50c2a57348468c5f88f35ea8a"
+      15:    }
+      16:   },
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 18; limit 20; the whole print in /tmp/l99/c266py.b0f7b2.full.txt)

@@ -1,0 +1,13 @@
+c266.py: what @19-26, context 0; files named fit_mouth.py found under /tmp/l99/rh4/public__assets__ui__portraits.json: 1
+FILE /tmp/l99/rh4/public__assets__ui__portraits.json: 53 lines, sha256 876499df3f3e
+      19:     "donnie": {
+      20:       "file": "portrait-donnie.png",
+      21:       "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c",
+      22:       "sources": [
+      23:         {
+      24:           "file": "public/assets/men/donnie-head.film.glb",
+      25:           "sha256": "db9ba1f1825a62233e2c8e0c11eb32d89365c7c15c6792a8d37e5f8784ba332c"
+      26:         },
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+Read by file only. Nothing started, nothing loaded, nothing changed, nothing deleted. It names no value and calls nothing MET.
+(0 lines left out of 12; limit 20; the whole print in /tmp/l99/c266py.393ddd.full.txt)

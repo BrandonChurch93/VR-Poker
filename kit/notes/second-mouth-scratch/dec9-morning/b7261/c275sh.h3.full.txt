@@ -1,0 +1,5 @@
+   /tmp/s113/base.film.glb: git blob 2ece119debb66eaa904563baffe31574b37c68c9, sha256 1b847a62d9b9, 7732964 bytes
+   /home/user/workspace/vr-poker/public/assets/men/donnie-head.film.glb: git blob 51f40e3abe6285568e51efb8a2c710e23c4bb638, sha256 5a0f4a69b5fb, 7732964 bytes
+   /tmp/wtJ/public/assets/men/donnie-head.film.glb: git blob 38f352692806a60b76f71c633c3c203ddf8a9131, sha256 f434dd404c94, 9884164 bytes
+   /home/user/workspace/vr-poker/public/assets/men/donnie-head.rough.glb: git blob caf9f9f2575c129000bd8502e7e106dc0e8fb5f3, sha256 695d329a6621, 3489212 bytes
+   /tmp/wtJ/public/assets/men/donnie-head.rough.glb: git blob f0d99bea3e9813667a6a51f9920cfd1038f14854, sha256 cb12ef97bc73, 3417676 bytes

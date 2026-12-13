@@ -1,0 +1,20 @@
+c276.py: label m1; make; source /home/user/workspace/vr-poker/tests/world.donnie.mouthpage.test.ts: sha256 c030376fbaa1, 117375 bytes. Subs /tmp/l99/b7261.subs.json: sha256 e030678dbe43, 4 of them.
+   sub 1: the old stands 1 time(s) in the source.
+   sub 2: the old stands 1 time(s) in the source.
+   sub 3: the old stands 1 time(s) in the source.
+   sub 4: the old stands 1 time(s) in the source.
+WRITTEN /tmp/l99/b7261/world.donnie.mouthpage.test.ts: sha256 baac098d2c43, 117781 bytes, 1127 lines (the source 1127 lines).
+LINES THAT DIFFER: 4: 926, 934, 1112, 1117
+   926 was: //     + 0.0722 B) that the parts' picture gives to the mouth's piece (hollow, gums, tongue or a tooth). Bar 0, as his row's.
+   926 is:  //     + 0.0722 B) that the parts' picture gives to the mouth's piece (hollow, gums, tongue or a tooth). Bar: right 37, left 36: the approved F3's own count in the same box at the same size, its tip found at Lum 40 (the lead's B7247 (1) and B7261, Dec 12, 2026; the bar of 0 fell: the approved pictur
+            e itself does not meet it; the count's own swing of 4 px is noted and not added).
+   934 was: const HOLD_PIT_BAR = 0;
+   934 is:  const HOLD_PIT_BAR: readonly [number, number] = [37, 36];
+   1112 was:     it(`${tier}, the hold: no px under Lum ${HOLD_DARK} of the mouth's piece stands in the box at either corner of his mouth (10 x 6 px from the lip loop's corner point; bar ${HOLD_PIT_BAR}, Donnie's second's pit row)`, async () => {
+   1112 is:      it(`${tier}, the hold: the px under Lum ${HOLD_DARK} of the mouth's piece in the box at each corner of his mouth are no more than the approved F3's own in that box (10 x 6 px from the lip loop's corner point; right no more than ${HOLD_PIT_BAR[0]}, left no more than ${HOLD_PIT_BAR[1]}; B7247 (1))
+             `, async () => {
+   1117 was:       expect(h.pits.map((p) => p.darkPiece), `dark px of the mouth's piece in the boxes at the picture's right and left corners (${h.pits.map((p) => partsSaid(p.darkBy.map((n, k) => (PIECE_INDEX.includes(k) ? n : 0)))).join("; ")})`).toEqual([HOLD_PIT_BAR, HOLD_PIT_BAR]);
+   1117 is:        expect(h.pits.map((p) => p.darkPiece), `dark px of the mouth's piece in the boxes at the picture's right and left corners (${h.pits.map((p) => partsSaid(p.darkBy.map((n, k) => (PIECE_INDEX.includes(k) ? n : 0)))).join("; ")})`).toEqual(h.pits.map((p, n) => Math.min(p.darkPiece, HOLD_PIT_BAR[n]
+             !)));
+COUNT NAMES: far dots film at least 0, 71, 78, 0 by the old rule on the list; 0, 78, 93, 0 by the old rule with the box; 0, 58, 66, 0 by what the stills draw. Rough 6, 1, 4, 2. The base's; the trial's own not shown by a draw.
+By file only. The source not written. Nothing run, nothing started, nothing deleted. It calls nothing MET.

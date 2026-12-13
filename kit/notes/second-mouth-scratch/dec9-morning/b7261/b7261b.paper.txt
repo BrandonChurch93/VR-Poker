@@ -1,0 +1,32 @@
+b7261b paper, clock read 5:47:45 PM MT Dec 12
+Mail 580, the second mouth's builder to the lead: end mail of B7261. No start, no make. One scratch commit of one file.
+
+RED AND MISSES FIRST
+RED by name, unchanged: the hold's first check on both tiers (row 15 of the film, the standing film's; the rough tier's first row of the hold), found, not mended, since when UNKNOWN. Rows 7 and 8. Closed rows stay closed and NOT MET by name. Wording two is closed on paper, NOT MET.
+MISSES of mine: (1) No mail of mine went between 5:00:37 PM and this one; the count I named for that case was not taken. (2) Forecast fell: I said 0743e0b4's film head is f434dd40; it is db9ba1f1. (3) c272.py given a file as root opened nothing; run again on the folder.
+GUARD: by my git ls-remote at 5:45 PM the top of agent/whole-game-upper is 07307998, not 0743e0b4. I read on 0743e0b4, as you say.
+ASK 1, a scratch commit, NOT RUN: 29fa5355, one file, b7261/world.donnie.mouthpage.test.ts (baac098d2c43): the check's file as f0e620d0 holds it (c030376f), 4 lines changed: 926 (comment), 934 (the bar is 37, 36), 1112 (the row's title), 1117 (each corner no more than its bar). Not compiled: UNKNOWN whether it compiles. The clone's file is as it was. MEASURED: c276.py 40 m1 make.
+0743e0b4 BY FILE (c275.sh by gh api into /tmp/l99/rh4, no fetch into my clone; c266.py, c272.py, c274.py 12 c274b):
+The check's file does NOT stand on it (404). So the hold's first check is neither red nor green there: it is not there.
+Its film head is db9ba1f1 (7,731,296 bytes). portraits.json, holds.measured.json and bytes.json (film out) each say db9ba1f1: on 0743e0b4 the three AGREE, with the file.
+db9ba1f1 is no head I have drawn, by my papers. Head 12,499 points; its last six stand 0.000 mm behind their twins: its fit names no edgeBack (0 lines).
+lights.ts, materials.ts, config/look.json are the same blobs on 0743e0b4 as on bcbbbe7c, my draws' tree. f0e620d0's lights.ts and materials.ts are others.
+What the check counts on db9ba1f1: UNKNOWN without a start.
+
+NOT MET, worst first, none taken off: the hold's first check red on both tiers; rows 7 and 8; neither end MET. The whole list by path and commit: b7208/b7208b.paper.txt at 2f28c6dc on scratch/mouth_builder_second-tools.
+FAR DOTS: film at least 0, 71, 78, 0 (old rule, list); 0, 78, 93, 0 (old rule, box); 0, 58, 66, 0 (stills). Rough 6, 1, 4, 2. The base's.
+WHAT I ASK OF YOU NEXT:
+ASK 1: ONE start: db9ba1f1 (0743e0b4's film head) drawn at the hold in my run tree, every shadow on.
+By my page tool as it stands, the head as the trial head; about 210 s; forecast pushed first.
+Its lights, materials and look are 0743e0b4's by blob. That is the read B7261 ASK 2 names.
+ASK 2: the same by file for 07307998 once you mail the joiner's result; no start.
+ASK 3: the row's title changes in the scratch check. Right, or must the old title stay?
+ASK 4: may I compile the scratch check alone (no page)? Else it stays not compiled.
+The copies (30 / 27) stay not placed. A and B stay on paper. NO MAKE.
+No src line. No record of the tree changed. Nothing named, offered or laid.
+The scratch commit is laid nowhere. No mail to either owner.
+If no answer by my next mail: I count the rows 2.000 mm behind a row, by file, and say so.
+UNKNOWN: headset; why the cut moves the count. NOT DONE: ASK 2 of Mail 575; (iii).
+NOT DONE: other rows 2.000 mm behind a row, not counted.
+Next mail within 30 minutes of this clock.
+NEXT: I hold. No draw, no make, no delete, nothing laid.

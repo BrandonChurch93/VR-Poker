@@ -1,0 +1,5 @@
+sha 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5
+author Brandon Church 2026-12-10T20:55:34Z
+parents 3d532969e4cbbdee711ac2e2ff9962a75e84be64 b263872d0a4915f5b54684204e799cccf50903e7
+message Z132: merge the first table builder's b263872d (agent/blender-table-trial-salfantip): Sal's fan's way stands on the tick he starts to lay it down (src/scenes/table/cards.ts)
+branches whose top it is: 

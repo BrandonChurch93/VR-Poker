@@ -1,0 +1,15 @@
+FOLDER src/world at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:
+   src/world/HANDOVER.md blob cdd12fea20b96ad1f75a706a405f8bf29068f624 bytes 81611
+   src/world/README.md blob 98a8483af4846e4363af6f3da39809fbbce1e10a bytes 25777
+   src/world/baked.ts blob a0bb5ed73c2bd21a95eb8a14a1a326e1986da0cb bytes 8941
+   src/world/bench.ts blob ba55b031ebd727535666dba76d44028848e54fd5 bytes 5935
+   src/world/bench blob b524e2e3ba1582009265a826f7766103f6fba63c bytes 0
+   src/world/index.ts blob 330bfdae121064647e89a4dc59673d82554c24fc bytes 3412
+   src/world/lights.ts blob 100e9233f64047534d45888269ca2980d3b27735 bytes 99584
+   src/world/look.ts blob 31dad78235b0da8c900eeec071ff08ee1f2f2780 bytes 7920
+   src/world/materials.ts blob 2f0ed31153a0504d179dc6b5417fff82b0df0925 bytes 17469
+   src/world/smoke.ts blob d6e144ff094c018efb2c988bd361429be1378c87 bytes 15095
+   src/world/textures.ts blob 186690ba2724f348c3b423a018595c59b2504424 bytes 12547
+FOLDER config at 0743e0b4e5e8990add0835022de9bcdd1b7c9ec5:
+   config/look.json blob 15a5ac9440b2c54cb020ee9eef2e06e6a6486257 bytes 27770
+   config/showcase.json blob 2874227e87f3c4f38f30f1cf0960358db2bd0cd6 bytes 63770
