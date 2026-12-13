@@ -7320,3 +7320,16 @@ The UNKNOWN: whether the stamp written anew gives a wrist step over 60 on this p
 
 NOT DONE: any start; any line; C3; T1's line; the 14 test files; a test of record; a build; film; tsc on d8ea58d1; 796aa9b7,
 9bb19190 and 07307998 on seed 3. The hold stays FOUND, NOT MENDED. The wrist's 72.7 mm over the 60 stays FOUND, NOT MENDED.
+
+## 45.124 B7628 (4), (5): pushed BEFORE the one start (4:37:06 AM MT, Dec 13)
+- GRANTED by B7628 (4): ONE start, ONE process (count of processes: 1), alone, no retry.
+- THE COMMAND: `ZZ_SEED=3 ZZ_MAN=Vince ZZ_FROM=28527 ZZ_TO=28790 NO_COLOR=1 timeout 65 npx vitest run tests/zz_holdread.test.ts`
+  on 796aa9b7652f2cbfdad916f7e531ca1cb981db65 (detached; the one untracked probe, the file of a32d2b38, sha256 a66220dc...ff7a9,
+  copied in and taken out after). The script: kit/notes/b7628/run.sh.txt at 2b83a3a724b10c67ed2980511e8d04340fa76a32.
+- AS READ NOW: / free 1896 MB (floor 1,640); memory available 7359 MB (floor 5,000); pgrep of vitest, still-file, chrome, tsc: 0.
+  The script reads them again at the start and refuses under a floor or with a run alive.
+- THE FORECAST and A to D stand as pushed at 729dbbfd (45.123 (iii)): seconds 43, low 37, high 52, bound 65. The two lines
+  that carry seconds: "SEATED after", "END tick ... after". Which of A and B: not forecast. On 28,648: 54.2 mm.
+- A red I do not forecast is mailed first: exit not 0, or the bound, is D.
+- (5) THE READ NAMED, made after the start is over: src/scenes/table/index.ts of 0743e0b4 near l.357 (stampMen's call) and where
+  `clock` comes from; config (the file that holds tickHz and puppetStepHz), read only.
