@@ -1,0 +1,30 @@
+(a) the px of the control's box under Lum 32 that the painted still left unchanged: 78; all unchanged px of the box 129
+   a row: px, columns from to: y 545: 1, x 520 to 520; y 546: 3, x 520 to 522; y 547: 10, x 520 to 554; y 548: 11, x 522 to 555; y 549: 12, x 524 to 556; y 550: 10, x 527 to 556; y 551: 11, x 529 to 555; y 552: 8, x 531 to 550; y 553: 12, x 533 to 546
+   ALL unchanged px of the box, a row: y 545: 1, x 520 to 520; y 546: 7, x 520 to 565; y 547: 15, x 520 to 568; y 548: 17, x 522 to 570; y 549: 19, x 524 to 572; y 550: 17, x 527 to 574; y 551: 19, x 529 to 576; y 552: 15, x 531 to 577; y 553: 19, x 533 to 579
+   their neighbours that are not of the 78 (8 a px), by film's mask: {'unsorted': 157, 'gums': 41, 'skin': 38, 'tongue': 18, 'brow': 2}; in all 256
+(A2) FELL | forecast: gums or skin at 60 of 100 or more of their neighbours | came: gums 41, skin 38 of 256
+   the control's mean colour: the 78: [66.0, 15.6, 10.8] (Lum 26.0, least 21.5, greatest 31.9); film's gums px of the box [70.4, 23.9, 17.3]; gums under Lum 32 [59.7, 12.4, 9.1]; lining [25.9, 17.0, 12.5]; skin [163.0, 120.7, 103.7]; tongue [75.2, 19.8, 13.7]; the unchanged px of the box that are NOT under Lum 32 [163.4, 121.3, 90.0]
+   of the 78, px whose bytes change when part 5's colour changes: {'63, 16, 16': 0, '89, 22, 22': 0, 'the lift 115, 29, 29': 0}
+(A1) HELD | forecast: 0 of the 78 change when part 5's colour changes | came: {'63, 16, 16': 0, '89, 22, 22': 0, 'the lift 115, 29, 29': 0}
+   what ROUGH's mask (b6803; near, another head) calls the 78: {'upper teeth': 0, 'lower teeth': 0, 'tongue': 2, 'gums': 1, 'lining': 0}; none of parts 1 to 5 75
+the film head's file from the clone's store: 9989532 B, sha256 29570caa9cfa7558
+   extensions used: ['KHR_materials_clearcoat']; required: None
+   the head's primitive: rows 28273; rows a part {0: 16050, 1: 1263, 2: 1263, 3: 230, 4: 1117, 5: 2105, 6: 6039, 7: 206}; triangles 50600; COLOR_0: componentType 5121, type VEC4, normalized True
+   triangles of mixed parts 885; with a row of parts 1 to 5 395; by their set of parts: skin + hair: 283; tongue + gums: 247; skin + brow: 207; skin + lining: 148
+   of those with a row of parts 1 to 4 and NO row of the lining: 247; with a row of the lining: 148
+(A3) HELD | forecast: 885 triangles of mixed parts, 395 with a row of parts 1 to 5 | came: 885, 395
+   (b) the file's point colours of tongue: 11 colour(s) on 230 rows; the commonest [((144, 41, 37, 255), 207), ((142, 40, 37, 255), 7), ((143, 40, 37, 255), 5)]
+   (b) the file's point colours of gums: 13 colour(s) on 1117 rows; the commonest [((115, 29, 29, 255), 1092), ((125, 33, 32, 255), 4), ((118, 30, 30, 255), 3)]
+   (b) the file's point colours of lining: 1 colour(s) on 2105 rows; the commonest [((10, 2, 2, 255), 2105)]
+(B1) FELL | forecast: part 4's point colour is ONE colour, 115, 29, 29, on all 1,117 rows | came: [((115, 29, 29, 255), 1092), ((125, 33, 32, 255), 4)] on 1117 rows
+(b) film's gums px in the box 401; under Lum 32 at the control 342; their Lum: least 8.2, quarter 21.8, middle 23.3, three quarters 27.4, greatest 194.1; under 12: 24; 12 to 20: 41; 20 to 26: 204; 26 to 32: 73
+(B2) HELD | forecast: film's gums px in the box 401; 342 under Lum 32 | came: 401; 342
+   THE SUM CHECKED on the lining (10, 2, 2 to 115, 29, 29): film's lining px of the box 129; under Lum 32 at the build 106; by the sum after 96; MEASURED in the lift's still 102. Mean Lum: build 18.6; by the sum 48.0; measured 29.7
+(B3) HELD | forecast: the sum says fewer lining px stay under Lum 32 than the lift's still measured | came: sum 96; measured 102
+   share of the sum's rise in mean Lum that the still showed on the lining: 0.380
+   THE SUM for the gums at (140, 55, 55) (over 115, 29, 29): of 401 px, under Lum 32: 205 (now 342); under Lum 12: 2 (now 24)
+   THE SUM for the gums at (168, 88, 88) (over 115, 29, 29): of 401 px, under Lum 32: 63 (now 342); under Lum 12: 0 (now 24)
+(B4) FELL | forecast: by the sum 150 to 300 of the 342 stay under Lum 32 at 168, 88, 88 | came: 63
+   THE SUM for the gums at (200, 120, 120) (over 115, 29, 29): of 401 px, under Lum 32: 54 (now 342); under Lum 12: 0 (now 24)
+   THE SUM for the gums at (255, 160, 160) (over 115, 29, 29): of 401 px, under Lum 32: 30 (now 342); under Lum 12: 0 (now 24)
+   the gums px that part 5's lift changed at all (a light that reaches them from the lining): 2 of 401
