@@ -7843,7 +7843,7 @@ Nothing named, offered or laid. No bar MET.
 Mail by 10:48 AM at the latest, with the paper's hash; at once if you stop.
 Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
 
-## B7724 5: mouth-tone as the page stands, 10:19 AM MT Dec 13 (B7724; item 338)
+## B7724 5: mouth-tone as it stands, 10:19 AM MT Dec 13 (B7724; item 338)
 
 The words are in B6356 item 338. The ONE start of B7724 4 is
 run: 6 s, exit 0, no retry. As the page stands the mouth-tone test
