@@ -1,0 +1,50 @@
+{
+ "what": "B7735 6: the sheet; the copy's cell cut from my KEPT sheet /home/user/workspace/VR-Poker/deliver/b7669/b7669_sheet.A_V1_R1_R2_P3.jpg; the copy NOT opened",
+ "cells": [
+  {
+   "row": 0,
+   "col": 0,
+   "name": "FILM, AT REST  THE PAGE AS IT STANDS. KEPT (B7308)",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sets": "asFilmRest"
+  },
+  {
+   "row": 0,
+   "col": 1,
+   "name": "FILM, AT REST  THE REACH ALONE. KEPT (B7704)",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest"
+  },
+  {
+   "row": 0,
+   "col": 2,
+   "name": "FILM, AT REST  X2. DRAWN NOW (B7735)",
+   "still": "/dev/shm/s1/b7735/ZF.ZF.film.night.later.s3.t190.png",
+   "sets": "zFilmRest"
+  }
+ ],
+ "whole sheet, git-ignored": {
+  "path": "/home/user/workspace/VR-Poker/deliver/b7735/b7735_sheet.film_rest.page_reach_X2_P3.jpg",
+  "bytes": 589973,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "4b81549c587d2ceb8a54b4227348cddd0a3c2b03e939ba1572071cfbcb5b9813",
+  "size": [
+   2502,
+   1349
+  ],
+  "holds px of P3": true
+ },
+ "sheet to push": {
+  "path": "b7735_sheet.film_rest.page_reach_X2.no_px_of_the_copy.jpg",
+  "bytes": 557324,
+  "jpeg quality": 92,
+  "under 1 MB": true,
+  "sha256": "11baaef635b0c999f1b669457a917b6557a916b126ecfbeccaef2078426c3eb3",
+  "size": [
+   2502,
+   1349
+  ],
+  "holds px of P3": false
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "what": "B7735: one table; kept px and sums; the copy not opened",
+ "cells": [
+  {
+   "PATCH": {
+    "level": 0.1353,
+    "level over the copy's": 0.382,
+    "red over the copy's": 2.062
+   },
+   "CHEEK": {
+    "level": 0.5597,
+    "level over the copy's": 1.412,
+    "red over the copy's": 1.066
+   },
+   "patch over cheek": 0.242,
+   "state": "the page",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sets": "asFilmRest",
+   "clipped px in the two sets (the still's own)": 466
+  },
+  {
+   "PATCH": {
+    "level": 0.2802,
+    "level over the copy's": 0.792,
+    "red over the copy's": 1.442
+   },
+   "CHEEK": {
+    "level": 0.3956,
+    "level over the copy's": 0.998,
+    "red over the copy's": 1.247
+   },
+   "patch over cheek": 0.708,
+   "state": "reach alone",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2715,
+    "level over the copy's": 0.767,
+    "red over the copy's": 1.332
+   },
+   "CHEEK": {
+    "level": 0.3851,
+    "level over the copy's": 0.972,
+    "red over the copy's": 1.172
+   },
+   "patch over cheek": 0.705,
+   "state": "X2",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7735/ZF.ZF.film.night.later.s3.t190.png",
+   "sets": "zFilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2817,
+    "level over the copy's": 0.796,
+    "red over the copy's": 1.25
+   },
+   "CHEEK": {
+    "level": 0.3982,
+    "level over the copy's": 1.005,
+    "red over the copy's": 1.113
+   },
+   "patch over cheek": 0.707,
+   "state": "X1",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  }
+ ]
+}

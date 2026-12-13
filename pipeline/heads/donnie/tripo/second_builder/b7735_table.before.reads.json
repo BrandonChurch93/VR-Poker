@@ -1,0 +1,396 @@
+{
+ "what": "B7735: one table; kept px and sums; the copy not opened",
+ "cells": [
+  {
+   "PATCH": {
+    "level": 0.1353,
+    "level over the copy's": 0.382,
+    "red over the copy's": 2.062
+   },
+   "CHEEK": {
+    "level": 0.5597,
+    "level over the copy's": 1.412,
+    "red over the copy's": 1.066
+   },
+   "patch over cheek": 0.242,
+   "state": "the page",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7308/rest.A.film.night.later.s3.t190.png",
+   "sets": "asFilmRest",
+   "clipped px in the two sets (the still's own)": 466
+  },
+  {
+   "PATCH": {
+    "level": 0.1352,
+    "level over the copy's": 0.382,
+    "red over the copy's": 2.056
+   },
+   "CHEEK": {
+    "level": 0.5618,
+    "level over the copy's": 1.418,
+    "red over the copy's": 1.064
+   },
+   "patch over cheek": 0.241,
+   "state": "the page",
+   "tier": "rough",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7709/SR.SR.rough.night.later.s3.t190.png",
+   "sets": "asRoughRest",
+   "clipped px in the two sets (the still's own)": 485
+  },
+  {
+   "PATCH": {
+    "level": 0.1475,
+    "level over the copy's": 0.417,
+    "red over the copy's": 1.832
+   },
+   "CHEEK": {
+    "level": 0.3712,
+    "level over the copy's": 0.937,
+    "red over the copy's": 1.324
+   },
+   "patch over cheek": 0.397,
+   "state": "the page",
+   "tier": "film",
+   "pose": "laugh",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7709/SL.SL.film.night.later.s3.t3671.png",
+   "sets": "asFilmLaugh",
+   "clipped px in the two sets (the still's own)": 228
+  },
+  {
+   "PATCH": {
+    "level": 0.1442,
+    "level over the copy's": 0.407,
+    "red over the copy's": 1.855
+   },
+   "CHEEK": {
+    "level": 0.353,
+    "level over the copy's": 0.891,
+    "red over the copy's": 1.358
+   },
+   "patch over cheek": 0.408,
+   "state": "the page",
+   "tier": "rough",
+   "pose": "laugh",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7709/SRL.SRL.rough.night.later.s3.t3671.png",
+   "sets": "asRoughLaugh",
+   "clipped px in the two sets (the still's own)": 201
+  },
+  {
+   "PATCH": {
+    "level": 0.2802,
+    "level over the copy's": 0.792,
+    "red over the copy's": 1.442
+   },
+   "CHEEK": {
+    "level": 0.3956,
+    "level over the copy's": 0.998,
+    "red over the copy's": 1.247
+   },
+   "patch over cheek": 0.708,
+   "state": "reach alone",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3008,
+    "level over the copy's": 0.85,
+    "red over the copy's": 1.398
+   },
+   "CHEEK": {
+    "level": 0.398,
+    "level over the copy's": 1.004,
+    "red over the copy's": 1.247
+   },
+   "patch over cheek": 0.756,
+   "state": "reach alone",
+   "tier": "rough",
+   "pose": "rest",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png",
+   "sets": "x1RoughRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3084,
+    "level over the copy's": 0.871,
+    "red over the copy's": 1.348
+   },
+   "CHEEK": {
+    "level": 0.321,
+    "level over the copy's": 0.81,
+    "red over the copy's": 1.443
+   },
+   "patch over cheek": 0.961,
+   "state": "reach alone",
+   "tier": "film",
+   "pose": "laugh",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XL.XL.film.night.later.s3.t3671.png",
+   "sets": "x1FilmLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3062,
+    "level over the copy's": 0.865,
+    "red over the copy's": 1.347
+   },
+   "CHEEK": {
+    "level": 0.3174,
+    "level over the copy's": 0.801,
+    "red over the copy's": 1.466
+   },
+   "patch over cheek": 0.965,
+   "state": "reach alone",
+   "tier": "rough",
+   "pose": "laugh",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png",
+   "sets": "x1RoughLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2817,
+    "level over the copy's": 0.796,
+    "red over the copy's": 1.25
+   },
+   "CHEEK": {
+    "level": 0.3982,
+    "level over the copy's": 1.005,
+    "red over the copy's": 1.113
+   },
+   "patch over cheek": 0.707,
+   "state": "X1",
+   "tier": "film",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7678/X1.X1.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3024,
+    "level over the copy's": 0.855,
+    "red over the copy's": 1.217
+   },
+   "CHEEK": {
+    "level": 0.3994,
+    "level over the copy's": 1.008,
+    "red over the copy's": 1.112
+   },
+   "patch over cheek": 0.757,
+   "state": "X1",
+   "tier": "rough",
+   "pose": "rest",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png",
+   "sets": "x1RoughRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3107,
+    "level over the copy's": 0.878,
+    "red over the copy's": 1.175
+   },
+   "CHEEK": {
+    "level": 0.3205,
+    "level over the copy's": 0.809,
+    "red over the copy's": 1.277
+   },
+   "patch over cheek": 0.969,
+   "state": "X1",
+   "tier": "film",
+   "pose": "laugh",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7704/XL.XL.film.night.later.s3.t3671.png",
+   "sets": "x1FilmLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.3084,
+    "level over the copy's": 0.871,
+    "red over the copy's": 1.174
+   },
+   "CHEEK": {
+    "level": 0.3168,
+    "level over the copy's": 0.799,
+    "red over the copy's": 1.296
+   },
+   "patch over cheek": 0.973,
+   "state": "X1",
+   "tier": "rough",
+   "pose": "laugh",
+   "how": "MEASURED from a kept still",
+   "still": "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png",
+   "sets": "x1RoughLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2712,
+    "level over the copy's": 0.766,
+    "red over the copy's": 1.33
+   },
+   "CHEEK": {
+    "level": 0.3824,
+    "level over the copy's": 0.965,
+    "red over the copy's": 1.173
+   },
+   "patch over cheek": 0.709,
+   "state": "X2",
+   "tier": "film",
+   "pose": "rest",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/W.W.film.night.later.s3.t190.png",
+   "sets": "x1FilmRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2911,
+    "level over the copy's": 0.823,
+    "red over the copy's": 1.294
+   },
+   "CHEEK": {
+    "level": 0.3847,
+    "level over the copy's": 0.971,
+    "red over the copy's": 1.174
+   },
+   "patch over cheek": 0.757,
+   "state": "X2",
+   "tier": "rough",
+   "pose": "rest",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XR.XR.rough.night.later.s3.t190.png",
+   "sets": "x1RoughRest",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2989,
+    "level over the copy's": 0.845,
+    "red over the copy's": 1.248
+   },
+   "CHEEK": {
+    "level": 0.3093,
+    "level over the copy's": 0.78,
+    "red over the copy's": 1.354
+   },
+   "patch over cheek": 0.966,
+   "state": "X2",
+   "tier": "film",
+   "pose": "laugh",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XL.XL.film.night.later.s3.t3671.png",
+   "sets": "x1FilmLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  },
+  {
+   "PATCH": {
+    "level": 0.2967,
+    "level over the copy's": 0.838,
+    "red over the copy's": 1.247
+   },
+   "CHEEK": {
+    "level": 0.3057,
+    "level over the copy's": 0.771,
+    "red over the copy's": 1.376
+   },
+   "patch over cheek": 0.971,
+   "state": "X2",
+   "tier": "rough",
+   "pose": "laugh",
+   "how": "BY SUM from a kept still",
+   "still": "/dev/shm/s1/b7704/XRL.XRL.rough.night.later.s3.t3671.png",
+   "sets": "x1RoughLaugh",
+   "clipped px in the two sets (the still's own)": 0
+  }
+ ],
+ "the grade's red alone, by sum from the reach alone on film at rest": {
+  "by tenths: red number -> cheek's red, cheek's level, patch over cheek": {
+   "1.90": [
+    1.242,
+    0.994,
+    0.708
+   ],
+   "1.80": [
+    1.213,
+    0.972,
+    0.709
+   ],
+   "1.70": [
+    1.181,
+    0.95,
+    0.709
+   ],
+   "1.60": [
+    1.146,
+    0.928,
+    0.709
+   ],
+   "1.50": [
+    1.108,
+    0.906,
+    0.71
+   ]
+  },
+  "first red number that holds 1.066": {
+   "grade": [
+    1.401,
+    2.48,
+    2.28
+   ],
+   "cheek's red over the copy's": 1.066,
+   "cheek's level over the copy's": 0.884,
+   "patch's red over the copy's": 1.169,
+   "patch's level over the copy's": 0.703,
+   "patch over cheek": 0.71,
+   "mouth-tone by sum": {
+    "rough upper": 0.9701,
+    "rough lower": 1.0192,
+    "film upper": 0.9987,
+    "film lower": 1.0507
+   },
+   "red is cut at 1 on his chin's paint down to a grade of (rough, film)": [
+    1.397,
+    1.403
+   ]
+  },
+  "mouth-tone by sum under kept trial grades": {
+   "R1 = X1's (1.728, 2.678, 2.462)": {
+    "rough upper": 0.9451,
+    "rough lower": 0.9929,
+    "film upper": 0.9728,
+    "film lower": 1.0235
+   },
+   "R2 (1.536, 2.852, 2.622)": {
+    "rough upper": 0.925,
+    "rough lower": 0.9717,
+    "film upper": 0.9521,
+    "film lower": 1.0017
+   },
+   "G5, the older X2 of B7678 (1.584, 2.728, 2.964)": {
+    "rough upper": 0.9344,
+    "rough lower": 0.9816,
+    "film upper": 0.9616,
+    "film lower": 1.0117
+   }
+  }
+ }
+}
