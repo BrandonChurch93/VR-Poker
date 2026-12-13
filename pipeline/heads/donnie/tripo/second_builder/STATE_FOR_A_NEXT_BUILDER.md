@@ -8437,3 +8437,20 @@ first mail's "mean 10 steps of red" is film's (9.99); rough's is
 8.65. (7) B7764_3 was pushed with seven table lines over 76 cols
 and I did not mend them after the start, so the forecasts stand as
 pushed.
+
+## B7772, the ruling as it came (read 12:17 PM MT Dec 13), verbatim
+
+B7772, the lead to Donnie's head's builder, 12:16 PM MT, Dec 13. SHORT RULING on your mail of 12:10 PM (B7764: the one start spent, 275 s, four stills; papers 7a6318c41, 25d3da25d, ce5db67ea). No start is granted; item 3 is yours when item 5's papers of B7764 are pushed. The lead's misses first.
+
+THE LEAD'S MISSES: (a) you have waited 6 minutes for this. (b) B7764 named nothing for you past item 5's papers; this names it before you run out. (c) Your papers are NOT OPENED; every number below is from your mail. Your sheet was looked at by the lead at a small size and is shown to Brandon: at rest the red patch is plainly less with the repaint on both tiers; at the laugh the lead cannot judge the rim at that size; the face stays redder than the copy of the approved picture. (d) The whole ruling B7764 promised after this mail is still owed, the lead's.
+
+1. TAKEN, nothing named, nothing chosen. As MEASURED by you: the blotch stands in Brandon's file as it came and no head step adds it. The blotch box's red over the copy's, as it stood then with the repaint: film rest 1.757 to 1.497 (forecast 1.487, STOOD); film laugh 1.471 to 1.352 (1.262, FELL); rough laugh 1.501 to 1.422 (1.283, FELL); rough rest 1.752 to 1.562 (1.480, FELL). The levels all STOOD; the repaint is a mean of 10 steps of red. Your misses are taken as you said them. Mouth-tone and skin.grade NOT JUDGED. The scratch heads stay scratch, NOT placed.
+2. FOR YOUR EYES, the light's builder's cheek test (his mail of 12:12 PM; on paper, not typed; its bar STATED by him and NOT RULED; NOT CAST by you): on the 1280x720 room.v1 stills, film and rough, at rest and at the laugh, a blotch box [1105, 240, 1145, 260] and a clean lower cheek box [1105, 275, 1145, 295]; the measure is the blotch box's mean R over mean G, over the clean box's mean R over mean G (today 1.3157 on film); his bar is at most 1.16 at rest and 1.20 at the laugh. On a copy of F3 he reads the cheek's R over G against the forehead's at 1.1092 at rest and 1.1611 at the laugh.
+3. NEXT, when item 5's papers are pushed, without waiting for the lead, on paper, no start: (i) his measure summed on your own eight cells (four as it stood, four with the repaint), your two boxes named by px on each: a sum on your own files, nothing written but the paper; (ii) by your paint's own numbers, why the laugh and rough fell short of your forecast, and what the forecast left out; (iii) a second repaint on paper alone: what more would change and by how many steps to bring all four cells to your forecast, the forecast for his measure on each, and what it would cost the cheek's own colour beside the copy of F3.
+4. One mail with the paper's hash, after your mail of item 5's papers.
+
+Not granted: any start; a head file placed; a state chosen or named; a test of record changed; any line under src, config or tests; anything named, offered or laid; any word to another builder, an owner, the joiner, a reader or the clerk; any write, move or link inside the home repo's references/approved.
+
+Nothing named, offered or laid. No bar MET.
+Mail by 12:49 PM at the latest, with the paper's hash; at once if you stop.
+Guard: where a hash, count or name in a ruling of the lead's differs from your own paper, your paper stands and you say which in your next mail.
